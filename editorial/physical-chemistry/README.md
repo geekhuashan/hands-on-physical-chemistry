@@ -4,7 +4,7 @@
 
 从 [电梯里的气压计](articles/pcx-022.mdx) 读到 [沉浮反转的细珠](articles/pcx-024.mdx)，再看 [杯底的可可粉](articles/pcx-731.mdx)。想看看半径上的误差怎么传给速度，可以试 [油滴和泰勒展开](articles/pcx-941.mdx)。
 
-[专题与知识树](https://www.geekhuashan.com/topics/physical-chemistry) 按教材组织。傅献彩等《物理化学》第五版串起主线，胡英第六版补充传递、量子、结构、光谱与系综。书页采用教材印刷页码，H 标示补读，M 对应数学与单位。
+[专题与知识树](https://www.geekhuashan.com/topics/physical-chemistry) 按教材组织。本系列以南京大学傅献彩、侯文华《物理化学》第六版为主线。已有文章来自前期学习和整理，接下来会按第六版目录逐章校准，必要时重写、拆分、合并或补充。书页采用教材印刷页码，H 标示扩展阅读，M 对应数学与单位。完整章节和知识点清单见仓库根目录的 [COURSE_OUTLINE.md](../../COURSE_OUTLINE.md)。
 
 ## 一篇一题
 

@@ -99,11 +99,9 @@ node tools/validate-series.mjs
 
 这个检查会核对文章和分镜的配对关系、公开路径和系列内容的基本完整性。涉及科学内容时，还需要人工检查可复算条件、教材定位和文章、视频、互动场景之间的一致性。
 
-## 博客同步
+## 在线阅读
 
-本仓库是物理化学内容的正式来源。博客仓库的 `editorial/physical-chemistry` 从本仓库的 `main` 分支同步。博客会定期检查并自动跟进公开仓库的内容变化。
-
-博客仓库的同步说明保存在 [blog-nextjs](https://github.com/geekhuashan/blog-nextjs) 的 `docs/physical-chemistry-public-sync.md` 中。
+[在博客中阅读《生活里的物理化学》](https://www.geekhuashan.com/topics/physical-chemistry)
 
 ## 公开范围
 

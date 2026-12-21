@@ -1,0 +1,76 @@
+换种溶剂，同一批胶会算出多重？
+原溶剂
+换溶剂
+过两线|左管液面向下越过两道刻线，用胶液与各自溶剂的过线时间之比减一，得到增比黏度。|\eta_{sp}=T/T_s-1
+退浓度|把增比黏度除以当前浓度，右图金点沿直线向左移动，延到纵轴读出特性黏数。|[\eta]=\lim_{c\to0}\eta_{sp}/c
+称胶链|把纵轴截距除以当前溶剂的标定常数再平方，两种溶剂都算出每摩尔二十五万克。|M_v=([\eta]/K)^2
+等温等密度示意，两种溶剂的空白均假设为100秒，换溶剂只将截距翻倍，原溶剂浓度为0.20克每分升时过线124秒。
+毛细管黏度计
+比浓黏度外推
+逐步稀释胶液
+===画面===
+const intercept=1+k, u=ease(t,0,0.94), c=0.30*(1-u), reduced=intercept+c, duration=100*(1+c*reduced);
+const liquid=k===0?blue:violet, cx=119, level=48+139*ease(t,0,0.99);
+const gx=382, gy=246, span=215, scale=80, px=gx+span*c/0.30, py=gy-scale*reduced, iy=gy-scale*intercept;
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.5);
+line(78,39,158,39,muted,1,0.35);
+line(78,200,158,200,muted,1,0.35);
+box(109,34,20,168,faint,0.4,8);
+dot(cx,109,38,faint,0.45);
+box(110,level,18,215-level,liquid,0.78,4);
+for(let i=0;i<72;i++){
+const yy=74+i, dy=yy-109, half=sqrt(37*37-dy*dy);
+if(yy>=level){
+line(cx-half,yy,cx+half,yy,liquid,1.4,0.85);
+}
+}
+arc(cx,109,38,0,1.31,muted,2);
+arc(cx,109,38,1.83,4.45,muted,2);
+arc(cx,109,38,4.98,2*pi,muted,2);
+line(109,34,109,72,muted,2);
+line(129,34,129,72,muted,2);
+line(109,146,109,216,muted,2);
+line(129,146,129,216,muted,2);
+line(104,34,134,34,ink,2,0.8);
+const dySurface=level-109, halfSurface=abs(dySurface)<37?sqrt(37*37-dySurface*dySurface):9;
+line(cx-max(9,halfSurface),level,cx+max(9,halfSurface),level,gold,2.5);
+dash(87,48,150,48,ink,1,0.42);
+line(82,65,100,65,aqua,2);
+line(138,65,156,65,aqua,2);
+line(82,174,100,174,aqua,2);
+line(138,174,156,174,aqua,2);
+line(167,65,167,174,muted,1,0.7);
+line(163,65,171,65,muted,1);
+line(163,174,171,174,muted,1);
+arrow(196,level-9,196,level+14,gold,2);
+frame(87,216,64,42,muted,2,12);
+box(90,236,58,19,liquid,0.4,8);
+line(94,236,144,236,liquid,2);
+dot(cx,222+9*(0.5-0.5*cos(18*pi*u)),2.6,liquid,0.8);
+for(let i=0;i<4;i++){
+const xx=gx+i*span/3;
+line(xx,56,xx,gy,faint,1,0.5);
+}
+line(gx,gy-80,603,gy-80,faint,1,0.55);
+line(gx,gy-160,603,gy-160,faint,1,0.55);
+arrow(gx,gy,607,gy,muted,1.6);
+arrow(gx,gy,gx,46,muted,1.6);
+mark(607,267,"c",ink);
+mark(359,48,"R",ink);
+dash(gx,iy,gx+span/3,iy-8,liquid,2,0.75);
+line(gx+span/3,iy-8,gx+span,iy-24,liquid,2,0.75);
+line(px,py,gx+span,iy-24,liquid,3,0.9);
+for(let i=1;i<4;i++){
+const xx=gx+i*span/3, yy=iy-8*i;
+if(i<3){
+dash(xx,yy,xx,gy,muted,1,0.42);
+}
+ring(xx,yy,4,ink,1.4,0.75);
+}
+dash(px,py,px,gy,gold,1,0.65);
+dash(gx,py,px,py,gold,1,0.65);
+ring(gx,iy,6,aqua,2,0.55+0.45*u);
+dot(px,py,4.5,gold);
+meter("过线时间",duration,1,"s",blue);
+meter("比浓黏度",reduced,2,"dL/g",blue);

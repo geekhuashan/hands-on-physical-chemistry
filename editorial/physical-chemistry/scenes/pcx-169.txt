@@ -1,0 +1,77 @@
+总压加倍，汽水就能留住更多气吗？
+总压200千帕
+末态400千帕
+拨低占比|把瓶顶的二氧化碳占比从一半拨到四分之一，观察瓶盖上方的表针是否转动。|y\colon\tfrac12\to\tfrac14
+求出分压|把瓶顶的二氧化碳占比乘以左侧所报的总绝对压力，再看液面上方的紫点还剩多少。|p_{\mathrm{CO_2}}=yp
+算出溶量|用分压乘上亨利常数，沿右图的虚线读平衡浓度，比较金点和空心起点的高度。|c=k_Hp_{\mathrm{CO_2}}
+假设在约25摄氏度用外部气路调节瓶顶组成，液体逐步达到平衡，总压200千帕时，末态每升约溶16.5毫摩尔分子态二氧化碳。
+汽水瓶剖面
+占比与溶量
+调低二氧化碳占比
+===画面===
+const u=ease(t,0,0.93),fraction=0.5-0.25*u,pressure=k===0?200:100/fraction,partial=fraction*pressure,concentration=0.33*partial;
+const gx=376,gy=246,gw=227,gh=173,xNow=gx+gw*fraction/0.55,yNow=gy-gh*concentration/40,xStart=gx+gw*0.5/0.55,yStart=gy-gh*33/40;
+line(321,30,321,268,faint,1,0.65);
+box(69,112,158,151,blue,0.095,29);
+oval(148,117,73,33,blue,0.095);
+box(122,74,52,35,blue,0.095);
+box(73,162,150,97,aqua,0.23,24);
+box(73,161,150,63,aqua,0.23,3);
+oval(148,162,75,8,aqua,0.48);
+arc(148,162,75,0.055,0.38,aqua,1,0.22);
+line(75,162,221,162,aqua,2,0.8);
+line(122,77,122,87,muted,3);
+line(174,77,174,87,muted,3);
+line(122,87,88,106,muted,3);
+line(174,87,208,106,muted,3);
+line(88,106,70,123,muted,3);
+line(208,106,226,123,muted,3);
+line(70,123,70,236,muted,3);
+line(226,123,226,236,muted,3);
+arc(95,236,25,pi/2,pi,muted,3);
+arc(201,236,25,0,pi/2,muted,3);
+line(95,261,201,261,muted,3);
+line(78,176,78,230,ink,2,0.32);
+for(let i=0;i<6;i++){
+const yy=175+12*i;
+line(212-i%2*5,yy,221,yy,ink,1,0.5);
+}
+box(117,66,62,13,muted,1,4);
+line(148,60,148,66,muted,4);
+ring(148,39,21,muted,2);
+arc(148,39,16,0.82*pi,2.18*pi,faint,2);
+for(let i=0;i<5;i++){
+const a=pi*(0.82+0.34*i);
+line(148+13*cos(a),39+13*sin(a),148+16*cos(a),39+16*sin(a),muted,1);
+}
+const needle=1.16*pi+0.68*pi*(pressure-200)/200;
+line(148,39,148+14*cos(needle),39+14*sin(needle),gold,2);
+dot(148,39,2.6,gold);
+for(let i=0;i<32;i++){
+const slot=(i*13)%32,px=88+17*(slot%8)+2*sin(13*t+i),py=116+11*floor(slot/8)+1.5*cos(11*t+2*i),weight=i<8?clip(8*partial/100-i):clip(8*(pressure-partial)/100-(i-8));
+dot(px,py,i<8?3.5:2.5,i<8?violet:ink,0.86*weight);
+}
+for(let i=0;i<16;i++){
+const slot=(i*7)%16,px=92+16*(slot%8)+2*cos(10*t+i),py=197+37*floor(slot/8)+3*sin(12*t+i);
+dot(px,py,3.5,violet,0.85*clip(16*partial/100-i));
+}
+arrow(138,176+3*sin(6*pi*t),138,149+3*sin(6*pi*t),violet,2,0.72);
+arrow(158,149-3*sin(6*pi*t),158,176-3*sin(6*pi*t),violet,2,0.72);
+for(let i=1;i<5;i++){
+line(gx,gy-gh*i/5,gx+gw,gy-gh*i/5,faint,1,0.65);
+line(gx+gw*i/5,gy,gx+gw*i/5,gy-gh,faint,1,0.65);
+}
+arrow(gx,gy,gx+gw+5,gy,muted,1.6);
+arrow(gx,gy,gx,gy-gh-7,muted,1.6);
+mark(361,66,"c",ink);
+mark(606,265,"y",ink);
+line(gx+gw*0.25/0.55,k===0?gy-gh*16.5/40:yStart,xStart,yStart,blue,2,0.55);
+line(xStart,yStart,xNow,yNow,blue,4,0.95);
+dash(xStart,yStart,xStart,gy,muted,1,0.55);
+dash(gx,yStart,xStart,yStart,muted,1,0.55);
+dash(xNow,yNow,xNow,gy,gold,1,0.75);
+dash(gx,yNow,xNow,yNow,gold,1,0.75);
+ring(xStart,yStart,7,ink,1.8);
+dot(xNow,yNow,4.5,gold);
+meter("总绝对压",pressure,1,"kPa",blue);
+meter("平衡浓度",concentration,1,"mmol/L",gold);

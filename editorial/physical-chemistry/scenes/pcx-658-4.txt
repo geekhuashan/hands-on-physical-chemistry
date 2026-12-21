@@ -1,0 +1,30 @@
+温度往右走，张力掉多少？
+缩短升温步
+蓝线按固定Vₘ的模型画成直线，以293开尔文时的0.073牛顿每米为起点。金边是向右的ΔT，红边是向下的Δγ。横步从20缩到2开尔文，跌落也缩成十分之一，所以两者相除仍是同一个负斜率。
+===画面===
+const step = 20-18*t
+const slope = 0.073/354
+const drop = slope*step
+const x = 132+19*step
+const y = 63+7.25*step
+arrow(83,233,581,233,muted,2)
+arrow(83,233,83,30,muted,2)
+mark(600,233,"T",ink)
+mark(61,33,"γ",ink)
+dash(83,63,132,63,muted,1)
+dash(132,63,132,233,muted,1)
+dash(83,y,x,y,muted,1)
+dash(x,y,x,233,muted,1)
+for(let i=0;i<5;i++){
+const tick = 132+95*i
+line(tick,229,tick,237,muted,1)
+}
+line(113,55.75,550,222.5,blue,3)
+arrow(132,63,x,63,gold,3)
+arrow(x,63,x,y,red,3)
+dot(132,63,4,blue)
+dot(x,y,5,gold)
+mark((132+x)/2,39,"ΔT",gold)
+mark(x+32,(63+y)/2+8,"Δγ",red)
+meter("升温",step,1,"K",gold)
+meter("张力变化",-1000*drop,2,"mN/m",red)

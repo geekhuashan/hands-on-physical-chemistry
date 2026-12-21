@@ -1,0 +1,69 @@
+从夹子量到盖边会掉多少电压？
+厚0.1 μm
+厚0.2 μm
+认出底层|夹子咬住盖上蓝色薄带的整条短边，青色箭头沿导电底层指向另一端。|R_s=\frac{\rho_e a}{ah}=\frac{\rho_e}{h}
+沿带数方|金色探针每向右跨过一个带宽就多量一方，最后不足一方也照长度折算。|R=R_s\frac{x}{w}
+读出压降|探针继续推向远端，右图金点沿直线上升，薄层越厚，同样距离累积的压降越少。|\Delta U=IR=\frac{I\rho_e x}{wh}
+示意放大膜厚，假设两端整边通入二十毫安且途中无分流，厚零点一微米的底层量到四厘米时压降为八十毫伏。
+装饰盖与夹子
+沿带电压降
+移探针到盖边
+===画面===
+const u=ease(t,0,0.96), h=0.1*(1+k), rho=1e-7, current=0.02;
+const rs=rho/(h*1e-6), distance=4*u, drop=1000*current*rs*distance;
+const left=65, span=196, right=261, top=112, edge=161, depth=5+5*k;
+const probe=left+span*u, gx=388, gy=244, gw=203, scale=1.92, pointX=gx+gw*u, pointY=gy-scale*drop;
+line(320,35,320,265,faint,1,0.7);
+oval(158,177,133,79,faint,0.48);
+oval(158,169,133,77,muted,0.88);
+oval(158,166,130,72,faint);
+oval(158,161,120,63,blue,0.16);
+arc(158,159,113,0.32,2.84,ink,1,0.24);
+frame(94,191,39,29,muted,2,8);
+frame(183,191,39,29,muted,2,8);
+box(103,197,21,14,muted,0.7,4);
+box(192,197,21,14,muted,0.7,4);
+box(left,top,span,49,blue,0.28,0);
+box(left,edge,span,depth,blue,0.85,0);
+box(left,top,span*u,49,aqua,0.24,0);
+frame(left,top,span,49,blue,2,0);
+line(left,edge+depth,right,edge+depth,aqua,1,0.82);
+for(let i=0;i<3;i++){
+const seam=left+49*(i+1);
+dash(seam,top+2,seam,edge-2,ink,1,0.53);
+}
+for(let i=0;i<4;i++){
+const ax=left+49*i+13;
+arrow(ax,136,ax+24,136,aqua,1.8,0.85);
+}
+box(58,top-3,8,52,ink,0.88,2);
+box(260,top-3,8,52,ink,0.88,2);
+line(25,76,53,91,muted,6);
+line(53,91,61,107,muted,6);
+line(28,91,54,105,ink,4);
+line(262,108,282,82,muted,4);
+dash(left,edge+depth+3,left,183,ink,1,0.55);
+ring(left,187,3,ink,1,0.7);
+line(probe,77,probe,edge+depth,gold,2,0.95);
+dot(probe,77,5,gold);
+dot(probe,top,3,gold);
+for(let i=0;i<4;i++){
+const gridX=gx+gw*(i+1)/4, gridY=gy-scale*20*(i+1);
+line(gridX,gy,gridX,80,faint,1,0.65);
+line(gx,gridY,598,gridY,faint,1,0.65);
+line(gridX,gy,gridX,gy+5,muted,1);
+}
+arrow(gx,gy,608,gy,muted,1.6);
+arrow(gx,gy,gx,59,muted,1.6);
+mark(365,60,"ΔU",ink);
+mark(607,266,"x",ink);
+dash(gx,gy,gx+gw,gy-scale*20*(1+k)*2,violet,1.5,0.65);
+line(gx,gy,gx+gw,gy-scale*80/(1+k),blue,2,0.9);
+line(gx,gy,pointX,pointY,aqua,3);
+dash(pointX,gy,pointX,pointY,gold,1,0.8);
+dash(gx,pointY,pointX,pointY,gold,1,0.66);
+ring(gx,gy,4,ink,1,0.8);
+ring(gx+gw,gy-scale*80/(1+k),4,blue,1.5);
+dot(pointX,pointY,4.5,gold);
+meter("距夹子",distance,2,"cm",blue);
+meter("压降",drop,1,"mV",blue);

@@ -1,0 +1,29 @@
+两个权重怎么加成Z？
+升高热浴温度
+两条等大的圆轨是示意刻度，绕满一圈就算权重1。低能态E₀为零，青绿始终绕满。升到330 K时，β变小，紫弧e⁻ᵝᴱ¹从半圈长到约0.532圈。把两段弧长按圈相加，Z就从约1.500涨到1.532。
+===画面===
+const temp = 300 + 30*t
+const beta = 1/(1.38e-23*temp)
+const w = exp(-beta*2.87e-21)
+const a = -pi/2
+const b = a+2*pi*w
+const x = 460+76*cos(b)
+const y = 133+76*sin(b)
+line(104,133,536,133,faint,2)
+ring(180,133,76,aqua,9)
+ring(460,133,76,faint,9)
+arc(460,133,76,a,b,violet,9)
+line(180,44,180,64,ink,2)
+line(460,44,460,64,ink,2)
+dash(460,157,460,220,muted,1)
+dot(x,y,6,gold)
+mark(180,133,"E₀",ink)
+mark(460,133,"E₁",ink)
+mark(320,133,"+",muted)
+line(180,229,180,241,muted,2)
+line(460,229,460,241,muted,2)
+line(180,241,296,241,muted,2)
+line(344,241,460,241,muted,2)
+mark(320,241,"Z",ink)
+meter("高态权重",w,3,"1",violet)
+meter("总权重",1+w,3,"1",blue)

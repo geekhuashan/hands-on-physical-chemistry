@@ -1,0 +1,29 @@
+成键这笔账为什么带负号？
+合拢氢氯原子
+左边两对氢氯原子逐渐靠拢，示意成键。把两摩尔产物拆回气态原子要升高约862千焦，沿右边灰箭头向上。现在从Hₐ走向Hₚ，沿红箭头向下，同一截焓差反向记账，所以是负862千焦。
+===画面===
+const progress = 862*t
+const gap = 74-56*t
+const y = 53+190*t
+const reach = 395+31*t
+oval(218,132,151,15,faint,0.65)
+oval(218,218,151,15,faint,0.65)
+dot(218-gap,101,14,aqua)
+dot(218+gap,101,20,violet)
+dot(218-gap,187,14,aqua)
+dot(218+gap,187,20,violet)
+line(78,132,358,132,muted,1,0.35)
+line(78,218,358,218,muted,1,0.35)
+dash(394,53,562,53,muted,1)
+dash(394,243,562,243,muted,1)
+arrow(529,237,529,59,muted,2)
+line(454,53,454,243,red,2,0.25)
+if (t > 0.03) {
+arrow(454,53,454,y,red,3)
+}
+line(reach,y,447,y,gold,2)
+dot(454,y,7,gold)
+mark(590,53,"Hₐ",ink)
+mark(590,243,"Hₚ",ink)
+meter("已计新键",2*t,2,"mol",blue)
+meter("已计成键焓",-progress,0,"kJ",red)

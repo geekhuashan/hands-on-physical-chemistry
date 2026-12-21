@@ -1,0 +1,32 @@
+瓶里越淡，为什么掉得越慢？
+缩短取样时间
+金色点是取样起点，蓝色点是终点。红色竖段是浓度下降的量，灰色横段是经过的时间。把一整天缩到约两小时，连线就贴近切线。沿蓝线往右，C 越小，切线越平，负的斜率就是 −kC。
+===画面===
+const rate=-log(0.8)/5
+const start=4.8*t
+const step=lerp(1,0.08,t)
+const first=exp(-rate*start)
+const last=exp(-rate*(start+step))
+const x=88+82*start
+const y=52+780*(1-first)
+const endX=x+82*step
+const endY=52+780*(1-last)
+const slope=780*rate*first/82
+arrow(76,239,592,239,muted,2)
+arrow(76,239,76,29,muted,2)
+dash(76,208,580,208,faint,1)
+for(let i=0;i<60;i++){
+const a=i/10
+const b=(i+1)/10
+line(88+82*a,52+780*(1-exp(-rate*a)),88+82*b,52+780*(1-exp(-rate*b)),blue,3)
+}
+dash(x-44,y-44*slope,x+65,y+65*slope,muted,2)
+line(x,y,endX,y,muted,3)
+line(endX,y,endX,endY,red,4)
+line(x,y,endX,endY,gold,3)
+dot(x,y,5,gold)
+dot(endX,endY,3,blue)
+mark(45,35,"C",ink)
+mark(597,260,"t",ink)
+meter("片长",step,2,"天",blue)
+meter("相对余量",100*first,1,"%",gold)

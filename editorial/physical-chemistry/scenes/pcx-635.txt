@@ -1,0 +1,80 @@
+杯里要攒多少珠子才算反转？
+寿命 3 ms
+寿命 6 ms
+搬珠入杯|蓝箭头表示珠子从浅盘经高处滑槽进入透明杯，杯里增加的平均数等于盘里减少的平均数。|N_0+N_1=N_T
+边搬边漏|蓝箭头表示泵浦送入，紫箭头表示珠子回落，两股流量相减就是右侧杯中人数曲线的斜率。|\frac{dN_1}{dt}=WN_0-N_1/\tau
+过半门槛|两条人数曲线趋平时，进出流量相等，沿虚线看杯中人数是否过半，再用下式算稳态人数差。|N_1-N_0=N_T\frac{W\tau-1}{W\tau+1}
+假设每秒泵浦率恒为二百，忽略受激跃迁，寿命三毫秒时杯中稳定在三十七点五个，半颗珠子示意统计平均。
+浅盘与透明杯
+两层人数曲线
+推进泵浦时间
+===画面===
+const tau=k===0?0.003:0.006, rate=200+1/tau, end=0.036, u=pow(ease(t,0,0.94),2);
+const seconds=end*u, limit=100*200/rate, upper=limit*(1-exp(-rate*seconds)), lower=100-upper;
+const graphX=378, graphY=251, graphW=223, graphH=194, currentX=graphX+graphW*u;
+const upperY=graphY-graphH*upper/100, lowerY=graphY-graphH*lower/100, midY=graphY-graphH/2;
+const difference=upper-lower, signColor=difference>0?aqua:red, pump=200*lower, leak=upper/tau;
+line(321,32,321,270,faint,1,0.6);
+for(let i=0;i<5;i++){
+const gx=graphX+i*graphW/4, gy=graphY-i*graphH/4;
+line(gx,57,gx,251,faint,1,0.45);
+line(graphX,gy,601,gy,faint,1,0.45);
+}
+dash(graphX,midY,601,midY,muted,1.5,0.75);
+arrow(graphX,graphY,610,graphY,muted,1.5);
+arrow(graphX,graphY,graphX,43,muted,1.5);
+mark(363,43,"N",ink);
+mark(610,270,"t",ink);
+for(let i=0;i<72;i++){
+const s0=i/72, s1=(i+1)/72, a=limit*(1-exp(-rate*end*s0)), b=limit*(1-exp(-rate*end*s1));
+const x0=graphX+graphW*s0, x1=graphX+graphW*s1, y0=graphH*a/100, y1=graphH*b/100;
+line(x0,graphY-y0,x1,graphY-y1,blue,2,0.25);
+line(x0,57+y0,x1,57+y1,aqua,2,0.25);
+if(u>s0){
+const v=min(u,s1), xv=graphX+graphW*v, yv=graphH*limit*(1-exp(-rate*end*v))/100;
+line(x0,graphY-y0,xv,graphY-yv,blue,3);
+line(x0,57+y0,xv,57+yv,aqua,3);
+}
+}
+dash(currentX,57,currentX,graphY,muted,1,0.6);
+line(currentX,upperY,currentX,lowerY,signColor,4,0.64);
+ring(graphX,57,4,aqua,1.5);
+ring(graphX,251,4,blue,1.5);
+dot(currentX,upperY,4.5,gold);
+ring(currentX,lowerY,5,aqua,2);
+box(88,82,118,83,blue,0.12,11);
+box(77,185,140,83,aqua,0.10,12);
+oval(147,268,78,7,faint,0.54);
+for(let i=0;i<100;i++){
+const col=i-10*floor(i/10), row=floor(i/10);
+const cupFill=clip(upper-i), trayFill=clip(lower-i);
+dot(97+col*11,155-row*6.6,2.6,blue,cupFill);
+dot(93+col*12,257-row*6.6,2.6,aqua,trayFill);
+}
+dash(91,125,203,125,muted,1,0.75);
+line(90,84,90,152,muted,2);
+line(204,84,204,152,muted,2);
+arc(102,152,12,pi,pi/2+pi/2+pi/2,muted,2,0);
+arc(102,152,12,pi/2,pi,muted,2);
+arc(192,152,12,0,pi/2,muted,2);
+line(102,164,192,164,muted,2);
+oval(147,83,59,6,blue,0.15);
+line(88,83,206,83,muted,2);
+line(77,187,77,249,muted,2);
+line(217,187,217,249,muted,2);
+arc(94,249,17,pi/2,pi,muted,2);
+arc(200,249,17,0,pi/2,muted,2);
+line(94,266,200,266,muted,2);
+line(75,187,219,187,muted,2);
+line(90,38,167,55,muted,3);
+line(89,45,165,62,muted,2);
+line(165,62,172,70,muted,2);
+arrow(77,211,52,211,blue,2,0.5);
+arrow(52,205,52,40,blue,2+3*pump/20000);
+arrow(58,40,83,40,blue,2,0.75);
+arrow(174,69,183,100,blue,2,0.75);
+arrow(209,139,239,139,violet,2,0.25+0.7*leak/13000);
+arrow(239,145,239,222,violet,2+3*leak/13000,0.25+0.7*leak/13000);
+arrow(234,222,220,222,violet,2,0.25+0.7*leak/13000);
+meter("杯中均数",upper,2,"个",blue);
+meter("杯盘人数差",difference,2,"个",blue);

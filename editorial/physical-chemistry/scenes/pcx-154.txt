@@ -1,0 +1,83 @@
+加多少糖会拉开浓度读数？
+一滴糖浆
+加糖34.2克
+杯中加糖|看琥珀色糖流进入杯中，左表记录累计糖量，糖浆带入的水也计入溶剂。|n_B=m_B/M_B
+分母换尺|把糖的摩尔数除以水的摩尔数得到摩尔比，右图紫线显示分母多算糖后摩尔分数低了多少。|r_B=b_BM_A,\quad x_B=\frac{r_B}{1+r_B}
+量杯对照|青线显示量杯读数按纯水密度换算后比摩尔比低了多少，拖到末端对照两条线的高度。|\delta_c=1-\frac{c_BM_A}{\rho_A r_B}\ (r_B>0),\quad \delta_c(0)=0
+杯中起初有一百克水，杯内颗粒为示意，假设加糖时密度线性变化，浓糖水终点右表约低百分之十八。
+加糖的水杯
+相对摩尔比
+逐渐加糖
+===画面===
+const u=ease(t,0,0.94), sugarEnd=k===0?0.000025:0.0342, waterAdd=k===0?sugarEnd:0, rise=k===0?0:0.10;
+const sugar=sugarEnd*u, water=0.100+waterAdd*u, density=1+rise*u, volume=(water+sugar)/density;
+const ratio=(sugar/0.342)/(water/0.018), moleGap=ratio/(1+ratio), volumeGap=1-water/volume;
+const surface=152-1800*(volume-0.100), plotX=382+214*u, scale=k===0?0.00028:0.20;
+const moleY=242-184*moleGap/scale, volumeY=242-184*volumeGap/scale;
+box(0,0,640,300,faint);
+line(320,25,320,275,faint,1,0.45);
+box(65,104,202,154,blue,0.08,15);
+box(76,surface,180,248-surface,aqua,0.17,9);
+box(76,surface+2,180,246-surface,gold,(k===0?0.05:0.26)*u,9);
+line(77,152,254,152,faint,1,0.55);
+dash(79,152,253,152,ink,1,0.30);
+line(78,surface,254,surface,aqua,2,0.9);
+oval(166,surface,89,5,aqua,0.15);
+for(let i=0;i<24;i++){
+const col=i-6*floor(i/6), row=floor(i/6), phase=0.82*i+5*u;
+const px=92+29*col+6*sin(phase)*u, py=lerp(surface+12,235,row/3)+3*cos(phase)*u;
+dot(px,py,2.2,blue,0.61);
+}
+for(let i=0;i<12;i++){
+const col=i-4*floor(i/4), row=floor(i/4), phase=i*1.7+5*u, spread=ease(u,0.02,0.82);
+const px=139+lerp(8*sin(phase),-45+47*col+5*sin(phase),spread);
+const py=lerp(surface+9+5*row,lerp(surface+15,229,row/2)+3*cos(phase),spread);
+dot(px,py,k===0?2:3,gold,clip(u*5-i*(k===0?0.48:0.26))*0.82);
+}
+frame(65,104,202,154,muted,2,0.85,15);
+line(76,110,76,241,ink,1,0.25);
+line(79,248,252,248,ink,1,0.33);
+for(let i=0;i<6;i++){
+const gy=126+20*i;
+line(i===3?240:247,gy,261,gy,muted,1.5,0.68);
+}
+oval(166,104,101,7,muted,0.25);
+arc(166,55,0.5,0,pi,ink,1,0);
+box(116,32,46,26,muted,0.35,7);
+frame(116,32,46,26,muted,1.5,0.85,7);
+box(129,49,20,19,gold,0.78,5);
+const flow=ease(u,0,0.04)*(1-ease(u,0.91,1));
+if(k===0){
+oval(139,lerp(76,surface-5,u),4,6,gold,1-ease(u,0.91,1));
+}else{
+for(let i=0;i<7;i++){
+const fall=i/7+5*u-floor(i/7+5*u);
+dot(139+5*sin(3*i),lerp(74,surface-4,fall),2.6,gold,flow);
+}
+}
+arrow(173,74,173,94,gold,1.5,0.55+0.35*flow);
+for(let i=0;i<5;i++){
+const gy=242-46*i, gx=382+53.5*i;
+line(382,gy,596,gy,faint,1,0.58);
+line(gx,58,gx,242,faint,1,0.58);
+}
+arrow(382,242,611,242,muted,1.5,0.9);
+arrow(382,242,382,42,muted,1.5,0.9);
+mark(602,264,"m_B",ink);
+mark(358,52,"δ",ink);
+for(let i=0;i<32;i++){
+const a=i/32, b=(i+1)/32, xa=382+214*a, xb=382+214*b;
+const wa=0.100+waterAdd*a, wb=0.100+waterAdd*b;
+const ra=sugarEnd*a*0.018/(0.342*wa), rb=sugarEnd*b*0.018/(0.342*wb);
+const da=1-wa*(1+rise*a)/(wa+sugarEnd*a), db=1-wb*(1+rise*b)/(wb+sugarEnd*b);
+line(xa,242-184*ra/((1+ra)*scale),xb,242-184*rb/((1+rb)*scale),violet,2,b<=u?1:0.23);
+line(xa,242-184*da/scale,xb,242-184*db/scale,aqua,2.5,b<=u?1:0.23);
+}
+dash(plotX,242,plotX,volumeY,muted,1,0.68);
+dash(382,volumeY,plotX,volumeY,aqua,1,0.40);
+dot(382,242,3,ink,0.7);
+dot(plotX,moleY,3.6,violet);
+ring(plotX,volumeY,6,gold,1.6);
+dot(plotX,volumeY,2.6,aqua);
+meter("已加糖",sugar*1000,k===0?4:2,"g",gold);
+meter("量杯偏低",max(0,volumeGap)*100,k===0?4:2,"%",aqua);

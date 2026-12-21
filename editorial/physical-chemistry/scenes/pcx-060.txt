@@ -1,0 +1,74 @@
+打气筒多压一截，空气会热多少？
+压到80毫升
+压到60毫升
+活塞下行|沿着箭头推下手柄，虚线留下活塞的起点，蓝色气室缩短，手对封住的空气做功。|dU=-p\,dV
+比较小步|右图亮点向左上移动，白色短线标出同样一小段体积变化，剩余体积越小，这一步升温越多。|\frac{dT}{T}=-0.40\frac{dV}{V}
+累计升温|沿着青线累加每一小步的相对升温，再把体积比取幂，乘以初温便得到当前气温。|T=293(120/V)^{0.40}
+假设阀门关闭且空气准静态绝热压缩，从293开尔文压到80毫升时，气温约为345开尔文。
+打气筒剖面
+气温随体积
+压下手柄
+===画面===
+const u=ease(t,0,0.94), stop=k==0?80:60, volume=lerp(120,stop,u), temp=293*pow(120/volume,0.4);
+const piston=232-160*volume/120, handle=piston-41, endY=232-160*stop/120, heat=clip((temp-293)/94);
+const gx=373, gy=242, sx=3.15, sy=1.75, px=gx+(volume-53)*sx, py=gy-(temp-280)*sy;
+box(0,0,640,300,faint);
+line(321,24,321,276,faint,1,0.55);
+box(72,66,128,177,muted,0.19,12);
+box(82,73,108,159,faint,0.27,5);
+box(83,piston,106,232-piston,blue,0.31,3);
+box(83,piston,106,232-piston,gold,0.23*heat,3);
+for(let i=0;i<24;i++){
+const col=i%4, row=floor(i/4), fx=96+26*col+4*sin(1.9*i+12*u), fy=piston+(232-piston)*(0.11+0.15*row)+3*cos(2.2*i+14*u);
+dot(fx,fy,2.4,heat>0.62?gold:aqua,0.73);
+}
+frame(72,66,128,177,muted,2,1,12);
+line(82,74,82,232,ink,2,0.6);
+line(190,74,190,232,ink,2,0.6);
+dash(83,72,189,72,ink,1,0.65);
+for(let i=0;i<7;i++){
+const tick=72+i*20;
+line(202,tick,208+(i%2==0?6:0),tick,muted,1,0.75);
+}
+dash(200,endY,232,endY,violet,2,0.9);
+dot(235,endY,3,violet);
+box(130,handle+5,12,37,muted,1,3);
+line(133,handle+9,133,piston-5,ink,2,0.7);
+box(92,handle-6,88,13,blue,1,5);
+line(101,handle-3,171,handle-3,ink,2,0.55);
+box(80,piston-5,112,10,ink,1,3);
+line(84,piston+4,188,piston+4,blue,2);
+arrow(54,piston-23,54,piston+15,gold,3);
+box(58,236,156,13,muted,1,5);
+box(44,249,183,10,blue,0.8,4);
+line(191,225,241,225,muted,12);
+box(194,217,21,17,blue,1,4);
+line(202,221,202,230,ink,3);
+arc(241,245,20,-pi/2,pi/2,muted,9);
+line(241,265,279,265,muted,9);
+box(269,259,16,12,blue,1,3);
+for(let i=0;i<5;i++){
+const gridY=gy-40*i;
+line(gx,gridY,596,gridY,faint,1,0.45);
+}
+arrow(gx,gy,601,gy,muted,2);
+arrow(gx,gy,gx,29,muted,2);
+mark(607,260,"V",ink);
+mark(357,29,"T",ink);
+for(let i=0;i<36;i++){
+const va=lerp(120,stop,i/36), vb=lerp(120,stop,(i+1)/36);
+line(gx+(va-53)*sx,gy-(293*pow(120/va,0.4)-280)*sy,gx+(vb-53)*sx,gy-(293*pow(120/vb,0.4)-280)*sy,blue,2,0.55);
+const ca=lerp(120,volume,i/36), cb=lerp(120,volume,(i+1)/36);
+line(gx+(ca-53)*sx,gy-(293*pow(120/ca,0.4)-280)*sy,gx+(cb-53)*sx,gy-(293*pow(120/cb,0.4)-280)*sy,aqua,3);
+}
+const startX=gx+67*sx, startY=gy-13*sy, stopX=gx+(stop-53)*sx, stopY=gy-(293*pow(120/stop,0.4)-280)*sy;
+dot(startX,startY,4,ink,0.8);
+ring(stopX,stopY,7,violet,2);
+dash(px,py,px,gy,gold,1,0.7);
+dash(gx,py,px,py,gold,1,0.65);
+const stepV=volume+3, stepX=px+3*sx, stepY=gy-(293*pow(120/stepV,0.4)-280)*sy;
+line(stepX,stepY,px,stepY,ink,2,ease(t,0.28,0.43));
+line(px,stepY,px,py,gold,2,ease(t,0.28,0.43));
+dot(px,py,5,gold);
+meter("空气体积",volume,1,"mL",blue);
+meter("空气温度",temp,0,"K",gold);

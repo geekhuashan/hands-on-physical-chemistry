@@ -1,0 +1,29 @@
+箭头一样长时还在换人吗？
+调环上占位
+蓝色环段表示已占份额θ。空位越少，青色占位箭头越短。满位越多，紫色脱位箭头越长。占到八成时，两项速率均为每秒0.008，箭头等长，覆盖率保持不变，分子仍在进出。
+===画面===
+const c=0.65+0.30*t
+const a=0.04*(1-c)
+const d=0.01*c
+const stop=-pi/2+2*pi*c
+const eq=-pi/2+2*pi*0.8
+const ex=320+76*cos(eq)
+const ey=149+76*sin(eq)
+const scale=4000
+const dy=2800*a-7
+const length=hypot(14,dy)
+ring(320,149,76,faint,24)
+arc(320,149,76,-pi/2,stop,blue,24,0.85)
+ring(320,149,63,muted,1,0.7)
+ring(320,149,89,muted,1,0.7)
+for(let i=0;i<20;i++){
+const q=-pi/2+2*pi*i/20
+line(320+90*cos(q),149+90*sin(q),320+96*cos(q),149+96*sin(q),muted,1,0.65)
+}
+line(ex,ey,320+101*cos(eq),149+101*sin(eq),gold,3)
+mark(201,109,"θₑ",gold)
+mark(320,149,"θ",blue)
+arrow(194-scale*a*14/length,76-scale*a*dy/length,194,76,aqua,5)
+arrow(430,168,430+scale*d,168,violet,5)
+meter("占位速率",a,4,"s⁻¹",aqua)
+meter("脱位速率",d,4,"s⁻¹",violet)

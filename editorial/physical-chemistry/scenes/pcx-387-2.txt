@@ -1,0 +1,31 @@
+活度低了，化学势为何也低？
+降低离子活度
+纵轴δ是化学势与标准态值之差除以RT，灰虚线对应零。活度从1降到0.01，δ从0降到约−4.61，红箭头从虚线向下指向金点。RT为正，所以金点越低，化学势低于标准态值越多。
+===画面===
+const a=pow(0.01,t)
+const d=log(a)
+const x=100+472*a
+const y=51-39*d
+const yAxis=252
+arrow(65,yAxis,590,yAxis,muted,1.5)
+arrow(65,yAxis,65,29,muted,1.5)
+dash(65,51,572,51,muted,1.5)
+dash(572,51,572,yAxis,faint,1.5)
+dot(572,51,4,muted)
+mark(572,274,"1",muted)
+mark(609,251,"aᵢ",ink)
+mark(40,146,"δ",ink)
+mark(43,51,"0",muted)
+for(let i=0;i<48;i++){
+const u=pow(0.01,i/48)
+const v=pow(0.01,(i+1)/48)
+line(100+472*u,51-39*log(u),100+472*v,51-39*log(v),blue,3)
+}
+dash(x,y,x,yAxis,gold,1.5,0.75)
+if(y>70){
+arrow(x,51,x,y-9,red,3)
+}
+ring(x,y,9,gold,2)
+dot(x,y,5,gold)
+meter("离子活度",a,3,"1",gold)
+meter("对数",d,2,"1",blue)

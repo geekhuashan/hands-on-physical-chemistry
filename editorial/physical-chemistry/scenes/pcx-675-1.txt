@@ -1,0 +1,33 @@
+切细一份，剪切速率会变吗？
+提高滑条速度
+灰虚线是泡点列的起始位置，蓝括线标出缝宽。每档速度都经过相同时间，边缘速度差加倍时，泡点列的横向错位也加倍。两条金线之间的缝宽和速度差各为全缝的十分之一，因此剪切速率相同。
+===画面===
+const U = 5 + 5*t
+const w = 5
+const rate = U/w
+const shift = 70*rate
+const x = 265
+const y = 222
+const h = 140
+box(117,82,375,140,aqua,0.09,4)
+box(117,222,375,15,muted,0.23,3)
+box(117,67,375,15,blue,0.24,3)
+dot(x+shift,74,4,blue)
+dash(x,82,x,222,muted,1.5)
+line(x,y,x+shift,y-h,aqua,2)
+line(x+63,y,x+63+shift,y-h,aqua,2,0.55)
+for(let i=0;i<11;i++){
+const f = i/10
+line(x+shift*f,y-h*f,x+63+shift*f,y-h*f,aqua,1.5,0.66)
+dot(x+shift*f,y-h*f,4,aqua)
+}
+line(x+0.4*shift,y-0.4*h,x+63+0.4*shift,y-0.4*h,gold,3)
+line(x+0.5*shift,y-0.5*h,x+63+0.5*shift,y-0.5*h,gold,3)
+line(86,82,86,222,blue,2)
+line(79,82,93,82,blue,2)
+line(79,222,93,222,blue,2)
+mark(60,152,"w",blue)
+arrow(x,46,x+shift,46,blue,3)
+mark(x+shift+23,46,"U",blue)
+meter("速度差",U,1,"mm/s",blue)
+meter("剪切速率",rate,2,"s⁻¹",aqua)

@@ -1,0 +1,36 @@
+倒拨时，哪笔账把自由能拉低？
+沿第二路倒拨
+以起点A的化学势为零。蓝段和红段分别表示倒拨一小步时B增加与C减少的自由能贡献。读数是由两项相加得到的一阶估算。终点两段等长，一阶变化为零。
+===画面===
+const returned=t
+const rt=8.314*298
+const muB=rt*log((2+returned)/2)
+const muC=rt*log((4-returned)/2)
+const probe=0.0001
+const gain=muB*probe
+const loss=muC*probe
+const net=gain-loss
+const base=151
+const top=base-580*gain
+const end=base-580*net
+dash(52,base,589,base,muted,1,0.7)
+line(77,base,197,base,ink,2)
+dot(77,base,4,ink)
+if (base-top>=12) {
+arrow(197,base,197,top,blue,4)
+} else {
+line(197,base,197,top,blue,4)
+}
+line(197,top,387,top,blue,2)
+dot(197,top,4,blue)
+arrow(387,top,387,end,red,4)
+line(387,end,552,end,red,2)
+dot(387,end,4,red)
+line(552,base,552,end,ink,2)
+line(545,base,559,base,ink,2)
+line(545,end,559,end,ink,2)
+mark(232,top-24,"μᴮ",blue)
+mark(417,(top+end)/2,"μᶜ",red)
+mark(515,base-24,"dG",ink)
+meter("倒拨量",returned,2,"mmol",gold)
+meter("一阶能变",net,3,"J",red)

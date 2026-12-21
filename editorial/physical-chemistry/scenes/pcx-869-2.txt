@@ -1,0 +1,26 @@
+为什么振幅要除以平方根？
+缩放同相振幅
+取重叠积分为零点二五。起初每块蓝色面积为一，每块紫色面积为重叠积分。拖动滑块时，两边同除以振幅除数，面积同除以其平方，末端总面积恰为一。
+===画面===
+const s=0.25
+const total=2*(1+s)
+const divisor=lerp(1,sqrt(total),t)
+const side=192/divisor
+const x=320-side/2
+const y=150-side/2
+const split=side/(1+s)
+const half=side/2
+const cross=side-split
+dash(224,54,416,54,muted,1)
+dash(416,54,416,246,muted,1)
+dash(416,246,224,246,muted,1)
+dash(224,246,224,54,muted,1)
+box(x,y,half,split,blue,0.23)
+box(320,y,half,split,blue,0.34)
+box(x,y+split,half,cross,violet,0.32)
+box(320,y+split,half,cross,violet,0.45)
+frame(x,y,side,side,ink,2)
+line(320,y,320,y+side,ink,1)
+line(x,y+split,x+side,y+split,ink,1)
+meter("振幅除数",divisor,3,"1",gold)
+meter("密度积分",total/(divisor*divisor),2,"1",blue)

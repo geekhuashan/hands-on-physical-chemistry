@@ -1,0 +1,32 @@
+两股压力怎样刚好抵消？
+让胶片继续鼓
+青箭头向外推，紫箭头向内拉。ϕ从0.120降到0.100时，青箭头缩得更快。箭长按压力除以RT后的绝对值绘制。终点两项读数的绝对值都约为20.0，符号相反，相加约为零。
+===画面===
+const phi=0.120-0.020*t
+const mix=-(log(1-phi)+phi+0.5*phi*phi)/18e-6
+const el=48.36*(pow(phi,1/3)-phi/2)
+const stretch=pow(0.120/phi,1/3)
+const w=390*stretch
+const h=56*stretch
+const left=320-w/2
+const seam=185-h/2
+const top=seam-2.85*mix
+const bottom=seam+2.85*el
+oval(320,208,w/2+14,17,blue,0.10)
+box(left,seam,w,h,blue,0.13,13)
+frame(left,seam,w,h,blue,2,1,13)
+dash(left+13,seam,left+w-13,seam,muted,1.2)
+for(let i=0;i<11;i++){
+const x=left+25+i*(w-50)/10
+line(x-11,seam+13,x+11,seam+h-10,blue,1.2,0.44)
+line(x+11,seam+13,x-11,seam+h-10,blue,1.2,0.44)
+dot(x,seam+(h+3)/2,2.6,blue,0.68)
+}
+arrow(274,seam,274,top,aqua,5)
+arrow(366,seam,366,bottom,violet,5)
+dot(274,seam,4,aqua)
+dot(366,seam,4,violet)
+mark(223,(seam+top)/2,"Πₘ",aqua)
+mark(556,(seam+bottom)/2,"Πₑ",violet)
+meter("混合项",mix,1,"mol/m³",aqua)
+meter("弹性项",-el,1,"mol/m³",violet)

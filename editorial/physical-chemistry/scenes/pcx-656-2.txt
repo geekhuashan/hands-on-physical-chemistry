@@ -1,0 +1,35 @@
+皮变小了，总面积怎么还变大？
+缩小球皮半径
+左边金色球皮缩小，右边把全部球皮铺成一片，网格仅作示意。半径从100降到50微米，每张皮缩成四分之一，张数却增至八倍，所以A=N4πr²增至两倍。这里仍取5毫升油，铺面从0.15增到0.30平方米。
+===画面===
+ring(140,150,75,faint,2)
+const r=100-50*t;
+const q=r/100;
+const s=75*q;
+const a=0.15/q;
+const w=140/q;
+const h=120;
+const d=40*q;
+oval(140,150,s,s,gold,0.16)
+ring(140,150,s,gold,3)
+oval(140,150,s,0.3*s,aqua,0.22)
+arc(140,150,s,-1.1,0.25,blue,6)
+arrow(140,150,140+s,150,gold,3)
+mark(140,255,"r",gold)
+arrow(225,150,280,150,muted,3)
+box(300,90,w,h,aqua,0.16)
+frame(300,90,140,h,faint,2)
+for(let i=0;i<15;i++){
+const x=300+i*d;
+if(x<300+w){
+line(x,90,x,210,blue,1,0.55)
+}
+const y=90+i*d;
+if(y<210){
+line(300,y,300+w,y,blue,1,0.55)
+}
+}
+frame(300,90,w,h,gold,3)
+mark(300+w/2,55,"A",gold)
+meter("半径",r,0,"微米",gold)
+meter("总面积",a,3,"平方米",blue)

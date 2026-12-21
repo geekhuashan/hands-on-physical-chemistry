@@ -1,0 +1,33 @@
+为什么活化能要按份额加权？
+提高第二路份额
+把两路份额示意成梁上两块砝码，青、紫面积分别对应w₁、w₂，支点对应Eₐ。按正文参数从300升到330开尔文，紫块份额由约17%升至46%，支点便从约46700移向58500焦耳每摩尔。
+===画面===
+const T=300+30*t;
+const R=8.314;
+const k1=0.010*exp(40000/R*(1/300-1/T));
+const k2=0.002*exp(80000/R*(1/300-1/T));
+const w2=k2/(k1+k2);
+const w1=1-w2;
+const ea=w1*40000+w2*80000;
+const pivot=120+400*w2;
+const h1=100*w1;
+const h2=100*w2;
+dash(120,220,520,220,faint,1);
+line(90,175,550,175,ink,5);
+box(90,169-h1,60,h1,aqua,0.75,3);
+box(490,169-h2,60,h2,violet,0.75,3);
+line(120,169,120,175,ink,2);
+line(520,169,520,175,ink,2);
+line(pivot,180,pivot-22,218,gold,3);
+line(pivot-22,218,pivot+22,218,gold,3);
+line(pivot+22,218,pivot,180,gold,3);
+line(pivot,225,pivot,244,gold,2);
+arrow(120,194,pivot-7,194,aqua,2);
+arrow(520,194,pivot+7,194,violet,2);
+mark(120,43,"E₁",aqua);
+mark(520,43,"E₂",violet);
+mark(pivot,266,"Eₐ",ink);
+mark(120,250,"w₁",aqua);
+mark(520,250,"w₂",violet);
+meter("第二路份额",100*w2,1,"%",violet);
+meter("表观活化能",ea,0,"J/mol",gold);

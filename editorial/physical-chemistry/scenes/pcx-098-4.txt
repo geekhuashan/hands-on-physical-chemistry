@@ -1,0 +1,34 @@
+为什么至少要用33.3焦耳？
+降到可逆极限
+矩形的高是热源温度，顶端紫括线的宽是冷端热温商，两者相乘得到最低放热量。青块是从冷端取走的热量，紫块是最低电功。金块缩到零时，电功就降到约33.3焦耳。
+===画面===
+const minimum = 300*(300/270-1)
+const W = 100+(minimum-100)*t
+const left = 110
+const scale = 1.1
+const qc = 300*scale
+const needed = minimum*scale
+const extra = max(0,(W-minimum)*scale)
+const limit = left+qc+needed
+const end = limit+extra
+box(left,98,qc,108,aqua,0.32)
+box(left+qc,98,needed,108,violet,0.54)
+box(limit,98,extra,108,gold,0.45)
+frame(left,98,end-left,108,ink,2)
+line(left+qc,98,left+qc,206,aqua,2)
+dash(limit,80,limit,219,violet,2)
+line(left,72,limit,72,violet,2)
+line(left,67,left,77,violet,2)
+line(limit,67,limit,77,violet,2)
+line(91,98,91,206,muted,2)
+line(86,98,96,98,muted,2)
+line(86,206,96,206,muted,2)
+line(left+qc,229,end,229,gold,2)
+line(left+qc,223,left+qc,235,gold,2)
+line(end,223,end,235,gold,2)
+mark(63,151,"Tₕ",muted)
+mark(292,42,"Q/T",violet)
+mark(275,151,"Q꜀",aqua)
+mark((left+qc+end)/2,257,"W",gold)
+meter("输入电功",W,1,"J",gold)
+meter("超出下限",extra/scale,1,"J",gold)

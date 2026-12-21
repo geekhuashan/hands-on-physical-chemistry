@@ -1,0 +1,34 @@
+水里浓一倍，滴边多留多少？
+调高游离浓度
+假设同一块滴边只看 B。上方青框是折算水层，厚度 ℓᵢ 固定为 20 微米，紫点沿斜线投到金色滴边。紫点的总面积随浓度增加，新出现的紫点逐渐长大。cᵢ 从 0.01 增到 0.02 摩尔每立方米时，等厚水层容下两倍的量，每平方米的 Γᵢ 也翻倍。
+===画面===
+const c=0.01+0.01*t
+const gamma=20*c
+const added=8*t
+oval(325,213,197,44,gold,0.18)
+box(128,198,394,24,gold,0.25,8)
+line(128,198,522,198,gold,3)
+box(128,104,394,92,aqua,0.10,4)
+frame(128,104,394,94,aqua,2,4)
+line(105,104,105,198,muted,2)
+line(98,104,112,104,muted,2)
+line(98,198,112,198,muted,2)
+for(let i=0;i<16;i++){
+const j=floor(i/2)
+const offset=i%2
+const x=153+46*j+17*offset
+const y=126+16*((j+offset)%4)
+const rank=(3*j)%8
+const fraction=offset==0?1:clip(added-rank)
+if(fraction>0){
+const r=4.5*sqrt(fraction)
+dash(x,y+6,x+8,193,muted,1,0.28*fraction)
+dot(x,y,r,violet)
+dot(x+8,198,r,violet)
+}
+}
+mark(79,151,"ℓᵢ",ink)
+mark(325,77,"cᵢ",violet)
+mark(551,198,"Γᵢ",violet)
+meter("游离浓度",c,3,"mol/m³",blue)
+meter("面吸附量",gamma,2,"µmol/m²",violet)

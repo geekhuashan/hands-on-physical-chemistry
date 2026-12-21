@@ -1,0 +1,34 @@
+两个方向的电子各往哪走？
+推进双向交接
+上路的电子离开铂片，被三价铁接收后生成二价铁。下路的二价铁放出电子，变成三价铁。两枚电子都在铂片外时，铂片比起点少一枚电子。下路电子进入铂片后，净得电子数回到零。
+===画面===
+const upperX = lerp(267, 438, t)
+const lowerX = lerp(438, 267, t)
+const upperCharge = t < 1 ? 3 : 2
+const lowerCharge = t > 0 ? 3 : 2
+const netElectrons = (upperX > 306 ? -1 : 0) + (lowerX <= 306 ? 1 : 0)
+box(70, 45, 236, 210, faint, 1, 8)
+box(70, 45, 236, 210, muted, 0.24, 8)
+box(307, 45, 261, 210, aqua, 0.09, 8)
+for(let i=0;i<7;i++){
+line(83, 62 + 28 * i, 290, 62 + 28 * i, muted, 1, 0.25)
+}
+line(306, 48, 306, 252, ink, 3)
+line(302, 51, 302, 248, muted, 2)
+arrow(267, 82, 410, 82, blue, 2)
+arrow(410, 218, 267, 218, blue, 2)
+dash(268, 104, 437, 104, muted, 1)
+dash(268, 196, 437, 196, muted, 1)
+oval(459, 104, 30, 25, upperCharge == 3 ? violet : aqua, 0.16)
+oval(459, 196, 30, 25, lowerCharge == 3 ? violet : aqua, 0.16)
+dot(459, 104, 13, upperCharge == 3 ? violet : aqua)
+dot(459, 196, 13, lowerCharge == 3 ? violet : aqua)
+dot(upperX, 104, 6, gold)
+dot(lowerX, 196, 6, gold)
+mark(158, 150, "Pt", ink)
+mark(upperX, 133, "e⁻", ink)
+mark(lowerX, 167, "e⁻", ink)
+mark(524, 104, upperCharge == 3 ? "3+" : "2+", ink)
+mark(524, 196, lowerCharge == 3 ? "3+" : "2+", ink)
+meter("电子行程", 100 * t, 0, "%", gold)
+meter("铂净得电子", netElectrons, 0, "个", blue)

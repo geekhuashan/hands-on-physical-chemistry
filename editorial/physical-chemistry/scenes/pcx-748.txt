@@ -1,0 +1,79 @@
+陶土表面占几成时，长链最容易搭桥？
+覆盖率五成
+覆盖率九成
+陶土相遇|拖动时两粒陶土渐渐靠近，蓝格随覆盖率增加，灰圈是还能接住链段的空位。|\theta=n/100
+长链搭桥|青线示意长链跨过水隙，供链侧要抽中蓝格，接链侧要抽中空位，两边机会相乘。|P=0.40\theta(1-\theta)
+峰顶两侧|沿蓝线看琥珀点，越过半覆盖后曲线转为下坡，当前概率乘一千就是预期架桥次数。|N=1000P
+假设每粒有一百个等效格，两侧独立抽格，抽中后有四成机会搭成桥，五成覆盖时每千次相遇预计搭桥一百次。
+陶土颗粒
+架桥机会
+逐步提高覆盖率
+===画面===
+const u=ease(t,0,0.94), target=k===0?0.50:0.90, theta=lerp(0.10,target,u), prob=0.40*theta*(1-theta);
+const left=lerp(87,101,u), right=lerp(227,213,u), cy=150, radius=49;
+const x0=374, y0=246, span=226, scale=1600, px=x0+span*theta, py=y0-scale*prob, peakX=x0+span*0.5, peakY=y0-scale*0.10;
+box(0,0,640,300,faint);
+box(21,20,272,260,blue,0.055,22);
+frame(21,20,272,260,muted,1,0.24,22);
+box(348,20,272,260,blue,0.045,22);
+frame(348,20,272,260,muted,1,0.24,22);
+for(let i=0;i<8;i++){
+const waterX=42+32*i, waterY=57+5*sin(i*1.8+4*u);
+line(waterX,waterY,waterX+11,waterY,faint,1,0.42);
+line(waterX,249+5*cos(i*1.7+4*u),waterX+11,249+5*cos(i*1.7+4*u),faint,1,0.42);
+}
+dash(31,cy,283,cy,muted,1,0.28);
+ring(87,cy,radius,muted,1,0.34);
+ring(227,cy,radius,muted,1,0.34);
+for(let i=0;i<2;i++){
+const cx=i===0?left:right;
+dot(cx,cy,radius,faint);
+oval(cx,cy,46,43,blue,0.11);
+ring(cx,cy,radius,muted,2,0.82);
+arc(cx,cy,46,3.62,5.19,ink,1.5,0.40);
+for(let j=0;j<100;j++){
+const band=floor(j/20), slot=j-20*band, angle=slot*pi/10+band*pi/20, rr=10+8*band;
+const sx=cx+(i===0?1:-1)*rr*cos(angle), sy=cy+rr*sin(angle), rank=j*37-100*floor(j*37/100);
+const fill=clip(100*theta-rank);
+ring(sx,sy,1.45,muted,0.85,0.65);
+dot(sx,sy,1.65,blue,fill);
+}
+}
+arrow(left-18,86,left+16,86,muted,1.5,0.75);
+arrow(right+18,86,right-16,86,muted,1.5,0.75);
+const donorX=left+43, acceptX=right-43, reach=ease(u,0,0.92), tipX=lerp(donorX+14,acceptX,reach);
+for(let i=0;i<28;i++){
+const a=i/28, b=(i+1)/28, envelopeA=sin(pi*a), envelopeB=sin(pi*b);
+const ya=cy+envelopeA*(-17+5*sin(8*pi*a-2*u))-5*(1-reach)*a;
+const yb=cy+envelopeB*(-17+5*sin(8*pi*b-2*u))-5*(1-reach)*b;
+line(lerp(donorX,tipX,a),ya,lerp(donorX,tipX,b),yb,aqua,2.5,0.92);
+}
+dot(donorX,cy,4,blue);
+ring(donorX,cy,5.3,aqua,1.2);
+dot(tipX,cy-5*(1-reach),2.7,aqua);
+ring(acceptX,cy,4.8,gold,1.5,0.9);
+for(let i=0;i<4;i++){
+const gy=y0-40*(i+1);
+line(x0,gy,x0+span,gy,faint,1,0.44);
+}
+arrow(x0,y0,x0+span+5,y0,muted,1.5);
+arrow(x0,y0,x0,44,muted,1.5);
+mark(604,263,"θ",ink);
+mark(361,52,"P",ink);
+dash(peakX,peakY,peakX,y0,muted,1,0.52);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, c=min(b,theta);
+line(x0+span*a,y0-scale*0.40*a*(1-a),x0+span*b,y0-scale*0.40*b*(1-b),blue,2,0.66);
+if(theta>a){
+line(x0+span*a,y0-scale*0.40*a*(1-a),x0+span*c,y0-scale*0.40*c*(1-c),aqua,2.6,0.95);
+}
+}
+ring(peakX,peakY,4,ink,1.3,0.85);
+dash(px,py,px,y0,gold,1,0.70);
+dash(x0,py,px,py,gold,1,0.60);
+const slope=0.40*(1-2*theta), dx=span*0.07, dy=scale*slope*0.07;
+line(px-dx,py+dy,px+dx,py-dy,violet,2,0.85*ease(t,0.28,0.43));
+dot(px,py,5,gold);
+ring(px,py,8,gold,1.3,0.60);
+meter("覆盖率",100*theta,1,"%",blue);
+meter("预期架桥",1000*prob,1,"次/千次",gold);

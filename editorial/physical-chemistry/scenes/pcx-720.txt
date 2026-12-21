@@ -1,0 +1,74 @@
+粉粒缩小一半，缝里还能塞下球吗？
+半径40纳米
+半径20纳米
+分细入杯|切到二十纳米档看蓝球缩小，固体份额固定，单球体积变小便要增加球数。|n=\frac{3\phi}{4\pi a^3}
+一球一格|青色方格随蓝球一起收缩，每球分得的空间开立方，得到相邻球心间距约为四个半径。|\ell\sim n^{-1/3}=4a
+量出空当|金色空心球落入两球之间作尺，切换分细档，金点左下移，空当仍等于一球直径。|h=\ell-2a=2a
+假设均匀等大球且体积分数为π/48，切面格距仅估量级，金色空心球作直径标尺，半径40纳米时空当约80纳米。
+等量粉的浆
+半径与空当
+逐渐分细颗粒
+===画面===
+const u=ease(t,0,0.9);
+const af=k===0?40:20;
+const a=40+(af-40)*u, a0=40, h=2*a;
+const r=0.3*a, d=4*r;
+const gx=380, gy=246, sx=2.5, sy=1.1;
+const px=gx+sx*a, py=gy-sy*h;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(40,70,234,188,blue,0.09,3);
+line(40,70,274,70,aqua,2,0.7);
+line(36,45,36,262,ink,3,0.8);
+line(278,45,278,262,ink,3,0.8);
+line(36,262,278,262,ink,3,0.8);
+line(31,45,41,45,ink,3,0.8);
+line(273,45,283,45,ink,3,0.8);
+for(let i=0;i<6;i++){
+line(263,88+i*29,274,88+i*29,muted,1,0.7);
+}
+for(let i=0;i<100;i++){
+const cx=156+(i%10-4.5)*d, cy=162+(floor(i/10)-4)*d;
+if(cx-r>43&&cx+r<260&&cy-r>76&&cy+r<253){
+frame(cx-d/2,cy-d/2,d,d,aqua,1,0.12);
+dot(cx,cy,r,blue,0.85);
+dot(cx-r*0.28,cy-r*0.3,r*0.25,ink,0.25);
+}
+}
+const lx=156-2*r, rx=156+2*r;
+frame(lx-d/2,162-d/2,d,d,aqua,2,0.8);
+frame(rx-d/2,162-d/2,d,d,aqua,2,0.8);
+dot(lx,162,r,blue);
+dot(rx,162,r,blue);
+ring(lx,162,r,gold,2);
+ring(rx,162,r,gold,2);
+dash(lx,162,rx,162,ink,1,0.45);
+line(lx+r,166,lx+r,190,gold,1);
+line(rx-r,166,rx-r,190,gold,1);
+arrow(156,184,lx+r,184,gold,2);
+arrow(156,184,rx-r,184,gold,2);
+for(let i=0;i<5;i++){
+const xx=gx+i*50;
+line(xx,48,xx,gy,faint,1,0.5);
+line(gx,gy-i*44,602,gy-i*44,faint,1,0.5);
+}
+arrow(gx,gy,605,gy,muted,2);
+arrow(gx,gy,gx,38,muted,2);
+mark(605,267,"a",ink);
+mark(363,38,"h",ink);
+for(let i=0;i<40;i++){
+const v=2*i, w=2*(i+1);
+line(gx+sx*v,gy-sy*2*v,gx+sx*w,gy-sy*2*w,blue,3,0.55);
+const b=lerp(a0,a,i/40), c=lerp(a0,a,(i+1)/40);
+line(gx+sx*b,gy-sy*2*b,gx+sx*c,gy-sy*2*c,aqua,4,0.9);
+}
+const da=4, qx=px+sx*da, qy=py-sy*2*da;
+ring(156,92+70*u,r,gold,2,0.85);
+line(px,py,qx,py,gold,2);
+line(qx,py,qx,qy,gold,2);
+dash(px,py,px,gy,gold,1,0.75);
+dash(gx,py,px,py,gold,1,0.75);
+ring(gx+sx*a0,gy-sy*2*a0,5,muted,2);
+dot(px,py,6,gold);
+meter("球半径",a,1,"nm",blue);
+meter("表面空当",h,1,"nm",gold);

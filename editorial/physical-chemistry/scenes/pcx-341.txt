@@ -1,0 +1,79 @@
+转过半圈，你能认出哪一头吗？
+两端相同
+一端贴红点
+交换两端|沿左侧圆弧看哑铃转过半圈，再与淡蓝初态叠看，检查两端交换后能否分辨。|\sigma\in\{1,2\}
+合并权重|两端相同就把反向标记的等权贡献合成一份，红点可见时每份仍单独计数。|q_r=q_{r,\mathrm{lab}}/\sigma
+读出修正|沿右图横轴升温，用琥珀点的高度读自由能修正，连线斜率取负就是熵修正。|\Delta A=Nk_{\rm B}T\ln\sigma
+假设一摩尔定惯量刚性转子都满足高温近似，半圈仅示意交换两端，同端在三百开尔文的自由能修正约为正一点七三千焦。
+哑铃俯视
+自由能修正
+升高温度
+===画面===
+const u=ease(t,0,0.94), temperature=300+300*u, sigma=k===0?2:1;
+const slope=8.314*log(sigma), correction=slope*temperature/1000;
+const cx=157, cy=150, arm=69, head=25, angle=pi*u;
+const dx=cos(angle), dy=sin(angle), lx=cx-arm*dx, ly=cy-arm*dy, rx=cx+arm*dx, ry=cy+arm*dy;
+const x0=387, x1=587, y0=246, scale=48, startY=y0-scale*slope*0.3, endY=y0-scale*slope*0.6;
+const px=lerp(x0,x1,u), py=y0-scale*correction;
+oval(cx,154,119,119,blue,0.07);
+ring(cx,cy,119,faint,2,0.65);
+ring(cx,cy,110,faint,1,0.42);
+dot(cx,cy,102,blue,0.06);
+for(let i=0;i<24;i++){
+const a=i*pi/12, r=i%6===0?105:108;
+line(cx+r*cos(a),cy+r*sin(a),cx+114*cos(a),cy+114*sin(a),muted,1,0.48);
+}
+line(cx-105,cy,cx+105,cy,faint,1,0.45);
+line(cx,cy-105,cx,cy+105,faint,1,0.45);
+line(cx-arm,cy,cx+arm,cy,blue,13,0.25);
+ring(cx-arm,cy,head,blue,2,0.75);
+ring(cx+arm,cy,head,blue,2,0.75);
+arc(cx,cy,101,pi,2*pi,faint,2,0.8);
+if(u>0){
+arc(cx,cy,101,pi,pi+angle,gold,2,0.9);
+}
+dot(cx+101*cos(pi+angle),cy+101*sin(pi+angle),3.5,gold);
+line(lx,ly,rx,ry,blue,17,0.94);
+line(lx,ly-3,rx,ry-3,aqua,3,0.52);
+dot(lx,ly,head,blue);
+dot(rx,ry,head,blue);
+dot(lx,ly,head-4,aqua,0.32);
+dot(rx,ry,head-4,aqua,0.32);
+ring(lx,ly,head-1,ink,1,0.48);
+ring(rx,ry,head-1,ink,1,0.48);
+if(k===1){
+ring(cx-arm,cy,8,red,2,0.65);
+}
+if(k===1){
+dot(lx,ly,8,red);
+ring(lx,ly,8,ink,1,0.75);
+}
+ring(cx,cy,6,ink,1,0.7);
+dot(cx,cy,2,ink);
+for(let j=0;j<5;j++){
+const gx=x0+j*50, gy=y0-j*44;
+line(gx,70,gx,y0,faint,1,0.45);
+line(x0,gy,x1,gy,faint,1,0.55);
+line(gx,y0-3,gx,y0+4,muted,1,0.8);
+}
+arrow(x0,y0,604,y0,muted,2);
+arrow(x0,y0,x0,52,muted,2);
+mark(367,41,"ΔA",ink);
+mark(607,267,"T",ink);
+line(x0,startY,x1,endY,blue,2,0.6);
+if(u>0){
+line(x0,startY,px,py,aqua,3,0.9);
+dash(x0,startY,px,startY,muted,1,0.75);
+}
+if(py<startY){
+line(px,startY,px,py,gold,2,0.85);
+}
+if(startY<y0){
+dash(x0,startY,x0,y0,muted,1,0.75);
+dash(px,startY,px,y0,gold,1,0.55);
+}
+ring(x0,startY,5,aqua,2);
+dot(px,py,6,gold);
+ring(px,py,8,gold,1,0.5);
+meter("温度",temperature,0,"K",blue);
+meter("自由能差",correction,2,"kJ",blue);

@@ -1,0 +1,78 @@
+乳液推快四倍，阻力和黏度各变多少？
+指数0.5
+指数1
+平板推乳|上板向右滑，下板固定，乳液里的箭头从下往上逐层变长，板速除以层厚就是剪切速率。|\dot\gamma=v/h
+沿线读力|金点沿流动曲线右移，横向虚线标出当前应力，同样的受力面积下，应力越高就越费力。|\tau=K\dot\gamma^n
+斜率读黏|比较原点连向灰点和金点的两条线，斜率就是应力除以剪切速率，金线越平黏度越低。|\eta_{\rm app}=\tau/\dot\gamma
+假设乳液厚零点五毫米、等温且不打滑，画中放大夹层并展示各速率下的稳态，板速到二十毫米每秒时剪切速率为每秒四十。
+平板夹乳液
+应力与速率
+加快推板
+===画面===
+const u = min(t / 0.92, 1), n = k === 0 ? 0.5 : 1;
+const rate = 10 + 30 * u, speed = 0.5 * rate;
+const startStress = 4 * sqrt(10), stress = startStress * pow(rate / 10, n), viscosity = stress / rate;
+const travel = 10 * u + 15 * u * u, topX = 31 + travel;
+const ox = 373, oy = 247, sx = 5.45, sy = 3.75;
+const firstX = ox + 10 * sx, firstY = oy - startStress * sy, px = ox + rate * sx, py = oy - stress * sy;
+box(21,19,272,262,faint,0.12,16);
+box(349,19,270,262,faint,0.12,16);
+box(36,211,242,34,muted,0.19,6);
+for(let i=0;i<12;i++){
+const hx = 44 + 19 * i;
+line(hx,238,hx+10,228,muted,1,0.36);
+}
+box(59,112,163,99,blue,0.20,8);
+box(59,112,163,99,ink,0.13,8);
+line(60,120,60,203,aqua,1.5,0.55);
+line(221,120,221,203,aqua,1.5,0.55);
+dash(37,117,37,207,muted,1,0.65);
+line(32,116,42,116,muted,1.5,0.8);
+line(32,207,42,207,muted,1.5,0.8);
+mark(36,160,"h",ink);
+for(let i=0;i<5;i++){
+const fraction = 1 - i / 5, yy = 112 + i * 19.8;
+dash(65,yy,216,yy,aqua,1,0.22);
+for(let j=0;j<4;j++){
+const xx = 69 + j * 21 + travel * fraction;
+dot(xx,yy,2.6,ink,0.77);
+}
+arrow(162,yy,162+(13+39*u)*fraction,yy,aqua,1.8,0.85);
+}
+for(let i=0;i<4;i++){
+dot(69+i*21,209,2.6,ink,0.77);
+}
+frame(31,94,198,18,muted,1,0.45,4);
+box(topX,94,198,18,blue,0.85,4);
+line(topX+6,98,topX+191,98,ink,1,0.65);
+box(topX+64,68,70,27,blue,0.76,7);
+frame(topX+64,68,70,27,ink,1,0.45,7);
+arrow(topX+65,51,topX+88+62*u,51,gold,2.7);
+mark(topX+50,51,"v",ink);
+box(36,211,242,14,muted,0.85,4);
+line(41,212,273,212,ink,1,0.74);
+for(let i=1;i<5;i++){
+line(ox,oy-47*i,598,oy-47*i,faint,1,0.51);
+line(ox+54.5*i,55,ox+54.5*i,oy,faint,1,0.51);
+}
+arrow(ox,oy,601,oy,muted,1.7);
+arrow(ox,oy,ox,41,muted,1.7);
+mark(600,264,"γ̇",ink);
+mark(358,43,"τ",ink);
+dash(firstX,firstY,firstX,oy,muted,1,0.55);
+dash(px,py,px,oy,gold,1,0.6);
+dash(ox,py,px,py,gold,1,0.6);
+line(ox,oy,firstX,firstY,muted,3,0.95);
+line(ox,oy,px,py,gold,1.5,0.92);
+for(let i=0;i<40;i++){
+const a = 10+30*i/40, b = 10+30*(i+1)/40, c = min(b,rate);
+line(ox+a*sx,oy-startStress*pow(a/10,n)*sy,ox+b*sx,oy-startStress*pow(b/10,n)*sy,blue,2,0.36);
+if(rate>a){
+line(ox+a*sx,oy-startStress*pow(a/10,n)*sy,ox+c*sx,oy-startStress*pow(c/10,n)*sy,aqua,2.5);
+}
+}
+ring(firstX,firstY,6,muted,1.8);
+ring(px,py,8,gold,1.5,0.55);
+dot(px,py,4.5,gold);
+meter("板速",speed,1,"mm/s",blue);
+meter("表观黏度",viscosity,2,"Pa·s",gold);

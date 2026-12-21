@@ -1,0 +1,32 @@
+离子活度升高，电势怎么走？
+提高离子活度
+在298开尔文下固定滴内活度。红箭头表示组成带来的自由能修正ΔG，金箭头表示平衡时电势提供的等量反向补偿。两处活度相等时修正为零，离子活度升至滴内的十倍时，电势高于标准值约29.6毫伏。
+===画面===
+const ad=0.010
+const ai=0.0010*exp(log(100)*t)
+const q=ad/ai
+const g=8.314*298*log(q)
+const mv=-1000*g/(2*96485)
+const span=175*log(q)/log(10)
+const r=8+21*sqrt(ai/0.10)
+box(46,57,548,157,blue,0.08,18)
+line(65,57,575,57,blue,2,0.32)
+box(391,197,130,21,muted,0.27,5)
+oval(456,145,81,60,muted,0.29)
+oval(456,143,78,55,aqua,0.21)
+oval(469,107,26,6,aqua,0.26)
+ring(176,127,31,blue,1,0.32)
+dot(176,127,r,blue,0.37)
+ring(176,127,r,blue,2,0.8)
+mark(176,177,"Mᶻ⁺",blue)
+mark(456,34,"Hg",ink)
+dash(127,239,513,239,muted,1,0.52)
+dot(320,239,4,ink)
+if(abs(span)>2){
+arrow(320,227,320+span,227,red,3)
+arrow(320,251,320-span,251,gold,3)
+}
+mark(548,227,"ΔG",red)
+mark(548,262,"−ΔG",gold)
+meter("离子活度",ai,4,"",blue)
+meter("电势修正",mv,1,"mV",gold)

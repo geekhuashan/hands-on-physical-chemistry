@@ -1,0 +1,75 @@
+氟没变，探头会多报几成？
+B活度2×10⁻⁴
+B活度5×10⁻⁵
+浸入清液|探头浸在清液中，蓝点保持原位，紫点逐渐显现，代表氟活度固定而干扰活度上升。|E=K-S\lg(a_A+ka_B)
+沿线反查|从琥珀点沿虚线向左读电压，再向下读表观氟活度，电压越低就沿校准线查得越靠右。|a_{\rm app}=10^{(K-E)/S}=a_A+ka_B
+算出高估|青点保留纯氟起点，横轴红段量出多报的活度，除以起点的真实氟活度就得到高估比例。|\frac{a_{\rm app}-a_A}{a_A}=\frac{ka_B}{a_A}
+假设同温同参比且氟活度固定为十万分之一，活度无量纲，主算例终点电压比无干扰时低约17.8毫伏。
+氟离子探头
+纯氟校准线
+调高干扰活度
+===画面===
+const u=ease(t,0,0.93), a=0.00001, b=(k===0?0.0002:0.00005)*u, app=a+0.05*b, ratio=app/a, drop=59*log10(ratio);
+const axisX=383, axisY=239, x0=418, y0=65, scaleX=164, scaleY=8, px=x0+scaleX*(ratio-1), py=y0+scaleY*drop;
+const mechanism=ease(t,0.23,0.48), result=ease(t,0.56,0.76);
+line(320,30,320,268,faint,1,0.65);
+oval(157,262,119,11,blue,0.12);
+box(54,128,206,124,blue,0.12,18);
+box(57,149,200,99,aqua,0.12,14);
+oval(157,149,100,10,aqua,0.16);
+line(58,149,256,149,aqua,1.5,0.68);
+line(48,124,48,231,muted,2);
+line(266,124,266,231,muted,2);
+arc(69,231,21,pi/2,pi,muted,2);
+arc(245,231,21,0,pi/2,muted,2);
+line(69,252,245,252,muted,2);
+line(43,124,70,124,ink,2,0.78);
+line(244,124,271,124,ink,2,0.78);
+for(let i=0;i<7;i++){
+const tickY=140+i*14;
+line(250-(i%2===0?9:4),tickY,261,tickY,muted,1,0.62);
+}
+for(let i=0;i<12;i++){
+const col=i%4, row=floor(i/4), ax=78+col*46+(row%2)*9, ay=170+row*30+(col%2)*7;
+dot(ax,ay,3.5,blue,0.9);
+ring(ax,ay,6,blue,1,0.36);
+}
+for(let i=0;i<20;i++){
+const col=i%5, row=floor(i/5), bx=72+col*35+(row%2)*13, by=159+row*23+(col%2)*5, visible=clip(20*b/0.0002-i);
+dot(bx,by,3.3,violet,0.9*visible);
+}
+line(155,46,155,29,muted,4);
+arc(168,29,13,pi,1.5*pi,muted,4);
+line(168,16.5+1.5,190,18,muted,3);
+box(132,43,47,67,muted,0.95,9);
+box(137,49,37,45,blue,0.31,6);
+line(143,55,143,85,ink,2,0.48);
+box(143,102,25,87,ink,0.91,8);
+box(148,109,15,72,blue,0.31,5);
+box(143,180,25,13,aqua,1,4);
+arc(155.5,185,16,0.12*pi,0.88*pi,violet,2,0.85*mechanism*u);
+arrow(201,213,172,193,violet,2,0.9*mechanism*u);
+line(axisX,axisY,axisX,42,muted,1.6);
+line(axisX,axisY,605,axisY,muted,1.6);
+mark(366,43,"E",ink);
+mark(607,258,"a",ink);
+dash(axisX,y0,x0,y0,aqua,1,0.55);
+dash(x0,y0,x0,axisY,aqua,1,0.55);
+for(let i=0;i<44;i++){
+const r1=0.88+i*0.027, r2=r1+0.027, x1=x0+scaleX*(r1-1), x2=x0+scaleX*(r2-1), y1=y0+scaleY*59*log10(r1), y2=y0+scaleY*59*log10(r2);
+line(x1,y1,x2,y2,blue,2,0.62);
+const reached=min(ratio,r2), tx=x0+scaleX*(reached-1), ty=y0+scaleY*59*log10(reached);
+if(reached>r1&&r1>=1){
+line(x1,y1,tx,ty,gold,2.7,0.86);
+}
+}
+dash(axisX,py,px,py,gold,1.3,0.74*mechanism);
+dash(px,py,px,axisY,gold,1.3,0.74*mechanism);
+line(x0,axisY,px,axisY,red,3.5,result);
+line(x0,axisY-5,x0,axisY+5,aqua,2);
+line(px,axisY-5,px,axisY+5,gold,2,mechanism);
+ring(x0,y0,5,aqua,2);
+ring(px,py,9,gold,1,0.38);
+dot(px,py,4,gold);
+meter("电压降",drop,1,"mV",blue);
+meter("表观氟活度",app*100000,3,"×10⁻⁵",blue);

@@ -1,0 +1,31 @@
+一摩尔甲烷要加回几份氢？
+移入参考原子
+左边深色圆片对应石墨里的碳，四枚蓝片两两成组，对应两摩尔氢气。每落下一枚蓝片，就按一摩尔氢原子加一份 μₑ°。凑齐时，氢的 aₑᵢ 是4，碳的 aₑᵢ 是1，再把这两项加到 ΔfG°ᵢ 上。圆片排布为示意。
+===画面===
+const carbon = ease(t,0,0.20)
+const h = floor(5*t)-floor(t)
+frame(44,63,166,173,faint,2,1,12)
+frame(420,63,166,173,muted,2,1,12)
+line(431,221,575,221,muted,3)
+dash(227,149,387,149,faint,2)
+arrow(285,149,335,149,muted,2)
+oval(504,112,20,15,faint)
+oval(465,155,18,14,faint)
+oval(543,155,18,14,faint)
+oval(465,194,18,14,faint)
+oval(543,194,18,14,faint)
+for(let i=0;i<5;i++){
+const p = i==0?carbon:ease(t,0.20*i-0.10,0.20*i)
+const x = i==0?126:i<3?100:154
+const y = i==0?103:i==1||i==3?150:188
+const u = i==0?504:i==1||i==2?465:543
+const v = i==0?112:i==1||i==3?155:194
+const cx = lerp(x,u,p)
+const cy = lerp(y,v,p)-23*sin(pi*p)
+oval(cx,cy,17,12,i==0?ink:blue)
+ring(cx-4,cy-3,3,i==0?muted:aqua,1)
+}
+mark(126,264,"e",ink)
+mark(504,264,"aₑᵢ",ink)
+meter("已入氢原子",h,0,"mol",blue)
+meter("折合氢气",h/2,1,"mol",aqua)

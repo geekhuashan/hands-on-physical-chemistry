@@ -1,0 +1,34 @@
+为什么要按每摩尔算？
+改变反应进度
+两只量筒示意硬脂酸反应的初态和末态，底部液滴不计入气体。同温同压下，进度从0.002增到0.006摩尔，金带面积和pV差额的绝对值都变为三倍，pV差额除以进度仍是同一个值。
+===画面===
+const xi=0.002+0.008*t
+const w=32+128*t
+const bottom=233
+const h0=130
+const h1=h0*18/26
+const left=185-w/2
+const right=431-w/2
+const top0=bottom-h0
+const top1=bottom-h1
+const dpv=-8*8.314*298*xi
+box(left,top0,w,h0,blue,0.17)
+box(right,top1,w,h1,aqua,0.18)
+box(right,top0,w,top1-top0,gold,0.33)
+frame(left,76,w,157,ink,2)
+frame(right,76,w,157,ink,2)
+line(left,top0,left+w,top0,blue,5)
+line(right,top1,right+w,top1,gold,5)
+dash(left+w,top0,right+w,top0,muted,1.5)
+for(let i=0;i<9;i++){
+const u=(1+i%3)/4
+const v=(1+floor(i/3))/4
+dot(left+w*u,top0+h0*v,3,blue)
+dot(right+w*u,top1+(h1-20)*v,3,aqua)
+}
+oval(431,225,5+10*t,4+2*t,aqua)
+arrow(286,164,329,164,muted,2)
+mark(185,48,"pV",blue)
+mark(550,122,"ΔV",gold)
+meter("反应进度",xi,3,"mol",blue)
+meter("pV差额",dpv,1,"J",gold)

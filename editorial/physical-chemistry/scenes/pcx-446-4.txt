@@ -1,0 +1,25 @@
+电势变了，边界为何不偏？
+升高电极电势
+取 K 为 1，铁活度为百万分之一，分子就是零减负十二，再除以六，pH 等于 2。示意中金点随 E 从 −0.5 V 升到 0.5 V，投到横轴却始终落在 2，因为右边的式子里没有 E。
+===画面===
+const e=-0.5+t
+const ph=(log10(1)-2*log10(0.000001))/6
+const x=88+114*ph
+const y=141-150*e
+arrow(88,237,555,237,muted,2)
+arrow(88,237,88,36,muted,2)
+dash(88,141,534,141,muted,1,0.55)
+dash(88,66,534,66,faint,1)
+dash(88,216,534,216,faint,1)
+line(x,45,x,226,aqua,4,0.86)
+dash(x,226,x,237,aqua,2)
+dash(88,y,x,y,gold,1,0.78)
+line(81,y,95,y,gold,2)
+line(x,231,x,244,aqua,2)
+ring(x,y,11,gold,2)
+dot(x,y,6,gold)
+mark(61,45,"E",ink)
+mark(579,237,"pH",ink)
+mark(x,264,"2",aqua)
+meter("电极电势",e,2,"V",gold)
+meter("平衡酸度",ph,0,"无量纲",aqua)

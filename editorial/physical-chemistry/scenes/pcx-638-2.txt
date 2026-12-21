@@ -1,0 +1,32 @@
+稳态的1200从哪来？
+推移计时
+沿用上层的假设，蓝线把每一小段时间的净增人数接起来。到第6秒，金点约在1140个，距虚线还有60个。越靠近虚线，流出越接近补给。两者相等时，人数除以2秒等于每秒600个，乘回2秒便是1200个。
+===画面===
+const elapsed=12*t
+const population=1200*(1-exp(-elapsed/2))
+const px=87+470*t
+const py=243-166*population/1200
+arrow(87,243,587,243,muted,2)
+arrow(87,243,87,36,muted,2)
+dash(87,77,557,77,muted,1)
+dash(87,160,557,160,faint,1)
+dash(322,243,322,77,faint,1)
+for(let i=0;i<60;i++){
+const a=i/60
+const b=(i+1)/60
+const ax=87+470*a
+const bx=87+470*b
+const ay=243-166*(1-exp(-6*a))
+const by=243-166*(1-exp(-6*b))
+line(ax,ay,bx,by,blue,3)
+}
+dash(px,py,px,243,muted,1)
+if(py-77>8){
+line(px,77,px,py,red,2)
+}
+dot(px,py,5,gold)
+mark(47,38,"Nᵤ",ink)
+mark(575,53,"Nₛ",muted)
+mark(599,264,"t",ink)
+meter("上层人数",population,0,"个",blue)
+meter("距稳态",1200-population,0,"个",red)

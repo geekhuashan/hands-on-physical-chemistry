@@ -1,0 +1,36 @@
+斜拉的力怎么会掉头？
+转动油内角
+接触点右侧的盒底贴油，左侧贴水。金弧标出油内角θ。角度从60度增到120度时，油水张力的水平分量由向右变为向左。固油张力保持不变，向左的固水张力随之减小，水平拉力始终平衡。
+===画面===
+const th=(60+60*t)*pi/180;
+const r=85;
+const cx=240+r*sin(th);
+const cy=225+r*cos(th);
+const gs=45;
+const gw=gs+30*cos(th);
+const px=240+45*cos(th);
+const py=225-45*sin(th);
+line(65,225,575,225,muted,3);
+line(65,234,575,234,faint,2);
+for(let i=0;i<40;i++){
+const a=-pi/2-th+2*th*i/40;
+const b=-pi/2-th+2*th*(i+1)/40;
+line(cx+r*cos(a),cy+r*sin(a),cx+r*cos(b),cy+r*sin(b),blue,3);
+}
+line(240,225,cx+r*sin(th),225,gold,4);
+dash(240-55*cos(th),225+55*sin(th),240+55*cos(th),225-55*sin(th),faint,2);
+arc(240,225,28,-th,0,gold,2);
+arrow(240,225,px,py,blue,4);
+dash(px,py,px,225,muted,2);
+if(abs(px-240)>0.01){
+arrow(240,225,px,225,aqua,5);
+}
+arrow(240,249,240+1.5*gs,249,violet,4);
+arrow(240,267,240-1.5*gw,267,ink,4);
+dot(240,225,4,gold);
+mark(310,204,"θ",gold);
+mark(180,173,"γow",blue);
+mark(350,249,"γso",violet);
+mark(110,267,"γsw",ink);
+meter("油内角",60+60*t,0,"°",gold)
+meter("水平分量",30*cos(th),1,"mN/m",aqua)

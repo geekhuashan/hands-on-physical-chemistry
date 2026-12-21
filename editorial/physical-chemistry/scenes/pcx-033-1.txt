@@ -1,0 +1,37 @@
+为什么这两项要相减？
+拉大摩尔体积
+灰片宽度代表体积修正b，蓝区宽度代表可用摩尔体积。拉大筒身时，可用体积和摩尔体积都增大，蓝红两箭头都缩短。红箭头反向，表示分子吸引从蓝箭头所代表的压力中扣去一项。
+===画面===
+const b=0.0000387
+const a=0.137
+const rt=8.314*298
+const v=b*lerp(2,5,t)
+const free=v-b
+const push=rt/free
+const pull=a/(v*v)
+const end=68+90*v/b
+box(64,67,end-64,105,faint,0.45,8)
+box(68,71,90,97,muted,0.24,4)
+box(158,71,end-158,97,blue,0.09,3)
+frame(64,67,end-64,105,muted,2,8)
+line(158,71,158,168,muted,2)
+frame(end-9,61,18,117,ink,2,4)
+line(end+9,119,end+39,119,ink,4)
+for(let i=0;i<12;i++){
+const x=176+(end-196)*((i%4)+0.5)/4
+const y=89+29*floor(i/4)+4*cos(i*2)
+oval(x,y,6,3,blue,0.67)
+}
+mark(111,43,"b",muted)
+mark((158+end)/2,43,"Vₘ−b",blue)
+line(68,198,end,198,muted,1)
+line(68,191,68,204,muted,1)
+line(end,191,end,204,muted,1)
+mark((68+end)/2,215,"Vₘ",ink)
+arrow(330,249,330+push/400000,249,blue,4)
+arrow(330,249,330-pull/400000,249,red,4)
+dot(330,249,3,ink)
+mark(332+push/400000,275,"+",blue)
+mark(328-pull/400000,275,"−",red)
+meter("可用体积",free,7,"m³/mol",blue)
+meter("筒内压力",(push-pull)/1000000,1,"MPa",blue)

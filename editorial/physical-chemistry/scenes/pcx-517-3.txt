@@ -1,0 +1,32 @@
+电流翻倍，搬运量呢？
+增大电流
+蓝线往右走的是时间τ，往上长的是累计搬运量n。两条灰虚线夹着同一秒。电流从10安升到20安，每秒通过的电荷翻倍，除数2F仍是192970库仑每摩尔，青绿箭头所示的这一秒搬运量也翻倍。
+===画面===
+const current = 10+10*t
+const rate = current/192970
+const scale = 680000
+const left = 130
+const start = 290
+const end = 450
+const bottom = 239
+const firstY = bottom-scale*rate
+const lastY = bottom-2*scale*rate
+const tipY = bottom-2.6*scale*rate
+box(start,49,end-start,bottom-49,faint,0.22)
+arrow(left,bottom,558,bottom,muted,2)
+arrow(left,bottom,left,40,muted,2)
+dash(start,49,start,bottom,muted,1)
+dash(end,49,end,bottom,muted,1)
+dash(left,firstY,start,firstY,muted,1)
+dash(left,lastY,end,lastY,muted,1)
+dash(start,firstY,end,firstY,aqua,2)
+line(left,bottom,546,tipY,blue,4)
+arrow(end,firstY,end,lastY,aqua,4)
+dot(start,firstY,5,blue)
+dot(end,lastY,5,blue)
+mark(101,53,"n",ink)
+mark(581,239,"τ",ink)
+mark(370,266,"Δτ",muted)
+mark(486,(firstY+lastY)/2+8,"Δn",aqua)
+meter("电流",current,1,"A",blue)
+meter("每小时搬运",3600*rate,3,"mol/h",aqua)

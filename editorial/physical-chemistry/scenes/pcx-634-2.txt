@@ -1,0 +1,32 @@
+三条路怎样算出净增？
+调高上层人数
+示意中每支箭的粗细对应每秒跃迁次数。下层有 70 粒时，蓝箭送上 1400 次，上层有 30 粒，紫箭和红箭分别带回 600 和 300 次。按方向一加两减，上层此刻每秒净增 500 粒。
+===画面===
+const N2=30+20*t
+const N1=100-N2
+const up=20*N1
+const stim=20*N2
+const decay=10*N2
+const net=up-stim-decay
+frame(94,27,454,65,faint,2,1,10)
+frame(94,208,454,65,faint,2,1,10)
+mark(54,59,"N₂",gold)
+mark(54,241,"N₁",blue)
+mark(160,150,"+",blue)
+mark(300,150,"−",violet)
+mark(444,150,"−",red)
+arrow(198,197,198,104,blue,up/155)
+arrow(338,104,338,197,violet,stim/155)
+arrow(482,104,482,197,red,decay/155)
+for(let i=0;i<100;i++){
+const x=110+13.5*(i-32*floor(i/32))
+const y=43+15*floor(i/32)
+const q=99-i
+const xb=110+13.5*(q-32*floor(q/32))
+const yb=224+15*floor(q/32)
+const p=clip(N2-i)
+dot(x,y,4,gold,p)
+dot(xb,yb,4,blue,1-p)
+}
+meter("上层平均",N2,1,"粒",gold)
+meter("每秒净增",net,0,"粒/秒",blue)

@@ -1,0 +1,79 @@
+同样一克蒸汽，热到120度要多供多少热？
+干饱和蒸汽
+120 ℃蒸汽
+管口推汽|看咖啡机管口的金色前缘向右推进，蓝色蒸汽柱拉长，推出的体积等于截面积乘前进距离。|\Delta V=A\Delta x
+合成比焓|左边读数随蒸汽柱拉长而增加，压强乘体积就是推流功，除以质量后再与比内能相加。|h=u+\frac{p\Delta V}{\Delta m}=u+pv
+补足焓差|右边金点沿直线前进，斜率是出口与入口的比焓差，末点读出一秒内水路吸收的净热。|Q=\dot m(h_o-h_i)\Delta t
+假设每秒送汽一克，出口约一百千帕，管内体积按理想气体示意，干饱和路一秒净吸热约二点五九二千焦。
+咖啡机管口
+累计净吸热
+让蒸汽流过管口
+===画面===
+const s=ease(t,0,0.94), temp=k===0?373.15:393.15, work=0.4615*temp*s, heat=(k===0?2.592:2.633)*s, steam=k===0?aqua:violet;
+const start=65, tip=start+194*s*temp/393.15, ref=start+194*s*373.15/393.15;
+const ox=387, oy=246, px=ox+209*s, py=oy-66*heat, ry=oy-66*2.592*s;
+box(32,29,136,101,muted,0.18,13);
+frame(32,29,136,101,muted,2,0.9,13);
+box(37,39,126,32,muted,0.25,6);
+line(38,72,162,72,ink,1,0.37);
+ring(139,55,9,ink,1.5,0.75);
+line(139,55,143,50,gold,2);
+dot(115,55,3,steam);
+box(53,77,68,10,muted,0.75,3);
+box(72,87,31,8,ink,0.65,2);
+line(99,90,129,90,ink,4,0.75);
+box(44,116,112,9,muted,0.67,3);
+for(let i=0;i<9;i++){
+const gx=49+12*i;
+line(gx,118,gx+5,118,ink,1,0.65);
+}
+line(151,76,151,93,muted,8);
+line(151,93,179,114,ink,5,0.78);
+dot(180,115,4,steam,0.8);
+dash(180,122,65,174,muted,1,0.58);
+dash(185,118,278,174,muted,1,0.44);
+box(36,174,248,62,blue,0.12,5);
+frame(36,174,248,62,muted,2,0.85,5);
+box(start,181,max(0.1,tip-start),48,steam,0.23,2);
+for(let i=0;i<12;i++){
+const dx=start+8+i*16;
+line(dx,236,dx,242+(i%3===0?5:0),muted,1,0.75);
+if(dx<tip-4){
+dot(dx,194+7*sin(i*2+9*s),2,steam,0.85);
+dot(dx-4,218+5*cos(i*3+9*s),1.6,steam,0.65);
+}
+}
+dash(start,164,start,254,ink,1,0.59);
+if(k===1){
+dash(ref,176,ref,234,aqua,1,0.65);
+}
+line(tip,177,tip,233,gold,2.5);
+oval(tip,205,4,26,gold,0.26);
+arrow(tip,156,tip+22,156,gold,2);
+if(tip-start>10){
+line(start,263,tip,263,steam,1.5,0.8);
+line(start,258,start,268,steam,1.5);
+line(tip,258,tip,268,steam,1.5);
+}
+for(let i=1;i<5;i++){
+line(ox,oy-42*i,603,oy-42*i,faint,1,0.62);
+line(ox+42*i,oy,ox+42*i,64,faint,1,0.48);
+}
+arrow(ox,oy,611,oy,muted,1.5);
+arrow(ox,oy,ox,51,muted,1.5);
+mark(365,56,"Q",ink);
+mark(606,269,"m",ink);
+dash(ox,oy,596,oy-66*2.592,aqua,1,0.55);
+if(s>0){
+dash(ox,py,px,py,muted,1,0.65);
+dash(px,py,px,oy,muted,1,0.65);
+line(ox,oy,px,py,steam,2.5);
+if(k===1){
+dot(px,ry,2,aqua,0.85);
+}
+}
+dot(ox,oy,3,ink,0.85);
+ring(px,py,7,gold,1,0.55);
+dot(px,py,3.5,gold);
+meter("推流功",work,1,"J",blue);
+meter("净吸热",heat,3,"kJ",blue);

@@ -1,0 +1,31 @@
+挡住红光，光子从哪来？
+延长暗中计时
+紫点示意高处的粒子 N₂。挡住入射光，粒子仍会按 A₂₁ 回落，每落一次就向某个方向放出一个光子。按算例把 N₂ 近似固定，计到 1 毫秒时，用自发速率乘这段时间，每立方米预计已添 3×10¹⁶ 个光子。
+===画面===
+const elapsed=t
+const rate=10*3
+frame(108,72,481,175,muted,1.5,15)
+line(135,113,560,113,violet,2,0.55)
+line(135,214,560,214,blue,2,0.55)
+arrow(28,162,68,162,gold,3,0.65)
+box(75,130,12,64,ink,0.9,3)
+mark(349,43,"N₂",violet)
+mark(349,272,"A₂₁",violet)
+for(let i=0;i<3;i++){
+const x=180+160*i
+const start=0.08+0.19*i
+const fall=ease(t,start,start+0.13)
+const travel=clip((t-start-0.10)*1.35)
+const visible=ease(t,start+0.08,start+0.15)
+const dx=i==0?-75:i==1?76:100
+const dy=i==0?-108:i==1?-106:66
+const px=x+dx*travel
+const py=163+dy*travel
+dash(x,126,x,202,violet,1,0.38)
+arrow(x+19,136,x+19,192,violet,1.5,0.42)
+dot(x,lerp(113,214,fall),8,violet)
+line(px-dx*0.18,py-dy*0.18,px,py,gold,2,visible*0.6)
+arrow(px-dx*0.1,py-dy*0.1,px+dx*0.07,py+dy*0.07,gold,2.5,visible)
+}
+meter("自发速率",rate/10,0,"×10¹⁹ m⁻³ s⁻¹",violet)
+meter("累计添光",rate*elapsed/10,2,"×10¹⁶ m⁻³",gold)

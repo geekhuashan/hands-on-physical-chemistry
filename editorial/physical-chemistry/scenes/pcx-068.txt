@@ -1,0 +1,80 @@
+同一只阀降一巴，氮气会冷还是热？
+入口300 K
+入口1000 K
+穿过窄缝|把瓶盖窄缝换成左图的阀门，青色粒子从左往右穿过阀芯，阀前阀后的摩尔焓相等。|H_{m,1}=H_{m,2}
+斜率变号|把等焓条件代入焓的微分式，两份吸引修正减去一份分子占位修正，定出右图斜率的正负。|\mu\approx(2a/(RT)-b)/C_{p,m}
+沿线读数|沿右图的压力轴往右走，压力逐渐降低，金点相对虚线向上表示升温，向下表示降温。|\Delta T\approx\mu\Delta p
+假设氮气在低压下绝热稳流节流，粒子为示意，入口三百开尔文时由两巴降到一巴约降零点二五开尔文。
+氮气节流阀
+等焓温变
+逐渐降低阀后压力
+===画面===
+const inletTemp=k===0?300:1000;
+const jt=(2*0.137/(8.314*inletTemp)-0.0000387)*100000/29;
+const progress=ease(t,0,0.94), outletPressure=2-progress, tempChange=-jt*progress;
+const cursorX=402+193*progress, cursorY=95-530*tempChange;
+const stateColor=k===0?blue:red, gasColor=progress>0.015?stateColor:aqua;
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+box(34,118,246,85,muted,0.25,13);
+box(35,133,244,55,blue,0.13,6);
+box(166,133,113,55,stateColor,0.18*progress,6);
+frame(34,118,246,85,muted,2,13);
+line(38,133,132,133,muted,2);
+line(182,133,276,133,muted,2);
+line(38,188,132,188,muted,2);
+line(182,188,276,188,muted,2);
+for(let i=0;i<8;i++){
+const leftX=39+12*i;
+line(leftX,124,leftX+4,129,faint,1);
+line(leftX,192,leftX+4,197,faint,1);
+line(leftX+149,124,leftX+153,129,faint,1);
+line(leftX+149,192,leftX+153,197,faint,1);
+}
+box(116,110,9,101,muted,0.85,3);
+box(189,110,9,101,muted,0.85,3);
+frame(124,103,66,115,muted,2,9);
+box(125,104,64,29,muted,0.4,7);
+box(125,188,64,29,muted,0.4,7);
+box(151,77,12,31,muted,0.95,2);
+oval(157,72,31,10,aqua,0.34);
+line(128,72,186,72,aqua,3);
+line(146,65,167,79,aqua,2);
+dot(157,72,4,ink);
+line(157,105,157,140,muted,5);
+line(132,133,154,153,muted,7);
+line(182,133,160,153,muted,7);
+line(132,188,154,169,muted,7);
+line(182,188,160,169,muted,7);
+line(151,142,163,142,ink,3);
+for(let i=0;i<15;i++){
+const phase=i/15+progress*1.7, fraction=phase-floor(phase);
+const particleX=43+228*fraction, spread=clip(abs(particleX-157)/37);
+const particleY=161+spread*(19*sin(i*2.4+progress*8)+3*cos(i*4));
+dot(particleX,particleY,2.5,aqua,0.88);
+}
+arrow(56,232,106,232,aqua,2,0.55);
+arrow(117,232,198,232,aqua,2,0.85);
+arrow(208,232,258,232,aqua,2,0.55);
+for(let i=0;i<5;i++){
+const gridX=402+48.25*i, gridY=95+33*i;
+line(gridX,65,gridX,233,faint,1,0.65);
+line(390,gridY,602,gridY,faint,1,0.65);
+}
+arrow(390,234,390,56,muted,2);
+arrow(609,238,395,238,muted,2);
+mark(370,49,"ΔT",muted);
+mark(607,257,"p",muted);
+dash(392,95,602,95,muted,1,0.75);
+dash(402,95,402,238,muted,1,0.55);
+dash(595,95+530*jt,595,238,muted,1,0.55);
+line(402,95,595,95+530*jt,stateColor,2,0.42);
+line(402,95,cursorX,cursorY,stateColor,3);
+ring(595,95+530*jt,4,stateColor,1.5);
+dash(cursorX,cursorY,cursorX,238,gold,1,0.65);
+dash(390,cursorY,cursorX,cursorY,gold,1,0.55);
+dot(402,95,4,ink);
+ring(cursorX,cursorY,7,gold,2);
+dot(cursorX,cursorY,3,gold);
+meter("阀后压力",outletPressure,2,"bar",aqua);
+meter("温变",tempChange,k===0?2:3,"K",gold);

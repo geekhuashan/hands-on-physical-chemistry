@@ -1,0 +1,31 @@
+偶极减半，线强剩多少？
+缩短偶极
+用示意正方形表示模平方，金箭头是由μₑ除以根号三得到的矩阵元大小。偶极从3.0减到1.5时，箭头和青色方块的边长都减半。原来的方块能铺下四个这样的小方块，所以线强只剩四分之一。
+===画面===
+const dipole=3.0*(1-t)
+const matrix=dipole/sqrt(3)
+const squared=matrix*matrix
+const side=162*matrix/sqrt(3)
+const right=253+side
+const top=246-side
+frame(253,84,162,162,muted,2)
+dash(334,84,334,246,muted,1,0.65)
+dash(253,165,415,165,muted,1,0.65)
+box(253,top,side,side,aqua,0.39)
+if(side>0){
+line(253,top,right,top,aqua,3)
+line(right,top,right,246,aqua,3)
+}
+dash(253,53,253,246,muted,1,0.55)
+dash(right,53,right,top,muted,1,0.7)
+line(253,53,415,53,faint,2)
+if(side>3){
+arrow(253,53,right,53,gold,4)
+}else{
+dot(right,53,4,gold)
+}
+dot(253,246,4,aqua)
+mark(209,53,"|M|",gold)
+mark(463,165,"M²",aqua)
+meter("矩阵元",matrix,2,"10⁻³⁰ C·m",gold)
+meter("模平方",squared,2,"10⁻⁶⁰ C²·m²",aqua)

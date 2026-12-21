@@ -1,0 +1,35 @@
+多压半毫米为何多存三份？
+压深并切细
+蓝线的高度是维持位移所需的力，金条的宽是x里切出的一小段。每条用左端的力乘宽，少算的红角会随切细而缩小。x从0.5到1毫米，三角形的底和高都翻倍，U就从125增到500微焦。
+===画面===
+const x = 0.5+0.5*t;
+const n = 2+floor(10*t);
+const w = 420*x;
+const strip = w/n;
+const end = 100+w;
+dash(100,146,520,146,muted,1,0.38);
+dash(310,51,310,231,muted,1,0.38);
+for(let i=0;i<12;i++){
+if(i<n){
+const h = 170*x*i/n;
+box(100+i*strip,231-h,strip,h,gold,0.51);
+line(100+i*strip,231-h,100+i*strip,231,gold,1);
+}
+}
+for(let i=0;i<96;i++){
+const s = (i+0.5)/96;
+const top = 231-170*x*s;
+const base = 231-170*x*floor(n*s)/n;
+line(100+w*s,top,100+w*s,base,red,w/96,0.54);
+}
+dash(100,231-170*x,end,231-170*x,muted,1,0.6);
+dash(end,231-170*x,end,231,gold,1.5);
+arrow(100,231,566,231,muted,1.5);
+arrow(100,231,100,36,muted,1.5);
+line(100,231,520,61,blue,3);
+dot(end,231-170*x,5,gold);
+mark(76,47,"Kx",ink);
+mark(583,231,"x",ink);
+mark(83,251,"0",muted);
+meter("柄端位移",x,2,"mm",blue);
+meter("储能",500*x*x,0,"μJ",gold);

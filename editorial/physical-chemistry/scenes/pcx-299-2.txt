@@ -1,0 +1,28 @@
+两次相减，焓去哪了？
+拉开温差
+图中示意恒焓、恒熵的近似，蓝线每点都含同一份焓，两点相减便把它消去。拖动右侧金点，灰色横段是 T₂−T₁，金色竖段是自由能增量。温差从五增到二十开尔文，竖段按同一比例变高，因为 −ΔᵣS°保持不变。
+===画面===
+const dT=5+15*t;
+const x1=130;
+const y1=225;
+const x2=x1+19*dT;
+const y2=y1-8*dT;
+line(75,255,565,255,muted,1.5);
+line(75,255,75,45,muted,1.5);
+mark(585,255,"T",muted);
+mark(75,28,"G°",muted);
+line(111,233,529,57,blue,3);
+dash(x1,y1,x1,255,muted,1.5);
+dash(x2,y2,x2,255,muted,1.5);
+dash(75,y1,x1,y1,muted,1.5);
+dash(75,y2,x2,y2,muted,1.5);
+line(x1,y1,x2,y1,muted,3);
+arrow(x2,y1,x2,y2,gold,4);
+dot(x1,y1,6,blue);
+dot(x2,y2,7,gold);
+mark(x1,278,"T₁",blue);
+mark(x2,278,"T₂",gold);
+mark((x1+x2)/2,y1+20,"ΔT",muted);
+mark(x2+32,(y1+y2)/2,"ΔG",gold);
+meter("温差",dT,1,"K",gold);
+meter("增量倍数",dT/5,2,"",blue);

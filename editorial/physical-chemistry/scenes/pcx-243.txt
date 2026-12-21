@@ -1,0 +1,79 @@
+多加一点醇，两层配方会怎么变？
+总醇占25%
+总醇占30%
+换水加醇|沿滑条用等摩尔的醇换掉水，瓶里油的总份额保持不变，两层色带随配方更新。|s=\bar{x}_C-0.20
+共切两点|同一张切面从下方托住自由能曲面，右图两滴的油份额固定，醇份额沿竖线升高。|v=s(1+2u)
+系线转动|两端在油轴上始终相隔零点二，醇方向的差值随滑条增大，琥珀线便向上转。|\Delta x_C=0.4s
+假想曲面取定温定压，两层各占总摩尔数一半，瓶中层高仅作示意，总醇占百分之三十时两滴的醇份额相差四个百分点。
+分层小瓶
+两滴的系线
+用醇等摩尔换水
+===画面===
+const progress=ease(t,0,0.9), s=(k==0?0.05:0.10)*progress;
+const total=0.20+s, lowOil=0.20, highOil=0.40;
+const lowAlc=0.20+0.8*s, highAlc=0.20+1.2*s;
+const left=401, middle=480, right=559, base=230, scale=1250;
+const lowY=base-scale*(lowAlc-0.20), midY=base-scale*s, highY=base-scale*(highAlc-0.20);
+const strip=106, stripX=102;
+frame(128,29,58,26,muted,2,0.9,5);
+box(129,30,56,24,blue,0.19,5);
+for(let i=0;i<7;i++){
+const rib=135+7*i;
+line(rib,35,rib,48,muted,1,0.65);
+}
+box(79,92,156,166,faint,0.15,16);
+box(80,175,154,82,blue,0.36,15);
+box(80,174,154,25,blue,0.36);
+box(80,112,154,62,aqua,0.24+0.9*s);
+oval(157,112,77,7,aqua,0.25+0.9*s);
+oval(157,174,77,5,blue,0.44);
+arc(157,174,1,0,pi,blue,1,0.45);
+line(80,174,234,174,aqua,1,0.74);
+line(129,55,129,67,muted,2);
+line(185,55,185,67,muted,2);
+line(129,67,94,83,muted,2);
+line(185,67,220,83,muted,2);
+arc(101,96,15,3.14,4.22,muted,2);
+arc(213,96,15,5.20,6.28,muted,2);
+line(86,96,79,112,muted,2);
+line(228,96,235,112,muted,2);
+line(79,112,79,242,muted,2);
+line(235,112,235,242,muted,2);
+arc(95,242,16,1.57,3.14,muted,2);
+arc(219,242,16,0,1.57,muted,2);
+line(95,258,219,258,muted,2);
+line(90,122,90,160,ink,2,0.24);
+line(90,187,90,236,ink,2,0.17);
+box(stripX,139,strip*(1-lowOil-lowAlc),8,blue,0.94);
+box(stripX+strip*(1-lowOil-lowAlc),139,strip*lowAlc,8,violet);
+box(stripX+strip*(1-lowOil),139,strip*lowOil,8,aqua);
+box(stripX,207,strip*(1-highOil-highAlc),8,blue,0.94);
+box(stripX+strip*(1-highOil-highAlc),207,strip*highAlc,8,violet);
+box(stripX+strip*(1-highOil),207,strip*highOil,8,aqua);
+dot(252,143,5,aqua);
+dot(252,211,5,blue);
+for(let i=0;i<4;i++){
+const gridY=base-50*i;
+line(370,gridY,592,gridY,faint,1,0.46);
+}
+arrow(370,252,598,252,muted,2);
+arrow(370,252,370,55,muted,2);
+mark(609,254,"xB",ink);
+mark(369,37,"xC",ink);
+dash(left,base,left,130,faint,1,0.8);
+dash(middle,base,middle,105,faint,1,0.8);
+dash(right,base,right,80,faint,1,0.8);
+line(left,base,right,base,muted,2,0.7);
+line(left,base,left,lowY,aqua,2,0.55);
+line(middle,base,middle,midY,gold,2,0.35);
+line(right,base,right,highY,blue,2,0.55);
+dash(370,lowY,left,lowY,aqua,1,0.65);
+dash(370,highY,right,highY,blue,1,0.55);
+dash(left,lowY,right+15,lowY,muted,1,0.55);
+line(right+15,lowY,right+15,highY,violet,2,0.85);
+line(left,lowY,right,highY,gold,3);
+dot(left,lowY,5,aqua);
+dot(right,highY,5,blue);
+dot(middle,midY,5,gold);
+meter("总醇份额",100*total,2,"%",violet);
+meter("两滴醇差",40*s,2,"百分点",gold);

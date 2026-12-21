@@ -1,0 +1,36 @@
+倒温差乘两次，图上是哪一块？
+缩小右移步长
+两侧系数相同，Δ₁和Δ₂是原先各占三格的倒温差。中片倒温度向右挪动Δy，暖侧正方形添上两条金边和一个小角，冷侧正方形切去红边。步长缩小时，小角的面积比长条缩得更快。
+===画面===
+const d=0.9-0.75*t
+const edge=108
+const w=36*d
+const a=119
+const b=394
+const top=113
+const bottom=221
+box(a,top,edge,edge,blue,0.24)
+box(a+edge,top,w,edge,gold,0.62)
+box(a,top-w,edge,w,gold,0.62)
+box(a+edge,top-w,w,w,gold,0.95)
+frame(a,top-w,edge+w,edge+w,gold,2)
+dash(a,top,a+edge,top,blue,1.5)
+dash(a+edge,top,a+edge,bottom,blue,1.5)
+box(b,top+w,edge-w,edge-w,aqua,0.29)
+box(b,top,edge,w,red,0.46)
+box(b+edge-w,top+w,w,edge-w,red,0.46)
+frame(b,top,edge,edge,red,1.5)
+frame(b,top+w,edge-w,edge-w,aqua,2)
+for(let i=0;i<4;i++){
+const dx=36*i
+line(a+dx,228,a+dx,235,muted,1.5)
+line(b+dx,228,b+dx,235,muted,1.5)
+}
+line(a,232,a+edge,232,muted,1.5)
+line(b,232,b+edge,232,muted,1.5)
+mark(173,260,"Δ₁",ink)
+mark(448,260,"Δ₂",ink)
+mark(276,73,"Δy",gold)
+line(257,79,a+edge+w/2,top-w-4,gold,1.5)
+meter("暖侧增量",(6*d+d*d)*1000000/88200,1,"µW/K",blue)
+meter("冷侧减量",(6*d-d*d)*1000000/88200,1,"µW/K",aqua)

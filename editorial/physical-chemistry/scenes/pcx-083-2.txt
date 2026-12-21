@@ -1,0 +1,30 @@
+为什么添水量要除以糖量？
+增大一小份水
+示意杯均分五格，每格糖量固定。添入 0.05 摩尔水时，金色薄层每格分到 0.01 摩尔水。每格有 0.02 摩尔糖，水量除以糖量得 0.50，所以各格和整杯的 dr 都是 0.50。
+===画面===
+const ns=0.10
+const dn=0.01+0.04*t
+const dr=dn/ns
+const y=158-140*dr
+box(91,158,458,74,aqua,0.22)
+box(91,y,458,158-y,gold,0.45)
+line(91,y,549,y,gold,3)
+dash(91,158,549,158,muted,2)
+line(90,70,90,234,ink,3)
+line(550,70,550,234,ink,3)
+line(90,234,550,234,ink,3)
+for(let i=0;i<5;i++){
+const x=90+92*i
+line(x,70,x+92,70,faint,2)
+if(i>0){
+line(x,70,x,234,ink,2)
+}
+mark(x+46,201,"nₛ⁄5",violet)
+}
+line(556,y,571,y,gold,2)
+line(556,158,571,158,gold,2)
+line(571,y,571,158,gold,2)
+mark(598,(y+158)/2,"dr",ink)
+mark(320,43,"dn𝑤",gold)
+meter("添水量",dn,3,"mol",gold)
+meter("水糖比增量",dr,2,"",blue)

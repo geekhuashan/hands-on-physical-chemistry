@@ -1,0 +1,31 @@
+半径多一点，面积多多少？
+向外移动亮边
+蓝色圆片保留半径1.20厘米时的面积，金色圆环是亮边外移新添的水面。金箭头就是R，整片面积就是πR²。把R从1.20拉到约1.70厘米，新增圆环便与蓝片一样大，面积翻倍，半径只乘了√2。
+===画面===
+const R=1.20*sqrt(1+t);
+const A=pi*R*R;
+const s=62;
+const r=R*s;
+const r0=1.20*s;
+const cx=310;
+const cy=150;
+ring(cx,cy,116,faint,2);
+dot(cx,cy,r,gold,0.72);
+dot(cx,cy,r0,blue,0.68);
+ring(cx,cy,r0,blue,2);
+ring(cx,cy,r,gold,3);
+dash(cx-r,cy,cx+r,cy,muted,1,0.65);
+dash(cx,cy-r,cx,cy+r,muted,1,0.65);
+for(let i=0;i<12;i++){
+const q=i*pi/6;
+line(cx+(r-5)*cos(q),cy+(r-5)*sin(q),cx+r*cos(q),cy+r*sin(q),ink,1,0.55);
+}
+arrow(cx,cy,cx+r,cy,gold,4);
+dot(cx,cy,3,ink);
+mark(cx+r/2,cy-20,"R",ink);
+mark(310,111,"A",ink);
+line(434,150,480,150,muted,1);
+line(480,150,480,204,muted,1);
+mark(501,219,"πR²",ink);
+meter("半径",R,2,"厘米",gold);
+meter("圆片面积",A,2,"平方厘米",blue);

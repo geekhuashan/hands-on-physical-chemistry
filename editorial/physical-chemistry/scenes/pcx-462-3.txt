@@ -1,0 +1,34 @@
+两个负号为何得到正耗散？
+增大负向偏移
+青色面片用两个负读数的大小作边长，箭头都朝负方向。沿正文的线性示意，η从负0.025变到负0.050伏，j也从负10变到负20安每平方米，两边各翻倍，乘积便从0.25增至1瓦每平方米。
+===画面===
+const u=0.5+0.5*t;
+const eta=-0.050*u;
+const j=-20*u;
+const w=300*u;
+const h=160*u;
+const x=475-w;
+const y=65+h;
+box(x,65,w,h,aqua,0.22,3);
+for(let i=0;i<7;i++){
+const xx=475-50*i;
+if(xx>x){
+line(xx,65,xx,y,aqua,1,0.6);
+}
+}
+for(let i=0;i<5;i++){
+const yy=65+40*i;
+if(yy<y){
+line(x,yy,475,yy,aqua,1,0.6);
+}
+}
+frame(x,65,w,h,aqua,3);
+arrow(475,43,x,43,red,3);
+arrow(500,65,500,y,red,3);
+dash(x,48,x,65,muted,1);
+dash(475,y,493,y,muted,1);
+mark((x+475)/2,25,"η",red);
+mark(535,(65+y)/2,"j",red);
+mark((x+475)/2,(65+y)/2,"jη",ink);
+meter("超电势",eta,3,"V",red);
+meter("耗散密度",j*eta,3,"W/m²",aqua);

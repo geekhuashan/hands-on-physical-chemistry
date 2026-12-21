@@ -1,0 +1,32 @@
+气体抬板，内能为什么要扣？
+抬高轻板
+单原子理想气体可逆绝热膨胀，熵不变。金板升起时，浅蓝层表示相对灰色初态线累计增加的体积ΔV。蓝箭头表示气体推板的力。体积从20.0增至25.0毫升，每一小步向外做功都使内能减少p乘dV。
+===画面===
+const volume=20+5*t
+const pressure=100*pow(20/volume,5/3)
+const plate=205-125*volume/20
+const force=39*pressure/100
+box(92,205,312,16,ink,0.85,3)
+box(126,plate,244,205-plate,blue,0.12,0)
+line(126,plate,126,205,ink,3)
+line(370,plate,370,205,ink,3)
+if(t>0){
+box(126,plate,244,80-plate,blue,0.30,0)
+}
+dash(79,80,469,80,muted,1.4)
+box(106,plate-7,284,10,gold,1,3)
+for(let i=0;i<24;i++){
+const x=141+44*(i%6)
+const y=98+27*floor(i/6)+4*sin(i*2)
+dot(x,y,2.9,blue,0.76)
+}
+arrow(249,plate+force+13,249,plate+12,blue,3)
+if(t>0){
+line(452,plate,452,80,blue,2)
+line(445,plate,459,plate,blue,2)
+}
+line(445,80,459,80,blue,2)
+mark(488,(plate+80)/2,"ΔV",blue)
+mark(65,plate+44,"p",blue)
+meter("气囊体积",volume,1,"mL",blue)
+meter("袋内压强",pressure,1,"kPa",gold)

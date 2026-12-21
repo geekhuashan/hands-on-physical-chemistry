@@ -1,0 +1,34 @@
+往左走也能留下平方吗？
+延长观察时间
+示意取左右各一个均方根距离，金色和蓝色箭头分别代表正、负的 Δx。用各自的长度作正方形，两块面积都等于 2Dt。从1秒到10秒，面积涨到10倍，图上能用尺量的边长只从1.32微米涨到4.18微米。
+===画面===
+const seconds = 1 + 9*t
+const eta = 0.001
+const a = 0.25e-6
+const temperature = 298
+const d = 1.380649e-23 * temperature / (6*pi*eta*a)
+const variance = 2*d*seconds*1e12
+const rms = sqrt(variance)
+const side = 36*rms
+const top = 212-side
+box(320-side,top,side,side,blue,0.13)
+box(320,top,side,side,gold,0.17)
+for(let i=1;i<6;i++){
+const gap = side*i/6
+line(320-side+gap,top,320-side+gap,212,blue,1,0.23)
+line(320+gap,top,320+gap,212,gold,1,0.32)
+line(320-side,top+gap,320,top+gap,blue,1,0.23)
+line(320,top+gap,320+side,top+gap,gold,1,0.32)
+}
+frame(320-side,top,side,side,blue,2)
+frame(320,top,side,side,gold,2)
+line(320-side,212,320-side,241,blue,1)
+line(320+side,212,320+side,241,gold,1)
+arrow(320,239,320-side,239,blue,3)
+arrow(320,239,320+side,239,gold,3)
+dot(320,239,3,ink)
+mark(320-side/2,265,"−Δx",blue)
+mark(320+side/2,265,"+Δx",ink)
+mark(320+side/2,top-18,"2Dt",ink)
+meter("均方位移",variance,2,"μm²",blue)
+meter("均方根",rms,2,"μm",gold)

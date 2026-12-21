@@ -1,0 +1,35 @@
+网眼撑大了，占比怎么变？
+撑开凝胶网眼
+蓝色立方网格圈出整片凝胶的体积V，金色小立方体示意分散在网里的聚合物合计占多少体积。吸水时金块大小固定，蓝网从5撑到10立方厘米，Vₚ始终是1立方厘米，所以Vₚ除以V从0.200降到0.100。
+===画面===
+const v=5+5*t
+const phi=1/v
+const s=72*pow(v,1/3)
+const x=320-0.71*s
+const y=251-0.125*s
+const dx=0.42*s
+const dy=0.25*s
+for(let i=0;i<5;i++){
+const u=i/4
+line(x+u*s,y,x+u*s,y-s,blue,1.4,0.66)
+line(x,y-u*s,x+s,y-u*s,blue,1.4,0.66)
+line(x+s+u*dx,y-u*dy,x+s+u*dx,y-s-u*dy,blue,1.4,0.66)
+line(x+s,y-u*s,x+s+dx,y-u*s-dy,blue,1.4,0.66)
+line(x+u*s,y-s,x+u*s+dx,y-s-dy,blue,1.4,0.66)
+line(x+u*dx,y-s-u*dy,x+s+u*dx,y-s-u*dy,blue,1.4,0.66)
+}
+frame(x,y-s,s,s,blue,2)
+line(x+dx,y-s-dy,x+s+dx,y-s-dy,blue,2)
+line(x+s+dx,y-s-dy,x+s+dx,y-dy,blue,2)
+box(x+1,y-72,71,71,gold,0.82,3)
+line(x,y-72,x+30.24,y-90,gold,2.5)
+line(x+30.24,y-90,x+102.24,y-90,gold,2.5)
+line(x+72,y-72,x+102.24,y-90,gold,2.5)
+line(x+102.24,y-90,x+102.24,y-18,gold,2.5)
+line(x+72,y,x+102.24,y-18,gold,2.5)
+line(x-14,y-35,x-46,y-35,gold,1.5)
+mark(x-67,y-35,"Vₚ",gold)
+line(x+s+dx+10,y-s/2-dy,x+s+dx+39,y-s/2-dy,blue,1.5)
+mark(x+s+dx+58,y-s/2-dy,"V",blue)
+meter("总体积",v,2,"cm³",blue)
+meter("体积分数",phi,3,"1",gold)

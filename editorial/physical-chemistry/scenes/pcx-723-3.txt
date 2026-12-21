@@ -1,0 +1,34 @@
+金段占紫色尺子几成？
+收窄成核窗口
+都在第12分钟量，窗口从第2至6分钟收紧到第3至5分钟。左右两粒的半径向中间靠拢，金段 Δa 从0.40微米缩到0.20微米。紫尺 ā 始终是1.00微米，金段除以这把尺，就从40%降到20%。
+===画面===
+const window=4-2*t
+const mean=0.20+0.10*(12-4)
+const gap=0.10*window
+const early=mean+gap/2
+const late=mean-gap/2
+const y=104
+for(let i=0;i<3;i++){
+const x=126+194*i
+const r=55*(i==0?early:i==1?mean:late)
+const c=i==0?blue:i==1?violet:aqua
+oval(x,y,r,r,c,0.14)
+ring(x,y,r,c,3)
+line(x,y,x+r,y,c,3)
+dot(x,y,3.5,c)
+}
+const start=194
+const scale=244
+const left=start+scale*late
+const right=start+scale*early
+line(start,218,start+scale*mean,218,violet,6)
+line(start,210,start,226,violet,2)
+line(start+scale*mean,210,start+scale*mean,226,violet,2)
+mark(start-26,218,"ā",violet)
+dash(start+scale*mean,226,start+scale*mean,263,muted,1)
+line(left,260,right,260,gold,6)
+line(left,252,left,268,aqua,2)
+line(right,252,right,268,blue,2)
+mark(right+31,260,"Δa",ink)
+meter("半径差",gap,2,"微米",gold)
+meter("相对宽度",100*gap/mean,0,"%",violet)

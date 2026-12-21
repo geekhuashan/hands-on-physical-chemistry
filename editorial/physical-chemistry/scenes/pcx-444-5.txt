@@ -1,0 +1,32 @@
+两头同降为何宽度不变？
+平移稳定窗口
+蓝色下沿与青色上沿夹住同一片窗口，右侧紫色卡尺随它们一起下滑。pH从四到七，两沿都下降约0.177伏，卡尺仍量得1.229伏。相减时，式中上沿的−S乘pH与下沿带来的正项恰好抵消。
+===画面===
+const p=4+3*t;
+const S=0.05916;
+const h=-S*p;
+const o=1.229-S*p;
+const yh=190-140*h;
+const yo=190-140*o;
+const w=o-h;
+dash(90,190,490,190,faint,2);
+box(145,yo,310,yh-yo,aqua,0.10);
+line(145,yo,455,yo,aqua,4);
+line(145,yh,455,yh,blue,4);
+line(145,yo,165,yo-10,aqua,2);
+line(455,yo,475,yo-10,aqua,2);
+line(165,yo-10,475,yo-10,aqua,2);
+line(145,yh,165,yh-10,blue,2);
+line(455,yh,475,yh-10,blue,2);
+dash(475,yo,535,yo,muted,2);
+dash(475,yh,535,yh,muted,2);
+line(530,yo,530,yh,violet,3);
+line(517,yo,543,yo,violet,3);
+line(517,yh,543,yh,violet,3);
+mark(105,yo,"O₂",aqua);
+mark(105,yh,"H₂",blue);
+mark(566,(yo+yh)/2,"Δφ",violet);
+arrow(285,yo+22,285,yo+48,gold,3);
+arrow(285,yh-48,285,yh-22,gold,3);
+meter("氧线电势",o,3,"V",aqua);
+meter("窗口宽度",w,3,"V",violet);

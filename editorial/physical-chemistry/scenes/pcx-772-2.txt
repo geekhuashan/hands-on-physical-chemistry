@@ -1,0 +1,32 @@
+谷底抵消的是哪两个变化？
+移动取样尺寸
+纵轴fₘ是模型自由能除以热能。蓝箭头表示撑开一点时伸展项的增加，红箭头表示拥挤项的减少。尺寸移到约180纳米时，两项斜率大小相等、符号相反，金色切线在谷底放平。
+===画面===
+const R=160+100*t;
+const A=2*R/10000;
+const B=-37500000/pow(R,4);
+const S=A+B;
+const X=100+3*(R-140);
+const Y=250-22*(R*R/10000+12500000/pow(R,3));
+line(75,250,555,250,muted,1.5)
+arrow(75,250,75,35,muted,1.5)
+mark(575,250,"R",muted)
+mark(48,39,"fₘ",muted)
+for(let i=0;i<70;i++){
+const r=140+2*i;
+const rr=r+2;
+const y=250-22*(r*r/10000+12500000/pow(r,3));
+const yy=250-22*(rr*rr/10000+12500000/pow(rr,3));
+line(100+3*(r-140),y,100+3*(rr-140),yy,ink,2.5)
+}
+dash(X,250,X,Y,faint,1.5)
+dash(75,Y,X,Y,faint,1.5)
+line(X-48,Y+352*S,X+48,Y-352*S,gold,3)
+arrow(X,Y,X+36,Y-264*A,blue,3)
+arrow(X,Y,X+36,Y-264*B,red,3)
+dot(X,Y,5,gold)
+mark(X+61,Y-264*A-12,"+",blue)
+mark(X+61,Y-264*B+12,"−",red)
+line(X-4,250,X+4,250,ink,2)
+meter("伸展斜率",A,3,"nm⁻¹",blue)
+meter("拥挤斜率",B,3,"nm⁻¹",red)

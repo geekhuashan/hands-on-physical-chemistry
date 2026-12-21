@@ -1,0 +1,30 @@
+电荷拉远一倍，能量差多少？
+拉开两电荷
+蓝色圆片各带一个元电荷e，分子里的e²就来自这两个e相乘。金色线段是分母里的间距，从a₀拉到2a₀时，分子和其他常数都没动，能量大小就从1 Eₕ降到0.5 Eₕ。
+===画面===
+const r = 1 + t
+const x = 278 + 226 * t
+const gap = x - 52
+dash(52,144,582,144,faint,1)
+oval(52,145,23,23,blue,0.14)
+ring(52,145,23,blue,2)
+line(45,145,59,145,blue,2)
+line(52,138,52,152,blue,2)
+oval(x,145,23,23,blue,0.14)
+ring(x,145,23,blue,2)
+line(x-7,145,x+7,145,blue,2)
+line(x,138,x,152,blue,2)
+mark(52,92,"e",ink)
+mark(x,92,"e",ink)
+dash(52,172,52,246,muted,1)
+dash(x,172,x,206,muted,1)
+line(52,201,x,201,gold,3)
+line(52,195,52,207,gold,2)
+line(x,195,x,207,gold,2)
+mark(52+gap/2,177,"r",ink)
+line(52,246,278,246,muted,2)
+line(52,241,52,251,muted,2)
+line(278,241,278,251,muted,2)
+mark(165,268,"a₀",ink)
+meter("电荷间距",r,2,"a₀",blue)
+meter("能量大小",1/r,3,"Eₕ",gold)

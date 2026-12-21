@@ -1,0 +1,77 @@
+探测器晚响十微秒，动能少算多少？
+长管0.500米
+短管0.100米
+两门计时|蓝色粒子从左门出发，经过右门时走完全程，两门间距就是用来测速的路程。|L=vt
+由时求速|青色光点亮起时，左边计时恰好走完真实飞行时间，用门距除以这段时间就得到速度。|v=\frac{L}{t}
+晚报少算|粒子抵达后，金点沿曲线向右下移，把晚报时间也算进去，右侧动能读数就会偏低。|E_k=\frac{mL^2}{2t^2}
+假设粒子在稀薄管内以每秒五百米匀速飞行，示意图放慢过程，长管飞行耗时一毫秒，晚报十微秒会让动能少算约百分之一点九七。
+分子飞行管
+计时与动能
+推进计时
+===画面===
+const flightLength = k===0 ? 0.500 : 0.100;
+const mass = 4.65e-26, speed = 500, flightTime = flightLength/speed;
+const flightProgress = clip(t/0.60), delayProgress = ease(t,0.60,0.94);
+const delay = 10e-6*delayProgress, clockTime = flightTime*flightProgress+delay;
+const trueEnergy = mass*speed*speed/2, inferredEnergy = mass*pow(flightLength/(flightTime+delay),2)/2;
+const sourceX = 47, detectorX = sourceX+420*flightLength, beamY = 144;
+const particleX = lerp(sourceX,detectorX,flightProgress), arrived = flightProgress>=1;
+const axisX = 385, axisY = 245, baseY = 69, scaleY = 1430, span = 205, maxDelay = 12e-6;
+const graphX = axisX+span*delay/maxDelay, graphY = baseY+scaleY*(1-inferredEnergy/trueEnergy);
+const tangentY = baseY+scaleY*2*delay/flightTime, comparison = ease(t,0.60,0.72);
+box(20,18,274,264,faint,0.11,14);
+box(348,18,272,264,faint,0.11,14);
+line(36,207,278,207,muted,3,0.55);
+box(37,109,detectorX-sourceX+34,70,blue,0.11,12);
+frame(37,109,detectorX-sourceX+34,70,muted,2,0.85,12);
+line(48,118,detectorX+17,118,blue,2,0.48);
+line(48,170,detectorX+17,170,blue,2,0.48);
+for(let i=0;i<21;i++){
+const tickX = sourceX+10.5*i;
+if(tickX<=detectorX){
+line(tickX,188,tickX,i%4===0 ? 199 : 194,muted,1.4,0.82);
+}
+}
+line(sourceX,188,detectorX,188,muted,1,0.52);
+box(sourceX-9,124,13,40,blue,0.68,4);
+line(sourceX+4,131,sourceX+4,157,aqua,2,0.7);
+box(detectorX,119,15,50,muted,0.42,4);
+oval(detectorX,beamY,4,17,arrived ? aqua : blue,0.91);
+dash(sourceX+5,beamY,detectorX-5,beamY,muted,1,0.45);
+ring(sourceX,beamY,7,blue,1.5,0.7);
+line(sourceX,beamY,particleX,beamY,aqua,2,0.63);
+dot(particleX,beamY,10,aqua,0.22);
+dot(particleX,beamY,4,aqua,1);
+line(detectorX+10,119,detectorX+10,84,muted,2,0.7);
+line(detectorX+10,84,222,84,muted,2,0.7);
+box(200,50,77,34,blue,0.15,6);
+frame(200,50,77,34,muted,1.5,0.85,6);
+dot(211,67,3,delayProgress>=1 ? gold : muted,1);
+box(220,64,47,6,faint,0.65,3);
+if(delayProgress>0){
+box(220,64,47*delayProgress,6,gold,0.9,3);
+}
+for(let i=0;i<5;i++){
+const gridY = baseY+i*36;
+line(axisX,gridY,590,gridY,faint,1,0.55);
+}
+arrow(axisX,axisY,601,axisY,muted,1.5,0.9);
+arrow(axisX,axisY,axisX,43,muted,1.5,0.9);
+mark(368,51,"Eₖ",ink);
+mark(598,264,"δt",ink);
+dash(axisX,baseY,590,baseY,aqua,1.2,0.45);
+for(let i=0;i<60;i++){
+const a = i/60, b = (i+1)/60;
+const yA = baseY+scaleY*(1-pow(flightTime/(flightTime+a*maxDelay),2));
+const yB = baseY+scaleY*(1-pow(flightTime/(flightTime+b*maxDelay),2));
+line(axisX+span*a,yA,axisX+span*b,yB,blue,2.4,0.9);
+}
+dash(axisX,baseY,axisX+span*0.91,baseY+scaleY*2*maxDelay*0.91/flightTime,violet,1.5,0.78*comparison);
+dash(graphX,graphY,graphX,axisY,muted,1.2,0.8);
+dash(axisX,graphY,graphX,graphY,gold,1.2,0.55*comparison);
+line(graphX,baseY,graphX,graphY,red,2.1,0.8*comparison);
+ring(graphX,tangentY,3,violet,1.5,comparison);
+ring(axisX,baseY,7,aqua,1.5,0.9);
+dot(graphX,graphY,4.5,gold,1);
+meter("计时",clockTime*1000,3,"ms",blue);
+meter("推算动能",inferredEnergy*1e21,2,"zJ",gold);

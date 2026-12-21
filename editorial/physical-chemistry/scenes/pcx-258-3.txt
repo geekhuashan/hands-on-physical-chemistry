@@ -1,0 +1,40 @@
+多出的碳要换多少材料？
+等重换入渗碳体
+示意中，上面每换入一块紫色渗碳体，就扣掉等重的蓝色铁素体。下方金段按每克换料多出的wθ−wα增长。补足红线所示的0.00738克碳时，金段总量除以每克增量，得到fθ约为0.111。
+===画面===
+const ferriteCarbon=0.00022
+const cementiteCarbon=0.0667
+const steelCarbon=0.0076
+const surplus=steelCarbon-ferriteCarbon
+const gain=cementiteCarbon-ferriteCarbon
+const replaced=t*surplus/gain
+const added=replaced*gain
+const blockLeft=90
+const blockWidth=460
+const seam=blockLeft+blockWidth*replaced
+const carbonScale=blockWidth/steelCarbon
+const baseline=blockLeft+carbonScale*ferriteCarbon
+const carbonEdge=baseline+carbonScale*added
+const target=blockLeft+blockWidth
+box(blockLeft,67,blockWidth,70,blue,0.63,4)
+if(replaced>0){
+box(blockLeft,67,seam-blockLeft,70,violet,0.95)
+}
+frame(blockLeft,67,blockWidth,70,ink,2,0.72,4)
+line(seam,65,seam,139,gold,2)
+line(blockLeft,147,blockLeft,156,violet,1.5)
+line(blockLeft,156,seam,156,violet,1.5)
+mark(56,101,"fθ",violet)
+line(blockLeft,219,target,219,muted,1.5,0.65)
+box(blockLeft,198,baseline-blockLeft,21,blue,0.91)
+if(added>0){
+box(baseline,198,carbonEdge-baseline,21,gold,0.93)
+}
+dash(baseline,232,target,232,red,2)
+line(baseline,225,baseline,240,red,1.5)
+line(target,190,target,243,red,1.5)
+line(carbonEdge,193,carbonEdge,223,gold,2)
+mark(baseline,261,"wα",blue)
+mark(target,261,"wE",ink)
+meter("已换质量",replaced,3,"g",violet)
+meter("多装的碳",added,5,"g",gold)

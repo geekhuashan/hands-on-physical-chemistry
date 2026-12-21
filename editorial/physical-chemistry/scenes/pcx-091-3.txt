@@ -1,0 +1,32 @@
+升高两度，红柱多走多少？
+调高右杯水温
+从20℃的青线起算，金线每升高1℃就向上走0.8毫米。35℃时走了12毫米，加上青线下的10毫米，柱高就是22毫米。到37℃再走1.6毫米，停在23.6毫米。
+===画面===
+const temperature=20+17*t
+const height=10+0.8*(temperature-20)
+const base=246
+const start=base-8*10
+const left=base-8*22
+const top=base-8*height
+frame(279,40,28,210,ink,2,1,12)
+oval(293,248,20,17,ink)
+oval(293,248,17,14,red)
+line(293,248,293,top,red,8)
+dash(205,base,395,base,muted,2)
+dash(205,start,395,start,aqua,2)
+dash(144,left,480,left,blue,2,0.7)
+line(237,start,237,base,aqua,2)
+line(229,start,245,start,aqua,2)
+line(229,base,245,base,aqua,2)
+mark(205,206,"10",aqua)
+mark(123,left,"22",blue)
+line(307,top,479,top,gold,3)
+dot(479,top,5,gold)
+mark(517,top,"x_C",ink)
+if (start-top>2) {
+line(395,top,395,start,gold,2)
+line(387,start,403,start,gold,2)
+}
+mark(416,191,"kΔt",gold)
+meter("右杯温度",temperature,1,"℃",blue)
+meter("平衡柱高",height,1,"mm",gold)

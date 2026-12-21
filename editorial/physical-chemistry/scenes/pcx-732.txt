@@ -1,0 +1,74 @@
+色浆瓶肩的颗粒还剩底部的几成？
+半径20纳米
+半径40纳米
+沿瓶上探|从瓶底向上移动金色测量线，对照蓝色点群，看同样厚的一层里颗粒怎样变稀。|J=-D\frac{dn}{dz}-v_sn=0
+通量抵消|向上的青箭头表示扩散，向下的紫箭头表示沉降，代入两者的系数后阻力约去。|\frac{1}{n}\frac{dn}{dz}=-\frac{m_bg}{k_BT}
+读到瓶肩|沿高度累加相对降幅，跟着曲线上的金点读瓶肩浓度，再切换粒径看比例怎样变。|\frac{n(z)}{n(0)}=e^{-m_bgz/(k_BT)}
+假设稀色浆无对流且已达平衡，温度为298开尔文，密度差为每立方米1000千克，半径20纳米时一厘米处约为底部的45%。
+色浆瓶剖面
+平衡浓度曲线
+抬高测量线
+===画面===
+const a=k===0?20:40, mb=4*pi/3*pow(a/1000000000,3)*1000;
+const length=1000*1.38e-23*298/(mb*9.81), q=10/length, u=ease(t,0,0.94);
+const h=10*u, ratio=exp(-h/length), topY=70, baseY=250, span=baseY-topY;
+const y=baseY-span*u, axisX=377, plotW=195, px=axisX+plotW*ratio;
+box(20,18,274,264,faint,0.09,16);
+box(348,18,272,264,faint,0.09,16);
+box(94,29,85,20,muted,0.27,5);
+frame(94,29,85,20,muted,1.5,0.9,5);
+for(let i=0;i<10;i++){
+line(102+7.6*i,33,102+7.6*i,45,muted,1,0.55);
+}
+box(106,49,61,20,blue,0.08,3);
+line(106,49,106,59,muted,2);
+line(167,49,167,59,muted,2);
+line(106,59,69,70,muted,2);
+line(167,59,204,70,muted,2);
+box(69,70,135,188,blue,0.07,9);
+frame(69,70,135,188,muted,2,0.9,9);
+const bottomDensity=q/(1-exp(-q));
+for(let i=0;i<30;i++){
+const bandRatio=exp(-q*(1-(i+0.5)/30)), bandY=topY+6*i;
+box(73,bandY,127,6,blue,0.38*bottomDensity*bandRatio/6.5);
+}
+line(75,70,198,70,aqua,1.5,0.68);
+line(77,250,195,250,blue,2,0.48);
+for(let i=0;i<66;i++){
+const rank=(i+0.5+0.35*sin(12*t+2.4*i))/66;
+const heightFraction=-log(1-rank*(1-exp(-q)))/q;
+const lane=i*29-67*floor(i*29/67);
+const cx=79+1.72*lane+2.2*sin(14*t+i*2.1), cy=baseY-span*heightFraction;
+dot(cx,cy,k===0?1.35:2.05,blue,0.79);
+}
+for(let i=0;i<6;i++){
+const tickY=baseY-i*36;
+line(56,tickY,65,tickY,muted,1.3,0.8);
+dash(axisX,tickY,590,tickY,faint,1,0.56);
+}
+dash(48,y,217,y,gold,1.6,0.95);
+dot(52,y,3.2,gold);
+const flux=ease(t,0.29,0.43), arrowY=max(93,min(225,y)), arrowSize=20+15*sqrt(ratio);
+arrow(238,arrowY+arrowSize/2,238,arrowY-arrowSize/2,aqua,3,flux);
+arrow(263,arrowY-arrowSize/2,263,arrowY+arrowSize/2,violet,3,flux);
+arrow(axisX,baseY,axisX,52,muted,1.6);
+arrow(axisX,baseY,597,baseY,muted,1.6);
+mark(375,39,"z",ink);
+mark(592,269,"r",ink);
+dash(axisX+plotW,baseY,axisX+plotW,topY,muted,1.2,0.48);
+for(let i=0;i<60;i++){
+const s0=i/60, s1=(i+1)/60, live=min(s1,u);
+const x0=axisX+plotW*exp(-q*s0), x1=axisX+plotW*exp(-q*s1);
+line(x0,baseY-span*s0,x1,baseY-span*s1,blue,2,0.53);
+if(live>s0){
+const xLive=axisX+plotW*exp(-q*live);
+line(x0,baseY-span*s0,xLive,baseY-span*live,aqua,2.8);
+}
+}
+dash(axisX,y,px,y,gold,1,0.75);
+dash(px,y,px,baseY,gold,1,0.65);
+ring(axisX+plotW,baseY,4.3,aqua,1.4);
+ring(px,y,7,gold,1.3,0.58);
+dot(px,y,3.5,gold);
+meter("离底高度",h,2,"mm",blue);
+meter("底部占比",100*ratio,2,"%",blue);

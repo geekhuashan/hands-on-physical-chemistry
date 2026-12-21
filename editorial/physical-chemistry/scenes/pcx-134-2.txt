@@ -1,0 +1,33 @@
+取对数怎么把乘法变加法？
+增加左块分子
+每格代表一个分子，格宽等于一点五的自然对数。左块逐步增至三格，右块保持两格。独立样品的估计排法数相乘，取对数后格宽相加，再乘玻尔兹曼常数就得到总残余构型熵。
+===画面===
+const n = 1+min(2,floor(3*t))
+const total = n+2
+const cell = 68
+const gap = 60*(1-t)
+const left = (640-total*cell-gap)/2
+const right = left+n*cell+gap
+const end = right+2*cell
+for(let i=0;i<6;i++){
+if(i<total){
+const x = i<n ? left+i*cell : right+(i-n)*cell
+const c = i<n ? blue : aqua
+box(x+2,104,64,78,c,0.19,8)
+frame(x+2,104,64,78,c,2,0.85,8)
+line(x+10,115,x+54,115,c,2,0.45)
+line(x+50,173,x+58,165,c,2,0.55)
+dot(x+34,143,11,c)
+oval(x+31,140,4,3,ink,0.2)
+line(left+i*cell,225,left+i*cell,235,violet,2)
+}
+}
+mark(left+n*cell/2,72,"N₁",blue)
+mark(right+cell,72,"N₂",ink)
+dash(left,188,left,224,muted,1)
+dash(end,188,left+total*cell,224,muted,1)
+line(left,230,left+total*cell,230,violet,3)
+line(left+total*cell,225,left+total*cell,235,violet,2)
+mark(left+total*cell/2,263,"lnΩ",violet)
+meter("分子总数",total,0,"个",blue)
+meter("残余熵",1.380649*total*log(1.5),2,"10⁻²³ J/K",blue)

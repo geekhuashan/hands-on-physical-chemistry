@@ -1,0 +1,35 @@
+把时间截短，斜率怎么看？
+缩短取样时间
+沿用后文的假设算例。蓝线是探针温度T，金色斜线连着两次读数。把取样从4000秒缩到400秒，灰色横距和红色温降一起缩短。用带负号的温降除以秒数，斜线的斜率就越来越接近起点的瞬时速率。
+===画面===
+const span = lerp(4000,400,t)
+const change = exp(-0.5*span/20000)-1
+const x = 80+span*0.12
+const y = 62-change*1600
+line(80,238,584,238,muted)
+arrow(80,238,80,32,muted,2)
+arrow(567,238,591,238,muted,2)
+dash(80,62,560,62,faint,2)
+dash(80,214,560,214,faint,2)
+for(let i=0;i<40;i++){
+const s = i*100
+const next = s+100
+line(80+s*0.12,62+1600*(1-exp(-0.5*s/20000)),80+next*0.12,62+1600*(1-exp(-0.5*next/20000)),blue,4)
+}
+dash(x,y,x,238,muted)
+dash(x,y,x+20,y,muted)
+line(80,62,x,y,gold,3)
+line(x+20,62,x+20,y,red,3)
+line(x+15,62,x+25,62,red,2)
+line(x+15,y,x+25,y,red,2)
+line(80,254,x,254,muted,2)
+line(80,248,80,260,muted,2)
+line(x,248,x,260,muted,2)
+dot(80,62,5,blue)
+dot(x,y,5,gold)
+mark(51,43,"T",ink)
+mark(606,254,"t",ink)
+mark((80+x)/2,276,"Δt",muted)
+mark(x+45,(62+y)/2,"ΔT",red)
+meter("取样时长",span,0,"s",blue)
+meter("温度变化",change,3,"K",red)

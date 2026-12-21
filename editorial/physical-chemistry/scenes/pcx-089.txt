@@ -1,0 +1,74 @@
+硬币泡暖时，能级线非得升高吗？
+水温315 K
+水温330 K
+硬币升温|看杯底硬币旁的探头液柱升高，右侧两条横线固定，色条长度表示各态概率。|U=\sum_i p_iE_i
+概率换层|沿初态虚线看，底层青条缩短多少，顶层蓝条就伸长多少，再用层高给概率变化加权。|dU=\sum_i E_i\,dp_i
+算出吸热|拖到末端，顶层金色段留下高态概率净增量，乘以两层能量差就是单元净吸热。|Q=\varepsilon(p_{\mathrm h,2}-p_{\mathrm h,1})
+示意两态单元与恒温水弱耦合，约束固定且忽略热膨胀，假设升温时近似热平衡，三百一十五开尔文时单元净吸热约零点零三九仄焦。
+杯底硬币
+两态占据
+给硬币加温
+===画面===
+const warm=ease(t,0,0.93), bath=k===0?315:330, temp=lerp(300,bath,warm);
+const gap=4.14e-21, boltz=1.38e-23, p0=1/(1+exp(gap/(boltz*300))), p=1/(1+exp(gap/(boltz*temp))), gain=p-p0;
+const rise=(temp-300)/30, flow=(bath-temp)/30, colY=156-78*rise;
+const x0=386, span=224, hi=79, lo=233, highNow=x0+span*p, lowNow=x0+span*(1-p), highStart=x0+span*p0, lowStart=x0+span*(1-p0);
+const meanY=lerp(lo,hi,p), meanStart=lerp(lo,hi,p0);
+box(50,94,204,162,blue,0.22,19);
+oval(152,94,101,12,blue,0.27);
+oval(152,94,101,12,aqua,0.10+0.09*k);
+arc(72,232,23,0.5*pi,pi,muted,3,0.8);
+arc(232,232,23,0,0.5*pi,muted,3,0.8);
+line(49,54,49,232,muted,3,0.9);
+line(255,54,255,232,muted,3,0.9);
+line(72,255,232,255,muted,3,0.9);
+oval(152,55,103,14,muted,0.29);
+oval(152,54,98,10,blue,0.22);
+line(59,98,113,101,aqua,1,0.67);
+line(190,101,245,98,aqua,1,0.67);
+oval(151,245,70,8,faint,0.62);
+oval(151,224,65,20,gold,0.58);
+box(86,210,130,14,gold,0.72);
+for(let i=0;i<17;i++){
+const ribX=92+7.4*i, ribY=224+16*sqrt(1-pow((ribX-151)/65,2));
+line(ribX,ribY-10,ribX,ribY-3,ink,1,0.34);
+}
+oval(151,209,65,20,gold,0.94);
+oval(151,209,55,15,red,0.26);
+oval(151,209,52,13,gold,0.80);
+oval(151,209,33,8,ink,0.20+0.25*rise);
+for(let i=0;i<3;i++){
+const heatX=96+29*i, heatY=148+7*sin(6*pi*t+1.4*i);
+arrow(heatX,heatY,heatX+5,heatY+29,gold,2,0.84*flow);
+}
+line(170,207,196,194,ink,2,0.78);
+line(196,194,208,170,ink,2,0.78);
+dot(170,207,5,ink,0.94);
+box(199,65,19,111,faint,0.79,9);
+frame(199,65,19,111,muted,1.5,0.88,9);
+box(206,colY,5,13+156-colY,gold,1,2);
+dot(208.5,168,6,gold);
+for(let i=0;i<7;i++){
+const tickY=78+13*i;
+line(219,tickY,225,tickY,muted,1,0.85);
+}
+arrow(372,253,372,49,muted,1.5,0.9);
+mark(371,35,"E",ink);
+line(x0,hi,611,hi,blue,2,0.86);
+line(x0,lo,611,lo,aqua,2,0.86);
+frame(x0,hi-9,span*p0,9,muted,1,0.65,2);
+frame(x0,lo-9,span*(1-p0),9,muted,1,0.65,2);
+box(x0,hi-9,span*p,9,blue,0.90,2);
+box(x0,lo-9,span*(1-p),9,aqua,0.84,2);
+if(gain>0){
+box(highStart,hi-9,span*gain,9,gold,1);
+box(lowNow,lo-9,span*gain,9,red,0.8);
+}
+dash(highStart,hi-21,highStart,hi+10,muted,1,0.95);
+dash(lowStart,lo-21,lowStart,lo+10,muted,1,0.95);
+dash(380,meanStart,610,meanStart,muted,1,0.65);
+line(388,meanY,599,meanY,gold,2,0.88);
+dot(599,meanY,4,gold);
+mark(608,meanY-16,"U",gold);
+meter("币温",temp,1,"K",blue);
+meter("净吸热",gap*gain*1e21,4,"zJ",blue);

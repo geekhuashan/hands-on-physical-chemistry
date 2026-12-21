@@ -1,0 +1,35 @@
+为什么每段都乘同一个数？
+拉长静置时间
+五格是2毫米粗纹的等时间间隔快照，蓝纹和金纹的反差与箭头长度都显示幅度ε。拖到44秒，每隔11秒拍一格，下一格保留前一格约78%的幅度。四次相乘约剩37%，因为每经过相同的时间，幅度都乘以同一比例。
+===画面===
+const seconds=44*t
+const q=2*pi/0.002
+const decay=2.3e-9*q*q
+const remaining=exp(-decay*seconds)
+frame(42,74,563,153,muted,2,0.7,10)
+arrow(28,122,28,78,muted,2)
+mark(28,49,"ε",muted)
+mark(96,49,"ε₀",blue)
+for(let i=0;i<5;i++){
+const px=48+112*i
+const sample=seconds*i/4
+const fraction=exp(-decay*sample)
+const amplitudeColor=i==4?gold:blue
+dash(px+5,122,px+91,122,muted,1,0.65)
+arrow(px+48,122,px+48,122-39*fraction,amplitudeColor,3)
+box(px,134,96,70,aqua,0.16,4)
+for(let j=0;j<32;j++){
+const wave=cos(2*pi*(j+0.5)/16)
+const contrast=fraction*abs(wave)
+box(px+3*j,138,3,62,wave>0?blue:gold,0.78*contrast)
+}
+frame(px,134,96,70,muted,1,0.65,4)
+dot(px+48,245,4,i==4?gold:muted)
+if(i<4){
+arrow(px+59,245,px+136,245,muted,2)
+}
+}
+mark(544,49,"ε",gold)
+mark(583,245,"t",muted)
+meter("静置时间",seconds,1,"s",blue)
+meter("剩余幅度",100*remaining,1,"%",gold)

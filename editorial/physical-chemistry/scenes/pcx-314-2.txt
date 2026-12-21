@@ -1,0 +1,30 @@
+两层同抬，为什么比值照旧？
+同抬两能级
+温度固定，两层各抬高一个能隙，紫箭头所示的能差始终不变。滑到末端时，每把椅子的青线都缩为原来的一半。两层椅数相同，算占据数之比时，共同的缩短因子和公共因子 C 都约掉了，上层仍是下层的一半。
+===画面===
+const d = 1.380649 * 300 * log(2) / 100
+const y1 = 220 - 76 * t
+const y2 = y1 - 76
+const w1 = exp(-t * log(2))
+const w2 = w1 / 2
+dash(80,220,562,220,faint,2)
+line(95,y1,476,y1,ink,3)
+line(95,y2,476,y2,ink,3)
+for(let i=0;i<8;i++){
+const upper = i >= 4
+const x = 112 + 91 * (upper ? i - 4 : i)
+const y = upper ? y2 : y1
+const w = upper ? w2 : w1
+line(x,y-31,x,y-3,ink,2)
+line(x,y-10,x+42,y-10,ink,2)
+line(x+39,y-10,x+39,y-3,ink,2)
+line(x+5,y-24,x+5+36*w,y-24,aqua,4)
+}
+dash(478,y1,531,y1,muted,1)
+dash(478,y2,531,y2,muted,1)
+arrow(520,y1-3,520,y2+3,violet,3)
+mark(568,(y1+y2)/2,"Δε",violet)
+mark(67,y1-11,"ε₁",ink)
+mark(67,y2-11,"ε₂",ink)
+meter("下层能量",t*d,2,"10⁻²¹ J",blue)
+meter("上层能量",(1+t)*d,2,"10⁻²¹ J",violet)

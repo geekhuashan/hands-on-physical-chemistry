@@ -1,0 +1,35 @@
+哪一段把负值拉回零？
+增加蓝色份额
+在 300 开尔文的理想稀溶液中，B 的份额从一半增至四分之三，Q 从 1 升到 3。紫箭头向左表示标准反应自由能，金箭头从紫箭头尖端向右补上组成修正。两段等长时，终点回到零线，体系达到平衡。
+===画面===
+const f=lerp(0.5,0.75,t)
+const q=f/(1-f)
+const rt=8.314*300
+const standard=-rt*log(3)
+const correction=rt*log(q)
+const total=standard+correction
+const zero=548
+const start=zero+standard*0.082
+const end=zero+total*0.082
+box(75,111,158,112,blue,0.13+0.56*f,12)
+oval(154,111,79,10,blue,0.16+0.5*f)
+frame(75,78,158,146,muted,2,1,13)
+frame(125,55,58,26,muted,2,1,5)
+line(129,67,179,67,muted,2)
+line(88,129,88,202,ink,2,0.22)
+mark(154,252,"B",blue)
+dash(zero,64,zero,224,muted,2)
+dash(start,111,start,171,muted,1)
+arrow(zero,103,start,103,violet,5)
+line(start,174,end,174,gold,5)
+if(end-start>12){
+arrow(start,174,end,174,gold,4)
+}
+dot(end,174,5,gold)
+line(end,184,end,206,red,2)
+line(end,206,zero,206,red,2)
+mark(433,76,"G°",violet)
+mark(431,147,"lnQ",gold)
+mark(zero,247,"0",ink)
+meter("反应商",q,2,"无量纲",blue)
+meter("反应自由能",total,0,"J/mol",red)

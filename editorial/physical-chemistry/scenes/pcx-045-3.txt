@@ -1,0 +1,35 @@
+每一步为何都要换分母？
+细分体积窄条
+为看清拼条，示意假设体积从500降到250毫升。蓝线高度是当步的1/V，金条越切越细，顶部红角越小。横向从右往左走，dV为负，所以累加得到负面积，趋近ln(V₂/V₁)，约−0.693。
+===画面===
+const n=4+floor(16*t);
+const step=250/n;
+const sum=0;
+dash(120,65,550,65,faint,1);
+arrow(80,255,565,255,muted,2);
+arrow(80,255,80,30,muted,2);
+mark(583,255,"V",muted);
+mark(80,18,"1/V",muted);
+for(let i=0;i<20;i++){
+if(i<n){
+const v=250+i*step;
+const x=120+(v-250)*1.6;
+const w=step*1.6;
+const h=47500/v;
+box(x,255-h,w,h,gold,0.24);
+frame(x,255-h,w,h,gold,1,0.8);
+line(x,255-h,x+w,255-h,red,2);
+}
+}
+for(let i=0;i<80;i++){
+const v=250+i*250/80;
+const u=250+(i+1)*250/80;
+line(120+(v-250)*1.6,255-47500/v,120+(u-250)*1.6,255-47500/u,blue,3);
+}
+dash(120,65,120,255,muted,1);
+dash(520,160,520,255,muted,1);
+mark(120,278,"V₂",ink);
+mark(520,278,"V₁",ink);
+arrow(455,225,195,225,red,3);
+meter("窄条宽度",step,2,"mL",gold);
+meter("对数比",log(250/500),3,"",blue);

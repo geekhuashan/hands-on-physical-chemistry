@@ -1,0 +1,77 @@
+加水后每摩尔盐反而更导电吗？
+终点1毫摩尔每升
+终点0.25mM
+探头入水|探头下方的液面随加水升高，左表读数逐渐下降，把电导率除以每立方厘米的盐量。|\Lambda_m=\frac{1000\kappa}{c}
+离子拖曳|青色离子氛的中心落在钠离子左侧，青箭头指向反向水流，两种拖曳的减量都随浓度平方根缩小。|\Lambda_m=\Lambda_m^\infty-(a+b\Lambda_m^\infty)\sqrt{c/c^\circ}
+读数分岔|右图金点沿斜线向左上移动，右表的摩尔电导率升高，乘回更小的浓度后左表仍下降。|\kappa=\frac{c\Lambda_m}{1000}
+假设盐量固定且在二十五摄氏度下加水至四倍体积，离子氛为放大示意，终点为零点二五毫摩尔每升时电导率约三十一点三微西门子每厘米。
+盐水与探头
+摩尔电导率
+慢慢加水
+===画面===
+const u=ease(t,0,0.93), volume=1+3*u, end=k===0?0.001:0.00025, start=4*end, c=start/volume, q=sqrt(c), q0=sqrt(start);
+const limit=126.45, slope=60.2+0.229*limit, lambda=limit-slope*q;
+const waterY=257-40*volume, firstY=217, cloudR=16+0.46/q, lag=3+110*q, drift=8*sin(2*pi*u), ionX=160+drift, ionY=(waterY+257)/2;
+const xAxis=389, yAxis=247, xScale=3100, yScale=31, yTop=49, pointX=xAxis+xScale*q, pointY=yTop+yScale*slope*q, startX=xAxis+xScale*q0, startY=yTop+yScale*slope*q0;
+line(321,28,321,272,faint,1);
+box(38,93,236,164,blue,0.06,13);
+box(41,waterY,230,257-waterY,blue,0.19,7);
+line(43,waterY,269,waterY,aqua,2,0.85);
+dash(43,firstY,269,firstY,ink,1,0.32);
+frame(38,93,236,164,muted,2,13);
+for(let i=0;i<7;i++){
+const tickY=95+19*i;
+line(40,tickY,i%2===0?56:50,tickY,muted,1,0.68);
+}
+box(128,24,55,39,muted,0.9,9);
+box(135,31,41,16,blue,0.32,4);
+line(143,39,169,39,aqua,2,0.8);
+box(141,59,29,63,muted,1,5);
+box(145,63,21,54,ink,0.12,4);
+box(123,106,10,141,ink,0.72,4);
+box(181,106,10,141,ink,0.72,4);
+line(128,111,145,111,muted,3);
+line(168,111,186,111,muted,3);
+line(128,127,128,241,red,3,0.85);
+line(186,127,186,241,blue,3,0.85);
+line(121,117,135,117,red,2);
+line(128,110,128,124,red,2);
+line(179,117,193,117,blue,2);
+if(u<0.995){
+const dropY=47+(waterY-55)*((t*8)%1);
+oval(235,dropY,3,6,aqua,0.9);
+arrow(250,38,250,74,aqua,1.5,0.55);
+}
+oval(ionX-lag,ionY,cloudR*0.88,cloudR*0.58,aqua,0.07);
+oval(ionX-lag,ionY,cloudR*0.69,cloudR*0.43,aqua,0.13);
+oval(ionX-lag,ionY,cloudR*0.45,cloudR*0.27,aqua,0.18);
+dot(ionX-lag,ionY,2.7,aqua,0.94);
+dot(ionX,ionY,6.5,gold);
+line(ionX-3,ionY,ionX+3,ionY,ink,1.3);
+line(ionX,ionY-3,ionX,ionY+3,ink,1.3);
+arrow(ionX+10,ionY-12,ionX+38,ionY-12,gold,2);
+arrow(ionX-11,ionY+18,ionX-29-95*q,ionY+18,aqua,2);
+arrow(ionX-8,ionY-20,ionX-13-110*q,ionY-20,violet,1.8);
+for(let i=0;i<5;i++){
+const gridY=yTop+45*i;
+line(xAxis,gridY,603,gridY,faint,1,0.68);
+}
+for(let i=1;i<5;i++){
+const gridX=xAxis+48*i;
+line(gridX,yTop,gridX,yAxis,faint,1,0.68);
+}
+arrow(xAxis,yAxis,605,yAxis,muted,1.7);
+arrow(xAxis,yAxis,xAxis,32,muted,1.7);
+mark(369,38,"Λₘ",ink);
+mark(586,269,"√c",ink);
+line(xAxis,yTop,xAxis+xScale*0.067,yTop+yScale*slope*0.067,blue,2,0.68);
+dot(xAxis,yTop,3.4,aqua);
+dash(startX,startY,startX,yAxis,muted,1,0.46);
+dash(xAxis,startY,startX,startY,muted,1,0.46);
+line(startX,startY,pointX,pointY,aqua,4,0.9);
+dash(pointX,pointY,pointX,yAxis,gold,1.2,0.72);
+dash(xAxis,pointY,pointX,pointY,gold,1.2,0.72);
+ring(startX,startY,6,ink,1.4,0.8);
+dot(pointX,pointY,4.8,gold);
+meter("电导率",1000*c*lambda,1,"μS/cm",blue);
+meter("摩尔电导",lambda,2,"S·cm²/mol",blue);

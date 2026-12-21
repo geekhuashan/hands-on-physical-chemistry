@@ -1,0 +1,33 @@
+为什么酸前面要乘二？
+增加通电量
+每格产物下方都有一枚金片，记下共同走过的第一步。最下排青片的宽度按格内酸所占的比例变化，记下酸多走的一步。把金片和青片的宽度加起来，酸的那一份就计了两次。
+===画面===
+const acid=0.20+0.30*t
+const aldehyde=1-acid
+const split=82+480*aldehyde
+const steps=1+acid
+box(66,54,512,188,faint,1,14)
+line(71,114,573,114,muted,2)
+line(71,185,573,185,muted,2)
+box(82,68,480*aldehyde,28,blue,0.72)
+box(split,68,480*acid,28,aqua,0.80)
+line(split,68,split,96,ink,2)
+for(let i=0;i<10;i++){
+const x=82+48*i
+const extra=42*clip((x+48-split)/48)
+const cut=x+42-extra
+line(x+21,98,x+21,136,muted,1,0.63)
+box(x,137,42,24,gold,0.86,5)
+line(x+9,144,x+33,144,ink,1,0.35)
+if(extra>0){
+line(cut+extra/2,164,cut+extra/2,197,aqua,2,0.62)
+box(cut,199,extra,24,aqua,0.80,min(4,extra/2))
+}
+if(i>0){
+line(x,68,x,96,ink,1,0.23)
+}
+}
+mark(41,149,"1",ink)
+mark(41,211,"2",ink)
+meter("累计电量",2*96485*steps/1000,1,"C",gold)
+meter("步数折算",steps,2,"mmol",blue)

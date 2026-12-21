@@ -1,0 +1,32 @@
+水量不同，甲乙比例怎么还相同？
+拉开两层组成
+三角形三个顶点代表纯甲、纯乙和纯水。蓝点与金点沿纯水顶点引出的中线拉开，两层的水摩尔份额逐渐拉开。对每个点，两条虚线是到两条斜边的垂线，长度相等，对应层内甲乙等摩尔，两层的甲乙摩尔比都为一。
+===画面===
+const ua=0.35-0.1*t;
+const ub=0.65+0.1*t;
+const top=44;
+const height=216;
+const bottom=top+height;
+const half=height/sqrt(3);
+const ya=top+height*ua;
+const yb=top+height*ub;
+const pa=height*height*ua/(half*half+height*height);
+const pb=height*height*ub/(half*half+height*height);
+line(320,top,320-half,bottom,ink,2)
+line(320-half,bottom,320+half,bottom,ink,2)
+line(320+half,bottom,320,top,ink,2)
+dash(320,top,320,bottom,muted,1)
+mark(320,23,"C",ink)
+mark(296-half,266,"A",ink)
+mark(344+half,266,"B",ink)
+line(320,ya,320,yb,violet,5,0.5)
+dash(320,ya,320-half*pa,top+height*pa,blue,2)
+dash(320,ya,320+half*pa,top+height*pa,blue,2)
+dash(320,yb,320-half*pb,top+height*pb,gold,2)
+dash(320,yb,320+half*pb,top+height*pb,gold,2)
+dot(320,ya,7,blue)
+dot(320,yb,7,gold)
+mark(352,ya+12,"α",blue)
+mark(352,yb+12,"β",gold)
+meter("α层水份额",1-ua,2,"1",blue)
+meter("β层水份额",1-ub,2,"1",gold)

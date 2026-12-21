@@ -1,0 +1,79 @@
+把水汽抽走，冰盘会变轻吗？
+抽至20帕
+调回103帕
+冰盘失水|看罩底蓝色冰层和上方水汽，滑动时改变冰面附近的水汽分压，虚线保留起始冰面。|T=253.15\,\mathrm{K}
+找平衡点|右图灰色横线表示冰与水汽化学势相等，沿曲线向左走，气相化学势随分压降低。|\mu_s=\mu_g^\circ+RT\ln(p_{\rm sub}/p^\circ)
+算升华差|用气相化学势减去冰的化学势，琥珀点低于零线时冰净失水，回到零线时净升华停止。|\Delta G_m=\Delta_{\mathrm{sub}}G_m=RT\ln(p_w/p_{\rm sub})
+假设纯冰恒温零下二十摄氏度，水汽分压降到20帕时每摩尔升华自由能约为负3.45千焦，冰层厚度变化为示意。
+冰盘与水汽
+升华自由能
+调节水汽分压
+===画面===
+const u=ease(t,0,0.94),base=103,temp=253.15,pw=k===0?lerp(base,20,u):lerp(20,base,u),rt=8.314*temp/1000,dg=rt*log(pw/base);
+const loss=k===0?u*u/4:1/4+u/2-u*u/4,top=170+76*loss;
+const x0=380,y0=252,xScale=2.36,yScale=47,zero=57,px=x0+(pw-15)*xScale,py=zero-dg*yScale,ex=x0+(base-15)*xScale;
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.48);
+box(44,240,230,18,muted,0.26,7);
+frame(44,240,230,18,muted,1.5,0.85,7);
+line(84,258,234,258,ink,1,0.24);
+box(57,57,204,183,blue,0.08,29);
+frame(57,57,204,183,muted,2.5,0.9,29);
+line(67,89,67,213,ink,1.5,0.25);
+line(251,91,251,213,ink,1.5,0.17);
+box(137,43,44,14,muted,0.35,4);
+frame(137,43,44,14,muted,1.5,0.85,4);
+line(159,43,159,29,muted,7);
+line(159,29,239,29,muted,7);
+line(159,29,239,29,ink,1,0.5);
+box(238,21,34,17,muted,0.23,4);
+frame(238,21,34,17,muted,1.5,0.85,4);
+if(k===0){
+arrow(169,29,230,29,aqua,1.8,0.82);
+}else{
+arrow(230,29,169,29,violet,1.8,0.82);
+}
+for(let i=0;i<22;i++){
+const sx=77+i*47-floor(i*47/159)*159,sy=84+i*29-floor(i*29/72)*72;
+dot(sx+3*sin(7*t+i),sy+4*cos(9*t+i),1.6+i/35,aqua,0.12+0.72*pw/base);
+}
+dash(82,170,237,170,muted,1.4,0.72);
+box(85,top,148,226-top,blue,0.34,5);
+frame(85,top,148,226-top,blue,1.7,0.88,5);
+line(92,top+2,226,top+2,ink,1.4,0.8);
+for(let i=0;i<7;i++){
+const ix=97+20*i,iy=lerp(top,226,0.54+0.1*sin(i*2));
+line(ix-6,iy+5,ix+5,iy-5,aqua,1.3,0.51);
+line(ix+5,iy-5,ix+9,iy+1,blue,1.4,0.68);
+}
+box(75,222,168,14,muted,0.64,5);
+line(80,222,238,222,ink,1.5,0.68);
+for(let i=0;i<3;i++){
+const ax=110+49*i,shift=3*sin(t*24+i),opacity=0.29*pw/base;
+arrow(ax,top-7+shift,ax,top-27+shift,aqua,1.8,0.29);
+arrow(ax+12,top-28-shift,ax+12,top-8-shift,violet,1.5,opacity);
+}
+for(let i=0;i<4;i++){
+line(x0,zero+47*i,609,zero+47*i,faint,1,0.53);
+}
+arrow(x0,y0,x0,30,muted,1.7);
+arrow(x0,y0,617,y0,muted,1.7);
+dash(x0,zero,609,zero,muted,1.3,0.7);
+dash(ex,zero,ex,y0,faint,1.2,0.75);
+for(let i=0;i<48;i++){
+const pa=15+97*i/48,pb=15+97*(i+1)/48,xa=x0+(pa-15)*xScale,xb=x0+(pb-15)*xScale,ya=zero-rt*yScale*log(pa/base),yb=zero-rt*yScale*log(pb/base);
+const lit=(pa+pb)/2>=min(k===0?base:20,pw)&&(pa+pb)/2<=max(k===0?base:20,pw);
+line(xa,ya,xb,yb,lit?aqua:blue,lit?3.1:2,lit?0.97:0.6);
+}
+const start=k===0?base:20,ix0=x0+(start-15)*xScale,iy0=zero-rt*yScale*log(start/base);
+ring(ex,zero,5,ink,1.4,0.83);
+ring(ix0,iy0,7,muted,1.3,0.76);
+dash(px,py,px,y0,gold,1.2,0.6);
+dash(x0,py,px,py,gold,1.2,0.56);
+line(px,zero,px,py,gold,2.3,0.8);
+ring(px,py,9,gold,1.3,0.45);
+dot(px,py,4.8,gold);
+mark(363,34,"ΔGₘ",ink);
+mark(603,273,"p_w",ink);
+meter("水汽分压",pw,1,"Pa",blue);
+meter("自由能差",dg,2,"kJ/mol",gold);

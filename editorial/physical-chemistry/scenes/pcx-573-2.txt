@@ -1,0 +1,34 @@
+失活加倍，稳态浓度怎么变？
+增大壁失活
+蓝色矩形把稳态等式画成面积，示意用高表示k_w，宽表示cₓₛ，面积代表固定的J，也就是8。拖到高从2变成4时，宽就得从4缩到2，乘积才保持为8。用面积除以高，就读出了稳态浓度。
+===画面===
+const wall = 2 + 2 * t
+const source = 8
+const concentration = source / wall
+const width = 77 * concentration
+const height = 38 * wall
+const left = 320 - width / 2
+const right = left + width
+const base = 218
+const top = base - height
+const side = left - 25
+box(left,top,width,height,blue,0.17)
+for(let i=1;i<8;i++){
+const x = left + width * i / 8
+line(x,top,x,base,blue,1,0.4)
+}
+frame(left,top,width,height,blue,2)
+dash(left,top,side,top,muted,1)
+dash(left,base,side,base,muted,1)
+arrow(side,(top+base)/2-5,side,top+2,muted,2)
+arrow(side,(top+base)/2+5,side,base-2,muted,2)
+dash(left,base,left,base+22,muted,1)
+dash(right,base,right,base+22,muted,1)
+arrow(314,base+22,left,base+22,muted,2)
+arrow(326,base+22,right,base+22,muted,2)
+mark(side-32,(top+base)/2,"k_w",ink)
+mark(320,267,"cₓₛ",ink)
+dot(320,(top+base)/2,19,blue,0.82)
+mark(320,(top+base)/2,"J",ink)
+meter("壁失活常数",wall,2,"s⁻¹",blue)
+meter("稳态浓度",concentration,2,"μmol/L",aqua)

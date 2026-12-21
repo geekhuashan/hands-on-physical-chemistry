@@ -1,0 +1,33 @@
+分子没少，怎么就稀了？
+摊开膜面
+青点示意同一批分子，金边标出膜面摊开后多出的面积。数一数，圈里的总数N始终一样。A从1.00增到1.05平方厘米，每个分子平均分到的面积更大，单位面积内的分子数Γ就剩原来的约95.2％。
+===画面===
+const ratio=1+0.05*t;
+const left=93;
+const top=77;
+const width=388;
+const edge=left+width*ratio;
+const lean=52;
+const height=144;
+for(let i=0;i<48;i++){
+const f=i/47;
+const y=top+height*f;
+line(left+lean*f,y,edge+lean*f,y,aqua,3.2,0.23);
+line(left+width+lean*f,y,edge+lean*f,y,gold,3.2,0.47);
+}
+line(left,top,left+lean,top+height,blue,2);
+line(left,top,edge,top,blue,2);
+line(left+lean,top+height,edge+lean,top+height,blue,2);
+dash(left+width,top,left+width+lean,top+height,muted,1.5);
+line(edge,top,edge+lean,top+height,gold,3);
+for(let i=0;i<48;i++){
+const row=floor(i/12);
+const col=i-12*row;
+const f=(row+0.5)/4;
+dot(left+lean*f+width*ratio*(col+0.5)/12,top+height*f,4,aqua);
+}
+arrow(left+lean,255,edge+lean,255,blue,2);
+mark(339,276,"A",ink);
+mark(321,47,"N",ink);
+meter("膜面面积",ratio,2,"cm²",blue)
+meter("相对浓度",100/ratio,1,"%",aqua)

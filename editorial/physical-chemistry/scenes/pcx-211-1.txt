@@ -1,0 +1,31 @@
+吸引为什么要从压力里减掉？
+下压活塞
+灰段表示每摩尔的占位修正 b，蓝段表示扣除后可用的摩尔体积。温度保持在330 K，压缩时蓝色压力项与红色吸引修正都增大。红箭头从蓝箭头终点向左扣除吸引修正，青箭头给出净压力。
+===画面===
+const b=0.00004
+const a=0.36
+const v=b*lerp(4.5,2.5,t)
+const push=8.31*330/(v-b)/1000000
+const pull=a/(v*v)/1000000
+const p=push-pull
+const x=100+100*v/b
+const xe=100+push*10
+const xp=100+p*10
+box(100,52,100,94,muted,0.17)
+box(200,52,x-200,94,blue,0.15)
+line(100,50,568,50,ink,3)
+line(100,148,568,148,ink,3)
+line(100,50,100,148,ink,4)
+box(x,51,10,96,gold,0.9,2)
+line(x+10,99,582,99,ink,4)
+line(200,54,200,145,muted,2)
+mark(150,99,"b",ink)
+mark((200+x)/2,99,"可用",blue)
+arrow(100,187,xe,187,blue,4)
+dash(xe,191,xe,220,muted,1)
+arrow(xe,222,xp,222,red,4)
+dash(xp,226,xp,254,muted,1)
+arrow(100,257,xp,257,aqua,4)
+mark(78,257,"p",aqua)
+meter("占位项",push,2,"MPa",blue)
+meter("净压力",p,2,"MPa",aqua)

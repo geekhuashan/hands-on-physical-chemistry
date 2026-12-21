@@ -1,0 +1,72 @@
+氧气少一倍，熵账也少一倍吗？
+耗氧3毫摩尔
+耗氧6毫摩尔
+氧入小袋|蓝色氧气双珠向罐底小袋聚拢并缩小，金色产物区长大，先用耗氧量除以三得到进度。|\xi=n_{\mathrm{O_2,cons}}/3
+逐项结账|沿右侧蓝线向右下移动，把产物增加与铁和氧气减少三项相加，得到恒定负斜率。|\Delta_rS_m^\circ=2(87.4)-4(27.28)-3(205.15)=-549.77
+沿线读数|金点随耗氧量沿直线下降，虚线标出当前进度与熵变，切换双倍耗氧便走到双倍远处。|\Delta S^\circ=\xi\Delta_rS_m^\circ
+假设铁足量，按298.15 K、1 bar标准态记账，耗氧3毫摩尔得−0.550 J/K，粒子为示意，未计混合熵。
+密封罐与小袋
+进度与标准熵变
+逐渐消耗氧气
+===画面===
+const u=ease(t,0,0.9), amount=k===0?3:6, xi=amount*u/3, ds=-0.54977*xi;
+const px=382+100*xi, py=62+85*xi, q=ease(t,0.32,0.65);
+box(20,18,274,264,ink,0.025,18);
+box(348,18,272,264,ink,0.025,18);
+box(66,53,182,210,blue,0.045,23);
+frame(66,53,182,210,muted,3,1,23);
+box(60,38,194,23,muted,1,6);
+line(72,44,242,44,ink,2,0.45);
+line(76,65,76,231,ink,2,0.2);
+for(let j=0;j<24;j++){
+const a=0+(pi-(0))*j/24,b=0+(pi-(0))*(j+1)/24;
+line(157+91*cos(a),240+23*sin(a),157+91*cos(b),240+23*sin(b),muted,2,0.4);
+}
+box(92,204,130,44,ink,0.1,7);
+frame(92,204,130,44,ink,2,0.85,7);
+dash(99,211,215,211,muted,1,0.8);
+box(101,220,112,19,muted,0.5,3);
+box(101,239-19*u,112,19*u+0.2,gold,0.85,3);
+for(let i=0;i<16;i++){
+const bx=108+14*(i%8), by=226+8*floor(i/8);
+dot(bx,by,2.3,ink,0.65*(1-u));
+}
+for(let i=0;i<12;i++){
+const active=i<(k===0?6:12)?1:0, row=floor(i/4), col=i%4, phase=i*1.73;
+const sx=91+43*col+4*sin(phase+u*5), sy=85+39*row+5*cos(phase+u*4);
+const travel=0.73*u, ox=lerp(sx,111+8*i,travel), oy=lerp(sy,211,travel), rr=4.5*sqrt(1-u);
+line(ox-rr,oy,ox+rr,oy,blue,2,active*(1-u));
+dot(ox-rr*0.7,oy,rr,blue,active);
+dot(ox+rr*0.7,oy,rr,aqua,active*0.85);
+}
+arrow(126,172,139,197,aqua,2,0.25+0.65*sin(pi*u));
+arrow(189,172,177,197,aqua,2,0.25+0.65*sin(pi*u));
+for(let i=0;i<8;i++){
+dot(108+14*i,235-8*u,2.4,gold,u);
+}
+line(382,62,600,62,muted,2);
+arrow(382,42,382,260,muted,2);
+arrow(382,62,603,62,muted,2);
+mark(606,42,"ξ",ink);
+mark(365,35,"Δ S^\circ",ink);
+for(let i=0;i<5;i++){
+const gx=382+50*i, gy=62+42.5*i;
+line(gx,67,gx,250,faint,1,0.45);
+line(387,gy,598,gy,faint,1,0.45);
+}
+for(let i=0;i<40;i++){
+const a=i/20, b=(i+1)/20;
+line(382+100*a,62+85*a,382+100*b,62+85*b,blue,2,0.3);
+const ca=min(a,xi), cb=min(b,xi);
+line(382+100*ca,62+85*ca,382+100*cb,62+85*cb,aqua,4,0.95);
+}
+dash(px,62,px,py,gold,1.5,0.8);
+dash(382,py,px,py,gold,1.5,0.8);
+const dx=min(0.24,xi), ax=px-100*dx, ay=py-85*dx;
+line(ax,ay,px,ay,gold,2,q);
+line(px,ay,px,py,gold,2,q);
+ring(px,py,10,gold,1,0.3);
+dot(382,62,4,ink);
+dot(px,py,5,gold);
+meter("已耗氧",amount*u,2,"mmol",blue);
+meter("标准熵变",ds,3,"J/K",gold);

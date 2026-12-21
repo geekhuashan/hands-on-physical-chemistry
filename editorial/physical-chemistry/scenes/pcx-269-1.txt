@@ -1,0 +1,32 @@
+中间格明明有料经过，为啥不涨？
+同步推进两路
+示意中，两路各向前走到0.001 mol时，蓝箭头给B送进0.001 mol，紫箭头又从B带走同样多。ν给这两笔账分别加正号和负号，相加得零，所以B的液面一直贴着灰虚线。
+===画面===
+const step=0.001*t
+const shift=48*t
+dash(29,178,611,178,muted,1,0.65)
+box(38,178+shift,114,64-shift,blue,0.25)
+box(263,178,114,64,aqua,0.3)
+box(488,178-shift,114,64+shift,violet,0.25)
+line(38,178+shift,152,178+shift,blue,3)
+line(263,178,377,178,aqua,3)
+line(488,178-shift,602,178-shift,violet,3)
+frame(37,112,116,131,ink,2,1,6)
+frame(262,112,116,131,ink,2,1,6)
+frame(487,112,116,131,ink,2,1,6)
+dash(45,178,145,178,muted,1,0.75)
+dash(271,178,369,178,muted,1,0.75)
+dash(495,178,595,178,muted,1,0.75)
+line(95,103,95,85,blue,2)
+line(320,85,320,103,blue,2)
+line(320,60,320,85,violet,2)
+line(545,60,545,103,violet,2)
+arrow(95,85,320,85,blue,2+5*t,0.4+0.6*t)
+arrow(320,60,545,60,violet,2+5*t,0.4+0.6*t)
+mark(95,266,"A",ink)
+mark(320,266,"B",ink)
+mark(545,266,"C",ink)
+mark(201,62,"ξ₁",blue)
+mark(437,34,"ξ₂",violet)
+meter("各路进度",step,4,"mol",blue)
+meter("中格净增",0,4,"mol",aqua)

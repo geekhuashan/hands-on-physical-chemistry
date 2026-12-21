@@ -1,0 +1,60 @@
+两个电子能让三处一起降能吗？
+耦合−1eV
+耦合−0.5eV
+搭起氢桥|拖动滑条让两段蓝线同步加亮，只接通中央氢与左右两个硼的轨道。|H_{12}=H_{23}=t
+两端相加|沿两支青箭头看向中央，把端点关系代回中央等式，两个端点各贡献一份。|x^2c_2=2t^2c_2
+双电子降能|看琥珀点沿下支远离零线，两电子同占最低态，把单电子降幅乘二。|\Delta E_{2e}=-2\sqrt{2}|t|
+假设三个轨道等能且取零点，主算例终点两电子合计降约2.83电子伏特，左侧圆盘面积示意最低态权重。
+硼氢硼桥
+能级分裂
+逐渐接通耦合
+===画面===
+const u=ease(t,0,0.94), strength=(k===0?1:0.5)*u, gain=-2*sqrt(2)*strength;
+const rise=98*strength, px=390+170*strength, upper=150-rise, lower=150+rise;
+const flow=ease(t,0.30,0.44), fill=0.16+0.24*ease(t,0.02,0.30);
+box(0,0,640,300,faint,1);
+line(320,32,320,268,faint,1,0.65);
+line(62,190,157,103,faint,10,0.65);
+line(252,190,157,103,faint,10,0.65);
+line(62,190,157,103,blue,2+9*strength,0.18+0.75*strength);
+line(252,190,157,103,blue,2+9*strength,0.18+0.75*strength);
+dash(96,190,218,190,faint,1,0.65);
+arrow(88,166,123,134,aqua,2,flow*sqrt(strength));
+arrow(226,166,191,134,aqua,2,flow*sqrt(strength));
+dot(62,190,29,blue,fill);
+dot(157,103,29*sqrt(2),blue,fill);
+dot(252,190,29,blue,fill);
+ring(62,190,29,aqua,1.5,0.8);
+ring(157,103,29*sqrt(2),aqua,1.5,0.8);
+ring(252,190,29,aqua,1.5,0.8);
+dot(62,190,15,ink,0.92);
+dot(157,103,11,ink,0.92);
+dot(252,190,15,ink,0.92);
+mark(62,190,"B",faint);
+mark(157,103,"H",faint);
+mark(252,190,"B",faint);
+for(let i=0;i<5;i++){
+const gx=390+42.5*i, gy=52+49*i;
+line(gx,52,gx,254,faint,1,0.48);
+line(390,gy,566,gy,faint,1,0.48);
+}
+arrow(390,256,390,34,muted,1.5,0.9);
+arrow(390,256,591,256,muted,1.5,0.9);
+mark(368,46,"E",ink);
+mark(600,259,"|t|",ink);
+line(390,150,560,52,violet,2,0.35);
+line(390,150,560,150,muted,2,0.55);
+line(390,150,560,248,blue,2,0.42);
+line(390,150,px,upper,violet,2.5,0.85);
+line(390,150,px,lower,aqua,3,0.95);
+dash(px,upper,px,256,muted,1,0.65);
+dash(390,lower,px,lower,gold,1,0.62);
+ring(390,150,5,ink,1.5,0.85);
+ring(px,upper,4,violet,1.5,0.9);
+dot(px,150,3,muted,0.9);
+dot(px,lower,5,gold,1);
+line(px+6,lower,px+39,lower,gold,1.5,0.8);
+arrow(px+16,lower-2,px+16,lower-18,gold,1.5,0.95);
+arrow(px+30,lower-18,px+30,lower-2,gold,1.5,0.95);
+meter("耦合幅度",strength,2,"eV",blue);
+meter("总能量差",gain,2,"eV",gold);

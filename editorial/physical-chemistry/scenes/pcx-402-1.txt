@@ -1,0 +1,32 @@
+阻力认的是哪段速度？
+延长观察时间
+金色正离子和青色水标从同处匀速分开，画面从出发后零点二秒开始。一秒时，离子右行四微米，水标左退一微米，紫色间距为五微米。离子相对水的速度恒定，电场力与黏滞阻力等大反向。
+===画面===
+const tau=0.2+0.8*t;
+const origin=245;
+const ion=origin+180*tau;
+const water=origin-45*tau;
+line(45,85,595,85,muted,2);
+line(45,220,595,220,muted,2);
+for(let i=0;i<12;i++){
+line(65+45*i,220,65+45*i,211,muted,1);
+}
+dash(origin,100,origin,237,muted,1);
+oval(water,162,48,25,aqua,0.12);
+arc(water,162,24,0.3,2.8,aqua,2);
+arc(water,162,32,3.4,5.9,aqua,2);
+ring(water,162,7,aqua,2);
+arrow(water+23,190,water-23,190,aqua,2);
+dot(ion,145,16,gold);
+arrow(ion+22,145,ion+105,145,blue,3);
+arrow(ion-22,145,ion-105,145,red,3);
+mark(ion+67,112,"qℰ",blue);
+mark(ion-72,112,"F阻",red);
+dash(water,192,water,252,aqua,1);
+dash(ion,166,ion,252,gold,1);
+line(water,248,ion,248,violet,3);
+line(water,241,water,255,violet,2);
+line(ion,241,ion,255,violet,2);
+mark((water+ion)/2,275,"Δx",violet);
+meter("相对位移",5*tau,1,"µm",violet)
+meter("相对水速",5,1,"µm/s",blue)

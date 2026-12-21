@@ -1,0 +1,27 @@
+为啥一颗正滴配两颗负滴？
+扩大取样范围
+琥珀圆代表正滴，青绿圆代表负滴。每段短线代表一百个元电荷，两个负滴恰好抵消一个正滴的电荷。框内圆点只示意配比，取样体积翻倍时，两类滴数的读数也各翻一倍。
+===画面===
+const V=1.5+1.5*t
+const w=210+230*t
+const left=320-w/2
+const right=320+w/2
+frame(left,55,w,191,blue,2,0.65,14)
+dash(left+16,149,right-16,149,muted,1,0.55)
+for(let i=0;i<3;i++){
+const x=320+(i-1)*w*0.29
+oval(x,102,20,18,gold,0.27)
+ring(x,102,20,gold,2)
+line(x-6,95,x-6,109,gold,3)
+line(x+6,95,x+6,109,gold,3)
+oval(x,179,15,13,aqua,0.25)
+ring(x,179,15,aqua,2)
+line(x,173,x,185,aqua,3)
+oval(x,217,15,13,aqua,0.25)
+ring(x,217,15,aqua,2)
+line(x,211,x,223,aqua,3)
+}
+mark(54,102,"Z₊",gold)
+mark(54,198,"Z₋",aqua)
+meter("正滴数",V/3,2,"10¹⁰ 颗",gold)
+meter("负滴数",2*V/3,2,"10¹⁰ 颗",aqua)

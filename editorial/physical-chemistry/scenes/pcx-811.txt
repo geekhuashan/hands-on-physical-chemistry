@@ -1,0 +1,76 @@
+水温不变，酸奶杯里还产熵吗？
+速率 3∶1
+速率 2.1∶1.9
+水浴恒温|玻璃杯浸在恒温水浴里，杯中两列珠子移动快慢不同，蓝箭头与紫箭头的读向相反。|v=v_+-v_-
+比值取对数|两列珠子的移动速度渐渐接近，右图金点沿曲线向左下滑，纵坐标读出速率比的自然对数。|\frac{\mathcal A}{RT}=\ln\frac{v_+}{v_-}
+面积算产熵|金框的宽是净速率，高是速率比的自然对数，面积乘气体常数便得这一步的熵产生率密度。|\sigma=R(v_+-v_-)\ln\frac{v_+}{v_-}
+假设水浴为313开尔文、正逆速率之和固定，珠子示意单步反应，主算例终点产熵读数约为18.3毫焦每开尔文每立方米每秒。
+恒温水浴杯
+差值与对数
+拉近正逆速率
+===画面===
+const s=min(t/0.9,1), endNet=k===0?2:0.2, drop=2.8-endNet;
+const net=2.8-drop*s, forward=2+net/2, reverse=2-net/2;
+const ratioLog=log(forward/reverse), entropy=8.314*net*ratioLog;
+const x0=378, y0=251, sx=66, sy=103, px=x0+sx*net, py=y0-sy*ratioLog;
+const ix=x0+sx*2.8, iy=y0-sy*log(3.4/0.6);
+const forwardTravel=2.2*(3.4*s-drop*s*s/4), reverseTravel=2.2*(0.6*s+drop*s*s/4);
+box(0,0,640,300,faint);
+box(27,127,260,139,blue,0.12,19);
+box(31,159,252,103,blue,0.19,15);
+frame(27,127,260,139,muted,2,0.73,19);
+line(32,159,282,159,aqua,2,0.66);
+line(40,172,63,172,blue,2,0.52);
+line(247,172,270,172,blue,2,0.52);
+box(70,59,170,186,ink,0.08,23);
+box(77,103,156,135,"#e9d9bd",0.83,16);
+box(78,102,154,26,"#f9efd7",0.94,12);
+line(83,110,225,110,ink,2,0.62);
+frame(70,59,170,186,ink,2,0.74,23);
+box(66,54,178,15,faint,1,8);
+frame(66,54,178,15,ink,2,0.74,8);
+line(224,34,224,129,muted,6);
+line(224,35,224,124,aqua,2);
+dot(224,129,5,aqua);
+for(let i=0;i<4;i++){
+line(216,42+i*10,220,42+i*10,muted,1);
+}
+box(104,129,36,92,"#203652",0.94,16);
+box(156,129,36,92,"#25334d",0.94,16);
+arrow(94,146,94,146+20*forward,blue,2);
+arrow(202,207,202,207-20*reverse,violet,2);
+for(let i=0;i<3;i++){
+const a=i/3+forwardTravel, b=i/3-reverseTravel;
+const fy=a-floor(a), ry=b-floor(b);
+dot(122,138+73*fy,5,blue,0.25+0.75*min(1,8*fy,8*(1-fy)));
+dot(174,138+73*ry,5,violet,0.25+0.75*min(1,8*ry,8*(1-ry)));
+}
+line(320,44,320,257,faint,1,0.52);
+for(let i=0;i<4;i++){
+line(x0,y0-49*i,601,y0-49*i,faint,1,0.49);
+}
+for(let i=0;i<6;i++){
+line(x0+33*i,y0,x0+33*i,64,faint,1,0.36);
+}
+arrow(x0,y0,601,y0,muted,2);
+arrow(x0,y0,x0,54,muted,2);
+mark(605,269,"v",ink);
+mark(359,58,"ℓ",ink);
+box(x0,py,px-x0,y0-py,gold,0.19);
+dash(x0,iy,ix,iy,muted,1,0.68);
+dash(ix,iy,ix,y0,muted,1,0.68);
+for(let i=0;i<48;i++){
+const a=3.08*i/48, b=3.08*(i+1)/48;
+const ya=y0-sy*log((4+a)/(4-a)), yb=y0-sy*log((4+b)/(4-b));
+line(x0+sx*a,ya,x0+sx*b,yb,aqua,2,0.82);
+if(b<=2.8 && b>net){
+const c=max(a,net);
+line(x0+sx*c,y0-sy*log((4+c)/(4-c)),x0+sx*b,yb,gold,3,0.82);
+}
+}
+ring(ix,iy,5,muted,2);
+line(x0,py,px,py,gold,2);
+line(px,py,px,y0,gold,2);
+dot(px,py,5,gold);
+meter("净速率",net,2,"mmol/(m³·s)",blue);
+meter("产熵率密度",entropy,3,"mJ/(K·m³·s)",gold);

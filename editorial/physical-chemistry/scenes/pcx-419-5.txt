@@ -1,0 +1,30 @@
+三倍账怎么算出1.10伏？
+累计三倍账
+蓝色横边读累计电量，金色竖边读同期交出的最大电功。拖到第一道刻线，读212.3千焦和193.0千库仑。拖到底，读636.9千焦和579.0千库仑。把两个末端读数相除，千的倍数约掉，得到1.10伏。
+===画面===
+const fraction=lerp(0.15,1,t)
+const charge=579*fraction
+const work=636.9*fraction
+const left=93
+const bottom=237
+const x=left+455*charge/579
+const y=bottom-158*work/636.9
+line(left,bottom,577,bottom,muted,2)
+line(left,bottom,left,48,muted,2)
+for(let i=1;i<4;i++){
+const gx=left+455*i/3
+const gy=bottom-158*i/3
+dash(gx,bottom,gx,gy,faint,2)
+dash(left,gy,gx,gy,muted,1,0.55)
+line(gx,bottom-4,gx,bottom+5,muted,2)
+dot(gx,gy,3,muted)
+}
+line(left,bottom,548,79,muted,1,0.7)
+line(left,bottom,x,y,ink,3)
+line(left,bottom,x,bottom,blue,4)
+line(x,bottom,x,y,gold,4)
+dot(x,y,5,gold)
+mark(585,238,"q",blue)
+mark(93,34,"w",gold)
+meter("累计电量",charge,1,"kC",blue)
+meter("最大电功",work,1,"kJ",gold)

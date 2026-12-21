@@ -1,0 +1,74 @@
+远端换个测法，手机这边能看出吗？
+远端测01
+远端测±
+两部手机|左机固定读零和一，右机切换测法；两侧圆环随演示推进，表示已纳入计算的粒子对。|\lvert\Psi\rangle=(\lvert00\rangle+\lvert11\rangle)/\sqrt2
+分组加回|右图青紫线分别累计远端两种结果对本地零的贡献；把它们相加，得到蓝线上的总期望。|P_A(0)=\sum_b p_bP(0\mid b)
+同一蓝线|拖到终点看蓝点，两种设置都预计得到一百次零；青紫分量会变，本地总期望始终相同。|\mathbb E[N_0]=200\times\tfrac12=100
+假设理想测量且每组独立制备200对，图中连续推进的是期望计算示意；终点100次零是期望值，实测会波动。
+本地与远端
+零计数期望
+逐步测量粒子
+===画面===
+const u=ease(t,0,0.92), n=200*u, e=n/2, q=k===0?1:0.5;
+const gx=380, gy=242, gw=218, gh=164, px=gx+gw*u, py=gy-gh*u;
+const ang=k===0?0:pi/4, pulse=0.5+0.5*sin(12*pi*u);
+box(20,18,274,264,faint,0.16,18);
+box(348,18,272,264,faint,0.12,18);
+dash(153,42,153,260,muted,1,0.35);
+box(35,48,107,211,muted,0.65,17);
+box(39,52,99,203,ink,0.08,14);
+box(45,70,87,164,faint,0.85,8);
+box(171,48,107,211,muted,0.65,17);
+box(175,52,99,203,ink,0.08,14);
+box(181,70,87,164,faint,0.85,8);
+line(75,61,101,61,ink,3,0.6);
+line(211,61,237,61,ink,3,0.6);
+line(77,246,100,246,ink,3,0.6);
+line(213,246,236,246,ink,3,0.6);
+mark(88,34,"A",ink);
+mark(224,34,"B",ink);
+ring(88,140,29,faint,2);
+ring(224,140,29,faint,2);
+arc(88,140,29,-pi/2,-pi/2+2*pi*u,gold,4);
+arc(224,140,29,-pi/2,-pi/2+2*pi*u,gold,4);
+arc(88,140,20,-pi/2,pi/2,blue,6);
+arc(88,140,20,pi/2,3*pi/2,aqua,6);
+arc(224,140,20,-pi/2+ang,pi/2+ang,aqua,6);
+arc(224,140,20,pi/2+ang,3*pi/2+ang,violet,6);
+line(88,117,88,163,ink,1,0.7);
+line(224-23*sin(ang),140-23*cos(ang),224+23*sin(ang),140+23*cos(ang),ink,1,0.7);
+dot(88,140,4,ink);
+dot(224,140,4,ink);
+ring(88,140,34+3*pulse,blue,1,0.18+0.2*pulse);
+ring(224,140,34+3*pulse,gold,1,0.18+0.2*pulse);
+dot(71,199,8,blue,0.9);
+dot(105,199,8,aqua,0.9);
+dot(207,199,8,aqua,0.9);
+dot(241,199,8,violet,0.9);
+line(57,220,119,220,muted,2,0.5);
+line(193,220,255,220,muted,2,0.5);
+line(57,220,57+62*u,220,gold,3);
+line(193,220,193+62*u,220,gold,3);
+for(let i=1;i<5;i++){
+const xx=gx+gw*i/4, yy=gy-gh*i/4;
+line(xx,64,xx,gy,faint,1,0.5);
+line(gx,yy,602,yy,faint,1,0.5);
+}
+arrow(gx,gy,608,gy,muted,2);
+arrow(gx,gy,gx,52,muted,2);
+mark(600,267,"N",muted);
+mark(364,42,"E",muted);
+line(gx,gy,gx+gw,gy-gh,blue,2,0.25);
+for(let i=0;i<40;i++){
+const a=u*i/40, b=u*(i+1)/40;
+line(gx+gw*a,gy-gh*q*a,gx+gw*b,gy-gh*q*b,aqua,4,0.9);
+line(gx+gw*a,gy-gh*(1-q)*a,gx+gw*b,gy-gh*(1-q)*b,violet,2,0.95);
+line(gx+gw*a,gy-gh*a,gx+gw*b,gy-gh*b,blue,2,0.95);
+}
+dash(px,gy,px,py,gold,1,0.65);
+dash(gx,py,px,py,gold,1,0.65);
+dot(px,gy-gh*q*u,5,aqua);
+ring(px,gy-gh*(1-q)*u,6,violet,2);
+dot(px,py,5,blue);
+meter("纳入计算的对数",n,0,"对",gold);
+meter("零的期望",e,1,"次",blue);

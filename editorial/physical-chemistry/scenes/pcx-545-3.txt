@@ -1,0 +1,33 @@
+对数怎么变成累计时间？
+增加消耗浓度
+把对数里的比值记作 R，蓝线示意纵向取横向的倒数。金色面积从1铺到 R，正好是 ln R。x 从0到1，R 从1到约1.667，面积从零长起，再除以 k(a−b)，就得到约15.3秒的累计时间。
+===画面===
+const x = t;
+const R = 2*(6-x)/(6*(2-x));
+const seconds = 60*log(R)/(0.50*(6-2));
+const end = 130+510*(R-1);
+line(80,250,550,250,muted,2);
+line(80,250,80,40,muted,2);
+dash(80,80,130,80,faint,1);
+dash(130,250,130,80,faint,1);
+for(let i=0;i<48;i++){
+const v = 1+(R-1)*i/48;
+const z = 1+(R-1)*(i+1)/48;
+const mid = (v+z)/2;
+if(R>1){
+box(130+510*(v-1),250-170/mid,510*(z-v),170/mid,gold,0.32);
+}
+}
+for(let i=0;i<70;i++){
+const v = 1+0.75*i/70;
+const z = 1+0.75*(i+1)/70;
+line(130+510*(v-1),250-170/v,130+510*(z-1),250-170/z,blue,3);
+}
+line(end,250,end,250-170/R,gold,3);
+dot(end,250-170/R,5,gold);
+mark(573,250,"v",muted);
+mark(51,42,"1/v",muted);
+mark(130,277,"1",ink);
+mark(end+23,250-170/R-22,"R",gold);
+meter("比值",R,3,"",gold);
+meter("累计时间",seconds,1,"秒",blue);

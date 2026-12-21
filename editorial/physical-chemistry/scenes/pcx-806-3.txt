@@ -1,0 +1,32 @@
+每步变短，总长怎么翻倍？
+增加四秒内步数
+把4秒等分，蓝色每段都按单步均值画，金点标出段与段的接头。步数t/Δt从4增到16，每段从约1.13微米缩到约0.564微米。段数变成4倍，每段减半，接起来的平均总长⟨L⟩就从约4.51增到9.03微米。
+===画面===
+const n=4+floor(12*t);
+const dt=4/n;
+const mean=sqrt(4*dt/pi);
+const total=n*mean;
+const step=88*mean;
+const x0=320-2*step;
+const y0=150-floor(n/5)*step/2;
+for(let i=0;i<16;i++){
+if(i<n){
+const row=floor(i/5);
+const col=i-5*row;
+const dir=row-2*floor(row/2)==0?1:-1;
+const x=x0+step*(dir==1?col:4-col);
+const y=y0+row*step;
+const dx=col<4?dir*step:0;
+const dy=col<4?0:step;
+line(x,y,x+dx,y+dy,aqua,15,0.20);
+line(x,y,x+dx,y+dy,blue,4);
+dot(x,y,4.5,gold);
+dot(x+dx,y+dy,4.5,gold);
+}
+}
+line(x0,y0-23,x0+step,y0-23,muted,1);
+line(x0,y0-28,x0,y0-18,muted,1);
+line(x0+step,y0-28,x0+step,y0-18,muted,1);
+mark(x0+step/2,y0-44,"|ΔX|",ink);
+meter("平均单步",mean,3,"µm",blue);
+meter("平均总长",total,2,"µm",gold);

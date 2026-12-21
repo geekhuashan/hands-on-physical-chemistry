@@ -1,0 +1,38 @@
+计量数的负号从哪来？
+提高氧分压
+沿用下文的算例，假设氧气起初就在平衡分压，两种碳氧化物的分压固定。金活塞把氧气压到四倍时，蓝箭头所示的调压却从四倍走回一倍，所以ln 4要取负。上下各两格对应计量数的大小2。
+===画面===
+const f=1+3*t
+const width=168/f
+const x=270+width
+const end=270+168/sqrt(2)
+frame(270,53,168,48,ink,2,1,7)
+frame(270,129,168,48,ink,2,1,7)
+frame(270,205,168,48,ink,2,1,7)
+box(273,57,165,40,blue,0.16,3)
+box(273,133,width-3,40,aqua,0.23,3)
+box(273,209,end-273,40,violet,0.19,3)
+line(438,46,438,261,muted,1)
+line(438,77,596,77,muted,4)
+line(x,153,596,153,muted,4)
+line(end,229,596,229,muted,4)
+box(432,55,12,44,blue,1,3)
+box(x-6,131,12,44,gold,1,3)
+box(end-6,207,12,44,violet,1,3)
+frame(125,64,26,26,blue,2,1,5)
+frame(159,64,26,26,blue,2,1,5)
+frame(142,140,26,26,aqua,2,1,5)
+frame(125,216,26,26,violet,2,1,5)
+frame(159,216,26,26,violet,2,1,5)
+arrow(197,77,251,77,blue,2)
+arrow(197,153,251,153,aqua,2)
+arrow(251,229,197,229,violet,2)
+if(f>1.05){
+arrow(x,116,438,116,blue,2)
+}
+arrow(438,192,end,192,violet,2)
+mark(78,77,"CO",ink)
+mark(78,153,"O₂",ink)
+mark(78,229,"CO₂",ink)
+meter("氧分压比",f,2,"",gold)
+meter("氧气项",-log(f),2,"",blue)

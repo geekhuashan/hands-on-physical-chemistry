@@ -1,0 +1,35 @@
+手柄送进的功去了哪？
+移动取片位置
+琥珀薄片示意活塞再压过1毫升，dV为负。蓝箭头是手柄送进的功−p dV，筒内金箭头是留下的内能CᵥdT。压到半格时，两者约为0.229和0.115焦，余下的沿红箭头放出，所以δQ为负。
+===画面===
+const v = 250-125*t
+const ratio = v/250
+const temp = 300*pow(ratio,-0.20)
+const p = 0.010*8.314*temp/(v*0.000001)
+const work = p*0.000001
+const rise = 0.20*temp/v
+const stored = 2.5*0.010*8.314*rise
+const heat = stored-work
+const y = 245-135*ratio
+box(177,y,205,245-y,aqua,0.15)
+line(177,78,177,245,ink,3)
+line(382,78,382,245,ink,3)
+line(177,245,382,245,ink,3)
+box(180,y-10,199,10,muted,1,2)
+box(180,y,199,8,gold,0.55)
+dash(181,y+8,378,y+8,gold,1)
+line(279,y-10,279,y-24,ink,5)
+arrow(279,y-25-220*work,279,y-14,blue,4)
+mark(337,y-40,"p",blue)
+line(388,y,401,y,muted,1)
+line(388,y+8,401,y+8,muted,1)
+line(397,y,397,y+8,muted,1)
+mark(426,y+4,"dV",gold)
+oval(279,214,76,23,gold,0.10)
+arrow(279,214,279-650*stored,214,gold,4)
+mark(228,184,"dU",gold)
+line(279,214,382,214,red,2,0.55)
+arrow(383,214,405-850*heat,214,red,4)
+mark(467,249,"δQ",red)
+meter("输入功",work,3,"J",blue)
+meter("流入热",heat,3,"J",red)

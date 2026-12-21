@@ -1,0 +1,39 @@
+六厘米怎么读成六成水？
+沿中线推点
+右边的尺从底边量到水角，全长h是10厘米。金点沿中线上移，蓝线d₁的顶端和尺上的金点齐平。拖到6厘米时，蓝线占整尺的六成，w₁就是0.6。贴底时读零，到水角时蓝线占满整尺，读一。
+===画面===
+const h=220
+const x=265
+const y=257
+const top=y-h
+const l=x-h/sqrt(3)
+const r=x+h/sqrt(3)
+const py=y-h*t
+const ruler=488
+line(l,y,r,y,ink,2)
+line(r,y,x,top,ink,2)
+line(x,top,l,y,ink,2)
+dash(x,top,x,y,faint,2)
+dash(x,top,ruler,top,muted,1)
+dash(r,y,ruler,y,muted,1)
+box(ruler-8,top,16,h,faint,0.65)
+frame(ruler-8,top,16,h,muted,1)
+for(let i=0;i<11;i++){
+const tick=y-i*h/10
+const len=i==0?15:i==10?15:7
+line(ruler-8,tick,ruler-8+len,tick,muted,1)
+}
+if(t>0){
+box(ruler-7,py,7,h*t,blue,0.55)
+line(x,y,x,py,blue,4)
+}
+dash(x+6,py,ruler-8,py,blue,1,0.7)
+dot(x,py,5,gold)
+dot(ruler,py,4,gold)
+line(522,top,522,y,muted,1.5)
+line(515,top,529,top,muted,1.5)
+line(515,y,529,y,muted,1.5)
+mark(545,147,"h",ink)
+mark(x-21,py+22-44*t,"d₁",blue)
+meter("水的垂距",10*t,1,"厘米",blue)
+meter("水的份额",100*t,0,"%",blue)

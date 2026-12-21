@@ -1,0 +1,81 @@
+贴近颜料的离子多了，远处会少吗？
+紧密层12个
+紧密层18个
+圈住颜料|蓝色胶核内的六个加号代表六十份正电，金圈从紧密层外向水中扩展。|Q_0=60e
+逐层抵消|青色负离子沿珠面和外圈绕行，金圈每纳入一个，右侧剩余正电就降两份。|Q(r)=60e-2eN(r)
+合上电账|金点沿台阶降到横轴，两种状态都圈入三十个反离子，紧密层多则外层少。|N_{\rm bound}+N_{\rm diffuse}=60/2=30
+示意仅计二价反离子，径向位置固定且放大，六个加号各代表十份正电；主例圈入十二个时还余三十六份元电荷。
+颜料与离子云
+圈内剩余电荷
+向外扩大计数圈
+===画面===
+const u=ease(t,0,0.9), B=k===0?12:18, D=30-B, R=38+74*u;
+const n=min(D,max(0,floor((R-52)*D/54+0.5))), N=B+n, q=60-2*N;
+const px=366+(R-34)*2.9, py=238-q*4.5;
+box(20,18,274,264,ink,0.025,18);
+box(348,18,272,264,ink,0.025,18);
+for(let i=0;i<5;i++){
+const gy=58+45*i;
+line(366,gy,602,gy,faint,1,0.45);
+}
+line(366,238,604,238,muted,2);
+arrow(604,238,612,238,muted,2);
+arrow(366,246,366,38,muted,2);
+mark(609,260,"r",ink);
+mark(355,30,"Q",ink);
+for(let i=0;i<5;i++){
+const rr=48+i*15;
+ring(157,150,rr,aqua,1,0.055+(4-i)*0.012);
+}
+ring(157,150,112,faint,1,0.65);
+ring(157,150,34,muted,1.5,0.75);
+dot(157,150,27,blue,0.92);
+ring(157,150,27,ink,1.5,0.6);
+for(let i=0;i<6;i++){
+const a=2*pi*i/6, cx=157+16*cos(a), cy=150+16*sin(a);
+line(cx-3,cy,cx+3,cy,ink,1.6);
+line(cx,cy-3,cx,cy+3,ink,1.6);
+}
+for(let i=0;i<18;i++){
+if(i<B){
+const a=2*pi*i/B+0.13*sin(2*pi*t), cx=157+34*cos(a), cy=150+34*sin(a);
+dot(cx,cy,4.3,aqua,0.95);
+line(cx-2.2,cy,cx+2.2,cy,ink,1.1);
+}
+}
+for(let i=0;i<18;i++){
+if(i<D){
+const rr=52+(i+0.5)*54/D, a=i*2.39996+0.55*sin(2*pi*t+i), cx=157+rr*cos(a), cy=150+rr*sin(a);
+dot(cx,cy,4.3,aqua,rr<=R?1:0.42);
+line(cx-2.2,cy,cx+2.2,cy,ink,1.1,rr<=R?1:0.5);
+}
+}
+ring(157,150,38,gold,1,0.22);
+ring(157,150,R,gold,2.3,0.95);
+arrow(191,150,157+R,150,gold,2,0.7);
+dot(157+R,150,3.5,gold);
+const y0=238-(60-2*B)*4.5;
+dash(366,y0,592.2,y0,muted,1,0.4);
+dot(366,y0,4,blue);
+for(let i=0;i<18;i++){
+if(i<D){
+const ra=i===0?34:52+(i-0.5)*54/D, rb=52+(i+0.5)*54/D;
+const xa=366+(ra-34)*2.9, xb=366+(rb-34)*2.9, ya=238-(60-2*(B+i))*4.5;
+line(xa,ya,xb,ya,blue,2.5,0.75);
+line(xb,ya,xb,ya+9,blue,2.5,0.75);
+if(R>=ra){
+line(xa,ya,min(px,xb),ya,gold,3);
+}
+if(R>=rb){
+line(xb,ya,xb,ya+9,gold,3);
+}
+}
+}
+const xe=366+(52+(D-0.5)*54/D-34)*2.9;
+line(xe,238,592.2,238,blue,2.5,0.75);
+dash(px,py,px,238,gold,1.3,0.6);
+dash(366,py,px,py,gold,1.3,0.6);
+ring(592.2,238,6,aqua,2,0.5+0.5*u);
+dot(px,py,5,gold);
+meter("圈入离子",N,0,"个",aqua);
+meter("剩余电荷",q,0,"e",gold);

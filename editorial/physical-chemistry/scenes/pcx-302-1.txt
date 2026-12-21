@@ -1,0 +1,31 @@
+薄片越切越窄，斜率怎么看？
+缩窄反应片
+金点始终在起点右侧，薄片缩窄时向左靠近起点。金线是反应进度增量Δξ，红线向下表示自由能降低。蓝色割线逐渐贴近灰色切线，ΔG除以Δξ所得的斜率趋近起点的ΔᵣG′。
+===画面===
+const step=lerp(0.8,0.04,t)
+const x=150+350*step
+const change=-25*step+8*step*step
+const y=91-7*change
+box(150,91,x-150,y-91,gold,0.13)
+arrow(65,254,592,254,muted,2)
+arrow(65,254,65,32,muted,2)
+dash(65,91,150,91,faint,2)
+dash(150,91,150,254,muted,1,0.5)
+dash(x,y,x,254,muted,1,0.5)
+dash(115,73.5,460,246,muted,2)
+for(let i=0;i<48;i++){
+const a=-0.24+i*1.44/48
+const b=a+1.44/48
+line(150+350*a,91+175*a-56*a*a,150+350*b,91+175*b-56*b*b,ink,2.5)
+}
+line(150,91,x,91,gold,3)
+line(x,91,x,y,red,3)
+line(150,91,x,y,blue,3)
+dot(150,91,4,ink)
+dot(x,y,5,gold)
+mark(42,38,"G",ink)
+mark(601,271,"ξ",ink)
+mark(150,52,"Δξ",gold)
+mark(x+32,(91+y)/2,"ΔG",red)
+meter("进度增量",step,2,"µmol",gold)
+meter("割线斜率",change/step,1,"kJ·mol⁻¹",blue)

@@ -1,0 +1,30 @@
+为什么后面同样久却少掉得更少？
+拉长等间隔
+低档示意中，三片从左到右对应零时刻和再过一段、两段的N，蓝点的亮度合计代表存量。每段取2纳秒时，下一片都约是前一片的45%。指数式每段都乘同一倍数，第二段起点更低，少掉的个数就更少。
+===画面===
+const step = lerp(0.5,3,t)
+const ratio = exp(-0.4*step)
+const middle = 100*ratio
+const last = middle*ratio
+frame(33,82,164,148,muted,2,9)
+frame(238,82,164,148,muted,2,9)
+frame(443,82,164,148,muted,2,9)
+arrow(200,155,234,155,gold,2)
+arrow(405,155,439,155,gold,2)
+mark(115,53,"0",ink)
+mark(320,53,"t",ink)
+mark(525,53,"2t",ink)
+for(let i=0;i<100;i++){
+const row = floor(i/10)
+const col = i-10*row
+const order = i*37-100*floor(i*37/100)
+const x = 52+14*col
+const y = 97+13*row
+dot(x,y,3.5,blue)
+dot(x+205,y,3.5,faint)
+dot(x+410,y,3.5,faint)
+dot(x+205,y,3.5,blue,clip(middle-order))
+dot(x+410,y,3.5,blue,clip(last-order))
+}
+meter("每段时长",step,1,"纳秒",gold)
+meter("每段剩余",middle,1,"%",blue)

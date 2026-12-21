@@ -1,0 +1,29 @@
+油里为何能浓到四倍？
+拉大标准值差
+示意固定水浓度，蓝、金方格各取相同体积。水相标准值比油相高出的量达到 RT ln 4 时，取指数就得到 D＝4。等体积里金点是蓝点的四倍，浓度带来的化学势增量恰好补上油相较低的标准值。
+===画面===
+const standardGap = log(4)*t
+const d = exp(standardGap)
+const count = 4*d
+box(116,66,408,164,ink,0.05,14)
+box(121,71,199,154,blue,0.10)
+box(320,71,199,154,gold,0.14)
+frame(116,66,408,164,muted,2,1,14)
+line(320,67,320,229,muted,2)
+frame(164,88,120,120,blue,2,0.75,7)
+frame(356,88,120,120,gold,2,0.85,7)
+mark(224,253,"α",blue)
+mark(416,253,"β",ink)
+for(let i=0;i<4;i++){
+dot(185+26*i,135+26*(i-2*floor(i/2)),5,blue)
+}
+for(let i=0;i<16;i++){
+const col = i-4*floor(i/4)
+const row = floor(i/4)
+const fill = clip(count-i)
+if(fill>0){
+dot(377+26*col,109+26*row,5*sqrt(fill),gold)
+}
+}
+meter("标准值差除RT",standardGap,2,"",violet)
+meter("平衡浓度比",d,2,"",gold)

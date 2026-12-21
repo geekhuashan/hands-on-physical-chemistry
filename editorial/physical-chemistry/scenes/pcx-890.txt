@@ -1,0 +1,74 @@
+起步模板翻倍，首分钟多做多少？
+起始 2 μM
+起始 4 μM
+双槽配对|蓝紫两块落入模板的双槽，原料过量时，每一个坐满的模板约对应一个空模板。|[TAB]=K[A][B][T]
+接合放行|金色短梁扣住两块原料，新模板抬离后双槽腾空，右图切线斜率随坐满的模板增多而升高。|\frac{dc_T}{dt}=0.1c_T
+累积增长|沿蓝线走到十分钟，比较金点和各自起点的高度差，起始模板翻倍，净增量也翻倍。|c_T=c_T(0)e^{0.1t}
+积木动作是示意，假设原料各为十毫摩尔每升且产物迅速脱开，起始每升两微摩尔时十分钟读到五点四四微摩尔。
+双槽模板
+浓度曲线
+推进反应
+===画面===
+const u=ease(t,0,0.9), c0=2+2*k, minutes=10*u, concentration=c0*exp(0.1*minutes);
+const cycle=2.85*(concentration-c0)/(c0*(exp(1)-1)), phase=cycle-floor(cycle);
+const seat=ease(phase,0.04,0.34), join=ease(phase,0.34,0.48), lift=ease(phase,0.49,0.79), fade=1-ease(phase,0.86,1);
+const leftPiece=104+23*seat+37*lift, rightPiece=210-23*seat+37*lift, pieceY=72+64*seat-83*lift;
+const x0=386, y0=250, timeScale=19.8, concScale=17, px=x0+timeScale*minutes, py=y0-concScale*concentration;
+const tangentRun=1.15, tx=px+timeScale*tangentRun, ty=py-concScale*0.1*concentration*tangentRun;
+box(0,0,640,300,faint);
+line(320,29,320,271,faint,1,0.55);
+frame(34,27,246,161,faint,1,0.85,18);
+box(70,122,174,46,blue,0.18,12);
+box(70,150,174,24,blue,0.26,9);
+frame(70,122,174,46,blue,2,0.95,12);
+line(83,159,231,159,blue,1,0.5);
+box(105,123,44,26,faint,1,6);
+box(165,123,44,26,faint,1,6);
+frame(105,123,44,26,blue,1,0.8,6);
+frame(165,123,44,26,blue,1,0.8,6);
+dash(104,83,127,119,aqua,1,0.28*(1-join));
+dash(210,83,187,119,violet,1,0.28*(1-join));
+arrow(243,111,258,77,gold,2,0.8*lift*fade);
+box(leftPiece-19,pieceY-10,38,20,aqua,fade,5);
+box(rightPiece-19,pieceY-10,38,20,violet,fade,5);
+box(leftPiece-9,pieceY-12,18,10,faint,fade,3);
+box(rightPiece-9,pieceY-12,18,10,faint,fade,3);
+box(leftPiece,pieceY-10,rightPiece-leftPiece,6,gold,join*fade,3);
+line(55,199,259,199,faint,1,0.8);
+for(let i=0;i<6;i++){
+const tileX=47+37*i, fill=clip(concentration/2-i), initial=clip(c0/2-i);
+frame(tileX,213,29,18,blue,1,0.16,4);
+frame(tileX,242,29,18,blue,1,0.16,4);
+box(tileX,213,29,18,blue,0.35*fill,4);
+box(tileX,242,29,18,blue,0.35*fill,4);
+frame(tileX,213,29,18,blue,1,0.5*fill,4);
+frame(tileX,242,29,18,blue,1,0.5*fill,4);
+frame(tileX+3,217,9,8,blue,1,0.8*fill,2);
+frame(tileX+17,217,9,8,blue,1,0.8*fill,2);
+box(tileX+3,246,9,8,aqua,fill,2);
+box(tileX+17,246,9,8,violet,fill,2);
+line(tileX+2,267,tileX+27,267,aqua,2,0.8*initial);
+}
+for(let i=1;i<6;i++){
+line(x0,y0-34*i,604,y0-34*i,faint,1,0.55);
+line(x0+39.6*i,46,x0+39.6*i,y0,faint,1,0.55);
+}
+arrow(x0,y0,610,y0,muted,1.5,0.9);
+arrow(x0,y0,x0,31,muted,1.5,0.9);
+mark(363,39,"cₜ",ink);
+mark(608,271,"t",ink);
+for(let i=0;i<48;i++){
+const a=10*i/48, b=10*(i+1)/48, p=minutes*i/48, q=minutes*(i+1)/48;
+line(x0+timeScale*a,y0-concScale*c0*exp(0.1*a),x0+timeScale*b,y0-concScale*c0*exp(0.1*b),blue,2,0.25);
+line(x0+timeScale*p,y0-concScale*c0*exp(0.1*p),x0+timeScale*q,y0-concScale*c0*exp(0.1*q),blue,3,1);
+}
+dash(x0,y0-concScale*c0,px,y0-concScale*c0,aqua,1,0.65);
+dash(px,py,px,y0,muted,1,0.65);
+dash(x0,py,px,py,gold,1,0.55);
+line(px,py,tx,py,gold,1,0.45);
+line(tx,py,tx,ty,gold,1,0.7);
+line(px,py,tx,ty,gold,2,0.95);
+ring(x0,y0-concScale*c0,4,aqua,2,1);
+dot(px,py,4,gold,1);
+meter("模板浓度",concentration,2,"μM",blue);
+meter("净增速率",0.1*concentration,2,"μM/min",gold);

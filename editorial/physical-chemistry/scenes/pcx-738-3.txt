@@ -1,0 +1,34 @@
+一小层的速度差怎么加起来？
+从壁累加
+示意中蓝箭头是各层水速，金箭头标出累加到的那层。走完过渡层的一半，ψ已从负二十升到负二点五毫伏。把各小段斜率乘厚度再相加，到层外就是0−ζ，乘εE/η便得到向右每秒十四微米。
+===画面===
+const f=1-t
+const p=-20*f*f*f
+const u=14*(1-f*f*f)
+const y=226-164*t
+box(91,45,468,181,aqua,0.10,7)
+box(91,226,468,27,muted,0.20,4)
+line(91,226,559,226,ink,3)
+dash(91,62,559,62,muted,1,0.6)
+for(let i=0;i<12;i++){
+const x=109+39*i
+line(x,230,x-12,247,muted,1,0.55)
+}
+for(let i=0;i<10;i++){
+const s=(i+1)/10
+const g=1-s
+const row=226-164*s
+const tip=172+311*(1-g*g*g)
+line(112,row,536,row,faint,1)
+arrow(172,row,tip,row,blue,2,0.7)
+}
+line(172,62,172,226,muted,1,0.55)
+line(108,y,545,y,gold,1,0.65)
+if (u>0.15){
+arrow(172,y,172+311*u/14,y,gold,4)
+}
+dot(172+311*u/14,y,5,gold)
+mark(135,264,"ζ",ink)
+mark(513,42,"u",blue)
+meter("当前电势",p,1,"mV",gold)
+meter("累计速度",u,1,"μm/s",blue)

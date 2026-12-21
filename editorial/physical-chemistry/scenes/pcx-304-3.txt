@@ -1,0 +1,32 @@
+为什么还要整体取负？
+推进可逆反应
+恒温恒压下，示例的G随反应进度均匀下降，走完全程共降91千焦。金点从两成进度继续向右，紫箭头表示相对初态的自由能下降，金箭头以同样长度表示取负后得到的最大输出功。
+===画面===
+const x=0.2+0.8*t;
+const dg=-91*x;
+const w=-dg;
+const px=109+390*x;
+const py=70+166*x;
+line(79,251,557,251,muted,2);
+arrow(79,251,79,42,muted,2);
+arrow(79,251,565,251,muted,2);
+mark(57,48,"G",ink);
+mark(580,251,"ξ",ink);
+dash(79,70,535,70,muted,1);
+dash(79,236,519,236,faint,1);
+dash(499,70,499,251,faint,1);
+for(let i=0;i<20;i++){
+const a=i/20;
+const b=(i+1)/20;
+line(109+390*a,70+166*a,109+390*b,70+166*b,violet,3);
+}
+ring(109,70,6,violet,2);
+ring(499,236,6,violet,2);
+dash(79,py,px,py,muted,1);
+arrow(px,70,px,py,violet,4);
+arrow(px+29,py,px+29,70,gold,4);
+dot(px,py,7,gold);
+mark(px,44,"ΔG",violet);
+mark(px+44,44,"W",ink);
+meter("自由能变",dg,1,"kJ",violet);
+meter("最大输出功",w,1,"kJ",gold);

@@ -1,0 +1,40 @@
+滴边前进，两笔账怎么算？
+拉宽扫过带
+取一厘米长的滴边小段，外移前θ*为60°。蓝带表示投影扫掠面积dA，青色折线表示换界的槽面，其实际面积为1.5dA。金色位移在切线上的投影为原长的一半，水气面积的一阶增量为0.50dA。
+===画面===
+const dx=40+120*t
+const x0=251
+const y0=140
+const r=1.5
+const c=0.5
+const s=sqrt(1-c*c)
+const cx=x0-108*s
+const cy=y0+108*c
+dash(109,y0,525,y0,muted,1)
+for(let i=0;i<48;i++){
+const x=cx-108*s+2*108*s*(i+0.5)/48
+const y=cy-sqrt(108*108-(x-cx)*(x-cx))
+line(x,y,x,y0,aqua,4,0.16)
+}
+arc(cx,cy,108,7*pi/6,11*pi/6,aqua,3)
+line(x0-23*c,y0-23*s,x0+91*c,y0+91*s,muted,1.5)
+dash(x0+dx,y0,x0+dx*c*c,y0+dx*c*s,muted,1.5)
+arrow(x0,y0,x0+dx*c*c,y0+dx*c*s,violet,3)
+arrow(x0,y0,x0+dx,y0,gold,3)
+mark(215,126,"θ*",ink)
+for(let i=0;i<52;i++){
+const x=123+8*i
+const y=226+8*sqrt(r*r-1)*(i-2*floor(i/2))
+const dy=8*sqrt(r*r-1)*(1-2*(i-2*floor(i/2)))
+const tip=min(x+8,x0+dx)
+line(x,y,x+8,y+dy,muted,1.5)
+if(x>=x0){
+if(tip>x){
+line(x,y,tip,y+dy*(tip-x)/8,aqua,3)
+}
+}
+}
+box(x0,244,dx,6,blue,0.75,2)
+mark(x0+dx/2,270,"dA",blue)
+meter("投影面积",dx/160,2,"cm²",blue)
+meter("水气增面积",dx*c/160,3,"cm²",violet)

@@ -1,0 +1,40 @@
+倒温度变大，为何温度反降？
+降低A份额
+看同一块示意矩形。蓝段宽是1/500，金段宽是混合多添的倒温度。A的份额降到0.50时，金段对应8.314 ln 2除以10000。整块面积始终固定，宽乘高等于1，因此高度T降到388.2开尔文。
+===画面===
+const R=8.314
+const x=1-0.5*t
+const base=1/500
+const extra=-R*log(x)/10000
+const inv=base+extra
+const T=1/inv
+const left=96
+const bottom=226
+const baseWidth=328
+const width=baseWidth*inv/base
+const height=144*T/500
+const top=bottom-height
+const split=left+baseWidth
+const right=left+width
+frame(left,82,baseWidth,144,muted,1)
+box(left,top,baseWidth,height,blue,0.22,0)
+if(extra>0){
+box(split,top,right-split,height,gold,0.40,0)
+}
+for(let i=0;i<12;i++){
+const y=top+height*(i+0.5)/12
+line(left+1,y,right-1,y,muted,1,0.22)
+}
+frame(left,top,width,height,ink,2)
+line(split,top,split,bottom,blue,2)
+dash(left-17,82,split,82,muted,1)
+line(left-18,top,left-18,bottom,muted,2)
+line(left-24,top,left-12,top,muted,2)
+line(left-24,bottom,left-12,bottom,muted,2)
+line(left,244,right,244,muted,2)
+line(left,238,left,250,muted,2)
+line(right,238,right,250,muted,2)
+mark(52,(top+bottom)/2,"T",ink)
+mark((left+right)/2,265,"1/T",ink)
+meter("倒温度",inv,6,"K⁻¹",gold)
+meter("温度",T,1,"K",blue)

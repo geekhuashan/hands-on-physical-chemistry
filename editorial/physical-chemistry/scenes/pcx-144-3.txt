@@ -1,0 +1,29 @@
+缝宽要翻几次才碰线？
+推进预报日期
+示意中，两点沿同一偏差方向拉开，琥珀线的长度就是缝宽。从 δ₀＝0.001 起步，每过一天，缝宽就翻倍，右端跨到下一道弧。红弧 η＝0.016 距起点有 16 个初始缝宽，所以第 4 天刚好碰线。
+===画面===
+const day=4*t
+const gap=0.001*exp(log(2)*day)
+const origin=75
+const radius=475*gap/0.016
+const tip=origin+radius
+dash(origin,150,573,150,muted,1.5)
+line(origin,150,origin+475*cos(0.22),150-475*sin(0.22),faint,1.5)
+line(origin,150,origin+475*cos(0.22),150+475*sin(0.22),faint,1.5)
+for(let i=0;i<4;i++){
+const r=475*pow(2,i)/16
+const angle=min(0.62,16/r+0.12)
+arc(origin,150,r,-angle,angle,blue,2,0.62)
+dot(origin+r,150,2.5,blue)
+}
+arc(origin,150,475,-0.22,0.22,red,3)
+line(origin,150,tip,150,gold,5)
+dot(origin,150,5,ink)
+ring(tip,150,8,gold,2,0.65)
+dot(tip,150,5,gold)
+dash(origin+475/16,173,origin+475/16,204,muted,1)
+mark(origin+475/16,224,"δ₀",blue)
+dash(553,150,578,150,red,1)
+mark(597,150,"η",red)
+meter("预报日期",day,2,"天",blue)
+meter("当前缝宽",gap,4,"无量纲",gold)

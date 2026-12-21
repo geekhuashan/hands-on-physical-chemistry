@@ -1,0 +1,39 @@
+低了17.81毫伏，活度是多少？
+拉低样品电压
+左侧电压轴省略了一段刻度，金线下移时仍高于K，K−E随之增大。乘以F除以RT再取指数，电压低17.81毫伏时，右侧金色新增面积约等于蓝色标准面积，总活度约翻倍。
+===画面===
+const slope=8.314*298.15/96485
+const reference=0.0001
+const drop=slope*log(2)*t
+const voltage=slope*(-log(reference))-drop
+const active=exp(-voltage/slope)
+const sampleY=77+62*t
+const tileWidth=128*active/reference
+arrow(82,173,82,42,muted,2)
+line(82,197,82,246,muted,2)
+line(75,183,89,175,muted,2)
+line(75,193,89,185,muted,2)
+line(74,232,90,232,violet,2)
+line(74,77,90,77,blue,2)
+dash(93,77,238,77,blue,1.5,0.6)
+line(93,sampleY,238,sampleY,gold,3)
+dot(82,sampleY,5,gold)
+dash(93,232,142,232,violet,1.5,0.6)
+arrow(142,232,142,sampleY,gold,2)
+arrow(248,sampleY,326,155,muted,2)
+box(344,116,128,78,blue,0.19)
+if(tileWidth>128){
+box(472,116,tileWidth-128,78,gold,0.33)
+}
+frame(344,116,tileWidth,78,ink,2)
+line(472,116,472,194,blue,2)
+dash(344,206,344,229,muted,1.5)
+dash(344+tileWidth,206,344+tileWidth,229,muted,1.5)
+line(344,223,344+tileWidth,223,muted,2)
+mark(52,232,"K",ink)
+mark(52,sampleY,"E",ink)
+mark(286,68,"exp",ink)
+mark(409,155,"a₀",ink)
+mark(344+tileWidth/2,250,"a_F",ink)
+meter("电压变化",-drop*1000,2,"mV",gold)
+meter("游离氟活度",active,6,"无量纲",blue)

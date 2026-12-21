@@ -1,0 +1,32 @@
+温差缩小，斜率会变吗？
+缩小温度间隔
+蓝线示意严格同能时的U_n，共同能量取零。右侧金点从301移到300.1，温差由1缩成0.1开尔文，两点却始终一样高，能量增量都是零。用零除以越来越小的温差仍是零，切线斜率也就为零。
+===画面===
+const dT=lerp(1,0.1,t);
+const T=300+dT;
+const x=140+360*(T-300);
+const y=155;
+dash(140,60,140,250,faint,1.5);
+dash(500,60,500,250,faint,1.5);
+arrow(76,250,76,44,muted,2);
+arrow(76,y,570,y,muted,2);
+mark(52,48,"Uₙ",muted);
+mark(579,155,"T",muted);
+line(110,y,535,y,blue,4);
+line(140,149,140,161,muted,2);
+line(500,149,500,161,muted,2);
+mark(140,184,"300",muted);
+mark(500,184,"301",muted);
+dash(x,y,x,231,gold,1.5);
+dash(140,y,140,231,blue,1.5);
+line(140,231,x,231,gold,2);
+line(140,224,140,238,gold,2);
+line(x,224,x,238,gold,2);
+mark((140+x)/2,265,"ΔT",gold);
+ring(140,y,9,blue,2);
+dot(140,y,4,blue);
+ring(x,y,11,gold,2);
+dot(x,y,5,gold);
+arrow(x-25,y,x+25,y,gold,3);
+meter("温差",dT,2,"K",gold)
+meter("能量增量",0,0,"J",blue)

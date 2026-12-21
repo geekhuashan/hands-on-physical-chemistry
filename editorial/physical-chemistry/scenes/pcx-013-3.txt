@@ -1,0 +1,34 @@
+斜率的负号从哪来？
+右移第二点
+蓝点固定在20千帕，金点从40移到80千帕。蓝箭头向右，表示压力差p₂−p₁为正。红箭头向下，表示y₂低于y₁。用负的纵差除以正的压力差，得到负斜率。
+===画面===
+const p=40+40*t
+const dp=p-20
+const dy=dp*(25-p)/30000
+const x1=193
+const x2=83+5.5*p
+const y1=64
+const y2=y1-1330*dy
+line(83,35,83,247,muted,2)
+line(83,247,576,247,muted,2)
+dash(83,y1,x1,y1,faint,1)
+dash(83,y2,x2,y2,faint,1)
+dash(x1,y1,x1,247,muted,1)
+dash(x2,y2,x2,247,muted,1)
+for(let i=0;i<48;i++){
+const a=20+60*i/48
+const c=20+60*(i+1)/48
+line(83+5.5*a,64-1330*(a-20)*(25-a)/30000,83+5.5*c,64-1330*(c-20)*(25-c)/30000,muted,2,0.55)
+}
+line(x1,y1,x2,y2,ink,3)
+arrow(x1,y1,x2,y1,blue,3)
+arrow(x2,y1,x2,y2,red,3)
+dot(x1,y1,6,blue)
+dot(x2,y2,6,gold)
+mark(x1,271,"p₁",blue)
+mark(x2,271,"p₂",ink)
+mark(x2+30,(y1+y2)/2,"Δy",red)
+mark(83,23,"y",muted)
+mark(598,247,"p",muted)
+meter("压力差",dp,1,"kPa",blue)
+meter("纵差",dy,3,"J/(mol·K)",red)

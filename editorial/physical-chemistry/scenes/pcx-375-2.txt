@@ -1,0 +1,35 @@
+离子反着走，电流怎么相加？
+推进离子
+示意中，蓝色H⁺向右过虚线，紫色Cl⁻向左过虚线。负电荷向左通过，计为向右的电流，所以底部两支电流箭头首尾同向。等物质的量下，箭长按349.6和76.4绘制，相加就是426.0。
+===画面===
+const progress=0.1+0.9*t
+const dh=3.496*progress
+const dc=0.764*progress
+const xh=160+70*dh
+const xc=372-70*dc
+const cut=343
+const join=116+0.94*349.6
+const end=join+0.94*76.4
+box(89,48,462,151,blue,0.08,12)
+frame(89,48,462,151,muted,2,0.65,12)
+box(89,59,17,128,muted,0.6,4)
+box(534,59,17,128,muted,0.6,4)
+dash(cut,54,cut,194,muted,2)
+dash(160,96,xh,96,blue,2,0.65)
+dash(xc,153,372,153,violet,2,0.65)
+ring(160,96,12,blue,1,0.35)
+ring(372,153,12,violet,1,0.35)
+dot(xh,96,14,blue)
+dot(xc,153,14,violet)
+line(xh-5,96,xh+5,96,faint,2)
+line(xh,91,xh,101,faint,2)
+line(xc-5,153,xc+5,153,faint,2)
+mark(xh,68,"H⁺",blue)
+mark(xc,181,"Cl⁻",violet)
+arrow(xh+20,96,xh+55,96,blue,2)
+arrow(xc-20,153,xc-55,153,violet,2)
+arrow(116,226,join,226,blue,4)
+arrow(join,226,end,226,violet,4)
+mark(299,258,"Λ",ink)
+meter("氢离子位移",dh,2,"cm",blue)
+meter("氯离子位移",dc,2,"cm",violet)

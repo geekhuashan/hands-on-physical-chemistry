@@ -1,0 +1,33 @@
+为什么连乘能变成加法？
+依次填牌
+蓝牌和金牌合起来是这一步的k种选择。第一格乘52，取自然对数后就加ln 52。放下一张，下一格乘51，取对数后就加ln 51。每个乘数都这样变成一个加项，加到最后只剩ln 1＝0。
+===画面===
+const u=51*t
+const j=floor(u)
+const n=52-j
+const p=u-j
+const sx=53+27*((n-1)-13*floor((n-1)/13))
+const sy=65+47*floor((n-1)/13)
+frame(39,52,358,193,muted,1,0.55,10)
+for(let i=0;i<52;i++){
+const row=floor(i/13)
+const x=53+27*(i-13*row)
+const y=65+47*row
+frame(x,y,18,28,i<n?blue:faint,1,0.8,3)
+if(i<n-1){
+box(x+1,y+1,16,26,blue,0.16,2)
+line(x+5,y+9,x+13,y+9,blue,1.5,0.8)
+line(x+5,y+13,x+10,y+13,blue,1,0.55)
+}
+}
+frame(515,115,66,82,aqua,2,0.7,9)
+arrow(411,155,497,155,muted,2,0.7)
+const cx=lerp(sx,524,p)
+const cy=lerp(sy,124,p)
+box(cx,cy,lerp(18,48,p),lerp(28,64,p),gold,0.9,4)
+frame(cx,cy,lerp(18,48,p),lerp(28,64,p),ink,1,0.6,4)
+line(cx+5,cy+9,cx+13,cy+9,ink,1.5,0.75)
+mark(215,34,"k",ink)
+mark(548,91,"ln k",ink)
+meter("可选数",n,0,"",blue)
+meter("本次加项",log(n),3,"",gold)

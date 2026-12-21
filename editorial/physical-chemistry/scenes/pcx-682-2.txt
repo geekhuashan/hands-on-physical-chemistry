@@ -1,0 +1,35 @@
+扣完两笔，怎么还会倒欠？
+调低裸面能
+线段长度示意每平方米的账。蓝段和青绿段首尾相接，合起来是72加25。紫段表示原来裸面的γSV，从105缩到65时，金箭头先缩到零，再变红向左，表示扣完两笔后，S从净省8变成倒欠32。
+===画面===
+const bare = lerp(105,65,t)
+const spread = bare-25-72
+const origin = 88
+const joint = origin+4*72
+const cost = joint+4*25
+const saved = origin+4*bare
+box(80,102,480,28,faint,1,3)
+box(86,88,126,14,blue,0.18,2)
+line(80,102,560,102,muted,2)
+line(80,130,560,130,muted,2)
+line(86,88,212,88,blue,3)
+line(86,102,212,102,aqua,3)
+line(212,88,212,102,blue,2)
+line(212,102,560,102,violet,2)
+mark(150,62,"LV",blue)
+mark(150,153,"SL",aqua)
+mark(420,72,"SV",violet)
+line(origin,185,joint,185,blue,7)
+line(joint,185,cost,185,aqua,7)
+line(origin,218,saved,218,violet,7)
+dash(cost,192,cost,264,muted,1)
+dash(saved,224,saved,264,muted,1)
+if (abs(spread)>2) {
+arrow(cost,259,saved,259,spread>0?gold:red,3)
+} else {
+line(cost,259,saved,259,spread>=0?gold:red,3)
+}
+dot(cost,259,3,ink)
+mark(551,259,"S",ink)
+meter("裸面能",bare,1,"mJ/m²",violet)
+meter("铺展系数",spread,1,"mJ/m²",blue)

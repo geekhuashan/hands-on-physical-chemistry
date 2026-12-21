@@ -1,0 +1,33 @@
+小槽的读数怎么换成整杯？
+增减整杯体积
+图中假设茶液始终混匀，左边小槽的厚度和浓度 c 固定，右边青色液柱的高度标出体积 V。水线从 0.080 升升到 0.100 升时，每升仍有 1.00 毫摩尔，乘上整杯的升数，n 就从 0.080 增到 0.100 毫摩尔。
+===画面===
+const volume = lerp(0.080,0.100,t)
+const concentration = 1.00
+const amount = concentration*volume
+const surface = 232-145*volume/0.100
+line(81,151,121,151,gold,3)
+line(81,166,121,166,gold,3)
+line(81,181,121,181,gold,3)
+box(125,130,57,76,blue,0.30,4)
+frame(121,126,65,84,ink,2,6)
+line(128,136,128,200,blue,2)
+line(179,136,179,200,blue,2)
+dash(191,167,327,167,muted,1)
+mark(154,103,"c",blue)
+box(343,surface,185,232-surface,aqua,0.30)
+oval(435,surface,92,9,aqua,0.40)
+arc(435,surface,1,0,pi,aqua,1)
+line(343,63,343,226,ink,2)
+line(528,63,528,226,ink,2)
+oval(435,63,92,10,faint,0.28)
+arc(435,226,1,0,pi,ink,1)
+line(343,232,528,232,ink,2)
+line(351,76,351,220,blue,2,0.45)
+dash(530,surface,561,surface,muted,1)
+line(553,surface,553,232,aqua,2)
+line(545,232,561,232,aqua,2)
+mark(580,(surface+232)/2,"V",aqua)
+mark(435,258,"n",ink)
+meter("整杯体积",volume,3,"L",aqua)
+meter("色素总量",amount,3,"mmol",blue)

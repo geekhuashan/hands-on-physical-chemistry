@@ -1,0 +1,32 @@
+介电常数减半，等能点去哪？
+降低介电常数
+紫色矩形是示意，高度对应 ε，宽度是两珠刚好等能时的间距 lᴮ。温度固定，εlᴮ 的乘积也固定，所以矩形面积一直相同。相对介电常数从 78.4 降到 39.2，高度减半，金尺就从约 0.71 纳米伸到 1.43 纳米。
+===画面===
+const er=lerp(78.4,39.2,t)
+const eps=er*8.85*pow(10,-12)
+const e=1.60*pow(10,-19)
+const thermal=1.38*pow(10,-23)*298
+const lb=e*e/(4*pi*eps*thermal)*pow(10,9)
+const x=125
+const w=310*lb
+const h=1.8*er
+const y=225-h
+dash(x,225-1.8*78.4,579,225-1.8*78.4,muted,1,0.52)
+box(x,y,w,h,violet,0.14)
+frame(x,y,w,h,violet,2,0.79)
+line(104,y,104,225,violet,2)
+line(98,y,110,y,violet,2)
+line(98,225,110,225,violet,2)
+mark(73,(y+225)/2,"ε",violet)
+line(x,253,x+w,253,gold,3)
+line(x,244,x,261,gold,2)
+line(x+w,244,x+w,261,gold,2)
+oval(x,y,20,18,blue,0.18)
+oval(x+w,y,20,18,violet,0.19)
+ring(x,y,18,blue,2)
+ring(x+w,y,18,violet,2)
+mark(x,y,"+",blue)
+mark(x+w,y,"−",violet)
+mark(x+w/2,274,"lᴮ",ink)
+meter("相对介电常数",er,1,"无量纲",violet)
+meter("等能间距",lb,2,"nm",gold)

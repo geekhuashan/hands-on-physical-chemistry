@@ -1,0 +1,30 @@
+功率翻倍，多出的能量在哪？
+调大功率
+蓝点代表红光中的光子，每颗能量相同。光功率从1.00毫瓦升到2.00毫瓦，点间距减半，金色出光口处的通过速率Ṅ翻倍。每秒通过的光子数乘以单颗能量，就是光功率P。
+===画面===
+const power = 1+t
+const energy = 6.63*3.00/6.50
+const rate = power*10/energy
+const spacing = 104/power
+const passes = 560/104*(t+t*t/2)
+const phase = (passes-floor(passes))*spacing
+line(32,106,609,106,faint,2)
+line(32,194,609,194,faint,2)
+dash(32,150,609,150,muted,1,0.55)
+for(let i=0;i<16;i++){
+const x = 322+phase+(i-6)*spacing
+if(x>32 && x<609){
+const visibility = min(clip((x-32)/25),clip((609-x)/25))
+oval(x-8,150,13,3,blue,0.2*visibility)
+dot(x,150,6,blue,visibility)
+}
+}
+oval(322,150,21,69,gold,0.10)
+arc(322,150,52,-pi/2,pi/2,gold,3)
+arc(322,150,52,pi/2,3*pi/2,gold,3)
+line(322,98,322,77,gold,2)
+line(322,202,322,223,gold,2)
+mark(322,53,"Ṅ",ink)
+arrow(376,229,489,229,blue,2)
+meter("光功率",power,2,"mW",gold)
+meter("光子速率",rate,2,"10¹⁵ s⁻¹",blue)

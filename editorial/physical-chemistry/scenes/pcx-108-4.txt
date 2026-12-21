@@ -1,0 +1,31 @@
+58.22焦是怎么留下的？
+拖到过冷五度
+整板表示0.0100摩尔水在熔点凝固放出的60.10焦。过冷5.00开尔文时，每摩尔扣188焦，乘以水的摩尔数得红片所示的1.88焦，剩余金板表示环境收到的58.22焦。
+===画面===
+const d=2.5+2.5*t
+const n=0.0100
+const gross=n*6010
+const cut=n*37.6*d
+const w=7.1*cut
+const h=gross*7.1
+const gap=14+14*t
+box(110,96,h,101,faint,0.28,4)
+frame(110,96,h,101,muted,2,0.42,4)
+box(110,96,h-w,101,gold,0.35,4)
+box(110,103,h-w,86,gold,0.23,3)
+line(110,96,110+h-w,96,gold,2)
+line(110,197,110+h-w,197,gold,2)
+line(110+h-w,96,110+h-w,197,ink,2,0.72)
+box(110+h-w+gap,96,w,101,red,0.53,2)
+frame(110+h-w+gap,96,w,101,red,2,0.8,2)
+dash(110+h-w,91,110+h-w,71,muted,1,0.65)
+dash(110+h,91,110+h,71,muted,1,0.65)
+arrow(110+h,70,110+h+gap,70,red,2)
+line(110,215,110+h,215,muted,1,0.65)
+line(110,209,110,221,muted,1,0.65)
+line(110+h,209,110+h,221,muted,1,0.65)
+mark(323,241,"nL",ink)
+mark(316,70,"Q",ink)
+mark(110+h+gap-w/2,44,"ΔQ",red)
+meter("过冷度",d,2,"K",blue)
+meter("环境接热",gross-cut,2,"J",blue)

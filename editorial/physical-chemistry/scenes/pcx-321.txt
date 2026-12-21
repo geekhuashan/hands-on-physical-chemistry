@@ -1,0 +1,76 @@
+电热毯升十度，两种光差多少？
+红外 10 μm
+可见 0.60 μm
+毯面升温|拖动滑条让同一块绒面升温，对照上方波纹的疏密，用公式比较所选模式的能量台阶相对热能尺度有多高。|x=hc/(\lambda k_{\mathrm B}T)
+逐格计权|每多一个光子就升一级台阶，权重乘一次同样的因子，把各级权重相加便得到总权重。|Z=(1-e^{-x})^{-1}
+读出均值|对总权重取对数再求负斜率，便得每模式平均光子数，沿右图金线追踪升温后的变化。|\bar n=-\partial_x\ln Z=(e^x-1)^{-1}
+假设绒面是黑体，右图纵轴取对数并随波段缩放，四十摄氏度时十微米模式平均约有零点零一零二个光子。
+电热毯剖面
+单模式光子数
+升高毯面温度
+===画面===
+const u=ease(t,0,0.91), temp=303+10*u, wave=k===0?10:0.60, phase=6*pi*u;
+const x=14388/(wave*temp), count=1/(exp(x)-1), signal=k===0?aqua:violet, cycles=k===0?2:5;
+const low=k===0?-2.08:-34.5, high=k===0?-1.97:-33.1, px=389+203*u, py=245-185*(log10(count)-low)/(high-low);
+box(0,0,640,300,faint);
+line(320,29,320,271,faint,1,0.6);
+oval(150,247,121,13,faint,0.55);
+line(223,212,253,212,muted,5);
+line(253,212,253,237,muted,5);
+box(239,233,39,27,ink,0.88,7);
+box(244,238,29,16,blue,0.55,4);
+dot(267,246,2.5,gold,0.5+0.5*u);
+box(30,164,207,75,blue,0.38,14);
+box(32,194,203,43,faint,0.65,12);
+box(31,165,205,30,gold,0.14+0.30*u,12);
+frame(30,164,207,75,muted,2,0.95,14);
+line(35,195,231,195,muted,1,0.7);
+line(35,225,231,225,muted,1,0.5);
+for(let i=0;i<18;i++){
+const fx=40+i*11, fy=165-3*(i%2);
+line(fx,174,fx-3,fy,ink,1.5,0.6);
+line(fx-3,fy,fx-5,fy-4,ink,1.5,0.6);
+}
+for(let i=0;i<10;i++){
+const wx=42+i*18;
+line(wx,211-5*(i%2),wx+18,206+5*(i%2),gold,3,0.47+0.48*u);
+}
+line(91,180,168,180,gold,3,0.75+0.25*u);
+dash(91,180,91,154,gold,1,0.65);
+dash(168,180,168,154,gold,1,0.65);
+line(91,154,168,154,gold,1,0.65);
+arrow(205,145,205,44,muted,1.5,0.8);
+for(let i=0;i<3;i++){
+const center=104+26*i;
+dash(center,145,center,40,faint,1,0.65);
+for(let j=0;j<60;j++){
+const a=j/60, b=(j+1)/60, strength=(0.40+0.46*u)*(1-0.35*a);
+line(center+8*sin(2*pi*cycles*a-phase),145-105*a,center+8*sin(2*pi*cycles*b-phase),145-105*b,signal,1.8,strength);
+}
+}
+for(let i=0;i<6;i++){
+const gx=389+i*203/5, gy=245-i*185/5;
+line(gx,60,gx,245,faint,1,0.65);
+line(389,gy,592,gy,faint,1,0.65);
+}
+arrow(379,252,608,252,muted,1.5);
+arrow(379,252,379,40,muted,1.5);
+mark(611,269,"T",ink);
+mark(371,25,"n̄",ink);
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64, xa=14388/(wave*(303+10*a)), xb=14388/(wave*(303+10*b));
+const ya=245-185*(log10(1/(exp(xa)-1))-low)/(high-low), yb=245-185*(log10(1/(exp(xb)-1))-low)/(high-low);
+line(389+203*a,ya,389+203*b,yb,signal,2,0.45);
+const q=min(b,max(a,u)), xq=14388/(wave*(303+10*q)), yq=245-185*(log10(1/(exp(xq)-1))-low)/(high-low);
+if(u>a){
+line(389+203*a,ya,389+203*q,yq,gold,3,0.94);
+}
+}
+const firstY=245-185*(log10(1/(exp(14388/(wave*303))-1))-low)/(high-low);
+dash(389,firstY,389,252,muted,1,0.55);
+dash(379,py,px,py,gold,1,0.60);
+dash(px,py,px,252,gold,1,0.60);
+ring(389,firstY,6,ink,1.5,0.85);
+dot(px,py,4.5,gold);
+meter("毯面温度",temp-273,1,"°C",gold);
+meter("平均光子数",k===0?count:count*1e34,k===0?4:2,k===0?"/模式":"×10⁻³⁴/模式",signal);

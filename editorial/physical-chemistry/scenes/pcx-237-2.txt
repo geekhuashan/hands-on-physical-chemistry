@@ -1,0 +1,35 @@
+温度一挪，哪道等号会断？
+升高温度
+三块试样间的四条连线对应四个等号。示意中，调成分让上排两个碳等号和左下铁等号保持对齐，右下仍错开。定压时三个成分加一个温度都受这四道约束，所以fₚ为零。
+===画面===
+const shift = 40 * t
+const ironY = 196 - shift
+box(60,77,126,153,aqua,0.16,9)
+box(257,77,126,153,violet,0.16,9)
+box(454,77,126,153,blue,0.13,9)
+frame(60,77,126,153,aqua,2,0.85,9)
+frame(257,77,126,153,violet,2,0.85,9)
+frame(454,77,126,153,blue,2,0.75,9)
+for(let i=0;i<12;i++){
+const col = i - 4 * floor(i / 4)
+const y = 91 + 59 * floor(i / 4)
+dot(80+28*col,y,3,muted,0.48)
+dot(277+28*col,y,3,muted,0.48)
+dot(474+28*col,y,3,muted,0.48)
+}
+mark(123,49,"α",ink)
+mark(320,49,"γ",ink)
+mark(517,49,"β",ink)
+mark(34,119,"C",ink)
+mark(34,196,"Fe",ink)
+line(92,119,550,119,aqua,3)
+line(92,196,348,196,blue,3)
+dash(348,196,550,196,muted,1,0.6)
+line(348,196,478,ironY,t>0?red:blue,3)
+line(478,ironY,550,ironY,t>0?red:blue,3)
+for(let i=0;i<3;i++){
+dot(123+197*i,119,5,aqua)
+dot(123+197*i,i==2?ironY:196,5,i==2&&t>0?red:blue)
+}
+meter("升温示意",t,2,"K",gold)
+meter("铁势差示意",100*t,0,"J/mol",red)

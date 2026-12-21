@@ -1,0 +1,37 @@
+掉得少一截，为何一样久？
+降低浓度下限
+一级消耗中，从初始浓度到下限分成两段等比例下降。各色带的厚度除以该带顶边到杯底的高度，就是该段的相对降幅。下限为8时，上带更厚，但两段各降约10.6%，各耗时约5.6天。
+===画面===
+const low = 9-t
+const ratio = sqrt(low/10)
+const middle = 10*ratio
+const duration = log(1/ratio)/0.02
+const top = 44
+const base = 254
+const midY = base-21*middle
+const lowY = base-21*low
+box(154,lowY,286,base-lowY,blue,0.13)
+box(154,midY,286,lowY-midY,aqua,0.42)
+box(154,top,286,midY-top,gold,0.48)
+line(148,33,148,254,ink,2)
+line(148,254,446,254,ink,2)
+line(446,254,446,33,ink,2)
+line(154,top,440,top,gold,2)
+line(154,midY,440,midY,aqua,2)
+line(154,lowY,440,lowY,blue,2)
+dash(104,32,146,top,gold,1)
+dash(104,66,146,midY,aqua,1)
+dash(104,100,146,lowY,blue,1)
+mark(80,32,"c₀",ink)
+mark(80,66,"c₁",ink)
+mark(80,100,"c*",ink)
+line(463,top,463,base,gold,2)
+line(458,top,468,top,gold,2)
+line(458,base,468,base,gold,2)
+line(478,midY,478,base,aqua,2)
+line(473,midY,483,midY,aqua,2)
+line(473,base,483,base,aqua,2)
+arrow(501,top,501,midY,gold,2)
+arrow(521,midY,521,lowY,aqua,2)
+meter("每段降幅",100*(1-ratio),1,"%",aqua)
+meter("每段耗时",duration,2,"天",blue)

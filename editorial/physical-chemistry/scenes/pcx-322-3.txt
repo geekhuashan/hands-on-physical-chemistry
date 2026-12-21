@@ -1,0 +1,25 @@
+三分之二次幂怎么取？
+放大立方图
+在门槛上，用青色立方体示意n/ζ，取立方根就读出蓝边λ⁻¹，再平方就得到琥珀色一面的面积λ⁻²。拖到末端，边长翻倍，体积变八倍，面积只变四倍。这个面积正对应式子右边与T₍c₎成正比的量。
+===画面===
+const s=1+t
+const a=76*s
+const d=0.36*a
+const x=300-(a+d)/2
+const y=228-a
+const zeta=2.612
+const invLambda=pow(pow(10,20)/zeta,1/3)*s
+box(x,y,a,a,gold,0.22)
+line(x,y,x+d,y-d,aqua,3)
+line(x+d,y-d,x+a+d,y-d,aqua,3)
+line(x+a+d,y-d,x+a,y,aqua,3)
+line(x+a+d,y-d,x+a+d,y+a-d,aqua,3)
+line(x+a+d,y+a-d,x+a,y+a,aqua,3)
+frame(x,y,a,a,gold,2)
+line(x,y+a,x+a,y+a,blue,4)
+dash(x+a+d,y+a/2-d,434,y+a/2-d,muted,1)
+mark(466,y+a/2-d,"n/ζ",aqua)
+mark(x+a/2,y+a/2,"λ⁻²",ink)
+mark(x+a/2,261,"λ⁻¹",blue)
+meter("除ζ后",pow(invLambda,3)/pow(10,20),2,"×10²⁰ m⁻³",aqua)
+meter("平方后",pow(invLambda,2)/pow(10,13),2,"×10¹³ m⁻²",gold)

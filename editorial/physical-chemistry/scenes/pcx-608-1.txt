@@ -1,0 +1,29 @@
+二价为什么要乘四？
+增加二价盐占比
+假设两种盐各有一个正离子，盐的总浓度固定。蓝块代表一价正离子，紫色四格代表二价正离子。同浓度时，紫色每格和蓝块一样大，合起来是四倍。再算上右侧青色负离子，把总面积折半就读出 I。
+===画面===
+const c1=0.001*(1-t)
+const c2=0.001*t
+const cn=c1+2*c2
+const I=(c1+4*c2+cn)/2
+const s=54*sqrt(c1/0.001)
+const q=54*sqrt(c2/0.001)
+const n=54*sqrt(cn/0.001)
+line(72,212,568,212,faint,2)
+frame(91,97,110,115,faint,2,1,9)
+frame(265,97,110,115,faint,2,1,9)
+frame(439,97,110,115,faint,2,1,9)
+box(146-s/2,205-s,s,s,blue,0.82)
+for(let i=0;i<4;i++){
+const col=i-2*floor(i/2)
+const row=floor(i/2)
+box(320+(col-1)*q,205-(row+1)*q,q,q,violet,0.76)
+frame(320+(col-1)*q,205-(row+1)*q,q,q,ink,1,0.65)
+}
+box(494-n/2,205-n,n,n,aqua,0.82)
+mark(146,73,"+1",blue)
+mark(320,73,"+2",violet)
+mark(494,73,"−1",aqua)
+mark(320,249,"÷2",ink)
+meter("负离子浓度",cn,4,"mol L⁻¹",aqua)
+meter("离子强度",I,4,"1",violet)

@@ -1,0 +1,36 @@
+多出的比焓能汽化多少？
+降低出口绝压
+上方金线固定在 h₂＝240。降压时，蓝色液端 h_f 左移，金段从 40 加长到 53，全段从 199 加长到 206。两段相除，就得到下方金色的蒸气质量份额 x，约从 20% 升到 26%。
+===画面===
+const p=290-90*t
+const hf=200-13*t
+const hg=399-6*t
+const h2=240
+const x=(h2-hf)/(hg-hf)
+const left=59+(hf-187)*2.42
+const right=59+(hg-187)*2.42
+const split=59+(h2-187)*2.42
+const mass=65+510*x
+mark(left,72,"h_f",blue)
+mark(split,72,"h₂",ink)
+mark(right,72,"h_g",violet)
+line(left,104,right,104,muted,5)
+line(left,104,split,104,gold,8)
+line(left,94,left,114,blue,3)
+line(right,94,right,114,violet,3)
+line(split,88,split,120,gold,3)
+line(left,132,left,146,muted,2)
+line(right,132,right,146,muted,2)
+line(left,139,right,139,muted,2)
+dash(split,122,mass,188,gold,2)
+box(65,190,510,46,blue,0.2,6)
+box(65,190,mass-65,46,gold,0.65,6)
+for(let i=0;i<19;i++){
+const px=90+25*i
+line(px,225,px+14,201,px+7<=mass?gold:blue,1,0.55)
+}
+frame(65,190,510,46,ink,2,6)
+line(mass,190,mass,236,ink,2)
+mark((65+mass)/2,259,"x",ink)
+meter("出口绝压",p,0,"kPa",blue)
+meter("蒸气质量比",100*x,0,"%",gold)

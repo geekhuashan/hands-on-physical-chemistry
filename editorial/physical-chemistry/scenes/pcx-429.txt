@@ -1,0 +1,73 @@
+夹口内的十毫伏怎样长出来？
+化学势差965
+化学势差减半
+夹口接通|看左侧夹口咬住金属片，青色电子从右向左迁移，两侧逐渐留下异号电荷。|\widetilde{\mu}_e=\mu_e-F\phi
+电场抵住|沿金色箭头看电场向左增强，电子受力向右，右图亮点下行表示迁移驱动力减小。|\Delta\widetilde{\mu}_e=\Delta\mu_e-F\Delta\phi
+平衡落点|拖到末端看亮点落在横轴，驱动力归零，将所选化学势差除以法拉第常数得到内电位差。|\Delta\phi=\Delta\mu_e/96485
+假设理想金属同温有效接触，主例965焦耳每摩尔对应约10.0毫伏内电位差，电荷符号仅作示意，进程不代表真实时间。
+夹口电荷分离
+驱动力随电位变
+逐渐建立电场
+===画面===
+const u=ease(t,0,0.9),D=k===0?965:482.5,V=D*u/96485,R=D*(1-u);
+const gx=380+218*V/0.011,gy=250-190*R/965;
+box(30,108,160,78,gold,0.24,8);
+frame(30,108,160,78,gold,3,1,8);
+box(40,121,120,52,faint,0.7,5);
+line(40,147,143,147,gold,5);
+dot(67,147,8,gold);
+ring(67,147,3,ink,1);
+box(157,85,29,49,gold,0.9,3);
+box(157,160,29,49,gold,0.9,3);
+box(175,134,106,26,blue,0.48,3);
+frame(175,134,106,26,ink,2,0.8,3);
+line(190,140,273,140,ink,1,0.35);
+line(190,154,273,154,ink,1,0.35);
+for(let i=0;i<5;i++){
+const xx=160+i*5;
+line(xx,130,xx+3,134,gold,2);
+line(xx,160,xx+3,164,gold,2);
+}
+dash(177,66,177,230,muted,1,0.6);
+for(let i=0;i<4;i++){
+const yy=94+i*32,op=0.15+0.85*u;
+dot(161,yy,7,aqua,op);
+line(157,yy,165,yy,ink,2,op);
+dot(194,yy,7,red,op);
+line(190,yy,198,yy,ink,2,op);
+line(194,yy-4,194,yy+4,ink,2,op);
+}
+arrow(230,72,121,72,aqua,3,0.15+0.85*(1-u));
+arrow(217,224,137,224,gold,2+3*u,0.15+0.85*u);
+mark(232,224,"E",gold);
+for(let i=0;i<3;i++){
+const p=clip(3*u-i),xx=lerp(237,113,p),yy=143+4*sin(pi*p+i);
+dot(xx,yy,3,aqua,0.2+0.8*sin(pi*p));
+}
+mark(92,201,"A",ink);
+mark(251,185,"B",ink);
+line(380,55,380,250,muted,2);
+arrow(380,250,611,250,muted,2);
+arrow(380,250,380,42,muted,2);
+mark(607,274,"Δφ",ink);
+mark(362,37,"Δμ̃",ink);
+for(let i=0;i<4;i++){
+const yy=60+i*47.5;
+line(381,yy,603,yy,faint,1,0.5);
+}
+for(let i=0;i<40;i++){
+const a=i/40,b=(i+1)/40,xa=380+218*D*a/96485/0.011,xb=380+218*D*b/96485/0.011;
+const ya=250-190*D*(1-a)/965,yb=250-190*D*(1-b)/965;
+line(xa,ya,xb,yb,blue,2,0.45);
+if(b<=u){
+line(xa,ya,xb,yb,aqua,4,1);
+}
+}
+ring(380,250-190*D/965,5,ink,2);
+dash(gx,gy,gx,250,gold,1,0.8);
+dash(380,gy,gx,gy,gold,1,0.8);
+ring(380+218*D/96485/0.011,250,6,aqua,2);
+dot(gx,gy,6,gold);
+ring(gx,gy,10,gold,1,0.4);
+meter("内电位差",V*1000,1,"mV",gold);
+meter("驱动力",R,1,"J/mol",aqua);

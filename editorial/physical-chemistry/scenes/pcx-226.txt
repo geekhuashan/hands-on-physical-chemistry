@@ -1,0 +1,82 @@
+同一杯冰水，功率减半要多等多久？
+净功率20瓦
+净功率10瓦
+冰角缩小|杯底持续送热，浮在水面的蓝色冰块逐渐缩小，温度计的液柱仍停在同一刻度。|\dot Q=C\dot T+mL\dot f_L
+平台计时|右图的亮点沿零度平台右移，升温项为零，功率除以总质量和熔化潜热就得到融化速率。|\dot f_L=\frac{\dot Q}{mL}
+冰尽升温|最后一片冰消失时亮点走到折角，切换功率可比较平台时长，再加热一分钟可读出温升。|\tau_m=\frac{0.60mL}{\dot Q}
+假设常压下的纯冰水共一百克，忽略杯子吸热和散热，二十瓦时平台持续1002秒，随后一分钟升温约2.9摄氏度。
+加热杯中冰水
+水温随时间
+延长加热
+===画面===
+const power=k===0?20:10, mass=0.100, latent=334000, capacity=mass*4180;
+const meltTime=0.60*mass*latent/power, elapsed=(meltTime+60)*ease(t,0,0.94);
+const liquid=min(1,0.40+power*elapsed/(mass*latent)), temp=max(0,elapsed-meltTime)*power/capacity;
+const iceScale=pow(max(0,(1-liquid)/0.60),1/3), level=106, bulbY=181, columnY=145-temp*23;
+const axisX=389, axisY=226, timeScale=216/2064, tempScale=53;
+const elbowX=axisX+meltTime*timeScale, endX=axisX+(meltTime+60)*timeScale;
+const pointX=axisX+elapsed*timeScale, pointY=axisY-temp*tempScale;
+box(20,18,274,264,faint,0.11,16);
+box(348,18,272,264,faint,0.11,16);
+box(57,234,200,29,muted,0.30,9);
+frame(57,234,200,29,muted,1.5,9);
+box(77,234,160,5,gold,0.42+0.20*(power/20),2);
+line(70,257,244,257,muted,1,0.55);
+dot(238,248,3,gold);
+box(65,62,171,153,blue,0.08,12);
+box(68,level,165,106,blue,0.24,8);
+line(69,level,232,level,aqua,1.5,0.66);
+line(65,63,65,202,ink,2,0.73);
+line(236,63,236,202,ink,2,0.73);
+arc(77,202,12,pi/2,pi,ink,2,0.73);
+arc(224,202,12,0,pi/2,ink,2,0.73);
+line(77,214,224,214,ink,2,0.73);
+line(58,63,74,63,ink,2,0.73);
+line(227,63,243,63,ink,2,0.73);
+for(let i=0;i<6;i++){
+const tickY=89+i*18;
+line(67,tickY,77+(i%2)*5,tickY,muted,1,0.83);
+}
+for(let i=0;i<3;i++){
+const heatX=105+i*51, heatY=231-14*((elapsed*power/260+i/3)%1);
+arrow(heatX,heatY,heatX,heatY-7,gold,1.3,0.36+0.42*(power/20));
+}
+if(iceScale>0){
+for(let i=0;i<3;i++){
+const iceX=103+i*43, iceW=(32+4*(i%2))*iceScale, iceH=(27+5*(i%2))*iceScale, iceY=level-iceH*0.17;
+box(iceX-iceW/2,iceY,iceW,iceH,blue,0.77,4*iceScale);
+frame(iceX-iceW/2,iceY,iceW,iceH,ink,1.15,4*iceScale);
+line(iceX-iceW*0.31,iceY+iceH*0.23,iceX+iceW*0.25,iceY+iceH*0.23,ink,1,0.72);
+line(iceX+iceW*0.25,iceY+iceH*0.23,iceX+iceW*0.38,iceY+iceH*0.48,ink,1,0.50);
+}
+}
+box(216,66,12,116,muted,0.46,6);
+frame(216,66,12,116,ink,1.3,6);
+for(let i=0;i<5;i++){
+line(228,145-i*17,233,145-i*17,ink,1,0.70);
+}
+line(222,bulbY,222,columnY,gold,3.5);
+dot(222,bulbY,6,gold);
+for(let i=0;i<3;i++){
+const gridY=axisY-(i+1)*tempScale;
+line(axisX,gridY,605,gridY,faint,1,0.58);
+}
+arrow(axisX,axisY,609,axisY,muted,1.4);
+arrow(axisX,axisY,axisX,48,muted,1.4);
+mark(373,55,"T",ink);
+mark(603,254,"τ",ink);
+line(axisX,axisY,elbowX,axisY,blue,4,0.45);
+line(elbowX,axisY,endX,axisY-60*power/capacity*tempScale,blue,3,0.50);
+dash(elbowX,axisY+2,elbowX,axisY+17,muted,1,0.82);
+dash(pointX,pointY,pointX,axisY+9,gold,1,0.65);
+dash(axisX,pointY,pointX,pointY,gold,1,0.42);
+line(axisX,axisY,min(pointX,elbowX),axisY,aqua,3);
+if(elapsed>meltTime){
+line(elbowX,axisY,pointX,pointY,aqua,3);
+}
+ring(elbowX,axisY,4,ink,1.25,0.78);
+dot(axisX,axisY,3,ink);
+ring(pointX,pointY,9,gold,1,0.48);
+dot(pointX,pointY,4.5,gold);
+meter("液相份额",liquid*100,1,"%",blue);
+meter("水温",temp,2,"°C",gold);

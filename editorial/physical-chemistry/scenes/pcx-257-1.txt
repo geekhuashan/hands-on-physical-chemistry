@@ -1,0 +1,31 @@
+一份碳搬家，要带出几份铁？
+展开分解产物
+三个蓝圆和一个金圆示意铁与碳的三比一配比。金圆向右下移，靠近代表石墨的短线。实际分解量看读数，滑到一半时，每分解半摩尔渗碳体，就生成一点五摩尔铁和半摩尔按碳原子计的石墨。
+===画面===
+const q = t;
+const x1 = lerp(270,150,q);
+const y1 = lerp(115,110,q);
+const x2 = lerp(320,220,q);
+const y2 = lerp(90,110,q);
+const x3 = lerp(320,290,q);
+const y3 = lerp(155,110,q);
+const xc = lerp(365,475,q);
+const yc = lerp(125,175,q);
+frame(90,60,460,185,faint,2,1,18)
+dash(115,215,525,215,faint,2)
+arrow(375,215,465,215,muted,2)
+ring(320,125,82,muted,2,1-q)
+dot(x1,y1,21,blue)
+dot(x2,y2,21,blue)
+dot(x3,y3,21,blue)
+dot(xc,yc,16,gold)
+arc(x1,y1,14,3.5,4.9,aqua,3)
+arc(x2,y2,14,3.5,4.9,aqua,3)
+arc(x3,y3,14,3.5,4.9,aqua,3)
+line(440,200,510,200,ink,3,q)
+line(440,205,510,205,ink,2,q)
+mark(220,35,"Fe",blue)
+mark(475,140,"C",gold)
+mark(520,175,"g",ink)
+meter("已分解",q,2,"mol",gold)
+meter("添出铁",3*q,2,"mol",blue)

@@ -1,0 +1,33 @@
+速率翻四倍，应力涨几倍？
+加快推板
+把蓝线看成幂律拟合。这里n取0.5，意思是先把剪切速率开平方，再乘K。金点沿蓝线从每秒10移到40时，横向读数变为四倍，平方根只翻倍，纵轴上的τ也只翻倍。
+===画面===
+const g = 10+30*t
+const tau = 4*sqrt(g)
+const x0 = 87
+const y0 = 243
+const sx = 11.4
+const sy = 6.5
+const x = x0+sx*g
+const y = y0-sy*tau
+const x1 = x0+sx*10
+const y1 = y0-sy*4*sqrt(10)
+dash(x0,y1,556,y1,muted,1,0.42)
+dash(x1,y0,x1,66,muted,1,0.42)
+arrow(x0,y0,579,y0,muted,2)
+arrow(x0,y0,x0,43,muted,2)
+for(let i=0;i<40;i++){
+const a = 10+30*i/40
+const b = 10+30*(i+1)/40
+line(x0+sx*a,y0-sy*4*sqrt(a),x0+sx*b,y0-sy*4*sqrt(b),blue,4)
+}
+dash(x0,y,x,y,gold,2)
+dash(x,y,x,y0,gold,2)
+dot(x0,y,3,gold)
+dot(x,y0,3,gold)
+dot(x,y,6,gold)
+ring(x1,y1,9,muted,2)
+mark(87,26,"τ",ink)
+mark(599,243,"γ̇",ink)
+meter("剪切速率",g,1,"s⁻¹",blue)
+meter("剪切应力",tau,1,"Pa",gold)

@@ -1,0 +1,37 @@
+一减掉剩液，还剩下谁？
+改变起始配比
+示意图把整珠的一摩尔摊成同宽的格带。右侧青区是共晶凝固前的剩液fₗ，左侧蓝区全是先析A。拖到中点，z为30%，青区占0.75，整带的1扣掉它，蓝区就占0.25。
+===画面===
+const z=0.28+0.04*t;
+const xE=0.40;
+const fL=z/xE;
+const fA=1-fL;
+const left=65;
+const right=575;
+const edge=left+(right-left)*fA;
+box(left,89,edge-left,113,blue,0.25);
+box(edge,89,right-edge,113,aqua,0.22);
+for(let i=0;i<10;i++){
+const x=left+51*i+25.5;
+dash(left+51*i,91,left+51*i,200,muted,1,0.38);
+for(let j=0;j<4;j++){
+const y=104+27*j;
+if(x<edge-7){
+line(x-6,y,x+6,y,blue,2);
+line(x,y-6,x,y+6,blue,2);
+}
+}
+}
+frame(left,89,right-left,113,ink,2);
+line(edge,89,edge,202,ink,3);
+line(left,61,right,61,muted,2);
+line(left,56,left,66,muted,2);
+line(right,56,right,66,muted,2);
+mark(320,39,"1",ink);
+line(left,224,edge,224,blue,3);
+line(edge,224,right,224,aqua,3);
+line(edge,217,edge,231,ink,2);
+mark((left+edge)/2,251,"A",blue);
+mark((edge+right)/2,251,"fₗ",ink);
+meter("剩液份额",100*fL,0,"%",aqua);
+meter("先析A份额",100*fA,0,"%",blue);

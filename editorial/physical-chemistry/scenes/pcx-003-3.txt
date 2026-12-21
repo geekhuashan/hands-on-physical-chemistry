@@ -1,0 +1,40 @@
+指数乘回去，还差多少糖？
+加快五分钟搅拌
+蓝框示意起初每升20克的缺口。金面长和宽都按同一比例缩小，面积就乘上 e⁻ᵏᵗ。五分钟时，k 从0.20增到0.40，金面从每升约7.36克缩到2.71克，再乘0.100升就是整杯的缺口。
+===画面===
+const rate=lerp(0.20,0.40,t)
+const minutes=5
+const fraction=exp(-rate*minutes)
+const side=sqrt(fraction)
+const gap=20*fraction
+const x=151
+const y=48
+const w=335
+const h=200
+const right=x+w*side
+const bottom=y+h*side
+box(x,y,w,h,blue,0.07)
+box(x,y,w*side,h*side,gold,0.38)
+for(let i=1;i<5;i++){
+const gx=x+w*i/5
+line(gx,y,gx,y+h,blue,1,0.24)
+}
+for(let i=1;i<4;i++){
+const gy=y+h*i/4
+line(x,gy,x+w,gy,blue,1,0.24)
+}
+frame(x,y,w,h,blue,2)
+line(x,bottom,right,bottom,gold,3)
+line(right,y,right,bottom,gold,3)
+dot(right,bottom,5,gold)
+dash(right,32,right,y,muted,1,0.65)
+dash(128,bottom,x,bottom,muted,1,0.65)
+arrow(x+w-8,32,right,32,violet,2)
+arrow(128,y+h-7,128,bottom,violet,2)
+mark(x+w*side/2,y+h*side/2,"D",ink)
+line(x,264,x+w,264,blue,2)
+line(x,258,x,269,blue,2)
+line(x+w,258,x+w,269,blue,2)
+mark(521,264,"D₀",blue)
+meter("每升缺口",gap,2,"g/L",gold)
+meter("整杯缺口",0.100*gap,2,"g",blue)

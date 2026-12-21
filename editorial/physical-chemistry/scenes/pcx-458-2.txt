@@ -1,0 +1,34 @@
+两边的化学项怎么消掉？
+拉大两端电位差
+示意中，左右同材引线的蓝色化学项等长，右减左就相消。左侧 φ 固定在 0.30 伏，右侧升到 1.80 伏时，右边红箭头多降了 1.50 伏所对应的一截，正是 −FΔφ。
+===画面===
+const phiL=0.30
+const deltaPhi=lerp(0.30,1.50,t)
+const phiR=phiL+deltaPhi
+const drop=68
+const leftY=108+drop*phiL
+const rightY=108+drop*phiR
+box(95,49,183,29,muted,0.13,9)
+box(362,49,183,29,muted,0.13,9)
+frame(95,49,183,29,muted,1.5,1,9)
+frame(362,49,183,29,muted,1.5,1,9)
+line(116,60,256,60,faint,2)
+line(383,60,523,60,faint,2)
+line(143,108,230,108,blue,6)
+line(410,108,497,108,blue,6)
+dash(230,108,410,108,blue,1,0.45)
+arrow(186,112,186,leftY,red,3)
+arrow(453,112,453,rightY,red,3)
+dot(186,leftY,4,gold)
+dot(453,rightY,4,gold)
+dash(186,leftY,561,leftY,muted,1)
+dash(453,rightY,561,rightY,muted,1)
+line(561,leftY,561,rightY,red,2)
+line(554,leftY,567,leftY,red,2)
+line(554,rightY,567,rightY,red,2)
+mark(186,27,"L",ink)
+mark(453,27,"R",ink)
+mark(319,88,"μₑ",blue)
+mark(593,(leftY+rightY)/2,"Δ",red)
+meter("电位差",deltaPhi,2,"V",blue)
+meter("总势差",-96485*deltaPhi,0,"J/mol",red)

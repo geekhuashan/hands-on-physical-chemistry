@@ -1,0 +1,34 @@
+暖一小格能多存多少？
+比较气温
+蓝线表示归一化转动内能，金点标出当前温度，金色切线的斜率给出仪表中的归一化热容。纵轴随温度调整比例。温度从2降到1 K，平方因子增至四倍，指数因子却乘上e⁻¹⁰，热容约剩五千五百分之一。
+===画面===
+const temp = 2 - t
+const low = temp - 0.13
+const high = temp + 0.13
+const energy = 60*exp(-20/temp)
+const heat = 12*pow(10/temp,2)*exp(-20/temp)
+const topEnergy = 60*exp(-20/high)
+const scaleY = 174/topEnergy
+const y = 246-energy*scaleY
+const left = 91
+const width = 490
+const x = left + width/2
+const dx = 0.065
+const span = width*dx/0.26
+const rise = heat*dx*scaleY
+arrow(91,246,596,246,muted,2)
+arrow(91,246,91,35,muted,2)
+mark(58,42,"Uᵣ",ink)
+mark(610,246,"T",ink)
+dash(91,y,x,y,muted,1)
+dash(x,y,x,246,muted,1)
+for(let i=0;i<52;i++){
+const a = low + 0.26*i/52
+const b = a + 0.26/52
+line(left+width*i/52,246-scaleY*60*exp(-20/a),left+width*(i+1)/52,246-scaleY*60*exp(-20/b),blue,3)
+}
+line(x-span,y+rise,x+span,y-rise,gold,3)
+dot(x,y,5,gold)
+mark(x+span/2,y-rise/2-38,"Cᵥᵣ",ink)
+meter("温度",temp,2,"K",gold)
+meter("归一热容",heat,8,"无量纲",blue)

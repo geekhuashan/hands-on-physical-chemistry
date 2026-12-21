@@ -1,0 +1,30 @@
+两点靠近，斜率会去哪？
+缩短取点间隔
+从第5分钟出发，把取点间隔从5分钟缩到0.2分钟。灰横线表示时间间隔，红竖线向下表示温度降低。带负号的温度改变量除以时间间隔，得到蓝色割线的斜率，逐渐趋近金色切线的斜率。
+===画面===
+const rate=-log(0.70)/5
+const span=lerp(5,0.2,t)
+const start=20+60*exp(-5*rate)
+const end=20+60*exp(-rate*(5+span))
+const x=136+73*span
+const y=34+10*(64-end)
+dash(63,54,574,54,faint,1)
+dash(136,38,136,246,muted,1)
+arrow(63,246,590,246,muted,2)
+arrow(63,246,63,29,muted,2)
+for(let i=0;i<60;i++){
+const a=4+i/10
+const b=a+0.1
+line(63+73*(a-4),34+10*(44-60*exp(-rate*a)),63+73*(b-4),34+10*(44-60*exp(-rate*b)),aqua,3)
+}
+line(94,54-42*rate*420/73,351,54+215*rate*420/73,gold,3)
+dash(136,54,x,54,muted,2)
+line(x,54,x,y,red,3)
+line(136,54,x,y,blue,2)
+dot(136,54,5,ink)
+dot(x,y,5,blue)
+mark(37,37,"T",ink)
+mark(602,268,"t",ink)
+mark(155,269,"5",ink)
+meter("取点间隔",span,1,"min",blue)
+meter("连线斜率",(end-start)/span,2,"K/min",blue)

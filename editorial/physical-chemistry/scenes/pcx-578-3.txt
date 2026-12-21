@@ -1,0 +1,35 @@
+转移剂翻倍，链长为何没减半？
+增加转移剂
+蓝串代表基准的一条链，两条金串代表转移增加的平均链数。第一条始终算一条，第二条从透明到显实，权重从零增至一。总单元数固定为一千，除以平均总链数，数均聚合度从五百降至约三百三十三。
+===画面===
+const cS=lerp(0.004,0.008,t)
+const added=1000*0.50*cS/2.00
+const chains=1+added
+const xn=1000/chains
+const w=420*xn/500
+const left=105
+const right=left+w
+const weight=added-1
+const intervals=floor(w/24)
+line(left,54,right,54,muted,2)
+line(left,48,left,60,muted,2)
+line(right,48,right,60,muted,2)
+mark(left+w/2,31,"Xₙ",ink)
+line(left,96,right,96,blue,5)
+line(left,157,right,157,gold,5)
+line(left,218,right,218,gold,5,weight)
+for(let i=0;i<18;i++){
+if(i<intervals){
+const x=left+w*i/intervals
+dot(x,96,7,blue)
+dot(x,157,7,gold)
+dot(x,218,7,gold,weight)
+}
+}
+dot(right,96,7,blue)
+dot(right,157,7,gold)
+dot(right,218,7,gold,weight)
+mark(65,96,"1",blue)
+mark(65,157,"+",gold)
+meter("平均链数",chains,2,"条",gold)
+meter("数均聚合度",xn,0,"无量纲",blue)

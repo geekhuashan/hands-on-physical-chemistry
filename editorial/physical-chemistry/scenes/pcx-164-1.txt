@@ -1,0 +1,31 @@
+同样是300千帕，氧气占多少？
+增加氧气占比
+筒里每个点示意相同的摩尔数。每把一个灰点换成蓝点，氧气的摩尔数 nᵢ 就增加一份，总摩尔数 n 和总绝压 p 都不变。蓝点从10个增到21个，yᵢ 就从0.10变到0.21，乘以300千帕，pᵢ 就从30升到63千帕。
+===画面===
+const count=10+round(11*t)
+const p=300
+const yi=count/100
+line(49,91,49,219,muted,5)
+line(49,155,112,155,muted,8)
+box(110,78,458,154,blue,0.07,10)
+frame(110,78,458,154,ink,3,1,10)
+box(110,81,17,148,muted,0.36,4)
+line(127,82,127,228,ink,3)
+line(145,91,550,91,faint,2)
+line(145,219,550,219,faint,2)
+for(let i=0;i<100;i++){
+const row=floor(i/20)
+const col=i-20*row
+const order=37*i-100*floor(37*i/100)
+const cx=146+20.7*col+3*sin(8*t+i*2.4)
+const cy=105+25*row+4*cos(9*t+i*1.7)
+dot(cx,cy,5.6,order<count?blue:muted,order<count?1:0.55)
+}
+mark(282,50,"n",ink)
+line(301,51,397,51,muted,1.5)
+line(397,51,397,74,muted,1.5)
+mark(228,260,"nᵢ",blue)
+line(250,258,315,258,blue,1.5)
+line(315,258,315,228,blue,1.5)
+meter("氧气占比",yi*100,0,"%",blue)
+meter("氧分压",yi*p,0,"kPa",blue)

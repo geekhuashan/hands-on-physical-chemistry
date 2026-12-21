@@ -1,0 +1,29 @@
+氢为什么要配成一对？
+增加清点份量
+以C₂H₄为例，每个圆代表等量的原子。上排两个碳圆各对应一份二氧化碳，下排四个氢圆两两配成两份水。燃料从半摩尔增到一摩尔，两种产物都从一摩尔增到两摩尔。
+===画面===
+const q=0.5+0.5*t;
+const r=13*sqrt(q);
+const d=lerp(50,30,t);
+dash(60,150,580,150,faint,1);
+frame(65,42,510,88,faint,2,18);
+frame(65,173,510,88,faint,2,18);
+for(let i=0;i<2;i++){
+const cx=160+320*i;
+oval(cx,86,64,30,blue,0.07);
+ring(cx,86,43,blue,2,0.5);
+dot(cx,86,r,blue);
+}
+for(let i=0;i<2;i++){
+const cx=160+320*i;
+oval(cx,217,64,30,gold,0.09);
+ring(cx,217,60,gold,2,0.5);
+dot(cx-d/2,217,r,gold);
+dot(cx+d/2,217,r,gold);
+}
+mark(320,65,"C",blue);
+mark(320,106,"CO₂",blue);
+mark(320,197,"H",gold);
+mark(320,239,"H₂O",gold);
+meter("二氧化碳",2*q,2,"mol",blue);
+meter("水",2*q,2,"mol",gold);

@@ -1,0 +1,32 @@
+速率不为零，总碳为何不降？
+推进反应
+青线在任意时刻都停在50，因为lᵀS为零，乘上速率v也为零。按每升每秒1毫摩尔推进，漏记的红线每秒少记1毫摩尔碳每升。到第5秒红点落在45，两点间的红色竖段就是漏掉的碳。
+===画面===
+const seconds = 5*t;
+const total = 50;
+const missing = seconds*1;
+const redTotal = total-missing;
+const x = 118+89*seconds;
+const y = 81+25*(total-redTotal);
+arrow(118,248,586,248,muted,2)
+arrow(118,248,118,30,muted,2)
+mark(598,249,"t",muted)
+mark(69,37,"lᵀc",muted)
+dash(118,81,563,81,muted,1)
+dash(118,206,563,206,muted,1)
+mark(81,81,"50",muted)
+mark(81,206,"45",muted)
+line(118,81,563,81,aqua,3,0.32)
+line(118,81,563,206,red,3,0.25)
+dash(x,81,x,248,gold,1)
+line(118,81,x,y,red,4)
+line(118,81,x,81,aqua,4)
+if(t>0){
+line(x,81,x,y,red,3)
+dot(x,y,5,red)
+}
+ring(x,81,6,aqua,3)
+mark(118,271,"0",muted)
+mark(563,271,"5",muted)
+meter("完整总碳",total,1,"mmol C/L",aqua)
+meter("漏记总碳",redTotal,1,"mmol C/L",red)

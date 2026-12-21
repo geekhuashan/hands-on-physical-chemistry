@@ -1,0 +1,31 @@
+这两个负号怎么变成输出？
+增加耗氢量
+金色圆盘的总面积表示这批氢的放热基准，蓝色扇形表示最大电功。耗氢量从四分之一摩尔增到一摩尔，两块面积同步增大。负号将焓变和自由能变转为正值，蓝色面积始终约占整圆的百分之八十三。
+===画面===
+const n=0.25+0.75*t;
+const h=285.83*n;
+const q=298.15*163.3*n/1000;
+const g=h-q;
+const f=g/h;
+const r=110*sqrt(n);
+const cx=320;
+const cy=153;
+const a=-pi/2;
+const b=a+2*pi*f;
+oval(cx,cy,r,r,gold)
+for(let i=0;i<100;i++){
+const u=a+2*pi*f*(i+0.25)/100;
+const v=a+2*pi*f*(i+0.75)/100;
+line(cx,cy,cx+r*cos(u),cy+r*sin(u),blue,3)
+line(cx,cy,cx+r*cos(v),cy+r*sin(v),blue,3)
+}
+ring(cx,cy,r,gold,3)
+line(cx,cy,cx+r*cos(a),cy+r*sin(a),ink,2)
+line(cx,cy,cx+r*cos(b),cy+r*sin(b),ink,2)
+dot(cx,cy,4,ink)
+line(cx+r+8,cy,cx+r+55,cy,gold,2)
+mark(cx+r+85,cy,"−ΔH",gold)
+line(cx-r*0.45,cy+12,180,cy+48,blue,2)
+mark(135,cy+48,"−ΔG",blue)
+meter("最大电功",g,2,"kJ",blue)
+meter("放热基准",h,2,"kJ",gold)

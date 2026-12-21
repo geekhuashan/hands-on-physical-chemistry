@@ -1,0 +1,32 @@
+金点越低，来料为何越快？
+降低表面浓度
+灰色轮缘到右侧体相始终隔100微米。左侧金点从8降到4时，蓝色竖边表示的浓差cᵦ−cₛ从2增到6。横向的δ固定，斜线就变成原来三倍陡，D也固定，朝轮缘的青色来料箭头便按三倍画长。
+===画面===
+const cs=8*(1-t)
+const j=(10-cs)*10
+const surface=205-13.5*cs
+box(104,70,28,135,muted,0.15,4)
+for(let i=0;i<7;i++){
+line(106,80+19*i,128,70+19*i,muted,1,0.45)
+}
+dash(136,70,520,70,faint,2)
+dash(520,70,520,205,faint,2)
+arrow(136,205,560,205,muted,2)
+arrow(136,205,136,43,muted,2)
+line(136,surface,520,surface,aqua,2)
+line(520,surface,520,70,blue,3)
+line(136,surface,520,70,blue,3)
+dot(136,surface,6,gold)
+dot(520,70,5,blue)
+arrow(420,109,420-1.4*j,109,aqua,3)
+mark(444,109,"J",aqua)
+line(136,244,520,244,muted,2)
+line(136,238,136,250,muted,2)
+line(520,238,520,250,muted,2)
+mark(328,264,"δ",muted)
+mark(90,surface,"cₛ",gold)
+mark(547,62,"cᵦ",blue)
+mark(109,44,"c",muted)
+mark(581,205,"x",muted)
+meter("表面浓度",cs,1,"mol/m³",gold)
+meter("来料通量",j,0,"μmol/(m²·s)",aqua)

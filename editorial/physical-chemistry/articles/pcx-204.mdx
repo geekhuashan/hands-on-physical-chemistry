@@ -1,0 +1,79 @@
+---
+title: "山上水都开了，面条怎么还嫌不够热？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-204"
+summary: "露营锅里的水已经翻滚，山上的面条仍可能比山脚煮得慢，因为开水的温度变了。"
+tags: ["生活里的物理化学"]
+---
+
+两口一样的浅锅，各盛同样多的清水。探针悬在水里，没碰锅底。两锅都在冒泡，一支温度计却停在93.4摄氏度，另一支指着100摄氏度。
+
+两锅都已持续沸腾，锅外气压分别是80.0千帕和101.3千帕。要是把80.0千帕那口锅的外压降到70.0千帕，你猜水温还会掉几度？
+
+<Experiment name="pcx-204" revision="a59d9ba73d409160" />
+
+滑杆改的是锅外气压。锅里放大的气泡还在往上走，金色温度柱却往下缩。右图的金点沿蓝色饱和曲线向左下滑，盯住它身边那截短切线。切线的斜率告诉我们局部的压力响应，把这些小段接起来，才能算出气压降一截，沸点究竟掉几度。
+
+## 火开大，温度计会跟吗
+
+同一口敞锅，水量相同，外压固定，分别在微滚和大滚时等探针读数稳定。大火送进的热主要让更多水变成蒸气，两次读数应很接近。泡多只能说明汽化更快，单凭泡势猜水温容易猜高。
+
+想象一个带活塞的透明筒，里面只有液水和水蒸气。温度固定，慢慢压下活塞，一些蒸气凝成水。拉起活塞，一些水又蒸发。只要两相都还在，蒸发与凝结重新平衡后，压力就回到原值。这是饱和蒸气压$p_s$，用帕或千帕表示。浅锅里忽略水深和表面张力，沸腾时$p_s$等于锅外气压$p_{\rm ext}$。外压越低，水越早升到蒸气泡能持续长大的温度。
+
+## 活塞抬起的那点空间
+
+让筒里的水每次只升温一点，等两相平衡就记一次压力。温差越缩越小，两点间的连线就越贴近切线。要把这道斜率和手边的活塞联系起来，可以用克拉佩龙关系。
+
+$$
+\frac{\mathrm dp_s}{\mathrm dT}=\frac{\Delta_{\mathrm{vap}}H_m}{T(V_g-V_l)}
+$$
+
+<StepFigure name="pcx-204-1" revision="f5be157a163169c4" />
+
+$T$是绝对温度，用开尔文。摩尔汽化焓$\Delta_{\mathrm{vap}}H_m$是一摩尔水变成同温蒸气所需的热，单位为焦耳每摩尔。$V_g$和$V_l$是蒸气和液水的摩尔体积，单位为立方米每摩尔。两者之差就是活塞为一摩尔水汽化多让出的空间。汽化吸热，体积也增大，所以斜率为正，单位是帕每开尔文。
+
+这段温压下，液水的体积小得可以略去。把水蒸气近似当成理想气体，用$RT/p_s$代替体积差。压力用帕，气体常数$R$取8.314焦耳每摩尔每开尔文。再把两边除以$p_s$，就能比较每升高一开尔文，压力相对自身涨多少。
+
+$$
+\frac{\mathrm d\ln p_s}{\mathrm dT}\simeq\frac{\Delta_{\mathrm{vap}}H_m}{RT^2}
+$$
+
+<small className="pc-formula-note">用气体体积近似汽化增加的体积，再用理想气体关系求饱和蒸气压的自然对数随温度变化的快慢。</small>
+
+左边是压力自然对数对温度的斜率，单位为每开尔文。相同的压力增量落在较低的压力上，占原压力的比例更大。
+
+## 降十千帕，少几度
+
+把两处沸点之间的温区切成窄条。每条用斜率乘带方向的温差，给出一小截对数变化。切得无限细再相加，中间的对数读数相消，只留下两端压力比的对数。把汽化焓视为恒定，利用$-1/T$的导数是$1/T^2$，就能算出这笔总变化。
+
+$$
+\ln\frac{p_2}{p_1}=-\frac{\Delta_{\mathrm{vap}}H_m}{R}\left(\frac1{T_2}-\frac1{T_1}\right)
+$$
+
+<StepFigure name="pcx-204-2" revision="30dd09d2e1c5a432" />
+
+$p_1$和$p_2$是两处外压，用同一单位，比值无量纲。$T_1$和$T_2$是对应的开尔文沸点。外压降低时，对数为负，等式右边带负号，所以新沸点的倒数更大。把温度倒数单独移到左边，最后取倒数就能读出水温。
+
+$$
+\frac1{T_2}=\frac1{T_1}-\frac R{\Delta_{\mathrm{vap}}H_m}\ln\frac{p_2}{p_1}
+$$
+
+<StepFigure name="pcx-204-3" revision="d421b70074760f2b" />
+
+取$p_1$为101.3千帕、$T_1$为373.15开尔文，也就是100摄氏度。汽化焓取40700焦耳每摩尔。$p_2$为80.0千帕时，压力比的自然对数约为$-0.236$。乘上$-R/\Delta_{\mathrm{vap}}H_m$，给原来的温度倒数加约0.0000482每开尔文。取倒数得约366.6开尔文，也就是93.4摄氏度。只把外压降到70.0千帕，同法得89.8摄氏度，又低了约3.6度。
+
+<figure className="pc-model not-prose"><fieldset><legend>水面上方的绝对压力</legend><div className="pc-choices"><label><input name="pc-5-4" className="pc-choice-0" type="radio" value="0" defaultChecked />80 kPa</label><label><input name="pc-5-4" className="pc-choice-1" type="radio" value="1" />101.3 kPa</label><label><input name="pc-5-4" className="pc-choice-2" type="radio" value="2" />150 kPa</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">水的近似沸点 <strong>93.4 ℃</strong></span><span className="pc-now pc-now-1">水的近似沸点 <strong>100 ℃</strong></span><span className="pc-now pc-now-2">水的近似沸点 <strong>111.5 ℃</strong></span></div><div className="pc-row pc-row-0"><span>80 kPa</span><span><b style={{width:"83.767%"}} /></span><span>93.4 ℃</span></div><div className="pc-row pc-row-1"><span>101.3 kPa</span><span><b style={{width:"89.686%"}} /></span><span>100 ℃</span></div><div className="pc-row pc-row-2"><span>150 kPa</span><span><b style={{width:"100.000%"}} /></span><span>111.5 ℃</span></div><figcaption>从常压沸点出发，近似取摩尔汽化焓 40.7 千焦，用克劳修斯–克拉佩龙方程积分估计。读数只作局部估算。</figcaption></figure>
+
+## 锅里还滚着，面芯呢
+
+营地气压会随天气变。要是清水换成浓盐汤，同一外压下盐会压低水的蒸气压，汤就得更热才沸腾，面条溶进汤里的物质也会影响读数。至于多久煮透，还看面的粗细和吸水快慢。往93.4摄氏度那口锅里拨一筷子面，水温暂时下降，重新沸腾后探针回到约93.4摄氏度。夹一根，用筷尖掐开，看看水和热走到哪儿了
+
+<small>生活里的物理化学　·　204　·　[知识树 · 饱和蒸气压与海拔沸点](/topics/physical-chemistry#s-5.4)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§5.4「单组分系统的相平衡」，第 277–285 页</summary>
+
+单组分体系先由相律判定相区自由度，再沿两相共存线对化学势相等条件微分，得到式（5.12）的 dp/dT=ΔH/(TΔV)。蒸气近理想且凝聚相体积可略时，可继续积分求蒸气压，并用安托万式与楚顿规则作经验处理。随后读水和硫的稳定、介稳相界，核对外加惰性气体的压力修正，最后把气液临界点与超临界区接入同一温压图。
+
+</details>

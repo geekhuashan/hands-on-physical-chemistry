@@ -1,0 +1,32 @@
+一杯里粉核占多少地方？
+改变杯内容积
+蓝球示意六颗相同粉核，每颗半径a_c都是100纳米。拖动时杯内容积V从5降到3立方微米，粉核总体积不变，占比便从约0.50%升到0.84%。式中的N先把单颗体积合起来，再除以V。
+===画面===
+const V=5-2*t;
+const h=180*V/5;
+const r=100;
+const total=6*(4*pi/3)*pow(r/1000,3);
+const fraction=total/V;
+const top=250-h;
+line(155,55,155,255,muted,3);
+line(485,55,485,255,muted,3);
+line(155,255,485,255,muted,3);
+box(158,top,324,h,aqua,0.09);
+line(158,top,482,top,aqua,2);
+dash(160,70,480,70,faint,1);
+for(let i=0;i<6;i++){
+const x=220+100*(i-3*floor(i/3));
+const y=220-60*floor(i/3);
+dot(x,y,19,blue,0.94);
+arc(x-4,y-5,9,3.5,5.3,aqua,2,0.7);
+}
+line(220,220,239,220,gold,3);
+dot(220,220,2,gold);
+mark(252,218,"a_c",ink);
+arrow(520,250,520,top,aqua,2);
+line(493,250,531,250,muted,1);
+line(493,top,531,top,muted,1);
+mark(555,(250+top)/2,"V",ink);
+mark(320,282,"N",ink);
+meter("杯内容积",V,2,"μm³",aqua);
+meter("核体积分数",100*fraction,2,"%",blue);

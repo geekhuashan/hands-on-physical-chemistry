@@ -1,0 +1,70 @@
+把小珠推远一倍，要多花多少能量？
+偏移0.010摩尔
+偏移0.005摩尔
+推离槽底|金色小珠沿浅槽向右移，蓝色空圈保留起点，对应甲减少而乙增加同样的量。|\mathrm{d}n_B=-\mathrm{d}n_A=\mathrm{d}\xi
+斜率回拉|看右侧金色切线随右移变陡，左侧青色箭头指回槽底，正斜率给出返回趋势。|\frac{\mathrm{d}G}{\mathrm{d}\xi}=RT\ln\frac{n_B}{n_A}
+能量代价|金色竖段量出偏移后的自由能增量，切换半幅偏移，终点读数便约降为四分之一。|\delta G\simeq\frac12(4986)(\delta\xi)^2
+假设恒温恒压封闭理想混合体系仅做体积功，温度300 K，初始各1 mol，偏移0.010 mol约需0.2493 J，槽形示意并放大。
+纸槽与小珠
+自由能谷底
+缓缓推开小珠
+===画面===
+const u=ease(t,0,0.9);
+const dmax=k===0?0.010:0.005;
+const dx=dmax*u;
+const q=dx/0.012;
+const energy=0.5*4986*dx*dx;
+const bx=157+112*q;
+const by=217-100*q*q;
+const gx=484+112*q;
+const gy=240-180*q*q;
+const slope=-360*q/112;
+const reveal=ease(t,0.30,0.61);
+const gain=ease(t,0.62,0.9);
+box(20,18,274,264,ink,0.025,14);
+box(348,18,272,264,ink,0.025,14);
+line(42,256,272,256,muted,2);
+line(65,256,86,185,muted,4);
+line(249,256,228,185,muted,4);
+for(let i=0;i<60;i++){
+const a=-1+2*i/60;
+const b=-1+2*(i+1)/60;
+line(157+112*a,230-100*a*a,157+112*b,230-100*b*b,muted,8);
+line(157+112*a,225-100*a*a,157+112*b,225-100*b*b,ink,2);
+}
+dash(157,225,157,245,faint,1);
+ring(157,217,8,blue,2,0.7);
+for(let i=0;i<5;i++){
+const z=(i+1)/5;
+dot(157+112*q*z,217-100*q*q*z*z,2,gold,0.12+0.1*z);
+}
+line(bx,by+8,bx,by+12,ink,2);
+dot(bx,by,9,gold);
+dot(bx-3,by-3,2,ink,0.8);
+arrow(bx+3,by-25,bx+3-43*q,by-25,aqua,3,reveal);
+arrow(181,68,181+53*q,68,gold,3,u);
+line(157,83,157,94,muted,2);
+line(bx,83,bx,94,gold,2);
+dash(157,89,bx,89,gold,2);
+line(366,240,608,240,muted,2);
+arrow(484,255,484,32,muted,2);
+mark(607,260,"ξ",ink);
+mark(465,35,"G",ink);
+for(let i=0;i<4;i++){
+const h=60+i*45;
+line(372,h,602,h,faint,1,0.55);
+}
+for(let i=0;i<80;i++){
+const a=-1+2*i/80;
+const b=-1+2*(i+1)/80;
+line(484+112*a,240-180*a*a,484+112*b,240-180*b*b,blue,3);
+}
+ring(484,240,5,blue,2);
+dash(gx,gy,gx,240,gold,2,0.4+0.6*gain);
+dash(484,gy,gx,gy,gold,1,gain);
+line(gx-20,gy-20*slope,gx+20,gy+20*slope,gold,3,reveal);
+line(gx+9,240,gx+9,gy,gold,4,gain);
+dot(gx,gy,6,gold);
+ring(gx,gy,10,gold,1,0.35);
+meter("进度偏移",dx,4,"mol",gold);
+meter("自由能增量",energy*1000,2,"mJ",gold);

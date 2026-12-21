@@ -1,0 +1,40 @@
+薄片切细后，红角去哪了？
+切细能量薄片
+示意中，横轴的ε从零走到余额0.10电子伏。每个青色长方形的高是左边缘的ρ‡，宽是能量片宽。切得越细，红色漏角越小，青色面积之和就越接近曲线下的完整面积，也就是态数N‡。
+===画面===
+const span=0.10
+const count=4+16*t
+const step=span/count
+const full=floor(count)
+const rest=span-full*step
+const sum=step*(20*full+200*step*full*(full-1))+rest*(20+400*full*step)
+const left=100
+const base=240
+const scale=4680
+const height=2.8
+dash(100,72,568,72,faint,1)
+dash(568,72,568,240,muted,1.5)
+for(let i=0;i<20;i++){
+const a=i*step
+const b=min(span,a+step)
+if(b>a){
+const x=left+scale*a
+const w=scale*(b-a)
+const y=base-height*(20+400*a)
+box(x,y,w,base-y,aqua,0.28)
+line(x,y,x+w,y,aqua,1.5)
+line(x,y,x,base,aqua,1)
+for(let j=0;j<5;j++){
+const f=(j+0.5)/5
+line(x+w*f,y-height*400*(b-a)*f,x+w*f,y,red,max(1,w/5),0.55)
+}
+}
+}
+line(100,184,568,72,blue,3)
+arrow(100,240,600,240,muted,1.8)
+arrow(100,240,100,45,muted,1.8)
+mark(67,56,"ρ‡",ink)
+mark(604,268,"ε",ink)
+mark(568,268,"E−E₀",gold)
+meter("单片宽度",step,3,"eV",blue)
+meter("面积估计",sum,2,"无量纲",aqua)

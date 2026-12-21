@@ -1,0 +1,74 @@
+冰箱少耗四十焦耳，少留下多少熵？
+耗电 100 J
+耗电 60 J
+循环搬热|沿蓝色管路追踪金色标记，冷藏室流出的热加上输入的电功，一起排向厨房。|Q_h=Q_c+W
+热量折熵|把冷热端各自的累计热量除以绝对温度，右图红线和青线的高度就分别对应放热与吸热的热温商。|\frac{Q_h}{T_h},\ \frac{Q_c}{T_c}
+一圈结账|金点回到管路起点时，右图两线的竖直间距就是冷热源的净熵增，也是这一圈产生的熵。|S_i=\frac{Q_h}{T_h}-\frac{Q_c}{T_c}
+示意稳态运行一圈，假设冷热源恒为二百七十和三百开尔文，热与功均匀累计，耗电一百焦耳时终点熵增为0.222焦耳每开尔文。
+冰箱剖面
+冷热端热温商
+推进制冷循环
+===画面===
+const work=k===0?100:60, coldHeat=300, hotHeat=coldHeat+work;
+const coldRatio=coldHeat/270, hotRatio=hotHeat/300, entropy=(hotRatio-coldRatio)*t;
+const phase=4*t, px=phase<1?94+106*phase:phase<2?200:phase<3?200-106*(phase-2):94;
+const py=phase<1?92:phase<2?92+137*(phase-1):phase<3?229:229-137*(phase-3);
+const gx=378, gy=244, span=214, scale=132;
+const nowX=gx+span*t, coldY=gy-scale*coldRatio*t, hotY=gy-scale*hotRatio*t;
+box(49,34,144,229,muted,0.22,14);
+frame(49,34,144,229,muted,2,1,14);
+box(61,48,120,132,blue,0.12,8);
+frame(61,48,120,132,muted,1,0.65,8);
+box(61,187,120,64,faint,0.32,8);
+line(61,148,180,148,muted,2,0.65);
+line(61,157,180,157,muted,1,0.35);
+box(73,119,24,27,aqua,0.22,4);
+frame(73,119,24,27,aqua,1,0.65,4);
+box(110,126,31,20,blue,0.32,4);
+frame(110,126,31,20,blue,1,0.8,4);
+line(116,126,134,126,ink,2,0.65);
+box(183,53,5,25,ink,0.65,2);
+box(183,155,5,21,ink,0.65,2);
+frame(201,85,25,132,red,2,0.48,10);
+for(let i=0;i<8;i++){
+const finY=99+15*i;
+line(197,finY,227,finY,red,2,0.2+0.6*hotHeat/400*t);
+}
+frame(94,92,106,137,blue,5,0.86,0);
+line(94,92,170,92,aqua,6,0.92);
+arrow(125,117,125,100,aqua,2,0.24+0.76*t);
+arrow(155,117,155,100,aqua,2,0.24+0.76*t);
+arrow(232,121,240+39*t*hotHeat/400,121,red,3,0.28+0.65*t);
+arrow(232,148,240+39*t*hotHeat/400,148,red,3,0.28+0.65*t);
+arrow(232,175,240+39*t*hotHeat/400,175,red,3,0.28+0.65*t);
+oval(147,229,24,15,muted);
+oval(147,227,20,11,blue,0.62);
+line(137,224,156,224,ink,2,0.5);
+arrow(147,258,147,249-4*t*work/100,gold,2+k*0.2+work/100,0.32+0.65*t);
+ring(94,92,9,ink,1,0.62);
+dot(px,py,10,gold,0.2);
+dot(px,py,5,gold);
+for(let i=0;i<4;i++){
+const gridY=gy-44*(i+1);
+line(gx,gridY,592,gridY,faint,1,0.45);
+}
+arrow(gx,gy,608,gy,muted,2);
+arrow(gx,gy,gx,41,muted,2);
+mark(359,49,"S",muted);
+mark(602,266,"τ",muted);
+dash(gx,gy,592,gy-scale*coldRatio,aqua,1,0.45);
+dash(gx,gy,592,gy-scale*hotRatio,red,1,0.45);
+for(let i=0;i<60;i++){
+const fraction=t*(i+1)/60;
+const sampleX=gx+span*fraction;
+line(sampleX,gy-scale*hotRatio*fraction,sampleX,gy-scale*coldRatio*fraction,gold,3.7*t,0.22);
+}
+dash(nowX,coldY,nowX,gy,muted,1,0.6);
+line(gx,gy,nowX,coldY,aqua,3);
+line(gx,gy,nowX,hotY,red,3);
+line(nowX,hotY,nowX,coldY,gold,2);
+dot(nowX,coldY,4,aqua);
+dot(nowX,hotY,4,red);
+dot(gx,gy,3,ink);
+meter("累计电功",work*t,1,"J",blue);
+meter("净熵增",entropy,4,"J/K",blue);

@@ -1,0 +1,74 @@
+白卡更亮，产物为何反而更少？
+吸收两成
+吸收一成
+照进小池|蓝光穿过透明小池，白卡亮斑随薄液层变亮，先用到样光能除以单光子能量。|N_{\mathrm{in}}=\frac{P_{\mathrm{in}}\tau}{E_\gamma}
+扣掉透光|青色液层沿光路削弱蓝光，金色箭头指出吸收位置，将入射光子数乘吸收份额。|N_{\mathrm{abs}}=fN_{\mathrm{in}}
+数出产物|右侧金点随照射向右上移动，产物随吸收光子累积，两种液层的点都沿同一斜线。|\Phi=\frac{N_P}{N_{\mathrm{abs}}}=0.25
+假设四百纳米单色光、损失已校正且低转化，十毫瓦照十秒时两成吸收得到约四乘十的十六次方个光子，光束亮度为示意。
+透明小池
+吸收与产物
+持续照射
+===画面===
+const u=ease(t,0,0.9),tau=10*u,f=k===0?0.2:0.1;
+const depth=100*log(1-f)/log(0.8),back=122+depth;
+const nin=2*u,nabs=nin*f*10,np=nabs*0.25;
+const px=380+52*nabs,py=250-184*np;
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+box(28,114,46,72,muted,0.35,9);
+frame(28,114,46,72,muted,2,1,9);
+oval(72,150,8,29,blue,0.45);
+ring(71,150,13,ink,2,0.8);
+line(39,128,56,128,ink,2,0.7);
+line(39,172,56,172,ink,2,0.7);
+box(80,123,40,54,blue,0.15);
+box(122,77,depth,153,aqua,0.13);
+box(122,123,depth,54,blue,0.08);
+for(let i=0;i<20;i++){
+const sx=122+depth*i/20,trans=pow(1-f,(i+0.5)/20);
+box(sx,123,depth/20,54,blue,0.38*trans);
+}
+box(back+3,123,264-back,54,blue,0.38*(1-f));
+box(268,82,11,139,ink,0.16,3);
+frame(268,82,11,139,muted,2,1,3);
+oval(273,150,4,29,blue,0.35+0.55*(1-f));
+frame(118,70,depth+8,166,ink,2,0.8,4);
+line(122,90,back,90,aqua,2,0.8);
+line(122,230,back,230,muted,3,0.7);
+line(114,240,back+8,240,muted,3,0.8);
+for(let i=0;i<5;i++){
+const yy=103+i*25;
+line(113,yy,118,yy,muted,1,0.7);
+}
+for(let i=0;i<6;i++){
+const phase=u===0?0:u===1?1:(u*5+i/6)-floor(u*5+i/6),xx=83+178*phase;
+const alpha=xx<122?1:xx>back?1-f:pow(1-f,(xx-122)/depth);
+dot(xx,132+(i%2)*36,3,blue,alpha);
+}
+const gain=0.3+0.7*u;
+arrow(132,119,132,100,gold,2,gain);
+arrow(back-10,181,back-10,207,gold,2,gain);
+line(132,100,back-10,100,gold,1,0.4*gain);
+line(380,250,604,250,muted,2);
+line(380,250,380,38,muted,2);
+arrow(596,250,608,250,muted,2);
+arrow(380,46,380,33,muted,2);
+mark(586,275,"Nₐ",ink);
+mark(363,40,"Nₚ",ink);
+for(let i=1;i<5;i++){
+const gx=380+52*i,gy=250-46*i;
+line(gx,247,gx,253,muted,1);
+line(377,gy,383,gy,muted,1);
+dash(gx,66,gx,244,faint,1,0.45);
+dash(386,gy,596,gy,faint,1,0.45);
+}
+line(380,250,588,66,blue,2,0.25);
+line(380,250,px,py,aqua,4,0.9);
+dash(px,py,px,250,gold,1,0.7);
+dash(380,py,px,py,gold,1,0.7);
+ring(380+104*(k===0?2:1),250-92*(k===0?2:1),6,blue,2,0.65);
+dot(380,250,3,ink,0.75);
+ring(px,py,10,gold,2,0.35);
+dot(px,py,5,gold);
+meter("吸收光子",nabs,2,"10¹⁶个",blue);
+meter("产物分子",np,3,"10¹⁶个",aqua);

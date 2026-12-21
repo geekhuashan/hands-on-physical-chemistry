@@ -1,0 +1,42 @@
+减去负斜率怎么补回内能？
+缩小温差
+锁在参考体积，让一摩尔氩的右端温度从330逼近300开尔文。蓝割线渐贴紫切线。底轴左端是温度零点，横虚线是自由能零线。沿紫切线向左外推至零温，高度增加了熵与温度的乘积，紫点给出内能。
+===画面===
+const C=3*8.314/2
+const dT=30-27*t
+const T1=300+dT
+const A1=-C*T1*log(T1/300)
+const slope=A1/dT
+const x0=66
+const x=66+1.53*300
+const x1=66+1.53*T1
+const y=229
+const scale=0.046
+const y1=y-scale*A1
+const u=y-scale*C*300
+const estimate=y+scale*300*slope
+const pointRadius=min(4,(x1-x)/2)
+dash(x0,229,x,229,faint,2)
+dash(x,229,x,266,muted,1)
+arrow(x0,266,609,266,muted,2)
+arrow(x0,266,x0,35,muted,2)
+dash(x0,u,x,229,violet,2)
+line(x0,estimate,x1,y1,blue,2)
+line(x,y,x1,y,gold,2)
+line(x1,y,x1,y1,red,2)
+for(let i=0;i<24;i++){
+const a=293+i*47/24
+const b=a+47/24
+line(x0+1.53*a,y+scale*C*a*log(a/300),x0+1.53*b,y+scale*C*b*log(b/300),ink,2)
+}
+dot(x,y,pointRadius,gold)
+dot(x1,y1,pointRadius,blue)
+dot(x0,u,4,violet)
+arrow(107,y,107,u,violet,2)
+mark(94,37,"A",ink)
+mark(43,u,"U",violet)
+mark(176,207,"A=0",muted)
+mark(43,266,"0",muted)
+mark(609,244,"T",ink)
+meter("割线斜率",slope,2,"J/K",blue)
+meter("内能估值",-300*slope,0,"J",violet)

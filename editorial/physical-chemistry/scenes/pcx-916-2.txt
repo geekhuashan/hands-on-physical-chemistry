@@ -1,0 +1,32 @@
+一格格负变化怎样加成面积？
+延长累计时间
+纵轴表示磁化的相对变化率，k等于1除以T₂。T₂取40毫秒，金块底边始终在−k处，宽度从20增至80毫秒。有符号面积从−0.5变为−2，取指数就得到剩余比例。
+===画面===
+const T=40;
+const time=20+60*t;
+const w=5*time;
+const ratio=exp(-time/T);
+const total=-time/T;
+box(110,105,w,110,gold,0.18);
+for(let i=0;i<20;i++){
+const x=110+w*i/20;
+line(x,107,x,213,gold,1,0.55);
+}
+line(110+w,105,110+w,215,gold,3);
+line(110,215,110+w,215,gold,3);
+line(85,105,560,105,muted,2);
+line(110,45,110,255,muted,2);
+dash(110+w,75,110+w,105,muted,1);
+dash(110+w,215,110+w,240,muted,1);
+dash(110+w,215,550,215,muted,1);
+line(110,68,110+w,68,gold,2);
+line(110,62,110,74,gold,2);
+line(110+w,62,110+w,74,gold,2);
+mark(580,105,"t",ink);
+mark(70,48,"变化率",ink);
+mark(68,215,"−k",ink);
+mark(110+w/2,43,"t",ink);
+mark(69,105,"0",ink);
+arrow(535,135,535,195,red,3);
+meter("对数变化",total,2,"无量纲",gold);
+meter("剩余比例",100*ratio,1,"%",blue);

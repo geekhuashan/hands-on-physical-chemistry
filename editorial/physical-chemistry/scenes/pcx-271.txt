@@ -1,0 +1,68 @@
+把活塞里的反应推近平衡，熵产会降多少？
+起始600 J/mol
+起始60 J/mol
+活塞上移|看左边活塞随反应进度缓缓上移，右边金点沿自由能曲线向右下方滑动。|\mathrm dG=\Delta_rG\,\mathrm d\xi
+量下坡|看金色切线怎样逐渐放平，斜率越负，取反号得到的化学亲和势就越大。|\mathcal A=-\Delta_rG
+算熵产|把当前亲和势乘上每秒走过的反应进度，再除以温度，右侧读数随下坡变缓而降低。|\dot S_i=\mathcal A\dot\xi/T
+恒压及恒温300 K下，示意假设净速率与亲和势成正比，主算例起点每秒产熵0.004 J/K。
+恒温活塞
+自由能下坡
+推进反应
+===画面===
+const startGap=k===0?1:0.1, gap=startGap*exp(-3*t), progress=1-gap;
+const affinity=600*gap, rate=0.002*gap, entropyRate=affinity*rate/300;
+const pistonY=142-70*progress, startPistonY=142-70*(1-startGap);
+const graphX=380+214*progress, graphY=229-163*gap*gap;
+const startX=380+214*(1-startGap), startY=229-163*startGap*startGap;
+box(31,55,248,205,blue,0.06,18);
+box(32,103,246,156,blue,0.13,16);
+frame(31,55,248,205,muted,2,0.7,18);
+line(39,103,83,103,blue,2,0.55);
+line(226,103,271,103,blue,2,0.55);
+box(85,51,139,195,faint,0.18,8);
+box(91,pistonY,127,89+142-pistonY,aqua,0.12,4);
+for(let j=0;j<6;j++){
+const tickY=76+j*29;
+line(67,tickY,77,tickY,muted,1.5,0.7);
+}
+for(let i=0;i<24;i++){
+const particleX=103+22*(i-6*floor(i/6))+2*sin(i*4+5*t);
+const band=floor(i/6);
+const particleY=lerp(pistonY+18,218,band/3)+3*sin(i*2+5*t);
+dot(particleX,particleY,3.6,blue,0.84-0.64*progress);
+ring(particleX,particleY,4.2,aqua,1.7,0.2+0.72*progress);
+}
+dash(90,startPistonY,218,startPistonY,muted,1.4,0.75);
+line(85,57,85,235,ink,2,0.84);
+line(224,57,224,235,ink,2,0.84);
+line(85,235,224,235,ink,2,0.84);
+box(89,pistonY-5,131,10,gold,0.92,3);
+box(151,pistonY-27,7,22,muted,0.95,2);
+box(135,pistonY-33,39,7,ink,0.88,2);
+arrow(243,151,243,75,aqua,2,0.65);
+line(325,40,325,260,faint,1,0.55);
+for(let m=0;m<4;m++){
+const gridY=77+51*m;
+line(373,gridY,598,gridY,faint,1,0.6);
+}
+arrow(373,250,608,250,muted,2,0.95);
+arrow(373,250,373,36,muted,2,0.95);
+mark(390,38,"G",ink);
+mark(606,268,"ξ",ink);
+for(let n=0;n<40;n++){
+const q0=n/40, q1=(n+1)/40;
+line(380+214*q0,229-163*(1-q0)*(1-q0),380+214*q1,229-163*(1-q1)*(1-q1),blue,2.6,0.62);
+}
+for(let p=0;p<30;p++){
+const a0=lerp(1-startGap,progress,p/30), a1=lerp(1-startGap,progress,(p+1)/30);
+line(380+214*a0,229-163*(1-a0)*(1-a0),380+214*a1,229-163*(1-a1)*(1-a1),aqua,3.6,0.95);
+}
+dash(graphX,graphY,graphX,250,muted,1.4,0.85);
+dash(373,graphY,graphX,graphY,muted,1.4,0.67);
+const slope=326*gap/214, tangentLeft=min(20,graphX-374), tangentRight=min(26,610-graphX);
+line(graphX-tangentLeft,graphY-slope*tangentLeft,graphX+tangentRight,graphY+slope*tangentRight,gold,2,0.95);
+ring(startX,startY,5,aqua,1.8,0.8);
+ring(594,229,4,blue,1.8,0.95);
+dot(graphX,graphY,4.4,gold);
+meter("亲和势",affinity,1,"J/mol",gold);
+meter("熵产生率",entropyRate,8,"J/(K·s)",aqua);

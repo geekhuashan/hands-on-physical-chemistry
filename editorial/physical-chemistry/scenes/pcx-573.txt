@@ -1,0 +1,81 @@
+同样大的玻璃珠能让产物慢一半吗？
+壁失活 2/s
+壁失活 4/s
+瓶中起步|同样大小的玻璃珠浸在液体里，拖动滑条让自由基从零开始累积，看右边的金点抬升。|c_X(0)=0
+壁面带走|青箭头表示珠面处的自由基失活，随着浓度升高而变亮，右图金色切线也逐渐放平。|\dot c_X=J-k_wc_X
+读出速率|金点贴近蓝色虚线时，用生成通量除以壁面失活常数，再把所得浓度乘三就得到产物速率。|r_{P,s}=3J/k_w
+假设液体混合均匀且壁面失活占优，生成通量固定为每升每秒八微摩尔，慢失活档终点的产物速率约为每升每秒十二微摩尔。
+玻璃珠反应瓶
+自由基积累
+推进反应
+===画面===
+const lossRate = k === 0 ? 2 : 4;
+const flux = 8, propagation = 3, duration = 3.5;
+const progress = ease(t,0,0.93), seconds = duration*progress;
+const steady = flux/lossRate, concentration = steady*(1-exp(-lossRate*seconds));
+const wallFlux = lossRate*concentration;
+const surface = k === 0 ? blue : violet;
+const cx = 156, cy = 215, radius = 37;
+box(20,18,274,264,faint,0.10,18);
+line(320,31,320,269,faint,1,0.45);
+box(68,124,176,140,blue,0.16,17);
+box(68,124,176,25,blue,0.16);
+line(70,124,242,124,aqua,2,0.85);
+line(83,130,124,130,aqua,1,0.35);
+line(91,193,91,236,blue,2,0.32);
+line(115,40,197,40,ink,4,0.85);
+line(120,47,192,47,muted,2,0.8);
+line(122,49,122,78,ink,2,0.85);
+line(190,49,190,78,ink,2,0.85);
+line(122,78,83,95,ink,2,0.85);
+line(190,78,229,95,ink,2,0.85);
+line(83,95,68,107,ink,2,0.85);
+line(229,95,244,107,ink,2,0.85);
+line(68,107,68,247,ink,2,0.85);
+line(244,107,244,247,ink,2,0.85);
+arc(85,247,17,pi/2,pi,ink,2,0.85);
+arc(227,247,17,0,pi/2,ink,2,0.85);
+line(85,264,227,264,ink,2,0.85);
+for(let i=0;i<5;i++){
+line(224-i%2*5,148+i*19,242,148+i*19,muted,1,0.65);
+}
+oval(cx,255,48,5,blue,0.23);
+dot(cx,cy,radius,surface,0.24);
+ring(cx,cy,radius,surface,2.5,0.96);
+arc(cx,cy,29,1.03*pi,1.57*pi,ink,2,0.60);
+arc(cx,cy,32,0.08*pi,0.62*pi,surface,2,0.65);
+for(let i=0;i<5;i++){
+const angle = pi*(1.03+i*0.235);
+const outer = radius+17+13*wallFlux/flux;
+const opacity = 0.12+0.82*wallFlux/flux;
+arrow(cx+outer*cos(angle),cy+outer*sin(angle),cx+(radius+4)*cos(angle),cy+(radius+4)*sin(angle),aqua,2,opacity);
+}
+const x0 = 375, y0 = 252, spanX = 216, spanY = 198, topC = 4.5;
+const xNow = x0+spanX*progress, yNow = y0-spanY*concentration/topC;
+const ySteady = y0-spanY*steady/topC;
+for(let i=1;i<5;i++){
+const gx = x0+i*spanX/5, gy = y0-i*spanY/5;
+line(gx,54,gx,y0,faint,1,0.42);
+line(x0,gy,591,gy,faint,1,0.42);
+}
+arrow(x0,y0,603,y0,muted,1.6,0.95);
+arrow(x0,y0,x0,45,muted,1.6,0.95);
+mark(609,273,"t",ink);
+mark(358,34,"cₓ",ink);
+dash(x0,ySteady,591,ySteady,blue,1.5,0.85);
+for(let i=0;i<36;i++){
+const a = i/36, b = (i+1)/36, end = max(a,min(b,progress));
+const ya = y0-spanY*steady*(1-exp(-lossRate*duration*a))/topC;
+const yb = y0-spanY*steady*(1-exp(-lossRate*duration*b))/topC;
+const ye = y0-spanY*steady*(1-exp(-lossRate*duration*end))/topC;
+line(x0+spanX*a,ya,x0+spanX*b,yb,blue,1.6,0.38);
+if(progress>a){line(x0+spanX*a,ya,x0+spanX*end,ye,aqua,2.8,0.95);}
+}
+dash(xNow,yNow,xNow,y0,gold,1,0.55);
+const slope = spanY*duration*(flux-wallFlux)/(topC*spanX);
+const back = min(22,xNow-x0), ahead = min(22,614-xNow);
+line(xNow-back,yNow+slope*back,xNow+ahead,yNow-slope*ahead,gold,1.8,0.92);
+ring(x0,y0,4,muted,1.4,0.9);
+dot(xNow,yNow,5,gold);
+meter("自由基",concentration,2,"μmol/L",blue);
+meter("产物速率",propagation*concentration,2,"μmol/(L·s)",gold);

@@ -1,0 +1,34 @@
+柱子变长，为什么每秒产量不变？
+拉长扫掠时间
+示意中，金色靶面是σᵢⱼ，蓝柱的长度是vΔt。速度固定，Δt从2皮秒增到6皮秒，柱长就从1纳米增到3纳米。两个数密度固定，柱内平均反应次数也变成三倍，再除以三倍的时间，每秒产量就不变。
+===画面===
+const dt = 2 + 4*t
+const length = 0.5*dt
+const back = 112
+const front = back + 125*length
+const axis = 140
+const radius = 63
+oval(back,axis,27,radius,blue,0.15)
+box(back,axis-radius,front-back,2*radius,blue,0.12)
+arc(back,axis,radius,0.5*pi,1.5*pi,blue,1,0)
+line(back,axis-radius,front,axis-radius,blue,2)
+line(back,axis+radius,front,axis+radius,blue,2)
+dash(back-26,axis,front+25,axis,muted,1)
+for(let i=0;i<30;i++){
+const x = back + 20 + 12*i
+const y = axis + 33*sin(2.4*i)
+if(x < front-12){
+dot(x,y,3,blue,0.64)
+}
+}
+oval(front,axis,27,radius,gold,0.58)
+arrow(front+34,axis,front+96,axis,ink,2)
+mark(front+66,axis-24,"v",ink)
+line(front+9,axis-59,front+43,axis-91,gold,2)
+mark(front+56,axis-101,"σᵢⱼ",ink)
+line(back,216,back,237,muted,1)
+line(front,216,front,237,muted,1)
+line(back,230,front,230,blue,2)
+mark((back+front)/2,258,"vΔt",ink)
+meter("扫掠时间",dt,1,"ps",gold)
+meter("柱长",length,2,"nm",blue)

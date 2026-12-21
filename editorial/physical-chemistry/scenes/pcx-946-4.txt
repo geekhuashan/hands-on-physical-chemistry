@@ -1,0 +1,32 @@
+三个长度因子，怎样刚好抵消？
+放大取样小块
+蓝色立方体的边长为r，体积为r³。用体积乘密度差和重力加速度，得到金箭头所示的力。再除以边长便得到Δρgr²，米的指数恰好相消，单位为kg s⁻²。
+===画面===
+const r=0.00005+0.00005*t;
+const L=70+70*t;
+const D=L*0.32;
+const x=235;
+const y=95;
+const Q=100*9.8*r*r;
+dash(130,245,525,245,faint,1);
+box(x,y,L,L,blue,0.12);
+line(x,y,x+D,y-D,aqua,2);
+line(x+D,y-D,x+L+D,y-D,aqua,2);
+line(x+L+D,y-D,x+L,y,aqua,2);
+line(x+L+D,y-D,x+L+D,y+L-D,aqua,2);
+line(x+L+D,y+L-D,x+L,y+L,aqua,2);
+frame(x,y,L,L,blue,3);
+for(let i=0;i<4;i++){
+line(x+(i+1)*L/5,y,x+(i+1)*L/5,y+L,blue,1,0.35);
+line(x,y+(i+1)*L/5,x+L,y+(i+1)*L/5,blue,1,0.35);
+}
+line(x,y+L+16,x+L,y+L+16,ink,2);
+line(x,y+L+11,x,y+L+21,ink,2);
+line(x+L,y+L+11,x+L,y+L+21,ink,2);
+mark(x+L/2,y+L+36,"r",ink);
+mark(x+L/2+D/2,y-D-19,"r³",blue);
+arrow(490,95,490,95+110*pow(r/0.0001,3),gold,5);
+mark(490,66,"F",gold);
+mark(180,153,"Δρ",aqua);
+meter("边长",r*1000,3,"mm",blue);
+meter("力除边长",Q*1000000,2,"mg/s²",gold);

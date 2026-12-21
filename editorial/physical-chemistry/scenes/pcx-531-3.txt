@@ -1,0 +1,38 @@
+为什么伏乘库仑就是焦耳？
+增加通过电量
+蓝色矩形的宽表示通过的电量q，高表示恒定的槽压U，也就是每库仑输入3.0焦耳。面积表示输入电功W。滑到一半时，482.5库仑对应约1.45千焦，滑到终点时，965库仑对应约2.90千焦。
+===画面===
+const q=965*t;
+const voltage=3.0;
+const work=voltage*q;
+const left=95;
+const bottom=240;
+const width=440*t;
+const height=150;
+const center=left+width/2;
+dash(95,90,560,90,muted,1);
+dash(535,90,535,240,muted,1);
+if(width>0){
+box(left,bottom-height,width,height,blue,0.20);
+}
+for(let i=0;i<20;i++){
+const x=left+22*i;
+const visible=clip((width-22*i)/22);
+if(visible>0){
+line(x,90,x,240,blue,1,0.45);
+}
+}
+line(left+width,90,left+width,240,gold,3);
+arrow(95,240,575,240,muted,2);
+arrow(95,240,95,45,muted,2);
+line(90,90,100,90,muted,2);
+line(535,235,535,245,muted,2);
+mark(68,91,"U",ink);
+mark(582,263,"q",ink);
+mark(67,256,"0",muted);
+if(width>=48){
+mark(center,38,"W",blue);
+arrow(center,60,center,118,blue,2);
+}
+meter("通过电量",q,1,"C",blue)
+meter("输入电功",work/1000,2,"kJ",gold)

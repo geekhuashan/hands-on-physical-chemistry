@@ -1,0 +1,30 @@
+照度一样，蓝光为何要更强？
+调高照度
+上路是555纳米，下路是450纳米。左侧光束宽度代表E，灰片后的金带按V打折，再乘共同的683就得到Eᵥ。蓝光只留下约3.8%的宽度，所以同到100勒克斯时，下路入射光束约宽26倍。
+===画面===
+const lux=lerp(50,100,t)
+const green=lux/683
+const blueLight=lux/(683*0.038)
+const gain=24
+const topBand=gain*green
+const bottomBand=gain*blueLight
+const response=topBand
+box(49,87-topBand/2,247,topBand,aqua,0.85)
+box(49,204-bottomBand/2,247,bottomBand,blue,0.55)
+line(49,204-bottomBand/2,296,204-bottomBand/2,blue,2)
+line(49,204+bottomBand/2,296,204+bottomBand/2,blue,2)
+box(282,51,28,80,muted,0.25,4)
+box(282,149,28,110,muted,0.65,4)
+box(282,87-response/2,253,response,gold)
+box(282,204-response/2,253,response,gold)
+frame(529,68,27,38,muted,2,1,4)
+frame(529,185,27,38,muted,2,1,4)
+line(556,87,578,87,muted,2)
+line(556,204,578,204,muted,2)
+line(578,87,578,204,muted,2)
+line(578,145,601,145,muted,2)
+mark(604,115,"Eᵥ",ink)
+mark(166,58,"E",ink)
+mark(296,287,"V",ink)
+meter("绿光辐照度",green,3,"W/m²",aqua)
+meter("蓝光辐照度",blueLight,2,"W/m²",blue)

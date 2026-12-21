@@ -1,0 +1,33 @@
+少掉的六份，怎样摊到每秒？
+推进六十秒
+杯中液面固定，圆点示意色素的量，每点对应每升1微摩尔。六十秒内，末排六点逐渐消失，c从40降到34，S从0.400降到0.340。式中0.060先除以εl换成浓度差，再除以60，每秒平均少0.100微摩尔每升。
+===画面===
+const seconds=60*t;
+const c=40-6*t;
+const s=0.400-0.060*t;
+const transmission=pow(10,-s);
+line(130,49,130,245,muted,3);
+line(130,245,510,245,muted,3);
+line(510,245,510,49,muted,3);
+box(137,78,366,160,blue,0.12+0.08*c/40,8);
+line(137,78,503,78,blue,2);
+line(115,78,145,78,ink,2);
+dash(510,78,555,78,muted,1);
+line(75,154,130,154,gold,12,0.65);
+line(130,154,510,154,gold,5,0.15);
+arrow(510,154,570,154,gold,12*transmission,0.8);
+for(let i=0;i<40;i++){
+const column=i-8*floor(i/8);
+const row=floor(i/8);
+const x=166+44*column;
+const y=100+29*row;
+const opacity=i<34?1:1-clip(6*t-(i-34));
+dot(x,y,5,i<34?blue:red,opacity);
+}
+line(166,222,210,222,red,1,1-t);
+mark(320,45,"c",blue);
+mark(83,119,"I₀",ink);
+mark(564,119,"I",ink);
+mark(320,275,"S",ink);
+meter("已过时间",seconds,1,"s",gold);
+meter("浓度",c,1,"μmol/L",blue);

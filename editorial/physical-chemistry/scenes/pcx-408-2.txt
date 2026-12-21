@@ -1,0 +1,28 @@
+活度涨十倍，Q怎么变？
+增大活度
+把分子里纯锌的活度一画成一块固定面积，这是几何示意。蓝色底边是分母aZn，紫色竖边是Q。活度从0.010涨到0.10，底边拉长十倍，竖边就得缩到十分之一，两边相乘才仍然等于一。
+===画面===
+const a=0.01*exp(t*log(10))
+const q=1/a
+const w=3600*a
+const h=1.65*q
+const x=130
+const y=218
+box(x,y-165,36,165,aqua,0.12)
+frame(x,y-165,36,165,aqua,2,0.65)
+dash(106,y-165,x,y-165,muted,1)
+dash(106,y-h,x,y-h,muted,1)
+box(x,y-h,w,h,gold,0.23)
+frame(x,y-h,w,h,gold,2)
+line(x,y,x+w,y,blue,4)
+line(x,y,x,y-h,violet,4)
+dash(x+w,y,x+w,245,muted,1)
+dash(x,y,x,245,muted,1)
+arrow(x+w,245,x,245,blue,2)
+dash(x,y,106,y,muted,1)
+arrow(106,y,106,y-h,violet,2)
+mark(75,135,"Q",violet)
+mark(x+w/2,269,"aZn",blue)
+mark(x+w+29,y-h/2,"1",ink)
+meter("锌活度",a,3,"",blue)
+meter("反应商",q,1,"",violet)

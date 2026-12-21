@@ -1,0 +1,103 @@
+---
+title: "同一袋气体升温为什么有两份账？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-055"
+summary: "同一份空气升高一度，活塞锁住和允许它顶起砝码，所需热量为何会不同？"
+tags: ["生活里的物理化学"]
+---
+
+两只活塞筒浸在温水里，温度计都指到320开尔文。一只活塞还贴着起点的刻线，另一只已经把小砝码托离了那道线。
+
+两筒装着等量、同种的气体，都从300开尔文缓慢升温。一只锁死，另一只靠砝码维持恒定外压。要是两筒各只吸收415.5焦耳，猜猜可动那只的温度计会停在哪一格？
+
+<Experiment name="pcx-055" revision="8d48f935025cf287" />
+
+拖动温升滑杆，两筒从300开尔文走过相同的温差。沿虚线看哪只活塞离开起点，再盯住琥珀点和青线的竖直差。青线记录内能增量，竖差记录气体抬升负载做的功。末幕同一温升下，青线和紫线分别给出定容、恒压的累计吸热。活塞位移放大了四倍，功从图上读。
+
+## 活塞只挪一丝，也能带走能量
+
+温度计只管报温度。要知道流进气体的热有多少留在气体里，可以截取活塞刚挪过的一小段。若只有膨胀功，吸热和对外做功都取正，内能的变化就得扣掉推出去的功。
+
+$$
+\mathrm dU=\delta Q-p_{\mathrm{ext}}\,\mathrm dV
+$$
+
+<StepFigure name="pcx-055-1" revision="692450ca78f14983" />
+
+$U$是内能，$\delta Q$是这小段吸收的热，都以焦耳计。外压$p_{\mathrm{ext}}$用帕，扫过的体积$\mathrm dV$用立方米，乘积也是焦耳。活塞上移时体积增量为正。锁销一插，这份功就归零。
+
+## 青线为什么两边都能用
+
+容易把活塞的高度也算进气体的内能。固定数量和组成的理想气体，内能只认温度。把温度轴切成窄片，每片的内能增量都由定容热容给出。
+
+$$
+\mathrm dU=C_V\,\mathrm dT
+$$
+
+<StepFigure name="pcx-055-2" revision="b71a59219a654ebf" />
+
+$C_V$是整份气体的定容热容，单位是焦耳每开尔文。$\mathrm dT$是以开尔文计的微小温升，升高一开尔文和升高一摄氏度一样多。锁住活塞后，每片吸进的热都算进内能。把切片越分越细，再把各片的热量加起来，就得到定容吸热。
+
+$$
+Q_V=\int_{T_1}^{T_2}C_V\,\mathrm dT=C_V\Delta T
+$$
+
+<small className="pc-formula-note">锁住活塞，把每小格温升存进气体的热相加，热容恒定时就能把小格并成一整段。</small>
+
+$T_1$和$T_2$是起止温度，$\Delta T$是终温减初温。热容恒定时，每片都乘同一个数，合起来就是热容乘总温升。
+
+## 砝码那一份怎么记
+
+无摩擦的活塞缓慢上移，气体压力近似等于恒定外压$p$。同样的温升给出同样的内能增量，可动的一边还要腾出热量推砝码。焓$H=U+pV$把这两部分的变化合在一起，单位也是焦耳。因为$p$固定，$pV$的变化只来自体积。
+
+$$
+\mathrm dH=\mathrm dU+p\,\mathrm dV=C_p\,\mathrm dT
+$$
+
+<StepFigure name="pcx-055-3" revision="0fda6759e0957029" />
+
+$C_p$是整份气体的恒压热容，单位同样是焦耳每开尔文。焓由气体的状态决定，恒压这条路上，焓的增量恰好等于吸热。把每小段加起来，热容恒定时便有
+
+$$
+Q_p=\int_{T_1}^{T_2}C_p\,\mathrm dT=C_p\Delta T
+$$
+
+<small className="pc-formula-note">沿着温度刻度，把每小格里暖气体和抬砝码用的热都加上，热容恒定时可以按整段算。</small>
+
+$Q_p$和$Q_V$各是一路累计吸收的热。比较同一次升温，两边共有的温差可以约掉。
+
+$$
+\frac{Q_p}{Q_V}=\frac{C_p}{C_V}=\gamma
+$$
+
+<StepFigure name="pcx-055-4" revision="e74c11c6d64da512" />
+
+$\gamma$是无量纲的热容比。在这里，它也告诉我们托着砝码升温要用几倍的热。
+
+<figure className="pc-model not-prose"><fieldset><legend>把多少水升温十度</legend><div className="pc-choices"><label><input name="pc-2-18" className="pc-choice-0" type="radio" value="0" defaultChecked />100 g</label><label><input name="pc-2-18" className="pc-choice-1" type="radio" value="1" />200 g</label><label><input name="pc-2-18" className="pc-choice-2" type="radio" value="2" />300 g</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">水吸收的热 <strong>4.18 kJ</strong></span><span className="pc-now pc-now-1">水吸收的热 <strong>8.36 kJ</strong></span><span className="pc-now pc-now-2">水吸收的热 <strong>12.54 kJ</strong></span></div><div className="pc-row pc-row-0"><span>100 g</span><span><b style={{width:"33.333%"}} /></span><span>4.18 kJ</span></div><div className="pc-row pc-row-1"><span>200 g</span><span><b style={{width:"66.667%"}} /></span><span>8.36 kJ</span></div><div className="pc-row pc-row-2"><span>300 g</span><span><b style={{width:"100.000%"}} /></span><span>12.54 kJ</span></div><figcaption>水的比热容近似取每克每开尔文 4.18 焦耳。计入量热杯之前，先把水吸收的热量单独算清。</figcaption></figure>
+
+## 少走的几格去了哪儿
+
+恒压时，理想气体状态方程把每升高一开尔文的膨胀功定为$nR$，这就给出了两种热容的差。
+
+$$
+C_p-C_V=nR
+$$
+
+<StepFigure name="pcx-055-5" revision="73dd2e032cb036c7" />
+
+$n$以摩尔计，$R$取8.31焦耳每摩尔每开尔文。取一摩尔理想双原子气体，在室温附近忽略振动贡献，$C_V$和$C_p$分别是20.775和29.085焦耳每开尔文。各乘20开尔文，从300升到320开尔文就分别要415.5和581.7焦耳。热量之比是1.4，多出的166.2焦耳正好是抬升负载的功。
+
+若各只给415.5焦耳，用它除以各自的热容，锁住的一边升20开尔文，可动的一边只升约14.3开尔文。同盆温水只能提供共同的热源，等热量还得靠量热核实。筒壁也会吸热，活塞有摩擦或换成拉力会变的软袋，恒压模型就可能失效。温区拉宽后，热容若随温度变，就得逐片累加。
+
+把指尖贴到活塞原来的刻线。同到320开尔文时，指尖上方那截露出的活塞杆，正是多吸的166.2焦耳抬出来的。
+
+<small>生活里的物理化学　·　055　·　[知识树 · 热容与过程约束](/topics/physical-chemistry#s-2.7)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§2.7「热容」，第 79–80 页</summary>
+
+先限定均相封闭系统没有相变、化学变化和非膨胀功，再以单位温升吸热定义热容 C，除以物质的量 n 得到摩尔热容。约束改为恒压或恒容后，式（2.14）、式（2.15）分别把 C<sub>p</sub>、C<sub>V</sub> 与 H、U 的温度导数联系起来。有限温区的能量变化应积分 C<sub>p</sub>(T)或 C<sub>V</sub>(T)，热容随物质、物态和温度改变。书中最后给出经验多项式，说明常数热容只是在指定温区内采用的近似。
+
+</details>

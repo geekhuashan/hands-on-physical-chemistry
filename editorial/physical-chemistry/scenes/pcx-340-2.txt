@@ -1,0 +1,39 @@
+柱子为什么能换成曲线？
+缩窄取样片
+示意取θᵣ为3 K、T为300 K，蓝线高度就是式中两项相乘的权重。在J等于4处，把金色窄片从一档缩到十分之一档，柱顶与曲线之间的红角越来越小，所以窄片面积能近似计入积分。
+===画面===
+const d=1-0.9*t;
+const j=4;
+const w=9*exp(-0.2);
+const end=j+d;
+const we=(2*end+1)*exp(-0.01*end*(end+1));
+const px=65+23*j;
+const py=245-15*w;
+line(65,245,595,245,muted,2);
+arrow(65,245,65,40,muted,2);
+mark(601,265,"J",ink);
+mark(65,25,"w",blue);
+dash(65,95,570,95,faint,1);
+dash(px,245,px,py,muted,1);
+for(let i=0;i<22;i++){
+const a=i;
+const h=(2*a+1)*exp(-0.01*a*(a+1));
+frame(65+23*a,245-15*h,23,15*h,faint,1);
+}
+for(let i=0;i<88;i++){
+const a=i/4;
+const b=(i+1)/4;
+const ha=(2*a+1)*exp(-0.01*a*(a+1));
+const hb=(2*b+1)*exp(-0.01*b*(b+1));
+line(65+23*a,245-15*ha,65+23*b,245-15*hb,blue,2);
+}
+box(px,py,23*d,15*w,gold,0.45);
+for(let i=0;i<20;i++){
+const a=j+d*(i+0.5)/20;
+const h=(2*a+1)*exp(-0.01*a*(a+1));
+line(65+23*a,py,65+23*a,245-15*h,red,2);
+}
+line(px,py,px+23*d,py,gold,3);
+mark(px+11.5*d,270,"dJ",gold);
+meter("片宽",d,2,"",gold);
+meter("右端权重",we,2,"",blue);

@@ -1,0 +1,33 @@
+整杆挪动后，哪根箭头不变？
+向右平移珠杆
+蓝珠为0.080千克，青珠为0.020千克，珠距保持0.20米。拖动时，两根位置箭头都从左下原点出发，金色质心跟着平移。上方紫箭头r只连接两颗珠心，共同增加的位移在相减时消掉，所以长度和方向都不变。
+===画面===
+const s=120*t;
+const x1=220+s;
+const x2=460+s;
+const xc=268+s;
+dash(80,245,600,245,faint,1);
+dash(220,90,220,220,faint,1);
+dash(460,90,460,220,faint,1);
+line(x1,110,x2,110,muted,5);
+arrow(80,245,x1,110,blue,2);
+arrow(80,245,x2,110,aqua,2);
+arrow(80,245,xc,110,gold,3);
+line(x1,82,x1,60,violet,1);
+line(x2,82,x2,60,violet,1);
+arrow(x2,60,x1,60,violet,3);
+dot(x1,110,16,blue);
+dot(x2,110,10,aqua);
+line(xc-8,110,xc+8,110,gold,3);
+line(xc,102,xc,118,gold,3);
+line(xc-13,147,xc,124,ink,2);
+line(xc,124,xc+13,147,ink,2);
+line(xc-13,147,xc+13,147,ink,2);
+arrow(220,210,x1,210,muted,2);
+mark(59,259,"O",ink);
+mark((80+x1)/2-22,169,"r₁",blue);
+mark((80+x2)/2+32,193,"r₂",aqua);
+mark(xc-7,166,"R",gold);
+mark((x1+x2)/2,35,"r",violet);
+meter("平移距离",0.10*t,3,"米",gold);
+meter("珠间距离",0.20,2,"米",violet);

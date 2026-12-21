@@ -1,0 +1,33 @@
+根号里怎么多了四块？
+拉大浓度差
+蓝青四块的面积各是钠氯浓度的乘积，等于10的平方。加上边长为C_f的金色方块，总面积开方就是外框边长，也就是钠氯浓度之和。和为25、差为15时，分别加减15再平分，得钠20、氯5。
+===画面===
+const f=15+6*t
+const s=10
+const sum=sqrt(f*f+4*s*s)
+const p=(sum+f)/2
+const m=(sum-f)/2
+const a=7*p
+const b=7*m
+const side=a+b
+const x=320-side/2
+const y=154-side/2
+box(x,y,a,b,blue,0.24)
+box(x+a,y,b,a,aqua,0.28)
+box(x+b,y+a,a,b,blue,0.24)
+box(x,y+b,b,a,aqua,0.28)
+box(x+b,y+b,a-b,a-b,gold,0.36)
+frame(x,y,side,side,ink,2)
+line(x+a,y,x+a,y+a,ink,1.5)
+line(x,y+b,x+a,y+b,ink,1.5)
+line(x+b,y+b,x+b,y+side,ink,1.5)
+line(x+b,y+a,x+side,y+a,ink,1.5)
+line(x,y-7,x+a,y-7,blue,2)
+line(x+a,y-7,x+side,y-7,aqua,2)
+line(x+a,y-11,x+a,y-3,muted,1.5)
+line(x+b,y+a-10,x+a,y+a-10,gold,2)
+mark(x+a/2,y-21,"c₊",blue)
+mark(x+a+b/2,y-21,"c₋",aqua)
+mark(320,150,"C_f",ink)
+meter("浓度之和",sum,1,"mmol/L",blue)
+meter("固定负电",f,1,"mmol电荷/L",gold)

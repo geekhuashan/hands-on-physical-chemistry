@@ -1,0 +1,42 @@
+水流一秒带过多少？
+调快过网水速
+青色小网固定在杯上，蓝箭头 Jᴅ 表示朝稀处的扩散通量 −D∇c。水速 u 越大，一秒内扫过小网的金色液层越厚。液层厚度乘浓度 c 就是这一秒内随水通过单位网面积的物质的量。
+===画面===
+const speed = t
+const pixels = 230*speed
+const net = 398
+const edge = net-pixels
+const flux = 100*speed
+box(43,34,554,228,aqua,0.07,26)
+frame(43,34,554,228,muted,2,0.65,26)
+line(68,81,574,81,aqua,2,0.5)
+line(68,230,574,230,aqua,2,0.5)
+if (pixels > 0) {
+box(edge,100,pixels,102,gold,0.27)
+line(edge,100,edge,202,gold,2)
+line(edge,100,net,100,gold,2)
+line(edge,202,net,202,gold,2)
+}
+for(let i=0;i<5;i++){
+const px = 376-45*i
+if (px-3 >= edge) {
+dot(px,120,3,gold)
+}
+if (px-8 >= edge) {
+dot(px-5,181,3,gold)
+}
+}
+box(net-5,85,10,138,aqua,0.32)
+frame(net-5,85,10,138,aqua,2)
+for(let i=0;i<11;i++){
+const py = 93+12*i
+line(net-5,py,net+5,py,aqua,1)
+}
+arrow(367,150,482,150,blue,3)
+mark(512,150,"Jᴅ",blue)
+if (pixels > 12) {
+arrow(edge,213,net-6,213,gold,3)
+}
+mark((edge+net)/2-12,63,"u",gold)
+meter("法向水速",speed,2,"mm/s",blue)
+meter("随水通量",flux,0,"μmol/(m²·s)",gold)

@@ -1,0 +1,35 @@
+两条新膜怎么换成功？
+铺开两面膜
+蓝色和青绿色窄带分别表示膜两面的新增部分，各宽dx、各长l。张力γ恒定时，两面新增的总面积乘γ就是可逆功。到终点共添16平方厘米，恒温恒压下可逆扩面的ΔG为40微焦。
+===画面===
+const dx = lerp(0.5,2,t)
+const l = 4
+const old = 300
+const w = 92*dx
+const x = old+w
+const shift = 54
+const h = 62
+box(115,51,old-115,h,blue,0.10)
+box(old,51,w,h,blue,0.27)
+box(115+shift,156,old-115,h,aqua,0.10)
+box(old+shift,156,w,h,aqua,0.29)
+line(115,51,x,51,blue,2)
+line(115,113,x,113,blue,2)
+line(115+shift,156,x+shift,156,aqua,2)
+line(115+shift,218,x+shift,218,aqua,2)
+line(115,51,115,113,ink,4)
+line(115+shift,156,115+shift,218,ink,4)
+dash(old,51,old,113,muted,2)
+dash(old+shift,156,old+shift,218,muted,2)
+dash(old,113,old+shift,156,muted,1,0.6)
+line(x,51,x,113,ink,5)
+line(x+shift,156,x+shift,218,ink,5)
+line(x,113,x+shift,156,muted,2)
+line(93,51,93,113,muted,2)
+line(88,51,98,51,muted,2)
+line(88,113,98,113,muted,2)
+mark(74,82,"l",ink)
+arrow(old+shift+2,239,x+shift-2,239,gold,2)
+mark(old+shift+w/2,264,"dx",ink)
+meter("两面新增",2*l*dx,1,"cm²",aqua)
+meter("自由能增量",5*2*l*dx/2,1,"μJ",blue)

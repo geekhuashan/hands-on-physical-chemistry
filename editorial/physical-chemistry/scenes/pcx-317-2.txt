@@ -1,0 +1,38 @@
+添一盒为什么只多一份熵？
+移入第二盒
+蓝盒上下各画出一种排法。金盒就位后，四条连线表示蓝盒的每种排法都能搭配金盒的两种排法，总数从两种增到四种。两盒各贡献一份 S(2)，总熵就是两份。
+===画面===
+const x=338+75*(1-ease(t,0,0.78))
+const joined=t>=0.78
+const count=joined?4:2
+frame(100,82,202,148,muted,2,0.5,10)
+frame(338,82,202,148,muted,2,0.5,10)
+box(100,82,202,148,blue,0.08,10)
+box(x,82,202,148,gold,0.12,10)
+frame(100,82,202,148,blue,2,1,10)
+frame(x,82,202,148,gold,2,1,10)
+mark(201,52,"A",ink)
+mark(x+101,52,"B",ink)
+for(let i=0;i<4;i++){
+const row=floor(i/2)
+const col=i-2*row
+const dx=55+51*col
+const y=96+67*row
+const single=row===col
+frame(100+dx,y,39,54,blue,1.7,1,5)
+frame(x+dx,y,39,54,gold,1.7,1,5)
+dot(119.5+dx,y+(single?27:22),3,ink)
+dot(x+dx+19.5,y+(single?27:22),3,ink)
+if(!single){
+dot(119.5+dx,y+32,3,ink)
+dot(x+dx+19.5,y+32,3,ink)
+}
+}
+if(joined){
+line(302,123,338,123,aqua,2)
+line(302,123,338,190,aqua,2)
+line(302,190,338,123,aqua,2)
+line(302,190,338,190,aqua,2)
+}
+meter("排法总数",count,0,"种",blue)
+meter("熵的份数",count/2,0,"S(2)",gold)

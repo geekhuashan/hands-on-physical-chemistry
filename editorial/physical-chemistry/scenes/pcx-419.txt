@@ -1,0 +1,78 @@
+反应式乘三，电压表会动吗？
+原式转移两电子
+三倍式转移六电子
+接表记功|两支表笔夹住同一节电池，指针停住，纸上金色进度条累计可逆电功。|w_{\mathrm{el,max}}=-\Delta_r G
+同步记电|纸上每组圆点代表两摩尔电子，右图沿横轴累计电量，沿纵轴累计电功。|q_m=nF
+斜率读压|记满时，用计数栏的电功除以电量，两种写法的终点都在过原点的同一直线上。|E=\frac{-\Delta_r G}{nF}=1.10\,\mathrm{V}
+假设电池状态固定且过程可逆，滑动示意累计纸上的账，原式记满时每摩尔反应转移十九万三千库仑。
+电池与账纸
+电量与电功
+逐步累计反应账
+===画面===
+const factor=k===0?1:3, u=ease(t,0,0.94), amount=factor*u;
+const charge=193*amount, work=212.3*amount;
+const ox=378, oy=249, dx=73, dy=65;
+const px=ox+dx*amount, py=oy-dy*amount;
+const endX=ox+dx*factor, endY=oy-dy*factor;
+for(let i=0;i<3;i++){
+const gx=ox+dx*(i+1), gy=oy-dy*(i+1);
+line(gx,44,gx,oy,faint,1,0.62);
+line(ox,gy,607,gy,faint,1,0.62);
+}
+line(314,28,314,272,faint,1,0.65);
+arrow(ox,oy,611,oy,muted,1.7);
+arrow(ox,oy,ox,32,muted,1.7);
+mark(604,269,"q",muted);
+mark(356,40,"W",muted);
+line(ox,oy,ox+3*dx,oy-3*dy,blue,2,0.67);
+ring(ox+dx,oy-dy,5,aqua,1.5,0.8);
+ring(ox+3*dx,oy-3*dy,5,aqua,1.5,0.8);
+ring(endX,endY,8,aqua,2,0.95);
+dot(ox,oy,3,muted);
+if(amount>0){
+line(ox,oy,px,py,gold,3,0.88);
+dash(px,py,px,oy,gold,1.3,0.72);
+dash(ox,py,px,py,gold,1.3,0.72);
+}
+dot(px,py,4.3,gold);
+line(88,96,55,96,blue,2.7);
+line(55,96,55,148,blue,2.7);
+line(55,148,70,148,blue,2.7);
+line(220,96,255,96,red,2.7);
+line(255,96,255,148,red,2.7);
+line(255,148,241,148,red,2.7);
+box(85,25,138,83,blue,0.15,12);
+frame(85,25,138,83,muted,1.8,12);
+arc(154,87,43,3.72,5.70,muted,1.5,0.88);
+for(let i=0;i<7;i++){
+const angle=3.72+i*0.33;
+line(154+38*cos(angle),87+38*sin(angle),154+43*cos(angle),87+43*sin(angle),ink,1.2,0.78);
+}
+line(154,87,172,54,gold,2.7);
+dot(154,87,3.6,gold);
+mark(128,84,"V",ink);
+dot(91,96,3.5,blue);
+dot(217,96,3.5,red);
+box(77,124,151,48,blue,0.35,9);
+box(173,125,54,46,aqua,0.34,7);
+frame(77,124,151,48,ink,1.8,9);
+box(228,138,9,20,muted,0.85,2);
+arrow(56,148,76,148,blue,3);
+arrow(254,148,235,148,red,3);
+line(97,147,108,147,ink,2);
+line(195,147,206,147,ink,2);
+line(200.5,141.5,200.5,152.5,ink,2);
+box(40,192,230,82,ink,0.08,7);
+frame(40,192,230,82,muted,1.5,7);
+for(let i=0;i<3;i++){
+if(i<factor){
+const cardW=204/factor, cx=53+i*cardW, frac=clip(amount-i);
+frame(cx+3,203,cardW-6,59,aqua,1,0.56,5);
+dot(cx+cardW*0.38,224,4.5,aqua,0.28+0.72*frac);
+dot(cx+cardW*0.62,224,4.5,aqua,0.28+0.72*frac);
+line(cx+10,246,cx+cardW-10,246,muted,3,0.48);
+line(cx+10,246,cx+10+(cardW-20)*frac,246,gold,3,frac>0?1:0);
+}
+}
+meter("累计电功",work,1,"kJ",gold);
+meter("累计电量",charge,1,"kC",aqua);

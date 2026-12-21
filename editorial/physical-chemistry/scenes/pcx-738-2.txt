@@ -1,0 +1,32 @@
+正电荷怎样让电势曲线弯？
+沿曲线移点
+示意取一百纳米厚的过渡层。琥珀点移到层中部时，蓝线在切线下方，表示ψ″为负。此处曲率大小是壁边的一半，ε固定，所以ρₑ也减到一半。再向孔心走，切线与曲线越贴近，净电荷就越少。
+===画面===
+const s=t
+const x=100+380*s
+const f=1-s
+const y=78+145*f*f*f
+const m=-435*f*f/380
+const left=max(91,x-49)
+const right=min(540,x+49)
+arrow(81,249,566,249,muted,2)
+arrow(81,249,81,48,muted,2)
+dash(81,78,550,78,faint,2)
+dash(480,78,480,249,faint,2)
+dash(x,y,x,249,muted,1,0.65)
+for(let i=0;i<50;i++){
+const a=1-i/50
+const b=1-(i+1)/50
+line(480-380*a,78+145*a*a*a,480-380*b,78+145*b*b*b,blue,3)
+}
+line(480,78,550,78,blue,3)
+const probe=min(550,x+44)
+const g=max(0,1-(probe-100)/380)
+line(probe,y+m*(probe-x),probe,78+145*g*g*g,red,3)
+line(left,y+m*(left-x),right,y+m*(right-x),gold,3)
+dot(x,y,6,gold)
+mark(57,52,"ψ",ink)
+mark(577,249,"y",ink)
+mark(59,79,"0",muted)
+meter("电势曲率",-12*f,1,"10¹² V/m²",blue)
+meter("净电荷密度",8.4*f,1,"kC/m³",red)

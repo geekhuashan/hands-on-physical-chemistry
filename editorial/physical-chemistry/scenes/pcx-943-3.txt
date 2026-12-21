@@ -1,0 +1,32 @@
+每半分钟扣掉的温差一样多吗？
+推进计时
+圆环一整圈代表起始温差 θ₀，蓝弧是剩下的 θ，金色小段各记半分钟扣掉的量。头两个半分钟依次剩约五十七点零七和五十四点二九开尔文。每次都把当时的余温乘以同一个 e⁻⁰·⁰⁵，所以扣掉的小段越来越短。
+===画面===
+const minutes = log(2)*t/0.10
+const initial = 60
+const fraction = exp(-0.10*minutes)
+const angle = -pi/2 + 2*pi*fraction
+ring(318,150,91,faint,18)
+if (t < 1){
+arc(318,150,91,-pi/2,angle,blue,18)
+} else {
+arc(318,150,91,-pi/2,pi/2,blue,18)
+}
+for(let i=0;i<14;i++){
+const start = 0.5*i
+const end = min(minutes,start+0.5)
+const a = -pi/2 + 2*pi*exp(-0.10*end)
+const b = -pi/2 + 2*pi*exp(-0.10*start)
+if (end > start){
+arc(318,150,91,a,b,gold,18)
+line(318+82*cos(b),150+82*sin(b),318+100*cos(b),150+100*sin(b),ink,1)
+}
+}
+line(318,50,318,68,ink,1)
+dot(318+91*cos(angle),150+91*sin(angle),4,ink)
+line(431,150,477,150,blue,3)
+mark(507,150,"θ",blue)
+dash(169,150,205,150,muted,2)
+mark(142,150,"θ₀",ink)
+meter("计时",minutes,2,"min",ink)
+meter("剩余温差",initial*fraction,2,"K",blue)

@@ -1,0 +1,34 @@
+光子给的能量分到哪里了？
+增加光子能量
+示意图中，金色长箭头是光子总能量hν，右侧三段依次对应E_b、φ_a和Eₖ，高度不按比例。沿用文中假设，前两笔固定为72.8和4.0电子伏特，光子多给10.0电子伏特，蓝色动能段就多出10.0。
+===画面===
+const photon=1486.6+10*t;
+const binding=72.8;
+const work=4.0;
+const kinetic=photon-binding-work;
+const upper=88-38*t;
+line(140,250,500,250,ink,3);
+line(260,205,500,205,muted,2);
+line(260,163,500,163,muted,2);
+dash(140,upper,500,upper,faint,2);
+arrow(165,246,165,upper,gold,4);
+arrow(345,246,345,209,violet,4);
+arrow(345,201,345,167,aqua,4);
+arrow(345,159,345,upper,blue,4);
+line(150,250,180,250,gold,2);
+line(150,upper,180,upper,gold,2);
+line(330,250,360,250,violet,2);
+line(330,205,360,205,violet,2);
+line(330,163,360,163,aqua,2);
+line(330,upper,360,upper,blue,2);
+dot(290,250,6,violet);
+ring(290,250,11,violet,1,0.4);
+dot(345,upper,7,blue);
+ring(345,upper,12,blue,1,0.35);
+mark(111,147,"hν",gold);
+mark(400,231,"E_b",violet);
+mark(400,185,"φ_a",aqua);
+mark(400,(163+upper)/2,"Eₖ",blue);
+mark(530,205,"0",muted);
+meter("光子能量",photon,1,"eV",gold);
+meter("电子动能",kinetic,1,"eV",blue);

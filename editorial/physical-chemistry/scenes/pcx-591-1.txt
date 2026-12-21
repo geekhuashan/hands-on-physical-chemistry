@@ -1,0 +1,33 @@
+门槛抬高，份额为何变小？
+增大活化自由能
+金线表示活化自由能差，蓝点示意分界面的统计权重。温度不变时，ΔG‡从RT增至3RT，指数中的负值变得更负，K‡便从约37%降到5%。
+===画面===
+const barrier = 1 + 2*t
+const weight = exp(-barrier)
+const gateY = 248 - 42*barrier
+box(123,40,330,208,blue,0.05,12)
+frame(123,40,330,208,muted,1.5,0.7,12)
+box(124,41,328,gateY-41,blue,0.09)
+line(123,248,453,248,ink,2)
+arrow(93,248,93,44,muted,2)
+mark(93,29,"G",ink)
+dash(105,206,452,206,faint,1,0.8)
+dash(105,164,452,164,faint,1,0.8)
+dash(105,122,452,122,faint,1,0.8)
+for(let i=0;i<96;i++){
+const column = i - 12*floor(i/12)
+const row = floor(i/12)
+const rank = column*8 + row
+const energy = -log((rank+0.95)/96)
+const x = 145+26*column+8*sin(i*2.4)
+const y = 248-42*energy
+const color = energy >= barrier ? blue : muted
+dot(x,y,3.4,color,energy >= barrier ? 0.95 : 0.52)
+}
+line(112,gateY,463,gateY,gold,2.5)
+arrow(483,248,483,gateY,gold,2)
+line(474,248,492,248,gold,1.5)
+line(474,gateY,492,gateY,gold,1.5)
+mark(527,(248+gateY)/2,"ΔG‡",ink)
+meter("相对门槛",barrier,2,"RT",gold)
+meter("门槛权重",100*weight,1,"%",blue)

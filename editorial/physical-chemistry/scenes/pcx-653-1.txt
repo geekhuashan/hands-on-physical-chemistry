@@ -1,0 +1,33 @@
+两种浓度为什么要相乘？
+增加抑制物种
+把蓝色圆点看作x，青绿圆环看作y，左边小池演示充分混匀后的相遇，粒子数量仅为示意。固定a、b、x为正文的1，让y从0.2增至0.6，v₂便从0.2增至0.6，v₁也翻三倍。两项相乘，是把双方的浓度都计入相遇机会。
+===画面===
+const yy=lerp(0.2,0.6,t);
+const phase=2*pi*t;
+frame(70,55,350,190,muted,2,1,18);
+line(86,220,404,220,faint,2);
+for(let i=0;i<12;i++){
+const col=i-4*floor(i/4);
+const row=floor(i/4);
+const px=115+80*col+8*sin(phase+i);
+const py=95+52*row+7*cos(phase+i);
+dot(px,py,6,blue);
+}
+for(let i=0;i<24;i++){
+const col=i-6*floor(i/6);
+const row=floor(i/6);
+const px=98+55*col+10*cos(phase+i);
+const py=82+44*row+9*sin(phase+i);
+const visibility=clip(yy*40-i);
+ring(px,py,9,aqua,2,visibility);
+}
+ring(270,145,24,gold,2);
+arrow(302,145,465,145,gold,3);
+dot(495,125,8,blue);
+ring(520,165,10,aqua,2);
+arrow(495,138,507,150,muted,2);
+mark(490,86,"x",blue);
+mark(552,169,"y",aqua);
+mark(483,222,"v₂",ink);
+meter("抑制浓度",yy,2,"毫摩尔每升",aqua);
+meter("第二步速率",yy,2,"毫摩尔每升每秒",blue);

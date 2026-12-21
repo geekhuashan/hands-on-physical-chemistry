@@ -1,0 +1,72 @@
+同样吸光，为何一片更暗？
+内转变3亿
+内转变9亿
+闪光之后|蓝色透明片吸收同样的短闪光，亮点代表激发分子，拖动后逐渐回落到低处。|N_0=10^6
+两路回落|青色振动圈接住无光回落的能量，金色光点向右飞出，两路共同耗尽激发分子。|N(t)=N_0e^{-(k_{ic}+k_f)t}
+面积计数|右侧青色面积累加内转变人数，最终两档分别占百分之七十五与九十，发光相应减少。|f_{ic}=\frac{k_{ic}}{k_{ic}+k_f}
+假设仅有两条恒速通道，发光速率均为每秒一亿，二十纳秒回落被放慢示意；每个粒子代表五万个分子，面积不直接表示温升。
+透明样品剖面
+内转变通量
+推进闪光后时间
+===画面===
+const u=ease(t,0,0.9), ns=20*u, rate=k===0?0.4:1, ic=k===0?0.3:0.9;
+const survival=exp(-rate*ns), fraction=ic/rate*(1-survival), current=ic*survival;
+const px=370+236*u, py=252-218*current;
+frame(35,35,245,230,muted,2,1,12);
+box(43,43,229,214,blue,0.09,8);
+line(49,61,265,61,blue,2,0.5);
+line(49,245,265,245,blue,2,0.5);
+line(35,35,47,24,muted,2);
+line(280,35,290,24,muted,2);
+line(47,24,290,24,muted,2);
+line(290,24,290,253,muted,2);
+line(280,265,290,253,muted,2);
+arrow(21,80,53,80,gold,3,1-0.8*u);
+arrow(21,94,53,94,gold,3,1-0.8*u);
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5), row=floor(i/5), cx=69+43*col, cy=83+45*row;
+const lifetime=-log(1-(i+0.5)/20)/rate, fall=ease(ns,lifetime,lifetime+0.28);
+const local=i-(k===0?4:10)*floor(i/(k===0?4:10)), internal=local<(k===0?3:9);
+const vibration=internal?fall*exp(-max(0,ns-lifetime-0.28)/2):0;
+const displacement=3*vibration*sin(19*ns+i), yy=cy+15*fall;
+ring(cx,cy,7,blue,1,0.17);
+line(cx-8+displacement,yy,cx+8-displacement,yy,fall>0.5?aqua:blue,2,0.7);
+dot(cx-8+displacement,yy,4,fall>0.5?aqua:blue,0.85);
+dot(cx+8-displacement,yy,4,fall>0.5?aqua:blue,0.85);
+dot(cx,cy,3,gold,survival);
+ring(cx,cy+15,11+5*vibration,aqua,1.5,vibration);
+if(!internal){
+const travel=clip((ns-lifetime)/0.8), visibility=ns>lifetime&&ns<lifetime+0.8?1:0;
+dot(cx+24*travel,cy-19*travel,3,gold,visibility);
+line(cx+24*travel-5,cy-19*travel+4,cx+24*travel,cy-19*travel,gold,2,visibility);
+}
+}
+line(370,252,610,252,muted,2);
+line(370,252,370,34,muted,2);
+arrow(600,252,612,252,muted,2);
+arrow(370,46,370,32,muted,2);
+mark(610,273,"t",ink);
+mark(352,32,"J",ink);
+for(let i=0;i<4;i++){
+const gy=252-54.5*(i+1);
+line(374,gy,606,gy,faint,1,0.45);
+}
+for(let i=0;i<80;i++){
+const a=20*i/80, b=20*(i+1)/80, xa=370+236*i/80, xb=370+236*(i+1)/80;
+const ya=252-218*ic*exp(-rate*a), yb=252-218*ic*exp(-rate*b);
+const fillWidth=max(0,min(xb,px)-xa);
+if(fillWidth>0){
+box(xa,ya,fillWidth,252-ya,aqua,0.25);
+}
+line(xa,ya,xb,yb,aqua,2,0.9);
+}
+const sliceStart=max(0,ns-0.45), sliceX=370+236*sliceStart/20, sliceY=252-218*ic*exp(-rate*sliceStart);
+if(ns>0){
+box(sliceX,sliceY,max(0.1,px-sliceX),252-sliceY,gold,0.5);
+}
+dash(px,py,px,252,gold,1.5,0.8);
+dash(370,py,px,py,gold,1,0.5);
+dot(px,py,5,gold);
+ring(370,252-218*ic,4,ink,1.5,0.8);
+meter("激发剩余",100*survival,2,"万",blue);
+meter("内转变",100*fraction,1,"万",aqua);

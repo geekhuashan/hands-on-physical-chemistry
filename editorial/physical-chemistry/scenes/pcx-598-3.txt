@@ -1,0 +1,35 @@
+为什么等质量时只取一半？
+增大相对速率
+示意图跟着质心看，两粒质量各为 4.0×10⁻²⁶ 千克，蓝、青箭头等长反向，各自的速率都是 p 除以自身质量。下方把两个长度首尾接起，相对速率就是单粒的两倍。用相对速率反求同一个 p，乘的质量便只需一半。
+===画面===
+const angle = pi*t
+const rel = sqrt(600*600+400*400-2*600*400*cos(angle))
+const mass = 4.0e-26
+const speed = rel/2
+const momentum = mass*speed
+const span = 0.23*speed
+const left = 279-0.09*speed
+const right = 361+0.09*speed
+const y = 111
+dash(55,y,585,y,muted,1,0.5)
+dash(320,43,320,155,muted,1,0.65)
+line(313,y,327,y,muted,2)
+line(320,y-7,320,y+7,muted,2)
+oval(left,y,19,18,blue,0.85)
+oval(right,y,19,18,aqua,0.85)
+arc(left,y,12,3.5,5.4,blue,3)
+arc(right,y,12,3.5,5.4,aqua,3)
+arrow(left-23,y,left-23-span,y,blue,4)
+arrow(right+23,y,right+23+span,y,aqua,4)
+mark(left,65,"A",blue)
+mark(right,65,"B",aqua)
+mark(left-23-span/2,148,"p",blue)
+mark(right+23+span/2,148,"p",aqua)
+arrow(320-span,207,320,207,blue,4)
+arrow(320,207,320+span,207,aqua,4)
+line(320-span,219,320-span,239,gold,2)
+line(320+span,219,320+span,239,gold,2)
+line(320-span,232,320+span,232,gold,3)
+mark(320,259,"vᵣ",gold)
+meter("相对速率",rel,0,"m/s",gold)
+meter("单粒动量",momentum/1e-23,2,"×10⁻²³ kg·m/s",blue)

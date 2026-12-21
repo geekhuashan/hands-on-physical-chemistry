@@ -1,0 +1,37 @@
+压到哪一格才读出临界压力？
+下压临界气柱
+示意筒里始终保持算出的 T꜀。滑到中点，蓝色气柱正好占三格，Vₘ＝V꜀。这时压力式的第一项化成 4a/(27b²)，减去吸引项的 3a/(27b²)，指针正好指向约 8.33 兆帕。
+===画面===
+const b=0.00004
+const a=0.36
+const r=4-2*t
+const v=b*r
+const rt=8*a/(27*b)
+const p=(rt/(v-b)-a/(v*v))/1000000
+const pc=a/(27*b*b)/1000000
+const y=230-40*r
+const angle=pi+pi*(p-7.5)/3.5
+const critical=pi+pi*(pc-7.5)/3.5
+box(106,y,156,230-y,blue,0.19+0.19*t)
+line(103,50,103,230,ink,3)
+line(265,50,265,230,ink,3)
+line(103,230,265,230,ink,4)
+for(let i=0;i<4;i++){
+const tick=190-40*i
+line(266,tick,278,tick,muted,1.5)
+}
+dash(103,110,265,110,muted,1.5)
+box(106,y-8,156,8,gold,0.94,2)
+line(184,48,184,y-8,ink,4)
+mark(73,110,"V꜀",ink)
+line(279,203,329,203,muted,2)
+line(329,203,329,179,muted,2)
+line(329,179,348,179,muted,2)
+arc(459,179,111,pi,2*pi,muted,2)
+line(459+98*cos(critical),179+98*sin(critical),459+111*cos(critical),179+111*sin(critical),aqua,4)
+arrow(459,179,459+89*cos(angle),179+89*sin(angle),gold,3)
+dot(459,179,5,ink)
+mark(459,209,"p",ink)
+mark(459+132*cos(critical),179+132*sin(critical),"p꜀",aqua)
+meter("摩尔体积",v*1000000,0,"mL/mol",blue)
+meter("压力",p,2,"MPa",gold)

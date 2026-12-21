@@ -1,0 +1,35 @@
+两态的熵怎么加起来？
+增大沿场偏向
+示意图中，青绿和紫色的宽度分别是p₊和p₋，高度是各自的−ln pⱼ。沿场占比从50%升到约95%时，青绿块变宽却矮下来，紫块更高却窄了。两块面积就是两项贡献，加起来再乘NkB便得S。
+===画面===
+const x = 1.5*t
+const weight = exp(2*x)
+const plus = weight/(1+weight)
+const minus = 1/(1+weight)
+const surprisePlus = -log(plus)
+const surpriseMinus = -log(minus)
+const left = 79
+const width = 482
+const bottom = 241
+const split = left+width*plus
+const topPlus = bottom-66*surprisePlus
+const topMinus = bottom-66*surpriseMinus
+box(left,topPlus,width*plus,bottom-topPlus,aqua,0.42)
+box(split,topMinus,width*minus,bottom-topMinus,violet,0.36)
+frame(left,topPlus,width*plus,bottom-topPlus,aqua,2)
+frame(split,topMinus,width*minus,bottom-topMinus,violet,2)
+for(let i=1;i<10;i++){
+const y = bottom-20*i
+if(y>topPlus){
+line(left,y,split,y,aqua,1,0.6)
+}
+if(y>topMinus){
+line(split,y,left+width,y,violet,1,0.55)
+}
+}
+line(left,bottom,left+width,bottom,ink,2)
+line(split,bottom-5,split,bottom+6,ink,2)
+mark((left+split)/2,269,"p₊",aqua)
+mark((split+left+width)/2,269,"p₋",violet)
+meter("沿场占比",100*plus,1,"%",aqua)
+meter("每磁矩熵",plus*surprisePlus+minus*surpriseMinus,3,"kB",violet)

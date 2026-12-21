@@ -1,0 +1,31 @@
+分母变大，负值为何更靠近零？
+增加盐浓度
+示意长方形从零线向下铺开。拖到I为0.1时，按Ba取1计算，金色接片把宽度从1扩到1.316。同一刻，灰虚框与彩色长方形面积相同，宽了就得变矮，蓝色底边便从−0.161抬到约−0.122。
+===画面===
+const strength = lerp(0.01,0.1,t)
+const root = sqrt(strength)
+const scaled = 0.509*root
+const extra = 230*root
+const height = 970*scaled/(1+root)
+const oldHeight = 970*scaled
+const right = 374+extra
+const bottom = 86+height
+const oldBottom = 86+oldHeight
+box(144,86,230,height,blue,0.17)
+box(374,86,extra,height,gold,0.32)
+dash(100,86,548,86,muted,1.5)
+dash(144,bottom,144,oldBottom,muted,1.5)
+dash(374,bottom,374,oldBottom,muted,1.5)
+dash(144,oldBottom,374,oldBottom,muted,1.5)
+frame(144,86,230+extra,height,blue,2)
+line(374,86,374,bottom,gold,2)
+line(144,59,374,59,blue,2)
+line(374,59,right,59,gold,2)
+line(right,54,right,64,gold,2)
+mark(259,41,"1",blue)
+mark(374+extra/2,41,"Ba√I",gold)
+mark(82,86,"0",muted)
+arrow(right+18,86,right+18,bottom,blue,2)
+mark(right+70,bottom,"lgγ₀",blue)
+meter("分母",1+root,3,"1",gold)
+meter("基准对数",-scaled/(1+root),4,"1",blue)

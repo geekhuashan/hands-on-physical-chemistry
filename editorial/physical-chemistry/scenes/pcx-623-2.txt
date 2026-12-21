@@ -1,0 +1,31 @@
+为什么蓝线越降越慢？
+平移时间窗
+两根虚线始终相隔10纳秒，蓝点是窗首的cₛ，金点是窗尾的cₛ。每向后过10纳秒，e⁻¹都让余量变成原来的约37%。把窗右移，起点的余量更少，同样比例扣掉的量也更少。
+===画面===
+const ns=30*t
+const a=exp(-ns/10)
+const b=exp(-(ns+10)/10)
+const x=86+12*ns
+const y=86+12*(ns+10)
+const ya=232-172*a
+const yb=232-172*b
+box(x,60,120,172,blue,0.06)
+dash(86,60,566,60,faint,1)
+arrow(86,232,597,232,muted,2)
+arrow(86,232,86,29,muted,2)
+for(let i=0;i<80;i++){
+const n=i/2
+line(86+12*n,232-172*exp(-n/10),92+12*n,232-172*exp(-(n+0.5)/10),blue,3)
+}
+dash(x,ya,x,232,muted,1)
+dash(y,yb,y,232,muted,1)
+dash(x,ya,y,ya,muted,1)
+line(y,ya,y,yb,gold,2)
+dot(x,ya,5,blue)
+dot(y,yb,5,gold)
+mark(47,60,"cₛ₀",blue)
+mark(52,110,"cₛ",muted)
+mark(596,259,"t",muted)
+mark(x+60,258,"Δt",ink)
+meter("窗首时刻",ns,1,"ns",blue)
+meter("窗首余量",100*a,1,"%",blue)

@@ -1,0 +1,30 @@
+半份也算一份，杯里多了什么？
+缩小计数单位
+示意图用蓝绿双格代表整份，琥珀括线圈出每次算一份的范围。括线收至半格组的一格时，同一体积报出的浓度c翻倍。盒子和格子的位置都没变，电导率κ保持原值，所以κ除以c的结果减半。
+===画面===
+const z=1+t
+const c=10*z
+const kap=0.100
+const span=88/z
+frame(45,75,550,155,muted,2,0.65,14)
+for(let i=0;i<10;i++){
+const col=i%5
+const row=floor(i/5)
+const x=56+110*col
+const y=93+66*row
+box(x,y,44,48,blue,0.21,5)
+box(x+44,y,44,48,aqua,0.25,5)
+frame(x,y,88,48,ink,1.5,0.65,5)
+line(x+44,y+5,x+44,y+43,muted,1.5,0.7)
+line(x,y+6,x,y+42,gold,3)
+line(x+span,y+6,x+span,y+42,gold,3)
+line(x,y+6,x+span,y+6,gold,3)
+line(x,y+42,x+span,y+42,gold,3)
+}
+line(56,65,56,53,gold,2)
+line(56,53,56+span,53,gold,2)
+line(56+span,53,56+span,65,gold,2)
+mark(56+span/2,30,"1",gold)
+mark(320,259,"κ",blue)
+meter("浓度",c,1,"mol/m³",blue)
+meter("摩尔电导率",kap/c,c===10?4:5,"S·m²/mol",gold)

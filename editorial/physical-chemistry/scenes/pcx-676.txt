@@ -1,0 +1,80 @@
+提片十次能留下多厚的膜？
+每趟少10 cm²
+每趟少8 cm²
+水线扫片|平片向上穿过蓝色水线，亮边随即留在片上，扫过的单面面积就是每趟用来记账的面积。|A_s=10\,\mathrm{cm}^2
+挡板记账|看右侧挡板向平片靠近，青色水面带缩短，用一趟扫掉的面积除以片上指定镀覆面积。|TR=\frac{\Delta A}{A_s}
+厚度累加|右图琥珀点每趟沿斜线前进一格，纵向增量等于转移比乘单层厚度，十趟读出平均膜厚。|d_{\rm coat}\approx nTR\,d_0
+假设空白损失可忽略且少掉的膜全上片，单层厚两纳米，每趟少八平方厘米时十趟平均厚十六纳米，膜边放大示意。
+水槽与提片
+次数与平均厚度
+往复提片
+===画面===
+const perPass=k===0?10:8, layer=2*perPass/10;
+const clock=10*clip(t/0.94), pass=min(9,floor(clock)), phase=clock-pass;
+const lift=ease(phase,0.04,0.68), reset=pass<9?ease(phase,0.76,1):0;
+const travel=lift-reset, n=pass+lift, thickness=n*layer, lost=perPass*travel;
+const plateY=139-85*travel, wetY=177, coatH=max(0,wetY-plateY-38), gate=256-6.1*lost;
+const x0=371, y0=250, x1=601, y1=40, px=x0+23*n, py=y0-9.5*thickness;
+box(23,19,271,261,blue,0.045,16);
+box(349,19,271,261,blue,0.045,16);
+line(321,38,321,262,faint,1,0.6);
+box(44,177,235,81,blue,0.20,7);
+line(44,177,279,177,blue,2,0.75);
+line(44,150,44,248,muted,3);
+line(279,150,279,248,muted,3);
+arc(54,248,10,pi/2,pi,muted,3);
+arc(269,248,10,0,pi/2,muted,3);
+line(54,258,269,258,muted,3);
+line(86,34,86,220,faint,1,0.75);
+dash(57,139,107,139,muted,1,0.45);
+dash(57,54,107,54,muted,1,0.45);
+line(86,34,86,plateY,muted,3);
+box(62,plateY,49,123,ink,0.15,5);
+frame(62,plateY,49,123,ink,2,0.85,5);
+line(72,plateY+11,72,plateY+111,ink,1,0.3);
+box(63,177,47,max(0,plateY+123-177),blue,0.23,0);
+line(63,177,110,177,blue,2,0.95);
+if(coatH>0){
+line(108,plateY+38,108,177,aqua,4,0.95);
+line(103,plateY+38,103,177,gold,2,0.78);
+}
+arrow(121,145-60*travel,121,reset>0&&reset<1?167-60*travel:123-60*travel,gold,2,0.8);
+line(113,177,gate,177,aqua,3,0.85);
+for(let j=0;j<17;j++){
+const mx=119+8*j;
+if(mx<gate-4){
+line(mx,169,mx,180,aqua,1.4,0.85);
+dot(mx,181,2.4,aqua,0.92);
+}
+}
+dash(256,147,256,196,ink,1,0.42);
+line(gate,151,gate,198,ink,4,0.95);
+box(gate-7,145,14,9,muted,1,3);
+if(lost>0.4){
+box(gate,171,256-gate,12,gold,0.14,0);
+arrow(256,205,gate,205,gold,2,0.85);
+}
+for(let i=0;i<11;i++){
+const gx=x0+23*i, gy=y0-19*i;
+line(gx,y0,gx,y1,faint,1,0.49);
+line(x0,gy,x1,gy,faint,1,0.49);
+}
+arrow(x0,y0,612,y0,muted,2,0.95);
+arrow(x0,y0,x0,29,muted,2,0.95);
+mark(610,269,"n",ink);
+mark(351,42,"d",ink);
+line(x0,y0,x1,y0-95*layer,blue,2,0.65);
+line(x0,y0,px,py,aqua,3,0.96);
+for(let j=0;j<10;j++){
+const step=j+1;
+if(step<=n){
+dot(x0+23*step,y0-9.5*layer*step,2.8,aqua,1);
+}
+}
+dash(px,py,px,y0,gold,1,0.65);
+dash(x0,py,px,py,gold,1,0.65);
+ring(x0,y0,4,ink,1.5,0.9);
+ring(x1,y0-95*layer,6,blue,1.5,0.9);
+dot(px,py,5,gold,1);
+meter("水面少膜",lost,1,"cm²",blue);
+meter("平均膜厚",thickness,1,"nm",gold);

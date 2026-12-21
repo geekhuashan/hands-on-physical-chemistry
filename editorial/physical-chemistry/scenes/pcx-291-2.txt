@@ -1,0 +1,34 @@
+活塞退多远才算容积翻倍？
+向外推活塞
+灰虚线是原来活塞的位置，灰线左边的空间就是V。金色活塞右移时，筒的截面没变，所以筒内长度乘几，容积也乘几。拖到λ等于2，新增的一段恰好和原来一样长，两段合起来就是V′。
+===画面===
+const lam = 1+t
+const left = 90
+const old = 302
+const face = left+212*lam
+box(left,87,face-left,116,aqua,0.12)
+line(left,87,538,87,ink,3)
+line(left,203,538,203,ink,3)
+line(left,87,left,203,ink,3)
+dash(old,72,old,211,muted,2)
+line(514,74,514,87,muted,2)
+line(face+12,145,557,145,muted,6)
+box(face,90,13,110,gold,0.72,2)
+frame(face,90,13,110,ink,2,0.85,2)
+for(let i=0;i<6;i++){
+const x = left+(i+0.5)*(face-left)/6
+const y = 119+8*sin(i*2.4)
+dot(x,y,6,blue,0.86)
+oval(x-3,174+8*cos(i*2.4),7,6,aqua,0.82)
+oval(x+4,174+8*cos(i*2.4),7,6,aqua,0.82)
+}
+line(left,222,old,222,muted,2)
+line(left,215,left,229,muted,2)
+line(old,215,old,229,muted,2)
+mark(196,249,"V",ink)
+line(left,55,face,55,gold,2)
+line(left,49,left,62,gold,2)
+line(face,49,face,62,gold,2)
+mark((left+face)/2,29,"V′",ink)
+meter("容积倍数",lam,2,"倍",gold)
+meter("充气容积",2.494*lam,3,"L",blue)

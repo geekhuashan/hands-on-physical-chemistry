@@ -1,0 +1,73 @@
+两杯荧光一样亮，分子一样多吗？
+原光照
+半光照
+选中初态|从左侧调亮两束窄带激光，各自对准一杯样品的一条吸收线，杯中示意亮点随光量变亮。|p_i\simeq\sigma_i\mathcal F_i
+读出荧光|看杯口上方的探头收光，再沿右图横向虚线比较两点，两杯的平均探测光子数始终相等。|S_i=\eta_i\Phi_iN_ip_i=C_iN_i
+倒推数目|有光照时沿两点的竖虚线往下读，红紫点的横坐标是青绿点的两倍，信号除以各自斜率就得到分子数。|\frac{N_i}{N_j}=\frac{S_i/C_i}{S_j/C_j}=0.5
+假设样品光学薄且激发弱，杯内亮点为示意，原光照推到末端时每杯每脉冲平均检出一百个光子。
+双杯激光探测
+信号与分子数
+调高光子面密度
+===画面===
+const bg=faint;
+const u=ease(t,0,0.94), f=u*(k===0?1:0.5), p=0.01*f, ci=0.02*0.50*p, cj=0.02*0.25*p, si=1000000*ci, sj=2000000*cj;
+const ox=380, oy=246, dx=94, dy=1.65, xi=ox+dx, xj=ox+2*dx, yi=oy-dy*si, yj=oy-dy*sj;
+box(20,18,274,264,bg,0.12,14);
+box(348,18,272,264,bg,0.12,14);
+for(let i=0;i<2;i++){
+const y=96+125*i, c=i===0?aqua:violet, n=i===0?8:16;
+box(104,y-28,103,68,blue,0.09,8);
+box(108,y-6,95,42,c,0.13,5);
+line(110,y-6,201,y-6,c,1,0.56);
+frame(104,y-28,103,68,muted,2,8);
+line(111,y-23,111,y+31,ink,1,0.30);
+for(let j=0;j<4;j++){
+const gy=y+2+j*8;
+line(194,gy,202,gy,muted,1,0.55);
+}
+box(28,y+1,37,23,faint,1,5);
+frame(28,y+1,37,23,muted,1,5);
+box(64,y+6,8,13,blue,0.85,2);
+line(72,y+12,200,y+12,blue,2,0.14);
+line(72,y+12,200,y+12,blue,8,0.24*f);
+arrow(73,y+12,200,y+12,blue,2,0.84*f);
+for(let j=0;j<16;j++){
+const px=118+10*(j-8*floor(j/8)), py=y+7+18*floor(j/8)+2*sin(j*5);
+if(j<n){
+dot(px,py,2.4,c,0.70);
+}
+}
+oval(157,y+11,28,9,c,0.18*f);
+dot(153,y+11,4,c,0.90*f);
+dot(165,y+13,3,c,0.70*f);
+line(156,y+9,231,y-38,c,1,0.72*f);
+line(164,y+11,234,y-31,c,1,0.60*f);
+line(159,y+11,232,y-35,c,7,0.16*f);
+oval(232,y-35,5,10,blue,0.72);
+box(238,y-44,43,19,faint,1,5);
+frame(238,y-44,43,19,muted,1,5);
+dot(270,y-34,3.4,gold,0.15+0.85*f);
+}
+for(let i=0;i<4;i++){
+const gy=oy-41.25*i-41.25;
+line(ox,gy,606,gy,faint,1,0.8);
+}
+line(xi,44,xi,oy,faint,1,0.7);
+line(xj,44,xj,oy,faint,1,0.7);
+arrow(ox,oy,606,oy,muted,1.5);
+arrow(ox,oy,ox,40,muted,1.5);
+mark(365,42,"S",ink);
+mark(605,265,"N",ink);
+ring(xi,oy,4,aqua,1,0.55);
+ring(xj,oy,4,violet,1,0.55);
+dash(xi,yi,xi,oy,aqua,1,0.75*f);
+dash(xj,yj,xj,oy,violet,1,0.75*f);
+dash(ox,yi,xj,yj,gold,1,0.78*f);
+line(ox,oy,xj+22,oy-dy*cj*1000000*((xj+22-ox)/dx),violet,2.5,0.84);
+line(ox,oy,xi+12,oy-dy*ci*1000000*((xi+12-ox)/dx),aqua,2.5,0.84);
+dot(xi,yi,6,aqua);
+dot(xj,yj,6,violet);
+dot(xi,yi,2.5,gold);
+dot(xj,yj,2.5,gold);
+meter("光子面密度",f,2,"10¹⁸ m⁻²",blue);
+meter("每杯信号",si,1,"光子/脉冲",gold);

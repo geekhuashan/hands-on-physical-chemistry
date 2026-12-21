@@ -1,0 +1,33 @@
+甲占位少，怎么还产得快？
+增加甲浓度
+蓝片四排、青片一排，表示甲的周转是乙的四倍。每排的总片宽与相应底物的份数成正比，片高同除以总份数。甲从1份增到2份，蓝青总面积之比也就是初速比，从2升到4。
+===画面===
+const a=1+t
+const d=3+a
+const h=136/d
+const blueN=3*a
+frame(43,48,554,204,ink,2,1,12)
+line(346,62,346,238,muted,2)
+for(let i=0;i<4;i++){
+const y=68+44*i
+line(69,y+36,320,y+36,faint,2)
+for(let j=0;j<6;j++){
+const f=clip(blueN-j)
+if(f>0){
+box(75+38*j,y+36-h,29*f,h,blue,0.66)
+}
+}
+}
+line(364,173,572,173,faint,2)
+for(let i=0;i<6;i++){
+box(370+33*i,173-h,29,h,aqua,0.74)
+}
+mark(195,29,"A",blue)
+mark(467,29,"B",aqua)
+dash(570,173-h,587,173-h,muted,1)
+dash(570,173,587,173,muted,1)
+line(587,173-h,587,173,muted,1)
+mark(319,272,"v_A",blue)
+mark(467,213,"v_B",aqua)
+meter("甲浓度",2*a,2,"mmol/L",blue)
+meter("初速比",2*a,2,"无量纲",gold)

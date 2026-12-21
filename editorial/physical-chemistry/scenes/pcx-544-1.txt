@@ -1,0 +1,30 @@
+为什么两种都加倍会快四倍？
+增加两类浓度
+蓝边和绿边分别代表两种反应物的浓度。两种浓度都从0.10升到0.20时，方格总面积变为四倍，表示浓度乘积c²变为四倍。速率常数k不变，消耗速率也变为四倍。
+===画面===
+const c=lerp(0.10,0.20,t);
+const s=1000*c;
+const x=320-s/2;
+const y=135-s/2;
+const rate=0.50*c*c;
+frame(x,y,s,s,faint,1);
+for(let i=0;i<10;i++){
+const p=i/10;
+line(x+p*s,y,x+p*s,y+s,aqua,1,0.35);
+line(x,y+p*s,x+s,y+p*s,blue,1,0.35);
+}
+for(let i=0;i<10;i++){
+const p=(i+0.5)/10;
+dot(x+p*s,y+s+12,3,blue);
+dot(x-12,y+p*s,3,aqua);
+}
+box(x,y,s,s,gold,0.15);
+line(x,y+s,x+s,y+s,blue,4);
+line(x,y,x,y+s,aqua,4);
+line(x+s,y,x+s,y+s,gold,2);
+line(x,y,x+s,y,gold,2);
+mark(320,y+s+36,"c",blue);
+mark(x-42,135,"c",aqua);
+mark(320,135,"c²",ink);
+meter("两类浓度",c,2,"mol/L",blue);
+meter("消耗速率",rate,4,"mol/(L·min)",gold);

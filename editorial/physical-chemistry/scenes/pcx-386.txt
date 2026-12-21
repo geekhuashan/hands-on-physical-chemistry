@@ -1,0 +1,74 @@
+同样多的盐，溶开后离子差多少？
+氯化钙1升
+氯化钠1升
+盐入水|看杯底六组白色颗粒逐渐散开，蓝色阳离子与青色氯离子移入水中。|c_+=n_{\mathrm{diss}}/V
+电荷账|跟随蓝色粒子上的正号数青色负号，二价配两个，一价配一个。|c_-=zc_+
+数离子|沿右图亮点向上读总浓度，同样溶入量下斜线越陡，生成离子越多。|c_{\mathrm{ions}}=(1+z)c_+
+假设各取0.010摩尔盐在1.00升水溶液中完全解离，六组粒子仅作示意，氯化钙终值为0.030摩尔每升。
+盐粒与水杯
+离子浓度轨迹
+逐渐溶开盐粒
+===画面===
+const u=ease(t,0,0.9),z=k===0?2:1,n=0.010*u,cp=n,ct=(1+z)*cp;
+const gx=380,gy=252,gw=212,gh=204,px=gx+gw*u,py=gy-gh*(1+z)*u/3;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.10,16);
+box(54,91,204,166,blue,0.12,8);
+line(54,54,54,253,ink,3);
+line(258,54,258,253,ink,3);
+arc(156,253,102,0,pi,ink,3,0);
+line(54,253,65,265,ink,3);
+line(65,265,247,265,ink,3);
+line(247,265,258,253,ink,3);
+line(54,91,258,91,aqua,2,0.8);
+oval(156,91,102,6,aqua,0.12);
+for(let i=0;i<5;i++){
+line(240,108+i*29,253,108+i*29,muted,1);
+}
+line(82,45,114+10*sin(2*pi*u),215,muted,5,0.85);
+oval(114+10*sin(2*pi*u),215,10,4,muted,0.8);
+for(let i=0;i<6;i++){
+const q=clip(6*u-i),v=ease(q,0,1),sx=92+(i%3)*58,sy=235+floor(i/3)*14;
+const ax=87+(i%3)*66+9*sin(2*pi*u+i),ay=126+floor(i/3)*65+9*cos(2*pi*u+i);
+const bx=107+(i%3)*58+8*cos(2*pi*u+i),by=154+floor(i/3)*63+7*sin(2*pi*u+i);
+const cx=75+(i%3)*66+7*sin(2*pi*u+i+1),cy=174+floor(i/3)*54+6*cos(2*pi*u+i);
+dot(sx,sy,7,ink,1-v);
+dot(sx+8,sy-4,4,ink,1-v);
+dot(sx-5,sy-6,4,ink,1-v);
+const xa=lerp(sx,ax,v),ya=lerp(sy,ay,v),xb=lerp(sx,bx,v),yb=lerp(sy,by,v);
+dot(xa,ya,10,blue,v);
+line(xa-5,ya,xa+1,ya,ink,1.5,v);
+line(xa-2,ya-3,xa-2,ya+3,ink,1.5,v);
+if(k===0){
+line(xa+3,ya,xa+8,ya,ink,1.5,v);
+line(xa+5.5,ya-2.5,xa+5.5,ya+2.5,ink,1.5,v);
+}
+dot(xb,yb,7,aqua,v);
+line(xb-3,yb,xb+3,yb,ink,1.5,v);
+if(k===0){
+const xc=lerp(sx,cx,v),yc=lerp(sy,cy,v);
+dot(xc,yc,7,aqua,v);
+line(xc-3,yc,xc+3,yc,ink,1.5,v);
+}
+}
+for(let i=1;i<4;i++){
+line(gx,gy-gh*i/3,gx+gw,gy-gh*i/3,faint,1,0.6);
+line(gx+gw*i/3,gy,gx+gw*i/3,gy-gh,faint,1,0.6);
+}
+arrow(gx,gy,gx+gw+9,gy,muted,2);
+arrow(gx,gy,gx,gy-gh-9,muted,2);
+mark(604,273,"c+",ink);
+mark(371,29,"cᵢ",ink);
+line(gx,gy,gx+gw,gy-gh*(k===0?2:3)/3,muted,2,0.35);
+line(gx,gy,gx+gw,gy-gh*(1+z)/3,blue,2,0.35);
+for(let i=0;i<40;i++){
+const a=u*i/40,b=u*(i+1)/40;
+line(gx+gw*a,gy-gh*(1+z)*a/3,gx+gw*b,gy-gh*(1+z)*b/3,aqua,4);
+}
+dash(px,gy,px,py,gold,1.5,0.8);
+dash(gx,py,px,py,gold,1.5,0.8);
+dot(gx,gy,4,ink);
+ring(px,py,10,gold,2,0.4);
+dot(px,py,5,gold);
+meter("阳离子",cp*1000,1,"mmol/L",blue);
+meter("总离子",ct*1000,1,"mmol/L",aqua);

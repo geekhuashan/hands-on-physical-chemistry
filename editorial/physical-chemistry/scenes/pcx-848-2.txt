@@ -1,0 +1,35 @@
+大球壳为何能抵消波形变淡？
+扩大取样球壳
+青色薄壳向外扩大，紫色短线表示球面各处的波幅。示意取归一化球谐函数Y₀₀，并让这一段的u恒定。r加倍，ψ中的1/r让短线减半，概率密度降至四分之一，壳面积却增至四倍，所以薄壳概率仍是|u|²dr。
+===画面===
+const r=lerp(0.10,0.20,t);
+const dr=0.005;
+const R=500*r;
+const D=500*dr;
+const A=4*pi*r*r;
+const rho=1/(4*pi*r*r);
+const amp=2/r;
+const cx=320;
+const cy=150;
+oval(cx,cy,R+D,R+D,aqua,0.10);
+ring(cx,cy,R+D,aqua,2);
+ring(cx,cy,R,blue,2);
+oval(cx,cy,R,R*0.28,aqua,0.12);
+for(let i=0;i<32;i++){
+const a=2*pi*i/32;
+line(cx+R*cos(a),cy+0.28*R*sin(a),cx+R*cos(a+2*pi/32),cy+0.28*R*sin(a+2*pi/32),aqua,1);
+}
+for(let i=0;i<12;i++){
+const a=2*pi*i/12;
+line(cx+(R+D)*cos(a),cy+(R+D)*sin(a),cx+(R+D+amp)*cos(a),cy+(R+D+amp)*sin(a),violet,3);
+}
+dot(cx,cy,4,ink);
+line(cx,cy,cx+R*cos(pi/4),cy+R*sin(pi/4),gold,2);
+mark(cx+R*0.35,cy+R*0.35+23,"r",ink);
+line(cx-R-12,cy-12,cx-R-12,cy+12,gold,2);
+line(cx-R-D-12,cy-12,cx-R-D-12,cy+12,gold,2);
+line(cx-R-D-12,cy,cx-R-12,cy,gold,3);
+mark(cx-R-42,cy,"dr",gold);
+mark(cx,cy-R-D-amp-18,"ψ",violet);
+meter("壳面积",A,3,"nm²",aqua)
+meter("概率密度",rho,2,"nm⁻³",violet)

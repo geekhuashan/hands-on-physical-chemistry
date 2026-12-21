@@ -1,0 +1,26 @@
+空气冲过去，怎么没做功？
+放开气流
+青绿点穿过隔板开口，蓝点留在左室，最后两室各有十二个点。右室起初是真空，刚性外壁始终不动，整份气体对外做功为零。盒壁隔热，传入的热量也为零，所以内能变化为零。
+===画面===
+const travel=280*t
+const right=2*max(0,min(6,1+floor((travel-136)/20)))
+frame(58,60,524,177,faint,6,1,12)
+box(68,70,504,157,blue,0.05,6)
+frame(68,70,504,157,ink,3,6)
+line(320,71,320,117,ink,4)
+line(320,181,320,226,ink,4)
+line(310,117,330,117,muted,2)
+line(310,181,330,181,muted,2)
+arrow(280,149,357,149,muted,2,0.46)
+for(let i=0;i<12;i++){
+const col=i%6
+const row=floor(i/6)
+const moving=84+20*col+travel
+const fixed=104+34*col
+dot(fixed,96+104*row,4,blue,0.88)
+line(max(72,moving-13*t),131+35*row,moving,131+35*row,aqua,2,0.53)
+dot(moving,131+35*row,4,aqua)
+}
+mark(320,264,"ΔU",blue)
+meter("右室示意点",right,0,"个",aqua)
+meter("内能变化",0,0,"J",blue)

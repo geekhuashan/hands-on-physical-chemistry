@@ -1,0 +1,35 @@
+同样加一万帕，为何更省？
+把窄片右移
+取1000开尔文作示意，金片的宽始终是一万帕，对应式里的dp，高取左边蓝线上的RT/p。起点压力翻倍，片高和面积都减半。红色细角是矩形多算的部分，把片切得更窄，这一差别就会缩小。
+===画面===
+const p=100000+100000*t
+const dp=10000
+const rt=8314
+const x=88+(p-100000)/250
+const w=dp/250
+const h=192*100000/p
+const y=248-h
+dash(88,56,568,56,faint,1)
+dash(88,152,568,152,muted,1)
+dash(488,56,488,248,faint,1)
+box(x,y,w,h,gold,0.35)
+for(let i=0;i<20;i++){
+const d=(i+0.5)/20
+const xx=x+w*d
+const yy=248-192*100000/(p+dp*d)
+line(xx,y,xx,yy,red,2,0.75)
+}
+for(let i=0;i<48;i++){
+const q=100000+2500*i
+line(88+10*i,248-192*100000/q,98+10*i,248-192*100000/(q+2500),blue,3)
+}
+arrow(88,248,603,248,muted,2)
+arrow(88,248,88,33,muted,2)
+line(x,y,x,248,gold,2)
+line(x+w,248-192*100000/(p+dp),x+w,248,gold,2)
+dot(x,y,4,blue)
+mark(45,43,"Vₘ",ink)
+mark(606,273,"p",ink)
+mark(x+w/2,273,"dp",gold)
+meter("起点压力",p,0,"Pa",blue)
+meter("窄片估值",rt/p*dp,0,"J/mol（气体）",gold)

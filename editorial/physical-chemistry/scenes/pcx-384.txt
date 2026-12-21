@@ -1,0 +1,79 @@
+多加半杯水，折角还能数准盐吗？
+初始100 mL
+初始150 mL
+白雾落底|滴管送入银离子，杯中白色沉淀逐渐落底，蓝色氯离子随加液减少，青色硝酸根留下。|\mathrm{Ag}^++\mathrm{Cl}^-\to\mathrm{AgCl}\downarrow
+乘回体积|左侧液面随加液升高，探头读数受稀释影响，乘回当时总体积后看右侧曲线。|\kappa V=\sum_i\lambda_i n_i
+折角数盐|金点沿曲线先缓降再陡升，折角虚线指向十毫升，乘滴定液浓度便得原有盐量。|n_0=0.100\times0.0100=0.00100\,\mathrm{mol}
+假设25℃稀溶液且沉淀完全，粒子与白雾均为示意；加至10.0毫升时，两杯电导率约为1.32与0.906毫西门子每厘米。
+滴定中的盐水
+体积校正曲线
+逐渐滴入银液
+===画面===
+const u=ease(t,0,0.9), q=15*u, a=q/10, V=100+50*k+q, S=0.1498-0.0048*min(a,1)+0.1334*max(a-1,0), kap=1000*S/V;
+const level=220-0.55*V, px=375+224*u, py=240-(S-0.14)*2100, eqx=375+224*2/3;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(34,265,282,265,muted,2);
+box(51,level,206,263-level,blue,0.16,4);
+line(51,level,257,level,aqua,2);
+line(48,114,48,259,ink,3);
+line(260,114,260,259,ink,3);
+arc(57,257,9,pi/2,pi,ink,3);
+arc(251,257,9,0,pi/2,ink,3);
+line(57,266,251,266,ink,3);
+for(let i=0;i<6;i++){
+line(249,142+20*i,259,142+20*i,muted,1);
+}
+frame(99,24,20,66,ink,2,1,3);
+box(103,29+39*u,12,55-39*u,blue,0.65,2);
+line(109,90,109,103,ink,2);
+line(101,96,117,96,gold,3);
+for(let i=0;i<5;i++){
+line(112,34+i*10,118,34+i*10,muted,1);
+}
+const drip=clip(t/0.9), dy=106+(level-113)*(drip*12-floor(drip*12));
+oval(109,dy,3,5,gold,t<0.9?0.9:0);
+line(215,40,215,81,muted,3);
+line(215,81,232,81,muted,3);
+box(208,78,10,127,muted,1,4);
+box(229,78,10,127,muted,1,4);
+box(209,level+8,8,29,ink,0.9,3);
+box(230,level+8,8,29,ink,0.9,3);
+for(let i=0;i<10;i++){
+const xx=69+(i%5)*30, yy=level+22+floor(i/5)*35, wob=3*sin(6*pi*u+i);
+dot(xx+wob,yy,4,violet,0.9);
+ring(xx+9-wob,yy+15,4,blue,1.8,max(0,1-a));
+dot(xx+9-wob,yy+15,4,aqua,min(a,1));
+}
+for(let i=0;i<5;i++){
+dot(77+i*28+2*sin(5*u+i),level+85,4,gold,clip(2*(a-1)));
+}
+for(let i=0;i<20;i++){
+const settled=clip(a-i/20), sx=66+(i%10)*18, sy=level+30+(252-level-30)*ease(settled,0,0.5)-floor(i/10)*7;
+dot(sx,sy,3.5,ink,0.82*clip(settled*10));
+}
+arrow(155,101,155,124,gold,2,0.8);
+line(375,70,375,250,muted,2);
+arrow(375,250,608,250,muted,2);
+arrow(375,250,375,56,muted,2);
+mark(607,270,"v",ink);
+mark(374,39,"κV",ink);
+for(let i=0;i<4;i++){
+line(380,90+i*45,605,90+i*45,faint,1,0.45);
+}
+dash(eqx,229.5,eqx,250,muted,1.5);
+ring(eqx,229.5,5,ink,1.5,0.7);
+for(let i=0;i<60;i++){
+const b=i/60, c=(i+1)/60, sb=0.1498-0.0048*min(1,1.5*b)+0.1334*max(0,1.5*b-1), sc=0.1498-0.0048*min(1,1.5*c)+0.1334*max(0,1.5*c-1);
+line(375+224*b,240-(sb-0.14)*2100,375+224*c,240-(sc-0.14)*2100,blue,2,0.22);
+const d=min(c,u), sd=0.1498-0.0048*min(1,1.5*d)+0.1334*max(0,1.5*d-1);
+if(b<u){
+line(375+224*b,240-(sb-0.14)*2100,375+224*d,240-(sd-0.14)*2100,aqua,3);
+}
+}
+dot(375,219.42,4,ink,0.8);
+dash(px,py,px,250,gold,1,0.65);
+dash(375,py,px,py,gold,1,0.4);
+dot(px,py,6,gold);
+meter("电导率",kap,3,"mS/cm",blue);
+meter("校正值",S,4,"S·cm²",aqua);

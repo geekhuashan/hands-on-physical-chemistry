@@ -1,0 +1,29 @@
+乘上负号，结构往哪走？
+推进搅拌时间
+示意中，紫线是λₛₛ。上方差值起初为＋0.3，乘−K后红箭头向下。下方差值是−0.5，乘−K后蓝箭头向上，而且更长。两边越接近紫线，箭头越短，因为每秒追上的绝对差也变小了。
+===画面===
+const seconds=200*t
+const remaining=exp(-0.01*seconds)
+const upper=0.3*remaining
+const lower=-0.5*remaining
+const upperRate=-0.01*upper
+const lowerRate=-0.01*lower
+const datum=138
+const upperY=datum-250*upper
+const lowerY=datum-250*lower
+dash(86,datum,553,datum,violet,2)
+line(140,50,140,270,faint,2)
+line(500,50,500,270,faint,2)
+line(140,upperY,140,datum,violet,5,0.55)
+line(500,lowerY,500,datum,violet,5,0.55)
+line(140,upperY,273,upperY,muted,2)
+line(367,lowerY,500,lowerY,muted,2)
+dot(140,upperY,6,aqua)
+dot(500,lowerY,6,aqua)
+arrow(273,upperY,273,upperY-11250*upperRate,red,4)
+arrow(367,lowerY,367,lowerY-11250*lowerRate,blue,4)
+mark(61,datum,"λₛₛ",violet)
+mark(238,upperY-22,"λ",aqua)
+mark(402,lowerY+20,"λ",aqua)
+meter("上方斜率",upperRate,4,"s⁻¹",red)
+meter("下方斜率",lowerRate,4,"s⁻¹",blue)

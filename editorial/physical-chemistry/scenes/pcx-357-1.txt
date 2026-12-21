@@ -1,0 +1,35 @@
+时间片切窄后，哪里更准？
+缩短时间片
+示意中，灰虚线标出片首的电流 I，蓝框的宽是 Δt，整框面积就是 I×Δt。把宽度从600秒缩到60秒，框顶和蓝线之间的红角就变小了。少算进去这块红角，矩形面积就更接近实际通过的 Δq。
+===画面===
+const dt=600-540*t
+const x=76
+const y=244
+const sx=0.27
+const sy=780
+const current=0.2
+const drop=0.1/1800
+const top=y-sy*current
+const edge=x+sx*dt
+const end=y-sy*(current-drop*dt)
+arrow(x,y,583,y,muted,2)
+arrow(x,y,x,49,muted,2)
+dash(x,top,562,top,muted,1)
+box(x,top,edge-x,y-top,blue,0.13)
+for(let i=0;i<80;i++){
+const f=(i+0.5)/80
+const px=x+(edge-x)*f
+line(px,top,px,top+(end-top)*f,red,max(1,(edge-x)/80),0.55)
+}
+frame(x,top,edge-x,y-top,blue,2)
+line(x,top,x+1800*sx,y-sy*(current-drop*1800),blue,3)
+dot(edge,end,4,gold)
+line(x,257,edge,257,gold,2)
+line(x,252,x,262,gold,2)
+line(edge,252,edge,262,gold,2)
+mark(49,top,"I",ink)
+mark(54,48,"I",muted)
+mark(603,244,"τ",muted)
+mark((x+edge)/2+17,277,"Δt",ink)
+meter("时间片",dt,0,"s",blue)
+meter("多估电荷",drop*dt*dt/2,1,"C",red)

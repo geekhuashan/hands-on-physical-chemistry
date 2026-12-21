@@ -1,0 +1,31 @@
+为什么交叉项要算两次？
+拉长蓝色边
+示意取两个正偏差，蓝边表示ΔE₁，青边表示ΔE₂。蓝边从1焦耳拉到2焦耳时，两块紫色长方形各从1变成2平方焦耳。它们长宽互换，面积相等，再加上蓝、青两个正方形就铺满大正方形。
+===画面===
+const first = 1 + t
+const second = 1
+const scale = 62
+const a = first * scale
+const b = second * scale
+const side = a + b
+const left = 320 - side / 2
+const top = 151 - side / 2
+const splitX = left + a
+const splitY = top + a
+box(left,top,a,a,blue,0.73)
+box(splitX,top,b,a,violet,0.50)
+box(left,splitY,a,b,violet,0.50)
+box(splitX,splitY,b,b,aqua,0.78)
+frame(left,top,side,side,ink,2)
+line(splitX,top,splitX,top + side,ink,2)
+line(left,splitY,left + side,splitY,ink,2)
+line(left,top - 9,splitX,top - 9,blue,2)
+line(splitX,top - 9,left + side,top - 9,aqua,2)
+mark(left + a / 2,top - 27,"ΔE₁",blue)
+mark(splitX + b / 2,top - 27,"ΔE₂",aqua)
+line(left - 9,top,left - 9,splitY,blue,2)
+line(left - 9,splitY,left - 9,top + side,aqua,2)
+mark(left - 43,top + a / 2,"ΔE₁",blue)
+mark(left - 43,splitY + b / 2,"ΔE₂",aqua)
+meter("交叉项合计",2 * first * second,1,"J²",violet)
+meter("总偏差平方",pow(first + second,2),1,"J²",gold)

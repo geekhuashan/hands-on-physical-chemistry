@@ -1,0 +1,31 @@
+水里的氧最后去了哪？
+展开粒子去向
+墨点是碳，红点是氧，灰点是氢，图中省略化学键。水中的氧与甲醇中的氧一起进入二氧化碳。六个氢依次以青绿色氢离子和蓝色电子表示对应的放出过程，读数累计到位的份数。
+===画面===
+const n=floor(6*t);
+const p=ease(t,0,1);
+dash(65,156,575,156,faint,1);
+arrow(270,156,347,156,muted,2);
+mark(122,48,"CH₃OH",ink);
+mark(224,48,"H₂O",ink);
+mark(456,48,"CO₂",ink);
+mark(443,258,"H⁺",aqua);
+mark(561,258,"e⁻",blue);
+dot(lerp(115,455,p),lerp(123,101,p),12,ink);
+dot(lerp(147,426,p),lerp(123,101,p)-30*sin(pi*p),11,red);
+dot(lerp(224,484,p),lerp(123,101,p),11,red);
+for(let i=0;i<6;i++){
+const h=i<4?88+24*i:210+28*(i-4);
+const v=i<4?163+26*(i%2):163;
+const q=clip(6*t-i);
+const x=lerp(h,376+29*i,p);
+const y=lerp(v,208,p);
+dot(x,y,7,q>0?aqua:muted);
+if(q>0){
+dot(lerp(x,554,q),lerp(y,86+24*i,q),4,blue);
+}
+}
+arc(455,101,49,0.15,2.99,faint,1);
+arrow(252,115,365,88,red,2,0.6);
+meter("氢离子",n,0,"份",aqua);
+meter("电子",n,0,"份",blue);

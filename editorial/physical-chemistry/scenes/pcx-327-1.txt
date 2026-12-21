@@ -1,0 +1,33 @@
+珠窝抬高后，权重去哪了？
+抬高上层
+起点两态能量都取零，珠窝错开只是为了看清。抬高琥珀色珠窝，旁边的圆片按玻尔兹曼权重缩小，末端面积是蓝片的一半。右侧青圆的面积等于两片之和，表示总权重 Q 从 2 降到 1.5。
+===画面===
+const b = t * log(2)
+const w = exp(-b)
+const y = 188 - 109 * t
+const r = 32 * sqrt(w)
+const rq = 32 * sqrt(1 + w)
+const mid = (y + 241) / 2
+frame(43,42,175,195,muted,2,0.8,14)
+line(61,219,199,219,muted,3)
+dash(65,188,196,188,faint,2)
+line(70,y+14,123,y+14,gold,4)
+line(139,219,193,219,blue,4)
+oval(97,y+13,28,6,gold,0.25)
+oval(166,218,28,6,blue,0.25)
+dot(97,y,13,gold)
+dot(166,204,13,blue)
+arrow(213,y,254,y,muted,2)
+dot(292,y,r,gold,0.85)
+dot(335,241,32,blue,0.85)
+line(330,y,398,y,muted,2)
+line(373,241,398,241,muted,2)
+line(398,y,398,241,muted,2)
+arrow(398,mid,471,152,muted,2)
+dot(523,152,rq,aqua,0.72)
+ring(523,152,rq,aqua,2)
+mark(162,y-22,"Eₛ",ink)
+mark(161,251,"0",ink)
+mark(523,224,"Q",ink)
+meter("上层权重",w,2,"",gold)
+meter("总权重",1+w,2,"",aqua)

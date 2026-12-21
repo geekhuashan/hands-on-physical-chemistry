@@ -1,0 +1,31 @@
+为什么半克只做一半功？
+从半克到一克
+灰色虚线标出恒定外压101300帕，蓝色长方形的宽是ΔV。汽化半克时宽约0.835升，滑到一克时变为1.669升。高度p始终一样，宽加倍，面积代表的功W也加倍，从约84.5焦增至约169焦。
+===画面===
+const f=0.5+0.5*t
+const dv=1.669*f
+const x=106+240*dv
+const h=240-0.0015*101300
+box(106,h,x-106,240-h,blue,0.24)
+for(let i=0;i<9;i++){
+const xx=106+50*i
+if(xx<x){
+line(xx,h,xx,240,blue,1,0.3)
+}
+}
+dash(81,h,553,h,muted,2)
+dash(106,240,106,49,muted,1)
+line(106,h,x,h,blue,3)
+line(x,h,x,240,gold,3)
+dot(x,h,5,gold)
+arrow(81,240,559,240,muted,2)
+arrow(81,240,81,45,muted,2)
+mark(81,29,"p",ink)
+mark(580,240,"V",ink)
+mark(106,264,"V₀",ink)
+mark(54,h,"p₀",ink)
+mark((106+x)/2,161,"W",blue)
+line(121,219,x-15,219,blue,1)
+mark((106+x)/2,200,"ΔV",ink)
+meter("新增体积",dv,3,"L",blue)
+meter("膨胀功",101.3*dv,1,"J",gold)

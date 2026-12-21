@@ -1,0 +1,35 @@
+少用40焦耳，线距缩多少？
+减少输入电功
+电功从100降到60焦耳时，金点沿红线向左下移动，青线高度保持不变。同一电功下，紫色括线量出两线的竖直间距，也就是每圈产生的熵，从约0.222降到0.0889焦耳每开尔文。
+===画面===
+const W = 100-40*t
+const sh = (300+W)/300
+const sc = 300/270
+const si = sh-sc
+const x = 115+365*(W-60)/40
+const yc = 210
+const yh = yc-630*si
+const y60 = yc-630*(360/300-sc)
+const y100 = yc-630*(400/300-sc)
+box(91,61,415,169,faint,0.18)
+dash(89,y60,513,y60,muted,1,0.6)
+dash(89,y100,513,y100,muted,1,0.6)
+dash(115,61,115,242,muted,1,0.6)
+dash(480,61,480,242,muted,1,0.6)
+arrow(89,242,526,242,muted,2)
+arrow(89,242,89,43,muted,2)
+line(115,y60,480,y100,red,3)
+line(115,yc,480,yc,aqua,3)
+line(x,yh,x,yc,gold,5)
+dot(x,yh,5,gold)
+dot(x,yc,5,gold)
+line(x+18,yh,x+18,yc,violet,2)
+line(x+13,yh,x+23,yh,violet,2)
+line(x+13,yc,x+23,yc,violet,2)
+mark(x+48,(yh+yc)/2,"Sᵢ",violet)
+mark(55,52,"Q/T",muted)
+mark(551,243,"W",muted)
+mark(115,266,"60",muted)
+mark(480,266,"100",muted)
+meter("输入电功",W,0,"J",gold)
+meter("产生熵",si,W<65?4:3,"J/K",violet)

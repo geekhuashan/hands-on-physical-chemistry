@@ -1,0 +1,35 @@
+占的格子一样，能挪的链有几条？
+把短链换长
+上排蓝绿格始终占全部格子的20%，这就是活性剂的体积分数φ。括号标出一条链所占的N格。链越长，同样的20格能排下的链就越少。每格平均可整条挪动的链数等于φ除以N。
+===画面===
+const s = min(4,floor(5*t))
+const n = s==0 ? 1 : s==1 ? 2 : s==2 ? 4 : s==3 ? 5 : 20
+const count = 20/n
+const left = 40
+const cell = 28
+const top = 92
+const span = n*cell
+const bracket = top-13
+frame(40,92,560,150,muted,1)
+for(let i=0;i<80;i++){
+const row = floor(i/20)
+const col = i-row*20
+const x = left+col*cell
+const y = 122+row*30
+frame(x,y,28,30,faint,1)
+oval(x+14,y+15,5,3,muted,0.45)
+}
+for(let i=0;i<20;i++){
+const group = floor(i/n)
+const c = group-2*floor(group/2)==0 ? blue : aqua
+const x = left+i*cell
+const end = i+1==(group+1)*n
+box(x+1,top+2,end ? 25 : 28,26,c,0.84,end ? 4 : 0)
+line(x,top+2,x,top+28,ink,1,0.23)
+}
+line(left+2,bracket,left+span-2,bracket,ink,1.5)
+line(left+2,bracket,left+2,bracket+6,ink,1.5)
+line(left+span-2,bracket,left+span-2,bracket+6,ink,1.5)
+mark(left+span/2,bracket-21,"N",ink)
+meter("每链格数",n,0,"格",blue)
+meter("每格链数",count/100,2,"条/格",blue)

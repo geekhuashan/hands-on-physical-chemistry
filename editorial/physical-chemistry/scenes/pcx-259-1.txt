@@ -1,0 +1,34 @@
+两块的碳怎么加回整片？
+移动分界
+这是百克钢片的示意。上方金块占质量份额 fₚ，蓝块占 1−fₚ。下槽把两块各自含的碳首尾接起来。金块缩小时，蓝段变长，两段加起来的碳从 0.60 克增到 0.68 克，对应整片的 w₀。
+===画面===
+const wE=0.76
+const wp=0.022
+const w0=lerp(0.60,0.68,t)
+const f=(wE-w0)/(wE-wp)
+const x=66+508*f
+const cp=f*wp
+const ce=(1-f)*wE
+const scale=508/wE
+const joint=66+scale*cp
+const end=joint+scale*ce
+box(66,64,x-66,78,gold,0.57)
+box(x,64,574-x,78,blue,0.23)
+frame(66,64,508,78,ink,2,1,4)
+line(x,64,x,142,ink,2)
+for(let i=0;i<24;i++){
+const px=76+i*21
+line(px,130,px+8,78,px+8<x?gold:blue,1.4,0.46)
+}
+mark((66+x)/2,40,"fₚ",gold)
+mark((574+x)/2,40,"1−fₚ",blue)
+line((66+x)/2,142,(66+x)/2,163,gold,2)
+arrow((66+x)/2,163,joint,205,gold,2)
+arrow((574+x)/2,142,(joint+end)/2,205,blue,2)
+frame(66,211,508,15,muted,1.5,1,2)
+box(66,211,joint-66,15,gold)
+box(joint,211,end-joint,15,blue,0.75)
+line(end,204,end,232,ink,2)
+mark(end,255,"w₀",ink)
+meter("金边碳质量",cp,3,"g",gold)
+meter("整片碳质量",cp+ce,2,"g",blue)

@@ -1,0 +1,39 @@
+括号里的两笔怎么合？
+放大合账刻度
+一份硫化银的蓝箭头向下走32.6千焦，青箭头再向下走42.9千焦，因为这一项减的是正的TSₘ。沿着箭头走到底，就读到括号里的值。右侧两道一样的台阶，正好对应外面的νᵢ＝2。
+===画面===
+const heat = -32.6
+const entropy = 144/1000
+const temp = 298
+const debit = -temp*entropy
+const single = heat+debit
+const fraction = 0.15+0.85*t
+const scale = 1.22
+const step = 108*scale
+const drop = -single*scale
+const first = -heat*scale
+const x = 298+2*step*fraction
+const y = 48+2*drop*fraction
+line(58,48,598,48,faint,1)
+dash(73,48+drop,598,48+drop,muted,1,0.45)
+dash(73,48+2*drop,598,48+2*drop,muted,1,0.45)
+line(102,48,102,48+drop,muted,8,0.24)
+arrow(102,48,102,48+first,blue,4)
+arrow(102,48+first,102,48+drop,aqua,4)
+dot(102,48,4,ink)
+dot(102,48+drop,5,gold)
+mark(61,69,"H",blue)
+mark(54,114,"−TS",aqua)
+mark(152,48+drop,"G",ink)
+for(let i=0;i<2;i++){
+const left = 298+i*step
+const top = 48+i*drop
+line(left,top,left+step/2,top,ink,3)
+arrow(left+step/2,top,left+step/2,top+first,blue,3)
+arrow(left+step/2,top+first,left+step/2,top+drop,aqua,3)
+line(left+step/2,top+drop,left+step,top+drop,ink,3)
+}
+arrow(298,48,x,y,gold,3)
+mark(585,48+2*drop,"2G",ink)
+meter("已合入份数",2*fraction,2,"mol/mol",gold)
+meter("自由能小计",2*fraction*single,1,"kJ/mol",blue)

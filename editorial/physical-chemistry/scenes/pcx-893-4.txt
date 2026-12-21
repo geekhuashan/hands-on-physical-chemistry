@@ -1,0 +1,27 @@
+同一条边换单位怎么读？
+沿同一条边量
+琥珀色竖线在上下两排刻度指着同一个位置。每走0.1纳米，下排就走1个10⁻⁸厘米。走到蓝色晶胞边的尽头，上排读0.564，下排读5.64，所以a等于5.64×10⁻⁸厘米。
+===画面===
+const x=83+470*t
+line(83,125,553,125,blue,7)
+line(83,125,113,88,blue,2)
+line(553,125,583,88,blue,2)
+line(113,88,583,88,blue,2)
+line(83,158,553,158,muted,2)
+line(83,216,553,216,muted,2)
+for(let i=0;i<6;i++){
+const tick=83+470*i/5.64
+line(tick,151,tick,165,muted,2)
+line(tick,209,tick,223,muted,2)
+dash(tick,168,tick,206,faint,1)
+}
+line(553,150,553,166,blue,2)
+line(553,208,553,224,blue,2)
+dash(553,169,553,205,blue,1)
+line(83,125,x,125,gold,7)
+line(x,113,x,230,gold,2)
+dot(x,158,5,gold)
+dot(x,216,5,gold)
+mark(336,56,"a",blue)
+meter("纳米读数",0.564*t,3,"nm",gold)
+meter("厘米读数",5.64*t,2,"×10⁻⁸ cm",blue)

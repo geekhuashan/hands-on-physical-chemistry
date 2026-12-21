@@ -1,0 +1,38 @@
+除以RT，怎么就数出摩尔？
+沿格线量能量
+蓝带全长代表24.318焦耳的pV，青尺每格的能量ΔE约为2.436焦耳，对应0.001摩尔。金色标记移到蓝带末端时，读数略少于十格，约为0.00998摩尔。
+===画面===
+const rt=8.314*293
+const energy=24.318
+const n=energy/rt
+const left=75
+const cell=49
+const end=left+cell*n/0.001
+const part=0.1+0.9*t
+const x=left+(end-left)*part
+box(left,103,end-left,66,blue,0.13,4)
+box(left,103,x-left,66,blue,0.33,4)
+frame(left,103,end-left,66,blue,2,4)
+box(left,169,10*cell,46,aqua,0.16,4)
+frame(left,169,10*cell,46,aqua,2,4)
+for(let i=0;i<11;i++){
+const tick=left+i*cell
+line(tick,169,tick,211,aqua,2)
+if(i<10){
+line(tick+cell/2,169,tick+cell/2,181,aqua,1)
+}
+}
+line(x,93,x,101,gold,3)
+oval(x,91,7,4,gold)
+line(left,71,end,71,blue,2)
+line(left,66,left,76,blue,2)
+line(end,66,end,76,blue,2)
+mark((left+end)/2,44,"pV",ink)
+line(left,236,left+cell,236,aqua,2)
+line(left,231,left,241,aqua,2)
+line(left+cell,231,left+cell,241,aqua,2)
+mark(left+cell/2,261,"ΔE",ink)
+line(x,218,x,228,gold,3)
+mark(x,245,"n",ink)
+meter("已量能量",energy*part,3,"焦耳",blue)
+meter("对应摩尔数",n*part,5,"摩尔",gold)

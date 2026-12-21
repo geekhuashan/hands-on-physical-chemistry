@@ -1,0 +1,35 @@
+挪了片，哪两笔账没变？
+加厚挪动切片
+蓝色三堆从峰顶的占据量出发。上、下层各添一薄片，中层抽走两份，片数抵消，高度也以两格抵消两份一格。两项扣账的变化都为零，峰顶 ln W 的一阶变化也为零。读数显示的是挪完后的实际落差。
+===画面===
+const d=60*t
+const low=960+d
+const mid=240-2*d
+const high=120+d
+const a=105
+const scale=0.44
+const e0=a+960*scale
+const e1=a+240*scale
+const e2=a+120*scale
+const loss=low*log(low/960)+mid*log(mid/240)+high*log(high/120)
+line(92,252,574,252,ink,2)
+line(92,177,574,177,muted,2)
+line(92,102,574,102,muted,2)
+box(a,222,960*scale,30,blue,0.45,3)
+box(a,147,240*scale,30,blue,0.16,3)
+box(a,147,mid*scale,30,blue,0.55,3)
+box(a+mid*scale,147,2*d*scale,30,red,0.48)
+box(a,72,120*scale,30,blue,0.55,3)
+box(e2,72,d*scale,30,gold,0.9)
+box(e0,222,d*scale,30,gold,0.9)
+dash(e0,214,e0,256,ink,2)
+dash(e1,139,e1,181,ink,2)
+dash(e2,64,e2,106,ink,2)
+line(a,232,e0+d*scale,232,ink,1,0.24)
+line(a,157,a+mid*scale,157,ink,1,0.24)
+line(a,82,e2+d*scale,82,ink,1,0.24)
+mark(59,87,"N₂",ink)
+mark(59,162,"N₁",ink)
+mark(59,237,"N₀",ink)
+meter("顶层增量",d,1,"枚",gold)
+meter("对数落差",max(0,loss),2,"",red)

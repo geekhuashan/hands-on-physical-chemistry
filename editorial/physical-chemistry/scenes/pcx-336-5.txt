@@ -1,0 +1,37 @@
+多出一升，哪一项翻倍？
+加宽新增空间
+蓝色块始终是一升，金色块逐渐增加到一升，盒里始终只有一个氮分子。温度固定在300开尔文，每升的贡献相同，体积翻倍时平动配分函数也翻倍，末位读数会受四舍五入影响。
+===画面===
+const volume=1+t
+const end=85+210*volume
+const face=end+43
+const sigma=sqrt(4.65e-26*1.380649e-23*300)
+const I=sqrt(2*pi)*sigma
+const qt=volume*1e-3*pow(I/6.62607015e-34,3)
+box(85,106,210,120,blue,0.12)
+if(t>0){
+box(295,106,210*t,120,gold,0.23)
+}
+frame(85,106,end-85,120,ink,2)
+line(85,106,128,66,ink,2)
+line(128,66,face,66,ink,2)
+line(end,106,face,66,ink,2)
+line(end,226,face,186,ink,2)
+line(face,66,face,186,ink,2)
+dash(85,226,128,186,faint,2)
+dash(128,186,face,186,faint,2)
+if(t>0){
+dash(295,106,295,226,blue,2)
+dash(295,106,338,66,blue,2)
+}
+oval(196,163,16,9,blue,0.25)
+oval(192,161,9,8,blue,0.9)
+oval(201,164,9,8,blue,0.7)
+line(85,250,295,250,blue,3)
+if(t>0){
+line(295,250,end,250,gold,3)
+}
+mark(190,273,"V₁",blue)
+mark((295+end)/2,273,"ΔV",gold)
+meter("体积",volume,2,"L",blue)
+meter("平动配分",qt/1e29,2,"10²⁹",gold)

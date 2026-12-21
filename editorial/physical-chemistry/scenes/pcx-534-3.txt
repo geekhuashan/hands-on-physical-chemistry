@@ -1,0 +1,30 @@
+同样多的进度为何只剩一半？
+换更宽的容器
+假设每秒匀速推进 0.00020 摩尔，青点合起来代表这一秒的进度。换成液深相同、容积为 0.400 升的容器，青点摊进两倍液体，金框圈出的 0.200 升只分到一半。式中除以 V 就是按这个比例折算。
+===画面===
+const v=0.200+0.200*t
+const progress=0.00020
+const rate=progress/v
+const w=230*v/0.200
+const left=320-w/2
+const right=320+w/2
+box(left,115,w,125,aqua,0.14)
+line(left,76,left,240,ink,3)
+line(right,76,right,240,ink,3)
+line(left,240,right,240,ink,3)
+line(left,115,right,115,aqua,2)
+line(left,96,left+13,96,muted,1.5)
+line(right-13,96,right,96,muted,1.5)
+frame(left,119,230,117,gold,2,0.9,2)
+for(let i=0;i<8;i++){
+const x=left+(i+0.5)*w/8
+dot(x,146,5,aqua)
+dot(x,176,5,aqua)
+dot(x,206,5,aqua)
+}
+line(left,257,right,257,blue,2)
+line(left,251,left,263,blue,2)
+line(right,251,right,263,blue,2)
+mark(320,279,"V",blue)
+meter("液体体积",v,3,"L",blue)
+meter("瞬时速率",rate,rate>=0.001?4:5,"mol/(L·s)",aqua)

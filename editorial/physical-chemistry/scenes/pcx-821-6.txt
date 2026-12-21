@@ -1,0 +1,32 @@
+295纳米和550纳米差在哪？
+拉长入射波长
+蓝色波形指向右侧铝面，金色括线量出一个波长。起点取未舍入的临界波长λ₀，约295纳米，单颗光子的能量恰好等于逸出功。拉长到550纳米时，每颗约有2.26电子伏特，已低于逸出门槛。
+===画面===
+const W=4.2;
+const lambda0=6.626e-34*3e8/(W*1.602e-19)*1e9;
+const wavelength=lerp(lambda0,550,t);
+const energy=6.626e-34*3e8/(wavelength*1e-9)/1.602e-19;
+const span=wavelength*0.62;
+frame(530,75,45,160,ink,2,1,4);
+for(let i=0;i<9;i++){
+line(534,87+i*16,571,75+i*16,muted,1,0.5);
+}
+line(65,149,510,149,faint,1);
+for(let i=0;i<89;i++){
+const x1=65+5*i;
+const x2=x1+5;
+line(x1,149-27*cos(2*pi*(x1-100)/span),x2,149-27*cos(2*pi*(x2-100)/span),blue,3);
+}
+line(100,69,100+span,69,gold,2);
+line(100,61,100,78,gold,2);
+line(100+span,61,100+span,78,gold,2);
+mark(100+span/2,43,"λ",gold);
+arrow(437,211,510,211,blue,3);
+dot(547,150,6,ink);
+arc(547,150,14,0.65*pi,1.35*pi,red,2);
+line(100,252,100+lambda0*0.62,252,muted,2);
+line(100,245,100,259,muted,2);
+line(100+lambda0*0.62,245,100+lambda0*0.62,259,muted,2);
+mark(100+lambda0*0.31,278,"λ₀",muted);
+meter("波长",wavelength,0,"nm",gold);
+meter("光子能量",energy,2,"eV",blue);

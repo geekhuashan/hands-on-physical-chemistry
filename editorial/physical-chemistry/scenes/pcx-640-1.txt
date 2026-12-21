@@ -1,0 +1,34 @@
+圆片翻面后，夹子去哪了？
+拖动圆片
+白面圆片A起初与紫夹C分开。拖到中间，夹口扣住圆片，形成中间体I。圆片在夹持中翻过半圈，露出蓝面P，随后夹子松开并恢复游离。沿原路拖回去，两次交接都能倒走。
+===画面===
+const x=116+408*t
+const turn=ease(t,0.36,0.64)
+const a=pi*turn
+const rx=4+32*abs(cos(a))
+const grip=ease(t,0.06,0.34)*(1-ease(t,0.66,0.94))
+const cy=63+53*grip
+const jaw=min(23-9*grip,7+rx*sqrt(5)/3+16*(1-grip))
+const face=turn<0.5?ink:blue
+line(116,207,524,207,faint,2)
+arrow(176,223,252,223,muted,2)
+arrow(252,238,176,238,muted,2)
+arrow(388,223,464,223,muted,2)
+arrow(464,238,388,238,muted,2)
+oval(116,207,44,8,muted,0.16)
+oval(320,207,44,8,muted,0.16)
+oval(524,207,44,8,muted,0.16)
+oval(x+3,154,rx,36,face,0.24)
+oval(x,151,rx,36,face,turn<0.5?0.12:0.9)
+oval(x-2,147,max(2,rx*0.7),24,turn<0.5?faint:aqua,0.55)
+line(x-24,cy-13,x+24,cy-13,violet,7)
+line(x-23,cy-13,x-jaw,cy+11,violet,6)
+line(x+23,cy-13,x+jaw,cy+11,violet,6)
+line(x-jaw,cy+11,x-jaw+7,cy+11,violet,5)
+line(x+jaw-7,cy+11,x+jaw,cy+11,violet,5)
+mark(116,266,"A",ink)
+mark(320,266,"I",violet)
+mark(524,266,"P",blue)
+mark(x+49,cy-7,"C",violet)
+meter("路径位置",t*100,0,"%",gold)
+meter("翻面角度",180*turn,0,"°",blue)

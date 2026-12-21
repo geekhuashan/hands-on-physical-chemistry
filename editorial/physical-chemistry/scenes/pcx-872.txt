@@ -1,0 +1,72 @@
+水珠里，高能轨道能分到一半吗？
+能差4 eV
+能差8 eV
+水珠放大|从壶盖下的水珠放大到一对示意轨道，右侧浅碗升高，两只碗底的竖直间距就是能量差。|\Delta=\varepsilon_b-\varepsilon_a
+混合变弱|碗间连线粗细保持不变，表示耦合固定，两碗底越拉越开，混合角就越小。|\tan 2\theta=\frac{2t}{\Delta}\quad(\Delta>0)
+读出权重|把混合角的正弦平方换成百分比，金点沿曲线下滑，右侧轨道的权重一路下降。|w=\sin^2\theta
+假设耦合固定为1电子伏特，能差升到4电子伏特时，高能轨道权重约为5.28%，浅碗是水珠引出的模型示意。
+水珠与双轨道
+右侧轨道权重
+抬高右碗
+===画面===
+const limit = k === 0 ? 4 : 8, progress = ease(t,0,0.97), delta = limit * progress;
+const weight = (1 - delta / sqrt(delta * delta + 4)) / 2;
+const leftFloor = 240, rightFloor = leftFloor - 12 * delta;
+const axisX = 386, axisY = 253, graphW = 214, graphH = 207;
+const pointX = axisX + graphW * delta / 8, pointY = axisY - graphH * 2 * weight;
+line(320,25,320,275,faint,1,0.55);
+box(40,33,234,12,muted,0.25,6);
+line(47,44,267,44,muted,2,0.85);
+arc(157,49,17,0,pi,aqua,2,0.9);
+oval(157,51,14,12,aqua,0.24);
+oval(152,52,4,2,ink,0.7);
+dash(149,68,67,124,muted,1,0.55);
+dash(165,68,271,124,muted,1,0.55);
+dash(46,leftFloor,275,leftFloor,faint,1,0.95);
+dash(58,leftFloor,123,leftFloor,aqua,1,0.65);
+dash(194,leftFloor,259,leftFloor,violet,1,0.55);
+line(113,leftFloor-16,202,rightFloor-16,blue,5,0.32);
+line(113,leftFloor-16,202,rightFloor-16,blue,2,0.9);
+dot(91,leftFloor-29,25*sqrt(1-weight),aqua,0.83);
+dot(226,rightFloor-29,25*sqrt(weight),violet,0.88);
+for(let i=0;i<24;i++){
+const u0 = i / 12 - 1, u1 = (i + 1) / 12 - 1;
+const y0 = 24 * u0 * u0, y1 = 24 * u1 * u1;
+line(91+40*u0,leftFloor-y0,91+40*u1,leftFloor-y1,aqua,3,0.95);
+line(226+40*u0,rightFloor-y0,226+40*u1,rightFloor-y1,violet,3,0.95);
+}
+dash(226,rightFloor,279,rightFloor,gold,1,0.62);
+if(delta > 0.45){
+arrow(278,leftFloor-2,278,rightFloor+2,gold,2,0.9);
+}
+mark(91,265,"a",aqua);
+mark(226,265,"b",violet);
+for(let j=1;j<6;j++){
+const gridY = axisY - graphH * j / 5;
+line(axisX,gridY,605,gridY,faint,1,0.65);
+}
+for(let j=1;j<5;j++){
+const gridX = axisX + graphW * j / 4;
+line(gridX,axisY,gridX,46,faint,1,0.65);
+}
+arrow(axisX,axisY,613,axisY,muted,2,0.9);
+arrow(axisX,axisY,axisX,29,muted,2,0.9);
+mark(366,39,"w",ink);
+mark(606,273,"Δ",ink);
+for(let i=0;i<80;i++){
+const d0 = i / 10, d1 = (i + 1) / 10;
+const q0 = min(delta,d0), q1 = min(delta,d1);
+const y0 = axisY - graphH * (1 - d0 / sqrt(d0*d0+4)), y1 = axisY - graphH * (1 - d1 / sqrt(d1*d1+4));
+line(axisX+graphW*d0/8,y0,axisX+graphW*d1/8,y1,blue,2,0.48);
+if(q1 > q0){
+const v0 = axisY - graphH * (1 - q0 / sqrt(q0*q0+4)), v1 = axisY - graphH * (1 - q1 / sqrt(q1*q1+4));
+line(axisX+graphW*q0/8,v0,axisX+graphW*q1/8,v1,aqua,3,0.95);
+}
+}
+ring(axisX,axisY-graphH,5,aqua,2,0.95);
+dash(axisX,pointY,pointX,pointY,gold,1,0.72);
+dash(pointX,pointY,pointX,axisY,gold,1,0.72);
+dot(pointX,pointY,8,gold,0.23);
+dot(pointX,pointY,4,gold);
+meter("能量差",delta,2,"eV",blue);
+meter("右侧轨道权重",100*weight,2,"%",gold);

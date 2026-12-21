@@ -1,0 +1,31 @@
+压强倒着读，体积往哪走？
+沿切线加压
+沿三百开尔文等温线在起点的紫色切线加压，金箭头向上量压强增量，蓝箭头向左量体积减量。压强每增一千帕，切线估算的体积就减少零点六立方厘米。用带符号的体积变化除以压强变化，所得倒数斜率为负。
+===画面===
+const dp = 1 + 7*t
+const dV = -0.6*dp
+const x = 431 + 29*dV
+const y = 195 - 8*dp
+const corner = min(10,(195-y)/2)
+line(91,243,568,243,muted,2)
+line(91,243,91,34,muted,2)
+dash(91,195,431,195,muted,1)
+dash(431,195,431,243,muted,1)
+for(let i=0;i<60;i++){
+const v0 = 50 + 14*i/60
+const v1 = 50 + 14*(i+1)/60
+line(431+29*(v0-60),195-8*(6000/v0-100),431+29*(v1-60),195-8*(6000/v1-100),violet,3,0.38)
+}
+line(199,195-8*(40/3),547,195+8*(20/3),violet,2)
+arrow(431,195,x,195,blue,4)
+arrow(x,195,x,y,gold,4)
+dot(431,195,5,ink)
+dot(x,y,5,violet)
+line(x,195-corner,x+corner,195-corner,blue,2)
+line(x+corner,195-corner,x+corner,195,blue,2)
+mark(68,35,"p",muted)
+mark(574,265,"V",muted)
+mark(min((x+431)/2,403),221,"dV",blue)
+mark(x-28,(y+195)/2,"dp",gold)
+meter("切线压增",dp,1,"kPa",gold)
+meter("切线体积变",dV,2,"cm³",blue)

@@ -1,0 +1,39 @@
+小段加起来为何只剩两端？
+把薄片切细
+金线连接同一薄片的两个端点，切得越细，金线越贴近蓝色对数曲线的切线。金线右端的高度是本片加上的，下一片从这里起算就会减掉它。每个接缝都这样抵消，最后只剩两端的高度差，约4.48毫伏。
+===画面===
+const count=2+floor(14*t)
+const ratio=0.0126/0.0150
+const total=-25.69*log(ratio)
+arrow(83,237,574,237,muted,1.5)
+arrow(83,237,83,31,muted,1.5)
+dash(83,55,551,55,faint,1.5)
+dash(551,55,551,237,muted,1)
+for(let i=0;i<64;i++){
+const a=i/64
+const b=(i+1)/64
+line(83+468*a,237+182*log(1+(ratio-1)*a)/(-log(ratio)),83+468*b,237+182*log(1+(ratio-1)*b)/(-log(ratio)),blue,3)
+}
+for(let i=0;i<16;i++){
+if(i<count){
+const x=i/count
+const y=237+182*log(1+(ratio-1)*x)/(-log(ratio))
+dash(83+468*x,y,83+468*x,237,faint,1)
+dot(83+468*x,y,3.5,blue)
+}
+}
+const a=floor(count/2)/count
+const b=a+1/count
+const ya=237+182*log(1+(ratio-1)*a)/(-log(ratio))
+const yb=237+182*log(1+(ratio-1)*b)/(-log(ratio))
+const rise=182*(1-ratio)/((1+(ratio-1)*a)*(-log(ratio)))/count
+line(83+468*a,ya,83+468*b,ya-rise,muted,5,0.5)
+line(83+468*a,ya,83+468*b,yb,gold,3)
+ring(83+468*a,ya,5,gold,2)
+ring(83+468*b,yb,5,gold,2)
+dot(551,55,4,blue)
+mark(49,40,"φ",ink)
+mark(592,237,"x",ink)
+mark(584,55,"Eⱼ",blue)
+meter("薄片占全长",100/count,1,"%",gold)
+meter("各片升幅和",total,2,"mV",blue)

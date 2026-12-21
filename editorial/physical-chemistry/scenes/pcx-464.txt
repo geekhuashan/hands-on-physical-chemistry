@@ -1,0 +1,74 @@
+铜轮毂的来料上限能翻倍吗？
+层厚100微米
+层厚50微米
+轮毂耗料|看左侧轮毂旁的蓝色离子逐渐变稀，表面消耗加快时，金色边线处的浓度持续下降。|c_s=c_b(1-j_c/j_{\mathrm{lim}})
+浓度斜坡|右侧金点随表面浓度下降，青色斜坡逐渐变陡，沿向左箭头把浓度差除以层厚得到通量。|J=D(c_b-c_s)/\delta
+供料封顶|金点落到底边后表面浓度为零，电流读数停在上限，切换较薄液层可见斜坡和上限一起加倍。|I_{\mathrm{lim}}=AzFDc_b/\delta
+假设平面稳态且忽略电迁移，离子为示意，面积取十平方厘米，百微米层厚的电流上限约十九点三毫安，驱动以表面耗料增强示意。
+轮毂与扩散层
+浓度与距离
+加快表面消耗
+===画面===
+const u=ease(t,0,0.9), d=k===0?100:50, span=1.12*d, cs=10*(1-u), current=19.297*u*100/d;
+const sx=150, ex=sx+span, gx=380, gy=242, ge=gx+2.12*d, cy=gy-164*(1-u);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(138,38,144,224,blue,0.07,8);
+oval(86,150,59,91,muted,0.28);
+oval(86,150,49,79,ink,0.16);
+ring(86,150,39,muted,3);
+ring(86,150,17,ink,3);
+dot(86,150,7,muted);
+for(let i=0;i<6;i++){
+const a=i*pi/3;
+line(86+20*cos(a),150+20*sin(a),86+36*cos(a),150+36*sin(a),ink,5,0.65);
+}
+box(132,55,18,190,muted,1,3);
+line(150,55,150,245,gold,4);
+box(sx,55,span,190,blue,0.08);
+dash(ex,45,ex,255,aqua,2,0.8);
+dash(sx,45,sx,255,ink,1,0.3);
+line(sx,265,ex,265,muted,2);
+line(sx,260,sx,270,muted,2);
+line(ex,260,ex,270,muted,2);
+for(let i=0;i<40;i++){
+const col=i%5, row=floor(i/5), q=0.1+col*0.2, yy=68+row*23;
+const phase=(t*3+row*0.17+col*0.11)-floor(t*3+row*0.17+col*0.11), xx=sx+span*(0.06+0.9*(1-phase));
+const density=1-u+u*q;
+dot(sx+span*q,yy,3.5,blue,0.13+0.8*density);
+if(col===0){
+dot(xx,yy+7,3,aqua,0.25+0.7*(1-u+u*(xx-sx)/span));
+}
+}
+for(let i=0;i<4;i++){
+const yy=88+i*42;
+arrow(ex-8,yy,sx+12,yy,aqua,2,0.25+0.65*u);
+dot(145,yy,2+2*u,gold,0.35+0.65*u);
+}
+line(366,242,606,242,muted,2);
+arrow(600,242,610,242,muted,2);
+arrow(380,254,380,48,muted,2);
+mark(607,264,"x",muted);
+mark(365,43,"c",muted);
+for(let i=0;i<4;i++){
+const yy=78+i*41;
+line(382,yy,604,yy,faint,1,0.55);
+}
+dash(ge,78,ge,242,aqua,1,0.6);
+dash(380,78,ge,78,ink,2,0.35);
+line(ge,78,604,78,blue,3,0.75);
+for(let i=0;i<32;i++){
+const q=i/32, qn=(i+1)/32, xx=gx+(ge-gx)*q, xn=gx+(ge-gx)*qn;
+line(xx,gy-164*q,xn,gy-164*qn,blue,2,0.22);
+line(xx,cy+(78-cy)*q,xn,cy+(78-cy)*qn,aqua,3);
+line(xx,242,xx,cy+(78-cy)*q,aqua,1,0.06+0.08*u);
+}
+dash(380,cy,ge,cy,gold,1,0.65);
+line(ge,cy,ge,78,gold,3,0.85);
+line(380,242,380,cy,gold,4,0.35);
+dot(380,cy,6,gold);
+dot(ge,78,5,aqua);
+arrow(ge-12,214,396,214,aqua,3,0.3+0.7*u);
+arc(380,242,18,-pi/2,-pi/2+u*pi/2,gold,3,0.9);
+meter("表面浓度",cs,2,"mol/m³",gold);
+meter("镀铜电流",current,2,"mA",aqua);

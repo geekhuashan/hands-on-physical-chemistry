@@ -1,0 +1,87 @@
+---
+title: "催得更快为什么做不出更多终点？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-640"
+summary: "汽车催化器加快尾气转化，讨论封闭恒温反应时，催化剂对最终组成的作用又该怎样判断？"
+tags: ["生活里的物理化学"]
+---
+
+指尖转动检偏片，把透过糖水的光压成一道暗缝。松手几秒，缝里又漏出一线亮光。起初以 α 型葡萄糖为主的清液里，两种主要环形结构正在互转，它们转动偏振方向的本领不同。
+
+两支旋光管装着同温、同浓度的糖水，光程一样，只把右管的催化剂加到两份。右边的暗缝先慢下来。再等一会儿，两条暗缝会停在同一个方向吗？
+
+<Experiment name="pcx-640" revision="c018e96a53b68c8d" />
+
+在「一份催化剂」和「两份催化剂」之间切换，再拖动「推进反应时间」。旋光管里的琥珀线示意最暗方向，旁边的曲线记录产物量。两档时间常数分别是10秒和5秒。同样推进5秒，两份那档走得更远。把滑杆往后拖，两条曲线却贴向同一条虚线。一个读数告诉你走了多远，另一个告诉你还有多远可走。
+
+## 夹子松手后去了哪里
+
+拿一枚双色圆片当糖，白面是原料$A$，蓝面是产物$P$。夹子$C$扣住白面圆片，暂时组成中间体$I$。松手时圆片已翻成蓝面，夹子又能接下一枚。蓝面也可以被扣住再翻回去。要看清哪样东西转了一圈，把两次交接都写下来。
+
+$$
+A+C\rightleftharpoons I,\qquad I\rightleftharpoons P+C
+$$
+
+<StepFigure name="pcx-640-1" revision="b077d77ebef6d514" />
+
+双箭头表示每步都能倒走。把两步并起来，中间体刚生成就被用掉，夹子先借出再归还，净结果是白面换成蓝面。真糖可以走更多步骤。多放夹子也会加快蓝面翻回白面，只加速正向的猜法漏算了这半边。
+
+## 多绕一站，自由能差怎么算
+
+要查这条路会不会改掉终点，得把每次交接的自由能差加起来。用$G_X^\circ$记物种$X$的标准摩尔吉布斯自由能，单位是焦耳每摩尔。同温、同介质下，每一步都用末态减初态。
+
+$$
+\Delta G_{\mathrm{cycle}}^\circ=(G_I^\circ-G_A^\circ-G_C^\circ)+(G_P^\circ+G_C^\circ-G_I^\circ)
+$$
+
+<StepFigure name="pcx-640-2" revision="55a23279de5f838d" />
+
+中间体在第一步带正号，在第二步带负号。夹子先在初态扣掉，后在末态加回。两对项各自抵消，剩下蓝面减白面。
+
+$$
+\Delta G_{\mathrm{cycle}}^\circ=G_P^\circ-G_A^\circ=\Delta_rG^\circ
+$$
+
+<small className="pc-formula-note">把进站和出站的两笔账并排划消，夹子和中间体都划掉，只剩蓝面减白面。</small>
+
+这个差就是总反应的标准反应自由能$\Delta_rG^\circ$，仍以焦耳每摩尔计。多走几站，每个中途状态也会在进站时加上、出站时扣掉。
+
+## 蓝面越多，再翻一枚还划算吗
+
+标准态的差值定了，杯里的比例还在变。想知道此刻再正向转化一点会怎样，就把反应进度想成一条纸带，沿当前进度切下极窄一片。把自由能的变化除以这一小片对应的转化量，切得越薄，越接近曲线在此处的切线斜率$\Delta_rG$。
+
+$$
+\Delta_rG=\Delta_rG^\circ+RT\ln(a_P/a_A)
+$$
+
+<StepFigure name="pcx-640-3" revision="433e702f50135e49" />
+
+$a_A$和$a_P$是无量纲活度，可理解为按标准态折算的有效浓度。$T$用开尔文，$R$约为每摩尔每开尔文8.314焦耳，所以修正项也是焦耳每摩尔。斜率为负，往正向走会降低自由能。产物越多，活度比的对数越大，斜率就越往上抬。到平衡时斜率为零，两向仍在转化，平均速率相等。把标准项移到另一边，带上负号，除以$RT$，再取指数消掉对数，就读出平衡活度比。
+
+$$
+K_{\mathrm{cat}}=\exp[-\Delta_rG^\circ/(RT)]=K
+$$
+
+<small className="pc-formula-note">把有无夹子的两笔算账并排摆，标准自由能差和温度各自相同，算出的平衡活度比也相同。</small>
+
+$K$无量纲，下标$\mathrm{cat}$指有催化路径。指数里的标准自由能差和温度都相同，两档就给出同一个比值。
+
+<figure className="pc-model not-prose"><fieldset><legend>把活化自由能降低多少</legend><div className="pc-choices"><label><input name="pc-12-9" className="pc-choice-0" type="radio" value="0" defaultChecked />0 kJ/mol</label><label><input name="pc-12-9" className="pc-choice-1" type="radio" value="1" />4 kJ/mol</label><label><input name="pc-12-9" className="pc-choice-2" type="radio" value="2" />8 kJ/mol</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">速率常数的估算倍数 <strong>1 倍</strong></span><span className="pc-now pc-now-1">速率常数的估算倍数 <strong>5.02 倍</strong></span><span className="pc-now pc-now-2">速率常数的估算倍数 <strong>25.2 倍</strong></span></div><div className="pc-row pc-row-0"><span>0 kJ/mol</span><span><b style={{width:"3.968%"}} /></span><span>1 倍</span></div><div className="pc-row pc-row-1"><span>4 kJ/mol</span><span><b style={{width:"19.921%"}} /></span><span>5.02 倍</span></div><div className="pc-row pc-row-2"><span>8 kJ/mol</span><span><b style={{width:"100.000%"}} /></span><span>25.2 倍</span></div><figcaption>在 298.15 开尔文、相同传递系数下，只改活化自由能。取降低量除以 RT 再求指数。平衡常数由两端状态决定。</figcaption></figure>
+
+## 三比一要分哪一堆糖
+
+取两份等体积的密闭稀溶液，都在298开尔文，各从12毫摩尔原料起步。假定两态模型的$K$为3，且中间体占用可忽略。同杯的浓度比可用物质的量之比代替，体积约掉了。沿动画虚线读终点，把12毫摩尔分四份，每份3毫摩尔，游离产物占三份，共9毫摩尔，原料剩3毫摩尔。
+
+若平衡时夹子还扣着4毫摩尔糖，且介质和活度近似照旧，三比一分的就只有8毫摩尔，游离产物只得6毫摩尔。真实葡萄糖用两态描述也只是近似。若中间体也旋光，一道暗缝还混着它的贡献，单凭角度算不出游离产物量。
+
+等两管的读数都稳下来，在先稳住的旋钮边贴一小截胶带。另一只旋钮慢慢追来，最后也把那一道暗缝压在同一刻度。
+
+<small>生活里的物理化学　·　640　·　[知识树 · 催化循环与平衡不变](/topics/physical-chemistry#s-12.9)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§12.9「催化反应动力学」，第 283–301 页</summary>
+
+先以催化剂参与后再生解释新反应路径，区分活化参数改变与总反应平衡常数。均相酸碱催化用布朗斯特德关系连接催化常数和解离能力，随后转到络合催化的配位活化。酶催化以 ES 稳态和[E₀]守恒推得饱和规律，式（12.86）用 r/r<sub>m</sub>=[S]/(K<sub>M</sub>+[S])联系平台和半速浓度，再讨论竞争性抑制。末尾从自催化进入非线性振荡，比较轨迹、极限环与持续物料供给。
+
+</details>

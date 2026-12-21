@@ -1,0 +1,73 @@
+多配一点甲，胶束会多早出现？
+甲占 50%
+甲占 75%
+量杯加料|沿杯壁刻度看液面缓缓升起，两色小刷子代表分散在水中的甲和乙，颜色比例由配料决定。|c_i^{\mathrm{feed}}=\alpha_i c
+折算份额|看右侧两段彩线随浓度一起拉长，到门槛时，各段长度就是该成分在初生胶束里的份额。|x_i=\alpha_i c_*/c_i
+找到门槛|金点到达横虚线时，两段份额刚好凑满一整份，沿竖虚线看门槛位置，杯中亮出初生胶束。|c_*=(\sum_i\alpha_i/c_i)^{-1}
+假设恒温纯水中两种非离子表活理想混合，甲乙各半时门槛为每升三点二毫摩尔，杯中胶束放大示意。
+量杯剖面
+折算份额之和
+逐步加入配液
+===画面===
+const alpha=k===0?0.5:0.75, slope=alpha/2+(1-alpha)/8, cmc=1/slope;
+const progress=ease(t,0,0.92), conc=lerp(0.36,1.13*cmc,progress), sum=conc*slope;
+const liquidTop=lerp(192,89,progress), visible=ease(sum,0.995,1.09);
+const x0=372, y0=248, sx=56, sy=158, limit=4.1;
+const px=x0+sx*conc, py=y0-sy*sum, thresholdX=x0+sx*cmc, thresholdY=y0-sy;
+box(53,60,198,202,blue,0.06,18);
+box(61,liquidTop,182,253-liquidTop,blue,0.18,10);
+line(62,192,242,192,muted,1,0.25);
+line(62,liquidTop,242,liquidTop,aqua,2,0.75);
+line(54,67,54,237,ink,2,0.75);
+line(250,66,250,237,ink,2,0.75);
+line(54,67,37,55,ink,2,0.75);
+arc(78,237,24,pi/2,pi,ink,2,0.75);
+line(78,261,226,261,ink,2,0.75);
+arc(226,237,24,0,pi/2,ink,2,0.75);
+line(219,88,219,234,faint,1,0.35);
+for(let i=0;i<9;i++){
+const yy=91+17*i, width=i===3*floor(i/3)?19:10;
+line(243-width,yy,243,yy,muted,1,0.65);
+}
+if(t<0.92){
+arrow(142,28,142,liquidTop-9,blue,2,0.6);
+dot(142,39+((t*190)-32*floor(t*190/32)),3,aqua,0.85);
+}
+for(let i=0;i<28;i++){
+const col=i-7*floor(i/7), row=floor(i/7), xx=72+22*col+3*sin(7*i+8*t), yy=lerp(liquidTop+11,242,(row+0.3+0.16*cos(i*4+6*t))/4);
+const tint=i-4*floor(i/4)<4*alpha?blue:aqua, fade=0.24+0.65*clip(conc/cmc);
+const outside=clip((hypot(xx-150,191-yy)-31)/10), opacity=fade*lerp(1,outside,visible);
+line(xx,yy,xx+5*cos(i*2+5*t),yy+5*sin(i*2+5*t),tint,1.5,opacity);
+dot(xx,yy,2.6,tint,opacity);
+}
+ring(150,191,34,ink,1,0.25*visible);
+oval(150,191,22,22,blue,0.24*visible);
+const count=k===0?25:26, majority=k===0?20:24;
+for(let i=0;i<26;i++){
+if(i<count){
+const angle=2*pi*i/count-pi/2, radius=27, tint=i<majority?blue:aqua;
+line(150+18*cos(angle),191+18*sin(angle),150+radius*cos(angle),191+radius*sin(angle),tint,1.5,visible);
+dot(150+radius*cos(angle),191+radius*sin(angle),2.7,tint,visible);
+}
+}
+for(let i=1;i<5;i++){
+line(x0+sx*i,55,x0+sx*i,y0,faint,1,0.26);
+line(x0,y0-37*i,602,y0-37*i,faint,1,0.26);
+}
+arrow(x0,y0,612,y0,muted,1.5);
+arrow(x0,y0,x0,41,muted,1.5);
+mark(607,267,"c",ink);
+mark(354,41,"S",ink);
+dash(x0,thresholdY,thresholdX,thresholdY,muted,1,0.8);
+dash(thresholdX,thresholdY,thresholdX,y0,muted,1,0.65);
+const end=min(limit,1.22*cmc);
+line(x0,y0,x0+sx*end,y0-sy*slope*end,muted,2,0.45);
+line(x0+sx*0.36,y0-sy*slope*0.36,px,py,gold,2,0.83);
+const split=y0-sy*alpha*conc/2;
+line(px,y0,px,split,blue,4,0.9);
+line(px,split,px,py,aqua,4,0.95);
+ring(x0+sx*0.36,y0-sy*slope*0.36,3,ink,1,0.8);
+ring(thresholdX,thresholdY,6,ink,1.5,0.85);
+dot(px,py,4.5,gold);
+meter("总浓度",conc,2,"mmol/L",blue);
+meter("折算和",sum,2,"",gold);

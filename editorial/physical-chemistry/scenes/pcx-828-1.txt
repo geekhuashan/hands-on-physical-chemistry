@@ -1,0 +1,35 @@
+两个交叉格为什么要配对？
+交换交叉格
+假设两个交叉格的实部都是2毫米，青箭头和紫箭头分别表示它们的虚部。拖到底，两格交换位置，朝上的2毫米也翻成朝下的−2毫米。每个位置因此拿回原来的数，这就是 Â† 等于 Â。
+===画面===
+const u=ease(t,0,1)
+const bend=sin(pi*u)
+const x=232+176*u-65*bend
+const y=207-114*u-36*bend
+const otherX=640-x
+const otherY=300-y
+const imag=2*cos(pi*u)
+dash(232,207,408,93,faint,2)
+frame(188,57,88,72,faint,2,7)
+frame(364,57,88,72,faint,2,7)
+frame(188,171,88,72,faint,2,7)
+frame(364,171,88,72,faint,2,7)
+line(164,54,164,246,ink,2)
+line(164,54,177,54,ink,2)
+line(164,246,177,246,ink,2)
+line(476,54,476,246,ink,2)
+line(463,54,476,54,ink,2)
+line(463,246,476,246,ink,2)
+mark(232,93,"0",muted)
+mark(408,207,"0",muted)
+mark(518,150,"†",ink)
+frame(x-39,y-33,78,66,aqua,2,7)
+frame(otherX-39,otherY-33,78,66,violet,2,7)
+line(x-20,y,x+16,y,aqua,3)
+line(otherX-20,otherY,otherX+16,otherY,violet,3)
+line(x+16,y,x+16,y-12*imag,aqua,3)
+line(otherX+16,otherY,otherX+16,otherY+12*imag,violet,3)
+dot(x+16,y-12*imag,4,aqua)
+dot(otherX+16,otherY+12*imag,4,violet)
+meter("青格虚部",imag,2,"毫米",aqua)
+meter("紫格虚部",-imag,2,"毫米",violet)

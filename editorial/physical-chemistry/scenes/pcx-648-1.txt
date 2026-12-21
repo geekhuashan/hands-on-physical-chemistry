@@ -1,0 +1,27 @@
+分母里的1占哪一块？
+增加甲浓度
+灰段是空位的1份，蓝段是甲的份数，青段是乙的2份。甲从1份增到2份时，总份数从4增到5。乙始终是2份，所占全宽的比例却从二分之一降到五分之二。
+===画面===
+const ca=2+2*t
+const a=ca/2
+const d=1+a+2
+const w=540/d
+const xA=50+w
+const xB=xA+a*w
+box(50,112,540,82,faint)
+box(50,112,w,82,muted,0.24)
+box(xA,112,a*w,82,blue,0.23)
+box(xB,112,2*w,82,aqua,0.30)
+frame(50,112,540,82,ink,2)
+line(xA,112,xA,194,muted,2)
+line(xB,112,xB,194,blue,2)
+dash(xB+w,116,xB+w,190,aqua,2)
+mark(50+w/2,81,"1",muted)
+mark((xA+xB)/2,81,"A",blue)
+mark(xB+w,81,"B",aqua)
+line(xB,217,590,217,aqua,2)
+line(xB,211,xB,223,aqua,2)
+line(590,211,590,223,aqua,2)
+mark(xB+w,251,"θ_B",aqua)
+meter("甲浓度",ca,2,"mmol/L",blue)
+meter("乙占比",200/d,1,"%",aqua)

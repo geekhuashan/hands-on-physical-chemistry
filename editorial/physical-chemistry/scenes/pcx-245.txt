@@ -1,0 +1,74 @@
+第一种多倒一点，哪层会变厚？
+三种各占三分一
+第一种占47.5%
+轻摇入瓶|先看瓶里散开的液滴，再看右图白点，白点的位置由三种液体的投料比例决定。|\sum_i x_i=1
+找平衡|沿右图三条彩线从白点向外看，液相组成逐渐分开，终点处富集组分与少数组分的交换斜率为零。|\ln(a/b)=\chi(a-b)
+算层厚|三角形的彩角固定后，用白点代表的总配方减去少数占比，再除以富集与少数占比之差，算出蓝层份额。|f_\alpha=(z_1-b)/(a-b)
+假设三相摩尔体积相同，等量投料时蓝层占瓶中液柱的三分之一，左表的七十二份只数这一层里的第一种分子。
+直壁混合瓶
+液相组成图
+让液滴逐渐分层
+===画面===
+const u=ease(t,0,0.92), z=k===0?1/3:0.475, q=(1-z)/2;
+const a=0.9, b=0.05, f=(z-b)/(a-b), h=(1-f)/2;
+const top=86, bottom=250, depth=bottom-top, yA=top+depth*f, yB=yA+depth*h;
+const xA=lerp(z,a,u), totalA=240*f*xA, tone=0.75*u;
+box(72,44,172,221,blue,0.08,16);
+box(78,top,160,depth,blue,0.19,3);
+box(78,top,160,yA-top,blue,tone,3);
+box(78,yA,160,yB-yA,aqua,tone,3);
+box(78,yB,160,bottom-yB,violet,tone,3);
+for(let i=0;i<54;i++){
+const column=i%9, row=floor(i/9), phase=i*2.39996, drift=sin(phase+7*u)*(1-u);
+const px=88+column*17+3*drift, py=99+row*27+6*cos(phase+5*u)*(1-u);
+const tint=py<yA?blue:py<yB?aqua:violet, seed=i%3===0?blue:i%3===1?aqua:violet;
+dot(px,py,2.8,seed,0.72*(1-u));
+dot(px,py,2.4,ink,0.22*u);
+ring(px,py,4.1,tint,1,0.34*u);
+}
+line(79,top,237,top,ink,1.5,0.62);
+line(79,yA,237,yA,ink,2,0.88*u);
+line(79,yB,237,yB,ink,2,0.88*u);
+frame(72,44,172,221,muted,2,16);
+box(103,32,110,21,muted,0.24,5);
+frame(103,32,110,21,muted,2,1,5);
+for(let i=0;i<10;i++){
+const cx=112+i*10, cy=top+i*18;
+line(cx,37,cx,47,muted,1,0.65);
+line(244,cy,250+(i%3===0?7:0),cy,muted,1.4,0.72);
+}
+line(265,top,265,yA,gold,2,0.88*u);
+line(261,top,270,top,gold,2,0.88*u);
+line(261,yA,270,yA,gold,2,0.88*u);
+const vx=484, vy=48, lx=374, rx=594, base=244, feedY=lerp(base,vy,z);
+line(lx,base,vx,vy,muted,1.8);
+line(vx,vy,rx,base,muted,1.8);
+line(rx,base,lx,base,muted,1.8);
+for(let i=0;i<4;i++){
+const s=(i+1)/5, span=110*(1-s), level=lerp(base,vy,s);
+line(vx-span,level,vx+span,level,faint,1,0.55);
+line(lerp(lx,rx,s),base,lerp(vx,rx,s),lerp(vy,base,s),faint,1,0.55);
+line(lerp(rx,lx,s),base,lerp(vx,lx,s),lerp(vy,base,s),faint,1,0.55);
+}
+const endY=lerp(base,vy,b), apexY=lerp(base,vy,a), spread=110*(a-b);
+line(vx,apexY,vx-spread,endY,faint,1.5,0.8);
+line(vx-spread,endY,vx+spread,endY,faint,1.5,0.8);
+line(vx+spread,endY,vx,apexY,faint,1.5,0.8);
+const slideY=lerp(feedY,endY,u), tipY=lerp(feedY,apexY,u), slideX=spread*u;
+dash(lerp(lx,vx,xA),tipY,vx,tipY,gold,1.2,0.58*u);
+line(vx,feedY,vx,tipY,blue,2.5);
+line(vx,feedY,vx-slideX,slideY,aqua,2.5);
+line(vx,feedY,vx+slideX,slideY,violet,2.5);
+ring(vx,apexY,6,blue,1.5,0.8);
+ring(vx-spread,endY,6,aqua,1.5,0.8);
+ring(vx+spread,endY,6,violet,1.5,0.8);
+dot(vx,tipY,4.8,blue,u);
+dot(vx-slideX,slideY,4.8,aqua,u);
+dot(vx+slideX,slideY,4.8,violet,u);
+ring(vx,tipY,8,gold,1.4,0.86*u);
+dot(vx,feedY,4.4,ink);
+mark(vx,30,"x₁",ink);
+mark(lx,263,"x₂",ink);
+mark(rx,263,"x₃",ink);
+meter("蓝层一号",totalA,1,"份",blue);
+meter("蓝层占比",100*f,1,"%",blue);

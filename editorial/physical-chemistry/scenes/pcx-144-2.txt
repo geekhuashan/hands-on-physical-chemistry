@@ -1,0 +1,33 @@
+两处的变化率差多少？
+缩小初始偏差
+示意中只挪一个坐标。蓝曲线给出 f，红竖段是右端减左端的变化率差。δx 从 0.40 缩到 0.10，红段从每天 0.48 缩到 0.09。把红段和青色切线给出的高度一比，就能看见近似误差也在缩小。
+===画面===
+const h=0.4-0.3*t
+const X=286+440*h
+const Y=235-240*(0.4+h)*(0.4+h)
+const Y0=235-240*0.16
+const L=Y0-192*h
+arrow(90,235,568,235,muted,1.5)
+arrow(110,252,110,40,muted,1.5)
+dash(110,Y0,X,Y0,muted,1)
+dash(286,Y0,286,235,muted,1)
+dash(X,Y,X,235,muted,1)
+dash(110,Y,X,Y,muted,1,0.65)
+for(let i=0;i<48;i++){
+const a=0.92*i/48
+const b=0.92*(i+1)/48
+line(110+440*a,235-240*a*a,110+440*b,235-240*b*b,blue,3)
+}
+line(220,Y0+192*0.15,506,Y0-192*0.5,aqua,2)
+line(X,Y0,X,Y,red,3)
+dot(286,Y0,5,blue)
+dot(X,Y,5,gold)
+ring(X,L,4,aqua,2)
+line(286,251,X,251,gold,2)
+line(286,247,286,255,gold,2)
+line(X,247,X,255,gold,2)
+mark(83,47,"f",muted)
+mark(580,235,"x",muted)
+mark((286+X)/2,274,"δx",gold)
+meter("坐标位移",h,2,"无量纲",gold)
+meter("变化率差",0.8*h+h*h,2,"天⁻¹",red)

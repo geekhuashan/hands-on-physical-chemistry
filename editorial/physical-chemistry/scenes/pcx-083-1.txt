@@ -1,0 +1,34 @@
+整杯的焓是哪几段加起来的？
+往糖浆添水
+紫段 S 和蓝段 W 分别表示纯糖和纯水的参照焓贡献，金段 nₛL 表示混合贡献。添完半摩尔水，蓝段增加五十焦耳，金段减少三十焦耳，三段合计的整杯焓 H 增加二十焦耳。
+===画面===
+const nw=1+0.5*t
+const r=nw/0.10
+const u=r-10
+const L=1000-75*u+3*u*u
+const hs=200
+const hw=100
+const H=0.10*hs+nw*hw+0.10*L
+const ySugar=252-0.85*0.10*hs
+const yWater=ySugar-0.85*nw*hw
+const yTotal=yWater-0.85*0.10*L
+const surface=164-58*t
+box(96,surface,205,236-surface,aqua,0.24,10)
+line(96,surface,301,surface,aqua,3)
+line(88,79,88,221,ink,3)
+arc(111,221,23,pi/2,pi,ink,3)
+line(111,244,286,244,ink,3)
+arc(286,221,23,0,pi/2,ink,3)
+line(309,79,309,221,ink,3)
+mark(198,63,"r",ink)
+box(427,ySugar,43,252-ySugar,violet,0.76)
+box(427,yWater,43,ySugar-yWater,blue,0.76)
+box(427,yTotal,43,yWater-yTotal,gold,0.82)
+line(411,252,488,252,muted,2)
+line(420,yTotal,488,yTotal,ink,2)
+mark(519,(252+ySugar)/2,"S",violet)
+mark(519,(ySugar+yWater)/2,"W",blue)
+mark(519,(yWater+yTotal)/2,"nₛL",gold)
+mark(394,yTotal,"H",ink)
+meter("水糖比",r,1,"",aqua)
+meter("整杯焓",H,1,"J",gold)

@@ -1,0 +1,28 @@
+为什么速率要乘对准率？
+收窄对准角
+两支箭头代表已过能量门槛的碰撞，蓝色表示对准，红色表示偏角超出半角α。收窄时，下方箭头由蓝变红。若这批碰撞的方向均匀分布，对准率就从25％降到约7％，速率常数也按对准率缩小。
+===画面===
+const alpha=(60-30*t)*pi/180
+const p=(1-cos(alpha))/2
+const x=451
+const y=150
+const R=75
+const a=pi/9
+const b=5*pi/18
+const d=236-113*t
+const lowerD=150-38*t
+oval(x,y,R,R,faint,0.55)
+ring(x,y,R,ink,2)
+dash(195,y,x+R+31,y,muted,1)
+line(x,y,x-140*cos(alpha),y-140*sin(alpha),blue,2)
+line(x,y,x-140*cos(alpha),y+140*sin(alpha),blue,2)
+arc(x,y,R,pi-alpha,pi+alpha,blue,6)
+arc(x,y,42,pi,pi+alpha,gold,2)
+arrow(x-d*cos(a),y-d*sin(a),x-(d-35)*cos(a),y-(d-35)*sin(a),blue,3)
+arrow(x-lowerD*cos(b),y+lowerD*sin(b),x-(lowerD-35)*cos(b),y+(lowerD-35)*sin(b),alpha>=b?blue:red,3)
+dot(x-d*cos(a),y-d*sin(a),8,blue)
+dot(x-lowerD*cos(b),y+lowerD*sin(b),8,alpha>=b?blue:red)
+dot(x,y,4,ink)
+mark(x-54,y-20,"α",gold)
+meter("对准率",100*p,1,"%",blue)
+meter("速率常数",1000*p,1,"ML/mol/s",blue)

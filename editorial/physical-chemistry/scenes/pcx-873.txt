@@ -1,0 +1,64 @@
+两枚电子能成键，四枚会怎样？
+两氦四电子
+两氢两电子
+气球放气|看气球口旁两颗原子靠近，把两颗原子带来的电子合起来数，才知道右边要填几粒。|N=N_b+N_a
+先填低处|看右边青绿座位先坐满，两粒电子的箭头朝向相反，若还有电子就去上方紫色座位。|N_b=\min(N,2),\quad N_a=N-N_b
+相减折半|每坐满一个紫色座位就抵掉一个青绿座位的贡献，用右侧读数看净贡献折半后剩多少。|b=\frac{N_b-N_a}{2}
+示意中假设只填两个固定的分子轨道，两氦填满后成键与反键各有两枚电子，键级读零且无量纲。
+气球与原子
+轨道填充
+逐枚填入电子
+===画面===
+const total=k===0?4:2, approach=ease(t,0,0.94), deflate=ease(t,0,0.88);
+const landedB=(t>=0.37?1:0)+(t>=0.57?1:0), landedA=k===0?(t>=0.76?1:0)+(t>=0.92?1:0):0;
+const neckY=137, balloonX=86, balloonY=lerp(83,106,deflate), balloonRX=lerp(53,24,deflate), balloonRY=lerp(55,30,deflate);
+line(320,27,320,273,faint,1,0.65);
+oval(balloonX,83,53,55,faint,0.36);
+oval(balloonX,balloonY,balloonRX,balloonRY,k===0?blue:aqua,0.76);
+oval(balloonX-balloonRX*0.36,balloonY-balloonRY*0.34,balloonRX*0.15,balloonRY*0.32,ink,0.28);
+box(80,neckY-7,12,17,k===0?blue:aqua,0.85,3);
+line(76,neckY+10,96,neckY+10,ink,2,0.82);
+arrow(86,neckY+17,86,187,muted,2,0.8);
+for(let i=0;i<3;i++){
+const puffPhase=t*5+i/3-floor(t*5+i/3), puffX=86+puffPhase*(14+i*13), puffY=152+puffPhase*(23+i*5);
+dot(puffX,puffY,2.5,k===0?blue:aqua,0.75*(1-puffPhase));
+}
+const leftX=lerp(117,183,approach), rightX=lerp(266,234,approach), atomY=227, cloudR=34;
+ring(117,atomY,cloudR,faint,1,0.65);
+ring(266,atomY,cloudR,faint,1,0.65);
+arrow(115,271,173,271,muted,1.5,0.8);
+arrow(267,271,241,271,muted,1.5,0.8);
+for(let i=0;i<2;i++){
+const atomX=i===0?leftX:rightX;
+dot(atomX,atomY,cloudR,k===0?blue:aqua,0.14);
+dot(atomX,atomY,26,k===0?blue:aqua,0.15);
+dot(atomX,atomY,18,k===0?blue:aqua,0.18);
+ring(atomX,atomY,cloudR,k===0?blue:aqua,1.5,0.65);
+dot(atomX,atomY,5,ink,0.96);
+}
+arrow(370,260,370,49,muted,2,0.9);
+mark(370,29,"E",muted);
+const lowerY=210, upperY=101;
+dash(373,lowerY,453,lowerY,faint,1.5,0.8);
+dash(373,upperY,453,upperY,faint,1.5,0.8);
+line(455,lowerY,597,lowerY,aqua,3,0.9);
+line(455,upperY,597,upperY,violet,3,0.9);
+for(let i=0;i<4;i++){
+const upper=i>=2, slotX=i===0||i===2?487:562, levelY=upper?upperY:lowerY, slotY=levelY-22, tint=upper?violet:aqua;
+frame(slotX-13,slotY-15,26,30,tint,1.5,0.7,5);
+if(i<total){
+const start=i===0?0.14:i===1?0.34:i===2?0.57:0.74, end=i===0?0.37:i===1?0.57:i===2?0.76:0.92;
+const progress=ease(t,start,end), sourceX=404+i*21, sourceY=260, beadX=lerp(sourceX,slotX,progress), beadY=lerp(sourceY,slotY,progress)-19*sin(pi*progress);
+ring(sourceX,sourceY,7,faint,1.5,0.86);
+if(t>start&&t<end){
+dash(slotX,slotY+16,slotX,levelY+17,tint,1,0.65);
+}
+dot(beadX,beadY,7,t>=end?tint:gold,0.97);
+if(t>=end){
+const spin=i===0||i===2?-1:1;
+arrow(slotX,slotY-4*spin,slotX,slotY+4*spin,ink,1.3,1);
+}
+}
+}
+meter("已入轨",landedB+landedA,0,"枚",blue);
+meter("净键级",(landedB-landedA)/2,1,"",gold);

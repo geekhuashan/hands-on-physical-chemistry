@@ -1,0 +1,77 @@
+---
+title: "压一支针筒，为什么后半程比前半程难得多？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-014"
+summary: "把无针注射器的出口堵住，活塞从二十毫升推到十五，再慢慢推到十毫升。两次都推进了五毫升。"
+tags: ["生活里的物理化学"]
+---
+
+同一支无针针筒，活塞两次停在十毫升。忽略胶圈摩擦，拇指一次得抵住二十牛，另一次只要十牛。筒壁上露出的刻度一模一样。
+
+两趟都从二十毫升缓推，唯一改动是捏住出口的时机，一趟在二十毫升封口，一趟等到十五毫升。若都再推到九毫升，哪一趟的回顶力会多涨一点？
+
+<Experiment name="pcx-014" revision="fe99ce70e34b29e4" />
+
+切换二十毫升或十五毫升封口，再拖滑杆压活塞。两次都停在十毫升，盯住右侧的力读数和琥珀点旁青绿折线的竖段。让横段一样宽，竖段就能告诉你，同样少一点体积，哪团空气的压强涨得更多。
+
+## 同一条刻度，装了多少空气
+
+同一支筒敞口缓推时，空气能跑出去，内外压强近乎相等，手上仍可能有胶圈的涩劲。封口后多出的回顶会随压缩增强，不过胶圈摩擦也可能随内压改变。先把摩擦和尖嘴余量略去，假设筒不漏气，每次停稳都等空气恢复室温。室温下适度压缩的空气可近似当作理想气体。绝对压强$p$与体积$V$的乘积等于$nRT$，所以想知道某条刻度上的压强，只需把这个乘积除以体积。
+
+$$
+p(V)=\frac{nRT}{V}
+$$
+
+<StepFigure name="pcx-014-1" revision="96062f08352124a5" />
+
+$n$是封住的空气有多少摩尔，$T$用开尔文，$R$用焦耳每摩尔每开尔文。压强用帕，体积用立方米，相乘也是焦耳。同一次封口后，$nRT$固定，筒里的空间越小，压强就得越高。
+
+## 把五毫升切薄一点
+
+横轴画体积，纵轴画绝对压强。每停稳一次就落一个点，同一团空气在同一温度下走出的曲线叫等温线。活塞往里，点就往左上走。光看点升高，只知道压强在涨。要看它涨得有多快，就取一小段体积变化$\Delta V$，用对应的压强变化$\Delta p$除以它。末态压强减初态压强，两个分式通分，分子留下$-nRT\Delta V$，约去那一份$\Delta V$。
+
+$$
+\frac{\Delta p}{\Delta V}=-\frac{nRT}{V(V+\Delta V)}
+$$
+
+<StepFigure name="pcx-014-2" revision="eb8c11803a62beb2" />
+
+把活塞挪动的距离一再缩短，图上两点越来越近，分母里的两个体积都趋近$V$，两点连线也贴向切线。切线的斜率就是导数。
+
+$$
+p'(V)=\frac{dp}{dV}=-\frac{nRT}{V^2}
+$$
+
+<small className="pc-formula-note">把右下方的点沿曲线挪回起点，两点间的连线就越来越贴近起点的切线。</small>
+
+斜率用帕每立方米计。压缩时体积变化为负，压强变化为正，所以斜率带负号。比谁更陡，只比大小。沿同一条等温线，把体积减半，分母里的平方就只剩四分之一。
+
+$$
+\frac{\lvert p'(V/2)\rvert}{\lvert p'(V)\rvert}=4
+$$
+
+<StepFigure name="pcx-014-3" revision="c9594131e259b86d" />
+
+直筒里，拇指挪同样短的距离，扫过的体积相同。从十毫升再推极短一截，压强增量约是从二十毫升起步的四倍。整整五毫升会跨过一串不同的斜率，得拿两端的压强相减。
+
+## 拇指抵住的是压差
+
+二十毫升封口时，取内外压强都是一百千帕。等温推到十五毫升，绝对压强乘上$20/15$，约为一百三十三千帕。再推到十毫升，乘上$15/10$，达到二百千帕。两段各五毫升，分别涨约三十三和六十七千帕。
+
+外界空气也推着活塞，手只需抵住内外压差乘活塞面积的力。面积取两平方厘米，也就是$0.0002$平方米。一帕就是一牛每平方米，十五毫升时约三万三千帕乘这个面积，得六点七牛，十毫升时十万帕乘同一面积，得二十牛。
+
+<figure className="pc-model not-prose"><fieldset><legend>把活塞停在哪条刻度</legend><div className="pc-choices"><label><input name="pc-1-3" className="pc-choice-0" type="radio" value="0" defaultChecked />60 mL</label><label><input name="pc-1-3" className="pc-choice-1" type="radio" value="1" />40 mL</label><label><input name="pc-1-3" className="pc-choice-2" type="radio" value="2" />30 mL</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">绝对压力 <strong>100 kPa</strong></span><span className="pc-now pc-now-1">绝对压力 <strong>150 kPa</strong></span><span className="pc-now pc-now-2">绝对压力 <strong>200 kPa</strong></span></div><div className="pc-row pc-row-0"><span>60 mL</span><span><b style={{width:"50.000%"}} /></span><span>100 kPa</span></div><div className="pc-row pc-row-1"><span>40 mL</span><span><b style={{width:"75.000%"}} /></span><span>150 kPa</span></div><div className="pc-row pc-row-2"><span>30 mL</span><span><b style={{width:"100.000%"}} /></span><span>200 kPa</span></div><figcaption>起点 60 毫升、100 千帕。固定气量，等温缓慢压缩。压力乘体积保持为 6 000 千帕毫升。</figcaption></figure>
+
+## 晚一点封口会怎样
+
+改在十五毫升封口，起始压强仍是一百千帕。到十毫升时，筒内是一百五十千帕，五万帕的压差只顶出十牛。晚封口放走了一部分空气，等温线在同一体积处更低，也更平，所以从十推到九毫升，二十毫升封口的那趟回顶力涨得更多。真用手一猛推，空气来不及散热，压强会暂时高过等温读数。把活塞停在十毫升那道短线上，等手上的劲稳下来。刻度只记得空气占了多少地方，拇指还记得你在哪儿捏住了出口。
+
+<small>生活里的物理化学　·　014　·　[知识树 · 等温线和状态图](/topics/physical-chemistry#s-1.3)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§1.3「理想气体的状态图」，第 21–22 页</summary>
+
+对定量气体，压力、体积和热力学温度三者中，选定两个就确定了第三个。在三维坐标里，所有允许的状态铺成一个曲面。拿一个温度固定的平面去切，交线就是等温线。改用压力固定的平面，等压线便出现了。这也解释了为什么同一团气体会画出形状完全不同的线。
+
+</details>

@@ -1,0 +1,33 @@
+一毫秒里走了多少米？
+推进飞行计时
+圆盘示意把1.00毫秒分成五份，金色指针每扫过一份，右侧粒子就走0.100米。扫完一圈正好走0.500米。分母换成0.00100秒后，L除以t便是500米每秒，毫秒不能直接当秒代入。
+===画面===
+const tau=0.0002+0.0008*t;
+const L=500*tau;
+const a=-pi/2+2*pi*tau/0.001;
+const x=330+480*L;
+ring(150,150,82,muted,2);
+arc(150,150,82,-pi/2,a,aqua,6);
+for(let i=0;i<5;i++){
+const b=-pi/2+2*pi*i/5;
+line(150+70*cos(b),150+70*sin(b),150+82*cos(b),150+82*sin(b),muted,2);
+}
+arrow(150,150,150+64*cos(a),150+64*sin(a),gold,4);
+dot(150,150,5,ink);
+mark(150,40,"t",gold);
+line(315,115,585,115,faint,2);
+line(315,185,585,185,faint,2);
+line(330,105,330,195,blue,4);
+line(570,105,570,195,blue,4);
+line(330,150,x,150,aqua,5);
+oval(x,150,11,7,blue);
+for(let i=0;i<6;i++){
+const q=330+48*i;
+line(q,210,q,220,muted,2);
+}
+line(330,215,570,215,muted,2);
+mark(330,245,"0",muted);
+mark(570,245,"L",blue);
+dash(x,165,x,205,gold,2);
+meter("飞行时间",tau,5,"s",gold);
+meter("已走路程",L,3,"m",aqua);

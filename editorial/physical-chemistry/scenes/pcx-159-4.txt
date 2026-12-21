@@ -1,0 +1,31 @@
+糖量怎么决定蓝线高度？
+增加总糖量
+在一百克水的假想模型里，金点从斜线左端出发，蓝色短线标出起点的4千焦每摩尔。横轴走到0.05摩尔时，式中20乘以0.05，青绿竖段就比起点多1千焦每摩尔，合起来读作5。
+===画面===
+const n=0.10*t
+const rate=4+20*n
+const x0=87
+const x=x0+4500*n
+const base=235
+const y4=base-27*4
+const y=base-27*rate
+arrow(x0,base,580,base,muted,2)
+arrow(x0,base,x0,35,muted,2)
+mark(605,235,"nᵦ",muted)
+mark(39,37,"ΔH̄",muted)
+dash(x0,y4,552,y4,muted,1)
+dash(x0,base-27*6,537,base-27*6,faint,1)
+dash(537,base-27*6,537,base,faint,1)
+line(x0,y4,537,base-27*6,blue,3)
+line(x,base,x,y4,blue,4,0.55)
+line(x,y4,x,y,aqua,5)
+dash(x0,y,x,y,aqua,1,0.7)
+dot(x0,y4,4,blue)
+dot(x,y,6,gold)
+dot(x,base,4,gold)
+mark(61,y4,"4",blue)
+mark(61,base-27*6,"6",muted)
+mark(87,260,"0",muted)
+mark(537,260,".10",muted)
+meter("总糖量",n,3,"mol",gold)
+meter("蓝线高度",rate,2,"kJ/mol",blue)

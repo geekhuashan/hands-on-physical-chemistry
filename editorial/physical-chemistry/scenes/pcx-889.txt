@@ -1,0 +1,80 @@
+多放空腔，葱油味能少剩多少？
+主体2.0 mM
+主体4.5 mM
+湿衣领|看密闭盒底的衣领布纹，液膜里的青色空腔逐渐增多，金色珠子代表同一种气味分子。|[H]_{\mathrm{tot}}=[H]+[HG]
+数空腔|金珠滑向筒口，停在筒心的算作包合，用这部分浓度除以全部空腔的浓度就得占位比例。|\theta=\frac{K[G]}{1+K[G]}
+算余量|沿右图竖虚线读数，青点上升多少，金点就下降多少，两点的浓度相加始终等于客体总浓度。|[G]_{\mathrm{tot}}=[G]+\theta[H]_{\mathrm{tot}}
+液膜为放大示意，假设同温稀溶液中每腔最多容一客并忽略气相损耗，主体加到四点五毫摩尔每升时游离客体降至零点五。
+衣领湿膜
+液相客体
+增加主体浓度
+===画面===
+const progress=ease(t,0,0.94), hostEnd=k===0?2:4.5, host=lerp(0.5,hostEnd,progress);
+const free=4/(sqrt((host-1)*(host-1)+8)+host-1), bound=2-free, occupancy=free/(1+free);
+const x=376+48*host, yFree=244-88*free, yBound=244-88*bound;
+box(20,18,274,264,faint,0.16,16);
+box(348,18,272,264,faint,0.16,16);
+box(36,42,242,218,blue,0.09,17);
+box(43,87,228,152,blue,0.16,8);
+line(45,87,269,87,blue,2,0.68);
+line(52,91,261,91,blue,1,0.28);
+frame(36,42,242,218,muted,2,0.85,17);
+box(48,34,218,15,muted,0.27,6);
+frame(48,34,218,15,muted,1.5,0.9,6);
+line(57,52,257,52,ink,1,0.24);
+line(43,73,51,73,muted,1,0.45);
+line(43,81,48,81,muted,1,0.45);
+box(47,226,220,23,violet,0.28,7);
+for(let i=0;i<18;i++){
+const weaveX=53+12*i;
+line(weaveX,229,weaveX+6,244,violet,1.3,0.65);
+line(weaveX,244,weaveX+6,229,muted,1,0.55);
+}
+line(51,228,263,228,violet,2,0.86);
+line(52,245,262,245,muted,1,0.52);
+for(let i=0;i<18;i++){
+const loc=7*i-18*floor(7*i/18), row=floor(loc/6), col=loc-6*row;
+const cx=67+36*col, cy=143+32*row, visibility=clip(4*host-i);
+box(cx-10,cy-8,20,15,aqua,0.16*visibility,4);
+arc(cx,cy+5,10,0,pi,aqua,1.5,0.57*visibility);
+ring(cx,cy-3,10,aqua,1.8,0.86*visibility);
+ring(cx,cy-3,6,aqua,1,0.36*visibility);
+}
+for(let i=0;i<8;i++){
+const loc=7*i-18*floor(7*i/18), row=floor(loc/6), col=loc-6*row;
+const docking=clip(4*bound-i), startX=61+27*i, startY=108-5*(i-2*floor(i/2));
+const beadX=lerp(startX,67+36*col,docking), beadY=lerp(startY,140+32*row,docking)-7*sin(pi*docking);
+dot(beadX,beadY,7,gold,0.16);
+dot(beadX,beadY,4,gold,0.98);
+dot(beadX-1,beadY-1,1,ink,0.72);
+}
+for(let i=0;i<4;i++){
+const gridY=200-44*i;
+line(376,gridY,601,gridY,faint,1,0.65);
+}
+arrow(376,244,609,244,muted,1.8,0.92);
+arrow(376,244,376,52,muted,1.8,0.92);
+mark(363,57,"c",ink);
+mark(601,263,"Hₜ",ink);
+dash(x,244,x,min(yFree,yBound),muted,1.3,0.85);
+for(let i=0;i<48;i++){
+const a=4.5*i/48, b=4.5*(i+1)/48, q=min(b,host);
+const fa=4/(sqrt((a-1)*(a-1)+8)+a-1), fb=4/(sqrt((b-1)*(b-1)+8)+b-1);
+line(376+48*a,244-88*fa,376+48*b,244-88*fb,gold,1.5,0.26);
+line(376+48*a,68+88*fa,376+48*b,68+88*fb,aqua,1.5,0.26);
+if(q>a){
+const fq=4/(sqrt((q-1)*(q-1)+8)+q-1);
+line(376+48*a,244-88*fa,376+48*q,244-88*fq,gold,2.5,0.92);
+line(376+48*a,68+88*fa,376+48*q,68+88*fq,aqua,2.5,0.92);
+}
+}
+const baseFree=4/(sqrt(8.25)-0.5);
+ring(400,244-88*baseFree,4,gold,1.3,0.72);
+ring(400,68+88*baseFree,4,aqua,1.3,0.72);
+dash(376,yFree,x,yFree,gold,1,0.38);
+dash(376,yBound,x,yBound,aqua,1,0.38);
+ring(x,yBound,7,aqua,2.3,1);
+dot(x,yBound,2.8,aqua,1);
+dot(x,yFree,4,gold,1);
+meter("空腔占位",100*occupancy,1,"%",aqua);
+meter("游离客体",free,2,"mM",gold);

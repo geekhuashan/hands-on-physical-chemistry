@@ -1,0 +1,38 @@
+窄条切细，哪里更贴曲线？
+切细窄条
+纵轴R是加权生成速率。每个蓝条取左端的速率作高度，乘以条宽就是这段估算的加权进账。终点固定在四分钟，红色表示漏算的面积。蓝条切得越细，总面积总体越接近积分，但局部可能回退。
+===画面===
+const end=4
+const width=1/(1+7*t)
+const count=floor(end/width)
+const tail=max(0,end-count*width)
+const ratio=exp(0.20*width)
+const area=20*width*(exp(0.20*count*width)-1)/(ratio-1)+20*tail*exp(0.20*count*width)
+const sx=119
+const sy=3.8
+dash(87,168,563,168,muted,1,0.55)
+dash(563,244,563,72,muted,1,0.55)
+for(let i=0;i<32;i++){
+const left=i*width
+if(left<end){
+const span=min(width,end-left)
+const height=20*exp(0.20*left)*sy
+box(87+sx*left,244-height,sx*span,height,blue,0.32)
+line(87+sx*left,244-height,87+sx*left,244,blue,1,0.6)
+for(let j=0;j<12;j++){
+const u=left+span*(j+0.5)/12
+line(87+sx*u,244-20*exp(0.20*u)*sy,87+sx*u,244-height,red,sx*span/12,0.62)
+}
+}
+}
+for(let i=0;i<64;i++){
+const u=end*i/64
+const v=end*(i+1)/64
+line(87+sx*u,244-20*exp(0.20*u)*sy,87+sx*v,244-20*exp(0.20*v)*sy,ink,2)
+}
+arrow(87,244,599,244,muted,2)
+arrow(87,244,87,36,muted,2)
+mark(61,43,"R",ink)
+mark(607,266,"t",ink)
+meter("条宽",width,3,"min",blue)
+meter("蓝条总面积",area,2,"μmol/L",blue)

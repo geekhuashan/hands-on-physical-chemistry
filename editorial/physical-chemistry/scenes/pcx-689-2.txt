@@ -1,0 +1,31 @@
+两行相减，截距去哪了？
+拉长第二条尾链
+两张纸片从同一条标着a的顶边向下量。短链量到蓝边，长链再多量一段红边。两行相减时，从a到蓝边的共同长度抵消。多一碳时，长链那行比短链低约0.477，所以差是−bΔn。
+===画面===
+const dn=2*t
+const b=log10(3)
+const h=32*b*10
+const extra=32*b*dn
+const bottom=63+h
+const end=bottom+extra
+box(184,63,342,h+extra,gold,0.16)
+frame(184,63,342,h+extra,gold,2)
+box(113,63,342,h,blue,0.16)
+frame(113,63,342,h,blue,2)
+if (extra>0) {
+box(184,bottom,342,extra,red,0.22)
+}
+line(113,63,526,63,ink,3)
+line(113,bottom,455,bottom,blue,3)
+dash(455,bottom,569,bottom,muted,1)
+line(184,end,526,end,gold,2)
+dash(526,end,569,end,red,1)
+if (extra>8) {
+arrow(567,bottom+1,567,end-1,red,2)
+}
+mark(84,63,"a",ink)
+mark(86,bottom,"n",blue)
+mark(470,272,"n+Δ",gold)
+mark(602,bottom+16,"−",red)
+meter("多出碳数",dn,2,"1",gold)
+meter("对数差",0-b*dn,3,"1",red)

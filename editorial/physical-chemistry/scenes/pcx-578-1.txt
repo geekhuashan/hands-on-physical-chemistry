@@ -1,0 +1,28 @@
+转移剂翻倍，转移有多快？
+增加转移剂
+蓝珠串上的金环代表活性端，紫色菱形代表转移剂。示意中，紫菱从四枚增到八枚，c_S 从每升0.004摩尔升到0.008摩尔。活性端浓度 c_X 和速率常数不变，式中的 c_S 翻倍，转移速率也翻倍。
+===画面===
+const cS=lerp(0.004,0.008,t)
+const count=1000*cS
+frame(53,60,534,178,muted,2,0.8,22)
+line(78,151,252,151,blue,5)
+for(let i=0;i<7;i++){
+const x=82+28*i
+dot(x,151,9,blue)
+dot(x-2,148,2,aqua)
+}
+ring(250,151,15,gold,4)
+mark(249,106,"cₓ",ink)
+arrow(356,151,275,151,violet,3)
+mark(465,91,"cₛ",ink)
+for(let i=0;i<8;i++){
+const x=397+45*(i%4)
+const y=124+62*floor(i/4)
+const a=clip(count-i)
+line(x-9,y,x,y-8,violet,3,a)
+line(x,y-8,x+9,y,violet,3,a)
+line(x+9,y,x,y+8,violet,3,a)
+line(x,y+8,x-9,y,violet,3,a)
+}
+meter("转移剂",cS,4,"mol/L",violet)
+meter("转移速率",cS/0.004,2,"倍（相对起点）",gold)

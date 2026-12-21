@@ -1,0 +1,38 @@
+500变250，为什么翻倍？
+减小样品电阻
+整圈代表标准液的 Rₛ，金边一扇代表样品的 Rₓ。用500欧姆一扇量整圈，能量出2扇，换成250欧姆一扇就能量出4扇。每量出一扇，κₓ 就计入一份 κₛ，因此从0.200升到0.400西门子每米。
+===画面===
+const Rs=1000
+const Rx=500-250*t
+const ratio=Rs/Rx
+const ks=0.100
+const step=2*pi/ratio
+const start=-pi/2
+const cx=298
+const cy=150
+const r=102
+oval(cx,cy,r,r,aqua,0.12)
+for(let i=0;i<96;i++){
+const a=start+2*pi*i/96
+const j=floor((a-start)/step)
+const shade=j==0?gold:j==1?blue:j==2?aqua:violet
+line(cx,cy,cx+r*cos(a),cy+r*sin(a),shade,7,0.31)
+}
+ring(cx,cy,r,blue,2)
+for(let i=0;i<4;i++){
+const a=start+i*step
+if(i<ratio){
+line(cx,cy,cx+r*cos(a),cy+r*sin(a),ink,2,0.8)
+}
+}
+const end=start+step
+const mid=start+step/2
+line(cx,cy,cx+r*cos(start),cy+r*sin(start),gold,3)
+line(cx,cy,cx+r*cos(end),cy+r*sin(end),gold,3)
+arc(cx,cy,112,start,end,gold,4)
+dot(cx,cy,4,ink)
+mark(cx+141*cos(mid),cy+104*sin(mid),"Rₓ",gold)
+line(159,98,197,111,muted,1)
+mark(139,93,"Rₛ",blue)
+meter("样品电阻",Rx,0,"Ω",gold)
+meter("样品电导率",ks*ratio,3,"S/m",blue)

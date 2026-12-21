@@ -1,0 +1,76 @@
+冷到零度，胎压表会降多少？
+容积不变
+容积缩小1%
+看轮胎|拖动滑条让轮胎降温，左侧表针随之回落，胎壁圈出的空间决定分子能去哪里。|\ln Q=N\ln(V/V_0)+C
+取斜率|右侧亮点沿降温轨迹左移，每一点的绝对压力都由该温度下配分函数的体积斜率求出。|p=k_BT\,\partial_V\ln Q=Nk_BT/V
+读表压|沿竖虚线找到当前温度，再沿横虚线读表压，收缩时同温度下的紫线更高。|p_g=p_1(T/T_1)(V_1/V)-p_{\rm atm}
+假设胎内气量与外界气压恒定，容积不变时降到零摄氏度，表压读二百一十六点八千帕，胎壁收缩幅度为放大示意。
+轮胎与胎压表
+温度与表压
+给轮胎降温
+===画面===
+const u=ease(t,0,0.9), temp=20*(1-u), tk=273.15+temp, frac=1-0.01*k*u, pg=340*tk/(293.15*frac)-100;
+const cx=119, cy=156+7*k*u, ry=86-7*k*u, gy=79, gx=243, needle=0.8*pi+1.4*pi*(pg-210)/35;
+const coldX=388, warmX=592, baseY=248, px=lerp(warmX,coldX,u), py=baseY-5.5*(pg-210), warmY=baseY-5.5*30;
+box(20,18,274,264,faint,0.09,18);
+box(348,18,272,264,faint,0.09,18);
+box(33,246,173,12,muted,0.24,5);
+line(34,246,205,246,muted,2,0.75);
+oval(cx,cy,83,ry,muted,0.68);
+oval(cx,cy,74,ry-9,faint);
+oval(cx,cy,69,ry-14,blue,0.33);
+for(let i=0;i<20;i++){
+const a=2*pi*i/20, b=a+0.07, outY=ry-2;
+line(cx+76*cos(a),cy+(outY-6)*sin(a),cx+81*cos(b),cy+outY*sin(b),ink,1.5,0.32);
+}
+for(let i=0;i<20;i++){
+const a=2*pi*i/20, w=2*pi*(i*0.37+(2.8+0.07*i)*u*(1-0.017*u)), r=53+11*sin(w), bx=cx+r*cos(a)+4*sin(w+1), by=cy+r*(ry-14)/72*sin(a)+4*cos(w+1);
+line(bx-5*cos(w),by+4*sin(w),bx,by,aqua,1,0.38);
+dot(bx,by,2,aqua,0.83);
+}
+if(k>0){
+arc(cx,156,86,3.98,5.43,violet,1.5,0.73);
+arrow(cx,54,cx,67+13*u,violet,2,0.85);
+}
+ring(cx,cy,36,ink,2,0.72);
+dot(cx,cy,33,muted);
+for(let i=0;i<5;i++){
+const a=2*pi*i/5;
+line(cx+10*cos(a),cy+10*sin(a),cx+26*cos(a+0.32),cy+26*sin(a+0.32),faint,6);
+}
+dot(cx,cy,9,ink,0.85);
+dot(cx,cy,4,faint);
+line(160,cy-16,174,cy-24,ink,4);
+line(174,cy-24,223,cy-24,muted,5);
+line(223,cy-24,243,114,muted,5);
+dot(gx,gy,40,muted);
+dot(gx,gy,36,faint);
+arc(gx,gy,29,0.8*pi,2.2*pi,blue,2,0.75);
+for(let i=0;i<8;i++){
+const a=0.8*pi+1.4*pi*i/7;
+line(gx+25*cos(a),gy+25*sin(a),gx+30*cos(a),gy+30*sin(a),ink,1.4,0.8);
+}
+const startNeedle=2*pi;
+line(gx,gy,gx+25*cos(startNeedle),gy+25*sin(startNeedle),ink,1.5,0.33);
+arrow(gx,gy,gx+25*cos(needle),gy+25*sin(needle),gold,2.5);
+dot(gx,gy,3.5,gold);
+for(let i=0;i<5;i++){
+const y=baseY-35*i;
+line(378,y,603,y,faint,1,0.65);
+}
+arrow(378,baseY,608,baseY,muted,1.6);
+arrow(378,baseY,378,48,muted,1.6);
+mark(600,268,"T",ink);
+mark(378,33,"p_g",ink);
+dash(warmX,warmY,warmX,baseY,muted,1,0.45);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, qa=340*(293.15-20*a)/293.15, qb=340*(293.15-20*b)/293.15, xa=lerp(warmX,coldX,a), xb=lerp(warmX,coldX,b);
+line(xa,baseY-5.5*(qa-310),xb,baseY-5.5*(qb-310),blue,k===0&&a<u?3:1.5,k===0?0.9:0.42);
+line(xa,baseY-5.5*(qa/(1-0.01*a)-310),xb,baseY-5.5*(qb/(1-0.01*b)-310),violet,k===1&&a<u?3:1.5,k===1?0.93:0.38);
+}
+dash(px,py,px,baseY,gold,1,0.72);
+dash(378,py,px,py,gold,1,0.72);
+ring(warmX,warmY,5,ink,1.5,0.85);
+dot(px,py,4.5,gold);
+meter("胎温",temp,1,"°C",blue);
+meter("表压",pg,1,"kPa",gold);

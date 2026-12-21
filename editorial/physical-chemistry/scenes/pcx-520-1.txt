@@ -1,0 +1,32 @@
+两个电子是怎么数出来的？
+拆开水和氧
+示意中，红圆片代表氧，小灰圆代表氢，不画化学键。拖动时，水里的两个氢分开，各跟一枚氧组成OH⁻。右侧两个紫圈各记一份负电，对应2OH⁻，所以左侧必须补进2e⁻。下方两枚银和留下的氧合起来，正是Ag₂O。
+===画面===
+const p=ease(t,0,1);
+const ox=lerp(172,447,p);
+const oy=lerp(177,101,p);
+const hx=lerp(331,447,p);
+const hy=lerp(79,76,p);
+const ex=lerp(67,143,p);
+dash(215,145,415,145,faint,2);
+arrow(242,145,386,145,muted,2);
+oval(170,225,100,17,faint);
+dot(130,210,24,muted);
+dot(207,210,24,muted);
+dot(170,245,14,red);
+dot(ox,oy,14,red);
+dot(331,105,14,red);
+dot(311,79,7,ink);
+dot(hx,hy,7,ink);
+ring(331,105,38,violet,2,p);
+ring(447,101,38,violet,2,p);
+mark(331,157,"−",violet);
+mark(447,157,"−",violet);
+arrow(66,111,143,111,violet,2);
+dot(ex,99,5,violet);
+dot(ex,123,5,violet);
+mark(99,65,"2e⁻",violet);
+mark(170,281,"Ag",ink);
+mark(390,44,"OH⁻",violet);
+meter("拆分进度",100*p,0,"%",gold);
+meter("所需电子",2,0,"个",violet);

@@ -1,0 +1,35 @@
+阴极下移，间距怎么变？
+拉开两极夹子
+示意中，虚线保留两极的平衡位置。右边青夹加上−0.10伏的ηc，便沿红箭头下移，左边蓝夹加上+0.20伏的ηa，便上移。金色量尺原来跨1.20伏，两头各延长一截后就跨1.50伏。
+===画面===
+const ya0=64
+const yc0=232
+const ea=0.20*t
+const ec=-0.10*t
+const ya=ya0-140*ea
+const yc=yc0-140*ec
+box(286,29,68,242,faint,1,6)
+line(320,32,320,268,muted,2)
+for(let i=0;i<17;i++){
+const y=36+14*i
+line(320-(i%4==0?12:6),y,320+(i%4==0?12:6),y,muted,1)
+}
+dash(139,ya0,527,ya0,muted,1)
+dash(139,yc0,527,yc0,muted,1)
+line(184,ya,286,ya,blue,3)
+line(354,yc,456,yc,aqua,3)
+box(172,ya-8,48,16,blue,1,4)
+box(420,yc-8,48,16,aqua,1,4)
+mark(151,ya,"a",blue)
+mark(490,yc,"c",aqua)
+if(t>0){
+arrow(241,ya0,241,ya,blue,2)
+arrow(399,yc0,399,yc,red,2)
+}
+mark(241,99,"ηₐ",blue)
+mark(399,198,"η꜀",red)
+line(538,ya,538,yc,gold,4)
+line(526,ya,550,ya,gold,2)
+line(526,yc,550,yc,gold,2)
+meter("阳极超电势",ea,2,"V",blue)
+meter("阴极超电势",ec,2,"V",red)

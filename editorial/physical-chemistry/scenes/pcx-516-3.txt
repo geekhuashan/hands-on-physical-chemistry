@@ -1,0 +1,32 @@
+同一格电荷要补多少气？
+降低利用率
+气筒按入口摩尔数示意，青色段表示被利用的等效甲烷量。利用率从80%降到50%，这段始终是0.100摩尔，才能维持77188库仑。总长却从0.125增至0.200摩尔，蓝虚线外多出0.075摩尔，正好多六成。
+===画面===
+const eta=lerp(0.8,0.5,t);
+const n=77188/(8*96485*eta);
+const end=100+2200*n;
+const used=100+2200*eta*n;
+frame(100,85,end-100,120,ink,2)
+for(let i=0;i<32;i++){
+const x=104+(end-108)*i/31;
+line(x,90,x,200,x<used?aqua:gold,3,0.35)
+}
+line(used,85,used,205,aqua,3)
+line(end,78,end,212,ink,5)
+line(end,145,min(605,end+55),145,ink,5)
+line(min(605,end+55),125,min(605,end+55),165,ink,4)
+line(65,120,100,120,blue,3)
+line(65,170,100,170,blue,3)
+arrow(45,145,90,145,blue,3)
+dash(375,65,375,229,blue,2)
+line(100,240,end,240,muted,2)
+line(100,234,100,246,muted,2)
+line(end,234,end,246,muted,2)
+line(100,55,used,55,aqua,2)
+line(100,49,100,61,aqua,2)
+line(used,49,used,61,aqua,2)
+mark(210,32,"ηn",aqua)
+mark((100+end)/2,269,"n",ink)
+mark(375,42,"n₀",blue)
+meter("利用率",eta*100,0,"%",aqua)
+meter("入口甲烷",n,3,"mol",gold)

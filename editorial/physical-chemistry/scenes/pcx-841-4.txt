@@ -1,0 +1,35 @@
+为什么惯量加倍，间隔减半？
+增大转动惯量
+金箭头从下一级指到上一级，长度就是相减得到的ΔEⱼ。三段共用ℏ²/I，分别乘1、2、3。把I从1.00增到2.00倍10⁻⁴⁶千克平方米，顶段就从3.34降到1.67倍10⁻²²焦耳。
+===画面===
+const ratio=1+t
+const inertia=ratio*1e-46
+const hbar=1.055e-34
+const gap=hbar*hbar/inertia
+const step=30*gap/1e-22
+const y0=253
+const y1=y0-step
+const y2=y0-3*step
+const y3=y0-6*step
+dash(130,y0,538,y0,muted,1)
+line(155,y0,270,y0,blue,4)
+line(225,y1,340,y1,blue,4)
+line(295,y2,410,y2,blue,4)
+line(365,y3,480,y3,blue,4)
+dash(270,y0,296,y0,muted,1)
+dash(340,y1,366,y1,muted,1)
+dash(410,y2,436,y2,muted,1)
+arrow(296,y0,296,y1,gold,3)
+arrow(366,y1,366,y2,gold,3)
+arrow(436,y2,436,y3,gold,3)
+dot(155,y0,5,blue)
+dot(225,y1,5,blue)
+dot(295,y2,5,blue)
+dot(365,y3,5,blue)
+mark(195,y0-18,"E₀",ink)
+mark(265,y1-18,"E₁",ink)
+mark(335,y2-18,"E₂",ink)
+mark(395,y3-20,"E₃",ink)
+mark(493,(y2+y3)/2,"ΔE₂",gold)
+meter("转动惯量",ratio,2,"10⁻⁴⁶ kg·m²",blue)
+meter("第三级差",3*gap/1e-22,2,"10⁻²² J",gold)

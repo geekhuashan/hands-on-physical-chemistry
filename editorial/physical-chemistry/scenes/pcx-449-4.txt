@@ -1,0 +1,34 @@
+多开一点钠门，停点挪多远？
+增大钠电导
+金色刻线是分式算出的Vₘ。钠电导为1纳西门子时，分子是负360加60皮安，除以5纳西门子，落在负60毫伏的灰色旧刻线。拨到2时，分子变成负240皮安，除以6，金线就向钠端挪20毫伏。
+===画面===
+const g=1+t
+const v=(-360+60*g)/(4+g)
+const x=100+3*(v+90)
+const old=190
+const next=250
+box(76,128,498,68,faint,0.52,10)
+frame(76,128,498,68,muted,1,0.65,10)
+for(let i=0;i<16;i++){
+const tick=100+30*i
+line(tick,129,tick,141+(i%3==0?9:0),muted,1)
+}
+line(100,151,100,189,blue,3)
+line(550,151,550,189,violet,3)
+dash(old,121,old,228,muted,2)
+dash(next,148,next,228,muted,1)
+line(x,95,x,185,gold,3)
+line(x-12,89,x+12,89,gold,3)
+line(x-12,89,x,108,gold,3)
+line(x+12,89,x,108,gold,3)
+line(100,174,x,174,blue,4)
+line(x,174,550,174,violet,4)
+dot(x,174,6,gold)
+line(old,221,next,221,muted,2)
+line(old,221,x,221,gold,4)
+dot(x,221,4,gold)
+mark(x,60,"Vₘ",gold)
+mark(100,225,"Eₖ",blue)
+mark(550,225,"Eₙₐ",violet)
+meter("钠电导",g,2,"nS",violet)
+meter("膜电位",v,1,"mV",gold)

@@ -1,0 +1,33 @@
+一百克水能带出多少油？
+增加接水量
+接瓶剖面用色带面积示意质量，金带和蓝带一样宽，厚度比就是质量比。把154乘0.7，再除以18乘100.6，得到约0.0595。蓝带累到100克时，金带就对应约5.95克。
+===画面===
+const mB=25+75*t
+const ratio=(154*0.7)/(18*100.6)
+const mA=mB*ratio
+const base=250
+const hB=1.45*mB
+const hA=1.45*mA
+const y=base-hB
+const surface=y-hA
+frame(106,80,381,183,muted,2,1,12)
+box(119,y,355,hB,blue,0.28)
+box(119,surface,355,hA,gold,0.87)
+line(119,base,474,base,muted,2)
+line(119,y,474,y,blue,1.4,0.7)
+line(119,surface,474,surface,gold,2)
+for(let i=0;i<5;i++){
+const tick=base-36.25*i
+line(90,tick,106,tick,muted,1.4)
+}
+dash(474,105,503,105,muted,1.5)
+line(488,surface,511,surface-24,gold,1.5)
+line(511,surface-24,544,surface-24,gold,1.5)
+mark(571,surface-24,"mₐᵛ",gold)
+line(487,(y+base)/2,544,(y+base)/2,blue,1.5)
+mark(571,(y+base)/2,"mᵦᵛ",blue)
+line(274,36,274,62,muted,3)
+line(319,36,319,62,muted,3)
+line(274,62,319,62,muted,2)
+meter("接到的水",mB,1,"g",blue)
+meter("带出的油",mA,2,"g",gold)

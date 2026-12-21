@@ -1,0 +1,29 @@
+为什么每一段都少走一点？
+延长等待时间
+红线量的是b(t)离平衡线bₑ还差多少。沿用后面的演算设定，拖到25分钟，指数是−1，红线就只剩起初的约37%。再过同样久，仍乘同一个比例，可这次是从更短的红线上截去一段，所以涨得更少。
+===画面===
+const minutes=50*t
+const remaining=exp(-0.04*minutes)
+const x=92+460*t
+const y=240-174*(1-remaining)
+line(92,246,92,43,muted,2)
+line(87,240,575,240,muted,2)
+dash(92,66,568,66,muted,2)
+dash(322,240,322,66,faint,1)
+dash(552,240,552,66,faint,1)
+for(let i=0;i<50;i++){
+const x1=92+9.2*i
+const x2=x1+9.2
+const y1=66+174*exp(-0.04*i)
+const y2=66+174*exp(-0.04*(i+1))
+line(x1,y1,x2,y2,aqua,3)
+}
+dash(x,y,x,240,muted,1)
+line(x,66,x,y,red,3)
+line(x-5,66,x+5,66,red,2)
+dot(x,y,6,gold)
+mark(65,48,"b",ink)
+mark(591,66,"bₑ",muted)
+mark(589,254,"t",ink)
+meter("等待时间",minutes,1,"min",blue)
+meter("剩余差距",100*remaining,1,"%",red)

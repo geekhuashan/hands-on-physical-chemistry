@@ -1,0 +1,34 @@
+怎样把湿度换成压力？
+提高罐口湿度
+把圆盘整圈看成298 K下的饱和水汽分压3.17 kPa，青色扇面占几成，就取它的几成。湿度从20%升到40%，分压由0.634升到1.268 kPa。金色边界约在25%，青色扇面越过它，就越过了p_d约0.788 kPa。
+===画面===
+const h=0.2+0.2*t;
+const p=3.17*h;
+const pd=100*exp(-24000/(2*8.314*298));
+const hd=pd/3.17;
+const a0=-pi/2;
+const a=a0+2*pi*h;
+const ad=a0+2*pi*hd;
+const cx=310;
+const cy=150;
+const rr=108;
+for(let i=0;i<80;i++){
+const b=a0+2*pi*h*(i+0.5)/80;
+line(cx,cy,cx+rr*cos(b),cy+rr*sin(b),aqua,3,0.42);
+}
+ring(cx,cy,rr,muted,2);
+for(let i=0;i<20;i++){
+const b=a0+2*pi*i/20;
+line(cx+112*cos(b),cy+112*sin(b),cx+119*cos(b),cy+119*sin(b),faint,2);
+}
+line(cx,cy,cx,cy-rr,muted,2);
+dash(cx,cy,cx+126*cos(ad),cy+126*sin(ad),gold,3);
+line(cx,cy,cx+rr*cos(a),cy+rr*sin(a),aqua,4);
+dot(cx+rr*cos(a),cy+rr*sin(a),6,aqua);
+dot(cx,cy,5,ink);
+arc(cx,cy,rr,a0,a,aqua,4);
+mark(310,25,"p*",muted);
+mark(cx+153*cos(ad),cy+153*sin(ad),"p_d",gold);
+mark(310,285,"p_w",aqua);
+meter("相对湿度",100*h,0,"%",aqua);
+meter("水汽分压",p,3,"kPa",blue);

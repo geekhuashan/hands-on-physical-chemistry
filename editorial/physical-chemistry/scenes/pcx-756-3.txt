@@ -1,0 +1,36 @@
+补圆减去换帽，怎么剩个平方？
+减小润湿角
+把共同因子看成整张方纸。右下紫角边长是 c，也就是 cos θ。扣掉紫角，剩下补圆的 1−c²。再扣掉两块红长方形，每块都是 c 乘 1−c。到六十度，金色正方形的边剩一半，面积就只剩四分之一。
+===画面===
+const c = cos((90-30*t)*pi/180)
+const x = 201
+const y = 40
+const s = 220
+const w = s*(1-c)
+const b = s*c
+const rx = x+w
+const by = y+w
+box(x,y,w,w,gold,0.48)
+frame(x,y,s,s,ink,2)
+if(b>0.01){
+box(rx,y,b,w,red,0.27)
+box(x,by,w,b,red,0.27)
+box(rx,by,b,b,violet,0.35)
+line(rx,y,rx,y+s,ink,1.5)
+line(x,by,x+s,by,ink,1.5)
+}
+line(x,29,rx,29,gold,2)
+line(x,25,x,33,gold,2)
+line(rx,25,rx,33,gold,2)
+mark(164,y+w/2,"1−c",ink)
+line(190,y,190,by,gold,2)
+line(186,y,194,y,gold,2)
+line(186,by,194,by,gold,2)
+if(b>14){
+line(432,by,432,y+s,violet,2)
+line(428,by,436,by,violet,2)
+line(428,y+s,436,y+s,violet,2)
+mark(451,by+b/2,"c",violet)
+}
+meter("补圆因子",1-c*c,2,"",blue)
+meter("进水能量",20*pi*pow(1-c,2),1,"fJ",gold)

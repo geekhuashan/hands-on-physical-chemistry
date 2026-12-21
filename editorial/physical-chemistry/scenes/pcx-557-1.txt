@@ -1,0 +1,33 @@
+有进账，B怎么还会少？
+推进反应
+蓝箭头和红箭头的长度分别对应k₁c_A和k₂c_B。起初金槽是空的，红箭头长度为零。拖到3.47分钟附近，两支箭头一样长。再往后，出得比进得快，上方的净变化箭头转向下，dc_B/dt就为负。
+===画面===
+const minutes=7*t
+const a=100*exp(-0.20*minutes)
+const b=100*(exp(-0.20*minutes)-exp(-0.40*minutes))
+const c=100-a-b
+const inflow=0.20*a
+const outflow=0.40*b
+const net=inflow-outflow
+const tip=96-2.8*net
+box(47,245-1.12*a,92,1.12*a,blue,0.32)
+box(274,245-1.12*b,92,1.12*b,gold,0.55)
+box(501,245-1.12*c,92,1.12*c,aqua,0.36)
+frame(46,128,94,118,ink,2,0.9,2)
+frame(273,128,94,118,ink,2,0.9,2)
+frame(500,128,94,118,ink,2,0.9,2)
+dash(155,184,257,184,muted,1,0.55)
+dash(382,184,484,184,muted,1,0.55)
+arrow(155,184,155+4.7*inflow,184,blue,4)
+if(outflow>0.2){
+arrow(382,184,382+4.7*outflow,184,red,4)
+}
+dash(292,96,348,96,muted,1,0.65)
+if(abs(net)>0.12){
+arrow(320,96,320,tip,net>0?gold:red,3)
+}
+mark(93,268,"A",ink)
+mark(320,268,"B",ink)
+mark(547,268,"C",ink)
+meter("净生成速率",net,2,"μmol/(L·min)",gold)
+meter("香味浓度",b,2,"μmol/L",gold)

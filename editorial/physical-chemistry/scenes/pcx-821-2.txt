@@ -1,0 +1,31 @@
+光子的能量先花到哪里？
+增加入射能量
+斜坡示意电子需要克服的束缚。蓝箭头表示固定为4.20电子伏特的逸出功W，青箭头表示最大初动能。光子能量从4.50增至6.00电子伏特，扣除逸出功后，最大初动能从0.30增至1.80电子伏特。
+===画面===
+const W=4.2;
+const energy=4.5+1.5*t;
+const kinetic=energy-W;
+const x=145+350*t;
+const climb=clip((x-190)/200);
+const y=235-135*climb;
+line(70,255,570,255,faint,1);
+line(75,235,190,235,ink,3);
+line(190,235,390,100,ink,3);
+line(390,100,565,100,ink,3);
+for(let i=0;i<12;i++){
+const u=i/12;
+line(190+200*u,240-135*u,201+200*u,247-135*u,muted,1,0.5);
+}
+dash(82,100,370,100,muted,1);
+arrow(105,235,105,100,blue,3);
+mark(70,167,"W",blue);
+arrow(450,100,450,100-kinetic*30,aqua,3);
+mark(495,55,"Eₖ",aqua);
+dot(x,y-9,8,gold);
+ring(x,y-9,12,gold,1,0.35);
+const slope=x>190?x<390?-135/200:0:0;
+arrow(x-28,226-135*clip((x-28-190)/200),x-14,226-135*clip((x-28-190)/200)+14*slope,gold,2);
+mark(244,48,"hν",gold);
+line(278,51,320,71,gold,1);
+meter("光子能量",energy,2,"eV",gold);
+meter("最大动能",kinetic,2,"eV",aqua);

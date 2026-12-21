@@ -1,0 +1,38 @@
+紫段减半，总共少多少？
+调低负离子迁移率
+蓝层和紫层的高度分别代表正、负离子的迁移率，共同的宽度代表固定的乘数Fcℰ。负离子迁移率减半时，蓝层高度固定，紫层高度减半，金点相对底边的高度和总电流密度都减少四分之一。
+===画面===
+const positive = 5e-8
+const negative = positive*(1-0.5*t)
+const total = positive+negative
+const current = 96485*1*10*total
+const base = 224
+const join = 146
+const top = join-78*negative/positive
+const initial = 68
+dash(166,initial,472,initial,muted,2,0.7)
+dash(166,initial,166,join,muted,1,0.6)
+dash(454,initial,454,join,muted,1,0.6)
+box(166,join,288,78,blue,0.23)
+box(166,top,288,join-top,violet,0.24)
+frame(166,join,288,78,blue,2)
+frame(166,top,288,join-top,violet,2)
+line(149,join,160,join,blue,2)
+line(149,base,160,base,blue,2)
+line(149,top,149,join,violet,2)
+line(149,join,149,base,blue,2)
+line(149,top,160,top,violet,2)
+mark(121,(top+join)/2,"u₋",violet)
+mark(121,(join+base)/2,"u₊",blue)
+line(166,245,454,245,ink,2)
+line(166,240,166,250,ink,2)
+line(454,240,454,250,ink,2)
+mark(310,268,"Fcℰ",ink)
+if(top-initial>8){
+arrow(533,initial,533,top,red,2)
+}
+line(454,top,476,top,gold,2)
+dot(476,top,6,gold)
+mark(499,top,"j",ink)
+meter("迁移率之和",1e4*total,5,"cm²/(V·s)",violet)
+meter("总电流密度",current,4,"A/m²",blue)

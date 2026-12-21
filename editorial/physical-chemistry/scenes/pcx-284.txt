@@ -1,0 +1,74 @@
+水珠变蒸气，平衡账差多少？
+饱和气相
+半饱和气相
+看水珠|两滴水沿向上箭头逐渐变成青色水汽，盒内湿度由按钮维持，先用饱和压除以标准压。|K_{\mathrm{vap}}=\frac{3.17}{100}
+接汽化|金线随汽化量向右上方延伸，每摩尔水增加同一笔标准自由能，两滴合计代表两摩尔水。|\Delta G^\circ=-xRT\ln K_{\mathrm{vap}}
+合账本|终点金线读出约十七点一千焦，青线再计入湿度修正，饱和归零，半饱和则落到零线下方。|\frac{K_g}{K_l}=(0.0317)^2\approx0.00100
+示意将两摩尔水画成两滴，假设298开尔文且外界维持湿度，纯液水活度取一，饱和压取3.17千帕，能量按每摩尔反应计。
+两滴水的汽化
+汽化自由能账
+逐渐汽化水滴
+===画面===
+const u=ease(t,0.03,0.88), x=2*u, rh=k===0?1:0.5;
+const rt=8.314*298/1000, gs=-x*rt*log(0.0317), gc=x*rt*log(0.0317*rh), gn=x*rt*log(rh);
+const px=376+222*u, sy=168-5.5*gs, cy=168-5.5*gc, ny=168-5.5*gn;
+frame(34,38,244,225,muted,3,1,14);
+box(40,44,232,211,blue,0.045,10);
+box(28,29,256,14,muted,0.8,5);
+line(49,49,49,245,ink,1,0.22);
+line(262,49,262,245,ink,1,0.15);
+line(44,249,268,249,muted,3);
+for(let i=0;i<7;i++){
+line(268,66+i*25,276,66+i*25,muted,1);
+}
+dash(52,182,258,182,faint,1);
+arrow(94,188,94,123,aqua,2,0.35+0.65*u);
+arrow(217,188,217,123,aqua,2,0.35+0.65*u);
+oval(94,241,39,6,muted,0.2);
+oval(217,241,39,6,muted,0.2);
+arc(94,238,30,pi,2*pi,muted,2,0.6);
+line(64,238,124,238,muted,2,0.6);
+arc(217,238,30,pi,2*pi,muted,2,0.6);
+line(187,238,247,238,muted,2,0.6);
+const rr=28*pow(max(0,1-u),1/3);
+if(rr>0.1){
+oval(94,237-0.6*rr,rr,0.8*rr,blue,0.9);
+oval(217,237-0.6*rr,rr,0.8*rr,blue,0.9);
+arc(94,237-0.6*rr,rr*0.65,3.6,4.7,ink,2,0.65);
+arc(217,237-0.6*rr,rr*0.65,3.6,4.7,ink,2,0.65);
+}
+for(let i=0;i<20;i++){
+const side=i<10?94:217, j=i<10?i:i-10, q=clip(10*u-j), spread=sin(i*2.4)*30;
+const vx=side+spread*q, vy=222-q*(83+(j%5)*19);
+dot(vx,vy,3,aqua,q);
+}
+for(let i=0;i<12;i++){
+const bx=61+(i%4)*60, by=65+floor(i/4)*36, vis=k===0?0.42:(i%2===0?0.42:0.06);
+ring(bx+4*sin(u*pi*2+i),by+3*cos(u*pi*2+i),3,aqua,1.5,vis);
+}
+line(376,65,376,274,muted,2);
+arrow(376,168,611,168,muted,2);
+mark(366,43,"G",ink);
+mark(610,190,"x",ink);
+for(let i=0;i<4;i++){
+line(376,84+i*52,602,84+i*52,faint,1,0.5);
+}
+dash(598,67,598,268,faint,1);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, ga=-2*a*rt*log(0.0317), gb=-2*b*rt*log(0.0317);
+line(376+222*a,168-5.5*ga,376+222*b,168-5.5*gb,gold,1,0.16);
+if(a<u){
+const c=min(b,u), gend=-2*c*rt*log(0.0317);
+line(376+222*a,168-5.5*ga,376+222*c,168-5.5*gend,gold,3);
+line(376+222*a,168-11*a*rt*log(0.0317*rh),376+222*c,168-11*c*rt*log(0.0317*rh),violet,2);
+line(376+222*a,168-11*a*rt*log(rh),376+222*c,168-11*c*rt*log(rh),aqua,3);
+}
+}
+dash(px,sy,px,cy,muted,1,0.6);
+arrow(px,sy,px,ny,violet,2,0.55);
+dot(376,168,4,ink);
+dot(px,sy,5,gold);
+dot(px,cy,4,violet);
+dot(px,ny,5,aqua);
+meter("汽化标准",gs,2,"kJ/mol",gold);
+meter("净变化",gn,2,"kJ/mol",aqua);

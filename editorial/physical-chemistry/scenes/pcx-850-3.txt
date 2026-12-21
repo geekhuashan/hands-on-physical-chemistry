@@ -1,0 +1,36 @@
+频率高了，波峰为何更近？
+切换起始层
+这段真空路程固定为2微米，光走完它所用的时间也固定。初态从第3层换到第4层，同一段里从约3.05个周期变成4.11个。青色括号量的是一个周期占的距离λ，周期排得越密，括号就越短。
+===画面===
+const n=3+min(3,floor(4*t))
+const inv=1.0968e7*(1/4-1/(n*n))
+const wavelength=1/inv
+const cycles=2e-6*inv
+const left=72
+const right=578
+const mid=138
+const period=(right-left)/cycles
+const end=left+period
+line(left,204,left,59,muted,2)
+arrow(left,mid,603,mid,muted,2)
+dash(left,91,right,91,faint,1)
+dash(left,185,right,185,faint,1)
+mark(48,67,"ℰ",muted)
+mark(601,160,"x",muted)
+for(let i=0;i<100;i++){
+const x1=lerp(left,right,i/100)
+const x2=lerp(left,right,(i+1)/100)
+line(x1,mid-47*cos(2*pi*cycles*i/100),x2,mid-47*cos(2*pi*cycles*(i+1)/100),blue,2.5)
+}
+dot(left,91,4,aqua)
+dot(end,91,4,aqua)
+dash(end,99,end,212,aqua,1)
+line(left,212,end,212,aqua,3)
+line(left,206,left,218,aqua,2)
+line(end,206,end,218,aqua,2)
+mark((left+end)/2,237,"λ",aqua)
+line(left,261,right,261,muted,2)
+line(left,254,left,268,muted,2)
+line(right,254,right,268,muted,2)
+meter("周期数",cycles,2,"",blue)
+meter("波长",wavelength*1e9,0,"nm",aqua)

@@ -1,0 +1,37 @@
+为什么每对只差半波长？
+减轻足球
+缝里两个蓝点相隔L的一半。沿同一出射方向，左路要多走金色一截，长度是两点间距乘sinθ。整缝的程差取λ，这一对就只差λ的一半，波峰正好遇波谷。图中角度和程差均放大示意。
+===画面===
+const ratio=1+9*t
+const lambda=6.63*ratio/8.6
+const s=0.045*ratio
+const c=sqrt(1-s*s)
+const y=211
+const left=219
+const right=399
+const extra=(right-left)*s
+const px=left+s*extra
+const py=y-c*extra
+box(48,205,81,12,ink,0.85,2)
+box(489,205,103,12,ink,0.85,2)
+line(129,y,489,y,muted,1)
+for(let i=0;i<12;i++){
+dot(144+30*i,y,2,muted)
+}
+dash(left,y,left,56,muted,1)
+dash(px,py,right,y,violet,1.5)
+arrow(left,y,left+154*s,y-154*c,aqua,2.5)
+arrow(right,y,right+154*s,y-154*c,aqua,2.5)
+line(left,y,px,py,gold,4)
+dot(px,py,3,gold)
+dot(left,y,4,blue)
+dot(right,y,4,blue)
+arc(left,y,100,-pi/2,-pi/2+asin(s),violet,2)
+mark(left+100*s+22,99,"θ",violet)
+mark(left-37,py-9,"λ/2",gold)
+line(129,246,489,246,blue,2)
+line(129,240,129,252,blue,2)
+line(489,240,489,252,blue,2)
+mark(309,271,"L",blue)
+meter("正弦",lambda,1,"10⁻³⁵",violet)
+meter("配对程差",lambda/2,1,"10⁻³⁵ m",gold)

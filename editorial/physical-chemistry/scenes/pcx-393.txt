@@ -1,0 +1,63 @@
+一层盐水能抵掉多少正电荷？
+半径2纳米
+半径4纳米
+圈出薄壳|青绿水域中金色圆环向外推，中央正离子留在原位，先读出薄壳内侧半径。|r=0.5\to2.0\,\mathrm{nm}\ \text{或}\ 4.0\,\mathrm{nm}
+薄层记账|右侧曲线随半径平方上升，金色窄条用当前高度乘厚度，给出该层电荷大小。|\mathrm dQ=4\pi r^2\rho\,\mathrm dr
+读出负电|圆环停在所选半径，右侧窄条同步停住，半径加倍使同厚薄壳的负电荷约增至四倍。|\mathrm dQ/e\approx-0.063,\,-0.25
+假设扫描区域密度恒为负二百万库仑每立方米，壳厚0.10纳米，半径2纳米时约负0.063个元电荷，图形放大示意。
+正离子与薄壳
+薄壳电荷大小
+向外推薄壳
+===画面===
+const u=ease(t,0,0.9), endR=k===0?2:4, r=lerp(0.5,endR,u), dr=0.1;
+const rho=-2e6, elementary=1.60e-19, dq=4*pi*r*r*dr*1e-27*rho, magnitude=-dq/elementary;
+const cx=156, cy=150, scale=23, radius=r*scale, outer=(r+dr)*scale;
+const gx=370, gy=250, sx=54, sy=11.5, px=gx+sx*r, py=gy-sy*r*r;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(37,40,238,220,aqua,0.07,16);
+line(37,40,37,245,muted,3);
+line(275,40,275,245,muted,3);
+arc(52,245,15,pi/2,pi,muted,3);
+arc(260,245,15,0,pi/2,muted,3);
+line(52,260,260,260,muted,3);
+line(39,56,273,56,aqua,2,0.6);
+for(let i=0;i<6;i++){
+const yy=78+i*29;
+line(39,yy,46,yy,muted,1,0.6);
+}
+ring(cx,cy,11.5,muted,1,0.45);
+dash(cx,cy,cx+radius,cy,muted,1,0.8);
+ring(cx,cy,radius,gold,2,1);
+ring(cx,cy,outer,gold,2,0.65);
+arc(cx,cy,(radius+outer)/2,0,2*pi,aqua,outer-radius,0.6);
+for(let i=0;i<12;i++){
+const angle=2*pi*i/12+0.35*u, rr=(radius+outer)/2;
+const xx=cx+rr*cos(angle), yy=cy+rr*sin(angle);
+line(xx-2,yy,xx+2,yy,aqua,1.5,0.7);
+}
+dot(cx,cy,10,red);
+line(cx-5,cy,cx+5,cy,ink,2);
+line(cx,cy-5,cx,cy+5,ink,2);
+arrow(cx+radius+5,cy-7,cx+radius+15,cy-7,gold,2,1-u*0.6);
+mark(cx+radius/2,cy+17,"r",ink);
+for(let i=0;i<4;i++){
+const yy=gy-sy*4*(i+1);
+line(gx,yy,608,yy,faint,1,0.5);
+}
+arrow(gx,gy,610,gy,muted,2);
+arrow(gx,gy,gx,29,muted,2);
+mark(609,270,"r",ink);
+mark(359,28,"|dQ/dr|",ink);
+for(let i=0;i<80;i++){
+const a=4.2*i/80, b=4.2*(i+1)/80;
+line(gx+sx*a,gy-sy*a*a,gx+sx*b,gy-sy*b*b,blue,2.5,0.7);
+}
+box(px,py,sx*dr,gy-py,gold,0.4);
+frame(px,py,sx*dr,gy-py,gold,1.5);
+dash(gx,py,px,py,muted,1,0.8);
+dash(px,py,px,gy,muted,1,0.8);
+dot(gx+sx*0.5,gy-sy*0.25,3,muted,0.8);
+dot(px,py,5,gold);
+meter("半径",r,2,"nm",gold);
+meter("薄壳电荷",dq/elementary,3,"e",aqua);

@@ -1,0 +1,28 @@
+汤放的热都去哪儿了？
+推进传热
+蓝箭头从汤中指向交接点，红箭头接着指向针尖。两支箭头等长，表示汤放出和探针吸收的热量大小相等。滑块从已经传热的状态开始，拖到末端，两边的热量绝对值都约为76.4焦耳，一负一正，和为零。
+===画面===
+const q = (0.25+0.75*t)*40*42*2/44
+const reach = 34+q*1.25
+const joint = 377-reach*sqrt(0.96)
+const jointY = 175+reach*0.2
+oval(253,224,203,38,faint)
+oval(253,205,203,45,muted,0.32)
+oval(253,193,203,47,ink)
+oval(253,191,197,42,gold,0.48)
+arc(126,186,35,0.35,2.45,gold,2,0.9)
+arc(165,198,23,0.2,2.35,gold,2,0.8)
+line(449,207,594,233,ink,17)
+line(449,203,594,229,muted,10)
+line(525,65,377,177,ink,18)
+line(525,63,377,175,muted,12)
+line(520,64,376,174,blue,5,0.65)
+box(509,37,82,31,ink,1,8)
+box(521,44,56,16,faint,1,4)
+arrow(joint-reach,jointY,joint,jointY,blue,5)
+arrow(joint,jointY,377,175,red,5)
+dot(joint,jointY,5,ink)
+mark(171,126,"−Q",blue)
+mark(385,82,"+Q",red)
+meter("汤放热",-q,1,"J",blue)
+meter("针吸热",q,1,"J",red)

@@ -1,0 +1,74 @@
+电压相同，材料减半能少做多少功？
+反应量1毫摩尔
+反应量半毫摩尔
+看电池|沿上方导线看电子流向，左侧锌片逐渐变薄，右侧铜片逐渐增厚，反应量随拖动增加。|q=zF\xi
+接上电功|右侧青色水平线保持同一高度，金色竖线向右扫过，每一小条面积都对应一份输出电功。|\mathrm dW=E\,\mathrm dq
+累计上限|观察青色面积随电荷累积，对照两种存量的终点，材料减半时最大电功也随之减半。|W_{\max}=Eq=2F E\xi
+假设恒温恒压、可逆且电动势恒为1.1伏，反应1毫摩尔对应192.97库仑与212.3焦耳，粒子及电极变化均为示意。
+锌铜教学电池
+电荷与电功
+逐渐推进反应
+===画面===
+const u=ease(t,0,0.9), amount=k===0?1:0.5, progress=amount*u;
+const charge=192.97*progress, work=1.1*charge, gx=378+216*progress, gy=83;
+const zinc=24-12*progress, copper=12+12*progress;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(43,111,102,139,blue,0.12,6);
+box(153,111,102,139,aqua,0.12,6);
+frame(39,99,110,157,ink,2,1,7);
+frame(149,99,110,157,ink,2,1,7);
+line(44,123,144,123,blue,2,0.8);
+line(154,123,254,123,aqua,2,0.8);
+box(145,111,8,139,muted,0.7,2);
+for(let i=0;i<9;i++){
+line(146,121+i*14,152,127+i*14,ink,1,0.6);
+}
+frame(67,91,26,140,muted,1,0.6,2);
+box(68,92,zinc,138,muted,1,2);
+box(211-copper/2,92,copper,138,gold,1,2);
+line(80,91,80,56,ink,3);
+line(80,56,139,56,ink,3);
+line(181,56,211,56,ink,3);
+line(211,56,211,91,ink,3);
+dot(160,56,23,gold,0.06+0.12*u);
+ring(160,56,20,ink,2);
+line(148,48,172,64,gold,2,0.4+0.6*u);
+line(148,64,172,48,gold,2,0.4+0.6*u);
+arrow(101,40,126,40,aqua,2,0.8);
+for(let i=0;i<4;i++){
+const phase=(i/4+u*1.8)-floor(i/4+u*1.8), ex=82+127*phase;
+dot(ex,56,3,aqua,0.9);
+}
+for(let i=0;i<8;i++){
+const px=52+(i%2===0?0:1)*53, py=141+floor(i/2)*25;
+ring(px+9*progress,py,3.5,blue,1.5,0.35+0.65*progress);
+dot(173+(i%2===0?0:1)*62,py,3.5,aqua,1-0.65*progress);
+}
+arrow(96,171,119,171,blue,2,0.3+0.7*u);
+arrow(180,196,199,196,gold,2,0.3+0.7*u);
+mark(80,271,"Zn",ink);
+mark(211,271,"Cu",ink);
+for(let i=0;i<5;i++){
+line(378,83+i*35,594,83+i*35,faint,1,0.5);
+line(378+i*54,66,378+i*54,223,faint,1,0.5);
+}
+box(378,83,max(0.01,216*progress),140,aqua,0.19);
+box(max(378,gx-5),83,max(0.01,min(5,gx-378)),140,gold,0.32);
+dash(594,83,594,223,muted,1,0.65);
+line(378,83,594,83,aqua,3);
+line(378,223,604,223,muted,2);
+arrow(378,223,378,50,muted,2);
+arrow(378,223,604,223,muted,2);
+for(let i=0;i<40;i++){
+const qa=progress*i/40, qb=progress*(i+1)/40;
+line(378+216*qa,gy,378+216*qb,gy,gold,3);
+}
+dash(gx,gy,gx,223,gold,2,0.9);
+dot(378,83,4,ink);
+ring(378+216*amount,83,6,aqua,2,0.85);
+dot(gx,gy,5,gold);
+mark(365,42,"E",ink);
+mark(604,244,"q",ink);
+meter("电荷",charge,2,"C",blue);
+meter("最大电功",work,1,"J",gold);

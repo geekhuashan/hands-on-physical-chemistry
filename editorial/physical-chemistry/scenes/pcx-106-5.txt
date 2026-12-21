@@ -1,0 +1,33 @@
+各半时为什么熵增最大？
+从各半调到两成
+金点是两份贡献之和。各半时，两种气体都扩两倍，合用ln2，得到5.76。氮气降到两成时，虽然它每摩尔的贡献变大，氧气那份却少得更多，金点沿曲线滑到4.16。
+===画面===
+const R = 8.314
+const x = 0.50-0.30*t
+const mix = -R*(x*log(x)+(1-x)*log(1-x))
+const peak = R*log(2)
+const base = 246
+const sx = 470
+const sy = 30
+const px = 85+sx*x
+const py = base-sy*mix
+dash(85,base-sy*peak,555,base-sy*peak,faint,1)
+dash(320,base,320,base-sy*peak,muted,1)
+arrow(85,base,580,base,muted,2)
+arrow(85,base,85,44,muted,2)
+mark(601,246,"x",muted)
+mark(49,46,"ΔS",muted)
+for(let i=0;i<100;i++){
+const a = i/100
+const b = (i+1)/100
+const sa = a==0 ? 0 : -R*(a*log(a)+(1-a)*log(1-a))
+const sb = b==1 ? 0 : -R*(b*log(b)+(1-b)*log(1-b))
+line(85+sx*a,base-sy*sa,85+sx*b,base-sy*sb,blue,3)
+}
+dash(px,py,px,base,gold,2)
+dash(85,py,px,py,gold,1)
+ring(320,base-sy*peak,10,blue,2)
+dot(px,py,6,gold)
+mark(320,271,"½",ink)
+meter("氮摩尔分数",x,2,"无量纲",blue)
+meter("混合熵增",mix,2,"J/K",gold)

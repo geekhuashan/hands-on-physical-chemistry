@@ -1,0 +1,32 @@
+同一天，铁面退了多深？
+加宽裸铁面
+蓝灰色是剩下的铁，红色是一天退去的等厚层，竖向放大。一天是 86400 秒，把 dh/dt 乘上这段时间，就得到红层的厚度 Δh。铁面从一平方厘米加宽到十平方厘米，同一份失铁摊开，厚度从约 3.18 微米降到 0.318 微米。
+===画面===
+const area = 1+9*t
+const width = 43*area
+const left = 298-width/2
+const right = 298+width/2
+const top = 112
+const rate = 0.05585*0.0001/(2*96485*7870*area*0.0001)
+const loss = rate*86400*1000000
+const depth = loss*24
+const surface = top+depth
+box(left,surface,width,241-surface,blue,0.19,2)
+frame(left,surface,width,241-surface,blue,2,0.9,2)
+box(left,top,width,depth,red,0.31)
+dash(left,top,right,top,red,2)
+line(left,surface,right,surface,ink,2)
+for(let i=0;i<14;i++){
+const x = left+width*(i+0.5)/14
+line(x,surface+12,x+min(8,width/30),surface+19,blue,1,0.53)
+}
+line(left,81,right,81,muted,2)
+line(left,75,left,89,muted,2)
+line(right,75,right,89,muted,2)
+mark(298,52,"A_a",ink)
+line(right+15,top,right+15,surface,red,2)
+line(right+10,top,right+20,top,red,2)
+line(right+10,surface,right+20,surface,red,2)
+mark(right+48,top+depth/2,"Δh",red)
+meter("裸铁面积",area,2,"cm²",blue)
+meter("一天减薄",loss,3,"µm",red)

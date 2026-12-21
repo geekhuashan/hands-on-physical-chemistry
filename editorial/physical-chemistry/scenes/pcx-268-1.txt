@@ -1,0 +1,31 @@
+沿切线往右，G会降多少？
+拉长进度小步
+金色横段是向前走的dξ，红箭头是切线给出的dG估计。按后文的直线斜率模型，从同一点向前走0.10 mol，切线每摩尔降5 kJ，这小步就估计降0.50 kJ。步子越短，切线和蓝线的落点越近。
+===画面===
+const step=0.05+0.20*t
+const x0=207.5
+const y0=111.625
+const x1=x0+410*step
+const y1=y0+195*step
+const yc=y1-78*step*step
+line(105,57,105,231,muted)
+line(105,231,545,231,muted)
+dash(105,y0,x0,y0,faint,2)
+dash(x1,y1,x1,231,faint,2)
+for(let i=0;i<64;i++){
+const a=i/64
+const b=(i+1)/64
+line(105+410*a,58+234*a-78*a*a,105+410*b,58+234*b-78*b*b,blue,3)
+}
+line(x0-45,y0-195*45/410,x1+67,y1+195*67/410,muted,2)
+arrow(x0,y0,x1,y0,gold,3)
+arrow(x1,y0,x1,y1,red,3)
+dot(x0,y0,5,gold)
+dot(x1,y1,4,red)
+dot(x1,yc,4,blue)
+mark(78,59,"G",ink)
+mark(552,250,"ξ",ink)
+mark((x0+x1)/2,84,"dξ",ink)
+mark(x1+36,y0-10,"dG",red)
+meter("进度小步",step,2,"mol",gold)
+meter("切线估计",-5*step,2,"kJ",red)

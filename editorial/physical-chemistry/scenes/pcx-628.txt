@@ -1,0 +1,74 @@
+折亮以后，一秒能放出多少光？
+激发率20%
+激发率10%
+折开混匀|看左侧内管裂开后两色液体交融，外管始终完整，反应开始为发光分子提供能量。|\Phi_{\mathrm{exc}}=0.20\ \mathrm{or}\ 0.10
+两次筛选|跟随管内亮点看两次筛选，只有部分反应形成激发态，其中一半再放出绿色光子。|q_\gamma=N_AVr_{\mathrm{chem}}\Phi_{\mathrm{exc}}\Phi_{\mathrm{em}}
+积光成能|右侧亮点沿直线向右上行，一秒内光能持续累积，切换后斜率减半对应光功率减半。|E_\gamma=P_\gamma\tau=q_\gamma h\nu\tau
+假设混匀后速率恒定，示意放慢一秒过程，沿用正文参数，激发率20%时应得2.3毫瓦，10%时应得1.15毫瓦。
+荧光棒剖面
+一秒光能累积
+推进反应时间
+===画面===
+const u=ease(t,0,0.9), f=k===0?0.20:0.10, p=6.02e23*0.010*1e-5*f*0.50*3.82e-19, energy=p*u*1000, photons=6.02e23*0.010*1e-5*f*0.50*u;
+const crack=ease(t,0,0.08), mix=ease(t,0.06,0.30), gx=370+226*u, gy=254-energy*86;
+box(24,22,266,256,faint,0.16,18);
+box(77,29,166,244,aqua,0.035+0.075*u*f/0.20,36);
+box(96,31,128,236,blue,0.13,25);
+box(103,42,114,214,aqua,0.08+0.16*mix,20);
+box(103,42,57,214,blue,0.24*(1-mix),16);
+box(160,42,57,214,gold,0.18*(1-mix),16);
+frame(96,31,128,236,ink,3,0.85,25);
+frame(102,37,116,224,muted,1,0.7,21);
+box(118,25,84,13,muted,0.95,5);
+box(118,260,84,13,muted,0.95,5);
+line(146,65,146,139,ink,2,0.65);
+line(174,65,174,139,ink,2,0.65);
+arc(160,65,14,pi,2*pi,ink,2,0.65);
+line(146,139,155-7*crack,151,ink,2,0.65);
+line(155-7*crack,151,145,164,ink,2,0.65);
+line(174,139,165+7*crack,151,ink,2,0.65);
+line(165+7*crack,151,175,164,ink,2,0.65);
+line(145,164,145-5*crack,228,ink,2,0.55);
+line(175,164,175+5*crack,228,ink,2,0.55);
+arc(160,228,15+5*crack,0,pi,ink,2,0.55);
+for(let i=0;i<20;i++){
+const col=i%4, row=floor(i/4), phase=clip((u-i/24)*5), x=119+27*col+6*sin(2*pi*u+i)*mix, y=78+34*row+5*cos(2*pi*u+i)*mix;
+const excited=i<(k===0?4:2), emitting=i<(k===0?2:1);
+dot(x,y,4.5,blue,0.55);
+ring(x,y,7,excited?aqua:muted,1.5,phase*0.8);
+if(emitting){
+dot(x,y,4.5,aqua,phase);
+ring(x,y,10+9*phase,aqua,1,phase*0.35);
+}
+}
+arrow(124,183,132,162,aqua,2,mix*0.65);
+arrow(197,119,189,140,aqua,2,mix*0.65);
+for(let i=0;i<6;i++){
+const a=-1.1+i*0.44, ray=ease(t,0.16,0.7)*f/0.20;
+line(231,149+i*3,244+25*cos(a),149+i*3+25*sin(a),aqua,2,ray*0.65);
+}
+line(370,254,609,254,muted,2);
+line(370,254,370,37,muted,2);
+mark(610,275,"τ",ink);
+mark(355,35,"E",ink);
+for(let i=0;i<4;i++){
+const yy=254-49.5*(i+1);
+dash(373,yy,599,yy,faint,1,0.7);
+}
+for(let i=0;i<24;i++){
+const a=i/24, b=(i+1)/24, end=min(b,u), full=2.29964;
+line(370+226*a,254-full*a*86,370+226*b,254-full*b*86,k===0?blue:muted,2,k===0?0.55:0.3);
+line(370+226*a,254-full*a*43,370+226*b,254-full*b*43,k===1?blue:muted,2,k===1?0.55:0.3);
+if(a<u){
+const xa=370+226*a, xb=370+226*end, ya=254-p*1000*a*86, yb=254-p*1000*end*86;
+line(xa,ya,xb,yb,aqua,3);
+line((xa+xb)/2,253,(xa+xb)/2,(ya+yb)/2,aqua,5,0.10);
+}
+}
+dash(gx,gy,gx,254,gold,1,0.7);
+dash(370,gy,gx,gy,gold,1,0.7);
+ring(370,254,4,ink,2);
+dot(gx,gy,6,gold);
+ring(gx,gy,11,gold,1,0.4);
+meter("光子数",photons,2,"个",aqua);
+meter("累积光能",energy,2,"mJ",gold);

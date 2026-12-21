@@ -1,0 +1,30 @@
+能隙变小，波长会多长？
+拉长光波
+金色括线从一个蓝色波峰量到下一个，长度就是 λ。把 hc 固定为约 1240，能隙 ΔE 从 5.00 降到 3.09 电子伏特，同一个数除以更小的数，括线就从 248 纳米拉到约 401 纳米。
+===画面===
+const shortWave = 1240/5
+const longWave = 1240/(10*sin(pi/10))
+const wavelength = lerp(shortWave,longWave,t)
+const energy = 1240/wavelength
+const peak = 84
+const period = wavelength*1.12
+const nextPeak = peak+period
+const base = 144
+dash(36,base,604,base,muted,1)
+for(let i=0;i<80;i++){
+const x1 = 36+568*i/80
+const x2 = 36+568*(i+1)/80
+const y1 = base-42*cos(2*pi*(x1-peak)/period)
+const y2 = base-42*cos(2*pi*(x2-peak)/period)
+line(x1,y1,x2,y2,blue,3)
+}
+dash(peak,103,peak,226,muted,1)
+dash(nextPeak,103,nextPeak,226,muted,1)
+dot(peak,102,5,blue)
+dot(nextPeak,102,5,blue)
+line(peak,226,nextPeak,226,gold,3)
+line(peak,218,peak,234,gold,2)
+line(nextPeak,218,nextPeak,234,gold,2)
+mark((peak+nextPeak)/2,253,"λ",ink)
+meter("波长",wavelength,0,"nm",gold)
+meter("匹配能隙",energy,2,"eV",blue)

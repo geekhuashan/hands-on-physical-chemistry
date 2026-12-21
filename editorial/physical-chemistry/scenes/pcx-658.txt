@@ -1,0 +1,71 @@
+升温二十度，水面张力会降多少？
+升温20 K
+升温10 K
+牵起水面|银环缓缓上提，环下的青色水面随之拱起，把一小段亮边理直就能用边长乘位移算新增面积。|\Delta A=L\Delta x
+比较斜率|新增面积乘张力就是拉伸功，约去位移得到拉力，再看右图亮点怎样随升温沿直线下移。|F=\gamma L,\quad \gamma\propto(T_c-T)
+算出降幅|从灰色起点到金色终点，横向虚线量出两次张力的高低，用临界温差之比算出张力还剩多少。|\gamma_2/\gamma_1\approx(T_c-T_2)/(T_c-T_1)
+环下水面为示意，曲线按摩尔体积和经验系数恒定估算，水从293升到313开尔文时张力约为69毫牛每米。
+金属环提水
+温度与张力
+滑动比较水温
+===画面===
+const u=ease(t,0,0.91), rise=k===0?20:10, warming=rise*u, temperature=293+warming, tension=73*(647-temperature)/354;
+const cx=157, surface=200, lift=92*u, rim=surface-7-lift, neck=surface-lift, bend=19+13*u;
+box(43,199,228,62,blue,0.22,11);
+box(48,211,218,45,blue,0.12,8);
+line(50,210,265,210,aqua,1,0.18);
+line(51,249,263,249,blue,1,0.42);
+line(40,134,40,248,muted,3,0.83);
+line(274,134,274,248,muted,3,0.83);
+arc(54,248,14,pi/2,pi,muted,3,0.83);
+arc(260,248,14,0,pi/2,muted,3,0.83);
+line(54,262,260,262,muted,3,0.83);
+line(34,134,47,134,ink,2,0.62);
+line(267,134,280,134,ink,2,0.62);
+dash(93,193,221,193,muted,1,0.49);
+line(47,surface,91-bend,surface,aqua,2,0.85);
+line(223+bend,surface,268,surface,aqua,2,0.85);
+for(let i=0;i<64;i++){
+const f=i/64, g=(i+1)/64, x0=lerp(91-bend,223+bend,f), x1=lerp(91-bend,223+bend,g);
+const a=clip((abs(x0-cx)-66)/bend), b=clip((abs(x1-cx)-66)/bend);
+const y0=lerp(neck,surface,a*a*(3-2*a)), y1=lerp(neck,surface,b*b*(3-2*b));
+box(x0,(y0+y1)/2,x1-x0+0.25,surface-(y0+y1)/2+1,aqua,0.20);
+line(x0,y0,x1,y1,aqua,2,0.84);
+}
+line(cx,27,cx,rim-41,muted,4,0.82);
+line(cx-1,29,cx-1,rim-42,ink,1,0.66);
+dot(cx,rim-40,4,ink,0.92);
+line(cx,rim-40,cx-52,rim-5,muted,2,0.92);
+line(cx,rim-40,cx+52,rim-5,muted,2,0.92);
+oval(cx,rim,67,12,blue,0.33);
+for(let i=0;i<48;i++){
+const a=2*pi*i/48, b=2*pi*(i+1)/48, front=i<24;
+line(cx+66*cos(a),rim+11*sin(a),cx+66*cos(b),rim+11*sin(b),front?ink:muted,front?3:2,0.94);
+}
+arrow(84,101,84,71,gold,2,0.84);
+const xAxis=379, yAxis=250, xStart=398, yStart=65, dx=8.85, dy=34, xNow=xStart+dx*warming, yNow=yStart+dy*(73-tension);
+for(let i=0;i<5;i++){
+const xGrid=xStart+5*dx*i, yGrid=yStart+dy*i;
+line(xGrid,44,xGrid,yAxis,faint,1,0.64);
+line(xAxis,yGrid,603,yGrid,faint,1,0.64);
+}
+arrow(xAxis,yAxis,612,yAxis,muted,2);
+arrow(xAxis,yAxis,xAxis,33,muted,2);
+mark(608,271,"T",ink);
+mark(356,39,"γ",ink);
+const xEnd=xStart+22*dx, yEnd=yStart+dy*73*22/354;
+line(xStart,yStart,xEnd,yEnd,blue,2,0.58);
+dash(xAxis,yStart,xStart,yStart,muted,1,0.75);
+dash(xStart,yStart,xStart,yAxis,muted,1,0.45);
+dash(xAxis,yNow,xNow,yNow,gold,1,0.58);
+dash(xNow,yNow,xNow,yAxis,gold,1,0.58);
+if(warming>0.05){
+dash(xStart,yStart,xNow,yStart,aqua,1,0.76);
+dash(xNow,yStart,xNow,yNow,aqua,1,0.76);
+line(xStart,yStart,xNow,yNow,aqua,3,0.96);
+}
+dot(xStart,yStart,4,muted);
+ring(xNow,yNow,9,gold,1,0.65);
+dot(xNow,yNow,5,gold);
+meter("水温",temperature,1,"K",blue);
+meter("张力",tension,2,"mN/m",gold);

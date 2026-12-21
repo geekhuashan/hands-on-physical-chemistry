@@ -1,0 +1,42 @@
+排出去多少，瓶子就多补多少？
+开大排放支路
+单电池保持五成燃料利用率，青色支路表示固定的耗氢流率。余氢一部分沿紫管回流，另一部分沿红管排出。红管每秒多排多少氢，框外的氢瓶就沿金管每秒多补多少。金、红、紫三色箭头的长度随各自的流率变化。
+===画面===
+const cons=1000*100/(2*96485)
+const purge=cons*t
+const fresh=cons+purge
+const ret=cons-purge
+const f=14*fresh/cons
+const r=14*ret/cons
+const p=14*purge/cons
+frame(181,46,382,216,muted,1,0.55,20)
+box(47,108,83,60,gold,0.17,22)
+frame(47,108,83,60,ink,2,1,22)
+frame(129,129,13,18,ink,2,1,3)
+line(144,138,230,138,gold,f,0.68)
+arrow(153,138,153+32*fresh/cons,138,gold,3)
+line(230,138,345,138,blue,28,0.23)
+arrow(235,138,320,138,blue,3)
+frame(264,117,31,42,ink,2,1,6)
+mark(279,91,"rᵢₙ",ink)
+frame(345,104,96,69,ink,2,1,10)
+line(377,139,377,76,aqua,14,0.37)
+arrow(377,132,377,78,aqua,3)
+line(389,139,482,139,violet,14,0.60)
+line(482,139,482,225,faint,15)
+line(482,225,230,225,faint,15)
+line(230,225,230,138,faint,15)
+line(482,139,610,139,faint,15)
+if(ret>0){
+line(482,139,482,225,violet,r,0.75)
+line(482,225,230,225,violet,r,0.75)
+line(230,225,230,138,violet,r,0.75)
+arrow(411,225,411-112*ret/cons,225,violet,min(3,r),0.85)
+}
+if(purge>0){
+line(482,139,608,139,red,p,0.62)
+arrow(500,139,500+108*purge/cons,139,red,min(3,p),0.9)
+}
+dot(482,139,5,violet)
+meter("瓶口补氢",fresh,3,"mmol/s",gold)
+meter("排放带氢",purge,3,"mmol/s",red)

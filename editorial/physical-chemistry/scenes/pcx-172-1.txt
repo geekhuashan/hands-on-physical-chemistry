@@ -1,0 +1,29 @@
+液里浓度减半，罩里会怎样？
+调低液相浓度
+示意中温度、罩内体积和k𝚌都固定。把cᵦ从2调到1毫摩尔每升，蓝色液体里的青点减半，罩里的紫点也减半。每个紫点代表同样多的分子，罩里每一半空间平均也只有原来一半的分子，所以pᵦ从2帕降到1帕。
+===画面===
+const c=2-t
+const kc=1000
+const p=kc*c/1000
+const count=24*c
+box(112,175,416,82,blue,0.15,5)
+frame(112,53,416,204,muted,2,1,8)
+line(112,175,528,175,blue,3)
+line(120,248,520,248,blue,1,0.5)
+dash(320,58,320,168,faint,1)
+mark(80,113,"pᵦ",violet)
+mark(80,215,"cᵦ",blue)
+for(let i=0;i<48;i++){
+const row=floor(i/8)
+const col=i-8*row
+const slot=i*17-48*floor(i*17/48)
+const a=clip(count-slot)
+const x=146+49*col
+const y=67+18*row
+dot(x+8*sin(2*pi*t+i),y+3*cos(2*pi*t+i),3,violet,a)
+const lx=132+75*(i-6*floor(i/6))
+const ly=185+8*floor(i/6)
+dot(lx+6*sin(i+2*pi*t),ly,3,aqua,a)
+}
+meter("液相浓度",c,2,"mmol/L",blue)
+meter("平衡分压",p,2,"Pa",violet)

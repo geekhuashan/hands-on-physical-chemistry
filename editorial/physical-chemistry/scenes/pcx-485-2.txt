@@ -1,0 +1,33 @@
+探针多走半方，怎么算？
+向右推探针
+示意薄带的宽 w 固定为 1 厘米，白线每隔一个 w 划出一方。探针走到 3.5 厘米时，蓝色整方有三块，金色末段只走了半个 w，截面没变，所以 L/w 是 3.5，电阻就是 3.5 个 Rₛ。
+===画面===
+const w=104
+const x=112
+const y=101
+const n=2+1.5*t
+const whole=floor(n)
+const p=x+w*n
+box(x,y,4*w,w,blue,0.10)
+box(x,y,whole*w,w,blue,0.29)
+box(x+whole*w,y,(n-whole)*w,w,gold,0.58)
+frame(x,y,4*w,w,ink,1.5)
+for(let i=1;i<4;i++){
+line(x+i*w,y,x+i*w,y+w,faint,3)
+}
+box(x-14,y-8,14,w+16,muted,0.85,3)
+line(p,y,p,y+w,gold,2,0.72)
+line(p+26,y-55,p,y+w*0.43,ink,4)
+dot(p,y+w*0.43,5,gold)
+dash(x,y+w+9,x,y+w+34,muted,1)
+dash(p,y+w+9,p,y+w+34,muted,1)
+line(x,y+w+29,p,y+w+29,blue,2)
+line(x,y+w+24,x,y+w+34,blue,2)
+line(p,y+w+24,p,y+w+34,blue,2)
+mark((x+p)/2,y+w+56,"L",blue)
+line(x-39,y,x-39,y+w,muted,2)
+line(x-45,y,x-33,y,muted,2)
+line(x-45,y+w,x-33,y+w,muted,2)
+mark(x-62,y+w/2,"w",ink)
+meter("探针距离",n,2,"cm",blue)
+meter("方数",n,2,"",gold)

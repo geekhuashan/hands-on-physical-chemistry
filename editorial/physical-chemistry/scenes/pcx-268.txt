@@ -1,0 +1,72 @@
+第一颗珠子的降幅能算整锅吗？
+停在1 mol
+停在0.1 mol
+拨珠换色|看白珠从左碟拨往右碟时变蓝，每拨满一颗，反应进度就增加零点一摩尔。|\Delta n_B=-\Delta n_A=\Delta\xi
+沿途取值|沿右图的蓝线向右看，金点越往上，每摩尔的降幅越小，青色窄条记录这一小段的变化。|\mathrm dG=\Delta_rG(\xi)\,\mathrm d\xi
+合计降幅|把零线下的面积记作负值，紫色三角形要加回起点乘积，得到整锅自由能的变化。|\Delta G=-6\xi+2\xi^2
+假设密闭恒温恒压，斜率按图中直线变化，走满一摩尔时青色面积对应自由能降低四千焦。
+换色珠碟
+斜率与面积
+逐颗拨珠
+===画面===
+const end=k===0?1:0.1, progress=ease(t,0,0.92), extent=end*progress;
+const moved=10*extent, active=floor(moved), phase=moved-active;
+const x0=391, xScale=207, zeroY=58, yScale=28, baseY=zeroY+6*yScale;
+const nowX=x0+xScale*extent, nowY=baseY-4*yScale*extent, endX=x0+xScale*end;
+line(320,30,320,270,faint,1,0.65);
+dot(87,174,64,muted,0.18);
+dot(226,174,64,blue,0.17);
+ring(87,172,62,muted,2,0.9);
+ring(226,172,62,blue,2,0.85);
+ring(87,172,54,muted,1,0.55);
+ring(226,172,54,blue,1,0.55);
+arc(87,172,59,3.6,5.25,ink,2,0.4);
+arc(226,172,59,3.6,5.25,ink,2,0.4);
+dash(92,64,218,64,muted,1,0.55);
+arrow(120,64,196,64,aqua,2,0.9);
+for(let i=0;i<12;i++){
+const col=i-3*floor(i/3), row=floor(i/3), lx=87+21*(col-1), rx=226+21*(col-1), py=172+20*(row-1.5);
+ring(lx,py,7,ink,1,0.24);
+ring(rx,py,7,blue,1,0.34);
+if(i>active||i>=10||(i===active&&phase===0)){
+dot(lx,py,7,ink,0.94);
+dot(lx-2,py-2,1.5,muted,0.65);
+}
+if(i<active||i>=10){
+dot(rx,py,7,blue,0.95);
+dot(rx-2,py-2,1.5,aqua,0.85);
+}
+}
+if(phase>0&&active<10){
+const col=active-3*floor(active/3), row=floor(active/3), px=lerp(87,226,phase)+21*(col-1), py=172+20*(row-1.5)-53*sin(pi*phase);
+ring(px,py,10,gold,1,0.85);
+dot(px,py,7,ink,1);
+dot(px,py,7,blue,phase);
+}
+for(let i=0;i<4;i++){
+const gy=zeroY+56*i;
+line(x0,gy,604,gy,faint,1,0.7);
+line(x0-4,gy,x0,gy,muted,1,0.75);
+}
+for(let i=0;i<80;i++){
+const a=extent*i/80, mid=extent*(i+0.5)/80, width=xScale*extent/80, edge=baseY-4*yScale*mid, px=x0+xScale*a;
+if(extent>0){
+box(px,zeroY,width,edge-zeroY,aqua,0.23);
+box(px,edge,width,baseY-edge,violet,0.48);
+}
+}
+arrow(x0,242,x0,43,muted,1.5,0.9);
+arrow(x0,zeroY,615,zeroY,muted,1.5,0.9);
+dash(x0,baseY,601,baseY,violet,1.5,0.85);
+line(x0,baseY,598,baseY-4*yScale,blue,2,0.55);
+dash(endX,zeroY,endX,baseY,muted,1,0.55);
+dash(x0,nowY,nowX,nowY,gold,1,0.6);
+line(x0,baseY,nowX,nowY,aqua,3,1);
+line(nowX,zeroY,nowX,baseY,gold,1.5,0.83);
+ring(endX,baseY-4*yScale*end,5,blue,1.5,0.85);
+ring(x0,baseY,5,ink,1.2,0.9);
+dot(nowX,nowY,4,gold,1);
+mark(366,37,"ΔᵣG",ink);
+mark(609,83,"ξ",ink);
+meter("反应进度",extent,2,"mol",blue);
+meter("自由能变",extent*(-6+2*extent),2,"kJ",aqua);

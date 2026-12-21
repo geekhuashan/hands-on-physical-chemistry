@@ -1,0 +1,39 @@
+针归零时，两边怎样抵住？
+滑向标准零点
+标准电池的电动势为1.000伏。金色滑片右移时，选中线段的压降逐渐增大。测量支路总电阻取100千欧，长度由0.30米增至0.50米时，电流降为零，此时压降glₛ恰等于电动势。
+===画面===
+const l=0.30+0.20*t;
+const U=2*l;
+const j=(1-U)*10;
+const x=70+500*l;
+const a=-pi/2+0.65*j/4;
+line(70,76,570,76,faint,9);
+for(let i=0;i<50;i++){
+const q=70+10*i;
+line(q,76,q+2.5,68,muted,2);
+line(q+2.5,68,q+7.5,84,muted,2);
+line(q+7.5,84,q+10,76,muted,2);
+}
+line(70,76,70,224,ink,2);
+line(70,224,110,224,ink,2);
+line(110,202,110,246,blue,4);
+line(124,212,124,236,blue,3);
+line(124,224,153,224,ink,2);
+ring(181,224,28,ink,2);
+line(209,224,x,224,ink,2);
+line(x,224,x,93,gold,3);
+arrow(x,112,x,79,gold,4);
+dot(70,76,5,ink);
+ring(x,76,7,gold,3);
+dash(181,224,181,199,faint,1);
+arrow(181,224,181+21*cos(a),224+21*sin(a),red,3);
+mark(181,183,"0",muted);
+mark(117,174,"Eₛ",blue);
+line(70,124,x,124,aqua,3);
+line(70,117,70,131,aqua,2);
+line(x,117,x,131,aqua,2);
+mark((70+x)/2,151,"l",aqua);
+dash(320,47,320,91,violet,1);
+mark(320,29,"lₛ",violet);
+meter("长度",l,2,"m",aqua);
+meter("支路电流",j,1,"μA",red);

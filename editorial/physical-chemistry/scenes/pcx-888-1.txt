@@ -1,0 +1,32 @@
+排布少了，入水怎么更贵？
+收窄可转角度
+示意中，参照液里的朝向铺满一圈，入水后只剩金色弧内的角度可选。假设总熵变ΔS只来自这一处，焓变固定。金弧缩窄时，ΔS从约−4.2降到−12.5，式中减去的TΔS更负，ΔG就升高。
+===画面===
+const temperature=298
+const gas=8.31
+const fraction=exp(-0.5-t)
+const half=pi*fraction
+const entropy=gas*log(fraction)
+const enthalpy=1.5*gas*temperature
+const energy=enthalpy-temperature*entropy
+ring(161,145,73,muted,2,0.55)
+ring(479,145,73,faint,2)
+arc(479,145,73,-half,half,gold,5)
+oval(161,145,42,29,blue,0.14)
+oval(479,145,42,29,blue,0.14)
+oval(161,145,28,16,blue,0.32)
+oval(479,145,28,16,blue,0.32)
+arrow(258,145,380,145,muted,2)
+for(let i=0;i<11;i++){
+const angle=2*pi*i/11
+const allowed=-half+2*half*i/10
+line(161+59*cos(angle),145+59*sin(angle),161+71*cos(angle),145+71*sin(angle),muted,2)
+line(479+57*cos(allowed),145+57*sin(allowed),479+71*cos(allowed),145+71*sin(allowed),gold,2)
+}
+line(479+42*cos(half),145+42*sin(half),479+73*cos(half),145+73*sin(half),gold,1,0.65)
+line(479+42*cos(half),145-42*sin(half),479+73*cos(half),145-73*sin(half),gold,1,0.65)
+mark(161,246,"r",muted)
+mark(479,246,"w",blue)
+mark(318,116,"tr",ink)
+meter("转移熵变",entropy,1,"J/(mol·K)",blue)
+meter("转移自由能",energy/1000,2,"kJ/mol",gold)

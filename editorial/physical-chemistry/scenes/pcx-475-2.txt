@@ -1,0 +1,38 @@
+为什么浓度差要除以厚度？
+减薄扩散层
+假设体相浓度为1摩尔每立方米，D为10⁻⁹平方米每秒。金色小片每向右跨一段，就沿蓝线升一截。蓝线近似笔直，小片和全层的升高量除以各自的宽度都一样。δ减半时，斜率变大，离子向左补得更快。
+===画面===
+const nF=2*96485
+const diffusivity=0.000000001
+const delta=nF*diffusivity/100*(1-0.5*t)
+const jLimit=nF*diffusivity/delta
+const current=1000*jLimit/(1000+jLimit)
+const csSurface=1-current/jLimit
+const right=112+420*(1-0.5*t)
+const bottom=240
+const top=68
+const surfaceY=bottom-172*csSurface
+const sliceLeft=lerp(112,right,0.38)
+const sliceRight=lerp(112,right,0.60)
+const sliceLow=lerp(surfaceY,top,0.38)
+const sliceHigh=lerp(surfaceY,top,0.60)
+box(72,56,40,184,gold,0.25,4)
+box(112,68,right-112,172,aqua,0.07)
+arrow(112,240,590,240,muted,2)
+arrow(112,240,112,39,muted,2)
+dash(112,68,right,68,muted,1)
+dash(right,68,right,240,muted,1)
+box(sliceLeft,sliceHigh,sliceRight-sliceLeft,sliceLow-sliceHigh,gold,0.18)
+line(112,surfaceY,right,top,blue,3)
+line(sliceLeft,sliceLow,sliceRight,sliceLow,gold,3)
+line(sliceRight,sliceLow,sliceRight,sliceHigh,gold,3)
+arrow(184,111,130,111,aqua,3)
+dot(112,surfaceY,4,blue)
+dot(right,top,4,blue)
+mark(111,26,"c",muted)
+mark(609,240,"x",muted)
+mark(right+25,68,"cᵦ",blue)
+mark(88,surfaceY-11,"cₛ",blue)
+mark(right,264,"δ",ink)
+meter("扩散层厚",delta*1000000,2,"µm",blue)
+meter("沉积电流",current,1,"A/m²",blue)

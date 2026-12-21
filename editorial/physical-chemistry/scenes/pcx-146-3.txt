@@ -1,0 +1,38 @@
+两点靠近，怎么读出斜率？
+缩短横向间隔
+蓝点固定在白格概率0.7处，金点沿熵曲线从右侧靠近。虚线横边表示概率增加量Δp，红色竖边向下表示熵的变化量ΔH为负。横向间隔从0.24缩到0.01时，金色割线的斜率趋近蓝色切线的斜率。
+===画面===
+const p=0.7;
+const d=0.24-0.23*t;
+const q=p+d;
+const h=-(p*log(p)+(1-p)*log(1-p))/log(2);
+const g=-(q*log(q)+(1-q)*log(1-q))/log(2);
+const m=(g-h)/d;
+const a=log((1-p)/p)/log(2);
+const x=80+480*p;
+const y=245-180*h;
+const xx=80+480*q;
+const yy=245-180*g;
+const r=min(5,(yy-y)/4);
+line(70,245,580,245,muted,2);
+line(80,255,80,45,muted,2);
+dash(80,65,560,65,faint,1);
+for(let i=0;i<80;i++){
+const u=0.01+0.98*i/80;
+const v=0.01+0.98*(i+1)/80;
+const hu=-(u*log(u)+(1-u)*log(1-u))/log(2);
+const hv=-(v*log(v)+(1-v)*log(1-v))/log(2);
+line(80+480*u,245-180*hu,80+480*v,245-180*hv,ink,2);
+}
+line(x-70,y+180*a*70/480,x+70,y-180*a*70/480,blue,3);
+line(x-35,y+180*m*35/480,xx,yy,gold,3);
+dash(x,y,xx,y,muted,2);
+dash(xx,y,xx,yy,red,2);
+dot(x,y,r,blue);
+dot(xx,yy,r,gold);
+mark(600,245,"p",ink);
+mark(56,40,"H₂",ink);
+mark((x+xx)/2,y+45,"Δp",muted);
+mark(xx+32,(y+yy)/2-23,"ΔH",red);
+meter("横移",d,3,"",gold);
+meter("割线斜率",m,3,"比特/格",gold);

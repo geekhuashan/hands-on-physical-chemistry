@@ -1,0 +1,36 @@
+少排热为何能多送电？
+减少排热
+盒内的内能变化和活塞功都固定。红箭头缩短时，盒子的吸热量Q从−38升到−18焦耳，输出电功增加20焦耳，电机把重物抬得更高。排热减到熵不等式允许的下限时，重物升到最高处。
+===画面===
+const limit=-18
+const q=-38+20*t
+const electric=q+118
+const top=232-1.8*electric
+const cap=232-1.8*(118+limit)
+const heatLength=-2.2*q
+frame(83,112,173,104,ink,3,1,10)
+box(88,117,163,94,blue,0.12,7)
+box(120,102,38,10,muted,1,2)
+box(180,102,38,10,muted,1,2)
+line(107,158,228,158,aqua,3)
+line(107,174,228,174,aqua,3)
+arrow(169,216,169,216+heatLength*0.63,red,2-t+2)
+mark(144,251,"Q",red)
+line(256,155,314,155,blue,3)
+line(314,155,314,48,blue,3)
+arrow(314,48,370,48,blue,3)
+mark(353,135,"Wₑₒ",blue)
+ring(390,48,20,ink,3)
+ring(390,48,11,blue,2)
+line(390,48,390+10*cos(5*t),48+10*sin(5*t),gold,3)
+line(390,28,478,28,ink,2)
+line(478,28,478,top,ink,2)
+ring(478,28,6,ink,2)
+frame(448,top,60,29,ink,2,1,4)
+box(450,top+2,56,25,muted,0.35,3)
+dash(514,cap,607,cap,muted,1)
+dash(420,232,589,232,muted,1)
+arrow(537,232,537,top,gold,3)
+mark(575,cap+23,"W限",ink)
+meter("盒子吸热",q,1,"J",red)
+meter("输出电功",electric,1,"J",blue)

@@ -1,0 +1,36 @@
+一百个怎么按比例分？
+改变中层寿命
+同高的蓝色和青色面积分别代表 N₀ 和 N₁。把蓝块宽度当一份，青块就有 Wτ 份。Wτ 从0.6涨到1.2时，金线越过半数虚线。两块合起来始终是100个，所以一份要用100除以总份数 1＋Wτ。
+===画面===
+const tau = 0.003+0.003*t
+const ratio = 200*tau
+const n0 = 100/(1+ratio)
+const n1 = 100*ratio/(1+ratio)
+const x = 60
+const w = 520
+const y = 107
+const h = 104
+const split = x+w*n0/100
+box(x,y,split-x,h,blue,0.22)
+box(split,y,x+w-split,h,aqua,0.28)
+for(let i=1;i<20;i++){
+line(x+i*26,y,x+i*26,y+h,muted,1,0.24)
+}
+for(let i=1;i<5;i++){
+line(x,y+i*h/5,x+w,y+i*h/5,muted,1,0.24)
+}
+frame(x,y,w,h,muted,2)
+dash(320,89,320,225,muted,2,0.85)
+line(split,99,split,219,gold,3)
+mark((x+split)/2,69,"N₀",blue)
+mark((split+x+w)/2,69,"N₁",aqua)
+line(x,239,split-5,239,blue,2)
+line(x,233,x,245,blue,2)
+line(split-5,233,split-5,245,blue,2)
+line(split+5,239,x+w,239,aqua,2)
+line(split+5,233,split+5,245,aqua,2)
+line(x+w,233,x+w,245,aqua,2)
+mark((x+split)/2,266,"1",ink)
+mark((split+x+w)/2,266,"Wτ",ink)
+meter("基态人数",n0,2,"个",blue)
+meter("中层人数",n1,2,"个",aqua)

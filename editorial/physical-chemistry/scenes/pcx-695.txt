@@ -1,0 +1,83 @@
+同样滴进香料，哪瓶会剩油珠？
+活性剂10 mM
+活性剂15 mM
+瓶中滴香|沿滑条向瓶里加香料，右图金点随投料右移，纵向高度表示水相和胶束合计容纳的量。|c_{\rm in}=2u\,\mathrm{mM}
+胶束计数|左瓶放大的蓝环各代表同样浓度的胶束，先扣除临界浓度，再按每五十个分子折成一组。|c_{\rm mic}=(c_s-c_{\rm CMC})/50
+容量见顶|每组饱和时平均容纳十个香料分子，再加水相容量，右图金点到达平台后只向右走。|c_{o,\rm max}=c_{o,w}+10c_{\rm mic}
+假设恒温且胶束大小和饱和装载量固定，蓝环放大示意，投到每升两毫摩尔时，低浓度瓶还剩每升零点三毫摩尔。
+香氛瓶剖面
+投料与容纳
+滴加香料
+===画面===
+const u=ease(t,0,0.9), dose=2*u, cm=(8+5*k)/50, capacity=0.1+10*cm, held=min(dose,capacity), excess=dose-held, fill=held/capacity;
+const x0=376, y0=247, sx=76, sy=70, xNow=x0+sx*dose, yNow=y0-sy*held, xSat=x0+sx*capacity, ySat=y0-sy*capacity;
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.65);
+box(99,79,146,187,blue,0.09,27);
+box(151,54,42,53,blue,0.09,7);
+box(102,119,140,144,blue,0.19,23);
+box(103,112,138,25,aqua,0.12,11);
+line(108,117,236,117,aqua,1.5,0.65);
+line(151,56,151,82,muted,2);
+line(193,56,193,82,muted,2);
+frame(99,79,146,187,muted,2,0.9,27);
+line(152,80,192,80,faint,3);
+line(111,141,111,237,ink,2,0.21);
+line(121,254,220,254,ink,1,0.15);
+for(let i=0;i<5;i++){
+const yy=134+23*i, tick=i%2==0?10:6;
+line(235-tick,yy,235,yy,muted,1,0.62);
+}
+box(161,20,22,22,muted,0.32,5);
+frame(161,20,22,22,muted,1.5,0.85,5);
+line(165,42,170,49,ink,1.4,0.8);
+line(179,42,174,49,ink,1.4,0.8);
+line(170,49,170,55,ink,1.4,0.8);
+line(174,49,174,55,ink,1.4,0.8);
+const dropPhase=11*u-floor(11*u);
+oval(172,62+47*dropPhase,2.6,4.2,gold,0.9*sin(pi*dropPhase));
+for(let i=0;i<13;i++){
+if(i<8+5*k){
+const row=floor(i/4), col=i%4, cx=128+28*col+4*(row%2), cy=137+32*row, glow=0.6+0.4*fill;
+dot(cx,cy,9,blue,0.18);
+ring(cx,cy,9,blue,1,0.76);
+for(let j=0;j<8;j++){
+const angle=j*pi/4;
+line(cx+5*cos(angle),cy+5*sin(angle),cx+8*cos(angle),cy+8*sin(angle),blue,1,0.65);
+dot(cx+9*cos(angle),cy+9*sin(angle),1.3,aqua,0.85);
+}
+if(fill>0){
+dot(cx,cy,5.2*sqrt(fill),gold,glow);
+}
+}
+}
+if(excess>0){
+const oilRadius=14*sqrt(excess/0.3);
+oval(198,117,oilRadius,0.52*oilRadius,gold,0.88);
+oval(196,115,0.42*oilRadius,0.12*oilRadius,ink,0.52);
+}
+for(let i=1;i<6;i++){
+const xx=x0+sx*i/2, yy=y0-sy*i/2;
+line(xx,46,xx,y0,faint,1,0.52);
+line(x0,yy,589,yy,faint,1,0.52);
+}
+arrow(x0,y0,599,y0,muted,1.5);
+arrow(x0,y0,x0,39,muted,1.5);
+mark(603,266,"x",ink);
+mark(358,42,"y",ink);
+line(x0,y0,xSat,ySat,blue,2,0.55);
+line(xSat,ySat,589,ySat,blue,2,0.55);
+dash(xSat,ySat,xSat,y0,blue,1,0.53);
+ring(xSat,ySat,4,aqua,1.5,0.85);
+line(x0,y0,x0+sx*held,yNow,aqua,3,0.9);
+if(excess>0){
+line(x0+sx*held,yNow,xNow,yNow,gold,3,0.9);
+dash(xNow,yNow,xNow,y0,red,1.4,0.78);
+} else {
+dash(xNow,yNow,xNow,y0,gold,1,0.5);
+}
+dash(x0,yNow,xNow,yNow,gold,1,0.42);
+ring(x0,y0,3.6,muted,1.4);
+dot(xNow,yNow,4.8,gold);
+meter("投料",dose,2,"mM",blue);
+meter("已容纳",held,2,"mM",blue);

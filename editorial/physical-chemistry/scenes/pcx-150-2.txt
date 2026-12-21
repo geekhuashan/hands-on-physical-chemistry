@@ -1,0 +1,35 @@
+糖段变长，为什么总长也变？
+降低摩尔质量
+蓝段表示固定的五摩尔水，右下将接缝放大二十五倍。糖的质量固定为十克，摩尔质量从蔗糖值降到葡萄糖值时，金段随糖的摩尔数增加而伸长。水和糖的摩尔数相加就是总量，所以下方括线也跟着伸长。
+===画面===
+const M = lerp(342,180,t)
+const sugar = 10/M
+const total = 5+sugar
+const join = 528
+const tip = join+96*sugar
+const zoomJoin = 418
+const zoomTip = zoomJoin+2400*sugar
+box(48,82,480,32,blue,0.26,2)
+box(join,82,tip-join,32,gold,0.85)
+line(48,82,tip,82,ink,1.5)
+line(48,114,tip,114,ink,1.5)
+line(48,82,48,114,ink,1.5)
+line(tip,82,tip,114,ink,1.5)
+for(let i=0;i<6;i++){
+const x = 48+96*i
+line(x,114,x,122,muted,1.5)
+}
+mark(285,56,"5",blue)
+line(48,142,tip,142,ink,1.5)
+line(48,135,48,149,ink,1.5)
+line(tip,135,tip,149,ink,1.5)
+mark(285,169,"Σ",ink)
+dash(525.08,122,345,208,muted,1)
+dash(534.48,122,580,208,muted,1)
+box(345,208,zoomJoin-345,34,blue,0.26,2)
+box(zoomJoin,208,zoomTip-zoomJoin,34,gold,0.5,2)
+line(zoomJoin,208,zoomJoin,242,ink,1.5)
+line(zoomTip,208,zoomTip,242,gold,2)
+mark((zoomJoin+zoomTip)/2,265,"nᵢ",ink)
+meter("总摩尔数",total,4,"mol",blue)
+meter("糖摩尔分数",100*sugar/total,2,"%",gold)

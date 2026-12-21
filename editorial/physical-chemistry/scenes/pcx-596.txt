@@ -1,0 +1,72 @@
+多一种振动，断键要多等几毫秒？
+三种振动
+四种振动
+试推笔帽|看笔帽沿笔杆滑向卡口，下方金色弹簧分到的能量随之增加，其余弹簧分剩下的。|E_{\rm rest}=E-E_1
+数成功分法|沿右图横轴提高试探门槛，金点下移，剩余预算在每个自由坐标上同比缩小。|P(E)=(1-E_0/E)^{s-1}
+算断键速率|金点到达半份能量处，用此处的成功比例乘每秒尝试次数，就得到断键速率。|k(E)=\nu P(E)
+假设总内能为60仄焦且分能洗牌足够快，金点到30仄焦的实际门槛时，三模式下每秒尝试一千次得到250每秒。
+笔帽与分能
+门槛与概率
+沿笔杆推帽
+===画面===
+const s=3+k, u=ease(t,0,0.88), e=30*u, p=pow(1-e/60,s-1);
+const capX=156+64*u+14*ease(t,0.88,1);
+const gx=383, gy=249, gw=222, gh=205, px=gx+gw*e/60, py=gy-gh*p;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+frame(156,63,57,52,muted,1,0.53,10);
+box(34,75,188,28,blue,0.68,13);
+box(41,77,170,6,ink,0.17,3);
+frame(34,75,188,28,blue,2,1,13);
+box(34,78,18,22,muted,0.9,6);
+box(210,72,9,34,gold,0.86,3);
+line(214,111,214,141,gold,1,0.6);
+dash(156,137,234,137,muted,1,0.64);
+arrow(156,137,capX+1,137,gold,2,0.85);
+box(capX,63,56,52,blue,0.31,10);
+box(capX+8,67,42,8,blue,0.54,4);
+frame(capX,63,56,52,aqua,2,1,10);
+line(capX+5,69,capX+5,109,aqua,2,0.75);
+box(capX+20,56,32,5,aqua,0.78,2);
+line(capX+49,60,capX+49,66,aqua,2,0.78);
+line(35,153,280,153,faint,1,0.65);
+for(let i=0;i<4;i++){
+if(i<s){
+const sx=36+i*(185/(s-1)), col=i==0?gold:violet, share=i==0?e:(60-e)/(s-1);
+const amp=19*sqrt(share/60), sy=220+amp*cos(20*pi*t+i*1.8);
+frame(sx,165,46,103,faint,1,0.67,8);
+dash(sx+6,220,sx+40,220,muted,1,0.43);
+line(sx+9,178,sx+37,178,muted,3,0.77);
+for(let j=0;j<8;j++){
+const x1=j==0?sx+23:sx+23+7*cos(pi*j), x2=j==7?sx+23:sx+23+7*cos(pi*(j+1));
+line(x1,181+(sy-181)*j/8,x2,181+(sy-181)*(j+1)/8,col,1.6,0.95);
+}
+dot(sx+23,sy,6,col,0.94);
+box(sx+5,253,36,4,faint,0.7,2);
+box(sx+5,253,36*share/60+0.1,4,col,0.92,2);
+}
+}
+for(let i=1;i<4;i++){
+line(gx,gy-gh*i/4,gx+gw,gy-gh*i/4,faint,1,0.64);
+line(gx+gw*i/4,gy-gh,gx+gw*i/4,gy,faint,1,0.64);
+}
+dash(gx+gw/2,gy,gx+gw/2,gy-gh,gold,1,0.42);
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64, ha=pow(1-a,s-1), hb=pow(1-b,s-1);
+line(gx+gw*a,gy-gh*ha,gx+gw*b,gy-gh*hb,blue,2,0.67);
+}
+for(let i=0;i<64;i++){
+const a=e*i/(60*64), b=e*(i+1)/(60*64), ha=pow(1-a,s-1), hb=pow(1-b,s-1);
+line(gx+gw*a,gy-gh*ha,gx+gw*b,gy-gh*hb,aqua,3,0.95);
+}
+arrow(gx,gy,gx+gw+7,gy,muted,1.5,1);
+arrow(gx,gy,gx,34,muted,1.5,1);
+dash(gx,py,px,py,gold,1,0.75);
+dash(px,py,px,gy,gold,1,0.75);
+ring(gx,gy-gh,4,aqua,1.4,1);
+ring(px,py,9,gold,1,0.47);
+dot(px,py,4.5,gold,1);
+mark(367,46,"P",ink);
+mark(595,266,"E₀",ink);
+meter("指定份额",e,1,"zJ",gold);
+meter("对应速率",1000*p,1,"s⁻¹",aqua);

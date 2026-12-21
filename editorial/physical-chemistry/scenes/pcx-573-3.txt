@@ -1,0 +1,33 @@
+补给翻倍，为什么边长没翻倍？
+加大补给通量
+蓝色虚线标出起始正方形，金色边长表示稳态浓度，面积等于补给通量除以β。起点两条轮廓重合，补给从8增至16时，金色面积翻倍，边长从2增至约2.83，约为原来的1.41倍。
+===画面===
+const source = 8 + 8 * t
+const beta = 2
+const concentration = sqrt(source / beta)
+const cx = 312
+const cy = 148
+const radius = 33 * sqrt(2) * concentration
+const start = 66 * sqrt(2)
+for(let i=0;i<80;i++){
+const offset = radius * (2 * (i + 0.5) / 80 - 1)
+const span = radius - abs(offset)
+line(cx-span,cy+offset,cx+span,cy+offset,gold,2*radius/80+0.3,0.32)
+}
+line(cx-radius,cy,cx,cy-radius,gold,3)
+line(cx,cy-radius,cx+radius,cy,gold,3)
+line(cx+radius,cy,cx,cy+radius,gold,3)
+line(cx,cy+radius,cx-radius,cy,gold,3)
+dash(cx-radius,cy,cx,cy,muted,1,0.6)
+dash(cx,cy,cx,cy-radius,muted,1,0.6)
+dash(cx,cy,cx+radius,cy,muted,1,0.6)
+dash(cx,cy,cx,cy+radius,muted,1,0.6)
+dash(cx-start,cy,cx,cy-start,blue,2)
+dash(cx,cy-start,cx+start,cy,blue,2)
+dash(cx+start,cy,cx,cy+start,blue,2)
+dash(cx,cy+start,cx-start,cy,blue,2)
+mark(cx-radius/2-32,cy-radius/2-20,"cₓₛ",ink)
+mark(cx+radius/2+32,cy+radius/2+20,"cₓₛ",ink)
+mark(cx+30,cy-27,"J/β",ink)
+meter("补给通量",source,1,"μmol/(L·s)",gold)
+meter("稳态浓度",concentration,2,"μmol/L",blue)

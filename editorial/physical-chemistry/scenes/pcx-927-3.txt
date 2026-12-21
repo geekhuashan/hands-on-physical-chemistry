@@ -1,0 +1,36 @@
+平衡间距比σ多出多少？
+拉到平衡间距
+灰刻线标出σ，青刻线标出rₑ。拉开右边粒子，两支等长的红箭头随斥力减弱而缩短。到青刻线时，(σ/rₑ)⁶降到二分之一，斥力归零，箭头消失。两道刻线相隔约σ的12.2%。
+===画面===
+const e=pow(2,1/6)
+const s=lerp(1,e,t)
+const q=pow(1/s,6)
+const f=t<1?max(0,24*4.14*q*(2*q-1)/(0.350*s)):0
+const d=340
+const x=112
+const a=x+d
+const b=x+d*e
+const z=x+d*s
+const l=54*f/(24*4.14/0.350)
+dash(x,133,x,221,muted,1)
+dash(a,61,a,220,muted,1)
+dash(b,61,b,220,aqua,1.5)
+line(x,215,b+18,215,muted,2)
+line(a,208,a,223,muted,2)
+line(b,208,b,223,aqua,2)
+line(x,188,z,188,ink,2)
+line(x,182,x,194,ink,2)
+line(z,182,z,194,gold,2)
+oval(x,130,27,23,blue,0.23)
+oval(z,130,27,23,gold,0.25)
+ring(x,130,9,blue,2)
+ring(z,130,9,gold,2)
+if(l>0){
+arrow(x-30,130,x-30-l,130,red,3)
+arrow(z+30,130,z+30+l,130,red,3)
+}
+mark(275,165,"r",ink)
+mark(a,248,"σ",muted)
+mark(b+6,248,"rₑ",aqua)
+meter("粒子间距",0.350*s,3,"nm",blue)
+meter("向外的力",f,0,"pN",red)

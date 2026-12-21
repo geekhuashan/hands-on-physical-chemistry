@@ -1,0 +1,78 @@
+弹簧硬四倍，热激发还剩几成？
+原力常数
+四倍力常数
+松开木珠|从同一拉伸幅度松手，看木珠间距来回变化，力常数增至四倍时频率翻倍。|\nu=\frac{1}{2\pi}\sqrt{K/\mu}
+拉开能级|沿右图向上看等距能级，每升一级，青色横线的长度就乘同一个权重比。|r=e^{-h\nu/(k_{\mathrm B}T)}
+累加权重|金点向上扫过各级，逐项累加横线代表的权重，再用极限总和求激发概率。|q_v=\frac{1}{1-r},\quad P_{\rm exc}=r
+假设约化质量相同且都在三百开尔文，木珠振幅和振动快慢为示意，力常数增至四倍时激发态占据从五成降到两成半。
+木珠与弹簧
+能级与权重
+松手后计时
+===画面===
+const u=ease(t,0,0.94), f=k===0?1:2, r=pow(0.5,f), phase=4*pi*f*u;
+const dx=16*cos(phase), a=112-dx, b=202+dx, cy=113;
+const gap=14*f, ey=251, ox=376, span=207, m=7*u, n=floor(m);
+const tail=pow(r,n+1), partial=(1-tail)/(1-r)+(m-n)*tail;
+box(20,28,274,244,faint,0.17,15);
+box(348,28,272,244,faint,0.17,15);
+line(321,33,321,267,faint,1,0.65);
+line(42,113,272,113,muted,1,0.55);
+dash(157,51,157,154,muted,1,0.55);
+dash(112,82,112,145,muted,1,0.55);
+dash(202,82,202,145,muted,1,0.55);
+ring(96,cy,16,muted,1,0.72);
+ring(218,cy,16,muted,1,0.72);
+line(112,142,202,142,muted,1,0.7);
+line(112,137,112,147,muted,1,0.7);
+line(202,137,202,147,muted,1,0.7);
+const sl=a+12, sr=b-12, coils=k===0?7:10;
+line(a,cy,sl,cy,blue,4);
+line(sr,cy,b,cy,blue,4);
+for(let i=0;i<80;i++){
+const p=i/80, q=(i+1)/80;
+line(lerp(sl,sr,p),cy+10*sin(2*pi*coils*p),lerp(sl,sr,q),cy+10*sin(2*pi*coils*q),blue,2.2);
+}
+oval(a+1,cy+3,17,17,faint,0.85);
+oval(b+1,cy+3,17,17,faint,0.85);
+dot(a,cy,16,gold);
+dot(b,cy,16,gold);
+arc(a,cy,11,3.55,5.35,ink,1.5,0.75);
+arc(b,cy,11,3.55,5.35,ink,1.5,0.75);
+if(abs(dx)>1){
+arrow(a,79,a+dx*0.8,79,aqua,2);
+arrow(b,79,b-dx*0.8,79,aqua,2);
+}
+line(55,218,269,218,muted,1,0.75);
+line(55,185,55,250,muted,1,0.75);
+mark(38,191,"x",muted);
+mark(279,228,"t",muted);
+for(let i=0;i<80;i++){
+const p=i/80, q=(i+1)/80;
+line(55+210*p,218-24*cos(4*pi*f*p),55+210*q,218-24*cos(4*pi*f*q),muted,1,0.35);
+const v=min(q,u);
+if(p<u){
+line(55+210*p,218-24*cos(4*pi*f*p),55+210*v,218-24*cos(4*pi*f*v),blue,2);
+}
+}
+dash(55+210*u,218,55+210*u,218-24*cos(phase),gold,1,0.75);
+dot(55+210*u,218-24*cos(phase),4,gold);
+arrow(ox,ey,ox,41,muted,1.5);
+arrow(ox,ey,601,ey,muted,1.5);
+mark(364,47,"ε",muted);
+mark(605,261,"w",muted);
+for(let i=0;i<8;i++){
+const yy=ey-gap*i, xx=ox+span*pow(r,i), fill=clip(m-i+1);
+line(ox,yy,596,yy,faint,1,0.6);
+line(ox,yy,xx,yy,aqua,2,0.38+0.55*fill);
+dot(xx,yy,3,aqua,0.55+0.45*fill);
+}
+for(let i=0;i<42;i++){
+const p=7*i/42, q=7*(i+1)/42;
+line(ox+span*pow(r,p),ey-gap*p,ox+span*pow(r,q),ey-gap*q,violet,1.4,0.78);
+}
+const gx=ox+span*pow(r,m), gy=ey-gap*m;
+dash(ox,gy,gx,gy,gold,1,0.8);
+ring(gx,gy,7,gold,1,0.65);
+dot(gx,gy,4,gold);
+meter("间距改变量",2*dx,1,"mm",blue);
+meter("累计权重",partial,3,"",blue);

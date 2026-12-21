@@ -1,0 +1,29 @@
+逸度怎样换成化学势？
+增大逸度
+示意设p°为1巴。青点从这处参考压力出发，蓝色曲线的高度按RT ln(fᵢ/p°)计算。琥珀点滑到3.84巴时，紫色竖线量出约3.36千焦每摩尔的升幅，把它加到μᵢ°上就得到μᵢ。
+===画面===
+const rt=8.314*300
+const p0=1
+const f=1+6.68*t
+const d=rt*log(f/p0)
+const x=154+51*(f-1)
+const y=222-d/32
+arrow(77,222,574,222,muted,1.5)
+arrow(77,251,77,34,muted,1.5)
+dash(154,222,154,253,muted,1,0.55)
+dash(77,82,552,82,faint,1.5)
+for(let i=0;i<79;i++){
+const a=0.6+0.1*i
+const b=a+0.1
+line(154+51*(a-1),222-rt*log(a/p0)/32,154+51*(b-1),222-rt*log(b/p0)/32,blue,2.5)
+}
+dash(77,y,x,y,muted,1,0.55)
+line(x,222,x,y,violet,3,0.8)
+dot(154,222,5,aqua)
+dot(x,y,5,gold)
+mark(45,45,"μᵢ",muted)
+mark(45,222,"μ°",aqua)
+mark(154,270,"p°",aqua)
+mark(596,222,"fᵢ",muted)
+meter("逸度",f,2,"bar",blue)
+meter("化学势升幅",d/1000,2,"kJ/mol",violet)

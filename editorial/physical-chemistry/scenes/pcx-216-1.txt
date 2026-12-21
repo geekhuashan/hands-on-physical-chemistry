@@ -1,0 +1,29 @@
+一颗青珠要跟谁比？
+移动分界
+把十摩尔混合物画成一块等宽分格的示意薄片。起点青色占一格，蓝色占九格。算rⱼ时，用左边青色的nₐ除以右边蓝色的nᵦ，得到1/9。往右拖到两色各占五格时，青色只占总量一半，rⱼ却已等于1。
+===画面===
+const nA=1+4*t
+const nB=10-nA
+const left=70
+const right=570
+const split=left+50*nA
+box(left,107,500,86,blue,0.22,5)
+box(left,107,50*nA,86,aqua,0.6)
+frame(left,107,500,86,ink,2,1,5)
+for(let i=1;i<10;i++){
+const x=left+50*i
+line(x,109,x,191,ink,1,0.19)
+}
+line(split,104,split,197,ink,2)
+mark((left+split)/2,80,"nₐ",ink)
+mark((split+right)/2,80,"nᵦ",ink)
+line(left,208,left,222,aqua,2)
+line(left,215,split,215,aqua,2)
+line(split,208,split,222,ink,2)
+line(split,215,right,215,blue,2)
+line(right,208,right,222,blue,2)
+line(left,238,left,250,muted,2)
+line(left,244,right,244,muted,2)
+line(right,238,right,250,muted,2)
+meter("青色份额",100*nA/10,1,"%",aqua)
+meter("摩尔比",nA/nB,3,"",gold)

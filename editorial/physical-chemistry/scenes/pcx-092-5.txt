@@ -1,0 +1,29 @@
+功率翻倍，哪段缩一半？
+抬高比较能量
+拖动青色虚线，让两个金点每次都对准同一个E。紫线每秒升2000焦耳，蓝线每秒升1000焦耳。顺着金点往下找横轴，两千瓦档只走一半。升到4184焦耳时，横轴上对应2.092秒和4.184秒。
+===画面===
+const e=4184*(0.25+0.75*t)
+const u=e/1000
+const v=e/2000
+const x=80+112*u
+const z=80+112*v
+const y=240-0.043*e
+const top=240-0.043*4184
+arrow(80,240,606,240,muted,2)
+arrow(80,240,80,34,muted,2)
+dash(80,top,570,top,faint,2)
+line(80,240,80+112*4.184,top,blue,3)
+line(80,240,80+112*2.092,top,violet,3)
+dash(80,y,570,y,aqua,2)
+dash(x,y,x,240,blue,2)
+dash(z,y,z,240,violet,2)
+dot(x,y,6,gold)
+dot(z,y,6,gold)
+dot(x,240,4,blue)
+dot(z,240,4,violet)
+mark(55,47,"E",ink)
+mark(605,265,"τ",ink)
+mark(284,42,"2P",violet)
+mark(548,40,"P",blue)
+meter("一千瓦用时",u,3,"s",blue)
+meter("两千瓦用时",v,3,"s",violet)

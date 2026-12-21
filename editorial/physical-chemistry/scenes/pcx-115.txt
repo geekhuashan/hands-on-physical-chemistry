@@ -1,0 +1,73 @@
+同样送出百库仑，电池多放多少热？
+可逆 1.00 V
+有内阻 0.80 V
+电线送功|沿蓝色电线看电池给灯送电，再看右图青色面积怎样随送出电量累积成电功。|W_{e,o}=\int V\,dq
+熵定上限|红色箭头从电池外壳指向水浴，盒与水浴的总熵不减，因而吸热有上限。|Q\le T\Delta S
+同量结账|用焓降减去青色面积代表的电功就得放热量，琥珀点到最右端时读两笔总账。|Q_{\rm out}=-\Delta H-W_{e,o}
+假设电池在同一压力和三百开尔文下恒压放电，示意中端电压为零点八伏时，送满一百库仑累计放热三十八焦耳。
+水浴中的电池
+端电压与电量
+推进放电
+===画面===
+const u=ease(t,0,0.9), q=100*u, v=k===0?1:0.8, work=q*v, heat=q*(1.18-v);
+const x0=382, xEnd=607, y0=249, yMax=69, yV=y0-180*v, x=x0+(xEnd-x0)*u;
+box(20,99,179,171,blue,0.09,12);
+box(22,134,175,134,blue,0.13,8);
+frame(20,99,179,171,muted,2,0.85,12);
+line(23,134,196,134,blue,2,0.72);
+for(let i=0;i<8;i++){
+const yy=146+15*i;
+line(23,yy,23+(i%2===0?10:5),yy,muted,1,0.65);
+}
+line(88,168,88,60,blue,4);
+line(88,60,242,60,blue,4);
+line(130,168,130,93,blue,4);
+line(130,93,242,93,blue,4);
+for(let i=0;i<9;i++){
+const f=u*13+i/9, d=154*(f-floor(f));
+dot(88+d,60,2.5,aqua,0.3+0.7*u);
+}
+oval(254,77,37,37,gold,(0.06+0.10*u)*v);
+ring(254,77,27,muted,1,0.5);
+ring(254,77,21,gold,2,0.55+0.45*v);
+line(242,60,249,69,muted,2);
+line(242,93,249,85,muted,2);
+line(249,69,260,75,gold,2.5,v);
+line(260,75,249,85,gold,2.5,v);
+for(let i=0;i<7;i++){
+const a=-1.55+0.51*i;
+line(254+30*cos(a),77+30*sin(a),254+36*cos(a),77+36*sin(a),gold,2,(0.3+0.65*u)*v);
+}
+box(81,160,14,11,muted,1,2);
+box(123,160,14,11,muted,1,2);
+box(65,170,88,64,blue,0.28,8);
+box(71,176,76,52,aqua,0.12,4);
+box(71,176,76*u,52,aqua,0.47,4);
+frame(65,170,88,64,ink,2,0.9,8);
+line(109,176,109,228,ink,1,0.4);
+for(let i=0;i<3;i++){
+const yy=181+20*i, reach=(11+19*u)*(k===0?0.73:1);
+arrow(62,yy,62-reach,yy,red,2,0.3+0.65*u);
+arrow(156,yy,156+reach,yy,red,2,0.3+0.65*u);
+}
+for(let i=0;i<5;i++){
+const xx=x0+45*i, yy=y0-45*i;
+line(xx,52,xx,y0,faint,1,0.44);
+line(x0,yy,xEnd,yy,faint,1,0.44);
+}
+box(x0,yV,x-x0,y0-yV,aqua,0.23);
+if(k===1){
+box(x0,yMax,x-x0,yV-yMax,red,0.29);
+}
+arrow(x0,y0,618,y0,muted,2);
+arrow(x0,y0,x0,45,muted,2);
+mark(359,48,"V",ink);
+mark(614,271,"q",ink);
+dash(x0,yMax,xEnd,yMax,violet,2,0.82);
+line(x0,yV,xEnd,yV,aqua,2,0.43);
+line(x0,yV,x,yV,aqua,3);
+dash(x,yV,x,y0,gold,1.5,0.84);
+dot(x0,yV,3,ink,0.8);
+dot(x,yV,5,gold);
+meter("累计放热",heat,2,"J",red);
+meter("累计电功",work,2,"J",aqua);

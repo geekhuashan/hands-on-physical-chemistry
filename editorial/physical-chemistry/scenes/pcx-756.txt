@@ -1,0 +1,70 @@
+把一颗界面小球拔走要多少能量？
+润湿角90°
+润湿角60°
+卡住小球|看左侧金球卡在蓝金交界处，虚线保留起点，球腰截圆随下沉逐渐缩小。|\Delta A_{ow}=-\pi(a^2-h^2)
+向水拨动|金球继续向水中下移，右侧金点沿抛物线上升，竖线标出已增加的能量。|G(h)-G(h_0)=\pi\gamma_{ow}(h-h_0)^2
+脱离界面|金球最终完全进入水中，右侧金点停在端点，切换角度比较拔出所需能量。|E_w=\pi a^2\gamma_{ow}(1-\cos\theta)^2
+假设半径为1微米、油水张力为0.020焦耳每平方米，平界面与颗粒均放大示意，九十度终点约63飞焦。
+油水中的颗粒
+位移与能量
+向水中拨动
+===画面===
+const u=ease(t,0,0.9);
+const c=k===0?0:0.5;
+const q=lerp(c,1,u);
+const a=39, cx=157, iy=128, cy=iy+a*q;
+const cr=a*sqrt(max(0,1-q*q));
+const x0=380, x1=600, y0=251, gs=65;
+const gx=x0+110*(q+1), gy=y0-gs*pow(q-c,2);
+const ex=x0+110*(c+1);
+const en=pi*20*pow(q-c,2);
+box(24,24,266,252,faint,0.12,16);
+box(348,24,272,252,faint,0.12,16);
+box(42,64,230,64,gold,0.17);
+box(42,128,230,124,blue,0.22);
+line(40,55,40,254,ink,3);
+line(274,55,274,254,ink,3);
+line(40,254,274,254,ink,3);
+line(44,258,270,258,muted,2);
+for(let i=0;i<9;i++){
+const yy=76+i*20;
+line(42,yy,49,yy,muted,1,0.7);
+}
+line(43,iy,cx-cr,iy,aqua,2);
+line(cx+cr,iy,271,iy,aqua,2);
+ring(cx,iy+a*c,a,muted,1.5,0.55);
+dash(cx,iy+a*c,cx,226,muted,1,0.45);
+dot(cx,cy,a,gold,0.95);
+ring(cx,cy,a,ink,2);
+oval(cx-12,cy-13,8,5,ink,0.25);
+line(cx-cr,iy,cx+cr,iy,aqua,3,0.9);
+line(cx,iy,cx,cy,ink,1.5,0.8);
+line(cx,cy,cx+cr,iy,ink,1.5,0.8);
+dot(cx,cy,3,ink);
+dot(cx+cr,iy,3,aqua);
+arrow(226,157,226,194+23*u,gold,3);
+dash(208,iy,245,iy,muted,1);
+dash(208,cy,245,cy,muted,1);
+mark(251,151,"h",ink);
+for(let i=0;i<4;i++){
+const yy=56+i*65;
+line(380,yy,600,yy,faint,1,0.6);
+}
+arrow(376,y0,608,y0,muted,2);
+arrow(380,255,380,42,muted,2);
+mark(605,270,"h/a",ink);
+mark(365,40,"G",ink);
+for(let i=0;i<80;i++){
+const z=-1+2*i/80, zz=-1+2*(i+1)/80;
+line(x0+110*(z+1),y0-gs*pow(z-c,2),x0+110*(zz+1),y0-gs*pow(zz-c,2),blue,2.5,0.8);
+const p=lerp(c,q,i/80), pp=lerp(c,q,(i+1)/80);
+line(x0+110*(p+1),y0-gs*pow(p-c,2),x0+110*(pp+1),y0-gs*pow(pp-c,2),gold,4);
+}
+dash(gx,gy,gx,y0,gold,1.5,0.8);
+dash(380,gy,gx,gy,muted,1,0.6);
+ring(ex,y0,5,ink,2);
+line(gx-9,gy+18*gs*(q-c)/110,gx+9,gy-18*gs*(q-c)/110,aqua,2);
+dot(gx,gy,6,gold);
+ring(600,y0-gs*pow(1-c,2),8,aqua,1.5,0.8);
+meter("球心深度",q,2,"μm",blue);
+meter("增加能量",en,1,"fJ",gold);

@@ -1,0 +1,29 @@
+两次下移的账怎么算？
+拉宽轨道间隔
+蓝箭头向下，每挪一个电子省Δ，红箭头向上，每添一对花P。两次都是同一笔差额，所以金点相对零线的高度表示2(P−Δ)。Δ到120时刚好抵消，拉到140时，两次各净省20，ΔE就是−40。
+===画面===
+const gap = 100+40*t
+const pair = 120
+const net = pair-gap
+const difference = 2*net
+const scale = 0.8
+const zero = 150
+const firstBottom = zero+scale*gap
+const halfway = zero-scale*net
+const secondBottom = halfway+scale*gap
+const end = zero-scale*difference
+dash(44,zero,600,zero,muted,2)
+arrow(75,zero,184,firstBottom,blue,4)
+arrow(184,firstBottom,312,halfway,red,4)
+arrow(312,halfway,421,secondBottom,blue,4)
+arrow(421,secondBottom,550,end,red,4)
+dot(75,zero,5,ink)
+dot(312,halfway,5,ink)
+dot(550,end,8,gold)
+mark(35,zero,"0",muted)
+mark(106,207,"Δ",blue)
+mark(276,209,"P",red)
+mark(354,218,"Δ",blue)
+mark(580,end-25,"ΔE",gold)
+meter("每次净支出",net,1,"千焦每摩尔",red)
+meter("两排法能差",difference,1,"千焦每摩尔",gold)

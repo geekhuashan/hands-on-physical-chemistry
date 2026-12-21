@@ -1,0 +1,27 @@
+吸收百颗，平均变几个？
+增加吸收光子
+示意中，紫色纸面上的蓝点是这一窄谱条被吸收的光子。每排铺满50颗，右边就累计亮起一个金色分子的位置。每平方米每秒吸收100颗时，按Φλ＝0.02相乘，dR就是平均每平方米每秒有2个分子发生目标变化。
+===画面===
+const absorbed=50+floor(100*t)
+const yieldValue=0.02
+box(45,54,531,192,violet,0.12,12)
+frame(45,54,531,192,violet,2,0.75,12)
+mark(212,32,"dJₐ",ink)
+mark(505,32,"dR",ink)
+for(let i=0;i<3;i++){
+const y=91+59*i
+const count=min(50,max(0,absorbed-50*i))
+const fraction=count/50
+line(388,y,481,y,muted,1,0.45)
+arrow(388,y,388+86*fraction,y,violet,2,0.8)
+ring(505,y,14,violet,2,0.6)
+arc(505,y,14,-pi/2,-pi/2+2*pi*fraction,gold,3)
+oval(505,y,8*sqrt(fraction),6*sqrt(fraction),gold)
+for(let j=0;j<50;j++){
+const col=j-25*floor(j/25)
+const row=floor(j/25)
+dot(67+12.5*col,y-8+16*row,2.5,j<count?blue:faint)
+}
+}
+meter("吸收光子",absorbed,0,"光子/(m²·s)",blue)
+meter("变化分子",yieldValue*absorbed,2,"分子/(m²·s)",gold)

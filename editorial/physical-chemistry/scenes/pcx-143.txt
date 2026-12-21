@@ -1,0 +1,75 @@
+同一锅水的回流会越转越快吗？
+略高于门槛
+略低于门槛
+浅锅回流|沿着浅锅里的青色粒子走一圈，看相邻两处的水怎样一边上升一边下沉。|A(0)=0.45
+追踪斜率|看右图金点和短切线，驱动随速度成正比，搅拌带来的削减随速度的三次方增大。|\frac{dA}{dt}=\epsilon A-gA^3
+读出终速|沿金点走到曲线末端，斜率趋近零，粒子可能还在绕圈，也可能渐渐停下。|A_*(\epsilon-gA_*^2)=0
+假设边界温差恒定且只有一种回流图样，拖到终点对应锅中经过一百八十秒，高于门槛时速度趋近每秒两毫米。
+浅锅剖面
+回流速度
+让回流演变
+===画面===
+const elapsed=180*ease(t,0,0.94), drive=k===0?0.020:-0.020, g=0.005, initial=0.45;
+const ratio=4/(initial*initial), growth=exp(2*drive*elapsed), speed=initial*sqrt(growth/(1+g*initial*initial*(growth-1)/drive));
+const slope=(drive-g*speed*speed)*speed, transient=sqrt(1+(ratio-1)*exp(-0.04*elapsed));
+const distance=k===0?100*(0.02*elapsed+log((1+transient)/(1+sqrt(ratio)))):100*(asin(1/sqrt(1+ratio))-asin(exp(-0.02*elapsed)/sqrt(1+ratio)));
+const phase=distance/12, strength=clip(speed/2), goal=k===0?2:0;
+oval(156,243,125,10,faint,0.21);
+box(39,91,234,124,blue,0.12,12);
+box(44,92,224,28,aqua,0.10,6);
+box(44,185,224,25,red,k===0?0.20:0.11,6);
+line(39,91,273,91,aqua,2,0.85);
+line(33,86,33,203,muted,4);
+arc(49,203,16,pi/2,pi,muted,4);
+line(49,219,263,219,muted,4);
+arc(263,203,16,0,pi/2,muted,4);
+line(279,86,279,203,muted,4);
+line(24,86,42,86,ink,3,0.8);
+line(270,86,288,86,ink,3,0.8);
+box(54,223,204,8,red,k===0?0.56:0.33,4);
+for(let j=0;j<6;j++){
+const hx=66+36*j;
+arrow(hx,257,hx,237,red,2,k===0?0.74:0.43);
+arrow(hx,78,hx,60,aqua,2,k===0?0.67:0.39);
+}
+for(let i=0;i<3;i++){
+const cx=83+73*i, turn=i===1?-1:1;
+for(let j=0;j<36;j++){
+const a=2*pi*j/36, b=2*pi*(j+1)/36;
+line(cx+31*cos(a),152+42*sin(a),cx+31*cos(b),152+42*sin(b),blue,1.4,0.24+0.52*strength);
+}
+for(let j=0;j<5;j++){
+const a=phase*turn+2*pi*j/5, b=a-turn*(0.03+0.29*strength);
+line(cx+31*cos(b),152+42*sin(b),cx+31*cos(a),152+42*sin(a),aqua,2.2,0.32+0.64*strength);
+dot(cx+31*cos(a),152+42*sin(a),3.1,aqua,0.88);
+}
+}
+ring(52,152,5,gold,1.6,0.95);
+arrow(52,144,52,111-18*strength,gold,2,0.12+0.88*strength);
+const x0=379, y0=242, w=217, scale=81, xNow=x0+w*elapsed/180, yNow=y0-scale*speed, yGoal=y0-scale*goal;
+for(let j=1;j<5;j++){
+const gx=x0+w*j/5, gy=y0-40*j;
+line(gx,54,gx,y0,faint,1,0.28);
+line(x0,gy,x0+w,gy,faint,1,0.28);
+}
+arrow(x0,y0,611,y0,muted,1.5);
+arrow(x0,y0,x0,44,muted,1.5);
+mark(358,44,"A",ink);
+mark(604,264,"t",ink);
+dash(x0,yGoal,x0+w,yGoal,violet,1.5,0.85);
+dash(x0,yNow,xNow,yNow,gold,1,0.45);
+dash(xNow,yNow,xNow,y0,gold,1,0.45);
+for(let j=0;j<84;j++){
+const p=j/84, q=(j+1)/84, ep=exp(360*drive*p), eq=exp(360*drive*q);
+const ap=initial*sqrt(ep/(1+g*initial*initial*(ep-1)/drive)), aq=initial*sqrt(eq/(1+g*initial*initial*(eq-1)/drive));
+line(x0+w*p,y0-scale*ap,x0+w*q,y0-scale*aq,blue,1.5,0.27);
+const r=elapsed*p/180, s=elapsed*q/180, er=exp(360*drive*r), es=exp(360*drive*s);
+const ar=initial*sqrt(er/(1+g*initial*initial*(er-1)/drive)), as=initial*sqrt(es/(1+g*initial*initial*(es-1)/drive));
+line(x0+w*r,y0-scale*ar,x0+w*s,y0-scale*as,blue,2.6,1);
+}
+const lo=max(0,elapsed-12), hi=min(180,elapsed+12);
+line(x0+w*lo/180,yNow-scale*slope*(lo-elapsed),x0+w*hi/180,yNow-scale*slope*(hi-elapsed),gold,2,ease(t,0.27,0.39));
+ring(x0,y0-scale*initial,4,ink,1.5,0.85);
+dot(xNow,yNow,4.4,gold);
+meter("上升速度",speed,3,"mm/s",gold);
+meter("速度斜率",slope,5,"mm/s²",blue);

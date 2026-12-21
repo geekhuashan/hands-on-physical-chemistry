@@ -1,0 +1,35 @@
+为什么氮和氧都要算一遍？
+推进等温参照
+上筒装氮气，下筒装氧气。沿各自的等温参照路径，金色活塞从虚线移到右端。每种气体始终是一摩尔，可占体积都从24.8升增至49.6升。两项熵增合计约11.5焦耳每开尔文。
+===画面===
+const ratio=1+t
+const left=112
+const piston=left+200*ratio
+const tip=piston+48
+frame(left,59,400,74,muted,2,6)
+frame(left,167,400,74,muted,2,6)
+box(left+2,61,piston-left-2,70,blue,0.13,3)
+box(left+2,169,piston-left-2,70,aqua,0.15,3)
+for(let i=0;i<24;i++){
+const f=(i+0.22+0.12*sin(6*t+2*i))/24
+const x=left+7+(piston-left-14)*f
+const y=9*(i-4*floor(i/4))+4*sin(8*t+i)
+dot(x,77+y,3,blue,0.85)
+dot(x,185+y,3,aqua,0.85)
+}
+dash(312,47,312,143,muted,1.5)
+dash(312,155,312,251,muted,1.5)
+line(piston,62,piston,130,gold,6)
+line(piston,170,piston,238,gold,6)
+line(piston+3,96,tip,96,ink,3)
+line(piston+3,204,tip,204,ink,3)
+line(tip,87,tip,105,ink,3)
+line(tip,195,tip,213,ink,3)
+mark(71,96,"N₂",blue)
+mark(71,204,"O₂",aqua)
+line(left,261,piston,261,gold,2)
+line(left,255,left,267,gold,2)
+line(piston,255,piston,267,gold,2)
+mark(piston+21,263,"V",gold)
+meter("各自体积比",ratio,2,"1",gold)
+meter("两项熵增",2*8.314*log(ratio),1,"J/K",violet)

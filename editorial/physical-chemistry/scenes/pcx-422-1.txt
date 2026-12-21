@@ -1,0 +1,29 @@
+一摩尔反应转移多少电荷？
+推进反应进度
+蓝色双排是示意，每排全部扫过就代表转移一摩尔电子，电荷量为 F。金线从四分之一推到末端，反应进度从 0.25 摩尔增到 1 摩尔。两排合计转移 192970 库仑，所以每摩尔反应的 q 等于 2F。
+===画面===
+const extent=0.25+0.75*t
+const charge=2*96485*extent
+const left=84
+const span=472
+const gate=left+span*extent
+box(66,76,508,144,faint,0.55,24)
+box(left,88,gate-left,120,blue,0.15,7)
+frame(66,76,508,144,ink,2,0.8,24)
+dash(left,148,556,148,muted,1,0.6)
+for(let i=0;i<20;i++){
+const x=left+(i+0.5)*span/20
+const color=x<=gate?blue:muted
+oval(x,120,8,6,color,0.86)
+oval(x,176,8,6,color,0.86)
+}
+line(gate,82,gate,214,gold,5)
+dash(left,222,left,251,muted,1)
+dash(556,222,556,251,muted,1)
+line(left,249,556,249,muted,1)
+arrow(left,249,gate,249,blue,3)
+mark(320,43,"n",ink)
+mark(45,120,"F",blue)
+mark(45,176,"F",blue)
+meter("反应进度",extent,2,"mol",blue)
+meter("转移电荷",charge/1000,1,"kC",gold)

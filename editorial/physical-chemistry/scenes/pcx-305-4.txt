@@ -1,0 +1,31 @@
+池子没变，怎么多耗一倍功率？
+同步加快周转
+示意中，轮每转一圈代表周转10微摩尔，蓝池一直存着1毫摩尔。轮从每秒一圈加到两圈，每摩尔耗散仍是60000焦耳，所以J乘上这笔固定的耗散，功率就从0.60瓦升到1.20瓦。
+===画面===
+const j=10+10*t
+const p=j*60000/1000000
+const theta=2*pi*(8*t+4*t*t)
+ring(166,152,91,muted,4)
+ring(166,152,73,blue,4)
+ring(166,152,14,ink,3)
+for(let i=0;i<8;i++){
+const a=theta+i*pi/4
+line(166+15*cos(a),152+15*sin(a),166+71*cos(a),152+71*sin(a),blue,3)
+}
+dot(166+73*cos(theta),152+73*sin(theta),9,gold)
+line(166,54,166,72,ink,3)
+mark(166,33,"J",ink)
+line(257,152,289,152,muted,4)
+line(289,152,289,106,violet,3)
+arrow(289,106,344,106,violet,4)
+line(289,152,289,197,aqua,3)
+arrow(344,197,289,197,aqua,4)
+box(344,79,237,145,blue,0.09,18)
+frame(344,79,237,145,blue,2,1,18)
+for(let i=0;i<20;i++){
+const row=floor(i/5)
+dot(372+42*(i%5)+10*(row%2),101+32*row,6,blue,0.84)
+}
+mark(462,252,"ATP",ink)
+meter("周转率",j,1,"μmol/s",blue)
+meter("耗散功率",p,2,"W",gold)

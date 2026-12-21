@@ -1,0 +1,33 @@
+割线缩短后为什么会放平？
+缩小配比步长
+固定右侧系数为一，蓝线由能量分式逐点算出。左金点固定在最低处，右金点逐渐靠近它。两点的能量差比配比差缩小得更快，金色割线的斜率便趋近于零，贴向灰色水平切线。
+===画面===
+const step = 0.95-0.9*t
+const current = 1+step
+const base = -25/1.4
+const energy = (-16*(current*current+1)-18*current)/(current*current+1+0.8*current)
+const slope = (energy-base)/step
+const xNow = 325+240*step
+const yNow = 214-81*(energy-base)
+arrow(75,244,579,244,muted,1)
+arrow(75,244,75,43,muted,1)
+dash(76,214,565,214,muted,1.5)
+dash(325,78,325,244,faint,1.5)
+for(let i=0;i<100;i++){
+const a = i/50
+const b = (i+1)/50
+const ea = (-16*(a*a+1)-18*a)/(a*a+1+0.8*a)
+const eb = (-16*(b*b+1)-18*b)/(b*b+1+0.8*b)
+line(85+240*a,214-81*(ea-base),85+240*b,214-81*(eb-base),blue,2.5)
+}
+dash(xNow,yNow,xNow,244,faint,1.5)
+line(325,227,xNow,227,aqua,2)
+line(xNow,yNow,xNow,214,red,2)
+line(170,214+81*slope*155/240,567,214-81*slope*242/240,gold,2)
+dot(325,214,4,gold)
+ring(xNow,yNow,6,gold,2.5)
+mark(49,46,"E",ink)
+mark(590,264,"cₐ",ink)
+mark(325,264,"1",muted)
+meter("右侧配比",current,2,"",blue)
+meter("割线斜率",slope,3,"eV",gold)

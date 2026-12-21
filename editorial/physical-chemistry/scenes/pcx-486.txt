@@ -1,0 +1,69 @@
+同样的电流通久些，铝壳膜会厚多少？
+通电5分钟
+通电10分钟
+看截面|沿虚线从蓝壳边缘看到放大的截面，拖动滑条让电流持续通过，青色膜带随电荷增厚。|q=I\tau
+算留膜|顺着右图金点的竖向引导线读总电荷，先乘留膜效率，再除以六倍法拉第常数，得到留膜摩尔数。|n_{\mathrm{ox}}=\frac{\eta_F q}{6F}
+读膜厚|把留膜摩尔数换成体积再除以面积，沿金点的横向引导线读膜厚，电荷加倍时厚度也加倍。|h=\frac{Mn_{\mathrm{ox}}}{\rho A}
+假设电流恒为0.20安且效率、有效密度和面积固定，左侧膜带放大示意，五分钟时平均膜厚约2.8微米。
+铝壳与截面
+电荷与膜厚
+延长通电时间
+===画面===
+const u=ease(t,0,0.93),duration=k===0?300:600,qMax=0.20*duration,q=qMax*u;
+const slope=0.80*102*10000/(6*96485*3.0*10),h=slope*q;
+const left=375,bottom=246,right=596,top=38,qScale=132,hScale=6.2;
+const px=left+(right-left)*q/qScale,py=bottom-(bottom-top)*h/hScale;
+const endX=left+(right-left)*qMax/qScale,endY=bottom-(bottom-top)*slope*qMax/hScale;
+const film=11*h,surface=212-film;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(50,49,214,70,blue,0.26,20);
+frame(50,49,214,70,blue,2,20);
+frame(56,55,202,58,ink,1,16);
+box(64,62,186,44,blue,0.18,12);
+frame(64,62,186,44,blue,1,12);
+frame(74,69,41,30,ink,1,8);
+ring(85,79,5,ink,1,0.8);
+ring(103,89,5,ink,1,0.8);
+dot(102,76,2,ink,0.8);
+line(130,99,228,99,ink,1,0.32);
+line(130,105,228,105,ink,1,0.18);
+line(169,113,238,113,gold,2,0.95);
+dash(169,116,63,143,muted,1,0.6);
+dash(238,116,260,143,muted,1,0.6);
+frame(47,143,220,119,faint,1,9);
+box(61,212,191,35,muted,0.65,3);
+line(61,247,252,247,ink,1,0.45);
+for(let i=0;i<10;i++){
+const grain=69+i*18;
+line(grain,242,grain+11,223,ink,1,0.23);
+}
+if(h>0){
+box(61,surface,191,film,aqua,0.45);
+line(61,surface,252,surface,aqua,2);
+}
+dash(56,212,258,212,ink,1,0.62);
+if(film>8){
+arrow(239,211,239,surface+1,gold,2,0.95);
+}
+dot(239,surface,3,gold);
+for(let j=0;j<6;j++){
+const gy=bottom-(bottom-top)*j/hScale;
+const gx=left+(right-left)*20*(j+1)/qScale;
+line(left,gy,right,gy,faint,1,0.55);
+line(gx,top,gx,bottom,faint,1,0.55);
+}
+arrow(left,bottom,607,bottom,muted,2);
+arrow(left,bottom,left,29,muted,2);
+mark(604,264,"q",ink);
+mark(357,43,"h",ink);
+line(left,bottom,endX,endY,blue,2,0.65);
+ring(endX,endY,5,blue,1.5,0.9);
+dash(px,bottom,px,py,gold,1,0.7);
+dash(left,py,px,py,gold,1,0.7);
+line(left,bottom,px,py,aqua,3,0.95);
+ring(left,bottom,4,muted,1.5);
+dot(px,py,7,gold,0.24);
+dot(px,py,4,gold);
+meter("累计电荷",q,1,"C",blue);
+meter("平均膜厚",h,2,"μm",aqua);

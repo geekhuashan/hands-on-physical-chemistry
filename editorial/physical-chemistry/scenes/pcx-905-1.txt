@@ -1,0 +1,33 @@
+一颗光子怎样刚好够用？
+调高光频率
+灰色横线表示相邻的两个能级，紫色箭头表示能量差。光频率从约四十太赫兹调到一百二十太赫兹，金色箭头随之变长。约八十太赫兹时，两箭头顶端齐平，光子能量恰好等于能级差。
+===画面===
+const omega = 5e14
+const gap = 1.054571817e-34*omega
+const frequency = omega/(2*pi)
+const f = frequency*(0.5+t)
+const photon = gap*f/frequency
+const top = 225-120*photon/gap
+const match = abs(t-0.5)<0.006
+line(64,225,577,225,muted,2)
+line(335,105,577,105,muted,2)
+dash(160,105,335,105,muted,1)
+arrow(390,223,390,105,violet,4)
+arrow(175,223,175,top,gold,5)
+line(152,top,198,top,gold,3)
+line(371,105,409,105,violet,3)
+if(match){
+line(198,top,370,105,aqua,2)
+}
+for(let i=0;i<72;i++){
+const x = 70+1.2*i
+const y = 259+9*sin(i*pi*f/frequency/13)
+const next = 259+9*sin((i+1)*pi*f/frequency/13)
+line(x,y,x+1.2,next,gold,2)
+}
+mark(125,top,"hν",ink)
+mark(450,164,"ΔE",ink)
+mark(567,82,"v+1",ink)
+mark(567,249,"v",ink)
+meter("光频率",f/1e12,1,"THz",gold)
+meter("光子能量",photon/1e-20,2,"10⁻²⁰ J",gold)

@@ -1,0 +1,28 @@
+一千帕乘一升为何是一焦耳？
+拖宽这一格
+蓝线的高度ｐ固定在一千帕，琥珀色矩形的宽度从半升增至一升，面积所表示的功也从半焦耳增至一焦耳。换成帕和立方米后，高度的数值乘一千，宽度的数值除以一千，两个倍数恰好抵消。
+===画面===
+const p = 1
+const dV = lerp(0.5,1,t)
+const W = p*dV
+const x = 97+437*dV
+box(97,82,x-97,155,gold,0.24)
+for(let i=0;i<8;i++){
+const px = 97+(x-97)*i/8
+line(px,82,px,237,gold,1,0.32)
+}
+dash(97,82,534,82,muted,1)
+dash(534,82,534,237,muted,1)
+arrow(97,237,560,237,muted,2)
+arrow(97,237,97,48,muted,2)
+line(97,82,x,82,blue,4)
+line(x,82,x,237,gold,3)
+line(90,82,97,82,muted,2)
+line(534,237,534,245,muted,2)
+mark(70,48,"p",ink)
+mark(70,82,"1",ink)
+mark(534,263,"1",ink)
+mark(583,237,"ΔV",ink)
+mark((97+x)/2,154,"W",ink)
+meter("新增体积",dV,2,"L",gold)
+meter("对外做功",W,2,"J",blue)

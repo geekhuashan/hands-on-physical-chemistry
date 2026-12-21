@@ -1,0 +1,70 @@
+表面快十倍，镀铜也快十倍吗？
+原厚扩散层
+扩散层减半
+看铜片|青色离子向铜片移动，拖动时表面反应加快，先看板边青点逐渐变暗。|j=nFkc_s
+看补料|从铜片向右看，金色浓度线向体相升高，层越薄坡越陡，补料上限随之提高。|j_{\mathrm{lim}}=nFDc_b/\delta
+看镀速|右侧金点随表面反应增强沿曲线上移，却逐渐贴近虚线上限，读数给出实际镀速。|j=\frac{j_kj_{\mathrm{lim}}}{j_k+j_{\mathrm{lim}}}
+假设固定电位且铜沉积主导，各帧为稳态，原厚层末态电流密度为90.9安培每平方米，减半后166.7，粒子与镀层均为示意。
+铜片旁的溶液
+反应与实际镀速
+增强表面反应
+===画面===
+const u=ease(t,0,0.9), jk=100+900*u, jl=k===0?100:200, j=jk*jl/(jk+jl), s=1-j/jl;
+const sx=105, bw=k===0?130:65, bx=sx+bw, py=250-205*j/200, px=374+222*jk/1000;
+box(0,0,640,300,faint);
+frame(28,32,258,235,muted,2,1,10);
+box(31,65,252,198,blue,0.09,5);
+line(33,65,281,65,aqua,2,0.6);
+box(59,47,42,207,muted,0.7,4);
+box(96,69,9,182,gold,0.85,2);
+line(79,23,79,47,ink,3);
+line(67,24,91,24,ink,3);
+box(sx,70,bw,181,aqua,0.07);
+dash(bx,73,bx,250,aqua,2,0.7);
+dash(sx,73,sx,250,gold,1,0.6);
+for(let i=0;i<60;i++){
+const col=i%10, row=floor(i/10), q=(col+0.5)/10, yy=85+row*28, xx=111+q*163, f=clip((xx-sx)/bw), c=s+(1-s)*f;
+dot(xx,yy,3.3,aqua,0.12+0.8*c);
+}
+for(let i=0;i<6;i++){
+const yy=87+i*29, phase=(u*4+i/6)-floor(u*4+i/6), xx=bx-phase*bw;
+dot(xx,yy,4,aqua,0.85);
+arrow(135,yy+9,113,yy+9,aqua,1.5,0.25+0.65*j/200);
+}
+line(sx,242,bx,242,muted,1.5);
+line(sx,238,sx,246,muted,1.5);
+line(bx,238,bx,246,muted,1.5);
+line(sx,226,bx,100,gold,1,0.13);
+line(sx,226-126*s,bx,100,gold,3);
+dot(sx,226-126*s,5,gold);
+dot(bx,100,4,aqua);
+dash(sx,226,sx+26,226,muted,1,0.6);
+arrow(sx,55,bx,55,muted,1.5);
+mark(144,37,"δ",muted);
+mark(118,226-126*s-15,"c",gold);
+line(367,250,610,250,muted,2);
+arrow(367,250,367,28,muted,2);
+mark(604,273,"j_k",muted);
+mark(353,31,"j",muted);
+for(let i=0;i<4;i++){
+const gy=250-i*51.25;
+line(373,gy,608,gy,faint,1,0.6);
+}
+dash(374,250-205*jl/200,605,250-205*jl/200,aqua,2,0.8);
+mark(603,250-205*jl/200-14,"lim",aqua);
+for(let i=0;i<60;i++){
+const a=100+900*i/60, b=100+900*(i+1)/60, ya=a*jl/(a+jl), yb=b*jl/(b+jl);
+line(374+222*a/1000,250-205*ya/200,374+222*b/1000,250-205*yb/200,blue,3,0.5);
+}
+for(let i=0;i<60;i++){
+const a=100+900*u*i/60, b=100+900*u*(i+1)/60, ya=a*jl/(a+jl), yb=b*jl/(b+jl);
+line(374+222*a/1000,250-205*ya/200,374+222*b/1000,250-205*yb/200,gold,3);
+}
+ring(396.2,250-205*(100*jl/(100+jl))/200,5,ink,2,0.8);
+dash(px,py,px,250,gold,1.5,0.7);
+dash(367,py,px,py,gold,1.5,0.7);
+line(px,py,px,250-205*jl/200,red,2,0.6);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.35);
+meter("表面浓度",100*s,1,"%",aqua);
+meter("实际电流密度",j,1,"A/m²",gold);

@@ -1,0 +1,32 @@
+每秒的电荷怎么加起来？
+延长通电时间
+蓝色横线表示恒定的1.00毫安，金色竖片把通电时间内的电流逐片累加。拖到200秒，金色面积对应0.200库仑。拖到400秒，面积和电荷都翻倍。每片都是电流乘一小段时间，合起来就是q＝Iτ。
+===画面===
+const tau=100+300*t;
+const end=100+tau;
+const base=235;
+const level=105;
+for(let i=0;i<40;i++){
+const left=100+tau*i/40;
+const right=100+tau*(i+1)/40;
+line((left+right)/2,level,(left+right)/2,base,gold,(right-left)*0.88,0.35);
+}
+line(100,level,end,level,gold,3);
+dash(65,level,100,level,muted,1);
+dash(end,level,end,base,muted,1.5);
+dash(300,level,300,base,muted,1,0.5);
+dash(500,level,500,base,muted,1,0.5);
+arrow(75,base,555,base,muted,2);
+arrow(100,255,100,48,muted,2);
+line(100,level,520,level,blue,3);
+line(300,base-4,300,base+4,muted,2);
+line(500,base-4,500,base+4,muted,2);
+line(95,level,105,level,muted,2);
+dot(end,level,5,gold);
+mark(76,48,"I",ink);
+mark(566,235,"τ",ink);
+mark(65,105,"I",blue);
+mark((100+end)/2,170,"q",ink);
+mark(end,267,"τ",gold);
+meter("通电时间",tau,0,"s",blue);
+meter("总电荷",0.001*tau,3,"C",gold);

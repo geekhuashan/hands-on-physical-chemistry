@@ -1,0 +1,32 @@
+峰挤窄了，振幅涨多少？
+压窄分布
+青色截片随σ从2纳米缩到1纳米，宽减半，高加倍，所以每片面积守恒，连同两侧尾巴总概率仍为1。图上的峰高是A²，取正平方根才得到振幅A，因此A只增为原来的√2倍。
+===画面===
+const s=lerp(2,1,t)
+const p=1/(s*sqrt(2*pi))
+const top=242-440*p
+line(40,242,599,242,muted)
+line(320,248,320,46,muted)
+dash(320,top,465,top,muted,1)
+for(let i=0;i<48;i++){
+const u=-3.75+7.5*i/48
+const v=u+7.5/48
+const m=(u+v)/2
+const h=440*p*exp(-m*m/2)
+box(320+35*s*u,242-h,35*s*(v-u),h,aqua,i%2==0?0.30:0.48)
+}
+for(let i=0;i<80;i++){
+const u=-3.75+7.5*i/80
+const v=u+7.5/80
+line(320+70*u,242-220*exp(-u*u/2)/sqrt(2*pi),320+70*v,242-220*exp(-v*v/2)/sqrt(2*pi),muted,1,0.65)
+line(320+35*s*u,242-440*p*exp(-u*u/2),320+35*s*v,242-440*p*exp(-v*v/2),blue,2)
+}
+line(320,261,320+35*s,261,gold,2)
+line(320,255,320,267,gold,2)
+line(320+35*s,255,320+35*s,267,gold,2)
+mark(320+17.5*s,280,"σ",ink)
+mark(487,top,"A²",ink)
+mark(320,30,"ρ",ink)
+mark(613,242,"x",ink)
+meter("宽度参数",s,2,"nm",blue)
+meter("中心振幅",sqrt(p),3,"nm⁻¹ᐟ²",blue)

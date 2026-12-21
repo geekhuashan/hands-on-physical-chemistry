@@ -1,0 +1,33 @@
+步子加倍，斜率变吗？
+拉长相界小步
+蓝线是300开尔文附近的直线近似。金点从横走1开尔文、竖走0.2兆帕，移到横走2开尔文、竖走0.4兆帕。三角形两条直角边一起加倍，dp除以dT仍是每开尔文0.2兆帕。
+===画面===
+const dT = 1+t
+const slope = 0.00002/0.0000000001
+const dp = slope*dT
+const x0 = 107
+const y0 = 222
+const x = x0+190*dT
+const y = y0-dp*0.000375
+const xEnd = x0+190*2.18
+const yEnd = y0-slope*2.18*0.000375
+arrow(65,245,568,245,muted,2)
+arrow(65,245,65,35,muted,2)
+dash(65,y0,x0,y0,faint,2)
+dash(x0,y0,x0,245,muted,1)
+dash(65,y,x,y,muted,1)
+dash(x,y0,x,245,muted,1)
+line(x0,y0,xEnd,yEnd,blue,4)
+line(x0,y0,x,y0,aqua,4)
+line(x,y0,x,y,gold,4)
+line(x-12,y0,x-12,y0-12,muted,1)
+line(x-12,y0-12,x,y0-12,muted,1)
+dot(x0,y0,5,ink)
+ring(x,y,10,gold,2)
+dot(x,y,5,gold)
+mark(594,245,"T",muted)
+mark(43,39,"p",muted)
+mark((x0+x)/2,264,"dT",aqua)
+mark(x+30,(y+y0)/2,"dp",gold)
+meter("温移",dT,2,"K",blue)
+meter("增压",dp/1000000,2,"MPa",gold)

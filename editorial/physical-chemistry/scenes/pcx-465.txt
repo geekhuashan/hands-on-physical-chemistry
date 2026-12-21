@@ -1,0 +1,76 @@
+银铃不变轻，银还在进出吗？
+交换原速
+交换加倍
+浸入银铃|看银铃浸在蓝色溶液中，青绿与琥珀小球反向穿过表面，铃身轮廓始终保留。|r_a=r_c=r_0
+拆开零值|沿两色箭头看银的去向，两边每秒转化量相同，乘法拉第常数便得相等支路电流。|I_a=I_c=Fr_0A
+累计往返|右图两条轨迹随时间向上下展开，沉积与溶解各自累加，等量相抵后净质量变化仍为零。|m_a=m_c=Mr_0A\tau
+假设单反应平衡、面积一平方厘米，原速每平方米每秒一微摩尔，六十秒每向转化零点六四七微克，小球仅示意交换。
+溶液中的银铃
+双向累计质量
+推进浸泡时间
+===画面===
+const u=ease(t,0,0.92), sec=60*u, factor=k===0?1:2;
+const rate=0.000001*factor, area=0.0001, mass=107.87*rate*area*sec*1000000;
+const px=374+220*u, dy=mass*78;
+box(20,18,274,264,ink,0.025,16);
+box(348,18,272,264,ink,0.025,16);
+box(42,91,232,168,blue,0.12,10);
+line(42,56,42,250,muted,3);
+line(274,56,274,250,muted,3);
+arc(54,247,12,pi/2,pi,muted,3);
+arc(262,247,12,0,pi/2,muted,3);
+line(54,259,262,259,muted,3);
+line(44,91,272,91,blue,2,0.8);
+for(let i=0;i<5;i++){
+line(45,115+i*29,53,115+i*29,muted,1);
+}
+line(156,29,156,61,ink,3);
+ring(156,69,9,ink,3);
+oval(156,159,45,52,ink,0.12);
+box(120,158,72,43,ink,0.14,9);
+arc(156,147,35,pi,2*pi,ink,3);
+line(121,147,115,183,ink,3);
+line(191,147,197,183,ink,3);
+line(115,183,105,201,ink,3);
+line(197,183,207,201,ink,3);
+oval(156,202,51,9,ink,0.2);
+arc(156,202,51,0,pi,ink,3);
+line(156,167,156,205,muted,3);
+dot(156,211,7,ink);
+dash(105,222,207,222,muted,1,0.5);
+arrow(174,134,230,134,gold,2);
+arrow(230,164,183,164,aqua,2);
+for(let i=0;i<6;i++){
+const phase=(u*4*factor+i/6)-floor(u*4*factor+i/6);
+const bx=174+69*phase, by=134+7*sin(2*pi*phase+i);
+const cx=242-59*phase, cy=164+7*sin(2*pi*phase+i);
+dot(bx,by,4,gold,0.85);
+ring(cx,cy,4,aqua,2,0.9);
+}
+for(let i=0;i<7;i++){
+const ix=67+(i%2)*183, iy=110+i*20;
+ring(ix+3*sin(u*8+i),iy,3,blue,1.5,0.65);
+}
+for(let i=0;i<5;i++){
+line(374,46+i*50,594,46+i*50,faint,1,0.5);
+}
+arrow(374,253,374,35,muted,2);
+arrow(368,146,603,146,muted,2);
+mark(361,40,"m",ink);
+mark(604,164,"τ",ink);
+dash(374,146,594,45,muted,1,0.35);
+dash(374,146,594,247,muted,1,0.35);
+for(let i=0;i<48;i++){
+const a=u*i/48, b=u*(i+1)/48, scale=0.64722*factor*78;
+line(374+220*a,146-scale*a,374+220*b,146-scale*b,aqua,3);
+line(374+220*a,146+scale*a,374+220*b,146+scale*b,gold,3);
+}
+dash(px,146-dy,px,146+dy,muted,1,0.7);
+dash(374,146-dy,px,146-dy,aqua,1,0.5);
+dash(374,146+dy,px,146+dy,gold,1,0.5);
+dot(374,146,4,ink);
+dot(px,146-dy,6,aqua);
+dot(px,146+dy,6,gold);
+ring(px,146,5,ink,2);
+meter("浸泡时间",sec,1,"s",blue);
+meter("每向银量",mass,3,"μg",aqua);

@@ -1,0 +1,32 @@
+升温时，哪一截变长了？
+升高温度
+蓝框右沿钉在ΔHₜ，金色薄片的长度是TΔSₜ。把T从358.5拨到378.5 K，金片越过蓝框右沿。先有一小截焓差没被扣完，后来反而多扣了一截，Δμ就从正变负。
+===画面===
+const T=358.5+20*t
+const H=405.35
+const S=1.10
+const x=62
+const h=x+1.24*H
+const q=x+1.24*T*S
+const gap=H-T*S
+line(x,131,x+14,114,blue,2)
+line(x+14,114,h+14,114,blue,2)
+line(h+14,114,h,131,blue,2)
+line(h+14,114,h+14,173,blue,2)
+line(h+14,173,h,190,blue,2)
+box(x,131,h-x,59,blue,0.08)
+box(x,143,q-x,35,gold,0.73)
+frame(x,131,h-x,59,blue,2)
+line(q,143,q,178,gold,3)
+dash(h,192,h,236,blue,1)
+dash(q,180,q,236,gold,1)
+line(min(h,q),235,max(h,q),235,gap<0?red:blue,4)
+dot(h,235,3,blue)
+dot(q,235,3,gold)
+line(451,75,h,105,blue,1)
+line(389,207,389,181,gold,1)
+mark(423,59,"ΔHₜ",blue)
+mark(389,223,"TΔS",gold)
+mark(559,237,"Δμ",gap<0?red:ink)
+meter("温度项",T*S,2,"J/mol",gold)
+meter("化学势差",gap,1,"J/mol",blue)

@@ -1,0 +1,34 @@
+压差没变，流速怎么翻倍？
+缩短排液路
+示意图里，两头紫线之间是乳清要穿过的凝胶，蓝色箭头的长度表示u。两端的Δp固定，L从1厘米缩到0.5厘米，同样的压降摊在一半路程上，每米的压降就翻倍，u也跟着翻倍。
+===画面===
+const length = 1-0.5*t
+const speed = 5e-8/length
+const outlet = 108+394*length
+const tip = 108+speed/1e-7*176
+box(108,102,outlet-108,100,aqua,0.13,5)
+for(let i=0;i<16;i++){
+const x = 118+24*i
+if(x+18<outlet){
+oval(x+8,114,10,4,aqua,0.55)
+oval(x+12,134,9,5,aqua,0.48)
+oval(x+5,166,12,5,aqua,0.54)
+oval(x+12,188,10,4,aqua,0.48)
+line(x+8,114,x+12,134,aqua,3,0.44)
+line(x+5,166,x+12,188,aqua,3,0.44)
+}
+}
+line(108,99,108,205,violet,3)
+line(outlet,99,outlet,205,violet,3)
+arrow(108,151,tip,151,blue,4)
+mark(79,151,"u",blue)
+line(108,67,outlet,67,violet,2)
+line(108,67,108,85,violet,2)
+line(outlet,67,outlet,85,violet,2)
+mark((108+outlet)/2,42,"Δp",violet)
+line(108,235,outlet,235,ink,2)
+line(108,224,108,244,ink,2)
+line(outlet,224,outlet,244,ink,2)
+mark((108+outlet)/2,263,"L",ink)
+meter("排液路长",length,2,"cm",violet)
+meter("表观流速",speed*1e9,1,"nm/s",blue)

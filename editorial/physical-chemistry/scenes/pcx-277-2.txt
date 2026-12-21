@@ -1,0 +1,37 @@
+合账时，中间那份去哪了？
+加大第一步
+示意两张卡先把 A 变成 B，再把 B 变成 C，假设每步的标准反应自由能分别为 −4 和 +2 焦耳每摩尔。把第一步的倍数 a 拉到 2，与第二步的 b 相同，紫色 B 的生成和消耗便恰好抵消。两笔账 −8 和 +4 相加，得到 −4。
+===画面===
+const a=1+t
+const b=2
+const w=80*a
+const full=80*b
+const edge=240+w
+const first=-4*a
+const second=2*b
+frame(52,75,160,48,faint,2,1,7)
+frame(240,75,160,48,faint,2,1,7)
+frame(240,168,160,48,faint,2,1,7)
+frame(428,168,160,48,faint,2,1,7)
+box(212-w,75,w,48,blue,0.68,6)
+box(240,75,w,48,violet,0.68,6)
+box(240,168,full,48,violet,0.68,6)
+box(428,168,full,48,aqua,0.68,6)
+arrow(215,99,237,99,ink,2)
+arrow(403,192,425,192,ink,2)
+for(let i=0;i<16;i++){
+const x=245+10*i
+if(x<edge){
+arrow(x,129,x,162,violet,1.5,0.75)
+}else{
+line(x-3,155,x+3,161,red,2)
+}
+}
+line(edge,126,edge,164,gold,2)
+mark(131,49,"A",ink)
+mark(320,49,"B",violet)
+mark(508,242,"C",ink)
+mark(225,68,"a",ink)
+mark(415,232,"b",ink)
+meter("第一步账",first,1,"J/mol",blue)
+meter("合写总账",first+second,1,"J/mol",aqua)

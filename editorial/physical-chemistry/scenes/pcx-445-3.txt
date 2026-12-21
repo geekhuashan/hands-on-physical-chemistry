@@ -1,0 +1,27 @@
+横移越短，斜率会变吗？
+缩短横移距离
+固定温度为298.15开尔文、活度比为10时，金环沿蓝线左移，与起点的pH差从1缩到0.1。两点的电势始终同为约0.830伏，电势差为零，所以横移再短，斜率也仍为零。
+===画面===
+const h=lerp(1,0.1,t);
+const x0=170;
+const x1=x0+320*h;
+const phi=0.771+8.314*298.15/96485*log(10);
+const y=110;
+dash(80,y,570,y,faint,1);
+arrow(80,245,580,245,muted,2);
+arrow(80,245,80,35,muted,2);
+mark(596,245,"pH",ink);
+mark(55,35,"φ",ink);
+line(125,y,550,y,blue,3);
+dash(x0,y,x0,245,muted,1);
+dash(x1,y,x1,245,muted,1);
+line(x0,188,x1,188,gold,4);
+line(x0,179,x0,197,gold,2);
+line(x1,179,x1,197,gold,2);
+mark((x0+x1)/2,215,"ΔpH",gold);
+mark(x0,270,"1",muted);
+mark(490,270,"2",muted);
+dot(x0,y,6,blue);
+ring(x1,y,9,gold,3);
+meter("横移跨度",h,2,"",gold);
+meter("电势",phi,3,"V",blue);

@@ -1,0 +1,30 @@
+配成一对，两边各扣多少？
+增加配对比例
+框内十组头示意两种组分各自的总量，假设c₀为每升1毫摩尔。每合上一组，蓝头和紫头各少一个游离头。配对比例α从0.2升到0.8时，AB浓度从0.2升到0.8，任一游离组分则从0.8降到0.2毫摩尔每升。
+===画面===
+const n=floor(2+6*t);
+const a=n/10;
+frame(42,48,556,205,muted,2,1,16);
+for(let i=0;i<10;i++){
+const col=i-5*floor(i/5);
+const cx=100+110*col;
+const cy=105+100*floor(i/5);
+const paired=i<n;
+const gap=paired?20:48;
+const ay=cy-gap/2;
+const by=cy+gap/2;
+if(paired){
+oval(cx,cy,23,32,gold,0.16);
+}
+line(cx-9,ay,cx-23,ay-6,blue,2);
+line(cx-23,ay-6,cx-31,ay-2,blue,2);
+line(cx+9,by,cx+23,by+6,violet,2);
+line(cx+23,by+6,cx+31,by+2,violet,2);
+dot(cx,ay,10,blue);
+dot(cx,by,10,violet);
+}
+mark(100,27,"A⁻",blue);
+mark(210,27,"B⁺",violet);
+mark(320,278,"α",gold);
+meter("配对浓度",a,1,"mmol/L",gold);
+meter("游离浓度",1-a,1,"mmol/L",blue);

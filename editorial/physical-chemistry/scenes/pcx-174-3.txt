@@ -1,0 +1,37 @@
+分母少算糖，会差多少？
+增加蔗糖质量
+下方蓝色长片代表十摩尔水，右端金色细片代表蔗糖，上方把接缝附近横向放大一百倍。蔗糖质量增加时，金片随之变宽。稀溶液近似在分母里略去蔗糖，使分母偏小，算出的糖摩尔份额略偏大。
+===画面===
+const mass=1.71+1.71*t;
+const nA=10;
+const nB=mass/342;
+const exact=nB/(nA+nB);
+const approx=nB/nA;
+const w=40*nB;
+const zoom=100*w;
+dash(480,181,350,129,muted,1);
+dash(480+w,181,350+zoom,129,muted,1);
+box(80,187,400,44,blue,0.85);
+box(480,187,w,44,gold);
+line(80,187,480,187,ink,1);
+line(80,231,480,231,ink,1);
+line(80,187,80,231,ink,1);
+ring(480+w/2,209,12,gold,2);
+box(220,65,130,60,blue,0.85);
+box(350,65,zoom,60,gold);
+line(220,65,350+zoom,65,ink,1);
+line(220,125,350+zoom,125,ink,1);
+line(350+zoom,65,350+zoom,125,ink,1);
+line(350,58,350,132,ink,1);
+line(220,65,227,80,blue,4);
+line(227,80,213,98,blue,4);
+line(213,98,220,125,blue,4);
+arrow(350,43,350+zoom,43,gold,2);
+line(80,247,480,247,muted,1);
+line(80,241,80,253,muted,1);
+line(480,241,480,253,muted,1);
+mark(280,273,"n_A",blue);
+mark(350+zoom/2,24,"n_B",gold);
+mark(270,43,"百倍",muted);
+meter("真实份额",100*exact,5,"%",blue);
+meter("稀溶液近似",100*approx,5,"%",gold);

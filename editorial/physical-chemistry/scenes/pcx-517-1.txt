@@ -1,0 +1,34 @@
+每消耗一个碳酸根，阳极释放几个电子？
+推进阳极反应
+蓝色碳酸根从夹层移向阳极，在接点与左侧送来的氢气反应。氢气被氧化，每消耗一个碳酸根就释放两个紫色电子，沿上方导线离开。生成的水和二氧化碳分别从下方两个出口离开。
+===画面===
+const inlet = min(1,2*t)
+const outlet = max(0,2*t-1)
+const reacted = t >= 0.5 ? 1 : 0
+frame(367,84,132,150,blue,2,0.45,8)
+box(368,85,130,148,blue,0.08,8)
+box(343,107,25,103,ink,0.18,4)
+line(355,152,355,53,ink,3)
+arrow(355,53,560,53,ink,3)
+arrow(126,152,348,152,muted,2)
+arrow(474,152,362,152,blue,2)
+arrow(350,157,179,213,aqua,2)
+arrow(350,157,289,249,gold,2)
+ring(355,152,12,gold,2)
+mark(140,121,"H₂",ink)
+mark(462,111,"CO₃",blue)
+mark(139,218,"H₂O",aqua)
+mark(245,252,"CO₂",ink)
+mark(572,82,"e⁻",violet)
+if (reacted == 0) {
+oval(lerp(145,346,inlet),152,13,9,ink)
+oval(lerp(469,363,inlet),152,17,11,blue)
+} else {
+const travel = 250*outlet
+oval(lerp(346,185,outlet),lerp(160,211,outlet),13,9,aqua)
+oval(lerp(354,293,outlet),lerp(166,243,outlet),15,9,gold)
+dot(355+max(0,travel-63),max(53,116-travel),6,violet)
+dot(355+max(0,travel-81),max(53,134-travel),6,violet)
+}
+meter("消耗碳酸根",reacted,0,"个",blue)
+meter("释放电子",2*reacted,0,"个",violet)

@@ -1,0 +1,27 @@
+圆边往外走了多远？
+推迟观察时刻
+灰圈是第2分钟出生时的边界，蓝段是已有的半径 a₀。看到第6分钟，金段就是 G 乘上这4分钟，每分钟走0.10微米，共走0.40微米。把蓝段和金段接起来，就量到了半径 a。
+===画面===
+const time=2+4*t
+const growth=0.10*(time-2)
+const radius=0.20+growth
+const initial=32
+const r=160*radius
+const cx=293
+const cy=139
+oval(cx,cy,r,r,blue,0.12)
+ring(cx,cy,r,blue,3)
+ring(cx,cy,initial,muted,2)
+line(cx,cy,cx+initial,cy,blue,5)
+line(cx+initial,cy,cx+r,cy,gold,5)
+dot(cx,cy,4,ink)
+dot(cx+initial,cy,3,blue)
+dot(cx+r,cy,4.5,blue)
+mark(cx+10,cy-17,"a₀",blue)
+dash(cx,cy+8,cx,252,muted,1,0.65)
+dash(cx+r,cy+8,cx+r,252,muted,1,0.65)
+arrow(cx,252,cx+r,252,ink,2)
+line(cx,246,cx,258,ink,2)
+mark(cx+r/2,274,"a",ink)
+meter("观察时刻",time,1,"分钟",blue)
+meter("颗粒半径",radius,2,"微米",blue)

@@ -1,0 +1,30 @@
+过了5纳秒，还剩多少？
+推移撤光时间
+演示假设每格对应一次初始激发，颜色按期望份额填充。两路速率相加，每秒合计2亿，取倒数就是5纳秒。划到这时，蓝色激发态约剩37格，其余已退场，金色约16格表示已经发出的光子。
+===画面===
+const time = 5*t
+const remaining = 100*exp(-time/5)
+const photons = (100-remaining)*0.25
+const edge = remaining+photons
+for(let i=0;i<100;i++){
+const col = i%20
+const row = floor(i/20)
+const x = 48+27.5*col
+const y = 64+34*row
+const excited = clip(remaining-i)
+const lit = clip(edge-i)-excited
+box(x,y,21,23,muted,0.18,3)
+if(excited>0){
+box(x,y,21*excited,23,blue,0.73,2)
+}
+if(lit>0){
+box(x+21*excited,y,21*lit,23,gold,0.85,2)
+}
+frame(x,y,21,23,muted,1,0.34,3)
+}
+line(48,231,591.5,231,muted,1)
+line(48,225,48,231,muted,1)
+line(591.5,225,591.5,231,muted,1)
+mark(320,255,"N₀*",ink)
+meter("撤光后",time,1,"ns",blue)
+meter("激发态余量",remaining,1,"%",blue)

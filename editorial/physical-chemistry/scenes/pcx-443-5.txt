@@ -1,0 +1,33 @@
+负号怎样把118换成5？
+降低样品电压
+按正文的假设读数，沿蓝线向右走一格pH，就沿红箭头下降59毫伏，所以B带负号。金点从118移到59毫伏，横向落点便从5.00移到6.00。两次都从第一杯的177起算，下降的份额才对应走过的pH间隔。
+===画面===
+const px=5+t;
+const ex=118-59*t;
+const x=170+105*(px-4);
+const y=70+(177-ex)*0.8;
+line(85,245,560,245,muted,2);
+line(85,245,85,40,muted,2);
+mark(575,245,"p",muted);
+mark(85,27,"E",muted);
+dash(85,70,170,70,faint,1);
+dash(85,211.6,485,211.6,faint,1);
+dash(170,70,170,245,muted,1);
+dash(485,211.6,485,245,muted,1);
+line(170,70,485,211.6,blue,4);
+dot(170,70,6,aqua);
+dot(485,211.6,6,aqua);
+for(let i=0;i<4;i++){
+const xx=170+105*i;
+line(xx,241,xx,249,muted,2);
+}
+arrow(170,70,275,70,blue,3);
+arrow(275,70,275,117.2,red,3);
+mark(221,48,"1",blue);
+mark(311,89,"−59",red);
+dash(85,y,x,y,gold,2);
+dash(x,y,x,245,gold,2);
+dot(x,y,8,gold);
+ring(x,y,13,gold,2);
+meter("样品电压",ex,0,"mV",gold);
+meter("样品酸度",px,2,"",blue);

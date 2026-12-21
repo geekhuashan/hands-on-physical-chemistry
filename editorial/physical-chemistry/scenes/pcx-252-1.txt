@@ -1,0 +1,31 @@
+混合怎样把晶面稳住？
+降低共存温度
+沿用后文甲的算例，灰色高台示意纯液的化学势，蓝色晶面取作零点。温度从450降到400开尔文，灰台升高，金箭头也变长。液相份额由约0.735降到0.500，RT ln x的负值恰好抵消台阶，两侧才能齐平。
+===画面===
+const T=450-50*t;
+const R=8.314;
+const H=2000*R*log(2);
+const D=H*(1-T/500);
+const x=exp(-D/(R*T));
+const y=200-D*0.055;
+frame(65,200,180,55,blue,2,1,4)
+box(67,202,176,51,blue,0.10,3)
+frame(385,200,180,55,aqua,2,1,4)
+box(387,202,176,51,aqua,0.10,3)
+for(let i=0;i<18;i++){
+const c=i-6*floor(i/6);
+const r=floor(i/6);
+dot(85+c*28,213+r*15,4,blue)
+dot(405+c*27+3*sin(i*2),213+r*15+2*cos(i*3),4,aqua)
+}
+line(385,y,565,y,muted,3)
+dash(245,200,385,200,muted,2)
+arrow(475,y+5,475,193,gold,4)
+arrow(285,223,355,223,aqua,3)
+arrow(355,239,285,239,blue,3)
+mark(153,177,"μs",blue)
+mark(556,177,"μL",aqua)
+mark(565,y-22,"μ⁰L",muted)
+mark(437,(y+200)/2,"Δμ",gold)
+meter("温度",T,0,"K",blue)
+meter("甲液相份额",x,3,"",aqua)

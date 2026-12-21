@@ -1,0 +1,38 @@
+盖子大了，为什么功没变？
+加宽方盖
+蓝盖边长从10厘米加到20厘米，底面积A变成四倍。琥珀箭头标出的厚度Δx从10厘米缩到2.5厘米，正好是原来的四分之一。青色空间的A乘Δx仍是一升，外压p固定在100千帕，W就一直是100焦耳。
+===画面===
+const s = lerp(0.1,0.2,t)
+const A = s*s
+const dV = 0.001
+const dx = dV/A
+const F = 100000*A
+const w = 150*s/0.1
+const depth = 38*s/0.1
+const left = 300-w/2-depth/2
+const right = left+w
+const base = 251
+const top = base-137*dx/0.1
+box(left,top,w,base-top,aqua,0.23)
+for(let i=0;i<25;i++){
+const u = i/24
+line(right+depth*u,top-depth*u/2,right+depth*u,base-depth*u/2,aqua,3,0.37)
+line(left+depth*u,top-depth*u/2,right+depth*u,top-depth*u/2,blue,3,0.23)
+}
+line(left,top,right,top,blue,4)
+line(left,top,left+depth,top-depth/2,blue,2)
+line(left+depth,top-depth/2,right+depth,top-depth/2,blue,2)
+line(right+depth,top-depth/2,right,top,blue,2)
+line(left,top,left,base,muted,2)
+line(right,top,right,base,muted,2)
+line(right+depth,top-depth/2,right+depth,base-depth/2,muted,2)
+line(left,base,right,base,muted,2)
+line(right,base,right+depth,base-depth/2,muted,2)
+mark(300,top-depth/4-27,"A",ink)
+mark((left+right)/2,(top+base)/2,"ΔV",ink)
+dash(right+depth/2,top,525,top,muted,1)
+dash(right,base,525,base,muted,1)
+arrow(525,base,525,top,gold,3)
+mark(562,(base+top)/2,"Δx",ink)
+meter("盖上推力",F,0,"N",blue)
+meter("抬升距离",dx*100,2,"cm",gold)

@@ -1,0 +1,41 @@
+开头那么高，面积怎么还会变小？
+缩窄时间条
+横轴s是吸附开始后的时间，蓝线表示通量J，起点附近的曲线向上延伸。金色首条以平均通量为高，面积等于该段的到货量。条宽从2毫秒缩到0.5毫秒，条高翻倍，面积减半。
+===画面===
+const end = 0.008
+const duration = end/(4+12*t)
+const span = 488
+const width = span*duration/end
+const height = 23
+const first = 2*sqrt(end/duration)
+const mass = 2*sqrt(0.0000000001*duration/pi)*1000000
+const curveStart = span*(height/202)*(height/202)
+box(85,239-height*first,width,height*first,gold,0.34)
+frame(85,239-height*first,width,height*first,gold,2)
+for(let i=1;i<16;i++){
+const left = i*width
+const right = min(span,(i+1)*width)
+if(left<span){
+box(85+left,239-height*sqrt(span/left),right-left,height*sqrt(span/left),red,0.35)
+line(85+left,239-height*sqrt(span/left),85+right,239-height*sqrt(span/left),red,1)
+}
+}
+for(let i=0;i<100;i++){
+const x = i*span/100
+const next = (i+1)*span/100
+const start = max(x,width)
+if(next>width){
+box(85+start,239-height*sqrt(span/next),next-start,height*sqrt(span/next),blue,0.55)
+}
+if(next>curveStart){
+const visibleStart = max(x,curveStart)
+line(85+visibleStart,239-height*sqrt(span/visibleStart),85+next,239-height*sqrt(span/next),blue,2)
+}
+}
+dash(86,216,573,216,muted,1)
+arrow(85,239,588,239,muted,2)
+arrow(85,239,85,27,muted,2)
+mark(49,44,"J",ink)
+mark(604,239,"s",ink)
+meter("首条宽度",duration*1000,2,"ms",gold)
+meter("首条到货",mass,2,"mg/m²",blue)

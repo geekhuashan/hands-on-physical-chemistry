@@ -1,0 +1,36 @@
+擦得越偏，沿线速度少多少？
+增大碰撞偏量
+蓝箭头是来珠的相对速度v，青箭头是它在球心连线上的投影vₙ。顺着灰虚线看，蓝箭头的尖端垂直落到青箭头的尖端。b从0增到0.40纳米时，球心距d没变，连线却转到与来路垂直，投影就缩到零。
+===画面===
+const q=t
+const c=sqrt(max(0,1-q*q))
+const x=362-108*c
+const y=102+108*q
+const px=x+78*c*c
+const py=y-78*c*q
+dash(55,y,585,y,muted,1,0.55)
+oval(x+3,y+5,54,53,ink,0.09)
+oval(365,107,54,53,ink,0.09)
+dot(x,y,54,blue,0.18)
+dot(362,102,54,gold,0.23)
+ring(x,y,54,blue,2)
+ring(362,102,54,gold,2)
+oval(x-19,y-34,13,4,blue,0.18)
+oval(344,68,13,4,gold,0.35)
+line(x,y,362,102,ink,2)
+dash(440,102,440,y,muted,1.5)
+dash(416,102,440,102,muted,1)
+dash(x+78,y,px,py,muted,1.5)
+arrow(x,y,x+78,y,blue,3)
+if(c>0.02){
+arrow(x,y,px,py,aqua,4)
+}
+dot(x,y,4,ink)
+dot(362,102,4,ink)
+mark(473,102+54*q,"b",muted)
+mark(x+54*c-20*q,y-54*q-23,"d",ink)
+mark(x+92,y+26,"v",blue)
+mark(182,265,"vₙ",aqua)
+line(202,265,230,265,aqua,3)
+meter("碰撞偏量",0.40*q,2,"nm",blue)
+meter("沿线速率比",c,2,"",aqua)

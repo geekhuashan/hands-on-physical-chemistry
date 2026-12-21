@@ -1,0 +1,33 @@
+面积变小，乘回温度会怎样？
+升高温度
+矩形把T画成宽、A画成高。升到330开尔文时，蓝色矩形比灰框更宽，高度却从110降到100。金色铺片随整块一起变宽变矮，每片面积都没变，所以整块AT仍是33000，对应同一个CN。
+===画面===
+const T=300+30*t
+const A=33000/T
+const w=1.2*T
+const h=1.6*A
+const left=123
+const bottom=237
+const top=bottom-h
+box(left,top,w,h,blue,0.25)
+box(left+2*w/6,top+h/4,w/6,h/4,gold,0.78)
+for(let i=0;i<5;i++){
+line(left+w*(i+1)/6,top,left+w*(i+1)/6,bottom,blue,1,0.55)
+}
+for(let i=0;i<3;i++){
+line(left,top+h*(i+1)/4,left+w,top+h*(i+1)/4,blue,1,0.55)
+}
+frame(left,top,w,h,blue,2)
+dash(left-3,61,left+360,61,muted,2)
+dash(left+360,61,left+360,bottom,muted,2)
+line(101,top,101,bottom,blue,2)
+line(95,top,107,top,blue,2)
+line(95,bottom,107,bottom,blue,2)
+mark(72,(top+bottom)/2,"A",ink)
+line(left,254,left+w,254,gold,2)
+line(left,248,left,260,gold,2)
+line(left+w,248,left+w,260,gold,2)
+mark(left+w/2,276,"T",ink)
+mark(562,(top+bottom)/2,"AT",ink)
+meter("谱面积",A,1,"读数单位",blue)
+meter("面积乘温",A*T,0,"读数单位·K",gold)

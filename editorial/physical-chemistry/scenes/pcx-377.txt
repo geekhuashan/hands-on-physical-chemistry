@@ -1,0 +1,76 @@
+探头浸多深才看得见纯水导电？
+超纯水
+盐 1 μmol/L
+水中有离子|探头渐渐浸入水中，蓝圈里的正负电荷成对出现，纯水中每种离子的浓度由水离子积开方得到。|c_{\mathrm H}=c_{\mathrm{OH}}\simeq c^\circ\sqrt{K_w}
+迁移相加|蓝圈内的正负离子沿相反方向迁移，电流贡献同向，把各自的浓度乘摩尔电导率再相加。|\kappa_w\simeq(\lambda_{\mathrm H}^\infty+\lambda_{\mathrm{OH}}^\infty)c_{\mathrm H}/1000
+读出电导|沿金点向下看浸水面积，向左看电导，电导除以面积再乘极板间距，就得到这杯水的电导率。|G=\kappa A/d
+假设水温二十五摄氏度，极板相距一厘米并忽略边缘效应，浸水面积达一平方厘米时，纯水电导为54.8纳西门子。
+杯中电导探头
+面积与电导
+缓缓浸入探头
+===画面===
+const u=ease(t,0,0.94), area=0.16+0.84*u, bottom=134+100*area, top=bottom-108;
+const pure=(349.6+198.5)*sqrt(0.00000000000001)*1000000000/1000, conductivity=pure+126*k, conductance=conductivity*area;
+const ox=373, oy=249, span=223, scale=1.08, px=ox+span*area, py=oy-scale*conductance;
+box(0,0,640,300,faint);
+line(322,27,322,273,faint,1,0.4);
+box(46,134,226,124,blue,0.13,14);
+line(52,134,266,134,aqua,1.6,0.65);
+line(46,108,46,244,muted,2);
+line(272,108,272,244,muted,2);
+arc(60,244,14,0.5*pi,pi,muted,2);
+arc(258,244,14,0,0.5*pi,muted,2);
+line(60,258,258,258,muted,2);
+for(let i=0;i<8;i++){
+const gy=152+i*13;
+line(51,gy,58+4*(i%2),gy,muted,1,0.55);
+}
+dash(86,150,236,150,muted,1,0.46);
+line(100,top+9,222,top+9,muted,3);
+box(133,top,56,18,muted,0.92,5);
+box(141,top+4,40,10,blue,0.32,3);
+box(93,top+16,14,bottom-top-16,muted,0.92,4);
+box(215,top+16,14,bottom-top-16,muted,0.92,4);
+box(93,134,14,bottom-134,blue,0.78,3);
+box(215,134,14,bottom-134,blue,0.78,3);
+line(95,top+20,105,top+20,ink,1.4);
+line(100,top+15,100,top+25,ink,1.4);
+line(217,top+20,227,top+20,ink,1.4);
+const pairY=143+(bottom-150)*0.36, pairX=159+29*sin(2*pi*t);
+const split=8+33*ease(t,0.1,0.64);
+ring(pairX, pairY,8,blue,1,0.35);
+ring(161-split,pairY,6,blue,1.8);
+ring(161+split,pairY,6,blue,1.8);
+line(158-split,pairY,164-split,pairY,blue,1.5);
+line(158+split,pairY,164+split,pairY,blue,1.5);
+line(161+split,pairY-3,161+split,pairY+3,blue,1.5);
+arrow(148-split*0.3,pairY,133-split*0.3,pairY,blue,1.6,0.8);
+arrow(174+split*0.3,pairY,189+split*0.3,pairY,blue,1.6,0.8);
+if(k==1){
+const saltY=144+(bottom-150)*0.83;
+dot(155-33*u,saltY,3.5,violet);
+dot(168+33*u,saltY,3.5,violet);
+}
+for(let i=0;i<4;i++){
+const gx=ox+span*(i+1)/4, gy=oy-49*(i+1);
+line(gx,49,gx,oy,faint,1,0.4);
+line(ox,gy,601,gy,faint,1,0.4);
+}
+arrow(ox,oy,610,oy,muted,1.5);
+arrow(ox,oy,ox,37,muted,1.5);
+mark(610,269,"A",ink);
+mark(353,40,"G",ink);
+line(ox,oy,ox+span,oy-scale*conductivity,k==0?blue:violet,2,0.45);
+if(k==1){
+dash(ox,oy,ox+span,oy-scale*pure,blue,1.8,0.75);
+line(px,oy-scale*pure,px,py,violet,2,0.8);
+dot(px,oy-scale*pure,3,blue);
+}
+line(ox,oy,px,py,k==0?blue:violet,3,0.9);
+ring(ox+0.16*span,oy-0.16*scale*conductivity,4,ink,1.2,0.75);
+dash(px,py,px,oy,muted,1,0.65);
+dash(ox,py,px,py,muted,1,0.65);
+ring(px,py,9,gold,1.4,0.55);
+dot(px,py,4.5,gold);
+meter("浸水面积",area,2,"cm²",blue);
+meter("电导",conductance,1,"nS",gold);

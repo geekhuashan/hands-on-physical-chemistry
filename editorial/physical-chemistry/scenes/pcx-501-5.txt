@@ -1,0 +1,39 @@
+停在40毫伏还差多少？
+调高氢离子活度
+金点固定在原边界右侧四十毫伏处。氢离子活度增至十倍时，蓝尺铺满十格，平衡边界右移约九十八点五毫伏。下方从金点到边界的红箭头表示此时还需升高约五十八点五毫伏。
+===画面===
+const step=8.314*298*log(10)*1000/(6*96485)
+const moved=10*step*t
+const gap=moved-40
+const left=70
+const current=left+4.9*40
+const edge=left+4.9*moved
+const cell=4.9*step
+line(left,154,573,154,muted,2)
+line(left,146,left,162,muted,2)
+for(let i=0;i<10;i++){
+const a=left+cell*i
+const part=clip(10*t-i)
+frame(a,101,cell,27,faint,1)
+if(part>0){
+box(a,101,cell*part,27,blue,0.65)
+}
+}
+line(edge,89,edge,162,blue,3)
+dash(edge,201,edge,225,blue,1.5)
+dash(current,201,current,225,gold,1.5)
+dot(current,154,8,gold)
+mark(edge,66,"φₑᵩ",blue)
+mark(current,181,"φ",ink)
+mark(left,182,"0",muted)
+if(abs(gap)>3){
+arrow(current,225,edge,225,gap>0?red:blue,3)
+}else{
+if(gap==0){
+dot(current,225,4,ink)
+}else{
+line(current,225,edge,225,gap>0?red:blue,3)
+}
+}
+meter("边界右移",moved,1,"mV",blue)
+meter("距边界差",gap,1,"mV",ink)

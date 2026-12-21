@@ -1,0 +1,72 @@
+氩后为何换行，第三层还空几格？
+第三层 n=3
+第二层 n=2
+杯壁数格|看琥珀点沿杯壁一格格右移，每跨一格，所指的中性原子就多一个电子。|\Delta Z=\Delta N_e=1
+奇数拼方|看右侧纸格依次贴到旧方阵的右边和下边，每拼完一排，方阵边长就加一格。|\sum_{l=0}^{n-1}(2l+1)=n^2
+行末换行|每格两圈计入容量，实心点显示当前占据，杯壁换行时新增电子进入下一层的轨道。|N_{\max}=2n^2
+杯壁只示意相邻两行，纸格只计允许状态，假设填满时第三层可容十八个电子，滑到氩时实占八个。
+元素表杯
+轨道纸格
+沿杯壁数格
+===画面===
+const n=3-k, travel=8*ease(t,0,0.88), filled=min(8,floor(travel+0.000001)), wrap=ease(t,0.89,0.98);
+const fingerX=lerp(47+22*(travel-1),47,wrap), fingerY=lerp(143,188,wrap)-24*sin(pi*wrap);
+frame(236,91,48,105,muted,8,0.84,22);
+frame(242,100,33,86,blue,2,0.75,16);
+box(24,66,225,173,muted,1,24);
+box(28,69,217,166,blue,0.21,22);
+box(31,104,210,116,faint,0.65,12);
+oval(136,66,112,20,muted);
+oval(136,65,105,14,faint);
+oval(136,66,97,9,blue,0.22);
+arc(136,66,8,0,pi,aqua,1,0);
+line(57,226,215,226,ink,2,0.3);
+for(let i=0;i<8;i++){
+const cellX=37+22*i, hasElectron=i<filled;
+box(cellX,133,20,20,hasElectron?aqua:blue,hasElectron?0.65:0.25,3);
+frame(cellX,133,20,20,hasElectron?aqua:muted,1,0.9,3);
+line(cellX+5,139,cellX+14,139,ink,1,0.7);
+line(cellX+5,145,cellX+11,145,ink,1,0.46);
+}
+frame(37,178,20,20,wrap>=1?gold:muted,1.5,1,3);
+box(39,180,16,16,gold,0.34*wrap,2);
+line(42,184,51,184,ink,1,0.65);
+line(42,190,48,190,ink,1,0.46);
+dash(66,188,199,188,muted,1,0.5);
+arrow(49,121,199,121,muted,1.5,0.8);
+ring(47,143,9,ink,1,0.52);
+ring(fingerX,fingerY,10,gold,2.5);
+dot(fingerX,fingerY,3,gold);
+line(320,47,320,252,faint,1,0.65);
+const squareX=484-22*n, squareY=172, pitch=44;
+frame(squareX-4,squareY-38,44*n+8,44*n+8,muted,1,0.45*ease(t,0.49,0.81),4);
+const revealedRows=1+(t>=0.34?1:0)+(n===3&&t>=0.51?1:0);
+for(let i=0;i<9;i++){
+const shell=i===0?0:i<4?1:2, j=i-shell*shell, rowWidth=2*shell+1;
+const startX=484+47*(j-shell), startY=44+44*shell;
+const endX=squareX+22+pitch*(j<shell?shell:j-shell), endY=squareY+22+pitch*(j<shell?j:shell);
+const fold=ease(t,0.33+0.14*shell,0.53+0.14*shell), tileX=lerp(startX,endX,fold), tileY=lerp(startY,endY-34,fold);
+if(shell<n){
+const visible=shell<revealedRows, tileColor=shell===0?blue:shell===1?aqua:violet;
+const first=shell===0?filled>=1:shell===1?filled>=3+j:false;
+const second=shell===0?filled>=2:shell===1?filled>=6+j:false;
+frame(endX-18,endY-52,36,36,muted,1,0.23*(1-fold),5);
+if(visible){
+dash(startX,startY,tileX,tileY,tileColor,1,0.29*(1-fold));
+box(tileX-18,tileY-18,36,36,tileColor,0.21,5);
+frame(tileX-18,tileY-18,36,36,tileColor,1.5,1,5);
+ring(tileX-8,tileY,5,aqua,1.4);
+ring(tileX+8,tileY,5,violet,1.4);
+if(first){
+dot(tileX-8,tileY,3.5,aqua);
+}
+if(second){
+dot(tileX+8,tileY,3.5,violet);
+}
+}else{
+frame(startX-18,startY-18,36,36,tileColor,1,0.38,5);
+}
+}
+}
+meter("本层实占",filled,0,"个",blue);
+meter("已数容量",2*revealedRows*revealedRows,0,"个",blue);

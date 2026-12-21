@@ -1,0 +1,32 @@
+每摩尔降多快才会拖低读数？
+沿下降段增浓
+蓝线是摩尔电导率按指数下降时算出的电导率。金点右移，百分比之比从−1.40变到−1.54，始终小于−1，表示摩尔电导率下降的百分比超过浓度微增的百分比，所以红色切线始终向右下倾斜。
+===画面===
+const c=1000+100*t;
+const lm=0.0100*exp(-1.4*(c/1000-1));
+const kap=c*lm;
+const ratio=-1.4*c/1000;
+const slope=lm*(1-1.4*c/1000);
+const px=85+(c-900)*1.5;
+const py=245-(kap-8.8)*110;
+dash(85,113,535,113,faint,1);
+dash(235,40,235,245,faint,1);
+arrow(85,245,565,245,muted,2);
+arrow(85,245,85,35,muted,2);
+for(let i=0;i<60;i++){
+const ca=900+5*i;
+const cb=ca+5;
+const ka=ca*0.0100*exp(-1.4*(ca/1000-1));
+const kb=cb*0.0100*exp(-1.4*(cb/1000-1));
+line(85+(ca-900)*1.5,245-(ka-8.8)*110,85+(cb-900)*1.5,245-(kb-8.8)*110,blue,3);
+}
+dash(px,py,px,245,muted,1);
+dash(85,py,px,py,muted,1);
+line(px-60,py+40*slope*110,px+60,py-40*slope*110,red,3);
+arrow(px+30,py-20*slope*110,px+60,py-40*slope*110,red,3);
+dot(px,py,6,gold);
+mark(587,245,"c",ink);
+mark(65,32,"κ",ink);
+mark(px,268,"c",gold);
+meter("百分比之比",ratio,2,"1",red);
+meter("电导率",kap,2,"S/m",blue);

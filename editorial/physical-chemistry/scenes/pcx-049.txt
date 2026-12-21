@@ -1,0 +1,77 @@
+摆锤摆回原位，手机还能充多久？
+忽略散热
+散热1瓦
+摆回原位|看纸标同向掠过支架中线，再看底座里的青色储能格是否也回到起点。|\Delta U=U_{\rm end}-U_{\rm start}
+沿线查账|琥珀光点沿线去往手机，存量线往下走，散热打开时同样长的时间里降得更多。|\Delta U=Q_n-W_o
+读出时长|沿琥珀点的竖虚线读时间，存量降到零的那一刻，手机上的充电光也随之熄灭。|T=\frac{600}{2+P_{\rm loss}}
+假设底座初存六百焦耳、恒送两瓦且无外部补能，有散热时两百秒耗尽，摆速与热流均为示意。
+摆件与手机
+底座剩余储能
+让摆锤继续摆
+===画面===
+const loss=k===0?0:1, duration=600/(2+loss), seconds=300*ease(t,0,0.93), remaining=max(0,600-(2+loss)*seconds), active=seconds<duration, charge=2*min(seconds,duration);
+const phase=2*pi*5*seconds/300, angle=0.63*sin(phase), bx=102+88*sin(angle), by=63+88*cos(angle), px=102+48*sin(angle), py=63+48*cos(angle);
+const gx=376, gy=244, gw=214, gh=174, cx=gx+gw*seconds/300, cy=gy-gh*remaining/600, ex=gx+gw*duration/300;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+dash(102,69,102,180,muted,1,0.55);
+line(41,210,41,67,muted,5);
+line(41,67,102,63,muted,5);
+arc(102,63,109,pi/2-0.63,pi/2+0.63,faint,1.5);
+for(let i=0;i<9;i++){
+const tick=pi/2-0.63+i*1.26/8;
+line(102+105*cos(tick),63+105*sin(tick),102+111*cos(tick),63+111*sin(tick),muted,1,0.7);
+}
+ring(102,151,15,muted,1,0.5);
+line(102,63,bx,by,ink,3);
+dot(102,63,6,blue);
+dot(bx,by,16,blue);
+dot(bx-4,by-5,5,ink,0.4);
+box(px-6,py-4,12,8,red,1,2);
+box(29,209,147,41,blue,0.2,8);
+frame(29,209,147,41,muted,2,1,8);
+frame(45,220,112,18,aqua,1,0.7,3);
+for(let i=0;i<10;i++){
+const fraction=clip(10*remaining/600-i);
+box(48+10.7*i,223,9,12,aqua,0.12,2);
+box(48+10.7*i,223,0.01+8.99*fraction,12,aqua,clip(12*fraction),2);
+}
+line(176,231,194,231,muted,3);
+line(194,231,194,248,muted,3);
+line(194,248,242,248,muted,3);
+line(242,248,242,232,muted,3);
+for(let i=0;i<3;i++){
+const progress=seconds*0.04+i/3-floor(seconds*0.04+i/3), distance=99*progress;
+const sx=distance<18?176+distance:distance<35?194:distance<83?194+distance-35:242, sy=distance<18?231:distance<35?231+distance-18:distance<83?248:248-(distance-83);
+dot(sx,sy,2.5,gold,active?1:0);
+}
+box(209,111,66,123,blue,0.2,11);
+frame(209,111,66,123,ink,2,0.85,11);
+line(233,121,251,121,muted,2);
+frame(224,151,36,19,active?gold:muted,1.5,1,4);
+box(261,157,3,7,active?gold:muted,1,1);
+line(229,160,254,160,active?gold:muted,3,active?0.85:0.25);
+line(231,224,253,224,muted,2);
+for(let i=0;i<3;i++){
+const lift=10*(0.06*seconds+i/3-floor(0.06*seconds+i/3)), hx=53+35*i;
+arrow(hx,204-lift,hx+10,189-lift,red,2,k===1&&active?0.85:0);
+}
+for(let i=0;i<5;i++){
+const xx=gx+gw*i/4, yy=gy-gh*i/4;
+line(xx,70,xx,gy,faint,1,0.55);
+line(gx,yy,590,yy,faint,1,0.55);
+}
+arrow(gx,gy,605,gy,muted,1.5);
+arrow(gx,gy,gx,49,muted,1.5);
+mark(365,37,"U",ink);
+mark(602,266,"t",ink);
+dash(gx,70,ex,gy,blue,2,0.68);
+line(gx,70,min(cx,ex),cy,aqua,3);
+line(ex,gy,max(ex,cx),gy,aqua,3);
+dash(cx,gy,cx,cy,gold,1,0.7);
+dash(gx,cy,cx,cy,gold,1,0.7);
+ring(gx,70,5,blue,2);
+ring(ex,gy,5,blue,2);
+dot(cx,cy,6,gold);
+meter("已送电能",charge,1,"J",gold);
+meter("剩余储能",remaining,1,"J",aqua);

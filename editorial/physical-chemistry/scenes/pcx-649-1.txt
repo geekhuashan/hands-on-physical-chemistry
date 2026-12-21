@@ -1,0 +1,26 @@
+蓝珠变多，白珠还剩多少？
+把白珠变蓝
+示意盒里始终有一百颗珠，每颗代表0.01摩尔每升。变蓝的珠子向左移入蓝珠区。把蓝珠从十颗加到五十颗，白珠就从九十颗减到五十颗。蓝珠浓度是x，总浓度C没变，所以白珠浓度cₐ正好是C−x。
+===画面===
+const n=10+round(40*t)
+const x=n*0.01
+const cA=(100-n)*0.01
+frame(82,54,476,201,muted,2,1,18)
+for(let i=0;i<100;i++){
+const col=floor(i/10)
+const row=i-10*col
+const px=126+43*col+(i<n?-13:13)
+const py=73+18*row
+const bead=i<n?blue:faint
+const rim=i<n?blue:muted
+dot(px,py,7,bead)
+ring(px,py,7,rim,1,0.75)
+dot(px-2,py-2,2,ink,0.12)
+}
+mark(320,31,"C",ink)
+mark(37,155,"x",blue)
+line(53,155,73,155,blue,2)
+mark(603,155,"cₐ",ink)
+line(567,155,583,155,muted,2)
+meter("蓝珠浓度",x,2,"mol/L",blue)
+meter("白珠浓度",cA,2,"mol/L",muted)

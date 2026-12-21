@@ -1,0 +1,32 @@
+变成蒸气，为什么自由能不降？
+移动一小份液体
+蓝色密排点和上方疏排点示意液体与蒸气，金圈跟着一小份物质穿过液面。假设正己烷保持342 K的两相平衡，这份量从0.01增到0.10 mol，蒸气减液体的摩尔自由能差ΔG始终为零，换相没有自由能收益。
+===画面===
+const n=0.01+0.09*t;
+const py=220-135*t;
+const pr=10+8*sqrt(n/0.10);
+frame(100,45,440,210,muted,2);
+line(101,164,539,164,aqua,3);
+for(let i=0;i<40;i++){
+const px=120+43*(i-10*floor(i/10));
+const ly=185+18*floor(i/10);
+dot(px,ly,4,blue,0.65);
+}
+for(let i=0;i<10;i++){
+const gx=125+43*i;
+const gy=75+30*(i-2*floor(i/2));
+dot(gx,gy,4,aqua,0.8);
+}
+dash(320,78,320,231,faint,2);
+arrow(320,153,320,113,gold,3);
+ring(320,py,pr,gold,3);
+dot(320,py,5,gold);
+line(368,220,482,220,violet,3);
+line(368,85,482,85,violet,3);
+dash(482,85,482,220,muted,1);
+mark(404,52,"G",violet);
+mark(404,250,"G",violet);
+mark(280,py,"δn",gold);
+mark(488,151,"=",violet);
+meter("小份物质",n,2,"mol",gold)
+meter("摩尔自由能差",0,0,"J/mol",violet)

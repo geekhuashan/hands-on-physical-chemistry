@@ -1,0 +1,23 @@
+中间那盘为什么能抵消？
+拼接两段尺
+蓝段表示从 A 到 B 的焓变，青段表示从 B 到 C 的焓变。段长仅示意。把青段滑到蓝段下方，同一中间状态的焓在两段中一加一减，总焓变等于终点焓减起点焓。
+===画面===
+const x = lerp(450,232,t)
+const yA = 53
+const yB = 121
+const yC = 247
+const w = 86
+dash(158,yB,551,yB,muted,1,0.6)
+box(232,yA,w,yB-yA,blue,0.2,2)
+frame(232,yA,w,yB-yA,blue,2,2)
+box(x,yB,w,yC-yB,aqua,0.2,2)
+frame(x,yB,w,yC-yB,aqua,2,2)
+line(232,yB,w+232,yB,violet,5)
+line(x,yB,x+w,yB,violet,3)
+arrow(181,yA,181,yC,gold,3)
+dash(181,yC,x,yC,muted,1,0.6)
+mark(275,30,"Hₐ",blue)
+mark(145,yB,"Hᵦ",violet)
+mark(x+43,272,"H꜀",aqua)
+meter("接缝错位",100*(1-t),0,"%",violet)
+meter("算例总焓变",-2802.7,1,"kJ",gold)

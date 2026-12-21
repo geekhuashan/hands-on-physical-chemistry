@@ -1,0 +1,37 @@
+糖和盐怎么走同一步？
+沿配方线移动
+这是三角图靠水顶点的一角。红线平行于对着糖顶点的边，紫线平行于对着盐顶点的边。金点走到一半，两条线也各移完一半的间距。式里同一个 t 乘各自的端点差，糖降到百分之五，盐升到百分之零点五。
+===画面===
+const added = 50 + 50 * t
+const fraction = added / (100 + added)
+const scale = 4400
+const waterX = 542
+const waterY = 190
+const height = sqrt(3)/2
+const px = waterX - scale*0.10
+const qx = waterX - scale*0.01/2
+const qy = waterY - scale*0.01*height
+const zx = lerp(px,qx,fraction)
+const zy = lerp(waterY,qy,fraction)
+const sugar = (1-fraction)*0.10
+const salt = fraction*0.01
+const sugarX = waterX-scale*sugar
+for(let i=0;i<10;i++){
+const gx = waterX-scale*0.01*i
+line(gx,waterY,gx-60,waterY-120*height,faint,1)
+}
+line(53,waterY,waterX,waterY,muted,2)
+line(waterX,waterY,waterX-75,waterY-150*height,muted,2)
+dash(px,waterY,px-48,waterY-96*height,red,1,0.45)
+dash(qx,qy,px,qy,violet,1,0.55)
+line(sugarX,waterY,sugarX-66,waterY-132*height,red,2,0.78)
+line(zx,zy,waterX-scale*salt/2,zy,violet,2)
+line(px,waterY,qx,qy,ink,2)
+dot(px,waterY,5,blue)
+dot(qx,qy,5,violet)
+dot(zx,zy,7,gold)
+mark(px,218,"P",blue)
+mark(qx+27,qy-23,"Q",violet)
+mark(zx+19,zy-32,"Z",ink)
+meter("糖占比",100*sugar,2,"%",red)
+meter("盐占比",100*salt,2,"%",violet)

@@ -1,0 +1,30 @@
+差额怎么分到每一开尔文？
+拉长自由能差
+示意中T固定为500开尔文，从右侧零温焓量到左侧自由能，向左的蓝箭头表示负差额。五块各分给100开尔文。总差额从负5变到负10千焦每摩尔，每块也跟着加倍，再把每块平分100份，就得到Φ。
+===画面===
+const T = 500
+const phi = -10 - 10*t
+const difference = T*phi/1000
+const right = 568
+const width = -46*difference
+const left = right - width
+line(left,121,right,121,faint,2)
+dash(left,75,left,204,muted,1)
+dash(right,75,right,204,muted,1)
+for(let i=0;i<5;i++){
+const x = right - (i+1)*width/5
+box(x,118,width/5,58,aqua,0.16)
+frame(x,118,width/5,58,aqua,1)
+line(x+width/10,176,x+width/10,187,aqua,2)
+}
+arrow(right,97,left,97,blue,3)
+dot(left,121,4,blue)
+dot(right,121,4,ink)
+mark(left,59,"G°",blue)
+mark(right,59,"H°",ink)
+line(left,207,left+width/5,207,aqua,2)
+line(left,201,left,213,aqua,2)
+line(left+width/5,201,left+width/5,213,aqua,2)
+mark(left+width/10,238,"100",aqua)
+meter("自由能差",difference,1,"kJ/mol",blue)
+meter("每开尔文",phi,1,"J/(mol·K)",aqua)

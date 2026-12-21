@@ -1,0 +1,39 @@
+换了参考，四焦耳还在吗？
+平移离子参考
+青段缩短多少，紫段就延长多少，两段总落差不变。放大框里，金点始终比固体盐的灰点高四千焦每摩尔。稀溶液近似下，一毫摩尔盐溶解仍吸热约四焦耳。
+===画面===
+const a=50*t
+const hNa=-240+a
+const hCl=-167-a
+const hSalt=-411
+const hProducts=hNa+hCl
+const delta=hProducts-hSalt
+const yNa=48-0.48*hNa
+const yProducts=48-0.48*hProducts
+const ySalt=48-0.48*hSalt
+arrow(70,258,70,35,muted,1.5)
+arrow(70,48,426,48,muted,1.5)
+mark(47,37,"h",muted)
+mark(44,65,"0",muted)
+mark(413,28,"步骤",muted)
+dash(71,ySalt,421,ySalt,muted,1)
+line(91,48,142,48,ink,2)
+arrow(142,48,142,yNa,aqua,4)
+line(142,yNa,263,yNa,aqua,3)
+arrow(263,yNa,263,yProducts,violet,4)
+line(263,yProducts,354,yProducts,violet,3)
+mark(107,97,"Na⁺",aqua)
+mark(298,182,"Cl⁻",violet)
+dot(354,yProducts,5,gold)
+dot(398,ySalt,4,muted)
+line(359,yProducts-3,446,149,muted,1,0.65)
+line(404,ySalt+4,446,231,muted,1,0.65)
+frame(446,124,160,124,muted,1.5,8)
+line(461,156,590,156,gold,2)
+line(461,220,590,220,muted,2)
+arrow(477,218,477,158,gold,2)
+mark(535,186,"ΔᵣH",ink)
+dot(578,156,5,gold)
+dot(578,220,5,muted)
+meter("钠离子表值",hNa,0,"kJ/mol",blue)
+meter("摩尔反应焓",delta,0,"kJ/mol",gold)

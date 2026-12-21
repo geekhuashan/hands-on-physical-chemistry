@@ -1,0 +1,71 @@
+把表笔对调，哪杯会变？
+红笔接铜
+红笔接锌
+找准两端|红笔接图式右端，黑笔接左端；对调表笔时按倒写的图式记账，两杯电极和盐桥仍留在原处。|E=E_{\mathrm R}-E_{\mathrm L}
+量出势差|金点从原点沿斜线走，横向累积右端减左端的势差，纵向按每摩尔转移的电荷换算。|n=2,\quad \Delta_{\mathrm r}G=-2FE
+看清符号|跟着金点的横纵虚线读到终点，纵值为负时，按黑笔接左端、红笔接右端写出的反应方向可自发进行。|\lvert E\rvert=1.10\,\mathrm V,\quad \lvert\Delta_{\mathrm r}G\rvert\approx212\,\mathrm{kJ/mol}
+假设约二十五摄氏度、活度为一且液接电势可忽略，红笔接铜时终点为＋1.10伏，中途读数示意图上已累积的势差。
+锌铜原电池
+势差与自由能
+沿电势尺取差
+===画面===
+const u=ease(t,0,0.94), e=(k===0?1.10:-1.10)*u, g=-2*96485*e/1000;
+const znLead=k===0?muted:red, cuLead=k===0?red:muted;
+box(36,249,242,16,faint,0.30,8);
+box(39,165,96,81,blue,0.23,10);
+box(179,165,96,81,aqua,0.27,10);
+frame(38,136,98,112,muted,2,0.85,11);
+frame(178,136,98,112,muted,2,0.85,11);
+line(43,165,132,165,blue,2,0.85);
+line(182,165,271,165,aqua,2,0.85);
+for(let i=0;i<5;i++){
+const yy=151+i*18, tick=i%2===0?10:6;
+line(41,yy,41+tick,yy,muted,1,0.55);
+line(273-tick,yy,273,yy,muted,1,0.55);
+}
+line(113,181,113,119,muted,14);
+line(113,119,201,119,muted,14);
+line(201,119,201,181,muted,14);
+line(113,181,113,119,faint,9);
+line(113,119,201,119,faint,9);
+line(201,119,201,181,faint,9);
+dash(113,181,113,119,aqua,2,0.7);
+dash(113,119,201,119,aqua,2,0.7);
+dash(201,119,201,181,aqua,2,0.7);
+box(63,114,18,106,muted,1,3);
+box(233,114,18,106,gold,0.9,3);
+line(68,127,68,213,ink,2,0.35);
+line(238,127,238,213,ink,2,0.38);
+box(108,33,98,51,faint,1,10);
+frame(108,33,98,51,muted,2,0.9,10);
+box(120,43,74,18,blue,0.17,4);
+line(126,52,188,52,muted,1,0.6);
+dot(157+24*e/1.10,52,4,gold);
+line(72,115,72,73,znLead,3);
+line(72,73,130,73,znLead,3);
+line(242,115,242,73,cuLead,3);
+line(242,73,184,73,cuLead,3);
+box(64,106,16,17,znLead,1,4);
+box(234,106,16,17,cuLead,1,4);
+dot(130,73,5,znLead);
+dot(184,73,5,cuLead);
+const ox=481, oy=145, sx=95, sy=93, px=ox+sx*e/1.10, py=oy-sy*g/(2*96485*1.10/1000);
+for(let i=0;i<5;i++){
+const xx=ox+(i-2)*47.5, yy=oy+(i-2)*46.5;
+line(xx,43,xx,247,faint,1,0.45);
+line(373,yy,589,yy,faint,1,0.45);
+}
+arrow(365,oy,599,oy,muted,2);
+arrow(ox,255,ox,32,muted,2);
+mark(609,145,"E",ink);
+mark(454,33,"ΔG",ink);
+line(ox-sx,oy-sy,ox+sx,oy+sy,blue,2,0.6);
+ring(ox-sx,oy-sy,5,blue,2);
+ring(ox+sx,oy+sy,5,blue,2);
+dash(px,oy,px,py,gold,1.5,0.75);
+dash(ox,py,px,py,gold,1.5,0.75);
+line(ox,oy,px,py,aqua,3);
+ring(ox,oy,5,ink,1.5);
+dot(px,py,6,gold);
+meter("已取势差",e,2,"V",blue);
+meter("自由能变",g,1,"kJ/mol",gold);

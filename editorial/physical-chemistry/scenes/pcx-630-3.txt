@@ -1,0 +1,35 @@
+光子量怎么换成焦耳？
+增加吸收量
+上方蓝波的 λ 固定为 400 纳米。下方金色每满一格代表 0.08 微摩尔吸收光子带来的能量。用 0.40 微摩尔乘每微摩尔约 0.299 焦耳，五格合起来，Eₐ 约为 0.12 焦耳。
+===画面===
+const fraction=0.5+0.5*t
+const photons=0.80*fraction
+const wavelength=400*pow(10,-9)
+const perMole=6.02214076*pow(10,23)*6.62607015*pow(10,-34)*299792458/wavelength
+const energy=perMole*photons*pow(10,-6)
+dash(110,85,530,85,muted,1,0.5)
+dash(164,56,164,115,muted,1,0.7)
+dash(268,56,268,115,muted,1,0.7)
+line(164,54,268,54,muted,1.5)
+line(164,49,164,59,muted,1.5)
+line(268,49,268,59,muted,1.5)
+mark(216,32,"λ",ink)
+for(let i=0;i<80;i++){
+const x=112+5.2*i
+const phase=2*pi*(x-164)/104
+line(x,85-18*cos(phase),x+5.2,85-18*cos(phase+2*pi*5.2/104),blue,2.5)
+}
+arrow(320,111,320,148,aqua,3)
+box(72,156,496,104,ink,0.06,10)
+frame(72,156,496,104,ink,2,0.85,10)
+line(87,237,553,237,muted,1,0.45)
+mark(599,201,"Eₐ",ink)
+for(let i=0;i<10;i++){
+const x=86+47*i
+const fill=clip(10*fraction-i)
+frame(x,171,44,54,gold,1,0.65,4)
+box(x+1,172,42*fill,52,gold,0.77,3)
+line(x+3,244,x+41,244,muted,1,0.45)
+}
+meter("吸收光子",photons,2,"μmol",blue)
+meter("吸收能量",energy,2,"J",gold)

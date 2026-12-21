@@ -1,0 +1,38 @@
+珠子的横坐标要投影几次？
+转动球面珠子
+左边侧看，青线是斜线 r 的水平投影 r sinθ。右边俯看，把同一段青线再投到横轴，红线就是带符号的 x。滑到中点时，青线还有长度，却与横轴垂直，所以 x/r 等于零。
+===画面===
+const theta=30+60*t
+const phi=60+60*t
+const a=theta*pi/180
+const b=phi*pi/180
+const h=98*sin(a)
+const sx=160+h
+const sy=158-98*cos(a)
+const dx=h*cos(b)
+const ty=158-h*sin(b)
+ring(160,158,98,faint,2)
+ring(464,158,98,faint,2)
+dash(160,158,269,158,muted,1)
+dash(464,47,464,269,muted,1)
+arrow(160,158,160,45,muted,2)
+arrow(350,158,582,158,muted,2)
+mark(138,48,"z",muted)
+mark(599,158,"x",muted)
+mark(464,37,"y",muted)
+line(160,158,sx,sy,blue,3)
+arc(160,158,29,-pi/2,a-pi/2,blue,2)
+dash(sx,sy,sx,158,muted,1)
+line(160,158,sx,158,aqua,5)
+line(464,158,464+dx,ty,aqua,5)
+arc(464,158,27,-b,0,aqua,2)
+dash(464+dx,ty,464+dx,158,muted,1)
+line(464,158,464+dx,158,red,5)
+dot(sx,sy,7,gold)
+dot(464+dx,ty,7,gold)
+dot(464+dx,158,4,red)
+mark(117,114,"θ",blue)
+mark(226,206,"r",blue)
+mark(515,122,"φ",aqua)
+meter("俯视角",phi,0,"°",aqua)
+meter("方向分量",dx/98,2,"1",red)

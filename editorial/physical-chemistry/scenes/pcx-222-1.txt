@@ -1,0 +1,30 @@
+为什么等摩尔时最费劲？
+拨动组分比例
+把方格总宽和总高各看成一。琥珀格的宽是上沿蓝段占的x，高是右沿青段占的1−x，所以面积就是x(1−x)。χ固定取2.5。拖到x等于0.50时，琥珀格变成正方形，面积和混合代价都达到最大。
+===画面===
+const x=0.15+0.7*t
+const chi=2.5
+const side=184
+const left=228
+const top=62
+const right=left+side
+const bottom=top+side
+const splitX=left+side*x
+const splitY=top+side*(1-x)
+box(left,top,side,side,faint,0.35)
+box(left,top,splitX-left,splitY-top,gold,0.62)
+box(splitX,top,right-splitX,splitY-top,aqua,0.12)
+box(left,splitY,splitX-left,bottom-splitY,blue,0.12)
+frame(left,top,side,side,muted,2)
+line(splitX,top,splitX,bottom,muted,1.5)
+line(left,splitY,right,splitY,muted,1.5)
+line(left,top,splitX,top,blue,6)
+line(splitX,top,right,top,aqua,6)
+line(right,top,right,splitY,aqua,6)
+line(right,splitY,right,bottom,blue,6)
+dash(left,top-13,left,top-4,muted,1)
+dash(splitX,top-13,splitX,top-4,muted,1)
+mark((left+splitX)/2,31,"x",blue)
+mark(right+35,(top+splitY)/2,"1−x",aqua)
+meter("摩尔分数",x,2,"",blue)
+meter("混合代价",chi*x*(1-x),3,"",gold)

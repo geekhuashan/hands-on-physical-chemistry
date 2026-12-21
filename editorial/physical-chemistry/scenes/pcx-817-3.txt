@@ -1,0 +1,33 @@
+少掉的趟数怎么补回来？
+抽走一半空气
+同温且速度梯度固定时，金色分子向下带过中线的向右动量比青色分子向上带回的多。抽走一半后，箭头变细表示过线趟数减半，取样距离随ℓ加倍使每趟动量差加倍，两项相乘仍为初值。
+===画面===
+const q=1-0.5*t;
+const r=1/q;
+const reach=42*r;
+const width=5*q;
+line(65,40,575,40,ink,4);
+line(65,260,575,260,ink,4);
+dash(65,150,575,150,muted,2);
+line(100,150-reach,550,150-reach,faint,2);
+line(100,150+reach,550,150+reach,faint,2);
+arrow(100,150-reach,100+65+24*r,150-reach,blue,3);
+arrow(100,150+reach,100+65-24*r,150+reach,blue,3);
+for(let i=0;i<3;i++){
+const x=245+100*i;
+arrow(x-25,150-reach,x+10,150+reach,gold,width);
+arrow(x+35,150+reach,x+48,150-reach,aqua,width);
+dot(x-25+35*t,150-reach+2*reach*t,6,gold);
+dot(x+35+13*t,150+reach-2*reach*t,6,aqua);
+ring(x-25,150-reach,5,gold,2);
+ring(x+35,150+reach,5,aqua,2);
+}
+line(555,150-reach,555,150,gold,2);
+line(549,150-reach,561,150-reach,gold,2);
+line(549,150,561,150,gold,2);
+mark(579,150-reach/2,"ℓ",gold);
+mark(73,150-reach,"u₊",blue);
+mark(73,150+reach,"u₋",blue);
+mark(42,150,"0",muted);
+meter("趟数比",q,2,"倍",aqua);
+meter("动量差比",r,2,"倍",gold);

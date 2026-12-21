@@ -1,0 +1,34 @@
+剩下的次数怎么数成二十块？
+每六次合一块
+60 个岔口各点 3 次，共 180 次，沿面描边也是这个数。示意图左侧十二块紫色五边形各占 5 次，扣掉 60 次。右侧蓝点每凑齐 6 个就沿边围成一块，120 次刚好围成 20 块六边形。
+===画面===
+const step=20*t
+for(let i=0;i<32;i++){
+const pent=i<12
+const index=pent?i:i-12
+const cols=pent?3:5
+const row=floor(index/cols)
+const col=index-row*cols
+const x=pent?63+55*col:262+75*col
+const y=65+55*row
+const n=pent?5:6
+const r=pent?19:23
+const color=pent?violet:blue
+const close=pent?1:clip(step-index)
+for(let j=0;j<6;j++){
+if(j<n){
+const a=-pi/2+j*2*pi/n
+const b=a+2*pi/n
+const midX=x+r*(cos(a)+cos(b))/2
+const midY=y+r*(sin(a)+sin(b))/2
+const pileX=x+9*(j-3*floor(j/3)-1)
+const pileY=y+9*(floor(j/3)-0.5)
+line(x+r*cos(a),y+r*sin(a),x+r*cos(b),y+r*sin(b),color,2,close)
+dot(lerp(pileX,midX,close),lerp(pileY,midY,close),2.8,color)
+}
+}
+}
+mark(118,266,"5f₅",violet)
+mark(412,266,"6f₆",blue)
+meter("已分组",6*floor(step),0,"次",blue)
+meter("围成六边形",floor(step),0,"块",aqua)

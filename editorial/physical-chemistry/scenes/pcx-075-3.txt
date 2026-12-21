@@ -1,0 +1,40 @@
+凝下一摩尔，读数落在哪？
+增加凝结水量
+左侧青色蒸气逐渐凝成蓝色液态水，右侧金点下移。凝结一摩尔时，红箭头的落差对应每摩尔反应多放热44.0千焦，反应焓降到−846.3。两摩尔全凝结时，反应焓降到−890.3。
+===画面===
+const n=2*t;
+const H=-802.3-44.0*n;
+const y=75+150*t;
+const h=77*t;
+line(110,85,110,245,ink,3)
+line(110,245,290,245,ink,3)
+line(290,85,290,245,ink,3)
+if(t>0){
+box(113,245-h,174,h,blue,0.3)
+line(114,245-h,286,245-h,blue,3)
+for(let i=0;i<15;i++){
+const x=130+30*(i%5);
+const yy=245-(10+19*floor(i/5))*t;
+dot(x,yy,4*t,blue,t)
+}
+}
+for(let i=0;i<15;i++){
+const x=130+30*(i%5);
+const yy=105+(floor(i/5)+0.5)*(245-h-105)/3;
+dot(x,yy,3,aqua,1-t)
+}
+line(370,75,550,75,aqua,2)
+line(370,225,550,225,blue,2)
+dash(370,150,550,150,muted,1)
+line(395,75,395,225,muted,2)
+if(t>0){
+arrow(475,75,475,y,red,4,t)
+}
+line(395,y,550,y,gold,3)
+dot(530,y,7,gold)
+mark(570,75,"g",aqua)
+mark(570,225,"l",blue)
+mark(395,45,"ΔᵣH",ink)
+mark(200,270,"n",blue)
+meter("凝结水量",n,2,"mol",blue)
+meter("当前反应焓",H,1,"kJ/mol反应",gold)

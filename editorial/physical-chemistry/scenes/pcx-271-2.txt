@@ -1,0 +1,31 @@
+扣掉随热进来的熵还剩多少？
+增大反应小步
+假设在 300 开尔文走 0.02 摩尔，左边水浴供给 6 焦耳。活塞里的蓝片是随热进来的 dH/T，蓝片和金片合起来是 dS。扣掉蓝片，金片剩 0.04 焦耳每开尔文，也就是把 12 焦耳的自由能落差除以 T。
+===画面===
+const step=lerp(0.01,0.05,t)
+const heat=300*step
+const produced=600*step/300
+const w=1440*step
+frame(51,94,159,150,muted,2,1,12)
+box(58,139,145,98,aqua,0.14,8)
+line(58,139,203,139,aqua,2)
+for(let i=0;i<5;i++){
+arc(73+26*i,183,10,0.18,2.95,aqua,1.5,0.6)
+arc(73+26*i,209,10,0.18,2.95,aqua,1.5,0.6)
+}
+line(289,75,289,243,ink,4)
+line(572,75,572,243,ink,4)
+line(289,243,572,243,ink,4)
+box(291,95,279,14,muted,0.65,3)
+line(431,48,431,95,muted,5)
+line(411,48,451,48,muted,4)
+box(322,149,w,54,blue,0.7)
+box(322+w,149,2*w,54,gold,0.75)
+frame(322,149,3*w,54,ink,1)
+arrow(188,175,310,175,blue,2+heat/5)
+mark(127,117,"T",aqua)
+mark(246,151,"dH",blue)
+mark(322+1.5*w,127,"dS",ink)
+mark(322+2*w,223,"dᵢS",gold)
+meter("吸收热量",heat,1,"J",blue)
+meter("内部熵产",produced,3,"J/K",gold)

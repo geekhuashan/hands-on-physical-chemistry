@@ -1,0 +1,32 @@
+阱深为什么要从谷底量？
+拉开两核距离
+金点沿蓝色势能曲线向右走，两核越拉越开，能量逐渐接近灰色解离线。紫箭头始终从谷底量到解离线，表示固定的阱深Dₑ。图中的阱深为2.79电子伏特。
+===画面===
+const de=2.79;
+const ev=1.602e-19;
+const a=sqrt(100/(2*de*ev));
+const r=1.06e-10+2.5e-10*t;
+const en=de*(pow(1-exp(-a*(r-1.06e-10)),2)-1);
+line(65,258,600,258,muted,2);
+line(65,258,65,32,muted,2);
+dash(70,65,585,65,muted,2);
+mark(610,258,"R",ink);
+mark(44,35,"E",ink);
+for(let i=0;i<80;i++){
+const q1=-0.55e-10+3.05e-10*i/80;
+const q2=-0.55e-10+3.05e-10*(i+1)/80;
+const e1=de*(pow(1-exp(-a*q1),2)-1);
+const e2=de*(pow(1-exp(-a*q2),2)-1);
+line(100+(q1+0.55e-10)*1.4e12,65-e1*60,100+(q2+0.55e-10)*1.4e12,65-e2*60,blue,3);
+}
+dash(177,232.4,177,258,faint,2);
+mark(177,277,"Rₑ",ink);
+arrow(565,232.4,565,65,violet,4);
+line(177,232.4,555,232.4,faint,2);
+mark(592,152,"Dₑ",violet);
+const px=177+(r-1.06e-10)*1.4e12;
+const py=65-en*60;
+dot(px,py,6,gold);
+dash(px,py,px,258,gold,1);
+meter("核距",r/1e-10,2,"Å",gold);
+meter("势能",en,3,"eV",blue);

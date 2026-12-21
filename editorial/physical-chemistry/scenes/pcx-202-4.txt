@@ -1,0 +1,32 @@
+两段距离怎么读出下层占比？
+降低乙占比
+金点z往左走，到上层端点xᵤ的金线缩短，两端间的灰线仍长0.60。走到0.25时，金线长0.15，正好是灰线的四分之一。每克下层多含的乙相同，所以这个比值就是下层质量占比。
+===画面===
+const z=0.40-0.15*t
+const fraction=(z-0.10)/(0.70-0.10)
+const point=57+480*(z-0.10)
+const bottom=246
+const upperHeight=180*(1-fraction)
+const lowerHeight=180*fraction*5/6
+const boundary=bottom-lowerHeight
+const surface=boundary-upperHeight
+dash(505,171,610,171,muted,1,0.75)
+box(516,surface,83,upperHeight,blue,0.23)
+box(516,boundary,83,lowerHeight,aqua,0.52)
+line(516,surface,599,surface,blue,2)
+line(516,boundary,599,boundary,aqua,3)
+line(515,42,515,bottom,ink,2)
+line(600,42,600,bottom,ink,2)
+line(515,bottom,600,bottom,ink,2)
+line(57,176,345,176,muted,2)
+line(57,166,57,186,muted,2)
+line(345,166,345,186,muted,2)
+dash(57,125,57,166,muted,1)
+dash(point,125,point,166,muted,1)
+line(57,125,point,125,gold,5)
+dot(point,125,7,gold)
+mark(point,96,"z",ink)
+mark(57,207,"xᵤ",ink)
+mark(345,207,"xₗ",ink)
+meter("整管乙占比",100*z,1,"%",gold)
+meter("下层质量占比",100*fraction,1,"%",aqua)

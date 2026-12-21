@@ -1,0 +1,69 @@
+离子一样多，电流就平分吗？
+正离子迁移率5
+正离子迁移率8
+盐水过线|蓝色正离子向右、青色负离子向左漂移，盯住杯中虚线，看两侧薄层随时间变厚。|\Delta x_\pm=u_\pm\mathcal E\Delta t
+电荷累积|右图两条轨迹记录净过线电荷，青线斜率保持不变，蓝线随按钮改变并与青线重合。|Q_\pm=FcAu_\pm\mathcal E\Delta t
+分担电流|同一时刻比较两点高度，电荷比就是电流比，正离子份额从约百分之三十八变为一半。|t_+=\frac{Q_+}{Q_++Q_-}=\frac{u_+}{u_++u_-}
+假设均匀稀溶液，两类浓度各为1摩尔每立方米，截面1平方厘米，电场10伏每米，示意放大漂移，主例一秒正电荷约4.8微库仑。
+盐水截面
+净电荷累积
+持续施加电场
+===画面===
+const u=ease(t,0,0.9), seconds=10*u, mobility=k===0?5:8;
+const qp=0.965*mobility*seconds, qm=7.72*seconds, dp=8*mobility*u, dm=64*u;
+const px=380+220*u, py=248-2.4*qp, my=248-2.4*qm;
+box(30,66,254,200,faint,0.18,18);
+box(39,84,236,171,blue,0.10,10);
+line(30,50,30,248,ink,3);
+line(284,50,284,248,ink,3);
+arc(48,248,18,pi/2,pi,ink,3);
+arc(266,248,18,0,pi/2,ink,3);
+line(48,266,266,266,ink,3);
+line(39,84,275,84,aqua,2,0.7);
+box(150,57,16,20,gold,0.85,3);
+dash(158,88,158,248,gold,2,0.85);
+dash(44,168,270,168,faint,1);
+box(158-8*mobility,104,8*mobility,45,blue,0.08,3);
+box(158,189,64,45,aqua,0.08,3);
+box(158-dp,104,max(0.1,dp),45,blue,0.25,3);
+box(158,189,max(0.1,dm),45,aqua,0.25,3);
+line(158-dp,102,158-dp,151,blue,2,0.8);
+line(158+dm,187,158+dm,236,aqua,2,0.8);
+for(let i=0;i<10;i++){
+const start=59+20*i, xp=49+(start-49+dp)-200*floor((start-49+dp)/200), xm=49+(start-49-dm)-200*floor((start-49-dm)/200);
+ring(start,126,5,muted,1,0.35);
+ring(start,212,5,muted,1,0.35);
+dot(xp,126,7,blue);
+line(xp-3,126,xp+3,126,ink,1.5);
+line(xp,123,xp,129,ink,1.5);
+dot(xm,212,7,aqua);
+line(xm-3,212,xm+3,212,ink,1.5);
+}
+arrow(91,98,132,98,blue,2);
+arrow(228,242,187,242,aqua,2);
+arrow(108,41,207,41,gold,2);
+mark(228,41,"E",gold);
+for(let i=0;i<5;i++){
+const gx=380+55*i, gy=248-48*i;
+line(gx,49,gx,248,faint,1,0.4);
+line(380,gy,604,gy,faint,1,0.4);
+}
+arrow(380,248,609,248,muted,2);
+arrow(380,248,380,34,muted,2);
+mark(611,271,"t",muted);
+mark(360,37,"Q",muted);
+line(380,248,600,248-2.4*9.65*mobility,blue,2,0.22);
+line(380,248,600,62.72,aqua,2,0.22);
+box(max(380,px-11),my,max(0.1,min(11,px-380)),max(0.1,248-my),gold,0.08);
+for(let i=0;i<40;i++){
+const a=u*i/40, b=u*(i+1)/40;
+line(380+220*a,248-23.16*mobility*a,380+220*b,248-23.16*mobility*b,blue,4);
+line(380+220*a,248-185.28*a,380+220*b,248-185.28*b,aqua,2);
+}
+dash(px,248,px,my,gold,1,0.7);
+dash(380,py,px,py,blue,1,0.65);
+dash(380,my,px,my,aqua,1,0.65);
+dot(px,py,6,blue);
+ring(px,my,9,aqua,2.5);
+meter("正电荷",qp,1,"μC",blue);
+meter("负电荷",qm,1,"μC",aqua);

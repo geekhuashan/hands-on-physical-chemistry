@@ -1,0 +1,34 @@
+钾进门为何能省一笔？
+调低膜内电位
+把功画成高度。青坡随 RT ln 30 向上，活度比固定，所以这段不动。钾带正电，进门时从外侧高电位走向内侧低电位，红箭头就向下。膜内低90毫伏时，减号让终点比青坡顶低约8.68千焦每摩尔。
+===画面===
+const R=8.314
+const T=310
+const F=96485
+const dphi=lerp(0.070,0.090,t)
+const chem=R*T*log(30)/1000
+const elec=-F*dphi/1000
+const scale=17
+const base=235
+const peak=base-scale*chem
+const end=peak-scale*elec
+dash(80,base,560,base,muted,1)
+line(80,base,145,base,aqua,3)
+line(145,base,328,peak,aqua,5)
+line(328,peak,420,peak,aqua,3)
+arrow(180,base-49,260,peak+24,aqua,2)
+ring(112,base-13,12,aqua,2)
+mark(112,base-13,"+",aqua)
+dash(420,peak,492,peak,muted,1)
+line(420,peak,420,end,red,5)
+arrow(450,peak+7,450,end-7,red,3)
+line(420,end,535,end,red,3)
+dash(535,end,560,end,violet,1)
+dash(560,end,560,base,violet,2)
+ring(514,end-13,12,aqua,2)
+mark(514,end-13,"+",aqua)
+mark(110,base+24,"out",ink)
+mark(515,end-42,"in",ink)
+mark(397,143,"−",red)
+meter("电学功",elec,2,"kJ/mol",red)
+meter("钾总功",chem+elec,2,"kJ/mol",aqua)

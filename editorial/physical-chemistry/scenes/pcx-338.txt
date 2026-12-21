@@ -1,0 +1,73 @@
+把氩压到十分之一，选法还比氦多吗？
+氩盒等体积
+氩盒十分之一
+装进盒子|左上气球里的氦作为参照，左下窗缝里的氩装进带活塞的盒子，压缩时只让氩盒变窄。|q_t=V/\lambda^3
+比较尺度|两盒同温，氩原子更重，热波长更短。右图青线标出等体积时氩凭质量多出的熵。|\lambda_{\rm Ar}=\lambda_{\rm He}/\sqrt{10}
+读出熵差|沿曲线追踪金点，氩盒越窄，金点越低。到末端读出空间缩减后氩还多多少平动熵。|\Delta S=(1\,\mathrm{mol})R\ln[10^{3/2}V_{\rm Ar}/V_{\rm He}]
+假设氦和氩各一摩尔，都是三百开尔文的稀薄理想气体，氦盒固定在约二十四点九四升，粒子数仅作示意。
+气球与窗缝
+体积与熵差
+向左推活塞
+===画面===
+const u=ease(t,0,0.92), ratio=2*exp(log(k===0?0.5:0.05)*u);
+const gasR=8.314, vol=24.942, massGain=1.5*gasR*log(10), entropy=massGain+gasR*log(ratio);
+const left=87, scale=87, heEnd=left+scale, arEnd=left+scale*ratio;
+const x0=377, y0=246, sx=108, sy=5.65;
+const gx=x0+sx*ratio, gy=y0-sy*entropy, eqX=x0+sx, eqY=y0-sy*massGain;
+box(0,0,640,300,faint);
+line(321,25,321,275,faint,1,0.6);
+box(24,32,264,104,blue,0.06,13);
+box(24,164,264,104,violet,0.07,13);
+oval(49,70,17,22,aqua,0.28);
+oval(44,62,4,8,ink,0.36);
+line(48,90,52,90,aqua,4);
+line(50,92,45,103,muted,1.5);
+line(45,103,50,115,muted,1.5);
+box(32,189,34,46,violet,0.17,2);
+frame(32,189,34,46,muted,2,1,2);
+line(49,191,49,233,ink,1.5,0.7);
+line(35,220,45,197,aqua,1.5,0.65);
+line(53,224,63,201,aqua,1.5,0.65);
+box(left,55,heEnd-left,60,aqua,0.13);
+box(left,187,arEnd-left,60,violet,0.19);
+frame(left,55,174,60,muted,2,0.85,2);
+frame(left,187,174,60,muted,2,0.85,2);
+for(let i=0;i<11;i++){
+const tick=left+i*17.4, tickLength=i===5?9:5;
+line(tick,47-tickLength,tick,47,muted,1,0.8);
+line(tick,179-tickLength,tick,179,muted,1,0.8);
+}
+dash(heEnd,177,heEnd,254,aqua,1,0.45);
+dash(261,180,261,253,ink,1,0.36);
+for(let i=0;i<9;i++){
+const phase=i*2.39996, fx=0.5+0.39*sin(phase+16*t), ax=0.5+0.28*sin(phase+5.06*t);
+const fy=0.5+0.35*cos(phase*2+13*t), ay=0.5+0.42*cos(phase*2+4.11*t);
+dot(left+scale*fx,55+60*fy,2.5,aqua,0.88);
+dot(left+(arEnd-left)*ax,187+60*ay,2.1,violet,0.94);
+}
+line(heEnd,85,269,85,muted,3,0.75);
+line(arEnd,217,270,217,gold,3,0.58);
+line(heEnd,56,heEnd,114,aqua,4);
+line(arEnd,188,arEnd,246,gold,4);
+line(270,209,270,225,gold,4);
+arrow(246,260,210,260,gold,2,0.85);
+arrow(x0,y0,612,y0,muted,1.5);
+arrow(x0,y0,x0,32,muted,1.5);
+mark(359,31,"ΔS",ink);
+mark(606,267,"V",ink);
+dash(x0,eqY,593,eqY,aqua,1.5,0.57);
+dash(eqX,eqY,eqX,y0,aqua,1,0.38);
+for(let i=0;i<60;i++){
+const ra=0.1+1.9*i/60, rb=0.1+1.9*(i+1)/60;
+const ry=y0-sy*(massGain+gasR*log(ra)), by=y0-sy*(massGain+gasR*log(rb));
+line(x0+sx*ra,ry,x0+sx*rb,by,rb>=ratio?gold:blue,rb>=ratio?3:2,rb>=ratio?0.87:0.67);
+}
+ring(eqX,eqY,4,aqua,1.5);
+ring(x0+2*sx,y0-sy*(massGain+gasR*log(2)),5,ink,1.5,0.59);
+dash(x0,gy,gx,gy,gold,1,0.45);
+dash(gx,gy,gx,y0,gold,1,0.45);
+line(gx,eqY,gx,gy,ratio<1?red:aqua,3,0.82);
+ring(gx,gy,9,gold,1.5,0.48);
+dot(gx,gy,5,gold);
+meter("氩盒体积",vol*ratio,2,"L",blue);
+meter("氩多出熵",entropy,1,"J/K",gold);

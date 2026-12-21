@@ -1,0 +1,29 @@
+体积减半，分压怎么补？
+推入活塞
+筒里这组蓝点一个也没少，表示nᵢ固定，温度T也固定。活塞把蓝色气柱的长度压到一半，筒口截面没变，所以V也减半。金箭头随分压pᵢ变成原来的两倍，乘积pᵢV才等于原来那份nᵢRT。
+===画面===
+const v=1-0.5*t
+const w=414*v
+const piston=101+w
+const pressure=2/v
+box(101,88,w,108,blue,0.10)
+line(101,86,535,86,ink,3)
+line(101,198,535,198,ink,3)
+line(101,86,101,198,ink,4)
+dash(515,91,515,192,muted,1)
+box(piston,90,10,104,ink,0.88,2)
+line(piston+10,142,piston+69,142,ink,6)
+line(piston+69,116,piston+69,168,ink,5)
+for(let i=0;i<18;i++){
+const col=i%6
+const row=floor(i/6)
+dot(101+w*(col+0.55+0.10*sin(i*4))/6,108+33*row+5*cos(i*5),4,blue,0.85)
+}
+line(101,202,101,220,muted,1)
+line(piston,202,piston,220,muted,1)
+line(101,218,piston,218,blue,2)
+mark((101+piston)/2,249,"V",blue)
+arrow(piston-10,61,piston-10+24*pressure,61,gold,3)
+mark(piston-33,52,"pᵢ",gold)
+meter("体积比",v,2,"1",blue)
+meter("分压",pressure,2,"bar",gold)

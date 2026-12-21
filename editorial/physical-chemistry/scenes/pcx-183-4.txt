@@ -1,0 +1,28 @@
+两个配比项为何刚好抵消？
+向杯里加水
+示意把整杯份额画成一条。蓝区从0.50增到0.75，金色小片正是紫区让出的0.25。对很小一步，dlnxᵢ是dxᵢ除以原份额，再乘回xᵢ，就只剩等长、反号的两段变化。
+===画面===
+const xa = 0.5+0.25*t
+const xb = 1-xa
+const left = 65
+const width = 510
+const mid = 320
+const edge = left+width*xa
+box(left,112,width*xa,78,blue,0.3)
+box(edge,112,width*xb,78,violet,0.3)
+box(mid,112,edge-mid,78,gold,0.48)
+frame(left,112,width,78,ink,2,1,5)
+line(edge,112,edge,190,ink,2)
+dash(mid,90,mid,210,muted,2)
+mark((left+mid)/2,151,"xₐ",blue)
+mark((edge+575)/2,151,"xᵦ",violet)
+dash(edge,81,edge,105,gold,1)
+dash(edge,197,edge,228,gold,1)
+if (edge-mid>10) {
+arrow(mid,81,edge,81,blue,2)
+arrow(edge,228,mid,228,red,2)
+}
+mark(271,81,"+",blue)
+mark(271,228,"−",red)
+meter("水的份额",xa,2,"1",blue)
+meter("甘油份额",xb,2,"1",violet)

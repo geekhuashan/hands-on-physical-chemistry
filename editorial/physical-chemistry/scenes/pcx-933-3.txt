@@ -1,0 +1,30 @@
+约掉之后，为什么只剩比例？
+添满一小格
+蓝框内五十格合起来代表原气量n。定温定容时，每格和青色新增条的高度h都代表同一个因子，求面积比时高度约掉。青格填满时，新增气量占原气量的五十分之一，也就是百分之二。
+===画面===
+const fraction=0.02*t
+const x0=76
+const y0=71
+const cellWidth=43
+const cellHeight=32
+const xEnd=x0+10*cellWidth
+const yEnd=y0+5*cellHeight
+box(x0,y0,10*cellWidth,5*cellHeight,blue,0.12)
+for(let i=0;i<11;i++){
+const x=x0+i*cellWidth
+line(x,y0,x,yEnd,blue,1,0.54)
+}
+for(let i=0;i<6;i++){
+const y=y0+i*cellHeight
+line(x0,y,xEnd,y,blue,1,0.54)
+}
+frame(x0,y0,10*cellWidth,5*cellHeight,blue,2)
+box(xEnd,yEnd-cellHeight,cellWidth*t,cellHeight,aqua,0.75)
+frame(xEnd,yEnd-cellHeight,cellWidth,cellHeight,aqua,2)
+dash(x0-17,y0+4*cellHeight,xEnd+cellWidth+10,y0+4*cellHeight,muted,1)
+dash(x0-17,yEnd,xEnd+cellWidth+10,yEnd,muted,1)
+mark(291,47,"n",blue)
+mark(531,257,"Δn",aqua)
+mark(590,215,"h",muted)
+meter("加气比例",100*fraction,2,"%",aqua)
+meter("加气贡献",150*fraction,2,"千帕",blue)

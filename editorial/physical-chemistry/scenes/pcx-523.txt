@@ -1,0 +1,80 @@
+手机电量回到原位，能量取回了几成？
+充电均压4.0V
+充电均压4.2V
+电量涨落|看手机电量先升后降，右图横向数过端口的电荷，纵向读每库仑对应的能量。|\Delta W=U\Delta q
+逐段记账|跟着亮点看竖条逐段铺开，每条用电压乘过门电荷，蓝青面积分别累加进出能量。|W=\bar Uq
+能量回收|电量退回原位时，青色面积与蓝色总面积之比就是往返效率，切换均压再比一次。|\eta_E=0.99\,\bar U_{dis}/\bar U_{ch}
+示意只在电池端记账，假设温度相同且放回原荷电状态，两档都充入三千六百库仑，均压四伏时取回百分之八十九点一的能量。
+手机与电池
+端电压与电荷
+充电再放电
+===画面===
+const charging=t<0.5, p=charging?clip(t*2):clip(t*2-1), fill=charging?p:1-p;
+const uc=k===0?4:4.2, ud=3.6, qc=3600, qd=3564, slope=0.42;
+const q=(charging?qc:qd)*p, mean=charging?uc:ud, ramp=charging?slope:-slope;
+const energy=q*(mean+ramp*(p-1)*0.5), live=charging?blue:aqua;
+const x0=376, y0=251, sx=216/qc, sy=43, xEnd=x0+qc*sx, xDis=x0+qd*sx;
+const xNow=x0+q*sx, yNow=y0-sy*(mean+ramp*(p-0.5));
+const yCh0=y0-sy*(uc-slope*0.5), yCh1=y0-sy*(uc+slope*0.5);
+const yDis0=y0-sy*(ud+slope*0.5), yDis1=y0-sy*(ud-slope*0.5);
+box(66,24,160,224,muted,0.24,26);
+frame(66,24,160,224,muted,2,26);
+box(74,32,144,206,faint,0.26,20);
+frame(74,32,144,206,faint,1,20);
+box(121,39,50,7,muted,0.75,4);
+box(112,223,68,3,muted,0.65,2);
+box(226,74,4,24,muted,0.7,2);
+box(226,108,4,15,muted,0.7,2);
+box(93,91,101,65,muted,0.12,9);
+box(196,112,7,22,muted,0.75,2);
+box(101,99,21,49,aqua,0.58,3);
+box(126,99,21,49,aqua,0.58,3);
+box(151,99,33,49,live,0.1,3);
+if(fill>0){
+box(151,99,33*fill,49,live,0.88,3);
+}
+dash(151,94,151,153,ink,1,0.5);
+frame(93,91,101,65,ink,2,9);
+box(138,244,16,5,muted,0.9,2);
+const plugY=charging?249:258;
+box(135,plugY,22,12,muted,0.9,3);
+line(146,plugY+12,146,277,muted,5);
+if(charging){
+arrow(146,207,146,170,blue,3);
+} else {
+arrow(146,170,146,207,aqua,3);
+}
+for(let i=0;i<4;i++){
+const phase=t*10+i*0.25-floor(t*10+i*0.25), dotY=charging?208-38*phase:170+38*phase;
+dot(168,dotY,2.2,live,0.35+0.55*sin(pi*phase));
+}
+for(let i=1;i<5;i++){
+line(x0,y0-i*sy,601,y0-i*sy,faint,1,0.48);
+}
+const chSpan=charging?q:qc, disSpan=charging?0:q;
+for(let i=0;i<60;i++){
+const f=(i+0.5)/60, chX=x0+chSpan*f*sx, disX=x0+disSpan*f*sx;
+if(chSpan>0){
+line(chX,y0,chX,y0-sy*(uc+slope*(chSpan*f/qc-0.5)),blue,chSpan*sx/60,0.26);
+}
+if(disSpan>0){
+line(disX,y0,disX,y0-sy*(ud-slope*(disSpan*f/qd-0.5)),aqua,disSpan*sx/60,0.48);
+}
+}
+arrow(x0,y0,605,y0,muted,1.5);
+arrow(x0,y0,x0,26,muted,1.5);
+mark(611,269,"q",ink);
+mark(354,31,"U",ink);
+line(x0,yCh0,xEnd,yCh1,blue,2,0.35);
+line(x0,yDis0,xDis,yDis1,aqua,2,0.35);
+const traceY=charging?yCh0:yDis0;
+if(!charging){
+dash(xEnd,yCh1,xEnd,y0,blue,1,0.65);
+line(x0,yCh0,xEnd,yCh1,blue,2.5);
+}
+line(x0,traceY,xNow,yNow,live,3);
+dash(x0,yNow,xNow,yNow,gold,1,0.55);
+line(xNow,yNow,xNow,y0,gold,1.5,0.85);
+dot(xNow,yNow,4.5,gold);
+meter("过端电荷",q,0,"C",blue);
+meter("累计能量",energy/1000,2,"kJ",blue);

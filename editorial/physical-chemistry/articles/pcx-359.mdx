@@ -1,0 +1,133 @@
+---
+title: "镀层厚薄能靠计时算吗？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-359"
+summary: "镀铜发夹的边缘透出一线红色，镀层薄得像一张看不见的皮。同样的发夹，通电时间长一些，能不能算出多长了多少铜？"
+tags: ["生活里的物理化学"]
+---
+
+两枚一样的发夹浸在同样的镀液里，同时通电。五分钟一到，左边的电流表稳在100毫安，右边的指针从50跳到150毫安。
+
+再过五分钟，两枚发夹同时出浴。铜会裹住夹背、夹缝和边缘。要是把每枚夹子新长的铜各自摊匀，你猜哪枚会更厚？
+
+<Experiment name="pcx-359" revision="252ca1ffc8603faa" />
+
+切换两档电流安排，拖动「延长通电」滑杆，盯住电流图里的青色面积。十分钟时，分段档前半程少掉的一块，恰好由后半程补齐。面积记的是流过的电荷，能一路换算成铜的质量和平均厚度。图上铜边特意画宽了，方便看清它怎样长出来。
+
+## 指针跳高，前五分钟还算数
+
+发夹接到接收电子的一极。要从电流表算出长了多少铜，得先弄清一个铜离子要领几个电子。
+
+$$
+\mathrm{Cu^{2+}+2e^-\rightarrow Cu}
+$$
+
+<StepFigure name="pcx-359-1" revision="3e069cb4294cb575" />
+
+二价铜离子带两个单位的正电荷，领到两个带负电的电子，就成了留在夹面上的中性铜原子。电流表报的是电荷通过的快慢。恒流时，每秒通过的电荷一样多，乘上秒数就能记下总账。
+
+$$
+q=It
+$$
+
+<small className="pc-formula-note">把跳高前后的电流分别乘以各自持续的时间，再相加得到总电荷。</small>
+
+$q$是通过电荷的大小，单位是库仑，取正值。$I$按镀铜方向取正，一安培就是每秒一库仑，$t$用秒。碰到变动的电流，就把横轴切成窄条，每条用那一刻的电流乘条宽。
+
+$$
+q=\int_0^t I(\tau)\,\mathrm d\tau
+$$
+
+<StepFigure name="pcx-359-2" revision="b575cd67a25ec702" />
+
+$\tau$是通电途中的时刻，$I(\tau)$是那一刻的电流。条切得越窄，矩形的顶边就越贴近曲线。宽度趋向零，所有矩形面积的和趋向曲线下的面积。式里的$\mathrm d\tau$记时间切片，安培乘秒仍是库仑。
+
+## 同一份电荷能留下几克铜
+
+夹面收铜按两个电子一组。电子太多，按摩尔数更方便。一摩尔电子所带电荷的大小约为96485库仑，这个换算量叫法拉第常数$F$。用总电荷除以它，就能数出有多少摩尔电子。
+
+$$
+n_e=\frac{q}{F}
+$$
+
+<StepFigure name="pcx-359-3" revision="f9a21c504f5dc815" />
+
+$n_e$以摩尔计。只要电流全用来镀铜，每凑齐两摩尔电子就沉积一摩尔铜，所以还得再除一次。
+
+$$
+n_M=\frac{n_e}{z}=\frac{q}{zF}
+$$
+
+<small className="pc-formula-note">把用在镀铜上的电子两两圈成一组，每圈对应夹面留下的一个铜原子。</small>
+
+$n_M$是铜的物质的量，单位也是摩尔。$z$数每个铜离子接收的电子，本例取2，无单位。要和秤上的克数对上，就乘铜的摩尔质量$M$，取63.55克每摩尔，再把电荷换回青色面积。
+
+$$
+m_M=Mn_M=\frac{M}{zF}\int_0^t I(\tau)\,\mathrm d\tau
+$$
+
+<StepFigure name="pcx-359-4" revision="f4ce8dab929a200d" />
+
+这样得到的$m_M$以克计。拿恒流档试算，100毫安换成0.100安培，十分钟换成600秒，才好直接相乘。
+
+$$
+q=0.100\times600=60.0\,\mathrm C
+$$
+
+<small className="pc-formula-note">在恒流那条平线上框住六百秒，用每秒零点一库仑作矩形的高，整块面积就是总电荷。</small>
+
+把这笔电荷按每摩尔电子的库仑数、每摩尔铜所需的电子量和每摩尔铜的克数换过去。
+
+$$
+m_M=\frac{63.55\times60.0}{2\times96485}\,\mathrm g\approx0.0198\,\mathrm g
+$$
+
+<StepFigure name="pcx-359-5" revision="354dee95981232b9" />
+
+假定铜没有回溶，洗净并彻底晾干发夹，镀前镀后各称一次，就能检验这约0.0198克的增重。
+
+## 夹背也要分到铜
+
+同样一小团铜，摊开的地方越大就越薄。致密铜的密度$\rho$取8.96克每立方厘米，质量除以密度得到体积，再除以实际镀到的面积$A$，就得到平均厚度$\bar h$。
+
+$$
+\bar h=\frac{m_M}{\rho A}
+$$
+
+<StepFigure name="pcx-359-6" revision="c92e98ae240a9df5" />
+
+夹子的两面和边缘合计10.0平方厘米。把刚算出的克数放进去，约掉克，再用立方厘米除以平方厘米，最后把厘米换成微米。
+
+$$
+\bar h\approx\frac{0.0198}{8.96\times10.0}\,\mathrm{cm}\approx2.21\,\mathrm{\mu m}
+$$
+
+<small className="pc-formula-note">先用铜的密度把秤上的增重换成体积，再把这团铜均匀摊到两面和边缘，用微米量厚度。</small>
+
+只填一面的5平方厘米，结果就会翻倍。若改为恒流100毫安并镀满二十分钟，面积照旧，电荷翻倍，铜约重0.0395克，平均增厚约4.41微米。
+
+<figure className="pc-model not-prose"><fieldset><legend>让 1 安电流流过多久</legend><div className="pc-choices"><label><input name="pc-8-2" className="pc-choice-0" type="radio" value="0" defaultChecked />1 分钟</label><label><input name="pc-8-2" className="pc-choice-1" type="radio" value="1" />5 分钟</label><label><input name="pc-8-2" className="pc-choice-2" type="radio" value="2" />10 分钟</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">通过的电子物质的量 <strong>0.622 mmol</strong></span><span className="pc-now pc-now-1">通过的电子物质的量 <strong>3.11 mmol</strong></span><span className="pc-now pc-now-2">通过的电子物质的量 <strong>6.22 mmol</strong></span></div><div className="pc-row pc-row-0"><span>1 分钟</span><span><b style={{width:"10.000%"}} /></span><span>0.622 mmol</span></div><div className="pc-row pc-row-1"><span>5 分钟</span><span><b style={{width:"50.000%"}} /></span><span>3.11 mmol</span></div><div className="pc-row pc-row-2"><span>10 分钟</span><span><b style={{width:"100.000%"}} /></span><span>6.22 mmol</span></div><figcaption>电量等于电流乘时间，再除以法拉第常数。若一个金属离子需要两个电子，理想沉积的金属物质的量还要除以二。</figcaption></figure>
+
+## 最后那一眼值多少
+
+分段档有两个各300秒的台阶。末段的150毫安只能乘后半程，前半程还得单算。
+
+$$
+q=0.050\times300+0.150\times300=60.0\,\mathrm C
+$$
+
+<StepFigure name="pcx-359-7" revision="5eb304d65fde80f5" />
+
+两档都是60.0库仑，模型里都增厚约2.21微米。把末段读数乘满十分钟会算成90库仑，多出一半。若有电流被副反应分走，或者铜重新溶解，同样的青色面积就会留下更少的铜。
+
+捏住夹尾张开夹口，亮边旁露出一道暗缝。边缘和缝里分到的电流可能不同，表面粗糙程度也会改变反光。两枚发夹可以有同样的平均增厚，夹口那道亮线却各有各的宽窄。
+
+<small>生活里的物理化学　·　359　·　[知识树 · 法拉第电解计量](/topics/physical-chemistry#s-8.1)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§8.1「电化学中的基本概念和电解定律」，第 2–6 页</summary>
+
+这一节先以能量转化区分原电池和电解池，再用反应确定电极名称，发生氧化的是阳极，发生还原的是阴极，正负极随装置的工作方式判断。随后把通过电量 q 与电子物质的量联系起来。式（8.1a）用 q=nzF 表示电量计量，式（8.1b）再引入摩尔质量 M 求析出质量。z 取配平反应的电子数，F 为法拉第常数，实际有竞争反应时还须乘目标过程的电流效率。
+
+</details>

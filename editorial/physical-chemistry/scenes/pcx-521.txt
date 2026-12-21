@@ -1,0 +1,82 @@
+少存四分之一的氢，灯能亮多久？
+可用氢60毫摩尔
+可用氢45毫摩尔
+筒内藏氢|从手电筒剖面看蓝色合金里的青点，灯亮着时，青点从金属间隙逐个消失。|\mathrm{MH}\rightarrow\mathrm M
+逐份记账|盯住沿外线跑向正极的金点，负极每腾出一份氢，就有一个电子通过外电路。|n_{e^-}=n_{\mathrm H}
+累计电量|沿右图金线读累计电荷，用耗掉的氢量乘法拉第常数，拐点就是氢耗尽的时刻。|Q=Fn
+假设正极够用且可用氢全部参与反应，示意灯以恒定的0.50安放电，60毫摩尔氢约放出1.61安时。
+手电筒剖面
+累计放电量
+推进放电
+===画面===
+const initial=k===0?60:45, capacity=initial*96.485/3600, duration=capacity/0.50;
+const elapsed=3.38*ease(t,0,0.96), active=elapsed<duration, spent=min(initial,elapsed*1800/96.485), remaining=max(0,initial-spent);
+const occupied=initial/3, charge=spent*96.485/3600, lamp=active?0.8:0.06;
+const gx=379, gy=249, sx=64, sy=115, nowX=gx+elapsed*sx, nowY=gy-charge*sy;
+const endX=gx+duration*sx, endY=gy-capacity*sy;
+box(0,0,640,300,faint);
+line(320,29,320,272,faint,1,0.65);
+oval(263,148,25,37,gold,0.10*lamp);
+oval(267,148,20,27,gold,0.17*lamp);
+oval(270,148,14,18,gold,0.23*lamp);
+line(228,129,283,108,gold,1.5,0.46*lamp);
+line(228,167,283,188,gold,1.5,0.46*lamp);
+box(28,89,174,118,muted,0.15,16);
+frame(28,89,174,118,muted,2,0.9,16);
+box(28,104,15,88,muted,0.55,6);
+box(68,78,39,12,muted,0.8,4);
+box(79,75,26,8,blue,0.8,3);
+box(181,108,54,80,muted,0.32,12);
+frame(181,108,54,80,muted,2,0.85,12);
+oval(229,148,10,39,blue,0.34);
+oval(229,148,6,29,gold,0.31*lamp);
+line(207,128,222,115,ink,1.5,0.44);
+line(207,168,222,181,ink,1.5,0.44);
+box(49,103,125,90,blue,0.11,8);
+frame(49,103,125,90,blue,1.7,0.85,8);
+box(174,141,8,14,muted,0.8,2);
+box(55,110,77,76,blue,0.18,5);
+box(154,110,13,76,violet,0.74,4);
+line(148,110,148,186,aqua,1,0.44);
+for(let i=0;i<30;i++){
+const mx=58+14*(i%6), my=116+16*floor(i/6);
+dot(mx,my,2.35,blue,0.64);
+}
+for(let i=0;i<20;i++){
+const hx=120-14*floor(i/5), hy=116+16*(i%5), present=i<occupied, fill=clip(remaining/3-i);
+ring(hx,hy,4.3,present?aqua:faint,1,present?0.36:0.5);
+dot(hx,hy,3.15,aqua,fill);
+}
+arrow(151,153,133,153,aqua,1.5,active?0.82:0.18);
+line(55,147,44,147,muted,1.5);
+line(44,147,44,65,muted,1.5);
+arrow(44,65,201,65,muted,1.5,0.85);
+line(201,65,201,138,muted,1.5);
+line(201,158,201,181,muted,1.5);
+line(201,181,181,181,muted,1.5);
+line(181,181,181,148,muted,1.5);
+ring(201,148,9,gold,1.8,0.35+0.65*lamp);
+dot(201,148,4,gold,lamp);
+for(let i=0;i<4;i++){
+const phase=elapsed*3+i/4, distance=157*(phase-floor(phase));
+dot(44+distance,65,2.7,gold,active?0.95:0);
+}
+for(let i=0;i<4;i++){
+const gridY=gy-46*(i+1);
+line(gx,gridY,609,gridY,faint,1,0.55);
+}
+arrow(gx,gy,611,gy,muted,1.5);
+arrow(gx,gy,gx,43,muted,1.5);
+mark(359,48,"Q",ink);
+mark(607,268,"τ",ink);
+line(gx,gy,endX,endY,blue,2,0.65);
+line(endX,endY,604,endY,blue,2,0.65);
+dash(gx,endY,endX,endY,aqua,1,0.65);
+dash(endX,gy,endX,endY,aqua,1,0.65);
+line(gx,gy,min(nowX,endX),nowY,gold,3);
+line(min(nowX,endX),nowY,nowX,nowY,gold,3);
+dash(nowX,gy,nowX,nowY,gold,1,0.65);
+ring(endX,endY,4.9,aqua,1.5);
+dot(nowX,nowY,4,gold);
+meter("剩余氢",remaining,1,"mmol",aqua);
+meter("累计电荷",charge,2,"Ah",gold);

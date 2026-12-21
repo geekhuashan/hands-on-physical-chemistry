@@ -1,0 +1,34 @@
+压到一巴时，哪一项归零？
+压缩气体
+温度固定，金色活塞向右压缩同一批粒子，气柱越短，分压越高。分压从半巴升到两巴，右侧金点从灰色零线下方移到上方。分压等于一巴时，分压与标准压力的比值为一，化学势的压力项恰好为零。
+===画面===
+const pressure=1/(2-1.5*t)
+const correction=8.617*0.00001*1000*log(pressure)
+const piston=488-190/pressure
+const tip=150-135*log(pressure)
+box(piston,72,488-piston,156,blue,0.09)
+line(87,72,488,72,ink,3)
+line(488,72,488,228,ink,3)
+line(87,228,488,228,ink,3)
+for(let i=0;i<24;i++){
+const column=i-6*floor(i/6)
+const row=floor(i/6)
+const fraction=(column+0.55+0.12*sin(i*5))/6
+const x=piston+(488-piston)*fraction
+const y=94+37*row+6*sin(i*4)
+dot(x,y,5,blue)
+arc(x,y,8,3.7,5.4,aqua,1)
+}
+box(piston-10,72,10,156,gold,1,2)
+line(piston-42,150,piston-11,150,gold,5)
+line(piston-42,132,piston-42,168,ink,4)
+mark(285,45,"pᵢ",blue)
+line(553,52,553,248,muted,2)
+dash(507,150,592,150,muted,2)
+mark(607,150,"0",muted)
+if(abs(tip-150)>7){
+arrow(553,150,553,tip,tip>150?red:blue,4)
+}
+dot(553,tip,5,gold)
+meter("粒子分压",pressure,2,"bar",blue)
+meter("压力项",correction,3,"eV",gold)

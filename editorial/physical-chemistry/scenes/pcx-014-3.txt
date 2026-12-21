@@ -1,0 +1,30 @@
+体积减半，斜率为何变四倍？
+一起缩小两方块
+示意图用方块边长表示体积。大方块的边长是 V，小方块的边长是 V/2。看 20 和 10 毫升那一刻，大方块恰好铺下四个小方块，所以 V² 缩到四分之一。同一团空气的 nRT 固定，除以这块更小的面积，斜率大小就变为四倍。
+===画面===
+const v=20-5*t
+const s=8.6*v
+const h=s/2
+const ax=169-h/2
+const bx=437-s/2
+const ay=234-h
+const by=234-s
+box(ax,ay,h,h,aqua,0.27)
+box(bx,by,s,s,blue,0.12)
+box(bx,by+h,h,h,aqua,0.27)
+frame(ax,ay,h,h,aqua,2)
+frame(bx,by,s,s,blue,2)
+line(bx+h,by,bx+h,234,blue,2)
+line(bx,by+h,bx+s,by+h,blue,2)
+dash(ax+h+9,234-h/2,bx-9,234-h/2,aqua,1,0.75)
+line(ax,250,ax+h,250,aqua,2)
+line(ax,246,ax,254,aqua,2)
+line(ax+h,246,ax+h,254,aqua,2)
+line(bx,250,bx+s,250,blue,2)
+line(bx,246,bx,254,blue,2)
+line(bx+s,246,bx+s,254,blue,2)
+mark(169,275,"V/2",aqua)
+mark(437,275,"V",blue)
+mark(437,by-21,"V²",blue)
+meter("原斜率大小",2000/(v*v),1,"kPa/mL",blue)
+meter("减半后大小",8000/(v*v),1,"kPa/mL",aqua)

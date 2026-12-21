@@ -1,0 +1,38 @@
+竖条切细后，红角为何变小？
+切细竖条
+每条都用右端的ln x作高度，蓝线上方的红角就被多算了。把宽度从8.5缩到0.6，每条里的高度落差也变小。各条的落差加起来仍是ln N，所以多算面积至多是条宽乘ln N，条宽趋零便得到积分。
+===画面===
+const n=6+floor(79*t)
+const h=51/n
+const w=516/n
+const top=244-43*log(52)
+dash(67,top,583,top,muted,1,0.45)
+dash(583,top,583,244,muted,1,0.45)
+for(let i=0;i<85;i++){
+if(i<n){
+const a=1+i*h
+const px=67+i*w
+const ry=244-43*log(a+h)
+box(px,ry,w,244-ry,blue,0.09)
+line(px,ry,px+w,ry,gold,1.5,0.85)
+line(px,ry,px,244,faint,1,0.8)
+for(let j=0;j<12;j++){
+const f=(j+0.5)/12
+const x=px+f*w
+line(x,ry,x,244-43*log(a+f*h),red,0.82*w/12,0.7)
+}
+}
+}
+for(let i=0;i<100;i++){
+const a=51*i/100
+const b=51*(i+1)/100
+line(67+516*i/100,244-43*log(1+a),67+516*(i+1)/100,244-43*log(1+b),blue,2.5)
+}
+arrow(67,244,611,244,muted,1.5)
+arrow(67,244,67,37,muted,1.5)
+mark(35,55,"ln x",muted)
+mark(611,267,"x",muted)
+mark(67,267,"1",ink)
+mark(583,267,"N",ink)
+meter("条宽",h,2,"",gold)
+meter("误差上界",h*log(52),3,"",red)

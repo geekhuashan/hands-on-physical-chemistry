@@ -1,0 +1,33 @@
+下移时，哪笔能量会变号？
+向水侧移动
+润湿角取六十度。球下移一小格，青色窄带从沾油变为沾水。等高带的球面面积相同，换带项恒定。蓝线是截圆直径，球心穿过界面时它由增转减，油水项也随球心深度 h 由负转正。
+===画面===
+const h = t-0.5
+const a = 86
+const cx = 320
+const py = 150
+const cy = py+a*h
+const d = 0.10*a
+const upper = py-d
+const r = sqrt(a*a-pow(py-cy,2))
+const ru = sqrt(a*a-pow(upper-cy,2))
+const ang = asin(-h)
+const au = asin(-h-0.10)
+line(53,py,587,py,muted,2)
+oval(cx,cy,a,a,gold,0.15)
+ring(cx,cy,a,ink,2)
+for(let i=0;i<12;i++){
+const y = upper+d*(i+0.5)/12
+const w = sqrt(a*a-pow(y-cy,2))
+line(cx-w,y,cx+w,y,aqua,1.2,0.58)
+}
+arc(cx,cy,a,au,ang,aqua,4)
+arc(cx,cy,a,pi-ang,pi-au,aqua,4)
+dash(cx-ru,upper,cx+ru,upper,aqua,1.5)
+line(cx-r,py,cx+r,py,blue,3)
+line(143,upper,217,upper,aqua,1)
+arrow(143,upper,143,py,aqua,2)
+dot(cx,cy,4,gold)
+mark(109,py-21,"dh",aqua)
+meter("油水项",40*pi*h,1,"nJ/m",blue)
+meter("换带项",-20*pi,1,"nJ/m",aqua)

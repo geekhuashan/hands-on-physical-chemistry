@@ -1,0 +1,30 @@
+场强翻倍，能量缝变多宽？
+增大磁场
+图中只画四态支的中间两级，灰色虚线示意零场能量。磁场由零增至六毫特斯拉，两级从重合到对称分开。金色标记Δν表示能量差除以普朗克常量，场强从三增至六毫特斯拉时，读数从约五十六增至一百一十二兆赫。
+===画面===
+const b=6*t
+const gap=(4/3)*14*b
+const shift=gap*0.83
+const top=152-shift
+const bottom=152+shift
+arrow(99,259,99,49,muted,2)
+line(92,152,106,152,muted,2)
+dash(107,152,440,152,muted,1)
+mark(62,52,"E/h",ink)
+mark(73,152,"0",muted)
+line(153,152,184,152,muted,3)
+line(184,152,256,top,blue,3)
+line(184,152,256,bottom,violet,3)
+line(256,top,456,top,blue,4)
+line(256,bottom,456,bottom,violet,4)
+dot(184,152,4,ink)
+dash(456,top,500,top,blue,1)
+dash(456,bottom,500,bottom,violet,1)
+line(500,top,500,bottom,gold,4)
+line(493,top,507,top,gold,2)
+line(493,bottom,507,bottom,gold,2)
+mark(350,top-23,"½",blue)
+mark(350,bottom+23,"−½",violet)
+mark(550,152,"Δν",gold)
+meter("磁场",b,1,"mT",blue)
+meter("相邻间隔",gap,0,"MHz",gold)

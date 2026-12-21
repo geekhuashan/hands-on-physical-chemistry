@@ -1,0 +1,31 @@
+跨过边界，方向为何反过来？
+提高水汽分压
+仍用后文的假设数据，灰虚线穿过p_w＝p_d的零点。金点随分压从0.634走到1.268 kPa，压力比由小于一变为大于一，ln的值随之变号。曲线下半段的负值表示脱水有利，上半段的正值表示逆向有利。
+===画面===
+const rt=8.314*298;
+const pd=100*exp(-24000/(2*rt));
+const p=0.634+0.634*t;
+const g=2*rt*log(p/pd);
+const x=90+(p-0.5)*500;
+const y=180-g/30;
+const xd=90+(pd-0.5)*500;
+arrow(70,180,570,180,muted,2);
+arrow(70,260,70,40,muted,2);
+dash(xd,50,xd,255,muted,2);
+dash(70,y,x,y,faint,2);
+dash(x,180,x,y,gold,2);
+for(let i=0;i<60;i++){
+const p1=0.5+0.9*i/60;
+const p2=0.5+0.9*(i+1)/60;
+const y1=180-2*rt*log(p1/pd)/30;
+const y2=180-2*rt*log(p2/pd)/30;
+line(90+(p1-0.5)*500,y1,90+(p2-0.5)*500,y2,blue,3);
+}
+ring(xd,180,6,muted,2);
+dot(x,y,7,gold);
+mark(595,180,"p_w",muted);
+mark(70,25,"ΔG",muted);
+mark(45,180,"0",muted);
+mark(xd,278,"p_d",muted);
+meter("水汽分压",p,3,"kPa",blue);
+meter("反应自由能",g/1000,2,"kJ/mol",gold);

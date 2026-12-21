@@ -1,0 +1,32 @@
+一样大的小块，哪块更容易测到电子？
+把小块外移
+两块蓝色方块代表等大的微小体积，到金色原子核的距离记作r。右块从半个玻尔半径移到一个半，蓝色深浅表示的概率密度降到初值的e⁻²倍。体积相同，测到电子的近似概率也按同一比例下降。
+===画面===
+const leftR=0.5
+const rightR=0.5+t
+const scale=154
+const leftX=320-scale*leftR
+const rightX=320+scale*rightR
+const rho0=1/(pi*pow(5.29*pow(10,-11),3))
+const leftDensity=exp(-2*leftR)
+const rightDensity=exp(-2*rightR)
+for(let i=0;i<11;i++){
+const radius=12+10*i
+ring(320,146,radius,blue,8,0.42*exp(-2*radius/scale))
+}
+dash(82,146,566,146,muted,1,0.48)
+dot(320,146,7,gold)
+ring(320,146,10,gold,1.5,0.6)
+box(leftX-16,130,32,32,blue,leftDensity)
+frame(leftX-16,130,32,32,blue,1.5,0.85)
+box(rightX-16,130,32,32,blue,rightDensity)
+frame(rightX-16,130,32,32,blue,1.5,0.85)
+dash(320,161,320,221,muted,1)
+dash(rightX,168,rightX,221,muted,1)
+line(320,215,rightX,215,gold,2)
+line(320,210,320,220,gold,2)
+line(rightX,210,rightX,220,gold,2)
+mark((320+rightX)/2,237,"r",ink)
+mark(rightX,106,"ρ",blue)
+meter("右块距离",rightR,2,"a",gold)
+meter("右块密度",rho0*rightDensity/pow(10,29),2,"×10²⁹ m⁻³",blue)

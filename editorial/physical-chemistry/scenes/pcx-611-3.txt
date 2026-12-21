@@ -1,0 +1,31 @@
+首读越晚，上限为什么越低？
+延长死时间
+横边示意t_d，竖边示意k，青色矩形面积就是kt_d。最多漏10%时，面积上限固定为−ln(0.90)。把横边从0.50秒拉到1.00秒，竖边便须减半，k上限从约每秒0.211降到0.105。
+===画面===
+const td=lerp(0.5,1,t);
+const budget=-log(0.90);
+const km=budget/td;
+const w=360*td;
+const h=700*km;
+const left=135;
+const base=230;
+box(left,base-h,w,h,aqua,0.24);
+frame(left,base-h,w,h,aqua,3);
+for(let i=0;i<12;i++){
+const u=(i+0.5)/12;
+line(left+w*u,base-h,left+w*u,base,aqua,1,0.35);
+}
+dash(left,base-h,left+w+25,base-h,faint,2);
+dash(left+w,base-h,left+w,base+25,faint,2);
+line(left,base+22,left+w,base+22,muted,2);
+line(left,base+16,left,base+28,muted,2);
+line(left+w,base+16,left+w,base+28,muted,2);
+line(left-28,base-h,left-28,base,muted,2);
+line(left-34,base-h,left-22,base-h,muted,2);
+line(left-34,base,left-22,base,muted,2);
+mark(left+w/2,base+47,"t_d",ink);
+mark(left-60,base-h/2,"k",ink);
+mark(left+w/2,base-h/2,"kt_d",aqua);
+dot(left+w,base-h,6,gold);
+meter("死时间",td,2,"秒",gold);
+meter("速率上限",km,3,"每秒",aqua);

@@ -1,0 +1,29 @@
+换个横向方向，平方会变吗？
+旋转横向标尺
+蓝、青两把横向标尺绕z一起转，方形小片示意各自平均平方的一份ℏ²。对J等于1、m等于0的同一状态，分批测两方向，正负读数平方后都留下。旋转只换方向，两份仍各是ℏ²，加起来就是2ℏ²。
+===画面===
+const a=pi*t;
+const c=cos(a);
+const s=sin(a);
+const cx=320;
+const cy=150;
+oval(cx,cy,112,78,faint,0.45);
+ring(cx,cy,10,ink,2);
+line(cx-90*c,cy-90*s,cx+90*c,cy+90*s,blue,3);
+line(cx+90*s,cy-90*c,cx-90*s,cy+90*c,aqua,3);
+arrow(cx+64*c,cy+64*s,cx+90*c,cy+90*s,blue,3);
+arrow(cx-64*s,cy+64*c,cx-90*s,cy+90*c,aqua,3);
+arc(cx,cy,42,0,a,gold,3);
+box(105,123,54,54,blue,0.2,3);
+frame(105,123,54,54,blue,2);
+box(481,123,54,54,aqua,0.2,3);
+frame(481,123,54,54,aqua,2);
+dash(170,150,200,150,blue,1.5);
+dash(440,150,470,150,aqua,1.5);
+mark(132,98,"ℏ²",blue);
+mark(508,98,"ℏ²",aqua);
+mark(cx+116*c,cy+116*s,"x",blue);
+mark(cx-116*s,cy+116*c,"y",aqua);
+mark(cx,cy-28,"z",ink);
+meter("标尺转角",180*t,0,"度",gold);
+meter("每向均方",1.113,3,"10⁻⁶⁸焦耳平方秒平方",blue);

@@ -1,0 +1,32 @@
+横缝也算一层径向节点吗？
+扫过两种切片
+示意图用蓝紫表示切片里的波函数正负。2s 的 l 是0，2−0−1 得一层，金点沿蓝色圆缝走时 r 不变。换成 l 为1的 2p，2−1−1 得零层，金点沿横缝走时 r 在变，那里却始终是零。
+===画面===
+const p=t>=0.5
+const u=p?2*t-1:2*t
+const a=-pi/2+2*pi*u
+const dx=p?lerp(-148,148,u):76*cos(a)
+const dy=p?0:76*sin(a)
+const r=hypot(dx,dy)/38
+for(let i=0;i<59;i++){
+for(let j=0;j<27;j++){
+const x=(i-29)*9
+const y=(j-13)*9
+const q=hypot(x,y)/38
+const f=p?-y/38*exp(-q/2):(2-q)*exp(-q/2)
+const opacity=clip(pow(f,2)*(p?2.3:0.65))
+dot(320+x,150+y,3.4,f>=0?blue:violet,opacity)
+}
+}
+if(p){
+dash(125,150,515,150,muted,2)
+}else{
+ring(320,150,76,blue,2)
+}
+line(320,150,320+dx,150+dy,gold,3)
+dot(320,150,4,ink)
+dot(320+dx,150+dy,6,gold)
+mark(87,150,p?"2p":"2s",ink)
+mark(553,150,p?"l=1":"l=0",ink)
+meter("径向节点",p?0:1,0,"",blue)
+meter("探针半径",r,2,"a₀",gold)

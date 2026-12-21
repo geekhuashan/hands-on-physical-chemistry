@@ -1,0 +1,69 @@
+同一杯配方升温后偏离多少？
+无热模型
+正规模型
+水浴升温|两种原料等摩尔混匀后随水浴升温，左边琥珀液柱上移，右边圆点从两模型的共同起点出发。|G^E=H^E-TS^E
+沿线看斜率|沿右图向右看，无热线的高度随绝对温度成比例增加，正规线保持水平，对应超额熵为零。|H^E=G^E-T\partial_TG^E
+读出终点|无热把起点比值二乘末温得六百六十，正规沿水平线读六百，末端竖线拉开两种结果。|G^E=BT\ \text{or}\ A
+假设等摩尔液体在恒压下始终保持单一液相，右图局部放大，三百三十开尔文时无热模型读六百六十焦耳每摩尔。
+恒温水浴杯
+超额自由能
+逐步调高水温
+===画面===
+const u=ease(t,0,0.92), temp=300+30*u, energy=k===0?2*temp:600;
+const level=lerp(204,91,u), px=lerp(395,587,u), py=238-(energy-570)*1.75;
+const baseY=185.5, hotY=80.5, warm=0.2+0.58*u;
+box(36,119,237,140,blue,0.12,22);
+box(43,145,223,107,blue,0.2,14);
+box(43,145,223,107,gold,0.08*u,14);
+frame(36,119,237,140,muted,2,22);
+line(45,145,86,145,aqua,2,0.74);
+line(193,145,264,145,aqua,2,0.74);
+line(51,154,77,154,blue,1,0.65);
+line(209,154,255,154,blue,1,0.65);
+for(let i=0;i<3;i++){
+const flowX=59+89*i, flowY=219-30*u+4*sin(2*pi*u+i);
+arrow(flowX,flowY+18,flowX,flowY,gold,2,warm);
+}
+box(84,81,110,157,blue,0.23,16);
+box(91,153,96,78,aqua,0.31,10);
+oval(139,153,48,7,aqua,0.48);
+frame(84,81,110,157,ink,2,16);
+line(95,104,95,140,ink,2,0.34);
+box(76,73,126,17,muted,1,6);
+line(82,88,196,88,ink,2,0.7);
+frame(120,62,38,11,muted,3,5);
+oval(136,121,3,7,aqua,0.34);
+oval(148,130,2,4,aqua,0.24);
+box(221,76,16,144,ink,0.12,8);
+frame(221,76,16,144,muted,2,8);
+for(let i=0;i<7;i++){
+const tickY=204-i*113/6;
+line(239,tickY,246+4*(i%3===0?1:0),tickY,muted,1,0.88);
+}
+dash(207,204,219,204,ink,1,0.58);
+line(229,216,229,level,gold,5);
+dot(229,218,10,gold);
+dot(226,215,2,ink,0.65);
+dot(229,level,2.5,ink);
+for(let i=0;i<4;i++){
+const gridX=395+64*i, gridY=baseY-35*i;
+line(gridX,65,gridX,238,faint,1,0.52);
+line(376,gridY,594,gridY,faint,1,0.52);
+}
+arrow(376,238,607,238,muted,2);
+arrow(376,238,376,52,muted,2);
+mark(607,260,"T",ink);
+mark(377,36,"Gᴱ",ink);
+dash(395,baseY,587,hotY,aqua,2,k===0?0.5:0.85);
+dash(395,baseY,587,baseY,violet,2,k===1?0.5:0.85);
+line(395,baseY,px,py,k===0?aqua:violet,4);
+dash(px,py,px,238,gold,1,0.65);
+dash(376,py,px,py,gold,1,0.48);
+line(px,baseY,px,baseY-105*u,ink,2,ease(t,0.66,0.92)*0.75);
+ring(395,baseY,5,ink,2,0.88);
+ring(587,hotY,4,aqua,2,0.8);
+ring(587,baseY,4,violet,2,0.8);
+dot(px,py,6,gold);
+dot(px,py,2,ink);
+meter("水浴温度",temp,1,"K",gold);
+meter("超额自由能",energy,1,"J/mol",gold);

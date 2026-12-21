@@ -1,0 +1,31 @@
+高频那份怎样追上来？
+升高高频温度
+圆盘示意共同的3R，彩色扇面占比就是式中乘在24.942后面的因子。左边固定在300开尔文，占0.3041。右边从300升到600开尔文，x由8降到4，扇面追上左边，热容也从约0.536回到7.58。
+===画面===
+const T=300+300*t;
+const x=2400/T;
+const f0=16*exp(4)/pow(exp(4)-1,2);
+const f=x*x*exp(x)/pow(exp(x)-1,2);
+const C=24.942*f;
+const radius=82;
+oval(180,145,radius,radius,faint,0.45);
+oval(460,145,radius,radius,faint,0.45);
+for(let i=0;i<80;i++){
+const angle0=-pi/2+2*pi*f0*i/79;
+const angle=-pi/2+2*pi*f*i/79;
+line(180,145,180+radius*cos(angle0),145+radius*sin(angle0),blue,2,0.8);
+line(460,145,460+radius*cos(angle),145+radius*sin(angle),gold,2,0.8);
+}
+ring(180,145,radius,ink,2);
+ring(460,145,radius,ink,2);
+line(180,145,180,63,ink,2);
+line(460,145,460,63,ink,2);
+arc(180,145,92,-pi/2,-pi/2+2*pi*f0,blue,3);
+arc(460,145,92,-pi/2,-pi/2+2*pi*f,gold,3);
+mark(180,35,"x=4",blue);
+mark(460,35,"x",gold);
+mark(320,245,"3R",ink);
+dash(262,145,378,145,muted,1);
+arrow(294,145,346,145,aqua,2);
+meter("高频温度",T,0,"K",gold);
+meter("高频热容",C,3,"J/(mol·K)",gold);

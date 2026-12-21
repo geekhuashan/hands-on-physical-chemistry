@@ -1,0 +1,36 @@
+灯变亮，透过几成会变吗？
+调亮同一盏灯
+图中用示意光束的粗细表示光强，蓝液始终放过一半来光。拖亮左侧灯，两路出射光束同步变粗，空白读数I₀从1增到2，蓝液读数I也从0.5增到1。用下方读数I除以上方读数I₀，透过率T始终等于0.5。
+===画面===
+const b=1+t;
+const transmitted=0.5*b;
+const incoming=8*b;
+const outgoing=8*transmitted;
+const glow=0.55+0.2*t;
+arrow(27,275,586,275,muted,1);
+arrow(27,275,27,46,muted,1);
+dash(30,88,574,88,faint,1);
+dash(30,212,574,212,faint,1);
+ring(84,150,24,gold,3);
+line(84,126,84,108,gold,3);
+line(84,174,84,192,gold,3);
+line(60,150,42,150,gold,3);
+line(108,150,126,150,gold,3);
+frame(200,48,150,80,muted,2,1,8);
+frame(200,172,150,80,muted,2,1,8);
+box(207,60,136,61,aqua,0.12,4);
+box(207,184,136,61,blue,0.25,4);
+line(105,133,195,88,gold,incoming,glow);
+line(105,167,195,212,gold,incoming,glow);
+box(195,88-incoming/2,345,incoming,gold,glow);
+box(195,212-incoming/2,80,incoming,gold,glow);
+box(275,212-outgoing/2,265,outgoing,gold,glow);
+frame(540,62,18,52,ink,2,1,4);
+frame(540,186,18,52,ink,2,1,4);
+mark(608,275,"x",muted);
+mark(27,27,"y",muted);
+mark(452,47,"I₀",ink);
+mark(452,245,"I",ink);
+mark(275,151,"T",blue);
+meter("空白光强",b,2,"相对单位",gold);
+meter("样品光强",transmitted,2,"相对单位",blue);

@@ -1,0 +1,32 @@
+板速翻倍，指针会走到哪？
+加快上板
+板缝固定在2毫米，蓝板的受剪面积 A 也固定。板速从每秒4毫米增到8毫米，剪切应力翻倍。红箭头是蜜对上板的阻力，金箭头是等大的拉力 F，指针从0.20牛走到0.40牛。
+===画面===
+const speed = 4 + 4 * t
+const force = 10 * 0.010 * (speed / 1000) / 0.002
+const angle = pi + pi * force / 0.50
+const pull = 180 * force
+box(90,159,226,65,gold,0.18)
+for(let i=0;i<5;i++){
+line(114+37*i,222,144+37*i,160,gold,2,0.7)
+}
+box(76,224,254,14,ink,0.9,4)
+box(76,144,254,15,blue,0.85,4)
+mark(202,126,"A",blue)
+ring(338,151,8,ink,2)
+line(346,151,401,151,muted,2)
+arrow(117,159,117-pull,159,red,3)
+arrow(335,126,335+pull,126,gold,3)
+mark(370,101,"F",ink)
+arc(497,179,96,pi,2*pi,ink,3)
+line(401,179,593,179,ink,3)
+arc(497,179,76,1.4*pi,1.8*pi,gold,3,0.55)
+for(let i=0;i<11;i++){
+const tick = pi + pi * i / 10
+const inner = i-2*floor(i/2) == 0 ? 82 : 87
+line(497+inner*cos(tick),179+inner*sin(tick),497+94*cos(tick),179+94*sin(tick),muted,2)
+}
+line(497,179,497+72*cos(angle),179+72*sin(angle),gold,4)
+dot(497,179,6,ink)
+meter("板速",speed,2,"mm/s",blue)
+meter("拉力",force,2,"N",gold)

@@ -1,0 +1,37 @@
+降温时，负号从哪来？
+让杯子冷却
+上方灰虚线标出初温35℃对应的能量高度。金点随杯温下降，红箭头表示相对初态的能量变化。冷到30℃时，末温减初温得−5 K，乘以热容240 J/K，能量变化为−1200 J。
+===画面===
+const temp=lerp(35,20,t)
+const dT=temp-35
+const energy=240*dT
+const px=118+28*(temp-20)
+const py=233-0.045*240*(temp-20)
+line(86,233,591,233,muted,2)
+line(118,252,118,43,muted,2)
+dash(118,71,538,71,muted,1)
+dash(538,71,538,233,muted,1)
+dash(398,125,398,233,faint,1)
+dash(118,125,398,125,faint,1)
+line(118,233,538,71,blue,3)
+line(112,71,124,71,muted,2)
+line(112,125,124,125,muted,2)
+line(398,229,398,238,muted,2)
+line(538,229,538,238,muted,2)
+dash(px,py,px,233,gold,1)
+line(px,py,562,py,red,1,0.55)
+line(538,71,562,71,muted,1)
+if(py>=83){
+arrow(562,71,562,py,red,3)
+}else if(py>71){
+line(562,71,562,py,red,3)
+}
+ring(538,71,5,ink,2)
+dot(px,py,6,gold)
+mark(118,27,"U",muted)
+mark(607,233,"T",muted)
+mark(118,266,"20",ink)
+mark(398,266,"30",ink)
+mark(538,266,"35",ink)
+meter("冷却温差",dT,1,"K",blue)
+meter("能量变化",energy,0,"J",red)

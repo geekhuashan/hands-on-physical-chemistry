@@ -1,0 +1,36 @@
+各相的碳怎么合成总碳？
+扩大取样宽度
+金框向右扩大取样范围，蓝段和紫段分别表示两相的碳质量，各用取样中该相的质量乘以该相的碳质量分数求得。两段首尾相接，框选满一百克钢时，末端恰好到达零点七六克碳的虚线。
+===画面===
+const ferriteCarbon=0.00022
+const cementiteCarbon=0.0667
+const steelCarbon=0.0076
+const cementite=(steelCarbon-ferriteCarbon)/(cementiteCarbon-ferriteCarbon)
+const mass=25+75*t
+const ferritePart=mass*(1-cementite)*ferriteCarbon
+const cementitePart=mass*cementite*cementiteCarbon
+const sampleEdge=90+460*mass/100
+const carbonScale=460/(100*steelCarbon)
+const join=90+carbonScale*ferritePart
+const tip=join+carbonScale*cementitePart
+box(90,59,460,95,muted,0.13,5)
+for(let i=0;i<4;i++){
+const top=61+23*i
+box(90,top,sampleEdge-90,23*(1-cementite),blue,0.69)
+box(90,top+23*(1-cementite),sampleEdge-90,23*cementite,violet,0.94)
+}
+frame(90,59,460,95,muted,1.5,0.75,5)
+frame(90,54,sampleEdge-90,105,gold,2,1,4)
+line(90,159,90,218,blue,1.5,0.7)
+line(sampleEdge,159,tip,218,violet,1.5,0.7)
+line(90,237,550,237,muted,1.5,0.65)
+box(90,218,join-90,19,blue,0.95)
+box(join,218,tip-join,19,violet,0.86)
+dash(550,198,550,250,muted,1.5)
+line(tip,212,tip,241,gold,2)
+line((90+join)/2,239,81,249,blue,1.5)
+mark(66,260,"Cα",blue)
+mark((join+tip)/2,260,"Cθ",violet)
+mark(550,268,"总碳",muted)
+meter("铁素体碳",ferritePart,3,"g",blue)
+meter("渗碳体碳",cementitePart,3,"g",violet)

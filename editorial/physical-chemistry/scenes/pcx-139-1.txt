@@ -1,0 +1,26 @@
+粒子没变多，熵怎么涨？
+给小盒加热
+假设这一小盒水的体积和热容恒定，u、s都从20℃的值起算。拖到30℃，蓝点数目没变，金色轨迹变长，表示粒子运动更快。c固定，同一个u只对应一个s，熵密度沿这条关系上升。
+===画面===
+const T = 293.15+10*t
+const u = 4180000*(T-293.15)
+const s = 4180000*log(T/293.15)
+const trail = 14*sqrt(T/293.15)
+frame(134,70,372,160,ink,3,1,12)
+for(let i=0;i<20;i++){
+const col = i%5
+const row = floor(i/5)
+const a = 2.4*i
+const x = 172+74*col+9*sin((6+0.1*i)*t+a)
+const y = 94+37*row+7*cos((7+0.1*i)*t+a)
+line(x-trail*cos(a),y-trail*sin(a),x,y,gold,2,0.75)
+dot(x,y,4,blue)
+}
+line(106,104,126,104,blue,2)
+mark(87,104,"c",blue)
+arrow(540,151,510,151,gold,3)
+mark(558,151,"u",gold)
+line(300,238,300,251,aqua,2)
+mark(300,269,"s",aqua)
+meter("内能密度增",u/1000000,1,"MJ/m³",blue)
+meter("熵密度增",s/1000,1,"kJ/(K·m³)",aqua)

@@ -1,0 +1,37 @@
+等号两边的2怎么约掉？
+调高氯气浓度
+示意图中，左边蓝点每组添两个氯原子，右边红点每组撤两个。氯气浓度从0.010调到0.040时，两边每秒通过的组数都变成四倍。每组都按两个原子计数，所以两边同除以2，就能直接比较每秒的事件数。
+===画面===
+const cCl2 = lerp(0.010,0.040,t)
+const eventRate = 0.01*cCl2
+const relativeRate = eventRate/0.0001
+const travel = (relativeRate-1)/3
+const phase = 0.20+0.60*travel
+frame(42,92,123,119,muted,2,1,12)
+frame(231,76,178,151,ink,2,1,15)
+frame(475,92,123,119,muted,2,1,12)
+line(73,71,98,110,gold,3)
+line(88,65,110,100,gold,2)
+line(112,131,112,169,muted,2,0.7)
+ring(112,131,10,blue,2)
+ring(112,169,10,blue,2)
+arrow(168,131,229,131,blue,2,0.55)
+arrow(168,169,229,169,blue,2,0.55)
+dot(173+49*phase,131,7,blue)
+dot(173+49*phase,169,7,blue)
+dot(269,114,7,blue)
+dot(324,150,7,blue)
+dot(363,110,7,blue)
+dot(284,188,7,blue)
+dot(369,190,7,blue)
+arrow(411,131,473,131,red,2,0.55)
+arrow(411,169,473,169,red,2,0.55)
+dot(416+49*phase,131,7,red)
+dot(416+49*phase,169,7,red)
+line(536,131,536,169,muted,2,0.7)
+ring(536,131,10,red,2)
+ring(536,169,10,red,2)
+mark(195,226,"2",ink)
+mark(445,226,"2",ink)
+meter("原子新增",2*eventRate,5,"mol/(L·s)",blue)
+meter("原子撤出",2*eventRate,5,"mol/(L·s)",red)

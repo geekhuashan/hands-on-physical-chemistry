@@ -1,0 +1,31 @@
+怎么把一层层的电荷加起来？
+向外推球面
+金圈标出积分的上限，圈内每层都用自己的ρ(r)算dQ。示意中，假设密度的大小每向外1纳米就降为原来的约37%。球面从1推到6纳米，包进更多壳层，读数加的是这些层的净电荷。
+===画面===
+const R = 1 + 5*t
+const scale = 16
+const cx = 293
+const cy = 150
+const rad = R*scale
+const charge = -8*pi*2e6*1e-27*(1-exp(-R)*(1+R+R*R/2))
+dot(cx,cy,6*scale,blue,0.04)
+for(let i=0;i<24;i++){
+const start = i/4
+const end = min(R,(i+1)/4)
+const width = (end-start)*scale
+const sample = (start+end)/2
+if(end>start){
+ring(cx,cy,sample*scale,aqua,width,0.77*exp(-sample))
+}
+else{
+ring(cx,cy,(start+0.125)*scale,faint,1,0.45)
+}
+}
+oval(cx,cy,rad,rad*0.26,gold,0.10)
+ring(cx,cy,rad,gold,2.4)
+arrow(cx,cy,cx+rad,cy,blue,2)
+dot(cx,cy,5,ink)
+line(cx+rad,cy,cx+rad+30,cy-19,gold,1.5)
+mark(cx+rad+48,cy-23,"R",ink)
+meter("外球半径",R,2,"nm",blue)
+meter("球内氛电荷",charge/1.60e-19,3,"e",aqua)

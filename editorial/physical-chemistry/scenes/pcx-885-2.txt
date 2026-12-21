@@ -1,0 +1,30 @@
+错位为什么停在这里？
+增强当地场强
+电子云与正电中心的相对偏移在图中被放大。蓝箭头表示外场对正电中心的作用，红箭头表示内部恢复作用。两支箭头始终等长反向，能量曲线在平衡点的斜率为零。场强增至三倍，平衡偶极矩也增至三倍。
+===画面===
+const e=50000+100000*t;
+const q=2e-5*e;
+const d=16*q;
+const cx=320+d/2;
+const ex=320-d/2;
+const a=42*q;
+for(let i=0;i<4;i++){
+const yy=57+62*i;
+arrow(65,yy,65+60*q,yy,blue,2,0.35);
+arrow(575-60*q,yy,575,yy,blue,2,0.35);
+}
+oval(ex,151,100,65,blue,0.18);
+oval(cx,151,78,53,gold,0.35);
+line(ex-5,151,ex+5,151,blue,3);
+line(cx-5,151,cx+5,151,ink,3);
+line(cx,146,cx,156,ink,3);
+arrow(cx,82,cx+a,82,blue,4);
+arrow(cx,224,cx-a,224,red,4);
+dash(ex,231,ex,252,muted,1);
+dash(cx,231,cx,252,muted,1);
+line(ex,245,cx,245,ink,2);
+mark(cx+a+25,82,"ℰ",blue);
+mark(cx-a-33,224,"p/α",red);
+mark(320,270,"p",ink);
+meter("当地场强",e,0,"N/C",blue);
+meter("平衡偶极矩",q,1,"10⁻¹⁵ C·m",gold);

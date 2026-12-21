@@ -1,0 +1,34 @@
+三份权重怎么变成一半？
+扫过六个等份
+把总权重6铺成六张等宽照片，权重为1的构型各占一张，双占独占下排三张。金线扫到正中时，扫过全图一半，其中下排只占全图四分之一。扫完整幅，下排的P₁₁就是3除以6。
+===画面===
+const scan=68+504*t
+for(let i=0;i<6;i++){
+const col=i%3
+const row=floor(i/3)
+const x=68+168*col
+const y=53+96*row
+const width=max(0,min(168,scan-x))
+const left=i==1||row==1
+const right=i==2||row==1
+box(x,y,168,96,row==1?aqua:faint,row==1?0.16:0.7)
+if(width>0){
+box(x,y,width,96,row==1?aqua:blue,0.3)
+}
+frame(x,y,168,96,muted,1.5)
+frame(x+34,y+22,100,52,muted,1.5,1,7)
+line(x+84,y+23,x+84,y+73,muted,1)
+ring(x+60,y+48,12,muted,1)
+ring(x+108,y+48,12,muted,1)
+if(left){
+dot(x+60,y+48,12,blue)
+}
+if(right){
+dot(x+108,y+48,12,blue)
+}
+}
+line(scan,39,scan,258,gold,3)
+dot(scan,36,5,gold)
+mark(37,197,"P₁₁",ink)
+meter("扫过概率",100*t,1,"%",gold)
+meter("扫过双占",50*t,1,"%",aqua)

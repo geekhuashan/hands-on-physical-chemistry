@@ -1,0 +1,31 @@
+过冷度怎么变成能量差？
+增大过冷度
+图中把T_f−T画成宽度，把近似不变的熔化熵ΔfusSₘ画成高度。每向右多铺1 K，蓝色面积就多出约22 J/mol。拖到4 K时，四个等宽小格合起来约88 J/mol，这就是同温下μₗ−μₛ的差值。
+===画面===
+const undercooling = lerp(2,4,t)
+const width = 108*undercooling
+const edge = 126+width
+frame(126,65,432,130,faint,2)
+box(126,65,width,130,blue,0.16)
+for(let i=0;i<4;i++){
+const start = 126+108*i
+const filled = 108*clip(undercooling-i)
+if(filled>0){
+box(start+2,67,max(0,filled-3),126,blue,0.32)
+}
+if(i>0){
+dash(start,65,start,195,muted,1,0.65)
+}
+}
+line(126,195,558,195,muted,2)
+line(edge,64,edge,196,gold,4)
+line(101,65,101,195,muted,2)
+line(95,65,107,65,muted,2)
+line(95,195,107,195,muted,2)
+line(126,222,edge,222,gold,2)
+line(126,216,126,228,gold,2)
+line(edge,216,edge,228,gold,2)
+mark(65,130,"ΔS",ink)
+mark((126+edge)/2,251,"ΔT",ink)
+meter("过冷度",undercooling,2,"K",blue)
+meter("每摩尔差",22*undercooling,1,"J/mol",gold)

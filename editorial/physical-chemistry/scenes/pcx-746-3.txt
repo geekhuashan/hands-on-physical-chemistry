@@ -1,0 +1,37 @@
+团数减半，为何倒数翻倍？
+推移停搅时间
+示意中蓝矩形宽是n，高是1/n，面积始终为1。宽缩到一半，高就翻倍。灰色虚线标出初始高度1/n₀，上方金色部分恰好多出同样一份。它每秒长β/2，约180秒就长够。
+===画面===
+const initial=1e15
+const beta=1.1e-17
+const halfTime=2/(beta*initial)
+const seconds=t*halfTime
+const n=initial/(1+beta*initial*seconds/2)
+const fraction=n/initial
+const x=94
+const base=239
+const startWidth=420
+const startHeight=88
+const width=startWidth*fraction
+const height=startHeight/fraction
+const top=base-height
+const initialTop=base-startHeight
+frame(x,initialTop,startWidth,startHeight,muted,2)
+box(x,top,width,height,blue,0.17)
+if(t>0){
+box(x,top,width,initialTop-top,gold,0.32)
+}
+frame(x,top,width,height,blue,2)
+dash(x,initialTop,x+startWidth,initialTop,muted,2)
+dash(x+startWidth/2,base-2*startHeight,x+startWidth/2,top,muted,1.5)
+line(x,base+13,x+width,base+13,blue,2)
+line(x,base+8,x,base+18,blue,2)
+line(x+width,base+8,x+width,base+18,blue,2)
+mark(x+width/2,base+32,"n",blue)
+line(x-14,top,x-14,base,blue,2)
+line(x-19,top,x-9,top,blue,2)
+line(x-19,base,x-9,base,blue,2)
+mark(x-43,(top+base)/2,"1/n",blue)
+mark(558,initialTop,"1/n₀",muted)
+meter("停搅时间",seconds,0,"s",gold)
+meter("剩余比例",100*fraction,0,"%",blue)

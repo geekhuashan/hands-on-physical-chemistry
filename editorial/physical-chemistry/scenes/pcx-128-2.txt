@@ -1,0 +1,44 @@
+冷暖两边的小格怎么相加？
+改变目标温度
+纵轴Y表示标准摩尔反应自由能除以绝对温度。从灰点沿青绿台阶走到金点，各小格的竖直增量相加就是高度差。往冷处走高度差为负，升至303开尔文则增加约13.52焦每摩尔每开尔文。
+===画面===
+const target = lerp(283,303,t)
+const enthalpy = -120000
+const invDiff = 1/target-1/293
+const rise = enthalpy*invDiff
+const startX = 320
+const startY = 145
+const endX = startX+22*(target-293)
+const endY = startY-6*rise
+arrow(72,245,574,245,muted,2)
+arrow(72,245,72,33,muted,2)
+dash(73,startY,554,startY,faint,2)
+dash(startX,startY,startX,245,muted,1)
+dash(endX,endY,endX,245,gold,1,0.7)
+for(let i=0;i<48;i++){
+const a = 282+i*22/48
+const b = a+22/48
+line(startX+22*(a-293),startY-6*enthalpy*(1/a-1/293),startX+22*(b-293),startY-6*enthalpy*(1/b-1/293),blue,3)
+}
+for(let i=0;i<8;i++){
+const a = lerp(293,target,i/8)
+const b = lerp(293,target,(i+1)/8)
+const ax = startX+22*(a-293)
+const bx = startX+22*(b-293)
+const ay = startY-6*enthalpy*(1/a-1/293)
+const by = startY-6*enthalpy*(1/b-1/293)
+line(ax,ay,bx,ay,aqua,2)
+if(abs(bx-ax)>12){
+arrow(bx,ay,bx,by,aqua,2)
+}else{
+line(bx,ay,bx,by,aqua,2)
+}
+}
+dot(startX,startY,6,muted)
+ring(endX,endY,9,gold,3)
+mark(109,37,"Y",ink)
+mark(593,245,"T",ink)
+mark(320,270,"T₁",muted)
+mark(endX+28,endY-23,"T₂",gold)
+meter("倒数差",invDiff*1000000,1,"10⁻⁶ K⁻¹",aqua)
+meter("高度差",rise,2,"J/(mol·K)",gold)

@@ -1,0 +1,39 @@
+一升水的体积怎么提出来？
+降低水的压力
+把一升水的体积近似看成不变，青色小片就有相同的高度。起初两端压力重合，金线左移到五十千帕时，红箭头表示负五十千帕。用这段带符号的压差乘以一升，得到负五十焦耳。
+===画面===
+const pressure = 100-75*t
+const volume = 0.001
+const start = 560
+const left = start-6*(100-pressure)
+const top = 104
+const baseline = 218
+arrow(65,baseline,610,baseline,muted,1.5)
+arrow(65,baseline,65,35,muted,1.5)
+dash(65,top,590,top,faint,1.5)
+box(left,top,start-left,baseline-top,aqua,0.32)
+line(110,top,560,top,blue,2)
+for(let i=1;i<15;i++){
+const edge = start-30*i
+if(edge>left){
+line(edge,top,edge,baseline,aqua,1.5,0.85)
+}
+}
+line(start,top,start,baseline,muted,2)
+line(left,top,left,baseline,gold,3)
+dot(left,top,5,gold)
+dash(left,baseline,left,249,muted,1)
+if(start-left>9){
+arrow(start,249,left,249,red,2)
+}
+mark(45,40,"V",ink)
+mark(610,239,"p",ink)
+if(left==start){
+mark(start,273,"p₁",ink)
+} else {
+mark(start,77,"p₁",ink)
+mark(left,273,"p₂",gold)
+}
+mark(0.5*(left+start)-48,69,"ΔG",aqua)
+meter("终点压力",pressure,1,"kPa",gold)
+meter("自由能变化",volume*1000*(pressure-100),1,"J",aqua)

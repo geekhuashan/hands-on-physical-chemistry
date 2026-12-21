@@ -1,0 +1,75 @@
+两根等长指针多久再对齐？
+能差 1 μeV
+能差 2 μeV
+并排听音|两条等响长音叠在一起会忽强忽弱，左上两根等长指针用夹角示意这种错开。|\Delta\phi=\Delta Et/\hbar
+局部叠加|跟着蓝针转来看青针，金色合成箭头越长，下方同一扇窄窗的概率密度就越高。|\rho=|\psi|^2
+一圈计时|沿右侧金点走过一个谷再回到峰，底下括号标出一轮，能差加倍便只走一半时间。|\tau=h/|\Delta E|
+假设在一微米长的盒中等权叠加前两定态，左侧示意盒长三分之一处的取样窗，能差一微电子伏时约四点一四纳秒一轮。
+盒中取样窗
+密度随时间
+延长等待
+===画面===
+const gap=k==0?1:2, fullTime=4.1356677, u=ease(t,0,0.92), elapsed=fullTime*u, phase=2*pi*gap*u;
+const local=1.5*(1+cos(phase)), tipX=155+52*cos(phase), tipY=102+52*sin(phase);
+const x0=374, x1=594, y0=220, h=142, currentX=lerp(x0,x1,u), currentY=y0-h*local/3, periodX=x0+(x1-x0)/gap;
+line(320,34,320,266,faint,1,0.62);
+ring(155,102,52,faint,1.5,0.9);
+arc(155,102,44,-0.36,0.36,muted,1,0.65);
+dash(95,102,216,102,faint,1,0.85);
+line(155,45,155,159,faint,1,0.5);
+dash(103,102,207,102,gold,1.3,0.42);
+dot(207,102,4,gold,0.48);
+const rimX=155+52*cos(phase-0.18), rimY=102+52*sin(phase-0.18);
+arrow(rimX,rimY,tipX,tipY,aqua,1.5,0.7);
+if(hypot(tipX-103,tipY-102)>5){
+arrow(103,102,tipX,tipY,gold,5,0.78);
+}
+arrow(103,102,155,102,blue,2.5,1);
+arrow(155,102,tipX,tipY,aqua,2.5,1);
+dot(103,102,3,ink);
+dot(155,102,3,blue);
+dot(tipX,tipY,3.5,gold);
+line(118,168,118,184,gold,1.5,0.7);
+box(33,184,250,84,blue,0.08,5);
+box(113,185,10,82,gold,0.16);
+for(let i=0;i<80;i++){
+const s=i/80, v=(i+1)/80, a=sin(pi*s), b=sin(2*pi*s), c=sin(pi*v), d=sin(2*pi*v);
+const p=a*a+b*b+2*a*b*cos(phase), q=c*c+d*d+2*c*d*cos(phase);
+const px=38+240*s, qx=38+240*v, py=257-17*p, qy=257-17*q;
+line(px,257,px,py,blue,3.2,0.23);
+line(px,py,qx,qy,aqua,1.7,0.95);
+}
+line(38,257,278,257,muted,1,0.55);
+frame(33,184,250,84,muted,1.6,5);
+box(33,184,5,84,muted,0.66,2);
+box(278,184,5,84,muted,0.66,2);
+dash(118,188,118,257,gold,1,0.65);
+dot(118,257-17*local,4,gold);
+for(let i=0;i<5;i++){
+const gx=lerp(x0,x1,i/4), gy=y0-h*i/4;
+line(gx,65,gx,y0,faint,1,0.65);
+line(x0,gy,x1,gy,faint,1,0.65);
+}
+arrow(x0,y0,609,y0,muted,1.5);
+arrow(x0,y0,x0,56,muted,1.5);
+mark(361,55,"ρ",ink);
+mark(610,237,"t",ink);
+dash(periodX,78,periodX,241,violet,1,0.6);
+for(let i=0;i<88;i++){
+const a=i/88, b=(i+1)/88, end=min(b,u);
+line(lerp(x0,x1,a),y0-h*(1+cos(2*pi*gap*a))/2,lerp(x0,x1,b),y0-h*(1+cos(2*pi*gap*b))/2,blue,2,0.58);
+if(u>a){
+line(lerp(x0,x1,a),y0-h*(1+cos(2*pi*gap*a))/2,lerp(x0,x1,end),y0-h*(1+cos(2*pi*gap*end))/2,gold,2.7,1);
+}
+}
+line(x0,246,periodX,246,violet,2,0.95);
+line(x0,240,x0,251,violet,2);
+line(periodX,240,periodX,251,violet,2);
+mark((x0+periodX)/2,265,"τ",violet);
+dash(x0,currentY,currentX,currentY,gold,1,0.52);
+dash(currentX,currentY,currentX,y0,gold,1,0.52);
+ring(x0,78,4,blue,1.5);
+ring(currentX,currentY,8,gold,1.2,0.57);
+dot(currentX,currentY,4.5,gold);
+meter("窗心密度",local,2,"μm⁻¹",blue);
+meter("等待时间",elapsed,2,"ns",blue);

@@ -1,0 +1,34 @@
+同样的电荷为何只产一半？
+提高电流效率
+总电荷固定为1930库仑，青色扇区表示用于生成糖醇的电荷份额。电流效率从四成升到八成，目标电荷加倍。用目标电荷除以每摩尔所需的2F，糖醇从约0.00400摩尔增至0.00800摩尔。
+===画面===
+const efficiency=0.40+0.40*t
+const total=1930
+const target=efficiency*total
+const amount=target/(2*96485)
+const edge=2*pi*efficiency-pi/2
+oval(155,149,88,88,violet,0.24)
+for(let i=0;i<96;i++){
+const angle=-pi/2+2*pi*efficiency*i/95
+line(155,149,155+85*cos(angle),149+85*sin(angle),aqua,6,1)
+}
+ring(155,149,88,muted,2)
+line(155,149,155,62,ink,2,0.65)
+line(155,149,155+88*cos(edge),149+88*sin(edge),ink,2,0.65)
+mark(155,261,"q",ink)
+mark(155+114*cos((edge-pi/2)/2),149+114*sin((edge-pi/2)/2),"ηF",aqua)
+arrow(299,149,366,149,gold,3)
+mark(333,115,"÷2F",ink)
+frame(388,86,209,127,muted,2,0.8,15)
+for(let i=0;i<10;i++){
+const x=416+38*(i-5*floor(i/5))
+const y=122+53*floor(i/5)
+const fraction=clip(amount*1000-i)
+ring(x,y,14,aqua,2,0.35)
+if(fraction>0){
+dot(x,y,14*sqrt(fraction),aqua)
+}
+}
+mark(492,250,"n",aqua)
+meter("目标电荷",target,0,"C",blue)
+meter("糖醇生成量",amount,5,"mol",aqua)

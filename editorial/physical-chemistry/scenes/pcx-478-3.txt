@@ -1,0 +1,34 @@
+没净沉积，电势为何还降？
+增加游离配体
+蓝点一进一出，表示沉积与溶解速率相等，铜片没有净增重。游离铜活度从十万分之一降到百万分之一，金针所示的相对标准电势降低约二十九点六毫伏。另一读数以同总铜量的无配体溶液为基准。
+===画面===
+const aL=0.010+0.100*t
+const aM=0.0001/(1+900*aL)
+const offset=1000*8.314*298/(2*96485)*log(aM)
+const drop=1000*8.314*298/(2*96485)*log(10000)
+const needle=65+(offset+185)*11
+const phase=3*t-floor(3*t)
+const down=68+63*phase
+const up=131-63*phase
+box(65,130,510,32,gold,0.22,4)
+line(65,130,575,130,ink,2)
+line(65,162,575,162,gold,2)
+for(let i=0;i<21;i++){
+const x=77+24*i
+dot(x,140,4,gold,0.8)
+dot(x+7,152,4,gold,0.65)
+}
+arrow(207,57,207,118,blue,2)
+arrow(433,118,433,57,red,2)
+dot(228,down,8,blue)
+dot(412,up,8,blue)
+line(65,238,575,238,muted,2)
+for(let i=0;i<10;i++){
+const x=65+55*i
+line(x,232,x,244,muted,1)
+}
+dash(needle,209,needle,261,gold,2)
+dot(needle,238,7,gold)
+mark(needle,191,"φ",ink)
+meter("相对标准",offset,1,"mV",gold)
+meter("较无配体",offset+drop,1,"mV",red)

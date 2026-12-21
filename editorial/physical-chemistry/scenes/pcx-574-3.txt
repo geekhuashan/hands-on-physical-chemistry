@@ -1,0 +1,31 @@
+四倍新夹子怎么只分到半数？
+增加引发通量
+沿用正文另算一组的参数，蓝色矩形示意分账，宽对应R_i，高对应ℓ，面积对应R_p。引发从20增至80纳摩尔每升每秒，宽变四倍，面积只变两倍。因此高度从100降到50轮，正好看见分母里平方根的作用。
+===画面===
+const q=1+3*t;
+const ri=20*q;
+const rp=2000*sqrt(q);
+const ell=100/sqrt(q);
+const w=112*q;
+const h=1.8*ell;
+const x=103;
+const b=244;
+box(x,b-h,w,h,blue,0.12);
+frame(x,b-h,w,h,blue,2);
+for(let i=1;i<8;i++){
+line(x+w*i/8,b-h,x+w*i/8,b,faint,1);
+}
+for(let i=1;i<4;i++){
+line(x,b-h*i/4,x+w,b-h*i/4,blue,1,0.25);
+}
+dash(x,55,x,b,faint,1);
+dash(x,b,574,b,faint,1);
+arrow(x,268,x+w,268,blue,2);
+arrow(76,b,76,b-h,gold,3);
+mark(x+w/2,288,"R_i",blue);
+mark(47,b-h/2,"ℓ",gold);
+mark(x+w/2,b-h/2,"R_p",aqua);
+line(x+w+9,b-h,x+w+22,b-h,gold,2);
+line(x+w+9,b,x+w+22,b,gold,2);
+meter("传播通量",rp,0,"nmol/(L·s)",aqua);
+meter("平均轮数",ell,1,"",gold);

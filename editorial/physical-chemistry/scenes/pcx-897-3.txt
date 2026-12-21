@@ -1,0 +1,35 @@
+一上一下，怎么都加分？
+拉开上下珠
+假设四珠等重，青珠在灰色平面上方，红珠在下方。各离平面2厘米时，zᵢ分别是正、负2厘米，平方都得4平方厘米。算Iₐ＋Iᵦ−I꜀时，片内两项各加一次又减一次，每颗只剩两份mᵢzᵢ²。
+===画面===
+const z = 0.03 * t
+const lift = 58 * t
+const cx = 320
+const cy = 150
+line(60, 156, 391, 81, faint, 2)
+line(391, 81, 580, 144, faint, 2)
+line(580, 144, 249, 219, faint, 2)
+line(249, 219, 60, 156, faint, 2)
+line(101, 197, 536, 103, muted, 2)
+line(180, 100, 460, 200, muted, 2)
+dash(cx, 48, cx, 245, muted, 1)
+dot(cx, cy, 4, ink)
+dash(155, 186, 155, 186 - lift, aqua, 4)
+dash(485, 114, 485, 114 - lift, aqua, 4)
+dash(219, 114, 219, 114 + lift, red, 4)
+dash(421, 186, 421, 186 + lift, red, 4)
+ring(155, 186, 6, muted, 1)
+ring(485, 114, 6, muted, 1)
+ring(219, 114, 6, muted, 1)
+ring(421, 186, 6, muted, 1)
+dot(155, 186 - lift, 11, aqua)
+dot(485, 114 - lift, 11, aqua)
+dot(219, 114 + lift, 11, red)
+dot(421, 186 + lift, 11, red)
+mark(517, 88 - lift, "+z", aqua)
+mark(451, 203 + lift, "−z", red)
+mark(555, 99, "a", muted)
+mark(478, 213, "b", muted)
+mark(320, 34, "c", muted)
+meter("离面距离", z * 100, 1, "cm", aqua)
+meter("惯量差", 2 * 4 * 0.02 * z * z, 6, "kg·m²", gold)

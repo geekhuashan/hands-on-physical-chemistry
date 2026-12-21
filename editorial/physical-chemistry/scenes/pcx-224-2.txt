@@ -1,0 +1,33 @@
+取大一团，油水配比会变吗？
+拉宽取样框
+金点和蓝点示意油与水都遍布取样框，点数不代表实际比例。同温同分压下，V从1升增到3升，两种蒸气的nᵢᵛ都变成三倍。用油的式子除以水的式子，共用的V、R和T就约掉了。
+===画面===
+const V=1+2*t
+const T=372.95
+const R=8.314
+const pA=0.7
+const l=67
+const w=164*V
+const r=l+w
+line(44,76,602,76,muted,3)
+line(44,208,602,208,muted,3)
+box(l,79,w,126,aqua,0.13)
+for(let i=0;i<27;i++){
+const x=77+19*i
+const y=142+42*sin(i*2.4)
+const c=i%6==2?gold:blue
+const opacity=x<r?1:0.24
+dot(x,y,3.6,c,opacity)
+line(x-8,y+3,x-4,y+1,c,1.4,opacity)
+}
+line(l,69,l,216,ink,3)
+line(r,69,r,216,gold,4)
+dash(l,220,l,249,muted)
+dash(r,220,r,249,muted)
+arrow((l+r)/2,243,l,243,muted,2)
+arrow((l+r)/2,243,r,243,muted,2)
+mark((l+r)/2,269,"V",ink)
+mark(96,49,"B",blue)
+mark(149,49,"A",gold)
+meter("取样体积",V,2,"L",blue)
+meter("气相油量",pA*V/(R*T)*1000000,0,"μmol",gold)

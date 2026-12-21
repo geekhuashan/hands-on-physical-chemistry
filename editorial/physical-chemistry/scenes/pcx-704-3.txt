@@ -1,0 +1,31 @@
+进出打平了，还在换吗？
+增加覆盖率
+蓝箭头朝向表面，指吸附速率rₐ，红箭头离开表面，指脱附速率r_d。示意中固定分压，随着θ从四分之一增到一半，空位对变少，占位对变多。两支箭头最终等长，仍有原子进出，只是平均占位数持平。
+===画面===
+const theta = 0.25+0.25*t
+const v = 1-theta
+const ra = v*v
+const rd = theta*theta
+const top = 164
+box(139,top,362,54,faint,0.78,12)
+frame(139,top,362,54,muted,2,12)
+line(139,211,501,211,muted,1)
+for(let i=0;i<8;i++){
+const x = 163+45*i
+ring(x,185,15,muted,1.5)
+dot(x,185,12*sqrt(theta),blue,0.64)
+}
+ring(208,185,17,aqua,2)
+ring(253,185,17,aqua,2)
+ring(388,185,17,violet,2)
+ring(433,185,17,violet,2)
+const al = 176*ra
+const dl = 176*rd
+arrow(230.5,151-al,230.5,151,blue,4)
+arrow(410.5,151,410.5,151-dl,red,4)
+mark(196,151-al/2,"rₐ",blue)
+mark(447,151-dl/2,"rᵈ",red)
+line(139,233,501,233,faint,1)
+mark(320,257,"θ",ink)
+meter("吸附速率",ra,3,"s⁻¹",blue)
+meter("脱附速率",rd,3,"s⁻¹",red)

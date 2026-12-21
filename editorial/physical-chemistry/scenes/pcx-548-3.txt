@@ -1,0 +1,33 @@
+消耗速率为何加负号？
+缩短取样间隔
+金点固定在 69.3 分钟处。把灰色横边所示的时间间隔缩短，红色竖边所示的浓度变化仍为负。两者相除，金色割线的斜率就逼近蓝色切线的斜率 dc_A/dt。式子前的负号把它翻成正的消耗速率。
+===画面===
+const kp = 0.0100
+const initial = 0.0200
+const p = log(2)/kp
+const interval = lerp(55,2,t)
+const cp = initial*exp(-kp*p)
+const cq = cp*exp(-kp*interval)
+const px = 83+4*p
+const qx = px+4*interval
+const py = 243-9600*cp
+const qy = 243-9600*cq
+const tangent = 9600*kp*cp/4
+arrow(83,243,612,243,muted,2)
+arrow(83,243,83,30,muted,2)
+dash(83,py,px,py,muted,1)
+dash(px,py,px,243,muted,1)
+mark(51,39,"c_A",muted)
+mark(604,269,"t",muted)
+for(let i=0;i<65;i++){
+const u = 2*i
+line(83+4*u,243-9600*initial*exp(-kp*u),91+4*u,243-9600*initial*exp(-kp*(u+2)),ink,3)
+}
+line(px-82,py-82*tangent,px+190,py+190*tangent,blue,2)
+line(px,py,qx,py,muted,2)
+arrow(qx,py,qx,qy,red,3)
+line(px,py,qx,qy,gold,3)
+dot(px,py,5,gold)
+dot(qx,qy,4,gold)
+meter("时间间隔",interval,1,"min",muted)
+meter("割线斜率",(cq-cp)/interval,6,"mol·L⁻¹·min⁻¹",red)

@@ -1,0 +1,29 @@
+为什么直线的坡度就是电压？
+推进放电反应
+标准态锌铜电池中，金点沿直线上升。蓝色横边表示转移电荷，青绿色竖边表示累计可逆电功，竖边与横边所示物理量的比值就是电动势。反应推进一摩尔时，约193千库仑对应212千焦，比值约为1.10伏。
+===画面===
+const xi=lerp(0.1,1,t);
+const q=192970*xi;
+const work=1.10*q/1000;
+const x=105+440*xi;
+const y=245-190*xi;
+line(85,245,576,245,muted,2);
+arrow(565,245,580,245,muted,2);
+line(105,260,105,40,muted,2);
+arrow(105,55,105,37,muted,2);
+dash(105,55,545,55,faint,1);
+dash(545,55,545,245,faint,1);
+line(105,245,545,55,blue,3,0.45);
+line(105,245,x,y,gold,4);
+dash(105,y,x,y,muted,1);
+line(105,245,x,245,blue,4);
+line(x,245,x,y,aqua,4);
+frame(x-10,235,10,10,muted,1);
+dot(x,y,7,gold);
+mark(595,245,"Q",ink);
+mark(72,35,"W",ink);
+mark(105+220*xi,274,"ΔQ",blue);
+mark(x+38,min(222,(245+y)/2),"ΔW",aqua);
+mark(335,39,"E",gold);
+meter("转移电荷",q/1000,1,"kC",blue);
+meter("累计电功",work,1,"kJ",gold);

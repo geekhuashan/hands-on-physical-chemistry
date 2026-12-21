@@ -1,0 +1,38 @@
+糖留得越少，为何落得越多？
+调高第二轮抽量
+左杯示意第二轮开始时的糖量，右杯水面回到同一刻线，糖点留下的比例就是c₂除以c₁。从留一半改成留一成，这个比值从0.5降到0.1，对数更负。红箭头因此向下伸长，落差从约1720增到5710焦耳每摩尔。
+===画面===
+const fraction=0.5-0.4*t
+const c1=0.100
+const c2=c1*fraction
+const delta=8.314*298.15*log(fraction)
+const drop=70-delta*0.026
+box(72,112,141,123,blue,0.15,5)
+box(267,112,141,123,blue,0.15,5)
+line(72,85,72,235,muted,2)
+line(72,235,213,235,muted,2)
+line(213,235,213,85,muted,2)
+line(267,85,267,235,muted,2)
+line(267,235,408,235,muted,2)
+line(408,235,408,85,muted,2)
+line(72,112,213,112,blue,2)
+line(267,112,408,112,blue,2)
+dash(221,112,259,112,faint,1)
+mark(143,64,"c₁",ink)
+mark(338,64,"c₂",ink)
+for(let i=0;i<20;i++){
+const row=floor(i/5)
+const col=i-5*row
+const x=88+26*col+4*(row-2*floor(row/2))
+const y=134+26*row
+const rank=7*i-20*floor(7*i/20)
+dot(x,y,4,aqua)
+dot(x+195,y,4,aqua,clip(20*fraction-rank))
+}
+dash(447,70,584,70,muted,1)
+arrow(508,70,508,drop,red,4)
+dot(508,70,5,blue)
+dot(508,drop,6,gold)
+mark(563,(70+drop)/2,"Δμ",red)
+meter("末浓度",c2,3,"mmol/L",blue)
+meter("势的变化",delta/1000,2,"kJ/mol",red)

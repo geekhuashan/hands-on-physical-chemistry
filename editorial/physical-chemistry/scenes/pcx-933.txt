@@ -1,0 +1,76 @@
+边暖球边加气，表针会走多远？
+容积固定
+容积增1%
+球针上扬|气量增加、温度升高，表针与金点同时上行，同一段过程里还可比较球皮是否让出空间。|p=\frac{nRT}{V}
+分看贡献|青紫两段用起点斜率估算加气与升温，金点保留精确值，容积增加的影响由红箭头向下标出。|\frac{dp}{p}=\frac{dn}{n}+\frac{dT}{T}-\frac{dV}{V}
+原式复算|气量与温度倍率相乘，再除以容积倍率，得到绝对压强，扣去固定外压才是表针所示的数值。|\frac{p}{p_0}=\frac{nTV_0}{n_0T_0V}
+假设空气可近似理想气体，外压恒为100千帕。青紫段为起点的一阶估算，金点为精确值，球皮位移放大。
+篮球与气压表
+表压随温度
+加气并升温
+===画面===
+const u=ease(t,0,0.94), dn=0.02*u, dt=3*u/293, dv=0.01*k*u;
+const gain=150*((1+dn)*(1+dt)/(1+dv)-1), warmGain=150*((1+dn)*(1+dt)-1);
+const r=89*(1+20*(pow(1+dv,1/3)-1)), cx=140, cy=172;
+const theta=2.5+gain*0.83, gx=239, gy=59;
+const x0=384, y0=244, span=209, scale=39, px=x0+span*u, py=y0-scale*gain, wy=y0-scale*warmGain;
+line(320,29,320,270,faint,1,0.55);
+line(185,100,205,70,muted,7);
+line(185,100,205,70,ink,1);
+oval(cx,265,77,6,faint,0.3);
+dot(cx,cy,r,gold,0.19);
+dot(cx-24,cy-33,r*0.56,gold,0.07);
+ring(cx,cy,89,muted,1,0.65);
+ring(cx,cy,r,gold,3);
+for(let i=0;i<20;i++){
+const a=-1+2*i/20, b=-1+2*(i+1)/20;
+line(cx+r*a,cy+0.22*r*(1-a*a),cx+r*b,cy+0.22*r*(1-b*b),gold,1.5,0.7);
+line(cx-0.39*r*(1-a*a),cy+r*a,cx-0.39*r*(1-b*b),cy+r*b,gold,1.5,0.7);
+}
+for(let i=0;i<50;i++){
+const ang=i*2.399963+0.035*sin(12*u+i), rad=0.88*r*sqrt((i+0.5)/50);
+dot(cx+rad*cos(ang),cy+rad*sin(ang),2,i%4===0?violet:aqua,0.65);
+}
+dot(cx+0.23*r,cy-0.28*r,3,aqua,u);
+arrow(34,229,50,213,violet,2,0.28+0.72*u);
+arrow(32,182,47,170,violet,2,0.28+0.72*u);
+line(180,105,189,91,muted,5);
+dot(gx,gy,34,faint);
+ring(gx,gy,34,muted,2);
+arc(gx,gy,24,2.5,6.65,blue,2,0.8);
+for(let i=0;i<11;i++){
+const a=2.5+i*0.415, inner=i%2===0?20:22;
+line(gx+inner*cos(a),gy+inner*sin(a),gx+28*cos(a),gy+28*sin(a),ink,1,0.75);
+}
+line(gx,gy,gx+21*cos(2.5),gy+21*sin(2.5),muted,2);
+line(gx,gy,gx+24*cos(theta),gy+24*sin(theta),gold,2.5);
+dot(gx,gy,3.5,ink);
+for(let i=0;i<5;i++){
+const yy=y0-i*scale, xx=x0+i*span/4;
+line(x0,yy,594,yy,faint,1,0.55);
+line(xx,49,xx,y0,faint,1,0.55);
+}
+arrow(x0,251,x0,40,muted,2);
+arrow(378,y0,612,y0,muted,2);
+mark(362,40,"p_g",ink);
+mark(608,266,"T",ink);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, aa=min(a,u), bb=min(b,u);
+const pa=150*((1+0.02*a)*(1+3*a/293)/(1+0.01*k*a)-1), pb=150*((1+0.02*b)*(1+3*b/293)/(1+0.01*k*b)-1);
+const qa=150*((1+0.02*aa)*(1+3*aa/293)/(1+0.01*k*aa)-1), qb=150*((1+0.02*bb)*(1+3*bb/293)/(1+0.01*k*bb)-1);
+line(x0+span*a,y0-scale*pa,x0+span*b,y0-scale*pb,blue,2,0.42);
+line(x0+span*aa,y0-scale*qa,x0+span*bb,y0-scale*qb,blue,3);
+}
+dash(x0,py,px,py,muted,1,0.6);
+dash(px,py,px,y0,muted,1,0.65);
+const sx=px+12, ny=y0-scale*150*dn, ly=ny-scale*150*dt;
+line(sx,y0,sx,ny,aqua,3);
+line(sx,ny,sx,ly,violet,3);
+if(k===1){
+dash(px,wy,sx+6,wy,red,1,0.8);
+arrow(sx+6,wy,sx+6,py,red,2,u);
+}
+ring(x0,y0,4,muted,1.5);
+dot(px,py,5,gold);
+meter("球内温度",293+3*u,2,"K",blue);
+meter("球内表压",50+gain,2,"kPa",blue);

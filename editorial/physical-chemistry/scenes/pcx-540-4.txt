@@ -1,0 +1,44 @@
+同样等一会儿，颜色差多少？
+推进反应时间
+两只槽初始液量相同、光程相等，紫色越深，示意生成物浓度越高。下方两支箭头用同一尺度表示原液和稀释液的生成物浓度增量。用初始速率乘经过的时间作短时近似。一秒时，原液每升多约 100 微摩尔，稀释液多约 25 微摩尔，所以右槽起初变色只有左槽的四分之一快。
+===画面===
+const seconds=t
+const left=100*seconds
+const right=25*seconds
+const x0=105
+const scale=4.2
+box(111,59,158,107,aqua,0.13)
+box(371,59,158,107,aqua,0.13)
+box(111,59,158,107,violet,0.76*left/100)
+box(371,59,158,107,violet,0.76*right/100)
+frame(106,34,168,137,ink,2,0.9,5)
+frame(366,34,168,137,ink,2,0.9,5)
+frame(111,39,158,127,muted,1,0.5,3)
+frame(371,39,158,127,muted,1,0.5,3)
+line(112,59,268,59,aqua,2)
+line(372,59,528,59,aqua,2)
+line(120,71,120,152,ink,2,0.18)
+line(380,71,380,152,ink,2,0.18)
+dash(78,113,563,113,gold,1.5,0.7)
+arrow(77,113,101,113,gold,2)
+arrow(278,113,308,113,gold,2)
+arrow(336,113,361,113,gold,2)
+arrow(539,113,563,113,gold,2)
+dash(x0,212,535,212,faint,1.5)
+dash(x0,242,535,242,faint,1.5)
+dash(525,193,525,266,muted,1,0.55)
+arrow(x0,266,559,266,muted,1.5)
+arrow(x0,266,x0,185,muted,1.5)
+mark(76,184,"槽",muted)
+mark(73,212,"左",ink)
+mark(73,242,"右",ink)
+mark(589,266,"Δc",muted)
+if (left>0) {
+arrow(x0,212,x0+scale*left,212,blue,3)
+arrow(x0,242,x0+scale*right,242,violet,3)
+} else {
+dot(x0,212,3,blue)
+dot(x0,242,3,violet)
+}
+meter("原液产物增量",left,1,"μmol/L",blue)
+meter("稀液产物增量",right,1,"μmol/L",violet)

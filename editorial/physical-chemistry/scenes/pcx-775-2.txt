@@ -1,0 +1,41 @@
+钠比氯多的那截去哪了？
+增加链上负电
+蓝条表示钠浓度，青条表示氯浓度。两条左端对齐，右端的水平距离表示钠比氯多出的量，正好补足紫色长链的固定负电。钠从20升到25，氯从5降到4，差值C_f从15增到21。
+===画面===
+const f=15+6*t
+const p=(sqrt(f*f+400)+f)/2
+const m=100/p
+const x=85
+const split=x+18*m
+const end=x+18*p
+box(58,66,530,175,aqua,0.07,23)
+frame(58,66,530,175,muted,1,0.55,23)
+box(x,91,end-x,56,blue,0.16,8)
+frame(x,91,end-x,56,blue,2,1,8)
+box(x,151,split-x,66,aqua,0.18,8)
+frame(x,151,split-x,66,aqua,2,1,8)
+dash(split,83,split,226,muted,1)
+line(split+4,129,end-9,129,blue,2,0.55)
+for(let i=0;i<3;i++){
+const u=x+(i+0.5)*(split-x)/3
+line(u,120,u,176,muted,1,0.65)
+dot(u,116,6,blue)
+dot(u,184,6,aqua)
+}
+for(let i=0;i<36;i++){
+const a=i/36
+const b=(i+1)/36
+line(lerp(split+10,end-10,a),190+9*sin(6*pi*a),lerp(split+10,end-10,b),190+9*sin(6*pi*b),violet,3)
+}
+for(let i=0;i<6;i++){
+const q=(i+0.5)/6
+const u=lerp(split+10,end-10,q)
+line(u,136,u,178,muted,1,0.56)
+dot(u,129,6,blue)
+line(u-4,190+9*sin(6*pi*q),u+4,190+9*sin(6*pi*q),violet,5)
+}
+mark((x+end)/2,43,"c₊",blue)
+mark((x+split)/2,261,"c₋",aqua)
+mark((split+end)/2,261,"C_f",violet)
+meter("钠浓度",p,1,"mmol/L",blue)
+meter("氯浓度",m,1,"mmol/L",aqua)

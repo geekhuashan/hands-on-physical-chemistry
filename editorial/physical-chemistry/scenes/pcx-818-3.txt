@@ -1,0 +1,33 @@
+黏度降了，球能多走几格？
+升高终温
+灰虚线对准20℃时走完的10格。升到30℃，黏度比 η₂/η₁ 约为0.713。两球匀速时要抵住的力近似相同，黏度越小，球速就越大。同样长的时间里，金球走10÷0.713，约14.0格。
+===画面===
+const T1=293.15
+const T2=T1+10*t
+const ratio=exp((25000/8.314)*(1/T2-1/T1))
+const travel=10/ratio
+const y=44+14*travel
+box(256,29,148,241,aqua,0.12,14)
+frame(256,29,148,241,ink,2,1,14)
+line(265,48,265,250,aqua,2,0.45)
+line(396,48,396,250,aqua,2,0.45)
+for(let i=0;i<16;i++){
+const yy=44+14*i
+const tick=i%5==0?20:10
+line(404-tick,yy,404,yy,muted,1)
+}
+dash(149,44,383,44,muted,1)
+dash(149,184,468,184,muted,1)
+line(149,44,149,184,muted,2)
+line(141,44,157,44,muted,2)
+line(141,184,157,184,muted,2)
+line(275,44,275,y,gold,2)
+line(268,44,282,44,gold,2)
+dash(275,y,474,y,gold,1)
+dot(330,y,12,gold)
+ring(330,y,12,ink,1)
+oval(326,y-4,4,2,ink,0.22)
+mark(115,114,"10",muted)
+mark(229,(44+y)/2,"s₂",gold)
+meter("黏度比",ratio,3,"1",blue)
+meter("金球路程",travel,1,"格",gold)

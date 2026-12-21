@@ -1,0 +1,40 @@
+同一朝向，两态各取多少？
+沿球面转动
+灰虚线把当前朝向的高度延伸到球面两侧。左列蓝点对应恒为约零点二八二的Y₀₀，右列点的大小随Y₁₀的绝对值变化。北半球为金色正值，赤道为零，南半球为紫色负值。
+===画面===
+const theta=pi*t
+const u=cos(theta)
+const initial=1/sqrt(4*pi)
+const finalValue=sqrt(3/(4*pi))*u
+const currentY=150-102*u
+const offset=24*sin(theta)
+const leftX=171-offset
+const rightX=469+offset
+ring(320,150,102,muted,2)
+oval(320,150,102,21,faint,0.65)
+dash(320,48,320,252,muted,1)
+for(let i=0;i<9;i++){
+const angle=pi*(i+1)/10
+const height=cos(angle)
+const y=150-102*height
+const x=24*sin(angle)
+if(abs(y-currentY)>20){
+dot(171-x,y,4,blue,0.52)
+if(abs(height)>0.000001){
+dot(469+x,y,6*abs(height),height>0?gold:violet,0.58)
+}
+}
+}
+dash(leftX,currentY,rightX,currentY,muted,1)
+dot(320,currentY,4,ink)
+line(320,150,320+102*sin(theta),currentY,ink,2,0.55)
+ring(leftX,currentY,9,blue,2)
+dot(leftX,currentY,4,blue)
+if(abs(u)>0.000001){
+dot(rightX,currentY,12*abs(u),u>0?gold:violet)
+}
+mark(96,150,"Y₀₀",blue)
+mark(544,150,"Y₁₀",violet)
+mark(320,29,"z",muted)
+meter("初态值",initial,3,"",blue)
+meter("末态值",abs(finalValue)<0.0005?0:finalValue,3,"",violet)

@@ -1,0 +1,32 @@
+杆一放平，投影去哪了？
+翻转短杆
+金箭头是沿杆的永久偶极μₑ，灰虚线把尖端的高度传到左侧。青箭头与z轴平行，显示带符号的投影μ̂z。θ达到π的一半时，尖端与杆心等高，投影为零。再往下翻，投影变负。
+===画面===
+const theta=pi*t
+const dipole=3.0
+const projection=dipole*cos(theta)
+const tipX=310+92*sin(theta)
+const tipY=150-92*cos(theta)
+const tailX=310-92*sin(theta)
+const tailY=150+92*cos(theta)
+arrow(310,262,310,34,muted,2)
+dash(179,150,444,150,faint,2)
+dash(235,tipY,tipX,tipY,muted,1)
+line(tailX,tailY,tipX,tipY,ink,9,0.24)
+dot(tailX,tailY,10,ink,0.65)
+ring(tipX,tipY,11,gold,2)
+arrow(310,150,tipX,tipY,gold,4)
+arc(310,150,36,-pi/2,-pi/2+theta,violet,2)
+dot(310,150,5,ink)
+line(235,150,310,150,muted,1)
+if(abs(projection)>0.05){
+arrow(235,150,235,tipY,aqua,4)
+}else{
+dot(235,150,4,aqua)
+}
+mark(333,36,"z",muted)
+mark(448,tipY,"μₑ",gold)
+mark(193,150,"μ̂z",aqua)
+mark(390,257,"θ",violet)
+meter("夹角",theta,2,"rad",violet)
+meter("偶极投影",abs(projection)<0.005?0:projection,2,"10⁻³⁰ C·m",aqua)

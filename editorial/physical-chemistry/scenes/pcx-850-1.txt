@@ -1,0 +1,39 @@
+第四层为什么更靠近零？
+切换出发层
+紫色方格每边有n格，金色一格占整块的比例是1/n²。蓝色能级到灰色零线的距离，等于氢基态到零线距离乘以这个比例。第四层的比例是十六分之一，比第三层的九分之一小，所以更靠近零线。
+===画面===
+const n=1+min(3,floor(4*t))
+const base=6.62607015*2.99792458*1.0968
+const energy=-base/(n*n)
+const zero=49
+const scale=202/base
+const level=zero-energy*scale
+const left=344
+const bottom=232
+const cell=41
+dash(69,zero,237,zero,muted,2)
+line(88,260,88,42,muted,1)
+mark(88,24,"E",muted)
+mark(51,zero,"0",muted)
+for(let i=0;i<4;i++){
+const j=i+1
+const y=zero+202/(j*j)
+line(105,y,237,y,blue,2,0.32)
+}
+line(105,level,237,level,blue,4)
+line(256,zero,256,level,blue,2)
+line(249,zero,263,zero,blue,2)
+line(249,level,263,level,blue,2)
+mark(288,level,"Eₙ",blue)
+box(left,bottom-n*cell,n*cell,n*cell,violet,0.21)
+box(left,bottom-cell,cell,cell,gold,0.83)
+for(let i=0;i<5;i++){
+if(i<=n){
+line(left+i*cell,bottom-n*cell,left+i*cell,bottom,violet,1)
+line(left,bottom-i*cell,left+n*cell,bottom-i*cell,violet,1)
+}
+}
+line(left,bottom+13,left+n*cell,bottom+13,muted,1)
+mark(left+n*cell/2,265,"n",ink)
+meter("主量子数",n,0,"",violet)
+meter("能级",energy,3,"×10⁻¹⁹ J",blue)

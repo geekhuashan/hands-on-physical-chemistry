@@ -1,0 +1,73 @@
+只转一束分子，碰撞能会涨多少？
+夹角90°
+夹角180°
+转动束口|蓝束始终向右射入，青束绕交会点转动，两束速率保持不变，先看箭头夹角增大。|\boldsymbol v_{\rm rel}=\boldsymbol v_A-\boldsymbol v_B
+比较箭头|把两支速度箭头移到共同尾端，金色连线随夹角拉长，它的长度给出相对速率。|v_{\rm rel}^2=600^2+400^2-480000\cos\theta
+读取能量|右侧金点沿曲线上升，把相对速率平方乘约化质量的一半，终点高度就是所选碰撞能。|E_{\rm rel}=(10^{-26}\,\mathrm{kg})v_{\rm rel}^2
+假设两束速率为600和400米每秒，各粒子质量为4.0×10⁻²⁶千克，直角时读得5.2仄焦，粒子间距与束宽均为示意。
+交叉分子束
+夹角与碰撞能
+转动青色束口
+===画面===
+const u=ease(t,0,0.9), theta=(k===0?pi/2:pi)*u;
+const vr=sqrt(520000-480000*cos(theta)), energy=0.01*vr*vr;
+const cx=156, cy=122, bx=cx-94*cos(theta), by=cy+94*sin(theta);
+const gx=370, gy=255, gw=226, gh=214, px=gx+gw*theta/pi, py=gy-gh*energy/10000;
+box(20,18,274,264,faint,0.16,16);
+box(348,18,272,264,faint,0.12,16);
+ring(cx,cy,96,faint,1,0.7);
+dash(43,cy,275,cy,muted,1,0.45);
+dash(cx,24,cx,225,muted,1,0.35);
+line(42,cy,145,cy,blue,15,0.13);
+line(bx,by,cx,cy,aqua,15,0.13);
+frame(28,cy-15,30,30,muted,2,0.9,5);
+frame(30,cy-10,26,20,blue,2,1,3);
+line(bx-12*sin(theta),by-12*cos(theta),bx+12*sin(theta),by+12*cos(theta),aqua,7);
+line(bx-16*cos(theta)-12*sin(theta),by+16*sin(theta)-12*cos(theta),bx-16*cos(theta)+12*sin(theta),by+16*sin(theta)+12*cos(theta),muted,5);
+for(let i=0;i<8;i++){
+const q=(i/8+1.8*u)-floor(i/8+1.8*u);
+dot(59+88*q,cy,3.2,blue,0.85);
+}
+for(let i=0;i<8;i++){
+const q=(i/8+1.2*u)-floor(i/8+1.2*u);
+dot(cx-87*(1-q)*cos(theta),cy+87*(1-q)*sin(theta),3.2,aqua,0.85);
+}
+ring(cx,cy,12,gold,2,0.8);
+arrow(74,107,119,107,blue,3);
+arrow(cx-73*cos(theta)+14*sin(theta),cy+73*sin(theta)+14*cos(theta),cx-43*cos(theta)+14*sin(theta),cy+43*sin(theta)+14*cos(theta),aqua,3);
+const ox=157, oy=250, ax=217, ay=250, vx=ox+40*cos(theta), vy=oy-40*sin(theta);
+arc(ox,oy,25,-theta,0,muted,1.5);
+arrow(ox,oy,ax,ay,blue,3);
+arrow(ox,oy,vx,vy,aqua,3);
+arrow(vx,vy,ax,ay,gold,2.5);
+dot(ox,oy,3,ink);
+dot(ax,ay,3,blue);
+dot(vx,vy,3,aqua);
+mark(245,250,"A",blue);
+mark(vx-12,vy-16,"B",aqua);
+for(let i=0;i<5;i++){
+const yy=gy-gh*i/4;
+line(gx,yy,gx+gw,yy,faint,1,0.7);
+}
+for(let i=0;i<5;i++){
+const xx=gx+gw*i/4;
+line(xx,gy,xx,gy-gh,faint,1,0.7);
+}
+arrow(gx,gy,gx+gw+7,gy,muted,2);
+arrow(gx,gy,gx,gy-gh-7,muted,2);
+mark(608,269,"θ",muted);
+mark(363,23,"E",muted);
+for(let i=0;i<64;i++){
+const a=pi*i/64, b=pi*(i+1)/64;
+const ea=5200-4800*cos(a), eb=5200-4800*cos(b);
+line(gx+gw*a/pi,gy-gh*ea/10000,gx+gw*b/pi,gy-gh*eb/10000,blue,2,0.5);
+const ca=theta*i/64, cb=theta*(i+1)/64;
+line(gx+gw*ca/pi,gy-gh*(5200-4800*cos(ca))/10000,gx+gw*cb/pi,gy-gh*(5200-4800*cos(cb))/10000,gold,3);
+}
+dash(px,gy,px,py,gold,1.5,0.65);
+dash(gx,py,px,py,gold,1.5,0.65);
+dot(gx,gy-gh*400/10000,4,ink);
+ring(px,py,8,gold,2,0.5);
+dot(px,py,4.5,gold);
+meter("相对速率",vr,0,"m/s",gold);
+meter("碰撞能",energy/1000,1,"zJ",gold);

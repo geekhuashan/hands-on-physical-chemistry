@@ -1,0 +1,41 @@
+读数没变，秤盘为啥下沉？
+换成硝酸钾
+蓝色砝码代表M₁x，青色砝码代表把余下的电导率除以Λ₂、再乘M₂所得的质量浓度。示意弹簧秤按两块的总量下沉。换到两种盐各担一半电导率时，蓝块减去29.22毫克每升，青块添上约44.07毫克每升。
+===画面===
+const x=1-t
+const y=(0.01264-0.01264*x)/0.01450
+const m1=58.44*x
+const m2=101.10*y
+const total=m1+m2
+const tray=203+1.35*(total-58.44)
+const hook=tray-119
+const h1=1.16*m1
+const h2=1.16*m2
+const split=tray-h1
+line(256,29,384,29,ink,4)
+for(let i=0;i<8;i++){
+line(261+16*i,29,268+16*i,21,muted,1)
+}
+line(320,29,320,39,ink,2)
+for(let i=0;i<12;i++){
+const xa=i==0?320:(i-2*floor(i/2)==0?308:332)
+const xb=i==11?320:(i-2*floor(i/2)==0?332:308)
+line(xa,39+(hook-39)*i/12,xb,39+(hook-39)*(i+1)/12,ink,2)
+}
+dot(320,hook,4,ink)
+line(320,hook,155,tray,muted,2)
+line(320,hook,485,tray,muted,2)
+if(h1>0){
+box(221,split,198,h1,blue,0.46,0)
+frame(221,split,198,h1,blue,1)
+}
+if(h2>0){
+box(221,split-h2,198,h2,aqua,0.49,0)
+frame(221,split-h2,198,h2,aqua,1)
+}
+line(155,tray,485,tray,ink,4)
+dash(490,203,547,203,muted,1)
+line(490,tray,535,tray,gold,2)
+mark(568,tray,"Cₘ",gold)
+meter("青盐质量",m2,2,"mg/L",aqua)
+meter("总质量",total,2,"mg/L",gold)

@@ -1,0 +1,32 @@
+截距翻倍，链也变重吗？
+调大溶剂系数
+紫线示意同一根链逐渐舒展。α取０．５０，Ｋ增至初值的两倍时，特性黏数也翻倍。两者相除所得的摩尔质量平方根始终对应金框边长，框内面积对应不变的黏均摩尔质量。
+===画面===
+const scale=1+t
+const coefficient=0.00200*scale
+const intrinsic=1.00*scale
+const root=intrinsic/coefficient
+const side=0.36*root
+const left=320-side/2
+const top=153-side/2
+const spread=35+35*t
+frame(left,top,side,side,gold,3)
+for(let i=1;i<5;i++){
+const step=i*side/5
+line(left+step,top,left+step,top+side,faint,1)
+line(left,top+step,left+side,top+step,faint,1)
+}
+for(let i=0;i<80;i++){
+const a=i*2*pi/80
+const b=(i+1)*2*pi/80
+const r=spread*(0.64+0.21*sin(5*a)+0.12*cos(8*a))
+const s=spread*(0.64+0.21*sin(5*b)+0.12*cos(8*b))
+line(320+r*cos(1.87*a),153+r*sin(1.87*a),320+s*cos(1.87*b),153+s*sin(1.87*b),violet,2.5)
+}
+line(left,top+side+16,left+side,top+side+16,gold,2)
+line(left,top+side+11,left,top+side+21,gold,2)
+line(left+side,top+side+11,left+side,top+side+21,gold,2)
+mark(320,275,"√Mᵥ",ink)
+mark(446,153,"Mᵥ",ink)
+meter("系数倍率",scale,2,"倍",violet)
+meter("特性黏数",intrinsic,2,"dL/g",gold)

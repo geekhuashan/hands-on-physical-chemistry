@@ -1,0 +1,32 @@
+乘上十，换算出了什么？
+填入香料
+蓝头和青绿尾围成胶束，金点示意每团平均装入的香料分子数。胶束浓度固定为每升0.16毫摩尔。饱和时每团平均装10个，即χ＝10，相乘得到每升1.6毫摩尔的饱和容量。
+===画面===
+const n=10*t;
+const oil=0.16*n;
+oval(320,150,106,106,aqua,0.08);
+ring(320,150,105,blue,2);
+for(let i=0;i<50;i++){
+const q=2*pi*i/50;
+const x=320+105*cos(q);
+const y=150+105*sin(q);
+line(x,y,320+84*cos(q),150+84*sin(q),aqua,2);
+line(320+84*cos(q),150+84*sin(q),320+75*cos(q+0.035),150+75*sin(q+0.035),aqua,2);
+dot(x,y,3.5,blue);
+}
+for(let i=0;i<10;i++){
+const a=clip(n-i);
+const q=2*pi*i/10;
+const x=320+49*cos(q);
+const y=150+49*sin(q);
+if(a>0){
+dot(x,y,8*sqrt(a),gold);
+}
+}
+line(72,150,194,150,muted,1);
+line(446,150,568,150,muted,1);
+mark(105,116,"mic",blue);
+mark(535,116,"χ",gold);
+mark(320,150,"o",ink);
+meter("平均装载",n,1,"个/胶束",gold);
+meter("胶束容纳",oil,2,"mM",aqua);

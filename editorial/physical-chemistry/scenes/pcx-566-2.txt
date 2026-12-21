@@ -1,0 +1,32 @@
+探针停住时，叶堆还在放热吗？
+拨高堆温
+蓝箭头表示叶堆放热，穿过箱口的青箭头表示散热。两支箭头按同一比例画出。平衡温度下两者都是二十瓦，探针读数保持稳定。拨高堆温时，两项功率都增大，散热功率增得更多。
+===画面===
+const release = 20+1.5*t
+const loss = 20+2*t
+const inTop = 221-release*4
+const outTop = 169-loss*4
+box(92,117,456,135,gold,0.11,12)
+line(92,117,92,247,ink,3)
+line(548,117,548,247,ink,3)
+line(92,247,548,247,ink,3)
+line(92,117,439,117,ink,3)
+line(489,117,548,117,ink,3)
+for(let i=0;i<20;i++){
+const lx = 111+i*22
+const ly = 205+10*sin(i*2.4)
+oval(lx,ly,12,4,gold,0.68)
+oval(lx+5,ly+18,11,4,muted,0.44)
+}
+frame(166,145,308,90,gold,2,10)
+dash(271,193,426,193,faint,2)
+arrow(229,221,229,inTop,blue,5)
+arrow(464,169,464,outTop,aqua,5)
+line(369,72,369,177,muted,3)
+oval(369,178,6,11,gold)
+frame(355,54,28,23,muted,2,5)
+mark(319,62,"T",ink)
+mark(185,129,"QVr",blue)
+mark(510,61,"散热",aqua)
+meter("放热功率",release,2,"W",blue)
+meter("散热功率",loss,2,"W",aqua)

@@ -1,0 +1,79 @@
+头基靠拢，球心怎么反而更远？
+0.60 nm²
+0.45 nm²
+头尾排队|青色头基贴着外面接触水，蓝色尾链填入内核，同一批分子同时承担面积与体积两笔账。|Na_0=4\pi R^2
+两账相除|尾链总体积除以头基总面积，分子数约掉，头基留位缩小时，理想球形所需半径反而增大。|Nv=\frac{4\pi R^3}{3},\quad R=\frac{3v}{a_0}
+链长设限|每个头基占0.60平方纳米时，尾链还够得着球心。挤到0.45时，金点越过红线，左图用柱段示意另一种排法。|P=\frac{v}{a_0l_c}\leq\frac13
+尾链体积取0.30立方纳米，最大链长1.8纳米。分子点和越线后的柱段只作几何示意，不预测真实胶束长度。
+胶束剖面
+球形几何限制
+缩小头基留位
+===画面===
+const tailVolume=0.30, chainLength=1.8, initialArea=0.72, finalArea=k===0?0.60:0.45;
+const area=lerp(initialArea,finalArea,t), ratio=tailVolume/area, packing=ratio/chainLength;
+const radius=min(3*ratio,chainLength), length=max(0,(4*radius*ratio-4*radius*radius/3)/(radius-2*ratio));
+const cx=157, cy=150, scale=43, r=radius*scale, half=length*scale/2;
+const initialRadius=3*tailVolume/initialArea*scale, limit=chainLength*scale;
+const left=cx-half, right=cx+half, perimeter=2*pi*r+4*half;
+const x0=371, x1=598, y0=249, y1=47;
+const minArea=0.44, maxArea=0.74, minP=0.20, maxP=0.40;
+const x=x0+(x1-x0)*(area-minArea)/(maxArea-minArea);
+const firstX=x0+(x1-x0)*(initialArea-minArea)/(maxArea-minArea);
+const y=y0-(y0-y1)*(packing-minP)/(maxP-minP);
+const firstY=y0-(y0-y1)*(tailVolume/(initialArea*chainLength)-minP)/(maxP-minP);
+const limitY=y0-(y0-y1)*(1/3-minP)/(maxP-minP);
+const limitX=x0+(x1-x0)*(3*tailVolume/chainLength-minArea)/(maxArea-minArea);
+for(let i=0;i<7;i++){
+const gy=55+i*31;
+line(44,gy,270,gy,faint,1,0.24);
+}
+ring(cx,cy,limit,red,1,0.42);
+box(left-r,cy-r,2*(r+half),2*r,blue,0.19,r);
+frame(left-r,cy-r,2*(r+half),2*r,blue,1.5,0.7,r);
+ring(cx,cy,initialRadius,muted,1,0.48);
+for(let i=0;i<40;i++){
+const s=(i+0.5)*perimeter/40;
+const onTop=s<2*half, onRight=s<2*half+pi*r, onBottom=s<4*half+pi*r;
+const angle=onTop?-pi/2:onRight?-pi/2+(s-2*half)/r:onBottom?pi/2:pi/2+(s-4*half-pi*r)/r;
+const root=onTop?left+s:onRight?right:onBottom?right-(s-2*half-pi*r):left;
+const nx=cos(angle), ny=sin(angle);
+const hx=root+r*nx, hy=cy+r*ny;
+line(root+r*0.15*nx,cy+r*0.15*ny,hx,hy,blue,2,0.78);
+dot(hx,hy,3.7,aqua);
+}
+dash(cx,cy,left-r,cy,muted,1,0.65);
+arrow(cx,cy,cx,cy-r+5,gold,2,0.95);
+dot(cx,cy,3,gold);
+if(half>5){
+line(left,cy+half*0.43,right,cy+half*0.43,gold,2,0.85);
+line(left,cy+half*0.43-4,left,cy+half*0.43+4,gold,2,0.85);
+line(right,cy+half*0.43-4,right,cy+half*0.43+4,gold,2,0.85);
+}
+for(let i=0;i<5;i++){
+const gy=lerp(y0,y1,i/4), gx=lerp(x0,x1,i/4);
+line(x0,gy,x1,gy,faint,1,0.50);
+line(gx,y0,gx,y1,faint,1,0.50);
+}
+box(x0,y1,x1-x0,limitY-y1,red,0.07);
+dash(x0,limitY,x1,limitY,red,2.6,1);
+mark(562,limitY-19,"1/3",red);
+dash(limitX,y0,limitX,limitY,red,1,0.45);
+arrow(x0,y0,x1+9,y0,muted,1.6);
+arrow(x0,y0,x0,y1-9,muted,1.6);
+mark(369,25,"P",ink);
+mark(598,273,"a₀",ink);
+for(let i=0;i<48;i++){
+const a=lerp(minArea,maxArea,i/48), b=lerp(minArea,maxArea,(i+1)/48);
+const ya=y0-(y0-y1)*(tailVolume/(a*chainLength)-minP)/(maxP-minP), yb=y0-(y0-y1)*(tailVolume/(b*chainLength)-minP)/(maxP-minP);
+line(lerp(x0,x1,i/48),ya,lerp(x0,x1,(i+1)/48),yb,blue,2,0.68);
+const c=lerp(initialArea,area,i/48), d=lerp(initialArea,area,(i+1)/48);
+const yc=y0-(y0-y1)*(tailVolume/(c*chainLength)-minP)/(maxP-minP), yd=y0-(y0-y1)*(tailVolume/(d*chainLength)-minP)/(maxP-minP);
+line(x0+(x1-x0)*(c-minArea)/(maxArea-minArea),yc,x0+(x1-x0)*(d-minArea)/(maxArea-minArea),yd,aqua,3,0.95);
+}
+dash(x0,y,x,y,gold,1,0.56);
+dash(x,y,x,y0,gold,1,0.56);
+ring(limitX,limitY,4,red,1.5);
+ring(firstX,firstY,5,muted,1.5);
+dot(x,y,5,gold);
+meter("所需球半径",3*ratio,2,"nm",blue);
+meter("堆积参数",packing,3,"",gold);

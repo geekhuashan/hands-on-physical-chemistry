@@ -1,0 +1,29 @@
+总热量怎么变成平均值？
+增加吸水量
+用后文的假设作图。金点的高度是累计热Q，脚下走过的蓝色横边是吸水量n。竖边除以横边，就是蓝线每横走一格升多高。吸到2毫摩尔时，60焦耳除以2毫摩尔，平均每毫摩尔放热30焦耳。
+===画面===
+const x=1+t
+const Q=(40-5*x)*x
+const X=86+230*x
+const Y=250-3*Q
+arrow(86,250,597,250,muted,1.5)
+arrow(86,250,86,32,muted,1.5)
+dash(86,Y,X,Y,muted,1)
+dash(316,250,316,145,faint,1.5)
+dash(546,250,546,70,faint,1.5)
+for(let i=0;i<42;i++){
+const a=i*0.05
+const b=(i+1)*0.05
+line(86+230*a,250-3*(40-5*a)*a,86+230*b,250-3*(40-5*b)*b,ink,2)
+}
+line(86,250,X,250,blue,3)
+line(X,250,X,Y,blue,3)
+line(86,250,X,Y,blue,3)
+dot(86,250,4,ink)
+dot(X,Y,6,gold)
+mark(61,37,"Q",ink)
+mark(597,272,"n",ink)
+mark((86+X)/2,273,"n",blue)
+mark(X+24,(250+Y)/2,"Q",blue)
+meter("吸水量",x,2,"mmol",gold)
+meter("平均热",40-5*x,2,"kJ/mol",blue)

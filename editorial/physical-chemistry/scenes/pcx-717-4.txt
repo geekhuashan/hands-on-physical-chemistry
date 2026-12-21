@@ -1,0 +1,34 @@
+为什么双倍速率只等一半？
+推进开机时间
+蓝线用原速率，紫线把占位和脱位系数都翻倍。两线都趋近八成，走到七成二时都只剩初始差距的十分之一。沿灰竖虚线读交点，紫线约23秒，蓝线约46秒。因为ln 10相同，r翻倍就让等待时间减半。
+===画面===
+const s=60*t
+const slow=0.8*(1-exp(-0.05*s))
+const fast=0.8*(1-exp(-0.10*s))
+const xs=76+8.4*log(10)/0.05
+const xf=76+8.4*log(10)/0.10
+const cursor=76+8.4*s
+dash(76,64,580,64,muted,1,0.65)
+dash(76,80.8,580,80.8,muted,1,0.8)
+dash(xf,80.8,xf,232,muted,1,0.75)
+dash(xs,80.8,xs,232,muted,1,0.75)
+dash(cursor,53,cursor,232,gold,1,0.85)
+arrow(76,232,76,34,muted,2)
+arrow(76,232,602,232,muted,2)
+mark(76,22,"θ",ink)
+mark(607,254,"t",ink)
+mark(47,81,".72",ink)
+mark(xf,257,"23",ink)
+mark(xs,257,"46",ink)
+for(let i=0;i<60;i++){
+const x=76+8.4*i
+const next=x+8.4
+line(x,64+168*exp(-0.05*i),next,64+168*exp(-0.05*(i+1)),blue,2.5)
+line(x,64+168*exp(-0.10*i),next,64+168*exp(-0.10*(i+1)),violet,2.5)
+}
+ring(xf,80.8,5,violet,2)
+ring(xs,80.8,5,blue,2)
+dot(cursor,232-210*slow,3,blue)
+ring(cursor,232-210*fast,5,violet,2)
+meter("原速覆盖率",100*slow,1,"%",blue)
+meter("双倍覆盖率",100*fast,1,"%",violet)

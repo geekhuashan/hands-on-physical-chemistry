@@ -1,0 +1,30 @@
+浓度不同，为什么能平衡？
+让分子换边
+示意两相同温同压、等体积。起初向右的红箭头更长，α失去分子，dS式里化学势差前的负号让这一步增熵。等到两支箭头一样长，μᵢ相等，左边粒子仍是右边的两倍。
+===画面===
+const countA = 20-4*t
+const countB = 4+4*t
+const gap = 8.314*300*log(countA/(2*countB))
+const laneA = 7*countA
+const laneB = 14*countB
+box(83,59,237,179,blue,0.13,8)
+box(320,59,237,179,violet,0.14,8)
+frame(83,59,474,179,ink,3,8)
+dash(320,60,320,237,muted,2)
+for(let i=0;i<20;i++){
+const row = floor(i/5)
+const col = i-5*row
+dot(113+35*col+7*(row-2*floor(row/2)),85+24*row,5,blue,clip(countA-i))
+dot(405+27*col+6*(row-2*floor(row/2)),85+24*row,5,blue,clip(countB-i))
+}
+arrow(320-laneA/2,187,320+laneA/2,187,t<1?red:aqua,3)
+arrow(320+laneB/2,213,320-laneB/2,213,aqua,3)
+const phase = 4*t-floor(4*t)
+const phaseBack = 3*t+0.4-floor(3*t+0.4)
+dot(320-laneA/2+laneA*phase,187,5,t<1?red:aqua)
+dot(320+laneB/2-laneB*phaseBack,213,5,aqua)
+mark(170,36,"α",blue)
+mark(472,36,"β",violet)
+mark(320,265,"μᵢ",ink)
+meter("化学势差",gap/1000,2,"kJ/mol",red)
+meter("浓度比",countA/countB,2,"1",blue)

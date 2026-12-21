@@ -1,0 +1,82 @@
+十倍浓差能顶住多高的电位？
+右高20mV
+右高80mV
+挑选的门|左槽较浓右槽较淡，青色钾离子穿过膜孔，紫色氯离子留在原侧。|a_{\mathrm R}/a_{\mathrm L}=0.1
+抬高右侧|随右侧电位升高，右图金点沿斜线爬升，电势项逐渐抵消浓差项。|\Delta\widetilde{\mu}=RT\ln(0.1)+F\Delta\phi
+看总账|金点低于横轴时箭头向右，高于横轴时反向，停下后比较两种末态。|\Delta\widetilde{\mu}\approx-5705+96485\Delta\phi
+假设298 K稀溶液以浓度比近似活度比，体积足够大，右高20 mV时总差约为−3775 J/mol，粒子与膜孔均为示意。
+钾离子选择膜
+迁移自由能差
+逐渐抬高右电位
+===画面===
+const u=ease(t,0,0.9),v=(k===0?0.020:0.080)*u;
+const chem=8.314*298*log(0.1),dg=chem+96485*v;
+const px=374+230*v/0.080,py=150-dg*0.018;
+const drive=clip(abs(dg)/5705),direction=dg<=0?1:-1;
+const travel=(1-cos(12*pi*t))/2,ionx=157+direction*(travel-0.5)*66;
+box(24,40,266,219,blue,0.06,12);
+box(30,78,121,173,blue,0.15,4);
+box(163,78,121,173,blue,0.07,4);
+line(30,78,151,78,aqua,2,0.7);
+line(163,78,284,78,aqua,2,0.7);
+line(27,48,27,254,ink,3);
+line(287,48,287,254,ink,3);
+line(27,254,287,254,ink,3);
+box(151,48,12,105,muted,0.65,3);
+box(151,177,12,77,muted,0.65,3);
+line(151,153,163,153,ink,2);
+line(151,177,163,177,ink,2);
+for(let i=0;i<10;i++){
+const ix=49+floor(i/5)*46,iy=100+(i-5*floor(i/5))*29;
+dot(ix,iy,5,aqua,0.85);
+line(ix-2,iy,ix+2,iy,ink,1);
+line(ix,iy-2,ix,iy+2,ink,1);
+dot(ix+16,iy+9,5,violet,0.85);
+line(ix+14,iy+9,ix+18,iy+9,ink,1);
+}
+dot(250,135,5,aqua);
+line(247,135,253,135,ink,1);
+line(250,132,250,138,ink,1);
+dot(267,146,5,violet);
+line(264,146,270,146,ink,1);
+for(let i=0;i<5;i++){
+const cy=91+i*30;
+line(141,cy,147,cy,violet,2,u);
+line(168,cy,174,cy,gold,2,u);
+line(171,cy-3,171,cy+3,gold,2,u);
+}
+dash(113,165,201,165,faint,1);
+dot(ionx,165,8,aqua);
+line(ionx-3,165,ionx+3,165,ink,1.5);
+line(ionx,162,ionx,168,ink,1.5);
+arrow(157-direction*25*drive,205,157+direction*25*drive,205,dg<=0?aqua:red,3,drive);
+line(51,58,51,36,muted,2);
+line(263,58,263,36,muted,2);
+line(51,36,263,36,muted,2);
+dot(157,36,10,gold);
+line(152,36,162,36,ink,1.5);
+line(157,31,157,41,ink,1.5);
+for(let i=0;i<5;i++){
+const gx=374+i*57.5;
+line(gx,45,gx,263,faint,1,0.55);
+}
+line(374,75,604,75,faint,1,0.55);
+line(374,225,604,225,faint,1,0.55);
+arrow(374,263,374,35,muted,2);
+arrow(366,150,613,150,muted,2);
+mark(363,28,"Δμ̃",ink);
+mark(605,173,"Δφ",ink);
+const eq=-chem/96485,ex=374+230*eq/0.080;
+dash(ex,150,ex,263,muted,1,0.7);
+ring(ex,150,5,ink,1.5);
+for(let i=0;i<40;i++){
+const va=0.080*i/40,vb=0.080*(i+1)/40;
+line(374+230*va/0.080,150-(chem+96485*va)*0.018,374+230*vb/0.080,150-(chem+96485*vb)*0.018,blue,2,0.5);
+}
+line(374,150-chem*0.018,px,py,gold,3);
+dash(px,150,px,py,gold,1,0.8);
+dash(374,py,px,py,gold,1,0.6);
+dot(374,150-chem*0.018,4,blue);
+dot(px,py,6,gold);
+meter("电位差",v*1000,1,"mV",gold);
+meter("总差",dg,0,"J/mol",dg<=0?aqua:red);

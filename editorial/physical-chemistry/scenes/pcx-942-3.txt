@@ -1,0 +1,42 @@
+阶乘末尾为什么要除掉？
+逐颗放蓝莓
+示意冰盘取N=4。放到k=2时，蓝莓下方的4和3是两次落勺的选择数。右边空格下的红色2和1还没用到，它们的乘积就是(N−k)!。从4!里除掉这截，只留下实际落勺的4×3。
+===画面===
+const placed=min(4,floor(4*t))
+const phase=min(1,4*t-placed)
+box(72,122,496,99,muted,0.16,17)
+frame(72,122,496,99,muted,2,1,17)
+for(let i=0;i<4;i++){
+const x=140+120*i
+const filled=i<placed
+const c=filled?blue:red
+box(x-48,132,96,78,aqua,0.15,13)
+frame(x-48,132,96,78,muted,2,0.8,13)
+arc(x,168,30,0.26,2.88,aqua,2,0.45)
+if(filled){
+dot(x,168,17,blue)
+arc(x-3,165,7,3.3,5.8,ink,2,0.75)
+}
+line(x,222,x,237,c,2,0.65)
+if(i==0){
+mark(x,258,"4",c)
+}else{
+if(i==1){
+mark(x,258,"3",c)
+}else{
+if(i==2){
+mark(x,258,"2",c)
+}else{
+mark(x,258,"1",c)
+}
+}
+}
+}
+if(placed<4){
+const x=140+120*placed
+const y=lerp(54,168,phase)
+dot(x,y,17,blue)
+arc(x-3,y-3,7,3.3,5.8,ink,2,0.75)
+}
+meter("落定果子",placed,0,"颗",blue)
+meter("分派",placed==0?1:placed==1?4:placed==2?12:24,0,"种",gold)

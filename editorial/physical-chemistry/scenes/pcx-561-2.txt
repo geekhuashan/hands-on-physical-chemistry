@@ -1,0 +1,30 @@
+价签下降，比例怎么变大？
+降低自由能差
+假设温度为300开尔文，取R为8.314。两只等容杯示意平衡浓度，蓝色对应i，青色对应j。拖动使ΔG°从零降到约负4469焦耳每摩尔，负号把指数变正，K从1升到6，右杯液深也变成左杯六倍。
+===画面===
+const rt=8.314*300;
+const x=log(6)*t;
+const ratio=exp(x);
+const ci=9/(1+ratio);
+const cj=9-ci;
+const hi=ci*23;
+const hj=cj*23;
+line(85,252,555,252,faint,2);
+box(111,240-hi,138,hi,blue,0.25);
+box(391,240-hj,138,hj,aqua,0.3);
+line(105,55,105,240,muted,3);
+line(105,240,255,240,muted,3);
+line(255,240,255,55,muted,3);
+line(385,55,385,240,muted,3);
+line(385,240,535,240,muted,3);
+line(535,240,535,55,muted,3);
+line(111,240-hi,249,240-hi,blue,3);
+line(391,240-hj,529,240-hj,aqua,3);
+dash(260,240-hi,375,240-hi,muted,1);
+arrow(285,116,355,116,gold,3);
+arrow(355,155,285,155,muted,3);
+mark(180,33,"i",blue);
+mark(460,33,"j",aqua);
+mark(320,88,"K",gold);
+meter("标准差值",-rt*x,0,"J/mol",gold)
+meter("平衡常数",ratio,2,"",aqua)

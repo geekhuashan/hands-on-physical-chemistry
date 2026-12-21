@@ -1,0 +1,30 @@
+外电压升高，电流为何变小？
+调高外电压
+蓝箭头的终点是电池电动势 E，紫箭头的终点是外电动势 Eₑₓₜ。两者从同一处出发，末端的金色短线就是差值 δ。它从 0.1 伏缩到 0.01 伏，电阻 r 始终是 1 欧，电流 I 也缩为原来的十分之一。
+===画面===
+const delta = lerp(0.1,0.01,t)
+const current = delta/1
+const endE = 570
+const endExt = endE-400*delta
+const terminal = 88
+arrow(terminal,64,endE,64,blue,4)
+arrow(terminal,112,endExt,112,violet,4)
+line(terminal,58,terminal,119,muted,2)
+dash(endE,75,endE,150,blue,1)
+dash(endExt,122,endExt,150,violet,1)
+line(endExt,150,endE,150,gold,5)
+mark(55,64,"E",blue)
+mark(51,112,"Eₑₓₜ",violet)
+mark(606,147,"δ",gold)
+line(110,225,275,225,ink,3)
+line(365,225,570,225,ink,3)
+box(275,210,90,30,faint,1,5)
+frame(275,210,90,30,ink,2,1,5)
+for(let i=0;i<6;i++){
+line(284+13*i,235,294+13*i,215,muted,2)
+}
+arrow(393,192,393+1500*current,192,blue,4)
+mark(375,192,"I",blue)
+mark(320,269,"r",ink)
+meter("压差",delta,3,"V",gold)
+meter("电流",current,3,"A",blue)

@@ -1,0 +1,35 @@
+减去负数为什么往上走？
+调低液接项
+按算例，红箭头向下表示ϕL是−0.300伏，取负后，金箭头就向上加0.300伏。再接上蓝色的0.800伏。右侧放大青色的Eⱼ，它从0.030伏降到0.005伏，整步高度就少0.025伏。
+===画面===
+const j=lerp(0.030,0.005,t)
+const e=0.800-(-0.300)+j
+const base=218
+const first=base-156*0.300
+const second=first-156*0.800
+const top=base-156*e
+const zoomBase=164
+const zoomTop=zoomBase-2400*j
+dash(66,base,411,base,muted,1)
+dash(91,first,235,first,muted,1)
+arrow(91,base,91,base+156*0.300,red,4)
+arrow(137,base,137,first,gold,4)
+line(137,first,235,first,gold,3)
+arrow(235,first,235,second,blue,4)
+line(235,second,307,second,blue,3)
+line(307,second,307,top,aqua,5)
+line(307,top,408,top,aqua,2)
+arrow(408,base,408,top,ink,3)
+dot(408,top,5,gold)
+dash(312,second+7,502,zoomBase,muted,1,0.65)
+dash(312,top-7,502,zoomTop,muted,1,0.65)
+line(502,zoomBase,597,zoomBase,muted,2)
+arrow(551,zoomBase,551,zoomTop,aqua,4)
+dot(551,zoomTop,5,gold)
+mark(59,242,"ϕL",red)
+mark(174,194,"−ϕL",gold)
+mark(200,112,"ϕR",blue)
+mark(433,140,"E",ink)
+mark(589,124,"Eⱼ",aqua)
+meter("液接项",j,3,"V",aqua)
+meter("开路电动势",e,3,"V",blue)

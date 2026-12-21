@@ -1,0 +1,35 @@
+动量一样大，谁分得更多？
+增加产物内能
+C的质量是D的一半。两支红箭头等长反向，表示两粒的动量大小同为p。相同时间内，C飞过的距离是D的两倍。两粒的动能都等于p²除以各自质量的两倍，因此动能之比始终为二比一。
+===画面===
+const eint=10+12*t
+const etr=46-eint
+const ec=2*etr/3
+const ed=etr/3
+const q=sqrt(etr/36)
+const cx=386-242*q
+const cy=157+44*q
+const dx=386+121*q
+const dy=157-22*q
+line(72,214,576,122,faint,2)
+line(386,157,cx,cy,blue,5,0.45)
+line(386,157,dx,dy,gold,5,0.55)
+ring(386,157,8,muted,2)
+dot(386,157,2,muted)
+const hx=(386+cx)/2
+const hy=(157+cy)/2
+line(hx-1,hy-7,hx+1,hy+7,muted,2)
+dash(cx,cy-24,cx,cy-54,muted,1)
+dash(dx,dy-34,dx,dy-54,muted,1)
+arrow(cx,cy-54,cx-66*q,cy-54+12*q,red,3)
+arrow(dx,dy-54,dx+66*q,dy-54-12*q,red,3)
+mark(cx-33*q,cy-73,"p",red)
+mark(dx+33*q,dy-84,"p",red)
+dot(cx,cy,17,blue)
+dot(cx-5,cy-6,5,faint,0.76)
+dot(dx,dy,25,gold)
+dot(dx-7,dy-8,7,faint,0.76)
+mark(cx,cy+43,"C",ink)
+mark(dx,dy+48,"D",ink)
+meter("轻粒动能",ec,1,"kJ/mol",blue)
+meter("重粒动能",ed,1,"kJ/mol",gold)

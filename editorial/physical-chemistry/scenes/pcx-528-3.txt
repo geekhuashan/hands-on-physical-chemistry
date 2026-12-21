@@ -1,0 +1,39 @@
+通电时间怎么换成产量？
+延长通电
+恒流2安培时，上轨已填长度对应总电荷，青绿面积占已填面积的八成，代表目标电荷。目标电荷除以2F得到产量，下轨每满一格是1毫摩尔，通电时间翻倍时从4格增至8格。
+===画面===
+const seconds=482.5+482.5*t
+const current=2
+const eta=0.8
+const faraday=96500
+const charge=current*seconds
+const amount=1000*eta*charge/(2*faraday)
+const gate=90+charge*448/1930
+const level=90+56*amount
+frame(90,71,448,64,muted,2,4)
+box(90,71,gate-90,64,faint)
+box(90,71,gate-90,64*eta,aqua,0.42)
+line(90,71+64*eta,gate,71+64*eta,aqua,2)
+for(let i=0;i<9;i++){
+const tick=90+56*i
+line(tick,62,tick,70,muted,1)
+}
+line(90,71,gate,71,blue,2)
+line(gate,67,gate,140,gold,4)
+mark(64,101,"It",ink)
+mark(gate,47,"t",gold)
+mark(64,160,"ηF",ink)
+line(90,143,90,158,aqua,2)
+line(90,158,level,158,aqua,2)
+arrow(level,158,level,208,aqua,3)
+mark(level-36,183,"÷2F",ink)
+frame(90,214,448,45,muted,2,4)
+box(90,214,level-90,45,aqua,0.58)
+for(let i=0;i<7;i++){
+const divider=146+56*i
+line(divider,214,divider,259,muted,1)
+}
+line(level,214,level,259,gold,4)
+mark(64,236,"n",ink)
+meter("通电时间",seconds,1,"s",gold)
+meter("己二腈产量",amount,2,"mmol",aqua)

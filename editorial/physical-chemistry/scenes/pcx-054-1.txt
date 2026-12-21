@@ -1,0 +1,36 @@
+推开前方要花多少功？
+推进汽柱前缘
+蓝色截面的面积固定为零点零零一平方米，金色前缘右移，淡金区域表示新腾出的体积。前方压强恒为一百千帕，位移从零点零五米增到零点二零米，流动功随之从五焦增到二十焦。
+===画面===
+const p=100000;
+const A=0.001;
+const dx=0.05+0.15*t;
+const x=200+1500*dx;
+line(65,95,575,95,muted,4);
+line(65,215,575,215,muted,4);
+oval(200,155,16,60,blue,0.13);
+box(200,96,x-200,118,gold,0.18);
+oval(x,155,16,60,gold,0.28);
+for(let i=0;i<20;i++){
+const a=pi/2+pi*i/20;
+const b=pi/2+pi*(i+1)/20;
+line(200+16*cos(a),155+60*sin(a),200+16*cos(b),155+60*sin(b),blue,2);
+}
+line(200,95,200,215,blue,3);
+line(x,95,x,215,gold,4);
+for(let i=0;i<12;i++){
+const px=85+i*36;
+if(px+22<x-10){
+arrow(px,155,px+22,155,blue,2);
+}
+}
+arrow(x+55,155,x+10,155,red,4);
+dash(200,221,200,260,muted,1);
+dash(x,221,x,260,muted,1);
+arrow(200,251,x,251,ink,2);
+mark((200+x)/2,275,"Δx",ink);
+mark(165,125,"A",blue);
+mark(x+57,125,"p",red);
+mark((200+x)/2,65,"ΔV",gold);
+meter("让出体积",A*dx,5,"m³",gold);
+meter("流动功",p*A*dx,1,"J",blue);

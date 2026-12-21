@@ -1,0 +1,29 @@
+交叉配对为什么算两次？
+改变配比
+示意方格的横边和竖边各选一次组分。蓝块的两边都是二氧化碳的摩尔分数，所以面积是它的平方。两块青绿面积分别对应先选二氧化碳和后选二氧化碳，各乘一次同样的配对系数。二氧化碳从两成到六成，B从−12降到−48。
+===画面===
+const y = 0.20 + 0.40*t
+const a = 1-y
+const side = 204
+const cut = side*y
+const rest = side*a
+const left = 218
+const top = 49
+const b = -100*y*y-50*y*a
+box(left,top,cut,cut,blue,0.38)
+box(left+cut,top,rest,cut,aqua,0.32)
+box(left,top+cut,cut,rest,aqua,0.32)
+box(left+cut,top+cut,rest,rest,muted,0.12)
+frame(left,top,side,side,ink,2)
+line(left+cut,top,left+cut,top+side,ink,1)
+line(left,top+cut,left+side,top+cut,ink,1)
+line(left,top-11,left+cut,top-11,blue,3)
+line(left-11,top,left-11,top+cut,blue,3)
+mark(left+cut/2,25,"yᵢ",blue)
+mark(left-33,top+cut/2,"yᵢ",blue)
+mark(left+cut/2,top+cut/2,"ii",ink)
+mark(left+cut+rest/2,top+cut/2,"iA",ink)
+mark(left+cut/2,top+cut+rest/2,"Ai",ink)
+mark(left+cut+rest/2,top+cut+rest/2,"AA",ink)
+meter("摩尔分数",y,2,"",blue)
+meter("混合系数",b,1,"cm³/mol",ink)

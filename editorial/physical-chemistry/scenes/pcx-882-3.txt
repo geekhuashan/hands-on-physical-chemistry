@@ -1,0 +1,31 @@
+为什么五边形多留一份？
+逐边扣账
+示意图给每块面六枚金记号，每枚值六分之一。式子的分母 6 来自先除以 2 再除以 3。沿边每扣一枚，红记号就移到对应的边上。六边形扣完六枚归零，五边形扣完五枚，中央还剩一枚。
+===画面===
+const step=6*t
+for(let i=0;i<2;i++){
+const n=5+i
+const x=180+280*i
+const y=151
+const r=91
+for(let j=0;j<6;j++){
+if(j<n){
+const a=-pi/2+j*2*pi/n
+const b=a+2*pi/n
+line(x+r*cos(a),y+r*sin(a),x+r*cos(b),y+r*sin(b),blue,3)
+const mx=r*(cos(a)+cos(b))/2
+const my=r*(sin(a)+sin(b))/2
+const travel=clip(step-j)
+const s=lerp(0.59,1,travel)
+dot(x+s*mx,y+s*my,7,gold,1-travel)
+dot(x+s*mx,y+s*my,5,red,travel)
+}
+}
+if(i==0){
+dot(x,y,7,gold)
+}
+}
+mark(180,265,"f₅",ink)
+mark(460,265,"f₆",ink)
+meter("五边形余",6-min(5,floor(step)),0,"个六分之一",gold)
+meter("六边形余",6-floor(step),0,"个六分之一",blue)

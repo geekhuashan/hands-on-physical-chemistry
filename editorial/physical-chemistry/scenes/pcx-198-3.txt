@@ -1,0 +1,37 @@
+盘子加倍，坡度也加倍吗？
+缩小加料量
+盘子加倍后，金色横边表示的加料量是蓝色的两倍，竖边表示的自由能增量也是两倍，所以两条割线斜率相等。缩小加料量，两条割线都趋近灰色虚线所示的切线，其斜率就是化学势 μᵢ。
+===画面===
+const h=1-0.9*t
+const small=h/2
+const origin=91
+const baseline=239
+const dx=440
+const dy=5.5
+const rise=20*small+10*small*small
+const xb=origin+dx*small
+const xg=origin+dx*h
+const yb=baseline-dy*rise
+const yg=baseline-dy*2*rise
+arrow(origin,baseline,574,baseline,muted,2)
+arrow(origin,baseline,origin,47,muted,2)
+dash(origin,baseline,origin+dx*1.06,baseline-dy*20*1.06,muted,1.5)
+for(let i=0;i<36;i++){
+const a=i*1.04/36
+const b=(i+1)*1.04/36
+line(origin+dx*a,baseline-dy*(20*a+10*a*a),origin+dx*b,baseline-dy*(20*b+10*b*b),blue,2)
+line(origin+dx*a,baseline-dy*(20*a+5*a*a),origin+dx*b,baseline-dy*(20*b+5*b*b),gold,2)
+}
+line(origin,baseline,xg,baseline,gold,5)
+line(origin,baseline,xb,baseline,blue,2)
+line(xb,baseline,xb,yb,blue,2)
+line(xg,baseline,xg,yg,gold,2)
+line(origin,baseline,xg,yg,gold,1.5,0.85)
+line(origin,baseline,xb,yb,blue,1.5,0.9)
+dot(xb,yb,3.5,blue)
+dot(xg,yg,3.5,gold)
+mark(50,52,"ΔG",ink)
+mark(574,266,"Δnᵢ",ink)
+mark(580,132,"μᵢ",muted)
+meter("折回加料量",small,3,"mol",blue)
+meter("大盘加料量",h,3,"mol",gold)

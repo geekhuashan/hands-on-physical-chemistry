@@ -1,0 +1,31 @@
+升温后顺着电场走多远？
+调高温度
+蓝点示意许多次接力的终点，灰线是无场时的中心，金箭头指向有场时的中心。保持D、场强和观察时长相同，T从298升到596开尔文，RT翻倍，u减半，蓝点群沿E偏过去的距离也减半。
+===画面===
+const temperature=298+298*t
+const mobility=96485*0.00000001/(8.314*temperature)
+const field=1000000
+const duration=0.0000001
+const drift=mobility*field*duration*1000000000
+const origin=251
+const center=origin+3*drift
+oval(327,151,269,83,blue,0.06)
+arc(327,151,0+83,0.4,2.7,faint,1,0)
+dash(origin,87,origin,209,muted,2)
+dash(center,87,center,209,blue,2)
+arrow(463,53,556,53,blue,3)
+mark(440,53,"E",blue)
+for(let i=0;i<31;i++){
+const angle=i*pi*(3-sqrt(5))
+const radius=sqrt((i+0.5)/31)
+const px=center+179*radius*cos(angle)
+const py=151+46*radius*sin(angle)
+dot(px,py,3,blue,0.65)
+}
+dot(center,151,6,gold)
+line(origin,208,origin,230,muted,1)
+line(center,208,center,230,blue,1)
+arrow(origin,223,center,223,gold,3)
+mark((origin+center)/2,256,"Δx",gold)
+meter("温度",temperature,0,"K",ink)
+meter("迁移率",mobility*10000000,2,"10⁻⁷ m²/(V·s)",blue)

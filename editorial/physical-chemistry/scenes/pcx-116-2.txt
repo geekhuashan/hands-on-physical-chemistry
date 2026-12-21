@@ -1,0 +1,28 @@
+抽掉隔片，哪个体积没变？
+抽出隔片
+金色隔片向上抽，开口由底部逐渐扩大。隔片下缘让开粒子所在的高度后，粒子就能越过原来的分界。灰色盒壁围住的总体积始终不变，所以外壁位移造成的体积功为零。
+===画面===
+const lift=92*t;
+box(91,139,458,90,blue,0.05);
+frame(90,138,460,92,muted,4,7);
+dash(320,140,320,228,faint,2);
+line(305,138,335,138,ink,3);
+box(315,138-lift,10,92,gold,0.86,3);
+line(305,138-lift,335,138-lift,gold,3);
+for(let i=0;i<20;i++){
+const c=i%10;
+const s=i<10?-1:1;
+const a=23+36*(c%5);
+const y0=156+55*floor(c/5);
+const y=y0+5*cos(i+3*t);
+const start=(240-y0)/92;
+const m=235*clip((t-start)/(1-start))*(1-c/12);
+const x=320+s*(a-m)+6*sin(i+5*t);
+dot(x,y,3.5,i<10?blue:aqua,0.86);
+}
+line(90,239,90,257,muted,1);
+line(550,239,550,257,muted,1);
+line(90,250,550,250,muted,2);
+mark(320,273,"V",ink);
+meter("开口比例",100*t,0,"%",gold);
+meter("外界体积功",0,0,"J",blue);

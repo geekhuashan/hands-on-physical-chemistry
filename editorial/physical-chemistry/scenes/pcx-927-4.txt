@@ -1,0 +1,33 @@
+两项合起来为何剩下−ε？
+加深位能阱
+从灰色零线沿蓝箭头下两格，再沿金箭头上一格。平衡时六次幂是二分之一，乘前面的4ε就减去2ε。十二次幂是四分之一，乘4ε就加回ε。每格都是ε，青色终点比零线低一格。
+===画面===
+const e=lerp(4.14,8.28,t)
+const d=8.5*e
+const y=90
+const low=y+2*d
+const end=y+d
+oval(108,146,34,27,blue,0.16)
+oval(232,146,34,27,aqua,0.17)
+ring(108,146,10,blue,2)
+ring(232,146,10,aqua,2)
+dash(108,156,108,199,muted,1)
+dash(232,156,232,199,muted,1)
+line(108,193,232,193,ink,2)
+line(108,187,108,199,ink,2)
+line(232,187,232,199,ink,2)
+mark(170,221,"rₑ",ink)
+dash(314,y,579,y,muted,1.5)
+line(354,y,380,y,blue,2)
+arrow(380,y,380,low,blue,3)
+line(380,low,471,low,blue,2)
+arrow(471,low,471,end,gold,3)
+line(471,end,557,end,aqua,3)
+dot(557,end,5,aqua)
+line(380,end,392,end,blue,2)
+mark(597,y,"0",muted)
+mark(340,end,"−2ε",blue)
+mark(517,low+15,"+ε",gold)
+mark(585,end,"u",aqua)
+meter("阱深",e,2,"zJ",gold)
+meter("平衡位能",-e,2,"zJ",blue)

@@ -1,0 +1,71 @@
+轻珠折回两次时，重珠在哪？
+质量10克
+质量40克
+纸标定零|松手前珠心在纸标下方五毫米，换上重珠后纸标也下移，位移仍从各自的纸标量起。|x(0)=A=5\,\mathrm{mm}
+合力回拉|琥珀箭头总指向纸标，越靠近纸标就越短，经过纸标时合力为零，珠子仍会越过。|m\ddot x\simeq-\kappa x
+数折返|沿右图从起点数到同样的波峰，轻珠走完两圈，重珠刚走完一圈，频率分别约为三点一八和一点五九赫兹。|\nu=\frac{1}{2\pi}\sqrt{\frac{\kappa}{m}}
+假设刚度为四牛顿每米且忽略阻尼，画面放大了相对纸标的摆幅，位移读数五毫米表示珠心在纸标下方五毫米。
+弹簧木珠
+位移曲线
+拖动回看振动
+===画面===
+const mass = k === 0 ? 0.01 : 0.04, stiffness = 4, amplitude = 5;
+const omega = sqrt(stiffness / mass), duration = pi / 5;
+const progress = clip(t / 0.94), elapsed = progress * duration;
+const cycles = omega * elapsed / (2 * pi), phase = 2 * pi * cycles;
+const displacement = amplitude * cos(phase), force = -stiffness * displacement / 1000;
+const centerX = 153, equilibriumY = 132 + 74 * k, beadY = equilibriumY + 29 * displacement / amplitude;
+const beadRadius = 16 + 6 * k, springEnd = beadY - beadRadius - 7, springStart = 59;
+const graphX = 373, graphY = 150, graphWidth = 228, graphAmplitude = 65;
+const pointX = graphX + graphWidth * progress, pointY = graphY - graphAmplitude * displacement / amplitude;
+box(20,18,274,264,faint,0.15,14);
+box(348,18,272,264,faint,0.15,14);
+box(39,39,228,12,muted,0.55,4);
+line(41,40,265,40,ink,1,0.6);
+for(let i=0;i<11;i++){
+const hatchX = 48 + i * 20;
+line(hatchX,40,hatchX+7,49,ink,1,0.2);
+}
+line(centerX,51,centerX,springStart,ink,2);
+line(centerX,55,centerX,268,faint,1,0.6);
+dash(64,equilibriumY,252,equilibriumY,aqua,1,0.75);
+box(59,equilibriumY-4,22,8,aqua,0.8,2);
+dash(86,equilibriumY+29,230,equilibriumY+29,muted,1,0.48);
+ring(centerX,equilibriumY+29,beadRadius,muted,1,0.48);
+for(let i=0;i<60;i++){
+const a = i / 60, b = (i + 1) / 60;
+const coilX1 = centerX + 16 * sin(12 * pi * a), coilX2 = centerX + 16 * sin(12 * pi * b);
+line(coilX1,lerp(springStart,springEnd,a),coilX2,lerp(springStart,springEnd,b),blue,2.5,0.95);
+}
+line(centerX,springEnd,centerX,beadY-beadRadius+2,ink,2);
+dot(centerX,beadY,beadRadius,gold,0.88);
+arc(centerX,beadY,beadRadius-4,0.25,2.55,gold,2,0.95);
+oval(centerX-5,beadY-6,beadRadius*0.54,4,ink,0.28);
+ring(centerX,beadY,beadRadius,ink,1,0.55);
+if(abs(force)>0.0015){
+arrow(215,beadY,215,beadY+1400*force,gold,2.5,0.95);
+}
+line(graphX,85,601,85,faint,1,0.65);
+line(graphX,215,601,215,faint,1,0.65);
+line(363,graphY,607,graphY,muted,1.3);
+line(graphX,232,graphX,58,muted,1.3);
+mark(375,43,"x",muted);
+mark(603,250,"τ",muted);
+const peakX = graphX + graphWidth * (2 * pi / omega) / duration;
+dash(peakX,85,peakX,graphY,aqua,1,0.65);
+ring(peakX,85,4,aqua,1.5,0.9);
+for(let i=0;i<80;i++){
+const a = i / 80, b = (i + 1) / 80, end = min(b,progress);
+const yA = graphY - graphAmplitude * cos(omega * duration * a);
+line(graphX+graphWidth*a,yA,graphX+graphWidth*b,graphY-graphAmplitude*cos(omega*duration*b),blue,1.5,0.43);
+if(progress>a){
+line(graphX+graphWidth*a,yA,graphX+graphWidth*end,graphY-graphAmplitude*cos(omega*duration*end),blue,2.7,1);
+}
+}
+dash(pointX,graphY,pointX,pointY,gold,1,0.72);
+dash(graphX,pointY,pointX,pointY,gold,1,0.42);
+ring(graphX,85,4,aqua,1.5,0.9);
+ring(pointX,pointY,8,gold,1,0.42);
+dot(pointX,pointY,4.5,gold);
+meter("位移",displacement,2,"mm",blue);
+meter("振动圈数",cycles,2,"圈",blue);

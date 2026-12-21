@@ -1,0 +1,29 @@
+锌留下哪个氧？
+推进负极反应
+左边两个氢氧根各含一个金色氧。上方的氧移到紫色锌旁形成氧化锌，下方的氧和两颗青色氢在右下方形成水。上方导线上的两颗蓝点表示每反应一份锌就交出的两份电子。
+===画面===
+const p=ease(t,0.1,0.9)
+const travel=ease(t,0.18,0.96)
+const lead=292*travel-15
+const trail=lead-23
+oval(96,155,42,22,aqua,0.15*(1-p))
+oval(96,225,42,22,aqua,0.15*(1-p))
+box(213,108,104,143,muted,0.11,9)
+frame(213,108,104,143,muted,2,1,9)
+line(265,108,265,61,muted,3)
+arrow(265,61,568,61,muted,3)
+oval(526,221,54,29,aqua,0.16*p)
+dot(265,166,12,violet)
+dot(lerp(81,295,p),lerp(150,166,p),9,gold)
+dot(lerp(81,526,p),lerp(220,212,p),9,gold)
+dot(lerp(109,503,p),lerp(162,228,p),6,aqua)
+dot(lerp(109,549,p),lerp(232,228,p),6,aqua)
+dot(265+max(0,lead),61-min(0,lead),5,blue,p)
+dot(265+max(0,trail),61-min(0,trail),5,blue,p)
+mark(90,108,"OH⁻",ink)
+mark(237,202,"Zn",violet)
+mark(268,273,"ZnO",ink)
+mark(529,268,"H₂O",ink)
+mark(571,32,"e⁻",blue)
+meter("消耗锌",p,2,"mol",violet)
+meter("交出电子",2*p,2,"mol",blue)

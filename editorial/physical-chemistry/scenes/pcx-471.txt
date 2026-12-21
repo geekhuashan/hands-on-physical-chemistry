@@ -1,0 +1,74 @@
+一个氢分子要用几个电子？
+k=10⁻⁴
+k=2×10⁻⁴
+腾出空位|看左图上方的氢离子靠向片面，电极送出一个电子，成对的氢一起离开座位。|\mathrm{H}^++\mathrm{H}*+e^-\to\mathrm{H}_2+*
+调低电势|沿右图横轴向右拖，过电势越来越负，能垒随之降低，氢气生成速率按指数上升。|r_H=ka_H\theta_H e^{-\alpha F\eta/(RT)}
+算上补位|看第二个电子随补位出现，把产氢速率乘两倍法拉第常数，就得到右图纵轴的电流密度。|j_c=2Fr_H
+假设298开尔文下活度和平均覆盖率固定，左图示意单个位点，主算例拖到−118.3毫伏时读得约3.86安每平方米。
+金属片边
+析氢电流密度
+调负电势
+===画面===
+const u=ease(t,0,0.94), eta=-0.1183*u, exponent=-0.5*96485*eta/(8.314*298), endExponent=0.5*96485*0.1183/(8.314*298);
+const prefactor=2*96485*(1+k)*0.0001*0.10*0.20, current=prefactor*exp(exponent);
+const x0=374, y0=251, span=224, scale=25, gx=x0+span*u, gy=y0-scale*current;
+const progress=(exp(exponent)-1)/(exp(endExponent)-1), cycle=0.06+min(0.99,progress)*(3+3*k), phase=cycle-floor(cycle);
+const hit=ease(phase,0.05,0.36), release=ease(phase,0.36,0.67), refill=ease(phase,0.68,0.94);
+const hx=lerp(97,159,hit), hy=lerp(87,184,hit), bx=lerp(265,168,refill), by=lerp(102,193,refill);
+box(21,22,272,256,blue,0.075,16);
+frame(21,22,272,256,faint,1,0.65,16);
+line(32,62,281,62,aqua,1,0.35);
+box(36,209,242,56,blue,0.43,8);
+frame(36,209,242,56,blue,2,0.9,8);
+line(45,210,269,210,ink,2,0.7);
+for(let i=0;i<5;i++){
+const sx=57+50*i;
+arc(sx,206,8,0,pi,ink,1.5,0.75);
+line(sx,229,sx,250,blue,1,0.65);
+dot(sx,245,4,blue,0.85);
+}
+dash(157,231,157,207,gold,1,0.45);
+arrow(157,239,157,210,gold,2,0.82*(ease(phase,0.14,0.29)-ease(phase,0.35,0.42)+ease(phase,0.72,0.84)-ease(phase,0.93,1)));
+if(phase<0.36){
+arrow(105,104,146,172,aqua,2,0.35);
+dot(157,195,8,blue);
+dot(hx,hy,7,aqua);
+ring(hx,hy,10,aqua,1.4,1-hit);
+line(hx-3,hy,hx+3,hy,ink,1,1-hit);
+line(hx,hy-3,hx,hy+3,ink,1,1-hit);
+}else{
+const px=lerp(158,207,release), py=lerp(189,48,release);
+dash(171,164,194,88,aqua,1,0.35*(1-release));
+line(px-4,py+5,px+4,py-5,ink,3,1-release);
+dot(px-4,py+5,7,blue,1-release);
+dot(px+4,py-5,7,aqua,1-release);
+ring(px,py,15,aqua,1.5,0.65*(1-release));
+}
+if(phase>=0.68){
+arrow(254,116,181,184,aqua,2,0.4*(1-refill));
+dot(bx,by,7,aqua,1-refill);
+ring(bx,by,10,aqua,1.4,1-refill);
+dot(157,195,8,blue,ease(phase,0.91,0.97));
+}
+for(let i=1;i<5;i++){
+line(x0,y0-50*i,x0+span,y0-50*i,faint,1,0.45);
+line(x0+span*i/5,51,x0+span*i/5,y0,faint,1,0.34);
+}
+arrow(x0,y0,607,y0,muted,1.7);
+arrow(x0,y0,x0,38,muted,1.7);
+mark(356,40,"j",ink);
+mark(594,273,"−η",ink);
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64, c=min(b,u), ax=x0+span*a, ay=y0-scale*prefactor*exp(endExponent*a);
+line(ax,ay,x0+span*b,y0-scale*prefactor*exp(endExponent*b),blue,2,0.36);
+if(a<u){
+line(ax,ay,x0+span*c,y0-scale*prefactor*exp(endExponent*c),aqua,3);
+}
+}
+dash(x0,gy,gx,gy,gold,1,0.58);
+dash(gx,gy,gx,y0,gold,1,0.58);
+ring(x0,y0-scale*prefactor,4,blue,1.5);
+ring(gx,gy,9,gold,1.5,0.62);
+dot(gx,gy,4.5,gold);
+meter("过电势",1000*eta,1,"mV",blue);
+meter("电流密度",current,2,"A/m²",blue);

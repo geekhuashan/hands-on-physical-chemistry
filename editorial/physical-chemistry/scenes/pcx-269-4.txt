@@ -1,0 +1,36 @@
+等体积时，浓度比怎么看？
+从C倒拨给B
+三格一样宽，等体积下，cᶜ比cᴮ就看右格与中格的液柱高度比。起初右格4、中格2毫摩尔，比值是2，RT乘ln 2约为1.72千焦每摩尔。倒拨到两格各3毫摩尔，ln 1就是零。
+===画面===
+const moved=t
+const nB=2+moved
+const nC=4-moved
+const ratio=nC/nB
+const slope=8.314*298*log(ratio)/1000
+const bottom=239
+const a=bottom-35*2
+const b=bottom-35*nB
+const c=bottom-35*nC
+dash(29,a,609,a,muted,1,0.65)
+dash(249,134,609,134,muted,1,0.65)
+dash(469,99,609,99,muted,1,0.65)
+box(42,a,112,bottom-a,blue,0.22)
+box(264,b,112,bottom-b,aqua,0.3)
+box(486,c,112,bottom-c,gold,0.3)
+line(42,a,154,a,blue,3)
+line(264,b,376,b,aqua,3)
+line(486,c,598,c,gold,3)
+frame(41,81,114,159,ink,2,1,6)
+frame(263,81,114,159,ink,2,1,6)
+frame(485,81,114,159,ink,2,1,6)
+line(320,80,320,56,muted,1)
+line(542,80,542,56,muted,1)
+arrow(542,56,320,56,gold,2+3*t)
+line(448,b,448,c,red,2)
+line(443,b,453,b,red,2)
+line(443,c,453,c,red,2)
+mark(98,265,"A",ink)
+mark(320,265,"B",ink)
+mark(542,265,"C",ink)
+meter("浓度比",ratio,2,"1",aqua)
+meter("二路斜率",slope,2,"kJ/mol",gold)

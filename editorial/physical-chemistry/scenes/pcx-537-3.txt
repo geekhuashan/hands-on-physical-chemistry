@@ -1,0 +1,35 @@
+两点靠近，怎样看见这一秒？
+缩短取样间隔
+左点固定在20秒，右点从60秒移到22秒，金色割线逐渐贴近蓝色切线。用纵轴上末值减初值得到ΔS，再除以横轴上的时间差Δt。吸光度下降，平均变化率为负，固定背景在相减时抵消。
+===画面===
+const h=40-38*t;
+const a=20;
+const b=a+h;
+const sa=0.1+0.4*exp(-a/40);
+const sb=0.1+0.4*exp(-b/40);
+const xa=90+5.5*a;
+const xb=90+5.5*b;
+const ya=250-400*sa;
+const yb=250-400*sb;
+const slope=(sb-sa)/h;
+line(70,250,570,250,muted,2);
+line(90,265,90,30,muted,2);
+mark(588,250,"t",muted);
+mark(64,38,"S",muted);
+dash(90,ya,xa,ya,faint,1);
+dash(xa,ya,xa,250,faint,1);
+for(let i=0;i<40;i++){
+const u=2*i;
+const v=u+2;
+line(90+5.5*u,250-400*(0.1+0.4*exp(-u/40)),90+5.5*v,250-400*(0.1+0.4*exp(-v/40)),ink,3);
+}
+line(xa-65,ya-400*(-0.01*exp(-0.5))*(-65/5.5),xa+220,ya-400*(-0.01*exp(-0.5))*(220/5.5),blue,2,0.65);
+dash(xa,ya,xb,ya,gold,2);
+dash(xb,ya,xb,yb,gold,2);
+line(xa,ya,xb,yb,gold,4);
+dot(xa,ya,4,blue);
+dot(xb,yb,4,gold);
+mark((xa+xb)/2,ya-25,"Δt",gold);
+mark(xb+35,ya-25,"ΔS",gold);
+meter("取样间隔",h,1,"s",gold);
+meter("平均变化率",slope,5,"s⁻¹",blue);

@@ -1,0 +1,30 @@
+负熵怎么变成了正代价？
+升高温度
+标准反应焓和标准反应熵都为负。蓝箭头向下表示放热，金箭头向上表示正的熵代价。两段首尾相接，终点相对起点的高度差就是标准反应自由能。升温使金箭头的竖直分量增大，终点随之升高。
+===画面===
+const u=0.8+0.4*t;
+const x0=90;
+const y0=100;
+const xb=300;
+const yb=235;
+const xe=530;
+const ye=yb-135*u;
+dash(65,y0,570,y0,muted,1.5);
+line(x0,y0,xb,yb,blue,9,0.25);
+line(xb,yb,xe,ye,gold,9,0.25);
+arrow(x0,y0,xb,yb,blue,4);
+arrow(xb,yb,xe,ye,gold,4);
+dot(x0,y0,6,ink);
+dot(xb,yb,6,blue);
+dot(xe,ye,7,gold);
+if (ye!=y0){
+dash(xe,ye,570,ye,muted,1.5);
+line(565,y0,565,ye,violet,3);
+}
+dot(565,ye,3,violet);
+mark(180,190,"H°",blue);
+mark(425,220,"−TS",gold);
+mark(595,(y0+ye)/2,"G°",violet);
+mark(65,75,"0",muted);
+meter("温度倍数",u,2,"",gold);
+meter("代价倍数",u,2,"",violet);

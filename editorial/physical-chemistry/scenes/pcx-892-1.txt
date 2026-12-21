@@ -1,0 +1,30 @@
+为什么每根箭头都要减四号？
+平移四个球
+示意中，四号从横坐标0厘米移到2厘米，一号也从2移到4厘米。蓝箭头a从四号指向一号，横着始终走2厘米。用r₁减r₄，扣掉两颗球一起走的那段，留下的正是它们之间的位移。
+===画面===
+const d=2*t
+const x=202+72*d
+const y=211
+dash(97,235,554,235,muted,1)
+line(202,230,202,240,muted,1)
+line(346,230,346,240,muted,1)
+line(490,230,490,240,muted,1)
+dash(x,y,x,234,muted,1)
+dash(x+144,y,x+144,234,muted,1)
+line(x+144,y,x-67,y-57,faint,2)
+line(x-67,y-57,x+38,y-121,faint,2)
+line(x+38,y-121,x+144,y,faint,2)
+arrow(x,y,x+144,y,blue,3)
+arrow(x,y,x-67,y-57,aqua,3)
+arrow(x,y,x+38,y-121,violet,3)
+dot(x,y,8,ink)
+dot(x+144,y,8,blue)
+dot(x-67,y-57,8,aqua)
+dot(x+38,y-121,8,violet)
+mark(x,257,"r₄",ink)
+mark(x+144,257,"r₁",blue)
+mark(x+78,y-20,"a",blue)
+mark(x-56,y-22,"b",aqua)
+mark(x+6,y-89,"c",violet)
+meter("四号横坐标",d,1,"cm",ink)
+meter("一号横坐标",2+d,1,"cm",blue)

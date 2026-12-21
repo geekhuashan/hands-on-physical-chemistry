@@ -1,0 +1,33 @@
+同样的电荷为什么要多等？
+调小放电压差
+左边六格每格代表 10 库仑，合起来就是 q。青色表示头 600 秒搬过的电荷。压差 δ 缩到十分之一，同样久只搬过 6 库仑。电流 I 每秒搬得少，装满六格的时间 τ 就从 600 秒拉长到 6000 秒。
+===画面===
+const delta = lerp(0.1,0.01,t)
+const current = delta/1
+const charge = 60
+const duration = charge/current
+const moved = 600*current
+const angle = -pi/2+2*pi*duration/6000
+frame(43,102,303,94,ink,3,1,9)
+box(47,190,295,6,muted,0.32,2)
+for(let i=0;i<6;i++){
+const x = 54+48*i
+const fill = clip((moved-10*i)/10)
+box(x,114,40,64,faint,1,4)
+box(x,178-64*fill,40,64*fill,aqua,0.85,4)
+frame(x,114,40,64,muted,2,1,4)
+line(x+9,185,x+31,185,muted,2)
+}
+mark(195,73,"q",ink)
+arrow(358,149,397,149,muted,3)
+ring(505,149,82,ink,3)
+for(let i=0;i<10;i++){
+const a = -pi/2+2*pi*i/10
+line(505+71*cos(a),149+71*sin(a),505+79*cos(a),149+79*sin(a),muted,2)
+}
+arc(505,149,66,-pi/2,angle,gold,4)
+arrow(505,149,505+59*cos(angle),149+59*sin(angle),gold,3)
+dot(505,149,5,ink)
+mark(505,262,"τ",ink)
+meter("已搬电荷",moved,1,"C",aqua)
+meter("搬完用时",duration,0,"s",gold)

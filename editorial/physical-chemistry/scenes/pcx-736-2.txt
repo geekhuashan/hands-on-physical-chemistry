@@ -1,0 +1,36 @@
+球大一倍，为什么扩散慢一半？
+增大球半径
+青绿流线两端的等长箭头表示远处来流速度相同。温度、黏度和来流速度固定时，蓝色半径从50增到100纳米，金色箭头表示的斯托克斯拖力随之加倍，扩散系数减半。
+===画面===
+const ah=50+50*t
+const eta=1.00/1000
+const heat=4.11/pow(10,21)
+const drag=6*pi*eta*ah/pow(10,9)
+const diffusion=heat/drag
+const cx=282
+const cy=150
+const r=ah*0.68
+for(let i=0;i<6;i++){
+const side=i<3?-1:1
+const gap=i<3?i:i-3
+const y=cy+side*(27+22*gap)
+const bend=(r+12+19*gap)-(27+22*gap)
+arrow(74,y,97,y,aqua,2)
+for(let j=0;j<32;j++){
+const x1=97+15*j
+const x2=x1+15
+const y1=y+side*bend*exp(-pow((x1-cx)/98,2))
+const y2=y+side*bend*exp(-pow((x2-cx)/98,2))
+line(x1,y1,x2,y2,aqua,2)
+}
+arrow(577,y,600,y,aqua,2)
+}
+dot(cx,cy,r,blue,0.18)
+ring(cx,cy,r,blue,2)
+dot(cx,cy,3,ink)
+line(cx,cy,cx-0.6*r,cy+0.8*r,blue,3)
+mark(cx-r-25,cy+9,"aₕ",ink)
+arrow(cx+r+6,cy,cx+r+6+1.85*ah,cy,gold,4)
+mark(148,47,"η",ink)
+meter("球半径",ah,0,"nm",blue)
+meter("扩散系数",diffusion*pow(10,12),2,"µm²/s",gold)

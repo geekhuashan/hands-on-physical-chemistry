@@ -1,0 +1,34 @@
+平均动量平移后，平方多了哪块？
+移动平均动量
+两个动量各离平均值一个Δp。左方块扣掉两条红边时重复扣了金角，须补回一次。右方块添上等大的蓝边和一个金角。红蓝边面积取平均时抵消，留下的平均增量就是平均动量的平方。
+===画面===
+const mean = lerp(0.2,0.6,t)
+const d = 80
+const a = d*mean
+const s = d-a
+const l = 150
+const r = 378
+const y = 97
+box(l,y,s,s,aqua,0.32)
+box(l+s,y,a,s,red,0.32)
+box(l,y+s,s,a,red,0.32)
+box(l+s,y+s,a,a,gold,0.44)
+frame(l,y,s,s,aqua,3)
+frame(l+s,y,a,d,red,1)
+frame(l,y+s,d,a,red,1)
+frame(l+s,y+s,a,a,gold,2)
+box(r,y,d,d,aqua,0.32)
+box(r+d,y,a,d,blue,0.25)
+box(r,y+d,d,a,blue,0.25)
+box(r+d,y+d,a,a,gold,0.44)
+frame(r,y,d,d,aqua,2)
+frame(r,y,d+a,d+a,blue,3)
+frame(r+d,y+d,a,a,gold,2)
+dash(l,199,l+d,199,muted,1)
+line(l,195,l,203,muted,1)
+line(l+d,195,l+d,203,muted,1)
+mark(l+d/2,223,"Δp",aqua)
+mark(l+s/2,68,"p₋",ink)
+mark(r+(d+a)/2,68,"p₊",ink)
+meter("平均动量",0.1*mean,3,"yN·s",gold)
+meter("平方的平均",0.01*(1+mean*mean),4,"(yN·s)²",blue)

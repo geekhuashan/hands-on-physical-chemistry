@@ -1,0 +1,71 @@
+珠链稀十倍，最后有多少成环？
+初浓度1 mM
+初浓度0.1 mM
+珠链扣合|看上方珠链两端向内靠拢，下方两条链迎面扣合，一次连接要用掉两条原料链。|-\frac{dc}{dt}=k_1c+2k_2c^2
+沿线分流|右图横轴是余下的原料浓度，金点向左上移动，每耗去一点原料，成环分到的份额就更大。|-\frac{dp_r}{dc}=\frac{k_1}{k_1+2k_2c}
+累加成环|青色面积从起点向左累加，用它除以初浓度得到累计成环份额，金点到零处便可读出终值。|Y_r=\frac{\ln(1+x)}{x},\ x=\frac{2k_2c_0}{k_1}
+珠链扣合是示意，模型假设两种产物都停止反应，初浓度为每升一毫摩尔时，耗尽原料后约有百分之六十九点三进入环。
+珠链扣合
+成环分流曲线
+逐步消耗原料
+===画面===
+const u=ease(t,0,0.93), c0=k===0?1:0.1, q=1-u, c=c0*q;
+const yieldPct=100*log((1+c0)/(1+c))/c0;
+const cx=155, cy=96, rad=39, gap=lerp(1.96,pi/5,u);
+const reach=lerp(k===0?23:42,5,u), linkOpacity=k===0?0.92:0.48;
+const gx=384, gy=249, gw=214, gh=196, px=gx+gw*q, py=gy-gh/(1+c);
+box(20,18,274,264,faint,0.20,20);
+frame(21,19,272,262,muted,1,0.66,19);
+box(33,31,248,130,blue,0.10,13);
+box(33,177,248,91,violet,0.11,13);
+dash(45,169,269,169,muted,1,0.45);
+arc(cx,cy,rad,pi/2+0.98,pi/2+2*pi-0.98,muted,1.5,0.48);
+arc(cx,cy,rad,pi/2+gap/2,pi/2+2*pi-gap/2,blue,3,0.83);
+for(let i=0;i<10;i++){
+const a=pi/2+gap/2+(2*pi-gap)*i/9;
+const bx=cx+rad*cos(a), by=cy+rad*sin(a);
+dot(bx,by,6,i===0||i===9?gold:aqua,0.96);
+dot(bx-1.5,by-1.6,1.7,ink,0.57);
+}
+const endL=cx-rad*sin(gap/2), endR=cx+rad*sin(gap/2), endY=cy+rad*cos(gap/2);
+line(endL,endY,endR,endY,aqua,3,ease(u,0.85,1));
+arrow(89,133,111,133,gold,2,0.74*(1-u));
+arrow(221,133,199,133,gold,2,0.74*(1-u));
+for(let i=0;i<6;i++){
+const d=reach+11*i, ly=225+8*sin(pi*i/5), ry=225-8*sin(pi*i/5);
+const nd=d+11, nly=225+8*sin(pi*(i+1)/5), nry=225-8*sin(pi*(i+1)/5);
+if(i<5){
+line(cx-d,ly,cx-nd,nly,blue,3,linkOpacity);
+line(cx+d,ry,cx+nd,nry,violet,3,linkOpacity);
+}
+dot(cx-d,ly,5.5,i===0?gold:blue,linkOpacity);
+dot(cx+d,ry,5.5,i===0?gold:violet,linkOpacity);
+}
+line(cx-reach,225,cx+reach,225,gold,3,linkOpacity*ease(u,0.85,1));
+arrow(99,252,121,252,muted,2,linkOpacity*(1-u));
+arrow(211,252,189,252,muted,2,linkOpacity*(1-u));
+for(let i=1;i<5;i++){
+const xx=gx+gw*i/4, yy=gy-gh*i/4;
+line(gx,yy,gx+gw,yy,faint,1,0.65);
+line(xx,gy-gh,xx,gy,faint,1,0.65);
+}
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64, start=max(q,a), mid=(start+b)/2;
+const h=gh/(1+c0*mid);
+if(b>start){
+box(gx+gw*start,gy-h,gw*(b-start),h,aqua,0.28);
+}
+line(gx+gw*a,gy-gh/(1+c0*a),gx+gw*b,gy-gh/(1+c0*b),blue,2.5,1);
+}
+arrow(gx,gy,610,gy,muted,1.7);
+arrow(gx,gy,gx,40,muted,1.7);
+mark(365,41,"f",ink);
+mark(608,270,"c",ink);
+const startY=gy-gh/(1+c0);
+dash(gx+gw,startY,gx+gw,gy,muted,1.3,0.85);
+ring(gx+gw,startY,5,ink,1.3,0.85);
+dash(gx,py,px,py,muted,1.2,0.75);
+line(px,py,px,gy,gold,1.6,0.83);
+dot(px,py,4.7,gold);
+meter("余料浓度",c,3,"mM",blue);
+meter("累计成环",yieldPct,1,"%",aqua);

@@ -1,0 +1,74 @@
+同样撑大，何时卸重会少做功？
+重载120千帕
+轻载100千帕
+看板上升|看左侧活塞托着载荷上升，切换按钮让垫圈提前或延后移到右侧托盘。|dV=A\,dx
+累加薄层|金色薄层随活塞上移不断累积，右侧亮点向右走，扫出对应外压下的面积。|W=-\int p_e\,dV
+比较做功|亮点到达右端后，重载路线沿右端竖直降压，两条横线间的紫色面积对应功差。|\Delta W=-20\,\mathrm{kPa}\times0.20\,\mathrm{L}=-4\,\mathrm{J}
+假设同一份理想气体在无摩擦活塞筒中缓慢变化，体积从1.00升到1.20升，重载输出24焦耳，图中载荷为示意。
+带载活塞筒
+压力体积路径
+供热并卸载
+===画面===
+const u=ease(t,0.25,0.75),q=k===0?ease(t,0.78,0.94):ease(t,0.04,0.22);
+const vol=1+0.20*u,press=120-20*q,load=k===0?120:100,work=-load*0.20*u;
+const py=102-30*u,gx=382+210*u,gy=240-press*1.25,ly=k===0?90:115;
+const wx=150+112*q,wy=py-32+(236-py+32)*q;
+box(20,18,274,264,faint);
+box(348,18,272,264,faint);
+box(75,py+5,150,247-py,blue,0.15);
+box(78,py+5,144,102-py,gold,0.18);
+frame(72,45,156,210,muted,3,1,5);
+line(72,45,228,45,faint,1);
+line(76,252,224,252,ink,4);
+for(let i=0;i<9;i++){
+const yy=72+i*18;
+line(228,yy,238+(i%2===0?5:0),yy,muted,1.5);
+}
+dash(58,102,224,102,gold,1,0.65);
+dash(58,72,224,72,faint,1);
+box(75,py,150,8,ink,1,2);
+box(112,py-14,76,14,muted,1,3);
+line(150,py-14,150,py-23,ink,4);
+oval(wx,wy,27,8,gold);
+oval(wx,wy,12,3,faint);
+line(242,248,282,248,muted,3);
+line(246,248,246,258,muted,3);
+line(278,248,278,258,muted,3);
+arrow(98,py+53,98,py+17,aqua,3);
+arrow(202,py-45,202,py-18,red,3);
+arrow(49,102,49,py-1,gold,2,0.3+0.7*u);
+for(let i=0;i<12;i++){
+const col=i%4,row=floor(i/4),px=94+col*35+5*sin(8*pi*t+i),yy=py+29+row*(219-py)/3+4*cos(8*pi*t+i);
+dot(px,yy,3,aqua,0.8);
+}
+for(let i=0;i<3;i++){
+const hx=116+i*34,hy=270-8*sin(pi*u);
+arrow(hx,hy,hx,257,red,2,4*u*(1-u));
+}
+line(365,240,604,240,muted,2);
+line(370,245,370,52,muted,2);
+arrow(595,240,608,240,muted,2);
+arrow(370,65,370,49,muted,2);
+mark(610,261,"V",ink);
+mark(355,43,"p",ink);
+dash(382,90,382,240,faint,1);
+dash(592,90,592,240,faint,1);
+box(382,90,210,25,violet,0.12);
+dash(382,90,592,90,violet,2,0.65);
+dash(382,115,592,115,violet,2,0.65);
+box(382,ly,210*u,240-ly,gold,0.19);
+if(k===0){
+line(382,90,gx,90,gold,3);
+line(592,90,592,90+25*q,gold,3,q);
+}else{
+line(382,90,382,90+25*q,gold,3);
+line(382,115,gx,115,gold,3,u);
+}
+dash(gx,gy,gx,240,gold,1,0.8);
+dash(370,gy,gx,gy,gold,1,0.5);
+box(max(382,gx-6),ly,min(6,gx-382),240-ly,gold,0.6);
+dot(382,90,4,ink);
+ring(592,115,5,ink,2);
+dot(gx,gy,6,gold);
+meter("体积",vol,2,"L",blue);
+meter("气体功",work,1,"J",gold);

@@ -1,0 +1,35 @@
+砝码升高，能量从哪来？
+拉出活塞
+蓝箭头表示水浴供热，金箭头表示气体对负载做功。绳子把活塞的水平位移转成砝码的等长升程，负载随气压下降逐步调轻。无摩擦恒温缓慢膨胀到两升时，吸热和外功均约为173焦耳，内能不变。
+===画面===
+const volume=1+t
+const heat=0.100*8.314*300*log(volume)
+const piston=223+129*t
+const rodEnd=piston+200
+const load=238-129*t
+box(80,104,336,132,aqua,0.12,15)
+line(88,114,408,114,aqua,2,0.6)
+box(87,130,piston-94,66,blue,0.18,3)
+line(87,130,410,130,ink,3)
+line(87,196,410,196,ink,3)
+line(87,130,87,196,ink,3)
+box(piston-7,130,14,66,ink,1,2)
+line(piston+7,163,rodEnd,163,ink,5)
+dash(223,201,223,222,muted,2)
+dash(352,201,352,222,muted,2)
+frame(78,119,337,89,muted,2,7)
+line(rodEnd,163,rodEnd,75,ink,3)
+line(57,75,rodEnd,75,ink,2)
+arc(57,83,8,pi,1.5*pi,ink,2)
+line(49,83,49,load-17,ink,2)
+ring(57,83,8,muted,2)
+const weightWidth=40/volume
+box(49-weightWidth/2,load-17,weightWidth,34,gold,0.28,4)
+frame(49-weightWidth/2,load-17,weightWidth,34,gold,2,4)
+arrow(147,237,147,194,blue,2+heat/43)
+arrow(25,load+15,25,load-20,gold,2+heat/43)
+mark(122,250,"Q",blue)
+mark(25,load-42,"Wₒ",gold)
+mark(147,161,"U",ink)
+meter("吸热",heat,1,"J",blue)
+meter("外功",heat,1,"J",gold)

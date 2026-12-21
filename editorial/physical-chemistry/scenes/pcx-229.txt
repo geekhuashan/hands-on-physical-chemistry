@@ -1,0 +1,76 @@
+配比只差一点，谁先冻出来？
+B占28%
+B占32%
+焊珠冷却|看焊珠剖面里蓝色晶格从左侧长出，金色B粒子留在液体中，剩液逐渐向右收拢。|\displaystyle x_B=\frac{z}{f_L}
+守住B|沿右侧曲线向左上追踪金点，液量减少而B比例升高，两者相乘始终等于起始配比。|\displaystyle z=f_Lx_B
+停在共晶|金点碰到共晶虚线时停住，用起始配比除以零点四求剩液，再用一减它求先析A。|\displaystyle f_L=\frac{z}{0.40},\quad f_A=1-f_L
+假设总量1.00摩尔、慢冷且固态互不溶解，百个粒子示意摩尔份额，主例剩液0.70摩尔，图中位置不代表真实体积。
+焊珠剖面
+剩液成分轨迹
+慢慢冷却焊珠
+===画面===
+const u=ease(t,0,0.9), z=k===0?0.28:0.32, nA=100*(1-z/0.40), f=1-u*(1-z/0.40), xb=z/f;
+const gx=370+(f-0.60)*575, gy=250-xb*450;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(39,249,236,15,muted,0.55,4);
+box(58,238,198,12,gold,0.75,3);
+line(69,245,246,245,ink,2,0.55);
+oval(157,157,119,91,blue,0.14);
+oval(157,157,116,88,aqua,0.08);
+arc(157,157,116,3.50,5.88,ink,3,0.65);
+arc(157,157,116,0.22,2.92,muted,2,0.7);
+oval(157,230,88,10,blue,0.16);
+arc(151,139,91,3.75,4.67,ink,4,0.65);
+line(43,238,271,238,gold,3,0.8);
+for(let i=0;i<4;i++){
+const yy=104+i*32;
+dash(52,yy,69,yy,faint,1,0.8);
+}
+for(let i=0;i<30;i++){
+const col=floor(i/10), row=i-col*10;
+const a=clip(nA*u-i);
+if(a>0){
+frame(62+col*16,91+row*13,13,11,blue,1,a*0.55,2);
+}
+}
+for(let i=0;i<100;i++){
+const col=floor(i/10), row=i-col*10, isB=i>=100*(1-z);
+const a=isB?0:clip(nA*u-i);
+const lx=82+col*16+u*(43-col*5), ly=94+row*13;
+const sx=68+floor(i/10)*16, sy=96+(i-floor(i/10)*10)*13;
+const px=lerp(lx,sx,a), py=lerp(ly,sy,a);
+dot(px,py,isB?3.6:3.2,isB?gold:a>0.5?blue:ink,isB?1:0.86);
+if(a>0&&a<1){
+ring(px,py,5.5,aqua,1.5,1);
+}
+}
+arrow(119,62,119,43,aqua,2,0.75);
+arrow(157,57,157,35,aqua,2,0.75);
+arrow(195,62,195,43,aqua,2,0.75);
+line(370,250,606,250,muted,2);
+line(370,250,370,40,muted,2);
+arrow(596,250,608,250,muted,2);
+arrow(370,52,370,38,muted,2);
+mark(600,273,"f_L",ink);
+mark(360,26,"x_B",ink);
+for(let i=0;i<4;i++){
+const xx=370+i*57.5;
+line(xx,48,xx,250,faint,1,0.5);
+}
+dash(375,70,603,70,violet,2,0.85);
+mark(608,55,"E",violet);
+for(let i=0;i<40;i++){
+const q0=i/40, q1=(i+1)/40;
+const f0=1-q0*(1-z/0.40), f1=1-q1*(1-z/0.40);
+line(370+(f0-0.60)*575,250-z/f0*450,370+(f1-0.60)*575,250-z/f1*450,blue,3,0.3);
+const r0=min(q0,u), r1=min(q1,u), h0=1-r0*(1-z/0.40), h1=1-r1*(1-z/0.40);
+line(370+(h0-0.60)*575,250-z/h0*450,370+(h1-0.60)*575,250-z/h1*450,aqua,3,1);
+}
+ring(600,250-z*450,5,ink,2,0.8);
+dash(gx,gy,gx,250,gold,1.5,0.65);
+dash(370,gy,gx,gy,gold,1.5,0.65);
+dot(gx,gy,6,gold);
+ring(gx,gy,10,gold,1.5,0.4);
+meter("剩液",f,2,"mol",aqua);
+meter("液中B",xb*100,1,"%",gold);

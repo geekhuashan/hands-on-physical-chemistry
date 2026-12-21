@@ -1,0 +1,35 @@
+平方怎么把曲线托起来？
+移动组成取样点
+右侧方形边长正比于两括号乘积的绝对值，面积对应左侧红色能量差。组成从0.20移到0.50时，差值从零增至81焦耳每摩尔，再移到0.80时回到零。
+===画面===
+const x=0.20+0.60*t;
+const p=(x-0.20)*(x-0.80);
+const d=10000*p*p;
+const g=200+100*x+d;
+const s=1000*abs(p);
+const px=65+320*x;
+const yl=250-0.48*100*x;
+const yg=yl-0.48*d;
+line(65,270,400,270,muted,2);
+line(65,270,65,55,muted,2);
+mark(417,270,"x",muted);
+mark(44,51,"g",muted);
+for(let i=0;i<80;i++){
+const u=i/80;
+const v=(i+1)/80;
+line(65+320*u,250-0.48*(100*u+10000*pow((u-0.20)*(u-0.80),2)),65+320*v,250-0.48*(100*v+10000*pow((v-0.20)*(v-0.80),2)),blue,2);
+}
+line(65,250,385,202,gold,3);
+dash(px,yl,px,270,muted,1);
+line(px,yg,px,yl,red,5);
+dot(px,yg,5,blue);
+dot(px,yl,5,gold);
+arrow(px+12,(yg+yl)/2,475,165,muted,2,0.6);
+box(525-s/2,165-s/2,s,s,red,0.22);
+frame(525-s/2,165-s/2,s,s,red,2);
+line(470,225,580,225,muted,1);
+line(525-s/2,220,525-s/2,230,red,2);
+line(525+s/2,220,525+s/2,230,red,2);
+mark(525,91,"Δg",red);
+meter("平方项",d,1,"焦耳每摩尔",red);
+meter("均匀态",g,1,"焦耳每摩尔",blue);

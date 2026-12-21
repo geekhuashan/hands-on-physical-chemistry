@@ -1,0 +1,71 @@
+温杯里的颜色会长得更慢吗？
+30kJ/mol
+90kJ/mol
+双杯显色|左杯固定在凉水里，右杯在逐级恒温后与左杯比较，杯底色深表示同一短时内的产物量。|\vphantom{K}v=k_2[I]=k_2K[A]
+两项相加|右图青线向下表示中间体比例下降，蓝线向上表示转化加快，两项斜率相加给出表观常数的斜率。|\frac{d\ln k_{\rm obs}}{dT}=\frac{\Delta H_{\rm pre}+E_{a,2}}{RT^2}
+读出快慢|把表观斜率沿温区累加后取指数，再按总原料修正，金点低于零线时右杯显色更慢。|\frac{v_T}{v_0}=\frac{k_{\rm obs}(T)}{k_{\rm obs}(298)}\frac{1+K_0}{1+K_T}
+假设稀溶液迅速建立预平衡，杯底色深为短时显色示意，能垒取每摩尔三十千焦时，右杯在三百零八开尔文的初速约为凉杯的零点六七九倍。
+双杯水浴
+对数倍率
+升高右杯温度
+===画面===
+const temp=298+10*t, energy=k===0?30000:90000, d=(1/298-1/temp)/8.314;
+const equilibrium=exp(-60000*d), step=exp(energy*d), ratio=step*equilibrium*1.01/(1+0.01*equilibrium);
+const x0=378, x1=600, y0=149, scale=88, px=lerp(x0,x1,t);
+const yK=y0-scale*log(equilibrium), yStep=y0-scale*log(step), yRate=y0-scale*log(ratio);
+box(0,0,640,300,faint);
+line(320,26,320,274,faint,1,0.5);
+for(let i=0;i<2;i++){
+const x=30+134*i, tint=i===0?blue:gold, strength=i===0?1:ratio;
+const bathAlpha=i===0?0.21:0.14+0.22*t;
+box(x,107,113,137,tint,0.04,13);
+box(x+3,144,107,96,tint,bathAlpha,8);
+line(x+4,144,x+109,144,tint,2,0.7);
+frame(x,107,113,137,muted,2,13);
+oval(x+56,245,38,5,ink,0.15);
+box(x+21,79,71,142,ink,0.08,9);
+box(x+24,121,65,97,violet,0.14+0.26*strength,6);
+oval(x+56.5,121,32.5,5,violet,0.68);
+box(x+32,192,49,21,ink,0.88,4);
+box(x+32,192,49,21,violet,0.12+0.49*strength,4);
+frame(x+21,79,71,142,ink,2,9);
+oval(x+56.5,79,35.5,5,ink,0.14);
+line(x+27,79,x+86,79,ink,2,0.75);
+for(let j=0;j<4;j++){
+const yy=137+13*j;
+line(x+81,yy,x+90,yy,ink,1,0.65);
+}
+line(x+22,53,x+91,53,muted,2,0.65);
+line(x+22,53,x+22+69*(i===0?0:t),53,tint,3,0.85);
+dot(x+22+69*(i===0?0:t),53,5,tint);
+}
+for(let i=0;i<5;i++){
+const gy=61+44*i;
+line(x0,gy,x1,gy,faint,1,0.46);
+}
+for(let i=0;i<6;i++){
+const gx=x0+(x1-x0)*i/5;
+line(gx,35,gx,257,faint,1,0.34);
+}
+arrow(x0,257,x0,30,muted,1.5,0.9);
+arrow(x0,257,615,257,muted,1.5,0.9);
+dash(x0,y0,x1,y0,muted,1.4,0.68);
+mark(362,43,"lnr",ink);
+mark(608,276,"T",ink);
+for(let i=0;i<36;i++){
+const a=i/36, b=(i+1)/36, ax=lerp(x0,x1,a), bx=lerp(x0,x1,b);
+const da=(1/298-1/(298+10*a))/8.314, db=(1/298-1/(298+10*b))/8.314;
+const ka=-60000*da, kb=-60000*db;
+const ra=energy*da+ka+log(1.01/(1+0.01*exp(ka))), rb=energy*db+kb+log(1.01/(1+0.01*exp(kb)));
+line(ax,y0-scale*ka,bx,y0-scale*kb,aqua,2,a<t?0.95:0.25);
+line(ax,y0-scale*energy*da,bx,y0-scale*energy*db,blue,2,a<t?0.95:0.25);
+line(ax,y0-scale*ra,bx,y0-scale*rb,gold,2.7,a<t?1:0.27);
+}
+dash(px,257,px,min(yStep,yRate),muted,1,0.65);
+line(px,y0,px,yRate,gold,2,0.65);
+ring(x0,y0,6,ink,1.4,0.7);
+dot(px,yK,4,aqua);
+dot(px,yStep,4,blue);
+dot(px,yRate,5,gold);
+meter("初速倍率",ratio,3,"×",blue);
+meter("后步倍率",step,3,"×",blue);

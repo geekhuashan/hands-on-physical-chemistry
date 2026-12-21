@@ -1,0 +1,32 @@
+同样拉一格，为什么熵降得更多？
+挪动起点
+沿用上一图的假设，蓝方块边长是 L，面积就是 L²。每次再拉四纳米，铺上两条金边和右上角的小方块。L 从十二移到二十八纳米，小角不变，两条金边却变长。新增面积越大，S 式里减去的量就越多。
+===画面===
+const L = 12 + 16*t
+const step = 4
+const scale = 6
+const side = scale*L
+const rim = scale*step
+const left = 215
+const bottom = 232
+const right = left+side
+const top = bottom-side
+const loss = 3*1.38e-23*(2*L*step+step*step)/2000
+box(left,top,side,side,blue,0.17)
+box(left,top-rim,side,rim,gold,0.60)
+box(right,top,rim,side,gold,0.60)
+box(right,top-rim,rim,rim,gold,0.90)
+frame(left,top-rim,side+rim,side+rim,ink,1.6)
+line(left,top,right+rim,top,ink,1.2)
+line(right,top-rim,right,bottom,ink,1.2)
+line(left,243,left,258,muted,1)
+line(right,243,right,258,muted,1)
+line(left,251,right,251,blue,2)
+mark(left+side/2,274,"L",blue)
+dash(right+rim+4,top-rim,right+rim+52,top-rim,muted,1)
+dash(right+rim+4,top,right+rim+52,top,muted,1)
+line(right+rim+45,top-rim,right+rim+45,top,gold,2)
+mark(right+rim+85,top-rim/2,"ΔL",ink)
+mark(left+side/2,top+side/2,"L²",blue)
+meter("起始端距",L,1,"nm",blue)
+meter("熵减少量",loss*1e24,1,"×10⁻²⁴ J/K",gold)

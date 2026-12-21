@@ -1,0 +1,37 @@
+为什么只加一种也能翻倍？
+沿红边加浓
+长方体的三条边分别表示三种浓度。红边cₐ从0.01增至0.02摩尔每升，青色网格顶面的两条边长度固定，示意体积随之翻倍。速率常数k₃固定，三项浓度的乘积翻倍，反应速率也翻倍。
+===画面===
+const cA=0.01+0.01*t
+const cB=0.02
+const cC=0.03
+const k3=1
+const x=139
+const y=217
+const h=10400*cA/2
+const w=8800*cB
+const dx=3400*cC
+const dy=1700*cC
+box(x,y-h,w,h,blue,0.12)
+for(let i=0;i<7;i++){
+const f=i/6
+line(x+dx*f,y-h-dy*f,x+w+dx*f,y-h-dy*f,aqua,1,0.7)
+line(x+w*f,y-h,x+w*f+dx,y-h-dy,aqua,1,0.7)
+}
+dash(x,y,x+dx,y-dy,aqua,2)
+dash(x+dx,y-dy,x+w+dx,y-dy,aqua,2)
+dash(x+dx,y-dy,x+dx,y-h-dy,muted,1)
+line(x,y,x+w,y,blue,3)
+line(x+w,y,x+w+dx,y-dy,aqua,3)
+line(x+w+dx,y-dy,x+w+dx,y-h-dy,blue,2)
+line(x+w,y,x+w,y-h,blue,2)
+line(x,y-h,x+w,y-h,blue,2)
+line(x,y,x,y-h,red,4)
+line(x,y-h,x+dx,y-h-dy,aqua,2)
+line(x+dx,y-h-dy,x+w+dx,y-h-dy,aqua,2)
+line(x+w,y-h,x+w+dx,y-h-dy,aqua,2)
+mark(98,y-h/2,"cₐ",red)
+mark(228,248,"cᵦ",blue)
+mark(399,223,"c꜀",aqua)
+meter("红色浓度",cA,3,"mol/L",red)
+meter("反应速率",k3*cA*cB*cC*1e6,1,"μmol/(L·s)",blue)

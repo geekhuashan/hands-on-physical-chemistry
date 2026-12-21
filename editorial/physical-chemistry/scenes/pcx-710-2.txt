@@ -1,0 +1,30 @@
+水里少掉的蓝去了哪儿？
+延长接触
+以半克滤料为例，水位固定，蓝点碰到滤料才变成琥珀色。平衡时水里剩0.008毫摩尔，对应cₑV，滤料吸附0.012毫摩尔，对应qₑm，两处合计仍为0.0200毫摩尔。
+===画面===
+const p=ease(t,0,1)
+const c=0.100-0.060*p
+const ads=0.012*p
+box(135,66,365,168,blue,0.07+0.10*c/0.100)
+line(135,66,500,66,blue,2)
+line(135,48,135,234,ink,3)
+line(135,234,500,234,ink,3)
+line(500,234,500,48,ink,3)
+for(let i=0;i<12;i++){
+const x=163+28*i
+oval(x,222-4*(i%3),13,9,muted,0.55)
+oval(x-3,219-4*(i%3),5,2,faint,0.85)
+const s=clip(12*p-i)
+const y=lerp(126+31*(i%3),209-4*(i%3),s)
+dot(x,y,4,s<1?blue:gold)
+}
+for(let i=0;i<8;i++){
+dot(158+46*i,87+19*(i%2),4,blue,0.9)
+}
+line(110,97,130,97,blue,1)
+line(504,192,529,192,gold,1)
+line(529,192,529,211,gold,1)
+mark(91,97,t<1?"cV":"cₑV",blue)
+mark(559,192,t<1?"qm":"qₑm",gold)
+meter("水中染料",c*0.200,4,"mmol",blue)
+meter("滤料染料",ads,4,"mmol",gold)

@@ -1,0 +1,31 @@
+两种权重怎么合成一项？
+增大温差
+假设蓝区占四成、青区占六成。整块先随dμ_A下移，青区再随dD抬回一点，所以只有六成面积计入回抬。温差取0.10开尔文时，平均位移对应负1.4焦耳每摩尔，正是−s_m dT。
+===画面===
+const dt=0.02+0.08*t
+const top=83
+const split=280
+const bottom=top+1500*dt
+const lifted=top+750*dt
+const mean=top+1050*dt
+box(104,top,176,bottom-top,blue,0.19)
+box(split,top,264,bottom-top,aqua,0.15)
+box(split,lifted,264,bottom-lifted,gold,0.25)
+line(104,top,544,top,muted,2)
+dash(104,bottom,544,bottom,blue,2,0.65)
+line(split,top,split,bottom,aqua,2,0.7)
+line(104,bottom,split,bottom,blue,3)
+line(split,lifted,544,lifted,aqua,3)
+dash(104,mean,544,mean,red,2,0.8)
+arrow(78,top,78,bottom,blue,3)
+arrow(564,bottom,564,lifted,gold,3)
+for(let i=0;i<10;i++){
+const x=126+44*i
+dot(x,top,4,i<4?blue:aqua)
+}
+mark(193,50,"A",blue)
+mark(413,50,"B",aqua)
+mark(42,(top+bottom)/2,"dμ_A",blue)
+mark(600,(bottom+lifted)/2,"dD",gold)
+meter("温差",dt,2,"K",gold)
+meter("加权和",-14*dt,2,"J/mol",red)

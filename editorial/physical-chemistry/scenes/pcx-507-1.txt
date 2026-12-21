@@ -1,0 +1,28 @@
+一份氧化银要收几颗电子？
+送入两颗电子
+示意图里，两颗金色电子分别滑向上下两个蓝色银位点。每到一颗，对应的银就由正一价变成零价，亮成银白色。Ag₂O里有两个银，各收一颗才得到两个Ag，所以式子左边写2e⁻。
+===画面===
+const upper = ease(t,0,0.55)
+const lower = ease(t,0.32,0.92)
+const first = upper >= 1 ? 1 : 0
+const second = lower >= 1 ? 1 : 0
+const count = first+second
+frame(87,68,260,164,faint,2,22)
+box(347,61,185,178,blue,0.09,23)
+frame(347,61,185,178,blue,2,23)
+dash(116,107,413,107,muted,1,0.55)
+dash(116,193,413,193,muted,1,0.55)
+ring(434,107,26,blue,2)
+ring(434,193,26,blue,2)
+dot(434,107,23,blue,1-first)
+dot(434,193,23,blue,1-second)
+dot(434,107,21,faint,first)
+dot(434,193,21,faint,second)
+oval(428,100,9,5,muted,0.38*first)
+oval(428,186,9,5,muted,0.38*second)
+dot(lerp(116,434,upper),107,8,gold,1-first)
+dot(lerp(116,434,lower),193,8,gold,1-second)
+mark(116,42,"e⁻",gold)
+mark(434,270,"Ag",ink)
+meter("已收电子",count,0,"颗",gold)
+meter("零价银",count,0,"个",blue)

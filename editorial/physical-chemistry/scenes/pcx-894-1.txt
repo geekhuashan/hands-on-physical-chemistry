@@ -1,0 +1,37 @@
+针尖沿板滑，左边为什么总是1？
+滑动针尖
+蓝色三角板是（111），三个角各截一棱长。金针滑到边中点和右角的正中时，x占半棱，y和z各占四分之一棱。三段合起来还是一棱长a，所以x＋y＋z除以a始终等于1。
+===画面===
+const a = 0.405
+const x = t
+const y = (1-t)/2
+const z = (1-t)/2
+const px = 235+190*x-110*y
+const py = 242-64*y-154*z
+line(125,178,315,178,faint,2)
+line(315,178,505,178,faint,0)
+line(315,178,425,242,muted,2)
+line(125,178,125,24,muted,2)
+line(315,178,315,24,muted,2)
+line(425,242,425,88,muted,2)
+line(125,24,315,24,muted,2)
+line(315,24,425,88,muted,2)
+line(125,24,235,88,muted,2)
+line(235,88,425,88,muted,2)
+for(let i=0;i<25;i++){
+const f = i/24
+line(125+300*f,178+64*f,235+190*f,88+154*f,blue,3,0.19)
+}
+arrow(235,242,475,242,muted,2)
+arrow(235,242,91,158,muted,2)
+arrow(235,242,235,52,muted,2)
+line(125,178,425,242,blue,2)
+line(425,242,235,88,blue,2)
+line(235,88,125,178,blue,2)
+dash(180,133,425,242,gold,2)
+dot(px,py,7,gold)
+mark(490,244,"x",ink)
+mark(76,148,"y",ink)
+mark(252,49,"z",ink)
+meter("针尖横坐标",a*x,3,"nm",gold)
+meter("代入式左边",x+y+z,0,"",blue)

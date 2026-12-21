@@ -1,0 +1,34 @@
+汽化这笔账为什么乘二？
+增加反应量
+两支金箭头表示两份液水分别汽化。滑到末端，１摩尔反应生成２摩尔水。每摩尔水的标准汽化自由能约为８．５５千焦，乘以计量数ν𝑤＝２，得到每摩尔反应约１７．１千焦的标准自由能增量。
+===画面===
+const extent = lerp(0.25,1,t)
+const radius = 28*sqrt(extent)
+const cost = -8.314*298*log(3.17/100)/1000
+frame(43,110,105,80,muted,2,0.85,12)
+oval(95,159,46,25,blue,0.08)
+mark(95,134,"H₂",ink)
+mark(95,167,"O₂",ink)
+arrow(158,150,222,150,blue,3)
+line(224,101,224,199,blue,2)
+line(224,101,250,101,blue,2)
+line(224,199,250,199,blue,2)
+for(let i=0;i<2;i++){
+const y = 101+98*i
+oval(295,y+radius*0.22,radius,radius*0.78,blue,0.82)
+line(295,y-radius,295-radius*0.71,y-radius*0.22,blue,3)
+line(295,y-radius,295+radius*0.71,y-radius*0.22,blue,3)
+oval(289,y-radius*0.12,radius*0.2,radius*0.12,aqua,0.8)
+arrow(340,y,433,y,gold,4)
+frame(456,y-39,132,78,muted,2,0.75,10)
+for(let j=0;j<10;j++){
+const x = 470+24*(j%5)+4*sin(j*3+t*8)
+const py = y-15+30*floor(j/5)+4*cos(j*4+t*8)
+dot(x,py,3.7*sqrt(extent),aqua,0.87)
+}
+}
+mark(295,49,"l",blue)
+mark(522,45,"g",aqua)
+mark(387,150,"ν𝑤",gold)
+meter("生成水量",2*extent,2,"mol",blue)
+meter("标准汽化账",2*extent*cost,2,"kJ",gold)

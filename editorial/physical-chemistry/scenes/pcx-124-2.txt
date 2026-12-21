@@ -1,0 +1,26 @@
+熵斜率的负号从哪来？
+放大小矩形
+蓝路先加压，青路先升温，两路到达同一状态，吉布斯自由能的变化相同。把矩形缩到一点，就得到−S对压力的变化率等于V对温度的变化率。因此定压升温若使体积增大，同温加压就使熵减小。
+===画面===
+const dT=0.2+0.8*t
+const dp=20000+80000*t
+const coupling=2.6e-8
+const x=160+390*dT
+const y=229-156*dp/100000
+arrow(106,229,590,229,muted,2)
+arrow(160,254,160,36,muted,2)
+dash(108,y,160,y,muted,1)
+dash(x,229,x,253,muted,1)
+frame(160,y,x-160,229-y,faint,1)
+arrow(160,222,160,y,blue,3)
+arrow(160,y,x-10,y,blue,3)
+arrow(170,229,x,229,aqua,3)
+arrow(x,222,x,y+10,aqua,3)
+dot(160,229,5,ink)
+dot(x,y,5,gold)
+mark(603,229,"T",muted)
+mark(160,26,"p",muted)
+mark((160+x)/2,y-22,"−S",blue)
+mark(x+26,(229+y)/2,"V",aqua)
+meter("定压增容",coupling*dT*1000000,3,"mL",aqua)
+meter("同温熵差",-coupling*dp*1000,2,"mJ/K",blue)

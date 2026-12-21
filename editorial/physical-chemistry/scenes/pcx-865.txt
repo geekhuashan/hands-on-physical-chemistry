@@ -1,0 +1,67 @@
+零点零一哈特里攒到一摩尔有多大？
+差0.010哈特里
+差0.020哈特里
+两态作差|左侧两排小球示意甲乙两种构型，沿琥珀箭头从甲的能级向上读到乙，差值为正。|\Delta E=E_B-E_A
+换成焦耳|先用哈特里的焦耳值换算单分子差额，左下每格亮满代表有二十分之一摩尔完成转变。|\Delta E_J=\frac{\Delta E}{E_h}(4.3597\times10^{-18}\,\mathrm J)
+累积一摩尔|右侧亮点每向右走一步，就把新转变分子的差额加进总账，走满一摩尔时读取终点。|E_{\rm tot}=nN_A\Delta E_J
+假设同法计算的两种构型各有固定电子能量，左图示意放大能级间距，主算例转满一摩尔时累计约二十六点三千焦。
+构型与能级
+累计电子能差
+增加转变量
+===画面===
+const u=ease(t,0,0.94), gap=k===0?0.010:0.020, hartree=4.3597e-18, avogadro=6.0221e23;
+const total=gap*hartree*avogadro/1000, energy=u*total, levelA=162, levelB=162-3500*gap;
+const axisX=386, axisY=244, spanX=208, spanY=188, endX=axisX+spanX, endY=axisY-spanY*total/55, pointX=axisX+spanX*u, pointY=axisY-spanY*energy/55;
+box(20,18,274,264,faint,0.12,15);
+frame(20,18,274,264,faint,1,0.65,15);
+line(38,185,276,185,faint,1,0.75);
+dash(132,levelA,199,levelA,faint,1,0.8);
+dash(127,levelB,184,levelB,faint,1,0.8);
+line(43,levelA,132,levelA,blue,3);
+line(184,levelB,271,levelB,aqua,3);
+arrow(154,levelA,154,levelB,gold,2);
+line(148,levelA,160,levelA,gold,1);
+oval(88,levelA-24,39,15,blue,0.12);
+oval(227,levelB-27,39,22,aqua,0.12);
+line(61,levelA-25,115,levelA-25,muted,4);
+line(222,levelB-40,206,levelB-21,muted,4);
+line(222,levelB-40,247,levelB-24,muted,4);
+dot(61,levelA-25,7,blue);
+dot(88,levelA-25,9,ink);
+dot(115,levelA-25,7,aqua);
+dot(206,levelB-21,7,blue);
+dot(222,levelB-40,9,ink);
+dot(247,levelB-24,7,aqua);
+box(36,197,242,69,faint,0.18,9);
+for(let i=0;i<20;i++){
+const col=i-10*floor(i/10), row=floor(i/10), cellX=45+23*col, cellY=207+28*row, filled=clip(20*u-i);
+box(cellX,cellY,17,20,blue,0.25,3);
+if(filled>0){
+box(cellX,cellY+20*(1-filled),17,20*filled,aqua,0.88,2);
+}
+frame(cellX,cellY,17,20,muted,1,0.55,3);
+}
+for(let j=1;j<5;j++){
+const gridX=axisX+spanX*j/4, gridY=axisY-spanY*j/4;
+line(gridX,axisY-spanY,gridX,axisY,faint,1,0.55);
+line(axisX,gridY,endX,gridY,faint,1,0.55);
+line(gridX,axisY,gridX,axisY+4,muted,1,0.75);
+line(axisX-4,gridY,axisX,gridY,muted,1,0.75);
+}
+arrow(axisX,axisY,610,axisY,muted,2);
+arrow(axisX,axisY,axisX,42,muted,2);
+mark(386,29,"E_tot (kJ)",ink);
+mark(609,264,"n",ink);
+dash(axisX,axisY,endX,endY,aqua,2,0.5);
+dash(endX,endY,endX,axisY,muted,1,0.65);
+ring(endX,endY,5,aqua,2,0.85);
+if(u>0){
+dash(axisX,pointY,pointX,pointY,gold,1,0.65);
+dash(pointX,pointY,pointX,axisY,gold,1,0.65);
+line(axisX,axisY,pointX,pointY,aqua,3);
+}
+ring(axisX,axisY,4,muted,1,0.9);
+dot(pointX,pointY,9,gold,0.19);
+dot(pointX,pointY,5,gold);
+meter("已转变",u,3,"mol",blue);
+meter("累计能差",energy,1,"kJ",gold);

@@ -1,0 +1,89 @@
+---
+title: "两杯各半杯，混起来怎么少了？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-155"
+summary: "水与乙醇按量杯刻度合在一起，最终液面可能低于两个体积的简单相加。"
+tags: ["生活里的物理化学"]
+---
+
+两只量杯各盛半杯，一杯水，一杯乙醇。倒进同一只量杯，桌面干着，等放过热的混合液恢复到量取时的温度，液面仍停在整杯线下。
+
+整杯混合会少一截，那往同样的底液里添一点乙醇呢？把加料量从0.010摩尔减到0.005摩尔，你猜液面升幅会恰好减半吗？
+
+<Experiment name="pcx-155" revision="b2f784a61fa666f9" />
+
+两档加料可来回切换，每档都从同一份100.000毫升的底液起步，温度、压力和水量固定。细管放大金色液面离开灰线的距离，右图虚线框的高除以宽，把升幅换成每摩尔的平均贡献。盯住这个商，两档的差别就藏在这里。
+
+## 少掉的刻度，算在谁头上
+
+搁在桌上的液面看似静止，杯里的分子一直在动。水和乙醇混到一起，邻居换了，分子间作用、平均距离和排列也跟着变，同一批分子可以占据更小的总体积。拿豆子填石缝来想，只能想通体积为何可能变小。液体里没有一排等着被填满的固定孔洞，原先的分子也会挪动。
+
+要预报下一针乙醇会把液面推多高，得记下这杯液体的状态。
+
+$$
+V=V(T,p,n_A,n_B)
+$$
+
+<StepFigure name="pcx-155-1" revision="9f111943581f3f28" />
+
+$V$是总体积，读毫升。$T$是温度，用开尔文，$p$是压力，用帕。$n_A$和$n_B$分别是水和乙醇的物质的量，用摩尔数分子。
+
+## 把两次读数拉近
+
+锁住温度、压力和水量，只给乙醇的摩尔数加上一小份$\Delta n_B$。量杯上直接读到的是加料后的总体积，想知道这一针的效果，要减去原读数。
+
+$$
+\Delta V=V(T,p,n_A,n_B+\Delta n_B)-V(T,p,n_A,n_B)
+$$
+
+<StepFigure name="pcx-155-2" revision="fc432a9e5000cf12" />
+
+$\Delta V$以毫升计，正值表示液面升高，负值表示降低。这笔差额已经算进整杯的重新排列，直接拿纯乙醇的体积来抵，会漏掉这部分。
+
+要看起始配比下每摩尔能推高多少体积，就把曲线截出一小段。横宽是加了多少摩尔，竖高是多了多少毫升。每次从同一个起点重来，把横宽一点点缩短，两端连线便越来越贴近起点的切线。
+
+$$
+\bar V_B=\lim_{\Delta n_B\to0}\frac{\Delta V}{\Delta n_B}=\left(\frac{\partial V}{\partial n_B}\right)_{T,p,n_A}
+$$
+
+<small className="pc-formula-note">用竖着量的体积差除以横着量的加料量，把两点拉近，连线的斜劲就贴近起点的斜劲。</small>
+
+等号左边的$\bar V_B$叫乙醇的偏摩尔体积，单位是毫升每摩尔。中间取的是加料量趋近零时的商，右边用偏导数记下同一条切线，下标提醒我们哪三项一直固定。
+
+## 半针为何略少于一半
+
+给动画里那杯偏富水的底液设一条微微上弯的曲线，看看多出来的弯曲能让读数差多少。这是小范围内的假设模型。
+
+$$
+\begin{gathered}\Delta V=(54.0\,\mathrm{mL\,mol^{-1}})\Delta n_B\\+(10.0\,\mathrm{mL\,mol^{-2}})(\Delta n_B)^2\end{gathered}
+$$
+
+<StepFigure name="pcx-155-3" revision="0cbb37e475c2927e" />
+
+一次项系数乘摩尔，平方项系数乘摩尔的平方，两项都留下毫升，加号让曲线比起点切线多长一点。加0.010摩尔，两项分别给出0.540和0.001毫升，液面读到100.541毫升。净增0.541毫升除以0.010摩尔，得54.1毫升每摩尔。另取同样底液加0.005摩尔，净增0.27025毫升，略少于前一次的一半，商是54.05毫升每摩尔。
+
+两项同除以加料量，第一项留下54.0毫升每摩尔，第二项还带一个加料量因子，越缩越小。针够细时，就能用起点切线估算升幅。
+
+$$
+\Delta V\simeq\bar V_B\Delta n_B
+$$
+
+<small className="pc-formula-note">加料量很小时，用起点切线的斜率乘以这次的加料量，就能估算体积增量。</small>
+
+毫升每摩尔乘摩尔，得到毫升。若另一杯富乙醇底液的偏摩尔体积假设为57.0毫升每摩尔，同温同压各加0.010摩尔，一阶估算两杯分别增0.540和0.570毫升。真实斜率得用实验量。一次倒得多，配比沿途在变，就得把每小段的体积变化累加起来。
+
+<figure className="pc-model not-prose"><fieldset><legend>往大量溶液中再加多少溶质</legend><div className="pc-choices"><label><input name="pc-4-4" className="pc-choice-0" type="radio" value="0" defaultChecked />1 mmol</label><label><input name="pc-4-4" className="pc-choice-1" type="radio" value="1" />2 mmol</label><label><input name="pc-4-4" className="pc-choice-2" type="radio" value="2" />5 mmol</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">体积增量 <strong>0.05 mL</strong></span><span className="pc-now pc-now-1">体积增量 <strong>0.10 mL</strong></span><span className="pc-now pc-now-2">体积增量 <strong>0.25 mL</strong></span></div><div className="pc-row pc-row-0"><span>1 mmol</span><span><b style={{width:"20.000%"}} /></span><span>0.05 mL</span></div><div className="pc-row pc-row-1"><span>2 mmol</span><span><b style={{width:"40.000%"}} /></span><span>0.10 mL</span></div><div className="pc-row pc-row-2"><span>5 mmol</span><span><b style={{width:"100.000%"}} /></span><span>0.25 mL</span></div><figcaption>在原组成附近取溶质的偏摩尔体积为每摩尔 50 毫升。只在添加量足够小时才可以把这个局部斜率当常数。</figcaption></figure>
+
+## 把眼睛放到刻度旁
+
+实际测量要密闭防挥发，等温度恢复，再用能分辨微小差值的量具读数。普通厨房量杯看得见两份半杯混合后的缺口，却读不出动画里两档加料的细微差别。把眼睛降到整杯线的高度，那条停在下方的液面，量的是分子换了邻居之后整杯占的地方。
+
+<small>生活里的物理化学　·　155　·　[知识树 · 偏摩尔体积](/topics/physical-chemistry#s-4.3)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§4.3「偏摩尔量」，第 207–213 页</summary>
+
+混合后的总体积或焓通常不能由纯组分摩尔量直接相加。书中改用偏摩尔量 Z<sub>B</sub>，表示恒温恒压、其余组分物质的量不变时，增加 B 所引起的容量性质 Z 的变化率。沿组成不变的放大路径积分，得到式（4.11）的 Z=∑n<sub>B</sub>Z<sub>B</sub>。随后介绍求导、作图与截距法，再由全微分比较得到式（4.14），说明同温同压下各偏摩尔量的变化彼此约束。
+
+</details>

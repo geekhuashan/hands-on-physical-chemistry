@@ -1,0 +1,74 @@
+把放行角宽加倍，试插成功率能提高多少？
+窄槽
+双倍放行角宽
+转杆试插|转盘带着挡片转动，下方剖面同步试插，青色弧段标出挡片能穿过纸板的角度。|f=\Theta/(2\pi)
+数取向|四段青弧逐渐张开，可通过的角度占比随之增加，右图金点沿曲线向右移动。|\Delta\Delta S^\ddagger=\Delta S_2^\ddagger-\Delta S_1^\ddagger=R\ln f
+算速率|活化焓相同，右图虚线把金点投到纵轴，读出当前速率是全通基准的几成。|k_2/k_1=e^{\Delta\Delta S^\ddagger/R}
+纸板示意假设各角度等权，比较时温度均为298开尔文，活化焓均为50千焦每摩尔。以全通槽口为基准，窄槽和双倍放行角宽的终点速率分别约为25%和50%。
+转盘与纸板
+熵差与速率
+逐渐放宽槽口
+===画面===
+const progress=ease(t,0,0.90), gas=8.314, target=k==0?-11.53:-11.53+gas*log(2), ds=lerp(-22,target,progress), fraction=exp(ds/gas), initial=exp(-22/gas), half=pi*fraction/4;
+const cx=156, cy=113, angle=1.1+2*pi*progress-1.1*progress, offset=abs(angle-round(angle/(pi/2))*pi/2);
+const press=ease(t,0,0.14), entry=offset<=half?1:0, tip=231+press*(23+18*entry), gap=8+18*sin(half), reach=8+18*sin(offset);
+const gx=386, gy=247, gw=208, gh=192, px=gx+gw*(ds+22)/22, py=gy-gh*fraction;
+dot(cx,cy,85,muted,0.15);
+ring(cx,cy,85,muted,2,0.85);
+ring(cx,cy,74,faint,1,0.85);
+ring(cx,cy,58,faint,1,0.55);
+for(let i=0;i<32;i++){
+const a=i*pi/16, major=i%8==0, inner=major?77:80;
+line(cx+inner*cos(a),cy+inner*sin(a),cx+83*cos(a),cy+83*sin(a),muted,major?2:1,0.75);
+}
+for(let i=0;i<4;i++){
+const a=i*pi/2;
+arc(cx,cy,65,a-half,a+half,aqua,11,0.76);
+arc(cx,cy,74,a-pi*initial/4,a+pi*initial/4,ink,2,0.55); arc(cx,cy,31,a-half,a+half,muted,2,0.8); arc(cx,cy,14,a+half,a+pi/2-half,muted,2,0.8); line(cx+14*cos(a-half),cy+14*sin(a-half),cx+31*cos(a-half),cy+31*sin(a-half),muted,2,0.8); line(cx+14*cos(a+half),cy+14*sin(a+half),cx+31*cos(a+half),cy+31*sin(a+half),muted,2,0.8);
+}
+ring(cx,cy,7,muted,2,0.8);
+dot(cx,cy,6,faint,0.35);
+dash(cx,cy,cx+68*cos(1.1),cy+68*sin(1.1),muted,1,0.6);
+line(cx,cy,cx+65*cos(angle),cy+65*sin(angle),gold,7,0.95);
+dot(cx+65*cos(angle),cy+65*sin(angle),5,gold);
+for(let i=0;i<4;i++){
+const a=angle+i*pi/2;
+line(cx+7*cos(a),cy+7*sin(a),cx+28*cos(a),cy+28*sin(a),gold,3);
+}
+dot(cx,cy,4,ink);
+line(54,211,258,211,faint,1,0.9);
+box(64,242,cx-gap-64,10,muted,0.45,2);
+box(cx+gap,242,248-cx-gap,10,muted,0.45,2);
+line(64,242,cx-gap,242,muted,2);
+line(cx+gap,242,248,242,muted,2);
+frame(149,192,14,39,muted,1,0.55,2);
+box(149,tip-39,14,39,gold,0.85,2);
+line(cx-reach,tip-12,cx+reach,tip-12,gold,3);
+arrow(193,221,193,237,muted,2,0.75);
+if(entry>0.95&&tip-12>252){
+line(cx-gap,253,cx-gap,267,aqua,2,0.65);
+line(cx+gap,253,cx+gap,267,aqua,2,0.65);
+}
+for(let i=0;i<4;i++){
+const y=gy-gh*(i+1)/4;
+line(gx,y,gx+gw,y,faint,1,0.75);
+}
+arrow(gx,gy,gx+gw+10,gy,muted,2);
+arrow(gx,gy,gx,gy-gh-12,muted,2);
+mark(344,38,"k₂/k₁",ink);
+mark(502,272,"ΔΔS‡ (J/mol/K)",ink);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48, ya=gy-gh*exp((-22+22*a)/gas), yb=gy-gh*exp((-22+22*b)/gas);
+line(gx+gw*a,ya,gx+gw*b,yb,blue,2,0.55);
+}
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40;
+line(lerp(gx,px,a),gy-gh*exp(lerp(-22,ds,a)/gas),lerp(gx,px,b),gy-gh*exp(lerp(-22,ds,b)/gas),aqua,3,0.9);
+}
+ring(gx,gy-gh*initial,4,ink,1,0.7);
+ring(gx+gw,gy-gh,5,blue,2,0.8);
+dash(gx,py,px,py,gold,1,0.7);
+dash(px,py,px,gy,gold,1,0.7);
+dot(px,py,5,gold);
+meter("放行角宽",360*fraction,1,"°",aqua);
+meter("相对速率",100*fraction,1,"%",gold);

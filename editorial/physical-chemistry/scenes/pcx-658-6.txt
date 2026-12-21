@@ -1,0 +1,31 @@
+升十度，张力少掉几成？
+增加升温幅度
+蓝色温度计从293开尔文起步。右侧是按模型换算的张力尺，灰线对应起点的73毫牛每米。升温10开尔文时，红色间距是起点读数的约2.8％。升温20开尔文时，间距翻倍，金针落在约69毫牛每米。
+===画面===
+const step = 20*t
+const gamma = 73*(354-step)/354
+const liquid = 223-151*t
+const pointer = 223-36*(gamma-68)
+frame(144,57,32,179,muted,2,15)
+box(152,liquid,16,122+liquid-liquid-liquid,blue,0)
+box(152,liquid,16,235-liquid,blue,0.82,7)
+oval(160,243,24,24,blue,0.9)
+for(let i=0;i<5;i++){
+const y = 223-37.75*i
+line(183,y,199,y,muted,1.5)
+}
+mark(112,87,"T",ink)
+line(409,43,409,226,muted,2)
+for(let i=0;i<6;i++){
+const y = 223-36*i
+line(396,y,422,y,muted,1.5)
+}
+dash(374,43,529,43,muted,1.5)
+line(498,43,498,pointer,red,4)
+line(489,43,507,43,muted,2)
+line(489,pointer,507,pointer,gold,2)
+arrow(481,pointer,411,pointer,gold,3)
+mark(550,43,"γ₁",muted)
+mark(550,pointer+31,"γ₂",gold)
+meter("升温",step,0,"K",blue)
+meter("终点张力",gamma,1,"mN/m",gold)

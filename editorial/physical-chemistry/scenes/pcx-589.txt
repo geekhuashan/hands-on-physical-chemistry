@@ -1,0 +1,78 @@
+插头转正时，分子会怎样对准？
+半角60°
+半角30°
+转正插头|左边琥珀色插脚随转动逐渐对齐插孔，右边虚线标出分子允许的最大偏角。|\theta\le\alpha
+累加纬带|右边亮点从中轴扫向圆锥边缘，曲线越高代表纬带越长，蓝色面积累加成立体角。|\Omega_r=2\pi(1-\cos\alpha)
+算出速率|扫到虚线时读出对准率，把它乘上已计入能量门槛的碰撞速率常数。|k=k_{\mathrm{CT}}\frac{1-\cos\alpha}{2}
+假设接近方向均匀且取向与能量独立，插头转动只作示意，半角六十度时每百次达到能量门槛的碰撞平均有二十五次对准。
+插脚与插孔
+纬带累加
+转正插头
+===画面===
+const u=ease(t,0,0.96), a=k===0?pi/3:pi/6, th=a*u, twist=(1-u)*pi/2;
+const p=(1-cos(th))/2, rate=1e9*p;
+const px=91, sx=223, cy=150, dx=cos(twist), dy=sin(twist);
+const pinColor=twist<pi/45?aqua:gold;
+const x0=381, y0=241, span=213, height=174;
+const edge=x0+span*a/(pi/2), xx=x0+span*th/(pi/2), yy=y0-height*sin(th), edgeY=y0-height*sin(a);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+frame(20,18,274,264,faint,1,0.45,16);
+frame(348,18,272,264,faint,1,0.45,16);
+box(165,78,117,144,muted,0.27,19);
+frame(165,78,117,144,muted,2,0.8,19);
+line(178,87,268,87,ink,1,0.23);
+line(178,214,268,214,ink,1,0.16);
+dot(sx,cy,47,blue,0.14);
+ring(sx,cy,47,muted,2,0.75);
+ring(sx,cy,41,muted,1,0.43);
+ring(sx,99,3,muted,1,0.9);
+ring(sx,201,3,muted,1,0.9);
+box(sx-27,cy-10,12,20,faint,1,3);
+box(sx+15,cy-10,12,20,faint,1,3);
+frame(sx-27,cy-10,12,20,aqua,1.5,0.8,3);
+frame(sx+15,cy-10,12,20,aqua,1.5,0.8,3);
+arrow(140,cy,163,cy,muted,2,0.8);
+dot(px,cy,39,faint);
+ring(px,cy,39,blue,2);
+ring(px,cy,32,muted,1,0.5);
+line(px-29,cy,px+29,cy,muted,1,0.4);
+dash(px,cy-28,px,cy+28,muted,1,0.4);
+arc(px,cy,48,-pi/2,0,muted,1.5,0.48);
+if(twist>0.001){
+arc(px,cy,48,-pi/2,-pi/2+twist,gold,2,0.9);
+}
+dot(px+48*sin(twist),cy-48*cos(twist),3,pinColor);
+for(let i=0;i<2;i++){
+const side=2*i-1, bx=px+21*side*dx, by=cy+21*side*dy;
+line(bx+8*dy,by-8*dx,bx-8*dy,by+8*dx,pinColor,8);
+line(bx+6*dy,by-6*dx,bx-6*dy,by+6*dx,ink,1,0.63);
+}
+for(let i=1;i<5;i++){
+const gy=y0-i*height/4;
+line(x0,gy,594,gy,faint,1,0.43);
+}
+for(let i=0;i<72;i++){
+const s0=(th*i)/72, s1=(th*(i+1))/72, sm=(s0+s1)/2;
+const bw=span*(s1-s0)/(pi/2), bh=height*sin(sm);
+if(bw>0&&bh>0){
+box(x0+span*s0/(pi/2),y0-bh,bw,bh,blue,0.42);
+}
+}
+for(let i=0;i<72;i++){
+const ang0=i*pi/144, ang1=(i+1)*pi/144;
+line(x0+span*i/72,y0-height*sin(ang0),x0+span*(i+1)/72,y0-height*sin(ang1),muted,1.6,0.75);
+const b0=th*i/72, b1=th*(i+1)/72;
+line(x0+span*b0/(pi/2),y0-height*sin(b0),x0+span*b1/(pi/2),y0-height*sin(b1),aqua,2.4);
+}
+dash(edge,y0,edge,edgeY,aqua,1.4,0.82);
+ring(edge,edgeY,6,aqua,1.5);
+arrow(x0,y0,602,y0,muted,1.7);
+arrow(x0,y0,x0,50,muted,1.7);
+line(xx,y0,xx,yy,gold,2,0.9);
+dot(x0,y0,3,ink,0.8);
+dot(xx,yy,4,gold);
+mark(600,262,"θ",ink);
+mark(381,36,"Ω′",ink);
+meter("对准率",100*p,2,"%",aqua);
+meter("速率常数",rate,2,"L/(mol·s)",gold);

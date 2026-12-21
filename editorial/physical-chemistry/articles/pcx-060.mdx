@@ -1,0 +1,85 @@
+---
+title: "打气筒里的空气为什么被压热？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-060"
+summary: "轮胎还没充足，打气筒已经有些热。把空气压进更小空间，温度为什么会往上走？"
+tags: ["生活里的物理化学"]
+---
+
+手指抵住打气筒的金属外壳，筒壁还凉。剖面里，活塞刚压到第一道刻线，封在下面的空气却已从293开尔文跳到约345开尔文。
+
+让同一团空气从同样的状态重新出发，这次把停线从80毫升挪到60毫升。到线时，温度会比上回再高多少？
+
+<Experiment name="pcx-060" revision="783fe3fbfaf30347" />
+
+在80与60毫升两道停线间切换，分别拨动「压下手柄」滑杆。盯住右图亮点旁等宽的白线。它们截取同样小的一段体积变化，越靠左，青线爬得越陡。这个差别决定了多推一截能多热多少
+
+## 筒壁还凉，谁收下了手上的功
+
+筒内压强$p$以帕计，乘活塞面积就是空气顶住活塞的力。再乘一小段下行距离，便是手经活塞送进空气的功。面积乘距离是挤掉的体积。$V$以立方米计，下压时$dV$为负，所以$-p\,dV$为正，单位是焦耳。
+
+关住阀门，设活塞无摩擦，每小步都接近力平衡，气体近乎处处同压，这叫准静态。再让筒壁和活塞完全隔热，这叫绝热。固定量的理想气体内能只随温度变，手做的功于是可以直接拿来算升温。
+
+$$
+dU=nC_{V,m}\,dT=-p\,dV
+$$
+
+<StepFigure name="pcx-060-1" revision="d9bbdb46e36a9068" />
+
+$dU$是以焦耳计的内能增量，$n$是物质的量，以摩尔计。$C_{V,m}$是摩尔定容热容，单位是焦耳每摩尔每开尔文，这里视为常数。定容说的是热容的测量条件，活塞照样下行。功为正，$dT$也为正。
+
+## 同样推一毫米，越往下越热
+
+压强一路在变，拿起点读数乘整段体积差就会算偏。每小步都可用$pV=nRT$，其中$T$用开尔文，$R$约为8.314焦耳每摩尔每开尔文。代入$p=nRT/V$，约去$n$，再除以$C_{V,m}T$，就能比较两种相对变化。
+
+$$
+\frac{dT}{T}=-\frac{R}{C_{V,m}}\frac{dV}{V}
+$$
+
+<StepFigure name="pcx-060-2" revision="9944378af36d6291" />
+
+$dV/V$是带负号的体积变化比例，$dT/T$是正的升温比例，两者都无量纲。同一支筒每推一毫米挤掉一样多的空气空间。剩下的空间越小，这一毫米占比越大。此时气温本来就更高，同样的升温比例也会对应更多开尔文。
+
+## 把一路变陡的曲线算完
+
+把活塞行程切成薄片，每片用当地的温度和体积估算相对变化。切得越薄，片内读数越接近曲线切点的读数。把切片宽度趋近于零时的和取出来，就是积分。累加$1/T$和$1/V$各自乘上的微小变化，便得到自然对数。用下标$1$和$2$标出起点和终点，负号把体积比倒过来。
+
+$$
+\ln\frac{T_2}{T_1}=\frac{R}{C_{V,m}}\ln\frac{V_1}{V_2}
+$$
+
+<StepFigure name="pcx-060-3" revision="615c1e1a9faf4d2a" />
+
+还想知道空气顶活塞的力会涨多少，就得算压强。定压加热时，每摩尔气体每升高一开尔文，还要多付出$R$对应的膨胀功，所以同单位的两种摩尔热容满足$C_{P,m}-C_{V,m}=R$。令$\gamma=C_{P,m}/C_{V,m}$，便有$R/C_{V,m}=\gamma-1$。两边取指数得到温度比，再用两端的状态方程相除。压强比还要乘一次压缩比，指数就从$\gamma-1$加到$\gamma$。
+
+$$
+\frac{p_2}{p_1}=\left(\frac{V_1}{V_2}\right)^\gamma
+$$
+
+<small className="pc-formula-note">先算压缩前的体积是压缩后体积的几倍，再用这个倍数取热容比所指定的幂，就得到压强的倍数。</small>
+
+若手边只有压强读数，把上一式的压强比取$1/\gamma$次幂，就能换回压缩比，再求温度比。
+
+$$
+\frac{T_2}{T_1}=\left(\frac{V_1}{V_2}\right)^{\gamma-1}=\left(\frac{p_2}{p_1}\right)^{(\gamma-1)/\gamma}
+$$
+
+<StepFigure name="pcx-060-4" revision="cebf48fe70531088" />
+
+<figure className="pc-model not-prose"><fieldset><legend>同一团空气迅速压到多小</legend><div className="pc-choices"><label><input name="pc-2-8" className="pc-choice-0" type="radio" value="0" defaultChecked />原体积</label><label><input name="pc-2-8" className="pc-choice-1" type="radio" value="1" />三分之二</label><label><input name="pc-2-8" className="pc-choice-2" type="radio" value="2" />一半</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">末温 <strong>300 K</strong></span><span className="pc-now pc-now-1">末温 <strong>353 K</strong></span><span className="pc-now pc-now-2">末温 <strong>396 K</strong></span></div><div className="pc-row pc-row-0"><span>原体积</span><span><b style={{width:"75.758%"}} /></span><span>300 K</span></div><div className="pc-row pc-row-1"><span>三分之二</span><span><b style={{width:"89.141%"}} /></span><span>353 K</span></div><div className="pc-row pc-row-2"><span>一半</span><span><b style={{width:"100.000%"}} /></span><span>396 K</span></div><figcaption>用理想气体可逆绝热压缩作参照。初温 300 开尔文，热容比取 1.4，末温按压缩比的 0.4 次方变化。真实气筒还要考虑摩擦和散热。</figcaption></figure>
+
+## 两道停线，差出42开尔文
+
+两次都从293开尔文、100千帕绝对压强和120毫升起步，阀门始终关闭，取空气$\gamma=1.40$。压到80毫升，毫升相除得到压缩比1.5，终温为$293\times1.5^{0.40}$开尔文，约345开尔文，升了52开尔文。压到60毫升，压缩比为2，终温约387开尔文，升了94开尔文。
+
+实际给车胎打气时，出气阀一开，筒里就少了一部分空气。筒壁还会从气体吸热、向周围散热，密封圈摩擦也能给金属添一点暖。手指沿筒壁摸到第一道刻线时，记住那个345是活塞刚到线时的气温。热要穿过金属，才轮到指尖察觉。
+
+<small>生活里的物理化学　·　060　·　[知识树 · 准静态绝热压缩的温升](/topics/physical-chemistry#s-2.8)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§2.8「热力学第一定律对理想气体的应用」，第 80–87 页</summary>
+
+先由 Gay-Lussac-Joule 实验及低压外推建立 U=U(T)，再用 H=U+nRT 得到 H 也只依赖 T。式（2.23）给出 C<sub>p</sub>−C<sub>V</sub>=nR。绝热时 Q=0，任意途径可用端点 ΔU 求功，进一步取可逆体积功、恒热容并令 γ=C<sub>p</sub>/C<sub>V</sub>，积分得到式（2.26）的 TV<sup>γ−1</sup>=常数及其等价形式。书中还比较绝热线与等温线，并以多方过程描述指定换热路径，计算时须分清各式所附约束。
+
+</details>

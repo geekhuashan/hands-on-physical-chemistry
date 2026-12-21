@@ -1,0 +1,77 @@
+把连着铜和铁的盐水纸桥缩短，电流会变多少？
+终点200Ω
+终点600Ω
+缩短纸桥|两片金属始终浸在各自盐槽里，缩短青色湿纸桥，盐水中的离子就少走一段路。|R_s\propto L
+分摊压差|电子沿上方导线从铁流向铜，下方横带的三段依次是铁侧、水路和铜侧分去的电势差。|E_c-E_a=IR_a+IR_s+IR_c
+读出电流|金点随纸桥缩短沿曲线向左上移动，用开路电势差除以三处总电阻，就得到电流表读数。|I=\frac{E_c-E_a}{R_a+R_s+R_c}
+示意假设纸桥同宽同厚、盐水电导率恒定、两侧极化近似线性，液路降到二百欧姆时电流为零点五零毫安。
+铜铁双槽
+电流与液阻
+缩短湿纸桥
+===画面===
+const u=ease(t,0,0.93), endR=k===0?200:600, rs=lerp(1000,endR,u), current=200/(80+120+rs);
+const ironX=56, copperX=ironX+0.2*rs, wireY=65, bridgeY=161, meterX=(ironX+copperX)/2;
+const ox=386, oy=218, sx=0.199, sy=270, px=ox+sx*rs, py=oy-sy*current;
+const splitA=ox+219*80/(200+rs), splitS=ox+219*(80+rs)/(200+rs);
+box(24,225,261,13,faint,0.24,5);
+line(29,225,281,225,muted,1,0.43);
+dash(256,115,256,219,muted,1,0.35);
+dash(65,161,247,161,aqua,1,0.23);
+for(let i=0;i<2;i++){
+const cx=i===0?ironX:copperX;
+box(cx-18,149,36,73,faint,0.19,5);
+box(cx-16,170,32,50,blue,0.28,3);
+line(cx-16,170,cx+16,170,aqua,1,0.65);
+line(cx-18,149,cx-18,222,muted,2,0.85);
+line(cx+18,149,cx+18,222,muted,2,0.85);
+line(cx-18,222,cx+18,222,muted,2,0.85);
+line(cx-17,184,cx-12,184,muted,1,0.75);
+line(cx-17,199,cx-12,199,muted,1,0.75);
+line(cx-17,211,cx-12,211,muted,1,0.75);
+}
+line(ironX,wireY,copperX,wireY,muted,3);
+line(ironX,wireY,ironX,112,muted,3);
+line(copperX,wireY,copperX,112,muted,3);
+box(ironX-5,108,10,86,violet,1,2);
+box(copperX-5,108,10,86,gold,1,2);
+line(ironX-2,112,ironX-2,189,ink,1,0.53);
+line(copperX-2,112,copperX-2,189,ink,1,0.63);
+line(ironX+9,bridgeY,copperX-9,bridgeY,aqua,7,0.45);
+line(ironX+9,bridgeY,ironX+9,170,aqua,6,0.66);
+line(copperX-9,bridgeY,copperX-9,170,aqua,6,0.66);
+line(ironX+9,bridgeY,copperX-9,bridgeY,aqua,2,0.95);
+const clock=min(t,0.93), phase=2.4*log((1000+200)/(rs+200))+0.8*clock;
+const flow=phase-floor(phase), bridgeDot=lerp(ironX+9,copperX-9,flow);
+dot(bridgeDot,bridgeY,2,aqua);
+const electron=lerp(ironX,copperX,flow);
+dot(electron,wireY,2.5,gold);
+arrow(ironX-5,88,copperX+5,88,gold,1.4,0.72);
+dot(meterX,wireY,10,faint);
+ring(meterX,wireY,10,muted,1.5);
+const needle=-2.75+4.4*current;
+line(meterX,wireY+3,meterX+6*cos(needle),wireY+3+6*sin(needle),gold,1.5);
+for(let i=0;i<5;i++){
+const gridY=oy-27*(i+1);
+line(ox,gridY,605,gridY,faint,1,0.38);
+}
+arrow(ox,oy,610,oy,muted,1.5);
+arrow(ox,oy,ox,49,muted,1.5);
+mark(366,53,"I",ink);
+mark(605,234,"Rₛ",ink);
+for(let i=0;i<60;i++){
+const ra=150+15*i, rb=ra+15;
+line(ox+sx*ra,oy-sy*200/(200+ra),ox+sx*rb,oy-sy*200/(200+rb),blue,2,0.58);
+const ca=lerp(1000,rs,i/60), cb=lerp(1000,rs,(i+1)/60);
+line(ox+sx*ca,oy-sy*200/(200+ca),ox+sx*cb,oy-sy*200/(200+cb),aqua,3,0.9);
+}
+ring(ox+sx*1000,oy-sy*200/1200,4,muted,1.5);
+dash(px,py,px,oy,gold,1,0.62);
+dash(ox,py,px,py,gold,1,0.62);
+dot(px,py,4.5,gold);
+line(ox,260,splitA,260,violet,7);
+line(splitA,260,splitS,260,aqua,7);
+line(splitS,260,605,260,gold,7);
+line(splitA,253,splitA,267,ink,1,0.8);
+line(splitS,253,splitS,267,ink,1,0.8);
+meter("液路电阻",rs,0,"Ω",aqua);
+meter("电偶电流",current,2,"mA",gold);

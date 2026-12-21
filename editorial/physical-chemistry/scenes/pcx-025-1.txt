@@ -1,0 +1,25 @@
+碰撞圆的半径为什么是d？
+改变硬球直径
+蓝球沿视线飞来，右侧灰球恰好与它相切。金箭头连接两球球心，长度等于两个球半径之和，也就是直径d。滑块让d增至两倍，青色碰撞圆的面积σ随之增至四倍。
+===画面===
+const d = 0.37 * (1 + t)
+const r = 144 * d
+const a = r / 2
+const x = 286
+const y = 150
+const nx = x + r
+oval(x,y,r,r,aqua,0.19)
+ring(x,y,r,aqua,2,0.9)
+dash(x-r-14,y,x+1.5*r+16,y,muted,1,0.6)
+oval(x,y,a,a,blue,0.30)
+ring(x,y,a,blue,2)
+oval(nx,y,a,a,muted,0.22)
+ring(nx,y,a,muted,2)
+dot(x+a,y,3,ink)
+arrow(x,y,nx,y,gold,3)
+dot(x,y,4,blue)
+dot(nx,y,4,ink)
+mark(x+r/2,y-39,"d",ink)
+mark(x,y-r-16,"σ",aqua)
+meter("球径",d,2,"nm",blue)
+meter("碰撞截面积",pi*d*d,2,"nm²",aqua)

@@ -1,0 +1,31 @@
+一半的结构份额怎么换成黏度？
+提高结构份额
+蓝色一格是固定的基线黏度η∞，青色每铺一格就增加1帕秒。当结构份额λ达到0.5，青色铺满十格中的五格，贡献5帕秒，加上基线的1帕秒，金线量出的总黏度η就是6帕秒。
+===画面===
+const fraction=t
+const baseline=1
+const increment=10
+const viscosity=baseline+increment*fraction
+const left=56
+const cell=48
+const baseEnd=left+cell
+const fullEnd=baseEnd+10*cell
+const currentX=left+cell*viscosity
+box(left,120,cell,58,blue,0.75)
+box(baseEnd,120,10*cell*fraction,58,aqua,0.72)
+frame(left,120,11*cell,58,muted,2)
+for(let i=0;i<10;i++){
+const x=baseEnd+cell*i
+line(x,120,x,178,muted,1)
+}
+line(baseEnd,90,fullEnd,90,aqua,2)
+line(baseEnd,84,baseEnd,98,aqua,2)
+line(fullEnd,84,fullEnd,98,aqua,2)
+line(left,208,currentX,208,gold,4)
+line(left,197,left,218,gold,2)
+line(currentX,179,currentX,218,gold,2)
+mark(80,94,"η∞",blue)
+mark(344,65,"Δη",aqua)
+mark((left+currentX)/2,242,"η",gold)
+meter("结构份额",fraction,2,"1",aqua)
+meter("黏度",viscosity,2,"Pa·s",gold)

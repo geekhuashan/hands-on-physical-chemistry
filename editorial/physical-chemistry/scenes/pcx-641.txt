@@ -1,0 +1,73 @@
+一杯牛奶里的酶十分钟能周转几轮？
+位点0.010
+位点0.020
+牛奶加酶|看杯旁放大的夹口接住一分子乳糖再放走两种糖，夹口腾空后继续接下一分子。|r_P=\nu c_C
+逐段累加|右图蓝线的高度是每秒新增量，金线右移扫过的面积就是这段时间新增的浓度。|\Delta c_P=r_Pt
+算每位点|用右侧新增浓度除以位点浓度，左侧读数就给出十分钟里每个位点平均完成的轮数。|\mathrm{TON}=\frac{\Delta c_P}{c_C}=\nu t
+假设乳糖充足且位点每秒稳定周转一百轮，原杯十分钟每升新增六百微摩尔葡萄糖，夹口只示意反复周转。
+牛奶与夹口
+生成速率图
+延长反应时间
+===画面===
+const u=min(t/0.92,1), sec=600*u, sites=0.010*(1+k), rate=100*sites, gain=rate*sec;
+const gx=384, gy=248, gw=204, px=gx+gw*u, py=gy-76*rate, period=8*u, wave=period-floor(period);
+box(30,100,118,154,faint,0.15,17);
+box(36,136,106,112,ink,0.86,12);
+oval(89,136,52,9,ink);
+oval(89,137,47,5,blue,0.15);
+line(30,103,30,233,muted,3);
+line(148,103,148,233,muted,3);
+arc(51,233,21,pi/2,pi,muted,3);
+arc(127,233,21,0,pi/2,muted,3);
+line(51,254,127,254,muted,3);
+frame(28,94,122,11,muted,2,5);
+line(44,111,44,127,ink,2,0.7);
+for(let i=0;i<5;i++){
+const yy=151+i*17;
+line(124,yy,137,yy,blue,1,0.55);
+}
+ring(101,183,20,blue,2);
+dot(101,183,4,blue);
+line(119,174,162,103,blue,1,0.6);
+line(119,192,162,227,blue,1,0.6);
+box(161,86,132,158,faint,0.22,15);
+frame(161,86,132,158,blue,1,0.69,15);
+for(let i=0;i<2;i++){
+if(i<1+k){
+const cy=k===0?165:126+i*77, p=wave+i*0.33-floor(wave+i*0.33), entry=ease(p,0.05,0.36), split=ease(p,0.49,0.71), leave=ease(p,0.55,0.91), grip=ease(p,0.26,0.42)*(1-ease(p,0.49,0.65));
+const x=lerp(181,226,entry)+47*leave, gap=10-5*grip, vis=1-ease(p,0.86,0.98);
+dash(176,cy,279,cy,muted,1,0.32);
+line(211,cy-21,240,cy-21,blue,4);
+line(211,cy+21,240,cy+21,blue,4);
+line(240,cy-21,248,cy-gap,blue,4);
+line(240,cy+21,248,cy+gap,blue,4);
+dot(221,cy-21,3,ink,0.85);
+dot(221,cy+21,3,ink,0.85);
+line(x,cy-4-9*split,x+5,cy+4+9*split,gold,2,vis*(1-split));
+dot(x,cy-4-9*split,5,gold,vis);
+dot(x+5,cy+4+9*split,5,split>0.25?violet:gold,vis);
+}
+}
+for(let i=0;i<9;i++){
+const xx=gx+i*gw/8;
+line(xx,48,xx,gy,faint,1,0.38);
+}
+for(let i=0;i<5;i++){
+const yy=gy-i*38;
+line(gx,yy,597,yy,faint,1,0.38);
+}
+if(u>0){
+box(gx,py,px-gx,gy-py,aqua,0.22);
+}
+dash(gx,py,597,py,blue,2,0.68);
+line(gx,py,px,py,blue,3);
+dash(px,py,px,gy,gold,2,0.85);
+arrow(gx,gy,601,gy,muted,2);
+arrow(gx,gy,gx,37,muted,2);
+dot(gx,py,3,blue);
+ring(px,py,8,gold,1,0.58);
+dot(px,py,4,gold);
+mark(361,43,"rₚ",ink);
+mark(598,270,"t",ink);
+meter("周转数",rate*sec/sites,0,"轮",blue);
+meter("新增葡萄糖",gain,1,"μmol/L",aqua);

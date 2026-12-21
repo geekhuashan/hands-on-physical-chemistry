@@ -1,0 +1,79 @@
+风一吹，滤芯多久到七成二？
+原速率
+双倍速率
+风起占位|左边纸条扬起时滤芯仍近乎全空，青色圆点逐渐填入槽位，左侧读数给出已占比例。|\theta=N_{\rm occ}/N
+进出相抵|青箭头随空位减少而缩短，紫箭头随满位增多而伸长，两箭等长时覆盖率趋于平衡。|\dot{\theta}=r(\theta_e-\theta)
+九成时刻|沿右图曲线找到七成二的横虚线，顺交点向下投影，比较两档各要等多少秒才能到达。|t_{90}=\ln(10)/r
+假设滤芯起初全空且分压恒为两帕，槽位等价且忽略传质，纸条摆动为示意，原速率约四十六秒达到百分之七十二。
+净化器剖面
+覆盖率曲线
+推进开机时间
+===画面===
+const seconds=60*t, factor=1+k, kaP=0.04*factor, kd=0.01*factor, rate=kaP+kd;
+const equilibrium=kaP/rate, coverage=equilibrium*(1-exp(-rate*seconds)), threshold=0.9*equilibrium, wait=log(10)/rate;
+const gain=kaP*(1-coverage), loss=kd*coverage;
+const x0=382, y0=242, span=216, scale=200, nowX=x0+span*t, nowY=y0-scale*coverage;
+const eqY=y0-scale*equilibrium, targetY=y0-scale*threshold, targetX=x0+span*wait/60;
+const paperLift=ease(t,0,0.055), flow=ease(t,0,0.035);
+line(320,38,320,264,muted,1,0.24);
+box(45,59,204,194,faint,0.24,22);
+frame(45,59,204,194,muted,2,22);
+box(61,86,172,139,blue,0.10,13);
+frame(61,86,172,139,blue,1,0.5,13);
+box(73,67,153,14,muted,0.35,5);
+for(let i=0;i<13;i++){
+line(80+11*i,71,80+11*i,77,ink,2,0.60);
+}
+line(211,70,235,93-38*paperLift,ink,4);
+line(235,93-38*paperLift,265,110-64*paperLift+2*flow*sin(105*t),ink,4);
+dot(211,70,3,muted);
+for(let i=0;i<3;i++){
+const airX=93+42*i;
+arrow(airX,56-5*flow,airX,47-12*flow,aqua,2,0.52*flow);
+}
+box(72,133,150,88,blue,0.16,9);
+frame(72,133,150,88,blue,2,0.75,9);
+for(let i=0;i<40;i++){
+const col=i-8*floor(i/8), row=floor(i/8), sx=84+18*col, sy=145+16*row;
+const slotRank=17*i-40*floor(17*i/40), fill=clip(40*coverage-slotRank);
+ring(sx,sy,5,muted,1,0.70);
+dot(sx,sy,3.8,aqua,fill);
+}
+arrow(109,130-340*gain,109,130,aqua,3);
+if(loss>0){
+arrow(183,130,183,130-340*loss,violet,3,clip(340*loss/6));
+}
+for(let i=0;i<11;i++){
+line(82+13*i,235,82+13*i,242,muted,2,0.62);
+}
+line(70,253,103,253,muted,4);
+line(191,253,224,253,muted,4);
+for(let i=1;i<5;i++){
+line(x0,y0-40*i,598,y0-40*i,faint,1,0.45);
+}
+dash(x0,eqY,598,eqY,aqua,1,0.86);
+dash(x0,targetY,598,targetY,gold,1,0.75);
+dash(targetX,targetY,targetX,y0,gold,1,0.62);
+arrow(x0,y0,607,y0,muted,2);
+arrow(x0,y0,x0,31,muted,2);
+mark(361,43,"θ",ink);
+mark(606,266,"t",ink);
+for(let i=0;i<60;i++){
+const xa=x0+span*i/60, xb=x0+span*(i+1)/60;
+const ya=y0-scale*equilibrium*(1-exp(-rate*i)), yb=y0-scale*equilibrium*(1-exp(-rate*(i+1)));
+line(xa,ya,xb,yb,blue,2,0.43);
+const drawEnd=min(i+1,seconds), drawX=x0+span*drawEnd/60;
+const drawY=y0-scale*equilibrium*(1-exp(-rate*drawEnd));
+if(seconds>i){
+line(xa,ya,drawX,drawY,blue,3.5);
+}
+}
+dash(nowX,nowY,nowX,y0,blue,1,0.8);
+line(nowX,eqY,nowX,nowY,violet,2,0.78);
+ring(targetX,targetY,4,gold,1.5);
+const tangentStep=min(3,60-seconds), tangentBack=min(3,seconds);
+const slope=scale*rate*(equilibrium-coverage);
+line(nowX-span*tangentBack/60,nowY+slope*tangentBack,nowX+span*tangentStep/60,nowY-slope*tangentStep,gold,2);
+dot(nowX,nowY,4.8,gold);
+meter("覆盖率",100*coverage,1,"%",blue);
+meter("开机时间",seconds,1,"s",blue);

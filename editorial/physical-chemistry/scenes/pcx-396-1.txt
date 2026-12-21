@@ -1,0 +1,32 @@
+负离子少了也算正电荷吗？
+加深负电势
+灰框内示意一价盐的离子移动，蓝色正离子靠近左侧薄片，紫色负离子远离。假设远处两种浓度各为1摩尔每立方米，φ从−1变到−5毫伏，Δc₊增大、Δc₋更负。后者再乘负的zᵢF，也贡献正电荷。
+===画面===
+const phi=-0.001-0.004*t;
+const dc=-96485*phi/(8.314*298);
+frame(105,45,480,210,muted,2,1,12);
+line(105,150,585,150,faint,1);
+box(65,55,18,190,ink,0.8,3);
+line(83,75,83,225,blue,4);
+dash(345,55,345,245,muted,1);
+for(let i=0;i<8;i++){
+const row=floor(i/4);
+const col=i-4*row;
+const xp=220+col*78-60*t;
+const xn=195+col*78+60*t;
+const yp=83+row*36;
+const yn=181+row*36;
+dot(xp,yp,10,blue,0.85);
+line(xp-4,yp,xp+4,yp,ink,1.5);
+line(xp,yp-4,xp,yp+4,ink,1.5);
+ring(xn,yn,10,violet,2);
+line(xn-4,yn,xn+4,yn,ink,1.5);
+}
+arrow(305-25*t,132,250-50*t,132,blue,3);
+arrow(300+25*t,237,355+50*t,237,violet,3);
+mark(73,30,"φ",ink);
+mark(140,100,"+",blue);
+mark(140,200,"−",violet);
+mark(350,30,"cᵢ",muted);
+meter("正离子偏差",dc,3,"mol/m³",blue);
+meter("负离子偏差",-dc,3,"mol/m³",violet);

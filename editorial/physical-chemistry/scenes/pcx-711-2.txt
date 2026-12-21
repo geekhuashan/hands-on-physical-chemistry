@@ -1,0 +1,33 @@
+起步时曲线为何往下偏？
+沿湿度右移
+取C＝4往右拖。蓝线是起点切线Cx，紫线加上二次项−8x²，金点在完整曲线上。x到0.10时，二次项把0.40拉到0.32，金点约在0.342。越靠近原点，紫线和金点之间的差比这段下拉量缩得更快。
+===画面===
+const x=lerp(0.02,0.10,t)
+const left=72
+const base=248
+const sx=4960
+const sy=430
+const exact=4*x/((1-x)*(1+3*x))
+const tangent=4*x
+const quadratic=tangent-8*x*x
+const px=left+sx*x
+line(left,base,583,base,muted,1.5)
+line(left,base,left,58,muted,1.5)
+dash(left,base-sy*0.2,568,base-sy*0.2,muted,1,0.55)
+dash(px,base,px,base-sy*tangent,muted,1,0.65)
+line(left,base,568,base-sy*0.4,blue,2)
+for(let i=0;i<40;i++){
+const a=0.10*i/40
+const b=0.10*(i+1)/40
+line(left+sx*a,base-sy*(4*a-8*a*a),left+sx*b,base-sy*(4*b-8*b*b),violet,2)
+line(left+sx*a,base-sy*4*a/((1-a)*(1+3*a)),left+sx*b,base-sy*4*b/((1-b)*(1+3*b)),ink,2)
+}
+line(px,base-sy*tangent,px,base-sy*quadratic,red,2)
+dot(px,base-sy*tangent,3,blue)
+dot(px,base-sy*quadratic,3,violet)
+dot(px,base-sy*exact,4,gold)
+mark(601,251,"x",muted)
+mark(49,57,"θ",muted)
+mark(550,43,"Cx",blue)
+meter("完整比值",exact,3,"1",gold)
+meter("二次近似",quadratic,3,"1",violet)

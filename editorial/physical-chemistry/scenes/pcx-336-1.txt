@@ -1,0 +1,32 @@
+动量掉头，动能会变吗？
+拖动横向动量
+示意中，紫色竖边是固定的 pᵧ，蓝色横边是 pₓ，p_z 取零。拖到正中，横边缩到零，只剩竖边贡献动能。再拖到另一头，横边等长反向，pₓ 平方后一样大，除以同一个 2m，动能也一样。
+===画面===
+const m=4.65e-26
+const px=2*t-1
+const py=0.6
+const pz=0
+const energy=((px*px+py*py+pz*pz)*1e-46)/(2*m)
+const x=320+185*px
+const y=197-185*py
+const left=min(320,x)
+const right=max(320,x)
+dash(135,197,505,197,faint,2)
+dash(135,y,505,y,faint,2)
+dot(135,197,4,muted)
+dot(505,197,4,muted)
+box(left,y,right-left,197-y,violet,0.10)
+line(320,197,320,y,violet,5)
+if(abs(px)>0.045){
+arrow(320,y,x,y,blue,4)
+}else{
+line(320,y,x,y,blue,4)
+}
+arrow(320,197,x,y,gold,4)
+dot(320,197,6,ink)
+dot(x,y,5,blue)
+mark(288,145,"pᵧ",violet)
+mark((320+x)/2,57,"pₓ",blue)
+mark(320,228,"0",ink)
+meter("横向动量",px,2,"10⁻²³ kg·m/s",blue)
+meter("动能",energy/1e-21,2,"10⁻²¹ J",gold)

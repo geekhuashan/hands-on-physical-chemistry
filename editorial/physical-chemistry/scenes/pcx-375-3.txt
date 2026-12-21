@@ -1,0 +1,32 @@
+减掉一杯，钠怎么消掉了？
+同步扣掉钠
+上排是醋酸钠，下排是氯化钠。两块金色钠贡献的左缘同步向右收至虚线，上下各扣去５０．０，差值始终为−３５．４。金色退尽后，只剩青色醋酸根贡献减去紫色氯离子贡献。
+===画面===
+const sodium=50*(1-t)
+const anchor=285
+const left=anchor-3*sodium
+const rightA=anchor+3*41
+const rightN=anchor+3*76.4
+dash(anchor,55,anchor,222,muted,2)
+mark(76,94,"Λ_A",ink)
+mark(76,173,"Λ_N",ink)
+box(left,78,anchor-left,32,gold,0.72,4)
+box(left,157,anchor-left,32,gold,0.72,4)
+box(anchor,78,rightA-anchor,32,aqua,0.56,4)
+box(anchor,157,rightN-anchor,32,violet,0.50,4)
+mark((anchor+rightA)/2,52,"Ac",ink)
+mark((anchor+rightN)/2,133,"Cl",ink)
+if(sodium>10){
+dash(left,112,left,155,gold,2)
+}
+if(t>0.04){
+dash(135,119,left,119,gold,2,0.65)
+dash(135,198,left,198,gold,2,0.65)
+}
+dash(rightA,112,rightA,119,muted,1)
+dash(rightA,192,rightA,248,muted,1)
+dash(rightN,191,rightN,248,muted,1)
+arrow(rightN,241,rightA,241,red,3)
+mark((rightA+rightN)/2,266,"−",red)
+meter("上排余量",41+sodium,1,"S·cm²/mol",aqua)
+meter("下排余量",76.4+sodium,1,"S·cm²/mol",violet)

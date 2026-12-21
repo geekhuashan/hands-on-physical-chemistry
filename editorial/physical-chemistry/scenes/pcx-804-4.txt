@@ -1,0 +1,35 @@
+过了η，还剩多少钟形面积？
+向右移起算点
+灰色和蓝色合起来是钟形曲线从零起的总面积。把金色起算线从η等于0移到1，左边划过的部分就从蓝色变灰。剩下的蓝色尾面积除以总面积，便是u，读数从1降到约0.16。
+===画面===
+const eta=t
+const x0=84
+const scale=146
+const axis=230
+const height=153
+const cut=x0+eta*scale
+const p=1/(1+0.3275911*eta)
+const u=min(1,p*(0.254829592+p*(-0.284496736+p*(1.421413741+p*(-1.453152027+p*1.061405429))))*exp(-eta*eta))
+dash(x0,77,566,77,faint,1)
+for(let i=0;i<96;i++){
+const a=3.25*i/96
+const b=3.25*(i+1)/96
+const mid=(a+b)/2
+box(x0+a*scale,axis-height*exp(-mid*mid),(b-a)*scale,height*exp(-mid*mid),muted,0.16)
+const start=max(a,eta)
+const tail=(start+b)/2
+if(start<b){
+box(x0+start*scale,axis-height*exp(-tail*tail),(b-start)*scale,height*exp(-tail*tail),blue,0.48)
+}
+line(x0+a*scale,axis-height*exp(-a*a),x0+b*scale,axis-height*exp(-b*b),ink,2)
+}
+arrow(x0,axis,572,axis,muted,2)
+arrow(x0,axis,x0,43,muted,2)
+line(cut,axis,cut,axis-height*exp(-eta*eta),gold,3)
+dot(cut,axis-height*exp(-eta*eta),5,gold)
+mark(60,44,"g",ink)
+mark(592,230,"ξ",ink)
+mark(58,253,"0",ink)
+mark(cut+10,261,"η",gold)
+meter("起算位置",eta,2,"1",gold)
+meter("尾面积占比",u,2,"1",blue)

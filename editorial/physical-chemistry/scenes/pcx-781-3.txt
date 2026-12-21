@@ -1,0 +1,36 @@
+同样七秒，为何越补越少？
+延长静置时间
+蓝线把后文参数下的缺口u画出来，金点从0.80降到0.20，虚线标出两次减半。每个细时间片都用当时的缺口作分母，所以累加的是相对缩减，得到ln(u/u₀)。它变负，正对应缺口不断减少。
+===画面===
+const T=log(4)/0.10;
+const s=T*t;
+const u=0.8*exp(-0.10*s);
+const X=85+450*t;
+const Y=240-220*u;
+line(85,240,560,240,muted,2)
+line(85,240,85,43,muted,2)
+mark(580,240,"t",muted)
+mark(60,43,"u",muted)
+dash(85,64,535,64,faint,1)
+dash(85,152,535,152,faint,1)
+dash(85,196,535,196,faint,1)
+dash(310,240,310,152,muted,1)
+dash(535,240,535,196,muted,1)
+for(let i=0;i<24;i++){
+const a=T*i/24;
+const b=T*(i+1)/24;
+const x1=85+450*i/24;
+const x2=85+450*(i+1)/24;
+const y1=240-176*exp(-0.10*a);
+const y2=240-176*exp(-0.10*b);
+line(x1,y1,x2,y2,blue,3)
+if(b<=s){
+line(x2,240,x2,y2,aqua,1,0.3)
+line(x1,y1,x2,y1,gold,2,0.8)
+line(x2,y1,x2,y2,red,2,0.8)
+}
+}
+dash(X,240,X,Y,gold,1)
+dot(X,Y,6,gold)
+meter("静置时间",s,1,"s",gold)
+meter("缺口对数",log(u/0.8),3,"",blue)

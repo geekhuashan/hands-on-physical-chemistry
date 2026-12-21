@@ -1,0 +1,80 @@
+冷藏片量出四十毫伏能推算几瓦？
+乙暖2 K正接
+甲暖2 K反接
+夹片测压|两块金属板夹住冷藏片，表笔固定在原处，温差拉大时右图金点沿直线移开。|\Delta V=\mathcal S\Delta T
+开路平衡|高内阻表让电流近零，金箭头所示的电场抵消温差对电荷的驱动，斜率给出塞贝克系数。|\mathcal S=\frac{L_{12}}{TL_{11}}
+同温搬热|两板回到同温后接通电源，用倒易关系把测得的斜率乘绝对温度，再乘电流得到搬热功率。|\dot Q=\Pi I=T\mathcal S I
+假设模块在无磁场和磁有序条件下于300 K附近平衡，两面温差大小为2 K时电压幅值为40 mV，箭头长度经示意放大。
+冷藏盒热电片
+驱动与响应
+先调温再通电
+===画面===
+const polarity=k===0?1:-1, powered=t>=2/3;
+const thermal=ease(t,0,0.36)*(1-ease(t,0.47,2/3)), electrical=ease(t,2/3,0.94);
+const temperature=300, seebeck=0.020, peltier=temperature*seebeck;
+const deltaT=polarity*2*thermal, current=polarity*0.50*electrical;
+const voltage=1000*seebeck*deltaT, heat=peltier*current;
+const drive=powered?current/0.50:deltaT/2, response=powered?heat/3:voltage/40;
+const cx=478, cy=150, px=cx+98*drive, py=cy-83*response;
+const leftTint=polarity>0?blue:red, rightTint=polarity>0?red:blue;
+frame(26,69,150,151,muted,2,0.88,13);
+box(32,77,133,135,blue,0.09,9);
+line(34,86,163,86,ink,2,0.5);
+line(35,94,162,94,muted,2,0.63);
+box(55,119,44,74,aqua,0.73,7);
+oval(77,120,22,6,ink,0.8);
+oval(77,120,12,3,muted,0.8);
+oval(77,190,21,5,aqua,0.8);
+box(61,139,4,33,ink,0.44,2);
+line(108,191,149,191,muted,2,0.55);
+box(166,100,15,85,muted,0.78,3);
+box(213,100,16,85,muted,0.78,3);
+box(166,100,15,85,leftTint,0.84*thermal,3);
+box(213,100,16,85,rightTint,0.84*thermal,3);
+box(181,105,32,75,ink,0.17,2);
+frame(181,105,32,75,ink,1,0.48,2);
+for(let i=0;i<4;i++){
+const yy=111+17*i;
+box(186,yy,8,11,blue,0.79,2);
+box(200,yy,8,11,violet,0.79,2);
+line(194,yy+5,200,yy+5,muted,1,0.65);
+line(229,113+18*i,254,113+18*i,muted,4,0.73);
+}
+line(184,180,184,247,red,2);
+line(184,247,206,247,red,2);
+line(210,180,210,227,muted,2);
+line(210,227,258,227,muted,2);
+line(258,227,258,247,muted,2);
+line(250,247,258,247,muted,2);
+dot(184,182,3,red);
+dot(210,182,3,muted);
+box(206,230,44,34,blue,0.16,6);
+frame(206,230,44,34,muted,2,0.9,6);
+if(powered){
+line(polarity>0?223:233,237,polarity>0?223:233,257,ink,2);
+line(polarity>0?233:223,241,polarity>0?233:223,253,ink,2);
+}else{
+mark(228,247,"V",ink);
+}
+if(thermal>0.001){
+arrow(197-25*deltaT,56,197+25*deltaT,56,gold,3,thermal);
+}
+if(electrical>0.001){
+arrow(197-52*drive,196,197+52*drive,196,aqua,4,electrical);
+}
+for(let i=0;i<5;i++){
+line(380,67+41.5*i,576,67+41.5*i,faint,1,0.65);
+line(380+49*i,67,380+49*i,233,faint,1,0.65);
+}
+arrow(360,150,599,150,muted,1.5);
+arrow(478,249,478,38,muted,1.5);
+mark(603,175,powered?"I":"ΔT",ink);
+mark(503,36,powered?"Q̇":"ΔV",ink);
+line(380,233,576,67,blue,2,0.63);
+ring(478,150,4,ink,1.5);
+dash(px,py,px,cy,gold,1,0.65);
+dash(px,py,cx,py,gold,1,0.65);
+line(cx,cy,px,py,gold,3,0.9);
+dot(px,py,5,gold);
+meter(powered?"电流":"温差",powered?current:deltaT,powered?2:1,powered?"A":"K",blue);
+meter(powered?"搬热功率":"开路电压",powered?heat:voltage,powered?1:0,powered?"W":"mV",blue);

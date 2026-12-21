@@ -1,0 +1,32 @@
+少一份B，为什么有两份帮助？
+缩小平衡差距
+矩形用面积记账，示意总浓度3，青色B的平衡面积到虚线为止。金色缺口对应负的δc_B，同样大小的面积归蓝色A多占。缺口从2缩至1，正向多生成和逆向少消耗都减半，合起来让r从0.060降至0.030，负号正把偏离推向零。
+===画面===
+const elapsed=log(2)*t/0.03;
+const gap=2*exp(-0.03*elapsed);
+const cb=2-gap;
+const extra=0.02*gap;
+const saved=0.01*gap;
+const edge=120+400*cb/3;
+const equilibrium=120+400*2/3;
+box(120,90,400,130,blue,0.16)
+box(120,90,400*cb/3,130,aqua,0.65)
+box(edge,90,equilibrium-edge,130,gold,0.32)
+frame(120,90,400,130,ink,2)
+dash(equilibrium,65,equilibrium,239,muted,2)
+line(edge,80,edge,230,gold,3)
+for(let i=0;i<12;i++){
+const xx=edge+(equilibrium-edge)*(i+0.5)/12;
+line(xx,94,xx,216,gold,1,0.35)
+}
+arrow(edge,118,edge+extra*1800,118,blue,4)
+arrow(edge,188,edge+saved*1800,188,aqua,4)
+line(edge,246,equilibrium,246,gold,2)
+line(edge,239,edge,253,gold,2)
+line(equilibrium,239,equilibrium,253,gold,2)
+mark(75,155,"B",aqua)
+mark(560,155,"A",blue)
+mark(equilibrium,44,"e",muted)
+mark((edge+equilibrium)/2,276,"δc",gold)
+meter("偏离量",-gap,2,"mmol·L⁻¹",gold)
+meter("净速率",extra+saved,3,"mmol·L⁻¹·s⁻¹",blue)

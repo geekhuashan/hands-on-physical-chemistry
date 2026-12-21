@@ -1,0 +1,32 @@
+蓝线在零下，为何还要加？
+向右移停点
+灰框把起点的负高度铺满总进度。蓝线在灰框底边上方，紫色三角形的面积就是要加回的正修正。走满一摩尔时，加回两千焦，自由能变化由负六千焦修正为负四千焦。
+===画面===
+const span=0.10+0.90*t
+const width=412*span
+const end=112+width
+const rise=112*span
+const top=225-rise
+line(112,47,112,232,muted)
+line(112,57,555,57,muted)
+dash(112,225,524,225,faint,2)
+box(112,57,width,168,aqua,0.13)
+for(let i=0;i<100;i++){
+const f=(i+0.5)/100
+const x=112+width*f
+line(x,225-rise*f,x,225,violet,width/100+0.25,0.65)
+}
+frame(112,57,width,168,muted,2)
+line(112,225,end,top,blue,3)
+dot(end,top,5,gold)
+line(112,247,end,247,gold,2)
+line(112,241,112,253,gold,2)
+line(end,241,end,253,gold,2)
+dash(end,top,end+24,top,violet,1)
+dash(end,225,end+24,225,violet,1)
+arrow(end+24,225,end+24,top,violet,2)
+mark(68,111,"ΔᵣG",ink)
+mark(563,76,"ξ",ink)
+mark(112+width/2,271,"Δξ",ink)
+meter("起点乘积",-6*span,2,"kJ",muted)
+meter("加回修正",2*span*span,2,"kJ",violet)

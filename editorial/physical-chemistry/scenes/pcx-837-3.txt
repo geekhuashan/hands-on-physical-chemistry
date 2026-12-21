@@ -1,0 +1,31 @@
+为什么要把三项各自平方？
+拉高箱子
+两条底边各一纳米，三个方向的半波数依次为一、一、二。方块边长表示各方向的半波数除以箱长，面积表示这个比值的平方。箱高翻倍时金块面积剩四分之一，三个面积之和乘以共同系数A就是总能量。
+===画面===
+const h=1+t
+const s=64
+const v=2*s/h
+const base=211
+line(120,base,520,base,muted,2)
+box(137,base-s,s,s,blue,0.23)
+box(259,base-s,s,s,aqua,0.23)
+box(381,base-v,v,v,gold,0.25)
+frame(137,base-s,s,s,blue,2)
+frame(259,base-s,s,s,aqua,2)
+frame(381,base-v,v,v,gold,3)
+for(let i=0;i<3;i++){
+const a=(i+1)/4
+line(137+s*a,base-s,137+s*a,base,blue,1,0.45)
+line(137,base-s*a,137+s,base-s*a,blue,1,0.45)
+line(259+s*a,base-s,259+s*a,base,aqua,1,0.45)
+line(259,base-s*a,259+s,base-s*a,aqua,1,0.45)
+line(381+v*a,base-v,381+v*a,base,gold,1,0.5)
+line(381,base-v*a,381+v,base-v*a,gold,1,0.5)
+}
+mark(230,178,"+",muted)
+mark(352,178,"+",muted)
+mark(169,241,"x",blue)
+mark(291,241,"y",aqua)
+mark(381+v/2,241,"z",gold)
+meter("竖直平方",4/(h*h),2,"nm⁻²",gold)
+meter("三项和",2+4/(h*h),2,"nm⁻²",ink)

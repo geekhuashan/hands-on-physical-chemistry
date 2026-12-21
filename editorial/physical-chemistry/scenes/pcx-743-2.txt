@@ -1,0 +1,31 @@
+滑移面一挪，读哪里？
+外推滑移面
+灰色虚线立在扩散层起点，金线与它相隔δ。剖面示意中，青色水带随滑移面向外延伸，金线两边的水仍连在一起。拖到δ＝2纳米，就在ψ(δ)里把x换成2，读到的ζ约为−7.4毫伏。
+===画面===
+const d = 4*t
+const edge = 219+82*d
+const z = -20*exp(-0.5*d)
+box(48,78,544,147,blue,0.07,12)
+box(49,79,123,145,muted,0.19,10)
+box(172,79,47,145,violet,0.14)
+box(172,79,edge-172,145,aqua,0.24)
+line(172,79,172,224,ink,3)
+for(let i=0;i<8;i++){
+const y = 88+17*i
+line(147,y+12,160,y,muted,1.5,0.55)
+}
+for(let i=0;i<7;i++){
+const y = 100+17*i
+dot(181,y,2.5,violet,0.75)
+}
+frame(48,78,544,147,muted,1.5,12)
+dash(219,62,219,254,muted,2)
+dash(edge,63,edge,255,gold,3)
+line(219,250,edge,250,gold,2)
+line(219,244,219,256,gold,2)
+line(edge,244,edge,256,gold,2)
+mark(219,38,"ψd",muted)
+mark(edge+33,57,"ζ",gold)
+mark((219+edge)/2,274,"δ",gold)
+meter("滑移距离",d,1,"纳米",gold)
+meter("泽塔电势",z,1,"毫伏",gold)

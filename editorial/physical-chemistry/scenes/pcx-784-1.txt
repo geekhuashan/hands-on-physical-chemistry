@@ -1,0 +1,24 @@
+空位和已有结构怎么算净变化？
+增加已有结构
+这是颗粒联系的示意，每格只记一份结构。青格占到λ＝0.5时，空格也占一半。空着的一半乘k_f，已有的一半乘k_b，得到每秒建构和拆散的份额。用蓝色读数减去红色读数，就是式子左边的净变化。
+===画面===
+const fraction=0.1+0.8*t
+const formation=0.006*(1-fraction)
+const breakdown=0.004*fraction
+frame(120,46,400,166,muted,2,1,12)
+for(let i=0;i<20;i++){
+const x=138+38*(i%10)
+const y=68+66*floor(i/10)
+const occupied=clip(20*fraction-i)
+frame(x,y,26,44,faint,2,1,5)
+dot(x+13,y+9,4,muted)
+dot(x+13,y+35,4,muted)
+oval(x+13,y+22,6,13,aqua,occupied)
+}
+arrow(320,244,320+180*formation/0.006,244,blue,4)
+arrow(320,244,320-180*breakdown/0.006,244,red,4)
+mark(320+180*formation/0.006,270,"+",blue)
+mark(320-180*breakdown/0.006,270,"−",red)
+mark(84,128,"λ",aqua)
+meter("建构速率",formation,4,"s⁻¹",blue)
+meter("拆散速率",breakdown,4,"s⁻¹",red)

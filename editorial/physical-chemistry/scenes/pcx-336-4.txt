@@ -1,0 +1,34 @@
+薄圆环为什么用周长乘厚度？
+把圆环削薄
+蓝线标出内半径，右侧长条与圆环同厚，长度等于内周长。环越薄，两者的面积比越接近一。读数以σ²为单位，σ²等于质量、玻尔兹曼常数与绝对温度的乘积。
+===画面===
+const radius=52
+const delta=0.5*pow(0.125,t)
+const thick=radius*delta
+const exact=pi*(2*delta+delta*delta)
+const approx=2*pi*delta
+const strip=2*pi*radius
+ring(112,150,radius+thick/2,gold,thick,0.53)
+ring(112,150,radius,ink,2)
+ring(112,150,radius+thick,gold,2)
+dot(112,150,4,ink)
+arrow(112,150,112,98,blue,3)
+line(112+radius,150,112+radius+thick,150,red,4)
+line(112+radius,144,112+radius,156,red,2)
+line(112+radius+thick,144,112+radius+thick,156,red,2)
+dash(112+radius+thick+5,150,218,150,muted,2)
+arrow(218,150,246,150,muted,2)
+box(284,150-thick/2,strip,thick,gold,0.53)
+frame(284,150-thick/2,strip,thick,gold,2)
+line(274,150-thick/2,274,150+thick/2,red,2)
+line(270,150-thick/2,278,150-thick/2,red,2)
+line(270,150+thick/2,278,150+thick/2,red,2)
+line(284,197,284+strip,197,blue,2)
+line(284,191,284,203,blue,2)
+line(284+strip,191,284+strip,203,blue,2)
+mark(91,124,"r",blue)
+mark(201,121,"dr",red)
+mark(274,111,"dr",red)
+mark(284+strip/2,223,"2πr",blue)
+meter("圆环面积",exact,2,"σ²",gold)
+meter("周长乘厚度",approx,2,"σ²",blue)

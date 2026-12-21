@@ -1,0 +1,40 @@
+系数比为什么要开平方？
+增大阴极系数
+两边的 b 都是60毫伏，合并后有两个 φ/60。把每个 φ/60 当成一条边长的自然对数，两项相加就是方形面积的自然对数。面积 C_c/Cₐ 从4变16，边长只从2变4，所以 jₐ 也只翻倍。
+===画面===
+const ba=60
+const bc=60
+const Ca=2
+const Cc=8+24*t
+const ratio=Cc/Ca
+const phi=log(ratio)/(1/ba+1/bc)
+const side=exp(phi/ba)
+const unit=44
+const size=unit*side
+const left=320-size/2
+const top=141-size/2
+const right=320+size/2
+const bottom=141+size/2
+box(left,top,size,size,gold,0.23)
+for(let i=1;i<4;i++){
+const d=i*unit
+if(d<size){
+line(left+d,top,left+d,bottom,gold,1,0.75)
+line(left,top+d,right,top+d,gold,1,0.75)
+}
+}
+frame(left,top,size,size,gold,2)
+line(left,bottom,right,bottom,blue,4)
+line(left,top,left,bottom,aqua,4)
+line(left,bottom+17,right,bottom+17,blue,2)
+line(left,bottom+11,left,bottom+23,blue,2)
+line(right,bottom+11,right,bottom+23,blue,2)
+line(left-19,top,left-19,bottom,aqua,2)
+line(left-25,top,left-13,top,aqua,2)
+line(left-25,bottom,left-13,bottom,aqua,2)
+mark(320,bottom+40,"eˣ",blue)
+mark(left-52,141,"eˣ",aqua)
+mark(right+61,141,"e²ˣ",ink)
+mark(320,25,"φ/bₐ",muted)
+meter("系数比",ratio,1,"1",gold)
+meter("混合电势",phi,1,"mV",blue)

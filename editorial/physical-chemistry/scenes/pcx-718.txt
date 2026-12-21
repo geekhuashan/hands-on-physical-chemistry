@@ -1,0 +1,76 @@
+催化器升温五十度，成键快几倍？
+350–400 K
+400–450 K
+废气暖壁|废气沿蜂窝孔道向右流动，孔壁渐亮，下方青点示意起初已停在表面的分子。|k(T)=Ae^{-E_a/(RT)}
+倒数标尺|温度升高时，琥珀点沿斜线向左上走，倒数温度的位移乘以负斜率，得到对数增量。|\Delta\ln(k/A)=-\frac{E_a}{R}\Delta(1/T)
+读出倍率|从空心起点读到亮点，把两点的竖直差取指数，就得到每个已吸附分子的成键速率倍率。|k_2/k_1=e^{\Delta\ln(k/A)}
+假设机理和指前因子不变、活化能为每摩尔五十千焦，三百五十升至四百开尔文时倍率约为八点六，金线亮度示意成键快慢。
+蜂窝催化器
+倒温与对数
+逐步暖起孔壁
+===画面===
+const u=ease(t,0,0.93), startTemp=350+50*k, temp=startTemp+50*u;
+const barrier=50000/8.314, inv=1/temp, invStart=1/startTemp;
+const gain=barrier*(invStart-inv), ratio=exp(gain);
+const heat=clip((temp-350)/100), bond=exp(barrier*(1/450-inv));
+const xBase=369, yBase=240, invMin=1/460, invMax=1/345;
+const scaleX=232/(invMax-invMin), scaleY=153/(barrier*(invMax-invMin));
+const px=xBase+(inv-invMin)*scaleX, py=68+barrier*(inv-invMin)*scaleY;
+const sx=xBase+(invStart-invMin)*scaleX, sy=68+barrier*(invStart-invMin)*scaleY;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(321,31,321,269,faint,1,0.6);
+oval(158,165,117,10,faint,0.34);
+box(26,105,51,30,muted,0.45,5);
+box(242,105,47,30,muted,0.45,5);
+box(28,111,257,18,blue,0.14,5);
+box(65,70,190,98,muted,0.32,15);
+frame(65,70,190,98,muted,2,0.92,15);
+box(75,78,170,82,blue,0.19,8);
+box(75,78,170,82,gold,0.07+0.53*heat,8);
+for(let i=0;i<5;i++){
+const channelY=83+15*i;
+box(78,channelY,164,10,faint,0.85,4);
+line(82,channelY+10,238,channelY+10,gold,1,0.23+0.69*heat);
+for(let j=0;j<3;j++){
+const travel=3.2*t+j/3+i*0.14, gasX=85+149*(travel-floor(travel));
+dot(gasX,channelY+5,1.9,aqua,0.78);
+}
+}
+arrow(34,120,59,120,aqua,2,0.9);
+arrow(261,120,283,120,aqua,2,0.9);
+dash(107,152,65,201,muted,1,0.65);
+dash(144,152,252,201,muted,1,0.65);
+frame(53,198,211,69,muted,1,0.68,10);
+box(59,237,199,22,blue,0.23,5);
+box(59,237,199,22,gold,0.09+0.38*heat,5);
+line(60,237,257,237,gold,2,0.22+0.7*heat);
+for(let i=0;i<7;i++){
+const siteX=72+28*i, atomY=220+0.9*sin(30*t+i*1.7);
+dot(siteX,246,5,blue,0.91);
+dash(siteX,atomY+4,siteX,241,muted,1,0.62);
+line(siteX,atomY+4,siteX,241,gold,3,0.95*bond);
+dot(siteX,atomY,4.8,aqua,0.97);
+}
+for(let i=0;i<5;i++){
+const gridY=72+38*i, gridX=402+43*i;
+line(369,gridY,604,gridY,faint,1,0.43);
+line(gridX,54,gridX,240,faint,1,0.43);
+}
+arrow(xBase,yBase,607,yBase,muted,1.5,0.9);
+arrow(xBase,yBase,xBase,49,muted,1.5,0.9);
+mark(377,31,"ln",ink);
+mark(584,261,"1/T",ink);
+line(369,68,601,221,blue,2,0.78);
+dash(sx,sy,sx,yBase,muted,1,0.65);
+dash(px,py,px,yBase,gold,1,0.56);
+dash(xBase,py,px,py,gold,1,0.45);
+line(sx,sy,px,py,aqua,4,0.91);
+if(u>0.02){
+line(sx,sy,px,sy,aqua,1.5,0.72);
+arrow(px,sy,px,py,gold,2,0.84);
+}
+ring(sx,sy,6,ink,1.5,0.88);
+dot(px,py,4.5,gold,1);
+meter("孔壁温度",temp,1,"K",blue);
+meter("成键倍率",ratio,1,"×",gold);

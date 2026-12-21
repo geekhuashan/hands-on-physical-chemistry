@@ -1,0 +1,31 @@
+同样的份额，哪杯越线？
+增加投糖量
+杯下蓝条随投糖量变长，杯内液面保持同一高度。K固定为一万，金点表示平衡时A的残余质量。投糖从10克增至100克，残余从约1毫克增至约10毫克，越过5毫克红线。
+===画面===
+const K=10000
+const sugar=10+90*t
+const mA=1000*sugar/(1+K)
+const end=95+45*mA
+const sample=190*sugar/100
+box(220,76,200,62,aqua,0.27,7)
+line(221,76,419,76,aqua,2)
+frame(220,49,200,89,ink,2,8)
+line(230,92,242,92,muted,1)
+line(230,106,238,106,muted,1)
+line(230,120,242,120,muted,1)
+line(233,143,407,143,muted,2)
+frame(225,159,190,16,blue,1.5,3)
+box(225,159,sample,16,blue,0.75,3)
+line(320,175,320,193,muted,1.5)
+line(320,193,95,193,muted,1.5)
+line(95,193,95,225,muted,1.5)
+line(95,225,545,225,muted,2)
+line(95,219,95,231,muted,1.5)
+line(545,219,545,231,muted,1.5)
+dash(320,205,320,246,red,2)
+line(95,225,end,225,gold,5)
+dot(end,225,7,gold)
+mark(585,225,"mₐ",ink)
+mark(320,267,"5",red)
+meter("投糖量",sugar,1,"g",blue)
+meter("残余质量",mA,3,"mg",gold)

@@ -1,0 +1,69 @@
+---
+title: "照得更亮为什么代替不了换颜色？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-615"
+summary: "窗帘在日光下逐渐褪色，换一盏更亮的灯，却未必能照出同样的变化。"
+tags: ["生活里的物理化学"]
+---
+
+手指挑开窗帘的折边，针脚底下露出一线深紫，外侧已经泛灰。再剪三块同样的紫布来做个对照，看看最亮的那束光能不能让染料迈过同一道门槛。
+
+三块布同温，照射面积和时间相同。一块照原强度的橙光，一块把橙光功率翻倍，第三块换成蓝光，每秒送来的光子数与原强度橙光相同。猜猜橙光加倍后，能量图上每多一颗光子抬高的那一格会不会变大？
+
+<Experiment name="pcx-615" revision="9a683a77072b86e5" />
+
+图里画出了手电照到布边的光波。拖动「推进照射」，布边的入射光点会流过去，右边的金线也会向右延伸。在600纳米橙光加倍和450纳米蓝光恒定光子流之间切换时，盯住金线横走一颗抬高多少。照久了，累计入射能量总会增加，能跟紫线门槛相比的是每颗的增量
+
+## 把波峰当成一把尺
+
+光更强，波峰就挤得更密吗？在布边画一道记号，再沿光的行进方向截出它一秒走过的路程。相邻波峰的间距是波长$\lambda$，用米量。这段路能排下几格波长，记号处一秒就经过几道峰。要算这个次数，就把一秒走多远除以每格多长。
+
+$$
+\nu=\frac{c}{\lambda}
+$$
+
+<StepFigure name="pcx-615-1" revision="476b10ebb1f09d8c" />
+
+$c$是真空光速，约$3.00\times10^8$米每秒，在空气中也可用这个近似。米每秒除以米，得到频率$\nu$，单位是赫兹。换成蓝光，每格缩短，一秒便能通过更多波峰。只调橙光功率，格距照旧。
+
+## 数到一颗，金线抬多高
+
+布边的光点变密，很容易让人以为每颗也更有劲。一次单光子吸收交给染料多少能量，要用频率乘普朗克常数$h$。图上正好能把这一颗单独拎出来看。
+
+$$
+E_\gamma=h\nu=\frac{hc}{\lambda}
+$$
+
+<StepFigure name="pcx-615-2" revision="ac1a26510019d941" />
+
+$h$约为$6.63\times10^{-34}$焦耳秒，乘以每秒的次数，留下焦耳，就是单颗能量$E_\gamma$。用光速除以波长替换频率，波长就在分母里，越短则单颗能量越大。波长和面积固定，功率翻倍意味着每秒到布上的光子翻倍。金线在同样时间内延伸得更远，每一步的高度照旧。
+
+## 紫线每一步都要结账
+
+紫线每颗抬高零点四阿焦，代表染料从指定起始状态到目标状态所需的正能差$\Delta E$。橙光照久了，送来的总能量可以很大，可模型里染料逐颗判定。要找出够用的最长波长，就把上一式的单颗能量和这笔门槛相比。
+
+$$
+E_\gamma\ge\Delta E\ \Rightarrow\ \lambda\le\frac{hc}{\Delta E}
+$$
+
+<StepFigure name="pcx-615-3" revision="7ec86c5e0daf2af0" />
+
+波长为正，两边同乘波长，再除以正的能差，不等号方向照旧。用$hc$除以$4.00\times10^{-19}$焦耳，约得$4.97\times10^{-7}$米，即497纳米。纳米是十亿分之一米。把600纳米写成$6.00\times10^{-7}$米，代入单颗能量式，约得$3.32\times10^{-19}$焦耳。450纳米同样代入，约得$4.42\times10^{-19}$焦耳。蓝线对应的光子够过门槛，橙光加倍也仍差一截。给蓝光和原强度橙光配平的是每秒光子数，靠眼睛调成一样亮配不准。
+
+<figure className="pc-model not-prose"><fieldset><legend>照到镜片上的是哪种光</legend><div className="pc-choices"><label><input name="pc-12-7" className="pc-choice-0" type="radio" value="0" defaultChecked />400 nm</label><label><input name="pc-12-7" className="pc-choice-1" type="radio" value="1" />500 nm</label><label><input name="pc-12-7" className="pc-choice-2" type="radio" value="2" />600 nm</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">单个光子的能量 <strong>3.10 eV</strong></span><span className="pc-now pc-now-1">单个光子的能量 <strong>2.48 eV</strong></span><span className="pc-now pc-now-2">单个光子的能量 <strong>2.07 eV</strong></span></div><div className="pc-row pc-row-0"><span>400 nm</span><span><b style={{width:"100.000%"}} /></span><span>3.10 eV</span></div><div className="pc-row pc-row-1"><span>500 nm</span><span><b style={{width:"80.000%"}} /></span><span>2.48 eV</span></div><div className="pc-row pc-row-2"><span>600 nm</span><span><b style={{width:"66.774%"}} /></span><span>2.07 eV</span></div><figcaption>用 1240 电子伏纳米除以真空波长。波长决定单个光子的能量，吸收多少还要看材料的吸收光谱。</figcaption></figure>
+
+## 布一暖，哪条路变好走了
+
+过了能量门槛，布也未必褪色。染料得吸收这个波段，还得有允许的反应通道。吸收的能量也可能散成热。每吸收一颗光子引发褪色的概率，叫褪色反应的量子产率。
+
+若加倍的橙光把布晒暖，分子与周围交换能量，温度越高，越过反应能垒的机会通常越大。要判断褪色加快是否与升温有关，就把布控在同一温度再比。窗边还有许多波长，染料也可能走别的反应路径，497纳米只管指定起始状态的这一次单光子吸收。关掉手电，把折边翻到窗前，沿着针脚捋一下，那线深紫和外侧的灰仍在同一块布上。
+
+<small>生活里的物理化学　·　615　·　[知识树 · 光子能量与热激活](/topics/physical-chemistry#s-12.7)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§12.7「光化学反应」，第 266–278 页</summary>
+
+先从吸光使分子进入激发态说明光反应的能量来源，再区分初级激发与后续化学或失活。式（12.77）以 I<sub>t</sub>、I₀、厚度 d 和浓度 c 描述吸收，量子产率须注明按分子数、产物数或反应进度计量。接着用雅布伦斯基图串起单重态、三重态、荧光、磷光、内转变、系间窜跃和振动弛豫，再列激发态稳态收支。最后区别光稳态与热平衡，接到感光反应、光量测定和化学发光。
+
+</details>

@@ -1,0 +1,35 @@
+截得更窄，斜率会变吗？
+缩短加碱间隔
+金色三角的横边Δx是加碱量的增量，竖边Δy是κV的增量。横边从0.200缩到0.050毫摩尔，竖边也缩至原来的四分之一。这个近似下图线是直线，增量之比始终为91.0。
+===画面===
+const dx=0.000200-0.000150*t;
+const x0=0.000400;
+const x1=x0+dx;
+const y0=91*x0;
+const y1=91*x1;
+const xa=100+650000*x0;
+const xb=100+650000*x1;
+const ya=245-2500*y0;
+const yb=245-2500*y1;
+line(85,245,565,245,muted,2);
+arrow(565,245,582,245,muted,2);
+line(100,255,100,43,muted,2);
+arrow(100,43,100,29,muted,2);
+mark(599,245,"x",ink);
+mark(65,39,"κV",ink);
+dash(xa,ya,xa,245,faint,1);
+dash(100,ya,xa,ya,faint,1);
+dash(xb,yb,xb,245,faint,1);
+for(let i=0;i<20;i++){
+const u=0.00072*i/20;
+const w=0.00072*(i+1)/20;
+line(100+650000*u,245-227500*u,100+650000*w,245-227500*w,blue,3);
+}
+line(xa,ya,xb,ya,gold,3);
+line(xb,ya,xb,yb,gold,3);
+dot(xa,ya,6,blue);
+dot(xb,yb,7,gold);
+mark((xa+xb)/2,ya+29,"Δx",gold);
+mark(xb+34,(ya+yb)/2+12,"Δy",gold);
+meter("加碱增量",dx*1000,3,"mmol",gold)
+meter("斜率",91,1,"S·cm²/mol",blue)

@@ -1,0 +1,70 @@
+板速一样，蜜层薄一半要多用多少力？
+间隙2 mm
+间隙1 mm
+拉动上板|上板向右滑，下板固定，琥珀色标记越靠近上板就走得越远，箭头显示各层速度。|\dot\gamma=\frac{\Delta v}{h}
+沿线读数|竖虚线从横轴的剪切速率找到金点，再沿横虚线读出应力，蓝线斜率就是黏度。|\tau=\eta\dot\gamma
+算回拉力|把金点对应的应力乘以板面面积，再读右侧拉力，切换间隙可比较同速时的读数。|F=\tau A
+示意放大板间隙，按准稳态近似，忽略上板惯性，假设恒温无晶无气泡蜂蜜黏度为10帕秒，板面积为0.010平方米，2毫米间隙终点拉力为0.20牛。
+平板夹蜂蜜
+应力随剪切变化
+逐步提高板速
+===画面===
+const gap = k === 0 ? 2 : 1;
+const speed = 1 + 3*t;
+const shear = speed/gap, stress = 10*shear, force = 0.010*stress;
+const baseY = 229, topY = baseY-64*gap;
+const travel = 48*(t+1.5*t*t)/2.5, plateX = 32+travel;
+const axisX = 393, axisY = 249, dx = 47, dy = 4.3;
+const pointX = axisX+dx*shear, pointY = axisY-dy*stress;
+const otherShear = k === 0 ? speed : speed/2;
+const otherX = axisX+dx*otherShear, otherY = axisY-dy*10*otherShear;
+const startShear = 1/gap, startX = axisX+dx*startShear, startY = axisY-dy*10*startShear;
+box(99,topY,139,baseY-topY,gold,0.16);
+dash(99,topY+2,99,baseY-2,gold,1,0.45);
+dash(238,topY+2,238,baseY-2,gold,1,0.45);
+for(let i=0;i<6;i++){
+const fraction = i/5, layerY = lerp(baseY,topY,fraction);
+const seedX = 119, tracerX = seedX+travel*fraction, tipX = 172+14*speed*fraction;
+line(101,layerY,236,layerY,gold,1,0.20);
+ring(seedX,layerY,3,gold,1,0.58);
+line(seedX,layerY,tracerX,layerY,gold,2,0.62);
+dot(tracerX,layerY,3.5,gold);
+if(i>0){
+arrow(172,layerY,tipX,layerY,aqua,1.5,0.88);
+}
+}
+frame(32,topY-12,211,12,muted,1.5,3);
+box(plateX,topY-12,211,12,blue,0.88,3);
+line(plateX+8,topY-9,plateX+203,topY-9,ink,1,0.48);
+oval(plateX+166,topY-6,9,2,ink,0.55);
+box(32,baseY,245,14,muted,0.85,3);
+line(35,baseY+3,274,baseY+3,ink,1,0.52);
+line(32,259,277,259,muted,2);
+for(let i=0;i<13;i++){
+const footX = 35+18*i;
+line(footX,265,footX+8,259,muted,1,0.64);
+}
+line(52,topY,52,baseY,muted,1.5);
+line(45,topY,59,topY,muted,1.5);
+line(45,baseY,59,baseY,muted,1.5);
+mark(72,(topY+baseY)/2,"h",ink);
+arrow(plateX+166,topY-28,plateX+166+110*force,topY-28,gold,3);
+arrow(plateX+148,topY-28,plateX+148-110*force,topY-28,violet,3);
+for(let i=0;i<4;i++){
+const gridX = axisX+dx*(i+1), gridY = axisY-dy*10*(i+1);
+line(gridX,axisY,gridX,62,faint,1,0.55); if(i===1){mark(gridX,266,"2",ink);} if(i===3){mark(gridX,266,"4",ink);}
+line(axisX,gridY,596,gridY,faint,1,0.55); if(i===1){mark(370,gridY,"20",ink);} if(i===3){mark(370,gridY,"40",ink);}
+}
+arrow(axisX,axisY,607,axisY,muted,1.5);
+arrow(axisX,axisY,axisX,52,muted,1.5);
+mark(580,285,"γ̇ (s⁻¹)",ink);
+mark(380,38,"τ (Pa)",ink);
+line(axisX,axisY,axisX+4.25*dx,axisY-42.5*dy,blue,2,0.75);
+line(startX,startY,pointX,pointY,aqua,3,0.90);
+dash(pointX,pointY,pointX,axisY,gold,1,0.78);
+dash(axisX,pointY,pointX,pointY,gold,1,0.78);
+ring(startX,startY,3,aqua,1.5,0.85);
+ring(otherX,otherY,5,violet,2,0.85);
+dot(pointX,pointY,5,gold);
+meter("板速",speed,2,"mm/s",blue);
+meter("拉力",force,3,"N",gold);

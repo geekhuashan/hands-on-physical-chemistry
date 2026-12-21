@@ -1,0 +1,31 @@
+哪两段刚好互相抵消？
+增大反向推动
+固定水汽推动b为1，紫箭头表示向右的交叉贡献5b，红箭头从紫箭头尖端向左画出直接贡献4a。拖到a为−1.25时，两段等长，红箭头尖端回到起点，金色净位移归零。
+===画面===
+const a=-0.25-t
+const j1=4*a+5
+const start=145
+const turn=495
+const end=start+70*j1
+line(81,79,559,79,muted,2,0.6)
+line(81,223,559,223,muted,2,0.6)
+arc(turn,135,24,-pi/2,pi/2,muted,2)
+arrow(start,111,turn,111,violet,5)
+arrow(turn,159,end,159,red,5)
+dash(start,119,start,207,muted,1,0.7)
+dash(end,166,end,200,muted,1,0.7)
+dot(start,111,4,ink)
+dot(start,200,5,gold)
+dot(end,159,4,red)
+if(j1>0){
+arrow(start,200,end,200,gold,4)
+}
+for(let i=0;i<6;i++){
+const x=start+70*i
+line(x,218,x,228,muted,1)
+}
+mark(311,52,"5b",violet)
+mark(547,159,"4a",red)
+mark(112,200,"j₁",gold)
+meter("温度推动",a,2,"1",red)
+meter("能量流",j1,2,"1",gold)

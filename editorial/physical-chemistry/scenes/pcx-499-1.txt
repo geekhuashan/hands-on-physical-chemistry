@@ -1,0 +1,29 @@
+为什么时间翻倍，电荷也翻倍？
+延长浸泡
+虚线每隔两小时标出一个等量增量，溶铁电荷每格增加0.72库仑。因为jₚ和A固定，直线斜率jₚA表示每秒累积的电荷。金点可从第2小时滑到第10小时，其中第4小时的电荷恰是第2小时的两倍。
+===画面===
+const hours=2+8*t
+const seconds=3600*hours
+const jp=0.00001
+const A=10
+const q=jp*A*seconds
+const x=96+48*hours
+const y=246-50*q
+for(let i=1;i<6;i++){
+const gx=96+96*i
+const gy=246-36*i
+dash(gx,246,gx,gy,faint,1)
+dash(96,gy,gx,gy,faint,1)
+dot(gx,gy,3,blue,0.55)
+}
+arrow(96,246,603,246,muted,2)
+arrow(96,246,96,42,muted,2)
+line(96,246,576,66,blue,2,0.45)
+line(96,246,x,y,blue,4)
+dash(96,y,x,y,gold,2)
+dash(x,y,x,246,gold,2)
+dot(x,y,7,gold)
+mark(603,269,"t",ink)
+mark(63,47,"q",ink)
+meter("浸泡时间",hours,2,"h",blue)
+meter("溶铁电荷",q,2,"C",gold)

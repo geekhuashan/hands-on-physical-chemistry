@@ -1,0 +1,78 @@
+同样拨一下扇叶，哪杯水能接着供功？
+水温300 K
+水温330 K
+看扇叶|两次都从同样的转速起步，等装置里的齿轮和弹簧每轮复原，再结算扇轴净得的功。|\Delta U=0,\ W_o=Q
+查熵账|水和空气同温时，取走净热会让总熵下降；水较暖时，蓝色箭头显示空气接走一部分热。|\Delta S_{\mathrm{tot}}=-Q/T_0\ge0\quad(T_h=T_0)
+读上限|用水放出的热量和水的初温估算轴功上限，其中 \(Q_h\) 是水放出的热量，\(T_h\) 是水的初温。沿金点的虚线读数，温水降一度时约为三十八焦耳，同温时金点留在原点。|W_o\le Q_h(1-T_0/T_h)
+空气恒为三百开，扇速为示意；百克温水降一度放出四百二十焦耳，按初温估得轴功上限三十八点二焦耳。
+盖杯与风扇
+轴功上限
+松手看扇叶
+===画面===
+const warm=k==1, u=ease(t,0,0.94), bath=300, hot=warm?330:300;
+const q=warm?420*u:0, limit=q*(1-bath/hot);
+const s=min(t/0.86,1), coast=1-s, drive=warm?0.42:0;
+const rpm=60*(drive+(1-drive)*coast*coast);
+const angle=2*pi*18*(drive*t+(1-drive)*0.86*(s-s*s+s*s*s/3));
+const surface=warm?157-3*cos(pi*u):154, liquid=warm?gold:aqua;
+line(27,250,288,250,muted,2);
+line(32,258,282,258,faint,2);
+box(49,139,81,106,blue,0.13,12);
+box(53,surface,73,242-surface,liquid,warm?0.26-0.08*u:0.17,8);
+oval(89.5,surface+2,36.5,5,liquid,0.68);
+frame(49,139,81,106,ink,2,12);
+box(44,132,91,13,blue,0.85,5);
+frame(44,132,91,13,ink,1.5,5);
+line(52,135,126,135,ink,1,0.65);
+for(let i=0;i<6;i++){
+const y=153+13*i;
+line(54,y,i==0?66:62,y,ink,1,0.57);
+}
+box(70,241,42,8,muted,0.44,3);
+line(128,224,150,224,muted,5,0.5);
+line(175,223,206,223,muted,5,0.65);
+line(206,223,206,166,muted,7,0.8);
+box(145,207,34,34,blue,0.36,6);
+frame(145,207,34,34,blue,1.5,6);
+ring(162,224,10,ink,1.5,0.78);
+line(162,224,162+8*cos(angle),224+8*sin(angle),ink,2);
+box(181,240,68,9,muted,0.8,4);
+if(warm){
+const glow=ease(t,0,0.14);
+arrow(132,216,152,216,gold,2,0.9*glow);
+arrow(171,239,195,265,blue,2,0.9*glow);
+arrow(199,215,199,188,gold,2,0.75*glow);
+}
+dot(215,119,61,blue,0.08);
+ring(215,119,61,muted,2,0.88);
+ring(215,119,54,muted,1,0.43);
+for(let i=0;i<3;i++){
+const a=angle+i*2*pi/3, b=a+0.45;
+line(215+9*cos(a),119+9*sin(a),215+29*cos(a),119+29*sin(a),aqua,11,0.82);
+line(215+28*cos(a),119+28*sin(a),215+43*cos(b),119+43*sin(b),aqua,17,0.82);
+dot(215+43*cos(b),119+43*sin(b),8.5,aqua,0.82);
+}
+dot(215,119,10,blue);
+ring(215,119,10,ink,1.5);
+dot(215+6*cos(angle),119+6*sin(angle),2.2,gold);
+const ox=387, oy=235, ex=584, ey=65, px=ox+(ex-ox)*q/420, py=oy-(oy-ey)*limit/(420*(1-300/330));
+for(let i=0;i<5;i++){
+const x=ox+i*(ex-ox)/4, y=oy-i*(oy-ey)/4;
+line(x,ey,x,oy,faint,1,0.58);
+line(ox,y,ex,y,faint,1,0.58);
+}
+arrow(ox,oy,607,oy,muted,1.5);
+arrow(ox,oy,ox,45,muted,1.5);
+mark(599,258,"Q_h",ink);
+mark(365,46,"W_o",ink);
+line(ox,oy,ex,warm?ey:oy,blue,1.5,warm?0.62:0.23);
+if(warm){
+ring(ex,ey,4,blue,1.5,0.82);
+line(ox,oy,px,py,gold,3);
+dash(px,py,px,oy,gold,1,0.62);
+dash(ox,py,px,py,gold,1,0.62);
+}
+ring(ox,oy,8,ink,1,0.63);
+dot(px,py,5,gold);
+meter("扇叶转速",rpm,1,"rpm",blue);
+meter("轴功上限",limit,1,"J",gold);

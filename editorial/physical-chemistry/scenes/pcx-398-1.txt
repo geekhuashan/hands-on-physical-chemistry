@@ -1,0 +1,33 @@
+电势的弯曲怎么从球壳看？
+向外移球壳
+蓝箭头沿电势下降的方向，内侧指进球壳，外侧指出球壳。计入内外球面的面积，流入仍多于流出，所以∇²ψ为正。屏蔽参数固定时，球壳外移让两项归一读数同步减小。
+===画面===
+const x=lerp(0.65,1.85,t)
+const a=x-0.13
+const b=x+0.13
+const inner=58*a
+const outer=58*b
+const g1=6.65*(1+a)*exp(-a)/(a*a)
+const g2=6.65*(1+b)*exp(-b)/(b*b)
+const p=exp(-x)/x
+dash(170,150,482,150,muted,1,0.5)
+ring(320,150,(inner+outer)/2,aqua,outer-inner,0.18)
+ring(320,150,inner,aqua,2)
+ring(320,150,outer,aqua,2)
+dot(320,150,11,gold)
+line(315,150,325,150,ink,1.5)
+line(320,145,320,155,ink,1.5)
+for(let i=0;i<6;i++){
+const angle=pi/6+i*pi/3
+const u=cos(angle)
+const v=sin(angle)
+arrow(320+(inner-g1*0.55)*u,150+(inner-g1*0.55)*v,320+(inner+g1*0.45)*u,150+(inner+g1*0.45)*v,blue,2)
+arrow(320+(outer-g2*0.25)*u,150+(outer-g2*0.25)*v,320+(outer+g2*0.75)*u,150+(outer+g2*0.75)*v,blue,2)
+}
+line(320,150,320+58*x,150,muted,1.5)
+dot(320+58*x,150,4,violet)
+mark(350+58*x,150,"r",ink)
+mark(494,116,"ψ",blue)
+mark(496,184,"∇²ψ",aqua)
+meter("归一电势",p,2,"1",blue)
+meter("归一弯曲",p,2,"1",aqua)

@@ -1,0 +1,74 @@
+同样一滴乙醇，液面会升多少？
+加入0.010摩尔
+加入0.005摩尔
+看液面|乙醇沿细管加入同一杯底液，金色液面离开灰色初线，细管把微小升幅放大。|V=100.000+\Delta V
+看斜率|右侧金点随加料沿蓝线向右上方移动，虚线框的高除以宽就是本次平均贡献。|\Delta V=54.0\Delta n_B+10.0(\Delta n_B)^2
+算贡献|比较两档终点的体积增量再除以加料量，小份加料的商更靠近起点切线斜率。|\frac{\Delta V}{\Delta n_B}=54.0+10.0\Delta n_B
+假设温压和水量固定，底液初始为100.000毫升，加入0.010摩尔时增加0.541毫升，细管升幅为放大示意。
+细管中的液面
+加料与体积
+逐渐加入乙醇
+===画面===
+const u=ease(t,0,0.9), dose=k===0?0.010:0.005, n=dose*u;
+const dv=54*n+10*n*n, q=54+10*n, level=166-80*dv/0.541;
+const px=380+210*n/0.010, py=242-310*dv;
+frame(28,25,258,250,faint,1,1,12);
+box(69,203,176,55,blue,0.18,14);
+box(133,level,48,211-level,blue,0.3);
+frame(67,201,180,59,ink,3,1,16);
+line(67,215,67,204,ink,3);
+line(247,215,247,204,ink,3);
+line(67,204,133,190,ink,3);
+line(247,204,181,190,ink,3);
+line(133,190,133,62,ink,3);
+line(181,190,181,62,ink,3);
+line(127,62,187,62,ink,3);
+line(133,166,181,166,muted,2);
+dash(93,166,128,166,muted,1);
+line(135,level,179,level,gold,4);
+for(let i=0;i<9;i++){
+const yy=86+i*10;
+line(183,yy, i%2===0?197:191,yy,muted,1);
+}
+frame(145,27,24,25,aqua,2,1,4);
+box(149,31,16,16,aqua,0.4,2);
+line(151,52,151,59,aqua,2);
+line(163,52,163,59,aqua,2);
+const fall=(u*7-floor(u*7)), dropY=65+fall*max(8,level-73);
+oval(157,dropY,3,4,aqua,u>0&&u<1?0.9:0);
+arrow(216,152,216,116,aqua,2,0.7);
+dash(184,level,224,level,gold,1);
+for(let i=0;i<20;i++){
+const col=i%5, row=floor(i/5), xx=89+33*col+3*sin(i*2+u*6), yy=213+10*row+2*cos(i+u*6);
+dot(xx,yy,3.5,i%4===0?aqua:blue,0.85);
+}
+for(let i=0;i<4;i++){
+const xx=112+30*i, yy=219+5*sin(i+u*5);
+ring(xx,yy,5,aqua,1,u);
+}
+line(365,242,607,242,muted,2);
+line(380,257,380,35,muted,2);
+mark(605,264,"n",ink);
+mark(363,32,"ΔV",ink);
+for(let i=0;i<4;i++){
+const xx=432.5+52.5*i;
+line(xx,49,xx,242,faint,1);
+}
+for(let i=0;i<4;i++){
+const yy=200-42*i;
+line(380,yy,596,yy,faint,1);
+}
+for(let i=0;i<60;i++){
+const a=0.010*i/60, b=0.010*(i+1)/60;
+line(380+210*a/0.010,242-310*(54*a+10*a*a),380+210*b/0.010,242-310*(54*b+10*b*b),blue,3);
+}
+dash(380,242,590,74.6,violet,2,0.8);
+line(380,242,px,py,gold,3,0.8);
+dash(px,242,px,py,gold,1.5);
+dash(380,py,px,py,gold,1.5);
+dot(380,242,4,ink);
+ring(590,242-310*0.541,5,muted,1);
+ring(485,242-310*0.27025,5,muted,1);
+dot(px,py,6,gold);
+meter("体积增量",dv,5,"mL",gold);
+meter("平均贡献",q,3,"mL/mol",aqua);

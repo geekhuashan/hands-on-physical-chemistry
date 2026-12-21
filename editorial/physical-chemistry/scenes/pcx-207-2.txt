@@ -1,0 +1,35 @@
+小步相加怎么变成对数？
+增加累加终点
+蓝线高度表示水蒸气分压的倒数，青色矩形用左端分压估算每片面积。液侧加压越多，累加终点越靠右。把切片无限细分，面积和趋于末态与初态分压之比的自然对数，再乘RT便得到两侧共同的化学势涨幅。
+===画面===
+const rt=8.314462618*298.15;
+const dp=50000+50000*t;
+const p1=3170;
+const p2=p1*exp(18e-6*dp/rt);
+const pend=p1*exp(1.8/rt);
+const xe=90+450*(p2-p1)/(pend-p1);
+const dx=(p2-p1)/16;
+line(70,245,575,245,muted,2);
+line(90,260,90,45,muted,2);
+dash(90,85,540,85,faint,1);
+dash(540,85,540,245,muted,1);
+for(let i=0;i<16;i++){
+const p=p1+i*dx;
+const x=90+450*(p-p1)/(pend-p1);
+const w=450*dx/(pend-p1);
+const h=160*p1/p;
+box(x,245-h,w,h,aqua,0.15);
+frame(x,245-h,w,h,aqua,1,0.55);
+}
+for(let i=0;i<40;i++){
+const pa=p1+(pend-p1)*i/40;
+const pb=p1+(pend-p1)*(i+1)/40;
+line(90+450*i/40,245-160*p1/pa,90+450*(i+1)/40,245-160*p1/pb,blue,3);
+}
+dash(xe,245-160*p1/p2,xe,245,gold,2);
+dot(xe,245-160*p1/p2,5,gold);
+mark(47,55,"倒数",blue);
+mark(595,245,"p_w",ink);
+mark(90,280,"p₁",muted);
+meter("液侧加压",dp/1000,0,"kPa",gold);
+meter("累计涨幅",rt*log(p2/p1),2,"J/mol",blue);

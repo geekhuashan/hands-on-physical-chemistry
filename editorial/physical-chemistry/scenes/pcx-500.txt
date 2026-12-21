@@ -1,0 +1,76 @@
+水槽小坑里的水能酸到几级？
+浓度1毫摩每升
+浓度100毫摩每升
+坑里留水|沿水槽凹点往下看，坑口窄，若金属溶出快过流失，坑液里的金属总浓度就会上升。|c_M\uparrow
+成对水解|青色坑液随酸化转为琥珀色，每生成一个羟基金属离子，就放出一个氢离子。|K_h=\frac{x^2}{c^\circ(c_M-x)}
+读出酸度|水解只消耗少量金属，用总浓度代替剩余浓度，再开方取负对数，沿金点读酸度。|\mathrm{pH}\simeq-\tfrac12\lg(K_hc_M/c^\circ)
+示意把固定体积的坑液逐次按封闭理想溶液算首步水解，取常数十的负八次方，高浓度终点的酸度约为四点五。
+水槽凹点
+浓度与酸度
+增加坑内金属
+===画面===
+const endC=k===0?0.001:0.1, startC=0.0001, kh=1e-8, u=ease(t,0,0.94), f=u*u;
+const c=lerp(startC,endC,f), h=2*kh*c/(sqrt(kh*kh+4*kh*c)+kh), ph=-log10(h), acid=clip((6-ph)/1.5);
+const cx=160, yTop=125, depth=110;
+line(321,34,321,266,faint,1,0.55);
+line(28,62,49,62,muted,6);
+line(49,62,65,106,muted,6);
+line(65,106,87,124,muted,6);
+line(233,124,255,106,muted,6);
+line(255,106,271,62,muted,6);
+line(271,62,290,62,muted,6);
+line(30,56,47,56,ink,1,0.55);
+line(273,56,289,56,ink,1,0.55);
+box(82,125,156,125,muted,0.25,9);
+box(90,130,140,113,blue,0.13,6);
+for(let i=0;i<70;i++){
+const v=i/70, yy=yTop+depth*v, w=13*(1-v)+38*pow(sin(pi*v),0.65);
+line(84,yy,cx-w,yy,muted,2,0.55);
+line(cx+w,yy,236,yy,muted,2,0.55);
+line(cx-w+1,yy,cx+w-1,yy,aqua,2,0.34+0.27*v);
+line(cx-w+1,yy,cx+w-1,yy,gold,2,acid*(0.28+0.61*v));
+}
+for(let i=0;i<44;i++){
+const a=i/44, b=(i+1)/44, wa=13*(1-a)+38*pow(sin(pi*a),0.65), wb=13*(1-b)+38*pow(max(0,sin(pi*b)),0.65);
+line(cx-wa,yTop+depth*a,cx-wb,yTop+depth*b,ink,1.25,0.69);
+line(cx+wa,yTop+depth*a,cx+wb,yTop+depth*b,ink,1.25,0.69);
+}
+line(87,124,147,124,aqua,2,0.82);
+line(173,124,233,124,aqua,2,0.82);
+oval(cx,125,12,2.1,aqua,0.85);
+line(153,124,164,124,ink,1,0.8);
+line(93,245,227,245,muted,1,0.58);
+dash(83,102,141,102,muted,1,0.28);
+dash(179,102,237,102,muted,1,0.28);
+const plume=0.5+0.5*sin(4*pi*u);
+arrow(130,191,145+3*plume,181-3*plume,blue,2.4,0.55+0.4*u);
+arrow(190,191,175-3*plume,181-3*plume,blue,2.4,0.55+0.4*u);
+arrow(160,218,160,199-3*plume,gold,2.4,0.36+0.57*acid);
+arrow(160,119,160,99-3*plume,aqua,1.6,0.5);
+const gx=383, gy=248, gw=211, gh=190, py=gy-gh*(ph-4.4)/1.7, px=gx+gw*f;
+for(let i=0;i<5;i++){
+const dx=gx+gw*i/4, dy=gy-gh*i/4;
+line(dx,gy-gh,dx,gy,faint,1,0.48);
+line(gx,dy,gx+gw,dy,faint,1,0.48);
+}
+arrow(gx,gy,609,gy,muted,1.6);
+arrow(gx,gy,gx,45,muted,1.6);
+mark(604,270,"c",ink);
+mark(376,28,"pH",ink);
+for(let i=0;i<84;i++){
+const a=pow(i/84,2), b=pow((i+1)/84,2), ca=lerp(startC,endC,a), cb=lerp(startC,endC,b);
+const ha=2*kh*ca/(sqrt(kh*kh+4*kh*ca)+kh), hb=2*kh*cb/(sqrt(kh*kh+4*kh*cb)+kh), ya=gy-gh*(-log10(ha)-4.4)/1.7, yb=gy-gh*(-log10(hb)-4.4)/1.7;
+line(gx+gw*a,ya,gx+gw*b,yb,blue,2,0.52);
+if(a<f){
+const j=min(b,f), cj=lerp(startC,endC,j), hj=2*kh*cj/(sqrt(kh*kh+4*kh*cj)+kh);
+line(gx+gw*a,ya,gx+gw*j,gy-gh*(-log10(hj)-4.4)/1.7,aqua,3,0.94);
+}
+}
+const h0=2*kh*startC/(sqrt(kh*kh+4*kh*startC)+kh), y0=gy-gh*(-log10(h0)-4.4)/1.7;
+dash(gx,py,px,py,gold,1,0.53);
+dash(px,py,px,gy,gold,1,0.53);
+ring(gx,y0,4,ink,1.4,0.86);
+ring(px,py,9,gold,1.2,0.5);
+dot(px,py,4.7,gold);
+meter("金属浓度",1000*c,2,"mmol/L",blue);
+meter("坑液酸度",ph,2,"pH",gold);

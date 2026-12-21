@@ -1,0 +1,79 @@
+同样铺开十平方厘米，哪组更费力？
+40与25毫牛每米
+45与25毫牛每米
+两层相接|浅槽中青色富油层浮在蓝色富水层上，琥珀细边向右拉出新的接触面。|\mathrm dA=L\,\mathrm dx
+张力差值|两层先在同温下互相饱和，再用各自对空气的表面张力之差的绝对值，估算右图横线的高度。|\gamma_{12}\approx\lvert\gamma_1-\gamma_2\rvert
+累加做功|右图每一窄条的宽是新增面积，高是估算的界面张力，合起来的阴影就是自由能增量。|\Delta G_{12}\approx\lvert\gamma_1-\gamma_2\rvert\Delta A
+假设恒温恒压下缓慢拉边，只计液液界面功，第一组铺开十平方厘米约需十五微焦，槽的尺寸为示意。
+双层液体浅槽
+张力与新增面积
+缓慢拉开细边
+===画面===
+const progress=ease(t,0,0.94), tension=k===0?15:20, otherTension=k===0?20:15, area=10*progress;
+const start=119, moving=start+110*progress, shift=40, topY=86, seamY=130, bottomY=190, slant=29;
+const x0=381, y0=249, plotWidth=209, currentX=x0+plotWidth*progress, level=y0-7.6*tension, otherLevel=y0-7.6*otherTension;
+box(20,18,274,264,faint,0.10,16);
+box(348,18,272,264,faint,0.10,16);
+line(47,219,274,219,muted,2,0.38);
+line(47,87,274,87,muted,2,0.38);
+for(let i=0;i<12;i++){
+const tick=start+10*i;
+line(tick,219,tick,225+(i%5===0?5:0),muted,1.25,0.7);
+}
+for(let i=0;i<32;i++){
+const fraction=(i+0.5)/32, offset=shift*fraction, rise=slant*fraction;
+line(47+offset,bottomY-rise,moving+offset,bottomY-rise,blue,2,0.22);
+line(47+offset,topY-rise,moving+offset,topY-rise,aqua,2,0.28);
+line(47+offset,seamY-rise,start+offset,seamY-rise,ink,1.6,0.30);
+if(moving>start){
+line(start+offset,seamY-rise,moving+offset,seamY-rise,aqua,1.6,0.85);
+}
+}
+for(let i=0;i<22;i++){
+const offset=(i+0.5)*(moving-47)/22;
+line(47+offset,seamY,47+offset,bottomY,blue,(moving-47)/22+0.5,0.29);
+line(47+offset,topY,47+offset,seamY,aqua,(moving-47)/22+0.5,0.21);
+}
+for(let i=0;i<18;i++){
+const fraction=(i+0.5)/18, wallX=moving+shift*fraction, rise=slant*fraction;
+line(wallX,seamY-rise,wallX,bottomY-rise,blue,2.7,0.38);
+line(wallX,topY-rise,wallX,seamY-rise,aqua,2.7,0.30);
+}
+line(47,topY,87,topY-slant,muted,2.5,0.9);
+line(87,topY-slant,moving+shift,topY-slant,muted,2,0.8);
+line(47,topY,47,bottomY,muted,3);
+line(47,bottomY,moving,bottomY,blue,2.5,0.9);
+line(moving,bottomY,moving+shift,bottomY-slant,blue,2.5,0.9);
+line(moving+shift,topY-slant,moving+shift,bottomY-slant,muted,2,0.85);
+line(47,topY,moving,topY,ink,2,0.7);
+line(moving,topY,moving+shift,topY-slant,ink,2,0.7);
+line(47,seamY,moving,seamY,aqua,2.4,0.95);
+dash(start,seamY,start+shift,seamY-slant,ink,1.5,0.60);
+line(moving,topY,moving,bottomY,muted,2.5,0.9);
+line(moving,seamY,moving+shift,seamY-slant,gold,4);
+dot(moving,seamY,4.5,gold);
+arrow(moving+4,203,moving+22,203,gold,2);
+dot(moving,219,4,gold);
+for(let i=0;i<6;i++){
+const gridX=x0+i*plotWidth/5;
+line(gridX,43,gridX,y0,faint,1,0.48);
+}
+for(let i=0;i<6;i++){
+const gridY=y0-i*38;
+line(x0,gridY,601,gridY,faint,1,0.48);
+}
+if(progress>0){
+box(x0,level,currentX-x0,y0-level,aqua,0.25);
+box(max(x0,currentX-8),level,min(8,currentX-x0),y0-level,gold,0.36);
+}
+dash(x0,otherLevel,590,otherLevel,violet,1.5,0.65);
+line(x0,level,590,level,aqua,2,0.48);
+line(x0,level,currentX,level,aqua,3);
+arrow(x0,y0,606,y0,muted,2);
+arrow(x0,y0,x0,39,muted,2);
+dash(currentX,level,currentX,y0,gold,1.5,0.9);
+dot(currentX,level,5,gold);
+mark(365,53,"γ",ink);
+mark(600,267,"ΔA",ink);
+meter("新增面积",area,1,"cm²",blue);
+meter("自由能增量",tension*area/10,1,"μJ",aqua);

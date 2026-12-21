@@ -1,0 +1,37 @@
+负号把力转向哪边？
+改变核间距
+示意图用蓝圆表示两个原子核，灰端点标出稳定间距R₀，金线量当前的R。拉到灰端点外，正的R−R₀乘上−k给右核一个向左的F。压到灰端点内，距离差变负，红箭头就改向外推。
+===画面===
+const q = 2*t-1;
+const span = 135+62*q;
+const u = 320-span;
+const v = 320+span;
+const f = -q;
+const shaft = 58*abs(q);
+const opacity = min(1,abs(q)*10);
+dash(185,70,455,70,muted,1.5);
+line(185,62,185,78,muted,2);
+line(455,62,455,78,muted,2);
+dash(185,83,185,211,muted,1,0.4);
+dash(455,83,455,211,muted,1,0.4);
+line(u,150,u,227,muted,1,0.55);
+line(v,150,v,227,muted,1,0.55);
+dot(u,150,24,blue,0.20);
+dot(v,150,24,blue,0.20);
+ring(u,150,17,blue,2);
+ring(v,150,17,blue,2);
+dot(u,150,8,blue);
+dot(v,150,8,blue);
+if(abs(q)>0.001){
+const side = sign(q);
+arrow(u+25*side,150,u+(25+shaft)*side,150,red,3,opacity);
+arrow(v-25*side,150,v-(25+shaft)*side,150,red,3,opacity);
+}
+line(u,227,v,227,gold,3);
+line(u,219,u,235,gold,2);
+line(v,219,v,235,gold,2);
+mark(320,44,"R₀",muted);
+mark(320,254,"R",gold);
+mark(v,112,"F",red);
+meter("距离偏移",q,2,"归一化",gold);
+meter("右核力",f+0,2,"归一化",red);

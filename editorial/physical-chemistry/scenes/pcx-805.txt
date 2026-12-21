@@ -1,0 +1,68 @@
+同样凉的土豆皮下能差几度？
+静置 h=10
+吹风 h=30
+摸皮|看盘中土豆的青绿表皮逐渐降温，金色探针尖指向中心，皮温读数一路降到三十五度。|q_{\rm out}=h(T_s-T_a)
+算温差|热沿剖面从中心传向表皮，再由气流带走。把两笔热通量配平，用平均坡度粗估中心比皮热多少。|T_c-T_s\sim\frac{hL}{\lambda}(T_s-T_a)
+比中心|沿斜线向左追到皮比空气高十五度的位置，也就是皮温三十五度。两种状态的落点高低不同，纵坐标就是中心比表皮多出的温差。|\left.\Delta T\right\rvert_{T_s=35\,^\circ{\rm C}}\sim15\,{\rm K}\cdot\mathrm{Bi}
+假设中心离皮三厘米、室温二十度并忽略蒸发，用平均坡度示意估算，皮温三十五度时吹风那颗中心约比皮高二十二点五度。
+盘中土豆剖面
+中心与皮温差
+等表皮变凉
+===画面===
+const u=ease(t,0,0.94), bi=k===0?0.5:1.5, ts=44-9*u, excess=ts-20, gap=bi*excess;
+const ox=382, oy=248, sx=8.1, sy=5.25, px=ox+sx*excess, py=oy-sy*gap;
+box(0,0,640,300,faint,1);
+line(320,23,320,277,faint,1,0.5);
+oval(153,246,123,20,blue,0.13);
+oval(153,239,123,20,muted,0.62);
+oval(153,235,115,15,ink,0.14);
+oval(153,235,96,10,faint,0.65);
+oval(142,147,107,85,"#806044",1);
+oval(142,142,103,80,"#bf9361",1);
+oval(142,142,97,74,aqua,0.37+0.25*u);
+for(let i=0;i<25;i++){
+const f=i/25, a=1-0.89*f;
+oval(142,142,94*a,71*a,gold,(0.018+0.05*f)*(0.48+gap/45));
+}
+for(let i=0;i<14;i++){
+const a=2*pi*i/14, r=0.73+0.13*sin(5*i);
+oval(142+102*r*cos(a),142+80*r*sin(a),2.4,1.5,"#815c41",0.7);
+}
+dash(142,142,239,142,ink,1,0.47);
+line(92,35,142,142,muted,4);
+line(92,35,142,142,ink,1.4);
+box(80,26,15,22,blue,0.95,4);
+dot(142,142,5,gold);
+dot(239,142,4,aqua);
+ring(239,142,7,aqua,1,0.58);
+arrow(157,142,183+gap*0.85,142,gold,2,0.85);
+arrow(245,142,258+gap*0.66,142,aqua,2,0.86);
+for(let i=0;i<5;i++){
+const a=-1.12+i*0.56, travel=4+10*(0.5+0.5*sin(2*pi*(t*(k===0?2:5)+i/5)));
+const x=142+(105+travel)*cos(a), y=142+(82+travel)*sin(a), n=7+gap*0.32;
+line(x,y,x+n*cos(a),y+n*sin(a),aqua,1.6,k===0?0.51:0.84);
+}
+for(let i=1;i<6;i++){
+line(ox+i*36,42,ox+i*36,oy,faint,1,0.6);
+}
+for(let i=1;i<7;i++){
+line(ox,oy-i*30,603,oy-i*30,faint,1,0.6);
+}
+arrow(ox,oy,607,oy,muted,1.7);
+arrow(ox,oy,ox,32,muted,1.7);
+mark(500,268,"θ = Tₛ − Tₐ (K)",ink);
+mark(358,48,"ΔT",ink);
+dash(ox+15*sx,oy,ox+15*sx,oy-22.5*sy,muted,1,0.55);
+line(ox,oy,ox+24*sx,oy-12*sy,k===0?blue:violet,2,k===0?0.85:0.48);
+line(ox,oy,ox+24*sx,oy-36*sy,k===1?blue:violet,2,k===1?0.85:0.48);
+line(ox+24*sx,oy-sy*24*bi,px,py,gold,3,0.9);
+ring(ox+24*sx,oy-sy*24*bi,5,blue,1.6);
+ring(ox+15*sx,oy-7.5*sy,4,k===0?blue:violet,1.5);
+ring(ox+15*sx,oy-22.5*sy,4,k===1?blue:violet,1.5);
+dash(px,py,px,oy,gold,1,0.68);
+dash(ox,py,px,py,gold,1,0.68);
+dot(px,oy,3,gold);
+dot(ox,py,3,gold);
+dot(px,py,6,gold);
+meter("表皮温度",ts,1,"°C",blue);
+meter("中心比皮热",gap,1,"K",blue);

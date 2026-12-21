@@ -1,0 +1,33 @@
+为什么拉力要乘二？
+加长接触杆
+蓝色和青绿色边缘各代表一个液面，两支箭头都沿膜向左拉。按算例取同一个γ，把杆长l从4厘米增到8厘米，每一面的拉力就从1毫牛增到2毫牛。两股力同向相加，所以测力计上的F也翻倍。
+===画面===
+const l = lerp(4,8,t)
+const span = 15*l
+const top = 142-span/2
+const bottom = 142+span/2
+const x = 392
+const skew = 0.65*span
+const pull = 11*l
+box(117,top,x-117,span,blue,0.12)
+box(117,top+22,x-117,span,aqua,0.10)
+line(117,top,x+skew+42,top,muted,3)
+line(117,bottom,x+skew+42,bottom,muted,3)
+line(117,top,117,bottom+22,ink,5)
+line(117,top+22,x,top+22,blue,2)
+line(117,bottom+22,x,bottom+22,aqua,2)
+line(x,top,x,bottom+22,ink,10)
+line(x-5,top,x-5,bottom,blue,3)
+line(x+5,top+22,x+5,bottom+22,aqua,3)
+dot(x,top,5,ink)
+dot(x,bottom,5,ink)
+dash(94,top,114,top,muted,1)
+dash(94,bottom,114,bottom,muted,1)
+line(94,top,94,bottom,muted,2)
+mark(76,142,"l",ink)
+arrow(x-8,top+span*0.32,x-8-pull,top+span*0.32,blue,4)
+arrow(x-8,top+span*0.74,x-8-pull,top+span*0.74,aqua,4)
+arrow(x+10,142,x+10+2*pull,142,gold,4)
+mark(x+26+2*pull,142,"F",ink)
+meter("接触杆长",l,1,"cm",blue)
+meter("测力计",0.5*l,2,"mN",gold)

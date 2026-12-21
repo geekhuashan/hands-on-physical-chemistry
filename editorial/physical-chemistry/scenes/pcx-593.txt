@@ -1,0 +1,70 @@
+同样的门槛，为何一瓶蓝色褪得快？
+活化熵−40
+活化熵−60
+看褪色|拖动时间看两瓶从同样深蓝开始褪色，金色瓶框选中当前条件，右图圆点同步下降。|f(\tau)=e^{-k\tau}
+拆乘数|两条曲线共用相同焓门槛，切换金框只改变活化熵，越负的条件留下越多蓝色。|A=\frac{e k_BT}{h}e^{\Delta S^\ddagger/R}
+读一秒|圆点走到一秒时，快瓶约剩两成，慢瓶近九成；熵减少二十使速率降至约十一分之一。|\frac{k_{-60}}{k_{-40}}=e^{-20/8.314}\approx0.090
+假设两瓶均为298开尔文、透射系数为1，活化焓均为60.0千焦每摩尔；瓶中色深示意剩余比例，快瓶一秒约剩21%。
+同温褪色瓶
+剩余比例轨迹
+推进褪色时间
+===画面===
+const u=ease(t,0,0.9), tau=u, temp=298, gas=8.314;
+const fast=2.08366e10*temp*exp(-40/gas-60000/(gas*temp)), slow=2.08366e10*temp*exp(-60/gas-60000/(gas*temp));
+const rate=k===0?fast:slow, leftF=exp(-fast*tau), rightF=exp(-slow*tau), fraction=exp(-rate*tau);
+const px=375+230*tau, py=245-185*fraction;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.08,18);
+box(40,244,236,12,ink,0.12,5);
+box(47,62,98,182,ink,0.06,15);
+box(169,62,98,182,ink,0.06,15);
+box(55,112,82,122,blue,0.07+0.78*leftF,8);
+box(177,112,82,122,blue,0.07+0.78*rightF,8);
+oval(96,112,41,6,blue,0.12+0.65*leftF);
+oval(218,112,41,6,blue,0.12+0.65*rightF);
+line(55,112,137,112,aqua,2,0.35);
+line(177,112,259,112,aqua,2,0.35);
+frame(47,62,98,182,muted,2,0.9,15);
+frame(169,62,98,182,muted,2,0.9,15);
+box(70,42,52,25,ink,0.07,4);
+box(192,42,52,25,ink,0.07,4);
+frame(70,42,52,25,muted,2,1,4);
+frame(192,42,52,25,muted,2,1,4);
+box(67,32,58,15,muted,0.9,4);
+box(189,32,58,15,muted,0.9,4);
+line(57,76,57,100,ink,3,0.65);
+line(179,76,179,100,ink,3,0.65);
+line(57,124,57,218,ink,3,0.18);
+line(179,124,179,218,ink,3,0.18);
+for(let i=0;i<5;i++){
+const yy=132+i*20;
+line(127,yy,136,yy,ink,1,0.45);
+line(249,yy,258,yy,ink,1,0.45);
+}
+frame(k===0?42:164,26,108,224,gold,2,0.9,17);
+line(375,60,605,60,faint,1,0.7);
+line(375,152.5,605,152.5,faint,1,0.7);
+line(490,50,490,245,faint,1,0.6);
+arrow(375,245,612,245,muted,2);
+arrow(375,245,375,43,muted,2);
+mark(610,267,"τ",ink);
+mark(362,34,"f",ink);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, xa=375+230*a, xb=375+230*b;
+line(xa,245-185*exp(-fast*a),xb,245-185*exp(-fast*b),blue,2.5,0.65);
+line(xa,245-185*exp(-slow*a),xb,245-185*exp(-slow*b),aqua,2.5,0.65);
+const end=min(b,tau), start=min(a,tau);
+line(375+230*start,245-185*exp(-rate*start),375+230*end,245-185*exp(-rate*end),gold,3.5);
+}
+box(max(375,px-3),py,6,max(0.1,245-py),gold,0.12,2);
+dash(px,py,px,245,gold,1.5,0.8);
+dash(375,py,px,py,gold,1.5,0.65);
+ring(375,60,4,ink,2,0.8);
+dot(605,245-185*exp(-fast),3,blue);
+dot(605,245-185*exp(-slow),3,aqua);
+const ta=max(0,tau-0.09), tb=min(1,tau+0.09);
+line(375+230*ta,py+185*rate*fraction*(ta-tau),375+230*tb,py+185*rate*fraction*(tb-tau),ink,2,0.8);
+ring(px,py,8,gold,2,0.25);
+dot(px,py,4.5,gold);
+meter("经过时间",tau,2,"s",gold);
+meter("剩余比例",100*fraction,1,"%",k===0?blue:aqua);

@@ -1,0 +1,39 @@
+水什么时候停止净流入？
+提高袋内压强
+左侧是纯水，袋内水的摩尔分数固定为0.99。压差升到平衡值的一半时，升压只补回混合造成的一半化学势降幅，红箭头仍指向袋内。两侧水的化学势相等时，净流入停止，水分子仍可双向穿膜。
+===画面===
+const rt=8.314*298
+const vw=0.000018
+const xw=0.99
+const piEq=-rt*log(xw)/vw
+const dp=t*piEq
+const dmu=vw*dp+rt*log(xw)
+box(65,72,445,153,aqua,0.1,12)
+frame(65,72,445,153,muted,2,1,12)
+line(510,86,510,211,gold,6)
+dash(304,74,304,223,muted,4)
+arc(416,111,14,0,pi,violet,3)
+arc(444,111,14,pi,2*pi,violet,3)
+arc(405,197,12,pi,2*pi,violet,3)
+arc(429,197,12,0,pi,violet,3)
+for(let i=0;i<12;i++){
+const x=89+44*(i-6*floor(i/6))+101*floor(i/6)
+const y=95+102*(i-2*floor(i/2))
+dot(x,y,3,aqua,0.55)
+}
+dash(249,130,359,130,blue,1,0.45)
+dash(249,166,359,166,blue,1,0.45)
+arrow(250,130,358,130,blue,2,0.5)
+arrow(358,166,250,166,blue,2,0.5)
+dot(lerp(250,358,t),130,6,blue)
+dot(lerp(358,250,t),166,6,blue)
+if(t>0){
+arrow(513+85*t,149,513,149,gold,3)
+}
+if(t<1){
+arrow(304-60*(1-t),253,304+60*(1-t),253,red,3,1-t)
+}
+mark(171,44,"p",ink)
+mark(528,44,"p+Π",ink)
+meter("内外压差",dp,0,"Pa",gold)
+meter("内外势差",dmu,1,"J/mol",blue)

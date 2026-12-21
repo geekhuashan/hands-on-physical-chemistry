@@ -1,0 +1,31 @@
+对数加两次，面积怎么变？
+逐边缩短
+把灰框的面积当作1。示意中第一次加 ln Kᵥ，青色面积随宽缩成0.0317倍。第二次加同一项，面积又随高乘0.0317，最后只剩约0.00100。两次相加取指数后，就是同一个因子乘两次。
+===画面===
+const factor = 3.17/100
+const first = min(2*t,1)
+const second = max(2*t-1,0)
+const logRatio = (first+second)*log(factor)
+const width = 416*exp(first*log(factor))
+const height = 146*exp(second*log(factor))
+const x = 118
+const y = 77
+box(x,y,416,146,muted,0.07)
+frame(x,y,416,146,muted,2,0.85)
+box(x,y,width,height,aqua,0.58)
+frame(x,y,width,height,aqua,2)
+dash(x+416*factor,y,x+416*factor,y+146,gold,1.5,0.9)
+dash(x,y+146*factor,x+416,y+146*factor,gold,1.5,0.9)
+line(x+width,y+height,x+width,242,aqua,1.5,0.75)
+line(x-22,y+height,x,y+height,aqua,1.5,0.75)
+line(x-22,y,x-22,y+height,aqua,2)
+line(x-27,y,x-17,y,aqua,2)
+line(x-27,y+height,x-17,y+height,aqua,2)
+line(x,242,x+width,242,aqua,2)
+line(x,237,x,247,aqua,2)
+line(x+width,237,x+width,247,aqua,2)
+mark(326,45,"1",muted)
+mark(60,150,"Kᵥ",gold)
+mark(326,268,"Kᵥ",gold)
+meter("对数变化",logRatio,3,"",violet)
+meter("剩余面积比",exp(logRatio),5,"",aqua)

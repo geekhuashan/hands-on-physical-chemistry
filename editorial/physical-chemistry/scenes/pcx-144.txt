@@ -1,0 +1,80 @@
+初始误差缩小十倍，预报能多撑几天？
+误差 0.001
+误差 0.0001
+两份预报|拨动预报日期，手机示意图上蓝色锋面随时间移动，琥珀锋面从旁边出发并逐渐拉开距离。|\delta(0)=\delta_0
+每天翻倍|看右侧琥珀点沿曲线上升，横轴每前进一天，点到横轴的竖直距离就翻一倍。|\delta=\delta_0\,2^t
+碰到上限|看曲线与红线交会处向下投到时间轴，用容许误差除以初始误差，再取以二为底的对数便得到天数。|t_p=\log_2(\eta/\delta_0)
+假设无量纲误差在碰线前每天翻倍，手机上的锋面间距按比例放大示意，误差从零点零零一涨到零点零一六需四天。
+手机预报图
+误差增长曲线
+拨动预报日期
+===画面===
+const initial = k === 0 ? 0.001 : 0.0001, limit = 0.016, rate = log(2);
+const horizon = log(limit / initial) / rate, otherHorizon = log(limit / (k === 0 ? 0.0001 : 0.001)) / rate;
+const u = ease(t,0,0.94), days = horizon * u, error = initial * exp(rate * days);
+const originX = 390, originY = 248, dayScale = 25, errorScale = 10625;
+const capY = originY - limit * errorScale, pointX = originX + days * dayScale, pointY = originY - error * errorScale;
+const endX = originX + horizon * dayScale, otherX = originX + otherHorizon * dayScale;
+const front = 119 + 13 * sin(days * 0.29), gap = error * 3720;
+box(48,19,222,262,faint,0.24,23);
+frame(48,19,222,262,muted,2,0.94,23);
+line(138,32,180,32,muted,3,0.72);
+box(62,45,194,211,blue,0.09,12);
+frame(62,45,194,211,blue,1,0.42,12);
+line(142,269,176,269,ink,3,0.69);
+dot(92,76,10,gold,0.84);
+for(let i=0;i<8;i++){
+const angle = i * pi / 4;
+line(92+14*cos(angle),76+14*sin(angle),92+17*cos(angle),76+17*sin(angle),gold,1,0.7);
+}
+oval(216,77,21,7,muted,0.8);
+dot(211,73,9,muted,0.9);
+dot(222,73,7,muted,0.9);
+for(let i=0;i<3;i++){
+line(204+i*10,88,201+i*10,94,aqua,1.5,0.8);
+}
+for(let i=0;i<5;i++){
+line(73,119+i*25,244,119+i*25,faint,1,0.45);
+line(79+i*39,108,79+i*39,238,faint,1,0.45);
+}
+for(let i=0;i<24;i++){
+const p = i / 24, q = (i+1) / 24, y = 109+128*p, nextY = 109+128*q;
+const bend = 13*sin(2*pi*p), nextBend = 13*sin(2*pi*q);
+line(119+bend,y,119+nextBend,nextY,muted,1,0.48);
+line(front+bend,y,front+nextBend,nextY,blue,2.5,0.92);
+line(front+gap+bend,y,front+gap+nextBend,nextY,gold,2.5,0.96);
+}
+for(let i=0;i<5;i++){
+const p = (i+0.5)/5, x = front+13*sin(2*pi*p), y = 109+128*p;
+arc(x,y,4,-pi/2,pi/2,blue,1.7,0.85);
+arc(x+gap,y,4,-pi/2,pi/2,gold,1.7,0.85);
+}
+line(front,173,front+gap,173,ink,1.5,0.9);
+dot(front,173,2.7,blue);
+dot(front+gap,173,2.7,gold);
+for(let i=0;i<9;i++){
+const tickX = originX+i*dayScale;
+line(tickX,capY,tickX,originY,faint,1,0.42);
+line(tickX,originY,tickX,originY+4,muted,1,0.85);
+}
+arrow(originX,originY,610,originY,muted,1.5);
+arrow(originX,originY,originX,44,muted,1.5);
+dash(originX,capY,598,capY,red,1.5,0.8);
+mark(607,266,"t",ink);
+mark(368,50,"δ",ink);
+dash(otherX,capY,otherX,originY,muted,1,0.43);
+ring(otherX,capY,3,muted,1.2,0.8);
+dash(endX,capY,endX,originY,gold,1,0.2+0.65*u);
+for(let i=0;i<48;i++){
+const a = horizon*i/48, b = horizon*(i+1)/48, c = min(b,days);
+const x = originX+a*dayScale, y = originY-initial*exp(rate*a)*errorScale;
+line(x,y,originX+b*dayScale,originY-initial*exp(rate*b)*errorScale,blue,2,0.65);
+if(days>a){
+line(x,y,originX+c*dayScale,originY-initial*exp(rate*c)*errorScale,aqua,2.7,0.95);
+}
+}
+dash(pointX,pointY,pointX,originY,gold,1,0.65);
+ring(originX,originY-initial*errorScale,2.5,aqua,1.4);
+dot(pointX,pointY,4.2,gold);
+meter("预报时间",days,2,"天",blue)
+meter("误差",error,5,"",gold)

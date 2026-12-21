@@ -1,0 +1,40 @@
+风少一半，为什么多升十度？
+减小空气流率
+紫色散热片一直把100瓦交给空气。蓝色气流减半时，式中 ṁcₚ 从10降到5瓦每开尔文。同样的功率分给每秒一半的空气，右边温度计上蓝线到金线的温差就从10加倍到20开尔文。
+===画面===
+const massFlow=0.010-0.005*t
+const capacity=1000*massFlow
+const rise=100/capacity
+const outlet=300+rise
+const level=220-7*rise
+const spacing=18*0.010/massFlow
+frame(55,94,406,121,muted,2,14)
+box(65,105,385,98,faint,0.27,9)
+box(65,114,173,79,blue,0.10,7)
+box(310,114,140,79,gold,0.10+0.12*t,7)
+box(236,170,77,18,violet,0.24,4)
+line(236,187,313,187,violet,3)
+for(let i=0;i<7;i++){
+const x=240+i*11
+line(x,158,x,181,violet,3)
+}
+for(let i=0;i<9;i++){
+const x=76+i*spacing
+if(x<222){
+arrow(x,130,x+13,130,blue,2)
+arrow(x,151,x+13,151,blue,2)
+}
+if(x<208){
+arrow(x+235,139,x+248,139,gold,2)
+}
+}
+frame(510,66,17,157,muted,2,8)
+box(515,level,7,220-level,gold,0.9,3)
+oval(518.5,231,13,13,gold)
+dash(493,220,554,220,blue,2)
+dash(527,level,554,level,gold,2)
+mark(273,69,"P",violet)
+mark(575,220,"Tᵢ",blue)
+mark(575,level,"Tₒ",gold)
+meter("热容流率",capacity,2,"W/K",blue)
+meter("出风温度",outlet,1,"K",gold)

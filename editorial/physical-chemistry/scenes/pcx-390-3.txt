@@ -1,0 +1,39 @@
+六份取半怎么剩三份？
+把六份对半压
+蓝色每格起初代表一份b₁，青色四格和紫色两格起初各代表一份b₂。拖到末端，各格宽度不变，高度和面积都减半。蓝色合计留下b₁，青色和紫色合计留下3b₂。
+===画面===
+const q=lerp(1,0.5,t);
+const b1=0.010;
+const b2=0.002;
+const w=112;
+const h=120*q;
+const cell=60*q;
+const gap=lerp(18,0,t);
+const top=151-h/2;
+dash(55,151,583,151,faint,1);
+box(70,top,w,h,blue,0.25);
+frame(70,top,w,h,blue,3);
+line(70,151,182,151,blue,2);
+for(let i=0;i<3;i++){
+const x=280.8+100*i;
+const upper=151-gap/2-cell;
+const lower=151+gap/2;
+if(i<2){
+box(x,upper,22.4,cell,aqua,0.25);
+frame(x,upper,22.4,cell,aqua,2);
+box(x,lower,22.4,cell,aqua,0.25);
+frame(x,lower,22.4,cell,aqua,2);
+}else{
+box(x,upper,22.4,cell,violet,0.23);
+frame(x,upper,22.4,cell,violet,2);
+box(x,lower,22.4,cell,violet,0.23);
+frame(x,lower,22.4,cell,violet,2);
+}
+}
+mark(126,47,"b₁",blue);
+mark(392,47,"b₂",aqua);
+arrow(219,78,219,118,gold,3);
+arrow(219,224,219,184,gold,3);
+mark(219,256,"½",gold);
+meter("当前账面",q*(2*b1+6*b2),3,"mol/kg",gold);
+meter("取半后强度",b1+3*b2,3,"mol/kg",blue);

@@ -1,0 +1,34 @@
+每摩尔的能量怎么变成电压？
+调高氟活度
+膜外的青点示意游离氟活度。a_F翻倍时，蓝箭头所示的RT ln a_F增加约1.72千焦每摩尔。再除以紫膜旁标出的每摩尔带符号电荷zF，焦除以库仑就得到伏，金箭头所示的E−K随之下降。
+===画面===
+const active=0.0001*(1+t)
+const energy=8.314*298.15*log(active)
+const voltage=energy/(-96485)
+const reach=-energy/100
+box(53,103,534,141,aqua,0.09,14)
+frame(53,103,534,141,muted,1.5,0.55,14)
+box(302,104,36,139,violet,0.2,5)
+line(302,105,302,242,violet,2)
+line(338,105,338,242,violet,2)
+for(let i=0;i<9;i++){
+const y=115+14*i
+line(308,y+6,332,y,violet,1.5,0.65)
+}
+for(let i=0;i<12;i++){
+const x=78+32*(i-6*floor(i/6))
+const y=153+58*floor(i/6)+5*cos(i*pi)
+dot(x,y,5,aqua,i<6?0.8:0.12+0.65*t)
+}
+dot(381,154,5,aqua,0.65)
+dot(441,194,5,aqua,0.65)
+dot(523,149,5,aqua,0.65)
+dot(547,216,5,aqua,0.65)
+arrow(298,73,298-reach,73,blue,4)
+arrow(342,73,342+reach,73,gold,4)
+mark(149,42,"μ−μ°",ink)
+mark(480,42,"E−K",ink)
+mark(320,267,"zF",ink)
+mark(72,124,"F⁻",ink)
+meter("化学势差",energy/1000,2,"kJ/mol",blue)
+meter("电压项",voltage*1000,2,"mV",gold)

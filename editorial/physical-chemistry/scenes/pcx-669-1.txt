@@ -1,0 +1,33 @@
+挡条一推，每颗分到多少地？
+向左推挡条
+示意里有12颗分子，金色挡条左移，蓝色网格的12格一起变窄。每格代表平均占地a。总面积A从6.0缩到3.6平方纳米，分子数N始终是12，所以每格也缩掉四成，从0.50变成0.30平方纳米。
+===画面===
+const left=62
+const top=81
+const width=400*(1-0.4*t)
+const right=left+width
+const cell=width/6
+const area=6*(1-0.4*t)
+box(62,81,516,134,aqua,0.10,4)
+box(left,top,width,134,blue,0.14)
+for(let i=0;i<6;i++){
+const x=left+(i+0.5)*cell
+const edge=left+i*cell
+line(edge,top,edge,215,blue,1,0.45)
+oval(x,114,8,5,aqua,0.32)
+dot(x,114,4,ink)
+oval(x,181,8,5,aqua,0.32)
+dot(x,181,4,ink)
+}
+line(left,148,right,148,blue,1,0.55)
+frame(62,81,516,134,muted,2,4)
+frame(left,top,cell,67,violet,2)
+box(right-5,73,10,150,gold,1,3)
+arrow(right+65,148,right+17,148,gold,3)
+line(left,236,left,251,blue,2)
+line(right,236,right,251,blue,2)
+line(left,244,right,244,blue,2)
+mark(left+width/2,266,"A",blue)
+mark(left+cell/2,55,"a",violet)
+meter("总面积",area,1,"nm²",blue)
+meter("平均占地",area/12,2,"nm²",violet)

@@ -1,0 +1,75 @@
+加水后离子更多，导电反而更弱？
+起始10mM
+起始1mM
+加水入杯|看左杯蓝色液面上升，同一份醋酸占据更大体积，右侧金点随稀释向右移动。|\displaystyle c=c_0V_0/V
+筹码拆开|杯中青紫筹码逐渐分开，右侧金点沿曲线上升，用平衡式算出每一刻的解离比例。|\displaystyle K_a\simeq\frac{\alpha^2(c/c^\circ)}{1-\alpha}
+读数反转|继续加水直到十倍体积，右侧解离比例仍在上升，比较下方电导率读数却持续下降。|\displaystyle\kappa\simeq1000c\alpha\Lambda_m^\infty
+假设为二十五摄氏度的纯醋酸水溶液，百枚筹码示意解离份额，主例终点约百分之十二点四，电导率约零点零零四八四西门子每米。
+醋酸加水
+解离比例
+缓缓加入清水
+===画面===
+const u=ease(t,0,0.9);
+const c0=k===0?0.010:0.0010;
+const d=1+9*u,c=c0/d,Ka=0.0000175;
+const a=2*Ka/(Ka+sqrt(Ka*Ka+4*Ka*c));
+const a0=2*Ka/(Ka+sqrt(Ka*Ka+4*Ka*c0));
+const a1=2*Ka/(Ka+sqrt(Ka*Ka+4*Ka*c0/10));
+const conductivity=1000*c*a*0.0391;
+const h=20*d,level=260-h;
+const px=374+210*log10(d),py=254-200*a/(a1*1.15);
+box(20,18,274,264,faint,0.12,12);
+box(348,18,272,264,faint,0.12,12);
+box(49,level,220,h,blue,0.18,3);
+line(49,level,269,level,aqua,2);
+line(45,39,45,264,ink,3);
+line(273,39,273,264,ink,3);
+line(45,264,273,264,ink,3);
+line(40,39,50,39,ink,3);
+line(268,39,278,39,ink,3);
+for(let i=0;i<10;i++){
+const yy=260-20*(i+1);
+line(252,yy,267,yy,muted,1,0.65);
+}
+for(let i=0;i<100;i++){
+const col=i%10;
+const row=floor(i/10);
+const split=clip(100*a-i);
+const xx=60+21*col;
+const yy=level+(row+0.5)*h/10;
+line(xx-2-4*split,yy,xx+2+4*split,yy,muted,1,1-split);
+dot(xx-2-4*split,yy,1.7,aqua);
+dot(xx+2+4*split,yy,1.7,violet);
+}
+if(t<0.9){
+arrow(112,25,112,max(36,level-8),aqua,2,0.7);
+for(let i=0;i<4;i++){
+const drop=clip((t*12+i/4)-floor(t*12+i/4));
+dot(112,30+drop*max(1,level-42),2,aqua,0.75);
+}
+}
+for(let i=0;i<5;i++){
+const yy=54+50*i;
+line(374,yy,590,yy,faint,1,0.65);
+}
+arrow(374,254,600,254,muted,2);
+arrow(374,254,374,32,muted,2);
+mark(602,277,"V/V₀",ink);
+mark(359,31,"α",ink);
+for(let i=0;i<60;i++){
+const q0=i/60,q1=(i+1)/60;
+const v0=pow(10,q0),v1=pow(10,q1);
+const b0=2*Ka/(Ka+sqrt(Ka*Ka+4*Ka*c0/v0));
+const b1=2*Ka/(Ka+sqrt(Ka*Ka+4*Ka*c0/v1));
+line(374+210*q0,254-200*b0/(a1*1.15),374+210*q1,254-200*b1/(a1*1.15),blue,2,0.35);
+if(q1<=log10(d)){
+line(374+210*q0,254-200*b0/(a1*1.15),374+210*q1,254-200*b1/(a1*1.15),aqua,3);
+}
+}
+dash(px,py,px,254,gold,1,0.65);
+dash(374,py,px,py,gold,1,0.65);
+ring(374,254-200*a0/(a1*1.15),4,ink,2);
+dot(px,py,5,gold);
+ring(px,py,9,gold,1,0.4);
+meter("电导率",conductivity*1000,2,"mS/m",blue);
+meter("解离度",a*100,2,"%",aqua);

@@ -1,0 +1,31 @@
+峰位变了，线距为何不变？
+查看下一对峰
+琥珀双向箭头标出相邻两峰的间距。第一对峰位是3.86和7.72逆厘米，下一对是7.72和11.58逆厘米。两端各增加一格，右峰减左峰的差仍是2B。
+===画面===
+const j = min(4,floor(t*5))
+const phase = min(1,t*5-j)
+const step = 75
+const x0 = 65
+const xl = x0+step*(j+1)
+const xr = xl+step
+const y = 162+25*phase
+arrow(65,248,585,248,muted,2)
+arrow(65,248,65,48,muted,2)
+dash(65,104,557,104,muted,1,0.55)
+mark(65,28,"A",ink)
+mark(602,248,"ν̃",ink)
+for(let i=0;i<6;i++){
+const x = x0+step*(i+1)
+const shade = i==j ? gold : i==j+1 ? gold : blue
+line(x,248,x,104,shade,3)
+dot(x,104,3,shade)
+line(x,250,x,256,muted,1)
+}
+line(xl,y,xr,y,gold,2)
+arrow((xl+xr)/2,y,xl+3,y,gold,2)
+arrow((xl+xr)/2,y,xr-3,y,gold,2)
+mark((xl+xr)/2,y-20,"2B",ink)
+dash(xl,258,xl,273,muted,1)
+dash(xr,258,xr,273,muted,1)
+meter("左峰波数",3.86*(j+1),2,"cm⁻¹",blue)
+meter("右峰波数",3.86*(j+2),2,"cm⁻¹",blue)

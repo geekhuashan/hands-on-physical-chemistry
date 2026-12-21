@@ -1,0 +1,31 @@
+怎么从功率比读出温度？
+增大功率比
+沿金点往左读，纵轴ln是四次方因子除以R后取的自然对数。R越大，括号里的商越小，ln也越小。R为1.265%时，ln约为4.80，拿1439开尔文除以它，就得到约300开尔文。
+===画面===
+const s=0.0532
+const A=pow((1+s)/(1-s),4)
+const R=lerp(0.01265,0.0196,t)
+const L=log(A/R)
+const T=1439/L
+const x=92+484*(R-0.012)/0.009
+const y=227-224*(L-4.2)
+dash(92,70,576,70,faint,1)
+dash(92,137,576,137,faint,1)
+dash(92,204,576,204,faint,1)
+arrow(92,239,595,239,muted,2)
+arrow(92,239,92,35,muted,2)
+mark(57,46,"ln",ink)
+mark(600,265,"R",ink)
+for(let i=0;i<40;i++){
+const a=0.012+0.009*i/40
+const b=0.012+0.009*(i+1)/40
+line(92+484*i/40,227-224*(log(A/a)-4.2),92+484*(i+1)/40,227-224*(log(A/b)-4.2),blue,3)
+}
+dash(92,y,x,y,gold,2)
+dash(x,y,x,239,gold,2)
+dot(92,y,4,gold)
+dot(x,239,4,gold)
+ring(x,y,10,gold,2)
+dot(x,y,5,gold)
+meter("对数值",L,2,"",blue)
+meter("反推温度",T,0,"K",gold)

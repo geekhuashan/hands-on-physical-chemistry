@@ -1,0 +1,31 @@
+外电流为零，电子还在跑吗？
+调高阴极系数
+电子沿铁片从左侧溶铁处流向右侧氧还原处。界面箭头表示常规电流方向，两支电流密度都按同一湿润面积折算并取正值，随滑块一起从四升到八，差值始终为零。
+===画面===
+const Cc=8+24*t
+const j=sqrt(2*Cc)
+const w=j*0.8
+oval(320,160,250,90,aqua,0.17)
+box(58,170,524,73,muted,0.23,9)
+line(61,170,579,170,ink,3)
+line(71,235,569,235,muted,2)
+line(161,170,225,170,blue,5)
+line(416,170,480,170,aqua,5)
+arrow(193,166,193,107,blue,w)
+arrow(448,107,448,166,aqua,w)
+arrow(193,174,193,205,blue,w)
+arrow(195,206,447,206,blue,w)
+arrow(448,204,448,174,aqua,w)
+arrow(236,128,401,128,muted,2,0.65)
+for(let i=0;i<5;i++){
+const phase=i/5+t*j/4
+const p=phase-floor(phase)
+dot(205+228*p,206,3.5,gold)
+}
+mark(150,122,"jₐ",blue)
+mark(488,122,"j꜀",aqua)
+mark(322,185,"e⁻",ink)
+mark(193,87,"溶出",blue)
+mark(448,87,"OH⁻",aqua)
+meter("交出电流",j,1,"µA/cm²",blue)
+meter("接走电流",j,1,"µA/cm²",aqua)

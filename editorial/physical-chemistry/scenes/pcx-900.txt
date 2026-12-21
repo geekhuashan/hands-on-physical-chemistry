@@ -1,0 +1,69 @@
+瓶里升温多少才会换档？
+升至310 K
+升至600 K
+瓶中双球|玻璃瓶内双色球绕着连杆中点转动，滑动升温时，右图各根竖线仍立在原来的整数档位。|E_J=hcBJ(J+1)
+占据成峰|沿蓝色曲线向右看，状态数先把占据抬高，能量代价随后压低占据，青点标出斜率为零的位置。|(\ln N_J)'=\frac{2}{2J+1}-a(2J+1)
+整数比高|沿青点向下看它落在哪两档之间，再比较邻近竖线的高度，金点标出实际占据最多的整数档。|J_*\simeq\sqrt{\frac{T}{2(14.388\,\mathrm K)}}-\frac12
+瓶中转动是示意，假设稀薄气体热平衡且键长固定，升到六百开尔文时青点读作四点零七档。
+密封玻璃瓶
+转动档分布
+给瓶中气体升温
+===画面===
+const u=ease(t,0,0.92), T=300+(k===0?10:300)*u, a=14.388/T, a0=14.388/300;
+const jStar=sqrt(1/(2*a))-0.5, jPeak=log(9/7)>=8*a?4:3;
+const z1=1+3*exp(-2*a)+5*exp(-6*a)+7*exp(-12*a)+9*exp(-20*a)+11*exp(-30*a);
+const z2=13*exp(-42*a)+15*exp(-56*a)+17*exp(-72*a)+19*exp(-90*a)+21*exp(-110*a)+23*exp(-132*a);
+const z3=25*exp(-156*a)+27*exp(-182*a)+29*exp(-210*a)+31*exp(-240*a)+33*exp(-272*a)+35*exp(-306*a);
+const z4=37*exp(-342*a)+39*exp(-380*a)+41*exp(-420*a)+43*exp(-462*a)+45*exp(-506*a)+47*exp(-552*a);
+const z=z1+z2+z3+z4, z0=21.18727;
+const x0=372, y0=247, dx=18, sy=930;
+const xs=x0+dx*jStar, ys=y0-sy*(2*jStar+1)*exp(-a*jStar*(jStar+1))/z;
+const xp=x0+dx*jPeak, yp=y0-sy*(2*jPeak+1)*exp(-a*jPeak*(jPeak+1))/z;
+box(0,0,640,300,faint);
+oval(156,266,106,9,blue,0.13);
+box(112,46,88,49,blue,0.14,12);
+frame(112,46,88,49,muted,2,0.8,12);
+box(103,25,106,34,muted,0.38,8);
+frame(103,25,106,34,muted,2,0.9,8);
+for(let i=0;i<13;i++){
+line(112+7.3*i,32,112+7.3*i,50,ink,1,0.22);
+}
+box(50,77,212,179,blue,0.1+0.1*u*(k===0?0.2:1),31);
+frame(50,77,212,179,blue,3,0.86,31);
+frame(57,84,198,165,aqua,1,0.32,25);
+line(65,108,65,215,ink,3,0.42);
+line(244,120,244,216,blue,2,0.5);
+line(82,241,228,241,ink,2,0.22);
+for(let i=0;i<9;i++){
+const col=i-3*floor(i/3), row=floor(i/3), cx=94+62*col+4*sin(13*t+2*i), cy=111+54*row+4*cos(10*t+3*i);
+const theta=2.4*i+(12+2*i)*t*sqrt(T/300), ex=12*cos(theta), ey=12*sin(theta);
+ring(cx,cy,19,faint,1,0.28);
+line(cx-ex,cy-ey,cx+ex,cy+ey,ink,2.4,0.84);
+dot(cx-ex,cy-ey,6.1,blue);
+dot(cx+ex,cy+ey,4.5,aqua);
+}
+for(let i=1;i<5;i++){
+line(x0,y0-43*i,607,y0-43*i,faint,1,0.47);
+}
+arrow(365,y0,612,y0,muted,1.5);
+arrow(365,y0,365,44,muted,1.5);
+mark(601,269,"J",muted);
+mark(365,29,"p",muted);
+for(let i=0;i<14;i++){
+const x=x0+dx*i, ref=sy*(2*i+1)*exp(-a0*i*(i+1))/z0, h=sy*(2*i+1)*exp(-a*i*(i+1))/z;
+box(x-3,y0-h,6,h,blue,0.34,2);
+dash(x-5,y0-ref,x+5,y0-ref,muted,1.5,0.86);
+dot(x,y0-h,2.6,blue);
+}
+for(let i=0;i<65;i++){
+const j=i/5, next=(i+1)/5, p=(2*j+1)*exp(-a*j*(j+1))/z, q=(2*next+1)*exp(-a*next*(next+1))/z;
+line(x0+dx*j,y0-sy*p,x0+dx*next,y0-sy*q,blue,1.65,0.43+0.47*ease(t,0.17,0.52));
+}
+dash(xs,ys,xs,y0,aqua,1,0.59);
+line(xs-14,ys,xs+14,ys,aqua,2,0.35+0.65*ease(t,0.24,0.55));
+dot(xs,ys,4,aqua);
+line(xp,y0,xp,yp,gold,3,0.48+0.52*ease(t,0.56,0.81));
+ring(xp,yp,7.2,gold,2);
+dot(xp,y0,3,gold);
+meter("瓶内温度",T,1,"K",blue);
+meter("连续峰位",jStar,2,"",aqua);

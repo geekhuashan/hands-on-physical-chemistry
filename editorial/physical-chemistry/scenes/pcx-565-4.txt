@@ -1,0 +1,33 @@
+热水那杯何时被反超？
+推进浸泡时间
+金色竖线让两杯在同一秒比高低。30秒时，蓝点在1乘以约0.970的高度，紫点还在上面。再往右拖，两点约在62秒相遇。到180秒，紫点落到蓝点下方，因为它的指数里每秒扣去的量更大。
+===画面===
+const s=180*t
+const cool=exp(-0.001*s)
+const hot=2.517*exp(-0.01595*s)
+const x=108+440*t
+const yCool=227-67*cool
+const yHot=227-67*hot
+arrow(108,227,587,227,muted,2)
+arrow(108,227,108,38,muted,2)
+dash(108,160,548,160,muted,1,0.45)
+dash(181.333,50,181.333,227,muted,1,0.48)
+dash(548,50,548,227,muted,1,0.48)
+for(let i=0;i<60;i++){
+const a=3*i
+const b=a+3
+const left=108+440*a/180
+const right=108+440*b/180
+line(left,227-67*exp(-0.001*a),right,227-67*exp(-0.001*b),blue,3)
+line(left,227-67*2.517*exp(-0.01595*a),right,227-67*2.517*exp(-0.01595*b),violet,3)
+}
+line(x,48,x,227,gold,2,0.75)
+dot(x,yCool,7,blue)
+ring(x,yHot,9,violet,2)
+mark(79,48,"v",ink)
+mark(588,251,"t",ink)
+mark(181,254,"30",muted)
+mark(480,146,"313",blue)
+mark(476,189,"333",violet)
+meter("冷杯速率",cool,3,"μmol/(L·s)",blue)
+meter("热杯速率",hot,3,"μmol/(L·s)",violet)

@@ -1,0 +1,30 @@
+两点靠近后，斜率怎么看？
+缩短温差
+灰虚线量出从298开尔文起算的温差ΔT，紫色竖段量出电压差ΔE。温差从10缩到1开尔文时，蓝色割线斜率从每开尔文0.30降到0.21毫伏，逐渐接近起点的青绿切线斜率。
+===画面===
+const h=10-9*t
+const dE=0.20*h+0.01*h*h
+const x=160+32*h
+const y=208-34*dE
+arrow(74,246,573,246,muted,2)
+arrow(74,246,74,36,muted,2)
+dash(74,208,160,208,faint,2)
+dash(160,208,160,246,muted,1)
+dash(x,y,x,246,muted,1)
+dash(160,208,x,208,muted,2)
+line(106,219.475,544,126.4,aqua,2)
+for(let i=0;i<60;i++){
+const a=-2+i*14/60
+const b=a+14/60
+line(160+32*a,208-34*(0.20*a+0.01*a*a),160+32*b,208-34*(0.20*b+0.01*b*b),ink,2)
+}
+line(160,208,x,y,blue,3)
+line(x,208,x,y,violet,3)
+dot(160,208,5,ink)
+dot(x,y,5,gold)
+mark(50,45,"E",muted)
+mark(583,260,"T",muted)
+mark((160+x)/2,269,"ΔT",muted)
+mark(x+37,228,"ΔE",violet)
+meter("温差",h,1,"K",blue)
+meter("割线斜率",dE/h,2,"mV/K",violet)

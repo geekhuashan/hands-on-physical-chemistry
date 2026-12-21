@@ -1,0 +1,28 @@
+分母里的一从哪儿来？
+改变蓝段格数
+示意把右边的金块定为一格，蓝段就有K格。拖到K＝5时，蓝色铺了5格，再加右边的1格，整条才铺满。所以α是5除以6。换成一万格蓝色，算总格数时也得加上这一格。
+===画面===
+const K=1+8*t
+const w=500/(1+K)
+const split=70+K*w
+box(70,105,split-70,78,blue,0.75)
+box(split,105,w,78,gold,0.79)
+for(let i=0;i<8;i++){
+const x=split-(i+1)*w
+if(x>71){
+line(x,105,x,183,faint,2)
+}
+}
+frame(70,105,500,78,ink,2,3)
+line(split,105,split,183,ink,2)
+line(70,82,split,82,blue,2)
+line(70,77,70,87,blue,2)
+line(split,77,split,87,blue,2)
+mark((70+split)/2,55,"K",blue)
+mark((split+570)/2,55,"1",ink)
+line(70,213,570,213,muted,1.5)
+line(70,206,70,220,muted,1.5)
+line(570,206,570,220,muted,1.5)
+mark(320,247,"K+1",ink)
+meter("平衡比",K,2,"无量纲",blue)
+meter("转化份额",K/(1+K),3,"无量纲",blue)

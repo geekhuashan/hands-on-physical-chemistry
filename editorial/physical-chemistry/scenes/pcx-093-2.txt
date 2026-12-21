@@ -1,0 +1,33 @@
+相加后，究竟剩哪一截？
+增加传热份额
+圆周长度示意熵变大小，两圈用相同尺度。蓝弧是汤减少的量，外圈青弧与它等长，抵消后留下金弧。热量从20增到100焦耳，两段同比伸长，金弧也变长，因为1/293始终大于1/353。
+===画面===
+const q=20+80*t;
+const sh=q/353;
+const sc=q/293;
+const a=sh*14;
+const b=sc*14;
+const r=83;
+const ro=105;
+const c=a*r/ro;
+const d=b*r/ro;
+ring(320,153,r,faint,2);
+ring(320,153,ro,faint,2);
+arc(320,153,r,-pi/2,-pi/2+a,blue,7);
+arc(320,153,ro,-pi/2,-pi/2+c,aqua,7);
+arc(320,153,ro,-pi/2+c,-pi/2+d,gold,9);
+line(320,153,320,41,muted,1,0.55);
+dash(320+r*cos(-pi/2+a),153+r*sin(-pi/2+a),320+ro*cos(-pi/2+c),153+ro*sin(-pi/2+c),muted,1);
+const ex=320+ro*cos(-pi/2+d);
+const ey=153+ro*sin(-pi/2+d);
+line(ex,ey,320+119*cos(-pi/2+d),153+119*sin(-pi/2+d),gold,2);
+arc(320,163,30,0,pi,ink,2);
+oval(320,163,28,6,blue,0.3);
+line(290,163,350,163,ink,2);
+arrow(359,160,380,160,gold,2);
+mark(320,115,"q",ink);
+mark(183,150,"−",blue);
+mark(460,150,"+",aqua);
+mark(320,283,"ΔS",gold);
+meter("传出热量",q,0,"J",gold);
+meter("总熵增",sc-sh,4,"J/K",gold);

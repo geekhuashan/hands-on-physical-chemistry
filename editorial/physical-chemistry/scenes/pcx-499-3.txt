@@ -1,0 +1,33 @@
+面积翻倍，为什么厚度没变？
+加宽暴露面
+固定钝态电流密度和10小时浸泡时间，青色暴露面从10增到20平方厘米，红色铁层的体积nₘM/ρ也随之翻倍。用体积除以面积A时，分子分母都乘了2，所以放大画出的退缩厚度Δh仍约为0.132微米。
+===画面===
+const A=10*(1+t)
+const q=0.00001*A*36000
+const volume=q*55.85/(2*96485*7.87)
+const h=10000*volume/A
+const w=190*A/10
+const l=281-w/2
+const r=281+w/2
+const d=182*h
+box(l,143,w,79,muted,0.17)
+frame(l,143,w,79,muted,2)
+box(l,143-d,w,d,red,0.23)
+line(l,143-d,r,143-d,red,2)
+line(l,143,r,143,aqua,4)
+line(l,143,l+71,96,aqua,2)
+line(r,143,r+71,96,aqua,2)
+line(l+71,96,r+71,96,aqua,2)
+line(l,143-d,l+71,96-d,red,2)
+line(r,143-d,r+71,96-d,red,2)
+line(l+71,96-d,r+71,96-d,red,2)
+line(r+71,96-d,r+71,96,red,2)
+line(r,222,r+71,175,muted,2)
+line(r+71,96,r+71,175,muted,2)
+dash(r+76,96-d,r+103,96-d,red,1)
+dash(r+76,96,r+103,96,red,1)
+line(r+100,96-d,r+100,96,red,2)
+mark(r+100,52,"Δh",red)
+mark(281,182,"A",aqua)
+meter("暴露面积",A,1,"cm²",aqua)
+meter("溶铁体积",volume*1000,3,"mm³",red)

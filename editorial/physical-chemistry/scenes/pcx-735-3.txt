@@ -1,0 +1,41 @@
+体积变八倍，半径为何只翻倍？
+增大反算体积
+蓝球按算例用 mₚ除以ρₚ得到的体积 vₚ绘制，金箭头标出半径 a。拖到末端，半径从约零点六二微米翻倍，外接方盒的三条边也各翻倍。球始终占盒内同样的比例，所以体积要连乘三个二。
+===画面===
+const volume = 1+7*t
+const a = pow(3*volume/(4*pi),1/3)
+const s = 70*pow(volume/8,1/3)
+const d = s*0.48
+const x = 320
+const y = 145
+const fl = x-s-d
+const fr = x+s-d
+const ft = y-s+d*0.62
+const fb = y+s+d*0.62
+const bl = x-s+d
+const br = x+s+d
+const bt = y-s-d*0.62
+const bb = y+s-d*0.62
+dash(bl,bt,bl,bb,muted,1.5)
+dash(bl,bb,br,bb,muted,1.5)
+dash(fl,fb,bl,bb,muted,1.5)
+oval(x,y,s,s,blue,0.16)
+oval(x-s*0.23,y-s*0.28,s*0.47,s*0.39,blue,0.12)
+oval(x,y,s,s*0.29,blue,0.2)
+ring(x,y,s,blue,2)
+frame(fl,ft,2*s,2*s,ink,1.5)
+line(fl,ft,bl,bt,ink,1.5)
+line(fr,ft,br,bt,ink,1.5)
+line(bl,bt,br,bt,ink,1.5)
+line(br,bt,br,bb,ink,1.5)
+line(fr,fb,br,bb,ink,1.5)
+dot(x,y,3,ink)
+arrow(x,y,x+s*0.6,y-s*0.8,gold,3)
+mark(x+s*0.31-10,y-s*0.4-11,"a",ink)
+mark(bl-21,bt+19,"vₚ",blue)
+line(fl,fb+23,fr,fb+23,muted,1.5)
+line(fl,fb+18,fl,fb+28,muted,1.5)
+line(fr,fb+18,fr,fb+28,muted,1.5)
+mark(x-d,fb+43,"2a",ink)
+meter("单颗体积",volume,2,"µm³",blue)
+meter("反算半径",a,2,"µm",blue)

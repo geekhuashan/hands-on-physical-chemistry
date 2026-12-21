@@ -1,0 +1,32 @@
+右上角的二数的是啥？
+送入第二枚电子
+示意中，左格已有一枚电子，金色的第二枚沿弧线进入青绿轨道的右格，两支箭头表示相反自旋。右上角的 2 数的就是这一层的两枚电子。上方反键轨道空着，所以 b＝(2−0)÷2＝1。
+===画面===
+const p = ease(t, 0.08, 0.83)
+const x = lerp(523, 370, p)
+const y = lerp(220, 200, p) - 63 * sin(pi * p)
+const n = t < 0.83 ? 1 : 2
+oval(314, 91, 145, 34, violet, 0.09)
+frame(212, 65, 88, 52, violet, 2, 0.6, 16)
+frame(326, 65, 88, 52, violet, 2, 0.6, 16)
+oval(314, 200, 145, 39, aqua, 0.19)
+frame(212, 174, 88, 52, aqua, 2, 1, 16)
+frame(326, 174, 88, 52, aqua, 2, 1, 16)
+for(let i=0;i<16;i++){
+const a = i / 16
+const c = (i + 0.45) / 16
+line(lerp(523, 370, a), lerp(220, 200, a) - 63 * sin(pi * a), lerp(523, 370, c), lerp(220, 200, c) - 63 * sin(pi * c), gold, 2, 0.55)
+}
+dot(256, 200, 17, aqua, 0.35)
+ring(256, 200, 17, aqua, 2)
+arrow(256, 210, 256, 190, ink, 2)
+dot(x, y, 17, gold, 0.42)
+ring(x, y, 17, gold, 2)
+arrow(x, y - 10, x, y + 10, ink, 2)
+mark(130, 89, "σ₁ₛ*", violet)
+mark(130, 201, "σ₁ₛ", aqua)
+if (t >= 0.83) {
+mark(183, 173, "²", ink)
+}
+meter("成键电子", n, 0, "", aqua)
+meter("键级", n / 2, 1, "", blue)

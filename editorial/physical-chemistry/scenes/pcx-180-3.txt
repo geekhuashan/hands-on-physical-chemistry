@@ -1,0 +1,44 @@
+水的斜率为什么带负号？
+拉近两个配比
+金线越靠近配比0.80，两条割线就越接近起点的切线。沿同一段向右的配比间隔，蓝线下降，青线上升。酒精的切线斜率为−2，乘以占比之比0.25再取反，得到水的切线斜率0.50。
+===画面===
+const step=lerp(0.01,0.001,t)
+const base=0.80
+const x=base+step
+const x0=306
+const y0=146
+const sx=22800
+const sy=3650
+const px=x0+step*sx
+const logA=-2*step
+const logB=2*(log(x/base)-step)
+const ay=y0-sy*logA
+const by=y0-sy*logB
+arrow(68,251,68,43,muted,1.5)
+arrow(68,251,573,251,muted,1.5)
+dash(68,y0,560,y0,muted,1)
+dash(x0,57,x0,251,muted,1)
+line(px,74,px,251,gold,2,0.74)
+for(let i=0;i<44;i++){
+const u=0.790+i*0.0005
+const v=u+0.0005
+const ux=x0+(u-base)*sx
+const vx=x0+(v-base)*sx
+line(ux,y0+2*sy*(u-base),vx,y0+2*sy*(v-base),blue,2)
+line(ux,y0-2*sy*(log(u/base)-(u-base)),vx,y0-2*sy*(log(v/base)-(v-base)),aqua,2)
+}
+dash(x0,y0,px,y0,gold,3)
+arrow(px,y0,px,ay,red,2)
+arrow(px,y0,px,by,aqua,2)
+line(x0,y0,px,ay,blue,3)
+line(x0,y0,px,by,aqua,3)
+dot(x0,y0,4,ink)
+dot(px,ay,4,blue)
+dot(px,by,4,aqua)
+mark(41,49,"Δℓ",ink)
+mark(572,270,"x_B",ink)
+mark(601,229,"A",blue)
+mark(565,104,"B",aqua)
+mark((x0+px)/2,270,"Δx",gold)
+meter("配比间隔",step,4,"1",gold)
+meter("水割线斜率",logB/step,3,"1",aqua)

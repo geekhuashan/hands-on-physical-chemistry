@@ -1,0 +1,33 @@
+添了新膜，怎么还变薄？
+缩短观察时间
+示意中，蓝膜从5纳米起步。金框向右伸出1分钟添上的0.60纳米，红色斜纹从金框右端扣回约0.96纳米，蓝边就比起点向左退了约0.36纳米。把Δh除以这段时间，拖得越短，结果越接近起点的kɡ−k𝑑h。
+===画面===
+const dt=lerp(1,0.1,t)
+const added=0.60*dt
+const h=3+2*exp(-0.20*dt)
+const change=h-5
+const lost=added-change
+const x0=370
+const xAdded=x0+130*added
+const xNow=x0+130*change
+box(45,91,97,96,muted,0.20,6)
+for(let i=0;i<8;i++){
+line(55,101+10*i,131,101+10*i,muted,1,0.30)
+}
+box(142,91,xNow-142,96,blue,0.23)
+line(142,91,142,187,ink,2)
+line(142,91,xNow,91,blue,2)
+line(142,187,xNow,187,blue,2)
+frame(x0,91,xAdded-x0,96,gold,2)
+box(xNow,91,xAdded-xNow,96,red,0.13)
+for(let i=0;i<8;i++){
+line(xNow,100+10*i,xAdded,109+10*i,red,1,0.50)
+}
+line(xNow,91,xNow,187,blue,3)
+dash(x0,64,x0,223,muted,1.5)
+line(xNow,187,xNow,222,blue,1)
+arrow(x0,222,xNow,222,red,2)
+mark(x0,48,"h₀",ink)
+mark(xNow-28,248,"Δh",red)
+meter("观察时长",dt,2,"分钟",gold)
+meter("膜厚净变",change,3,"纳米",blue)

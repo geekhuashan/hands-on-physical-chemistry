@@ -1,0 +1,35 @@
+多配甲，门槛能降多少？
+提高甲占比
+甲的配料占比从50％增至75％，左杯金线所示的门槛从3.20降至约2.46。此时甲的单体浓度仍由1.60升至约1.85，除以固定的纯甲门槛，得到右圈蓝弧所示的团内甲占比由80％升至约92％。
+===画面===
+const a=lerp(0.5,0.75,t);
+const c=1/(a/2+(1-a)/8);
+const x=a*c/2;
+const level=244-43*c;
+const initialLevel=244-43*3.2;
+line(82,52,82,244,ink,3);
+line(82,244,306,244,ink,3);
+line(306,244,306,52,ink,3);
+box(84,level,220,242-level,aqua,0.14);
+dash(92,initialLevel,295,initialLevel,muted,1);
+line(84,level,304,level,gold,4);
+for(let i=0;i<5;i++){
+line(82,244-i*43,94,244-i*43,muted,2);
+}
+if(level-initialLevel>=8){
+arrow(322,initialLevel,322,level,red,2);
+}
+line(307,level,384,151,faint,2);
+ring(478,151,70,faint,15);
+arc(478,151,70,-pi/2,-pi/2+2*pi*x,blue,15);
+arc(478,151,70,-pi/2+2*pi*x,3*pi/2,aqua,15);
+for(let i=0;i<40;i++){
+const q=-pi/2+2*pi*(i+0.5)/40;
+const col=(i+0.5)/40<x?blue:aqua;
+line(478+40*cos(q),151+40*sin(q),478+63*cos(q),151+63*sin(q),col,2);
+dot(478+70*cos(q),151+70*sin(q),4,col);
+}
+mark(195,32,"c*",gold);
+mark(478,40,"x甲",blue);
+meter("混合门槛",c,2,"mmol/L",gold);
+meter("团内甲",100*x,1,"%",blue);

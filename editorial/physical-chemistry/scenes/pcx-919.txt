@@ -1,0 +1,81 @@
+盐粒受热时，衍射峰往哪走？
+层距增0.10%
+层距增0.05%
+盐粒剖面|拨动滑条，盐粒剖面里的两层沿竖直方向分开，左下读数给出相邻晶面的间距。|d_{hkl}=d_0(1+\varepsilon)
+两段光程|沿两条灰色垂线找齐线，金色两段各是层距在射线方向的投影，相加就是光程差。|\Delta s=2d_{hkl}\sin\theta
+峰位回移|一级峰要求两截合成一个波长，层距越大射线越贴近晶面，右图金点就越往左移。|2\theta=2\arcsin\frac{\lambda}{2d_{hkl}}
+假设同一晶相的同组晶面用波长0.154纳米测一级峰，层距增千分之一时峰位约为31.66度，剖面的层距变化为放大示意。
+盐粒剖面
+层距与峰位
+缓缓加热盐粒
+===画面===
+const u=ease(t,0,0.94), strain=k===0?0.001:0.0005, d0=0.282, wavelength=0.154, maxStrain=0.001;
+const d=d0*(1+strain*u), theta=asin(wavelength/(2*d)), initialTheta=asin(wavelength/(2*d0)), angle=360*theta/pi, initialAngle=360*initialTheta/pi;
+const c=cos(theta), s=sin(theta), slope=s/c, cx=161, ay=115, by=153+48*strain*u/maxStrain, gap=by-ay, projection=gap*s;
+const lx=cx-projection*c, rx=cx+projection*c, py=by-projection*s, emphasis=0.3+0.7*ease(t,0.19,0.43);
+const plotLeft=381, plotRight=591, plotTop=49, plotBottom=244, angleLo=31.656, angleHi=31.699;
+const gx=plotLeft+(plotRight-plotLeft)*(angle-angleLo)/(angleHi-angleLo), gy=225-157*strain*u/maxStrain;
+const startX=plotLeft+(plotRight-plotLeft)*(initialAngle-angleLo)/(angleHi-angleLo);
+oval(157,247,126,29,muted,0.23);
+oval(157,240,126,27,ink,0.74);
+oval(157,238,112,18,blue,0.18);
+box(72,96,169,135,blue,0.16,5);
+line(72,96,101,71,ink,2,0.65);
+line(101,71,267,71,ink,2,0.74);
+line(267,71,241,96,ink,2,0.75);
+line(267,71,267,206,muted,2,0.8);
+line(267,206,241,231,muted,2,0.8);
+line(81,90,245,90,blue,10,0.23);
+frame(72,96,169,135,ink,2,0.65,5);
+dash(76,153,239,153,muted,1,0.65);
+line(76,ay,239,ay,aqua,2,0.9);
+line(76,by,239,by,aqua,2,0.9);
+line(239,ay,261,ay-20,aqua,1,0.46);
+line(239,by,261,by-20,aqua,1,0.46);
+for(let i=0;i<9;i++){
+const px=84+18*i, ion=i-2*floor(i/2)===0?aqua:violet, nextIon=i-2*floor(i/2)===0?violet:aqua;
+dot(px,ay,3,ion,0.9);
+dot(px,by,3,nextIon,0.9);
+}
+arrow(83,(ay+by)/2,83,ay+4,aqua,1.8);
+arrow(83,(ay+by)/2,83,by-4,aqua,1.8);
+line(44,ay-(cx-44)*slope,cx,ay,blue,2.5);
+arrow(cx,ay,279,ay-(279-cx)*slope,blue,2.5);
+line(44,by-(cx-44)*slope,cx,by,blue,2.5);
+arrow(cx,by,279,by-(279-cx)*slope,blue,2.5);
+dash(cx,ay,lx,py,muted,1.5,emphasis);
+dash(cx,ay,rx,py,muted,1.5,emphasis);
+line(lx,py,cx,by,gold,4,emphasis);
+line(cx,by,rx,py,gold,4,emphasis);
+dot(cx,ay,4,ink);
+dot(cx,by,4,gold);
+arc(cx,by,43,pi,pi+theta,gold,1.7,emphasis);
+for(let i=0;i<6;i++){
+const gridX=plotLeft+42*i;
+line(gridX,plotTop,gridX,plotBottom,faint,1,0.55);
+}
+for(let i=0;i<5;i++){
+const gridY=plotTop+39*i;
+line(plotLeft,gridY,plotRight,gridY,faint,1,0.55);
+}
+arrow(plotLeft,plotBottom,600,plotBottom,muted,1.6);
+arrow(plotLeft,plotBottom,plotLeft,plotTop,muted,1.6);
+mark(363,48,"d",ink);
+mark(591,266,"2θ",ink);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48, aAngle=360*asin(wavelength/(2*d0*(1+maxStrain*a)))/pi, bAngle=360*asin(wavelength/(2*d0*(1+maxStrain*b)))/pi;
+const ax=plotLeft+(plotRight-plotLeft)*(aAngle-angleLo)/(angleHi-angleLo), bx=plotLeft+(plotRight-plotLeft)*(bAngle-angleLo)/(angleHi-angleLo);
+line(ax,225-157*a,bx,225-157*b,blue,2.5,0.47);
+const end=min(b,strain*u/maxStrain), endAngle=360*asin(wavelength/(2*d0*(1+maxStrain*end)))/pi, endX=plotLeft+(plotRight-plotLeft)*(endAngle-angleLo)/(angleHi-angleLo);
+if(end>a){
+line(ax,225-157*a,endX,225-157*end,aqua,3);
+}
+}
+dash(startX,225,startX,plotBottom,muted,1.3);
+ring(startX,225,5,ink,1.5);
+dash(plotLeft,gy,gx,gy,aqua,1.4,0.7);
+dash(gx,gy,gx,plotBottom,gold,1.4,0.8);
+dot(gx,gy,9,gold,0.21);
+dot(gx,gy,4.8,gold);
+meter("层距",d,6,"nm",blue);
+meter("峰位",angle,3,"°",blue);

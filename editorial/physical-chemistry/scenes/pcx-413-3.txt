@@ -1,0 +1,27 @@
+Q 变大，电势为何下降？
+增大反应商
+示意中，Q 增到 10，琥珀箭头沿化学项 RT ln Q 向上走。要回到起点的高度，红箭头代表的电功就得向下走同样远。把这段带负号的能量变化除以正的 F，电势比 φ° 低约 59.2 毫伏。
+===画面===
+const gas = 8.314
+const temp = 298.15
+const faraday = 96485
+const q = exp(lerp(log(2), log(10), t))
+const chemical = gas * temp * log(q)
+const electric = -chemical
+const rise = 110 * chemical / (gas * temp * log(10))
+const top = 206 - rise
+box(89, 208, 459, 12, faint, 1, 4)
+dash(92, 206, 548, 206, muted, 1)
+line(122, 206, 193, 206, ink, 2)
+arrow(193, 206, 193, top, gold, 5)
+line(193, top, 445, top, ink, 2)
+arrow(445, top, 445, 206, red, 5)
+line(445, 206, 517, 206, ink, 2)
+dot(122, 206, 5, ink)
+dot(517, 206, 5, ink)
+mark(149, 170, "+", gold)
+mark(487, 170, "−", red)
+mark(320, 62, "ln Q", ink)
+mark(320, 246, "0", muted)
+meter("化学项", chemical / 1000, 2, "kJ/mol", gold)
+meter("电势变化", 1000 * electric / faraday, 1, "mV", red)

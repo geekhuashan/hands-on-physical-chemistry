@@ -1,0 +1,32 @@
+一摩尔的九焦耳怎么放大？
+增加纯水摩尔数
+蓝色水柱的截面积固定，水量从1摩尔增到10摩尔，体积也从18增到180立方厘米。每份水都经历0.50兆帕的加压，每摩尔增加9.0焦耳，所以整份水的G增量跟着水量放大，最后是90焦耳。
+===画面===
+const n=1+9*t;
+const h=18*n;
+const top=250-h;
+const total=9*n;
+line(190,48,190,250,ink,3);
+line(390,48,390,250,ink,3);
+line(190,250,390,250,ink,3);
+box(193,top,194,h,blue,0.2);
+oval(290,top,97,8,aqua,0.5);
+for(let i=0;i<10;i++){
+const y=250-18*i;
+if(y>top+3){
+line(195,y,385,y,blue,1,0.35);
+}
+}
+line(185,top-7,395,top-7,muted,5);
+for(let i=0;i<4;i++){
+const x=215+50*i;
+arrow(x,top-39,x,top-13,gold,3);
+}
+dash(416,top,416,250,muted,1);
+line(408,top,424,top,muted,2);
+line(408,250,424,250,muted,2);
+mark(450,155,"V",blue);
+mark(290,275,"n",ink);
+mark(475,65,"ΔG",gold);
+meter("水量",n,1,"mol",blue);
+meter("整份增量",total,1,"J",gold);

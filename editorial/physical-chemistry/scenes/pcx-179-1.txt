@@ -1,0 +1,39 @@
+活塞加压，水多了多少能量？
+加大活塞压力
+金色弹簧越压越短，给活塞的压力越大，蓝色水样的体积仍近似不变。图中用等距刻线标出相同的增压小格，每格都乘同一个V̄w，所以能先把小格加成Δp，再乘体积。从0.20加到0.50兆帕，压强项从3.60升到9.00焦耳每摩尔。
+===画面===
+const pressure=0.20+0.30*t
+const volume=18.0*pow(10,-6)
+const energy=volume*pressure*1000000
+const top=42+35*t
+const height=125-top
+const tip=495+99*t
+box(163,163,245,91,blue,0.14)
+line(163,125,163,254,ink,3)
+line(408,125,408,254,ink,3)
+line(163,254,408,254,ink,3)
+box(167,147,237,16,muted,0.85,3)
+line(169,163,402,163,blue,3)
+line(222,top,349,top,ink,5)
+for(let i=0;i<24;i++){
+const a=i*pi/4
+const b=(i+1)*pi/4
+line(286+29*sin(a),top+height*i/24,286+29*sin(b),top+height*(i+1)/24,gold,3)
+}
+line(286,125,286,146,ink,5)
+arrow(348,103-27*t,348,141,gold,3+3*t)
+dash(136,163,157,163,muted,1)
+dash(136,254,157,254,muted,1)
+line(136,163,136,254,muted,2)
+mark(92,208,"V̄w",blue)
+line(429,155,602,155,muted,2)
+for(let i=0;i<6;i++){
+const x=429+33*i
+line(x,148,x,162,muted,1)
+}
+line(429,155,tip,155,gold,4)
+dot(tip,155,5,gold)
+line(408,155,429,155,ink,2)
+mark(513,119,"Δp",ink)
+meter("压差",pressure,2,"MPa",gold)
+meter("压强项",energy,2,"J/mol",blue)

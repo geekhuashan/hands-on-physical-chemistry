@@ -1,0 +1,32 @@
+静止起步，位移哪来的？
+拉长首格步长
+金珠刚松手，vᵢ为零，零线下仍有一块蓝三角。底是Δt，高随Δt一起增加，因为起点的加速度保持同一个值。底乘高再折半，就有了Δt²。步长从0.25到0.50皮秒，向左位移变成四倍，达到0.125纳米。
+===画面===
+const h = lerp(0.25,0.5,t)
+const x0 = 100
+const y0 = 66
+const w = 840*h
+const d = 320*h
+const x1 = x0+w
+arrow(70,y0,578,y0,muted,1.5)
+arrow(x0,246,x0,28,muted,1.5)
+dash(x0,226,541,226,faint,1.5)
+for(let i=0;i<80;i++){
+const f = (i+0.5)/80
+const xx = x0+w*f
+line(xx,y0,xx,y0+d*f,blue,w/80+0.25,0.24)
+}
+line(x0,y0,x1,y0,blue,3)
+line(x0,y0,x1,y0+d,blue,3)
+line(x1,y0,x1,y0+d,gold,3)
+dot(x0,y0,5,ink)
+dot(x1,y0+d,6,gold)
+line(x0,251,x1,251,muted,1.5)
+line(x0,245,x0,257,muted,1.5)
+line(x1,245,x1,257,muted,1.5)
+mark(77,33,"vᵢ",ink)
+mark(597,y0,"τ",ink)
+mark(x1+32,y0+d/2,"aΔt",ink)
+mark(x0+w/2,272,"Δt",ink)
+meter("步长",h,2,"ps",gold)
+meter("向左位移",-0.5*h*h,4,"nm",blue)

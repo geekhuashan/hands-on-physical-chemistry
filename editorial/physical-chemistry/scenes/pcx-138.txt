@@ -1,0 +1,78 @@
+窗玻璃温差减半，熵增速率变几成？
+温差 4 K
+温差 2 K
+穿过玻璃|蓝色玻璃夹在两枚探头之间，青色箭头从暖面指向冷面，金色取样线沿厚度移动。|J_q=-\kappa\,dT/dx
+缩小薄层|跟着金点看右图，倒温度朝冷面升高，紫线连接的两点越靠近，斜率越接近当地的斜率。|X_q=d(1/T)/dx
+中点算账|金线停在玻璃中点，两档都读到三百开尔文，温差减半时热流和斜率各减半，右侧读数变成四分之一。|\sigma=J_qX_q=\kappa(T'/T)^2
+假设四毫米玻璃稳态一维导热且导热系数恒为一，厚度放大示意，温差四开尔文时中点每立方米每开尔文的熵产生率约为十一点一瓦。
+窗玻璃剖面
+倒温度曲线
+移动取样线
+===画面===
+const u=ease(t,0,0.93), p=0.5*u, d=k===0?4:2, L=0.004, Th=300+d/2, Tc=300-d/2, T=Th-d*p, J=d/L;
+const x=86+144*p, half=lerp(0.15,0.024,ease(t,0.28,0.92)), a=max(0,p-half), b=p+half;
+const gx=388, gw=204, gy=148, scale=3100000, px=gx+gw*p, py=gy-scale*(1/T-1/300);
+const ax=gx+gw*a, bx=gx+gw*b, ay=gy-scale*(1/(Th-d*a)-1/300), by=gy-scale*(1/(Th-d*b)-1/300);
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.55);
+box(86,57,144,185,blue,0.13);
+for(let i=0;i<12;i++){
+const z=(i+0.5)/12, tint=z<0.5?gold:blue;
+box(86+12*i,62,12,174,tint,abs(z-0.5)*d*0.15);
+line(86+12*i,62,86+12*i,236,faint,1,0.42);
+}
+box(68,39,180,24,muted,0.38,5);
+box(68,235,180,24,muted,0.38,5);
+frame(68,39,180,24,muted,1.5,0.75,5);
+frame(68,235,180,24,muted,1.5,0.75,5);
+line(86,63,86,235,gold,2.5,0.85);
+line(230,63,230,235,blue,2.5,0.9);
+line(98,63,98,235,ink,1,0.25);
+line(218,63,218,235,ink,1,0.25);
+dash(158,65,158,233,ink,1,0.4);
+box(86+144*a,73,144*(b-a),153,violet,0.19,2);
+line(86+144*a,73,86+144*a,226,violet,1,0.65);
+line(86+144*b,73,86+144*b,226,violet,1,0.65);
+for(let i=0;i<3;i++){
+const yy=101+47*i, f=t*(1.2+0.45*d)+i/3, z=f-floor(f), hx=109+85*z;
+arrow(107,yy,107+21*d,yy,aqua,2,0.45);
+dot(hx,yy,3.2,aqua,min(1,8*z,8*(1-z)));
+}
+line(35,191,58,191,gold,2,0.7);
+line(58,191,58,148,gold,2,0.7);
+line(58,148,86,148,gold,3);
+line(230,148,256,148,blue,3);
+line(256,148,256,191,blue,2,0.8);
+line(256,191,281,191,blue,2,0.8);
+dot(86,148,5,gold);
+dot(230,148,5,blue);
+line(x,73,x,226,gold,2.5);
+dot(x,73,4,gold);
+dot(x,226,4,gold);
+for(let i=0;i<5;i++){
+const xx=gx+gw*i/4;
+line(xx,65,xx,239,faint,1,0.55);
+}
+line(gx,gy,gx+gw,gy,faint,1,0.75);
+dash(gx+gw/2,65,gx+gw/2,239,ink,1,0.4);
+arrow(374,239,608,239,muted,1.5);
+arrow(374,239,374,53,muted,1.5);
+mark(376,34,"1/T",ink);
+mark(608,260,"x",ink);
+for(let i=0;i<40;i++){
+const z=i/40, zz=(i+1)/40, v=gy-scale*(1/(Th-d*z)-1/300), vv=gy-scale*(1/(Th-d*zz)-1/300), q=max(z,min(zz,p)), vq=gy-scale*(1/(Th-d*q)-1/300);
+line(gx+gw*z,v,gx+gw*zz,vv,blue,2.2,0.72);
+if(q>z){
+line(gx+gw*z,v,gx+gw*q,vq,aqua,3);
+}
+}
+dash(px,py,px,239,gold,1,0.66);
+dash(374,py,px,py,gold,1,0.54);
+line(ax,ay,bx,ay,violet,1.5,0.8);
+line(bx,ay,bx,by,violet,1.5,0.8);
+line(ax,ay,bx,by,violet,2.8);
+ring(gx,gy-scale*(1/Th-1/300),4,ink,1.5,0.8);
+dot(bx,by,3.5,violet);
+dot(px,py,5,gold);
+meter("取样温度",T,2,"K",gold);
+meter("熵产生率",J*d/(L*T*T),2,"W/(m³·K)",gold);

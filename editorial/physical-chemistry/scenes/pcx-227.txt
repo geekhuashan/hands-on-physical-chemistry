@@ -1,0 +1,66 @@
+杯底糖粒停住时，相图上的点在哪？
+20 °C恒温
+40 °C恒温
+余晶变少|看杯底的白色晶层逐渐变薄，用初投糖量减去当下的余晶质量，就得到了溶进水里的糖量。|m_B^L=m_{B,0}-m_B^s
+换算组成|把溶入的糖和杯里的水各除以摩尔质量，再取糖所占的份额，右图金点便沿恒温线向右移动。|x_B^L=\frac{n_B}{n_A+n_B},\quad n_i=\frac{m_i}{M_i}
+落定一点|等杯底晶层和金点都停稳，且杯底仍有余晶，就用金点的液相组成与恒温温度标定平衡点。|(x_B^L,T)
+假设密闭恒压恒温，晶层厚度和溶解进度均为示意，二十摄氏度下用一百克水投糖二百五十克，剩五十克时液相糖摩尔分数约为百分之九点五二。
+恒温糖水杯
+液相组成与温度
+搅拌并等待
+===画面===
+const u=ease(t,0,0.92), dissolved=(k===0?200:238)*u, solid=250-dissolved, fraction=dissolved/(1900+dissolved)
+const h=108*solid/250, bed=244-h, x0=381, x20=x0+1840*200/2100, x40=x0+1840*238/2138
+const y20=158, y40=79, yy=k===0?y20:y40, xx=x0+1840*fraction, target=k===0?x20:x40
+line(321,31,321,271,faint,1)
+box(33,64,248,203,blue,0.09,21)
+frame(33,64,248,203,muted,1,0.65,21)
+box(42,75,230,184,blue,0.08,17)
+line(66,75,248,75,k===0?blue:aqua,3,0.8)
+box(69,87,176,163,blue,0.12,13)
+box(74,109,166,135,aqua,0.15+0.19*u,8)
+line(77,109,237,109,aqua,2,0.85)
+line(80,114,126,114,ink,1,0.35)
+box(76,bed,162,h,violet,0.35,3)
+for(let i=0;i<40;i++){
+const c=i%8, r=floor(i/8), cx=86+20*c+2*(r%2), cy=bed+(r+0.5)*h/5
+const ry=min(7,h/11), rx=6+(i%3)
+oval(cx,cy,rx,ry,ink,0.79+0.07*(i%3))
+line(cx-rx,cy,cx+1,cy-ry,violet,1,0.58)
+line(cx+1,cy-ry,cx+rx,cy,blue,1,0.55)
+}
+for(let i=0;i<6;i++){
+const sy=118+17*i
+line(222-(i%2===0?12:7),sy,233,sy,ink,1,0.44)
+}
+const exchange=ease(t,0.60,0.78), shift=3*sin(2*pi*3*t)
+arrow(138,bed-4,138,bed-20+shift,aqua,2,0.9)
+arrow(156,bed-20-shift,156,bed-4,gold,2,0.22+0.68*exchange)
+frame(69,87,176,163,ink,2,0.85,13)
+line(76,122,76,233,ink,2,0.28)
+box(60,81,194,11,muted,1,4)
+line(69,83,245,83,ink,1,0.7)
+for(let i=0;i<5;i++){
+const gx=x0+46*(i+1)
+line(gx,56,gx,243,faint,1,0.63)
+line(gx,243,gx,249,muted,1)
+}
+line(x0,y20,612,y20,faint,1)
+line(x0,y40,612,y40,faint,1)
+arrow(x0,243,614,243,muted,2)
+arrow(x0,243,x0,43,muted,2)
+mark(361,46,"T",ink)
+mark(604,266,"x",ink)
+dash(x0,yy,target,yy,muted,1,0.75)
+dash(xx,yy,xx,243,gold,1,0.67)
+dot(xx,243,3,gold,0.8)
+dot(x0,yy,3,aqua)
+ring(x20,y20,6,blue,2,0.9)
+ring(x40,y40,6,aqua,2,0.9)
+if(xx>x0){
+line(x0,yy,xx,yy,aqua,3,0.85)
+}
+ring(xx,yy,10,gold,1,0.55)
+dot(xx,yy,5,gold)
+meter("剩余糖晶",solid,1,"g",blue)
+meter("糖摩尔分数",100*fraction,k===0?2:1,"%",blue)

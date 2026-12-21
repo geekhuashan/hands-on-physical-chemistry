@@ -1,0 +1,33 @@
+两端黏度一除，为什么余量倒过来？
+移向高摩擦端
+蓝方块面积代表低摩擦端黏度，金框面积代表当前黏度，边长与黏度的平方根成正比。两块面积相除时，液相黏度约掉。滑到底，边长比为低摩擦余量0.20除以高摩擦余量1⁄9，平方得到3.24倍。
+===画面===
+const j=lerp(0.60,0.54,t)
+const r0=1-0.48/0.60
+const r=1-0.48/j
+const q=r0/r
+const a=112
+const b=a*q
+const x=220
+const y=248
+const top=y-b
+const right=x+b
+box(x,top,b,b,gold,0.22)
+box(x,y-a,a,a,blue,0.24)
+for(let i=0;i<6;i++){
+const d=18+i*16
+line(x+5,y-a+d,x+a-5,y-a+d,blue,1,0.45)
+}
+frame(x,y-a,a,a,blue,2)
+frame(x,top,b,b,gold,3)
+dot(x,y,4,ink)
+dash(x-15,y-a,x,y-a,blue,2)
+dash(x-15,y,x,y,blue,2)
+line(x-15,y-a,x-15,y,blue,3)
+mark(x-53,y-a/2,"√ηₗ",blue)
+dash(right,top,right+23,top,gold,2)
+dash(right,y,right+23,y,gold,2)
+line(right+23,top,right+23,y,gold,3)
+mark(right+52,y-b/2,"√η",ink)
+meter("余量之比",q,2,"1",blue)
+meter("黏度倍率",q*q,2,"×",gold)

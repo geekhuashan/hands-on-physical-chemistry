@@ -1,0 +1,32 @@
+曲线在上，怎么积出负数？
+向左压缩气体
+金色小片的高度是a/Vₘ²，红箭头却朝体积减小的方向，所以每片乘上的体积增量为负。终点从0.020移到0.010时，倒数从50升到100，累加便得0.36乘以50减100，即−18焦耳每摩尔。
+===画面===
+const vend=0.020-0.010*t;
+const energy=0.36*(50-1/vend);
+const xe=95+(vend-0.010)*42000;
+const ye=235-0.36/(vend*vend)*0.045;
+for(let i=0;i<40;i++){
+const va=0.010+i*0.00025;
+const vb=va+0.00025;
+const mid=(va+vb)/2;
+if(mid>=vend){
+box(95+(va-0.010)*42000,235-0.36/(mid*mid)*0.045,10.5,0.36/(mid*mid)*0.045,gold,0.35);
+}
+line(95+(va-0.010)*42000,235-0.36/(va*va)*0.045,95+(vb-0.010)*42000,235-0.36/(vb*vb)*0.045,blue,3);
+}
+arrow(70,235,565,235,muted,2);
+arrow(75,250,75,42,muted,2);
+dash(95,73,95,235,muted,1);
+dash(75,73,95,73,muted,1);
+dash(515,194.5,515,235,muted,1);
+dash(xe,ye,xe,235,gold,2);
+dot(xe,ye,6,gold);
+arrow(515,260,xe-14,260,red,3);
+line(515,252,515,268,ink,2);
+mark(584,235,"Vₘ",muted);
+mark(75,27,"πₜ",muted);
+mark(515,283,"V₁",ink);
+mark(xe,214,"V₂",gold);
+meter("终点体积",vend,3,"m³/mol",gold);
+meter("内能变化",energy,1,"J/mol",red);

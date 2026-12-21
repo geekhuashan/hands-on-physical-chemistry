@@ -1,0 +1,28 @@
+位移翻倍，势能怎么变四倍？
+放大位移
+示意取k为2牛顿每米。蓝边的长度代表x，青绿方片的面积按同一比例代表x²。把边长从1米拖到2米，方片就铺满四个灰虚线小格。V等于面积所代表的x²乘固定的k/2，所以势能从1焦耳升到4焦耳。
+===画面===
+const x = 1 + t
+const kDemo = 2
+const V = kDemo * x * x / 2
+const left = 233
+const bottom = 245
+const s = 86 * x
+const top = bottom - s
+box(left,top,s,s,aqua,0.23)
+frame(left,73,172,172,faint,2)
+dash(319,73,319,245,muted,1)
+dash(233,159,405,159,muted,1)
+line(left,top,left+s,top,aqua,3)
+line(left+s,top,left+s,bottom,aqua,3)
+line(left,bottom,left+s,bottom,blue,4)
+line(left,top,left,bottom,blue,4)
+line(left,top,left-12,top,blue,2)
+line(left,bottom,left-12,bottom,blue,2)
+line(left,bottom,left,bottom+10,blue,2)
+line(left+s,bottom,left+s,bottom+10,blue,2)
+mark(194,bottom-s/2,"x",blue)
+mark(left+s/2,273,"x",blue)
+mark(left+s/2,bottom-s/2,"x²",ink)
+meter("位移",x,2,"m",blue)
+meter("势能",V,2,"J",aqua)

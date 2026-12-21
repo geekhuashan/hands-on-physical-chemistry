@@ -1,0 +1,37 @@
+糖的摩尔数该除以谁？
+放大母液取样
+把母液的总摩尔数示意成圆面积，金色扇区是糖，蓝色是水。样品从半份增至整份，糖从0.292增到0.585摩尔，两块面积一起翻倍。x_B^L要用金色除以整个圆，故始终约为0.0952，整份正对应100克水与200克糖。
+===画面===
+const scale=0.5+0.5*t;
+const nA=100/18.0*scale;
+const nB=200/342*scale;
+const total=nA+nB;
+const fraction=nB/total;
+const radius=103*sqrt(scale);
+const cx=320;
+const cy=153;
+const start=-pi/2;
+const end=start+2*pi*fraction;
+oval(cx,cy,radius,radius,blue,0.16);
+for(let i=0;i<100;i++){
+const angle=start+(end-start)*i/99;
+line(cx,cy,cx+radius*cos(angle),cy+radius*sin(angle),gold,2,0.85);
+}
+ring(cx,cy,radius,blue,2);
+arc(cx,cy,radius,start,end,gold,4);
+line(cx,cy,cx+radius*cos(start),cy+radius*sin(start),ink,2);
+line(cx,cy,cx+radius*cos(end),cy+radius*sin(end),ink,2);
+const middle=(start+end)/2;
+const bx=cx+radius*0.74*cos(middle);
+const by=cy+radius*0.74*sin(middle);
+line(bx,by,442,57,gold,1.5);
+line(442,57,486,57,gold,1.5);
+mark(512,57,"nᴮ",gold);
+line(cx-radius*0.58,cy+radius*0.30,191,209,blue,1.5);
+line(191,209,151,209,blue,1.5);
+mark(124,209,"nᴬ",blue);
+line(cx-radius,274,cx+radius,274,muted,1.5);
+line(cx-radius,268,cx-radius,279,muted,1.5);
+line(cx+radius,268,cx+radius,279,muted,1.5);
+meter("总物质的量",total,3,"mol",blue);
+meter("糖摩尔分数",fraction,4,"",gold);

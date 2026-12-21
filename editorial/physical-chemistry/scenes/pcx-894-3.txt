@@ -1,0 +1,37 @@
+怎么一眼看出哪组层距短？
+同步走完短尺
+两个剖面用同一比例画出，灰框底边都长a。金点沿青尺垂直于蓝色层线移动，同步走过各自层距的相同比例。走到头，左尺长a除以√3，右尺长a除以2，所以右尺约是左尺的86.6%。
+===画面===
+const a = 0.405
+const w = 138
+const h = w*sqrt(2)
+const bottom = 249
+const left = 105
+const right = 397
+const dx = w/3
+const dy = h/3
+const rise = w/sqrt(2)
+frame(left,bottom-h,w,h,muted,1.5)
+frame(right,bottom-h,w,h,muted,1.5)
+line(left,bottom-rise,left+w,bottom,blue,3)
+line(left,bottom-h,left+w,bottom-rise,blue,3)
+line(right,bottom-h,right,bottom,blue,3)
+line(right+w/2,bottom-h,right+w/2,bottom,blue,3)
+line(right+w,bottom-h,right+w,bottom,blue,3)
+for(let i=0;i<9;i++){
+const f = i/8
+dot(left+w*f,bottom-rise+rise*f,3,blue)
+dot(right+w/2,bottom-h+h*f,3,blue)
+}
+line(left-20,bottom-20/sqrt(2),left+12,bottom+12/sqrt(2),blue,3)
+line(left,bottom,left+dx,bottom-dy,aqua,4)
+line(right,171,right+w/2,171,aqua,4)
+dot(left+dx*t,bottom-dy*t,6,gold)
+dot(right+w*t/2,171,6,gold)
+line(left,269,left+w,269,muted,1.5)
+line(right,269,right+w,269,muted,1.5)
+mark(174,39,"111",ink)
+mark(466,39,"200",ink)
+mark(320,269,"a",ink)
+meter("左尺已走",t*a/sqrt(3),3,"nm",aqua)
+meter("右尺已走",t*a/2,3,"nm",gold)

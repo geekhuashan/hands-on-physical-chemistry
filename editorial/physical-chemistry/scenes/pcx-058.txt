@@ -1,0 +1,77 @@
+空气扩到两倍大，温度会降吗？
+等容真空室
+阻力活塞
+气体扩展|看蓝点从左室散进右侧，外壁始终固定，隔热盒也没有从外界吸热。|Q=0
+能量收支|右侧有活塞时，气体推着它向右并对外做功，右侧是真空时外功为零。|\Delta U=Q-W=-W
+温度落点|右图横向跟踪进入右侧的气量，金点的高度对应由剩余内能换算出的平衡温度。|\Delta T=\Delta U/C_V
+假设零点一摩尔理想空气从三百开尔文扩展至四升，蓝点仅作示意，活塞对外做功二点零八焦耳时，终温约为二百九十九开尔文。
+隔热双室盒
+气量与温度
+推进气体扩展
+===画面===
+const u=ease(t,0,0.93), volume=2+2*u, frac=k===0?0.5*u:u/(1+u);
+const work=k===0?0:2.08*u, temp=300-work/2.08;
+const wall=157+116*u, divider=157, gap=24*ease(t,0,0.34);
+const gx=381+211*(2*frac), gy=95+107*(300-temp);
+box(20,18,274,264,faint,0.12,19);
+box(348,18,272,264,faint,0.12,19);
+box(32,63,250,164,muted,0.18,14);
+frame(32,63,250,164,muted,2,1,14);
+frame(41,73,232,144,ink,1,0.55,7);
+box(42,74,k===0?115:wall-42,142,blue,0.13,5);
+for(let i=0;i<15;i++){
+const hatch=42+16*i;
+line(hatch,68,hatch+5,64,muted,1,0.7);
+line(hatch,226,hatch+5,221,muted,1,0.7);
+}
+dash(divider,75,divider,215,muted,1,0.42);
+if(k===0){
+box(153,74,8,71-gap,muted,0.82,2);
+box(153,145+gap,8,71-gap,muted,0.82,2);
+if(gap>3){
+arrow(143,145,177,145,aqua,2,0.72*(1-ease(t,0.78,0.93)));
+}
+}else{
+box(wall-3,74,6,142,gold,0.85,2);
+line(wall+3,145,273,145,muted,3,0.7);
+arrow(wall-33,145,wall-9,145,gold,2,0.85);
+}
+for(let i=0;i<36;i++){
+const col=i%6, row=floor(i/6), phase=2*pi*i/13;
+const rank=i%2===0?floor(i/2):18+floor(i/2);
+const cross=rank<18?ease(u,rank/18,(rank+1)/18):0;
+const homeX=54+17*col, homeY=86+23*row;
+const destX=177+16*((floor(i/2))%6), destY=87+23*((row+2*col)%6);
+const before=clip(2*cross), after=clip(2*cross-1);
+const freeX=lerp(lerp(homeX,157,before),destX,after);
+const freeY=lerp(lerp(homeY,145,before),destY,after);
+const vent=abs(2*cross-1);
+const px=k===0?freeX+3*vent*sin(phase+31*t):48+(homeX-48)*(volume/2)+3*sin(phase+31*t);
+const py=k===0?freeY+4*vent*cos(phase+29*t):homeY+4*cos(phase+29*t);
+dot(px,py,2.7,px>divider?aqua:blue,0.94);
+}
+line(43,247,272,247,muted,1,0.75);
+line(43,242,43,252,muted,1.5);
+line(157,242,157,252,muted,1.5);
+line(272,242,272,252,muted,1.5);
+line(43,247,k===0?157+115*u:wall,247,aqua,3,0.8);
+arrow(381,241,605,241,muted,1.6);
+arrow(381,241,381,47,muted,1.6);
+mark(363,55,"T",ink);
+mark(600,260,"nᵣ",ink);
+dash(381,95,592,95,faint,1,0.8);
+dash(381,202,592,202,faint,1,0.8);
+dash(592,95,592,241,faint,1,0.7);
+for(let i=0;i<32;i++){
+const a=i/32, b=(i+1)/32;
+const qa=min(a,2*frac), qb=min(b,2*frac);
+const ya=k===0?95:95-107*(1-1/(1-qa/2));
+const yb=k===0?95:95-107*(1-1/(1-qb/2));
+line(381+211*qa,ya,381+211*qb,yb,aqua,3,0.9);
+}
+dash(gx,gy,gx,241,gold,1.2,0.65);
+dash(381,gy,gx,gy,gold,1.2,0.65);
+ring(381,95,5,ink,1.5,0.9);
+dot(gx,gy,5,gold);
+meter("右侧气量",100*frac,1,"mmol",aqua);
+meter("平衡温度",temp,2,"K",gold);

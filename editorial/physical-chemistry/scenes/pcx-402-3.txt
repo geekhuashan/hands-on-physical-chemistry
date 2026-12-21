@@ -1,0 +1,34 @@
+除以场强后，少了多少？
+增加回流水速
+图中横轴是水速v_s，纵轴是u_eff，读数标明尺度。场强固定为100伏每米，金点随回流沿蓝线下降。水速从−1变到−2微米每秒，迁移率就从4.0降到3.0个10⁻⁸平方米每伏秒，红色竖段是负项v_s/ℰ带来的减少。
+===画面===
+const back=1+t;
+const px=535-180*back;
+const py=65+36*back;
+line(75,245,570,245,muted,2);
+line(535,250,535,45,muted,2);
+mark(584,267,"v_s",muted);
+mark(481,39,"u_eff",muted);
+dash(100,65,535,65,faint,1);
+dash(100,101,535,101,faint,1);
+dash(100,137,535,137,faint,1);
+dash(355,65,355,245,faint,1);
+dash(175,65,175,245,faint,1);
+for(let i=0;i<40;i++){
+const a=2.4*i/40;
+const b=2.4*(i+1)/40;
+line(535-180*a,65+36*a,535-180*b,65+36*b,blue,3);
+}
+ring(535,65,6,blue,2);
+mark(567,65,"u₀",blue);
+dash(px,py,px,245,gold,1);
+dash(px,py,535,py,gold,1);
+line(px-11,65,px+11,65,red,2);
+arrow(px,68,px,py-10,red,3);
+dot(px,py,8,gold);
+ring(px,py,12,gold,2,0.35);
+mark(px-25,(65+py)/2,"Δu",red);
+line(355,245,355,252,muted,2);
+line(175,245,175,252,muted,2);
+meter("当地水速",-back,1,"µm/s",aqua)
+meter("有效迁移率",5-back,1,"10⁻⁸ m²/(V·s)",gold)

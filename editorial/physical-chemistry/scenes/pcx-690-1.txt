@@ -1,0 +1,30 @@
+算占比时，灰色那份去哪了？
+移动配比界线
+灰色是载体，左杯的投料质量 m₁ 乘活性分数 s₁，只留下蓝色那半份。把蓝、青两份活性物放到下方同一排，合计十克。蓝色从六克增到七克时，分母仍是十克，所以 w₁ 从六成升到七成。
+===画面===
+const active = 6 + t
+const left = active * 20
+const right = (10 - active) * 20
+const split = 110 + active * 42
+box(65,48,left,76,muted,0.24,6)
+box(65,86,left,38,blue,0.83)
+frame(65,48,left,76,ink,2,0.8,6)
+line(65,86,65+left,86,ink,1,0.55)
+box(443,86,right,38,aqua,0.83,5)
+frame(443,86,right,38,ink,2,0.8,5)
+line(52,130,218,130,muted,3)
+line(431,130,536,130,muted,3)
+mark(135,29,"m₁",ink)
+mark(478,64,"m₂",ink)
+arrow(65+left/2,143,110+active*21,203,blue,3)
+arrow(443+right/2,143,(split+530)/2,203,aqua,3)
+box(110,216,active*42,30,blue,0.86)
+box(split,216,(10-active)*42,30,aqua,0.86)
+frame(110,216,420,30,ink,2,0.8)
+for(let i=1;i<10;i++){
+line(110+i*42,237,110+i*42,245,ink,1,0.48)
+}
+line(split,211,split,252,ink,2)
+mark(110+active*21,272,"w₁",blue)
+meter("蓝色活性",active,1,"g",blue)
+meter("活性占比",active*10,0,"%",blue)

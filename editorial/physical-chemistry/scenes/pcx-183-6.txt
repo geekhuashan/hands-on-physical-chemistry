@@ -1,0 +1,34 @@
+甘油份额为什么要平方？
+拉长正方形边
+示意把x画成正方形的边，金边一挪，两条边就一起变长。x从0.25翻到0.50时，原来那块蓝格能在新方形里铺四块。k固定为0.8，面积乘k，lnγₐ也变成四倍。
+===画面===
+const x = 0.25+0.5*t
+const side = 230*x
+const base = 231
+const left = 153
+const ref = 57.5
+const right = left+side
+const top = base-side
+frame(left,base-230,230,230,faint,1)
+box(left,top,side,side,blue,0.25)
+box(left,base-ref,ref,ref,blue,0.26)
+for(let i=1;i<3;i++){
+const d = i*ref
+if (side>d) {
+line(left+d,top,left+d,base,blue,1,0.65)
+line(left,base-d,right,base-d,blue,1,0.65)
+}
+}
+line(left,base,right,base,blue,2)
+line(left,top,left,base,blue,2)
+line(left,top,right,top,gold,3)
+line(right,top,right,base,gold,3)
+line(left,250,right,250,blue,2)
+line(left,244,left,256,blue,2)
+line(right,244,right,256,blue,2)
+mark(left+side/2,271,"x",blue)
+mark(128,base-side/2,"x",blue)
+mark(480,base-103,"x²",ink)
+dash(right+9,base-side/2,443,base-103,muted,1)
+meter("甘油份额",x,2,"1",blue)
+meter("水因子对数",0.8*x*x,3,"1",gold)

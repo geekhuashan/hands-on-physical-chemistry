@@ -1,0 +1,28 @@
+扩五倍的那份能赢吗？
+调低氮气配比
+蓝块算氮气，青块算氧气。块宽按nᵢ分，块高按ln(1/xᵢ)定，面积再乘R就是各自的熵增。氮降到两成时，蓝块虽更窄，却高到足以多贡献一点。把两块面积对应的熵增相加，才是整盒的账。
+===画面===
+const R = 8.314
+const x = 0.50-0.30*t
+const y = 1-x
+const hn = 102*log(1/x)
+const ho = 102*log(1/y)
+const split = 73+494*x
+const base = 228
+box(73,base-hn,494*x,hn,blue,0.29)
+box(split,base-ho,494*y,ho,aqua,0.34)
+frame(73,base-hn,494*x,hn,blue,2)
+frame(split,base-ho,494*y,ho,aqua,2)
+line(73,base,567,base,ink,2)
+dash(73,base-102*log(2),567,base-102*log(2),muted,1,0.65)
+line(60,base-hn,60,base,blue,2)
+line(54,base-hn,66,base-hn,blue,2)
+line(54,base,66,base,blue,2)
+line(split,239,split,252,muted,2)
+line(73,245,567,245,muted,2)
+line(73,239,73,252,muted,2)
+line(567,239,567,252,muted,2)
+mark((73+split)/2,268,"nᵢ",blue)
+mark((split+567)/2,268,"nᵢ",aqua)
+meter("氮气贡献",R*x*log(1/x),2,"J/K",blue)
+meter("氧气贡献",R*y*log(1/y),2,"J/K",aqua)

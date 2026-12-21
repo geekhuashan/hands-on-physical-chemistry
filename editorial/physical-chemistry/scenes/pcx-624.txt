@@ -1,0 +1,78 @@
+两次收到的光一样多，哪次先暗下去？
+膜氧100μM
+无氧加滤片
+探头余光|拖动滑条看关灯后的探头帽，青色膜光穿过接收光路，右图金点同步下移。|I(s)=I(0)e^{-s/\tau}
+碰氧退激|膜里有氧就多一条退激路径，金色虚线标出当前余光降到自身初值约三成七的时刻。|\tau^{-1}=k_f+k_{nr}+k_qc_Q
+比寿命|比较两条曲线下的总光量，再看金色寿命线落在哪儿，滤片压低起点，膜氧缩短寿命。|\tau=\frac{60\,\mu s}{1+0.6} =37.5\,\mu s
+假设同膜同温且激发数相同，拖动可选择关灯后的时刻，单位为微秒，膜氧为每升一百微摩尔时，关灯后三十七点五微秒降至自身初值约三成七。
+水下探头帽
+接收余光
+推进关灯后时间
+===画面===
+const elapsed=240*t, oxygen=k===0, concentration=oxygen?0.0001:0, lifetime=60/(1+100000000*60/1000000*concentration), transmission=oxygen?1:0.625;
+const remaining=exp(-elapsed/lifetime), received=transmission*remaining, otherLifetime=oxygen?60:37.5, otherTransmission=oxygen?0.625:1;
+const leftX=380, baseY=248, width=224, height=196, nowX=leftX+width*t, nowY=baseY-height*received;
+const lifeX=leftX+width*lifetime/240, lifeY=baseY-height*transmission*exp(-1);
+box(24,82,266,178,blue,0.09,15);
+frame(24,66,266,194,muted,2,0.75,15);
+line(32,82,282,82,aqua,2,0.62);
+for(let i=0;i<6;i++){
+line(29,105+i*24,39+(i%2)*7,105+i*24,muted,1,0.5);
+}
+box(147,22,23,34,muted,0.66,6);
+box(112,43,93,131,muted,0.33,13);
+frame(112,43,93,131,ink,2,0.78,13);
+box(123,55,71,110,faint,0.45,8);
+box(104,145,109,64,blue,0.26,12);
+frame(104,145,109,64,blue,2,0.95,12);
+box(114,154,89,43,faint,0.68,7);
+box(170,62,17,15,muted,0.86,3);
+box(171,75,15,4,ink,0.8,1);
+box(131,62,13,15,blue,0.37,3);
+line(131,80,144,80,muted,2,0.8);
+line(154,191,179,91,aqua,16,0.23*remaining);
+line(154,191,179,79,aqua,4,0.85*received);
+dot(179,81,6,aqua,0.15+0.8*received);
+if(k===1){
+box(157,110,35,8,violet,0.82,2);
+line(159,113,190,113,ink,1,0.55);
+}
+box(111,190,95,9,aqua,0.28,4);
+oval(158,195,47,13,aqua,0.3*remaining);
+line(113,195,204,195,aqua,3,0.3+0.7*remaining);
+for(let i=0;i<9;i++){
+dot(119+i*10,195,2.6,gold,0.12+0.88*remaining);
+}
+if(oxygen){
+for(let i=0;i<5;i++){
+const particleX=91+i*34+4*sin(2*pi*t+i), particleY=222+11*(i%2)+4*cos(2*pi*t+i);
+dot(particleX-3,particleY,3.2,violet,0.86);
+dot(particleX+3,particleY,3.2,violet,0.86);
+}
+arrow(159,222,159,203,violet,2,0.3+0.6*remaining);
+}
+for(let i=0;i<4;i++){
+line(leftX,baseY-height*(i+1)/4,604,baseY-height*(i+1)/4,faint,1,0.55);
+line(leftX+width*(i+1)/4,52,leftX+width*(i+1)/4,baseY,faint,1,0.45);
+}
+for(let i=0;i<64;i++){
+const fraction=i/64, nextFraction=(i+1)/64, segment=max(0,min(t,nextFraction)-fraction), x=leftX+width*fraction, nextX=leftX+width*nextFraction;
+const current=transmission*exp(-240*fraction/lifetime), nextCurrent=transmission*exp(-240*nextFraction/lifetime), other=otherTransmission*exp(-240*fraction/otherLifetime), nextOther=otherTransmission*exp(-240*nextFraction/otherLifetime);
+if(segment>0){
+box(x,baseY-height*transmission*exp(-240*(fraction+segment/2)/lifetime),width*segment,height*transmission*exp(-240*(fraction+segment/2)/lifetime),aqua,0.19);
+}
+line(x,baseY-height*other,nextX,baseY-height*nextOther,violet,2,0.85);
+line(x,baseY-height*current,nextX,baseY-height*nextCurrent,aqua,2.5,0.95);
+}
+arrow(leftX,baseY,610,baseY,muted,1.5);
+arrow(leftX,baseY,leftX,35,muted,1.5);
+mark(363,37,"I",ink);
+mark(611,268,"s",ink);
+dash(leftX,lifeY,lifeX,lifeY,gold,1,0.55);
+dash(lifeX,lifeY,lifeX,baseY,gold,1,0.78);
+ring(lifeX,lifeY,4.5,gold,1.5);
+dot(leftX,baseY-height*transmission,4,aqua);
+line(nowX,nowY,nowX,baseY,gold,1.5,0.45);
+dot(nowX,nowY,5,gold);
+meter("关灯后",elapsed,1,"μs",blue);
+meter("余光",100*received,2,"%",gold);

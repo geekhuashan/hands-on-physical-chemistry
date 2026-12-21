@@ -1,0 +1,38 @@
+缺口里怎么有两个qf？
+调大电压降幅
+金底边是qf，右边红高是kqf，所以红三角形的面积要把两个qf相乘，再除以2。底边固定为360库仑，红高从0.6伏增到1.2伏，缺口就从108焦耳增到216焦耳。长方形扣掉红角，蓝色部分就是W。
+===画面===
+const charge=360
+const drop=lerp(0.6,1.2,t)
+const missing=charge*drop/2
+const energy=3*charge-missing
+const left=99
+const right=518
+const top=46
+const base=234
+const depth=(base-top)*drop/3
+box(left,top,right-left,base-top,blue,0.19)
+for(let i=0;i<84;i++){
+const fraction=(i+0.5)/84
+const x=left+(right-left)*fraction
+box(x-2.5,top,5,depth*fraction,red,0.62)
+}
+frame(left,top,right-left,base-top,muted,1)
+line(left,top,right,top,red,2)
+line(right,top,right,top+depth,red,3)
+line(left,top,right,top+depth,blue,3)
+line(left,base,right,base,gold,3)
+line(left,base-5,left,base+5,gold,2)
+line(right,base-5,right,base+5,gold,2)
+line(83,top,83,base,muted,1.5)
+line(78,top,88,top,muted,1.5)
+line(78,base,88,base,muted,1.5)
+dash(right+4,top,549,top,red,1)
+dash(right+4,top+depth,549,top+depth,red,1)
+line(549,top,549,top+depth,red,2)
+mark(54,140,"U₀",ink)
+mark(310,262,"qf",ink)
+mark(586,top+depth/2,"kqf",red)
+mark(310,167,"W",blue)
+meter("缺口能量",missing,0,"焦耳",red)
+meter("灯收到电能",energy,0,"焦耳",blue)

@@ -1,0 +1,35 @@
+斜率前的 x 从哪来？
+缩短取点步长
+取 x＝3，蓝段从 y 出发，金段从 xy 出发，金段的横宽始终是蓝段的三倍。两段的熵增都除以蓝段横宽，金段所得便是自身割线斜率的三倍。两段同步缩短，割线就逐渐贴近各自的切线。
+===画面===
+const h=lerp(0.8,0.04,t)
+const u=90
+const v=250
+const d=96*h
+const ay=225
+const by=225-104*log(3)
+const ae=225-104*log(1+h)
+const be=225-104*log(3+3*h)
+arrow(54,249,604,249,muted,2)
+arrow(54,249,54,32,muted,2)
+dash(u,ay,u,249,muted,1)
+dash(v,by,v,249,muted,1)
+for(let i=0;i<64;i++){
+const q=1+4.65*i/64
+const r=1+4.65*(i+1)/64
+line(90+80*(q-1),225-104*log(q),90+80*(r-1),225-104*log(r),ink,2)
+}
+line(u,ay,u+80*h,ay,blue,4)
+line(u+80*h,ay,u+80*h,ae,blue,2)
+line(u,ay,u+80*h,ae,blue,3)
+line(v,by,v+2.5*d,by,gold,4)
+line(v+2.5*d,by,v+2.5*d,be,gold,2)
+line(v,by,v+2.5*d,be,gold,3)
+dot(u,ay,4,blue)
+dot(v,by,4,gold)
+mark(31,42,"f",ink)
+mark(591,273,"Ω",ink)
+mark(u,273,"y",blue)
+mark(v,273,"xy",gold)
+meter("右侧步长",h,2,"",blue)
+meter("左侧步长",3*h,2,"",gold)

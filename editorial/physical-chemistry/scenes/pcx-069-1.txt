@@ -1,0 +1,27 @@
+温度降了，总能量怎么没变？
+增大末态体积
+灰虚线以初态温度项加上U₀为基准。末态体积从十升增到二十升，蓝色吸引能从负十四焦耳升到负七焦耳，蓝箭头缩短。金箭头的终点下移七焦耳，两段相接后仍落在同一条U线上。
+===画面===
+const v = 0.010 + 0.010*t
+const attraction = 0.14/v
+const thermalLoss = 28-attraction
+const temperature = 300-thermalLoss/20.8
+const referenceY = 64
+const scale = 5.6
+const thermalY = referenceY+scale*thermalLoss
+const totalY = referenceY+scale*28
+dash(63,referenceY,574,referenceY,muted,2)
+line(63,totalY,574,totalY,ink,2)
+line(144,referenceY,250,referenceY,gold,3)
+arrow(250,referenceY,250,thermalY,gold,5)
+line(250,thermalY,411,thermalY,gold,3)
+dot(411,thermalY,5,gold)
+arrow(411,thermalY,411,totalY,blue,5)
+dot(411,totalY,5,blue)
+line(411,totalY,525,totalY,blue,3)
+mark(99,referenceY+33,"基准",muted)
+mark(304,thermalY-23,"CᵥT",gold)
+mark(464,(thermalY+totalY)/2,"U吸",blue)
+mark(557,totalY+27,"U",ink)
+meter("吸引能",-attraction,1,"J",blue)
+meter("末温",temperature,2,"K",gold)

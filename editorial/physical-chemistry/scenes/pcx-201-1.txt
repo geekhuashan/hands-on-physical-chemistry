@@ -1,0 +1,31 @@
+少掉的气去哪儿了？
+增加逆反应量
+沿箭头看，气相中的二氧化碳和紫色槽里的氧化钙一起转化为金色槽里的碳酸钙。三条色带采用同一刻度，每消耗1毫摩尔二氧化碳，右边两条各缩一格，左边一条长一格。
+===画面===
+const reacted=2*t
+const carbonate=42+28*reacted
+const oxide=112-28*reacted
+const gas=126-28*reacted
+const gasEnd=431+gas
+frame(420,49,152,58,muted,2,1,12)
+box(431,60,gas,36,blue,0.24,7)
+line(gasEnd,60,gasEnd,96,blue,3)
+dash(557,60,557,96,blue,1,0.55)
+line(70,177,70,239,ink,3)
+line(70,239,221,239,ink,3)
+line(221,239,221,177,ink,3)
+box(80,187,carbonate,49,gold,0.52,4)
+dash(122,188,122,235,ink,1,0.5)
+line(394,177,394,239,ink,3)
+line(394,239,545,239,ink,3)
+line(545,239,545,177,ink,3)
+box(404,187,oxide,49,violet,0.38,4)
+dash(516,188,516,235,violet,1,0.65)
+line(442,114,353,149,blue,2)
+line(392,198,353,149,violet,2)
+arrow(353,149,230,201,red,3)
+mark(145,264,"n₁",ink)
+mark(469,264,"n₂",violet)
+mark(601,78,"n₃",blue)
+meter("气相减少",reacted,2,"mmol",blue)
+meter("碳酸钙增加",reacted,2,"mmol",gold)

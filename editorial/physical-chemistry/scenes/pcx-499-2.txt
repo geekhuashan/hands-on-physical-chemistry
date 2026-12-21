@@ -1,0 +1,28 @@
+为什么要除以两个F？
+推进溶出
+蓝点是离开铁面的二价铁离子，两颗向左移动的金点表示留在铁片里的两个电子。每摩尔电子对应的电荷为F，因此每摩尔铁溶出对应2F的电荷。用累计溶铁电荷除以2F，就得到溶出的铁的物质的量。
+===画面===
+const hours=2+8*t
+const q=0.00001*10*3600*hours
+const n=q/(2*96485)
+box(62,63,230,174,muted,0.13,8)
+line(292,64,292,237,muted,2)
+for(let i=0;i<12;i++){
+const row=floor(i/4)
+const col=i-4*row
+dot(94+48*col,92+58*row,12,muted,0.5)
+}
+const ionX=337+185*t
+const electronX=264-35*t
+ring(266,150,13,blue,2,0.62)
+arrow(310,150,552,150,blue,2,0.4)
+arrow(276,132,187,132,gold,2,0.65)
+arrow(276,168,187,168,gold,2,0.65)
+dot(electronX,132,6,gold)
+dot(electronX,168,6,gold)
+dot(ionX,150,17,blue)
+ring(ionX,150,22,blue,2,0.45)
+mark(ionX,104,"²⁺",blue)
+mark(electronX,263,"e⁻",ink)
+meter("溶铁电荷",q,2,"C",gold)
+meter("溶铁物质的量",n*1000000,1,"μmol",blue)

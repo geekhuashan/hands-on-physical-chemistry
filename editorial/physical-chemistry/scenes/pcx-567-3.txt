@@ -1,0 +1,30 @@
+乘上 RT² 后各剩多少？
+提高计算温度
+示意图的宽代表 RT²，两层的高分别代表导数的两项。升温时蓝层变宽变矮，T² 正好约掉，面积始终是 E₀。金层只约掉一个 T，留下 mRT，从4.87增到5.20千焦每摩尔。
+===画面===
+const temperature=293+20*t
+const gas=8.314
+const energy=40000
+const multiplier=gas*pow(temperature,2)
+const exponentialSlope=energy/multiplier
+const powerSlope=2/temperature
+const width=340*multiplier/(gas*pow(293,2))
+const blueHeight=0.00345*multiplier*exponentialSlope/width
+const goldHeight=0.00345*multiplier*powerSlope/width
+const left=97
+const bottom=225
+const seam=bottom-blueHeight
+const top=seam-goldHeight
+box(left,seam,width,blueHeight,blue,0.21)
+box(left,top,width,goldHeight,gold,0.55)
+frame(left,top,width,blueHeight+goldHeight,ink,2)
+line(left,seam,left+width,seam,blue,2)
+mark(left+width/2,seam+blueHeight/2,"E₀",blue)
+line(left+width,top+goldHeight/2,left+width+21,top+goldHeight/2,gold,2)
+mark(left+width+61,top+goldHeight/2,"mRT",ink)
+line(left,243,left+width,243,muted,2)
+line(left,237,left,249,muted,2)
+line(left+width,237,left+width,249,muted,2)
+mark(left+width/2,271,"RT²",ink)
+meter("温度",temperature,1,"K",blue)
+meter("表观活化能",(multiplier*(exponentialSlope+powerSlope))/1000,2,"kJ/mol",gold)

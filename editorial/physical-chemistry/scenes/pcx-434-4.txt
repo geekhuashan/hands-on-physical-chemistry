@@ -1,0 +1,32 @@
+除以负数，方向怎么变？
+增大反应商
+灰虚线对齐自由能和电势各自的标准值。反应商Q从1增到100，金色端上升，表示自由能比标准值高约11.4千焦每摩尔。除以−2F后，青色端下移，表示电势比标准值低约59.2毫伏。
+===画面===
+const q=exp(log(100)*t)
+const dg=8.314*298.15*log(q)
+const dv=-dg/(2*96485)*1000
+const travel=74*log(q)/log(100)
+const left=171-travel
+const right=171+travel
+dash(114,171,526,171,muted,1,0.55)
+line(320,27,320,49,muted,3)
+oval(320,76,37,37,faint)
+ring(320,76,37,muted,3)
+const angle=travel/37
+line(320-29*cos(angle),76-29*sin(angle),320+29*cos(angle),76+29*sin(angle),muted,3)
+dot(320,76,5,muted)
+arc(320,76,37,pi,2*pi,ink,3)
+line(283,76,283,left,ink,3)
+line(357,76,357,right,ink,3)
+box(263,left-9,40,18,gold,0.88,5)
+box(337,right-9,40,18,aqua,0.88,5)
+if(travel>0){
+arrow(240,171,240,left,gold,3,t)
+arrow(401,171,401,right,aqua,3,t)
+}
+mark(194,left,"ΔG",ink)
+mark(444,right,"φ",ink)
+mark(120,194,"ΔG°",muted)
+mark(520,194,"φ°",muted)
+meter("自由能增量",dg/1000,2,"kJ/mol",gold)
+meter("电势改变量",dv,1,"mV",aqua)

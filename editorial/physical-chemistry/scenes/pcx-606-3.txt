@@ -1,0 +1,32 @@
+为什么窄条乘高就够了？
+切窄时间条
+示意沿用文末算例。琥珀条的高度是左端的Jₑ，也就是kₑ乘当时的cɢ。再乘宽度Δt，就得到这小段逃逸浓度的近似值。把条宽从240纳秒缩到20纳秒，曲线上方多算的红角缩小，近似也更贴近实际。
+===画面===
+const start=0.08
+const h=0.24-0.22*t
+const a=82+1200*start
+const b=a+1200*h
+const flux=2*exp(-5*start)
+const ya=244-94*flux
+box(a,ya,b-a,244-ya,gold,0.29)
+for(let i=0;i<72;i++){
+const s=start+h*(i+0.5)/72
+const x=82+1200*s
+const y=244-188*exp(-5*s)
+line(x,ya,x,y,red,1,0.7)
+}
+arrow(82,244,600,244,muted,2)
+arrow(82,244,82,32,muted,2)
+dash(82,ya,a,ya,muted,1.5)
+dash(b,ya,b,244,muted,1.5)
+for(let i=0;i<48;i++){
+line(82+10*i,244-188*exp(-i/24),92+10*i,244-188*exp(-(i+1)/24),ink,2.5)
+}
+line(a,ya,b,ya,gold,2)
+line(a,ya,a,244,gold,2)
+dot(a,ya,4,ink)
+mark(49,54,"Jₑ",ink)
+mark(604,264,"t",ink)
+mark((a+b)/2,267,"Δt",muted)
+meter("细条宽度",1000*h,0,"ns",gold)
+meter("条面积",flux*h,3,"μmol/L",gold)

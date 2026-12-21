@@ -1,0 +1,42 @@
+窄条切细后，红角为什么变小？
+切细压力窄条
+每条都取左端的体积作高度，红角是矩形比蓝线下方多盖住的面积。窄条从约十九千帕切到约两千帕，条内体积变化的幅度随之减小。沿压力轴从右向左累加，青色面积对应负的自由能变化。
+===画面===
+const heat = 8.314*298
+const width = 75/(4+28*t)
+const baseline = 225
+const scale = 1.65
+arrow(68,baseline,610,baseline,muted,1.5)
+arrow(68,baseline,68,34,muted,1.5)
+dash(68,baseline-scale*heat/100,570,baseline-scale*heat/100,faint,1.5)
+for(let i=0;i<100;i++){
+const pressure = 25 + 75*(i+0.5)/100
+const x = 120 + 6*(pressure-25)
+const curveY = baseline-scale*heat/pressure
+const edge = max(25,100-(floor((100-pressure)/width)+1)*width)
+const top = baseline-scale*heat/edge
+line(x,curveY,x,baseline,aqua,4.6,0.36)
+line(x,top,x,curveY,red,4.6,0.67)
+}
+for(let i=0;i<32;i++){
+const right = 100-i*width
+if(right>25){
+const left = max(25,right-width)
+const top = baseline-scale*heat/left
+line(120+6*(left-25),top,120+6*(right-25),top,muted,1)
+line(120+6*(right-25),top,120+6*(right-25),baseline,muted,1)
+}
+}
+line(120,baseline-scale*heat/25,120,baseline,muted,1)
+for(let i=0;i<75;i++){
+const left = 25+i
+line(120+6*i,baseline-scale*heat/left,126+6*i,baseline-scale*heat/(left+1),blue,2)
+}
+arrow(550,249,142,249,red,2)
+mark(120,272,"p₂",ink)
+mark(570,272,"p₁",ink)
+mark(608,246,"p",ink)
+mark(47,39,"V",ink)
+mark(345,273,"dp",red)
+meter("最宽窄条",width,1,"kPa",blue)
+meter("自由能变化",heat*log(25/100)/1000,2,"kJ",aqua)

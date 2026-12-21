@@ -1,0 +1,31 @@
+配料都加倍，比例会变吗？
+等比增加配料
+俯看示意盘，蓝色隔间装第 i 种原料。每摩尔占同样大的格面，底下虚线标出原来的宽度。拖到 λ＝2，蓝区由1摩尔增到2摩尔，整盘由4摩尔增到8摩尔。nᵢ′ 和总摩尔数乘了同一个倍数，蓝区仍占四分之一。
+===画面===
+const scale=1+t
+const amount=scale
+const total=4*scale
+const left=76
+const top=80
+const depth=120
+const width=240*scale
+const split=left+width/4
+const right=left+width
+box(left,top,width/4,depth,blue,0.25,0)
+box(split,top,width*3/4,depth,aqua,0.24,0)
+for(let i=0;i<16;i++){
+const x=left+(i+0.5)*width/16
+line(x,top+14,x,top+depth-14,i<4?blue:aqua,1,0.32)
+}
+frame(left,top,width,depth,ink,2,1,0)
+line(split,top,split,top+depth,ink,2)
+line(left,66,split,66,blue,2)
+line(left,62,left,70,blue,2)
+line(split,62,split,70,blue,2)
+mark((left+split)/2,41,"nᵢ′",blue)
+dash(left,222,left+240,222,muted,2)
+line(left,218,left,227,muted,2)
+line(left+240,218,left+240,227,muted,2)
+mark(left+120,253,"λ",ink)
+meter("组分摩尔数",amount,2,"mol",blue)
+meter("摩尔分数",100*amount/total,0,"%",aqua)

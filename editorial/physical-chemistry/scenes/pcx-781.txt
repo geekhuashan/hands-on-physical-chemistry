@@ -1,0 +1,73 @@
+番茄酱多等七秒会变稠多少？
+静置约7秒
+静置约14秒
+停手静置|红色瓶身停止晃动后，青色连接逐渐显现，先把停手时的结构比例定为零点二。|\lambda_0=\frac{0.10}{0.10+0.020\times20}=0.20
+缺口缩小|沿右侧曲线向右看，金点逐渐上升，到顶部虚线的缺口缩短，表示静置让结构重建。|\lambda(t)=1-0.8e^{-0.10t}
+黏度回升|把重建后的结构比例代入黏度式，右侧金点继续上移，等待越久，末尾的黏度读数越高。|\eta=2+8\lambda
+假设固定温度与配方，约七秒时黏度为6.8帕秒；连接透明度仅示意结构比例，黏度关系不能换算出酱条出现时间。
+静置的酱瓶
+黏度随时间
+让酱瓶静置
+===画面===
+const u=ease(t,0,0.9), endTime=k===0?log(2)/0.10:log(4)/0.10;
+const seconds=endTime*u, structure=1-0.8*exp(-0.10*seconds), viscosity=2+8*structure;
+const px=370+15.9*seconds, py=250-22*(viscosity-2), slope=-22*0.64*exp(-0.10*seconds)/15.9;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+oval(155,268,94,9,faint,0.45);
+box(126,37,58,38,ink,0.07,8);
+frame(126,37,58,38,muted,3,1,8);
+box(120,27,70,20,blue,1,5);
+for(let i=0;i<7;i++){
+line(127+i*9,31,127+i*9,42,ink,1,0.45);
+}
+box(76,72,158,190,ink,0.05,26);
+box(82,105,146,151,red,0.82,19);
+oval(155,105,73,9,red,0.95);
+oval(155,105,66,5,gold,0.12);
+frame(76,72,158,190,ink,3,0.9,26);
+line(126,57,126,72,ink,3,0.9);
+line(184,57,184,72,ink,3,0.9);
+line(89,89,89,99,ink,3,0.4);
+line(89,114,89,233,ink,3,0.15);
+for(let i=0;i<6;i++){
+line(222,119+i*22,229,119+i*22,ink,1,0.55);
+}
+for(let i=0;i<20;i++){
+const col=i-4*floor(i/4), row=floor(i/4), bx=101+35*col, by=123+29*row;
+if(col<3){
+line(bx,by,bx+35,by,aqua,3,structure);
+}
+if(row<4){
+line(bx,by,bx,by+29,aqua,3,structure);
+}
+ring(bx,by,7,aqua,1,0.15+0.6*structure);
+dot(bx,by,4,ink,0.9);
+}
+line(371,74,605,74,muted,1,0.25);
+dash(371,74,605,74,aqua,2,0.65);
+for(let i=0;i<4;i++){
+line(370,118+i*44,605,118+i*44,faint,1,0.35);
+}
+arrow(370,250,610,250,muted,2);
+arrow(370,250,370,43,muted,2);
+mark(605,270,"t",ink);
+mark(360,31,"η",ink);
+for(let i=0;i<64;i++){
+const a=log(4)/0.10*i/64, b=log(4)/0.10*(i+1)/64;
+line(370+15.9*a,250-22*(8-6.4*exp(-0.10*a)),370+15.9*b,250-22*(8-6.4*exp(-0.10*b)),muted,2,0.5);
+const c=seconds*i/64, d=seconds*(i+1)/64;
+line(370+15.9*c,250-22*(8-6.4*exp(-0.10*c)),370+15.9*d,250-22*(8-6.4*exp(-0.10*d)),blue,3,1);
+}
+dash(px,py,px,250,gold,1,0.65);
+dash(370,py,px,py,gold,1,0.45);
+line(px,74,px,py,aqua,4,0.55);
+line(px-5,74,px+5,74,aqua,2);
+line(px-5,py,px+5,py,aqua,2);
+const tx1=max(371,px-20), tx2=min(604,px+20);
+line(tx1,py+slope*(tx1-px),tx2,py+slope*(tx2-px),gold,2,0.85);
+ring(370,214.8,5,ink,2,0.8);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.35);
+meter("结构比例",structure,2,"",aqua);
+meter("黏度",viscosity,1,"Pa·s",gold);

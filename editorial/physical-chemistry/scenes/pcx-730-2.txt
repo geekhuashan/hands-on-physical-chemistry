@@ -1,0 +1,30 @@
+曲线靠近原点有多直？
+减小溶质摩尔分数
+横轴是溶质摩尔分数，蓝线是负对数曲线，青线是原点切线。摩尔分数从0.40减到0.02时，两条线的高度差从约0.111缩到0.0002。两种高度乘以相同的系数，就得到渗透压的精确值和切线近似值。
+===画面===
+const xs=lerp(0.40,0.02,t)
+const exact=-log(1-xs)
+const x0=86
+const y0=245
+const sx=1130
+const sy=335
+const x=x0+sx*xs
+const yCurve=y0-sy*exact
+const yLine=y0-sy*xs
+arrow(x0,y0,575,y0,muted,2)
+arrow(x0,y0,x0,46,muted,2)
+mark(597,245,"xₛ",ink)
+mark(86,29,"y",ink)
+mark(63,258,"0",ink)
+dash(x0,yCurve,x,yCurve,muted,1,0.55)
+dash(x,y0,x,yLine,muted,1,0.7)
+line(x0,y0,x0+sx*0.42,y0-sy*0.42,aqua,3)
+for(let i=0;i<60;i++){
+const a=0.42*i/60
+const b=0.42*(i+1)/60
+line(x0+sx*a,y0+sy*log(1-a),x0+sx*b,y0+sy*log(1-b),blue,3)
+}
+dot(x,y0,4,gold)
+line(x,yLine,x,yCurve,red,3)
+meter("曲线高度",exact,4,"1",blue)
+meter("切线高度",xs,4,"1",aqua)

@@ -1,0 +1,35 @@
+扣掉门槛，怎么还能一一对应？
+搬动成功区域
+金色小三角形是E₁至少拿到30仄焦的成功区域。拖动时，每个点的横坐标一起减去同一份能量，形状和面积都不变。扣满30仄焦后，它恰好成为剩余预算的完整分能区域，所以能用两个Ω₃相除。
+===画面===
+const E=60;
+const E0=30;
+const d=E0*t;
+const x=155;
+const y=245;
+const a=3;
+const q=x+a*(E0-d);
+const L=a*(E-E0);
+for(let i=0;i<60;i++){
+const u=(i+0.5)/60;
+line(x+u*a*E,y,x+u*a*E,y-a*E+u*a*E,blue,3,0.1);
+}
+line(x,y,x+a*E,y,blue,2);
+line(x+a*E,y,x,y-a*E,blue,2);
+line(x,y-a*E,x,y,blue,2);
+dash(x+a*E0,y,x+a*E0,y-L,muted,2);
+dash(x+a*E0,y-L,x+a*E,y,muted,2);
+for(let i=0;i<60;i++){
+const u=(i+0.5)/60;
+line(q+u*L,y,q+u*L,y-L+u*L,gold,L/60,0.65);
+}
+line(q,y-L,q+L,y,gold,3);
+line(q,y,q,y-L,gold,3);
+arrow(x+a*E0,125,q,125,red,3,0.25+0.75*t);
+arrow(120,y,420,y,muted,2);
+arrow(x,265,x,35,muted,2);
+mark(444,245,"E₁",ink);
+mark(155,20,"E₂",ink);
+mark(245,273,"E₀",ink);
+meter("已扣能量",d,1,"zJ",red);
+meter("成功比例",pow((E-E0)/E,2),2,"",gold);

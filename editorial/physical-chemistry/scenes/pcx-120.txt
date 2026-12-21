@@ -1,0 +1,68 @@
+把氧气压到几倍，反应才掉头？
+氧分压四倍
+氧分压一点五倍
+压缩氧气|青色双点代表氧分子，向左推活塞时它们挤进更短的筒段，氧分压随之升高。|f=p_{\mathrm{O_2}}/p_{\mathrm{O_2},0}
+反应商|两种碳氧化物分压固定，氧分压倍数只进分母，琥珀点往右走时反应商与平衡常数之比下降。|Q_p/K_p=2/f
+方向判定|把比值取自然对数再乘热能因子，琥珀点在线上方偏逆向，到了线下方才偏正向。|\Delta_rG_m=RT\ln(2/f)
+假设理想气体保持在1000开尔文，筒长示意氧气体积，初态每摩尔反应的吉布斯能变为正5.76千焦。
+氧气活塞筒
+驱动力曲线
+向左推活塞
+===画面===
+const u=ease(t,0,0.94), endFactor=k===0?4:1.5, factor=1+(endFactor-1)*u;
+const piston=70+146/factor, gasLength=piston-70, energy=8.314*log(2/factor);
+const gx=389, span=211, gy=150, scale=106;
+const px=gx+span*(factor-1)/3, py=gy-scale*log(2/factor), eqX=gx+span/3;
+const endX=gx+span*(endFactor-1)/3, endY=gy-scale*log(2/endFactor);
+const drive=energy>0?red:aqua;
+box(0,0,640,300,faint);
+line(320,32,320,268,faint,1,0.48);
+line(30,228,284,228,faint,1,0.44);
+box(34,143,28,14,blue,0.19,3);
+frame(34,143,28,14,muted,2,3);
+box(37,139,7,22,muted,0.7,2);
+box(57,96,177,108,blue,0.11,8);
+box(70,105,gasLength,90,aqua,0.15,3);
+frame(57,96,177,108,ink,2,8);
+line(70,105,70,195,muted,2,0.7);
+box(231,87,8,126,muted,0.85,3);
+for(let i=0;i<11;i++){
+const tickX=72+15*i, tickLength=i===0?11:i===5?11:i===10?11:6;
+line(tickX,81-tickLength,tickX,81,muted,1,0.8);
+}
+dash(216,84,216,216,muted,1,0.63);
+for(let i=0;i<9;i++){
+const row=floor(i/3), col=i-3*row, phase=2*pi*t+i*2.39;
+const ox=70+gasLength*(0.19+0.31*col+0.037*sin(phase)), oy=122+28*row+4*cos(phase);
+const dx=2.55*cos(phase), dy=2.55*sin(phase);
+dot(ox-dx,oy-dy,2.35,aqua,0.92);
+dot(ox+dx,oy+dy,2.35,aqua,0.92);
+}
+box(piston+4,144,56,12,muted,0.82,4);
+box(piston+57,122,9,56,ink,0.87,3);
+box(piston-4,103,9,94,gold,1,3);
+line(piston,108,piston,192,ink,1,0.66);
+arrow(216,249,max(178,piston-11),249,gold,2,0.85);
+for(let i=0;i<5;i++){
+const gridY=gy+36*(i-2);
+line(gx,gridY,600,gridY,faint,1,0.65);
+}
+dash(eqX,54,eqX,246,muted,1,0.62);
+arrow(gx,gy,610,gy,muted,1.5,1);
+arrow(gx,246,gx,48,muted,1.5,1);
+mark(366,48,"ΔG",ink);
+mark(610,174,"f",ink);
+for(let i=0;i<56;i++){
+const a=i/56,b=(i+1)/56;
+line(gx+span*a,gy-scale*log(2/(1+3*a)),gx+span*b,gy-scale*log(2/(1+3*b)),blue,2,0.47);
+const c=min(a,(factor-1)/3),d=min(b,(factor-1)/3);
+line(gx+span*c,gy-scale*log(2/(1+3*c)),gx+span*d,gy-scale*log(2/(1+3*d)),aqua,3,0.92);
+}
+dot(eqX,gy,4,ink,0.87);
+ring(gx,gy-scale*log(2),5,ink,1.5,0.9);
+ring(endX,endY,7,drive,1,0.6);
+dash(px,gy,px,py,gold,1.5,0.85);
+dash(gx,py,px,py,drive,1,0.65);
+dot(px,py,5,gold);
+meter("氧分压倍数",factor,2,"倍",blue);
+meter("反应吉能变",energy,2,"kJ/mol",blue);

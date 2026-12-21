@@ -1,0 +1,27 @@
+三个平方为什么能相加？
+转动几何示意
+经典箭头的第三分量取零。蓝、青正方形的面积表示横向两个分量的平方，转动时此增彼减，面积之和始终等于金色正方形的面积。这幅图只说明平方相加的几何关系。
+===画面===
+const a=0.35+0.85*t;
+const h=98;
+const u=h*cos(a);
+const v=h*sin(a);
+const x=296;
+const y=165;
+line(x,y,x+u,y,blue,3);
+line(x+u,y,x+u,y-v,aqua,3);
+arrow(x,y,x+u,y-v,gold,3);
+frame(x,y,u,u,blue,2);
+frame(x+u,y-v,v,v,aqua,2);
+const nx=-v;
+const ny=-u;
+line(x,y,x+nx,y+ny,gold,2);
+line(x+nx,y+ny,x+u+nx,y-v+ny,gold,2);
+line(x+u+nx,y-v+ny,x+u,y-v,gold,2);
+line(x+u-9,y,x+u-9,y-9,muted,1);
+line(x+u-9,y-9,x+u,y-9,muted,1);
+mark(x+u/2,y+u/2,"x²",blue);
+mark(x+u+v/2,y-v/2,"y²",aqua);
+mark(x+(u-v)/2,y-(u+v)/2,"M²",gold);
+meter("蓝色平方",2*cos(a)*cos(a),3,"ℏ²",blue);
+meter("青色平方",2*sin(a)*sin(a),3,"ℏ²",aqua);

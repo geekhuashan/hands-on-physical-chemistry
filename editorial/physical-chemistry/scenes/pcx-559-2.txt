@@ -1,0 +1,33 @@
+斜率乘时间怎么变成浓度？
+延长起步时间
+蓝线是B的起点切线，青线是完整模型的浓度曲线。时间从0.25秒延长到2秒，蓝色竖边表示的浓度从0.50增至4.00，等于初始斜率乘经过时间。只有两步的速率常数乘时间都远小于1时，切线高度才适合近似B的浓度。
+===画面===
+const s=0.25+1.75*t;
+const x=95+210*s;
+const y=240-42*s;
+const b=200*(exp(-0.01*s)-exp(-0.02*s));
+dash(95,72,515,72,faint,1);
+dash(515,72,515,240,faint,1);
+arrow(75,240,555,240,muted,2);
+arrow(95,255,95,45,muted,2);
+for(let i=0;i<40;i++){
+const u=2*i/40;
+const v=2*(i+1)/40;
+const bu=200*(exp(-0.01*u)-exp(-0.02*u));
+const bv=200*(exp(-0.01*v)-exp(-0.02*v));
+line(95+210*u,240-21*bu,95+210*v,240-21*bv,aqua,4);
+}
+line(95,240,x,y,blue,2);
+dash(x,240,x,y,blue,2);
+dash(95,y,x,y,faint,1);
+line(95,240,x,240,blue,4);
+line(x,240,x,240-21*b,aqua,4,0.65);
+dot(x,y,5,blue);
+dot(x,240-21*b,3,aqua);
+arc(95,240,48,-atan2(42,210),0,blue,2);
+mark(567,240,"t",muted);
+mark(62,48,"c_B",muted);
+mark((95+x)/2,268,"Δt",blue);
+mark(min(552,x+30),(240+y)/2,"ΔB",blue);
+meter("经过时间",s,2,"s",blue);
+meter("切线浓度",2*s,2,"mmol L⁻¹",blue);

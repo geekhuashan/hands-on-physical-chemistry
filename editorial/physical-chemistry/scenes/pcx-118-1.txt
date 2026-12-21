@@ -1,0 +1,32 @@
+升温怎么把自由能差拉低？
+调高温度
+示意里，蓝框的面积代表ΔfusHₘ，青绿块的宽是T，高是固定的ΔfusSₘ。温度从240升到300开尔文，盖住的面积从48增到60焦耳每摩尔。蓝框里剩下的差就从12降到0，再升温便要扣到蓝框外。
+===画面===
+const T = 240 + 120*t;
+const H = 60;
+const S = 0.2;
+const G = H - T*S;
+const x = 90;
+const w = 1.25*T;
+const edge = x + w;
+const fixed = x + 375;
+box(x,94,375,104,blue,0.12);
+box(x,94,min(w,375),104,aqua,0.4);
+if (edge > fixed) {
+box(fixed,94,edge-fixed,104,red,0.28);
+line(fixed,195,edge,195,red,3);
+}
+frame(x,94,375,104,blue,2);
+line(edge,94,edge,198,edge > fixed ? red : aqua,3);
+dash(fixed,199,fixed,250,blue,1);
+line(x,227,edge,227,aqua,2);
+line(x,220,x,234,aqua,2);
+line(edge,220,edge,234,aqua,2);
+line(70,94,70,198,muted,2);
+line(64,94,76,94,muted,2);
+line(64,198,76,198,muted,2);
+mark(43,146,"ΔSₘ",ink);
+mark(365,63,"ΔHₘ",blue);
+mark(x+w/2,254,"T",ink);
+meter("温度",T,1,"K",blue)
+meter("自由能差",G,1,"J/mol",aqua)

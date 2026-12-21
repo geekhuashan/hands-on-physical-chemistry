@@ -1,0 +1,50 @@
+尾链差两埃，空隙到底在哪？
+继续缩小留位
+示意中，头基留位减到0.45平方纳米，球半径须达2.00纳米，尾链最多伸1.80纳米。蓝色伸达范围填不到球心，中央留下半径0.20纳米的红色空隙。右侧放大五倍，让这两埃真正看得见。
+===画面===
+const area = lerp(0.60,0.45,t)
+const radius = 0.90/area
+const chain = 1.8
+const gap = max(0,radius-chain)
+const r = 48*radius
+const hole = 48*gap
+for(let i=0;i<80;i++){
+const y = -r+(i+0.5)*2*r/80
+const outer = sqrt(max(0,r*r-y*y))
+const inner = sqrt(max(0,hole*hole-y*y))
+line(251-outer,155+y,251-inner,155+y,aqua,2*r/80+0.25,0.20)
+line(251+inner,155+y,251+outer,155+y,aqua,2*r/80+0.25,0.20)
+}
+for(let i=0;i<24;i++){
+const a = 2*pi*i/24
+line(251+(r-5)*cos(a),155+(r-5)*sin(a),251+hole*cos(a),155+hole*sin(a),blue,1.4,0.55)
+dot(251+r*cos(a),155+r*sin(a),3.3,gold,0.9)
+}
+ring(251,155,r,muted,1.5)
+if(gap>0){
+dot(251,155,hole,red,0.12)
+ring(251,155,hole,red,1.5)
+}
+dash(265,142,446,113,muted,1,0.65)
+dash(265,168,446,197,muted,1,0.65)
+for(let i=0;i<70;i++){
+const y = -54+(i+0.5)*108/70
+const outer = sqrt(max(0,54*54-y*y))
+const inner = sqrt(max(0,25*hole*hole-y*y))
+line(500-outer,155+y,500-inner,155+y,aqua,1.8,0.23)
+line(500+inner,155+y,500+outer,155+y,aqua,1.8,0.23)
+}
+ring(500,155,54,muted,1.5)
+if(gap>0){
+dot(500,155,5*hole,red,0.12)
+ring(500,155,5*hole,red,1.5)
+}
+arrow(251+r,155,251+hole,155,blue,3)
+line(251,155,251+hole,155,red,4)
+line(144,91,251-r*0.40,155-r*0.40,muted,1.2)
+mark(124,78,"R",ink)
+line(369,234,251+r*0.59,159,blue,1.2)
+mark(391,248,"l_c",ink)
+mark(500,72,"×5",ink)
+meter("所需球半径",radius,2,"nm",blue)
+meter("空隙半径",gap,2,"nm",red)

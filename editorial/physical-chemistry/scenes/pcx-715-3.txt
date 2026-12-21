@@ -1,0 +1,37 @@
+一对邻居为什么要乘两次？
+增加甲分压
+左边只挑相邻的两槽。按近似随机混合，把两次选中的机会画成方框里的横宽θA和竖高θB，重叠面积就是θAθB。甲从2帕加到8帕，蓝宽变长，青绿高度却从四分之一降到十分之一，金色面积反而缩小。
+===画面===
+const p = 2 + 6*t
+const total = p + 2
+const a = p/total
+const b = 1/total
+const x = 342
+const y = 69
+const size = 177
+const w = size*a
+const h = size*b
+box(57,126,174,79,faint,0.65,12)
+frame(57,126,174,79,muted,2,1,12)
+oval(101,167,31,23,muted,0.18)
+oval(181,167,31,23,muted,0.18)
+oval(101,158,24,17,blue,0.83)
+oval(181,158,24,17,aqua,0.85)
+line(101,117,181,117,ink,2)
+line(101,117,101,127,ink,2)
+line(181,117,181,127,ink,2)
+mark(101,231,"A",blue)
+mark(181,231,"B",aqua)
+arrow(245,166,291,166,muted,2)
+box(x,y,w,size,blue,0.18)
+box(x,y,size,h,aqua,0.22)
+box(x,y,w,h,gold,0.83)
+frame(x,y,size,size,ink,2)
+line(x,y-10,x+w,y-10,blue,3)
+line(x-10,y,x-10,y+h,aqua,3)
+dash(x+w,y+h,x+w,y+size,blue,1)
+dash(x+w,y+h,x+size,y+h,aqua,1)
+mark(x+w/2,41,"θA",blue)
+mark(305,y+h/2,"θB",aqua)
+meter("乙占比",b,3,"无量纲",aqua)
+meter("速率比",a*b,3,"无量纲",gold)

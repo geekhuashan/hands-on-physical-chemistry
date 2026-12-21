@@ -1,0 +1,29 @@
+中间一级变高，终点会跟着变吗？
+抬高中间台阶
+把接缝升降示意成一条折起的路，蓝色A和青色C固定，只抬高紫色B。假设B的μₑ从965增到1930焦耳每摩尔，前一步由升10变升20毫伏，后一步就由降30变降40毫伏。B处一加一减，首尾仍差−20毫伏。
+===画面===
+const b=10+10*t;
+const ya=145;
+const yb=ya-4*b;
+const yc=225;
+line(70,ya,205,ya,blue,7)
+line(205,ya,205,yb,violet,5)
+line(205,yb,385,yb,violet,7)
+line(385,yb,385,yc,aqua,5)
+line(385,yc,565,yc,aqua,7)
+dash(65,ya,570,ya,muted,1)
+dash(65,yc,570,yc,muted,1)
+arrow(150,ya,150,yb,gold,3)
+arrow(440,yb,440,yc,gold,3)
+arrow(535,ya,535,yc,ink,3)
+dot(95,ya,6,blue)
+dot(295,yb,7,gold)
+dot(560,yc,6,aqua)
+line(295,yb-10,295,yb-19,violet,2)
+mark(95,115,"A",blue)
+mark(295,yb-35,"B",violet)
+mark(560,260,"C",aqua)
+mark(118,(ya+yb)/2,"AB",ink)
+mark(475,(yb+yc)/2,"BC",ink)
+meter("前一步",b,0,"mV",violet)
+meter("后一步",-20-b,0,"mV",aqua)

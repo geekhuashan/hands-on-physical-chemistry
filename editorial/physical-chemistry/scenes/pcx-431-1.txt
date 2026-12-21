@@ -1,0 +1,31 @@
+钠离子的两项为什么都向左？
+移动取样截面
+图中设定浓度和电位都向右均匀升高。蓝箭头表示钠离子从浓处向淡处扩散，金箭头表示钠离子向低电位迁移。电位斜率固定，浓度越高，迁移通量的绝对值越大。两支箭头都向左，对应通量的两项均为负。
+===画面===
+const c=1+9*t
+const x=130+380*t
+box(52,85,536,108,aqua,0.11,8)
+frame(52,85,536,108,muted,1.5,0.8,8)
+for(let i=0;i<10;i++){
+const px=80+53*i
+for(let j=0;j<10;j++){
+if(j<=i){
+const q=(j*7)%10
+const py=96+9.5*q
+ring(px-8,py,3.3,blue,1.3)
+line(px-10,py,px-6,py,blue,1)
+line(px-8,py-2,px-8,py+2,blue,1)
+ring(px+8,py,3.3,violet,1.3)
+line(px+6,py,px+10,py,violet,1)
+}
+}
+}
+box(x-5,85,10,108,gold,0.2)
+dash(x,69,x,198,gold,2)
+mark(x,51,"c",ink)
+arrow(x,220,x-91,220,blue,3)
+arrow(x,258,x-9.5*c,258,gold,3)
+mark(x+40,220,"扩散",blue)
+mark(x+40,258,"迁移",gold)
+meter("当地浓度",c,1,"mmol/L",blue)
+meter("迁移倍率",c,1,"倍",gold)

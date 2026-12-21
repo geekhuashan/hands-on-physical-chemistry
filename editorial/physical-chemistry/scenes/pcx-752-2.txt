@@ -1,0 +1,41 @@
+一百毫克能铺到哪里？
+缩小油滴半径
+长条表示100克油的总界面A，金线标出一格，代表10平方米。每平方米需1毫克，青色十格最多可用掉100毫克。半径缩到2.5微米时，红色部分还需约33毫克。
+===画面===
+const r=5-2.5*t
+const area=3*(0.100/900)/(r*0.000001)
+const demand=area*1
+const left=49
+const top=102
+const scale=4
+const length=area*scale
+const covered=min(area,100)*scale
+const end=left+length
+const limit=left+100*scale
+box(left,top,length,91,gold,0.24)
+box(left,top,covered,91,aqua,0.53)
+if(area>100){
+box(limit,top,length-covered,91,red,0.31)
+}
+for(let i=0;i<28;i++){
+const x=left+20*i
+if(x<end){
+line(x,top+13,x,top+78,ink,1,0.14)
+}
+}
+for(let i=0;i<14;i++){
+const x=left+40*i
+if(x<end){
+line(x,top,x,top+91,ink,1,0.42)
+}
+}
+line(left,top+45.5,end,top+45.5,ink,1,0.13)
+frame(left,top,length,91,ink,2,0.72)
+dash(limit,62,limit,215,aqua,2)
+line(left,226,end,226,muted,1)
+line(left,219,left,233,muted,1)
+line(end,219,end,233,muted,1)
+mark(left+length/2,253,"A",ink)
+line(left,82,left+40,82,gold,2)
+meter("覆盖需求",demand,1,"mg",gold)
+meter("可用质量",100,0,"mg",aqua)

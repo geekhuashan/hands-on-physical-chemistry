@@ -1,0 +1,31 @@
+一份锌能交出几颗电子？
+推进锌反应
+两枚青绿圆点代表氢氧根，靠近锌位点后被消耗。锌由零价升到正二价，灰色位点转为紫色氧化锌，一份水离开，两颗金色电子沿导线向外移动，正好够两个银离子各收一颗。
+===画面===
+const arrival = ease(t,0,0.42)
+const travel = ease(t,0.42,1)
+const done = t >= 0.42 ? 1 : 0
+box(91,103,450,142,aqua,0.08,22)
+frame(91,103,450,142,muted,2,1,22)
+box(97,202,444,43,muted,0.27,12)
+line(320,218,320,65,ink,4)
+arrow(320,65,549,65,ink,3)
+dash(129,145,292,173,aqua,1,0.65)
+dash(153,178,282,204,aqua,1,0.65)
+dot(lerp(129,292,arrival),lerp(145,173,arrival),11,aqua,1-done)
+dot(lerp(153,282,arrival),lerp(178,204,arrival),11,aqua,1-done)
+ring(320,202,25,ink,2)
+dot(320,202,22,muted,1-done)
+dot(320,202,22,violet,done)
+dash(343,190,494,131,aqua,1,0.65)
+oval(lerp(343,494,travel),lerp(190,131,travel),13,9,blue,done)
+const lead = lerp(37,338,travel)
+const trail = lead-37
+dot(320+max(0,lead-137),202-min(137,lead),8,gold,done)
+dot(320+max(0,trail-137),202-min(137,trail),8,gold,done)
+mark(66,131,"OH⁻",aqua)
+mark(320,272,done == 1 ? "ZnO" : "Zn",ink)
+mark(548,126,"H₂O",blue)
+mark(549,32,"e⁻",gold)
+meter("消耗氢氧根",2*done,0,"个",aqua)
+meter("交出电子",2*done,0,"颗",gold)

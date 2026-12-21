@@ -1,0 +1,31 @@
+为什么底物翻倍未必快一倍？
+增加底物浓度
+用甲作稳态示意，每个蓝槽代表同样多的酶，金色表示被S占住的份额。[S]到10微摩尔每升时，分母两项一样大，恰好半数蓝槽被占。每个被占的槽都按同一个k₂出产物，所以v也正好到上限的一半。
+===画面===
+const s = 20*t
+const fraction = s/(10+s)
+const fill = 12*fraction
+frame(83,55,474,159,blue,2,0.75,20)
+line(84,133,556,133,faint,2)
+for(let i=0;i<12;i++){
+const col = i-6*floor(i/6)
+const row = floor(i/6)
+const x = 130+76*col
+const y = 93+77*row
+const index = 2*col+row
+const amount = clip(fill-index)
+arc(x,y,22,0,pi,blue,7)
+oval(x,y,13,9,faint,0.6)
+oval(x,y,13,9,gold,amount)
+}
+dash(320,67,320,200,muted,1.5)
+arrow(295,216,295,245,aqua,3,0.2+0.8*fraction)
+arrow(345,216,345,245,aqua,3,0.2+0.8*fraction)
+oval(295,258,10,5,aqua,fraction)
+oval(345,258,10,5,aqua,fraction)
+mark(45,93,"[S]",gold)
+mark(320,31,"[E]ₜ",ink)
+mark(603,93,"ES",blue)
+mark(387,256,"v",aqua)
+meter("底物浓度",s,1,"µmol L⁻¹",gold)
+meter("上限份额",100*fraction,1,"%",aqua)

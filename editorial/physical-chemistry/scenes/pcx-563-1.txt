@@ -1,0 +1,32 @@
+为什么要除以当时的余量？
+缩短时间片
+蓝金总高度表示扣减前的浓度c，金层表示这段时间内的浓度损失，蓝柱表示扣减后的余量。缩短时间片，金层变薄，金层占总高度的比例也更接近速率常数与时间片长度的乘积。
+===画面===
+const dt=10-9*t;
+const c=100;
+const rate=0.003;
+const loss=c*(1-exp(-rate*dt));
+const top=83;
+const bottom=253;
+const scale=1.7;
+const layer=loss*scale;
+dash(90,top,550,top,faint,1);
+box(180,top+layer,230,bottom-top-layer,blue,0.25);
+box(180,top,230,layer,gold,0.9);
+line(180,top+layer,410,top+layer,blue,2);
+line(175,57,175,bottom,ink,3);
+line(175,bottom,415,bottom,ink,3);
+line(415,bottom,415,57,ink,3);
+line(140,top,140,bottom,blue,2);
+line(132,top,148,top,blue,2);
+line(132,bottom,148,bottom,blue,2);
+mark(110,170,"c",blue);
+line(444,top,444,top+layer,gold,3);
+line(436,top,452,top,gold,2);
+line(436,top+layer,452,top+layer,gold,2);
+line(452,top+layer/2,487,top+layer/2,gold,1);
+mark(520,top+layer/2,"−dc",gold);
+arrow(230,38,230,top+layer/2,red,2);
+arrow(360,38,360,top+layer/2,red,2);
+meter("时间片",dt,1,"分钟",gold);
+meter("扣减比例",100*loss/c,2,"%",blue);

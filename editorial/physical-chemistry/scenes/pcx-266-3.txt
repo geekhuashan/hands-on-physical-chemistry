@@ -1,0 +1,30 @@
+停稳时为什么要放平？
+左右试拨
+金珠在槽底左侧时，切线斜率为负，青箭头向右指示下坡方向。金珠拨到右侧后，斜率为正，箭头朝左。到蓝圈标出的平衡位置ξₑ时，金色切线放平，斜率为零，向两边微移都会抬高自由能。
+===画面===
+const u=0.6*(t-0.5)
+const slope=200*u
+const x=320+650*u
+const y=211-1000*u*u
+arrow(66,245,575,245,muted,2)
+arrow(66,245,66,43,muted,2)
+dash(70,211,568,211,faint,1)
+dash(320,220,320,245,muted,1)
+for(let i=0;i<64;i++){
+const a=(i-32)*0.011
+const b=a+0.011
+line(320+650*a,211-1000*a*a,320+650*b,211-1000*b*b,ink,3)
+}
+const m=-2000*u/650
+line(x-53,y-53*m,x+53,y+53*m,gold,2)
+const dx=-sign(u)*max(18,140*abs(u))
+if(abs(u)>0){
+arrow(x,y-16,x+dx,y-16+m*dx,aqua,3)
+}
+ring(320,211,9,blue,2)
+dot(x,y,6,gold)
+mark(55,38,"G",muted)
+mark(592,245,"ξ",muted)
+mark(320,267,"ξₑ",blue)
+meter("有向偏移",u,2,"mol",gold)
+meter("切线斜率",slope,0,"J/mol",aqua)

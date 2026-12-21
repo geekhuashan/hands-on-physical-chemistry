@@ -1,0 +1,36 @@
+多装一倍，为何同时减半？
+延长等待时间
+两只等体积容器里，每个亮点代表相同含量，右瓶起初是左瓶的两倍。两瓶的半衰期都是60分钟，此时各剩初始浓度的二分之一，到120分钟各剩四分之一。
+===画面===
+const tm=120*t;
+const f=exp(-log(2)*tm/60);
+frame(90,48,170,155,ink,2,12);
+frame(380,48,170,155,ink,2,12);
+box(93,73,164,127,blue,0.08);
+box(383,73,164,127,blue,0.08);
+line(93,73,257,73,blue,2);
+line(383,73,547,73,blue,2);
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5);
+const row=floor(i/5);
+const j=7*i-20*floor(7*i/20);
+ring(116+29*col,94+28*row,5,faint,1);
+dot(116+29*col,94+28*row,4,aqua,clip(20*f-j));
+}
+for(let i=0;i<40;i++){
+const col=i-8*floor(i/8);
+const row=floor(i/8);
+const j=13*i-40*floor(13*i/40);
+ring(398+19*col,87+23*row,5,faint,1);
+dot(398+19*col,87+23*row,4,aqua,clip(40*f-j));
+}
+line(100,244,540,244,muted,2);
+dash(320,215,320,253,muted,1);
+line(100,238,100,250,muted,2);
+line(540,238,540,250,muted,2);
+dot(100+440*t,244,6,gold);
+mark(100,275,"0",muted);
+mark(320,275,"60",muted);
+mark(540,275,"120",muted);
+meter("左瓶浓度",100*f,1,"毫克每升",blue);
+meter("右瓶浓度",200*f,1,"毫克每升",aqua);

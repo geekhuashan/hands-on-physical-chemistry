@@ -1,0 +1,79 @@
+同一勺油，滴径减半要多花多少力？
+终点50 μm
+终点25 μm
+瓶中油滴|拖动滑条看瓶里的大油滴散成小滴，总油量固定，用它除以一滴的体积就得滴数。|N=\frac{3V}{4\pi r^3}
+界面增多|小滴单颗的表面在缩小，滴数却长得更快，两者相乘让右图的总面积向上攀升。|A=N4\pi r^2=\frac{3V}{r}
+算界面账|右图金点比起始虚线高出的那段就是新增面积，乘上界面张力便得新增自由能。|\Delta G=\gamma(A-A_1)
+假设五毫升油分成等大球滴，瓶内细分为放大示意，界面张力恒为每米零点零二牛，半径降到五十微米时新增三毫焦。
+油醋瓶剖面
+半径与总面积
+摇细油滴
+===画面===
+const u=ease(t,0,0.94), endRadius=k===0?50:25, radius=lerp(100,endRadius,u), area=15/radius, energy=20*(area-0.15);
+const a=ease(radius,100,50), b=ease(radius,50,25), drop=0.22*radius;
+box(56,95,202,166,blue,0.09,24);
+box(59,108,196,150,aqua,0.15,21);
+for(let j=0;j<8;j++){
+const x=72+j*23;
+line(x,110,x,248,muted,3,0.23-0.11*u);
+}
+box(60,109,194,148,ink,0.11*u,21);
+line(66,109,248,109,aqua,2,0.55);
+frame(126,30,62,24,muted,2,1,5);
+box(128,32,58,20,blue,0.22,4);
+for(let j=0;j<7;j++){
+const x=134+j*8;
+line(x,35,x,48,muted,1,0.65);
+}
+line(130,54,130,67,ink,2);
+line(184,54,184,67,ink,2);
+line(130,67,74,87,ink,2);
+line(184,67,240,87,ink,2);
+arc(74,104,18,3.14,4.71,ink,2);
+arc(240,104,18,4.71,6.28,ink,2);
+line(56,104,56,239,ink,2);
+line(258,104,258,239,ink,2);
+arc(78,239,22,1.57,3.14,ink,2);
+arc(236,239,22,0,1.57,ink,2);
+line(78,261,236,261,ink,2);
+line(65,124,65,230,blue,2,0.45);
+ring(157,184,22,muted,1,0.64);
+dot(157,184,drop,gold,0.78*(1-a));
+arc(157,184,drop*0.73,3.65,4.7,ink,1.4,0.7*(1-a));
+for(let i=0;i<8;i++){
+const col=i%4, row=floor(i/4), gx=lerp(157,88+46*col,a), gy=lerp(184,150+68*row,a);
+dot(gx,gy,drop,gold,0.78*a*(1-b));
+arc(gx,gy,drop*0.72,3.65,4.7,ink,1.2,0.72*a*(1-b));
+for(let j=0;j<8;j++){
+const x=gx+b*(j%2===0?-10:10), y=gy+b*(-24+16*floor(j/2));
+dot(x,y,drop,gold,0.78*b);
+arc(x,y,drop*0.73,3.65,4.7,ink,1,0.66*b);
+}
+}
+const x0=382, y0=252, dx=212, sy=317, xNow=x0+dx*(100-radius)/75, yNow=y0-sy*area, yStart=y0-sy*0.15;
+for(let j=1;j<5;j++){
+const y=y0-j*sy*0.15;
+line(x0,y,601,y,faint,1,0.42);
+}
+arrow(x0,y0,608,y0,muted,2);
+arrow(x0,y0,x0,32,muted,2);
+mark(572,270,"100 μm-r",ink);
+mark(363,38,"A",ink);
+for(let j=0;j<60;j++){
+const f=j/60, g=(j+1)/60, x1=x0+dx*f, x2=x0+dx*g, y1=y0-sy*15/(100-75*f), y2=y0-sy*15/(100-75*g);
+line(x1,y1,x2,y2,blue,2,0.38);
+const h=min(g,(100-radius)/75);
+if(h>f){
+line(x1,y1,x0+dx*h,y0-sy*15/(100-75*h),aqua,3);
+}
+}
+const xEnd=x0+dx*(100-endRadius)/75, yEnd=y0-sy*15/endRadius;
+ring(xEnd,yEnd,6,blue,1.5,0.8);
+dash(x0,yStart,max(x0+8,xNow),yStart,muted,1.5,0.75);
+dash(x0,yNow,max(x0+8,xNow),yNow,muted,1.5,0.75);
+dash(xNow,yStart,xNow,y0,muted,1,0.55);
+line(xNow,yStart,xNow,yNow,gold,2.5,0.86);
+dot(x0,yStart,4,aqua);
+dot(xNow,yNow,5,gold);
+meter("油滴半径",radius,1,"μm",gold);
+meter("新增自由能",energy,3,"mJ",gold);

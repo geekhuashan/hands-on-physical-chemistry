@@ -1,0 +1,67 @@
+挡条推进百分之二，膜有多难挤？
+模量100
+模量200
+推挡条|浮在水面上的挡条向左推，蓝色分子一颗没少，挡条左侧留给每颗分子的平均面积随之缩小。|a=\frac{A}{N}
+看斜率|右图金点随压缩向左上方移动，紫色切线越陡，每少一点占地带来的表面压增量就越大。|K_A=-a\left(\frac{\partial\pi}{\partial a}\right)_T
+算增压|看金点与起点之间的竖直落差，两档都压缩起始面积的百分之二，表面压约增加二或四毫牛顿每米。|\Delta\pi\approx-K_A\frac{\Delta a}{a}
+示意图放大挡条位移，假设恒温且分子数固定，模量为100毫牛顿每米时，占地从0.50减到0.49平方纳米。
+水槽与挡条
+表面压增量
+缓推浮动挡条
+===画面===
+const u=ease(t,0,0.9), fraction=0.02*u, modulus=k===0?100:200;
+const initialArea=k===0?0.50:0.40, area=initialArea*(1-fraction), gain=modulus*fraction;
+const gate=250-43*u, surface=150, axisX=372, axisY=243, startX=575, run=173, scaleY=43;
+const px=startX-run*u, py=axisY-scaleY*gain, rise=scaleY*modulus*0.02;
+box(25,91,264,148,faint,0.25,16);
+box(36,surface,242,78,blue,0.20,8);
+box(36,surface,242,17,aqua,0.10,5);
+frame(25,91,264,148,muted,2,0.85,16);
+line(36,105,278,105,muted,2,0.62);
+line(36,surface,278,surface,aqua,2,0.72);
+line(36,227,278,227,blue,2,0.52);
+for(let i=0;i<12;i++){
+const sx=48+i*19;
+line(sx,105,sx,105+(i-2*floor(i/2)===0?9:5),muted,1,0.67);
+}
+box(38,143,gate-38,14,blue,0.26,4);
+frame(246,121,8,72,muted,1,0.65,3);
+dash(250,111,250,213,muted,1,0.72);
+for(let i=0;i<10;i++){
+const span=(gate-52)*(k===0?1:0.94), mx=49+span*i/10;
+const tilt=(k===0?6:3)*(1-0.58*u)*cos(i*1.7);
+line(mx,surface-2,mx+tilt,surface-22,blue,2.7,0.95);
+dot(mx+tilt,surface-22,2.2,blue,0.94);
+dot(mx,surface+2,3.5,aqua,1);
+}
+box(gate-5,119,10,76,gold,0.95,4);
+line(gate-2,125,gate-2,187,ink,1,0.60);
+arrow(gate-11,72,gate-43,72,gold,2.3,0.95);
+dot(250,72,3,muted,0.8);
+dash(49,263,49,247,muted,1,0.68);
+dash(gate,263,gate,247,gold,1,0.8);
+line(49,257,gate,257,gold,2,0.8);
+for(let i=0;i<5;i++){
+const gy=axisY-i*scaleY;
+line(axisX,gy,597,gy,faint,1,0.46);
+}
+for(let i=0;i<5;i++){
+const gx=startX-i*run/4;
+line(gx,54,gx,axisY,faint,1,0.35);
+}
+arrow(axisX,axisY,601,axisY,muted,1.8,0.95);
+arrow(axisX,axisY,axisX,38,muted,1.8,0.95);
+mark(605,263,"a",ink);
+mark(395,33,"Δπ",ink);
+line(startX-run,axisY-rise,startX,axisY,blue,3,0.78);
+const tangent=ease(t,0.26,0.43), q=min(22,min(px-axisX-4,px-383)), r=22;
+line(px-q,py-q*rise/run,px+r,py+r*rise/run,violet,1.6,0.86*tangent);
+line(startX,axisY,px,py,gold,2.6,0.95);
+dash(px,py,px,axisY,gold,1.3,0.9);
+dash(axisX,py,px,py,muted,1,0.74);
+line(startX,axisY,px,axisY,aqua,2,0.85);
+ring(startX,axisY,4,ink,1.4,0.85);
+dot(px,py,5,gold,1);
+ring(px,py,8,gold,1,0.5);
+meter("平均占地",area,3,"nm²",blue);
+meter("表面压增量",gain,2,"mN/m",gold);

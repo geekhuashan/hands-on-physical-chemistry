@@ -1,0 +1,29 @@
+小盒的熵怎么加成全盆？
+把水切成小盒
+假设水沿盆从左到右的s均匀升高，蓝色越深，s越大。切到10盒时，金框圈出的每块dV是0.10立方米。用各块中央的s乘上自己的dV再相加，这个线性示意里，粗切细切都得2焦耳每开尔文。
+===画面===
+const n = 2+floor(8*t)
+const w = 478/n
+const j = floor((n-1)/2)
+const x = 57+j*w
+line(57,112,83,83,muted,2)
+line(535,112,561,83,muted,2)
+line(83,83,561,83,muted,2)
+line(535,202,561,173,muted,2)
+line(561,83,561,173,muted,2)
+for(let i=0;i<10;i++){
+if(i<n){
+const left = 57+i*w
+const s = 1+2*(i+0.5)/n
+box(left,112,w,90,blue,s/4)
+line(left,112,left+26,83,blue,2,s/3)
+line(left,112,left,202,faint,2)
+}
+}
+frame(57,112,478,90,ink,2)
+frame(x,112,w,90,gold,3)
+line(x+w/2,208,x+w/2,229,gold,2)
+mark(x+w/2,250,"dV",ink)
+mark(584,142,"V",ink)
+meter("每盒体积",1/n,2,"m³",blue)
+meter("全盆熵",2,2,"J/K",aqua)

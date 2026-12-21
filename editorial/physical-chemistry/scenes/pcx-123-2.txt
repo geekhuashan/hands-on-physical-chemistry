@@ -1,0 +1,26 @@
+换个方向，为什么差一样？
+缩小矩形
+示意中取x、y的数值相乘作高度Φ。先比前后两条蓝边的升高量，或先比左右两条青边的升高量，都等于把两个金角相加再减两个紫角。边长都缩到半米时，ΔX和ΔY仍各是0.5焦耳每米。
+===画面===
+const s=1-0.5*t
+const a=242*s
+const b=138*s
+const d=83*s
+const h=75*s*s
+line(106,249,106+a,249,blue,3)
+line(106,249,106+b,249-d,aqua,3)
+dash(106+a,249,106+a+b,249-d,aqua,2)
+dash(106+b,249-d,106+a+b,249-d,blue,2)
+line(106+a+b,249-d,106+a+b,249-d-h,gold,5)
+line(106+a,249,106+a+b,249-d-h,aqua,4)
+line(106+b,249-d,106+a+b,249-d-h,blue,4)
+line(106,249,106+a+b,249-d-h,faint,1)
+dot(106,249,5,gold)
+dot(106+a,249,5,violet)
+dot(106+b,249-d,5,violet)
+dot(106+a+b,249-d-h,6,gold)
+mark(106+a/2,273,"x",blue)
+mark(92+b/2,242-d/2,"y",aqua)
+mark(131+a+b,249-d-h,"Φ",ink)
+meter("蓝边斜率差",s,2,"J/m",blue)
+meter("青边斜率差",s,2,"J/m",aqua)

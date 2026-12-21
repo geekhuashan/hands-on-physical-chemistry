@@ -1,0 +1,38 @@
+薄球壳的体积怎么算？
+切薄球壳
+蓝圆是半径r的内球剖面，金边标出外缘。右侧放大一小片球壳，内球面面积乘厚度dr得到近似体积，红色两角示意漏算的部分。壳越薄，漏算体积占实际体积的比例越小。
+===画面===
+const r = 73
+const h = 0.5 - 0.4*t
+const w = r*h
+const outer = r+w
+const y = 151
+const exact = 4*pi*h*(1+h+h*h/3)
+oval(175,y,outer,outer,gold,0.23)
+oval(175,y,r,r,blue,0.13)
+ring(175,y,outer,muted,1.5)
+ring(175,y,r,blue,2.5)
+dot(175,y,5,ink)
+arrow(175,y,175+r*0.8,y-r*0.6,blue,2)
+mark(195,108,"r",blue)
+dash(175+outer,y,321,y,muted,1)
+const height = 138*h
+const flare = 68*h
+box(380,213-height,136,height,gold,0.25)
+line(380,213,516,213,blue,3)
+line(380-flare,213-height,516+flare,213-height,gold,3)
+line(380,213,380-flare,213-height,red,2.5)
+line(516,213,516+flare,213-height,red,2.5)
+dash(380,213,380,213-height,muted,1)
+dash(516,213,516,213-height,muted,1)
+for(let i=1;i<6;i++){
+const f = i/6
+line(380-flare*f,213-height*f,380,213-height*f,red,1)
+line(516,213-height*f,516+flare*f,213-height*f,red,1)
+}
+line(571,213-height,571,213,muted,1.5)
+line(565,213-height,577,213-height,muted,1.5)
+line(565,213,577,213,muted,1.5)
+mark(599,197,"dr",ink)
+meter("薄壳近似",4*pi*h,2,"r³",blue)
+meter("球壳体积",exact,2,"r³",gold)

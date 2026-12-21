@@ -1,0 +1,30 @@
+石头少的一份去了哪儿？
+增加分解量
+蓝块代表碳酸钙，紫块代表氧化钙，青点代表二氧化碳。分解量ξ从0.2摩尔增至0.8摩尔，蓝块缩短的宽度等于紫块增加的宽度，表示碳酸钙减少0.6摩尔，氧化钙和二氧化碳各增加0.6摩尔。
+===画面===
+const xi=0.2+0.6*t;
+const w=240*xi;
+frame(65,45,510,215,muted,2);
+line(65,195,575,195,faint,2);
+box(85,205,240-w,35,blue);
+box(325-w,205,w,35,gold,0.35);
+frame(85,205,240,35,blue,2);
+box(345,205,35+w,35,violet);
+frame(345,205,35+w,35,violet,2);
+arrow(245,170,370,170,gold,3);
+arrow(430,180,430,125,aqua,3);
+dash(325-w,195,325-w,250,gold,2);
+for(let i=0;i<20;i++){
+const c=i%5;
+const r=floor(i/5);
+const x=120+85*c+9*sin(2*pi*t+i);
+const y=77+23*r+5*cos(2*pi*t+i);
+const a=clip(20*xi-i);
+dot(x,y,5,aqua,a);
+}
+mark(170,275,"s",blue);
+mark(465,275,"s",violet);
+mark(540,95,"g",aqua);
+mark(305,275,"ξ",gold);
+meter("分解量",xi,2,"mol",gold);
+meter("生成气体",xi,2,"mol",aqua);

@@ -1,0 +1,75 @@
+把一个比特归零会散出多少热？
+零一各半
+九成是零
+双阱记忆|看手机剖面中两团青色亮点，左阱代表零右阱代表一，亮度随占据概率变化。|p=P(1),\quad P(0)=1-p
+概率归并|拖动时右团逐渐暗下、左团变亮，右图金点沿熵曲线向左下滑，逻辑不确定性减少。|S(p)=-k_B[p\ln p+(1-p)\ln(1-p)]
+热浴接收|金色竖段随熵差增长，下方热浴接收热量，归零终点读出所选起点的散热下限。|Q_{\min}=T[S(p_0)-S(p)]
+示意亮度表示重复准备的概率，假设等能双阱在300 K热浴中可逆复位且控制复原，无旁路信息，等概率终点约为2.87 zJ。
+手机双阱记忆
+概率与逻辑熵
+逐渐归零
+===画面===
+const u=ease(t,0,0.9),p0=k===0?0.5:0.1,p=p0*(1-u),kb=1.380649e-23,T=300;
+const h0=-p0*log(p0)-(1-p0)*log(1-p0),h=-p*log(max(p,1e-15))-(1-p)*log(max(1-p,1e-15)),q=kb*T*(h0-h)*1e21;
+const px=370+440*p,py=250-230*h,iy=250-230*h0;
+box(0,0,640,300,faint);
+box(44,23,232,254,muted,0.13,25);
+frame(44,23,232,254,muted,2,1,25);
+box(54,36,212,228,faint,0.12,17);
+box(132,29,56,4,muted,0.7,2);
+line(138,269,182,269,muted,3);
+frame(65,61,190,158,blue,1.5,0.5,12);
+box(75,70,170,27,blue,0.08,6);
+for(let i=0;i<10;i++){
+const xx=82+i*16;
+line(xx,78,xx+5,78,muted,1,0.5);
+}
+for(let i=0;i<60;i++){
+const xa=78+164*i/60,xb=78+164*(i+1)/60,za=(xa-160)/60,zb=(xb-160)/60;
+line(xa,201-65*pow(za*za-1,2),xb,201-65*pow(zb*zb-1,2),blue,2.5);
+}
+dash(160,109,160,207,muted,1,0.4);
+ring(100,182,19,aqua,1,0.15+0.65*(1-p));
+ring(220,182,19,aqua,1,0.15+0.65*p);
+for(let i=0;i<12;i++){
+const a=2*pi*i/12,rr=7+3*sin(i*2.3),dx=rr*cos(a+0.18*sin(6*pi*u)),dy=rr*sin(a+0.18*sin(6*pi*u));
+dot(100+dx,182+dy,2.8,aqua,1-p);
+dot(220+dx,182+dy,2.8,aqua,p);
+}
+mark(100,112,"0",ink);
+mark(220,112,"1",ink);
+arrow(207,91,114,91,gold,2,0.25+0.75*u);
+dot(207-93*u,91,4,gold);
+box(66,231,188,23,aqua,0.08+0.12*u,7);
+frame(66,231,188,23,aqua,1.5,0.6,7);
+for(let i=0;i<5;i++){
+const xx=84+i*37;
+line(xx,241+3*sin(i+8*pi*u),xx+12,241-3*sin(i+8*pi*u),aqua,2,0.35+0.5*u);
+}
+arrow(145,215,145,229,gold,2,0.15+0.85*u);
+arrow(175,215,175,229,gold,2,0.15+0.85*u);
+for(let i=0;i<5;i++){
+const yy=50+i*40;
+line(370,yy,600,yy,faint,1,0.45);
+}
+arrow(370,250,608,250,muted,1.5);
+arrow(370,250,370,36,muted,1.5);
+mark(609,269,"p",ink);
+mark(360,27,"S",ink);
+for(let i=0;i<60;i++){
+const a=0.5*i/60,b=0.5*(i+1)/60,ha=-a*log(max(a,1e-15))-(1-a)*log(1-a),hb=-b*log(b)-(1-b)*log(1-b);
+line(370+440*a,250-230*ha,370+440*b,250-230*hb,blue,2,0.45);
+}
+for(let i=0;i<50;i++){
+const a=p+(p0-p)*i/50,b=p+(p0-p)*(i+1)/50,ha=-a*log(max(a,1e-15))-(1-a)*log(max(1-a,1e-15)),hb=-b*log(max(b,1e-15))-(1-b)*log(max(1-b,1e-15));
+line(370+440*a,250-230*ha,370+440*b,250-230*hb,aqua,3);
+}
+dash(370,iy,600,iy,muted,1.5,0.7);
+dash(px,py,px,250,muted,1,0.6);
+line(px,iy,px,py,gold,4,0.85);
+line(px-6,iy,px+6,iy,gold,2);
+line(px-6,py,px+6,py,gold,2);
+ring(370+440*p0,iy,5,ink,2,0.8);
+dot(px,py,5,gold);
+meter("右阱概率",100*p,1,"%",aqua);
+meter("最低散热",q,2,"zJ",gold);

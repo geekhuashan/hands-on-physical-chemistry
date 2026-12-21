@@ -1,0 +1,38 @@
+两边的铜离子怎么抵消？
+推进两端反应
+直流电源正端接左侧阳极。每轮左板放出一个琥珀色铜离子，右板从槽液存量中取走一个青色铜离子，外电路转移两个电子。合并两端反应后，铜离子和电子在收支中抵消，只剩铜由阳极转到阴极。
+===画面===
+const progress=4*t
+const done=floor(progress)
+const phase=progress-done
+const p=min(1,2*phase)
+const counted=min(4,done+(phase>=0.5?1:0))
+box(71,112,498,137,aqua,0.1,14)
+line(71,112,569,112,aqua,2,0.6)
+line(137,102,137,58,muted,5)
+line(137,58,312,58,muted,5)
+line(328,58,503,58,muted,5)
+line(503,58,503,102,muted,5)
+line(312,43,312,73,ink,3)
+line(328,50,328,66,ink,3)
+mark(292,26,"+",ink)
+mark(348,26,"−",ink)
+arrow(199,58,264,58,violet,2)
+arrow(376,58,441,58,violet,2)
+mark(229,86,"2e⁻",violet)
+box(110,94,54,146,gold,0.24,5)
+box(476,94,54,146,gold,0.24,5)
+frame(110,94,54,146,ink,2,5)
+frame(476,94,54,146,ink,2,5)
+mark(137,267,"Cuₐ",ink)
+mark(503,267,"Cu𝚌",ink)
+for(let i=0;i<4;i++){
+const y=132+29*i
+const moving=i<done?1:(i==done?p:0)
+const left=156+60*moving
+const right=424+60*moving
+dot(left,y,8,gold)
+dot(right,y,8,i<counted?gold:aqua)
+}
+meter("阳极放出",counted,0,"个",gold)
+meter("阴极取走",counted,0,"个",aqua)

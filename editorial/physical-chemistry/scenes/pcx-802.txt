@@ -1,0 +1,67 @@
+斜着降温，手机里的热往哪走？
+垂直导热率5
+垂直导热率200
+片内找坡|看手机剖面里的测温点，转动金箭头，沿箭头走一小步降温最多。|-\nabla T=g(\cos\theta,\sin\theta)
+分向传热|把金箭头投到横竖两轴，再各乘该方向的热导率，得到青色热流的两个分量。|q_x=\lambda_\parallel g\cos\theta,\quad q_y=\lambda_\perp g\sin\theta
+读出偏角|用青箭头的竖直分量除以水平分量，再读下方夹角，看热流抬高了多少。|\tan\phi=\frac{\lambda_\perp}{\lambda_\parallel}\tan\theta
+假设薄片均匀且最快降温速率恒为每米一百开尔文，剖面厚度为放大示意，垂直热导率取五时终点热流角约一点四三度。
+手机散热剖面
+热流分量
+转动降温方向
+===画面===
+const u=ease(t,0,0.92), theta=pi*u/4, g=100, kp=200, kn=k===0?5:200;
+const gx=g*cos(theta), gy=g*sin(theta), qx=kp*gx, qy=kn*gy, phi=atan2(qy,qx);
+const lx=132, ly=133, rr=42, ox=390, oy=231, scale=0.008, ex=ox+qx*scale, ey=oy-qy*scale;
+const tx=ox+gx*1.6, ty=oy-gy*1.6;
+box(28,57,257,174,muted,0.14,22);
+frame(28,57,257,174,muted,2,0.9,22);
+box(40,68,233,14,muted,0.42,6);
+line(52,74,261,74,ink,2,0.48);
+box(43,87,227,94,blue,0.23,5);
+frame(43,87,227,94,blue,1.5,0.85,5);
+for(let i=0;i<7;i++){
+const y=93+i*13;
+line(47,y,266,y,blue,1,0.18);
+}
+box(52,181,151,6,muted,0.65,2);
+box(70,188,105,21,gold,0.32,4);
+frame(70,188,105,21,gold,1.4,0.76,4);
+box(43,210,227,8,aqua,0.28,3);
+for(let i=0;i<9;i++){
+const x=79+i*11;
+line(x,209,x,213,gold,1,0.63);
+}
+ring(lx,ly,rr,muted,1,0.76);
+for(let i=0;i<16;i++){
+const a=i*pi/8, x=lx+rr*cos(a), y=ly-rr*sin(a), cold=(1+cos(a-theta))/2;
+dot(x,y,3.6,gold,1-cold);
+dot(x,y,3.6,blue,cold);
+}
+arrow(lx,ly,lx+36*cos(theta),ly-36*sin(theta),gold,3);
+dot(lx,ly,3,ink);
+for(let i=1;i<7;i++){
+const d=i*26;
+line(ox+d,48,ox+d,oy,faint,1,0.54);
+line(ox,oy-d,575,oy-d,faint,1,0.54);
+}
+arrow(ox,oy,595,oy,muted,1.5);
+arrow(ox,oy,ox,39,muted,1.5);
+mark(607,231,"x",muted);
+mark(390,25,"y",muted);
+for(let i=0;i<24;i++){
+const a=i*pi/96, b=(i+1)*pi/96, h=160*kn/kp, alpha=b<=theta?0.75:0.22;
+line(ox+160*cos(a),oy-h*sin(a),ox+160*cos(b),oy-h*sin(b),aqua,2,alpha);
+}
+ring(ox+160,oy,5,muted,1.5);
+dash(tx,ty,tx,oy,gold,1,0.42);
+dash(ox,ty,tx,ty,gold,1,0.42);
+dash(ex,ey,ex,oy,aqua,1,0.72);
+dash(ox,ey,ex,ey,aqua,1,0.62);
+arrow(ox,oy,tx,ty,gold,6,0.84);
+arrow(ox,oy,ex,ey,aqua,2.5);
+dot(ex,ey,3,aqua);
+arc(ox,oy,51,-theta,0,gold,1.5,0.85);
+arc(ox,oy,70,-phi,0,aqua,2,0.95);
+dot(ox,oy,3,ink);
+meter("降温角",theta*180/pi,1,"°",gold);
+meter("热流角",phi*180/pi,2,"°",aqua);

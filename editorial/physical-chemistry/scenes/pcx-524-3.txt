@@ -1,0 +1,35 @@
+衰减加倍，为何等一半久？
+调大衰减系数
+用矩形示意 k 乘以半衰时间。青绿面积一直是 ln 2，对应余量刚好减半。左边的高度 k 从每月 0.10 加到 0.20，面积不变，底边就得缩为一半。沿金色底边读，等待时间从约 6.93 个月缩到 3.47 个月。
+===画面===
+const rate = lerp(0.10, 0.20, t)
+const half = log(2) / rate
+const w = 60 * half
+const h = 700 * rate
+const x = 331 - w / 2
+const y = 215 - h
+box(x, y, w, h, aqua, 0.25)
+for(let i=0;i<11;i++){
+const d = 36 * (i + 1)
+if(d < w){
+line(x + d, y, x + d, 215, aqua, 1, 0.38)
+}
+}
+for(let i=0;i<6;i++){
+const d = 20 * (i + 1)
+if(d < h){
+line(x, 215 - d, x + w, 215 - d, aqua, 1, 0.38)
+}
+}
+frame(x, y, w, h, aqua, 2)
+mark(331, y + h / 2, "ln2", ink)
+line(x - 18, y, x - 18, 215, blue, 2)
+line(x - 24, y, x - 12, y, blue, 2)
+line(x - 24, 215, x - 12, 215, blue, 2)
+mark(x - 39, y + h / 2, "k", blue)
+line(x, 234, x + w, 234, gold, 3)
+line(x, 227, x, 241, gold, 2)
+line(x + w, 227, x + w, 241, gold, 2)
+mark(331, 264, "t½", gold)
+meter("衰减系数", rate, 2, "每月", blue)
+meter("半衰时间", half, 2, "月", gold)

@@ -1,0 +1,36 @@
+多放一小时，电子量怎么算？
+延长放电时间
+钟针再转一圈，导线上就多铺一排蓝格。每格合计 300 库仑，挨着数满十二格就是一小时的 Q，共 3600 库仑。电流 I 一直是 1 安培，所以时间翻倍，Q 翻倍，除以同一个 F 得到的 n 也翻倍。
+===画面===
+const seconds=3600*(1+t)
+const charge=1*seconds
+const n=charge/96485
+const hand=2*pi*seconds/3600-pi/2
+ring(125,143,75,muted,2)
+ring(125,143,65,faint,2)
+for(let i=0;i<12;i++){
+const angle=i*pi/6
+line(125+54*cos(angle),143+54*sin(angle),125+62*cos(angle),143+62*sin(angle),muted,2)
+}
+arrow(125,143,125+49*cos(hand),143+49*sin(hand),gold,4)
+dot(125,143,5,ink)
+mark(125,246,"t",ink)
+arrow(207,143,244,143,muted,2)
+line(250,90,585,90,muted,2)
+arc(585,113,23,-pi/2,pi/2,muted,2)
+line(585,136,250,136,muted,2)
+for(let i=0;i<24;i++){
+const fill=clip(charge/300-i)
+const x=i<12?253+27*i:550-27*(i-12)
+const y=i<12?78:124
+frame(x,y,23,24,faint,1,1,3)
+if(fill>0){
+box(i<12?x:x+23*(1-fill),y,23*fill,24,blue,0.85,2)
+}
+}
+mark(419,48,"Q",blue)
+arrow(419,159,419,217,muted,2)
+mark(464,188,"÷F",ink)
+mark(419,247,"n",blue)
+meter("电荷量",charge,0,"C",blue)
+meter("电子摩尔数",n,4,"mol",blue)

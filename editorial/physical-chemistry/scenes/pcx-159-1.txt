@@ -1,0 +1,32 @@
+溶液的焓要扣掉哪两块？
+增加糖量
+用示意焓标尺把三笔账接成一整条H。蓝段n_AH_A*是固定的纯水焓，紫段n_BH_B*随糖量增加。糖量到0.10摩尔时，从右端退回蓝紫两段的长度，剩下的金段ΔH就是0.50千焦。
+===画面===
+const n=lerp(0.01,0.10,t)
+const water=100
+const sugar=1000*n
+const dH=4000*n+10000*n*n
+const H=water+sugar+dH
+const s=0.68
+const x=72
+const a=x+s*water
+const b=a+s*sugar
+const c=x+s*H
+box(x,119,a-x,52,blue,0.25)
+box(a,119,b-a,52,violet,0.65)
+box(b,119,c-b,52,gold,0.67)
+frame(x,119,c-x,52,ink,2)
+line(a,119,a,171,blue,2)
+line(b,119,b,171,violet,2)
+line(x,92,c,92,ink,2)
+line(x,85,x,99,ink,2)
+line(c,85,c,99,ink,2)
+mark((x+c)/2,65,"H",ink)
+line((x+a)/2,173,(x+a)/2,196,blue,2)
+mark((x+a)/2,219,"A",blue)
+line((a+b)/2,173,a+34,218,violet,2)
+mark(a+34,243,"B",violet)
+line((b+c)/2,173,max(b+38,(b+c)/2),190,gold,2)
+mark(max(b+38,(b+c)/2),213,"ΔH",ink)
+meter("糖量",n,3,"mol",violet)
+meter("溶解焓",dH/1000,3,"kJ",gold)

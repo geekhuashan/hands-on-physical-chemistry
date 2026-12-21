@@ -1,0 +1,30 @@
+浓度不变，染料量怎么翻倍？
+抬高水位
+假设往直壁槽里加同浓度的蓝水。左侧标记指向水中，表示浓度c₀保持不变。右侧括线随水深拉长，表示体积V从0.100升增至0.200升，染料量n₀也随之翻倍。
+===画面===
+const V=lerp(0.100,0.200,t)
+const c0=0.100
+const n0=c0*V
+const h=850*V
+const y=240-h
+line(95,246,535,246,faint,2)
+box(122,y,348,h,blue,0.17)
+for(let i=0;i<48;i++){
+const px=143+(i%8)*44
+const py=225-floor(i/8)*27
+if(py>y+8){
+dot(px,py,3,blue,0.65)
+}
+}
+line(122,y,470,y,blue,3)
+line(122,53,122,240,ink,3)
+line(122,240,470,240,ink,3)
+line(470,240,470,53,ink,3)
+dash(474,y,505,y,muted,1)
+line(505,y,505,240,muted,2)
+line(497,240,513,240,muted,2)
+mark(530,(y+240)/2,"V",ink)
+line(94,y+23,137,y+23,blue,1)
+mark(71,y+23,"c₀",blue)
+meter("水量",V,3,"L",blue)
+meter("染料量",n0,4,"mmol",blue)

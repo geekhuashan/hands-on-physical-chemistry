@@ -1,0 +1,33 @@
+刚关灯时，曲线往下掉得多快？
+缩短帧间隔
+取初浓度为百万分之一摩尔每升作示意。把金色时间段从5纳秒缩到0.75纳秒，蓝、青两段分别是两条路消耗的浓度。合起来是红箭头的降幅，向下取负。拿它除以帧间隔，割线就越来越接近起点的切线。
+===画面===
+const dt = 5 - 4.25*t
+const c = exp(-0.2*dt)
+const x = 80 + 78*dt
+const y = 62 + 166*(1-c)
+const mid = (62+y)/2
+line(80,246,583,246,muted,2)
+line(80,246,80,34,muted,2)
+dash(80,62,557,62,faint,1.5)
+dash(x,y,x,231,muted,1.5,0.6)
+dash(80,62,212,118.2,muted,1.5)
+for(let i=0;i<60;i++){
+const a = i/10
+const b = (i+1)/10
+line(80+78*a,62+166*(1-exp(-0.2*a)),80+78*b,62+166*(1-exp(-0.2*b)),ink,2.5)
+}
+line(80,62,x,y,violet,2)
+line(x,62,x,mid,blue,5)
+line(x,mid,x,y,aqua,5)
+arrow(x+20,62,x+20,y,red,2)
+line(80,231,x,231,gold,3)
+line(80,225,80,237,gold,2)
+line(x,225,x,237,gold,2)
+dot(80,62,4,ink)
+dot(x,y,4,violet)
+mark(47,43,"c∗",ink)
+mark(575,267,"t",ink)
+mark((80+x)/2,205,"Δt",gold)
+meter("帧间隔",dt,2,"ns",gold)
+meter("平均斜率",(c-1)*1000/dt,0,"mol/(L·s)",violet)

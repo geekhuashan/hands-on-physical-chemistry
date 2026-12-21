@@ -1,0 +1,26 @@
+接一次为什么要乘二？
+调高原料浓度
+示意中，上排扣成一个青环，只少一条蓝链。下排两个扣头合在一起，只生成一条长链，却少了两条原料。浓度为1毫摩尔每升时，连接事件率是10，乘式里的2才是它的耗料速率，和成环耗料速率都是20微摩尔每升每秒。
+===画面===
+const c=0.1+0.9*t
+const gap=52-38*t
+const left=200-gap
+const right=200+gap
+arc(200,85,24,0.24*pi,1.76*pi,blue,4)
+dot(217,68,4,blue)
+dot(217,102,4,blue)
+arrow(295,85,397,85,muted,2+4*c)
+ring(469,85,24,aqua,4)
+dot(493,85,4,aqua)
+arc(left-22,199,22,0,pi,blue,4)
+arc(right+22,199,22,pi,2*pi,blue,4)
+dot(left,199,4,blue)
+dot(right,199,4,blue)
+arrow(295,199,397,199,muted,2+4*c*c)
+arc(447,199,22,0,pi,aqua,4)
+arc(491,199,22,pi,2*pi,aqua,4)
+dot(469,199,5,gold)
+mark(536,85,"1",ink)
+mark(536,199,"2",ink)
+meter("成环耗料",20*c,1,"μmol/(L·s)",blue)
+meter("连接耗料",20*c*c,1,"μmol/(L·s)",aqua)

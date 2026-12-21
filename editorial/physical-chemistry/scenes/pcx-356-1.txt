@@ -1,0 +1,33 @@
+筒变大了，权重怎么没变？
+拉高活塞
+淡蓝气柱是V，侧边两格刻度各长一份标准体积。示意中温度固定，活塞从第一格拉到第二格，qᵢ*也从4涨到8。每份体积始终分到4，先除以V，再乘回一份标准体积，就得到φᵢ＝4。
+===画面===
+const standardVolume=138.0649
+const volumeRatio=1+t
+const piston=174-96*t
+box(105,piston,420,270-piston,blue,0.11)
+box(105,174,420,96,aqua,0.13)
+for(let i=0;i<40;i++){
+const x=119+21*(i-20*floor(i/20))
+const y=252-48*floor(i/20)
+line(x,y,x+9,y-9,blue,1,0.45)
+const upperY=y-96
+if(upperY>piston+10){
+line(x,upperY,x+9,upperY-9,blue,1,0.45)
+}
+}
+line(105,58,105,270,ink,3)
+line(525,58,525,270,ink,3)
+line(105,270,525,270,ink,3)
+dash(106,174,525,174,aqua,2)
+box(105,piston-11,420,12,gold,1,3)
+line(315,piston-12,315,piston-45,ink,5)
+line(288,piston-45,342,piston-45,ink,5)
+line(554,78,554,270,muted,2)
+line(546,78,562,78,muted,2)
+line(546,174,562,174,muted,2)
+line(546,270,562,270,muted,2)
+mark(581,222,"V°",aqua)
+mark(72,(piston+270)/2,"V",blue)
+meter("气柱体积",standardVolume*volumeRatio,1,"nm³",blue)
+meter("状态权重",4*volumeRatio,1,"1",aqua)

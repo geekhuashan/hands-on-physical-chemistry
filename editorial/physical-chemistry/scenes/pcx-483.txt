@@ -1,0 +1,78 @@
+粗铜板通电一小时能镀多少铜？
+通电半小时
+通电一小时
+两板换铜|液面下左边粗铜板逐渐变薄，右边薄铜片长出红铜层，液面上仍看得见原来的薄片。|\mathrm{Cu}_a\to\mathrm{Cu}_c
+数清电荷|青点在左板边进入槽液，在右板边被消耗，每沉积一个铜离子就要收下两个电子。|n=\frac{q}{2F}
+称出新铜|右图亮点随累计电荷沿直线上行，铜的物质的量乘摩尔质量，便得到薄片新增的铜质量。|m=\frac{MIt}{2F}
+假设恒流为一点零零安且阴极电荷全用于沉积铜，半小时得零点五九三克，板厚变化和槽内粒子均为示意。
+铜板与槽液
+电荷与铜重
+持续通电
+===画面===
+const u=ease(t,0,0.93), duration=k===0?1800:3600;
+const charge=duration*u, mass=63.55*charge/(2*96485), fraction=charge/3600;
+const anode=28-16*fraction, layer=10*fraction, liquid=113;
+const x0=379, y0=247, span=208, rise=185;
+const px=x0+span*fraction, py=y0-rise*fraction;
+box(22,liquid,269,139,blue,0.18,8);
+box(25,liquid+2,263,15,aqua,0.07,4);
+box(27,242,258,10,blue,0.19,4);
+frame(22,94,269,163,muted,2,9);
+line(26,liquid,287,liquid,aqua,1,0.55);
+line(28,99,285,99,muted,1,0.2);
+line(33,123,33,236,ink,1,0.23);
+for(let i=0;i<5;i++){
+line(34,137+i*21,43-i%2*3,137+i*21,muted,1,0.75);
+}
+line(88,83,88,45,muted,3);
+line(88,45,132,45,muted,3);
+line(231,83,231,45,muted,3);
+line(231,45,182,45,muted,3);
+box(131,25,52,40,blue,0.24,7);
+frame(131,25,52,40,muted,2,1,7);
+line(139,45,151,45,gold,2);
+line(145,39,145,51,gold,2);
+line(163,45,175,45,aqua,2);
+box(74,77,28,36,gold,0.67,3);
+box(74,liquid,anode,114,gold,0.49,2);
+line(74+anode,liquid+2,74+anode,225,gold,2,0.9);
+box(226,77,10,150,gold,0.84,2);
+line(229,87,229,226,ink,1,0.52);
+box(215,76,32,12,muted,0.86,3);
+box(71,76,34,12,muted,0.86,3);
+if(layer>0){
+box(226-layer,liquid,layer,114,red,0.88,2);
+box(236,liquid,layer,114,red,0.88,2);
+}
+for(let i=0;i<10;i++){
+const bx=121+i%5*17+3*sin(i+fraction*13), by=139+floor(i/5)*63+7*cos(i*2+fraction*11);
+dot(bx,by,2.4,aqua,0.66);
+}
+for(let i=0;i<5;i++){
+const p=u*(0.75+k*0.65)+i*0.24, phase=p-floor(p);
+const depth=138+i*19, released=ease(fraction,0.04+i*0.075,0.12+i*0.075);
+dot(78+i*1.5+released*(13+i*3),depth+(246-depth)*released,2.5,violet,0.88);
+dot(76+anode+phase*20,depth+3,2.3,aqua,0.68*sin(pi*phase)*ease(u,0,0.08));
+dot(225-layer-(1-phase)*20,depth+8,2.3,aqua,0.85*sin(pi*phase)*ease(u,0,0.08));
+}
+for(let i=1;i<5;i++){
+line(x0+i*span/4,y0-rise,x0+i*span/4,y0,faint,1,0.28);
+line(x0,y0-i*rise/4,x0+span,y0-i*rise/4,faint,1,0.28);
+}
+arrow(x0,y0,603,y0,muted,2);
+arrow(x0,y0,x0,42,muted,2);
+mark(604,269,"q",ink);
+mark(357,48,"m",ink);
+line(x0,y0,x0+span,y0-rise,blue,2,0.64);
+ring(x0+span/2,y0-rise/2,4,blue,1.5,0.85);
+ring(x0+span,y0-rise,4,blue,1.5,0.85);
+if(fraction>0){
+dash(px,py,px,y0,gold,1,0.65);
+dash(x0,py,px,py,gold,1,0.65);
+line(x0,y0,px,py,aqua,3);
+}
+ring(x0,y0,3,muted,1.5);
+ring(px,py,8,gold,1,0.36);
+dot(px,py,4.5,gold);
+meter("累计电荷",charge,0,"C",blue);
+meter("沉积铜",mass,3,"g",gold);

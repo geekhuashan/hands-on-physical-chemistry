@@ -1,0 +1,33 @@
+三个离子怎样结成一份沉淀？
+拖动离子靠近
+蓝色圆片代表一个亚铁离子，两个青色圆片各代表一个氢氧根离子。三者靠拢后，金色区域标出生成的沉淀。一个正二价配两个负一价，游离离子从三个减为零，沉淀从零增加到一份。
+===画面===
+const approach=clip(t/0.75);
+const formed=t>=0.75;
+const settle=clip((t-0.75)/0.25);
+const fx=lerp(160,320,approach);
+const fy=lerp(110,173,approach)+16*settle;
+const lx=lerp(420,295,approach);
+const ly=lerp(83,194,approach)+16*settle;
+const rx=lerp(503,345,approach);
+const ry=lerp(167,194,approach)+16*settle;
+oval(320,145,265,105,aqua,0.1)
+line(66,260,574,260,muted,3)
+line(66,260,66,239,muted,3)
+line(574,260,574,239,muted,3)
+if(formed){
+oval(320,204+16*settle,65,38,gold,0.24)
+oval(320,221+16*settle,51,15,gold,0.4)
+}else{
+ring(fx,fy,24,blue,2,0.45)
+ring(lx,ly,21,aqua,2,0.45)
+ring(rx,ry,21,aqua,2,0.45)
+mark(fx-62,fy,"2+",blue)
+mark(lx,ly-48,"OH⁻",aqua)
+mark(rx+52,ry,"OH⁻",aqua)
+}
+dot(fx,fy,16,blue)
+dot(lx,ly,13,aqua)
+dot(rx,ry,13,aqua)
+meter("游离离子",formed?0:3,0,"个",aqua)
+meter("沉淀份数",formed?1:0,0,"份",gold)

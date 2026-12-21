@@ -1,0 +1,33 @@
+平方相加，宽度为何没少很多？
+缩短泵浦宽度
+把标准差画成正方形边长，面积就对应它的平方，面积单位是飞秒平方。蓝方块从900缩到100，青方块始终占1600，两块面积相加铺成右侧金方块。金色边长就是σC，从50降到约41.2飞秒，所以只缩短约8.8飞秒。
+===画面===
+const p=30-20*t;
+const q=40;
+const s=p*p+q*q;
+const c=sqrt(s);
+const a=3*p;
+const b=3*q;
+const d=3*c;
+box(45,250-a,a,a,blue,0.18);
+box(225,250-b,b,b,aqua,0.18);
+box(440,250-d,d,d,gold,0.2);
+for(let i=0;i<9;i++){
+const f=(i+1)/10;
+line(45+a*f,250-a,45+a*f,250,blue,1,0.25);
+line(45,250-a*f,45+a,250-a*f,blue,1,0.25);
+line(225+b*f,250-b,225+b*f,250,aqua,1,0.25);
+line(225,250-b*f,225+b,250-b*f,aqua,1,0.25);
+line(440+d*f,250-d,440+d*f,250,gold,1,0.25);
+line(440,250-d*f,440+d,250-d*f,gold,1,0.25);
+}
+frame(45,250-a,a,a,blue,2);
+frame(225,250-b,b,b,aqua,2);
+frame(440,250-d,d,d,gold,2);
+mark(45+a/2,275,"σp",blue);
+mark(285,275,"σq",aqua);
+mark(440+d/2,275,"σC",ink);
+mark(180,190,"+",ink);
+mark(395,190,"=",ink);
+meter("泵浦标准差",p,1,"飞秒",blue);
+meter("响应标准差",c,1,"飞秒",gold);

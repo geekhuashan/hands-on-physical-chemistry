@@ -1,0 +1,27 @@
+竖直读零，总量也会零吗？
+转动观察方向
+蓝色整圆示意总量读数，右边金色指针专门读M_z，两把尺子测的对象不同。拖动只改变整圆上的观察位置，J等于1、m等于0始终不变，所以M保持√2ℏ，竖直指针始终停在零。
+===画面===
+const a=2*pi*t;
+const cx=245;
+const cy=150;
+const r=78;
+line(425,55,425,245,muted,2);
+line(417,78,433,78,muted,2);
+line(417,150,433,150,muted,2);
+line(417,222,433,222,muted,2);
+dash(345,150,475,150,faint,1.5);
+ring(cx,cy,r,blue,5);
+ring(cx,cy,r-12,blue,1,0.3);
+arc(cx,cy,r+9,a-0.2,a+0.2,gold,5);
+dot(cx+r*cos(a),cy+r*sin(a),6,gold);
+line(cx,cy,cx+r*cos(a),cy+r*sin(a),blue,2,0.5);
+ring(cx,cy,5,blue,2);
+arrow(478,150,437,150,gold,4);
+mark(245,43,"M",blue);
+mark(425,32,"M_z",ink);
+mark(453,78,"ℏ",muted);
+mark(453,222,"−ℏ",muted);
+mark(397,150,"0",gold);
+meter("总角动量",1.055*sqrt(2),3,"10⁻³⁴焦耳秒",blue);
+meter("观察转角",360*t,0,"度",gold);

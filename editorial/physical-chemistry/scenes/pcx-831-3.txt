@@ -1,0 +1,35 @@
+分组变了，总数怎么没变？
+旋转远端测法
+把200对的期望画成面积示意，上下各组占一半，蓝色表示本地零。远端从零一转到正负，两组的零数期望由100、0变为50、50。金线一退一进，蓝色总面积不变，正对应Σ里按p_b加回所有组。
+===画面===
+const theta=pi*t/4;
+const q=cos(theta)*cos(theta);
+const z=1-q;
+const x=150;
+const y=65;
+const w=380;
+const h=85;
+box(x,y,w,h,aqua,0.17);
+box(x,y+h,w,h,violet,0.17);
+box(x,y,w*q,h,blue,0.72);
+box(x,y+h,w*z,h,blue,0.72);
+for(let i=1;i<10;i++){
+line(x+38*i,y,x+38*i,y+2*h,faint,1,0.6);
+}
+for(let i=1;i<10;i++){
+line(x,y+17*i,x+w,y+17*i,faint,1,0.6);
+}
+frame(x,y,w,2*h,ink,2);
+line(x,y+h,x+w,y+h,ink,2);
+line(x+w*q,y,x+w*q,y+h,gold,3);
+line(x+w*z,y+h,x+w*z,y+2*h,gold,3);
+line(69,150,111,150,muted,2);
+line(69,150,69+42*cos(theta),150-42*sin(theta),gold,3);
+arc(69,150,30,-theta,0,gold,2);
+mark(69,104,"θ",gold);
+mark(124,107,"b₁",aqua);
+mark(124,193,"b₂",violet);
+mark(235,260,"0",blue);
+mark(460,260,"1",muted);
+meter("上组零期望",100*q,1,"次",aqua);
+meter("下组零期望",100*z,1,"次",violet);

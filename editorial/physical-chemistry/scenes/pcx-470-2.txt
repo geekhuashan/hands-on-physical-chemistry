@@ -1,0 +1,54 @@
+用掉的两个空位去哪了？
+走完一次复合
+两个H⁺各接过一个e⁻，占据凹口内缘的两个位点。两个H*沿金属表面靠拢，复合成H₂后离开，两个空位随之恢复。合并两步的反应式时，吸附氢和空位都能约掉。
+===画面===
+const landed = t>=0.34
+const released = t>=0.64
+const approach = min(1,t/0.34)
+const gather = clip((t-0.34)/0.30)
+const rise = clip((t-0.64)/0.36)
+box(78,187,125,65,muted,0.23,3)
+box(247,187,146,65,muted,0.23,3)
+box(437,187,125,65,muted,0.23,3)
+box(203,209,44,43,muted,0.23)
+box(393,209,44,43,muted,0.23)
+line(78,187,203,187,ink,3)
+line(247,187,393,187,ink,3)
+line(437,187,562,187,ink,3)
+for(let i=0;i<2;i++){
+const side = 2*i-1
+const site = 320+95*side
+const edge = 320+73*side
+line(site-22,187,site-22,209,ink,3)
+line(site-22,209,site+22,209,ink,3)
+line(site+22,209,site+22,187,ink,3)
+if (released){
+dot(320+11*side,175-96*rise,12,aqua)
+}else{
+if (landed){
+dot(320+side*lerp(73,11,gather),175,12,aqua)
+}else{
+dot(lerp(320+170*side,edge,approach),lerp(88,175,approach),11,blue)
+dot(lerp(320+30*side,edge,approach),lerp(235,187,approach),6,violet)
+}
+}
+if (landed){
+if (released){
+mark(site,187,"*",ink)
+}
+}else{
+mark(site,187,"*",ink)
+}
+}
+if (released){
+mark(320,145-96*rise,"H₂",aqua)
+}else{
+if (landed){
+mark(320,105,"H*",aqua)
+}else{
+mark(320,75,"H⁺",blue)
+mark(320,264,"e⁻",violet)
+}
+}
+meter("表面空位",landed?(released?2:0):2,0,"个",blue)
+meter("氢分子",released?1:0,0,"个",aqua)

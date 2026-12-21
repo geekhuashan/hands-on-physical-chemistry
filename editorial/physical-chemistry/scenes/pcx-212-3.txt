@@ -1,0 +1,32 @@
+压力扫出的面积怎么变成密度比？
+移动终点压力
+假设κₜ恒为0.040，青色窄条的宽是dp，高是κₜ。把终点p₂从11推到12兆帕，青色面积从0.040加到0.080。这个无单位的和是密度比的自然对数，取指数后，ρ₂除以ρ₁从约1.041变到1.083。
+===画面===
+const dp=1+t
+const end=132+204*dp
+const area=0.040*dp
+const next=132+17*(ceil(12*dp)-1)
+arrow(100,222,595,222,muted,2)
+arrow(100,222,100,34,muted,2)
+dash(100,91,132,91,muted,1)
+dash(132,91,540,91,muted,2)
+dash(336,91,336,222,muted,1)
+dash(540,91,540,222,muted,1)
+box(132,91,end-132,131,aqua,0.29)
+for(let i=0;i<24;i++){
+const x=132+17*i
+if(x<end){
+line(x,91,x,222,aqua,1,0.75)
+}
+}
+box(next,91,end-next,131,gold,0.72)
+line(132,91,end,91,blue,3)
+line(end,91,end,222,gold,3)
+line(132,222,end,222,aqua,2)
+mark(61,43,"κₜ",ink)
+mark(603,241,"p",ink)
+mark(132,249,"p₁",ink)
+mark(end,249,"p₂",ink)
+mark(end-8,57,"dp",ink)
+meter("积分面积",area,3,"1",aqua)
+meter("密度比",exp(area),3,"1",blue)

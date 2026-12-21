@@ -1,0 +1,37 @@
+为什么两边的机会要相乘？
+增加覆盖率
+左粒蓝边供链，右粒灰边留空。方框内蓝带的宽度占比是θ，灰带的高度占比是1−θ。青色交叠占整个方框的比例等于两者相乘，再乘固定的k才得到架桥概率。覆盖率从五成升到九成，交叠反而缩小。
+===画面===
+const theta = 0.50 + 0.40*t
+const free = 1-theta
+const p = 0.40*theta*free
+const w = 210*theta
+const h = 180*free
+oval(88,149,53,59,faint)
+oval(230,149,53,59,faint)
+ring(88,149,50,muted,4)
+ring(230,149,50,muted,4)
+arc(88,149,50,-pi*theta,pi*theta,blue,5)
+arc(230,149,50,-pi*theta,pi*theta,blue,5)
+for(let i=0;i<13;i++){
+const a = i*2.4
+const r = 10+8*(i-4*floor(i/4))
+dot(88+r*cos(a),149+r*sin(a),1.6,muted,0.55)
+dot(230+r*cos(a),149+r*sin(a),1.6,muted,0.55)
+}
+line(129,121,143,140,aqua,3)
+line(143,140,156,130,aqua,3)
+line(156,130,169,151,aqua,3)
+line(169,151,180,149,aqua,3)
+dot(129,121,4,blue)
+dot(180,149,4,muted)
+box(355,60,w,180,blue,0.19)
+box(355,60,210,h,muted,0.23)
+box(355,60,w,h,aqua,0.75)
+frame(355,60,210,180,muted,1.5)
+line(355+w,60,355+w,240,blue,1.5)
+line(355,60+h,565,60+h,muted,1.5)
+mark(355+w/2,35,"θ",blue)
+mark(601,60+h/2,"1−θ",ink)
+meter("覆盖率",theta,2,"无量纲",blue)
+meter("架桥概率",p,3,"无量纲",aqua)

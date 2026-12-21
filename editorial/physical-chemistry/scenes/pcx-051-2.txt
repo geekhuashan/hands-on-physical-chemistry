@@ -1,0 +1,35 @@
+回程往左，怎么还拼出同样面积？
+沿导杆返回
+上排蓝色是去程的矩形，下排金色从右往左铺，表示回程。回到 x 为 0.10 米时，每片的 −dx 都给出正宽度，已铺了 0.10 米。摩擦力 Ff 恒为 1 牛，铺到原点时，两排面积各是 0.20 焦耳。
+===画面===
+const L=0.2
+const F=1
+const x=L*(1-t)
+const p=105+440*x/L
+const h=46*F
+box(105,104-h,440,h,blue,0.23)
+box(p,209-h,545-p,h,gold,0.38)
+dash(105,58,545,58,muted,1)
+dash(105,163,545,163,muted,1)
+dash(545,52,545,232,muted,1)
+arrow(105,104,105,35,muted,2)
+arrow(105,209,105,140,muted,2)
+arrow(105,104,576,104,muted,2)
+arrow(105,209,576,209,muted,2)
+mark(76,58,"Ff",muted)
+mark(76,163,"Ff",muted)
+mark(594,209,"x",muted)
+mark(105,266,"0",muted)
+mark(545,266,"L",muted)
+for(let i=1;i<16;i++){
+const u=105+27.5*i
+line(u,58,u,103,blue,1,0.55)
+if(u>p){
+line(u,163,u,208,gold,1,0.8)
+}
+}
+line(p,163,p,210,gold,3)
+arrow(174,80,229,80,blue,3)
+arrow(p+20,233,p-20,233,gold,3)
+meter("当前位置",x,3,"m",blue)
+meter("回程耗散",F*(L-x),3,"J",gold)

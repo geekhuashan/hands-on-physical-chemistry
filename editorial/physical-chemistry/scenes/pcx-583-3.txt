@@ -1,0 +1,35 @@
+金色积存什么时候最多？
+推进反应时间
+蓝箭头和红箭头的长度分别表示流入和流出速率。起初只有流入，金色液面逐渐升高。约一点六分钟时，两支箭头等长，积存达到最大。随后流出快于流入，液面逐渐下降。
+===画面===
+const time = 3*t
+const k1 = 0.10
+const k2 = 2.00
+const ca = exp(-k1*time)
+const ci = k1/(k2-k1)*(ca-exp(-k2*time))
+const incoming = k1*ca
+const outgoing = k2*ci
+const fill = 3500*ci
+const surface = 241-fill
+const left = 239-1620*incoming
+const right = 401+1620*outgoing
+line(65,135,239,135,faint,3)
+line(401,135,575,135,faint,3)
+line(239,89,239,229,ink,3)
+line(401,89,401,229,ink,3)
+arc(251,229,12,pi/2,pi,ink,3)
+arc(389,229,12,0,pi/2,ink,3)
+line(251,241,389,241,ink,3)
+if(ci>0){
+box(250,surface,140,fill,gold,0.34)
+line(250,surface,390,surface,gold,2)
+}
+arrow(left,135,239,135,blue,5)
+if(outgoing>0){
+arrow(401,135,right,135,red,5)
+}
+mark(133,96,"A",blue)
+mark(320,66,"I",ink)
+mark(507,96,"P",red)
+meter("流入速率",incoming,3,"mmol/(L·min)",blue)
+meter("流出速率",outgoing,3,"mmol/(L·min)",red)

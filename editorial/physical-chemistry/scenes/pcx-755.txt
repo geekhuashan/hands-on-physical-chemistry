@@ -1,0 +1,76 @@
+黄粒沥出多少液才跨过连通线？
+排液45毫升
+排液30毫升
+筛上沥液|看青色液滴从筛底落进碗里，每接到一毫升水相，筛上黄粒间就少留一毫升。|V_w=V_{w,0}-V_{w,\rm out}
+富脂上升|沿右图蓝线看金点向右上移动，筛上脂肪体积固定，剩余水相越少，脂肪占比越高。|\phi_o=\frac{V_o}{V_o+V_w}
+连通判线|看金点停在紫线哪一侧，把阈值折成能留下的水量，再用起始水量减去它就得到所需排液量。|V_* = V_{w,0}-V_o\frac{1-\phi_c}{\phi_c}
+假设筛上留脂四十毫升、起始水相六十毫升，忽略空气与漏脂，累计排出约四十二点九毫升时触及示意连通线。
+筛上黄粒
+脂肪体积分数
+慢慢沥出酪乳
+===画面===
+const u=ease(t,0,0.94), limit=k===0?45:30, out=limit*u, water=60-out, phi=40/(40+water);
+const x0=376, y0=244, sx=4.62, sy=440, px=x0+sx*out, py=y0-sy*(phi-0.4);
+const threshold=60-40*(1-0.7)/0.7, tx=x0+sx*threshold, ty=y0-sy*(0.7-0.4);
+const gap=out/45, bed=100+20*gap, pool=251-43*gap;
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1,0.55);
+oval(153,264,103,9,faint,0.32);
+box(68,pool,170,258-pool,aqua,0.23,7);
+line(76,pool+1,230,pool+1,aqua,2,0.75);
+line(54,192,66,239,muted,3);
+arc(86,239,20,pi/2,pi,muted,3);
+line(86,259,220,259,muted,3);
+arc(220,239,20,0,pi/2,muted,3);
+line(240,239,252,192,muted,3);
+line(53,192,77,192,ink,2,0.75);
+line(229,192,253,192,ink,2,0.75);
+box(79,bed,148,147-bed,aqua,0.26,12);
+line(86,bed+1,220,bed+1,aqua,2,0.75);
+line(208,88,276,88,muted,9);
+line(224,86,276,86,ink,2,0.65);
+line(33,88,76,88,muted,5);
+line(65,88,89,142,muted,3);
+line(241,88,217,142,muted,3);
+line(89,142,217,142,muted,4);
+line(69,88,237,88,ink,3,0.8);
+for(let i=0;i<15;i++){
+const mx=91+8.8*i;
+line(mx,142,mx-3,148,faint,1.4,0.9);
+}
+for(let j=0;j<12;j++){
+const row=floor(j/6), col=j-6*row, gx=153+(col-2.5)*(24-4*gap)+(row-0.5)*10, gy=129-row*(23-5*gap)+3*sin(j*2.4), r=9+2*cos(j*2);
+dot(gx,gy,r+1.3,gold,0.31);
+dot(gx,gy,r,gold,0.94);
+oval(gx-2,gy-2,r*0.48,r*0.29,ink,0.35);
+}
+for(let d=0;d<4;d++){
+const phase=t*7-d*0.31-floor(t*7-d*0.31), dx=103+33*d, dy=155+(pool-161)*phase, fade=ease(t,0,0.10)*(1-ease(t,0.86,0.94))*sin(pi*phase);
+oval(dx,dy,2.5,4.5,aqua,fade);
+}
+arrow(153,153,153,188,aqua,2,0.50);
+for(let g=0;g<5;g++){
+const yy=y0-38*g, xx=x0+51*g;
+line(x0,yy,608,yy,faint,1,0.48);
+line(xx,43,xx,y0,faint,1,0.37);
+}
+arrow(x0,y0,613,y0,muted,2);
+arrow(x0,y0,x0,51,muted,2);
+mark(374,34,"φₒ",ink);
+mark(600,268,"V",ink);
+dash(x0,ty,608,ty,violet,2,0.80);
+dash(tx,ty,tx,y0,violet,1.5,0.66);
+for(let s=0;s<48;s++){
+const a=s, b=s+1, ax=x0+a*sx, bx=x0+b*sx, ay=y0-sy*(40/(100-a)-0.4), by=y0-sy*(40/(100-b)-0.4), c=min(b,out);
+line(ax,ay,bx,by,blue,2,0.43);
+if(c>a){
+line(ax,ay,x0+c*sx,y0-sy*(40/(100-c)-0.4),blue,3.5);
+}
+}
+ring(tx,ty,5,violet,1.8);
+dash(px,py,px,y0,gold,1.4,0.68);
+dash(x0,py,px,py,gold,1.4,0.68);
+ring(x0,y0,6,blue,2);
+dot(px,py,5,gold);
+meter("已排水相",out,1,"mL",blue);
+meter("脂肪占比",100*phi,1,"%",gold);

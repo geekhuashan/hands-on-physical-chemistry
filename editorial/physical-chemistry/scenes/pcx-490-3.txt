@@ -1,0 +1,31 @@
+两点靠近，斜率会变吗？
+捏近两时刻
+沿用后文恒定供电的算例。灰虚线之间的横距是 Δt，金竖边是同期减薄的 Δh。把两点间隔从 57600 秒缩到 7200 秒，两边都缩为八分之一，所以 Δh 除以 Δt 还是同一个斜率，贴近一点时读到的就是 dh/dt。
+===画面===
+const first = 21600
+const second = 79200-50400*t
+const rate = 0.05585*0.0001/(2*96485*7870*0.0001)
+const delta = second-first
+const x1 = 74+464*first/86400
+const x2 = 74+464*second/86400
+const y1 = 242-rate*first*54000000
+const y2 = 242-rate*second*54000000
+arrow(74,242,581,242,muted,2)
+arrow(74,242,74,36,muted,2)
+mark(49,44,"h",ink)
+mark(598,242,"t",ink)
+dash(74,y1,x1,y1,muted,1,0.65)
+dash(74,y2,x2,y2,muted,1,0.65)
+dash(x1,y1,x1,242,muted,1,0.75)
+dash(x2,y1,x2,242,muted,1,0.75)
+line(74,242,538,242-rate*86400*54000000,blue,2)
+line(x1,y1,x2,y1,muted,3)
+line(x2,y1,x2,y2,gold,3)
+line(x1,y1,x2,y2,gold,4)
+dot(x1,y1,5,blue)
+dot(x2,y2,5,gold)
+mark((x1+x2)/2,265,"Δt",ink)
+line(x2+4,(y1+y2)/2,x2+22,(y1+y2)/2,gold,1)
+mark(x2+45,(y1+y2)/2,"Δh",gold)
+meter("两点时差",delta,0,"s",blue)
+meter("这段减薄",rate*delta*1000000,3,"µm",gold)

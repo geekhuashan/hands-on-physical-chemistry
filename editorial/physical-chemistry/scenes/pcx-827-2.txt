@@ -1,0 +1,30 @@
+离中心两倍宽有多低？
+移远取样点
+示意取σ为1纳米。琥珀竖线从中心移到右边，线顶是ψ(x)，蓝色峰顶的高度是A。走到x为2纳米时，分子x²与分母4σ²相等，指数里的负号让振幅降到A的约37%。
+===画面===
+const x=2*t
+const a=pow(2*pi,-0.25)
+const q=exp(-x*x/4)
+const p=320+88*x
+const y=235-144*q
+line(48,235,594,235,muted)
+line(320,241,320,57,muted)
+dash(94,91,548,91,muted,1)
+dash(408,235,408,119,muted,1)
+for(let i=0;i<80;i++){
+const u=-3+6*i/80
+const v=u+6/80
+line(320+88*u,235-144*exp(-u*u/4),320+88*v,235-144*exp(-v*v/4),blue,2)
+}
+line(320,258,408,258,aqua,2)
+line(320,251,320,265,aqua,2)
+line(408,251,408,265,aqua,2)
+line(p,235,p,y,gold,3)
+dot(p,y,5,gold)
+dot(320,91,3,blue)
+mark(320,42,"ψ",ink)
+mark(82,91,"A",ink)
+mark(609,235,"x",ink)
+mark(364,278,"σ",ink)
+meter("距中心",x,2,"nm",blue)
+meter("波函数值",a*q,3,"nm⁻¹ᐟ²",blue)

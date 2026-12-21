@@ -1,0 +1,31 @@
+青圆怎样包住这条来路？
+提高入射速率
+沿入射方向看，红点始终离靶心0.30纳米。初始恰达阈能，只有靶心合格。提速后青圆扩大，圆内和圆周上的来路都能反应。速率翻倍时，红点进入青圆，反应截面约为0.38平方纳米。
+===画面===
+const speed=1+t
+const ratio=speed*speed
+const fraction=1-1/ratio
+const r=108*sqrt(fraction)
+const x=318
+const y=150
+const route=81
+const leadDistance=hypot(x-206,y-93)
+dash(179,y,457,y,faint,1)
+dash(x,27,x,273,faint,1)
+ring(x,y,108,muted,2)
+if(r>0){
+dot(x,y,r,aqua,0.28)
+ring(x,y,r,aqua,2)
+line(x,y,x-0.8*r,y-0.6*r,aqua,3)
+dot(x-0.8*r,y-0.6*r,3,aqua)
+line(189,93,206,93,aqua,3)
+dash(206,93,x-(x-206)*r/leadDistance,y-(y-93)*r/leadDistance,aqua,1)
+mark(169,92,"σᵣ",aqua)
+}
+line(x,y,x+route,y,ink,1.5)
+dot(x,y,4,ink)
+dot(x+route,y,6,red)
+ring(x+route,y,10,red,1,0.6)
+mark(x+route/2,y+24,"b",ink)
+meter("相对动能",2*ratio,2,"×10⁻²⁰ J",blue)
+meter("反应截面",pi*0.40*0.40*fraction,2,"nm²",aqua)

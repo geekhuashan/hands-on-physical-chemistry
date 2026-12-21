@@ -1,0 +1,33 @@
+纯液体的化学势怎么读？
+移动饱和读数
+左边纯液体和蒸气已平衡，两相共用一个化学势。示意取p°为100000帕，拖到pᵢ⁎等于1000帕时，右边金点读出ln(pᵢ⁎/p°)约为−4.61。把这个数乘RT，再加气相标准值，就得到纯液体的μᵢˡ⁎。
+===画面===
+const p = 1000*(1+t)
+const pStandard = 100000
+const value = log(p/pStandard)
+const y = 56-39*value
+frame(59,57,243,192,muted,3,1,17)
+line(59,69,302,69,ink,4)
+box(64,162,233,82,aqua,0.16,10)
+line(64,162,297,162,aqua,2)
+for(let i=0;i<12;i++){
+const x = 82+18*(i-6*floor(i/6))
+const py = 193+26*floor(i/6)+5*sin(i*2.1)
+dot(x,py,4,aqua,0.75)
+}
+for(let i=0;i<5;i++){
+dot(87+38*i,100+22*sin(i*2.1),4,blue,0.8)
+}
+arrow(235,188,235,133,blue,2.5)
+arrow(266,133,266,188,aqua,2.5)
+arrow(306,151,361,151,muted,2)
+line(361,151,361,y,gold,2)
+line(361,y,474,y,gold,2)
+dash(392,56,573,56,muted,1.5)
+arrow(474,256,474,35,muted,2)
+line(467,56,481,56,violet,3)
+mark(556,44,"p°",ink)
+mark(544,y,"pᵢ⁎",ink)
+dot(474,y,6,gold)
+meter("饱和蒸气压",p,0,"帕",blue)
+meter("压力比对数",value,2,"无量纲",gold)

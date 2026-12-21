@@ -1,0 +1,70 @@
+换一杯盐水，明矾会长大吗？
+盐活度0.20
+盐活度0.40
+晶体取料|盖住杯子后盯住金色晶种的棱角，每长出一份晶体就从母液取走两种盐各一份和水二十四份。|D_s\rightleftharpoons A^L+B^L+24W^L
+能量定向|从右图金点沿蓝线往低处走，向右表示晶种溶解，向左表示母液里的组分并入晶种。|\Delta_r G=RT\ln(Q/K_D)
+算出方向|两杯的水项都先取二十四次方，再乘两项盐活度，将所得乘积和饱和值比较便知晶种往哪边变。|Q=0.30\,a_B\,0.98^{24}
+假设室温下少量长晶或溶解时活度近似恒定，饱和值取0.050，低盐活度杯的Q约为0.037，晶种缩小。
+加盖盐水杯
+转移与自由能
+推进晶液交换
+===画面===
+const u=ease(t,0,0.94), aB=k===0?0.20:0.40, kd=0.050, q=0.30*aB*pow(0.98,24);
+const slope=8.314*298*log(q/kd)/1000, direction=k===0?1:-1;
+const transfer=direction*0.60*u, amount=1-transfer, energy=slope*transfer;
+const cx=157, cy=198, r0=48, r=r0*pow(amount,1/3);
+const ox=477, oy=142, sx=122, sy=130, px=ox+sx*transfer, py=oy-sy*energy;
+box(0,0,640,300,faint);
+line(321,24,321,276,faint,1,0.65);
+oval(157,266,111,8,faint,0.44);
+box(55,56,204,204,faint,0.34,21);
+box(61,119,192,135,blue,0.22,15);
+oval(157,121,95,9,aqua,0.19);
+arc(157,122,1,0,pi,aqua,1,0.45);
+line(64,122,250,122,aqua,1,0.55);
+frame(55,56,204,204,muted,2,1,21);
+box(45,48,224,17,muted,1,6);
+box(54,51,206,4,ink,0.37,2);
+line(67,77,67,109,ink,2,0.28);
+for(let i=0;i<5;i++){
+const yy=98+24*i;
+line(231,yy,i===2?247:242,yy,muted,1,0.65);
+}
+line(cx,cy-r0,cx+r0,cy,muted,1,0.54);
+line(cx+r0,cy,cx,cy+r0,muted,1,0.54);
+line(cx,cy+r0,cx-r0,cy,muted,1,0.54);
+line(cx-r0,cy,cx,cy-r0,muted,1,0.54);
+for(let i=0;i<36;i++){
+const h=(i+0.5)/36, half=r*(1-abs(2*h-1)), yy=cy-r+2*r*h, ridge=cx+0.18*half;
+line(cx-half,yy,ridge,yy,aqua,2*r/36+0.4,0.78);
+line(ridge,yy,cx+half,yy,blue,2*r/36+0.4,0.92);
+}
+line(cx,cy-r,cx-r,cy,gold,2);
+line(cx-r,cy,cx,cy+r,gold,2);
+line(cx,cy+r,cx+r,cy,gold,2);
+line(cx+r,cy,cx,cy-r,gold,2);
+line(cx,cy-r,cx+0.18*r,cy,ink,1,0.78);
+line(cx+0.18*r,cy,cx,cy+r,ink,1,0.58);
+line(cx-r,cy,cx+0.18*r,cy,ink,1,0.55);
+line(cx+0.18*r,cy,cx+r,cy,ink,1,0.42);
+arrow(cx+r+19-7*direction,cy,cx+r+19+7*direction,cy,gold,2,0.86);
+arrow(cx-r-19+7*direction,cy,cx-r-19-7*direction,cy,gold,2,0.86);
+for(let i=0;i<4;i++){
+const xx=ox+(i-1.5)*54, yy=oy+(i-1.5)*54;
+line(xx,47,xx,248,faint,1,0.62);
+line(371,yy,585,yy,faint,1,0.62);
+}
+arrow(368,oy,594,oy,muted,1.5);
+arrow(ox,249,ox,40,muted,1.5);
+mark(605,oy,"ξ",ink);
+mark(ox-22,42,"G",ink);
+const xmin=-0.80, xmax=0.80;
+line(ox+sx*xmin,oy-sy*slope*xmin,ox+sx*xmax,oy-sy*slope*xmax,blue,2,0.8);
+dash(px,oy,px,py,gold,1,0.55);
+dash(ox,py,px,py,gold,1,0.55);
+line(ox,oy,px,py,gold,3,0.95);
+dot(ox,oy,3.8,ink);
+ring(px,py,9,gold,1,0.78);
+dot(px,py,4.5,gold);
+meter("晶种量",amount,2,"μmol",blue);
+meter("自由能变",energy,2,"mJ",blue);

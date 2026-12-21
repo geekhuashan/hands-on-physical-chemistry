@@ -1,0 +1,39 @@
+每片该除以哪个光强？
+把茶片切细
+蓝色高度表示光强，金框左边是这一片收到的光强 I′，也是计算这片相对变化的分母。滑块让完整片从一厘米减到四分之一厘米，末片可能更薄。片越薄，沿路加起的相对变化越接近积分。
+===画面===
+const a=0.15*log(10)
+const h=4/(4+12*t)
+const scale=119
+const start=82
+const bottom=206
+const last=exp(-4*a)
+const hi=start+scale*h
+const top=bottom-120*exp(-a*h)
+line(start,bottom,start+4*scale,bottom,ink,2)
+for(let i=0;i<16;i++){
+const u=i*h
+const w=min(h,4-u)
+if(w>0.000001){
+const x=start+scale*u
+const y=bottom-120*exp(-a*u)
+const z=bottom-120*exp(-a*(u+w))
+box(x,y,scale*w,bottom-y,blue,0.19)
+line(x,y,x+scale*w,y,blue,3)
+line(x+scale*w,y,x+scale*w,z,red,2)
+line(x,y,x,bottom,muted,1,0.5)
+}
+}
+frame(hi,top,scale*h,bottom-top,gold,2)
+dash(hi,60,hi,top,muted,1)
+line(start-19,86,start,86,blue,3)
+line(start+4*scale,bottom-120*last,start+4*scale+22,bottom-120*last,blue,3)
+line(start,231,start+4*scale,231,muted,1)
+line(start,225,start,237,muted,1)
+line(start+4*scale,225,start+4*scale,237,muted,1)
+mark(46,85,"I₀",ink)
+mark(hi,44,"I′",ink)
+mark(601,bottom-120*last,"I",ink)
+mark(320,255,"l",ink)
+meter("完整片厚",h,2,"cm",gold)
+meter("完整片扣去",100*(1-exp(-a*h)),1,"%",blue)

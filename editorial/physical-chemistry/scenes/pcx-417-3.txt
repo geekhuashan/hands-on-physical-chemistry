@@ -1,0 +1,46 @@
+划掉电子，杯里变了什么？
+走完一轮反应
+金色锌点越过锌片边缘时，两个蓝点从锌端出发，沿外电路到达铜端。铜端收下电子后，紫色铜离子移到铜片上，表示铜析出。锌端交出的电子数等于铜端收下的电子数，相加两条半反应时正好抵消。
+===画面===
+const zincEdge=ease(t,0,0.12)
+const zincSolution=ease(t,0.12,0.32)
+const e=ease(t,0.12,0.78)
+const c=ease(t,0.78,1)
+const zincX=151+6*zincEdge+88*zincSolution
+const travel=476*e
+const electronX=123+min(394,max(0,travel-41))
+const electronY=64+max(0,41-travel)+max(0,travel-435)
+const electronDX=travel<41?9:travel>435?9:0
+const electronDY=travel<41?0:travel>435?0:9
+box(67,131,211,115,blue,0.12,4)
+box(362,131,211,115,aqua,0.17,4)
+frame(67,131,211,115,muted,2,1,4)
+frame(362,131,211,115,muted,2,1,4)
+box(89,105,68,127,muted,0.4,4)
+box(483,105,68,127,violet,0.2,4)
+line(123,105,123,64,ink,3)
+arrow(123,64,517,64,ink,3)
+line(517,64,517,105,ink,3)
+for(let i=0;i<8;i++){
+const x=107+29*(i%2)
+const y=123+29*floor(i/2)
+dot(x,y,10,gold,0.65)
+dot(640-x,y,10,violet,0.55)
+}
+dot(zincX,166+31*zincSolution,12,gold)
+ring(zincX,166+31*zincSolution,12,ink,2)
+dot(389+100*c,197-31*c,12,violet)
+ring(389+100*c,197-31*c,12,ink,2)
+if(t>=0.12){
+if(t<0.78){
+dot(electronX-electronDX,electronY-electronDY,7,blue)
+dot(electronX+electronDX,electronY+electronDY,7,blue)
+line(electronX-electronDX-4,electronY-electronDY,electronX-electronDX+4,electronY-electronDY,faint,2)
+line(electronX+electronDX-4,electronY+electronDY,electronX+electronDX+4,electronY+electronDY,faint,2)
+}
+}
+mark(119,268,"Zn",ink)
+mark(521,268,"Cu",ink)
+mark(320,33,"e⁻",blue)
+meter("交出电子",t>=0.12?2:0,0,"个",blue)
+meter("收下电子",t>=0.78?2:0,0,"个",blue)

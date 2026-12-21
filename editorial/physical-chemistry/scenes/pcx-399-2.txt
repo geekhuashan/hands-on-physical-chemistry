@@ -1,0 +1,34 @@
+壳外斜率为什么有两项？
+缩短壳外截段
+金点向壳面靠拢时，灰色割线贴近紫色切线。竖直落差先由蓝色1/r造成，再由红色指数因子补上。截段越短，两段落差除以同一段径向位移就越接近各自的斜率贡献。电势向外降低，取负便得到向外的电场。
+===画面===
+const a=0.60
+const L=3.04
+const h=0.72-0.62*t
+const x=250+350*h
+const yDistance=111+112*(1-a/(a+h))
+const y=111+112*(1-a/(a+h)*exp(-h/L))
+const slope=1/a+1/L
+arrow(135,243,588,243,muted,1)
+arrow(135,243,135,31,muted,1)
+mark(605,242,"r",muted)
+mark(106,42,"ψ",muted)
+dash(135,111,565,111,faint,1)
+dash(250,111,250,243,aqua,1.5)
+mark(250,266,"a",aqua)
+for(let i=0;i<52;i++){
+const u=(i-12)*0.018
+const v=u+0.018
+const p=u<0?a/(a+u)-a/L/(1+a/L):a/(a+u)*exp(-u/L)/(1+a/L)
+const q=v<0?a/(a+v)-a/L/(1+a/L):a/(a+v)*exp(-v/L)/(1+a/L)
+line(250+350*u,111+112*(1-(1+a/L)*p),250+350*v,111+112*(1-(1+a/L)*q),ink,2)
+}
+dash(162.5,111-28*slope,355,111+33.6*slope,violet,2)
+line(250,111,x,y,muted,1.5)
+dash(x,111,x,243,faint,1)
+line(x,111,x,yDistance,blue,5)
+line(x,yDistance,x,y,red,5)
+dot(250,111,4,aqua)
+dot(x,y,4,gold)
+meter("截段长度",h,2,"nm",gold)
+meter("割切斜率比",(y-111)/(112*h*slope),2,"倍",violet)

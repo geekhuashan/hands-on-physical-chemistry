@@ -1,0 +1,75 @@
+多通电后瓶里还剩多少醛？
+约231.6库仑
+约289.5库仑
+样瓶点数|瓶中每格代表等量产物，蓝格是醛，青格是酸，变色时两种产物的总量保持不变。|n_{\rm conv}=n_B+n_C
+电量扣账|把横轴累计电量除以两倍法拉第常数，再扣掉醇全部变成醛花的一步，就得到青点所示的酸量。|n_C=\frac{q}{2F}-n_{\rm conv}
+读出余醛|从产物总量扣掉青点所示的酸量，就得到蓝线上的剩余醛量，多通电会让蓝点停得更低。|n_B=n_{\rm conv}-n_C
+假设起始时一点零零毫摩尔伯醇已全变成醛，电量只用于两步氧化，约二百三十一点六库仑时蓝点读零点八零毫摩尔。
+样瓶产物
+产物量随电量
+继续通电
+===画面===
+const F=96485, acidEnd=k===0?0.20:0.50, u=ease(t,0,0.92);
+const acid=acidEnd*u, aldehyde=1-acid, charge=2*F*(1+acid)/1000;
+const x0=387, x1=591, y0=249, h=188, px=lerp(x0,x1,acid/0.50);
+const yB=y0-h*aldehyde, yC=y0-h*acid, endX=lerp(x0,x1,acidEnd/0.50);
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.65);
+box(67,89,180,178,blue,0.08,25);
+box(78,128,158,127,blue,0.10,16);
+frame(67,89,180,178,muted,2,0.9,25);
+line(79,115,94,101,ink,2,0.55);
+line(77,123,77,209,ink,2,0.32);
+line(237,119,237,226,blue,2,0.32);
+line(92,253,221,253,ink,1,0.22);
+box(112,66,90,26,blue,0.13,5);
+frame(112,66,90,26,muted,2,0.9,5);
+box(102,34,110,38,muted,0.24,7);
+frame(102,34,110,38,muted,2,1,7);
+line(109,43,205,43,ink,1,0.42);
+for(let i=0;i<11;i++){
+const capX=112+9*i;
+line(capX,49,capX,64,muted,1,0.7);
+}
+for(let i=0;i<10;i++){
+const row=floor(i/5), col=i-5*row, tileX=88+28*col, tileY=155+43*row;
+const fraction=clip(10*acid-i);
+box(tileX,tileY,22,24,blue,0.86,3);
+if(fraction>0){
+box(tileX,tileY+24*(1-fraction),22,24*fraction,aqua,1,2);
+}
+frame(tileX,tileY,22,24,ink,1,0.25,3);
+}
+const active=min(9,floor(10*acid)), activeRow=floor(active/5), activeCol=active-5*activeRow;
+frame(85+28*activeCol,152+43*activeRow,28,30,gold,1.5,0.9,5);
+line(106,132,208,132,faint,1,0.8);
+arrow(106,132,106+102*acid/0.50+8,132,gold,2,0.86);
+for(let i=0;i<5;i++){
+const gridY=y0-i*h/4;
+line(x0,gridY,x1,gridY,faint,1,0.68);
+}
+for(let i=0;i<6;i++){
+const gridX=lerp(x0,x1,i/5);
+line(gridX,y0-h,gridX,y0,faint,1,0.68);
+}
+arrow(x0-1,y0,614,y0,muted,1.5,1);
+arrow(x0,y0+1,x0,37,muted,1.5,1);
+mark(609,270,"q",ink);
+mark(363,44,"n",ink);
+line(x0,y0-h,x1,y0-h/2,blue,1.5,0.32);
+line(x0,y0,x1,y0-h/2,aqua,1.5,0.32);
+dash(endX,57,endX,247,muted,1,0.55);
+dash(x0,yB,px,yB,blue,1,0.55);
+dash(x0,yC,px,yC,aqua,1,0.55);
+line(px,yB,px,yC,gold,1.5,0.54);
+line(x0,y0-h,px,yB,blue,3,1);
+line(x0,y0,px,yC,aqua,3,1);
+ring(x0,y0-h,5,blue,1.5,0.8);
+ring(x0,y0,5,aqua,1.5,0.8);
+dot(px,yB,4.5,blue);
+dot(px,yC,4.5,aqua);
+ring(px,yB,7,gold,1.5);
+ring(px,yC,7,gold,1.5);
+dot(px,y0,3,gold);
+meter("累计电量",charge,1,"C",blue);
+meter("剩余醛量",aldehyde,2,"mmol",blue);

@@ -1,0 +1,32 @@
+四分之一为什么开平方？
+推进受光时间
+用蓝色面积示意剩余比例，两条边分别记录前后各2分钟留下的份额。前2分钟，蓝区缩到一半宽，少了整份的一半。后2分钟再缩到一半高，又少了整份的四分之一。两条半边相乘得四分之一，倒过来开平方就是一半。
+===画面===
+const rate=log(4)/4
+const elapsed=4*t
+const first=exp(-rate*min(elapsed,2))
+const second=exp(-rate*max(elapsed-2,0))
+const side=194
+const w=side*first
+const h=side*second
+const x=223
+const y=53
+box(x,y,w,h,blue,0.78)
+box(x+w,y,side-w,side,red,0.19)
+box(x,y+h,w,side-h,red,0.36)
+frame(x,y,side,side,ink,2)
+dash(x+side/2,y,x+side/2,y+side,muted,1,0.65)
+dash(x,y+side/2,x+side,y+side/2,muted,1,0.65)
+line(x,34,x+w,34,gold,2)
+line(x,29,x,39,gold,2)
+line(x+w,29,x+w,39,gold,2)
+line(204,y,204,y+h,gold,2)
+line(199,y,209,y,gold,2)
+line(199,y+h,209,y+h,gold,2)
+if(t<=0.5){
+arrow(471,101,433,101,red,3)
+} else {
+arrow(271,283,271,258,red,3)
+}
+meter("受光时间",elapsed,2,"分钟",gold)
+meter("剩余比例",100*first*second,1,"%",blue)

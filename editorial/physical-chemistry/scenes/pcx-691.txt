@@ -1,0 +1,75 @@
+稀释到四倍体积，小队伍会散开吗？
+CMC 1毫摩尔每升
+CMC低十倍
+杯中加水|沿杯壁加水使液面上升，蓝色分子随之摊开，总浓度按体积倍数下降。|c=c_0V_0/V
+去向重分|金色点随稀释向左移动，蓝线达到青色平台后，新增分子主要进入胶束。|\mu_1-\mu_1^\circ=RT\ln x
+门槛换算|青色平台由临界摩尔分数确定，切换更低门槛，标准转移自由能再降约五点七千焦每摩尔。|\Delta g_{\rm mic}^\circ=RT\ln x_{\rm CMC}
+假设298开尔文的非离子稀溶液，初始2毫摩尔每升，四倍稀释后为0.5毫摩尔每升，粒子与胶束尺寸均为示意。
+透明杯剖面
+单体化学势
+缓缓加水
+===画面===
+const u=ease(t,0,0.9),v=1+3*u,c=2/v,cm=k===0?1:0.1,xc=cm*0.001/55.5,f=max(0,1-cm/c),h=45*v,top=260-h;
+const g=8.314*298*log(xc)/1000,mu=8.314*298*log(min(c,cm)*0.001/55.5)/1000;
+const px=380+(c-0.4)/1.7*218,py=252+(mu+34)*(-20),gy=252+(g+34)*(-20);
+box(0,0,640,300,faint);
+box(51,top,218,h,blue,0.12,4);
+dash(51,215,269,215,muted,1,0.55);
+line(48,48,48,260,ink,3);
+line(272,48,272,260,ink,3);
+line(48,260,272,260,ink,3);
+line(42,48,54,48,ink,3);
+line(266,48,278,48,ink,3);
+line(53,top,267,top,aqua,2);
+for(let i=0;i<5;i++){
+const yy=260-i*45;
+line(274,yy,283,yy,muted,1);
+}
+line(75,269,245,269,ink,1,0.7);
+line(87,275,233,275,muted,1,0.6);
+arrow(155,26,155,max(44,top-8),aqua,3,1-u*0.7);
+dot(155,45+12*sin(u*pi),3,aqua,1-u);
+ring(160,260-h*0.54,23*min(1,h/68),aqua,1,f*0.45);
+for(let i=0;i<16;i++){
+const a=2*pi*i/16,b=clip(f*16-i),sx=69+(i%4)*59,sy=260-h*(0.29+floor(i/4)*0.20);
+const cx=160+25*min(1,h/68)*cos(a),cy=260-h*0.54+25*min(1,h/68)*sin(a),xx=lerp(sx,cx,b),yy=lerp(sy,cy,b),ang=lerp(-pi/2,a,b);
+line(xx,yy,xx-12*cos(ang),yy-12*sin(ang),gold,2,0.95);
+dot(xx,yy,4,blue);
+}
+for(let i=0;i<12;i++){
+const wx=63+i*17,wy=top+6+3*sin(i*1.7+u*8);
+dot(wx,wy,1,aqua,0.5);
+}
+line(375,252,610,252,muted,2);
+line(375,252,375,30,muted,2);
+arrow(601,252,611,252,muted,2);
+arrow(375,42,375,29,muted,2);
+mark(604,273,"c",ink);
+mark(359,35,"μ₁−μ₁°",ink);
+for(let i=0;i<4;i++){
+const yy=232-i*50;
+line(379,yy,608,yy,faint,1,0.5);
+}
+dash(380,gy,605,gy,aqua,1,0.7);
+const tx=380+(cm-0.4)/1.7*218;
+if(k===0){
+dash(tx,252,tx,gy,aqua,1,0.65);
+ring(tx,gy,5,aqua,2);
+}
+for(let i=0;i<60;i++){
+const ca=0.4+1.7*i/60,cb=0.4+1.7*(i+1)/60,xa=380+218*i/60,xb=380+218*(i+1)/60;
+const ya=252-20*(8.314*298*log(ca*0.001/55.5)/1000+34),yb=252-20*(8.314*298*log(cb*0.001/55.5)/1000+34);
+const za=252-20*(8.314*298*log(min(ca,cm)*0.001/55.5)/1000+34),zb=252-20*(8.314*298*log(min(cb,cm)*0.001/55.5)/1000+34);
+line(xa,ya,xb,yb,muted,1,0.5);
+line(xa,za,xb,zb,blue,3,0.85);
+if(ca>=c&&cb<=2){
+line(xa,za,xb,zb,gold,3,0.9);
+}
+}
+const iy=252-20*(8.314*298*log(cm*0.001/55.5)/1000+34);
+ring(380+1.6/1.7*218,iy,5,muted,2);
+dash(px,252,px,py,gold,1,0.8);
+dash(375,py,px,py,gold,1,0.6);
+dot(px,py,6,gold);
+meter("总浓度",c,2,"mM",blue);
+meter("胶束占比",100*f,1,"%",aqua);

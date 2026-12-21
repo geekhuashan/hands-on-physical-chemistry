@@ -1,0 +1,36 @@
+为什么最后还要开根号？
+缩小谱线间距
+蓝色谱线的间距 Δν̃ 在分母里。把 3.86 逆厘米缩到 0.965 逆厘米，青色正方形所代表的 r² 就增为四倍。开正平方根读出方形的边长 r，也就是下方两珠中心的距离，约从 0.113 纳米增到 0.226 纳米。
+===画面===
+const gap = 3.86/(1+3*t)
+const mu = 12*16/(12+16)*1.661e-27
+const r = sqrt(6.626e-34/(4*pi*pi*2.998e8*mu*100*gap))
+const r0 = sqrt(6.626e-34/(4*pi*pi*2.998e8*mu*386))
+const side = 84*r/r0
+const left = 463-side/2
+const right = 463+side/2
+const top = 221-side
+const peak = 93+185*gap/3.86
+arrow(65,211,310,211,muted,2)
+arrow(65,211,65,79,muted,2)
+mark(65,56,"A",ink)
+mark(322,216,"ν̃",ink)
+dash(65,108,291,108,muted,1,0.55)
+line(93,211,93,108,blue,3)
+line(peak,211,peak,108,blue,3)
+arrow((93+peak)/2,178,96,178,gold,2)
+arrow((93+peak)/2,178,peak-3,178,gold,2)
+mark((93+peak)/2,154,"Δν̃",ink)
+box(left,top,side,side,aqua,0.17)
+frame(left,top,side,side,aqua,2)
+line(left+side/2,top,left+side/2,221,aqua,1,0.5)
+line(left,top+side/2,right,top+side/2,aqua,1,0.5)
+mark(463,top-17,"r²",ink)
+line(left,221,right,221,ink,4)
+dot(left,221,11,blue)
+dot(right,221,14,aqua)
+arrow(463,254,left,254,gold,2)
+arrow(463,254,right,254,gold,2)
+mark(463,276,"r",ink)
+meter("谱线间距",gap,gap<1 ? 3 : 2,"cm⁻¹",blue)
+meter("键长",r*1e9,3,"nm",blue)

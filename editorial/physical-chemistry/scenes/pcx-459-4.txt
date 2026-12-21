@@ -1,0 +1,35 @@
+压力翻倍怎么乘出八倍？
+同步升高气压
+用立方体示意三个压力因子。两条蓝棱各对应一份氢气，青棱对应一份氧气，每条棱都按同一个相对压力伸长。三条棱同时长到灰色参照的两倍，体积就连乘三个2，表示Qʙ／Qᴀ＝8。
+===画面===
+const p = 1+t
+const s = 88*p
+const dx = 0.65*s
+const dy = 0.32*s
+const h = 0.8*s
+for(let i=0;i<25;i++){
+const f = i/24
+line(164+dx*f,249-h-dy*f,164+s+dx*f,249-h-dy*f,blue,5,0.16)
+line(164,249-h*f,164+s,249-h*f,blue,6,0.13)
+line(164+s,249-h*f,164+s+dx,249-dy-h*f,aqua,5,0.14)
+}
+dash(164+dx,249-dy,164+s+dx,249-dy,muted,1)
+dash(164+dx,249-dy,164+dx,249-dy-h,muted,1)
+dash(164,249,164+dx,249-dy,muted,1)
+line(164,249,164+s,249,blue,3)
+line(164,249,164,249-h,aqua,3)
+line(164,249-h,164+s,249-h,blue,2)
+line(164+s,249,164+s,249-h,aqua,2)
+line(164+s,249,164+s+dx,249-dy,blue,3)
+line(164+s+dx,249-dy,164+s+dx,249-dy-h,aqua,2)
+line(164,249-h,164+dx,249-dy-h,blue,2)
+line(164+s,249-h,164+s+dx,249-dy-h,blue,2)
+line(164+dx,249-dy-h,164+s+dx,249-dy-h,blue,2)
+dash(164,178.6,252,178.6,muted,2)
+dash(252,178.6,252,249,muted,2)
+dash(252,249,309.2,220.84,muted,2)
+mark(164+s/2,273,"H₂",blue)
+mark(188+s+dx/2,258-dy/2,"H₂",blue)
+mark(130,249-h/2,"O₂",aqua)
+meter("两侧气压",p,2,"bar",gold)
+meter("反应商比值",p*p*p,2,"1",blue)

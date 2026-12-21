@@ -1,0 +1,40 @@
+指针多退一截，水面多留多少？
+增大张力降幅
+假设两段之间的降幅连续可调，金箭头示意指针退过的距离。活度都加倍，分母RT ln 2相同。张力降幅从2.0增到4.0毫牛顿每米时，Γ也翻倍，同一片100平方厘米水面的过剩量从约12增到约23纳摩尔。
+===画面===
+const drop=2+2*t
+const gamma=drop/1000/(8.314*298*0.693)
+const excess=gamma*0.0100*1000000000
+const start=4.9
+const finish=start+0.22*drop
+const tipX=176+67*cos(finish)
+const tipY=139+67*sin(finish)
+oval(386,206,169,53,aqua,0.23)
+arc(386,206,53,0,pi,aqua,1,0.25)
+line(222,218,550,218,aqua,1,0.35)
+line(245,233,527,233,aqua,1,0.35)
+box(361,122,43,84,muted,0.24,2)
+frame(361,122,43,84,ink,2,2)
+line(369,130,369,196,muted,1)
+line(382,103,382,122,ink,2)
+line(274,103,382,103,muted,2)
+line(274,103,261,139,muted,2)
+line(261,139,250,139,muted,2)
+line(358,206,407,206,blue,4)
+arrow(415,173,415,203,blue,2)
+mark(444,186,"F",ink)
+mark(380,232,"L",ink)
+mark(501,204,"A",ink)
+ring(176,139,78,muted,2)
+for(let i=0;i<9;i++){
+const angle=4.9+0.11*i
+line(176+72*cos(angle),139+72*sin(angle),176+77*cos(angle),139+77*sin(angle),muted,1)
+}
+dash(176,139,176+67*cos(start),139+67*sin(start),muted,2)
+line(176,139,tipX,tipY,ink,3)
+dot(176,139,5,ink)
+arc(176,139,92,start,finish,gold,3)
+arrow(176+92*cos(finish-0.12),139+92*sin(finish-0.12),176+92*cos(finish),139+92*sin(finish),gold,3)
+mark(122,58,"Δγ",ink)
+meter("张力降幅",drop,1,"mN/m",gold)
+meter("表面过剩",excess,0,"nmol",blue)

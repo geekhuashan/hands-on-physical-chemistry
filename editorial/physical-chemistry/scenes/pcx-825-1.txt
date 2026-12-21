@@ -1,0 +1,37 @@
+夹口收紧，斜率怎么定下来？
+收紧纸带夹口
+左夹口固定在无量纲坐标 x＝1。金色夹口靠近时，横向段长 Δx 缩短，高度差 Δψ 也减小。两者的比值是金色割线的斜率，逐渐趋近紫色切线的斜率 ψ′。
+===画面===
+const h=lerp(0.9,0.1,t);
+const s=0.6+0.3*h;
+const xl=300;
+const yl=155.5;
+const xr=300+200*h;
+const yr=240-65*(1+0.3*(1+h)*(1+h));
+line(65,240,570,240,muted,2);
+line(100,265,100,40,muted,2);
+mark(582,240,"x",ink);
+mark(100,27,"ψ",ink);
+dash(xl,yl,xl,240,faint,2);
+dash(xr,yr,xr,240,faint,2);
+for(let i=0;i<60;i++){
+const u=2.2*i/60;
+const v=2.2*(i+1)/60;
+line(100+200*u,240-65*(1+0.3*u*u),100+200*v,240-65*(1+0.3*v*v),blue,5);
+}
+line(160,182.8,540,108.7,violet,2);
+line(210,yl+65*s*0.45,530,yl-65*s*1.15,gold,3);
+dash(xl,yl,xr,yl,muted,2);
+arrow(xr,yl,xr,yr,gold,3);
+line(xl-8,yl-15,xl-8,yl+15,ink,3);
+line(xr+8,yr-15,xr+8,yr+15,gold,3);
+dot(xl,yl,5,ink);
+dot(xr,yr,6,gold);
+line(xl,225,xr,225,gold,3);
+line(xl,220,xl,230,gold,2);
+line(xr,220,xr,230,gold,2);
+mark((xl+xr)/2,207,"Δx",ink);
+mark(xr+38,(yl+yr)/2+24,"Δψ",ink);
+mark(216,115,"ψ′",violet);
+meter("夹口段长",h,2,"1",gold);
+meter("割线斜率",s,2,"1",blue);

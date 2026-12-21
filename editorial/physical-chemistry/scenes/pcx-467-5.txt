@@ -1,0 +1,33 @@
+交换加倍时表针退多少？
+加快界面交换
+温度固定在298开尔文，蓝箭头表示净电流密度固定在0.10安每平方米。交换电流密度从10增到20时，电荷转移电阻减半，金针所指的超电势也从约0.257降到0.128毫伏。
+===画面===
+const scale = 8.314*298/96485
+const exchange = 10+10*t
+const resistance = scale/exchange
+const eta = 0.10*resistance
+const angle = pi*(1.14+0.72*eta/0.00030)
+box(89,134,197,113,aqua,0.15,9)
+line(89,135,286,135,aqua,2)
+line(89,113,89,247,muted,2)
+line(89,247,286,247,muted,2)
+line(286,247,286,113,muted,2)
+box(168,92,35,133,muted,0.28,4)
+frame(168,92,35,133,ink,2,1,4)
+line(202,146,202,220,blue,3)
+line(185,92,185,60,ink,2)
+line(185,60,363,60,ink,2)
+line(363,60,363,111,ink,2)
+arrow(215,188,266,188,blue,4)
+mark(240,215,"j",ink)
+frame(347,110,224,137,muted,2,1,15)
+arc(459,212,82,1.14*pi,1.86*pi,muted,2)
+for(let i=0;i<7;i++){
+const tick = pi*(1.14+0.72*i/6)
+line(459+74*cos(tick),212+74*sin(tick),459+82*cos(tick),212+82*sin(tick),muted,2)
+}
+line(459,212,459+71*cos(angle),212+71*sin(angle),gold,4)
+dot(459,212,6,ink)
+mark(459,232,"η",ink)
+meter("电荷转移电阻",resistance,5,"Ω·m²",violet)
+meter("超电势",1000*eta,3,"mV",gold)

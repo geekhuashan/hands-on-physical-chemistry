@@ -1,0 +1,80 @@
+晚出生几分钟，粉粒会小多少？
+第2至6分钟
+第3至5分钟
+粉粒起长|湿膜里的白点放大成两颗圆粒，沿蓝边和青边看各自从出生起长了多久。|a=a_0+G(t-t_n)
+量出差距|等青色晚核出现，两条斜线就并行上升，右侧金色竖线量出半径差。|\Delta a=G\Delta t_n
+换成百分比|沿紫色中线读平均半径，用金线的长度除以它，再切换窗口比较终点百分比。|\frac{\Delta a}{\bar a}=\frac{G\Delta t_n}{a_0+G(t-\bar t_n)}
+假设球形核出生时半径均为0.20微米，圆边按每分钟0.10微米向外长，第12分钟平均半径为1.00微米，颗粒示意放大。
+湿膜与粉粒
+半径随时间
+推进生长时间
+===画面===
+const now=1+11*t, first=k===0?2:3, last=k===0?6:5;
+const early=now>=first, late=now>=last;
+const a=early?0.20+0.10*(now-first):0, b=late?0.20+0.10*(now-last):0;
+const mean=late?0.20+0.10*(now-4):0, gap=late?0.10*(last-first):0;
+const r=47*a, s=47*b, cy=187, x0=374, y0=240, dx=18, dy=150;
+const x=x0+dx*now, xa=x0+dx*first, xb=x0+dx*last, ya=y0-dy*a, yb=y0-dy*b, ym=y0-dy*mean, yn=y0-dy*0.20;
+box(27,27,260,73,faint,0.16,11);
+box(39,69,236,16,aqua,0.22,3);
+line(39,69,275,69,aqua,1,0.78);
+line(39,86,275,86,muted,3,0.75);
+line(46,93,268,93,muted,1,0.4);
+box(54,43,22,25,muted,0.85,3);
+line(56,68,76,68,ink,2,0.8);
+oval(124,72,7,8,ink,0.88);
+oval(199,75,5,5,ink,0.75);
+oval(233,77,4,4,ink,0.56);
+dash(119,83,83,122,blue,1,0.55);
+dash(200,83,225,122,aqua,1,0.55);
+line(31,cy,131,cy,faint,1,0.58);
+line(179,cy,279,cy,faint,1,0.58);
+if (early) {
+dot(83,cy,r,blue,0.16);
+ring(83,cy,r,blue,2);
+ring(83,cy,9.4,blue,1,0.56);
+line(83,cy,83+r,cy,blue,2,0.85);
+dot(83+r,cy,2.8,gold);
+}
+if (late) {
+dot(225,cy,s,aqua,0.16);
+ring(225,cy,s,aqua,2);
+ring(225,cy,9.4,aqua,1,0.56);
+line(225,cy,225+s,cy,aqua,2,0.85);
+dot(225+s,cy,2.8,gold);
+}
+dot(83,cy,2,blue,early?1:0.29);
+dot(225,cy,2,aqua,late?1:0.29);
+for(let i=0;i<5;i++){
+const gy=y0-36*(i+1);
+line(x0,gy,600,gy,faint,1,0.5);
+}
+box(xa,48,xb-xa,192,violet,0.09);
+dash(xa,48,xa,y0,blue,1,0.42);
+dash(xb,48,xb,y0,aqua,1,0.42);
+arrow(366,y0,605,y0,muted,1.5);
+arrow(x0,247,x0,42,muted,1.5);
+mark(356,42,"a",ink);
+mark(611,255,"t",ink);
+line(xa,258,xb,258,violet,2,0.86);
+line(xa,254,xa,262,violet,2,0.86);
+line(xb,254,xb,262,violet,2,0.86);
+dash(x,52,x,y0,gold,1,0.32);
+if (early) {
+line(xa,yn,x,ya,blue,2.5);
+dot(xa,yn,2.6,blue,0.85);
+dot(x,ya,3.4,blue);
+}
+if (late) {
+line(xb,yn,x,yb,aqua,2.5);
+dot(xb,yn,2.6,aqua,0.85);
+line(xb,yn-dy*gap/2,x,ym,violet,1.6,0.85);
+dash(x0,ym,x,ym,violet,1,0.5);
+dot(x,ym,3,violet);
+dot(x,yb,3.4,aqua);
+line(x,ya,x+8,ya,gold,1.5);
+line(x,yb,x+8,yb,gold,1.5);
+line(x+8,ya,x+8,yb,gold,2);
+}
+meter("早核半径",a,2,"μm",blue);
+meter(late?"相对宽度":"生长时刻",late?100*gap/mean:now,late?1:2,late?"%":"min",gold);

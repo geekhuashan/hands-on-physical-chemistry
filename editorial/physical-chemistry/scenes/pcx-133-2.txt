@@ -1,0 +1,32 @@
+三笔熵账怎么加到一起？
+推进反应
+起初有十二毫摩尔铁、九毫摩尔氧气，产物为零。每段宽度等于当前物质的量乘标准摩尔熵。推进反应，金段变宽，蓝段缩得更多，三段拼接的总长度缩短。虚线标出初始总熵的位置。
+===画面===
+const xi=(1+t)/1000
+const iron=(0.012-4*xi)*27.28
+const oxygen=(0.009-3*xi)*205.15
+const product=2*xi*87.4
+const total=iron+oxygen+product
+const x=55
+const a=x+250*iron
+const b=a+250*oxygen
+const c=b+250*product
+const start=x+250*(0.012*27.28+0.009*205.15)
+dash(start,70,start,238,muted,1)
+mark(start,51,"S₀°",muted)
+box(x,106,a-x,58,muted,0.85)
+box(a,106,b-a,58,blue,0.85)
+box(b,106,c-b,58,gold,0.9)
+frame(x,106,c-x,58,ink,1)
+line(a,106,a,164,ink,1)
+line(b,106,b,164,ink,1)
+mark((x+a)/2,80,"Fe",ink)
+mark((a+b)/2,80,"O₂",blue)
+mark((b+c)/2,80,"产物",ink)
+line(x,173,x,218,muted,1)
+line(c,173,c,218,muted,1)
+line(x,210,c,210,ink,2)
+dot(c,210,4,ink)
+mark((x+c)/2,245,"S°",ink)
+meter("反应进度",xi*1000,2,"mmol",blue)
+meter("标准熵账",total,3,"J/K",gold)

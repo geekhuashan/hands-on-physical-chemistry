@@ -1,0 +1,43 @@
+浓度倒数为什么走得匀？
+推进反应时间
+圆点数约与剩余浓度成正比，金格面积示意定容下每个粒子平均分到的空间。反应进行20分钟后，圆点数由40减到20，浓度倒数由10升到20。相同时间内，金格面积增加同样多。
+===画面===
+const time=20*t;
+const k0=0.50;
+const c=0.10/(1+k0*0.10*time);
+const inv=1/c;
+const s=42*sqrt(inv/10);
+const count=round(40*c/0.10);
+const halfCols=min(6,floor(235/s+0.5));
+const cols=2*halfCols;
+const slots=4*cols;
+frame(75,55,490,190,ink,2,1,12);
+for(let i=0;i<12;i++){
+const gx=320+(i-6)*s;
+if(gx>80&&gx<560){
+line(gx,60,gx,240,faint,1);
+}
+}
+for(let i=0;i<6;i++){
+const gy=150+(i-3)*s;
+if(gy>60&&gy<240){
+line(80,gy,560,gy,faint,1);
+}
+}
+box(320,150,s,s,gold,0.18);
+frame(320,150,s,s,gold,3);
+for(let i=0;i<48;i++){
+if(i<slots){
+const order=i*17-slots*floor(i*17/slots);
+if(order<count){
+const row=floor(i/cols);
+const col=i-cols*row;
+const px=320+(col-(cols-1)/2)*s;
+const py=150+(row-1.5)*s;
+dot(px,py,4,aqua);
+}
+}
+}
+mark(320,29,"1/c",gold);
+meter("浓度倒数",inv,1,"L/mol",gold);
+meter("倒数增加",k0*time,1,"L/mol",aqua);

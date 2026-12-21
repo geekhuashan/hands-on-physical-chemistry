@@ -1,0 +1,27 @@
+底板变宽，比值会变吗？
+拉宽底板
+示意中，两块底板同样宽。面积从10增到20平方厘米时，蓝色饱和蒸气和灰色标准压力各自施加的力都翻倍。两份力除以各自相同的面积才是压力，所以 pₛₐₜ 除以 p° 时面积约掉，仍是0.0317。
+===画面===
+const area = lerp(10,20,t)
+const width = 82+5*area
+const left = 174-width/2
+const right = 466-width/2
+frame(left,87,width,130,blue,2,0.65,7)
+frame(right,87,width,130,muted,2,0.65,7)
+box(left+1,96,width-2,116,blue,0.09)
+box(right+1,96,width-2,116,muted,0.12)
+line(left-8,213,left+width+8,213,blue,7)
+line(right-8,213,right+width+8,213,ink,7)
+line(174,217,174,235,blue,4)
+line(466,217,466,235,ink,4)
+line(103,237,537,237,muted,2)
+arrow(left+width*0.3,169,left+width*0.3,202,blue,2)
+arrow(left+width*0.7,169,left+width*0.7,202,blue,2)
+arrow(right+width*0.3,169,right+width*0.3,202,muted,2)
+arrow(right+width*0.7,169,right+width*0.7,202,muted,2)
+mark(174,60,"pₛₐₜ",blue)
+mark(466,60,"p°",ink)
+mark(174,263,"A",blue)
+mark(466,263,"A",ink)
+meter("饱和压托力",3.17*area*0.1,2,"N",blue)
+meter("标准压托力",100*area*0.1,1,"N",ink)

@@ -1,0 +1,70 @@
+同一轨道能放下两个电子吗？
+自旋一上一下
+自旋同时向上
+两栏记录|白棋子留在碟中，青环沿取样方向滑动，箭头标出每栏随位置一起记录的自旋方向。|\chi=\phi s
+整栏互换|右侧蓝线给出原填法的乘积，紫线给出整栏对调后的乘积，沿同一竖线取值再相减。|D=\chi_a(1)\chi_b(2)-\chi_b(1)\chi_a(2)
+平方读数|沿金线读出两项的差，自旋相反时先除以根号二再平方，自旋相同时两项重合并抵消。|\rho=|D|^2/2
+假设同一空间轨道的局部振幅沿青环所示方向增至2米的负二分之三次幂，终点第一栏向上、第二栏向下的联合概率密度为8米的负六次幂。
+棋子与记录
+乘积与差值
+移动取样环
+===画面===
+const u=ease(t,0,0.94);
+const phi=1+u, product=2*phi, swapped=k===0?0:product, difference=product-swapped;
+const sx=196+44*u, ax=380, bx=600, ay=239, scale=42, gx=ax+(bx-ax)*u;
+box(20,18,274,264,faint,0.10,22);
+box(348,18,272,264,faint,0.10,22);
+for(let i=0;i<2;i++){
+const cx=82+140*i, tint=i===0?blue:aqua;
+oval(cx,110,61,54,muted,0.24);
+oval(cx,104,61,53,blue,0.21);
+oval(cx,104,53,44,faint,0.42);
+ring(cx,104,41,tint,1,0.26);
+oval(cx,110,23,18,muted,0.26);
+dot(cx,101,20,ink,0.96);
+oval(cx-5,95,9,5,blue,0.19);
+line(cx,158,cx,181,muted,1,0.48);
+box(cx-53,185,106,65,tint,0.12,10);
+frame(cx-53,185,106,65,tint,1,0.62,10);
+line(cx-36,226,cx+12,226,muted,1,0.74);
+for(let j=0;j<5;j++){
+const tx=cx-36+12*j;
+line(tx,223,tx,229,muted,1,0.65);
+}
+const down=i===1&&k===0;
+arrow(cx+32,down?201:234,cx+32,down?234:201,tint,3,1);
+}
+dash(196,137,240,137,aqua,1,0.72);
+ring(196,137,5,aqua,1,0.5);
+ring(sx,137,7,aqua,2,1);
+dot(sx,137,2,ink,1);
+dash(sx,145,sx,184,aqua,1,0.42);
+dot(94,226,4,blue,1);
+dot(186+48*u,226,4,aqua,1);
+for(let i=1;i<5;i++){
+const gy=ay-scale*i;
+line(ax,gy,bx,gy,faint,1,0.52);
+}
+for(let i=1;i<5;i++){
+const xx=ax+(bx-ax)*i/4;
+line(xx,58,xx,ay,faint,1,0.43);
+}
+arrow(ax,ay,609,ay,muted,1.5,0.94);
+arrow(ax,ay,ax,43,muted,1.5,0.94);
+line(ax,ay-2*scale,bx,ay-4*scale,blue,2,0.42);
+line(ax,ay-(k===0?0:2*scale),bx,ay-(k===0?0:4*scale),violet,2,0.45);
+line(ax,ay-2*scale,gx,ay-product*scale,blue,5,0.93);
+dash(ax,ay-(k===0?0:2*scale),gx,ay-swapped*scale,violet,2,1);
+dash(ax,ay-(k===0?2*scale:0),gx,ay-difference*scale,gold,2,0.96);
+ring(ax,ay-(k===0?2*scale:0),5,gold,1,0.82);
+dash(gx,ay-product*scale,gx,ay,muted,1,0.73);
+if(k===0){
+line(gx,ay-product*scale,ax,ay-product*scale,gold,1,0.36);
+dot(gx,ay,4,violet,1);
+}
+ring(gx,ay-product*scale,7,k===0?blue:violet,2,1);
+dot(gx,ay-difference*scale,4,gold,1);
+mark(379,31,"D",ink);
+mark(601,261,"φ",ink);
+meter("空间振幅",phi,2,"m⁻³ᐟ²",blue);
+meter("概率密度",difference*difference/2,8,"m⁻⁶",gold);

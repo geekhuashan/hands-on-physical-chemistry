@@ -1,0 +1,29 @@
+皂根翻倍，为什么会变四倍？
+增大皂根活度
+这里假设aCa固定为10⁻⁴，用蓝色正方形示意aR乘自己，两条邻边都代表aR。滑到末端，aR从5×10⁻⁵翻倍至10⁻⁴，边长各翻倍，面积铺成原来的四块，Q也从2.5×10⁻¹³增至10⁻¹²。
+===画面===
+const r=0.00005*(1+t);
+const side=100*(1+t);
+const q=0.0001*r*r;
+box(210,250-side,side,side,blue,0.12)
+frame(210,250-side,side,side,blue,2)
+dash(210,150,310,150,muted,2)
+dash(310,150,310,250,muted,2)
+line(210,250-side/2,210+side,250-side/2,blue,1,0.65)
+line(210+side/2,250-side,210+side/2,250,blue,1,0.65)
+for(let i=0;i<9;i++){
+const u=(i+1)/10;
+line(210+side*u,250-side,210+side*u,250,faint,1,0.7)
+line(210,250-side*u,210+side,250-side*u,faint,1,0.7)
+}
+line(210,270,210+side,270,ink,2)
+line(210,265,210,275,ink,2)
+line(210+side,265,210+side,275,ink,2)
+line(185,250-side,185,250,ink,2)
+line(180,250-side,190,250-side,ink,2)
+line(180,250,190,250,ink,2)
+mark(210+side/2,286,"aR",ink)
+mark(155,250-side/2,"aR",ink)
+mark(210+side/2,250-side/2-20,"Q",blue)
+meter("皂根活度",r*100000,2,"×10⁻⁵",aqua)
+meter("离子乘积",q*1000000000000,3,"×10⁻¹²",blue)

@@ -1,0 +1,74 @@
+兑多少水会让茴香酒触到起雾边界？
+加水 5.0 克
+加水 6.0 克
+杯中加水|沿蓝色水流看杯中液面抬升，把原有水量和整杯质量都加上秤新增的克数。|w_W'=\frac{10.0+\Delta m}{20.0+\Delta m}
+配方直线|青绿线连着初始配方和水角，乙醇与油的比例固定，金点沿线逼近紫色边界。|w_E'/w_O'=w_{E,0}/w_{O,0}
+起雾边界|看金点停在紫线交点还是越过去，再看杯后黑线的轮廓是否被示意的油滴散射冲淡。|\Delta m_c=20.0\frac{0.60-0.50}{1-0.60}=5.0
+假设同温下二十克酒加五克水恰到边界，此时水占百分之六十，液滴和相界形状均为示意。
+杯中茴香酒
+三元配方图
+慢慢兑入清水
+===画面===
+const added=(k===0?5:6)*ease(t,0,0.9), water=(10+added)/(20+added), startWater=0.50, cloudWater=0.60;
+const fillY=158-5.2*added, fog=ease(water,cloudWater,0.615), flow=ease(t,0,0.08)*(1-ease(t,0.80,0.90));
+const wx=484, wy=52, ex=365, ox=603, base=246, mixX=ex+(ox-ex)*0.16;
+const startX=lerp(mixX,wx,startWater), startY=lerp(base,wy,startWater), endX=lerp(mixX,wx,water), endY=lerp(base,wy,water);
+const cloudX=lerp(mixX,wx,cloudWater), cloudY=lerp(base,wy,cloudWater);
+box(20,18,274,264,blue,0.055,16);
+box(348,18,272,264,blue,0.055,16);
+line(66,250,256,250,muted,1,0.55);
+box(79,104,162,143,ink,0.06,16);
+box(113,110,12,130,muted,0.19,4);
+box(152,110,12,130,muted,0.19,4);
+box(191,110,12,130,muted,0.19,4);
+box(84,fillY,152,88+158-fillY,blue,0.29,10);
+box(113,fillY+3,12,237-fillY,faint,0.92,3);
+box(152,fillY+3,12,237-fillY,faint,0.92,3);
+box(191,fillY+3,12,237-fillY,faint,0.92,3);
+dash(86,158,234,158,muted,1,0.75);
+for(let i=0;i<6;i++){
+const tickY=120+20*i, tickLength=i===0?13:8;
+line(222-tickLength,tickY,222,tickY,muted,1,0.72);
+}
+box(85,fillY+1,150,244-fillY,ink,0.77*fog,10);
+for(let i=0;i<25;i++){
+const dropX=94+((i*37)%133), dropY=fillY+8+((i*29)%73)*(236-fillY)/77;
+dot(dropX,dropY,1.3+(i%3)*0.65,ink,0.65*fog);
+}
+frame(79,104,162,143,ink,2,0.72,16);
+oval(160,104,80,8,ink,0.08);
+line(89,fillY,231,fillY,aqua,2,0.95);
+line(90,115,90,229,ink,2,0.34);
+line(230,115,230,229,ink,2,0.34);
+line(57,40,91,30,muted,2);
+line(57,40,73,66,ink,2);
+line(73,66,123,62,ink,2);
+line(91,30,113,50,ink,2);
+line(113,50,125,53,ink,2);
+line(67,51,115,55,blue,5,0.85);
+line(124,62,139,96,blue,4,flow);
+line(139,96,145,fillY-3,blue,4,flow);
+oval(146,fillY,15,3,aqua,0.52*flow);
+line(ex,base,wx,wy,muted,1.8);
+line(wx,wy,ox,base,muted,1.8);
+line(ex,base,ox,base,muted,1.8);
+for(let i=0;i<3;i++){
+const gridFraction=(i+1)/4, gridY=lerp(base,wy,gridFraction);
+line(lerp(ex,wx,gridFraction),gridY,lerp(ox,wx,gridFraction),gridY,faint,1,0.65);
+}
+dash(startX,startY,wx,wy,aqua,1.5,0.52);
+dash(lerp(ex,wx,water),endY,lerp(ox,wx,water),endY,muted,1,0.72);
+for(let i=0;i<24;i++){
+const dx=-8+80*i/24, nextDx=-8+80*(i+1)/24;
+line(cloudX+dx,cloudY+0.22*dx+0.004*dx*dx,cloudX+nextDx,cloudY+0.22*nextDx+0.004*nextDx*nextDx,violet,2.5,0.92);
+}
+line(startX,startY,endX,endY,aqua,3,0.95);
+ring(cloudX,cloudY,8,violet,1.8,0.95);
+ring(startX,startY,4,aqua,1.5,0.95);
+dot(endX,endY,3.8,gold);
+dot(wx,wy,3,aqua);
+mark(484,31,"W",ink);
+mark(365,265,"E",ink);
+mark(603,265,"O",ink);
+meter("加水量",added,1,"g",blue);
+meter("水分数",water,3,"",gold);

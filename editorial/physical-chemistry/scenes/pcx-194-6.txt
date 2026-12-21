@@ -1,0 +1,33 @@
+为什么各半时混合熵更大？
+增加红珠份额
+沿曲线从红珠份额0.1拖到0.5，总量始终是一摩尔。稀少一方的−ln x虽大，却只乘很小的n。金点到正中时，两项各用半摩尔加权，合起来让混合熵增从2.70升到5.76焦耳每开尔文。
+===画面===
+const a=lerp(0.1,0.5,t)
+const s=-8.314*(a*log(a)+(1-a)*log(1-a))
+const edge=-8.314*(0.1*log(0.1)+0.9*log(0.9))
+const peak=8.314*log(2)
+const x=115+500*(a-0.1)
+const y=230-28*s
+arrow(76,230,583,230,muted,2)
+arrow(76,230,76,46,muted,2)
+dash(76,230-28*edge,515,230-28*edge,muted,1)
+dash(76,230-28*peak,315,230-28*peak,muted,1)
+dash(315,230,315,230-28*peak,muted,1)
+for(let i=0;i<80;i++){
+const p=0.1+0.01*i
+const q=0.1+0.01*(i+1)
+const yp=230+28*8.314*(p*log(p)+(1-p)*log(1-p))
+const yq=230+28*8.314*(q*log(q)+(1-q)*log(1-q))
+line(115+5*i,yp,120+5*i,yq,blue,3)
+}
+dash(x,y,x,230,gold,2)
+dot(115,230-28*edge,4,blue)
+dot(515,230-28*edge,4,blue)
+dot(x,y,7,gold)
+mark(45,48,"ΔS",muted)
+mark(580,254,"x_A",muted)
+mark(115,254,"0.1",ink)
+mark(315,254,"0.5",ink)
+mark(515,254,"0.9",ink)
+meter("红珠份额",a,2,"",gold)
+meter("混合熵增",s,2,"J K⁻¹",blue)

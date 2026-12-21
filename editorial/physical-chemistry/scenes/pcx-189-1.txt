@@ -1,0 +1,25 @@
+水浓一倍，对数涨多少？
+调高水中浓度
+蓝线画的是对数项，金点下方的虚线指着水中浓度。浓度从每升50微摩尔增到100微摩尔时，除以同一个参考浓度 c° 得到的比值也翻倍，所以 ln 增加 ln 2。再乘 RT，就是化学势增加的量。
+===画面===
+const c = 50 + 150*t
+const ratio = c/1000000
+const logRatio = log(ratio)
+const x = 92 + 3.12*(c-50)
+const y = 205 - 108*log(c/50)
+dash(68,205,572,205,faint,1)
+dash(248,229,248,121,faint,1)
+line(68,229,586,229,muted,1.5)
+line(68,229,68,38,muted,1.5)
+mark(56,29,"ln",muted)
+mark(601,229,"c",muted)
+for(let i=0;i<60;i++){
+const a = 50 + 2.5*i
+const b = a + 2.5
+line(92+3.12*(a-50),205-108*log(a/50),92+3.12*(b-50),205-108*log(b/50),blue,3)
+}
+dash(68,y,x,y,gold,1.5)
+dash(x,y,x,229,gold,1.5)
+dot(x,y,7,gold)
+meter("水中浓度",c,0,"µmol/L",blue)
+meter("自然对数",logRatio,2,"",gold)

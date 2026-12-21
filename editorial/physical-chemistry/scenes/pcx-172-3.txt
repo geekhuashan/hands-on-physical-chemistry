@@ -1,0 +1,30 @@
+换参考刻度时，哪一截固定？
+改变杯中浓度
+示意里紫箭头从气相标准值走到液相标准值，这一截约为负11.4千焦每摩尔。它用的是固定的c°。把杯中cᵦ从1调到10毫摩尔每升，只有从液相标准值出发的金箭头缩短，两个箭头首尾接起来就到杯中的μᵦ。
+===画面===
+const rt=8.314*298.15
+const kc=1000
+const cref=1
+const pref=100000
+const c=0.001+0.009*t
+const shift=rt*log(kc*cref/pref)/1000
+const term=rt*log(c/cref)/1000
+const top=55
+const mid=top-6.5*shift
+const bottom=mid-6.5*term
+line(154,top,307,top,violet,2)
+dash(307,top,478,top,faint,1)
+arrow(276,top,276,mid,violet,4)
+line(242,mid,432,mid,violet,2)
+arrow(396,mid,396,bottom,gold,4)
+line(370,bottom,504,bottom,gold,2)
+dot(276,top,5,violet)
+dot(396,mid,5,violet)
+dot(396,bottom,5,gold)
+dash(504,bottom,536,bottom,muted,1)
+arrow(536,top,536,bottom,ink,2)
+mark(118,top,"μg°",violet)
+mark(205,mid,"μc°",violet)
+mark(568,bottom,"μᵦ",ink)
+meter("杯中浓度",1000*c,2,"mmol/L",blue)
+meter("浓度项",term,2,"kJ/mol",gold)

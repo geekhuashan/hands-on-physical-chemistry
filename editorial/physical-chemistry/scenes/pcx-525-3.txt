@@ -1,0 +1,33 @@
+总电量要先取哪一份？
+调高效率
+示意图里，左侧总电量 q 固定在 19300 库仑。效率从 60% 调到 90% 时，蓝色支路变宽，分到的 ηq 从 11580 增到 17370 库仑。用蓝色这份除以每摩尔苯胺所需的 6F，就得到苯胺的摩尔数。
+===画面===
+const eta = 0.6+0.3*t
+const q = 19300
+const prod = eta*q
+const n = prod/(6*96500)
+const totalWidth = 64
+const blueWidth = totalWidth*eta
+const redWidth = totalWidth-blueWidth
+const blueIn = 118+blueWidth/2
+const redIn = 182-redWidth/2
+line(78,150,270,150,faint,68)
+line(78,blueIn,270,blueIn,blue,blueWidth)
+line(78,redIn,270,redIn,red,redWidth)
+for(let i=0;i<32;i++){
+const a = i/32
+const b = (i+1)/32
+const sa = a*a*(3-2*a)
+const sb = b*b*(3-2*b)
+line(270+215*a,lerp(blueIn,82,sa),270+215*b,lerp(blueIn,82,sb),blue,blueWidth)
+line(270+215*a,lerp(redIn,225,sa),270+215*b,lerp(redIn,225,sb),red,redWidth)
+}
+line(485,82,546,82,blue,blueWidth)
+line(485,225,546,225,red,redWidth)
+arrow(495,82,533,82,ink,2)
+arrow(495,225,533,225,ink,2)
+line(78,116,78,184,muted,2)
+mark(52,150,"q",ink)
+mark(533,38,"ηq",ink)
+meter("苯胺效率",100*eta,1,"%",blue)
+meter("苯胺量",n,4,"mol",aqua)

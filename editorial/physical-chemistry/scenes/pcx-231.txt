@@ -1,0 +1,72 @@
+管底留下晶体时有多少液体？
+液相含B六成
+液相含B四成
+斜管加热|沿斜管看蓝色原晶逐渐消退，青色液体向低端聚拢，琥珀色新晶留在管底。|C_{\mathrm{s}}\to A_{\mathrm{s}}+L
+追踪组分|右图亮点的高度是液相接走的乙组分量，纯A不分走它，$f_C$为剩余原晶份额。|f_Lx_L=(1-f_C)x_C
+读出份额|亮点抵达上方虚线时液相已收齐全部乙组分，向下投影便读出所需液相份额。|f_L=\frac{x_C}{x_L}
+假设封管内共有一摩尔组分，六成条件下终点液相占百分之五十，斜管液痕仅作示意。
+斜置储热管
+液相接收量
+缓慢加热
+===画面===
+const u=ease(t,0,0.93), xL=k===0?0.60:0.40, xC=0.30;
+const liquid=u*xC/xL, solid=u*(1-xC/xL), carried=liquid*xL;
+const x0=378, y0=249, sx=214, sy=302, endX=x0+sx*xC/xL, endY=y0-sy*xC;
+const pointX=x0+sx*liquid, pointY=y0-sy*carried;
+const lo=-2.30, hi=0.84, tubeR=35, topX=79, topY=61, footX=223, footY=223;
+const nx=tubeR*cos(hi), ny=tubeR*sin(hi);
+line(320,37,320,267,faint,1,0.55);
+line(topX,topY,footX,footY,blue,69,0.10);
+dot(topX,topY,34,blue,0.10);
+dot(footX,footY,34,blue,0.10);
+arc(topX,topY,tubeR,hi,hi+pi,muted,3,0.92);
+arc(footX,footY,tubeR,lo,lo+pi,muted,3,0.92);
+line(topX-nx,topY+ny,footX-nx,footY+ny,muted,3,0.92);
+line(topX+nx,topY-ny,footX+nx,footY-ny,muted,3,0.92);
+line(107,43,240,193,ink,1.4,0.31);
+line(55,84,196,243,ink,1.2,0.24);
+line(60,41,99,87,muted,1.4,0.53);
+for(let i=0;i<7;i++){
+const gx=108+i*13, gy=47+i*14.6, tick=i%2===0?8:4;
+line(gx,gy,gx-tick*0.74,gy+tick*0.67,muted,1.2,0.63);
+}
+const film=liquid*105, runX=216-film*0.66, runY=246-film*0.74;
+line(runX,runY,216,246,aqua,2+liquid*15,u*0.72);
+dot(runX,runY,1+liquid*6,aqua,u*0.73);
+oval(226,246-liquid*4,10+liquid*19,2+liquid*9,aqua,u*0.66);
+line(runX+3,runY-3,216,241-liquid*2,aqua,1.5,u*0.83);
+for(let i=0;i<5;i++){
+const cx=159+i*16+(i%2)*7, cy=171+i*14-(i%2)*14, r=(10+(i%3)*2)*(1-0.30*u);
+box(cx-r,cy-r,r*2,r*2,blue,0.76*(1-u),3);
+frame(cx-r,cy-r,r*2,r*2,blue,1.5,1-u,3);
+line(cx-r*0.73,cy+r*0.56,cx+r*0.65,cy-r*0.58,ink,1,0.58*(1-u));
+}
+for(let i=0;i<3;i++){
+const ax=211+i*12, ay=231-(i%2)*9-i*4, ar=(3+sqrt(solid)*9)*(1-i*0.12);
+box(ax-ar,ay-ar,ar*2,ar*2,gold,u*0.82,2);
+line(ax-ar*0.65,ay-ar*0.58,ax+ar*0.65,ay-ar*0.58,ink,1,u*0.69);
+}
+const drift=sin(pi*u);
+arrow(runX-15,runY-8,runX+2,runY+11,aqua,2,drift*0.85);
+for(let i=0;i<5;i++){
+const vx=x0+sx*i/4, hy=y0-45*i;
+line(vx,58,vx,y0,faint,1,0.56);
+line(x0,hy,599,hy,faint,1,0.56);
+}
+arrow(x0,y0,608,y0,muted,1.7,1);
+arrow(x0,y0,x0,46,muted,1.7,1);
+mark(358,49,"B",ink);
+mark(596,270,"fL",ink);
+line(x0,y0,x0+sx,y0-sy*xL,aqua,2,0.47);
+dash(x0,endY,endX,endY,muted,1.4,0.85);
+dash(endX,endY,endX,y0,muted,1.2,0.58);
+ring(endX,endY,5,aqua,1.6,0.90);
+ring(x0,y0,4,blue,1.6,0.90);
+line(x0,y0,pointX,pointY,aqua,3.3,u*0.22+0.72);
+dash(x0,pointY,pointX,pointY,gold,1.3,u*0.73);
+dash(pointX,pointY,pointX,y0,gold,1.3,u*0.73);
+dot(pointX,y0,3,gold,u*0.82);
+ring(pointX,pointY,9,gold,1,0.56);
+dot(pointX,pointY,4.5,gold,1);
+meter("液相份额",100*liquid,1,"%",aqua);
+meter("液相中乙",carried,2,"mol",gold);

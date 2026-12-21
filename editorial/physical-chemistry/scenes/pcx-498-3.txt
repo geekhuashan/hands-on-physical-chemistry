@@ -1,0 +1,38 @@
+空位减半，电流为何也减半？
+调快吸附
+这块表面总面积固定，右侧裸露区占1−θₛₛ，只有这里有红色金属粒子逸出。示意中每块裸面都按同一个j_b贡献电流，所以空位从三分之一缩到六分之一，整面平均就从四降到二微安每平方厘米。
+===画面===
+const ka=2+3*t
+const bare=1/(ka+1)
+const current=12*bare
+const edge=563-486*bare
+box(87,186,486,48,muted,0.21,8)
+box(77,172,486,48,faint,0.85,8)
+box(77,172,edge-77,48,aqua,0.26,8)
+for(let i=0;i<36;i++){
+const col=i-18*floor(i/18)
+const x=91+27*col
+const y=186+20*floor(i/18)
+ring(x,y,5,muted,1,0.55)
+if(x<edge){
+dot(x,y,4.5,aqua)
+}
+}
+frame(77,172,486,48,ink,2,1,8)
+line(edge,172,edge,220,aqua,3)
+for(let i=0;i<12;i++){
+const x=550-13*i
+const height=22+9*(i-4*floor(i/4))
+const visible=clip((x-edge)/13)
+if(visible>0){
+arrow(x,165,x,165-height,red,2,visible)
+dot(x,156-height,3.5,red,visible)
+}
+}
+line(edge,243,563,243,gold,2)
+line(edge,237,edge,249,gold,2)
+line(563,237,563,249,gold,2)
+mark((edge+563)/2,266,"裸面",gold)
+mark(584,113,"jᵦ",red)
+meter("空位比例",100*bare,1,"%",gold)
+meter("溶解电流",current,2,"μA/cm²",red)

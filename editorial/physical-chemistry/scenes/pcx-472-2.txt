@@ -1,0 +1,36 @@
+每小格的电流怎样加起来？
+沿表面圈面积
+示意图中，金色沿褶壁圈入一格又一格，半格也照样计入。每个整格是0.5平方厘米，用同一个 j_real 乘上去，每格贡献1毫安。蓝箭头把圈入部分的电流汇到一起，六格全亮时，总电流 I 就是6毫安。
+===画面===
+const selected=1+5*t
+const pitch=54
+const left=59
+for(let i=0;i<6;i++){
+const x=left+i*pitch
+const y=i-2*floor(i/2)<1?78:123
+const end=201-y
+const fraction=clip(selected-i)
+const activeX=x+pitch*fraction
+const activeY=lerp(y,end,fraction)
+for(let h=0;h<14;h++){
+const offset=4*h
+line(x,y+offset,x+pitch,end+offset,aqua,4,0.32)
+if(fraction>0){
+line(x,y+offset,activeX,activeY+offset,gold,4,0.88)
+}
+}
+line(x,y,x,y+52,blue,2)
+line(x,y,x+pitch,end,blue,2)
+line(x,y+52,x+pitch,end+52,blue,2)
+if(fraction>0){
+const tap=x+pitch*fraction/2
+const tapY=lerp(y,end,fraction/2)+56
+arrow(tap,tapY,tap,218,blue,1+fraction)
+}
+}
+line(383,78,383,130,blue,2)
+line(59,223,441,223,blue,3)
+arrow(441,223,538,223,blue,2+selected)
+mark(571,222,"I",ink)
+meter("圈入面积",selected/2,2,"cm²",gold)
+meter("圈入电流",selected,2,"mA",blue)

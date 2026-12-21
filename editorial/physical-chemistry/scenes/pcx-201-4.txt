@@ -1,0 +1,30 @@
+体积减半，气量也减半吗？
+压低活塞
+金色活塞往下推，右边括线圈出的蓝层高度随体积V一起减小。共存时p保持1.00巴，T保持1170开尔文，所以式中只有V变。气层从1.00升缩到0.50升，气量也减半，剩5.14毫摩尔。
+===画面===
+const volume=1-0.5*t
+const amount=100000*(volume*0.001)/(8.314*1170)*1000
+const bottom=238
+const top=bottom-144*volume
+const left=146
+const width=308
+box(left,top,width,bottom-top,blue,0.19)
+dash(left,94,left+width,94,muted,1,0.63)
+line(left-8,57,left-8,bottom,ink,4)
+line(left+width+8,57,left+width+8,bottom,ink,4)
+line(left-8,bottom,left+width+8,bottom,ink,4)
+box(left,top-12,width,12,gold,0.76,2)
+line(left,top,left+width,top,ink,2)
+box(290,39,20,top-51,muted,0.68,2)
+for(let i=0;i<7;i++){
+const hatch=left+28+42*i
+line(hatch,top-9,hatch+6,top-3,ink,1,0.55)
+}
+dash(left+width+12,top,510,top,muted,1)
+dash(left+width+12,bottom,510,bottom,muted,1)
+line(510,top,510,bottom,blue,2)
+line(502,top,518,top,blue,2)
+line(502,bottom,518,bottom,blue,2)
+mark(543,(top+bottom)/2,"V",blue)
+meter("气相体积",volume,2,"L",gold)
+meter("二氧化碳",amount,2,"mmol",blue)

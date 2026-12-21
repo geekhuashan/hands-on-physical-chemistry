@@ -1,0 +1,33 @@
+为什么用体积就能算剩多少？
+改变添水量
+浅蓝和深蓝合起来是混匀后的V总，深蓝标出排完后留下的V留。两段每毫升含的溶质一样多。添60毫升时，80毫升里只留底下20毫升，所以留下的溶质也占四分之一，q就是0.25。
+===画面===
+const V = 40+40*t
+const q = 20/V
+const top = 250-2.45*V
+const cut = 201
+box(132,top,280,250-top,blue,0.16+0.24*q)
+box(132,cut,280,49,blue,0.28+0.24*q,5)
+line(132,top,412,top,blue,2)
+line(132,36,132,241,ink,3)
+arc(141,241,9,pi/2,pi,ink,3)
+line(141,250,403,250,ink,3)
+arc(403,241,9,0,pi/2,ink,3)
+line(412,36,412,241,ink,3)
+oval(272,36,140,6,muted,0.2)
+for(let i=1;i<9;i++){
+const y = 250-24.5*i
+line(133,y,133+(i%2==0?15:8),y,muted,1.5)
+}
+dash(150,cut,492,cut,blue,1.5,0.75)
+dash(414,top,482,top,muted,1.5)
+line(475,top,475,250,muted,2)
+line(466,top,484,top,muted,2)
+line(466,250,484,250,muted,2)
+line(515,cut,515,250,blue,2)
+line(507,cut,523,cut,blue,2)
+line(507,250,523,250,blue,2)
+mark(554,(top+250)/2-18,"V总",ink)
+mark(554,239,"V留",blue)
+meter("排前总体积",V,1,"毫升",blue)
+meter("留下比例",q,3,"",blue)

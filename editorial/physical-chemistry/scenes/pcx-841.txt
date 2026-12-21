@@ -1,0 +1,77 @@
+分子连升三级，哪一步最费能？
+惯量1倍
+惯量2倍
+拨动珠杆|两颗珠子绕中点越转越快，右侧亮点沿蓝色曲线上行，角动量翻倍时动能变为四倍。|E_{\rm rot}=L^2/(2I)
+落在能级|沿蓝线找白点，只有这些角动量对应允许能级，右侧同一横线上的小圆点各代表一个态。|L_J=\hbar\sqrt{J(J+1)},\quad E_J=L_J^2/(2I)
+量相邻级|看右侧金色箭头量出相邻横线的高度差，用上一级减下一级，连升三级所需能量逐步增加。|\Delta E_J=\hbar^2(J+1)/I
+左侧珠杆示意经典连续转动，右侧横线表示无外场的刚性转子能级，主算例首级间隔为1.11×10⁻²²焦耳。
+双珠转杆
+曲线与能级
+逐步增大角动量
+===画面===
+const inertiaRatio=k===0?1:2, quantum=1.055*1.055/inertiaRatio;
+const progress=3*min(t/0.95,1), step=min(2,floor(progress));
+const lowerL=sqrt(step*(step+1)), upperL=sqrt((step+1)*(step+2));
+const angular=lerp(lowerL,upperL,progress-step), beadRadius=70*sqrt(inertiaRatio);
+const cx=157, cy=150, phase=-0.45-(3.3/sqrt(2))*((step===0?0:step===1?sqrt(2)/2:sqrt(2)+sqrt(6)/2)+(lowerL+angular)*(progress-step)/2+angular*(3*t/0.95-progress))/inertiaRatio;
+const dx=beadRadius*cos(phase), dy=beadRadius*sin(phase);
+const x0=377, y0=247, xScale=37, yScale=29;
+const currentX=x0+xScale*angular, currentY=y0-yScale*quantum*angular*angular/2;
+const lowerY=y0-yScale*quantum*step*(step+1)/2, upperY=y0-yScale*quantum*(step+1)*(step+2)/2;
+box(0,0,640,300,faint);
+frame(24,24,266,252,faint,1,0.65,18);
+dot(cx,cy,beadRadius+19,blue,0.06);
+ring(cx,cy,beadRadius+19,faint,1,0.8);
+ring(cx,cy,beadRadius,faint,1,0.72);
+line(cx-113,cy,cx+113,cy,faint,1,0.65);
+line(cx,cy-113,cx,cy+113,faint,1,0.65);
+for(let i=0;i<24;i++){
+const a=i*pi/12, r1=beadRadius+11, r2=beadRadius+17+(i%6===0?3:0);
+line(cx+r1*cos(a),cy+r1*sin(a),cx+r2*cos(a),cy+r2*sin(a),muted,1,0.65);
+}
+dash(cx-beadRadius*cos(-0.45),cy-beadRadius*sin(-0.45),cx+beadRadius*cos(-0.45),cy+beadRadius*sin(-0.45),muted,2,0.58);
+ring(cx+beadRadius*cos(-0.45),cy+beadRadius*sin(-0.45),9,muted,1,0.58);
+ring(cx-beadRadius*cos(-0.45),cy-beadRadius*sin(-0.45),9,muted,1,0.58);
+arc(cx,cy,beadRadius,phase,phase+min(0.9,angular*0.26),aqua,3,0.85);
+arc(cx,cy,beadRadius,phase+pi,phase+pi+min(0.9,angular*0.26),violet,3,0.85);
+line(cx-dx,cy-dy,cx+dx,cy+dy,muted,9);
+line(cx-dx,cy-dy,cx+dx,cy+dy,ink,2,0.8);
+dot(cx,cy,9,blue);
+ring(cx,cy,9,ink,1.5);
+dot(cx,cy,2.5,ink);
+dot(cx+dx,cy+dy,12,aqua);
+dot(cx-dx,cy-dy,12,violet);
+dot(cx+dx-3,cy+dy-4,3,ink,0.72);
+dot(cx-dx-3,cy-dy-4,3,ink,0.72);
+if(angular>0.12){
+const tip=8*angular/sqrt(inertiaRatio);
+arrow(cx+dx,cy+dy,cx+dx+tip*sin(phase),cy+dy-tip*cos(phase),aqua,2);
+}
+line(320,30,320,270,faint,1,0.7);
+arrow(x0,y0,517,y0,muted,1.5);
+arrow(x0,y0,x0,39,muted,1.5);
+mark(357,42,"E",muted);
+mark(516,269,"L",muted);
+for(let i=0;i<48;i++){
+const a=sqrt(12)*i/48, b=sqrt(12)*(i+1)/48, c=max(a,min(b,angular));
+line(x0+xScale*a,y0-yScale*quantum*a*a/2,x0+xScale*b,y0-yScale*quantum*b*b/2,blue,2,0.48);
+line(x0+xScale*a,y0-yScale*quantum*a*a/2,x0+xScale*c,y0-yScale*quantum*c*c/2,aqua,2.5,0.88);
+}
+for(let i=0;i<4;i++){
+const xx=x0+xScale*sqrt(i*(i+1)), yy=y0-yScale*quantum*i*(i+1)/2, active=i===step||i===step+1;
+dash(xx+5,yy,533,yy,active?gold:faint,1,active?0.55:0.75);
+line(533,yy,593,yy,active?gold:blue,2,0.85);
+dot(xx,yy,3.7,ink);
+for(let j=0;j<7;j++){
+if(j<2*i+1){
+dot(563+7*(j-i),yy,2.4,ink);
+}
+}
+}
+dash(currentX,currentY,currentX,y0,muted,1,0.68);
+ring(currentX,currentY,7,gold,1.5,0.95);
+dot(currentX,currentY,3,gold);
+arrow(607,lowerY,607,upperY,gold,2);
+line(600,lowerY,613,lowerY,gold,1);
+meter("角动量",1.055*angular,2,"10⁻³⁴ J·s",blue);
+meter("能级间隔",quantum*(step+1),2,"10⁻²² J",gold);

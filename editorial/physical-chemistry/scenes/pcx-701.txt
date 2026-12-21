@@ -1,0 +1,75 @@
+换个探针，同一克炭能量出多大面积？
+氮气探针
+较大探针
+探进炭孔|看左侧探针从孔口进入黑炭，能抵达的孔壁才逐段亮起，留暗的孔壁这次不计入。|N_{\rm mono}=n_mN_A
+沿壁占座|青绿圆片沿上下孔壁排成一层，右侧亮点随片数增加而上升，每片按平均占地计入。|A=N_{\rm mono}a_m
+折算每克|把亮点对应的面积除以干炭质量，读曲线终点的高度，比较两种探针量到的每克面积。|S=\frac{n_mN_Aa_m}{m}
+假设干炭为一点零零克，孔宽与铺层均为放大示意，氮气终点读到约九百七十六平方米每克。
+活性炭剖面
+单层面积图
+推进单层铺展
+===画面===
+const u=ease(t,0,0.93), small=k===0, sites=small?20:8, count=sites*u;
+const nm=(small?0.0100:0.00400)*u, am=small?1.62e-19:2.50e-19, area=nm*6.022e23*am, endArea=(small?0.0100:0.00400)*6.022e23*am;
+const x0=382, y0=246, xe=x0+(small?220:88), ye=y0-endArea*0.192, xp=lerp(x0,xe,u), yp=y0-area*0.192;
+const coal="#26344a", pore=faint, edge="#506077", rs=small?3.8:8.4;
+const wide=clip(count/8), narrow=clip((count-8)/12);
+box(68,36,208,228,coal,1,30);
+frame(68,36,208,228,edge,2,1,30);
+for(let i=0;i<50;i++){
+const gx=80+(i%10)*20, gy=54+floor(i/10)*45+5*sin(i*7);
+dot(gx,gy,1.8+i%3,muted,0.18);
+line(gx+4,gy+8,gx+9,gy+5,faint,1,0.5);
+}
+box(61,84,190,44,pore,1,18);
+box(60,193,190,16,pore,1,8);
+line(70,84,228,84,edge,2);
+line(70,128,228,128,edge,2);
+arc(229,106,22,-pi/2,pi/2,edge,2);
+line(70,193,242,193,edge,2);
+line(70,209,242,209,edge,2);
+arc(242,201,8,-pi/2,pi/2,edge,2);
+dash(78,106,236,106,muted,1,0.37);
+dash(79,201,243,201,muted,1,0.37);
+line(78,84,78+150*wide,84,aqua,2,wide);
+line(78,128,78+150*wide,128,aqua,2,wide);
+line(78,193,78+158*narrow,193,aqua,2,narrow);
+line(78,209,78+158*narrow,209,aqua,2,narrow);
+for(let i=0;i<20;i++){
+const broad=i<8, j=broad?i:i-8, col=floor(j/2), upper=j%2===0;
+const cx=broad?96+40*col:88+29*col, cy=broad?(upper?84+rs:128-rs):(upper?193+rs:209-rs);
+const fill=clip(count-i);
+if(broad||small){
+ring(cx,cy,rs,muted,1,0.35);
+dot(cx,cy,rs,aqua,fill);
+}
+}
+arrow(25,106,54,106,muted,2,0.7);
+if(small){
+arrow(25,201,54,201,muted,2,0.7);
+dot(lerp(57,243,narrow),201,rs,gold,1-0.76*narrow);
+}else{
+arrow(24,201,44,201,red,2,0.72);
+ring(lerp(47,59,ease(t,0,0.24)),201,rs,red,2);
+line(68,193,68,209,red,2,0.78);
+}
+dot(lerp(57,240,wide),106,rs,gold,1-0.76*wide);
+for(let i=0;i<5;i++){
+const gridX=x0+44*(i+1), gridY=y0-40*(i+1);
+line(gridX,43,gridX,y0,faint,1,0.52);
+line(x0,gridY,602,gridY,faint,1,0.52);
+}
+arrow(x0,y0,614,y0,muted,2);
+arrow(x0,y0,x0,28,muted,2);
+mark(399,31,"S",ink);
+mark(600,270,"nₘ",ink);
+dash(x0,y0,xe,ye,blue,2,0.72);
+ring(xe,ye,5,blue,2);
+dash(x0,yp,xp,yp,gold,1,0.65);
+dash(xp,y0,xp,yp,gold,1,0.65);
+line(x0,y0,xp,yp,aqua,3);
+dot(x0,y0,3,muted);
+ring(xp,yp,8,gold,1,0.55);
+dot(xp,yp,4.5,gold);
+meter("单层量",nm*1000,3,"mmol",aqua);
+meter("比表面积",area,1,"m²/g",gold);

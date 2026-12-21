@@ -1,0 +1,29 @@
+零差怎么帮我们求出熵差？
+移动竖切线
+在熔点，蓝框代表的ΔfusHₘ和青绿长方形代表的TₘΔfusSₘ一样大。金线切出的每片都一样高，切到正中时，半个熔点宽配上3005焦耳每摩尔。用整块面积除以整段Tₘ，就读出了高，也就是ΔfusSₘ。
+===画面===
+const Tm = 273.15;
+const H = 6010;
+const f = 0.2 + 0.6*t;
+const x = 103;
+const w = 418;
+const cut = x + w*f;
+box(x,90,w,115,aqua,0.14);
+box(x,90,w*f,115,aqua,0.27);
+for(let i=1;i<8;i++){
+const xi = x+w*i/8;
+dash(xi,92,xi,203,aqua,1,0.55);
+}
+frame(x,90,w,115,blue,2);
+line(cut,78,cut,214,gold,3);
+line(x,226,x+w,226,muted,2);
+line(x,219,x,233,muted,2);
+line(x+w,219,x+w,233,muted,2);
+line(548,90,548,205,muted,2);
+line(542,90,554,90,muted,2);
+line(542,205,554,205,muted,2);
+mark(312,252,"Tₘ",ink);
+mark(312,58,"ΔHₘ",blue);
+mark(579,148,"ΔSₘ",ink);
+meter("切片宽",Tm*f,2,"K",gold)
+meter("切片能量",H*f,0,"J/mol",aqua)

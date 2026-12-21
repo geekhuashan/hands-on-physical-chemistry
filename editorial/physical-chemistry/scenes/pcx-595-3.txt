@@ -1,0 +1,34 @@
+伙伴少时为何能约掉 k₂？
+把伙伴加倍
+蓝线给出约掉 k₂ 后的近似值，金点给出原式的值。伙伴浓度从零点一升到零点二，失活项从一升到二，仍小于分解项的十。只保留分母里的分解项就能约掉 k₂，红线显示近似高估了多少。
+===画面===
+const m=0.1+0.1*t
+const actual=m/(1+m)
+const x=88+2210*m
+const y=245-850*actual
+const approxY=245-850*m
+arrow(88,245,591,245,muted,2)
+arrow(88,245,88,43,muted,2)
+dash(88,160,574,160,muted,1,0.45)
+dash(88,75,574,75,muted,1,0.45)
+dash(309,245,309,61,muted,1,0.35)
+dash(530,245,530,61,muted,1,0.35)
+line(88,245,574,58,blue,3)
+for(let i=0;i<44;i++){
+const a=i*0.005
+const b=(i+1)*0.005
+line(88+2210*a,245-850*a/(1+a),88+2210*b,245-850*b/(1+b),gold,4)
+}
+dash(x,245,x,y,muted,1,0.7)
+dash(88,y,x,y,muted,1,0.7)
+line(x,approxY,x,y,red,3)
+dot(x,approxY,3,blue)
+dot(x,y,3,gold)
+line(309,242,309,249,muted,2)
+line(530,242,530,249,muted,2)
+mark(309,271,"0.1",ink)
+mark(530,271,"0.2",ink)
+mark(590,271,"cM",ink)
+mark(53,44,"k",ink)
+meter("近似速率",m,3,"s⁻¹",blue)
+meter("原式速率",actual,3,"s⁻¹",gold)

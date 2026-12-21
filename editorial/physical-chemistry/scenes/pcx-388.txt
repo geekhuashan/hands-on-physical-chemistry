@@ -1,0 +1,71 @@
+同一杯盐水的活度能降两成吗？
+因子0.80
+因子1.00
+盐入水|看杯底金色晶粒逐渐淡去，蓝绿离子散入水中，盐浓度随加入量升到同一个终值。|\displaystyle b=\frac{0.001\,\mathrm{mol}}{0.100\,\mathrm{kg}}=0.010\,\mathrm{mol\,kg^{-1}}
+配比入账|每个蓝色钙离子配两个青绿氯离子，右侧蓝线把盐浓度映成平均离子浓度。|b_\pm=(b(2b)^2)^{1/3}=4^{1/3}b
+因子落笔|加盐结束后看金点沿竖线移动，金色高度等于蓝线高度乘所选因子，留下最终活度。|a_\pm=\gamma_\pm b_\pm/b^\circ
+假设完全解离，六组粒子仅作示意。盐浓度为0.010摩尔每千克时，平均活度因子取1.00和假设值0.80，所得平均活度分别约为0.01587和0.01270，均无量纲。
+氯化钙入水
+浓度映成活度
+加盐后改变因子
+===画面===
+const s=ease(t,0,0.60),v=ease(t,0.62,0.90),g=1-0.20*(1-k)*v;
+const b=0.010*s,c=pow(4,1/3),a=g*c*b,px=374+210*s,py=254-210*s*g;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(56,119,202,134,blue,0.10,8);
+oval(157,119,101,13,aqua,0.16);
+line(55,70,55,248,ink,3,0.8);
+line(259,70,259,248,ink,3,0.8);
+arc(157,248,102,0,pi,ink,3,0);
+line(55,248,66,260,ink,3,0.8);
+line(66,260,248,260,ink,3,0.8);
+line(248,260,259,248,ink,3,0.8);
+oval(157,70,102,14,muted,0.12);
+for(let rim=0;rim<32;rim++){
+const a0=pi+pi*rim/32,a1=pi+pi*(rim+1)/32;
+line(157+102*cos(a0),70+14*sin(a0),157+102*cos(a1),70+14*sin(a1),muted,2,0.8);
+}
+line(58,119,256,119,aqua,2,0.7);
+for(let i=0;i<5;i++){
+const yy=143+i*23;
+line(242,yy,253,yy,muted,1,0.7);
+}
+line(204,38,176,175,muted,5,0.7);
+line(206,38,178,175,ink,1,0.5);
+for(let i=0;i<6;i++){
+const xx=93+(i%3)*61,yy=155+floor(i/3)*61,phase=2*pi*t+i;
+const dx=7*s*sin(phase),dy=6*s*cos(phase);
+dot(xx+dx,yy+dy,8,blue,s);
+ring(xx+dx,yy+dy,12,blue,1,0.25*s);
+dot(xx-16-dx*0.4,yy-17+dy*0.5,5,aqua,s);
+dot(xx+17-dx*0.4,yy+16+dy*0.5,5,aqua,s);
+line(xx-3,yy-3,xx+3,yy+3,ink,1,s);
+line(xx-3,yy+3,xx+3,yy-3,ink,1,s);
+box(105+i*15,239-6*(i%2),10,10,gold,1-s,2);
+}
+arrow(80,94,80,112,gold,2,1-s);
+line(374,254,603,254,muted,2);
+line(374,254,374,31,muted,2);
+mark(606,273,"b",ink);
+mark(362,29,"a",ink);
+for(let i=1;i<5;i++){
+const q=i/5;
+line(374+210*q,44,374+210*q,254,faint,1,0.35);
+line(374,254-210*q,584,254-210*q,faint,1,0.35);
+}
+dash(374,254,584,44,blue,2,0.65);
+dash(584,44,584,86,muted,1,0.65);
+line(374,254,px,254-210*s,blue,3,0.9);
+line(584,44,584,44+42*(1-k)*v,gold,3,v);
+dash(px,py,px,254,gold,1,0.6);
+dash(374,py,px,py,gold,1,0.6);
+dot(374,254,4,ink,0.8);
+ring(584,44,5,blue,2);
+dot(px,py,6,gold);
+ring(px,py,11,gold,1,0.35);
+if(k===0){
+arrow(599,49,599,49+32*v,gold,2,v);
+}
+meter("盐浓度",b,3,"mol/kg",blue);
+meter("平均活度",a,5,"",gold);

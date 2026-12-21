@@ -1,0 +1,69 @@
+瓶盖下的两个水分子翻面后还相吸吗？
+300开尔文
+360开尔文
+盖下翻面|看瓶盖水滴旁放大的两支箭头，下球翻半圈后，瞬时能量反号，等权配对恰好抵消。|\langle U\rangle_0=0
+低能偏重|看右图同一对金红点，负能一侧权重更高，能量乘上权重的一次修正后，两边都添负值。|w\simeq1-U/(k_BT)
+平方求均|把各向均匀转动的能量平方平均算成尺度平方的三分之二，再除以热能并取负号，读右表末值。|\langle U\rangle_T\simeq-2A^2/(3k_BT)
+假设两个水分子相距一点零零纳米，示意中逐步加足热权重，三百开尔文时右表末值约为负一点八九乘十的负二十三次方焦耳。
+瓶盖下的偶极
+能量与权重
+转动并加权
+===画面===
+const turn=2*pi*ease(t,0,0.93), blend=ease(t,0.30,0.92), temp=k===0?300:360;
+const scale=8.99e9*pow(6.17e-30,2)/pow(1e-9,3), beta=blend/(1.380649e-23*temp), reduced=-2*cos(turn);
+const water=lerp(163,169,k), cx=219, top=108, bottom=205, arm=26;
+box(49,87,37,29,blue,0.12,5);
+box(31,111,75,151,blue,0.10,13);
+box(35,water,67,257-water,aqua,0.25,9);
+oval(68.5,water,33.5,5,aqua,0.43);
+line(36,water,101,water,aqua,1,0.7);
+frame(49,85,37,34,muted,2,5);
+box(47,69,41,23,blue,0.32,4);
+frame(47,69,41,23,ink,2,0.85,4);
+for(let i=0;i<6;i++){
+const pos=52+i*6;
+line(pos,73,pos,86,ink,1,0.46);
+}
+frame(31,111,75,151,ink,2,0.78,13);
+box(51,108,33,7,blue,0.17,3);
+line(39,129,39,151,ink,1.5,0.39);
+oval(67,99,7,9,aqua,0.86);
+dot(65,98,2,ink,0.78);
+ring(72,129,13,gold,1.5,0.84);
+line(84,123,151,57,muted,1,0.62);
+line(84,135,151,254,muted,1,0.62);
+frame(151,55,133,202,blue,1.6,0.72,14);
+dash(cx,72,cx,242,muted,1,0.68);
+line(269,top,269,bottom,muted,1.2,0.75);
+line(264,top,274,top,muted,1.2,0.75);
+line(264,bottom,274,bottom,muted,1.2,0.75);
+ring(cx,bottom,arm+6,blue,1,0.45);
+ring(cx,top,17,blue,1.5,0.85);
+ring(cx,bottom,17,blue,1.5,0.85);
+dot(cx,top,12,blue,0.23);
+dot(cx,bottom,12,blue,0.23);
+arrow(cx,top+arm,cx,top-arm,aqua,3);
+dash(cx+arm*sin(turn),bottom+arm*cos(turn),cx-arm*sin(turn),bottom-arm*cos(turn),red,2,0.48);
+arrow(cx-arm*sin(turn),bottom+arm*cos(turn),cx+arm*sin(turn),bottom-arm*cos(turn),gold,3);
+const x0=382, x1=600, mid=491, sx=(x1-x0)/4, y0=148, sy=448;
+for(let i=0;i<5;i++){
+const xx=x0+i*sx;
+line(xx,54,xx,239,faint,1,0.64);
+}
+arrow(367,239,607,239,muted,1.7);
+arrow(367,239,367,42,muted,1.7);
+mark(365,26,"w",ink);
+mark(607,259,"U",ink);
+dash(367,y0,x1,y0,muted,1,0.65);
+dash(x0,y0-sy*2*scale*beta,x1,y0+sy*2*scale*beta,violet,1.5,0.85);
+for(let i=0;i<64;i++){
+const v=-2+i/16, next=v+1/16;
+line(mid+sx*v,y0-sy*(exp(-scale*beta*v)-1),mid+sx*next,y0-sy*(exp(-scale*beta*next)-1),aqua,2.4,0.92);
+}
+const gx=mid+sx*reduced, gy=y0-sy*(exp(-scale*beta*reduced)-1), rx=mid-sx*reduced, ry=y0-sy*(exp(scale*beta*reduced)-1);
+dash(gx,gy,gx,239,gold,1.2,0.63);
+dash(rx,ry,rx,239,red,1.2,0.63);
+ring(rx,ry,7,red,2,0.95);
+dot(gx,gy,4.6,gold);
+meter("瞬时能量",scale*reduced*1e21,3,"zJ",gold);
+meter("平均能量",-2*scale*scale*beta*1e23/3,2,"10⁻²³ J",aqua);

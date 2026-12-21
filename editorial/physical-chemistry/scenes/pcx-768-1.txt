@@ -1,0 +1,37 @@
+长链那么长，重均怎么只涨一点？
+拉长长链
+把整包胶粉的质量摊成同样宽的底边，蓝块占99％，金块只占1％。两块的高度各对应自己的Mᵢ，面积就对应wᵢMᵢ。金块拉到原来两倍高，底边依旧很窄，两块面积加起来只让M_w从109000升到119000。
+===画面===
+const longM = 1000000 + 1000000*t
+const mw = 0.99*100000 + 0.01*longM
+const base = 226
+const left = 64
+const shortWidth = 475.2
+const split = left + shortWidth
+const longWidth = 4.8
+const shortHeight = 10.5
+const longHeight = 0.000105*longM
+const top = base-longHeight
+box(left,base-shortHeight,shortWidth,shortHeight,blue,0.36)
+frame(left,base-shortHeight,shortWidth,shortHeight,blue,1)
+box(split,top,longWidth,longHeight,gold,0.85)
+line(split,top,split,base,gold,1)
+line(split+longWidth,top,split+longWidth,base,gold,1)
+line(left,base,split+longWidth,base,ink,1)
+line(left,base-6,left,base+6,blue,1)
+line(split+longWidth,base-6,split+longWidth,base+6,gold,1)
+dash(88,base-shortHeight,138,base-shortHeight,blue,1)
+line(113,base-shortHeight,113,186,blue,1)
+mark(113,165,"M₁",blue)
+line(split+longWidth,top,572,top,gold,1)
+line(568,top,568,base,gold,1)
+line(563,base,573,base,gold,1)
+mark(593,(top+base)/2,"M₂",ink)
+line(left,246,split,246,muted,1)
+line(left,241,left,251,muted,1)
+line(split,241,split,251,muted,1)
+mark(302,269,"w₁",blue)
+line(split+longWidth/2,232,562,248,gold,1)
+mark(571,269,"w₂",ink)
+meter("长链摩质",longM,0,"g/mol",gold)
+meter("重均",mw,0,"g/mol",aqua)

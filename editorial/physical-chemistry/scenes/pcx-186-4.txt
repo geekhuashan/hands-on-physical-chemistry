@@ -1,0 +1,34 @@
+两个一半怎么凑成一份？
+调共同倍数
+蓝、青两半各占 0.50，滑动时宽度不变。共同的 γ 从 1.00 升到 1.10，两边金片按同一个 ln γ 长到同高。并排后面积正好是一整宽乘这个高度，乘上 nRT，整瓶就多出约 472 焦耳。
+===画面===
+const factor=1+0.10*t
+const logarithm=log(factor)
+const height=117*logarithm/log(1.10)
+const top=195-height
+const excess=2.00*8.314*298*logarithm
+box(102,195,218,39,blue,0.38)
+box(320,195,218,39,aqua,0.42)
+frame(102,78,436,156,muted,1,2)
+dash(102,78,538,78,muted,1)
+box(102,top,218,height,gold,0.43)
+box(320,top,218,height,gold,0.43)
+line(102,195,538,195,ink,2)
+line(320,top,320,234,ink,2)
+line(102,top,538,top,gold,3)
+dash(538,top,563,top,gold,1)
+dash(538,195,563,195,muted,1)
+if(height>8){
+arrow(563,195,563,top,gold,2)
+}else{
+dot(563,195,3,gold)
+}
+line(102,253,538,253,muted,1)
+line(102,248,102,258,muted,1)
+line(538,248,538,258,muted,1)
+mark(211,215,"x₁",blue)
+mark(429,215,"x₂",aqua)
+mark(320,269,"1",ink)
+mark(320,44,"Gᴱ",gold)
+meter("共同倍数",factor,2,"1",blue)
+meter("超额值",excess,0,"J",gold)

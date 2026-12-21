@@ -1,0 +1,31 @@
+为什么分子分母都变大？
+倒入高溶质液
+按假设读数，下方整条是全部物料n，右端细细的一截是分子nᵦ，上方把它放大100倍。倒完时，金色新增0.0050 mol溶质，青色新增0.50 mol水。用0.0150 mol除以5.515 mol，xᵦ约为0.00272。
+===画面===
+const water=5.00+0.50*t
+const solute=0.010+0.0050*t
+const total=water+solute
+const scale=92
+const left=53
+const waterEnd=left+scale*water
+const end=left+scale*total
+const inset=209
+const insetEnd=inset+100*scale*solute
+dash(inset,109,waterEnd,171,muted,1,0.65)
+dash(insetEnd,109,end,171,muted,1,0.65)
+box(inset,72,92,37,violet,0.55)
+box(inset+92,72,46*t,37,gold,0.85)
+frame(inset,72,insetEnd-inset,37,ink,2)
+mark(inset-30,90,"nᵦ",ink)
+mark(insetEnd+37,90,"×100",muted)
+box(left,171,5.00*scale,38,blue,0.40)
+box(left+5.00*scale,171,0.50*t*scale,38,aqua,0.72)
+box(waterEnd,171,0.010*scale,38,violet)
+box(waterEnd+0.010*scale,171,0.0050*t*scale,38,gold)
+frame(left,171,end-left,38,ink,1)
+line(left,235,end,235,ink,2)
+line(left,224,left,235,ink,2)
+line(end,224,end,235,ink,2)
+mark((left+end)/2,259,"n",ink)
+meter("溶质总量",solute,4,"mol",violet)
+meter("溶质占比",solute/total,5,"1",gold)

@@ -1,0 +1,69 @@
+把力加到四牛，冰的熔点降多少？
+加到2牛
+加到4牛
+活塞加压|拖动滑条，活塞上方的金箭头拉长，水把新增压力均匀传给浸在其中的冰。|\Delta p=F/A
+调温共存|冰的摩尔体积较大，加压使它的化学势升得更多，沿青线向左降温才能恢复共存。|\Delta V_m\,\mathrm dp=\Delta S_m\,\mathrm dT
+读出降温|把熔化焓除以绝对温度代入熵差，再用斜率乘新增压强，金点向左的投影就是熔点变化。|\Delta T\approx\frac{T\Delta V_m}{\Delta H_m}\Delta p
+假设活塞面积为一平方厘米且冰水均匀受压，两牛对应二十千帕，沿近零度的共存线切线估算，熔点约降一点五毫开。
+冰水活塞
+冰水共存线
+逐渐加力
+===画面===
+const u=ease(t,0,0.94), force=(2+2*k)*u, pressure=force*10000;
+const slope=273.15*(-1.63e-6)/6010, cooling=slope*pressure;
+const load=pressure/40000, px=578+139*cooling/(-slope*40000), py=234-166*load;
+const bath=clip(-cooling/0.003);
+box(31,97,251,160,blue,0.10,17);
+box(33,137,247,118,aqua,0.08+0.15*bath,14);
+line(35,137,72,137,aqua,2,0.75);
+line(241,137,278,137,aqua,2,0.75);
+frame(31,97,251,160,muted,2,0.55,17);
+box(76,80,161,164,blue,0.10,11);
+box(79,118,155,123,blue,0.24,8);
+frame(76,80,161,164,ink,2,0.78,11);
+for(let i=0;i<8;i++){
+const tickY=132+i*13, tickLength=i%2==0?11:6;
+line(241,tickY,241+tickLength,tickY,muted,1.5,0.72);
+}
+box(80,105,153,14,muted,1,4);
+line(84,106,229,106,ink,2,0.85);
+box(150,72,13,33,muted,1,3);
+box(117,64,79,10,muted,1,4);
+dash(118,63,195,63,ink,1,0.45);
+if(load>0){
+box(127,63-20*load,59,20*load,gold,0.9,3);
+arrow(208,59-32*load,208,64,gold,2.5,0.9);
+}
+box(113,152,89,67,aqua,0.28,11);
+frame(113,152,89,67,aqua,2,0.96,11);
+line(124,157,187,157,ink,2,0.75);
+for(let i=0;i<12;i++){
+const ix=128+(i%4)*18, iy=169+floor(i/4)*17;
+dot(ix,iy,2.4,ink,0.65);
+}
+if(load>0){
+arrow(86,185,96+13*load,185,gold,2,load);
+arrow(226,185,217-12*load,185,gold,2,load);
+arrow(157,126,157,133+15*load,gold,2,load);
+arrow(157,237,157,233-11*load,gold,2,load);
+}
+for(let i=0;i<5;i++){
+const gx=410+i*42, gy=68+i*41.5;
+line(gx,56,gx,252,faint,1,0.5);
+line(399,gy,590,gy,faint,1,0.5);
+}
+arrow(399,252,606,252,muted,1.8);
+arrow(399,252,399,43,muted,1.8);
+mark(603,272,"T",ink);
+mark(376,48,"p",ink);
+dash(399,234,578,234,muted,1,0.55);
+dash(578,234,578,252,muted,1,0.65);
+line(419,44,588,246,aqua,2.5,0.52);
+line(578,234,px,py,gold,3,0.95);
+dash(399,py,px,py,gold,1,0.55);
+dash(px,py,px,252,gold,1,0.55);
+ring(578,234,5,ink,1.5,0.9);
+dot(px,py,4.5,gold,1);
+dot(px,252,2.6,gold,1);
+meter("新增压强",pressure/1000,1,"kPa",blue);
+meter("熔点变化",cooling*1000,2,"mK",blue);

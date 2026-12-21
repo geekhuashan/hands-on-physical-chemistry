@@ -1,0 +1,34 @@
+温差缩小，斜率会变吗？
+缩短温度间隔
+蓝线表示一摩尔转子的自由能修正，金点从600 K退到330 K，红色竖边和灰色横边一起缩短。高度差除以温差始终约为5.76 J/K，前面的负号让熵修正保持−5.76 J/K。这里沿用正文的高温近似。
+===画面===
+const slope=8.314*log(2);
+const temp=600-270*t;
+const delta=temp-300;
+const x0=95;
+const y0=250;
+const scaleX=0.7;
+const scaleY=0.052;
+const xa=x0+300*scaleX;
+const ya=y0-300*slope*scaleY;
+const xb=x0+temp*scaleX;
+const yb=y0-temp*slope*scaleY;
+line(x0,y0,565,y0,muted,2);
+arrow(545,y0,565,y0,muted,2);
+line(x0,y0,x0,35,muted,2);
+arrow(x0,55,x0,35,muted,2);
+mark(581,250,"T",ink);
+mark(95,20,"ΔAᵣ",ink);
+dash(xa,ya,xa,y0,faint,1);
+dash(xb,yb,xb,y0,muted,1);
+dash(x0,ya,xa,ya,faint,1);
+dash(x0,yb,xb,yb,muted,1);
+line(x0,y0,x0+620*scaleX,y0-620*slope*scaleY,blue,3);
+line(xa,ya,xb,ya,muted,3);
+arrow(xb,ya,xb,yb,red,3);
+dot(xa,ya,5,blue);
+dot(xb,yb,7,gold);
+mark((xa+xb)/2,ya+27,"ΔT",muted);
+mark(xb+35,(ya+yb)/2,"ΔA",red);
+meter("温度间隔",delta,0,"K",gold);
+meter("熵修正",-slope,2,"J/K",red);

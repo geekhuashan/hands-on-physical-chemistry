@@ -1,0 +1,79 @@
+油醋杯里的两层，能在沸腾前消失吗？
+沸点360 K
+沸点420 K
+沿杯升温|拖动滑条给杯子升温，右边金点随温度右移，混合代价沿蓝线下降。|\chi=0.5+600/T
+两层变淡|看杯中上下两层的颜色逐渐接近，金点落到青线下时，中点曲率转正。|\kappa=4-2\chi
+比到终点|把金点推到液态终点，若仍在青线上方，沸腾就先于两层消失。|T_c=600/(2-0.5)=400\,\mathrm{K}
+杯中颜色示意假想等摩尔液体的平衡组成，固定压力下升至360开尔文时，混合代价仍约为2.17。
+油醋杯模型
+混合代价
+慢慢升温
+===画面===
+const limit=k===0?360:420, temp=lerp(300,limit,t), chi=0.5+600/temp, endChi=0.5+600/limit;
+const m0=0.5, m1=m0+(chi*m0>log((1+m0)/(1-m0))?0.25:-0.25);
+const m2=m1+(chi*m1>log((1+m1)/(1-m1))?0.125:-0.125);
+const m3=m2+(chi*m2>log((1+m2)/(1-m2))?0.0625:-0.0625);
+const m4=m3+(chi*m3>log((1+m3)/(1-m3))?0.03125:-0.03125);
+const m5=m4+(chi*m4>log((1+m4)/(1-m4))?0.015625:-0.015625);
+const m6=m5+(chi*m5>log((1+m5)/(1-m5))?0.0078125:-0.0078125);
+const m7=m6+(chi*m6>log((1+m6)/(1-m6))?0.00390625:-0.00390625);
+const m8=m7+(chi*m7>log((1+m7)/(1-m7))?0.001953125:-0.001953125);
+const contrast=chi>2?min(m8,sqrt(1.5*(chi-2))):0;
+const ready=ease(t,0.88,1), px=382+1.7*(temp-300), py=204-250*(chi-2), ex=382+1.7*(limit-300), ey=204-250*(endChi-2);
+const bulbY=205, mercuryY=188-119*(temp-300)/120;
+box(47,123,222,133,aqua,0.11,16);
+line(48,123,268,123,aqua,2,0.4);
+frame(45,95,226,164,muted,2,0.74,17);
+box(97,50,114,187,ink,0.06,12);
+box(102,83,104,147,aqua,0.26,7);
+box(102,83,104,73,gold,0.64*contrast,6);
+box(102,156,104,74,blue,0.8*contrast,6);
+oval(154,84,52,6,aqua,0.31);
+oval(154,84,52,5,gold,0.67*contrast);
+line(104,156,204,156,gold,2,0.86*contrast);
+for(let i=0;i<40;i++){
+const row=floor(i/8), col=i-8*row, dx=113+11.5*col+2*(row-2*floor(row/2)), dy=101+27*row+2*sin(i*2.3+t*8);
+const mix=0.5+(row<2?0.5:row>2?-0.5:col-2*floor(col/2)-0.5)*contrast;
+dot(dx,dy,2.8,aqua,0.18+0.64*(1-mix));
+dot(dx,dy,2.8,gold,0.78*mix);
+}
+frame(97,50,114,187,ink,2,0.71,12);
+oval(154,51,57,7,ink,0.15);
+line(105,62,105,77,ink,2,0.46);
+line(202,66,202,77,ink,2,0.33);
+frame(227,58,12,145,muted,2,0.83,6);
+line(233,mercuryY,233,bulbY,gold,5);
+dot(233,bulbY,9,gold);
+for(let i=0;i<7;i++){
+const tickY=69+19.8*i;
+line(242,tickY,249,tickY,muted,1,0.65);
+}
+arrow(74,219,74,174,gold,2,0.35+0.55*t);
+line(370,239,599,239,muted,1.6);
+line(370,239,370,52,muted,1.6);
+mark(605,255,"T",ink);
+mark(369,35,"χ",ink);
+dash(373,204,594,204,aqua,1.7,0.82);
+dash(552,204,552,239,aqua,1,0.43);
+dash(ex,64,ex,237,muted,1.2,0.5+0.32*ready);
+for(let i=0;i<48;i++){
+const a=300+2.5*i, b=a+2.5, c=min(b,temp), ya=204-250*(600/a-1.5), yb=204-250*(600/b-1.5);
+if(b<=limit){
+line(382+1.7*(a-300),ya,382+1.7*(b-300),yb,blue,2.5,0.48);
+}
+else{
+dash(382+1.7*(a-300),ya,382+1.7*(b-300),yb,muted,1.3,0.49);
+}
+if(c>a){
+const yc=204-250*(600/c-1.5);
+line(382+1.7*(a-300),ya,382+1.7*(c-300),yc,blue,3.2);
+}
+}
+dash(px,py,px,238,gold,1,0.46);
+dash(371,py,px,py,gold,1,0.38);
+ring(382,79,4,ink,1.4,0.75);
+ring(552,204,5,aqua,1.6,0.96);
+ring(ex,ey,8,chi>2&&endChi>2?red:aqua,1.7,0.42+0.55*ready);
+dot(px,py,4.9,gold);
+meter("温度",temp,1,"K",gold);
+meter("混合代价",chi,2,"",blue);

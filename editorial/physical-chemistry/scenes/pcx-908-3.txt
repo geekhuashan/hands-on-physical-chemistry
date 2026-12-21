@@ -1,0 +1,33 @@
+同扣1332，波长多出多少？
+缩短入射波长
+示意图里，两框都用波数当高、波长当宽，互为倒数让面积相等。青框总比蓝框矮1332 cm⁻¹，只能向右补宽。换到532纳米时，两框都更高、更窄，金线标出的宽度差就从约58.3缩到40.6纳米。
+===画面===
+const incident = lerp(633,532,t)
+const incidentCount = 10000000/incident
+const scatteredCount = incidentCount-1332
+const scattered = 10000000/scatteredCount
+const left = 86
+const base = 225
+const wi = incident*0.72
+const ws = scattered*0.72
+const hi = incidentCount*0.0085
+const hs = scatteredCount*0.0085
+box(left,base-hi,wi,hi,blue,0.10)
+box(left,base-hs,ws,hs,aqua,0.16)
+frame(left,base-hi,wi,hi,blue,2)
+frame(left,base-hs,ws,hs,aqua,2)
+line(left,base,left+ws,base,ink,2)
+mark(left+wi/2,base-hi-17,"λ₀",blue)
+mark(left+wi/2,base+19,"λₛ",aqua)
+line(67,base-hi,67,base-hs,gold,3)
+line(62,base-hi,72,base-hi,gold,2)
+line(62,base-hs,72,base-hs,gold,2)
+mark(39,base-hi+6,"Δν̃",gold)
+dash(left+wi,base,left+wi,257,blue,1)
+dash(left+ws,base,left+ws,257,aqua,1)
+line(left+wi,256,left+ws,256,gold,3)
+line(left+wi,251,left+wi,261,gold,2)
+line(left+ws,251,left+ws,261,gold,2)
+mark((2*left+wi+ws)/2,278,"Δλ",gold)
+meter("散射波长",scattered,1,"nm",aqua)
+meter("波长差",scattered-incident,1,"nm",gold)

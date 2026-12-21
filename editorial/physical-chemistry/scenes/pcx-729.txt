@@ -1,0 +1,75 @@
+墨滴展宽一倍要多等多久？
+展宽1毫米
+展宽2毫米
+墨滴散开|看左侧薄水层中的蓝色墨团向两边铺开，金色双箭头量的是横向统计宽度。|L=\sqrt{\langle\Delta x^2\rangle}
+浓差驱动|蓝色中心逐渐变浅，两边向外的青色箭头缩短，浓度坡度减小使净通量降低。|J=-D\frac{\partial c}{\partial x}
+平方计时|沿右侧曲线拖动金点，横向时间增加而曲线变平，目标宽度翻倍要等四倍时间。|t=\frac{L^2}{2D}
+假设静水中染料扩散系数为5×10⁻¹⁰平方米每秒，1毫米需16.7分钟；初始点源画成有限光斑，薄层为放大示意。
+静水中的墨滴
+展宽与等待
+继续等待
+===画面===
+const u=ease(t,0,0.9);
+const target=k===0?1:2;
+const seconds=target*target*1000*u;
+const length=sqrt(seconds/1000);
+const sigma=max(2.2,22*length);
+const px=376+seconds/4000*222;
+const py=252-length*100;
+const reach=22*length;
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+box(29,68,256,155,blue,0.055,8);
+line(30,66,284,66,muted,2);
+line(30,225,284,225,muted,3);
+line(33,229,281,229,faint,1);
+dash(30,76,30,215,faint,1);
+dash(284,76,284,215,faint,1);
+line(40,86,274,86,aqua,1,0.35);
+for(let i=0;i<60;i++){
+const x=37+i*4;
+const density=exp(-pow((x+2-157)/sigma,2)/2);
+const opacity=1-exp(-14*density/sigma);
+box(x,94,4,112,blue,opacity);
+}
+dash(157,76,157,217,muted,1,0.5);
+frame(153,33,8,22,muted,2,1,2);
+line(150,33,168,33,muted,2);
+dot(157,61,4,blue,0.8);
+dash(157,65,157,92,blue,1,0.35);
+const flux=23/(1+sigma/22);
+arrow(157+sigma,150,157+sigma+flux,150,aqua,2.5);
+arrow(157-sigma,150,157-sigma-flux,150,aqua,2.5);
+dash(157,191,157,248,gold,1,0.7);
+dash(157+reach,191,157+reach,248,gold,1,0.7);
+line(157,241,157+reach,241,gold,2);
+if(length>0.12){
+arrow(157,241,157+reach,241,gold,2);
+arrow(157+reach,241,157,241,gold,2);
+}
+mark(157+reach/2,265,"L",gold);
+for(let i=0;i<5;i++){
+const gx=376+i*55.5;
+const gy=252-i*50;
+line(gx,47,gx,252,faint,1,0.5);
+line(376,gy,598,gy,faint,1,0.5);
+}
+arrow(376,252,607,252,muted,2);
+arrow(376,252,376,35,muted,2);
+mark(608,273,"t",muted);
+mark(361,34,"L",muted);
+for(let i=0;i<80;i++){
+const a=i/80;
+const b=(i+1)/80;
+line(376+222*a,252-200*sqrt(a),376+222*b,252-200*sqrt(b),blue,2,0.35);
+const ta=min(a,seconds/4000);
+const tb=min(b,seconds/4000);
+line(376+222*ta,252-200*sqrt(ta),376+222*tb,252-200*sqrt(tb),aqua,3);
+}
+ring(376,252,4,ink,1.5);
+ring(376+target*target*55.5,252-target*100,6,gold,1.5,0.55);
+dash(px,py,px,252,gold,1,0.7);
+dash(376,py,px,py,gold,1,0.7);
+dot(px,py,5,gold);
+meter("展宽",length,2,"mm",gold);
+meter("等待",seconds/60,1,"min",aqua);

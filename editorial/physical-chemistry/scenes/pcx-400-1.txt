@@ -1,0 +1,30 @@
+为什么开根后还要向下走？
+增加盐浓度
+蓝色方块的面积按I画，所以I从0.01增到0.1，面积变成十倍，青色边长√I却只变成约3.16倍。红箭头把边长按A缩放，再从零线朝下量，箭头尖就读出带负号的lgγ±。
+===画面===
+const strength = lerp(0.01,0.1,t)
+const root = sqrt(strength)
+const side = 460*root
+const value = -0.509*root
+const drop = -460*value
+const left = 236-side/2
+const top = 232-side
+box(left,top,side,side,blue,0.17)
+for(let i=1;i<5;i++){
+const offset = side*i/5
+line(left+offset,top,left+offset,232,blue,1,0.25)
+line(left,top+offset,left+side,top+offset,blue,1,0.25)
+}
+frame(left,top,side,side,blue,2)
+line(left,top-9,left+side,top-9,aqua,3)
+line(left,top-14,left,top-4,aqua,2)
+line(left+side,top-14,left+side,top-4,aqua,2)
+mark(236,top-29,"√I",aqua)
+mark(236,top+side/2,"I",blue)
+dash(359,141,566,141,muted,1.5)
+mark(576,141,"0",muted)
+arrow(440,141,440,141+drop,red,3)
+line(451,141+drop,493,141+drop,red,1.5)
+mark(526,141+drop,"lgγ±",red)
+meter("离子强度",strength,3,"mol/kg",blue)
+meter("极限对数",value,4,"1",red)

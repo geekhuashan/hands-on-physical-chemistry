@@ -1,0 +1,69 @@
+水滴酸性变弱，锈膜还容易还原吗？
+调到 pH 4
+调回 pH 3
+孔边水滴|看垫圈孔边的水滴，冷色小点越暗越少，表示氢离子活度越低，水的酸性也越弱。|\mathrm{pH}=-\log_{10}a_{\mathrm H^+}
+六氢两电|还原一份氧化铁要六个氢离子和两个电子，氢离子越少，反应商越大，蓝线就越往下。|Q=\frac{a_{\mathrm{Fe}^{2+}}^2}{a_{\mathrm H^+}^6}
+跨过边界|金点沿水平线移动，竖线量出它与蓝线的电势差，金点低于蓝线时还原方向有利。|\Delta\varphi_{\rm eq}\approx-0.177\,\Delta\mathrm{pH}\,\mathrm V
+假设在25摄氏度下二价铁活度和环境电势固定，到pH 4时金点比平衡线高约0.077伏，水滴内亮点示意氢离子相对活度。
+孔边的锈垫圈
+平衡电势图
+调节水滴酸度
+===画面===
+const u=ease(t,0,0.9), f=k==0?u:1-u, ph=3+f;
+const slope=3*8.314*298.15*log(10)/96485, gap=slope*f-0.10;
+const x0=388, span=194, y0=77, scale=760, xe=x0+span*f;
+const yb=y0+scale*slope*f, ye=y0+scale*0.10, yr=y0+scale*slope;
+const xs=k==0?x0:x0+span, ys=k==0?y0:yr;
+const activity=pow(10,-f), side=gap>0?red:aqua;
+oval(139,249,95,10,faint,0.45);
+ring(128,154,78,faint,35,0.65);
+ring(128,146,78,muted,35);
+ring(128,145,93,ink,2,0.45);
+ring(128,145,61,ink,2,0.48);
+arc(128,145,91,0.14*pi,0.85*pi,faint,3,0.85);
+arc(128,145,78,0.90*pi,1.43*pi,red,20,0.55);
+arc(128,145,78,1.03*pi,1.31*pi,gold,7,0.52);
+arc(128,145,69,-0.29*pi,0.25*pi,red,17,0.7);
+arc(128,145,72,-0.37*pi,-0.12*pi,gold,8,0.63);
+for(let i=0;i<24;i++){
+const a=0.85*pi+i*0.032*pi, r=72+10*sin(i*2.1);
+dot(128+r*cos(a),145+r*sin(a),1.5+0.8*sin(i*1.7),gold,0.56);
+}
+oval(208,161,71,55,faint,0.92);
+oval(205,155,70,55,blue,0.53);
+oval(205,152,67,51,aqua,0.10+0.26*activity);
+arc(204,151,49,1.08*pi,1.44*pi,ink,3,0.69);
+arc(210,159,47,0.13*pi,0.44*pi,aqua,2,0.46);
+for(let i=0;i<10;i++){
+const col=i-5*floor(i/5), row=floor(i/5);
+const px=164+19*col+4*row+2*sin(8*u+i), py=138+25*row+3*sin(col*1.3)+2*cos(7*u+i);
+const level=clip(10*activity-(col*2+row));
+dot(px,py,7,aqua,0.26*level);
+dot(px,py,3.5,ink,0.93*level);
+}
+for(let i=0;i<5;i++){
+const gx=x0+span*i/4, gy=y0+scale*slope*i/4;
+line(gx,55,gx,235,faint,1,0.58);
+line(375,gy,599,gy,faint,1,0.58);
+}
+arrow(375,235,603,235,muted,2);
+arrow(375,235,375,49,muted,2);
+mark(369,34,"φ",ink);
+mark(600,260,"pH",ink);
+dash(x0,ye,x0+span,ye,muted,2,0.75);
+line(x0,y0,x0+span,yr,blue,3,0.78);
+line(xs,ys,xe,yb,aqua,4,0.86);
+dash(xe,max(ye,yb)+7,xe,235,muted,1.5,0.73);
+line(xs,ye,xe,ye,gold,2,0.68);
+line(xe,ye,xe,yb,side,3,0.95);
+if(abs(ye-yb)>12){
+line(xe-5,ye,xe+5,ye,side,2);
+line(xe-5,yb,xe+5,yb,side,2);
+}
+ring(xs,ys,5,ink,1.5,0.62);
+ring(xs,ye,5,gold,1.5,0.62);
+dot(xe,yb,4.5,blue);
+dot(xe,ye,9,gold,0.22);
+dot(xe,ye,5,gold);
+meter("酸碱度",ph,2,"pH",blue);
+meter("环境减边界",gap,3,"V",gold);

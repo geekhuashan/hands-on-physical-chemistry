@@ -1,0 +1,76 @@
+不取电时，电池电压藏在哪一格？
+电动势1.50伏
+电动势1.60伏
+沿线取压|金色滑片沿电阻线右移，青色线段随之加长，右侧金点沿蓝线升高。|U=gl
+越过零点|滑片越过平衡位置，电流计金针反向偏转，右图金点也越过紫色水平线。|i=\frac{E_x-gl}{R}
+退回归零|滑片退回使金针归零，沿右图交点向下读长度，再乘每米压降得到电动势。|E_x=1.000\frac{l_x}{0.50}
+假设线长1.00米且每米降2.00伏，测量支路总电阻为100千欧，主例在0.75米归零，针偏示意放大。
+电阻线与电池
+长度换成电压
+移动滑片找零
+===画面===
+const u=ease(t,0,0.92),em=k===0?1.50:1.60,balance=em/2;
+const len=u<1/3?lerp(0.10,0.50,ease(u,0,1/3)):u<2/3?lerp(0.50,balance+0.08,ease(u,1/3,2/3)):lerp(balance+0.08,balance,ease(u,2/3,1));
+const volts=2*len,current=(em-volts)*10,sx=48+220*len,gx=374+220*len,gy=246-100*volts,ey=246-100*em;
+const angle=-pi/2+current*0.065;
+box(25,23,264,252,faint,0.22,14);
+line(48,100,48,44,muted,2);
+line(48,44,145,44,muted,2);
+line(161,44,268,44,muted,2);
+line(268,44,268,100,muted,2);
+line(145,32,145,56,blue,4);
+line(155,37,155,51,blue,4);
+line(155,44,161,44,muted,2);
+arrow(231,44,197,44,blue,2);
+line(48,100,268,100,muted,7);
+line(48,100,sx,100,aqua,7);
+dot(48,100,5,ink);
+dot(268,100,5,ink);
+line(48,117,268,117,muted,1);
+for(let i=0;i<21;i++){
+const xx=48+11*i;
+line(xx,114,xx,i%5===0?126:121,muted,1);
+}
+dash(48+220*0.50,83,48+220*0.50,133,violet,1,0.65);
+dash(48+220*balance,78,48+220*balance,133,violet,1,0.65);
+line(48,105,48,245,muted,2);
+line(48,245,83,245,muted,2);
+line(83,232,83,258,ink,4);
+line(94,237,94,253,ink,4);
+line(94,245,159,245,muted,2);
+box(109,239,29,12,faint,1,2);
+frame(109,239,29,12,muted,1);
+line(203,245,280,245,muted,2);
+line(280,245,280,150,muted,2);
+line(sx,150,280,150,gold,2);
+line(sx,107,sx,150,gold,3);
+arrow(sx,129,sx,101,gold,3);
+ring(181,245,22,ink,2);
+arc(181,245,16,pi+0.25,2*pi-0.25,muted,1);
+line(181,225,181,230,muted,1);
+line(181,245,181+17*cos(angle),245+17*sin(angle),gold,3);
+dot(181,245,3,gold);
+mark(181,207,"G",ink);
+for(let i=0;i<5;i++){
+const yy=246-50*i;
+line(374,yy,604,yy,faint,1,0.5);
+}
+arrow(374,246,612,246,muted,2);
+arrow(374,246,374,30,muted,2);
+mark(610,268,"l",ink);
+mark(357,34,"U",ink);
+dash(374,ey,604,ey,violet,2);
+dash(484,246,484,146,violet,1,0.6);
+dot(484,146,4,violet);
+for(let i=0;i<40;i++){
+const a=i/40,b=(i+1)/40;
+line(374+220*a,246-200*a,374+220*b,246-200*b,blue,3);
+}
+line(gx,gy,gx,ey,red,5,abs(em-volts)>0.002?0.85:0);
+dash(gx,246,gx,gy,gold,1);
+dash(374,gy,gx,gy,gold,1,0.6);
+dot(374+220*balance,ey,6,violet);
+dot(gx,gy,6,gold);
+ring(gx,gy,10,gold,1,0.5);
+meter("支路电流",current,2,"μA",gold);
+meter("线段电压",volts,3,"V",aqua);

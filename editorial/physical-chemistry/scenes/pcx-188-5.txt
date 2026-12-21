@@ -1,0 +1,36 @@
+两个系数怎样合成一个平均？
+拉开两端
+这是同一无热算例的示意分配。蓝、紫端点表示lnγ₁和lnγ₂，离金色中点始终等远，所以两端相加再除以2总落在中点。重合时两系数都约1.27，拉开后右端更高，中点对应的几何平均仍约1.27。
+===画面===
+const R=8.314
+const B=2
+const m=B/R
+const d=0.28*t
+const l1=m-d
+const l2=m+d
+const g1=exp(l1)
+const g2=exp(l2)
+const s=530
+const zero=193
+const mid=zero+s*m
+const left=zero+s*l1
+const right=zero+s*l2
+const rise=49+24*t
+line(132,176,519,176,muted,2)
+dash(zero,147,zero,208,muted,1.5)
+dash(mid,112,mid,218,gold,1.5)
+line(left,176,mid,176,blue,4)
+line(mid,176,right,176,violet,4)
+line(left,176,mid,176-rise,blue,3)
+line(mid,176-rise,right,176,violet,3)
+dot(left,176,5,blue)
+ring(right,176,8,violet,2)
+dot(mid,176-rise,5,gold)
+dot(mid,176,4,gold)
+mark(left-34,148,"lnγ₁",blue)
+mark(right+34,148,"lnγ₂",violet)
+mark(mid,77,"½Σ",ink)
+mark(zero,230,"0",muted)
+mark(mid,244,"Gᴱ/RT",ink)
+meter("组分一系数",g1,2,"",blue)
+meter("组分二系数",g2,2,"",violet)

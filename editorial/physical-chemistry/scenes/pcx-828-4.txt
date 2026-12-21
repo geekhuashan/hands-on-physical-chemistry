@@ -1,0 +1,37 @@
+左下格翻号改了哪一项？
+翻转左下格
+蓝色输入固定，上路是1/√2，下路是 i/√2。顺着交叉线看，右上的青箭头始终是2i/√2，右下的箭头穿过零点，反向变成−2/√2。此时右侧两支恰好都等于原来同排振幅乘2i，实际两出口仍各占一半。
+===画面===
+const coeff=2-4*t
+const scale=45/sqrt(2)
+const endX=491+scale*coeff
+const shade=coeff<0?red:gold
+frame(92,55,456,193,faint,2,16)
+mark(146,35,"ψ",blue)
+mark(491,35,"A′ψ",violet)
+dash(107,103,208,103,faint,1)
+dash(146,161,146,238,faint,1)
+dash(491,31,491,128,faint,1)
+dash(419,195,566,195,faint,1)
+line(146,103,237,103,blue,2,0.35)
+line(146,195,237,195,blue,2,0.35)
+line(406,103,491,103,aqua,2,0.35)
+line(406,195,491,195,shade,2,0.35)
+arrow(237,195,406,103,aqua,3)
+dot(321.5,149,7,faint)
+arrow(237,103,406,195,shade,3)
+mark(310,96,"2",aqua)
+mark(310,207,"c",shade)
+dot(146,103,4,blue)
+dot(146,195,4,blue)
+dot(491,103,4,aqua)
+dot(491,195,4,shade)
+arrow(146,103,146+scale,103,blue,4)
+arrow(146,195,146,195-scale,blue,4)
+arrow(491,103,491,103-2*scale,aqua,4)
+if(abs(coeff)>0.05){
+arrow(491,195,endX,195,shade,4)
+}
+dot(endX,195,4,shade)
+meter("左下格系数",coeff,2,"毫米",shade)
+meter("软件均值虚部",(2-coeff)/2,2,"毫米",violet)

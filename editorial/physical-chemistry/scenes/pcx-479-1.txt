@@ -1,0 +1,33 @@
+析氢多用的电荷从哪来？
+增加析氢份额
+上方整条示意电荷带的长度代表193库仑，也就是q。拖动时，通向气泡的青绿段qₛᵢdₑ从38.6库仑增到77.2库仑，通向铜片的蓝段qₘ就缩短同样多，两段加起来始终是原来那一整条。
+===画面===
+const share = 0.20+0.20*t;
+const sideCharge = 193*share;
+const copperCharge = 193-sideCharge;
+const split = 84+472*(1-share);
+const leftMid = (84+split)/2;
+const rightMid = (split+556)/2;
+line(84,63,556,63,muted,2)
+line(84,57,84,69,muted,2)
+line(556,57,556,69,muted,2)
+mark(320,40,"q",ink)
+box(84,79,split-84,29,blue,0.82)
+box(split,79,556-split,29,aqua,0.83)
+frame(84,79,472,29,ink,1)
+line(split,76,split,111,ink,2)
+arrow(leftMid,112,236,174,blue,3)
+arrow(rightMid,112,470,185,aqua,3)
+mark(144,131,"qₘ",blue)
+mark(577,142,"qₛ",aqua)
+line(107,218,527,218,blue,1,0.32)
+box(124,227,376,39,gold,0.24,4)
+frame(124,227,376,39,ink,2,1,4)
+box(130,220,364,9,gold,0.85,3)
+line(141,254,481,254,gold,2,0.55)
+ring(471,205,6,aqua,2)
+ring(494,191,9,aqua,2)
+ring(511,166,12,aqua,2)
+arc(511,166,7,3.7,4.8,aqua,2)
+meter("镀铜电荷",copperCharge,1,"C",blue)
+meter("析氢电荷",sideCharge,1,"C",aqua)

@@ -1,0 +1,71 @@
+---
+title: "同样六盏灯，换个亮法就多一种状态？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-312"
+summary: "六格灯板点亮两格，亮灯数量始终相同，图案却能换出很多种。数量相同还藏着多少安排？"
+tags: ["生活里的物理化学"]
+---
+
+手指按住灯板的翻页键。左上两格亮着，两格都是圆点。下一张，一盏灯由圆点变成短横，光斑的中心纹丝没动，右边相册却又记了一张。
+
+现在把六格扩成八格，亮灯数仍是两盏，圆点和短横的规则也照旧。多出来的两格会让相册多出多少张？
+
+<Experiment name="pcx-312" revision="883f8c73c858a8cd" />
+
+切换「六格亮两盏」和「八格亮两盏」，拖动「逐张翻看」。盯住右侧小卡的边框。亮灯换位置，相册就换卡。灯位固定时，两盏灯各自换图样，同一张卡下依次亮起四颗记号。看清记号何时留在原卡上，就能分清多了一对灯位，还是同一对灯位多了一张照片。
+
+## 两只手会把同一张照片数两遍
+
+试着用两根手指各点一格。第一根有六处可落，第二根只剩五处。交换两根手指，照片里的灯位照旧，所以每对灯位在乘积里出现两次，六格给出$6\times5/2=15$对。只报两亮四灭，给的是占据分布。要复原一个微态，还得说清每格的位置和图样。
+
+## 灯位定了，照片还没定
+
+灯板模拟固定在各自位置的独立粒子。每格是一个地址，灭和亮代表两个能级。灭灯只有一种图样，亮灯的圆点和短横同能，因此换图样也能改变微态，同时保持能级占据数。
+
+能级再多几层，怎样一次数完？用$i$编号，$N$是总格数，$N_i$是该级的格数，$g_i$是该级的同能图样数。把格子的地址排成一列，按各级所需格数切段。段内换序仍是同一批地址，要除掉这些重复。分好后每格独立选图样，再把选法乘进去。
+
+$$
+W=\frac{N!}{\prod_i N_i!}\prod_i g_i^{N_i}
+$$
+
+<StepFigure name="pcx-312-1" revision="7a10bea7aac50305" />
+
+$W$是给定占据分布的微态数，和前面三个计数一样无量纲。感叹号是阶乘，例如$3!=3\times2\times1$，空段用$0!=1$。六格板上，灭灯各有一种选法，两盏亮灯各有两种，一对灯位给出$2\times2=4$张，合计$15\times4=60$张。
+
+## 大灯板上，往哪拨会多出照片
+
+板子很大、各级占据数都很大时，想比较小幅挪动的效果，可以看$\ln W$。自然对数保留大小顺序，把乘除拆成加减。斯特林近似把大整数$n$的$\ln(n!)$写成主要项$n\ln n-n$。各段格数加起来等于总格数，线性项正好抵消。每段的图样贡献$N_i\ln g_i$，和阶乘留下的对数项合并。
+
+$$
+\ln W\simeq N\ln N-\sum_i N_i\ln(N_i/g_i)
+$$
+
+<StepFigure name="pcx-312-2" revision="b2133cf296c8212d" />
+
+固定板子和各级图样数，把占据数当作连续量。想象从一级拨出一薄片格数，补进另一级，再把切片缩小，曲线在这一小段就贴近切线。用斜率乘有符号的格数变化$dN_i$，拨进取正，拨出取负。对$N_i\ln(N_i/g_i)$求斜率，除了对数项，格数乘上对数的斜率还给出一。进出格数相抵，这些一的贡献也就抵消，余下的负号来自上一式对各段的扣减。
+
+$$
+d\ln W=-\sum_i\ln(N_i/g_i)\,dN_i
+$$
+
+<StepFigure name="pcx-312-3" revision="bca1b8e95159f835" />
+
+$d\ln W$无量纲，为正就表示沿这一步走，微态数一阶增加。要据此找最概然分布，比较的微态须等概率，拨动也须满足约束。隔离系统的总能量固定，跨能级拨动的能量增减得相抵。
+
+<figure className="pc-model not-prose"><fieldset><legend>四枚硬币出现几个正面</legend><div className="pc-choices"><label><input name="pc-7-2" className="pc-choice-0" type="radio" value="0" defaultChecked />零个</label><label><input name="pc-7-2" className="pc-choice-1" type="radio" value="1" />一个</label><label><input name="pc-7-2" className="pc-choice-2" type="radio" value="2" />两个</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">等可能排法 <strong>1 种</strong></span><span className="pc-now pc-now-1">等可能排法 <strong>4 种</strong></span><span className="pc-now pc-now-2">等可能排法 <strong>6 种</strong></span></div><div className="pc-row pc-row-0"><span>零个</span><span><b style={{width:"16.667%"}} /></span><span>1 种</span></div><div className="pc-row pc-row-1"><span>一个</span><span><b style={{width:"66.667%"}} /></span><span>4 种</span></div><div className="pc-row pc-row-2"><span>两个</span><span><b style={{width:"100.000%"}} /></span><span>6 种</span></div><figcaption>把四枚硬币分出位置，相同正面数下数清不同排法。出现两个正面有六种排法，因此概率是 6/16。</figcaption></figure>
+
+## 新添两格，多出的照片在哪
+
+小板直接数。八格仍亮两盏，有$8\times7/2=28$对灯位，每对四张，共$28\times4=112$张，比六格多五十二张。每个新格都能配六个旧格，两个新格还能互配，恰好多十三对。若实体灯板的控制器只让相邻灯同亮，六格就只有五对能拍到。
+
+把相册翻回最初那张，指尖按住左上两处亮斑的边缘，再翻一页。光没挪出指尖圈住的地方，一盏灯的圆点已经变成短横
+
+<small>生活里的物理化学　·　312　·　[知识树 · 定位系统的微态计数](/topics/physical-chemistry#s-7.2)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§7.2「Boltzmann统计」，第 397–410 页</summary>
+
+在总粒子数 N 与总能量 U 的两项约束下，先用排列数 t 计数，再以斯特林公式和拉格朗日乘子寻找最大项。书中将指数写成 α+βε<sub>i</sub>，因而式（7.15）的 β 为−1/kT。加入简并度 g<sub>i</sub> 得到式（7.20）的占据分布，非定位系统再除以 N!，占据比例相同，S 与 A 却有计数修正。最后比较最大项及其邻近分布，说明宏观粒子数下相对涨落很窄，替代成立于对数及宏观量层面。
+
+</details>

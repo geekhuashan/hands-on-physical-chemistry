@@ -1,0 +1,32 @@
+时间片越薄，差商指向哪？
+缩短时间片
+固定一个位置，取波函数的模为1。蓝弦连接时间片两端的ψ值，右侧金箭头D表示差商。时间片由1飞秒缩到0.05飞秒时，金箭头逐渐贴近灰色切线的方向，差商趋近偏导数。
+===画面===
+const dt = lerp(1,0.05,t)
+const cx = 285
+const cy = 141
+const r = 91
+const x0 = cx+r
+const dx = cos(dt)-1
+const dy = sin(dt)
+const x1 = x0+r*dx
+const y1 = cy+r*dy
+const base = x0+95
+const vx = base+68*dx/dt
+const vy = cy+68*dy/dt
+dash(168,cy,511,cy,muted,1)
+dash(cx,34,cx,253,muted,1)
+ring(cx,cy,r,faint,2)
+oval(cx,cy,3,3,muted)
+dash(base,cy,base,247,muted,2)
+line(cx,cy,x1,y1,aqua,2,0.65)
+arrow(x0,cy,x1,y1,blue,3)
+arrow(base,cy,vx,vy,gold,3)
+dot(x0,cy,5,ink)
+dot(x1,y1,4,blue)
+mark(398,108,"ψ",ink)
+mark(506,195,"D",gold)
+mark(533,141,"Re",muted)
+mark(285,25,"Im",muted)
+meter("时间片",dt,2,"fs",blue)
+meter("差商的模",2*sin(dt/2)/dt,3,"nm⁻¹ᐟ²·fs⁻¹",gold)

@@ -1,0 +1,77 @@
+铁水还在，先长的晶枝能缩多细？
+慢冷
+快冷
+晶枝披壳|蓝色晶枝泡在铁水里，青色奥氏体沿枝面铺开，壳的内外两侧同时推进。|\delta+L\rightleftharpoons\gamma
+碳从哪来|看右图两条细线随壳层增厚而抬升，晶枝和铁水交出的碳相加就是金点的读数。|w_L-w_\gamma=f_\delta(w_L-w_\delta)
+芯还剩多少|先用两段碳浓度差相除求初始晶枝份额，再看左侧读数检验枝芯还剩多少。|f_\delta=\frac{0.36}{0.44}\approx81.8\%
+约1493℃的百克封闭模型中，全转时奥氏体含碳170毫克，快慢冷的进度和枝壳宽度均为示意。
+铁水里的晶枝
+新相的碳账
+冷却至观察温度
+===画面===
+const u=ease(t,0,0.92), q=(k===0?1:0.64)*(2*u-u*u);
+const initialDelta=100*(0.53-0.17)/(0.53-0.09), initialLiquid=100-initialDelta;
+const deltaCarbon=initialDelta*0.9, liquidCarbon=initialLiquid*5.3, totalCarbon=deltaCarbon+liquidCarbon;
+const core=sqrt(1-q), shell=clip(7*q), grow=19*q;
+const x0=374, y0=244, dx=222, dy=175, xp=x0+dx*q, yp=y0-dy*q;
+box(26,30,258,230,violet,0.13*(1-q),22);
+box(33,38,244,214,blue,0.11,18);
+frame(26,30,258,230,muted,2,22);
+frame(33,38,244,214,faint,1,18);
+for(let i=0;i<24;i++){
+const px=46+31*(i%7)+5*sin(i*4), py=53+57*floor(i/7)+5*cos(i*3);
+dot(px,py,1.5,violet,0.43*(1-q));
+}
+for(let i=0;i<6;i++){
+const side=i%2===0?-1:1, row=floor(i/2);
+const by=95+row*42, tx=155+side*(57-row*3), ty=by-27;
+line(155,by,tx,ty,blue,15,0.24*core);
+ring(tx,ty,7,blue,1,0.4*core);
+}
+dash(155,61,155,223,blue,27,0.16*core);
+if(q>0){
+line(155,60-grow*0.34,155,223+grow*0.34,aqua,28+grow,0.8*shell);
+dot(155,60-grow*0.34,(28+grow)/2,aqua,0.8*shell);
+dot(155,223+grow*0.34,(28+grow)/2,aqua,0.8*shell);
+}
+for(let i=0;i<6;i++){
+const side=i%2===0?-1:1, row=floor(i/2);
+const by=95+row*42, tx=155+side*(57-row*3), ty=by-27;
+if(q>0){
+line(155,by,tx+side*grow*0.52,ty-grow*0.24,aqua,15+grow*0.65,0.8*shell);
+dot(tx+side*grow*0.52,ty-grow*0.24,(15+grow*0.65)/2,aqua,0.8*shell);
+}
+if(core>0){
+line(155,by,155+(tx-155)*(0.7+0.3*core),by+(ty-by)*(0.7+0.3*core),blue,15*core);
+dot(155+(tx-155)*(0.7+0.3*core),by+(ty-by)*(0.7+0.3*core),7.5*core,blue);
+}
+}
+if(core>0){
+line(155,60+9*(1-core),155,223-9*(1-core),blue,27*core);
+dot(155,60+9*(1-core),13.5*core,blue);
+dot(155,223-9*(1-core),13.5*core,blue);
+}
+if(q>0&&core>0){
+arrow(201,226,155+14*core+5,217,gold,2,shell*min(1,core*4));
+arrow(109,226,155-14*core-5,217,gold,2,shell*min(1,core*4));
+}
+for(let i=0;i<5;i++){
+line(x0,y0-i*dy/4,x0+dx,y0-i*dy/4,faint,1,0.46);
+line(x0+i*dx/4,y0,x0+i*dx/4,y0-dy,faint,1,0.46);
+}
+arrow(x0,y0,606,y0,muted,1.5);
+arrow(x0,y0,x0,51,muted,1.5);
+mark(609,266,"mγ",ink);
+mark(352,63,"C",ink);
+dash(x0,y0,x0+dx,y0-dy,aqua,2,0.38);
+ring(x0+dx,y0-dy,5,aqua,1.5,0.73);
+line(x0,y0,xp,y0-dy*q*deltaCarbon/totalCarbon,blue,2.5);
+line(x0,y0,xp,y0-dy*q*liquidCarbon/totalCarbon,violet,2.5);
+line(x0,y0,xp,yp,aqua,3);
+dash(xp,y0,xp,yp,muted,1.5,0.74);
+dash(x0,yp,xp,yp,muted,1.5,0.55);
+dot(xp,y0-dy*q*deltaCarbon/totalCarbon,3.5,blue);
+dot(xp,y0-dy*q*liquidCarbon/totalCarbon,3.5,violet);
+dot(xp,yp,5.5,gold);
+meter("剩余枝芯",initialDelta*(1-q),1,"g",blue);
+meter("新相碳量",totalCarbon*q,1,"mg",blue);

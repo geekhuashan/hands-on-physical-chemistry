@@ -1,0 +1,77 @@
+同为三百开尔文，哪瓶水的能量晃得更大？
+一克水
+四克水
+瓶壁传热|密封瓶浸在恒温水浴里，跟着瓶壁箭头看净传热方向，再看右边能量点升降。|\Delta E=E-U
+斜率求方差|以横轴为平均能量，轨迹上下的偏离都平方再平均，所得方差决定平均能量对浴温的斜率。|C_V=\frac{\langle(\Delta E)^2\rangle}{kT^2}
+开方看幅度|拖到末尾看青线离横轴多远，那是方差开方的结果，四克水的整瓶典型偏离约为一克的两倍。|\sigma_E=\sqrt{kT^2C_V}
+假设刚性密封瓶浸在三百开尔文理想热浴中，忽略瓶壁热容，示意轨迹的末尾读数一克水约为二点三纳焦。
+水浴中的密封瓶
+能量偏离轨迹
+推进热交换
+===画面===
+const mass=k===0?1:4, cv=4.1*mass, sigma=1e9*sqrt(1.38e-23*300*300*cv), u=ease(t,0,0.94);
+const a=4*pi, b=10*pi, p=0.8*sqrt(2), q=0.6*sqrt(2);
+const z=p*cos(a*u)+q*cos(b*u), rate=-p*a*sin(a*u)-q*b*sin(b*u);
+const m2=u<0.00001?pow(p+q,2):1+p*p*sin(2*a*u)/(4*a*u)+q*q*sin(2*b*u)/(4*b*u)+p*q*(sin((b-a)*u)/(b-a)+sin((b+a)*u)/(b+a))/u;
+const rms=sigma*sqrt(max(0,m2)), delta=sigma*z, bx=k===0?113:82, by=k===0?128:87, bw=k===0?68:130, bh=k===0?78:152;
+const gx=384, ex=600, mid=140, scale=9, px=lerp(gx,ex,u), py=mid-scale*delta, ry=scale*rms;
+box(0,0,640,300,faint);
+line(320,30,320,270,faint,1,0.65);
+box(31,71,253,189,blue,0.07,17);
+box(32,101,251,158,blue,0.16,14);
+frame(31,71,253,189,muted,2,0.85,17);
+line(37,101,279,101,aqua,2,0.65);
+line(44,110,44,244,ink,1,0.16);
+line(47,253,269,253,blue,2,0.45);
+for(let i=0;i<7;i++){
+const yy=117+19*i, xx=47+5*sin(2*pi*u+i);
+line(xx,yy,xx+(i%2===0?13:8),yy,muted,1,0.67);
+line(250+5*cos(2*pi*u+i),yy+3,267,yy+3,blue,1,0.46);
+}
+box(bx-2,by-2,bw+4,bh+4,faint,1,15);
+box(bx+5,by+8,bw-10,bh-13,blue,0.54,10);
+line(bx+13,by+12,bx+bw-13,by+12,aqua,2,0.84);
+frame(bx-2,by-2,bw+4,bh+4,ink,2,0.88,15);
+box(132,by-22,30,24,faint,1,5);
+frame(132,by-22,30,24,muted,2,1,5);
+box(127,by-26,40,10,muted,1,4);
+for(let i=0;i<5;i++){
+line(133+i*7,by-24,133+i*7,by-19,ink,1,0.46);
+}
+line(bx+8,by+24,bx+8,by+bh-15,ink,2,0.42);
+line(bx+bw-8,by+27,bx+bw-8,by+bh-15,blue,2,0.6);
+const ay=by+bh*0.57, strength=clip(abs(rate)/34);
+arrow(bx-24,ay-25,bx+14,ay-25,aqua,2,0.58);
+arrow(bx+bw-14,ay-25,bx+bw+24,ay-25,aqua,2,0.58);
+if(rate>=0){
+arrow(bx-25,ay,bx+15,ay,gold,3,0.8*strength);
+arrow(bx+bw+25,ay,bx+bw-15,ay,gold,3,0.8*strength);
+}else{
+arrow(bx+15,ay,bx-25,ay,gold,3,0.8*strength);
+arrow(bx+bw-15,ay,bx+bw+25,ay,gold,3,0.8*strength);
+}
+for(let i=0;i<5;i++){
+const yy=68+36*i;
+line(gx,yy,ex,yy,faint,1,0.65);
+}
+for(let i=0;i<5;i++){
+const xx=gx+(ex-gx)*i/4;
+line(xx,50,xx,230,faint,1,0.65);
+}
+box(gx,mid-ry,ex-gx,2*ry,aqua,0.08);
+dash(gx,mid-ry,ex,mid-ry,aqua,1.5,0.8);
+dash(gx,mid+ry,ex,mid+ry,aqua,1.5,0.8);
+arrow(gx,235,gx,48,muted,1.5);
+arrow(gx,mid,611,mid,muted,1.5);
+mark(364,34,"ΔE",ink);
+mark(606,252,"τ",ink);
+for(let i=0;i<100;i++){
+const s=i/100, v=(i+1)/100, h=u*s, j=u*v;
+line(lerp(gx,ex,s),mid-scale*sigma*(p*cos(a*s)+q*cos(b*s)),lerp(gx,ex,v),mid-scale*sigma*(p*cos(a*v)+q*cos(b*v)),blue,1.4,0.26);
+line(lerp(gx,ex,h),mid-scale*sigma*(p*cos(a*h)+q*cos(b*h)),lerp(gx,ex,j),mid-scale*sigma*(p*cos(a*j)+q*cos(b*j)),blue,2.5,0.96);
+}
+dash(px,mid,px,py,gold,1.5,0.8);
+ring(gx,mid-scale*sigma*(p+q),4,ink,1.5,0.8);
+dot(px,py,5,gold);
+meter("当前偏离",delta,2,"nJ",gold);
+meter("均方根",rms,1,"nJ",aqua);

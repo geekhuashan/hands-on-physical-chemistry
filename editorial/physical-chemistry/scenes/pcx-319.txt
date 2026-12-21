@@ -1,0 +1,70 @@
+充电线里最低能量为何住不下？
+温度300 K
+温度150 K
+看铜线|沿铜线放大一组能量相同的态，金色标记从低能扫向高能，青色面积表示平均已占比例。|f=n/g
+数空位|看金点沿右侧曲线向右移动，能量越高空位越多，降温后曲线在化学势附近明显变陡。|f=\frac{1}{e^{(\varepsilon-\mu)/(k_BT)}+1}
+读终点|金点停在比化学势高零点零二五九电子伏特处，两种温度的占据比例可由按钮来回比较。|f_{300}\simeq0.269,\quad f_{150}\simeq0.119
+假设独立电子处于热平衡且化学势固定，放大框每格示意十个态，着色面积表示平均占据，三百开尔文终点约占二百六十九态。
+铜线中的态
+能量与占据
+扫描态的能量
+===画面===
+const u=ease(t,0,0.9),temp=k===0?300:150,thermal=8.617e-5*temp,span=0.0777,delta=lerp(-0.0259,0.0259,u),occ=1/(exp(delta/thermal)+1),px=lerp(374,602,(delta+span)/(2*span)),py=246-190*occ;
+box(20,18,274,264,ink,0.025,16);
+box(348,18,272,264,ink,0.025,16);
+box(67,119,62,163,muted,0.7,18);
+box(75,119,46,163,gold,0.65,12);
+line(86,145,86,277,gold,2,0.7);
+line(98,145,98,277,gold,2,0.7);
+line(110,145,110,277,gold,2,0.7);
+box(58,70,80,83,muted,1,13);
+frame(58,70,80,83,ink,2,0.65,13);
+box(73,35,50,43,ink,0.85,5);
+box(81,41,34,28,blue,0.25,3);
+line(85,45,85,64,gold,3);
+line(93,45,93,64,gold,3);
+line(101,45,101,64,gold,3);
+line(109,45,109,64,gold,3);
+ring(98,190,23,aqua,2,0.9);
+dash(120,179,163,80,aqua,1,0.55);
+dash(120,201,163,230,aqua,1,0.55);
+box(162,65,122,177,blue,0.07,8);
+frame(162,65,122,177,muted,2,0.8,8);
+for(let i=0;i<100;i++){
+const cx=171+10*(i-floor(i/10)*10),cy=81+14*floor(i/10),fraction=clip(100*occ-i);
+frame(cx,cy,8,11,faint,1,0.9,1);
+if(fraction>0){
+box(cx,cy,8*fraction,11,aqua,0.85,1);
+}
+}
+line(167,252,279,252,muted,2);
+line(167,248,167,256,muted,2);
+line(223,248,223,256,muted,2);
+line(279,248,279,256,muted,2);
+const scanx=167+112*(delta+0.0259)/0.0518;
+dot(scanx,252,4,gold);
+mark(223,272,"ε",ink);
+arrow(374,246,610,246,muted,2);
+arrow(374,246,374,39,muted,2);
+mark(608,270,"ε",ink);
+mark(359,39,"f",ink);
+mark(488,270,"μ",muted);
+dash(488,52,488,246,faint,1);
+dash(374,151,602,151,faint,1);
+for(let i=0;i<60;i++){
+const ea=-span+2*span*i/60,eb=-span+2*span*(i+1)/60,xa=374+228*i/60,xb=374+228*(i+1)/60,fa=1/(exp(ea/thermal)+1),fb=1/(exp(eb/thermal)+1),other=k===0?150:300,ga=1/(exp(ea/(8.617e-5*other))+1),gb=1/(exp(eb/(8.617e-5*other))+1);
+line(xa,246-190*ga,xb,246-190*gb,violet,2,0.35);
+line(xa,246-190*fa,xb,246-190*fb,blue,3);
+if(eb<=delta){
+line(xa,246-190*fa,xb,246-190*fb,aqua,4);
+}
+}
+const initial=1/(exp(-0.0259/thermal)+1),initialx=374+228*(-0.0259+span)/(2*span);
+ring(initialx,246-190*initial,5,aqua,2,0.6);
+dash(px,py,px,246,gold,1,0.65);
+dash(374,py,px,py,gold,1,0.65);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.3);
+arrow(px-13,py-10,px+13,py+10,gold,2,0.7);
+meter("平均已占",1000*occ,1,"态",aqua);
+meter("占据概率",occ,3,"",gold);

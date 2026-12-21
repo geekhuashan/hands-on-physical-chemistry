@@ -1,0 +1,31 @@
+多出的负斜率怎么变成正能量？
+沿曲线降温
+仍用两粒子模型，每粒加一格能量a。蓝线是ln Q，金线是ln Q′，粗短线是切线。向右拖动时温度降低，金线对β的斜率始终比蓝线少2a，两者各取负号后，新内能始终多2a。
+===画面===
+const b=0.4+1.6*t;
+const x=85+225*b;
+const q=2*log(1+exp(-b));
+const u=2/(1+exp(b));
+const y=110-32*q;
+const yp=110-32*(q-2*b);
+arrow(65,255,575,255,muted,2);
+arrow(85,265,85,28,muted,2);
+dash(85,110,565,110,faint,1);
+dash(x,255,x,y,faint,2);
+for(let i=0;i<60;i++){
+const b0=0.2+1.8*i/60;
+const b1=0.2+1.8*(i+1)/60;
+const q0=2*log(1+exp(-b0));
+const q1=2*log(1+exp(-b1));
+line(85+225*b0,110-32*q0,85+225*b1,110-32*q1,blue,3);
+line(85+225*b0,110-32*(q0-2*b0),85+225*b1,110-32*(q1-2*b1),gold,3);
+}
+line(x-26,y-26*32*u/225,x+26,y+26*32*u/225,blue,5);
+line(x-26,yp-26*32*(u+2)/225,x+26,yp+26*32*(u+2)/225,gold,5);
+dot(x,y,5,blue);
+dot(x,yp,5,gold);
+mark(601,255,"βa",muted);
+mark(49,25,"lnQ",muted);
+mark(61,110,"0",muted);
+meter("原内能",4.14*u,2,"10⁻²¹ J",blue);
+meter("新内能",4.14*(u+2),2,"10⁻²¹ J",gold);

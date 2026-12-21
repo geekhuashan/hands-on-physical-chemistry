@@ -1,0 +1,28 @@
+为什么越稀，S 越大？
+稀释十倍
+蓝色顶边示意成环只取一条链，青色方格示意连接要取两条，横竖两边都随 c 缩短。浓度减到十分之一，k₁c 剩十分之一，k₂c² 剩百分之一。两者一除，蓝边所代表的成环事件率也降低了，S 却从2升到20。
+===画面===
+const c=1-0.9*t
+const a=172*c
+const x=226
+const y=69
+box(x,y,a,a,aqua,0.25)
+frame(x,y,172,172,faint,2)
+for(let i=0;i<9;i++){
+const q=17.2*(i+1)
+if(q<a){
+line(x+q,y,x+q,y+a,aqua,1,0.6)
+line(x,y+q,x+a,y+q,aqua,1,0.6)
+}
+}
+line(x,y-8,x+a,y-8,blue,5)
+line(x-8,y,x-8,y+a,aqua,4)
+line(x+a,y,x+a,y+a,aqua,2)
+line(x,y+a,x+a,y+a,aqua,2)
+dash(x+a,y-12,x+a,246,muted,1,0.55)
+dash(211,y+a,402,y+a,muted,1,0.55)
+mark(217+a/2,36,"c",blue)
+mark(189,y+a/2,"c",aqua)
+mark(432,112,"c²",aqua)
+meter("成环事件率",20*c,1,"μmol/(L·s)",blue)
+meter("事件率比",2/c,1,"",aqua)

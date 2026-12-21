@@ -1,0 +1,30 @@
+为什么电位升高会拉低斜率？
+升高电位
+横向取同一小段电子物质的量。蓝线斜率是固定的化学项 μₑ，红箭头向下表示电学项使自由能增量减小。电位 φ 从 0.30 升到 1.50 伏，红箭头变长，金线斜率 μ̃ₑ 由正转负。
+===画面===
+const phi=lerp(0.30,1.50,t)
+const faraday=96485
+const chemical=0.60*faraday
+const electric=-faraday*phi
+const blueY=142-62*chemical/faraday
+const goldY=blueY-62*electric/faraday
+const x0=156
+const x1=523
+line(92,247,585,247,muted,1.5)
+line(92,247,92,48,muted,1.5)
+dash(92,142,559,142,faint,2)
+dash(x0,142,x0,247,muted,1)
+dash(x1,goldY,x1,247,muted,1)
+line(x0,142,x1,blueY,blue,3)
+line(x0,142,x1,goldY,gold,4)
+arrow(x1,blueY+4,x1,goldY-3,red,3)
+dot(x0,142,4,ink)
+dot(x1,blueY,4,blue)
+dot(x1,goldY,5,gold)
+mark(65,52,"G",ink)
+mark(600,248,"nₑ",ink)
+mark(404,blueY-12,"μₑ",blue)
+mark(558,goldY+2,"μ̃ₑ",gold)
+mark(558,blueY-21,"−",red)
+meter("电位",phi,2,"V",blue)
+meter("电学项",electric,0,"J/mol",red)

@@ -1,0 +1,119 @@
+---
+title: "冰箱降几度能多留住多少？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-562"
+summary: "同一瓶果汁放在冰箱与厨房台面，温差看似不大，某些成分的损失速度却会拉开。"
+tags: ["生活里的物理化学"]
+---
+
+两只冰凉的小瓶并排压住白卡，瓶底各留下一圈水印。同一批果汁，同样的装量、瓶内空气和光照，一瓶恒温八度，一瓶恒温四度。第五天，八度瓶的色素刚好剩八成，四度瓶还没到线。
+
+如果只降到六度，能换来多少时间？用手指在白卡上点个位置，猜猜它会在第几天碰到八成线。
+
+<Experiment name="pcx-562" revision="0c274f2422a3ab9c" />
+
+拖动冷藏时间滑杆，在四度和六度之间切换，灰线始终代表八度。两瓶从同一色深起步，瓶色加深只作示意，右图才追踪色素剩余比例。先看同一天青线比灰线高多少，再沿八成横线看交点隔了几天。同一时刻比余量，同一余量比时间，这两种读法会在算式里接上。
+
+## 瓶里掉的是一截，还是一成
+
+把第五天切成许多短片。一级损失的假设是，等长的短片里，现有色素损失的比例近似相同。要写清瓶里还剩多少怎样决定眼下掉多少，就让短片缩到一瞬。
+
+$$
+\frac{dC}{dt}=-kC
+$$
+
+<StepFigure name="pcx-562-1" revision="3683c064dab1d2f3" />
+
+$C$是浓度，单位为毫克每升，$t$以天计。短片里的浓度差除以片长，取极限便是曲线的切线斜率。$k$以每天计，负号表示浓度下降。瓶里越空，同样短的一片掉得越少。
+
+## 温度计每动一格，速率变多少
+
+分子的能量有高有低。降温后，能跨过反应能垒的分子通常更少。同一条反应路径上，若这几度内活化能和前因子近似恒定，就能用温度算出$k$。
+
+$$
+k=A\exp\left(-\frac{E_a}{RT}\right)
+$$
+
+<StepFigure name="pcx-562-2" revision="518a3aed7c6a3fc9" />
+
+$A$和$k$同单位，包含碰撞和取向等因素。活化能$E_a$以焦耳每摩尔计，气体常数$R$为$8.314\ \mathrm{J\,mol^{-1}\,K^{-1}}$。摄氏读数加273.15才是开尔文温度$T$，指数里的单位随之约尽。
+
+要比较降温前后的倍数，先对两边取自然对数，把乘积拆成和。$k$和$A$都取同一单位下的数值。
+
+$$
+\ln k=\ln A-\frac{E_a}{RT}
+$$
+
+<small className="pc-formula-note">给两边都取对数，相乘的两块就拆开相加，指数里那一截带着负号落下来。</small>
+
+换单位只会给对数曲线添一个常数。沿曲线把温差缩到很小，纵向变化除以温差趋近切线斜率，每开尔文的变化就能读出来。
+
+$$
+\frac{d\ln k}{dT}=\frac{E_a}{RT^2}
+$$
+
+<StepFigure name="pcx-562-3" revision="ca3345f4608fee39" />
+
+$1/T$的导数带负号，和原来的负号相消。活化能为正时，升温会加快损失，但斜率随温度变，两格温差不能随便加倍。
+
+## 四度要把沿途的小变化加起来
+
+把温区切成窄条，每条用斜率乘带方向的温差。切得越来越细，加总就得到两端的对数差。令$u=\ln k$，下标1和2分别指降温前后。
+
+$$
+\int_{\ln k_1}^{\ln k_2}du=\frac{E_a}{R}\int_{T_1}^{T_2}\frac{dT}{T^2}
+$$
+
+<StepFigure name="pcx-562-4" revision="45e76e4dd1c596ce" />
+
+左边的小差首尾相接，只剩末值减初值，等于速率比的对数。右边用$-1/T$的端点差结账。
+
+$$
+\ln\frac{k_2}{k_1}=\frac{E_a}{R}\left(\frac{1}{T_1}-\frac{1}{T_2}\right)
+$$
+
+<small className="pc-formula-note">末速率常数与初速率常数之比的对数，等于初温倒数减末温倒数，再乘活化能与气体常数之比。</small>
+
+假设$E_a$为50000焦耳每摩尔，八度和四度分别是281.15和277.15开尔文。真实果汁的活化能得靠测量。
+
+$$
+\ln\frac{k_2}{k_1}=\frac{50000}{8.314}\left(\frac{1}{281.15}-\frac{1}{277.15}\right)\approx-0.309
+$$
+
+<StepFigure name="pcx-562-5" revision="96a3c658192488fb" />
+
+降温后倒数变大，括号果然为负。取指数还原倍数，四度的$k$约为八度的0.734，低了约27%。
+
+<figure className="pc-model not-prose"><fieldset><legend>把温度从 25 ℃ 调到多少</legend><div className="pc-choices"><label><input name="pc-11-8" className="pc-choice-0" type="radio" value="0" defaultChecked />25 ℃</label><label><input name="pc-11-8" className="pc-choice-1" type="radio" value="1" />15 ℃</label><label><input name="pc-11-8" className="pc-choice-2" type="radio" value="2" />5 ℃</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">速率常数相对初值 <strong>100 %</strong></span><span className="pc-now pc-now-1">速率常数相对初值 <strong>49.7 %</strong></span><span className="pc-now pc-now-2">速率常数相对初值 <strong>23.4 %</strong></span></div><div className="pc-row pc-row-0"><span>25 ℃</span><span><b style={{width:"100.000%"}} /></span><span>100 %</span></div><div className="pc-row pc-row-1"><span>15 ℃</span><span><b style={{width:"49.700%"}} /></span><span>49.7 %</span></div><div className="pc-row pc-row-2"><span>5 ℃</span><span><b style={{width:"23.400%"}} /></span><span>23.4 %</span></div><figcaption>取活化能每摩尔 50 千焦，指前因子视为常数，代入阿伦尼乌斯方程。结果描述单一反应的速率常数。</figcaption></figure>
+
+## 少掉27%，能多等几天
+
+每一小片都用当时的浓度去除浓度变化，累加这些相对变化，就得到剩余比例的自然对数，等于$-kt$。取指数可读出余量，反过来取对数可求到线时间。
+
+$$
+\frac{C}{C_0}=e^{-kt},\qquad t=\frac{-\ln f}{k}
+$$
+
+<StepFigure name="pcx-562-6" revision="18441e0e8c736157" />
+
+$C_0$是初始浓度，$f$是无量纲的阈值比例，这里取0.8。$\ln f$为负，取反后除以每天的速率，得到正的天数。两瓶到同一条线，分子相同，时间比便是速率比的倒数。
+
+$$
+\frac{t_2}{t_1}=\frac{k_1}{k_2}\approx\frac{1}{0.734}\approx1.36
+$$
+
+<small className="pc-formula-note">两瓶到同一条余量线，要走的对数落差一样，冷瓶每天下降得慢，天数就按倒过来的倍数拉长。</small>
+
+八度五天到线，四度约6.8天，多1.8天。换成六度，把279.15开尔文代入，时间约为原来的1.17倍，约5.8天。若放在反复回暖的冰箱门边，$k$会随时间变，恒温算出的天数就得重估。氧气和光照也可能改变主导路径，色素到线的时间无法判定微生物安全。
+
+擦掉白卡上的水印，把它竖到瓶后。模型里，第五天八度瓶刚到八成，四度瓶仍留着更多色素。手指在卡上挪过的那1.8天，就是它走完这段余量要花的时间。
+
+<small>生活里的物理化学　·　562　·　[知识树 · 阿伦尼乌斯温度关系](/topics/physical-chemistry#s-11.7)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§11.7「温度对反应速率的影响」，第 191–197 页</summary>
+
+本节从升温常使反应加快的经验入手，再用式（11.63）的 k=Aexp(−E<sub>a</sub>/RT)定量描述有限温区。取对数后，以 ln k 对1/T 作图可求指前因子 A 和活化能 E<sub>a</sub>，前提是参数在该范围近似不变。随后比较不同的速率温度曲线，说明酶失活、吸附和放热反馈会改变趋势。最后比较竞争路径的活化能差，温度改变的既有总速率，也有产物选择性。
+
+</details>

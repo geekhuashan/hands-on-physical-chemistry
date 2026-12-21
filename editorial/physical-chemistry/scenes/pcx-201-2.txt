@@ -1,0 +1,35 @@
+三种物质为何只记两笔？
+挪动反应分界
+图中假设每格代表1毫摩尔。金色碳酸钙向右多铺一格，上排紫色氧化钙和下排蓝色二氧化碳就各让出一格。两排的总宽始终是5格和4格。三种物质的量能沿同一个反应方向改写，所以从S里扣掉一个R。
+===画面===
+const carbonate=2+t
+const oxide=5-carbonate
+const gas=4-carbonate
+const left=138
+const unit=80
+const split=left+unit*carbonate
+const calciumEnd=left+5*unit
+const carbonEnd=left+4*unit
+box(left,79,unit*carbonate,132,gold,0.42)
+box(split,79,unit*oxide,66,violet,0.34)
+box(split,145,unit*gas,66,blue,0.27)
+for(let i=1;i<5;i++){
+const x=left+i*unit
+dash(x,79,x,i<4?211:145,muted,1,0.48)
+}
+frame(left,79,5*unit,66,ink,2)
+frame(left,145,4*unit,66,ink,2)
+line(split,79,split,211,gold,3)
+line(left,64,left,74,muted,2)
+line(calciumEnd,64,calciumEnd,74,muted,2)
+line(left,64,calciumEnd,64,muted,2)
+line(left,217,left,227,muted,2)
+line(carbonEnd,217,carbonEnd,227,muted,2)
+line(left,227,carbonEnd,227,muted,2)
+mark(338,42,"Ca",ink)
+mark(298,251,"C",ink)
+mark(103,144,"n₁",ink)
+mark(569,112,"n₂",violet)
+mark(489,178,"n₃",blue)
+meter("氧化钙",oxide,2,"mmol",violet)
+meter("二氧化碳",gas,2,"mmol",blue)

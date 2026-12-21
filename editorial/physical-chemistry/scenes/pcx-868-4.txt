@@ -1,0 +1,35 @@
+同样除一下，为什么一高一低？
+调节交叉能量
+矩形的宽是1±S，填色面积表示分子绝对值，高就是能量绝对值。青色标出S，同相加宽到1.4，反相收窄到0.6。β为−9电子伏特时，左边用25除以1.4，右边用7除以0.6，再给两档带回负号。
+===画面===
+const beta = -9+t
+const overlap = 0.4
+const plus = (-16+beta)/(1+overlap)
+const minus = (-16-beta)/(1-overlap)
+const base = 220
+const unit = 140
+const extra = unit*overlap
+const plusHeight = -plus*8
+const minusHeight = -minus*8
+const plusTop = base-plusHeight
+const minusTop = base-minusHeight
+const left = 93
+const right = 417
+box(left,plusTop,unit,plusHeight,blue,0.25)
+box(left+unit,plusTop,extra,plusHeight,aqua,0.42)
+box(right,minusTop,unit-extra,minusHeight,violet,0.30)
+frame(left,plusTop,unit+extra,plusHeight,blue,2)
+frame(right,minusTop,unit-extra,minusHeight,violet,2)
+dash(right+unit-extra,minusTop,right+unit,minusTop,aqua,2)
+dash(right+unit,minusTop,right+unit,base,aqua,2)
+dash(right+unit-extra,base,right+unit,base,aqua,2)
+line(left,240,left+unit,240,muted,2)
+line(left+unit,240,left+unit+extra,240,aqua,3)
+line(right+unit-extra,240,right+unit,240,aqua,3)
+mark(left+unit/2,262,"1",ink)
+mark(left+unit+extra/2,262,"S",aqua)
+mark(right+unit-extra/2,262,"S",aqua)
+mark(left-37,plusTop+plusHeight/2,"E₊",blue)
+mark(right-37,minusTop+minusHeight/2,"E₋",violet)
+meter("同相能量",plus,2,"eV",blue)
+meter("反相能量",minus,2,"eV",violet)

@@ -1,0 +1,28 @@
+分母里的加一从哪来？
+加大分压
+等式右边的两项都含有θₐ，除去这个公因子后，蓝段代表Kₐpₐ，灰段代表1。蓝段占全框的比例就是θₐ。分压达到10帕时，Kₐpₐ等于1，两段等宽，占位比例恰好为一半。
+===画面===
+const p=2+16*t
+const x=0.10*p
+const theta=x/(1+x)
+const left=90
+const width=460
+const join=left+width*theta
+box(left,101,join-left,84,blue,0.27)
+box(join,101,left+width-join,84,faint)
+frame(left,101,width,84,ink,2)
+line(join,101,join,185,blue,3)
+for(let i=0;i<10;i++){
+const y=111+7*i
+line(left+4,y,join-4,y,blue,1,0.32)
+line(join+4,y,left+width-4,y,muted,1,0.30)
+}
+mark((left+join)/2,74,"Kₐpₐ",blue)
+mark((join+left+width)/2,74,"1",muted)
+line(left,214,join,214,blue,3)
+line(left,205,left,223,blue,2)
+line(join,205,join,223,blue,2)
+dash(join,188,join,204,blue,1)
+mark((left+join)/2,246,"θₐ",blue)
+meter("板边分压",p,1,"Pa",blue)
+meter("占位比例",theta,2,"1",blue)

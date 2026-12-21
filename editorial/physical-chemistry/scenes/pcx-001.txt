@@ -1,0 +1,70 @@
+针筒压小一半，分子会更有劲吗？
+初容20 mL
+初容40 mL
+推活塞|看金色活塞向左推进，蓝色空气占据的长度缩短，同一批示意粒子始终留在筒内。|\frac{V}{V_0}:1\to\frac12
+看撞壁|等温时速率分布不变，筒内路程缩短，粒子撞壁更勤，右侧金点沿蓝线上移。|p=\frac{C}{V},\quad C=2.0\,\mathrm{J}
+算动能|把金点的压强与体积相乘得二焦耳，再乘三、除以两倍分子数，得到平均平动能。|\langle E_k\rangle=\frac{3C}{2N}\approx6.1\times10^{-21}\,\mathrm{J}
+假设同一份空气始终等温且不漏气，初态二十毫升对应绝对压强一百千帕，十二颗粒子仅为示意，运动刻意放慢。
+封口针筒
+等温压缩轨迹
+慢慢推入活塞
+===画面===
+const u=ease(t,0,0.9), V0=k===0?20:40, V=V0*(1-0.5*u), p=2000/V;
+const wall=75, piston=wall+4.5*V, initial=wall+4.5*V0, gx=380+5.3*V, gy=260-p;
+const travel=80*t*(1/(4.5*V0-12)+4/(4.5*V0*(1-0.5*ease(t/4,0,0.9))-12)+2/(4.5*V0*(1-0.5*ease(t/2,0,0.9))-12)+4/(4.5*V0*(1-0.5*ease(3*t/4,0,0.9))-12)+1/(4.5*V-12)), phase=travel-floor(travel), pulse=pow(max(0,1-abs(phase-0.5)*18),2);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(75,82,180,136,blue,0.04,4);
+box(75,82,piston-75,136,blue,0.16,3);
+frame(68,76,194,148,ink,2,0.85,6);
+box(49,135,19,30,muted,0.7,3);
+frame(42,130,12,40,ink,2,1,3);
+line(47,135,47,165,gold,4);
+line(75,83,75,217,ink,3);
+dash(initial,88,initial,212,muted,1,0.55);
+for(let i=0;i<9;i++){
+const sx=75+i*22.5;
+line(sx,76,sx,67-i%2*5,muted,1.5);
+}
+for(let i=0;i<11;i++){
+const seed=i*0.61803398875, q=seed-floor(seed), a=travel+q, b=a-floor(a), xx=75+6+(piston-87)*(1-abs(2*b-1)), yy=98+(i%4)*33, dir=b<0.5?1:-1;
+line(xx-dir*7,yy,xx,yy,aqua,1.5,0.4);
+dot(xx,yy,3.2,aqua,0.9);
+}
+const hx=75+6+(piston-87)*(1-abs(2*phase-1));
+line(81,150,piston-6,150,aqua,1,0.18);
+dot(hx,150,4.8,gold);
+arrow(hx,150,hx+(phase<0.5?12:-12),150,gold,2,0.9);
+line(piston,88,piston,212,gold,3+3*pulse,0.25+0.65*pulse);
+box(piston-4,80,8,140,muted,1,2);
+line(piston-1,85,piston-1,215,gold,2);
+box(piston+4,144,280-piston,12,ink,0.9,3);
+line(280,124,280,176,ink,5);
+arrow(min(274,piston+29),241,min(274,piston+29)-20,241,gold,3);
+for(let i=0;i<4;i++){
+const yy=110+i*27;
+arrow(piston-17,yy,piston-7,yy,aqua,1.5,0.3+0.5*u);
+}
+for(let i=0;i<4;i++){
+const xx=380+53*(i+1);
+line(xx,40,xx,260,faint,1,0.35);
+line(380,260-50*(i+1),604,260-50*(i+1),faint,1,0.35);
+}
+arrow(380,260,607,260,muted,2);
+arrow(380,260,380,35,muted,2);
+mark(609,277,"V",ink);
+mark(365,38,"p",ink);
+for(let i=0;i<60;i++){
+const va=10+30*i/60, vb=10+30*(i+1)/60;
+line(380+5.3*va,260-2000/va,380+5.3*vb,260-2000/vb,blue,2,0.65);
+const vc=V0+(V-V0)*i/60, vd=V0+(V-V0)*(i+1)/60;
+line(380+5.3*vc,260-2000/vc,380+5.3*vd,260-2000/vd,gold,3,0.95);
+}
+dash(gx,gy,gx,260,gold,1,0.6);
+dash(380,gy,gx,gy,gold,1,0.6);
+ring(380+5.3*V0,260-2000/V0,5,ink,2,0.8);
+dot(gx,gy,5,gold);
+const vahead=max(10,V-2), xahead=380+5.3*vahead, yahead=260-2000/vahead;
+arrow(gx,gy,xahead,yahead,gold,2,0.85);
+meter("体积",V,1,"mL",blue);
+meter("绝对压强",p,0,"kPa",gold);

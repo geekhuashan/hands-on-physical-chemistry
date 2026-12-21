@@ -1,0 +1,38 @@
+加水后，氯离子活度怎么算？
+加水稀释
+这是示意稀释，杯里的氯离子数固定。水从100克加到200克，蓝刻度bᵢ从0.020降到0.010摩尔每千克。除以同单位的b°后，取蓝刻度的八成，就得到金刻度aᵢ。
+===画面===
+const water=100+100*t
+const bi=2/water
+const ai=0.8*bi
+const surface=231-0.86*water
+const blueY=231-8000*bi
+const goldY=231-8000*ai
+box(67,surface,207,231-surface,blue,0.12,3)
+line(66,47,66,222,ink,2)
+arc(76,221,10,pi/2,pi,ink,2)
+line(76,231,265,231,ink,2)
+arc(265,221,10,0,pi/2,ink,2)
+line(275,47,275,222,ink,2)
+oval(170,surface,103,7,blue,0.17)
+for(let i=0;i<8;i++){
+const x=89+49*(i-4*floor(i/4))
+const y=surface+(231-surface)*(0.30+0.40*floor(i/4))
+dot(x,y,9,aqua)
+line(x-4,y,x+4,y,ink,1.4)
+}
+arrow(295,154,345,154,muted,2)
+mark(320,123,"b°",ink)
+line(462,66,462,231,muted,2)
+for(let i=0;i<9;i++){
+line(455,231-20*i,469,231-20*i,faint,2)
+}
+dash(402,blueY,462,blueY,blue,1.5)
+dash(462,goldY,523,goldY,gold,1.5)
+line(462,blueY,462,goldY,red,3,0.65)
+dot(462,blueY,5,blue)
+dot(462,goldY,5,gold)
+mark(384,blueY,"bᵢ",blue)
+mark(544,goldY,"aᵢ",gold)
+meter("氯离子浓度",bi,3,"mol/kg",blue)
+meter("氯离子活度",ai,3,"",gold)

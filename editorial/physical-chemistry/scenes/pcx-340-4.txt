@@ -1,0 +1,33 @@
+升温后，斜率为何反而变小？
+沿曲线升温
+金点沿ln qᵣ曲线右移，金色切线渐渐放平，斜率从1/300降到1/600。式中T²乘上这个1/T，还剩一个T。同一摩尔乘Nkᵦ约8.314 J/K，转动能仍从约2.49千焦增到4.99千焦。
+===画面===
+const T=300+300*t;
+const q=T/3;
+const slope=1/T;
+const X=85+(T-250)*1.2;
+const Y=245-180*(log(q)-4.3);
+const dx=48;
+const dy=180*slope*dx/1.2;
+line(65,245,585,245,muted,2);
+arrow(65,245,65,40,muted,2);
+mark(603,262,"T",ink);
+mark(48,25,"lnq",blue);
+dash(65,Y,X,Y,faint,1);
+dash(X,245,X,Y,faint,1);
+for(let i=0;i<80;i++){
+const a=250+400*i/80;
+const b=250+400*(i+1)/80;
+const ya=245-180*(log(a/3)-4.3);
+const yb=245-180*(log(b/3)-4.3);
+line(85+(a-250)*1.2,ya,85+(b-250)*1.2,yb,blue,3);
+}
+line(X-dx,Y+dy,X+dx,Y-dy,gold,3);
+line(X,Y,X+dx,Y,aqua,2);
+line(X+dx,Y,X+dx,Y-dy,aqua,2);
+dot(X,Y,6,gold);
+mark(X-20,Y-27,"1/T",gold);
+mark(79,266,"250",muted);
+mark(565,266,"650",muted);
+meter("切线斜率",slope,5,"K⁻¹",gold);
+meter("转动能",8.314*T/1000,2,"kJ",blue);

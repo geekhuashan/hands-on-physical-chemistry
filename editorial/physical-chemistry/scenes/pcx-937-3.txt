@@ -1,0 +1,35 @@
+升温和加压各让活塞走哪边？
+增大温压差
+理想气体示意中，青缸保持压力，升温 9 K，活塞外移，体积增 0.30 mL，对应 Vₜ＝V/T。紫缸保持温度，加压 3 kPa，活塞内移，体积约减 0.29 mL。这个反向变化让起点的 Vₚ＝−V/p 带负号。
+===画面===
+const temp=300+9*t
+const pressure=100+3*t
+const warmV=10*temp/300
+const coolV=100*10/pressure
+const warmY=104-100*(warmV-10)
+const coolY=104-100*(coolV-10)
+line(100,240,540,240,ink,3)
+dash(111,104,529,104,muted,2)
+mark(320,82,"V₀",muted)
+mark(236,31,"dT",aqua)
+mark(404,31,"dp",violet)
+for(let i=0;i<2;i++){
+const x=158+168*i
+const piston=i==0?warmY:coolY
+const tint=i==0?aqua:violet
+box(x+2,piston,152,238-piston,tint,0.13)
+frame(x,61,156,179,ink,2,1,6)
+box(x+3,piston-4,150,8,ink,1,2)
+for(let j=0;j<24;j++){
+const col=j-6*floor(j/6)
+const row=floor(j/6)
+const phase=2*pi*t*(i==0?2.6+0.08*t:2.6)+j*2.4
+const px=x+17+24*col+5*sin(phase)
+const py=piston+((row+0.5)/4)*(237-piston)+4*cos(phase*1.4)
+dot(px,py,2.6,tint,0.85)
+}
+}
+arrow(137,105,137,warmY-12,aqua,3)
+arrow(503,103,503,coolY+12,red,3)
+meter("等压体积",warmV,2,"mL",aqua)
+meter("等温体积",coolV,2,"mL",violet)

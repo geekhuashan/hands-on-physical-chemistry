@@ -1,0 +1,75 @@
+把瓶中水冷到零下，结冰能降多少自由能？
+零下2度
+零下4度
+冷水仍流|沿着瓶里探头看温度下降，蓝色水面仍在轻晃，先从熔点量出水冷了多少。|\Delta T=T_f-T
+量出间距|从两线交点往左看，蓝色液水线比青色冰线升得快，竖线量出两相的化学势差。|\mu_l-\mu_s\simeq22\,\mathrm{J\,mol^{-1}\,K^{-1}}\,\Delta T
+换算降幅|把金色竖线量出的每摩尔差值乘上结冰的摩尔数，再加负号，得到整瓶结冰的自由能变化。|\Delta G\simeq-n(\mu_l-\mu_s)
+近一大气压下假设十八克纯水同温结冰并略去界面贡献，零下两度时自由能约降四十四焦耳，瓶中液态水为示意。
+探头与过冷水
+两相化学势
+逐渐冷却
+===画面===
+const u=ease(t,0,0.94), drop=(k==0?2:4)*u, energy=-22*drop;
+const crossX=588, crossY=222, px=crossX-52*drop;
+const liquidY=crossY-34*drop, iceY=crossY-34*41/63*drop;
+const wave=sin(6*pi*u)*3, probeY=124+66*u;
+line(321,36,321,264,faint,1,0.55);
+oval(155,258,89,9,faint,0.46);
+box(82,89,144,161,blue,0.09,23);
+box(124,63,60,42,blue,0.12,8);
+box(91,130+abs(wave),126,111-abs(wave),blue,0.27,16);
+box(99,149,110,86,blue,0.14,12);
+for(let i=0;i<24;i++){
+const a=i/24, b=(i+1)/24, ya=130+wave*sin(2*pi*a), yb=130+wave*sin(2*pi*b);
+line(91+126*a,ya,91+126*b,yb,aqua,2,0.85);
+}
+line(124,62,124,78,muted,2);
+line(184,62,184,78,muted,2);
+line(124,78,97,94,muted,2);
+line(184,78,211,94,muted,2);
+line(97,94,87,108,muted,2);
+line(211,94,221,108,muted,2);
+line(87,108,87,222,muted,2);
+line(221,108,221,222,muted,2);
+arc(107,222,20,pi*0.5,pi,muted,2);
+arc(201,222,20,0,pi*0.5,muted,2);
+line(107,242,201,242,muted,2);
+line(98,105,98,122,ink,2,0.45);
+line(208,157,208,219,aqua,1,0.42);
+box(116,48,76,16,muted,0.78,4);
+for(let i=0;i<9;i++){
+line(124+i*7,52,124+i*7,60,ink,1,0.26);
+}
+line(154,35,154,178,ink,3,0.75);
+box(147,110,14,91,ink,0.85,7);
+box(151,116,6,79,faint,0.95,3);
+box(152,probeY,4,196-probeY,gold,0.96,2);
+dot(154,194,4,gold);
+for(let i=0;i<5;i++){
+const tickY=125+15*i;
+line(163,tickY,170,tickY,ink,1,0.62);
+}
+arrow(74,177,47-5*u,177,aqua,2,0.24+0.52*u);
+arrow(234,177,261+5*u,177,aqua,2,0.24+0.52*u);
+for(let i=0;i<5;i++){
+const gx=crossX-52*i;
+line(gx,58,gx,244,faint,1,0.35);
+}
+arrow(370,244,603,244,muted,2);
+arrow(370,244,370,43,muted,2);
+mark(610,263,"T",ink);
+mark(369,29,"μ",ink);
+line(380,86,crossX,crossY,blue,2,0.45);
+line(380,222-136*41/63,crossX,crossY,aqua,2,0.45);
+line(crossX,crossY,px,liquidY,blue,3);
+line(crossX,crossY,px,iceY,aqua,3);
+dash(px,iceY,px,244,gold,1,0.65);
+dash(crossX,crossY,crossX,244,muted,1,0.8);
+ring(crossX,crossY,5,ink,1,0.8);
+if(drop>0.02){
+line(px,liquidY,px,iceY,gold,3);
+dot(px,liquidY,4,blue);
+dot(px,iceY,4,aqua);
+}
+meter("水温",-drop,1,"°C",blue);
+meter("自由能变",energy,1,"J",gold);

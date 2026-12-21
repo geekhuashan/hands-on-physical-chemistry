@@ -1,0 +1,27 @@
+一小段不变，整段也不变吗？
+沿温区移动
+蓝轨把正规模型的Gᴱ画成相对灰基准的高度。Sᴱ为零，轨道每过一小段温度都没有升降，合起来也就没有高度差。琥珀测尺从300滑到330开尔文，读到的始终是同一个A，600焦耳每摩尔。
+===画面===
+const T=300+30*t
+const A=600
+const x=113+414*t
+const z=230
+const y=z-0.18*A
+frame(75,y-7,490,14,blue,2,0.95,6)
+box(77,y-4,486,8,blue,0.18,4)
+line(81,z,559,z,muted,2)
+for(let i=0;i<11;i++){
+const u=113+41.4*i
+line(u,z-4,u,z+5,muted,1.5)
+dash(u,y+9,u,z-7,faint,1.5)
+}
+line(113,y+9,113,z,blue,1.5,0.55)
+line(527,y+9,527,z,blue,1.5,0.55)
+frame(x-11,y-15,22,29,gold,2.5,1,4)
+line(x,y+15,x,z,gold,3)
+line(x-8,z,x+8,z,gold,3)
+dot(x,y,4,gold)
+mark(x,87,"T",ink)
+mark(51,(z+y)/2,"A",blue)
+meter("水浴温度",T,1,"K",blue)
+meter("超额自由能",A,0,"J/mol",gold)

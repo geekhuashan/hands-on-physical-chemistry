@@ -1,0 +1,31 @@
+能量差缩小多少才住十倍？
+调高化学势
+蓝线标出零能量 ε₀，金线标出 μ，两线间的横距就是 Δ。温度固定在 100 纳开尔文，滑到中点时平均占据为 10，再滑到末端便是 100。这一段横距从约 1.32 缩到 0.137，单位都是 10⁻³¹ 焦耳。
+===画面===
+const thermal=1.380649e-30
+const target=pow(100,t)
+const gap=thermal*log(1+1/target)
+const mean=1/(exp(gap/thermal)-1)
+const zero=548
+const x=zero-480*gap/(thermal*log(2))
+const mid=(x+zero)/2
+arrow(45,206,604,206,muted,2)
+mark(603,230,"ε",muted)
+for(let i=0;i<10;i++){
+const tick=zero-48*i
+line(tick,201,tick,211,muted,1)
+}
+box(x,134,zero-x,47,gold,0.19)
+line(zero,122,zero,218,blue,3)
+line(x,89,x,205,gold,3)
+line(x,154,zero,154,gold,2)
+line(x,148,x,160,gold,2)
+line(zero,148,zero,160,blue,2)
+dash(mid,154,mid,105,muted,1)
+dot(x,206,5,gold)
+dot(zero,206,5,blue)
+mark(x,67,"μ",ink)
+mark(mid,88,"Δ",ink)
+mark(zero,243,"ε₀",blue)
+meter("能量差",gap/1e-31,gap<1e-31 ? 3 : 2,"10⁻³¹ J",blue)
+meter("平均占据",mean,1,"个",gold)

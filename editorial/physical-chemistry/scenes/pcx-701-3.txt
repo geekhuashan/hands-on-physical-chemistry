@@ -1,0 +1,29 @@
+换成平方米为何要平方？
+放大占地取样
+把氮分子的占地画成等面积的方片示意。金色横边和蓝色竖边换成米时，数值都乘以10⁻⁹。面积要把两边相乘，所以换算因子也相乘。拖到整块方片，0.162平方纳米就对应1.62×10⁻¹⁹平方米。
+===画面===
+const f=0.3+0.7*t
+const side=150*f
+const x=244
+const y=65
+const area=0.162*f*f
+frame(x,y,150,150,muted,2)
+box(x,y,side,side,aqua,0.23)
+for(let i=1;i<6;i++){
+const offset=25*i
+if(offset<side){
+line(x+offset,y,x+offset,y+side,aqua,1,0.6)
+line(x,y+offset,x+side,y+offset,aqua,1,0.6)
+}
+}
+line(x,y,x+side,y,gold,4)
+line(x,y,x,y+side,blue,4)
+line(x+side,y,x+side,y+side,aqua,2)
+line(x,y+side,x+side,y+side,aqua,2)
+dash(x+side,y-16,x+side,y-4,gold,1)
+dash(x-16,y+side,x-4,y+side,blue,1)
+mark(319,38,"ℓ",gold)
+mark(211,137,"ℓ",blue)
+mark(434,141,"aₘ",ink)
+meter("取样面积",area,3,"nm²",aqua)
+meter("换算面积",area*10,2,"×10⁻¹⁹ m²",blue)

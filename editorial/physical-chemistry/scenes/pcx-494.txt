@@ -1,0 +1,81 @@
+桶底划伤后，湿多久会耗掉多少锌？
+湿润10小时
+湿润20小时
+水漫划痕|蓝色水膜盖住桶底的划口，灰白锌层沿着金属把电子送往中央露出的铁面。|\mathrm{Zn}\to\mathrm{Zn}^{2+}+2e^-
+电荷累积|右侧金点沿恒定电流线右移，窄条扫过的面积逐段加起来，就是送往铁的电荷。|q=\int_0^T I_{\rm prot}(t)\,\mathrm{d}t
+折算耗锌|把累计电荷除以两倍法拉第常数再乘锌的摩尔质量，对照左侧锌层变薄的读数。|m_{\rm Zn}=\frac{65.38q}{2F}
+假设水膜始终连通且保护电流恒为一毫安，十小时送出三十六库仑，约耗锌十二点二毫克，锌层减薄幅度为放大示意。
+镀锌桶底
+电流与时间
+延长湿润时间
+===画面===
+const progress=ease(t,0,0.92), hours=k===0?10:20, elapsed=hours*progress, charge=3.6*elapsed, mass=65380*charge/(2*96485);
+const base=216, zincTop=188+22*elapsed/20, graphLeft=371, graphBase=241, graphTop=86, graphEnd=graphLeft+11*hours, graphNow=graphLeft+11*elapsed;
+box(0,0,640,300,faint);
+line(320,27,320,273,faint,1,0.55);
+box(48,100,226,116,blue,0.15,8);
+box(48,168,226,48,blue,0.13,3);
+line(49,101,273,101,aqua,2,0.82);
+line(57,105,105,105,aqua,1,0.34);
+line(211,105,264,105,aqua,1,0.34);
+box(37,63,13,154,muted,0.85,4);
+box(273,63,13,154,muted,0.85,4);
+box(37,base,249,39,muted,0.67,7);
+line(43,67,43,214,ink,2,0.5);
+line(279,67,279,214,ink,2,0.5);
+line(39,65,55,65,ink,3,0.72);
+line(268,65,284,65,ink,3,0.72);
+line(53,107,53,187,ink,3,0.64);
+line(270,107,270,187,ink,3,0.64);
+frame(54,188,88,28,ink,1,0.35,2);
+frame(181,188,88,28,ink,1,0.35,2);
+box(54,zincTop,88,base-zincTop,ink,0.85,2);
+box(181,zincTop,88,base-zincTop,ink,0.85,2);
+line(55,zincTop,141,zincTop,aqua,2,0.95);
+line(182,zincTop,268,zincTop,aqua,2,0.95);
+line(142,base,181,base,gold,3,0.95);
+line(147,base+4,155,base+1,ink,1,0.5);
+line(162,base+4,170,base+1,ink,1,0.5);
+arrow(95,zincTop-9,95,zincTop-40,aqua,2,0.75);
+arrow(228,zincTop-9,228,zincTop-40,aqua,2,0.75);
+arrow(119,136,146,154,blue,2,0.8);
+arrow(204,136,177,154,blue,2,0.8);
+arrow(161,161,161,205,blue,2,0.8);
+line(95,zincTop+2,95,237,gold,2,0.48);
+line(228,zincTop+2,228,237,gold,2,0.48);
+arrow(95,237,155,237,gold,2,0.78);
+arrow(228,237,168,237,gold,2,0.78);
+arrow(161,237,161,220,gold,2,0.78);
+for(let i=0;i<2;i++){
+const direction=1-2*i, source=95+133*i, phase=elapsed*0.58+i*0.42, cycle=phase-floor(phase), traveled=cycle*(237-zincTop+66+17);
+const electronX=source+direction*min(66,max(0,traveled-(237-zincTop))), electronY=min(237,zincTop+traveled)-max(0,traveled-(237-zincTop+66));
+dot(source+direction*6*cycle,zincTop-9-41*cycle,3.8,aqua,0.87);
+dot(electronX,electronY,3.4,gold,1);
+}
+for(let i=0;i<4;i++){
+const y=graphTop+i*(graphBase-graphTop)/4;
+line(graphLeft,y,601,y,faint,1,0.55);
+}
+arrow(graphLeft,graphBase,607,graphBase,muted,2);
+arrow(graphLeft,graphBase,graphLeft,52,muted,2);
+dash(graphEnd,graphTop,graphEnd,graphBase,violet,1.5,0.78);
+line(graphLeft,graphTop,graphEnd,graphTop,blue,2,0.72);
+if(graphNow>graphLeft){
+box(graphLeft,graphTop,graphNow-graphLeft,graphBase-graphTop,blue,0.23);
+line(graphLeft,graphTop,graphNow,graphTop,aqua,3,0.95);
+for(let i=0;i<20;i++){
+const slice=graphLeft+11*(i+1);
+if(slice<graphNow){
+line(slice,graphTop+3,slice,graphBase,aqua,1,0.22);
+}
+}
+const strip=min(8,graphNow-graphLeft);
+box(graphNow-strip,graphTop,strip,graphBase-graphTop,gold,0.36);
+}
+dash(graphNow,graphTop,graphNow,graphBase,gold,1.5,0.8);
+dot(graphNow,graphTop,5,gold);
+dot(graphNow,graphBase,3,gold);
+mark(357,47,"I",ink);
+mark(610,259,"t",ink);
+meter("耗锌量",mass,1,"mg",blue);
+meter("保护电荷",charge,1,"C",blue);

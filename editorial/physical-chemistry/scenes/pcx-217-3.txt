@@ -1,0 +1,31 @@
+平方出来的面积怎么除以x？
+减少锅中余量
+示意把右边长方形铺成和左边两块青绿正方形一样大的面积。方块边长是1−x，给出两份(1−x)²。右图用同一把尺定高为x，面积除以高就读出宽N₀/N。锅里剩1.00摩尔时，这个宽正好是2。
+===画面===
+const N=lerp(2,0.5,t)
+const r=2/N
+const b=2+r/2
+const x=2/(b+sqrt(b*b-4))
+const s=94*(1-x)
+const h=94*x
+const w=94*r
+const top=150-s/2
+const rightTop=150-h/2
+box(35,top,s,s,aqua,0.40)
+box(43+s,top,s,s,aqua,0.40)
+frame(35,top,s,s,aqua,2)
+frame(43+s,top,s,s,aqua,2)
+line(35,top,35+s,top,gold,3)
+line(43+s,top,43+2*s,top,gold,3)
+mark(39+s,top-23,"1−x",ink)
+arrow(54+2*s,150,211,150,muted,2)
+box(231,rightTop,w,h,aqua,0.40)
+frame(231,rightTop,w,h,aqua,2)
+line(231,rightTop,231,rightTop+h,gold,3)
+mark(215,rightTop-15,"x",ink)
+line(231,211,231+w,211,blue,2)
+line(231,205,231,217,blue,2)
+line(231+w,205,231+w,217,blue,2)
+mark(231+w/2,238,"N₀/N",ink)
+meter("锅中余量",N,2,"mol",gold)
+meter("液相分数",x,3,"1",blue)

@@ -1,0 +1,80 @@
+抛到一百枚，正面数会更稳吗？
+25枚硬币
+100枚硬币
+硬币入碟|硬币逐枚落入左右两碟，左碟收正面，公平硬币的平均正面数是总枚数的一半。|\langle K\rangle=N/2
+方差相加|每枚硬币偏离均值半枚，独立时交叉项平均为零，方差相加再开方，蓝点随之上升。|\sigma_K=\sqrt{N/4}
+换把尺子|把蓝点对应的标准差除以平均正面数，随总枚数增加，下图青线上的点反而下降。|\sigma_K/\langle K\rangle=1/\sqrt{N}
+假设每枚硬币公平且独立，落入双碟的是一轮示意，二十五枚时右侧的百分之二十来自多轮结果的标准差除以均值。
+正反双碟
+两种涨落
+逐枚抛币
+===画面===
+const total=k===0?25:100;
+const progress=1+(total-1)*clip(t/0.94);
+const count=floor(progress), flight=progress-count;
+const sigma=sqrt(count)/2, relative=100/sqrt(count);
+const plotX=390+210*(count-1)/99, endX=390+210*(total-1)/99;
+const ySigma=122-15*sigma, yRelative=253-0.77*relative;
+box(0,0,640,300,faint);
+box(23,87,268,164,faint,0.34,22);
+for(let dish=0;dish<2;dish++){
+const dishX=27+133*dish, tone=dish===0?aqua:violet;
+box(dishX,96,127,147,tone,0.11,23);
+frame(dishX,96,127,147,tone,2,0.8,23);
+frame(dishX+6,103,115,132,tone,1,0.34,19);
+arc(dishX+63.5,119,8,0,2*pi,tone,1.5,0.8);
+line(dishX+59,119,dishX+68,119,tone,1.5);
+if(dish===0){
+line(dishX+63.5,114.5,dishX+63.5,123.5,tone,1.5);
+}
+}
+for(let i=0;i<100;i++){
+if(i<count){
+const cycle=floor(i/11), step=i-11*cycle, face=step===0?0:step-2*floor(step/2);
+const half=floor(step/2), slot=face===0?6*cycle+half:5*cycle+half;
+const row=floor(slot/8), column=slot-8*row, coinX=42+133*face+14*column, coinY=140+14*row;
+const tone=face===0?aqua:violet;
+dot(coinX,coinY+1,6,tone,0.26);
+ring(coinX,coinY,5.7,tone,1.2,0.93);
+line(coinX-2.4,coinY,coinX+2.4,coinY,tone,1.1);
+if(face===0){
+line(coinX,coinY-2.4,coinX,coinY+2.4,tone,1.1);
+}
+}
+}
+const nextCycle=floor(count/11), nextStep=count-11*nextCycle, nextFace=nextStep-2*floor(nextStep/2);
+const nextSlot=nextFace===0?6*nextCycle+floor(nextStep/2):5*nextCycle+floor(nextStep/2);
+const nextRow=floor(nextSlot/8), nextX=42+133*nextFace+14*(nextSlot-8*nextRow), nextY=140+14*nextRow;
+oval(157,42,17,6,gold,0.21);
+arc(157,40,12,0,2*pi,gold,1.7,0.75);
+if(count<total){
+const flyX=lerp(157,nextX,flight), flyY=lerp(40,nextY,flight)-20*sin(pi*flight);
+const tilt=1.3+6*abs(cos(3*pi*flight));
+dash(flyX,flyY,nextX,nextY,gold,1,0.25);
+oval(flyX,flyY,8,tilt,gold);
+}
+line(320,30,320,269,faint,1,0.65);
+line(383,122,607,122,muted,1.3);
+line(383,122,383,39,muted,1.3);
+line(383,253,607,253,muted,1.3);
+line(383,253,383,169,muted,1.3);
+dash(endX,39,endX,253,muted,1,0.32);
+for(let j=0;j<99;j++){
+const n=1+j, next=n+1, x=390+210*j/99, xNext=390+210*(j+1)/99;
+const traced=next<=count;
+line(x,122-7.5*sqrt(n),xNext,122-7.5*sqrt(next),blue,traced?2.7:1.3,traced?1:0.28);
+line(x,253-77/sqrt(n),xNext,253-77/sqrt(next),aqua,traced?2.7:1.3,traced?1:0.28);
+}
+dash(plotX,ySigma,plotX,122,gold,1,0.67);
+dash(plotX,yRelative,plotX,253,gold,1,0.67);
+dash(383,ySigma,plotX,ySigma,blue,1,0.43);
+dash(383,yRelative,plotX,yRelative,aqua,1,0.43);
+ring(390,114.5,3.5,blue,1.3);
+ring(390,176,3.5,aqua,1.3);
+dot(plotX,ySigma,4.6,blue);
+dot(plotX,yRelative,4.6,gold);
+mark(363,48,"σ",blue);
+mark(363,176,"%",aqua);
+mark(606,272,"N",ink);
+meter("标准差",sigma,1,"枚",blue);
+meter("相对涨落",relative,1,"%",aqua);

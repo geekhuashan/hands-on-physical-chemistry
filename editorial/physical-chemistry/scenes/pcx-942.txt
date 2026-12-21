@@ -1,0 +1,70 @@
+对调两颗莓果，冰格多出一种摆法吗？
+两颗蓝莓
+蓝莓与树莓
+勺子选格|先看左边果子落在哪两格。按勺号计数，第一颗有四格可选，第二颗只能从余下三格里挑。|P(4,2)=4\times3=12
+对调叠图|跟着两颗果子的弧线看它们交换位置，右侧同一行的两张图占同一对格，再看颜色能否重合。|2!=2\times1=2
+按图计数|从上往下数右侧已经排完的各行，双色图每行留两张，同色图每行叠成一张。|12/2=6,\quad 6\times2=12
+假设四格各至多放一颗且忽略果子在格内的位置，两颗蓝莓演示到末尾时，十二张分派记录对应六种占位。
+四格冰盘
+六对占位
+拨动勺子摆果
+===画面===
+const progress=min(t/0.95,0.999999)*6, row=floor(progress), phase=progress-row;
+const a=row<3?0:row<5?1:2, b=row===0?2:row===1?1:row===2?3:row===3?3:row===4?2:3;
+const prevA=row<4?0:1, prevB=row===1?2:row===2?1:row===4?3:row===5?2:3;
+const travel=row===0?1:ease(phase,0,0.29), swap=ease(phase,0.40,0.81);
+const startA=lerp(prevB,a,travel), startB=lerp(prevA,b,travel);
+const xA=61+64*lerp(startA,b,swap), xB=61+64*lerp(startB,a,swap);
+const lift=sin(pi*travel), exchange=sin(pi*swap);
+const yA=166-57*exchange-53*lift, yB=166+56*exchange-25*lift;
+const berryB=k===0?blue:red;
+const second=phase>=0.83?1:0;
+box(0,0,640,300,faint);
+line(321,26,321,274,faint,1,0.65);
+box(22,112,270,115,muted,0.27,18);
+box(22,102,270,116,blue,0.24,18);
+frame(22,102,270,116,muted,2,0.9,18);
+line(38,226,275,226,muted,2,0.55);
+for(let i=0;i<4;i++){
+const x=33+64*i, selected=i===a||i===b;
+box(x,116,56,88,faint,0.68,11);
+box(x+3,131,50,69,aqua,0.16,9);
+frame(x,116,56,88,selected?aqua:muted,1.5,selected?0.85:0.55,11);
+line(x+8,141,x+48,141,aqua,1,0.55);
+line(x+8,187,x+16,187,ink,1,0.26);
+line(x+8,193,x+20,193,ink,1,0.26);
+}
+for(let j=0;j<20;j++){
+const u=j/20, v=(j+1)/20, ax=61+64*a, bx=61+64*b;
+line(lerp(ax,bx,u),166-57*sin(pi*u),lerp(ax,bx,v),166-57*sin(pi*v),gold,1.5,0.22+0.55*(u<swap?1:0));
+line(lerp(bx,ax,u),166+56*sin(pi*u),lerp(bx,ax,v),166+56*sin(pi*v),gold,1.5,0.22+0.55*(u<swap?1:0));
+}
+const motion=max(lift,exchange);
+line(xA-8,yA-5,xA-25,yA-24,muted,4,motion);
+line(xB+8,yB+5,xB+25,yB+24,muted,4,motion);
+oval(xA,yA,13,11,muted,motion);
+oval(xB,yB,13,11,muted,motion);
+dot(xA,yA,9,blue);
+dot(xB,yB,9,berryB);
+dot(xA-3,yA-3,2.2,ink,0.65);
+dot(xB-3,yB-3,2.2,ink,0.65);
+ring(xA+2,yA+2,3,faint,1,0.9);
+ring(xB+2,yB+2,3,k===0?faint:red,1,0.9);
+for(let j=0;j<6;j++){
+const y=45+42*j, p=j<3?0:j<5?1:2, q=j===0?2:j===1?1:j===2?3:j===3?3:j===4?2:3;
+const shown=j<row?1:j===row?travel:0, paired=j<row?1:j===row?swap:0;
+const offset=k===0?125*(1-paired):125, alpha=k===0?paired*(1-paired)*3:paired;
+box(351,y-16,267,32,j===row?gold:faint,j===row?0.12:0.3,7);
+dash(428,y,522,y,muted,1,0.3*shown);
+for(let i=0;i<4;i++){
+const x=370+16*i, other=x+offset, occupied=i===p||i===q;
+ring(x,y,5,muted,1,0.48);
+ring(x+125,y,5,muted,1,0.24);
+if(occupied){
+dot(x,y,5,i===p?blue:berryB,shown);
+dot(other,y,5,i===p?berryB:blue,alpha);
+}
+}
+}
+meter("分派记录",2*row+(travel>=1?1:0)+second,0,"张",blue);
+meter("不同摆法",k===0?row+(travel>=1?1:0):2*row+(travel>=1?1:0)+second,0,"种",blue);

@@ -1,0 +1,38 @@
+蓝白比取对数后怎么走？
+推进反应时间
+沿用十颗蓝珠起步的假设。紫线左端是起始蓝白比1比9的自然对数。横着每走一小时，紫线就升高kC乘一小时，也就是1。金点到约2.20小时碰到灰虚线时，蓝白各半，比值为1，对数为0。
+===画面===
+const C=1
+const rate=1
+const x0=0.10
+const start=log(x0/(C-x0))
+const end=-start/rate
+const hours=end*t
+const ratio=x0/(C-x0)*exp(rate*hours)
+const value=log(ratio)
+const left=106
+const step=199
+const zero=59
+const scale=75
+const base=zero-start*scale
+const px=left+step*hours
+const py=zero-scale*value
+dash(left,zero,570,zero,muted,1)
+dash(left,base,570,base,muted,1)
+arrow(left,246,584,246,muted,2)
+arrow(left,246,left,37,muted,2)
+line(left,base,left+step*end,zero,violet,3)
+for(let i=0;i<2;i++){
+const a=left+step*i
+const b=a+step
+const y=base-scale*i
+dash(a,y,b,y,blue,2,0.70)
+arrow(b,y,b,y-scale,aqua,2,0.85)
+}
+line(px,py,px,240,gold,1,0.60)
+dot(px,py,6,gold)
+mark(591,266,"t",muted)
+mark(61,31,"ln比",muted)
+mark(80,zero,"0",muted)
+meter("经过时间",hours,2,"h",gold)
+meter("比值对数",value,2,"",violet)

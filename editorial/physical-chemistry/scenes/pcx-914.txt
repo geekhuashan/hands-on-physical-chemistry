@@ -1,0 +1,78 @@
+磁场加倍，两组氢会隔多远？
+参照400MHz
+参照800MHz
+认出两组|从玻璃片上的透明凝胶取样，放大看蓝色碳旁的三个氢和靠红色氧的两个氢。|\nu_{\rm ref}\propto B_0
+扣掉屏蔽|看等长外场箭头末端的紫色反箭头，靠氧一组扣得较少，剩下的有效场更长。|B_{\rm eff}=B_0(1-\sigma)
+量出峰距|沿右图两条斜线追踪峰心，同一竖线上两点的频差随参照频率增大，换算后仍是二点四。|\Delta\nu=2.4\times10^{-6}\nu_{\rm ref}
+假设液态样品的平均屏蔽恒定，紫色反箭头已示意放大，参照到四百兆赫时，两峰中心相隔九百六十赫兹。
+凝胶里的乙醇
+峰心相对频率
+逐渐增强磁场
+===画面===
+const u=ease(t,0,0.93), ref=(k===0?400:800)*(0.5+0.5*u), gap=2.4*ref;
+const field=ref/800, shaft=70+104*field, shield=27*field, weak=12*field;
+const px=371, py=248, sx=0.278, sy=0.058, start=k===0?200:400;
+const cx=px+sx*ref, yA=py-sy*1.2*ref, yB=py-sy*3.6*ref;
+box(28,81,250,7,muted,0.33,3);
+line(35,82,271,82,ink,1,0.62);
+oval(113,74,58,9,aqua,0.25);
+oval(104,70,42,12,aqua,0.30);
+oval(99,65,24,13,aqua,0.25);
+arc(98,71,14,3.65,5.6,ink,2,0.64);
+box(185,27,76,16,muted,0.75,4);
+box(184,35,19,18,blue,0.68,4);
+line(190,30,247,30,ink,1,0.45);
+dot(194,56+9*(1-ease(t,0,0.22)),3,aqua,0.85);
+dash(130,78,148,107,aqua,1,0.52);
+oval(151,155,119,47,faint,0.22);
+line(99,156,159,156,muted,5);
+line(159,156,215,156,muted,5);
+line(215,156,243,132,muted,3,0.48);
+line(99,156,63,156,blue,3,0.73);
+line(99,156,83,124,blue,3,0.73);
+line(99,156,83,186,blue,3,0.73);
+line(159,156,165,122,aqua,3,0.73);
+line(159,156,165,189,aqua,3,0.73);
+dot(99,156,12,blue);
+dot(159,156,12,blue);
+dot(215,156,15,red);
+mark(215,156,"O",ink);
+dot(243,132,6,muted,0.72);
+dot(63,156,6,blue);
+dot(83,124,6,blue);
+dot(83,186,6,blue);
+dot(165,122,6,aqua);
+dot(165,189,6,aqua);
+ring(63,156,11,blue,1,0.67);
+ring(165,189,11,aqua,1,0.67);
+dash(63,169,63,223,blue,1,0.55);
+dash(165,200,165,248,aqua,1,0.48);
+arrow(64,226,64+shaft,226,muted,2,0.65);
+arrow(64,253,64+shaft,253,muted,2,0.65);
+arrow(64,233,64+shaft-shield,233,blue,3);
+arrow(64,260,64+shaft-weak,260,aqua,3);
+arrow(64+shaft,226,64+shaft-shield,226,violet,3);
+arrow(64+shaft,253,64+shaft-weak,253,violet,3);
+for(let i=0;i<4;i++){
+const gx=px+sx*200*(i+1), gy=py-sy*720*(i+1);
+line(gx,67,gx,py,faint,1,0.5);
+line(px,gy,597,gy,faint,1,0.5);
+}
+arrow(px,py,608,py,muted,2);
+arrow(px,py,px,60,muted,2);
+mark(370,42,"Δν",ink);
+mark(597,270,"ν₀",ink);
+line(px,py,px+sx*800,py-sy*960,blue,1,0.35);
+line(px,py,px+sx*800,py-sy*2880,aqua,1,0.35);
+line(px,py,cx,yA,blue,3);
+line(px,py,cx,yB,aqua,3);
+dash(px,yA,cx,yA,blue,1,0.55);
+dash(px,yB,cx,yB,aqua,1,0.55);
+dash(cx,yA,cx,py,muted,1,0.65);
+line(cx,yA,cx,yB,gold,2,0.82);
+ring(px+sx*start,py-sy*1.2*start,8,blue,1,0.7);
+ring(px+sx*start,py-sy*3.6*start,8,aqua,1,0.7);
+dot(cx,yA,4,blue);
+dot(cx,yB,4,aqua);
+meter("参照频率",ref,1,"MHz",blue);
+meter("两峰频差",gap,0,"Hz",blue);

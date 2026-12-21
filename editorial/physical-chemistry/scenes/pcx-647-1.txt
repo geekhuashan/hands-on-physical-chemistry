@@ -1,0 +1,44 @@
+酶扣住底物后有哪两个出口？
+延长观察时间
+示意取甲的常数。中央蓝槽扣着金色S，红箭头沿k₋₁把原来的S送回左上方，青箭头沿k₂把P送往右边。两支出口箭头随各自的累计比例伸长，两组圆点各以一个整点表示2%，不足一个整点时按面积显示。观察到0.6秒时约有10%已转化。无论走哪个出口，释放后酶槽都空了，可以再接下一粒。
+===画面===
+const u = 0.6*t
+const gone = 1-exp(-10*u)
+const back = 0.9*gone
+const made = 0.1*gone
+dash(279,116,198,66,muted,2)
+dash(357,150,468,150,muted,2)
+arrow(193,150,278,150,blue,3)
+if(gone>0){
+arrow(279,116,lerp(279,198,back/0.9),lerp(116,66,back/0.9),red,3)
+arrow(357,150,lerp(357,468,made/0.1),150,aqua,3)
+}
+arc(85,154,28,0,pi,blue,8)
+oval(137,150,13,10,gold)
+arc(319,154,28,0,pi,blue,8)
+oval(319,148,13,10,gold,1-gone)
+arc(85,70,28,0,pi,blue,8)
+oval(137,66,13,10,gold,gone)
+arc(506,154,28,0,pi,blue,8)
+oval(560,150,15,8,aqua,gone)
+for(let i=0;i<50;i++){
+const col = i-10*floor(i/10)
+const row = floor(i/10)
+const returned = clip(50*back-i)
+const produced = clip(50*made-i)
+if(returned>0){
+dot(37+13*col,205+15*row,4*sqrt(returned),red)
+}
+if(produced>0){
+dot(485+13*col,205+15*row,4*sqrt(produced),aqua)
+}
+}
+mark(137,31,"S",ink)
+mark(137,117,"S",ink)
+mark(235,183,"k₁",blue)
+mark(249,48,"k₋₁",red)
+mark(410,183,"k₂",aqua)
+mark(319,213,"ES",ink)
+mark(560,109,"P",aqua)
+meter("已松手",100*back,1,"%",red)
+meter("已转化",100*made,1,"%",aqua)

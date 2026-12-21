@@ -1,0 +1,40 @@
+细条为什么能拼出储能？
+切细应变小段
+青色细条用每段右端的应力估算功，红角就是多算的部分。示意中终点γ固定为0.10，细条从4根增到20根，估值从1559降到1309焦耳每立方米。红角继续缩小，便趋近底γ、高Gγ的三角形面积，也就是½Gγ²。
+===画面===
+const G=100*8.314*300;
+const gamma=0.10;
+const n=4+floor(16*t);
+const ds=gamma/n;
+const estimate=0.5*G*gamma*gamma*(1+1/n);
+const X=125;
+const Y=245;
+const W=390;
+const H=180;
+dash(X,Y-H,X+W,Y-H,muted,1);
+dash(X+W,Y,X+W,Y-H,muted,1);
+for(let i=0;i<20;i++){
+if(i<n){
+const x=X+W*i/n;
+const right=X+W*(i+1)/n;
+const height=H*(i+1)/n;
+box(x,Y-height,W/n,height,aqua,0.36);
+frame(x,Y-height,W/n,height,aqua,1);
+for(let j=0;j<4;j++){
+const q=(j+0.5)/4;
+const xx=x+W*q/n;
+line(xx,Y-height,xx,Y-H*(i+q)/n,red,2,0.85);
+}
+}
+}
+line(X,Y,X+W,Y-H,blue,3);
+arrow(X,Y,565,Y,muted,2);
+arrow(X,Y,X,35,muted,2);
+line(X,Y+13,X+W/n,Y+13,gold,2);
+mark(95,39,"σ",ink);
+mark(582,245,"s",ink);
+mark(X+W,271,"γ",ink);
+mark(X+W/n/2,276,"ds",gold);
+mark(552,65,"Gγ",blue);
+meter("细条宽度",ds,3,"",gold);
+meter("储能估值",estimate,0,"J/m³",aqua);

@@ -1,0 +1,73 @@
+追一颗油分子，步子减半能准多少？
+步长0.5ps
+步长0.25ps
+松手追珠|先看透明片间放大的金色示踪珠，从右侧静止释放，蓝色留影保留起点并记录向左的位移。|x_0=1,\quad v_0=0
+两头算力|金珠左移时拉回箭头逐渐缩短，先用旧力算位置，再把两端加速度平均来更新速度。|x'=x+vh-\frac12xh^2,\quad v'=v-\frac{x+x'}2h
+同刻比较|右图金点沿蓝线推进到一皮秒，旁边的红缝放大显示与青色精确轨迹的偏差，切换步长比较末端距离。|\epsilon_{0.5}\approx0.00905,\quad\epsilon_{0.25}\approx0.00221
+透明片与珠子为示意，假设单粒子满足加速度与位移反向成正比，角频率为每皮秒一弧度，粗步长首步读到零点八七五纳米。
+透明片间示踪珠
+位移与时间
+向前推进时间
+===画面===
+const h=k===0?0.5:0.25,N=k===0?2:4,u=ease(t,0,0.92),s=u,theta=acos(1-h*h/2),q=sqrt(1-h*h/4);
+const n=min(floor(s/h),N-1),d=s-n*h,xn=cos(n*theta),vn=-q*sin(n*theta);
+const x=xn+vn*d-xn*d*d/2,v=vn-(xn+x)*d/2,exact=cos(s),err=abs(x-exact);
+const bx=82+178*x,by=150,gx=370+228*s,gy=248-190*x,ey=248-190*exact;
+box(20,18,274,264,faint,0.12,16);
+box(32,52,250,17,blue,0.2,5);
+frame(32,52,250,17,ink,2,0.7,5);
+box(32,231,250,17,blue,0.2,5);
+frame(32,231,250,17,ink,2,0.7,5);
+box(38,73,238,154,blue,0.07,8);
+line(40,78,40,222,muted,2);
+line(276,78,276,222,muted,2);
+dash(82,88,82,215,muted,1,0.7);
+line(65,189,267,189,muted,1,0.65);
+for(let i=0;i<5;i++){
+const tx=82+44.5*i;
+line(tx,185,tx,193,muted,1);
+}
+for(let i=0;i<12;i++){
+const px=53+19*(i% 12),py=103+12*sin(i*2.1);
+dot(px,py,3,blue,0.35);
+dot(px,204+7*cos(i*1.7),3,blue,0.35);
+}
+ring(260,150,12,blue,2,0.65);
+dash(260,150,bx,150,blue,2,0.5);
+for(let i=0;i<16;i++){
+const st=s*i/15,nn=min(floor(st/h),N-1),dd=st-nn*h,xx=cos(nn*theta)-q*sin(nn*theta)*dd-cos(nn*theta)*dd*dd/2;
+dot(82+178*xx,150,2,blue,0.35);
+}
+arrow(bx,119,bx-48*x,119,aqua,3);
+arrow(bx,175,bx+55*v,175,gold,3,0.8);
+dot(bx,by,13,gold);
+dot(bx-4,by-4,4,ink,0.65);
+mark(82,211,"0",muted);
+mark(266,211,"x",muted);
+line(370,248,610,248,muted,2);
+line(370,248,370,37,muted,2);
+mark(610,269,"t",muted);
+mark(353,38,"x",muted);
+for(let i=0;i<5;i++){
+const ax=370+57*i;
+dash(ax,58,ax,248,faint,1,0.65);
+}
+for(let i=0;i<48;i++){
+const a=i/48,b=(i+1)/48,na=min(floor(a/h),N-1),nb=min(floor(b/h),N-1),da=a-na*h,db=b-nb*h;
+const xa=cos(na*theta)-q*sin(na*theta)*da-cos(na*theta)*da*da/2,xb=cos(nb*theta)-q*sin(nb*theta)*db-cos(nb*theta)*db*db/2;
+line(370+228*a,248-190*cos(a),370+228*b,248-190*cos(b),aqua,2,0.8);
+line(370+228*a,248-190*xa,370+228*b,248-190*xb,blue,2,a<=s?1:0.22);
+}
+for(let i=0;i<5;i++){
+if(i<=N){
+const ti=i*h,xi=cos(i*theta);
+ring(370+228*ti,248-190*xi,4,blue,1.5,ti<=s?1:0.3);
+}
+}
+dash(gx,gy,gx,248,muted,1,0.7);
+dash(370,gy,gx,gy,muted,1,0.5);
+line(gx+12,ey,gx+12,ey+12*(gy-ey),red,3); mark(543,222,"红缝放大12倍",red);
+ring(gx,ey,5,aqua,2);
+dot(gx,gy,5,gold);
+meter("位移",x,5,"nm",gold);
+meter("位置误差",err,5,"nm",red);

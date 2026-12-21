@@ -1,0 +1,33 @@
+倒数加一点，温度怎么读？
+再降外压
+矩形示意T乘1/T恒等于1。蓝虚线标出373.15开尔文时的边界，金边多出的高度对应式中减去负数后加上的倒数。面积固定，矩形长高就得收窄。外压从80.0降到70.0千帕时，宽度对应的水温从93.4降到89.8摄氏度。
+===画面===
+const p=80-10*t
+const u1=1/373.15
+const du=-8.314/40700*log(p/101.3)
+const u2=u1+du
+const T2=1/u2
+const w=453*T2/373.15
+const h=148*u2/u1
+const right=102+w
+const top=226-h
+box(102,top,w,h,aqua,0.2)
+for(let i=0;i<11;i++){
+const x=102+w*i/12+w/12
+line(x,top,x,226,aqua,1,0.55)
+}
+for(let i=0;i<4;i++){
+const y=top+h*(i+1)/5
+line(102,y,right,y,aqua,1,0.55)
+}
+box(102,top,w,78-top,gold,0.75)
+frame(102,top,w,h,ink,2)
+dash(102,78,555,78,blue,2)
+dash(555,78,555,226,blue,2)
+line(right,top,right,226,gold,3)
+line(102,top,right,top,gold,3)
+arrow(513,254,437,254,gold,2)
+mark(398,255,"T₂",ink)
+mark(65,87,"1/T₂",ink)
+meter("外压",p,1,"kPa",blue)
+meter("沸点",T2-273.15,1,"℃",gold)

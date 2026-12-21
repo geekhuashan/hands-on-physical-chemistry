@@ -1,0 +1,30 @@
+白芯没了，灰渣还能供气吗？
+推进原料分解
+白芯面积代表剩余的碳酸钙，灰色环带随氧化钙生成而扩大。白芯消失时，初投的0.240毫摩尔碳酸钙恰好放出同量二氧化碳，分压约2000帕。此时灰渣仍在，原料却已耗尽，供气上限仍低于目标气量。
+===画面===
+const n=0.000240*t;
+const p=n*8.314*1000/0.00100;
+const r=28*sqrt(1-t);
+frame(65,45,510,205,muted,3,1,16)
+line(80,235,560,235,faint,2)
+for(let i=0;i<4;i++){
+const x=140+i*120;
+if(t>0){
+dot(x,207,28,muted,0.35)
+}
+if(r>0){
+dot(x,207,r,faint)
+}
+ring(x,207,28,muted,2)
+}
+for(let i=0;i<24;i++){
+const x=100+(i%8)*62+5*sin(2*pi*t+i);
+const y=79+floor(i/8)*32+4*cos(2*pi*t+i);
+const opacity=clip(24*t-i);
+dot(x,y,5,blue,opacity)
+}
+arrow(140,173,140,143,blue,2,t)
+arrow(500,173,500,143,blue,2,t)
+mark(320,29,"n",blue)
+meter("已放气量",n*1000,3,"mmol",blue)
+meter("分压",p,0,"Pa",gold)

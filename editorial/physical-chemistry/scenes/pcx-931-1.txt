@@ -1,0 +1,30 @@
+力为什么指向下坡？
+沿碟面移珠
+固定邻居，只看一个方向。示意中，金珠从右侧0.50米挪到1.25米，蓝色切线变陡。沿灰色虚线向右读同样一小截，位能升得更多，所以∇ᵢEₚ在这个方向的分量更大。负号让红色的力箭头朝左，指向位能下降的一侧。
+===画面===
+const x = lerp(0.5,1.25,t)
+const cx = 320+150*x
+const cy = 225-82*x*x
+const run = 0.22
+const dx = 150*run
+const dy = 82*2*x*run
+arrow(65,225,579,225,muted,1.5)
+arrow(320,225,320,30,muted,1.5)
+dash(105,143,540,143,faint,1.5)
+dash(cx,cy,cx,225,muted,1.5,0.65)
+for(let i=0;i<60;i++){
+const u = -1.5+0.05*i
+const w = u+0.05
+line(320+150*u,225-82*u*u,320+150*w,225-82*w*w,ink,3)
+}
+dash(cx,cy,cx+dx,cy,muted,2)
+dash(cx+dx,cy,cx+dx,cy-dy,muted,2)
+line(cx-dx,cy+dy,cx+dx,cy-dy,blue,3)
+dot(cx,cy,8,gold)
+ring(cx,cy,8,ink,1.5)
+arrow(cx,253,cx-52*x,253,red,3)
+mark(295,40,"Eₚ",ink)
+mark(595,225,"x",ink)
+mark(cx+27,253,"Fᵢ",red)
+meter("横向位置",x,2,"m",gold)
+meter("横向力",-2*x,2,"N",red)

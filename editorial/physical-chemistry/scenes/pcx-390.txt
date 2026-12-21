@@ -1,0 +1,81 @@
+同样清的水，多一点盐会怎样？
+加钙盐2毫摩尔
+加钙盐1毫摩尔
+添盐入杯|看左杯上方的盐勺缓缓倒下金色盐粒，杯中随之出现青色钙离子和新增的紫色氯离子。|b_{\mathrm{Cl}^-}=b_1+2b_2
+平方计账|沿右图竖线看青段与紫段增长，钙的平方权重为四，两段分别对应取半后的钙项与新增氯项。|I_b=\tfrac12[b_1+4b_2+(b_1+2b_2)]
+落点读数|金点随投料沿斜线向右上走，末端离蓝色起点的高度就是新增离子强度。|I_b=0.010\,\mathrm{mol\,kg^{-1}}+3b_2
+假设一千克水中盐充分解离且无络合沉淀，粒子仅作示意，主例终值16毫摩尔每千克即0.016摩尔每千克。
+清水中添盐
+离子强度叠加
+缓缓倒入钙盐
+===画面===
+const u=ease(t,0,0.9), q=k===0?2:1, b=q*u, xx=382+100*b, yy=244-29*b;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(54,115,210,144,blue,0.10,12);
+oval(159,115,105,11,aqua,0.16);
+line(54,78,54,245,ink,3);
+line(264,78,264,245,ink,3);
+arc(68,245,14,pi/2,pi,ink,3);
+arc(250,245,14,0,pi/2,ink,3);
+line(68,259,250,259,ink,3);
+line(54,115,264,115,aqua,2,0.6);
+for(let i=0;i<5;i++){
+line(55,139+24*i,65,139+24*i,muted,1);
+}
+const ang=0.1+0.7*u, sx=146, sy=61;
+line(sx+15*cos(ang),sy+15*sin(ang),sx+100*cos(ang),sy+100*sin(ang),muted,7);
+oval(sx,sy,23,9,ink,0.8);
+oval(sx,sy-2,19,6,gold,0.8*(1-u));
+for(let i=0;i<4;i++){
+const fall=clip((u-0.12*i)/0.46), fx=135+8*i, fy=73+43*fall;
+dot(fx,fy,2.5,gold,(1-fall)*u);
+}
+for(let i=0;i<10;i++){
+const px=79+38*(i%5)+5*sin(2*pi*u+i), py=147+65*floor(i/5)+5*cos(2*pi*u+i);
+dot(px,py,6,blue);
+line(px-3,py,px+3,py,ink,1.3);
+line(px,py-3,px,py+3,ink,1.3);
+const nx=84+37*(i%5)+5*cos(2*pi*u+i), ny=173+62*floor(i/5)+4*sin(2*pi*u+i);
+dot(nx,ny,6,violet);
+line(nx-3,ny,nx+3,ny,ink,1.3);
+}
+for(let i=0;i<2;i++){
+const cx=117+80*i+7*sin(2*pi*u+i), cy=194+8*cos(2*pi*u+i), op=clip(b-i);
+dot(cx,cy,9,aqua,op);
+line(cx-5,cy,cx-1,cy,ink,1.2,op);
+line(cx-3,cy-2,cx-3,cy+2,ink,1.2,op);
+line(cx+1,cy,cx+5,cy,ink,1.2,op);
+line(cx+3,cy-2,cx+3,cy+2,ink,1.2,op);
+for(let j=0;j<2;j++){
+const nx=99+83*i+19*j+4*cos(2*pi*u+j), ny=130+112*j+3*sin(2*pi*u+i);
+dot(nx,ny,6,violet,op);
+line(nx-3,ny,nx+3,ny,ink,1.2,op);
+}
+}
+arrow(280,137,280,174,aqua,2,u);
+for(let i=0;i<4;i++){
+line(382,244-29*i,592,244-29*i,faint,1,0.5);
+}
+line(382,55,382,251,muted,2);
+arrow(382,251,604,251,muted,2);
+arrow(382,251,382,43,muted,2);
+mark(604,274,"b₂",ink);
+mark(366,39,"I",ink);
+dash(382,244,592,244,blue,2,0.7);
+for(let i=0;i<40;i++){
+const a=i/20, c=(i+1)/20;
+line(382+100*a,244-29*a,382+100*c,244-29*c,blue,2,0.45);
+if(c<=b){
+line(382+100*a,244-29*a,382+100*c,244-29*c,gold,3);
+}
+}
+line(xx,244,xx,244-19.333333*b,aqua,7);
+line(xx,244-19.333333*b,xx,yy,violet,7);
+dash(382,yy,xx,yy,muted,1);
+dot(382,244,5,blue);
+ring(582,186,6,muted,1,0.7);
+ring(482,215,6,muted,1,0.7);
+dot(xx,yy,6,gold);
+meter("钙盐浓度",b,2,"mmol/kg",aqua);
+meter("离子强度",10+3*b,2,"mmol/kg",gold);

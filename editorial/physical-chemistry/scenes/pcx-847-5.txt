@@ -1,0 +1,30 @@
+基态的平均动能有多少？
+移到均方根处
+蓝线是基态的位置分布ρ。把金线从中央拖到σ，σ²就是位移平方的平均值。因为V正比于x²，这里的势能恰好等于平均势能5.275仄焦。总能量分成相等两份，平均动能也有这么多。
+===画面===
+const u = t
+const marker = 320 + 70*u
+const peak = 170
+const tip = 229 - peak*exp(-u*u/2)
+arrow(86,229,552,229,muted,2)
+arrow(320,229,320,35,muted,2)
+mark(574,229,"x",ink)
+mark(345,41,"ρ",ink)
+mark(320,254,"0",muted)
+dash(250,229-peak*exp(-0.5),250,229,muted,1)
+dash(390,229-peak*exp(-0.5),390,229,muted,1)
+dash(250,229-peak*exp(-0.5),390,229-peak*exp(-0.5),faint,1)
+mark(250,254,"−σ",muted)
+mark(390,254,"σ",muted)
+for(let i=0;i<80;i++){
+const a = -3.2+i*6.4/80
+const b = a+6.4/80
+const ya = 229-peak*exp(-a*a/2)
+const yb = 229-peak*exp(-b*b/2)
+line(320+70*a,ya,320+70*a,229,blue,5.6,0.1)
+line(320+70*a,ya,320+70*b,yb,blue,2)
+}
+line(marker,229,marker,tip,gold,3)
+dot(marker,tip,6,gold)
+meter("所在处势能",5.275*u*u,3,"zJ",gold)
+meter("平均动能",5.275,3,"zJ",aqua)

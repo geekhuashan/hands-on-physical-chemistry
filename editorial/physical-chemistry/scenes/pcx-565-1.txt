@@ -1,0 +1,33 @@
+为什么越到后来掉得越慢？
+延长浸泡时间
+用333开尔文的算例示意。左侧蓝色颗粒越淡，表示活性酶浓度E越低。拖到180秒，E只剩起初的约6％，右侧红箭头也缩到约6％。恒温下k_d固定，所剩越少，每秒失去的就越少。箭头向下对应负号。
+===画面===
+const s=180*t
+const kd=0.01595
+const e=exp(-kd*s)
+const slope=-kd*e
+const tip=82+126*e
+box(99,83,286,145,aqua,0.11,16)
+oval(242,85,143,13,aqua,0.16)
+line(99,86,99,216,muted,2)
+line(385,86,385,216,muted,2)
+arc(112,216,13,pi/2,pi,muted,2)
+arc(372,216,13,0,pi/2,muted,2)
+line(112,229,372,229,muted,2)
+line(99,85,385,85,aqua,2,0.55)
+for(let i=0;i<24;i++){
+const row=floor(i/6)
+const col=i-6*row
+const x=126+44*col+11*(row-2*floor(row/2))
+const y=108+31*row
+oval(x,y,10,7,blue,0.10)
+oval(x,y,10,7,blue,0.85*e)
+line(x-1,y-5,x+5,y-1,ink,1,0.50*e)
+}
+mark(241,53,"E",blue)
+dash(400,82,540,82,muted,1,0.45)
+dash(459,208,539,208,muted,1,0.45)
+arrow(499,82,499,tip,red,3)
+mark(548,139,"−",red)
+meter("活性酶浓度",e,3,"μmol/L",blue)
+meter("变化率",slope,4,"μmol/(L·s)",red)

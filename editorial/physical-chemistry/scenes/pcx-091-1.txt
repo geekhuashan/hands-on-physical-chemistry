@@ -1,0 +1,31 @@
+红柱经过刻线就算平衡吗？
+等待玻璃泡升温
+两次都让玻璃泡从20℃起步，水保持35℃。红柱经过16毫米刻线时，红箭头表示水仍在向玻璃泡传热。柱高达到22毫米时，净热流为零，两次热平衡判据都成立。
+===画面===
+const gap=15*(1-t)*(1-t)
+const height=10+0.8*(15-gap)
+const top=220-6*height
+const reach=max(12,72*gap/15)
+box(131,181,378,75,aqua,0.18,9)
+line(131,181,509,181,aqua,2)
+line(130,157,130,238,muted,3)
+line(510,157,510,238,muted,3)
+arc(150,238,20,pi/2,pi,muted,3)
+arc(490,238,20,0,pi/2,muted,3)
+line(150,258,490,258,muted,3)
+dash(210,88,430,88,aqua,2)
+frame(310,57,20,167,ink,2,1,10)
+oval(320,225,16,15,ink)
+oval(320,225,13,12,red)
+line(320,225,320,top,red,6)
+line(333,top,439,top,gold,2)
+mark(467,top,"x_C",ink)
+mark(237,143,"ΦA",ink)
+mark(403,143,"ΦB",ink)
+mark(320,270,"C",ink)
+if (gap>0) {
+arrow(293-reach,215,293,215,red,3,max(0.35,gap/15))
+arrow(347+reach,215,347,215,red,3,max(0.35,gap/15))
+}
+meter("红柱高度",height,1,"mm",blue)
+meter("水泡温差",gap,1,"℃",red)

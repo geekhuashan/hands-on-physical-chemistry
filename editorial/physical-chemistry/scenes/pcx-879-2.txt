@@ -1,0 +1,31 @@
+两条高线里藏着几份低线？
+展开高线读数
+看右边两条折线路径，先沿青箭头降到εₜ，再沿金箭头升一个Δ，就到紫色高线。示意里把这两段横向展开，便能数出五次下降、两次上升，这正是5εₜ＋2Δ，合起来仍是零。
+===画面===
+const u=ease(t,0,1);
+const y0=135;
+const yl=195;
+const yh=45;
+dash(55,y0,585,y0,muted,2);
+mark(605,y0,"0",muted);
+for(let i=0;i<5;i++){
+const x=85+i*105;
+const shift=i<3?0:lerp(0,34,u);
+arrow(x,y0,x,yl,aqua,3);
+line(x-17,yl,x+17,yl,aqua,3);
+if(i>=3){
+line(x,yl,x+shift,yl,gold,2);
+arrow(x+shift,yl,x+shift,yh,gold,3);
+line(x+shift-17,yh,x+shift+17,yh,violet,3);
+}
+}
+mark(190,225,"εₜ",aqua);
+mark(472,24,"εₑ",violet);
+mark(567,80,"Δ",gold);
+line(70,253,540,253,faint,2);
+for(let i=0;i<5;i++){
+const x=85+i*105;
+dot(x,253,4,aqua);
+}
+meter("低线份数",5,0,"份",aqua);
+meter("展开距离",34*u,0,"示意像素",gold);

@@ -1,0 +1,36 @@
+往下走为何电势会降低？
+下移取样点
+按算例的均匀电场 E，左边金点每向下穿过一片等厚液层，右边电势点就向左退同样远。这一步的变化是负的，对应 −E dz。走到 2 厘米时降了 0.10 微伏，走完整个间距 L，累加起来就是 ΔV＝−EL，等于 −0.20 微伏。
+===画面===
+const gap=0.04
+const field=5e-6
+const depth=gap*t
+const voltage=-field*depth
+const y=53+180*depth/gap
+const x=558+178*voltage/(field*gap)
+frame(97,53,198,180,muted,2,0.8,3)
+box(98,53,196,180*t,aqua,0.15)
+line(88,53,305,53,ink,4)
+line(88,233,305,233,ink,4)
+for(let i=0;i<7;i++){
+const slice=53+22.5*(i+1)
+line(99,slice,293,slice,aqua,1,0.48)
+}
+line(66,53,66,233,muted,2)
+line(59,53,73,53,muted,2)
+line(59,233,73,233,muted,2)
+mark(41,143,"L",ink)
+arrow(130,90,130,147,blue,3)
+mark(153,113,"E",blue)
+arrow(350,53,602,53,muted,2)
+arrow(558,43,558,254,muted,2)
+mark(601,31,"V",muted)
+mark(580,254,"z",muted)
+dash(380,233,558,233,muted,1,0.55)
+line(558,53,380,233,blue,2,0.55)
+dash(217,y,x,y,gold,1.5,0.8)
+line(558,53,x,y,gold,3)
+dot(217,y,6,gold)
+dot(x,y,6,gold)
+meter("下行距离",depth*100,2,"cm",aqua)
+meter("电势变化",voltage*1e6,2,"µV",gold)

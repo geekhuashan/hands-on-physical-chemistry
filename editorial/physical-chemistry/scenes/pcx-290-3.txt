@@ -1,0 +1,27 @@
+都翻倍，反应商怎么减半？
+增大压缩倍数
+蓝框两边都按λ伸长，面积对应分母因子λ²。青绿带高度固定，宽度按λ伸长，面积对应分子因子λ。压缩倍数达到二时，青绿带占蓝框的比例从一降到一半，反应商也减半。
+===画面===
+const lam=1/(1-0.5*t)
+const side=98*lam
+const x=320-side/2
+const y=148-side/2
+const bottom=y+side
+const right=x+side
+const band=98
+box(x,y,side,side,blue,0.12)
+box(x,bottom-band,side,band,aqua,0.45)
+frame(x,y,side,side,blue,2)
+line(x,bottom-band,right,bottom-band,aqua,2)
+dash(x,bottom-98,x+98,bottom-98,muted,1)
+dash(x+98,bottom-98,x+98,bottom,muted,1)
+line(x,bottom+13,right,bottom+13,blue,2)
+line(x,bottom+8,x,bottom+18,blue,2)
+line(right,bottom+8,right,bottom+18,blue,2)
+line(right+13,y,right+13,bottom,blue,2)
+line(right+8,y,right+18,y,blue,2)
+line(right+8,bottom,right+18,bottom,blue,2)
+mark(320,bottom+33,"λ",blue)
+mark(right+39,148,"λ",blue)
+meter("分子因子",lam,2,"1",aqua)
+meter("分母因子",lam*lam,2,"1",blue)

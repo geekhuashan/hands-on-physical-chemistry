@@ -1,0 +1,34 @@
+添糖时，哪些量锁住了？
+加入少量糖
+蓝线标出一升稀糖水的液面，青点示意新溶入的B。温度T、压力p和水量n_A都锁住，糖量n_B从10.00增到10.10毫摩尔。这时比较两个G值，差值就只来自添糖这一步。
+===画面===
+const added=0.100*t
+const front=151+284*t
+box(108,122,424,119,blue,0.11,12)
+line(103,81,108,222,ink,2)
+arc(129,222,21,pi/2,pi,ink,2)
+line(129,243,511,243,ink,2)
+arc(511,222,21,0,pi/2,ink,2)
+line(537,81,532,222,ink,2)
+line(110,122,530,122,blue,2)
+line(96,81,122,81,ink,2)
+line(518,81,544,81,ink,2)
+for(let i=0;i<24;i++){
+const col=i%8
+const row=floor(i/8)
+const x=132+53*col+9*(row%2)
+const y=145+36*row+4*cos(i*2)
+dot(x,y,3,blue,0.46)
+}
+for(let i=0;i<12;i++){
+const x=157+24*i
+const y=161+34*(i%2)+9*sin(2*i)
+dot(x,y,4,aqua,clip((front-x)/24))
+}
+arrow(320,64,320,109,aqua,3)
+mark(320,44,"B",ink)
+mark(70,147,"T",muted)
+mark(567,91,"p",muted)
+mark(320,269,"n_A",blue)
+meter("新增糖量",added,3,"mmol",aqua)
+meter("总糖量",10+added,2,"mmol",blue)

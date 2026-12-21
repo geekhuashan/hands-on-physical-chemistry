@@ -1,0 +1,85 @@
+---
+title: "拿两次温度，能猜中第三口茶有多烫吗？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-004"
+summary: "茶倒进杯里，记下刚倒、五分钟和十分钟的温度。把最后一个数字盖住。"
+tags: ["生活里的物理化学"]
+---
+
+两只同款杯装着等量80℃热茶，只换一只盖。假设五分钟时原盖读到62℃，换盖读到56℃。盖底的水珠还在汇拢，下一段五分钟会照着同样的度数继续降吗？
+
+屋里始终20℃。若把原盖头五分钟降掉的18℃再减一次，会得到44℃。这条直线看似顺手，却把茶与屋子之间正在缩小的温差漏掉了。
+
+<Experiment name="pcx-004" revision="06dbfbfa56797913" />
+
+杯外青箭头随温差缩短，金色切线也逐渐变平，表示散热功率和降温速率都在减小。右图红虚线把头五分钟的降温量照搬到下一段，蓝线则让温差按同一比例缩小。原盖的两种十分钟预测分别是44℃和49.4℃。蓝线末端的空心圈留给独立实测，金点走到那里只表示模型算到了这一刻。
+
+## 温差小了，茶还降得一样快吗
+
+探针读出茶温$T$，室温计读出$T_a$，相减得到温差$\theta=T-T_a$。一摄氏度的温差也是一开尔文。茶要混匀，探针还应避开杯壁、保持同一深度，这一处读数才能代表整杯。若冷热分层，拿局部温度记整杯的热账就会出错。
+
+茶量近似不变，杯身储热忽略。设十分钟内整杯热容$C$恒定，单位是焦耳每开尔文。它把每分钟降几度换成每分钟交出多少焦耳。再假定散热功率跟温差成正比，用恒定的$H$把杯盖、杯壁和空气的影响合起来，单位是焦耳每分钟每开尔文。把两笔账对上，就能求曲线的坡度。
+
+$$
+C\frac{dT}{dt}=-H\theta
+$$
+
+<StepFigure name="pcx-004-1" revision="c526d6ebfb9fb0fd" />
+
+$t$用分钟计。取曲线上相邻两点，用温度改变量除以间隔。把两点越挪越近，连线的斜率就趋近此刻的切线斜率$dT/dt$。两边都是焦耳每分钟，负号记下热量从茶里流出去。
+
+## 五分钟带走几度，还是几成
+
+室温固定，茶降一度，温差也降一度。把左边的温度变化率换成温差变化率，再除以$C$，记$k=H/C$，单位是每分钟。
+
+$$
+\frac{d\theta}{dt}=-k\theta
+$$
+
+<StepFigure name="pcx-004-2" revision="a28df58eddfae700" />
+
+再除以正的$\theta$，得到每分钟相对于当时温差的变化率$-k$。把头五分钟切成薄片，每片用温差改变量除以片首温差。切得越细，片内温差越接近片首值。把这些带负号的小份额加起来，取切片越来越薄的极限，就得到末初温差之比的自然对数。
+
+$$
+\ln\!\left(\frac{\theta_5}{\theta_0}\right)=-(5\,\mathrm{min})k
+$$
+
+<small className="pc-formula-note">五分钟乘以冷却常数再取负，就得到五分钟后温差与起初温差之比的自然对数。</small>
+
+下标是分钟数。右边是五分钟乘每分钟的变化率，单位抵消。为了读出温差留下几成，对两边取指数，解开自然对数。
+
+$$
+\frac{\theta_5}{\theta_0}=e^{-(5\,\mathrm{min})k}
+$$
+
+<StepFigure name="pcx-004-3" revision="ff369c93768bf23f" />
+
+后五分钟一样长，$k$也一样，所以留下的份额和前五分钟相同。拿第一次量出的份额乘第二段起点的温差，就能消去未知的$k$。
+
+$$
+\theta_{10}=\frac{\theta_5^2}{\theta_0}
+$$
+
+<small className="pc-formula-note">把五分钟处的温差抄两遍，一遍除以起点温差求留下几成，另一遍乘这个份额。</small>
+
+原盖杯头五分钟把60 ℃的温差降到42 ℃，留下$42/60=0.70$。第二段再留七成，$42\,\mathrm{K}\times0.70=29.4\,\mathrm{K}$，加回室温就是49.4 ℃。这一段降12.6 ℃，比头一段少降5.4 ℃。
+
+<figure className="pc-model not-prose"><fieldset><legend>茶杯放了多久</legend><div className="pc-choices"><label><input name="pc-0-4" className="pc-choice-0" type="radio" value="0" defaultChecked />0 分钟</label><label><input name="pc-0-4" className="pc-choice-1" type="radio" value="1" />5 分钟</label><label><input name="pc-0-4" className="pc-choice-2" type="radio" value="2" />10 分钟</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">茶温 <strong>80 ℃</strong></span><span className="pc-now pc-now-1">茶温 <strong>62 ℃</strong></span><span className="pc-now pc-now-2">茶温 <strong>49.4 ℃</strong></span></div><div className="pc-row pc-row-0"><span>0 分钟</span><span><b style={{width:"100.000%"}} /></span><span>80 ℃</span></div><div className="pc-row pc-row-1"><span>5 分钟</span><span><b style={{width:"77.500%"}} /></span><span>62 ℃</span></div><div className="pc-row pc-row-2"><span>10 分钟</span><span><b style={{width:"61.750%"}} /></span><span>49.4 ℃</span></div><figcaption>室温 20 ℃，假设每五分钟温差保留七成。到第十分钟，杯里的温度比室温高 60 × 0.7² 度。</figcaption></figure>
+
+## 拟合用过两次，第三次留给探针
+
+80 ℃定了起点，62 ℃定了留下的比例，曲线经过这两点是应该的。从两次读数归纳出衰减比例，再用模型演绎出第三次读数，才有了可检验的猜想。换盖杯从起点就用另一只盖，五分钟读到56 ℃，同样从60 ℃的温差出发，留下$36/60=0.60$。再留六成，温差是21.6 ℃，预测茶温41.6 ℃。
+
+两杯都等到十分钟再读，探针保持原深度、避开杯壁，读数时别掀盖。若读数接近预测，只支持模型在各自这十分钟里够用。若偏差超出仪器误差和重复测量的波动，就查假设。比如中途掀盖，蒸发和空气流动可能改变，头五分钟的比例便未必能借给后五分钟。茶若分层，探针也只认尖端那一层。
+
+原盖算例中，后五分钟只降12.6℃，探针预计停在49.4℃。到了那个时刻，先记下独立读数，再掀盖看水珠落回茶里。这一格，才是用来核对预测的。
+
+<small>生活里的物理化学　·　004　·　[知识树 · 模型假设与独立检验](/topics/physical-chemistry#s-0.3)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§0.3「物理化学的研究方法」，第 4–6 页</summary>
+
+把手里的几次测量归纳成一条规律，再从规律演绎出尚未测过的结果，实验就有了下一步。书里还把宏观、微观和统计方法连起来讲。一杯茶有一个读得出的温度，里面却有无数个分子。只看温度变化可以先建立热量收支，想解释这个温度的来历，才需要考虑分子的统计平均。
+
+</details>

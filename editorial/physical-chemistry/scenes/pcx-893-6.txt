@@ -1,0 +1,35 @@
+边长多一点，密度为何变小？
+拉长三条边
+灰虚线是原盒，蓝框沿三个方向撑开，位移放大示意。点阵随盒拉开，四份盐的总质量不变，所以比式里的质量约掉。三条边各变为1.01a，体积比要连乘三次，ρ′/ρ降到0.9706。
+===画面===
+const s=1+0.01*t
+const q=1+0.24*t
+const x=278-111*q
+const y=151-38*q
+const w=222*q
+const h=119*q
+const dx=80*q
+const dy=52*q
+dash(167,113,389,113,muted,2)
+dash(389,113,389,232,muted,2)
+dash(389,232,167,232,muted,2)
+dash(167,232,167,113,muted,2)
+dash(247,61,469,61,muted,2)
+dash(469,61,469,180,muted,2)
+dash(389,113,469,61,muted,2)
+dash(389,232,469,180,muted,2)
+frame(x,y,w,h,blue,3)
+line(x,y,x+dx,y-dy,blue,3)
+line(x+dx,y-dy,x+w+dx,y-dy,blue,3)
+line(x+w+dx,y-dy,x+w+dx,y+h-dy,blue,3)
+line(x+w+dx,y+h-dy,x+w,y+h,blue,3)
+line(x+w,y,x+w+dx,y-dy,blue,3)
+for(let i=0;i<8;i++){
+const col=i-2*floor(i/2)
+const row=floor(i/2)-2*floor(i/4)
+const layer=floor(i/4)
+dot(x+w*(0.28+0.4*col)+dx*(0.25+0.5*layer),y+h*(0.28+0.4*row)-dy*(0.25+0.5*layer),7,col==row?aqua:violet)
+}
+mark(534,128,"ρ′",blue)
+meter("体积比",s*s*s,4,"",gold)
+meter("密度比",1/(s*s*s),4,"",blue)

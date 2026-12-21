@@ -1,0 +1,28 @@
+冷水交出同样热量，熵为何少更多？
+调低水温
+金框面积固定，代表水浴交出的2000焦耳。上边的宽代表T，左侧红箭头朝下，长度代表熵损失的大小。温度从298.15降到288.15，宽略缩短，同一面积就得摊得更高，ΔSₛ从约负6.71降到负6.94。
+===画面===
+const T=298.15-10*t
+const loss=2000/T
+const w=T*1.48
+const h=loss*23
+const x=112
+const y=79
+const warmW=298.15*1.48
+const warmH=2000/298.15*23
+dash(x+warmW,y,x+warmW,y+warmH,muted,2)
+dash(x,y+warmH,x+warmW,y+warmH,muted,2)
+box(x,y,w,h,gold,0.26,2)
+frame(x,y,w,h,gold,2)
+line(x,y-13,x+w,y-13,blue,2)
+line(x,y-19,x,y-7,blue,2)
+line(x+w,y-19,x+w,y-7,blue,2)
+dash(88,y,x,y,muted,1)
+dash(88,y+h,x,y+h,muted,1)
+arrow(82,y,82,y+h,red,4)
+line(x,y+h,x+w,y+h,red,2)
+mark(x+w/2,38,"T",blue)
+mark(49,y+h/2,"ΔSₛ",red)
+mark(x+w/2,y+h/2,"ΔH",ink)
+meter("水浴温度",T,2,"K",blue)
+meter("水浴熵变",-loss,2,"J/K",red)

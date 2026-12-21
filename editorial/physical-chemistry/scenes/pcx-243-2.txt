@@ -1,0 +1,33 @@
+两张卡同倾就会贴合吗？
+缩小截距差
+示意中，两张卡沿油和醇方向的边分别平行，对应相等的gᴮ和gᶜ。顺着虚线退到纯水原点，读到的是水的化学势。紫卡下移时，两截距的差从40焦耳每摩尔降为零，两张卡这才落在同一平面上。
+===画面===
+const gap=40*(1-t)
+const lift=1.2*gap
+const ay=172
+const by=142-lift
+const origin=212
+box(145,227,32,8,muted,0.25,3)
+line(161,228,161,143,muted,2)
+dash(161,origin,274,ay,blue,2,0.8)
+dash(161,origin-lift,432,by,violet,2,0.8)
+line(274,ay,375,ay+5,blue,5)
+line(274,ay,321,ay-37,blue,5)
+line(321,ay-37,422,ay-32,blue,4)
+line(375,ay+5,422,ay-32,blue,4)
+line(432,by,533,by+5,violet,5)
+line(432,by,479,by-37,violet,5)
+line(479,by-37,580,by-32,violet,4)
+line(533,by+5,580,by-32,violet,4)
+for(let i=1;i<10;i++){
+const f=i/10
+line(274+47*f,ay-37*f,375+47*f,ay+5-37*f,blue,3,0.18)
+line(432+47*f,by-37*f,533+47*f,by+5-37*f,violet,3,0.18)
+}
+ring(161,origin,7,blue,3)
+dot(161,origin-lift,4,violet)
+mark(112,209,"μA",ink)
+mark(334,204,"α",blue)
+mark(540,by-63,"β",violet)
+meter("蓝卡截距",100,0,"J/mol",blue)
+meter("截距差",gap,1,"J/mol",violet)

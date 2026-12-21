@@ -1,0 +1,31 @@
+两种薄片为什么加起来是1？
+推进转变前沿
+示意中，金线向右推进，只数它左边已经转变的钢。拖到底，蓝色铁素体约有88.9克，紫色渗碳体约有11.1克。fα和fθ都用这两叠合起来的质量作分母，分子加起来正好等于分母。
+===画面===
+const ferriteCarbon=0.00022
+const cementiteCarbon=0.0667
+const steelCarbon=0.0076
+const cementite=(steelCarbon-ferriteCarbon)/(cementiteCarbon-ferriteCarbon)
+const converted=25+75*t
+const span=500*converted/100
+const front=70+span
+box(70,57,500,158,muted,0.13,7)
+for(let i=0;i<5;i++){
+const top=61+30*i
+box(70,top,span,30*(1-cementite),blue,0.72)
+box(70,top+30*(1-cementite),span,30*cementite,violet,0.94)
+line(72,top+10,front-2,top+10,ink,1,0.13)
+}
+frame(70,57,500,158,ink,2,0.65,7)
+line(front,48,front,222,gold,3)
+line(70,232,front,232,ink,2)
+line(70,224,70,232,ink,2)
+line(front,224,front,232,ink,2)
+mark(70+span/2,258,"1",ink)
+line(46,74,65,74,blue,2)
+line(46,118,61,118,violet,2)
+line(61,118,66,119,violet,2)
+mark(32,74,"fα",blue)
+mark(32,118,"fθ",violet)
+meter("铁素体",converted*(1-cementite),1,"g",blue)
+meter("渗碳体",converted*cementite,1,"g",violet)

@@ -1,0 +1,30 @@
+哪一部分让曲线碰到横轴？
+沿尺向外移
+金点沿蓝紫曲线移动，灰虚线把它对到横轴的格数 r/a₀。走到第2格，括号 2−r/a₀ 刚好变成0，指数因子仍约为0.368。把它乘上0，波函数就在这里归零。
+===画面===
+const x=5*t
+const u=82+99*x
+const a=2-x
+const b=exp(-x/2)
+const v=194-67*a*b
+dash(280,50,280,246,faint,2)
+arrow(72,194,604,194,muted,2)
+arrow(82,248,82,41,muted,2)
+for(let i=0;i<6;i++){
+const q=82+99*i
+line(q,190,q,198,muted,1)
+}
+for(let i=0;i<100;i++){
+const p=i/20
+const q=(i+1)/20
+line(82+99*p,194-67*(2-p)*exp(-p/2),82+99*q,194-67*(2-q)*exp(-q/2),p<2?blue:violet,3)
+}
+dash(u,v,u,239,muted,1)
+ring(280,194,6,ink,1.5)
+dot(u,v,5,gold)
+line(u,235,u,243,gold,2)
+mark(600,219,"x",ink)
+mark(119,30,"R/C",ink)
+mark(280,265,"2",ink)
+meter("括号",a,2,"",blue)
+meter("指数因子",b,3,"",violet)

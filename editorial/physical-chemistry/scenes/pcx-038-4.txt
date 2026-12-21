@@ -1,0 +1,29 @@
+一个τ为何总剩一样多？
+经过时间常数
+灰圈围出的面积代表初始温差60度，蓝盘面积代表剩余温差。经过一个τ，蓝盘面积剩约36.8％，温差约剩22.1度。蓝盘半径按剩余温差比例的平方根缩小，所以面积与剩余温差成正比。
+===画面===
+const q=2*t;
+const f=exp(-q);
+const R=96;
+const r=R*sqrt(f);
+line(110,265,530,265,faint,2);
+ring(320,145,R,muted,2);
+dot(320,145,r,blue,0.22);
+ring(320,145,r,blue,3);
+line(320,145,320+r,145,blue,2);
+dot(320,145,3,ink);
+for(let i=0;i<12;i++){
+const a=2*pi*i/12;
+const x=320+R*cos(a);
+const y=145+R*sin(a);
+const xx=320+(R+7)*cos(a);
+const yy=145+(R+7)*sin(a);
+line(x,y,xx,yy,muted,1);
+}
+arrow(165,145,210,145,gold,3);
+arrow(475,145,430,145,gold,3);
+mark(320,26,"ΔT₀",muted);
+mark(320,125,"ΔT",blue);
+mark(320,275,"τ",gold);
+meter("经过时间",q,2,"τ",gold);
+meter("剩余温差",60*f,1,"K",blue);

@@ -1,0 +1,25 @@
+零场时，两个投影朝哪边？
+转动测量轴
+灰箭头给出零场下选定的测量轴。灰轴从左偏三十五度转过竖直方向，再转到右偏三十五度。蓝箭头始终沿轴指向正向，紫箭头始终指向反向，两种投影读数仍分别为正、负半个ℏ。
+===画面===
+const deg=70*t-35
+const a=deg*pi/180
+const u=sin(a)
+const v=-cos(a)
+const x=320
+const y=150
+const dx=76*u
+const dy=76*v
+dash(x,y-90,x,y+90,faint,1.5)
+line(x-97*u,y-97*v,x+86*u,y+86*v,muted,1.5)
+arrow(x+78*u,y+78*v,x+105*u,y+105*v,muted,2)
+arc(x,y,34,-pi/2+min(0,a),-pi/2+max(0,a),gold,2)
+arrow(x,y,x+dx,y+dy,blue,4)
+arrow(x,y,x-dx,y-dy,violet,4)
+dot(x,y,10,ink)
+dot(x-3,y-3,3,aqua)
+mark(x+105*u+25,y+105*v,"z",muted)
+mark(x+dx-30,y+dy,"+",blue)
+mark(x-dx+30,y-dy,"−",violet)
+meter("轴偏角",deg,0,"°",gold)
+meter("投影大小",0.5,1,"ℏ",blue)

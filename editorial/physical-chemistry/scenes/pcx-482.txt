@@ -1,0 +1,76 @@
+同样通电，氯气为何少了？
+析氧2安培
+析氧4安培
+盐水通电|沿金色导线看电荷进入阳极，青绿与紫色气泡同时上升，总电流分给两条反应。|I=I_{Cl}+I_O
+分账换算|看右侧两条轨迹随电荷向右延伸，青绿支路除以二倍法拉第常数，紫色除以四倍。|n_{Cl_2}=\frac{I_{Cl}t}{2F},\quad n_{O_2}=\frac{I_Ot}{4F}
+产量落点|拖到末端比较两色落点与外侧读数，切换后青绿下降紫色上升，同样电荷得到不同产量。|\eta_{Cl}=\frac{I_{Cl}}{I_{Cl}+I_O}
+假设仅有两条稳态阳极反应，总电流十安培，通电一百九十三秒时主算例产氯八毫摩尔，气泡仅作放大示意。
+盐水中的阳极
+电荷与生成量
+持续通电
+===画面===
+const u=ease(t,0,0.9), seconds=193*u, charge=10*seconds, ic=k===0?8:6, io=10-ic, nc=ic*seconds/193, no=io*seconds/386;
+const gx=380+220*u, cy=250-24*nc, oy=250-24*no;
+box(0,0,640,300,faint);
+box(40,92,250,177,blue,0.07,12);
+box(45,126,240,136,blue,0.12,6);
+line(45,126,285,126,aqua,2,0.65);
+line(40,92,40,258,muted,3);
+line(290,92,290,258,muted,3);
+arc(56,253,16,pi/2,pi,muted,3);
+arc(274,253,16,0,pi/2,muted,3);
+line(56,269,274,269,muted,3);
+line(147,41,147,132,gold,4);
+line(147,41,251,41,gold,4);
+ring(251,41,15,muted,2);
+mark(251,41,"A",ink);
+line(266,41,282,41,gold,3);
+box(132,132,30,111,muted,1,4);
+box(137,136,7,103,ink,0.16,3);
+mark(147,112,"+",gold);
+frame(65,62,51,104,aqua,2,0.8,18);
+frame(199,62,51,104,violet,2,0.8,18);
+box(69,67,43,90*nc/8+0.5,aqua,0.13,12);
+box(203,67,43,90*no/2+0.5,violet,0.16,12);
+line(65,166,65,184,aqua,2);
+line(116,166,116,184,aqua,2);
+line(199,166,199,184,violet,2);
+line(250,166,250,184,violet,2);
+for(let i=0;i<6;i++){
+const phase=(u*2.7+i/6)-floor(u*2.7+i/6), bx=89+9*sin(i*2.1+phase*3), by=224-143*phase;
+ring(bx,by,3+3*phase,aqua,1.7,0.2+0.8*ease(t,0,0.08));
+const op=(u*1.8+i/6)-floor(u*1.8+i/6), ox=224+8*cos(i*2.3+op*3), oyb=224-143*op;
+ring(ox,oyb,2.5+2*op,violet,1.7,(0.15+0.55*io/4)*ease(t,0,0.08));
+}
+arrow(128,204,103,180,aqua,3);
+arrow(166,204,191,180,violet,3);
+arrow(147,77,147,99,gold,3);
+for(let i=0;i<4;i++){
+const ep=(u*5+i/4)-floor(u*5+i/4);
+dot(147,50+75*ep,2.5,gold,0.85);
+}
+for(let i=0;i<5;i++){
+const yy=250-48*i;
+line(380,yy,600,yy,faint,1,0.55);
+}
+arrow(380,250,613,250,muted,2);
+arrow(380,250,380,36,muted,2);
+mark(609,274,"Q",ink);
+mark(360,35,"n",ink);
+line(380,250,600,58,aqua,1,0.2);
+line(380,250,600,202,violet,1,0.2);
+for(let i=0;i<50;i++){
+const a=i/50, b=min((i+1)/50,u);
+if(a<u){
+line(380+220*a,250-24*ic*a,380+220*b,250-24*ic*b,aqua,3);
+line(380+220*a,250-12*io*a,380+220*b,250-12*io*b,violet,3);
+}
+}
+dash(gx,250,gx,cy,gold,1,0.55);
+dash(380,cy,gx,cy,aqua,1,0.5);
+dash(380,oy,gx,oy,violet,1,0.5);
+dot(gx,cy,5,aqua);
+dot(gx,oy,5,violet);
+ring(gx,cy,9,gold,1.5);
+meter("氯气",nc,2,"mmol",aqua);
+meter("氧气",no,2,"mmol",violet);

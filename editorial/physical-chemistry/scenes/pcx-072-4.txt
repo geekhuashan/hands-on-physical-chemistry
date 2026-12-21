@@ -1,0 +1,31 @@
+六份换六份，气体变了吗？
+燃烧葡萄糖
+每个圆内，蓝色面积表示氧气量，青绿色面积表示二氧化碳量。拖到一半，两种气体各有0.030摩尔，总量始终是0.060摩尔。生成的水留在液相，气体计量数差为零。
+===画面===
+const xi=0.010*t
+const oxygen=6*(0.010-xi)
+const carbon=6*xi
+const r=8*sqrt(t)
+box(166,76,308,162,blue,0.07,8)
+frame(166,76,308,162,ink,2,1,8)
+line(166,76,474,76,gold,6)
+box(301,54,38,16,muted,0.7,4)
+line(320,32,320,63,muted,5)
+for(let i=0;i<6;i++){
+const x=230+89*(i%3)+6*sin(2*pi*t+i)
+const y=114+52*floor(i/3)+5*cos(2*pi*t+i)
+ring(x,y,16,faint,1.5)
+dot(x,y,12,blue)
+if(t>0){
+dot(x,y,12*sqrt(t),aqua)
+}
+oval(220+40*i,223,r,0.53*r,aqua)
+}
+line(182,231,457,231,muted,1,0.65)
+dot(65,113,6,blue)
+dot(65,157,6,aqua)
+mark(105,113,"O₂",blue)
+mark(105,157,"CO₂",aqua)
+mark(525,221,"H₂O",aqua)
+meter("氧气量",oxygen,3,"mol",blue)
+meter("二氧化碳",carbon,3,"mol",aqua)

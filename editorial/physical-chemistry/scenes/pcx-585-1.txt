@@ -1,0 +1,29 @@
+时间片切薄，斜率怎么看？
+缩短时间片
+黑线是碳酸氢根的浓度曲线，金色横段是Δt，红色竖段表示浓度下降量。时间片从2秒缩到0.2秒时，蓝色割线的斜率趋近灰色切线的斜率。起点的切线斜率等于反应速率乘以计量系数−1。
+===画面===
+const dt = lerp(2,0.2,t);
+const dc = dt+0.1*dt*dt;
+const px = 150+150*dt;
+const py = 76+61*dc;
+arrow(104,270,568,270,muted,2)
+arrow(104,270,104,32,muted,2)
+mark(585,270,"t",muted)
+mark(78,37,"c",muted)
+dash(104,76,150,76,muted,1)
+dash(150,76,150,270,muted,1)
+dash(150,76,510,222.4,muted,2)
+for(let i=0;i<40;i++){
+const a = i*0.06;
+const b = (i+1)*0.06;
+line(150+150*a,76+61*(a+0.1*a*a),150+150*b,76+61*(b+0.1*b*b),ink,3)
+}
+line(150,76,px,76,gold,4)
+line(px,76,px,py,red,4)
+line(150,76,px,py,blue,3)
+dot(150,76,4,ink)
+dot(px,py,4,blue)
+mark((150+px)/2,48,"Δt",ink)
+mark(px+32,(76+py)/2+5,"Δc",red)
+meter("时间片",dt,2,"s",gold)
+meter("片内斜率",-dc/dt,2,"mmol/(L·s)",blue)

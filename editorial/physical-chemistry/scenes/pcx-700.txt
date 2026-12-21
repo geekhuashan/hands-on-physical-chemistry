@@ -1,0 +1,76 @@
+同一个泡能托起两粒屑吗？
+挂一粒屑
+挂两粒屑
+水下搭载|看盆里紧贴气泡的褐色细屑，两者浸没时占去的体积相加，就能算出向上的浮力。|F_b=\rho_l g(V_b+V_p)
+上下较劲|青箭头向上托，紫箭头向下拉，把泡内空气和细屑的重量都扣掉，就能判断松手时的方向。|F_0=F_b-g(\rho_gV_b+\rho_pV_p)
+松手见分晓|沿零线看金点往哪边走，冲量曲线的斜率就是浮力减重力，挂一粒为正，挂两粒为负。|F_0=(19.58-14.70n)\,\mu\mathrm{N}
+假设泡屑始终贴牢且体积恒定，位移放大示意，挂两粒时浮力减重力约为向下九点八二微牛顿。
+盆中泡屑
+浮重冲量差
+放手观察
+===画面===
+const n=1+k, u=clip(t/0.94), ms=20*u, fb=9.8*(2+n), fg=9.8*(0.0024+2.5*n), f=fb-fg;
+const cx=149, y0=151, cy=y0+(k===0?-48:48)*u*u, r=27, p=r*pow(0.5,1/3), gap=r+p-1;
+const dx=k===0?0:p, dy=sqrt(gap*gap-dx*dx), py=cy+dy;
+const x0=380, x1=594, z=127, scale=0.54, px=lerp(x0,x1,u), jy=z-scale*f*ms;
+box(23,59,268,204,blue,0.10,20);
+box(25,61,264,200,blue,0.14,18);
+for(let i=0;i<6;i++){
+const yy=84+i*29;
+line(32,yy,282,yy,faint,1,0.28);
+line(35,yy,42,yy,muted,1,0.55);
+}
+line(24,57,290,57,aqua,2,0.85);
+arc(31,47,10,3.45,6.12,ink,1.5,0.65);
+arc(49,44,13,3.65,6.16,ink,1.5,0.6);
+arc(68,49,8,3.40,6.18,ink,1.5,0.55);
+line(25,42,25,240,muted,4,0.85);
+line(289,42,289,240,muted,4,0.85);
+arc(45,240,20,pi/2,pi,muted,4,0.85);
+arc(269,240,20,0,pi/2,muted,4,0.85);
+line(45,260,269,260,muted,4,0.85);
+ring(cx,y0,r,muted,1.5,0.46);
+ring(cx-dx,y0+dy,p,muted,1.5,0.46);
+if(k===1){
+ring(cx+dx,y0+dy,p,muted,1.5,0.46);
+}
+dash(88,y0,88,cy,muted,1.5,0.65);
+line(82,y0,94,y0,muted,1.5,0.65);
+line(82,cy,94,cy,gold,2,0.9);
+oval(cx,cy,r,r,blue,0.40);
+ring(cx,cy,r,aqua,2.2,0.95);
+arc(cx,cy,r-6,3.55,4.69,ink,2.8,0.82);
+dot(cx+12,cy+11,4,ink,0.26);
+dot(cx-dx,py,p,gold,0.95);
+dot(cx-dx,py,p-2.5,red,0.52);
+dot(cx-dx-5,py-6,3,ink,0.38);
+if(k===1){
+dot(cx+dx,py,p,gold,0.95);
+dot(cx+dx,py,p-2.5,red,0.52);
+dot(cx+dx-5,py-6,3,ink,0.38);
+}
+line(cx+r+4,cy,237,cy,muted,1,0.54);
+arrow(219,cy,219,cy-fb*0.84,aqua,2.8,0.95);
+arrow(239,cy,239,cy+fg*0.84,violet,2.8,0.95);
+arrow(262,cy,262,cy-f*1.9,gold,2.8,ease(t,0.28,0.63));
+for(let i=0;i<5;i++){
+const gx=x0+i*(x1-x0)/4, gy=47+i*50;
+line(gx,48,gx,247,faint,1,0.64);
+line(x0,gy,x1,gy,faint,1,0.64);
+}
+arrow(x0,253,x0,45,muted,1.7,0.9);
+arrow(x0,z,607,z,muted,1.7,0.9);
+mark(379,30,"J",ink);
+mark(609,108,"t",ink);
+line(x0,z,x1,z-scale*f*20,k===0?aqua:violet,2,0.32);
+for(let i=0;i<24;i++){
+const a=min(u,i/24), b=min(u,(i+1)/24);
+line(lerp(x0,x1,a),z-scale*f*20*a,lerp(x0,x1,b),z-scale*f*20*b,gold,3,0.96);
+}
+dash(px,z,px,jy,muted,1.4,0.78);
+dash(x0,jy,px,jy,muted,1.4,0.78);
+dot(x0,z,3,ink,0.75);
+dot(px,jy,9,gold,0.22);
+dot(px,jy,5,gold,1);
+meter("浮力冲量",fb*ms,2,"nN·s",blue);
+meter("浮重冲量差",f*ms,2,"nN·s",blue);

@@ -1,0 +1,29 @@
+可用空间为什么要乘两次？
+铺满蓝色方格
+蓝色正方形用边长示意 V꜀−b。涂到一半时，涂色宽度只有这条边的一半，面积也只有整块的一半。铺满时，长和宽各给出一份 V꜀−b。用这个平方乘斜率等式两边，左边就只剩 RT꜀。
+===画面===
+const side=148
+const fraction=0.12+0.88*t
+const fill=side*fraction
+box(81,66,side,side,blue,0.07)
+box(81,66,fill,side,blue,0.3)
+frame(81,66,side,side,blue,2)
+line(81+fill,66,81+fill,214,gold,3)
+line(81,230,229,230,muted,1.5)
+line(81,224,81,236,muted,1.5)
+line(229,224,229,236,muted,1.5)
+line(65,66,65,214,muted,1.5)
+line(59,66,71,66,muted,1.5)
+line(59,214,71,214,muted,1.5)
+mark(155,255,"V꜀−b",blue)
+arrow(264,140,341,140,muted,2)
+box(401,92,123,123,violet,0.13)
+frame(401,92,123,123,violet,2)
+line(401,92,440,53,violet,2)
+line(524,92,563,53,violet,2)
+line(524,215,563,176,violet,2)
+line(440,53,563,53,violet,2)
+line(563,53,563,176,violet,2)
+mark(471,248,"V꜀³",violet)
+meter("已铺宽度",fraction*100,0,"%",gold)
+meter("已铺面积",fraction*100,0,"%",blue)

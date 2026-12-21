@@ -1,0 +1,74 @@
+少放几粒石灰石，表针停在哪？
+投料0.720毫摩尔
+投料0.240毫摩尔
+罐中生气|看罐底石粒的亮白内芯逐渐缩小，浅灰氧化钙留在原位，冒出的蓝点代表二氧化碳。|n_g=\xi
+表盘目标|沿右图斜线往上看，每放出等量气体，压力就升高同样一截，青线标出共存压力。|n_{g,e}=\frac{p_eV}{RT}
+两道上限|看金点先碰青色横线还是紫色竖线，分别对应达到共存压力和碳酸钙恰好耗尽。|p_f=\min(p_e,n_0RT/V)
+示意罐恒温1000开尔文，气相固定为1.00升，假设共存压力为4.00千帕，少料罐终态约2.00千帕。
+密封石灰石罐
+气量与气压
+推进受热分解
+===画面===
+const stock = k === 0 ? 0.720 : 0.240, slope = 8.314, target = 4.00, required = target / slope;
+const progress = ease(t, 0, 0.92), extent = min(stock, required) * progress, pressure = slope * extent;
+const gx = 371, gy = 250, sx = 300, sy = 42, capX = gx + sx * stock, targetY = gy - sy * target;
+const px = gx + sx * extent, py = gy - sy * pressure, limitX = gx + sx * min(stock, required);
+box(0, 0, 640, 300, faint);
+box(49, 97, 220, 166, blue, 0.08, 19);
+box(59, 232, 200, 23, muted, 0.13, 9);
+frame(49, 97, 220, 166, muted, 2, 19);
+line(59, 119, 59, 229, ink, 2, 0.21);
+line(259, 119, 259, 229, blue, 2, 0.30);
+for(let i=0;i<6;i++){
+const tickY = 128 + 17 * i;
+line(245, tickY, 256, tickY, muted, 1, 0.65);
+}
+for(let i=0;i<32;i++){
+const visibility = clip(32 * pressure / target - i);
+const phase = 2 * pi * (i * 0.618 + progress * (0.36 + 0.10 * (i % 4)));
+const cloudX = 74 + 23 * (i % 8) + 7 * sin(phase), cloudY = 126 + 26 * floor(i / 8) + 8 * cos(phase);
+dot(cloudX, cloudY, 2.7, blue, 0.84 * visibility);
+}
+for(let i=0;i<9;i++){
+const available = clip(stock / 0.08 - i), spent = clip(extent / 0.08 - i);
+const rockX = 82 + 35 * (i % 5) + 11 * floor(i / 5), rockY = 242 - 22 * floor(i / 5) - 3 * (i % 2);
+const core = sqrt(max(0, 1 - spent));
+oval(rockX, rockY + 4, 15, 7, faint, 0.46 * available);
+oval(rockX, rockY, 13 + i % 3, 8 + i % 2, muted, 0.95 * available);
+oval(rockX - 2, rockY - 2, 11 * core + 0.01, 6 * core + 0.01, ink, available * (1 - spent));
+}
+box(67, 86, 184, 19, muted, 1, 5);
+line(73, 91, 244, 91, ink, 2, 0.55);
+line(153, 85, 153, 75, muted, 6);
+dot(153, 53, 30, faint);
+ring(153, 53, 30, muted, 2);
+const start = 0.80 * pi, sweep = 1.40 * pi, goalAngle = start + sweep * target / 5, needle = start + sweep * pressure / 5;
+arc(153, 53, 23, start, start + sweep, faint, 2, 0.7);
+for(let i=0;i<11;i++){
+const angle = start + sweep * i / 10, tickColor = i === 8 ? aqua : muted;
+line(153 + 19 * cos(angle), 53 + 19 * sin(angle), 153 + 24 * cos(angle), 53 + 24 * sin(angle), tickColor, 2);
+}
+dot(153 + 26 * cos(goalAngle), 53 + 26 * sin(goalAngle), 2, aqua);
+line(153, 53, 153 + 21 * cos(start), 53 + 21 * sin(start), muted, 1, 0.55);
+line(153, 53, 153 + 20 * cos(needle), 53 + 20 * sin(needle), gold, 2.5);
+dot(153, 53, 3.5, gold);
+for(let i=1;i<5;i++){
+const gridY = gy - sy * i;
+line(gx, gridY, 601, gridY, faint, 1, 0.42);
+}
+arrow(gx, gy, 611, gy, muted, 1.6);
+arrow(gx, gy, gx, 37, muted, 1.6);
+mark(355, 45, "p", ink);
+mark(607, 268, "n", ink);
+dash(gx, targetY, 601, targetY, aqua, 1.6, 0.88);
+dash(capX, gy, capX, 52, violet, 1.6, 0.84);
+dash(gx, gy, gx + sx * required, targetY, blue, 2, 0.42);
+line(gx, gy, px, py, blue, 3.5);
+dash(gx, py, px, py, gold, 1, 0.62);
+dash(px, gy, px, py, gold, 1, 0.62);
+ring(gx + sx * required, targetY, 5, aqua, 1.8);
+ring(limitX, gy - sy * min(target, stock * slope), 8, k === 0 ? aqua : violet, 1.5, 0.75);
+dot(gx, gy, 3, muted);
+dot(px, py, 4.5, gold);
+meter("剩余石灰石", max(0, stock - extent), 3, "mmol", blue);
+meter("气体分压", pressure, 2, "kPa", gold);

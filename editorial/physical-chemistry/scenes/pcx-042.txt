@@ -1,0 +1,81 @@
+再倒一杯，温度计会动吗？
+倒入30 ℃奶
+倒入10 ℃奶
+液面抬升|看细流从小杯落进大杯，乳白色液面逐渐抬高，新增质量占一杯的比例记作入杯份数。|m=200(1+r)
+能量合算|以二十度为参考，把两份牛奶的显热相加，再除以合计热容，右边金点就给出杯中温度。|T=20+\frac{10+r(T_2-20)}{1+r}
+合杯读数|沿金点的横向引导线看温度，等两杯质量都计入，同温时停在三十度，凉奶对照停在二十度。|T_f=\frac{30+T_2}{2}
+假设每杯二百克、无散热、入杯即混匀，比热容取每克每开尔文三点九焦耳，同温合杯后相对二十摄氏度的显热约十五点六千焦。
+大杯与小杯
+质量与温度
+倒入第二杯
+===画面===
+const r=ease(t,0,0.93), m=200*(1+r), source=k==0?30:10, temp=(30+r*source)/(1+r);
+const milk="#fff1d8", coldMilk="#d9edf9", sourceMilk=k==0?milk:coldMilk, sourceAccent=k==0?gold:blue;
+const level=258-52*(1+r), cot=0.78*(1-r), sn=1/sqrt(1+cot*cot), cs=cot*sn;
+const lipX=164, lipY=99, depth=77, mouth=75, rimX=lipX+mouth*cs, rimY=lipY-mouth*sn;
+const heelX=lipX+depth*sn, heelY=lipY+depth*cs, backX=rimX+depth*sn, backY=rimY+depth*cs;
+const flow=clip(20*r)*clip(16*(1-r)), bulbY=238, fillTop=221-2.6*(temp-20);
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+oval(144,267,98,8,faint,0.6);
+frame(198,162,55,68,muted,4,17);
+frame(198,169,46,54,blue,2,13);
+box(56,140,160,121,blue,0.14,12);
+box(61,level,150,258-level,milk,0.96,5);
+oval(136,level,74,4,milk,1);
+line(66,level+2,205,level+2,gold,1,0.72);
+dash(66,206,207,206,blue,1.5,0.75);
+dash(66,154,207,154,faint,1,0.55);
+frame(56,140,160,121,muted,2,12);
+oval(136,141,80,6,muted,0.27);
+line(55,141,217,141,ink,2,0.65);
+for(let i=0;i<9;i++){
+const tickY=154+13*i;
+line(62,tickY,62+(i%2==0?13:7),tickY,blue,1.3,0.75);
+}
+box(100,121,12,115,"#182a42",1,6);
+frame(100,121,12,115,ink,1.5,6);
+line(106,133,106,bulbY,muted,3,0.68);
+line(106,fillTop,106,bulbY,gold,3);
+dot(106,bulbY,8,ink);
+dot(106,bulbY,5,gold);
+for(let i=0;i<4;i++){
+const tickY=143+26*i;
+line(112,tickY,119,tickY,muted,1);
+}
+for(let i=0;i<22;i++){
+const f=(i+0.5)/22, dy=depth*cs*f;
+line(lipX+depth*sn*f,lipY+dy,heelX+(depth*cs-dy)*cot,lipY+dy,sourceMilk,2.4,clip(25*(1-r)));
+}
+line(lipX,lipY,heelX,heelY,muted,3);
+line(heelX,heelY,backX,backY,muted,3);
+line(backX,backY,rimX,rimY,muted,3);
+line(lipX,lipY,rimX,rimY,ink,2,0.54);
+line(heelX-8*cs,heelY+8*sn,backX+8*cs,backY-8*sn,sourceAccent,1,0.56);
+for(let i=0;i<12;i++){
+const a=i/12, b=(i+1)/12;
+line(lipX-15*a+6*a*a,lerp(lipY,level,a),lipX-15*b+6*b*b,lerp(lipY,level,b),sourceMilk,4,flow);
+}
+oval(lipX-9,level,15,3,gold,0.48*flow);
+const gx=393, gy=245, span=193, yStart=76, ySpan=130, px=gx+span*r, py=yStart+ySpan*(30-temp)/10;
+for(let i=0;i<5;i++){
+const gridX=gx+span*i/4, gridY=yStart+ySpan*i/4;
+line(gridX,58,gridX,gy,faint,1,0.6);
+line(gx,gridY,586,gridY,faint,1,0.6);
+}
+arrow(gx,gy,602,gy,muted,1.6);
+arrow(gx,gy,gx,47,muted,1.6);
+mark(375,49,"T",ink);
+mark(602,263,"m",ink);
+for(let i=0;i<32;i++){
+const a=i/32, b=(i+1)/32, c=min(b,max(a,r));
+line(gx+span*a,yStart+ySpan*(30-source)*a/(10*(1+a)),gx+span*b,yStart+ySpan*(30-source)*b/(10*(1+b)),blue,2,0.46);
+line(gx+span*a,yStart+ySpan*(30-source)*a/(10*(1+a)),gx+span*c,yStart+ySpan*(30-source)*c/(10*(1+c)),aqua,3);
+}
+dash(px,py,px,gy,gold,1,0.65);
+dash(gx,py,px,py,gold,1,0.65);
+ring(gx,yStart,7,ink,1.5);
+ring(586,yStart+ySpan*(30-source)/20,7,aqua,1.5);
+dot(px,py,4.8,gold);
+meter("杯中质量",m,0,"g",blue);
+meter("杯中温度",temp,1,"℃",gold);

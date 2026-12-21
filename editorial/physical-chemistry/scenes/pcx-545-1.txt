@@ -1,0 +1,33 @@
+余量差没变，怎么慢下来了？
+增加已配走量
+把蓝白可能的搭档排成金色格面，这是按浓度铺开的示意。横边是 a−x，竖边是 b−x。x 从0增到1，两边同时缩短，格面从12缩到5。式子把这片面积乘上恒定的 k，速率便从6降到2.5。
+===画面===
+const x = t;
+const w = 60*(6-x);
+const h = 50*(2-x);
+const p = (6-x)*(2-x);
+const rate = 0.50*p;
+frame(120,95,360,100,faint,2);
+box(120,95,w,h,gold,0.22);
+for(let i=0;i<7;i++){
+const q = 60*i;
+if(q<=w){
+line(120+q,95,120+q,95+h,gold,2);
+}
+}
+for(let i=0;i<3;i++){
+const q = 50*i;
+if(q<=h){
+line(120,95+q,120+w,95+q,gold,2);
+}
+}
+frame(120,95,w,h,gold,3);
+line(120,65,120+w,65,blue,3);
+line(90,95,90,95+h,aqua,3);
+mark(300,37,"a−x",blue);
+mark(52,145,"b−x",aqua);
+arrow(480,220,120+w,220,red,3);
+arrow(515,195,515,95+h,red,3);
+mark(300,258,"x",red);
+meter("余量乘积",p,2,"(毫摩尔/升)²",gold);
+meter("反应速率",rate,2,"毫摩尔/(升·分钟)",blue);

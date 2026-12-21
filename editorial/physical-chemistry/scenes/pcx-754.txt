@@ -1,0 +1,76 @@
+两颗油滴合成一颗能省多少能量？
+张力10mN/m
+张力5mN/m
+靠近油滴|看瓶中两颗金色油滴向中间靠拢，先保留各自边界，再让夹住的水膜排出。|V=2\frac{4\pi r^3}{3}
+缩小界面|看蓝色外轮廓连成一体，保持油量不变，右图沿面积减少的方向留下轨迹。|R=2^{1/3}r,\quad A_f/A_i=2^{-1/3}
+能量下降|看金点沿曲线落向终点，面积差乘所选张力，切换后下降能量随张力减半。|\Delta G_\gamma=\gamma(A_f-A_i)
+假设初始半径均为10微米，张力10毫牛顿每米时降低约5.2皮焦。中间形状为体积守恒示意，固定温度并忽略其他自由能项。
+瓶中油滴
+界面能变化
+让油滴靠拢
+===画面===
+const gamma=k===0?0.01:0.005, r=10, approach=ease(t,0,0.33), q=ease(t,0.34,0.88), s=1-q;
+const a=r*pow(2/(1+1.5*s-0.5*s*s*s),1/3), area=4*pi*a*a*(1+s), initial=8*pi*r*r;
+const energy=gamma*(area-initial), scale=4, radius=a*scale, offset=radius*s+17*(1-approach), angle=acos(s);
+const left=158-offset, right=158+offset, cy=160, px=378+222*q, py=83-energy*28;
+box(43,57,230,218,aqua,0.07,22);
+box(110,24,96,24,muted,0.55,7);
+frame(110,24,96,24,ink,2,0.8,7);
+line(119,48,119,57,ink,2,0.75);
+line(197,48,197,57,ink,2,0.75);
+line(119,57,65,57,ink,2,0.75);
+line(197,57,251,57,ink,2,0.75);
+arc(65,79,22,pi,1.5*pi,ink,2,0.75);
+arc(251,79,22,1.5*pi,2*pi,ink,2,0.75);
+line(43,79,43,253,ink,2,0.75);
+line(273,79,273,253,ink,2,0.75);
+arc(65,253,22,0.5*pi,pi,ink,2,0.75);
+arc(251,253,22,0,0.5*pi,ink,2,0.75);
+line(65,275,251,275,ink,2,0.75);
+line(46,90,270,90,aqua,2,0.5);
+for(let i=0;i<5;i++){
+line(254,115+i*28,267,115+i*28,muted,1,0.65);
+}
+ring(101,160,40,muted,1,0.28);
+ring(215,160,40,muted,1,0.28);
+dot(left,cy,radius,gold,0.85);
+dot(right,cy,radius,gold,0.85);
+if(q===0){
+ring(left,cy,radius,blue,2.5);
+ring(right,cy,radius,blue,2.5);
+}else{
+arc(left,cy,radius,angle,2*pi-angle,blue,2.5);
+arc(right,cy,radius,pi+angle,3*pi-angle,blue,2.5);
+}
+oval(left-radius*0.25,cy-radius*0.33,radius*0.14,radius*0.24,ink,0.3);
+oval(right+radius*0.25,cy-radius*0.33,radius*0.14,radius*0.24,ink,0.3);
+if(t<0.34){
+arrow(85,222,85+23*approach,222,aqua,2.5,0.9);
+arrow(231,222,231-23*approach,222,aqua,2.5,0.9);
+arrow(158,146,158,122,aqua,2,approach);
+arrow(158,174,158,198,aqua,2,approach);
+}
+line(158,160,right+radius,160,ink,1.5,0.7);
+dot(158,160,2,ink,0.9);
+line(378,83,607,83,muted,2);
+arrow(378,256,378,65,muted,2);
+mark(610,62,"q",ink);
+mark(359,64,"ΔGγ",ink);
+for(let i=0;i<4;i++){
+line(378,120+i*36,600,120+i*36,faint,1,0.5);
+}
+for(let i=0;i<60;i++){
+const qa=i/60, qb=(i+1)/60, sa=1-qa, sb=1-qb;
+const aa=r*pow(2/(1+1.5*sa-0.5*sa*sa*sa),1/3), ab=r*pow(2/(1+1.5*sb-0.5*sb*sb*sb),1/3);
+const ga=gamma*(4*pi*aa*aa*(1+sa)-initial), gb=gamma*(4*pi*ab*ab*(1+sb)-initial);
+line(378+222*qa,83-ga*28,378+222*qb,83-gb*28,blue,2,0.32);
+if(qb<=q){
+line(378+222*qa,83-ga*28,378+222*qb,83-gb*28,aqua,3,0.95);
+}
+}
+dash(px,83,px,py,gold,1.5,0.6);
+dash(378,py,px,py,gold,1.5,0.6);
+ring(378,83,4,ink,1.5,0.9);
+dot(px,py,5,gold);
+meter("总面积",area,0,"μm²",blue);
+meter("能量变化",energy,2,"pJ",gold);

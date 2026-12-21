@@ -1,0 +1,73 @@
+电场加倍，乳清里的钠跑得多快？
+电场 100 V/m
+电场 200 V/m
+乳清过膜|淡黄乳清流过中格，青色钠离子向右穿膜，紫色氯离子向左穿膜。|z_{\mathrm{Na}}=+1,\ z_{\mathrm{Cl}}=-1
+拆开通量|膜前浓度暂时均匀，扩散项为零，向右的电场越强，钠的净通量越大。|J=-D\partial_x c+\frac{DzFcE}{RT}
+读出通量|沿斜线找到当前电场对应的金点，电场翻倍时，钠的通量读数也翻倍。|J_{\mathrm{Na}}=\frac{DFc}{RT}E
+假设膜前局部浓度均匀且温度为298 K，电场达100 V/m时钠通量约为38.9 μmol/(m²·s)，粒子轨迹为示意。
+乳清膜流道
+电场与钠通量
+调强向右电场
+===画面===
+const u=min(t/0.92,1), field=(k===0?100:200)*u;
+const factor=1e-9*10*96485/(8.314*298)*1e6, flux=factor*field;
+const travel=(k===0?1:2)*1.35*u*u;
+const px=383+field, py=242-2.1*flux;
+line(321,27,321,273,faint,1,0.6);
+box(36,64,248,174,blue,0.12,14);
+box(111,68,94,166,gold,0.19,3);
+line(53,88,270,88,blue,1,0.38);
+line(113,88,203,88,gold,2,0.55);
+frame(36,64,248,174,muted,2,0.88,14);
+box(46,101,7,113,red,0.74,3);
+box(267,101,7,113,blue,0.85,3);
+mark(49,48,"+",red);
+mark(270,48,"−",blue);
+line(157,27,157,63,gold,10,0.20);
+line(157,238,157,272,gold,10,0.20);
+arrow(157,30,157,58,gold,2,0.74);
+arrow(157,241,157,269,gold,2,0.74);
+arrow(79,105,79,220,blue,1,0.28);
+arrow(239,105,239,220,blue,1,0.28);
+dash(133,113,133,218,gold,1,0.26);
+dash(183,113,183,218,gold,1,0.26);
+box(103,65,8,172,violet,0.23,3);
+box(205,65,8,172,aqua,0.23,3);
+for(let i=0;i<15;i++){
+const yy=72+11*i;
+line(104,yy,110,yy+4,violet,2,0.83);
+line(206,yy,212,yy+4,aqua,2,0.83);
+}
+if(field>1){
+arrow(90,45,90+0.71*field,45,blue,2,0.87);
+}
+for(let i=0;i<10;i++){
+const sp=i<5?1:-1, row=i<5?i:i-5, yy=107+23*row+(sp===1?0:10);
+const phase=travel+0.198*row+(sp===1?0.08:0.19), p=phase-floor(phase);
+const xx=158+sp*(96*p-16), opacity=min(1,10*p,10*(1-p)), hue=sp===1?aqua:violet;
+line(xx-sp*min(field*0.07,96*p),yy,xx,yy,hue,2,0.42*opacity);
+dot(xx,yy,4,hue,opacity);
+line(xx-2,yy,xx+2,yy,ink,1,opacity);
+if(sp===1){
+line(xx,yy-2,xx,yy+2,ink,1,opacity);
+}
+}
+for(let i=0;i<5;i++){
+line(383+50*i,54,383+50*i,242,faint,1,0.58);
+line(383,242-42*i,599,242-42*i,faint,1,0.58);
+}
+arrow(383,242,609,242,muted,2,0.92);
+arrow(383,242,383,43,muted,2,0.92);
+mark(606,263,"E",ink);
+mark(361,47,"J",ink);
+line(383,242,583,242-420*factor,blue,2,0.55);
+ring(483,242-210*factor,4,blue,1,0.82);
+ring(583,242-420*factor,4,blue,1,0.82);
+dash(px,py,px,242,gold,1,0.58);
+dash(383,py,px,py,gold,1,0.58);
+line(383,242,px,py,aqua,3,0.95);
+dot(383,242,3,muted);
+ring(px,py,9,gold,2,0.55);
+dot(px,py,4.5,gold);
+meter("电场",field,1,"V/m",blue);
+meter("钠通量",flux,2,"μmol/(m²·s)",gold);

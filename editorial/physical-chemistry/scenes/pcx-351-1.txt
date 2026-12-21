@@ -1,0 +1,31 @@
+薄壳里的新位置怎么数？
+收薄球壳
+蓝球内有N个态，金壳表示能量上限从Eꜰ升到E后新增的态。以Eꜰ为单位把能宽从0.44缩到0.04，新增态数除以能宽所得的差商就更接近费米能量处的态密度。
+===画面===
+const width = lerp(0.44,0.04,t)
+const energy = 1+width
+const count = pow(energy,1.5)
+const x = 270
+const y = 149
+const r = 100
+const outer = r*sqrt(energy)
+ring(x,y,(r+outer)/2,gold,outer-r,0.36)
+dot(x,y,r,blue,0.16)
+ring(x,y,outer,gold,2.5)
+ring(x,y,r,blue,2)
+for(let i=0;i<48;i++){
+const a = i*2*pi/48
+const b = (i+1)*2*pi/48
+line(x+r*cos(a),y+29*sin(a),x+r*cos(b),y+29*sin(b),blue,1.2,0.56)
+line(x+37*cos(a),y+r*sin(a),x+37*cos(b),y+r*sin(b),blue,1.2,0.44)
+}
+dot(x,y,3,ink)
+arrow(x,y,x+r,y,blue,2)
+mark(318,103,"kꜰ",blue)
+line(x+r,y,x+outer,y,gold,5)
+line(x+outer,y,450,98,gold,1.5)
+mark(474,91,"E",gold)
+line(x+r*cos(0.61),y+r*sin(0.61),450,218,blue,1.5)
+mark(477,224,"Eꜰ",blue)
+meter("能宽",width,2,"Eꜰ",gold)
+meter("差商",(count-1)/width,2,"N/Eꜰ",blue)

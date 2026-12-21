@@ -1,0 +1,77 @@
+把氢换成氘，波峰会晚来多少？
+普通氢 1u
+氘 2u
+从水到键|瓶里的水让人看见一次来回，再看槽中两珠，珠间距比平衡时多出的量记作位移。|x=r-r_0
+两珠回拉|沿槽看青色和蓝色两珠，箭头显示各自的加速度，两者相减得到间距的回复加速度。|a_x=-\kappa x/\mu
+波峰计时|沿右图从起始峰数到下一峰，琥珀横线标出周期，周期越长每秒完成的伸缩越少。|\nu=1/T=\frac{1}{2\pi}\sqrt{\kappa/\mu}
+示意把一根键当作小幅振动的弹簧，假设换氘前后力常数相同，换氘后频率约为原来的0.73倍，横轴以氧氢周期为单位。
+水瓶与弹簧
+位移随时间
+推进振动
+===画面===
+const mass=k===0?1:2,mu=16*mass/(16+mass),rate=sqrt((16/17)/mu),period=1/rate;
+const time=1.42*t,phase=2*pi*rate*time,q=cos(phase),cx=153,cy=210;
+const oxygen=cx-79*mass/(16+mass)-38*q*mass/(16+mass),hydrogen=cx+79*16/(16+mass)+38*q*16/(16+mass);
+const ox0=cx-79*mass/(16+mass),hy0=cx+79*16/(16+mass),bead=k===0?12:16;
+const gx=380,gy=153,span=222/1.42,amp=61,px=gx+span*time,py=gy-amp*q,peak=gx+span*period;
+box(107,45,91,87,blue,0.07,20);
+box(131,24,43,19,muted,0.35,5);
+frame(131,24,43,19,muted,1.5,5);
+for(let i=0;i<6;i++){
+line(136+6*i,28,136+6*i,38,ink,1,0.32);
+}
+frame(107,43,91,89,muted,2,19);
+const slosh=9*sin(5*pi*t)*(1-t)*(1-t);
+for(let i=0;i<24;i++){
+const bx=111+83*i/24,bn=111+83*(i+1)/24,f=2*i/24-1,g=2*(i+1)/24-1,wy=84+slosh*f,wn=84+slosh*g,bottom=110+17*sqrt(1-f*f);
+box(bx,wy,83/24+0.1,bottom-wy,aqua,0.25);
+line(bx,wy,bn,wn,aqua,2);
+}
+line(115,55,115,71,ink,2,0.42);
+dash(153,146,153,176,faint,1,0.7);
+box(30,181,252,62,muted,0.09,13);
+frame(30,181,252,62,muted,1.5,13);
+line(39,239,274,239,muted,1,0.6);
+dash(ox0,187,ox0,237,aqua,1,0.45);
+dash(hy0,187,hy0,237,blue,1,0.55);
+const start=oxygen+15,end=hydrogen-bead+2;
+for(let i=0;i<16;i++){
+const xa=lerp(start,end,i/16),xb=lerp(start,end,(i+1)/16),ya=i===0?cy:cy+7*cos(pi*i),yb=i===15?cy:cy+7*cos(pi*(i+1));
+line(xa,ya,xb,yb,ink,1.8,0.86);
+}
+dot(oxygen,cy,19,aqua);
+dot(hydrogen,cy,bead,blue);
+dot(oxygen-5,cy-6,4,ink,0.35);
+dot(hydrogen-3,cy-4,3,ink,0.4);
+if(abs(q)>0.15){
+arrow(oxygen,169,oxygen+36*q/16,169,aqua,2);
+arrow(hydrogen,169,hydrogen-36*q/mass,169,blue,2);
+}
+line(oxygen,251,oxygen,263,muted,1);
+line(hydrogen,251,hydrogen,263,muted,1);
+line(oxygen,258,hydrogen,258,gold,2);
+for(let i=0;i<5;i++){
+line(gx,gy-amp+i*amp/2,604,gy-amp+i*amp/2,faint,1,0.5);
+}
+arrow(gx,230,gx,60,muted,1.5);
+arrow(gx,gy,615,gy,muted,1.5);
+mark(358,70,"x",ink);
+mark(610,175,"t",ink);
+const other=k===0?sqrt(9/17):1;
+for(let i=0;i<76;i++){
+const a=1.42*i/76,b=1.42*(i+1)/76;
+line(gx+span*a,gy-amp*cos(2*pi*other*a),gx+span*b,gy-amp*cos(2*pi*other*b),violet,1.5,0.46);
+line(gx+span*a,gy-amp*cos(2*pi*rate*a),gx+span*b,gy-amp*cos(2*pi*rate*b),blue,2,0.38);
+const c=min(a,time),d=min(b,time);
+line(gx+span*c,gy-amp*cos(2*pi*rate*c),gx+span*d,gy-amp*cos(2*pi*rate*d),aqua,2.5);
+}
+const bracket=ease(t,0.58,0.72);
+dash(gx,gy-amp,gx,45,muted,1,bracket);
+dash(peak,gy-amp,peak,45,muted,1,bracket);
+line(gx,45,peak,45,gold,2,bracket);
+dot(gx,45,3,gold,bracket);
+dot(peak,45,3,gold,bracket);
+dash(px,gy,px,py,gold,1.5,0.75);
+dot(px,py,5,gold);
+meter("相对位移",q,2,"A",blue);
+meter("经过时间",time,2,"T₀",blue);

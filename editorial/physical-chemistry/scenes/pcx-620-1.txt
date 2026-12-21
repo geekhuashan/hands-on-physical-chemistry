@@ -1,0 +1,32 @@
+时间片越窄，斜率越接近谁？
+缩窄时间片
+示意取慢档，从开灯后100微秒的金点向右截一片。青绿竖边是Δc，横边是Δt，两者相除就是片内的平均斜率。片宽从400缩到20微秒，青绿斜边贴近金色切线，读数也就靠近金点的瞬时斜率。
+===画面===
+const span=400-380*t
+const left=100
+const right=left+span
+const cLeft=1-exp(-left/100)
+const cRight=1-exp(-right/100)
+const xLeft=75+0.8*left
+const xRight=75+0.8*right
+const yLeft=245-170*cLeft
+const yRight=245-170*cRight
+dash(75,75,555,75,muted,1,0.65)
+arrow(75,245,587,245,muted,2)
+arrow(75,245,75,47,muted,2)
+mark(48,57,"c*",ink)
+mark(601,245,"t",ink)
+for(let i=0;i<80;i++){
+const u=7.5*i
+const v=u+7.5
+line(75+0.8*u,245-170*(1-exp(-u/100)),75+0.8*v,245-170*(1-exp(-v/100)),blue,2)
+}
+line(xLeft-36,yLeft+76.5*exp(-1),xLeft+88,yLeft-187*exp(-1),gold,3)
+line(xLeft,yLeft,xRight,yLeft,aqua,2)
+line(xRight,yLeft,xRight,yRight,aqua,2)
+line(xLeft,yLeft,xRight,yRight,aqua,3)
+dot(xRight,yRight,4,aqua)
+dot(xLeft,yLeft,5,gold)
+mark((xLeft+xRight)/2,162,"Δt",aqua)
+meter("时间片宽",span,0,"μs",aqua)
+meter("平均斜率",1000*(cRight-cLeft)/span,2,"μmol/(L·s)",aqua)

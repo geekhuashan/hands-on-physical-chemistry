@@ -1,0 +1,72 @@
+水倒流时，正离子每秒少走多少？
+回流 1 μm/s
+回流 2 μm/s
+两把尺|沿容器的固定刻线看金色离子右移，再看青色水标向左，两者的间距也在增大。|v_{\rm rel}=v-v_s
+稳态受力|离子上的两支等长箭头分别指向左右，推力与黏滞阻力相抵，离子相对水的速度保持恒定。|v=v_s+\frac{q\mathcal E}{\zeta}
+换算读数|金点随回流增强沿斜线下滑，把左侧离子对容器的速度换成米每秒，再除以场强就得右侧读数。|u_{\rm eff}=\frac{v}{\mathcal E}=u_0+\frac{v_s}{\mathcal E}
+假设场强为每米一百伏且阻力系数固定，水每秒回退一微米时离子每秒前进四微米，图中位移放大示意。
+盐水槽剖面
+有效迁移率
+加大局部回流
+===画面===
+const sweep=min(t/0.9,1), strength=k===0?1:2, back=strength*sweep, speed=5-back, mobility=speed*0.01;
+const ionX=100+19*(5*sweep-0.5*strength*sweep*sweep), ionY=146, waterX=100-9.5*strength*sweep*sweep;
+const axisX=378, baseY=242, spanX=208, topY=66, spanY=122;
+const pointX=axisX+spanX*back/2, pointY=topY+spanY*back/2;
+box(0,0,640,300,faint);
+line(321,26,321,274,faint,1,0.65);
+box(30,66,256,176,blue,0.09,19);
+box(37,93,242,141,blue,0.12,12);
+frame(30,66,256,176,muted,2,0.95,19);
+line(43,93,273,93,blue,2,0.8);
+arrow(209,46,272,46,blue,2);
+mark(191,46,"E",ink);
+for(let i=0;i<13;i++){
+const tickX=46+18*i, tickH=i%3===0?8:4;
+line(tickX,241,tickX,241-tickH,muted,1.2,0.8);
+}
+oval(ionX,ionY,71,41,blue,0.12);
+oval(ionX,ionY,55,30,violet,0.10);
+for(let i=0;i<12;i++){
+const angle=2*pi*i/12+0.12, layer=i%2, negX=ionX+(49+9*layer)*cos(angle), negY=ionY+(29+6*layer)*sin(angle);
+dot(negX,negY,4.3,violet,0.78);
+line(negX-2,negY,negX+2,negY,ink,1,0.82);
+}
+for(let i=0;i<5;i++){
+const flowX=ionX-44+22*i, flowY=194+4*cos(i*1.57), flowLen=back*(7-abs(i-2));
+dot(flowX,flowY,1.6,aqua,0.56);
+if(back>0.08){
+arrow(flowX,flowY,flowX-flowLen,flowY,aqua,1.5,0.86);
+}
+}
+dash(100,108,100,225,muted,1,0.47);
+ring(100,ionY,15,muted,1.3,0.68);
+dash(100,216,waterX,216,aqua,1.5,0.68);
+dot(waterX,216,4.7,aqua);
+dash(ionX,164,ionX,226,gold,1,0.56);
+line(waterX,225,ionX,225,ink,1,0.63);
+line(waterX,222,waterX,229,aqua,1.5);
+line(ionX,222,ionX,229,gold,1.5);
+dot(ionX,ionY,15,gold);
+line(ionX-6,ionY,ionX+6,ionY,faint,2);
+line(ionX,ionY-6,ionX,ionY+6,faint,2);
+arrow(ionX,118,ionX+37,118,blue,2.5);
+arrow(ionX,174,ionX-37,174,red,2.5);
+for(let i=0;i<3;i++){
+const gridY=topY+i*61, gridX=axisX+i*104;
+line(axisX,gridY,602,gridY,faint,1,0.65);
+line(gridX,topY,gridX,baseY,faint,1,0.65);
+}
+arrow(axisX,baseY,606,baseY,muted,1.7);
+arrow(axisX,baseY,axisX,39,muted,1.7);
+mark(357,43,"u",ink);
+mark(587,264,"−vₛ",ink);
+line(axisX,topY,axisX+spanX,topY+spanY,blue,2,0.52);
+line(axisX,topY,pointX,pointY,blue,3.5);
+dash(axisX,pointY,pointX,pointY,gold,1,0.68);
+dash(pointX,pointY,pointX,baseY,gold,1,0.68);
+ring(axisX,topY,5,ink,1.4,0.84);
+dot(pointX,pointY,9,gold,0.21);
+dot(pointX,pointY,5,gold);
+meter("离子速度",speed,1,"μm/s",gold);
+meter("迁移率",mobility,2,"mm²/(V·s)",gold);

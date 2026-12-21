@@ -1,0 +1,37 @@
+为什么乙醇那块还要除一次？
+把配比推向共沸
+上层蓝块是αₐᵦxₐ，青块是1−xₐ。起点两块宽度是0.96和0.20，合起来有1.16。把整块按比例缩进下层的单位宽框，蓝块就占82.8%。到共沸点，总宽正好为一，蓝青交界与液相虚线重合。
+===画面===
+const x=lerp(0.80,0.895,t)
+const alpha=lerp(1.20,1,t)
+const a=alpha*x
+const b=1-x
+const total=a+b
+const y=a/total
+const left=63
+const w=440
+const top=77
+const bottom=173
+const h=62
+const seam=left+w*a
+const end=left+w*total
+const gas=left+w*y
+const liquid=left+w*x
+box(left,top,w*a,h,blue,0.29)
+box(seam,top,w*b,h,aqua,0.26)
+frame(left,top,w*total,h,ink,2,8)
+line(seam,top,seam,top+h,blue,3)
+line(left,top+h,left,bottom,muted,2)
+line(end,top+h,left+w,bottom,muted,2)
+line(seam,top+h,gas,bottom,blue,2)
+box(left,bottom,w*y,h,blue,0.29)
+box(gas,bottom,w*(1-y),h,aqua,0.26)
+frame(left,bottom,w,h,ink,2,8)
+line(gas,bottom,gas,bottom+h,gold,3)
+dash(liquid,bottom+5,liquid,bottom+h+28,muted,2)
+mark(left+w*a/2,top-20,"αx",blue)
+mark(seam+w*b/2,top-20,"x_B",aqua)
+mark(left+w*y/2,bottom+h/2,"y_A",blue)
+mark(liquid,bottom+h+40,"x_A",muted)
+meter("分母",total,3,"1",blue)
+meter("乙醇气相",100*y,1,"%",gold)

@@ -1,0 +1,33 @@
+七成蒸气怎么对应七十千帕？
+扩大取样体积
+从同一片蒸气多取一些，蓝色甲仍占七成，金色是乙。总压为100千帕，想象让样品中的甲单独占据同样的体积，温度保持不变，此时的压力就是甲的分压，为70千帕。
+===画面===
+const fraction=0.4+0.6*t
+const sampleWidth=435*fraction
+const pistonX=96+sampleWidth
+const columnSpacing=sampleWidth/(10*fraction+1)
+box(96,83,sampleWidth,135,faint,0.44,7)
+frame(93,80,455,141,ink,2,1,12)
+box(64,130,29,40,muted,0.24,4)
+frame(64,130,29,40,ink,2,1,4)
+line(56,150,64,150,ink,3)
+box(pistonX+10,145,548-pistonX,10,muted,0.65,3)
+box(pistonX,88,10,125,muted,0.77,3)
+line(pistonX+2,89,pistonX+2,212,ink,2)
+for(let i=0;i<100;i++){
+const column=floor(i/10)
+const slot=i-10*column
+const row=floor(slot/2)
+const x=105+columnSpacing*(column+0.44*(slot-2*row))+3*sin(i*4+15*t)
+const y=102+24*row+4*cos(i*3+16*t)
+const color=slot<7?blue:gold
+dot(x,y,4.5,color,clip(10*fraction-column))
+}
+arrow(606,150,562,150,ink,2)
+mark(587,117,"p",ink)
+dot(263,248,5,blue)
+mark(288,248,"A",blue)
+dot(337,248,5,gold)
+mark(362,248,"B",ink)
+meter("取样体积",100*fraction,0,"%",muted)
+meter("甲分压",0.7*100,0,"kPa",blue)

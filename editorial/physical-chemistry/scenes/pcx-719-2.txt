@@ -1,0 +1,44 @@
+窄条切细，红角去哪了？
+切细覆盖小格
+横轴是覆盖率，纵轴是等待权重。每格用右端的高度乘格宽，红角表示多算的面积。格子切得越细，红色总面积越小。曲线下的面积除以初始速率α，等于达到标记覆盖率θ所需的七十五秒。
+===画面===
+const end = log(7)/4
+const divisions = 4+36*t
+const step = end/divisions
+const baseY = 243
+const x0 = 88
+const span = 460
+const scale = 26
+for(let i=1;i<8;i++){
+const y = baseY-scale*i
+dash(x0,y,560,y,faint,1)
+}
+for(let i=0;i<40;i++){
+if(i<divisions){
+const left = i/divisions
+const right = min(1,(i+1)/divisions)
+const width = (right-left)/8
+const upper = exp(4*end*right)
+for(let j=0;j<8;j++){
+const u = left+j*width
+const weight = exp(4*end*(u+width/2))
+const x = x0+span*u
+box(x,baseY-scale*weight,span*width,scale*weight,blue,0.26)
+box(x,baseY-scale*upper,span*width,scale*(upper-weight),red,0.68)
+}
+line(x0+span*left,baseY,x0+span*left,baseY-scale*upper,muted,0.8,0.65)
+}
+}
+for(let i=0;i<92;i++){
+const left = i/92
+const right = (i+1)/92
+line(x0+span*left,baseY-scale*exp(4*end*left),x0+span*right,baseY-scale*exp(4*end*right),blue,2)
+}
+arrow(x0,baseY,587,baseY,muted,2)
+arrow(x0,baseY,x0,38,muted,2)
+dash(548,baseY,548,baseY-7*scale,muted,1)
+mark(604,243,"u",ink)
+mark(50,39,"eᵝᵘ",blue)
+mark(548,270,"θ",ink)
+meter("最宽格",step,3,"",blue)
+meter("总等待",(exp(4*end)-1)/(4*0.020),0,"s",gold)

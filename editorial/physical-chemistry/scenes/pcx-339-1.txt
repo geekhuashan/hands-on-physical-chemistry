@@ -1,0 +1,31 @@
+斜飞的动能为什么分三份？
+给氦气升温
+这是速度分解示意。蓝、青、紫三段对应氦原子在互相垂直的三个方向上的速度，金箭头是合起来的速度。三个分量各自平方再相加。升到约310 K时，每摩尔每份平均是RT/2，三份相加再乘n就得到U。
+===画面===
+const n=0.0100
+const gas=8.314
+const temp=300+2.08*t/(2.5*n*gas)
+const energy=1.5*n*gas*temp
+const scale=sqrt(temp/300)
+const x=105+180*t
+const y=207-26*t
+const a=x+151*scale
+const b=a-57*scale
+const c=y+36*scale
+const d=c-107*scale
+dash(x,y+38,x+57*scale,y+2,faint,2)
+dash(x,y,b,c,muted,1)
+dash(b,c,b,d,muted,1)
+arrow(x,y,a,y,blue,4)
+arrow(a,y,b,c,aqua,4)
+arrow(b,c,b,d,violet,4)
+arrow(x,y,b,d,gold,4)
+dot(x,y,5,ink)
+ring(b,d,9,gold,2)
+dot(b,d,4,ink)
+mark(x+73,y+22,"vₓ",blue)
+mark(a+22,y+25,"vᵧ",aqua)
+mark(b+22,c-62,"v𝓏",violet)
+mark(x+34,y-55,"v",gold)
+meter("温度",temp,1,"K",blue)
+meter("内能",energy,1,"J",violet)

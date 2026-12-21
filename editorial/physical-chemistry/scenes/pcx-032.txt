@@ -1,0 +1,79 @@
+液面降到哪里压强才会变？
+剩十毫摩尔
+剩半毫摩尔
+看液面|取用燃料时透明壳的容积固定，青色液面逐渐下降，每摩尔燃料分到的体积随之增大。|V_m=V/n
+算份额|液面还在时，从每摩尔体积扣掉全液基准，再除以一摩尔汽化多占的体积，就得到气相份额。|x=\frac{V_m-V_l}{V_g-V_l}
+读压强|沿右图向左追金点，液体尚存时压强停在平台，越过最后一滴消失的边界才会下降。|\frac{p}{p^*}=\min(1,\frac{n}{n_s})
+假设十毫升等温定容壳内装纯燃料，液体恰好耗尽时剩一毫摩尔蒸气，若此后近似理想，减到半毫摩尔时压强比约为零点五。
+透明打火机
+平衡压强曲线
+逐步取用燃料
+===画面===
+const progress=ease(t,0,0.92), endAmount=k==0?10:0.5, amount=lerp(20,endAmount,progress);
+const capacity=10, liquidMolar=0.1, vaporMolar=10, saturatedAmount=capacity/vaporMolar;
+const liquidVolume=liquidMolar*max(0,(amount*vaporMolar-capacity)/(vaporMolar-liquidMolar)), pressureRatio=min(1,amount/saturatedAmount);
+const tankLeft=94, tankRight=226, tankTop=78, tankBottom=254, surface=tankBottom-(tankBottom-tankTop)*liquidVolume/capacity;
+const initialSurface=tankBottom-(tankBottom-tankTop)*liquidMolar*(20*vaporMolar-capacity)/(vaporMolar-liquidMolar)/capacity;
+const axisLeft=379, axisRight=606, axisBottom=246, pressureScale=168, pressureTop=axisBottom-pressureScale;
+const boundaryX=axisLeft+(axisRight-axisLeft)*saturatedAmount/20, currentX=axisLeft+(axisRight-axisLeft)*amount/20, currentY=axisBottom-pressureScale*pressureRatio;
+box(77,61,166,207,faint,0.37,17);
+box(83,66,154,196,blue,0.11,12);
+frame(77,61,166,207,blue,2,17);
+box(86,46,146,32,muted,0.79,7);
+box(88,48,142,7,ink,0.24,3);
+box(95,53,58,19,faint,0.95,4);
+line(105,58,140,58,muted,2);
+line(105,64,140,64,muted,2);
+box(184,39,43,33,red,0.88,7);
+line(193,46,217,46,ink,2,0.55);
+ring(166,50,17,muted,5);
+for(let i=0;i<8;i++){
+const angle=i*pi/4;
+line(166+14*cos(angle),50+14*sin(angle),166+19*cos(angle),50+19*sin(angle),ink,1,0.65);
+}
+box(tankLeft,tankTop,132,176,blue,0.08);
+line(93,82,93,249,ink,2,0.32);
+line(226,82,226,249,blue,1,0.65);
+for(let i=0;i<9;i++){
+const tickY=86+20*i;
+line(229,tickY,i==8?240:236,tickY,muted,1,0.7);
+}
+if(liquidVolume>0){
+box(tankLeft,surface,132,tankBottom-surface,aqua,0.42);
+line(tankLeft,surface,tankRight,surface,aqua,2.5);
+}
+for(let i=0;i<36;i++){
+const row=floor(i/6), column=i-6*row, phase=i*2.39+progress*13, particleX=105+22*column+4*cos(phase), particleY=89+28*row+5*sin(phase);
+if(particleY+3<surface){
+dot(particleX,particleY,2,blue,0.55*pressureRatio);
+}
+}
+dash(96,initialSurface,224,initialSurface,ink,1,0.5);
+if(surface-initialSurface>9){
+arrow(69,initialSurface,69,surface,gold,2);
+}
+line(94,tankBottom,226,tankBottom,blue,2,0.8);
+for(let i=0;i<5;i++){
+const gridY=axisBottom-pressureScale*i/4;
+line(axisLeft,gridY,axisRight,gridY,faint,1,0.55);
+}
+arrow(axisLeft,axisBottom,614,axisBottom,muted,1.5);
+arrow(axisLeft,axisBottom,axisLeft,56,muted,1.5);
+mark(602,266,"n",ink);
+mark(379,38,"p/p*",ink);
+dash(boundaryX,pressureTop,boundaryX,axisBottom,violet,1.5,0.85);
+line(axisLeft,axisBottom,boundaryX,pressureTop,violet,2,0.55);
+line(boundaryX,pressureTop,axisRight,pressureTop,aqua,2,0.55);
+line(currentX,pressureTop,axisRight,pressureTop,aqua,4,clip((amount-saturatedAmount)*100));
+if(amount<saturatedAmount){
+line(boundaryX,pressureTop,axisRight,pressureTop,aqua,4);
+line(currentX,currentY,boundaryX,pressureTop,violet,4);
+}
+dash(currentX,currentY,currentX,axisBottom,gold,1,0.55);
+dash(axisLeft,currentY,currentX,currentY,gold,1,0.55);
+ring(boundaryX,pressureTop,4,violet,2);
+ring(axisRight,pressureTop,5,ink,1.5,0.75);
+ring(currentX,currentY,8,gold,1,0.45);
+dot(currentX,currentY,4.5,gold);
+meter("液体体积",liquidVolume,2,"mL",aqua);
+meter("压强比",pressureRatio,2,"",gold);

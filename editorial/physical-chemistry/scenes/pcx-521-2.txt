@@ -1,0 +1,45 @@
+水送进正极后剩下什么？
+推进正极反应
+红点是氧，青点是氢。水的三个点一起靠近右侧正极。上方的金点表示正极从外电路接收的一个电子。反应时一个青点进入正极，剩下的一红一青组成氢氧根，离开正极附近后计为放回。
+===画面===
+const p=ease(t,0.04,0.46);
+const h=ease(t,0.46,0.59);
+const q=ease(t,0.46,0.95);
+const wx=lerp(175,413,p);
+const ox=lerp(wx,170,q);
+const oy=lerp(151,221,q);
+const hx=lerp(wx+20,480,h);
+const hy=lerp(166,160,h);
+const ey=lerp(43,110,ease(t,0.08,0.46));
+const used=t>=0.46?1:0;
+const released=ox<=300&&t>=0.46?1:0;
+arrow(75,252,601,252,muted,2);
+arrow(75,252,75,48,muted,2);
+dash(75,151,130,151,faint,2);
+frame(435,110,135,130,blue,3,1,10);
+for(let i=0;i<3;i++){
+for(let j=0;j<3;j++){
+ring(458+i*44,133+j*43,12,blue,2,0.6);
+}
+}
+line(545,43,480,43,muted,3);
+line(480,43,480,80,muted,3);
+arrow(480,80,480,110,muted,3);
+if(t<0.46){
+dot(480,ey,6,gold);
+}
+dot(ox,oy,13,red);
+dot(ox-18,oy+15,7,aqua);
+dot(hx,hy,7,aqua);
+if(t<0.46){
+arrow(240,104,365,104,aqua,3,1-p);
+}else{
+arrow(360,268,235,268,aqua,3,q);
+}
+mark(175,102,"H₂O",ink);
+mark(116,206,"OH⁻",ink);
+mark(524,70,"e⁻",ink);
+mark(608,272,"x",muted);
+mark(49,49,"y",muted);
+meter("用掉水",used,0,"份",blue);
+meter("放回氢氧根",released,0,"份",aqua);

@@ -1,0 +1,32 @@
+十个香料怎样变成百分之一？
+扩大计数范围
+金点代表香料，灰点代表基底。金框每多圈入100个分子，就多圈入1个香料分子，摩尔分数始终为0.010。按拉乌尔定律，若纯液蒸气压为100帕，理想溶液的香料分压就是1.0帕。
+===画面===
+const n=1+floor(9*t);
+const H=19*n;
+frame(87,45,466,210,ink,2,12);
+for(let i=0;i<20;i++){
+for(let j=0;j<50;j++){
+const index=i*50+j;
+const group=floor(index/100);
+const spice=index-100*group===0;
+const selected=group<n;
+const x=100+9*j;
+const y=59+9.5*i;
+if(spice){
+dot(x,y,3.5,gold,selected?1:0.3);
+}else{
+dot(x,y,2.1,muted,selected?0.65:0.16);
+}
+}
+}
+frame(93,51,454,H,gold,2,3);
+line(565,51,565,51+H,aqua,3);
+line(558,51,572,51,aqua,2);
+line(558,51+H,572,51+H,aqua,2);
+mark(320,27,"xᵢ",ink);
+mark(320,279,"pᵢ",blue);
+arrow(190,266,275,278,blue,2);
+arrow(450,266,365,278,blue,2);
+meter("所圈分子",100*n,0,"个",muted);
+meter("其中香料",n,0,"个",gold);

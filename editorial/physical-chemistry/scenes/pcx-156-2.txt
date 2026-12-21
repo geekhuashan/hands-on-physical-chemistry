@@ -1,0 +1,24 @@
+配比不变，体积怎么跟着变？
+放大整份混合液
+俯视图里，青绿盘盛着同一配比的混合液，宽度和液深固定。灰虚线围出原来的一份，金线标出放大后的边缘。λ从1增到2时，水和乙醇都从1增到2摩尔，盘长翻倍，体积V也从73增到146毫升。
+===画面===
+const scale = 1+t
+const end = 103+213*scale
+box(103,98,end-103,84,aqua,0.22)
+for(let i=0;i<16;i++){
+const y = 104+5*i
+line(107,y,end-4,y,aqua,1,0.24)
+}
+frame(103,98,end-103,84,ink,2)
+dash(316,88,316,192,muted,2)
+line(end,98,end,182,gold,4)
+line(103,68,316,68,muted,2)
+line(103,62,103,74,muted,2)
+line(316,62,316,74,muted,2)
+mark(209.5,43,"V",ink)
+line(103,218,end,218,gold,2)
+line(103,211,103,225,gold,2)
+line(end,211,end,225,gold,2)
+mark((103+end)/2,250,"λV",ink)
+meter("各自用量",scale,2,"mol",blue)
+meter("混合体积",73*scale,1,"mL",aqua)

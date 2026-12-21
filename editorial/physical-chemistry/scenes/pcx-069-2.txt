@@ -1,0 +1,27 @@
+倒数减小，吸引能为何增加？
+拉大分子间距
+拉开磁铁示意分子间距增大。末态体积从十升增到二十升，体积倒数之差越发为负，乘上公式中的负因子后，蓝箭头表示的吸引能增量从十四升到二十一焦耳。金箭头反向等长，两项之和始终为零。
+===画面===
+const v = 0.010+0.010*t
+const inverseChange = 1/v-200
+const attractionGain = -0.14*inverseChange
+const rightMagnet = 158+198*pow(v/0.005,1/3)
+const originX = 169
+const endX = originX+16*attractionGain
+box(158,65,86,48,violet,1,7)
+box(212,65,32,48,blue,1,5)
+box(rightMagnet,65,86,48,violet,1,7)
+box(rightMagnet,65,32,48,gold,1,5)
+dash(244,89,rightMagnet,89,muted,2)
+arrow(272,89,249,89,red,3)
+arrow(rightMagnet-28,89,rightMagnet-5,89,red,3)
+mark((244+rightMagnet)/2,62,"r",ink)
+line(originX,163,originX,248,muted,2)
+line(endX,170,endX,228,muted,2)
+arrow(originX,170,endX,170,blue,5)
+arrow(endX,228,originX,228,gold,5)
+mark((originX+endX)/2,145,"+",blue)
+mark((originX+endX)/2,255,"−",gold)
+mark(originX-31,199,"0",ink)
+meter("吸引能增",attractionGain,1,"J",blue)
+meter("温度项差",-attractionGain,1,"J",gold)

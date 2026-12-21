@@ -1,0 +1,37 @@
+电池账上的正负号怎么看？
+推进通电
+上路的金箭头从充电器指进电池虚框，UIt 记正。下路的红箭头从虚框指向车轮，UIt 前添负号。两路分别演示充电和放电，各走满半小时都通过360库仑，电池账上分别是正540焦耳和负432焦耳。
+===画面===
+const seconds=1800*t
+const current=0.2
+const chargeWork=1.5*current*seconds
+const dischargeWork=1.2*current*seconds
+const upper=96
+const lower=205
+const boundary=338
+const arrowIn=48+122*chargeWork/540
+const arrowOut=48+122*dischargeWork/540
+box(379,66,185,168,aqua,0.14,15)
+frame(379,66,185,168,ink,3,15)
+box(564,125,21,50,ink,0.78,4)
+frame(338,44,265,212,muted,1,20)
+dash(boundary,48,boundary,252,muted,2)
+box(55,62,110,68,violet,0.15,9)
+frame(55,62,110,68,violet,2,9)
+arc(110,96,20,0.4,5.4,violet,2)
+line(110,96,122,86,violet,2)
+ring(110,205,33,ink,6)
+ring(110,205,23,muted,2)
+for(let i=0;i<6;i++){
+const angle=i*pi/3-4*pi*t
+line(110,205,110+21*cos(angle),205+21*sin(angle),muted,2)
+}
+dot(110,205,5,ink)
+line(165,upper,379,upper,muted,2)
+line(143,lower,379,lower,muted,2)
+arrow(boundary-arrowIn/2,upper,boundary+arrowIn/2,upper,gold,4)
+arrow(boundary+arrowOut/2,lower,boundary-arrowOut/2,lower,red,4)
+mark(301,63,"+",gold)
+mark(301,241,"−",red)
+meter("充电电功",chargeWork,0,"J",gold)
+meter("放电电功",-dischargeWork,0,"J",red)

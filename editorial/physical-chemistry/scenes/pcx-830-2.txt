@@ -1,0 +1,28 @@
+负半档平方后去哪了？
+增加正档概率
+从零往左到负档、往右到正档，都走了ℏ/2。把这段距离当边长，两边就各得一块ℏ²/4的方形。正档占四分之三时，蓝色取右方形的四分之三，青绿取左方形的四分之一，合起来正好一整块。
+===画面===
+const p=0.5+0.5*t
+const side=126
+const mid=320
+const left=mid-side
+const right=mid+side
+const y=106
+const neg=side*(1-p)
+const pos=side*p
+dash(left,78,left,y,muted,1)
+dash(right,78,right,y,muted,1)
+dash(mid,78,mid,y,muted,1)
+arrow(mid-3,76,left,76,aqua,3)
+arrow(mid+3,76,right,76,blue,3)
+mark(left,51,"−½",ink)
+mark(mid,51,"0",muted)
+mark(right,51,"+½",ink)
+box(mid-neg,y,neg,side,aqua,0.72)
+box(mid,y,pos,side,blue,0.72)
+frame(left,y,side,side,muted,2)
+frame(mid,y,side,side,muted,2)
+mark(left+side/2,259,"1−p",ink)
+mark(mid+side/2,259,"p",ink)
+meter("正档概率",100*p,1,"%",blue)
+meter("平方平均",0.25,2,"ℏ²",gold)

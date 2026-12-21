@@ -1,0 +1,34 @@
+面积怎样乘出一段水？
+改变出水速度
+金色椭圆是面积A的饮口，青色部分是刚穿过它的等效水柱，形状为示意。固定Δt为0.60秒，v从12.5增到25厘米每秒，柱长vΔt便从7.5增到15厘米。再乘A和ρ，流出质量也从1.5增到3.0克。
+===画面===
+const v=12.5+12.5*t;
+const dt=0.60;
+const length=v*dt;
+const end=230+18*length;
+const dm=1.00*0.20*length;
+dash(95,150,575,150,muted,1);
+line(95,110,230,110,ink,3);
+line(95,190,230,190,ink,3);
+box(230,110,end-230,80,aqua,0.23);
+oval(end,150,13,40,aqua,0.35);
+line(230,110,end,110,aqua,3);
+line(230,190,end,190,aqua,3);
+oval(230,150,13,40,gold,0.50);
+for(let i=0;i<9;i++){
+const x=230+(end-230)*(i+0.5)/9;
+line(x,119,x,181,aqua,1,0.35);
+}
+arc(end,150,13,-pi/2,pi/2,aqua,2);
+arrow(124,150,201,150,blue,3);
+line(230,211,230,239,muted,1.5);
+line(end,198,end,239,muted,1.5);
+line(230,230,end,230,ink,2);
+line(230,225,230,235,ink,2);
+line(end,225,end,235,ink,2);
+mark((230+end)/2,263,"vΔt",ink);
+mark(230,79,"A",gold);
+mark(158,88,"v",blue);
+mark(360,79,"ρ",aqua);
+meter("水柱长度",length,2,"厘米",blue);
+meter("流出质量",dm,2,"克",aqua);

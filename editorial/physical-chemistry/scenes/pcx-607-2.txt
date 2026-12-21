@@ -1,0 +1,33 @@
+功减半，速率也只翻倍吗？
+调高介电常数
+蓝色通道的金色开口是示意，开口宽度占通道的比例就是k/C。固定298开尔文和0.50纳米，把介电常数从40调到80，W/kᴮT约从2.80降到1.40。负号让较大的功对应较窄的开口，取指数后，放行比例约从6%升到25%。
+===画面===
+const er=40+40*t
+const q=2.30707755e-28/(0.5e-9*er*1.380649e-23*298)
+const p=exp(-q)
+const gap=480*p
+const left=320-gap/2
+const right=320+gap/2
+box(80,53,480,194,blue,0.08,14)
+line(80,76,80,224,blue,3)
+line(560,76,560,224,blue,3)
+box(80,137,left-80,24,blue,0.72,4)
+box(right,137,560-right,24,blue,0.72,4)
+box(left,137,gap,24,gold,0.25)
+line(left,136,left,162,gold,3)
+line(right,136,right,162,gold,3)
+for(let i=0;i<9;i++){
+const x=120+50*i
+arrow(x,86,x,119,blue,2,0.55)
+}
+for(let i=0;i<5;i++){
+const x=left+gap*(i+0.5)/5
+arrow(x,170,x,212,aqua,2,0.65)
+}
+line(80,235,560,235,muted,1)
+line(80,229,80,241,muted,2)
+line(560,229,560,241,muted,2)
+mark(61,96,"C",ink)
+mark(320,265,"k/C",ink)
+meter("接近功热能比",q,2,"",blue)
+meter("速率权重",100*p,1,"%",gold)

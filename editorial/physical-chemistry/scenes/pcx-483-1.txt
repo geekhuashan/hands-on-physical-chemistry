@@ -1,0 +1,36 @@
+一个铜原子放出几个电子？
+拉开反应路径
+这是单个原子离开阳极的示意。琥珀色的铜从蓝框标出的表面位置进入槽液，变成Cu²⁺。同时，两颗紫点沿金属和导线移开，对应式子里的2e⁻。数一数，每放出一个铜离子，就有两个电子留给外电路。
+===画面===
+const p=ease(t,0.18,0.95)
+const fired=t<0.18?0:1
+const cx=235+275*p
+const cy=183+21*sin(pi*p)
+const ex=235-75*min(1,2*p)
+const ey=183-118*max(0,2*p-1)
+line(160,111,160,48,muted,12)
+line(160,48,409,48,muted,12)
+line(160,48,409,48,ink,2)
+arrow(254,48,403,48,violet,2)
+box(92,128,478,120,aqua,0.09,12)
+line(92,128,570,128,aqua,2,0.6)
+box(130,104,105,135,gold,0.23,8)
+frame(130,104,105,135,ink,2,8)
+for(let i=0;i<12;i++){
+const ax=148+23*(i%4)
+const ay=140+43*floor(i/4)
+dot(ax,ay,7,gold,0.65)
+}
+ring(235,183,16,blue,2)
+dash(254,183,492,183,aqua,2,0.6)
+dot(cx,cy,11,gold)
+mark(184,263,"Cuₐ",ink)
+if(fired>0){
+ring(cx,cy,15,aqua,2)
+dot(ex-6,ey-5,4,violet)
+dot(ex+6,ey+5,4,violet)
+mark(cx+28,cy-28,"Cu²⁺",ink)
+mark(333,81,"2e⁻",violet)
+}
+meter("放出铜离子",fired,0,"个",aqua)
+meter("放出电子",2*fired,0,"个",violet)

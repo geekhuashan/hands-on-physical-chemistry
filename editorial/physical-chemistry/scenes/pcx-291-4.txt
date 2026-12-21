@@ -1,0 +1,36 @@
+负一怎么变成正一？
+拉大稀释倍数
+上方一个青色A₂带来一个稀释因子，下方两个蓝色A各带来一个。灰虚线牵住上下能约掉的那一对，右下还剩一个因子。λ到2时，剩下的因子是二分之一，它在分母里，取倒数便得2，所以指数是正一。
+===画面===
+const lam = 1+t
+const r = 1/lam
+const w = 108*lam
+const a = 52
+const b = 352
+const off = w*r
+const endA = a+w
+const endB = b+w
+line(49,146,591,146,ink,2)
+dash(a+off,103,a+off,188,muted,2)
+frame(a,52,w,51,muted,2,0.72,8)
+frame(a,188,w,51,muted,2,0.72,8)
+frame(b,188,w,51,muted,2,0.72,8)
+box(a,52,off,51,aqua,0.14,8)
+box(a,188,off,51,blue,0.12,8)
+box(b,188,off,51,blue,0.19,8)
+oval(a+47,77,17,15,aqua,0.82)
+oval(a+62,77,17,15,aqua,0.82)
+dot(a+54,213,16,blue,0.85)
+dot(b+54,213,16,blue,0.85)
+line(a+off,57,a+off,98,aqua,2)
+line(a+off,193,a+off,234,blue,2)
+line(b+off,193,b+off,234,gold,3)
+line(b,252,endB,252,gold,2)
+line(b,247,b,257,gold,2)
+line(endB,247,endB,257,gold,2)
+mark(b+w/2,275,"λ",gold)
+mark(316,78,"+1",aqua)
+mark(316,213,"−2",blue)
+mark(521,112,"−Δν",gold)
+meter("计量数差",-1,0,"",blue)
+meter("商的倍数",lam,2,"倍",gold)

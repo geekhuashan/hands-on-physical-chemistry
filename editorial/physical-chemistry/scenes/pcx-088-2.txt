@@ -1,0 +1,36 @@
+切线怎么估出能量增量？
+缩短压板步长
+示意中，金色起点的切线斜率是每米一焦耳。横虚线那段 dλ 是压板迈的一小步，竖蓝线是用斜率乘这一步得到的 dEᵢ。步长从四毫米缩到一毫米，蓝线从四毫焦缩到一毫焦，和曲线之间的红缝也变小。
+===画面===
+const start = 0.01
+const step = lerp(0.004,0.001,t)
+const end = start+step
+const x0 = 80
+const y0 = 250
+const sx = 30000
+const sy = 15200
+const xs = x0+sx*start
+const xe = x0+sx*end
+const ys = y0-sy*50*start*start
+const yt = ys-sy*step
+const ye = y0-sy*50*end*end
+arrow(x0,y0,596,y0,muted,2)
+arrow(x0,y0,x0,29,muted,2)
+mark(608,250,"λ",ink)
+mark(49,44,"Eᵢ",ink)
+dash(xs,ys,x0,ys,faint,2)
+dash(xe,ys,xe,y0,muted,1)
+for(let i=0;i<48;i++){
+const a = 0.016*i/48
+const b = 0.016*(i+1)/48
+line(x0+sx*a,y0-sy*50*a*a,x0+sx*b,y0-sy*50*b*b,ink,2)
+}
+line(x0+sx*0.007,ys+sy*0.003,x0+sx*0.0147,ys-sy*0.0047,gold,2)
+dash(xs,ys,xe,ys,muted,2)
+line(xe,ys,xe,yt,blue,4)
+line(xe,yt,xe,ye,red,4)
+dot(xs,ys,5,gold)
+mark((xs+xe)/2,ys+25,"dλ",ink)
+mark(xe+39,(ys+yt)/2,"dEᵢ",blue)
+meter("压板步长",step,4,"m",blue)
+meter("切线增量",step*1000,1,"mJ",gold)

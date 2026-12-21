@@ -1,0 +1,38 @@
+同拉三根箭头，体积乘几倍？
+横向拉伸
+示意里，M把三根箭头的横向分量都乘同一个数。灰虚线是原盒，金色连线追踪同一个角。倍率从1拉到2时，盒底面积翻倍，垂直高度照旧，蓝色四面体的χ也跟着翻倍。
+===画面===
+const s=1+t
+const ax=98*s
+const bx=-48+16*s
+const cx=36*s
+const x=245
+const y=228
+dash(343,228,311,165,muted,2)
+dash(311,165,213,165,muted,2)
+dash(343,228,379,115,muted,2)
+dash(379,115,347,52,muted,2)
+dash(347,52,249,52,muted,2)
+dash(213,165,249,52,muted,2)
+line(x+ax,y,x+ax+bx,165,aqua,2)
+line(x+ax+bx,165,x+bx,165,aqua,2)
+line(x+ax,y,x+ax+cx,115,aqua,2)
+line(x+bx,165,x+bx+cx,52,aqua,2)
+line(x+ax+bx,165,x+ax+bx+cx,52,aqua,2)
+line(x+cx,115,x+ax+cx,115,aqua,2)
+line(x+ax+cx,115,x+ax+bx+cx,52,aqua,2)
+line(x+ax+bx+cx,52,x+bx+cx,52,aqua,2)
+line(x+bx+cx,52,x+cx,115,aqua,2)
+line(x+ax,y,x+bx,165,blue,3)
+line(x+ax,y,x+cx,115,blue,3)
+line(x+bx,165,x+cx,115,blue,3)
+arrow(x,y,x+ax,y,blue,3)
+arrow(x,y,x+bx,165,aqua,3)
+arrow(x,y,x+cx,115,violet,3)
+line(347,52,x+ax+bx+cx,52,gold,3)
+dot(x+ax+bx+cx,52,5,gold)
+mark(322,253,"a′",blue)
+mark(183,165,"b′",aqua)
+mark(x+cx-14,93,"c′",violet)
+meter("体积倍率",s,2,"倍",gold)
+meter("有向体积",2*s/3,2,"cm³",blue)

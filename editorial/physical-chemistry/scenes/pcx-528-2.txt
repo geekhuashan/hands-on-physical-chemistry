@@ -1,0 +1,39 @@
+总电荷怎么分给己二腈？
+调低电流效率
+左边整条带是总电荷q，右边青绿支路是己二腈分到的电荷。总量守在1930库仑，ηF从80%降到60%时，青绿支路从占带宽的八成缩到六成，分到的电荷也从1544库仑降到1158库仑。
+===画面===
+const eta=0.8-0.2*t
+const total=1930
+const split=95+120*eta
+box(55,95,150,120,faint)
+line(55,95,205,95,muted,2)
+line(55,215,205,215,muted,2)
+line(55,95,55,215,muted,2)
+arrow(77,155,175,155,muted,3)
+mark(113,66,"q",ink)
+for(let i=0;i<60;i++){
+const y=96+2*i
+const target=y<split
+const shift=target?-27:27
+const shade=target?aqua:violet
+line(205,y,246,y,shade,2,0.40)
+line(246,y,360,y+shift,shade,2,0.40)
+line(360,y+shift,544,y+shift,shade,2,0.40)
+}
+line(205,95,246,95,aqua,2)
+line(246,95,360,68,aqua,2)
+line(360,68,544,68,aqua,2)
+line(246,split,360,split-27,aqua,2)
+line(360,split-27,544,split-27,aqua,2)
+line(246,split,360,split+27,violet,2)
+line(360,split+27,544,split+27,violet,2)
+line(246,215,360,242,violet,2)
+line(360,242,544,242,violet,2)
+line(544,68,544,split-27,aqua,2)
+line(544,split+27,544,242,violet,2)
+line(560,68,560,split-27,aqua,2)
+line(554,68,566,68,aqua,2)
+line(554,split-27,566,split-27,aqua,2)
+mark(590,68+60*eta,"ηF",ink)
+meter("目标份额",100*eta,0,"%",aqua)
+meter("目标电荷",eta*total,0,"C",aqua)

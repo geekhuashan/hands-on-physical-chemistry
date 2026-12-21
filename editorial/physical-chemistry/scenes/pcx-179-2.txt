@@ -1,0 +1,36 @@
+为什么要补上正压？
+补足盐水侧压力
+示意图中，红箭头表示RT ln a₍w₎把左侧水的化学势从灰线拉低，金箭头表示加压带来的回升。压差加到约0.248兆帕，两侧才齐平，仍有水双向穿膜。分子前的负号把盐造成的降幅变成要补的正值。
+===画面===
+const volume=18.0*pow(10,-6)
+const loss=-8.314*298*log(0.9982)
+const pressure=t*loss/volume/1000000
+const gap=volume*pressure*1000000-loss
+const level=207-111*t
+const phase=8*t-floor(8*t)
+const drift=38*(1-t)
+box(87,172,230,86,blue,0.12)
+box(323,172,230,86,aqua,0.15)
+line(87,159,87,258,ink,3)
+line(553,159,553,258,ink,3)
+line(87,258,553,258,ink,3)
+line(320,152,320,258,muted,8)
+for(let i=0;i<8;i++){
+line(315,161+12*i,325,161+12*i,faint,2)
+}
+dash(119,96,519,96,muted,2)
+arrow(145,100,145,207,red,3)
+line(145,207,224,207,red,2)
+if(t>0.01){
+arrow(224,207,224,level,gold,4)
+}
+line(224,level,290,level,blue,4)
+line(350,96,471,96,aqua,4)
+mark(265,level-20,"μf",blue)
+mark(414,68,"μp",aqua)
+arrow(290,222,350,222,aqua,2)
+arrow(350+drift/2,242,290-drift/2,242,blue,2+2*(1-t))
+dot(293+54*phase,214,4,aqua)
+dot(347+drift/2-(54+drift)*phase,234,4,blue)
+meter("补偿压差",pressure,3,"MPa",gold)
+meter("左减右",gap,2,"J/mol",blue)

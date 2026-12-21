@@ -1,0 +1,37 @@
+跟着青盖走，蓝盖走几格？
+让青盖掉头
+上排显示两盖在纸上一拍的位移，下排把青盖固定在起点。蓝盖在纸上始终向右走三格，跟着青盖看，就要从这三格里减去青盖的有向位移。青盖从向右两格转为向左两格，金箭头便从一格伸到五格。
+===画面===
+const b = 2-4*t
+const rel = 3-b
+const aEnd = 140+56*3
+const bEnd = 476+56*b
+const relEnd = 140+56*rel
+frame(38,29,580,251,faint,1,1,12)
+line(54,150,602,150,faint,1)
+for(let i=0;i<10;i++){
+const x = 84+56*i
+line(x,44,x,132,faint,1)
+line(x,166,x,249,faint,1)
+}
+ring(140,86,20,blue,2,0.35)
+ring(476,86,20,aqua,2,0.35)
+arrow(140,119,aEnd,119,blue,3)
+if(abs(b)>0.08){
+arrow(476,119,bEnd,119,aqua,3)
+}
+oval(aEnd,86,20,19,blue,0.85)
+ring(aEnd,86,14,ink,1,0.28)
+oval(bEnd,86,20,19,aqua,0.85)
+ring(bEnd,86,14,ink,1,0.28)
+mark(aEnd,48,"A",blue)
+mark(bEnd,48,"B",aqua)
+ring(140,207,20,blue,2,0.35)
+oval(relEnd,207,20,19,blue,0.85)
+ring(relEnd,207,14,ink,1,0.28)
+oval(476,207,20,19,aqua,0.85)
+ring(476,207,14,ink,1,0.28)
+arrow(140,241,relEnd,241,gold,4)
+mark((140+relEnd)/2,264,"vᵣ",gold)
+meter("青盖速度",b,1,"格/拍",aqua)
+meter("追近速度",rel,1,"格/拍",gold)

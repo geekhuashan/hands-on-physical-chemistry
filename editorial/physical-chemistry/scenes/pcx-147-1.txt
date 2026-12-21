@@ -1,0 +1,29 @@
+盒子撑大后压强怎么变？
+向右推开活塞
+蓝色粒子只能在左壁和金色活塞之间跑。活塞从半盒退到整盒时，可用体积 v 翻倍。同温下，示意中的粒子往返一趟要跑两倍远，撞活塞的平均频率减半，所以式子里的平均压强 p 也减半。
+===画面===
+const left=70
+const full=470
+const fraction=(1+t)/2
+const width=full*fraction
+const piston=left+width
+const phase=6*log(1+t)
+const travel=1-abs(2*(phase-floor(phase))-1)
+const px=left+12+(width-24)*travel
+const py=150+24*sin(2*pi*phase)
+box(left,91,width,115,blue,0.09)
+frame(left,91,full,115,ink,2,1,4)
+dash(305,94,305,203,muted,1)
+dash(left+12,150,piston-12,150,blue,1,0.45)
+line(px,150,px,py,blue,1,0.45)
+dot(px,py,7,blue)
+dot(px-2,py-2,2,aqua)
+box(piston-5,91,10,115,gold,1,2)
+arrow(piston+17,132,piston+17+35/fraction,132,blue,3)
+mark(piston+22,109,"p",blue)
+line(left,236,piston,236,blue,2)
+line(left,229,left,243,blue,2)
+line(piston,229,piston,243,blue,2)
+mark((left+piston)/2,261,"v",ink)
+meter("可用体积",fraction,2,"V",blue)
+meter("平均压强",1/fraction,2,"kᴮT/V",blue)

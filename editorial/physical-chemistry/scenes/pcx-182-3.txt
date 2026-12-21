@@ -1,0 +1,33 @@
+为什么能约掉同一个量？
+收窄共同宽度
+按文末的假设，金线左边的宽度是共同的 xᴮ。紫色每格高 pᴮ*，五格刚好铺满青色括线标出的 kₓ。拖到宽度减半，两边框出的仍是同一片面积，约去宽度后，五格依旧等于青色的一格。
+===画面===
+const x=0.0001-0.00005*t
+const ref=200
+const kx=1000
+const h=0.18*ref
+const total=0.18*kx
+const w=3100000*x
+const left=163
+const right=left+w
+const top=61
+const base=top+total
+box(left,top,w,total,aqua,0.14)
+for(let i=0;i<5;i++){
+const y=top+i*h
+frame(left,y,w,h,violet,1.5,0.78)
+line(left-13,y,left,y,violet,2)
+}
+line(left-13,base,left,base,violet,2)
+line(right,top,right,base,gold,3)
+line(513,top,513,base,aqua,3)
+line(right,top,513,top,aqua,2,0.65)
+line(right,base,513,base,aqua,2,0.65)
+line(left,260,right,260,gold,2)
+line(left,253,left,267,gold,2)
+line(right,253,right,267,gold,2)
+mark((left+right)/2,278,"xᴮ",ink)
+mark(113,top+h/2,"pᴮ*",violet)
+mark(550,(top+base)/2,"kₓ",aqua)
+meter("液相摩尔分数",x,5,"",gold)
+meter("共同分压",x*kx,3,"Pa",aqua)

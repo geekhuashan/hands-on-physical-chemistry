@@ -1,0 +1,29 @@
+浓度变成四倍，吸附量也翻四倍吗？
+提高平衡浓度
+蓝色正方形的面积表示浓度 c，金边长度与 √c 成正比。滑到 c＝4 时，金边恰好是灰色参考方格边长的两倍。取 n＝2、Kꜰ＝2，吸附量 q 此时从 2 增到 4。
+===画面===
+const c = 1 + 4*t
+const q = 2*sqrt(c)
+const s = 82*sqrt(c)
+const x = 320-s/2
+const y = 140-s/2
+const r = x+s
+const b = y+s
+box(x,y,s,s,blue,0.13)
+box(x,y,82,82,muted,0.17)
+for(let i=1;i<3;i++){
+const d = 82*i
+if(d<s){
+line(x+d,y,x+d,b,blue,1,0.38)
+line(x,y+d,r,y+d,blue,1,0.38)
+}
+}
+frame(x,y,82,82,muted,1.5,0.85)
+frame(x,y,s,s,blue,2)
+line(x,b,r,b,gold,5)
+line(x,b-5,x,b+6,gold,2)
+line(r,b-5,r,b+6,gold,2)
+mark(x-27,y+s/2,"c",blue)
+mark(320,b+27,"q",gold)
+meter("平衡浓度",c,2,"mg/m³",blue)
+meter("吸附量",q,2,"mg/g",gold)

@@ -1,0 +1,38 @@
+左推几倍才会掉头？
+调强左向电场
+紫箭表示向左迁移，蓝箭表示向右扩散。两箭用同一尺度，长度之比就是迁移与扩散的通量大小之比。比值等于一时净通量为零，超过一时下方红箭向左，低于一时下方蓝箭向右。
+===画面===
+const e=5+10*t
+const jm=5.0e-8*2*e*1e6
+const jd=1.3e-9*0.50/0.001*1e6
+const ratio=jm/jd
+const net=(6.5-e)*jd/6.5
+const scale=145
+const end=320+scale*net
+const netColor=net<0?red:blue
+box(48,69,544,161,aqua,0.09,14)
+frame(48,69,544,161,muted,2,0.8,14)
+line(320,69,320,230,ink,3)
+for(let i=0;i<18;i++){
+const x=71+38*(i-6*floor(i/6))
+const y=92+41*floor(i/6)+5*(i-2*floor(i/2))
+dot(x,y,4,aqua,0.75)
+}
+for(let i=0;i<12;i++){
+const x=364+46*(i-4*floor(i/4))
+const y=92+41*floor(i/4)+5*(i-2*floor(i/2))
+dot(x,y,4,aqua,0.75)
+}
+dash(320-scale*jd,112,320-scale*jd,165,muted,1)
+arrow(320,132,320-scale*jm,132,violet,5)
+arrow(320,132,320+scale*jd,132,blue,5)
+dash(320,230,320,269,muted,1)
+dot(320,249,3,muted)
+if(net!=0){
+arrow(320,249,end,249,netColor,min(4,abs(end-320)/4))
+}
+mark(154,45,"Jm",violet)
+mark(415,45,"Jd",blue)
+mark(320,278,"J",ink)
+meter("迁扩比",ratio,2,"1",violet)
+meter("净通量",net,2,"μmol/(m²·s)",blue)

@@ -1,0 +1,37 @@
+一样咸，μ怎么还会变？
+降低右片电势
+示意中左、右两片一样咸，右侧蓝色箭头所示的RT ln(c/c°)保持不变。右片的ψ从−5降到−15毫伏，钠的z为+1，红色的zFψ就向下拉得更远，金点所示的μ跟着降低。
+===画面===
+const psi = -0.005 - 0.010*t
+const chemical = 8.314*298*log(2)
+const electrical = 96485*psi
+const delta = chemical + electrical
+const yChemical = 216 - 0.075*chemical
+const yTotal = 216 - 0.075*delta
+box(42,91,266,128,aqua,0.09,12)
+frame(42,91,266,128,muted,2,0.8,12)
+box(77,103,66,104,blue,0.13,6)
+box(208,103,66,104,blue,0.13,6)
+frame(77,103,66,104,blue,1,0.65,6)
+frame(208,103,66,104,gold,2,1,6)
+for(let i=0;i<8;i++){
+const px = 90 + 12*(i-4*floor(i/4))
+const py = 129 + 51*floor(i/4) + 6*sin(i*2)
+dot(px,py,3.5,blue,0.8)
+dot(px+131,py,3.5,blue,0.8)
+}
+mark(110,69,"c",ink)
+mark(241,69,"ψ",ink)
+line(274,155,327,155,muted,1)
+line(327,155,350,216,muted,1)
+line(350,216,587,216,muted,1)
+dash(389,yChemical,513,yChemical,blue,1,0.55)
+arrow(401,216,401,yChemical,blue,4)
+arrow(498,yChemical,498,yTotal,red,4)
+line(498,yTotal,566,yTotal,gold,2)
+dot(566,yTotal,6,gold)
+mark(397,243,"μ°",ink)
+mark(502,59,"zFψ",red)
+mark(588,yTotal,"μ",ink)
+meter("右片电势",1000*psi,1,"mV",red)
+meter("相对标准态",delta,0,"J/mol",gold)

@@ -1,0 +1,31 @@
+升温和拉长为何一减一加？
+升温并拉长
+示意中，左侧蓝箭头沿温度刻度上移，dT为正，乘上−S给出负贡献。右夹具沿金箭头外移，正张力f乘正位移dL给出正贡献。拖到末端，两份贡献是−2和＋2毫焦，相加就是这一步的dA。
+===画面===
+const dTemp=0.05+0.15*t
+const dLength=0.0025+0.0075*t
+const right=424+12000*dLength
+const level=199-440*dTemp
+frame(95,75,20,128,muted,2,1,10)
+oval(105,211,17,17,blue)
+box(99,level,12,58,blue,0.9,5)
+line(105,level,105,202,blue,9)
+dash(76,199,125,199,muted,1)
+arrow(141,199,141,level,blue,3)
+mark(145,85,"dT",blue)
+line(211,226,579,226,muted,2)
+box(213,105,23,81,ink,0.9,4)
+box(right,105,23,81,ink,0.9,4)
+dash(435,181,435,237,muted,1)
+line(right+11,185,right+11,232,gold,2)
+for(let i=0;i<48;i++){
+const u=i/48
+const v=(i+1)/48
+line(236+(right-236)*u,145+(13-5*t)*sin(8*pi*u),236+(right-236)*v,145+(13-5*t)*sin(8*pi*v),aqua,7)
+}
+arrow(right+23,145,right+54,145,violet,3)
+mark(right+41,108,"f",violet)
+arrow(437,246,right+11,246,gold,3)
+mark(480,270,"dL",ink)
+meter("升温项",-10*dTemp,2,"mJ",blue)
+meter("拉长项",200*dLength,2,"mJ",gold)

@@ -1,0 +1,32 @@
+两笔账为什么能直接相除？
+延长计数时间
+假设取1升稳态体系，引发通量固定为20纳摩尔每升每秒，传播通量为2000。红夹子每枚示意2纳摩尔，右侧纸片每张示意200纳摩尔。计时从半秒延到一秒，两边数量一起翻倍，相除始终是100轮，这就是ℓ。
+===画面===
+const dt=0.5+0.5*t;
+const n=10*dt;
+frame(242,83,142,135,muted,2,1,18);
+oval(313,199,58,10,aqua,0.12);
+arrow(174,143,256,143,aqua,3);
+arrow(370,143,450,143,aqua,3);
+line(278,171,345,171,ink,2);
+line(284,177,351,177,muted,1);
+arc(310,157,11,0.3,5.8,red,4);
+line(314,149,314,165,red,3);
+mark(313,55,"ℓ",ink);
+for(let i=0;i<10;i++){
+const a=clip(n-i);
+const px=42+25*(i%5);
+const py=113+54*floor(i/5);
+arc(px,py,9,0.3,5.8,red,3,a);
+line(px+3,py-7,px+3,py+7,red,2,a);
+const sx=462+27*(i%5);
+const sy=106+62*floor(i/5);
+box(sx,sy,20,30,aqua,0.12*a,2);
+frame(sx,sy,20,30,aqua,2,a,2);
+line(sx+4,sy+10,sx+16,sy+10,muted,1,a);
+}
+dash(42,245,590,245,faint,1);
+mark(103,77,"R_i",red);
+mark(521,77,"R_p",aqua);
+meter("新生自由基",20*dt,1,"nmol",red);
+meter("传播次数量",2000*dt,0,"nmol",aqua);

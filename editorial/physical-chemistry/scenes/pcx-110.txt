@@ -1,0 +1,74 @@
+同样转到停，电表能多收几焦？
+软垫贴轮缘
+软垫离轮缘
+风扇减速|看网罩里的叶片慢下来，轮缘软垫的位置不同，两轮起初都存着十二焦耳转动能。|\Delta E=Q-W_o
+热与熵|看轮缘的暖色渐渐散去，等风扇回到室温，把排出的热量除以室温就得总熵产生。|S_i=-Q/T_0
+电表结账|沿右图看金点走到斜线，终点每向右多一焦耳排热，就向下少一焦耳累计电能。|W_o=12\,\mathrm{J}-T_0S_i
+假设室温为三百开尔文且忽略体积变化，贴垫时累计送电六焦耳，待散热完毕总熵产生为零点零二零焦耳每开尔文。
+风扇与软垫
+耗散与送电
+让风扇转到停
+===画面===
+const stop=k===0?0.76:0.89, u=clip(t/stop), f=u*(2-u), theta=69*stop*u*(1-u/2);
+const loss=k===0?6:3, work=12-loss, d=loss*f, w=work*f, shed=ease(t,0,0.98), warm=f*(1-shed);
+const ox=375, oy=249, sx=17, sy=16, px=ox+sx*d, py=oy-sy*w;
+const cx=148, cy=125, pad=k===0?231:253;
+box(0,0,640,300,faint);
+line(320,25,320,275,faint,1,0.5);
+for(let i=0;i<3;i++){
+const a=6+i*3;
+line(ox+sx*a,oy,ox+sx*a,51,faint,1,0.43);
+line(ox,oy-sy*a,585,oy-sy*a,faint,1,0.43);
+}
+line(ox+sx*3,oy,ox+sx*3,51,faint,1,0.43);
+line(ox,oy-sy*3,585,oy-sy*3,faint,1,0.43);
+arrow(ox,oy,603,oy,muted,1.5);
+arrow(ox,oy,ox,38,muted,1.5);
+mark(605,267,"D",muted);
+mark(352,48,"W",muted);
+line(ox,oy-12*sy,ox+12*sx,oy,muted,1.5,0.8);
+dash(ox,oy,ox+6*sx,oy-6*sy,aqua,1.5,k===0?0.48:0.22);
+dash(ox,oy,ox+3*sx,oy-9*sy,blue,1.5,k===1?0.48:0.22);
+ring(ox+6*sx,oy-6*sy,5,aqua,2,0.85);
+ring(ox+3*sx,oy-9*sy,5,blue,2,0.85);
+dash(px,py,px,oy,gold,1,0.5);
+dash(ox,py,px,py,gold,1,0.5);
+line(ox,oy,px,py,k===0?aqua:blue,3);
+dot(ox,oy,3,ink);
+dot(px,py,5,gold);
+box(76,251,144,15,muted,0.65,7);
+box(135,194,26,60,muted,0.7,6);
+line(155,228,230,228,blue,3,0.75);
+line(155,238,230,238,blue,3,0.75);
+box(119,213,51,34,faint,1,7);
+frame(119,213,51,34,muted,2,0.9,7);
+for(let i=0;i<4;i++){
+line(130+i*9,221,130+i*9,239,gold,2,0.35+0.5*(1-u));
+}
+box(230,218,31,30,blue,0.18,5);
+frame(230,218,31,30,blue,2,0.85,5);
+line(238,240,253,240,blue,1,0.7);
+line(245,240,245+7*(1-u),225,ink,2,0.85);
+dot(cx,cy,85,faint,0.36);
+for(let i=0;i<4;i++){
+const a=theta+i*pi/2, bx=cx+57*cos(a+0.27), by=cy+57*sin(a+0.27);
+line(cx+13*cos(a),cy+13*sin(a),bx,by,blue,18,0.88);
+line(cx+28*cos(a+0.06),cy+28*sin(a+0.06),bx,by,aqua,4,0.78);
+dot(bx,by,9,blue,0.88);
+}
+for(let i=0;i<4;i++){
+ring(cx,cy,25+i*18,muted,1,0.31);
+const a=i*pi/4;
+line(cx-79*cos(a),cy-79*sin(a),cx+79*cos(a),cy+79*sin(a),muted,1,0.31);
+}
+ring(cx,cy,83,muted,4,0.95);
+dot(cx,cy,13,muted);
+dot(cx,cy,6,ink,0.82);
+box(pad,114,21,23,k===0?gold:muted,0.9,4);
+line(pad+21,125,282,125,muted,5);
+for(let i=0;i<3;i++){
+const x=k===0?232+i*14:171+i*14, y=92-i*5;
+arrow(x,y,x+4,y-19,gold,1.5,min(1,4*warm));
+}
+meter("累计电能",w,2,"J",blue);
+meter("累计耗散",d,2,"J",blue);

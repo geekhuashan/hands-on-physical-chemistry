@@ -1,0 +1,37 @@
+平均能量为什么要相乘？
+升高毯面温度
+青绿矩形的面积表示单个模式的平均能量。波长固定为十微米，矩形高度始终等于单个光子的能量 hν。升温时，表示平均光子数 ⟨n⟩ 的宽度增加，金色条带表示增加的平均能量。
+===画面===
+const T = 303 + 10 * t
+const x = 14388 / (10 * T)
+const n = 1 / (exp(x)-1)
+const n0 = 1 / (exp(14388/(10*303))-1)
+const photon = 1.98644586e-20
+const energy = photon * n
+const left = 153
+const top = 65
+const h = 127 * photon / 1.98644586e-20
+const bottom = top + h
+const w = 42000 * n
+const w0 = 42000 * n0
+box(left,top,w,h,aqua,0.31)
+box(left+w0,top,w-w0,h,gold,0.36)
+for(let i=1;i<14;i++){
+const px = left + 28*i
+if(px<left+w){
+line(px,top+1,px,bottom-1,aqua,1,0.40)
+}
+}
+frame(left,top,w,h,ink,2)
+dash(left+w0,top,left+w0,bottom,muted,1.5)
+mark(left+w/2,37,"ε̄ν",ink)
+line(125,top,125,bottom,blue,2)
+line(118,top,132,top,blue,2)
+line(118,bottom,132,bottom,blue,2)
+mark(88,top+h/2,"hν",blue)
+line(left,220,left+w,220,aqua,2)
+line(left,213,left,227,aqua,2)
+line(left+w,213,left+w,227,aqua,2)
+mark(left+w/2,249,"⟨n⟩",ink)
+meter("温度",T,1,"K",gold)
+meter("平均能量",energy/1e-22,2,"10⁻²² J",aqua)

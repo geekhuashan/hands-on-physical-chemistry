@@ -1,0 +1,28 @@
+有熵产生，为什么存量能不变？
+减小净流出
+紫箭头表示箱内产熵，红箭头表示净流出。起初两者大小均为0.40瓦每开尔文，恰好抵消。净流出减到0.20瓦每开尔文后，若速率保持不变，一秒内蓝色存量增加0.20焦耳每开尔文。
+===画面===
+const produced=0.4
+const net=-0.4+0.2*t
+const rate=produced+net
+const rise=300*rate
+const level=183-rise
+frame(153,62,313,174,muted,2,12)
+box(172,90,275,125,faint,0.28,5)
+box(172,level,275,215-level,blue,0.26)
+dash(172,183,447,183,muted,2,0.8)
+line(172,level,447,level,blue,3)
+line(172,215,447,215,ink,2)
+box(213,96,45,16,violet,0.22,3)
+frame(213,96,45,16,violet,2,3)
+line(221,99,221,109,violet,2)
+line(229,99,229,109,violet,2)
+line(237,99,237,109,violet,2)
+line(245,99,245,109,violet,2)
+arrow(270,104,390,104,violet,4)
+arrow(444,199,444-300*net,199,red,4)
+mark(328,77,"Ṡᵢ",violet)
+mark(529,225,"Ṡₑ",red)
+mark(126,level,"S",blue)
+meter("净流入",net,2,"W/K",red)
+meter("存量变化率",rate,2,"W/K",blue)

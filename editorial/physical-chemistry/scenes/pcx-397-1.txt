@@ -1,0 +1,30 @@
+薄壳里为何要算两面的差？
+收薄球壳
+蓝圈是内球面，金圈是外球面，箭头表示向外的电场。壳厚从2纳米缩到0.2纳米，外通量减内通量始终为负，绝对值逐渐缩小。通量差乘以介电常数就得到壳内净电荷。
+===画面===
+const d=lerp(2,0.2,t);
+const a=10;
+const b=a+d;
+const R=72;
+const S=R*b/a;
+const f=2*exp(-1);
+const g=(1+b/10)*exp(-b/10);
+const e=g/f*pow(a/b,2);
+dash(185,150,455,150,faint,1);
+dash(320,35,320,265,faint,1);
+ring(320,150,S,gold,3);
+ring(320,150,R,blue,3);
+dot(320,150,9,gold);
+line(315,150,325,150,ink,2);
+line(320,145,320,155,ink,2);
+for(let i=0;i<12;i++){
+const h=2*pi*i/12;
+const j=h+pi/12;
+arrow(320+R*cos(h),150+R*sin(h),320+(R+25)*cos(h),150+(R+25)*sin(h),blue,2);
+arrow(320+S*cos(j),150+S*sin(j),320+(S+25*e)*cos(j),150+(S+25*e)*sin(j),gold,2);
+}
+line(320,150,320+R*cos(0.65),150+R*sin(0.65),muted,2);
+mark(350,193,"r",ink);
+mark(320,24,"E",ink);
+meter("壳厚",d,2,"纳米",gold);
+meter("通量差",g-f,4,"q/ε",blue);

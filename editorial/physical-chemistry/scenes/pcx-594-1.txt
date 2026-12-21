@@ -1,0 +1,35 @@
+为什么升温会让门槛变矮？
+升高温度
+示意中，左边停在 T₀，右边随 T 升温。蓝板是原料，紫板是活化态，金线量出两板的间距 ΔH‡。升高 30 K，蓝板比紫板多升约 6.25 kJ/mol。两板每升一度的升幅相减，就是间距的斜率 ΔCₚ‡。
+===画面===
+const T = 300 + 30*t
+const dT = T - 300
+const H0 = (60000 - 8.314*300)/1000
+const H = H0 - 0.2083*dT
+const low0 = 231
+const high0 = low0 - 2.7*H0
+const low = low0 - 2.7*0.300*dT
+const high = high0 - 2.7*0.0917*dT
+dash(76,high0,543,high0,muted,1)
+dash(76,low0,543,low0,muted,1)
+line(213,high0,407,high,violet,2,0.55)
+line(213,low0,407,low,blue,2,0.55)
+box(76,high0,138,9,violet,0.9,3)
+box(76,low0,138,9,blue,0.9,3)
+box(407,high,136,9,violet,0.9,3)
+box(407,low,136,9,blue,0.9,3)
+line(103,high0+3,187,high0+3,faint,1)
+line(103,low0+3,187,low0+3,faint,1)
+line(433,high+3,518,high+3,faint,1)
+line(433,low+3,518,low+3,faint,1)
+line(57,high0,57,low0,gold,2)
+line(50,high0,64,high0,gold,2)
+line(50,low0,64,low0,gold,2)
+line(562,high,562,low,gold,3)
+line(554,high,570,high,gold,2)
+line(554,low,570,low,gold,2)
+mark(596,(high+low)/2,"ΔH‡",gold)
+mark(145,261,"T₀",ink)
+mark(475,261,"T",ink)
+meter("右侧温度",T,1,"K",blue)
+meter("活化焓",H,2,"kJ/mol",gold)

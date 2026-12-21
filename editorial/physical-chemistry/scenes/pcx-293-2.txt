@@ -1,0 +1,36 @@
+窄条切细，红角为什么会小？
+切细压力段
+示意中，ΔᵣV随压力升高越降越快。每根蓝条宽dp，用右边缘的深度铺到整条，红角就是多算的面积。两条切到二十条，红角合起来变小。整块在零线下，所以相加得到的自由能变化带负号。
+===画面===
+const n=2+floor(18*t)
+const dp=10/n
+const w=450/n
+line(101,65,101,241,muted,1.5)
+arrow(101,81,101,50,muted,1.5)
+arrow(101,65,588,65,muted,1.5)
+dash(101,143,551,143,faint,1)
+dash(551,65,551,234,muted,1)
+for(let i=0;i<20;i++){
+if(i<n){
+const p=(i+1)*dp
+const h=16*(3+0.06*p*p)
+box(101+i*w,65,w,h,blue,0.19)
+line(101+i*w,65,101+i*w,65+h,blue,1)
+line(101+i*w,65+h,101+(i+1)*w,65+h,blue,1.6)
+}
+}
+for(let i=0;i<100;i++){
+const p=0.1*(i+0.5)
+const q=min(10,(floor(p/dp)+1)*dp)
+const x=101+45*p
+line(x,65+16*(3+0.06*p*p),x,65+16*(3+0.06*q*q),red,3.8,0.65)
+line(101+4.5*i,65+16*(3+0.06*pow(i/10,2)),105.5+4.5*i,65+16*(3+0.06*pow((i+1)/10,2)),ink,2.5)
+}
+line(101,65,551,65,muted,1.5)
+mark(58,79,"ΔᵣV",ink)
+mark(598,65,"p",ink)
+mark(101,253,"p₁",ink)
+mark(551,253,"p₂",ink)
+mark(101+w/2,34,"dp",ink)
+meter("条宽",dp,2,"MPa",blue)
+meter("窄条和",-50-30/n-10/(n*n),2,"J/mol",blue)

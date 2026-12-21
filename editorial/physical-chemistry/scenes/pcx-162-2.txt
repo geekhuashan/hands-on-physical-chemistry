@@ -1,0 +1,26 @@
+窄条相加怎么变成积分？
+切细压力小片
+压差固定为零点五兆帕，蓝线上的偏摩尔体积从十八点零缓降到十七点八立方厘米每摩尔。每片金色矩形取左端的高度，面积近似该片的化学势增量。分片越细，总面积越接近蓝线下的积分。
+===画面===
+const n=4+floor(16*t);
+const w=500/n;
+const estimate=8.95+0.05/n;
+line(70,246,590,246,muted,2);
+line(70,246,70,35,muted,2);
+dash(70,66,570,66,faint,1);
+dash(570,68,570,246,muted,1);
+for(let i=0;i<20;i++){
+if(i<n){
+const x=70+i*w;
+const h=180-2*i/n;
+box(x,246-h,w,h,gold,0.22);
+frame(x,246-h,w,h,gold,1);
+}
+}
+line(70,66,570,68,blue,3);
+mark(42,39,"V̄w",blue);
+mark(601,249,"p",ink);
+mark(70,273,"p₁",ink);
+mark(570,273,"p₂",ink);
+meter("小片数",n,0,"片",gold);
+meter("累加增量",estimate,3,"J/mol",blue);

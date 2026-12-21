@@ -1,0 +1,77 @@
+同样一勺糖，哪杯吸热更多？
+清水加糖
+九勺糖水加糖
+糖落入杯|看勺里的白色糖粒落入杯中并散开，青点示意已溶糖，横轴金点随总糖量右移。|n_B=n_1+\Delta n_B
+逐撮计热|沿蓝线向上读出当前每摩尔需吸收的热量，再乘这一撮的糖量，得到这一撮的吸热。|\delta q_p=(\bar H_B-H_B^*)\,\mathrm dn_B
+面积算热|金色面积从本勺起点向右累积，因蓝线是直线，用两端高度的平均值乘整勺糖量。|q_p=\frac{h_1+h_2}{2}\Delta n_B
+假设一百克水在恒温恒压下溶完每勺约三点四二克糖，清水档终点吸热四十一焦耳，青点示意糖量。
+同一勺糖
+吸热随糖量
+逐撮溶入糖水
+===画面===
+const u=ease(t,0,0.96), start=k===0?0:0.09, added=0.01*u, total=start+added;
+const h0=4+20*start, h=4+20*total, heat=1000*(h0+h)*added/2;
+const ax=384, ay=247, span=216, scale=32, xs=ax+span*start/0.1, xc=ax+span*total/0.1, ys=ay-scale*h0, yc=ay-scale*h;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+line(42,253,272,253,faint,1,0.6);
+oval(161,252,93,10,faint,0.26);
+box(79,116,164,128,blue,0.09,18);
+box(84,147,154,91,blue,0.25,13);
+box(84,147,154,24,blue,0.21);
+oval(161,148,77,8,aqua,0.32);
+line(85,148,237,148,aqua,1.4,0.72);
+frame(79,116,164,128,muted,2.5,18);
+oval(161,117,82,9,muted,0.23);
+arc(89,130,5,0.8,2.3,ink,1,0.4);
+line(90,133,90,225,ink,1.5,0.34);
+line(94,238,225,238,blue,2,0.52);
+for(let j=0;j<5;j++){
+const gy=135+j*19;
+line(220-(j%2===0?5:0),gy,232,gy,muted,1.25,0.68);
+}
+if(k===1){
+for(let j=0;j<27;j++){
+const px=105+(j%7)*16+3*sin(j*2.7+t*4), py=163+floor(j/7)*19+4*cos(j*2.1-t*4);
+dot(px,py,2.45,aqua,0.69);
+}
+}
+const tilt=ease(t,0,0.21);
+line(62,42,132,59+12*tilt,muted,10);
+line(62,40,131,57+12*tilt,ink,2.4,0.68);
+oval(147,63+12*tilt,29,11,muted);
+oval(147,60+12*tilt,27,8,"#2b4564");
+for(let j=0;j<3;j++){
+const phase=clip(3*u-j), sx=136+9*j, sy=56+12*tilt, drop=ease(phase,0,0.67), dissolve=ease(phase,0.58,1);
+const tx=121+32*j, ty=176+13*j;
+dot(lerp(sx,155+5*j,drop),lerp(sy,155,drop),3.9,ink,1-dissolve);
+dot(lerp(155+5*j,tx,dissolve),lerp(155,ty,dissolve),2.7,aqua,dissolve);
+}
+arrow(190,91,190,134,gold,1.8,0.76);
+for(let j=0;j<6;j++){
+const gx=ax+span*j/5;
+line(gx,43,gx,ay,faint,1,0.48);
+}
+for(let j=0;j<6;j++){
+const gy=ay-scale*(j+1);
+line(ax,gy,600,gy,faint,1,0.48);
+}
+arrow(ax,ay,607,ay,muted,1.7);
+arrow(ax,ay,ax,36,muted,1.7);
+mark(365,44,"h",ink);
+mark(600,265,"nB",ink);
+for(let j=0;j<24;j++){
+const w=(xc-xs)/24, gx=xs+j*w, gy=lerp(ys,yc,j/24);
+if(w>0){
+box(gx,gy,w,ay-gy,gold,0.28);
+}
+}
+line(ax,ay-4*scale,600,ay-6*scale,blue,2.7);
+line(xs,ys,xc,yc,gold,2.8);
+dash(xs,ys,xs,ay,muted,1.15,0.75);
+dash(ax,yc,xc,yc,gold,1,0.55);
+line(xc,yc,xc,ay,gold,1.35,0.85);
+ring(xs,ys,5,aqua,1.8);
+dot(xc,yc,3.6,gold); dot(xc,ay,3.6,gold);
+meter("杯中糖量",total*1000,2,"mmol",blue);
+meter("本勺吸热",heat,1,"J",gold);

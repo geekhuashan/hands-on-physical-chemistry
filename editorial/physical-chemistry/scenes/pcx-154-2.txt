@@ -1,0 +1,29 @@
+同除以水，图形怎么变？
+缩放整份样品
+蓝方块和金方块的面积示意水、糖的物质的量，两块按同一倍数缩小。水从约5.56摩尔缩到1摩尔，糖便从0.100缩到0.018摩尔。金色占全部的比例没变，分母却能直接读成1加rᵦ，这就是同除以nₐ。
+===画面===
+const nA=lerp(0.1/0.018,1,t);
+const nB=0.018*nA;
+const side=185*sqrt(nA/(0.1/0.018));
+const sugarSide=side*sqrt(0.018);
+const base=235;
+const left=150;
+const sugarLeft=430;
+frame(left,50,185,185,faint,2);
+frame(sugarLeft,base-185*sqrt(0.018),185*sqrt(0.018),185*sqrt(0.018),faint,2);
+box(left,base-side,side,side,blue,0.22);
+frame(left,base-side,side,side,blue,2);
+box(sugarLeft,base-sugarSide,sugarSide,sugarSide,gold,0.65);
+frame(sugarLeft,base-sugarSide,sugarSide,sugarSide,gold,2);
+line(120,base+5,510,base+5,ink,2);
+line(120,base+5,120,base-5,ink,2);
+line(510,base+5,510,base-5,ink,2);
+dash(left+side,base-side,left+side,45,muted,1);
+dash(sugarLeft+sugarSide,base-sugarSide,sugarLeft+sugarSide,170,muted,1);
+mark(left+side/2,base-side/2,"nₐ",blue);
+mark(sugarLeft+sugarSide/2,150,"nᵦ",ink);
+mark(380,225,"+",muted);
+arrow(350,80,350,130,violet,3);
+mark(385,100,"÷nₐ",violet);
+meter("水物质的量",nA,3,"mol",blue)
+meter("糖物质的量",nB,3,"mol",gold)

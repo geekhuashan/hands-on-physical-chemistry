@@ -1,0 +1,39 @@
+活塞往下，负号怎么变成热？
+压下活塞
+红箭头从初始活塞高度指向当前位置，表示累计压缩，ΔV为负。每一小步中，手的推力沿位移方向做正功，−p dV使隔热筒内空气的内能增加。体积从120压到80毫升，气温从293升到约345开尔文。
+===画面===
+const V=120-40*t;
+const T=293*pow(120/V,0.4);
+const p=100*pow(120/V,1.4);
+const h=1.35*V;
+const y=252-h;
+const force=0.12*p;
+line(186,55,186,252,muted,5);
+line(454,55,454,252,muted,5);
+line(186,252,454,252,muted,5);
+for(let i=0;i<6;i++){
+const yy=64+i*32;
+line(174,yy,181,yy,muted,2);
+line(459,yy,466,yy,muted,2);
+}
+oval(320,252-h/2,125,h/2-5,blue,0.10);
+for(let i=0;i<24;i++){
+const xx=207+(i%6)*44;
+const yy=y+17+floor(i/6)*(h-34)/3;
+line(xx-4,yy,xx+4,yy,aqua,2);
+line(xx,yy-4,xx,yy+4,aqua,2);
+}
+dash(194,90,446,90,muted,1);
+line(190,y,450,y,gold,12);
+line(320,y-50,320,y-8,ink,7);
+line(277,y-50,363,y-50,ink,7);
+arrow(276,y-13-force,276,y-13,ink,4);
+arrow(365,y+16+force,365,y+16,blue,4);
+if(y>90){
+arrow(491,90,491,y,red,3);
+}
+mark(530,(90+y)/2,"ΔV",red);
+mark(133,y+h/2,"V",blue);
+mark(531,y+h/2,"dU",aqua);
+meter("体积",V,0,"mL",blue);
+meter("气温",T,0,"K",gold);

@@ -1,0 +1,31 @@
+撞上表面就能填进去吗？
+增加平衡占位
+下方青色区域代表已占部分θ，浅色区域代表空位1−θ，粒子进出是示意。沿用300开尔文及b为50千焦每摩尔，RT取2.5千焦每摩尔，θ从0.50到0.60时，平衡分压须升约11.1倍，因为空位减少且K变小。
+===画面===
+const th=lerp(0.50,0.60,t);
+const ratio=th/(1-th)*exp(20*(th-0.50));
+const edge=70+500*th;
+const phase=4*t-floor(4*t);
+frame(70,181,500,65,muted,2,1,5);
+box(71,182,498,63,faint,0.45,4);
+box(71,182,500*th-1,63,aqua,0.55,4);
+line(edge,182,edge,245,ink,2);
+for(let i=0;i<20;i++){
+const sx=82+25*i;
+line(sx,234,sx+9,234,muted,2,0.65);
+}
+arrow(460,65,460,168,blue,3);
+arrow(195,168,195,65,red,3);
+for(let i=0;i<4;i++){
+const s=(i+phase)/4;
+dot(460,65+103*s,5,blue,0.8);
+dot(195,168-103*s,5,red,0.8);
+}
+dash(195,116,460,116,faint,1);
+mark(460,39,"p",blue);
+mark(195,39,"θ",red);
+mark(70+250*th,272,"θ",ink);
+mark(edge+250*(1-th),272,"1−θ",ink);
+mark(327,91,"=",ink);
+meter("覆盖率",th,2,"",aqua);
+meter("分压倍数",ratio,1,"",blue);

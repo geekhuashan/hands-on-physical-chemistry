@@ -1,0 +1,32 @@
+水向右流，这一格为啥变浅？
+推进上游水纹
+示意中，右边的蓝纹更浓，∂c/∂z为正。金色尺线盯住同一个z。水向右流1秒，把左边较浅的水送到尺线，c从0.80降到0.40。这里斜率恒定，扩散项为零，搬运对∂c/∂t的贡献带负号。
+===画面===
+const probe = 320
+const shift = 80*t
+const c = 0.8-0.4*t
+frame(56,92,528,112,muted,2,0.75,18)
+for(let i=0;i<52;i++){
+const x = 16+12*i+shift
+const left = max(62,x)
+const right = min(578,x+12)
+const local = 0.8+0.005*(x+6-shift-probe)
+if(right>left){
+box(left,104,right-left,88,blue,clip(local/2.2))
+}
+}
+line(66,121,574,121,blue,1,0.28)
+line(66,176,574,176,blue,1,0.28)
+arrow(202,69,286,69,blue,3)
+mark(183,69,"u",blue)
+line(72,222,568,222,muted,2)
+for(let i=0;i<13;i++){
+const x = 80+40*i
+line(x,222,x,232,muted,2)
+}
+dash(probe,83,probe,238,gold,2)
+dot(probe,148,12,gold)
+dot(probe,148,8,blue,c)
+mark(probe,259,"z",ink)
+meter("经过时间",t,2,"s",gold)
+meter("此处浓度",c,2,"kg/m³",blue)

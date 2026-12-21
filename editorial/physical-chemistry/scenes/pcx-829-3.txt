@@ -1,0 +1,34 @@
+半截投影为什么只剩四分之一？
+缩短方块边长
+青边是振幅大小 |cH|，琥珀面积是通过概率 PH。六十度时青边缩到一半，横竖各减半，刚好盖住灰框四格中的一格。八百颗平均通过二百颗，通过后的蓝箭头始终沿 H。
+===画面===
+const a=t*pi/2
+const h=t==1?0:cos(a)
+const p=h*h
+const x=124
+const y=237
+const r=164
+const s=r*h
+const edge=x+r
+const film=389
+line(x,y,549,y,muted,2)
+box(x,y-s,s,s,gold,0.48)
+frame(x,y-r,r,r,muted,2)
+dash(x+r/2,y-r,x+r/2,y,muted,2)
+dash(x,y-r/2,edge,y-r/2,muted,2)
+line(x,y,x+s,y,aqua,5)
+dot(x+s,y,5,aqua)
+box(film-11,177,22,82,aqua,0.18,4)
+frame(film-11,177,22,82,aqua,2,1,4)
+line(film-6,195,film+6,195,aqua,2)
+line(film-6,209,film+6,209,aqua,2)
+line(film-6,223,film+6,223,aqua,2)
+if(p>0){
+arrow(film+21,y,523,y,blue,4)
+mark(481,207,"ψH",blue)
+}
+mark(552,237,"H",muted)
+mark(94,91,"PH",gold)
+mark(x+s/2,266,"|c|",aqua)
+meter("通过概率",p,3,"1",gold)
+meter("平均通过",800*p,1,"个",blue)

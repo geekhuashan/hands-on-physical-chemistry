@@ -1,0 +1,36 @@
+小段相加怎么变成对数？
+切细浓度小段
+令u＝1＋Kc，金片取各段中点的曲线高度，末片可短于读数所示的常规片宽。红线标出片顶与曲线在两端的高度差。越切越细，金片总面积越接近曲线下的面积ln20，对应约22.3毫牛每米的张力降幅。
+===画面===
+const n=4+36*t;
+const h=19/n;
+const scale=235;
+line(76,260,580,260,muted,2);
+line(76,260,76,25,muted,2);
+dash(76,260-scale,560,260-scale,faint,1);
+dash(560,25,560,260,faint,1);
+for(let i=0;i<40;i++){
+const a=1+i*h;
+const b=min(20,a+h);
+if(a<20){
+const middle=(a+b)/2;
+const x=100+(a-1)*460/19;
+const w=(b-a)*460/19;
+const height=scale/middle;
+box(x,260-height,w,height,gold,0.23);
+frame(x,260-height,w,height,gold,1,0.7);
+line(x,260-scale/a,x,260-height,red,2);
+line(x+w,260-scale/b,x+w,260-height,red,2);
+}
+}
+for(let i=0;i<80;i++){
+const a=1+19*i/80;
+const b=1+19*(i+1)/80;
+line(100+(a-1)*460/19,260-scale/a,100+(b-1)*460/19,260-scale/b,blue,3);
+}
+mark(52,38,"1/u",blue);
+mark(598,260,"u",muted);
+mark(100,281,"1",muted);
+mark(560,281,"20",muted);
+meter("常规浓度片宽",h/100,4,"毫摩尔每升",gold);
+meter("积分张力降幅",8.314*298*0.003*log(20),1,"毫牛每米",blue);

@@ -1,0 +1,78 @@
+一克冰融化，熵的读数怎样长出来？
+融化1克
+冻回1克
+看冰水|看左侧玻璃碟中浅蓝冰块与青色水层此消彼长，先把正在转变的质量换成摩尔数。|n=\frac{m}{18.0\,\mathrm{g/mol}}
+追热量|跟着金色箭头看热量进出冰水，右侧横向走过的距离随相变质量增加而增长。|Q_{\mathrm{rev}}=\pm n\times6010\,\mathrm{J/mol}
+积成熵|右侧着色面积随相变推进而扩大，除以固定熔点后，融化读正值而冻结读负值。|\Delta S=\frac{Q_{\mathrm{rev}}}{273.15\,\mathrm K}
+假设常压纯冰水在273.15开尔文可逆相变，融化1.00克吸热约334焦耳，熵增约1.22焦耳每开尔文，形状为示意。
+玻璃碟冰水
+热量积成熵
+推进相变
+===画面===
+const u=ease(t,0,0.9),sg=k===0?1:-1;
+const m=u,n=m/18,Q=sg*n*6010,S=Q/273.15;
+const liquid=k===0?u:1-u,iceH=110-55*liquid;
+const ox=484,base=244,top=92,px=ox+sg*112*u;
+const waterY=228-13*liquid,waterW=54+66*liquid;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+oval(157,239,126,27,muted,0.12);
+oval(157,225,125,28,faint,0.3);
+oval(157,225,119,22,aqua,0.08+0.22*liquid);
+oval(157,waterY,waterW,9+7*liquid,aqua,0.16+0.55*liquid);
+for(let j=0;j<24;j++){
+const a=0+(pi-(0))*j/24,b=0+(pi-(0))*(j+1)/24;
+line(157+124*cos(a),225+28*sin(a),157+124*cos(b),225+28*sin(b),muted,3,0.9);
+}
+arc(157,222,124,pi,2*pi,muted,2,0.6);
+for(let j=0;j<24;j++){
+const a=0.08+(pi-0.08-(0.08))*j/24,b=0.08+(pi-0.08-(0.08))*(j+1)/24;
+line(157+116*cos(a),226+20*sin(a),157+116*cos(b),226+20*sin(b),ink,1,0.35);
+}
+box(105,220-iceH,104,iceH,blue,0.32,8);
+frame(105,220-iceH,104,iceH,ink,2,0.9,8);
+line(113,228-iceH,199,228-iceH,ink,2,0.65);
+line(113,228-iceH,113,210,ink,2,0.35);
+line(122,204,139,190,ink,2,0.5);
+line(139,190,151,198,ink,2,0.5);
+line(139,190,142,178,ink,2,0.5);
+line(176,211,189,198,ink,2,0.4);
+line(189,198,198,202,ink,2,0.4);
+dash(96,110,218,110,muted,1,0.55);
+line(96,106,96,114,muted,1);
+line(218,106,218,114,muted,1);
+line(105,220-iceH,209,220-iceH,gold,3);
+for(let i=0;i<4;i++){
+const yy=142+i*20,dx=5*sin(2*pi*(u*2-i/4));
+arrow(k===0?51+dx:91,k===0?yy:yy,k===0?91:51+dx,yy,gold,2,0.35+0.65*u);
+}
+for(let i=0;i<6;i++){
+const a=pi*(0.12+i*0.15),rx=waterW-8;
+dot(157+rx*cos(a),waterY+7*sin(a),2,aqua,0.2+0.65*liquid);
+}
+line(370,244,606,244,muted,2);
+arrow(484,258,484,49,muted,2);
+mark(606,265,"Q",ink);
+mark(456,46,"1/T",ink);
+for(let i=0;i<5;i++){
+const gx=372+i*56;
+line(gx,65,gx,244,faint,1,0.4);
+}
+dash(372,top,600,top,muted,1,0.6);
+box(min(ox,px),top,max(0.1,abs(px-ox)),base-top,k===0?gold:violet,0.24);
+for(let i=0;i<28;i++){
+const a=i/28,b=(i+1)/28;
+line(ox+sg*112*a,top,ox+sg*112*b,top,blue,3,0.65);
+if(b<=u){
+line(ox+sg*112*a,top,ox+sg*112*b,top,k===0?gold:violet,4);
+}
+}
+const strip=min(7,112*u),sx=sg===1?px-strip:px;
+box(sx,top,max(0.1,strip),base-top,gold,0.5);
+dash(px,top,px,base,gold,2,0.85);
+dot(px,top,5,gold);
+ring(ox,top,5,ink,2,0.8);
+dot(ox,base,3,muted);
+arrow(ox,273,ox+sg*(12+100*u),273,k===0?gold:violet,2);
+meter("相变热",Q,0,"J",gold);
+meter("熵变",S,2,"J/K",k===0?gold:violet);

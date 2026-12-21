@@ -1,0 +1,75 @@
+多放一勺糖，减半要等更久吗？
+初浓度20mM
+初浓度40mM
+杯中糖水|看左杯蓝色圆斑逐渐缩小、青色产物长出，液面保持原位，水也参与了反应。|\Delta n_w=n_A-n_{A,0}
+收进常数|蓝色总面积随糖浓度下降，右侧金色切线逐渐变缓，近似稳定的水活度并入常数。|-\frac{dc_A}{dt}=ka_{w,0}^{\beta}c_A=k'c_A
+同程减半|沿右侧曲线走到虚线交点，两种初浓度都在六十九点三分钟减半，再走一段又减半。|c_A=c_{A,0}e^{-k't},\quad t_{1/2}=\frac{\ln2}{k'}
+假设恒温恒酸度、体积与水活度近似不变，表观常数取0.0100每分钟，20毫摩尔每升糖液耗尽仅用水约0.036%，圆斑面积示意糖量。
+糖水与产物
+浓度随时间
+推进反应时间
+===画面===
+const u=ease(t,0,0.92), duration=200*log(2), minutes=duration*u, initial=k===0?20:40, remaining=initial*exp(-0.0100*minutes), fraction=remaining/initial;
+const count=k===0?20:40, px=370+232*u, py=250-4.5*remaining, halfx=486, halfy=250-2.25*initial;
+box(0,0,640,300,faint);
+box(57,99,212,155,blue,0.09,8);
+for(let i=0;i<5;i++){
+const gy=70+i*45;
+line(370,gy,602,gy,faint,1,0.5);
+}
+for(let i=0;i<5;i++){
+const gx=370+i*58;
+line(gx,50,gx,250,faint,1,0.5);
+}
+dash(57,99,269,99,muted,1,0.55);
+for(let i=0;i<24;i++){
+const xa=57+i*212/24, xb=57+(i+1)*212/24;
+line(xa,99+1.8*sin(i*0.6+u*8*pi),xb,99+1.8*sin((i+1)*0.6+u*8*pi),aqua,2,0.75);
+}
+line(52,48,52,250,ink,3);
+arc(64,250,12,pi/2,pi,ink,3);
+line(64,262,262,262,ink,3);
+arc(262,250,12,0,pi/2,ink,3);
+line(274,250,274,65,ink,3);
+line(274,65,286,51,ink,3);
+line(286,51,253,51,ink,3);
+line(42,48,73,48,ink,3);
+for(let i=0;i<6;i++){
+const yy=119+i*23;
+line(54,yy,65+(i%2===0?7:0),yy,muted,2);
+}
+for(let i=0;i<40;i++){
+if(i<count){
+const column=i%5, row=floor(i/5), cx=88+column*37+2*sin(u*6*pi+i), cy=119+row*17+1.5*cos(u*6*pi+i*0.8);
+ring(cx,cy,5.8,blue,1,0.22);
+dot(cx,cy,5.8*sqrt(fraction),blue,0.95);
+dot(cx+10,cy+3,3.5*sqrt(1-fraction),aqua,0.9);
+dot(cx+10,cy-4,3.5*sqrt(1-fraction),violet,0.9);
+}
+}
+arrow(150,72,183,72,gold,2,0.8);
+line(370,250,607,250,muted,2);
+arrow(370,250,370,38,muted,2);
+arrow(588,250,611,250,muted,2);
+mark(610,272,"t",ink);
+mark(353,34,"c",ink);
+dash(halfx,250,halfx,halfy,muted,1,0.65);
+dash(370,halfy,halfx,halfy,muted,1,0.65);
+ring(halfx,halfy,5,gold,2,0.7);
+for(let i=0;i<80;i++){
+const a=i/80, b=(i+1)/80, ya=250-4.5*initial*exp(-0.0100*duration*a), yb=250-4.5*initial*exp(-0.0100*duration*b);
+line(370+232*a,ya,370+232*b,yb,blue,2,0.25);
+if(a<u){
+const end=min(b,u), ye=250-4.5*initial*exp(-0.0100*duration*end);
+line(370+232*a,ya,370+232*end,ye,blue,3,1);
+}
+}
+const span=14, slope=4.5*0.0100*duration*remaining/232, lx=max(370,px-span), rx=min(602,px+span);
+line(lx,py+slope*(lx-px),rx,py+slope*(rx-px),gold,3);
+dash(px,250,px,py,gold,1,0.55);
+dash(370,py,px,py,gold,1,0.35);
+dot(370,250-4.5*initial,4,blue);
+dot(px,py,5,gold);
+ring(px,py,9,gold,1,0.35);
+meter("反应时间",minutes,1,"min",gold);
+meter("蔗糖浓度",remaining,2,"mM",blue);

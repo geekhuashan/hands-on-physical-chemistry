@@ -1,0 +1,85 @@
+堵住气筒，怎样升温却不升压？
+初温300 K
+初温330 K
+锁住活塞|看活塞停在原刻线，水浴升温时指针抬高，右侧光点沿蓝线竖直上行。|p=CT/V
+稳住压强|升温时让活塞外移，右侧光点沿青线向右，体积增大刚好抵消升温带来的压强增量。|\left(\frac{\partial T}{\partial V}\right)_p=-\frac{p_V}{p_T}
+反读斜率|恒温推活塞，右侧光点沿紫线向左上走，起点切线可反读成每增一点压强缩小多少体积。|p_T(-p_V/p_T)(1/p_V)=-1
+假设密封筒内空气服从理想气体模型，各步都等到平衡，初温三百开尔文时，恒压多一立方厘米需升温五开尔文。
+密封注射筒
+压强与体积
+推演升温与推拉
+===画面===
+const tBase=300+30*k, pBase=tBase/3, cGas=20, vBase=60;
+const warm=ease(t,0,0.22)*(1-ease(t,0.25,1/3)), expand=ease(t,1/3,0.55)*(1-ease(t,0.57,2/3)), push=ease(t,2/3,0.93);
+const temp=tBase+30*(warm+expand), vol=vBase+600*expand/pBase-6*push, pres=cGas*temp/vol;
+const piston=238-2.55*vol, basePiston=85, heat=(temp-300)/60;
+const xLeft=380, xRight=599, yBottom=251, yTop=33, xScale=8.4, pScale=4.3;
+const xBase=xLeft+(vBase-48)*xScale, yBase=yBottom-(pBase-85)*pScale;
+const xNow=xLeft+(vol-48)*xScale, yNow=yBottom-(pres-85)*pScale;
+const xExpand=xBase+600*xScale/pBase, needle=0.82*pi+1.36*pi*clip((pres-85)/50);
+box(32,118,148,115,blue,0.10,13);
+box(36,133,140,95,blue,0.14+0.22*heat,9);
+frame(32,118,148,115,muted,2,0.75,13);
+line(40,133,173,133,aqua,2,0.65);
+for(let i=0;i<5;i++){
+const waveX=43+28*i;
+arc(waveX+9,133,9,0.16*pi,0.84*pi,aqua,1,0.35);
+}
+box(72,40,69,164,blue,0.16,7);
+box(77,piston,59,197-piston,gold,0.09+0.24*heat,4);
+dash(64,basePiston,149,basePiston,muted,1,0.66);
+frame(72,40,69,164,ink,2,0.9,7);
+for(let i=0;i<13;i++){
+line(129-7*(i%2),50+11*i,140,50+11*i,muted,1.3,0.84);
+}
+box(100,22+piston-basePiston,12,basePiston-22,muted,1,3);
+box(78,19+piston-basePiston,56,9,ink,1,4);
+box(74,piston-5,65,11,ink,1,3);
+line(79,piston+2,134,piston+2,muted,1.5);
+box(97,203,19,17,muted,1,4);
+box(92,219,29,7,ink,1,3);
+for(let i=0;i<18;i++){
+const particleX=81+10*(i%5)+2.5*sin(17*t+i*2.4), particleY=lerp(piston+14,189,(floor(i/5)+0.5)/4)+2*cos(19*t+i*1.8);
+dot(particleX,particleY,1.9,gold,0.56+0.31*heat);
+}
+line(141,177,202,177,muted,4);
+line(202,177,202,162,muted,4);
+dot(230,122,46,blue,0.12);
+ring(230,122,46,ink,2,0.88);
+for(let i=0;i<11;i++){
+const a=0.82*pi+1.36*pi*i/10, rTick=34-4*(1-i%2);
+line(230+rTick*cos(a),122+rTick*sin(a),230+39*cos(a),122+39*sin(a),muted,1.5);
+}
+line(230,122,230+28*cos(0.82*pi+1.36*pi*(pBase-85)/50),122+28*sin(0.82*pi+1.36*pi*(pBase-85)/50),muted,2,0.6);
+arrow(230,122,230+34*cos(needle),122+34*sin(needle),gold,2.5);
+dot(230,122,4,ink);
+if(expand>0.02){
+arrow(154,piston+24,154,piston+3,aqua,2,0.9*expand);
+}else if(push>0.02){
+arrow(154,piston-26,154,piston-6,violet,2,0.9*push);
+}
+for(let i=0;i<5;i++){
+line(xLeft,yBottom-43*(i+1),xRight,yBottom-43*(i+1),faint,1,0.65);
+line(xLeft+42*(i+1),yTop,xLeft+42*(i+1),yBottom,faint,1,0.65);
+}
+arrow(xLeft,yBottom,607,yBottom,muted,1.6);
+arrow(xLeft,yBottom,xLeft,24,muted,1.6);
+mark(606,272,"V",muted);
+mark(360,33,"p",muted);
+line(xBase,yBase,xBase,yBase-43,blue,2,0.5);
+line(xBase,yBase,xExpand,yBase,aqua,2,0.55);
+for(let i=0;i<40;i++){
+const va=51+21*i/40, vb=51+21*(i+1)/40;
+line(xLeft+(va-48)*xScale,yBottom-(cGas*tBase/va-85)*pScale,xLeft+(vb-48)*xScale,yBottom-(cGas*tBase/vb-85)*pScale,violet,2,0.60);
+}
+dash(xNow,yNow,xNow,yBottom,muted,1,0.55);
+dash(xLeft,yNow,xNow,yNow,muted,1,0.55);
+if(t>=2/3){
+const dx=lerp(1.5,4.6,push);
+dash(xBase-dx*xScale,yBase-dx*pBase*pScale/vBase,xBase+dx*xScale,yBase+dx*pBase*pScale/vBase,ink,1.3,0.8);
+}
+ring(xBase,yBase,5,ink,1.6,0.85);
+dot(xNow,yNow,10,gold,0.16);
+dot(xNow,yNow,4.5,gold);
+meter("温度",temp,1,"K",blue);
+meter("绝对压强",pres,1,"kPa",gold);

@@ -1,0 +1,24 @@
+换成焦耳，能量变多了吗？
+增大能量份额
+青色纸片的宽度表示能量份额，金边在上下两条刻度上指向同一份能量。上沿用热化学千卡，下沿用焦耳。金边在正中时读半千卡和2092焦耳，到右端时读1千卡和4184焦耳。
+===画面===
+const e=0.25+0.75*t
+const x=90+460*e
+frame(90,92,460,116,ink,2)
+box(91,94,x-91,112,aqua,0.28)
+for(let i=0;i<5;i++){
+const q=90+115*i
+dash(q,105,q,195,faint,1)
+line(q,81,q,102,muted,2)
+line(q,198,q,219,muted,2)
+}
+line(90,92,550,92,blue,3)
+line(90,208,550,208,aqua,3)
+line(x,84,x,216,gold,4)
+dot(x,92,5,gold)
+dot(x,208,5,gold)
+mark(320,55,"E",ink)
+mark(54,92,"kcal",blue)
+mark(64,208,"J",aqua)
+meter("能量",e,3,"kcal",blue)
+meter("能量",4184*e,1,"J",aqua)

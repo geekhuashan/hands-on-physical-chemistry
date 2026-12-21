@@ -1,0 +1,31 @@
+八倍电子要填多远？
+增加电子密度
+蓝色薄层示意把费米球切开，金线标出k_F。每层的宽和厚都随半径放大，三维体积便按三次方增加。密度从铜的数值升到八倍，小格大小不变，要容下八倍电子，半径只须翻倍。
+===画面===
+const q=1+7*t;
+const a=pow(q,1/3);
+const k0=pow(3*pi*pi*8.5e28,1/3);
+const r=69*a;
+const cx=320;
+const cy=150;
+const tilt=0.43;
+for(let i=0;i<19;i++){
+const z=-0.95+i*1.9/18;
+const rr=r*sqrt(1-z*z);
+const yy=cy-z*r*0.88;
+oval(cx,yy,rr,rr*tilt,blue,0.11);
+for(let j=0;j<32;j++){
+const p=2*pi*j/32;
+const v=2*pi*(j+1)/32;
+line(cx+rr*cos(p),yy+rr*tilt*sin(p),cx+rr*cos(v),yy+rr*tilt*sin(v),blue,1,0.42);
+}
+}
+dash(cx,cy-r*0.88,cx,cy+r*0.88,muted,1);
+dash(cx-r,cy,cx+r,cy,muted,1);
+arrow(cx,cy,cx+r,cy,gold,4);
+dot(cx,cy,4,ink);
+dot(cx+r,cy,6,gold);
+mark(cx-17,cy+23,"0",ink);
+mark(cx+r*0.60,cy-24,"k_F",gold);
+meter("电子密度",8.5*q,1,"10²⁸ m⁻³",blue);
+meter("费米波数",k0*a/1e10,2,"10¹⁰ m⁻¹",gold);

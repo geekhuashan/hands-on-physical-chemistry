@@ -1,0 +1,29 @@
+表上归零时，空气还在压吗？
+抬高表头零点
+蓝箭头表示胎内绝对压强 p₁，始终为340千帕。紫段表示零点压强 p₀，从真空的零升到车外气压100千帕。青段表示表头读数 pɡ，随之从340降到240千帕。两段相加仍是胎内绝对压强。
+===画面===
+const reference=100*t
+const reading=340-reference
+const scale=1.32
+const start=86
+const end=start+340*scale
+const zero=end-reference*scale
+frame(58,70,500,102,muted,2,1,18)
+box(73,84,470,74,blue,0.07,12)
+box(zero,84,end-zero,74,violet,0.2,0)
+line(end,86,end,156,muted,2)
+line(zero,87,zero,156,violet,3)
+arrow(start,108,end,108,blue,4)
+if(reference>4){
+arrow(end,139,zero,139,violet,4)
+}
+dash(start,173,start,223,muted,1)
+dash(zero,174,zero,223,violet,1)
+line(start,216,end,216,faint,2)
+arrow(start,216,zero,216,aqua,4)
+line(end,209,end,223,muted,2)
+mark(291,48,"p₁",blue)
+mark(end+44,139,"p₀",violet)
+mark((start+zero)/2,254,"pɡ",aqua)
+meter("零点压强",reference,0,"千帕",violet)
+meter("表头读数",reading,0,"千帕",aqua)

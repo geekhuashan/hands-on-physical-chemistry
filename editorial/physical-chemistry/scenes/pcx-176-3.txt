@@ -1,0 +1,38 @@
+浓度翻倍，冰点降多少？
+增加蔗糖用量
+滑动时，糖盘示意加入蓝杯的蔗糖量，杯中水始终是100克。蔗糖从6.84克增至13.68克，质量摩尔浓度随之翻倍。右边金线从纯水冰点向下量出冰点降幅，约从0.37开尔文增至0.74开尔文。
+===画面===
+const mass=6.84*(1+t)
+const b=mass/342/0.100
+const Kf=8.314*273.15*273.15*0.0180/6010
+const dT=Kf*b
+const level=61+171*dT
+const pile=24*sqrt(1+t)
+box(264,123,165,106,blue,0.17,10)
+line(265,123,428,123,blue,2)
+line(264,85,264,216,ink,2)
+arc(277,216,13,pi/2,pi,ink,2)
+line(277,229,416,229,ink,2)
+arc(416,216,13,0,pi/2,ink,2)
+line(429,216,429,85,ink,2)
+for(let i=0;i<35;i++){
+const u=(i%7-3)/3
+const v=(floor(i/7)+1)/5
+dot(124+pile*1.65*u,213-pile*v*(1-0.8*abs(u)),2.5,gold,0.85)
+}
+line(53,203,71,218,ink,2)
+line(71,218,177,218,ink,2)
+line(177,218,195,203,ink,2)
+arrow(196,174,251,174,muted,2)
+frame(466,53,20,179,muted,2,1,9)
+line(476,61,476,level,gold,7)
+dot(476,level,6,gold)
+dash(488,61,559,61,muted,1.5)
+dash(488,level,559,level,gold,1.5)
+arrow(544,66,544,level-3,gold,3)
+mark(123,158,"bᵦ",ink)
+mark(219,143,"K𝒻",ink)
+mark(590,127,"ΔT𝒻",ink)
+mark(580,61,"T𝒻",muted)
+meter("蔗糖浓度",b,3,"mol/kg",blue)
+meter("冰点降低",dT,2,"K",gold)

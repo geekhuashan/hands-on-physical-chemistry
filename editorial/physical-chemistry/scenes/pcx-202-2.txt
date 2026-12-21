@@ -1,0 +1,35 @@
+温压各锁住了哪个选择？
+锁定温压
+示意图里，先把金色载荷放到活塞上，给定外压p，f从2减到1。再让青绿恒温套合拢，给定温度T，fₚ再减1。套内仍能看见两层液体，这时它们各自的平衡组成已经定下来了。
+===画面===
+const load=ease(t,0.04,0.46)
+const jacket=ease(t,0.52,0.96)
+const weightY=40+35*load
+const left=116+97*jacket
+const right=482-97*jacket
+const fixed=(t>=0.46?1:0)+(t>=0.96?1:0)
+box(left,142,42,105,aqua,0.17,7)
+box(right,142,42,105,aqua,0.17,7)
+frame(left,142,42,105,aqua,2,1,7)
+frame(right,142,42,105,aqua,2,1,7)
+line(left+10,163,left+32,163,aqua,3)
+line(left+10,194,left+32,194,aqua,3)
+line(left+10,225,left+32,225,aqua,3)
+line(right+10,163,right+32,163,aqua,3)
+line(right+10,194,right+32,194,aqua,3)
+line(right+10,225,right+32,225,aqua,3)
+box(260,144,120,52,blue,0.20)
+box(260,196,120,44,blue,0.47)
+line(260,196,380,196,blue,2)
+line(259,119,259,241,ink,2)
+line(381,119,381,241,ink,2)
+line(259,241,381,241,ink,2)
+box(261,132,118,12,muted,0.95,2)
+box(314,110,12,22,muted)
+box(294,100,52,10,muted,1,2)
+box(287,weightY,66,25,gold,0.9,5)
+line(299,weightY+7,341,weightY+7,ink,1,0.5)
+mark(383,weightY+12,"p",ink)
+mark(left+21,267,"T",ink)
+meter("锁定条件",fixed,0,"个",aqua)
+meter("剩余自由度",2-fixed,0,"个",blue)

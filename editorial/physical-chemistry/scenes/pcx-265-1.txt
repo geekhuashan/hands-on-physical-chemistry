@@ -1,0 +1,38 @@
+薄片切窄，哪块误差变小？
+收窄两个薄片
+示意中，蓝片和青绿片的宽各是一次添入量，高取起点的化学势 μᵢ。蓝片从1.20摩尔收窄到0.30摩尔时，两片顶上的红角合计缩到原来的十六分之一。切得够薄，各片就能用高乘宽来算，再把两份能量相加。
+===画面===
+const h=1.2-0.9*t
+const b=0.75*h
+const x=324
+const y=218
+const left=x-205*h
+const right=x+205*b
+const topA=y-110
+const topB=y-82.5
+const error=0.4*h*h+0.3*b*b
+dash(49,topA,x,topA,muted,1)
+dash(x,topB,567,topB,muted,1)
+box(left,topA,x-left,y-topA,blue,0.25)
+box(x,topB,right-x,y-topB,aqua,0.28)
+for(let i=0;i<40;i++){
+const f=(i+0.5)/40
+const xa=left+(x-left)*f
+const xb=right-(right-x)*f
+line(xa,topA,xa,topA-44*h*f,red,2,0.42)
+line(xb,topB,xb,topB-33*b*f,red,2,0.42)
+}
+line(left,topA,x,topA,blue,2)
+line(x,topB,right,topB,aqua,2)
+line(left,topA,x,topA-44*h,ink,2)
+line(x,topB-33*b,right,topB,ink,2)
+line(left,topA,left,y,blue,2)
+line(right,topB,right,y,aqua,2)
+line(x,topA-44*h,x,y,muted,1)
+line(left,y,right,y,ink,2)
+mark(49,topA-21,"μA",blue)
+mark(580,topB-22,"μB",aqua)
+mark((left+x)/2,244,"ΔnA",blue)
+mark((x+right)/2,244,"ΔnB",aqua)
+meter("蓝片添入量",h,2,"mol",blue)
+meter("红角能量",error,3,"J",red)

@@ -1,0 +1,30 @@
+水的影响怎么并进 k′？
+改变各组的k
+示意比较不同的 k，假设各组的 a_w,0 都是 0.90，β＝2。青色截线始终取在底边的 81% 处。两个三角形同样陡，青线高度也总是蓝线的 81%。蓝线高到 0.0200，青线就读 0.0162。
+===画面===
+const aw0 = 0.90
+const beta = 2
+const factor = pow(aw0,beta)
+const kValue = lerp(0.0100,0.0200,t)
+const apparent = kValue*factor
+const base = 221
+const origin = 94
+const span = 440
+const fullX = origin+span
+const cutX = origin+span*factor
+const fullY = base-7800*kValue
+const cutY = base-7800*apparent
+box(cutX,cutY,fullX-cutX,base-cutY,blue,0.07)
+line(origin,base,fullX,base,muted,2)
+line(origin,base,fullX,fullY,ink,2)
+line(fullX,base,fullX,fullY,blue,5)
+line(cutX,base,cutX,cutY,aqua,5)
+dash(cutX,cutY,fullX,cutY,muted,1)
+line(cutX-10,base,cutX-10,base-10,aqua,1.5)
+line(cutX-10,base-10,cutX,base-10,aqua,1.5)
+dot(cutX,cutY,4,gold)
+dot(fullX,fullY,4,blue)
+mark(cutX,252,"k′",aqua)
+mark(fullX,252,"k",blue)
+meter("各组常数",kValue,4,"min⁻¹",blue)
+meter("表观常数",apparent,4,"min⁻¹",aqua)

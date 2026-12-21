@@ -1,0 +1,29 @@
+活度变十倍，pH怎么只动一格？
+增大活度
+把蓝框的面积设为 aₕ＝10⁻³，青绿方片按活度铺开。它从占蓝框的十分之一到铺满，活度乘十。lg aₕ 就加一，前面的负号让 pH 从 4 降到 3。同一个十倍用自然对数来数，ln aₕ 就增加 ln 10。
+===画面===
+const p = 4-t
+const activity = exp(-p*log(10))
+const full = 198
+const side = full*sqrt(activity/0.001)
+const x = 221
+const y = 46
+const base = y+full
+const edge = x+side
+const top = base-side
+box(x,y,full,full,blue,0.05)
+box(x,top,side,side,aqua,0.26)
+for(let i=1;i<10;i++){
+const grid = i*full/10
+line(x+grid,y,x+grid,base,faint,1)
+line(x,y+grid,x+full,y+grid,faint,1)
+}
+frame(x,y,full,full,blue,2)
+frame(x,top,side,side,aqua,2)
+line(x,top,edge,top,gold,3)
+line(edge,top,edge,base,gold,3)
+dot(edge,top,4,gold)
+dash(edge,top,450,top,gold,1,0.7)
+mark(482,top,"aₕ",ink)
+meter("酸碱度",p,2,"",blue)
+meter("自然对数",log(activity),2,"",aqua)

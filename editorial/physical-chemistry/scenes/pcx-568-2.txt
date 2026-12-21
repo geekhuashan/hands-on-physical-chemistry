@@ -1,0 +1,33 @@
+两点靠近就能看出斜率吗？
+缩小温差
+黑点固定在300 K，金点沿蓝线靠近黑点。红色竖边表示ln kᵢ的增量，除以青色横边表示的温差，就得到灰色割线的斜率。温差趋近于零时，割线斜率趋近于紫色切线的斜率。
+===画面===
+const R=8.314
+const T=300
+const E=60000
+const dT=30-29*t
+const s=E/(R*T*T)
+const dy=E/R*(1/T-1/(T+dT))
+const x=278+6*dT
+const y=155-38*dy
+arrow(72,252,579,252,muted,2)
+arrow(72,252,72,38,muted,2)
+dash(72,155,278,155,faint,2)
+dash(278,155,278,252,muted,1)
+dash(x,y,x,252,faint,1)
+mark(601,252,"T",ink)
+mark(43,41,"lnk",ink)
+for(let i=0;i<64;i++){
+const a=273+i*1.03125
+const b=a+1.03125
+line(278+6*(a-T),155-38*E/R*(1/T-1/a),278+6*(b-T),155-38*E/R*(1/T-1/b),blue,3)
+}
+line(130,155+38*s*148/6,512,155-38*s*234/6,violet,2)
+line(130,155+38*(dy/dT)*148/6,512,155-38*(dy/dT)*234/6,muted,2)
+line(278,155,x,155,aqua,3)
+line(x,155,x,y,red,3)
+dot(278,155,2,ink)
+ring(x,y,3.5,gold,1.5)
+mark(264,273,"T₀",ink)
+meter("温差",dT,1,"K",aqua)
+meter("割线斜率",dy/dT,4,"K⁻¹",muted)

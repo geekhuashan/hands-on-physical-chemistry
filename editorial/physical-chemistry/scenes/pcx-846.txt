@@ -1,0 +1,73 @@
+玻璃里的原子最窄能缩到哪儿？
+角频率一万亿×10
+角频率提高四倍
+杯脚放大|从杯底放大看同一方向的多次位置测量，青点越集中，位置标准差越小。|\Delta p\geq\hbar/(2\Delta x)
+能量相加|点云逐渐放宽，右图蓝线的动能下限下降，紫线的平均势能上升，白线是两者之和。|L(s)=\frac{\hbar^2}{8\mu s}+\frac{\mu\omega^2s}{2}
+谷底定宽|金点沿白线滑到谷底，切线变平，左边点云此时的宽度就是基态位置标准差。|\Delta x_0=\sqrt{\frac{\hbar}{2\mu\omega}}
+假设同质量的单向谐振子，主算例谷底宽约十六点二皮米，点云已放大，右图能量以各自基态能量为单位。
+玻璃杯与点云
+方差与能量
+放宽位置分布
+===画面===
+const u=ease(t,0,0.94), ratio=k===0?1:4, s0=1/ratio, start=0.16*s0, s=lerp(start,s0,u), q=s/s0, sigma=sqrt(263.75*s), energy=(1/q+q)/2;
+const gx=378, gy=246, xs=140, ys=61, px=gx+xs*s, py=gy-ys*energy, sx=gx+xs*start, sy=gy-ys*(1/0.16+0.16)/2;
+box(20,143,274,130,faint,0.23,14);
+frame(20,143,274,130,muted,1,0.65,14);
+box(30,105,253,8,muted,0.4,3);
+oval(155,37,66,13,blue,0.13);
+oval(155,61,59,12,aqua,0.12);
+line(96,61,106,91,aqua,1,0.52);
+line(214,61,204,91,aqua,1,0.52);
+oval(155,91,49,9,aqua,0.16);
+arc(155,37,65,0.08,pi-0.08,blue,1,0.12);
+line(89,37,101,91,blue,3,0.9);
+line(221,37,209,91,blue,3,0.9);
+oval(155,95,53,10,blue,0.23);
+line(102,96,208,96,blue,2,0.85);
+line(107,102,203,102,ink,1,0.55);
+ring(168,98,9,gold,2,0.9);
+line(161,104,55,143,gold,1,0.45);
+line(175,104,259,143,gold,1,0.45);
+const cx=157, axisY=250, spread=2.7*sigma, initial=2.7*sqrt(263.75*start);
+dash(cx,155,cx,258,muted,1,0.65);
+arrow(36,axisY,276,axisY,muted,1.5);
+mark(280,262,"x",muted);
+for(let i=0;i<11;i++){
+const tick=57+i*20;
+line(tick,247,tick,253,muted,1,0.6);
+}
+for(let j=0;j<48;j++){
+const r=sqrt(-2*log((j+0.5)/48)), a=j*2.39996323, z=r*cos(a), y=204+12*r*sin(a);
+dot(cx+initial*z,y,2,muted,0.25);
+dot(cx+spread*z,y,2.5,aqua,0.83);
+}
+line(cx-spread,231,cx+spread,231,gold,2,0.9);
+line(cx-spread,226,cx-spread,236,gold,2);
+line(cx+spread,226,cx+spread,236,gold,2);
+for(let h=0;h<4;h++){
+line(gx,gy-ys*h,601,gy-ys*h,faint,1,0.55);
+}
+arrow(gx,gy,610,gy,muted,1.5);
+arrow(gx,gy,gx,25,muted,1.5);
+mark(362,28,"L",muted);
+mark(607,264,"s",muted);
+for(let n=0;n<64;n++){
+const a=s0*(0.16+0.84*n/64)+0.55*n/64, b=s0*(0.16+0.84*(n+1)/64)+0.55*(n+1)/64, qa=a/s0, qb=b/s0, xa=gx+xs*a, xb=gx+xs*b;
+line(xa,gy-ys/(2*qa),xb,gy-ys/(2*qb),blue,1.5,0.83);
+line(xa,gy-ys*qa/2,xb,gy-ys*qb/2,violet,1.5,0.86);
+line(xa,gy-ys*(qa+1/qa)/2,xb,gy-ys*(qb+1/qb)/2,ink,2,0.78);
+}
+for(let m=0;m<36;m++){
+const a=lerp(start,s,m/36), b=lerp(start,s,(m+1)/36), qa=a/s0, qb=b/s0;
+line(gx+xs*a,gy-ys*(qa+1/qa)/2,gx+xs*b,gy-ys*(qb+1/qb)/2,gold,2.5,0.93);
+}
+ring(sx,sy,4,muted,1.2);
+dash(px,py,px,gy,muted,1,0.8);
+dash(gx,py,px,py,muted,1,0.65);
+dot(px,gy-ys/(2*q),3.5,blue);
+dot(px,gy-ys*q/2,3.5,violet);
+const tx=14*ease(t,0.64,0.9), ty=-ys*(1-1/(q*q))*tx/(2*s0*xs);
+line(px-tx,py-ty,px+tx,py+ty,aqua,2,0.9);
+dot(px,py,4.5,gold);
+meter("位置宽度",sigma,1,"pm",blue);
+meter("能量下界",energy*1.055e-34*ratio*1e13/3.204353268e-22,2,"meV",gold);

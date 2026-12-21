@@ -1,0 +1,39 @@
+碗里多一毫升，筛上少多少？
+增加排液量
+左边青色是筛上剩余的水相 Vw，右边青色是接到的水相。两边每毫升画成同样高的一格。累计排到三十一毫升时，右边比三十毫升时升高一格，左边恰好降一格，所以要从起始水量里减去累计排液量。
+===画面===
+const out = 30 + 15 * t
+const water = 60 - out
+const leftTop = 196 - 2 * water
+const rightTop = 255 - 2 * out
+box(80,leftTop,166,196-leftTop,aqua,0.30)
+box(395,rightTop,166,255-rightTop,aqua,0.30)
+dash(80,76,246,76,muted,1)
+line(80,66,80,196,ink,2)
+line(246,66,246,196,ink,2)
+line(80,196,246,196,ink,3)
+line(395,150,395,255,ink,2)
+line(561,150,561,255,ink,2)
+line(395,255,561,255,ink,3)
+for(let i=0;i<61;i++){
+const y = 196 - 2 * i
+line(80,y,i%5==0?91:85,y,muted,1,i%5==0?0.75:0.28)
+}
+for(let i=0;i<46;i++){
+const y = 255 - 2 * i
+line(561,y,i%5==0?550:556,y,muted,1,i%5==0?0.75:0.28)
+}
+line(246,186,333,186,ink,10)
+line(333,186,333,119,ink,10)
+line(333,119,471,119,ink,10)
+line(246,186,333,186,aqua,5)
+line(333,186,333,119,aqua,5)
+line(333,119,471,119,aqua,5)
+arrow(471,119,471,147,aqua,5)
+line(80,leftTop,246,leftTop,aqua,3)
+line(395,rightTop,561,rightTop,aqua,3)
+mark(163,48,"w₀",muted)
+mark(163,230,"Vw",ink)
+mark(492,91,"out",ink)
+meter("剩余水相",water,1,"mL",aqua)
+meter("累计排液",out,1,"mL",blue)

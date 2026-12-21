@@ -1,0 +1,72 @@
+两核中间的暗缝合上时能量怎么走？
+交叉项−9eV
+交叉项−8eV
+叠描图|把两个质子看作描图纸上的圈心，拖动时看两圈之间的暗缝怎样被电子密度填上。|\psi\propto\phi_A+r\phi_B
+算重叠|拖到两核之间亮起时，两份波幅同号相加，再用平方积分校准整张图的电子密度。|D=1+r^2+2Sr
+读能量|沿金点看两端的切线怎样放平，再读它们到灰色基准线的距离，比较哪一端降得更低。|E_\pm=\frac{\alpha\pm\beta}{1\pm S}
+假设两核固定且重叠为零点四，左表以单份轨道的核间中点密度为一，主算例同相端的电子能量约为负十七点八六电子伏特。
+双核电子云
+配比与能量
+转动配比旋钮
+===画面===
+const u=ease(t,0,0.94), r=-cos(pi*u), overlap=0.4, alpha=-16, beta=k===0?-9:-8;
+const norm=1+r*r+2*overlap*r, energy=(alpha*(1+r*r)+2*beta*r)/norm;
+const a=32, sep=2.754*a, midX=156, midY=145, leftX=midX-sep/2, rightX=midX+sep/2;
+const low=(alpha+beta)/(1+overlap), high=(alpha-beta)/(1-overlap);
+const plotX=375, span=224, baseY=178, scale=20, pointX=plotX+span*(1+r)/2, pointY=baseY-scale*(energy-alpha);
+box(20,18,274,264,blue,0.07,18);
+frame(20,18,274,264,faint,1,0.85,18);
+box(348,18,272,264,blue,0.05,18);
+frame(348,18,272,264,faint,1,0.85,18);
+box(36,44,240,204,aqua,0.035,12);
+box(44,52,240,204,violet,0.035,12);
+frame(36,44,240,204,aqua,1,0.24,12);
+frame(44,52,240,204,violet,1,0.24,12);
+dash(midX,59,midX,233,muted,1,0.28);
+for(let i=0;i<25;i++){
+for(let j=0;j<21;j++){
+const x=midX+(i-12)*8, y=midY+(j-10)*8;
+const phiA=exp(-hypot(x-leftX,y-midY)/a), phiB=exp(-hypot(x-rightX,y-midY)/a);
+const amp=phiA+r*phiB, density=amp*amp/norm, glow=clip(3.2*sqrt(density));
+dot(x,y,3.65*glow,amp<0?violet:aqua,0.78*glow);
+}
+}
+ring(leftX,midY,21,aqua,1,0.23);
+ring(rightX,midY,21,violet,1,0.23);
+dot(leftX,midY,5.3,ink);
+dot(rightX,midY,5.3,ink);
+ring(leftX,midY,8,ink,1,0.45);
+ring(rightX,midY,8,ink,1,0.45);
+const midDensity=(1+r)*(1+r)/norm;
+ring(midX,midY,9,gold,1.4,0.8);
+dot(midX,midY,4.4*sqrt(midDensity),gold,0.9);
+for(let i=0;i<5;i++){
+const gridY=58+40*i;
+line(plotX,gridY,599,gridY,faint,1,0.55);
+}
+arrow(plotX,237,plotX,55,muted,1.3);
+arrow(plotX,237,606,237,muted,1.3);
+mark(370,41,"E",ink);
+mark(606,256,"r",ink);
+dash(plotX,baseY,599,baseY,muted,1.3,0.85);
+dash(487,baseY,487,237,muted,1,0.44);
+dot(487,baseY,3,ink,0.75);
+for(let i=0;i<64;i++){
+const q0=2*i/64-1, q1=2*(i+1)/64-1;
+const e0=(alpha*(1+q0*q0)+2*beta*q0)/(1+q0*q0+2*overlap*q0);
+const e1=(alpha*(1+q1*q1)+2*beta*q1)/(1+q1*q1+2*overlap*q1);
+line(plotX+span*i/64,baseY-scale*(e0-alpha),plotX+span*(i+1)/64,baseY-scale*(e1-alpha),q1<=r?aqua:blue,q1<=r?2.8:1.7,q1<=r?0.96:0.58);
+}
+const highY=baseY-scale*(high-alpha), lowY=baseY-scale*(low-alpha);
+dash(plotX,highY,plotX+29,highY,violet,1.6,0.85);
+dash(570,lowY,599,lowY,aqua,1.6,0.85);
+ring(plotX,highY,5,violet,1.6);
+ring(599,lowY,5,aqua,1.6);
+dash(pointX,pointY,pointX,237,gold,1,0.5);
+dash(plotX,pointY,pointX,pointY,gold,1,0.5);
+const slope=-scale*4*(beta-alpha*overlap)*(1-r*r)/(span*norm*norm), back=min(19,pointX-plotX), ahead=min(19,599-pointX);
+line(pointX-back,pointY-slope*back,pointX+ahead,pointY+slope*ahead,gold,1.8,0.9);
+ring(pointX,pointY,8,gold,1,0.5);
+dot(pointX,pointY,4.8,gold);
+meter("中点密度",midDensity,3,"倍",aqua);
+meter("电子能量",energy,2,"eV",gold);

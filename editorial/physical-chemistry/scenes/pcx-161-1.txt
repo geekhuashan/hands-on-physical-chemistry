@@ -1,0 +1,31 @@
+水面少掉的一份去了哪？
+挪水到气相
+示意中，灰虚线记着原水位，蓝色水面一路退下，金色水分子越过水面进入β。滑到尽头，α少了0.10毫摩尔，β就多了0.10毫摩尔。同一份水在两边一减一加，所以两个增量互为相反数。
+===画面===
+const amount=0.10*t
+const surface=159+37*t
+const tracerX=295+64*t
+const tracerY=183-100*t
+box(107,surface,425,92-37*t,blue,0.22,5)
+line(105,44,105,243,muted,3)
+arc(117,243,12,pi/2,pi,muted,3)
+line(117,255,523,255,muted,3)
+arc(523,243,12,0,pi/2,muted,3)
+line(535,44,535,243,muted,3)
+dash(117,159,522,159,muted,1.5)
+line(108,surface,532,surface,blue,2.5)
+for(let i=0;i<12;i++){
+const px=132+32*i
+const py=231-11*(i%2)
+dot(px,py,3.5,blue,0.48)
+}
+dot(170,84,4,blue,0.45)
+dot(249,115,4,blue,0.45)
+dot(454,84,4,blue,0.45)
+dot(500,119,4,blue,0.45)
+dash(295,183,359,83,gold,1.5,0.6)
+dot(tracerX,tracerY,6,gold)
+mark(66,216,"α",blue)
+mark(571,93,"β",ink)
+meter("液相增量",-amount,2,"mmol",blue)
+meter("气相增量",amount,2,"mmol",gold)

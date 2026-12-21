@@ -1,0 +1,37 @@
+三个半份热能怎么加起来？
+转动速度箭头
+左边箭头是单粒子速度示意，右边三块方片用面积表示各方向的动能。拖动时蓝片和青片互补，整圈平均各半份kBT，与紫片相同。把全袋各方向的半份相加，就得到等号右边的一份半。
+===画面===
+const p=2*pi*t+pi/12
+const vx=sqrt(2)*cos(p)
+const vy=sqrt(2)*sin(p)
+const vz=1
+const ox=193
+const oy=181
+const ax=ox+68*vx
+const ay=oy+17*vx
+const bx=ax-49*vy
+const by=ay+29*vy
+const cy=by-67*vz
+dash(69,150,316,212,faint,1)
+dash(109,231,277,131,faint,1)
+dash(ox,250,ox,44,faint,1)
+arrow(ox,oy,ax,ay,blue,3)
+arrow(ax,ay,bx,by,aqua,3)
+arrow(bx,by,bx,cy,violet,3)
+arrow(ox,oy,bx,cy,gold,3)
+dot(ox,oy,4,ink)
+mark(201,44,"v",gold)
+const sx=50*abs(vx)
+const sy=50*abs(vy)
+box(371-sx/2,188-sx,sx,sx,blue,0.37)
+box(466-sy/2,188-sy,sy,sy,aqua,0.44)
+box(536,138,50,50,violet,0.36)
+line(333,188,409,188,blue,2)
+line(428,188,504,188,aqua,2)
+line(523,188,599,188,violet,2)
+mark(371,219,"vₓ²",blue)
+mark(466,219,"vᵧ²",aqua)
+mark(561,219,"v𝓏²",violet)
+meter("横向动能",vx*vx/2,2,"kBT",blue)
+meter("纵向动能",vy*vy/2,2,"kBT",aqua)

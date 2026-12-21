@@ -1,0 +1,32 @@
+活度约4，杯里溶了多少糖？
+增加已溶蔗糖
+示意中，蓝区始终是100克水，紫色颗粒随溶入的糖增多。mᴮ除以同单位的m°后只剩数值，再乘0.80得到aᴮ。倒推时用4.0除以0.80，得约5.0摩尔每千克，乘0.100千克就是约0.50摩尔。
+===画面===
+const gamma=0.80
+const mass=0.100
+const sat=exp(3430/(8.314*298))
+const m=lerp(1,sat/gamma,t)
+const n=mass*m
+const a=gamma*m
+box(104,78,432,146,blue,0.14,8)
+line(106,78,534,78,blue,2)
+line(100,50,100,215,muted,3)
+arc(114,215,14,pi/2,pi,muted,3)
+line(114,229,526,229,muted,3)
+arc(526,215,14,0,pi/2,muted,3)
+line(540,50,540,215,muted,3)
+for(let i=0;i<25;i++){
+const j=(i*7)%25
+const x=133+92*(j%5)+12*sin(i*2)
+const y=98+27*floor(j/5)+4*cos(i*2)
+const part=clip(n/0.02-i)
+const r=7*sqrt(part)
+oval(x,y,r,0.67*r,violet,0.85*part)
+}
+dash(540,78,570,78,blue,1)
+line(570,78,570,224,blue,2)
+line(562,224,570,224,blue,2)
+mark(597,151,"H₂O",blue)
+mark(320,260,"mᴮ",violet)
+meter("溶入量",n,2,"mol",violet)
+meter("活度",a,2,"1",blue)

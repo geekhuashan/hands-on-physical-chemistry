@@ -1,0 +1,76 @@
+一滴残水落杯后，扣完空白还剩多少？
+总值0.80
+总值0.70
+残滴入杯|琥珀色水滴落进透明水里，青点摊开示意离子扩散，左侧总读数包含空白贡献。|\kappa_m=\kappa_s+\kappa_b
+扣去空白|从左侧总读数扣去固定的零点六零，沿右图竖虚线找到当前净值在横轴上的位置。|\kappa_s=\kappa_m-\kappa_b
+净值多稳|两项独立不确定度平方相加再开根，用所得的零点零五除以净值，沿横虚线读百分比。|\frac{\sqrt{0.03^2+0.04^2}}{\kappa_s}
+假设二十五摄氏度下空白稳定且可加，两项偏差独立，净值为零点二零微西门子每厘米时，相对标准不确定度为百分之二十五。
+杯水与探头
+净值与相对不确定度
+让残滴入水
+===画面===
+const fall=ease(t,0,0.27), mix=ease(t,0.24,0.96), net=0.06+(k===0?0.14:0.04)*mix, total=0.60+net, relative=0.05/net;
+const px=385+(net-0.05)*1175, py=247-relative*194, startX=396.75, startY=247-0.05/0.06*194;
+box(20,18,274,264,faint,0.19,20);
+box(348,18,272,264,faint,0.19,20);
+oval(153,257,102,10,muted,0.17);
+box(65,130,176,119,blue,0.07,19);
+box(70,151,166,94,blue,0.25,14);
+oval(153,151,83,8,blue,0.52);
+arc(153,151,10+43*mix,0.15,pi-0.15,aqua,1.6,0.5*(1-mix)*mix*4);
+for(let i=0;i<12;i++){
+const particleX=81+(i*41)%145, particleY=166+(i*19)%65;
+dot(particleX,particleY,2.2,aqua,0.46);
+}
+for(let i=0;i<14;i++){
+const spreadX=82+(i*37)%143, spreadY=166+(i*23)%65;
+const particleX=lerp(102,spreadX,mix)+2*sin(t*9+i), particleY=lerp(156,spreadY,mix)+2*cos(t*8+i);
+dot(particleX,particleY,2.6,aqua,ease(t,0.23,0.34)*(k===0?0.84:(i<4?0.84:0)));
+}
+line(63,126,69,232,muted,3);
+arc(84,232,15,pi/2,pi,muted,3);
+line(84,247,222,247,muted,3);
+arc(222,232,15,0,pi/2,muted,3);
+line(237,232,243,126,muted,3);
+oval(153,126,90,9,ink,0.12);
+line(66,127,89,127,ink,2,0.55);
+line(218,127,240,127,ink,2,0.55);
+for(let i=0;i<5;i++){
+line(222-i*0.3,158+i*14,232-i*0.5,158+i*14,ink,1.5,0.38);
+}
+line(183,27,183,67,muted,5);
+box(160,64,46,84,blue,0.93,9);
+frame(160,64,46,84,ink,1.5,0.55,9);
+box(166,78,34,23,faint,0.95,5);
+dot(174,89,3.5,aqua,0.9);
+line(183,89,194,89,ink,1.5,0.45);
+box(165,141,36,64,muted,0.32,7);
+box(169,151,6,48,ink,0.78,3);
+box(191,151,6,48,ink,0.78,3);
+arrow(178,169,188,169,aqua,1.5,0.4+0.5*mix);
+arrow(188,187,178,187,violet,1.5,0.4+0.5*mix);
+const dropY=lerp(65,148,fall), dropOpacity=1-ease(t,0.23,0.31);
+oval(102,dropY,9,12,gold,dropOpacity);
+oval(100,dropY-7,5,9,gold,dropOpacity);
+oval(99,dropY-4,2,4,ink,0.74*dropOpacity);
+for(let i=0;i<5;i++){
+line(385,247-i*48.5,604,247-i*48.5,faint,1,0.55);
+}
+arrow(385,247,607,247,muted,1.5);
+arrow(385,247,385,37,muted,1.5);
+mark(598,266,"κₛ",ink);
+mark(366,46,"%",ink);
+for(let i=0;i<40;i++){
+const a=0.05+i*0.0045, b=a+0.0045;
+line(385+(a-0.05)*1175,247-0.05/a*194,385+(b-0.05)*1175,247-0.05/b*194,blue,2,0.54);
+}
+for(let i=0;i<40;i++){
+const a=lerp(0.06,net,i/40), b=lerp(0.06,net,(i+1)/40);
+line(385+(a-0.05)*1175,247-0.05/a*194,385+(b-0.05)*1175,247-0.05/b*194,aqua,3,0.88);
+}
+dash(px,py,px,247,gold,1.5,0.64);
+dash(385,py,px,py,gold,1.5,0.64);
+ring(startX,startY,5,ink,1.5,0.72);
+dot(px,py,5.5,gold);
+meter("总读数",total,2,"μS/cm",blue);
+meter("相对不确定",relative*100,0,"%",blue);

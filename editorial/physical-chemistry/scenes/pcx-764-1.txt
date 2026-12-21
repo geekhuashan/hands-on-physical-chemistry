@@ -1,0 +1,36 @@
+球贴墙时，球心还能走多远？
+放大硬球
+孔半径Rₚ固定为5纳米。金球贴壁时，球心离孔壁恰好一个球半径a。a从1增到3纳米，蓝区半径r从4减到2纳米。右侧正方形以r为边长，边长减半时，正方形和蓝区的面积都变为原来的四分之一。
+===画面===
+const rp=5
+const a=1+2*t
+const r=rp-a
+const s=21
+const cx=199
+const cy=149
+const edge=cx+s*rp
+const center=cx+s*r
+const side=s*r
+oval(cx,cy,s*rp,s*rp,faint)
+oval(cx,cy,side,side,aqua,0.35)
+ring(cx,cy,s*rp,ink,2)
+ring(cx,cy,side,blue,2)
+oval(center,cy,s*a,s*a,gold,0.52)
+ring(center,cy,s*a,gold,2)
+dash(cx,cy,cx,cy-s*rp,muted,2)
+line(cx,cy,center,cy,blue,3)
+line(center,cy,edge,cy,gold,3)
+dot(cx,cy,4,ink)
+dot(center,cy,4,ink)
+dot(edge,cy,3,gold)
+mark(169,78,"Rₚ",muted)
+mark(324,116,"a",gold)
+mark(201,272,"r",blue)
+dash(321,149,415,149,muted,2)
+box(466-side/2,149-side/2,side,side,aqua,0.35)
+frame(466-side/2,149-side/2,side,side,blue,2)
+line(466,149-side/2,466,149+side/2,blue,2)
+line(466-side/2,149,466+side/2,149,blue,2)
+mark(466,222,"r",blue)
+meter("蓝区半径",r,2,"nm",blue)
+meter("可用面积",pi*r*r,2,"nm²",aqua)

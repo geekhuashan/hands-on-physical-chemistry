@@ -1,0 +1,73 @@
+分子的第一泛频离高八度有多远？
+非谐常数20
+非谐常数40
+推拉化学键|看两颗珠子绕平衡位置靠拢又分开，沿右图金点比较压短侧和拉长侧的坡度。|V=D_e(1-e^{-ax})^2
+逐级算差|看右上三条能级线，上面一格更窄，从底线到顶线的两格相加就是第一泛频。|G(v)=\omega_e(v+\tfrac12)-\omega_ex_e(v+\tfrac12)^2
+对齐倍频|让光标扫过青色泛频峰再到紫色倍频线，两者间的红线给出向低波数偏移的大小。|\tilde\nu_{02}-2\tilde\nu_{01}=-2\omega_ex_e
+假设一维莫尔斯键且忽略转动，珠子示意同能量的经典轨迹，下图放大泛频附近，主例红线跨四十逆厘米。
+双原子键
+势阱与峰位
+扫描入射波数
+===画面===
+const b=20+20*k, d=1000000/b, g0=1000-0.25*b, g1=3000-2.25*b, g2=5000-6.25*b;
+const peak=g2-g0, octave=2*(g1-g0), u=ease(t,0,0.94), scan=lerp(3600,octave,u);
+const e=sqrt(g2/d), z=log((1+e*cos(8*pi*u))/(1-e*e)), z0=-log(1+e), z1=-log(1-e);
+const left=100-104*z, right=214+104*z, px=396+208*(z+0.38)/1.13, py=145-450*pow(1-exp(-z),2);
+const sp=398+204*(peak-3600)/380, so=398+204*(octave-3600)/380, ss=398+204*(scan-3600)/380;
+const hinge=252, base=238;
+frame(21,27,272,246,faint,1,0.65,15);
+frame(348,27,271,246,faint,1,0.65,15);
+line(42,148,274,148,faint,1,0.8);
+dash(100,80,100,217,muted,1,0.65);
+dash(214,80,214,217,muted,1,0.65);
+ring(100,148,24,muted,1,0.55);
+ring(214,148,24,muted,1,0.55);
+line(100-104*z1,217,100-104*z0,217,muted,2,0.65);
+line(214+104*z0,217,214+104*z1,217,muted,2,0.65);
+line(left,176,left,217,gold,1,0.6);
+line(right,176,right,217,gold,1,0.6);
+dot(left,217,3,gold);
+dot(right,217,3,gold);
+line(left,148,right,148,blue,11,0.5);
+for(let i=0;i<12;i++){
+const lx=left+(right-left)*i/12, rx=left+(right-left)*(i+1)/12;
+line(lx,148+8*sin(i*pi/2),rx,148+8*sin((i+1)*pi/2),aqua,2,0.9);
+}
+dot(left,148,24,blue);
+dot(right,148,24,blue);
+ring(left,148,24,aqua,2,0.8);
+ring(right,148,24,aqua,2,0.8);
+dot(left-7,141,7,ink,0.24);
+dot(right-7,141,7,ink,0.24);
+if(z>=0){
+arrow(145,95,116,95,gold,2);
+arrow(169,95,198,95,gold,2);
+}else{
+arrow(116,95,145,95,gold,2);
+arrow(198,95,169,95,gold,2);
+}
+arrow(396,145,608,145,muted,1);
+arrow(396,145,396,35,muted,1);
+mark(380,43,"V",muted);
+mark(607,160,"x",muted);
+for(let i=0;i<56;i++){
+const a=-0.38+1.13*i/56, c=-0.38+1.13*(i+1)/56, ya=145-450*pow(1-exp(-a),2), yc=145-450*pow(1-exp(-c),2);
+line(396+208*i/56,ya,396+208*(i+1)/56,yc,blue,2);
+}
+for(let i=0;i<3;i++){
+const q=i+0.5, h=(2000*q-b*q*q)/d, r=sqrt(h), y=145-450*h;
+line(396+208*(0.38-log(1+r))/1.13,y,396+208*(0.38-log(1-r))/1.13,y,aqua,1.5,0.55+0.35*ease(t,0.21,0.56));
+}
+dash(px,py,px,145,gold,1,0.65);
+dot(px,py,4,gold);
+line(366,177,602,177,faint,1,0.7);
+arrow(398,base,608,base,muted,1);
+mark(610,hinge,"ν",muted);
+dash(so,193,so,hinge,violet,1.5,0.9);
+line(sp,base,sp,201,aqua,2);
+dot(sp,201,3,aqua);
+line(sp,hinge,so,hinge,red,2,ease(t,0.62,0.94));
+line(ss,191,ss,base,gold,1,0.65);
+dot(ss,base,4,gold);
+meter("相对位移",z,3,"",blue);
+meter("扫描波数",scan,0,"cm⁻¹",gold);

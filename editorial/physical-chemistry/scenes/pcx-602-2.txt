@@ -1,0 +1,32 @@
+速度翻倍怎么就变四倍？
+增大粒子速度
+这里用示意方格表示v²，粒子质量固定为正文的4.65×10⁻²⁶千克。金色边从250增至500所对应的长度，横竖各翻一倍，面积便铺成四份，乘上同一个m/2，动能也变成四倍。
+===画面===
+const v=250+250*t;
+const s=0.36*v;
+const E=0.5*4.65e-26*v*v;
+const left=230;
+const bottom=240;
+frame(left,bottom-s,s,s,blue,3);
+box(left,bottom-s,s,s,aqua,0.14);
+for(let i=1;i<4;i++){
+const q=45*i;
+if(q<s){
+line(left+q,bottom-s,left+q,bottom,faint,2);
+line(left,bottom-q,left+s,bottom-q,faint,2);
+}
+}
+frame(left,bottom-90,90,90,muted,2);
+line(left,260,left+s,260,gold,3);
+line(left,254,left,266,gold,2);
+line(left+s,254,left+s,266,gold,2);
+line(205,bottom,205,bottom-s,gold,3);
+line(199,bottom,211,bottom,gold,2);
+line(199,bottom-s,211,bottom-s,gold,2);
+mark(left+s/2,282,"v",gold);
+mark(175,bottom-s/2,"v",gold);
+mark(left+s/2,bottom-s/2,"v²",blue);
+arrow(465,195,465+0.12*v,195,blue,4);
+oval(465,195,12,8,blue);
+meter("速度",v,0,"m/s",blue);
+meter("动能",E/1e-21,2,"10⁻²¹ J",gold);

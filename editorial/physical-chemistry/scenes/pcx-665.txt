@@ -1,0 +1,69 @@
+水面拉得轻，就囤得多吗？
+张力降4.0
+张力降2.0
+薄片读数|沿着一组平衡配比提高活度，看水面向下拉薄片的力怎样随张力减小。|F=\gamma L
+读出斜率|右图从空心起点沿蓝线走到金点，用带负号的张力变化除以横向对数步长。|s=\Delta\gamma/\Delta\ln a
+换算囤量|活度加倍时，对数步长相同，降幅较大那组的每平方米过剩量约为另一组的两倍。|\Gamma\approx-s/(RT)
+假设两段曲线近似直线，二百九十八开尔文下，降四毫牛每米的一组在百平方厘米水面的过剩量约为二十三纳摩尔。
+碟中测力片
+张力与活度
+逐步提高活度
+===画面===
+const u=ease(t,0,0.94), drop=k===0?4:2, start=k===0?44:36;
+const loss=drop*u, tension=start-loss, gScale=14, py=214-(tension-32)*gScale;
+const gx=k===0?383:485, gw=108, gy=214-(start-32)*gScale, px=gx+gw*u;
+const level=183, pull=21+(tension-34)*3.1, needle=71+(44-tension)*4.1;
+box(0,0,640,300,faint);
+line(320,30,320,271,faint,1,0.65);
+line(75,35,177,35,muted,5);
+line(95,35,95,163,muted,5);
+line(95,57,165,57,muted,3);
+box(139,48,54,73,muted,0.17,8);
+frame(139,48,54,73,muted,1.5,8);
+line(166,121,166,149,ink,2);
+for(let i=0;i<6;i++){
+const sy=68+i*8;
+line(172,sy,183,sy,faint,1.5);
+}
+line(149,needle,167,needle,gold,3);
+dot(149,needle,2.8,gold);
+oval(157,247,113,14,blue,0.14);
+box(41,174,232,77,muted,0.24,24);
+box(49,176,216,67,faint,1,18);
+box(50,level,214,59,blue,0.27,15);
+box(51,level,212,25,blue,0.15);
+arc(65,221,16,1.57,3.14,muted,2);
+arc(249,221,16,0,1.57,muted,2);
+line(65,237,249,237,muted,2);
+line(41,176,55,176,ink,2,0.7);
+line(259,176,273,176,ink,2,0.7);
+line(55,level,137,level,aqua,2);
+line(196,level,260,level,aqua,2);
+for(let i=0;i<10;i++){
+const f=i/10, h=(i+1)/10;
+line(137+18*f,level-9*f*f*f,137+18*h,level-9*h*h*h,aqua,2);
+line(196-18*f,level-9*f*f*f,196-18*h,level-9*h*h*h,aqua,2);
+}
+box(155,145,23,51,ink,0.91,3);
+line(174,149,174,191,muted,2);
+arrow(147,157,147,157+pull,gold,2.5);
+arrow(186,157,186,157+pull,gold,2.5);
+for(let i=0;i<5;i++){
+const gridY=46+i*42;
+line(370,gridY,604,gridY,faint,1,0.65);
+}
+arrow(370,229,608,229,muted,1.7);
+arrow(370,229,370,31,muted,1.7);
+mark(354,37,"γ",ink);
+mark(584,255,"ln a",ink);
+line(gx,gy,gx+gw,gy+drop*gScale,blue,2,0.43);
+dash(gx,gy,gx,229,muted,1,0.65);
+dash(px,py,px,229,muted,1,0.8);
+line(gx,gy,px,gy,aqua,2);
+line(px,gy,px,py,gold,2);
+line(gx,gy,px,py,blue,3);
+dot(gx,gy,5,faint);
+ring(gx,gy,5,aqua,1.8);
+dot(px,py,4,gold);
+meter("表面张力",tension,1,"mN/m",blue);
+meter("张力降幅",loss,2,"mN/m",gold);

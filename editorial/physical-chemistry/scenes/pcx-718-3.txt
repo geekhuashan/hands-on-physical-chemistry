@@ -1,0 +1,37 @@
+同升五十度，为何倍率变小？
+推暖整个温区
+上尺的金段始终跨 50 K，下尺的金段是 1/T₁ 减 1/T₂。把起点从 350 K 推到 400 K，下尺的金段就缩短。它乘上 Eₐ/R 后从约 2.15 降到 1.67，取指数，倍率便从约 8.6 降到 5.3。
+===画面===
+const first = 350+50*t
+const second = first+50
+const invSpan = 1/350-1/450
+const firstInv = 1/first
+const secondInv = 1/second
+const a = 91+454*(450-first)/100
+const b = 91+454*(450-second)/100
+const c = 91+454*(firstInv-1/450)/invSpan
+const d = 91+454*(secondInv-1/450)/invSpan
+const gain = (50000/8.314)*(firstInv-secondInv)
+line(91,86,545,86,muted,2)
+line(91,214,545,214,muted,2)
+for(let i=0;i<11;i++){
+const tickTemp = 450-10*i
+const upper = 91+454*i/10
+const lower = 91+454*(1/tickTemp-1/450)/invSpan
+line(upper,79,upper,93,muted,1)
+line(lower,207,lower,221,muted,1)
+}
+dash(a,93,c,207,blue,2,0.72)
+dash(b,93,d,207,aqua,2,0.85)
+line(b,86,a,86,gold,7)
+line(d,214,c,214,gold,7)
+dot(a,86,6,blue)
+dot(b,86,6,aqua)
+dot(c,214,6,blue)
+dot(d,214,6,aqua)
+mark(a,53,"T₁",ink)
+mark(b,53,"T₂",ink)
+mark(57,86,"T",ink)
+mark(54,214,"1/T",ink)
+meter("对数增量",gain,2,"",gold)
+meter("速率倍率",exp(gain),1,"倍",blue)

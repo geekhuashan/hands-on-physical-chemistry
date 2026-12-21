@@ -1,0 +1,51 @@
+三条路为什么能直接相加？
+改变溶液酸度
+左杯里的短线代表同一批酯，三条通道的线宽和水平实线箭头的长度随各自对速率常数的贡献增大。pH从7降到5时，酸项增至百倍，碱项降至百分之一，背景项不变。三条路径消耗同一批酯，总速率常数等于三项之和。
+===画面===
+const p=7-2*t;
+const h=pow(10,-p);
+const a=h;
+const b=100*1e-14/h;
+const w=1e-6;
+const total=a+b+w;
+const acidEnd=270+150*a/1e-5;
+const baseEnd=270+150*b/1e-5;
+const waterEnd=270+150*w/1e-5;
+frame(55,70,120,160,muted,2,1,16)
+oval(115,173,48,39,aqua,0.12)
+for(let i=0;i<6;i++){
+const x=87+25*(i-3*floor(i/3));
+const y=157+29*floor(i/3);
+line(x,y,x+12,y+5,ink,3)
+}
+line(175,150,225,150,ink,3)
+line(225,150,270,75,blue,2+7*a/1e-5)
+dash(270,75,420,75,muted,1)
+line(420,75,475,150,blue,2+7*a/1e-5)
+line(225,150,270,150,aqua,2+7*b/1e-5)
+dash(270,150,420,150,muted,1)
+line(420,150,475,150,aqua,2+7*b/1e-5)
+line(225,150,270,225,violet,2+7*w/1e-5)
+dash(270,225,420,225,muted,1)
+line(420,225,475,150,violet,2+7*w/1e-5)
+if(acidEnd-270>=12){
+arrow(270,75,acidEnd,75,blue,2+7*a/1e-5)
+}else{
+line(270,75,acidEnd,75,blue,2+7*a/1e-5)
+dot(acidEnd,75,2,blue)
+}
+if(baseEnd-270>=12){
+arrow(270,150,baseEnd,150,aqua,2+7*b/1e-5)
+}else{
+line(270,150,baseEnd,150,aqua,2+7*b/1e-5)
+dot(baseEnd,150,2,aqua)
+}
+arrow(270,225,waterEnd,225,violet,2+7*w/1e-5)
+arrow(475,150,510,150,ink,3)
+frame(510,100,75,100,muted,2,1,13)
+oval(547,165,25,19,gold,0.2)
+mark(345,40,"酸项",blue)
+mark(345,120,"碱项",aqua)
+mark(345,263,"背景",violet)
+meter("氢离子",h*1e6,2,"μmol/L",blue)
+meter("速率常数",total*1e6,2,"10⁻⁶ s⁻¹",gold)

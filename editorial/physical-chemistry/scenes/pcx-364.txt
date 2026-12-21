@@ -1,0 +1,75 @@
+盐散得更快，通电后能多漂多远？
+扩散系数一倍
+扩散系数两倍
+抽开隔片|隔片抽走后，青色由浓转淡的过渡带向两侧展宽，用扩散长度衡量离子散开的尺度。|\ell=\sqrt{2Dt}
+换算迁移率|同温下先用青色扩散对应的系数求机械迁移率，再乘电荷量，得到金色漂移对应的电迁移率。|b=\frac{D}{k_{\mathrm B}T},\quad u=b|z|e
+读出漂移|同一电场下，沿右图金线用迁移率乘场强和历时，读出正离子向右的平均漂移距离。|x=uEt=\frac{FDEt}{RT}
+假设一价正离子在298开尔文的理想稀溶液中，场强为每米100伏，主算例一秒漂移约3.9微米，金色位移放大示意。
+水平盐水细槽
+平均漂移曲线
+延长观察时间
+===画面===
+const D=(1+k)*1e-9, elapsed=ease(t,0,0.9), spread=1e6*sqrt(2*D*elapsed);
+const mobility=96485*D/(8.314*298), drift=mobility*100*elapsed*1e6;
+const x0=157, sigma=spread*0.94, shift=drift*11, tip=x0+shift;
+const gx=380, gy=246, gw=215, scale=23, px=gx+gw*elapsed, py=gy-scale*drift;
+box(0,0,640,300,faint);
+line(321,28,321,272,faint,1,0.55);
+box(26,35,264,116,blue,0.09,14);
+frame(26,35,264,116,muted,2,14);
+box(34,53,248,80,blue,0.13,6);
+for(let i=0;i<62;i++){
+const sx=34+4*i, a=(sx+2-x0)/(sqrt(2)*max(0.01,sigma)), v=abs(a);
+const p=1/(1+0.3275911*v);
+const erf=sign(a)*(1-(((((1.061405429*p-1.453152027)*p+1.421413741)*p-0.284496736)*p+0.254829592)*p)*exp(-v*v));
+const concentration=0.5-0.5*erf;
+box(sx,53,4,80,aqua,0.08+0.52*concentration);
+}
+line(34,53,282,53,blue,1,0.75);
+line(34,133,282,133,blue,1,0.75);
+dash(x0,53,x0,133,ink,1,0.45);
+const lift=22*ease(t,0,0.11);
+line(x0,51-lift,x0,134-lift,ink,4,1-ease(t,0,0.11));
+for(let i=0;i<13;i++){
+const tx=37+20*i;
+line(tx,140,tx,145+(i%2)*3,muted,1,0.75);
+}
+line(x0-sigma,166,x0+sigma,166,aqua,2,0.85);
+line(x0-sigma,162,x0-sigma,170,aqua,2);
+line(x0+sigma,162,x0+sigma,170,aqua,2);
+dot(x0,166,2,ink,0.8);
+box(26,184,264,80,blue,0.11,12);
+frame(26,184,264,80,muted,2,12);
+box(36,200,9,48,blue,0.75,3);
+box(271,200,9,48,blue,0.75,3);
+line(48,202,268,202,blue,1,0.45);
+line(48,246,268,246,blue,1,0.45);
+arrow(58,217,104,217,blue,2,0.9);
+mark(80,237,"E",ink);
+dash(x0,193,x0,254,muted,1,0.8);
+line(x0,225,tip,225,gold,3,0.85);
+ring(x0,225,10,muted,1,0.85);
+dot(tip,225,9,gold);
+line(tip-4,225,tip+4,225,faint,1.5);
+line(tip,221,tip,229,faint,1.5);
+for(let i=1;i<6;i++){
+line(gx,gy-32*i,606,gy-32*i,faint,1,0.75);
+}
+for(let i=1;i<6;i++){
+line(gx+43*i,49,gx+43*i,gy,faint,1,0.75);
+}
+arrow(gx,gy,612,gy,muted,2);
+arrow(gx,gy,gx,38,muted,2);
+mark(363,42,"x",ink);
+mark(606,268,"t",ink);
+const perSecond=mobility*100*1e6;
+line(gx,gy,gx+gw,gy-scale*perSecond,blue,2,0.7);
+ring(gx+gw,gy-scale*perSecond,5,blue,2);
+dash(gx,py,px,py,gold,1,0.55);
+dash(px,gy,px,py,gold,1,0.55);
+line(gx,gy,px,py,gold,3);
+dot(gx,gy,3,ink,0.85);
+ring(px,py,9,gold,1,0.55);
+dot(px,py,5,gold);
+meter("扩散长度",spread,1,"μm",aqua);
+meter("平均位移",drift,2,"μm",gold);

@@ -1,0 +1,27 @@
+升温多出的熵差去哪了？
+拉长相界小步
+用相界点的系数做线性示意。蓝箭头是定压升温给熵差添上的量，红箭头是定温增压从熵差里扣掉的量。dT从1增到2开尔文，两项的大小都翻倍，方向相反，末端仍回到ΔSₘ为零的灰虚线。
+===画面===
+const dT = 1+t
+const dp = 200000*dT
+const gained = 0.012/300*dT
+const lost = 0.00001*0.00002*dp
+const x0 = 86
+const x1 = 315
+const x2 = 550
+const y0 = 217
+const y1 = y0-gained*1700000
+const y2 = y1+lost*1700000
+dash(52,y0,588,y0,muted,1)
+line(x0,y0,x1,y1,blue,13,0.13)
+line(x1,y1,x2,y2,red,13,0.13)
+arrow(x0,y0,x1,y1,blue,3)
+arrow(x1,y1,x2,y2,red,3)
+dot(x0,y0,5,ink)
+dot(x1,y1,6,gold)
+ring(x2,y2,7,aqua,3)
+mark(188,(y0+y1)/2-29,"dT",blue)
+mark(434,(y1+y2)/2-29,"dp",red)
+mark(550,251,"0",ink)
+meter("升温项",gained*1000000,1,"μJ/(mol·K)",blue)
+meter("增压项",-lost*1000000,1,"μJ/(mol·K)",red)

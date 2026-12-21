@@ -1,0 +1,31 @@
+B在体积图上是哪一截？
+调高水温
+用假设值示意，压力固定在100千帕。同一水温下，灰线给出理想摩尔体积RT/p，蓝线给出实际摩尔体积Vₘ。水温从298升到302开尔文，红箭头所示的B从−46变到−44，向下的间隔略微缩短。
+===画面===
+const T=298+4*t
+const B=-45+0.50*(T-300)
+const x=145+330*t
+const ideal=83.14*T
+const yi=226-0.36*(ideal-24650)
+const yr=yi-0.36*B
+const y0=226-0.36*(83.14*298-24650)
+const y1=226-0.36*(83.14*302-24650)
+arrow(82,247,565,247,muted,2)
+arrow(82,247,82,36,muted,2)
+line(76,230,88,224,ink,2)
+line(76,237,88,231,ink,2)
+mark(57,44,"Vₘ",ink)
+mark(582,247,"T",ink)
+dash(310,247,310,122,muted,1,0.55)
+line(145,y0,475,y1,muted,3)
+line(145,y0+16.56,475,y1+15.84,blue,3)
+dash(82,yr,x,yr,muted,1,0.6)
+dash(x,yr,x,247,muted,1)
+arrow(x,yi,x,yr,red,2)
+dot(x,yi,3,muted)
+dot(x,yr,3,blue)
+mark(x+22,(yi+yr)/2,"B",red)
+line(475,y1,493,y1-8,muted,1)
+mark(551,y1-8,"RT/p",muted)
+meter("水温",T,1,"K",blue)
+meter("维里系数",B,1,"cm³/mol",red)

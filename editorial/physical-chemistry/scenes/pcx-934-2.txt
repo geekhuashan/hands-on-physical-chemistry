@@ -1,0 +1,32 @@
+升温多少才能稳住压强？
+推活塞配温升
+示意用正文的理想气体起点。蓝虚线标出活塞原位。体积多1立方厘米，红箭那笔pᵥdV为负。把它移到等号右边，金箭那笔就要补同样大的正量。滑到温度多5 K时，两笔相抵，压强仍是100千帕。
+===画面===
+const dV = 0.4 + 1.6*t
+const dT = 5*dV
+const rise = dT/3
+const fall = 5*dV/3
+const piston = 366 + 49*dV
+const left = 320 - 58*rise
+const right = 320 + 58*fall
+box(66,62,piston-66,87,aqua,0.15,6)
+box(366,62,piston-366,87,blue,0.12)
+frame(64,60,475,91,muted,2,1,7)
+for(let i=0;i<21;i++){
+dot(81+(piston-99)*(i%7+0.5)/7,77+27*floor(i/7)+4*sin(i*4+t*5),3,gold,0.8)
+}
+dash(366,48,366,153,blue,2)
+box(piston,62,12,87,ink,1,2)
+line(piston+12,105,570,105,muted,6)
+line(570,91,570,119,ink,5)
+arrow(366,36,piston,36,blue,2)
+mark(502,36,"dV",blue)
+dash(left,221,right,221,muted,1)
+arrow(left,215,313,215,gold,4)
+arrow(right,227,327,227,red,4)
+dot(320,221,5,blue)
+mark(320,259,"0",blue)
+mark((left+313)/2-12,190,"+",gold)
+mark((right+327)/2+12,190,"−",red)
+meter("体积增量",dV,2,"cm³",blue)
+meter("所需温升",dT,1,"K",gold)

@@ -1,0 +1,31 @@
+同样少一点，该除以多少？
+降低当前浓度
+蓝色液柱高度示意当前浓度c，顶端红薄片表示随后一分钟的损失，右侧放大20倍。按微分式作近似，c从100降到10，损失由约1.16降到0.12毫克每升，除以各自的c都约为1.16%，下降方向给出负号。
+===画面===
+const k1=log(2)/60;
+const c=100-90*t;
+const dt=1;
+const loss=k1*c*dt;
+const top=245-1.8*c;
+const dh=1.8*loss;
+line(105,48,105,245,ink,3);
+line(105,245,345,245,ink,3);
+line(345,245,345,48,ink,3);
+box(108,top,234,245-top,blue,0.18);
+box(108,top,234,dh,red,0.8);
+line(108,top,342,top,blue,2);
+line(108,top+dh,342,top+dh,red,2);
+line(78,top,78,245,blue,2);
+line(71,top,85,top,blue,2);
+line(71,245,85,245,blue,2);
+mark(51,(top+245)/2,"c",blue);
+dash(345,top,445,112,muted,1);
+dash(345,top+dh,445,112+20*dh,muted,1);
+frame(445,80,105,120,muted,1);
+box(448,112,99,20*dh,red,0.65);
+line(448,112,547,112,red,2);
+arrow(573,112,573,112+20*dh,red,3);
+mark(580,86,"dc",red);
+mark(497,224,"×20",muted);
+meter("当前浓度",c,1,"毫克每升",blue);
+meter("近似损失",loss,2,"毫克每升",red);

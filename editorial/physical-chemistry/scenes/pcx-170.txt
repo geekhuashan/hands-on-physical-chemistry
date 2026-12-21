@@ -1,0 +1,78 @@
+隔片抽走后，自由能会降多少？
+各占50%
+蓝液占1%
+抽开隔片|隔片抬起后两边开始交换液体，盯住右边的蓝色怎样变淡，直到两边同色。|x_i=n_i/n
+化学势降|右室蓝液的摩尔分数从一往下降，取自然对数后乘以热能尺度就得到化学势差。|\mu_i-\mu_i^*=RT\ln x_i
+合算降幅|把两室每种组分的化学势差分别乘上摩尔数再相加，金点标出整杯的自由能变化量。|\Delta G=RT\sum_{j,i}n_{ji}\ln x_{ji}
+假设298 K下恒温恒压，两室各自均匀，窄室示意加宽，总量一摩尔且各半时终点约为负1.72千焦。
+双室混合槽
+混合自由能
+推进相互扩散
+===画面===
+const p=k===0?0.5:0.01, q=1-p, u=ease(t,0.10,1), lift=ease(t,0,0.10);
+const xl=p*u, xr=1-q*u, wall=k===0?157:251, top=122, bottom=239;
+const rt=8.314*298/1000, leftTerm=xl>0?xl*log(xl)+(1-xl)*log(1-xl):0;
+const rightTerm=xr<1?xr*log(xr)+(1-xr)*log(1-xr):0;
+const g=rt*(q*leftTerm+p*rightTerm), gx=382+212*u, gy=67-98*g;
+box(20,18,274,264,faint,0.10,16);
+box(348,18,272,264,faint,0.10,16);
+box(34,102,246,149,muted,0.16,13);
+box(41,top,wall-41,bottom-top,aqua,0.40);
+box(41,top,wall-41,bottom-top,blue,0.78*xl);
+box(wall,top,273-wall,bottom-top,aqua,0.40);
+box(wall,top,273-wall,bottom-top,blue,0.78*xr);
+line(41,top,wall,top,aqua,3,0.9);
+line(41,top,wall,top,blue,3,xl);
+line(wall,top,273,top,aqua,3,0.9);
+line(wall,top,273,top,blue,3,xr);
+line(34,105,34,237,ink,3,0.80);
+arc(47,237,13,pi/2,pi,ink,3,0.80);
+line(47,250,267,250,ink,3,0.80);
+arc(267,237,13,0,pi/2,ink,3,0.80);
+line(280,237,280,105,ink,3,0.80);
+line(41,239,273,239,muted,2,0.65);
+line(29,104,44,104,ink,3,0.85);
+line(270,104,285,104,ink,3,0.85);
+for(let i=0;i<6;i++){
+const yy=140+16*i;
+line(41,yy,48,yy,ink,1,0.42);
+}
+dash(wall,124,wall,238,ink,1,0.24*lift);
+const bladeBottom=239-118*lift;
+box(wall-3,bladeBottom-118,6,118,muted,0.95,2);
+box(wall-12,bladeBottom-118,24,8,ink,0.88,3);
+if(u>0&&u<1){
+const flow=4*u*(1-u), travel=7+9*u;
+arrow(wall+14,160,wall-travel,160,blue,2,flow);
+arrow(wall-19,199,wall+travel,199,aqua,2,flow);
+}
+for(let i=0;i<4;i++){
+const yy=67+49*i;
+line(382,yy,594,yy,faint,1,0.65);
+}
+arrow(382,252,382,49,muted,2);
+arrow(382,67,608,67,muted,2);
+mark(363,48,"ΔG",ink);
+mark(606,45,"u",ink);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, aa=p*a, ab=p*b, ba=1-q*a, bb=1-q*b;
+const ga=a>0?rt*(q*(aa*log(aa)+(1-aa)*log(1-aa))+p*(ba*log(ba)+(1-ba)*log(1-ba))):0;
+const gb=rt*(q*(ab*log(ab)+(1-ab)*log(1-ab))+p*(bb*log(bb)+(1-bb)*log(1-bb)));
+line(382+212*a,67-98*ga,382+212*b,67-98*gb,blue,2,0.42);
+const c=min(b,u), ac=p*c, bc=1-q*c;
+if(c>a){
+const gc=rt*(q*(ac*log(ac)+(1-ac)*log(1-ac))+p*(bc*log(bc)+(1-bc)*log(1-bc)));
+line(382+212*a,67-98*ga,382+212*c,67-98*gc,gold,3);
+}
+}
+const endG=rt*(p*log(p)+q*log(q)), endY=67-98*endG;
+dash(594,67,594,endY,muted,1,0.45);
+ring(594,endY,5,blue,2);
+if(u>0){
+dash(gx,67,gx,gy,gold,1,0.65);
+dash(382,gy,gx,gy,gold,1,0.52);
+}
+ring(382,67,5,ink,1,0.8);
+dot(gx,gy,5,gold);
+meter("右室蓝液",100*xr,1,"%",blue);
+meter("自由能差",g,3,"kJ",gold);

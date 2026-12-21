@@ -1,0 +1,31 @@
+多出的两个氢各落在哪儿？
+移入两份氢
+这是净收支示意。两个蓝色H⁺各带一个氢核，拖到底，一个记到碳C旁，一个记到氧O旁。两颗紫点各代表一个e⁻，两份负电正好抵消两份正电，所以式子右边的产物整体中性。
+===画面===
+const first=ease(t,0.04,0.49)
+const second=ease(t,0.51,0.96)
+const carbonX=lerp(120,454,first)
+const oxygenX=lerp(120,454,second)
+const electronC=lerp(120,475,first)
+const electronO=lerp(120,475,second)
+const receivedC=t>=0.49?1:0
+const receivedO=t>=0.96?1:0
+box(405,42,188,218,faint,0.55,24)
+frame(405,42,188,218,muted,2,0.75,24)
+line(424,151,574,151,muted,2,0.5)
+dash(148,91,430,91,blue,2,0.35)
+dash(148,193,430,193,blue,2,0.35)
+dash(148,120,457,120,violet,2,0.3)
+dash(148,222,457,222,violet,2,0.3)
+ring(454,91,15,blue,2,0.45)
+ring(454,193,15,blue,2,0.45)
+dot(carbonX,91,12,blue)
+dot(oxygenX,193,12,blue)
+dot(electronC,120,7,violet)
+dot(electronO,222,7,violet)
+mark(76,91,"H⁺",blue)
+mark(76,171,"e⁻",violet)
+mark(551,91,"C",ink)
+mark(551,193,"O",ink)
+meter("添入氢核",receivedC+receivedO,0,"个",blue)
+meter("计入电子",receivedC+receivedO,0,"个",violet)

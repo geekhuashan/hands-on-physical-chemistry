@@ -1,0 +1,74 @@
+油膜薄一半，拉力会翻倍吗？
+间距0.20毫米
+间距0.10毫米
+错开双板|看上板向右滑而下板停住，青色油层贴着两块板，切换间距可直接比较膜厚。|u(0)=0,\ u(h)=U
+读出梯度|沿蓝色直线从下往上看，横向读油速，金色小三角的速度差除以高度差就是梯度。|\frac{du}{dz}=\frac{U}{h}
+算出拉力|把速度梯度乘黏度和面积得到拉力，等上板达到同一速度，再切换间距看读数。|F=A\tau=\frac{\eta AU}{h}
+假设牛顿油无滑移且各帧示意稳态流动，板间距放大绘制，厚零点二毫米时终点拉力为零点零五牛。
+平板夹油
+油速剖面
+调快上板
+===画面===
+const h=k===0?0.20:0.10, ramp=0.84, p=clip(t/ramp), U=0.10*p, F=0.10*0.0010*U/(h*0.001);
+const travel=40*(t<ramp?t*t/(2*ramp):t-ramp/2), H=560*h, bottom=213, top=bottom-H;
+const leftEdge=50, rightEdge=264, gx=397, gy=239, dx=175, ze=gy-H, vx=gx+dx*p;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(leftEdge,top,rightEdge-leftEdge,H,aqua,0.12);
+line(leftEdge,top,leftEdge,bottom,aqua,1,0.6);
+line(rightEdge,top,rightEdge,bottom,aqua,1,0.6);
+dash(70,top,70,bottom,faint,1,0.8);
+dash(143,top,143,bottom,muted,1,0.55);
+box(37,bottom,240,23,muted,0.26,4);
+frame(37,bottom,240,23,muted,1.5,0.9,4);
+line(49,bottom,265,bottom,ink,2,0.85);
+line(36,250,278,250,muted,1,0.6);
+for(let i=0;i<13;i++){
+const sx=43+i*18;
+line(sx,250,sx-6,256,muted,1,0.5);
+}
+box(26+travel,top-23,240,23,blue,0.26,4);
+frame(26+travel,top-23,240,23,blue,1.5,1,4);
+line(leftEdge,top,rightEdge,top,blue,2,1);
+for(let i=0;i<10;i++){
+const tx=46+i*20+travel;
+line(tx,top-17,tx,top-10,blue,1,0.65);
+}
+dash(87,top-37,87,bottom,faint,1,0.45);
+arrow(87+travel,top-37,87+travel+97*p,top-37,gold,2.5,p>0.025?1:0);
+for(let i=0;i<9;i++){
+const f=i/8, ly=bottom-H*f, lx=143+travel*f;
+line(53,ly,261,ly,aqua,1,0.10);
+dot(143,ly,2,muted,0.65);
+dot(lx,ly,3.1,i===0||i===8?ink:aqua,0.95);
+}
+line(143,bottom,143+travel,top,aqua,1.5,0.85);
+const f1=0.52-0.09*ease(t,0.34,0.70), f2=0.52+0.19*(1-0.53*ease(t,0.34,0.70));
+ring(143+travel*f1,bottom-H*f1,5,gold,1.3,0.95);
+ring(143+travel*f2,bottom-H*f2,5,gold,1.3,0.95);
+for(let i=0;i<5;i++){
+const xx=gx+dx*i/4, yy=gy-28*i;
+line(xx,gy,xx,89,faint,1,0.43);
+line(gx,yy,583,yy,faint,1,0.43);
+}
+arrow(gx,gy,gx,71,muted,1.5);
+arrow(gx,gy,596,gy,muted,1.5);
+mark(397,54,"z",ink);
+mark(599,261,"u",ink);
+dash(gx,ze,583,ze,muted,1,0.65);
+dash(gx+dx,gy,gx+dx,ze,blue,1,0.45);
+dash(gx,gy,gx,ze,muted,3,0.8);
+line(gx,gy,vx,ze,blue,3,1);
+dash(vx,ze,vx,gy,blue,1,0.65);
+const x1=gx+dx*p*f1, x2=gx+dx*p*f2, y1=gy-H*f1, y2=gy-H*f2;
+dash(gx,y1,x1,y1,muted,1,0.6);
+dash(gx,y2,x2,y2,muted,1,0.6);
+line(x1,y1,x2,y1,gold,1.5,0.95);
+line(x2,y1,x2,y2,gold,1.5,0.95);
+line(x1,y1,x2,y2,aqua,3,1);
+dot(gx,gy,4,ink);
+dot(vx,ze,5,gold);
+dot(x1,y1,3.5,gold);
+dot(x2,y2,3.5,gold);
+meter("上板速度",U*100,2,"cm/s",blue);
+meter("拉力",F*1000,1,"mN",gold);

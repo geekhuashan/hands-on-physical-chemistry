@@ -1,0 +1,36 @@
+金片变宽，电功为何变少？
+改变目标温度
+整条宽度代表反应焓的绝对值，金片代表加回的温度项，蓝段代表可逆电池交出的最大电功。下框放大接缝，虚线标出起点位置。升到303开尔文时，蓝段缩短，对应的电功只余88.98千焦每摩尔。
+===画面===
+const target = lerp(283,303,t)
+const correction = 30*target/293
+const work = 120-correction
+const left = 76
+const right = 564
+const seam = left+(right-left)*work/120
+const reference = left+(right-left)*90/120
+const insetLeft = 195
+const insetRight = 484
+const insetRef = (insetLeft+insetRight)/2
+const insetSeam = insetRef+(insetRight-insetLeft)*(seam-reference)/20
+line(left,62,right,62,muted,1)
+line(left,55,left,70,muted,1)
+line(right,55,right,70,muted,1)
+box(left,89,seam-left,53,blue,0.38)
+box(seam,89,right-seam,53,gold,0.58)
+frame(left,89,right-left,53,ink,2)
+line(seam,89,seam,142,gold,3)
+frame(reference-10,82,20,67,muted,1)
+line(reference-10,149,insetLeft,185,muted,1,0.55)
+line(reference+10,149,insetRight,185,muted,1,0.55)
+box(insetLeft,185,insetSeam-insetLeft,64,blue,0.38)
+box(insetSeam,185,insetRight-insetSeam,64,gold,0.58)
+box(min(insetSeam,insetRef),185,abs(insetSeam-insetRef),64,insetSeam<insetRef?red:aqua,0.45)
+frame(insetLeft,185,insetRight-insetLeft,64,ink,2)
+line(insetSeam,185,insetSeam,249,gold,3)
+dash(insetRef,174,insetRef,259,muted,2)
+mark(320,39,"−ΔH",ink)
+mark(241,115,"−ΔG",ink)
+mark(insetRef,277,"T₁",muted)
+meter("金片能量",correction,2,"kJ/mol",gold)
+meter("最大电功",work,2,"kJ/mol",blue)

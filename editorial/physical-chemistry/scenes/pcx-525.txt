@@ -1,0 +1,73 @@
+同样通电，苯胺为何少了三分之一？
+效率90%
+效率60%
+通电入槽|沿金色箭头看电子送向阴极，青色产物符号逐渐出现，同样电量下比较两种效率。|q_{\mathrm{prod}}=\eta_F q
+六电计量|盯住阴极旁六个金点，它们表示每份苯胺的电子总账，再把有效电量除以六倍法拉第常数。|n_{\mathrm{an}}=\frac{\eta_F q}{6F}
+产量落点|右侧亮点随电量沿直线上行，虚线投向质量轴，终点高度显示效率降低造成的产量差。|m_{\mathrm{an}}=\frac{93.13\eta_F q}{6F}
+假设酸性条件下效率恒定，终点通电19300库仑时主算例生成2.79克苯胺，槽内每个青色符号示意1毫摩尔累计产量。
+电解槽剖面
+电量与产量
+逐渐通入电量
+===画面===
+const u=ease(t,0,0.9), eta=k===0?0.90:0.60, q=19300*u, n=eta*q/(6*96500), mass=93.13*n;
+const px=382+214*u, py=246-60*mass, endpoint=246-60*93.13*eta*19300/(6*96500);
+box(0,0,640,300,faint);
+box(39,105,237,155,blue,0.10,12);
+line(39,105,276,105,blue,2,0.65);
+line(34,65,34,263,muted,4);
+line(34,263,282,263,muted,4);
+line(282,263,282,65,muted,4);
+box(64,76,15,130,muted,0.85,3);
+box(226,76,15,130,blue,0.85,3);
+line(71,76,71,43,muted,3);
+line(71,43,234,43,muted,3);
+line(234,43,234,76,muted,3);
+box(130,27,46,31,faint,1,5);
+frame(130,27,46,31,gold,2,1,5);
+mark(153,43,"e",gold);
+mark(234,92,"−",ink);
+mark(71,92,"+",ink);
+arrow(183,43,215,43,gold,2);
+for(let i=0;i<5;i++){
+line(270,125+25*i,281,125+25*i,muted,1,0.65);
+}
+for(let i=0;i<6;i++){
+const ex=193+12*cos(-pi/2+i*pi/3), ey=139+12*sin(-pi/2+i*pi/3);
+ring(ex,ey,3.5,gold,1.5,0.35+0.65*u);
+}
+arrow(213,139,226,139,gold,2,0.8);
+for(let i=0;i<30;i++){
+const cx=99+21*(i-6*floor(i/6)), cy=183+13*floor(i/6), amount=clip(n*1000-i);
+ring(cx,cy,4,faint,1,0.7);
+dot(cx,cy,3.5,aqua,amount);
+}
+for(let i=0;i<10;i++){
+const phase=u*2+i/10-floor(u*2+i/10), good=i<eta*10, sx=234-70*phase, sy=good?111+49*phase:111+22*phase;
+dot(sx,sy,2.6,good?gold:red,0.25+0.75*u);
+}
+arrow(224,164,211,179,aqua,2,0.3+0.7*u);
+arrow(224,119,256,139,red,2,0.3+0.7*u);
+ring(258,148,6,red,1.5,0.3+0.7*u);
+for(let i=0;i<4;i++){
+line(382,66+60*i,596,66+60*i,faint,1,0.55);
+}
+for(let i=0;i<5;i++){
+line(382+53.5*i,60,382+53.5*i,246,faint,1,0.55);
+}
+arrow(382,246,609,246,muted,2);
+arrow(382,246,382,44,muted,2);
+mark(608,270,"q",ink);
+mark(361,47,"m",ink);
+line(382,246,596,246-60*2.7939,blue,2,k===0?0.40:0.20);
+line(382,246,596,246-60*1.8626,violet,2,k===1?0.40:0.20);
+for(let i=0;i<40;i++){
+const a=u*i/40, b=u*(i+1)/40;
+line(382+214*a,246-60*93.13*eta*19300*a/(6*96500),382+214*b,246-60*93.13*eta*19300*b/(6*96500),k===0?blue:violet,3);
+}
+ring(596,endpoint,5,muted,1.5,0.8);
+dash(px,py,px,246,gold,1.5,0.8);
+dash(382,py,px,py,gold,1.5,0.8);
+dot(px,py,5,gold);
+ring(px,py,9,gold,1,0.4);
+meter("通电量",q,0,"C",gold);
+meter("苯胺质量",mass,2,"g",aqua);

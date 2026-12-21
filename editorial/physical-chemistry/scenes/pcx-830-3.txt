@@ -1,0 +1,45 @@
+剪掉小方块还剩什么？
+增加正档概率
+灰框是边长ℏ/2的大方形，红角的边长是均值ℏ(p−½)。剪去红角，把青绿片转到蓝片下方，两条边就成了ℏp和ℏ(1−p)。拨到四分之三，两边相乘，剩下的面积就是3ℏ²/16。
+===画面===
+const p=0.5+0.25*clip(t/0.26)+0.25*clip((t-0.74)/0.26)
+const x=247
+const y=28
+const side=120
+const d=side*(2*p-1)
+const w=side-d
+const angle=-pi/2*ease(t,0.26,0.49)
+const shift=w*ease(t,0.49,0.70)
+const cx=x+d+shift
+const cy=y+side
+const c=cos(angle)
+const s=sin(angle)
+frame(x,y,side,side,muted,1)
+if(d>0){
+box(x,y,d,d,red,0.52)
+}
+if(w>0){
+box(x+d,y,w,side,blue,0.72)
+}
+if(d>0){
+if(w>0){
+for(let i=0;i<64;i++){
+const u=-d+(i+0.5)*d/64
+line(cx+u*c+w*s,cy+u*s-w*c,cx+u*c,cy+u*s,aqua,d/64)
+}
+}
+}
+line(x-12,y,x-12,y+side,muted,1.5)
+line(x-17,y,x-7,y,muted,1.5)
+line(x-17,y+side,x-7,y+side,muted,1.5)
+mark(x-34,y+side/2,"½",ink)
+if(t>=0.70){
+dash(x+side+12,y,x+side+12,y+side+d,muted,1)
+mark(x+side+38,y+(side+d)/2,"p",ink)
+if(w>0){
+dash(x+d,y+side+d+7,x+side,y+side+d+7,muted,1)
+}
+mark(x+side+53,y+side+d+7,"1−p",ink)
+}
+meter("正档概率",100*p,1,"%",blue)
+meter("方差",p*(1-p),4,"ℏ²",gold)

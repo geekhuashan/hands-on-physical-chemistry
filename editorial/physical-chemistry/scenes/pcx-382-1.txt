@@ -1,0 +1,27 @@
+一个氢氧根能带走几个氢离子？
+加入氢氧根
+每列金色H⁺和青色OH⁻各代表同样多的一份。两份离子靠拢后逐渐淡出，蓝色H₂O随之显现。已反应量随各列成水进度增加，剩余酸减少同样多，体现中和反应的一比一关系。
+===画面===
+const reaction=0.020*(clip((5*t-0.72)/0.28)+clip((5*t-1.72)/0.28)+clip((5*t-2.72)/0.28)+clip((5*t-3.72)/0.28)+clip((5*t-4.72)/0.28))
+mark(58,75,"H⁺",gold)
+mark(58,148,"H₂O",blue)
+mark(58,222,"OH⁻",aqua)
+for(let i=0;i<5;i++){
+const cx=143+104*i
+const p=clip(5*t-i)
+const move=clip(p/0.72)
+const water=clip((p-0.72)/0.28)
+const fade=1-water
+const hy=75+54*move
+const ohy=222-54*move
+dash(cx,99,cx,198,faint,2)
+oval(cx,148,23*water,16*water,blue,0.19*water)
+ring(cx,148,17*water,blue,2,0.68*water)
+dot(cx,hy,17*fade,gold,0.88*fade)
+line(cx-6*fade,hy,cx+6*fade,hy,ink,2,fade)
+line(cx,hy-6*fade,cx,hy+6*fade,ink,2,fade)
+dot(cx,ohy,17*fade,aqua,0.88*fade)
+line(cx-6*fade,ohy,cx+6*fade,ohy,ink,2,fade)
+}
+meter("已反应",reaction,3,"mmol",aqua)
+meter("剩余酸",max(0,0.100-reaction),3,"mmol",gold)

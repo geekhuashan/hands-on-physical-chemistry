@@ -1,0 +1,80 @@
+同样烧到百度，哪天吊篮会离地？
+室外20 ℃
+室外30 ℃
+看球口|从已经鼓圆的球囊开始加热，看敞口旁的气流向下逸出，球囊的轮廓始终一样大。|pV=\frac{m}{M}RT
+算密度|沿右图曲线向右看，囊内温度越高，青色气点越少，同体积内外空气的重量差就越大。|\rho_i=\frac{pM}{RT_i}
+判起飞|把金点的升力与紫色载重线比一比，只有升力越过这条线时，左边吊篮才会离地。|F=(\rho_o-\rho_i)gV
+假设千立方米球囊内温度均匀且内外近似等压，室外二十度时，加热到一百度可用升力约二点五三千牛，离地高度为示意。
+敞口热气球
+温度与升力
+缓慢加热
+===画面===
+const outside=k===0?293:303, endTemp=373, progress=ease(t,0,0.93), temp=lerp(outside,endTemp,progress), massFactor=101000*0.029*1000/8.314;
+const airMass=massFactor/temp, outsideMass=massFactor/outside, lift=(outsideMass-airMass)*9.8, load=240*9.8, rise=17*sqrt(clip((lift-load)/176));
+const cy=116-rise, mouth=207-rise, floorY=267, x0=377, y0=243, scaleX=224/80, scaleY=68, currentX=x0+(temp-293)*scaleX, currentY=y0-lift/1000*scaleY, loadY=y0-load/1000*scaleY;
+const startX=x0+(outside-293)*scaleX, active=ease(t,0,0.08)*(1-ease(t,0.86,0.93));
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(41,floorY,275,floorY,muted,2);
+for(let i=0;i<14;i++){
+const grassX=45+i*17;
+line(grassX,floorY,grassX-4*(grassX>=130&&grassX<=180?1-clip(rise/7):1),floorY-(grassX>=130&&grassX<=180?1+6*clip(rise/7):4),aqua,1,0.4);
+}
+oval(155,270,33+rise*0.55,3.2,muted,0.32-rise*0.012);
+oval(155,cy,87,77,blue,0.21+0.15*progress);
+ring(155,cy,0.5,blue,0,0);
+oval(155,cy,67,76,gold,0.05+0.12*progress);
+for(let i=0;i<40;i++){
+const a=2*pi*i/40, b=2*pi*(i+1)/40;
+line(155+87*cos(a),cy+77*sin(a),155+87*cos(b),cy+77*sin(b),blue,2.5);
+line(155+49*cos(a),cy+77*sin(a),155+49*cos(b),cy+77*sin(b),blue,1.2,0.58);
+}
+line(155,cy-76,155,cy+75,blue,1,0.38);
+line(111,cy+66,139,mouth,blue,3);
+line(199,cy+66,171,mouth,blue,3);
+oval(155,mouth,17,4,gold,0.72);
+oval(155,mouth+1,12,2.3,faint,1);
+line(140,mouth+3,133,245-rise,muted,2);
+line(170,mouth+3,177,245-rise,muted,2);
+for(let i=0;i<32;i++){
+const angle=i*2.39996, radius=0.91*sqrt((i+0.5)/32), phase=t*(12+22*progress)+i*1.7;
+const px=155+80*radius*cos(angle)+2.5*sin(phase), py=cy+68*radius*sin(angle)+2.5*cos(phase), amount=clip(32*airMass/(massFactor/293)-i);
+dot(px,py,2.15,aqua,0.85*amount);
+}
+for(let i=0;i<6;i++){
+const travel=t*8+i/6-floor(t*8+i/6), side=i<3?-1:1;
+dot(155+side*(12+19*travel),mouth+3+25*travel,1.7,aqua,active*sin(pi*travel));
+}
+arrow(180,mouth+6,190,mouth+25,aqua,1.5,0.72*active);
+oval(155,mouth-6,3.5+1.6*active,7+5*active,gold,0.37+0.55*active);
+line(155,mouth+12,155,mouth+5,gold,3);
+box(130,244-rise,50,22,gold,0.73,5);
+frame(130,244-rise,50,22,gold,1.5,1,5);
+line(133,250-rise,177,250-rise,ink,1,0.58);
+for(let i=0;i<8;i++){
+line(136+i*5.4,252-rise,136+i*5.4,263-rise,ink,1,0.27);
+}
+for(let i=0;i<6;i++){
+line(x0+i*44.8,44,x0+i*44.8,y0,faint,1,0.5);
+line(x0,y0-i*34,601,y0-i*34,faint,1,0.5);
+}
+arrow(x0,y0,608,y0,muted,1.6);
+arrow(x0,y0,x0,39,muted,1.6);
+mark(606,263,"T",ink);
+mark(363,45,"F",ink);
+dash(x0,loadY,601,loadY,violet,1.8,0.9);
+for(let i=0;i<48;i++){
+const a=lerp(outside,endTemp,i/48), b=lerp(outside,endTemp,(i+1)/48), c=min(b,temp);
+const ax=x0+(a-293)*scaleX, ay=y0-(outsideMass-massFactor/a)*9.8/1000*scaleY;
+line(ax,ay,x0+(b-293)*scaleX,y0-(outsideMass-massFactor/b)*9.8/1000*scaleY,blue,2,0.44);
+if(temp>a){
+line(ax,ay,x0+(c-293)*scaleX,y0-(outsideMass-massFactor/c)*9.8/1000*scaleY,aqua,3);
+}
+}
+dot(startX,y0,3.5,blue);
+dash(currentX,y0,currentX,currentY,gold,1,0.55);
+dash(x0,currentY,currentX,currentY,gold,1,0.55);
+ring(currentX,currentY,8,gold,1.4,0.57);
+dot(currentX,currentY,4.7,gold);
+meter("囊内温度",temp-273,1,"°C",gold);
+meter("可用升力",lift/1000,2,"kN",aqua);

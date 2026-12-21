@@ -1,0 +1,32 @@
+压到半容少多少毫伏？
+压缩氢气
+青点随金色活塞挤到原来一半的空间，点数没变。按等温理想气体近似，体积到0.75倍时分压约为1.33巴，到半容时便是2.00巴。把末态与初态的分压比2放进ln，电势就低约8.90毫伏。
+===画面===
+const ratio=1-0.5*t
+const pressure=1/ratio
+const voltage=-1000*8.314*298.15/(2*96485)*log(pressure)
+const left=94
+const full=424
+const length=full*ratio
+const piston=left+length
+box(left,80,full,146,blue,0.06,0)
+box(left,80,length,146,aqua,0.15,0)
+line(left,80,left+full+26,80,ink,3)
+line(left,226,left+full+26,226,ink,3)
+line(left,80,left,226,ink,3)
+dash(left+full,66,left+full,238,muted,1)
+dash(left+full/2,66,left+full/2,238,muted,1)
+line(piston+12,153,583,153,muted,8)
+box(piston,81,13,144,gold,1,2)
+arrow(583,53,551,53,muted,2)
+mark(left+full,257,"V₀",ink)
+mark(left+full/2,257,"½V₀",ink)
+for(let i=0;i<24;i++){
+const row=floor(i/8)
+const col=i-8*row
+const x=left+length*(0.06+0.125*col+0.023*sin(17*i))
+const y=105+45*row+8*cos(13*i)
+dot(x,y,4.5,aqua,0.95)
+}
+meter("氢气分压",pressure,2,"bar",blue)
+meter("电势变化",voltage,2,"mV",red)

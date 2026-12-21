@@ -1,0 +1,35 @@
+热少了一半，功怎么只剩四分之一？
+下调起温
+把金线从313拨到303开尔文，青色区域的宽度减半，剩下的每条也都矮于移走的红色部分。条高是效率η，青色面积乘C就是W′ₘₐₓ，所以剩下的42千焦热最多只能做约0.70千焦的功。
+===画面===
+const T0=293
+const T=313-10*t
+const cutoff=97+22.5*(T-T0)
+const top=235-2600*(1-T0/T)
+const work=4.2*(T-T0-T0*log(T/T0))
+dash(97,235-2600*(1-T0/313),547,235-2600*(1-T0/313),faint,1)
+dash(322,235-2600*(1-T0/303),322,235,muted,1)
+dash(547,235-2600*(1-T0/313),547,235,muted,1)
+for(let i=0;i<100;i++){
+const x=97+4.5*i
+const left=max(0,min(4.5,cutoff-x))
+const right=4.5-left
+const y=235-2600*(1-T0/(T0+(i+0.5)/5))
+if(left>0){
+box(x,y,left,235-y,aqua,0.47)
+}
+if(right>0){
+box(x+left,y,right,235-y,red,0.30)
+}
+line(x,235-2600*(1-T0/(T0+i/5)),x+4.5,235-2600*(1-T0/(T0+(i+1)/5)),ink,2)
+}
+line(cutoff,235,cutoff,top,gold,3)
+dot(cutoff,top,5,gold)
+arrow(97,235,590,235,muted,2)
+arrow(97,235,97,46,muted,2)
+mark(61,55,"η",ink)
+mark(601,235,"T",ink)
+mark(97,263,"T₀",ink)
+mark(cutoff,top-23,"T₁",gold)
+meter("还能放热",4.2*(T-T0),1,"kJ",blue)
+meter("剩余最大功",work,2,"kJ",aqua)

@@ -1,0 +1,72 @@
+同样升温，哪支管会分层？
+上临界管
+下临界管
+水浴升温|蓝色水浴加热半管液体，盯住背后的斜黑线，看它在界面处错开还是接合。|\chi=A+B/T
+比较弯曲|从曲线中点向两边等距取样，金线低于中点时，两份液体分开组成可降低自由能。|f''(1/2)=4-2\chi
+找临界点|读出相互作用参数经过二时的浴温，中点弯曲换向，管中恰好到达混合与分层的边界。|T_c=B/(2-A)=320\,\mathrm{K}
+假设等摩尔混合且达到平衡，浴温为320开尔文时两管的相互作用参数都等于二，黑线错位幅度为示意。
+水浴样品管
+混合自由能
+缓缓升高浴温
+===画面===
+const u=ease(t,0,0.93), temp=300+40*u, a=k===0?1:3, b=k===0?320:-320;
+const chi=a+b/temp, startChi=a+b/300, split=sqrt(max(0,chi-2)), separation=clip(3.8*split);
+const level=160, boundary=203, shift=9*separation, bathLine=123, thermometer=229-126*u;
+const centerX=490, centerY=194, scaleX=345, scaleY=4700, span=0.33;
+box(25,113,262,151,blue,0.08,18);
+box(28,bathLine,256,137,blue,0.16,13);
+frame(25,113,262,151,muted,2,0.75,18);
+line(29,bathLine,282,bathLine,blue,2,0.78);
+line(46,246,260,246,blue,1,0.25);
+box(104,42,99,201,ink,0.83,7);
+line(116,54,116,232,muted,1,0.42);
+line(190,54,190,232,muted,1,0.42);
+box(124,55,60,194,aqua,0.12,22);
+box(126,level,56,88,aqua,0.26,19);
+box(126,level,56,boundary-level,gold,0.24*separation,9);
+box(126,boundary,56,42,violet,0.36*separation,12);
+line(109,107,124,142,faint,4);
+line(124,142,132+(level-143)*0.42,level,faint,4);
+line(132+(level-143)*0.42,level,132+(boundary-143)*0.42,boundary,faint,4);
+line(132+(boundary-143)*0.42+shift,boundary,132+(242-143)*0.42+shift,242,faint,4);
+line(128,boundary,180,boundary,violet,2.2,separation);
+frame(124,55,60,194,ink,2,0.85,22);
+box(121,48,66,14,muted,1,4);
+line(126,52,182,52,ink,1,0.55);
+line(129,level,179,level,aqua,2,0.9);
+line(131,72,131,146,ink,2,0.52);
+frame(226,89,17,149,muted,2,1,8);
+box(232,thermometer,5,239-thermometer,gold,0.95,2);
+dot(234.5,239,8.5,gold);
+for(let i=0;i<7;i++){
+const tickY=103+21*i;
+line(247,tickY,253+(i%2===0?4:0),tickY,muted,1.4,0.8);
+}
+dash(221,166,242,166,ink,1,0.55);
+arrow(268,215,268,112,aqua,2,0.75);
+line(361,247,611,247,muted,1.5);
+line(361,247,361,40,muted,1.5);
+mark(610,266,"x",ink);
+mark(361,27,"f",ink);
+dash(centerX,54,centerX,246,faint,1,0.8);
+dash(365,centerY,610,centerY,faint,1,0.8);
+for(let i=0;i<70;i++){
+const d1=-span+2*span*i/70, d2=-span+2*span*(i+1)/70, x1=0.5+d1, x2=0.5+d2;
+const h1=x1*log(x1)+(1-x1)*log(1-x1)+log(2), h2=x2*log(x2)+(1-x2)*log(1-x2)+log(2);
+const px1=centerX+scaleX*d1, px2=centerX+scaleX*d2;
+line(px1,centerY-scaleY*(h1-startChi*d1*d1),px2,centerY-scaleY*(h2-startChi*d2*d2),muted,1,0.48);
+line(px1,centerY-scaleY*(h1-chi*d1*d1),px2,centerY-scaleY*(h2-chi*d2*d2),blue,2.8);
+}
+const dx=0.42*sqrt(abs(chi-2)), xp=0.5+dx;
+const gain=xp*log(xp)+(1-xp)*log(1-xp)+log(2)-chi*dx*dx;
+const leftX=centerX-scaleX*dx, rightX=centerX+scaleX*dx, sampleY=centerY-scaleY*gain;
+const phaseColor=chi>2?violet:aqua;
+dash(leftX,sampleY,leftX,246,muted,1,0.63);
+dash(rightX,sampleY,rightX,246,muted,1,0.63);
+line(leftX,sampleY,rightX,sampleY,gold,2);
+line(centerX,centerY,centerX,sampleY,phaseColor,2);
+dot(leftX,sampleY,3.5,gold);
+dot(rightX,sampleY,3.5,gold);
+ring(centerX,centerY,5,phaseColor,1.8);
+meter("浴温",temp,1,"K",blue);
+meter("作用参数",chi,3,"",blue);

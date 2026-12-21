@@ -1,0 +1,33 @@
+两片靠拢，斜率会变成什么？
+缩短片距
+蓝线示意化学势差扣掉C后除以RT的值。两片相距5毫米时，金点间的高度差约为0.70。右片贴近左片时，虚线圈出的高差和片距一起缩小，两者相除就逼近紫色切线的斜率。
+===画面===
+const y=0.020
+const v=log(y/(1-y))
+const dz=0.005-0.00495*t
+const yb=y+4*dz
+const vb=log(yb/(1-yb))
+const xa=231
+const xb=xa+66000*dz
+const ya=165
+const ybb=ya-125*(vb-v)
+arrow(57,254,604,254,muted,2)
+arrow(57,254,57,30,muted,2)
+mark(610,254,"z",muted)
+mark(32,39,"μ*",muted)
+dash(xa,254,xa,ya,muted,1)
+dash(xb,254,xb,ybb,muted,1)
+dash(xa,ya,xb,ya,muted,1)
+for(let i=0;i<60;i++){
+const x=65+8.6*i
+const yn=y+4*(x-xa)/66000
+const ye=yn+4*8.6/66000
+line(x,ya-125*(log(yn/(1-yn))-v),x+8.6,ya-125*(log(ye/(1-ye))-v),blue,3)
+}
+const rise=125*4/66000/(y*(1-y))
+line(xa-71,ya+71*rise,xa+256,ya-256*rise,violet,2)
+line(xa,ya,xb,ybb,gold,3)
+dot(xa,ya,5,blue)
+ring(xb,ybb,6,gold,2)
+meter("片距",1000*dz,2,"mm",blue)
+meter("折算斜率",(vb-v)/dz,0,"m⁻¹",violet)

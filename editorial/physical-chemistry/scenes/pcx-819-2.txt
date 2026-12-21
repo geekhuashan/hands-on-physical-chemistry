@@ -1,0 +1,34 @@
+同一个倍数，推起来一样费劲吗？
+联动升温
+蓝箭头是推板用的力，灰虚线标出各板在 ηci 下的参考推力。板面积、间距和滑速都相同，推力除以参考推力就等于 ηri。起点两支箭头都够到各自参考长度的0.80，乙的板仍要用更大的力推。
+===画面===
+const ratio=0.80+0.04*t
+const refA=144
+const refB=180
+const shift=18*t
+box(72,143,218,68,blue,0.11,5)
+box(350,143,218,68,aqua,0.13,5)
+box(62,211,238,14,ink,0.8,4)
+box(340,211,238,14,ink,0.8,4)
+box(71+shift,129,200,14,muted,0.85,4)
+box(349+shift,129,200,14,muted,0.85,4)
+for(let i=0;i<20;i++){
+const row=floor(i/4)
+const column=i-4*row
+const y=151+13*row
+const x=90+48*column+18*t*(211-y)/68
+line(x,y,x+5+2*(4-row),y,blue,2,0.56)
+line(x+278,y,x+283+2*(4-row),y,aqua,2,0.62)
+}
+dash(83,52,83+refA,52,muted,2)
+dash(361,52,361+refB,52,muted,2)
+line(83+refA,45,83+refA,59,muted,2)
+line(361+refB,45,361+refB,59,muted,2)
+arrow(83,95,83+refA*ratio,95,blue,4)
+arrow(361,95,361+refB*ratio,95,blue,4)
+mark(155,29,"ηcA",muted)
+mark(451,29,"ηcB",muted)
+mark(160,257,"ηA",blue)
+mark(438,257,"ηB",aqua)
+meter("甲黏度",12*ratio,2,"μPa·s",blue)
+meter("乙黏度估值",15*ratio,2,"μPa·s",aqua)

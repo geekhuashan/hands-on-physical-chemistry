@@ -1,0 +1,38 @@
+补给里的哪一份交给了光？
+增加碰撞失活
+圆盘按稳态下每秒补给的分子去向分区，蓝色交给光，红色碰撞失活，紫色流出。碰撞失活常数升高时，蓝区从一半缩到三成。蓝区流率除以总补给率，得到光抽取所占份额。
+===画面===
+const q=20+40*t;
+const total=40+q;
+const eta=30/total;
+const collision=q/total;
+const endBlue=-pi/2+2*pi*eta;
+const endRed=-pi/2+2*pi*(eta+collision);
+line(40,150,166,150,aqua,14);
+arrow(90,150,153,150,aqua,4);
+for(let i=0;i<100;i++){
+const angle=-pi/2+2*pi*(i+0.5)/100;
+const portion=(i+0.5)/100;
+if(portion<eta){
+line(320,150,320+102*cos(angle),150+102*sin(angle),blue,8);
+}else{
+if(portion<eta+collision){
+line(320,150,320+102*cos(angle),150+102*sin(angle),red,8);
+}else{
+line(320,150,320+102*cos(angle),150+102*sin(angle),violet,8);
+}
+}
+}
+ring(320,150,106,ink,2);
+line(320,150,320,44,ink,2);
+line(320,150,320+106*cos(endBlue),150+106*sin(endBlue),ink,2);
+line(320,150,320+106*cos(endRed),150+106*sin(endRed),ink,2);
+line(478,96,540,96,blue,6);
+line(478,150,540,150,red,6);
+line(478,204,540,204,violet,6);
+mark(82,119,"J",ink);
+mark(573,96,"kₛ",ink);
+mark(573,150,"kq",ink);
+mark(573,204,"kf",ink);
+meter("光抽取",1200*eta,0,"个/s",blue);
+meter("抽取份额",100*eta,1,"%",blue);

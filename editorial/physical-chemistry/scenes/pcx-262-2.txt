@@ -1,0 +1,31 @@
+对平方求两次怎么剩下2？
+拉大取样间距
+示意中，两次分部积分把导数交给x²。用等距的平方看这一步，左图两条蓝边加一块金角，右图同样两条蓝边在紫角重叠。增长量减去缩小量，蓝边抵消，恰好剩两块小方格，除以h²就是2。
+===画面===
+const h = lerp(0.6,1.2,t)
+const s = 40*h
+const a = 108
+const b = 380
+const y = 65
+const q = 120
+box(a,y,q,q,faint,0.65)
+box(a+q,y,s,q,blue,0.48)
+box(a,y+q,q,s,blue,0.48)
+box(a+q,y+q,s,s,gold,0.9)
+frame(a,y,q+s,q+s,ink,2)
+frame(a,y,q,q,ink,2)
+box(b,y,q,q,faint,0.65)
+box(b+q-s,y,s,q,blue,0.48)
+box(b,y+q-s,q,s,blue,0.48)
+box(b+q-s,y+q-s,s,s,violet,0.9)
+frame(b,y,q,q,ink,2)
+frame(b,y,q-s,q-s,ink,2)
+line(a+q+s/2,y+q+s,a+q+s/2,245,gold,2)
+line(b+q-s/2,y+q,b+q-s/2,245,violet,2)
+mark(a+q+s/2,263,"h²",gold)
+mark(b+q-s/2,263,"h²",violet)
+mark(a+60,42,"+",ink)
+mark(b+60,42,"−",ink)
+mark(a+60,y+60,"x²",ink)
+meter("取样间距",h,2,"µm",blue)
+meter("增量减缩量",2*h*h,2,"µm²",gold)

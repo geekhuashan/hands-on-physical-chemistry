@@ -1,0 +1,31 @@
+窄片的面积怎么变成内能？
+推宽温度薄片
+用末尾算例的常数热容示意，蓝片的高是Cᵥ，金色括线的宽是dT。把示意切片从1开尔文加宽到2开尔文，片高仍为20.775焦耳每开尔文，面积随宽度翻倍。高乘宽得到焦耳，这片面积就代表dU。
+===画面===
+const dT = 1 + t;
+const CV = 20.775;
+const x = 254 + 95 * dT;
+const y = 229 - 7 * CV;
+line(93,229,553,229,muted,2);
+arrow(553,229,572,229,muted,2);
+line(93,229,93,49,muted,2);
+arrow(93,49,93,32,muted,2);
+dash(93,y,552,y,muted,1);
+for(let i=0;i<3;i++){
+const left = 113 + 47 * i;
+box(left,y,47,229-y,blue,0.06);
+line(left,y,left,229,faint,2);
+}
+box(254,y,x-254,229-y,blue,0.19);
+frame(254,y,x-254,229-y,blue,2);
+line(113,y,552,y,blue,2);
+dash(x,y,x,251,muted,1);
+line(254,256,x,256,gold,2);
+line(254,250,254,262,gold,2);
+line(x,250,x,262,gold,2);
+mark((254+x)/2,278,"dT",ink);
+mark((254+x)/2,151,"dU",blue);
+mark(56,y,"Cᵥ",ink);
+mark(596,230,"T",ink);
+meter("温度片宽",dT,2,"K",gold);
+meter("内能增量",CV*dT,3,"J",blue);

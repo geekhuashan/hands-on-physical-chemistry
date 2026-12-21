@@ -1,0 +1,32 @@
+球轻十倍，波长怎么变？
+减轻足球
+蓝线示意同一时刻质心波实部随位置的变化，金线标出相邻波峰的间距λ。速率固定时，质量降到原来的十分之一，动量也降到原来的十分之一。普朗克常量除以动量得到波长，因此波长增为原来的十倍。
+===画面===
+const ratio=1+9*t
+const p=8.6/ratio
+const lambda=66.3/p
+const span=32*ratio
+const x0=155
+const x1=x0+span
+const mid=153
+const amp=33
+arrow(45,mid,599,mid,muted,1.5)
+arrow(50,234,50,64,muted,1.5)
+dash(53,120,589,120,faint,1.5)
+mark(604,176,"x",ink)
+mark(50,42,"ReΨ",ink)
+for(let i=0;i<100;i++){
+const a=54+5.35*i
+const b=a+5.35
+line(a,mid-amp*cos(2*pi*(a-x0)/span),b,mid-amp*cos(2*pi*(b-x0)/span),blue,2)
+}
+dash(x0,120,x0,211,muted,1)
+dash(x1,120,x1,211,muted,1)
+dot(x0,120,4,gold)
+dot(x1,120,4,gold)
+line(x0,211,x1,211,gold,3)
+line(x0,205,x0,217,gold,2)
+line(x1,205,x1,217,gold,2)
+mark((x0+x1)/2,241,"λ",gold)
+meter("动量",p,2,"kg·m/s",blue)
+meter("波长",lambda,1,"10⁻³⁵ m",gold)

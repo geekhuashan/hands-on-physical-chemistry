@@ -1,0 +1,30 @@
+球大一倍，每秒多收多少？
+增大球半径
+金线是球半径 a，青箭头汇向晶体。把文末算例的浓度差固定在0.01摩尔每立方米，球半径从100增到200纳米时，同一相对距离内的扩散路程也翻倍，表面斜率减半。四倍接收面积乘一半斜率，总来料就是两倍。
+===画面===
+const a = 100+100*t
+const size = 0.38*a
+const delta = 0.01
+const diffusion = 0.000000001
+const inflow = 4*pi*a*0.000000001*diffusion*delta*1000000000000000000
+oval(320,150,2*size,1.73*size,faint,0.55)
+ring(320,150,1.96*size,blue,1,0.25)
+ring(320,150,1.49*size,blue,1.5,0.40)
+ring(320,150,1.19*size,blue,1.5,0.55)
+oval(320,150,size,size,blue,0.22)
+ring(320,150,size,ink,2)
+oval(320-0.28*size,150-0.34*size,0.42*size,0.23*size,blue,0.23)
+arc(320,150,0.83*size,0.25,2.58,ink,1,0.25)
+for(let i=0;i<8;i++){
+const angle = (i+0.5)*pi/4
+const dx = cos(angle)
+const dy = sin(angle)
+arrow(320+1.87*size*dx,150+1.87*size*dy,320+1.04*size*dx,150+1.04*size*dy,aqua,2.5)
+}
+line(320,150,320+size,150,gold,3)
+dot(320,150,3,ink)
+dot(320+size,150,4,gold)
+dash(330+size,150,494,150,muted,1)
+mark(514,150,"a",ink)
+meter("球半径",a,0,"nm",gold)
+meter("总来料",inflow,1,"amol/s",aqua)

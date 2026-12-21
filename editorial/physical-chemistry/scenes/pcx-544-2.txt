@@ -1,0 +1,32 @@
+薄时间片里，负号管什么？
+缩窄时间片
+蓝线是浓度曲线，金线贴着它，示意这一刻的下降方向。金色横段是dt，红色向下段是带负号的dc。把时间片从6分钟缩到0.5分钟，金线更贴近蓝线。沿切线读出−dc/c²，正好等于k dt。
+===画面===
+const h=lerp(6,0.5,t);
+const k0=0.50;
+const c=0.10/(1+k0*0.10*10);
+const slope=-k0*c*c;
+const x0=80+18*10;
+const y0=250-1800*c;
+const x1=x0+18*h;
+const y1=y0-1800*slope*h;
+line(65,250,565,250,muted,2);
+line(80,265,80,35,muted,2);
+mark(585,250,"t",muted);
+mark(80,20,"c",muted);
+dash(x0,250,x0,y0,faint,1);
+dash(80,y0,x0,y0,faint,1);
+for(let i=0;i<50;i++){
+const a=25*i/50;
+const b=25*(i+1)/50;
+line(80+18*a,250-1800*0.10/(1+0.05*a),80+18*b,250-1800*0.10/(1+0.05*b),blue,3);
+}
+line(x0-45,y0+4500*slope,x1+24,y1-2400*slope,gold,2);
+line(x0,y0,x1,y0,gold,4);
+arrow(x1,y0,x1,y1,red,3);
+line(x0,y0,x1,y1,gold,3);
+dot(x0,y0,5,gold);
+mark((x0+x1)/2,y0-24,"dt",gold);
+mark(x1+35,(y0+y1)/2,"dc",red);
+meter("时间片",h,1,"min",gold);
+meter("负变除平方",k0*h,2,"L/mol",red);

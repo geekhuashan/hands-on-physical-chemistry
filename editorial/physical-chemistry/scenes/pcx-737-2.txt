@@ -1,0 +1,35 @@
+水更黏，颜料会怎样？
+增大黏度
+蓝箭头表示固定的电场E，紫圈标出电势ζ固定的滑移面。夹住颜料时，过量正离子拖水向右，青箭头的长度表示滑移速率。黏度η加倍，滑移速率和迁移率μₑ的大小都减半，μₑ仍为负。
+===画面===
+const viscosity=0.001*(1+t)
+const zeta=-0.025
+const permittivity=7.0e-10
+const mobility=permittivity*zeta/viscosity
+const slip=-mobility*1000
+const span=134*slip/17.5e-6
+oval(276,158,124,81,blue,0.08)
+oval(276,158,102,66,aqua,0.11)
+oval(276,158,75,53,ink,0.9)
+oval(265,144,48,28,muted,0.35)
+arc(276,158,43,3.35,5.02,faint,2,0.65)
+ring(276,158,79,violet,2)
+for(let i=0;i<12;i++){
+const a=2*pi*i/12+0.14
+const px=276+110*cos(a)
+const py=158+71*sin(a)
+dot(px,py,5,aqua,0.24)
+line(px-3,py,px+3,py,aqua,1.5)
+line(px,py-3,px,py+3,aqua,1.5)
+}
+arrow(413,59,567,59,blue,4)
+mark(490,33,"E",blue)
+arrow(410,123,410+span,123,aqua,3)
+arrow(425,157,425+span,157,aqua,4)
+arrow(410,191,410+span,191,aqua,3)
+line(210,202,181,235,violet,1.5)
+mark(162,245,"ζ",violet)
+line(276,212,276,258,muted,5)
+line(250,258,302,258,muted,4)
+meter("黏度",viscosity*1000,2,"mPa·s",violet)
+meter("迁移率",mobility*1e6,4,"mm²/V/s",aqua)

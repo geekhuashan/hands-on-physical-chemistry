@@ -1,0 +1,35 @@
+网里的正离子多在哪儿？
+拨高外盐
+蓝点示意正离子，紫点示意负离子。左边两排先一一配对，右边剩下的蓝点恰好补上网格交点拴住的负电荷。外盐从100升到200摩尔每立方米，c₊和c₋都增大，相减仍留下C𝒇，也就是10摩尔每立方米。
+===画面===
+const cs=100+100*t
+const total=sqrt(100+4*cs*cs)
+const plus=(total+10)/2
+const minus=(total-10)/2
+const step=55-17*t
+box(52,70,536,174,aqua,0.07,22)
+for(let i=0;i<7;i++){
+const x=78+80*i
+line(x,76,x,234,aqua,1,0.35)
+}
+line(61,88,579,88,aqua,1,0.42)
+line(61,156,579,156,aqua,1,0.42)
+line(61,224,579,224,aqua,1,0.42)
+for(let i=0;i<6;i++){
+const x=350+(i-5)*step
+line(x,121,x,191,muted,1,0.45)
+dot(x,119,8,blue)
+dot(x,193,8,violet)
+}
+for(let i=0;i<3;i++){
+const x=398+80*i
+line(x,128,x,148,gold,2)
+dot(x,119,8,blue)
+dot(x,156,12,aqua)
+line(x-5,156,x+5,156,ink,2)
+}
+mark(57,119,"c₊",blue)
+mark(57,193,"c₋",violet)
+mark(478,191,"C𝒇",ink)
+meter("胶内正离子",plus,2,"mol/m³",blue)
+meter("胶内负离子",minus,2,"mol/m³",violet)

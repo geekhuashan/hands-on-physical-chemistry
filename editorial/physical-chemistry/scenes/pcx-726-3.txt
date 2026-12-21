@@ -1,0 +1,32 @@
+剩半升，为什么正好翻倍？
+推隔板缩容
+把膜前液体想成等深的圆盘扇区。金色隔板转到起始角度的一半，Vᵣ就从1升变成0.5升。全截留且无吸附时，同样多的紫点挤进一半空间，每升蛋白从32克升到64克，所以cᵣ除以c₀等于V₀除以Vᵣ。
+===画面===
+const vr=1-0.5*t
+const cx=310
+const cy=150
+const a=-0.75*pi
+const full=1.5*pi
+const b=a+full*vr
+ring(cx,cy,108,muted,3)
+for(let i=0;i<35;i++){
+const r=3*i+1.5
+arc(cx,cy,r,a,a+full,blue,3,0.09)
+arc(cx,cy,r,a,b,aqua,3,0.29)
+}
+dash(cx,cy,cx+108*cos(a+full),cy+108*sin(a+full),blue,2)
+line(cx,cy,cx+108*cos(a),cy+108*sin(a),ink,4)
+line(cx,cy,cx+108*cos(b),cy+108*sin(b),gold,5)
+for(let i=0;i<32;i++){
+const f=(i+0.5)/32
+const phase=i*0.618034-floor(i*0.618034)
+const theta=a+full*vr*(0.07+0.86*phase)
+const r=94*sqrt(f)+5
+dot(cx+r*cos(theta),cy+r*sin(theta),3,violet)
+}
+dot(cx,cy,6,ink)
+dash(159,236,222,226,blue,1.5)
+mark(134,240,"V₀",blue)
+mark(cx+132*cos(b),cy+122*sin(b),"Vᵣ",ink)
+meter("体积比",1/vr,2,"倍",gold)
+meter("膜前浓度",32/vr,1,"g/L",blue)

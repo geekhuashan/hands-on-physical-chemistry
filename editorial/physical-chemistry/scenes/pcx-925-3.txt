@@ -1,0 +1,36 @@
+方差里为什么有温度平方？
+调高浴温
+假设一克水的Cᵥ恒取4.1。温度计升到300开尔文时，蓝方形的边长代表T，面积代表T²。升温让β下降，β下降又让U上升。两个负号抵消，所以方差是这块面积乘以k和Cᵥ。
+===画面===
+const temp = lerp(285,315,t)
+const side = temp*0.64
+const ref = 300*0.64
+const left = 270
+const base = 244
+const top = base-side
+const right = left+side
+const meniscus = 176-112*t
+const variance = 1.38e-23*temp*temp*4.1
+frame(139,39,30,180,muted,2,1,15)
+box(147,meniscus,14,222-meniscus,gold,1,7)
+oval(154,226,20,20,gold)
+arc(154,226,20,-0.73,3.87,muted,2)
+line(148,meniscus,160,meniscus,ink,2)
+for(let i=0;i<7;i++){
+const y = 64+i*112/6
+line(179,y,191,y,muted,1)
+}
+box(left,top,side,side,blue,0.17)
+for(let i=1;i<8;i++){
+const offset = i*side/8
+line(left+offset,top,left+offset,base,blue,1,0.23)
+line(left,base-offset,right,base-offset,blue,1,0.23)
+}
+dash(left,base-ref,left+ref,base-ref,muted,2)
+dash(left+ref,base-ref,left+ref,base,muted,2)
+frame(left,top,side,side,blue,2)
+line(left,base,right,base,gold,4)
+mark(left+side/2,271,"T",ink)
+mark(left+side/2,base-side/2,"T²",blue)
+meter("浴温",temp,0,"K",gold)
+meter("方差",variance/1e-18,1,"10⁻¹⁸ J²",blue)

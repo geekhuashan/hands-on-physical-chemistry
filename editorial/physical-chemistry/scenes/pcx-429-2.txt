@@ -1,0 +1,30 @@
+驱动力归零，电子还过界吗？
+建立接触电位
+上道电子向左过界，下道向右过界。B比A高出的内电位逐渐升到约10.0毫伏，两侧的电子电化学势差随之归零。此时双向通量相等，两侧电荷量不再变化。
+===画面===
+const charge = 96485
+const chemicalGap = 965
+const potentialGap = chemicalGap*t/charge
+const drive = chemicalGap-charge*potentialGap
+const leftward = 1+drive/chemicalGap
+const phase = 2*t-0.5*t*t
+box(33,66,287,171,blue,0.11,10)
+box(320,66,287,171,gold,0.12,10)
+frame(33,66,574,171,ink,2,0.68,10)
+dash(320,68,320,235,muted,2,0.76)
+line(76,113,564,113,faint,2)
+line(76,177,564,177,faint,2)
+arrow(320+52*leftward,137,320-52*leftward,137,blue,3)
+arrow(268,202,372,202,aqua,3)
+for(let i=0;i<7;i++){
+const upper = i+0.83-phase
+const lower = i+0.19+t
+const upperX = 75+70*(upper-7*floor(upper/7))
+const lowerX = 75+70*(lower-7*floor(lower/7))
+dot(upperX,113,5,blue)
+dot(lowerX,177,5,aqua)
+}
+mark(169,39,"A",ink)
+mark(471,39,"B",ink)
+meter("内电位差",potentialGap*1000,1,"mV",blue)
+meter("电化学势差",drive,0,"J/mol",gold)

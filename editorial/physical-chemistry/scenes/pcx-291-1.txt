@@ -1,0 +1,30 @@
+凑成一个A₂要几个A？
+推近两个单体
+这是一次结合的示意。拖到两枚蓝色单体相接时，外面出现青色轮廓，圈内的两枚一起算作一个A₂。式子左边的2数的是参与结合的A。往回拖，青圈消失，拆出来的仍是原来那两个A。
+===画面===
+const u = min(t / 0.8, 1)
+const d = lerp(144, 37, u)
+const a = 320 - d
+const b = 320 + d
+const joined = t >= 0.8
+dash(152,150,488,150,faint,2)
+arc(320,150,104,3.72,4.30,muted,2,0.55)
+arc(320,150,104,5.12,5.70,muted,2,0.55)
+if (joined) {
+box(243,109,154,82,aqua,0.17,41)
+frame(243,109,154,82,aqua,3,1,41)
+mark(320,222,"A₂",aqua)
+} else {
+arrow(259,90,302,90,muted,2)
+arrow(381,90,338,90,muted,2)
+mark(a,221,"A",blue)
+mark(b,221,"A",blue)
+}
+dot(a,150,37,blue,0.78)
+dot(b,150,37,blue,0.78)
+ring(a,150,37,blue,2)
+ring(b,150,37,blue,2)
+oval(a-9,137,13,7,aqua,0.38)
+oval(b-9,137,13,7,aqua,0.38)
+meter("单体数",joined ? 0 : 2,0,"个",blue)
+meter("二聚体数",joined ? 1 : 0,0,"个",aqua)

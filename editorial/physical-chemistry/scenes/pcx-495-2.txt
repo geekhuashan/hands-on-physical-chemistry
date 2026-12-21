@@ -1,0 +1,36 @@
+原来的电流密度怎么认？
+延长观察时间
+每个进入水中的亚铁离子都在铁中留下两个电子。图中面积取0.010平方米，观察从1秒延至5秒，累计电荷随时间成正比增加。把电荷除以面积和时间，基准电流密度始终为0.20安培每平方米。
+===画面===
+const seconds=1+4*t;
+const charge=0.20*0.010*seconds;
+const travel=25+42*t;
+box(65,190,510,65,muted,0.16,6);
+line(65,190,575,190,ink,3);
+line(65,105,575,105,aqua,2,0.45);
+for(let i=0;i<12;i++){
+const x=90+40*i;
+dot(x,220,10,muted,0.65);
+}
+for(let i=0;i<11;i++){
+const x=110+40*i;
+if(i<5){
+dot(x,191,10,ink,0.7);
+}else{
+dot(x+40,191,10,ink,0.7);
+}
+}
+ring(310,191,12,muted,2);
+dash(310,177,310,123,aqua,2);
+arrow(275,170,275,130,aqua,3);
+dot(310,190-travel,13,aqua);
+mark(365,190-travel,"Fe²⁺",aqua);
+dot(290-45*t,205,5,blue);
+dot(330+45*t,205,5,blue);
+arrow(282,235,247,235,blue,2);
+arrow(338,235,373,235,blue,2);
+mark(220,263,"e⁻",blue);
+mark(400,263,"e⁻",blue);
+mark(100,72,"jₐ",ink);
+meter("观察时间",seconds,1,"s",blue);
+meter("累计电荷",charge,3,"C",aqua);

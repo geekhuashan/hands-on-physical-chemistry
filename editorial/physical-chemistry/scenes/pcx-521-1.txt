@@ -1,0 +1,32 @@
+少一份氢，电子去哪儿？
+移出一份氢
+蓝环表示合金位点，青点表示氢。拖动滑块，标为MH的位点交出一份氢，空位保留并标为M。离开的氢与右侧的氢氧根生成水，同时一个金色电子沿上方导线向外移出。
+===画面===
+const p=ease(t,0.12,0.82);
+const done=t>=0.82?1:0;
+const hx=lerp(238,470,p);
+const hy=lerp(157,177,p);
+const ex=lerp(238,548,p);
+frame(75,100,230,155,blue,3,1,12);
+line(75,120,75,62,muted,3);
+line(75,62,565,62,muted,3);
+arrow(515,62,565,62,muted,3);
+for(let i=0;i<4;i++){
+for(let j=0;j<3;j++){
+const selected=i==2&&j==1;
+ring(selected?238:110+i*53,selected?157:125+j*49,15,blue,2,0.65);
+}
+}
+dot(110,174,5,aqua,0.65);
+dot(163,223,5,aqua,0.65);
+dot(hx,hy,7,aqua);
+oval(480,165,31,27,aqua,0.1);
+dot(480,157,13,red);
+dot(497,177,7,aqua);
+dot(ex,62,6,gold);
+arrow(333,127,402,127,aqua,3,1-p);
+mark(239,82,done==1?"M":"MH",ink);
+mark(486,115,done==1?"H₂O":"OH⁻",ink);
+mark(ex,32,"e⁻",ink);
+meter("移出氢",done,0,"份",aqua);
+meter("移出电子",done,0,"个",gold);

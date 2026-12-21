@@ -1,0 +1,71 @@
+水速翻倍，两秒内酱油纹能多走多远？
+0.5毫米/秒
+1毫米/秒
+细纹挪动|看碗中褐纹随勺向右挪，右图的蓝灰细线保留初态，金点跟随纹心。|z_{\rm peak}-z_0=ut
+边缘变软|沿右图横轴看，蓝峰一边向右走一边铺宽，峰顶随扩散逐渐降低。|\partial_t c+u\partial_z c=D\partial_z^2c
+一毫米尺|看金点何时越过青色虚线，再用走完这一毫米的时间去除扩散特征时间。|\mathrm{Pe}=\frac{L^2/D}{L/u}=\frac{uL}{D}
+假设沿线水速恒定，扩散系数取每秒0.0005平方毫米。两秒后慢档纹心右移1毫米，快档右移2毫米。曲线为一维扩散示意。
+碗中酱油纹
+沿线浓度
+沿碗边推勺
+===画面===
+const dt=2*t, speed=k===0?0.5:1, travel=speed*dt, d=0.0005, s0=0.05, s=sqrt(s0*s0+2*d*dt), peak=s0/s;
+const bx=98+64*travel, gx=383+91*travel, base=232, height=135, spoonX=bx-13;
+oval(156,157,133,113,muted,0.24);
+oval(156,150,131,109,ink,0.85);
+oval(156,150,120,98,muted,0.7);
+oval(156,150,115,93,blue,0.24);
+arc(156,150,88,0.33,1.04,ink,1,0.36);
+arc(156,150,89,2.24,2.91,ink,1,0.31);
+arc(156,150,85,3.49,4.05,aqua,1,0.49);
+arc(156,150,85,5.4,5.95,aqua,1,0.49);
+dash(70,194,246,194,ink,1,0.31);
+dash(162,151,162,222,aqua,1,0.75);
+line(98,216,98,224,muted,1);
+line(162,216,162,224,aqua,2);
+line(226,216,226,224,muted,1);
+dash(98,150,98,211,ink,1,0.48);
+if(travel>0.09){
+line(98,225,bx,225,gold,2,0.75);
+}
+for(let i=0;i<61;i++){
+const n=(i-30)/10, shade=exp(-0.5*n*n), stripe=bx+64*s*n, alpha=0.96*peak*shade;
+line(stripe,194-35*sqrt(shade),stripe,194+19*sqrt(shade),"#542b18",0.8,alpha);
+}
+dot(bx,194,2.6,gold,0.95);
+line(spoonX-36,70,spoonX-3,140,muted,9);
+line(spoonX-36,70,spoonX-3,140,ink,5,0.88);
+dot(spoonX-36,70,3,ink,0.95);
+oval(spoonX,139,12,21,muted,0.96);
+oval(spoonX+1,137,9,17,ink,0.91);
+oval(spoonX+3,139,6,13,muted,0.6);
+arrow(spoonX+16,123,spoonX+34,123,aqua,2,0.9);
+for(let j=0;j<4;j++){
+const gy=97+45*j;
+line(365,gy,593,gy,faint,1,0.55);
+}
+for(let j=0;j<5;j++){
+const gridX=383+45.5*j;
+line(gridX,65,gridX,232,faint,1,0.55);
+}
+arrow(365,232,600,232,muted,2);
+arrow(365,232,365,66,muted,2);
+mark(607,249,"z",ink);
+mark(365,47,"c",ink);
+dash(474,77,474,232,aqua,1,0.83);
+for(let i=0;i<96;i++){
+const x1=369+2.34*i, x2=x1+2.34, n1=(x1-383)/(91*s0), n2=(x2-383)/(91*s0);
+line(x1,base-height*exp(-0.5*n1*n1),x2,base-height*exp(-0.5*n2*n2),muted,1.4,0.79);
+}
+if(travel>0.09){
+line(383,247,gx,247,gold,2,0.68);
+}
+for(let i=0;i<96;i++){
+const x1=369+2.34*i, x2=x1+2.34, n1=(x1-gx)/(91*s), n2=(x2-gx)/(91*s);
+line(x1,base-height*peak*exp(-0.5*n1*n1),x2,base-height*peak*exp(-0.5*n2*n2),blue,2.7,0.97);
+}
+dash(gx,base-height*peak,gx,232,gold,1,0.85);
+dot(gx,base-height*peak,4,gold);
+dot(474,232,3,aqua);
+meter("纹心位移",travel,2,"mm",blue);
+meter("相对峰高",100*peak,1,"%",blue);

@@ -1,0 +1,35 @@
+八倍和四倍，差在哪儿？
+增大颗粒半径
+金线按正文的φ＝10⁻⁵计算，红线把φ减半，两条线都以原来5纳米、原含量的总光为1。拖到10纳米，金点到8，红点到4。横轴虽用纳米显示，代入的是a与5纳米的比值，单位约掉后再取三次方。
+===画面===
+dash(80,45,570,45,faint,1)
+const a=5+5*t;
+const full=pow(a/5,3);
+const half=full/2;
+const x=100+84*(a-5);
+const y=245-23*full;
+const yh=245-23*half;
+line(80,245,575,245,muted,1.5)
+line(100,260,100,40,muted,1.5)
+dash(100,61,550,61,muted,1,0.6)
+dash(100,153,550,153,muted,1,0.6)
+dash(520,245,520,50,muted,1,0.6)
+for(let i=0;i<60;i++){
+const u=5+5*i/60;
+const v=5+5*(i+1)/60;
+const x1=100+84*(u-5);
+const x2=100+84*(v-5);
+line(x1,245-23*pow(u/5,3),x2,245-23*pow(v/5,3),gold,3)
+line(x1,245-11.5*pow(u/5,3),x2,245-11.5*pow(v/5,3),red,2)
+}
+dash(x,245,x,y,blue,1,0.5)
+dot(x,y,6,gold)
+dot(x,yh,5,red)
+ring(x,y,10,gold,1,0.5)
+mark(588,245,"a",ink)
+mark(62,35,"I/I₀",ink)
+mark(73,61,"8",ink)
+mark(73,153,"4",ink)
+mark(520,278,"10",ink)
+meter("原含量倍数",full,2,"倍",gold)
+meter("半含量倍数",half,2,"倍",red)

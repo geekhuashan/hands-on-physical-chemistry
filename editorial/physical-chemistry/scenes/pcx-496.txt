@@ -1,0 +1,77 @@
+螺纹水膜里的药浓三倍还剩多少腐蚀电流？
+浓度1毫摩尔/升
+浓度3毫摩尔/升
+药到螺纹|青点从袋底防锈纸移向螺纹水膜，拖动滑条提高膜里的局部浓度。|\frac{\theta}{1-\theta}=Kc
+占住空位|沿螺纹下缘看青色位点逐渐亮起，用一减去覆盖比例就得到空位比例。|1-\theta=\frac{1}{1+Kc}
+读出电流|顺着金点的横虚线读剩余电流比例，再乘无药时的电流密度就得到当前读数。|j_{\mathrm{corr}}=\frac{j_0}{1+Kc}
+假设等价位点达到吸附平衡且覆盖处停止反应，水膜厚度为放大示意，膜内浓度为每升三毫摩尔时电流密度降至每平方厘米二点五微安。
+袋内螺丝
+剩余电流比例
+提高膜内浓度
+===画面===
+const u=ease(t,0,0.9), c=(k===0?1:3)*u, kc=1000*c/1000, free=1/(1+kc), cover=1-free;
+const gx=389, gy=246, sx=70, sy=185, px=gx+sx*kc, py=gy-sy*free;
+frame(27,31,259,237,muted,2,14);
+line(28,55,285,55,muted,1,0.65);
+line(37,46,276,46,muted,1,0.45);
+line(43,63,43,232,muted,1,0.32);
+line(270,63,270,232,muted,1,0.32);
+box(46,232,222,24,violet,0.28,5);
+frame(46,232,222,24,violet,1,5);
+for(let i=0;i<20;i++){
+const paperX=52+10.8*i;
+line(paperX,251,paperX+7,237,violet,1,0.55);
+}
+box(83,117,155,28,muted,1,4);
+box(83,120,155,7,ink,0.27,3);
+line(229,119,255,131,muted,5);
+line(255,131,233,143,muted,5);
+box(55,106,32,51,muted,1,5);
+frame(55,106,32,51,ink,1.5,5);
+line(64,112,64,150,ink,2,0.65);
+line(73,113,73,149,faint,2,0.65);
+for(let i=0;i<12;i++){
+const tx=90+12*i, occupancy=clip(12*cover-((5*i)%12));
+line(tx,119,tx+5,108,muted,3);
+line(tx+5,108,tx+10,119,ink,2,0.8);
+line(tx,143,tx+5,155,muted,3);
+line(tx+5,155,tx+10,143,ink,2,0.8);
+line(tx,149,tx+5,162,blue,2,0.45+0.45*u);
+line(tx+5,162,tx+10,149,blue,2,0.45+0.45*u);
+ring(tx+5,163,3,muted,1);
+dot(tx+5,163,3.7,aqua,occupancy);
+arrow(tx+5,181,tx+5,169,red,1.3,0.58*(1-occupancy));
+}
+for(let i=0;i<16;i++){
+const phase=3.2*u+i/16, drift=phase-floor(phase), mx=93+9*i+4*sin(pi*drift), my=230-60*drift;
+dot(mx,my,2,aqua,min(1,c*0.75)*sin(pi*drift));
+}
+arrow(75,220,75,174,aqua,1.7,0.25+0.65*u);
+for(let i=0;i<5;i++){
+const yy=gy-sy*i/4;
+line(gx,yy,605,yy,faint,1,0.45);
+}
+for(let i=0;i<4;i++){
+const xx=gx+sx*i;
+line(xx,56,xx,gy,faint,1,0.45);
+line(xx,gy-4,xx,gy+4,muted,1);
+}
+arrow(gx,gy,612,gy,muted,1.6);
+arrow(gx,gy,gx,48,muted,1.6);
+mark(370,53,"j/j₀",ink);
+mark(596,268,"Kc",ink);
+for(let i=0;i<72;i++){
+const a=i/24, b=(i+1)/24, end=min(b,kc);
+line(gx+sx*a,gy-sy/(1+a),gx+sx*b,gy-sy/(1+b),blue,2,0.55);
+if(kc>a){
+line(gx+sx*a,gy-sy/(1+a),gx+sx*end,gy-sy/(1+end),aqua,2.8);
+}
+}
+ring(gx,gy-sy,4.5,ink,1.3,0.9);
+if(kc>0){
+dash(gx,py,px,py,gold,1.3,0.72);
+dash(px,py,px,gy,gold,1.3,0.72);
+}
+dot(px,py,4.5,gold);
+meter("膜内浓度",c,2,"mmol/L",blue);
+meter("腐蚀电流密度",10*free,2,"μA/cm²",gold);

@@ -1,0 +1,71 @@
+乳液含量降到哪条线就该停表？
+下限8毫摩尔每升
+下限9毫摩尔每升
+看乳液|泵瓶中的蓝点代表活性含量，灰点逐渐显露；外观仍均匀，右侧曲线却向下走。|c_0=10
+拆小段|沿右侧曲线移动金点，横向小段表示耗时，向下落差表示损失，越往后下降越慢。|dt=-\frac{dc}{0.02c}
+碰到线|金点碰上青色下限便停表，把初浓度与下限代入对数式，切换按钮比较两次期限。|t_*=\frac{\ln(10/c_*)}{0.02}
+假设恒温下一级消耗，初浓度10毫摩尔每升，降至8需11.2天；瓶内40个示意点以蓝色份额映射含量，外观不作判据。
+乳液与活性
+含量下降曲线
+推进储存时间
+===画面===
+const u=ease(t,0,0.9), threshold=k===0?8:9, deadline=log(10/threshold)/0.02;
+const days=deadline*u, concentration=10*exp(-0.02*days), fraction=concentration/10;
+const px=370+16*days, py=260-20*concentration, thresholdY=260-20*threshold;
+const microEnd=min(days+0.8,14), microX=370+16*microEnd, microY=260-200*exp(-0.02*microEnd);
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(91,91,130,177,ink,0.08,22);
+frame(91,91,130,177,muted,3,1,22);
+box(98,136,116,124,ink,0.15,14);
+line(100,137,212,137,ink,2,0.65);
+oval(156,137,56,6,ink,0.18);
+box(136,66,40,26,muted,0.6,5);
+frame(136,66,40,26,ink,2,0.8,5);
+box(148,43,16,24,muted,0.8,3);
+box(140,32,80,14,ink,0.85,5);
+box(206,39,14,19,ink,0.85,3);
+line(155,92,155,247,ink,3,0.3);
+oval(242,112,25,10,ink,0.8);
+oval(242,109,19,8,ink,0.7);
+arc(242,108,17,pi,2*pi,ink,2,0.8);
+dash(220,60,236,94,muted,1,0.6);
+for(let i=0;i<5;i++){
+line(82,159+20*i,89,159+20*i,muted,2,0.7);
+}
+for(let i=0;i<40;i++){
+const col=i%5, row=floor(i/5), sx=112+22*col+2*sin(2*pi*u+row), sy=151+13*row+1.5*cos(2*pi*u+col);
+dot(sx,sy,3.8,muted,0.55);
+dot(sx,sy,3.8,blue,clip(40*fraction-i));
+}
+arrow(241,164,241,205,gold,2,0.7);
+dot(241,224,5,muted,0.7);
+ring(241,224,10,gold,1,0.5);
+for(let i=0;i<5;i++){
+const gy=60+40*i;
+line(370,gy,606,gy,faint,1,0.5);
+}
+line(370,260,607,260,muted,2);
+line(370,260,370,39,muted,2);
+mark(607,277,"t",muted);
+mark(359,35,"c",muted);
+dash(371,60,605,60,muted,1,0.6);
+line(371,thresholdY,606,thresholdY,aqua,2,0.85);
+mark(607,thresholdY-15,"c*",aqua);
+for(let i=0;i<56;i++){
+const a=14*i/56, b=14*(i+1)/56;
+line(370+16*a,260-200*exp(-0.02*a),370+16*b,260-200*exp(-0.02*b),blue,2,0.35);
+const aa=days*i/56, bb=days*(i+1)/56;
+line(370+16*aa,260-200*exp(-0.02*aa),370+16*bb,260-200*exp(-0.02*bb),gold,3,1);
+}
+dash(px,py,px,260,gold,1,0.65);
+dash(370,py,px,py,gold,1,0.45);
+line(px,py,microX,py,aqua,3,0.9);
+arrow(microX,py,microX,microY,red,2,0.9);
+line(px,py,microX,microY,ink,2,0.9);
+ring(370,60,5,ink,2,0.8);
+ring(370+16*deadline,thresholdY,7,aqua,2,0.8);
+dot(px,py,5,gold);
+ring(px,py,10,gold,1,0.35);
+meter("活性含量",concentration,2,"mmol/L",blue);
+meter("储存时间",days,1,"天",gold);

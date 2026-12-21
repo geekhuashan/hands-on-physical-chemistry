@@ -1,0 +1,36 @@
+产物为什么要除以入射数？
+延长照射
+左盘蓝点累计所有入射光子 Nᵢₙ，右盘金点累计检测到的产物 Nₚ，每点代表 10¹⁵ 个。照到十秒，二百份入射光子分到十份产物，十除以二百就是零点零五。摊这笔账时，穿出小池的光子也算在分母里。
+===画面===
+const s=lerp(5,10,t)
+const nin=20*s
+const np=s
+frame(34,69,244,147,muted,2,0.65,12)
+box(38,73,236,139,blue,0.06,10)
+frame(466,99,138,91,muted,2,0.65,12)
+box(470,103,130,83,gold,0.09,10)
+for(let i=0;i<100;i++){
+const row=floor(i/10)
+const col=i-10*row
+const x=53+21*col
+const y=89+12*row
+dot(x,y,3.4,blue,clip(nin-2*i))
+dot(x+8,y,3.4,blue,clip(nin-2*i-1))
+}
+box(319,84,82,116,aqua,0.13,7)
+frame(319,84,82,116,muted,2,0.8,7)
+line(325,101,395,101,aqua,2,0.7)
+arrow(281,135,437,135,blue,2,0.72)
+arrow(281,152,365,152,gold,2,0.78)
+dot(366,152,4,gold)
+arrow(385,182,461,182,gold,2,0.78)
+for(let i=0;i<10;i++){
+const row=floor(i/5)
+const col=i-5*row
+dot(491+22*col,132+25*row,5,gold,clip(np-i))
+}
+mark(155,43,"Nᵢₙ",ink)
+mark(534,73,"Nₚ",ink)
+mark(358,235,"Φᵢₙ",ink)
+meter("入射光子",nin,0,"×10¹⁵ 个",blue)
+meter("净产物",np,1,"×10¹⁵ 个",gold)

@@ -1,0 +1,32 @@
+速率更大，分子就更常见吗？
+扫过速率峰
+在300开尔文时，外框宽度与速率平方成正比，蓝色占框高度的比例是指数衰减因子。速率从每秒200米增至400米，框宽变为四倍，蓝色约占框高四成。蓝面积在约每秒422米时最大，之后才缩小。
+===画面===
+const m=4.65*pow(10,-26)
+const thermal=4.14*pow(10,-21)
+const v=200+450*t
+const q=m*v*v/(2*thermal)
+const g=exp(-q)
+const x=93
+const y=55
+const h=178
+const w=194*q
+const cut=y+h*(1-g)
+box(x,y,w,h,red,0.10)
+box(x,cut,w,y+h-cut,blue,0.31)
+for(let i=1;i<10;i++){
+const xg=x+w*i/10
+line(xg,y,xg,cut,red,1,0.25)
+line(xg,cut,xg,y+h,blue,1,0.28)
+}
+frame(x,y,w,h,muted,2)
+line(x,cut,x+w,cut,blue,2.5)
+line(x,251,x+w,251,muted,1.5)
+line(x,246,x,256,muted,1.5)
+line(x+w,246,x+w,256,muted,1.5)
+mark(x+w/2,272,"v²",ink)
+line(x-15,cut,x-15,y+h,blue,1.5)
+line(x-21,cut,x-10,cut,blue,1.5)
+line(x-21,y+h,x-10,y+h,blue,1.5)
+meter("速率",v,0,"m/s",blue)
+meter("衰减因子",g,2,"1",blue)

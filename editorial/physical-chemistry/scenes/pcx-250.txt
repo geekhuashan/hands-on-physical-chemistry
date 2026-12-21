@@ -1,0 +1,80 @@
+长出五十多克洗涤碱，里面有多少水？
+水20.0摩尔
+水8.00摩尔
+杯底长晶|拖动滑条看杯底晶体长大，青色液面往下落，每收一摩尔盐便同时收进十摩尔水。|n_A^L=1.00\,\mathrm{mol}-\xi,\ n_W^L=n_{W,0}-10\xi
+母液配比|用扣完的剩盐除以剩水，沿右图金点往右看，母液盐水比可能下降也可能上升。|R=\frac{1.00\,\mathrm{mol}-\xi}{n_{W,0}-10\xi}
+两笔增重|拖到析出零点二摩尔，左侧读到三十六克结晶水，再把它与盐的质量相加便得晶重。|m=(106+10\times18.0)\,\mathrm{g\,mol^{-1}}\xi,\quad m(0.200\,\mathrm{mol})=57.2\,\mathrm{g}
+假设只有十水碳酸钠析出且无蒸发、加料或取样，液面为示意，终点晶体里有三十六克结晶水。
+杯底长晶
+母液盐水比
+推动晶体生长
+===画面===
+const u=ease(t,0,0.94), xi=0.2*u, water0=k===0?20:8, water=water0-10*xi, ratio=(1-xi)/water;
+const bottom=246, liquid=bottom-8*water, initial=bottom-8*water0;
+const size=pow(u,1/3), cx=157, cy=bottom-44*size, rx=63*size, ry=22*size, depth=22*size;
+const gx=391, gy=247, graphW=202, graphH=178, low=k===0?0.041:0.120;
+const yScale=graphH/(k===0?0.014:0.018), r0=1/water0, rEnd=0.8/(water0-2);
+const px=gx+graphW*u, py=gy-(ratio-low)*yScale, y0=gy-(r0-low)*yScale, yEnd=gy-(rEnd-low)*yScale;
+frame(24,22,266,248,faint,1,0.55,18);
+frame(350,22,266,248,faint,1,0.55,18);
+box(63,49,188,202,faint,0.24,13);
+box(66,liquid,182,bottom-liquid,aqua,0.17,9);
+oval(157,bottom-3,87,9,aqua,0.10);
+dash(67,initial,247,initial,muted,1,0.55);
+oval(157,liquid,90,5,aqua,0.23);
+line(68,liquid,246,liquid,aqua,2,0.85);
+line(63,50,63,234,muted,2,0.9);
+line(251,50,251,234,muted,2,0.9);
+arc(78,234,15,0.5*pi,pi,muted,2,0.9);
+arc(236,234,15,0,0.5*pi,muted,2,0.9);
+line(78,249,236,249,muted,2,0.9);
+oval(157,50,94,10,faint,0.32);
+arc(157,50,1,0,2*pi,faint,1,0.15);
+line(55,50,75,50,ink,2,0.65);
+line(239,50,259,50,ink,2,0.65);
+for(let i=0;i<10;i++){
+const tickY=70+16*i;
+line(235-6*(i%2),tickY,247,tickY,muted,1,0.50);
+}
+if(u>0){
+for(let j=0;j<24;j++){
+const f=(j+0.5)/24, yy=cy-ry+(2*ry+depth)*f;
+const left=cx-rx*clip((yy-cy+ry)/ry)+rx*clip((yy-cy-depth)/ry);
+const right=2*cx-left;
+line(left,yy,cx,yy,blue,2.5,0.67);
+line(cx,yy,right,yy,violet,2.5,0.66);
+}
+line(cx-rx,cy,cx,cy+ry,ink,1.6,0.85);
+line(cx,cy+ry,cx+rx,cy,ink,1.6,0.85);
+line(cx-rx,cy,cx,cy-ry,aqua,1.6,0.9);
+line(cx,cy-ry,cx+rx,cy,aqua,1.6,0.9);
+line(cx,cy+ry,cx,cy+ry+depth,ink,1.4,0.65);
+line(cx-rx,cy+depth,cx,cy+ry+depth,blue,2);
+line(cx,cy+ry+depth,cx+rx,cy+depth,violet,2);
+line(cx-rx,cy,cx-rx,cy+depth,blue,2);
+line(cx+rx,cy,cx+rx,cy+depth,violet,2);
+arrow(156,liquid+12,156,cy-ry-5,aqua,2,0.65);
+}
+for(let h=1;h<5;h++){
+line(gx,gy-graphH*h/5,593,gy-graphH*h/5,faint,1,0.65);
+}
+arrow(gx,gy,605,gy,muted,1.5);
+arrow(gx,gy,gx,57,muted,1.5);
+mark(374,55,"R",ink);
+mark(600,260,"ξ",ink);
+dash(gx,y0,593,y0,muted,1,0.65);
+for(let s=0;s<42;s++){
+const a=s/42, b=(s+1)/42, c=min(b,max(a,u));
+const ra=(1-0.2*a)/(water0-2*a), rb=(1-0.2*b)/(water0-2*b), rc=(1-0.2*c)/(water0-2*c);
+line(gx+graphW*a,gy-(ra-low)*yScale,gx+graphW*b,gy-(rb-low)*yScale,blue,2,0.35);
+if(c>a){
+line(gx+graphW*a,gy-(ra-low)*yScale,gx+graphW*c,gy-(rc-low)*yScale,aqua,3,0.95);
+}
+}
+ring(593,yEnd,4,blue,1.5,0.85);
+dot(gx,y0,3,ink,0.85);
+dash(px,py,px,gy,gold,1,0.65);
+dash(gx,py,px,py,gold,1,0.55);
+dot(px,py,5,gold);
+meter("结晶水",180*xi,1,"g",blue);
+meter("盐水比",ratio,4,"mol/mol",aqua);

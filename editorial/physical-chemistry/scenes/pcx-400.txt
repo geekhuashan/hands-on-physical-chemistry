@@ -1,0 +1,73 @@
+多撒一点盐，活度会偏开多少？
+浓度0.1
+浓度0.01
+盐入水|拖动时盐粒从勺口落入水中，蓝绿离子逐渐显现，左侧读数随加入量增大。|I=m
+留出距离|右侧蓝线沿有限尺寸基准下弯，金点随加盐右移，先算同一浓度的基准值。|\lg\gamma_0=-\frac{0.509\sqrt I}{1+\sqrt I}
+乘回活度|金点沿修正曲线前进，与蓝线的竖直间距逐渐增大，再把对数差还原成乘数。|\gamma_\pm=\gamma_0\,10^{0.10I}
+假设一价盐完全解离，采用正文二十五摄氏度教学参数，离子为放大示意，浓度达0.1摩尔每千克时活度因子约0.772。
+盐勺与盐水
+对数活度曲线
+慢慢撒入盐
+===画面===
+const u=ease(t,0,0.9), im=k===0?0.1:0.01, conc=im*u;
+const root=sqrt(conc), base=-0.509*root/(1+root), corr=base+0.10*conc;
+const gamma=pow(10,corr), gx=380+220*conc/0.1, gy=65-1300*corr, by=65-1300*base;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(51,139,212,119,blue,0.12,12);
+oval(157,139,106,9,aqua,0.16);
+line(48,104,48,251,ink,3);
+line(266,104,266,251,ink,3);
+arc(62,251,14,pi/2,pi,ink,3);
+arc(252,251,14,0,pi/2,ink,3);
+line(62,265,252,265,ink,3);
+line(51,139,263,139,aqua,2,0.75);
+for(let i=0;i<5;i++){
+line(249,159+20*i,260,159+20*i,muted,1);
+}
+const sx=140+8*sin(pi*u), sy=69+5*u;
+line(47,40,sx-22,sy-5,muted,8);
+oval(sx,sy,29,10,ink,0.9);
+oval(sx,sy-2,23,6,muted,1);
+for(let i=0;i<6;i++){
+const p=clip(1.4*u-0.065*i), px=sx+8*sin(i*2.4)+19*p, py=sy-4+89*p;
+box(px-2,py-2,4,4,ink,(1-p)*(0.5+0.5*u),1);
+}
+arrow(184,89,184,123,gold,2,0.35+0.65*u);
+for(let i=0;i<16;i++){
+const col=i%4, row=floor(i/4), phase=i*2.399;
+const px=83+48*col+(4+5*u)*sin(phase+6*u), py=164+25*row+5*cos(phase+7*u);
+const visibility=0.10+0.90*clip(u*(k===0?2:1)-i*(k===0?0.045:0.06));
+dot(px,py,7,i%2===0?blue:aqua,visibility);
+line(px-3,py,px+3,py,ink,1.5,visibility);
+if(i%2===0){
+line(px,py-3,px,py+3,ink,1.5,visibility);
+}
+}
+ring(83+9*sin(6*u),164+5*cos(7*u),17,violet,1.5,0.45);
+line(380,65,600,65,faint,1);
+for(let i=0;i<4;i++){
+line(380,110+45*i,600,110+45*i,faint,1);
+}
+arrow(380,253,380,43,muted,2);
+arrow(373,65,607,65,muted,2);
+mark(604,88,"I",ink);
+mark(370,30,"lgγ",ink);
+for(let i=0;i<80;i++){
+const a=0.1*i/80, b=0.1*(i+1)/80;
+const ya=-0.509*sqrt(a)/(1+sqrt(a)), yb=-0.509*sqrt(b)/(1+sqrt(b));
+line(380+2200*a,65-1300*ya,380+2200*b,65-1300*yb,blue,2,0.45);
+line(380+2200*a,65-1300*(ya+0.10*a),380+2200*b,65-1300*(yb+0.10*b),gold,2,0.2);
+const ca=min(a,conc), cb=min(b,conc);
+const va=-0.509*sqrt(ca)/(1+sqrt(ca))+0.10*ca, vb=-0.509*sqrt(cb)/(1+sqrt(cb))+0.10*cb;
+line(380+2200*ca,65-1300*va,380+2200*cb,65-1300*vb,gold,3,0.95);
+}
+dash(gx,65,gx,by,muted,1,0.65);
+dash(380,gy,gx,gy,muted,1,0.6);
+line(gx,gy,gx,by,violet,4);
+ring(380,65,5,ink,1.5);
+dot(gx,by,4,blue);
+dot(gx,gy,5,gold);
+ring(gx,gy,9,gold,1,0.4);
+meter("离子强度",conc,3,"mol/kg",blue);
+meter("活度因子",gamma,3,"",gold);

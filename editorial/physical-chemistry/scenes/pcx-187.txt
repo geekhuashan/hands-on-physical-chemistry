@@ -1,0 +1,76 @@
+同样两杯液体为何放热不同？
+起温300 K
+起温310 K
+抽开隔板|看左杯隔板上提，两色液体逐渐混匀，金色液柱相对初始虚线升高。|G^E/T=R\sum_i n_i\ln\gamma_i
+追踪斜率|看右侧亮点沿曲线向起温移动，金色切线的坡度给出两组分加权斜率。|s=\sum_i n_i\partial_T\ln\gamma_i
+换算放热|将起温处斜率乘以负的气体常数与温度平方得到混合焓，取其相反数，左侧累计放热读数停在终值。|H^E=-RT^2s
+恒压下水醇各一摩尔，曲线为假设示意，300 K终值约放热748 J；另假设总热容500 J/K，液柱示意温升。
+带盖混合杯
+温度与加权斜率
+抽板并搅匀
+===画面===
+const u=ease(t,0,0.9), q=ease(t,0.02,0.86), T0=k===0?300:310, a=log(2)/10;
+const T=T0-2+2*u, s=0.001*exp(-a*(T-300)), s0=0.001*exp(-a*(T0-300));
+const heat=8.314*T0*T0*s0*q, rise=heat/500, px=392+188*(T-(T0-2))/4;
+const f=0.001/a*(1-exp(-a*(T-300))), f0=0.001/a*(1-exp(-a*(T0-300)));
+const py=150-42000*(f-f0), lift=64*ease(t,0.02,0.42);
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(57,91,192,163,faint,0.15,13);
+box(64,139,178,108,blue,0.12,7);
+box(64,139,89*(1-q),108,blue,0.22,3);
+box(153+89*q,139,89*(1-q),108,aqua,0.22,3);
+line(65,139,241,139,aqua,2,0.7);
+frame(57,91,192,163,muted,3,1,13);
+box(49,83,208,12,muted,1,5);
+frame(49,83,208,12,ink,1,0.7,5);
+line(153,105-lift,153,242-lift,ink,5,1-q);
+box(141,99-lift,24,7,ink,1-q,3);
+line(72,261,235,261,muted,4);
+for(let i=0;i<6;i++){
+line(60,116+22*i,69,116+22*i,muted,1);
+}
+for(let i=0;i<24;i++){
+const side=i<12?0:1, j=i-side*12, startX=77+side*91+(j%3)*24, startY=155+floor(j/3)*23;
+const endX=79+(i%6)*29, endY=155+floor(i/6)*23;
+const wob=sin(i*2.1+u*12)*7*q*(1-0.65*q);
+dot(lerp(startX,endX,q)+wob,lerp(startY,endY,q)+cos(i+u*10)*5*q,4,side===0?blue:aqua,0.95);
+}
+arc(152,190,34,0.2+u*9,2.1+u*9,gold,2,0.65*q);
+arrow(180+cos(u*9)*4,180,177,192,gold,2,0.65*q);
+box(218,105,12,115,faint,1,6);
+frame(218,105,12,115,ink,2,0.8,6);
+dot(224,224,11,ink,0.9);
+dot(224,224,7,gold);
+box(222,194-32*rise,4,30+32*rise,gold,1,2);
+dash(207,194,238,194,muted,1,0.9);
+for(let i=0;i<7;i++){
+line(232,115+i*15,238,115+i*15,muted,1,0.8);
+}
+arrow(273,153,273,108,gold,2,ease(t,0.05,0.4)*(1-ease(t,0.55,0.85)));
+line(379,241,599,241,muted,2);
+arrow(392,252,392,49,muted,2);
+arrow(379,241,602,241,muted,2);
+mark(602,264,"T",ink);
+mark(372,36,"Σ nᵢ ln γᵢ (mol)",ink);
+for(let i=0;i<5;i++){
+line(392+47*i,62,392+47*i,240,faint,1,0.45);
+line(393,78+38*i,583,78+38*i,faint,1,0.45);
+}
+for(let i=0;i<64;i++){
+const ta=T0-2+4*i/64, tb=T0-2+4*(i+1)/64;
+const fa=0.001/a*(1-exp(-a*(ta-300))), fb=0.001/a*(1-exp(-a*(tb-300)));
+line(392+188*i/64,150-42000*(fa-f0),392+188*(i+1)/64,150-42000*(fb-f0),blue,3,0.8);
+if(tb<=T){
+line(392+188*i/64,150-42000*(fa-f0),392+188*(i+1)/64,150-42000*(fb-f0),aqua,4);
+}
+}
+dash(px,py,px,241,gold,1,0.7);
+dash(392,py,px,py,gold,1,0.6);
+line(px-22,py+22*42000*s/47,px+22,py-22*42000*s/47,gold,3);
+line(px,py,px+22,py,gold,1,0.8);
+line(px+22,py,px+22,py-22*42000*s/47,gold,1,0.8);
+ring(392,150-42000*(0.001/a*(1-exp(-a*(T0-2-300)))-f0),5,muted,2);
+dot(px,py,6,gold);
+meter("累计放热",heat,0,"J",gold);
+meter("加权斜率",1000*s,3,"mmol/K",aqua);

@@ -1,0 +1,34 @@
+温度比为什么要平方？
+升高热端温度
+用几何示意把外方框的边长记作1，青色方块的横边和竖边都按T꜀/Tₕ缩短，面积比就要把这个温度比乘两次。这个面积比代表rₕ/r꜀。热端从303升到313开尔文，红色露出更多，比值从约0.935降到0.876。
+===画面===
+const Th = lerp(303,313,t)
+const Tc = 293
+const q = Tc/Th
+const ratio = q*q
+const s = 206*q
+const x = 184
+const y = 241
+const edge = x+s
+const top = y-s
+box(x,35,206,206,red,0.28)
+box(x,top,s,s,aqua,0.56)
+frame(x,35,206,206,ink,2)
+frame(x,top,s,s,aqua,3)
+line(x,250,x,270,muted,1)
+line(edge,250,edge,270,muted,1)
+line(x,258,edge,258,gold,2)
+mark(x+s/2,278,"q",gold)
+line(153,top,174,top,muted,1)
+line(153,y,174,y,muted,1)
+line(163,top,163,y,gold,2)
+mark(140,(top+y)/2,"q",gold)
+line(402,35,425,35,muted,1)
+line(402,241,425,241,muted,1)
+line(415,35,415,241,muted,2)
+mark(437,138,"1",ink)
+mark(x+s/2,(top+y)/2,"rₕ",ink)
+line(390,47,453,47,muted,1)
+mark(479,47,"r꜀",ink)
+meter("热端温度",Th,1,"K",gold)
+meter("组成比之比",ratio,3,"1",aqua)

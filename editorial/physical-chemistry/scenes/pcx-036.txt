@@ -1,0 +1,73 @@
+抬起胶带，拉力会掉多快？
+间距0.60纳米
+间距1.20纳米
+抬开胶带|盯住胶层和玻璃上同一竖线的两个亮点，胶带抬起时，亮点之间的距离逐渐增大。|U=4\epsilon[(\sigma/r)^{12}-(\sigma/r)^6]
+翻转力向|金点沿蓝线越过谷底，金色切线由下坡变上坡，左侧的力箭头随即从向上推改为向下拉。|F_r=-\frac{dU}{dr},\quad r_*=2^{1/6}\sigma
+读出拉力|把终点间距除进二十四倍的能量参数，再乘两项幂的差，右侧负读数给出向内拉的力。|F_r=\frac{24\epsilon}{r}[2(\sigma/r)^{12}-(\sigma/r)^6]
+假设单对粒子的长度参数为零点三零纳米，胶层间隙已放大示意，中心距零点六零纳米时拉力约为零点六一皮牛。
+胶带与玻璃
+势能曲线
+慢慢抬起胶带
+===画面===
+const sigma=0.30, end=k===0?0.60:1.20, start=0.30;
+const eq=sigma*pow(2,1/6), r=start+(eq-start)*ease(t,0,0.32)+(end-eq)*ease(t,0.32,0.92);
+const q=pow(sigma/r,6), energy=4*(q*q-q), force=24/r*(2*q*q-q);
+const glassY=222, tapeY=glassY-102*r, topY=tapeY-22;
+const baseX=373, endX=595, zeroY=101, scaleY=117, span=end-start;
+const pointX=baseX+(endX-baseX)*(r-start)/span, pointY=zeroY-scaleY*energy;
+const eqX=baseX+(endX-baseX)*(eq-start)/span, eqY=zeroY+scaleY;
+const slope=scaleY*force*span/(endX-baseX), reach=18/sqrt(1+slope*slope);
+box(30,229,252,34,blue,0.17,5);
+frame(30,229,252,34,aqua,1.4,0.63,5);
+line(33,229,279,229,aqua,3,0.82);
+line(41,257,269,257,blue,1,0.50);
+for(let i=0;i<7;i++){
+const hatch=43+i*34;
+line(hatch,249,hatch+10,238,aqua,1,0.20);
+}
+box(46,topY,218,14,blue,0.32,6);
+frame(46,topY,218,14,blue,2,0.92,6);
+line(53,topY+4,254,topY+4,ink,1,0.54);
+box(49,tapeY-9,211,9,violet,0.30,4);
+line(53,tapeY-1,256,tapeY-1,violet,2,0.83);
+dash(73,glassY-102*start,108,glassY-102*start,muted,1,0.65);
+dash(146,tapeY,146,glassY,aqua,1,0.45);
+line(116,tapeY,116,glassY,gold,1.4,0.80);
+line(111,tapeY,121,tapeY,gold,1.4,0.80);
+line(111,glassY,121,glassY,gold,1.4,0.80);
+mark(101,(tapeY+glassY)/2,"r",ink);
+ring(146,tapeY,10,violet,1,0.48);
+ring(146,glassY,10,aqua,1,0.48);
+dot(146,tapeY,5,gold);
+dot(146,glassY,5,aqua);
+const arrowSize=10+13*clip(log(1+abs(force))/3);
+if(abs(force)>0.00001){
+arrow(185,tapeY,185,tapeY-sign(force)*arrowSize,force>0?red:aqua,2,0.86);
+}
+for(let i=0;i<5;i++){
+const gridY=62+i*39;
+line(365,gridY,609,gridY,faint,1,0.36);
+}
+arrow(365,257,365,37,muted,1.5);
+arrow(365,zeroY,613,zeroY,muted,1.5);
+mark(377,32,"U",ink);
+mark(611,121,"r",ink);
+dash(eqX,zeroY,eqX,eqY,violet,1,0.64);
+dash(365,eqY,eqX,eqY,violet,1,0.64);
+for(let i=0;i<72;i++){
+const a=i/72, b=(i+1)/72, qa=pow(sigma/(start+span*a),6), qb=pow(sigma/(start+span*b),6);
+line(baseX+(endX-baseX)*a,zeroY-scaleY*4*(qa*qa-qa),baseX+(endX-baseX)*b,zeroY-scaleY*4*(qb*qb-qb),blue,2,0.65);
+}
+for(let i=0;i<72;i++){
+const a=i/72, b=(i+1)/72, qa=pow(sigma/(start+(r-start)*a),6), qb=pow(sigma/(start+(r-start)*b),6);
+line(lerp(baseX,pointX,a),zeroY-scaleY*4*(qa*qa-qa),lerp(baseX,pointX,b),zeroY-scaleY*4*(qb*qb-qb),aqua,2.4,0.86);
+}
+ring(baseX,zeroY,3,muted,1.3,0.9);
+ring(eqX,eqY,4,violet,1.6,0.95);
+const leftReach=min(reach,pointX-367), rightReach=min(reach,614-pointX);
+dash(pointX,zeroY,pointX,pointY,gold,1,0.58);
+line(pointX-leftReach,pointY-slope*leftReach,pointX+rightReach,pointY+slope*rightReach,gold,1.6,0.95);
+ring(pointX,pointY,9,gold,1.3,0.48);
+dot(pointX,pointY,4.5,gold);
+meter("中心距",r,3,"nm",blue);
+meter("作用力",force,k===0?2:4,"pN",blue);

@@ -1,0 +1,26 @@
+峰降低，机会为何猛增？
+降低能量峰高
+蓝色圆盘代表全部相遇，金色扇区的面积占比表示模型估算的聚集速率比。峰高从十倍热能降到二点九四倍时，这个比值随负指数迅速增大，约从万分之零点四五升到百分之五点三。扇区太窄时可看读数。
+===画面===
+const q=10-7.06*t;
+const p=exp(-q);
+const cx=320;
+const cy=150;
+const r=108;
+const start=-pi/2;
+const angle=2*pi*p;
+const end=start+angle;
+oval(cx,cy,r,r,blue,0.12);
+for(let i=0;i<100;i++){
+const a=start+angle*(i+0.5)/100;
+line(cx,cy,cx+r*cos(a),cy+r*sin(a),gold,r*angle/100);
+}
+ring(cx,cy,r,blue,2);
+arc(cx,cy,r,start,end,gold,2);
+dash(cx-r,cy,cx,cy,faint,1);
+dash(cx,cy,cx,cy+r,faint,1);
+dot(cx,cy,3,ink);
+mark(466,145,"e⁻ˣ",gold);
+mark(466,184,"x",ink);
+meter("峰高热能比",q,2,"",gold);
+meter("速率比",p,6,"",gold);

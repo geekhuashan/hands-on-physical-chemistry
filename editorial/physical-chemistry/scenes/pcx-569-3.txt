@@ -1,0 +1,33 @@
+除出约一，怎么变成两倍多？
+拉大放热差
+底部红线是门槛降幅，灰刻线标出 RT。红线拉到 2.5 时刚超过刻线，除以约 2.48 得到横轴上的 x≈1.01，单位约掉。沿金色虚线找到曲线上的点，纵轴读出的 eˣ 就约是 2.74。
+===画面===
+const rt = 0.008314*298
+const drop = 0.25*10*t
+const exponent = drop/rt
+const ratio = exp(exponent)
+const pointX = 90 + 360*exponent
+const pointY = 209 - 69*(ratio - 1)
+line(90,221,565,221,muted,2)
+line(90,221,90,42,muted,2)
+dash(90,209,561,209,faint,1)
+dash(450,221,450,52,faint,2)
+mark(582,221,"x",ink)
+mark(93,28,"k₂/k₁",ink)
+mark(66,209,"1",muted)
+for(let i=0;i<40;i++){
+const left = 1.16*i/40
+const right = 1.16*(i+1)/40
+line(90 + 360*left,209 - 69*(exp(left) - 1),90 + 360*right,209 - 69*(exp(right) - 1),aqua,3)
+}
+dash(pointX,221,pointX,pointY,gold,2)
+dash(90,pointY,pointX,pointY,gold,2)
+dot(pointX,pointY,6,gold)
+mark(528,74,"eˣ",aqua)
+line(90,255,450,255,muted,2)
+line(450,246,450,264,muted,2)
+line(90,255,pointX,255,red,4)
+dot(pointX,255,4,red)
+mark(450,281,"RT",muted)
+meter("门槛降幅",drop,2,"kJ/mol",red)
+meter("速率常数比",ratio,2,"倍",gold)

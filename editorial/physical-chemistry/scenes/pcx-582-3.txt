@@ -1,0 +1,36 @@
+为什么先乘K，再乘出口？
+减少剩余存量
+这里用预平衡近似作示意，蓝色A与紫色I共用浓度刻度，紫色高度总是蓝色的0.10倍。A从每升10降到5毫摩尔，I便从1降到0.5。再经过固定的k₂出口，产物速率也减半，这就是连续乘K和k₂。
+===画面===
+const ca=10-5*t;
+const ci=0.10*ca;
+const rp=0.020*ci;
+const ya=240-16*ca;
+const yi=240-16*ci;
+line(83,64,83,240,faint,1);
+line(83,240,408,240,faint,1);
+for(let i=0;i<6;i++){
+dash(83,240-32*i,408,240-32*i,faint,1);
+}
+line(108,66,108,240,muted,2);
+line(108,240,238,240,muted,2);
+line(238,240,238,66,muted,2);
+line(278,66,278,240,muted,2);
+line(278,240,408,240,muted,2);
+line(408,240,408,66,muted,2);
+box(112,ya,122,240-ya,blue,0.25);
+box(282,yi,122,240-yi,violet,0.55);
+line(112,ya,234,ya,blue,3);
+line(282,yi,404,yi,violet,3);
+arrow(236,113,280,113,muted,2);
+line(408,232,467,232,muted,3);
+frame(467,220,16,24,muted,2,1,3);
+arrow(486,232,554,232,gold,2+180*rp);
+oval(565,232,15,10,gold,0.2);
+mark(172,40,"A",blue);
+mark(342,40,"I",violet);
+mark(258,79,"K",ink);
+mark(475,190,"k₂",ink);
+mark(565,190,"P",gold);
+meter("中间体浓度",ci,2,"mmol L⁻¹",violet);
+meter("产物速率",rp,3,"mmol L⁻¹ s⁻¹",gold);

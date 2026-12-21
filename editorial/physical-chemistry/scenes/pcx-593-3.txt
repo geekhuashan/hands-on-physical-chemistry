@@ -1,0 +1,37 @@
+指前因子里的e从哪来？
+补回衰减指数
+红箭头向左扣去焓项q＝ΔH‡/RT，得到k。金点从k向右补回同样长的一段，抵消焓项，再走紫色的一格。最后这一格来自RT除以RT，指数加一就使当前因子再乘e，抵达A。
+===画面===
+const temperature = 298
+const gas = 8.314
+const heatExponent = 60000/(gas*temperature)
+const addedExponent = t*(heatExponent + 1)
+const logRate = log(1.380649e-23*temperature/6.62607015e-34) - 40/gas - heatExponent
+const startX = 70
+const scaleX = 19
+const gateX = startX + scaleX*heatExponent
+const endX = gateX + scaleX
+const cursorX = startX + scaleX*addedExponent
+const returnX = min(cursorX,gateX)
+line(startX,100,startX,205,muted,2)
+dash(gateX,100,gateX,218,muted,2)
+line(endX,205,endX,245,violet,2)
+arrow(gateX,100,startX,100,red,4)
+line(startX,205,gateX,205,faint,4)
+line(gateX,205,endX,205,violet,5)
+if(t>0){
+arrow(startX,205,returnX,205,gold,4)
+}
+if(cursorX>gateX){
+line(gateX,205,cursorX,205,gold,4)
+}
+line(startX,195,startX,215,muted,2)
+line(gateX,195,gateX,215,violet,2)
+line(endX,195,endX,215,violet,2)
+dot(cursorX,205,6,gold)
+mark(295,65,"−q",red)
+mark(70,247,"k",ink)
+mark(endX + 25,173,"+1",violet)
+mark(endX,260,"A",ink)
+meter("补回指数",addedExponent,2,"1",gold)
+meter("当前因子",exp(logRate + addedExponent),2,"s⁻¹",blue)

@@ -1,0 +1,69 @@
+尾气降温后，每摩尔会多放热吗？
+热容差＋20
+热容差−20
+管口降温|沿排气管看气团由金变蓝，温度读数下降，两种条件都从六百开尔文开始比较。|T:600\to300\,\mathrm K
+截取小段|右图亮点随温度向左移动，竖条逐段扫出面积，曲线在横轴哪侧决定修正方向。|d(\Delta_rH)=\Delta_rC_p\,dT
+合并账单|把扫过的面积换成千焦再加到负一百，热容差正负切换时，最终焓读数向相反方向变化。|\Delta_rH=-100+\Delta_rC_p(T-600)/1000
+假设三百至六百开尔文无相变，热容差恒为正或负二十焦每摩尔每开尔文，正值时终点读作负一百零六千焦每摩尔。
+冷却的排气管
+热容差的面积
+让尾气降温
+===画面===
+const u=ease(t,0,0.9),temp=600-300*u,cp=k===0?20:-20,enthalpy=-100+cp*(temp-600)/1000;
+const px=594-204*u,cy=150-cp*3,shade=k===0?aqua:violet;
+box(24,24,266,252,faint,0.16,16);
+box(34,76,195,120,muted,0.8,10);
+box(34,88,207,96,ink,0.14,6);
+box(34,98,207,76,faint,1,3);
+line(40,81,215,81,ink,2,0.45);
+line(40,191,215,191,ink,2,0.3);
+frame(215,86,26,100,muted,4,5);
+oval(240,136,10,46,muted);
+oval(240,136,6,36,faint);
+frame(56,61,28,15,muted,3,1,3);
+frame(164,61,28,15,muted,3,1,3);
+dash(43,136,224,136,muted,1,0.35);
+for(let i=0;i<12;i++){
+const gx=51+((i*37+u*53)%1);
+const phase=i*2.399,xx=55+((i*31+u*58)-floor((i*31+u*58)/166)*166),yy=111+49*(0.5+0.5*sin(phase+u*3));
+dot(xx,yy,4.5,blue,0.3+0.7*u);
+dot(xx,yy,4.5,gold,1-u);
+line(xx-7*(1-0.5*u),yy,xx-12*(1-0.5*u),yy,muted,1.4,0.6);
+}
+arrow(253,122,279,122,blue,2,0.4+0.5*u);
+arrow(253,150,279,150,blue,2,0.4+0.5*u);
+frame(58,215,185,29,muted,2,1,10);
+box(65,223,171,13,faint,1,6);
+box(65,223,171*(1-0.75*u),13,gold,0.9,6);
+dot(65+171*(1-0.75*u),229.5,7,blue);
+for(let i=0;i<7;i++){
+const tx=65+i*28.5;
+line(tx,248,tx,254,muted,1);
+}
+line(377,150,608,150,muted,2);
+arrow(382,252,382,38,muted,2);
+arrow(382,150,611,150,muted,2);
+mark(610,174,"T",ink);
+mark(366,32,"ΔC_p",ink);
+dash(390,57,390,247,faint,1);
+dash(594,57,594,247,faint,1);
+dash(386,90,604,90,faint,1);
+dash(386,210,604,210,faint,1);
+box(px,min(cy,150),max(0.01,594-px),60,shade,0.2);
+for(let i=0;i<24;i++){
+const sx=390+i*8.5;
+if(sx>=px){
+line(sx,150,sx,cy,shade,1,0.4);
+}
+}
+line(390,cy,594,cy,blue,3);
+ring(594,cy,5,ink,2,0.7);
+dash(px,cy,px,150,gold,1.5);
+box(px,min(cy,150),min(7,610-px),60,gold,0.3);
+dot(px,cy,6,gold);
+dot(px,150,4,gold);
+arrow(587,262,px,262,gold,2,0.9);
+line(390,257,390,267,muted,1);
+line(594,257,594,267,muted,1);
+meter("温度",temp,0,"K",blue);
+meter("反应焓",enthalpy,1,"kJ/mol",shade);

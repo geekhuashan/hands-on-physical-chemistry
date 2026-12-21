@@ -1,0 +1,33 @@
+占比降了，分压一定降吗？
+向瓶顶加空气
+紫点代表二氧化碳，青点代表空气。瓶顶体积和温度固定，暂不与液体交换。加空气时，表针随总压上升而转动，二氧化碳占比从一半降到四分之一，两者的乘积始终是100千帕。
+===画面===
+frame(90,55,460,190,ink,3,1,18);
+const p=200+200*t;
+const y=100/p;
+for(let i=0;i<8;i++){
+const x=130+(i%4)*112+12*sin(2*pi*t+i);
+const z=100+floor(i/4)*92+10*cos(2*pi*t+i);
+dot(x,z,7,violet);
+}
+for(let i=0;i<8;i++){
+const x=155+(i%4)*109+10*cos(2*pi*t+i);
+const z=125+floor(i/4)*85+8*sin(2*pi*t+i);
+dot(x,z,6,aqua);
+}
+for(let i=0;i<16;i++){
+const x=117+(i%8)*55+7*sin(2*pi*t+i);
+const z=151+floor(i/8)*70+7*cos(2*pi*t+i);
+dot(x,z,5,aqua,t);
+}
+line(550,143,578,143,ink,3);
+ring(590,143,12,ink,2);
+const angle=lerp(-3*pi/4,-pi/4,t);
+arrow(590,143,590+8*cos(angle),143+8*sin(angle),gold,2);
+arrow(42,171,82,171,aqua,3,t);
+arrow(42,195,82,195,aqua,3,t);
+mark(113,30,"p",ink);
+mark(302,30,"y",violet);
+mark(500,274,"yp",violet);
+meter("总绝对压",p,0,"千帕",aqua);
+meter("二氧化碳分压",y*p,0,"千帕",violet);

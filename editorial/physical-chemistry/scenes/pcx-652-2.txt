@@ -1,0 +1,34 @@
+窄片怎样拼出那个对数？
+推进浓度边界
+示意取 b、c 的数值均为1，蓝曲线表示权重 b−c/x。金色边界从 x*=1移到3，每片面积就是权重乘浓度小片宽。青色细片拼出的面积趋近 x−1−ln x，到3时约为0.901每分钟，正是 H 的上碟项。
+===画面===
+const z=1+2*t;
+const h=z-1-log(z);
+const left=90;
+const base=240;
+const sx=145;
+const sy=240;
+dash(235,base,235,55,faint,1)
+dash(90,80,565,80,faint,1)
+arrow(70,base,580,base,muted,2)
+arrow(90,260,90,35,muted,2)
+for(let i=0;i<40;i++){
+const u=1+(z-1)*i/40;
+const v=1+(z-1)*(i+1)/40;
+const w=1-1/((u+v)/2);
+box(left+sx*u,base-sy*w,max(0.1,sx*(v-u)),sy*w,aqua,0.35)
+line(left+sx*u,base-sy*w,left+sx*v,base-sy*w,aqua,1,0.8)
+}
+for(let i=0;i<60;i++){
+const u=0.85+2.35*i/60;
+const v=0.85+2.35*(i+1)/60;
+line(left+sx*u,base-sy*(1-1/u),left+sx*v,base-sy*(1-1/v),blue,3)
+}
+line(left+sx*z,base,left+sx*z,base-sy*(1-1/z),gold,3)
+dot(left+sx*z,base-sy*(1-1/z),5,gold)
+mark(592,240,"x",ink)
+mark(90,22,"w",ink)
+mark(235,270,"x*",muted)
+mark(62,80,"⅔",muted)
+meter("上碟浓度",z,2,"mmol·L⁻¹",gold)
+meter("上碟累积",h,3,"min⁻¹",aqua)

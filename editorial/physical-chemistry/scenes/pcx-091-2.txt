@@ -1,0 +1,32 @@
+两次停稳怎么读成同一个数？
+上推读数线
+蓝、紫细窗分别留着A杯和B杯测完后的柱高。把金线从基线往上推，读到22毫米时，它同时碰到两道柱顶。从同一条基线量起，两段一样长，所以θA和θB都取22毫米。
+===画面===
+const reading=22*t
+const base=246
+const top=70
+const cursor=base-8*reading
+box(159,58,112,198,blue,0.07,12)
+box(369,58,112,198,violet,0.07,12)
+frame(201,58,28,188,blue,2,0.8,12)
+frame(411,58,28,188,violet,2,0.8,12)
+line(215,base,215,top,blue,9)
+line(425,base,425,top,violet,9)
+line(201,top,229,top,blue,3)
+line(411,top,439,top,violet,3)
+dash(125,base,515,base,muted,2)
+dash(229,top,411,top,aqua,2)
+line(320,top,320,base,muted,2)
+for(let i=0;i<12;i++){
+const tickY=base-16*i
+const tickWidth=i==0||i==11?10:5
+line(320-tickWidth,tickY,320+tickWidth,tickY,muted,2)
+}
+line(133,cursor,507,cursor,gold,3)
+dot(133,cursor,5,gold)
+dot(507,cursor,5,gold)
+mark(215,38,"θA",blue)
+mark(425,38,"θB",violet)
+mark(320,268,"0",muted)
+meter("金线高度",reading,1,"mm",gold)
+meter("距柱顶",22-reading,1,"mm",blue)

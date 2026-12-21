@@ -1,0 +1,57 @@
+少扣1.40怎么变成四倍？
+调高右杯介电常数
+左杯固定在40，右杯从40调到80。液面一样高，青色深浅按产物浓度线性变化，圆点数按同一短时间内的相对产物量取整。中间曲线显示右杯与左杯的初始速率比。右杯调到80时，少扣的1.40是对数速率差，取指数后，右杯的初始速率约为左杯的4.1倍。
+===画面===
+const er=40+40*t
+const q=2.30707755e-28/(0.5e-9*1.380649e-23*298)
+const delta=q/40-q/er
+const ratio=exp(delta)
+oval(177,222,92,8,muted,0.13)
+oval(463,222,92,8,muted,0.13)
+for(let i=0;i<2;i++){
+const x=177+286*i
+const e=i==0?40:er
+const p=exp(-q/e)
+const count=round(5*exp(q/40-q/e))
+box(x-73,120,146,84,aqua,2.8*p,12)
+oval(x,121,73,10,aqua,2.8*p)
+line(x-73,121,x+73,121,aqua,2,0.85)
+for(let j=0;j<20;j++){
+if(j<count){
+const row=floor(j/5)
+const col=j-5*row
+dot(x-46+22*col+5*(row-2*floor(row/2)),192-16*row,3,blue,0.85)
+}
+}
+line(x-83,82,x-75,196,ink,2)
+arc(x-60,196,15,pi/2,pi,ink,2)
+line(x-60,211,x+60,211,ink,2)
+arc(x+60,196,15,0,pi/2,ink,2)
+line(x+75,196,x+83,82,ink,2)
+line(x-86,82,x+86,82,muted,2)
+line(x-70,141,x-66,181,blue,2,0.34)
+line(x+59,151,x+72,151,muted,1)
+line(x+57,175,x+70,175,muted,1)
+}
+dash(282,145,360,145,muted,1,0.65)
+arrow(282,157,367,157,muted,1.5)
+arrow(282,157,282,83,muted,1.5)
+for(let i=0;i<20;i++){
+const a=i/20
+const b=(i+1)/20
+const ra=exp(q/40-q/(40+40*a))
+const rb=exp(q/40-q/(40+40*b))
+line(282+78*a,145-17*(ra-1),282+78*b,145-17*(rb-1),blue,2)
+}
+dot(282+78*t,145-17*(ratio-1),4.5,gold)
+line(261,228,379,228,muted,1)
+ring(320,228,21,muted,2)
+line(314,201,326,201,muted,2)
+line(320,201,320,207,muted,2)
+line(320,228,330,221,gold,2)
+mark(177,52,"40",blue)
+mark(463,52,"εᵣ",aqua)
+mark(282,63,"R",muted)
+mark(365,177,"εᵣ",muted)
+meter("少扣热能比",delta,2,"无量纲",aqua)
+meter("右杯速率比",ratio,2,"倍",gold)

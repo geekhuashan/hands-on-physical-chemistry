@@ -1,0 +1,35 @@
+多厚时，两支箭头一样长？
+改变试算膜厚
+示意中，拖动滑条试不同的膜厚h。金箭头kɡ始终是每分钟0.60纳米，青箭头k𝑑h随蓝膜厚度增长。每多1纳米，消退速率就多0.20纳米每分钟，所以用0.60除以0.20，正好找到两箭一样长的3纳米。
+===画面===
+const h=1+4*t
+const kg=0.60
+const kd=0.20
+const loss=kd*h
+const base=225
+const top=base-21*h
+const steady=base-21*(kg/kd)
+const left=320-170*kg
+const right=320+170*loss
+box(72,225,488,30,muted,0.23,5)
+for(let i=0;i<16;i++){
+line(80+30*i,248,96+30*i,231,muted,1,0.38)
+}
+box(72,top,488,base-top,blue,0.24)
+line(72,base,560,base,ink,2)
+dash(55,steady,585,steady,muted,1.5)
+line(72,top,560,top,blue,3)
+line(574,top,574,base,blue,2)
+line(569,top,579,top,blue,2)
+line(569,base,579,base,blue,2)
+dash(218,62,218,98,muted,1)
+dash(422,62,422,98,muted,1)
+arrow(318,80,left,80,gold,4)
+arrow(322,80,right,80,aqua,4)
+dot(320,80,3,ink)
+mark(261,47,"kɡ",gold)
+mark(379,47,"k𝑑h",aqua)
+mark(600,steady,"h∗",muted)
+mark(600,238,"h",blue)
+meter("生成速率",kg,2,"纳米/分钟",gold)
+meter("消退速率",loss,2,"纳米/分钟",aqua)

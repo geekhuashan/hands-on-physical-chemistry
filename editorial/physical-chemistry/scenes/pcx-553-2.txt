@@ -1,0 +1,36 @@
+颜色稳住了，怎么还在褪色？
+调大稳态流量
+蓝、青两股的总宽表示进水带入染料的速率。青股随出水带走染料，余下的蓝股表示净流入，和红色褪色支路始终一样粗。流量调到每分钟一升时，两者均为每秒约零点零八三毫克。
+===画面===
+const q=1/(90-60*t)
+const c=10*q/(q+1/60)
+const out=q*c
+const loss=c/60
+const net=q*(10-c)
+const a=180*out
+const b=180*net
+const d=180*loss
+const top=135
+const seam=top+a
+const upper=top+a/2
+const lower=seam+b/2
+box(180,69,266,160,blue,0.08,14)
+box(180,96,266,133,red,0.24*c/10,11)
+frame(180,69,266,160,ink,3,14)
+line(190,96,436,96,muted,1,0.5)
+line(308,69,308,99,muted,3)
+line(294,99,322,99,muted,4)
+box(53,top,189,a,aqua,0.85)
+box(53,seam,189,b,blue,0.9)
+line(242,upper,563,upper,aqua,a,0.85)
+arrow(551,upper,584,upper,aqua,3)
+line(242,lower,309,lower,blue,b,0.9)
+line(309,lower,363,201,red,d,0.85)
+line(363,201,411,201,red,d,0.85)
+arrow(410,201,423,201,red,3)
+mark(102,104,"qc₀",ink)
+mark(550,105,"qc",aqua)
+mark(262,215,"Δ",blue)
+mark(378,256,"kVc",red)
+meter("净流入",net,3,"mg/s",blue)
+meter("褪色消耗",loss,3,"mg/s",red)

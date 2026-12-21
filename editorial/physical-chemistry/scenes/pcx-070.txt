@@ -1,0 +1,75 @@
+同温燃气压紧后焓会降多少？
+终压150千帕
+终压200千帕
+同温压缩|两筒各封一摩尔气并浸在同一恒温水槽里，右筒活塞下移，气柱随绝对压力升高而缩短。|V_m\simeq RT/p+B
+抵消理想项|摩尔体积减去温度乘定压体积斜率，理想项相消，图上红段和紫段依次向下标出剩余两项。|V_m-T(\partial_T V_m)_p\simeq B-TB'
+累加焓差|沿压力轴向右拖动，金点下方的导线扫出横向宽度，零线以下累积的矩形面积就是负焓差。|\Delta H_m\simeq(B-TB')\Delta p
+示意两筒在三百开尔文下各封一摩尔气，采用假设的低压维里系数，从一百压到一百五十千帕时焓降九点七五焦每摩尔。
+恒温双气筒
+压力与焓斜率
+下压活塞
+===画面===
+const u=ease(t,0,0.94), dp=(k===0?50:100)*u, p=100+dp;
+const temp=300, virial=-45, deriv=0.50, slope=virial-temp*deriv;
+const v0=8.314*temp/100+virial/1000, v=8.314*temp/p+virial/1000;
+const base=240, leftFace=100, rightFace=base-(base-leftFace)*v/v0;
+const x0=391, x=x0+dp*1.94, y0=76, scale=0.76, yB=y0-virial*scale, yS=y0-slope*scale;
+const explain=ease(t,0.27,0.43)*(1-0.55*ease(t,0.65,0.82));
+box(28,111,260,157,blue,0.08,14);
+box(31,135,254,130,aqua,0.09,10);
+frame(28,111,260,157,muted,1.5,0.7,14);
+line(30,135,54,135,aqua,1.5,0.63);
+line(132,135,179,135,aqua,1.5,0.63);
+line(257,135,286,135,aqua,1.5,0.63);
+line(43,42,268,42,muted,2,0.9);
+box(53,56,80,187,blue,0.08,8);
+box(178,56,80,187,blue,0.08,8);
+box(57,leftFace,72,base-leftFace,blue,0.19,4);
+box(182,rightFace,72,base-rightFace,aqua,0.22,4);
+for(let i=0;i<15;i++){
+const px=12+(i%3)*24+3*sin(i*2.4+t*11), f=(floor(i/3)+0.52+0.12*cos(i*1.8+t*13))/5;
+dot(57+px,leftFace+f*(base-leftFace),2.7,blue,0.88);
+dot(182+px,rightFace+f*(base-rightFace),2.7,aqua,0.94);
+}
+frame(53,56,80,187,muted,2,0.95,8);
+frame(178,56,80,187,muted,2,0.95,8);
+for(let i=0;i<10;i++){
+const tick=66+i*18, length=i%2===0?8:4;
+line(132,tick,132-length,tick,muted,1,0.72);
+line(257,tick,257-length,tick,muted,1,0.72);
+}
+dash(133,leftFace,178,leftFace,blue,1.2,0.64);
+dash(183,leftFace,253,leftFace,blue,1.1,0.58);
+line(93,43,93,leftFace-8,muted,6);
+line(218,43,218,rightFace-8,muted,6);
+box(55,leftFace-10,76,10,blue,1,3);
+box(180,rightFace-10,76,10,gold,1,3);
+arrow(271,rightFace-29,271,rightFace-5,gold,2,0.9);
+line(320,29,320,271,faint,1,0.65);
+for(let i=0;i<5;i++){
+const gridX=x0+i*48.5;
+line(gridX,y0,gridX,250,faint,1,0.42);
+}
+for(let i=1;i<5;i++){
+const gridY=y0+i*37;
+line(x0,gridY,602,gridY,faint,1,0.42);
+}
+if(dp>0){
+box(x0,y0,x-x0,yS-y0,gold,0.16);
+}
+dash(x0,yB,594,yB,red,1,0.2+0.52*explain);
+line(x0,yS,594,yS,blue,1.8,0.78);
+arrow(x0,250,x0,42,muted,1.6);
+arrow(x0,y0,601,y0,muted,1.6);
+mark(370,44,"S",ink);
+mark(611,59,"p",ink);
+dot(x0,yS,3.8,blue);
+dash(x,yS,x,248,muted,1,0.5);
+line(x,y0,x,yB,red,2.3,0.56+0.44*explain);
+line(x,yB,x,yS,violet,2.3,0.56+0.44*explain);
+dot(x,y0,3.1,gold);
+dot(x,yB,2.7,red,0.85);
+ring(x,yS,7,gold,1.1,0.55);
+dot(x,yS,4,gold);
+meter("绝对压力",p,1,"kPa",blue);
+meter("摩尔焓差",slope*dp/1000,2,"J/mol",gold);

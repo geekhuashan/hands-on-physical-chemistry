@@ -1,0 +1,31 @@
+走一个屏蔽长度，电势降多少？
+向外移探针
+金色探针从距球心0.60纳米的壳面出发。向外走完一个屏蔽长度，也就是3.04纳米，蓝线所示的球心距增至3.64纳米。指数因子降到1/e，距离因子也变小，电势只剩壳面值的约6％。
+===画面===
+const a=0.60
+const L=3.04
+const r=a+L*t
+const x=96+134*r
+const edge=96+134*a
+oval(96,138,80.4,80.4,aqua,0.10)
+ring(96,138,80.4,aqua,2)
+oval(96,138,26,80.4,aqua,0.13)
+dash(25,138,169,138,aqua,1,0.5)
+dash(edge,138,edge,240,aqua,1)
+dash(96,138,96,249,muted,1)
+dot(96,138,13,blue,0.20)
+dot(96,138,8,blue)
+line(92,138,100,138,ink,1.5)
+line(96,134,96,142,ink,1.5)
+dash(edge,138,584,138,muted,1)
+line(96,205,x,205,blue,2)
+dash(x,138,x,211,gold,1)
+dot(x,138,7,gold)
+ring(x,138,12,gold,1.5,0.65)
+line(96,240,edge,240,aqua,2)
+line(96,234,96,246,aqua,2)
+line(edge,234,edge,246,aqua,2)
+mark(136,265,"a",ink)
+mark((96+x)/2,224,"r",blue)
+meter("球心距",r,2,"nm",blue)
+meter("电势比",100*a/r*exp(-t),0,"%",gold)

@@ -1,0 +1,77 @@
+两颗泡并成一颗，反应进度会少吗？
+原式系数
+系数乘二
+杯中合泡|看杯底升起的两颗泡碰头合一，泡数突然少一，累计产气读数仍连续增加。|\Delta n_i=\nu_i\Delta\xi
+换算进度|把累计产气量除以产气系数，得到右图金点的进度；系数乘二时，金点降到一半。|\Delta\xi=\Delta n_i/\nu_i
+截窗求速|从原点拉到金点的斜线给出这段时间的平均进度斜率，再除以液体体积就得到平均速率。|\bar r=\frac{\Delta\xi}{V\Delta t}
+假设液体均匀且恒为零点二升，泡形放大示意，十秒产气二毫摩尔，原式平均速率为每升每秒一毫摩尔。
+白醋里的气泡
+反应进度
+推进反应
+===画面===
+const s=min(t/0.94,1), scale=1+k, gas=2*s*(1.5-0.5*s), extent=gas/scale, rate=(1.5-0.5*s)/scale;
+const x0=380, y0=249, span=218, height=183;
+const px=x0+span*s, py=y0-height*extent/2;
+const bubbleY=230-122*s, rad=18*pow(gas/2,1/3), gap=21*max(0,1-s/0.38), spread=rad+gap;
+const joined=pow(2,1/3)*rad;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(83,92,149,164,blue,0.14,13);
+box(83,92,149,39,blue,0.08,5);
+oval(157.5,92,74.5,6,aqua,0.15);
+line(84,92,231,92,aqua,2,0.86);
+line(76,58,76,244,muted,2.2);
+line(239,58,239,244,muted,2.2);
+line(80,65,80,241,ink,1,0.25);
+line(235,65,235,241,ink,1,0.25);
+arc(92,244,16,pi/2,pi,muted,2.2);
+arc(223,244,16,0,pi/2,muted,2.2);
+line(92,260,223,260,muted,2.2);
+oval(157.5,58,81.5,8,muted,0.13);
+line(76,58,239,58,muted,1,0.65);
+for(let i=0;i<7;i++){
+const tickY=107+i*18, tickW=i%2===0?12:7;
+line(232-tickW,tickY,232,tickY,muted,1.2,0.75);
+}
+oval(157,251,36,4,ink,0.12);
+for(let i=0;i<13;i++){
+const grainX=125+i*5.1, grainY=249+2.3*sin(i*2.4);
+dot(grainX,grainY,1.2,ink,0.68-0.56*s);
+}
+dash(157,239,157,100,aqua,1,0.26);
+if(s<0.38){
+for(let i=0;i<2;i++){
+const cx=157+(2*i-1)*spread;
+oval(cx,bubbleY,rad,rad,aqua,0.17);
+ring(cx,bubbleY,rad,aqua,1.8);
+dot(cx-rad*0.30,bubbleY-rad*0.38,rad*0.14,ink,0.78);
+}
+} else {
+oval(157,bubbleY,joined,joined,aqua,0.19);
+ring(157,bubbleY,joined,aqua,2.1);
+arc(157,bubbleY,joined*0.73,3.65,4.42,ink,1.5,0.76);
+}
+arrow(108,bubbleY+8,108,bubbleY-12,aqua,1.5,ease(s,0,0.08)*0.62);
+for(let i=1;i<5;i++){
+const gx=x0+span*i/4, gy=y0-height*i/4;
+line(gx,61,gx,y0,faint,1,0.42);
+line(x0,gy,598,gy,faint,1,0.42);
+}
+arrow(x0,y0,607,y0,muted,1.6);
+arrow(x0,y0,x0,51,muted,1.6);
+mark(370,40,"ξ",ink);
+mark(607,268,"t",ink);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, c=max(a,min(b,s)), fa=a*(1.5-0.5*a), fb=b*(1.5-0.5*b), fc=c*(1.5-0.5*c);
+line(x0+span*a,y0-height*fa/scale,x0+span*b,y0-height*fb/scale,blue,1.5,0.4);
+if(s>a){
+line(x0+span*a,y0-height*fa/scale,x0+span*c,y0-height*fc/scale,blue,3);
+}
+}
+dash(px,py,px,y0,gold,1.2,0.59);
+dash(x0,py,px,py,blue,1.2,0.7);
+line(x0,y0,px,py,gold,1.8,ease(t,0.58,0.73)*0.88);
+dot(x0,y0,3,ink);
+dot(px,py,5,gold);
+meter("累计产气",gas,2,"mmol",aqua);
+meter("平均速率",rate,3,"mmol/L/s",gold);

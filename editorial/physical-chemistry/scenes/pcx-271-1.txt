@@ -1,0 +1,31 @@
+小格缩窄后，斜率怎么读？
+缩窄进度格
+金点固定，蓝色割线连着小格两端。缩窄进度格时，蓝线的斜率趋近金色切线的斜率，红线所示的端点竖差也随之缩小。切线斜率乘有限格宽给出自由能变化的近似值。
+===画面===
+const w=lerp(0.60,0.02,t)
+const g=-600*w+450*w*w
+const x=139+660*w
+const y=70-0.44*g
+const z=70+264*w
+arrow(84,252,604,252,muted,2)
+arrow(84,252,84,28,muted,2)
+dash(85,70,573,70,faint,2)
+dash(139,72,139,250,muted,1)
+dash(x,y,x,250,muted,1)
+line(139,251,x,251,aqua,5)
+for(let i=0;i<67;i++){
+const a=i*0.01-0.07
+const b=a+0.01
+line(139+660*a,70+0.44*(600*a-450*a*a),139+660*b,70+0.44*(600*b-450*b*b),ink,3)
+}
+line(114,60,555,236.4,gold,3)
+line(139,70,x,y,blue,3)
+line(x,y,x,z,red,3)
+dot(x,y,4,blue)
+dot(139,70,6,gold)
+mark(59,40,"G",muted)
+mark(601,272,"ξ",muted)
+mark((139+x)/2,275,"Δξ",aqua)
+mark(554,195,"ΔᵣG",gold)
+meter("进度格宽",w,2,"mol",aqua)
+meter("自由能变化",g,1,"J",blue)

@@ -1,0 +1,36 @@
+温差变大，电功为何变多？
+降低冷端温度
+整片代表送热，蓝片代表吸热，分别除以热端和冷端的绝对温度，所得都为每开尔文一焦耳。冷端降温时，蓝片缩小，送热保持不变，金色电功随之增多，供暖系数上限降低。
+===画面===
+dash(85,237,558,237,faint,1)
+const Tc=273-10*t;
+const Th=293;
+const Qh=Th;
+const Qc=Tc;
+const W=Qh-Qc;
+const y0=230-Th*0.6;
+const yc=230-Tc*0.6;
+box(165,y0,310,(Th-Tc)*0.6,gold,0.85)
+box(165,yc,310,Tc*0.6,blue,0.3)
+frame(165,y0,310,Th*0.6,ink,2)
+line(165,yc,475,yc,blue,3)
+line(165,230,475,230,ink,3)
+line(120,y0,120,230,red,2)
+line(114,y0,126,y0,red,2)
+line(114,230,126,230,red,2)
+line(515,yc,515,230,blue,2)
+line(509,yc,521,yc,blue,2)
+line(509,230,521,230,blue,2)
+dash(128,y0,159,y0,muted,1)
+dash(481,yc,507,yc,muted,1)
+mark(82,140,"T_h",red)
+mark(555,145,"T_c",blue)
+mark(320,150,"Q_c",blue)
+mark(320,30,"Q_h",ink)
+line(475,(y0+yc)/2,538,40,gold,2)
+mark(562,40,"W",gold)
+arrow(218,255,422,255,muted,2)
+line(218,248,218,262,muted,2)
+line(422,248,422,262,muted,2)
+meter("两端温差",Th-Tc,1,"开尔文",gold)
+meter("系数上限",Th/(Th-Tc),2,"",blue)

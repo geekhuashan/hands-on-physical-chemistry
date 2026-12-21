@@ -1,0 +1,31 @@
+负号是怎么冒出来的？
+调低反应商
+蓝箭头表示标准反应自由能，红箭头表示RTℓ，ℓ为ln Q。调低反应商使红箭头向下伸长。金点回到零线时，两项恰好抵消，此时Q等于K，所以ln K等于标准项除以RT再取负。
+===画面===
+const rt=8.314*298;
+const g=4000-8000*t;
+const q=exp((g-24000)/rt);
+const base=225;
+const top=65;
+const end=base-g/150;
+line(145,base,490,base,faint,2);
+line(145,top,490,top,faint,2);
+dash(145,end,500,end,gold,2);
+arrow(200,base,200,top,blue,5);
+line(190,base,210,base,blue,2);
+line(190,top,210,top,blue,2);
+line(200,top,365,top,muted,2);
+arrow(365,top,365,end,red,5);
+dot(365,end,6,gold);
+dot(200,base,5,ink);
+line(365,end,470,end,gold,2);
+if(abs(g)>100){
+arrow(470,base,470,end,gold,4);
+}
+ring(470,base,8,muted,2);
+mark(155,140,"ΔG°",blue);
+mark(405,140,"RTℓ",red);
+mark(530,end,"ΔG",gold);
+mark(120,base,"0",muted);
+meter("反应商",q,6,"",aqua);
+meter("反应自由能",g,0,"J/mol",gold);

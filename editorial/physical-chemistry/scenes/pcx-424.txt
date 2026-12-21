@@ -1,0 +1,72 @@
+换一块同电压电池，热会倒流吗？
+负斜率放热
+正斜率吸热
+电池送电|扇叶转动表示电池向外做功，把左侧电压乘上每摩尔反应转移的电荷就得可逆电功。|\Delta_r G=-nFE
+斜率辨热|沿右图高亮线向右看，电压差除以温差得到斜率，再乘绝对温度和电荷就得带符号的吸热量。|q_\mathrm{rev}=nFT\,\frac{dE}{dT}
+合上热账|沿线走到两条曲线的交点，把右侧带符号的吸热量减去送给风扇的可逆电功，就得反应焓变。|\Delta_r H=q_\mathrm{rev}-nFE
+示意在定压定组成下比较各温度的可逆放电，假设每摩尔反应转移两摩尔电子，三百开尔文时两种电池均为1.20伏。
+电池与风扇
+电压随温度
+逐步升温
+===画面===
+const u=ease(t,0,0.94), T=290+10*u, s=k===0?-0.00020:0.00020, E=1.20+s*(T-300), q=2*96485*T*s/1000, heat=k===0?red:aqua;
+const px=500+8*(T-300), py=149-32000*(E-1.20), dx=24, dy=-32000*s*3, ghost=k===0?violet:blue, curve=k===0?blue:violet;
+box(0,0,640,300,faint);
+line(320,30,320,270,faint,1,0.65);
+box(41,193,222,49,faint,0.36,10);
+line(75,203,75,98,muted,3);
+line(75,98,99,98,muted,3);
+line(205,98,240,98,muted,3);
+line(240,98,240,203,muted,3);
+dot(75,98,3,ink);
+dot(240,98,3,ink);
+arrow(75,164,75,134,gold,2,0.85);
+arrow(240,134,240,164,gold,2,0.85);
+box(79,201,140,32,blue,0.35,7);
+box(85,205,38,24,muted,0.28,4);
+box(124,205,89,24,blue,0.31,4);
+frame(79,201,140,32,ink,2,7);
+box(219,209,8,16,ink,0.95,2);
+line(92,217,103,217,ink,2);
+line(192,217,203,217,ink,2);
+line(197.5,211.5,197.5,222.5,ink,2);
+oval(152,164,35,5,faint,0.8);
+line(152,146,152,163,muted,5);
+ring(152,98,53,muted,3);
+ring(152,98,47,faint,1);
+for(let i=0;i<4;i++){
+const a=i*pi/2+t*18, b=a+0.32;
+arc(152,98,36,a,b,blue,4,0.68);
+line(152+8*cos(a-0.36),98+8*sin(a-0.36),152+33*cos(b),98+33*sin(b),blue,10,0.92);
+dot(152+33*cos(b),98+33*sin(b),5,blue);
+}
+dot(152,98,10,ink);
+dot(152,98,4,blue);
+for(let i=0;i<3;i++){
+const hx=111+41*i, phase=3.5*t+i/3, f=phase-floor(phase);
+arrow(hx,k===0?238:274,hx,k===0?274:238,heat,2,0.68);
+dot(hx,k===0?241+30*f:271-30*f,2.8,heat,0.85);
+}
+for(let i=0;i<5;i++){
+const gy=69+40*i, gx=404+48*i;
+line(383,gy,599,gy,faint,1,0.69);
+line(gx,48,gx,247,faint,1,0.69);
+}
+arrow(383,247,604,247,muted,2);
+arrow(383,247,383,39,muted,2);
+mark(365,45,"E",ink);
+mark(604,269,"T",ink);
+dash(500,149,500,247,muted,1,0.75);
+line(404,149+384000*s,596,149-384000*s,curve,2,0.63);
+dash(404,149-384000*s,596,149+384000*s,ghost,2,0.59);
+line(420,149+320000*s,px,py,curve,4);
+ring(420,149+320000*s,5,curve,2);
+ring(500,149,7,ink,1,0.78);
+dash(px,py,px,247,gold,1,0.59);
+dash(383,py,px,py,gold,1,0.59);
+line(px,py,px+dx,py,muted,2);
+arrow(px+dx,py,px+dx,py+dy,heat,2,0.95);
+dot(px+dx,py+dy,3,heat);
+dot(px,py,5,gold);
+meter("电动势",E,4,"V",blue);
+meter("可逆吸热",q,1,"kJ/mol",heat);

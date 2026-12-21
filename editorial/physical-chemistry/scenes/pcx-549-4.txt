@@ -1,0 +1,28 @@
+B加倍，为什么只算一级？
+增加B初浓度
+蓝色底面固定，表示a恢复到基准值后，a²不变。青色棱柱高度示意b，从0.005增至0.010摩尔每升，体积和初速都变两倍。因此β是ln2除以ln2，得到1，再与α＝2相加才是总级数三。
+===画面===
+const q=1+t;
+const h=65*q;
+const x=175;
+const y=235-h;
+dash(135,265,515,265,faint,1);
+frame(x,y,240,h,aqua,3);
+line(x,y,x+55,y-30,aqua,3);
+line(x+240,y,x+295,y-30,aqua,3);
+line(x+240,235,x+295,205,blue,3);
+line(x+55,y-30,x+295,y-30,aqua,3);
+line(x+295,y-30,x+295,205,aqua,3);
+line(x,235,x+55,205,blue,3);
+line(x+55,205,x+295,205,blue,3);
+for(let i=0;i<8;i++){
+const xx=x+30*i;
+line(xx,235,xx+55,205,blue,1,0.5);
+}
+dash(x,170,x+240,170,muted,1);
+arrow(135,235,135,y,gold,3);
+mark(110,(235+y)/2,"b",gold);
+mark(295,255,"a²",blue);
+mark(490,155,"r₀",aqua);
+meter("初浓度b",0.005*q,4,"mol/L",aqua);
+meter("初速",q,2,"μmol/(L·s)",gold);

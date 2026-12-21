@@ -1,0 +1,82 @@
+七三配比的焊锡何时开始结晶？
+五五配比
+七三配比
+冷却焊料|拖动滑条给坩埚里的焊料降温，先看两色粒子混在一起，再看晶体何时出现。|\mu_A^s=\mu_A^{l,*}+RT\ln x_A
+沿线析晶|右侧金点先竖直下降，碰到液相线后，若继续析出蓝色晶体，剩余液体就沿线滑向谷底。|\ln x_i=-\frac{\Delta H_{f,i}}{R}(\frac1T-\frac1{T_{m,i}})
+谷底凝固|金点抵达谷底时液体里两色各半，温度读数停住，继续冷却就能看见剩余液体变成两种晶体。|x_A(T_E)+x_B(T_E)=1
+假设液体理想互溶且只析出纯晶体，坩埚色块宽度示意摩尔量，七三配比在约四百三十五开尔文开始析晶。
+坩埚里的焊料
+温度组成图
+缓慢冷却
+===画面===
+const gas=8.314, enthalpy=10000, pure=500, feed=k===0?0.5:0.7;
+const eut=1/(1/pure+gas*log(2)/enthalpy), onset=1/(1/pure-gas*log(feed)/enthalpy);
+const temp=lerp(pure,eut,clip(t/0.74)), phaseX=exp(-enthalpy/gas*(1/temp-1/pure));
+const liquidX=min(feed,phaseX), frozen=ease(t,0.74,0.98), liquidBefore=min(1,(1-feed)/(1-liquidX));
+const liquid=liquidBefore*(1-frozen), solidA=1-liquidBefore+0.5*liquidBefore*frozen, solidB=0.5*liquidBefore*frozen;
+const left=46, sampleWidth=222, aEdge=left+sampleWidth*solidA, bEdge=left+sampleWidth*(1-solidB);
+const gx=383, gy=248, gw=220, gh=169, scale=gh/(pure-365);
+const px=gx+gw*liquidX, py=gy-(temp-365)*scale, ey=gy-(eut-365)*scale, fx=gx+gw*feed, oy=gy-(onset-365)*scale;
+for(let i=0;i<4;i++){
+const coilX=90+i*15;
+arc(coilX,72,21,-1.88,2.28,muted,3,0.78);
+arc(coilX,71,21,-1.88,-0.45,ink,1,0.55);
+}
+line(149,88,171,102,muted,3,0.78);
+line(171,102,218,102,muted,3,0.78);
+frame(32,124,250,105,muted,2,1,13);
+box(36,130,242,95,muted,0.16,10);
+box(46,143,222,65,gold,0.13,4);
+box(left,143,max(0.01,aEdge-left),65,blue,0.32);
+box(bEdge,143,max(0.01,left+sampleWidth-bEdge),65,aqua,0.32);
+line(33,124,281,124,ink,2,0.8);
+line(46,143,268,143,gold,1,0.75);
+line(46,208,268,208,muted,1,0.8);
+for(let i=0;i<60;i++){
+const col=i-15*floor(i/15), row=floor(i/15), sx=52+15*col, sy=152+15*row;
+if(sx<aEdge||(i===0&&aEdge>left)){
+dot(i===0?min(sx,(left+aEdge)/2):sx,sy,i===0?min(3.4,(aEdge-left)/2):3.4,blue,0.95);
+}else if(sx>bEdge){
+dot(sx,sy,3.4,aqua,0.95);
+}
+}
+for(let i=0;i<32;i++){
+const col=i-8*floor(i/8), row=floor(i/8), rank=(13*i)-32*floor(13*i/32);
+const sx=lerp(aEdge,bEdge,(col+0.5+0.21*sin(17*t+1.7*i))/8), sy=152+15*row+2.6*cos(21*t+2.3*i);
+const alpha=clip((bEdge-aEdge)/46), blend=clip(32*liquidX-rank);
+dot(sx,sy,2.7,aqua,alpha*(1-blend));
+dot(sx,sy,2.7,blue,alpha*blend);
+}
+for(let i=0;i<3;i++){
+const ax=93+64*i, ay=237+5*sin(19*t-1.6*i);
+arrow(ax,ay,ax,ay+17,aqua,2,0.55);
+}
+arrow(gx,gy,613,gy,muted,1.6);
+arrow(gx,gy,gx,51,muted,1.6);
+mark(368,48,"T",ink);
+mark(603,270,"xA",ink);
+dash(gx,ey,gx+gw,ey,faint,1,0.8);
+dash(gx+0.5*gw,ey,gx+0.5*gw,gy,faint,1,0.65);
+for(let i=0;i<40;i++){
+const f0=0.5+0.5*i/40, f1=0.5+0.5*(i+1)/40;
+const h0=(1/(1/pure-gas*log(f0)/enthalpy)-365)*scale, h1=(1/(1/pure-gas*log(f1)/enthalpy)-365)*scale;
+line(gx+gw*f0,gy-h0,gx+gw*f1,gy-h1,blue,2.8);
+line(gx+gw*(1-f0),gy-h0,gx+gw*(1-f1),gy-h1,aqua,2.8);
+}
+ring(fx,gy-gh,4.5,ink,1.3,0.85);
+line(fx,gy-gh,fx,min(py,oy),gold,2,0.68);
+if(k===1){
+dot(fx,oy,3.5,blue);
+for(let i=0;i<24;i++){
+const f0=lerp(feed,liquidX,i/24), f1=lerp(feed,liquidX,(i+1)/24);
+const y0=gy-(1/(1/pure-gas*log(f0)/enthalpy)-365)*scale, y1=gy-(1/(1/pure-gas*log(f1)/enthalpy)-365)*scale;
+line(gx+gw*f0,y0,gx+gw*f1,y1,gold,2.6,0.85);
+}
+}
+dash(gx,py,px,py,muted,1,0.5);
+dash(px,py,px,gy,muted,1,0.5);
+ring(gx+0.5*gw,ey,8,muted,1.2,0.8);
+dot(px,py,4.5,gold);
+arc(px,py,13,-pi/2,-pi/2+2*pi*frozen,gold,2,0.95);
+meter("液相占比",100*liquid,1,"%",blue);
+meter("温度",temp,1,"K",gold);

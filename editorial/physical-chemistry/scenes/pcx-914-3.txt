@@ -1,0 +1,39 @@
+赫兹差变大，ppm为何不变？
+提高参照频率
+上方灰尺从零量到参照频率，金段夸张标出其右侧的４ ppm范围。下方蓝峰到金峰的距离代表样品频差。参照频率从四百升到八百兆赫，频差也翻倍，两者相除再乘一百万仍得３．６ ppm。
+===画面===
+const ref=400+400*t
+const shift=3.6
+const deltaHz=ref*shift
+const x=67
+const L=235*ref/400
+const edge=x+L
+const zoomEdge=edge+11*ref/400
+const peak=x+L*shift/4
+line(x,68,edge,68,muted,3)
+line(x,55,x,81,muted,2)
+line(edge,49,edge,84,blue,3)
+mark(x,37,"0",muted)
+mark(edge,30,"νᵣ",blue)
+line(edge,68,zoomEdge,68,gold,3)
+dash(edge,86,x,154,faint,2)
+dash(zoomEdge,86,edge,154,faint,2)
+line(x-18,222,edge+17,222,muted,2)
+dash(edge,155,edge,236,muted,1,0.65)
+for(let i=0;i<5;i++){
+const tick=x+L*i/4
+line(tick,222,tick,230,muted,1)
+}
+line(x-12,222,x,163,blue,3)
+line(x,163,x+12,222,blue,3)
+line(peak-12,222,peak,155,gold,3)
+line(peak,155,peak+12,222,gold,3)
+mark(x,140,"νᵣ",blue)
+mark(peak,131,"ν",ink)
+line(x,236,x,260,blue,1)
+line(peak,236,peak,260,gold,1)
+arrow((x+peak)/2,252,x,252,gold,2)
+arrow((x+peak)/2,252,peak,252,gold,2)
+mark((x+peak)/2,278,"Δν",ink)
+meter("参照频率",ref,0,"MHz",blue)
+meter("样品频差",deltaHz,0,"Hz",gold)

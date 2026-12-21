@@ -1,0 +1,40 @@
+速度带切细，红角去哪了？
+切细速度带
+这里假设速度在图示范围内均匀分布，蓝线表示速度与截面的乘积。每带用右端高度乘该带概率，再把各带贡献相加。速度带越细，红色高估部分越小，估值越接近这一终态的示例平均值。
+===画面===
+const bands = 2 + floor(8*t)
+const left = 142
+const bottom = 235
+const span = 410
+const scale = 19
+const average = 13/3 + 4/bands + 2/(3*bands*bands)
+dash(left,64,left+span,64,faint,1)
+dash(left,159,left+span,159,faint,1)
+dash(left+span,64,left+span,bottom,muted,1)
+for(let i=0;i<10;i++){
+if(i < bands){
+const edge = 1 + 2*(i+1)/bands
+const top = bottom-scale*edge*edge
+const bandStart = left + span*i/bands
+const bandEnd = left + span*(i+1)/bands
+for(let j=0;j<10;j++){
+const fraction = (i+j/10)/bands
+const nextFraction = (i+(j+1)/10)/bands
+const x = left + span*fraction
+const nextX = left + span*nextFraction
+const u = 1 + 2*fraction
+const next = 1 + 2*nextFraction
+box(x,bottom-scale*u*u,nextX-x,scale*u*u,aqua,0.16)
+box(x,top,nextX-x,scale*(edge*edge-u*u),red,0.34)
+line(x,bottom-scale*u*u,nextX,bottom-scale*next*next,blue,2)
+}
+line(bandStart,top,bandEnd,top,red,1)
+line(bandStart,top,bandStart,bottom,faint,1)
+}
+}
+arrow(left-10,bottom,left+span+35,bottom,muted,2)
+arrow(left,bottom+5,left,40,muted,2)
+mark(97,47,"vσ",ink)
+mark(603,235,"v",ink)
+meter("速度带数",bands,0,"条",blue)
+meter("上端估值",average,2,"10⁻¹⁷ m³/s",red)

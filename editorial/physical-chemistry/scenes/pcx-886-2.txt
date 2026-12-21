@@ -1,0 +1,32 @@
+平方和负号从哪儿来？
+增强两态耦合
+示意只留一个激发态，能量用正能隙Δ作单位，g是耦合强度与Δ之比。横轴a表示掺入量，曲线为a²−2ga。g从0.10增到0.40，最低点从−0.01降到−0.16，正好显出负平方。
+===画面===
+const g=0.1+0.3*t;
+const ax=100+900*g;
+const ay=150+400*g*g;
+dash(70,70,550,70,faint,1);
+dash(70,230,550,230,faint,1);
+arrow(70,150,570,150,muted,2);
+arrow(100,255,100,40,muted,2);
+for(let i=0;i<60;i++){
+const u=-0.02+0.52*i/60;
+const v=-0.02+0.52*(i+1)/60;
+line(100+900*u,150-400*(u*u-2*g*u),100+900*v,150-400*(v*v-2*g*v),blue,3);
+}
+dash(ax,150,ax,ay,gold,2);
+dash(100,ay,ax,ay,gold,2);
+line(100,150,ax,ay,aqua,2,0.4);
+dot(100,150,4,ink);
+dot(ax,ay,8,gold);
+ring(ax,ay,14,gold,2,0.4);
+arrow(ax+24,150,ax+24,ay,red,3);
+line(ax-16,ay+14,ax+16,ay+14,ink,3);
+line(ax-12,ay+14,ax-20,ay+26,ink,2);
+line(ax+12,ay+14,ax+20,ay+26,ink,2);
+mark(585,150,"a",muted);
+mark(72,38,"E/Δ",muted);
+mark(82,171,"0",ink);
+mark(ax,125,"g",gold);
+meter("耦合比",g,2,"",blue);
+meter("最低能量",-g*g,3,"倍Δ",gold);

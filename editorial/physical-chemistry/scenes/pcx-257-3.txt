@@ -1,0 +1,33 @@
+负斜率怎样变成自由能降低？
+推进反应进度
+蓝线从20千焦降到18千焦，斜率恒为每摩尔反应负2千焦。金点走到横轴中间时，反应推进了半摩尔，红箭头表示自由能比起点少了1千焦，此时读数为19千焦。
+===画面===
+const xi = t;
+const energy = 20-2*xi;
+const px = 105+400*xi;
+const py = 75+70*xi;
+line(75,235,555,235,muted,2)
+line(75,235,75,45,muted,2)
+arrow(535,235,555,235,muted,2)
+arrow(75,65,75,45,muted,2)
+dash(75,75,535,75,faint,2)
+dash(75,145,535,145,faint,2)
+dash(105,75,105,235,faint,2)
+dash(505,145,505,235,faint,2)
+line(105,75,505,145,blue,4)
+dot(105,75,5,blue)
+dot(505,145,5,blue)
+dash(px,py,px,235,gold,2)
+dash(75,py,px,py,gold,2)
+if (xi > 0) {
+line(105,75,px,75,aqua,3)
+arrow(px,75,px,py,red,3)
+}
+dot(px,py,7,gold)
+mark(45,45,"G",ink)
+mark(575,235,"ξ",ink)
+mark(45,75,"20",muted)
+mark(45,145,"18",muted)
+mark(505,265,"1",muted)
+meter("反应进度",xi,2,"mol",gold)
+meter("自由能",energy,2,"kJ",blue)

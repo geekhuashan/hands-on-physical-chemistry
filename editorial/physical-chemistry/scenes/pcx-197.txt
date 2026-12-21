@@ -1,0 +1,67 @@
+干盒和半饱和盒的水线差几格？
+近似干燥
+半饱和
+水线下移|拖动滑条看青绿色水线离开起始虚线，盒内亮点随水蒸气分压升高而增多。|\Delta n_i=\frac{V\Delta p_i}{RT}
+两线相交|沿蓝色斜线追踪气相金点，液相青线保持水平，两相绝对活度相等时水线停住。|\lambda_i=\lambda_i^\circ a_i
+称出降幅|把气相补进的摩尔数换成失水质量，回拨再切换盒子，比较同一交点对应的两段水线降幅。|\Delta m=M_i\Delta n_i
+假设盒内等温且气相为理想气体，二十五摄氏度下两盒都停在三点一七千帕，细管水线降幅放大示意。
+敞口细刻度管
+两相绝对活度
+等待水线下降
+===画面===
+const u=ease(t,0,0.96), sat=3.17, p0=k===0?0:sat/2, p=p0+(sat-p0)*u, dm=18*10*(p-p0)/(8.314*298.15);
+const waterY=153+245*dm, x0=377, y0=246, xSat=552, ySat=92, px=x0+(xSat-x0)*p/sat, py=y0-(y0-ySat)*p/sat, startX=x0+(xSat-x0)*p0/sat, startY=y0-(y0-ySat)*p0/sat;
+box(0,0,640,300,faint,1,0);
+line(320,27,320,273,faint,1,0.55);
+box(32,47,250,217,blue,0.08,15);
+frame(32,47,250,217,muted,2,0.85,15);
+box(28,37,258,18,muted,0.26,6);
+frame(28,37,258,18,muted,2,0.95,6);
+line(41,44,273,44,ink,1,0.32);
+line(41,58,273,58,aqua,2,0.45);
+box(121,255,72,6,muted,0.42,3);
+for(let i=0;i<24;i++){
+const col=i%6, row=floor(i/6), order=(i*7)%24, cx=55+40*col+4*sin(2.7*i+7*t), cy=75+41*row+5*cos(1.8*i+5*t);
+const visible=clip(24*p/sat-order);
+dot(cx,cy,3,blue,0.84*visible);
+}
+box(133,111,48,144,faint,0.96,11);
+box(137,waterY,40,252-waterY,blue,0.52,5);
+oval(157,waterY,20,4,aqua,0.78);
+line(133,111,133,240,ink,2,0.8);
+line(181,111,181,240,ink,2,0.8);
+arc(157,240,24,0,pi,ink,2,0.8);
+oval(157,111,25,5,muted,0.85);
+oval(157,111,21,3,faint,1);
+for(let i=0;i<11;i++){
+const tickY=128+10*i, tickW=i%5===0?12:7;
+line(181-tickW,tickY,181,tickY,ink,1,0.57);
+}
+dash(111,153,177,153,ink,1,0.5);
+line(104,153,112,153,gold,2,0.72);
+line(108,153,108,waterY,gold,2,0.72);
+line(104,waterY,112,waterY,gold,2,0.72);
+dash(112,waterY,135,waterY,gold,1,0.65);
+dot(137,waterY,3,gold,0.95);
+arrow(150,100,150,77,blue,2,0.85);
+arrow(165,77,165,100,aqua,2,0.85*p/sat);
+for(let i=0;i<4;i++){
+const gy=246-51.3333333333*i, gx=377+58.3333333333*i;
+line(377,gy,596,gy,faint,1,0.55);
+line(gx,64,gx,246,faint,1,0.55);
+}
+arrow(377,246,600,246,muted,2,0.95);
+arrow(377,246,377,50,muted,2,0.95);
+mark(611,249,"p",ink);
+mark(357,46,"λ",ink);
+line(377,ySat,594,ySat,aqua,3,0.9);
+line(x0,y0,597,y0-(y0-ySat)*(597-x0)/(xSat-x0),blue,3,0.75);
+dash(xSat,ySat,xSat,y0,muted,1,0.7);
+ring(xSat,ySat,7,aqua,2,0.95);
+dash(px,py,px,y0,gold,1,0.65);
+dash(x0,py,px,py,gold,1,0.58);
+line(startX,startY,px,py,gold,3,0.8);
+ring(startX,startY,5,ink,1.5,0.82);
+dot(px,py,5,gold,1);
+meter("失水质量",dm,3,"g",blue);
+meter("水汽分压",p,2,"kPa",blue);

@@ -1,0 +1,37 @@
+一格怎么会平均有零点零一颗？
+放大小格
+一升盒里十颗红珠各自随机分布。青色小格从0.0005升增到0.001升，右侧是放大示意。单颗入格的机会翻倍，平均颗数nᵢδV也翻倍。两颗同时入格很少，这个平均数可近似表示有珠的概率。
+===画面===
+const v=0.0005+0.0005*t
+const s=70*pow(v/0.001,1/3)
+const d=s*0.38
+const a=25*s/70
+const x=354
+const y=219
+frame(48,69,249,150,muted,2)
+line(48,69,80,45,muted,2)
+line(80,45,329,45,muted,2)
+line(329,45,297,69,muted,2)
+line(329,45,329,195,muted,2)
+line(329,195,297,219,muted,2)
+for(let i=0;i<10;i++){
+const px=67+((i*73)%208)
+const py=85+((i*37)%115)
+oval(px+2,py+4,6,3,muted,0.25)
+dot(px,py,6,red)
+dot(px-2,py-2,1.5,faint)
+}
+frame(297-a,219-a,a,a,aqua,2)
+dash(297,219-a,x,y-s,aqua,1)
+dash(297,219,x,y,aqua,1)
+box(x,y-s,s,s,aqua,0.16)
+frame(x,y-s,s,s,aqua,2)
+line(x,y-s,x+d,y-s-d,aqua,2)
+line(x+d,y-s-d,x+s+d,y-s-d,aqua,2)
+line(x+s+d,y-s-d,x+s,y-s,aqua,2)
+line(x+s+d,y-s-d,x+s+d,y-d,aqua,2)
+line(x+s+d,y-d,x+s,y,aqua,2)
+mark(174,250,"nᵢ",ink)
+mark(483,164,"δV",aqua)
+meter("格体积",v,5,"L",aqua)
+meter("平均颗数",10*v,4,"颗",red)

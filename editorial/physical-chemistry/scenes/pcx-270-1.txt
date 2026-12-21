@@ -1,0 +1,36 @@
+每秒变甜多少，要减掉谁？
+推进反应时间
+蓝点代表A，青点代表B。起初只有A，正向生成率为零点零六，逆向消耗率为零。随B增多，蓝色正向箭头变细，青色回程箭头出现并变粗。生成率减去消耗率就是净速率r。
+===画面===
+const u=40*t;
+const cb=2*(1-exp(-0.03*u));
+const ca=3-cb;
+const forward=0.02*ca;
+const reverse=0.01*cb;
+frame(195,65,250,195,muted,3,1,24)
+line(260,65,260,35,muted,3)
+line(380,65,380,35,muted,3)
+line(260,35,380,35,muted,3)
+oval(320,245,110,8,aqua,0.12)
+for(let i=0;i<30;i++){
+const col=i-6*floor(i/6);
+const row=floor(i/6);
+const px=220+40*col+5*sin(2*pi*t+i);
+const py=92+34*row+5*cos(2*pi*t+i);
+dot(px,py,7,i<30*cb/3?aqua:blue,0.9)
+}
+arc(320,151,133,3.55,5.85,blue,2+100*forward)
+arrow(437,94,448,119,blue,2+100*forward)
+if(reverse>0){
+arc(320,151,133,0.42,2.7,aqua,2+100*reverse)
+arrow(200,211,190,188,aqua,2+100*reverse)
+}
+mark(110,110,"A",blue)
+mark(530,110,"B",aqua)
+arrow(117,145,175,145,blue,2+100*forward)
+if(reverse>0){
+arrow(523,175,465,175,aqua,2+100*reverse)
+}
+mark(320,282,"r",ink)
+meter("生成率",forward,3,"mmol·L⁻¹·s⁻¹",blue)
+meter("消耗率",reverse,3,"mmol·L⁻¹·s⁻¹",aqua)

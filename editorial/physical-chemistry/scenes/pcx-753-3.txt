@@ -1,0 +1,28 @@
+剪切加倍，门槛怎么变？
+加快局部剪切
+蓝滴半径始终是30微米，金圈半径是临界值。蓝箭头变长时，分母里黏度乘剪切速率从100帕增到200帕，分子不变，金圈半径就从50缩到25微米。蓝滴露出金圈时，便越过了更容易断的门槛。
+===画面===
+const shear = lerp(1000,2000,t)
+const critical = 1000000*0.5*0.01/(0.1*shear)
+const limit = 2*critical
+const reach = 0.092*shear
+const rim = 1.5
+dash(110,70,530,70,faint,1)
+dash(110,230,530,230,faint,1)
+arrow(302-reach,70,302,70,blue,3)
+arrow(338+reach,230,338,230,blue,3)
+oval(320,150,60,60,blue,0.19)
+ring(320,150,60,blue,2)
+oval(299,127,16,7,blue,0.14)
+for(let i=0;i<24;i++){
+const a = 2*pi*i/24
+arc(320,150,limit,a,a+0.18,gold,3)
+}
+dot(320,150,3,ink)
+arrow(320,150,260,150,blue,2)
+line(320,150,320+limit,150,gold,2)
+dot(320+limit,150,rim+2,gold)
+mark(290,174,"r",blue)
+mark(548,70,"γ̇",blue)
+meter("剪切速率",shear,0,"s⁻¹",blue)
+meter("临界半径",critical,0,"μm",gold)

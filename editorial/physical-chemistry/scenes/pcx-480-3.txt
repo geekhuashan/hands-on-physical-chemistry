@@ -1,0 +1,37 @@
+电流一样，原子为何一边更多？
+同步加大电流
+假设两股电流相等，紫点是电子筹码。上方每交一枚留一颗蓝色原子，下方每交两枚才留一颗青绿原子。四枚分别换来四颗和两颗。把两股电流一起加倍，长箭头表示每秒送来的电子翻倍，每颗仍要交z枚，所以xₐ保持三分之二。
+===画面===
+const current = lerp(0.10,0.20,t)
+const length = 800*current
+const fraction = (current/1)/(current/1+current/2)
+oval(368,90,207,43,faint,0.65)
+oval(368,218,207,43,faint,0.65)
+arc(368,90,1,0,pi,ink,1,0)
+line(169,103,552,103,muted,1,0.5)
+line(169,231,552,231,muted,1,0.5)
+arrow(30,90,30+length,90,gold,4)
+arrow(30,218,30+length,218,gold,4)
+arrow(317,90,390,90,muted,2)
+arrow(317,218,390,218,muted,2)
+for(let i=0;i<4;i++){
+const px = 203 + 27*i
+const ax = 420 + 35*i
+ring(px,90,11,violet,1,0.6)
+dot(px,90,5,violet)
+dot(ax,90,12,blue)
+dot(ax-3,87,3,faint,0.65)
+}
+for(let i=0;i<2;i++){
+const px = 215 + 53*i
+const ax = 437 + 70*i
+oval(px,218,22,13,violet,0.17)
+dot(px-8,218,5,violet)
+dot(px+8,218,5,violet)
+dot(ax,218,12,aqua)
+dot(ax-3,215,3,faint,0.65)
+}
+mark(245,36,"zₐ",violet)
+mark(245,165,"zᵦ",violet)
+meter("各股电流",current,2,"A",gold)
+meter("原子份额",100*fraction,1,"%",blue)

@@ -1,0 +1,37 @@
+减去负的熵项，关口怎么升？
+收窄四道槽
+以宽口的活化熵为零，温度固定在298开尔文。四道槽收窄时，活化熵变得更负。红箭头表示减去负的熵项后增加的量，所以金色活化自由能线升高，蓝色活化焓线保持原位。
+===画面===
+const T=298;
+const H=50000;
+const S=-11.53+8.314*log(2-t);
+const G=H-T*S;
+const w=22*(2-t);
+const gy=260-G/250;
+dash(350,260,580,260,faint,1);
+dash(350,60,580,60,faint,1);
+frame(55,75,210,150,ink,3,1,8);
+line(160,75,160,225,muted,1);
+line(55,150,265,150,muted,1);
+for(let i=0;i<4;i++){
+const a=i*pi/2;
+const cx=160+62*cos(a);
+const cy=150+62*sin(a);
+const dx=w*cos(a+pi/2);
+const dy=w*sin(a+pi/2);
+line(cx-dx,cy-dy,cx+dx,cy+dy,aqua,12);
+}
+ring(160,150,21,ink,3);
+line(140,150,180,150,gold,9);
+dot(160,150,5,ink);
+arrow(285,150,335,150,muted,2);
+arrow(380,260,380,60,blue,4);
+line(365,60,560,60,blue,3);
+arrow(465,60,465,gy,red,4);
+line(440,gy,560,gy,gold,4);
+arrow(550,260,550,gy,gold,3);
+mark(350,155,"ΔH‡",blue);
+mark(460,100,"−TΔS‡",red);
+mark(580,150,"ΔG‡",gold);
+meter("活化熵",S,2,"J/(mol·K)",aqua);
+meter("自由能",G/1000,2,"kJ/mol",gold);

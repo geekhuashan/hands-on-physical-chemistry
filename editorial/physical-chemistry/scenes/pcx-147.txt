@@ -1,0 +1,78 @@
+一颗粒子能把砝码抬多高？
+等温 300 K
+等温 600 K
+粒子推板|已知粒子在左半盒，拖动时看金色活塞向右退，粒子能跑动的空间逐渐扩到整盒。|v_0=V/2
+沿程取功|蓝线随可用体积增大而下弯，金色窄条的高度是平均压强，条的面积就是这一小步的功。|p=k_BT/v,\ \delta W_o=p\,dv
+算清功账|砝码升高时，青色曲线下面积逐步累加，到整盒恰为终值，同温擦除记录至少排出等量热。|W_o=k_BT\ln(v/v_0)
+假设单颗粒子无摩擦地缓慢等温膨胀，砝码升幅为示意，三百开尔文时整盒读数为二点八七仄焦。
+透明盒与砝码
+压强与体积
+让活塞向右退
+===画面===
+const u=ease(t,0,0.94), ratio=1+u, temp=k===0?300:600;
+const work=1.380649e-2*temp*log(ratio), piston=57+94*ratio, pressureScale=126*temp/600;
+const weightY=239-10*work, anchorX=39, ropeY=87;
+const gasTop=116, gasBottom=211;
+box(57,gasTop,188,95,muted,0.12,6);
+box(57,gasTop,piston-57,95,blue,0.21);
+box(piston-7,gasTop,7,95,gold,0.18);
+for(let i=0;i<9;i++){
+const tickX=57+23.5*i, tickLen=i%2===0?8:4;
+line(tickX,216,tickX,216+tickLen,muted,1,0.7);
+}
+frame(55,114,192,99,ink,2,0.8,6);
+line(61,120,240,120,blue,1,0.4);
+line(61,206,240,206,blue,1,0.4);
+dash(151,108,151,216,muted,1.5,0.8);
+line(anchorX,ropeY,anchorX,weightY-10,ink,1.6,0.75);
+line(anchorX,ropeY,piston,ropeY,ink,1.6,0.75);
+line(piston,ropeY,piston,114,gold,2,0.9);
+dot(anchorX,ropeY,8,muted);
+ring(anchorX,ropeY,8,ink,1,0.8);
+dot(anchorX,ropeY,2,ink);
+dash(23,239,50,239,muted,1,0.7);
+box(29,weightY-8,20,16,gold,1,3);
+frame(29,weightY-8,20,16,ink,1,0.72,3);
+arrow(76,263,227,263,aqua,1.7,0.75);
+box(piston-3,114,6,99,gold,1,2);
+line(piston-2,119,piston-2,206,ink,1,0.7);
+const clock=t*6*sqrt(temp/300), bounceX=1-abs(2*(clock+0.19-floor(clock+0.19))-1);
+const phaseY=clock*0.71+0.37, bounceY=1-abs(2*(phaseY-floor(phaseY))-1);
+const particleX=66+(piston-76)*bounceX, particleY=126+75*bounceY;
+dot(particleX,particleY,10,aqua,0.18);
+dot(particleX,particleY,5,aqua);
+dot(particleX-1.4,particleY-1.5,1.6,ink,0.9);
+arrow(piston-40,99,piston-40+29*temp/(600*ratio),99,aqua,2,0.9);
+const axisY=244, startX=390, span=196, curveX=startX+span*u, curveY=axisY-pressureScale/ratio;
+for(let i=0;i<5;i++){
+const gridX=startX+49*i;
+line(gridX,96,gridX,axisY,faint,1,0.45);
+}
+for(let i=0;i<4;i++){
+const gridY=118+31*i;
+line(368,gridY,596,gridY,faint,1,0.45);
+}
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, end=min(b,u);
+const xA=startX+span*a, xB=startX+span*b;
+const yA=axisY-pressureScale/(1+a), yB=axisY-pressureScale/(1+b);
+if(end>a){
+const mid=(a+end)/2;
+box(xA,axisY-pressureScale/(1+mid),span*(end-a),pressureScale/(1+mid),aqua,0.28);
+}
+line(xA,yA,xB,yB,blue,2.8,0.95);
+}
+if(u>0){
+const slice=min(0.026,u);
+box(curveX-span*slice,curveY,span*slice,axisY-curveY,gold,0.7);
+}
+arrow(368,axisY,606,axisY,muted,1.6,0.9);
+arrow(368,axisY,368,76,muted,1.6,0.9);
+dash(startX,axisY-pressureScale,startX,axisY,muted,1.3,0.75);
+dash(369,curveY,curveX,curveY,gold,1,0.65);
+ring(startX,axisY-pressureScale,5,ink,1.4,0.95);
+dot(curveX,curveY,5,gold);
+mark(368,58,"p",ink);
+mark(606,263,"v",ink);
+meter("体积倍数",ratio,2,"×",blue);
+meter("累计取功",work,2,"zJ",gold);

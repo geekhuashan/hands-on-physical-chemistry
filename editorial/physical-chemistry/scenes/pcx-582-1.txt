@@ -1,0 +1,32 @@
+每秒来多少，要数哪一边？
+增加A的存量
+蓝色代表A，紫色代表I，圆点只作示意。两个速率常数固定，A浓度从每升5增至10毫摩尔，送入流量随之从1增至2。I浓度固定，回退流量始终为2。
+===画面===
+const a=5+5*t;
+const ri=0.20*a;
+const rb=2.0;
+frame(65,75,180,160,muted,2,1,16);
+frame(395,75,180,160,muted,2,1,16);
+box(69,231-12*a,172,12*a,blue,0.12,10);
+box(399,191,172,40,violet,0.15,10);
+for(let i=0;i<20;i++){
+const x=88+34*(i-5*floor(i/5));
+const y=210-25*floor(i/5);
+dot(x,y,5,blue,clip(a/2.5-floor(i/5)));
+}
+for(let i=0;i<5;i++){
+dot(417+33*i,211,5,violet);
+}
+line(245,118,395,118,faint,12);
+line(245,187,395,187,faint,12);
+arrow(253,118,385,118,blue,3+3*ri);
+arrow(385,187,253,187,violet,3+3*rb);
+const q=t;
+dot(257+122*q,118,6,gold);
+dot(383-122*q,187,6,gold);
+mark(155,43,"A",blue);
+mark(485,43,"I",violet);
+mark(320,84,"k₁",blue);
+mark(320,229,"k₋₁",violet);
+meter("送入流量",ri,2,"mmol L⁻¹ s⁻¹",blue);
+meter("回退流量",rb,2,"mmol L⁻¹ s⁻¹",violet);

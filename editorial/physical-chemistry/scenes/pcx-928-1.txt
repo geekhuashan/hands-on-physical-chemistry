@@ -1,0 +1,30 @@
+割线靠近起点时会怎样？
+移向零密度
+灰虚线是理想值Z＝1。示意蓝线加了一个正的二次项，密度减半时，这一项只剩四分之一。金色割线的斜率是Z－1除以ρ，越靠近起点，二次项对斜率的影响越小，割线就越贴近紫色的B切线。
+===画面===
+const q = 1 - 0.95 * t
+const b = 4e-5 - 0.360 / (8.314 * 900)
+const d = 100 * b * q + 0.00030 * q * q
+const x = 100 + 450 * q
+const y = 85 - 175000 * d
+arrow(100,250,587,250,muted,2)
+arrow(100,250,100,39,muted,2)
+dash(100,85,572,85,muted,2)
+dash(100,85,550,85-175000*100*b,violet,2)
+for(let i=0;i<40;i++){
+const a = i / 40
+const c = (i+1) / 40
+const ya = 85 - 175000 * (100*b*a + 0.00030*a*a)
+const yc = 85 - 175000 * (100*b*c + 0.00030*c*c)
+line(100+450*a,ya,100+450*c,yc,blue,3)
+}
+dash(x,y,x,250,muted,1)
+line(100,85,x,y,gold,3)
+dot(100,85,4,blue)
+dot(x,y,6,gold)
+mark(72,85,"1",muted)
+mark(73,42,"Z",ink)
+mark(607,250,"ρ",ink)
+mark(566,226,"B",violet)
+meter("摩尔密度",100*q,1,"mol/m³",blue)
+meter("比值偏差",1000*d,3,"‰",gold)

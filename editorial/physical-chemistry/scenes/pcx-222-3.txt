@@ -1,0 +1,40 @@
+越过高温门槛谁变负？
+升高水浴温度
+蓝箭头从低温门槛指向金点，青箭头从金点指向高温门槛。向右为正，反向染红。35摄氏度时两箭头各是10开尔文，χ为2.5。升到50摄氏度，第二支折向左，温差成了−5开尔文，乘积变负，χ就低于2。
+===画面===
+const c=20+30*t
+const low=c-25
+const high=45-c
+const chi=2+0.5*low*high/100
+const left=65
+const right=575
+const lo=150
+const hi=490
+const p=65+17*(c-20)
+line(left,151,right,151,muted,3)
+line(lo,151,hi,151,aqua,7,0.42)
+for(let i=0;i<31;i++){
+const tick=left+17*i
+line(tick,154,tick,159,faint,1.5)
+}
+line(lo,117,lo,178,ink,2)
+line(hi,117,hi,178,ink,2)
+dash(lo,82,lo,117,muted,1.5)
+dash(hi,178,hi,221,muted,1.5)
+dash(p,82,p,221,gold,1.5)
+if(abs(low)>0.12){
+arrow(lo,82,p,82,low>0?blue:red,3)
+}else{
+dot(lo,82,3,muted)
+}
+if(abs(high)>0.12){
+arrow(p,221,hi,221,high>0?aqua:red,3)
+}else{
+dot(hi,221,3,muted)
+}
+dot(p,151,8,gold)
+mark(lo,105,"Tₗ",ink)
+mark(hi,198,"Tᵤ",ink)
+mark(p,252,"T",gold)
+meter("浴温",c,1,"°C",gold)
+meter("混合参数",chi,3,"",blue)

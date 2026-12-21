@@ -1,0 +1,31 @@
+甲多占的空间从哪来？
+右移界面
+示意槽的横截面固定，金色界面扫过的青色薄片原先属于β，现在归α。α多占12立方厘米时，β就少占12，两个dV必须反号。替换进总熵式，原先相加的p/T系数就变成甲减乙。
+===画面===
+const shift = 132*t
+const edge = 280+shift
+const volume = 12*t
+box(82,72,edge-82,144,blue,0.16)
+box(edge,72,558-edge,144,violet,0.16)
+box(280,72,shift,144,aqua,0.44)
+frame(82,72,476,144,ink,3,5)
+for(let i=0;i<8;i++){
+const x = 104+60*i
+line(x,205,x+18,205,muted,1,0.55)
+}
+dash(280,59,280,245,muted,2)
+line(edge,72,edge,216,gold,5)
+line(edge,72,edge+11,61,gold,3)
+line(edge+11,61,edge+11,71,gold,3)
+line(82,72,93,61,muted,2)
+line(93,61,569,61,muted,2)
+line(569,61,558,72,muted,2)
+line(569,61,569,204,muted,2)
+line(569,204,558,216,muted,2)
+line(edge,220,edge,248,aqua,2)
+line(280,245,edge,245,aqua,3)
+mark(173,142,"α",blue)
+mark(510,142,"β",violet)
+mark(346,267,"dV",aqua)
+meter("甲相体积差",volume,1,"cm³",blue)
+meter("乙相体积差",-volume,1,"cm³",violet)

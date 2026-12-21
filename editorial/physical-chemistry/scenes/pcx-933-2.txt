@@ -1,0 +1,31 @@
+两份增量相加漏了哪块？
+缩放两种步长
+示意图放大了原矩形的右上角。青条是原温下加气的贡献，紫条是原气量升温的贡献，红角是新加的气也升温带来的增量。它的宽随dn变，高随dT变，两步都减半，红角面积就只剩四分之一。
+===画面===
+const width=113*t
+const height=85*t
+const nPart=150*0.02*t
+const tPart=150*3*t/293
+const cross=nPart*3*t/293
+box(84,139,326,116,blue,0.10)
+line(84,139,410,139,ink,1.5)
+line(410,139,410,255,ink,1.5)
+dash(84,139,84,255,muted,1)
+dash(84,255,410,255,muted,1)
+dash(84,54,523,54,muted,1)
+dash(523,54,523,255,muted,1)
+line(410,139,523,139,muted,1)
+line(410,54,410,139,muted,1)
+box(410,139,width,116,aqua,0.60)
+box(84,139-height,326,height,violet,0.53)
+box(410,139-height,width,height,red,0.78)
+line(84,139-height,410+width,139-height,ink,2)
+line(410+width,139-height,410+width,255,ink,2)
+line(410,139-height,410,255,ink,1.5)
+line(84,139,410+width,139,ink,1.5)
+line(410,263,410+width,263,aqua,2)
+line(72,139-height,72,139,violet,2)
+mark(467,280,"dn",aqua)
+mark(45,97,"dT",violet)
+meter("一阶增量",nPart+tPart,2,"千帕",blue)
+meter("红角增量",cross,3,"千帕",red)

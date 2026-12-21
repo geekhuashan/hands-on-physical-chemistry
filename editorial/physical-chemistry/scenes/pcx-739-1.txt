@@ -1,0 +1,32 @@
+为什么压差翻倍，电流也翻倍？
+增大压差
+孔口截面积A和孔长L固定。压差Δp从5升到10千帕时，同一离壁距离处的蓝色流速箭头变为原来的两倍。近壁的净正电荷随水流动，每秒通过紫色截面的净电荷也翻倍。
+===画面===
+const p=5+5*t
+const shift=26*t+13*t*t
+box(57,34,526,37,ink,0.12,5)
+line(57,71,583,71,ink,3)
+box(57,72,526,180,blue,0.06,4)
+box(57,95,526,106,aqua,0.13,3)
+dash(57,95,583,95,muted,2)
+dash(460,97,460,249,violet,2)
+mark(460,265,"∣",violet)
+for(let i=0;i<9;i++){
+const x=87+57*i
+line(x-5,60,x+5,60,ink,2)
+}
+for(let i=0;i<7;i++){
+const x=87+61*i+shift
+const y=119+9*sin(i*2)
+ring(x,y,8,aqua,2)
+line(x-4,y,x+4,y,aqua,2)
+line(x,y-4,x,y+4,aqua,2)
+}
+line(123,139,123,205,muted,1,0.65)
+arrow(123,147,123+5*p,147,blue,3)
+arrow(123,174,123+7*p,174,blue,3)
+arrow(123,201,123+9*p,201,blue,3)
+arrow(77,235,77+12*p,235,aqua,4)
+mark(235,235,"Iₛ",aqua)
+meter("压差",p,1,"kPa",blue)
+meter("流动电流",0.7*p,1,"nA",aqua)

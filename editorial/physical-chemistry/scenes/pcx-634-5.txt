@@ -1,0 +1,35 @@
+金色还差多少才到半圆？
+调强共振光
+灰色虚线标出半圆边界，金扇占整圆的比例是 fₛ。W 从每秒 20 增至 90，A/W 从 0.50 降至约 0.11，金扇从 40% 扩至约 47.4%。红楔表示距半数还差的份额。
+===画面===
+const W=20+70*t
+const A=10
+const ratio=A/W
+const fs=1/(2+ratio)
+const start=-pi/2
+const stop=start+2*pi*fs
+const half=pi/2
+const cx=320
+const cy=150
+const r=104
+dot(cx,cy,r,blue,0.11)
+for(let i=0;i<100;i++){
+const a=lerp(start,stop,i/100)
+const b=lerp(start,stop,(i+1)/100)
+arc(cx,cy,r/2,a,b,gold,r)
+}
+for(let i=0;i<32;i++){
+const a=lerp(stop,half,i/32)
+const b=lerp(stop,half,(i+1)/32)
+arc(cx,cy,r/2,a,b,red,r,0.7)
+}
+ring(cx,cy,r,ink,2)
+dash(cx,37,cx,263,muted,2)
+line(cx,cy,cx+r*cos(stop),cy+r*sin(stop),ink,2)
+dot(cx,cy,4,ink)
+line(404,109,464,84,gold,2)
+mark(488,78,"fₛ",ink)
+line(cx,264,286,274,muted,2)
+mark(259,274,"½",muted)
+meter("上层占比",100*fs,1,"%",gold)
+meter("速率之比",ratio,2,"1",red)

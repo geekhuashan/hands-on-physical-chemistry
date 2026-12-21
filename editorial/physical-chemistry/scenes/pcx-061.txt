@@ -1,0 +1,75 @@
+筒壁温温的，空气升温多少？
+散热0.8焦
+散热1.2焦
+压下活塞|出气阀仍关着，活塞向下挤小蓝色气室，手和大气都沿下压方向对筒内系统做功。|W_{\rm in}=W_h+W_a
+能量分流|沿右图琥珀竖线向下看，从输入功先扣紫色散热，再扣青色筒体储能，底部蓝段就是空气所得。|\Delta U_g=W_{\rm in}-Q_o-\Delta U_b
+算出温升|活塞压到底时，用右侧空气所得的焦耳数除以这份空气的热容，就能在左侧读出温升。|\Delta T_g=\frac{\Delta U_g}{0.0416\,{\rm J/K}}
+示意中假设出气阀始终关闭，空气热容取每开尔文零点零四一六焦耳，散热零点八焦耳时温升约四十八点一开尔文。
+打气筒剖面
+能量分配
+向下压活塞
+===画面===
+const u=ease(t,0,0.92), s=u*(0.8+0.2*u), loss=k===0?0.8:1.2, gasEnd=4-loss-1.2;
+const py=94+48*u, cap=py+8, end=246, gas=gasEnd*s;
+const gx=375, gy=245, span=216, scale=45, nowX=gx+span*u;
+box(96,83,100,174,muted,0.22,12);
+box(105,87,82,159,faint,0.35,5);
+box(106,cap,80,end-cap,blue,0.26+0.24*gas/2,3);
+line(106,cap+2,106,244,aqua,2,0.64);
+line(186,cap+2,186,244,blue,2,0.72);
+for(let i=0;i<24;i++){
+const row=floor(i/4), col=i-4*row, px=115+18*col+4*sin(2*i+9*u), fy=(row+0.5+0.18*sin(3*i+8*u))/6;
+dot(px,cap+fy*(end-cap),2,ink,0.52+0.4*gas/2);
+}
+frame(96,83,100,174,muted,2,0.95,12);
+for(let i=0;i<10;i++){
+const yy=94+16*i, tick=i-2*floor(i/2)===0?10:5;
+line(88-tick,yy,88,yy,muted,1,0.73);
+}
+dash(106,94,186,94,ink,1,0.43);
+box(141,41+48*u,10,54,muted,1,3);
+line(144,45+48*u,144,py-3,ink,1,0.7);
+box(109,34+48*u,74,12,ink,1,5);
+line(120,38+48*u,172,38+48*u,muted,2,0.8);
+box(103,py-3,86,11,muted,1,3);
+line(105,cap,187,cap,aqua,3,0.45+0.55*s);
+oval(105,cap,10,7,aqua,0.22*s);
+oval(187,cap,10,7,aqua,0.22*s);
+arrow(219,31+48*u,219,66+48*u,gold,3,0.9);
+for(let i=0;i<3;i++){
+const hx=202+5*i, hy=cap+10*i, reach=12+11*loss*s;
+arrow(hx,hy,hx+reach,hy+6+3*i,violet,2,0.8*s);
+}
+box(83,249,126,13,muted,0.82,5);
+line(103,248,190,248,ink,2,0.73);
+line(146,258,146,271,muted,8);
+line(146,271,208,271,muted,8);
+ring(146,253,5,ink,1.5,0.9);
+line(142,253,150,253,gold,2);
+for(let i=1;i<5;i++){
+line(gx,gy-45*i,591,gy-45*i,faint,1,0.65);
+}
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, pa=a*(0.8+0.2*a), pb=b*(0.8+0.2*b), xa=gx+span*a, xb=gx+span*b;
+line(xa,gy-scale*4*pa,xb,gy-scale*4*pb,muted,1,0.54);
+line(xa,gy-scale*(4-loss)*pa,xb,gy-scale*(4-loss)*pb,violet,1,0.46);
+line(xa,gy-scale*gasEnd*pa,xb,gy-scale*gasEnd*pb,aqua,1,0.49);
+if(u>a){
+const c=min(u,b), m=(a+c)/2, q=m*(0.8+0.2*m), xc=gx+span*m, w=span*(c-a), top=gy-scale*4*q, split=gy-scale*(4-loss)*q, low=gy-scale*gasEnd*q;
+box(gx+span*a,low,w,gy-low,blue,0.58);
+box(gx+span*a,split,w,low-split,aqua,0.49);
+box(gx+span*a,top,w,split-top,violet,0.52);
+dot(xc,top,1.15,gold,0.7);
+}
+}
+arrow(gx,gy,604,gy,muted,2);
+arrow(gx,gy,gx,46,muted,2);
+mark(365,35,"E",ink);
+mark(612,263,"x",ink);
+dash(gx,gy-4*scale*s,nowX,gy-4*scale*s,gold,1,0.52);
+line(nowX,gy,nowX,gy-4*scale*s,gold,2,0.92);
+dot(nowX,gy-scale*gas,4,blue);
+dot(nowX,gy-scale*(4-loss)*s,4,aqua);
+dot(nowX,gy-scale*4*s,4.5,gold);
+meter("空气温升",gas/0.0416,1,"K",blue);
+meter("空气得能",gas,2,"J",blue);

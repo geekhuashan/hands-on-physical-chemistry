@@ -1,0 +1,33 @@
+提走−nF，为什么方向翻了？
+增加压强
+跷板示意同一次升压的两笔变化。左端金点跟着ΔᵣG往上，右端红点跟着E往下。升压25千帕时，左边增加0.25焦耳每摩尔，右边下降1.30微伏。每摩尔转移的电荷nF固定，除以−nF就会翻转方向。
+===画面===
+const dp = 25000*t
+const dg = 0.00001*dp
+const de = -1000000*dg/(2*96485)
+const angle = 0.32*t
+const dx = 208*cos(angle)
+const dy = 208*sin(angle)
+const left = 320-dx
+const right = 320+dx
+const yl = 147-dy
+const yr = 147+dy
+dash(83,147,557,147,muted,1.5)
+line(320,153,277,244,muted,4)
+line(320,153,363,244,muted,4)
+line(265,244,375,244,ink,4)
+line(left,yl,right,yr,ink,12)
+line(left,yl-3,right,yr-3,faint,2,0.8)
+dot(left,yl,10,gold)
+dot(right,yr,10,red)
+dot(320,147,11,ink)
+ring(320,147,7,faint,2)
+if(dy>5){
+arrow(left-24,147,left-24,yl,gold,2)
+arrow(right+24,147,right+24,yr,red,2)
+}
+mark(108,yl-30,"ΔᵣG",ink)
+mark(530,yr+31,"E",ink)
+mark(320,215,"−nF",ink)
+meter("自由能改变量",dg,2,"J/mol",gold)
+meter("电动势改变量",de,2,"μV",red)

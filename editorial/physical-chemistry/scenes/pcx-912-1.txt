@@ -1,0 +1,27 @@
+速度翻倍，动能为何变四倍？
+增大电子速率
+蓝色电子沿上方通道飞行，金色正方形的边长与速率v成正比，面积代表v²。速率从每秒一百万米增到两百万米时，正方形的面积变为原来的四倍。电子质量mₑ固定，动能Eₖ也变为原来的四倍。
+===画面===
+const s=1+t;
+const v=s*1000000;
+const energy=9.109e-31*v*v/2;
+const side=78*s;
+const left=320-side/2;
+const top=169-side/2;
+const phase=t*4-floor(t*4);
+line(85,58,555,58,faint,2);
+line(85,70,555,70,faint,2);
+arrow(110,64,110+80*s,64,blue,3);
+dot(350+170*phase,64,7,blue);
+ring(350+170*phase,64,11,blue,1,0.3);
+mark(91,38,"v",blue);
+frame(left,top,side,side,gold,3);
+line(left,top+side+12,left+side,top+side+12,ink,2);
+line(left,top+side+8,left,top+side+16,ink,2);
+line(left+side,top+side+8,left+side,top+side+16,ink,2);
+mark(320,top+side+31,"v",ink);
+mark(320,169,"v²",ink);
+mark(490,169,"Eₖ",gold);
+arrow(left+side+15,169,465,169,gold,2);
+meter("速率",s,2,"10⁶ m/s",blue);
+meter("动能",energy/1e-19,2,"10⁻¹⁹ J",gold);

@@ -1,0 +1,25 @@
+自由能下降，亲和势为何是正？
+拉大自由能落差
+假设蓝色起点固定，终点随反应条件改变。红箭头向下量出ΔᵣGₘ，金箭头从终点向上量同一段高度。红色读数从每摩尔−10变到−50千焦，金色读数就从10变到50千焦。负号把同一落差改记为正值。
+===画面===
+const a=10+40*t
+const low=86+3*a
+box(53,86,122,15,blue,0.18,4)
+box(373,low,109,15,blue,0.18,4)
+line(53,86,175,86,blue,4)
+line(373,low,482,low,blue,4)
+for(let i=0;i<24;i++){
+const u=i/24
+const v=(i+1)/24
+line(175+198*u,86+3*a*u*u*(3-2*u),175+198*v,86+3*a*v*v*(3-2*v),blue,4)
+}
+dot(153,77,8,blue)
+dot(401,low-9,8,blue)
+dash(175,86,559,86,muted,1)
+dash(482,low,559,low,muted,1)
+arrow(499,86,499,low,red,3)
+arrow(550,low,550,86,gold,3)
+mark(484,56,"ΔᵣGₘ",red)
+mark(567,56,"𝒜",gold)
+meter("自由能变",-a,0,"kJ/mol",red)
+meter("亲和势",a,0,"kJ/mol",gold)

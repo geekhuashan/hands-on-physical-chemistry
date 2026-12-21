@@ -1,0 +1,33 @@
+为什么要把浓度比平方？
+增加溶解量
+用这组假设值，两条蓝边都长到s／c°，相乘就是蓝框面积里的平方。青色内方块只占蓝框面积的16%，对应乘上盐水杯的γ₊γ₋。当s达到每升0.0125摩尔，青块面积刚好等于Kₛₚ。
+===画面===
+const s = lerp(0.005, 0.0125, t)
+const c0 = 1
+const gammaProduct = 0.16
+const side = 220 * s / 0.0125
+const inner = side * sqrt(gammaProduct)
+const product = gammaProduct * pow(s / c0, 2)
+const x = 182
+const y = 254
+box(x, y - side, side, side, blue, 0.10)
+for(let i=1;i<8;i++){
+const d = side * i / 8
+line(x + d, y - side, x + d, y, blue, 1, 0.26)
+line(x, y - d, x + side, y - d, blue, 1, 0.26)
+}
+frame(x, y - side, side, side, blue, 3)
+box(x, y - inner, inner, inner, aqua, 0.72)
+frame(x, y - inner, inner, inner, aqua, 2)
+line(x, 267, x + side, 267, blue, 2)
+line(x, 261, x, 273, blue, 2)
+line(x + side, 261, x + side, 273, blue, 2)
+line(163, y - side, 163, y, blue, 2)
+line(157, y - side, 169, y - side, blue, 2)
+line(157, y, 169, y, blue, 2)
+mark(x + side / 2, 284, "s/c°", blue)
+mark(122, y - side / 2, "s/c°", blue)
+line(x + inner + 4, y - inner / 2, x + inner + 32, y - inner / 2, aqua, 2)
+mark(x + inner + 65, y - inner / 2, "a₊a₋", ink)
+meter("溶解度量", s, 4, "mol/L", blue)
+meter("活度积", product, 7, "1", aqua)

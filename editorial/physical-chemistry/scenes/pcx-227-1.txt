@@ -1,0 +1,41 @@
+多加的糖从哪儿扣？
+增加初投糖量
+在二十摄氏度的示例中，初投量从250克增到300克，紫色晶层随余晶从50克增到100克而变厚。液面随晶层升高，蓝色液层等厚，表示溶入的糖始终是200克。金色括线标示初投量所对应的两部分。
+===画面===
+const initial=250+50*t;
+const solid=initial-200;
+const h=solid*0.65;
+const base=255;
+const top=base-h;
+const surface=top-117.5;
+box(181,surface,278,117.5,blue,0.09);
+box(182,top,276,h,violet,0.10);
+line(180,64,180,255,ink,3);
+line(460,64,460,255,ink,3);
+line(180,255,460,255,ink,3);
+line(172,62,468,62,muted,3);
+line(184,surface,456,surface,blue,2);
+for(let i=0;i<20;i++){
+const x=205+(i-floor(i/5)*5)*57;
+const y=surface+21+floor(i/5)*23;
+dot(x,y,3,blue,0.8);
+}
+for(let i=0;i<12;i++){
+const x=195+i*22;
+line(x,253,x+9,top+7,violet,1.5);
+line(x+9,top+7,x+19,253,violet,1.5);
+}
+line(125,surface+3,125,top-5,blue,3);
+line(120,surface+3,132,surface+3,blue,3);
+line(120,top-5,132,top-5,blue,3);
+mark(85,145,"mᴸ",blue);
+line(502,top,502,255,violet,3);
+line(496,top,509,top,violet,3);
+line(496,255,509,255,violet,3);
+mark(548,226,"mˢ",violet);
+line(550,surface,570,surface,gold,3);
+line(570,surface,570,255,gold,3);
+line(550,255,570,255,gold,3);
+mark(570,39,"m₀",gold);
+meter("初投糖量",initial,0,"g",gold);
+meter("余晶质量",solid,0,"g",violet);

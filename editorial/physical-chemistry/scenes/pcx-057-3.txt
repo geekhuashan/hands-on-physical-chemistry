@@ -1,0 +1,35 @@
+一片片的热量怎么加？
+推进融化边
+液水分数从零点五开始增加，金线标出当前的冰水边界，青色条带记录已经融掉的冰片。把各片的融化耗热相加，到液水分数为零点六时，共融化十克冰，恒压吸热三千三百四十焦，温度始终为零摄氏度。
+===画面===
+const x2=0.5+0.1*t
+const front=188+58.8*t
+const heat=0.1*334000*(x2-0.5)
+oval(315,147,267,100,muted,0.18)
+oval(315,143,258,92,aqua,0.24)
+oval(315,143,247,82,aqua,0.17)
+box(front,99,482-front,88,blue,0.28,4)
+line(front,99,482,99,blue,2,0.7)
+line(482,99,482,187,blue,2,0.7)
+line(482,187,front,187,blue,2,0.7)
+line(336,112,471,112,blue,2,0.45)
+line(425,173,465,133,blue,2,0.35)
+if(front>188){
+box(188,99,front-188,88,aqua,0.44)
+}
+for(let i=0;i<8;i++){
+const left=188+58.8*i*i/64
+if(front>left){
+line(left,100,left,186,muted,1,0.6)
+}
+}
+line(front,96,front,189,gold,3)
+dash(188,189,188,237,muted,1.5)
+dash(front,75,front,96,gold,1.5)
+mark(188,257,"x₁",ink)
+mark(front,58,"x₂",gold)
+line(502,75,502,133,ink,4)
+dot(502,137,5,ink)
+mark(532,78,"0",ink)
+meter("液水分数",x2,3,"",aqua)
+meter("恒压吸热",heat,0,"J",gold)

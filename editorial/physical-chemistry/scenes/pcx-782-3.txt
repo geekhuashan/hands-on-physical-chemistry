@@ -1,0 +1,30 @@
+一个松弛时间后还剩多少？
+延长等待时间
+用圆盘做个面积示意，整圆是起步的σ₀，蓝扇面占整圆的比例是e⁻ᵗ⁄τᴹ。金边退到灰虚线时，刚好等了一个τM，也就是5秒，指数等于负一。蓝色还占约37%，所以10帕剩约3.68帕。
+===画面===
+const sec=10*t
+const fraction=exp(-sec/5)
+const start=-pi/2
+const end=start+2*pi*fraction
+const ref=start+2*pi*exp(-1)
+const cx=320
+const cy=153
+const radius=103
+oval(cx,cy,radius,radius,faint)
+for(let i=0;i<100;i++){
+const a=start+(end-start)*i/100
+line(cx,cy,cx+radius*cos(a),cy+radius*sin(a),blue,7)
+}
+ring(cx,cy,radius,muted,2)
+arc(cx,cy,radius,start,end,blue,3)
+line(cx,cy,cx,cy-radius,ink,2)
+dash(cx,cy,cx+119*cos(ref),cy+119*sin(ref),muted,2)
+line(cx,cy,cx+radius*cos(end),cy+radius*sin(end),gold,3)
+dot(cx+radius*cos(end),cy+radius*sin(end),5,gold)
+dot(cx,cy,4,ink)
+line(195,103,223,115,muted,1)
+mark(170,94,"σ₀",ink)
+mark(350,29,"σ",gold)
+mark(427,247,"τM",muted)
+meter("等待时间",sec,1,"s",gold)
+meter("剪切应力",10*fraction,2,"Pa",blue)

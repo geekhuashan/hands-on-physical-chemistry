@@ -1,0 +1,29 @@
+每类珠子的熵贡献怎么算？
+调节红珠份额
+假设总量是一摩尔，红蓝两块的宽是各自的n_i，高从零线向上量−ln x_i，面积乘R就是各自的熵贡献。拖到各半，两块等宽等高，宽合起来是一摩尔，正好约掉R单位里的每摩尔。
+===画面===
+const a=lerp(0.1,0.5,t)
+const b=1-a
+const left=72
+const width=496
+const w=width*a
+const split=left+w
+const base=224
+const ha=-69*log(a)
+const hb=-69*log(b)
+line(left,base,left+width,base,ink,2)
+box(left,base-ha,w,ha,red,0.24)
+box(split,base-hb,width-w,hb,blue,0.29)
+frame(left,base-ha,w,ha,red,2)
+frame(split,base-hb,width-w,hb,blue,2)
+dash(49,base-ha,left,base-ha,muted,1)
+arrow(49,base,49,base-ha,red,2)
+dash(left+width,base-hb,592,base-hb,muted,1)
+arrow(592,base,592,base-hb,blue,2)
+line(left,239,split-4,239,red,2)
+line(split+4,239,left+width,239,blue,2)
+mark(left+w/2,263,"n_A",red)
+mark(split+(width-w)/2,263,"n_B",blue)
+mark(34,247,"0",muted)
+meter("红珠贡献",-8.314*a*log(a),2,"J K⁻¹",red)
+meter("蓝珠贡献",-8.314*b*log(b),2,"J K⁻¹",blue)

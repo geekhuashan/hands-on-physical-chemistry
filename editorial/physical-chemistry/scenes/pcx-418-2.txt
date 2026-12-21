@@ -1,0 +1,33 @@
+为什么要把电荷量乘上电动势？
+累加电荷
+青绿和蓝色小片的宽代表分段累加的电荷量，高代表每库仑对外做的电功。每片的面积就是这段电荷对应的电功，铺满 nF 时合计约为每摩尔反应 289 千焦，取负号就是自由能变化。
+===画面===
+const qMax = 2*96485
+const q = qMax*t
+const em = 1.50
+const left = 122
+const full = 418
+const edge = left+full*t
+const top = 72
+const base = 207
+const h = base-top
+frame(left,top,full,h,muted,2,0.75)
+for(let i=0;i<20;i++){
+const a = left+full*i/20
+const fill = full/20*clip(20*t-i)
+const shade = i-2*floor(i/2)==0 ? aqua : blue
+box(a,top,fill,h,shade,0.27)
+line(a,top,a,base,faint,1)
+}
+line(edge,top,edge,base,gold,3)
+dot(edge,top,5,gold)
+line(98,top,98,base,aqua,2)
+line(92,top,104,top,aqua,2)
+line(92,base,104,base,aqua,2)
+mark(70,139,"E",aqua)
+line(left,base+18,left,base+26,muted,2)
+line(left,base+22,left+full,base+22,muted,2)
+line(left+full,base+18,left+full,base+26,muted,2)
+mark(331,253,"nF",ink)
+meter("累计电荷",q,0,"C/mol",blue)
+meter("自由能变化",-q*em/1000,1,"kJ/mol",gold)

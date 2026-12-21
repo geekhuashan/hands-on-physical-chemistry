@@ -1,0 +1,73 @@
+热机从温水吸来百焦耳能留下多少功？
+室温20 ℃
+室温30 ℃
+温水推轮|看杯口上方活塞抬起，金色点沿右侧上弧向右走，吸来的热逐步变成膨胀功。|Q_h=nRT_h\ln(V_b/V_a)
+冷端收热|金色点绕到下弧向左走，活塞随之压回，青色曲线下的面积对应交给冷端的热。|Q_c/Q_h=T_c/T_h
+一圈结账|金色点回到起点，比较蓝青两弧与紫色绝热线围成的窄带和净功读数，室温越高留下的功越少。|W=Q_h-Q_c,\quad\eta=1-T_c/T_h
+假设杯水恒为40℃，可逆理想气体每圈吸热100焦耳，室温20℃时净功6.39焦耳，图中窄带与活塞行程均为示意。
+温水杯与活塞
+一圈的功与热
+推动活塞绕一圈
+===画面===
+const u=ease(t,0,0.9),Th=313.15,Tc=k===0?293.15:303.15,r=Th/Tc,h=pow(r,2.5),A=100/log(2),s=min(4*u,4),j=min(floor(s),3),f=s-j;
+const v=j===0?pow(2,f):j===1?2*pow(h,f):j===2?2*h/pow(2,f):h/pow(h,f);
+const T=j===0?Th:j===1?Th/pow(v/2,0.4):j===2?Tc:Tc*pow(h/v,0.4);
+const p=A*T/Th/v,Q=j===0?100*f:100;
+const W=j===0?100*f:j===1?100+A/0.4*(1-T/Th):j===2?100+A/0.4*(1-Tc/Th)-100*Tc/Th*f:100+A/0.4*(1-Tc/Th)-100*Tc/Th+A/0.4*(Tc/Th-T/Th);
+const px=376+(v-0.8)*125,py=258-p*1.4,top=188-(v-0.8)*66,theta=8*pi*u;
+box(20,18,274,264,faint,0.13,18);
+box(348,18,272,264,faint,0.1,18);
+box(56,205,172,61,blue,0.16,12);
+box(63,216,158,43,gold,0.25,7);
+oval(142,216,79,9,gold,0.4);
+arc(226,231,18,-pi/2,pi/2,ink,3);
+line(62,208,62,256,ink,3);
+line(62,256,221,256,ink,3);
+line(221,256,221,208,ink,3);
+box(91,top+7,98,199-top,blue,0.2);
+line(88,54,88,207,ink,3);
+line(192,54,192,207,ink,3);
+line(88,207,192,207,gold,5);
+box(87,top,106,9,ink,0.9,3);
+line(140,top,140,53,muted,4);
+line(140,53,231,75,muted,3);
+ring(231,75,31,ink,3);
+dot(231,75,5,gold);
+line(231-28*cos(theta),75-28*sin(theta),231+28*cos(theta),75+28*sin(theta),gold,3);
+line(231-28*sin(theta),75+28*cos(theta),231+28*sin(theta),75-28*cos(theta),muted,2);
+for(let i=0;i<6;i++){
+const yy=65+i*24;
+line(77,yy,85,yy,muted,1);
+}
+for(let i=0;i<20;i++){
+const xx=102+(i%5)*18,yy=top+23+floor(i/5)*(177-top)/4;
+dot(xx+3*sin(theta+i),yy,2.7,j===2?aqua:blue,0.9);
+}
+if(j===0){arrow(116,235,116,184,gold,3);}
+if(j===2){arrow(174,184,211,158,aqua,3);}
+line(88,54,108,54,aqua,4);
+line(172,54,192,54,aqua,4);
+arrow(367,258,604,258,muted,2);
+arrow(367,258,367,35,muted,2);
+mark(608,276,"V",ink);
+mark(357,30,"p",ink);
+for(let i=0;i<48;i++){
+const z=i/48,zz=(i+1)/48,b=pow(2,z),bb=pow(2,zz),c=2*pow(h,z),cc=2*pow(h,zz);
+const x1=376+(b-0.8)*125,x2=376+(bb-0.8)*125,y1=258-A/b*1.4,y2=258-A/bb*1.4;
+const xc1=376+(b*h-0.8)*125,xc2=376+(bb*h-0.8)*125,yc1=258-A*Tc/Th/(b*h)*1.4,yc2=258-A*Tc/Th/(bb*h)*1.4;
+line(x1,y1,x2,y2,blue,3);
+line(xc1,yc1,xc2,yc2,aqua,3);
+line(376+(c-0.8)*125,258-A*pow(2/c,0.4)/c*1.4,376+(cc-0.8)*125,258-A*pow(2/cc,0.4)/cc*1.4,violet,2);
+line(376+(c/2-0.8)*125,258-A*pow(2/c,0.4)/(c/2)*1.4,376+(cc/2-0.8)*125,258-A*pow(2/cc,0.4)/(cc/2)*1.4,violet,2);
+}
+for(let i=0;i<48;i++){
+const vv=1+(2*h-1)*(i+0.5)/48,hi=vv<=2?A/vv:A*pow(2/vv,0.4)/vv,lo=vv<h?A*pow(1/vv,0.4)/vv:A*Tc/Th/vv;
+line(376+(vv-0.8)*125,258-hi*1.4,376+(vv-0.8)*125,258-lo*1.4,gold,2,0.15+0.45*u);
+}
+dash(px,py,px,258,muted,1,0.6);
+dash(367,py,px,py,muted,1,0.6);
+line(px,py,px,258,gold,5,0.16);
+ring(401,258-A*1.4,5,ink,2);
+dot(px,py,5,gold);
+meter("累计吸热",Q,1,"J",gold);
+meter("累计净功",W,2,"J",aqua);

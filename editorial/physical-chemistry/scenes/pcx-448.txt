@@ -1,0 +1,86 @@
+钾还没扩散均匀，表针为何停了？
+外内活度比0.10
+外内活度比0.20
+钾过膜|左格较浓，青色钾离子净向右穿膜，氯离子留在原侧，表针随即偏向负侧。|V_m=\phi_{in}-\phi_{out}
+电力回拉|膜两面逐渐积起异号电荷，右图蓝线沿电压绝对值上升，追上青色的扩散驱动力线。|-FV_m=RT\ln(a_{in}/a_{out})
+表针停稳|右图两线相交时，钾离子的两个方向通量相等，表针停稳时左格仍比右格浓。|V_m=\frac{RT}{F}\ln(a_{out}/a_{in})
+假设膜只让钾通过，温度为310开尔文且活度近似固定，膜边电荷示意放大，外内活度比为0.10时表针停在约负61.5毫伏。
+双格透明槽
+摩尔能量图
+推进钾净迁移
+===画面===
+const ratio=k===0?0.1:0.2, thermal=8.314*310, faraday=96485;
+const chemical=thermal*log(1/ratio)/1000, equilibrium=1000000*chemical/faraday;
+const progress=ease(t,0,0.94), magnitude=equilibrium*progress, electrical=chemical*progress;
+const gx=374, gy=248, sx=3.22, sy=31, cursor=gx+sx*magnitude, endX=gx+sx*equilibrium;
+const targetY=gy-sy*chemical, nowY=gy-sy*electrical;
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.42);
+box(33,101,250,156,faint,0.16,12);
+box(39,119,238,132,blue,0.15,6);
+box(39,119,118,132,aqua,0.1,5);
+line(40,119,276,119,blue,2,0.8);
+frame(33,101,250,156,muted,2,0.95,12);
+for(let i=0;i<5;i++){
+const tickY=133+i*24;
+line(34,tickY,43,tickY,muted,1,0.7);
+line(273,tickY,282,tickY,muted,1,0.7);
+}
+box(153,104,10,150,violet,0.48,4);
+for(let i=0;i<6;i++){
+const poreY=128+i*22;
+box(153,poreY,10,4,aqua,0.45,2);
+}
+for(let i=0;i<10;i++){
+const ionX=53+floor(i/2)*18, ionY=148+(i-floor(i/2)*2)*65+5*sin(i*2);
+dot(ionX,ionY,4.2,aqua,0.88);
+ring(ionX+6,ionY+18,3.5,violet,1.5,0.92);
+}
+for(let i=0;i<2;i++){
+const ionX=204+i*43, ionY=173+i*43, visibility=i===0||k===1?0.9:0;
+dot(ionX,ionY,4.2,aqua,visibility);
+ring(ionX+9,ionY+15,3.5,violet,1.5,visibility);
+}
+for(let i=0;i<3;i++){
+const chargeY=143+i*39;
+line(140,chargeY,147,chargeY,violet,2,progress);
+line(169,chargeY,176,chargeY,gold,2,progress);
+line(172.5,chargeY-3.5,172.5,chargeY+3.5,gold,2,progress);
+}
+arrow(124,174,196,174,aqua,2,0.82);
+arrow(196,196,196-72*progress,196,gold,2,progress);
+dot(128+64*progress,174,4.8,aqua,1-progress);
+line(78,135,78,74,muted,2);
+line(78,74,113,74,muted,2);
+line(238,135,238,74,muted,2);
+line(238,74,203,74,muted,2);
+dot(78,135,3,ink);
+dot(238,135,3,ink);
+box(111,24,94,63,faint,1,10);
+frame(111,24,94,63,muted,2,0.95,10);
+arc(158,74,33,-2.68,-0.46,muted,2);
+for(let i=0;i<5;i++){
+const angle=-2.68+i*0.555;
+line(158+28*cos(angle),74+28*sin(angle),158+33*cos(angle),74+33*sin(angle),ink,1,0.7);
+}
+const needle=-1.57-magnitude*0.017;
+line(158,74,158+29*cos(needle),74+29*sin(needle),gold,2.5);
+dot(158,74,3,gold);
+for(let i=1;i<7;i++){
+line(gx+i*32.2,gy,gx+i*32.2,54,faint,1,0.45);
+line(gx,gy-i*31,605,gy-i*31,faint,1,0.45);
+}
+arrow(gx,gy,613,gy,muted,1.6);
+arrow(gx,gy,gx,44,muted,1.6);
+mark(599,269,"−V",ink);
+mark(374,28,"Δμ",ink);
+line(gx,targetY,605,targetY,aqua,2,0.88);
+line(gx,gy,605,gy-sy*faraday*(605-gx)/sx/1000000,blue,2,0.52);
+line(gx,gy,cursor,nowY,blue,3,1);
+dash(endX,gy,endX,targetY,muted,1,0.7);
+ring(endX,targetY,7,aqua,1.5,0.84);
+dash(cursor,gy,cursor,nowY,gold,1,0.62);
+line(cursor,nowY,cursor,targetY,gold,2,0.83);
+dot(cursor,nowY,4.5,gold);
+meter("膜电压",-magnitude,1,"mV",blue);
+meter("净驱动力",chemical-electrical,2,"kJ/mol",gold);

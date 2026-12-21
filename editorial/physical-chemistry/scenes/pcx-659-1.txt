@@ -1,0 +1,31 @@
+管口挂宽一点，能多托多少？
+增大挂液半径
+示意中γ固定，f取1。蓝色管沿从中心到边缘的金线是a。a从0.75增到1.25毫米，整圈2πa也按同样比例变长。青箭头合起来多托一些，恰好抵住随滴重增大的金箭头。
+===画面===
+const a=0.75+0.5*t
+const mass=40*a
+const force=mass*9.81
+const rim=72*a
+const size=pow(a,1/3)
+const left=320-rim
+const right=320+rim
+const lift=45*a
+box(left,43,2*rim,54,faint,1,5)
+line(left,43,left,99,muted,3)
+line(right,43,right,99,muted,3)
+oval(320,151,39*size,53*size,blue,0.24)
+oval(306,139,8*size,16*size,aqua,0.32)
+line(left+3,105,320-29*size,133,blue,2)
+line(right-3,105,320+29*size,133,blue,2)
+oval(320,99,rim,16,blue,0.17)
+arc(320,99,rim,0,0,blue,2)
+line(left,99,right,99,muted,1)
+line(320,99,right,99,gold,3)
+dot(320,99,3,ink)
+dot(right,99,3,blue)
+mark(320+rim/2,75,"a",ink)
+arrow(left-26,157,left-26,157-lift,aqua,4)
+arrow(right+26,157,right+26,157-lift,aqua,4)
+arrow(320,153,320,153+2*lift,gold,4)
+meter("挂液半径",a,2,"mm",blue)
+meter("落滴重量",force,0,"µN",gold)

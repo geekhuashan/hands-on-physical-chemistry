@@ -1,0 +1,32 @@
+分母为什么要平方？
+缩小两条边
+蓝边a是单体分压除以标准压力，蓝色正方形的面积就是分母。青线b是二聚体分压除以标准压力，对应分子。拖到两种分压都减半，蓝色面积只剩四分之一，青线长度还剩一半。
+===画面===
+const r = 1/(1+t)
+const s = 168*r
+const base = 238
+const left = 157
+const right = left+s
+const top = base-s
+frame(left,70,168,168,muted,1,0.48)
+box(left,top,s,s,blue,0.18)
+for(let i=1;i<8;i++){
+const gap = i*s/8
+line(left+gap,top,left+gap,base,blue,1,0.26)
+line(left,top+gap,right,top+gap,blue,1,0.26)
+}
+line(left,base,right,base,blue,4)
+line(left,base,left,top,blue,4)
+line(left,top,right,top,blue,2,0.68)
+line(right,top,right,base,blue,2,0.68)
+mark(left+s/2,266,"a",blue)
+mark(118,base-s/2,"a",blue)
+dash(right+8,top,450,top,faint,2)
+dash(333,base,450,base,faint,2)
+line(450,70,450,base,muted,2,0.55)
+line(450,base,450,top,aqua,6)
+line(442,top,458,top,aqua,2)
+line(442,base,458,base,aqua,2)
+mark(493,base-s/2,"b",aqua)
+meter("分子",r,3,"",aqua)
+meter("分母",r*r,3,"",blue)

@@ -1,0 +1,36 @@
+两点靠拢，坡度会变成多少？
+缩短参数间隔
+纵轴Ẽ表示以哈特里为单位的能量数值。紫圈固定在谷底，金点从右侧靠近。两点的能量数值之差等于参数间隔Δζ的平方，割线斜率因此等于Δζ。两点重合时，金线显示斜率为零的水平切线。
+===画面===
+const z0=27/16
+const h=0.6*(1-t)
+const left=0.9
+const sx=296
+const sy=218
+const y0=225
+const x0=78+(z0-left)*sx
+const x1=x0+h*sx
+const y1=y0-sy*h*h
+const slope=sy*h/sx
+const reach=min(95,20/max(slope,20/95))
+arrow(78,254,572,254,muted,1)
+arrow(78,254,78,42,muted,1)
+mark(602,254,"ζ",muted)
+mark(52,46,"Ẽ",muted)
+dash(78,y0,564,y0,faint,1)
+dash(x0,y0,x0,254,muted,1)
+for(let i=0;i<60;i++){
+const u=left+1.64*i/60
+const v=u+1.64/60
+line(78+(u-left)*sx,y0-sy*pow(u-z0,2),78+(v-left)*sx,y0-sy*pow(v-z0,2),blue,2)
+}
+line(x0-reach,y0+slope*reach,x0+223,y0-slope*223,gold,2)
+if(h>0){
+dash(x0,y0,x1,y0,muted,1)
+dash(x1,y1,x1,y0,muted,1)
+}
+dot(x1,y1,5,gold)
+ring(x0,y0,7,violet,2)
+mark(x0,274,"ζ*",violet)
+meter("参数间隔",h,3,"",gold)
+meter("无量纲坡度",h,3,"",violet)

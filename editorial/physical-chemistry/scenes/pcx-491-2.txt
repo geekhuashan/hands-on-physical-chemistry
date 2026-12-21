@@ -1,0 +1,34 @@
+电势升高，两点为何反着走？
+升高电势
+从左端把 φ 推高60毫伏，也就是两边各一个 b。蓝点的指数从0变成1，jₐ 就从2乘到约5.44。青点的指数从0变成−1，负号让 j_c 乘上 1/e，从8降到约2.94。
+===画面===
+const ba=60
+const bc=60
+const phi=60*t
+const ja=2*exp(phi/ba)
+const jc=8*exp(-phi/bc)
+const x=105+460*t
+const ya=241-22*ja
+const yc=241-22*jc
+arrow(105,241,601,241,muted,2)
+arrow(105,241,105,32,muted,2)
+dash(105,65,565,65,faint,1)
+dash(105,153,565,153,faint,1)
+dash(565,241,565,50,muted,1,0.45)
+dash(x,241,x,50,gold,2,0.65)
+for(let i=0;i<30;i++){
+const u=i/30
+const v=(i+1)/30
+line(105+460*u,241-44*exp(u),105+460*v,241-44*exp(v),blue,3)
+line(105+460*u,241-176*exp(-u),105+460*v,241-176*exp(-v),aqua,3)
+}
+dot(x,ya,7,blue)
+ring(x,ya,9,blue,2)
+ring(x,yc,12,aqua,3)
+dot(x,241,4,gold)
+mark(78,40,"j",muted)
+mark(603,263,"φ",muted)
+mark(105,264,"0",muted)
+mark(565,264,"bₐ",muted)
+meter("阳极电流",ja,2,"µA/cm²",blue)
+meter("阴极电流",jc,2,"µA/cm²",aqua)

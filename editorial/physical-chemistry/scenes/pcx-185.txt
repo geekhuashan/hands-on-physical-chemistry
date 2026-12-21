@@ -1,0 +1,74 @@
+压到多大，水才不再净流入糖浆？
+水活度 0.975
+水活度 0.93
+水往哪走|左槽装纯水，右槽装糖浆，青箭头指向水活度较低的一侧，右图起点低于零线。|\Delta\mu_0=RT\ln a_A
+压强补偿|压下右槽活塞，金点沿斜线升高，每增加一段压差，就补回一段水的化学势差。|\Delta\mu=\Delta\mu_0+\bar V_A\Delta p
+找到平衡|金点到达零线时，穿膜净流停止，读出此时压差，灰色虚线更早到零，代表理想混合估算。|\Pi\simeq-\frac{RT\ln a_A}{\bar V_A}
+假设温度为298 K、组成固定且水的偏摩尔体积恒定，活度0.975时约需3.48 MPa，活塞位移为示意。
+双槽渗透池
+水的化学势差
+压下活塞
+===画面===
+const activity=k===0?0.975:0.93, fraction=k===0?0.98:0.95;
+const thermal=8.314*298, volume=18.0e-6, initial=thermal*log(activity), ideal=thermal*log(fraction);
+const u=ease(t,0,0.93), equilibrium=-initial/volume/1e6, pressure=u*equilibrium, delta=initial*(1-u);
+const piston=101+4.7*pressure, flow=1-u, travel=13+28*flow;
+const originX=377, zeroY=70, scaleX=21, scaleY=1.005;
+const endX=originX+scaleX*equilibrium, idealX=originX-scaleX*ideal/volume/1e6;
+const startY=zeroY-scaleY*initial, idealY=zeroY-scaleY*ideal, pointX=originX+scaleX*pressure, pointY=zeroY-scaleY*delta;
+line(321,34,321,272,faint,1,0.65);
+box(33,249,248,15,muted,0.19,6);
+box(44,105,225,146,blue,0.09,12);
+box(49,126,106,121,aqua,0.19,5);
+box(159,piston+9,104,238-piston,gold,k===0?0.23:0.39,4);
+line(50,126,154,126,aqua,2,0.85);
+frame(44,105,225,146,muted,3,0.95,11);
+box(203,54,15,piston-49,muted,0.8,4);
+box(185,49,51,10,ink,0.88,4);
+frame(159,79,110,173,muted,3,0.8,5);
+box(162,piston,104,10,ink,0.91,3);
+line(164,piston+9,263,piston+9,gold,2,0.85);
+arrow(245,28,245,42+3.5*pressure,gold,3,0.24+0.76*u);
+for(let i=0;i<6;i++){
+const yy=116+20*i;
+line(270,yy,278-(i%2)*3,yy,muted,1,0.75);
+}
+for(let i=0;i<15;i++){
+const px=174+(i%5)*18, py=lerp(piston+22,233,(floor(i/5)+0.32*(i%2))/2.4);
+dot(px,py,k===0?3:3.7,gold,k===0?0.59:0.77);
+}
+box(151,107,10,140,violet,0.24,4);
+line(151,108,151,246,violet,1,0.92);
+line(161,108,161,246,violet,1,0.92);
+for(let i=0;i<11;i++){
+dot(156,116+12*i,1.4,ink,0.76);
+}
+for(let i=0;i<3;i++){
+const y=172+27*i, phase=(t*1.8+i/3)-floor(t*1.8+i/3);
+arrow(156-travel,y,156+travel,y,aqua,2.5,0.91*flow);
+dot(156-travel+2*travel*phase,y,2.7,ink,flow);
+}
+ring(156,226,5+4*u,aqua,1.5,0.4*u);
+for(let i=0;i<5;i++){
+const yy=106+36*i;
+line(originX,yy,608,yy,faint,1,0.65);
+}
+for(let i=0;i<5;i++){
+const xx=originX+42*(i+1);
+line(xx,zeroY,xx,258,faint,1,0.65);
+}
+arrow(originX,262,originX,38,muted,1.5,0.95);
+arrow(originX,zeroY,612,zeroY,muted,1.5,0.95);
+mark(361,34,"Δμ",ink);
+mark(598,47,"Δp",ink);
+dash(originX,idealY,idealX,zeroY,muted,2,0.9);
+ring(idealX,zeroY,4,muted,1.5,1);
+line(originX,startY,endX,zeroY,blue,2,0.43);
+ring(originX,startY,4,blue,2,0.95);
+ring(endX,zeroY,6,aqua,2,0.9);
+line(originX,startY,pointX,pointY,aqua,3,0.95);
+dash(originX,pointY,pointX,pointY,gold,1,0.48);
+dash(pointX,zeroY,pointX,pointY,gold,1,0.58);
+dot(pointX,pointY,5,gold,1);
+meter("外加压差",pressure,2,"MPa",gold);
+meter("化学势差",delta,1,"J/mol",aqua);

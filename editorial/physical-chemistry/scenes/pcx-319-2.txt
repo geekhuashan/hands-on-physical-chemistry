@@ -1,0 +1,28 @@
+电子换了层，两本账怎么平？
+移动一对电子
+三层能级等间隔，虚线沿换层方向延伸，两枚电子同时从中层跳到上下层。中层占据从二变零，上下层各添一枚。升降能量等大，电子总数和总能量都保持不变。
+===画面===
+const step = 1e-20
+const upperY = 150-70*t
+const lowerY = 150+70*t
+const middleCount = t<0.5?2:0
+const upperCount = t<0.5?0:1
+const totalEnergy = 2*step*upperCount+step*middleCount
+line(103,80,537,80,muted,3)
+line(103,150,537,150,muted,3)
+line(103,220,537,220,muted,3)
+mark(564,80,"2ε",ink)
+mark(564,150,"ε",ink)
+mark(564,220,"0",ink)
+ring(411,80,17,blue,2,0.5)
+ring(229,150,17,muted,2,0.5)
+ring(411,150,17,muted,2,0.5)
+ring(229,220,17,red,2,0.5)
+arrow(447,133,447,96,blue,3)
+arrow(193,167,193,204,red,3)
+dash(411,150,411,upperY,blue,2)
+dash(229,150,229,lowerY,red,2)
+dot(411,upperCount==0?150:80,12,blue)
+dot(229,upperCount==0?150:220,12,red)
+meter("中层占据",middleCount,0,"枚",blue)
+meter("总能量",totalEnergy/step,0,"10⁻²⁰ J",gold)

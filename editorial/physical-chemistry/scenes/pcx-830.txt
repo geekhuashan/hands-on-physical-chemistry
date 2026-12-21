@@ -1,0 +1,72 @@
+只记正负两档，平均线会停在哪？
+正档概率75%
+正档概率100%
+两档记分|看袋旁记分纸上的红蓝纽扣，拉动滑条时两档位置固定，色条长度显示各档所占份额。|s=\pm\frac12
+加权平均|红条伸长多少，蓝条就缩短多少，金色平均线随之上移，两档间距决定它移动多远。|m=\frac p2-\frac{1-p}{2}=p-\frac12
+平方偏差|两档平方后都给出四分之一，再减去均值的平方，右图金点向右走时方差随之下降。|v=\frac14-m^2=p(1-p)
+袋与色条示意可调的抽取概率，假设每次独立取样且自旋两档可准确区分，正档占四分之三时方差为零点一八七五ℏ²。
+纽扣袋与记分纸
+正档概率与方差
+提高正档概率
+===画面===
+const u=ease(t,0,0.92),p=0.5+(k===0?0.25:0.5)*u,m=p-0.5,v=p*(1-p);
+const topY=77,botY=219,meanY=148-284*m;
+const gx=382,gy=248,gw=210,gh=184,px=gx+gw*(2*p-1),py=gy-gh*4*v;
+line(321,28,321,272,faint,1,0.75);
+oval(91,248,66,8,faint,0.65);
+box(27,107,128,134,muted,0.20,41);
+frame(27,107,128,134,muted,2,0.9,41);
+oval(91,110,51,15,faint,1);
+arc(91,109,49,0.17,2.97,muted,2,0.9);
+line(49,123,134,123,muted,2,0.65);
+line(54,128,128,128,muted,1,0.45);
+for(let i=0;i<8;i++){
+const bx=57+23*(i-3*floor(i/3)),by=152+27*floor(i/3),bc=i%2===0?red:blue;
+dot(bx,by,10,bc,0.82);
+ring(bx,by,7,ink,1,0.35);
+dot(bx-2.5,by,1.5,ink,0.8);
+dot(bx+2.5,by,1.5,ink,0.8);
+}
+box(167,39,124,217,muted,0.10,9);
+frame(167,39,124,217,muted,1.5,0.7,9);
+box(208,33,42,13,muted,0.8,4);
+line(177,topY,281,topY,faint,1);
+line(177,botY,281,botY,faint,1);
+dash(177,148,281,148,muted,1,0.55);
+dot(190,topY,10,red);
+dot(190,botY,10,blue);
+for(let i=0;i<2;i++){
+const hx=187+6*i;
+dot(hx,topY,1.6,ink);
+dot(hx,botY,1.6,ink);
+}
+line(209,topY,273,topY,red,6,0.2);
+line(209,botY,273,botY,blue,6,0.2);
+line(209,topY,209+64*p,topY,red,6);
+if(p<1){
+line(209,botY,209+64*(1-p),botY,blue,6);
+}
+line(173,meanY,285,meanY,gold,2);
+dot(282,meanY,4,gold);
+for(let i=1;i<5;i++){
+const xx=gx+gw*i/4,yy=gy-gh*i/4;
+line(xx,gy-gh,xx,gy,faint,1,0.65);
+line(gx,yy,gx+gw,yy,faint,1,0.65);
+}
+arrow(gx,gy,gx+gw+9,gy,muted,1.5);
+arrow(gx,gy,gx,gy-gh-17,muted,1.5);
+mark(606,265,"p",ink);
+mark(366,46,"v",ink);
+for(let i=0;i<40;i++){
+const a=i/40,b=(i+1)/40,c=min(b,2*p-1);
+line(gx+gw*a,gy-gh*(1-a*a),gx+gw*b,gy-gh*(1-b*b),blue,2,0.6);
+if(c>a){
+line(gx+gw*a,gy-gh*(1-a*a),gx+gw*c,gy-gh*(1-c*c),aqua,3);
+}
+}
+dash(px,py,px,gy,muted,1,0.85);
+dash(gx,py,px,py,muted,1,0.85);
+ring(gx,gy-gh,6,blue,2);
+dot(px,py,5,gold);
+meter("期望值",m,3,"ℏ",blue);
+meter("方差",v,4,"ℏ²",blue);

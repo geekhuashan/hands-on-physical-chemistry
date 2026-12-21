@@ -1,0 +1,35 @@
+降温为什么能让水追上冰？
+加压并降温
+上方金箭头是增压，下方红箭头是降温。加压到四万帕时，冰的 Vₘ 大，青色贡献较长。降温时 dT 为负，−SₘdT 反成正值，水的蓝色贡献较长。两段接起来恰好同长，表示两相的 dμ 相等。
+===画面===
+const dp=20000+20000*t
+const va=19.63e-6
+const vb=18e-6
+const ds=6010/273.15
+const sa=40
+const dt=(vb-va)*dp/ds
+const xa=146+445*va*dp
+const xb=146+445*vb*dp
+const xend=xa-445*sa*dt
+box(67,97,88,129,blue,0.08,12)
+frame(67,97,88,129,blue,2,0.6,12)
+box(83,117,55,41,aqua,0.29,4)
+box(83,167,55,38,blue,0.26,4)
+line(82,116,139,116,ink,3)
+line(82,166,139,166,ink,3)
+line(110,103,110,116,muted,3)
+arrow(110,94-28*t,110,103,gold,4)
+arrow(111,229,111,246+14*t,red,3)
+line(146,137,xa,137,aqua,10)
+line(xa,137,xend,137,red,10)
+line(146,187,xb,187,blue,10)
+line(xb,187,xend,187,red,10)
+dot(xa,137,4,gold)
+dot(xb,187,4,gold)
+dash(xend,117,xend,210,muted,2)
+mark(111,39,"dp",gold)
+mark(111,278,"dT",red)
+mark(275,102,"Vₘ",ink)
+mark(xend,228,"dμ",ink)
+meter("新增压强",dp,0,"Pa",gold)
+meter("温度变化",1000*dt,2,"mK",red)

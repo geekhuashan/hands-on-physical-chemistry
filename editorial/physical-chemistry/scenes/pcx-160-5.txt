@@ -1,0 +1,33 @@
+糖进水后，为何总G会降？
+推近饱和
+青箭头表示糖进液体，红箭头表示糖回晶体。图中用浓度比近似活度比，液相化学势较低时，糖净溶入使总自由能下降。达到饱和时，两箭头等长，净溶解停止。
+===画面===
+const fraction=lerp(0.5,1,t)
+const difference=8.314*298.15*log(fraction)/1000
+box(267,61,309,181,blue,0.08,18)
+line(267,64,267,237,blue,1.5)
+box(76,85,190,141,violet,0.11,6)
+frame(76,85,190,141,violet,2,1,6)
+line(76,85,107,61,violet,2)
+line(107,61,288,61,violet,2)
+line(288,61,266,85,violet,2)
+for(let i=0;i<24;i++){
+const col=i%6
+const row=floor(i/6)
+dot(95+29*col,106+32*row,5,violet,0.76)
+}
+for(let i=0;i<32;i++){
+const slot=(i*13)%32
+const col=slot%8
+const row=floor(slot/8)
+const y=row<2?78+24*row:194+24*(row-2)
+dot(329+31*col+4*cos(slot),y+5*sin(slot),4,aqua,clip(32*fraction-i))
+}
+arrow(253,126,393,126,aqua,3)
+arrow(253+140*fraction,171,253,171,red,3)
+dash(267,226,267,252,muted,1.5)
+mark(172,251,"s",violet)
+mark(472,259,"sol",blue)
+mark(295,103,"B",aqua)
+meter("饱和占比",100*fraction,0,"%",aqua)
+meter("化学势差",difference,2,"kJ/mol",violet)

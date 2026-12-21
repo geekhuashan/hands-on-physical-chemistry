@@ -1,0 +1,24 @@
+四分之一为啥只减半？
+加水稀释
+把I_b除以标准值后的数画成青色面积，金边就是它的平方根。水加到四倍，青色只占原正方形的四分之一，金边却还剩一半。乘上−0.509，lgγ±从约−0.0161变到−0.00805。
+===画面===
+const b=0.001/(1+3*t)
+const root=sqrt(b)
+const side=184*root/sqrt(0.001)
+const lg=-0.509*root
+box(228,53,184,184,faint,0.5)
+box(228,237-side,side,side,aqua,0.6)
+frame(228,53,184,184,muted,2)
+dash(320,53,320,237,muted,1.5,0.8)
+dash(228,145,412,145,muted,1.5,0.8)
+line(228,237-side,228+side,237-side,aqua,2)
+line(228+side,237-side,228+side,237,aqua,2)
+line(228,237,228+side,237,gold,4)
+line(228,244,228,254,muted,1.5)
+line(228+side,244,228+side,254,muted,1.5)
+line(228,249,228+side,249,gold,2)
+dot(228+side,237,4,gold)
+mark(228+side/2,237-side/2,"Iᵦ/b°",ink)
+mark(228+side/2,271,"√",gold)
+meter("离子强度",b,6,"mol/kg",aqua)
+meter("常用对数",lg,5,"1",gold)

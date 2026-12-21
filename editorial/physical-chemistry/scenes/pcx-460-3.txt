@@ -1,0 +1,37 @@
+两安培不变，哪段变短？
+缩短导电路径
+假设缩短极距只改变内阻R，蓝段所示的两极电势差保持1.50伏。电流I固定在2.0安培，R减半时，红段IR就从0.60伏缩到0.30伏。金色括尺把两段接起来，槽压U便从2.10伏降到1.80伏。
+===画面===
+const current=2
+const resistance=0.30-0.15*t
+const loss=current*resistance
+const ua=1.50
+const voltage=ua+loss
+const left=92
+const right=left+1440*resistance
+const join=left+210*ua
+const end=left+210*voltage
+frame(65,71,510,105,muted,2,1,8)
+box(67,93,506,81,aqua,0.16,5)
+line(67,93,573,93,aqua,2)
+box(left-8,52,16,106,blue,1,3)
+box(right-8,52,16,106,violet,1,3)
+line(left,43,right,43,red,2)
+line(left,36,left,50,red,2)
+line(right,36,right,50,red,2)
+mark((left+right)/2,27,"R",red)
+arrow(left+22,132,right-22,132,ink,2)
+mark((left+right)/2,111,"I",ink)
+line(left,214,join,214,blue,6)
+line(join,214,end,214,red,6)
+line(left,206,left,222,blue,2)
+line(join,206,join,222,ink,2)
+line(end,206,end,222,red,2)
+mark((left+join)/2,194,"Δφ",blue)
+mark((join+end)/2,194,"IR",red)
+line(left,246,end,246,gold,3)
+line(left,238,left,246,gold,2)
+line(end,238,end,246,gold,2)
+mark((left+end)/2,268,"U",ink)
+meter("欧姆降",loss,2,"V",red)
+meter("槽压",voltage,2,"V",gold)

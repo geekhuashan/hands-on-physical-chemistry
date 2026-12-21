@@ -1,0 +1,44 @@
+再添一点糖，怎么看自由能？
+缩短添糖区间
+在二百九十八开尔文下，蓝边表示从千分之一摩尔起再添的糖量，红箭头表示混合自由能下降。用带负号的自由能变化除以添糖量，就得到金色割线的斜率。添糖区间越短，割线越接近起点的切线。
+===画面===
+const a=1
+const rt=8.314*298
+const chi=2000
+const b=0.001
+const d=0.002-0.0019*t
+const c=b+d
+const g0=chi*b+rt*(a*log(a/(a+b))+b*log(b/(a+b)))
+const g1=chi*c+rt*(a*log(a/(a+c))+c*log(c/(a+c)))
+const x0=68
+const y0=43
+const sx=150000
+const sy=4.1
+const u=x0+b*sx
+const v=y0-g0*sy
+const x=x0+c*sx
+const y=y0-g1*sy
+arrow(x0,260,590,260,muted,2)
+arrow(x0,260,x0,30,muted,2)
+for(let i=0;i<40;i++){
+const l=(i+1)*0.000085
+const r=l+0.000085
+const gl=chi*l+rt*(a*log(a/(a+l))+l*log(l/(a+l)))
+const gr=chi*r+rt*(a*log(a/(a+r))+r*log(r/(a+r)))
+line(x0+l*sx,y0-gl*sy,x0+r*sx,y0-gr*sy,ink,2)
+}
+dash(x0,v,u,v,muted,1)
+dash(u,v,u,260,muted,1)
+dash(x,y,x,260,muted,1)
+line(u,v,x,v,blue,4)
+line(u,v,x,y,gold,3)
+const head=min(8,(y-v)*0.65)
+line(x,v,x,y,red,2)
+line(x-head*0.7,y-head,x,y,red,2)
+line(x+head*0.7,y-head,x,y,red,2)
+dot(u,v,4,ink)
+dot(x,y,2,gold)
+mark(601,260,"nᵦ",ink)
+mark(38,41,"ΔG",ink)
+meter("添糖量",d,5,"mol",blue)
+meter("割线斜率",(g1-g0)/d,0,"J/mol",gold)

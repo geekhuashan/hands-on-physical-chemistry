@@ -1,0 +1,32 @@
+多放一个整波，q跳多远？
+拉长周期盒
+示意盒的左右端首尾相接，蓝波有两圈，紫波有三圈。金色的L从1微米拉到2微米，两条波都得拉长才能在端点接上。每多一圈要多转2π，摊到两倍长的盒边上，格距Δq就减半。
+===画面===
+const lengthUm=1+t
+const left=320-130*lengthUm
+const right=320+130*lengthUm
+const span=right-left
+const spacing=2*pi/(lengthUm*0.000001)
+frame(left,53,span,170,muted,2,0.8,4)
+dash(left,99,right,99,faint,2)
+dash(left,177,right,177,faint,2)
+dash(left,138,right,138,muted,1,0.5)
+for(let i=0;i<96;i++){
+const a=i/96
+const b=(i+1)/96
+line(left+span*a,99-24*sin(4*pi*a),left+span*b,99-24*sin(4*pi*b),blue,3)
+line(left+span*a,177-24*sin(6*pi*a),left+span*b,177-24*sin(6*pi*b),violet,3)
+}
+dot(left,99,5,blue)
+dot(right,99,5,blue)
+dot(left,177,5,violet)
+dot(right,177,5,violet)
+mark(320,37,"n=2",blue)
+mark(320,204,"n=3",violet)
+line(left,224,left,250,muted,1)
+line(right,224,right,250,muted,1)
+arrow(302,244,left,244,gold,2)
+arrow(338,244,right,244,gold,2)
+mark(320,244,"L",ink)
+meter("盒边长",lengthUm,2,"μm",gold)
+meter("波矢格距",spacing,0,"m⁻¹",blue)

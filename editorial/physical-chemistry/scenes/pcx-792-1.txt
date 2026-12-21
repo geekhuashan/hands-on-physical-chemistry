@@ -1,0 +1,32 @@
+两个球相减，留下哪一圈？
+加厚球壳
+蓝色剖面是半径固定的芯，青绿环是壳。把金色的δ从10纳米拉到25纳米，外半径R＋δ随之增大。两个半径分别立方，再乘同一个球体积系数，相减就扣掉了整个蓝芯。留下的壳体积乘ρ，才得到质量m。
+===画面===
+const R = 100
+const d = 10 + 15*t
+const s = 0.91
+const r = R*s
+const a = (R+d)*s
+const x = 264
+const y = 149
+const V = 4*pi*pow(R+d,3)/3
+const S = V-4*pi*pow(R,3)/3
+dot(x,y,a,aqua,0.30)
+ring(x,y,a,aqua,2.5)
+arc(x,y,a-4,3.55,5.55,aqua,3,0.55)
+dot(x,y,r,blue,0.19)
+ring(x,y,r,blue,2)
+arc(x,y,r-5,3.58,5.5,blue,2,0.35)
+dash(x-a,y,x,y,muted,1)
+line(x,y,x+r,y,blue,3)
+line(x+r,y,x+a,y,gold,5)
+dot(x,y,4,ink)
+dot(x+r,y,3,blue)
+dot(x+a,y,3,gold)
+line(x+r,y+8,x+r,201,blue,1)
+line(x+a,y-8,x+a,94,gold,1)
+line(x+a,94,441,94,gold,1)
+mark(309,128,"R",blue)
+mark(461,94,"δ",gold)
+meter("外球体积",V/1000000,2,"10⁶ nm³",blue)
+meter("壳体积",S/1000000,2,"10⁶ nm³",aqua)

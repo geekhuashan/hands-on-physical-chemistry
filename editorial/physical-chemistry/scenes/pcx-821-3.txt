@@ -1,0 +1,30 @@
+频率要多高才碰到门槛？
+移动入射频率
+蓝斜线是随ν增加的hν，灰横线是固定的W，这里假设W为4.20电子伏特。金点从横线下方移到上方，交点的ν₀约为1.02×10¹⁵赫兹。除以正数h只是换横向刻度，所以允许范围仍朝右。
+===画面===
+const W=4.2;
+const nu=(0.6+0.8*t)*1e15;
+const energy=6.626e-34*nu/1.602e-19;
+const threshold=W*1.602e-19/6.626e-34;
+const px=85+nu/1e15*340;
+const py=248-energy*30;
+const tx=85+threshold/1e15*340;
+const wy=248-W*30;
+line(85,248,580,248,muted,2);
+line(85,248,85,40,muted,2);
+arrow(565,248,583,248,muted,2);
+arrow(85,55,85,37,muted,2);
+mark(601,248,"ν",ink);
+mark(66,39,"E",ink);
+dash(85,wy,570,wy,muted,2);
+dash(tx,wy,tx,248,muted,1);
+mark(57,wy,"W",muted);
+mark(tx,275,"ν₀",ink);
+line(85,248,561,248-6.626e-34*1.4e15/1.602e-19*30,blue,3);
+dot(tx,wy,5,ink);
+line(px,wy,px,py,energy<W?red:aqua,4);
+dot(px,py,7,gold);
+mark(px-25,py-23,"hν",gold);
+arrow(tx+15,230,560,230,aqua,2,0.7);
+meter("入射频率",nu/1e15,2,"10¹⁵ Hz",blue);
+meter("能量差",energy-W,2,"eV",energy<W?red:aqua);

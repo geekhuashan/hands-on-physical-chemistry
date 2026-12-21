@@ -1,0 +1,33 @@
+排斥项里为何有三次方？
+向两端铺圆片
+蓝圈里是球心进不去的硬核。金色圆片从赤道往两端铺，越往外圆片越小。铺到上下各半个σ时，已扫过约69％的球体积。全铺满就是4πσ³÷3，亏空取正，再为每对折半并乘Nₐ就得到b。
+===画面===
+const s = 99
+const q = t
+const fraction = q*(3-q*q)/2
+const yy = s*q
+const edge = s*sqrt(1-q*q)
+oval(294,150,s,s,blue,0.08)
+ring(294,150,s,blue,2.5)
+for(let i=0;i<35;i++){
+const z = (i-17)/17
+const y = 150+s*z
+const w = s*sqrt(1-z*z)
+if(abs(z)<=q){
+line(294-w,y,294+w,y,gold,3,0.53)
+}
+}
+dash(195,150,393,150,muted,1)
+line(294-edge,150-yy,294+edge,150-yy,gold,2.5)
+line(294-edge,150+yy,294+edge,150+yy,gold,2.5)
+dot(294,150,4,ink)
+arrow(294,150,221,83,blue,2)
+mark(211,111,"σ",blue)
+dash(394,150,453,150,muted,1)
+dash(294+edge,150-yy,453,150-yy,muted,1)
+line(453,150-yy,453,150,gold,2)
+line(447,150-yy,459,150-yy,gold,2)
+line(447,150,459,150,gold,2)
+mark(481,117,"z",ink)
+meter("已扫体积",100*fraction,1,"%",gold)
+meter("排斥贡献",40*fraction,1,"cm³/mol",blue)

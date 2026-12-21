@@ -1,0 +1,31 @@
+两点靠拢，短线会有多陡？
+缩小取样间距
+示意图把距离按R、浓度按c∞来量。金色小三角的高除以底，就是两点间的坡度。间距从R缩到0.02R，坡度从切线的一半升到约0.98倍。两点无限靠近时，金线贴向蓝线，坡度就趋近c∞/R。
+===画面===
+const gap = 1 - 0.98*t
+const px = 118 + 326*gap
+const cy = gap/(1+gap)
+const py = 245 - 194*cy
+const tx = 118 + 326*gap/(1+gap)
+dash(85,51,574,51,muted,1,0.65)
+dash(118,61,118,245,muted,1,0.65)
+arrow(85,245,589,245,muted,2)
+arrow(85,245,85,30,muted,2)
+mark(61,37,"c",ink)
+mark(605,245,"r",ink)
+mark(60,65,"c∞",muted)
+mark(118,270,"R",ink)
+for(let i=0;i<56;i++){
+const u = 1.37*i/56
+const v = 1.37*(i+1)/56
+line(118+326*u,245-194*u/(1+u),118+326*v,245-194*v/(1+v),ink,2)
+}
+line(118,245,411.4,70.4,blue,2)
+line(118,245,px,245,gold,3)
+line(px,245,px,py,gold,2)
+line(118,245,px,py,gold,3)
+dash(tx,py,px,py,muted,1,0.75)
+dot(118,245,4,ink)
+dot(px,py,5,gold)
+meter("取样间距",gap,2,"R",blue)
+meter("相对坡度",1/(1+gap),2,"倍",gold)

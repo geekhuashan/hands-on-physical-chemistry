@@ -1,0 +1,67 @@
+---
+title: "高台阶明明费劲，为什么还能坐更多人？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-314"
+summary: "看台低层只有一张座椅，高层却有一整排。高一点的位置，最后可能坐下更多人吗？"
+tags: ["生活里的物理化学"]
+---
+
+两层台阶上摆着两排小椅子。手指沿椅背划过去，上层每道青线都只有下层的一半。可右图的金点停在1.50，上层的平均粒子数竟比下层多一半。
+
+下层四把，上层十二把。台阶高度和温度都锁住，只从上层撤掉六把。金点会落在代表打平的横虚线上方、线上，还是下方？
+
+<Experiment name="pcx-314" revision="3e3c4f95f3ce9505" />
+
+拖动「沿上层添椅」滑杆，看椅背的青线怎样逐把加进上层的总长度，再从右图斜线的空心起点追到金点。横虚线标着两排总长度相等的位置。椅背上的线始终一样长，金点却能穿过虚线，单个状态的劣势和整层的胜负就这样出现在同一个画面里。
+
+## 横着挪一把，能量变吗
+
+椅子代表粒子的状态，台面的高度代表能量。沿台面把椅子往旁边添一把，粒子多了一种待法，处在这种状态的能量却和同层其余状态一样。这些等能状态归在同一个能级，有几种，简并度就是几。粒子能换状态，也能和周围交换能量。对达到热平衡、稀薄到可用玻尔兹曼统计的粒子，上下各四把时，下层每把青线都更长，总和当然也更长。
+
+## 青线加起来，怎样变成人数
+
+要从青线的总长度算到平均有几个粒子，得给两层用同一把尺。用$i$标记能级，$g_i$数状态，$N_i$数平均粒子数，$\varepsilon_i$是单粒子处于该能级的能量，以焦耳计。绝对温度$T$用开尔文，玻尔兹曼常数$k_{\mathrm B}$用焦耳每开尔文，所以$k_{\mathrm B}T$也是能量，指数里的能量比值没有单位。
+
+$$
+N_i=Cg_i e^{-\varepsilon_i/(k_{\mathrm B}T)}
+$$
+
+<StepFigure name="pcx-314-1" revision="4b834cdd544a25ff" />
+
+$e$是自然指数的底数。固定温度，能量越高，带负号的指数就越小，单个状态的热权重也越小。把同层相等的权重加$g_i$次，再乘公共因子$C$，就换算成平均粒子数。添椅后，总粒子数没变，分配变了，$C$也得跟着调，让各能级的平均人数加回原来的总数。
+
+## 高处要多摆几把才够
+
+把下层记成$1$，上层记成$2$。要读出上层是下层的几倍，就把两个平均占据数相除。公共因子$C$约掉，同底指数相除，指数相减，留下上层比下层多出的那一步能量$\Delta\varepsilon=\varepsilon_2-\varepsilon_1$，单位是焦耳。
+
+$$
+\frac{N_2}{N_1}=\frac{g_2}{g_1}e^{-\Delta\varepsilon/(k_{\mathrm B}T)}
+$$
+
+<StepFigure name="pcx-314-2" revision="78bf14d92946faf3" />
+
+上层更高，能差为正，带负号的指数因子就小于一。添座只抬高前面的简并度之比。上层想赢，乘积得超过一。两边同乘指数因子的倒数，倒数为正，不等号方向照旧，指数中的负号翻成正号，得到座数之比要跨过的门槛。
+
+$$
+N_2>N_1\ \Longleftrightarrow\ \frac{g_2}{g_1}>e^{\Delta\varepsilon/(k_{\mathrm B}T)}
+$$
+
+<StepFigure name="pcx-314-3" revision="0bd268c60cbe30dd" />
+
+<figure className="pc-model not-prose"><fieldset><legend>两能级间隔相当于几个 kT</legend><div className="pc-choices"><label><input name="pc-7-4" className="pc-choice-0" type="radio" value="0" defaultChecked />0</label><label><input name="pc-7-4" className="pc-choice-1" type="radio" value="1" />1</label><label><input name="pc-7-4" className="pc-choice-2" type="radio" value="2" />2</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">占据上能级的比例 <strong>50 %</strong></span><span className="pc-now pc-now-1">占据上能级的比例 <strong>26.9 %</strong></span><span className="pc-now pc-now-2">占据上能级的比例 <strong>11.9 %</strong></span></div><div className="pc-row pc-row-0"><span>0</span><span><b style={{width:"100.000%"}} /></span><span>50 %</span></div><div className="pc-row pc-row-1"><span>1</span><span><b style={{width:"53.800%"}} /></span><span>26.9 %</span></div><div className="pc-row pc-row-2"><span>2</span><span><b style={{width:"23.800%"}} /></span><span>11.9 %</span></div><figcaption>假设两个能级的简并度相同。上能级的权重为负指数，除以两个权重之和，才是占据比例。</figcaption></figure>
+
+## 第八把刚刚好
+
+取300 K，能差取$k_{\mathrm B}T\ln 2$，约为$2.87\times10^{-21}\,\mathrm J$。除以同样以焦耳计的$k_{\mathrm B}T$，指数就成了$-\ln 2$。$\ln 2$是2的自然对数，取负后做指数运算，恰好得到二分之一。上层十二把除以下层四把，再乘二分之一，得到1.50。若只有这两层，共二十个粒子，按这个比值分，长期平均是上层十二个、下层八个。上层撤到六把，同样一除一乘，得到0.75。八把时正好打平，再添一把才会赢。
+
+真看台上，若改成一椅限坐一人，下层四把就顶多坐四人，平均八人的结果当场失效。实际选座还受视野、扶手和同伴影响，爬楼的费力程度也无法直接换成粒子的能差。把上层第八把小椅子推到位，八截短青线刚好拼成四截长青线。第九把滑进来时，每截青线仍只有半长，金点已经越过横线。
+
+<small>生活里的物理化学　·　314　·　[知识树 · 简并度与相对占据](/topics/physical-chemistry#s-7.2)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§7.2「Boltzmann统计」，第 397–410 页</summary>
+
+在总粒子数 N 与总能量 U 的两项约束下，先用排列数 t 计数，再以斯特林公式和拉格朗日乘子寻找最大项。书中将指数写成 α+βε<sub>i</sub>，因而式（7.15）的 β 为−1/kT。加入简并度 g<sub>i</sub> 得到式（7.20）的占据分布，非定位系统再除以 N!，占据比例相同，S 与 A 却有计数修正。最后比较最大项及其邻近分布，说明宏观粒子数下相对涨落很窄，替代成立于对数及宏观量层面。
+
+</details>

@@ -1,0 +1,76 @@
+负极多放一克能多供多少电？
+负极 3 克
+负极 4 克
+看电池|蓝色负极送出电子，青绿色正极接收电子，两端的起始额度都用质量除以摩尔质量再乘转移数。|N_{e,\pm}=z_\pm m_\pm/M_\pm
+对份额|沿右图向右拖动，两条线每走一步就各降一份，青绿线先触到底轴，放电便停在这里。|q_{\rm th}=F\min(N_{e,+},N_{e,-})
+换安时|把累计通过的电子摩尔数乘法拉第常数，再除以三千六百，右侧读数在两档都停在同一位置。|C_{\rm th}=q_{\rm th}/3600
+假设两极用足选定组成范围且无副反应，正极用完时已通过0.050摩尔电子，累计容量约为1.34安时。
+电池与灯珠
+剩余电子额度
+推进放电
+===画面===
+const nPos=0.05,nNeg=k===0?0.06:0.08,nLimit=min(nPos,nNeg),u=ease(t,0,0.94),passed=nLimit*u;
+const leftRemain=max(0,nNeg-passed),rightRemain=max(0,nPos-passed),capacity=96485*passed/3600;
+const x0=380,y0=249,sx=4100,sy=2350,px=x0+sx*passed,py=y0-sy*rightRemain,ny=y0-sy*leftRemain;
+const leftFill=1000*leftRemain,rightFill=1000*rightRemain,glow=0.12+0.88*(1-ease(u,0.985,1));
+box(43,132,229,101,muted,0.14,19);
+frame(43,132,229,101,muted,2.5,0.95,19);
+box(34,168,10,29,muted,0.9,3);
+box(272,172,12,21,muted,0.95,3);
+line(39,167,39,69,muted,2);
+line(39,69,137,69,muted,2);
+line(175,69,279,69,muted,2);
+line(279,69,279,171,muted,2);
+dot(156,68,30,gold,0.12*glow);
+dot(156,68,24,gold,0.13*glow);
+dot(156,68,19,gold,0.30*glow);
+ring(156,68,19,ink,1.7,0.85);
+line(138,69,149,69,muted,2);
+line(163,69,174,69,muted,2);
+line(149,69,153,63,gold,2,glow);
+line(153,63,159,74,gold,2,glow);
+line(159,74,163,69,gold,2,glow);
+arrow(67,59,113,59,blue,1.5,0.36+0.50*glow);
+arrow(196,59,242,59,blue,1.5,0.36+0.50*glow);
+const travel=190*u,wireDot=39+travel;
+if(wireDot<136 || wireDot>176){
+dot(wireDot,69,3.2,gold,0.9*glow);
+}
+box(59,152,91,60,blue,0.11,6);
+box(168,152,87,60,aqua,0.11,6);
+box(151,148,16,68,muted,0.14,5);
+dash(159,153,159,211,muted,1.5,0.8);
+frame(64,158,1000*nNeg,48,blue,1.4,0.50,4);
+frame(200,158,1000*nPos,48,aqua,1.4,0.50,4);
+if(leftFill>0){
+box(64,158,leftFill,48,blue,0.70,4);
+}
+if(rightFill>0){
+box(250-rightFill,158,rightFill,48,aqua,0.72,4);
+}
+line(49,142,58,142,ink,1.6);
+line(255,142,264,142,ink,1.6);
+line(259.5,137.5,259.5,146.5,ink,1.6);
+for(let i=1;i<9;i++){
+line(x0,y0-i*23.5,600,y0-i*23.5,faint,1,0.37);
+}
+for(let i=1;i<6;i++){
+line(x0+i*41,49,x0+i*41,y0,faint,1,0.37);
+}
+arrow(x0,y0,605,y0,muted,1.6);
+arrow(x0,y0,x0,42,muted,1.6);
+mark(610,269,"n",ink);
+mark(360,38,"N",ink);
+const stopX=x0+sx*nLimit;
+dash(stopX,49,stopX,y0,muted,1,0.48);
+line(x0,y0-sy*nPos,stopX,y0-sy*(nPos-nLimit),aqua,1.5,0.38);
+line(x0,y0-sy*nNeg,stopX,y0-sy*(nNeg-nLimit),blue,1.5,0.38);
+line(x0,y0-sy*nPos,px,py,aqua,3);
+line(x0,y0-sy*nNeg,px,ny,blue,3);
+ring(x0,y0-sy*nPos,4,aqua,1.5,0.8);
+ring(x0,y0-sy*nNeg,4,blue,1.5,0.8);
+dash(px,ny,px,y0,gold,1.4,0.65);
+dot(px,ny,5,gold);
+dot(px,py,5,gold);
+meter("负极余量",leftRemain*1000,1,"mmol",blue);
+meter("累计容量",capacity,2,"Ah",gold);

@@ -1,0 +1,39 @@
+两秒怎么拼出负三十五？
+延长通电时间
+从零线往左，每走满半秒就添一截青线。速度v始终是−17.5微米每秒，所以每截位移都是−8.75微米。金色小段接上还没走完的半秒。到2秒，四截合成向左35微米，这就是x。
+===画面===
+const time=2*t
+const velocity=(7.0e-10)*(-0.025)*1000/0.001
+const displacement=velocity*time*1e6
+const zero=495
+const scale=11
+const position=zero+scale*displacement
+const step=-velocity*0.5*1e6*scale
+frame(61,99,519,126,muted,2,0.85,15)
+line(76,119,565,119,blue,1,0.27)
+line(76,207,565,207,blue,1,0.27)
+arrow(393,58,545,58,blue,4)
+mark(468,31,"E",blue)
+dash(zero,92,zero,237,muted,2,0.8)
+mark(zero,258,"0",muted)
+for(let i=0;i<4;i++){
+const start=zero-i*step
+const finish=start-step
+dash(finish,184,start,184,faint,2)
+line(finish,177,finish,192,muted,1,0.65)
+if(time>=0.5*(i+1)){
+arrow(start,184,finish,184,aqua,3)
+}
+}
+const completed=floor(time/0.5)
+const last=zero-completed*step
+if(position<last){
+line(last,184,position,184,gold,4)
+}
+line(position,154,position,184,gold,2)
+oval(position,146,17,10,ink)
+oval(position-6,143,7,6,muted,0.55)
+dot(position,184,4,gold)
+mark(position,257-(1-clip((zero-position)/52))*25,"x",gold)
+meter("通电时间",time,2,"s",blue)
+meter("位移",displacement,2,"μm",gold)

@@ -1,0 +1,36 @@
+两点靠近，怎么就成了斜率？
+缩短温度间隔
+蓝线表示两路速率常数比的自然对数。金点向固定的蓝点靠近，温差从25缩到1开尔文，金色割线的斜率逐渐接近紫色切线的斜率。斜率为负，表示升温时第一路相对变慢。
+===画面===
+const d=25-24*t;
+const T0=423;
+const T1=T0+d;
+const a=30000/8.314;
+const f0=log(0.5);
+const f1=f0+a*(1/T1-1/T0);
+const slope=(f1-f0)/d;
+const tangent=-a/(T0*T0);
+const x0=70+11*(T0-415);
+const x1=70+11*(T1-415);
+const y0=65-125*f0;
+const y1=65-125*f1;
+arrow(70,255,590,255,muted,2);
+arrow(70,255,70,35,muted,2);
+dash(x0,255,x0,y0,muted,1);
+dash(x1,255,x1,y1,muted,1);
+dash(x0,y0,x1,y0,gold,2);
+dash(x1,y0,x1,y1,gold,2);
+for(let i=0;i<60;i++){
+const u=415+45*i/60;
+const v=415+45*(i+1)/60;
+line(70+11*(u-415),65-125*(f0+a*(1/u-1/T0)),70+11*(v-415),65-125*(f0+a*(1/v-1/T0)),blue,3);
+}
+line(92,65-125*(f0+tangent*(417-T0)),477,65-125*(f0+tangent*(452-T0)),violet,2);
+line(92,y0-125*slope*(417-T0),477,y0-125*slope*(452-T0),gold,2);
+dot(x0,y0,4,blue);
+dot(x1,y1,5,gold);
+mark(590,275,"T",muted);
+mark(42,37,"lnr",muted);
+mark((x0+x1)/2,275,"ΔT",gold);
+meter("温度间隔",d,1,"K",gold);
+meter("连线斜率",slope,5,"K⁻¹",gold);

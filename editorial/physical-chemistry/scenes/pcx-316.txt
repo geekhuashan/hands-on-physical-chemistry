@@ -1,0 +1,86 @@
+最高那叠能替整盘算到多准？
+四枚磁扣
+一千枚磁扣
+拨动磁扣|看金色磁扣从右格滑向左格，靠近均分时同一占据分布对应的号码摆法最多。|W_{\max}=\binom{N}{N/2}
+展开包络|下方各框逐组亮起，每种分布都按最高叠容量计入，右侧金点同步沿对数曲线上行。|\Omega_m\le mW_{\max}
+分摊误差|金点抵达曲线末端，把包络倍数取自然对数再除以磁扣总数，就得到每粒子的误差上界。|\frac{\ln\Omega-\ln W_{\max}}N\le\frac{\ln(N+1)}N
+假设号码可区分且左右独立，千枚图中每点代表二十五枚、每侧框代表五十种分布，中央框一种，终点上界约0.00691，无量纲。
+双格磁扣盘
+包络误差上界
+拨扣并展开包络
+===画面===
+const u=ease(t,0,0.9),N=k===0?4:1000,G=k===0?4:20,j=min(G,floor(u*(G+1))),m=k===0?1+j:1+50*j;
+const b=log(m)/N,B=log(N+1)/N,p=ease(t,0,0.65),count=k===0?4:40;
+frame(30,25,254,138,muted,3,1,14);
+box(38,33,111,122,blue,0.07,8);
+box(165,33,111,122,aqua,0.07,8);
+line(157,33,157,155,muted,3);
+line(42,145,145,145,faint,1);
+line(169,145,272,145,faint,1);
+for(let i=0;i<40;i++){
+if(i<count){
+const moving=k===0?i===1:i>=10&&i<20;
+const left=k===0?i===0:i<10;
+const local=k===0?i:i%10;
+const lx=k===0?70+36*i:53+19*(i%5),ly=k===0?91:55+27*floor(i/5);
+const rx=k===0?205+17*(i%2):181+19*((i-10)%5),ry=k===0?65+27*i:48+18*floor((i-10)/5);
+const px=left?lx:moving?lerp(rx,lx,p):rx,py=left?ly:moving?lerp(ry,ly,p):ry;
+dot(px+1,py+2,k===0?12:7,faint,0.8);
+dot(px,py,k===0?11:6,moving?gold:left?blue:aqua);
+ring(px,py,k===0?11:6,ink,1,0.7);
+if(k===0){
+line(px-4,py-4,px-4,py+4,ink,1);
+if(i>0){
+line(px,py-4,px,py+4,ink,1);
+}
+if(i>1){
+line(px+4,py-4,px+4,py+4,ink,1);
+}
+if(i>2){
+dot(px,py+7,1,ink);
+}
+}
+}
+}
+arrow(197,174,116,174,gold,2,0.8);
+line(40,270,274,270,muted,2);
+const cells=k===0?5:21,cw=226/cells;
+for(let i=0;i<21;i++){
+if(i<cells){
+const x=44+i*cw,active=i<=j,h=k===0?(i===0?6:i===1?4:i===2?4:1):0;
+frame(x,204,cw-2,62,faint,1,1,2);
+if(active){
+box(x,204,cw-2,62,gold,0.22,2);
+line(x,204,x+cw-2,204,gold,2);
+}
+if(k===0){
+const cards=i===0?6:i===1||i===2?4:1;
+for(let q=0;q<6;q++){
+if(q<cards||active){
+frame(x+3,258-q*9,cw-8,7,q<cards?blue:gold,1,0.9,1);
+}
+}
+}
+}
+}
+arrow(365,264,610,264,muted,2);
+arrow(365,264,365,33,muted,2);
+mark(610,282,"m",ink);
+mark(352,24,"δ",ink);
+for(let i=1;i<5;i++){
+line(366,264-i*52,600,264-i*52,faint,1,0.7);
+}
+for(let i=0;i<80;i++){
+const a=i/80,c=(i+1)/80,ya=264-208*log(1+N*a)/log(N+1),yc=264-208*log(1+N*c)/log(N+1);
+line(378+220*a,ya,378+220*c,yc,blue,2,0.75);
+if(c<=(m-1)/N){
+line(378+220*a,ya,378+220*c,yc,gold,3);
+}
+}
+const gx=378+220*(m-1)/N,gy=264-208*b/B;
+dash(gx,gy,gx,264,gold,1,0.7);
+dash(365,gy,gx,gy,gold,1,0.7);
+ring(378,264,4,ink,2);
+dot(gx,gy,6,gold);
+meter("包络倍数",m,0,"倍",gold);
+meter("误差上界",b,k===0?3:5,"",gold);

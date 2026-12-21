@@ -1,0 +1,72 @@
+多放八张散乱签，方形机会怎么变？
+十二张签
+二十张签
+看清纸签|左边每张纸签都有四点，青框圈出四张方形签，新增的散乱签只改变总张数。|\Omega=12\ \mathrm{or}\ 20
+均分机会|金框逐张扫过相同纸签，右边灰线累加全部机会，每张贡献同样大小的一份。|p=1/\Omega
+累加方形|右边青线遇到方形签才升一级，末端虚线标出四份机会，比较两盒终点的高低。|P(A)=4/\Omega
+示意将同质同折的纸签展开编号位置，假设充分混合且每张等概率，十二张中四张方形的概率为三分之一，扫描只演示计数。
+盒中纸签
+机会累加
+逐张清点纸签
+===画面===
+const N=k===0?12:20,u=ease(t,0.04,0.9),s=N*u,n=min(N,floor(s)),q=min(4,ceil(n/3)),p=q/N;
+const rows=N/4,top=150-rows*23,active=min(N-1,floor(s)),gx=372+224*n/N,gy=254-204*p;
+frame(26,24,260,250,muted,3,1,14);
+box(31,29,250,240,faint,0.22,10);
+line(35,42,277,42,muted,2);
+frame(112,30,88,7,muted,1,1,3);
+for(let i=0;i<20;i++){
+if(i<N){
+const col=i-4*floor(i/4),row=floor(i/4),cx=63+62*col,cy=top+46*row,sel=i<10&&i-3*floor(i/3)===0,done=i<n,now=i===active;
+const wob=sin(2*pi*u+i*1.7)*2*(1-u),xx=cx+wob,yy=cy+cos(2*pi*u+i)*2*(1-u);
+box(xx-24,yy-17,48,35,muted,0.2,4);
+box(xx-25,yy-19,48,35,ink,0.94,4);
+line(xx+14,yy-19,xx+23,yy-10,muted,1,0.6);
+if(sel){
+frame(xx-25,yy-19,48,35,aqua,2,1,4);
+dot(xx-8,yy-8,2.7,faint);
+dot(xx+7,yy-8,2.7,faint);
+dot(xx-8,yy+7,2.7,faint);
+dot(xx+7,yy+7,2.7,faint);
+}else{
+const a=sin(i*2.1),b=cos(i*1.4);
+dot(xx-12,yy-8+3*a,2.7,faint);
+dot(xx+7+3*b,yy-10,2.7,faint);
+dot(xx-4+4*b,yy+8,2.7,faint);
+dot(xx+13,yy+3+4*a,2.7,faint);
+}
+if(done){
+line(xx-20,yy+12,xx-13,yy+12,sel?aqua:blue,2);
+}
+if(now&&u<1){
+frame(xx-28,yy-22,54,41,gold,2,1,5);
+const scan=clip(s-floor(s));
+line(xx-22+44*scan,yy-15,xx-22+44*scan,yy+12,gold,2,0.85);
+}
+}
+}
+line(372,254,607,254,muted,2);
+line(372,254,372,38,muted,2);
+mark(608,277,"n/N",muted);
+mark(359,28,"P",muted);
+for(let i=0;i<4;i++){
+const yy=254-51*(i+1);
+line(373,yy,596,yy,faint,1,0.5);
+}
+line(372,254,372+224*n/N,254-204*n/N,muted,2,0.6);
+for(let i=0;i<20;i++){
+if(i<N){
+const x0=372+224*i/N,x1=372+224*(i+1)/N,c0=min(4,ceil(i/3)),c1=min(4,ceil((i+1)/3)),y0=254-204*c0/N,y1=254-204*c1/N;
+line(x0,y0,x1,y0,aqua,2,i<n?1:0.2);
+line(x1,y0,x1,y1,aqua,3,i<n?1:0.2);
+if(i<n){
+dot(x1,y1,2.5,c1>c0?aqua:blue,0.9);
+}
+}
+}
+dash(372,gy,gx,gy,gold,1,0.7);
+dash(gx,254,gx,gy,gold,1,0.7);
+dot(gx,gy,5,gold);
+ring(596,254-204*4/N,8,aqua,2,u);
+meter("已查纸签",n,0,"张",blue);
+meter("方形机会",100*p,1,"%",aqua);

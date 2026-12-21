@@ -1,0 +1,79 @@
+尾巴多两碳，百毫升能省多少？
+十二碳尾
+十一碳尾
+同一目标|看左边杯中水位和青绿液面保持原位，金色尾链逐格伸长，杯内粒子随所需浓度变稀。|c_{10}=9c^\circ
+对数下坡|沿右图蓝线向右走，每多一碳就下降同样一格，两条虚线帮你投影读出当前链长与对数浓度。|\log_{10}(c_n/c_{10})=-(n-10)\log_{10}3
+算出用量|把右图的对数落差还原成浓度比，再乘原先的九毫摩尔每升，左边读数给出百毫升所需用量。|c_n/c_{10}=3^{10-n}
+假设同温平衡、目标为45毫牛每米，十二碳尾每百毫升需0.10毫摩尔，滑动中的分数碳仅示意插值。
+洗剂水杯
+链长与对数浓度
+逐格加长尾链
+===画面===
+const endN=k===0?12:11, u=ease(t,0,0.94), n=lerp(10,endN,u), ratio=pow(3,10-n), conc=9*ratio, amount=0.1*conc;
+const tx=64, ty=65, step=16, tip=tx+step*(n-1), startTip=tx+9*step;
+const gx=409, gy=69, dx=85, dy=66, px=gx+dx*(n-10), py=gy+dy*(n-10), ex=gx+dx*(endN-10), ey=gy+dy*(endN-10);
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1,0.45);
+box(41,145,238,122,blue,0.09,16);
+box(54,172,212,88,blue,0.19,10);
+oval(160,173,106,15,blue,0.24);
+arc(160,173,1,0,pi,blue,1,0.3);
+line(56,174,264,174,aqua,2,0.78);
+line(47,148,54,247,muted,3);
+line(273,148,266,247,muted,3);
+line(65,261,255,261,muted,3);
+line(54,247,65,261,muted,3);
+line(266,247,255,261,muted,3);
+line(43,148,55,148,ink,2,0.68);
+line(265,148,277,148,ink,2,0.68);
+for(let i=0;i<5;i++){
+const yy=181+i*16;
+line(249,yy,259,yy,muted,1,0.76);
+}
+for(let i=0;i<9;i++){
+const xx=78+19*(i%3)+48*floor(i/3), yy=193+17*((i+floor(i/3))%3)+4*floor(i/3), opacity=clip(conc-abs(i-4));
+ring(xx,yy,4,muted,1,0.25);
+dot(xx,yy,3.3,blue,opacity);
+}
+for(let i=0;i<7;i++){
+const xx=79+i*24, yy=173;
+line(xx,yy-3,xx+3,yy-12,gold,1.4,0.72);
+dot(xx,yy+1,3.1,aqua);
+}
+ring(151,173,10,aqua,1,0.7);
+dash(151,162,110,101,aqua,1,0.55);
+dash(110,101,60,77,aqua,1,0.55);
+line(tx,ty,startTip,ty,muted,3,0.7);
+line(startTip,ty,tip,ty,gold,3);
+dot(45,ty,10,aqua);
+line(55,ty,tx,ty,aqua,2);
+for(let i=0;i<12;i++){
+const xx=tx+i*step, opacity=clip(n-i);
+ring(xx,ty,5,muted,1,0.34);
+dot(xx,ty,4,i<10?ink:gold,opacity);
+}
+ring(tip,ty,8,gold,1.5,0.9);
+dash(startTip,82,startTip,97,muted,1,0.65);
+dash(tip,82,tip,97,gold,1,0.8);
+line(startTip,94,tip,94,gold,2,0.8);
+for(let i=0;i<3;i++){
+const xx=gx+i*dx, yy=gy+i*dy;
+line(xx,50,xx,239,faint,1,0.66);
+line(380,yy,598,yy,faint,1,0.66);
+ring(xx,yy,5,muted,1.25,0.85);
+}
+arrow(380,239,601,239,muted,1.6);
+arrow(380,239,380,42,muted,1.6);
+mark(370,34,"lg",ink);
+mark(609,255,"n",ink);
+line(gx,gy,gx+2*dx,gy+2*dy,blue,2.2,0.53);
+line(gx,gy,px,py,blue,3.5);
+dash(gx,gy,px,gy,aqua,1.6,0.85);
+dash(px,gy,px,py,aqua,1.6,0.85);
+dash(px,py,px,239,gold,1.3,0.76);
+dash(380,py,px,py,gold,1.3,0.76);
+dot(gx,gy,4,ink);
+ring(ex,ey,10,violet,2,0.9);
+dot(px,py,5.5,gold);
+meter("百毫升用量",amount,2,"mmol",blue);
+meter("目标浓度",conc,2,"mM",blue);

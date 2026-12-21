@@ -1,0 +1,30 @@
+二级时，分母剩下什么？
+从一级滑到二级
+分数线上下各有一张蓝色C卡，两张成对约去。切换到二级时，分母多出一张紫色C卡，约分后它仍在分母，所以浓度指数是1−2，也就是−1。金色T⁻¹卡始终保留。
+===画面===
+const n=t<0.5?1:2
+const x=lerp(274,365,t)
+const y=lerp(188,167,t)
+const q=x+100
+line(154,146,496,146,ink,3)
+box(x-28,65,56,48,blue,0.12,6)
+frame(x-28,65,56,48,blue,2,1,6)
+box(x-28,y,56,48,blue,0.12,6)
+frame(x-28,y,56,48,blue,2,1,6)
+dash(x-39,100,x-39,y+13,blue,2)
+line(x-39,100,x-29,100,blue,2)
+line(x-39,y+13,x-29,y+13,blue,2)
+mark(x,89,"C",blue)
+mark(x,y+24,"C",blue)
+line(x-19,105,x+19,73,muted,2)
+line(x-19,y+40,x+19,y+8,muted,2)
+box(166,65,72,48,gold,0.18,6)
+frame(166,65,72,48,gold,2,1,6)
+mark(202,89,"T⁻¹",ink)
+if(n==2){
+box(q-28,y,56,48,violet,0.16,6)
+frame(q-28,y,56,48,violet,2,1,6)
+mark(q,y+24,"C",violet)
+}
+meter("反应级数",n,0,"",blue)
+meter("浓度指数",1-n,0,"",violet)

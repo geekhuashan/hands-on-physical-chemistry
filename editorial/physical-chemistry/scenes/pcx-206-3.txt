@@ -1,0 +1,32 @@
+乘上88，热量怎样变出来？
+提高正常沸点
+矩形高固定为每摩尔每开尔文88焦，宽表示正常沸点。宽从正己烷的342开尔文增到正癸烷的447开尔文，每宽一开尔文，面积就增加每摩尔88焦。面积对应的估算汽化焓从每摩尔30.1增到39.3千焦。
+===画面===
+const temp=342+105*t;
+const right=110+temp*0.9;
+const bottom=240;
+const top=82;
+frame(110,top,447*0.9,bottom-top,faint,1);
+for(let i=0;i<18;i++){
+const x=110+22.35*i;
+const w=max(0,min(22.35,right-x));
+if(w>0){
+line(x+w/2,top+1,x+w/2,bottom-1,aqua,w,0.2);
+frame(x,top,w,bottom-top,aqua,1,0.45);
+}
+}
+for(let i=0;i<7;i++){
+const y=top+(bottom-top)*i/7;
+line(110,y,right,y,aqua,1,0.5);
+}
+frame(110,top,right-110,bottom-top,gold,3);
+arrow(110,240,110,48,muted,2);
+arrow(110,240,580,240,muted,2);
+dash(82,top,110,top,muted,1);
+dash(right,240,right,261,muted,1);
+mark(110,30,"ΔS",ink);
+mark(580,270,"Tᵦ",ink);
+mark(56,82,"88",aqua);
+mark(310,160,"ΔH",gold);
+meter("正常沸点",temp,0,"K",blue)
+meter("估算汽化焓",temp*88/1000,1,"kJ/mol",gold)

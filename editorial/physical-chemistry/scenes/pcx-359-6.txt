@@ -1,0 +1,31 @@
+面积翻倍为何厚度减半？
+摊宽同一份铜
+这是等深剖面示意，金色铜层的厚度特意放大。mₘ除以ρ得到的铜体积始终相同，摊开的面积A从5.0增到10.0平方厘米，宽变成两倍，高度就减半，平均厚度约从4.41降到2.21微米。
+===画面===
+const a=5+5*t
+const h=63.55*60/(2*96485*8.96*a)*10000
+const w=230*a/5
+const thick=23*h
+const x=320-w/2
+const r=320+w/2
+const y=193-thick
+box(x,193,w,44,muted,0.17,5)
+frame(x,193,w,44,ink,2,0.8,5)
+box(x,y,w,thick,gold,0.43)
+frame(x,y,w,thick,gold,2)
+for(let i=0;i<16;i++){
+const sx=x+10+(w-20)*i/15
+line(sx-4,226,sx+4,217,muted,1,0.45)
+}
+dash(x,193,x,258,muted,1)
+dash(r,193,r,258,muted,1)
+line(x,254,r,254,blue,2)
+line(x,249,x,259,blue,2)
+line(r,249,r,259,blue,2)
+line(r+17,y,r+17,193,ink,1.5)
+line(r+11,y,r+23,y,ink,1.5)
+line(r+11,193,r+23,193,ink,1.5)
+mark(r+42,(y+193)/2,"h̄",ink)
+mark(320,276,"A",blue)
+meter("镀到面积",a,1,"cm²",blue)
+meter("平均厚度",h,2,"μm",blue)

@@ -1,0 +1,36 @@
+每小段温升怎么加起来？
+增加伸长量
+蓝带的高度是用300开尔文算出的起点斜率。每小块的宽度是一段伸长，面积就是这段带来的温升。用起点斜率近似整段，蓝块便可拼成一个矩形，宽到2.5厘米时约升0.05开尔文，再拉一倍就是0.10开尔文。
+===画面===
+const length=0.05*t
+const slope=300/0.30*0.002
+const rise=slope*length
+const left=106
+const base=224
+const top=100
+const width=440
+const current=left+width*length/0.05
+const cell=width/10
+arrow(left,base,573,base,muted,2)
+arrow(left,base,left,48,muted,2)
+mark(106,30,"T′",ink)
+mark(599,224,"ΔL",ink)
+dash(left,top,left+width,top,muted,1)
+dash(left+width/2,top,left+width/2,base,muted,1)
+dash(left+width,top,left+width,base,muted,1)
+line(left,top,left+width,top,blue,3)
+for(let i=0;i<10;i++){
+const x=left+i*cell
+const filled=min(cell,max(0,current-x))
+if(filled>0){
+box(x,top,filled,base-top,blue,0.26)
+line(x,top,x,base,blue,1,0.55)
+}
+}
+line(current,top,current,base,gold,3)
+dot(current,base,6,gold)
+mark(76,100,"2",blue)
+mark(326,252,"2.5",muted)
+mark(546,252,"5",muted)
+meter("伸长量",length*100,2,"cm",gold)
+meter("近似温升",rise,2,"K",blue)

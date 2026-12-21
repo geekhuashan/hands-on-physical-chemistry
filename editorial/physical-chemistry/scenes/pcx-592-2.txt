@@ -1,0 +1,37 @@
+筛掉机会后，过关那段变了吗？
+放宽取向筛口
+入口位置均匀时，青色筛口放宽使放行比例从四分之一增至二分之一。右侧蓝箭头标出固定的活化焓，过筛后仍沿同一路径越过关口。温度固定在298开尔文，熵因子和速率常数与前因子之比都翻倍。
+===画面===
+const p=0.25+0.25*t;
+const hf=exp(-50000/(8.314*298));
+const top=150-90*p;
+const bottom=150+90*p;
+dash(45,60,290,60,faint,1);
+dash(45,240,290,240,faint,1);
+line(295,60,295,top,ink,12);
+line(295,bottom,295,240,ink,12);
+line(288,top,309,top,aqua,4);
+line(288,bottom,309,bottom,aqua,4);
+for(let i=0;i<16;i++){
+const y=65+i*170/15;
+const x=65+155*(0.15+0.7*t);
+const pass=abs(y-150)<90*p;
+line(x-12,y,x+12,y,pass?aqua:muted,3);
+dot(x+12,y,3,pass?aqua:muted);
+}
+arrow(65,265,255,265,muted,2);
+line(320,235,380,235,ink,3);
+line(380,235,460,100,ink,3);
+line(460,100,540,235,ink,3);
+line(540,235,590,235,ink,3);
+dash(365,100,460,100,faint,1);
+arrow(365,230,365,105,blue,3);
+const u=0.12+0.76*t;
+const px=380+160*u;
+const py=235-135*(1-abs(2*u-1));
+dot(px,py-18,7,gold);
+arrow(320,150,355,150,aqua,3);
+mark(295,35,"p",aqua);
+mark(365,80,"ΔH‡",blue);
+meter("熵因子",p,2,"",aqua);
+meter("速率比例",p*hf*1000000000,3,"×10⁻⁹",gold);

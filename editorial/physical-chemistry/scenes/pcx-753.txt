@@ -1,0 +1,76 @@
+面霜里这颗油滴，剪切多强会断？
+剪切1000/s
+剪切2000/s
+液层错动|看水相上下两层的箭头反向滑动，层间距固定，速度差越大，局部剪切速率越高。|\dot\gamma\approx\frac{\Delta v}{\Delta y}
+油滴拉长|蓝色油滴沿斜向拉长，用黏度乘剪切速率得到拉扯应力，再除以界面恢复应力。|Ca=\frac{\eta_c\dot\gamma r}{\gamma_{ow}}
+读临界值|把毛细数设为零点五，反解出右图金点的临界半径，油滴半径超过它时更容易断开。|r_{\rm crit}\sim\frac{Ca_{\rm crit}\gamma_{ow}}{\eta_c\dot\gamma}
+假设黏性主导且临界毛细数为零点五，剪切达每秒两千时临界半径为二十五微米，三十微米油滴示意断开。
+面霜局部放大
+破滴半径曲线
+加大层间速度差
+===画面===
+const u = ease(t,0,0.91), shear = lerp(500,k===0?1000:2000,u);
+const viscosity = 0.1, tension = 0.01, critical = 0.5, radius = 30;
+const stress = viscosity*shear, ca = stress*radius*0.000001/tension, limit = 1000000*critical*tension/stress;
+const stretch = clip((ca-0.15)/0.35), neck = ease(ca,0.50,0.55), gap = 11*ease(ca,0.55,0.60);
+const half = lerp(39,58,stretch)+6*neck, thickness = lerp(37,29,stretch)+2*neck;
+const cx = 157, cy = 150, dx = cos(0.37), dy = -sin(0.37);
+box(24,35,266,230,blue,0.075,22);
+frame(24,35,266,230,muted,2,0.66,22);
+box(34,46,246,15,muted,0.23,6);
+box(34,239,246,15,muted,0.23,6);
+line(42,61,272,61,ink,1,0.48);
+line(42,239,272,239,ink,1,0.48);
+for(let i=0;i<13;i++){
+const xx = 48+18*i;
+line(xx,49,xx-5,58,muted,1,0.60);
+line(xx,242,xx-5,251,muted,1,0.60);
+}
+const speed = 23+0.024*shear;
+for(let i=0;i<3;i++){
+const xx = 70+87*i;
+line(xx-34,83,xx+34,83,faint,1,0.34);
+line(xx-34,217,xx+34,217,faint,1,0.34);
+arrow(xx-speed/2,83,xx+speed/2,83,aqua,2.5,0.88);
+arrow(xx+speed/2,217,xx-speed/2,217,aqua,2.5,0.88);
+}
+dash(48,85,48,215,muted,1,0.55);
+line(44,88,52,88,muted,1,0.73);
+line(44,212,52,212,muted,1,0.73);
+oval(cx,cy,39,37,blue,0.09);
+ring(cx,cy,38,muted,1,0.46);
+for(let i=0;i<80;i++){
+const s = -1+2*i/79, side = sign(s), h = 2*abs(s)-1;
+const span = thickness*lerp(sqrt(max(0,1-s*s)),sqrt(max(0,1-h*h)),neck);
+const along = half*s+side*gap, bx = cx+dx*along, by = cy+dy*along;
+line(bx+dy*span,by-dx*span,bx-dy*span,by+dx*span,blue,2.6,1);
+dot(bx+dy*span,by-dx*span,1.45,aqua,0.94);
+dot(bx-dy*span,by+dx*span,1.45,aqua,0.94);
+}
+arrow(112,123,96-10*stretch,130+4*stretch,aqua,2,0.70);
+arrow(202,177,218+10*stretch,170-4*stretch,aqua,2,0.70);
+const x0 = 380, y0 = 246, xs = 0.144, ys = 1.78;
+const px = x0+xs*(shear-500), py = y0-ys*limit, yr = y0-ys*radius;
+for(let i=0;i<5;i++){
+const yy = y0-ys*20*(i+1);
+line(x0,yy,601,yy,faint,1,0.24);
+}
+arrow(x0,y0,x0,38,muted,1.6);
+arrow(x0,y0,613,y0,muted,1.6);
+mark(362,43,"r",ink);
+mark(601,269,"γ̇",ink);
+dash(x0,yr,598,yr,violet,1.5,0.85);
+for(let i=0;i<48;i++){
+const g = 500+1500*i/48, gn = 500+1500*(i+1)/48;
+line(x0+xs*(g-500),y0-ys*50000/g,x0+xs*(gn-500),y0-ys*50000/gn,blue,2.2,0.56);
+const a = lerp(500,shear,i/48), b = lerp(500,shear,(i+1)/48);
+line(x0+xs*(a-500),y0-ys*50000/a,x0+xs*(b-500),y0-ys*50000/b,aqua,2.8,0.95);
+}
+ring(x0,y0-ys*100,4,muted,1.5,0.85);
+ring(x0+xs*(50000/radius-500),yr,4,violet,1.5,0.95);
+dash(px,py,px,y0,gold,1.3,0.7);
+dash(x0,py,px,py,gold,1.3,0.7);
+ring(px,py,9,gold,1.4,0.55);
+dot(px,py,4.7,gold);
+meter("剪切速率",shear,0,"s⁻¹",aqua);
+meter("临界半径",limit,1,"μm",gold);

@@ -1,0 +1,31 @@
+板速一样，为什么蜜层错得更多？
+收窄板缝
+灰色竖虚线标出蜜中标记的起点，金线连起同一段时间后的标记。上板每秒仍走4毫米，紫色括线标出的板缝 h 减半。青绿两点的竖直间隔固定，横向错开翻倍，剪切速率也翻倍。
+===画面===
+const h = 2 - t
+const top = 230 - 80 * h
+const lowerX = 260 + 27 / h
+const upperX = 260 + 54 / h
+box(133,top,353,230-top,gold,0.16)
+dash(260,top,260,230,muted,2)
+box(102,230,413,14,ink,0.9,4)
+box(119,top-13,392,13,blue,0.8,4)
+arrow(260,top-21,368,top-21,blue,3)
+mark(407,top-21,"Δv",ink)
+line(260,230,368,top,gold,3)
+for(let i=0;i<5;i++){
+const fraction = i / 4
+dot(260+108*fraction,230-(230-top)*fraction,4,gold)
+}
+dash(260,190,lowerX,190,aqua,2)
+dash(260,150,upperX,150,aqua,2)
+dot(lowerX,190,6,aqua)
+dot(upperX,150,6,aqua)
+line(upperX,150,upperX,190,aqua,1,0.7)
+line(lowerX,190,upperX,190,aqua,3)
+line(530,top,530,230,violet,2)
+line(522,top,538,top,violet,2)
+line(522,230,538,230,violet,2)
+mark(553,(top+230)/2,"h",ink)
+meter("板缝",h,2,"mm",violet)
+meter("剪切速率",4/h,2,"s⁻¹",blue)

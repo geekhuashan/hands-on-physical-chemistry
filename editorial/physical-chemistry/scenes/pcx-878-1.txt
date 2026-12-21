@@ -1,0 +1,35 @@
+每跨一格，波怎么往前走？
+沿波移动探针
+四个蓝色位置和两端灰刻线把波分成 N+1＝5 格。示意取 j＝2，两端之间刚好放下两个半波。金点从左刻线移到第一个蓝点时，相位走了 2π/5，这就是 Eⱼ 式里送进余弦的角。
+===画面===
+const step = 104
+const left = 60
+const base = 150
+const angle = 2*pi/5
+const probe = 5*t
+const phase = probe*angle
+const height = sin(phase)
+dash(44,base,597,base,muted,1)
+line(left,62,left,226,muted,2)
+line(580,62,580,226,muted,2)
+for(let i=1;i<5;i++){
+const x = left+step*i
+oval(x,base-18,13,18,aqua,0.22)
+oval(x,base+18,13,18,blue,0.22)
+dash(x,base,x,base-66*sin(i*angle),blue,1)
+dot(x,base,4,ink)
+dot(x,base-66*sin(i*angle),5,blue)
+}
+for(let i=0;i<80;i++){
+const a = i/16
+const b = (i+1)/16
+line(left+step*a,base-66*sin(a*angle),left+step*b,base-66*sin(b*angle),blue,3)
+}
+line(left,248,left+step,248,muted,1)
+line(left,243,left,253,muted,1)
+line(left+step,243,left+step,253,muted,1)
+mark(112,270,"Δφ",ink)
+dash(left+step*probe,base,left+step*probe,base-66*height,gold,2)
+dot(left+step*probe,base-66*height,7,gold)
+meter("相位",phase,2,"rad",gold)
+meter("相对振幅",height,2,"1",blue)

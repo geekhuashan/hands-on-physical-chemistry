@@ -1,0 +1,33 @@
+空格一样多，压力为何改变方向？
+压缩气体空间
+示意取 ΔG°ads 为零、温度300开尔文，八格中始终四格已占，故 Q 等于分压比的倒数。左侧活塞压缩同一批气体，分压比从0.5升至2，Q 从2降至0.5，蓝色进入箭头变长，ΔG 由正转负。
+===画面===
+const w=400-300*t;
+const p=200/w;
+const Q=1/p;
+const G=8.314*300*log(Q);
+const left=510-w;
+frame(left,55,w,120,muted,2);
+line(left,48,left,182,ink,5);
+line(left-28,115,left,115,ink,4);
+line(510,55,510,250,ink,4);
+line(535,55,535,250,muted,2);
+for(let i=0;i<6;i++){
+const x=left+w*(0.18+0.3*(i%3));
+const y=88+50*floor(i/3);
+ring(x,y,6,blue,2);
+}
+for(let i=0;i<8;i++){
+const y=68+24*i;
+ring(522,y,8,muted,1.5);
+if(i<4){
+dot(522,y,6,aqua);
+}
+}
+arrow(425-30*p,210,425,210,blue,4);
+arrow(425,242,395,242,red,4);
+mark(335,210,"p",blue);
+mark(576,113,"θ",aqua);
+mark(576,209,"1−θ",muted);
+meter("分压比",p,2,"",blue);
+meter("当前自由能",G/1000,2,"kJ/mol",gold);

@@ -1,0 +1,79 @@
+白花全化了，就到克拉夫点了吗？
+冷到283 K
+暖到308 K
+杯底白片|拖动滑条改变水温，看杯底白片如何随温度长大或缩小，杯中皂的总量保持不变。|c_{\rm tot}=3.00
+沿线找值|跟着右图琥珀点读饱和浓度，再和紫色投料线比高度，青绿线标出形成胶束的门槛。|S=2e^{-\frac{30000}{R}(\frac1T-\frac1{293})}
+算剩多少|把投料线高出琥珀点的浓度差乘以液体体积，读出杯底晶体量，点到线上便归零。|n=0.100\max(0,3-S)
+假设一价皂盐在无外加盐的稀溶液中完全解离，白片大小用放大示意，冷到283 K时约有0.171毫摩尔皂结晶。
+玻璃杯剖面
+温度与浓度
+改变水温
+===画面===
+const u=ease(t,0,0.94), temp=k===0?lerp(308,283,u):lerp(283,308,u);
+const a=30000/8.314, sat=2*exp(-a*(1/temp-1/293)), solid=0.100*max(0,3-sat), frac=clip(solid/0.171);
+const x0=380, y0=252, dx=7.4, dy=46, xp=x0+(temp-282)*dx, yp=y0-sat*dy;
+const yt=y0-3*dy, yc=y0-4*dy, tk=1/(1/293-log(2)/a), xk=x0+(tk-282)*dx;
+const xs=x0+((k===0?308:283)-282)*dx, ys=y0-(k===0?2*exp(-a*(1/308-1/293)):2*exp(-a*(1/283-1/293)))*dy;
+box(20,18,274,264,faint,0.12,20);
+box(348,18,272,264,faint,0.12,20);
+oval(152,255,101,11,faint,0.32);
+box(68,53,168,194,blue,0.08,22);
+box(74,102,156,139,blue,0.17,17);
+box(74,113,156,123,aqua,0.07,15);
+oval(152,103,78,11,blue,0.22);
+line(77,103,227,103,aqua,1.5,0.66);
+oval(152,56,84,12,muted,0.19);
+line(68,56,68,221,muted,2,0.8);
+line(236,56,236,221,muted,2,0.8);
+arc(90,221,22,0.5*pi,pi,muted,2,0.8);
+arc(214,221,22,0,0.5*pi,muted,2,0.8);
+line(90,243,214,243,muted,2,0.8);
+line(80,74,80,212,ink,1,0.22);
+line(224,80,224,210,blue,1,0.35);
+for(let i=0;i<6;i++){
+const yy=83+i*22;
+line(i%2===0?202:208,yy,219,yy,muted,1.2,0.65);
+}
+oval(151,228,66,8,blue,0.14);
+if(frac>0){
+for(let i=0;i<7;i++){
+const cx=99+i*17+3*sin(i*2), cy=226-11*(i%3)-5*sin(i*2), r=sqrt(frac)*(10+5*(i%3)), h=r*(i%2===0?0.64:-0.48);
+line(cx-r,cy+h,cx+r,cy-h,blue,0.6*r,0.78);
+line(cx-r,cy+h,cx+r,cy-h,ink,0.31*r,0.95);
+line(cx-r*0.65,cy+h*0.65-0.13*r,cx+r*0.58,cy-h*0.58-0.13*r,aqua,0.08*r,0.8);
+}
+}
+box(251,87,14,123,muted,0.2,7);
+frame(251,87,14,123,muted,1.4,0.75,7);
+const therm=197-(temp-283)*3.8;
+line(258,199,258,therm,gold,5,0.95);
+dot(258,210,9,gold,0.90);
+for(let i=0;i<5;i++){
+const yy=102+i*22;
+line(270,yy,276,yy,muted,1,0.7);
+}
+for(let i=0;i<5;i++){
+const yy=y0-i*dy;
+line(x0,yy,604,yy,faint,1,0.25);
+}
+dash(x0,yc,604,yc,aqua,1.6,0.85);
+dash(x0,yt,604,yt,violet,1.6,0.9);
+arrow(x0,y0,608,y0,muted,1.5);
+arrow(x0,y0,x0,42,muted,1.5);
+mark(364,48,"S",ink);
+mark(607,267,"T",ink);
+for(let i=0;i<60;i++){
+const p=282+i*0.5, q=p+0.5, ya=y0-2*exp(-a*(1/p-1/293))*dy, yb=y0-2*exp(-a*(1/q-1/293))*dy;
+line(x0+(p-282)*dx,ya,x0+(q-282)*dx,yb,blue,2,k===0?q>=temp&&p<=308?1:0.45:p<=temp&&q>=283?1:0.45);
+}
+ring(xk,yc,4,aqua,1.6);
+ring(xs,ys,5,ink,1.2,0.7);
+dash(xp,y0,xp,yp,gold,1.1,0.57);
+if(solid>0){
+line(xp,yt,xp,yp,gold,3,0.95);
+line(xp-5,yt,xp+5,yt,gold,1.5);
+}
+ring(xp,yp,8,gold,1.4,0.66);
+dot(xp,yp,4,gold);
+meter("结晶量",solid,3,"mmol",blue);
+meter("饱和浓度",sat,2,"mmol/L",blue);

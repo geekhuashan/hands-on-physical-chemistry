@@ -1,0 +1,80 @@
+同一只壶放水半秒多会少几克？
+流速25厘米每秒
+流速减半
+水线下降|拖动滑条看青色水线离开虚线初位，水从右侧饮口流出，金色的饮口边界随壶固定。|M-M_0=-\Delta m_o
+薄片过水|盯住金色截面外的青色水柱，同样短的时间里流得越快，水柱越长，每秒扣掉的质量就越多。|\frac{dM}{dt}=-\rho Av
+累计扣水|沿右图亮线从初始点走到金点，横向走过放水时间，纵向降幅就是流率乘这段时间。|M=M_0-\rho Avt
+假设饮口始终满流且流速恒定，水线降幅放大示意，快档零点六秒流出三克，壶内余二百九十七克。
+透明水壶
+余水曲线
+持续放水
+===画面===
+const u=ease(t,0,0.91), seconds=0.60*u;
+const speed=k==0?25:12.5, area=0.20, density=1.00;
+const rate=density*area*speed, lost=rate*seconds, remaining=300-lost;
+const surface=111+13*lost, outlet=174, cut=207;
+const sampleTime=0.08, jetScale=23, column=jetScale*speed*sampleTime;
+const axisX=380, axisY=247, topY=63, plotWidth=208, gramsScale=51;
+const endY=topY+gramsScale*rate*0.60, plotX=axisX+plotWidth*u, plotY=topY+gramsScale*lost;
+box(20,18,274,264,faint,0.08,16);
+box(348,18,272,264,faint,0.08,16);
+box(52,78,123,175,blue,0.11,15);
+box(64,112,98,126,blue,0.09,10);
+box(57,surface,113,245-surface,blue,0.43,8);
+box(57,surface,113,9,aqua,0.22);
+line(58,surface,169,surface,aqua,3);
+line(67,surface+9,67,231,aqua,2,0.19);
+dash(57,111,170,111,ink,1,0.48);
+line(52,93,52,238,muted,3);
+arc(67,93,15,pi,1.5*pi,muted,3);
+line(67,78,91,78,muted,3);
+line(91,78,91,56,muted,3);
+line(134,56,134,78,muted,3);
+line(134,78,160,78,muted,3);
+arc(160,93,15,1.5*pi,2*pi,muted,3);
+line(175,93,175,163,muted,3);
+line(175,186,175,238,muted,3);
+arc(160,238,15,0,0.5*pi,muted,3);
+line(67,253,160,253,muted,3);
+arc(67,238,15,0.5*pi,pi,muted,3);
+line(87,56,96,56,ink,3);
+line(129,56,138,56,ink,3);
+arrow(112,40,112,89,muted,2,0.8);
+for(let i=0;i<8;i++){
+const tickY=101+16*i, tickLength=i%2==0?9:5;
+line(77,tickY,77+tickLength,tickY,ink,1,0.42);
+}
+box(165,164,42,21,blue,0.53,3);
+line(175,163,207,163,muted,3);
+line(175,186,207,186,muted,3);
+box(cut,outlet-9,column,18,aqua,0.35,3);
+line(cut,outlet-9,cut+column,outlet-9,aqua,1.5,0.8);
+line(cut,outlet+9,cut+column,outlet+9,aqua,1.5,0.8);
+line(cut+column,outlet-9,cut+column,outlet+9,aqua,2,0.85);
+for(let i=0;i<3;i++){
+const phase=(i/3+seconds/sampleTime)%1, streakX=cut+2+(column-9)*phase;
+line(streakX,outlet-2+4*i,streakX+5,outlet-2+4*i,ink,1.5,sin(pi*phase));
+}
+arrow(cut+3,outlet+26,cut+column+9,outlet+26,aqua,2);
+line(cut,156,cut,193,gold,3);
+dot(cut,156,2.5,gold);
+dot(cut,193,2.5,gold);
+for(let i=0;i<4;i++){
+const gridY=topY+51*i;
+line(axisX,gridY,594,gridY,faint,1,0.32);
+}
+arrow(axisX,axisY,602,axisY,muted,2);
+arrow(axisX,axisY,axisX,42,muted,2);
+mark(365,46,"M",ink);
+mark(605,264,"t",ink);
+dash(axisX,topY,588,topY,muted,1,0.58);
+line(axisX,topY,588,endY,blue,2,0.45);
+dash(588,endY,588,axisY,muted,1,0.45);
+ring(588,endY,4,blue,1.5,0.8);
+dash(plotX,plotY,plotX,axisY,gold,1,0.65);
+dash(axisX,plotY,plotX,plotY,gold,1,0.65);
+line(axisX,topY,plotX,plotY,aqua,3);
+ring(axisX,topY,4,ink,1.5);
+dot(plotX,plotY,5,gold);
+meter("流出水量",lost,2,"g",blue);
+meter("壶内余水",remaining,2,"g",blue);

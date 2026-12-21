@@ -1,0 +1,31 @@
+氢少到一成，为啥要乘六遍？
+升高pH
+两枚蓝片表示固定的二价铁活度因子。pH从3升到4，六块青绿方片的面积各缩到初值的一成，相乘后分母变为初值的百万分之一，Q增至初值的百万倍。两项读数都是当前值与初值之比的常用对数。
+===画面===
+const pH=3+t
+const ratio=pow(10,3-pH)
+const side=54*sqrt(ratio)
+const denominator=pow(ratio,6)
+const quotient=1/denominator
+const left=76
+const top=180
+const gap=87
+oval(282,77,35,26,blue,0.12)
+oval(358,77,35,26,blue,0.12)
+dot(282,77,13,blue)
+dot(358,77,13,blue)
+ring(282,77,20,blue,1.5,0.65)
+ring(358,77,20,blue,1.5,0.65)
+line(64,126,576,126,ink,2)
+for(let i=0;i<6;i++){
+const x=left+gap*i
+box(x,top,54,54,aqua,0.09,3)
+frame(x,top,54,54,muted,1,0.55,3)
+box(x,top+54-side,side,side,aqua,0.85,2)
+line(x,top+54-side,x+side,top+54-side,gold,2)
+if(i<5){
+mark(x+70.5,207,"×",muted)
+}
+}
+meter("分母比对数",log10(denominator),2,"",aqua)
+meter("商倍对数",log10(quotient),2,"",blue)

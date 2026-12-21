@@ -1,0 +1,32 @@
+油没少，份额怎么降了？
+往里加水
+示意中原有1摩尔液体，橙色油滴的数目始终不变。活塞抬高，蓝色液体变多，分母n随之增大。加水0.10摩尔时，xᴮ从0.30降到约0.273。式中的负号记下下降，乘上dnₐ/n给出一阶近似。
+===画面===
+const added=0.10*t
+const total=1+added
+const oil=0.30/total
+const top=93-1000*added/(1+5*added)
+const depth=242-top
+box(105,top,420,depth,blue,0.14)
+line(105,49,105,242,ink,3)
+line(525,49,525,242,ink,3)
+line(105,242,525,242,ink,4)
+line(107,top+7,523,top+7,blue,2,0.5)
+dash(107,93,523,93,muted,1,0.6)
+box(107,top-6,416,12,muted,1,4)
+line(110,top-5,520,top-5,ink,2)
+line(315,top-23,315,top-7,ink,5)
+line(298,top-23,332,top-23,ink,4)
+arrow(557,91,557,top-15,blue,3)
+mark(68,161,"n",ink)
+mark(583,62,"A",blue)
+mark(573,137,"B",gold)
+mark(573,203,"C",aqua)
+for(let i=0;i<10;i++){
+const x=131+40*i
+const y=top+depth*(i<5 ? 0.36 : 0.70)
+dot(x,y,i<3 ? 8 : 6,i<3 ? gold : i<5 ? aqua : blue,i<5 ? 1 : 0.45)
+dot(x-2,y-2,2,ink,0.18)
+}
+meter("油份额",oil,3,"无量纲",gold)
+meter("一阶改变量",-0.30*added,3,"无量纲",red)

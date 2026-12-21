@@ -1,0 +1,32 @@
+五毫伏怎么变成一成增幅？
+增大电压降幅
+两次反算相除后，共同的浓度倍数和标准电压都约掉了。金点向右走过0.0050伏，除以电压尺度0.05138伏，再取指数，便从灰虚线上的1升到约1.102。
+===画面===
+const d=0.005*t
+const S=0.05138
+const r=exp(d/S)
+const x0=116
+const y0=214
+const w=433
+const h=1170
+const x=x0+w*t
+const y=y0-h*(r-1)
+arrow(x0,241,580,241,muted,2)
+arrow(x0,241,x0,57,muted,2)
+dash(x0,y0,567,y0,muted,1.5,0.7)
+dash(x0,y0-h*(exp(0.005/S)-1),567,y0-h*(exp(0.005/S)-1),muted,1,0.38)
+for(let i=0;i<48;i++){
+const u0=i/48
+const u1=(i+1)/48
+const a0=exp(0.005*u0/S)-1
+const a1=exp(0.005*u1/S)-1
+line(x0+w*u0,y0-h*a0,x0+w*u1,y0-h*a1,blue,2.5)
+}
+dash(x,y,x,241,gold,1.5,0.8)
+dash(x0,y,x,y,gold,1.5,0.8)
+dot(x,y,6,gold)
+mark(85,210,"1",muted)
+mark(116,33,"γ₂/γ₁",ink)
+mark(548,269,"ΔE",ink)
+meter("电压降幅",d,4,"V",blue)
+meter("因子之比",r,3,"1",gold)

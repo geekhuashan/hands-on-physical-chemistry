@@ -1,0 +1,28 @@
+四份盐的质量怎么数？
+逐份放入晶胞
+示意图中，每组相邻的蓝点和绿点代表一份组成账。M是每摩尔的克数，除以每摩尔的份数Nₐ，摩尔约掉，得到一份约9.70×10⁻²³克。四组都点亮时，mcell就是它的四倍。
+===画面===
+const n=1+min(3,floor(4*t))
+const mass=58.44/6.022
+frame(182,88,230,141,ink,2)
+frame(246,51,230,141,muted,2)
+line(182,88,246,51,ink,2)
+line(412,88,476,51,ink,2)
+line(412,229,476,192,ink,2)
+dash(182,229,246,192,muted,2)
+for(let i=0;i<4;i++){
+const col=i-2*floor(i/2)
+const row=floor(i/2)
+const x=245+105*col
+const y=186-64*row
+oval(x+15,y+15,33,9,faint)
+dot(x,y,12,i<n?blue:faint)
+dot(x+29,y-7,10,i<n?aqua:faint)
+if(i==n-1){
+arc(x+13,y,36,0.3,2.8,gold,2)
+arc(x+13,y,36,3.45,5.95,gold,2)
+}
+}
+mark(513,127,"m",blue)
+meter("已计份数",n,0,"",gold)
+meter("已计质量",n*mass/10,2,"×10⁻²² g",blue)

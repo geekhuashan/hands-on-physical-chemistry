@@ -1,0 +1,79 @@
+半秒内，刀坯里的碳能走多远？
+给0.5秒
+给50秒
+刀坯放大|看刀身下方的放大窗，青色示踪点从中央细线向两侧散开，左右位移相互抵消。|\langle x\rangle=0
+平方计程|把左右位移平方后再平均，两边走远的碳都算进去，右图把均方位移开方画成金点。|\sqrt{\langle x^2\rangle}=\sqrt{2Dt}
+对照路程|右图金点的高度表示典型距离，横虚线标出十微米，比较末点与虚线就能看出还差多远。|t_*=\frac{\ell^2}{2D}
+示意假设刀坯在同一奥氏体温区内扩散系数恒为每秒十的负十二次方平方米，半秒时典型距离约一微米。
+刀坯与碳带
+典型扩散距离
+延长扩散时间
+===画面===
+const u=ease(t,0,0.9), duration=k===0?0.5:50, seconds=duration*u, distance=sqrt(2*seconds);
+const center=157, scale=6.7, target=10, span=scale*distance;
+const originX=380, originY=245, plotWidth=212, unitY=17, targetY=originY-target*unitY;
+const pointX=originX+plotWidth*u, pointY=originY-unitY*distance;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(36,72,103,72,muted,27,0.85);
+line(36,72,100,72,blue,21,0.72);
+line(45,67,91,67,ink,1,0.38);
+dot(51,72,3,ink,0.8);
+dot(81,72,3,ink,0.8);
+line(105,52,105,91,ink,4,0.9);
+for(let i=0;i<23;i++){
+const bladeY=53+2*i, bladeEnd=277-0.04*i*i-1.5*i;
+line(108,bladeY,bladeEnd,bladeY,i<16?muted:ink,2.4,i<16?0.84:0.92);
+}
+line(110,52,277,52,ink,1.5,0.94);
+line(111,84,235,84,ink,1.1,0.65);
+frame(144,60,26,24,aqua,1.5,0.95,3);
+line(144,84,38,128,aqua,1,0.38);
+line(170,84,276,128,aqua,1,0.38);
+box(36,128,242,138,blue,0.1,10);
+for(let i=0;i<19;i++){
+const latticeX=49+12*i;
+for(let j=0;j<8;j++){
+dot(latticeX+3*(j-2*floor(j/2)),142+14*j,1.5,muted,0.32);
+}
+}
+dash(center,138,center,228,ink,1.2,0.59);
+dash(center-scale*target,137,center-scale*target,249,gold,1,0.57);
+dash(center+scale*target,137,center+scale*target,249,gold,1,0.57);
+for(let i=0;i<6;i++){
+const factor=i===0?0.15:i===1?0.42:i===2?0.7:i===3?1:i===4?1.3:1.65;
+const offset=span*factor/sqrt(6.1014/6);
+for(let j=0;j<4;j++){
+const row=150+20*j+3*(i-3*floor(i/3));
+dot(center-offset,row,2.25,aqua,0.82);
+dot(center+offset,row,2.25,aqua,0.82);
+}
+}
+line(center-scale*target,249,center+scale*target,249,gold,1,0.48);
+if(span>3){
+arrow(center,234,center-span,234,aqua,1.7,0.9);
+arrow(center,234,center+span,234,aqua,1.7,0.9);
+}
+frame(36,128,242,138,muted,1.2,0.65,10);
+for(let i=0;i<4;i++){
+const gridY=originY-i*42.5;
+line(originX,gridY,592,gridY,faint,1,0.62);
+}
+arrow(originX,originY,601,originY,muted,1.7);
+arrow(originX,originY,originX,52,muted,1.7);
+mark(366,45,"σ",ink);
+mark(605,263,"t",ink);
+dash(originX,targetY,592,targetY,gold,1.4,0.55);
+for(let i=0;i<60;i++){
+const p=i/60, q=(i+1)/60, a=p*p, b=q*q, r=min(q,max(p,sqrt(u)));
+line(originX+plotWidth*a,originY-unitY*sqrt(2*duration)*p,originX+plotWidth*b,originY-unitY*sqrt(2*duration)*q,blue,1.6,0.36);
+if(r>p){
+line(originX+plotWidth*a,originY-unitY*sqrt(2*duration)*p,originX+plotWidth*r*r,originY-unitY*sqrt(2*duration)*r,aqua,2.5,1);
+}
+}
+dash(pointX,originY,pointX,pointY,gold,1,0.62);
+dash(originX,pointY,pointX,pointY,gold,1,0.62);
+dot(originX,originY,2.5,ink,0.85);
+dot(pointX,pointY,4,gold);
+meter("扩散时间",seconds,k===0?3:2,"s",blue);
+meter("典型距离",distance,2,"μm",gold);

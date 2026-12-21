@@ -1,0 +1,76 @@
+端扣从九成扣到九成九，串长几倍？
+扣好90%
+扣好99%
+看端扣|看左边相邻珠串的金色端扣逐对靠拢，每两个端扣合拢就记作一次连接。|N_b=pN_0
+数余串|蓝色接头把原来分开的两串接成一串，每增加一个接头，桌上就少一条独立的串。|N=N_0-N_b
+求均长|把总珠数除以剩余串数，沿右图金点看平均每串有几颗，曲线越往右升得越快。|\bar X_n=\frac{N_0}{N}=\frac{1}{1-p}
+假设一千颗双端珠只在串间扣合，左图示意局部接头，右图按全桌计数，扣好九成九时十条串平均每条一百颗。
+桌上珠串
+平均串长
+逐对扣合
+===画面===
+const u=ease(t,0,0.94), limit=k===0?900:990, bonds=800+floor((limit-800)*u), p=bonds/1000, average=1000/(1000-bonds);
+const gx=381, gy=252, span=212, rise=2.04, cx=gx+span*(bonds-800)/190, cy=gy-rise*average;
+box(20,18,600,264,faint,1,18);
+box(29,39,256,221,faint,0.12,16);
+frame(29,39,256,221,muted,1,0.6,16);
+frame(40,50,234,199,faint,1,0.75,11);
+line(46,150,268,150,faint,1,0.75);
+line(320,39,320,260,faint,1,0.6);
+for(let row=0;row<2;row++){
+const y=103+94*row, l=8*u-4*row;
+for(let j=0;j<5;j++){
+const rest=min(j,max(0,l)), x=63+47*j-12*rest;
+ring(63+47*j,y,12,muted,1,0.42);
+if(j<4){
+const next=63+47*(j+1)-12*min(j+1,max(0,l)), gap=next-x, joined=l>=j+1, active=l>=j&&l<j+1;
+if(joined){
+line(x+10,y,next-10,y,aqua,5);
+dot((x+next)/2,y,3,ink,0.85);
+}else{
+line(x+9,y,x+17.5,y,active?gold:muted,2);
+line(next-17.5,y,next-9,y,active?gold:muted,2);
+ring(x+15,y,2.5,active?gold:muted,1.5);
+ring(next-15,y,2.5,active?gold:muted,1.5);
+if(active&&gap>42){
+arrow((x+next)/2-9,y-21,(x+next)/2+5,y-21,gold,1.5);
+}
+}
+}
+}
+for(let j=0;j<5;j++){
+const x=63+47*j-12*min(j,max(0,l));
+oval(x,y+12,12,3,faint,0.65);
+dot(x,y,11.5,blue);
+ring(x,y,11.5,ink,1,0.52);
+oval(x-3,y-4,4,2,ink,0.42);
+if(j===0||j===4){
+const e=j===0?-1:1;
+line(x+10*e,y,x+17*e,y,gold,2);
+ring(x+16*e,y,2.5,gold,1.4);
+}
+}
+}
+for(let i=1;i<5;i++){
+line(gx,gy-i*48,602,gy-i*48,faint,1,0.65);
+}
+arrow(gx,gy,609,gy,muted,1.5);
+arrow(gx,gy,gx,31,muted,1.5);
+mark(603,270,"p",ink);
+mark(356,40,"X̄ₙ",ink);
+for(let i=0;i<95;i++){
+const a=2*i, b=a+2, cut=min(b,bonds-800), x0=gx+span*a/190, y0=gy-rise*1000/(200-a), x1=gx+span*b/190, y1=gy-rise*1000/(200-b);
+line(x0,y0,x1,y1,blue,2,0.48);
+if(cut>a){
+line(x0,y0,gx+span*cut/190,gy-rise*1000/(200-cut),aqua,2.8);
+}
+}
+ring(gx,gy-rise*5,3.5,muted,1.4);
+ring(gx+span*100/190,gy-rise*10,4,blue,1.5);
+ring(gx+span,gy-rise*100,4,blue,1.5);
+dash(cx,gy,cx,cy,gold,1,0.72);
+dash(gx,cy,cx,cy,gold,1,0.72);
+ring(cx,cy,8,gold,1,0.55);
+dot(cx,cy,4.5,gold);
+meter("端扣完成",100*p,1,"%",blue);
+meter("平均串长",average,1,"颗/串",gold);

@@ -1,0 +1,26 @@
+隔板为什么该挪到两成？
+调低氮气配比
+蓝色占隔板左边，宽度就是Vᵢ占V的份额。温度和压强固定时，每摩尔气体占的体积一样。氮气从0.50摩尔减到0.20摩尔，左格也从约12.39升缩到4.96升，刚好占整盒两成。
+===画面===
+const R = 8.314
+const x = 0.50 - 0.30*t
+const V = 1000*R*298/100000
+const split = 76 + 488*x
+box(76,91,488*x,103,blue,0.12)
+box(split,91,488*(1-x),103,aqua,0.16)
+frame(76,91,488,103,ink,2,1,5)
+for(let i=1;i<10;i++){
+const px = 76 + 48.8*i
+line(px,79,px,88,muted,1)
+}
+line(split,86,split,199,gold,6)
+line(76,214,76,228,blue,2)
+line(split,214,split,228,blue,2)
+line(76,221,split,221,blue,2)
+mark((76+split)/2,247,"Vᵢ",blue)
+line(76,45,564,45,muted,2)
+line(76,38,76,52,muted,2)
+line(564,38,564,52,muted,2)
+mark(320,28,"V",ink)
+meter("氮气量",x,2,"mol",blue)
+meter("初始氮体积",x*V,2,"L",blue)

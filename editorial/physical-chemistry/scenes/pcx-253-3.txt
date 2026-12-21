@@ -1,0 +1,32 @@
+十克甲盐为何不到百分之十？
+加水稀释
+圆盘示意折算后整份溶液的质量，蓝区是100克水，青区和紫区是u和v。起初青区的10克要除以整圆的115克，所以w_B约为8.70%。加水后每百克水配的盐变少，两片盐区随之收窄，青区约占4.65%。
+===画面===
+const water=100+100*t
+const u=1000/water
+const v=500/water
+const total=100+u+v
+const wB=u/total
+const wC=v/total
+const start=-0.43
+const split=start+2*pi*wB
+const end=split+2*pi*wC
+oval(307,150,112,112,blue,0.22)
+for(let i=0;i<100;i++){
+const r=1.12*(i+0.5)
+arc(307,150,r,start,split,aqua,1.35)
+arc(307,150,r,split,end,violet,1.35)
+}
+ring(307,150,112,ink,2)
+line(307,150,307+112*cos(start),150+112*sin(start),ink,1)
+line(307,150,307+112*cos(split),150+112*sin(split),ink,1)
+line(307,150,307+112*cos(end),150+112*sin(end),ink,1)
+const a=(start+split)/2
+const b=(split+end)/2
+line(307+115*cos(a),150+115*sin(a),462,105,aqua,2)
+line(307+115*cos(b),150+115*sin(b),462,209,violet,2)
+mark(483,105,"u",aqua)
+mark(483,209,"v",violet)
+mark(257,150,"100",blue)
+meter("甲盐质量分数",100*wB,2,"%",aqua)
+meter("乙盐质量分数",100*wC,2,"%",violet)

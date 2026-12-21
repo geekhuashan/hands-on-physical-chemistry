@@ -1,0 +1,29 @@
+两种活度都变大，比值会变吗？
+同比放大活度
+示意中，a₂ 对应整块的宽，a₃ 对应青色一格的宽。两种活度一起增到三倍，整块和那一格就一起拉宽三倍。整块始终正好容下十个这样的格，所以用 a₂ 除以 a₃，Q 还是 10。
+===画面===
+const factor = 1 + 2 * t
+const activityThree = 0.0001 * factor
+const activityTwo = 0.001 * factor
+const tile = 16.5 * activityThree / 0.0001
+const width = 10 * tile
+const left = 320 - width / 2
+const right = left + width
+const firstMid = left + tile / 2
+box(left, 100, width, 103, blue, 0.15)
+box(left, 100, tile, 103, aqua, 0.72)
+frame(left, 100, width, 103, blue, 2)
+for(let i=0;i<9;i++){
+line(left + (i + 1) * tile, 100, left + (i + 1) * tile, 203, blue, 1, 0.64)
+}
+line(left, 211, left, 238, muted, 1)
+line(right, 211, right, 238, muted, 1)
+line(left, 231, right, 231, blue, 2)
+line(left, 225, left, 237, blue, 2)
+line(right, 225, right, 237, blue, 2)
+line(firstMid, 72, firstMid, 98, aqua, 2)
+dot(firstMid, 98, 3, aqua)
+mark(firstMid, 53, "a₃", ink)
+mark(320, 257, "a₂", ink)
+meter("三价铁活度", activityThree, 5, "1", aqua)
+meter("反应商", activityTwo / activityThree, 0, "1", blue)

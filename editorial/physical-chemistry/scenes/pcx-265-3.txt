@@ -1,0 +1,41 @@
+B 多到哪儿，方向会反过来？
+提高分压比
+青绿区越宽，B与A的分压比越大。等分压时箭头向右，表示净生成B。分压比升到约2.72时，反应自由能为零，箭头收成一点。再提高分压比，箭头向左，表示净消耗B。
+===画面===
+const q=1+9*t
+const f=q/(1+q)
+const g=2.48*(log(q)-1)
+const x=66
+const w=508
+const border=x+w*(1-f)
+const end=border-26*g
+box(x,83,border-x,122,blue,0.14)
+box(border,83,x+w-border,122,aqua,0.17)
+for(let i=0;i<72;i++){
+const c=i%18
+const r=floor(i/18)
+const phase=i*2.399+2*pi*t
+const px=x+14+28*c+5*cos(phase)
+const py=99+29*r+5*sin(phase*1.3)
+const color=px<border?blue:aqua
+line(px-4*cos(phase),py-4*sin(phase),px,py,color,1,0.5)
+dot(px,py,3,color,0.87)
+}
+frame(x,83,w,122,ink,2)
+line(border,83,border,205,ink,2)
+mark((x+border)/2,60,"A",blue)
+mark((border+x+w)/2,60,"B",aqua)
+dash(border,207,border,228,muted,1)
+if(abs(g)>0){
+const color=g<0?gold:red
+const head=min(9,abs(end-border)*0.4)
+const tail=end+sign(g)*head
+line(border,235,end,235,color,3)
+line(tail,235-head*0.6,end,235,color,3)
+line(tail,235+head*0.6,end,235,color,3)
+}else{
+dot(border,235,4,gold)
+}
+mark(border,268,"ΔᵣG",ink)
+meter("分压比",q,2,"倍",aqua)
+meter("反应坡度",g,2,"kJ/mol",gold)

@@ -1,0 +1,27 @@
+减去负的熵项会怎样？
+升高温度
+沿用后文M的假设数据，灰横线是固定的焓。红箭头从这条线向下量出负的TΔS°，公式前的减号让蓝箭头翻到上方。温度由800升到1200 K，蓝箭头从80长到120，G°也就升高40。
+===画面===
+const temp=800+400*t
+const entropy=-0.100
+const enthalpy=-400
+const term=temp*entropy
+const free=enthalpy-term
+const level=150
+const yDown=level-term*0.8
+const yUp=level+term*0.8
+line(90,level,551,level,muted,2)
+dot(151,level,5,ink)
+mark(119,123,"H°",ink)
+arrow(250,level+3,250,yDown,red,4)
+arrow(410,level-3,410,yUp,blue,4)
+dash(255,yDown,410,yDown,red,1,0.55)
+dash(250,yUp,405,yUp,blue,1,0.55)
+dash(330,yUp,330,yDown,muted,1,0.6)
+arc(330,150,80,0.36,2.78,muted,1,0.55)
+mark(330,176,"−",ink)
+mark(190,yDown,"TS°",red)
+dot(410,yUp,5,gold)
+mark(477,yUp,"G°",blue)
+meter("温度",temp,0,"K",gold)
+meter("标准自由能",free,1,"kJ/mol O₂",blue)

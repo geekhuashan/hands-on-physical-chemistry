@@ -1,0 +1,32 @@
+每放出一个氢离子，还生成什么？
+推进一次水解
+这是一次水解的示意。蓝色二价金属离子从青色水分子接过羟基，右边同时出现一个带青边的羟基金属离子和一个金色氢离子。每向右反应一次，两笔产物账就各加一，所以正文把它们的浓度都记作x。
+===画面===
+const progress=ease(t,0.12,0.48)
+const release=ease(t,0.5,0.94)
+const reacted=t>=0.5?1:0
+const metalX=lerp(132,342,progress)+90*release
+const metalY=lerp(112,125,progress)-16*release
+const waterX=lerp(163,342,progress)+90*release
+const waterY=lerp(195,147,progress)-16*release
+const protonX=342+176*release
+const protonY=147+48*release
+ring(132,112,28,blue,1,0.27)
+oval(163,195,31,19,aqua,0.13)
+ring(432,109,28,blue,1,0.27)
+ring(518,195,11,gold,1,0.38)
+arrow(248,217,375,217,muted,2)
+arrow(375,232,248,232,muted,2)
+oval(waterX,waterY,31-10*progress,19-8*progress,aqua,0.75)
+dot(metalX,metalY,26,blue)
+arc(metalX,metalY,20,3.55,5.1,faint,2,0.8)
+if(reacted==1){
+arc(metalX,metalY,26,0.55,2.59,aqua,4)
+dot(protonX,protonY,11,gold)
+arc(protonX,protonY,7,3.5,5.1,faint,2,0.85)
+}
+mark(132,63,"M²⁺",ink)
+mark(163,251,"H₂O",ink)
+mark(518,251,"H⁺",ink)
+meter("羟基金属",reacted,0,"个",blue)
+meter("氢离子",reacted,0,"个",gold)

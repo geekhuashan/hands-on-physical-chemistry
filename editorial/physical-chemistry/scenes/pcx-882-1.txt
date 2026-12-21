@@ -1,0 +1,33 @@
+一条共用缝为什么算两次？
+沿共用缝描线
+示意图把五边形和六边形沿同一条竖缝拼起来。拖到一半，蓝线和青线各描了半条，拖到底，两边各描完一条。沿面数的 5f₅＋6f₆ 会把每条共用缝记两次，按接缝数的 E 只记一次。
+===画面===
+const seamX=320
+const top=96
+const bottom=204
+const r5=54/sin(pi/5)
+const r6=108
+const x5=seamX-r5*cos(pi/5)
+const x6=seamX+r6*cos(pi/6)
+for(let i=1;i<5;i++){
+const a=-pi/5+i*2*pi/5
+const b=a+2*pi/5
+line(x5+r5*cos(a),150+r5*sin(a),x5+r5*cos(b),150+r5*sin(b),blue,3)
+}
+for(let i=1;i<6;i++){
+const a=7*pi/6-i*pi/3
+const b=a-pi/3
+line(x6+r6*cos(a),150+r6*sin(a),x6+r6*cos(b),150+r6*sin(b),aqua,3)
+}
+line(seamX,top,seamX,bottom,ink,3)
+dot(seamX,top,4,ink)
+dot(seamX,bottom,4,ink)
+line(seamX-8,top,seamX-8,lerp(top,bottom,t),blue,5)
+line(seamX+8,bottom,seamX+8,lerp(bottom,top,t),aqua,5)
+dot(seamX-8,lerp(top,bottom,t),5,blue)
+dot(seamX+8,lerp(bottom,top,t),5,aqua)
+mark(220,150,"f₅",blue)
+mark(425,150,"f₆",aqua)
+mark(320,64,"E",ink)
+meter("各描进度",100*t,0,"%",blue)
+meter("共用接缝",1,0,"条",aqua)

@@ -1,0 +1,35 @@
+邻居一动，根号二从哪来？
+让邻居动起来
+示意中，灰虚线是邻居静止时的分布。邻居也有同样的热运动时，相减的两个独立分量各贡献一份方差，金线标出的标准差就拉宽到√2倍。三个方向都这样拉宽，平均相对速率和碰撞频率z也乘√2。
+===画面===
+const s = sqrt(1+t*t)
+const d = 3.7*pow(10,-10)
+const n = 2.5*pow(10,25)
+const v = 450
+const z0 = n*pi*d*d*v
+const cx = 320
+const cy = 218
+const dx = 79
+const h = 148
+arrow(48,cy,596,cy,muted,2)
+arrow(cx,cy,cx,34,muted,2)
+mark(605,242,"u",muted)
+mark(294,38,"p",muted)
+for(let i=0;i<80;i++){
+const a = -3.4+6.8*i/80
+const b = -3.4+6.8*(i+1)/80
+const xa = cx+dx*a
+const xb = cx+dx*b
+line(xa,cy-h*exp(-a*a/(2*s*s))/s,xb,cy-h*exp(-b*b/(2*s*s))/s,blue,2.5)
+if(i-2*floor(i/2)==0){
+line(xa,cy-h*exp(-a*a/2),xb,cy-h*exp(-b*b/2),muted,1.5,0.8)
+}
+}
+const edge = cx+dx*s
+const yy = cy-h*exp(-0.5)/s
+dash(edge,yy,edge,cy,muted,1,0.7)
+dot(edge,yy,4,blue)
+arrow(cx,yy,edge,yy,gold,3)
+mark((cx+edge)/2,yy+20,"s",ink)
+meter("平均相对速率",v*s,0,"m/s",blue)
+meter("碰撞频率",z0*s*pow(10,-9),1,"10⁹ s⁻¹",gold)

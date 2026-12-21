@@ -1,0 +1,111 @@
+---
+title: "能量高的胶束排列，为何仍很常见？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-924"
+summary: "透明洗护配方中，胶束分子的排列不断改变，较高能的排列也未必罕见。"
+tags: ["生活里的物理化学"]
+---
+
+指尖按住还带泡沫的杯沿。把杯里的胶束放大成一张排列图，再用纸片的厚度表示每种排列出现的机会。两张厚片摞在左边，右边八张青片，每张只有厚片的四分之一厚。
+
+两摞刚好齐平。现在只调高模型温度，纸片张数和两类排列的能差都锁住。温度翻倍后，猜猜青色那摞会占两摞总厚度的几成？
+
+<Experiment name="pcx-924" revision="28527c96a0e5e4dc" />
+
+把温度滑杆从300 K推到600 K，盯住右上角的青色薄片和曲线上的金点。青片相对厚片逐渐变厚，金点的水平虚线也随之抬高。前一个变化发生在单张纸片上，后一个读数却要把八张都算进去。
+
+## 薄片薄在哪里
+
+胶束里，亲水部分朝水，疏水部分聚向内部。分子换位置、转方向，都可能让整团胶束换一个可区分的微观状态。模型只留两类，A类每个状态的能量都是$E_A$，B类都是更高的$E_B$。每个温度下，粒子数、体积和温度固定，胶束可以与周围交换热量，并已达到热平衡。
+
+要给纸片定厚度，得先算整团胶束处于状态$j$的概率。正则分布给每个状态一个指数权重，再除以共同的总权重。
+
+$$
+P_j=\frac{e^{-\beta E_j}}{Q}
+$$
+
+<StepFigure name="pcx-924-1" revision="c9520a6411764c17" />
+
+$P_j$是无量纲概率，$E_j$是整个聚集体在该状态下的能量，单位是焦耳。要求出分母，就把每个允许状态的权重加一遍。
+
+$$
+\beta=\frac{1}{kT},\qquad Q=\sum_j e^{-\beta E_j}
+$$
+
+<small className="pc-formula-note">用温度定下衡量能量的尺度，再把每种排列对应的纸片一张张叠起来。</small>
+
+$T$用开尔文计，玻尔兹曼常数$k$约为$1.38\times10^{-23}\,\mathrm{J/K}$。$kT$是能量尺度，$\beta$的单位是焦耳的倒数，所以指数无量纲。负号让能量越高的状态权重越小。$Q$无量纲，除以它就让所有概率加起来等于一。
+
+## 数整摞时，每张都得算
+
+容易漏算的是，同一能量可以对应好几种排列。$g_A$和$g_B$数的是各类里可区分的状态数，叫简并度，没有单位。类内每张等厚，求整类概率就把单态概率乘张数。
+
+$$
+P_A=\frac{g_Ae^{-\beta E_A}}{Q},\qquad P_B=\frac{g_Be^{-\beta E_B}}{Q}
+$$
+
+<StepFigure name="pcx-924-2" revision="553946da5405d1fd" />
+
+要比较两摞，拿$P_B$除以$P_A$。共同的$Q$约掉，指数相除时指数相减，于是只剩正的能差$\Delta E=E_B-E_A$。
+
+$$
+\frac{P_B}{P_A}=\frac{g_B}{g_A}e^{-\beta\Delta E}
+$$
+
+<small className="pc-formula-note">两摞相除时，共用的总厚度约掉，留下张数比乘上由能差决定的单张厚度比。</small>
+
+张数比把B类的总权重往上拉，带负号的指数因子把它往下压。尺子贴着两摞纸片一比，这两股作用就有了同一个读数。
+
+## 齐平要多大的能差
+
+在300 K下，A有两种排列，B有八种。要让两摞齐平，青片就得薄到厚片的四分之一。把四分之一写成以$e$为底的指数，便能反推出所需能差。
+
+$$
+\Delta E=k(300\,\mathrm K)\ln4\approx5.74\times10^{-21}\,\mathrm J
+$$
+
+<StepFigure name="pcx-924-3" revision="55a272072c0cac77" />
+
+$\ln$是自然对数。代入$k$和300 K，开尔文约掉，能差约为$5.74\times10^{-21}$焦耳。再把这个能差放回权重比，指数里的$kT$约掉，留下$-\ln 4$。
+
+$$
+e^{-\Delta E/(kT)}=\frac14,\qquad \frac{P_B}{P_A}=\frac82\times\frac14=1
+$$
+
+<small className="pc-formula-note">把四张青片叠起来，正抵一张厚片，八张青片就和两张厚片齐平。</small>
+
+单张剩四分之一，张数正好是四倍，总概率比就是一。若两类各有同样多的状态，总概率比就只有四分之一。金点读的则是青色占全部的比例，要用青色总厚度除以两摞加起来的厚度。
+
+$$
+f_B=\frac{P_B}{P_A+P_B}=\frac{g_Be^{-\beta\Delta E}}{g_A+g_Be^{-\beta\Delta E}}
+$$
+
+<StepFigure name="pcx-924-4" revision="b4c2f1a92535fd73" />
+
+分子和分母同除以A类单态概率$e^{-\beta E_A}/Q$，左摞就以单张厚片为单位来数，右摞的每张则按相对厚度折算。两摞齐平时，$f_B$恰好是50%。
+
+<figure className="pc-model not-prose"><fieldset><legend>同一体系可以取几个等能微态</legend><div className="pc-choices"><label><input name="pc-H13-8" className="pc-choice-0" type="radio" value="0" defaultChecked />1 个</label><label><input name="pc-H13-8" className="pc-choice-1" type="radio" value="1" />2 个</label><label><input name="pc-H13-8" className="pc-choice-2" type="radio" value="2" />4 个</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">相对单态的自由能差 <strong>0 kT</strong></span><span className="pc-now pc-now-1">相对单态的自由能差 <strong>−0.693 kT</strong></span><span className="pc-now pc-now-2">相对单态的自由能差 <strong>−1.386 kT</strong></span></div><div className="pc-row pc-row-0"><span>1 个</span><span><b style={{width:"0.000%"}} /></span><span>0 kT</span></div><div className="pc-row pc-row-1"><span>2 个</span><span><b style={{width:"50.000%"}} /></span><span>−0.693 kT</span></div><div className="pc-row pc-row-2"><span>4 个</span><span><b style={{width:"100.000%"}} /></span><span>−1.386 kT</span></div><figcaption>温度固定，能量零点相同，正则配分函数增为原来的微态数倍。用负的自然对数计算以 kT 为单位的自由能差。</figcaption></figure>
+
+## 温度翻倍，青色占多少
+
+只把模型升到600 K，能差和张数照旧。$kT$翻倍，负指数的绝对值减半，单张相对厚度就从四分之一变成它的平方根。
+
+$$
+e^{-\Delta E/[k(600\,\mathrm K)]}=\frac12,\qquad f_B=\frac{8\times(1/2)}{2+8\times(1/2)}=\frac23
+$$
+
+<StepFigure name="pcx-924-5" revision="34a218a05d6a744c" />
+
+八张半厚的青片抵四张厚片，加上左边两张，青色占六份中的四份，也就是三分之二。继续升温，单张厚度比趋近一，青色占比趋近八成。真把洗洁精水加热，胶束大小、分子间相互作用和可用排列都可能变，还可能有更多能量类别参与，那时固定能差、固定张数的算法就得重审。
+
+杯沿的泡沫还挂着。把杯旁八张青片和两张厚片墩齐，横过指甲一扫，两摞顶边在同一条线上。手指再往下一拨，青色那摞一张张散开了。
+
+<small>生活里的物理化学　·　924　·　[知识树 · 正则权重与简并度](/topics/physical-chemistry#s-H13.3)</small>
+
+<details>
+<summary>对照课本　·　胡英《物理化学》第六版下册，§H13.3「正则系综」，第 535–538 页</summary>
+
+先把许多可交换能量的标本系统组成超级孤立系统，再对其中各微观状态的标本数作计数。约束总数与总能量求最概然分布，得到式（13-8）的 Pj 等于 exp 负 βEj 除以 Q，β 为1除以 kT。式（13-9）对所有系统微观状态求和定义 Q，按能级求和时才另乘简并度。随后通过 lnQ 的导数求压力、平均能量等，式（13-14）的 A 等于负 kTlnQ，把整体状态计数接回热力学。
+
+</details>

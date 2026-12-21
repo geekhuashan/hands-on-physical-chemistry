@@ -1,0 +1,35 @@
+把共同的改量提出后剩什么？
+增大参考改量
+左边晶格切出一对离子，右边水中的青色钠和紫色氯各新增一份，νᵢ 都取正一。a 到五十时，下方青箭头走五十，红箭头原路退五十。两段共用同一个 a，提出后括号里只剩正一加负一。
+===画面===
+const a=50*t
+const x=334
+const end=x+4.2*a
+frame(54,43,146,133,muted,2,8)
+for(let i=0;i<9;i++){
+const col=i%3
+const row=floor(i/3)
+const cx=80+47*col
+const cy=66+43*row
+dot(cx,cy,13,i%2==0?aqua:violet)
+ring(cx,cy,13,ink,1,0.28)
+}
+arrow(223,108,284,108,muted,2)
+oval(445,107,134,69,aqua,0.12)
+arc(445,107,63,0.29,2.85,aqua,1,0.22)
+dot(387,102,20,aqua)
+dot(500,102,20,violet)
+mark(387,64,"Na⁺",ink)
+mark(500,64,"Cl⁻",ink)
+line(306,223,568,223,faint,2)
+dash(x,197,x,270,muted,1.5)
+line(end,216,end,250,muted,1,0.6)
+if(end-x>8){
+arrow(x,216,end,216,aqua,3)
+arrow(end,250,x,250,red,3)
+}
+dot(x,216,4,aqua)
+dot(x,250,4,red)
+mark(305,251,"0",muted)
+meter("参考改量",a,0,"kJ/mol",blue)
+meter("计量净电荷",0,0,"",violet)

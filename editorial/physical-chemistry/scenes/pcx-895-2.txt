@@ -1,0 +1,33 @@
+两个相位怎么变成余弦？
+转动相位步长
+蓝、青箭头示意相反的相位转动，虚线把端点投到同一条水平直径。上下一样长，虚部相加为零，水平方向各剩cos(ka)。取α＝0、β＝−1电子伏特，ka从0转到π，E便从−2升到2电子伏特。
+===画面===
+const theta=pi*t;
+const cx=320;
+const cy=150;
+const r=91;
+const x=cx+r*cos(theta);
+const yu=cy-r*sin(theta);
+const yd=cy+r*sin(theta);
+line(140,cy,500,cy,muted,1);
+line(cx,40,cx,260,muted,1);
+ring(cx,cy,r,faint,2);
+dash(x,45,x,255,faint,1);
+dash(x,yu,cx,yu,faint,1);
+dash(x,yd,cx,yd,faint,1);
+arrow(cx,cy,x,yu,blue,3);
+arrow(cx,cy,x,yd,aqua,3);
+line(x,yu,x,cy,blue,5,0.65);
+line(x,yd,x,cy,aqua,5,0.65);
+line(cx,cy,x,cy,gold,7,0.8);
+dot(x,yu,5,blue);
+ring(x,yd,7,aqua,2);
+arc(cx,cy,32,-theta,0,blue,2);
+arc(cx,cy,43,0,theta,aqua,2);
+mark(525,150,"Re",muted);
+mark(320,27,"Im",muted);
+mark(320,283,"cos",gold);
+mark(110,65,"c₊",blue);
+mark(530,235,"c₋",aqua);
+meter("相位步长",theta,2,"rad",blue);
+meter("能量",-2*cos(theta),2,"eV",gold);

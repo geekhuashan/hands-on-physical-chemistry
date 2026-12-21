@@ -1,0 +1,32 @@
+半径减半，面积为何只剩四分之一？
+收紧孔壁
+球半径a固定为3纳米，蓝区半径r随孔半径缩小。起点r恰为Rₚ的一半，右侧放大两倍的蓝圆与外圆重合，此时面积比K为0.25。继续收紧孔壁，放大后的蓝圆也小于外圆，K随之降低。
+===画面===
+const rp=6-2*t
+const a=3
+const q=(rp-a)/rp
+const outer=98
+const inner=outer*q
+const grown=2*inner
+const left=167
+const right=469
+const cy=145
+oval(left,cy,outer,outer,faint)
+oval(left,cy,inner,inner,aqua,0.48)
+ring(left,cy,outer,ink,2)
+ring(left,cy,inner,blue,2)
+line(left,cy,left+inner,cy,blue,3)
+line(left+inner,cy,left+outer,cy,gold,3)
+dot(left,cy,3,ink)
+mark(left+65,cy+25,"a",ink)
+mark(left,270,"r",blue)
+arrow(283,145,351,145,muted,2)
+mark(317,118,"×2",blue)
+oval(right,cy,grown,grown,aqua,0.48)
+dash(right-outer,cy,right+outer,cy,muted,2)
+dash(right,cy-outer,right,cy+outer,muted,2)
+ring(right,cy,outer,ink,2)
+ring(right,cy,grown,blue,2)
+mark(right,270,"Rₚ",ink)
+meter("孔半径",rp,2,"nm",gold)
+meter("分配系数",q*q,4,"1",blue)

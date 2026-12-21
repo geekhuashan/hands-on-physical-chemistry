@@ -1,0 +1,73 @@
+同一筒氮气，冷到多少才压得出液滴？
+室温 298 K
+冷浴 110 K
+推活塞|沿左图向下推活塞，氮气的摩尔体积随之减小，右图亮点沿等温线向左移动。|p=\frac{RT}{V_m-b}-\frac{a}{V_m^2}
+找临界|看灰紫曲线上的空心点，那里切线水平且凹凸性改变，两条导数条件相除便得到临界体积。|\frac{2}{V_c-b}=\frac{3}{V_c}
+判液化|代回临界体积算出临界温度，再切换恒温浴比较，低温时液面上升的一段恰好对应水平线。|T_c=\frac{8a}{27Rb}\approx126\,\mathrm{K}
+假设纯氮在恒温浴中缓慢达到平衡，按范德华模型，冷浴一百一十开尔文时约在一点九兆帕开始液化，右图压力轴采用对数刻度。
+恒温活塞筒
+氮气等温线
+缓慢下压活塞
+===画面===
+const a=0.137,b=0.0000387,R=8.314,tc=8*a/(27*R*b),pc=a/(27*b*b),temp=k===0?298:110,h=8*temp/tc,hc=8;
+const vl=1.7189518,vg=8.28249,qs=0.5642176,v=lerp(11,1.61,ease(t,0,0.96)),q=k===1&&v>=vl&&v<=vg?qs:h/(v-1)-27/(v*v);
+const px=381+(v-1.52)*23.5,py=247-49*log10(q/0.4),cx=381+(3-1.52)*23.5,cy=247-49*log10(1/0.4);
+const top=242-14*v,liq=k===1?min(v,vl*clip((vg-v)/(vg-vl))):0,wet=242-14*liq;
+box(20,18,274,264,faint,0.09,19);
+box(348,18,272,264,faint,0.09,19);
+box(39,92,234,171,blue,0.11,13);
+frame(39,92,234,171,muted,2,0.6,13);
+line(40,117,271,117,k===0?gold:aqua,2,0.5);
+box(48,118,216,134,k===0?gold:aqua,0.07,9);
+for(let i=0;i<8;i++){
+const wy=132+i*15;
+line(49,wy,77,wy,aqua,1,0.18);
+line(236,wy,263,wy,aqua,1,0.18);
+}
+box(87,63,139,187,blue,0.09,8);
+box(96,top,121,242-top,blue,0.2,2);
+for(let i=0;i<24;i++){
+const fx=((i*17+3)%29+0.5)/29,fy=((i*11+5)%31+0.5)/31,rx=102+109*fx+2*sin(i+12*t),ry=top+5+(232-top)*fy;
+dot(rx,ry,1.65,k===1&&ry>wet?aqua:blue,0.73);
+}
+if(liq>0){
+box(96,wet,121,242-wet,aqua,0.35,1);
+if(v>vl){
+line(97,wet,216,wet,aqua,2,clip(liq*4));
+}
+}
+frame(87,63,139,187,muted,2,0.9,8);
+line(96,242,217,242,ink,2,0.58);
+for(let i=0;i<10;i++){
+const ty=88+i*15;
+line(228,ty,i%3===0?240:235,ty,muted,1,0.7);
+}
+dash(94,88,219,88,muted,1,0.57);
+box(149,top-45,14,40,muted,0.95,3);
+box(125,top-50,62,8,ink,0.9,4);
+box(93,top-9,127,9,ink,0.96,3);
+arrow(70,top-30,70,top+4,gold,2,0.85);
+for(let i=0;i<6;i++){
+const gy=247-49*log10(pow(2,i));
+line(378,gy,609,gy,faint,1,0.3);
+}
+arrow(378,251,378,36,muted,2,0.9);
+arrow(378,251,610,251,muted,2,0.9);
+mark(363,41,"p",ink);
+mark(603,268,"Vₘ",ink);
+for(let i=0;i<80;i++){
+const va=1.61+(11-1.61)*i/80,vb=1.61+(11-1.61)*(i+1)/80,xa=381+(va-1.52)*23.5,xb=381+(vb-1.52)*23.5;
+const qa=k===1&&va>=vl&&va<=vg?qs:h/(va-1)-27/(va*va),qb=k===1&&vb>=vl&&vb<=vg?qs:h/(vb-1)-27/(vb*vb);
+const ya=247-49*log10(qa/0.4),yb=247-49*log10(qb/0.4);
+const ca=hc/(va-1)-27/(va*va),cb=hc/(vb-1)-27/(vb*vb);
+line(xa,247-49*log10(ca/0.4),xb,247-49*log10(cb/0.4),violet,1,0.26+0.38*ease(t,0.27,0.43));
+line(xa,ya,xb,yb,k===1&&va>=vl&&vb<=vg?aqua:blue,va>=v?3:1.6,va>=v?0.95:0.48);
+}
+dash(cx-17,cy,cx+17,cy,violet,1,0.75*ease(t,0.28,0.43));
+ring(cx,cy,4,violet,1.6,0.5+0.5*ease(t,0.28,0.43));
+dash(px,py,px,251,gold,1,0.62);
+dash(378,py,px,py,gold,1,0.62);
+ring(381+(11-1.52)*23.5,247-49*log10((h/10-27/121)/0.4),4,muted,1.5,0.9);
+dot(px,py,5,gold);
+meter("摩尔体积",v*b*1000000,1,"cm³/mol",blue);
+meter("压力",q*pc/1000000,2,"MPa",gold);

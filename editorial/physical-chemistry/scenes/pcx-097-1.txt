@@ -1,0 +1,33 @@
+一进一出的热怎么抵消？
+增大活塞行程
+两缸示意同一份气体的两段等温过程，体积各以该段最小体积为基准。蓝箭头指吸热，红箭头指放热。最大与最小体积之比增至二时，两笔热量除以各自的绝对温度，所得热温比大小相等、符号相反。
+===画面===
+const ratio=1.2+0.8*t
+const qh=360*log(ratio)
+const qc=-300*log(ratio)
+const yh=225-70*ratio
+const yc=225-70*ratio
+box(162,yh,122,225-yh,gold,0.22)
+box(356,155,122,70,aqua,0.24)
+dash(163,155,283,155,muted,1)
+dash(357,yc,477,yc,muted,1)
+line(160,80,160,225,ink,3)
+line(286,80,286,225,ink,3)
+line(160,225,286,225,ink,4)
+line(354,83,354,225,ink,3)
+line(480,83,480,225,ink,3)
+line(354,225,480,225,ink,4)
+box(162,yh-5,122,10,ink,1,2)
+box(356,150,122,10,ink,1,2)
+line(223,yh-5,223,yh-48,ink,7)
+line(417,150,417,102,ink,7)
+arrow(254,147,254,yh-8,gold,3)
+arrow(448,yc-8,448,147,gold,3)
+arrow(151-qh*0.43,193,151,193,blue,4)
+arrow(489,193,489-qc*0.43,193,red,4)
+mark(223,255,"Th",ink)
+mark(417,255,"Tc",ink)
+mark(110,226,"Qh",blue)
+mark(530,226,"Qc",red)
+meter("吸热温比",qh/360,2,"J/K",blue)
+meter("放热温比",qc/300,2,"J/K",red)

@@ -1,0 +1,32 @@
+次数怎样换成摩尔？
+增加B的浓度
+金圈示意A与B的碰撞，两项读数都按一立方米计。Z按次数计，每Nₐ次折合一摩尔，便得到以摩尔计的碰撞速率r。A的浓度固定，B的浓度加倍，两项读数都加倍，换算所用的阿伏伽德罗常数保持不变。
+===画面===
+line(90,261,550,261,faint,1)
+const ca=1;
+const cb=0.01+0.01*t;
+const kc=1.11e8;
+const r=kc*ca*cb;
+const z=r*6.02214076e23;
+frame(130,62,380,144,muted,2,1,12)
+for(let i=0;i<12;i++){
+const col=i%6;
+const row=floor(i/6);
+const x=165+col*62;
+const y=102+row*65;
+const a=i<6?1:clip(t*6-(i-6));
+ring(x,y,17,gold,2,a)
+dot(x-6,y,6,blue,a)
+dot(x+6,y,6,aqua,a)
+line(x-3,y-10,x+3,y-10,gold,2,a)
+}
+line(130,220,130,231,violet,2)
+line(130,231,286,231,violet,2)
+line(354,231,510,231,violet,2)
+line(510,231,510,220,violet,2)
+mark(320,232,"Nₐ",violet)
+mark(93,135,"Z",blue)
+mark(548,135,"r",violet)
+arrow(515,170,548,202,violet,3)
+meter("碰撞次数",z/1e29,2,"10²⁹/s",blue)
+meter("摩尔速率",r/1e6,2,"Mmol/s",violet)

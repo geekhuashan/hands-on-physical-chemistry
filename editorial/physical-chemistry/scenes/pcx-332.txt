@@ -1,0 +1,75 @@
+秤去皮后，分子能量也能换零点吗？
+300 K
+150 K
+碗中加水|水流落进秤上的碗，去皮时读数跳低一百八十克，去皮后的读数随水面一起升高。|\Delta m=60\,\mathrm{g}
+能级平移|横轴向右表示每个粒子的能量加上同一个值，三个金点同步下移，代表各状态的对数权重下降。|E_s'=E_s+2C
+概率照旧|两粒子中恰有一个在高能级的概率，三百开尔文约百分之三十九点三，一百五十开尔文约百分之二十一，换零点前后各自相同。|p_s'=\frac{e^{-\beta E_s'}}{Q'}=p_s
+假设两个可区分的粒子互不作用，各有两个能级，平移单位取能级间距a，约为4.14×10⁻²¹焦耳，碗中最终加水60克。
+厨房秤与水碗
+对数权重
+推移能量零点
+===画面===
+const u=ease(t,0,0.91), filled=ease(t,0.06,0.91), tare=t>=0.06?1:0, b=k===0?1:2;
+const waterY=205-66*filled, waterW=110*sqrt(1-pow((waterY-123)/91,2)), stream=ease(t,0.06,0.12)*(1-ease(t,0.85,0.91));
+const x0=408, x1=602, y0=50, dy=23, cx=x0+(x1-x0)*u;
+const q=exp(-2*b*u)*pow(1+exp(-b),2);
+box(53,232,216,33,blue,0.23,10);
+frame(53,232,216,33,muted,1.5,10);
+box(73,263,28,7,muted,0.6,3);
+box(221,263,28,7,muted,0.6,3);
+box(65,220,190,14,muted,0.64,5);
+line(78,224,242,224,ink,1,0.47);
+frame(122,239,76,17,aqua,1,4);
+dot(136,247,2,aqua,0.8);
+line(145,247,186,247,aqua,2,0.32);
+dot(225,247,9,muted,0.4);
+ring(225,247,9,tare===1?aqua:muted,1.5);
+line(221,247,229,247,tare===1?aqua:muted,1.5);
+box(127,45,17,47,muted,0.76,5);
+box(128,42,77,16,muted,0.84,6);
+box(189,49,16,29,muted,0.84,5);
+box(185,72,24,10,ink,0.67,4);
+line(146,47,188,47,ink,1,0.55);
+oval(160,219,49,6,muted,0.55);
+oval(160,123,110,16,blue,0.23);
+for(let i=0;i<91;i++){
+const yy=123+i, ww=110*sqrt(1-pow(i/91,2));
+line(160-ww,yy,160+ww,yy,blue,1.3,0.21);
+if(yy>=waterY&&filled>0){
+line(160-ww,yy,160+ww,yy,aqua,1.3,0.49);
+}
+}
+if(filled>0){
+oval(160,waterY,waterW,8*filled,aqua,0.77);
+line(160-waterW*0.68,waterY,160+waterW*0.68,waterY,ink,1,0.49);
+}
+if(stream>0){
+line(197,82,197,waterY,aqua,6,0.76*stream);
+for(let i=0;i<5;i++){
+const drift=t*18+i/5, py=84+(waterY-84)*(drift-floor(drift));
+dot(197,py,1.65,ink,0.63*stream);
+}
+}
+for(let i=0;i<36;i++){
+const a0=pi*i/36, a1=pi*(i+1)/36;
+line(160+110*cos(a0),123+91*sin(a0),160+110*cos(a1),123+91*sin(a1),muted,2);
+line(160+110*cos(a0),123+16*sin(a0),160+110*cos(a1),123+16*sin(a1),ink,1.8,0.83);
+line(160+110*cos(a0),123-16*sin(a0),160+110*cos(a1),123-16*sin(a1),muted,1.5);
+}
+for(let i=0;i<5;i++){
+line(x0,y0+46*i,x1,y0+46*i,faint,1,0.55);
+}
+arrow(x0,251,610,251,muted,1.5);
+arrow(x0,251,x0,32,muted,1.5);
+mark(373,41,"lnw",ink);
+mark(586,270,"C/a",ink);
+dash(cx,y0,cx,251,gold,1,0.46);
+for(let i=0;i<3;i++){
+const sy=y0+dy*b*i, ey=sy+2*dy*b, cy=lerp(sy,ey,u), hue=i===0?aqua:i===1?blue:violet;
+line(x0,sy,x1,ey,hue,1.5,0.34);
+line(x0,sy,cx,cy,hue,i===1?4:2.5,0.94);
+ring(x0,sy,3.5,hue,1.4);
+dot(cx,cy,i===1?5:4,gold);
+}
+meter("秤读数",180+60*filled-180*tare,1,"g",aqua);
+meter("配分函数",q,4,"",blue);

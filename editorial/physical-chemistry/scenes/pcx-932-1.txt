@@ -1,0 +1,32 @@
+盐没少，怎么变淡了？
+给半锅加水
+这是示意。把半升汤加水到一升，蓝色液面升高，六个琥珀色盐粒也散得更开，每粒仍代表半克。式子里分子 m 一直是三克，分母 V 翻倍，所以每升分到的盐从六克减到三克。
+===画面===
+const V=0.5+0.5*t
+const h=174*V
+const y=241-h
+box(157,y,326,h,blue,0.13)
+line(157,y,483,y,blue,3)
+dash(157,154,483,154,muted,1,0.65)
+line(153,57,153,239,ink,4)
+arc(168,239,15,pi/2,pi,ink,4)
+line(168,254,472,254,ink,4)
+arc(472,239,15,0,pi/2,ink,4)
+line(487,57,487,239,ink,4)
+line(112,95,153,95,ink,4)
+line(487,95,528,95,ink,4)
+for(let i=0;i<6;i++){
+const col=i-3*floor(i/3)
+const row=floor(i/3)
+const px=212+105*col+16*row
+const py=241-h*(0.26+0.48*row)
+dot(px,py,7,gold)
+dot(px-2,py-2,2,ink,0.37)
+}
+line(523,y,541,y,blue,2)
+line(523,241,541,241,blue,2)
+line(532,y,532,241,blue,2)
+mark(560,(y+241)/2,"V",blue)
+mark(320,34,"m",ink)
+meter("总体积",V,3,"升",blue)
+meter("浓度",3/V,2,"克每升",blue)

@@ -1,0 +1,34 @@
+五次方怎么变成五分之一次？
+增大排除体积
+这只方块是代数示意，边长对应R，青色正面对应R²，整块对应R³，相乘就得到R⁵。取N=10000、b=1纳米，略去常数后，v从0.125增到1立方纳米，边长只按五次方根放大，R约从166增到251纳米。
+===画面===
+const v=0.125+0.875*t;
+const R=pow(1e12*v,0.2);
+const s=90*R/pow(1.25e11,0.2);
+const d=0.42*s;
+const x=320-(s+d)/2;
+const y=225;
+line(x,y-s,x+d,y-s-d,muted,2)
+line(x+d,y-s-d,x+s+d,y-s-d,muted,2)
+line(x+s+d,y-s-d,x+s+d,y-d,muted,2)
+dash(x+d,y-s-d,x+d,y-d,faint,1.5)
+dash(x+d,y-d,x+s+d,y-d,faint,1.5)
+dash(x,y,x+d,y-d,faint,1.5)
+box(x,y-s,s,s,aqua,0.16)
+frame(x,y-s,s,s,aqua,2.5)
+line(x+s,y-s,x+s+d,y-s-d,blue,2)
+line(x+s,y,x+s+d,y-d,blue,2)
+line(x+s,y-s,x+s,y,blue,2)
+for(let i=1;i<5;i++){
+const z=i/5;
+line(x+z*s,y-s,x+z*s,y,aqua,1,0.35)
+line(x,y-z*s,x+s,y-z*s,aqua,1,0.35)
+}
+arrow(x,y+25,x+s,y+25,gold,2.5)
+line(x,y+18,x,y+30,gold,1.5)
+line(x+s,y+18,x+s,y+30,gold,1.5)
+mark(x+s/2,y+49,"R",ink)
+mark(x+s/2,y-s/2,"R²",ink)
+mark(x+s+d+39,y-s/2-d/2,"R³",blue)
+meter("排除体积",v,3,"nm³",violet)
+meter("线团尺度",R,0,"nm",gold)

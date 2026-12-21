@@ -1,0 +1,34 @@
+温度在降，放出的热为何是正的？
+拉大降温幅度
+水从313开尔文降温，红箭头向下表示温度变化ΔT为负。降温幅度拉到3开尔文时，把ΔT取负再乘热容C，得到正的放热量Q，右侧金箭头表示放出的12.6千焦热量。
+===画面===
+const C=4.2
+const drop=1+2*t
+const T=313-drop
+const y=74+35*(313-T)
+box(90,124,204,117,aqua,0.17,12)
+oval(192,124,102,17,aqua,0.27)
+line(90,124,101,228,ink,3)
+line(294,124,283,228,ink,3)
+oval(192,228,91,14,aqua,0.25)
+for(let i=0;i<20;i++){
+const a=pi*i/20
+const b=pi*(i+1)/20
+line(192+91*cos(a),228+14*sin(a),192+91*cos(b),228+14*sin(b),ink,2,0.5)
+}
+frame(181,65,22,141,muted,2,1,11)
+line(192,74,192,193,faint,7)
+line(192,y,192,193,blue,7)
+dot(192,195,9,blue)
+for(let i=0;i<4;i++){
+line(205,74+35*i,217,74+35*i,muted,2)
+}
+dash(219,74,258,74,muted,1)
+arrow(247,74,247,y,red,3)
+mark(276,93,"ΔT",red)
+line(295,156,341,156,muted,3)
+line(341,156,341,176,muted,3)
+arrow(341,176,398+46*drop,176,gold,4+drop)
+mark(513,142,"Q",ink)
+meter("温度变化",-drop,1,"K",red)
+meter("放出的热",C*drop,1,"kJ",blue)

@@ -1,0 +1,25 @@
+为什么每摩尔要乘两份F？
+增加生成量
+图中每个浅色槽最多装2毫摩尔糖醇。每添一份青色产物，下方两排紫色电子记账格就各添同样一份。拖到5毫摩尔，两排合计10毫摩尔电子，每摩尔电子对应F库仑，合计964.85库仑。
+===画面===
+const amount=0.010*t
+const charge=2*96485*amount
+box(96,53,480,192,faint,0.55,18)
+frame(96,53,480,192,muted,2,0.8,18)
+line(105,145,567,145,muted,2,0.5)
+for(let i=0;i<5;i++){
+const x=114+92*i
+const level=clip(5*t-i)
+const depth=50*level
+frame(x,70,76,62,aqua,2,0.65,7)
+box(x+5,126-depth,66,depth,aqua,0.8,4)
+frame(x,160,76,29,violet,2,0.55,5)
+box(x+4,164,68*level,21,violet,0.78,3)
+frame(x,201,76,29,violet,2,0.55,5)
+box(x+4,205,68*level,21,violet,0.78,3)
+}
+mark(62,99,"n",aqua)
+mark(60,173,"e⁻",violet)
+mark(60,216,"e⁻",violet)
+meter("糖醇生成量",amount*1000,2,"mmol",aqua)
+meter("目标电荷",charge,2,"C",violet)

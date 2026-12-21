@@ -1,0 +1,43 @@
+只把一路放平，够吗？
+先后拨平两路
+等高线越往里，自由能越低。两路进度分别向右和向上增大。金点先向左走，第一路斜率降到零。再沿紫色标记所指的下坡方向向上走，第二路斜率从负值升到零。
+===画面===
+const u=1-min(1,2*t)
+const v=1-max(0,2*t-1)
+const x=288+144*u
+const y=151+52*v
+for(let i=0;i<5;i++){
+const r=0.29+0.29*i
+for(let j=0;j<64;j++){
+const a=2*pi*j/64
+const b=2*pi*(j+1)/64
+line(288+144*r*cos(a),151+52*r*sin(a),288+144*r*cos(b),151+52*r*sin(b),faint,1.5)
+}
+}
+line(44,151,579,151,muted,1)
+line(288,257,288,43,muted,1)
+dash(432,203,288,203,blue,1,0.55)
+dash(288,203,288,151,violet,1,0.55)
+ring(432,203,5,muted,1)
+ring(288,203,5,muted,1)
+ring(288,151,7,ink,1)
+if (106*u>=12) {
+arrow(x,y,x-106*u,y,blue,3)
+} else {
+if (u>0) {
+line(x,y,x-106*u,y,blue,3)
+}
+}
+if (50*v>=12) {
+arrow(x,y,x,y-50*v,violet,3)
+} else {
+if (v>0) {
+line(x,y,x,y-50*v,violet,3)
+}
+}
+dot(x,y,5,gold)
+mark(596,151,"ξ₁",ink)
+mark(312,43,"ξ₂",ink)
+mark(107,78,"G",muted)
+meter("一路斜率",2*u,2,"kJ/mol",blue)
+meter("二路斜率",0-2*v,2,"kJ/mol",violet)

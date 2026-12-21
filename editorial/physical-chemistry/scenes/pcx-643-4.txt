@@ -1,0 +1,36 @@
+哪一项跟着总量变成三倍？
+给右瓶加缓冲料
+灰块和蓝块各贡献0.001 min⁻¹，拖动时宽度不变。右瓶的Cᵦ从0.020增到0.060 mol/L，金段随之从0.004增到0.012。把两块固定贡献也加上，整段从0.006增到0.014，约为原来的2.33倍。
+===画面===
+const total = lerp(0.020, 0.060, t);
+const background = 0.001;
+const hydronium = 10 * 0.0001;
+const weak = 0.4 * 0.5 * total;
+const observed = background + hydronium + weak;
+const initial = background + hydronium + 0.4 * 0.5 * 0.020;
+const scale = 36000;
+const left = 68;
+const blueStart = left + scale * background;
+const goldStart = blueStart + scale * hydronium;
+const first = left + scale * initial;
+const end = left + scale * observed;
+box(left,112,scale*background,68,muted,0.55)
+box(blueStart,112,scale*hydronium,68,blue,0.67)
+box(goldStart,112,scale*weak,68,gold,0.78)
+frame(left,112,end-left,68,ink,2)
+line(blueStart,112,blueStart,180,ink,1)
+line(goldStart,112,goldStart,180,ink,1)
+mark((left+blueStart)/2,146,"k₀",ink)
+mark((blueStart+goldStart)/2,146,"kₕh",ink)
+mark((goldStart+end)/2,146,"HA",ink)
+dash(first,94,first,112,muted,1)
+line(left,84,first,84,muted,1)
+line(left,78,left,90,muted,1)
+line(first,78,first,90,muted,1)
+mark((left+first)/2,58,"k₁",ink)
+line(left,213,end,213,gold,2)
+line(left,206,left,220,gold,2)
+line(end,206,end,220,gold,2)
+mark((left+end)/2,243,"kobs",ink)
+meter("右瓶速率常数",observed,3,"min⁻¹",gold)
+meter("右瓶相对左瓶",observed/initial,2,"倍",blue)

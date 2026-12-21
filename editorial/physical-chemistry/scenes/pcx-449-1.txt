@@ -1,0 +1,33 @@
+过了钾的零点，电流往哪走？
+改变膜电位
+钾电导固定为4纳西门子。上方金点从紫色零点左侧移到右侧时，钾电流由向内变为向外，在零点恰好为零。下方膜孔左侧为细胞内，金点到零点右侧30毫伏时，向外的钾电流为120皮安。
+===画面===
+const v=-120+60*t
+const d=v+90
+const current=4*d
+const x=80+8*(v+120)
+const span=abs(d)*3
+line(80,89,560,89,muted,2)
+line(80,82,80,96,muted,2)
+line(560,82,560,96,muted,2)
+dash(320,78,320,123,violet,2)
+line(320,89,x,89,d<0?red:blue,5)
+dot(x,89,6,gold)
+mark(x,54,"Vₘ",gold)
+mark(320,135,"Eₖ",violet)
+box(132,158,188,88,aqua,0.12,8)
+line(310,158,310,192,muted,2)
+line(330,158,330,192,muted,2)
+line(310,212,310,246,muted,2)
+line(330,212,330,246,muted,2)
+box(299,176,42,16,aqua,0.42,5)
+box(299,212,42,16,aqua,0.42,5)
+dot(320,202,6,blue)
+if(span>0){
+arrow(320+sign(d)*10,202,320+sign(d)*(10+span),202,d<0?red:blue,4)
+}
+mark(158,202,"内",ink)
+mark(482,202,"外",ink)
+mark(320,272,"Iₖ",ink)
+meter("钾电压差",d,1,"mV",gold)
+meter("钾电流",current,0,"pA",blue)

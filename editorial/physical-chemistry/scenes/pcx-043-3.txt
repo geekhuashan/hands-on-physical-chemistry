@@ -1,0 +1,31 @@
+往下走，增压怎么加起来？
+下移累计终点
+紫箭头从水面指向高度z，向下走过五个等厚水层。每层的高度变化Δζ为负，乘以−ρg得到正的增压。终点到水下0.50米时，每层增压980帕，五层合计4900帕。
+===画面===
+const h=lerp(0.20,0.50,t)
+const H=350*h
+const bottom=65+H
+box(187,65,253,H,aqua,0.13)
+line(187,65,440,65,blue,3)
+line(187,65,187,bottom,blue,2)
+line(440,65,440,bottom,blue,2)
+line(440,65,466,51,blue,2)
+line(187,65,213,51,blue,2)
+line(213,51,466,51,blue,2)
+line(466,51,466,bottom-14,blue,2)
+for(let i=0;i<5;i++){
+const y=65+i*H/5
+const shade=i%2==0?blue:aqua
+box(188,y+1,251,H/5-1,shade,0.15)
+line(187,y+H/5,440,y+H/5,blue,1)
+line(440,y+H/5,466,y+H/5-14,blue,1)
+}
+arrow(148,65,148,bottom,violet,3)
+line(171,bottom,187,bottom,gold,3)
+line(187,bottom,440,bottom,gold,3)
+mark(109,64,"0",ink)
+mark(109,bottom,"z",ink)
+mark(517,bottom-14,"Δp",gold)
+line(480,bottom-14,492,bottom-14,gold,2)
+meter("每片增压",9800*h/5,0,"Pa",blue)
+meter("累计增压",9800*h,0,"Pa",gold)

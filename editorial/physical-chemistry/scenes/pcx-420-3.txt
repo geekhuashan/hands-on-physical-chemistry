@@ -1,0 +1,39 @@
+切窄一点，红角为何变小？
+切细电荷条
+示意曲线的 E 从 1.1 伏弯降到 0.7 伏。每条宽 dq，高取左端的 E，电压乘电荷就是这条算出的电功。切得越窄，条内电压变得越少，红色多算的面积就越小。青色总面积是积分给出的电功。
+===画面===
+const n=2+floor(14*t)
+const q=192.97
+const exact=q*(1.1-0.4/3)
+const error=q*0.4*(1/(2*n)-1/(6*n*n))
+dash(75,74,555,74,muted,1)
+dash(75,138,555,138,muted,1)
+dash(555,138,555,250,muted,1)
+for(let i=0;i<96;i++){
+const s=(i+0.5)/96
+const a=floor(s*n)/n
+const y=74+64*s*s
+const top=74+64*a*a
+line(77.5+5*i,y,77.5+5*i,250,aqua,5,0.32)
+line(77.5+5*i,top,77.5+5*i,y,red,5,0.58)
+line(75+5*i,74+64*(i/96)*(i/96),80+5*i,74+64*((i+1)/96)*((i+1)/96),blue,3)
+}
+for(let i=0;i<16;i++){
+if(i<n){
+const a=i/n
+const x=75+480*a
+const y=74+64*a*a
+line(x,y,x+480/n,y,ink,1,0.7)
+line(x+480/n,y,x+480/n,250,ink,1,0.45)
+}
+}
+arrow(75,250,596,250,muted,2)
+arrow(75,250,75,35,muted,2)
+mark(50,43,"E",ink)
+mark(606,270,"q",ink)
+line(75,264,75+480/n,264,gold,2)
+line(75,258,75,270,gold,2)
+line(75+480/n,258,75+480/n,270,gold,2)
+mark(75+240/n,282,"dq",ink)
+meter("切条求和",exact+error,1,"J",blue)
+meter("多算电功",error,1,"J",blue)

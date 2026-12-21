@@ -1,0 +1,30 @@
+谷底的斜率怎么量？
+把两点推近
+黑线固定在316开尔文，金点钉在右谷底。青色横段是Δm，蓝色竖段是Δg，两段相除就是紫线的斜率。金点右侧的蓝点逐渐靠拢，斜率从2.50降到0，紫线贴住谷底并放平。
+===画面===
+const h = 0.10*(1-t)
+const m = 0.20 + h
+const slope = h*(16 + 80*h + 100*h*h)
+const x = 362 + 1500*h
+const y = 170 - 250*h*slope
+dash(62,130,582,130,muted,1)
+arrow(582,130,608,130,muted,2)
+arrow(62,257,62,38,muted,2)
+for(let i=0;i<64;i++){
+const u = 0.32*i/64
+const v = u + 0.32/64
+line(62+1500*u,130-250*(-8*u*u+100*u*u*u*u),62+1500*v,130-250*(-8*v*v+100*v*v*v*v),ink,3)
+}
+dash(362,178,362,231,muted,1)
+line(249.5,170+18.75*slope,557,170-32.5*slope,violet,3)
+line(362,170,x,170,aqua,3)
+line(x,170,x,y,blue,3)
+if(h>0){
+dot(x,y,5,blue)
+}
+dot(362,170,5,gold)
+mark(362,250,"m₀",ink)
+mark(38,44,"g",ink)
+mark(601,105,"m",ink)
+meter("横向步长",m-0.20,3,"1",aqua)
+meter("连线斜率",slope,2,"J/m³",violet)

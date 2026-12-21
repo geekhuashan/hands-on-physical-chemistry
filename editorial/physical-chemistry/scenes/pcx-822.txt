@@ -1,0 +1,81 @@
+把红灯拧亮，光子会变吗？
+红光 650 nm
+蓝光 450 nm
+看光斑|拧动旋钮时，白卡上同一块光斑逐渐变亮，留意光斑的大小和颜色都保持原样。|c=\lambda\nu
+量波峰|看灯下方的波形，蓝光的相邻波峰更近，频率更高，每颗光子携带的能量也更大。|E_\gamma=\frac{hc}{\lambda}
+数光子|沿右图从起点移到末点，功率翻倍，每秒的光子数也翻倍，同功率下红光的光子数更多。|\dot N=\frac{P\lambda}{hc}
+假设灯的窄谱带调光时保持稳定，波形和光子点都是示意，红灯在一毫瓦时每秒约送出三千二百七十万亿颗光子。
+小灯与白卡
+功率与光子数
+拧亮旋钮
+===画面===
+const wavelength=k===0?650:450, hue=k===0?red:blue;
+const u=ease(t,0,0.96), power=1+u, hc=6.63*3;
+const energy=hc*100/wavelength, rate=power*10/energy;
+const x0=380, y0=248, sx=101, sy=27, currentX=x0+sx*power, currentY=y0-sy*rate;
+box(22,23,270,250,faint,0.12,14);
+box(350,23,268,250,faint,0.12,14);
+for(let i=0;i<6;i++){
+const gy=y0-32*(i+1);
+line(x0,gy,591,gy,faint,1,0.43);
+}
+for(let i=0;i<4;i++){
+const gx=x0+sx*(i+1)/2;
+line(gx,47,gx,y0,faint,1,0.43);
+}
+line(x0,y0,x0+2*sx,y0-sy*2*650/198.9,red,2,k===0?0.55:0.32);
+line(x0,y0,x0+2*sx,y0-sy*2*450/198.9,blue,2,k===1?0.55:0.32);
+arrow(x0,y0,602,y0,muted,2);
+arrow(x0,y0,x0,42,muted,2);
+mark(603,268,"P",ink);
+mark(371,36,"Ṅ",ink);
+const startX=x0+sx, startY=y0-sy*10/energy;
+dash(startX,startY,startX,y0,muted,1,0.55);
+dash(x0,startY,startX,startY,muted,1,0.55);
+line(startX,startY,currentX,currentY,hue,4,0.94);
+dash(currentX,currentY,currentX,y0,gold,1.3,0.72);
+dash(x0,currentY,currentX,currentY,gold,1.3,0.72);
+ring(startX,startY,6,ink,1.5,0.87);
+dot(currentX,currentY,5,gold);
+ring(currentX,currentY,9,gold,1.4,0.48);
+line(36,183,282,183,faint,1.5,0.62);
+line(70,143,70,173,muted,4,0.85);
+box(39,170,64,8,muted,0.76,4);
+box(34,83,74,63,muted,0.35,12);
+frame(34,83,74,63,muted,2,0.87,12);
+box(95,91,18,47,hue,0.29,5);
+frame(95,91,18,47,muted,1.8,0.88,5);
+line(111,96,111,133,hue,3,0.84);
+ring(61,114,16,muted,1.6,0.9);
+dot(61,114,12,faint,0.85);
+const angle=-2.3+2.45*u;
+line(61,114,61+9*cos(angle),114+9*sin(angle),gold,2.7);
+line(114,96,249,88,hue,1.2,0.34);
+line(114,133,249,143,hue,1.2,0.34);
+box(248,55,30,112,ink,0.94,4);
+line(278,60,278,164,muted,2,0.92);
+oval(259,115,8,28,hue,0.17+0.19*u);
+oval(259,115,6,22,hue,0.29+0.22*u);
+oval(259,115,4,14,hue,0.33+0.20*u);
+for(let i=0;i<24;i++){
+const lane=i-3*floor(i/3), slot=floor(i/3), phase=(slot+lane/3)/(3.4*power*wavelength/650)+4*t, frac=phase-floor(phase);
+const px=117+129*frac, py=114+(lane-1)*(10+4*frac);
+if(slot<3.4*power*wavelength/650){
+dot(px,py,2.4,hue,0.85*clip((3.4*power*wavelength/650-slot))*clip(12*frac)*clip(12*(1-frac)));
+}
+}
+const waveLeft=42, waveY=229, waveLength=76*wavelength/650, phaseShift=2*pi*3*t*650/wavelength;
+line(39,waveY,274,waveY,muted,1,0.56);
+for(let i=0;i<72;i++){
+const a=i*3.2, b=a+3.2;
+line(waveLeft+a,waveY-15*cos(2*pi*a/waveLength-phaseShift),waveLeft+b,waveY-15*cos(2*pi*b/waveLength-phaseShift),hue,2.4,0.92);
+}
+const peak=waveLeft+waveLength*(3*t*650/wavelength-floor(3*t*650/wavelength));
+dash(peak,215,peak,254,muted,1,0.68);
+dash(peak+waveLength,215,peak+waveLength,254,muted,1,0.68);
+line(peak,254,peak+waveLength,254,gold,1.5,0.91);
+dot(peak,214,3,gold);
+dot(peak+waveLength,214,3,gold);
+mark(peak+waveLength/2,265,"λ",ink);
+meter("光功率",power,2,"mW",blue);
+meter("光子率",rate,7,"10¹⁵ s⁻¹",blue);

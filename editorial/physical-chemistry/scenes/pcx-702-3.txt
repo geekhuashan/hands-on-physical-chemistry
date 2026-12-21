@@ -1,0 +1,38 @@
+分母为什么比上面多一？
+提高分压
+把整盘当成全部位点，蓝色是占位，右侧留白是空位。按式子把空位宽当作1份，蓝色就宽Kp份，两段合起来便是分母1＋Kp。K取每帕一，p从1帕升到10帕，蓝色从全盘的二分之一增到十一分之十。
+===画面===
+const p=1+9*t
+const kp=p
+const theta=kp/(1+kp)
+const x=48
+const w=544
+const u=w/(1+kp)
+const edge=x+w*theta
+box(42,112,556,100,muted,0.16,15)
+box(x,117,w,84,faint,0.8,8)
+box(x,117,w*theta,84,blue,0.23)
+frame(42,111,556,97,ink,2,1,15)
+for(let i=0;i<10;i++){
+const left=x+i*u
+const span=min(u,edge-left)
+if(span>0){
+oval(left+span/2,157,min(0.29*span,23),13,blue)
+oval(left+span/2-0.09*span,153,min(0.1*span,7),3,aqua)
+}
+if(i>0){
+if(left<edge){
+line(left,117,left,201,blue,1,0.45)
+}
+}
+}
+oval(edge+u/2,158,min(0.3*u,23),14,muted,0.22)
+line(edge,108,edge,213,gold,3)
+line(x,89,edge,89,blue,2)
+line(edge,89,x+w,89,muted,2)
+line(edge,83,edge,95,gold,2)
+mark((x+edge)/2,62,"Kp",blue)
+mark(edge+u/2,62,"1",ink)
+mark(320,250,"θ",blue)
+meter("气味分压",p,2,"Pa",blue)
+meter("占位比例",100*theta,1,"%",blue)

@@ -1,0 +1,31 @@
+场强翻倍，云要多等吗？
+增大电场强度
+青色云形和金点位移分别放大示意，灰圈标出金点起点。保持λ_D、D和u不变，重建时间始终为0.1微秒。场强从每米100伏增到200伏，金点的速度和位移一起翻倍，式中只有ℰ这一项改变。
+===画面===
+const E=100+100*t;
+const u=5e-8;
+const tau=1e-7;
+const v=u*E;
+const x=v*tau;
+const px=200+280*x/1e-12;
+oval(200,155,105,68,aqua,0.08);
+oval(200,155,80,50,aqua,0.10);
+ring(200,155,105,aqua,2,0.35);
+for(let i=0;i<16;i++){
+const a=2*pi*i/16;
+const r=38+12*(i%2);
+dot(200+1.55*r*cos(a),155+r*sin(a),4,aqua,0.65);
+}
+dash(200,155,535,155,faint,2);
+ring(200,155,10,muted,2);
+line(200,220,px,220,gold,3);
+line(200,213,200,227,gold,2);
+line(px,213,px,227,gold,2);
+arrow(145,55,145+1.4*E,55,blue,4);
+arrow(px-16,155,px-53,155,aqua,3);
+dot(px,155,12,gold);
+mark(110,55,"ℰ",blue);
+mark((200+px)/2,250,"x",gold);
+mark(200,257,"τ",muted);
+meter("电场强度",E,0,"V/m",blue);
+meter("漂移距离",x*1e12,2,"pm",gold);

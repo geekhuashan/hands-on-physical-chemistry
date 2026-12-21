@@ -1,0 +1,74 @@
+茶到五十度时还凉得多快？
+室温20 ℃
+室温30 ℃
+杯中温差|茶杯从八十度开始降温，杯壁外的青色箭头随温差缩短，两档室温的起步箭头也不同。|\theta=T-T_a
+切线变缓|沿蓝色曲线拖动金点，金色切线逐渐变平，因为每分钟流失的热量随当时的温差一起减小。|\dot{\theta}=-k\theta
+半分钟后|看金点右侧的青点，同样向右跨半分钟，两点的竖直落差随起始温差缩小，并略小于切线估计。|\Delta T=\theta(1-e^{-0.05})
+假设杯和茶一起降温，室温固定，散热系数与总热容的比值恒定，室温二十度时，八十度的茶起初每分钟降六度。
+杯垫上的茶
+温差随时间
+让茶慢慢降温
+===画面===
+const room=k===0?20:30, initial=80-room, rate=0.10, endTime=log(initial/(50-room))/rate;
+const minutes=endTime*ease(t,0,0.94), gap=initial*exp(-rate*minutes), tea=room+gap;
+const future=gap*exp(-rate*0.5), drop=gap-future, flow=gap/60;
+const x0=374, y0=244, sx=20, sy=3.05;
+const px=x0+sx*minutes, py=y0-sy*gap, fx=px+sx*0.5, fy=y0-sy*future, slope=sy*rate*gap/sx;
+const tangentLeft=min(35,px-x0), tangentRight=35, reveal=ease(t,0.58,0.74);
+oval(152,252,111,19,faint,0.37);
+oval(152,248,107,14,muted,0.73);
+oval(152,245,101,11,faint,0.93);
+frame(193,126,58,67,muted,11,0.86,27);
+frame(193,126,58,67,ink,2,0.52,27);
+box(77,104,138,135,muted,0.93,24);
+box(84,109,124,122,faint,1,18);
+box(88,143,116,84,gold,0.44+0.35*flow,16);
+oval(146,145,58,12,gold,0.62+0.30*flow);
+arc(146,145,54,0.24,2.90,gold,2,0.85);
+frame(77,104,138,135,ink,2,0.85,24);
+line(93,209,93,222,ink,2,0.52);
+for(let i=0;i<5;i++){
+const tickY=157+i*12;
+line(98,tickY,98+(i%2===0?11:6),tickY,ink,1.5,0.63);
+}
+line(164,76,164,178,ink,3,0.83);
+dot(164,178,4.5,ink,0.92);
+box(150,46,28,32,muted,1,6);
+box(155,51,18,13,faint,1,3);
+box(158,55,12*(tea-20)/60,5,gold,1,2);
+dot(164,72,2,aqua,0.9);
+for(let i=0;i<3;i++){
+const ax=106+i*34, ay=128-abs(i-1)*5;
+arrow(ax,ay,ax+(i-1)*(8+19*flow),ay-17-47*flow,aqua,2.2,0.44+0.49*flow);
+}
+for(let i=0;i<6;i++){
+const gy=y0-(i+1)*10*sy;
+line(x0,gy,605,gy,faint,1,0.63);
+}
+for(let i=0;i<5;i++){
+const gx=x0+(i+1)*40;
+line(gx,52,gx,y0,faint,1,0.63);
+}
+arrow(x0,y0,615,y0,muted,1.7,0.94);
+arrow(x0,y0,x0,40,muted,1.7,0.94);
+mark(360,42,"θ",ink);
+mark(611,263,"t",ink);
+for(let i=0;i<48;i++){
+const a=i*11.5/48, b=(i+1)*11.5/48, c=min(b,minutes);
+const ya=y0-sy*initial*exp(-rate*a), yb=y0-sy*initial*exp(-rate*b);
+line(x0+sx*a,ya,x0+sx*b,yb,blue,2,0.36);
+if(c>a){
+line(x0+sx*a,ya,x0+sx*c,y0-sy*initial*exp(-rate*c),blue,3,0.97);
+}
+}
+ring(x0,y0-sy*initial,4.5,blue,1.8,0.95);
+dash(px,py+5,px,y0,muted,1,0.68);
+dash(x0,py,px,py,muted,1,0.62);
+line(px-tangentLeft,py-slope*tangentLeft,px+tangentRight,py+slope*tangentRight,gold,2,0.91);
+line(px,py,fx,py,aqua,1.5,0.74*reveal);
+line(fx,py,fx,fy,aqua,2,0.95*reveal);
+dot(fx,fy,3.8,aqua,reveal);
+ring(px,py,8,gold,1,0.48);
+dot(px,py,4.5,gold,1);
+meter("茶温",tea,1,"°C",blue);
+meter("每分降温",rate*gap,2,"K/min",blue);

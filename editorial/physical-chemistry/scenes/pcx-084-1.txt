@@ -1,0 +1,28 @@
+把温宽缩小，斜率会怎样？
+缩小取温间隔
+蓝线表示从298开尔文起的反应焓增量。金色竖边除以横边得到平均斜率。温宽从20缩到1开尔文时，金色割线靠近紫色切线。温宽趋零时，平均斜率才等于起点的热容差。
+===画面===
+const dt = lerp(20,1,t)
+const x = 82+20*dt
+const h = 9.8*dt+0.2*dt*dt
+const y = 226-0.54*h
+dash(82,226,555,226,faint,1)
+arrow(63,226,579,226,muted,1.5)
+arrow(82,250,82,35,muted,1.5)
+dash(82,y,x,y,muted,1)
+line(82,226,522,109.576,violet,2)
+for(let i=0;i<48;i++){
+const a = i*0.5
+const b = a+0.5
+line(82+20*a,226-0.54*(9.8*a+0.2*a*a),82+20*b,226-0.54*(9.8*b+0.2*b*b),blue,3)
+}
+line(82,226,x,226,gold,4)
+line(x,226,x,y,gold,3)
+line(82,226,x,y,gold,2)
+dot(82,226,4,violet)
+dot(x,y,5,gold)
+mark(47,49,"ΔH",ink)
+mark(588,226,"T",ink)
+mark(max(127,(82+x)/2),251,"ΔT",gold)
+meter("温宽",dt,1,"K",gold)
+meter("平均斜率",h/dt,1,"J/(mol·K)",blue)

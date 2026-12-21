@@ -1,0 +1,32 @@
+矩阵里哪几格管相邻耦合？
+增强相邻耦合
+矩阵的行列都按左硼、中央氢、右硼排列。紫色对角格表示各轨道的能量α。四个蓝格的面积随耦合强度增大，每对镜像格表示同一对相邻轨道的两个耦合项。灰叉对应两端之间的耦合，始终为零。
+===画面===
+const coupling=-lerp(0.5,1,t)
+const side=44*sqrt(abs(coupling))
+frame(194,26,252,252,muted,2,8)
+line(278,37,278,267,faint,1)
+line(362,37,362,267,faint,1)
+line(205,110,435,110,faint,1)
+line(205,194,435,194,faint,1)
+for(let i=0;i<3;i++){
+const center=236+84*i
+box(center-22,center-168-22,44,44,violet,0.28,6)
+frame(center-22,center-168-22,44,44,violet,2,6)
+}
+box(320-side/2,68-side/2,side,side,blue,0.62,6)
+box(236-side/2,152-side/2,side,side,blue,0.62,6)
+box(404-side/2,152-side/2,side,side,blue,0.62,6)
+box(320-side/2,236-side/2,side,side,blue,0.62,6)
+line(395,59,413,77,muted,2)
+line(395,77,413,59,muted,2)
+line(227,227,245,245,muted,2)
+line(227,245,245,227,muted,2)
+line(148,68,207,68,violet,1)
+line(348,68,485,68,blue,1)
+line(424,81,479,111,muted,1)
+mark(131,68,"α",violet)
+mark(503,68,"t",blue)
+mark(499,121,"0",muted)
+meter("相邻耦合",coupling,2,"eV",blue)
+meter("两端耦合",0,0,"eV",muted)

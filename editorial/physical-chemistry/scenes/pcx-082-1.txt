@@ -1,0 +1,33 @@
+每摩尔的账怎么变成总账？
+增加已溶糖量
+蓝色长方形的宽是糖量 nₛ，高是这个配比下每摩尔糖的平均溶解焓 L。水固定为 1.00 摩尔。用文末的假设，糖从 0.010 加到 0.030 摩尔，蓝面虽变矮，宽乘高却让总账从 38 增到 102 焦。
+===画面===
+const sugar=0.010+0.020*t
+const ratio=1.00/sugar
+const average=4.00-20.0/ratio
+const total=1000*sugar*average
+const left=104
+const bottom=225
+const width=420*sugar/0.030
+const height=45*average
+const top=bottom-height
+const right=left+width
+box(left,top,width,height,blue,0.22)
+for(let i=1;i<3;i++){
+const divider=left+140*i
+if(divider<right){
+line(divider,top,divider,bottom,blue,1,0.4)
+}
+}
+frame(left,top,width,height,blue,2)
+mark(left+width/2,top+height/2,"ΔH",ink)
+line(81,top,81,bottom,muted,2)
+line(75,top,88,top,muted,2)
+line(75,bottom,88,bottom,muted,2)
+mark(54,top+height/2,"L",ink)
+line(left,246,right,246,muted,2)
+line(left,239,left,252,muted,2)
+line(right,239,right,252,muted,2)
+mark(left+width/2,270,"nₛ",ink)
+meter("平均溶解焓",average,2,"kJ/mol",blue)
+meter("累计焓变",total,1,"J",blue)

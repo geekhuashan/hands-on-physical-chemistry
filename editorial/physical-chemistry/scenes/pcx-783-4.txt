@@ -1,0 +1,36 @@
+薄层的0.00864怎么来的？
+加厚随行层
+蓝色粉核的半径固定为一百纳米，金线从球心量到青圈外缘。滑条起点的外半径是一百二十纳米，半径比一点二的立方乘以核体积分数0.005，得到有效体积分数0.00864。
+===画面===
+const delta=20+30*t;
+const ac=100;
+const ah=ac+delta;
+const scale=0.68;
+const rc=ac*scale;
+const rh=ah*scale;
+const phi=0.005*pow(ah/ac,3);
+dash(155,150,485,150,faint,1);
+dash(320,35,320,265,faint,1);
+dot(320,150,rh,aqua,0.22);
+ring(320,150,rh,aqua,3);
+ring(320,150,81.6,muted,1,0.6);
+dot(320,150,rc,blue,0.96);
+arc(305,133,35,3.5,5.2,aqua,3,0.5);
+line(320,150,320+rc,150,gold,3);
+line(320+rc,150,320+rh,150,gold,6);
+dot(320,150,4,gold);
+line(320+rc,141,320+rc,159,ink,2);
+line(320+rh,137,320+rh,163,gold,2);
+line(320,150,320,150-rc,ink,2);
+line(312,150-rc,328,150-rc,ink,2);
+line(312,82,264,60,muted,1);
+mark(243,52,"a_c",ink);
+dash(320+rc,159,320+rc,257,muted,1);
+dash(320+rh,163,320+rh,257,muted,1);
+line(320+rc,257,320+rh,257,gold,2);
+line(320+rc,252,320+rc,262,gold,2);
+line(320+rh,252,320+rh,262,gold,2);
+mark(320+(rc+rh)/2,277,"δ",gold);
+mark(320+rh+35,150,"aₕ",aqua);
+meter("水动力半径",ah,1,"nm",aqua);
+meter("有效体积分数",100*phi,4,"%",gold);

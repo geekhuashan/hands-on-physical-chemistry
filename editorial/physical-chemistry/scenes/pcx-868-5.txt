@@ -1,0 +1,32 @@
+为什么一档降、另一档升？
+减弱交叉能量
+从灰色α线出发，金箭头向下是E₊−α，红箭头向上是E₋−α。β从−9调到−8电子伏特，扣掉αS后，β−αS从−2.6变成−1.6。两档取相反号，再各除以正数，便分居灰线两侧并一起靠近它。
+===画面===
+const beta = -9+t
+const alpha = -16
+const overlap = 0.4
+const corrected = beta-alpha*overlap
+const plusShift = corrected/(1+overlap)
+const minusShift = -corrected/(1-overlap)
+const baseline = 153
+const scale = 24
+const plusY = baseline-scale*plusShift
+const minusY = baseline-scale*minusShift
+const bonding = 234
+const antibonding = 410
+dash(85,baseline,551,baseline,muted,2)
+dash(130,baseline-scale*(-2.6/1.4),278,baseline-scale*(-2.6/1.4),faint,2)
+dash(366,baseline-scale*(2.6/0.6),514,baseline-scale*(2.6/0.6),faint,2)
+line(130,plusY,278,plusY,blue,3)
+line(366,minusY,514,minusY,violet,3)
+dot(bonding,baseline,4,muted)
+dot(antibonding,baseline,4,muted)
+arrow(bonding,baseline,bonding,plusY,gold,4)
+arrow(antibonding,baseline,antibonding,minusY,red,4)
+dot(167,plusY,5,gold)
+dot(477,minusY,5,violet)
+mark(91,plusY,"E₊",blue)
+mark(553,minusY,"E₋",violet)
+mark(580,baseline,"α",muted)
+meter("同相能量差",plusShift,2,"eV",gold)
+meter("反相能量差",minusShift,2,"eV",red)

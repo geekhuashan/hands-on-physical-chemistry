@@ -1,0 +1,34 @@
+能差翻倍为何约剩四分之一？
+沿切线靠近零
+纵轴下段截断，横轴的零表示x等于零。紫色切线从高度一出发，向右走x便下降x的一半。把降幅再除以二，就得到近似权重x的四分之一。能差从四增到八时，x和近似权重都缩为原来的四分之一。
+===画面===
+const d = 4+4*t
+const x = 4/(d*d)
+const f = 1/sqrt(1+x)
+const g = 1-x/2
+const px = 100+1740*x
+const py = 55+1330*(1-f)
+const gy = 55+1330*(1-g)
+arrow(100,231,568,231,muted,1.5)
+line(100,231,100,219,muted,1.5)
+arrow(100,208,100,31,muted,1.5)
+line(94,217,106,213,muted,1.5)
+line(94,213,106,209,muted,1.5)
+mark(586,233,"x",ink)
+mark(122,28,"f",ink)
+mark(74,55,"1",muted)
+mark(100,253,"0",muted)
+dash(100,55,535,55,faint,1.5)
+dash(px,py,px,231,muted,1.5)
+line(100,55,535,221.25,violet,2)
+for(let i=0;i<60;i++){
+const a = 0.25*i/60
+const b = 0.25*(i+1)/60
+line(100+1740*a,55+1330*(1-1/sqrt(1+a)),100+1740*b,55+1330*(1-1/sqrt(1+b)),blue,3)
+}
+line(px,py,px,gy,red,3)
+dot(100,55,4,ink)
+dot(px,gy,4,violet)
+dot(px,py,5,gold)
+meter("精确权重",50*(1-f),2,"%",blue)
+meter("近似权重",100/(d*d),2,"%",violet)

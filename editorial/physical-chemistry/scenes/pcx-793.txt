@@ -1,0 +1,71 @@
+片宽加倍，透氧量还剩多少？
+长厚比 100
+长厚比 200
+膜里绕行|沿着金线从膜顶往下看，蓝片截住直路，横向绕行加起来再除以膜厚。|\mathcal T\approx1+\alpha\phi/2
+扩散变慢|拖宽蓝片时，金线的横段拉长，同样的浓度差摊在更长的路上，平均梯度随之变小。|D_{\rm eff}/D_0\approx1/\mathcal T
+算透氧量|薄片占去百分之二的溶氧空间，把剩余容量乘上扩散系数比，沿右图读出透氧比例。|P_{\rm eff}/P_0\approx(1-\phi)/\mathcal T
+假设片层平行且占膜体积百分之二，膜厚和氧分压差相同，片厚放大示意，长厚比一百时透氧量约剩百分之四十九。
+包装膜剖面
+稳态透氧
+逐渐加宽薄片
+===画面===
+const u=ease(t,0,0.94), target=k===0?100:200, alpha=lerp(20,target,u), fraction=0.02, tort=1+alpha*fraction/2, ratio=(1-fraction)/tort;
+const startX=124, step=144*(tort-1)/4, endX=startX+step, topY=76, bottomY=220;
+const axisX=379, axisY=247, axisW=220, axisH=194, x=axisX+axisW*alpha/200, y=axisY-axisH*ratio;
+box(23,76,270,144,blue,0.13,9);
+box(24,77,20,142,muted,0.22,6);
+box(272,77,20,142,muted,0.22,6);
+for(let i=0;i<8;i++){
+const notchY=86+17*i;
+line(28,notchY,35,notchY,muted,1,0.55);
+line(281,notchY,288,notchY,muted,1,0.55);
+}
+line(44,topY,272,topY,aqua,2,0.8);
+line(44,bottomY,272,bottomY,aqua,2,0.8);
+for(let i=0;i<8;i++){
+const gasX=55+28*i, phase=i*1.9+u*4.6, gasY=44+11*sin(phase);
+ring(gasX,gasY,3.4,aqua,1.4,0.75);
+dot(gasX+6,gasY+2,2.6,aqua,0.7);
+}
+for(let i=0;i<3;i++){
+const gasX=105+52*i, gasY=252+8*sin(i*2+u*3);
+ring(gasX,gasY,3.4,aqua,1.4,0.6);
+dot(gasX+6,gasY+2,2.6,aqua,0.55);
+}
+dash(startX,topY,startX,bottomY,ink,1.5,0.48);
+for(let i=0;i<4;i++){
+const rightward=i%2===0, fromX=rightward?startX:endX, toX=rightward?endX:startX, plateY=94+36*i, plateLeft=fromX-step+2;
+box(plateLeft,plateY,2*step-4,6,blue,0.9,2);
+line(plateLeft+2,plateY+1,plateLeft+2*step-6,plateY+1,aqua,1,0.75);
+line(fromX,i===0?topY:plateY-36-3,fromX,plateY-3,gold,2.4);
+arrow(fromX,plateY-3,toX,plateY-3,gold,2.4);
+dot(toX,plateY-3,2.7,gold);
+}
+arrow(startX,199,startX,bottomY,gold,2.4);
+dot(startX,topY,4,gold);
+line(321,34,321,266,faint,1,0.65);
+for(let i=0;i<5;i++){
+const gridX=axisX+i*axisW/4, gridY=axisY-i*axisH/4;
+line(gridX,axisY,gridX,axisY-axisH,faint,1,0.42);
+line(axisX,gridY,axisX+axisW,gridY,faint,1,0.42);
+}
+arrow(axisX,axisY,610,axisY,muted,1.6);
+arrow(axisX,axisY,axisX,38,muted,1.6);
+mark(608,269,"α",ink);
+mark(353,45,"η",ink);
+const dilutionY=axisY-axisH*(1-fraction);
+dash(axisX,dilutionY,axisX+axisW,dilutionY,violet,1.5,0.7);
+for(let i=0;i<64;i++){
+const a0=200*i/64, a1=200*(i+1)/64, b0=min(a0,alpha), b1=min(a1,alpha);
+line(axisX+axisW*a0/200,axisY-axisH*(1-fraction)/(1+a0*fraction/2),axisX+axisW*a1/200,axisY-axisH*(1-fraction)/(1+a1*fraction/2),blue,2,0.47);
+if(b1>b0){
+line(axisX+axisW*b0/200,axisY-axisH*(1-fraction)/(1+b0*fraction/2),axisX+axisW*b1/200,axisY-axisH*(1-fraction)/(1+b1*fraction/2),aqua,2.7);
+}
+}
+dash(x,y,x,axisY,gold,1.2,0.65);
+dash(axisX,y,x,y,gold,1.2,0.65);
+ring(axisX+axisW/10,axisY-axisH*(1-fraction)/1.2,4,ink,1.4,0.72);
+ring(x,y,8,gold,1.4,0.65);
+dot(x,y,4.5,gold);
+meter("长厚比",alpha,0,"",blue);
+meter("透氧比例",100*ratio,1,"%",blue);

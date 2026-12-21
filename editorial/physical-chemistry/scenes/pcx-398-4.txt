@@ -1,0 +1,31 @@
+一笔负功怎么换成对数？
+增加溶剂量
+整把蓝尺代表一份热能，下方放大靠近零的一小段。红箭头向左表示超额功为负，除以热能便得到活度因子的自然对数。以二十五摄氏度的氯化钠为例，四倍稀释后红箭头长度减半。
+===画面===
+const dilution=1+3*t
+const lnGamma=-0.509*log(10)*sqrt(0.001/dilution)
+const thermal=0.1380649*298.15
+const tip=539+8000*lnGamma
+box(100,67,440,26,blue,0.17,4)
+frame(100,67,440,26,blue,2,1,4)
+for(let i=0;i<11;i++){
+const px=100+44*i
+line(px,94,px,102,blue,1.5)
+}
+mark(320,45,"kᴮT",ink)
+mark(540,48,"0",ink)
+frame(518,65,22,30,gold,2)
+line(518,96,139,158,gold,1.5,0.7)
+line(540,96,539,158,gold,1.5,0.7)
+box(139,158,400,66,faint,0.7,6)
+frame(139,158,400,66,gold,1.5,0.8,6)
+for(let i=0;i<6;i++){
+const px=139+80*i
+line(px,208,px,222,muted,1.5)
+}
+dash(539,159,539,241,muted,1.5)
+arrow(539,190,tip,190,red,4)
+mark(tip,249,"μᵉˣ",red)
+mark(540,256,"0",ink)
+meter("单离子超额功",thermal*lnGamma,2,"10⁻²² J",red)
+meter("自然对数",lnGamma,4,"1",blue)

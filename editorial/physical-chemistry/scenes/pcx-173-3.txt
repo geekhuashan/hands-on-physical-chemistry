@@ -1,0 +1,33 @@
+乘积怎么拆成两段对数？
+拉宽糖浓度比
+示意中，蓝框占整块板一半宽，代表 ρ_A b°/c°。青片占蓝框的比例是 b_B/b°。青片占蓝框八成时，就占整板四成。两次缩放相乘，取 ln 后，两次缩放各自的对数就相加。
+===画面===
+const ratio=0.4+0.4*t
+const reference=0.5
+const width=500
+const blueWidth=width*reference
+const aquaWidth=blueWidth*ratio
+const left=70
+const edge=left+aquaWidth
+line(left,87,left+width,87,muted,1)
+line(left,81,left,93,muted,2)
+line(left+width,81,left+width,93,muted,2)
+mark(320,61,"c°",ink)
+box(left,106,width,102,faint,0.35,0)
+box(left,106,blueWidth,102,blue,0.16,0)
+box(left,106,aquaWidth,102,aqua,0.42,0)
+frame(left,106,width,102,muted,2,0.8)
+frame(left,106,blueWidth,102,blue,2,0.9)
+for(let i=0;i<20;i++){
+const px=left+25*i
+line(px,193,px,207,muted,1,0.4)
+}
+line(edge,106,edge,208,gold,3)
+line(left,226,edge,226,aqua,2)
+line(edge,220,edge,232,aqua,2)
+line(left,220,left,232,aqua,2)
+mark((left+edge)/2,252,"b_B",aqua)
+mark(320,237,"b°",blue)
+mark(320,149,"ρ_A",blue)
+meter("青片占蓝框",ratio,2,"1",aqua)
+meter("总比的对数",log(ratio*reference),3,"1",gold)

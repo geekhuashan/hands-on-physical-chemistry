@@ -1,0 +1,32 @@
+玻璃没变，转移比怎么变？
+推进挡板
+蓝框圈出玻璃单面的指定镀覆面积 Aₛ，始终是 10 平方厘米。挡板向左推，琥珀色水面就是少掉的 ΔA。两块用同一比例画，等宽时 TR 为 1，琥珀区只有蓝框宽度的八成时，TR 就是 0.8。
+===画面===
+const lost=8+2*t
+const edge=343-15*lost
+box(34,73,330,148,faint,0.65,8)
+frame(34,73,330,148,muted,2,1,8)
+box(55,97,288,100,aqua,0.25)
+box(edge,97,343-edge,100,gold,0.48)
+dash(343,87,343,207,muted,2)
+box(edge-4,84,8,126,ink,0.9,2)
+for(let i=0;i<32;i++){
+const x=65+16*(i%16)
+const y=123+46*floor(i/16)
+if(x<edge-10){
+dot(x,y,2.5,aqua)
+}
+}
+arrow(315,237,edge+8,237,gold,3)
+line(edge,63,343,63,gold,2)
+line(edge,57,edge,70,gold,2)
+line(343,57,343,70,gold,2)
+mark((edge+343)/2,39,"ΔA",ink)
+arrow(378,147,420,147,muted,2)
+box(450,97,150,100,blue,0.17,2)
+frame(450,97,150,100,blue,2,1,2)
+line(460,107,493,107,blue,2,0.55)
+line(460,113,478,113,blue,2,0.35)
+mark(525,39,"Aₛ",ink)
+meter("水面减少",lost,1,"cm²",gold)
+meter("转移比",lost/10,2,"",blue)

@@ -1,0 +1,32 @@
+还有离子过线，电流怎么为零？
+增强反向电场
+假设浓度斜率c′为1摩尔每四次方米。电场向左增强时，蓝色钠离子的左向净通量增大，紫色氯离子的左向净通量减小。两箭头等长时，每秒过线的正负电荷等量，J₊减J₋等于零。
+===画面===
+const dp=1.33
+const dm=2.03
+const a=t*(dm-dp)/(dm+dp)
+const jp=-dp*(1+a)
+const jm=-dm*(1-a)
+const xp=470+150*jp
+const xm=470+150*jm
+box(58,76,526,158,aqua,0.11,10)
+frame(58,76,526,158,muted,1.5,0.8,10)
+dash(470,83,470,227,muted,2)
+mark(470,50,"x",muted)
+for(let i=0;i<9;i++){
+const x=82+57*i
+const o=0.35+0.06*i
+ring(x,97,5,blue,1.5,o)
+line(x-3,97,x+3,97,blue,1.2,o)
+line(x,94,x,100,blue,1.2,o)
+ring(x,213,5,violet,1.5,o)
+line(x-3,213,x+3,213,violet,1.2,o)
+}
+arrow(470,131,xp,131,blue,5)
+arrow(470,180,xm,180,violet,5)
+dash(xp,137,xp,154,blue,1.5)
+dash(xm,157,xm,174,violet,1.5)
+mark(516,131,"J₊",blue)
+mark(516,180,"J₋",violet)
+meter("钠净通量",jp,2,"nmol/(m²·s)",blue)
+meter("氯净通量",jm,2,"nmol/(m²·s)",violet)

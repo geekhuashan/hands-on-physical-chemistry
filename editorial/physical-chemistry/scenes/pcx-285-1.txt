@@ -1,0 +1,32 @@
+添得越少，斜率读出什么？
+缩小添入量
+示意取一摩尔理想固相，起初A占四分之一。横轴h是添入A的摩尔数，纵轴g是扣除纯态参照后以RT为尺度的能量变化。金线每前进一格的落差随两点靠近而趋于固定，斜率趋近ln(0.25)。
+===画面===
+const h=lerp(0.5,0.005,t)
+const b=0.75
+const g0=0.25*log(0.25)+b*log(b)
+const a=0.25+h
+const g=a*log(a/(1+h))+b*log(b/(1+h))-g0
+const x=100+840*h
+const y=64-330*g
+arrow(100,239,100,38,muted,2)
+arrow(100,64,568,64,muted,2)
+dash(100,224,538,224,faint,1)
+dash(520,64,520,236,faint,1)
+for(let i=0;i<64;i++){
+const u=i/128
+const v=(i+1)/128
+const p=(0.25+u)*log((0.25+u)/(1+u))+b*log(b/(1+u))-g0
+const q=(0.25+v)*log((0.25+v)/(1+v))+b*log(b/(1+v))-g0
+line(100+840*u,64-330*p,100+840*v,64-330*q,blue,4)
+}
+dash(100,64,434,64-330*log(0.25)*334/840,violet,2,0.65)
+dash(x,64,x,y,muted,1)
+dash(100,y,x,y,muted,1)
+line(100,64,100+min(424,840*h+115),64-330*(g/h)*min(424,840*h+115)/840,gold,3)
+dot(100,64,4,blue)
+ring(x,y,5,gold,2)
+mark(72,43,"g",ink)
+mark(579,87,"h",ink)
+meter("添入量",h,3,"mol",blue)
+meter("归一割线",g/h,2,"1",gold)

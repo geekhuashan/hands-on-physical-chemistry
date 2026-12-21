@@ -1,0 +1,34 @@
+为什么高能状态的权重更小？
+拉大能级间距
+示意取三个能级，热浴保持300开尔文。每块色片的宽度代表一项e⁻ᵝᴱⁱ。拉大能级间距，蓝片对应的E₀仍为零，宽度不变，青片和紫片随能量升高而缩短。三片同高，首尾拼起来的总宽就是Z。
+===画面===
+const T = 300
+const kB = 1.38e-23
+const beta = 1 / (kB * T)
+const gap = kB * T * lerp(0.25, 1.75, t)
+const w1 = exp(-beta * gap)
+const w2 = exp(-beta * 2 * gap)
+const Z = 1 + w1 + w2
+const scale = 198
+const left = (640 - scale * Z) / 2
+const x1 = left + scale
+const x2 = x1 + scale * w1
+const end = x2 + scale * w2
+box(left,105,scale,65,blue,0.78)
+box(x1,105,scale*w1,65,aqua,0.82)
+box(x2,105,scale*w2,65,violet,0.8)
+frame(left,105,scale*Z,65,ink,1.5)
+line(x1,105,x1,170,ink,1.5)
+line(x2,105,x2,170,ink,1.5)
+line(left+scale/2,83,left+scale/2,99,blue,1.5)
+line(x1+scale*w1/2,83,x1+scale*w1/2,99,aqua,1.5)
+line(x2+scale*w2/2,83,max(x2+scale*w2/2,x1+65),75,violet,1.5)
+mark(left+scale/2,61,"E₀",blue)
+mark(x1+scale*w1/2,61,"E₁",ink)
+mark(max(x2+scale*w2/2,x1+65),56,"E₂",violet)
+line(left,187,left,221,muted,1.5)
+line(end,187,end,221,muted,1.5)
+line(left,213,end,213,muted,1.5)
+mark((left+end)/2,245,"Z",ink)
+meter("能级间距",gap/1e-21,2,"10⁻²¹ J",blue)
+meter("总权重",Z,3,"无量纲",blue)

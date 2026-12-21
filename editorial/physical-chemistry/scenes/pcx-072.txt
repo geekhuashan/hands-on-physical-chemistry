@@ -1,0 +1,77 @@
+气体少了，放出的热为何反而多？
+硬脂酸燃烧
+葡萄糖燃烧
+看活塞|看左侧燃料逐渐消耗，金色活塞随气体减少下移，虚线保留起点，外界压入的功也要记账。|Q_p-Q_V=p\Delta V
+数气体|蓝色气体转成青色产物，硬脂酸少八份，葡萄糖份数不变，同温同压下体积跟着气体量走。|\Delta V=\xi\Delta\nu_gRT/p
+算差额|沿右侧金点读累计差额，硬脂酸终点约负一百九十八焦耳，葡萄糖留在零线，表示这项修正为零。|Q_p-Q_V=\xi\Delta\nu_gRT
+假设气体理想且同温298 K，水为液态，仅有体积功。进度到0.0100 mol时硬脂酸差额约负198 J，粒子与体积按各自初态示意。
+恒压反应容器
+热量差随进度
+逐渐完成燃烧
+===画面===
+const u=ease(t,0,0.9), xi=0.0100*u, dn=k===0?-8:0, n0=k===0?26:6, ng=n0+dn*u;
+const dq=xi*dn*8.314*298, ratio=ng/n0, top=240-175*ratio, gx=390+204*u, gy=100-dq*0.68;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(63,top+8,184,232-top,blue,0.07,4);
+frame(58,49,194,198,muted,3,1,8);
+line(64,56,64,239,ink,3);
+line(246,56,246,239,ink,3);
+line(64,240,246,240,ink,4);
+dash(66,65,244,65,muted,2,0.75);
+for(let i=0;i<7;i++){
+const sy=78+i*24;
+line(248,sy,257,sy,muted,1.5);
+}
+box(147,28,16,top-23,muted,1,3);
+box(67,top,176,9,gold,1,3);
+line(70,top+10,240,top+10,ink,1.5);
+frame(137,24,36,12,ink,2,1,3);
+for(let i=0;i<26;i++){
+if(i<n0){
+const col=i%6, row=floor(i/6), px=82+col*28+3*sin(2*pi*u+i), py=top+29+row*(197-top)/5;
+const product=k===0&&i>=18?0:1;
+dot(px,py,5,blue,1-u);
+dot(px,py,5,aqua,product*u);
+}
+}
+box(91,222,44*(1-u)+2,12*(1-u)+2,gold,u<1?0.95:0,3);
+oval(193,235,10+27*u,2+3*u,aqua,0.85*u);
+for(let i=0;i<3;i++){
+const bx=96+i*22, by=210-9*sin(pi*u+i);
+dot(bx,by,2.5,gold,sin(pi*u)*0.8);
+}
+if(k===0){
+arrow(104,top-29,104,top-7,gold,2.5,u);
+arrow(206,top-29,206,top-7,gold,2.5,u);
+}
+arrow(269,183,288,183,red,2,0.25+0.65*u);
+arrow(269,202,288,202,red,2,0.25+0.65*u);
+line(380,250,607,250,muted,2);
+arrow(390,254,390,42,muted,2);
+arrow(380,100,607,100,muted,2);
+mark(609,266,"ξ",ink);
+mark(372,42,"ΔQ",ink);
+for(let i=0;i<5;i++){
+const xx=390+i*51;
+dash(xx,110,xx,243,faint,1,0.5);
+}
+for(let i=0;i<3;i++){
+const yy=145+i*45;
+dash(395,yy,601,yy,faint,1,0.5);
+}
+dash(390,100,594,234.7799168,muted,1.5,0.45);
+dash(390,100,594,100,aqua,2,0.4);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, end=min(b,u);
+if(a<u){
+line(390+204*a,100-0.0100*a*dn*8.314*298*0.68,390+204*end,100-0.0100*end*dn*8.314*298*0.68,aqua,3);
+}
+}
+dash(gx,gy,gx,250,gold,1.5,0.8);
+dash(390,gy,gx,gy,gold,1.5,0.8);
+dot(390,100,4,ink);
+ring(594,100-0.0100*dn*8.314*298*0.68,6,muted,2);
+dot(gx,gy,6,gold);
+meter("反应进度",xi,4,"mol",gold);
+meter("热量差",dq,1,"J",aqua);

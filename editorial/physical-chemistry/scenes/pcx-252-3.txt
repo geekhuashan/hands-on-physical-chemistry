@@ -1,0 +1,34 @@
+二比一比一该从哪截算？
+凝固终点液体
+左侧六十颗蓝点是先长出的甲晶，右侧四十颗代表终点液体。拖动滑块，右侧原子排成三色条带，宽度比为二比一比一。只算这批新固体，甲占四十颗中的二十颗，摩尔份额为零点五。
+===画面===
+const u=ease(t,0,1);
+frame(65,85,510,145,muted,2,1,7)
+box(67,87,302,141,blue,0.12,4)
+box(371,87,202,141,aqua,0.08,4)
+box(371,87,101,141,blue,0.18*u)
+box(472,87,50.5,141,aqua,0.20*u)
+box(522.5,87,50.5,141,violet,0.18*u)
+line(370,85,370,230,ink,3)
+line(472,88,472,227,blue,2,u)
+line(522.5,88,522.5,227,violet,2,u)
+for(let i=0;i<60;i++){
+const c=i-12*floor(i/12);
+const r=floor(i/12);
+dot(80+c*24,105+r*26,4,blue)
+}
+for(let i=0;i<40;i++){
+const r=floor(i/8);
+const c=i-8*r;
+const xs=384+c*25+7*sin(i*3);
+const ys=105+r*26+7*cos(i*2);
+const xd=371+(c+0.5)*25.25;
+const yd=105+r*26;
+dot(lerp(xs,xd,u),lerp(ys,yd,u),4,c<4?blue:(c<6?aqua:violet))
+}
+line(374,248,571,248,gold,2)
+mark(421.5,61,"Aₛ",blue)
+mark(497.25,61,"Bₛ",aqua)
+mark(547.75,61,"Cₛ",violet)
+meter("重排进程",100*u,0,"%",gold)
+meter("甲的份额",20/40,3,"",blue)

@@ -1,0 +1,31 @@
+乘上半径能去掉什么？
+向外移动探针
+灰线是裸电势乘以半径后的结果，蓝线对应屏蔽电势，两者采用同一尺度。探针从5移到20纳米，灰线恒为1，蓝线上的金点从0.607降到0.135，显示去掉几何因子后剩下的指数衰减。
+===画面===
+const r=lerp(5,20,t);
+const x=105+23*r;
+const v=exp(-r/10);
+const y=245-170*v;
+dash(105,75,575,75,faint,1);
+dash(105,160,575,160,faint,1);
+arrow(85,245,585,245,muted,2);
+arrow(105,258,105,38,muted,2);
+line(105,75,565,75,muted,3);
+for(let i=0;i<40;i++){
+const a=0.5*i;
+const b=0.5*(i+1);
+line(105+23*a,245-170*exp(-a/10),105+23*b,245-170*exp(-b/10),blue,3);
+}
+dash(x,245,x,75,gold,1);
+dash(105,y,x,y,blue,1);
+dot(x,75,5,muted);
+dot(x,y,7,gold);
+line(x-7,245,x+7,245,gold,3);
+arrow(x+13,91,x+13,y-12,aqua,2);
+mark(610,245,"r",ink);
+mark(105,22,"u",ink);
+mark(72,75,"1",muted);
+mark(185,51,"u₀",muted);
+mark(x-26,y-28,"u",blue);
+meter("距离",r,1,"纳米",gold);
+meter("归一化u",v,3,"1",blue);

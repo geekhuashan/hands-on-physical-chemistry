@@ -1,0 +1,36 @@
+升温为什么得到负的差？
+升高终点温度
+把矩形宽度对应T、高度对应1/T，面积固定的几何示意就能看出，越宽必然越矮。金边从423走到453开尔文，红箭头指着倒数温度减少的那一截。将这段有符号的差乘30000/8.314，对数变化便从零降到约−0.565。
+===画面===
+const T=423+30*t;
+const w=0.9*T;
+const h=80000/T;
+const w0=0.9*423;
+const h0=80000/423;
+const x=90;
+const bottom=250;
+const top=bottom-h;
+const top0=bottom-h0;
+const delta=1/T-1/423;
+const change=30000/8.314*delta;
+box(x,top,w,h,blue,0.08);
+dash(x,top0,x+w0,top0,muted,2);
+dash(x+w0,top0,x+w0,bottom,muted,2);
+line(x,bottom,x+w,bottom,ink,2);
+line(x,top,x,bottom,ink,2);
+line(x,top,x+w,top,gold,3);
+line(x+w,top,x+w,bottom,gold,3);
+dash(55,top0,x,top0,muted,1);
+dash(55,top,x,top,muted,1);
+arrow(58,top0,58,top,red,3);
+arrow(x+20,274,x+w-20,274,gold,2);
+arrow(535,bottom-8,535,top+8,blue,2);
+for(let i=0;i<8;i++){
+const q=(i+0.5)/8;
+line(x+q*w,top+8,x+q*w,bottom-8,faint,1);
+}
+mark(x+w/2,277,"T",gold);
+mark(568,(top+bottom)/2,"1/T",blue);
+mark(34,35,"Δ",red);
+meter("倒数温差",delta*10000,3,"10⁻⁴ K⁻¹",red);
+meter("对数变化",change,3,"",gold);

@@ -1,0 +1,37 @@
+每态一小份，怎么凑成一份？
+抬高上层
+底边总宽代表概率一，蓝色部分同高，合计面积代表 ln Q。右括号量出琥珀部分的高度 βΔ，起点为零。末端右段宽度占三分之一，琥珀部分的面积就代表三分之一份 βΔ，也就是 βU。
+===画面===
+const b = t * log(2)
+const w = exp(-b)
+const q = 1 + w
+const p = w / q
+const edge = 533 - 430 * p
+const y = 226 - 145 * log(q)
+const hi = y - 145 * b
+const avg = y - 145 * b * p
+box(103,y,430,226-y,blue,0.26)
+if(b > 0){
+box(edge,hi,533-edge,y-hi,gold,0.52)
+}
+line(103,y,533,y,blue,2)
+line(103,y,103,226,blue,2)
+line(533,hi,533,226,muted,2)
+line(edge,hi,edge,226,muted,2)
+if(b > 0){
+line(edge,hi,533,hi,gold,3)
+}
+dash(105,avg,529,avg,gold,1,0.7)
+line(103,226,533,226,ink,2)
+line(103,226,103,236,ink,2)
+line(edge,226,edge,236,ink,2)
+line(533,226,533,236,ink,2)
+line(549,hi,549,y,gold,2)
+line(543,hi,555,hi,gold,2)
+line(543,y,555,y,gold,2)
+mark(68,(y+226)/2,"lnQ",blue)
+mark(585,(hi+y)/2,"βΔ",ink)
+mark((103+edge)/2,253,"p₀",ink)
+mark((edge+533)/2,253,"p₁",ink)
+meter("平均能量项",b*p,3,"",gold)
+meter("总权重对数",log(q),3,"",blue)

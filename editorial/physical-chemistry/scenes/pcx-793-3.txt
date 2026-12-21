@@ -1,0 +1,37 @@
+两个比例为什么要相乘？
+增大片宽
+用整框面积代表原膜的P₀作示意。蓝边占去高度的2%，留下的高度比例是1−φ。绕得更远时，竖虚线向左移，宽度从整框的二分之一缩到三分之一。金色区域同时满足这两个比例，所以占整框的32.7%到49%。
+===画面===
+const phi=0.02
+const alpha=100+100*t
+const tau=1+alpha*phi/2
+const x=97
+const y=61
+const width=464
+const height=186
+const strip=height*phi
+const active=width/tau
+const boundary=x+active
+box(x,y,width,height,aqua,0.12,2)
+box(x,y,width,strip,blue,0.88)
+box(x,y+strip,active,height-strip,gold,0.38)
+for(let i=0;i<80;i++){
+const row=floor(i/16)
+const col=i-16*row
+const px=x+17+28*col+7*(row-2*floor(row/2))
+const py=y+25+34*row
+dot(px,py,2.5,px<boundary?gold:aqua,0.65)
+}
+frame(x,y,width,height,muted,2,2)
+dash(boundary,y+strip,boundary,y+height,ink,2,0.75)
+line(x,265,boundary,265,gold,2)
+line(x,259,x,271,gold,2)
+line(boundary,259,boundary,271,gold,2)
+dash(76,y+strip,76,y+height,muted,2)
+line(70,y+strip,82,y+strip,muted,2)
+line(70,y+height,82,y+height,muted,2)
+mark(x+active/2,284,"1/𝒯",ink)
+mark(43,155,"1−φ",ink)
+mark(536,40,"P₀",ink)
+meter("容量比例",100*(1-phi),0,"%",blue)
+meter("渗透率比",100*(1-phi)/tau,1,"%",gold)

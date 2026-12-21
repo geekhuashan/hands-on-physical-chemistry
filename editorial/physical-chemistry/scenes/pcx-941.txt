@@ -1,0 +1,77 @@
+刻度卡挪远，油珠会被算快多少？
+半径读大一成
+半径读小一成
+挪刻度卡|油珠影像宽度保持相同，刻度卡的格距改变后，换算出的半径变了，真实油珠仍按原速上浮。|r'=r(1+\epsilon)
+代入平方|读得半径代入平方律，再与原速度相除并减一，金点便表示校准误差被平方关系放大的结果。|\frac{v^\prime-v}{v}=(1+\epsilon)^2-1
+读出偏差|金点相对青色切线的红色竖段始终朝上，读大和读小都会留下正的平方项，其余偏差方向仍相反。|2\epsilon+\epsilon^2
+假设半径五十微米的球形油珠在远离槽壁处缓慢匀速上浮，图中放大了油珠，半径读成五十五微米时算得每秒零点六五九毫米。
+水槽与刻度卡
+速度偏差曲线
+前后挪刻度卡
+===画面===
+const travel=min(t/0.92,1), epsilon=(k===0?0.10:-0.10)*travel, ratio=1+epsilon;
+const radius=50*ratio, speed=1000*2*100*9.8*pow(radius/1000000,2)/(9*0.001);
+const oilX=139, oilY=221-120*travel, oilR=24, pitch=18/ratio;
+const axisX=482, axisY=151, scaleX=960, scaleY=480;
+const graphX=axisX+scaleX*epsilon, exactY=axisY-scaleY*(2*epsilon+epsilon*epsilon), tangentY=axisY-scaleY*2*epsilon;
+box(31,52,181,201,blue,0.12,10);
+box(37,72,169,173,blue,0.13,5);
+line(37,72,206,72,aqua,2,0.65);
+line(32,48,32,244,muted,3);
+line(211,48,211,244,muted,3);
+arc(43,244,11,pi/2,pi,muted,3);
+arc(200,244,11,0,pi/2,muted,3);
+line(43,255,200,255,muted,3);
+line(25,48,46,48,ink,2,0.7);
+line(198,48,219,48,ink,2,0.7);
+line(48,80,48,241,ink,2,0.14);
+line(197,84,197,237,aqua,2,0.16);
+box(225,31,61,235,muted,0.16,8);
+frame(225,31,61,235,muted,1,0.65,8);
+line(232,148,279,148,faint,1);
+for(let i=0;i<11;i++){
+const tickX=255+(i-5)*pitch/4;
+line(tickX,148,tickX,148-(i%5===0?19:i%2===0?12:7),ink,i%5===0?2:1,0.8);
+}
+for(let i=0;i<3;i++){
+const levelY=221-60*i;
+line(59,levelY,82,levelY,muted,2,0.85);
+}
+arrow(71,208,71,94,aqua,2,0.75);
+ring(oilX,221,oilR,gold,1,0.30);
+dash(oilX,221,oilX,oilY,blue,2,0.65);
+dot(oilX,oilY,oilR,gold,0.78);
+ring(oilX,oilY,oilR,gold,2,0.95);
+oval(oilX-8,oilY-9,8,4,ink,0.63);
+line(oilX-oilR,oilY-30,oilX+oilR,oilY-30,gold,1,0.85);
+line(oilX-oilR,oilY-36,oilX-oilR,oilY-24,gold,2,0.95);
+line(oilX+oilR,oilY-36,oilX+oilR,oilY-24,gold,2,0.95);
+oval(255,199,12/ratio,5/ratio,aqua,0.38);
+ring(255,199,20,muted,1,0.45);
+line(315,45,315,257,faint,1,0.48);
+for(let i=0;i<5;i++){
+const gridX=axisX+(i-2)*48, gridY=axisY+(i-2)*48;
+line(gridX,40,gridX,261,faint,1,0.42);
+line(365,gridY,599,gridY,faint,1,0.42);
+}
+arrow(356,axisY,603,axisY,muted,1.5);
+arrow(axisX,267,axisX,28,muted,1.5);
+mark(611,169,"ε",ink);
+mark(456,31,"δ",ink);
+dash(axisX-109,axisY+109,axisX+109,axisY-109,aqua,1.5,0.85);
+for(let i=0;i<48;i++){
+const a=-0.115+0.23*i/48, b=-0.115+0.23*(i+1)/48;
+line(axisX+scaleX*a,axisY-scaleY*(2*a+a*a),axisX+scaleX*b,axisY-scaleY*(2*b+b*b),blue,2,0.68);
+}
+for(let i=0;i<30;i++){
+const a=epsilon*i/30, b=epsilon*(i+1)/30;
+line(axisX+scaleX*a,axisY-scaleY*(2*a+a*a),axisX+scaleX*b,axisY-scaleY*(2*b+b*b),gold,2,0.92);
+}
+dash(graphX,axisY,graphX,tangentY,muted,1,0.8);
+dash(axisX,exactY,graphX,exactY,muted,1,0.62);
+dot(axisX,axisY,3,ink,0.8);
+dot(graphX,tangentY,2,aqua);
+line(graphX,tangentY,graphX,exactY,red,3);
+ring(graphX,exactY,4,gold,1.5);
+meter("半径读数",radius,1,"μm",gold);
+meter("算得速度",speed,3,"mm/s",blue);

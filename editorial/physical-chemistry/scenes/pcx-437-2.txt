@@ -1,0 +1,39 @@
+电功为什么对应负号？
+推进标准反应
+示意用绳子连着紫色重块和金色负载。重块下落时，负载升起。标准条件下每推进1 mol反应，F给出约96485 C的转移电荷，乘0.37 V约得35700 J电功。体系失去这份自由能，所以式子前有负号。
+===画面===
+const reacted = t
+const work = 96485*(0.52-0.15)*reacted
+const drop = 100*reacted
+const leftY = 106+drop
+const rightY = 206-drop
+line(155,64,485,64,muted,3)
+line(190,64,190,82,muted,2)
+line(450,64,450,82,muted,2)
+line(190,68,450,68,ink,2)
+arc(190,82,14,pi,1.5*pi,ink,2)
+arc(450,82,14,1.5*pi,2*pi,ink,2)
+ring(190,82,10,muted,2)
+ring(450,82,10,muted,2)
+line(176,82,176,leftY,ink,2)
+line(464,82,464,rightY,ink,2)
+dash(102,106,141,106,muted,1)
+dash(102,206,141,206,muted,1)
+dash(504,106,543,106,muted,1)
+dash(504,206,543,206,muted,1)
+box(143,leftY,66,34,violet,0.24,5)
+frame(143,leftY,66,34,violet,2,5)
+box(431,rightY,66,34,gold,0.24,5)
+frame(431,rightY,66,34,gold,2,5)
+line(122,106,122,206,faint,3)
+line(523,106,523,206,faint,3)
+line(122,106,122,leftY,red,3)
+line(523,206,523,rightY,gold,3)
+dot(122,leftY,5,red)
+dot(523,rightY,5,gold)
+arrow(260,126,260,203,red,3)
+arrow(380,203,380,126,gold,3)
+mark(260,229,"ΔG",red)
+mark(380,229,"W",gold)
+meter("自由能变化",-work/1000,1,"kJ",red)
+meter("输出电功",work/1000,1,"kJ",gold)

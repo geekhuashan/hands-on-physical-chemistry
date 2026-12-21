@@ -1,0 +1,36 @@
+探针再走一厘米多降多少？
+推远取样点
+蓝带用算例中 0.1 微米厚的膜。探针从 3 厘米推到 4 厘米，金点从 60 升到 80 毫伏。每厘米都多串进 1 欧姆，同一股电流 I 乘上这段电阻，压降 ΔU 就多 20 毫伏。
+===画面===
+const x=112
+const y=249
+const s=104
+const v=1e-7
+const h=0.1e-6
+const w=0.01
+const current=0.02
+const length=0.03+0.01*t
+const drop=current*v*length/(w*h)
+const p=x+s*length/w
+const py=y-drop*1600
+box(x,59,4*s,27,blue,0.16,3)
+box(x,59,p-x,27,blue,0.27,3)
+frame(x,59,4*s,27,ink,1.5,3)
+box(x-12,54,12,37,muted,0.9,2)
+for(let i=1;i<4;i++){
+line(x+i*s,59,x+i*s,86,faint,1.5)
+}
+arrow(x+25,72,x+78,72,blue,2)
+mark(x+49,41,"I",blue)
+line(p+19,34,p,72,ink,3)
+dot(p,72,4,gold)
+arrow(x,y,569,y,muted,1.5)
+arrow(x,y,x,107,muted,1.5)
+dash(p,89,p,y,muted,1)
+dash(x,py,p,py,muted,1)
+line(x,y,x+4*s,y-current*v*(4*w)/(w*h)*1600,blue,2.5)
+dot(p,py,6,gold)
+mark(580,y,"L",ink)
+mark(77,115,"ΔU",ink)
+meter("探针距离",length*100,2,"cm",blue)
+meter("压降",drop*1000,1,"mV",gold)

@@ -1,0 +1,34 @@
+预算翻倍，为什么面积变四倍？
+增大总预算
+蓝色三角形示意三模式的分能区域，横、纵方向分别是E₁、E₂，第三份领余额。把E从30仄焦拖到60仄焦，两条边都翻倍，面积便乘四。这就是Ω₃正比于E²中平方的来处。
+===画面===
+const E=30+30*t;
+const L=3*E;
+const x=205;
+const y=245;
+dash(x+90,y,x+90,y-90,muted,1);
+dash(x,y-90,x+90,y-90,muted,1);
+for(let i=0;i<90;i++){
+const u=(i+0.5)/90;
+line(x+u*L,y,x+u*L,y-L+u*L,blue,L/90,0.18);
+}
+for(let i=0;i<13;i++){
+const d=i*15;
+if(d<=L){
+line(x+d,y,x+d,y-L+d,blue,1,0.5);
+line(x,y-d,x+L-d,y-d,blue,1,0.5);
+}
+}
+line(x,y,x+L,y,blue,3);
+line(x+L,y,x,y-L,blue,3);
+line(x,y-L,x,y,blue,3);
+arrow(160,y,465,y,muted,2);
+arrow(x,265,x,30,muted,2);
+arrow(x,268,x+L,268,gold,3);
+dot(x+L,y,5,gold);
+dot(x,y-L,5,gold);
+mark(487,245,"E₁",ink);
+mark(205,15,"E₂",ink);
+mark(x+L/2,286,"E",gold);
+meter("总能量",E,0,"zJ",blue);
+meter("权重倍数",pow(E/30,2),2,"",gold);

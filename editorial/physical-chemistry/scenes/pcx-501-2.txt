@@ -1,0 +1,29 @@
+氢离子活度为何乘十次？
+调高氢离子活度
+示意图中两个青色圆各对应一个铬酸根活度因子，十个紫色圆各对应一个aₕ因子。紫圈张开时，每个因子都乘上同一个倍数。氢离子活度变成十倍，就要连乘十个10，反应商因此变成原来的一百亿倍。
+===画面===
+const h=pow(10,t)
+const rise=10*log10(h)
+const r=8+12*log10(h)
+box(49,65,130,168,aqua,0.08,18)
+frame(49,65,130,168,aqua,2,0.65,18)
+box(208,65,382,168,violet,0.07,18)
+frame(208,65,382,168,violet,2,0.65,18)
+mark(114,43,"²",aqua)
+mark(398,43,"¹⁰",violet)
+mark(194,149,"×",ink)
+for(let i=0;i<2;i++){
+const y=111+76*i
+ring(114,y,16,aqua,2,0.85)
+dot(114,y,5,aqua)
+}
+for(let i=0;i<10;i++){
+const x=248+75*(i-5*floor(i/5))
+const y=111+76*floor(i/5)
+oval(x,y,r,r,violet,0.12)
+ring(x,y,r,violet,2,0.9)
+dot(x,y,5,violet)
+}
+mark(398,255,"aₕ",violet)
+meter("氢活度倍数",h,2,"倍",violet)
+meter("对数增量",rise,2,"",ink)

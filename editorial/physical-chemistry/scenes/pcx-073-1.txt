@@ -1,0 +1,34 @@
+一份反应要用掉多少铁？
+推进氧化
+左上灰片是固态铁，左下蓝色双圆是气态氧气，右侧金色填充表示生成的固态三氧化二铁。反应进度从半份增至一份，耗铁从1增至2摩尔，耗氧从0.75增至1.5摩尔。
+===画面===
+const extent=0.5+0.5*t
+mark(56,87,"Fe",ink)
+mark(56,204,"O₂",ink)
+frame(104,52,176,70,muted,2,0.7,8)
+frame(104,169,176,70,muted,2,0.7,8)
+frame(412,79,178,118,muted,2,0.7,9)
+for(let i=0;i<20;i++){
+const x=121+35*(i-5*floor(i/5))
+const y=63+15*floor(i/5)
+box(x-7,y,14,9,muted,1-0.82*clip(20*extent-i),2)
+}
+for(let i=0;i<15;i++){
+const x=121+35*(i-5*floor(i/5))
+const y=184+20*floor(i/5)
+const remaining=1-0.82*clip(15*extent-i)
+dot(x-4,y,5,blue,remaining)
+dot(x+5,y,5,blue,remaining)
+}
+for(let i=0;i<10;i++){
+const x=431+34*(i-5*floor(i/5))
+const y=108+55*floor(i/5)
+frame(x-10,y-10,20,20,gold,1,0.38,4)
+box(x-9,y+9-18*clip(10*extent-i),18,18*clip(10*extent-i),gold,0.9,4)
+}
+arrow(292,94,344,139,muted,2)
+arrow(292,196,344,145,blue,2)
+arrow(353,142,396,142,gold,3)
+mark(500,228,"氧化物",ink)
+meter("耗铁量",2*extent,2,"mol",blue)
+meter("耗氧量",1.5*extent,2,"mol",blue)

@@ -1,0 +1,34 @@
+浓度掉得少，折算后也更少吗？
+后移时间片
+假设 k 取 0.50，每次都截半分钟。反应越往后，金色的浓度区间越窄，却移到 c⁻³ 更高的地方。红箭头指向浓度下降的方向，负号让这段按正面积累加。宽度和高度一起变，每半分钟的面积都等于 0.25。
+===画面===
+const start=2.5*t;
+const duration=0.5;
+const a=1/sqrt(1+start);
+const b=1/sqrt(1+start+duration);
+const rateConstant=0.50;
+const xa=85+840*(a-0.46);
+const xb=85+840*(b-0.46);
+dash(85,154,570,154,faint,2);
+for(let i=0;i<64;i++){
+const left=lerp(b,a,i/64);
+const right=lerp(b,a,(i+1)/64);
+const mid=(left+right)/2;
+const height=23/pow(mid,3);
+box(85+840*(left-0.46),246-height,840*(right-left)+0.15,height,gold,0.38);
+}
+arrow(85,246,585,246,muted,2);
+arrow(85,246,85,35,muted,2);
+mark(47,40,"c⁻³",ink);
+mark(604,246,"c",ink);
+for(let i=0;i<72;i++){
+const u=0.48+i*0.55/72;
+const v=0.48+(i+1)*0.55/72;
+line(85+840*(u-0.46),246-23/pow(u,3),85+840*(v-0.46),246-23/pow(v,3),blue,3);
+}
+line(xa,246-23/pow(a,3),xa,246,gold,2);
+line(xb,246-23/pow(b,3),xb,246,gold,2);
+arrow(xa,262,xb,262,red,2);
+mark((xa+xb)/2,282,"Δc",red);
+meter("浓度降幅",a-b,3,"mmol/L",red);
+meter("折算增量",rateConstant*duration,2,"L²/mmol²",gold);

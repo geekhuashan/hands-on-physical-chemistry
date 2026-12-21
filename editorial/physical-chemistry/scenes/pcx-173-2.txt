@@ -1,0 +1,31 @@
+浓度低一些，对数为何是负？
+调节糖浓度
+灰色虚线对准 c°，蓝线在那里穿过零线，因为 ln 1 等于零。把金点拖到参考浓度的一半，横轴上的 c_B 仍是正的，纵向红箭头却指向零线下方。RT 为正，所以这段化学势修正也为负。
+===画面===
+const ratio=0.25+1.75*t
+const value=log(ratio)
+const px=105+230*ratio
+const py=116-66*value
+line(105,244,105,37,muted,2)
+line(105,244,588,244,muted,2)
+dash(105,116,580,116,muted,1)
+dash(335,46,335,244,muted,1)
+line(329,244,341,244,muted,2)
+for(let i=0;i<70;i++){
+const ra=0.25+1.75*i/70
+const rb=0.25+1.75*(i+1)/70
+line(105+230*ra,116-66*log(ra),105+230*rb,116-66*log(rb),blue,3)
+}
+dash(px,max(py,116),px,244,faint,2)
+if(abs(py-116)>9){
+arrow(px,116,px,py,ratio<1?red:aqua,3)
+}
+dot(335,116,4,muted)
+ring(px,py,8,gold,2)
+dot(px,py,4,gold)
+mark(74,50,"ln",ink)
+mark(82,116,"0",muted)
+mark(335,266,"c°",muted)
+mark(587,266,"c_B",ink)
+meter("浓度比",ratio,3,"1",blue)
+meter("自然对数",value,3,"1",gold)

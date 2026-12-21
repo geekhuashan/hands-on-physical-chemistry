@@ -1,0 +1,29 @@
+同样十克糖能填到哪儿？
+降低摩尔质量
+透明盒示意可装0.1摩尔，金色一段是十克糖填出的nᵢ。滑动时假设Mᵢ从342降到180克每摩尔。同样十克，每摩尔越轻，能填出的摩尔数就越多，金色从约三成伸到过半。
+===画面===
+const m = 10
+const M = lerp(342,180,t)
+const n = m/M
+const left = 88
+const width = 464
+const fill = width*n/0.1
+box(left,110,width,90,blue,0.07,4)
+box(left,110,fill,90,gold,0.35,3)
+for(let i=0;i<11;i++){
+const x = left+width*i/10
+const depth = i==0 ? 20 : i==5 ? 20 : i==10 ? 20 : 11
+line(x,110,x,110+depth,muted,1.5)
+}
+frame(left,110,width,90,ink,2,4)
+line(left+fill,111,left+fill,199,gold,3)
+line(left,218,left+fill,218,gold,2)
+line(left,212,left,224,gold,2)
+line(left+fill,212,left+fill,224,gold,2)
+mark(left+fill/2,247,"nᵢ",ink)
+line(left,88,left+width,88,muted,1.5)
+line(left,82,left,94,muted,1.5)
+line(left+width,82,left+width,94,muted,1.5)
+mark(320,57,"0.1",ink)
+meter("摩尔质量",M,0,"g/mol",blue)
+meter("糖的摩尔数",n,4,"mol",gold)

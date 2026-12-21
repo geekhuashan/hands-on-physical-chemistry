@@ -1,0 +1,33 @@
+体积锁住后压强怎么降？
+降低乙温度
+乙的约化体积固定为2，吸引修正保持0.75。约化温度从1.25降到1，蓝色等温线随之下移，金点竖直下降，约化压强从1.25降到0.85，绝对压强从6.25降到4.25兆帕。
+===画面===
+const tr=1.25-0.25*t;
+const pr=8*tr/5-0.75;
+const xp=110+105*2;
+const yp=245-72*pr;
+dash(110,65,110,245,faint,1);
+line(80,245,570,245,muted,2);
+arrow(110,250,110,38,muted,2);
+arrow(110,245,580,245,muted,2);
+for(let i=0;i<70;i++){
+const v1=1.2+2.8*i/70;
+const v2=1.2+2.8*(i+1)/70;
+const p1=8*tr/(3*v1-1)-3/(v1*v1);
+const p2=8*tr/(3*v2-1)-3/(v2*v2);
+line(110+105*v1,245-72*p1,110+105*v2,245-72*p2,blue,3);
+}
+dash(xp,245,xp,155,muted,2);
+dash(110,yp,xp,yp,muted,2);
+ring(xp,155,7,muted,2);
+line(xp+19,155,xp+19,183.8,red,2);
+arrow(xp+19,155,xp+19,183.8,red,2);
+dot(xp,yp,7,gold);
+line(xp,245,xp,251,muted,1);
+mark(82,43,"pᵣ",muted);
+mark(583,268,"vᵣ",muted);
+mark(xp,272,"2",ink);
+mark(84,yp,"pᵣ",gold);
+mark(489,77,"Tᵣ",blue);
+meter("约化温度",tr,2,"",blue)
+meter("乙绝对压强",5*pr,2,"MPa",gold)

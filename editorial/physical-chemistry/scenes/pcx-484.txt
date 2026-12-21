@@ -1,0 +1,77 @@
+同镀十分钟，把手哪处铜层更厚？
+槽底液柱3厘米
+槽底液柱2厘米
+看把手|沿蓝色液柱看向把手剖面，通往外沿的路更短，同样粗的液柱电阻更小。|R_i=\frac{l_i}{\kappa A}
+比电流|两条液柱分到相同压降，短柱里青点移动更快，单位面积每秒通过的电荷更多。|j_i=\frac{\Delta U}{R_iA}=\frac{\kappa\Delta U}{l_i}
+量铜层|拖到十分钟，沿右图同一竖线读两处铜层厚度，斜线越陡的那处长得越厚。|h_i=\frac{Mj_it}{zF\rho}
+取槽液电导率为每米一西门子，假设两柱各降零点三伏且电流全用来镀铜，十分钟外沿长约零点六六微米，左图镀层示意放大。
+方把手剖面
+铜层厚度
+延长通电
+===画面===
+const sec=600*t, longLength=k===0?0.03:0.02, jEdge=0.30/0.01, jGroove=0.30/longLength;
+const copper=1000000*0.06355/(2*96485*8960), hEdge=copper*jEdge*sec, hGroove=copper*jGroove*sec;
+const endEdge=180, endGroove=246, startEdge=126, startGroove=endGroove-5400*longLength;
+const coatEdge=24*hEdge, coatGroove=24*hGroove;
+const ox=383, oy=245, span=205, scale=232, nowX=ox+span*t;
+const edgeY=oy-scale*hEdge, grooveY=oy-scale*hGroove;
+box(20,18,274,264,faint,0.09,14);
+box(348,18,272,264,faint,0.09,14);
+box(31,53,251,171,blue,0.14,6);
+frame(31,53,251,171,muted,2,0.65,6);
+line(37,65,275,65,blue,2,0.48);
+box(180,76,91,48,muted,0.95,4);
+box(246,113,25,99,muted,0.95,3);
+box(198,208,73,24,muted,0.95,4);
+box(252,81,13,145,ink,0.1,3);
+frame(195,35,58,29,muted,2,0.85,6);
+box(212,62,24,15,muted,0.95,2);
+line(198,42,247,42,ink,2,0.3);
+line(183,121,245,121,ink,2,0.35);
+line(249,128,249,207,ink,2,0.32);
+box(startEdge,87,endEdge-startEdge,24,blue,0.30,3);
+box(startGroove,163,endGroove-startGroove,24,blue,0.30,3);
+frame(startEdge,87,endEdge-startEdge,24,blue,1,0.62,3);
+frame(startGroove,163,endGroove-startGroove,24,blue,1,0.62,3);
+box(startEdge-7,81,7,36,violet,0.9,2);
+box(startGroove-7,157,7,36,violet,0.9,2);
+dash(endEdge,81,endEdge,117,ink,1,0.65);
+dash(endGroove,157,endGroove,193,ink,1,0.65);
+for(let i=0;i<9;i++){
+const travelEdge=18*i+4+18*jEdge*t, travelGroove=18*i+4+18*jGroove*t;
+const lengthEdge=endEdge-startEdge, lengthGroove=endGroove-startGroove;
+const phaseEdge=travelEdge-lengthEdge*floor(travelEdge/lengthEdge), phaseGroove=travelGroove-lengthGroove*floor(travelGroove/lengthGroove);
+if(i<3){
+dot(startEdge+phaseEdge,99,2.5,aqua,clip((lengthEdge-phaseEdge-coatEdge)/4));
+}
+if(i<(k===0?9:6)){
+dot(startGroove+phaseGroove,175,2.5,aqua,clip((lengthGroove-phaseGroove-coatGroove)/4));
+}
+}
+arrow(startEdge+5,133,startEdge+30,133,aqua,1.6,0.8);
+arrow(startGroove+5,198,startGroove+5+25*jGroove/jEdge,198,aqua,1.6,0.8);
+if(t>0){
+box(endEdge-coatEdge,87,coatEdge,24,gold,0.86);
+box(endGroove-coatGroove,163,coatGroove,24,violet,0.9);
+}
+line(endEdge-coatEdge,87,endEdge-coatEdge,111,gold,2);
+line(endGroove-coatGroove,163,endGroove-coatGroove,187,violet,2);
+for(let i=0;i<4;i++){
+line(ox,oy-40*(i+1),600,oy-40*(i+1),faint,1,0.45);
+line(ox+41*(i+1),oy,ox+41*(i+1),61,faint,1,0.45);
+}
+arrow(ox,oy,605,oy,muted,2);
+arrow(ox,oy,ox,47,muted,2);
+mark(368,54,"h",muted);
+mark(603,265,"t",muted);
+line(ox,oy,ox+span,oy-scale*copper*jEdge*600,gold,1.5,0.28);
+line(ox,oy,ox+span,oy-scale*copper*jGroove*600,violet,1.5,0.36);
+dash(nowX,oy,nowX,edgeY,muted,1,0.75);
+dash(ox,edgeY,nowX,edgeY,gold,1,0.42);
+dash(ox,grooveY,nowX,grooveY,violet,1,0.52);
+line(ox,oy,nowX,edgeY,gold,3);
+line(ox,oy,nowX,grooveY,violet,3);
+ring(nowX,edgeY,5,gold,2);
+dot(nowX,grooveY,3,violet);
+meter("外沿厚度",hEdge,2,"μm",gold);
+meter("槽底厚度",hGroove,2,"μm",violet);

@@ -1,0 +1,46 @@
+料没少，占比怎么小了？
+加厚外壳
+蓝色剖面是始终为 0.100 千克的 mₐ，灰色和琥珀色都计入 mₐdd。示意中各层用同样宽度，厚度按质量画。外壳加厚后，总厚度对应的 mₜₒₜ 从 0.200 增到 0.250 千克，蓝层占比 f 就从 0.50 降到 0.40。
+===画面===
+const active=0.100
+const added=lerp(0.100,0.150,t)
+const total=active+added
+const f=active/total
+const activeHeight=720*active
+const addedHeight=720*added
+const bottom=247
+const joint=bottom-activeHeight
+const top=joint-addedHeight
+const boardHeight=45
+const shellHeight=addedHeight-boardHeight
+box(151,top,318,shellHeight,gold,0.32)
+frame(151,top,318,shellHeight,gold,2)
+for(let i=0;i<13;i++){
+const x=159+23*i
+line(x,top+shellHeight-4,x+15,top+4,gold,1,0.7)
+}
+box(151,top+shellHeight,318,boardHeight,muted,0.18)
+line(151,joint-8,469,joint-8,muted,2)
+for(let i=0;i<6;i++){
+box(170+49*i,joint-34,29,17,muted,0.65,3)
+}
+box(151,joint,318,activeHeight,blue,0.23)
+for(let i=1;i<6;i++){
+line(155,joint+12*i,465,joint+12*i,blue,1.4,0.62)
+}
+frame(151,top,318,bottom-top,ink,2)
+line(132,top,132,bottom,ink,2)
+line(123,top,141,top,ink,2)
+line(123,bottom,141,bottom,ink,2)
+mark(79,(top+bottom)/2,"mₜₒₜ",ink)
+line(487,top,487,joint,gold,2)
+line(487,joint,487,bottom,blue,3)
+line(478,top,496,top,gold,2)
+line(478,joint,496,joint,ink,2)
+line(478,bottom,496,bottom,blue,2)
+mark(542,(top+joint)/2,"mₐdd",ink)
+mark(535,(joint+bottom)/2,"mₐ",blue)
+box(119,bottom+3,382,11,muted,0.24,4)
+line(143,bottom+19,477,bottom+19,faint,2)
+meter("总质量",total,3,"kg",blue)
+meter("活性占比",f,2,"",blue)

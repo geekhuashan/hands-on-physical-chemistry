@@ -1,0 +1,35 @@
+挤得更紧，两项往哪边推？
+增加摩尔密度
+用240开尔文的模型示意。灰片占比x从0.01增到0.10，蓝色可用空间占比1−x就从0.99减到0.90，取倒数会抬高Z。红箭头朝缸内，表示吸引减弱撞壁压力，所以第二项带减号。
+===画面===
+const x=0.01+0.09*t
+const rho=x/0.040
+const raised=1/(1-x)-1
+const pulled=0.99768*rho/(0.08314*240)
+const split=85+335*x
+box(85,67,335,110,blue,0.10)
+box(85,67,335*x,110,muted,0.34)
+frame(85,67,335,110,ink,2,0.9,4)
+dash(split,69,split,174,muted,1,0.8)
+box(417,63,8,118,ink,0.88,2)
+for(let i=0;i<15;i++){
+const column=i-5*floor(i/5)
+const row=floor(i/5)
+const px=split+(416-split)*(column+0.58+0.15*sin(i*8+5*t))/5
+const py=88+33*row+4*cos(i*6+5*t)
+dot(px,py,3.8,blue,0.82)
+}
+line(85,191,split,191,muted,2)
+line(split,191,419,191,blue,2)
+line(split,185,split,197,muted,1)
+line(85,185,85,197,muted,1)
+line(419,185,419,197,blue,1)
+mark(77,216,"x",muted)
+mark((split+419)/2,216,"1−x",blue)
+dash(421,181,421,258,muted,1,0.7)
+arrow(421,251,421+1220*raised,251,blue,3)
+arrow(421,251,421-1220*pulled,251,red,3)
+mark(421+1220*raised+22,251,"+",blue)
+mark(421-1220*pulled-22,251,"−",red)
+meter("排斥修正",raised,4,"无量纲",blue)
+meter("吸引修正",-pulled,4,"无量纲",red)

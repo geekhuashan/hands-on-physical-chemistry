@@ -1,0 +1,37 @@
+两点贴拢后，斜率是多少？
+缩小温差
+金点固定在10开尔文，青点沿蓝线从12开尔文靠近它。红色竖边的热能差读数除以灰色横边的温差读数，就是割线斜率。温差趋零时，割线贴合金色切线，斜率趋近定容热容Cᵥ。
+===画面===
+const theta=340
+const coefficient=3*pow(pi,4)*8.314/(5*pow(theta,3))
+const temperature=10
+const gap=2*(1-t)
+const next=temperature+gap
+const capacity=4*coefficient*pow(temperature,3)
+const slope=coefficient*(4*pow(temperature,3)+6*pow(temperature,2)*gap+4*temperature*gap*gap+gap*gap*gap)
+const x0=425
+const y0=249-740*coefficient*pow(temperature,4)
+const x1=x0+65*gap
+const y1=249-740*coefficient*pow(next,4)
+const tilt=740/65
+arrow(100,249,578,249,muted,2)
+arrow(100,249,100,41,muted,2)
+dash(x0,249,x0,y0,muted,1,0.65)
+dash(100,y0,x0,y0,muted,1,0.45)
+for(let i=0;i<80;i++){
+const a=5+7*i/80
+const b=5+7*(i+1)/80
+line(100+65*(a-5),249-740*coefficient*pow(a,4),100+65*(b-5),249-740*coefficient*pow(b,4),blue,3)
+}
+line(x0-112,y0+112*tilt*slope,x0+130,y0-130*tilt*slope,aqua,2)
+line(x0-105,y0+105*tilt*capacity,x0+141,y0-141*tilt*capacity,gold,3)
+line(x0,y0,x1,y0,muted,2)
+line(x1,y0,x1,y1,red,3)
+dot(x1,y1,5,aqua)
+dot(x0,y0,5,gold)
+mark(70,43,"ΔU",muted)
+mark(593,249,"T",muted)
+mark(x0,270,"10",muted)
+mark(592,79,"Cᵥ",gold)
+meter("温差",gap,2,"K",muted)
+meter("割线斜率",slope,4,"J/K",aqua)

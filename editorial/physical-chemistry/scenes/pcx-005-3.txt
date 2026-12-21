@@ -1,0 +1,30 @@
+杯胆越薄，茶还会降几度？
+削薄内胆
+示意中，茶量和起温固定，内胆起温始终是25度。两侧青色杯壁削薄，热容 Cb 从60降到6，茶的末温 T 就从67度升到约69.7度。沿这个方向继续削薄，内胆能吸走的热趋近零，T 就贴近茶的起温。
+===画面===
+const cb=60-54*t
+const temperature=(840*70+cb*25)/(840+cb)
+const wall=0.8*cb
+const level=156-28*(temperature-67)
+box(77,54,486,193,faint,0.7,18)
+frame(77,54,486,193,muted,2,18)
+dash(115,63,115,208,muted,1,0.55)
+dash(525,63,525,208,muted,1,0.55)
+line(163,63,163,208,aqua,1,0.5)
+line(477,63,477,208,aqua,1,0.5)
+box(163,103,314,105,gold,0.23,6)
+line(163,103,477,103,gold,2,0.65)
+box(163-wall,64,wall,144,aqua,0.68,2)
+box(477,64,wall,144,aqua,0.68,2)
+box(163-wall,208,314+2*wall,0.55*wall,aqua,0.68,2)
+line(321,63,321,181,muted,12,0.25)
+line(321,level,321,181,gold,8)
+dot(321,181,10,gold)
+dash(287,72,363,72,muted,1,0.8)
+line(326,level,349,level,gold,2)
+mark(374,72,"70",muted)
+mark(368,level+14,"T",gold)
+line(477+wall/2,223+0.55*wall,477+wall/2,251,aqua,1.5)
+mark(477+wall/2,265,"Cb",aqua)
+meter("内胆热容",cb,1,"J/K",aqua)
+meter("共同末温",temperature,1,"°C",gold)

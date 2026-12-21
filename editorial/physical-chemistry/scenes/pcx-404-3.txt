@@ -1,0 +1,35 @@
+根号开完还要量哪一截？
+增大解离常数
+从第二杯滑到第一杯，斜边的平方等于两条直角边的平方和，所以根号就量出紫色斜边。把它搬到下方，扣掉红色 Kd，金色余段再除以蓝色全长 2c，便读出没有单位的 α，从 0.20 升到 0.50。
+===画面===
+const c=0.10
+const kd=0.005+0.045*t
+const leg=sqrt(4*c*kd)
+const root=sqrt(kd*kd+4*c*kd)
+const a=(root-kd)/(2*c)
+const s=1600
+const x=127
+const y=143
+const corner=x+s*leg
+const top=y-s*kd
+const cut=x+s*kd
+const end=x+s*root
+const full=x+s*2*c
+line(x,y,corner,y,aqua,3)
+line(corner,y,corner,top,red,3)
+line(x,y,corner,top,violet,4)
+line(corner-6,y,corner-6,y-6,muted,1)
+line(corner-6,y-6,corner,y-6,muted,1)
+mark((x+corner)/2-11,(y+top)/2-23,"√",violet)
+mark(corner+32,(y+top)/2-7,"Kd",red)
+dash(x,y+5,x,226,muted,1,0.55)
+line(x,178,end,178,violet,2)
+line(end,174,end,208,violet,1.5)
+box(x,194,cut-x,14,red,0.48)
+box(cut,194,end-cut,14,gold,0.86)
+line(cut,190,cut,212,ink,1.5)
+box(x,225,full-x,12,blue,0.22)
+frame(x,225,full-x,12,blue,1.5)
+mark((x+full)/2,263,"2c",blue)
+meter("根号值",root,3,"mol/L",violet)
+meter("游离比例",a,2,"",gold)

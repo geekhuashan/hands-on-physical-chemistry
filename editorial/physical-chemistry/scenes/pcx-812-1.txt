@@ -1,0 +1,29 @@
+水汽推动也能带来能量流吗？
+调大温度推动
+用后文归一化算例示意。横网上的紫箭头是固定水汽推动给能量流的交叉贡献，对应L₁₂X₂。蓝箭头是L₁₁X₁，温度推动增大时，它从1伸到4。把两段首尾相接，金箭头表示总和，从6增到9。
+===画面===
+const a=0.25+0.75*t
+const direct=4*a
+const j1=direct+5
+const tail=104
+const join=tail+36*direct
+const tip=tail+36*j1
+frame(58,65,524,170,muted,2,0.6,12)
+line(59,102,581,102,muted,2,0.65)
+line(59,208,581,208,muted,2,0.65)
+for(let i=0;i<32;i++){
+const x=68+16*i
+line(x,96,x+7,108,muted,1,0.6)
+line(x,202,x+7,214,muted,1,0.6)
+}
+dash(tail,118,tail,193,muted,1,0.7)
+dash(tip,118,tip,193,muted,1,0.7)
+arrow(tail,132,join,132,blue,5)
+arrow(join,132,tip,132,violet,5)
+dot(join,132,4,ink)
+arrow(tail,180,tip,180,gold,5)
+mark(tail+17,42,"X₁",blue)
+mark(349,42,"X₂",violet)
+mark(535,180,"J₁",ink)
+meter("温度推动",a,2,"1",blue)
+meter("能量流",j1,2,"1",gold)

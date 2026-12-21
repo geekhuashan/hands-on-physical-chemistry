@@ -1,0 +1,38 @@
+为什么张力相除就得到余弦？
+改变片面张力差
+沿用两片的张力假设，蓝箭头始终代表72毫牛每米。朝湿区取正，金色水平投影与紫色固面张力差同号等长，实际拉力相反。紫色由负36变到正36，除以蓝箭头全长，cosθ便从负0.5变到正0.5。
+===画面===
+const diff = lerp(-36,36,t)
+const c = diff / 72
+const theta = acos(c)
+const r = 101 * pow(2 / ((1-c)*(1-c)*(2+c)),1/3)
+const base = 209
+const cx = 242
+const cy = base + r*c
+const top = cy-r
+const foot = cx+r*sin(theta)
+const left = 2*cx-foot
+const ux = foot-100*c
+const uy = base-100*sin(theta)
+for(let i=0;i<64;i++){
+const y = lerp(top,base,(i+0.5)/64)
+const half = sqrt(max(0,r*r-(y-cy)*(y-cy)))
+line(cx-half,y,cx+half,y,aqua,2.4,0.32)
+}
+line(55,base,585,base,muted,2)
+line(left,base,foot,base,aqua,4)
+arc(cx,cy,r,3*pi/2-theta,3*pi/2+theta,aqua,3)
+arc(foot,base,32,pi,pi+theta,ink,1.5)
+mark(foot-53,187,"θ",ink)
+arrow(foot,base,ux,uy,blue,3)
+dash(ux,uy,ux,base,muted,1.3)
+line(foot,base,ux,base,gold,4)
+dot(ux,base,3.5,gold)
+dot(foot,base,4,ink)
+line(foot,base+12,foot,base+35,muted,1,0.6)
+line(foot,base+35,ux,base+35,violet,4)
+dot(ux,base+35,3.5,violet)
+mark(ux+37,uy-12,"γLV",blue)
+mark(foot+73,base+35,"Δγ",violet)
+meter("固面张力差",diff,0,"mN/m",violet)
+meter("余弦",c,2,"",gold)

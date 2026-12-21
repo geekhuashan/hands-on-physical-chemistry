@@ -1,0 +1,33 @@
+湿铜变宽，电流为什么变大？
+拓宽水膜
+蓝色水膜从两格铺到六格，湿铜面积变为三倍。蓝箭头指向铜面，表示阴极常规电流的方向。湿区每格的电流贡献保持相同，相加得到的总电流也变为三倍。
+===画面===
+const wet = 140+280*t
+const edge = 91+wet
+const ac = wet*0.000025
+const current = 0.01*ac
+box(57,166,526,38,gold,0.27,4)
+frame(57,166,526,38,gold,2,1,4)
+line(65,193,576,193,gold,1,0.55)
+box(91,137,wet,29,blue,0.19,5)
+line(91,138,edge,138,blue,2)
+line(91,166,edge,166,blue,4)
+for(let i=0;i<6;i++){
+const x = 91+70*i
+const fill = clip((edge-x)/70)
+if(fill>0){
+arrow(x+35*fill,122,x+35*fill,178,blue,2,fill)
+}
+dash(x+70,167,x+70,202,muted,1,0.55)
+}
+line(91,103,edge,103,blue,2)
+line(91,98,91,109,blue,2)
+line(edge,98,edge,109,blue,2)
+mark(91+wet/2,79,"A_c",blue)
+mark(61,121,"j_c",blue)
+line(91,223,edge,223,gold,2)
+line(91,218,91,228,gold,2)
+line(edge,218,edge,228,gold,2)
+mark(91+wet/2,249,"I",gold)
+meter("有效铜面",ac,4,"m²",blue)
+meter("总电流",current,6,"A",gold)

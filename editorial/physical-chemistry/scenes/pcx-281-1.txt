@@ -1,0 +1,38 @@
+生成一份C，两边各少多少？
+推进反应进度
+三格共用同一浓度刻度，蓝绿两格各代表一种原料，金格代表产物。固定体积下，α增至0.30时，两种原料各从0.010降至0.007摩尔每升，产物从零增至0.003摩尔每升。
+===画面===
+const a=0.30*t;
+const side=130;
+const bottom=222;
+const remain=side*(1-a);
+const made=side*a;
+frame(55,92,130,130,faint,2);
+frame(255,92,130,130,faint,2);
+frame(455,92,130,130,faint,2);
+box(55,bottom-remain,130,remain,blue,0.65);
+box(255,bottom-remain,130,remain,aqua,0.65);
+if(a>0){
+box(455,bottom-made,130,made,gold,0.85);
+}
+frame(55,92,130,130,ink,2);
+frame(255,92,130,130,ink,2);
+frame(455,92,130,130,ink,2);
+dash(55,92,185,92,muted,2);
+dash(255,92,385,92,muted,2);
+line(55,bottom-remain,185,bottom-remain,blue,3);
+line(255,bottom-remain,385,bottom-remain,aqua,3);
+line(455,bottom-made,585,bottom-made,gold,3);
+arrow(185,118,225,118,blue,3);
+arrow(385,118,425,118,aqua,3);
+line(225,118,225,55,blue,2);
+line(225,55,425,55,blue,2);
+line(425,118,425,55,aqua,2);
+line(425,55,520,55,gold,2);
+arrow(520,55,520,80,gold,3);
+mark(120,258,"A",blue);
+mark(320,258,"B",aqua);
+mark(520,258,"C",gold);
+mark(120,58,"c₀",muted);
+meter("各原料",0.010*(1-a),4,"M",blue);
+meter("产物",0.010*a,4,"M",gold);

@@ -1,0 +1,75 @@
+多加催化剂，暗缝会停在别处吗？
+一份催化剂
+两份催化剂
+转动检偏片|光穿过葡萄糖溶液后，转动检偏片找最暗方向，琥珀线随两种糖的比例转动。|n_A+n_P=12\,\mathrm{mmol}
+两向同催|催化剂用过一轮便回到原态，增量让两向转化都加快，图上两条曲线仍靠向同一高度。|K=e^{-\Delta_rG^\circ/(RT)}=3
+读出终点|沿虚线读出两条曲线共同趋近的产物量，把总糖分成四份，自由产物占其中三份。|n_{P,\mathrm{eq}}=\frac{3}{4}\times12=9\,\mathrm{mmol}
+检偏角仅作示意，假设两杯均为298开尔文的稀溶液，忽略中间体占用，两档时间常数分别为10秒和5秒，产物均趋近9毫摩尔。
+葡萄糖旋光管
+产物随时间
+推进反应时间
+===画面===
+const seconds=80*t, tau=k===0?10:5, product=9*(1-exp(-seconds/tau)), reactant=12-product, fraction=product/9;
+const dialX=230, dialY=143, initial=0.92, terminal=-0.28, angle=lerp(initial,terminal,fraction);
+const axisX=377, axisY=248, span=220, scale=19, eqY=axisY-9*scale, pointX=axisX+span*t, pointY=axisY-scale*product;
+line(321,29,321,270,faint,1,0.55);
+box(29,103,46,80,muted,0.13,12);
+frame(29,103,46,80,muted,1.5,0.78,12);
+oval(53,143,15,25,blue,0.18);
+oval(53,143,9,19,aqua,0.26);
+line(46,143,60,143,ink,2,0.85);
+line(53,130,53,156,ink,2,0.85);
+line(64,143,226,143,blue,9,0.18);
+line(64,143,226,143,aqua,2,0.85);
+box(86,112,94,62,blue,0.13,14);
+box(86,114,94,58,aqua,0.15,13);
+frame(86,112,94,62,blue,2,0.9,14);
+box(81,118,12,50,muted,0.8,4);
+box(174,118,12,50,muted,0.8,4);
+line(99,125,166,125,ink,1.5,0.45);
+line(99,161,166,161,aqua,1.5,0.35);
+line(119,174,119,202,muted,2,0.75);
+line(149,174,149,202,muted,2,0.75);
+box(104,202,60,6,muted,0.7,3);
+box(213,189,34,19,muted,0.38,5);
+box(203,207,54,7,muted,0.7,3);
+dot(dialX,dialY,54,blue,0.17);
+ring(dialX,dialY,54,muted,2,0.9);
+dot(dialX,dialY,40,blue,0.35);
+ring(dialX,dialY,40,blue,2,0.9);
+for(let i=0;i<24;i++){
+const a=i*pi/12, inner=i%3===0?45:48;
+line(dialX+inner*cos(a),dialY+inner*sin(a),dialX+51*cos(a),dialY+51*sin(a),muted,1,0.85);
+}
+dash(dialX-34*cos(initial),dialY-34*sin(initial),dialX+34*cos(initial),dialY+34*sin(initial),ink,1.5,0.42);
+if(fraction>0.001){
+arc(dialX,dialY,26,angle,initial,gold,1.5,0.65);
+}
+line(dialX-35*cos(angle),dialY-35*sin(angle),dialX+35*cos(angle),dialY+35*sin(angle),gold,3,0.95);
+dot(dialX+48*cos(angle),dialY+48*sin(angle),3.5,gold);
+for(let i=1;i<5;i++){
+line(axisX,axisY-38*i,axisX+span,axisY-38*i,faint,1,0.55);
+line(axisX+44*i,58,axisX+44*i,axisY,faint,1,0.45);
+}
+dash(axisX,eqY,axisX+span,eqY,ink,1.5,0.65);
+for(let i=0;i<80;i++){
+const s0=i/80, s1=(i+1)/80, elapsed=min(t,s1), x0=axisX+span*s0, x1=axisX+span*s1;
+const slow0=axisY-171*(1-exp(-8*s0)), slow1=axisY-171*(1-exp(-8*s1)), fast0=axisY-171*(1-exp(-16*s0)), fast1=axisY-171*(1-exp(-16*s1));
+line(x0,slow0,x1,slow1,blue,k===0?2:1.5,k===0?0.43:0.61);
+line(x0,fast0,x1,fast1,violet,k===1?2:1.5,k===1?0.43:0.67);
+if(t>s0){
+const y0=k===0?slow0:fast0, ye=axisY-171*(1-exp(-80*elapsed/tau));
+line(x0,y0,axisX+span*elapsed,ye,k===0?blue:aqua,3,1);
+}
+}
+arrow(axisX,axisY,610,axisY,muted,1.5,0.92);
+arrow(axisX,axisY,axisX,46,muted,1.5,0.92);
+mark(363,34,"nₚ",ink);
+mark(608,268,"t",ink);
+dash(pointX,pointY,pointX,axisY,gold,1,0.55);
+dash(axisX,pointY,pointX,pointY,gold,1,0.55);
+dot(axisX,axisY,2.5,ink,0.8);
+ring(pointX,pointY,7,gold,1.5,0.65);
+dot(pointX,pointY,4,gold);
+meter("自由原料",reactant,2,"mmol",blue);
+meter("自由产物",product,2,"mmol",blue);

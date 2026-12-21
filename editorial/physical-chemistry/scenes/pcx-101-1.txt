@@ -1,0 +1,36 @@
+窄带为什么能用一个温度？
+收窄熵带
+蓝色窄带的宽对应dS，高取左边当时的温度306开尔文。把熵宽从12缩到1焦耳每开尔文，右端温度就从324降到307.5开尔文。红角随之变小，宽趋于零时，这一小份可逆热就用T乘dS来表示。
+===画面===
+const w=lerp(12,1,t)
+const x=207
+const dx=24*w
+const base=245
+const scale=0.62
+const temp=306
+const y=base-scale*temp
+const yr=y-scale*1.5*w
+dash(111,y,x,y,faint,2)
+dash(x+dx,yr,x+dx,base,muted,1)
+line(111,base,610,base,muted,2)
+line(111,base,111,30,muted,2)
+box(x,y,dx,base-y,blue,0.19)
+for(let i=0;i<72;i++){
+const f=(i+0.5)/72
+const xx=x+dx*f
+line(xx,y,xx,y-(y-yr)*f,red,dx/72+0.25,0.65)
+}
+line(111,base-300*scale,591,base-330*scale,blue,2)
+line(x,y,x+dx,y,blue,2)
+line(x,y,x,base,blue,2)
+line(x+dx,yr,x+dx,base,blue,2)
+dot(x+dx,yr,4,gold)
+line(x,254,x+dx,254,blue,2)
+line(x,250,x,258,blue,2)
+line(x+dx,250,x+dx,258,blue,2)
+mark(x+dx/2,273,"dS",blue)
+mark(176,146,"T",blue)
+mark(84,34,"T",muted)
+mark(604,270,"S",muted)
+meter("熵宽",w,1,"J/K",blue)
+meter("矩形面积",temp*w,0,"J",blue)

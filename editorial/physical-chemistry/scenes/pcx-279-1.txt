@@ -1,0 +1,27 @@
+蓝色除以金色在比什么？
+改变平衡比
+示意糖片只给A和B占格，每行的格子一样宽。拖到K＝3时，金色占6列，蓝色占18列，所以xᵦ除以xₐ得3。两种颜色刚好铺满同一块糖片，因此两个份额加起来是1。
+===画面===
+const K=1+4*t
+const xA=1/(1+K)
+const xB=K/(1+K)
+const split=480*xA
+box(80,100,split,100,gold,0.78)
+box(80+split,100,480-split,100,blue,0.72)
+for(let i=0;i<23;i++){
+const x=100+20*i
+line(x,100,x,200,faint,1,0.75)
+}
+line(80,125,560,125,faint,1,0.75)
+line(80,150,560,150,faint,1,0.75)
+line(80,175,560,175,faint,1,0.75)
+frame(80,100,480,100,ink,2)
+line(80+split,100,80+split,200,ink,2)
+mark(80+split/2,66,"xₐ",ink)
+mark(80+(480+split)/2,66,"xᵦ",ink)
+line(80,222,560,222,muted,1.5)
+line(80,216,80,228,muted,1.5)
+line(560,216,560,228,muted,1.5)
+mark(320,248,"1",ink)
+meter("平衡比",K,2,"无量纲",blue)
+meter("原料份额",xA,3,"无量纲",gold)

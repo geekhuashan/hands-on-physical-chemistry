@@ -1,0 +1,75 @@
+把电子的房间缩半要多大能量？
+基态 n=1
+激发态 n=2
+推近右墙|看左侧右墙向左滑动，蓝色波形随箱长收窄，两端始终钉在零线上。|\psi(0)=\psi(L)=0
+挤紧波形|保持按钮选定的编号，箱内半波数不变，长度减半便使波数加倍。|q=\frac{n\pi}{L}
+能量抬升|沿右侧曲线看金点向左上方移动，把当前箱长代入平方分母即可算出能量。|E_n=\frac{n^2h^2}{8mL^2}
+假设电子处于一维无限深势箱，示意逐个比较同编号定态，非实际推墙过程。基态箱长一纳米时能量约为六点零二乘十的负二十次方焦耳。
+可变长势箱
+箱长与能量
+缓缓推近右墙
+===画面===
+const u=ease(t,0,0.9);
+const n=k===0?1:2;
+const L=1-0.5*u;
+const E=pow(6.626e-34,2)*n*n/(8*9.11e-31*pow(L*1e-9,2))/1e-20;
+const wall=55+200*L;
+const amp=55/sqrt(L);
+const gx=380+420*(L-0.5);
+const gy=250-2.05*E;
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+for(let i=0;i<5;i++){
+line(370,250-50*i,602,250-50*i,faint,1,0.5);
+}
+frame(48,49,214,207,muted,1,0.35,3);
+dash(255,55,255,246,muted,1,0.6);
+box(42,51,13,205,muted,1,2);
+box(55,247,207,9,muted,0.75,2);
+box(55,57,200*L,188,blue,0.045,2);
+line(55,155,wall,155,muted,1.5);
+for(let i=0;i<9;i++){
+line(55+25*i,258,55+25*i,264,muted,1,0.7);
+}
+for(let i=0;i<64;i++){
+const a=i/64;
+const b=(i+1)/64;
+const xa=55+200*L*a;
+const xb=55+200*L*b;
+const ya=155-amp*sin(n*pi*a);
+const yb=155-amp*sin(n*pi*b);
+line(xa,155,xa,ya,blue,2,0.12);
+line(xa,ya,xb,yb,blue,3);
+}
+const crest=55+200*L/(2*n);
+dash(crest,155,crest,155-amp,gold,1.5,0.8);
+dot(crest,155-amp,4,gold);
+ring(55,155,4,aqua,2);
+ring(wall,155,4,aqua,2);
+box(wall,51,13,205,ink,0.9,2);
+for(let i=0;i<8;i++){
+line(wall+2,61+23*i,wall+11,69+23*i,muted,1.5);
+}
+arrow(wall+30,82,wall+16,82,gold,3);
+mark(32,128,"ψ",blue);
+mark(278,155,"x",muted);
+arrow(365,250,607,250,muted,2);
+arrow(365,250,365,31,muted,2);
+mark(604,270,"L",muted);
+mark(365,22,"E",muted);
+for(let i=0;i<64;i++){
+const la=0.5+0.5*i/64;
+const lb=0.5+0.5*(i+1)/64;
+const ea=pow(6.626e-34,2)*n*n/(8*9.11e-31*pow(la*1e-9,2))/1e-20;
+const eb=pow(6.626e-34,2)*n*n/(8*9.11e-31*pow(lb*1e-9,2))/1e-20;
+line(380+420*(la-0.5),250-2.05*ea,380+420*(lb-0.5),250-2.05*eb,blue,2,0.45);
+const ra=1-(1-L)*i/64;
+const rb=1-(1-L)*(i+1)/64;
+line(380+420*(ra-0.5),250-2.05*E*L*L/(ra*ra),380+420*(rb-0.5),250-2.05*E*L*L/(rb*rb),gold,3);
+}
+ring(590,250-2.05*E*L*L,5,ink,2,0.8);
+dash(gx,gy,gx,250,gold,1.5,0.7);
+dash(365,gy,gx,gy,gold,1.5,0.7);
+dot(gx,gy,5,gold);
+meter("箱长",L,3,"nm",blue);
+meter("能量",E,2,"10⁻²⁰J",gold);

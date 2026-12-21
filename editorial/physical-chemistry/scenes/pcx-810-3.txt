@@ -1,0 +1,35 @@
+板速加倍，哪两份一起变大？
+提高剪切率
+金色矩形示意单位体积耗散功率，横边对应γ̇，竖边对应τ。沿用文末的黏度，γ̇从5增至10时，两边都翻倍，面积从50增至200瓦每立方米。再除以固定的300开尔文，σ便从约0.17增至0.67。
+===画面===
+const g=lerp(5,10,t);
+const eta=2;
+const temp=300;
+const tau=eta*g;
+const power=tau*g;
+const sigma=power/temp;
+const a=g*18;
+const b=tau*9;
+const x=125;
+const y=245-b;
+box(x,y,a,b,gold,0.25);
+for(let i=0;i<9;i++){
+const q=(i+1)/10;
+line(x+a*q,y,x+a*q,245,gold,1,0.65);
+line(x,y+b*q,x+a,y+b*q,gold,1,0.65);
+}
+frame(x,y,a,b,gold,3);
+line(x,263,x+a,263,aqua,3);
+line(x,258,x,268,aqua,2);
+line(x+a,258,x+a,268,aqua,2);
+mark(x+a/2,282,"γ̇",ink);
+line(100,y,100,245,blue,3);
+line(95,y,105,y,blue,2);
+line(95,245,105,245,blue,2);
+mark(73,y+b/2,"τ",ink);
+arrow(x+a+18,y+b/2,425,y+b/2,gold,4);
+mark(378,y+b/2-25,"T",ink);
+ring(487,y+b/2,30,aqua,3);
+mark(487,y+b/2,"σ",ink);
+meter("耗散功率密度",power,0,"W/m³",gold);
+meter("局部产熵率",sigma,2,"W/(m³·K)",aqua);

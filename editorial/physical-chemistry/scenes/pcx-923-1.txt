@@ -1,0 +1,30 @@
+跑得更快，为何反而少见？
+提高运动能量
+假设固定三个分子，且μ为零，蓝色轨迹只示意运动。箭头变长时，βE从1升到3，权重便从约0.37降到0.05。金色外框随权重变淡，表示这种快照更少见，正是指数前负号的作用。
+===画面===
+const e=1+2*t;
+const w=exp(-e);
+const v=sqrt(e);
+const d=24*v;
+frame(95,65,450,175,faint,2);
+frame(95,65,450,175,gold,4,w);
+dash(115,215,525,215,faint,1);
+const x1=170+26*sin(2*pi*t);
+const y1=115+14*cos(2*pi*t);
+const x2=320+24*cos(2*pi*t);
+const y2=170+16*sin(2*pi*t);
+const x3=460+20*sin(2*pi*t);
+const y3=115+18*cos(2*pi*t);
+line(x1-d,y1,x1,y1,blue,3,0.3);
+line(x2,y2+d,x2,y2,blue,3,0.3);
+line(x3+d,y3,x3,y3,blue,3,0.3);
+dot(x1,y1,8,blue);
+dot(x2,y2,8,blue);
+dot(x3,y3,8,blue);
+arrow(x1+12,y1,x1+12+d,y1,blue,3);
+arrow(x2,y2-12,x2,y2-12-d,blue,3);
+arrow(x3-12,y3,x3-12-d,y3,blue,3);
+mark(320,35,"E",ink);
+mark(320,270,"N",ink);
+meter("能量βE",e,1,"",blue);
+meter("相对权重",w,2,"",gold);

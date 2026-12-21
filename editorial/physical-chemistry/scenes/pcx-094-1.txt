@@ -1,0 +1,36 @@
+齿轮转回来了，弹簧呢？
+转完一圈
+蓝色齿轮转过半圈时，青色弹簧比起点多拉了十厘米，多存了一焦耳。转完一圈，金点回到上方虚线下，弹簧也恢复到起点的长度。其余状态若也复原，整轮的内能改变量ΔU就是零。
+===画面===
+const a=2*pi*t
+const x=420+100*pow(sin(pi*t),2)
+dash(190,44,190,74,muted,2)
+dash(420,91,420,220,muted,2)
+ring(190,150,72,ink,3)
+oval(190,150,69,69,blue,0.12)
+for(let i=0;i<16;i++){
+const b=a+i*pi/8
+line(190+71*cos(b),150+71*sin(b),190+79*cos(b),150+79*sin(b),ink,7)
+}
+line(190,150,190+60*sin(a),150-60*cos(a),blue,5)
+dot(190+60*sin(a),150-60*cos(a),6,gold)
+dot(190,150,9,ink)
+line(271,150,302,150,muted,3)
+line(302,117,302,182,ink,4)
+line(302,152,316,152,aqua,3)
+for(let i=0;i<16;i++){
+const p=316+(x-330)*i/16
+const q=316+(x-330)*(i+1)/16
+const h=i-i/2*2+2*floor(i/2)==i ? -15 : 15
+line(p,152,q,152+h,aqua,3)
+line(q,152+h,q,152,aqua,3)
+}
+line(x-14,152,x,152,aqua,3)
+line(x,122,x,180,ink,4)
+line(323,198,547,198,muted,2)
+dot(x,198,5,gold)
+line(420,221,x,221,blue,2)
+mark(470,245,"x",ink)
+mark(149,54,"θ",ink)
+meter("齿轮转角",360*t,0,"°",blue)
+meter("多存弹能",pow(sin(pi*t),4),2,"J",aqua)

@@ -1,0 +1,35 @@
+成功比例怎么变成每秒速率？
+提高门槛能量
+圆盘示意等权抽样，金色扇面代表成功分法，面积占比就是P。总能量固定60仄焦，门槛升到30仄焦时，金色占四分之一。每秒1000次尝试乘这个比例，k便是250每秒，平均等待4毫秒。
+===画面===
+const E=60;
+const E0=15+30*t;
+const P=pow(1-E0/E,2);
+const rate=1000*P;
+const cx=260;
+const cy=150;
+const R=94;
+const start=-pi/2;
+dot(cx,cy,R,blue,0.16);
+for(let i=0;i<100;i++){
+const a=start+2*pi*P*(i+0.5)/100;
+line(cx,cy,cx+R*cos(a),cy+R*sin(a),gold,2.5,0.85);
+}
+ring(cx,cy,R,ink,2);
+line(cx,cy,cx,cy-R,ink,2);
+line(cx,cy,cx+R*cos(start+2*pi*P),cy+R*sin(start+2*pi*P),gold,3);
+ring(cx,cy,7,ink,2);
+arc(cx,cy,112,0.15*pi,1.35*pi,muted,2);
+arrow(cx+112*cos(1.30*pi),cy+112*sin(1.30*pi),cx+112*cos(1.35*pi),cy+112*sin(1.35*pi),muted,2);
+arrow(85,150,145,150,blue,3);
+arrow(374,150,455,150,gold,3);
+frame(458,112,90,76,ink,2,1,9);
+line(470,170,482,145,gold,3);
+line(482,145,494,160,gold,3);
+line(494,160,506,135,gold,3);
+line(506,135,536,128,gold,3);
+mark(105,119,"ν",blue);
+mark(260,28,"P",ink);
+mark(503,91,"k",gold);
+meter("门槛能量",E0,1,"zJ",gold);
+meter("反应常数",rate,1,"s⁻¹",blue);

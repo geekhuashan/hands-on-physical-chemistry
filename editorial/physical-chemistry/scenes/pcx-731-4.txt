@@ -1,0 +1,39 @@
+下沉一厘米要等多久？
+调大颗粒
+蓝色长括线是固定的十毫米 L，每道青刻痕标出多走一小时的位置。半径从一微米增到两微米，每小时走的路变成四倍，刻痕就拉开。用 L 除以 vₛ，右边钟面上的等待时间便从约四点二五小时缩到一点零六小时。
+===画面===
+const a=1+t
+const speed=2*300*9.81*pow(a*0.000001,2)/(9*0.001)*3600000
+const hours=10/speed
+const angle=2*pi*hours/12-pi/2
+const minute=2*pi*(hours-floor(hours))-pi/2
+box(112,30,151,240,aqua,0.09,16)
+frame(112,30,151,240,aqua,1.5,0.55,16)
+line(130,56,244,56,muted,2)
+line(130,244,244,244,gold,2)
+line(94,56,94,244,blue,2)
+line(88,56,100,56,blue,2)
+line(88,244,100,244,blue,2)
+mark(65,150,"L",ink)
+arrow(182,65,182,234,blue,2,0.48)
+for(let i=1;i<5;i++){
+const y=56+18.8*speed*i
+if(y<244){
+line(170,y,239,y,aqua,2,0.9)
+dot(182,y,3,aqua)
+}
+}
+dot(182,56,5+2*a,blue)
+dot(182,244,5+2*a,gold)
+ring(434,145,85,muted,2)
+for(let i=0;i<12;i++){
+const q=2*pi*i/12-pi/2
+line(434+74*cos(q),145+74*sin(q),434+81*cos(q),145+81*sin(q),muted,2)
+}
+arc(434,145,94,-pi/2,angle,gold,4)
+line(434,145,434+61*cos(minute),145+61*sin(minute),muted,2)
+line(434,145,434+47*cos(angle),145+47*sin(angle),gold,5)
+dot(434,145,4,ink)
+mark(544,145,"t",ink)
+meter("终端速率",speed,2,"mm/h",blue)
+meter("等待时间",hours,2,"h",gold)

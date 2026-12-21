@@ -1,0 +1,33 @@
+二氧化碳分压减半，膜后浓度也减半吗？
+逐渐稀释气样
+左侧蓝点示意膜前的二氧化碳，右侧青圈示意膜后溶解的二氧化碳。温度不变且内液足够稀时，分配系数固定。分压从八万帕降到四万帕，平衡浓度也降为初值的一半。
+===画面===
+const p=80000-40000*t;
+const q=p/80000;
+box(318,52,16,196,muted,0.18);
+box(334,52,246,196,aqua,0.08);
+frame(60,52,520,196,ink,2);
+line(318,52,318,248,muted,3);
+line(334,52,334,248,muted,3);
+for(let i=0;i<8;i++){
+line(320,65+i*24,332,73+i*24,faint,2);
+}
+for(let i=0;i<32;i++){
+const x=82+floor(i/8)*57;
+const y=76+(i-floor(i/8)*8)*21;
+const a=clip(32*q-i);
+dot(x+5*sin(t*pi*2+i),y,5,blue,a);
+}
+for(let i=0;i<16;i++){
+const x=367+floor(i/4)*57;
+const y=82+(i-floor(i/4)*4)*43;
+const a=clip(16*q-i);
+ring(x+3*sin(t*pi*2+i),y,6,aqua,2,a);
+}
+arrow(268,138,303,138,blue,3);
+arrow(349,146,384,146,aqua,3);
+mark(180,30,"p",blue);
+mark(454,30,"c",aqua);
+mark(326,276,"k_H",ink);
+meter("分压",p,0,"Pa",blue);
+meter("浓度比",q,2,"倍",aqua);

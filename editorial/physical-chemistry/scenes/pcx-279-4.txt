@@ -1,0 +1,26 @@
+去掉一，残余为何变长？
+调大平衡比
+示意把残余放大来看。K＝5时，金色长1/6，省掉分母里的1就按1/5画，右端便多了一截红边。分母越小，同一个1分成的每份就越大。调大K，两个分母只差1带来的红边也会变窄。
+===画面===
+const K=5+15*t
+const exact=1/(1+K)
+const approx=1/K
+const start=130
+const edge=start+1800*exact
+const tip=start+1800*approx
+line(start,119,548,119,faint,2)
+line(start,181,548,181,faint,2)
+box(start,119,edge-start,62,gold,0.77)
+box(edge,119,tip-edge,62,red,0.72)
+frame(start,119,tip-start,62,ink,2)
+line(edge,108,edge,189,ink,1.5)
+line(start,92,start,114,muted,1.5)
+line(tip,92,tip,114,muted,1.5)
+line(start,92,tip,92,muted,1.5)
+mark((start+tip)/2,63,"1/K",ink)
+line(start,205,edge,205,gold,2)
+line(start,197,start,211,gold,2)
+line(edge,197,edge,211,gold,2)
+mark((start+edge)/2,237,"1−α",ink)
+meter("精确残余",exact,4,"无量纲",gold)
+meter("近似残余",approx,4,"无量纲",red)

@@ -1,0 +1,77 @@
+把铁片电势调低，锌和氢谁先达标？
+析氢η−0.60V
+析氢η−0.75V
+浸片下调|拖动滑条让金点沿电势尺下移，铁片镀边和气泡分别提示两支电流何时达标。|j_*=0.10\,\mathrm{mA/cm^2}
+下移起点|从两条平衡短线沿各色箭头向下读，把各自的负超电势加上去就得到达标刻线。|\varphi_{\rm on}=\varphi_{\rm eq}+\eta
+读出间隔|用上方锌的达标电势减去下方氢的达标电势，金色竖带的高度就是两者间隔。|\Delta\varphi=\varphi_{M,\rm on}-\varphi_{H,\rm on}
+假设近室温水溶液中电势均相对标准氢电极，扫到−0.95伏时锌已达标，氢仍可能少量生成，气泡为示意。
+铁片与镀液
+起始电势尺
+调低铁片电势
+===画面===
+const u=ease(t,0,0.94), potential=lerp(-0.37,-1.22,u);
+const metalEq=-0.80, hydrogenEq=-0.41, metalOn=metalEq-0.08, hydrogenOn=hydrogenEq-(k===0?0.60:0.75);
+const scale=244, yStart=39, yNow=yStart+(-0.37-potential)*scale;
+const yMetalEq=yStart+(-0.37-metalEq)*scale, yHydrogenEq=yStart+(-0.37-hydrogenEq)*scale;
+const yMetal=yStart+(-0.37-metalOn)*scale, yHydrogen=yStart+(-0.37-hydrogenOn)*scale;
+const swept=max(0,min(metalOn-hydrogenOn,metalOn-potential));
+const coat=clip((metalOn-potential)/0.34), gas=clip((hydrogenOn-potential)/0.06);
+box(38,109,238,145,blue,0.13,13);
+box(39,114,236,138,aqua,0.07,12);
+line(40,109,274,109,aqua,2,0.62);
+arc(53,240,15,pi/2,pi,muted,2.5);
+arc(261,240,15,0,pi/2,muted,2.5);
+line(38,83,38,240,muted,2.5);
+line(276,83,276,240,muted,2.5);
+line(53,255,261,255,muted,2.5);
+line(31,83,45,83,ink,2,0.64);
+line(269,83,283,83,ink,2,0.64);
+for(let i=0;i<6;i++){
+const tickY=128+i*19;
+line(43,tickY,43+(i%2===0?12:7),tickY,muted,1,0.54);
+}
+line(184,70,184,35,muted,4);
+line(184,35,224,35,muted,3);
+dot(224,35,4,ink,0.75);
+line(120,73,120,36,gold,4);
+line(81,36,120,36,gold,3);
+dot(81,36,4,gold);
+box(172,65,24,158,muted,0.62,5);
+frame(172,65,24,158,ink,1,0.32,5);
+box(105,65,30,163,muted,0.95,6);
+frame(105,65,30,163,ink,1.4,0.70,6);
+line(112,73,112,220,ink,1,0.28);
+if(coat>0){
+box(105-7*coat,110,30+14*coat,118+5*coat,ink,0.60,6);
+line(105-7*coat,118,105-7*coat,218,aqua,2,0.85);
+}
+for(let i=0;i<6;i++){
+const phase=clip((gas-i*0.075)/(1-i*0.075)), side=i%2===0?-1:1;
+const bubbleX=120+side*(19+7*(i%3)+20*phase), bubbleY=213-i*11-88*phase;
+if(phase>0){
+ring(bubbleX,bubbleY,2+3*phase,violet,1.4,min(1,phase*5));
+}
+}
+for(let i=0;i<12;i++){
+const tickY=39+19*i;
+line(393,tickY,607,tickY,faint,1,0.35);
+}
+box(564,yMetal,28,yHydrogen-yMetal,gold,0.12,3);
+if(swept>0){
+box(564,yMetal,28,swept*scale,gold,0.58,3);
+}
+arrow(393,30,393,268,muted,1.6);
+mark(369,38,"φ",ink);
+mark(456,27,"M",aqua);
+mark(522,27,"H",violet);
+line(440,yMetalEq,472,yMetalEq,aqua,2,0.67);
+line(506,yHydrogenEq,538,yHydrogenEq,violet,2,0.67);
+arrow(456,yMetalEq+3,456,yMetal-2,aqua,2);
+arrow(522,yHydrogenEq+3,522,yHydrogen-2,violet,2);
+line(393,yMetal,602,yMetal,aqua,1.7,0.85);
+line(393,yHydrogen,602,yHydrogen,violet,1.7,0.85);
+dash(393,yNow,605,yNow,gold,1.4,0.78);
+dot(393,yStart,4,muted);
+dot(393,yNow,6,gold);
+meter("铁片电势",potential,2,"V",blue);
+meter("已扫区间",swept,2,"V",blue);

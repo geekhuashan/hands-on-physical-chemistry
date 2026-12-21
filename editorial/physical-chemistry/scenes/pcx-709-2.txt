@@ -1,0 +1,34 @@
+负步长怎样拼出正变化？
+细分横向步长
+仍假设吸附热恒为30千焦每摩尔，蓝色直线保持同一留量q。沿红色横步向左，再沿金色竖步向上，每片都是负斜率乘负步长。分成2片或12片，金色竖步相加都约为0.406，正好是两端的对数差。
+===画面===
+const n=2+floor(10*t);
+const h=30000/8.314;
+const d=h*(1/293-1/303);
+line(70,255,575,255,muted,2);
+line(70,255,70,40,muted,2);
+mark(565,281,"1/T",muted);
+mark(79,22,"ln",muted);
+dash(130,255,130,70,faint,2);
+dash(70,230,530,230,faint,2);
+dash(70,80,530,80,faint,2);
+line(130,80,530,230,blue,3);
+for(let i=0;i<12;i++){
+if(i<n){
+const xa=530-400*i/n;
+const xb=530-400*(i+1)/n;
+const ya=230-150*i/n;
+const yb=230-150*(i+1)/n;
+line(xa,ya,xb,ya,red,3);
+line(xb,ya,xb,yb,gold,4);
+dot(xb,yb,3,gold);
+}
+}
+arrow(102,230,102,80,gold,3);
+dot(530,230,5,blue);
+dot(130,80,5,blue);
+mark(549,215,"1",ink);
+mark(146,58,"2",ink);
+mark(94,155,"Σ",gold);
+meter("分片数",n,0,"片",red);
+meter("对数差",d,3,"",gold);

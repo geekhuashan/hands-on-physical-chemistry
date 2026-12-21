@@ -1,0 +1,31 @@
+能量往下掉，力为何向右？
+缩短移动步长
+金点位于起点右侧，缩短步长时逐渐靠近起点。红色竖段表示能量减少量，底部横段表示向右的位移。能量减少量除以位移得到向右的平均拉力，步长趋于零时，这个比值趋近起点处的四十纳牛。
+===画面===
+const d=0.8-0.72*t;
+const xx=320+220*d;
+const yy=70+110*pow(1+0.2*d,2);
+arrow(65,250,65,35,muted,2);
+arrow(65,70,575,70,muted,2);
+mark(42,42,"U",ink);
+mark(591,70,"x",ink);
+for(let i=0;i<60;i++){
+const s=-1+2*i/60;
+const z=-1+2*(i+1)/60;
+line(320+220*s,70+110*pow(1+0.2*s,2),320+220*z,70+110*pow(1+0.2*z,2),blue,3);
+}
+dash(65,180,xx,180,muted,1);
+dash(320,70,320,253,muted,1);
+dash(xx,70,xx,253,muted,1);
+line(230,162,310,178,gold,3);
+line(320,180,xx,yy,gold,2);
+line(xx,180,xx,yy,red,3);
+dot(320,180,5,blue);
+dot(xx,yy,5,gold);
+arrow(320,253,xx,253,ink,2);
+arrow(320,123,408,123,aqua,4);
+mark(432,121,"Fₓ",aqua);
+mark(xx+39,(180+yy)/2-14,"−ΔU",red);
+mark((320+xx)/2,275,"Δx",ink);
+meter("移动步长",d,2,"mm",gold);
+meter("平均拉力",40+4*d,2,"nN",aqua);

@@ -1,0 +1,35 @@
+边长多一成，方纸多了哪几块？
+增大半径读数
+把r²画成蓝方纸，半径从50读成55微米，上边和右边各添一条青带，每条占原面积10%。右上还须补1%的金角ε²，整张纸才闭合，所以v′是v的1.21倍，算出每秒0.659毫米。
+===画面===
+const error = 0.10*t
+const radius = 50*(1+error)
+const side = 188
+const extra = side*error
+const x = 225
+const y = 52
+const right = x+side
+const bottom = y+side
+box(x,y,side,side,blue,0.16)
+if(error>0){
+box(x,y-extra,side,extra,aqua,0.40)
+box(right,y,extra,side,aqua,0.40)
+box(right,y-extra,extra,extra,gold,0.80)
+frame(right,y-extra,extra,extra,gold,1.5)
+line(x,y-extra,right+extra,y-extra,ink,1.5)
+line(right+extra,y-extra,right+extra,bottom,ink,1.5)
+}
+frame(x,y,side,side,blue,1.6)
+line(207,y,207,bottom,blue,1.5)
+line(202,y,212,y,blue,1.5)
+line(202,bottom,212,bottom,blue,1.5)
+mark(181,146,"r",ink)
+line(470,y-extra,470,bottom,muted,1.5)
+line(465,y-extra,475,y-extra,muted,1.5)
+line(465,bottom,475,bottom,muted,1.5)
+mark(502,145,"r′",ink)
+line(right+extra/2,y-extra/2,481,46,gold,1.2)
+mark(513,45,"ε²",ink)
+line(x+10,bottom+15,right-10,bottom+15,blue,1,0.45)
+meter("读出半径",radius,1,"μm",gold)
+meter("算出速度",2*100*9.8*pow(radius/1000000,2)*1000/(9*0.001),3,"mm/s",blue)

@@ -1,0 +1,83 @@
+车胎升温时，鼓不鼓差多少熵？
+末态10.5升
+末态10.0升
+看轮胎|左图虚线圈住初态胎腔外缘，青点移动加快示意升温，蓝色外缘显示容积怎么变。|\Delta T=T-T_1
+切小段|右图上方沿温度向右切小段，下方沿容积切小段，细条的高度由当时的倒数决定。|dS=C_V\frac{dT}{T}+nR\frac{dV}{V}
+合两项|沿两条倒数曲线累加色带面积，各乘对应系数，再相加就得到右侧的熵增读数。|\Delta S=C_V\ln\frac{T}{T_1}+nR\ln\frac{V}{V_1}
+假设胎内一摩尔空气不漏气，按理想气体计算，形变放大示意，升到330 K且扩到10.5 L时熵增约2.39 J/K。
+轮胎剖面
+升温与扩容
+加热胎内空气
+===画面===
+const u=ease(t,0,0.93), temperature=300+30*u, volume=10+(k===0?0.5*u:0);
+const rt=temperature/300, rv=volume/10, entropy=20.8*log(rt)+8.314*log(rv);
+const cx=153, cy=152, cavity=71+10*(rv-1)/0.05, tire=cavity+15;
+const x0=389, span=202, domain=0.105, yt=130, yv=248, h=73;
+const xt=x0+span*(rt-1)/domain, xv=x0+span*(rv-1)/domain;
+const slice=ease(t,0.29,0.40), fill=0.24+0.46*ease(t,0.59,0.77);
+box(26,251,254,25,muted,0.12,5);
+line(26,251,280,251,muted,2);
+for(let i=0;i<12;i++){
+const xx=31+i*21;
+line(xx,272,xx+13,255,muted,1,0.35);
+}
+dot(cx,cy,tire,faint,0.55);
+ring(cx,cy,tire,muted,3);
+ring(cx,cy,tire-5,muted,1,0.65);
+for(let i=0;i<36;i++){
+const a=2*pi*i/36, b=a+0.025;
+line(cx+(tire-8)*cos(a),cy+(tire-8)*sin(a),cx+(tire-2)*cos(b),cy+(tire-2)*sin(b),ink,1.5,0.40);
+}
+dot(cx,cy,cavity,blue,0.25);
+ring(cx,cy,cavity,blue,2.5);
+for(let i=0;i<36;i++){
+const a=2*pi*i/36;
+arc(cx,cy,71,a,a+0.075,ink,1.15,0.6);
+}
+for(let i=0;i<24;i++){
+const a=2*pi*i/24+0.20*sin(5*i+(3*t+0.16*t*u)*pi), r=45+(cavity-50)*(0.48+0.33*sin(2.4*i+7*t+0.4*t*u));
+dot(cx+r*cos(a),cy+r*sin(a),2.1,aqua,0.62+0.38*u);
+}
+dot(cx,cy,38,muted,1);
+ring(cx,cy,36,ink,2,0.72);
+dot(cx,cy,25,faint,1);
+for(let i=0;i<5;i++){
+const a=2*pi*i/5-pi/2;
+dot(cx+17*cos(a),cy+17*sin(a),3,ink,0.75);
+}
+ring(cx,cy,8,ink,2,0.87);
+line(cx+65,cy-45,cx+72,cy-50,ink,3,0.85);
+if(k===0){
+arrow(cx+tire+4,cy,cx+tire+24,cy,gold,2,0.85*u);
+arrow(cx-tire-4,cy,cx-tire-24,cy,gold,2,0.85*u);
+}
+arrow(x0,yt,x0,34,muted,1.4);
+arrow(x0,yt,601,yt,muted,1.4);
+arrow(x0,yv,x0,152,muted,1.4);
+arrow(x0,yv,601,yv,muted,1.4);
+mark(368,53,"1/T",ink);
+mark(368,171,"1/V",ink);
+mark(608,143,"T",ink);
+mark(608,261,"V",ink);
+for(let i=0;i<64;i++){
+const f=i/64, g=(i+1)/64, xa=x0+span*f, xb=x0+span*g;
+const ha=h/(1+domain*f), hb=h/(1+domain*g), wt=max(0,min(xb,xt)-xa), wv=max(0,min(xb,xv)-xa);
+if(wt>0){
+box(xa,yt-ha,wt,ha,aqua,fill);
+}
+if(wv>0){
+box(xa,yv-ha,wv,ha,violet,fill);
+}
+line(xa,yt-ha,xb,yt-hb,aqua,1.7,0.88);
+line(xa,yv-ha,xb,yv-hb,violet,1.7,0.88);
+}
+dot(x0,yt-h,3.2,ink,0.85);
+dot(x0,yv-h,3.2,ink,0.85);
+box(max(x0,xt-7),yt-h/rt,min(7,xt-x0),h/rt,gold,0.46*slice);
+box(max(x0,xv-7),yv-h/rv,min(7,xv-x0),h/rv,gold,0.46*slice);
+dash(xt,yt-h/rt,xt,yt,gold,1.2,0.85);
+dash(xv,yv-h/rv,xv,yv,gold,1.2,0.85);
+dot(xt,yt-h/rt,4,gold);
+dot(xv,yv-h/rv,4,gold);
+meter("胎内温度",temperature,1,"K",blue);
+meter("空气熵增",entropy,2,"J/K",gold);

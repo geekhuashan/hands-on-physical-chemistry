@@ -1,0 +1,38 @@
+压短弹簧，力朝哪边？
+推拉木珠
+左端固定，示意取K为50牛顿每米。金箭头从平衡刻度指向右珠所在的位置，表示位移x。拉长到0.04米时，红箭头向左，回复力为−2牛顿。平衡时两者为零，越过平衡位置后两支箭头反向。
+===画面===
+const x=(2*t-1)*0.04
+const stiffness=50
+const force=-stiffness*x
+const rest=382
+const bead=rest+2500*x
+const span=bead-104
+dash(rest,57,rest,228,muted,1,0.75)
+line(64,108,64,190,ink,3)
+for(let i=0;i<7;i++){
+line(49,116+11*i,64,108+11*i,muted,1.5)
+}
+line(64,149,104,149,ink,3)
+for(let i=0;i<20;i++){
+const y1=i==0?149:(i%2==0?161:137)
+const y2=i==19?149:(i%2==0?137:161)
+line(104+span*i/20,y1,104+span*(i+1)/20,y2,blue,2.5)
+}
+oval(bead,176,19,4,muted,0.18)
+dot(bead,149,17,gold)
+ring(bead,149,17,ink,1.5)
+oval(bead-5,143,5,3,ink,0.16)
+line(bead,173,bead,215,muted,1,0.65)
+if(abs(x)>0){
+arrow(rest,216,bead,216,gold,3)
+arrow(bead,88,bead+34*force,88,red,3)
+}else{
+dot(bead,216,3,gold)
+dot(bead,88,3,red)
+}
+mark(550,88,"F",red)
+mark(550,216,"x",gold)
+mark(rest,252,"0",muted)
+meter("位移",x,3,"m",gold)
+meter("回复力",force,2,"N",red)

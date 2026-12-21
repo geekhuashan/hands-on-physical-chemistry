@@ -1,0 +1,30 @@
+多开夹口，产量怎么跟着变？
+增加有效位点
+框内是同一升溶液，每个夹口示意一组有效位点。拖动时，金色夹口逐渐加入，出口的产物也随之增加。c_C从0.010增至0.020，每组仍按相同频率工作，所以r_P从1.0变成2.0，乘法数的正是所有位点合起来的产出。
+===画面===
+const c=0.010+0.010*t;
+const r=100*c;
+frame(65,65,510,170,muted,2,1,18);
+line(85,110,555,110,faint,1);
+line(85,190,555,190,faint,1);
+mark(105,38,"c_C",ink);
+mark(535,265,"r_P",blue);
+for(let i=0;i<8;i++){
+const x=105+60*i;
+const a=i<4?1:t;
+const col=i<4?blue:gold;
+const p=(t*4+i*0.17)-floor(t*4+i*0.17);
+arc(x,149,16,0.25*pi,1.75*pi,col,4,a);
+line(x-11,159,x-18,169,col,4,a);
+line(x+11,159,x+18,169,col,4,a);
+const sy=83+39*p;
+frame(x-5,sy-5,10,10,col,2,a,2);
+const py=175+39*p;
+box(x-10,py,7,7,aqua,a,1);
+box(x+3,py,7,7,violet,a,1);
+}
+arrow(39,100,39,193,muted,2);
+arrow(600,100,600,193,muted,2);
+mark(319,265,"ν",ink);
+meter("位点浓度",c,3,"μmol/L",gold);
+meter("生成速率",r,1,"μmol/(L·s)",blue);

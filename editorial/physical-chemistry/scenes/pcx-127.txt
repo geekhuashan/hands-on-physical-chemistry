@@ -1,0 +1,76 @@
+同一根橡皮筋拉多长会暖多少？
+快拉5厘米
+快拉2.5厘米
+拉开一点|看左侧夹具沿刻线向右移动，青色链段随之展开，探头始终贴住橡皮筋中段。|L=L_0+\Delta L
+熵要补回|看右侧亮点沿蓝线升高，拉长减少的熵由升温补回，金色小三角标出局部斜率。|\left(\frac{dT}{dL}\right)_S=\frac{T}{C_L}\left(\frac{\partial f}{\partial T}\right)_L
+读出暖意|夹具停住时沿金色虚线向左读温升，五厘米约升零点一开尔文，半程约为一半。|\Delta T\approx\frac{300}{0.30}\times0.002\,\Delta L
+假设近似可逆绝热且参数恒定，初温300开尔文、热容0.30焦耳每开尔文，拉长5厘米约升0.10开尔文，图中温升刻意放大。
+夹具与橡皮筋
+拉长与温升
+轻快拉开夹具
+===画面===
+const u=ease(t,0.04,0.88), span=k===0?0.05:0.025, dl=span*u;
+const temp=300*exp(0.002*dl/0.30), rise=temp-300;
+const end=185+1600*dl, mid=(65+end)/2, thick=36*sqrt(120/(end-65));
+const gx=378, gy=252, sx=4300, sy=1800, px=gx+sx*dl, py=gy-sy*rise;
+box(24,235,266,13,faint,0.7,4);
+line(39,242,281,242,muted,2);
+for(let i=0;i<11;i++){
+const xx=65+20*i;
+line(xx,237,xx,247,muted,1);
+}
+frame(39,75,247,151,faint,1,1,12);
+dash(185,91,185,223,muted,1,0.55);
+box(65,151-thick/2,end-65,thick,blue,0.22,8);
+line(65,151-thick/2,end,151-thick/2,blue,3);
+line(65,151+thick/2,end,151+thick/2,blue,3);
+for(let i=0;i<36;i++){
+const a=i/36, b=(i+1)/36, amp=thick*0.24;
+const xa=65+(end-65)*a, xb=65+(end-65)*b;
+const ya=151+amp*sin(6*pi*a), yb=151+amp*sin(6*pi*b);
+line(xa,ya,xb,yb,aqua,3);
+}
+for(let i=0;i<9;i++){
+const q=i/8;
+dot(65+(end-65)*q,151+thick*0.24*sin(6*pi*q),3,aqua);
+}
+box(49,121,18,60,muted,1,4);
+box(end-2,121,18,60,muted,1,4);
+line(57,181,57,235,muted,5);
+line(end+7,181,end+7,235,muted,5);
+frame(46,118,24,66,ink,1,0.7,4);
+frame(end-5,118,24,66,ink,1,0.7,4);
+arrow(end-16,101,end+15,101,gold,3);
+ring(mid,151,7,gold,2);
+line(mid,144,mid,87,gold,2);
+box(mid-9,64,18,25,muted,1,5);
+dot(mid,75,4,gold);
+dash(65,204,end,204,aqua,1,0.75);
+line(65,198,65,210,aqua,2);
+line(end,198,end,210,aqua,2);
+line(gx,gy,608,gy,muted,2);
+line(gx,gy,gx,39,muted,2);
+mark(599,273,"ΔL",ink);
+mark(360,42,"ΔT",ink);
+for(let i=0;i<4;i++){
+const yy=gy-45*(i+1);
+line(gx,yy,605,yy,faint,1,0.6);
+}
+for(let i=0;i<60;i++){
+const a=0.05*i/60, b=0.05*(i+1)/60;
+const ya=gy-sy*300*(exp(0.002*a/0.30)-1), yb=gy-sy*300*(exp(0.002*b/0.30)-1);
+line(gx+sx*a,ya,gx+sx*b,yb,blue,3,0.6);
+if(b<=dl){
+line(gx+sx*a,ya,gx+sx*b,yb,aqua,4);
+}
+}
+ring(gx,gy,5,ink,2);
+dash(px,py,px,gy,gold,1.5);
+dash(gx,py,px,py,gold,1.5);
+const step=0.004, slope=0.002*temp/0.30;
+line(px,py,px+sx*step,py,muted,2);
+line(px+sx*step,py,px+sx*step,py-sy*slope*step,gold,2);
+line(px,py,px+sx*step,py-sy*slope*step,gold,2);
+dot(px,py,6,gold);
+meter("拉长",dl*100,2,"cm",aqua);
+meter("温升",rise,3,"K",gold);

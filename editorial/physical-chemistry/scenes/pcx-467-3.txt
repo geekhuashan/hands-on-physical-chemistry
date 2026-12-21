@@ -1,0 +1,29 @@
+两个偏移为何能拼成一份？
+增大超电势
+示意取α为0.4，金片占共同长度的四成，蓝片占六成。还原项的负偏移被整项减去，蓝片也向右接上。上方两截平衡电流都等于j₀，相抵后，下方拼起来的长度就是近似的j。
+===画面===
+const eta = 0.002+0.008*t
+const x = 96485*eta/(8.314*298)
+const net = 10*x
+const span = 880*x
+const left = 320-span/2
+const join = left+0.4*span
+const right = left+span
+box(237,48,166,20,gold,0.58,4)
+box(237,78,166,20,blue,0.48,4)
+dash(237,45,237,105,muted,1)
+dash(403,45,403,105,muted,1)
+mark(435,73,"j₀",ink)
+arrow(320,108,320,132,muted,2)
+box(left,171,0.4*span,38,gold,0.60,3)
+box(join,171,0.6*span,38,blue,0.47,3)
+frame(left,171,0.4*span,38,gold,2,3)
+frame(join,171,0.6*span,38,blue,2,3)
+mark(left+0.20*span,150,"α",ink)
+mark(join+0.30*span,150,"1−α",ink)
+dash(left,213,left,245,muted,1)
+dash(right,213,right,245,muted,1)
+arrow(left,242,right,242,ink,2)
+mark(320,267,"j",ink)
+meter("超电势",1000*eta,1,"mV",gold)
+meter("净电流密度",net,2,"A/m²",blue)

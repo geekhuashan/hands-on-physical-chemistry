@@ -1,0 +1,33 @@
+两条出口为什么能合着扣？
+抬高中间体水线
+原料浓度固定，蓝色入口的补给速率恒定。水线为零时没有流出，升到cᵢ＝0.01时，两路流出恰好抵消入口。回退和产出都与同一个中间体浓度成正比，所以可以先加出口常数，再乘浓度。
+===画面===
+const cI=0.02*t
+const back=0.8*cI
+const product=0.2*cI
+const y=200-5600*cI
+const half=31+(200-y)*94/122
+line(180,78,274,200,ink,3)
+line(430,78,336,200,ink,3)
+line(274,200,274,212,ink,3)
+line(336,200,336,212,ink,3)
+line(274,212,336,212,ink,3)
+for(let i=0;i<28;i++){
+const row=y+(200-y)*(i+0.5)/28
+const span=31+(200-row)*94/122
+line(305-span,row,305+span,row,gold,1+(200-y)/28,0.30)
+}
+line(305-half,y,305+half,y,gold,3)
+arrow(305,30,305,80,blue,7)
+if(cI>0){
+line(291,212,291,226,aqua,1+back*600,0.25+0.75*t)
+arrow(291,226,154,252,aqua,1+back*600,0.25+0.75*t)
+line(320,212,320,226,violet,1+product*600,0.25+0.75*t)
+arrow(320,226,457,252,violet,1+product*600,0.25+0.75*t)
+}
+mark(275,42,"A",blue)
+mark(471,y,"cᵢ",gold)
+mark(123,256,"A",aqua)
+mark(488,256,"P",violet)
+meter("总流出",back+product,4,"mmol L⁻¹ s⁻¹",aqua)
+meter("净增速",0.01-back-product,4,"mmol L⁻¹ s⁻¹",gold)

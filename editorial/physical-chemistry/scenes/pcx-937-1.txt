@@ -1,0 +1,33 @@
+活塞回原处，哪两段抵消了？
+增大两步幅度
+灰虚线是十毫升刻线，青箭头是等压升温时活塞外移的方向，紫箭头沿同一段往回。理想气体示意中，升温九开尔文后加压三千帕，活塞恰好回线。把两步缩到起点附近，两段有向位移就可分别用 VₜdT 和 Vₚdp 近似，相加得零。
+===画面===
+const dT=9*t
+const dp=100*dT/300
+const dVolume=10*dT/300
+const start=319
+const out=start+600*dVolume
+const end=start+600*(100*10*(300+dT)/(300*(100+dp))-10)
+box(109,95,out-109,84,aqua,0.09)
+box(109,95,end-109,84,blue,0.13)
+line(108,94,531,94,ink,3)
+line(108,180,531,180,ink,3)
+line(108,94,108,180,ink,3)
+line(78,128,108,128,ink,3)
+line(78,146,108,146,ink,3)
+line(78,128,78,146,ink,3)
+dash(start,65,start,227,muted,2)
+box(out-4,98,8,78,aqua,0.5,2)
+box(end-5,98,10,78,ink,1,2)
+line(end+5,137,555,137,ink,5)
+line(555,116,555,158,ink,6)
+line(out,181,out,216,aqua,1)
+if (out-start>2) {
+arrow(start,205,out,205,aqua,3)
+arrow(out,228,end,228,violet,3)
+}
+mark(start,49,"V",ink)
+mark(171,205,"dT",aqua)
+mark(171,228,"dp",violet)
+meter("升温",dT,1,"K",aqua)
+meter("补偿压差",dp,2,"kPa",violet)

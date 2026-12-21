@@ -1,0 +1,32 @@
+下沉越快，阻力怎么变？
+调快下沉
+蓝球半径和液体黏度固定，向上的红箭头表示阻力，其长度随相对速率 v 成正比增加。红箭头与向下的金色浮重箭头等长时，两力抵消，加速度为零，球仍以当时的速率匀速下沉。
+===画面===
+const a=0.000001
+const eta=0.001
+const fb=4*pi/3*pow(a,3)*300*9.81
+const ratio=0.25+1.25*t
+const v=ratio*fb/(6*pi*eta*a)
+const drag=6*pi*eta*a*v
+box(76,30,488,240,aqua,0.08,18)
+line(91,49,549,49,aqua,2,0.45)
+const phase=ratio*1.4-floor(ratio*1.4)
+for(let i=0;i<18;i++){
+const col=i-6*floor(i/6)
+const row=floor(i/6)
+const x=182+54*col
+const offset=row*49+147*(1-phase)
+const y=73+offset-147*floor(offset/147)
+const opacity=hypot(x-318,y-150)>74 ? 0.45 : 0
+arrow(x,y+5,x,y-6-9*ratio,aqua,1.5,opacity)
+}
+dot(318,150,43,blue,0.26)
+oval(305,136,24,15,blue,0.13)
+ring(318,150,43,blue,2)
+arrow(318,171,318,235,gold,4)
+arrow(318,129,318,129-64*drag/fb,red,4)
+arrow(404,119,404,119+50*ratio,blue,3)
+mark(431,149,"v",ink)
+mark(269,223,"Fᵦ",ink)
+meter("相对速率",v*1000000,2,"μm/s",blue)
+meter("阻力",drag*1000000000000000,2,"fN",red)

@@ -1,0 +1,32 @@
+权重变大，自由能怎么反而降？
+加深吸引势阱
+横轴r就是Z/Vᴺ，金点沿蓝线走，竖直位置表示ΔA。吸引权重从2增至4时，r从1增至1.5，对数变成正数，式前的负号让金点落到零线下。按300开尔文计算，终点约为−1.68仄焦。
+===画面===
+const r=1+0.5*t;
+const a=-4.14*log(r);
+const x=100+400*(r-0.5);
+const y=150-35*a;
+dash(100,150,500,150,faint,1);
+dash(300,45,300,244,faint,1);
+arrow(75,150,552,150,muted,2);
+arrow(100,250,100,35,muted,2);
+for(let i=0;i<60;i++){
+const u=0.5+i/60;
+const v=0.5+(i+1)/60;
+const ya=150+144.9*log(u);
+const yb=150+144.9*log(v);
+line(100+400*(u-0.5),ya,100+400*(v-0.5),yb,blue,3);
+}
+dash(x,150,x,y,gold,2);
+dash(100,y,x,y,muted,1);
+ring(300,150,6,blue,2);
+dot(x,y,7,gold);
+if(t>0.04){
+arrow(x+18,150,x+18,y,red,2);
+}
+mark(575,150,"r",ink);
+mark(64,40,"ΔA",ink);
+mark(300,128,"1",ink);
+mark(78,171,"0",ink);
+meter("平均权重",r,2,"",gold)
+meter("自由能差",a,2,"仄焦",blue)

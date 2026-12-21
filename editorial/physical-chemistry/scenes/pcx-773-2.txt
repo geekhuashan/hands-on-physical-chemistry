@@ -1,0 +1,36 @@
+每剪一处为何多两个尾？
+逐排剪开
+每排示意0.010摩尔链，红点标出可检出的端基。剪开一排，旧尾还在，切口两边各添一个新尾。每段仍有两头，所以z始终是2，链量每增0.010摩尔，nₑ就增0.020摩尔。
+===画面===
+const stage=5*t
+const cutCount=min(5,floor(stage+0.75))
+const chainAmount=(5+cutCount)*0.010
+const endAmount=2*chainAmount
+line(88,220,552,220,ink,4)
+line(88,220,108,239,muted,2)
+line(552,220,532,239,muted,2)
+line(108,239,532,239,muted,2)
+frame(274,239,92,34,muted,2,1,8)
+line(301,256,339,256,gold,3)
+const bladeY=64+32*min(4,stage)
+line(320,bladeY,330,bladeY-13,muted,3)
+line(330,bladeY-13,348,bladeY-22,ink,6)
+for(let i=0;i<5;i++){
+const y=64+32*i
+const cut=i<cutCount
+const gap=cut?9+16*clip(stage-i-0.25):0
+line(151-gap,y,320-gap,y,blue,9)
+line(320+gap,y,489+gap,y,blue,9)
+line(155-gap,y-2,317-gap,y-2,aqua,1)
+line(323+gap,y-2,485+gap,y-2,aqua,1)
+dot(151-gap,y,5,red)
+dot(489+gap,y,5,red)
+if(cut){
+dot(320-gap,y,5,red)
+dot(320+gap,y,5,red)
+}
+}
+mark(557,129,"nₑ",red)
+mark(104,129,"n链",blue)
+meter("链量",chainAmount,3,"mol",blue)
+meter("端基量",endAmount,3,"mol",red)

@@ -1,0 +1,38 @@
+小勺能捞起哪一截？
+降到第一档
+整条示意甲盐起初的 0.180 摩尔，蓝段是 b 乘 mᵂ 算出的母液存量。蓝段占满时，差额为零，勺里是空的。拖到第一档，蓝段只占 0.120 摩尔，右端余下的金段就是能捞起的 0.060 摩尔。
+===画面===
+const b=(900-300*t)/1000
+const liquid=b*0.200
+const solid=max(0,0.180-liquid)
+const x=85
+const w=420
+const split=x+w*liquid/0.180
+const end=x+w
+const scoop=428
+line(x,62,end,62,muted,2)
+line(x,55,x,69,muted,2)
+line(end,55,end,69,muted,2)
+mark(295,36,"n₀",ink)
+box(x,82,split-x,31,blue,0.8,4)
+if(solid>0.000001){
+box(split,82,end-split,31,gold,0.9)
+dash(split,116,split,142,muted,1)
+arrow((split+end)/2,120,scoop,172,gold,2)
+}
+frame(x,82,w,31,ink,2,1,4)
+mark((x+split)/2,141,"nᴸ",blue)
+oval(scoop,212,82,37,ink,0.12)
+oval(scoop,204,77,32,aqua,0.16)
+line(497,211,597,244,ink,11)
+line(499,207,598,239,muted,5)
+if(solid>0.000001){
+const pile=48*solid/0.060
+oval(scoop,205,pile,0.41*pile,gold,0.86)
+line(scoop-0.62*pile,203,scoop-0.17*pile,196,ink,1,0.5)
+line(scoop+0.10*pile,211,scoop+0.52*pile,204,ink,1,0.5)
+}
+arc(scoop,165,80,0.54,2.60,ink,2)
+mark(scoop,265,"nˢ",ink)
+meter("液相甲盐",liquid,3,"mol",blue)
+meter("可捞甲盐",solid,3,"mol",gold)

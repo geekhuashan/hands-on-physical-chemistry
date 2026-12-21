@@ -1,0 +1,36 @@
+时间格变窄，斜线怎么贴上曲线？
+缩窄时间格
+起始横向磁化为100安培每米，T₂取40毫秒。蓝线表示磁化随时间衰减，金色斜线沿小格起点的切线，斜率始终等于该点的瞬时变化率。时间格越窄，两线之间的红色偏差越小。
+===画面===
+const T=40;
+const a=20;
+const h=20-18*t;
+const m=100*exp(-a/T);
+const n=100*exp(-(a+h)/T);
+const p=m-m*h/T;
+const x=90+5*a;
+const z=90+5*(a+h);
+line(70,250,565,250,muted,2);
+line(90,265,90,35,muted,2);
+mark(585,250,"t",ink);
+mark(58,40,"M⊥",ink);
+dash(90,250-1.8*m,x,250-1.8*m,faint,1);
+dash(z,250,z,250-1.8*n,muted,1);
+for(let i=0;i<80;i++){
+const u=i;
+const v=i+1;
+line(90+5*u,250-180*exp(-u/T),90+5*v,250-180*exp(-v/T),blue,3);
+}
+for(let i=0;i<20;i++){
+const q=(i+0.5)/20;
+const s=a+h*q;
+line(90+5*s,250-180*exp(-s/T),90+5*s,250-1.8*(m-m*(s-a)/T),red,2,0.5);
+}
+line(x,250-1.8*m,z,250-1.8*p,gold,4);
+line(x,250-1.8*m,z,250-1.8*m,gold,2);
+arrow(z,250-1.8*m,z,250-1.8*p,gold,2);
+dot(x,250-1.8*m,4,blue);
+dot(z,250-1.8*n,4,blue);
+mark((x+z)/2,250-1.8*m-24,"Δt",ink);
+meter("时间格",h,1,"毫秒",gold);
+meter("起点斜率",-m/T,2,"安培每米每毫秒",blue);

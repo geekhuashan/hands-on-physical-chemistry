@@ -1,0 +1,31 @@
+路短一半，直线为何更陡？
+推进对比时间
+两份都从100毫升开始，图上两点共用时刻t，高度表示V与V₀的比值，V是累计排液体积。半程每秒排出的体积是全程的两倍，再除以相同的V₀，每秒增加的份额也翻倍。20秒时，紫点是蓝点的两倍高。
+===画面===
+const seconds = 20*t
+const volume0 = 1e-4
+const rate = 0.001*5e-8
+const share = rate*seconds/volume0
+const halfShare = 2*share
+const x = 108+410*seconds/20
+const y = 240-82*share/0.00001
+const yHalf = 240-82*halfShare/0.00001
+dash(108,76,518,76,faint,2)
+dash(108,158,518,158,faint,2)
+dash(313,76,313,240,faint,2)
+dash(518,76,518,240,faint,2)
+arrow(108,240,568,240,muted,2)
+arrow(108,240,108,55,muted,2)
+line(108,240,518,158,blue,3)
+line(108,240,518,76,violet,3)
+dash(x,yHalf,x,240,gold,2)
+dash(108,y,x,y,blue,1,0.55)
+dash(108,yHalf,x,yHalf,violet,1,0.55)
+ring(x,yHalf,8,violet,2)
+dot(x,y,4,blue)
+mark(105,31,"V/V₀",ink)
+mark(580,240,"t",ink)
+mark(552,76,"½L",violet)
+mark(546,158,"L",blue)
+meter("全程份额",100*share,4,"%",blue)
+meter("半程份额",100*halfShare,4,"%",violet)

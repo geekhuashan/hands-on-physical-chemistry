@@ -1,0 +1,31 @@
+半径多一点，平衡速度怎么变？
+改变假设半径
+另取不同半径的理想油珠作示意，金线是r，两支等长箭头表示匀速时的力平衡。r从45增到55微米，净浮力按r³长，阻力中的r先约去一个，速度便按r²长，从每秒0.441增到0.659毫米。
+===画面===
+const radius = lerp(45,55,t)
+const metres = radius/1000000
+const force = 4*pi*pow(metres,3)*100*9.8/3
+const speed = force/(6*pi*0.001*metres)
+const r = 0.86*radius
+const length = 51*pow(radius/55,3)
+box(85,32,470,235,aqua,0.05,10)
+line(85,32,85,267,muted,1.5,0.55)
+line(555,32,555,267,muted,1.5,0.55)
+line(85,267,555,267,muted,1.5,0.55)
+dot(305,150,r,blue,0.12)
+oval(305-r*0.23,150-r*0.28,r*0.55,r*0.69,blue,0.08)
+ring(305,150,r,blue,2)
+arc(305,150,r*0.84,3.62,4.67,blue,2.5,0.4)
+arrow(305,140-r,305,140-r-length,aqua,4)
+arrow(305,160+r,305,160+r+length,red,4)
+line(305,150,305+r,150,gold,3)
+dot(305,150,3,ink)
+dot(305+r,150,3,gold)
+line(371,163,305+r*0.65,150,gold,1.2)
+mark(391,176,"r",ink)
+mark(361,72,"F↑",aqua)
+mark(361,231,"F↓",red)
+arrow(466,197,466,197-62*pow(radius/55,2),gold,3)
+mark(494,165,"v",ink)
+meter("假设半径",radius,1,"μm",gold)
+meter("平衡速度",speed*1000,3,"mm/s",blue)

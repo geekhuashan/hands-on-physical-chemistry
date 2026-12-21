@@ -1,0 +1,30 @@
+除以温度后，为什么平了？
+升高温度
+两种液体各一摩尔，温度从300升到400开尔文。矩形宽度代表温度，面积代表混合自由能降幅。面积除以宽度得到恒定的高度，等于混合熵。添上负号才是混合自由能除以温度的读数。
+===画面===
+const temperature = 300 + 100 * t
+const entropy = 2 * 8.314 * log(2)
+const left = 93
+const top = 71
+const width = 1.22 * temperature
+const height = 9 * entropy
+const bottom = top + height
+const right = left + width
+const initial = left + 1.22 * 300
+box(left,top,width,height,blue,0.16)
+box(initial,top,right - initial,height,gold,0.22)
+frame(left,top,width,height,blue,2)
+dash(initial,top,initial,bottom,muted,1.5,0.8)
+dash(right,top,597,top,muted,1.5,0.75)
+dash(right,bottom,597,bottom,muted,1.5,0.75)
+line(71,top,71,bottom,blue,2)
+line(65,top,77,top,blue,2)
+line(65,bottom,77,bottom,blue,2)
+line(left,199,right,199,gold,2)
+line(left,191,left,207,gold,2)
+line(right,191,right,207,gold,2)
+mark(44,123,"ΔS",ink)
+mark(left + width / 2,225,"T",ink)
+mark(left + width / 2,123,"−ΔG",ink)
+meter("温度",temperature,1,"K",gold)
+meter("自由能除温",-entropy,3,"J/K",blue)

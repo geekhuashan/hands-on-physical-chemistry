@@ -1,0 +1,33 @@
+活塞多走一点，电功少多少？
+抬高活塞
+示意中，盒内少了128焦耳内能，红箭头表示向外放热18焦耳。灰虚线到金色活塞的距离越大，恒定外压下的pΔV就越大。砝码多拿走10焦耳，沿蓝线送出的电功就少10焦耳。
+===画面===
+const work=20*t
+const electric=128-18-work
+const y=170-75*t
+frame(121,172,194,82,aqua,3,1,8)
+box(153,y,130,212-y,blue,0.12)
+line(153,72,153,216,ink,3)
+line(283,72,283,216,ink,3)
+line(153,216,283,216,ink,3)
+dash(157,170,340,170,muted,1)
+box(151,y-4,134,8,gold,1,2)
+box(193,y-24,50,20,muted,0.84,3)
+box(203,y-34,30,10,muted,1,2)
+arrow(265,y-54,265,y-13,muted,2)
+mark(287,y-51,"p",ink)
+line(322,y,341,y,gold,2)
+line(332,y,332,170,gold,2)
+mark(375,(y+170)/2,"ΔV",ink)
+arrow(147,202,77,202,red,3)
+mark(53,202,"Q",red)
+mark(218,196,"ΔU",ink)
+line(283,216,443,216,blue,3)
+line(443,216,443,130,blue,3)
+arrow(443,130,529,130,blue,2+electric/30)
+ring(552,130,22,ink,2)
+line(543,138,561,122,gold,2+electric/50)
+line(543,122,561,138,gold,2+electric/50)
+mark(485,98,"Wₑₒ",blue)
+meter("活塞功",work,1,"J",gold)
+meter("输出电功",electric,1,"J",blue)

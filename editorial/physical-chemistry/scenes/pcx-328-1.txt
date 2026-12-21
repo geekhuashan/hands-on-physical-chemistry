@@ -1,0 +1,37 @@
+同宽的窗口为何越远越难碰中？
+右移蓝色窗口
+灰窗守在x＝0，蓝窗等宽，沿轴滑到x＝5纳米。竖线顶端的高度是Q/C，从约0.99降到0.69。两个窗口一样窄，蓝窗下涂出的面积变小，对应的末端排法权重也随之变小。
+===画面===
+const x = 1+4*t
+const qRatio = exp(-3*x*x/200)
+const origin = 296
+const scale = 51
+const base = 246
+const height = 162
+const half = 0.18
+const center = origin+scale*x
+dash(36,84,606,84,faint,1.5)
+arrow(36,base,607,base,muted,2)
+arrow(origin,base,origin,48,muted,2)
+for(let i=0;i<88;i++){
+const u = -5+11*i/88
+const v = -5+11*(i+1)/88
+line(origin+scale*u,base-height*exp(-3*u*u/200),origin+scale*v,base-height*exp(-3*v*v/200),ink,2)
+}
+for(let i=0;i<12;i++){
+const offset = -half+2*half*(i+0.5)/12
+const refHeight = height*exp(-3*offset*offset/200)
+const u = x+offset
+const movingHeight = height*exp(-3*u*u/200)
+line(origin+scale*offset,base-1,origin+scale*offset,base-refHeight,muted,1.7,0.38)
+line(origin+scale*u,base-1,origin+scale*u,base-movingHeight,blue,1.7,0.65)
+}
+line(center,base,center,base-height*qRatio,blue,1.5)
+dot(center,base-height*qRatio,4,gold)
+line(origin-scale*half,base,origin+scale*half,base,muted,5)
+line(center-scale*half,base,center+scale*half,base,blue,5)
+mark(250,43,"Q/C",ink)
+mark(origin,266,"0",ink)
+mark(596,266,"x",ink)
+meter("伸长",x,2,"nm",blue)
+meter("相对权重",qRatio,2,"1",blue)

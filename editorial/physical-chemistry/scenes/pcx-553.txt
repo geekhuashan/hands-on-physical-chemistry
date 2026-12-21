@@ -1,0 +1,78 @@
+同样一升水，缸和盘管谁先褪得更淡？
+每分钟1升
+每分钟2升
+看进出水|看红水从左侧进入，上方小缸边搅边流，缸内浓度的变化由流入、流出和褪色三笔账决定。|V\frac{dc}{dt}=q(c_0-c)-kVc
+算小缸|每调一次流量都等小缸颜色稳定，反应耗掉的量恰由进出差额补上，蓝线给出缸口剩余比例。|\frac{c}{c_0}=\frac{1}{1+kV/q}
+比盘管|沿下方弯管跟着亮点走，每团水都走满同样久，青线按指数下降，与蓝线同列的点就是出口对比。|\frac{C_{\mathrm{out}}}{c_0}=e^{-kV/q}
+示意假设缸内瞬时混匀、管内理想平推，滑动时每个读数均为稳态，每分钟一升时管口约为每升三点六八毫克。
+搅拌缸与盘管
+停留时间与余量
+拧大两路流量
+===画面===
+const end = k==0 ? 1 : 0.5, progress = ease(t,0,0.94), residence = lerp(1.5,end,progress);
+const tank = 1/(1+residence), tube = exp(-residence), phase = 5*t+2*t*t*(2-end);
+const gx = 378, gy = 249, gw = 222, gh = 197, px = gx+gw*residence/2;
+const yt = gy-gh*tank, yp = gy-gh*tube;
+box(79,69,141,89,blue,0.1,15);
+box(81,91,137,65,red,0.58*tank,12);
+line(83,91,216,91,red,2,0.55);
+frame(79,69,141,89,ink,2,15);
+box(130,32,39,23,blue,0.4,5);
+frame(130,32,39,23,muted,2,5);
+line(149,55,149,125,ink,3);
+oval(149,126,26,5+3*abs(sin(phase*2*pi)),muted,0.85);
+line(149-24*cos(phase*2*pi),126-7*sin(phase*2*pi),149+24*cos(phase*2*pi),126+7*sin(phase*2*pi),ink,3);
+for(let i=0;i<12;i++){
+const a = i*pi/6+phase*pi, radius = 18+8*(i%4);
+dot(149+radius*cos(a),119+0.45*radius*sin(a),2,red,0.88*tank);
+}
+for(let i=0;i<4;i++){
+line(201,94+13*i,211,94+13*i,muted,1,0.75);
+}
+line(33,76,79,76,muted,12);
+arrow(34,76,103,76,red,3);
+line(220,117,258,117,muted,12);
+line(258,117,258,135,muted,12);
+line(220,117,258,117,red,4,tank);
+line(258,117,258,135,red,4,tank);
+const drip = phase-floor(phase);
+dot(258,143+21*drip,3.5,red,0.25+0.75*tank);
+line(44,189,226,189,muted,16);
+arc(226,222,33,-pi/2,pi/2,muted,16);
+line(226,255,44,255,muted,16);
+line(44,189,226,189,faint,11);
+arc(226,222,33,-pi/2,pi/2,faint,11);
+line(226,255,44,255,faint,11);
+const run = 182, bend = 33*pi, length = 2*run+bend;
+for(let i=0;i<36;i++){
+const f = (i+phase-floor(phase))/36, s = f*length, a = (s-run)/33-pi/2;
+const x = s<run ? 44+s : s<run+bend ? 226+33*cos(a) : 226-(s-run-bend);
+const y = s<run ? 189 : s<run+bend ? 222+33*sin(a) : 255;
+dot(x,y,i%9==0 ? 3.8 : 2.6,i%9==0 ? gold : red,0.16+0.84*exp(-residence*f));
+}
+arrow(24,189,42,189,red,3);
+arrow(44,255,24,255,red,3,0.2+0.8*tube);
+for(let i=0;i<4;i++){
+line(gx,gy-gh*(i+1)/4,gx+gw,gy-gh*(i+1)/4,faint,1,0.6);
+line(gx+gw*(i+1)/4,gy-gh,gx+gw*(i+1)/4,gy,faint,1,0.6);
+}
+arrow(gx,gy,gx,40,muted,2);
+arrow(gx,gy,612,gy,muted,2);
+mark(355,43,"R",ink);
+mark(606,273,"τ",ink);
+dash(gx+gw,gy,gx+gw,gy-gh/3,muted,1,0.8);
+ring(gx+gw,gy-gh/3,5,blue,1.5,0.8);
+ring(gx+gw,gy-gh*exp(-2),5,aqua,1.5,0.8);
+for(let i=0;i<64;i++){
+const a = 2*i/64, b = 2*(i+1)/64, x1 = gx+gw*a/2, x2 = gx+gw*b/2;
+const thick = b>=residence ? 3.5 : 2;
+line(x1,gy-gh/(1+a),x2,gy-gh/(1+b),blue,thick);
+line(x1,gy-gh*exp(-a),x2,gy-gh*exp(-b),aqua,thick);
+}
+dash(px,gy,px,yt,gold,1,0.8);
+dash(gx,yt,px,yt,blue,1,0.7);
+dash(gx,yp,px,yp,aqua,1,0.7);
+dot(px,yt,5,gold);
+dot(px,yp,5,gold);
+meter("缸口浓度",10*tank,2,"mg/L",blue);
+meter("管口浓度",10*tube,2,"mg/L",aqua);

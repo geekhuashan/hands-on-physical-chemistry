@@ -1,0 +1,32 @@
+为什么面积会带负号？
+延长观察时间
+高损失局的λ恒为每秒−0.2，红矩形始终在零线下。拖到5秒，宽乘带符号的高就得−1。每个窄片都按起始浓度折算相对变化，这些变化累加起来就是浓度比的自然对数。
+===画面===
+const time=5*t
+const rate=-0.2
+const x0=100
+const y0=95
+const sx=86
+const sy=600
+const x=x0+sx*time
+const y=y0-sy*rate
+dash(100,215,550,215,faint,2)
+dash(530,95,530,231,faint,2)
+if(time>0){
+box(x0,y0,x-x0,y-y0,red,0.17)
+line(x0,y,x,y,red,3)
+}
+arrow(100,95,578,95,muted,2)
+arrow(100,249,100,35,muted,2)
+line(94,y,106,y,muted,2)
+line(530,90,530,100,muted,2)
+line(x,95,x,y,red,2,0.75)
+dot(x,95,6,gold)
+dot(x,y,5,red)
+mark(67,45,"λ",ink)
+mark(72,95,"0",muted)
+mark(72,215,"λ",red)
+mark(530,64,"5",muted)
+mark(602,95,"s",ink)
+meter("经过时间",time,2,"s",blue)
+meter("带符号面积",rate*time,2,"1",blue)

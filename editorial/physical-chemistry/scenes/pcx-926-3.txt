@@ -1,0 +1,35 @@
+吸引添的份，够补重叠扣的吗？
+添上吸引权重
+示意把位置组合分成十六份，八块蓝片各算1，右下四个红叉各算0。右上四块青片的权重从1升至2，金色上层便各添一份。新增四份恰好补回硬核扣掉的四份，总和除以十六就从0.75回到1。
+===画面===
+const h=35*t;
+const w=1+t;
+for(let i=0;i<16;i++){
+const col=i-4*floor(i/4);
+const row=floor(i/4);
+const x=110+106*col;
+const y=88+43*row;
+if(col<2){
+box(x,y,98,35,blue,0.2,3);
+frame(x,y,98,35,blue,2,1,3);
+}
+if(col>=2&&row<2){
+box(x,y,98,35,aqua,0.2,3);
+frame(x,y,98,35,aqua,2,1,3);
+line(x,y,x,y-h,gold,2);
+line(x+98,y,x+98,y-h,gold,2);
+line(x+98,y+35,x+98,y+35-h,gold,2);
+box(x,y-h,98,35,gold,0.45*t,3);
+frame(x,y-h,98,35,gold,2,t,3);
+}
+if(col>=2&&row>=2){
+frame(x,y,98,35,muted,1,0.6,3);
+line(x+39,y+9,x+59,y+26,red,2);
+line(x+59,y+9,x+39,y+26,red,2);
+}
+}
+mark(153,64,"1",blue);
+mark(462,29,"w",gold);
+mark(568,217,"0",red);
+meter("吸引权重",w,2,"",gold)
+meter("平均权重",0.5+0.25*w,2,"",blue)

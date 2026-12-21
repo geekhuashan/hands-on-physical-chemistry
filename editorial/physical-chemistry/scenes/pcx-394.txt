@@ -1,0 +1,82 @@
+靠近钠离子时，氯离子会多几倍？
+电势10毫伏
+电势20毫伏
+盐水取样|沿金色箭头向中心钠离子移动取样球壳，用远处同体积盐水作参照，电势从零升起。|\Delta\epsilon_i=q_i\psi(r)
+热平衡计数|沿右图向右读，青绿氯离子的势能降低，平均密度升高，紫色钠离子的平均密度下降。|n_i/n_i^0=e^{-\Delta\epsilon_i/(k_{\mathrm B}T)}
+两数相除|在金色竖线处取青绿曲线的高度除以紫色曲线的高度，电势翻倍时密度比约变成原来的平方。|n_-/n_+=e^{2e\psi/(k_{\mathrm B}T)}
+假设稀盐水处于298开尔文热平衡，杯中球壳与粒子为示意，正电势到10毫伏时氯离子密度约为钠离子的2.18倍。
+盐水中的球壳
+相对数密度
+向钠离子取样
+===画面===
+const u=ease(t,0,0.93), outer=89, inner=31, radius=lerp(outer,inner,u);
+const peak=k===0?10:20, potential=peak*(outer-radius)*inner/(radius*(outer-inner));
+const z=potential/25.7, chloride=exp(z), sodium=exp(-z);
+const cx=157, cy=155, x0=380, y0=248, span=218, scale=85, x=x0+span*potential/20;
+const yc=y0-scale*chloride, ys=y0-scale*sodium, base=y0-scale;
+box(0,0,640,300,faint);
+line(321,22,321,278,faint,1,0.55);
+box(46,87,222,174,blue,0.12,23);
+oval(157,88,110,12,blue,0.18);
+line(46,88,268,88,aqua,1.4,0.5);
+line(39,57,46,233,muted,2.6);
+line(275,57,268,233,muted,2.6);
+arc(73,233,27,pi/2,pi,muted,2.6);
+arc(241,233,27,0,pi/2,muted,2.6);
+line(73,260,241,260,muted,2.6);
+oval(157,56,118,11,muted,0.23);
+line(39,56,275,56,muted,1.8,0.8);
+for(let i=0;i<7;i++){
+const yy=103+i*18, tick=i===0?14:8;
+line(249-tick,yy,249,yy,muted,1,0.54);
+}
+ring(cx,cy,outer+3,muted,1,0.53);
+ring(cx,cy,outer-3,muted,1,0.38);
+for(let i=0;i<24;i++){
+const negative=i<12, j=negative?i:i-12, phase=j*2.39996+(negative?0:0.93);
+const drift=phase+0.18*sin(t*13+j*1.73), rr=25+j*5.7+7*sin(t*23+j*2.41+(negative?0:1.2));
+const px=cx+rr*cos(drift), py=cy+rr*sin(drift), hue=negative?aqua:violet;
+const near=1-clip(abs(rr-radius)/13);
+dot(px,py,4.3,hue,0.27+0.65*near);
+line(px-2,py,px+2,py,ink,1,0.34+0.55*near);
+if(!negative){
+line(px,py-2,px,py+2,ink,1,0.34+0.55*near);
+}
+}
+ring(cx,cy,radius+3,gold,1.4,0.9);
+ring(cx,cy,radius-3,gold,1,0.52);
+const angle=0.69, ax=cos(angle), ay=sin(angle);
+dash(cx+17*ax,cy+17*ay,cx+outer*ax,cy+outer*ay,muted,1,0.66);
+if(outer-radius>10){
+arrow(cx+outer*ax,cy+outer*ay,cx+radius*ax,cy+radius*ay,gold,1.8,0.78);
+}
+dot(cx+radius*ax,cy+radius*ay,4,gold);
+dot(cx,cy,19,blue,0.18);
+dot(cx,cy,12,blue);
+line(cx-5,cy,cx+5,cy,ink,1.8);
+line(cx,cy-5,cx,cy+5,ink,1.8);
+for(let i=0;i<5;i++){
+const yy=y0-i*scale/2;
+line(x0,yy,598,yy,faint,1,0.6);
+}
+arrow(x0,y0,610,y0,muted,1.5);
+arrow(x0,y0,x0,48,muted,1.5);
+mark(365,38,"n/n₀",ink);
+mark(604,269,"ψ",ink);
+dash(x0,base,598,base,muted,1.2,0.65);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48, f=20/25.7;
+line(x0+span*a,y0-scale*exp(f*a),x0+span*b,y0-scale*exp(f*b),aqua,1.5,0.24);
+line(x0+span*a,y0-scale*exp(-f*a),x0+span*b,y0-scale*exp(-f*b),violet,1.5,0.24);
+line(x0+(x-x0)*a,y0-scale*exp(z*a),x0+(x-x0)*b,y0-scale*exp(z*b),aqua,2.6);
+line(x0+(x-x0)*a,y0-scale*exp(-z*a),x0+(x-x0)*b,y0-scale*exp(-z*b),violet,2.6);
+}
+dash(x,yc,x,y0,gold,1,0.65);
+dash(x0,yc,x,yc,aqua,1,0.45);
+dash(x0,ys,x,ys,violet,1,0.45);
+ring(x0,base,4,ink,1.2,0.78);
+dot(x,yc,4.5,aqua);
+dot(x,ys,4.5,violet);
+dot(x,y0,3.2,gold);
+meter("取样电势",potential,2,"mV",blue);
+meter("氯钠密度比",chloride/sodium,2,"倍",blue);

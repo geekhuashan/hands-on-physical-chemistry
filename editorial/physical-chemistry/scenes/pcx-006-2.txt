@@ -1,0 +1,41 @@
+跑快一倍，推力为何变四倍？
+加快往返速度
+沿用示意方盒，金箭越长，每次交给右壁的 Iₓ 越大。下排从第一次撞壁起计时，蓝印之间就是 τ。速率加倍时，同样四秒内，起点之后的撞击从两次变四次，每次冲量也加倍，所以平均力 F̄ₓ 变成四倍。
+===画面===
+const L=1
+const m=1
+const speed=1+t
+const tau=2*L/speed
+const impulse=2*m*speed
+const force=impulse/tau
+const trips=4/tau
+const phase=trips-floor(trips)
+const x=555-450*(1-abs(2*phase-1))
+const direction=phase<0.5?-1:1
+const spacing=444*tau/4
+const end=98+spacing
+frame(93,51,474,105,blue,2,4)
+box(555,52,11,103,blue,0.20)
+line(105,65,105,141,muted,2)
+dash(105,103,555,103,muted,1,0.65)
+arrow(x,103,x+direction*26*speed,103,gold,3)
+dot(x,103,8,gold)
+line(105,134,555,134,muted,1)
+mark(330,176,"L",ink)
+line(98,248,542,248,muted,2)
+for(let i=0;i<5;i++){
+const hit=98+i*spacing
+if(hit<=542){
+line(hit,248,hit,248-10*impulse,blue,4)
+dot(hit,248-10*impulse,4,blue)
+}
+}
+dash(98,199,end,199,muted,1)
+line(98,194,98,204,muted,1)
+line(end,194,end,204,muted,1)
+mark((98+end)/2,183,"τ",ink)
+mark(107,272,"0",muted)
+mark(542,272,"4",muted)
+mark(573,248,"t",muted)
+meter("往返时间",tau,2,"s",blue)
+meter("平均推力",force,2,"N",blue)

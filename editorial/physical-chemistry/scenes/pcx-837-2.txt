@@ -1,0 +1,34 @@
+固定两横坐标，谁还在变？
+沿竖线移动
+箱子三边各一纳米，三个方向各有一个半波。蓝点和青点标出两个横坐标的中点，横向因子保持固定。金点从半高移到顶板，竖直因子Z从峰值降到零，波函数ψ也随之降到零。
+===画面===
+const u=(1+t)/2
+const z=sqrt(2)*(u==1?0:sin(pi*u))
+const y=240-158*u
+box(126,56,286,158,faint,0.2)
+frame(126,56,286,158,muted,2)
+line(126,214,228,266,muted,2)
+line(412,214,514,266,muted,2)
+line(412,56,514,108,muted,2)
+line(126,56,228,108,muted,2)
+frame(228,108,286,158,muted,2)
+line(126,214,412,214,blue,4)
+line(412,214,514,266,aqua,4)
+dash(269,214,320,240,blue,2)
+dash(463,240,320,240,aqua,2)
+dash(320,240,320,82,muted,2)
+for(let i=0;i<32;i++){
+const a=i/32
+const b=(i+1)/32
+line(320+62*sin(pi*a),240-158*a,320+62*sin(pi*b),240-158*b,gold,3)
+}
+dot(269,214,6,blue)
+dot(463,240,6,aqua)
+line(320,y,320+62*z/sqrt(2),y,gold,2)
+dot(320,y,5,ink)
+dot(320+62*z/sqrt(2),y,6,gold)
+mark(275,190,"X",blue)
+mark(541,225,"Y",aqua)
+mark(439,143,"Z",gold)
+meter("竖直因子",z,2,"nm⁻¹ᐟ²",gold)
+meter("波函数",2*z,2,"nm⁻³ᐟ²",ink)

@@ -1,0 +1,37 @@
+两种离子都跑快一倍呢？
+同比放大扩散
+上方两道括线从同一点量出D₊和D₋。下方把它们首尾相接，金色短段是差，整条是和。翻倍时，差从0.70变成1.40，和也翻倍，金色所占比例照旧。浓度比仍是10，Eⱼ就保持约12.3毫伏。
+===画面===
+const s=1+t
+const dp=1.33*s
+const dm=2.03*s
+const d=dm-dp
+const sum=dp+dm
+const ej=1000*8.314*298/96485*d/sum*log(10)
+const x=320-72*sum/2
+const p=x+72*dp
+const m=x+72*dm
+const b=x+144*dp
+const r=x+72*sum
+line(x,75,p,75,blue,2)
+line(x,69,x,81,blue,2)
+line(p,69,p,81,blue,2)
+line(x,113,m,113,violet,2)
+line(x,107,x,119,violet,2)
+line(m,107,m,119,violet,2)
+mark((x+p)/2,49,"D₊",blue)
+mark((x+m)/2,140,"D₋",violet)
+dash(x,121,x,168,muted,1)
+box(x,169,p-x,42,blue,0.26)
+box(p,169,b-p,42,violet,0.26)
+box(b,169,r-b,42,gold,0.72)
+frame(x,169,r-x,42,ink,1.5)
+line(p,169,p,211,ink,1)
+line(b,169,b,211,ink,1)
+mark((b+r)/2,148,"Δ",ink)
+line(x,232,r,232,muted,2)
+line(x,224,x,232,muted,2)
+line(r,224,r,232,muted,2)
+mark(320,258,"Σ",ink)
+meter("扩散系数差",d,2,"10⁻⁹ m²/s",gold)
+meter("液接电势",ej,1,"mV",blue)

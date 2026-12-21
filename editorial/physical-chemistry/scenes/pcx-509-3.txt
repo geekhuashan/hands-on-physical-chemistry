@@ -1,0 +1,36 @@
+电流乘时间为什么是电荷？
+拉长供电时间
+蓝色长方形的高度是固定的电流 I，金色竖边标出已经过的时间 t。拖到半小时，宽度是 1800 秒，乘每秒 0.0010 库仑，面积就代表 1.8 库仑。继续拖满一小时，高度照旧，宽度翻倍，电荷也翻倍。
+===画面===
+const seconds=3600*t
+const current=0.001
+const charge=current*seconds
+const left=111
+const bottom=237
+const top=105
+const span=431
+const edge=left+span*t
+dash(left,top,left+span,top,muted,1)
+dash(left+span,top,left+span,bottom,muted,1)
+for(let i=0;i<12;i++){
+const x=left+span*i/12
+const w=max(0,min(span/12,edge-x))
+if(w>0){
+box(x,top,w,bottom-top,blue,0.19)
+line(x,top,x,bottom,blue,1,0.55)
+}
+}
+arrow(left,bottom,586,bottom,muted,2)
+arrow(left,bottom,left,51,muted,2)
+line(left-5,top,left+5,top,muted,2)
+line(left+span/2,bottom-5,left+span/2,bottom+5,muted,2)
+line(left+span,bottom-5,left+span,bottom+5,muted,2)
+line(left,top,edge,top,blue,3)
+line(edge,top,edge,bottom,gold,3)
+dot(edge,top,5,gold)
+dot(edge,bottom,5,gold)
+mark(83,58,"I",muted)
+mark(601,238,"t",muted)
+mark(edge,266,"t",gold)
+meter("供电时间",seconds,0,"秒",gold)
+meter("累计电荷",charge,2,"库仑",blue)

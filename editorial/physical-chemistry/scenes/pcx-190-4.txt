@@ -1,0 +1,36 @@
+为什么一口气用油只剩四分之一？
+推进一次萃取
+三十毫升油乘以分配比十，等效为三个青格。每对对应圆点的总面积代表一毫克香味，圆点面积在青格和金格之间此消彼长。到平衡时，三个金格合计带走六毫克，青格留下两毫克，是初始八毫克的四分之一。
+===画面===
+const a = ease(t,0,1)
+const mw = 8-6*a
+const mo = 6*a
+box(70,48,125,186,aqua,0.20)
+box(195,48,375,186,gold,0.24)
+frame(70,48,500,186,ink,2,1,8)
+line(195,48,195,234,muted,2)
+dash(320,52,320,230,gold,2)
+dash(445,52,445,230,gold,2)
+mark(132.5,261,"V_w",ink)
+mark(382.5,261,"DVₒ",ink)
+dot(89,99,9,aqua)
+dot(89,183,9,aqua)
+for(let i=0;i<6;i++){
+const row = floor(i/3)
+const col = i-3*row
+const xs = 118+29*col
+const xe = 257.5+125*col
+const y = 99+84*row
+const c = col==0 ? blue : col==1 ? violet : ink
+if(a<1){
+dot(xs,y,9*sqrt(1-a),c)
+}
+if(a>0){
+dot(xe,y,9*sqrt(a),c)
+}
+if(i==0){
+arrow(xs+13,y-21,lerp(xs+29,xe-13,0.15+0.85*a),y-21,gold,2)
+}
+}
+meter("水中份额",100*mw/8,1,"%",blue)
+meter("油层质量",mo,2,"mg",gold)

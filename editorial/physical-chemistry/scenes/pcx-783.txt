@@ -1,0 +1,77 @@
+一勺粉的包层增厚会稠多少？
+薄层20纳米
+厚层50纳米
+杯中颗粒|拖动滑条看杯里每粒粉的青色外圈同时扩张，深蓝粉核的大小和颗粒数保持固定。|a_h=a_c+\delta
+体积放大|沿放大颗粒的金色半径看外圈长到哪里，再用半径之比的立方换算有效体积分数。|\phi_h=\phi_c(a_h/a_c)^3
+黏度增量|右边金点随包层增厚沿曲线上移，向左投影的高度对应扣掉液相背景后的黏度增量。|\eta_r-1\approx\frac52\phi_h
+假设粉核半径为100纳米且占杯中体积的0.5%，杯中颗粒为示意，厚层终点的相对黏度增量约为4.22%。
+悬浮液剖面
+黏度增量曲线
+增厚随行层
+===画面===
+const thickness=k===0?20:50, u=ease(t,0,0.93), ah=100+thickness*u, ratio=ah/100;
+const phi=0.005*pow(ratio,3), gain=250*phi, cx=227, cy=151, core=36, shell=core*ratio;
+const gx=380, gy=248, xs=220, ys=43, px=gx+xs*(ratio-1)/0.5, py=gy-ys*gain;
+const startY=gy-ys*1.25, thinX=gx+xs*0.4, thinY=gy-ys*2.16, endX=k===0?thinX:gx+xs, endY=k===0?thinY:gy-ys*4.21875;
+box(0,0,640,300,faint);
+line(321,30,321,270,faint,1,0.7);
+box(37,56,112,195,faint,0.28,13);
+box(43,91,100,153,blue,0.15,8);
+line(43,91,143,91,aqua,2,0.65);
+oval(93,91,50,4,aqua,0.12);
+frame(37,56,112,195,muted,2,13);
+oval(93,57,57,7,muted,0.32);
+oval(93,57,53,4,faint);
+for(let i=0;i<7;i++){
+const yy=78+22*i;
+line(38,yy,45+(i%2)*5,yy,muted,1,0.8);
+}
+for(let i=0;i<12;i++){
+const row=floor(i/3), col=i%3, x=65+29*col+3*sin(row*2+col), y=111+36*row+3*cos(col*2+row), r=5.5*ratio;
+dot(x,y,r,aqua,0.22);
+ring(x,y,r,aqua,1,0.8);
+dot(x,y,5.5,blue,0.94);
+}
+const pickX=65+58+3*sin(4), pickY=147+3*cos(5);
+ring(pickX,pickY,11,ink,1,0.8);
+line(pickX+11,pickY-3,174,99,muted,1,0.55);
+line(pickX+11,pickY+3,174,203,muted,1,0.55);
+dot(cx,cy,64,faint);
+ring(cx,cy,64,muted,1,0.7);
+dot(cx,cy,shell,aqua,0.19);
+ring(cx,cy,shell,aqua,2,0.95);
+dot(cx,cy,core,blue,0.65);
+oval(cx-9,cy-11,16,10,ink,0.10);
+ring(cx,cy,core,blue,1.5,1);
+dash(cx-core,cy,cx+core,cy,ink,1,0.42);
+line(cx,cy,cx+core*cos(-0.7),cy+core*sin(-0.7),ink,1.5,0.85);
+arrow(cx,cy,cx+shell*cos(0.62),cy+shell*sin(0.62),gold,2);
+dot(cx,cy,3,ink);
+mark(257,214,"aₕ",aqua);
+for(let i=0;i<5;i++){
+const yy=gy-ys*i;
+line(gx,yy,603,yy,faint,1,0.65);
+}
+for(let i=0;i<6;i++){
+const xx=gx+xs*i/5;
+line(xx,45,xx,gy,faint,1,0.65);
+}
+arrow(gx,gy,615,gy,muted,2);
+arrow(gx,gy,gx,42,muted,2);
+mark(363,43,"Δηᵣ",ink);
+mark(604,269,"aₕ",ink);
+for(let i=0;i<36;i++){
+const f0=i/36, f1=(i+1)/36, q0=f0*0.5, q1=f1*0.5;
+line(gx+xs*f0,gy-ys*1.25*pow(1+q0,3),gx+xs*f1,gy-ys*1.25*pow(1+q1,3),blue,2,0.52);
+const p0=min(ratio-1,q0), p1=min(ratio-1,q1);
+if(p1>p0){
+line(gx+xs*p0/0.5,gy-ys*1.25*pow(1+p0,3),gx+xs*p1/0.5,gy-ys*1.25*pow(1+p1,3),aqua,3);
+}
+}
+ring(gx,startY,4,ink,1.5);
+ring(endX,endY,7,ink,1.4,0.65);
+dash(gx,py,px,py,gold,1.5,0.73);
+dash(px,py,px,gy,gold,1.5,0.73);
+dot(px,py,5,gold);
+meter("水动半径",ah,1,"nm",blue);
+meter("黏度增量",gain,2,"%",gold);

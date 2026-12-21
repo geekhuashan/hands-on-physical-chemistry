@@ -1,0 +1,67 @@
+能量差缩小后，同一态平均住几个原子？
+终点占据100
+终点占据10
+同住一态|把蓝色碟面看成一个最低单粒子态，聚在碟里的亮点表示同一态可以被重复占据。|\bar n_0=n_0/g_0
+缩小能隙|沿右图看金点向左上方移动，能量差缩小时，指数渐近于一，减一后的分母随之变小。|e^{\Delta/(k_BT)}-1
+读出占据|把右图金点的高度和左碟亮点对照，取分母的倒数，就能读出最低态的平均粒子数。|\bar n_0=(e^{\Delta/(k_BT)}-1)^{-1}
+假设理想玻色气体恒温一百纳开尔文，最低态能量取零，平均占据为十时能量差约为一点三二乘十的负三十一次方焦耳。
+最低态小碟
+能隙与占据
+调高化学势
+===画面===
+const u=ease(t,0,0.93), target=k===0?100:10;
+const n=exp(log(target)*u), d=log(1+1/n);
+const dMin=log(1.01), dMax=log(2), span=log(dMax/dMin);
+const gx=391, gy=245, gw=210, gh=194;
+const x=gx+gw*log(d/dMin)/span, y=gy-gh*n/100;
+const yStart=gy-gh/100;
+box(0,0,640,300,faint);
+line(320,35,320,265,faint,1,0.7);
+oval(157,221,116,24,faint,0.35);
+oval(157,209,119,46,blue,0.18);
+oval(157,197,119,49,muted,0.68);
+oval(157,186,119,49,blue,0.75);
+oval(157,185,114,45,ink,0.78);
+oval(157,188,110,41,faint);
+oval(157,194,97,32,blue,0.22);
+oval(157,194,90,29,aqua,0.08);
+arc(157,77,15,pi*0.15,pi*0.85,faint,2,0.8);
+ring(157,77,5,blue,2,0.62);
+arrow(157,99,157,132,blue,2,0.65);
+for(let i=0;i<100;i++){
+const r=sqrt(i/99), a=i*pi*(3-sqrt(5));
+const px=157+86*r*cos(a), py=192+27*r*sin(a), fill=clip(n-i);
+dot(px,py,2.6,blue,0.18*fill);
+dot(px,py,1.8,i===0?gold:aqua,fill);
+}
+ring(157,192,5.7,gold,1,0.65);
+line(83,236,231,236,blue,1,0.4);
+for(let i=0;i<5;i++){
+const yy=gy-i*gh/4;
+line(gx,yy,gx+gw,yy,faint,1,0.62);
+}
+for(let i=0;i<5;i++){
+const xx=gx+i*gw/4;
+line(xx,gy,xx,gy-gh,faint,1,0.48);
+}
+arrow(gx,gy,611,gy,muted,2);
+arrow(gx,gy,gx,36,muted,2);
+mark(365,44,"n̄₀",ink);
+mark(608,266,"Δ",ink);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60;
+const da=dMin*exp(span*a), db=dMin*exp(span*b);
+const ya=gy-gh/(100*(exp(da)-1)), yb=gy-gh/(100*(exp(db)-1));
+line(gx+gw*a,ya,gx+gw*b,yb,blue,2,0.66);
+const s=1-(1-log(d/dMin)/span)*a, q=1-(1-log(d/dMin)/span)*b;
+const ds=dMin*exp(span*s), dq=dMin*exp(span*q);
+const ys=gy-gh/(100*(exp(ds)-1)), yq=gy-gh/(100*(exp(dq)-1));
+line(gx+gw*s,ys,gx+gw*q,yq,aqua,3,0.86);
+}
+ring(gx+gw,yStart,5,muted,1.5,0.9);
+dash(gx,y,x,y,gold,1,0.68);
+dash(x,y,x,gy,gold,1,0.68);
+dot(x,y,10,gold,0.16);
+dot(x,y,4.7,gold);
+meter("平均占据",n,2,"",aqua);
+meter("能量差",138.0649*d,2,"10⁻³² J",gold);

@@ -1,0 +1,69 @@
+同样放出百焦耳，哪碗汤让总熵增得多？
+汤温353 K
+汤温303 K
+汤向外放热|顺着碗口上方的箭头看，热量从汤传给空气，汤交出的焦耳数等于空气收到的焦耳数。|q_c=-q_h=q
+两边算熵|在右图同一传热量处比较两点，青点是空气增加的熵，蓝点是汤减少的熵的大小。|\Delta S_c=\frac q{T_c},\ \Delta S_h=-\frac q{T_h}
+相减看方向|沿竖线从蓝点量到青点，间距就是总熵增，拖到百焦耳后切换汤温，比一比间距。|\Delta S=q(1/T_c-1/T_h)
+示意中室温固定在293开尔文，忽略蒸发，假设汤的热容为836焦耳每开尔文，放出百焦耳只降约0.12开尔文。
+汤碗与空气
+两侧熵变
+让汤继续放热
+===画面===
+const th=353-50*k,tc=293,u=ease(t,0,0.94),q=100*u,sc=q/tc,sh=q/th;
+const x0=389,y0=247,w=201,scale=500,px=x0+w*u,cy=y0-scale*sc,hy=y0-scale*sh;
+const flow=(th-tc)/60,spread=22+30*flow,fade=0.2+0.45*flow;
+box(0,0,640,300,faint);
+line(321,28,321,272,faint,1,0.55);
+oval(154,251,113,14,muted,0.15);
+oval(154,246,111,10,blue,0.12);
+line(58,244,249,244,muted,2,0.55);
+box(100,221,108,22,muted,0.7,9);
+box(104,223,100,16,blue,0.25,7);
+oval(154,156,104,18,muted,0.48);
+oval(154,157,99,13,gold,0.36+0.25*flow);
+oval(151,154,79,5,gold,0.38);
+line(50,162,87,216,muted,5);
+line(258,162,221,216,muted,5);
+oval(154,190,80,43,muted,0.82);
+oval(154,184,84,41,blue,0.29);
+box(70,157,168,34,muted,1,9);
+box(73,160,162,29,blue,0.28,7);
+arc(154,150,82,0.43,2.71,ink,2,0.26);
+arc(154,155,70,0.58,2.56,blue,2,0.85);
+oval(154,156,105,13,ink,0.76);
+oval(154,154,100,10,faint);
+oval(154,153,94,7,gold,0.44+0.32*flow);
+arc(131,154,10,0.24,2.87,gold,1,0.84);
+line(239,104,185,147,muted,8);
+line(239,103,183,146,ink,2,0.78);
+oval(179,149,18,6,muted);
+oval(176,148,14,3,ink,0.54);
+for(let i=0;i<3;i++){
+const start=112+32*i,end=start+(i-1)*spread,top=77-11*flow-10*(1-abs(i-1));
+arrow(start,137,end,top,aqua,2,fade);
+const a=clip(2*u-0.17*i),b=clip(2*u-0.17*i-0.78);
+const head=lerp(130,top+7,a),tail=lerp(130,top+7,b);
+line(lerp(start,end,b),tail,lerp(start,end,a),head,gold,2.4,0.82);
+dot(lerp(start,end,a),head,2.8,gold,0.83);
+}
+for(let i=1;i<5;i++){
+line(x0+40*i,45,x0+40*i,y0,faint,1,0.52);
+line(x0,y0-41*i,602,y0-41*i,faint,1,0.52);
+}
+arrow(x0,y0,608,y0,muted,1.6);
+arrow(x0,y0,x0,42,muted,1.6);
+mark(369,39,"|ΔS|",ink);
+mark(609,267,"q",ink);
+line(x0,y0,x0+w,y0-100*scale/tc,aqua,2,0.26);
+line(x0,y0,x0+w,y0-100*scale/th,blue,2,0.40);
+line(x0,y0,px,cy,aqua,2.8);
+line(x0,y0,px,hy,blue,2.8);
+dash(px,y0,px,hy,muted,1,0.64);
+dash(x0,cy,px,cy,aqua,1,0.31);
+dash(x0,hy,px,hy,blue,1,0.4);
+line(px,cy,px,hy,gold,3);
+dot(x0,y0,3,muted);
+dot(px,hy,2.3,blue);
+dot(px,cy,2.3,aqua);
+meter("放热量",q,1,"J",gold);
+meter("总熵增",sc-sh,4,"J/K",gold);

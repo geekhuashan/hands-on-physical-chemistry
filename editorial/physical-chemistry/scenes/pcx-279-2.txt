@@ -1,0 +1,24 @@
+蓝段长了，金段去哪了？
+推进转化
+转化前整条都是金色A，滑块从已转化百分之五开始展示。蓝段占整条的α，金段占1−α。拖到α＝0.75时，蓝段是金段的三倍，若此时达到平衡，K就是3。
+===画面===
+const alpha=0.05+0.85*t
+const cut=70+500*alpha
+box(70,112,500,72,gold,0.73,4)
+box(70,112,cut-70,72,blue,0.82)
+frame(70,112,500,72,ink,2,4)
+line(cut,104,cut,193,ink,2)
+dash(195,114,195,182,faint,1.5)
+dash(320,114,320,182,faint,1.5)
+dash(445,114,445,182,faint,1.5)
+arrow(cut-20,83,cut+20,83,muted,2)
+line(70,212,cut,212,blue,2)
+line(cut,234,570,234,gold,2)
+line(70,205,70,219,blue,2)
+line(cut,205,cut,219,blue,2)
+line(cut,227,cut,241,gold,2)
+line(570,227,570,241,gold,2)
+mark((70+cut)/2,67,"α",blue)
+mark((cut+570)/2,264,"1−α",ink)
+meter("转化份额",alpha,2,"无量纲",blue)
+meter("蓝金比",alpha/(1-alpha),2,"无量纲",gold)

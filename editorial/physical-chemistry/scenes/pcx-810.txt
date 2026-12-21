@@ -1,0 +1,69 @@
+滑过同样四厘米，慢一半会留下多少熵？
+板速 2 cm/s
+板速 1 cm/s
+摊平勺面|金色上板向右滑过糖浆，青色液层越靠近固定下板，向右移动的距离越短。|\dot\gamma=\dot x/h
+算每秒|看上板和下板之间的速度差，板速减半时剪切率和应力都减半，每秒产熵降到四分之一。|\sigma=\eta\dot\gamma^2/T
+比同程|拖到同样四厘米的终点，慢板在右图走到快板两倍的用时，高度却只有一半。|S_{\rm gen}=\sigma V\Delta t
+假设两毫米板缝内的糖浆在三百开尔文下稳定剪切，位移与板缝比例为示意，快板走完四厘米共产熵约二点六七微焦每开尔文。
+平板夹糖浆
+产熵与用时
+平移上板
+===画面===
+const progress=ease(t,0,0.94), speed=k===0?2:1, gap=0.002, volume=0.001*gap, temperature=300, viscosity=2;
+const distance=4*progress, elapsed=distance/speed, shear=speed*0.01/gap, rate=1e6*viscosity*shear*shear*volume/temperature, entropy=rate*elapsed;
+const travel=108*progress, plateX=27+travel, top=96, bottom=220;
+const axisX=394, axisY=240, timeScale=48, entropyScale=67, pointX=axisX+timeScale*elapsed, pointY=axisY-entropyScale*entropy;
+const fastEndX=axisX+timeScale*2, slowEndX=axisX+timeScale*4, fastEndY=axisY-entropyScale*8/3, slowEndY=axisY-entropyScale*4/3;
+line(321,24,321,276,faint,1,0.55);
+box(27,top,264,bottom-top,aqua,0.10,8);
+for(let i=0;i<7;i++){
+const y=top+(i+1)*(bottom-top)/8, fraction=(bottom-y)/(bottom-top), offset=travel*fraction;
+line(31,y,288,y,faint,1,0.45);
+for(let j=0;j<5;j++){
+const seedX=45+24*j, particleX=seedX+offset;
+ring(seedX,y,2.5,muted,1,0.55);
+line(seedX,y,particleX,y,aqua,1,0.35);
+dot(particleX,y,2.9,aqua,0.82);
+}
+arrow(255,y,255+15*fraction*speed,y,blue,1.5,0.8);
+}
+line(34,48,142,48,muted,1.5,0.9);
+for(let i=0;i<9;i++){
+const tickX=34+i*13.5, tickHeight=i%2===0?8:4;
+line(tickX,48,tickX,48+tickHeight,muted,1.4);
+}
+dash(34,58,34,87,muted,1,0.65);
+dash(142,58,142,87,muted,1,0.65);
+frame(27,81,150,15,muted,1.2,0.6,4);
+line(34+travel,52,34+travel,80,gold,1.5,0.9);
+dot(34+travel,48,4,gold);
+box(plateX,81,150,15,gold,0.29,4);
+frame(plateX,81,150,15,gold,2,1,4);
+line(plateX+8,top,plateX+142,top,gold,2);
+arrow(plateX+45,70,plateX+45+26*speed,70,gold,2);
+box(27,bottom,264,19,blue,0.26,5);
+frame(27,bottom,264,19,blue,2,0.9,5);
+for(let i=0;i<14;i++){
+const hatchX=33+i*18;
+line(hatchX,251,hatchX+8,241,muted,1.4,0.65);
+}
+for(let i=0;i<4;i++){
+const gridX=axisX+(i+1)*timeScale, gridY=axisY-(i+1)*0.67*entropyScale;
+line(gridX,52,gridX,axisY,faint,1,0.58);
+line(axisX,gridY,586,gridY,faint,1,0.58);
+}
+arrow(axisX,axisY,602,axisY,muted,2);
+arrow(axisX,axisY,axisX,41,muted,2);
+mark(607,261,"t",muted);
+mark(366,45,"S",muted);
+line(axisX,axisY,fastEndX,fastEndY,k===0?blue:muted,2,0.55);
+line(axisX,axisY,slowEndX,slowEndY,k===1?blue:muted,2,0.55);
+ring(fastEndX,fastEndY,4,k===0?blue:muted,1.5);
+ring(slowEndX,slowEndY,4,k===1?blue:muted,1.5);
+dash(pointX,axisY,pointX,pointY,gold,1,0.65);
+dash(axisX,pointY,pointX,pointY,gold,1,0.65);
+line(axisX,axisY,pointX,pointY,aqua,3);
+ring(pointX,pointY,8,gold,1.5,0.55);
+dot(pointX,pointY,4.5,gold);
+meter("滑过距离",distance,2,"cm",gold);
+meter("累计产熵",entropy,2,"μJ/K",aqua);

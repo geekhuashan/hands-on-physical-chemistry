@@ -1,0 +1,36 @@
+两团合并，为什么只少一团？
+让两团靠拢
+示意中四团可连成六对。沿金色这对从两头各数一次，就会把同一对算成两次，所以βn²要除以二。两团碰上后一起漂，紫色轮廓内只算一团，总数从四变三，所以变化率带负号。
+===画面===
+const travel=min(1,t/0.8)
+const gap=lerp(230,70,travel)
+const left=320-gap/2
+const right=320+gap/2
+const fade=1-ease(t,0,0.65)
+const merged=t>=0.8
+line(left,84,205,217,muted,2,fade)
+line(left,84,435,217,muted,2,fade)
+line(right,84,205,217,muted,2,fade)
+line(right,84,435,217,muted,2,fade)
+line(205,217,435,217,muted,2,fade)
+dot(205,217,35,blue,0.25)
+ring(205,217,35,blue,2)
+dot(435,217,35,blue,0.25)
+ring(435,217,35,blue,2)
+if(merged){
+oval(320,84,73,39,violet,0.22)
+dot(left,84,35,violet,0.25)
+dot(right,84,35,violet,0.25)
+mark(320,151,"−1",red)
+}else{
+dot(left,84,35,gold,0.25)
+ring(left,84,35,gold,2)
+dot(right,84,35,gold,0.25)
+ring(right,84,35,gold,2)
+arrow(left,75,right,75,gold,2.5)
+arrow(right,93,left,93,gold,2.5)
+}
+dot(left,84,4,ink)
+dot(right,84,4,ink)
+meter("球心间距",200*gap/70,0,"nm",gold)
+meter("团簇数",merged?3:4,0,"团",violet)

@@ -1,0 +1,78 @@
+两筒都各占一半，泡和露会同压吗？
+蒸气甲五成
+蒸气甲八成
+拉出首泡|左筒上拉降压，液体里甲乙各半。把两种蒸气的分压相加，得泡点五十千帕。|p_b=40+10=50
+推到初露|右筒下推升压，按气相配比分出甲乙的分压，再各除以纯液饱和蒸气压，试算液相份额。|x_i=y_i p/p_i^*
+对齐压力|试算份额加到一时出现首滴。看青点的高度，蒸气甲五成到三十二，八成与泡点齐平。|p_d=(\sum_i y_i/p_i^*)^{-1}
+假设恒温且气液皆理想，纯甲和纯乙的饱和蒸气压为八十和二十千帕，首泡在五十千帕，泡滴大小为放大示意。
+双活塞筒
+压力与组成
+一拉一推
+===画面===
+const u=ease(t,0,0.92), z=k==0?0.5:0.8, pb=50, pd=1/(z/80+(1-z)/20);
+const pl=lerp(74,pb,u), pr=lerp(18,pd,u), hl=lerp(114,66,u), hr=238-142*18/pr;
+const yb=248-2.5*pb, yd=248-2.5*pd, xl=480, xr=370+220*z, xe=370+220*z*pd/80;
+const show=ease(t,0.92,1), rb=9*show, rd=8*show;
+box(66,hl,72,238-hl,blue,0.08);
+box(190,hr,72,238-hr,aqua,0.07);
+box(66,168,72,70,blue,0.35,7);
+oval(102,168,36,5,blue,0.55);
+line(68,168,136,168,blue,2);
+line(102,hl-32,102,hl,muted,5);
+line(226,hr-32,226,hr,muted,5);
+box(82,hl-35,40,7,ink,0.8,3);
+box(206,hr-35,40,7,ink,0.8,3);
+box(65,hl,74,9,ink,0.82,3);
+box(189,hr,74,9,ink,0.82,3);
+dash(66,118,138,118,muted,1,0.55);
+dash(190,100,262,100,muted,1,0.55);
+frame(62,56,80,186,muted,3,0.95,10);
+frame(186,56,80,186,muted,3,0.95,10);
+line(57,247,147,247,muted,4);
+line(181,247,271,247,muted,4);
+arrow(40,137,40,80,gold,2);
+arrow(286,102,286,159,aqua,2);
+for(let i=0;i<6;i++){
+const yy=83+25*i;
+line(62,yy,69,yy,muted,1);
+line(259,yy,266,yy,muted,1);
+}
+for(let i=0;i<10;i++){
+const dx=77+12*(i%5), ly=188+27*floor(i/5), gx=201+12*(i%5), gy=hr+(238-hr)*(0.26+0.45*floor(i/5))+3*sin(10*u+i);
+dot(dx,ly,3,i%2==0?blue:violet,0.9);
+dot(gx,gy,3,(i*3)%10<10*z?blue:violet,0.95);
+}
+if(show>0){
+ring(114,177,rb,gold,2,show);
+dot(112,175,2,gold,show);
+oval(226,235-rd,0.82*rd,rd,aqua,show);
+dot(224,233-rd,2,ink,show*0.8);
+}
+for(let i=1;i<5;i++){
+const gy=248-50*i;
+line(370,gy,598,gy,faint,1,0.45);
+}
+arrow(370,248,606,248,muted,2);
+arrow(370,248,370,36,muted,2);
+mark(353,43,"p",ink);
+mark(608,268,"z",ink);
+line(370,198,590,48,blue,2);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48;
+line(370+220*a,248-2.5/(a/80+(1-a)/20),370+220*b,248-2.5/(b/80+(1-b)/20),aqua,2);
+}
+dash(xl,248,xl,248-2.5*74,gold,1,0.4);
+dash(xr,248,xr,yd,aqua,1,0.45);
+dash(xl,yb,546,yb,gold,1,0.35+0.65*show);
+dash(xe,yd,xr,yd,aqua,1,0.35+0.65*show);
+dash(370,248-2.5*pl,xl,248-2.5*pl,gold,1,0.35);
+dash(370,248-2.5*pr,xr,248-2.5*pr,aqua,1,0.35);
+ring(xl,248-2.5*74,4,gold,1,0.65);
+ring(xr,203,4,aqua,1,0.65);
+dot(546,yb,3,gold,0.8);
+dot(xe,yd,3,aqua,0.8);
+dot(xl,248-2.5*pl,5,gold);
+ring(xr,248-2.5*pr,7,aqua,2);
+dot(xr,248-2.5*pr,3,aqua);
+meter("液筒压",pl,1,"kPa",gold);
+meter("气筒压",pr,1,"kPa",aqua);

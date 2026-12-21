@@ -1,0 +1,77 @@
+多剪一个卡口，升温要多吸热吗？
+三态同高
+两态一高
+纸盘卡口|珠子沿纸盘在卡口间换位，青绿卡口同高，抬起的紫色卡口代表较高能态。|q_n=\sum_i e^{-E_i/(RT)}
+权重变动|升温时，各态权重归一后决定占比；同高时始终平分，有高态时它的占比略增。|U=\sum_i E_i e^{-E_i/(RT)}/q_n
+曲线读热|金点随升温向右移动，沿虚线读出平均能量比起点高多少，平线上的差值始终为零。|Q_V=U(T)-U(300)
+纸盘高度为示意，假设一摩尔独立核始终平衡；从300升到301开尔文时，垫高一态的模型吸热约2.06微焦耳。
+纸盘与卡口
+升温吸热曲线
+缓慢升温
+===画面===
+const u=ease(t,0,0.94), temp=300+u, gap=k===0?0:2.49, count=k===0?3:2;
+const startPop=1/(1+exp(gap/(8.314*300))), pop=1/(1+exp(gap/(8.314*temp))), heat=1e6*gap*(pop-startPop);
+const plotX=390, plotY=213, plotW=192, scaleY=51, nowX=plotX+plotW*u, nowY=plotY-scaleY*heat;
+const phase=3.8*t, step=floor(phase), move=ease(phase-step,0.52,0.93);
+const from=step-count*floor(step/count), next=from+1===count?0:from+1;
+const angle=-pi/2+2*pi*(from+move)/count;
+const lift=k===1?34:0, beadLift=lerp(from===0?lift:0,next===0?lift:0,move);
+const beadX=155+81*cos(angle), beadY=159+49*sin(angle)-beadLift;
+box(30,32,252,231,blue,0.07,21);
+box(354,32,260,231,blue,0.07,21);
+oval(155,226,101,15,faint,0.22);
+oval(155,171,112,65,blue,0.35);
+oval(155,156,112,65,blue,0.18);
+oval(155,151,112,64,blue,0.42);
+oval(155,150,107,59,ink,0.09);
+for(let i=0;i<36;i++){
+const a=2*pi*i/36, b=2*pi*(i+1)/36;
+line(155+112*cos(a),151+64*sin(a),155+112*cos(b),151+64*sin(b),muted,1.5,0.78);
+line(155+81*cos(a),159+49*sin(a),155+81*cos(b),159+49*sin(b),aqua,1,0.37);
+}
+for(let i=0;i<3;i++){
+if(i<count){
+const a=-pi/2+2*pi*i/count, x=155+81*cos(a), y=159+49*sin(a);
+const rise=i===0?lift:0, tone=rise>0?violet:aqua;
+line(155,159,x,y,faint,1.5,0.65);
+oval(x,y,13,7,muted,0.75);
+if(rise>0){
+box(x-10,y-rise,20,rise,violet,0.39,3);
+line(x-10,y-rise,x-10,y,violet,1.5,0.82);
+line(x+10,y-rise,x+10,y,violet,1.5,0.82);
+}
+oval(x,y-rise,12,7,tone,0.85);
+oval(x,y-rise,7,4,tone,0.96);
+}
+}
+line(155,159,155+55*cos(angle),159+33*sin(angle),gold,5,0.88);
+arrow(155+30*cos(angle),159+18*sin(angle),155+68*cos(angle),159+41*sin(angle),gold,3,0.95);
+dot(155,159,6,ink,0.87);
+dot(beadX,beadY-5,9,gold);
+dot(beadX-2,beadY-8,3,ink,0.88);
+for(let i=0;i<5;i++){
+const x=plotX+plotW*i/4, y=plotY-29*i;
+line(x,78,x,plotY+8,faint,1,0.42);
+line(plotX,y,589,y,faint,1,0.42);
+}
+arrow(plotX,232,plotX,72,muted,2);
+arrow(plotX,232,594,232,muted,2);
+mark(381,57,"ΔU",ink);
+mark(602,245,"T",ink);
+dot(plotX,plotY,4,ink,0.86);
+for(let i=0;i<32;i++){
+const a=i/32, b=(i+1)/32, end=min(b,u);
+const ha=1e6*gap*(1/(1+exp(gap/(8.314*(300+a))))-startPop);
+const hb=1e6*gap*(1/(1+exp(gap/(8.314*(300+b))))-startPop);
+const he=1e6*gap*(1/(1+exp(gap/(8.314*(300+end))))-startPop);
+line(plotX+plotW*a,plotY-scaleY*ha,plotX+plotW*b,plotY-scaleY*hb,blue,2,0.52);
+if(u>a){
+line(plotX+plotW*a,plotY-scaleY*ha,plotX+plotW*end,plotY-scaleY*he,aqua,3);
+}
+}
+dash(nowX,232,nowX,nowY,gold,1.5,0.66);
+dash(plotX,nowY,nowX,nowY,gold,1.5,0.55);
+ring(nowX,nowY,9,gold,1.5,0.72);
+dot(nowX,nowY,4,gold);
+meter("温度",temp,2,"K",blue);
+meter("摩尔吸热",heat,3,"μJ/mol",gold);

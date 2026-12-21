@@ -1,0 +1,35 @@
+键硬一倍，修正还剩多少？
+加硬弹簧
+示意图把DQ²画成一块薄板。蓝色方形顶面的两边都是Q，铺满就是Q²，紫色厚度表示D。固定J为10，把κ从500调到1000牛顿每米，顶面没变，厚度和要扣掉的DQ²都减半。
+===画面===
+const a=1.054571817e-34
+const hc=6.62607015e-34*2.99792458e10
+const mu=1.66e-27
+const re=1e-10
+const kappa=500+500*t
+const d=pow(a,4)/(2*hc*kappa*mu*mu*pow(re,6))
+const h=76*500/kappa
+for(let i=0;i<96;i++){
+const u=i/95
+line(103+133*u,129+69*u,403+133*u,69+69*u,blue,2.6,0.24)
+line(236,198+h*u,536,138+h*u,violet,1.2,0.43)
+line(103,129+h*u,236,198+h*u,violet,1.2,0.43)
+}
+line(103,129,403,69,blue,2)
+line(403,69,536,138,blue,2)
+line(103,129,236,198,blue,2)
+line(236,198,536,138,blue,2)
+line(103,129,103,129+h,violet,2)
+line(236,198,236,198+h,violet,2)
+line(536,138,536,138+h,violet,2)
+line(103,129+h,236,198+h,violet,2)
+line(236,198+h,536,138+h,violet,2)
+line(548,138,548,138+h,violet,2)
+line(543,138,555,138,violet,2)
+line(543,138+h,555,138+h,violet,2)
+mark(244,75,"Q",blue)
+mark(482,82,"Q",blue)
+mark(319,132,"Q²",blue)
+mark(574,138+h/2,"D",violet)
+meter("修正系数",d,5,"cm⁻¹",violet)
+meter("能级扣减",d*110*110,1,"cm⁻¹",blue)

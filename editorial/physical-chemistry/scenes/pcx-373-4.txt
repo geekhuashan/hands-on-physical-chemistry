@@ -1,0 +1,37 @@
+温度变了，该除以多少？
+调低温杯温度
+三角形里，竖线长度与它到尖端的水平距离成正比。金线 κ 表示原始读数，青线 κ₀ 表示参考读数。温度从 30℃ 降到 28℃，两线长度之比从 1.10 降到 1.06，原始读数除以对应倍率都得到 1000。
+===画面===
+const T=30-2*t
+const factor=1+0.020*(T-25)
+const raw=1000*factor
+const reference=raw/factor
+const tip=67
+const center=146
+const base=431
+const half=86
+const end=tip+base*factor
+const refX=tip+base
+const outer=half*factor
+line(tip,center,end,center-outer,muted,2)
+line(tip,center,end,center+outer,muted,2)
+dash(tip,center,end,center,faint,1.5)
+for(let i=0;i<7;i++){
+const offset=(i-3)*21.5
+line(tip,center,refX,center+offset,aqua,1,0.25)
+line(refX,center+offset,end,center+offset*factor,gold,1.5,0.65)
+}
+dot(tip,center,4,ink)
+line(refX,center-half,refX,center+half,aqua,4)
+line(end,center-outer,end,center+outer,gold,4)
+mark(refX-33,146,"κ₀",aqua)
+mark(end+38,146,"κ",ink)
+line(tip,257,refX,257,aqua,1.5)
+line(tip,252,tip,262,aqua,1.5)
+line(refX,252,refX,262,aqua,1.5)
+mark((tip+refX)/2,277,"1",aqua)
+line(tip,35,end,35,gold,1.5)
+line(tip,30,tip,40,gold,1.5)
+line(end,30,end,40,gold,1.5)
+meter("原始读数",raw,0,"µS/cm",gold)
+meter("折回读数",reference,0,"µS/cm",aqua)

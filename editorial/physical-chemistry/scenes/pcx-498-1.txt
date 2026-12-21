@@ -1,0 +1,31 @@
+青点多了，为什么盖得更慢？
+延长接触时间
+蓝箭头指向空格，红箭头从青点向外，两支箭头的长度用同一比例表示吸附和脱附速率。覆盖率升高时，空格减少，蓝箭头缩短，红箭头变长，两种速率之差随之减小。
+===画面===
+const s=0.8*t
+const theta=2*(1-exp(-3*s))/3
+const intake=2*(1-theta)
+const release=theta
+box(154,126,332,108,faint,0.65,13)
+box(144,228,352,21,muted,0.24,8)
+frame(154,126,332,108,muted,2,1,13)
+line(165,232,475,232,ink,2)
+for(let i=0;i<48;i++){
+const row=floor(i/12)
+const col=i-12*row
+const x=177+26*col
+const y=144+24*row
+const rank=i*19-48*floor(i*19/48)
+ring(x,y,7,muted,1,0.58)
+if(rank+0.5<48*theta){
+dot(x,y,6,aqua)
+}
+}
+arrow(307,134-36*intake,307,134,blue,5)
+if(0.5<48*theta){
+arrow(177,134,177,134-36*release,red,5,min(1,12*release))
+}
+mark(359,88,"1−θ",blue)
+mark(126,108,"θ",aqua)
+meter("吸附项",intake,2,"s⁻¹",blue)
+meter("脱附项",release,2,"s⁻¹",red)

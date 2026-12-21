@@ -1,0 +1,29 @@
+四份ATP扣掉哪两份？
+增加葡萄糖量
+四个青环记产出，两个金环记投入。每环代表的ATP量等于滑块设定的葡萄糖量。红色虚线把两笔投入各与一笔等量产出配对，扣除后，右侧括线下标有净字的两环合计为净增加量。
+===画面===
+const n = 1+t;
+const r = 22*sqrt(n);
+const gap = 110-32*t;
+const y = 105+gap;
+frame(43,56,554,194,muted,2,0.55,20)
+dash(338,72,338,234,muted,1,0.65)
+for(let i=0;i<4;i++){
+const x = 120+125*i;
+ring(x,105,r,aqua,5)
+arc(x,105,r-7,3.6,5.15,aqua,2,0.65)
+}
+for(let i=0;i<2;i++){
+const x = 120+125*i;
+dash(x,105+r+3,x,y-r-3,red,2,0.8)
+ring(x,y,r,gold,5)
+arc(x,y,r-7,3.6,5.15,gold,2,0.65)
+}
+line(360,156,360,171,aqua,2)
+line(360,171,548,171,aqua,2)
+line(548,156,548,171,aqua,2)
+mark(454,200,"净",ink)
+mark(70,105,"+",ink)
+mark(70,y,"−",ink)
+meter("投入量",2*n,2,"毫摩尔",gold)
+meter("净增加量",2*n,2,"毫摩尔",aqua)

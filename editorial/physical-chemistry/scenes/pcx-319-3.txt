@@ -1,0 +1,33 @@
+为什么最优点的斜率是零？
+缩短割线间距
+假设 gᵢ＝100，两笔扣项每添一枚合扣 ln 3。金点处已占25格，空着75格，添占的收益 ln(75÷25) 正好抵扣。蓝点靠近金点时，红割线趋向水平，Φ 在金点的斜率就是零。
+===画面===
+const h = lerp(20,0.1,t)
+const n = 25+h
+const cost = log(3)
+const base = -25*log(25)-75*log(75)-25*cost
+const change = -n*log(n)-(100-n)*log(100-n)-n*cost-base
+const xGold = 84+10*(25-5)
+const xBlue = xGold+10*h
+const yBlue = 72-9*change
+arrow(72,236,590,236,muted,2)
+arrow(72,236,72,48,muted,2)
+mark(607,237,"nᵢ",ink)
+mark(69,31,"Φ",ink)
+dash(74,72,557,72,muted,1)
+dash(xGold,72,xGold,236,muted,1)
+dash(xBlue,yBlue,xBlue,236,blue,1,0.6)
+for(let i=0;i<50;i++){
+const a = 5+i
+const b = a+1
+const ya = -a*log(a)-(100-a)*log(100-a)-a*cost-base
+const yb = -b*log(b)-(100-b)*log(100-b)-b*cost-base
+line(84+10*i,72-9*ya,94+10*i,72-9*yb,ink,2)
+}
+const screenSlope = (yBlue-72)/(10*h)
+line(xGold-75,72-75*screenSlope,max(xBlue,xGold+75),72+(max(xBlue,xGold+75)-xGold)*screenSlope,red,2)
+dot(xBlue,yBlue,5,blue)
+ring(xGold,72,8,gold,3)
+mark(xGold,259,"25",ink)
+meter("占据数差",h,1,"",blue)
+meter("割线斜率",change/h,3,"",red)

@@ -1,0 +1,30 @@
+活度每翻一倍，斜率加多少？
+增大活度
+温度取298 K，灰色横虚线表示活度为1时的标准化学势。金点的活度始终是青绿点的两倍，两点的自然对数之差恒为ln 2，红箭头所示的化学势差约为1717焦每摩尔。
+===画面===
+const a = 0.125*pow(4,t)
+const b = 2*a
+const rt = 8.314*298
+const xA = 100+450*a
+const xB = 100+450*b
+const yA = 67-65*log(a)
+const yB = 67-65*log(b)
+dash(100,67,573,67,muted,1,0.65)
+arrow(100,251,100,31,muted,2)
+arrow(100,251,588,251,muted,2)
+for(let i=0;i<72;i++){
+const u = 0.0625+i*0.9875/72
+const v = u+0.9875/72
+line(100+450*u,67-65*log(u),100+450*v,67-65*log(v),blue,3)
+}
+dash(xA,yA,xA,251,muted,1)
+dash(xB,yA,xB,251,muted,1)
+dash(xA,yA,xB,yA,muted,1)
+arrow(xB,yA,xB,yB+7,red,3)
+dot(xA,yA,6,aqua)
+dot(xB,yB,7,gold)
+mark(66,43,"μᵢ′",ink)
+mark(597,267,"aᵢ",ink)
+mark(550,273,"1",muted)
+meter("活度",b,3,"",gold)
+meter("相对标准值",rt*log(b),0,"J/mol",blue)

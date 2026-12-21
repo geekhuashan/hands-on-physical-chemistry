@@ -1,0 +1,79 @@
+---
+title: "气球慢慢变大为什么熵会增加？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-102"
+summary: "气球鼓大时，里面每份空气能活动的空间都在变。取出其中定量气体，怎样算体积带来的熵差？"
+tags: ["生活里的物理化学"]
+---
+
+两支透明活塞筒浸在同一盆恒温水里，筒里封着同样多的空气。活塞先后经过一升、两升、三升刻线。每跨一升，青色气柱都长高同样一截，熵增表的第二跳却短了。
+
+手指悬在“两升”刻线上。要让第二跳追平第一跳，活塞该停在三升，还是得抬到四升？
+
+<Experiment name="pcx-102" revision="3fd2475498d8eeef" />
+
+在“扩到2升”和“扩到4升”之间切换，拖动滑杆缓缓抬起活塞。左边虚线留住一升的起点，封在筒内的始终是同一批粒子。金色箭头示意恒温水补热，右边曲线下的青色面积随之累积。盯住同样宽的两条窄带，越靠右越矮，熵增表两次跳动的差别就藏在这里。
+
+## 刻线等距，手上的力却在变
+
+把一支筒锁在一升，另一支靠逐片卸下薄砝码来膨胀。筒壁能传热，活塞摩擦可忽略。每片砝码轻到让活塞两侧的力只差一点，气体与水的温差也趋近于零。把这些差取到趋近于零，添回砝码就能沿原路退回。这是可逆极限，筒内压强可以用来算气体顶起砝码的功。
+
+活塞抬起一小截，要算气体让出了多少能量，就把推力乘上这截距离。
+
+$$
+dV=A\,dx,\qquad \delta W_{\mathrm{rev}}=pA\,dx=p\,dV
+$$
+
+<StepFigure name="pcx-102-1" revision="87ca4a3048c614c0" />
+
+横截面积$A$用平方米量，位移$dx$用米量，两者相乘得到新增的体积$dV$，单位是立方米。压强$p$以帕计，乘面积得到推力，再乘位移就得到气体对外做的功$\delta W_{\mathrm{rev}}$，单位是焦耳。活塞向外走，这笔功为正。
+
+## 水温没变，水仍在供热
+
+理想气体的内能$U$以焦耳计，只随温度变。恒温时，气体做出去多少功，就得从水里吸回多少热。要比较同样一升在不同位置需要补多少热，可用$pV=nRT$把压强换成当时的体积。
+
+$$
+\delta Q_{\mathrm{rev}}=p\,dV=\frac{nRT}{V}\,dV
+$$
+
+<StepFigure name="pcx-102-2" revision="8df6f2597ca67ff9" />
+
+气体吸热$\delta Q_{\mathrm{rev}}$为正，以焦耳计。$n$是封在筒内的摩尔数，$T$是以开尔文计的绝对温度，$R$约为8.314焦耳每摩尔每开尔文。体积$V$越大，压强越低，再抬同样一小截，气体做的功和水补的热就越少。
+
+## 窄条越矮，要走多远才补得上
+
+要把补热换成气体的熵增，沿可逆路径把每小段吸收的热除以绝对温度。代入刚才算出的热量，上下的$T$正好约掉。
+
+$$
+dS=\frac{\delta Q_{\mathrm{rev}}}{T}=nR\frac{dV}{V}
+$$
+
+<StepFigure name="pcx-102-3" revision="5ea73dc6f0bbbc5c" />
+
+$dS$以焦耳每开尔文计。$dV/V$是一小步占当时体积的比例，向外走时为正。把横轴上的体积切成小段，每段用宽$dV$、高约为$1/V$的矩形来估面积。切得越细，矩形上沿与曲线间的缝越小，面积和就趋近于曲线下的积分。自然对数对体积的导数恰好是$1/V$，用终点的对数减去起点的对数，就能把这些小步一并算出。
+
+$$
+\Delta S=nR\ln\frac{V_2}{V_1}
+$$
+
+<small className="pc-formula-note">从起点到终点把曲线下的窄条拼起来，用两端体积的倍数就能算出这块面积。</small>
+
+初体积$V_1$和终体积$V_2$用同一单位，比值没有量纲。膨胀时比值大于一，$\Delta S$为正。锁住的那支筒在同温下体积没变，这笔熵变为零。
+
+<figure className="pc-model not-prose"><fieldset><legend>一摩尔理想气体等温展开</legend><div className="pc-choices"><label><input name="pc-3-9" className="pc-choice-0" type="radio" value="0" defaultChecked />体积不变</label><label><input name="pc-3-9" className="pc-choice-1" type="radio" value="1" />体积翻倍</label><label><input name="pc-3-9" className="pc-choice-2" type="radio" value="2" />体积四倍</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">气体熵变 <strong>0 J/K</strong></span><span className="pc-now pc-now-1">气体熵变 <strong>5.76 J/K</strong></span><span className="pc-now pc-now-2">气体熵变 <strong>11.53 J/K</strong></span></div><div className="pc-row pc-row-0"><span>体积不变</span><span><b style={{width:"0.000%"}} /></span><span>0 J/K</span></div><div className="pc-row pc-row-1"><span>体积翻倍</span><span><b style={{width:"49.957%"}} /></span><span>5.76 J/K</span></div><div className="pc-row pc-row-2"><span>体积四倍</span><span><b style={{width:"100.000%"}} /></span><span>11.53 J/K</span></div><figcaption>取一条可逆等温路径来计算状态差。气体常数乘体积比的自然对数，体积每翻一倍，熵增加同样多。</figcaption></figure>
+
+## 第二次得走两升
+
+封入0.040摩尔理想气体，保持300开尔文。从1.0升可逆扩到2.0升，压强约从100降到50千帕。熵增用0.040摩尔乘8.314焦耳每摩尔每开尔文，再乘$\ln 2\approx0.693$，得到约0.23焦耳每开尔文。只把终点推到4.0升，压强再降到约25千帕。后半程多走两升，体积也恰好翻倍，再添约0.23焦耳每开尔文。
+
+同一团气体的熵差由两端状态决定，可逆路径让这笔账能用补热算出来。若把活塞筒换成正往里吹气的气球，球内摩尔数在变，气温也可能变，整只球的账还得计入新进的空气和拉伸的橡胶。把手指放回两升刻线，看青色气柱再长出整整一个两升，第二跳才追平第一跳。
+
+<small>生活里的物理化学　·　102　·　[知识树 · 理想气体等温体积熵变](/topics/physical-chemistry#s-3.7)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§3.7「熵变的计算」，第 148–152 页</summary>
+
+计算先固定初末平衡态，再选便于积分的可逆路径。理想气体等温膨胀得到 nRln(V₂/V₁)，平衡相变用 ΔH/T，理想混合则累加各组分的扩散熵。变温时分别按恒容或恒压积分 C<sub>V</sub>/T、C<sub>p</sub>/T，温度和体积同时变化可分段处理。过冷液体凝固须先回到平衡相变温度，再接上固体降温，避免把不可逆放热直接除以温度。
+
+</details>

@@ -1,0 +1,33 @@
+浓度在降，速率为什么是正的？
+推进褪色
+金点沿浓度曲线下降，蓝色切线逐渐变平。红箭头向下表示负的浓度变化率，等长的青箭头向上表示正的消耗速率。浓度减半时，消耗速率降为初值的八分之一。
+===画面===
+const time=3*t;
+const c=1/sqrt(1+time);
+const rate=0.50*c*c*c;
+const x=85+135*time;
+const y=248-170*c;
+const slope=170*rate/135;
+const length=140*rate;
+const base=115;
+dash(85,163,490,163,faint,2);
+dash(490,163,490,248,faint,2);
+arrow(85,248,585,248,muted,2);
+arrow(85,248,85,36,muted,2);
+mark(54,40,"c",ink);
+mark(602,249,"t",ink);
+for(let i=0;i<60;i++){
+const a=i/20;
+const b=(i+1)/20;
+line(85+135*a,248-170/sqrt(1+a),85+135*b,248-170/sqrt(1+b),violet,3);
+}
+line(x-37,y-37*slope,x+37,y+37*slope,blue,2);
+dash(x,y+7,x,246,muted,1);
+dot(x,y,6,gold);
+line(523,base,577,base,muted,1);
+arrow(532,base,532,base+length,red,3);
+arrow(570,base,570,base-length,aqua,3);
+mark(532,base+length+19,"−",red);
+mark(570,base-length-18,"+",aqua);
+meter("浓度",c,2,"mmol/L",violet);
+meter("消耗速率",rate,3,"mmol/(L·min)",aqua);

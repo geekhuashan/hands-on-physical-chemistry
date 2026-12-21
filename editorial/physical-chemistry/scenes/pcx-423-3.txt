@@ -1,0 +1,30 @@
+为什么能把nF挪出去？
+拉大温差
+假设斜率恒为＋0.20毫伏每开尔文，n取1。蓝框始终同宽，代表固定的nF。温差从1 K到2 K时，紫色ΔE加倍，框内面积也加倍。除以温差后仍是nFs，图中一下一上的符号表示两个负号抵消。
+===画面===
+const h=1+t
+const dE=0.00020*h
+const y=218-340000*dE
+box(191,y,258,218-y,blue,0.15)
+frame(191,y,258,218-y,blue,2)
+for(let i=1;i<8;i++){
+const x=191+i*258/8
+line(x,y,x,218,blue,1,0.55)
+}
+line(191,y,449,y,gold,4)
+dash(146,y,187,y,violet,1)
+dash(146,218,187,218,violet,1)
+line(153,y,153,218,violet,2)
+line(147,y,159,y,violet,2)
+line(147,218,159,218,violet,2)
+mark(113,(y+218)/2,"ΔE",violet)
+line(191,242,449,242,blue,2)
+line(191,234,191,250,blue,2)
+line(449,234,449,250,blue,2)
+mark(320,267,"nF",blue)
+arrow(499,y,499,218,red,3)
+arrow(553,218,553,y,aqua,3)
+mark(499,244,"−",red)
+mark(553,244,"+",aqua)
+meter("电压差",1000*dE,2,"mV",violet)
+meter("自由能差",-96485*dE,1,"J/mol",red)

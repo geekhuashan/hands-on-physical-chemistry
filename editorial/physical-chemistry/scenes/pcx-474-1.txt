@@ -1,0 +1,30 @@
+薄片为什么会变淡？
+拉宽取样薄片
+图中固定在阶跃后1秒。青色薄片的右侧向外移时，流入减小，左侧流出不变。流出始终大于流入，两侧通量之差除以薄片厚度，就是此刻片内平均浓度的下降速率。
+===画面===
+const x1=30
+const x2=50+25*t
+const xb=240+5*(x2-x1)
+const j0=1/sqrt(pi*1000)
+const j1=j0*exp(-x1*x1/4000)
+const j2=j0*exp(-x2*x2/4000)
+box(82,66,470,145,aqua,0.06)
+line(82,66,552,66,aqua,2)
+line(552,66,552,211,muted,2)
+line(82,211,552,211,muted,2)
+box(64,53,18,171,ink,0.86,3)
+box(240,76,xb-240,125,aqua,0.22)
+line(240,76,240,201,aqua,3)
+line(xb,76,xb,201,aqua,3)
+dash(240,102,xb,102,aqua,1,0.55)
+dash(240,174,xb,174,aqua,1,0.55)
+arrow(xb+100*j2/j0,137,xb,137,blue,4)
+arrow(267,137,267-100*j1/j0,137,blue,4)
+mark(188,108,"J₁",blue)
+mark(xb+24,108,"J₂",blue)
+line(240,235,xb,235,gold,2)
+line(240,229,240,241,gold,2)
+line(xb,229,xb,241,gold,2)
+mark((240+xb)/2,261,"Δx",gold)
+meter("左脸流出",1000*j1,1,"μmol/(m²·s)",blue)
+meter("右脸流入",1000*j2,1,"μmol/(m²·s)",blue)

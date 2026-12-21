@@ -1,0 +1,80 @@
+泵压到多少，水才会穿膜流向净水侧？
+压差至0.50兆帕
+压差至0.20兆帕
+隔膜两侧|蓝色盐水在左，青色纯水在右，起初压差为零，水的净迁移箭头指向盐水侧。|RT\ln a_w<0
+加压抵消|泵加压时，金点沿斜线下移，表示水向右穿膜所需的自由能变化逐步降低。|\Delta_{\rm tr}G_m=-\bar V_w\Delta p-RT\ln a_w
+过不过线|把自由能变化设为零就得到渗透压，金点落到零线下方时，净迁移箭头才改向右。|\Pi=-RT\ln a_w/\bar V_w
+假设两侧同为298开尔文，膜只透水，产水侧为纯水，零线交点约为0.248兆帕，箭头长短仅示意推动力大小。
+增压泵与滤膜
+过膜自由能
+逐步提高泵压
+===画面===
+const pMax=k===0?0.50:0.20, dp=pMax*ease(t,0,0.94), vw=18e-6, rt=8.314*298, aw=0.9982;
+const osm=-rt*log(aw)/(vw*1e6), g=vw*1e6*(osm-dp), drive=clip(abs(g)/4.54), flowColor=g>0?blue:aqua;
+const gx=380, gy=146, xScale=414, yScale=19, px=gx+xScale*dp, py=gy-yScale*g, ox=gx+xScale*osm, ex=gx+xScale*pMax, ey=gy-yScale*vw*1e6*(osm-pMax);
+const fill=clip(dp/0.50), rotor=2*pi*(0.10+t*(0.9+2.8*fill));
+box(43,108,225,132,faint,0.26,19);
+box(51,117,102,114,blue,0.15+0.25*fill,11);
+box(157,117,102,114,aqua,0.20,11);
+line(75,107,75,72,muted,15,0.8);
+line(75,72,130,72,muted,15,0.8);
+line(75,107,75,72,blue,8,0.8);
+line(75,72,130,72,blue,8,0.8);
+line(24,72,48,72,muted,15,0.8);
+line(24,72,48,72,blue,8,0.8);
+dot(75,72,24,faint);
+ring(75,72,24,muted,2.2);
+for(let i=0;i<3;i++){
+const a=rotor+i*2*pi/3;
+line(75+4*cos(a),72+4*sin(a),75+16*cos(a+0.24),72+16*sin(a+0.24),blue,5,0.9);
+}
+dot(75,72,4,ink);
+line(130,72,130,45,muted,2);
+arc(130,48,22,-pi,0,muted,2);
+arc(130,48,18,-pi,-pi+pi*max(0.001,fill),gold,2);
+const needle=-pi+pi*fill;
+line(130,48,130+15*cos(needle),48+15*sin(needle),gold,2);
+dot(130,48,2.5,gold);
+line(233,239,233,268,muted,14,0.8);
+line(233,268,284,268,muted,14,0.8);
+line(233,239,233,268,aqua,7,0.65);
+line(233,268,284,268,aqua,7,0.65);
+frame(43,108,225,132,muted,2.5,19);
+box(149,111,12,126,violet,0.26,5);
+line(149,114,149,234,violet,1.5,0.85);
+line(161,114,161,234,violet,1.5,0.85);
+for(let i=0;i<12;i++){
+line(151,120+10*i,159,120+10*i,violet,1.4,0.8);
+}
+for(let i=0;i<9;i++){
+const sx=67+26*(i-3*floor(i/3))+3*sin(4*t+i), sy=132+40*floor(i/3)+3*cos(5*t+2*i);
+dot(sx,sy,4,violet,0.92);
+ring(sx,sy,6,violet,1,0.38);
+}
+for(let i=0;i<6;i++){
+const layer=floor(i/3), lane=i-3*layer, yy=154+40*layer, wave=5*sin(8*t+lane*2.1+layer);
+dot(114+11*lane+wave,yy,2.3,blue,0.8);
+dot(173+19*lane-wave,yy,2.3,aqua,0.76);
+}
+if(drive>0.008){
+const side=g>0?-1:1, span=8+49*drive;
+arrow(155-side*span,174,155+side*span,174,flowColor,2+2*drive,min(1,0.25+2*drive));
+}
+dot(155,174,3,gold,1-0.8*drive);
+dash(ox,51,ox,246,violet,1.3,0.65);
+arrow(380,251,380,37,muted,1.7);
+arrow(368,146,603,146,muted,1.7);
+line(gx,gy-yScale*vw*1e6*osm,gx+xScale*0.50,gy-yScale*vw*1e6*(osm-0.50),faint,2,0.8);
+line(gx,gy-yScale*vw*1e6*osm,ex,ey,flowColor,1.5,0.38);
+line(gx,gy-yScale*vw*1e6*osm,px,py,gold,3,0.87);
+dash(px,gy,px,py,gold,1.2,0.67);
+dash(gx,py,px,py,gold,1.1,0.44);
+ring(gx,gy-yScale*vw*1e6*osm,4,ink,1.5,0.85);
+ring(ox,gy,5,violet,2);
+ring(ex,ey,5,flowColor,1.6,0.8);
+dot(px,py,5.5,gold);
+mark(400,34,"ΔG",ink);
+mark(600,167,"Δp",ink);
+mark(ox,262,"Π",violet);
+meter("跨膜压差",dp,3,"MPa",blue);
+meter("转移自由能",g,2,"J/mol",gold);

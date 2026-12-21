@@ -1,0 +1,29 @@
+油滴变小，表面怎么更多了？
+缩小油滴半径
+左边金色油滴的蓝箭头是半径r，右边摊开的是这一滴的表面。100克油的总体积Vₒ固定，r减半，每滴的体积乘了三次二分之一，滴数N就变成八倍。每滴表面只缩到四分之一，所以总面积A翻倍。
+===画面===
+const r=5-2.5*t
+const volume=0.100/900
+const area=3*volume/(r*0.000001)
+const radius=18*r
+const stripHeight=2*radius/36
+dash(54,148,272,148,faint,1)
+dash(164,44,164,252,faint,1)
+oval(164,148,radius,radius,gold,0.26)
+oval(164+0.12*radius,148+0.12*radius,0.82*radius,0.82*radius,gold,0.16)
+oval(164-0.32*radius,148-0.4*radius,0.28*radius,0.15*radius,gold,0.31)
+ring(164,148,radius,gold,3)
+arc(164,148,0.88*radius,0.18,1.35,gold,2,0.62)
+dot(164,148,3,ink)
+arrow(164,148,164+radius,148,blue,3)
+mark(164+radius*0.55,124,"r",blue)
+arrow(278,148,333,148,muted,2)
+for(let i=0;i<36;i++){
+const latitude=pi*((i+0.5)/36-0.5)
+const halfWidth=1.42*radius*cos(latitude)
+const y=148-radius+(i+0.5)*stripHeight
+line(483-halfWidth,y,483+halfWidth,y,gold,stripHeight*0.88,0.54+0.35*cos(latitude))
+}
+dash(483,49,483,247,blue,1,0.32)
+meter("油滴半径",r,2,"µm",blue)
+meter("总面积",area,1,"m²",gold)

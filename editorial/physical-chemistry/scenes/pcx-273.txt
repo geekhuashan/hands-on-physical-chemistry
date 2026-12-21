@@ -1,0 +1,71 @@
+多加六毫摩尔酯，反应会掉头吗？
+原液4毫摩尔酯
+加酯6毫摩尔
+瓶中配比|看瓶内从左到右的酸醇酯水四色柱，把后两项相乘再除以前两项的乘积。|Q=\frac{n_En_W}{n_An_B}
+沿坡找向|琥珀切线向右下斜就往右走，向右上斜就往左走，两种走法都让自由能降低。|\Delta_rG=RT\ln(Q/K)
+谷底读数|原液从二往上走，加酯后从五往下走，圆点到谷底时反应商都读作四。|Q\to K=4
+假设恒温恒压下瓶内是理想单相液体，加酯瓶刚混匀时反应商为五且无单位，滑条示意向平衡推进的过程。
+密封香精瓶
+自由能曲线
+推进至平衡
+===画面===
+const e0=k===0?4:10,b=e0+18,c=2*e0-16,xe=(b-sqrt(b*b+12*c))/6,u=ease(t,0,0.94),z=xe*u;
+const a=2-z,e=e0+z,w=2+z,q=e*w/(a*a),s=log(q/4);
+const ae=2-xe,ee=e0+xe,we=2+xe,gmin=2*ae*log(ae)+ee*log(ee)+we*log(we)-xe*log(4);
+const g=2*a*log(a)+e*log(e)+w*log(w)-z*log(4)-gmin,g0=4*log(2)+e0*log(e0)+2*log(2)-gmin;
+const xlo=-0.44,xhi=0.55,xbase=382,xscale=212,gy=237,yscale=195;
+const px=xbase+(z-xlo)*xscale,py=gy-yscale*g,ex=xbase+(xe-xlo)*xscale,ix=xbase-xlo*xscale,iy=gy-yscale*g0;
+box(20,18,274,264,faint,0.10,20);
+box(348,18,272,264,faint,0.10,20);
+box(67,94,180,160,blue,0.11,27);
+box(123,61,68,22,blue,0.13,5);
+frame(123,55,68,28,muted,2,5);
+box(115,38,84,23,muted,0.32,5);
+frame(115,38,84,23,ink,1.5,1,5);
+for(let i=0;i<10;i++){
+line(121+8*i,42,121+8*i,56,ink,1,0.38);
+}
+line(123,80,87,94,muted,2);
+line(191,80,227,94,muted,2);
+frame(67,94,180,160,muted,2,1,27);
+box(74,121,166,126,blue,0.17,20);
+oval(157,122,82,7,aqua,0.15);
+line(83,122,231,122,aqua,1,0.62);
+line(79,145,79,218,ink,2,0.22);
+line(101,247,213,247,ink,1,0.20);
+for(let i=0;i<4;i++){
+const cx=104+35*i,n=i<2?a:i===2?e:w,n0=i<2?2:i===2?e0:2,col=i===0?violet:i===1?blue:i===2?gold:aqua;
+const h=9*n,h0=9*n0,by=231;
+box(cx-9,135,18,96,faint,0.41,8);
+box(cx-9,by-h,18,h,col,0.74,7);
+dash(cx-13,by-h0,cx+13,by-h0,ink,1,0.72);
+line(cx-5,by-h,cx+5,by-h,col,2);
+dot(cx,239,2.5,col);
+}
+const sh=17*(1-u),dir=k===0?-1:1;
+arrow(258,189,258,189+dir*sh,gold,2,1-u);
+for(let i=0;i<5;i++){
+line(378,73+41*i,596,73+41*i,faint,1,0.55);
+}
+arrow(378,242,601,242,muted,1.6);
+arrow(378,242,378,53,muted,1.6);
+mark(366,47,"G",ink);
+mark(605,260,"ξ",ink);
+dash(ex,gy,ex,242,aqua,1.3,0.76);
+dash(ix,iy,ix,242,muted,1,0.60);
+for(let i=0;i<64;i++){
+const j=i/64,l=(i+1)/64,v=lerp(xlo,xhi,j),vv=lerp(xlo,xhi,l);
+const av=2-v,ev=e0+v,wv=2+v,al=2-vv,el=e0+vv,wl=2+vv;
+const gv=2*av*log(av)+ev*log(ev)+wv*log(wv)-v*log(4)-gmin,gl=2*al*log(al)+el*log(el)+wl*log(wl)-vv*log(4)-gmin;
+line(xbase+(v-xlo)*xscale,gy-yscale*gv,xbase+(vv-xlo)*xscale,gy-yscale*gl,blue,2.4);
+const r=z*j,rr=z*l,ar=2-r,er=e0+r,wr=2+r,arr=2-rr,err=e0+rr,wrr=2+rr;
+const gr=2*ar*log(ar)+er*log(er)+wr*log(wr)-r*log(4)-gmin,grr=2*arr*log(arr)+err*log(err)+wrr*log(wrr)-rr*log(4)-gmin;
+line(xbase+(r-xlo)*xscale,gy-yscale*gr,xbase+(rr-xlo)*xscale,gy-yscale*grr,gold,3,0.66);
+}
+dash(px,py,px,242,gold,1,0.56);
+ring(ix,iy,5,ink,1.4,0.82);
+ring(ex,gy,8,aqua,1.5,0.95);
+line(px-24,py+24*yscale*s/xscale,px+24,py-24*yscale*s/xscale,gold,2);
+dot(px,py,4.7,gold);
+meter("酯的量",e,2,"mmol",gold);
+meter("反应商",q,2,"",blue);

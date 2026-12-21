@@ -1,0 +1,32 @@
+怎样看出差值是正还是负？
+移动真实读数
+示意中，蓝针固定在理想值 Gⁱᵈ 的 1000 焦耳处。金针从 800 移到 1200 焦耳，先在蓝针左边，再与它重合，最后到了右边。箭头从蓝针指向金针，带方向的间距就是 Gᴱ。
+===画面===
+const actual=800+400*t
+const excess=actual-1000
+const needle=320+excess*0.92
+const direction=excess<0?red:gold
+box(60,111,520,78,faint,0.55,14)
+frame(60,111,520,78,muted,1,14)
+line(88,150,552,150,muted,2)
+for(let i=0;i<21;i++){
+const x=90+23*i
+const height=i%5==0?18:9
+line(x,150-height/2,x,150+height/2,muted,1)
+}
+line(320,119,320,179,blue,3)
+dot(320,150,6,blue)
+line(needle,134,needle,177,gold,3)
+ring(needle,150,9,gold,2)
+dash(320,180,320,222,blue,1)
+dash(needle,180,needle,222,gold,1)
+if(abs(excess)>8){
+arrow(320,222,needle,222,direction,3)
+}else{
+dot((320+needle)/2,222,4,direction)
+}
+mark(320,84,"Gⁱᵈ",blue)
+mark(needle,50,"G",gold)
+mark((320+needle)/2,260,"Gᴱ",direction)
+meter("真实值",actual,0,"J",gold)
+meter("超额值",excess,0,"J",direction)

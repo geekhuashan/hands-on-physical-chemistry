@@ -1,0 +1,29 @@
+为什么重叠越多能量越低？
+扩大重叠体积
+重叠体积为零时，相互作用能也为零。渗透压固定为41.4帕时，重叠体积每增加10⁻²³立方米，能量就降低4.14×10⁻²²焦耳，因此红点沿直线向右下方移动。
+===画面===
+const h=10*t
+const v=2*pi*h*h*(110-h/3)/10000
+const u=-0.414*v
+const x=110+65*v
+const y=66-59*u
+arrow(110,66,587,66,muted,2)
+arrow(110,245,110,34,muted,2)
+dash(110,230,552,230,muted,1,0.5)
+dash(546,66,546,234,muted,1,0.5)
+line(110,66,x,y,blue,3)
+dash(x,66,x,y,muted,1)
+dash(110,y,x,y,muted,1)
+if(v>0.35){
+const previous=max(0,v-1)
+const px=110+65*previous
+const py=66+59*0.414*previous
+line(px,py,x,py,gold,3)
+arrow(x,py,x,y,red,3)
+}
+dot(x,y,6,red)
+mark(88,44,"U",ink)
+mark(88,70,"0",muted)
+mark(585,92,"Vₒᵥ",ink)
+meter("重叠体积",v,2,"10⁻²³ m³",gold)
+meter("相互作用能",u,2,"10⁻²¹ J",red)

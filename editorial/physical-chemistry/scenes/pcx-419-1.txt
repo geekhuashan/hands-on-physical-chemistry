@@ -1,0 +1,27 @@
+自由能下降，电功怎么是正的？
+推进放电份额
+把自由能下降画成左边蓝色重块下移，这是示意。右边金色箭头同时向上伸，记下对外交出的最大电功。记到半摩尔反应时，左边是负106.15千焦，右边是正106.15千焦。式子前的负号把同一份下降量记成正的输出。
+===画面===
+const fraction=lerp(0.2,1,t)
+const drop=126*fraction
+const energy=212.3*fraction
+const y=81+drop
+line(135,81,135,221,faint,3)
+line(273,81,273,221,faint,3)
+line(364,221,532,221,muted,3)
+dash(136,81,272,81,muted,1)
+frame(151,69,106,24,muted,1,5)
+line(292,81,292,y,blue,2)
+arrow(292,81,292,y,red,3)
+line(258,y,283,y,blue,2)
+box(151,y-12,106,24,blue,0.82,5)
+line(163,y-6,245,y-6,ink,1,0.35)
+line(163,y+6,245,y+6,ink,1,0.35)
+arrow(438,221,438,221-drop,gold,7)
+dash(451,221-drop,510,221-drop,gold,1)
+line(388,228,508,228,faint,2)
+mark(201,43,"G",ink)
+mark(104,153,"ΔᵣG",blue)
+mark(480,48,"w",gold)
+meter("自由能变化",-energy,2,"kJ",blue)
+meter("最大电功",energy,2,"kJ",gold)

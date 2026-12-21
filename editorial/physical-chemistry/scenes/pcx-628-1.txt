@@ -1,0 +1,31 @@
+一百次反应有几次激发？
+调低激发率
+示意图中，每格代表五次反应。把激发份额从20%拖到10%，上层金色从四格缩到两格，下层代表化学事件的二十格始终齐全。r＊只数成功形成的激发态，所以用原来的速率乘这个无单位的份额。
+===画面===
+const fraction=lerp(0.20,0.10,t)
+const excited=100*fraction
+const rate=fraction*1.0e-5
+frame(94,59,452,175,ink,2,1,19)
+line(106,136,534,136,faint,2)
+for(let i=0;i<20;i++){
+const col=i%10
+const row=floor(i/10)
+const x=114+42*col
+const y=152+34*row
+box(x,y,32,24,blue,0.15,5)
+frame(x,y,32,24,blue,1,0.8,5)
+line(x+7,y+12,x+25,y+12,blue,2)
+}
+for(let i=0;i<4;i++){
+const x=114+42*i
+const share=clip(excited/5-i)
+frame(x,78,32,24,muted,1,0.65,5)
+if(share>0){
+box(x,78,32*share,24,gold,0.9,4)
+arrow(x+16,147,x+16,109,gold,2,share)
+}
+}
+mark(68,90,"r＊",ink)
+mark(68,181,"r",ink)
+meter("激发份额",100*fraction,1,"%",gold)
+meter("激发态速率",rate*1.0e6,2,"μmol/(L·s)",gold)

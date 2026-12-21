@@ -1,0 +1,36 @@
+每千克的量怎么换成这一杯？
+调低饱和值
+蓝色矩形示意两个数相乘。宽边 mᵂ 代表固定的 0.200 千克水，高边 b 代表每千克水能留多少甲盐。高边从 0.600 降到 0.450 时，蓝色面积跟着缩小。相乘时千克水约掉，面积读作 0.090 摩尔。
+===画面===
+const b=(600-150*t)/1000
+const water=0.200
+const liquid=b*water
+const x=153
+const y=213
+const w=340*water/0.200
+const h=138*b/0.600
+box(x,y-h,w,h,blue,0.2)
+dash(x,75,x+w,75,muted,1)
+for(let i=1;i<10;i++){
+const gx=x+w*i/10
+line(gx,y-h,gx,y,blue,1,0.3)
+}
+for(let i=1;i<6;i++){
+const gy=y-23*i
+if(gy>y-h){
+line(x,gy,x+w,gy,blue,1,0.3)
+}
+}
+frame(x,y-h,w,h,blue,2)
+line(x-18,y-h,x-4,y-h,ink,2)
+line(x-18,y,x-4,y,ink,2)
+line(x-12,y-h,x-12,y,ink,2)
+mark(111,y-h/2,"b",blue)
+line(x,225,x,240,ink,2)
+line(x+w,225,x+w,240,ink,2)
+line(x,233,x+w,233,ink,2)
+mark(323,260,"mᵂ",ink)
+box(298,y-h/2-16,50,32,blue,0.88,5)
+mark(323,y-h/2,"nᴸ",ink)
+meter("甲盐饱和值",b,3,"mol/kg",blue)
+meter("液相甲盐",liquid,3,"mol",aqua)

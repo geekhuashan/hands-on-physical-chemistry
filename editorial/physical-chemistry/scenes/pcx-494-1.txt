@@ -1,0 +1,35 @@
+一个锌原子会放出几个电子？
+推进锌溶解
+示意图里，每有一个蓝色锌原子离开金属表面，上方水膜里就多一个Zn²⁺，灰色金属里同时多一对向右移动的金点。数到第3个锌离子时，金点已有6个，这就是2e⁻里系数2的来历。
+===画面===
+const count=ceil(3*t)
+box(48,62,544,112,aqua,0.14,8)
+line(52,67,588,67,aqua,2,0.65)
+box(48,174,544,82,muted,0.15,5)
+line(48,174,592,174,muted,2)
+line(49,256,591,256,muted,2)
+for(let i=0;i<18;i++){
+const x=64+30*i
+dot(x,239,5,muted,0.35)
+dot(x+12,220,5,muted,0.28)
+}
+for(let i=0;i<3;i++){
+const x=115+164*i
+const p=ease(t,i/3,(i+1)/3)
+const y=174-73*p
+const ex=x+12+69*p
+ring(x,174,11,blue,1.5,0.65*p)
+if(p>0){
+arrow(x,158,x,127,aqua,2,0.65)
+arrow(x+20,211,x+94,211,gold,2,0.7)
+dot(ex-12,191,4,gold)
+dot(ex,201,4,gold)
+ring(x,y,11,blue,2)
+}
+dot(x,y,8,blue,0.85)
+}
+mark(66,153,"Zn",ink)
+mark(115,75,"Zn²⁺",blue)
+mark(554,197,"e⁻",gold)
+meter("入水锌离子",count,0,"个",blue)
+meter("放出电子",2*count,0,"个",gold)

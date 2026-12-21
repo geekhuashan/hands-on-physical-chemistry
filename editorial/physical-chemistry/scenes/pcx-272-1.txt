@@ -1,0 +1,36 @@
+右碟变满，斜率怎么变？
+向右拨珠
+假设溶液理想稀薄，蓝碟和青碟的填充长度表示两型的份额。青碟从一半增到八成，Q就从1升到4。下方紫箭头始终向左，代表−RT，金箭头向右伸长，代表RT ln Q。首尾相接，净变化就能从负变正。
+===画面===
+const p=0.5+0.3*t
+const q=p/(1-p)
+const rt=8.314*298
+const w=216
+const start=350
+const turn=198
+const end=turn+152*log(q)
+frame(68,61,w,73,muted,2,1,12)
+frame(356,61,w,73,muted,2,1,12)
+box(76,78,200*(1-p),47,blue,0.32,7)
+box(364,78,200*p,47,aqua,0.42,7)
+for(let i=0;i<9;i++){
+const x=86+21*i
+dash(x,113,x,124,muted,1,0.55)
+dash(x+288,113,x+288,124,muted,1,0.55)
+}
+mark(176,38,"α",blue)
+mark(464,38,"β",aqua)
+arrow(297,96,343,96,gold,3)
+line(98,234,541,234,faint,2)
+dash(start,209,start,250,muted,1)
+arrow(start,212,turn,212,violet,4)
+if(end>turn+2){
+arrow(turn,212,end,212,gold,4)
+}
+dot(turn,212,4,violet)
+dot(end,234,6,gold)
+dash(end,218,end,227,gold,1)
+mark(274,181,"−RT",violet)
+mark(start,267,"0",muted)
+meter("反应商",q,2,"1",aqua)
+meter("反应斜率",rt*(log(q)-1)/1000,2,"kJ/mol",gold)

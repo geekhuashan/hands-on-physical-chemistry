@@ -1,0 +1,30 @@
+十纳米平方后有多大？
+增大铺开半径
+左边虚线圈的半径就是λ_D，右边用同样长的边铺成蓝色正方形，让平方看得见。这里固定D为10⁻⁹平方米每秒，半径从5增到10纳米，面积变四倍，τ便从0.025增到0.100微秒，正好落到正文的算例。
+===画面===
+const L=(5+5*t)*1e-9;
+const D=1e-9;
+const tau=L*L/D;
+const r=L*1e10;
+oval(190,155,r,r,aqua,0.07);
+for(let i=0;i<24;i++){
+const a=2*pi*i/24;
+arc(190,155,r,a,a+0.13,aqua,2);
+}
+dot(190,155,8,gold);
+line(190,155,190+r,155,blue,3);
+line(190+r,148,190+r,162,blue,2);
+mark(190+r/2,128,"λ_D",blue);
+box(410,205-r,r,r,blue,0.12);
+frame(410,205-r,r,r,blue,2);
+for(let i=1;i<5;i++){
+const q=i/5;
+line(410+r*q,205-r,410+r*q,205,blue,1,0.3);
+line(410,205-r+r*q,410+r,205-r+r*q,blue,1,0.3);
+}
+line(410,219,410+r,219,blue,3);
+mark(410+r/2,247,"λ_D",blue);
+mark(410+r/2,77,"λ_D²",blue);
+arrow(315,155,375,155,muted,2);
+meter("屏蔽长度",L*1e9,1,"nm",blue);
+meter("重建时间",tau*1e6,3,"μs",gold);

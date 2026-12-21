@@ -1,0 +1,38 @@
+两个负对数相除看什么？
+拉开活度差距
+左边示意数了50个粒子，49个蓝点是水，所以xＡ固定在0.98。右边从零沿负方向量两段对数，金点从0.980对应的位置移到0.975对应的位置。两段同向，长度相除为正，末端的比值约为1.25。
+===画面===
+const moleFraction=0.98
+const activity=lerp(0.98,0.975,t)
+const idealLength=-log(moleFraction)*7100
+const actualLength=-log(activity)*7100
+const zero=561
+const idealX=zero-idealLength
+const actualX=zero-actualLength
+frame(49,79,240,141,ink,2,10)
+box(50,80,238,139,blue,0.06,9)
+for(let i=0;i<50;i++){
+const row=floor(i/10)
+const column=i-10*row
+const px=66+23*column+3*sin(i*7)
+const py=100+25*row+3*cos(i*5)
+if(i==49){
+frame(px-6,py-5,12,10,violet,2,3)
+}else{
+dot(px,py,3.5,blue,0.8)
+}
+}
+mark(168,53,"xＡ",blue)
+arrow(571,151,325,151,muted,2)
+line(zero,142,zero,161,muted,2)
+mark(zero,181,"0",muted)
+dash(idealX,111,idealX,204,muted,1)
+line(idealX,151,zero,151,blue,4)
+dot(idealX,151,5,blue)
+arrow(zero,205,actualX,205,gold,3)
+line(zero,165,zero,213,muted,1)
+dot(actualX,205,6,gold)
+mark(idealX,91,"xＡ",blue)
+mark(actualX,236,"aＡ",gold)
+meter("水活度",activity,3,"",gold)
+meter("渗透因子",log(activity)/log(moleFraction),2,"",blue)

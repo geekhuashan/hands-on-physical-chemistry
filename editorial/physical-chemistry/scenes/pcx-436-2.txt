@@ -1,0 +1,31 @@
+两段起落怎样合成一段？
+调高首步电势
+Ⅲ、Ⅱ和Fe依次代表三价铁、二价铁和金属铁。金箭头下降对应−FE₁，紫箭头上升对应−2FE₂。红箭头量两步合计的自由能变化，首步电势调高时，它从每摩尔约10.6千焦降到4.8千焦。
+===画面===
+const e1=lerp(0.77,0.83,t)
+const e2=-0.44
+const total=-96485*(e1+2*e2)/1000
+const y0=91
+const y1=y0+96485*e1/1000*1.65
+const y2=y0-total*1.65
+dash(105,y0,590,y0,muted,1)
+mark(607,y0,"0",muted)
+box(70,y0-13,90,26,gold,0.12,5)
+frame(70,y0-13,90,26,gold,1,0.8,5)
+mark(115,54,"Ⅲ",ink)
+line(147,y0,222,y0,gold,2)
+arrow(222,y0,222,y1,gold,5)
+line(222,y1,381,y1,muted,2)
+box(256,y1-12,91,24,blue,0.12,5)
+frame(256,y1-12,91,24,blue,1,0.8,5)
+mark(302,258,"Ⅱ",ink)
+arrow(381,y1,381,y2,violet,5)
+line(381,y2,495,y2,violet,2)
+box(414,y2-12,81,24,violet,0.12,5)
+frame(414,y2-12,81,24,violet,1,0.8,5)
+mark(454,35,"Fe",ink)
+dash(496,y2,578,y2,red,1)
+arrow(550,y0,550,y2,red,3)
+mark(548,42,"ΔG°",red)
+meter("首步电势",e1,2,"V",gold)
+meter("总自由能",total,1,"kJ/mol",red)

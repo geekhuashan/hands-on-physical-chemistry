@@ -1,0 +1,30 @@
+为什么取半份就只占一半？
+增减配方份数
+蓝槽的横截面处处相同，灰虚线标出一整份的液柱终点。λ等于0.5时，水和蔗糖各取一半，混匀后液柱也只有原来的一半长。横截面固定，液柱长度和体积V都随λ同比变化。
+===画面===
+const fraction=lerp(0.5,4,t)
+const serving=1242/1.12
+const end=70+115*fraction
+box(70,102,end-70,106,blue,0.15)
+for(let i=0;i<32;i++){
+const x=77+i*14
+if(x+4<end){
+const y=134+10*sin(i*1.7)
+line(x-3,y,x+3,y,aqua,2,0.55)
+line(x-2,y+34,x+4,y+34,blue,2,0.45)
+line(x-3,y+52,x+2,y+52,aqua,2,0.55)
+}
+}
+line(70,102,548,102,ink,2)
+line(70,208,548,208,ink,2)
+line(70,102,70,208,ink,3)
+dash(185,83,185,221,muted,2)
+line(end,97,end,213,gold,5)
+line(70,241,end,241,gold,2)
+line(70,234,70,248,gold,2)
+line(end,234,end,248,gold,2)
+mark(185,43,"1",muted)
+mark((70+end)/2,267,"λ",ink)
+mark((70+end)/2,79,"V",blue)
+meter("蔗糖用量",fraction,2,"mol",aqua)
+meter("混合体积",fraction*serving,0,"mL",blue)

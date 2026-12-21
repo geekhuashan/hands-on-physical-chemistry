@@ -1,0 +1,40 @@
+比例相加，为什么得到对数？
+推进积分终点
+把模板总浓度除以起始值，横坐标就从一走到当前浓度比R。紫框用左端高度估计一小片面积，条宽趋零时累加得到金色面积ln R。经过十分钟，浓度比达到e，面积等于一。
+===画面===
+const elapsed=10*t;
+const R=exp(0.1*elapsed);
+const endx=100+220*(R-1);
+line(70,245,580,245,muted,2);
+line(100,253,100,39,muted,2);
+mark(582,267,"u",muted);
+mark(58,43,"1/u",muted);
+dash(100,75,540,75,faint,1);
+dash(478.02,245,478.02,182.46,faint,1);
+if(R>1){
+const step=(R-1)/80;
+const width=220*step;
+for(let i=0;i<80;i++){
+const height=170/(1+(i+0.5)*step);
+box(100+i*width,245-height,width,height,gold,0.5);
+}
+}
+for(let i=0;i<80;i++){
+const u=1+2*i/80;
+const v=1+2*(i+1)/80;
+line(100+220*(u-1),245-170/u,100+220*(v-1),245-170/v,blue,3);
+}
+if(R>1){
+const slice=0.045;
+const left=max(1,R-slice);
+line(100+220*(left-1),245,100+220*(left-1),245-170/left,violet,2);
+line(100+220*(left-1),245-170/left,endx,245-170/left,violet,2);
+dash(endx,245,endx,245-170/left,gold,2);
+}
+dot(endx,245-170/R,5,gold);
+mark(100,271,"1",muted);
+if(R>1.18){
+mark(endx,271,"R",gold);
+}
+meter("经过时间",elapsed,1,"min",blue);
+meter("对数面积",log(R),2,"1",gold);

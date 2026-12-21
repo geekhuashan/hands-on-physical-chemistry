@@ -1,0 +1,29 @@
+为什么电荷要除以F？
+累加通过电荷
+托盘里一格装10库仑，填格的青色面积代表q。每摩尔电子对应约96485库仑，所以把青色总量除以F，就读成电子的摩尔数nₑ。填满三格是30.0库仑，对应约311微摩尔电子。
+===画面===
+const q=60*t
+box(47,67,546,174,muted,0.11,17)
+frame(47,67,546,174,ink,2,0.8,17)
+line(59,80,581,80,muted,1,0.6)
+line(59,226,581,226,muted,1,0.6)
+for(let i=0;i<6;i++){
+const x=67+86*i
+const fill=clip(q/10-i)
+frame(x,104,76,96,muted,1.5,0.8,7)
+if(fill>0){
+box(x+3,109,70*fill,86,aqua,0.5,3)
+line(x+3+70*fill,110,x+3+70*fill,194,blue,2)
+}
+for(let j=0;j<3;j++){
+const tick=x+3+17.5*(j+1)
+line(tick,192,tick,199,muted,1)
+}
+}
+line(67,249,573,249,muted,1.5)
+line(67,244,67,254,muted,1.5)
+line(573,244,573,254,muted,1.5)
+mark(320,43,"q",ink)
+mark(320,271,"nₑ",ink)
+meter("通过电荷",q,1,"C",blue)
+meter("电子物质的量",q/96485*1000000,0,"μmol",blue)

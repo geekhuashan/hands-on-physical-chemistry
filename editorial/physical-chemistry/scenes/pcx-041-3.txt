@@ -1,0 +1,42 @@
+每小段扣水怎样合成一次？
+累加放水时长
+蓝线表示恒定的流出质量流率，金线向右移动，青色面积随放水时长增大。每片宽度乘蓝线的高度，得到这一小段流出的质量。到0.60秒，六片合计流出3.0克，壶内余水为297克。
+===画面===
+const time=0.60*t;
+const lost=5.0*time;
+const remaining=300-lost;
+const edge=100+700*time;
+dash(100,95,550,95,muted,1.5);
+dash(520,95,520,235,muted,1.5);
+for(let i=0;i<6;i++){
+const fraction=clip((time-0.10*i)/0.10);
+const left=100+70*i;
+if(fraction>0){
+box(left,95,70*fraction,140,aqua,0.30);
+}
+if(i>0){
+if(edge>left){
+line(left,95,left,235,aqua,1.5);
+}
+}
+}
+for(let i=0;i<7;i++){
+const x=100+70*i;
+line(x,235,x,241,muted,1.5);
+}
+for(let i=0;i<5;i++){
+const y=235-28*(i+1);
+line(94,y,100,y,muted,1.5);
+}
+arrow(100,235,570,235,muted,2);
+arrow(100,235,100,55,muted,2);
+line(100,95,520,95,blue,3);
+line(edge,95,edge,235,gold,3);
+dot(edge,95,5,gold);
+mark(588,235,"t",muted);
+mark(72,54,"ṁₒ",muted);
+mark(73,95,"5",blue);
+mark(520,265,"0.6",muted);
+mark(max(124,edge),64,"t",gold);
+meter("累计流出",lost,2,"克",aqua);
+meter("壶内余水",remaining,2,"克",blue);

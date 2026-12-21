@@ -1,0 +1,29 @@
+频率翻倍，能级怎么变？
+提高振动频率
+蓝色横线是能级，右侧金色箭头跨过的一格就是ε。把ν_E从约25太赫兹推到约50太赫兹，格距随之翻倍，θ_E也从1200升到2400开尔文。h和k_B都固定，同一份能量只是换了两种写法。
+===画面===
+const theta=1200+1200*t;
+const h=6.62607015e-34;
+const kb=1.380649e-23;
+const energy=kb*theta;
+const frequency=energy/h/1e12;
+const gap=35*theta/1200;
+line(135,255,505,255,muted,2);
+const anchor=255;
+for(let i=0;i<4;i++){
+const y=anchor-i*gap;
+line(175,y,440,y,blue,3);
+}
+line(135,45,135,255,muted,2);
+arrow(135,65,135,40,muted,2);
+mark(105,43,"E",ink);
+dot(300,255,7,aqua);
+dot(300,255-gap,7,aqua);
+arrow(480,251,480,259-gap,gold,3);
+arrow(480,259-gap,480,251,gold,3);
+dash(442,255-gap,495,255-gap,faint,1);
+dash(442,255,495,255,faint,1);
+mark(520,255-gap/2,"ε",gold);
+mark(300,278,"0",muted);
+meter("频率",frequency,1,"THz",blue);
+meter("特征温度",theta,0,"K",gold);

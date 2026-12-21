@@ -1,0 +1,32 @@
+半速时哪两段一样长？
+增加抑制剂
+青段是达到半速所需的cₛ。分母要正好是cₛ的两倍，所以上方灰紫两段合起来得和青段一样长。Kₘ和Kᵢ都取每升1毫摩尔，抑制剂从每升2加到4时，青段的读数便从3移到5。
+===画面===
+const ci=4*t
+const app=1+ci
+const x=104
+const split=x+79
+const end=x+79*app
+const middle=(x+end)/2
+box(x,104,79,41,muted,0.32)
+if(ci>0){
+box(split,104,79*ci,41,violet,0.55)
+}
+box(x,145,79*app,41,aqua,0.57)
+frame(x,104,79*app,82,ink,2)
+line(x,145,end,145,ink,2)
+line(split,104,split,145,ink,2)
+dash(x,89,x,222,muted,1)
+dash(end,89,end,222,muted,1)
+line(x,220,end,220,aqua,2)
+line(x,214,x,226,aqua,2)
+line(end,214,end,226,aqua,2)
+line(x+39.5,82,x+39.5,98,muted,2)
+mark(x+39.5,66,"Kₘ",ink)
+if(ci>=0.35){
+line((split+end)/2,82,(split+end)/2,98,violet,2)
+mark((split+end)/2,66,"cᵢ",violet)
+}
+mark(middle,248,"cₛ",ink)
+meter("自由抑制剂",ci,2,"mmol/L",violet)
+meter("半速底物",app,2,"mmol/L",aqua)

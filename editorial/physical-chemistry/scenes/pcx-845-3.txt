@@ -1,0 +1,28 @@
+两个i怎么让半格变负？
+再乘一个i
+示意用箭头画复数。顺序差iℏ乘上交叉项的系数i／(2ℏ)，ℏ约掉，箭头长度只剩半格。先看到朝上的i／2，再乘一个i就逆时针转四分之一圈，箭头正好朝左，落到−1／2。
+===画面===
+const cx=331
+const cy=207
+const r=141
+const angle=pi/2+pi*t/2
+const px=cx+r*cos(angle)
+const py=cy-r*sin(angle)
+box(68,43,505,204,faint,0.22,12)
+dash(190,cy,190,253,muted,1)
+dash(94,66,331,66,muted,1)
+arrow(87,cy,557,cy,muted,2)
+arrow(cx,255,cx,36,muted,2)
+arc(cx,cy,r,pi,1.5*pi,faint,5)
+arc(cx,cy,r,-angle,-pi/2,violet,4)
+dash(cx,cy,cx,66,blue,2,0.65)
+dot(cx,66,4,blue)
+dot(190,cy,4,red)
+arrow(cx,cy,px,py,gold,5)
+dot(px,py,5,gold)
+mark(576,208,"Re",ink)
+mark(358,39,"Im",ink)
+mark(190,273,"−½",red)
+mark(380,65,"i/2",blue)
+meter("转过角度",90*t,0,"°",violet)
+meter("实轴投影",0.5*cos(angle),2,"",red)

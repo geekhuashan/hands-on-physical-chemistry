@@ -1,0 +1,41 @@
+为什么能把半个底长提出来？
+挪动切分点
+金点一挪，蓝块变高，另两块也跟着变形。每块始终拿纸的一整条边作底，三条底都长a。示意纸高10厘米，蓝色垂线d₁从4变到7厘米，蓝块面积就是a乘这段再除以二。三块都有a/2，合计时只需乘一次。
+===画面===
+const h=210
+const l=320-h/sqrt(3)
+const r=320+h/sqrt(3)
+const y=247
+const top=y-h
+const px=331-27*t
+const py=y-h*(0.4+0.3*t)
+const u=((px-320)*(r-320)+(py-top)*h)/(pow(r-320,2)+h*h)
+const v=((px-320)*(l-320)+(py-top)*h)/(pow(l-320,2)+h*h)
+const rx=lerp(320,r,u)
+const ry=lerp(top,y,u)
+const lx=lerp(320,l,v)
+const ly=lerp(top,y,v)
+for(let i=0;i<82;i++){
+const f=(i+0.5)/82
+line(px,py,lerp(l,r,f),y,blue,2.8,0.19)
+line(px,py,lerp(320,r,f),lerp(top,y,f),gold,2.8,0.19)
+line(px,py,lerp(320,l,f),lerp(top,y,f),violet,2.8,0.19)
+}
+line(l,y,r,y,ink,2)
+line(r,y,320,top,ink,2)
+line(320,top,l,y,ink,2)
+line(px,py,l,y,ink,1)
+line(px,py,r,y,ink,1)
+line(px,py,320,top,ink,1)
+line(px,py,px,y,blue,3)
+line(px,py,rx,ry,gold,3)
+line(px,py,lx,ly,violet,3)
+line(px,y-8,px+8,y-8,blue,1.5)
+line(px+8,y-8,px+8,y,blue,1.5)
+dot(px,py,5,gold)
+mark(px+23,lerp(py,y,0.66),"d₁",blue)
+mark(rx+29,ry-4,"d₂",ink)
+mark(lx-29,ly-4,"d₃",violet)
+mark(320,271,"a",ink)
+meter("水的垂距",(y-py)/21,1,"厘米",blue)
+meter("蓝块面积",(y-py)/21*10/sqrt(3),1,"平方厘米",blue)

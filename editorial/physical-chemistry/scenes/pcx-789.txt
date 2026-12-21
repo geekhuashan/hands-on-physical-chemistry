@@ -1,0 +1,77 @@
+浓度差翻倍，糖粒会长到多大？
+浓度差0.01
+浓度差0.02
+糖粒收料|看杯中糖粒从虚线圆向外长，青色箭头指向球面，球越大，每秒收到的糖越多。|\dot n=4\pi aD\Delta c
+摊到球面|沿金色半径看球面外移，把每秒来料换成固体体积，再除以球面面积便得外移速度。|\dot a=\frac{DV_m\Delta c}{a}
+平方读数|右侧金点沿直线走，高度是半径平方，浓度差加倍时斜率加倍，末点开方得半径。|a^2=a_0^2+2DV_m\Delta c\,t
+示意假设球形糖粒悬在静水中且扩散近似稳态，按钮浓度差以摩尔每立方米计，主例七十五秒后半径为二百纳米。
+杯中糖粒
+半径平方
+推进生长
+===画面===
+const seconds=75*ease(t,0,0.96), delta=0.01*(1+k), d=1e-9, vm=2e-5, a0=1e-7;
+const a2=a0*a0+2*d*vm*delta*seconds, nm=sqrt(a2)*1e9, nm2=a2*1e18;
+const cx=156, cy=155, r=0.264*nm, r0=26.4;
+const x0=386, y0=248, gx=2.8, gy=0.0026, px=x0+gx*seconds, py=y0-gy*nm2, startY=y0-gy*10000;
+const endX=x0+gx*75, endY=y0-gy*(a0*a0+2*d*vm*delta*75)*1e18;
+box(0,0,640,300,faint);
+line(321,24,321,276,faint,1,0.45);
+box(34,41,244,222,blue,0.10,18);
+box(41,48,230,207,blue,0.13,12);
+oval(156,48,114,8,aqua,0.12);
+line(43,48,269,48,aqua,1,0.53);
+line(34,31,34,240,muted,2);
+arc(57,240,23,pi/2,pi,muted,2);
+line(57,263,255,263,muted,2);
+arc(255,240,23,0,pi/2,muted,2);
+line(278,240,278,31,muted,2);
+line(29,31,46,31,ink,2,0.65);
+line(266,31,283,31,ink,2,0.65);
+for(let i=0;i<7;i++){
+const yy=68+25*i;
+line(42,yy,49+5*(i%2),yy,muted,1,0.72);
+}
+for(let i=0;i<3;i++){
+const fraction=0.13+0.11*i;
+ring(cx,cy,r/(1-fraction),aqua,1,0.24+0.08*i);
+}
+for(let i=0;i<7;i++){
+const ang=(i+0.5)*2*pi/7, ux=cos(ang), uy=sin(ang);
+const outer=r/0.65+5, inner=r/0.87+2;
+arrow(cx+outer*ux,cy+outer*uy,cx+inner*ux,cy+inner*uy,aqua,1.7,0.86);
+}
+dot(cx,cy,r,blue,0.94);
+oval(cx-0.23*r,cy-0.25*r,0.52*r,0.37*r,ink,0.14);
+ring(cx,cy,r,ink,1.5,0.88);
+for(let i=0;i<20;i++){
+const ang=i*pi/10;
+arc(cx,cy,r0,ang,ang+pi/18,ink,1,0.74);
+}
+line(cx,cy,cx+r,cy,gold,2);
+dot(cx,cy,2.5,gold);
+dot(cx+r,cy,3.4,gold);
+for(let i=0;i<7;i++){
+const yy=y0-26*(i+1);
+line(x0,yy,604,yy,faint,1,0.62);
+}
+for(let i=0;i<5;i++){
+const xx=x0+42*(i+1);
+line(xx,53,xx,y0,faint,1,0.62);
+}
+arrow(x0,y0,608,y0,muted,1.5);
+arrow(x0,y0,x0,38,muted,1.5);
+mark(612,266,"t",ink);
+mark(357,46,"a²",ink);
+dash(x0,startY,endX,endY,blue,2,0.72);
+dash(x0,startY,px,startY,aqua,1,0.58);
+dash(px,py,px,y0,muted,1,0.68);
+dash(x0,py,px,py,gold,1,0.45);
+if(seconds>0){
+line(px,startY,px,py,aqua,2,0.84);
+line(x0,startY,px,py,gold,3);
+}
+ring(endX,endY,4.5,blue,1.5);
+dot(x0,startY,3.4,ink);
+dot(px,py,5,gold);
+meter("半径",nm,1,"nm",blue);
+meter("半径平方",nm2,0,"nm²",blue);

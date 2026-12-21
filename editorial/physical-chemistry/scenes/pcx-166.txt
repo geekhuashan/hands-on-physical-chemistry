@@ -1,0 +1,72 @@
+终点体积相同，逸度也相同吗？
+偏差随压线性
+偏差随压平方
+压住气体|青色气体随活塞右侧推杆向左收缩，白色虚线标出同压理想体积，两者间距就是偏差。|Z=\frac{pV_m}{RT}
+逐段记账|右图金点随压力向右走，青色窄条向下累加，把每段体积偏差换成对数逸度的增量。|\mathrm d\ln\phi=\frac{Z-1}{p}\mathrm dp
+面积定值|推到终点时两种气体体积相同，右图矩形与三角形面积不同，取指数后逸度读数便分开。|f=p\exp\!\left(\int_0^p\frac{Z-1}{p'}\mathrm dp'\right)
+假设恒温单相，活塞从25千帕起压，右图面积从零压累计；终点均为100千帕，线性例逸度98.02千帕，粒子仅作示意。
+恒温活塞筒
+沿途偏差面积
+缓慢推入活塞
+===画面===
+const u=ease(t,0,0.9), q=0.25+0.75*u, p=100*q;
+const z=1-0.02*(k===0?q:q*q), z0=1-0.02*(k===0?0.25:0.0625);
+const area=k===0?-0.02*q:-0.01*q*q, fug=p*exp(area);
+const len=188*0.25*z/q, pos=65+len, ideal=65+188*0.25/q;
+const gx=378, gy=83, gw=224, gh=132, px=gx+gw*q, py=gy+gh*(k===0?1:q);
+box(22,32,270,230,faint,0.22,18);
+frame(22,32,270,230,blue,1.5,0.45,18);
+line(35,246,278,246,blue,2,0.5);
+for(let i=0;i<9;i++){
+const bx=43+i*28;
+line(bx,249,bx,255,aqua,2,0.5);
+}
+box(51,97,219,106,muted,0.2,8);
+box(59,105,203,90,ink,0.05,4);
+box(65,109,len,82,aqua,0.17,2);
+frame(59,105,203,90,ink,2,0.85,4);
+line(65,105,65,195,ink,4);
+box(38,139,21,22,muted,1,3);
+box(30,134,10,32,gold,1,3);
+line(33,140,37,145,ink,1.5);
+line(33,151,37,156,ink,1.5);
+dash(253,109,253,191,muted,1.5,0.65);
+dash(ideal,109,ideal,191,ink,2,0.9);
+for(let i=0;i<11;i++){
+const sx=69+i*18;
+line(sx,99,sx,105,muted,1);
+}
+for(let i=0;i<18;i++){
+const col=i%6, row=floor(i/6), dx=0.025*sin(2*pi*(u*2+i/7)), dy=4*sin(2*pi*(u*2+i/9));
+dot(65+len*(0.09+col*0.16+dx),126+row*24+dy,3.4,aqua,0.95);
+}
+box(pos-3,107,7,86,blue,1,2);
+frame(pos-3,107,7,86,ink,1,0.7,2);
+box(pos+4,145,278-pos,10,muted,1,3);
+box(279,125,8,50,ink,0.9,3);
+arrow(286,76,260,76,gold,3,0.9);
+line(pos,207,ideal,207,gold,3);
+dot(pos,207,2.5,gold);
+dot(ideal,207,2.5,ink);
+line(351,257,617,257,faint,1);
+for(let i=0;i<5;i++){
+const xx=gx+i*gw/4;
+dash(xx,gy,xx,239,faint,1,0.65);
+}
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64, h=gh*(k===0?1:(a+b)/2);
+if(a<q){
+box(gx+gw*a,gy,gw*(min(b,q)-a)+0.1,h,aqua,0.3);
+}
+line(gx+gw*a,gy+gh*(k===0?1:a),gx+gw*b,gy+gh*(k===0?1:b),blue,2.5);
+}
+arrow(gx,gy,613,gy,muted,2);
+arrow(gx,64,gx,241,muted,2);
+mark(609,60,"p",ink);
+mark(359,57,"g",ink);
+dash(px,gy,px,py,gold,1.5,0.9);
+line(max(gx,px-5),gy,max(gx,px-5),py,gold,3,0.8);
+dot(px,py,5,gold);
+ring(gx,gy+gh*(k===0?1:0),4,ink,1.5);
+meter("压力",p,1,"kPa",blue);
+meter("逸度",fug,2,"kPa",aqua);

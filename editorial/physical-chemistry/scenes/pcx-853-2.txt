@@ -1,0 +1,33 @@
+相减时虚部去哪了？
+旋转方位角
+图取赤道。蓝箭头是 Y₋，紫箭头是取反后的 Y₊。两箭头首尾相接，虚部一下一上，恰好抵消。青线表示相减所得的实部，方位角为 60° 时等于单项峰值。金线表示再除以 √2 得到的 pₓ。
+===画面===
+const phi=90*t
+const a=phi*pi/180
+const A=sqrt(3/(8*pi))
+const u=118*cos(a)
+const v=118*sin(a)
+const ox=198
+const oy=151
+const mid=ox+u
+const end=ox+2*u
+const result=ox+sqrt(2)*u
+dash(ox,oy,476,oy,muted,1)
+arrow(ox,oy,ox,108,muted,2)
+mark(493,151,"Re",muted)
+mark(174,113,"Im",muted)
+dash(mid,oy,mid,oy+v,faint,2)
+dash(end,oy,end,107,muted,1)
+arrow(ox,oy,mid,oy+v,blue,4)
+arrow(mid,oy+v,end,oy,violet,4)
+dot(mid,oy+v,5,ink)
+line(ox,101,end,101,aqua,5)
+dot(end,101,4,aqua)
+line(ox,52,result,52,gold,5)
+dot(result,52,4,gold)
+mark(131,101,"2Re",aqua)
+mark(144,52,"pₓ",gold)
+mark((ox+mid)/2-27,oy+v/2+26,"Y₋",blue)
+mark((mid+end)/2+39,oy+v/2+26,"−Y₊",violet)
+meter("方位角",phi,0,"°",blue)
+meter("角函数",sqrt(2)*A*cos(a),3,"1",gold)

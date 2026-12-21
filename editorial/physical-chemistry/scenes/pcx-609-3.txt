@@ -1,0 +1,34 @@
+甲也迈步，为啥扩散系数相加？
+加快甲扩散
+同一时间内，甲沿蓝色横线、乙沿青色竖线各自独立选方向。跟着甲看，乙有四个金色落点。两条直角边的长度平方用同一比例表示各自的扩散系数，两者相加就是金色斜线的长度平方所表示的相对扩散系数。
+===画面===
+const da = 1+t
+const db = 1
+const dx = 100*sqrt(da)
+const dy = 100*sqrt(db)
+const xl = 320-dx
+const xr = 320+dx
+const yt = 150-dy
+const yb = 150+dy
+box(xl,yt,2*dx,2*dy,gold,0.06)
+frame(xl,yt,2*dx,2*dy,muted,1,0.55)
+line(320,150,xl,yt,gold,2,0.65)
+line(320,150,xr,yt,gold,2,0.65)
+line(320,150,xl,yb,gold,2,0.65)
+line(320,150,xr,yb,gold,3)
+arrow(320,150,xl,150,blue,3)
+arrow(320,150,xr,150,blue,3)
+arrow(320,150,320,yt,aqua,3)
+arrow(320,150,320,yb,aqua,3)
+line(xr,150,xr,yb,aqua,3)
+line(xr-10,150,xr-10,160,ink,1)
+line(xr-10,160,xr,160,ink,1)
+dot(320,150,5,ink)
+dot(xl,yt,6,gold)
+dot(xr,yt,6,gold)
+dot(xl,yb,6,gold)
+dot(xr,yb,6,gold)
+mark(320+dx/2,274,"D_A",blue)
+mark(xr+34,194,"D_B",aqua)
+meter("甲扩散系数",da,2,"10⁻⁹ m²/s",blue)
+meter("相对扩散",da+db,2,"10⁻⁹ m²/s",gold)

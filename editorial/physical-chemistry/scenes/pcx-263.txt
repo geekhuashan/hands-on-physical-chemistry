@@ -1,0 +1,78 @@
+井盖里的石墨尖端会放大多少应力？
+窄孔 0.02 mm
+宽孔 0.10 mm
+轮下看孔|车轮滚上井盖时看下方的放大剖面，蓝色椭圆孔的横向长度固定，上下箭头表示受拉方向。|x=a\cos\theta,\ y=b\sin\theta
+贴圆量弯|青点从右端沿孔边向上走，比较它和贴圆在同一高度向左退的距离，端头越钝贴圆越大。|a-x\approx\frac{y^2}{2\rho},\ \rho=\frac{b^2}{a}
+读出峰值|沿右图金点的虚线读横轴远处应力和纵轴尖端应力，远处应力非零时，两者相除就是直线的斜率，也就是放大倍数。|\sigma_{\max}=\sigma_\infty(1+2\sqrt{a/\rho})
+假设无限大均匀各向同性线弹性薄板带自由孔边，井盖与孔均为示意，窄孔在远处拉到2兆帕时尖端达42兆帕。
+井盖与孔
+远处与尖端应力
+推车上井盖
+===画面===
+const u=ease(t,0,0.94), a=0.20, b=k===0?0.02:0.10, rho=b*b/a, gain=1+2*sqrt(a/rho), far=2*u, peak=gain*far;
+const cx=151, cy=221, ra=72, rb=ra*b/a, tip=cx+ra, cr=ra*rho/a, wheel=76+94*u;
+const theta=0.08*ease(t,0.30,0.86), px=cx+ra*cos(theta), py=cy-rb*sin(theta), rise=cy-py, qx=tip-cr+sqrt(max(0,cr*cr-rise*rise));
+const x0=390, y0=240, xEnd=594, yTop=46, run=193, scale=4.05, gx=x0+run*u, gy=y0-scale*peak;
+box(0,0,640,300,faint);
+box(27,110,260,25,muted,0.22,3);
+line(27,110,286,110,muted,2);
+box(108,110,155,15,blue,0.30,4);
+frame(108,110,155,15,blue,1.5,0.85,4);
+for(let i=0;i<8;i++){
+const tx=115+i*18;
+line(tx,108,tx+9,108,blue,3);
+}
+line(44,126,98,126,faint,2);
+line(269,126,283,126,faint,2);
+dot(wheel,76,32,faint);
+ring(wheel,76,31,ink,4,0.92);
+ring(wheel,76,24,muted,1.5,0.8);
+for(let i=0;i<8;i++){
+const phi=i*pi/4+94*u/31;
+line(wheel+5*cos(phi),76+5*sin(phi),wheel+23*cos(phi),76+23*sin(phi),muted,1.3,0.82);
+}
+dot(wheel,76,4,ink);
+line(wheel,76,wheel+21,31,blue,5);
+line(wheel+12,31,wheel+34,31,ink,3);
+line(142,125,53,169,muted,1,0.62);
+line(193,125,262,169,muted,1,0.62);
+dot(170,122,3,gold,0.55+0.45*u);
+box(34,169,238,104,blue,0.14,10);
+frame(34,169,238,104,muted,1.3,0.7,10);
+for(let i=0;i<6;i++){
+const lx=54+i*39, al=0.25+0.75*u;
+arrow(lx,190,lx,187-11*u,blue,2,al);
+arrow(lx,251,lx,254+11*u,blue,2,al);
+}
+oval(cx,cy,ra,rb,faint);
+dash(cx-ra,cy,tip,cy,muted,1,0.40);
+dash(tip,180,tip,258,aqua,1,0.45);
+for(let i=0;i<80;i++){
+const p=i*pi/40, q=(i+1)*pi/40;
+line(cx+ra*cos(p),cy-rb*sin(p),cx+ra*cos(q),cy-rb*sin(q),blue,1.8,0.92);
+}
+ring(tip-cr,cy,cr,violet,1.7,0.9);
+for(let i=0;i<16;i++){
+const p=theta*i/16, q=theta*(i+1)/16;
+line(cx+ra*cos(p),cy-rb*sin(p),cx+ra*cos(q),cy-rb*sin(q),aqua,2.4);
+}
+line(qx,py,tip,py,aqua,1,0.85);
+dot(px,py,1.8,aqua,0.95);
+dot(tip,cy,1.8+1.8*u,gold,0.45+0.55*u);
+for(let i=0;i<5;i++){
+const gridY=y0-i*40.5, gridX=x0+i*run/4;
+line(x0,gridY,x0+run,gridY,faint,1,0.5);
+line(gridX,yTop,gridX,y0,faint,1,0.5);
+}
+arrow(x0,y0,xEnd,y0,muted,1.6);
+arrow(x0,y0,x0,40,muted,1.6);
+mark(601,258,"σ∞",ink);
+mark(368,43,"σₘ",ink);
+line(x0,y0,x0+run,y0-2*gain*scale,blue,2,0.46);
+line(x0,y0,gx,gy,aqua,3,0.95);
+dash(x0,gy,gx,gy,gold,1,0.68);
+dash(gx,gy,gx,y0,gold,1,0.68);
+ring(x0,y0,4,muted,1.4);
+dot(gx,gy,5,gold);
+meter("远处应力",far,2,"MPa",blue);
+meter("尖端应力",peak,2,"MPa",gold);

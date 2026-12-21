@@ -1,0 +1,42 @@
+为什么电荷是长方形的面积？
+增加通电时间
+蓝色长方形的高度 I 固定在 0.100 安，每多一秒就添上 0.100 库仑，宽到 193 秒时面积 Q 是 19.3 库仑。用 Q 除以 2F，得到 0.100 毫摩尔氢。右管示意同温同压下，气层随产氢量加深。
+===画面===
+const seconds = 193*t
+const current = 0.100
+const Q = current*seconds
+const n = Q/(2*96500)
+const end = 100+265*seconds/193
+const top = 214-110*current/0.100
+const water = 65+106*n/0.000100
+dash(100,top,375,top,muted,1,0.7)
+dash(365,top,365,214,muted,1,0.6)
+box(100,top,end-100,214-top,blue,0.18)
+line(100,top,375,top,blue,2)
+line(end,top,end,214,gold,3)
+arrow(100,214,390,214,muted,2)
+arrow(100,214,100,65,muted,2)
+dot(end,top,4,gold)
+mark(76,69,"I",ink)
+mark(403,232,"t",ink)
+mark(84,235,"0",muted)
+mark(365,240,"193",muted)
+if (end>151){
+mark((100+end)/2,157,"Q",blue)
+}
+arrow(415,153,466,153,ink,2)
+box(475,190,92,60,blue,0.13,6)
+line(475,190,490,190,blue,2)
+line(552,190,567,190,blue,2)
+box(490,65,62,water-65,aqua,0.22)
+box(490,water,62,224-water,blue,0.23)
+line(490,224,490,65,ink,2)
+line(490,65,552,65,ink,2)
+line(552,65,552,224,ink,2)
+line(490,water,552,water,gold,2)
+for(let i=0;i<6;i++){
+line(540,83+22*i,550,83+22*i,muted,1)
+}
+mark(521,38,"H₂",aqua)
+meter("总电荷",Q,1,"库仑",blue)
+meter("产氢量",1000*n,3,"毫摩尔",aqua)

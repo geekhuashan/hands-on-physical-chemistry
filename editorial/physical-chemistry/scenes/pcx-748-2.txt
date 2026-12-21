@@ -1,0 +1,35 @@
+两点靠拢，坡度变成多少？
+缩短横向步长
+蓝点固定在四分之一覆盖处，琥珀点沿曲线向它靠近。用两点的概率差除以覆盖率差，就得到琥珀色割线的斜率。步长从0.30缩到0.025，割线斜率从0.08升到0.19，接近灰色虚线所示的切线斜率0.20。
+===画面===
+const theta = 0.25
+const step = 0.30-0.275*t
+const next = theta+step
+const p = 0.40*theta*(1-theta)
+const q = 0.40*next*(1-next)
+const slope = 0.40*(1-2*theta-step)
+const tangent = 0.40*(1-2*theta)
+const x1 = 83+464*theta
+const x2 = 83+464*next
+const y1 = 240-1560*p
+const y2 = 240-1560*q
+dash(83,84,547,84,faint,1.5)
+dash(315,84,315,240,faint,1.5)
+arrow(83,240,578,240,muted,2)
+arrow(83,240,83,45,muted,2)
+for(let i=0;i<64;i++){
+const a = i/64
+const b = (i+1)/64
+line(83+464*a,240-624*a*(1-a),83+464*b,240-624*b*(1-b),blue,2.5)
+}
+dash(134,y1+1560*tangent*(x1-134)/464,330,y1-1560*tangent*(330-x1)/464,muted,1.5)
+line(134,y1+1560*slope*(x1-134)/464,350,y1-1560*slope*(350-x1)/464,gold,2.5)
+dash(x1,y1,x2,y1,muted,1.5)
+dash(x2,y1,x2,y2,muted,1.5)
+dot(x1,y1,4.5,blue)
+dot(x2,y2,4,gold)
+mark(53,51,"P",ink)
+mark(599,239,"θ",ink)
+mark((x1+x2)/2,144,"Δθ",muted)
+meter("横向步长",step,3,"无量纲",blue)
+meter("平均斜率",slope,2,"无量纲",gold)

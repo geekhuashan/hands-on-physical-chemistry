@@ -1,0 +1,30 @@
+总铜没少，游离铜怎么少了？
+增加游离配体
+长槽示意整杯总铜aₘ,ₜ，蓝段是游离铜，青段是络合铜，两段合起来始终一样长。用活度近似记账时，括号从10变成100，蓝段就从全槽的十分之一缩到百分之一，因为总份数里只有1份是游离铜。
+===画面===
+const aL=0.010+0.100*t
+const parts=1+900*aL
+const fraction=1/parts
+const width=550
+const free=width*fraction
+const edge=45+free
+const middle=45+free/2
+line(45,74,595,74,muted,1)
+line(45,74,45,90,muted,1)
+line(595,74,595,90,muted,1)
+mark(320,49,"总铜",ink)
+box(45,103,free,98,blue,0.85)
+box(edge,103,width-free,98,aqua,0.18)
+frame(45,103,width,98,ink,2)
+line(edge,104,edge,200,aqua,2)
+for(let i=0;i<20;i++){
+const x=edge+(width-free)*(i+0.5)/20
+line(x-4,193,x+4,185,aqua,1,0.55)
+}
+line(middle,202,middle,223,blue,1)
+line(middle,223,96,242,blue,1)
+mark(96,260,"a_M",blue)
+line(397,202,397,223,aqua,1)
+mark(397,247,"MLₚ",ink)
+meter("总份数",parts,1,"1",aqua)
+meter("游离比例",100*fraction,2,"%",blue)

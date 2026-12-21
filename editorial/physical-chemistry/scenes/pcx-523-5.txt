@@ -1,0 +1,27 @@
+少的那百分之一有多大？
+推进电荷回收
+把充入的3600库仑示意分成一百格，每格36库仑。青色从左到右标出累计放出的电荷，拖到末端正好填满九十九格，余下一格36库仑尚未放回外电路。于是3564除以3600就是99％，电荷没有凭空消失。
+===画面===
+const returned=3564*t;
+const cells=returned/36;
+dash(65,55,575,55,faint,1);
+for(let i=0;i<100;i++){
+const col=i-10*floor(i/10);
+const row=floor(i/10);
+const x=92+46*col;
+const y=68+17*row;
+const fill=clip(cells-i);
+box(x,y,40,12,blue,0.16,2);
+if(fill>0){
+box(x,y,40*fill,12,aqua,0.9,2);
+}
+frame(x,y,40,12,blue,1,0.45,2);
+}
+frame(506,221,40,12,gold,2,1,2);
+line(526,238,526,252,gold,2);
+line(320,246,320,257,aqua,2);
+mark(320,278,"qdis",aqua);
+mark(526,275,"Δq",gold);
+mark(115,35,"qch",blue);
+meter("已放出",returned,1,"C",aqua);
+meter("尚未放回",3600-returned,1,"C",gold);

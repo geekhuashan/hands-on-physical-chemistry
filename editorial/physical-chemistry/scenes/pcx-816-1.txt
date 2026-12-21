@@ -1,0 +1,34 @@
+液芯粗一倍，哪块面积长得快？
+增大液芯半径
+蓝色端面是πr²，青绿色侧面是2πrL。半径从0.25毫米增到0.50毫米，端面变成四倍，侧面只变成两倍。压差Δp固定，推力变成四倍，摊到两倍大的侧面上，剪切应力τ就加倍。管长在图中缩短示意。
+===画面===
+const r=0.25+0.25*t
+const h=146*r
+const w=0.43*h
+const x=170
+const y=150
+const z=486
+box(x,y-h,z-x,2*h,aqua,0.22)
+oval(z,y,w,h,aqua,0.22)
+arc(z,y,h,0,0,aqua,1,0)
+for(let i=1;i<7;i++){
+const q=(i-3.5)/3.5
+line(x,y+h*q,z,y+h*q,aqua,1,0.35)
+}
+line(x,y-h,z,y-h,aqua,2)
+line(x,y+h,z,y+h,aqua,2)
+oval(x,y,w,h,blue,0.60)
+dash(x,y,z+w+12,y,muted,1)
+arrow(x,y,x,y-h,ink,2)
+arrow(57,y,x-w-10,y,blue,3)
+arrow(323,y-h,323-80*r,y-h,red,3)
+arrow(445,y-h,445-80*r,y-h,red,3)
+line(x,248,z,248,muted,1)
+line(x,242,x,254,muted,1)
+line(z,242,z,254,muted,1)
+mark(100,113,"Δp",blue)
+mark(205,127,"r",ink)
+mark(328,271,"L",ink)
+mark(398,49,"τ",red)
+meter("端面面积",pi*r*r,3,"mm²",blue)
+meter("侧面面积",2*pi*r*100,1,"mm²",aqua)

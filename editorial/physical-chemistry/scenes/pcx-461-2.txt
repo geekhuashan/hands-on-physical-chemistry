@@ -1,0 +1,31 @@
+电压升高，热怎么反向了？
+提高端电压
+横轴U从1.40走到1.60伏，金点沿q直线下降，读数就是ΔᵣH减去nFU。电荷固定为每摩尔192,970库仑，所以电能增加多少，待补的热就减少多少，越过灰色零线便由吸热变成排热。
+===画面===
+const u=lerp(1.40,1.60,t);
+const charge=192970;
+const h=285800;
+const electric=charge*u;
+const q=h-electric;
+const x=90+(u-1.4)*2200;
+const y=146-q*0.004;
+line(70,146,558,146,muted,2);
+arrow(558,146,572,146,muted,2);
+line(90,259,90,40,muted,2);
+arrow(90,40,90,29,muted,2);
+mark(589,146,"U",ink);
+mark(66,28,"q",ink);
+dash(90,66,530,66,faint,1);
+dash(90,226,530,226,faint,1);
+for(let i=0;i<40;i++){
+const ua=1.4+0.2*i/40;
+const ub=1.4+0.2*(i+1)/40;
+line(90+(ua-1.4)*2200,146-(h-charge*ua)*0.004,90+(ub-1.4)*2200,146-(h-charge*ub)*0.004,blue,3);
+}
+dash(x,146,x,y,gold,2);
+dash(90,y,x,y,gold,2);
+ring(90+(h/charge-1.4)*2200,146,6,aqua,2);
+dot(x,y,7,gold);
+mark(61,151,"0",muted);
+meter("端电压",u,3,"V",blue);
+meter("净吸热",q,0,"J/mol",gold);

@@ -1,0 +1,75 @@
+氦原子跑得快，平动能就更大吗？
+盒装氦原子
+盒装氮分子
+硬盒碰壁|硬盒里的金点撞到右壁就折返，一次传给墙的冲量除以往返时间，得到平均推力。|F_1=\frac{mv_x^2}{L}
+三向合账|把粒子对墙的平均推力加起来，再除以墙面积，热平衡时三个方向平分速率平方。|pV=\frac13Nm\langle v^2\rangle
+升温读数|把碰壁和状态方程算出的压强相等，沿右图金线读出均方根速率对应的平均平动能。|\langle E_{\rm tr}\rangle=\frac32k_BT
+两盒理想气体体积与粒子数相同，三维热平衡以二维慢动作示意。三百开尔文时均为6.21 zJ，一zJ合10⁻²¹焦耳。
+硬盒气体
+速率与能量
+缓慢加热
+===画面===
+const u=ease(t,0,0.9), T=300+30*u, mass=k===0?6.64e-27:4.65e-26, kb=1.38e-23;
+const v=sqrt(3*kb*T/mass), v0=sqrt(900*kb/mass), E=1.5*kb*T*1e21;
+const phase=1.65*(v0/1368)*t*(1+0.5*(sqrt(T/300)-1));
+const gas=k===0?blue:violet;
+box(38,66,208,135,gas,0.11,5);
+box(54,47,208,135,gas,0.05,5);
+line(38,66,54,47,muted,1.5,0.7);
+line(246,66,262,47,muted,1.5,0.7);
+line(246,201,262,182,muted,1.5,0.7);
+dash(38,201,54,182,muted,1,0.4);
+frame(54,47,208,135,muted,1.5,0.5,5);
+frame(38,66,208,135,muted,2,0.9,5);
+line(246,69,246,198,aqua,3,0.8);
+for(let i=0;i<9;i++){
+const yTick=76+14*i;
+line(41,yTick,48,yTick,muted,1,0.65);
+}
+box(62,222,160,14,muted,0.18,7);
+box(62,222,60+100*u,14,gold,0.72,7);
+for(let i=0;i<7;i++){
+const hx=73+23*i;
+line(hx,242,hx,249,muted,1,0.55);
+}
+for(let i=0;i<12;i++){
+const a=phase+0.159*i+0.28, b=1.64*phase+0.273*i+0.13;
+const px=43+198*(1-abs(1-2*(a-floor(a)))), py=72+123*(1-abs(1-2*(b-floor(b))));
+dot(px,py,3.5,gas,0.85);
+}
+const a0=phase+0.27, b0=1.64*phase+0.06, af=a0-floor(a0), bf=b0-floor(b0);
+const X=43+198*(1-abs(1-2*af)), Y=72+123*(1-abs(1-2*bf));
+const dx=af<0.5?1:-1, dy=bf<0.5?1:-1, reach=min(0.095,min((dx>0?241-X:X-43)/396,(dy>0?195-Y:Y-72)/403.44));
+if(reach>0.028){
+arrow(X,Y,X+396*reach*dx,Y+403.44*reach*dy,gold,2,0.85);
+}
+const flash=clip(1-abs(af-0.5)/0.045);
+line(246,Y-5,246,Y+5,gold,4,flash);
+arrow(249,Y,249+14*sqrt(mass/6.64e-27)*sqrt(T/330),Y,gold,2,flash);
+ring(X,Y,9,gold,1.5,0.55);
+dot(X,Y,5,gold,1);
+const x0=382, y0=248, sx=215/1500, sy=194/8, xNow=x0+sx*v, yNow=y0-sy*E, xStart=x0+sx*v0, yStart=y0-sy*6.21;
+for(let i=0;i<4;i++){
+const gy=y0-sy*2*(i+1);
+line(x0,gy,602,gy,faint,1,0.55);
+}
+arrow(x0,y0,609,y0,muted,1.5,0.85);
+arrow(x0,y0,x0,40,muted,1.5,0.85);
+mark(360,49,"E",ink);
+mark(605,269,"v",ink);
+const vmax=min(1500,sqrt(16e-21/mass));
+for(let i=0;i<32;i++){
+const va=vmax*i/32, vb=vmax*(i+1)/32;
+line(x0+sx*va,y0-sy*0.5*mass*va*va*1e21,x0+sx*vb,y0-sy*0.5*mass*vb*vb*1e21,gas,2.5,0.9);
+}
+dash(x0,yStart,xStart,yStart,aqua,1,0.6);
+dash(xNow,yNow,xNow,y0,gold,1,0.55);
+dash(x0,yNow,xNow,yNow,gold,1,0.55);
+for(let i=0;i<12;i++){
+const va=lerp(v0,v,i/12), vb=lerp(v0,v,(i+1)/12);
+line(x0+sx*va,y0-sy*0.5*mass*va*va*1e21,x0+sx*vb,y0-sy*0.5*mass*vb*vb*1e21,gold,3,0.95);
+}
+ring(xStart,yStart,6,aqua,2,0.9);
+dot(xNow,yNow,4,gold,1);
+meter("均方根速率",v,0,"m/s",gas);
+meter("平均平动能",E,2,"zJ",gold);

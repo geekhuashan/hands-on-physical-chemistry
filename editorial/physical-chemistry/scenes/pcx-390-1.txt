@@ -1,0 +1,31 @@
+钠和钙各从哪包盐来？
+增加钙盐投料
+两行圆片用同一面积比例表示质量摩尔浓度，蓝色对应钠盐和钠离子，青色对应钙盐和钙离子。每份盐各给出一个对应的阳离子，钙盐投料加倍时，左右青色圆片的面积也都加倍。
+===画面===
+const b1=0.010;
+const b2=lerp(0.001,0.002,t);
+const r1=43;
+const r2=r1*sqrt(b2/b1);
+dash(104,91,536,91,faint,1);
+dash(104,211,536,211,faint,1);
+ring(155,91,r1,blue,3);
+ring(155,211,r2,aqua,3);
+oval(485,91,r1,r1,blue,0.22);
+oval(485,211,r2,r2,aqua,0.25);
+ring(485,91,r1,blue,3);
+ring(485,211,r2,aqua,3);
+arrow(220,91,418,91,blue,3);
+arrow(220,211,418,211,aqua,3);
+for(let i=0;i<8;i++){
+const a=2*pi*i/8;
+dot(155+28*cos(a),91+28*sin(a),3,blue,0.65);
+dot(485+28*cos(a),91+28*sin(a),3,blue,0.65);
+dot(155+0.64*r2*cos(a),211+0.64*r2*sin(a),3,aqua,0.65);
+dot(485+0.64*r2*cos(a),211+0.64*r2*sin(a),3,aqua,0.65);
+}
+mark(155,29,"b₁",blue);
+mark(485,29,"Na⁺",blue);
+mark(155,274,"b₂",aqua);
+mark(485,274,"Ca²⁺",aqua);
+meter("钠离子",b1,3,"mol/kg",blue);
+meter("钙离子",b2,3,"mol/kg",aqua);

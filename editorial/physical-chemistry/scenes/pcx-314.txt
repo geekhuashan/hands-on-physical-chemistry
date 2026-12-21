@@ -1,0 +1,71 @@
+上层要几把椅子才比下层人多？
+上层12把
+上层6把
+看台添座|沿上层台面横向添椅，下层始终留四把，同一排每把椅子都代表一个等能状态。|\varepsilon_2-\varepsilon_1=\Delta\varepsilon
+逐座加权|看椅背青线，上层每把只有下层一半长，分别把两排青线加总再相除。|\frac{N_2}{N_1}=\frac{g_2}{g_1}e^{-\Delta\varepsilon/(k_{\mathrm B}T)}
+读出胜负|沿右图斜线从空心起点追到金点，金点与横虚线同高时两层打平，越过才是上层占优。|N_2>N_1\iff g_2/g_1>2
+假设稀薄粒子在300 K下达到热平衡，能差约2.87×10⁻²¹ J，上层十二把时平均占据是下层的1.50倍。
+双层看台
+相对占据
+沿上层添椅
+===画面===
+const u=ease(t,0,0.90), target=k===0?12:6, added=(target-4)*u;
+const upper=4+floor(added), lower=4, weight=exp(-log(2)), ratio=upper/lower*weight;
+const phase=added-floor(added), cursor=upper*18+45, start=4;
+const x0=381, y0=249, sx=67, sy=118, px=x0+sx*upper/lower, py=y0-sy*ratio;
+const tx=x0+2*sx, ty=y0-sy, ix=x0+sx, iy=y0-sy*weight;
+box(22,52,270,204,faint,0.12,15);
+box(37,122,239,21,blue,0.22,4);
+box(39,143,232,81,blue,0.08,2);
+box(37,224,239,22,blue,0.24,4);
+line(37,122,276,122,muted,2);
+line(37,224,276,224,muted,2);
+line(37,143,276,143,muted,1,0.42);
+line(37,245,276,245,muted,1,0.42);
+line(42,143,42,223,muted,2,0.42);
+line(273,143,273,223,muted,2,0.42);
+for(let i=0;i<12;i++){
+const cx=53+18*i, ghost=i<upper?0.30:0.17;
+line(cx-4,121,cx+4,121,muted,1,ghost);
+if(i<upper){
+const seatColor=i<start?blue:gold, arrive=i===upper-1&&i>=start&&upper<target?phase:1, slide=9*(1-ease(arrive,0,0.72));
+box(cx-6+slide,83,12,25,seatColor,0.24,3);
+frame(cx-6+slide,83,12,25,seatColor,1.2,0.94,3);
+line(cx-5+slide,89,cx-5+slide,109,seatColor,1.2);
+line(cx-6+slide,109,cx+6+slide,109,seatColor,2);
+line(cx-4+slide,111,cx-4+slide,120,muted,1.4);
+line(cx+4+slide,111,cx+4+slide,120,muted,1.4);
+line(cx-2+slide,96,cx+2+slide,96,aqua,2.5);
+}
+if(i<lower){
+box(cx-6,185,12,25,blue,0.24,3);
+frame(cx-6,185,12,25,blue,1.2,0.94,3);
+line(cx-6,211,cx+6,211,blue,2);
+line(cx-4,213,cx-4,222,muted,1.4);
+line(cx+4,213,cx+4,222,muted,1.4);
+line(cx-4,198,cx+4,198,aqua,2.5);
+}
+}
+if(upper<target){
+arrow(cursor-16+7*phase,64,cursor+2+7*phase,64,gold,1.7,0.75);
+}
+line(321,42,321,258,faint,1,0.6);
+for(let i=0;i<4;i++){
+const gx=x0+67*i, gy=y0-59*i;
+line(gx,62,gx,y0,faint,1,0.55);
+line(x0,gy,594,gy,faint,1,0.55);
+}
+dash(x0,ty,594,ty,aqua,1.4,0.76);
+arrow(x0,y0,601,y0,muted,1.6);
+arrow(x0,y0,x0,51,muted,1.6);
+mark(608,267,"g₂/g₁",ink);
+mark(358,61,"R",ink);
+line(ix,iy,x0+3*sx,y0-1.5*sy,blue,2,0.48);
+line(ix,iy,px,py,gold,2.5,0.95);
+dash(px,py,px,y0,gold,1,0.55);
+dash(x0,py,px,py,gold,1,0.55);
+ring(tx,ty,6,aqua,1.5,0.96);
+ring(ix,iy,9,blue,1.8,0.95);
+dot(px,py,4.5,gold);
+meter("上层座位",upper,0,"把",blue);
+meter("上下占据比",ratio,2,"倍",gold);

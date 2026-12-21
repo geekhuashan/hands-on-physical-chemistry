@@ -1,0 +1,29 @@
+氢氧根用掉后留下谁？
+推进中和反应
+蓝色HAc和红色OH⁻逐渐淡去，青色Ac⁻和蓝色水分子逐渐显现。每消耗一份氢氧根，就生成一份醋酸根和一份水。随碱加入的金色Na⁺始终留在溶液中。
+===画面===
+const p=ease(t,0.15,0.85);
+const q=1-p;
+dash(320,55,320,245,faint,2);
+const hx=120+30*p;
+const ox=245-25*p;
+const ax=405+30*p;
+const wx=490+35*p;
+const nx=245+150*p;
+oval(hx,135,38,28,blue,q);
+dot(ox,145,18,red,q);
+oval(ax,135,38,28,aqua,p);
+oval(wx,150,25,19,blue,p);
+arrow(278,145,355,145,muted,3);
+dot(nx,225,17,gold);
+mark(hx,79,"HAc",blue);
+mark(ox,79,"OH⁻",red);
+mark(ax,79,"Ac⁻",aqua);
+mark(wx,100,"H₂O",blue);
+mark(nx,271,"Na⁺",gold);
+line(ox-7,145,ox+7,145,ink,2,q);
+line(ax-9,135,ax+9,135,ink,2,p);
+line(nx-7,225,nx+7,225,ink,2);
+line(nx,218,nx,232,ink,2);
+meter("反应进度",100*p,0,"%",aqua)
+meter("尚未反应",100*q,0,"%",blue)

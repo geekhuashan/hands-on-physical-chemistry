@@ -1,0 +1,35 @@
+比例往右降，通量为啥向右？
+把门向右移
+灰箭头表示双向穿门的水分子一样多。圆点的金色占比表示各侧的标记比例。门移向半坡时，比例向右下降得更快，金箭头所示的标记净通量随之增大，青箭头所示的未标记净通量与它等大反向。
+===画面===
+const q=2*pi/0.002
+const phase=pi/6+t*pi/3
+const slope=-0.1*q*sin(phase)
+const flux=-2.3e-9*slope
+const door=230+180*t
+const left=0.5+0.1*cos(phase-pi/12)
+const right=0.5+0.1*cos(phase+pi/12)
+box(55,54,530,168,aqua,0.12,12)
+frame(55,54,530,168,muted,2,0.7,12)
+box(door-86,66,86,144,gold,left*0.35)
+box(door,66,86,144,gold,right*0.35)
+for(let i=0;i<20;i++){
+const col=i%5
+const row=floor(i/5)
+const rank=(i*7)%20
+const leftGold=clip(20*left-rank)
+const rightGold=clip(20*right-rank)
+dot(door-74+15*col,84+16*row,4,aqua)
+dot(door+14+15*col,84+16*row,4,aqua)
+dot(door-74+15*col,84+16*row,4,gold,leftGold)
+dot(door+14+15*col,84+16*row,4,gold,rightGold)
+}
+line(door,55,door,220,ink,2,0.8)
+arrow(door-47,155,door+47,155,muted,2)
+arrow(door+47,173,door-47,173,muted,2)
+arrow(door-18,197,door-18+115*sin(phase),197,gold,4)
+mark(door+130,195,"j*",gold)
+arrow(door+18,242,door+18-115*sin(phase),242,aqua,4)
+mark(door-130,243,"jₕ",aqua)
+meter("比例斜率",slope,0,"m⁻¹",blue)
+meter("通量除浓度",flux*1e6,2,"µm/s",gold)

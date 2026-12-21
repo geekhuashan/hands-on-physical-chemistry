@@ -1,0 +1,31 @@
+为什么三个原子要记九项？
+移动右端原子
+每个灰点旁的三把小尺各管一个方向。示意中，右端金点沿蓝色x尺走了0.8厘米，前后和上下两项仍为零，另外两个原子的读数也没变。每个原子都能这样单独记三项，所以把原子数N乘以3。
+===画面===
+const dx=0.8*t
+const shift=50*dx
+for(let i=0;i<3;i++){
+const x=130+170*i
+const y=i==1?186:137
+dash(x-31,y,x,y,muted,1)
+dash(x,y+32,x,y,muted,1)
+dash(x-26,y+22,x,y,muted,1)
+arrow(x,y,x+65,y,blue,2)
+arrow(x,y,x+39,y-33,aqua,2)
+arrow(x,y,x,y-66,violet,2)
+for(let j=1;j<4;j++){
+const d=12*j
+line(x+d,y-3,x+d,y+3,blue,1)
+line(x-3,y-d,x+3,y-d,violet,1)
+line(x+d*0.9-2,y-d*0.76-2,x+d*0.9+2,y-d*0.76+2,aqua,1)
+}
+dot(x,y,7,i==2?muted:ink)
+}
+line(470,137,470+shift,137,gold,4)
+ring(470+shift,137,11,gold,2)
+dot(470+shift,137,6,gold)
+mark(555,137,"x",blue)
+mark(525,91,"y",aqua)
+mark(470,53,"z",violet)
+meter("右端横移",dx,2,"cm",gold)
+meter("独立读数",9,0,"项",blue)

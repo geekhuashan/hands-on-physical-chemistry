@@ -1,0 +1,32 @@
+半角减半，帽子剩多大？
+把半角减半
+灰虚线标出60°时的帽边。蓝色球帽随半角α收窄，划出去的外带变红。右侧蓝竖线量出帽高h，球心到帽边的蓝斜线是半径r。对准概率等于h除以二倍的r，从0.25降到约0.0670。
+===画面===
+const a=(60-30*t)*pi/180
+const R=106
+const x=305
+const y=142
+const h=R*cos(a)
+const w=R*sin(a)
+for(let i=0;i<72;i++){
+const u=R*(0.5+(i+0.5)/144)
+const q=sqrt(R*R-u*u)
+line(x-q,y-u,x+q,y-u,u>=h?blue:red,1.6,u>=h?0.55:0.37)
+}
+ring(x,y,R,muted,2)
+dash(x,y+R+14,x,y-R-10,muted,1)
+dash(x-0.866*R,y-R/2,x+0.866*R,y-R/2,muted,2)
+line(x-w,y-h,x+w,y-h,blue,2)
+line(x,y,x+w,y-h,blue,2)
+arc(x,y,30,-pi/2,-pi/2+a,gold,2)
+dot(x+w,y-h,4,gold)
+dash(x,y-R,473,y-R,muted,1)
+dash(x+w,y-h,473,y-h,muted,1)
+line(473,y-R,473,y-h,blue,3)
+line(466,y-R,480,y-R,blue,2)
+line(466,y-h,480,y-h,blue,2)
+mark(504,y-(R+h)/2,"h",blue)
+mark(350,132,"r",ink)
+mark(281,110,"α",gold)
+meter("当前半角",a*180/pi,0,"°",blue)
+meter("对准概率",(1-cos(a))/2,4,"",blue)

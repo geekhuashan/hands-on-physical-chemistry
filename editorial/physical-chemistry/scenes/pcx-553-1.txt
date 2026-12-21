@@ -1,0 +1,36 @@
+缸里的染料每秒净增多少？
+推进进水时间
+假设缸里起初是清水。蓝箭头送入 qc₀，青箭头带走 qc，红箭头标出缸内褪色的 kVc。缸水越红，两笔扣除就越大。到第60秒，V dc/dt 从每秒约0.17毫克降到约0.023毫克。
+===画面===
+const s=60*t
+const q=1/60
+const c=5*(1-exp(-2*s/60))
+const gain=q*10
+const out=q*c
+const loss=c/60
+box(211,93,218,126,blue,0.11)
+box(211,93,218,126,red,0.55*c/5)
+oval(320,94,109,15,blue,0.12)
+oval(320,94,109,15,red,0.36*c/5)
+arc(320,94,0,0,0,blue,1)
+line(210,69,210,214,ink,3)
+line(430,69,430,214,ink,3)
+line(210,214,430,214,ink,3)
+line(320,46,320,149,muted,3)
+line(292,149,348,149,ink,5)
+arc(320,149,44,0.19,2.89,blue,2,0.65)
+line(76,116,210,116,faint,8)
+arrow(76,116,204,116,blue,5)
+line(430,174,562,174,faint,8)
+if(out>0){
+arrow(434,174,434+128*out/gain,174,aqua,5)
+}
+if(loss>0){
+arrow(372,135,372,135+130*loss/gain,red,5)
+}
+mark(139,84,"qc₀",blue)
+mark(507,144,"qc",aqua)
+mark(393,250,"kVc",red)
+mark(269,122,"c",ink)
+meter("缸内浓度",c,2,"mg/L",blue)
+meter("库存净增",gain-out-loss,3,"mg/s",gold)

@@ -1,0 +1,43 @@
+窄条切细，为什么更准？
+推进并切细
+蓝线下的三角形面积是总功。每条按右端的力取高，红边围出多算的部分。推进时条宽逐渐缩小，末条截在终点。同一终点分得越细，多算的面积越小。终点从一厘米推到两厘米，总功从五毫焦增到二十毫焦。
+===画面===
+const end = lerp(0.01,0.02,t)
+const step = lerp(0.0025,0.0005,t)
+const fullCount = floor(end/step)
+const remainder = end-fullCount*step
+const force = 100*end
+const work = 0.5*force*end
+const excess = 50*(fullCount*step*step+remainder*remainder)
+const x0 = 85
+const y0 = 241
+const sx = 22600
+const sy = 87
+const xe = x0+sx*end
+const ye = y0-sy*force
+arrow(x0,y0,587,y0,muted,2)
+arrow(x0,y0,x0,33,muted,2)
+mark(606,241,"λ",ink)
+mark(55,44,"X",ink)
+dash(x0,ye,xe,ye,muted,1)
+dash(x0+sx*0.01,154,x0+sx*0.01,y0,muted,1)
+for(let i=0;i<40;i++){
+const start = i*step
+if(start<end){
+const stop = min((i+1)*step,end)
+const left = x0+sx*start
+const width = sx*(stop-start)
+const low = sy*100*start
+const high = sy*100*stop
+box(left,y0-high,width,high,gold,0.3)
+line(left,y0-high,left,y0,gold,1,0.72)
+line(left,y0-high,left+width,y0-high,red,1)
+line(left,y0-high,left,y0-low,red,1)
+}
+}
+line(xe,ye,xe,y0,gold,2)
+line(x0,y0,xe,ye,blue,3)
+dot(xe,ye,5,gold)
+mark(xe,268,"λf",ink)
+meter("总功",1000*work,2,"mJ",blue)
+meter("多算面积",1000*excess,2,"mJ",red)

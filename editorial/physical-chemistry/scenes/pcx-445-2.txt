@@ -1,0 +1,32 @@
+负号怎么让电势降低？
+增加反应商
+蓝线按298.15开尔文的能斯特式绘出。把Q从0.1拖到1，金点下降，电势由约0.830伏降到0.771伏。红箭头是逐渐缩短的修正量，因为ln Q从负数升到零，前面的负号让这份正修正随之消失。
+===画面===
+const Q=lerp(0.1,1,t);
+const c=8.314*298.15/96485;
+const phi=0.771-c*log(Q);
+const x=110+440*(Q-0.1)/0.9;
+const y=235-(phi-0.771)*2700;
+dash(110,235,565,235,muted,1);
+dash(110,65,565,65,faint,1);
+arrow(80,255,580,255,muted,2);
+arrow(80,255,80,35,muted,2);
+mark(595,255,"Q",ink);
+mark(55,35,"φ",ink);
+mark(50,235,"φ°",muted);
+mark(110,280,"0.1",muted);
+mark(550,280,"1",muted);
+for(let i=0;i<60;i++){
+const q1=0.1+0.9*i/60;
+const q2=0.1+0.9*(i+1)/60;
+const y1=235+c*log(q1)*2700;
+const y2=235+c*log(q2)*2700;
+line(110+440*i/60,y1,110+440*(i+1)/60,y2,blue,3);
+}
+dash(x,255,x,y,muted,1);
+dash(80,y,x,y,faint,1);
+arrow(x,235,x,y,red,3,clip((phi-0.771)/0.005));
+ring(x,235,4,red,2);
+dot(x,y,7,gold);
+meter("反应商",Q,2,"",blue);
+meter("电势",phi,3,"V",gold);

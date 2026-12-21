@@ -1,0 +1,33 @@
+窄带里哪块要算空气？
+加宽柱顶
+示意中，两条蓝线夹着新扫过的ΔA。柱顶面积从两成增到四成，绿色顶面分到的fΔA随之增多。剩下的浅金气隙只占六成，每份按cos180°也就是−1计入，所以空气项从−0.80升到−0.60。
+===画面===
+const f = 0.20+0.20*t
+const p = 36
+const w = p*sqrt(f)
+const left = 86
+const top = 110
+const band = 3*p
+const right = left+13*p
+const cy = cos(110*pi/180)
+box(left,60,right-left,50,blue,0.10,5)
+box(left,top,right-left,band,gold,0.19)
+for(let i=0;i<39;i++){
+const col = i%13
+const row = floor(i/13)
+const x = left+(col+0.5)*p
+const y = top+(row+0.5)*p
+box(x-w/2,y-w/2,w,w,aqua,0.85,1)
+line(x-w/2+2,y-w/2+2,x+w/2-2,y-w/2+2,ink,1,0.32)
+}
+dash(left,top,right,top,blue,2)
+line(left,top+band,right,top+band,blue,3)
+arrow(62,top,62,top+band,blue,2)
+line(right+11,top,right+11,top+band,muted,1)
+line(right+6,top,right+16,top,muted,1)
+line(right+6,top+band,right+16,top+band,muted,1)
+dash(320,top+2.5*p+w/2,320,242,aqua,1)
+mark(597,164,"ΔA",ink)
+mark(320,260,"f",aqua)
+meter("柱顶项",f*cy,3,"",aqua)
+meter("空气项",-(1-f),2,"",gold)

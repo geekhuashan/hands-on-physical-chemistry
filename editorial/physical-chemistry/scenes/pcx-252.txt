@@ -1,0 +1,86 @@
+保险丝最后一滴会剩多少？
+甲占60%
+甲占80%
+晶体先长|玻璃管里蓝色甲晶从左端长出，液池随之缩短，乙和丙在剩液中的份额一起升高。|x_i=n_i/n_L
+同温相遇|右图金点随降温向左走，下方的乙丙份额升到平衡曲线，两处金点对应同一个温度。|\ln x_i=-\frac{\Delta H_{f,i}}R(\frac1T-\frac1{T_{m,i}})
+末滴凝固|到达四百开尔文时，剩液按二比一比一凝固，管内新长的三色条带宽度显示各纯固相的份额。|f_i^s=x_{i,E},\quad\mathbf{x}_E=(1/2,1/4,1/4)
+假设理想混合并缓慢冷却，管内凝固为放大示意，主算例到四百开尔文时还剩百分之八十的液体，按原子数计。
+玻璃管保险丝
+份额随温度变
+缓慢冷却合金
+===画面===
+const startA=k===0?0.6:0.8, other=(1-startA)/2, startT=1/(1/500-log(startA)/(2000*log(2)));
+const cooling=ease(t,0,2/3), freezing=ease(t,2/3,0.94), temp=lerp(startT,400,cooling);
+const a=exp(-2000*log(2)*(1/temp-1/500)), b=(1-a)/2, liquidBefore=2*other/(1-a), liquid=liquidBefore*(1-freezing);
+const left=58, right=256, span=right-left, front=left+span*(1-liquidBefore), edge=right-span*liquid;
+const px=407+(temp-400)*2.95, sx=407+(startT-400)*2.95, ay=244-202*a, by=244-202*b;
+box(0,0,640,300,faint);
+line(321,29,321,271,faint,1,0.6);
+box(30,93,254,110,muted,0.14,33);
+frame(30,93,254,110,muted,2,33);
+box(30,101,31,94,muted,0.77,9);
+box(253,101,31,94,muted,0.77,9);
+line(38,112,51,112,ink,2,0.64);
+line(263,112,276,112,ink,2,0.64);
+line(40,185,51,185,faint,2);
+line(263,185,274,185,faint,2);
+line(63,105,251,105,ink,2,0.33);
+line(64,193,250,193,muted,1,0.65);
+box(left,129,span,38,"#233952");
+if (edge<right) {
+box(edge,129,right-edge,19,blue,0.83);
+box(edge,148,right-edge,9.5,aqua,0.85);
+box(edge,157.5,right-edge,9.5,violet,0.89);
+}
+if (front>left) {
+box(left,129,front-left,38,blue,0.82);
+}
+for(let i=0;i<34;i++){
+const gx=left+3+i*5.8;
+if (gx+2<front) {
+line(gx,133,gx+2,143,ink,1,0.27);
+line(gx,153,gx+2,163,ink,1,0.27);
+}
+if (gx-2>front && gx+2<edge) {
+const q=i*0.61803399-floor(i*0.61803399), r=q+0.37-floor(q+0.37), s=q+0.71-floor(q+0.71);
+dot(gx,136+3*cos(i*1.8),1.8,q<a?blue:q<a+b?aqua:violet);
+dot(gx,148+3*sin(i*2.1),1.8,r<a?blue:r<a+b?aqua:violet);
+dot(gx,160+2*cos(i*2.4),1.8,s<a?blue:s<a+b?aqua:violet);
+}
+}
+frame(left,129,span,38,ink,1,0.64);
+line(63,121,251,121,muted,1,0.32);
+if (freezing===0) {
+line(front,129,front,167,gold,2);
+arrow(front,180,front+min(22,right-front),180,gold,1.6,0.85);
+} else {
+line(edge,129,edge,167,gold,2);
+arrow(min(right,edge+22),180,edge,180,gold,1.6,0.85);
+}
+for(let i=0;i<4;i++){
+line(383,244-50.5*i,605,244-50.5*i,faint,1,0.55);
+}
+arrow(383,244,605,244,muted,1.5);
+arrow(383,244,383,36,muted,1.5);
+mark(607,265,"T",ink);
+mark(367,38,"xᵢ",ink);
+dash(407,92.5,407,244,muted,1,0.65);
+for(let i=0;i<52;i++){
+const ta=400+i*1.25, tb=ta+1.25, xa=407+(ta-400)*2.95, xb=xa+3.6875;
+const fa=exp(-2000*log(2)*(1/ta-1/500)), fb=exp(-2000*log(2)*(1/tb-1/500));
+line(xa,244-202*fa,xb,244-202*fb,blue,2,0.56);
+line(xa,244-202*fa*fa,xb,244-202*fb*fb,i-floor(i/2)*2===0?aqua:violet,2,0.57);
+const ca=lerp(startT,temp,i/52), cb=lerp(startT,temp,(i+1)/52);
+const ac=exp(-2000*log(2)*(1/ca-1/500)), bc=exp(-2000*log(2)*(1/cb-1/500));
+line(407+(ca-400)*2.95,244-202*ac,407+(cb-400)*2.95,244-202*bc,blue,3);
+line(407+(ca-400)*2.95,244-101*(1-ac),407+(cb-400)*2.95,244-101*(1-bc),i-floor(i/2)*2===0?aqua:violet,3);
+}
+ring(sx,244-202*startA,5,blue,1.5);
+ring(sx,244-202*other,5,aqua,1.5);
+dash(px,ay,px,244,gold,1,0.55);
+dash(383,ay,px,ay,blue,1,0.5);
+dash(383,by,px,by,aqua,1,0.5);
+dot(px,ay,4,gold);
+dot(px,by,4,gold);
+meter("剩液",100*liquid,1,"%",blue);
+meter("温度",temp,1,"K",gold);

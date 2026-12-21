@@ -1,0 +1,33 @@
+为什么氢量要除以2F？
+延长通电时间
+假设青色气室里的氢保持同温同压，活塞扫过的体积就跟氢量一起长。析氢电流 Iₕ 固定在1.60安，通电30秒积下48库仑。每摩尔氢要用两摩尔电子，48库仑除以2F，约得0.25毫摩尔。
+===画面===
+const seconds = lerp(15,60,t)
+const charge = 1.60*seconds
+const amount = charge/(2*96485)
+const piston = 244+280*charge/96
+const stop = 78+94*charge/96
+line(78,108,192,108,faint,9)
+line(78,180,192,180,faint,9)
+line(78,108,stop,108,blue,9)
+line(78,180,stop,180,blue,9)
+line(192,108,213,108,muted,2)
+line(213,108,213,180,muted,2)
+line(192,180,213,180,muted,2)
+arrow(213,144,242,144,blue,3)
+box(244,99,piston-244,90,aqua,0.22)
+frame(244,99,294,90,ink,2,1,4)
+box(piston,101,10,86,muted,0.75,2)
+line(piston+10,144,piston+66,144,muted,5)
+line(piston+66,133,piston+66,155,muted,4)
+dash(244,194,244,224,muted,1)
+dash(piston,194,piston,224,muted,1)
+line(244,219,piston,219,aqua,2)
+line(244,214,244,224,aqua,2)
+line(piston,214,piston,224,aqua,2)
+mark(126,72,"Q/2",blue)
+mark(126,217,"Q/2",blue)
+mark(218,72,"2F",ink)
+mark((244+piston)/2,251,"H₂",aqua)
+meter("析氢电荷",charge,1,"C",blue)
+meter("氢气生成量",1000*amount,2,"mmol",aqua)

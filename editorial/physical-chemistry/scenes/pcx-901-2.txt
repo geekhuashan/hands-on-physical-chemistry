@@ -1,0 +1,31 @@
+珠子拉到哪儿才肯停？
+增大核间距
+示意图放大了伸长。固定J为10，金箭头是弹簧向内的拉力κx，蓝箭头是转动对应的向外推力。拉开时金箭头变长，蓝箭头略缩短。伸长约1.4皮米时，两箭头等长，对应式中一正一负的斜率刚好抵消。
+===画面===
+const x=0.35+2.15*t
+const r=(100+x)*1e-12
+const a=1.054571817e-34
+const mu=1.66e-27
+const fs=500*x*0.001
+const fr=a*a*110/(mu*r*r*r)*1e9
+const p=328+32*t
+const l=640-p
+const ls=105*fs
+const lr=105*fr
+dash(316,68,316,116,muted,1)
+dash(324,68,324,116,muted,1)
+line(116,147,524,147,faint,1)
+for(let i=0;i<16;i++){
+const u=l+11+(p-l-22)*i/16
+const v=l+11+(p-l-22)*(i+1)/16
+line(u,147+8*sin(pi*i/2),v,147+8*sin(pi*(i+1)/2),ink,2)
+}
+dot(l,147,12,muted)
+dot(p,147,13,blue)
+dash(p,162,p,223,muted,1)
+arrow(p,193,p-ls,193,gold,3)
+arrow(p,217,p+lr,217,blue,3)
+mark(p-ls-25,193,"κx",gold)
+mark(p+lr+26,217,"Fᵣ",blue)
+meter("向内拉力",fs,2,"nN",gold)
+meter("向外推力",fr,2,"nN",blue)

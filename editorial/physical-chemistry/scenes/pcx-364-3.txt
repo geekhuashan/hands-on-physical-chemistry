@@ -1,0 +1,32 @@
+算出的迁移率，能走多远？
+增大扩散系数
+金环标出一价正离子群在一秒后的平均位置，刻尺以微米计。温度固定在298开尔文，场强固定为每米100伏。扩散系数D加倍，电迁移率u也加倍，平均漂移位移Δx由约3.9微米增至7.8微米。
+===画面===
+const D=(1+t)*1e-9;
+const u=96485*D/(8.314*298);
+const distance=u*100*1e6;
+const origin=110;
+const x=origin+distance*52;
+frame(65,91,510,106,muted,2,1,18);
+dash(origin,77,origin,242,muted,1);
+ring(origin,144,20,faint,3);
+line(origin-8,144,origin+8,144,faint,2);
+line(origin,136,origin,152,faint,2);
+arrow(145,55,255,55,blue,3);
+mark(285,55,"E",blue);
+arrow(origin,144,x-25,144,gold,4);
+ring(x,144,20,gold,4);
+line(x-7,144,x+7,144,gold,2);
+line(x,137,x,151,gold,2);
+dash(x,169,x,242,gold,1);
+line(origin,225,550,225,muted,2);
+for(let i=0;i<9;i++){
+const tick=origin+52*i;
+line(tick,220,tick,230,muted,1);
+}
+mark(origin,258,"0",muted);
+mark(origin+208,258,"4",muted);
+mark(origin+416,258,"8",muted);
+mark(575,225,"Δx",gold);
+meter("电迁移率",u/1e-8,2,"10⁻⁸ m²/(V·s)",blue);
+meter("平均位移",distance,1,"μm",gold);

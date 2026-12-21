@@ -1,0 +1,31 @@
+升温这一小段为什么往下斜？
+缩短升温段
+假设A取0.5，B取600开尔文。从300开尔文出发，金点左移，横着的ΔT从60缩到6开尔文，红色的Δχ也缩短。升温量为正，代价的变化为负，两者相除得到负斜率，金色割线也越来越贴近紫色切线。
+===画面===
+const dT=60-54*t
+const chi0=0.5+600/300
+const chi1=0.5+600/(300+dT)
+const endX=120+7*dT
+const endY=68+400*(chi0-chi1)
+arrow(86,240,578,240,muted,2)
+arrow(86,240,86,43,muted,2)
+mark(599,240,"T",muted)
+mark(55,49,"χ",muted)
+dash(87,68,120,68,faint,2)
+dash(120,75,120,239,faint,2)
+dash(endX,endY,endX,239,faint,2)
+line(120,68,540,228,violet,2)
+for(let i=0;i<40;i++){
+const a=300+1.5*i
+const b=a+1.5
+line(120+7*(a-300),68+400*(chi0-0.5-600/a),120+7*(b-300),68+400*(chi0-0.5-600/b),blue,3)
+}
+line(120,68,endX,68,aqua,2)
+line(endX,68,endX,endY,red,3)
+line(120,68,endX,endY,gold,2)
+dot(120,68,5,blue)
+dot(endX,endY,5,gold)
+mark((120+endX)/2,43,"ΔT",aqua)
+mark(endX+39,(68+endY)/2,"Δχ",red)
+meter("升温量",dT,0,"K",aqua)
+meter("割线斜率",(chi1-chi0)/dT,4,"K⁻¹",gold)

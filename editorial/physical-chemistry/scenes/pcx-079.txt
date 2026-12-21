@@ -1,0 +1,75 @@
+烧掉一克蜡，茶能留下多少热？
+效率20%
+效率30%
+蜡在减少|拖动滑条看蜡面下降，杯中茶逐渐变亮，先把烧掉的克数除以摩尔质量。|n=\frac{m}{352}
+热流分路|沿青色箭头看热流进入杯底，红色箭头绕开杯子，理论放热乘效率才是留茶热量。|Q_{\mathrm{tea}}=\eta n\times16500
+茶温上升|右侧金点随燃蜡量沿青线爬升，末端留茶热量换成焦耳，再除以每度所需热量。|\Delta T=\frac{1000Q_{\mathrm{tea}}}{840}
+假设二十五烷完全燃烧且产水为液态，二百克茶从四十摄氏度起温，效率固定为示意条件，主例烧一克后约五十一点二摄氏度。
+暖茶炉剖面
+燃蜡与留茶热
+逐渐烧掉蜡
+===画面===
+const u=ease(t,0,0.9), eta=k===0?0.20:0.30, mass=u, total=mass*16500/352, heat=eta*total, temp=40+1000*heat/840;
+const gx=374, gy=254, gw=222, gh=208, px=gx+gw*u, py=gy-gh*heat/50;
+const waxY=238+18*u, flameY=waxY-13, splitX=k===0?204:194;
+frame(43,205,224,68,muted,3,1,9);
+line(57,205,57,174,muted,5);
+line(253,205,253,174,muted,5);
+line(46,174,264,174,muted,5);
+box(105,233,99,35,muted,0.35,5);
+box(110,waxY,89,266-waxY,ink,0.9,3);
+dash(108,238,201,238,muted,1,0.7);
+line(154,waxY,154,waxY-12,ink,3);
+oval(154,flameY-12,12+2*sin(15*u),23,gold,0.9);
+oval(154,flameY-7,6,13,blue,0.9);
+frame(73,64,151,101,ink,3,1,9);
+arc(228,109,23,-pi/2,pi/2,ink,4);
+arc(228,109,13,-pi/2,pi/2,muted,2);
+box(78,93,141,65,aqua,0.17+0.25*u,3);
+oval(148.5,93,70.5,7,aqua,0.6);
+line(79,158,218,158,ink,3);
+dash(86,83,86,149,muted,1,0.7);
+for(let i=0;i<5;i++){
+line(83,91+i*13,90,91+i*13,muted,1);
+}
+for(let i=0;i<6;i++){
+const xx=98+i*20, yy=128+12*sin(i*1.4+u*5);
+dot(xx,yy,3,aqua,0.5+0.4*u);
+}
+arrow(150,192,150,169,aqua,4,0.5+0.5*u);
+arrow(137,187,116,165,aqua,3,eta/0.3);
+arrow(166,187,187,165,aqua,3,eta/0.3);
+arrow(177,198,splitX,183,red,3,0.9);
+arrow(splitX,183,276,133,red,3,0.9);
+arrow(129,198,97,185,red,3,0.9);
+arrow(97,185,32,134,red,3,0.9);
+for(let i=0;i<8;i++){
+const phase=(u*3+i/8)-floor(u*3+i/8), side=i<4?-1:1;
+dot(154+side*(26+94*phase),203-77*phase,2.5,red,0.65);
+}
+for(let i=0;i<5;i++){
+const phase=(u*3+i/5)-floor(u*3+i/5);
+dot(145+7*sin(i*2),196-31*phase,2.5,aqua,0.9);
+}
+line(gx,gy,gx,34,muted,2);
+arrow(gx,gy,610,gy,muted,2);
+mark(363,30,"Q",ink);
+mark(609,275,"m",ink);
+for(let i=1;i<5;i++){
+dash(gx,gy-i*gh/5,596,gy-i*gh/5,faint,1);
+}
+dash(596,gy,596,gy-gh,faint,1);
+line(gx,gy,596,gy-gh*(16500/352)/50,muted,2,0.65);
+line(gx,gy,596,gy-gh*eta*(16500/352)/50,aqua,3,0.35);
+for(let i=0;i<40;i++){
+const a=u*i/40, b=u*(i+1)/40;
+line(gx+gw*a,gy-gh*eta*a*(16500/352)/50,gx+gw*b,gy-gh*eta*b*(16500/352)/50,aqua,4);
+}
+line(px,gy-gh*total/50,px,py,red,3,0.65);
+dash(gx,py,px,py,gold,1.5);
+dash(px,py,px,gy,gold,1.5);
+dot(gx,gy,4,ink);
+ring(px,gy-gh*total/50,5,muted,2);
+dot(px,py,6,gold);
+meter("茶温",temp,1,"°C",aqua);
+meter("留茶热",heat,2,"kJ",gold);

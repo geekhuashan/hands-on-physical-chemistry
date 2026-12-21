@@ -1,0 +1,34 @@
+灰层加厚，为什么Q不变？
+加厚灰层
+示意图里，灰色AgCl加厚到原来的两倍，银芯和灰层仍是两种纯固体，所以两者标出的活度都取1。右侧水里的Cl⁻活度固定为0.010。分子乘1，分母也除以1，Q就跟蓝色Cl⁻这一项一样，仍是0.010。
+===画面===
+const thickness = 25*(1+t)
+const surface = 275+thickness
+const activity = 0.010
+box(125,46,425,186,aqua,0.09,14)
+frame(125,46,425,186,aqua,2,0.6,14)
+box(176,83,99+thickness,104,muted,0.63,8)
+box(176,111,99,48,muted,0.32,5)
+frame(176,111,99,48,ink,2,0.72,5)
+line(275,83,275,187,ink,1,0.5)
+dash(300,74,300,195,ink,1,0.55)
+line(275,208,surface,208,ink,2)
+line(275,202,275,214,ink,2)
+line(surface,202,surface,214,ink,2)
+mark(219,135,"Ag",ink)
+mark(217,63,"1",ink)
+line(217,78,217,104,muted,1)
+mark(355,135,"AgCl",ink)
+line(surface+2,135,326,135,muted,1)
+mark(355,172,"1",ink)
+for(let i=0;i<6;i++){
+const x = 412+44*(i-3*floor(i/3))
+const y = 94+79*floor(i/3)+9*sin(i*2)
+ring(x,y,11,blue,2,0.85)
+line(x-4,y,x+4,y,blue,2)
+}
+mark(503,209,"Cl⁻",blue)
+mark(470,263,"Q",blue)
+line(470,229,470,246,blue,1)
+meter("厚度倍数",1+t,2,"倍",muted)
+meter("反应商",activity,3,"",blue)

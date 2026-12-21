@@ -1,0 +1,28 @@
+为什么两个A只换一个B？
+推进反应
+示意中，两列蓝色A各给出同样一份，右侧才长出一份青绿的B。拖到一半，两边的A各耗去0.5 mol，B生成0.5 mol。式子里A前面的2数的就是两份消耗，B前省略的1数的是一份生成。
+===画面===
+const left=124+43*t
+const lower=124+43*t
+const bx=443+27*t
+const ar=33*sqrt(1-t)
+const br=46*sqrt(t)
+ring(left,97,33,blue,2,0.45)
+ring(lower,201,33,blue,2,0.45)
+ring(bx,149,46,aqua,2,0.60)
+if(t<1){
+oval(left,97,ar,ar,blue,0.70)
+oval(lower,201,ar,ar,blue,0.70)
+}
+if(t>0){
+oval(bx,149,br,br,aqua,0.75)
+}
+line(left+41,97,276,97,muted,2)
+line(lower+41,201,276,201,muted,2)
+line(276,97,276,201,muted,2)
+arrow(276,149,bx-55,149,gold,3)
+mark(left,47,"A",blue)
+mark(lower,252,"A",blue)
+mark(bx,79,"B",aqua)
+meter("A剩余",2*(1-t),2,"mol",blue)
+meter("B生成",t,2,"mol",aqua)

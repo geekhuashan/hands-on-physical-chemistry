@@ -1,0 +1,28 @@
+分压越过饱和值会怎样？
+压缩水蒸气
+示意中，金色活塞压缩同温、定量的理想水蒸气，气室越窄，分压p_w越高。活塞到灰虚线时，p_w刚好等于p_w*，比值为1，ln 1等于0。再压到110%湿度，化学势差就变为正。
+===画面===
+const ratio=0.50+0.60*t
+const width=216/ratio
+const piston=92+width
+const ref=308
+box(92,101,width,116,aqua,0.10,0)
+line(89,97,548,97,muted,3)
+line(89,221,548,221,muted,3)
+line(89,97,89,221,muted,3)
+dash(ref,62,ref,240,muted,1.5)
+for(let i=0;i<16;i++){
+const col=i%4
+const row=floor(i/4)
+const px=92+width*(0.13+0.24*col+0.035*sin(2*pi*t+i))
+const py=116+28*row+5*cos(2*pi*t+i)
+dot(px,py,4,aqua,0.9)
+}
+line(piston,103,piston,215,gold,6)
+line(piston+4,159,piston+39,159,gold,4)
+line(piston+39,146,piston+39,172,gold,4)
+arrow(piston+38,187,piston+10,187,gold,2)
+mark(ref,44,"p_w*",muted)
+mark(piston,263,"p_w",ink)
+meter("相对湿度",100*ratio,0,"%",blue)
+meter("比值的对数",log(ratio),3,"1",violet)

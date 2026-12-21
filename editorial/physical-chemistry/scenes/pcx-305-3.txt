@@ -1,0 +1,34 @@
+两份耗散怎样合成一条金线？
+加快生成侧
+蓝点只标示共同的初始存量。消耗侧固定，青段对应零点五瓦。生成加快时，存量净增，紫段随生成侧功率上升。两侧功率相加再除以三百一十开尔文，得到金线显示的熵产生率。
+===画面===
+const jp=10+10*t
+const pp=10000*jp/1000000
+const pu=50000*10/1000000
+const s=1000*(pp+pu)/310
+const base=248
+const split=base-85*1000*pu/310
+const top=base-85*s
+box(49,64,177,155,blue,0.08,20)
+frame(49,64,177,155,blue,2,1,20)
+for(let i=0;i<12;i++){
+dot(87+33*(i%4),102+37*floor(i/4),5,blue,0.75)
+}
+mark(137,247,"n₀",ink)
+arrow(30,102,91,102,violet,4+20*pp)
+arrow(185,176,257,176,aqua,6)
+line(47,92,47,47,violet,2)
+line(47,47,425,47,violet,2)
+arrow(425,47,425,(top+split)/2,violet,2)
+line(258,176,330,176,aqua,2)
+line(330,176,330,(base+split)/2,aqua,2)
+arrow(330,(base+split)/2,425,(base+split)/2,aqua,2)
+line(440,base,440,split,aqua,15)
+line(440,split,440,top,violet,15)
+dash(449,split,499,split,muted,1)
+line(451,base,531,base,muted,2)
+dash(449,top,510,top,muted,1)
+line(510,base,510,top,gold,5)
+mark(560,(top+base)/2,"Ṡᵢ",ink)
+meter("总功率",pp+pu,2,"W",blue)
+meter("熵产生率",s,2,"mW/K",gold)

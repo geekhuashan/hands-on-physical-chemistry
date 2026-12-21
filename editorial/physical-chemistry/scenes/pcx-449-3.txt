@@ -1,0 +1,33 @@
+为什么停点更靠近钾？
+增加钠侧配重
+尺两端是钾和钠的平衡电势，色块高度与各自电导成正比。钾侧为4份、钠侧为1份时，支点离钾端为全长的五分之一。钠侧增至2份时，这段距离增至全长的三分之一，支点仍更靠近钾端。
+===画面===
+const g=1+t
+const w=g/(4+g)
+const v=-90+150*w
+const x=105+430*w
+const h=14*g
+line(105,151,535,151,ink,6)
+line(105,146,105,112,blue,2)
+line(535,146,535,112,violet,2)
+box(83,56,44,56,blue,0.23,5)
+frame(83,56,44,56,blue,2,1,5)
+for(let i=0;i<3;i++){
+line(84,70+14*i,126,70+14*i,blue,1)
+}
+box(513,112-h,44,h,violet,0.24,5)
+frame(513,112-h,44,h,violet,2,1,5)
+line(x,157,x-30,210,gold,3)
+line(x,157,x+30,210,gold,3)
+line(x-30,210,x+30,210,gold,3)
+dot(x,151,6,gold)
+line(105,227,x,227,blue,3)
+line(x,227,535,227,violet,3)
+dash(105,160,105,239,muted,1)
+dash(535,160,535,239,muted,1)
+dash(x,214,x,239,gold,2)
+mark(105,260,"Eₖ",blue)
+mark(535,260,"Eₙₐ",violet)
+mark(x,260,"Vₘ",gold)
+meter("钠权重",100*w,1,"%",violet)
+meter("膜电位",v,1,"mV",gold)

@@ -1,0 +1,30 @@
+帽子下的运算作用在什么上？
+转动核间轴
+蓝杆代表核距固定的双原子分子，方位角转过半圈时，金点沿球面上一条纬线移动。画面是正投影，杆的投影长度可以改变。Ĥᵣ作用于描述球面朝向的量子态，把L̂²的作用结果除以2I。
+===画面===
+const angle=pi*t
+const x=320+101*cos(angle)
+const y=119+38*sin(angle)
+const backX=640-x
+const backY=300-y
+const radius=sqrt(101*101+31*31/(1-38*38/(101*101)))
+ring(320,150,radius,muted,2)
+oval(320,119,101,38,blue,0.06)
+for(let i=0;i<24;i++){
+const a=pi*i/24
+const b=pi*(i+1)/24
+line(320+101*cos(a),119-38*sin(a),320+101*cos(b),119-38*sin(b),faint,2)
+line(320+101*cos(a),119+38*sin(a),320+101*cos(b),119+38*sin(b),blue,2,0.65)
+}
+dash(320,30,320,270,muted,1)
+dash(215,150,425,150,faint,1)
+line(backX,backY,x,y,blue,5)
+dot(backX,backY,10,blue)
+oval(backX-3,backY-3,3,2,faint)
+dot(320,150,4,ink)
+arrow(320,150,x,y,gold,4)
+dot(x,y,8,gold)
+mark(458,58,"Ĥᵣ",ink)
+mark(438,215,"L̂²",blue)
+meter("绕轴方位",180*t,0,"°",gold)
+meter("相对核距",1,0,"倍",blue)

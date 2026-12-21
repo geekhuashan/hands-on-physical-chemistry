@@ -1,0 +1,35 @@
+为什么锌活度放在分子？
+增加锌活度
+用等体积理想溶液示意，蓝色锌离子对应生成的一项，放在分子，青色铜离子对应消耗的一项，放在分母。每格以四个离子代表一份起始活度，铜保持一格，锌从一格增到十格，Q 就从 1 增到 10。
+===画面===
+const q = exp(t*log(10))
+const voltage = 1.100-0.05916/2*log10(q)
+const left = 134
+mark(85,105,"Zn",blue)
+mark(85,198,"Cu",aqua)
+line(121,151,563,151,ink,2)
+for(let i=0;i<10;i++){
+const x = left+42*i
+const fill = clip(q-i)
+frame(x,77,37,57,faint,1.5,4)
+if(fill>0){
+box(x+2,79,33,53,blue,0.12*fill,3)
+}
+for(let j=0;j<4;j++){
+const px = x+11+15*(j-2*floor(j/2))
+const py = 93+24*floor(j/2)
+const visible = clip(4*fill-j)
+if(visible>0){
+dot(px,py,5,blue,visible)
+}
+}
+}
+box(left+2,172,33,53,aqua,0.12,3)
+frame(left,170,37,57,aqua,1.5,4)
+for(let i=0;i<4;i++){
+const px = left+11+15*(i-2*floor(i/2))
+const py = 186+24*floor(i/2)
+dot(px,py,5,aqua)
+}
+meter("反应商",q,2,"",blue)
+meter("电动势",voltage,3,"V",blue)

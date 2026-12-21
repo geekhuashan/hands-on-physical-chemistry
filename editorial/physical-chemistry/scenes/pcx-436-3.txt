@@ -1,0 +1,38 @@
+为什么总电势要除以三？
+调高首步电势
+每个等宽格代表一摩尔电子，金色面积算一次E₁，紫色面积算两次E₂。零线上下的面积相抵后，把余量均摊到三格，青线就是共同的高度。金格升高0.06伏，青线只升高0.02伏。
+===画面===
+const e1=lerp(0.77,0.83,t)
+const e2=-0.44
+const et=(e1+2*e2)/3
+const y0=151
+const scale=128
+const yg=y0-scale*e1
+const yp=y0-scale*e2
+const ya=y0-scale*et
+arrow(106,238,106,32,muted,2)
+arrow(106,y0,548,y0,muted,2)
+mark(80,40,"E",muted)
+mark(564,151,"n",muted)
+mark(82,151,"0",muted)
+dash(106,yp,490,yp,muted,1,0.6)
+box(122,yg,120,y0-yg,gold,0.23)
+box(242,y0,120,yp-y0,violet,0.23)
+box(362,y0,120,yp-y0,violet,0.23)
+line(122,y0,122,yg,gold,2)
+line(122,yg,242,yg,gold,3)
+line(242,yg,242,yp,muted,1)
+line(242,yp,482,yp,violet,3)
+line(362,y0,362,yp,violet,1)
+line(482,y0,482,yp,violet,2)
+line(122,ya,513,ya,aqua,3)
+line(513,ya,535,ya+39,aqua,1)
+mark(550,214,"Eₜ",aqua)
+mark(182,112,"E₁",gold)
+mark(302,185,"E₂",violet)
+mark(422,185,"E₂",violet)
+mark(182,255,"e⁻",gold)
+mark(302,255,"e⁻",violet)
+mark(422,255,"e⁻",violet)
+meter("首步电势",e1,2,"V",gold)
+meter("总电势",et,3,"V",aqua)

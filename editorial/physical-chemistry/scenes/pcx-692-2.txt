@@ -1,0 +1,39 @@
+温度格切细，哪里更准了？
+缩窄温度格
+把293到308 K间的斜率画成蓝线。每格拿左端的高度乘格宽，红角就是多算的部分。格宽从5 K缩到1 K，红角跟着缩小。曲线下的面积是对数增量，取指数后，浓度比约为1.82。
+===画面===
+const A=60000/(2*8.314)
+const w=15/(3+12*t)
+const base=240
+const sx=30
+const sy=4200
+const ratio=exp(A*(1/293-1/308))
+arrow(88,base,582,base,muted,2)
+arrow(88,base,88,36,muted,2)
+dash(88,base-sy*A/(293*293),554,base-sy*A/(293*293),faint,1)
+dash(538,base,538,base-sy*A/(308*308),muted,1,0.6)
+for(let i=0;i<15;i++){
+const a=min(15,i*w)
+const b=min(15,(i+1)*w)
+if(b>a){
+const top=base-sy*A/((293+a)*(293+a))
+box(88+sx*a,top,sx*(b-a),base-top,gold,0.21)
+line(88+sx*a,top,88+sx*a,base,gold,1,0.65)
+line(88+sx*a,top,88+sx*b,top,gold,2,0.8)
+for(let j=0;j<10;j++){
+const u=a+(b-a)*(j+0.5)/10
+line(88+sx*u,top,88+sx*u,base-sy*A/((293+u)*(293+u)),red,2,0.85)
+}
+}
+}
+for(let i=0;i<50;i++){
+const a=293+15*i/50
+const b=293+15*(i+1)/50
+line(88+sx*(a-293),base-sy*A/(a*a),88+sx*(b-293),base-sy*A/(b*b),blue,3)
+}
+mark(60,45,"斜率",ink)
+mark(599,240,"T",ink)
+mark(88,266,"T₀",ink)
+mark(538,266,"308",ink)
+meter("左端格宽",w,2,"K",gold)
+meter("浓度比",ratio,2,"1",blue)

@@ -1,0 +1,27 @@
+多占一成，放热少多少？
+增加表面占位
+蓝线示意零覆盖时的吸附热为２ｂ，纵轴用Ｑ除以ｂ后的数值。金点向右移动，红边表示归一化后的降幅，数值等于覆盖率增量。覆盖率每增加一成，实际摩尔吸附热就少０．１ｂ。
+===画面===
+const th=lerp(0.30,0.80,t);
+const x=100+480*th;
+const y=65+160*th;
+const y0=65+160*0.20;
+line(75,250,590,250,muted,2);
+line(100,260,100,35,muted,2);
+dash(100,65,580,65,faint,1);
+dash(100,225,580,225,faint,1);
+line(100,65,580,225,blue,4);
+dash(196,y0,x,y0,muted,2);
+line(x,y0,x,y,red,3);
+dash(x,y,x,250,muted,1);
+dash(100,y,x,y,muted,1);
+dot(196,y0,5,blue);
+dot(x,y,8,gold);
+arc(x,y,13,0,2*pi,gold,1,0.4);
+mark(590,275,"θ",ink);
+mark(62,35,"Q/b",ink);
+mark(75,65,"2",muted);
+mark(75,225,"1",muted);
+mark(x+33,(y0+y)/2,"Δθ",red);
+meter("覆盖率",th,2,"",gold);
+meter("吸附热比",2-th,2,"",blue);

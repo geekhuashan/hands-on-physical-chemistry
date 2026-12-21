@@ -1,0 +1,34 @@
+补进两枚，净添几枚？
+切换事件
+沿蓝箭头看，左边一枚旧棋被取走，右上留下两枚后继。m数的是留下的棋，盘上净添两减一，也就是一枚。拖向红色支路，右下只剩空槽，旧棋照样被取走，盘上就净减一枚。
+===画面===
+const branch=t<0.5
+const bOpacity=branch?1:0.32
+const dOpacity=branch?0.32:1
+const bWidth=branch?4:2
+const dWidth=branch?2:4
+const px=lerp(280,385,t)
+const py=lerp(150,branch?85:215,(px-182)/263)
+frame(76,110,106,80,muted,2,0.65,14)
+oval(129,160,24,8,ink,0.12)
+dot(129,148,23,faint)
+ring(129,148,23,ink,2)
+arrow(182,150,445,85,blue,bWidth,bOpacity)
+arrow(182,150,445,215,red,dWidth,dOpacity)
+frame(456,45,130,80,blue,2,bOpacity,14)
+frame(456,175,130,80,red,2,dOpacity,14)
+oval(491,95,20,7,ink,0.12)
+oval(551,95,20,7,ink,0.12)
+dot(491,83,20,faint)
+dot(551,83,20,faint)
+ring(491,83,20,blue,2)
+ring(551,83,20,blue,2)
+ring(521,215,20,red,2,0.5)
+dot(px,py,7,gold)
+mark(129,74,"X",ink)
+mark(340,59,"b",blue)
+mark(340,248,"d",red)
+mark(521,147,"mX",blue)
+mark(521,273,"0",red)
+meter("留下棋数",branch?2:0,0,"枚",blue)
+meter("净增棋数",branch?1:-1,0,"枚",blue)

@@ -1,0 +1,35 @@
+偏热时，负号从哪儿来？
+调节温度偏差
+灰虚线是扣掉原来各20瓦后的零点。按假设算例，偏热一度，蓝箭头把放热增量1.5瓦向右加上，青箭头再把散热增量2瓦向左扣掉。红箭头最后指在零点左边，净功率是负0.5瓦，偏热就会减小。
+===画面===
+const offset = 2*t-1
+const extraHeat = 1.5*offset
+const extraLoss = 2*offset
+const net = extraHeat-extraLoss
+const start = 320
+const middle = start+130*extraHeat
+const end = start+130*net
+dash(start,42,start,256,muted,2)
+line(73,239,567,239,faint,2)
+line(125,233,125,245,faint,2)
+line(515,233,515,245,faint,2)
+line(start,232,start,246,muted,2)
+line(middle,95,middle,155,blue,2,0.45)
+line(end,155,end,239,red,2,0.45)
+if(abs(offset)>0.04){
+arrow(start,95,middle,95,blue,5)
+arrow(middle,155,end,155,aqua,5)
+arrow(start,213,end,213,red,4)
+} else {
+line(start,95,middle,95,blue,5)
+line(middle,155,end,155,aqua,5)
+line(start,213,end,213,red,4)
+}
+dot(start,95,5,blue)
+dot(middle,155,5,aqua)
+dot(end,213,5,red)
+mark(87,95,"+ΔP",blue)
+mark(548,155,"−ΔP",aqua)
+mark(start,267,"0",muted)
+meter("温度偏差",offset,2,"K",gold)
+meter("净功率",net,2,"W",red)

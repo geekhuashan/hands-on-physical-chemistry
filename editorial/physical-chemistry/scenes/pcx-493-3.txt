@@ -1,0 +1,37 @@
+同过一天，厚漆下少掉多少铁？
+加厚干膜
+蓝漆越厚，一天里到达铁面的氧就越少。每摩尔氧收四摩尔电子，每摩尔铁给两摩尔，四除以二就留下式子开头的二。把L从100微米加到200微米，红虚线到金色铁面的示意退缩量随m_Fe减半。
+===画面===
+const thickness = 100+100*t
+const flux = 2e-9*100/thickness
+const mass = 2*55.85*0.010*86400*flux*1000
+const paint = 37*thickness/100
+const top = 131-paint
+const retreat = 49*mass/0.1930176
+const surface = 131+retreat
+box(113,top,392,paint,blue,0.25,3)
+frame(113,top,392,paint,blue,2,3)
+line(113,top+6,505,top+6,blue,2)
+box(113,131,392,retreat,red,0.09)
+box(113,surface,392,249-surface,ink,0.16)
+frame(113,surface,392,249-surface,ink,2)
+for(let i=0;i<9;i++){
+const x = 135+42*i
+line(x,245,x+20,surface+13,muted,1,0.54)
+}
+for(let i=0;i<4;i++){
+const x = 171+91*i
+arrow(x,top-16,x,top-16+34*flux/2e-9,aqua,3)
+}
+dash(111,131,559,131,red,2)
+line(113,surface,505,surface,gold,4)
+line(87,top,87,131,muted,2)
+line(80,top,96,top,muted,2)
+line(80,131,96,131,muted,2)
+line(542,131,542,surface,gold,2)
+line(535,surface,549,surface,gold,2)
+mark(58,(top+131)/2,"L",ink)
+mark(583,(131+surface)/2,"m",ink)
+mark(310,271,"Fe",ink)
+meter("干膜厚度",thickness,0,"µm",blue)
+meter("一天失铁",mass,mass<0.1?4:3,"mg",gold)

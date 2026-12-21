@@ -1,0 +1,76 @@
+升温时，测出的能垒会高出门槛多少？
+升至300 K
+升至360 K
+气体升温|拖动滑条，温度计的青色液柱升高，容器里两颗示意分子来回碰撞得更勤。|k=C\sqrt{T}e^{-E_0/(RT)}
+两笔斜率|右图横轴是倒数温度，升温时金点向左上走，青线与灰线的间距来自碰撞变勤。|\frac{d\ln(k/k_*)}{dT}=\frac1{2T}+\frac{E_0}{RT^2}
+换算能垒|看金色切线，把倒数温度轴上的斜率乘以负气体常数，读出高于固定门槛的活化能。|E_a=-R\frac{d\ln(k/k_*)}{d(1/T)}=E_0+\frac{RT}{2}
+假设浓度、碰撞截面和取向成功概率固定，两球只示意碰撞节奏，三百开尔文时活化能约为每摩尔四十一点二五千焦。
+气体碰撞室
+倒温速率图
+调高温度
+===画面===
+const endTemp=k==0?300:360, startTemp=260, progress=min(t/0.92,1);
+const temp=lerp(startTemp,endTemp,progress), gasR=8.314, threshold=40000;
+const integral=2*progress*(temp+sqrt(temp*startTemp)+startTemp)/(3*(sqrt(temp)+sqrt(startTemp))*sqrt(startTemp));
+const cycles=6*integral, phase=cycles-floor(cycles), separation=14+66*abs(2*phase-1);
+const leftBall=149-separation, rightBall=149+separation, impact=clip(1-abs(phase-0.5)*20);
+const fluidTop=215-112*(temp-250)/120;
+box(35,51,226,185,muted,0.13,27);
+box(43,59,212,169,blue,0.10,22);
+frame(35,51,226,185,muted,2,0.85,27);
+frame(43,59,212,169,blue,1,0.55,22);
+line(57,78,241,78,ink,1,0.16);
+line(57,210,241,210,blue,1,0.42);
+box(106,39,86,13,muted,0.55,5);
+frame(112,37,74,13,muted,1,0.8,4);
+box(91,236,116,12,muted,0.46,4);
+line(72,250,226,250,muted,2,0.55);
+dash(62,143,236,143,muted,1,0.38);
+ring(69,143,14,muted,1,0.42);
+ring(229,143,14,muted,1,0.42);
+ring(149,143,17+8*(1-impact),gold,2,0.7*impact);
+dot(leftBall,143,14,blue);
+dot(rightBall,143,14,aqua);
+oval(leftBall-4,139,5,3,ink,0.67);
+oval(rightBall-4,139,5,3,ink,0.67);
+const direction=phase<0.5?1:-1, arrowLength=21*sqrt(temp/startTemp);
+arrow(leftBall-direction*arrowLength/2,170,leftBall+direction*arrowLength/2,170,blue,2,0.9);
+arrow(rightBall+direction*arrowLength/2,170,rightBall-direction*arrowLength/2,170,aqua,2,0.9);
+frame(269,96,12,131,muted,1.4,0.85,6);
+box(272,fluidTop,6,18+215-fluidTop,aqua,0.9,3);
+dot(275,231,10,aqua,0.95);
+ring(275,231,11,muted,1,0.8);
+for(let i=0;i<7;i++){
+const tickY=103+i*18.67;
+line(283,tickY,288,tickY,muted,1,0.75);
+}
+const xLeft=375, xRight=600, yBase=237, xSpan=1/startTemp-1/370, yScale=31.5;
+const xNow=xRight-(1/startTemp-1/temp)*(xRight-xLeft)/xSpan;
+const barrier=(threshold/gasR)*(1/startTemp-1/temp), added=0.5*log(temp/startTemp);
+const yBarrier=yBase-yScale*barrier, yNow=yBarrier-yScale*added;
+for(let i=0;i<5;i++){
+const gridY=57+i*45;
+line(xLeft,gridY,xRight,gridY,faint,1,0.53);
+}
+arrow(xLeft,241,610,241,muted,1.6);
+arrow(xLeft,241,xLeft,39,muted,1.6);
+mark(375,28,"ℓ",ink);
+mark(598,264,"1/T",ink);
+line(xLeft,yBase-yScale*threshold*xSpan/gasR,xRight,yBase,muted,1.5,0.85);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48, invA=1/startTemp-a*xSpan, invB=1/startTemp-b*xSpan;
+const ya=yBase-yScale*(threshold*a*xSpan/gasR-0.5*log(startTemp*invA));
+const yb=yBase-yScale*(threshold*b*xSpan/gasR-0.5*log(startTemp*invB));
+const segX=xRight-a*(xRight-xLeft), segEnd=xRight-b*(xRight-xLeft);
+line(segX,ya,segEnd,yb,aqua,2,segEnd>=xNow?1:0.39);
+}
+dash(xLeft,yNow,xNow,yNow,muted,1,0.62);
+dash(xNow,yNow,xNow,241,muted,1,0.72);
+line(xNow,yBarrier,xNow,yNow,violet,2,0.95);
+const energy=threshold+gasR*temp/2, slope=yScale*energy*xSpan/(gasR*(xRight-xLeft));
+const tangentLeft=max(xLeft,xNow-24), tangentRight=min(606,xNow+24);
+line(tangentLeft,yNow+slope*(tangentLeft-xNow),tangentRight,yNow+slope*(tangentRight-xNow),gold,2,0.92);
+ring(xRight,yBase,4,ink,1,0.75);
+dot(xNow,yNow,4.5,gold);
+meter("温度",temp,1,"K",aqua);
+meter("活化能",energy/1000,2,"kJ/mol",gold);

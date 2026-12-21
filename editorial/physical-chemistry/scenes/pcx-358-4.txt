@@ -1,0 +1,34 @@
+锌的摩尔数怎么变成失重？
+调高恒定电流
+示意剖面中，金色薄层是十分钟内溶掉的锌，厚度经过放大。电流从0.50调到1.00毫安，薄层加厚一倍，锌的摩尔数也翻倍。每摩尔锌重65.38克，乘上摩尔数再换成毫克，就得到约0.203毫克。
+===画面===
+const current=0.50+0.50*t
+const amount=current/1000*600/(2*96485)
+const mass=amount*65.38*1000
+const fullMass=0.001*600/(2*96485)*65.38*1000
+const skin=110*mass/fullMass
+const edge=389-skin
+const offset=88
+const slice=edge+offset
+box(91,84,495,133,aqua,0.09,16)
+box(112,105,edge-112,99,blue,0.25)
+frame(112,105,edge-112,99,blue,2)
+line(112,105,139,79,blue,2)
+line(139,79,edge+27,79,blue,2)
+line(edge+27,79,edge,105,blue,2)
+line(edge+27,79,edge+27,102,blue,1,0.6)
+dash(389,104,389,208,muted,1,0.65)
+dash(edge,212,edge,243,muted,1)
+dash(389,212,389,243,muted,1)
+line(edge,235,389,235,gold,2)
+box(slice,105,skin,99,gold,0.55)
+frame(slice,105,skin,99,gold,2)
+line(slice,105,slice+27,79,gold,2)
+line(slice+27,79,504,79,gold,2)
+line(504,79,477,105,gold,2)
+line(504,79,504,178,gold,2)
+line(504,178,477,204,gold,2)
+mark((edge+389)/2,260,"Δℓ",ink)
+mark(slice+skin/2,51,"mZn",ink)
+meter("溶解锌量",amount*1000000,2,"μmol",blue)
+meter("锌片失重",mass,3,"mg",gold)

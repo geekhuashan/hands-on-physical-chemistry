@@ -1,0 +1,35 @@
+三份空间怎样变成八份乘积？
+拉大摩尔体积
+示意把横向长度当作Vₘ−b，纵向高度当作修正后的压强。起点Vₘ为3b，宽度就是2b，金色一份p_c与红色三份p_c叠成四份。矩形面积于是为8p_cb，固定T_c拉宽时，图形变矮，面积仍相同。
+===画面===
+const q=3+t;
+const c=27/(q*q);
+const h=8/(q-1);
+const p=h-c;
+const w=80*(q-1);
+const hp=38*p;
+const hc=38*c;
+const x=210;
+const y=225;
+dash(90,250,560,250,faint,1);
+box(x,y-hp,w,hp,gold,0.24);
+box(x,y-hp-hc,w,hc,red,0.14);
+frame(x,y-hp-hc,w,hp+hc,ink,2);
+line(x,y-hp,x+w,y-hp,ink,2);
+for(let i=1;i<4;i++){
+const yy=y-38*i;
+dash(x,yy,x+w,yy,muted,1,1-t);
+}
+dash(x+80,y-hp-hc,x+80,y,muted,1);
+arrow(x,248,x+w,248,blue,2);
+arrow(170,y,170,y-hp-hc,violet,2);
+line(130,225,130,73,muted,2);
+line(122,225,138,225,muted,2);
+line(122,73,138,73,muted,2);
+mark(x+w/2,274,"Vₘ−b",blue);
+mark(158,52,"4p_c",violet);
+mark(x+w+38,y-hp/2,"p",gold);
+mark(x+w+38,y-hp-hc/2,"a/Vₘ²",red);
+mark(275,45,"T_c",ink);
+meter("可用体积",q-1,2,"b",blue)
+meter("面积",h*(q-1),0,"p_c b",violet)

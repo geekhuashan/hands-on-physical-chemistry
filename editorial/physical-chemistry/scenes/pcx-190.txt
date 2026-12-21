@@ -1,0 +1,83 @@
+同一勺油分三次，水里还剩多少香味？
+一次用30毫升
+三次各10毫升
+油水接触|看瓶里青色的水和上方琥珀色的油，水中亮点逐渐减少，油中亮点逐渐增多，直到每轮达到分配平衡。|D=c_o/c_w=10
+分配换油|看右图每一段下降到平台，水层质量乘一次留下比例，移走上层油时水中质量保持不变。|r=\frac{100\,\mathrm{mL}}{100\,\mathrm{mL}+10V_o/N}
+读出残留|沿右图金点读到末端，水中初始八毫克乘上各轮留下的比例，切换按钮比较最后的残留。|m_w=8\,\mathrm{mg}\,r^N,\quad N=1,3
+假设恒温且油水互溶可忽略，示意用一百毫升水和三十毫升油，三轮后水里剩一毫克。
+油水分层瓶
+水中残留曲线
+推进萃取
+===画面===
+const rounds=k===0?1:3, share=30/rounds, ratio=100/(100+10*share);
+const progress=rounds*min(t/0.94,1), stage=min(floor(progress),rounds-1), phase=progress-stage;
+const transfer=ease(phase,0.07,0.72), lift=ease(phase,0.73,0.83), pour=ease(phase,0.83,0.99);
+const startMass=8*pow(ratio,stage), waterMass=startMass*(1-(1-ratio)*transfer), batchMass=startMass-waterMass;
+const oilHeight=share*1.15, oilX=lerp(55,231,pour), oilY=lerp(114-oilHeight-62*lift,109+stage*56-oilHeight,pour);
+const oilW=lerp(133,44,pour), waterY=250-waterMass*15;
+box(24,23,264,254,faint,0.12,16);
+box(350,23,268,254,faint,0.12,16);
+line(44,41,199,41,ink,2,0.8);
+frame(47,41,149,214,muted,2,1,12);
+box(55,114,133,132,blue,0.24,5);
+line(55,114,188,114,aqua,2,0.9);
+for(let i=0;i<7;i++){
+const tickY=128+i*17;
+line(177-i%2*5,tickY,189,tickY,ink,1,0.38);
+}
+for(let i=0;i<3;i++){
+const vialBottom=109+i*56, used=i<stage, visible=i<rounds;
+if(visible){
+frame(224,vialBottom-44,58,49,muted,1.6,0.83,7);
+line(222,vialBottom-44,284,vialBottom-44,ink,1.7,0.8);
+if(used){
+box(231,vialBottom-oilHeight,44,oilHeight,gold,0.34,3);
+line(232,vialBottom-oilHeight,274,vialBottom-oilHeight,gold,1.6,0.8);
+}
+}
+}
+box(oilX,oilY,oilW,oilHeight,gold,0.34,3);
+line(oilX+1,oilY,oilX+oilW-1,oilY,gold,1.8,0.9);
+for(let i=0;i<8;i++){
+const waterDot=clip(waterMass-i), oilDot=clip(batchMass-i);
+dot(72+i%4*27,153+floor(i/4)*54,3.8,aqua,waterDot);
+if(i<6){
+dot(oilX+oilW*((i%3+1)/4),oilY+oilHeight*(0.32+floor(i/3)*0.36),2.4,ink,oilDot);
+}
+for(let j=0;j<2;j++){
+const oldMass=8*pow(ratio,j)*(1-ratio);
+if(j<stage){
+dot(242+i%4*7,109+j*56-oilHeight*(0.29+floor(i/4)*0.44),1.8,ink,clip(oldMass-i));
+}
+}
+}
+if(phase<0.73){
+arrow(115,138,115,101,gold,2,0.76);
+arrow(134,101,134,138,aqua,1.6,0.66);
+}
+arrow(378,250,608,250,muted,1.8);
+arrow(378,250,378,41,muted,1.8);
+mark(364,43,"m",ink);
+mark(606,264,"进度",ink);
+for(let i=0;i<5;i++){
+const gridY=250-i*30;
+line(378,gridY,600,gridY,faint,1,0.49);
+}
+for(let i=1;i<4;i++){
+if(i<rounds){
+const boundary=378+220*i/rounds;
+dash(boundary,54,boundary,250,muted,1,0.34);
+}
+}
+for(let i=0;i<96;i++){
+const a=i/96, b=(i+1)/96, sa=min(floor(a*rounds),rounds-1), sb=min(floor(b*rounds),rounds-1);
+const ma=8*pow(ratio,sa)*(1-(1-ratio)*ease(a*rounds-sa,0.07,0.72)), mb=8*pow(ratio,sb)*(1-(1-ratio)*ease(b*rounds-sb,0.07,0.72));
+line(378+220*a,250-15*ma,378+220*b,250-15*mb,a<=progress/rounds?aqua:blue,a<=progress/rounds?2.8:1.6,a<=progress/rounds?0.95:0.52);
+}
+const cursorX=378+220*progress/rounds;
+dash(378,waterY,cursorX,waterY,gold,1,0.52);
+dash(cursorX,waterY,cursorX,250,gold,1,0.52);
+ring(378,130,4,ink,1.5);
+dot(cursorX,waterY,5,gold);
+meter("水中残留",waterMass,2,"mg",blue);
+meter("转入油中",8-waterMass,2,"mg",gold);

@@ -1,0 +1,40 @@
+氧珠往上，偶极为什么朝下？
+同时抬起两端
+蓝杆长0.116纳米，珠旁金线标出氧珠升高的距离。抬到5°时，每颗升高约0.0101纳米。两个负电荷的横向贡献互相抵消，竖直贡献都朝下，总偶极的竖直分量约为−0.00607 e·nm。
+===画面===
+const theta=5*t;
+const b=theta*pi/180;
+const h=0.116*sin(b);
+const m=2*(-0.30)*h;
+const dx=225*cos(b);
+const dy=225*sin(b);
+const down=75*sin(b)/sin(5*pi/180);
+line(55,140,585,140,muted,1);
+arrow(320,258,320,45,muted,1);
+line(320,140,320-dx,140-dy,blue,5);
+line(320,140,320+dx,140-dy,blue,5);
+if(dy>0){
+dash(320-dx-24,140-dy,320+dx+24,140-dy,muted,1);
+line(320-dx-24,140,320-dx-24,140-dy,gold,4);
+line(320+dx+24,140,320+dx+24,140-dy,gold,4);
+}
+dot(320,140,12,aqua);
+dot(320-dx,140-dy,15,blue);
+dot(320+dx,140-dy,15,blue);
+line(320-dx-5,140-dy,320-dx+5,140-dy,ink,2);
+line(320+dx-5,140-dy,320+dx+5,140-dy,ink,2);
+arrow(320-dx,180,320-dx+85*cos(b),180,red,3);
+arrow(320+dx,180,320+dx-85*cos(b),180,red,3);
+if(down>0){
+arrow(295,140,295,140+down/2,red,3);
+arrow(345,140,345,140+down/2,red,3);
+arrow(320,140,320,140+down,gold,5);
+}
+dot(320,140+down,5,gold);
+mark(602,140,"x",muted);
+mark(345,48,"y",muted);
+mark(295,103,"C",ink);
+mark(569,98,"h",gold);
+mark(365,225,"μᵧ",gold);
+meter("氧珠高度",h,4,"nm",blue);
+meter("竖直偶极",m,5,"e·nm",gold);

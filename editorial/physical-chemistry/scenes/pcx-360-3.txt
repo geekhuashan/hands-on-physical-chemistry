@@ -1,0 +1,30 @@
+电场翻倍，为什么u不变？
+增强电场
+横边是电场ℰ，竖边是速率v。电场从50增到100伏每米时，蓝色竖边对应的速率也从约2.1增到4.2微米每秒。三角形的两条直角边一起加倍，用v除以ℰ，所得的迁移率u就不变。
+===画面===
+const field=50+50*t
+const mobility=1.60e-19/(6*pi*1e-3*2e-10)
+const speed=mobility*field
+const ox=86
+const oy=241
+const scale=field/100
+const x=ox+410*scale
+const y=oy-164*scale
+dash(ox,77,496,77,muted,1,0.55)
+dash(496,77,496,oy,muted,1,0.55)
+dash(ox,159,291,159,muted,1,0.55)
+dash(291,159,291,oy,muted,1,0.55)
+arrow(ox,oy,584,oy,muted,1.5)
+arrow(ox,oy,ox,43,muted,1.5)
+line(ox,oy,520,67.4,violet,2,0.55)
+line(ox,oy,x,y,violet,3)
+line(ox,oy,x,oy,gold,4)
+line(x,oy,x,y,blue,4)
+line(x-13,oy,x-13,oy-13,muted,1.5)
+line(x-13,oy-13,x,oy-13,muted,1.5)
+dot(x,y,5,violet)
+mark(58,53,"v",blue)
+mark(584,269,"ℰ",gold)
+mark(228,155,"u",violet)
+meter("电场强度",field,0,"V/m",gold)
+meter("漂移速率",speed*1e6,1,"μm/s",blue)

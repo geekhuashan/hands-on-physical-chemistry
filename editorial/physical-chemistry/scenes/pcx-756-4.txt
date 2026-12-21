@@ -1,0 +1,28 @@
+往哪边拨更省力？
+扫过九十度
+两条外侧虚线标出球刚脱离时的球心位置。九十度时，两支箭头等长，两边都约需六十三飞焦。到六十度，球心偏向下方的水，向下只剩半个半径。两向能量各与位移的平方成正比，脱附能取其中较小值。
+===画面===
+const theta = 120-60*t
+const c = theta==90 ? 0 : cos(theta*pi/180)
+const a = 78
+const py = 150
+const cy = py+a*c
+const top = py-a
+const bottom = py+a
+const r = a*sqrt(1-c*c)
+const up = c<0 ? gold : violet
+const down = c>0 ? gold : violet
+line(55,py,585,py,muted,2)
+oval(283,cy,a,a,gold,0.18)
+ring(283,cy,a,ink,2)
+line(283-r,py,283+r,py,blue,3)
+dash(283,top,511,top,muted,1)
+dash(283,bottom,511,bottom,muted,1)
+dash(283,cy,459,cy,muted,1)
+arrow(459,cy,459,top,up,3)
+arrow(459,cy,459,bottom,down,3)
+dot(283,cy,5,gold)
+mark(503,(cy+top)/2,"Eₒ",up)
+mark(503,(cy+bottom)/2,"Ew",down)
+meter("进油能量",20*pi*pow(1+c,2),1,"fJ",up)
+meter("进水能量",20*pi*pow(1-c,2),1,"fJ",down)

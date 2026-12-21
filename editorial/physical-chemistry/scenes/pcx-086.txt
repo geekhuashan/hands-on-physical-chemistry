@@ -1,0 +1,70 @@
+同烧一摩尔甲烷，多送空气会降温多少？
+刚够的空气
+1.5倍空气
+看炉火|看蓝火上方的气流逐渐染成琥珀色，滑条把一摩尔甲烷的放热逐步记入升温账。|Q=-\xi\Delta_r H_m
+分热量|沿右图斜线向上拖动，同样多记一份热量，整批气体热容越大，金点向右走得越少。|Q\approx C_P(T-T_0)
+读终温|金点到达共同的放热虚线时，沿竖线向下看温度，多带空气的交点更靠左。|T_{\rm ad}\approx T_0+Q/C_P
+示意把燃完的气体从298开尔文按定压、绝热、无解离和代表热容恒定的假设逐步加热，终点记满802千焦。
+灶头与热气
+热量与温度
+逐步加热尾气
+===画面===
+const u=ease(t,0,0.94), q=802*u, cap=k===0?400.68:563.52, temp=298+1000*q/cap;
+const gx=385, gy=243, top=62, span=188, run0=span*802000/(400.68*2200), run1=span*802000/(563.52*2200);
+const run=k===0?run0:run1, px=gx+run*u, py=lerp(gy,top,u);
+dash(320,32,320,267,faint,1,0.6);
+box(43,229,224,37,muted,0.2,12);
+frame(43,229,224,37,muted,1.4,0.8,12);
+box(61,244,188,13,blue,0.12,5);
+oval(155,225,87,15,muted,0.7);
+oval(155,220,83,13,muted,0.28);
+box(72,220,166,10,muted,0.48,4);
+oval(155,218,79,10,blue,0.38);
+oval(155,216,69,7,faint,1);
+for(let j=0;j<9;j++){
+const bx=83+18*j, h=22+18*sin(pi*j/8), sway=2*sin(12*t+0.9*j);
+line(bx,224,bx+6,224,ink,1.8,0.65);
+oval(bx+sway,212-h*0.33,7,h*0.48,blue,0.33);
+oval(bx+sway*0.6,213-h*0.23,4,h*0.30,aqua,0.66);
+dot(bx+sway,211-h*0.74,2.1,blue,0.75);
+}
+for(let j=0;j<6;j++){
+const f=j/5, yy=179-134*f, half=31+26*f+13*k*f;
+oval(155,yy,half,12+7*f,blue,0.11);
+oval(155,yy,half,12+7*f,gold,0.19*u);
+}
+for(let j=0;j<16;j++){
+const f=(j+0.5)/16, yy=176-130*f+3*sin(10*t+2.1*j), xx=155+(26+35*f+13*k*f)*sin(2.4*j+0.5*t);
+dot(xx,yy,2.8,blue,0.76);
+dot(xx,yy,2.8,gold,u);
+}
+arrow(36,199,66,207,aqua,2.3,0.8);
+arrow(274,199,244,207,aqua,2.3,0.8);
+if(k===1){
+arrow(33,177,66,194,aqua,2.3,0.83);
+arrow(277,177,244,194,aqua,2.3,0.83);
+}
+arrow(155,105,155,36,gold,2,0.22+0.7*u);
+for(let j=1;j<5;j++){
+const yy=gy-(gy-top)*j/5, xx=gx+span*j/5;
+line(gx,yy,594,yy,faint,1,0.42);
+line(xx,gy,xx,top,faint,1,0.42);
+}
+arrow(gx,gy,603,gy,muted,1.7,0.9);
+arrow(gx,gy,gx,40,muted,1.7,0.9);
+mark(371,42,"Q",ink);
+mark(606,263,"T",ink);
+dash(gx,top,594,top,gold,1.3,0.55);
+line(gx,gy,gx+run0,top,blue,2,k===0?0.72:0.43);
+line(gx,gy,gx+run1,top,violet,2,k===1?0.8:0.48);
+ring(gx+run0,top,4,blue,1.6,0.85);
+ring(gx+run1,top,4,violet,1.6,0.9);
+dash(gx,py,px,py,muted,1.2,0.74);
+dash(px,py,px,gy,gold,1.2,0.78);
+line(gx,gy,px,py,gold,3,0.95);
+dot(gx,gy,3.6,ink,0.85);
+dot(px,gy,3,gold,0.86);
+ring(px,py,8,gold,1.2,0.43);
+dot(px,py,4.6,gold);
+meter("累计供热",q,1,"kJ",blue);
+meter("气体温度",temp,0,"K",blue);

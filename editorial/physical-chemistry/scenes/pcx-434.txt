@@ -1,0 +1,73 @@
+换一杯酸，氢电极为何偏离零？
+活度0.1
+活度0.01
+换液对照|左杯保留标准条件，右杯青色逐渐变淡，跟随活度读数看反应商怎样增大。|Q=1/a_{\mathrm H}^{2}
+条件推势|沿右图曲线向左下方移动，活度降低使反应商增大，再由自由能关系换算电势。|\varphi=-\frac{RT}{2F}\ln Q
+读出偏移|金点停在当前活度对应的位置，向零线的竖直虚线显示相对标准氢电极的负偏移。|\varphi=\frac{RT}{F}\ln a_{\mathrm H}
+假设两杯均为298.15 K、氢气逸度均为1 bar，忽略液接电势，活度0.1时读得约−59.2 mV，液色仅作示意。
+双杯氢电极
+活度与电势
+逐渐降低活度
+===画面===
+const u=ease(t,0,0.9), end=k===0?1:2, a=pow(10,-end*u), potential=1000*8.314*298.15/96485*log(a);
+const px=376+220*a, py=78-potential*1.18;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(39,139,91,112,blue,0.2,5);
+box(165,139,91,112,aqua,0.08+0.28*sqrt(a),5);
+frame(36,114,97,140,muted,3,1,7);
+frame(162,114,97,140,muted,3,1,7);
+line(40,139,129,139,blue,2);
+line(166,139,255,139,aqua,2);
+line(120,171,120,109,muted,12);
+line(120,109,175,109,muted,12);
+line(175,109,175,171,muted,12);
+line(120,171,120,109,aqua,5,0.65);
+line(120,109,175,109,aqua,5,0.65);
+line(175,109,175,171,aqua,5,0.65);
+box(65,157,13,75,ink,0.9,3);
+box(191,157,13,75,ink,0.9,3);
+line(71,158,71,67,ink,2);
+line(198,158,198,67,red,2);
+line(71,67,121,67,ink,2);
+line(174,67,198,67,red,2);
+frame(121,44,53,45,muted,2,1,8);
+mark(147,66,"V",ink);
+line(138,79,157,79,muted,1);
+line(147,79,147+13*sin(potential/118.3),61,gold,2);
+line(91,40,91,211,muted,5);
+line(91,40,108,40,muted,5);
+line(217,40,217,211,muted,5);
+line(217,40,234,40,muted,5);
+for(let i=0;i<5;i++){
+const phase=(i/5+0.7*u)%1, yy=211-61*phase;
+ring(91+4*sin(i*2),yy,3+phase*2,blue,1.5,0.8);
+ring(217+4*sin(i*2),yy,3+phase*2,aqua,1.5,0.8);
+}
+for(let i=0;i<4;i++){
+const yy=164+i*23;
+line(40,yy,47,yy,muted,1);
+line(249,yy,256,yy,muted,1);
+}
+arrow(239,126,239,149,aqua,2,0.3+0.7*u);
+line(370,245,607,245,muted,2);
+line(370,245,370,51,muted,2);
+mark(604,267,"a",ink);
+mark(369,34,"φ",ink);
+dash(376,78,603,78,muted,1,0.8);
+for(let i=0;i<60;i++){
+const aa=0.01+0.99*i/60, ab=0.01+0.99*(i+1)/60;
+const ya=78-1.18*1000*8.314*298.15/96485*log(aa), yb=78-1.18*1000*8.314*298.15/96485*log(ab);
+line(376+220*aa,ya,376+220*ab,yb,blue,2,0.45);
+if(aa>=a){
+line(376+220*aa,ya,376+220*ab,yb,aqua,3);
+}
+}
+dash(px,78,px,py,gold,2,0.9);
+dash(370,py,px,py,gold,1,0.6);
+dash(px,py,px,245,muted,1,0.6);
+ring(596,78,5,ink,2);
+dot(px,py,6,gold);
+arrow(530,110,504,122,aqua,2,0.7);
+meter("右杯活度",a,3,"",aqua);
+meter("相对电势",potential,1,"mV",gold);

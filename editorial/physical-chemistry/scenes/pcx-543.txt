@@ -1,0 +1,79 @@
+饮料连等两小时，每次少掉的一样多吗？
+半衰期60分钟
+半衰期30分钟
+瓶中余量|液面一直停在原处，青色颗粒随等待逐渐淡去，左侧读数显示目标组分的当前浓度。|-\frac{dc}{dt}=kc
+按余量算|沿蓝线向右拖动，琥珀切线越来越平，每一小段浓度变化除以当时余量，就能按时间累加。|\frac{dc}{c}=-k\,dt
+算出剩余|把累加得到的对数还原成指数，在右侧读到六十分钟时，沿竖虚线找曲线并对照左侧浓度。|c=c_0e^{-kt}
+假设饮料恒温恒容且遵循一级动力学，颗粒仅示意浓度，半衰期为三十分钟时，等六十分钟还剩二十五毫克每升。
+饮料瓶剖面
+浓度随时间
+延长冷藏时间
+===画面===
+const minutes=120*t, half=k==0?60:30, rate=log(2)/half;
+const fraction=exp(-rate*minutes), concentration=100*fraction;
+const x0=378, xEnd=608, y0=253, scale=1.82, dx=(xEnd-x0)/120;
+const currentX=x0+dx*minutes, currentY=y0-scale*concentration;
+const halfX=x0+dx*half, halfY=y0-scale*50, hourX=x0+dx*60;
+const leftTime=max(0,minutes-12), rightTime=min(120,minutes+12);
+const tangentSlope=scale*rate*concentration;
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1,0.6);
+oval(152,268,95,8,faint,0.45);
+box(76,75,152,183,blue,0.09,24);
+box(119,45,66,43,blue,0.13,8);
+box(122,50,60,22,blue,0.12,4);
+box(80,103,144,151,blue,0.18,19);
+box(80,104,144,24,blue,0.18);
+oval(152,104,72,7,blue,0.26);
+arc(152,104,1,0,pi,aqua,1,0.4);
+line(81,104,223,104,aqua,2,0.75);
+line(119,48,119,76,muted,2);
+line(185,48,185,76,muted,2);
+line(119,76,98,79,muted,2);
+line(185,76,206,79,muted,2);
+arc(98,101,22,pi,1.5*pi,muted,2);
+arc(206,101,22,1.5*pi,2*pi,muted,2);
+line(76,101,76,234,muted,2);
+line(228,101,228,234,muted,2);
+arc(100,234,24,0.5*pi,pi,muted,2);
+arc(204,234,24,0,0.5*pi,muted,2);
+line(100,258,204,258,muted,2);
+box(112,27,80,24,muted,0.85,5);
+line(119,47,185,47,ink,1,0.55);
+for(let i=0;i<9;i++){
+line(120+8*i,31,120+8*i,43,ink,1,0.37);
+}
+for(let i=0;i<6;i++){
+line(211-(i%2)*5,125+20*i,222,125+20*i,muted,1,0.65);
+}
+for(let i=0;i<32;i++){
+const slot=(i*13)%32, col=slot%4, row=floor(slot/4);
+const px=103+29*col+3*sin(slot*2.1), py=121+16*row+2*cos(slot*1.7);
+const weight=clip(32*fraction-i);
+ring(px,py,3.7,aqua,1,0.2);
+dot(px,py,3.4*sqrt(weight),aqua,0.95);
+}
+line(x0,halfY,xEnd,halfY,faint,1);
+line(x0,y0-scale*100,xEnd,y0-scale*100,faint,1);
+dash(hourX,53,hourX,y0,muted,1,0.65);
+dash(halfX,halfY,halfX,y0,aqua,1,0.66);
+line(x0,y0,xEnd+7,y0,muted,2);
+line(x0,y0,x0,44,muted,2);
+mark(359,49,"c",ink);
+mark(613,269,"t",ink);
+for(let i=0;i<80;i++){
+const a=120*i/80, b=120*(i+1)/80, end=max(a,min(b,minutes));
+const iY=y0-scale*100*exp(-rate*a);
+line(x0+dx*a,iY,x0+dx*b,y0-scale*100*exp(-rate*b),blue,2,0.39);
+if(end>a){
+line(x0+dx*a,iY,x0+dx*end,y0-scale*100*exp(-rate*end),blue,3);
+}
+}
+ring(x0,y0-scale*100,4,blue,1.5);
+ring(halfX,halfY,4,aqua,1.5);
+dash(x0,currentY,currentX,currentY,gold,1,0.55);
+dash(currentX,currentY,currentX,y0,gold,1,0.62);
+line(x0+dx*leftTime,currentY+tangentSlope*(leftTime-minutes),x0+dx*rightTime,currentY+tangentSlope*(rightTime-minutes),gold,2,0.92);
+dot(currentX,currentY,4.5,gold);
+meter("当前浓度",concentration,1,"mg/L",blue);
+meter("冷藏时间",minutes,1,"min",gold);

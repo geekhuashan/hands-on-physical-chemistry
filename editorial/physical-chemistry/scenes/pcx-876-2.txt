@@ -1,0 +1,34 @@
+越过直角后，哪一项变负？
+拨大夹角
+蓝箭头在灰色基线上的投影给出方向项，越过直角后红箭头向左。直角时方向项为零，青绿箭头表示的球形项仍为四分之一。夹角约为109.47度时，两项等大反向，金点回到零刻度。
+===画面===
+const f=1/4
+const deg=lerp(90,120,t)
+const theta=deg*pi/180
+const c=cos(theta)
+const d=(1-f)*c
+const scale=256
+const x=320
+const y=220
+const r=scale*(1-f)
+const px=x+scale*d
+const py=y-r*sin(theta)
+const q=px+scale*f
+dash(139,y,513,y,muted,1)
+dash(x,45,x,232,faint,1)
+line(x,208,x,237,muted,1)
+line(x,y,x+r,y,faint,2)
+arc(x,y,43,-theta,0,violet,2)
+mark(x+65*cos(theta/2),y-65*sin(theta/2),"θ",violet)
+arrow(x,y,px,py,blue,4)
+dash(px,py+7,px,232,muted,1)
+if(px<x-1){
+arrow(x,y,px,y,red,3)
+}
+line(px,224,px,237,muted,1)
+arrow(px,232,q,232,aqua,3)
+dot(q,232,5,gold)
+mark(x,252,"0",muted)
+mark((px+q)/2,277,"f",aqua)
+meter("两棒夹角",deg,2,"°",blue)
+meter("总内积",abs(f+d)<0.0005?0:f+d,3,"无量纲",gold)

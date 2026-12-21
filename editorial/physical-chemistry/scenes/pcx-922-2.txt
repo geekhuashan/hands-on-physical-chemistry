@@ -1,0 +1,35 @@
+权重怎样分完一整份概率？
+拉低双占能量
+取ε＝0，槽的全长代表一整份概率。青色双占段按e的−βE₁₁次方分宽度，能量越低，权重越大。拖到末端，双占权重为3，另外三段各为1，除以总权重Q＝6，青色就占全槽的一半。
+===画面===
+const w=exp(t*log(3))
+const q=3+w
+const u=552/q
+box(44,86,552,106,aqua,0.13,8)
+for(let i=0;i<4;i++){
+const x=44+i*u
+const width=i==3?w*u:u
+const cx=x+width/2
+const gap=min(22,width*0.22)
+box(x,86,width,106,i==3?aqua:blue,i==3?0.32:0.10)
+frame(cx-gap-13,110,2*gap+26,52,muted,1.5,1,6)
+line(cx,111,cx,161,muted,1)
+ring(cx-gap,137,9,muted,1)
+ring(cx+gap,137,9,muted,1)
+if(i==1||i==3){
+dot(cx-gap,137,9,blue)
+}
+if(i>=2){
+dot(cx+gap,137,9,blue)
+}
+if(i>0){
+line(x,86,x,192,muted,2)
+}
+}
+frame(44,86,552,106,ink,2,1,8)
+line(44,219,596,219,muted,2)
+line(44,211,44,227,muted,2)
+line(596,211,596,227,muted,2)
+mark(320,243,"Q",ink)
+meter("总权重",q,2,"1",blue)
+meter("双占概率",100*w/q,1,"%",aqua)

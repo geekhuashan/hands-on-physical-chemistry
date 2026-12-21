@@ -1,0 +1,34 @@
+油和水各取一毫升，差多少？
+改变用油量
+右侧青窗和金窗分别取一毫升水和油，圆点总面积表示样品中的香味质量。油量从十毫升增到三十毫升时，两窗的圆点都缩小，金窗始终有十个与青窗圆点等大的点，所以油层浓度始终是水层的十倍。
+===画面===
+const vo = 10+20*t
+const cw = 8/(100+10*vo)
+const co = 10*cw
+const y = 111-2*vo
+const r = 8*sqrt(cw/0.04)
+const x = 355+64*t
+box(61,111,160,124,aqua,0.22)
+box(61,y,160,111-y,gold,0.30)
+line(61,y,221,y,gold,2)
+line(61,111,221,111,muted,2)
+line(61,44,61,235,ink,2)
+line(221,44,221,235,ink,2)
+line(61,235,221,235,ink,2)
+dot(202,(y+111)/2,4,gold)
+dot(202,182,4,aqua)
+dash(206,(y+111)/2,x,74,gold,2)
+dash(206,182,x,198,aqua,2)
+box(x,43,146,62,gold,0.16,6)
+box(x,167,146,62,aqua,0.16,6)
+frame(x,43,146,62,gold,2,1,6)
+frame(x,167,146,62,aqua,2,1,6)
+for(let i=0;i<10;i++){
+const row = floor(i/5)
+dot(x+21+26*(i-5*row),61+26*row,r,gold)
+}
+dot(x+73,198,r,aqua)
+mark(x+73,127,"cₒ",ink)
+mark(x+73,252,"c_w",ink)
+meter("水层浓度",cw,3,"mg/mL",blue)
+meter("油层浓度",co,2,"mg/mL",gold)

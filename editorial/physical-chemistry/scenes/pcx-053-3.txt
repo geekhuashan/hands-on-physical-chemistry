@@ -1,0 +1,32 @@
+焓怎么把两项合起来？
+增加汽化量
+以初态U为零作面积示意，左边青色格子铺出U，右边金色窄片铺出pV。汽化更多时，两块一起变宽，紫线圈住的总面积H便随之增加。同一外压下，金片多出的面积正是pΔV。
+===画面===
+const f=0.25+0.75*t
+const u=(2257-101.3*1.669)*f
+const pv=101.3*(0.001+1.669*f)
+const a=112
+const b=a+0.19*u
+const c=b+0.19*pv
+box(a,109,b-a,113,aqua,0.22)
+box(b,109,c-b,113,gold,0.52)
+for(let i=0;i<17;i++){
+const x=a+24*i
+if(x<b){
+line(x,109,x,222,aqua,1,0.65)
+}
+}
+line(a,137,b,137,aqua,1,0.65)
+line(a,165,b,165,aqua,1,0.65)
+line(a,193,b,193,aqua,1,0.65)
+line(b,109,b,222,ink,2)
+frame(a,109,c-a,113,violet,3)
+line(a,83,c,83,violet,2)
+line(a,83,a,98,violet,2)
+line(c,83,c,98,violet,2)
+mark((a+c)/2,58,"H",violet)
+mark((a+b)/2,252,"U",ink)
+line((b+c)/2,223,(b+c)/2+19,234,gold,2)
+mark((b+c)/2+36,257,"pV",ink)
+meter("热力学能",u,0,"J",aqua)
+meter("焓",u+pv,0,"J",violet)

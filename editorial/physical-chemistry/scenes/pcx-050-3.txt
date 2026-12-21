@@ -1,0 +1,33 @@
+一小片片的功怎么合起来？
+向左压缩
+灰虚线标出初体积 V₁ 和末体积 V₂。金点从30毫升往左走到20毫升，外压一直是150千帕，每条蓝色窄带就一样高。拼成的矩形宽10毫升，括号里的 V₂−V₁ 却是负的，乘式首的负号便得到正的1.5焦耳。
+===画面===
+const volume = lerp(30,20,t)
+const left = 177
+const right = 511
+const current = right-(30-volume)*33.4
+const height = 82
+const base = 224
+dash(84,height,right+34,height,muted,1)
+dash(left,height,left,base,muted,1)
+dash(right,height,right,base,muted,1)
+frame(left,height,right-left,base-height,blue,1,0.34)
+box(current,height,right-current,base-height,blue,0.28)
+for(let i=0;i<10;i++){
+const edge = right-33.4*i
+if(edge>current){
+line(edge,height,edge,base,blue,1,0.42)
+}
+}
+line(left,height,right,height,blue,3)
+line(current,height,current,base,gold,3)
+arrow(84,base,566,base,muted,2)
+arrow(84,base,84,41,muted,2)
+dot(current,height,6,gold)
+arrow(373,51,308,51,red,2)
+mark(53,76,"pₑ",ink)
+mark(590,224,"V",muted)
+mark(left,251,"V₂",ink)
+mark(right,251,"V₁",ink)
+meter("当前体积",volume,1,"mL",blue)
+meter("累计功",150*(30-volume)/1000,2,"J",blue)

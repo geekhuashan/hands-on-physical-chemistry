@@ -1,0 +1,75 @@
+指甲油颜色匀了，颜料团散了吗？
+剪切 20 s⁻¹
+剪切 200 s⁻¹
+卷起沉积|看瓶底的深色颜料被液流卷起，底色逐渐铺匀，中间那团颜料此时仍可抱在一起。|\dot\gamma=\Delta v/\Delta y
+两层拖拽|团块上下的箭头指向相反方向，速度差越大，右图金点沿蓝线越往上，拖力也越大。|F_h\sim\eta\dot\gamma a^2
+越线松脱|看金点是否越过琥珀虚线，越线时紫色小团沿液流分开，每颗圆点仍保持原来大小。|\dot\gamma_c\sim U_b/(\eta a^2\delta)
+假设黏度为0.50帕秒、团宽20微米，剪切速率到每秒100时拖力约20纳牛，示意图放大了颜料团。
+指甲油剖面
+剪切与拖力
+加快液层错动
+===画面===
+const u=ease(t,0,0.92), limit=k===0?20:200, rate=limit*u, force=0.20*rate;
+const lift=ease(t,0,0.45), split=ease(rate,100,173);
+const cx=156, cy=170, shift=3*u+28*split, rise=9*split;
+const gx=374, gy=247, gw=221, gh=194;
+const px=gx+gw*rate/200, py=gy-gh*force/40, threshold=gy-gh/2, thresholdX=gx+gw/2;
+box(0,0,640,300,faint);
+line(320,30,320,270,faint,1,0.55);
+box(63,79,186,194,muted,0.15,29);
+box(129,49,54,38,muted,0.25,7);
+frame(129,49,54,38,muted,2,0.9,7);
+box(108,22,96,39,blue,0.36,7);
+frame(108,22,96,39,muted,2,0.95,7);
+for(let i=0;i<10;i++){
+line(117+i*8.7,30,117+i*8.7,52,muted,1,0.65);
+}
+box(69,111,174,156,violet,0.25,22);
+oval(156,115,85,8,violet,0.34);
+line(84,115,228,115,violet,1.5,0.8);
+oval(156,252,74,10-5*lift,violet,0.54-0.39*lift);
+for(let j=0;j<22;j++){
+const baseX=88+j*6.4, baseY=250+4*sin(j*2.1);
+const endX=85+((j*37)-143*floor(j*37/143)), endY=127+((j*31)-113*floor(j*31/113));
+const sx=lerp(baseX,endX,lift)+5*sin(pi*lift)*cos(j*1.8), sy=lerp(baseY,endY,lift);
+dot(sx,sy,2.1,violet,0.85);
+}
+frame(63,79,186,194,muted,2.4,0.95,29);
+line(74,133,74,232,ink,2,0.22);
+line(238,133,238,224,ink,1.5,0.18);
+dash(83,142,229,142,aqua,1,0.26);
+dash(83,198,229,198,aqua,1,0.26);
+if(rate>0){
+arrow(105,142,105+10+108*rate/200,142,aqua,2.4,u);
+arrow(207,198,207-10-108*rate/200,198,aqua,2.4,u);
+}
+oval(cx+shift,cy-7-rise,17,11,violet,0.18);
+oval(cx-shift,cy+7+rise,17,11,violet,0.18);
+line(cx-shift,cy+7+rise,cx+shift,cy-7-rise,gold,2,1-split);
+for(let n=0;n<12;n++){
+const upper=n<6, local=n-6*floor(n/6), ang=2*pi*local/6;
+const qx=cx+(upper?shift:-shift)+10*cos(ang);
+const qy=cy+(upper?-7-rise:7+rise)+5*sin(ang);
+dot(qx,qy,3.8,violet);
+dot(qx-1,qy-1,1.1,ink,0.38);
+}
+for(let g=1;g<5;g++){
+line(gx+gw*g/4,gy,gx+gw*g/4,gy-gh,faint,1,0.44);
+line(gx,gy-gh*g/4,gx+gw,gy-gh*g/4,faint,1,0.44);
+}
+arrow(gx,gy,609,gy,muted,1.8);
+arrow(gx,gy,gx,39,muted,1.8);
+mark(605,269,"γ̇",ink);
+mark(374,24,"F",ink);
+dash(gx,threshold,gx+gw,threshold,gold,1.5,0.72);
+dash(thresholdX,gy,thresholdX,threshold,gold,1,0.48);
+line(gx,gy,gx+gw,gy-gh,blue,2,0.55);
+line(gx,gy,px,py,blue,3.5);
+dot(gx,gy,3,muted);
+ring(thresholdX,threshold,4.5,gold,1.6,0.9);
+dash(px,gy,px,py,muted,1,0.82);
+dash(gx,py,px,py,muted,1,0.82);
+ring(px,py,9,gold,1.4,0.48);
+dot(px,py,4.8,gold);
+meter("剪切速率",rate,1,"s⁻¹",blue);
+meter("拖力",force,2,"nN",blue);

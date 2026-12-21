@@ -1,0 +1,33 @@
+升温怎样让负指数的绝对值变小？
+提高材料温度
+蓝线示意相对概率密度，虚线标出活化能。按指数分布假设，越过门槛的份额等于阿伦尼乌斯因子，金柱将它按固定倍率放大。升温时指数从约−17.06升到−15.93，金柱增高。
+===画面===
+const T=423+30*t;
+const E1=60000;
+const scale=8.314*T;
+const z=-E1/scale;
+const tail=exp(z);
+const tailHeight=20*tail/exp(-E1/(8.314*423));
+arrow(65,250,580,250,muted,2);
+arrow(65,250,65,35,muted,2);
+dash(315,45,315,250,muted,1);
+dash(65,65,565,65,faint,1);
+for(let i=0;i<80;i++){
+const e0=120000*i/80;
+const e1=120000*(i+1)/80;
+const x0=65+e0/240;
+const x1=65+e1/240;
+const y0=250-185*exp(-e0/scale);
+const y1=250-185*exp(-e1/scale);
+line(x0,y0,x1,y1,blue,3);
+}
+line(315,245,389,139,gold,1);
+ring(425,105,49,gold,2);
+box(410,137-tailHeight,30,tailHeight,gold,0.65);
+line(402,137,448,137,gold,2);
+mark(315,275,"E₁",ink);
+mark(597,250,"E",muted);
+mark(42,37,"p",muted);
+mark(425,36,"k/A",gold);
+meter("材料温度",T,0,"K",gold);
+meter("指数",z,2,"",blue);

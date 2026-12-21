@@ -1,0 +1,29 @@
+升温到多少，最高档才会换？
+升高气体温度
+四个扇形的面积表示第二至第五档的权重，满圆对应权重六，金圈标出权重最大的一档。升温时四个扇形都扩大，第三档在三百和三百一十开尔文时仍领先。约四百五十八开尔文时，三、四档持平，此后第四档领先。
+===画面===
+const T=lerp(300,600,t);
+const a=14.388/T;
+const w3=7*exp(-12*a);
+const w4=9*exp(-20*a);
+const best=w3>=w4?3:4;
+for(let i=0;i<4;i++){
+const J=i+2;
+const x=110+140*i;
+const w=(2*J+1)*exp(-a*J*(J+1));
+const angle=2*pi*w/6;
+ring(x,152,55,faint,2);
+for(let j=0;j<54;j++){
+const r=j+1;
+arc(x,152,r,-pi/2,-pi/2+angle,blue,2,0.75);
+}
+line(x,152,x,97,muted,1);
+line(x,152,x+54*cos(-pi/2+angle),152+54*sin(-pi/2+angle),blue,2);
+if(J==best){
+ring(x,152,62,gold,4);
+}
+mark(x,242,J==2?"2":J==3?"3":J==4?"4":"5",ink);
+}
+mark(320,275,"J",ink);
+meter("三档权重",w3,3,"",blue);
+meter("四档权重",w4,3,"",gold);

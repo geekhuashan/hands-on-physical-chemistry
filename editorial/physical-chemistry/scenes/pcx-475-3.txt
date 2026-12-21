@@ -1,0 +1,32 @@
+用掉九成上限，板边还剩多少？
+提高供料占比
+示意中，两端等大的取样框分别贴着板面和体相。右框的青色代表cᵦ，左框的琥珀色缺口占比就是j除以jₗᵢₘ。缺口升到九成时，剩下的青色只占一成，所以cₛ等于cᵦ乘上剩下的一成。
+===画面===
+const fraction=0.5+0.45*t
+const remaining=1-fraction
+const sampleHeight=140
+const dividingY=220-sampleHeight*remaining
+box(95,80,452,140,aqua,0.08,8)
+box(53,65,42,170,gold,0.28,5)
+frame(53,65,42,170,ink,2,1,5)
+box(95,80,86,dividingY-80,gold,0.37)
+box(95,dividingY,86,220-dividingY,aqua,0.68)
+box(461,80,86,140,aqua,0.68)
+for(let i=0;i<14;i++){
+const position=(i+0.5)/14
+const concentration=lerp(remaining,1,position)
+const x=191+19*i
+for(let row=0;row<4;row++){
+dot(x+4*(row%2),101+32*row,3.4,aqua,concentration)
+}
+}
+frame(95,80,86,140,ink,2)
+frame(461,80,86,140,ink,2)
+line(95,dividingY,181,dividingY,ink,2)
+line(181,80,203,80,gold,2)
+line(181,dividingY,203,dividingY,gold,2)
+line(202,80,202,dividingY,gold,2)
+mark(138,250,"cₛ",aqua)
+mark(504,250,"cᵦ",aqua)
+meter("上限占比",fraction*100,0,"%",blue)
+meter("表面剩余",remaining*100,0,"%",blue)

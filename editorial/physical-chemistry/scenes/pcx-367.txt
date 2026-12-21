@@ -1,0 +1,71 @@
+把电极拉远，同一杯水的电阻会翻倍吗？
+拉到1厘米
+拉到2厘米
+拉开电极|拖动滑条让两片电极向两边滑开，金色箭头随间距增大而缩短，表示相同电压下电场减弱。|\mathcal E=\frac{U}{l}
+沿线读数|两片电极的浸水面积固定，电场减弱使总电流减小，右边金点随间距沿直线向右上移动。|R=\frac{U}{\kappa\mathcal EA}=\frac{l}{\kappa A}
+换回水性|用图上金点对应的间距和电阻反算，切换终点后再算一次，两次都会得到同一个电导率。|\kappa=\frac{l}{AR}
+示意中水温固定，忽略电极边缘效应，单片有效面积为一平方厘米，间距拉到一厘米时电阻为五千欧。
+水杯与电极
+间距与电阻
+拉开两片电极
+===画面===
+const u = ease(t,0,0.9), endGap = k===0 ? 1 : 2;
+const gap = lerp(0.5,endGap,u), area = 0.0001, conductivity = 0.02;
+const resistance = gap*0.01/(conductivity*area)/1000;
+const middle = 157, halfGap = 35*gap, left = middle-halfGap, right = middle+halfGap;
+const axisX = 379, axisY = 250, scaleX = 99, scaleY = 17;
+const pointX = axisX+scaleX*gap, pointY = axisY-scaleY*resistance;
+const startX = axisX+scaleX*0.5, startY = axisY-scaleY*2.5;
+const endX = axisX+scaleX*endGap, endY = axisY-scaleY*5*endGap;
+box(20,18,274,264,faint,0.12,20);
+box(348,18,272,264,faint,0.12,20);
+box(45,113,224,148,blue,0.15,20);
+box(45,112,224,101,blue,0.15,0);
+oval(157,113,112,10,aqua,0.13);
+line(46,113,268,113,aqua,1.5,0.68);
+line(44,75,44,236,muted,2.5,0.85);
+line(270,75,270,236,muted,2.5,0.85);
+arc(69,236,25,pi/2,pi,muted,2.5,0.85);
+arc(245,236,25,0,pi/2,muted,2.5,0.85);
+line(69,261,245,261,muted,2.5,0.85);
+oval(157,75,113,11,ink,0.07);
+line(44,75,270,75,muted,1,0.45);
+box(left,124,2*halfGap,102,aqua,0.11,0);
+dash(middle-17.5,124,middle-17.5,226,ink,1,0.38);
+dash(middle+17.5,124,middle+17.5,226,ink,1,0.38);
+line(left,92,right,92,muted,1.4,0.85);
+line(left,87,left,97,gold,2);
+line(right,87,right,97,gold,2);
+line(left,55,left,124,blue,4);
+line(right,55,right,124,aqua,4);
+dot(left,54,4,blue);
+dot(right,54,4,aqua);
+box(left-5,124,10,102,blue,1,3);
+box(right-5,124,10,102,aqua,1,3);
+line(left-2,131,left-2,219,ink,1,0.55);
+line(right+2,131,right+2,219,ink,1,0.55);
+const fieldHalf = 11/gap;
+for(let i=0;i<4;i++){
+const rowY = 141+i*23;
+line(left+6,rowY,right-6,rowY,aqua,1,0.32);
+arrow(middle-fieldHalf/2,rowY,middle+fieldHalf/2,rowY,gold,1.7,0.9);
+}
+for(let i=1;i<5;i++){
+const gridX = axisX+i*scaleX/2, gridY = axisY-i*scaleY*2.5;
+line(gridX,69,gridX,axisY,faint,1,0.35);
+line(axisX,gridY,587,gridY,faint,1,0.35);
+}
+arrow(axisX,axisY,600,axisY,muted,1.6);
+arrow(axisX,axisY,axisX,48,muted,1.6);
+mark(604,266,"l",ink);
+mark(379,34,"R",ink);
+line(axisX,axisY,axisX+scaleX*2.08,axisY-scaleY*10.4,blue,2,0.67);
+ring(endX,endY,5,blue,1.6,0.95);
+line(startX,startY,pointX,pointY,gold,3,0.9);
+dash(pointX,pointY,pointX,axisY,gold,1.2,0.65);
+dash(axisX,pointY,pointX,pointY,gold,1.2,0.65);
+ring(startX,startY,4,ink,1.3,0.8);
+dot(pointX,pointY,8,gold,0.18);
+dot(pointX,pointY,4.5,gold);
+meter("电极间距",gap,2,"cm",blue);
+meter("电阻",resistance,2,"kΩ",gold);

@@ -1,0 +1,42 @@
+水蒸发了，颗粒的账怎么算？
+蒸发并输运
+两条蓝虚线之间的碟面面积为一平方毫米。红箭头只带走水，金颗粒从左进右出。粒心在左界计入，在右界不计，框内始终有二十四颗。液层厚度h减半，浓度c翻倍，hc不变。
+===画面===
+const h=20-10*t
+const ht=6*h
+const base=231
+const top=base-ht
+const phase=42*t
+box(81,top,478,ht,aqua,0.15)
+box(152,top,336,ht,blue,0.11)
+line(81,top,559,top,aqua,3)
+line(68,base,572,base,ink,3)
+line(81,base+8,559,base+8,muted,1,0.32)
+dash(152,top-7,152,base,blue,2)
+dash(488,top-7,488,base,blue,2)
+for(let i=0;i<12;i++){
+const x=76+42*i+phase
+if(x>=81){
+if(x<=559){
+dot(x,base-ht*0.22,4,gold)
+dot(x,base-ht*0.81,4,gold)
+}
+}
+if(x+3>=81){
+if(x+3<=559){
+dot(x+3,base-ht*0.52,4,gold)
+}
+}
+}
+arrow(111,base-ht*0.36,179,base-ht*0.36,gold,3)
+arrow(454,base-ht*0.36,522,base-ht*0.36,gold,3)
+arrow(219,top-5,207,top-39,red,2)
+arrow(320,top-5,320,top-47,red,2)
+arrow(421,top-5,433,top-39,red,2)
+line(576,top,576,base,muted,1)
+line(568,top,581,top,muted,1)
+line(568,base,581,base,muted,1)
+mark(603,base-ht/2,"h",ink)
+mark(320,263,"hc",ink)
+meter("颗粒浓度",24/h,2,"10¹² 颗/m³",gold)
+meter("面颗粒数",24,0,"颗/mm²",blue)

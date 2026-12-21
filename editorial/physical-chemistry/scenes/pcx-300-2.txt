@@ -1,0 +1,31 @@
+参考酸度每变一格差多少？
+调低参考酸度
+从右侧常规标准态往左数，蓝色每格都把参考活度除以 10，取 ln 后就减去同一个 ln 10。x 为 1，参考 pH 从 7 调到 6，金点向右退一格，ΔᵣG⊕ 就升高约 5.93 千焦每摩尔。
+===画面===
+const ph = 7-t
+const rt = 8.314*310/1000
+const energy = -4+rt*log(10)*t
+const anchor = 558
+const step = 65
+const cursor = anchor-step*ph
+box(103,111,455,77,faint,0.5,7)
+for(let i=0;i<7;i++){
+const left = anchor-step*(i+1)
+const fill = clip(ph-i)
+box(left+step*(1-fill),111,step*fill,77,blue,0.22)
+frame(left,111,step,77,muted,1,0.55)
+line(left,173,left,188,muted,2,0.65)
+}
+line(103,188,558,188,muted,2)
+arrow(516,147,452,147,blue,3)
+arrow(385,147,321,147,blue,3)
+arrow(255,147,191,147,blue,3)
+line(558,83,558,105,muted,2)
+mark(558,64,"G°",ink)
+line(cursor,102,cursor,200,gold,3)
+dot(cursor,102,6,gold)
+dot(cursor,200,6,gold)
+line(cursor,205,cursor,220,gold,2)
+mark(cursor,239,"G⊕",ink)
+meter("参考酸度",ph,2,"",blue)
+meter("标准项",energy,2,"kJ/mol",gold)

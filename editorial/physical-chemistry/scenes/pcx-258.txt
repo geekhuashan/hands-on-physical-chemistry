@@ -1,0 +1,67 @@
+百克钢里的细纹藏着几克渗碳体？
+铁素体含碳0.022%
+铁素体含碳0.008%
+切面生纹|从钢轨切面放大看，交替薄片随前沿向右长出，已转变的钢分成两相。|f_\alpha+f_\theta=1
+碳往哪走|看亮点聚向富碳的薄片，已转变部分比同质量的纯铁素体多出的碳都计入右图。|\Delta w=w_E-w_\alpha
+算出相量|用已转变质量乘碳差的比值，沿右图金点向下读出渗碳体质量，长满时读终值。|m_\theta=m\frac{\Delta w}{w_\theta-w_\alpha}
+假设百克共析钢封闭且碳能充分扩散，示意片层宽度不作测量，两档含碳量对应的渗碳体终值约为十一点一克和十一点三克。
+钢轨切面放大
+碳差与相量
+缓慢冷却钢样
+===画面===
+const u=ease(t,0,0.92), wa=k===0?0.022:0.008, gap=6.67-wa, excess=0.76-wa, fraction=excess/gap;
+const phase=k===0?aqua:violet, mass=100*u, theta=mass*fraction, front=46+222*u;
+const ox=377, oy=246, sx=17.4, sy=242, px=ox+sx*theta, py=oy-sy*u*excess;
+const endX=ox+sx*100*fraction, endY=oy-sy*excess;
+box(20,18,274,264,blue,0.06,15);
+box(348,18,272,264,blue,0.06,15);
+box(42,118,232,140,blue,0.16,9);
+box(79,34,99,15,muted,0.55,5);
+box(114,47,27,39,muted,0.42,4);
+box(66,83,124,13,muted,0.53,5);
+frame(79,34,99,15,ink,1.3,0.78,5);
+frame(114,48,27,36,muted,1.2,0.88,3);
+frame(66,83,124,13,ink,1.3,0.68,5);
+line(86,38,166,38,ink,1.7,0.85);
+line(74,91,181,91,muted,1.2,0.9);
+ring(127,62,8,gold,1.6,0.9);
+dash(119,66,46,118,muted,1,0.6);
+dash(135,66,266,118,muted,1,0.6);
+for(let i=0;i<8;i++){
+const yy=132+16*i, stripe=16*fraction;
+line(46,yy,268,yy,muted,0.8,0.2);
+if(u>0){
+box(46,yy-6,222*u,15,blue,0.48,0);
+box(46,yy+1-stripe/2,222*u,stripe,phase,0.98,0);
+}
+const drift=cos(22*t+i*0.7), ax=front-5-5*drift, ay=yy+1+5*drift;
+if(u>0.07){
+dot(ax,ay,1.65,gold,0.88*(1-ease(u,0.9,1)));
+}
+const residual=1-u, bx=front+residual*(24+18*(1+sin(i*2.4)));
+dot(bx,yy+3*cos(i*2),1.5,muted,0.7*residual);
+}
+frame(42,118,232,140,muted,1.5,0.79,9);
+line(front,124,front,252,gold,1.7,0.88);
+if(u<0.89){
+arrow(front+5,268,front+22,268,gold,1.7,0.8);
+}
+for(let i=0;i<5;i++){
+const gx=ox+41*i, gy=oy-42*i;
+line(gx,44,gx,oy,faint,0.9,0.44);
+line(ox,gy,604,gy,faint,0.9,0.44);
+}
+arrow(ox,oy,606,oy,muted,1.6,0.94);
+arrow(ox,oy,ox,39,muted,1.6,0.94);
+mark(366,33,"超额碳/g",ink);
+mark(603,266,"mθ",ink);
+line(ox,oy,ox+sx*12.5,oy-sy*12.5*gap/100,phase,2,0.59);
+ring(endX,endY,5,phase,1.7,0.89);
+if(u>0){
+dash(ox,py,px,py,muted,1.1,0.79);
+dash(px,py,px,oy,muted,1.1,0.79);
+line(ox,oy,px,py,gold,2.6,0.98);
+}
+dot(px,py,4.4,gold,1);
+meter("已转变",mass,1,"g",blue);
+meter("渗碳体",theta,1,"g",phase);

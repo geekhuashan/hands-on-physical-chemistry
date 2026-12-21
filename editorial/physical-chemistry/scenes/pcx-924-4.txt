@@ -1,0 +1,29 @@
+青色为什么要除以两类之和？
+升高温度
+把两类合起来画成整圆，青色扇面对应分子Pʙ，整圈对应分母Pₐ加Pʙ。300 K时，八张四分之一厚的青片抵两张蓝片，青色刚好半圈。升温后，青色扇面随它占全体的份额张开。
+===画面===
+const temperature=300+300*t
+const ratio=exp(-300*log(4)/temperature)
+const equivalent=8*ratio
+const fraction=equivalent/(2+equivalent)
+const sweep=2*pi*fraction
+const cx=319
+const cy=150
+const radius=101
+oval(cx,cy,radius,radius,blue,0.74)
+arc(cx,cy,50,sweep-sweep-pi/2,sweep-pi/2,aqua,100)
+dot(cx,cy,4,aqua)
+ring(cx,cy,radius,ink,2)
+line(cx,cy,cx,cy-radius,ink,2)
+const edgeX=cx+radius*sin(sweep)
+const edgeY=cy-radius*cos(sweep)
+line(cx,cy,edgeX,edgeY,gold,3)
+dot(edgeX,edgeY,5,gold)
+line(151,137,196,137,blue,2)
+line(196,137,215,148,blue,2)
+mark(125,137,"Pₐ",ink)
+line(488,137,443,137,aqua,2)
+line(443,137,423,148,aqua,2)
+mark(514,137,"Pʙ",ink)
+meter("青片折合",equivalent,2,"片",aqua)
+meter("青色占比",100*fraction,2,"%",gold)

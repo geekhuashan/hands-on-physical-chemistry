@@ -1,0 +1,35 @@
+珠面扣得越多，还能攒多快？
+推进反应时间
+示意取J为8、k_w为2。蓝箭头送进的量始终是8，红箭头表示珠面扣掉的k_wcₓ。等cₓ攒到2，红箭头就长到蓝箭头的一半。蓝箭头减去红箭头，剩下的金箭头对应ċₓ，此时为4。
+===画面===
+const source = 8
+const wall = 2
+const concentration = source / wall * (1 - exp(-wall * t))
+const loss = wall * concentration
+const net = source - loss
+const scale = 11
+box(110,96,390,143,aqua,0.13,18)
+frame(110,55,390,184,muted,2,18)
+line(112,96,498,96,aqua,2)
+line(125,103,483,103,aqua,1,0.35)
+oval(310,229,38,7,muted,0.22)
+dot(310,205,30,blue,0.19)
+ring(310,205,30,blue,2)
+arc(310,205,22,3.55,4.95,blue,2,0.45)
+for(let i=0;i<24;i++){
+const px = 214 + 37 * (i - 6 * floor(i / 6))
+const py = 112 + 31 * floor(i / 6)
+dot(px,py,2.3,aqua,clip(concentration / 4 * 2.6 - 0.43 * floor(i / 6)))
+}
+arrow(155,43,155,43+scale*source,blue,4)
+if (loss > 0.45) {
+arrow(310,175-scale*loss,310,175,red,4)
+} else {
+dot(310,173,2,red,0.55)
+}
+arrow(453,211,453,211-scale*net,gold,4)
+mark(126,38,"J",blue)
+mark(343,158,"−",red)
+mark(458,266,"ċₓ",gold)
+meter("自由基浓度",concentration,2,"μmol/L",aqua)
+meter("净增长速率",net,2,"μmol/(L·s)",gold)

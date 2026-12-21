@@ -1,0 +1,35 @@
+同样的外场，哪组氢扣得少？
+增强外场
+示意把屏蔽放大，假设两组的σ分别为0.24和0.12。两排灰箭头都是B₀，紫箭头向左折回σB₀，蓝箭头停在折回后的终点。外场加倍时，扣掉的长度也加倍，下排靠氧的氢仍然留下较长的Bₑ。
+===画面===
+const B=1+t
+const x=171
+const L=197*B
+const tip=x+L
+const a=x+0.76*L
+const b=x+0.88*L
+line(92,99,92,220,aqua,2,0.35)
+oval(92,99,55,35,violet,0.15)
+oval(92,99,39,25,violet,0.18)
+oval(92,220,48,29,violet,0.12)
+oval(92,220,31,19,violet,0.15)
+ring(92,99,11,blue,2)
+ring(92,220,11,blue,2)
+dot(92,99,5,blue)
+dot(92,220,5,blue)
+mark(92,48,"H",ink)
+mark(92,269,"H",ink)
+dash(tip,67,tip,248,muted,1,0.5)
+arrow(x,78,tip,78,muted,3)
+arrow(x,199,tip,199,muted,3)
+mark(x+L/2,47,"B₀",ink)
+arrow(tip,110,a,110,violet,4)
+arrow(tip,231,b,231,violet,4)
+mark(tip+35,110,"σB₀",violet)
+dash(a,110,a,143,violet,1)
+dash(b,231,b,264,violet,1)
+arrow(x,143,a,143,blue,4)
+arrow(x,264,b,264,blue,4)
+mark(x+50,169,"Bₑ",blue)
+meter("上排有效场",0.76*B,2,"T",blue)
+meter("下排有效场",0.88*B,2,"T",blue)

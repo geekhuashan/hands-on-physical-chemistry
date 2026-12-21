@@ -1,0 +1,37 @@
+温差往右，差值为何往下？
+跨过转变点
+从中央零点沿金箭头读T−Tₜ，再沿竖箭头读Δμ。乘上负的熵差，向右10 K就对应向下11.0焦耳每摩尔，单斜相β更稳。向左10 K时，箭头转而朝上，斜方相α更稳。
+===画面===
+const T=358.5+20*t
+const Tt=368.5
+const S=1.10
+const d=T-Tt
+const mu=-S*d
+const cx=320
+const cy=150
+const x=cx+21*d
+const y=cy-8*mu
+dash(92,62,548,62,faint,1)
+dash(92,238,548,238,faint,1)
+dash(110,55,110,245,faint,1)
+dash(530,55,530,245,faint,1)
+arrow(82,cy,557,cy,muted,2)
+arrow(cx,254,cx,46,muted,2)
+line(110,62,530,238,blue,2,0.65)
+dot(110,62,4,blue)
+dot(530,238,4,blue)
+if(abs(d)>0.14){
+arrow(cx,cy,x,cy,gold,3)
+arrow(x,cy,x,y,mu<0?red:blue,3)
+dash(cx,y,x,y,muted,1)
+}
+dot(cx,cy,3,muted)
+ring(x,y,9,gold,2)
+dot(x,y,4,ink)
+mark(320,30,"Δμ",muted)
+mark(593,150,"T−Tₜ",muted)
+mark(293,172,"0",muted)
+mark(84,62,"α",blue)
+mark(556,238,"β",violet)
+meter("偏离温度",d,1,"K",gold)
+meter("化学势差",mu,1,"J/mol",blue)

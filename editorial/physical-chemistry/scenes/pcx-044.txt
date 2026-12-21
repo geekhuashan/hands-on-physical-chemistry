@@ -1,0 +1,77 @@
+杯子冷回原温还多存着多少能量？
+久泡至35 ℃
+短泡至30 ℃
+杯壁升温|杯底浸进温水，杯壁越暖琥珀色越浓，左侧温度读数减去室温就是升温幅度。|\Delta T=T-T_0
+沿线算账|右侧金点每向右走一度就升高二百四十焦耳，换凉水后沿同一斜线往回走。|\Delta U=C\Delta T
+回到室温|杯子离水后继续冷却，金点退回起点，降温减去的能量恰好抵消升温增加的能量。|\oint dU=0
+假设杯壁始终同温、热容恒为每开尔文二百四十焦耳并忽略做功，示意长泡升到三十五摄氏度时储能比初态多三点六千焦。
+换水的马克杯
+温度与储能
+给杯子先暖后冷
+===画面===
+const warm = ease(t,k === 0 ? 0.04 : 0.17,0.43), cool = ease(t,0.53,0.94);
+const peak = k === 0 ? 15 : 10, rise = peak * (warm - cool), temp = 20 + rise, energy = 0.24 * rise;
+const changeBath = ease(t,0.43,0.48) - ease(t,0.49,0.55), dry = ease(t,0.79,0.94);
+const top = 109 - 80 * (changeBath + dry - ease(t,k === 0 ? 0 : 0.13,k === 0 ? 0.06 : 0.19) + 1);
+const bathCold = ease(t,0.46,0.51), bathVisible = 1 - dry;
+const glow = rise / 15, surface = 155;
+const axisX = 383, axisY = 244, scaleX = 13.1, scaleY = 11.8;
+const currentX = axisX + scaleX * rise, currentY = axisY - scaleY * rise;
+const traceX = axisX + scaleX * peak * warm, traceY = axisY - scaleY * peak * warm;
+box(0,0,640,300,faint);
+line(320,32,320,268,faint,1,0.48);
+oval(155,258,113,9,faint,0.25);
+box(40,148,230,104,faint,0.16,18);
+box(47,surface,216,89,blue,0.22 * bathVisible,10);
+box(47,surface,216,89,gold,0.25 * (1 - bathCold) * bathVisible,10);
+box(47,surface,216,89,aqua,0.2 * bathCold * bathVisible,10);
+line(49,surface,261,surface,blue,2,0.7 * bathVisible);
+oval(210,top + 53,37,33,muted);
+oval(210,top + 53,26,22,faint);
+arc(210,top + 53,33,-1.05,1.05,ink,2,0.55);
+box(92,top + 6,116,103,ink,1,17);
+box(97,top + 11,106,92,blue,0.22,14);
+box(97,top + 11,106,92,gold,0.87 * glow,14);
+box(96,top + 23,7,62,ink,0.5,3);
+oval(150,top + 108,46,7,muted);
+oval(150,top + 9,58,15,ink);
+oval(150,top + 9,49,10,muted);
+oval(150,top + 8,43,7,faint);
+arc(150,top + 9,12,0.23,2.25,gold,1,0.48 * glow);
+box(47,surface + 2,216,87,blue,0.15 * bathVisible,10);
+line(48,surface,260,surface,aqua,2,0.6 * bathVisible);
+frame(40,148,230,104,muted,2,0.86,18);
+for(let i=0;i<5;i++){
+const tickY = 166 + i * 15, tickSize = i === 2 ? 14 : 8;
+line(252 - tickSize,tickY,252,tickY,ink,1,0.55);
+}
+if(t < 0.46){
+arrow(58,184,85,184,gold,2,0.88 * sin(pi * warm));
+}else{
+const outY = min(221,top + 77);
+arrow(89,outY,61,outY,aqua,2,0.88 * sin(pi * cool));
+}
+for(let i=1;i<4;i++){
+const gridY = axisY - i * 5 * scaleY, gridX = axisX + i * 5 * scaleX;
+line(axisX,gridY,595,gridY,faint,1,0.48);
+line(gridX,axisY,gridX,55,faint,1,0.48);
+}
+arrow(axisX,axisY,604,axisY,muted,2);
+arrow(axisX,axisY,axisX,44,muted,2);
+mark(607,265,"T",ink);
+mark(360,48,"ΔU",ink);
+line(axisX,axisY,axisX + 16 * scaleX,axisY - 16 * scaleY,blue,2,0.55);
+line(axisX,axisY,traceX,traceY,aqua,4,0.85);
+dash(axisX,currentY,currentX,currentY,gold,1,0.67 * glow);
+dash(currentX,currentY,currentX,axisY,gold,1,0.67 * glow);
+ring(axisX,axisY,8,ink,1,0.85);
+if(warm > 0.98){
+ring(traceX,traceY,7,aqua,2,0.85);
+}
+if(cool > 0.08){
+const fromRise = peak * 0.80, toRise = peak * 0.52;
+arrow(axisX + fromRise * scaleX,axisY - fromRise * scaleY,axisX + toRise * scaleX,axisY - toRise * scaleY,ink,2,ease(cool,0.08,0.28));
+}
+dot(currentX,currentY,5,gold);
+meter("杯温",temp,1,"°C",blue);
+meter("储能差",energy,2,"kJ",blue);

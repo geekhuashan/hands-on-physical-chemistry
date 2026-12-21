@@ -1,0 +1,71 @@
+粉末落慢一半，杯底电压差多大？
+落速50 μm/s
+落速25 μm/s
+穿过杯腰|看褐色粉粒向下穿过杯腰亮线，亮线上方的青色薄层越厚，累计过线的颗粒越多。|N=nAv_s\Delta t
+电流相抵|粉粒下落时输运负电荷，紫箭头所示的沉降电流向上，青箭头所示的导电电流向下。|j_s+\kappa E=0
+沿程降压|沿右图横轴从上电极走向下电极，金点越走越低，落速减半时终点的电压降幅也减半。|\Delta V=-EL=\frac{nq_{\rm eff}v_sL}{\kappa}
+杯中颗粒为示意，假设稀悬浮液已达开路稳态，电极相距四厘米，主算例的下电极比上电极低零点二零微伏。
+可可杯剖面
+电势随深度
+推进沉降
+===画面===
+const u=ease(t,0,0.94), n=1e12, q=-2e-16, v=k===0?5e-5:2.5e-5, conductivity=0.002, length=0.04;
+const swept=v*120*u, current=n*q*v, field=-current/conductivity, voltage=-field*length*1e6;
+const topY=55, bottomY=239, waist=151, travel=184*swept/length, probe=topY+184*u;
+const originX=385, originY=65, depthX=583, pointX=lerp(originX,depthX,u), pointY=originY-740*voltage*u;
+box(20,18,600,264,faint,1,14);
+line(321,34,321,265,faint,1,0.65);
+box(60,42,191,219,blue,0.11,15);
+box(61,46,189,214,"#795039",0.27,14);
+oval(155,46,96,10,blue,0.18);
+arc(155,45,1,0,pi,blue,1,0.35);
+frame(60,36,191,226,muted,2,1,15);
+line(61,46,250,46,blue,2,0.8);
+line(68,59,68,242,ink,1,0.18);
+for(let i=0;i<8;i++){
+const tickY=65+23*i;
+line(237,tickY,i%2===0?249:243,tickY,muted,1,0.65);
+}
+box(71,waist-travel,163,max(0.01,travel),aqua,0.17,2);
+dash(71,waist-travel,234,waist-travel,aqua,1,0.65);
+line(64,waist,248,waist,aqua,2,0.85);
+oval(155,252,84,5,"#a46241",0.45);
+for(let i=0;i<42;i++){
+const particleX=81+(i*37)%147, startY=57+(i*29)%190, particleY=min(251,startY+travel), radius=2+(i%4)*0.55;
+const crosses=startY<waist && particleY>=waist;
+line(particleX,startY,particleX,particleY,crosses?gold:muted,1,crosses?0.55:0.17);
+ring(particleX,startY,radius,muted,1,0.25);
+dot(particleX,particleY,radius,crosses?gold:"#c88a63",0.93);
+}
+line(37,topY,76,topY,muted,2);
+line(37,bottomY,76,bottomY,muted,2);
+line(37,topY,37,bottomY,muted,1,0.75);
+box(29,128,25,27,blue,0.9,5);
+mark(41,142,"V",ink);
+box(72,topY-3,25,6,ink,0.85,2);
+box(72,bottomY-3,25,6,ink,0.85,2);
+dash(102,probe,232,probe,gold,1,0.85);
+dot(232,probe,3,gold);
+const arrowSize=(k===0?37:21)*ease(t,0.29,0.49);
+if(arrowSize>4){
+arrow(267,waist+arrowSize,267,waist-arrowSize,violet,3);
+arrow(283,waist-arrowSize,283,waist+arrowSize,aqua,3);
+}
+for(let i=0;i<5;i++){
+const gridX=originX+i*(depthX-originX)/4, gridY=originY+i*37;
+line(gridX,originY,gridX,230,faint,1,0.65);
+line(originX,gridY,depthX,gridY,faint,1,0.65);
+}
+arrow(originX,originY,602,originY,muted,2);
+arrow(originX,232,originX,45,muted,2);
+mark(605,48,"z",ink);
+mark(366,45,"V",ink);
+dash(originX,originY,depthX,originY-740*voltage,blue,2,0.65);
+line(originX,originY,pointX,pointY,aqua,3);
+dash(pointX,originY,pointX,pointY,gold,1,0.8);
+dash(originX,pointY,pointX,pointY,gold,1,0.55);
+ring(depthX,originY-740*voltage,5,blue,2);
+dot(originX,originY,3,ink);
+dot(pointX,pointY,5,gold);
+meter("过线层厚",swept*1000,2,"mm",aqua);
+meter("沿程电压",voltage*u,3,"μV",gold);

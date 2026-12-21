@@ -1,0 +1,28 @@
+对数还是负的，表针怎么升？
+升高锌活度
+灰刻线是标准电势φ°，表针的位置由ln aZn决定。前式的负号把正的自由能差换成负的电势差。活度从0.010升到0.10，ln aZn没那么负，蓝针就向灰刻线靠近，电势差从约−59.2升到−29.6毫伏。
+===画面===
+const a=0.01*exp(t*log(10))
+const l=log(a)
+const v=1000*8.314*298.15*l/(2*96485)
+const angle=-0.35+v/47
+const cx=320
+const cy=247
+arc(cx,cy,178,-2.30,-0.30,muted,2)
+arc(cx,cy,164,-2.30,-0.30,faint,2)
+for(let i=0;i<11;i++){
+const ang=-2.30+0.20*i
+const r=i==10?148:156
+line(cx+r*cos(ang),cy+r*sin(ang),cx+178*cos(ang),cy+178*sin(ang),muted,2)
+}
+const start=-0.35+1000*8.314*298.15*log(0.01)/(2*96485*47)
+dash(cx,cy,cx+144*cos(start),cy+144*sin(start),muted,2,0.65)
+line(cx+146*cos(-0.35),cy+146*sin(-0.35),cx+180*cos(-0.35),cy+180*sin(-0.35),muted,4)
+arc(cx,cy,133,angle,-0.35,violet,4,0.75)
+arrow(cx,cy,cx+152*cos(angle),cy+152*sin(angle),blue,4)
+dot(cx,cy,10,ink)
+mark(514,170,"φ°",muted)
+mark(cx+195*cos(angle),cy+195*sin(angle)-14,"φ",blue)
+mark(439,188,"Δφ",violet)
+meter("活度对数",l,2,"",violet)
+meter("相对标准",v,1,"mV",blue)

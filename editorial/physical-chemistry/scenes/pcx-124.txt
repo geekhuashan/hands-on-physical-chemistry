@@ -1,0 +1,77 @@
+同温压紧这筒水，熵会少多少？
+加压十万帕
+加压五万帕
+压紧水筒|金色活塞缓慢下移，蓝色水始终封在筒内，跟着压力读数比较同温的两个端点。|\Delta p=p_2-p_1
+认出斜率|右侧蓝线位于横轴下方，水受热膨胀的正斜率经负号翻转，给出同温加压的熵斜率。|(\partial S/\partial p)_T=-\alpha V
+累加熵差|金色细片随压力向右推进，青色面积逐渐累积，熵差读数为负，其绝对值与压差成正比。|\Delta S\approx-\alpha V\Delta p
+假设百毫升水在二十五摄氏度等温缓慢压缩，沿途膨胀系数与体积近似不变，十万帕对应负二点六毫焦每开尔文，活塞位移放大示意。
+恒温水浴筒
+熵斜率与面积
+慢慢压下活塞
+===画面===
+const u=ease(t,0,0.9), q=k===0?1:0.5, dp=100000*q*u, ds=-0.000026*dp;
+const py=86+32*q*u, gx=382+216*q*u, ga=0.25+0.75*ease(t,1/3,2/3);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(35,143,244,120,blue,0.12,12);
+line(35,137,35,263,muted,3);
+line(35,263,279,263,muted,3);
+line(279,263,279,137,muted,3);
+for(let i=0;i<12;i++){
+const wx=42+i*19;
+line(wx,145,wx+10,145,aqua,1,0.6);
+}
+box(92,py+9,130,232-py,blue,0.35,3);
+frame(88,65,138,183,ink,3,0.9,6);
+line(96,241,218,241,ink,3);
+box(91,py,132,10,gold,1,3);
+box(151,39,12,py-39,muted,1,3);
+box(121,30,72,12,gold,1,4);
+line(157,20,157,28,gold,3);
+arrow(157,49,157,71,gold,3);
+dash(82,86,231,86,muted,1,0.65);
+for(let i=0;i<8;i++){
+const yy=105+i*17;
+line(229,yy,237,yy,muted,1);
+}
+for(let i=0;i<18;i++){
+const ix=i-6*floor(i/6), iy=floor(i/6), xx=107+20*ix, yy=py+29+iy*(204-py)/3;
+dot(xx,yy,3,aqua,0.8);
+}
+frame(49,166,17,76,muted,2,1,8);
+box(55,180,5,52,red,0.85,2);
+dot(57.5,233,6,red,0.9);
+line(67,180,75,180,gold,2);
+line(177,55,245,55,muted,2);
+line(245,55,245,67,muted,2);
+dot(245,88,21,faint,1);
+ring(245,88,21,ink,2);
+for(let i=0;i<5;i++){
+const a=pi+pi*i/4;
+line(245+15*cos(a),88+15*sin(a),245+18*cos(a),88+18*sin(a),muted,1);
+}
+const angle=pi+pi*q*u;
+arrow(245,88,245+15*cos(angle),88+15*sin(angle),gold,2);
+dot(245,88,3,ink);
+line(382,45,382,251,muted,2);
+arrow(373,88,606,88,muted,2);
+mark(605,65,"p",ink);
+mark(367,39,"S′",ink);
+for(let i=0;i<5;i++){
+const xx=382+54*i;
+line(xx,95,xx,241,faint,1,0.6);
+line(xx,84,xx,92,muted,1);
+}
+box(382,89,max(0.1,gx-382),120,aqua,0.22*ga,0);
+for(let i=0;i<24;i++){
+const xa=382+9*i, xb=xa+9;
+line(xa,209,xb,209,blue,3,ga);
+}
+box(max(382,gx-7),89,max(0.1,min(7,gx-382)),120,gold,0.35*ga,0);
+dash(gx,88,gx,230,gold,1.5,ga);
+line(382,209,gx,209,aqua,3,ga);
+dot(382,209,4,ink,ga);
+dot(gx,209,6,gold,ga);
+arrow(402,258,402+144*q*u,258,aqua,2,ga);
+meter("压差",dp/1000,1,"kPa",gold);
+meter("熵差",ds,2,"mJ/K",aqua);

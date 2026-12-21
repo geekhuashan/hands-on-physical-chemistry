@@ -1,0 +1,32 @@
+配方怎样换回秤上的重量？
+增加配方份数
+蓝块是水，青条和紫条是两种盐，厚度按质量画成示意。把同一配方从一份放大到两份，水从100克变成200克，两种盐合计也从15克变成30克。括号里的1计入水自身，盐按同一倍数添上，秤就从115克走到230克。
+===画面===
+const q=1+t
+const total=115*q
+const pan=186+52*t
+const water=54*q
+const saltB=5.4*q
+const saltC=2.7*q
+const yA=pan-water
+const yB=yA-saltB
+const yC=yB-saltC
+frame(252,50,136,224,muted,2,0.45,12)
+box(187,yA,266,water,blue,0.26,2)
+box(187,yB,266,saltB,aqua,0.8)
+box(187,yC,266,saltC,violet,0.8)
+line(187,yA,453,yA,blue,1)
+line(187,yB,453,yB,aqua,1)
+line(187,yC,453,yC,violet,1)
+box(164,pan,312,10,ink,0.9,4)
+line(320,pan+10,320,pan+23,muted,3)
+line(294,pan+23,346,pan+23,muted,3)
+line(227,274,413,274,muted,3)
+line(187,yA+water/2,148,yA+water/2,blue,1)
+line(453,yB+saltB/2,491,yB-2,aqua,1)
+line(453,yC+saltC/2,491,yC-28,violet,1)
+mark(119,yA+water/2,"m_A",blue)
+mark(520,yB-2,"m_B",aqua)
+mark(520,yC-28,"m_C",violet)
+meter("百克水份数",q,2,"份",blue)
+meter("秤上总质量",total,1,"克",gold)

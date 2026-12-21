@@ -1,0 +1,30 @@
+焓没变，气体怎么变热了？
+跟着气团走
+示意中，蓝色截面圈住同一批气体。滑到紫色出口，粒子的运动箭头变长，表示温度升高。一路上没有热量穿过管壁，也没有机器取功。反应让组成变了，所以入口和出口的总焓H可以相等，温度却不同。
+===画面===
+const c = 100 + 440*t
+const temp = 298 + (802000/400.68)*t
+const speed = 5 + 9*sqrt(temp/(298+802000/400.68))
+box(48,88,544,124,faint,0.42,18)
+line(48,88,592,88,ink,4)
+line(48,212,592,212,ink,4)
+dash(100,89,100,211,blue,2,0.65)
+dash(540,89,540,211,violet,2,0.65)
+mark(100,62,"R",blue)
+mark(540,62,"P",violet)
+mark(320,48,"Q=0",muted)
+mark(100,241,"T₀",blue)
+mark(540,241,"Tₐd",violet)
+box(c-43,96,86,108,blue,0.10,12)
+frame(c-43,96,86,108,blue,2,0.85,12)
+for(let i=0;i<12;i++){
+const a = i*2.4
+const x = c+((i%4)-1.5)*18+3*sin(18*t+a)
+const y = 116+floor(i/4)*33+4*cos(16*t+a)
+const color = i%3==0 ? (t>i/12 ? violet : blue) : aqua
+arrow(x,y,x+speed*cos(a),y+speed*sin(a),gold,1.5,0.85)
+dot(x,y,3.1,color)
+}
+arrow(269,237,371,237,muted,2)
+meter("气团温度",temp,0,"K",gold)
+meter("沿程焓变",0,0,"J",blue)

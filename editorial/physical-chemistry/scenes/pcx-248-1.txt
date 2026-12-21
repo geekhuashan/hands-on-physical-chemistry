@@ -1,0 +1,32 @@
+水少一半，盐比怎么没变？
+蒸发一半水
+取投0.40摩尔A的那盘做示意。蓝色水层随w从1.00降到0.50千克而减半，金色四格和紫色三格仍各代表原来的盐量。两种浓度都翻倍，彼此相除时同一个w约掉，盐比始终是4比3。
+===画面===
+const w=1-0.50*t
+const surface=229-153*w
+box(88,surface,445,229-surface,blue,0.16,4)
+line(88,surface,533,surface,blue,3)
+line(76,61,88,229,muted,3)
+line(88,229,533,229,ink,4)
+line(533,229,545,61,muted,3)
+line(70,61,102,61,muted,3)
+line(519,61,551,61,muted,3)
+dash(99,76,522,76,blue,1,0.48)
+line(559,surface,559,229,blue,2)
+line(553,surface,565,surface,blue,2)
+line(553,229,565,229,blue,2)
+mark(588,(surface+229)/2,"w",blue)
+for(let i=0;i<4;i++){
+const x=190+64*i
+box(x,164,21,15,gold,0.82,3)
+line(x+4,168,x+17,168,gold,2)
+}
+for(let i=0;i<3;i++){
+const x=222+64*i
+box(x,194,21,15,violet,0.76,3)
+line(x+4,198,x+17,198,violet,2)
+}
+mark(148,171,"A",gold)
+mark(148,202,"B",violet)
+meter("甲盐浓度",0.40/w,2,"mol/kg",blue)
+meter("乙盐浓度",0.30/w,2,"mol/kg",violet)

@@ -1,0 +1,30 @@
+半径减半，压差怎么翻倍？
+缩小管口
+金边一圈是分子里的2πr，蓝色圆面是分母里的πr²。把半径r从20微米缩到10微米，完全润湿时，沿管拉力随金边周长减半，蓝面却只剩四分之一。用拉力除以面积，压差Δp就从7200帕升到14400帕。
+===画面===
+const r = 20 - 10*t
+const radius = 5*r
+const pressure = 2*0.072/(r/1000000)
+const cx = 320
+const cy = 150
+ring(cx,cy,100,faint,2)
+dash(195,cy,445,cy,faint,1)
+dash(cx,36,cx,264,faint,1)
+dot(cx,cy,radius,blue,0.15)
+for(let i=0;i<11;i++){
+const dy = (i-5)*radius/6
+const half = sqrt(radius*radius-dy*dy)
+line(cx-half,cy+dy,cx+half,cy+dy,blue,1,0.23)
+}
+ring(cx,cy,radius,gold,4)
+dot(cx,cy,3,ink)
+arrow(cx,cy,cx+radius,cy,ink,2)
+mark(cx+radius/2,cy-16,"r",ink)
+line(cx-radius,cy,cx-radius-22,cy-18,gold,2)
+line(cx-radius-22,cy-18,176,cy-18,gold,2)
+mark(145,cy-18,"2πr",gold)
+line(cx+radius*0.48,cy+radius*0.52,448,216,blue,2)
+line(448,216,478,216,blue,2)
+mark(518,216,"πr²",blue)
+meter("管口周长",2*pi*r,1,"µm",gold)
+meter("毛细压差",pressure,0,"Pa",blue)

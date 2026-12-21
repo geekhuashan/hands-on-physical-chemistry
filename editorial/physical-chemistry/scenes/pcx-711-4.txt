@@ -1,0 +1,37 @@
+0.342够铺多少层？
+调高相对湿度
+把珠面摊平作示意。蓝带是一整层的容量qₘ，青带是首层，湿度到0.10时占0.4除以1.3。上面每层只及下层的0.10，叠加后等于首层再除以0.9。总水量相当于一整层的0.342，换算得34.2毫克每克。
+===画面===
+const x=lerp(0.02,0.10,t)
+const qm=100
+const first=4*x/(1+3*x)
+const theta=first/(1-x)
+const left=80
+const right=560
+const width=right-left
+const s1=width*first
+const s2=s1*x
+const s3=s2*x
+const s4=s3*x
+box(left,166,width,54,muted,0.12,5)
+for(let i=0;i<24;i++){
+const px=left+10+20*i
+line(px-4,207,px+4,192,muted,1,0.36)
+}
+line(left,166,right,166,ink,2)
+box(left,150,width,16,blue,0.12)
+frame(left,150,width,16,blue,1)
+box(left,150,s1,16,aqua,0.9)
+box(left,134,s2,16,aqua,0.67)
+box(left,118,s3,16,aqua,0.48)
+box(left,102,s4,16,aqua,0.38)
+line(left,244,right,244,blue,1.5)
+line(left,238,left,250,blue,1.5)
+line(right,238,right,250,blue,1.5)
+line(left,82,left+width*theta,82,gold,3)
+line(left,77,left,87,gold,1.5)
+line(left+width*theta,77,left+width*theta,87,gold,1.5)
+mark(320,267,"qₘ",blue)
+mark(left+width*theta/2,54,"θ",gold)
+meter("等效层数",theta,3,"1",gold)
+meter("平衡水量",qm*theta,1,"mg/g",aqua)

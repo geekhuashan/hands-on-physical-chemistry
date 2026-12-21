@@ -1,0 +1,39 @@
+电功一样，热怎么会掉头？
+改变斜率
+假设两块电池之间还有一系列同电压的电池。拖过中点，青色热箭头从朝外变成朝内，nFTs从−11.6变到＋11.6千焦每摩尔。金色箭头代表的输出电功始终相同，焓变只随热这一项改变。
+===画面===
+const temp = 300
+const voltage = 1.20
+const charge = 2*96485
+const slope = 0.00020*(2*t-1)
+const heat = charge*temp*slope/1000
+const work = charge*voltage/1000
+const h = -work+heat
+const reach = 95*abs(slope)/0.00020
+box(252,95,137,112,blue,0.12,13)
+frame(252,95,137,112,blue,3,1,13)
+box(389,128,12,45,blue,0.8,3)
+line(272,117,369,117,blue,1,0.45)
+line(272,185,369,185,blue,1,0.45)
+mark(319,151,"nF",blue)
+oval(113,153,67,48,aqua,0.1)
+arc(113,153,51,-0.62,0.62,aqua,2,0.55)
+arc(113,153,40,-0.62,0.62,aqua,2,0.45)
+arc(113,153,29,-0.62,0.62,aqua,2,0.35)
+dash(151,153,249,153,muted,1)
+if(slope>0){
+arrow(248-reach,153,248,153,aqua,4)
+}
+if(slope<0){
+arrow(248,153,248-reach,153,aqua,4)
+}
+mark(200,115,"Ts",aqua)
+arrow(406,153,525,153,gold,4)
+mark(464,115,"E",gold)
+ring(564,153,30,muted,2)
+arc(564,153,17,0.3,1.25,gold,8)
+arc(564,153,17,2.4,3.35,gold,8)
+arc(564,153,17,4.5,5.45,gold,8)
+dot(564,153,5,ink)
+meter("可逆吸热",heat,1,"kJ/mol",aqua)
+meter("反应焓变",h,1,"kJ/mol",violet)

@@ -1,0 +1,81 @@
+香水瓶回暖，高能姿势能占一半吗？
+三种高能构象
+一种高能构象
+瓶中换姿|沿滑条让封口香水瓶回暖，看瓶底起有更多蓝色分子链弯折成琥珀色姿势。|w=e^{-\Delta/(k_{\mathrm B}T)}
+权重相加|低能姿势固定占一份权重，每种高能姿势的权重随升温增大，把各份权重相加。|q=1+gw
+份额过半|用高能组的总权重除以全部权重，看右侧亮点随温度右移，最后停在半数虚线哪一侧。|P_{\mathrm H}=gw/q
+假设分子无反应、能差固定且每帧都达热平衡，瓶中小链示意比例，三种高能构象在600 K合占52.5%。
+封口香水瓶
+高能构象占比
+升高瓶内温度
+===画面===
+const temperature = 300+300*ease(t,0,0.94), g = k==0?3:1;
+const weight = exp(-600/temperature), probability = g*weight/(1+g*weight);
+const initialWeight = exp(-2), initialProbability = g*initialWeight/(1+g*initialWeight);
+const plotLeft = 373, plotRight = 595, plotBase = 248, scale = 325;
+const cursorX = lerp(plotLeft,plotRight,(temperature-300)/300), cursorY = plotBase-scale*probability;
+const initialY = plotBase-scale*initialProbability, halfY = plotBase-scale*0.5;
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1,0.65);
+box(112,25,90,36,muted,0.25,7);
+frame(112,25,90,36,muted,2,0.9,7);
+for(let i=0;i<10;i++){
+const ribX = 120+i*8;
+line(ribX,31,ribX,54,ink,1,0.2);
+}
+box(126,61,62,19,blue,0.13,2);
+line(126,61,126,79,muted,2);
+line(188,61,188,79,muted,2);
+line(126,79,72,99,muted,2);
+line(188,79,242,99,muted,2);
+line(72,99,63,112,muted,2);
+line(242,99,251,112,muted,2);
+box(64,120,186,141,blue,0.12,11);
+line(65,120,249,120,aqua,1.5,0.6);
+line(63,112,63,246,muted,2);
+line(251,112,251,246,muted,2);
+arc(79,246,16,pi/2,pi,muted,2);
+arc(235,246,16,0,pi/2,muted,2);
+line(79,262,235,262,muted,2);
+line(72,129,72,237,ink,2,0.23);
+for(let i=0;i<7;i++){
+const tickY = 128+i*18;
+line(251,tickY,258+(i%2)*4,tickY,muted,1.2,0.7);
+}
+for(let i=0;i<48;i++){
+const column = i%8, row = floor(i/8), rank = row*8+(column*3+row)%8;
+const bent = clip(48*probability-rank), pose = k==0?column%3:1;
+const x = 87+column*20, y = 244-row*21+1.4*sin(10*t+i*2);
+const angle = bent*(pose==1?0.94:0.72), turn = pose==0?-1:1;
+const endX = x+6*cos(angle), endY = y+turn*6*sin(angle);
+const tailX = x-6*cos(angle), tailY = y+turn*6*sin(angle);
+const shade = bent>=0.5?gold:blue;
+line(tailX,tailY,x,y,shade,1.7,0.85);
+line(x,y,endX,endY,shade,1.7,0.85);
+dot(tailX,tailY,1.8,shade,0.9);
+dot(endX,endY,1.8,shade,0.9);
+dot(x,y,2.2,shade);
+}
+arrow(45,220,45,167-28*(temperature-300)/300,gold,2,0.8);
+dash(plotLeft,halfY,plotRight,halfY,aqua,1.2,0.65);
+arrow(plotLeft,plotBase,613,plotBase,muted,1.5);
+arrow(plotLeft,plotBase,plotLeft,43,muted,1.5);
+mark(355,48,"P",ink);
+mark(608,267,"T",ink);
+dash(cursorX,plotBase,cursorX,cursorY,gold,1,0.55);
+dash(plotLeft,cursorY,cursorX,cursorY,gold,1,0.55);
+for(let i=0;i<48;i++){
+const a = i/48, b = (i+1)/48, c = max(a,min(b,(temperature-300)/300));
+const wa = exp(-600/(300+300*a)), wb = exp(-600/(300+300*b)), wc = exp(-600/(300+300*c));
+const xa = lerp(plotLeft,plotRight,a), xb = lerp(plotLeft,plotRight,b), xc = lerp(plotLeft,plotRight,c);
+const ya = plotBase-scale*g*wa/(1+g*wa), yb = plotBase-scale*g*wb/(1+g*wb), yc = plotBase-scale*g*wc/(1+g*wc);
+line(xa,ya,xb,yb,blue,2,0.48);
+if(c>a){
+line(xa,ya,xc,yc,aqua,3);
+}
+}
+ring(plotLeft,initialY,4,blue,2);
+ring(cursorX,cursorY,9,gold,1.3,0.55);
+dot(cursorX,cursorY,4.4,gold);
+meter("温度",temperature,0,"K",blue);
+meter("高能占比",100*probability,1,"%",gold);

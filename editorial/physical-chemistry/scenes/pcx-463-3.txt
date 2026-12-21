@@ -1,0 +1,35 @@
+十倍短缺会拉低多少电势？
+降低表面浓度
+示意中两框截取等体积的液体。右框 cᵦ 为每立方米10摩尔，左框 cₛ 降到1时，蓝点只剩右框的十分之一。单位相消，若活度因子近似相等，ln 0.1 乘0.01285伏就约为负29.6毫伏。
+===画面===
+const cb = 10
+const cs = 10 - 9 * t
+const ratio = cs / cb
+const eta = 12.85 * log(ratio)
+const end = 526 + 6.5 * eta
+box(101,61,453,111,aqua,0.13,9)
+box(72,55,31,123,gold,0.4,5)
+line(102,58,102,175,ink,3)
+line(81,65,81,168,gold,2,0.9)
+frame(125,73,144,87,blue,2,0.85,6)
+frame(392,73,144,87,blue,2,0.85,6)
+for(let i=0;i<10;i++){
+const col = i - 5 * floor(i / 5)
+const row = floor(i / 5)
+const x = 150 + 23 * col + 4 * row
+const y = 100 + 32 * row + 4 * sin(i * 2)
+dot(x,y,5,blue,clip(cs - i))
+dot(x + 267,y,5,blue)
+}
+mark(197,43,"cₛ",ink)
+mark(464,43,"cᵦ",ink)
+line(315,228,545,228,faint,2)
+dash(526,202,526,245,muted,2,0.85)
+if(eta < -1){
+arrow(526,228,end,228,red,3)
+}
+dot(end,228,6,gold)
+mark(290,227,"η",ink)
+mark(526,260,"0",ink)
+meter("表面浓度",cs,1,"mol/m³",blue)
+meter("浓差超电势",eta,1,"mV",gold)

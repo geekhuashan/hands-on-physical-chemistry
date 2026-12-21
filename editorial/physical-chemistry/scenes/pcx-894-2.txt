@@ -1,0 +1,33 @@
+为什么要沿垂直方向量？
+移开落脚点
+蓝色横线是（111）的零号和一号层的侧视图。金箭从同一点斜跨，落脚点移开后，路走长了，青色垂直那截仍约0.234纳米。只有这一截贡献点积增量，乘以法向量长度√3，正好得到a。
+===画面===
+const a = 0.405
+const normal = sqrt(3)
+const d = a/normal
+const scale = 560
+const rise = d*scale
+const top = 217-rise
+const run = 230*t
+const end = 208+run
+box(64,top-5,512,10,blue,0.13)
+box(64,212,512,10,blue,0.13)
+line(64,top,576,top,blue,2)
+line(64,217,576,217,blue,2)
+for(let i=0;i<13;i++){
+dot(80+38*i,top,3.5,blue,0.65)
+dot(80+38*i,217,3.5,blue,0.65)
+}
+arrow(208,217,208,top-36,muted,2)
+arrow(208,217,end,top,gold,4)
+line(208,209,208,top+8,aqua,4)
+line(208,top+15,223,top+15,aqua,2)
+line(223,top+15,223,top,aqua,2)
+dot(208,217,5,ink)
+dot(end,top,6,gold)
+mark(225,43,"N",ink)
+mark(175,150,"d",aqua)
+mark(42,top,"1",blue)
+mark(42,217,"0",blue)
+meter("斜跨路程",hypot(d,run/scale),3,"nm",gold)
+meter("点积增量",d*normal,3,"nm",aqua)

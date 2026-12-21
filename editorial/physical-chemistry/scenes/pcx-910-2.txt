@@ -1,0 +1,34 @@
+为什么要把波形切得更细？
+切窄取样薄片
+示意取v＝1，横轴用ℓ作尺。青片对应两波形同号，红片对应异号，每片的高取中点处的乘积。把片宽从0.8ℓ缩到0.1ℓ，露出的角就小了。上方面积减下方面积得到c₁，再平方才是F₀₁。
+===画面===
+const d = sqrt(1.2)
+const w = lerp(0.8,0.1,t)
+const ox = 294
+const oy = 204
+const sx = 82
+const sy = 170
+dash(ox,49,ox,250,faint,1)
+arrow(48,oy,603,oy,muted,1)
+arrow(ox,251,ox,42,muted,1)
+mark(581,231,"q/ℓ",muted)
+mark(327,51,"ℓχχ",muted)
+for(let i=0;i<66;i++){
+const a = -2.8+i*w
+if(a<3.8){
+const b = min(a+w,3.8)
+const m = (a+b)/2
+const p = sqrt(2/pi)*m*exp(-(m*m+(m-d)*(m-d))/2)
+box(ox+sx*a,oy-max(p,0)*sy,sx*(b-a),abs(p)*sy,p>=0?aqua:red,0.32)
+frame(ox+sx*a,oy-max(p,0)*sy,sx*(b-a),abs(p)*sy,p>=0?aqua:red,1,0.7)
+}
+}
+for(let i=0;i<88;i++){
+const a = -2.8+6.6*i/88
+const b = a+6.6/88
+const p = sqrt(2/pi)*a*exp(-(a*a+(a-d)*(a-d))/2)
+const r = sqrt(2/pi)*b*exp(-(b*b+(b-d)*(b-d))/2)
+line(ox+sx*a,oy-sy*p,ox+sx*b,oy-sy*r,ink,2)
+}
+meter("相对片宽",w,2,"1",gold)
+meter("重叠振幅",d/sqrt(2)*exp(-d*d/4),3,"1",blue)

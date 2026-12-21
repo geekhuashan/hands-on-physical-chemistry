@@ -1,0 +1,39 @@
+窄条切细，误差怎么变小？
+切细求和条
+示意中，横轴下每根青条宽 dr，高度按左端的 L′ 取值，红色露角是多算的负面积。整段只切一条时，乘糖量得约 −38 焦耳。条切细后，红角一起缩小，和更接近 −30 焦耳。
+===画面===
+const count=1+19*t
+const du=5/count
+const full=floor(count)
+const rest=5-full*du
+const q=0.10*(du*(-75*full+3*du*full*(full-1))+(-75+6*full*du)*rest)
+const zero=72
+line(77,zero,582,zero,muted,2)
+line(77,zero-12,77,243,muted,2)
+dash(77,zero+165,557,zero+165,faint,2)
+mark(606,zero,"r",muted)
+mark(78,40,"L′",muted)
+for(let i=0;i<20;i++){
+const a=i*du
+const b=min(5,a+du)
+if(b>a){
+const x=77+96*a
+const w=96*(b-a)
+const ya=zero+2.2*(75-6*a)
+box(x,zero,w,ya-zero,aqua,0.32)
+for(let j=0;j<12;j++){
+const s=(j+0.5)/12
+const xx=x+w*s
+const yy=ya-13.2*(b-a)*s
+line(xx,yy,xx,ya,red,w/12,0.68)
+}
+frame(x,zero,w,ya-zero,aqua,1,0.75)
+}
+}
+line(77,237,557,171,blue,3)
+line(77,251,77+96*du,251,gold,2)
+line(77,246,77,256,gold,2)
+line(77+96*du,246,77+96*du,256,gold,2)
+mark(77+48*du,274,"dr",ink)
+meter("条宽",du,2,"",aqua)
+meter("换算热量",q,1,"J",red)

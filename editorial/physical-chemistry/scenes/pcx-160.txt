@@ -1,0 +1,84 @@
+同样溶掉一点糖，哪杯的自由能斜率更高？
+0.0100 mol/L
+0.100 mol/L
+杯底化糖|拖动滑条，杯底糖晶逐渐缩小，青点进入水中，左侧读数跟着累积溶入的糖量。|\Delta n_B=-\Delta n_B^s
+逼近切线|右图金点沿相对自由能曲线移动，紫色割线逐渐缩短并贴近金色切线，切线斜率就是相对化学势。|\left(\frac{\partial\Delta G'}{\partial\Delta n_B}\right)_{T,p,n_A}=\mu_B-\mu_{\mathrm{ref}}
+两杯比值|切换浓度可见浓杯的起点斜率更高，两杯各溶入零点一毫摩尔，按起点斜率估算，自由能变化相差约零点五七一焦。|\mu_{B,2}(0)-\mu_{B,1}(0)=RT\ln 10
+假设两杯各一升且体积近似恒定，温度为298.15开尔文，按理想稀溶液计算，晶粒缩小是示意，终点溶入0.100毫摩尔。
+杯底糖晶
+自由能曲线
+推进糖晶溶解
+===画面===
+const u=ease(t,0,0.94), dn=0.100*u, n0=k===0?10:100, rt=0.008314462618*298.15;
+const mu=rt*log((n0+dn)/1000), ref=rt*log(sqrt(0.0100*0.100));
+const r=39*pow(1-dn/0.125,1/3), cx=155, cy=235-r*0.55;
+const water=k===0?blue:aqua, tint=k===0?0.18:0.31;
+const ox=382, oy=150, sx=1810, sy=277;
+const g=(mu-ref-rt)*dn+rt*n0*log(1+dn/n0);
+const px=ox+sx*dn, py=oy-sy*g;
+const h=lerp(0.038,0.007,ease(t,0.22,0.87)), q=dn+h;
+const gq=(rt*log((n0+q)/1000)-ref-rt)*q+rt*n0*log(1+q/n0);
+const qx=ox+sx*q, qy=oy-sy*gq, slope=mu-ref;
+box(0,0,640,300,faint);
+box(25,26,266,248,faint,0.96,18);
+box(350,26,268,248,faint,0.96,18);
+oval(155,246,98,11,faint,0.38);
+box(70,68,170,175,blue,0.07,13);
+box(73,108,164,132,water,tint,9);
+oval(155,108,81,7,water,0.25);
+arc(155,108,3,0,pi,water,1,0.45);
+line(77,108,233,108,water,2,0.8);
+line(74,77,74,226,ink,2,0.38);
+line(236,77,236,226,ink,2,0.38);
+arc(87,225,13,pi/2,pi,muted,2,0.86);
+arc(223,225,13,0,pi/2,muted,2,0.86);
+line(87,238,223,238,muted,2,0.86);
+line(65,69,245,69,ink,2,0.78);
+line(65,75,74,75,muted,2,0.8);
+line(236,75,245,75,muted,2,0.8);
+for(let i=0;i<6;i++){
+const yy=91+i*22;
+line(213-i%2*8,yy,229,yy,muted,1,0.53);
+}
+oval(cx,234,41,5,faint,0.7);
+dash(cx-39,213,cx,176,muted,1,0.65);
+dash(cx,176,cx+39,213,muted,1,0.65);
+oval(cx,cy,r,r*0.55,ink,0.23);
+line(cx-r,cy,cx,cy-r*0.55,ink,2,0.86);
+line(cx,cy-r*0.55,cx+r,cy,ink,2,0.86);
+line(cx+r,cy,cx+0.16*r,cy+0.55*r,ink,2,0.72);
+line(cx+0.16*r,cy+0.55*r,cx-r,cy,ink,2,0.72);
+line(cx-r,cy,cx+0.13*r,cy-0.04*r,aqua,1,0.81);
+line(cx+0.13*r,cy-0.04*r,cx+0.16*r,cy+0.55*r,ink,1,0.72);
+line(cx+0.13*r,cy-0.04*r,cx+r,cy,ink,1,0.72);
+for(let i=0;i<10;i++){
+const p=clip(10*u-i), drift=sqrt(clip((10*u-i)/4)), side=i%2===0?-1:1;
+const dx=cx+side*(0.61*r+(22+6*(i%4))*drift), dy=cy-r*0.24-(22+6*i)*drift;
+dot(dx,dy,2.6,aqua,p);
+}
+for(let i=0;i<5;i++){
+line(ox,54+i*48,600,54+i*48,faint,1,0.6);
+}
+arrow(ox,251,ox,42,muted,1.5,0.9);
+arrow(ox,oy,602,oy,muted,1.5,0.9);
+mark(366,49,"ΔG′",ink);
+mark(601,170,"Δn_B",ink);
+for(let i=0;i<48;i++){
+const a=i*0.12/48, b=(i+1)*0.12/48;
+const ga=(rt*log((n0+a)/1000)-ref-rt)*a+rt*n0*log(1+a/n0);
+const gb=(rt*log((n0+b)/1000)-ref-rt)*b+rt*n0*log(1+b/n0);
+line(ox+sx*a,oy-sy*ga,ox+sx*b,oy-sy*gb,blue,2.6,b<=dn?1:0.48);
+}
+dash(px,oy,px,py,muted,1,0.68);
+dash(ox,py,px,py,muted,1,0.68);
+const back=min(dn,0.023), ahead=min(0.028,0.12-dn);
+line(px-sx*back,py+sy*slope*back,px+sx*ahead,py-sy*slope*ahead,gold,1.5,0.85);
+line(px,py,qx,py,violet,1,0.65);
+line(qx,py,qx,qy,violet,1,0.65);
+dash(px,py,qx,qy,violet,2,0.95);
+dot(ox,oy,3,ink);
+ring(qx,qy,3.5,violet,1.5);
+ring(px,py,8,gold,1,0.55);
+dot(px,py,4,gold);
+meter("溶入糖量",dn,3,"mmol",blue);
+meter("相对化学势",slope,3,"kJ/mol",blue);

@@ -1,0 +1,34 @@
+电极靠近，电导为什么变大？
+缩短电极间距
+紫色电极的相对面积A固定，灰色双箭头标出间距L。假设L从8.0厘米缩到4.0厘米，蓝色导电通道缩短一半。电压U保持不变，同样的电压加在一半的距离上，电流I和电导G都加倍。
+===画面===
+const L=0.08-0.04*t
+const A=0.010
+const kap=0.100
+const G=kap*A/L
+const d=4400*L
+const left=320-d/2-35
+const right=320+d/2-35
+box(left,109,d,102,blue,0.10)
+line(left+70,72,right+70,72,blue,2,0.45)
+line(left,211,right,211,blue,2,0.45)
+line(left+70,174,right+70,174,blue,2,0.28)
+for(let i=0;i<5;i++){
+const s=i/4
+line(left+12+46*s,135+40*s,right+12+46*s,135+40*s,blue,1.5,0.35)
+}
+for(let i=0;i<36;i++){
+const u=2*i
+line(left+u,109-37*u/70,left+u,211-37*u/70,violet,2,0.65)
+line(right+u,109-37*u/70,right+u,211-37*u/70,violet,2,0.65)
+}
+line(left,109,left+70,72,violet,3)
+line(right,109,right+70,72,violet,3)
+line(left,211,left+70,174,violet,3)
+line(right,211,right+70,174,violet,3)
+arrow(320,238,320-d/2,238,muted,2)
+arrow(320,238,320+d/2,238,muted,2)
+mark(320,265,"L",ink)
+mark(right+92,111,"A",violet)
+meter("电极间距",100*L,1,"cm",muted)
+meter("电导",1000*G,1,"mS",blue)

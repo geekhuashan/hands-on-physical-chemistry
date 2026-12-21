@@ -1,0 +1,75 @@
+左推的电场多强才会让钠离子掉头？
+浓差0.50
+浓差1.00
+过门扩散|看玻璃槽中线，左边钠离子较多，右减左得到负浓差，蓝箭头因此指向右方。|J_d\simeq-D\frac{\Delta c}{L}
+向左漂移|把向左电场逐渐调强，紫箭头随之拉长，从向右的扩散通量扣掉向左的迁移通量。|J=J_d-uc\mathcal E
+看谁掉头|电场调到每米十伏时，金点落在零线上方就净向右，落在下方就净向左。|J=\big[(0.65\ \mathrm{or}\ 1.30)-1.00\big]\,\mathrm{\mu mol\,m^{-2}\,s^{-1}}
+假设一毫米内浓度近似线性且水不流动，门口浓度为每立方米两摩尔，弱浓差终点净通量为每平方米每秒负零点三五微摩尔。
+玻璃盐水槽
+净通量曲线
+调强向左电场
+===画面===
+const progress=ease(t,0,0.92), field=10*progress, contrast=k===0?0.5:1;
+const diffusivity=1.3e-9, mobility=5e-8, length=0.001, center=2;
+const diffusion=1e6*diffusivity*contrast/length, migration=1e6*mobility*center*field, net=diffusion-migration;
+const gate=157, x0=382, x1=598, zero=204, scale=105, currentX=lerp(x0,x1,progress), currentY=zero-scale*net;
+box(0,0,640,300,faint);
+box(21,19,273,262,faint,0.10,20);
+box(349,19,271,262,faint,0.10,20);
+line(321,32,321,268,faint,1,0.55);
+box(34,85,246,108,blue,0.12,11);
+box(42,104,230,78,blue,0.10,5);
+for(let i=0;i<24;i++){
+const fraction=(i+0.5)/24, local=center+contrast*(0.5-fraction);
+box(43+i*9.5,105,9.5,76,aqua,0.06+0.36*(local-1.5));
+}
+line(43,105,271,105,aqua,1.5,0.65);
+line(38,186,276,186,ink,2,0.32);
+frame(34,85,246,108,muted,2,0.85,11);
+line(49,194,265,194,ink,1,0.24);
+for(let i=0;i<9;i++){
+const x=49+i*27;
+line(x,194,x,199+(i%2===0?4:0),muted,1,0.75);
+}
+dash(gate,87,gate,204,ink,1,0.75);
+for(let i=0;i<12;i++){
+const fraction=(i+0.5)/12, x=48+218*fraction, local=center+contrast*(0.5-fraction);
+for(let j=0;j<5;j++){
+const y=114+j*14+3*sin(i*2+j*3+progress*7), jitter=4*cos(i*3+j*2+progress*8);
+dot(x+jitter,y,1.2+1.65*(local-1.5),aqua,0.42+0.36*(local-1.5));
+}
+}
+line(62,67,252,67,faint,1,0.8);
+arrow(gate+78*progress,67,gate-78*progress,67,violet,3,progress);
+arrow(gate-30,219,gate-30+84*diffusion,219,blue,3,0.95);
+arrow(gate+30,234,gate+30-84*migration,234,violet,3,progress);
+line(gate,212,gate,264,muted,1,0.55);
+dot(gate,258,3,muted);
+if(abs(net)>0.04){
+arrow(gate,258,gate+79*net,258,gold,4);
+}else{
+ring(gate,258,5,gold,2);
+}
+for(let i=0;i<5;i++){
+const y=46+i*49;
+line(x0,y,x1,y,faint,1,0.42);
+}
+arrow(x0,247,x0,34,muted,1.5);
+arrow(x0,zero,607,zero,muted,1.5);
+mark(366,39,"J",ink);
+mark(606,225,"ℰ",ink);
+const endY=zero-scale*(diffusion-1), startY=zero-scale*diffusion;
+line(x0,startY,x1,endY,blue,2,0.42);
+line(x0,startY,currentX,currentY,blue,3,0.95);
+ring(x0,startY,4,aqua,2);
+ring(x1,endY,4,blue,2,0.65);
+if(diffusion<=1){
+const crossing=lerp(x0,x1,diffusion);
+ring(crossing,zero,4,aqua,1.5,0.88);
+}
+dash(currentX,zero,currentX,currentY,gold,1,0.65);
+dash(x0,currentY,currentX,currentY,gold,1,0.42);
+ring(currentX,currentY,9,gold,1,0.35);
+dot(currentX,currentY,5,gold);
+meter("电场强度",field,2,"V/m",blue);
+meter("净通量",net,2,"μmol/(m²·s)",blue);

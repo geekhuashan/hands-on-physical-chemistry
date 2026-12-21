@@ -1,0 +1,76 @@
+煮开一克水，有多少热用来推活塞？
+汽化 1 克
+汽化半克
+水汽顶升|把将要飘走的水汽留在封闭直筒里，边加热边看青色水层变薄、活塞上升。|\Delta V=A\Delta x
+扫出功|活塞每升一截，右图的蓝色面积就添上一条，恒定外压乘扫过的体积就是体积功。|W=p\Delta V
+合成焓|拖到终点对照两档读数，蓝色面积所代表的功与水的热力学能增量相加，就是吸热量。|Q_p=\Delta U+W=\Delta H
+假设一克纯水在一标准大气压下约一百摄氏度等压汽化，忽略散热，液层厚度放大示意，全汽化吸热约2257焦。
+密封水筒
+压强与体积
+缓缓加热
+===画面===
+const progress=ease(t,0,0.94), fraction=progress*(k===0?1:0.5);
+const pressure=101300, initial=0.001, change=1.669*fraction, volume=initial+change;
+const work=pressure*change/1000, internal=(2257-pressure*1.669/1000)*fraction, heat=internal+work;
+const piston=218-146*fraction, liquid=14*(1-fraction), surface=246-liquid;
+const axisX=381, axisY=244, pressureY=104, fullX=599, currentX=axisX+(fullX-axisX)*change/1.669;
+const halfX=(axisX+fullX)/2, heatGlow=0.55+0.23*sin(18*t);
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+box(83,44,142,205,blue,0.07,6);
+box(87,piston+7,134,239-piston,blue,0.10,0);
+for(let i=0;i<18;i++){
+const level=(i+0.5)/18, steamX=94+119*(0.5+0.45*sin(i*2.4+7*t));
+const steamY=lerp(piston+13,surface-4,level);
+if(steamY>piston+10&&steamY<surface-2){
+dot(steamX,steamY,1.3+0.6*sin(i*1.6),blue,0.62*clip(3*fraction));
+}
+}
+dash(68,218,243,218,muted,1,0.72);
+dash(68,145,243,145,faint,1,0.8);
+dash(68,72,243,72,faint,1,0.8);
+if(liquid>0){
+box(87,surface,134,liquid,aqua,0.48,0);
+line(88,surface,220,surface,aqua,2,0.92);
+}
+line(83,44,83,249,muted,4);
+line(225,44,225,249,muted,4);
+line(83,249,225,249,ink,4,0.76);
+for(let i=0;i<9;i++){
+const tickY=72+i*18.25, tickEnd=i===0||i===4||i===8?245:238;
+line(227,tickY,tickEnd,tickY,muted,1.4,0.8);
+}
+box(87,piston-4,134,8,ink,0.95,2);
+box(139,piston-17,30,13,muted,1,3);
+arrow(110,piston-27,110,piston-8,muted,1.8,0.85);
+arrow(198,piston-27,198,piston-8,muted,1.8,0.85);
+if(piston<208){
+arrow(56,218,56,piston,gold,2,0.88);
+line(56,piston,79,piston,gold,1,0.68);
+}
+for(let i=0;i<4;i++){
+const heatX=110+29*i, startY=274-3*sin(16*t+i);
+arrow(heatX,startY,heatX,255,gold,1.7,heatGlow);
+}
+for(let i=1;i<5;i++){
+const gridY=axisY-35*i, gridX=axisX+(fullX-axisX)*i/4;
+line(axisX,gridY,fullX,gridY,faint,1,0.38);
+line(gridX,65,gridX,axisY,faint,1,0.38);
+}
+if(currentX>axisX){
+box(axisX,pressureY,currentX-axisX,axisY-pressureY,blue,0.23,0);
+box(max(axisX,currentX-7),pressureY,min(7,currentX-axisX),axisY-pressureY,gold,0.23,0);
+}
+dash(halfX,pressureY,halfX,axisY,muted,1,0.56);
+dash(fullX,pressureY,fullX,axisY,muted,1,0.56);
+dash(axisX,pressureY,fullX,pressureY,blue,1.6,0.63);
+arrow(axisX,axisY,axisX,59,muted,1.6,0.95);
+arrow(axisX,axisY,611,axisY,muted,1.6,0.95);
+line(axisX,pressureY,currentX,pressureY,blue,2.6,1);
+dash(currentX,pressureY,currentX,axisY,gold,1.5,0.89);
+ring(axisX,pressureY,4,ink,1.4,0.86);
+dot(currentX,pressureY,4.5,gold);
+mark(364,66,"p",ink);
+mark(604,266,"V",ink);
+meter("总体积",volume,3,"L",blue);
+meter("吸热量",heat,1,"J",gold);

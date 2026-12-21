@@ -1,0 +1,71 @@
+杆长翻倍，拉开同样面积费多少功？
+杆长 4 cm
+杆长 8 cm
+双面拉杆|看滑杆左边的两支箭头，膜的前后两面都向左拉，慢拉时右侧手力与它们的合力相等。|F=2\gamma l
+铺开窄条|滑杆右移时，虚线留下起点，两面各铺开一块同样大的长方形，两块相加才是新增界面面积。|dA=2l\,dx
+两路同功|右图金点随位移向右上走，长杆的线更陡，只走一半路便到达同一条等功虚线。|W=\gamma\Delta A=\Delta G
+示意框假设恒温恒压、各组分总量固定且无摩擦，慢拉时表面张力约为每米零点零二五牛，两档都新增十六平方厘米，终点均为四十微焦。
+滑杆肥皂膜
+位移与做功
+缓慢拉出滑杆
+===画面===
+const u=ease(t,0,0.94), l=k===0?0.04:0.08, gamma=0.025, limit=0.0016/(2*l), dx=limit*u, force=2*gamma*l, work=force*dx;
+const start=126, rod=start+2000*dx, top=150-1000*l, bottom=150+1000*l, pull=force*8000;
+const ox=378, oy=245, sx=200/0.02, sy=158/40, py=oy-sy*work*1000000, px=ox+sx*dx;
+box(0,0,640,300,faint);
+line(320,32,320,268,faint,1,0.48);
+box(40,top,rod-40,bottom-top,blue,0.24,3);
+box(41,top+4,rod-41,bottom-top-8,aqua,0.13,2);
+box(start,top+2,rod-start,bottom-top-4,aqua,0.24);
+line(42,top+6,rod-3,top+6,aqua,1,0.68);
+line(42,bottom-6,rod-3,bottom-6,blue,1,0.85);
+line(53,bottom-12,80,top+12,ink,1,0.28);
+line(62,bottom-12,89,top+12,ink,1,0.15);
+line(40,top,40,bottom,muted,7);
+line(40,top,273,top,muted,6);
+line(40,bottom,273,bottom,muted,6);
+line(40,top-1,273,top-1,ink,1,0.75);
+line(40,bottom-1,273,bottom-1,ink,1,0.75);
+for(let i=0;i<13;i++){
+const tick=86+10*i, tickLen=i%2===0?8:4;
+line(tick,bottom+6,tick,bottom+6+tickLen,muted,1,0.8);
+}
+dash(start,top-18,start,bottom+23,ink,1,0.6);
+line(rod,top,rod,bottom,gold,6);
+line(rod-1,top+3,rod-1,bottom-3,ink,1,0.8);
+dot(rod,top,5,gold);
+dot(rod,bottom,5,gold);
+const y1=150-600*l, y2=150+600*l;
+arrow(rod-5,y1,rod-5-pull,y1,aqua,2.5);
+arrow(rod-5,y2,rod-5-pull,y2,blue,2.5);
+arrow(rod+9,150,rod+9+2*pull,150,gold,2.5);
+line(rod+6,150,rod+28,150,muted,1,0.8);
+frame(rod+28,141,38,18,ink,1.5,5);
+line(rod+33,150,rod+60,150,muted,1,0.6);
+line(rod+34+pull*0.55,145,rod+34+pull*0.55,155,gold,2);
+ring(rod+73,150,6,muted,2);
+dash(rod,bottom+6,rod,bottom+28,gold,1,0.72);
+line(start,bottom+25,rod,bottom+25,gold,2);
+for(let i=0;i<5;i++){
+const gy=oy-i*39.5, gx=ox+i*50;
+line(ox,gy,600,gy,faint,1,0.42);
+line(gx,65,gx,oy,faint,1,0.42);
+}
+arrow(ox,oy,604,oy,muted,1.5);
+arrow(ox,oy,ox,57,muted,1.5);
+mark(610,260,"x",ink);
+mark(359,56,"W",ink);
+dash(ox,87,598,87,muted,1,0.62);
+const other=k===0?100:200, end=limit*sx;
+dash(ox,oy,ox+other,87,violet,2,0.65);
+ring(ox+other,87,4,violet,1.5);
+line(ox,oy,ox+end,87,blue,2,0.55);
+ring(ox+end,87,4,blue,1.5);
+dash(px,oy,px,py,gold,1,0.66);
+dash(ox,py,px,py,gold,1,0.66);
+line(ox,oy,px,py,aqua,3);
+dot(ox,oy,3,ink);
+dot(px,py,6,gold);
+dot(px,py,2,ink);
+meter("拉出距离",dx*100,2,"cm",blue);
+meter("输入功",work*1000000,1,"μJ",blue);

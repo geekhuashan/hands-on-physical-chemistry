@@ -1,0 +1,39 @@
+切片缩小，斜率为什么就够了？
+缩小转移薄片
+假设从四百灭、二百亮开始，把蓝点右侧的一小片格数转成亮灯。金色切线给出斜率乘dN₁，红缝是它与曲线的差，切片从八十缩到八格时红缝变小。因dN₀＝−dN₁，两个一抵消，余下ln4乘dN₁。
+===画面===
+const dn=80-72*t;
+const base=600*log(600)-400*log(400)-200*log(100);
+const slope=log(4);
+const actual=600*log(600)-(400-dn)*log(400-dn)-(200+dn)*log((200+dn)/2)-base;
+const linear=slope*dn;
+const px=85+4.5*dn;
+const py=243-1.35*actual;
+const ty=243-1.35*linear;
+box(85,243-1.35*linear,px-85,1.35*linear,gold,0.06);
+dash(px,243,px,ty,muted,1.5);
+dash(85,py,px,py,muted,1.5);
+arrow(62,243,579,243,muted,2);
+arrow(85,261,85,41,muted,2);
+mark(582,270,"dN₁",muted);
+mark(91,25,"ΔlnW",muted);
+for(let i=0;i<60;i++){
+const a=100*i/60;
+const b=100*(i+1)/60;
+const fa=600*log(600)-(400-a)*log(400-a)-(200+a)*log((200+a)/2)-base;
+const fb=600*log(600)-(400-b)*log(400-b)-(200+b)*log((200+b)/2)-base;
+line(85+4.5*a,243-1.35*fa,85+4.5*b,243-1.35*fb,blue,3);
+}
+line(85,243,535,243-135*slope,gold,2);
+for(let i=0;i<20;i++){
+const x=85+(px-85)*(i+0.5)/20;
+const a=(x-85)/4.5;
+const f=600*log(600)-(400-a)*log(400-a)-(200+a)*log((200+a)/2)-base;
+line(x,243-1.35*f,x,243-1.35*slope*a,red,2,0.55);
+}
+dot(85,243,5,blue);
+dot(px,py,6,blue);
+ring(px,ty,6,gold,2);
+line(px,py,px,ty,red,3);
+meter("转入格数",dn,1,"格",blue);
+meter("一阶增量",linear,2,"",gold);

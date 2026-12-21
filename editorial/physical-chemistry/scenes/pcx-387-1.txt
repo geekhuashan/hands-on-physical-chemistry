@@ -1,0 +1,36 @@
+一片盐的自由能增量怎么算？
+加厚盐片
+每摩尔食盐各带一摩尔钠离子和氯离子。图中按线性近似绘制，盐片加厚时，两级自由能增量随盐量同比增加。总增量除以盐量是割线斜率，盐量增量趋于零时才得到当前的μₛ。
+===画面===
+const n=1+t
+const w=72*n
+const hPlus=36*n
+const hMinus=54*n
+const yBase=242
+const yMid=yBase-hPlus
+const yTop=yMid-hMinus
+box(44,77,160,145,faint,0.55,8)
+frame(44,77,160,145,muted,1.5,0.7,8)
+box(49,82,w,135,gold,0.16,5)
+for(let i=0;i<8;i++){
+const x=61+18*i
+const o=clip((49+w-x+8)/16)
+dot(x,120,6,blue,o)
+dot(x,140,6,violet,o)
+dot(x,165,6,violet,o)
+dot(x,185,6,blue,o)
+}
+line(49+w,83,49+w,216,gold,3)
+arrow(221,150,273,150,muted,2)
+dash(302,yBase,584,yBase,muted,1)
+line(303,yBase,349,yBase,ink,2)
+arrow(349,yBase,349,yMid,blue,4)
+line(349,yMid,453,yMid,blue,3)
+arrow(453,yMid,453,yTop,violet,4)
+line(453,yTop,545,yTop,violet,3)
+arrow(568,yBase,568,yTop,gold,3)
+mark(319,yBase-hPlus/2,"ΔG₊",blue)
+mark(420,yMid-hMinus/2,"ΔG₋",violet)
+mark(601,(yTop+yBase)/2,"ΔG",ink)
+meter("盐量",n,2,"μmol",gold)
+meter("自由能增量",9*n,1,"μJ",blue)

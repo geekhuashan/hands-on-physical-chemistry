@@ -1,0 +1,30 @@
+小段降幅加起来为何是kt？
+拉长经过时间
+假设一级反应的k为0.10每分钟。拖到4分钟时，每格宽1分钟，蓝横边表示这段时间，金竖边表示沿斜线走过这段时间后，对数下降0.10。四段降幅加起来是0.40，从零往下走就得到−kt。
+===画面===
+const k1=0.10
+const T=lerp(2,4,t)
+const w=108*T/4
+const d=410*k1*T/4
+line(90,247,597,247,muted,1.5)
+line(90,247,90,40,muted,1.5)
+dash(90,59,582,59,muted,1,0.6)
+dash(90,59+4*d,90+4*w,59+4*d,muted,1,0.55)
+dash(90+4*w,59+4*d,90+4*w,247,muted,1,0.55)
+for(let i=0;i<4;i++){
+const x=90+i*w
+const y=59+i*d
+box(x,y,w,d,aqua,0.14)
+line(x,y,x+w,y,blue,2.5)
+arrow(x+w,y,x+w,y+d,gold,2.5)
+}
+line(90,59,90+4*w,59+4*d,aqua,3)
+dot(90,59,4,aqua)
+dot(90+4*w,59+4*d,5,gold)
+arrow(115+4*w,59,115+4*w,59+4*d,violet,2)
+mark(148+4*w,59+2*d,"−kt",violet)
+mark(43,43,"ln",ink)
+mark(604,247,"t",ink)
+mark(90+w/2,37,"Δt",blue)
+meter("经过时间",T,1,"min",blue)
+meter("对数降幅",k1*T,2,"无量纲",blue)

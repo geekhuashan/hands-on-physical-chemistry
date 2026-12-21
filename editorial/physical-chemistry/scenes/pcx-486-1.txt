@@ -1,0 +1,29 @@
+一份氧化物为何交出六个电子？
+移动反应粒子
+三个青色氧粒子从水移到两个蓝色铝粒子之间，六个金色氢离子一起移出。紫色电子分三对移出，每对各有一个来自两个铝粒子的电子。读数在粒子到位时增加，生成一摩尔氧化物对应交出六摩尔电子。
+===画面===
+const progress = ease(t,0,0.85)
+const descent = ease(t,0,0.25)
+const done = min(3,floor(4*t)-1)
+oval(172,150,84,67,aqua,0.11*progress)
+dot(135,150,17,blue)
+dot(209,150,17,blue)
+mark(83,150,"Al",blue)
+mark(297-125*progress,49,"O",aqua)
+mark(572,81,"H⁺",gold)
+mark(572,241,"e⁻",violet)
+for(let i=0;i<3;i++){
+const oy = 100+50*i
+dot(297-125*progress,oy,10,aqua)
+const step = ease(t,(i+1)/4,(i+2)/4)
+for(let j=0;j<2;j++){
+const hx = lerp(322,421+48*i,progress)
+const hy = lerp(oy-9+18*j,65+31*j,progress)
+dot(hx,hy,6,gold)
+const ex = lerp(135+74*j,425+58*j,step)
+const ey = lerp(178+18*i,222+20*i,descent)
+dot(ex,ey,5,violet)
+}
+}
+meter("移出电子",2*max(0,done),0,"个",violet)
+meter("移出氢离子",t>=0.85?6:0,0,"个",gold)

@@ -1,0 +1,39 @@
+同样的熵为何要更多热？
+增加交换热量
+色块宽度正比于绝对温度，高度正比于热量除以绝对温度，所以面积正比于热量。两块色块同步升高，表示冷槽失去的熵与热槽得到的熵等大。热槽色块更宽，因此接收的热量更多。
+===画面===
+const S=5+5*t;
+const Tc=277;
+const Th=298;
+const Qc=Tc*S;
+const Qh=Th*S;
+const wc=Tc*0.48;
+const wh=Th*0.48;
+const h=S*12;
+frame(45,65,wc+8,185,blue,3,1,6);
+frame(445,65,wh+8,185,gold,3,1,6);
+box(49,245-h,wc,h,blue,0.45);
+box(449,245-h,wh,h,gold,0.45);
+line(49,245-h,49+wc,245-h,blue,3);
+line(449,245-h,449+wh,245-h,gold,3);
+dash(190,245-h,435,245-h,muted,1);
+dash(190,245,435,245,muted,1);
+line(200,245-h,200,245,ink,2);
+line(193,245-h,207,245-h,ink,2);
+line(193,245,207,245,ink,2);
+ring(320,174,37,ink,3);
+arrow(190,174,276,174,blue,4);
+arrow(363,174,432,174,gold,4);
+arrow(320,101,320,131,violet,3);
+for(let i=0;i<9;i++){
+const y=245-h+(i+1)*h/10;
+line(50,y,48+wc,y,blue,1,0.5);
+line(450,y,448+wh,y,gold,1,0.5);
+}
+mark(115,40,"Tc",blue);
+mark(521,40,"Th",gold);
+mark(229,245-h/2,"S",ink);
+mark(232,90,"−S",blue);
+mark(402,90,"+S",gold);
+meter("交换熵量",S,1,"J/K",aqua);
+meter("热端放热",Qh,0,"J",gold);

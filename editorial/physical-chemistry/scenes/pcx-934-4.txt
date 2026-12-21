@@ -1,0 +1,35 @@
+压强的斜率里为何有V²？
+恒温移动活塞
+蓝色气柱的长度代表V。锁住60立方厘米，升温1 K就增压20/60千帕。恒温右移一小截h，两个倒数相减时，分母是蓝方块和金窄条合起的V乘V+h，括号里是V+h。窄条趋零，分母就剩V²，压强下降给出负号。
+===画面===
+const V = 48 + 24*t
+const h = 3*(1-t)
+const C = 20
+const T = 300
+const p = C*T/V
+const side = 2.55*V
+const strip = 2.55*h
+const piston = 61 + side
+const edge = 349 + side
+box(61,115,side,68,blue,0.16,4)
+frame(59,113,228,72,muted,2,1,6)
+for(let i=0;i<18;i++){
+dot(70+(side-17)*(i%9+0.5)/9,130+34*floor(i/9)+5*sin(i*4),3,blue,0.8)
+}
+box(piston,115,10,68,ink,1,2)
+line(piston+10,149,306,149,muted,6)
+line(306,136,306,162,ink,5)
+line(61,202,piston,202,blue,2)
+line(61,196,61,208,blue,2)
+line(piston,196,piston,208,blue,2)
+box(349,63,side,side,blue,0.14)
+frame(349,63,side,side,blue,2)
+box(edge,63,strip,side,gold,0.65)
+dash(edge+strip,63,edge+strip,63+side,gold,2)
+line(edge+strip/2,56,edge+strip/2,45,gold,1)
+mark((61+piston)/2,225,"V",blue)
+mark(349+side/2,63+side/2,"V²",blue)
+mark(349+side/2,39,"V",blue)
+mark(edge+strip/2,30,"h",gold)
+meter("压强",p,1,"kPa",blue)
+meter("恒温斜率",-p/V,2,"kPa/cm³",violet)

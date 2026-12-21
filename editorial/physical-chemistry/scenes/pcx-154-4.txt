@@ -1,0 +1,30 @@
+怎样换成每千克水？
+放大同份配方
+蓝色水槽和金色糖块都按同一倍数扩展，宽度分别示意各自质量，金块另行放大以便看清。把0.100025千克水扩到1千克，糖也同步增加。于是0.00007310摩尔糖变为约0.0007308摩尔，这就是除以水质量的意思。
+===画面===
+const factor=lerp(1,1/0.100025,t);
+const water=0.100025*factor;
+const sugarMol=(0.025/342)*factor;
+const waterWidth=420*water;
+const sugarWidth=420*(0.025/1000)*factor*1000;
+const left=85;
+const waterBottom=155;
+const sugarBottom=245;
+dash(left,55,left+420,55,muted,1);
+line(left+420,49,left+420,61,muted,2);
+frame(left,75,420,80,faint,2);
+box(left,95,waterWidth,60,blue,0.22);
+line(left,75,left,waterBottom,blue,2);
+line(left,waterBottom,left+waterWidth,waterBottom,blue,2);
+line(left+waterWidth,waterBottom,left+waterWidth,75,blue,2);
+line(left,95,left+waterWidth,95,aqua,2);
+box(left,sugarBottom-35,sugarWidth,35,gold,0.65);
+frame(left,sugarBottom-35,sugarWidth,35,gold,2);
+dash(left,195,left+420*(0.025/1000)*(1/0.100025)*1000,195,muted,1);
+arrow(left+waterWidth+12,125,left+waterWidth+32,125,blue,3);
+arrow(left+sugarWidth+12,227,left+sugarWidth+32,227,gold,3);
+mark(55,125,"mₐ",blue);
+mark(55,228,"nᵦ",gold);
+mark(505,35,"1",blue);
+meter("水质量",water,6,"kg",blue)
+meter("糖物质的量",sugarMol,7,"mol",gold)

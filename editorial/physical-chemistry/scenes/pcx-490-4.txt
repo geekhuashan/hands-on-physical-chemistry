@@ -1,0 +1,34 @@
+百格湿铜合起来是多少？
+延长湿润时间
+水膜盖满一百个一平方厘米的铜格，每格贡献一微安，总电流为一百微安。蓝箭头表示电子从铁流向铜。湿润时间延长时，总电流保持恒定，累计电荷在一天时达到八点六四库仑。
+===画面===
+const seconds = 3600+82800*t
+const ac = 0.01
+const jc = 0.01
+const current = jc*ac
+const phase = 9*t-floor(9*t)
+box(67,48,211,211,gold,0.24,7)
+frame(67,48,211,211,gold,2,1,7)
+box(78,59,190,190,blue,0.16,3)
+frame(78,59,190,190,blue,2,0.95,3)
+box(154,135,19,19,gold,0.64)
+for(let i=0;i<9;i++){
+const offset = 19*(i+1)
+line(78+offset,59,78+offset,249,blue,1,0.65)
+line(78,59+offset,268,59+offset,blue,1,0.65)
+}
+box(278,133,132,42,gold,0.24)
+line(278,133,410,133,gold,2)
+line(278,175,410,175,gold,2)
+box(410,117,163,74,muted,0.2,5)
+frame(410,117,163,74,muted,2,1,5)
+arrow(535,154,290,154,blue,2)
+for(let i=0;i<6;i++){
+dot(523-36*(i+phase),154,4,blue)
+}
+line(163,145,310,85,gold,1)
+mark(335,78,"j_c",ink)
+mark(172,29,"A_c",blue)
+mark(356,202,"e⁻",blue)
+meter("总电流",current,4,"A",blue)
+meter("累计电荷",current*seconds,2,"C",gold)

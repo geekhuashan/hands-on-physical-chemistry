@@ -1,0 +1,27 @@
+两帧靠近，镀速会变吗？
+拉近两帧
+取铜电流0.20安。蓝线是铜的沉积量nₐ，灰色横边是两帧相隔的时间，金色竖边是这段时间新增的量。把间隔从12秒缩到1秒，两条边同比缩短，相除仍约是每秒1.04微摩尔，这就是式子里带点的nₐ。
+===画面===
+const rate = 0.20 * 1000000 / (2 * 96485)
+const gap = lerp(12,1,t)
+const xa = 82 + (18-gap)*24
+const xb = 82 + 18*24
+const ya = 240 - rate*(18-gap)*8.5
+const yb = 240 - rate*18*8.5
+dash(82,240-rate*6*8.5,568,240-rate*6*8.5,faint,2)
+dash(82,240-rate*12*8.5,568,240-rate*12*8.5,faint,2)
+dash(82,yb,568,yb,faint,2)
+arrow(82,240,593,240,muted,2)
+arrow(82,240,82,40,muted,2)
+line(82,240,562,240-rate*20*8.5,blue,3)
+dash(xa,ya,xb,ya,muted,2)
+dash(xa,ya,xa,240,muted,1,0.55)
+dash(xb,ya,xb,240,muted,1,0.55)
+line(xb,ya,xb,yb,gold,3)
+line(xa,ya,xb,yb,violet,4)
+dot(xa,ya,4,violet)
+dot(xb,yb,5,gold)
+mark(55,58,"nₐ",ink)
+mark(598,262,"t",ink)
+meter("两帧间隔",gap,1,"s",muted)
+meter("铜沉积速率",rate,2,"μmol/s",blue)

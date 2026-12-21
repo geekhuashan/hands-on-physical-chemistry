@@ -1,0 +1,28 @@
+活度小于一，为什么要减？
+降低活度
+纵轴是化学势差除以RT所得的ln aᵢ。金点随活度从1降到0.10而下移，红线标出从零到约−2.30的差。乘回正的RT，差值仍为负，所以混合液的化学势低于同温纯液体。
+===画面===
+const a = 1-0.9*t
+const value = log(a)
+const x = 96+474*a
+const y = 59-72*value
+dash(96,59,588,59,muted,1.5,0.8)
+dash(96,225,151,225,faint,1.5)
+arrow(96,245,96,34,muted,1.8)
+arrow(96,245,597,245,muted,1.8)
+mark(55,30,"ln",ink)
+mark(604,269,"aᵢ",ink)
+mark(72,62,"0",muted)
+mark(570,270,"1",muted)
+for(let i=0;i<48;i++){
+const a0 = 0.1+0.9*i/48
+const a1 = 0.1+0.9*(i+1)/48
+line(96+474*a0,59-72*log(a0),96+474*a1,59-72*log(a1),blue,3)
+}
+dash(x,y,x,245,muted,1.3,0.65)
+line(x,59,x,y,red,3,0.9)
+line(x-6,59,x+6,59,red,2,0.9)
+ring(570,59,10,violet,2)
+dot(x,y,5.5,gold)
+meter("活度",a,2,"无量纲",blue)
+meter("对数值",value,2,"无量纲",red)

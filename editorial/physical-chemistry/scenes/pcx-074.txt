@@ -1,0 +1,78 @@
+葡萄糖绕路放热会变少吗？
+终点液态水
+终点气态水
+追踪糖|盆里的糖粒渐退，青色气泡逐个浮出，右侧从同一份糖和氧气的起始焓出发。|\Delta H_{AC}=H_C-H_A
+两段相加|右侧折点是发酵后的同一盘物质，第一段在这里结账，第二段从这里接着扣减。|\Delta H_{AC}=\Delta H_{AB}+\Delta H_{BC}
+核对终点|看金点落到右端并与直达箭头下端齐平，换成气态水时终点抬高，两条路同步少放热。|\Delta H_{AC}=(-69.1+2(-1366.8)+264k)\,\mathrm{kJ}
+示意按二十五摄氏度标准态和一摩尔糖记账，六摩尔液态水换成气态水会把终点焓抬高二百六十四千焦。公式中液态水选项对应k=0，气态水选项对应k=1。
+面团与产物
+两路径焓差
+推进反应
+===画面===
+const p=ease(t,0,0.36), q=ease(t,0.36,0.93), endH=-2802.7+264*k;
+const enthalpy=-69.1*p+(endH+69.1)*q, carbon=2*p+4*q;
+const ax=374, bx=451, cx=553, dx=601, ay=58, scale=0.066;
+const by=ay+69.1*scale, cy=ay-endH*scale, py=ay-enthalpy*scale;
+const px=ax+(bx-ax)*p+(cx-bx)*q;
+box(21,19,272,262,faint,0.13,18);
+box(349,19,270,262,faint,0.13,18);
+line(34,243,281,243,muted,2,0.5);
+arc(132,134,94,0,pi,blue,3);
+for(let i=0;i<32;i++){
+const y=138+2.7*i, half=sqrt(94*94-(y-134)*(y-134));
+line(132-half,y,132+half,y,blue,3,0.13);
+}
+oval(132,134,94,23,blue,0.3);
+oval(132,137,82,17,gold,0.44);
+oval(132,137,70,11,gold,0.32);
+for(let i=0;i<14;i++){
+const x=89+i*5.2, y=132+4*sin(i*2.3);
+dot(x,y+8*p,2.5*(1-0.85*p),ink,1-p);
+}
+for(let i=0;i<6;i++){
+const born=clip(carbon-i), lift=clip((carbon-i)/1.6);
+const x=59+27*i+4*sin(i*2+lift*pi), y=127-lift*(38+8*(i%3));
+ring(x,y,4+4*born,aqua,2,born);
+dot(x-2,y-2,1.2,ink,0.65*born);
+}
+arc(132,134,94,0,pi,ink,2,0.65);
+line(92,229,172,229,blue,4,0.8);
+frame(239,141,44,89,muted,2,0.9,7);
+line(244,139,278,139,ink,2,0.75);
+for(let i=0;i<4;i++){
+line(275,153+17*i,281,153+17*i,muted,1,0.65);
+}
+if(k==0){
+box(244,224-58*q,34,0.1+58*q,blue,0.47,3);
+oval(261,224-58*q,17,2.1,blue,q);
+}else{
+for(let i=0;i<6;i++){
+const x=250+10*(i%3)+2*sin(7*q+i), y=214-47*q+15*floor(i/3)+3*cos(8*q+i);
+ring(x,y,2.6,blue,1.6,clip(6*q-i));
+}
+}
+arrow(363,253,363,40,muted,1.5);
+mark(376,35,"H",ink);
+dash(ax,ay,dx,ay,muted,1,0.43);
+dash(365,cy,dx,cy,muted,1,0.52);
+dash(bx,by,bx,253,muted,1,0.39);
+dash(cx,cy,cx,253,muted,1,0.39);
+line(363,253,606,253,muted,1.4,0.65);
+line(ax,ay,bx,by,aqua,3,0.28);
+line(bx,by,cx,cy,aqua,3,0.28);
+arrow(dx,ay,dx,cy,blue,2,0.38);
+if(q>0.03){
+arrow(dx,ay,dx,cy,blue,3,0.95);
+}
+line(ax,ay,ax+(bx-ax)*p,ay+(by-ay)*p,aqua,3);
+line(bx,by,bx+(cx-bx)*q,by+(cy-by)*q,aqua,3,0.3+0.7*p);
+ring(ax,ay,4,ink,1.5);
+ring(bx,by,5,aqua,1.5);
+ring(cx,cy,5,aqua,1.5);
+dash(365,py,px,py,gold,1,0.44);
+dot(px,py,5,gold);
+dot(dx,cy,3.4,blue,0.96);
+mark(bx,267,"B",ink);
+mark(cx,267,"C",ink);
+meter("放出二氧化碳",carbon,2,"mol",blue);
+meter("累计焓变",enthalpy,1,"kJ",blue);

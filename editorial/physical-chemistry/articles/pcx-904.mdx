@@ -1,0 +1,103 @@
+---
+title: "换一颗更重的氢，水的节拍就降了？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-904"
+summary: "饮用水瓶里的氧氢键若在模型中把氢换成氘，键的振动节奏会随更重的同位素放慢。"
+tags: ["生活里的物理化学"]
+---
+
+指腹抵住透明水瓶，轻轻一拨，水线爬上瓶壁，又退了下来。屏幕上，两条表示键长变化的曲线从同一高度出发。弹簧一样硬，右珠只重了一个原子质量单位，两个峰顶却错开了。
+
+瓶壁上的水线让人看清一次往返。分子里的那次往返得借光谱辨认。把普通氢换成氘，等氧氢曲线抵达下一个峰顶时，氧氘曲线已经转头往上了吗？
+
+<Experiment name="pcx-904" revision="6392997b46673e75" />
+
+拖动「推进振动」，你改变的是振动走到的时刻。两组从同样的拉长量静止释放，横轴用氧氢的周期作尺。盯住相邻峰顶间的琥珀线，它量出一次完整伸缩要等多久。
+
+## 左珠也在往里赶
+
+把氧珠和氢珠放进直槽。珠距$r$减去平衡珠距$r_0$就是位移$x$，单位是米。小幅拉长时，弹簧的拉力大小是$\kappa x$，力常数$\kappa$用牛顿每米计。取氧指向氢为正，想知道两珠松手后各往哪边加速，就得把各自的受力除以质量。
+
+$$
+a_{\mathrm H}=-\frac{\kappa x}{m_{\mathrm H}},\qquad a_{\mathrm O}=\frac{\kappa x}{m_{\mathrm O}}
+$$
+
+<StepFigure name="pcx-904-1" revision="1cc2b0289c70bd57" />
+
+$m_{\mathrm H}$和$m_{\mathrm O}$是氢和氧的质量，用千克计。拉长时，氢珠向左，所以$a_{\mathrm H}$为负，氧珠向右，所以$a_{\mathrm O}$为正。两项都用米每二次方秒计。珠距是右珠坐标减左珠坐标，算珠距的加速度$a_x$也照这个顺序减。
+
+$$
+a_x=a_{\mathrm H}-a_{\mathrm O}=-\kappa x\left(\frac{1}{m_{\mathrm H}}+\frac{1}{m_{\mathrm O}}\right)
+$$
+
+<small className="pc-formula-note">拉长后，右珠往左加速，左珠往右加速，两头往里赶的劲都算进珠距的加速度。</small>
+
+一负减一正，两颗珠子向内赶的效果加在一起。把括号里两个质量倒数的和通分，再取倒数，就能用一个质量描述珠距的运动。
+
+$$
+\mu=\frac{m_{\mathrm O}m_{\mathrm H}}{m_{\mathrm O}+m_{\mathrm H}}
+$$
+
+<StepFigure name="pcx-904-2" revision="e29cf9c6e841230b" />
+
+这个质量$\mu$叫约化质量，单位仍是千克。于是珠距的加速度可简写为$-\kappa x/\mu$。压短时$x$为负，加速度就朝增大珠距的方向。
+
+## 峰顶停了一瞬，回拉还在
+
+峰顶的切线是平的，那一瞬珠距的变化速度为零，回拉加速度的大小却达到最大。把两帧之间的时间切得越来越薄，位移差除以时间差趋近切线斜率，也就是速度。再用速度差除以时间差，就读出了加速度
+
+把匀速转动的圆点投影到直径上，便得到正弦形曲线。每圈走$2\pi$弧度。转快一倍，同一段位移用时减半，速度翻倍，速度变化又挤进一半时间，加速度变成四倍。投影的加速度朝中点，所以是$-(2\pi\nu)^2x$。要找模型的节拍，只需让它和弹簧给出的加速度对上。
+
+$$
+(2\pi\nu)^2=\frac{\kappa}{\mu},\qquad \nu=\frac{1}{2\pi}\sqrt{\frac{\kappa}{\mu}}
+$$
+
+<StepFigure name="pcx-904-3" revision="7902d6a3801c0d39" />
+
+对照$x$的系数，取正平方根，再除以$2\pi$。$\kappa/\mu$的单位是每二次方秒，开方得每秒。相邻峰顶相隔$T$秒，频率$\nu$等于$1/T$，用赫兹计。
+
+## 加重一倍，节拍降多少
+
+弹簧硬度相同，两组频率相除时，力常数的平方根和$2\pi$都约掉。约化质量在频率式的分母，所以比值里氧氘的约化质量也在分母。
+
+$$
+\frac{\nu_{\mathrm{OD}}}{\nu_{\mathrm{OH}}}=\sqrt{\frac{\mu_{\mathrm{OH}}}{\mu_{\mathrm{OD}}}}
+$$
+
+<StepFigure name="pcx-904-4" revision="82a2985aa7d24045" />
+
+下标$\mathrm{OH}$和$\mathrm{OD}$分别指氧氢和氧氘。用统一原子质量单位$u$，把氧、普通氢、氘的质量依次取为16、1、2个$u$。各组质量相乘再除以质量之和，得到
+
+$$
+\mu_{\mathrm{OH}}\simeq\frac{16}{17}u,\qquad \mu_{\mathrm{OD}}\simeq\frac{32}{18}u
+$$
+
+<small className="pc-formula-note">各对原子的质量相乘再除以质量之和，氘键频率是氢键频率乘上氢键与氘键约化质量之比的平方根。</small>
+
+两个约化质量相除，单位$u$约掉，再开平方。
+
+$$
+\frac{\nu_{\mathrm{OD}}}{\nu_{\mathrm{OH}}}\simeq\sqrt{\frac{16/17}{32/18}}=\sqrt{\frac{9}{17}}\simeq0.73
+$$
+
+<StepFigure name="pcx-904-5" revision="d2e3f88d4e28804e" />
+
+换氘后每秒约走完原来73%的圈数。若把氧珠夹住，只有右珠动，质量翻倍才会给出$1/\sqrt{2}$，约0.71。动画里氧珠也能动。横轴走到1时，氧氘曲线已过谷底，正在上升，约到1.37才再次到顶。
+
+<figure className="pc-model not-prose"><fieldset><legend>把简谐振子的约化质量增大</legend><div className="pc-choices"><label><input name="pc-H11-5" className="pc-choice-0" type="radio" value="0" defaultChecked />1 倍</label><label><input name="pc-H11-5" className="pc-choice-1" type="radio" value="1" />2 倍</label><label><input name="pc-H11-5" className="pc-choice-2" type="radio" value="2" />4 倍</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">振动频率相对原值 <strong>100 %</strong></span><span className="pc-now pc-now-1">振动频率相对原值 <strong>70.71 %</strong></span><span className="pc-now pc-now-2">振动频率相对原值 <strong>50 %</strong></span></div><div className="pc-row pc-row-0"><span>1 倍</span><span><b style={{width:"100.000%"}} /></span><span>100 %</span></div><div className="pc-row pc-row-1"><span>2 倍</span><span><b style={{width:"70.710%"}} /></span><span>70.71 %</span></div><div className="pc-row pc-row-2"><span>4 倍</span><span><b style={{width:"50.000%"}} /></span><span>50 %</span></div><figcaption>力常数保持不变，振动频率与约化质量的平方根成反比。这给出了同位素替换时谱线移动的方向。</figcaption></figure>
+
+## 瓶里的水还多了什么
+
+要是直接拿液态水的谱峰来对账，一根弹簧就不够了。水分子的两根键能一起伸缩，键角也能跟着变。算正常振动要让这些运动共同参与，并代入各原子的同位素质量。分子间的氢键还会改变谱峰的位置和宽度，比较前得认准同类振动带。
+
+扶稳水瓶，等水线再次爬到刚才那道高度。把手指移到图上的第一个新峰顶，你会看见另一条线还差一截。
+
+<small>生活里的物理化学　·　904　·　[知识树 · 同位素替换的振动频移](/topics/physical-chemistry#s-H11.3)</small>
+
+<details>
+<summary>对照课本　·　胡英《物理化学》第六版下册，§H11.3「振动光谱」，第 460–465 页</summary>
+
+目录题为振动光谱，正文以振转光谱展开。式（11-4）用非谐性常数 χ 修正能级，接着由基频、泛频和同位素位移求力常数与质量信息。D 从振动基态算到解离，De 从势阱底算，式（11-6）使用谐近似零点能，须保持近似一致。随后把振动与转动组合成 P、R 等支，再将多原子运动拆成简正振动。红外活性要检查相应振动的偶极变化，零永久偶极本身不能排除全部红外吸收。
+
+</details>

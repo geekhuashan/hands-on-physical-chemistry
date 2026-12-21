@@ -1,0 +1,74 @@
+先放一点中间体，成品会多多少？
+起始B为零
+预放2毫摩尔每升
+接续送料|沿着两支箭头看，蓝槽的原料先变成青槽的中间体，再流向金色量杯成为成品。|A\to B\to C
+斜率起步|看金点起步时离横轴多高，青槽里已有的中间体越多，成品一开始就生成得越快。|\frac{dc_C}{dt}=k_2c_B
+面积累加|把金色细条的面积加起来就是成品浓度，空槽起步时近似为三角形，两秒约积成一秒的四倍。|c_C=\int_0^t k_2c_B\,d\tau
+漏斗示意恒温定容的两步一级反应，液柱各自放大，起始无中间体时两秒约得每升零点零三九二一毫摩尔成品。
+两级漏斗
+生成速率
+推进反应
+===画面===
+const s=2*ease(t,0,0.94), b0=k===0?0:2, q=exp(-0.01*s), a=100*q*q, b=200*q*(1-q)+b0*q, c=100*(1-q)*(1-q)+b0*(1-q);
+const x0=382, y0=249, sx=106, sy=3320, px=x0+sx*s, py=y0-sy*0.01*b;
+const aLevel=88+29*(100-a)/4, bLevel=178-65*b/6, cLevel=250-62*c/0.08;
+box(22,25,270,249,blue,0.05,18);
+box(349,25,269,249,blue,0.05,18);
+dash(320,32,320,268,faint,1,0.45);
+for(let i=0;i<4;i++){
+const gy=y0-49*(i+1);
+line(x0,gy,600,gy,faint,1,0.45);
+}
+for(let i=0;i<4;i++){
+const gx=x0+53*(i+1);
+line(gx,46,gx,y0,faint,1,0.45);
+}
+arrow(x0,y0,607,y0,muted,1.6);
+arrow(x0,y0,x0,41,muted,1.6);
+mark(609,264,"t",ink);
+mark(363,46,"v",ink);
+for(let i=0;i<48;i++){
+const h=i/24, j=(i+1)/24, qh=exp(-0.01*h), qj=exp(-0.01*j), yh=y0-sy*0.01*qh*(200*(1-qh)+b0), yj=y0-sy*0.01*qj*(200*(1-qj)+b0);
+line(x0+sx*h,yh,x0+sx*j,yj,blue,2,0.65);
+if(h<s){
+const end=min(j,s), qe=exp(-0.01*end), ye=y0-sy*0.01*qe*(200*(1-qe)+b0), xm=x0+sx*(h+end)/2;
+line(xm,y0,xm,(yh+ye)/2,gold,sx*(end-h)*0.94,0.22);
+line(x0+sx*h,yh,x0+sx*end,ye,gold,2.5);
+}
+}
+const startY=y0-sy*0.01*b0;
+dash(px,y0,px,py,gold,1,0.76);
+dash(x0,py,px,py,gold,1,0.46);
+ring(x0,startY,4,gold,1.5);
+dot(px,py,4.5,gold);
+box(47,50,101,84,blue,0.1,9);
+box(49,aLevel,97,132-aLevel,blue,0.46,5);
+frame(47,50,101,84,muted,2,9);
+line(51,aLevel,144,aLevel,blue,2);
+dash(51,88,144,88,ink,1,0.58);
+box(136,108,101,72,aqua,0.09,9);
+box(138,bLevel,97,179-bLevel,aqua,0.45,4);
+frame(136,108,101,72,muted,2,9);
+line(140,bLevel,233,bLevel,aqua,2);
+const bStart=178-65*b0/6;
+dash(141,bStart,229,bStart,ink,1,0.55);
+box(197,188,81,65,gold,0.08,8);
+box(199,cLevel,77,252-cLevel,gold,0.54,4);
+frame(197,188,81,65,muted,2,8);
+line(201,cLevel,274,cLevel,gold,2);
+for(let i=0;i<5;i++){
+const yy=198+i*11;
+line(260,yy,273,yy,muted,1,0.65);
+}
+line(148,71,184,71,blue,3,0.82);
+arrow(184,71,184,103,blue,2.5,0.9);
+line(237,146,258,146,aqua,3,0.82);
+arrow(258,146,258,183,aqua,2.5,0.25+0.75*b/6);
+const f=s*2-floor(s*2), g=s*2+0.45-floor(s*2+0.45);
+dot(184,75+23*f,3,blue,0.9);
+dot(258,151+27*g,2.5,gold,0.9*b/6);
+mark(97,69,"A",ink);
+mark(185,127,"B",ink);
+mark(232,207,"C",ink);
+meter("中间体",b,3,"mmol/L",blue);
+meter("成品",c,5,"mmol/L",gold);

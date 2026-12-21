@@ -1,0 +1,75 @@
+把湿气加码，水珠要长多大才站得稳？
+凝结收益原值
+凝结收益加倍
+镜边水滴|左边镜面上的小水滴会散射光，拖动滑条，看旁边放大的球形水滴逐渐长大。|\Delta G=4\pi r^2(\gamma-r\Delta g_v/3)
+找临界点|右边金点沿自由能曲线先上升再下降，切线放平的位置就是液滴的临界半径。|r_*=\frac{2\gamma}{\Delta g_v}
+比较门槛|切换按钮，比较峰顶引线的高度，单位体积的凝结收益加倍，势垒降到原来的四分之一。|\Delta G_*=\frac{4\pi\gamma r_*^2}{3}
+假设温度与表面张力固定，放大示意空气中的球形水滴，原值下半径到十四点四纳米时，自由能达到峰顶。
+浴镜与液滴
+成核自由能
+增大液滴半径
+===画面===
+const gamma=0.072,gv=1e7*(1+k),rc=2*gamma/gv,peak=4*pi*gamma*rc*rc/3;
+const q=0.12+1.48*min(t/0.94,1),r=q*rc,g=peak*q*q*(3-2*q);
+const mx=219,my=149,rr=60*r/23.04e-9,cr=60*rc/23.04e-9;
+const ox=375,oy=218,xs=216*rc/23.04e-9,ys=112*peak/(4*pi*gamma*14.4e-9*14.4e-9/3);
+const px=ox+xs*q,py=oy-ys*q*q*(3-2*q),hx=ox+xs,hy=oy-ys;
+const reveal=ease(t,0.30,0.53);
+box(26,45,114,206,muted,0.26,16);
+box(32,51,102,194,blue,0.17,12);
+frame(26,45,114,206,muted,2,0.85,16);
+frame(32,51,102,194,ink,1,0.24,12);
+line(45,117,98,64,ink,3,0.17);
+line(47,140,115,72,ink,1,0.24);
+oval(82,153,36,48,aqua,0.07);
+for(let i=0;i<30;i++){
+const dx=41+(i*37)%84,dy=65+(i*47)%164,dr=1.15+0.42*(i%5);
+const clear=pow((dx-85)/33,2)+pow((dy-145)/46,2);
+if(clear>1){
+dot(dx,dy,dr,aqua,0.22+0.10*(i%4));
+dot(dx-0.4,dy-0.5,0.65,ink,0.54);
+}
+}
+line(71,262,96,262,muted,3,0.54);
+ring(mx,my,70,faint,1,0.65);
+for(let i=0;i<16;i++){
+const a=i*2.39996+0.17*sin(9*t+i),d=rr+4+(64-rr)*(0.23+0.6*(0.5+0.5*sin(i*3.17+t*4)));
+dot(mx+d*cos(a),my+d*sin(a),1.1+0.35*(i%3),blue,0.35);
+}
+for(let i=0;i<12;i++){
+arc(mx,my,cr,i*pi/6,i*pi/6+0.20,gold,1,0.63*reveal);
+}
+dot(mx,my,rr,blue,0.34);
+ring(mx,my,rr,aqua,2,0.92);
+arc(mx,my,rr*0.80,3.68,4.96,ink,1.5,0.59);
+line(mx,my,mx+rr,my,gold,1.5,0.91);
+dot(mx,my,1.9,ink,0.84);
+dot(mx+rr,my,2.7,gold,0.95);
+for(let i=0;i<5;i++){
+const gx=ox+i*54;
+line(gx,81,gx,252,faint,1,0.39);
+}
+for(let i=0;i<4;i++){
+const gy=oy-i*37.333333;
+line(ox,gy,597,gy,faint,1,0.42);
+}
+arrow(ox,oy,604,oy,muted,1.5,0.9);
+arrow(ox,276,ox,60,muted,1.5,0.9);
+mark(609,239,"r",ink);
+mark(376,42,"ΔG",ink);
+dash(hx,hy,hx,oy,gold,1,0.48*reveal);
+dash(ox,hy,hx,hy,gold,1,0.48*reveal);
+for(let i=0;i<64;i++){
+const a=1.6*i/64,b=1.6*(i+1)/64,c=min(b,q);
+line(ox+xs*a,oy-ys*a*a*(3-2*a),ox+xs*b,oy-ys*b*b*(3-2*b),blue,1.7,0.54);
+if(a<q){
+line(ox+xs*a,oy-ys*a*a*(3-2*a),ox+xs*c,oy-ys*c*c*(3-2*c),aqua,2.8,0.93);
+}
+}
+dash(px,oy,px,py,muted,1,0.62);
+const span=13*ease(t,0.32,0.40)*(1-ease(t,0.65,0.76)),slope=-6*ys*q*(1-q)/xs;
+line(px-span,py-span*slope,px+span,py+span*slope,gold,2,0.9);
+ring(hx,hy,4.7,gold,1.3,0.83*reveal);
+dot(px,py,4,gold,1);
+meter("液滴半径",r*1e9,1,"nm",blue);
+meter("自由能",g*1e18,2,"aJ",blue);

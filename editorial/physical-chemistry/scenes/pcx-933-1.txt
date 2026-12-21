@@ -1,0 +1,34 @@
+表上50，为什么要用150？
+定容加气升温
+蓝弧读球内的绝对压强p，青弧读球内比球外多出的压强。球外始终是100千帕，所以同一根针在起点对应150和50千帕，两边都增加约4.57千帕。算球内压强涨了几成，要除以150。
+===画面===
+const nRatio=1+0.02*t
+const temperature=293+3*t
+const pressure=150*nRatio*temperature/293
+const gauge=pressure-100
+const angle=pi*(1.15+0.7*(pressure-150)/(150*1.02*296/293-150))
+oval(157,158,91,91,gold,0.12)
+ring(157,158,91,ink,2)
+arc(157,158,87,0.24,2.87,gold,2,0.75)
+arc(157,158,87,3.4,6.04,gold,2,0.75)
+line(157,68,157,248,ink,1,0.55)
+arc(96,158,75,-0.87,0.87,ink,1.5,0.55)
+box(242,150,12,16,ink,1,3)
+line(254,158,325,158,muted,5)
+arc(325,130,28,0,pi/2,muted,5)
+line(353,130,362,130,muted,5)
+oval(466,151,107,107,faint,0.25)
+ring(466,151,107,ink,2)
+arc(466,151,85,1.12*pi,1.88*pi,blue,4)
+arc(466,151,64,1.12*pi,1.88*pi,aqua,4)
+for(let i=0;i<7;i++){
+const a=pi*(1.15+0.7*i/6)
+line(466+76*cos(a),151+76*sin(a),466+84*cos(a),151+84*sin(a),blue,1.5)
+line(466+55*cos(a),151+55*sin(a),466+63*cos(a),151+63*sin(a),aqua,1.5)
+}
+arrow(466,151,466+88*cos(angle),151+88*sin(angle),gold,3)
+dot(466,151,6,ink)
+mark(466,29,"p",blue)
+mark(466,190,"p表",aqua)
+meter("绝对压强",pressure,2,"千帕",blue)
+meter("表压",gauge,2,"千帕",aqua)

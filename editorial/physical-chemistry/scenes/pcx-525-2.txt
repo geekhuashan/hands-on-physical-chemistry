@@ -1,0 +1,26 @@
+为什么要乘六个 F？
+增加苯胺量
+整盘面积代表归给苯胺的电量 qₚ，青色一瓣的面积代表其中六分之一，记作 q₁。每生成一摩尔苯胺要用六摩尔电子，所以苯胺从 0.0100 摩尔增至 0.0300 摩尔时，整盘和每瓣的面积都变为原来的三倍。
+===画面===
+const n = 0.01+0.02*t
+const charge = 6*96500*n
+const r = 112*sqrt(n/0.03)
+ring(320,150,112,faint,2)
+oval(320,150,r,r,blue,0.19)
+for(let i=0;i<60;i++){
+const a = -pi/6+i*pi/180
+line(320,150,320+r*cos(a),150+r*sin(a),aqua,2,0.48)
+}
+ring(320,150,r,blue,2)
+for(let i=0;i<6;i++){
+const a = -pi/6+i*pi/3
+line(320,150,320+r*cos(a),150+r*sin(a),blue,2)
+}
+arc(320,150,r,-pi/6,pi/6,aqua,3)
+dot(320,150,4,ink)
+mark(144,150,"qₚ",ink)
+dash(168,150,320-r-5,150,muted,1)
+mark(496,150,"q₁",ink)
+dash(320+r+5,150,472,150,muted,1)
+meter("苯胺量",n,4,"mol",aqua)
+meter("产物电量",charge,0,"C",blue)

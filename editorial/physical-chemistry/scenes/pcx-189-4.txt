@@ -1,0 +1,29 @@
+多加油能分走多少？
+加厚瓶中油层
+蓝色水层体积固定，金色油层从10增到20毫升。两层的点合计代表14微摩尔B。平衡时油相浓度始终是水相的4倍。油层加厚后分到更多B，水相浓度从每升100降到约78微摩尔。
+===画面===
+const oilL = 0.010+0.010*t
+const waterL = 0.100
+const c = 14/(waterL+4*oilL)
+const oilN = 4*c*oilL
+const waterN = c*waterL
+const oilH = 1550*oilL
+const waterH = 1550*waterL
+const volumeTop = 105-oilH
+box(99,volumeTop,442,oilH,gold,0.25)
+box(99,105,442,waterH,blue,0.14)
+frame(99,61,442,199,muted,2,1,11)
+line(99,105,541,105,muted,2)
+line(99,volumeTop,541,volumeTop,gold,2)
+mark(71,85,"Vᵝ",ink)
+mark(71,183,"Vᵅ",blue)
+for(let i=0;i<56;i++){
+const amount = (i+0.5)/4
+const col = i-8*floor(i/8)
+const x = 124+56*col
+const y = amount<waterN ? 260-waterH*amount/waterN : 105-oilH*(amount-waterN)/oilN
+const color = amount<waterN ? blue : gold
+dot(x,y,3.1,color)
+}
+meter("水中浓度",c,0,"µmol/L",blue)
+meter("油中含量",oilN,1,"µmol",gold)

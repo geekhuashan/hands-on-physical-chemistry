@@ -1,0 +1,34 @@
+表笔多跨一片，电压加多少？
+移动右表笔
+左表笔始终夹在最低一级。右表笔从中间接点移到最右端时，金色括线从跨一级变成跨两级。每段蓝色台阶都对应同一个U₁，也就是0.70伏。首尾的电势差等于沿途各段升高量相加，所以N从1变成2，读数就到1.40伏。
+===画面===
+const N = t < 0.5 ? 1 : 2
+const px = N == 1 ? 320 : 500
+const py = N == 1 ? 161 : 100
+const bow = 24 * sin(2 * pi * t) * sin(2 * pi * t)
+line(94,245,557,245,muted,2)
+line(116,222,226,222,blue,5)
+line(226,222,226,161,blue,5)
+line(226,161,406,161,blue,5)
+line(406,161,406,100,blue,5)
+line(406,100,526,100,blue,5)
+dash(226,222,301,222,faint,2)
+dash(406,161,481,161,faint,2)
+arrow(281,218,281,168,blue,2)
+arrow(461,157,461,107,blue,2)
+mark(257,194,"U₁",blue)
+mark(437,133,"U₁",blue)
+dot(140,222,6,ink)
+dot(320,161,6,ink)
+dot(500,100,6,ink)
+line(140,222,126,202,ink,4)
+line(px,py,px-14,py-23,gold,5)
+line(px-14,py-23,px-38-bow,py-37,gold,9)
+dash(px+9,py,558,py,muted,1)
+dash(150,222,558,222,muted,1)
+line(558,py,558,222,gold,3)
+line(551,py,565,py,gold,3)
+line(551,222,565,222,gold,3)
+mark(585,(py+222)/2,"ΔU",gold)
+meter("跨过片数",N,0,"片",blue)
+meter("端电压",N*0.70,2,"V",gold)

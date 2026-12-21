@@ -1,0 +1,32 @@
+为什么氧气和水都数两份？
+重排反应原子
+示意中，紫色是碳，红色是氧，浅蓝是氢。左边两组氧各有两个氧原子，右边两个红色进CO₂，另两个红色各带两个浅蓝，组成两组H₂O。两组氧气和两组水分别给出式子里的两个2。
+===画面===
+const p = ease(t,0,1)
+const lift = sin(pi*p)
+const left = 1-ease(t,0,0.30)
+const right = ease(t,0.70,1)
+oval(156,149,68,68,blue,0.08*left)
+oval(369,149,56,44,blue,0.08*left)
+oval(512,149,56,44,blue,0.08*left)
+oval(156,149,75,45,aqua,0.12*right)
+oval(369,149,58,55,aqua,0.12*right)
+oval(512,149,58,55,aqua,0.12*right)
+arrow(272,149,301,149,muted,2)
+dot(156,149,17,violet)
+for(let i=0;i<4;i++){
+const hx = i==0?130:i==1?182:i==2?130:182
+const hy = i<2?124:174
+const tx = i==0?343:i==1?395:i==2?486:538
+const bend = i<2?-52:58
+dot(lerp(hx,tx,p),lerp(hy,174,p)+bend*lift,11,blue,0.68)
+}
+dot(lerp(348,118,p),149-65*lift,16,red)
+dot(lerp(390,369,p),149,16,red)
+dot(lerp(491,194,p),149+68*lift,16,red)
+dot(lerp(533,512,p),149,16,red)
+mark(156,149,"C",ink)
+mark(390,91,"O",red)
+mark(395,214,"H",blue)
+meter("示意进度",100*p,0,"%",blue)
+meter("碳原子数",1,0,"个",violet)

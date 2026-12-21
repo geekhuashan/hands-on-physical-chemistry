@@ -1,0 +1,39 @@
+能隙为什么是正的？
+收拢两侧角度
+金弧标出竖线到右侧半径的偏角，左侧偏角与它相等。从两位置收到四位置时，两点的横向投影都缩短。左侧空轨道的余弦减去右侧满轨道的余弦为负，再乘负的2β，得到右侧正的能隙。
+===画面===
+const delta = lerp(pi/6,pi/10,t)
+const projection = sin(delta)
+const dx = 112*projection
+const cy = 150
+const py = cy-112*cos(delta)
+const gap = 10*projection
+const hi = 150-32*gap/2
+const lo = 150+32*gap/2
+ring(184,cy,112,muted,1,0.4)
+dash(184,38,184,65,muted,1)
+dash(184,97,184,175,muted,1)
+line(50,cy,298,cy,muted,1)
+mark(326,cy,"cos",muted)
+line(184,cy,184-dx,py,red,2)
+line(184,cy,184+dx,py,blue,2)
+arc(184,cy,42,1.5*pi,1.5*pi+delta,gold,3)
+mark(184,81,"δ",ink)
+dash(184-dx,py,184-dx,cy,red,1)
+dash(184+dx,py,184+dx,cy,blue,1)
+arrow(183,cy,184-dx,cy,red,2)
+arrow(185,cy,184+dx,cy,blue,2)
+dot(184-dx,py,5,red)
+dot(184+dx,py,5,blue)
+line(374,232,374,62,muted,1)
+mark(374,42,"E",muted)
+dash(375,150,568,150,muted,1)
+mark(591,150,"α",muted)
+line(395,hi,513,hi,red,3)
+line(395,lo,513,lo,blue,3)
+dot(442,lo-7,4,blue)
+dot(463,lo-7,4,blue)
+arrow(528,lo,528,hi,gold,2)
+mark(570,hi+12,"ΔE",ink)
+meter("偏角",delta,3,"rad",gold)
+meter("能隙",gap,2,"eV",blue)

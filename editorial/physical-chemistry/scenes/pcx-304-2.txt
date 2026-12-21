@@ -1,0 +1,31 @@
+每片熵降要交多少热？
+推进反应薄片
+示意把整份反应切成十片，每片熵降0.003千焦每开尔文。金色薄片逐个推进，青绿箭头把热送入300开尔文水浴，每片对应0.9千焦。筒内的ΔS和Q都取负，累加后仍满足Q＝TΔS。
+===画面===
+const p=0.2+0.8*t;
+const ds=-0.030*p;
+const q=300*ds;
+frame(58,82,230,145,ink,3,1,10);
+line(58,109,288,109,muted,3);
+line(173,57,173,109,ink,5);
+for(let i=0;i<10;i++){
+const x=69+21*i;
+const f=clip(10*p-i);
+frame(x,130,16,75,faint,1);
+box(x,205-75*f,16,75*f,gold,0.8,2);
+line(x,216,x+16,216,muted,1);
+}
+mark(173,251,"ΔS",ink);
+frame(389,97,188,139,ink,3,1,8);
+line(401,128,565,128,aqua,3);
+for(let i=0;i<10;i++){
+const x=402+16*i;
+const f=clip(10*p-i);
+line(x,213,x,213-65*f,aqua,8,0.65);
+}
+arrow(302,160,374,160,aqua,5);
+mark(338,130,"Q",ink);
+mark(483,69,"T",ink);
+dash(305,183,371,183,muted,1);
+meter("筒内熵变",ds,3,"kJ/K",gold);
+meter("筒内吸热",q,2,"kJ",aqua);

@@ -1,0 +1,70 @@
+气体升温，分子转动能多存多少热？
+升至600 K
+升至300 K
+横轴转动|密闭罐中放大的双原子分子绕横轴转动，两端扫出的圆以质心为圆心。|E_J=k_{\mathrm B}\theta_rJ(J+1)
+权重铺开|把每级的同能状态数并入横向宽度，升温时金点右移，曲线下面积随之增大。|x=J(J+1),\quad q_r\simeq T/\theta_r
+能量入账|用面积随温度变化的对数斜率求转动能，斜率等于温度的倒数，右侧读数随温度直线上升。|U_r=RT^2\frac{d\ln q_r}{dT}\simeq RT
+假设一摩尔异核刚性分子的转动特征温度为3 K，罐内转动经放大示意，升至600 K时转动能约为4.99千焦。
+密闭气罐
+转动态权重
+给气罐升温
+===画面===
+const u=ease(t,0,0.94), finalT=k===0?600:300, temp=lerp(240,finalT,u), q=temp/3, energy=8.314*temp/1000;
+const cx=157, cy=135, radius=67, angle=-0.42+2*pi*(0.65*u+0.75*u*u*(finalT-240)/360), px=radius*cos(angle), py=radius*sin(angle);
+const gx=370, gy=238, gw=230, gh=180, xmax=1000, initialQ=80, currentX=gx+gw*q/xmax, currentY=gy-gh*exp(-1);
+box(0,0,640,300,faint);
+line(321,26,321,274,faint,1,0.55);
+box(112,25,90,31,faint,0.72,7);
+frame(112,25,90,31,muted,2,7);
+for(let i=0;i<9;i++){
+const rx=124+i*8;
+line(rx,31,rx,43,muted,1,0.65);
+}
+box(45,49,224,178,blue,0.09,24);
+frame(45,49,224,178,muted,2,24);
+frame(51,55,212,166,faint,1,20);
+line(66,213,247,213,muted,1,0.35);
+box(72,234,170,20,faint,0.72,8);
+frame(72,234,170,20,muted,1,8);
+box(78,239,16+142*u*(finalT-240)/360,10,gold,0.8,5);
+for(let i=0;i<5;i++){
+const hx=96+i*30;
+arrow(hx,230,hx,220,gold,1,0.12+0.7*u*(finalT-240)/360);
+}
+line(72,cy,242,cy,faint,1,0.65);
+line(cx,64,cx,205,faint,1,0.65);
+ring(cx,cy,radius,blue,1,0.45);
+line(cx-radius*cos(-0.42),cy-radius*sin(-0.42),cx+radius*cos(-0.42),cy+radius*sin(-0.42),muted,2,0.5);
+ring(cx+radius*cos(-0.42),cy+radius*sin(-0.42),13,aqua,1,0.55);
+ring(cx-radius*cos(-0.42),cy-radius*sin(-0.42),17,violet,1,0.55);
+if(u>0.001){
+arc(cx,cy,radius,angle-min(angle+0.42,1.6),angle,aqua,2,0.75);
+arc(cx,cy,radius,angle+pi-min(angle+0.42,1.6),angle+pi,violet,2,0.75);
+}
+line(cx-px,cy-py,cx+px,cy+py,ink,5,0.85);
+dot(cx-px,cy-py,17,violet);
+dot(cx+px,cy+py,13,aqua);
+dot(cx-px-4,cy-py-5,4,ink,0.48);
+dot(cx+px-3,cy+py-4,3,ink,0.56);
+dot(cx,cy,7,ink);
+dot(cx,cy,3,blue);
+for(let i=0;i<5;i++){
+const yy=gy-gh*i/4, xx=gx+gw*i/4;
+line(gx,yy,600,yy,faint,1,0.5);
+line(xx,58,xx,gy,faint,1,0.5);
+}
+for(let i=0;i<80;i++){
+const a=i*xmax/80, b=(i+1)*xmax/80, xa=gx+gw*i/80, xb=xa+gw/80, h=gh*exp(-(a+b)/(2*q));
+box(xa,gy-h,gw/80,h,blue,0.24);
+line(xa,gy-gh*exp(-a/initialQ),xb,gy-gh*exp(-b/initialQ),muted,1,0.65);
+line(xa,gy-gh*exp(-a/q),xb,gy-gh*exp(-b/q),aqua,2,0.95);
+}
+arrow(gx,gy,608,gy,muted,1);
+arrow(gx,gy,gx,47,muted,1);
+mark(607,260,"x",ink);
+mark(354,50,"w",ink);
+dash(gx,currentY,currentX,currentY,gold,1,0.68);
+dash(currentX,currentY,currentX,gy,gold,1,0.82);
+dot(currentX,currentY,5,gold);
+meter("温度",temp,0,"K",blue);
+meter("摩尔转能",energy,2,"kJ/mol",blue);

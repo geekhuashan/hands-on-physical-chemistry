@@ -1,0 +1,38 @@
+升温的每一小段怎么相加？
+升高温度
+金点标出当前温度下的对数斜率。青色窄片都在零线下，面积带负号累加。升到308开尔文时，对数变化约为−0.393，取指数得0.675。右杯每份游离原料的显色初速是左杯的0.675倍。
+===画面===
+const temperature=298+10*t
+const factor=30000/8.314
+const change=-factor*(1/298-1/temperature)
+const ratio=exp(change)
+const x=71+332*t
+const height=3100*factor/(temperature*temperature)
+arrow(71,238,71,49,muted,2)
+arrow(71,91,421,91,muted,2)
+dash(403,91,403,231,muted,1)
+for(let i=0;i<32;i++){
+const left=298+10*i/32
+const right=left+10/32
+const cutoff=min(right,temperature)
+const width=(cutoff-left)*33.2
+const px=71+i*332/32
+const mid=(left+cutoff)/2
+if(width>0){
+box(px,92,width,3100*factor/(mid*mid)-1,aqua,0.38)
+line(px,92,px,91+3100*factor/(mid*mid),aqua,1,0.65)
+}
+line(px,91+3100*factor/(left*left),px+332/32,91+3100*factor/(right*right),blue,2)
+}
+dash(x,91,x,91+height,gold,2)
+dot(x,91+height,5,gold)
+mark(40,52,"斜率",muted)
+mark(438,91,"T",muted)
+mark(72,264,"298",muted)
+mark(403,264,"308",muted)
+box(467,147,49,79,gold,0.65,3)
+box(549,147,49,79,gold,0.65*ratio,3)
+frame(465,118,53,110,ink,2,5)
+frame(547,118,53,110,ink,2,5)
+meter("对数变化",change,3,"1",aqua)
+meter("速率倍率",ratio,3,"倍",gold)

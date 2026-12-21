@@ -1,0 +1,39 @@
+小片切细，为什么就算准了？
+细分积分薄片
+蓝线是1/V，金色矩形取各片左端的高度，红线标出矩形高出曲线的部分。从60到120毫升，分片由4片增至20片，矩形面积和从上方趋近ln 2。温度一侧同理，积分得到温度比的对数。
+===画面===
+const N=4+floor(16*t);
+const q=pow(2,1/N);
+const S=N*(q-1);
+arrow(76,243,565,243,muted,2);
+arrow(76,243,76,49,muted,2);
+dash(110,78,110,243,faint,1);
+dash(510,160.5,510,243,faint,1);
+dash(76,78,110,78,faint,1);
+for(let i=0;i<20;i++){
+if(i<N){
+const v=60*pow(q,i);
+const w=v*q;
+const x=110+400*(v-60)/60;
+const z=110+400*(w-60)/60;
+const y=243-165*60/v;
+frame(x,y,z-x,243-y,gold,1.5,0.65);
+for(let j=0;j<4;j++){
+const u=v+(w-v)*(j+0.5)/4;
+const xx=110+400*(u-60)/60;
+const yy=243-165*60/u;
+line(xx,y,xx,yy,red,2);
+}
+}
+}
+for(let i=0;i<60;i++){
+const v=60+i;
+const w=v+1;
+line(110+400*(v-60)/60,243-165*60/v,110+400*(w-60)/60,243-165*60/w,blue,3);
+}
+mark(589,243,"V",muted);
+mark(76,28,"1/V",muted);
+mark(110,274,"V₂",ink);
+mark(510,274,"V₁",ink);
+meter("面积和",S,3,"",gold);
+meter("积分值",log(2),3,"",blue);

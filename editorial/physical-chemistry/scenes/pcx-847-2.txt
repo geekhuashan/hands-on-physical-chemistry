@@ -1,0 +1,33 @@
+把两点拉近，斜率会变成多少？
+缩短取样区间
+示意取k为2牛顿每米，金点固定在x为1米处。蓝边是Δx，青边是势能升高的ΔV。把右端往金点拖，蓝线斜率从2.8趋向切线的2牛顿，也就是kx。红箭头从金点的投影指向原点，表示力取斜率的负值。
+===画面===
+const h = lerp(0.8,0.04,t)
+const dV = (2 + h) * h
+const a = 306
+const b = a + 216*h
+const ya = 192
+const yb = ya - 47*dV
+arrow(90,239,553,239,muted,2)
+arrow(90,239,90,29,muted,2)
+mark(575,239,"x",ink)
+mark(90,54,"V",ink)
+dash(90,ya,a,ya,faint,2)
+dash(a,ya,a,239,muted,1)
+for(let i=0;i<44;i++){
+const u = i*2/44
+const w = (i+1)*2/44
+line(90+216*u,239-47*u*u,90+216*w,239-47*w*w,ink,2)
+}
+dash(220,ya+47*0.8,435.6,ya-47*1.2,violet,2)
+line(a,ya,b,ya,blue,3)
+line(b,ya,b,yb,aqua,3)
+line(a,ya,b,yb,blue,3)
+dot(b,yb,4,aqua)
+dot(a,ya,6,gold)
+mark((a+b)/2,214,"Δx",blue)
+mark(b+30,(ya+yb)/2-13,"ΔV",aqua)
+arrow(a,252,200,252,red,3)
+mark(169,253,"F",red)
+meter("横向位移",h,2,"m",blue)
+meter("割线斜率",2+h,2,"N",aqua)

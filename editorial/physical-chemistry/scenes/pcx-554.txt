@@ -1,0 +1,71 @@
+颜色快停住时分子还在换班吗？
+原速率
+速率减半
+贴上瓷砖|上下两枚贴片从深浅两侧变色，蓝色代表的形态逐渐靠向同一浓度。|c_B=10-c_A
+双向换班|看贴片内相反方向的箭头，蓝色转出与青色转入共同决定右侧曲线的斜率。|\frac{dc_A}{dt}=-k_fc_A+k_r(10-c_A)
+逼近终色|右侧两点沿曲线夹向虚线，原速率下六点九三秒读数分别为七和五。|c_A=6\pm2e^{-(k_f+k_r)t}
+假设恒温定容且颜色能标定浓度，总浓度为10毫摩尔每升，原速率下6.93秒由8降到7，粒子与换班箭头均为示意。
+瓷砖上的贴片
+浓度随时间
+等待颜色变浅
+===画面===
+const u=ease(t,0,0.94), seconds=55.44*u, rate=k===0?0.1:0.05, decay=exp(-rate*seconds);
+const high=6+2*decay, low=6-2*decay, px=372+224*u, yh=360-35*high, yl=360-35*low;
+const phase=seconds*0.32-floor(seconds*0.32), fluxH=0.04*(k===0?1:0.5)*high, fluxL=0.06*(k===0?1:0.5)*(10-high);
+box(24,24,266,252,faint,0.22,14);
+frame(24,24,266,252,muted,2,0.8,14);
+line(24,150,290,150,muted,1,0.35);
+line(157,24,157,276,muted,1,0.35);
+box(43,42,228,94,ink,0.9,12);
+box(43,164,228,94,ink,0.9,12);
+box(49,48,216,82,blue,0.18+0.065*high,9);
+box(49,170,216,82,blue,0.18+0.065*low,9);
+frame(43,42,228,94,ink,2,0.85,12);
+frame(43,164,228,94,ink,2,0.85,12);
+dash(54,89,260,89,ink,1,0.22);
+dash(54,211,260,211,ink,1,0.22);
+for(let i=0;i<10;i++){
+const gx=66+20*i, angle=seconds*0.8+i*1.7, shift=3*sin(angle);
+dot(gx,68+shift,4,blue,0.3+0.07*high);
+ring(gx,108-shift,4,aqua,1.5,0.3+0.07*(10-high));
+dot(gx,190-shift,4,blue,0.3+0.07*low);
+ring(gx,230+shift,4,aqua,1.5,0.3+0.07*(10-low));
+}
+arrow(91,80,218,80,gold,2+5*fluxH,0.9);
+arrow(218,98,91,98,aqua,2+5*fluxL,0.9);
+arrow(91,202,218,202,gold,2+5*0.04*(k===0?1:0.5)*low,0.9);
+arrow(218,220,91,220,aqua,2+5*0.06*(k===0?1:0.5)*(10-low),0.9);
+dot(91+127*phase,80,4,gold);
+dot(218-127*phase,98,4,aqua);
+dot(91+127*phase,202,4,gold);
+dot(218-127*phase,220,4,aqua);
+line(372,54,372,247,muted,2);
+arrow(372,247,612,247,muted,2);
+arrow(372,247,372,42,muted,2);
+mark(607,268,"t",ink);
+mark(357,37,"c_A",ink);
+dash(375,150,606,150,aqua,1.5,0.7);
+mark(610,150,"e",aqua);
+for(let i=0;i<4;i++){
+const gy=80+i*35;
+line(369,gy,375,gy,muted,1);
+}
+for(let i=0;i<72;i++){
+const a=i/72, b=(i+1)/72, va=exp(-rate*55.44*a), vb=exp(-rate*55.44*b);
+line(372+224*a,150-70*va,372+224*b,150-70*vb,blue,2,a<u?1:0.2);
+line(372+224*a,150+70*va,372+224*b,150+70*vb,violet,2,a<u?1:0.2);
+}
+ring(372,80,5,blue,2,0.8);
+ring(372,220,5,violet,2,0.8);
+dash(px,yh,px,247,muted,1,0.5);
+line(px,yh,px,yl,gold,3,0.8);
+line(px-5,150,px+5,150,aqua,2);
+const slope=70*rate*55.44*decay/224, leftSpan=min(17,px-372), rightSpan=min(17,608-px);
+line(px-leftSpan,yh-slope*leftSpan,px+rightSpan,yh+slope*rightSpan,gold,2);
+line(px-leftSpan,yl+slope*leftSpan,px+rightSpan,yl-slope*rightSpan,gold,2);
+dot(px,yh,6,gold);
+dot(px,yl,6,gold);
+dot(px,yh,2,ink);
+dot(px,yl,2,ink);
+meter("上片浓度",high,2,"mmol/L",blue);
+meter("下片浓度",low,2,"mmol/L",violet);

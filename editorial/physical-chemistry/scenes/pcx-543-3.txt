@@ -1,0 +1,39 @@
+为什么累加要切得越来越细？
+细分浓度小片
+蓝线高度是1/u，青框取每片左端的高度，红色示意矩形超出曲线的部分。切片从4片增至40片，误差随之缩小。沿箭头从100走向50，积分带负号，极限约为−0.693。
+===画面===
+const n=4+floor(36*t);
+const du=50/n;
+line(55,250,595,250,muted,2);
+line(55,250,55,48,muted,2);
+mark(611,250,"u",ink);
+mark(62,28,"1/u",ink);
+dash(100,130,550,130,faint,1);
+dash(100,130,100,250,muted,1);
+dash(550,190,550,250,muted,1);
+for(let i=0;i<40;i++){
+if(i<n){
+const u=50+i*du;
+const x=100+9*i*du;
+const h=6000/u;
+const hr=6000/(u+du);
+box(x,250-hr,9*du,hr,aqua,0.23);
+for(let j=0;j<16;j++){
+const offset=j*du/16;
+const uh=u+offset;
+const ul=floor(uh);
+const curveHeight=lerp(6000/ul,6000/(ul+1),uh-ul);
+box(x+9*offset,250-h,9*du/16,max(0,h-curveHeight),red,0.42);
+}
+frame(x,250-h,9*du,h,aqua,1);
+}
+}
+for(let i=0;i<60;i++){
+const u=45+i;
+line(55+9*i,250-6000/u,55+9*(i+1),250-6000/(u+1),blue,3);
+}
+arrow(545,220,110,220,violet,3);
+mark(100,276,"c",ink);
+mark(550,276,"c₀",ink);
+meter("小片宽度",du,2,"毫克每升",aqua);
+meter("积分极限",log(0.5),3,"无量纲",violet);

@@ -1,0 +1,32 @@
+两次拉力读数差在哪儿？
+换第一份液样
+示意中，上杯的γ₁从40升到45毫牛每米，下杯的γ₂固定在25。两支箭头从同一刻线出发，琥珀色横线只量箭头尖之间那一截。交换编号，横线照样长，所以取差的绝对值来估γ₁₂。
+===画面===
+const gamma1=40+5*t
+const gamma2=25
+const start=245
+const tip1=start+7*gamma1
+const tip2=start+7*gamma2
+box(77,82,154,42,aqua,0.25,0)
+box(77,207,154,42,blue,0.23,0)
+line(77,60,77,125,muted,2)
+line(77,125,231,125,muted,2)
+line(231,125,231,60,muted,2)
+line(77,185,77,250,muted,2)
+line(77,250,231,250,muted,2)
+line(231,250,231,185,muted,2)
+line(77,82,231,82,aqua,3)
+line(77,207,231,207,blue,3)
+dash(start,65,start,224,muted,1)
+arrow(start,82,tip1,82,aqua,4)
+arrow(start,207,tip2,207,blue,4)
+dash(tip1,90,tip1,151,muted,1)
+dash(tip2,151,tip2,198,muted,1)
+line(tip2,151,tip1,151,gold,4)
+line(tip2,144,tip2,158,gold,2)
+line(tip1,144,tip1,158,gold,2)
+mark(154,53,"γ₁",ink)
+mark(154,178,"γ₂",ink)
+mark((tip1+tip2)/2,178,"γ₁₂",ink)
+meter("上杯张力",gamma1,1,"mN/m",aqua)
+meter("界面估值",gamma1-gamma2,1,"mN/m",gold)

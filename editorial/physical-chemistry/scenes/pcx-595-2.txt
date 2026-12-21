@@ -1,0 +1,40 @@
+活化以后有多少能变成产物？
+补进伙伴
+青色在分叉口所占的比例表示活化分子生成产物的概率，等于分解速率常数除以总离开速率。伙伴浓度升高时，这一概率从约九成降到约半成，但每份原料活化得更快，表观速率仍会上升。
+===画面===
+const m=0.1*pow(200,t)
+const share=10/(10*m+10)
+const split=68+164*(1-share)
+const speed=m*share
+frame(43,104,113,92,muted,2,0.85,20)
+box(43,104,113,92,blue,0.07,20)
+ring(72,150,10,aqua,3)
+dot(108,133,5,muted)
+dot(126,165,6,muted)
+arrow(157,150,226,150,blue,4)
+dot(246,150,10,gold)
+line(256,150,290,150,gold,3)
+line(290,150,392,68,muted,2)
+line(290,150,392,232,muted,2)
+line(290,150,392,split,gold,2)
+box(392,68,24,split-68,red,0.24,0)
+box(392,split,24,232-split,aqua,0.32,0)
+frame(392,68,24,164,muted,1,0.85,0)
+line(391,split,419,split,gold,3)
+for(let i=0;i<8;i++){
+const y=68+(i+0.5)*20.5
+const x=303+75*(0.5+0.5*sin(6*t+1.4*i))
+const cy=150+(y-150)*(x-290)/102
+dot(x,cy,3.5,y<split?red:aqua,0.78)
+}
+arrow(417,(68+split)/2,549,78,red,3)
+arrow(417,(split+232)/2,549,222,aqua,3)
+dot(565,78,8,aqua)
+ring(565,222,8,aqua,3)
+mark(97,73,"A",ink)
+mark(246,114,"A*",ink)
+mark(568,47,"A",ink)
+mark(568,255,"P",ink)
+mark(492,247,"k₂",aqua)
+meter("伙伴浓度",m,m<1?2:1,"mol/m³",blue)
+meter("表观速率",speed,3,"s⁻¹",gold)

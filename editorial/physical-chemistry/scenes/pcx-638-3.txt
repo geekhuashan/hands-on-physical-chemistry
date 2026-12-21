@@ -1,0 +1,31 @@
+上层人多，为什么还吸光？
+增加上层补给
+示意把蓝色上层均分三格，青色下层只有一格。同宽格里的高度就是每格人数。上层总共1200个时，除以 gᵤ＝3，每格才400个，低于下层的900个。把 Jᵤ 拉到每秒1350个，蓝面才与金线齐平，再往上才满足大于号。
+===画面===
+const supply=600+900*t
+const upperPerCell=supply*2/3
+const lowerPerCell=300*3
+const base=242
+const cellScale=0.15
+const upperTop=base-cellScale*upperPerCell
+const lowerTop=base-cellScale*lowerPerCell
+for(let i=0;i<3;i++){
+const x=55+118*i
+box(x+2,upperTop,114,base-upperTop,blue,0.27)
+line(x+2,upperTop,x+116,upperTop,blue,3)
+}
+box(465,lowerTop,114,base-lowerTop,aqua,0.32)
+line(465,lowerTop,579,lowerTop,aqua,3)
+line(55,73,55,base,ink,3)
+line(173,73,173,base,ink,3)
+line(291,73,291,base,ink,3)
+line(409,73,409,base,ink,3)
+line(55,base,409,base,ink,3)
+line(463,73,463,base,ink,3)
+line(581,73,581,base,ink,3)
+line(463,base,581,base,ink,3)
+dash(43,lowerTop,595,lowerTop,gold,2)
+mark(232,47,"gᵤ",blue)
+mark(522,47,"gₗ",aqua)
+meter("上层每格",upperPerCell,0,"个",blue)
+meter("下层每格",lowerPerCell,0,"个",aqua)

@@ -1,0 +1,75 @@
+把电子云轮廓推远，能多圈住多少？
+半径2.66a
+半径4.20a
+推开轮廓|从亮白的原子核向外推金色轮廓，蓝色越淡表示同样大小的一小块里电子出现的概率越低。|\rho(r)=\frac{e^{-2r/a}}{\pi a^3}
+逐层相加|每加一层，球壳面积和局部密度一起决定新增概率，右图金线下的窄片并入青色面积。|dP=4\pi r^2\rho(r)\,dr
+读出覆盖|把当前半径换成两倍的玻尔半径数代入式中，右图青色面积给出球内概率，余下曲线仍有面积。|P=1-e^{-x}(1+x+x^2/2),\quad x=2R/a
+以固定核的氢原子 $1s$ 态作剖面示意，半径以玻尔半径计，推到二点六六倍玻尔半径时圈住约九成概率。
+电子云剖面
+球壳概率
+向外推轮廓
+===画面===
+const target=k===0?2.66:4.20, u=ease(t,0,0.94), s=target*u;
+const z=2*s, probability=1-exp(-z)*(1+z+z*z/2);
+const cx=157, cy=150, scale=26, radius=scale*s, limit=scale*target;
+const gx=374, gy=247, sx=48, sy=295, span=4.75;
+const px=gx+sx*s, py=gy-sy*4*s*s*exp(-2*s);
+for(let i=0;i<48;i++){
+const r=4.65*(48-i)/48;
+const density=exp(-2*r);
+dot(cx,cy,r*scale,blue,0.027+0.36*density);
+}
+line(cx-123,cy,cx+123,cy,faint,1,0.17);
+line(cx,cy-123,cx,cy+123,faint,1,0.17);
+ring(cx,cy,scale,muted,1,0.36);
+for(let i=0;i<36;i++){
+const angle=2*pi*i/36;
+arc(cx,cy,limit,angle,angle+0.075,aqua,1,0.55);
+}
+if(radius>0.1){
+dot(cx,cy,radius,aqua,0.12);
+ring(cx,cy,radius,gold,1.7,0.91);
+const angle=-0.55, ex=cx+radius*cos(angle), ey=cy+radius*sin(angle);
+dash(cx,cy,ex,ey,gold,1,0.64);
+arc(cx,cy,radius,angle-0.25,angle+0.25,gold,4,0.95);
+if(radius>10){
+arrow(ex-6*cos(angle),ey-6*sin(angle),ex+8*cos(angle),ey+8*sin(angle),gold,1.5,0.9);
+}
+}
+dot(cx,cy,8,blue,0.61);
+dot(cx,cy,4,ink,0.98);
+for(let i=0;i<4;i++){
+const y=gy-40*(i+1);
+line(gx,y,gx+span*sx,y,faint,1,0.24);
+}
+for(let i=0;i<4;i++){
+const x=gx+sx*(i+1);
+line(x,gy,x,70,faint,1,0.24);
+line(x,gy-3,x,gy+4,muted,1,0.72);
+}
+for(let i=0;i<80;i++){
+const left=s*i/80, right=s*(i+1)/80, mid=(left+right)/2;
+const h=sy*4*mid*mid*exp(-2*mid);
+box(gx+sx*left,gy-h,max(0.001,sx*(right-left)),max(0.001,h),aqua,0.27);
+}
+const endX=gx+target*sx;
+dash(endX,gy,endX,70,aqua,1,0.49);
+arrow(gx,gy,610,gy,muted,1.5,0.9);
+arrow(gx,gy,gx,53,muted,1.5,0.9);
+for(let i=0;i<80;i++){
+const a0=span*i/80, a1=span*(i+1)/80;
+const h0=sy*4*a0*a0*exp(-2*a0), h1=sy*4*a1*a1*exp(-2*a1);
+line(gx+sx*a0,gy-h0,gx+sx*a1,gy-h1,gold,2.4,0.95);
+}
+const strip=max(0,s-0.055), stripHeight=sy*4*strip*strip*exp(-2*strip);
+if(s>0.01){
+box(gx+sx*strip,gy-stripHeight,sx*(s-strip),max(0.001,stripHeight),gold,0.55);
+dash(gx,py,px,py,gold,1,0.48);
+line(px,gy,px,py,gold,1.5,0.92);
+}
+ring(px,py,6,gold,1,0.82);
+dot(px,py,3,gold);
+mark(595,270,"r/a",ink);
+mark(374,35,"aP′",ink);
+meter("半径",s,2,"a",gold);
+meter("球内概率",100*probability,2,"%",aqua);

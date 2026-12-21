@@ -1,0 +1,41 @@
+为什么浓度因子一乘就加指数？
+增大稀释倍数
+用几何示意稀释因子，蓝边、青绿面和金色小块依次对应一、二、三级。q 到二时，每条尺寸都缩成原来的一半。每多乘一个二分之一，指数就多减一，面积剩四分之一，体积剩八分之一。
+===画面===
+const q=1+2*t
+const f=1/q
+const x=178
+const y=239
+const a=224*f
+const b=142*f
+const dx=80*f
+const dy=48*f
+const sx=x+dx
+const sy=y-dy
+dash(x,y,x+80,y-48,muted,1.5)
+dash(x+224,y,x+304,y-48,muted,1.5)
+dash(x,y-142,x+80,y-190,muted,1.5)
+dash(x+224,y-142,x+304,y-190,muted,1.5)
+dash(x+80,y-48,x+304,y-48,muted,1.5)
+dash(x+80,y-190,x+304,y-190,muted,1.5)
+dash(x+304,y-48,x+304,y-190,muted,1.5)
+frame(x,y-142,224,142,muted,1.5,0.65)
+for(let i=0;i<48;i++){
+const d=i/47
+line(x+a*d,y-b,x+a*d+dx,y-b-dy,gold,2,0.48)
+line(x+a,y-b*d,x+a+dx,y-b*d-dy,gold,2,0.48)
+}
+box(x,y-b,a,b,aqua,0.34)
+frame(x,y-b,a,b,aqua,2)
+line(sx,sy-b,sx+a,sy-b,gold,2)
+line(sx+a,sy-b,sx+a,sy,gold,2)
+line(x,y-b,sx,sy-b,gold,2)
+line(x+a,y-b,sx+a,sy-b,gold,2)
+line(x+a,y,sx+a,sy,gold,2)
+line(x,y,x+a,y,blue,4)
+mark(x+a/2,263,"q⁻¹",blue)
+mark(130,y-b/2,"q⁻²",aqua)
+mark(516,55,"q⁻³",gold)
+line(485,55,sx+a-7,sy-b-8,gold,1.5)
+meter("稀释倍数",q,2,"倍",blue)
+meter("三级速率比",pow(f,3),3,"",gold)

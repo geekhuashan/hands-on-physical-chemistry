@@ -1,0 +1,34 @@
+同一份分压怎么有两种算法？
+改变液相配比
+示意中灰框的高度是总压p。蓝框取液相份额xᵢ作宽，乘修正蒸气压这个高度。金框改用总压作高，要围出同样的面积，宽就得是yᵢ。蓝宽从两成增到八成时，两框算出的分压都从24升到96千帕。
+===画面===
+const x=lerp(0.2,0.8,t)
+const p=100
+const q=120
+const part=x*q
+const y=part/p
+const left=76
+const base=234
+const w=480
+const scale=1.4
+const xb=left+w*x
+const yg=left+w*y
+const top=base-p*scale
+const high=base-q*scale
+frame(left,top,w,p*scale,muted,2)
+box(left,high,w*x,q*scale,blue,0.16)
+box(left,top,w*y,p*scale,gold,0.18)
+frame(left,high,w*x,q*scale,blue,3)
+frame(left,top,w*y,p*scale,gold,3)
+dash(xb,high,xb,base+25,blue,2)
+dash(yg,top,yg,base+25,gold,2)
+line(left,base+13,xb,base+13,blue,2)
+line(left,base+25,yg,base+25,gold,2)
+line(566,top,566,base,muted,2)
+line(560,top,572,top,muted,2)
+line(560,base,572,base,muted,2)
+mark(left+w*x/2,high-17,"xᵢ",blue)
+mark(left+w*y/2,base+42,"yᵢ",gold)
+mark(590,(top+base)/2,"p",muted)
+meter("液相份额",100*x,1,"%",blue)
+meter("组分分压",part,1,"kPa",gold)

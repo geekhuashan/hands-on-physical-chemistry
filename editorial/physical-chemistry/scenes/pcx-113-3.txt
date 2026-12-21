@@ -1,0 +1,33 @@
+手上的力怎么从斜坡上读？
+向外拉夹子
+温度固定在三百开尔文，内能近似不变。金点随端距增大沿自由能曲线右移。金色横段和竖段示意切线上的端距增量和自由能增量，两者用竖段除以横段，得到维持当前端距所需的外拉力。
+===画面===
+const L = 8 + 24*t
+const T = 300
+const coef = 3*1.38e-23*T/2000
+const x = 84+12*L
+const y = 234-0.108*L*L
+const run = 3
+const rise = 0.216*L*run
+const labelY = min(214,y-rise/2)
+arrow(84,234,593,234,muted,1.5)
+arrow(84,234,84,33,muted,1.5)
+mark(608,234,"L",muted)
+mark(57,35,"F",muted)
+mark(66,251,"0",muted)
+dash(84,y,x,y,faint,2)
+dash(x,y,x,234,muted,1,0.65)
+for(let i=0;i<40;i++){
+const a = i
+const b = i+1
+line(84+12*a,234-0.108*a*a,84+12*b,234-0.108*b*b,blue,3)
+}
+line(x-56,y+0.018*L*56,x+84,y-0.018*L*84,gold,2.5)
+arrow(x,y,x+12*run,y,gold,2)
+arrow(x+12*run,y,x+12*run,y-rise,gold,2)
+dot(x,y,5,gold)
+mark(x+24,y+26,"dL",ink)
+dash(x+12*run+5,y-rise/2,x+115,labelY,muted,1)
+mark(x+137,labelY,"dF",ink)
+meter("端距",L,1,"nm",blue)
+meter("外拉力",2*coef*L*1e21,3,"pN",gold)

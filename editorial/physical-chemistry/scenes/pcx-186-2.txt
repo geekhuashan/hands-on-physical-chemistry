@@ -1,0 +1,31 @@
+每摩尔的差怎样变成总量？
+按原配比加量
+示意中，蓝片和青片每摩尔分别多出 200 和 100 焦耳，片高就按这两个差值画。两种组分各从 0.50 加到 1.00 摩尔，宽度一起翻倍。每片的面积对应 nᵢ 乘括号里的差，两片相加就从 150 到 300 焦耳。
+===画面===
+const amount=0.50+0.50*t
+const width=210*amount
+const middle=320
+const left=middle-width
+const right=middle+width
+const base=214
+line(74,base,566,base,muted,2)
+frame(110,106,210,108,blue,1,2)
+frame(320,160,210,54,aqua,1,2)
+box(left,106,width,108,blue,0.36)
+box(middle,160,width,54,aqua,0.42)
+line(left,106,middle,106,blue,3)
+line(left,106,left,base,blue,2)
+line(middle,106,middle,base,ink,2)
+line(middle,160,right,160,aqua,3)
+line(right,160,right,base,aqua,2)
+dash(left,base,left,245,muted,1)
+dash(middle,base,middle,245,muted,1)
+dash(right,base,right,245,muted,1)
+arrow(middle-4,240,left+4,240,blue,2)
+arrow(middle+4,240,right-4,240,aqua,2)
+mark(86,158,"Δμ₁",blue)
+mark(554,185,"Δμ₂",aqua)
+mark((left+middle)/2,267,"n₁",blue)
+mark((middle+right)/2,267,"n₂",aqua)
+meter("各组分量",amount,2,"mol",blue)
+meter("超额值",amount*(200+100),0,"J",gold)

@@ -1,0 +1,37 @@
+连留两次七成有多大？
+推进冷却时间
+青色面积表示剩余温差。头5分钟只缩宽，到第5分钟留下七成，对应42开尔文。后5分钟宽度固定，高度再留七成，最终青色面积占原方格的0.49，对应29.4开尔文。
+===画面===
+const minutes=10*t
+const rate=-log(0.70)/5
+const across=exp(-rate*min(5,minutes))
+const down=exp(-rate*max(0,minutes-5))
+const side=210
+const left=215
+const top=46
+const right=left+side*across
+const bottom=top+side*down
+box(left,top,side,side,faint,0.48)
+box(left,top,right-left,side,blue,0.24)
+box(left,top,right-left,bottom-top,aqua,0.69)
+for(let i=1;i<10;i++){
+const offset=21*i
+line(left+offset,top,left+offset,top+side,muted,1,0.43)
+line(left,top+offset,left+side,top+offset,muted,1,0.43)
+}
+frame(left,top,side,side,ink,2)
+line(right,top,right,top+side,blue,3)
+line(left,bottom,right,bottom,aqua,3)
+dash(right,top,right,29,blue,1)
+dash(left,bottom,192,bottom,aqua,1)
+if(right<415){
+arrow(427,29,right,29,blue,2)
+}
+if(bottom<246){
+arrow(192,258,192,bottom,aqua,2)
+}
+mark(468,146,"θ₀",ink)
+mark(320,27,"宽",blue)
+mark(158,146,"高",aqua)
+meter("经过时间",minutes,1,"min",blue)
+meter("模型温差",60*across*down,1,"K",blue)

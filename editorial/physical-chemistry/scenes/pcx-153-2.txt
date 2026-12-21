@@ -1,0 +1,27 @@
+除以体积，糖怎么分？
+增加液体体积
+从液面往下每0.0250升划一片，青色是最上面的一整片，杯底可有不足一片的余量。液体体积翻倍时，糖量保持不变，混匀后的浓度减半，每整片的糖量也随之减半。
+===画面===
+const V=0.1000+0.1000*t;
+const h=720*V;
+const top=252-h;
+const c=0.0600/V;
+box(185,top,270,h,blue,0.12)
+box(185,top,270,18,aqua,0.28)
+line(185,45,185,252,ink,3)
+line(455,45,455,252,ink,3)
+line(185,252,455,252,ink,3)
+line(185,top,455,top,blue,3)
+for(let i=1;i<8;i++){
+const y=top+18*i;
+if(y<252){
+line(185,y,455,y,muted,1,0.55)
+}
+}
+line(475,top,490,top,aqua,2)
+line(490,top,490,top+18,aqua,2)
+line(475,top+18,490,top+18,aqua,2)
+mark(525,top+9,"ΔV",aqua)
+mark(130,160,"V₂",blue)
+meter("浓度",c,3,"mol/L",blue)
+meter("每片糖量",c*0.0250,4,"mol",aqua)

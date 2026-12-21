@@ -1,0 +1,73 @@
+板边分压翻倍，净化能快多少？
+分压1→2帕
+分压100→200帕
+罩下净化|淡蓝雾线拐进罩口，剖面里亮起的是被占住的板面位点，亮得越多反应越快。|r=r_{\max}\theta_A
+空位收支|金点下落示意撞向板面，青箭头向上示意脱附，两股流量近似相等时就能算出覆盖率。|\theta_A=\frac{K_Ap_A}{1+K_Ap_A}
+沿线读数|沿虚线比较起点和金点的高度，同样把分压翻倍，曲线越平，速率增加得越少。|r=\frac{r_{\max}K_Ap_A}{1+K_Ap_A}
+假设板温固定，吸附与脱附近似平衡，右图横轴按对数排布，低压到二帕时每平方米每秒约处理三点三三微摩尔。
+烟罩与催化板
+分压与速率
+提高板边分压
+===画面===
+const progress=ease(t,0,0.93), p0=k==0?1:100, p=p0*(1+progress), coverage=0.1*p/(1+0.1*p), initialCoverage=0.1*p0/(1+0.1*p0);
+const axisX=369, axisY=250, graphWidth=226, graphHeight=193, logSpan=log(220);
+const startX=axisX+graphWidth*log(p0)/logSpan, currentX=axisX+graphWidth*log(p)/logSpan, startY=axisY-graphHeight*initialCoverage, currentY=axisY-graphHeight*coverage;
+box(20,18,274,264,faint,0.15,16);
+box(348,18,272,264,faint,0.15,16);
+box(126,27,72,28,blue,0.14,3);
+line(126,27,126,55,muted,2);
+line(198,27,198,55,muted,2);
+line(126,55,53,89,muted,3);
+line(198,55,271,89,muted,3);
+line(53,89,271,89,blue,4);
+line(53,89,53,230,muted,2,0.85);
+line(271,89,271,230,muted,2,0.85);
+line(53,230,271,230,muted,2,0.55);
+for(let i=0;i<18;i++){
+const a=i/18, b=(i+1)/18, sway=6*sin(5*t);
+line(77+47*a*a+sway*a,133-52*a,77+47*b*b+sway*b,133-52*b,blue,2,0.5);
+line(99+44*a*a+sway*a,128-49*a,99+44*b*b+sway*b,128-49*b,aqua,1.5,0.4);
+}
+box(64,205,196,18,blue,0.24,3);
+frame(64,205,196,18,blue,1.5,0.9,3);
+line(69,218,255,218,blue,1,0.55);
+for(let i=0;i<20;i++){
+const siteX=76+19*(i%10), siteY=191-15*floor(i/10), rank=(7*i)%20, occupied=clip(20*coverage-rank), wasOccupied=clip(20*initialCoverage-rank);
+ring(siteX,siteY,6.1,muted,1.2,0.85);
+ring(siteX,siteY,7.2,aqua,1,0.65*wasOccupied);
+dot(siteX,siteY,4.6,gold,occupied);
+}
+for(let i=0;i<24;i++){
+const visible=k==0?clip(3+3*progress-i):clip(12+12*progress-i), cycle=t*(0.8+0.025*i)+i*0.618, phase=cycle-floor(cycle);
+const particleX=115+(i*29)%141+3*sin(phase*pi), particleY=99+63*phase;
+dot(particleX,particleY,2.8,gold,visible*sin(pi*phase));
+}
+arrow(243,106,243,148,gold,2,0.73);
+arrow(83,164,83,135,aqua,2,0.68);
+arrow(78,242,78,264,aqua,2,0.48+0.45*coverage);
+arrow(162,242,162,264,aqua,2,0.48+0.45*coverage);
+arrow(246,242,246,264,aqua,2,0.48+0.45*coverage);
+for(let i=1;i<4;i++){
+const gridY=axisY-graphHeight*i/4;
+line(axisX,gridY,600,gridY,faint,1,0.55);
+}
+arrow(axisX,axisY,605,axisY,muted,1.6);
+arrow(axisX,axisY,axisX,40,muted,1.6);
+dash(axisX,axisY-graphHeight,600,axisY-graphHeight,violet,1.4,0.75);
+mark(365,29,"r",ink);
+mark(604,266,"p_A",ink);
+for(let i=0;i<56;i++){
+const a=i/56, b=(i+1)/56, ka=0.1*exp(logSpan*a), kb=0.1*exp(logSpan*b);
+line(axisX+graphWidth*a,axisY-graphHeight*ka/(1+ka),axisX+graphWidth*b,axisY-graphHeight*kb/(1+kb),blue,2.6,0.78);
+const ha=log(p0*(1+progress*a)), hb=log(p0*(1+progress*b)), pa=0.1*exp(ha), pb=0.1*exp(hb);
+line(axisX+graphWidth*ha/logSpan,axisY-graphHeight*pa/(1+pa),axisX+graphWidth*hb/logSpan,axisY-graphHeight*pb/(1+pb),gold,3.2);
+}
+dash(startX,startY,startX,axisY,aqua,1,0.65);
+dash(axisX,startY,startX,startY,aqua,1,0.65);
+dash(axisX,currentY,currentX,currentY,gold,1,0.65);
+dash(currentX,currentY,currentX,axisY,gold,1,0.7);
+line(currentX,startY,currentX,currentY,gold,2,0.9);
+dot(startX,startY,3.4,aqua);
+dot(currentX,currentY,3.8,gold);
+meter("板边分压",p,2,"Pa",blue);
+meter("反应速率",20*coverage,2,"μmol/(m²·s)",gold);

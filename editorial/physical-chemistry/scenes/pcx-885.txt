@@ -1,0 +1,72 @@
+电荷错开一样多，吸力也一样吗？
+原场强梯度
+梯度减半
+靠近梳齿|看纸片向梳齿缓慢移近，蓝色负电荷与红色正电荷逐渐错开，两侧数量始终相等。|p=\alpha\mathcal E
+能量下坡|右侧亮点随纸片沿曲线向右下方移动，每个位置都已完成极化，越靠近能量越低。|U_{\min}=-\frac{\alpha\mathcal E^2}{2}
+读出拉力|金色切线显示当地坡度，终点两档场强相同，原梯度拉力四十纳牛，减半后为二十纳牛。|F_x=\alpha\mathcal E\frac{d\mathcal E}{dx}
+假设极化率为正文的二乘十的负二十次方，终点场强十万牛顿每库仑，纸片尺寸与电荷错位均为放大示意。
+负梳齿与纸片
+最低能量曲线
+纸片移近梳齿
+===画面===
+const u=ease(t,0,0.9),g=k===0?20000000:10000000;
+const xm=-1+u,E=100000+g*xm*0.001,F=2e-20*E*g;
+const py=226-36*u,s=5+6*E/100000;
+const gx=380+212*u/1.2,gy=75+1e-8*E*E;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(48,42,212,27,blue,1,9);
+frame(48,42,212,27,ink,1.5,0.7,9);
+for(let i=0;i<10;i++){
+const tx=58+19*i;
+box(tx,63,10,45,blue,1,4);
+line(tx+2,84,tx+8,84,ink,1.5);
+}
+for(let i=0;i<4;i++){
+const ax=77+50*i;
+arrow(ax,157,ax,119,aqua,2,0.45);
+arrow(ax,192,ax,166,aqua,2,0.25);
+}
+dash(39,226,282,226,muted,1,0.6);
+frame(70,211,174,30,muted,1,0.45,4);
+box(70,py-15,174,30,ink,0.13,4);
+frame(70,py-15,174,30,ink,2,0.9,4);
+line(79,py+11,231,py+11,muted,1,0.7);
+for(let i=0;i<6;i++){
+const cx=86+28*i;
+line(cx,py-s,cx,py+s,muted,1,0.6);
+dot(cx,py-s,4.5,red);
+line(cx-2.5,py-s,cx+2.5,py-s,ink,1);
+line(cx,py-s-2.5,cx,py-s+2.5,ink,1);
+dot(cx,py+s,4.5,blue);
+line(cx-2.5,py+s,cx+2.5,py+s,ink,1);
+}
+arrow(269,py+8,269,py+8-F*1e9*1.4,gold,3);
+arrow(46,244,46,197,muted,2);
+mark(44,263,"x",muted);
+line(370,75,605,75,muted,1.5);
+arrow(380,254,380,35,muted,2);
+arrow(366,75,606,75,muted,2);
+mark(606,56,"x",muted);
+mark(365,38,"U",muted);
+for(let i=0;i<4;i++){
+const yy=115+40*i;
+dash(381,yy,603,yy,faint,1,0.5);
+}
+for(let i=0;i<60;i++){
+const q0=i/60,q1=(i+1)/60;
+const e0=100000+g*(-1+1.2*q0)*0.001,e1=100000+g*(-1+1.2*q1)*0.001;
+line(380+212*q0,75+1e-8*e0*e0,380+212*q1,75+1e-8*e1*e1,blue,2.5,0.55);
+const h0=min(q0,u/1.2),h1=min(q1,u/1.2);
+const eh0=100000+g*(-1+1.2*h0)*0.001,eh1=100000+g*(-1+1.2*h1)*0.001;
+line(380+212*h0,75+1e-8*eh0*eh0,380+212*h1,75+1e-8*eh1*eh1,aqua,3);
+}
+const initialE=100000-g*0.001,slope=2e-8*E*g*0.001*1.2/212;
+ring(380,75+1e-8*initialE*initialE,5,muted,2);
+dash(gx,76,gx,gy,muted,1,0.65);
+dash(381,gy,gx,gy,muted,1,0.65);
+line(gx-25,gy-25*slope,gx+25,gy+25*slope,gold,2.5);
+dot(gx,gy,5,gold);
+arrow(gx,gy+19,gx+27,gy+19,aqua,2);
+meter("场强",E/1000,1,"kN/C",blue);
+meter("电拉力",F*1e9,1,"nN",gold);

@@ -1,0 +1,32 @@
+白边什么时候不再退？
+靠近饱和
+示意中，蓝箭头表示晶面放出离子，长度固定。琥珀箭头表示离子回到晶面，随活度积a₊a₋增大而伸长。读到溶度积的百分之百时，两支箭头一样长，出去多少就回来多少，白边便停住了。
+===画面===
+const fraction = lerp(0.55, 1, t)
+const ratio = fraction * fraction
+const product = 0.000025 * ratio
+const edge = 252 - 30 * t
+const phase = 3 * t - floor(3 * t)
+const outward = 72 + 158 * phase
+const inward = 230 - 158 * phase
+frame(36, 32, 568, 236, muted, 2, 0.7, 22)
+box(39, 61, 562, 204, aqua, 0.10, 18)
+line(52, 63, 588, 63, aqua, 2, 0.55)
+box(59, 84, edge - 59, 159, muted, 0.15, 12)
+frame(59, 84, edge - 59, 159, muted, 2, 0.7, 12)
+for(let i=0;i<7;i++){
+const y = 98 + 21 * i
+line(71, y + 4, edge - 14, y, muted, 1, 0.35)
+}
+dash(252, 84, 252, 243, muted, 1, 0.7)
+line(edge, 95, edge, 232, ink, 3, 0.8)
+arrow(edge + 28, 104, edge + 258, 104, blue, 4)
+arrow(edge + 258, 218, edge + 258 - 230 * ratio, 218, gold, 4)
+ring(edge + outward, 136, 9, blue, 2)
+oval(edge + outward + 24, 136, 11, 8, violet, 0.45)
+ring(edge + inward, 186, 9, blue, 2)
+oval(edge + inward + 24, 186, 11, 8, violet, 0.45)
+mark(543, 136, "+", blue)
+mark(543, 186, "−", violet)
+meter("活度积", product, 7, "1", gold)
+meter("饱和比例", 100 * ratio, 1, "%", violet)

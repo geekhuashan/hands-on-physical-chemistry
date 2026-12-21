@@ -1,0 +1,30 @@
+耗掉的氧气为什么要除以三？
+增加耗氧量
+上方蓝带表示耗氧量，两道刻线把它分成等长的三段。下方蓝线演示三段如何折到同一截上，金线量出一段所代表的反应进度。耗掉三毫摩尔氧气时，每段对应一毫摩尔。
+===画面===
+const oxygen=3+3*t
+const xi=oxygen/3
+const width=87*xi
+const x=57
+const angle=pi*(0.65+0.35*t)
+const middle=x+width+width*cos(angle)
+const depth=0.42*width*sin(angle)
+const y=146
+box(x,69,3*width,20,blue,0.78,3)
+frame(x,69,3*width,20,blue,2,3)
+line(x+width,67,x+width,91,ink,2)
+line(x+2*width,67,x+2*width,91,ink,2)
+mark(x+1.5*width,43,"O₂",blue)
+dash(x,94,x,220,muted,1)
+dash(x+width,94,x+width,220,muted,1)
+line(x,y,x+width,y,blue,5)
+line(x+width,y,middle,y+depth,blue,5,0.8)
+line(middle,y+depth,x+width,y+2*depth,blue,5,0.6)
+dot(x+width,y,4,ink)
+dot(middle,y+depth,4,ink)
+line(x,227,x+width,227,gold,5)
+line(x,220,x,234,gold,2)
+line(x+width,220,x+width,234,gold,2)
+mark(x+width/2,260,"ξ",ink)
+meter("耗氧量",oxygen/1000,5,"mol",blue)
+meter("反应进度",xi/1000,5,"mol",gold)

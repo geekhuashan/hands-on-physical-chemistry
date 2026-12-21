@@ -1,0 +1,37 @@
+小苏打加倍，谁先用完？
+增加小苏打
+每一列上下各取同样多，能配对的格子涂成青绿。小苏打从1.26克加到2.52克时，紫排从15.0伸到30.0毫摩尔，蓝排仍是25.0。金线在较短那排的末端停住，这就是min选出的ξₘₐₓ，线外的紫段还剩5.0毫摩尔。
+===画面===
+const acid=25
+const base=15+15*t
+const extent=min(acid,base)
+const x0=96
+const acidX=x0+16*acid
+const baseX=x0+16*base
+const stopX=x0+16*extent
+box(x0,84,acidX-x0,48,blue,0.25,5)
+box(x0,168,baseX-x0,48,violet,0.25,5)
+box(x0,84,stopX-x0,48,aqua,0.56,5)
+box(x0,168,stopX-x0,48,aqua,0.56,5)
+frame(x0,84,acidX-x0,48,blue,2,1,5)
+frame(x0,168,baseX-x0,48,violet,2,1,5)
+for(let i=1;i<6;i++){
+const x=x0+80*i
+line(x,85,x,131,blue,1,0.65)
+if(x<baseX){
+line(x,169,x,215,violet,1,0.65)
+}
+}
+for(let i=0;i<6;i++){
+const left=x0+80*i
+if(left<stopX){
+const pin=(left+min(left+80,stopX))/2
+line(pin,132,pin,168,aqua,2)
+}
+}
+line(stopX,62,stopX,238,gold,3)
+mark(59,108,"a",blue)
+mark(59,192,"b",violet)
+mark(stopX,258,"ξₘₐₓ",gold)
+meter("碳酸氢根",base,1,"mmol",blue)
+meter("最大进度",extent,1,"mmol",blue)

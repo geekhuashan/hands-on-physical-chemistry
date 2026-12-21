@@ -1,0 +1,75 @@
+同样放大十倍，甜度会改变答案吗？
+原配方十倍
+浓配方十倍
+看液面|左侧容器接入同配方饮料，虚线保留最初液面，切换后浓配方的液面明显更低。|V(\lambda\mathbf n)=\lambda V(\mathbf n)
+取小步|右侧亮点随液面沿直线前进，琥珀小三角把新增体积除以倍数小步，读出斜率。|\frac{dV}{d\lambda}=V(\mathbf n)=\sum_i n_i\bar V_i
+到十倍|亮点停在十倍位置，两配方分别约得十一点零九升和四点六八升，区别来自组成。|V_{10}=\frac{10(18n_w+342n_s)}{1000\rho}
+示意保持同温同压与均匀液相，两态分别将五十比一、十四比一配方同比放大，假设密度为1.12、1.27克每毫升，原配方终读11.09升。
+配方接液桶
+体积随倍数
+逐渐加入同配方
+===画面===
+const u=ease(t,0,0.9), lam=1+9*u;
+const nw=k===0?50:14, rho=k===0?1.12:1.27;
+const base=(18*nw+342)/(1000*rho), vol=lam*base;
+const hue=k===0?blue:violet, height=vol/12*184, level=264-height;
+const gx=374, gy=261, sx=21, sy=17;
+const px=gx+sx*lam, py=gy-sy*vol, initial=264-base/12*184;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+for(let i=0;i<5;i++){
+const yy=261-i*51;
+line(374,yy,608,yy,faint,1,0.5);
+}
+for(let i=0;i<5;i++){
+const xx=374+i*52.5;
+line(xx,45,xx,261,faint,1,0.5);
+}
+box(71,level,198,height,hue,0.32,3);
+oval(170,264,99,9,hue,0.22);
+oval(170,level,99,9,hue,0.65);
+line(70,70,70,264,ink,3);
+line(270,70,270,264,ink,3);
+for(let i=0;i<24;i++){
+const a=pi*i/24,b=pi*(i+1)/24;
+line(170+100*cos(a),264+9*sin(a),170+100*cos(b),264+9*sin(b),ink,3);
+}
+oval(170,70,100,11,faint,0.25);
+ring(59,40,7,muted,2);
+line(66,40,112,40,muted,8);
+line(112,40,112,60,muted,8);
+line(66,40,112,40,ink,2);
+line(112,40,112,60,ink,2);
+if(t<0.9){
+line(112,62,112,level-3,hue,5,0.8);
+const dropY=65+(level-70)*(t*23-floor(t*23));
+dot(112,dropY,3,aqua,0.9);
+}
+for(let i=0;i<7;i++){
+const yy=264-i*28;
+line(251,yy,267,yy,muted,1.5,0.8);
+}
+dash(76,initial,263,initial,ink,1.5,0.65);
+line(77,level,263,level,aqua,2);
+arrow(43,247,43,max(88,level+12),gold,3);
+dot(270,level,4,gold);
+arrow(374,261,611,261,muted,2);
+arrow(374,261,374,33,muted,2);
+mark(606,280,"\u03bb",ink);
+mark(359,35,"V",ink);
+line(374,261,584,261-170*(1242/1120),blue,2,0.3);
+line(374,261,584,261-170*(594/1270),violet,2,0.3);
+line(374,261,395,261-sy*base,hue,3,0.5);
+line(395,261-sy*base,px,py,hue,4);
+ring(395,261-sy*base,4,ink,1.5,0.8);
+dash(px,py,px,261,gold,1.5,0.65);
+dash(374,py,px,py,gold,1.5,0.65);
+const step=0.7, qx=px-sx*step, qy=py+sy*base*step;
+line(qx,qy,px,qy,gold,2);
+line(px,qy,px,py,gold,2);
+line(qx,qy,px,py,aqua,3);
+dot(qx,qy,3,aqua);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.35);
+meter("放大倍数",lam,2,"倍",gold);
+meter("总体积",vol,2,"L",hue);

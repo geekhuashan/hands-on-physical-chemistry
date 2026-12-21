@@ -1,0 +1,32 @@
+把核按住后，哪几项还在？
+挪动两颗核
+蓝色云是电子分布示意，电子的动能、核对电子的吸引和电子间排斥都归 Ĥₑ。底下的 R 从65拉到85皮米，红箭头随核间斥力减弱而缩短，Vₙₙ 也下降。固定每一格求电子态时，先把核动能 T̂ₙ 留到松手后。
+===画面===
+const R=65+20*t
+const d=4*R
+const l=320-d/2
+const r=320+d/2
+const V=230.7/R
+const a=58*pow(65/R,2)
+oval(320,133,d/2+69,63,blue,0.09)
+oval(l+23,133,85,53,blue,0.11)
+oval(r-23,133,85,53,blue,0.11)
+oval(l+38,133,65,37,blue,0.14)
+oval(r-38,133,65,37,blue,0.14)
+oval(320,133,d*0.31,25,aqua,0.16)
+line(l,133,r,133,muted,1,0.42)
+ring(l,133,15,gold,2,0.65)
+ring(r,133,15,gold,2,0.65)
+dot(l,133,9,ink)
+dot(r,133,9,ink)
+arrow(l-19,133,l-19-a,133,red,3)
+arrow(r+19,133,r+19+a,133,red,3)
+dash(l,154,l,230,muted,1)
+dash(r,154,r,230,muted,1)
+arrow(302,225,l,225,muted,2)
+arrow(338,225,r,225,muted,2)
+mark(320,226,"R",ink)
+mark(320,48,"Ĥₑ",blue)
+mark(528,96,"Vₙₙ",red)
+meter("核间距",R,0,"pm",blue)
+meter("核排斥能",V,2,"aJ",red)

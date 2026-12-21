@@ -1,0 +1,34 @@
+再抬同样一截，为什么补热更少？
+增大当前体积
+蓝色气柱越长，当前体积V越大，右端青色薄层始终代表同样的dV。气体和水保持300开尔文，V从1升增到4升，nRT/V就降到约四分之一的原压强。压强乘同一个dV，水补的热也降到原来的四分之一。
+===画面===
+const V = 1 + 3*t
+const dV = 0.010
+const nRT = 0.040*8.314*300
+const p = nRT/V
+const q = p*dV
+const x = 122 + 100*V
+const edge = x + 100*dV
+box(62,144,516,103,aqua,0.12,16)
+line(62,154,62,231,blue,2,0.5)
+line(62,231,78,247,blue,2,0.5)
+line(78,247,562,247,blue,2,0.5)
+line(562,247,578,231,blue,2,0.5)
+line(578,231,578,154,blue,2,0.5)
+box(122,92,x-122,76,blue,0.23)
+box(x,92,edge-x,76,aqua,0.9)
+line(118,88,118,172,ink,4)
+line(118,88,559,88,ink,3)
+line(118,172,559,172,ink,3)
+box(edge,92,10,76,ink,0.9,2)
+line(edge+10,130,556,130,muted,4,0.6)
+line(128,98,x-5,98,blue,2,0.6)
+dash(122,78,122,65,muted,1)
+dash(x,78,x,65,muted,1)
+line(122,69,x,69,blue,2)
+mark((122+x)/2,46,"V",ink)
+line(x,160,x+21,192,aqua,1.5)
+mark(x+30,210,"dV",ink)
+arrow((122+x)/2,182+60*q,(122+x)/2,177,gold,3)
+meter("当前压强",p,1,"kPa",blue)
+meter("小步补热",q,2,"J",gold)

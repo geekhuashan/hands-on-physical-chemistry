@@ -1,0 +1,33 @@
+浓度降了，张力怎么升？
+拉大膜面
+青箭头向左表示浓度Γ降低，金箭头向上表示张力γ升高。蓝线斜率为负，浓度越低，张力越高。图中单面扩张弹性E恒为20毫牛每米，面积比初始值大5％时，张力约升0.98毫牛每米。
+===画面===
+const ratio=1.01+0.04*t;
+const concentration=1/ratio;
+const gain=20*log(ratio);
+const x0=535;
+const y0=228;
+const sx=7300;
+const sy=138;
+const x=x0+sx*(concentration-1);
+const y=y0-sy*gain;
+arrow(101,251,575,251,muted,2);
+arrow(101,251,101,46,muted,2);
+dash(101,y0,x0,y0,faint,1.5);
+dash(x,y,x,251,muted,1.2);
+dash(101,y,x,y,muted,1.2);
+for(let i=0;i<36;i++){
+const c1=0.946+0.054*i/36;
+const c2=0.946+0.054*(i+1)/36;
+line(x0+sx*(c1-1),y0+sy*20*log(c1),x0+sx*(c2-1),y0+sy*20*log(c2),blue,3);
+}
+arrow(x0,y0,x,y0,aqua,3);
+arrow(x,y0,x,y,gold,3);
+ring(x0,y0,5,blue,2);
+dot(x,y,5,gold);
+mark(596,251,"Γ",ink);
+mark(100,28,"γ",ink);
+mark((x+x0)/2,274,"ΔΓ",aqua);
+mark(x-27,(y+y0)/2,"Δγ",ink);
+meter("相对浓度",100*concentration,1,"%",aqua);
+meter("张力增量",gain,2,"mN/m",gold);

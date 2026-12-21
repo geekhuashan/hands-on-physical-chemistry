@@ -1,0 +1,32 @@
+氢刚到一半时氘在哪儿？
+增大氘的能垒
+示意中，两枚滑块共用一条衰减刻度，越往右剩得越少。蓝块停在氢刚剩一半的时刻。能垒差为零时两块齐头，差转正后 k_H/k_D 大于 1，青块就落在半高线左边。同过这么久，氘还剩一半以上。
+===画面===
+const rt=8.314*298
+const gap=2000*t
+const ratio=exp(gap/rt)
+const start=86
+const half=493
+const dx=start+(half-start)/ratio
+const remain=exp(-log(2)/ratio)
+box(75,101,487,108,faint,0.58,20)
+frame(75,101,487,108,muted,2,1,20)
+line(start,101,start,209,muted,2)
+line(76,155,561,155,muted,1,0.55)
+dash(half,88,half,224,gold,2)
+for(let i=1;i<8;i++){
+const x=start+(half-start)*i/8
+line(x,151,x,159,muted,1,0.65)
+}
+line(start,128,half,128,blue,2,0.35)
+line(start,183,dx,183,aqua,2,0.4)
+box(half-16,116,33,24,blue,1,6)
+box(dx-16,171,33,24,aqua,1,6)
+line(half,118,half,138,ink,2)
+line(dx,173,dx,193,ink,2)
+arrow(526,128,548,128,muted,2)
+mark(half,66,"½",gold)
+mark(half-36,76,"H",blue)
+mark(dx,236,"D",aqua)
+meter("氢氘速率比",ratio,2,"1",blue)
+meter("氘剩余",100*remain,1,"%",aqua)

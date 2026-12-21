@@ -1,0 +1,26 @@
+概率减半，为何多一比特？
+缩小保留区域
+把长方形看成由等可能结果铺成，蓝色区域所占的份额是pᵢ，底部箭头也表示这个份额。蓝边依次移过两条虚线，保留概率从一降到二分之一，再降到四分之一。每减半一次，信息量就增加一比特。
+===画面===
+const s=2*t;
+const p=pow(2,-s);
+const x=80+480*p;
+frame(80,85,480,140,muted,2);
+box(80,85,480*p,140,blue,0.22);
+for(let i=0;i<16;i++){
+const xx=95+30*i;
+line(xx,90,xx,220,faint,1);
+}
+for(let i=0;i<4;i++){
+const yy=102.5+35*i;
+line(85,yy,555,yy,faint,1);
+}
+dash(320,65,320,242,muted,2);
+dash(200,65,200,242,muted,2);
+line(x,85,x,225,blue,4);
+arrow(80,247,x,247,blue,3);
+mark(320,42,"½",muted);
+mark(200,42,"¼",muted);
+mark(80+240*p,273,"pᵢ",blue);
+meter("保留概率",p,3,"",blue);
+meter("信息量",s,2,"比特",gold);

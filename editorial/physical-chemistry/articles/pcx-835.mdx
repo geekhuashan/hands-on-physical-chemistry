@@ -1,0 +1,105 @@
+---
+title: "房间缩一半，最低能量竟翻四倍？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-835"
+summary: "游戏里的小屋缩窄一半，角色只是少了活动空间。量子粒子的理想势箱还会改变最低允许能量。"
+tags: ["生活里的物理化学"]
+---
+
+手指把两条磁条夹出一条窄道，轻推其中一条，玻璃珠仍停在原处。屏幕上换成电子，两道墙也只挪右边那道，代表最低能量的金点却往上蹿。
+
+两次比较用的是同一种粒子和同一个状态编号。把滑杆停在一纳米，记住金点的高度，再猜箱长减半时，能量会跳到原来的几倍。
+
+<Experiment name="pcx-835" revision="dfd85d5d454a45f3" />
+
+滑杆改箱长，按钮在基态$n=1$和激发态$n=2$之间切换。选定编号后，盯住蓝线贴着零线的两个端点，再看右图金点怎样向左上方走。半波数没变，能量却升了，原因就藏在同样的起伏占了多宽。
+
+## 墙脚为什么钉在零线上
+
+把两条磁条当作位置刻度。质量为$m$的粒子只沿$x$轴活动，左墙在$0$，右墙在$L$，位置和箱长都用米计。箱内势能取零，箱外完全不可达。给箱外恒为零的波函数接上箱内那一段，墙脚便有了条件。
+
+$$
+\psi(0)=\psi(L)=0
+$$
+
+<StepFigure name="pcx-835-1" revision="3fa416345db74282" />
+
+$\psi(x)$是波函数，正负都允许。把它取模平方才得到概率密度，单位是每米。截一小段，拿密度乘上段长，就近似得到在这段找到粒子的概率。一条非零水平线看似能把概率均摊，却接不上两个零端点。
+
+## 一拱只能占多宽
+
+端点钉住之后，中间还能画出许多曲线。要挑出定态，得知道曲线每走一步该往哪边弯。沿蓝线放两根相邻的切线，用斜率之差除以间距，间距缩到零便得到二阶导数$\psi''$。箱内定态薛定谔方程把这个量同波函数和能量连起来。
+
+$$
+\psi''+k^2\psi=0,\qquad E=\frac{\hbar^2k^2}{2m}
+$$
+
+<StepFigure name="pcx-835-2" revision="0d24eb74cb0bce70" />
+
+$k$是波数，动画写作$q$，单位为每米。移项后，$\psi''$与$\psi$符号相反，正拱向下弯，负拱向上弯。$\hbar=h/(2\pi)$，$h$是普朗克常数，单位为焦耳秒。箱内势能为零，$E$就是动能，以焦耳计。正弦和余弦求两次导数，都等于自身乘上$-k^2$，于是箱内的解可以写成
+
+$$
+\psi(x)=A\sin(kx)+B\cos(kx)
+$$
+
+<small className="pc-formula-note">一条从零起步，一条从峰顶起步，各自调好份量，再把同一位置的高度相加。</small>
+
+$A$、$B$控制两种波形各占多少。左端正弦为零、余弦为一，代进去便得$B=0$。剩下的正弦还得在右端落到零，不能把半个拱随意截断。
+
+$$
+\sin(kL)=0\quad\Longrightarrow\quad kL=n\pi,\qquad n=1,2,3,\ldots
+$$
+
+<StepFigure name="pcx-835-3" revision="aba715021be9727c" />
+
+$kx$是相位，每跨过$\pi$就走完一个半波。零能量时，$\psi''=0$，波形是直线，两头都为零就只能全为零。负编号只让正弦整体变号，代表同一状态，所以从正整数数起。要定下振幅，把每个窄条里的概率相加，条宽趋零，面积就必须恰好为一。整数个半波上，正弦平方的平均值为$1/2$，因此振幅平方取$2/L$。
+
+$$
+\int_0^L|\psi_n(x)|^2\,dx=1,\qquad \psi_n(x)=\sqrt{\frac{2}{L}}\sin\frac{n\pi x}{L}
+$$
+
+<small className="pc-formula-note">沿两墙之间把波形的高度逐点平方，再调原波形的高矮，让平方后的小条面积加起来正好是一。</small>
+
+## 横着挤一半，读数涨多少
+
+右墙选出了$k=n\pi/L$。要把波形的宽窄换成金点的高度，就把它代入动能式，再展开$\hbar$，约掉$\pi^2$。
+
+$$
+E_n=\frac{\hbar^2}{2m}\left(\frac{n\pi}{L}\right)^2=\frac{n^2h^2}{8mL^2}
+$$
+
+<StepFigure name="pcx-835-4" revision="5a0762a90821425b" />
+
+$n=1$的能量最低，叫基态。固定编号，箱长减半，波数翻倍，动能随波数的平方变成四倍。拿基态电子核算，质量取$9.11\times10^{-31}$千克，$h$取$6.626\times10^{-34}$焦耳秒，箱长取 1.00 纳米，也就是$10^{-9}$米。
+
+$$
+E_1=\frac{(6.626\times10^{-34})^2}{8(9.11\times10^{-31})(10^{-9})^2}\ \mathrm{J}\approx6.02\times10^{-20}\ \mathrm{J}
+$$
+
+<small className="pc-formula-note">把一纳米换成米再平方，和电子质量及八相乘，用普朗克常数的平方除以这一整份。</small>
+
+分子的单位是焦耳秒的平方，除以千克和平方米，恰好剩下焦耳。滑到 0.500 纳米，分母里的长度平方只剩四分之一。
+
+$$
+E'_1=4E_1\approx2.41\times10^{-19}\ \mathrm{J}
+$$
+
+<StepFigure name="pcx-835-5" revision="c83448b085433620" />
+
+<figure className="pc-model not-prose"><fieldset><legend>一维势箱变宽到几倍</legend><div className="pc-choices"><label><input name="pc-H9-6" className="pc-choice-0" type="radio" value="0" defaultChecked />1 倍</label><label><input name="pc-H9-6" className="pc-choice-1" type="radio" value="1" />2 倍</label><label><input name="pc-H9-6" className="pc-choice-2" type="radio" value="2" />3 倍</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">基态能量相对初值 <strong>100 %</strong></span><span className="pc-now pc-now-1">基态能量相对初值 <strong>25 %</strong></span><span className="pc-now pc-now-2">基态能量相对初值 <strong>11.11 %</strong></span></div><div className="pc-row pc-row-0"><span>1 倍</span><span><b style={{width:"100.000%"}} /></span><span>100 %</span></div><div className="pc-row pc-row-1"><span>2 倍</span><span><b style={{width:"25.000%"}} /></span><span>25 %</span></div><div className="pc-row pc-row-2"><span>3 倍</span><span><b style={{width:"11.110%"}} /></span><span>11.11 %</span></div><figcaption>只改变一维无限深势箱的宽度，粒子质量不变。基态能量与宽度的平方成反比。</figcaption></figure>
+
+## 推的是墙，比的是哪一级
+
+若把一纳米的$n=2$和半纳米的$n=1$相比，编号和长度同时减半，能量恰好相等。滑杆逐个比较同编号定态。实际推墙时，外界会做功，推法还可能让电子进入多个定态的叠加。换成真实材料的有限势垒，电子波函数会伸进墙里，反平方关系也可能偏离。
+
+把磁条推到半程，玻璃珠仍贴着桌面原来的小划痕。屏上的蓝拱却得把右脚挪到新墙脚。用两根手指比一下它的新宽度，金点那一跳就有了来处。
+
+<small>生活里的物理化学　·　835　·　[知识树 · 无限深势箱的边界量子化](/topics/physical-chemistry#s-H9.6)</small>
+
+<details>
+<summary>对照课本　·　胡英《物理化学》第六版下册，§H9.6「势箱中粒子的平动」，第 373–377 页</summary>
+
+一维无限深势箱先给定长度 l 和质量 m，再用两端波函数为零选出离散量子数，以归一条件确定振幅，得到正弦驻波和与 n 平方成正比的能级。节点随量子数增加，零点能来自边界限制。三维长方箱的波函数分解为三个方向之积，能量相加，立方箱则可能出现简并。末尾选学段撤去无限高箱壁的理想化，讨论有限势垒内波幅衰减、低于垒高仍能透射及扫描隧道显微镜的应用。
+
+</details>

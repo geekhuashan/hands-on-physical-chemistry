@@ -1,0 +1,30 @@
+小三角缩了，斜率为什么没变？
+缩小倍数步长
+琥珀色横边是Δλ，蓝色竖边是ΔV。横边从2缩到0.5时，两条边都变成原来的四分之一，因为两个端点始终在同一条直线上。竖边除以横边，再从升换成毫升，仍约是1109。
+===画面===
+const serving=1242/1.12
+const step=lerp(2,0.5,t)
+const x0=76
+const y0=244
+const x1=x0+2*114
+const y1=y0-2*serving*0.04
+const x2=x1+step*114
+const y2=y1-step*serving*0.04
+dash(x0,y1,x1,y1,faint,2)
+dash(x1,y1,x1,y0,muted,1)
+dash(x0,y2,x2,y2,muted,1,0.55)
+dash(x2,y1,x2,y0,faint,2)
+arrow(x0,y0,594,y0,muted,2)
+arrow(x0,y0,x0,34,muted,2)
+line(x0,y0,566,y0-(566-x0)/114*serving*0.04,ink,3)
+line(x1,y1,x2,y1,gold,5)
+line(x2,y1,x2,y2,blue,5)
+dot(x1,y1,5,ink)
+dot(x2,y2,6,blue)
+mark(605,260,"λ",muted)
+mark(52,47,"V",muted)
+mark(x1,263,"2",muted)
+mark((x1+x2)/2,183,"Δλ",gold)
+mark(x2+33,(y1+y2)/2,"ΔV",blue)
+meter("倍数步长",step,2,"",gold)
+meter("体积增量",step*serving/1000,2,"L",blue)

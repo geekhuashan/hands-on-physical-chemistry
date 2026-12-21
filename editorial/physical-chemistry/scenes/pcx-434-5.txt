@@ -1,0 +1,28 @@
+酸再稀十倍，表针走多远？
+降低右杯活度
+金色表针从−59.2毫伏扫到−118.3毫伏，走过的角度约等于从零到起点那一段。分母里的活度再除以十，Q就从100变成10000。因为10000是100的平方，ln Q翻倍，负读数的大小也翻倍。
+===画面===
+const a=pow(10,-1-t)
+const q=1/(a*a)
+const mv=-1000*8.314*298.15*log(q)/(2*96485)
+const theta=-0.55+2.0*mv/120
+const mid=-1.55
+oval(320,151,233,119,faint,0.52)
+arc(320,218,150,-2.55,-0.55,muted,3)
+for(let i=0;i<13;i++){
+const angle=-2.55+i/6
+const length=i==0?18:i==6?18:i==12?18:9
+line(320+(150-length)*cos(angle),218+(150-length)*sin(angle),320+150*cos(angle),218+150*sin(angle),muted,2)
+}
+const start=-0.55+2*(-1000*8.314*298.15*log(100)/(2*96485))/120
+dash(320+43*cos(start),218+43*sin(start),320+126*cos(start),218+126*sin(start),muted,2)
+arc(320,218,103,start,-0.55,blue,4,0.65)
+arc(320,218,113,theta,start,gold,4,t)
+line(320,218,320+127*cos(theta),218+127*sin(theta),gold,5)
+dot(320,218,10,ink)
+dot(320,218,4,gold)
+mark(169,114,"−",ink)
+mark(477,114,"0",ink)
+mark(320,251,"φ",ink)
+meter("右杯活度",a,3,"",aqua)
+meter("电压读数",mv,1,"mV",gold)

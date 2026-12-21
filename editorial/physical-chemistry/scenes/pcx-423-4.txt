@@ -1,0 +1,34 @@
+温度一样，热为何掉头？
+改变电压斜率
+电池一直维持在298 K，n取1。两侧箭头表示每摩尔反应的可逆热。s为−0.20毫伏每开尔文时，红箭头朝外，约放出5750焦耳。s过零转正后，青绿箭头朝内，nFT固定，热量就随s翻号。
+===画面===
+const s=0.20*(2*t-1)
+const q=96485*298*s/1000
+const strength=abs(s)/0.20
+const reach=154*strength
+const flow=s<0?red:aqua
+frame(231,49,178,202,muted,2,24)
+box(258,93,124,116,blue,0.12,12)
+frame(258,93,124,116,ink,3,12)
+box(278,79,22,14,ink,1,3)
+box(340,79,22,14,ink,1,3)
+line(279,112,279,190,blue,3)
+line(361,112,361,190,blue,3)
+line(296,116,296,186,blue,2,0.45)
+line(344,116,344,186,blue,2,0.45)
+line(320,115,320,187,muted,2,0.55)
+mark(320,68,"T",ink)
+dash(65,151,253,151,faint,1)
+dash(387,151,575,151,faint,1)
+if(s<0){
+arrow(250,151,250-reach,151,flow,5,strength)
+arrow(390,151,390+reach,151,flow,5,strength)
+}else{
+if(s>0){
+arrow(250-reach,151,250,151,flow,5,strength)
+arrow(390+reach,151,390,151,flow,5,strength)
+}
+}
+mark(320,228,"q",ink)
+meter("电压斜率",s,2,"mV/K",violet)
+meter("可逆热",q/1000,2,"kJ/mol",flow)

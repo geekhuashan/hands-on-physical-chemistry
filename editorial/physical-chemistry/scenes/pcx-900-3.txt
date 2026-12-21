@@ -1,0 +1,29 @@
+平方怎样还原成峰的位置？
+升高气体温度
+把2J＋1当成正方形的边长，这是几何示意。底边拆成灰色的1和蓝色的2J，面积便是式中的2/a。温度从300升到600开尔文，面积翻倍，边长只乘√2。读出边长后减去1，再除以2，就得到连续峰位。
+===画面===
+const T=lerp(300,600,t);
+const a=14.388/T;
+const s=sqrt(2/a);
+const J=(s-1)/2;
+const side=19*s;
+const left=320-side/2;
+const right=320+side/2;
+const top=238-side;
+box(left,top,side,side,blue,0.13);
+box(left,top,19,side,muted,0.18);
+box(left,219,side,19,muted,0.12);
+frame(left,top,side,side,blue,3);
+line(left+19,top,left+19,238,muted,2);
+line(left,219,right,219,muted,2);
+dash(left,244,left,270,muted,1);
+dash(left+19,244,left+19,270,muted,1);
+dash(right,244,right,270,muted,1);
+line(left,262,left+19,262,muted,3);
+line(left+19,262,right,262,blue,3);
+mark(left+9.5,284,"1",muted);
+mark((left+19+right)/2,284,"2J",blue);
+mark(330,(top+219)/2,"2/a",ink);
+arrow(right+25,238,right+25,top,gold,3);
+meter("温度",T,0,"K",gold);
+meter("连续峰位",J,2,"",aqua);

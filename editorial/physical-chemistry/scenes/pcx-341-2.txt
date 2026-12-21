@@ -1,0 +1,34 @@
+权重少了，自由能怎么升了？
+合并重复权重
+温度固定在300 K，两个独立分子的带标签权重各为8。金盘面积表示单分子当前权重，面积减半时两份权重的乘积从64降到16。取自然对数再乘负的热能尺度，自由能随之升高。
+===画面===
+const q=8-4*t;
+const kb=1.380649;
+const energy=-2*kb*0.3*log(q);
+const initial=-2*kb*0.3*log(8);
+const y=65-90*energy;
+const y0=65-90*initial;
+const r=43*sqrt(q/8);
+line(535,263,535,40,muted,2);
+arrow(535,70,535,40,muted,2);
+mark(569,45,"Aᵣ",ink);
+dash(68,y0,535,y0,muted,1);
+dash(68,y,535,y,gold,1);
+for(let i=0;i<2;i++){
+const x=205+180*i;
+ring(x,y0,43,blue,2,0.6);
+oval(x,y,r,r,gold,0.65);
+ring(x,y,r,ink,2);
+line(x-20,y,x+20,y,ink,1,0.5);
+line(x,y-20,x,y+20,ink,1,0.5);
+dot(x,y,3,ink);
+}
+line(205+r,y,385-r,y,ink,2);
+mark(295,y-24,"×",ink);
+if(y<y0){
+arrow(482,y0,482,y,red,min(3,(y0-y)/4));
+}
+mark(107,63,"qᵣ",gold);
+mark(107,95,"8",blue);
+meter("单分子权重",q,2,"",gold);
+meter("转动自由能",energy,3,"10⁻²¹ J",red);

@@ -1,0 +1,37 @@
+射线转斜，多走的路怎么变？
+增大掠射角
+以（200）为例，青尺d始终垂直跨过层隙。掠射角θ增大时，两截金线一起变长，每截都是青尺在相应射线方向上的投影。θ约为22.3度时，两截合起来等于一波长0.154纳米。
+===画面===
+const d = 0.405/2
+const wavelength = 0.154
+const peak = asin(wavelength/(2*d))
+const angle = peak+(t-0.5)*pi/10
+const s = sin(angle)
+const c = cos(angle)
+const gap = 69
+const y = 193
+const upper = y-gap
+const footX = gap*s*c
+const footY = y-gap*s*s
+line(63,upper,577,upper,blue,2)
+line(63,y,577,y,blue,2)
+for(let i=0;i<15;i++){
+dot(68+36*i,upper,3,blue,0.65)
+dot(68+36*i,y,3,blue,0.65)
+}
+dash(320-178*c,upper-178*s,320,upper,muted,2)
+dash(320,upper,320+178*c,upper-178*s,muted,2)
+arrow(320-230*c,y-230*s,320,y,ink,2)
+arrow(320,y,320+230*c,y-230*s,ink,2)
+line(320,upper,320,y,aqua,3)
+dash(320,upper,320-footX,footY,muted,1.5)
+dash(320,upper,320+footX,footY,muted,1.5)
+line(320-footX,footY,320,y,gold,5)
+line(320,y,320+footX,footY,gold,5)
+dot(320,upper,5,blue)
+dot(320,y,5,blue)
+arc(320,y,136,2*pi-angle,2*pi,muted,2)
+mark(473,213,"θ",ink)
+mark(283,147,"d",aqua)
+meter("掠射角",angle*180/pi,1,"°",blue)
+meter("两段路差",2*d*s,3,"nm",gold)

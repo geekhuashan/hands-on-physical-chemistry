@@ -1,0 +1,31 @@
+两种旧键的拆价怎么加？
+逐项计入拆价
+青绿氢球和紫色氯球依次分开，示意拆键的两笔账。琥珀点先沿蓝箭头走过436千焦，再沿紫箭头走过243千焦。每种旧键各有一摩尔，乘上各自的Dⱼ再相加，原子盘的焓就比反应物高约679千焦。
+===画面===
+const hPart = min(1, 2*t)
+const clPart = max(0, 2*t-1)
+const energy = 436*hPart+243*clPart
+const x0 = 98
+const x1 = x0+0.68*436
+const x2 = x0+0.68*679
+const now = x0+0.68*energy
+const hGap = 16+47*hPart
+const clGap = 20+47*clPart
+oval(215,148,112,18,faint,0.65)
+oval(471,148,115,18,faint,0.65)
+line(127,151,303,151,aqua,2,0.45)
+line(380,151,562,151,violet,2,0.45)
+dot(215-hGap,111,16,aqua)
+dot(215+hGap,111,16,aqua)
+dot(471-clGap,107,20,violet)
+dot(471+clGap,107,20,violet)
+dash(x0,190,x0,251,muted,1)
+dash(x1,190,x1,251,muted,1)
+dash(x2,190,x2,251,muted,1)
+arrow(x0,209,x1,209,blue,3)
+arrow(x1,209,x2,209,violet,3)
+dot(now,209,7,gold)
+mark(x0,269,"Hᵣ",ink)
+mark(x2,269,"Hₐ",ink)
+meter("已计旧键",hPart+clPart,2,"mol",blue)
+meter("已计拆焓",energy,0,"kJ",gold)

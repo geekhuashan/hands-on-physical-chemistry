@@ -1,0 +1,28 @@
+一千瓦每秒送进多少能量？
+延长通电时间
+沿灰色横轴每走一秒，蓝线就升高1000焦耳。蓝色折线框出第一秒的横步和升高量。拖到半秒，金点只爬了这段高度的一半，读到500焦耳。P一直相同，所以累计输入E等于P乘通电时间t。
+===画面===
+const s=4*t
+const x=90+120*s
+const y=244-46*s
+arrow(90,244,606,244,muted,2)
+arrow(90,244,90,35,muted,2)
+for(let i=0;i<4;i++){
+const u=210+120*i
+const v=198-46*i
+dash(u,244,u,v,faint,1)
+dash(90,v,u,v,faint,1)
+line(u,244,u,251,muted,1)
+line(83,v,90,v,muted,1)
+}
+line(90,244,210,244,blue,3)
+line(210,244,210,198,blue,3)
+line(90,244,570,60,blue,2,0.35)
+line(90,244,x,y,blue,4)
+dash(x,y,x,244,muted,1)
+dot(x,y,6,gold)
+mark(65,47,"E",ink)
+mark(604,269,"τ",ink)
+mark(239,222,"ΔE",blue)
+meter("通电时间",s,3,"s",gold)
+meter("累计输入",1000*s,1,"J",blue)

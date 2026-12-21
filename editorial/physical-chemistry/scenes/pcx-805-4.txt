@@ -1,0 +1,35 @@
+吹风缩短的是哪一段等待？
+增大换热系数
+两只钟每圈都代表12000秒。蓝色气流箭头变长时，右钟的外部估时从10800秒降到3600秒。土豆细条的长度仍为三厘米，左钟的内部估时保持5400秒。
+===画面===
+const h=10+20*t;
+const ti=0.03*0.03*3600000/0.6;
+const to=0.03*3600000/h;
+const ai=-pi/2+2*pi*ti/12000;
+const ao=-pi/2+2*pi*to/12000;
+frame(91,57,294,74,ink,2,1,8);
+box(95,61,285,66,gold,0.23,5);
+line(385,57,385,131,gold,5);
+arrow(125,94,350,94,gold,4);
+arrow(393,94,433+3*h,94,blue,4);
+for(let i=0;i<2;i++){
+const y=58+i*70;
+arrow(487-20*t,y,551+20*t,y,blue,2,0.55);
+}
+line(104,148,380,148,muted,1);
+line(104,142,104,154,muted,1);
+line(380,142,380,154,muted,1);
+ring(218,224,44,gold,2);
+ring(473,224,44,blue,2);
+for(let i=0;i<12;i++){
+const a=-pi/2+i*pi/6;
+line(218+38*cos(a),224+38*sin(a),218+43*cos(a),224+43*sin(a),muted,1);
+line(473+38*cos(a),224+38*sin(a),473+43*cos(a),224+43*sin(a),muted,1);
+}
+arrow(218,224,218+32*cos(ai),224+32*sin(ai),gold,3);
+arrow(473,224,473+32*cos(ao),224+32*sin(ao),blue,3);
+mark(242,173,"L",ink);
+mark(143,225,"τᵢ",gold);
+mark(548,225,"τₒ",blue);
+meter("内部估时",ti,0,"s",gold);
+meter("外部估时",to,0,"s",blue);

@@ -1,0 +1,32 @@
+推短和拉长一样远，哪边更费劲？
+增大推拉距离
+假设a为10¹⁰每米，Dₑ为4×10⁻¹⁹焦耳。蓝点和金点离谷底一样远，分别对应负x和正x。距离拉到9×10⁻¹¹米时，压短侧的e⁻ᵃˣ涨到约2.46，拉长侧降到约0.41。两边与1的差再平方，蓝点就升得更高。
+===画面===
+const q=lerp(0.10,0.90,t)
+const compression=pow(1-exp(q),2)
+const extension=pow(1-exp(0-q),2)
+const origin=244
+const bottom=242
+const scale=140
+const height=65
+line(48,bottom,602,bottom,muted)
+line(origin,264,origin,29,muted)
+dash(48,bottom-height,597,bottom-height,muted,1)
+mark(606,bottom-17,"x",ink)
+mark(origin+19,35,"V",ink)
+mark(568,bottom-height-18,"Dₑ",ink)
+for(let i=0;i<88;i++){
+const u=lerp(-1,2.5,i/88)
+const w=lerp(-1,2.5,(i+1)/88)
+line(origin+scale*u,bottom-height*pow(1-exp(0-u),2),origin+scale*w,bottom-height*pow(1-exp(0-w),2),ink,2.5)
+}
+const left=origin-scale*q
+const right=origin+scale*q
+dash(left,bottom,left,bottom-height*compression,blue,1.5)
+dash(right,bottom,right,bottom-height*extension,gold,1.5)
+line(left,bottom+15,origin,bottom+15,blue,3)
+line(origin,bottom+15,right,bottom+15,gold,3)
+dot(left,bottom-height*compression,5,blue)
+dot(right,bottom-height*extension,5,gold)
+meter("压短势能",4*compression,2,"10⁻¹⁹ J",blue)
+meter("拉长势能",4*extension,2,"10⁻¹⁹ J",gold)

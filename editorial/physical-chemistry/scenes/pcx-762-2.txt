@@ -1,0 +1,39 @@
+流速乘时间，怎么变成体积？
+推进排液时间
+示意图把每段时间排出的乳清接成等厚的薄片。左端蓝框圈出的截面积A始终一样，金色薄片叠出的总厚度ut随时间增加。路长取1厘米，时间从10秒到20秒，厚度翻倍，体积Aut也从0.5微升增到1微升。
+===画面===
+const seconds = 20*t
+const speed = 5e-8
+const thickness = speed*seconds
+const volume = 0.001*thickness
+const front = 157+389*thickness/1e-6
+line(157,92,188,69,blue,2)
+line(188,69,188,157,blue,2)
+line(188,157,157,180,blue,2)
+line(157,180,157,92,blue,2)
+if(front>157){
+box(157,92,front-157,88,gold,0.23)
+for(let i=0;i<23;i++){
+const offset = 31*i/23
+line(157+offset,92-23*i/23,front+offset,92-23*i/23,gold,1.2,0.37)
+}
+for(let i=0;i<10;i++){
+const x = 157+38.9*(i+1)
+if(x<front){
+line(x,92,x,180,gold,1,0.78)
+line(x,92,x+31,69,gold,1,0.78)
+}
+}
+line(front,92,front+31,69,gold,3)
+line(front+31,69,front+31,157,gold,3)
+line(front+31,157,front,180,gold,3)
+line(front,180,front,92,gold,3)
+line(157,227,front,227,gold,2)
+}
+line(157,217,157,237,muted,2)
+line(front,217,front,237,gold,2)
+line(112,133,144,133,blue,2)
+mark(91,133,"A",blue)
+mark((157+front)/2,256,"ut",ink)
+meter("经过时间",seconds,1,"s",blue)
+meter("排液体积",volume*1e9,2,"µL",gold)

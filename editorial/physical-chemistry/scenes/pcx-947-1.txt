@@ -1,0 +1,31 @@
+盖子受力一样，为什么越抬越费功？
+抬高方盖
+在100千帕外压下，十厘米见方的蓝盖始终要用1000牛顿向上推。琥珀箭头标出Δx，从2.5厘米拉长到10厘米。同样的力沿移动方向推了四倍远，F乘Δx所得的W就从25焦耳增到100焦耳。
+===画面===
+const p = 100
+const A = 0.01
+const dx = lerp(0.025,0.1,t)
+const F = p*1000*A
+const W = F*dx
+const y = 240-115*dx/0.1
+box(130,y,310,240-y,aqua,0.18)
+line(130,114,130,240,muted,2)
+line(440,114,440,240,muted,2)
+line(130,240,440,240,ink,2)
+dash(130,240,520,240,muted,1)
+dash(440,y,520,y,muted,1)
+line(130,y,440,y,blue,6)
+line(130,y,167,y-19,blue,2)
+line(167,y-19,477,y-19,blue,2)
+line(477,y-19,440,y,blue,2)
+for(let i=0;i<5;i++){
+const x = 175+57*i
+arrow(x,y-74,x,y-21,blue,3)
+}
+mark(116,y-61,"p",ink)
+arrow(285,y+36,285,y+6,aqua,3)
+mark(307,y+24,"F",ink)
+arrow(520,239,520,y,gold,3)
+mark(555,(y+240)/2,"Δx",ink)
+meter("盖上推力",F,0,"N",blue)
+meter("对外做功",W,1,"J",gold)

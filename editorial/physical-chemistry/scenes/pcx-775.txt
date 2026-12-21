@@ -1,0 +1,76 @@
+袋里多留些负电，氯会少多少？
+固定负电15
+固定负电21
+隔膜分盐|沿袋膜内外看，蓝色钠离子逐渐增多，青色氯离子逐渐减少，每个平衡点的浓度乘积都相同。|c_+c_-=c_s^2
+电荷对账|看右图两点间的竖线，上端是钠，下端是氯，两者的浓度差刚好抵住袋内紫色长链的固定负电。|c_+-c_-=C_f
+算出两根|把氯写成钠减去固定负电并代入乘积式，取正根得到钠，再减去固定负电就得到青点的氯读数。|c_\pm=(\sqrt{C_f^2+4c_s^2}\pm C_f)/2
+示意假设袋内体积固定且溶液足够稀，逐步增加长链负电并读取各步平衡值，外液为10毫摩尔每升时，主算例的袋内氯降到5毫摩尔每升。
+盐水中的膜袋
+袋内离子浓度
+增加长链负电
+===画面===
+const cs=10, limit=k===0?15:21, u=ease(t,0,0.92), cf=limit*u;
+const root=sqrt(cf*cf+4*cs*cs), sodium=(root+cf)/2, chloride=(root-cf)/2;
+const gx=376, gy=251, sx=9.35, sy=7.15, px=gx+sx*cf, py=gy-sy*sodium, my=gy-sy*chloride;
+box(29,68,255,198,blue,0.06,16);
+box(30,104,253,159,blue,0.12,14);
+line(31,104,282,104,aqua,1.5,0.62);
+frame(29,68,255,198,muted,2,0.75,16);
+box(91,79,147,171,ink,0.06,22);
+box(93,104,143,144,blue,0.12,19);
+frame(91,79,147,171,ink,2,0.85,22);
+box(145,72,39,12,muted,0.75,4);
+line(148,76,181,76,ink,1,0.65);
+for(let i=0;i<10;i++){
+const y=119+12*i, offset=3*sin(i*2.1);
+line(89,y,94,y,ink,1,0.5);
+line(235,y,240,y,ink,1,0.5);
+dot(48+offset,y,3,blue,0.85);
+dot(70-offset,y+4,3,aqua,0.85);
+dot(254+offset,y+4,3,aqua,0.85);
+dot(273-offset,y,3,blue,0.85);
+}
+for(let i=0;i<25;i++){
+const col=i-5*floor(i/5), row=floor(i/5), x=106+24*col, y=117+17*row, jitter=1.9*sin(i*2.4+7*u);
+dot(x+jitter,y,3.5,blue,clip(sodium-i));
+dot(x+10-jitter,y+7,3.5,aqua,clip(chloride-i));
+}
+for(let i=0;i<21;i++){
+const x=104+5.8*i, y=223+5*sin(i*0.55), nextY=223+5*sin((i+1)*0.55);
+line(x,y,x+5.8,nextY,violet,2,0.6);
+dot(x,y,2.6,violet,clip(cf-i));
+}
+for(let i=1;i<6;i++){
+const y=gy-5*sy*i;
+line(gx,y,600,y,faint,1,0.52);
+}
+for(let i=1;i<5;i++){
+const x=gx+5*sx*i;
+line(x,51,x,gy,faint,1,0.42);
+}
+arrow(gx,gy,605,gy,muted,1.6);
+arrow(gx,gy,gx,43,muted,1.6);
+mark(358,44,"c",ink);
+mark(601,270,"Cf",ink);
+dash(gx,gy-sy*cs,600,gy-sy*cs,muted,1.3,0.85);
+for(let i=0;i<48;i++){
+const a=limit*i/48, b=limit*(i+1)/48, ra=sqrt(a*a+4*cs*cs), rb=sqrt(b*b+4*cs*cs);
+line(gx+sx*a,gy-sy*(ra+a)/2,gx+sx*b,gy-sy*(rb+b)/2,blue,1.6,0.27);
+line(gx+sx*a,gy-sy*(ra-a)/2,gx+sx*b,gy-sy*(rb-b)/2,aqua,1.6,0.27);
+const p=min(a,cf), q=min(b,cf), rp=sqrt(p*p+4*cs*cs), rq=sqrt(q*q+4*cs*cs);
+line(gx+sx*p,gy-sy*(rp+p)/2,gx+sx*q,gy-sy*(rq+q)/2,blue,2.8,0.95);
+line(gx+sx*p,gy-sy*(rp-p)/2,gx+sx*q,gy-sy*(rq-q)/2,aqua,2.8,0.95);
+}
+dash(gx,py,px,py,blue,1,0.55);
+dash(gx,my,px,my,aqua,1,0.55);
+dash(px,my,px,gy,muted,1,0.65);
+line(px,py,px,my,violet,2.3,0.92);
+ring(gx,gy-sy*cs,4,ink,1.3,0.85);
+dot(gx+sx*limit,gy-sy*(sqrt(limit*limit+4*cs*cs)+limit)/2,3.3,blue,0.65);
+dot(gx+sx*limit,gy-sy*(sqrt(limit*limit+4*cs*cs)-limit)/2,3.3,aqua,0.65);
+dot(px,py,4.4,blue);
+dot(px,my,4.4,aqua);
+ring(px,py,6,gold,1.4);
+ring(px,my,6,gold,1.4);
+meter("袋内钠",sodium,1,"mmol/L",blue);
+meter("袋内氯",chloride,1,"mmol/L",aqua);

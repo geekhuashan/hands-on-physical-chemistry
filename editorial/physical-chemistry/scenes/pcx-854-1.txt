@@ -1,0 +1,29 @@
+小格往外挪，波函数怎么变？
+向外移动小格
+蓝色越浓，波函数ψ₁ₛ越大。蓝框标出核处小格，金框标出等大的移动小格。金线量出离核距离，金框从半个玻尔半径移到两个玻尔半径时，波函数随距离增大而指数衰减。
+===画面===
+const a0=0.0529;
+const u=lerp(0.5,2,t);
+const r=a0*u;
+const psi=exp(-u)/sqrt(pi*a0*a0*a0);
+const x=247+55*u;
+for(let i=0;i<72;i++){
+const outer=144-2*i;
+const inner=max(0,outer-2);
+const alpha=1-(1-0.86*exp(-inner/55))/(1-0.86*exp(-outer/55));
+dot(247,150,outer,blue,alpha);
+}
+dot(247,150,144,blue,0.063);
+ring(247,150,55,muted,1,0.35);
+ring(247,150,110,muted,1,0.25);
+dash(247,150,421,150,muted,1,0.65);
+frame(239,142,16,16,blue,2);
+frame(x-8,142,16,16,gold,3);
+dash(247,163,247,193,muted,1);
+dash(x,162,x,193,gold,1);
+arrow(247,187,x,187,gold,2);
+mark((247+x)/2,211,"r",ink);
+dash(x+9,142,437,92,gold,1);
+mark(469,87,"ψ₁ₛ",blue);
+meter("离核距离",r,4,"nm",gold);
+meter("波函数",psi,1,"nm⁻³⁄²",blue);

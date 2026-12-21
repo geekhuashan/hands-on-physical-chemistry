@@ -1,0 +1,32 @@
+一份液体怎么长出两种固体？
+推进凝固前沿
+金色前沿向右推进，青色共晶液逐渐变成蓝色奥氏体和紫色渗碳体。以100克共晶液为例，凝固进度过半时，已有50克变成两相共存的固体，剩下50克仍是液体。条纹宽度仅示意两相交替排列。
+===画面===
+const p=lerp(0,1,t);
+const x=80+480*p;
+frame(80,80,480,140,muted,2);
+box(80,80,480,140,aqua,0.22);
+if(p>0){
+box(80,80,480*p,140,blue,0.65);
+for(let i=0;i<7;i++){
+const y=91+19*i;
+line(80,y,x,y,violet,7);
+}
+}
+line(x,76,x,224,gold,4);
+arrow(105,250,535,250,muted,2);
+mark(320,273,"⇀",ink);
+if(p>0){
+const sx=(80+x)/2;
+mark(sx,46,"γ",blue);
+line(sx,61,sx,78,blue,2);
+mark(46,110,"θ",violet);
+line(61,110,76,110,violet,2);
+}
+if(p<1){
+const lx=(x+560)/2;
+mark(lx,46,"L_E",aqua);
+line(lx,61,lx,78,aqua,2);
+}
+meter("已凝固",100*p,1,"g",blue);
+meter("剩余液体",100*(1-p),1,"g",aqua);

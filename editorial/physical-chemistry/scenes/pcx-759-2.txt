@@ -1,0 +1,29 @@
+多出的零点几条会累积吗？
+改变接通概率
+蓝线画的是示意树中各层的平均路数，从第零层的一条起步，每层再乘一次B。拖动时，p从0.30变到0.40，第十层便从约0.35条变到6.19条。灰虚线是持平的一条，平均增长也不保证每棵树都延续。
+===画面===
+const p=0.30+0.10*t;
+const B=3*p;
+const N=pow(B,10);
+dash(75,235,565,235,muted,1.5);
+dash(565,265,565,45,faint,1);
+line(75,265,575,265,muted,2);
+line(75,265,75,35,muted,2);
+mark(596,265,"n",muted);
+mark(75,18,"N",muted);
+mark(51,235,"1",muted);
+mark(565,286,"10",muted);
+for(let i=0;i<80;i++){
+const n1=10*i/80;
+const n2=10*(i+1)/80;
+const v1=pow(B,n1);
+const v2=pow(B,n2);
+line(75+49*n1,265-30*v1,75+49*n2,265-30*v2,blue,3);
+}
+const y=265-30*N;
+dash(565,y,75,y,gold,1.5,0.7);
+dot(75,235,5,blue);
+dot(565,y,7,gold);
+ring(565,y,12,gold,2,0.5);
+meter("平均新路",B,2,"",blue)
+meter("第十层",N,2,"条",gold)

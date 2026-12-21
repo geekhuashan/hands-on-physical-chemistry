@@ -1,0 +1,40 @@
+第二轮从几毫克开始算？
+推进三轮萃取
+左瓶每轮接触十毫升新油，平衡后旧油移入右侧的杯中。青色圆点的总面积表示水中剩余的香味质量。每轮水中都留下该轮起始量的一半，所以第一轮从八毫克减到四毫克，第二轮从四毫克算起，三轮后剩一毫克。
+===画面===
+const j = min(2,floor(3*t))
+const p = 3*t-j
+const start = 8*pow(0.5,j)
+const a = ease(p,0,0.63)
+const b = ease(p,0.77,0.90)
+const mw = start*(1-a/2)
+const mo = start*a/2
+const x = lerp(135,328+105*j,b)
+const y = lerp(103,43,ease(p,0.69,0.77))+168*ease(p,0.90,1)
+const width = lerp(160,76,b)
+box(55,115,160,122,aqua,0.24)
+line(55,115,215,115,aqua,2)
+line(55,65,55,237,ink,2)
+line(215,65,215,237,ink,2)
+line(55,237,215,237,ink,2)
+mark(135,269,"r",ink)
+for(let i=0;i<8;i++){
+const row = floor(i/4)
+dot(78+38*(i-4*row),150+48*row,8*sqrt(mw/8),aqua)
+}
+for(let i=0;i<3;i++){
+const cx = 328+105*i
+line(cx-40,180,cx-40,237,muted,2)
+line(cx+40,180,cx+40,237,muted,2)
+line(cx-40,237,cx+40,237,muted,2)
+if(i<j){
+box(cx-38,199,76,24,gold,0.28,3)
+oval(cx,211,17*sqrt(4*pow(0.5,i)/4),6*sqrt(4*pow(0.5,i)/4),gold)
+}
+}
+box(x-width/2,y-12,width,24,gold,0.28,3)
+if(mo>0){
+oval(x,y,17*sqrt(mo/4),6*sqrt(mo/4),gold)
+}
+meter("水中质量",mw,2,"mg",blue)
+meter("本轮入油",mo,2,"mg",gold)

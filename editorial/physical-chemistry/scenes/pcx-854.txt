@@ -1,0 +1,79 @@
+同样挪远一格，哪层球壳最可能找到电子？
+等厚球壳
+等体积格
+切面取样|沿洋葱切面的金线向外移动，底色逐渐变暗，越靠核的小块里电子位置的概率密度越高。|\rho=|\psi_{1s}|^2=\frac{e^{-2r/a_0}}{\pi a_0^3}
+合拢成壳|金圈绕核围出一整层，切回方格可单看局部密度，球壳还要把各方向的贡献加起来。|P_r=4\pi r^2\rho
+寻找峰值|看金点与峰位虚线，球壳曲线先升后降，等体积格的曲线从核处一路下降。|\frac{2}{r}-\frac{2}{a_0}=0\Rightarrow r_{\max}=a_0
+左图用洋葱切面示意氢原子基态，假设壳厚为玻尔半径的百分之二，壳中心距核约零点零五二九纳米时，壳内概率约为百分之一点零八。
+洋葱模型
+概率密度
+向外移动取样
+===画面===
+const u=ease(t,0,0.94), s=2.5*u, a=0.0529, cx=150, cy=151, scale=38, r=scale*s;
+const rho=exp(-2*s)/pi, pr=4*s*s*exp(-2*s), value=k==0?pr:rho, shade=k==0?aqua:violet;
+const gx=379, gy=247, dx=88, dy=345, px=gx+dx*s, py=gy-dy*value;
+const peakX=k==0?gx+dx:gx, peakY=gy-dy*(k==0?4*exp(-2):1/pi);
+oval(150,268,79,6,faint,0.34);
+line(150,51,139,30,violet,4,0.62);
+line(151,49,152,24,violet,5,0.85);
+line(155,50,165,33,violet,3,0.62);
+line(149,249,137,262,muted,2,0.72);
+line(152,249,152,265,muted,2,0.92);
+line(155,249,166,261,muted,2,0.72);
+dot(cx,cy,103,violet,0.13);
+for(let j=0;j<48;j++){
+const band=102-2.1*j, opacity=0.021+0.065*exp(-2*band/scale);
+dot(cx,cy,band,blue,opacity);
+}
+ring(cx,cy,103,violet,2.5,0.78);
+for(let j=0;j<8;j++){
+const rim=18+11.6*j;
+ring(cx,cy,rim,violet,1,0.42);
+}
+arc(cx,cy,99,3.5,4.65,ink,1,0.32);
+arc(cx,cy,99,0.33,1.38,violet,2,0.44);
+dash(cx,cy,cx+99,cy,muted,1,0.58);
+if(k==0){
+ring(cx,cy,38,aqua,1.4,0.66);
+if(r>1){
+ring(cx,cy,r,gold,6,0.19);
+ring(cx,cy,r,gold,1.7,0.98);
+}
+}else{
+frame(cx-4,cy-4,8,8,violet,1.4,0.9,1);
+box(cx+r-4,cy-4,8,8,gold,0.22,1);
+frame(cx+r-4,cy-4,8,8,gold,1.5,1,1);
+}
+if(r>11){
+arrow(cx+5,cy,cx+r,cy,gold,1.6,0.93);
+}
+dot(cx,cy,3,ink,0.94);
+dot(cx+r,cy,2.3,gold,1);
+for(let j=0;j<5;j++){
+const tick=gx+44*(j+1), gridY=gy-38*(j+1);
+line(tick,gy,tick,49,faint,1,0.43);
+line(gx,gridY,602,gridY,faint,1,0.43);
+}
+arrow(gx,gy,611,gy,muted,1.5,0.95);
+arrow(gx,gy,gx,39,muted,1.5,0.95);
+mark(361,42,k==0?"Pᵣ":"ρ",ink);
+mark(608,271,"r",ink);
+dash(peakX,peakY,gx,peakY,shade,1,0.52);
+dash(peakX,peakY,peakX,gy,shade,1.1,0.68);
+for(let j=0;j<84;j++){
+const p=2.5*j/84, q=2.5*(j+1)/84, f=k==0?4*p*p*exp(-2*p):exp(-2*p)/pi, g=k==0?4*q*q*exp(-2*q):exp(-2*q)/pi;
+const stop=min(q,max(p,s)), h=k==0?4*stop*stop*exp(-2*stop):exp(-2*stop)/pi;
+line(gx+dx*p,gy-dy*f,gx+dx*q,gy-dy*g,shade,2,0.48);
+if(s>p){
+line(gx+dx*p,gy-dy*f,gx+dx*stop,gy-dy*h,shade,2.7,1);
+}
+}
+ring(peakX,peakY,5,shade,1.6,0.94);
+dash(px,gy,px,py,gold,1.2,0.68);
+if(px>gx+1){
+dash(gx,py,px,py,gold,1,0.42);
+}
+dot(px,py,7,gold,0.2);
+dot(px,py,3.7,gold,1);
+meter("离核距离",a*s,4,"nm",blue);
+meter(k==0?"壳内概率":"局部密度",k==0?2*pr:rho/(a*a*a),2,k==0?"%":"nm⁻³",blue);

@@ -1,0 +1,68 @@
+同样一小股电流要推多少毫伏？
+交换 10 A/m²
+交换 20 A/m²
+静置金属|金属片静在液中，界面两支反向箭头起初等长，表示氧化与还原电流恰好抵消。|j(0)=j_0-j_0=0
+轻推电势|向正方向推高电势，金色箭头伸长，蓝色箭头缩短，两股电流相减后近似随电势偏移等比例增大。|j\simeq j_0F\eta/(RT)
+读出斜率|沿金点的虚线读横向电流与纵向电势之比的倒数，交换电流密度翻倍时，同一横距只需一半竖高。|r_{ct}=RT/(Fj_0)
+假设二百九十八开尔文、单电子反应且表面组成固定，主算例推至零点二五七毫伏，箭长变化作放大示意。
+静置金属片
+电势对电流
+缓慢调高电势
+===画面===
+const exchange=k===0?10:20, thermal=8.314*298/96485, u=ease(t,0,0.94);
+const current=0.10*u, voltage=thermal*current/exchange, scaled=voltage/thermal;
+const ox=exp(scaled/2), redn=exp(-scaled/2), base=k===0?49:69;
+const oxLen=base+3300*(ox-1), redLen=base+3300*(redn-1);
+const x0=384, y0=244, span=211, rise=158, px=x0+span*u, py=y0-rise*u*10/exchange;
+box(20,18,274,264,faint,0.10,18);
+box(348,18,272,264,faint,0.10,18);
+box(48,130,220,117,aqua,0.12,13);
+oval(158,130,110,9,aqua,0.17);
+line(51,130,265,130,aqua,1,0.55);
+line(47,105,47,234,muted,3);
+line(269,105,269,234,muted,3);
+arc(60,234,13,pi/2,pi,muted,3);
+arc(256,234,13,0,pi/2,muted,3);
+line(60,247,256,247,muted,3);
+for(let i=0;i<6;i++){
+const gy=149+15*i;
+line(256-(i%2===0?7:0),gy,265,gy,muted,1,0.65);
+}
+line(114,91,114,64,muted,2);
+line(114,64,164,64,muted,2);
+ring(190,64,26,muted,2);
+arc(190,68,17,3.60,5.83,muted,1,0.7);
+const needle=3.68+1.36*u;
+line(190,68,190+16*cos(needle),68+16*sin(needle),gold,2);
+dot(190,68,2.5,gold);
+box(96,88,35,137,muted,1,5);
+box(100,91,10,129,ink,0.26,3);
+box(121,132,10,89,blue,0.38,3);
+line(131,138,131,218,aqua,2,0.85);
+for(let i=0;i<8;i++){
+const ix=155+28*(i%4), iy=143+83*floor(i/4)+3*sin(i*2);
+ring(ix,iy,3.5,i%2===0?aqua:violet,1.4,0.68);
+}
+dash(135,167,135+base,167,muted,1,0.7);
+dash(135,195,135+base,195,muted,1,0.7);
+arrow(135,167,135+oxLen,167,gold,3);
+arrow(135+redLen,195,135,195,blue,3);
+for(let i=1;i<5;i++){
+const gx=x0+span*i/5, gy=y0-rise*i/5;
+line(gx,69,gx,y0,faint,1,0.45);
+line(x0,gy,595,gy,faint,1,0.45);
+}
+arrow(x0,y0,605,y0,muted,1.5);
+arrow(x0,y0,x0,60,muted,1.5);
+mark(603,264,"j",ink);
+mark(366,66,"η",ink);
+dash(x0,y0,595,y0-rise*(k===0?0.5:1),violet,1.5,0.6);
+line(x0,y0,595,y0-rise*10/exchange,aqua,2,0.42);
+line(x0,y0,px,py,aqua,3,0.95);
+dash(px,y0,px,py,gold,1.5,0.65);
+dash(x0,py,px,py,gold,1.5,0.65);
+dot(x0,y0,3,ink);
+ring(px,py,8,gold,1,0.45);
+dot(px,py,4.5,gold);
+meter("电流密度",current,3,"A/m²",blue);
+meter("超电势",voltage*1000,3,"mV",gold);

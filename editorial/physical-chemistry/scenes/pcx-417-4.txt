@@ -1,0 +1,36 @@
+减去负电势，要跨多远？
+从锌端量到铜端
+灰线上的锌端Eₗ在零点左边，铜端Eᵣ在右边。把金箭头从锌端拖到铜端，先向右走0.76伏到零，再走0.34伏。Eᵣ减Eₗ量的就是从左端到右端的有向间隔，所以E是＋1.10伏。
+===画面===
+const left=100
+const zero=404
+const right=540
+const scanned=1.10*t
+const potential=-0.76+scanned
+const x=left+400*scanned
+arrow(52,152,587,152,muted,2)
+dash(zero,88,zero,242,muted,2,0.7)
+dash(left,152,left,223,muted,2,0.55)
+dash(right,152,right,223,muted,2,0.55)
+line(left,145,left,159,ink,2)
+line(right,145,right,159,ink,2)
+dot(left,152,8,ink)
+dot(right,152,8,red)
+line(left,223,zero,223,blue,3,0.35)
+line(zero,223,right,223,aqua,3,0.45)
+if(x>left){
+arrow(left,111,x,111,gold,4)
+}
+line(left,223,min(x,zero),223,blue,5)
+if(x>zero){
+line(zero,223,x,223,aqua,5)
+}
+line(x,111,x,141,gold,2)
+dot(x,111,7,gold)
+ring(x,152,12,gold,2)
+mark(left,181,"Eₗ",ink)
+mark(zero,260,"0",muted)
+mark(right,181,"Eᵣ",red)
+mark(585,119,"ϕ",muted)
+meter("游标电势",potential,2,"V",gold)
+meter("向右量得",scanned,2,"V",blue)

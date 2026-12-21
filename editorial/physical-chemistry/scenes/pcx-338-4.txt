@@ -1,0 +1,32 @@
+括号里的二分之五从哪来？
+增大每粒空间
+横轴r是每粒体积与λ³之比，纵轴b是熵公式的括号值。灰虚线标出固定的二分之五，由阶乘近似的1和能量项的二分之三相加而成。体积比增大时，蓝色对数段变长，金点随之升高。
+===画面===
+const r=lerp(10,100,t);
+const b=log(r)+2.5;
+const x=105+4.5*r;
+const y=250-27*b;
+const base=250-27*2.5;
+line(90,250,585,250,muted,2);
+line(90,250,90,28,muted,2);
+mark(605,250,"r",ink);
+mark(63,36,"b",ink);
+dash(90,base,570,base,muted,1);
+mark(57,base,"5/2",muted);
+dash(x,250,x,base,muted,1);
+dash(90,y,x,y,faint,1);
+for(let i=0;i<60;i++){
+const r1=1+99*i/60;
+const r2=1+99*(i+1)/60;
+line(105+4.5*r1,250-27*(log(r1)+2.5),105+4.5*r2,250-27*(log(r2)+2.5),blue,2);
+}
+line(x,base,x,y,blue,5,0.65);
+line(x+9,250,x+9,base,gold,4,0.6);
+dot(x,y,7,gold);
+ring(x,y,12,gold,1,0.5);
+line(150,250,150,256,muted,1);
+line(555,250,555,256,muted,1);
+mark(150,275,"10",muted);
+mark(555,275,"100",muted);
+meter("体积比",r,1,"",blue);
+meter("括号值",b,2,"",gold);

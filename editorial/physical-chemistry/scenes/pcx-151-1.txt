@@ -1,0 +1,33 @@
+糖重相同，液面高了怎么算？
+加水稀释
+示意中，蓝杯装的是溶匀后的糖液，金点代表固定的300克蔗糖mᴮ。青色液面从一升刻线升到1.5升，分母V变大，同样的糖分到更多糖液里，每升就从300克降到200克。
+===画面===
+const volume = 1 + 0.5 * t
+const sugar = 300
+const surface = 250 - 116 * volume
+const concentration = sugar / volume
+oval(313,263,190,10,muted,0.12)
+oval(286,252,143,13,blue,0.19)
+box(143,surface,286,119 * volume,blue,0.16)
+oval(286,surface,143,12,aqua,0.50)
+line(143,65,143,250,ink,2)
+line(429,65,429,250,ink,2)
+arc(286,65,1,0,pi,blue,1,0)
+oval(286,65,143,12,blue,0.12)
+line(143,65,429,65,blue,1,0.45)
+line(143,250,429,250,blue,2,0.65)
+for(let i=0;i<24;i++){
+const column = i % 6
+const row = floor(i / 6)
+const x = 168 + 43 * column + 8 * (row - 2 * floor(row / 2))
+const y = surface + (row + 0.7) * (250 - surface) / 4.3
+dot(x,y,4,gold,0.9)
+}
+dash(429,134,485,134,muted,2)
+line(429,surface,516,surface,aqua,2)
+line(429,250,516,250,aqua,2)
+line(516,surface,516,250,aqua,2)
+mark(550,(surface + 250) / 2,"V",aqua)
+mark(106,204,"mᴮ",ink)
+meter("成品体积",volume,2,"L",aqua)
+meter("质量浓度",concentration,1,"g/L",blue)

@@ -1,0 +1,32 @@
+ATP变少，反应商为何变大？
+降低ATP活度
+示意图里，蓝框面积代表aADP与aPᵢ的乘积，宽代表aATP，金色高度就是面积除以宽所得的Q′。ATP活度从0.005降到0.001，面积不变，高度便从0.0005升到0.0025。
+===画面===
+const aATP = 0.005*pow(0.2,t)
+const aADP = 0.0005
+const aPi = 0.005
+const q = aADP*aPi/aATP
+const w = 80000*aATP
+const h = 72000*q
+const x = 320-w/2
+const y = 220-h
+dash(120,184,520,184,muted,1)
+dash(120,184,120,220,muted,1)
+dash(520,184,520,220,muted,1)
+dash(120,220,520,220,muted,1)
+box(x,y,w,h,aqua,0.19)
+for(let i=1;i<5;i++){
+line(x+w*i/5,y,x+w*i/5,220,blue,1,0.45)
+line(x,y+h*i/5,x+w,y+h*i/5,blue,1,0.45)
+}
+frame(x,y,w,h,blue,2)
+line(x-13,y,x-13,220,gold,3)
+line(x-19,y,x-7,y,gold,2)
+line(x-19,220,x-7,220,gold,2)
+line(x,237,x+w,237,blue,2)
+line(x,231,x,243,blue,2)
+line(x+w,231,x+w,243,blue,2)
+mark(x-42,y+h/2,"Q′",ink)
+mark(320,264,"ATP",ink)
+meter("ATP活度",aATP,5,"",blue)
+meter("反应商",q,6,"",gold)

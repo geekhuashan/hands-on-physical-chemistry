@@ -1,0 +1,34 @@
+每秒长的一点怎么攒成厚度？
+延长通电时间
+示意中金色铜层已放大，每一道横缝隔一百秒。外沿的 jᵢ 固定，时间 t 从两百秒拖到六百秒，单位面积收到的电荷变成三倍。每份电荷按同一比例换成铜，同样大的表面上，厚度 hᵢ 也变成三倍。
+===画面===
+const seconds = 200+400*t
+const density = 30
+const charge = density*seconds
+const height = 0.06355*charge/(2*96485*8960)*1000000
+const top = 220-180*height
+box(105,54,399,166,blue,0.09,8)
+line(105,54,105,220,muted,2)
+line(504,54,504,220,muted,2)
+dash(105,54,504,54,blue,2,0.45)
+box(105,220,399,33,muted,0.3)
+frame(105,220,399,33,muted,2)
+for(let i=0;i<12;i++){
+line(112+33*i,248,131+33*i,225,muted,1,0.5)
+}
+box(105,top,399,220-top,gold,0.66)
+line(105,top,504,top,gold,3)
+for(let i=1;i<6;i++){
+const seam = 220-180*(0.06355*density*100*i/(2*96485*8960)*1000000)
+if(seam>top+1){
+line(111,seam,498,seam,ink,1,0.26)
+}
+}
+dash(509,top,547,top,muted,1)
+dash(509,220,547,220,muted,1)
+line(544,top,544,220,gold,2)
+line(539,top,549,top,gold,2)
+line(539,220,549,220,gold,2)
+mark(578,(top+220)/2,"hᵢ",ink)
+meter("面电荷量",charge,0,"C/m²",blue)
+meter("铜层厚度",height,2,"μm",blue)

@@ -1,0 +1,73 @@
+气瓶多测一点能找回多少气量？
+密度0.20 mol/L
+密度0.30 mol/L
+气瓶加气|蓝点随充气增多，表针随压力上升，先用独立测得的气量除以瓶容积得到摩尔密度。|c=\frac{n}{V}
+两点连线|右图把压缩因子减一再除以密度，金点离开首个蓝点，连线的斜率就是第三维里系数。|y=\frac{Z-1}{c}=B+Cc
+气量差额|把连线延到纵轴读出第二维里系数，再算出压缩因子，右侧读数显示理想估算少计的气量。|\Delta n=cV(1-Z)
+假设十升气瓶恒温三百开尔文并忽略更高维里项，密度到零点二零摩尔每升时，理想估算少计零点零三八四摩尔。
+恒温气瓶
+维里直线
+缓慢充气
+===画面===
+const cEnd=k===0?0.20:0.30, c=lerp(0.10,cEnd,t), volume=10, rt=8.314*300;
+const b=-0.100, third=0.0200, z=1+b*c+third*c*c, pressure=rt*c*z, ideal=rt*c;
+const missing=volume*c*(1-z), gaugeAngle=pi+pi*pressure/800, idealAngle=pi+pi*ideal/800;
+const gx=157, gy=83, x0=380, y0=248, xScale=720, yIntercept=218, yScale=20800;
+const startX=x0+0.10*xScale, startY=yIntercept-yScale*third*0.10, px=x0+c*xScale, py=yIntercept-yScale*third*c;
+const reveal=ease(t,0.34,0.66), back=ease(t,0.67,0.96), extrapX=lerp(startX,x0,back), extrapY=lerp(startY,yIntercept,back);
+box(0,0,640,300,ink,0);
+line(321,26,321,274,faint,1,0.55);
+box(99,125,116,144,muted,0.30,29);
+box(105,131,104,132,blue,0.13,25);
+frame(99,125,116,144,muted,2,29);
+frame(105,131,104,132,blue,1,25);
+line(114,257,200,257,muted,2,0.55);
+box(119,268,76,7,muted,0.65,3);
+box(145,108,24,17,muted,0.8,4);
+box(153,92,8,18,muted,0.85,2);
+line(68,118,145,118,muted,7);
+line(68,118,145,118,blue,2,0.8);
+ring(145,118,8,muted,2);
+arrow(69,101,94+34*t,101,aqua,2,0.85);
+oval(gx,gy,49,49,faint,1);
+ring(gx,gy,49,muted,2);
+arc(gx,gy,38,pi,2*pi,muted,2);
+arc(gx,gy,34,gaugeAngle,idealAngle,red,3);
+for(let i=0;i<9;i++){
+const a=pi+pi*i/8;
+line(gx+33*cos(a),gy+33*sin(a),gx+40*cos(a),gy+40*sin(a),muted,2);
+}
+line(gx,gy,gx+41*cos(idealAngle),gy+41*sin(idealAngle),aqua,1.5,0.9);
+line(gx,gy,gx+32*cos(gaugeAngle),gy+32*sin(gaugeAngle),gold,2.5);
+dot(gx,gy,4,gold);
+mark(157,104,"p",ink);
+for(let i=0;i<30;i++){
+const cell=i*17-30*floor(i*17/30), col=cell-5*floor(cell/5), row=floor(cell/5);
+const mx=121+18*col+3*sin(16*t+i*2.4), my=148+19*row+3*cos(19*t+i*1.6);
+const visible=clip(100*c-i);
+ring(mx,my,4.7,blue,1,0.55*visible);
+dot(mx,my,2.65,aqua,0.92*visible);
+}
+for(let i=0;i<7;i++){
+const cxGrid=x0+36*i, cyGrid=yIntercept-20.8*i;
+line(cxGrid,65,cxGrid,y0,faint,1,0.65);
+line(x0,cyGrid,603,cyGrid,faint,1,0.65);
+}
+arrow(x0,y0,607,y0,muted,2);
+arrow(x0,y0,x0,51,muted,2);
+mark(612,268,"c",ink);
+mark(362,48,"y",ink);
+dash(startX,startY,startX,y0,blue,1,0.75);
+dash(px,py,px,y0,gold,1,0.85);
+dash(x0,py,px,py,gold,1,0.45);
+dash(x0,startY,startX,startY,red,1.5,0.75*reveal);
+line(startX,startY,px,py,blue,2.5,0.4+0.6*reveal);
+line(startX,py,px,py,violet,1.5,0.8*reveal);
+line(startX,startY,startX,py,violet,1.5,0.8*reveal);
+dash(extrapX,extrapY,startX,startY,aqua,2.5,back);
+dot(x0,yIntercept,4.5,aqua,back);
+dot(startX,startY,5,blue);
+ring(px,py,9,gold,1,0.55);
+dot(px,py,4.5,gold);
+meter("瓶内压力",pressure,1,"kPa",blue);
+meter("少计气量",missing,4,"mol",gold);

@@ -1,0 +1,32 @@
+为何开方后还要取倒数？
+提高平衡压强
+把根号下的数看成蓝方形的面积，开平方就读出它的边长。左下金方块的边始终是1。750帕时蓝边是2，2000帕时是3。用金边除以蓝边，散开的比例1−α就从二分之一降到三分之一。
+===画面===
+const p = 750+1250*t
+const K = 100
+const p0 = 100000
+const S = 1+4*K*p/p0
+const edge = sqrt(S)
+const single = 1/edge
+const unit = 56
+const x = 221
+const y = 241
+const side = unit*edge
+const top = y-side
+box(x,top,side,side,blue,0.21)
+for(let i=0;i<2;i++){
+const offset = unit*(i+1)
+dash(x+offset,top,x+offset,y,blue,1,0.55)
+dash(x,y-offset,x+side,y-offset,blue,1,0.55)
+}
+frame(x,top,side,side,blue,2)
+box(x,y-unit,unit,unit,gold,0.46)
+frame(x,y-unit,unit,unit,gold,2)
+mark(x+unit/2,y-unit/2,"1",ink)
+mark(x+side/2,top-17,"S",ink)
+line(x,253,x+side,253,blue,2)
+line(x,248,x,258,blue,2)
+line(x+side,248,x+side,258,blue,2)
+mark(x+side/2,273,"√S",ink)
+meter("平衡压强",p,0,"Pa",gold)
+meter("散开比例",100*single,1,"%",blue)

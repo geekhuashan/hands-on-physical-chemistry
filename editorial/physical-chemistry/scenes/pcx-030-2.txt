@@ -1,0 +1,33 @@
+金点靠近原点，斜率去哪儿？
+向稀薄端移动
+用后文300开尔文的模型作示意。金点往左移时，蓝色横段ρ从2.5缩到0.25，金色竖段Z−1缩得更快。竖段除以横段，读出的割线斜率越来越小，割线慢慢贴近水平的灰色切线，B便是零。
+===画面===
+const rho=2.5-2.25*t
+const x=0.040*rho
+const excess=x*x/(1-x)
+const px=90+194*rho
+const py=232-14500*excess
+line(90,232,594,232,muted,2)
+arrow(90,232,90,35,muted,2)
+dash(90,151,575,151,faint,1)
+dash(90,71,575,71,faint,1)
+dash(92,232,575,232,muted,3)
+for(let i=0;i<50;i++){
+const r1=2.5*i/50
+const r2=2.5*(i+1)/50
+const x1=0.040*r1
+const x2=0.040*r2
+line(90+194*r1,232-14500*x1*x1/(1-x1),90+194*r2,232-14500*x2*x2/(1-x2),aqua,2.5)
+}
+line(90,232,px,py,violet,2)
+line(90,244,px,244,blue,2)
+line(90,239,90,249,blue,2)
+line(px,239,px,249,blue,2)
+line(px,232,px,py,gold,3)
+dot(90,232,3,ink)
+dot(px,py,5,gold)
+mark(48,39,"Z−1",ink)
+mark(600,255,"ρ",ink)
+mark((90+px)/2,268,"ρ",blue)
+meter("摩尔密度",rho,2,"摩尔/升",blue)
+meter("割线斜率",excess/rho,4,"升/摩尔",violet)

@@ -1,0 +1,33 @@
+摩尔怎样变成库仑？
+增加入口甲烷
+蓝线把入口摩尔数换成理论电荷，假设甲烷全部氧化。金色小段固定宽0.025摩尔，沿线移动时总升高19297库仑，因为每摩尔对应8F。拖到0.100摩尔，交点就是77188库仑，两把尺便对上了。
+===画面===
+line(75,250,575,250,muted,2)
+line(75,250,75,35,muted,2)
+mark(590,250,"n",muted)
+mark(52,35,"q",muted)
+const n=lerp(0.025,0.125,t);
+const q=8*96485*n;
+const x=75+3800*n;
+const y=250-q/500;
+const x0=75+3800*(n-0.025);
+const y0=250-(q-19297)/500;
+dash(75,95.624,455,95.624,faint,1)
+dash(455,250,455,95.624,faint,1)
+for(let i=0;i<25;i++){
+const a=0.125*i/25;
+const b=0.125*(i+1)/25;
+line(75+3800*a,250-8*96485*a/500,75+3800*b,250-8*96485*b/500,blue,3)
+}
+dash(x0,y0,x,y0,gold,2)
+dash(x,y0,x,y,gold,2)
+line(x0,y0,x,y,gold,5)
+dash(75,y,x,y,muted,1)
+dash(x,250,x,y,muted,1)
+dot(x0,y0,4,gold)
+dot(x,y,7,gold)
+mark((x0+x)/2,y0+25,"Δn",gold)
+mark(x+31,(y+y0)/2,"Δq",gold)
+mark(280,48,"8F",blue)
+meter("入口甲烷",n,3,"mol",blue)
+meter("理论电荷",q,0,"C",gold)

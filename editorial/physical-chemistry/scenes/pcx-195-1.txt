@@ -1,0 +1,35 @@
+四格都抽中水，为什么要乘？
+提高糖占比
+中央白片已经是糖。四个共边邻格旁的短尺都放大了抽签区间末端，蓝段对应抽到水，金段对应抽到糖。糖占百分之二时，每格抽到水的概率是0.98。四次各自抽签，要全部抽中水，就把四个0.98相乘。
+===画面===
+const x = 0.01+0.01*t
+const w = 120*x/0.03
+frame(218,48,204,204,faint,2)
+for(let i=1;i<3;i++){
+line(218+68*i,48,218+68*i,252,faint,2)
+line(218,48+68*i,422,48+68*i,faint,2)
+}
+box(286,48,68,68,blue,0.12)
+box(218,116,68,68,blue,0.12)
+box(354,116,68,68,blue,0.12)
+box(286,184,68,68,blue,0.12)
+dot(320,150,19,ink)
+dot(320,148,16,faint)
+ring(320,148,16,muted,1)
+for(let i=0;i<4;i++){
+const left = i<2
+const sx = left?60:460
+const sy = i==0||i==2?81:219
+const nx = i==0?320:i==1?252:i==2?388:320
+const ny = i==0?82:i==1||i==2?150:218
+line(left?sx+120:sx,sy,nx,ny,muted,1.5)
+dot(nx,ny,5,blue)
+box(sx,sy-7,120,14,blue,0.8,3)
+box(sx+120-w,sy-7,w,14,gold)
+line(sx+120-w,sy-12,sx+120-w,sy+12,ink,1.5)
+}
+mark(320,150,"B",ink)
+mark(119,53,"xᴮ",gold)
+mark(516,264,"P₀",blue)
+meter("糖占比",100*x,1,"%",gold)
+meter("无邻糖概率",100*pow(1-x,4),2,"%",blue)

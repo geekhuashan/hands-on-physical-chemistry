@@ -1,0 +1,70 @@
+添加剂加倍，褪色会慢多少？
+终点 2.0 mM
+终点 1.5 mM
+齐液面|左杯作基准，右杯逐份重配，液面齐平，显色深浅示意同样短时间后剩下多少有色物。|c_{A,2}=c_{A,1}\;(t=0)
+取倒数|横轴上的金点向右走，添加剂浓度升高。两杯初始有色物浓度相同，速率比只剩添加剂浓度比的倒数。|\frac{r_2}{r_1}=\frac{c_{B,1}}{c_{B,2}}
+读速率|沿金点的横虚线向左看初始速率，用基准速率除以浓度倍数，右杯加得越多，短时间内留下的颜色越深。|r_2=0.12\frac{c_{B,1}}{c_{B,2}}
+假设等温等体积且在给定范围内呈负一级，添加剂到 1.5 mM 时速率为 0.080 mM/s，杯中色差为短时示意并放大。
+两杯模型液
+浓度与速率
+逐杯提高浓度
+===画面===
+const u=ease(t,0,0.92), endB=k===0?2:1.5, b=lerp(1,endB,u), r=0.12/b;
+const gx=389, gy=246, sx=202, sy=1500, x=gx+sx*(b-1), y=gy-sy*r, yRef=gy-sy*0.12;
+const fillY=127, cupBottom=242, tone=0.28+0.48*(0.12-r)/0.06;
+box(0,0,640,300,faint);
+box(24,249,266,7,faint,0.32,3);
+line(319,35,319,265,faint,1,0.5);
+for(let j=0;j<2;j++){
+const left=31+140*j, shade=j===0?0.28:tone;
+box(left,103,108,139,blue,0.07,13);
+box(left+5,fillY,98,111,blue,0.19,9);
+box(left+5,fillY,98,111,gold,shade,9);
+line(left+6,fillY,left+102,fillY,aqua,2,0.94);
+line(left+12,fillY+4,left+96,fillY+4,ink,1,0.24);
+line(left+10,113,left+10,222,ink,2,0.24);
+line(left,104,left,cupBottom-12,muted,2,0.88);
+line(left+108,104,left+108,cupBottom-12,muted,2,0.88);
+arc(left+12,cupBottom-12,12,pi/2,pi,muted,2,0.88);
+arc(left+96,cupBottom-12,12,0,pi/2,muted,2,0.88);
+line(left+12,cupBottom,left+96,cupBottom,muted,2,0.88);
+line(left-3,104,left+14,104,ink,2,0.75);
+line(left+94,104,left+111,104,ink,2,0.75);
+for(let i=0;i<5;i++){
+const ty=115+22*i;
+line(left+107-(i%2===0?13:8),ty,left+107,ty,ink,1,0.48);
+}
+}
+dash(140,fillY,170,fillY,aqua,1,0.6);
+const vialY=45-5*sin(pi*u);
+frame(199,vialY,51,27,muted,2,6);
+box(203,vialY+4,43,19,blue,0.18,3);
+box(203,vialY+4,43*b/2,19,violet,0.84,3);
+line(224,vialY+27,224,vialY+33,muted,2);
+arrow(224,vialY+36,224,115,violet,2,0.86);
+for(let i=0;i<5;i++){
+const gridY=gy-36*(i+1);
+line(gx,gridY,600,gridY,faint,1,0.45);
+}
+dash(gx+sx*0.5,gy,gx+sx*0.5,61,faint,1,0.75);
+dash(gx+sx,gy,gx+sx,61,faint,1,0.75);
+arrow(gx,gy,607,gy,muted,1.5);
+arrow(gx,gy,gx,40,muted,1.5);
+mark(371,40,"r",ink);
+mark(603,266,"c_B",ink);
+for(let i=0;i<48;i++){
+const p=i/48, q=(i+1)/48;
+line(gx+sx*p,gy-sy*0.12/(1+p),gx+sx*q,gy-sy*0.12/(1+q),blue,2,0.62);
+const ap=p*(b-1), aq=q*(b-1);
+line(gx+sx*ap,gy-sy*0.12/(1+ap),gx+sx*aq,gy-sy*0.12/(1+aq),aqua,3);
+}
+dash(gx,y,x,y,gold,1,0.83);
+dash(x,y,x,gy,gold,1,0.83);
+ring(gx,yRef,7,aqua,2);
+ring(gx+sx*0.5,gy-sy*0.080,4,blue,1.5);
+ring(gx+sx,gy-sy*0.060,4,blue,1.5);
+dot(x,gy,3,gold);
+dot(gx,y,3,gold);
+dot(x,y,6,gold);
+meter("添加剂",b,2,"mM",violet);
+meter("初速率",r,3,"mM/s",gold);

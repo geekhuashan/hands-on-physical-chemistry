@@ -1,0 +1,75 @@
+水滴底下哪里先丢铁？
+边中氧比十倍
+边中氧比两倍
+滴下丢铁|水滴中央水厚，蓝点随中央缺氧而淡去，离开铁面的紫点示意亚铁离子。|\mathrm{Fe}\to\mathrm{Fe}^{2+}+2e^-
+薄边还原|青箭头指向补氧路短的薄边，电子沿铁片向两侧流，每还原一个氧分子需四个电子。|\varphi_O=C+\frac{RT}{4F}\ln\frac{p_O}{p^\circ}
+对数算差|两处电势相减后常数抵消，金点沿曲线右移，按边中氧比的自然对数读出毫伏差。|\Delta\varphi=\frac{RT}{4F}\ln\frac{p_r}{p_p}
+假设两处同酸度、水活度相同且同为298开尔文，十倍氧比给出14.8毫伏的平衡电势差，锈斑仅作示意。
+水滴下的铁片
+氧比与电势差
+逐步降低中央氧
+===画面===
+const u=ease(t,0,0.92), target=k===0 ? 10 : 2, ratio=lerp(1,target,u), coefficient=1000*8.314*298/(4*96485), gap=coefficient*log(ratio);
+const cx=157, surface=218, span=112, height=133, axisX=382, axisY=248, scaleX=23, scaleY=12, px=axisX+scaleX*(ratio-1), py=axisY-scaleY*gap;
+box(0,0,640,300,faint);
+line(321,28,321,272,faint,1,0.5);
+oval(cx,257,125,12,faint,0.35);
+box(27,surface,260,32,muted,0.42,4);
+box(30,234,254,13,muted,0.20,2);
+for(let i=0;i<12;i++){
+const sx=34+21*i;
+line(sx,244,sx+9,236,muted,1,0.46);
+}
+line(28,surface,286,surface,ink,2,0.72);
+for(let i=0;i<56;i++){
+const a=-1+2*i/56, b=-1+2*(i+1)/56, h=height*(1-a*a), nextH=height*(1-b*b), x=cx+span*a;
+line(x,surface,x,surface-h,blue,5,0.18);
+line(x,surface-h,cx+span*b,surface-nextH,blue,2.5,0.95);
+}
+line(109,107,135,96,ink,2,0.57);
+line(137,96,152,93,ink,2,0.35);
+dash(cx,108,cx,215,muted,1,0.42);
+for(let i=0;i<13;i++){
+const a=(i-6)/7, x=cx+span*a, h=height*(1-a*a), oxygen=lerp(1/ratio,1,pow(abs((i-6)/6),2));
+dot(x,surface-9,2.8,blue,0.85*oxygen);
+dot(x,surface-h*0.42,2.4,blue,0.85*lerp(oxygen,1,0.42));
+dot(x,surface-h*0.76,2.5,blue,0.85*lerp(oxygen,1,0.76));
+}
+for(let i=0;i<2;i++){
+const side=2*i-1, edge=cx+side*98, ion=ease(t,0.12,0.78), rust=ease(t,0.50,0.88), contrast=1-1/ratio;
+arrow(edge,158,edge,207,aqua,2,0.68);
+arrow(cx+side*22,231,cx+side*91,231,aqua,2,contrast*0.88);
+dot(cx+side*lerp(26,73,u),231,3,aqua,contrast);
+dot(cx+side*lerp(12,70,ion),surface-lerp(2,24,ion),4,violet,contrast);
+dot(cx+side*lerp(20,78,ion),surface-lerp(2,13,ion),3,violet,contrast*0.82);
+oval(cx+side*83,215,13,3,"#c57e45",rust*contrast);
+dot(cx+side*79,210,3,"#c57e45",rust*contrast);
+dot(cx+side*88,211,2,"#c57e45",rust*contrast);
+}
+for(let i=0;i<5;i++){
+const gy=axisY-45*i;
+line(axisX,gy,600,gy,faint,1,0.52);
+}
+for(let i=0;i<10;i++){
+const gx=axisX+scaleX*i;
+line(gx,axisY-184,gx,axisY,faint,1,0.38);
+}
+arrow(axisX,axisY,axisX,48,muted,1.6);
+arrow(axisX,axisY,605,axisY,muted,1.6);
+mark(366,42,"Δφ",ink);
+mark(608,268,"r",ink);
+for(let i=0;i<60;i++){
+const a=1+9*i/60, b=1+9*(i+1)/60, ya=axisY-scaleY*coefficient*log(a), yb=axisY-scaleY*coefficient*log(b);
+line(axisX+scaleX*(a-1),ya,axisX+scaleX*(b-1),yb,blue,2,0.38);
+}
+for(let i=0;i<60;i++){
+const a=lerp(1,ratio,i/60), b=lerp(1,ratio,(i+1)/60), ya=axisY-scaleY*coefficient*log(a), yb=axisY-scaleY*coefficient*log(b);
+line(axisX+scaleX*(a-1),ya,axisX+scaleX*(b-1),yb,aqua,3,0.94);
+}
+dash(px,axisY,px,py,gold,1,0.72);
+dash(axisX,py,px,py,gold,1,0.72);
+ring(axisX,axisY,5,ink,1.4,0.72);
+ring(axisX+scaleX*(target-1),axisY-scaleY*coefficient*log(target),8,gold,1,0.42);
+dot(px,py,4.5,gold);
+meter("边中氧比",ratio,2,"倍",blue);
+meter("平衡电势差",gap,k===0 ? 1 : 2,"mV",gold);

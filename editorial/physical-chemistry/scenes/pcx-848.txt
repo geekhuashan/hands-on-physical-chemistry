@@ -1,0 +1,76 @@
+粒子间距减半，能垒升多高？
+角量子数 2
+角量子数 1
+收窄间距|青色粒子留在中心，金色粒子标出正在取样的球壳，拖动滑条把两粒子的间距逐渐减半。|r:0.20\to0.10\,\mathrm{nm}
+角向代价|顺着竖虚线看，紫色角向项随间距缩短升到四倍，蓝色吸引势降到原来的两倍深。|A=\frac{\hbar^2l(l+1)}{2\mu r^2}
+合成势能|把紫点和蓝点的能量相加得到金点，金点高过白色虚线时，该间距落在经典禁区。|V_{\rm eff}=-C/r+A
+假设约化质量等于电子质量，总能量为零点五电子伏，角量子数为二时，间距零点一纳米处的有效势约为十二点八六电子伏。
+粒子与球壳
+径向能量
+缩短粒子间距
+===画面===
+const ell=k==0?2:1, coefficient=0.0381*ell*(ell+1);
+const u=ease(t,0,0.94), r=lerp(0.20,0.10,u), angular=coefficient/(r*r), attraction=-1/r, effective=angular+attraction;
+const cx=148, cy=150, shell=525*r, sx=cx+0.8*shell, sy=cy-0.6*shell;
+const originX=386, span=216, zeroY=190, scale=6.2, gx=originX+span*(r-0.10)/0.15;
+const ay=zeroY-scale*angular, vy=zeroY-scale*attraction, ey=zeroY-scale*effective, totalY=zeroY-scale*0.5;
+const startX=originX+span*0.10/0.15, startY=zeroY-scale*(coefficient/0.04-5);
+box(20,18,274,264,faint,0.07,22);
+frame(20,18,274,264,faint,1,0.38,22);
+box(348,18,272,264,faint,0.07,22);
+frame(348,18,272,264,faint,1,0.38,22);
+for(let i=0;i<5;i++){
+const gy=zeroY-(i-1)*5*scale;
+line(originX,gy,602,gy,faint,1,0.43);
+}
+for(let i=0;i<4;i++){
+const gridX=originX+span*i/3;
+line(gridX,39,gridX,255,faint,1,0.43);
+}
+line(36,150,260,150,faint,1,0.48);
+line(148,37,148,263,faint,1,0.48);
+ring(cx,cy,105,muted,1.6,0.75);
+ring(cx,cy,52.5,faint,1,0.85);
+for(let i=0;i<24;i++){
+const theta=2*pi*i/24;
+const dx=cos(theta), dy=sin(theta);
+line(cx+105*dx,cy+105*dy,cx+111*dx,cy+111*dy,muted,1,0.65);
+}
+dot(cx,cy,shell,blue,0.08);
+ring(cx,cy,shell+3,violet,1,0.40);
+ring(cx,cy,shell,blue,2.2,0.90);
+line(cx,cy,sx,sy,aqua,2,0.82);
+dash(cx+0.8*52.5,cy-0.6*52.5,cx+84,cy-63,muted,1.5,0.80);
+arrow(63,150,89,150,blue,2,0.82);
+ring(cx,cy,13,aqua,1.5,0.46);
+dot(cx,cy,7,aqua);
+ring(cx+84,cy-63,6,muted,1.5,0.85);
+ring(sx,sy,11,gold,1.5,0.52);
+dot(sx,sy,6,gold);
+arrow(originX,255,originX,35,muted,1.5);
+arrow(originX,255,607,255,muted,1.5);
+mark(367,37,"E",ink);
+mark(606,269,"r",ink);
+dash(originX,totalY,602,totalY,ink,1.4,0.70);
+dash(startX,startY,startX,255,muted,1,0.58);
+for(let i=0;i<54;i++){
+const p=i/54, q=(i+1)/54, ra=0.10+0.15*p, rb=0.10+0.15*q;
+const xa=originX+span*p, xb=originX+span*q;
+const ca=coefficient/(ra*ra), cb=coefficient/(rb*rb);
+line(xa,zeroY-scale*ca,xb,zeroY-scale*cb,violet,1.8,0.76);
+line(xa,zeroY+scale/ra,xb,zeroY+scale/rb,blue,1.8,0.86);
+line(xa,zeroY-scale*(ca-1/ra),xb,zeroY-scale*(cb-1/rb),gold,2,0.46);
+const low=max(ra,r), high=min(rb,0.20);
+if(high>low){
+line(originX+span*(low-0.10)/0.15,zeroY-scale*(coefficient/(low*low)-1/low),originX+span*(high-0.10)/0.15,zeroY-scale*(coefficient/(high*high)-1/high),gold,3);
+}
+}
+dash(gx,ay,gx,255,muted,1.1,0.86);
+line(gx,totalY,gx,ey,effective>0.5?red:aqua,2.6,0.88);
+ring(startX,startY,5,gold,1.2,0.64);
+dot(gx,ay,4,violet);
+dot(gx,vy,4,blue);
+ring(gx,ey,8,gold,1.3,0.55);
+dot(gx,ey,4.5,gold);
+meter("粒子间距",r,3,"nm",blue);
+meter("有效势",effective,2,"eV",gold);

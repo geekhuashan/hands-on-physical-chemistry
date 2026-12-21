@@ -1,0 +1,32 @@
+分压怎样换成蒸发的摩尔数？
+推进干盒蒸发
+青色管内的水线下降，蓝点示意转入气相的水。留意盒子大小始终一样，V 约为 10.0 升。温度也固定，Δp 到 3.17 千帕时，乘上 V 得 31.7 焦耳，再除以 RT 就约是 0.0128 摩尔。
+===画面===
+const dp=3.17*t
+const n=dp*10.0/(8.314*298.15)
+const level=150+57*t
+frame(77,41,490,210,muted,2,1,16)
+line(94,55,548,55,faint,2)
+frame(157,113,49,115,ink,2,1,8)
+oval(181.5,113,24.5,5,muted,0.28)
+box(160,level,43,225-level,aqua,0.28,5)
+arc(181.5,level,21.5,0,pi,aqua,2)
+dash(136,150,223,150,muted,1,0.8)
+for(let i=0;i<6;i++){
+line(207,151+11*i,215,151+11*i,muted,1)
+}
+for(let i=0;i<40;i++){
+const x=289+33*(i%8)+5*sin(i*7+t*4)
+const y=84+30*floor(i/8)+5*cos(i*11+t*5)
+if(t*40>i){
+dot(x,y,3,blue,clip(t*40-i)*0.85)
+}
+}
+line(123,150,123,level,gold,2)
+line(118,150,129,150,gold,2)
+line(118,level,129,level,gold,2)
+arrow(183,103,245,76,blue,2,0.8)
+mark(533,74,"V",muted)
+mark(115,231,"nᵢ",aqua)
+meter("分压增量",dp,2,"kPa",blue)
+meter("补入水量",n,4,"mol",aqua)

@@ -1,0 +1,74 @@
+同一碗淀粉糊越拉越黏多少？
+体积分数48%
+体积分数36%
+平板拖糊|把勺子的手劲换成平板拉力，看上板向右滑过固定下板，同样面积上拉得越用力，剪切应力就越大。|\tau=F/A
+水膜变薄|随拉力加大，看蓝色水膜间隙逐对缩小，青线连起摩擦接触，接触占比越高，堵塞阈值就越低。|\phi_J=0.60-0.06f
+余量变小|沿右图曲线追踪金点，将低摩擦余量除以当前余量再平方，就读出黏度变成起点的几倍。|\eta/\eta_0\sim\left(\frac{1-\phi/0.60}{1-\phi/\phi_J}\right)^2
+假设堵塞阈值从百分之六十降到五十四，两份糊都还能流动，颗粒接触为示意，浓糊末端黏度约为起点的三点二四倍。
+平板夹淀粉糊
+黏度倍率曲线
+逐渐加大拉力
+===画面===
+const f=ease(t,0,0.92), phi=k===0?0.48:0.36;
+const j=0.60-0.06*f, q=(1-phi/0.60)/(1-phi/j), ratio=q*q;
+const shift=42*f, pairs=k===0?8:6, radius=k===0?11:10;
+const gx=386, gy=241, gw=207, unit=79, px=gx+gw*f, py=gy-unit*(ratio-1);
+box(20,43,274,226,faint,0.16,18);
+box(348,28,272,249,faint,0.16,18);
+box(47,104,220,98,blue,0.19,9);
+line(47,110,47,196,blue,2,0.56);
+line(267,110,267,196,blue,2,0.56);
+box(41,196,232,18,muted,0.85,4);
+line(47,198,267,198,ink,1,0.52);
+for(let i=0;i<12;i++){
+const hx=48+i*18;
+line(hx,226,hx+10,215,muted,1,0.62);
+}
+box(42+shift,90,187,18,muted,1,5);
+line(49+shift,106,222+shift,106,ink,1.5,0.82);
+box(76+shift,80,69,11,muted,0.66,4);
+dash(43,96,264,96,ink,1,0.20);
+arrow(106+shift,66,132+shift+62*f,66,gold,3);
+mark(89+shift,66,"F",gold);
+for(let i=0;i<8;i++){
+if(i<pairs){
+const row=floor(i/4), col=i-row*4;
+const cx=75+col*52+row*3+(row===0?13:5)*f, cy=130+row*43;
+const close=ease(f,i/pairs,(i+0.8)/pairs), dx=radius+3*(1-close);
+const left=cx-dx, right=cx+dx;
+dot(left,cy,radius+2,blue,0.35*(1-close));
+dot(right,cy,radius+2,blue,0.35*(1-close));
+dot(left,cy,radius,ink,0.88);
+dot(right,cy,radius,ink,0.88);
+dot(left-3,cy-3,2,blue,0.47);
+dot(right-3,cy-3,2,blue,0.47);
+line(cx-5,cy,cx+5,cy,aqua,3,close);
+}
+}
+for(let i=0;i<5;i++){
+const xx=gx+i*gw/4;
+line(xx,53,xx,247,faint,1,0.46);
+}
+for(let i=0;i<6;i++){
+const yy=gy-i*unit/2;
+line(gx,yy,598,yy,faint,1,0.46);
+}
+arrow(gx,252,gx,44,muted,1.5);
+arrow(gx,252,603,252,muted,1.5);
+mark(368,47,"R",ink);
+mark(606,264,"f",ink);
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64, low=1-phi/0.60;
+const ra=pow(low/(1-phi/(0.60-0.06*a)),2), rb=pow(low/(1-phi/(0.60-0.06*b)),2);
+line(gx+gw*a,gy-unit*(ra-1),gx+gw*b,gy-unit*(rb-1),blue,2,0.42);
+const c=min(a,f), d=min(b,f);
+const rc=pow(low/(1-phi/(0.60-0.06*c)),2), rd=pow(low/(1-phi/(0.60-0.06*d)),2);
+line(gx+gw*c,gy-unit*(rc-1),gx+gw*d,gy-unit*(rd-1),aqua,3);
+}
+dash(gx,py,px,py,gold,1,0.66);
+dash(px,py,px,252,gold,1,0.66);
+ring(gx,gy,4,aqua,1.5);
+ring(px,py,8,gold,1,0.52);
+dot(px,py,4.5,gold);
+meter("摩擦占比",100*f,1,"%",aqua);
+meter("黏度倍率",ratio,2,"倍",gold);

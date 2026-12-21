@@ -1,0 +1,27 @@
+算三重态时，从哪儿减K？
+加深减项
+蓝色底段是Eᵦ的0.10，青色长段是J的0.60，Eₐ为零，两段叠到0.70电子伏特。沿红箭头从顶端下退K，K从0.10增到0.15时，金点就从0.60降到0.55。
+===画面===
+const K=0.10+0.05*t
+const E=0.70-K
+const base=248
+const scale=240
+const yB=base-scale*0.10
+const cap=base-scale*0.70
+const tip=base-scale*E
+box(188,yB,190,base-yB,blue,0.22)
+frame(188,yB,190,base-yB,blue,2)
+box(188,cap,190,yB-cap,aqua,0.23)
+frame(188,cap,190,yB-cap,aqua,2)
+line(156,base,399,base,ink,2)
+dash(378,cap,492,cap,muted,1)
+dash(378,tip,492,tip,gold,1)
+arrow(492,cap,492,tip,red,3)
+dot(492,tip,6,gold)
+mark(153,237,"Eᵦ",blue)
+mark(283,154,"J",ink)
+mark(524,(cap+tip)/2,"K",red)
+mark(532,tip+29,"E₋",ink)
+mark(155,268,"0",ink)
+meter("交换积分",K,3,"eV",red)
+meter("三重态能",E,3,"eV",gold)

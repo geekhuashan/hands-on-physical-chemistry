@@ -1,0 +1,34 @@
+为什么氯要往反方向改？
+调大参考改量
+灰虚线对齐各离子的原表值。参考改量增大时，钠点向右、氯点向左，两点离灰线一样远。二价正离子的金点向右移，离灰线的距离是钠点的两倍。
+===画面===
+const a=50*t
+const x=302
+const d=2.45*a
+const na=x+d
+const cl=x-d
+const m=x+2*d
+dash(x,29,x,272,muted,1.5)
+line(135,70,570,70,faint,2)
+line(135,150,570,150,faint,2)
+line(135,230,570,230,faint,2)
+mark(83,70,"Na⁺",aqua)
+mark(83,150,"Cl⁻",violet)
+mark(83,230,"M²⁺",gold)
+ring(x,70,8,muted,2)
+ring(x,150,8,muted,2)
+ring(x,230,8,muted,2)
+if(d>9){
+arrow(x+9,70,na,70,aqua,3)
+arrow(x-9,150,cl,150,violet,3)
+arrow(x+9,230,m,230,gold,3)
+}
+if(d>14){
+line(x+d,221,x+d,239,gold,2)
+}
+dot(na,70,5,aqua)
+dot(cl,150,5,violet)
+dot(m,230,5,gold)
+mark(x+24,35,"hᵢ",muted)
+meter("参考改量",a,0,"kJ/mol",blue)
+meter("氯表值改量",-a,0,"kJ/mol",violet)

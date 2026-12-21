@@ -1,0 +1,31 @@
+朝下概率为什么要平方？
+延长等待
+把能隙固定在1 neV。青色竖边是朝下振幅的大小sinθ，θ是两根相位指针夹角的一半。用这截作边铺成右边的方块，面积就是概率。等到约1.03微秒，竖边约是半径的0.71，方块约铺满一半。
+===画面===
+const hbar=6.582e-16
+const gap=1e-9
+const wait=t*pi*hbar/gap
+const theta=gap*wait/(2*hbar)
+const r=154
+const side=r*sin(theta)
+const px=215+r*cos(theta)
+const py=220-side
+line(182,220,389,220,muted,1)
+line(215,246,215,49,muted,1)
+dash(215,66,370,66,muted,1,0.45)
+arc(215,220,r,1.5*pi,2*pi,muted,2,0.65)
+dash(px,220,px,py,muted,1,0.7)
+line(215,220,px,py,gold,4)
+arc(215,220,39,2*pi-theta,2*pi,gold,2)
+dot(px,py,5,gold)
+line(215,py,215,220,aqua,5)
+dash(215,py,442,py,aqua,1,0.45)
+frame(442,66,r,r,muted,1,0.65)
+box(442,py,side,side,aqua,0.46)
+line(442,py,442,220,aqua,4)
+mark(390,243,"Re",muted)
+mark(183,49,"−Im",muted)
+mark(275,242,"θ",gold)
+mark(520,251,"P↓",aqua)
+meter("等待",wait*1e6,2,"µs",gold)
+meter("朝下概率",100*sin(theta)*sin(theta),1,"%",aqua)

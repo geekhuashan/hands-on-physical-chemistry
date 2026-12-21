@@ -1,0 +1,32 @@
+中点什么时候会向下弯？
+增大相互作用
+纵轴ΔF是各组成与紫色中点的自由能差除以RT。χ从1.85增到2.15，中点曲率由正转负。χ超过2后，紧挨中点的蓝线落到灰虚线下方。
+===画面===
+const c=lerp(1.85,2.15,t)
+const p=0.5
+const f=2*p*log(p)+c*p*p
+const span=0.15
+const scale=20000
+line(80,254,586,254,muted,2)
+line(80,254,80,42,muted,2)
+mark(601,254,"x",ink)
+mark(58,37,"ΔF",ink)
+dash(80,143,573,143,muted,1)
+dash(326,46,326,254,faint,1)
+mark(326,270,"½",ink)
+for(let i=0;i<80;i++){
+const u=p-span+2*span*i/80
+const v=u+2*span/80
+const fu=u*log(u)+(1-u)*log(1-u)+c*u*(1-u)
+const fv=v*log(v)+(1-v)*log(1-v)+c*v*(1-v)
+line(326+1550*(u-p),143-scale*(fu-f),326+1550*(v-p),143-scale*(fv-f),blue,3)
+}
+const a=0.4
+const fa=a*log(a)+(1-a)*log(1-a)+c*a*(1-a)
+const y=143-scale*(fa-f)
+line(171,y,481,y,gold,2)
+dot(171,y,5,gold)
+dot(481,y,5,gold)
+dot(326,143,5,violet)
+meter("相互作用",c,2,"无量纲",blue)
+meter("中点曲率",4-2*c,2,"无量纲",violet)

@@ -1,0 +1,74 @@
+晒暖衣架，电子能多存多少热？
+能隙 1 eV
+能隙 2 eV
+横杆升温|拖动滑条让衣架慢慢晒暖，横杆旁的琥珀色液柱升高，温度越高，跨过能隙所需的热能倍数越少。|x=\Delta/(k_{\mathrm B}T)
+上层权重|先给下层权重一，再把上层的指数权重除以两层权重之和，得到电子单位处在上层的概率。|p_1=e^{-x}/(1+e^{-x})
+能量比|把上层概率乘以能隙对应的热能倍数，得到纵轴的能量比，同温时比较两种设定的曲线高度。|R=U_e/(Nk_{\mathrm B}T)=xp_1
+假设两电子能级各有一个态，纵轴用对数刻度，升到320开尔文时，1电子伏特算例的能量比约为6.5乘十的负十五次方。
+白塑料衣架
+电子能量比
+让衣架晒暖
+===画面===
+const u=ease(t,0,0.94), temp=285+35*u, gap=1+k, thermal=8.617e-5*temp, x=gap/thermal;
+const weight=exp(-x), ratio=x*weight/(1+weight), plotX=389+208*u, plotY=53+8*(-13-log10(ratio));
+const liquidY=230-78*u, heat=0.18+0.62*u;
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.45);
+for(let i=0;i<4;i++){
+const rayX=45+32*i;
+line(rayX+18,35,rayX,56,gold,2,heat);
+}
+line(35,82,218,82,muted,9,0.8);
+line(35,80,218,80,ink,1,0.4);
+arc(133,91,19,pi,2.5*pi,ink,6);
+line(133,110,133,130,ink,6);
+line(133,130,51,185,muted,11);
+line(133,130,216,185,muted,11);
+line(51,185,216,185,muted,11);
+line(133,130,51,185,ink,6);
+line(133,130,216,185,ink,6);
+line(51,185,216,185,ink,6);
+dot(133,130,3,ink);
+dot(51,185,3,ink);
+dot(216,185,3,ink);
+line(157,185,194,185,gold,5,heat);
+dot(179,185,4,gold);
+line(181,188,215,217,muted,2);
+line(215,217,247,217,muted,2);
+frame(245,138,21,99,muted,2,10);
+dot(255.5,238,12,muted);
+box(248,142,15,94,faint,1,7);
+for(let i=0;i<6;i++){
+const tickY=152+15.6*i;
+line(267,tickY,274,tickY,muted,1,0.85);
+}
+dash(247,230,264,230,aqua,1,0.85);
+line(255.5,liquidY,255.5,237,gold,5);
+dot(255.5,238,7,gold);
+dot(255.5,liquidY,2.5,gold);
+for(let i=0;i<5;i++){
+const gridY=61+40*i;
+line(376,gridY,604,gridY,faint,1,0.6);
+}
+arrow(376,236,376,38,muted,1.5);
+arrow(376,236,608,236,muted,1.5);
+mark(359,43,"R",ink);
+mark(607,256,"T",ink);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, xa=gap/(8.617e-5*(285+35*a)), xb=gap/(8.617e-5*(285+35*b));
+const wa=exp(-xa), wb=exp(-xb), ya=53+8*(-13-log10(xa*wa/(1+wa))), yb=53+8*(-13-log10(xb*wb/(1+wb)));
+line(389+208*a,ya,389+208*b,yb,blue,2,0.4);
+if(a<u){
+const c=min(b,u), xc=gap/(8.617e-5*(285+35*c)), wc=exp(-xc), yc=53+8*(-13-log10(xc*wc/(1+wc)));
+line(389+208*a,ya,389+208*c,yc,aqua,3,0.95);
+}
+}
+const xStart=gap/(8.617e-5*285), wStart=exp(-xStart), yStart=53+8*(-13-log10(xStart*wStart/(1+wStart)));
+dash(389,yStart,389,236,aqua,1,0.45);
+ring(389,yStart,4,aqua,2);
+dash(plotX,plotY,plotX,236,gold,1,0.8);
+dash(376,plotY,plotX,plotY,gold,1,0.8);
+dot(plotX,236,3,gold);
+dot(plotX,plotY,5,gold);
+meter("横杆温度",temp,1,"K",blue);
+meter("能量比",ratio,2,"",blue);

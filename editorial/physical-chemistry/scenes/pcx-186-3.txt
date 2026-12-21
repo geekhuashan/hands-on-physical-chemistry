@@ -1,0 +1,34 @@
+分压比跨过一会怎样？
+调分压倍数
+假设温度为 298 开尔文。金点在灰虚线交点时，分压倍数 γᵢ 为 1.00，ln γᵢ 等于零。拨到 1.10，金点升到零线上方，左边金箭头标出乘过 RT 的化学势差，约为 236 焦耳每摩尔。
+===画面===
+const factor=0.90+0.20*t
+const thermal=8.314*298
+const difference=thermal*log(factor)
+const px=350+2100*(factor-1)
+const py=142-940*log(factor)
+const direction=difference<0?red:gold
+arrow(95,244,95,29,muted,2)
+arrow(95,244,595,244,muted,2)
+dash(95,142,575,142,muted,1)
+dash(350,38,350,244,muted,1)
+for(let i=0;i<60;i++){
+const a=0.90+0.20*i/60
+const b=0.90+0.20*(i+1)/60
+line(350+2100*(a-1),142-940*log(a),350+2100*(b-1),142-940*log(b),blue,3)
+}
+dash(95,py,px,py,direction,1,0.6)
+dash(px,py,px,244,direction,1,0.6)
+if(abs(py-142)>8){
+arrow(95,142,95,py,direction,3)
+}else{
+dot(95,py,3,direction)
+}
+dot(350,142,4,muted)
+dot(px,py,6,gold)
+mark(55,45,"Δμᵢ",ink)
+mark(592,271,"γᵢ",ink)
+mark(350,271,"1",muted)
+mark(69,142,"0",muted)
+meter("分压倍数",factor,2,"1",blue)
+meter("化学势差",difference,0,"J/mol",direction)

@@ -1,0 +1,36 @@
+除以温度后得到什么？
+延长通电时间
+温度恒为300开尔文，金色箭头表示恒定的耗散功率。钟针转一圈对应累计通电60秒，耗散能量增至0.006焦耳，除以温度得到累计产生的熵。每单位面积的熵产生速率等于耗散功率密度除以温度。
+===画面===
+const seconds=60*t;
+const energy=0.0001*seconds;
+const entropy=energy/300;
+frame(65,65,365,200,blue,2,1,15);
+line(85,105,410,105,blue,2);
+for(let i=0;i<8;i++){
+const xx=92+42*i;
+arc(xx,105,12,pi,2*pi,blue,1);
+}
+oval(245,173,58,58,gold,0.2);
+ring(245,173,58,gold,4);
+ring(245,173,47,ink,2);
+line(245,115,245,45,ink,3);
+line(245,45,330,45,ink,3);
+for(let i=0;i<3;i++){
+const yy=135+35*i;
+const shift=12*sin(2*pi*t+2*pi*i/3);
+arrow(175+shift,yy,125+shift,yy,gold,3);
+arrow(315-shift,yy,365-shift,yy,gold,3);
+}
+mark(92,239,"T",blue);
+mark(245,250,"P",gold);
+ring(530,155,51,muted,2);
+for(let i=0;i<12;i++){
+const angle=2*pi*i/12;
+line(530+44*sin(angle),155-44*cos(angle),530+49*sin(angle),155-49*cos(angle),muted,1);
+}
+arrow(530,155,530+37*sin(2*pi*t),155-37*cos(2*pi*t),ink,3);
+dot(530,155,4,ink);
+mark(530,231,"τ",muted);
+meter("耗散能量",energy,4,"J",gold);
+meter("产生熵",entropy,6,"J/K",blue);

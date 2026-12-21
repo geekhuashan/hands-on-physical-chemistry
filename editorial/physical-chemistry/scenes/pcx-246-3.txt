@@ -1,0 +1,39 @@
+小三角凭什么能称盐？
+增加投盐量
+金色小三角和紫色大三角共用油点到盐水点的底边。把金点沿虚线滑到横轴，两处离底边一样远，小三角的面积也就一样。加盐后，小面积从0.105涨到0.1625，除以大面积0.45就是固盐份额。
+===画面===
+const n = 10 + 2 * t
+const fa = (7 / 3 + 2 * t) / n
+const fb = 3 / n
+const lx = 76
+const base = 245
+const sx = 478
+const sy = 194
+const gx = lx + 0.10 * sx
+const ax = lx + sx
+const top = base - sy
+const qx = gx + (ax - gx) * fa
+const zx = qx - 0.10 * sx * fb
+const zy = base - sy * fb
+for(let i=0;i<96;i++){
+const p = i / 95
+line(ax,base,lerp(gx,lx,p),lerp(base,top,p),violet,2,0.14)
+}
+for(let i=0;i<96;i++){
+const p = i / 95
+line(zx,zy,lerp(gx,lx,p),lerp(base,top,p),gold,2,0.27)
+}
+line(lx,top,ax,base,violet,2)
+line(gx,base,ax,base,violet,2)
+line(lx,top,gx,base,ink,3)
+line(lx,top,zx,zy,gold,2)
+line(gx,base,zx,zy,gold,2)
+dash(zx,zy,qx,base,muted,2)
+dot(qx,base,4,gold)
+dot(zx,zy,6,gold)
+mark(lx - 20,top,"β",blue)
+mark(gx,269,"γ",aqua)
+mark(ax + 20,base,"α",violet)
+mark(zx + 18,zy - 15,"Z",gold)
+meter("小三角面积",0.45 * fa,4,"无量纲",gold)
+meter("固盐份额",fa,3,"无量纲",violet)

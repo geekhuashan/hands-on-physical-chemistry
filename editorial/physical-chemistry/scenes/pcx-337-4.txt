@@ -1,0 +1,44 @@
+为什么要先缩放340？
+冷却看双刻度
+看金针扫过两圈刻度。蓝圈从绝对压力零点起算，340千帕乘273.15与293.15的比，降到约316.8千帕。青圈的零点在外圈100千帕处，同一根针在这里少读100千帕，到冷端就读216.8千帕。
+===画面===
+const cx=416
+const cy=148
+const start=0.75*pi
+const span=1.5*pi
+const zero=start+span*100/360
+const end=start+span
+const p=340*(293.15-20*t)/293.15
+const pg=p-100
+const a=start+span*p/360
+oval(172,156,87,104,ink)
+oval(172,156,72,90,muted)
+ring(172,156,54,ink,4)
+oval(172,156,46,46,blue,0.15)
+ring(172,156,21,ink,2)
+for(let i=0;i<5;i++){
+const b=2*pi*i/5
+line(172+24*cos(b),156+24*sin(b),172+43*cos(b+0.15),156+43*sin(b+0.15),ink,4)
+}
+line(250,127,278,127,ink,6)
+line(278,127,278,148,ink,5)
+line(278,148,296,148,ink,5)
+ring(cx,cy,115,ink,3)
+arc(cx,cy,96,start,end,blue,3)
+arc(cx,cy,76,zero,end,aqua,3)
+dash(cx+69*cos(zero),cy+69*sin(zero),cx+103*cos(zero),cy+103*sin(zero),muted,2)
+for(let i=0;i<19;i++){
+const b=start+span*i/18
+line(cx+91*cos(b),cy+91*sin(b),cx+100*cos(b),cy+100*sin(b),blue,2)
+if(i>=5){
+line(cx+71*cos(b),cy+71*sin(b),cx+80*cos(b),cy+80*sin(b),aqua,2)
+}
+}
+dot(cx+76*cos(zero),cy+76*sin(zero),4,aqua)
+line(cx,cy,cx+103*cos(a),cy+103*sin(a),gold,4)
+dot(cx,cy,7,ink)
+mark(541,91,"p",blue)
+mark(391,180,"pᵍ",aqua)
+mark(382,129,"0",aqua)
+meter("绝对压力",p,1,"kPa",blue)
+meter("表压",pg,1,"kPa",aqua)

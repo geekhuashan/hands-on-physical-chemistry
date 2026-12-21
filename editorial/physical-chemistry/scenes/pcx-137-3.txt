@@ -1,0 +1,38 @@
+横着往右，熵为何往下？
+缩小横向步长
+金点固定，蓝点沿熵曲线向它靠近。把灰虚线之间的横移从0.65缩到0.06，红割线就贴近紫切线。切线朝右下，所以向右挪一丁点，dS是负的，大小由斜率的绝对值乘这段横移给出。
+===画面===
+const step = lerp(0.65,0.06,t)
+const start = 0.7
+const end = start+step
+const a = exp(start)+exp(-start)
+const b = exp(end)+exp(-end)
+const s0 = log(a)-start*(exp(start)-exp(-start))/a
+const s1 = log(b)-end*(exp(end)-exp(-end))/b
+const slope = -4*start/(a*a)
+const px = 76+235*start
+const py = 232-250*s0
+const qx = 76+235*end
+const qy = 232-250*s1
+arrow(76,237,587,237,muted,2)
+arrow(76,237,76,37,muted,2)
+for(let i=0;i<50;i++){
+const u = 0.042*i
+const v = u+0.042
+const c = exp(u)+exp(-u)
+const d = exp(v)+exp(-v)
+const su = log(c)-u*(exp(u)-exp(-u))/c
+const sv = log(d)-v*(exp(v)-exp(-v))/d
+line(76+235*u,232-250*su,76+235*v,232-250*sv,blue,2.5)
+}
+dash(px,py,px,237,muted,1)
+dash(qx,qy,qx,237,muted,1)
+line(px-64,py+250*slope*64/235,px+185,py-250*slope*185/235,violet,2)
+line(px,py,qx,qy,red,3)
+dot(px,py,5,gold)
+dot(qx,qy,3.5,blue)
+mark(48,43,"S",ink)
+mark(605,237,"x",ink)
+mark((px+qx)/2,264,"Δx",muted)
+meter("横移",step,2,"",blue)
+meter("每磁矩熵变",s1-s0,3,"kB",red)

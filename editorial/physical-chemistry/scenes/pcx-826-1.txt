@@ -1,0 +1,28 @@
+位置宽度减半，动量宽度怎么变？
+收窄位置宽度
+蓝色横边是Δx，青绿竖边是Δp的下限。把两条边一乘，就得到矩形的面积。图里取恰好等于ℏ/2的情形，面积始终不变。横边从1.00纳米缩到0.50纳米，竖边就得拉到原来的两倍。
+===画面===
+const x = lerp(1,0.5,t)
+const p = 5.275/x
+const w = 300*x
+const h = 90/x
+const left = 320-w/2
+const right = 320+w/2
+const base = 234
+const top = base-h
+box(left,top,w,h,aqua,0.17)
+for(let i=0;i<7;i++){
+line(left+w*(i+1)/8,top,left+w*(i+1)/8,base,aqua,1,0.24)
+line(left,top+h*(i+1)/8,right,top+h*(i+1)/8,aqua,1,0.24)
+}
+line(left,top,right,top,blue,2)
+line(right,top,right,base,aqua,4)
+line(left,top,left,base,aqua,2)
+line(left,base,right,base,blue,4)
+line(left,base+5,left,base+13,muted,1)
+line(right,base+5,right,base+13,muted,1)
+mark(320,269,"Δx",blue)
+mark(right+38,base-h/2,"Δp",aqua)
+mark(320,base-h/2,"ℏ/2",ink)
+meter("位置宽度",x,2,"nm",blue)
+meter("动量下限",p,p<10?2:1,"10⁻²⁶ kg·m/s",aqua)

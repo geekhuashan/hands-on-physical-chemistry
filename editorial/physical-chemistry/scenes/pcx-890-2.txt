@@ -1,0 +1,35 @@
+窄条为什么能算出新增量？
+缩窄时间条
+蓝线表示模板总浓度。金色竖边的高度是左端斜率乘以条宽，红色竖边补足实际增量。条宽从五分钟缩到半分钟时，十分钟内累计漏算的浓度从每升约零点七九微摩尔降到零点零九微摩尔。
+===画面===
+const n=2+floor(18*t);
+const h=10/n;
+const gain=0.1*h*2*(exp(1)-1)/(exp(0.1*h)-1);
+line(55,250,585,250,muted,2);
+line(60,260,60,35,muted,2);
+mark(585,278,"t",muted);
+mark(31,35,"cₜ",muted);
+dash(60,182,540,182,faint,1);
+dash(540,250,540,250-68*exp(1),faint,1);
+mark(42,182,"2",muted);
+mark(540,278,"10",muted);
+for(let i=0;i<20;i++){
+if(i<n){
+const s=i*h;
+const c=2*exp(0.1*s);
+const next=2*exp(0.1*(s+h));
+const est=c+0.1*c*h;
+const x=60+48*s;
+const right=x+48*h;
+line(x,250-34*c,right,250-34*c,gold,1,0.6);
+line(right,250-34*c,right,250-34*est,gold,3);
+line(right,250-34*est,right,250-34*next,red,4);
+line(x,250-34*c,right,250-34*est,gold,2);
+}
+}
+for(let i=0;i<80;i++){
+const s=i/8;
+line(60+48*s,250-68*exp(0.1*s),60+48*(s+0.125),250-68*exp(0.1*(s+0.125)),blue,3);
+}
+meter("条宽",h,2,"min",gold);
+meter("累计漏算",2*(exp(1)-1)-gain,2,"μmol/L",red);

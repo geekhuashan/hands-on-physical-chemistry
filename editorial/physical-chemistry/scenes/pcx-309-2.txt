@@ -1,0 +1,32 @@
+两栏减完怎么拼成总偏差？
+抬高第一栏
+示意中灰虚线是总平均7焦耳。蓝箭头向右走ΔE₁，红箭头再向左退ΔE₂的长度。蓝箭头从2焦耳拉到4焦耳时，红箭头始终退1焦耳，所以金箭头量出的总偏差ΔE从1焦耳增到3焦耳。
+===画面===
+const first = 2 + 2 * t
+const second = -1
+const total = first + second
+const scale = 91
+const mean = 116
+const turn = mean + first * scale
+const end = mean + total * scale
+line(64,227,575,227,muted,2)
+for(let i=0;i<5;i++){
+const x = mean + i * scale
+line(x,222,x,232,muted,1)
+}
+dash(mean,53,mean,227,muted,2)
+dash(turn,94,turn,145,blue,1,0.65)
+dash(end,145,end,227,red,1,0.65)
+arrow(mean,94,turn,94,blue,4)
+arrow(turn,145,end,145,red,4)
+arrow(mean,196,end,196,gold,4)
+dot(turn,94,4,blue)
+dot(end,227,5,gold)
+dot(mean,227,4,muted)
+mark((mean + turn) / 2,67,"ΔE₁",blue)
+mark((turn + end) / 2,123,"ΔE₂",red)
+mark((mean + end) / 2,173,"ΔE",gold)
+mark(mean,256,"⟨E⟩",muted)
+mark(end,256,"E",ink)
+meter("第一栏偏差",first,1,"J",blue)
+meter("总偏差",total,1,"J",gold)

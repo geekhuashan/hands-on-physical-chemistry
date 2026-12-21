@@ -1,0 +1,79 @@
+升温后，这瓶红色会褪得多快？
+升至 315 K
+升至 330 K
+同批红液|两瓶在各自设定温度下放置同样久，看右瓶红色变浅，用一级模型把剩余比例换成速率。|c/c_0=e^{-kt}
+切线转动|金点随温度升高向左走，蓝线的短切线逐渐变平，这表示局部活化能随升温下降。|dE_a/dT=\Delta C_p^\ddagger+R
+读出倍率|从共同起点沿蓝线累加斜率乘倒温步长所得的对数涨幅，再取指数读出速率倍数，红色竖线标出直线在对数轴上偏高多少。|k/k_0=\exp\!\left(\int_{T_0}^{T}\frac{E_a(u)}{Ru^2}\,du\right)
+假设一级褪色且热容差恒定，瓶色示意各温度下等时存放的结果，升至三百三十开尔文时蓝线给出约八倍参考速率。
+等时褪色
+倒温速率图
+升高温度
+===画面===
+const referenceT=300, gasConstant=8.314, initialEnergy=60000, energySlope=-208.3+gasConstant;
+const temperature=referenceT+(k===0?15:30)*ease(t,0,0.96);
+const inverseSpan=1/referenceT-1/330, inverseShift=1/referenceT-1/temperature;
+const straight=initialEnergy*inverseShift/gasConstant;
+const logRatio=straight+energySlope/gasConstant*(log(temperature/referenceT)+referenceT/temperature-1);
+const rateRatio=exp(logRatio), referenceFraction=exp(-0.18), fraction=exp(-0.18*rateRatio);
+const rightX=596, baseY=242, plotWidth=222, logScale=82;
+const currentX=rightX-plotWidth*inverseShift/inverseSpan, currentY=baseY-logScale*logRatio;
+const straightY=baseY-logScale*straight, endStraightY=baseY-logScale*initialEnergy*inverseSpan/gasConstant;
+const localEnergy=initialEnergy+energySlope*(temperature-referenceT);
+const tangentSlope=logScale*localEnergy*inverseSpan/(gasConstant*plotWidth);
+line(320,32,320,267,faint,1,0.65);
+line(33,242,283,242,muted,1,0.55);
+for(let i=0;i<2;i++){
+const cx=91+134*i, remaining=i===0?referenceFraction:fraction;
+oval(cx,241,49,9,faint,0.8);
+box(cx-40,101,80,135,muted,0.13,13);
+box(cx-25,75,50,47,muted,0.18,5);
+box(cx-35,131,70,96,ink,0.68,8);
+box(cx-35,131,70,96,red,remaining,8);
+oval(cx,132,35,6,red,remaining*0.75);
+arc(cx,132,35,0.13,0.39,ink,1,0.3);
+frame(cx-40,101,80,135,ink,1.5,0.74,13);
+line(cx-25,100,cx-25,76,ink,1.5,0.68);
+line(cx+25,100,cx+25,76,ink,1.5,0.68);
+box(cx-29,64,58,20,muted,0.95,4);
+frame(cx-29,64,58,20,ink,1,0.46,4);
+for(let j=0;j<7;j++){
+line(cx-21+7*j,69,cx-21+7*j,79,faint,1,0.8);
+}
+line(cx-29,113,cx-29,155,ink,2,0.48);
+for(let j=0;j<4;j++){
+line(cx+23,152+17*j,cx+31,152+17*j,ink,1,0.72);
+}
+}
+dash(176,50,273,50,muted,1,0.55);
+dot(176,50,3,muted);
+dot(176+97*(temperature-referenceT)/30,50,4,gold);
+line(141,184,170,184,muted,1,0.65);
+arrow(146,184,168,184,gold,1.5,0.85);
+for(let i=0;i<4;i++){
+line(374,206-40*i,596,206-40*i,faint,1,0.62);
+line(374+55*i,54,374+55*i,242,faint,1,0.55);
+}
+arrow(369,242,609,242,muted,1.5);
+arrow(369,242,369,43,muted,1.5);
+mark(594,264,"1/T",ink);
+mark(367,30,"ln(k/k₀)",ink);
+dash(374,endStraightY,rightX,baseY,muted,1.5,0.85);
+for(let i=0;i<40;i++){
+const q0=min(inverseShift,inverseSpan*i/40), q1=min(inverseShift,inverseSpan*(i+1)/40);
+const temp0=1/(1/referenceT-q0), temp1=1/(1/referenceT-q1);
+const y0=initialEnergy*q0/gasConstant+energySlope/gasConstant*(log(temp0/referenceT)+referenceT/temp0-1);
+const y1=initialEnergy*q1/gasConstant+energySlope/gasConstant*(log(temp1/referenceT)+referenceT/temp1-1);
+if(q1>q0){
+line(rightX-plotWidth*q0/inverseSpan,baseY-logScale*y0,rightX-plotWidth*q1/inverseSpan,baseY-logScale*y1,blue,3);
+}
+}
+dash(369,currentY,currentX,currentY,faint,1,0.9);
+dash(currentX,currentY,currentX,baseY,muted,1,0.58);
+const tangentLeft=max(374,currentX-21), tangentRight=min(600,currentX+21);
+line(tangentLeft,currentY+tangentSlope*(tangentLeft-currentX),tangentRight,currentY+tangentSlope*(tangentRight-currentX),aqua,2);
+line(currentX,straightY,currentX,currentY,red,2);
+dot(rightX,baseY,3,blue);
+ring(currentX,straightY,3,red,1,clip((temperature-referenceT)/12));
+dot(currentX,currentY,4,gold);
+meter("剩余色料",100*fraction,1,"%",blue);
+meter("速率倍数",rateRatio,2,"×",blue);

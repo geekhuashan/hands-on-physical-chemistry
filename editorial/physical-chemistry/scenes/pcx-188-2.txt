@@ -1,0 +1,33 @@
+两槽靠近时，斜率在量什么？
+缩小两槽温差
+蓝点留在315开尔文，琥珀点沿示意曲线靠近。灰虚线圈出两点间的ΔT和ΔGᴱ，升高量除以温差就是割线斜率。间隔从15缩到1开尔文，蓝割线贴近灰切线，切线斜率取反便是Sᴱ。
+===画面===
+const h=15-14*t
+const dG=2*h+0.04*h*h
+const slope=dG/h
+const x0=269
+const y0=155
+const x=x0+18*h
+const y=y0-2.5*dG
+arrow(71,240,588,240,muted,2)
+arrow(71,240,71,41,muted,2)
+mark(606,239,"T",muted)
+mark(70,25,"Gᴱ",muted)
+dash(71,y0,x0,y0,faint,1.5)
+dash(x0,y0,x0,240,faint,1.5)
+dash(x,y,x,240,faint,1.5)
+for(let i=0;i<28;i++){
+const a=-11+i
+const b=a+1
+line(x0+18*a,y0-2.5*(2*a+0.04*a*a),x0+18*b,y0-2.5*(2*b+0.04*b*b),ink,2.5)
+}
+dash(x0-142,y0+142*5/18,x0+282,y0-282*5/18,muted,2)
+line(x0-122,y0+122*2.5*slope/18,x+22,y-22*2.5*slope/18,blue,2.5)
+dash(x0,y0,x,y0,muted,1.5)
+dash(x,y0,x,y,muted,1.5)
+dot(x0,y0,5,blue)
+dot(x,y,5,gold)
+mark((x0+x)/2,194,"ΔT",muted)
+mark(x+49,y-9,"ΔGᴱ",muted)
+meter("两槽温差",h,1,"K",blue)
+meter("割线斜率",slope,2,"J/(mol·K)",blue)

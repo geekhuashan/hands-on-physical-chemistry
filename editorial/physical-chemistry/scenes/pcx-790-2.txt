@@ -1,0 +1,29 @@
+两项打平，曲线会变成什么样？
+提高拉应力
+金点始终标在半长为10微米的位置，金色切线的斜率表示裂纹再伸长一点的净代价。拉应力升至约56.4兆帕时，切线变成水平并与灰虚线重合，此时净代价为零。
+===画面===
+const l=10;
+const r=0.5+0.5*t;
+const sigma=r*sqrt(2*50e9/(pi*l*1e-6))/1e6;
+const g=4*l-0.2*r*r*l*l;
+const slope=4-0.4*r*r*l;
+const x=88+32*l;
+const y=240-4*g;
+arrow(88,240,566,240,muted,2)
+arrow(88,240,88,27,muted,2)
+mark(587,240,"l",muted)
+mark(57,45,"ΔG",muted)
+dash(x,y,x,240,muted,1)
+dash(x-115,y,x+115,y,muted,1)
+for(let i=0;i<56;i++){
+const p=i/4;
+const q=(i+1)/4;
+const gp=4*p-0.2*r*r*p*p;
+const gq=4*q-0.2*r*r*q*q;
+line(88+32*p,240-4*gp,88+32*q,240-4*gq,blue,3)
+}
+line(x-81,y+81*slope/8,x+81,y-81*slope/8,gold,3)
+dot(x,y,6,gold)
+mark(x,264,"10",ink)
+meter("拉应力",sigma,1,"MPa",blue)
+meter("净代价",slope,2,"J/m²",gold)

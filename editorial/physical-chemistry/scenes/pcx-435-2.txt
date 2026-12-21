@@ -1,0 +1,35 @@
+左片反着走，为何要变号？
+推进锌的氧化
+金色粒子从锌片进入溶液成为Zn²⁺，两个蓝点示意电子经导线离开。右侧两支箭头跨过相同的高度，向上表示还原，向下表示氧化。金点随反应进度下移，标准态下每氧化一摩尔锌，自由能约减少147千焦。
+===画面===
+const xi=lerp(0.1,1,t);
+const p=ease(t,0,1);
+const x=lerp(218,356,p);
+const y=lerp(172,199,p);
+const dg=192970*(-0.76)*xi/1000;
+frame(70,95,340,165,muted,2,1,12);
+box(73,151,334,106,aqua,0.09);
+box(135,112,83,117,muted,0.28,3);
+for(let i=0;i<5;i++){
+for(let j=0;j<4;j++){
+dot(145+i*15,128+j*27,5,muted,0.8);
+}
+}
+line(176,112,176,65,ink,3);
+line(176,65,397,65,ink,3);
+arrow(355,65,403,65,blue,3);
+dot(lerp(215,335,p),65,5,blue);
+dot(lerp(239,359,p),65,5,blue);
+dot(x,y,10,gold);
+ring(x,y,15,gold,1,0.6);
+mark(x+24,y-32,t==0?"Zn":"Zn²⁺",ink);
+mark(297,38,"2e⁻",blue);
+line(462,103,572,103,muted,2);
+line(462,234,572,234,muted,2);
+arrow(480,221,480,116,red,3);
+arrow(550,116,550,221,gold,4);
+dot(550,lerp(116,221,xi),6,gold);
+mark(518,69,"G",ink);
+mark(585,168,"−",gold);
+meter("反应进度",xi,2,"mol",gold);
+meter("氧化自由能",dg,1,"kJ",gold);

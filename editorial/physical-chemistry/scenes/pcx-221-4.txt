@@ -1,0 +1,33 @@
+同样升温，χ为何一降一升？
+升高水浴温度
+矩形宽表示T，高表示320除以T，面积固定。左点的χ等于1加上这个比值，右点等于3减去它。升温时左点下降，右点上升，两点在320开尔文时同时到达灰线。
+===画面===
+const temp=300+40*t
+const r=320/temp
+const left=1+r
+const right=3-r
+const w=0.76*temp
+const h=116*r
+const yl=150-1010*(left-2)
+const yr=150-1010*(right-2)
+box(52,211-h,w,h,aqua,0.21)
+frame(52,211-h,w,h,aqua,2)
+line(52,222,52+w,222,muted,1)
+line(52,217,52,227,muted,1)
+line(52+w,217,52+w,227,muted,1)
+mark(52+w/2,247,"T",ink)
+mark(52+w/2,211-h/2,"|B|",ink)
+line(52+w+8,211-h,52+w+8,211,aqua,2)
+line(52+w+4,211-h,52+w+12,211-h,aqua,2)
+line(52+w+4,211,52+w+12,211,aqua,2)
+dash(365,150,580,150,muted,1)
+mark(599,150,"2",ink)
+line(422,239,422,61,faint,2)
+line(522,239,522,61,faint,2)
+arrow(404,yl-12,404,yl+12,blue,3)
+arrow(540,yr+12,540,yr-12,violet,3)
+dot(422,yl,7,blue)
+dot(522,yr,7,violet)
+mark(472,44,"χ",ink)
+meter("左管参数",left,3,"无量纲",blue)
+meter("右管参数",right,3,"无量纲",violet)

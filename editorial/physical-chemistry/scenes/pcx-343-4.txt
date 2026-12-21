@@ -1,0 +1,33 @@
+怎样从直线的斜率读出转动热容？
+增加升温幅度
+在高温刚性转子近似下，蓝线表示一摩尔水蒸气定容升温时的转动能增量。金色三角的横边表示温差，竖边表示能量增量。拖动时两边同比增长，竖边与横边所代表的物理量之比始终约为每开尔文十二点四七焦耳。
+===画面===
+const dT=2+8*t;
+const capacity=1.5*8.314;
+const dU=capacity*dT;
+const x=85+45*dT;
+const y=245-1.5*dU;
+line(65,245,590,245,muted,2);
+arrow(85,265,85,35,muted,2);
+dash(85,245-1.5*capacity*10,535,245-1.5*capacity*10,faint,1);
+dash(535,245,535,245-1.5*capacity*10,faint,1);
+line(85,245,535,245-1.5*capacity*10,blue,3);
+for(let i=0;i<10;i++){
+const q=(i+1)*dT/10;
+line(85+45*q,245,85+45*q,245-1.5*capacity*q,aqua,2,0.22);
+}
+line(85,245,x,245,gold,4);
+line(x,245,x,y,gold,4);
+line(85,245,x,y,blue,4);
+dot(x,y,6,gold);
+dash(85,y,x,y,muted,1);
+line(85,y,97,y,ink,2);
+line(x,245,x,257,ink,2);
+arc(85,245,42,-atan2(1.5*capacity,45),0,violet,2);
+mark(590,269,"ΔT",ink);
+mark(64,25,"ΔUᵣ",ink);
+mark(62,270,"0",muted);
+mark(x+40,(245+y)/2,"ΔUᵣ",gold);
+mark((85+x)/2,274,"ΔT",gold);
+meter("升温",dT,1,"K",gold);
+meter("转动能增量",dU,1,"J",blue);

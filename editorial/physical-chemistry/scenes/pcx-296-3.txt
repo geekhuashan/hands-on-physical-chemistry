@@ -1,0 +1,34 @@
+四份金色是多少毫摩尔？
+增大第二步常数
+整圈代表60毫摩尔。第二步平衡常数从0.25升到1，紫色从一份增到四份，整圈由六份增到九份。金色始终是四份，占比从三分之二降到九分之四，物质的量从40降至约26.67毫摩尔。
+===画面===
+const second = 0.25+0.75*t
+const shares = 1+4+4*second
+const start = -pi/2
+const step = 2*pi/shares
+const blueEnd = start+step
+const goldEnd = start+5*step
+const finish = start+2*pi
+const blueMid = (start+blueEnd)/2
+const goldMid = (blueEnd+goldEnd)/2
+const purpleMid = (goldEnd+finish)/2
+arc(320,150,83,start,blueEnd,blue,54)
+arc(320,150,83,blueEnd,goldEnd,gold,54)
+arc(320,150,83,goldEnd,finish,violet,54)
+ring(320,150,56,ink,1,0.45)
+ring(320,150,110,ink,1,0.45)
+for(let i=0;i<9;i++){
+const angle = start+i*step
+if(i<shares){
+line(320+56*cos(angle),150+56*sin(angle),320+110*cos(angle),150+110*sin(angle),ink,1,0.55)
+}
+}
+mark(320,150,"n",ink)
+line(320+110*cos(blueMid),150+110*sin(blueMid),320+122*cos(blueMid),max(41,150+122*sin(blueMid)),muted,1)
+mark(320+146*cos(blueMid),max(30,150+146*sin(blueMid)),"A",blue)
+line(320+110*cos(goldMid),150+110*sin(goldMid),320+122*cos(goldMid),min(253,150+122*sin(goldMid)),muted,1)
+mark(320+146*cos(goldMid),min(271,150+146*sin(goldMid)),"B",ink)
+line(320+110*cos(purpleMid),150+110*sin(purpleMid),320+122*cos(purpleMid),max(41,150+122*sin(purpleMid)),muted,1)
+mark(320+146*cos(purpleMid),max(30,150+146*sin(purpleMid)),"C",violet)
+meter("第二步常数",second,2,"",violet)
+meter("金色物质的量",60*4/shares,2,"mmol",gold)

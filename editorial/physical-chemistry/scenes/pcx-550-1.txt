@@ -1,0 +1,30 @@
+浓度明明在降，速率为何是正的？
+缩短读数间隔
+沿用后文的二级算例。两次读数从相隔2分钟缩到0.2分钟，金色割线越来越贴近灰色切线。向下的红箭头是负的Δc，除以正的Δt仍为负。式子在dc/dt前加负号，就把下降斜率换成了正的消耗速率。
+===画面===
+const h=lerp(2,0.2,t)
+const c=10/(1+0.1*h)
+const x=92+200*h
+const y=53+96*(10-c)
+const q=2.18
+line(92,251,583,251,muted,1.5)
+line(92,251,92,33,muted,1.5)
+dash(92,53,558,53,muted,1,0.5)
+dash(x,y,x,251,muted,1,0.5)
+mark(66,37,"c",ink)
+mark(590,251,"t",ink)
+line(92,53,92+200*q,53+96*q,muted,2,0.75)
+for(let i=0;i<64;i++){
+const u=2.4*i/64
+const v=2.4*(i+1)/64
+line(92+200*u,53+96*(10-10/(1+0.1*u)),92+200*v,53+96*(10-10/(1+0.1*v)),blue,3)
+}
+line(92,53,x,y,gold,3)
+arrow(92,53,x,53,aqua,2.5)
+arrow(x,53,x,y,red,2.5)
+dot(92,53,4,blue)
+dot(x,y,5,gold)
+mark((92+x)/2,34,"Δt",aqua)
+mark(x+27,(53+y)/2,"Δc",red)
+meter("读数间隔",h,2,"min",blue)
+meter("平均消耗速率",(10-c)/h,2,"mmol/(L·min)",blue)

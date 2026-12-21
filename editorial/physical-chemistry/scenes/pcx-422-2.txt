@@ -1,0 +1,28 @@
+组成怎么把斜率推过零？
+增大生成物占比
+假设 A 与 B 一比一互变，标准自由能差为零。蓝点右移时，生成物与反应物的活度比 Q 从 0.25 升到 4。过半时 Q 等于 1，ln Q 等于零，金色切线放平。两侧的 ln Q 一负一正，斜率也跟着变号。
+===画面===
+const x=0.2+0.6*t
+const q=x/(1-x)
+const slope=log(q)
+const px=88+480*x
+const py=198-248*(x*log(x)+(1-x)*log(1-x)+log(2))
+const rise=248*slope*48/480
+arrow(88,235,88,42,muted,2)
+arrow(88,235,579,235,muted,2)
+dash(88,198,568,198,muted,1,0.65)
+dash(328,198,328,235,muted,1,0.65)
+dash(px,py,px,235,blue,1,0.5)
+for(let i=0;i<96;i++){
+const a=0.04+0.92*i/96
+const b=0.04+0.92*(i+1)/96
+const ay=198-248*(a*log(a)+(1-a)*log(1-a)+log(2))
+const by=198-248*(b*log(b)+(1-b)*log(1-b)+log(2))
+line(88+480*a,ay,88+480*b,by,ink,3)
+}
+line(px-48,py+rise,px+48,py-rise,gold,4)
+dot(px,py,6,blue)
+mark(61,53,"G",ink)
+mark(581,262,"ξ",ink)
+meter("反应商",q,2,"",blue)
+meter("切线斜率",8.314*298.15*slope/1000,2,"kJ/mol",gold)

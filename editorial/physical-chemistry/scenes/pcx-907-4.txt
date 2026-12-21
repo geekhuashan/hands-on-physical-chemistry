@@ -1,0 +1,31 @@
+减出来的负号指哪边？
+调大非谐常数
+从紫色倍频线出发，红箭头往左走才碰到青色泛频峰，左边的波数更低，这就是差值的负号。非谐常数从20涨到40逆厘米时，两处都左移，青峰多扣的两份也翻倍，红箭头量出的间隔便从40变成80逆厘米。峰形仅为示意。
+===画面===
+const correction=lerp(20,40,t)
+const overtone=4000-6*correction
+const doubled=4000-4*correction
+const peakX=65+2.15*(overtone-3720)
+const doubleX=65+2.15*(doubled-3720)
+const baseline=235
+line(65,baseline,596,baseline,muted)
+line(65,baseline,65,34,muted)
+dash(65,117,583,117,faint,1)
+mark(43,43,"I",ink)
+mark(596,258,"ν̃",ink)
+for(let i=0;i<80;i++){
+const nu=3720+3*i
+const next=nu+3
+const x=65+2.15*(nu-3720)
+const nx=65+2.15*(next-3720)
+const y=baseline-118*exp(0-pow((nu-overtone)/10,2))
+const ny=baseline-118*exp(0-pow((next-overtone)/10,2))
+line(x,y,nx,ny,aqua,3)
+}
+dash(peakX,77,peakX,baseline,aqua,1.5)
+dash(doubleX,77,doubleX,baseline,violet,2)
+arrow(doubleX,77,peakX,77,red,3)
+mark(peakX,52,"ν̃₀₂",aqua)
+mark(doubleX,52,"2ν̃",violet)
+meter("第一泛频",overtone,0,"cm⁻¹",aqua)
+meter("有向差值",overtone-doubled,0,"cm⁻¹",red)

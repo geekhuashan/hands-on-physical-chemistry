@@ -1,0 +1,78 @@
+滤料加倍，每克能多吸多少染料？
+滤料 0.50克
+滤料 1.00克
+蓝水入杯|两档都从同一杯两百毫升蓝水起步，留意水位保持不变，蓝点开始向杯底滤料转移。|n_0=c_0V
+染料转移|水中蓝点渐淡，滤料边缘的琥珀点渐亮，右图横向距离随水中浓度的降幅增大。|n_0=cV+qm
+摊到每克|把横轴的浓度降幅乘杯中体积，再除以干滤料质量，就得到亮点在纵轴上的每克吸附量。|q=\frac{(c_0-c)V}{m}
+假设水量恒定且染料只在水和滤料间转移，动画示意转移过程，半克档终点每克吸附0.024毫摩尔。
+蓝水与滤料
+每克吸附量
+延长接触时间
+===画面===
+const mass=k===0?0.50:1.00, c0=0.100, vol=0.200, ce=k===0?0.040:0.025;
+const progress=ease(t,0,0.94), loss=(c0-ce)*progress, conc=c0-loss, uptake=loss*vol/mass;
+const transferred=loss*vol*1000, grains=k===0?5:10;
+const ox=379, oy=247, sx=2410, sy=5900;
+const gx=ox+loss*sx, gy=oy-uptake*sy;
+const ex=ox+(c0-ce)*sx, ey=oy-(c0-ce)*vol/mass*sy;
+const altLoss=k===0?0.075:0.060, altMass=k===0?1.00:0.50;
+const ax=ox+altLoss*sx, ay=oy-altLoss*vol/altMass*sy;
+oval(153,159,123,115,ink,0.045);
+oval(153,252,109,14,muted,0.23);
+box(56,47,194,199,ink,0.055,19);
+box(61,101,184,140,blue,0.07+0.31*conc/c0,13);
+oval(153,102,92,13,blue,0.10+0.26*conc/c0);
+arc(153,61,96,0.21,pi-0.21,ink,1,0.06);
+line(56,63,56,219,muted,2.5);
+line(250,63,250,219,muted,2.5);
+arc(77,219,21,pi/2,pi,muted,2.5);
+arc(229,219,21,0,pi/2,muted,2.5);
+line(77,240,229,240,muted,2.5);
+ring(44,102,3,muted,1.5);
+dash(48,102,61,102,muted,1);
+oval(153,62,98,15,muted,0.18);
+oval(153,60,96,12,ink,0.07);
+line(65,61,241,61,ink,1,0.34);
+line(67,76,67,211,ink,2,0.24);
+line(239,74,239,213,ink,1.5,0.18);
+for(let i=0;i<6;i++){
+const tickY=103+i*20, tickW=i%2===0?12:7;
+line(242-tickW,tickY,242,tickY,ink,1.2,0.55);
+}
+for(let i=0;i<10;i++){
+if(i<grains){
+const px=85+(i%5)*34+(i>=5?8:0), py=i>=5?197:226;
+oval(px,py,13,9,muted,0.84);
+oval(px-3,py-2,8,5,faint,0.65);
+line(px-7,py+3,px+3,py+5,ink,1,0.24);
+}
+}
+for(let i=0;i<20;i++){
+const weight=clip(transferred-i), col=i%5, row=floor(i/5);
+const dx=85+col*33+6*sin(i*2.3+t*5), dy=120+row*17+4*cos(i*1.8+t*6);
+const site=i%grains, layer=floor(i/grains);
+const angle=pi+0.45+layer*0.65, px=85+(site%5)*34+(site>=5?8:0), py=site>=5?197:226;
+dot(dx,dy,3.5,aqua,0.94*(1-weight));
+dot(px+13*cos(angle),py+9*sin(angle),3.5,gold,0.98*weight);
+}
+arrow(266,131,266,217,aqua,2,0.38*(1-progress));
+for(let i=0;i<5;i++){
+line(ox,oy-i*40,600,oy-i*40,faint,1,0.48);
+line(ox+i*48,47,ox+i*48,oy,faint,1,0.48);
+}
+arrow(ox,oy,603,oy,muted,1.6);
+arrow(ox,oy,ox,42,muted,1.6);
+mark(594,271,"Δc",ink);
+mark(358,51,"q",ink);
+dash(ox,oy,ax,ay,violet,1.7,0.74);
+ring(ax,ay,5,violet,1.7,0.84);
+line(ox,oy,ex,ey,blue,2,0.50);
+ring(ex,ey,6,blue,1.7,0.80);
+line(ox,oy,gx,gy,aqua,3,0.95);
+dash(gx,oy,gx,gy,gold,1.4,0.74);
+dash(ox,gy,gx,gy,gold,1.4,0.74);
+ring(ox,oy,4,ink,1.3,0.78);
+dot(gx,gy,7,gold,0.21);
+dot(gx,gy,3.8,gold);
+meter("液相浓度",conc,3,"mmol/L",blue);
+meter("每克吸附",uptake,3,"mmol/g",gold);

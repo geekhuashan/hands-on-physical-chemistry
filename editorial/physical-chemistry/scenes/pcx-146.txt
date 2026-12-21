@@ -1,0 +1,70 @@
+白格越多，补下一格就越容易吗？
+白格五成
+白格九成
+翻开屏幕|拖动时左屏白格逐渐增多，右侧亮点同步沿曲线移动，先看白格概率怎样改变。|p_{\rm black}=1-p
+算入稀罕|右侧青段计入白格，紫段计入黑格，两段相加才是每格的平均信息。|H_2=-p\log_2p-(1-p)\log_2(1-p)
+停在曲线|亮点停下后对照两种按钮，五成落在峰顶，九成偏向右侧，平均信息随之降低。|H_2(0.5)=1,\quad H_2(0.9)\approx0.469
+假设各格独立，左屏百格按概率份额排色仅作示意，并非随机样本；白格九成时每格平均信息约为0.469比特。
+黑白平板
+概率与熵
+逐渐增加白格
+===画面===
+const u=ease(t,0,0.9);
+const p=lerp(0.05,k===0?0.5:0.9,u);
+const w=-p*log(p)/log(2),b=-(1-p)*log(1-p)/log(2),h=w+b;
+const gx=370,gy=250,gw=230,gh=160;
+const px=gx+gw*p,py=gy-gh*h;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(30,22,254,258,muted,1,18);
+box(34,26,246,250,faint,0.12,15);
+frame(40,39,234,229,faint,1,1,5);
+line(134,32,180,32,muted,3);
+dot(124,32,2,blue);
+for(let i=0;i<100;i++){
+const row=floor(i/10),col=i-row*10;
+const rank=i*37-floor(i*37/100)*100;
+const filled=(rank+0.5)/100<p;
+box(46+col*22,44+row*22,20,20,filled?ink:faint,1,2);
+}
+frame(46,44,218,218,blue,1,0.6,2);
+const scan=9*u,srow=floor(scan),sy=54+22*scan;
+line(43,sy,267,sy,gold,2,0.8);
+dot(271,sy,3,gold);
+line(148,272,166,272,muted,3);
+for(let i=0;i<5;i++){
+const yy=gy-i*gh/4;
+line(gx,yy,gx+gw,yy,faint,1,0.5);
+}
+for(let i=0;i<5;i++){
+const xx=gx+i*gw/4;
+line(xx,gy,xx,gy-gh,faint,1,0.5);
+}
+arrow(gx,gy,gx+gw+5,gy,muted,2);
+arrow(gx,gy,gx,gy-gh-24,muted,2);
+mark(605,271,"p",muted);
+mark(365,49,"H",muted);
+for(let i=0;i<80;i++){
+const a=i/80,c=(i+1)/80;
+const ha=a===0?0:-a*log(a)/log(2)-(1-a)*log(1-a)/log(2);
+const hc=c===1?0:-c*log(c)/log(2)-(1-c)*log(1-c)/log(2);
+line(gx+gw*a,gy-gh*ha,gx+gw*c,gy-gh*hc,blue,2,0.65);
+}
+for(let i=0;i<60;i++){
+const a=0.05+(p-0.05)*i/60,c=0.05+(p-0.05)*(i+1)/60;
+const ha=-a*log(a)/log(2)-(1-a)*log(1-a)/log(2);
+const hc=-c*log(c)/log(2)-(1-c)*log(1-c)/log(2);
+line(gx+gw*a,gy-gh*ha,gx+gw*c,gy-gh*hc,gold,3);
+}
+dash(px,py,gx,py,muted,1,0.7);
+line(px,gy,px,gy-gh*w,aqua,7);
+line(px,gy-gh*w,px,py,violet,7);
+dot(px,gy-gh*w,3,ink);
+const slope=log((1-p)/p)/log(2),dx=14;
+line(px-dx,py+gh*slope*dx/gw,px+dx,py-gh*slope*dx/gw,gold,2);
+ring(gx+gw*0.05,gy-gh*(-0.05*log(0.05)/log(2)-0.95*log(0.95)/log(2)),4,muted,2);
+ring(gx+gw*0.5,gy-gh,5,blue,2);
+dot(px,py,5,gold);
+ring(px,py,9,gold,1,0.4);
+meter("白格概率",100*p,1,"%",ink);
+meter("平均信息",h,3,"bit/格",gold);

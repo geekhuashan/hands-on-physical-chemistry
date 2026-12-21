@@ -1,0 +1,77 @@
+只换一面镜子，光跑一圈会变强吗？
+反射率95%
+反射率85%
+腔里有光|沿打印机的写字光束找到简化光腔，上排珠子更多，两种镜面下的材料增益相同。|g=\sigma\Delta N
+沿路增减|跟着琥珀光点看右图，光穿过材料时曲线上扬，碰到镜面反射时功率陡降。|\frac{\mathrm dP}{P}=(g-\alpha)\mathrm dx
+回到起点|光回到左镜后，把右图终点与青绿起始线比较，终点越过起始线才满足起振的功率条件。|M=R_1R_2e^{2(g-\alpha)L}>1
+示意腔长十厘米，假设微弱光不改变均匀反转且往返相位吻合，右镜反射率为95%时回到起点约为初始功率的1.06倍。
+打印机光腔
+往返功率
+推进光点
+===画面===
+const u=ease(t,0,0.94), r=k===0?0.95:0.85, s=0.2*u, a=0.8-0.2;
+const outbound=s<0.1, p=exp(a*s)*(outbound?1:r)*(u>=1?0.99:1);
+const lx=48, rx=266, cy=142, px=lerp(lx,rx,1-abs(2*u-1));
+const x0=379, xm=490, xz=601, y0=150, scale=530, gx=lerp(x0,xz,u), gy=y0-scale*(p-1);
+const pMid=exp(a*0.1), pBack=r*exp(a*0.2), pEnd=0.99*pBack;
+const yMid=y0-scale*(pMid-1), yDrop=y0-scale*(pMid*r-1), yBack=y0-scale*(pBack-1), yEnd=y0-scale*(pEnd-1);
+box(0,0,640,300,faint);
+line(320,25,320,275,faint,1,0.5);
+box(26,70,264,147,faint,0.17,18);
+frame(26,70,264,147,muted,1,0.65,18);
+box(54,105,206,74,blue,0.15,8);
+frame(54,105,206,74,blue,1,0.63,8);
+line(55,113,258,113,blue,1,0.34);
+line(55,171,258,171,blue,1,0.34);
+for(let i=0;i<9;i++){
+const tx=58+25*i;
+line(tx,193,tx,i%2===0?203:199,muted,1,0.72);
+}
+line(58,193,258,193,muted,1,0.55);
+line(57,cy,258,cy,blue,2,0.36);
+box(37,89,10,106,muted,0.65,4);
+box(46,92,4,100,ink,0.9,2);
+box(268,89,12,106,muted,0.65,4);
+box(264,92,4,100,r===0.95?ink:violet,0.9,2);
+line(71,238,244,238,aqua,1,0.36);
+line(71,264,244,264,blue,1,0.36);
+for(let i=0;i<10;i++){
+dot(76+18*i,231,4.2,aqua,0.9);
+}
+for(let i=0;i<2;i++){
+dot(76+18*i,257,4.2,blue,0.9);
+}
+dash(49,124,49,160,ink,1,0.65);
+const travelEnd=outbound?lx:rx, beamR=5+26*(p-0.85), flash=clip(1-abs(2*u-1)*12), leak=1-r;
+line(travelEnd,cy,px,cy,gold,3.5,0.82);
+oval(px,cy,beamR+7,beamR+5,gold,0.16);
+dot(px,cy,beamR,gold);
+dot(px,cy,2.7,ink);
+arrow(outbound?127:187,86,outbound?187:127,86,u>=1?aqua:gold,2.5,0.95);
+line(270,cy,287,cy,violet,1+16*leak,flash*(0.25+4*leak));
+line(29,cy,44,cy,violet,1.5,clip(1-16*(1-u))*0.6);
+for(let i=0;i<5;i++){
+line(x0,62+44*i,xz,62+44*i,faint,1,0.47);
+}
+arrow(x0,251,612,251,muted,1.6);
+arrow(x0,251,x0,36,muted,1.6);
+mark(368,42,"P",ink);
+mark(608,269,"s",ink);
+dash(x0,y0,xz,y0,aqua,1.5,0.7);
+dash(xm,61,xm,251,muted,1,0.42);
+dash(xz,61,xz,251,muted,1,0.42);
+for(let i=0;i<48;i++){
+const v=i/48, w=(i+1)/48, f=i<24?1:r, q=max(v,min(w,u));
+line(lerp(x0,xz,v),y0-scale*(f*exp(a*0.2*v)-1),lerp(x0,xz,w),y0-scale*(f*exp(a*0.2*w)-1),blue,2,0.42);
+if(u>v){
+line(lerp(x0,xz,v),y0-scale*(f*exp(a*0.2*v)-1),lerp(x0,xz,q),y0-scale*(f*exp(a*0.2*q)-1),gold,2.8);
+}
+}
+line(xm,yMid,xm,yDrop,red,2.6,u>=0.5?0.95:0.33);
+line(xz,yBack,xz,yEnd,red,2.6,u>=1?0.95:0.33);
+dash(gx,gy,gx,251,gold,1,0.45);
+dot(x0,y0,4,aqua);
+ring(gx,gy,8,u>=1?(p>1?aqua:red):gold,1.5,0.9);
+dot(gx,gy,4.6,gold);
+meter("累计路程",100*s,1,"cm",blue);
+meter("相对功率",p,3,"倍",gold);

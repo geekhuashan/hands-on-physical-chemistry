@@ -1,0 +1,68 @@
+同样一碟油，多加一倍能多撑多久？
+初量12 μM
+初量24 μM
+油中余量|浅蓝碟里盛着同样多的油，青点每颗代表每升一微摩尔抑制剂，空圈留着初量的位置。|c_I(0)=c_{I,0}
+逐步消耗|两颗红点靠拢示意一次拦截，右侧亮点沿直线下滑，每过一小时余量就少一微摩尔每升。|\frac{dc_I}{dt}\simeq-\frac{R_i}{q}
+读出时长|沿琥珀线走到余量为零，再看横轴落点，初量除以每小时的消耗量就是估计的诱导时间。|t_{\mathrm{ind}}\simeq\frac{q c_{I,0}}{R_i}
+假设每升油每小时引发两微摩尔自由基，每个抑制剂分子平均捕获两个，初量为每升十二微摩尔时，横轴落点约为十二小时。
+食用油碟
+抑制剂余量
+推进放置时间
+===画面===
+const initial=12+12*k, rate=2/2, duration=initial/rate;
+const hours=duration*min(1,t/0.96), spent=rate*hours, remaining=max(0,initial-spent);
+const gx=380, gy=243, sx=8.5, sy=7.5;
+const px=gx+sx*hours, py=gy-sy*remaining, endX=gx+sx*duration, startY=gy-sy*initial;
+oval(156,221,118,29,faint,0.29);
+oval(156,203,123,39,blue,0.26);
+oval(156,193,125,47,muted,0.82);
+oval(156,182,128,51,blue,0.53);
+oval(156,170,128,56,ink,0.81);
+oval(156,170,125,53,blue,0.43);
+oval(156,172,114,45,aqua,0.24);
+oval(156,174,109,42,gold,0.23);
+oval(156,180,104,34,gold,0.12);
+line(49,162,65,150,ink,2,0.56);
+line(71,146,91,138,ink,2,0.36);
+line(211,207,228,202,ink,2,0.30);
+line(235,199,251,190,ink,2,0.44);
+for(let i=0;i<24;i++){
+const cx=74+23*(i-8*floor(i/8)), cy=153+20*floor(i/8);
+const share=clip(i+1-spent);
+if(i<initial){
+ring(cx,cy,5,ink,1,0.38);
+dot(cx,cy,4.6*sqrt(share),aqua,share>0?0.95:0);
+}
+}
+if(remaining>0){
+const active=floor(spent), fraction=spent-active;
+const cx=74+23*(active-8*floor(active/8)), cy=153+20*floor(active/8);
+const gap=7-5*fraction;
+ring(cx,cy,8,gold,1.5,0.84);
+dot(cx-gap,cy-10+6*fraction,2.8,red,0.83);
+dot(cx+gap,cy-10+6*fraction,2.8,red,0.83);
+}
+line(321,36,321,261,faint,1,0.62);
+for(let i=1;i<5;i++){
+const yy=gy-i*6*sy, xx=gx+i*6*sx;
+line(gx,yy,598,yy,faint,1,0.63);
+line(xx,gy-190,xx,gy,faint,1,0.63);
+line(gx-4,yy,gx+4,yy,muted,1,0.9);
+line(xx,gy-4,xx,gy+4,muted,1,0.9);
+}
+arrow(gx,gy,606,gy,muted,1.6);
+arrow(gx,gy,gx,43,muted,1.6);
+mark(358,45,"cᵢ",ink);
+mark(610,266,"t",ink);
+dash(gx,gy-sy*(36-initial),gx+sx*(36-initial)/rate,gy,muted,1.4,0.65);
+line(gx,startY,endX,gy,blue,2.8,0.75);
+ring(gx,startY,4.5,blue,1.8,0.95);
+ring(endX,gy,6.5,blue,2,0.95);
+dash(px,py,px,gy,gold,1.2,0.66);
+dash(gx,py,px,py,gold,1.2,0.56);
+line(gx,startY,px,py,aqua,3.3,0.95);
+dot(px,gy,3.2,gold,0.88);
+ring(px,py,9,gold,1.3,0.48);
+dot(px,py,5,gold,1);
+meter("抑制剂",remaining,1,"μmol/L",blue);
+meter("经过时间",hours,1,"h",blue);

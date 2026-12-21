@@ -1,0 +1,66 @@
+同一颗珠子换水后为何反向？
+清水1000
+盐水1100
+看珠子|金珠从同一高度释放，换液体后迁移方向翻转，珠子体积与真实质量在两次对照中保持相同。|m=\rho_{\mathrm p}V
+比推力|蓝色向上箭头表示浮力，白色向下箭头表示重力，比较两箭头长度就能判断金色合力方向。|F_z=(\rho_0-\rho_{\mathrm p})Vg
+算修正|金点随珠子高度沿直线移动，液体改变使势能斜率翻转，两次运动都沿势能降低的方向发生。|U=m^*gh,\quad F_z=-m^*g
+按钮密度以千克每立方米计。假设珠子完全浸没、液体均匀，两档合力大小均约0.49微牛，位移只示意方向。
+杯中的同一珠
+高度与势能
+松手观察浮沉
+===画面===
+const u=ease(t,0,0.9), rho=k===0?1000:1100, vol=1e-9, mass=1.05e-6, grav=9.81;
+const effective=mass-rho*vol, force=-effective*grav, direction=k===0?-1:1;
+const height=direction*2*u, energy=effective*grav*height*1e9, cy=150-height*32, px=484+height*48, py=150-energy*0.085;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(52,43,210,214,blue,0.12,8);
+line(52,43,262,43,aqua,2,0.8);
+line(46,30,46,258,ink,3);
+line(268,30,268,258,ink,3);
+arc(58,258,12,pi/2,pi,ink,3);
+arc(256,258,12,0,pi/2,ink,3);
+line(58,270,256,270,ink,3);
+for(let i=0;i<7;i++){
+const yy=62+i*28;
+line(250,yy,260,yy,muted,1.5,0.8);
+}
+dash(154,68,154,232,muted,1.5,0.7);
+dash(64,150,239,150,muted,1,0.6);
+ring(154,150,20,muted,1.5,0.75);
+line(154,150,154,cy,gold,3,0.6);
+for(let i=0;i<8;i++){
+const phase=i/7, yy=150-direction*64*u*phase;
+dot(154,yy,2,gold,0.15+0.35*phase);
+}
+dot(154,cy,20,gold);
+oval(148,cy-7,7,4,ink,0.55);
+arc(154,cy,15,0.2,1.5,ink,1.5,0.4);
+arrow(123,cy+15,123,cy+15-rho*vol*grav*6.8e6,blue,4);
+arrow(183,cy-15,183,cy-15+mass*grav*6.8e6,ink,4);
+arrow(215,cy,215,cy-direction*30,gold,3);
+line(134,cy,143,cy,blue,2,0.65);
+line(174,cy,182,cy,ink,2,0.65);
+for(let i=0;i<5;i++){
+const gx=388+i*48;
+line(gx,38,gx,259,faint,1,0.5);
+const gy=48+i*51;
+line(368,gy,600,gy,faint,1,0.5);
+}
+arrow(366,150,604,150,muted,2);
+arrow(484,262,484,34,muted,2);
+mark(607,170,"h",ink);
+mark(503,35,"U",ink);
+for(let i=0;i<48;i++){
+const ha=-2.2+i*4.4/48, hb=-2.2+(i+1)*4.4/48;
+const ea=effective*grav*ha*1e9, eb=effective*grav*hb*1e9;
+line(484+ha*48,150-ea*0.085,484+hb*48,150-eb*0.085,blue,2.5,0.65);
+const hc=height*i/48, hd=height*(i+1)/48;
+line(484+hc*48,150-effective*grav*hc*1e9*0.085,484+hd*48,150-effective*grav*hd*1e9*0.085,gold,4);
+}
+dash(px,150,px,py,gold,1.5,0.75);
+dash(484,py,px,py,gold,1.5,0.75);
+ring(484,150,5,ink,1.5);
+dot(px,py,6,gold);
+meter("高度",height,2,"mm",gold);
+meter("势能",energy,0,"pJ",gold);

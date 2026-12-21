@@ -1,0 +1,32 @@
+为什么活度要乘自己？
+调高活度
+两个 OH⁻ 各贡献一个相同的 a，图上用蓝色横边和青色竖边表示。把 a 从 0.002 拉到 0.004，两条边都翻倍，铺出的面积就变成四倍。纯银、氧化银的活度为一，水也近似取一，所以这个面积就对应 Q。
+===画面===
+const a=lerp(0.002,0.010,t)
+const s=16800*a
+const x=237
+const y=237
+const base=16800*0.002
+box(x,y-s,s,s,aqua,0.22)
+box(x,y-s,base,s,blue,0.16)
+box(x,y-base,s,base,blue,0.16)
+for(let i=1;i<5;i++){
+const pos=i*s/5
+line(x+pos,y-s,x+pos,y,blue,1,0.27)
+line(x,y-pos,x+s,y-pos,blue,1,0.27)
+}
+frame(x,y-s,s,s,muted,1)
+dash(x+base,y-s,x+base,y,blue,1)
+dash(x,y-base,x+s,y-base,blue,1)
+line(x,y,x+s,y,blue,4)
+line(x,y,x,y-s,aqua,4)
+line(x,y+5,x,y+14,blue,1)
+line(x+s,y+5,x+s,y+14,blue,1)
+line(x-14,y,x-5,y,aqua,1)
+line(x-14,y-s,x-5,y-s,aqua,1)
+mark(x+s/2,266,"a",blue)
+mark(x-32,y-s/2,"a",aqua)
+dash(x+s+6,y-s/2,x+s+34,y-s/2,muted,1)
+mark(x+s+53,y-s/2,"Q",ink)
+meter("氢氧根活度",a,4,"1",blue)
+meter("反应商",a*a,6,"1",aqua)

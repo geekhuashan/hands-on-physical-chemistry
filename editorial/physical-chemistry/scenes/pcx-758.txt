@@ -1,0 +1,73 @@
+同样放十一秒，哪张奶泡膜更厚？
+黏度2 mPa·s
+黏度4 mPa·s
+找泡膜|杯里的青线标出相邻气泡间的一张膜，下方放大后可见两面慢慢靠近。|h=V/(\pi R^2)
+看排液|顺着青色箭头看奶液流向两端，夹层中央流得更快，膜越薄就排得越慢。|\frac{dh}{dt}=-\frac{2\Delta p}{3\eta R^2}h^3
+读直线|沿右图直线读出倒平方，再开平方取倒数，就得到同一时刻的膜厚。|h=(h_0^{-2}+\frac{4\Delta p}{3\eta R^2}t)^{-1/2}
+假设半径半毫米的水平膜压差恒为一百帕且界面无滑移，膜厚放大示意，低黏度膜在十一点二五秒剩半微米。
+奶泡膜剖面
+厚度倒平方
+让奶液外流
+===画面===
+const eta=k===0?0.002:0.004,R=0.0005,dp=100,h0=0.000001;
+const u=ease(t,0,0.9),seconds=11.25*u,slope=4*dp*h0*h0/(3*eta*R*R),q=1+slope*seconds,h=1/sqrt(q);
+const mid=211,gap=32*h,topY=mid-gap,bottomY=mid+gap;
+const x0=378,x1=595,y0=250,scale=48,x=x0+(x1-x0)*u,y=y0-scale*q,yStart=y0-scale,yEnd=y0-scale*(1+slope*11.25);
+box(32,141,250,128,blue,0.07,17);
+frame(32,141,250,128,muted,1,0.5,17);
+dash(164,78,275,140,muted,1,0.45);
+dash(121,78,39,140,muted,1,0.45);
+box(89,58,106,17,blue,0.16,7);
+oval(141,55,48,24,blue,0.14);
+oval(140,42,19,12,blue,0.23);
+line(77,67,204,67,ink,2,0.85);
+line(83,69,94,117,ink,2,0.8);
+line(198,69,187,117,ink,2,0.8);
+arc(101,117,7,pi/2,pi,ink,2,0.8);
+arc(180,117,7,0,pi/2,ink,2,0.8);
+line(101,124,180,124,ink,2,0.8);
+box(100,114,81,7,aqua,0.4,3);
+for(let i=0;i<7;i++){
+const bx=101+i*13,by=61-18*sin(pi*i/6);
+ring(bx,by,6+i%2,ink,1,0.62);
+ring(bx+3,96+4*sin(i*2),6,ink,1,0.47);
+}
+oval(142,71,22,8,blue,0.35);
+oval(142,85,22,7,blue,0.35);
+line(121,78,164,78,aqua,3);
+dash(63,179,250,179,muted,1,0.55);
+dash(63,243,250,243,muted,1,0.55);
+oval(57,211,16,45,aqua,0.19);
+oval(257,211,16,45,aqua,0.19);
+box(56,topY,202,2*gap,aqua,0.16,11);
+line(62,topY,252,topY,aqua,2);
+line(62,bottomY,252,bottomY,aqua,2);
+for(let i=0;i<12;i++){
+const row=i%3-1,f=row*0.65,side=i<6?-1:1,phase=(i%6<3?0.13:0.64)+0.66*(1-f*f)*log(q);
+const travel=phase-floor(phase),dx=9+79*travel;
+dot(157+side*dx,mid+gap*f,2,aqua,0.15+0.8*sin(pi*travel));
+}
+const reach=14+49*h*h;
+arrow(125,mid,125-reach,mid,aqua,2,0.85);
+arrow(189,mid,189+reach,mid,aqua,2,0.85);
+line(157,topY,157,bottomY,gold,1.5);
+line(152,topY,162,topY,gold,2);
+line(152,bottomY,162,bottomY,gold,2);
+for(let i=0;i<5;i++){
+const gy=y0-scale*i;
+line(x0,gy,x1,gy,faint,1,0.62);
+line(x0+i*(x1-x0)/4,47,x0+i*(x1-x0)/4,y0,faint,1,0.5);
+}
+arrow(x0,y0,610,y0,muted,1.5);
+arrow(x0,y0,x0,41,muted,1.5);
+mark(605,268,"t",ink);
+mark(378,26,"h⁻²",ink);
+line(x0,yStart,x1,yEnd,blue,2,0.42);
+line(x0,yStart,x,y,aqua,3);
+dash(x0,y,x,y,gold,1,0.62);
+dash(x,y,x,y0,gold,1,0.62);
+ring(x0,yStart,5,muted,1.5);
+ring(x1,yEnd,5,blue,1.5);
+dot(x,y,4.5,gold);
+meter("膜厚",h,3,"μm",blue);
+meter("倒平方",q,2,"μm⁻²",blue);

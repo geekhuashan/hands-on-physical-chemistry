@@ -1,0 +1,30 @@
+为什么外层贡献更大？
+把薄壳外移
+蓝箭头指向壳的内缘，金带表示等厚薄壳。密度比值固定为2，半径从0.50增至1.00纳米，球面面积增为四倍。用球面面积乘壳厚近似壳体积，算出的平均邻居数也增为四倍。
+===画面===
+const r=lerp(0.50,1.00,t)
+const dr=0.04
+const inner=112*r
+const outer=112*(r+dr)
+const area=4*pi*r*r
+const count=area*dr*1.15*2
+oval(320,150,inner,inner,blue,0.10)
+ring(320,150,(inner+outer)/2, gold,outer-inner,0.65)
+ring(320,150,outer,gold,2)
+ring(320,150,inner,blue,2)
+for(let i=0;i<36;i++){
+const a=2*pi*i/36
+const b=2*pi*(i+1)/36
+const back=i>=18
+line(320+inner*cos(a),150+0.28*inner*sin(a),320+inner*cos(b),150+0.28*inner*sin(b),blue,1,back ? 0.22 : 0.58)
+line(320+0.38*inner*cos(a),150+inner*sin(a),320+0.38*inner*cos(b),150+inner*sin(b),blue,1,back ? 0.22 : 0.58)
+}
+dot(320,150,4,ink)
+arrow(320,150,320+inner,150,blue,3)
+mark(320+0.53*inner,150-0.55*inner,"r",blue)
+line(320+inner,154,320+inner,207,gold,1)
+line(320+outer,154,320+outer,219,gold,1)
+line(320+outer,219,463,219,gold,1)
+mark(486,219,"dr",ink)
+meter("球面面积",area,2,"nm²",blue)
+meter("壳层贡献",count,2,"个",gold)

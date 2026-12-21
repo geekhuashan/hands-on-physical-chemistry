@@ -1,0 +1,37 @@
+漏口没变，为什么显色更快？
+增大平衡比
+示意中，蓝槽的[A]保持在0.040摩尔每升。K从0.25增到0.75，青槽的[I]就按K[A]增为三倍。每秒转化的比例k₂没变，可供转化的I多了三倍，金色出口的速率v也变成三倍。
+===画面===
+const ratio=lerp(0.25,0.75,t)
+const a=0.040
+const intermediate=ratio*a
+const rate=0.20*intermediate
+const blueHeight=140
+const aquaHeight=blueHeight*ratio
+const surface=228-aquaHeight
+const stream=rate*2000
+box(77,228-blueHeight,152,blueHeight,blue,0.24)
+box(284,surface,152,aquaHeight,aqua,0.30)
+line(77,228-blueHeight,229,228-blueHeight,blue,3)
+line(284,surface,436,surface,aqua,3)
+line(76,66,76,229,ink,2)
+line(76,229,230,229,ink,2)
+line(230,229,230,66,ink,2)
+line(283,66,283,229,ink,2)
+line(283,229,437,229,ink,2)
+line(437,66,437,199,ink,2)
+line(437,218,437,229,ink,2)
+arrow(235,154,278,154,aqua,2)
+arrow(278,177,235,177,blue,2)
+line(437,199,478,199,ink,2)
+line(437,218,467,218,ink,2)
+line(478,199,478,217,ink,2)
+line(437,208,470,208,gold,stream)
+line(470,208,470,249,gold,stream)
+arc(523,230,55,0.37,2.77,ink,2)
+mark(153,53,"A",blue)
+mark(360,53,"I",aqua)
+mark(498,184,"k₂",ink)
+mark(535,238,"P",gold)
+meter("平衡比",ratio,2,"1",aqua)
+meter("初速",rate,3,"mol/(L·s)",gold)

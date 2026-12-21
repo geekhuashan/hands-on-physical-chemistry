@@ -1,0 +1,31 @@
+除以F后，表针该读多少？
+调大外内比
+蓝外圈和紫内圈上的针位分别对应下方的摩尔电位能差和电势差读数。310开尔文时，外内活度比为0.10，摩尔电位能差约为每摩尔−5.93千焦，换成焦耳每摩尔再除以F，得到约−61.5毫伏。
+===画面===
+const ratio = 0.10+0.10*t
+const energy = 8.314*310*log(ratio)
+const voltage = 1000*energy/96485
+const cx = 320
+const cy = 241
+const start = 3.34
+const end = 2*pi-0.20
+const angle = end+(end-start)*voltage/70
+arc(cx,cy,163,start,end,muted,2)
+arc(cx,cy,148,start,end,blue,3)
+arc(cx,cy,109,start,end,violet,3)
+for(let i=0;i<15;i++){
+const a = start+(end-start)*i/14
+const inner = i%2==0 ? 136 : 142
+const innerV = i%2==0 ? 97 : 103
+line(cx+inner*cos(a),cy+inner*sin(a),cx+148*cos(a),cy+148*sin(a),blue,2)
+line(cx+innerV*cos(a),cy+innerV*sin(a),cx+109*cos(a),cy+109*sin(a),violet,2)
+}
+line(cx,cy,cx+148*cos(angle),cy+148*sin(angle),gold,4)
+dot(cx+148*cos(angle),cy+148*sin(angle),5,blue)
+dot(cx+109*cos(angle),cy+109*sin(angle),5,violet)
+dot(cx,cy,9,ink)
+mark(320,49,"FVₘ",blue)
+mark(320,155,"Vₘ",violet)
+mark(505,205,"0",muted)
+meter("电位项差",energy/1000,2,"kJ/mol",blue)
+meter("平衡电势",voltage,1,"mV",violet)

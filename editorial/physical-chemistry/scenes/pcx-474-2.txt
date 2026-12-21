@@ -1,0 +1,30 @@
+同一个位置为何读得更小？
+推进阶跃时间
+金针固定在离板约63微米处。蓝尺从0到1的整段长2√Dt，分成四小格。时间从1秒增至4秒，整段长度翻倍，针对应的η由1降至0.5，针处的相对浓度u随之降低。
+===画面===
+const seconds=1+3*t
+const x=2*sqrt(1000)
+const length=x*sqrt(seconds)
+const plate=96
+const pin=plate+3.2*x
+const end=plate+3.2*length
+box(plate,71,468,89,aqua,0.09)
+line(plate,71,564,71,aqua,2)
+line(plate,160,564,160,muted,2)
+line(564,71,564,160,muted,2)
+box(plate-17,58,17,115,ink,0.85,3)
+line(plate,202,570,202,faint,2)
+box(plate,193,end-plate,18,blue,0.14,3)
+line(plate,202,end,202,blue,3)
+for(let i=0;i<5;i++){
+const tick=plate+(end-plate)*i/4
+line(tick,193,tick,211,blue,2)
+}
+line(pin,93,pin,178,gold,3)
+arrow(pin,178,pin,190,gold,3)
+mark(pin,55,"x",gold)
+mark(plate,238,"0",ink)
+mark(end,238,"1",blue)
+mark(pin,265,"η",gold)
+meter("整段长度",length,1,"μm",blue)
+meter("针的位置",x/length,2,"1",gold)

@@ -1,0 +1,31 @@
+平均能量落在什么位置？
+升高热浴温度
+把两态的能量画在横梁两端，用青绿和紫色圆片示意两态的份额。支点U让两边的份额乘上各自到支点的距离后刚好相等，因此它的位置就是ΣpᵢEᵢ。升到330 K，紫色份额约占34.7%，支点也离右端更近。
+===画面===
+const temp = 300 + 30*t
+const w = exp(-2.87e-21/(1.38e-23*temp))
+const p = w/(1+w)
+const x = 58 + 524*p
+const r0 = 49*sqrt(1-p)
+const r1 = 49*sqrt(p)
+line(58,170,582,170,ink,6)
+line(58,161,58,180,muted,2)
+line(582,161,582,180,muted,2)
+dot(58,107,r0,aqua,0.28)
+ring(58,107,r0,aqua,3)
+ring(58,107,r0-5,aqua,1)
+dot(582,107,r1,violet,0.28)
+ring(582,107,r1,violet,3)
+ring(582,107,r1-5,violet,1)
+arrow(58,107,58,163,aqua,3+5*(1-p))
+arrow(582,107,582,163,violet,3+5*p)
+line(x,174,x-18,211,gold,3)
+line(x,174,x+18,211,gold,3)
+line(x-18,211,x+18,211,gold,3)
+line(x-31,215,x+31,215,muted,2)
+dot(x,170,5,gold)
+mark(58,233,"E₀",ink)
+mark(x,248,"U",gold)
+mark(582,233,"E₁",ink)
+meter("高态概率",100*p,1,"%",violet)
+meter("平均能量",2.87*p,3,"zJ",gold)

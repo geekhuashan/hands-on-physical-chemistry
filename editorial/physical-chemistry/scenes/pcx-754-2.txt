@@ -1,0 +1,37 @@
+新滴更大，球皮怎么还少了？
+扫过球皮
+青绿色从球顶扫到球底，同时扫过三颗球各自相同的高度比例。扫完才读整张球皮。单颗球皮按半径的平方长，右边虽长到约 1.26 倍半径，A_f 也只有左边两张球皮 A_i 的约 79.4%。
+===画面===
+const ratio=pow(2,1/3)
+const small=51
+const large=small*ratio
+const cut=2*t-1
+const rM=0.00001
+const initial=8*pi*pow(rM,2)
+const finalArea=4*pi*pow(rM*ratio,2)
+dot(104,133,small,gold,0.16)
+dot(227,133,small,gold,0.16)
+dot(480,133,large,gold,0.16)
+for(let i=0;i<64;i++){
+const u=-1+(i+0.5)/32
+const width=sqrt(1-u*u)
+if(u<cut){
+line(104-small*width,133+small*u,104+small*width,133+small*u,aqua,2.1,0.72)
+line(227-small*width,133+small*u,227+small*width,133+small*u,aqua,2.1,0.72)
+line(480-large*width,133+large*u,480+large*width,133+large*u,aqua,2.5,0.72)
+}
+}
+ring(104,133,small,blue,2)
+ring(227,133,small,blue,2)
+ring(480,133,large,blue,2)
+const edge=sqrt(max(0,1-cut*cut))
+oval(104,133+small*cut,small*edge,small*edge*0.21,blue,0.27)
+oval(227,133+small*cut,small*edge,small*edge*0.21,blue,0.27)
+oval(480,133+large*cut,large*edge,large*edge*0.21,blue,0.27)
+line(53,204,278,204,muted,1)
+line(53,196,53,204,muted,1)
+line(278,196,278,204,muted,1)
+mark(165,230,"A_i",ink)
+mark(480,230,"A_f",ink)
+meter("初态已扫",initial*t*pow(10,9),2,"×10⁻⁹ m²",aqua)
+meter("末态已扫",finalArea*t*pow(10,9),2,"×10⁻⁹ m²",aqua)

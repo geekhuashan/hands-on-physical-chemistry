@@ -1,0 +1,68 @@
+把温度乘回去，还少了多少？
+自旋数不变
+自旋剩九成
+封管升温|青色液柱沿封管旁的温度计上升，固定磁场中的上下能级逐渐分得更均匀。|r=N_u/N_l=e^{-\Delta E/(k_BT)}
+净吸收|蓝色吸收谱从灰色初态轮廓向下收缩，下层多出的自旋越少，整条谱的面积就越小。|A\propto\Delta N\approx\frac{N\Delta E}{2k_BT}
+乘回温度|把着色谱面积乘以左侧的绝对温度，再除以初态的三万三千，就得到自旋数之比。|N/N_0\approx AT/(A_0T_0)
+固定磁场为零点三四特斯拉且吸收未饱和，示意升至330 K时，百单位对应原数，九十单位对应九成。
+恒温套内封管
+吸收谱面积
+缓慢升高温度
+===画面===
+const u=ease(t,0,0.93), temperature=300+30*u, fraction=1-0.1*k*u, area=110*300*fraction/temperature, scale=area/110;
+const tempY=213-121*u, width=83, peak=144, center=486, base=239, left=366, span=240;
+box(36,43,240,223,faint,0.22,24);
+frame(36,43,240,223,muted,2,0.7,24);
+box(46,77,220,178,blue,0.12,16);
+box(46,77,220,178,gold,0.13*u,16);
+frame(46,77,220,178,blue,2,0.48,16);
+line(48,84,265,84,blue,1,0.45);
+line(48,84,265,84,gold,2,0.7*u);
+box(82,25,101,217,faint,0.55,24);
+frame(82,25,101,217,ink,2,0.85,24);
+box(86,30,93,15,muted,0.84,6);
+line(98,39,167,39,ink,1,0.65);
+box(90,112,85,122,blue,0.30,18);
+oval(132.5,112,42,6,aqua,0.37);
+line(94,122,94,207,ink,2,0.26);
+line(73,249,192,249,muted,3,0.9);
+for(let i=0;i<10;i++){
+const px=113+39*(i%2), py=132+19*floor(i/2), visibility=i==9?1-k*u:1;
+ring(px,py,5,aqua,1.5,0.85*visibility);
+dot(px,py,2,aqua,visibility);
+}
+box(221,61,13,164,faint,0.85,6);
+frame(221,61,13,164,muted,1.5,0.8,6);
+box(224,tempY,7,230-tempY,aqua,0.92,3);
+dot(227.5,232,11,aqua,0.95);
+ring(227.5,232,13,muted,1.5,0.9);
+for(let i=0;i<7;i++){
+const tickY=213-121*i/6;
+line(238,tickY,238+(i%2==0?11:6),tickY,muted,1.4,0.8);
+}
+dash(203,213,220,213,muted,1,0.8);
+line(205,tempY,221,tempY,gold,2,0.95);
+dot(227.5,tempY,3.2,gold);
+line(321,38,321,262,faint,1,0.65);
+for(let i=0;i<4;i++){
+const gridY=base-40*(i+1);
+line(left,gridY,605,gridY,faint,1,0.42);
+}
+for(let i=0;i<80;i++){
+const px=left+span*i/80, nextX=px+span/80, shape=exp(-pow((px-center)/width,2)*2), nextShape=exp(-pow((nextX-center)/width,2)*2);
+const initialY=base-peak*shape, nextInitialY=base-peak*nextShape, currentY=base-peak*scale*shape, nextY=base-peak*scale*nextShape;
+line(px,currentY,px,base,blue,3.1,0.30);
+line(px,initialY,px,currentY,k==0?gold:red,2.8,0.29*u);
+line(px,initialY,nextX,nextInitialY,muted,1.4,0.85);
+line(px,currentY,nextX,nextY,aqua,2.4,0.98);
+}
+dash(center,base,center,base-peak,muted,1,0.8);
+dash(left,base-peak*scale,center,base-peak*scale,gold,1,0.55);
+arrow(left,base,611,base,muted,1.7);
+arrow(left,base,left,49,muted,1.7);
+dot(center,base-peak,4,muted);
+dot(center,base-peak*scale,4.2,gold);
+mark(365,33,"I",ink);
+mark(611,260,"B",ink);
+meter("温度",temperature,1,"K",blue);
+meter("谱面积",area,1,"a.u.",blue);

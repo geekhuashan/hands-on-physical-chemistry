@@ -1,0 +1,35 @@
+库存变少，为什么还是三比一？
+推迟接料
+每次都用两只空碗接1分钟。上盒的c_A越少，两碗新添的液面就一起变低。第一分钟，青碗和蓝碗约添13.6和4.5毫摩尔每升。两路都乘着同一份随时间下降的c_A，相除时它约掉，只留下k₁/k₂。
+===画面===
+const tau=9*t
+const a=100*exp(-0.20*tau)
+const loss=a*(1-exp(-0.20))
+const b=0.75*loss
+const c=0.25*loss
+const hb=4.9*b
+const hc=4.9*c
+box(241,120-0.74*a,158,0.74*a,gold,0.55)
+line(241,120-0.74*a,399,120-0.74*a,gold,2)
+frame(239,44,162,78,ink,2,1,4)
+line(284,122,284,141,muted,8)
+line(284,141,172,141,muted,8)
+line(356,122,356,141,muted,8)
+line(356,141,468,141,muted,8)
+arrow(172,141,172,175,aqua,2+0.33*b)
+arrow(468,141,468,175,blue,2+0.33*c)
+box(86,262-hb,172,hb,aqua,0.5)
+box(382,262-hc,172,hc,blue,0.5)
+line(86,262-hb,258,262-hb,aqua,2)
+line(382,262-hc,554,262-hc,blue,2)
+line(84,184,84,263,ink,3)
+line(260,184,260,263,ink,3)
+line(84,263,260,263,ink,3)
+line(380,184,380,263,ink,3)
+line(556,184,556,263,ink,3)
+line(380,263,556,263,ink,3)
+mark(320,30,"A",ink)
+mark(52,224,"B",aqua)
+mark(589,224,"C",blue)
+meter("左碗增量",b,1,"mmol/L",aqua)
+meter("右碗增量",c,1,"mmol/L",blue)

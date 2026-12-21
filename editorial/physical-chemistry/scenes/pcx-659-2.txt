@@ -1,0 +1,31 @@
+为什么滴重要除以一圈的长？
+剪开展平管沿
+示意把第1组的蓝色管沿剪开拉直，假设a为1毫米、f₁为1。两端越拉越开，蓝线本身始终约6.28毫米。40毫克的滴重由这整段接触线分担，除以2πa，就能折算出每米分担的力γ₁。
+===画面===
+const a=1
+const length=2*pi*a
+const bend=pi*(1-0.999*t)
+const half=225
+const radius=half/bend
+const span=length*sin(bend)/bend
+const endX=radius*sin(bend)
+const endY=216+radius*(cos(bend)-1)
+for(let i=0;i<80;i++){
+const p=bend*(i/40-1)
+const q=bend*((i+1)/40-1)
+line(320+radius*sin(p),216+radius*(cos(p)-1),320+radius*sin(q),216+radius*(cos(q)-1),blue,4)
+}
+for(let i=0;i<9;i++){
+const p=bend*(i/5-0.8)
+const x=320+radius*sin(p)
+const y=216+radius*(cos(p)-1)
+arrow(x,y-34,x,y-5,aqua,2)
+}
+if(endX>8){
+dash(320-endX,endY,320+endX,endY,muted,1,0.7)
+}
+dot(320-endX,endY,5,gold)
+dot(320+endX,endY,5,gold)
+mark(320,259,"2πa",ink)
+meter("端点间距",span,2,"mm",gold)
+meter("接触线长",length,2,"mm",blue)

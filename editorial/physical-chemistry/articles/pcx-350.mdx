@@ -1,0 +1,81 @@
+---
+title: "小铜铃的低音，怎么连上晶体储热？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-350"
+summary: "小铜铃的余音包含缓慢的长波振动。晶体在很低温时，能吸热的也主要是这些低频模式。"
+tags: ["生活里的物理化学"]
+---
+
+指尖捏住铜铃的提环，木棒在铃口同一点轻敲两次。第二下稍重，声音更响，拖在末尾的低音却几乎一样高。多给的能量去了哪儿？
+
+两下都只让铃身轻微变形。手劲主要改变摆幅，低音的快慢由铃形和弹性决定。把加能量的方式换成加热，同一摩尔铜从5开尔文拨到10开尔文，你猜再升一开尔文所需的热量会变成几倍？
+
+<Experiment name="pcx-350" revision="6bd4842fdccaeb48" />
+
+拖动升温滑杆，在5和10开尔文各停一次。左边放大的晶格位移里，示意波的峰距缩短。右边蓝线记录累计增加的热能，金色切线的斜率才回答此刻升温有多费劲
+
+## 铃口一动，谁跟着动
+
+铃口的亮边一处向外摆，旁边也跟着偏。晶格里的长波同样让许多相邻原子近乎同步地挪动，整块铜便可近似看成连续弹性体。铃的低音由外形约束，数晶体内部的波时，可取一个边长为$L$的大立方盒，让相对的面首尾相接。沿一条边多塞进一个整波，波矢分量就跳一格。
+
+$$
+\Delta q=\frac{2\pi}{L}
+$$
+
+<StepFigure name="pcx-350-1" revision="cd151f155876053a" />
+
+$L$用米，格距$\Delta q$用逆米。波矢大小$q$是$2\pi$除以波长。三个分量排成空间点阵，每个点可容纳两种横波和一种纵波。在各向同性的长波近似下，各支的角频率$\omega$随$q$线性增长，比例是该支的波速$v$。等宽频带对应等厚球壳，外层壳面积更大，模式数随$\omega^2$增长。把三支合起来，再配齐总数，便得到每单位角频率的模式数。
+
+$$
+D(\omega)=\frac{9N\omega^2}{\omega_D^3}
+$$
+
+<small className="pc-formula-note">等宽的频率小段里，模式数随频率的平方增加，直到截止频率正好数齐全部模式。</small>
+
+$\omega$和截止值$\omega_D$都用弧度每秒。$D(\omega)\,d\omega$就是一片薄壳里的模式数。从零数到截止处恰好有$3N$个，对应$N$个原子各自的三个位移方向。
+
+## 频率越高，能量台阶越高
+
+模式多也得分得到热。每多一份振动能要跨过$\hbar\omega$的台阶，拿热能尺度$k_{\mathrm B}T$作尺，就知道这一步有多高。
+
+$$
+x=\frac{\hbar\omega}{k_{\mathrm B}T},\qquad \theta_D=\frac{\hbar\omega_D}{k_{\mathrm B}}
+$$
+
+<StepFigure name="pcx-350-2" revision="1f2dff5572fe6b1a" />
+
+$\hbar$用焦耳秒，$k_{\mathrm B}$用焦耳每开尔文，绝对温度$T$用开尔文。$x$无量纲，$\theta_D$则把截止能量换算成开尔文。每个模式高出零温基线的平均能量是$\hbar\omega/(e^x-1)$，其中$e$是自然指数的底。用它乘每片薄壳的模式数，把薄片越切越细再求和，就得到以焦耳计的总内能$U$减去零温内能$U_0$。
+
+$$
+U-U_0=9Nk_{\mathrm B}T\left(\frac{T}{\theta_D}\right)^3\int_0^{\theta_D/T}\frac{x^3}{e^x-1}\,dx
+$$
+
+<small className="pc-formula-note">从零频到截止处逐层数，把每层的模式数乘上每个模式比零温多的能量，再加起来。</small>
+
+换成$x$作横轴，同样宽的薄片对应的频宽随$T$增长，球壳面积带来两个$T$因子，每个模式的能量再带来一个。低温时积分上限$\theta_D/T$很远，指数分母已把尾巴压得贴地，补到无穷远的面积可以忽略。积分近似为$\pi^4/15$，增加的热能便随温度的四次方增长。
+
+<figure className="pc-model not-prose"><fieldset><legend>晶格温度占德拜温度的比例</legend><div className="pc-choices"><label><input name="pc-7-8" className="pc-choice-0" type="radio" value="0" defaultChecked />2%</label><label><input name="pc-7-8" className="pc-choice-1" type="radio" value="1" />4%</label><label><input name="pc-7-8" className="pc-choice-2" type="radio" value="2" />6%</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">低温热容相对第一组 <strong>1 倍</strong></span><span className="pc-now pc-now-1">低温热容相对第一组 <strong>8 倍</strong></span><span className="pc-now pc-now-2">低温热容相对第一组 <strong>27 倍</strong></span></div><div className="pc-row pc-row-0"><span>2%</span><span><b style={{width:"3.704%"}} /></span><span>1 倍</span></div><div className="pc-row pc-row-1"><span>4%</span><span><b style={{width:"29.630%"}} /></span><span>8 倍</span></div><div className="pc-row pc-row-2"><span>6%</span><span><b style={{width:"100.000%"}} /></span><span>27 倍</span></div><figcaption>在德拜低温近似下，晶格热容与热力学温度的三次方成正比。温度翻倍，晶格热容约为八倍。</figcaption></figure>
+
+## 蓝线有多陡，升温就有多费劲
+
+固定体积，取蓝线上相邻两点，用增加的热量除以正的温差。让两点贴拢，割线就变成金色切线。展开四次方之差，除过温差后，只剩四个当前温度的三次方项，其余项随温差趋零。这个正斜率就是定容热容。
+
+$$
+C_V\simeq\frac{12\pi^4}{5}Nk_{\mathrm B}\left(\frac{T}{\theta_D}\right)^3
+$$
+
+<StepFigure name="pcx-350-3" revision="5aaa7b8fe8c73d69" />
+
+一摩尔铜取$\theta_D=340\,\mathrm{K}$，$Nk_{\mathrm B}$约为8.314焦耳每开尔文。乘上$12\pi^4/5$和温度比的立方，代入$5/340$得约0.00618焦耳每开尔文，代入$10/340$得约0.0495焦耳每开尔文，相差约八倍。两点都远低于340开尔文。接近这个温度就得保留积分上限。实测铜的总热容还含电子贡献。
+
+再轻敲一下，沿铃口追那圈晃动的亮边。同一条低音可以摇得更大声。加热时，铜的弹性还容得下许多内部的长波，温度一抬高，更多波也分到了能量。
+
+<small>生活里的物理化学　·　350　·　[知识树 · 德拜模型与低温立方律](/topics/physical-chemistry#s-7.6)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§7.6「晶体的热容问题」，第 431–434 页</summary>
+
+经典均分把每原子的三方向动能与势能相加，给出摩尔定容热容3R，却解释不了低温下降。Einstein 把 N 个原子化为3N 个同频谐振子，先求定位系统 A，再求 U 及式（7.111）的 C<sub>V</sub>。令 x=hν/kT，式（7.112）给出摩尔形式，高温回到3R，低温趋零。Debye 再允许频率分布并设最大频率 ν<sub>m</sub>，引入 Θ<sub>D</sub>=hν<sub>m</sub>/k，得到低温 T³律，补足单一频率模型的不足。
+
+</details>

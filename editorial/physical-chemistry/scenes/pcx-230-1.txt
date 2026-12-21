@@ -1,0 +1,32 @@
+为什么乙总占三分之一？
+圈入更多晶格
+示意图中每个细框圈住一个 A₂B 单元。上排青绿原子计入 n，两排所有原子都计入 m+n。圈入三组时，上排有三个乙，两排一共九个原子。每多圈一组，分子加一，分母加三，乙始终占三分之一。
+===画面===
+const groups=1+floor(4*t)
+const left=60
+const step=104
+const right=left+step*groups
+box(left,94,520,139,faint,0.35,12)
+for(let i=0;i<5;i++){
+const x=left+step*i
+const selected=i<groups
+const alpha=selected?1:0.22
+frame(x+5,101,94,125,muted,1,alpha,9)
+dot(x+52,128,14,aqua,alpha)
+ring(x+52,128,14,ink,1,alpha)
+dot(x+31,189,14,blue,alpha)
+dot(x+73,189,14,blue,alpha)
+ring(x+31,189,14,ink,1,alpha)
+ring(x+73,189,14,ink,1,alpha)
+}
+frame(left,95,right-left,137,gold,2,1,11)
+line(left,77,left,68,aqua,2)
+line(left,68,right,68,aqua,2)
+line(right,68,right,77,aqua,2)
+line(left,241,left,250,gold,2)
+line(left,250,right,250,gold,2)
+line(right,250,right,241,gold,2)
+mark((left+right)/2,43,"n",aqua)
+mark((left+right)/2,271,"m+n",ink)
+meter("乙原子",groups,0,"个",aqua)
+meter("总原子",3*groups,0,"个",blue)

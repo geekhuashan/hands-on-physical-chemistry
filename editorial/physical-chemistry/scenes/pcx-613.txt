@@ -1,0 +1,69 @@
+闪光过后，哪池的倒数涨得快？
+初浓度10μM
+初浓度20μM
+透光读数|像看变色镜片渐渐透亮一样看样品池，右侧探测光变亮时，下方差吸光度读数随之降低。|\Delta A=\varepsilon l c_X
+成对复合|池里亮点代表自由基，成对复合每次消耗两个，起初点越密，每毫秒减少得越多。|-\frac{dc_X}{dt}=2k_t c_X^2
+倒数直线|沿琥珀点的引导线读倒数，两池起点虽有高低，十毫秒内都增加十，斜率相同。|\frac{1}{\Delta A}-\frac{1}{\Delta A_0}=\frac{2k_t}{\varepsilon l}t
+假设闪光后均匀样品中只发生两两复合，光程为一厘米，拖动可逐点查看前十毫秒的反应，低浓度池终点差吸光度为零点零五。
+透明样品池
+差吸光度倒数
+推进闪光后时间
+===画面===
+const u=ease(t,0,0.9),ms=10*u,c0=k===0?10:20,b=100/c0,r=b+ms,a=1/r,c=100*a,trans=exp(-log(10)*a);
+const x0=390,x1=603,y0=247,scale=8.2,px=x0+(x1-x0)*u,py=y0-scale*r,sy=y0-scale*b;
+const other=15-b,oy=y0-scale*other;
+box(334,24,1,252,faint,0.55);
+box(31,131,25,38,muted,0.24,5);
+frame(31,131,25,38,muted,1.4,0.8,5);
+line(55,136,55,164,ink,3,0.85);
+box(58,145,48,10,aqua,0.21,2);
+line(60,150,104,150,aqua,2);
+box(105,63,108,169,blue,0.08,10);
+box(111,88,96,137,blue,0.17,5);
+oval(159,89,48,5,aqua,0.27);
+line(113,89,205,89,aqua,1,0.62);
+box(111,145,96,10,aqua,0.11,2);
+line(111,150,207,150,aqua,1,0.33);
+for(let i=0;i<24;i++){
+const col=i-4*floor(i/4),row=floor(i/4);
+const jitter=0.55*i+4*u;
+const dx=122+24*col+4*sin(jitter),dy=104+22*row+5*cos(1.7*jitter);
+const remaining=clip(1.2*c-i);
+dot(dx,dy,2.7,gold,remaining*0.92);
+}
+frame(105,63,108,169,muted,2,0.95,10);
+frame(110,69,98,157,ink,1,0.27,7);
+line(116,65,202,65,ink,2,0.72);
+line(116,72,116,84,ink,1.4,0.6);
+line(116,92,116,112,ink,1.4,0.4);
+for(let i=0;i<5;i++){
+const tickY=101+26*i;
+line(214,tickY,221,tickY,muted,1,0.63);
+}
+box(213,145,49,10,aqua,0.24*trans,2);
+arrow(214,150,258,150,aqua,2.5,trans);
+box(263,128,21,44,muted,0.24,4);
+frame(263,128,21,44,muted,1.4,0.87,4);
+line(267,136,267,164,aqua,3,trans);
+dot(276,150,3,aqua,trans);
+for(let i=0;i<5;i++){
+const gy=y0-41*i,gx=x0+(x1-x0)*i/4;
+line(x0,gy,x1,gy,faint,1,0.42);
+line(gx,42,gx,y0,faint,1,0.42);
+}
+arrow(x0,y0,611,y0,muted,1.5);
+arrow(x0,y0,x0,36,muted,1.5);
+mark(367,39,"(ΔA)⁻¹",ink);
+mark(608,268,"t",ink);
+line(x0,oy,x1,oy-82,violet,2,0.74);
+line(x0,sy,x1,sy-82,blue,2,0.58);
+ring(x0,oy,4,violet,1.4,0.9);
+ring(x0,sy,5,blue,1.6,1);
+dash(x0,py,px,py,muted,1,0.75);
+dash(px,py,px,y0,muted,1,0.75);
+line(x0,sy,px,sy,aqua,1.6,0.66);
+line(px,sy,px,py,aqua,2,0.87);
+line(x0,sy,px,py,gold,2.8);
+dot(px,py,5,gold);
+meter("差吸光度",a,3,"",blue);
+meter("差吸光度倒数",r,2,"",blue);

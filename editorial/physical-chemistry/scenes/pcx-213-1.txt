@@ -1,0 +1,38 @@
+液体各占一半，分压也各半吗？
+调整液相甲份额
+底部蓝青两块的宽度表示甲乙的液相份额，右侧同色竖段的长度表示各自的分压。甲乙各占一半时，分压分别是40和10千帕，两段叠加后，金点标出50千帕的泡点压力。
+===画面===
+const x = 0.25 + 0.5*t
+const pA = 80*x
+const pB = 20*(1-x)
+const pb = pA+pB
+const split = 60+330*x
+const seam = 247-2.65*pA
+const top = 247-2.65*pb
+box(60,168,330*x,78,blue,0.23)
+box(split,168,330*(1-x),78,aqua,0.28)
+line(60,168,split,168,blue,3)
+line(split,168,390,168,aqua,3)
+line(split,171,split,245,muted,1)
+frame(59,54,332,193,muted,2,1,9)
+line(71,237,379,237,muted,1,0.35)
+mark(60+165*x,204,"甲",blue)
+mark(split+165*(1-x),204,"乙",ink)
+oval(226,118,39,27,blue,0.10)
+arc(226,118,28,0,2*pi,blue,2,0.55)
+arc(219,113,12,3.55,4.8,blue,2,0.65)
+arrow(460,247,460,49,muted,2)
+mark(460,32,"p",muted)
+for(let i=0;i<7;i++){
+const yy = 247-26.5*i
+line(454,yy,466,yy,muted,1)
+}
+line(493,247,493,seam,blue,8)
+line(493,seam,493,top,aqua,8)
+dash(467,top,556,top,muted,1)
+dot(493,top,5,gold)
+mark(534,(247+seam)/2,"p甲",blue)
+mark(578,(seam+top)/2,"p乙",ink)
+mark(557,top-23,"p_b",ink)
+meter("甲分压",pA,1,"千帕",blue)
+meter("泡点压力",pb,1,"千帕",gold)

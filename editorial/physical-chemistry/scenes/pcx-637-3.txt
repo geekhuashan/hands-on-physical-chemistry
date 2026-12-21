@@ -1,0 +1,39 @@
+走完一圈，到底还剩多少？
+提高右镜反射率
+线宽表示功率，右侧红箭头的长度表示从右镜透出的功率，假设往返相位吻合。光在两镜间来回穿过材料，每次反射只留下相应比例的功率。右镜反射率从85％升到95％时，透出功率减小，往返乘数从约0.95升到1.06，固定增益由低于门槛变为高于门槛。
+===画面===
+const r2=0.85+0.10*t;
+const r1=0.99;
+const L=0.10;
+const a=exp(0.6*L);
+const M=r1*r2*a*a;
+const threshold=0.20+log(1/(r1*r2))/(2*L);
+const leak=(1-r2)*a;
+const leakScale=leak/(0.15*a);
+line(110,72,530,72,aqua,2,0.6)
+line(110,228,530,228,aqua,2,0.6)
+line(110,62,110,238,muted,6)
+line(530,62,530,238,muted,6)
+for(let i=0;i<30;i++){
+const u=i/30;
+const v=(i+1)/30;
+const p=exp(0.6*L*(u+v)/2);
+const back=r2*a*exp(0.6*L*(u+v)/2);
+line(110+420*u,105,110+420*v,105,blue,12*p,0.8)
+line(530-420*u,195,530-420*v,195,aqua,12*back,0.85)
+}
+line(530,105,530,150,blue,12*a,0.8)
+line(530,150,530,195,aqua,12*r2*a,0.85)
+line(110,195,110,150,aqua,12*r2*a*a,0.85)
+line(110,150,110,105,gold,12*M,0.9)
+arrow(285,105,350,105,blue,3)
+arrow(350,195,285,195,aqua,3)
+arrow(542,132,542+70*leakScale,132-40*leakScale,red,3*leakScale)
+arrow(98,164,53,192,red,2)
+mark(109,37,"R₁",ink)
+mark(530,37,"R₂",ink)
+mark(320,258,"L",aqua)
+mark(66,105,"P",blue)
+mark(66,140,"MP",gold)
+meter("往返乘数",M,2,"倍",gold)
+meter("增益门槛",threshold,2,"m⁻¹",aqua)

@@ -1,0 +1,34 @@
+外壳更淡，怎么会赢？
+向外移动球面
+金线量出半径r，S是球面面积。半径从半个玻尔半径增到一个时，面积变成四倍，蓝色填充透明度所用的不透明度系数降为原来的e⁻¹，径向密度仍升高，随后随半径增大而下降。
+===画面===
+const a0=0.0529;
+const u=lerp(0.5,2,t);
+const r=a0*u;
+const radius=58*u;
+const area=4*pi*r*r;
+const density=exp(-2*u)/(pi*a0*a0*a0);
+const opacity=exp(-2*(u-0.5));
+dot(302,148,radius,blue,0.38*opacity);
+for(let i=0;i<64;i++){
+const p=2*pi*i/64;
+const q=2*pi*(i+1)/64;
+for(let j=0;j<5;j++){
+const latitude=(j-2)*pi/9;
+const width=radius*cos(latitude);
+const y=148+radius*sin(latitude)*0.96;
+line(302+width*cos(p),y+0.28*width*sin(p),302+width*cos(q),y+0.28*width*sin(q),blue,1,0.17+0.57*opacity);
+}
+for(let j=0;j<3;j++){
+const width=radius*(j+1)/4;
+line(302+width*cos(p),148+radius*sin(p),302+width*cos(q),148+radius*sin(q),blue,1,0.12+0.41*opacity);
+}
+}
+ring(302,148,radius,blue,2,0.4+0.6*opacity);
+dot(302,148,3,ink);
+arrow(302,148,302+radius,148,gold,2);
+mark(302+radius/2,126,"r",ink);
+dash(302+radius*0.8,148-radius*0.6,464,68,muted,1);
+mark(486,67,"S",blue);
+meter("球面面积",area,4,"nm²",blue);
+meter("径向密度",area*density,2,"nm⁻¹",gold);

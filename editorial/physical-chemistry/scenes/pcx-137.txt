@@ -1,0 +1,59 @@
+磁场降到四分之一会冷到几度？
+降至0.25 T
+降至0.50 T
+隔热样品|透明隔热壳里排着两种朝向的磁矩，壳外蓝色箭头随减场缩短，初始位置用虚线保留。|x=\frac{\mu B}{k_BT}
+占据不变|盯住壳内青绿和紫色箭头，两种朝向的占比保持不变，可逆绝热使磁熵不变，磁能与热能尺度之比固定。|dS=0\Rightarrow dx=0
+沿线降温|右图金点沿斜线向左下走，横纵投影同比缩短，把磁场剩下的比例乘初温就得当前温度。|\frac{T}{T_i}=\frac{B}{B_i}
+示意假设独立双态磁矩主导熵且可逆绝热，从一特斯拉和一开尔文出发，主算例降至零点二五特斯拉时读零点二五开尔文。
+隔热磁性样品
+磁场与温度
+缓慢减小磁场
+===画面===
+const endField=k===0?0.25:0.5, field=lerp(1,endField,t), temperature=field;
+const x0=378, y0=246, span=190, px=x0+span*field, py=y0-span*temperature;
+const startX=x0+span, startY=y0-span, endX=x0+span*endField, endY=y0-span*endField;
+box(40,77,234,156,blue,0.07,37);
+frame(40,77,234,156,muted,2,0.85,37);
+frame(48,85,218,140,faint,2,0.85,30);
+box(68,100,178,110,blue,0.16,23);
+frame(68,100,178,110,blue,2,0.85,23);
+line(81,95,233,95,faint,2,0.65);
+line(81,215,233,215,faint,2,0.65);
+for(let j=0;j<2;j++){
+const fy=52+206*j;
+dash(61,fy,253,fy,muted,1,0.65);
+line(253,fy-5,253,fy+5,muted,1,0.75);
+arrow(61,fy,61+192*field,fy,blue,3,0.95);
+dot(61+192*field,fy,3,gold);
+}
+for(let i=0;i<16;i++){
+const col=i%4, row=floor(i/4), cx=97+40*col, cy=119+24*row;
+const reverse=(row+col*3)%4===0, dir=reverse?-1:1, spinColor=reverse?violet:aqua;
+oval(cx,cy,15,9,spinColor,0.11);
+arrow(cx-10*dir,cy,cx+10*dir,cy,spinColor,2,0.95);
+}
+for(let i=1;i<5;i++){
+const q=span*i/4;
+line(x0+q,45,x0+q,y0,faint,1,0.36);
+line(x0,y0-q,584,y0-q,faint,1,0.36);
+line(x0+q,y0-3,x0+q,y0+3,muted,1,0.8);
+line(x0-3,y0-q,x0+3,y0-q,muted,1,0.8);
+}
+arrow(x0,y0,596,y0,muted,2,0.9);
+arrow(x0,y0,x0,35,muted,2,0.9);
+mark(607,248,"B",ink);
+mark(362,37,"T",ink);
+dash(startX,startY,startX,y0,muted,1,0.55);
+dash(x0,startY,startX,startY,muted,1,0.55);
+line(endX,endY,startX,startY,blue,2,0.65);
+ring(endX,endY,6,aqua,2,0.75);
+line(px,py,startX,startY,aqua,4,0.95);
+ring(startX,startY,6,ink,2,0.85);
+dash(x0,py,px,py,gold,1,0.78);
+dash(px,py,px,y0,gold,1,0.78);
+dot(x0,py,3,gold);
+dot(px,y0,3,gold);
+ring(px,py,10,gold,2,0.45);
+dot(px,py,5,gold);
+meter("磁场",field,2,"T",blue);
+meter("温度",temperature,2,"K",blue);

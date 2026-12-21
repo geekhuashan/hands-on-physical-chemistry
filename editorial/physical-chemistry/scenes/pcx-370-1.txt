@@ -1,0 +1,39 @@
+表归零时，水里还有电流吗？
+拧大R₃
+右上用3000欧标准电阻代替水样，零位表视为不分流。拧大R₃，右中点从60毫伏升到100毫伏，与左中点等高，表针归零，两条竖直支路仍有电流。
+===画面===
+const r3=750+750*t
+const left=0.30*500/1500
+const right=0.30*r3/(3000+r3)
+const leftY=245-190*left/0.30
+const y=245-190*right/0.30
+const m=(y+245)/2
+const n=(y+55)/2
+const gap=abs(right-left)
+line(155,55,485,55,ink,3)
+line(155,245,485,245,ink,3)
+dash(409,leftY,485,leftY,muted,1)
+line(155,55,155,245,ink,3)
+line(485,55,485,245,ink,3)
+box(141,93,28,50,blue,1,4)
+box(141,196,28,34,aqua,1,4)
+box(471,n-24,28,48,blue,1,4)
+box(471,m-15,28,30,gold,1,4)
+line(155,leftY,298,leftY,muted,2)
+line(342,leftY,409,leftY,muted,2)
+if (y>leftY) {
+line(409,leftY,409,y,red,3)
+}
+line(409,y,485,y,muted,2)
+oval(320,leftY,22,22,faint)
+ring(320,leftY,22,muted,2)
+line(320,leftY+11,320+330*gap,leftY-14,ink,2)
+dot(155,leftY,6,aqua)
+dot(485,y,6,gold)
+mark(116,118,"R₁",ink)
+mark(116,214,"R₂",ink)
+mark(525,n,"Rₓ",ink)
+mark(525,m,"R₃",ink)
+mark(320,30,"U",ink)
+meter("左中点",1000*left,0,"mV",aqua)
+meter("右中点",1000*right,0,"mV",gold)

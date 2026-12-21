@@ -1,0 +1,33 @@
+两个0.500怎么算出2？
+加氮撑开容积
+蓝方片边长a和青框宽度b分别表示单体和二聚体分压除以标准压力。青框高度固定为一，两块图形的面积分别对应分母和分子。拖到末端，两种分压减半，青框恰好能容下两块蓝方片，反应商为二。
+===画面===
+const lam = 1+t
+const r = 1/lam
+const full = 176
+const s = full*r
+const x = 234
+const y = 57
+const extra = full-s
+frame(x,y,full,full,muted,1,0.42)
+box(x,y,s,full,aqua,0.15)
+frame(x,y,s,full,aqua,3)
+box(x,y,s,s,blue,0.23)
+frame(x,y,s,s,blue,2)
+if (extra > 0) {
+box(x,y+s,s,extra,gold,0.25)
+}
+line(x-10,y,x-10,y+s,blue,2)
+line(x-16,y,x-5,y,blue,2)
+line(x-16,y+s,x-5,y+s,blue,2)
+mark(x-63,y+s/2,"a",blue)
+line(x,43,x+s,43,aqua,2)
+line(x,38,x,48,aqua,2)
+line(x+s,38,x+s,48,aqua,2)
+mark(x+s/2,22,"b",aqua)
+line(x,248,x+s,248,blue,2)
+line(x,242,x,253,blue,2)
+line(x+s,242,x+s,253,blue,2)
+mark(x+s/2,274,"a",blue)
+meter("组分分压",r,3,"bar",blue)
+meter("反应商",lam,2,"",gold)

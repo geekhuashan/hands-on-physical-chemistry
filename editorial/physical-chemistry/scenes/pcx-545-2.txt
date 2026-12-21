@@ -1,0 +1,38 @@
+窄条为什么能算等待时间？
+细分消耗窄条
+金色窄条以左端的余量乘积倒数为高，面积除以 k 就是这一步的估时。固定算到 x＝1，把四条增至二十四条。蓝线递增，因此左端估时偏低，红色间隙显示的总低估随细分趋于零。
+===画面===
+const n = 4+floor(20*t);
+const d = 1/n;
+const u0 = 1-d;
+const estimate = 60*d/(0.50*(6-u0)*(2-u0));
+line(85,250,555,250,muted,2);
+line(85,250,85,32,muted,2);
+dash(85,50,505,50,faint,1);
+dash(505,250,505,50,faint,1);
+for(let i=0;i<24;i++){
+if(i<n){
+const u = i*d;
+const f = 1/((6-u)*(2-u));
+box(85+420*u,250-1000*f,420*d,1000*f,gold,0.24);
+frame(85+420*u,250-1000*f,420*d,1000*f,gold,1);
+}
+}
+for(let i=0;i<80;i++){
+const u = i/80;
+const v = (i+1)/80;
+const f = 1/((6-u)*(2-u));
+const g = 1/((6-v)*(2-v));
+const mid = (u+v)/2;
+const left = floor(n*mid)*d;
+const h = 1/((6-left)*(2-left));
+const height = 1/((6-mid)*(2-mid));
+line(85+420*mid,250-1000*h,85+420*mid,250-1000*height,red,2,0.65);
+line(85+420*u,250-1000*f,85+420*v,250-1000*g,blue,3);
+}
+mark(575,250,"u",muted);
+mark(57,32,"f",muted);
+mark(505,277,"x",ink);
+mark(85+210*d,277,"Δu",gold);
+meter("窄条宽度",d,3,"毫摩尔/升",gold);
+meter("末条估时",estimate,2,"秒",blue);

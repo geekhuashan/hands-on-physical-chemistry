@@ -1,0 +1,39 @@
+为什么要把斜线下切得很细？
+切细竖条
+示意取终点x为19毫米。每片青条的宽是dx，高取右端的已走长度x，乘起来就是x dx。把条宽从约6毫米切到约1毫米，斜线上方多算的红角随之缩小。条足够细时，面积和逼近三角形的x²/2。
+===画面===
+const ox = 223
+const oy = 250
+const side = 198
+const slice = 19/(3+17*t)
+const count = floor(19/slice)
+const last = max(0,19-count*slice)
+const excess = (count*slice*slice+last*last)/2
+const scale = side/19
+dash(ox,52,ox+side,52,faint,1)
+dash(ox+side,52,ox+side,oy,faint,1)
+for(let i=0;i<20;i++){
+const left = i*slice
+const right = min(19,left+slice)
+if (right>left){
+const px = ox+left*scale
+const width = (right-left)*scale
+box(px,oy-right*scale,width,right*scale,aqua,0.34)
+line(px,oy-right*scale,px,oy,blue,1,0.5)
+for(let j=0;j<8;j++){
+const offset = width*j/8
+line(px+offset,oy-right*scale,px+offset,oy-right*scale+width-offset,red,1.4,0.72)
+}
+}
+}
+line(ox,oy,ox+side,52,blue,2)
+arrow(ox,oy,478,oy,muted,1.5)
+arrow(ox,oy,ox,30,muted,1.5)
+mark(490,250,"x",muted)
+mark(203,36,"x",muted)
+line(ox,269,ox+slice*scale,269,gold,2)
+line(ox,263,ox,275,gold,2)
+line(ox+slice*scale,263,ox+slice*scale,275,gold,2)
+mark(ox+slice*scale+24,273,"dx",ink)
+meter("切片宽度",slice,1,"mm",gold)
+meter("多算面积",excess,1,"mm²",red)

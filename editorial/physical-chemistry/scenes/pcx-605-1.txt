@@ -1,0 +1,31 @@
+氯分子放了能，为什么还要付？
+调低电离能
+示意中，电子从左边的M搬到右边的X₂。蓝箭头向右走了Iₘ，青箭头向左退了Aₓ₂。把取电子的开销从5.0降到4.0电子伏，退回的仍是2.0，琥珀色缺口ΔE∞就从3.0缩到2.0。
+===画面===
+const ionization=5-t
+const affinity=2
+const gap=ionization-affinity
+const start=111
+const end=start+82*ionization
+const net=start+82*gap
+oval(155,81,39,32,blue,0.12)
+ring(155,81,30,blue,2)
+oval(446,81,61,31,aqua,0.15)
+ring(424,81,23,aqua,2)
+ring(468,81,23,aqua,2)
+arrow(205,81,373,81,muted,2)
+dot(381,81,5,gold)
+mark(155,81,"M",ink)
+mark(446,81,"X₂",ink)
+dash(start,145,start,245,muted,1)
+dash(end,145,end,207,muted,1)
+dash(net,184,net,245,muted,1)
+arrow(start,153,end,153,blue,4)
+arrow(end,195,net,195,aqua,4)
+line(start,237,net,237,gold,6)
+dot(net,237,5,gold)
+mark((start+end)/2,128,"Iₘ",blue)
+mark((end+net)/2,173,"Aₓ₂",aqua)
+mark((start+net)/2,264,"ΔE∞",ink)
+meter("电离能",ionization,1,"eV",blue)
+meter("远处缺口",gap,1,"eV",gold)

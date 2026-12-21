@@ -1,0 +1,33 @@
+杯里更酸，质子还好放吗？
+降低实际酸度值
+红色圆点的显现程度对应质子活度 aₕ。pH 从 7.4 降到 7.0，aₕ 增至约 2.5 倍。其余活度固定时，净放出一个质子的反应的 ΔᵣG 升高，正向推动力变小。
+===画面===
+const ph = 7.4 - 0.4*t
+const activity = pow(10,0-ph)
+const count = 12*activity/pow(10,-7)
+const rt = 8.314*310/1000
+const energy = -4 + rt*log(2*activity/pow(10,-7))
+oval(325,244,202,14,faint,0.8)
+box(159,126,332,103,aqua,0.13,14)
+oval(325,127,166,15,aqua,0.16)
+arc(325,92,1,0,pi,muted,1,0.4)
+oval(325,91,178,16,faint,0.48)
+line(147,91,159,213,muted,2)
+line(503,91,491,213,muted,2)
+line(159,213,171,229,muted,2)
+line(491,213,479,229,muted,2)
+line(171,229,479,229,muted,2)
+line(172,129,479,129,aqua,2,0.8)
+for(let i=0;i<12;i++){
+const row = floor(i/4)
+const col = i-4*row
+const cx = 203+73*col+17*row
+const cy = 151+27*row+4*sin(8*t+i)
+dot(cx,cy,6,red,clip(count-i))
+}
+arrow(541,101,490,153,gold,3)
+ring(546,90,11,gold,2)
+mark(572,68,"H⁺",ink)
+mark(111,152,"aₕ",ink)
+meter("实际酸度",ph,2,"",blue)
+meter("自由能变化",energy,2,"kJ/mol",gold)

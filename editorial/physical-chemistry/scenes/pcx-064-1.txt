@@ -1,0 +1,35 @@
+房间收到的热多在哪儿？
+增加搬走热量
+蓝色热流从杯中进入工质，紫色活塞同时输入功，两路一起汇入右侧热槽。示意取冷端277 K、热端298 K，Qc增至2770 J时，W为210 J，槽内两色合成的Qh就是2980 J。
+===画面===
+const Qc=1385+1385*t;
+const W=Qc*21/277;
+const Qh=Qc+W;
+const h=Qc/20;
+const hw=W/20;
+frame(45,95,90,145,ink,3,1,12);
+oval(90,95,45,10,blue,0.25);
+line(52,150,128,150,blue,4);
+line(58,155,58,220,blue,3,0.5);
+line(65,226,115,226,blue,3,0.5);
+line(135,170,235,170,blue,12);
+arrow(155,170,218,170,blue,3);
+ring(285,170,48,ink,3);
+arc(285,170,31,0.4,5.1,aqua,3);
+arrow(296,140,307,150,aqua,3);
+frame(240,40,90,38,ink,2);
+const px=250+35*t;
+line(px,44,px,74,violet,6);
+line(px,59,355,59,violet,4);
+arrow(285,80,285,115,violet,4);
+line(334,170,410,170,gold,13);
+arrow(348,170,395,170,gold,3);
+frame(425,65,150,180,ink,3,1,8);
+box(431,239-h,138,h,blue,0.6);
+box(431,239-h-hw,138,hw,violet,0.9);
+line(431,239-h-hw,569,239-h-hw,gold,3);
+mark(183,132,"Qc",blue);
+mark(375,55,"W",violet);
+mark(503,42,"Qh",gold);
+meter("冷端吸热",Qc,0,"J",blue);
+meter("热端放热",Qh,0,"J",gold);

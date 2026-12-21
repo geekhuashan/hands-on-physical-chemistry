@@ -1,0 +1,35 @@
+两块面积怎么合成一块？
+扫过矩形
+示意矩形的高度是共有因子 p(1−p)。左边蓝块宽 1−p，占99%，右边金块宽 p，占1%。扫过两块时，高度始终相同，宽度正好拼成1，所以两项面积相加就等于这个共有因子。
+===画面===
+const p = 0.01
+const h = p*(1-p)
+const w = 500
+const a = w*(1-p)
+const s = w*t
+const edge = 76+s
+box(76,109,a,76,blue,0.14)
+box(76+a,109,w-a,76,gold,0.4)
+if(s>0){
+box(76,109,min(a,s),76,blue,0.5)
+}
+if(s>a){
+box(76+a,109,s-a,76,gold,0.95)
+}
+frame(76,109,w,76,ink,1.5)
+line(76+a,109,76+a,185,gold,1.5)
+line(61,109,61,185,muted,1.5)
+line(56,109,66,109,muted,1.5)
+line(56,185,66,185,muted,1.5)
+mark(40,147,"h",ink)
+line(76,222,576,222,muted,1.5)
+line(76,215,76,229,muted,1.5)
+line(576,215,576,229,muted,1.5)
+mark(326,246,"1",ink)
+mark(320,78,"1−p",blue)
+mark(601,64,"p",gold)
+line(573.5,106,592,81,gold,1.5)
+line(edge,100,edge,194,ink,1.5)
+dot(edge,194,3.5,ink)
+meter("扫过面积",h*t,5,"无量纲",blue)
+meter("余下面积",h*(1-t),5,"无量纲",gold)

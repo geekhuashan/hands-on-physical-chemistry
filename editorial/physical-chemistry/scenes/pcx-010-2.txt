@@ -1,0 +1,37 @@
+浮力里要先扣掉谁？
+增大球囊体积
+青点所在的圆形剖面示意同一团热空气，蓝色轮廓也代表被替开的室外空气。V从600增至1000时，两笔质量一起增大。蓝箭头向上、红箭头向下，各乘g后相减，才留下金箭头F，共同的gV便能提出括号。
+===画面===
+const V=600+400*t;
+const mo=101000*0.029*V/(8.314*293);
+const mi=101000*0.029*V/(8.314*373);
+const r=80*pow(V/1000,1/3);
+const Fo=mo*9.8;
+const Fi=mi*9.8;
+const F=Fo-Fi;
+oval(320,151,r,r,aqua,0.08);
+ring(320,151,r,blue,3);
+arc(320,151,r-7,0,pi,aqua,3);
+arc(320,151,r-7,pi,2*pi,aqua,3);
+dash(320-r,151,320+r,151,faint,1);
+for(let i=0;i<35;i++){
+const col=i-7*floor(i/7);
+const row=floor(i/7);
+const x=(col-3)*0.23*r;
+const y=(row-2)*0.30*r;
+if(x*x+y*y<0.72*r*r){
+dot(320+x,151+y,3,aqua);
+}
+}
+line(320-r,151,320,151,muted,2);
+mark(282,126,"V",ink);
+line(320-r,195,175,195,faint,2);
+line(320+r,65,465,65,faint,2);
+arrow(175,220,175,220-Fo/80,blue,5);
+arrow(465,65,465,65+Fi/80,red,5);
+arrow(365,177,365,177-F/80,gold,5);
+mark(175,46,"o",blue);
+mark(465,220,"i",red);
+mark(390,157,"F",gold);
+meter("排开质量",mo,1,"kg",blue)
+meter("囊内质量",mi,1,"kg",aqua)

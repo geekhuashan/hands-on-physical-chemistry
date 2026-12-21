@@ -1,0 +1,78 @@
+多夹一片黄铜，绕一圈能攒下电压吗？
+铜铝钢三段
+夹入黄铜
+沿环记账|从底边的铜线出发，跟着金点沿环前进，每过一道接缝就记下带方向的电势变化。|\Delta\phi_{AB}=\phi_B-\phi_A
+跨缝相加|看右图的台阶，向上记正，向下记负，两步相加时中间金属的化学势一加一减。|\Delta\phi_{AB}+\Delta\phi_{BC}=\frac{\mu_{e,C}-\mu_{e,A}}{F}
+绕回铜线|跨过钢片和铜线的最后一道缝，右图金点回到起步高度，两种环的累计读数都归零。|\sum\Delta\phi=0
+假设金属环等温平衡且接点干燥导通，右图示意逐缝记账，铝到钢这段无论是否插黄铜，合计都下降30毫伏。
+金属闭环
+电势台阶
+沿环跨接缝
+===画面===
+const u=ease(t,0,0.92), brass=k===1, night=faint, copper="#d89062";
+const ax=52,ay=231,bx=155,by=48,cx=258,cy=231,ox=155,oy=231;
+const j1=.18,j2=.43,j3=.60,j4=.82;
+const hx=lerp(ax,bx,(j2-j1)/(j3-j1)),hy=lerp(ay,by,(j2-j1)/(j3-j1));
+const a1=.17,b1=.25,a2=brass?.40:.44,b2=brass?.48:.44,a3=.55,b3=.64,a4=.80,b4=.89;
+const f0=clip(u/a1),f1=clip((u-a1)/(b1-a1)),f2=clip((u-b1)/(a2-b1)),f3=brass?clip((u-a2)/(b2-a2)):0;
+const f4=clip((u-b2)/(a3-b2)),f5=clip((u-a3)/(b3-a3)),f6=clip((u-b3)/(a4-b3)),f7=clip((u-a4)/(b4-a4)),f8=clip((u-b4)/(1-b4));
+const mid=brass?20:10,s=j1*f0+(j2-j1)*f2+(j3-j2)*f4+(j4-j3)*f6+(1-j4)*f8;
+const v=10*f1+(mid-10)*f3+(-20-mid)*f5+20*f7;
+const p=s<=j1?s/j1:s<=j3?(s-j1)/(j3-j1):s<=j4?(s-j3)/(j4-j3):(s-j4)/(1-j4);
+const px=s<=j1?lerp(ox,ax,p):s<=j3?lerp(ax,bx,p):s<=j4?lerp(bx,cx,p):lerp(cx,ox,p);
+const py=s<=j1?oy:s<=j3?lerp(ay,by,p):s<=j4?lerp(by,cy,p):oy;
+const gx=382,gw=216,gy=147,scale=4.05,gpx=gx+gw*s,gpy=gy-scale*v;
+box(0,0,640,300,night);
+line(320,28,320,272,faint,1,.55);
+line(ax,ay,cx,cy,copper,15);
+line(ax,ay,bx,by,ink,18,.85);
+line(bx,by,cx,cy,blue,22,.82);
+line(ax,ay,cx,cy,ink,2,.38);
+line(ax,ay,bx,by,muted,2,.8);
+line(bx,by,cx,cy,ink,2,.4);
+if(brass){
+line(hx,hy,bx,by,gold,20,.95);
+line(hx,hy,bx,by,ink,2,.45);
+ring(hx,hy,9,muted,3);
+dot(hx,hy,3,ink);
+}
+ring(ax,ay,10,muted,3);
+ring(bx,by,10,muted,3);
+ring(cx,cy,10,muted,3);
+dot(ax,ay,3,ink);
+dot(bx,by,3,ink);
+dot(cx,cy,3,ink);
+arrow(138,253,106,253,muted,2);
+arrow(73,146,86,122,muted,2);
+arrow(213,122,227,147,muted,2);
+ring(ox,oy,12,aqua,2,.8);
+dot(px,py,11,night,.9);
+ring(px,py,10,gold,2);
+dot(px,py,5,gold);
+for(let i=0;i<5;i++){
+const yy=gy+(i-2)*10*scale;
+line(gx,yy,598,yy,faint,1,.56);
+}
+dash(gx,gy,598,gy,aqua,1,.65);
+arrow(gx,247,608,247,muted,1.5);
+arrow(gx,247,gx,44,muted,1.5);
+mark(365,47,"φ",ink);
+mark(607,267,"s",ink);
+for(let i=0;i<9;i++){
+const l=i===0?0:i<3?j1:i<5?j2:i<7?j3:j4;
+const r=i<2?j1:i<4?j2:i<6?j3:i<8?j4:1;
+const m=i<2?0:i<4?10:i<6?mid:i<8?-20:0;
+const n=i===0?0:i<3?10:i<5?mid:i<7?-20:0;
+const f=i===0?f0:i===1?f1:i===2?f2:i===3?f3:i===4?f4:i===5?f5:i===6?f6:i===7?f7:f8;
+const x1=gx+gw*l,x2=gx+gw*r,y1=gy-scale*m,y2=gy-scale*n;
+line(x1,y1,x2,y2,muted,2,.65);
+line(x1,y1,lerp(x1,x2,f),lerp(y1,y2,f),n<m?red:aqua,3.5);
+}
+dash(gpx,gpy,gpx,247,gold,1,.65);
+dash(gx,gpy,gpx,gpy,gold,1,.65);
+ring(gx,gy,6,aqua,2);
+ring(598,gy,6,aqua,2);
+dot(gpx,gpy,7,night);
+dot(gpx,gpy,4.5,gold);
+meter("巡环进度",100*s,0,"%",blue);
+meter("累计电势",v,1,"mV",gold);

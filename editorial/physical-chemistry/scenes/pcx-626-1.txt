@@ -1,0 +1,32 @@
+光减半后，哪边换得更快？
+增加等待时间
+半光示意中，镜片右侧的蓝区是c_B，左侧的浅区是c_T−c_B。金箭头把浅色送进蓝区，两支红箭头把深色送回去。起初两路流出加起来比流入快，净变化为负。深色从六成往五成退时，金箭头变长，红箭头变短。
+===画面===
+const f=0.5+0.1*exp(-3*t)
+const gain=0.015*(1-f)
+const photo=0.005*f
+const heat=0.010*f
+const split=92+456*(1-f)
+const inlet=16000*gain
+const outlet=16000*photo
+const thermal=16000*heat
+box(92,100,456,100,faint,0.85,16)
+box(93,102,split-93,96,aqua,0.24,12)
+box(split,102,547-split,96,blue,0.34,12)
+for(let i=0;i<9;i++){
+const y=110+10*i
+line(75,y,565,y,muted,1,0.19)
+line(split+6,y,537,y,blue,1,0.23)
+}
+frame(92,100,456,100,ink,2,16)
+line(split,102,split,198,blue,2)
+arrow(split-inlet/2,73,split+inlet/2,73,gold,5)
+arrow(split+outlet/2,222,split-outlet/2,222,red,4)
+arrow(split+thermal/2,252,split-thermal/2,252,red,5)
+mark(185,150,"A",ink)
+mark(457,150,"B",ink)
+mark(433,73,"j_f",gold)
+mark(433,222,"j_r",red)
+mark(433,252,"k_d",red)
+meter("深色比例",100*f,1,"%",blue)
+meter("净变化",100*(gain-photo-heat),2,"百分点/秒",red)

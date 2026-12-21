@@ -1,0 +1,39 @@
+外阻变小，电流为什么变大？
+调低外接电阻
+电动势保持3伏，蓝色内阻r固定。金色外阻Rₗ减小时，总电阻从1.5欧降到0.6欧，电流就从2安升到5安。上方蓝点排得越密，表示同一秒内通过的电荷越多。
+===画面===
+const E=3
+const r=0.3
+const R=1.2-0.9*t
+const I=E/(r+R)
+const span=100+150*R
+const left=424-span/2
+const right=424+span/2
+line(85,77,565,77,ink,3)
+line(85,77,85,139,ink,3)
+line(85,168,85,210,ink,3)
+line(65,139,105,139,ink,4)
+line(74,168,96,168,ink,4)
+line(565,77,565,210,ink,3)
+line(85,210,146,210,ink,3)
+line(206,210,left,210,ink,3)
+line(right,210,565,210,ink,3)
+for(let i=0;i<6;i++){
+const a=i==0?210:210+(-1+2*(i-2*floor(i/2)))*12
+const b=i==5?210:210+(1-2*(i-2*floor(i/2)))*12
+line(146+10*i,a,156+10*i,b,blue,3)
+line(left+span*i/6,210+(a-210)*(0.65+R/2),left+span*(i+1)/6,210+(b-210)*(0.65+R/2),gold,3)
+}
+for(let i=0;i<16;i++){
+const x=117+130*i/I
+if(x<488){
+dot(x,77,4,blue)
+}
+}
+arrow(497,77,545,77,blue,3)
+mark(45,153,"E",ink)
+mark(520,48,"I",blue)
+mark(176,254,"r",blue)
+mark(424,254,"Rₗ",gold)
+meter("总电阻",r+R,2,"Ω",gold)
+meter("电流",I,2,"A",blue)

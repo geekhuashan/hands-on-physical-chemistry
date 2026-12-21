@@ -1,0 +1,72 @@
+酸度相同，多放弱酸会快多少？
+酸度等于Ka
+酸度Ka九分一
+同酸加料|看瓶内双色圆点同步长大，拖动增加缓冲总量，同一按钮下酸度始终保持不变。|C_b=c_{\mathrm{HA}}+c_{\mathrm{A^-}}
+递出质子|金色面积代表未解离弱酸，先由酸度算出份额，再乘总量得到可直接催化的浓度。|f_{\mathrm{HA}}=\frac{h}{h+K_a},\quad c_{\mathrm{HA}}=f_{\mathrm{HA}}C_b
+沿线变快|右侧金点随加料沿直线上行，横纵虚线对齐当前配方，斜率给出每份加料的贡献。|k_{\mathrm{obs}}=k_0+k_Hh+k_{\mathrm{HA}}f_{\mathrm{HA}}C_b
+假设密闭且温度、离子强度可比，圆点总面积示意浓度而非分子数，主例总量达0.060 mol/L时速率常数为0.014 min⁻¹。
+密闭模型饮料
+加料与速率
+逐渐增加缓冲量
+===画面===
+const u=ease(t,0,0.9);
+const h=k===0?0.0001:0.0001/9;
+const ka=0.0001,f=h/(h+ka),cb=lerp(0.020,0.060,u);
+const cha=f*cb,base=0.001+10*h,rate=base+0.4*cha;
+const gx=370,gy=253,sx=3750,sy=14000;
+const px=gx+sx*cb,py=gy-sy*rate;
+const rha=6.4*sqrt(cb/0.060*f),ra=6.4*sqrt(cb/0.060*(1-f));
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(113,31,88,20,muted,1,5);
+frame(119,48,76,29,ink,2,0.9,5);
+line(119,66,72,91,ink,3);
+line(195,66,242,91,ink,3);
+box(72,91,170,169,blue,0.09,16);
+box(76,105,162,151,blue,0.15,12);
+line(78,105,236,105,aqua,2,0.65);
+line(72,91,72,245,ink,3);
+line(242,91,242,245,ink,3);
+arc(87,245,15,pi/2,pi,ink,3);
+arc(227,245,15,0,pi/2,ink,3);
+line(87,260,227,260,ink,3);
+for(let i=0;i<6;i++){
+line(225,119+22*i,237,119+22*i,muted,1,0.65);
+}
+for(let i=0;i<20;i++){
+const col=i-4*floor(i/4),row=floor(i/4);
+const cx=100+36*col,cy=121+23*row;
+ring(cx-7,cy,6.4*sqrt(0.020/0.060*f),gold,1,0.25);
+ring(cx+7,cy,6.4*sqrt(0.020/0.060*(1-f)),aqua,1,0.25);
+dot(cx-7,cy,rha,gold,0.95);
+dot(cx+7,cy,ra,aqua,0.9);
+}
+dot(145,238,7,violet);
+dot(162,238,7,violet);
+line(151,238,156,238,ink,2);
+const pulse=0.5+0.5*sin(10*pi*u);
+arrow(128,219,141,229,gold,2,0.3+0.6*pulse);
+dot(130+10*pulse,220+7*pulse,2.3,gold);
+for(let i=0;i<4;i++){
+line(370,211-56*i,602,211-56*i,faint,1,0.55);
+}
+arrow(370,253,609,253,muted,2);
+arrow(370,253,370,29,muted,2);
+mark(602,274,"C_b",ink);
+mark(366,20,"k",ink);
+for(let i=0;i<40;i++){
+const c0=0.060*i/40,c1=0.060*(i+1)/40;
+line(gx+sx*c0,gy-sy*(0.002+0.2*c0),gx+sx*c1,gy-sy*(0.002+0.2*c1),blue,2,k===0?0.45:0.2);
+line(gx+sx*c0,gy-sy*(0.001+10*0.0001/9+0.04*c0),gx+sx*c1,gy-sy*(0.001+10*0.0001/9+0.04*c1),aqua,2,k===1?0.45:0.2);
+const ca=lerp(0.020,cb,i/40),cc=lerp(0.020,cb,(i+1)/40);
+line(gx+sx*ca,gy-sy*(base+0.4*f*ca),gx+sx*cc,gy-sy*(base+0.4*f*cc),gold,3);
+}
+ring(445,gy-sy*(base+0.4*f*0.020),5,ink,2,0.7);
+dash(px,253,px,py,gold,1,0.7);
+dash(370,py,px,py,gold,1,0.7);
+const dx=0.004,dy=0.4*f*dx;
+line(px-sx*dx,py+sy*dy,px,py+sy*dy,aqua,2);
+line(px,py+sy*dy,px,py,aqua,2);
+dot(px,py,5,gold);
+meter("弱酸浓度",cha*1000,1,"mM",gold);
+meter("速率常数",rate,4,"min⁻¹",gold);

@@ -1,0 +1,77 @@
+同样大的汞滴，电势能差多少？
+滴内活度×10
+离子活度×10
+看液滴|左侧银亮汞滴浸在溶液中，拖动时金色光圈增强，分别示意滴内镉或溶液离子活度升高。|\mathrm{Cd}^{2+}+2e^-\rightleftharpoons\mathrm{Cd}(\mathrm{Hg})
+看比值|右侧金点随活度倍数向右移动，滴内活度增大使曲线下降，离子活度增大则使曲线上升。|\Delta\varphi=\frac{RT}{2F}\ln\frac{a_i/a_{i,0}}{a_d/a_{d,0}}
+读电势|金点到达十倍处时，左侧表针同步停住，相对初态的电势变化大小相同，方向相反。|\lvert\Delta\varphi\rvert=\frac{8.314\times298}{2\times96485}\,\mathrm{V}\,\ln10\approx29.6\,\mathrm{mV}
+假设均匀单相、温度298 K，初始滴内镉与离子活度为0.0010和0.010，光圈仅示意活度，粒子数不代表配比。
+汞齐电极剖面
+活度倍数与电势
+逐渐提高活度
+===画面===
+const u=ease(t,0,0.9), f=1+9*u, s=k===0?-1:1;
+const ad=k===0?0.001*f:0.001, ai=k===1?0.010*f:0.010;
+const mv=1000*8.314*298/(2*96485)*log((ai/0.010)/(ad/0.001));
+const px=380+216*(f-1)/9, py=150-82*mv/29.56;
+box(32,94,248,172,blue,0.07,12);
+line(36,67,36,262,ink,3);
+line(36,262,280,262,ink,3);
+line(280,262,280,67,ink,3);
+line(38,94,278,94,aqua,2,0.7);
+for(let i=0;i<6;i++){
+line(38,114+i*24,46,114+i*24,muted,1);
+}
+box(57,65,20,98,muted,0.9,5);
+box(61,70,12,83,ink,0.7,3);
+line(67,65,67,40,ink,2);
+line(67,40,117,40,ink,2);
+line(209,40,245,40,ink,2);
+line(245,40,245,213,ink,2);
+ring(163,48,34,muted,2);
+arc(163,48,25,pi,2*pi,ink,2,0.8);
+line(138,48,143,48,muted,1);
+line(163,23,163,29,muted,1);
+line(183,48,188,48,muted,1);
+const theta=-pi/2+s*log(f)/log(10)*pi/3;
+line(163,48,163+23*cos(theta),48+23*sin(theta),gold,3);
+dot(163,48,3,ink);
+oval(177,225,69,26,muted,1);
+oval(174,219,65,26,ink,0.85);
+oval(163,211,46,12,ink,0.5);
+line(245,213,225,225,ink,3);
+ring(177,222,73,gold,2,k===0?0.12+0.65*u:0.08);
+for(let i=0;i<6;i++){
+const dx=133+(i%3)*40, dy=211+floor(i/3)*17;
+dot(dx,dy,4,violet,0.85);
+ring(dx,dy,6+(k===0?3*u:0),gold,1,k===0?0.2+0.6*u:0.15);
+}
+for(let i=0;i<8;i++){
+const ix=96+(i%4)*47, iy=119+floor(i/4)*39;
+dot(ix,iy,6,aqua,0.9);
+line(ix-3,iy,ix+3,iy,ink,1);
+line(ix,iy-3,ix,iy+3,ink,1);
+ring(ix,iy,9+(k===1?4*u:0),gold,1,k===1?0.2+0.6*u:0.12);
+}
+line(380,54,380,247,muted,2);
+arrow(368,150,609,150,muted,2);
+mark(610,172,"r",ink);
+mark(362,35,"Δφ",ink);
+dash(380,68,596,68,faint,1);
+dash(380,232,596,232,faint,1);
+dash(596,58,596,242,faint,1);
+for(let i=0;i<60;i++){
+const r0=1+9*i/60, r1=1+9*(i+1)/60;
+const x0=380+216*i/60, x1=380+216*(i+1)/60;
+const y0=150-s*82*log(r0)/log(10), y1=150-s*82*log(r1)/log(10);
+line(x0,y0,x1,y1,blue,2,0.35);
+if(r1<=f){
+line(x0,y0,x1,y1,aqua,3);
+}
+}
+dash(px,150,px,py,gold,1,0.8);
+dash(380,py,px,py,gold,1,0.6);
+ring(380,150,5,ink,2);
+dot(px,py,6,gold);
+arrow(px,py,px+13/sqrt(1+pow(82*9/(216*f*log(10)),2)),py-s*13*(82*9/(216*f*log(10)))/sqrt(1+pow(82*9/(216*f*log(10)),2)),gold,2);
+meter(k===0?"滴内活度":"离子活度",k===0?ad:ai,4,"",gold);
+meter("电势变化",mv,1,"mV",aqua);

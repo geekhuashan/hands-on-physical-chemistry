@@ -1,0 +1,74 @@
+同一片湿铜能让小铁钉薄多少？
+裸铁 1 cm²
+裸铁 10 cm²
+雨后铁钉|看蓝色水膜横跨铜片和银灰钉头，两档湿铜面积相同，阴极总电流也相同。|I=j_cA_c
+电流集中|金色箭头沿金属从铁指向铜，裸铁面积越小，同一总电流分摊到单位铁面的份额就越大。|j_a=I/A_a
+一天薄多少|拖到一天末，看退去的铁面和右图金点，同样的失铁质量摊在较小面积上，平均减薄更多。|\Delta h=\frac{MI\Delta t}{2F\rho A_a}
+假设湿铜有效面积一百平方厘米且供氧与阴极电流密度全天恒定，裸铁一平方厘米时一天薄约三点一八微米，剖面退缩示意放大。
+湿铜与铁钉
+平均减薄
+推进湿润时间
+===画面===
+const u=ease(t,0,0.94), area=k===0?1:10, seconds=86400*u;
+const current=0.01*0.01, mass=0.05585*current*seconds/(2*96485), loss=mass/(7870*area*0.0001)*1000000;
+const cx=157, half=11*sqrt(area), left=cx-half, right=cx+half, retreat=loss*16, surface=117+retreat;
+const copperL=left-87, copperR=right+87, shaft=half*0.62;
+const gx=374, gy=247, run=216, scale=53, px=gx+run*u, py=gy-scale*loss;
+const daily=0.05585*current*86400/(2*96485*7870*area*0.0001)*1000000;
+const flow=ease(t,0.26,0.40);
+box(20,18,274,264,faint,0.13,14);
+box(348,18,272,264,faint,0.13,14);
+box(copperL-4,94,copperR-copperL+8,23,blue,0.25,7);
+line(copperL-1,95,copperR+1,95,blue,2,0.85);
+box(left,117,2*half,64,blue,0.24);
+box(cx-shaft,166,2*shaft,76,muted,0.72,3);
+line(cx-shaft+3,179,cx-shaft+3,236,ink,1,0.37);
+line(cx-shaft,242,cx,260,muted,2);
+line(cx+shaft,242,cx,260,muted,2);
+for(let i=0;i<12;i++){
+const q=(i+0.5)/12, x1=copperL+87*q, x2=right+87*q;
+dot(x1,104+5*sin(2*pi*(q+t)),1.45,aqua,0.74);
+dot(x2,104+5*sin(2*pi*(q+t)),1.45,aqua,0.74);
+}
+box(copperL,117,87,57,gold,0.24,4);
+box(right,117,87,57,gold,0.24,4);
+frame(copperL,117,87,57,gold,1.5,0.78,4);
+frame(right,117,87,57,gold,1.5,0.78,4);
+line(copperL+4,121,left-3,121,gold,2,0.76);
+line(right+3,121,copperR-4,121,gold,2,0.76);
+box(left,surface,2*half,183-surface,muted,0.83,2);
+line(left,surface,right,surface,u>0?gold:ink,2.5);
+dash(left,117,right,117,ink,1.2,0.76);
+line(left,175,right,175,ink,1,0.30);
+arrow(cx-3,168,left-59,168,gold,1.8,0.78*flow);
+arrow(cx+3,168,right+59,168,gold,1.8,0.78*flow);
+for(let i=0;i<8;i++){
+const q=(t*2+i/4)-floor(t*2+i/4), side=i<4?-1:1;
+dot(cx+side*(4+(half+50)*q),168,2.3,gold,flow*(1-q));
+}
+for(let i=0;i<4;i++){
+const q=(i+0.5)/4, x=left+2*half*q, rise=(t*2+q)-floor(t*2+q);
+dot(x,surface-4-(surface-103)*rise,1.7,violet,flow*(1-rise));
+}
+if(retreat>4){
+arrow(right+11,118,right+11,surface,red,1.6,0.84);
+}
+for(let i=0;i<4;i++){
+const yy=gy-i*scale, xx=gx+run*i/4;
+line(gx,yy,gx+run,yy,faint,1,0.55);
+line(xx,gy-180,xx,gy,faint,1,0.44);
+}
+line(gx+run,gy-180,gx+run,gy,faint,1,0.55);
+arrow(gx,gy,610,gy,muted,1.8);
+arrow(gx,gy,gx,48,muted,1.8);
+mark(370,35,"h",ink);
+mark(606,266,"t",ink);
+line(gx,gy,gx+run,gy-daily*scale,blue,2,0.50);
+line(gx,gy,px,py,aqua,3,0.96);
+dash(px,py,px,gy,gold,1,0.60);
+dash(gx,py,px,py,gold,1,0.60);
+dot(gx,gy,2.8,muted);
+ring(px,py,7,gold,1.4,0.6);
+dot(px,py,4,gold);
+meter("失铁质量",mass*1000000,2,"mg",blue);
+meter("平均减薄",loss,3,"μm",gold);

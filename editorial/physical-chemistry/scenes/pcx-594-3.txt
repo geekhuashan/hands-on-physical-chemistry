@@ -1,0 +1,36 @@
+把窄条切细，红角去哪了？
+升温并切细
+蓝线的高度是活化能除以Ru²。每条用左端高度乘条宽估算对数涨幅，红角表示多算的部分。切细时整条的红角缩小，末条的红角可随余宽增大。各条面积之和近似蓝线下的面积。
+===画面===
+const R = 8.314
+const A = -208.3 + R
+const T = 315 + 15*t
+const w = 5 - 4.5*t
+const end = 81 + 15.7*(T-300)
+const L = (60000*(1/300-1/T)+A*(log(T/300)+300/T-1))/R
+arrow(81,235,590,235,muted,2)
+arrow(81,235,81,28,muted,2)
+dash(81,48,end,48,faint,1)
+dash(end,48,end,235,muted,1)
+mark(51,44,"f",muted)
+mark(81,263,"T₀",ink)
+mark(end,263,"T",gold)
+mark(587,263,"u",muted)
+for(let i=0;i<60;i++){
+const a = min(T,300+i*w)
+const b = min(T,a+w)
+if(b>a){
+const x = 81 + 15.7*(a-300)
+const width = 15.7*(b-a)
+const ya = 235 - 2332*(60000+A*(a-300))/(R*a*a)
+const yb = 235 - 2332*(60000+A*(b-300))/(R*b*b)
+box(x,yb,width,235-yb,blue,0.16)
+line(x,ya,x,235,blue,1,0.55)
+line(x,ya,x+width,ya,red,1.5)
+line(x+width,ya,x+width,yb,red,1.5)
+line(x,ya,x+width,yb,blue,2.5)
+}
+}
+dot(end,235-2332*(60000+A*(T-300))/(R*T*T),5,gold)
+meter("温度上限",T,1,"K",blue)
+meter("对数涨幅",L,3,"1",gold)

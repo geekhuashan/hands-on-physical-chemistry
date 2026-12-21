@@ -1,0 +1,29 @@
+负号为什么表示往下走？
+下移测量端
+蓝色横线钉住氢的平衡位置，金色测量端沿电势尺下移。用正文的假设数值示意，移到−1.01伏时，两端相差−0.60伏。η就是这段带方向的位移，向下走，所以达标电势减平衡电势得到负数。
+===画面===
+const eq=-0.41;
+const eta=-0.15-0.45*t;
+const on=eq+eta;
+const y0=65;
+const y1=y0-eta*280;
+line(270,40,270,265,muted,2);
+for(let i=0;i<9;i++){
+const y=45+i*25;
+line(262,y,278,y,faint,2);
+}
+line(190,y0,440,y0,blue,3);
+line(190,y1,440,y1,gold,3);
+line(205,y0,205,y1,ink,3);
+line(205,y0,225,y0,ink,3);
+line(205,y1,225,y1,ink,3);
+arrow(355,y0+9,355,y1-5,gold,4);
+dash(278,y0,345,y0,muted,1);
+dot(270,y0,5,blue);
+dot(270,y1,7,gold);
+ring(270,y1,12,gold,2);
+mark(475,y0,"φeq",blue);
+mark(475,y1,"φon",ink);
+mark(388,(y0+y1)/2,"η",gold);
+meter("当前电势",on,2,"V",gold);
+meter("超电势",eta,2,"V",blue);

@@ -1,0 +1,34 @@
+偏离平方后怎么变成方差？
+调高β
+示意能级为0和ε。β调高时，高能态的概率下降，金色均值U从0.50ε移到约0.27ε。两块方形的边长各是能级到U的距离。把面积按概率平均，展开时交叉项合成−2U²，再加回U²。
+===画面===
+const betaScaled = lerp(0,1,t)
+const weight = exp(-betaScaled)
+const p = weight/(1+weight)
+const left = 163
+const right = 477
+const length = right-left
+const base = 245
+const mean = left+length*p
+const lowSide = mean-left
+const highSide = right-mean
+box(left,base-lowSide,lowSide,lowSide,blue,0.19)
+box(mean,base-highSide,highSide,highSide,aqua,0.19)
+frame(left,base-lowSide,lowSide,lowSide,blue,2)
+frame(mean,base-highSide,highSide,highSide,aqua,2)
+for(let i=1;i<6;i++){
+const f = i/6
+line(left+f*lowSide,base-lowSide,left+f*lowSide,base,blue,1,0.23)
+line(left,base-f*lowSide,mean,base-f*lowSide,blue,1,0.23)
+line(mean+f*highSide,base-highSide,mean+f*highSide,base,aqua,1,0.23)
+line(mean,base-f*highSide,right,base-f*highSide,aqua,1,0.23)
+}
+line(99,base,541,base,muted,2)
+dot(left,base,5,blue)
+dot(right,base,5,aqua)
+dot(mean,base,6,gold)
+mark(left,272,"E₀",ink)
+mark(mean,272,"U",gold)
+mark(right,272,"E₁",ink)
+meter("平均能量",p,2,"ε",gold)
+meter("方差",p*(1-p),3,"ε²",blue)

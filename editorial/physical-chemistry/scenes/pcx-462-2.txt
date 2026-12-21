@@ -1,0 +1,34 @@
+每平方米怎样变成总电荷？
+增大有效面积
+方片代表徽章的有效面，完整的虚线方格每格是0.25平方厘米。电流密度固定为每平方米负20安，通电时间固定为1秒。面积连续增至起点的四倍，总电流和通过电荷仍为负，大小也增至四倍。
+===画面===
+const a=0.000025+0.000075*t;
+const s=180*sqrt(a/0.0001);
+const current=-20*a;
+const charge=current*1;
+frame(125,55,260,210,muted,2,1,12);
+box(155,80,s,s,blue,0.14,3);
+frame(155,80,s,s,blue,3);
+if(s>90){
+dash(245,80,245,80+s,blue,1);
+dash(155,170,155+s,170,blue,1);
+}
+for(let i=0;i<4;i++){
+const xx=170+43*i;
+if(xx<145+s){
+arrow(xx,105,xx,150,aqua,3);
+}
+}
+line(155,65,155+s,65,muted,2);
+line(155,60,155,70,muted,2);
+line(155+s,60,155+s,70,muted,2);
+mark(155+s/2,35,"A",blue);
+mark(101,133,"j",aqua);
+line(385,155,430,155,ink,3);
+ring(495,155,51,ink,2);
+arc(495,155,41,-pi/2,0,gold,4);
+line(495,155,495,123,gold,3);
+line(495,155,518,155,gold,3);
+mark(495,233,"dt",gold);
+meter("总电流",current,4,"A",blue);
+meter("通过电荷",charge,4,"C",aqua);

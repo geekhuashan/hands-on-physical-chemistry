@@ -1,0 +1,32 @@
+小段降幅怎么加成直线？
+推进反应进度
+横轴是反应进度ξ，纵轴是相对起点的自由能变化。蓝线每向右走0.1摩尔，便下降约48.9千焦。金点下方的虚线指示当前进度，推满1摩尔时，累计下降约488.6千焦。
+===画面===
+const g = -595.6-298*(-0.3592)
+const x = 93+478*t
+const y = 49-g*t*0.36
+for(let i=0;i<5;i++){
+const gy = 49+i*43.2
+dash(93,gy,582,gy,faint,1)
+}
+for(let i=0;i<10;i++){
+const xa = 93+47.8*i
+const xb = xa+47.8
+const ya = 49-g*i*0.036
+const yb = ya-g*0.036
+line(xa,ya,xb,ya,muted,1,0.55)
+line(xb,ya,xb,yb,muted,1,0.55)
+dot(xa,ya,2.5,blue)
+}
+line(93,49,571,49-g*0.36,blue,2,0.6)
+arrow(93,247,93,25,muted,2)
+arrow(91,247,596,247,muted,2)
+dash(x,y,x,247,muted,1)
+dash(93,y,x,y,muted,1)
+line(93,49,x,y,blue,3)
+dot(x,y,6,gold)
+mark(49,53,"ΔG",ink)
+mark(600,267,"ξ",ink)
+mark(570,267,"1",muted)
+meter("反应进度",t,2,"mol",gold)
+meter("自由能变化",g*t,1,"kJ",blue)

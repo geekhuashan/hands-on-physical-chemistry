@@ -1,0 +1,31 @@
+水和胶束的容量怎么相加？
+增加活性剂
+同一瓶的剖面里，淡金色水相和金点胶束分别示意两份饱和容量。假设χ固定为10，cₛ从10增到15 mM，胶束容量便从1.6增到2.6 mM，水的0.1 mM照加，总容量从1.7升到2.7 mM。
+===画面===
+const cs=10+5*t;
+const mic=(cs-2)/50;
+const cap=0.1+10*mic;
+frame(67,55,506,202,muted,2,18);
+box(70,88,500,166,aqua,0.06,12);
+box(70,88,500,166,gold,0.06,12);
+line(74,88,566,88,blue,2);
+mark(103,65,"w",blue);
+mark(524,65,"mic",aqua);
+for(let i=0;i<13;i++){
+const a=clip(cs-2-i);
+const x=124+(i%5)*98;
+const y=128+floor(i/5)*48;
+oval(x,y,19,19,aqua,0.1*a);
+ring(x,y,20,blue,2,a);
+for(let j=0;j<10;j++){
+const q=2*pi*j/10;
+line(x+19*cos(q),y+19*sin(q),x+14*cos(q),y+14*sin(q),aqua,1,a);
+dot(x+20*cos(q),y+20*sin(q),2.3,blue,a);
+dot(x+9*cos(q),y+9*sin(q),2.5,gold,a);
+}
+}
+dot(88,179,3,gold);
+dot(265,245,3,gold);
+dot(552,169,3,gold);
+meter("活性剂",cs,1,"mM",blue)
+meter("总容量",cap,2,"mM",gold)

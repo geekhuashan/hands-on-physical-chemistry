@@ -1,0 +1,33 @@
+气道变窄，供氧也减半吗？
+收窄气道
+青色水膜从两侧向蓝色气道中心增厚，虚线表示弯曲的气路。曲折因子τ固定为2，气相扩散系数也固定。气体占整块的比例从0.40减到0.20，有效扩散系数减半。若浓度梯度相同，氧通量也减半。
+===画面===
+const s=lerp(0.2,0.6,t)
+const gas=0.5*(1-s)
+const gasWidth=80*(1-s)
+const halfGas=gasWidth/2
+const effective=0.00002*gas/2
+frame(50,58,540,184,muted,2,0.7,6)
+for(let i=0;i<96;i++){
+const x=56+5.5*(i+0.5)
+const y=150+31*sin(4*pi*(i+0.5)/96)
+line(x,y-40,x,y-halfGas+1,aqua,5.6)
+line(x,y+halfGas-1,x,y+40,aqua,5.6)
+line(x,y-halfGas,x,y+halfGas,blue,5.6)
+}
+for(let i=0;i<96;i++){
+const x1=56+5.5*i
+const x2=56+5.5*(i+1)
+const y1=150+31*sin(4*pi*i/96)
+const y2=150+31*sin(4*pi*(i+1)/96)
+line(x1,y1-halfGas,x2,y2-halfGas,blue,2)
+line(x1,y1+halfGas,x2,y2+halfGas,blue,2)
+if(i-8*floor(i/8)<4){
+line(x1,y1,x2,y2,ink,2,0.8)
+}
+}
+mark(34,95,"Dg",ink)
+mark(320,32,"τ",ink)
+line(320,49,320,142,muted,1)
+meter("整块气占比",100*gas,1,"%",blue)
+meter("有效扩散",effective,8,"m²/s",blue)

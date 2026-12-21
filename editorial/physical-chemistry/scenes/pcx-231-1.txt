@@ -1,0 +1,39 @@
+原晶化开后，哪两相留下？
+推进相变
+蓝色原晶Cₛ逐渐缩小，青色液相L和琥珀色纯A晶体Aₛ同时增多。这个例子中，原晶转变到一半时，两种产物各占全管组分总摩尔数的四分之一。两种产物的份额由组成决定。
+===画面===
+const q=t
+const c=sqrt(1-q)
+const a=sqrt(q)
+const depth=68*q
+const top=232-depth
+line(74,125,104,218,muted,3)
+arc(123,208,22,0.5,2.2,muted,2,0.22)
+line(104,218,124,234,muted,3)
+line(124,234,516,234,muted,3)
+line(516,234,536,218,muted,3)
+line(536,218,566,125,muted,3)
+if(q>0){
+box(319,top,190,depth,aqua,0.23,7)
+oval(414,top+min(4,depth/2),95,min(4,depth/2),aqua,0.63)
+for(let i=0;i<20;i++){
+const u=i/19
+const half=a*(u<0.35?8+48*u:25-17*(u-0.35)/0.65)
+line(466-half,231-72*a*u,466+half,231-72*a*u,gold,4*a)
+}
+line(466-8*a,231,466+6*a,231-72*a,ink,1.5*a,0.5)
+}
+if(c>0){
+for(let i=0;i<20;i++){
+const u=i/19
+const half=c*(u<0.48?24+66*u:56-43*(u-0.48)/0.52)
+line(203-half,230-113*c*u,203+half,230-113*c*u,blue,6*c)
+}
+line(203-14*c,230,203+6*c,230-113*c,ink,2*c,0.57)
+line(203-52*c,230-54*c,203+6*c,230-113*c,ink,2*c,0.45)
+}
+mark(203,82,"Cₛ",ink)
+mark(365,130,"L",aqua)
+mark(491,130,"Aₛ",ink)
+meter("液相份额",50*q,1,"%",aqua)
+meter("纯A份额",50*q,1,"%",gold)

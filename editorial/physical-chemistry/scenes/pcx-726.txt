@@ -1,0 +1,78 @@
+滤掉半升，牛奶能浓到几倍？
+蛋白全截留
+漏出四克
+看液面|看左边膜前液面下降，右边小杯接住滤液，比较同一时刻两侧等体积样品的蛋白量。|R=1-\frac{c_p}{c_r}
+算余量|蓝色液面每降一格，小杯就多接同样体积，膜前蛋白克数等于初始克数减去累计漏出克数。|m_r=m_0-m_p
+读浓度|沿右图亮线跟着金点走，用膜前剩余的蛋白克数除以剩余升数，两条曲线在半升处给出不同浓度。|c_r=\frac{m_r}{V_r}
+假设膜前混匀、装置无吸附且截留率恒定，颗粒示意蛋白质量，滤掉半升时，漏出四克的一组剩二十八克，读作每升五十六克。
+加压超滤杯
+浓度随滤出量
+加压滤出液体
+===画面===
+const u=ease(t,0,0.94), vp=0.5*u, vr=1-vp, a=log(28/32)/log(0.5), loss=k==0?0:a;
+const mass=32*pow(vr,loss), leaked=32-mass, conc=mass/vr, liquidY=200-116*vr, cupY=251-64*vp;
+const gx=381, gy=243, span=210, sy=4.7, px=gx+span*u, py=gy-(conc-28)*sy;
+box(0,0,640,300,faint);
+line(321,29,321,273,faint,1,0.65);
+box(39,198,242,63,faint,0.12,12);
+box(53,56,124,151,blue,0.08,10);
+box(57,liquidY,116,200-liquidY,blue,0.45);
+line(58,liquidY,172,liquidY,aqua,2,0.95);
+dash(58,84,170,84,ink,1,0.48);
+frame(53,56,124,151,muted,2,1,10);
+box(49,50,132,13,muted,0.9,5);
+frame(104,33,26,17,muted,2,0.9,4);
+arrow(117,36,117,73,gold,2,0.85);
+box(55,197,120,9,aqua,0.36,3);
+for(let i=0;i<15;i++){
+const sx=61+7.6*i;
+line(sx,198,sx-3,205,aqua,1,0.85);
+}
+for(let i=0;i<6;i++){
+const yy=84+23.2*i;
+line(43,yy,51,yy,muted,1.4,0.85);
+}
+line(174,203,235,203,muted,8,0.65);
+line(235,203,235,214,muted,8,0.65);
+line(175,203,235,203,aqua,3,0.38+0.62*u);
+line(235,203,235,214,aqua,3,0.38+0.62*u);
+line(201,217,207,253,muted,2);
+line(207,253,263,253,muted,2);
+line(263,253,269,217,muted,2);
+for(let i=0;i<12;i++){
+const fy=251-(i+0.5)*64*vp/12, hw=27+(251-fy)/6;
+line(235-hw,fy,235+hw,fy,blue,64*vp/12,0.42);
+}
+line(208-(251-cupY)/6,cupY,262+(251-cupY)/6,cupY,aqua,2,u);
+for(let i=0;i<32;i++){
+const col=i-8*floor(i/8), row=floor(i/8), x=65+14*col+2*(row-2*floor(row/2)), y=liquidY+(200-liquidY)*(row+0.55)/4;
+dot(x,y,2.7,violet,0.94*(1-clip(leaked-(31-i))));
+}
+for(let i=0;i<4;i++){
+dot(217+12*i,246,2.7,violet,0.94*clip(leaked-i));
+}
+const phase=u*18-floor(u*18);
+oval(235,215+phase*max(0,cupY-215),2.4,3.6,aqua,0.82*sin(pi*phase));
+for(let i=0;i<5;i++){
+const yy=gy-(4+8*i)*sy;
+line(gx,yy,600,yy,faint,1,0.72);
+line(gx-4,yy,gx,yy,muted,1,0.8);
+}
+arrow(gx,gy,gx,52,muted,1.7,0.95);
+arrow(gx,gy,603,gy,muted,1.7,0.95);
+mark(361,56,"cᵣ",ink);
+mark(605,264,"Vₚ",ink);
+for(let i=0;i<48;i++){
+const q0=i/48,q1=(i+1)/48,x0=gx+span*q0,x1=gx+span*q1,y0=gy-(32*pow(1-0.5*q0,loss-1)-28)*sy,y1=gy-(32*pow(1-0.5*q1,loss-1)-28)*sy;
+const alt=k==0?a:0,z0=gy-(32*pow(1-0.5*q0,alt-1)-28)*sy,z1=gy-(32*pow(1-0.5*q1,alt-1)-28)*sy;
+line(x0,z0,x1,z1,violet,1.5,0.64);
+line(x0,y0,x1,y1,blue,1.5,0.48);
+const f=clip((u-q0)*48);
+line(x0,y0,lerp(x0,x1,f),lerp(y0,y1,f),aqua,3,f>0?1:0);
+}
+dash(gx,py,px,py,gold,1,0.56);
+dash(px,py,px,gy,gold,1,0.56);
+ring(gx,gy-4*sy,4,ink,1.5,0.86);
+dot(px,py,5,gold);
+meter("膜前体积",vr,3,"L",blue);
+meter("蛋白浓度",conc,1,"g/L",gold);

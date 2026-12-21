@@ -1,0 +1,33 @@
+为什么开根号才得到湿痕长度？
+加大孔径
+青色正方形表示根号内的面积，金色边长x对齐下方的一秒湿痕。半径r从10增到20微米时，面积由360增到720平方毫米。开平方求得边长，因此湿痕增为√2倍，约从19毫米增到27毫米。
+===画面===
+const r = 10+10*t
+const area = r/1000000*0.072/(2*0.001)
+const length = sqrt(area)*1000
+const side = length*6.5
+const left = 223
+const base = 207
+const edge = left+side
+const top = base-side
+const tubeRadius = 0.67*r
+box(left,top,side,side,aqua,0.25)
+for(let i=1;i<9;i++){
+const offset = i*side/9
+line(left+offset,top,left+offset,base,aqua,1,0.38)
+line(left,top+offset,edge,top+offset,aqua,1,0.38)
+}
+frame(left,top,side,side,aqua,2)
+mark(left+side/2,base-side/2,"x²",ink)
+line(left,base,edge,base,gold,3)
+mark(left+side/2,base-19,"x",ink)
+dash(left,base,left,238,muted,1)
+dash(edge,base,edge,238,muted,1)
+box(left,248-tubeRadius,side,2*tubeRadius,blue,0.22)
+line(left,248-tubeRadius,531,248-tubeRadius,ink,2)
+line(left,248+tubeRadius,531,248+tubeRadius,ink,2)
+oval(left,248,0.45*r,tubeRadius,blue,0.25)
+oval(edge,248,0.4*r,tubeRadius,gold,0.44)
+line(edge,248-tubeRadius,edge,248+tubeRadius,gold,2)
+meter("根号内面积",area*1000000,0,"mm²",aqua)
+meter("一秒湿痕",length,1,"mm",gold)

@@ -1,0 +1,33 @@
+解离能降了，门槛降多少？
+拖低解离能
+横轴是标准解离自由能，纵轴是活化自由能。金点沿蓝线左移，蓝色横段和紫色竖段分别表示两种能量的降幅。斜率α取零点五，解离能降约十一点四千焦每摩尔，门槛就降约五点七一千焦每摩尔。
+===画面===
+const step = 8.314*298*log(10)/1000
+const drop = 2*step*t
+const alpha = 0.50
+const x0 = 110
+const y0 = 206
+const xStart = x0+10*5*step
+const x = xStart-10*drop
+const yStart = y0-10*alpha*5*step
+const y = yStart+10*alpha*drop
+arrow(110,246,110,53,muted,2)
+arrow(110,246,577,246,muted,2)
+dash(110,yStart,558,yStart,faint,2)
+dash(110,206,557,206,faint,2)
+dash(x0,y0,xStart,yStart,blue,3)
+line(xStart,yStart,410,y0-(410-x0)*alpha,blue,2,0.5)
+dash(x,246,x,y,muted,1)
+dash(110,y,x,y,muted,1)
+line(x,yStart,xStart,yStart,blue,4)
+line(x,yStart,x,y,violet,4)
+line(xStart,yStart,xStart,246,faint,1)
+dot(x0,y0,4,blue)
+ring(xStart,yStart,7,blue,2)
+dot(x,y,6,gold)
+mark(87,206,"C",ink)
+mark(74,53,"ΔG‡",violet)
+mark(566,273,"ΔG°",blue)
+mark(438,42,"α",blue)
+meter("解离能降幅",drop,2,"kJ/mol",blue)
+meter("门槛降幅",alpha*drop,2,"kJ/mol",violet)

@@ -1,0 +1,32 @@
+低门槛为何还可能更慢？
+调低青杯前因子
+上方红箭头示意青杯门槛低 2.5，式中的减号让下方金箭头向右。前因子比从 1 降到四分之一，紫箭头从金箭头尖端往左退，越过灰色零线时，ln(k₂/k₁) 变负，青杯就更慢了。
+===画面===
+const rt = 0.008314*298
+const factor = 1 - 0.75*t
+const gain = 2.5/rt
+const logRatio = gain + log(factor)
+const energyX = 330 + 130*gain
+const totalX = 330 + 130*logRatio
+line(74,151,568,151,muted,2)
+box(127,71,106,80,blue,0.17,3)
+box(385,96,106,55,aqua,0.20,3)
+frame(127,71,106,80,blue,2,0.9,3)
+frame(385,96,106,55,aqua,2,0.9,3)
+dash(233,71,348,71,blue,1)
+dash(307,96,385,96,aqua,1)
+arrow(330,71,330,96,red,3)
+mark(181,46,"Eₐ₁",blue)
+mark(438,70,"Eₐ₂",aqua)
+dash(330,111,330,252,muted,1)
+line(93,229,560,229,muted,2)
+arrow(330,195,energyX,195,gold,4)
+dash(energyX,195,energyX,229,gold,1)
+if (t > 0.015) {
+arrow(energyX,229,totalX,229,violet,4)
+}
+ring(totalX,229,6,violet,3)
+mark(330,267,"0",muted)
+mark(573,258,"ln",ink)
+meter("前因子比",factor,2,"倍",violet)
+meter("速率常数比",exp(logRatio),2,"倍",gold)

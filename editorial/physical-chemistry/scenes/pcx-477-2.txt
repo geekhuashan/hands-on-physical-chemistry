@@ -1,0 +1,35 @@
+薄片电势夹在哪儿才行？
+往负处调
+收走九成甲后，金色指针从−0.220伏向左扫。到蓝色甲起点时，甲刚好达标，乙还未达标。继续左移到−0.235伏，仍可只让甲达标。到紫色乙起点时，乙也达标。
+===画面===
+const potential=0-0.220-0.030*t
+const startA=0-0.200+8.314*298/(2*96485)*log(0.1)
+const startB=0-0.240
+const x=100+(potential+0.250)*14500
+const xA=100+(startA+0.250)*14500
+const xB=100+(startB+0.250)*14500
+const pointColor=potential>startB?(potential<=startA?aqua:gold):gold
+box(xB,114,xA-xB,87,aqua,0.18,5)
+line(xB,197,xA,197,aqua,4)
+dash(xB,84,xB,215,violet,2)
+dash(xA,84,xA,215,blue,2)
+arrow(575,169,60,169,muted,2)
+for(let i=0;i<10;i++){
+const tickX=100+i*43.5
+line(tickX,165,tickX,174,muted,1)
+}
+line(x,122,x,161,gold,3)
+box(x-16,94,32,27,gold,0.25,4)
+frame(x-16,94,32,27,gold,2,1,4)
+line(x-10,102,x+10,102,gold,2)
+line(x-10,108,x+10,108,gold,2)
+dot(xB,169,6,violet)
+dot(xA,169,6,blue)
+ring(x,169,10,gold,3)
+dot(x,169,4,pointColor)
+mark(x,65,"φ꜀",gold)
+mark(xB,239,"φʙ",violet)
+mark(xA,239,"φₐ",blue)
+mark(601,169,"φ",muted)
+meter("薄片电势",potential,3,"V",gold)
+meter("距乙起点",1000*(potential-startB),1,"mV",violet)

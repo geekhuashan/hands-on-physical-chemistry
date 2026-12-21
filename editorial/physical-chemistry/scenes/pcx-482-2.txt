@@ -1,0 +1,40 @@
+同样电荷，为什么产量不同？
+延长通电时间
+假设两支路各为5安培，左侧青绿框内每两枚电子符号对应一个氯气分子，紫框内则需四枚。右侧用填色面积示意累计摩尔数，通电到193秒得到5和2.5毫摩尔。相同的I支路t除以2F或4F，产量便相差一倍。
+===画面===
+const seconds=38.6+154.4*t;
+const nc=5*seconds/193;
+const no=5*seconds/386;
+const hc=27*nc;
+const ho=27*no;
+frame(45,54,184,74,aqua,2,1,12)
+frame(45,174,184,74,violet,2,1,12)
+dot(87,91,12,blue,0.15)
+dot(141,91,12,blue,0.15)
+line(81,91,93,91,blue,2)
+line(135,91,147,91,blue,2)
+for(let i=0;i<4;i++){
+const x=73+40*i;
+dot(x,211,12,blue,0.15)
+line(x-6,211,x+6,211,blue,2)
+}
+arrow(244,91,294,91,aqua,3)
+arrow(244,211,294,211,violet,3)
+ring(313,91,12,aqua,3)
+ring(313,211,12,violet,3)
+line(374,78,374,255,muted,2)
+line(374,255,454,255,muted,2)
+line(454,255,454,78,muted,2)
+line(506,78,506,255,muted,2)
+line(506,255,586,255,muted,2)
+line(586,255,586,78,muted,2)
+box(377,252-hc,74,hc,aqua,0.35)
+box(509,252-ho,74,ho,violet,0.35)
+line(377,252-hc,451,252-hc,aqua,3)
+line(509,252-ho,583,252-ho,violet,3)
+mark(414,47,"Cl₂",ink)
+mark(546,47,"O₂",ink)
+mark(113,33,"2F",ink)
+mark(113,153,"4F",ink)
+meter("氯气产量",nc,2,"mmol",aqua)
+meter("氧气产量",no,2,"mmol",violet)

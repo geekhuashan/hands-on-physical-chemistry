@@ -1,0 +1,39 @@
+晶边为什么没有净推力？
+增大试算量
+两蓝一绿是一组，双向箭头示意晶界可进可退。甲、乙的化学势分别取每摩尔2和3焦耳。按局部斜率试算转移1至3毫摩尔晶体单元时，液体增加的吉布斯能恰好抵消固体减少的量。
+===画面===
+const amount=1+2*t
+const edge=268-19*(amount-1)
+const upper=edge+31+59*t
+const lower=418-82*t
+box(53,83,edge-53,151,blue,0.12,8)
+box(edge,83,587-edge,151,aqua,0.10,8)
+frame(53,83,534,151,muted,2,0.75,8)
+dash(268,88,268,229,muted,1,0.55)
+line(edge,84,edge,233,blue,3)
+for(let i=0;i<30;i++){
+const column=i%6
+const row=floor(i/6)
+const x=72+31*column
+const y=101+28*row
+if(x+9<edge){
+dot(x,y,8,(column+row)%3==2?aqua:blue)
+}
+}
+for(let i=0;i<12;i++){
+const x=471+31*(i%4)+4*sin(i+2*t)
+const y=107+48*floor(i/4)+6*cos(2*i+t)
+dot(x,y,8,i%3==2?aqua:blue)
+}
+arrow(edge-13,115,448,115,gold,2)
+arrow(448,199,edge-13,199,muted,2)
+dot(upper,103,8,blue)
+dot(upper+19,103,8,blue)
+dot(upper+38,103,8,aqua)
+dot(lower,210,8,aqua)
+dot(lower+19,210,8,blue)
+dot(lower+38,210,8,blue)
+mark(150,53,"μˢ",ink)
+mark(496,53,"μᴸ",ink)
+meter("固体能变",-7*amount,1,"mJ",blue)
+meter("液体能变",7*amount,1,"mJ",aqua)

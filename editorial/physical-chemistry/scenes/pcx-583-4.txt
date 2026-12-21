@@ -1,0 +1,33 @@
+为什么两个指数要相减？
+推进反应时间
+圆面积示意式里的指数因子。外圆按前一项缩，红圆按后一项缩，露出的金环就是两项之差。起点两圆重合，到1分钟，金环占初始圆面积约0.769，再乘式前系数，得到c_I约0.0405。
+===画面===
+const time = t
+const k1 = 0.10
+const k2 = 2.00
+const first = exp(-k1*time)
+const second = exp(-k2*time)
+const difference = first-second
+const outer = 112*sqrt(first)
+const inner = 112*sqrt(second)
+const cx = 320
+const cy = 150
+const xa = cx-outer*0.8
+const ya = cy-outer*0.6
+const xb = cx+inner*0.8
+const yb = cy+inner*0.6
+ring(cx,cy,112,faint,2)
+oval(cx,cy,outer,outer,gold,0.55)
+oval(cx,cy,inner,inner,red,0.72)
+ring(cx,cy,outer,blue,2)
+ring(cx,cy,inner,red,2)
+line(126,65,174,65,blue,2)
+line(174,65,xa,ya,blue,2)
+dot(xa,ya,3,blue)
+line(514,235,466,235,red,2)
+line(466,235,xb,yb,red,2)
+dot(xb,yb,3,red)
+mark(101,65,"k₁",blue)
+mark(539,235,"k₂",red)
+meter("指数之差",difference,3,"1",blue)
+meter("中间体浓度",k1/(k2-k1)*difference,4,"mmol/L",gold)

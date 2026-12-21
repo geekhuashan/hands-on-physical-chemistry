@@ -1,0 +1,29 @@
+绕回原处，升降为什么归零？
+沿闭路走一圈
+三角形是把电势升降折成闭路的示意，高度按正文假设数绘制。金点从A出发，过B累计升10毫伏，到C累计降20毫伏，最后沿紫边升20毫伏回A。两项读数始终互为相反数，已走的变化加上余路的变化，恰好是零。
+===画面===
+const q=3*t;
+const f=q<1?q:q<2?q-1:q-2;
+const x=q<1?lerp(85,315,f):q<2?lerp(315,555,f):lerp(555,85,f);
+const y=q<1?lerp(165,125,f):q<2?lerp(125,245,f):lerp(245,165,f);
+const v=(165-y)/4;
+line(85,165,315,125,blue,8)
+line(315,125,555,245,aqua,8)
+line(555,245,85,165,violet,8)
+dash(65,165,575,165,muted,1)
+dash(315,125,555,125,muted,1)
+arrow(170,140,240,128,blue,3)
+arrow(402,150,474,186,aqua,3)
+arrow(385,230,250,207,violet,3)
+ring(85,165,11,blue,3)
+ring(315,125,11,aqua,3)
+ring(555,245,11,violet,3)
+line(x,y,x,165,gold,2,0.8)
+dot(x,y,9,gold)
+ring(x,y,14,gold,2)
+mark(60,130,"A",blue)
+mark(315,90,"B",aqua)
+mark(580,265,"C",violet)
+mark(460,98,"φ",ink)
+meter("已走变化",v,1,"mV",gold)
+meter("余路变化",-v,1,"mV",violet)

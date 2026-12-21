@@ -1,0 +1,76 @@
+推活塞时，单球会少到几成？
+分压标度
+浓度标度
+推压气体|活塞下移时气体占据的空间缩小，切换标度可用分压或浓度读取同一瞬间的组成。|p_i=c_iRT
+统一刻度|右图每一点都对应一次平衡，单球的读数平方后除以双球读数，换成分压标度要乘二十五。|K_p=25K_c
+读出比例|金点沿曲线走到终态，总压从一巴升到两巴，单球净配对，摩尔分数从一半降到约三成九。|\frac{y^2}{1-y}=\frac{0.50}{2}=0.25
+假设气体恒温且缓慢压缩，粒子与配对为示意，初态单球的零点五零巴与零点零二零摩尔每升对应同一组成。
+活塞气室
+平衡曲线
+缓慢推压活塞
+===画面===
+const u=ease(t,0,0.91),p=1+u,y=1/(0.5+sqrt(0.25+2*p)),pa=p*y,pair=p*(1-y);
+const h=184*1.5/(p*(2-y)),top=252-h,press=k==0,scale=press?1:0.04;
+const x0=376,y0=247,sx=press?236:4320,sy=press?124:2060;
+const gx=x0+sx*pa*scale,gy=y0-sy*pair*scale,ix=x0+sx*0.5*scale,iy=y0-sy*0.5*scale;
+const axisX=press?"pA":"cA",axisY=press?"pA₂":"cA₂",curve=press?blue:violet;
+box(20,18,274,264,faint,0.10,20);
+box(348,18,272,264,faint,0.10,20);
+box(58,42,199,219,muted,0.13,12);
+box(65,top,185,h,blue,0.15,5);
+line(67,top+2,248,top+2,aqua,2,0.60);
+dash(67,68,248,68,muted,1,0.62);
+for(let i=0;i<9;i++){
+const tickY=60+i*22;
+line(45,tickY,53,tickY,muted,1,0.65);
+}
+frame(58,42,199,219,muted,2,0.85,12);
+line(64,253,251,253,ink,2,0.65);
+box(146,26,23,top-26,muted,0.68,4);
+line(152,30,152,top-9,ink,2,0.4);
+box(123,22,69,10,ink,0.85,4);
+box(63,top-9,189,12,muted,1,4);
+line(68,top-7,246,top-7,ink,2,0.85);
+arrow(274,top-21,274,top+8,gold,2,0.84);
+for(let i=0;i<15;i++){
+const row=floor(i/4),col=i-4*row;
+const px=88+46*col+3*sin(i*2+u*4),py=top+h*(0.15+0.235*row)+2*cos(i*3+u*4);
+if(i<8){
+line(px-5,py,px+5,py,blue,3,0.7);
+dot(px-4,py,4,blue);
+dot(px+4,py,4,blue);
+}else{
+if(i==14){
+const gap=11-7*u;
+line(px-gap,py,px+gap,py,blue,3,u);
+dot(px-gap,py,4,aqua,1-u);
+dot(px+gap,py,4,aqua,1-u);
+dot(px-gap,py,4,blue,u);
+dot(px+gap,py,4,blue,u);
+}else{
+dot(px,py,4,aqua);
+}
+}
+}
+for(let i=1;i<5;i++){
+line(x0+i*46,55,x0+i*46,y0,faint,1,0.38);
+line(x0,y0-i*42,589,y0-i*42,faint,1,0.38);
+}
+arrow(x0,y0,593,y0,muted,2);
+arrow(x0,y0,x0,48,muted,2);
+mark(603,265,axisX,ink);
+mark(377,32,axisY,ink);
+for(let i=0;i<36;i++){
+const a=i*0.024,b=a+0.024;
+line(x0+sx*scale*a,y0-sy*scale*2*a*a,x0+sx*scale*b,y0-sy*scale*2*b*b,curve,2,0.58);
+const c=lerp(0.5,pa,i/36),d=lerp(0.5,pa,(i+1)/36);
+line(x0+sx*scale*c,y0-sy*scale*2*c*c,x0+sx*scale*d,y0-sy*scale*2*d*d,curve,4,0.95);
+}
+dash(ix,iy,ix,y0,muted,1,0.57);
+ring(ix,iy,5,ink,2,0.84);
+dash(gx,gy,gx,y0,gold,1,0.72);
+dash(x0,gy,gx,gy,gold,1,0.72);
+ring(gx,gy,10,gold,1,0.42);
+dot(gx,gy,5,gold);
+meter("单球",pa*scale,press?3:4,press?"bar":"mol/L",blue);
+meter("双球",pair*scale,press?3:4,press?"bar":"mol/L",blue);

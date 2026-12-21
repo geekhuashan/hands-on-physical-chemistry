@@ -1,0 +1,76 @@
+绳长不变，电子势能会变吗？
+核距 2 a₀
+核距 4 a₀
+拉紧细绳|笔尖从椭圆顶端向右滑，青绳越拉越长，蓝绳越拉越短，两段合起来始终是六。|r_A+r_B=6a_0
+读出绳差|用青绳长度减去蓝绳长度，再除以两钉间距，右图金点横向移动就读出绳差。|\eta=\frac{r_A-r_B}{R}
+算出吸引|用绳长与绳差还原两段距离，各取倒数相加再加负号，看金点下移读出势能。|V=-\frac{4\xi}{R(\xi^2-\eta^2)}
+图钉示意固定的质子，笔尖示意电子位置；核距为两个玻尔半径时，绳差读数到零点五，吸引势能降至约负零点六八六哈特里。
+图钉与绳
+绳差与势能
+沿绳移动笔尖
+===画面===
+const distance=2+2*k, half=distance/2, minor=sqrt(9-half*half), xi=6/distance;
+const progress=ease(t,0,1), eta=0.5*progress, energy=-4*xi/(distance*(xi*xi-eta*eta));
+const cx=157, cy=161, scale=38, ax=3*scale, by=minor*scale, focus=half*scale;
+const px=cx+ax*eta, py=cy-by*sqrt(1-eta*eta);
+const gx=389, gy=243, span=207, top=43, vx=gx+span*eta/0.55, vy=top+(-energy-0.65)*1600;
+box(22,22,270,256,faint,0.12,19);
+frame(22,22,270,256,muted,1.4,0.55,19);
+frame(30,30,254,240,faint,1,0.72,14);
+for(let i=0;i<11;i++){
+const grainX=43+22*i, grainY=248+5*sin(i*2.7);
+line(grainX,grainY,grainX+5,grainY-2,muted,1,0.26);
+line(grainX,50+5*cos(i*2.3),grainX+4,49+5*cos(i*2.3),muted,1,0.21);
+}
+dash(cx-ax-8,cy,cx+ax+8,cy,muted,1,0.53);
+dash(cx,cy-by,cx,cy+by,muted,1,0.42);
+for(let i=0;i<72;i++){
+const angle=2*pi*i/72, next=2*pi*(i+1)/72;
+line(cx+ax*sin(angle),cy-by*cos(angle),cx+ax*sin(next),cy-by*cos(next),blue,1.6,0.5);
+}
+for(let i=0;i<36;i++){
+const e0=eta*i/36, e1=eta*(i+1)/36;
+line(cx+ax*e0,cy-by*sqrt(1-e0*e0),cx+ax*e1,cy-by*sqrt(1-e1*e1),gold,3,0.9);
+}
+line(cx-focus,cy,cx+focus,cy,muted,2,0.68);
+line(cx-focus,cy,px,py,aqua,3);
+line(cx+focus,cy,px,py,blue,3);
+ring(cx,cy-by,4,gold,1.5,0.74);
+oval(cx-focus+3,cy+4,10,7,faint,0.7);
+oval(cx+focus+3,cy+4,10,7,faint,0.7);
+dot(cx-focus,cy,8,aqua);
+dot(cx+focus,cy,8,blue);
+dot(cx-focus-2,cy-2,2.7,ink,0.88);
+dot(cx+focus-2,cy-2,2.7,ink,0.88);
+line(px,py,px+10,py-8,ink,3);
+line(px+10,py-8,px+36,py-30,gold,9);
+line(px+13,py-12,px+32,py-28,ink,1.3,0.72);
+line(px+36,py-30,px+41,py-34,red,8);
+dot(px,py,3.5,gold);
+for(let i=0;i<5;i++){
+const gridx=gx+span*i/4, gridy=top+25+40*i;
+line(gridx,top,gridx,gy,faint,1,0.55);
+line(gx,gridy,607,gridy,faint,1,0.55);
+}
+arrow(gx,gy,611,gy,muted,1.7);
+arrow(gx,gy,gx,30,muted,1.7);
+mark(366,42,"V",ink);
+mark(606,264,"η",ink);
+const yStart=top+(2/3-0.65)*1600;
+dash(gx,yStart,607,yStart,muted,1,0.55);
+for(let i=0;i<56;i++){
+const a=0.55*i/56, b=0.55*(i+1)/56;
+const ya=top+(4*xi/(distance*(xi*xi-a*a))-0.65)*1600, yb=top+(4*xi/(distance*(xi*xi-b*b))-0.65)*1600;
+line(gx+span*a/0.55,ya,gx+span*b/0.55,yb,blue,2.2,0.75);
+}
+for(let i=0;i<48;i++){
+const a=eta*i/48, b=eta*(i+1)/48;
+const ya=top+(4*xi/(distance*(xi*xi-a*a))-0.65)*1600, yb=top+(4*xi/(distance*(xi*xi-b*b))-0.65)*1600;
+line(gx+span*a/0.55,ya,gx+span*b/0.55,yb,gold,3);
+}
+dash(vx,vy,vx,gy,gold,1,0.58);
+dash(gx,vy,vx,vy,gold,1,0.58);
+ring(gx,yStart,4.5,ink,1.4,0.78);
+dot(vx,vy,5,gold);
+meter("绳差",eta,2,"",blue);
+meter("吸引势能",energy,3,"Eₕ",blue);

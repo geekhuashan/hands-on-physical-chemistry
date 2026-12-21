@@ -1,0 +1,30 @@
+同速的球，动量差多少？
+减轻足球
+蓝点是质心，蓝箭头表示它的速率v，始终是20米每秒。球的大小不变，蓝色深浅示意质量m。把0.43千克减到十分之一时，每千克仍乘同一个20，所以金箭头表示的动量p也只剩十分之一。
+===画面===
+const m=lerp(0.43,0.043,t)
+const v=20
+const p=m*v
+const cx=196
+const cy=149
+const r=78
+const ratio=m/0.43
+oval(205,232,86,9,faint)
+oval(cx,cy,r,r,blue,0.1+0.22*ratio)
+ring(cx,cy,r,ink,2)
+for(let i=0;i<5;i++){
+const a=2*pi*i/5-pi/2
+const b=a+2*pi/5
+line(cx+29*cos(a),cy+29*sin(a),cx+29*cos(b),cy+29*sin(b),ink,2)
+line(cx+29*cos(a),cy+29*sin(a),cx+r*cos(a),cy+r*sin(a),ink,1.5,0.65)
+}
+dot(cx,cy,5,blue)
+line(cx,cy,291,cy,blue,1,0.55)
+line(291,112,291,187,muted,1)
+arrow(291,112,481,112,blue,3)
+arrow(291,187,291+281*ratio,187,gold,4)
+mark(505,108,"v",blue)
+mark(311+281*ratio,184,"p",gold)
+mark(99,145,"m",ink)
+meter("质量",m,3,"kg",blue)
+meter("动量",p,2,"kg·m/s",gold)

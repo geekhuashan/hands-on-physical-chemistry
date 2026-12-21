@@ -1,0 +1,74 @@
+铝箔里哪组原子层要转得更斜？
+（111）面
+（200）面
+放大折痕|顺着银色折痕放大到晶粒剖面，蓝线切过一排排铝原子，每条线代表一层平行晶面。|\frac{hx+ky+lz}{a}=n
+垂直量距|沿右侧青色短尺垂直跨过相邻蓝线，把晶胞棱长除以法向量的长度就得到层距。|d=\frac{a}{\sqrt{h^2+k^2+l^2}}
+转到峰位|进、出两段路差相加达到一个波长，金点就到了峰位。横轴读掠射角 θ，右下角的仪器读数是它的两倍 2θ。|2d\sin\theta=\lambda
+剖面示意把亚纳米层距放大，取室温铝的棱长约零点四零五纳米，假设波长为零点一五四纳米，金点到虚线时出现一级衍射峰。
+铝箔剖面
+角度与路差
+增大掠射角
+===画面===
+const u=ease(t,0,0.92), d=0.405/(k==0?sqrt(3):2), wavelength=0.154;
+const peak=asin(wavelength/(2*d)), theta=lerp(pi/30,peak,u), extra=d*sin(theta), span=d*218;
+const c=cos(theta), s=sin(theta), y0=122, y1=y0+span, cx=153, leg=69;
+const fx=cx-span*s*c, fy=y1-span*s*s;
+const x0=374, x1=606, yBase=247, angleMax=26*pi/180, scale=960;
+const px=x0+(x1-x0)*theta/angleMax, py=yBase-2*extra*scale, goalY=yBase-wavelength*scale;
+line(321,33,321,269,faint,1,0.65);
+line(51,59,114,49,muted,13);
+line(114,49,149,63,ink,13,0.87);
+line(149,63,245,49,muted,13);
+line(51,56,114,46,ink,2,0.78);
+line(114,46,149,60,ink,2);
+line(149,60,245,46,ink,2,0.78);
+dot(149,62,4,gold);
+dash(142,69,37,87,muted,1,0.7);
+dash(156,69,278,87,muted,1,0.7);
+box(31,86,251,180,blue,0.06,12);
+frame(31,86,251,180,muted,1,0.7,12);
+for(let i=0;i<3;i++){
+const row=y0+i*span, shift=k==0?i*8:(i==1?12:0);
+line(42,row,271,row,blue,2,0.78);
+for(let j=0;j<8;j++){
+const ax=53+j*26+shift;
+dot(ax,row,4,blue,0.93);
+dot(ax-1,row-1,1.3,ink,0.72);
+}
+}
+line(260,y0,260,y1,aqua,2);
+line(254,y0,266,y0,aqua,2);
+line(254,y1,266,y1,aqua,2);
+dash(cx,y0,fx,fy,muted,1,0.82);
+arrow(cx-leg*c,y0-leg*s,cx,y0,aqua,2,0.86);
+arrow(cx,y0,cx+leg*c,y0-leg*s,aqua,2,0.86);
+arrow(cx-leg*c,y1-leg*s,cx,y1,aqua,2,0.86);
+arrow(cx,y1,cx+leg*c,y1-leg*s,aqua,2,0.86);
+line(fx,fy,cx,y1,gold,4);
+dot(fx,fy,3,gold);
+dot(cx,y1,3,ink);
+arc(cx,y0,32,-theta,0,gold,2);
+for(let i=1;i<5;i++){
+const gy=yBase-i*43;
+line(x0,gy,x1,gy,faint,1,0.65);
+}
+arrow(x0,yBase,613,yBase,muted,1.5);
+arrow(x0,yBase,x0,45,muted,1.5);
+mark(357,49,"Δ",ink);
+mark(608,268,"θ",ink);
+dash(x0,goalY,x1,goalY,violet,1.5,0.9);
+for(let i=0;i<56;i++){
+const a=i*angleMax/56, b=(i+1)*angleMax/56, end=min(b,theta);
+const xa=x0+(x1-x0)*a/angleMax, xb=x0+(x1-x0)*b/angleMax;
+const ya=yBase-2*d*sin(a)*scale, yb=yBase-2*d*sin(b)*scale;
+line(xa,ya,xb,yb,blue,2,0.63);
+if(a<theta){
+line(xa,ya,x0+(x1-x0)*end/angleMax,yBase-2*d*sin(end)*scale,aqua,2.5);
+}
+}
+dash(px,yBase,px,py,gold,1,0.66);
+dash(x0,py,px,py,gold,1,0.66);
+dot(px,py,5,gold);
+ring(px,py,9,gold,1,0.3+0.55*u);
+meter("单程路差",extra,3,"nm",blue);
+meter("衍射角 2θ",2*theta*180/pi,1,"°",gold);

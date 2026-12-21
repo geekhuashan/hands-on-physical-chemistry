@@ -1,0 +1,32 @@
+两边一样高，晶体还在交换吗？
+调高盐活度
+金色界面上方送出晶体组分，下方送回，移动的小片按整份配方记账。示意中，Q到0.050时，两个方向每秒交换的份数相同，净变化为零。此时液相三项化学势按份数加起来，恰好等于固相的μ。
+===画面===
+const activity = lerp(0.20,0.40,t)
+const q = 0.30*activity*pow(0.98,24)
+const ratio = q/0.050
+const p = 3*t-floor(3*t)
+const turns = 3*(0.30*pow(0.98,24)/0.050)*(0.20*t+0.10*t*t)
+const r = turns-floor(turns)
+box(244,76,322,149,aqua,0.09,10)
+line(245,76,566,76,aqua,2,0.46)
+line(245,226,566,226,aqua,2,0.46)
+box(79,91,160,121,gold,0.3,5)
+line(239,84,239,219,gold,4)
+for(let i=0;i<5;i++){
+const x = 87+29*i
+line(x,96,x+26,122,gold,2,0.55)
+line(x,155,x+26,181,gold,2,0.55)
+}
+arrow(253,117,393,117,blue,3)
+arrow(253+140*ratio,188,253,188,violet,3)
+for(let i=0;i<3;i++){
+const u = p+i/3-floor(p+i/3)
+const v = r+i/3-floor(r+i/3)
+box(251+222*u,134,11,8,blue,0.8,2)
+box(473-222*v,162,11,8,violet,0.8,2)
+}
+mark(150,59,"μᴰ",gold)
+mark(467,53,"L",aqua)
+meter("液相乘积",q,3,"",blue)
+meter("坡度除RT",log(ratio),2,"",violet)

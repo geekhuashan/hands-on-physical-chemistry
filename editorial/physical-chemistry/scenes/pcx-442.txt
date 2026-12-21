@@ -1,0 +1,74 @@
+探头换杯再反接，酸奶的pH会变吗？
+正接读电压
+反接读电压
+探头换杯|蓝杯给出标准电压，探头提起移入白酸奶后，金点随电压读数逐渐稳定。|E=(-1)^k(C-S\mathrm{pH})
+带号相减|灰点保留标准读数，金色竖段量出两次电压之差，反接时把减法次序也倒过来。|(-1)^k(E_s-E_x)=S\Delta\mathrm{pH}
+换算刻度|沿金点的竖虚线落到横轴，把修正后的电压差除以每格电压，再加到标准刻度上。|\mathrm{pH}_x=4.00+35.5/59.16\approx4.60
+假设两杯同为25℃、斜率理想且液接电势差可忽略，35.5毫伏约跨0.60个pH单位，过渡读数为示意。
+探头与双杯
+电压与刻度
+移动探头
+===画面===
+const polarity=1-2*k, rise=ease(t,0.06,0.24), travel=ease(t,0.24,0.40), lower=ease(t,0.40,0.55), settle=ease(t,0.51,0.94)
+const slope=1000*8.314*298.15*log(10)/96485, gap=35.5*settle, voltage=polarity*(180-gap), ph=4+gap/slope
+const probeX=lerp(88,224,travel), tipY=214-91*rise+91*lower, headY=tipY-76
+const zeroY=145, scale=0.48, stdX=418, sampleX=570, currentX=lerp(stdX,sampleX,settle), stdY=zeroY-polarity*180*scale, currentY=zeroY-voltage*scale
+const deltaAlpha=ease(t,0.53,0.68), phAlpha=ease(t,0.66,0.83), voltageFade=1-0.65*ease(t,0.06,0.24)+0.65*ease(t,0.46,0.55)
+box(31,265,250,5,faint,0.55,2)
+box(38,154,100,102,blue,0.07,15)
+box(174,154,100,102,ink,0.06,15)
+box(43,187,90,64,blue,0.39,10)
+oval(88,189,45,7,aqua,0.66)
+box(179,181,90,70,ink,0.82,10)
+oval(224,183,45,8,ink,0.95)
+arc(224,183,36,0.22,2.87,muted,1.2,0.55)
+frame(38,154,100,102,muted,2,15)
+frame(174,154,100,102,muted,2,15)
+line(35,155,141,155,ink,2)
+line(171,155,277,155,ink,2)
+for(let i=0;i<5;i++){
+const tickY=168+16*i, tickW=6+4*(i%2)
+line(43,tickY,43+tickW,tickY,ink,1,0.5)
+line(264-tickW,tickY,264,tickY,muted,1,0.7)
+}
+box(133,22,46,28,faint,0.9,6)
+frame(133,22,46,28,muted,1.4,6)
+line(142,31,149,31,blue,2)
+line(161,31,170,31,gold,2)
+line(165.5,27,165.5,35,gold,2,1-k)
+line(145.5,27,145.5,35,blue,2,k)
+line(156,50,probeX,headY,muted,2)
+dash(88,116,224,116,aqua,1,0.35)
+arrow(141,116,172,116,aqua,2,0.72)
+box(probeX-12,headY,24,34,blue,1,6)
+frame(probeX-12,headY,24,34,ink,1.3,6)
+box(probeX-6,headY+32,12,39,muted,1,4)
+line(probeX-2,headY+36,probeX-2,tipY-7,ink,1.4)
+oval(probeX,tipY-3,7,7,gold,0.94)
+dot(probeX,tipY-3,2,ink)
+line(320,36,320,264,faint,1,0.55)
+for(let i=0;i<5;i++){
+const gridY=49+48*i
+line(380,gridY,603,gridY,faint,1,0.55)
+}
+arrow(380,261,380,35,muted,1.7)
+arrow(380,zeroY,604,zeroY,muted,1.7)
+mark(359,38,"E",ink)
+mark(599,168,"pH",ink)
+dash(stdX,zeroY,stdX,stdY,muted,1.2,0.75)
+dash(currentX,zeroY,currentX,currentY,gold,1.3,0.48+0.42*phAlpha)
+dash(380,stdY,stdX,stdY,muted,1,0.62)
+dash(380,currentY,currentX,currentY,gold,1,0.42*deltaAlpha)
+line(stdX,stdY,sampleX,stdY+polarity*35.5*scale,blue,2,0.45)
+line(stdX,stdY,currentX,currentY,aqua,3,0.92)
+dash(stdX,stdY,590,stdY,muted,1,0.57*deltaAlpha)
+dash(currentX,currentY,590,currentY,gold,1,0.7*deltaAlpha)
+line(590,stdY,590,currentY,gold,2,deltaAlpha)
+line(585,stdY,595,stdY,gold,1.5,deltaAlpha)
+line(585,currentY,595,currentY,gold,1.5,deltaAlpha)
+line(stdX,zeroY,currentX,zeroY,aqua,3,phAlpha)
+ring(stdX,stdY,5,ink,1.5,0.8)
+dot(currentX,currentY,5,gold,voltageFade)
+dot(currentX,zeroY,3,gold,phAlpha)
+meter("电动势",voltage,1,"mV",blue)
+meter("换算酸碱度",ph,2,"pH",gold)

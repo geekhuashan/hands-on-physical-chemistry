@@ -1,0 +1,32 @@
+只增输入，取回份额为何变小？
+提高充电均压
+外圆总面积代表输入能量，青色内圆面积固定为输出能量，蓝色圆环代表两者的差额。进出电荷和放电均压固定，充电均压从4.0升到4.2伏，外圆扩大，青色面积占比从89.1％降至约84.9％。
+===画面===
+const u=4+0.2*t;
+const ei=u*3600;
+const eo=12830.4;
+const r=108*sqrt(ei/14400);
+const ro=108*sqrt(eo/14400);
+const eta=100*eo/ei;
+dash(100,150,540,150,faint,1);
+dash(320,30,320,270,faint,1);
+dot(320,150,r,blue,0.55);
+dot(320,150,ro,aqua,0.95);
+ring(320,150,r,blue,3);
+ring(320,150,ro,aqua,2);
+const a=-0.65;
+const xo=320+ro*cos(a);
+const yo=150+ro*sin(a);
+const xi=320+r*cos(a);
+const yi=150+r*sin(a);
+line(xo,yo,xi,yi,gold,5);
+line(320,150,320-0.65*ro,150+0.76*ro,aqua,2);
+dot(320,150,3,ink);
+line(320+r*cos(-0.43),150+r*sin(-0.43),478,80,blue,2);
+line(375,187,465,215,aqua,2);
+line((xo+xi)/2,(yo+yi)/2,465,45,gold,2);
+mark(505,76,"Wᵢ",blue);
+mark(492,220,"Wₒ",aqua);
+mark(489,37,"ΔW",gold);
+meter("输入能量",ei,0,"J",blue);
+meter("能量效率",eta,1,"%",aqua);

@@ -1,0 +1,30 @@
+算上层比例，为什么要除？
+升高温度
+把总权重qₑ铺满整框，左侧金色区域只铺上层权重。示意圆点代表相同单位的快照，金点表示在上层。拖到320开尔文，约0.326的上层权重除以约4.326的总权重，得到p₁约7.5％。
+===画面===
+const T=240+160*t
+const upper=2*exp(-0.050/(8.617*pow(10,-5)*T))
+const qe=4+upper
+const p=upper/qe
+const left=68
+const span=504
+const edge=left+span*p
+box(left,83,span,146,blue,0.08,6)
+box(left,83,span*p,146,gold,0.23,4)
+frame(left,83,span,146,muted,2,0.7,6)
+line(edge,84,edge,228,gold,2)
+line(left,64,edge,64,gold,2)
+line(left,60,left,68,gold,2)
+line(edge,60,edge,68,gold,2)
+mark(111,38,"p₁",ink)
+line(left,247,572,247,muted,2)
+line(left,243,left,251,muted,2)
+line(572,243,572,251,muted,2)
+mark(320,270,"qₑ",ink)
+for(let i=0;i<100;i++){
+const row=i-5*floor(i/5)
+const fraction=(i+0.5)/100
+dot(left+span*fraction,106+25*row,4.6,fraction<p?gold:blue,0.9)
+}
+meter("温度",T,0,"K",blue)
+meter("上层概率",100*p,1,"%",gold)

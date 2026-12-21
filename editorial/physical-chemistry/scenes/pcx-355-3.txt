@@ -1,0 +1,30 @@
+多出的R是从哪来的？
+沿曲线升温
+紫线表示ln(T/T₀)，参考温度T₀取300开尔文。金色切线的斜率为1/T，升至600开尔文时减半，而RT恰好翻倍，所以两者的乘积始终等于R。
+===画面===
+const T=300+300*t
+const ref=300
+const x=80+1.38*(T-260)
+const y=214-180*log(T/ref)
+const dx=49
+const rise=180*dx/(1.38*T)
+arrow(65,214,579,214,muted,1.6)
+arrow(80,253,80,35,muted,1.6)
+dash(135.2,214,135.2,242,muted,1)
+mark(135,264,"T₀",ink)
+mark(591,214,"T",ink)
+mark(53,48,"ln",ink)
+for(let i=0;i<60;i++){
+const a=270+6*i
+const b=a+6
+line(80+1.38*(a-260),214-180*log(a/ref),80+1.38*(b-260),214-180*log(b/ref),violet,2.8)
+}
+dash(x,y,x,242,muted,1.4)
+dash(80,y,x,y,muted,1.2)
+line(x-dx,y+rise,x+dx,y-rise,gold,3)
+line(x,y,x+dx,y,blue,1.7)
+line(x+dx,y,x+dx,y-rise,blue,1.7)
+dot(x,y,5,gold)
+mark(x-18,y-43,"1/T",blue)
+meter("切线斜率",1/T,5,"K⁻¹",violet)
+meter("相乘所得",T*8.314/T,3,"J·mol⁻¹·K⁻¹",gold)

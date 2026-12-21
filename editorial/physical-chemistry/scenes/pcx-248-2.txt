@@ -1,0 +1,36 @@
+母液少掉的甲盐去哪了？
+继续晒去水
+示意图中，水从0.60降到0.40千克。每格代表0.10摩尔，左侧金格每淡去一份，右侧盘底的金格就显出同一份。这样nᴸ加nˢ始终是0.60摩尔，紫色B一直留在母液里。
+===画面===
+const w=0.60-0.20*t
+const liquidA=w
+const solidA=0.60-liquidA
+const surface=81+58*t
+box(78,surface,476,232-surface,blue,0.15,5)
+line(78,surface,554,surface,blue,3)
+line(67,62,78,232,muted,3)
+line(78,232,554,232,ink,4)
+line(554,232,566,62,muted,3)
+mark(109,158,"nᴸ",gold)
+mark(511,157,"nˢ",gold)
+mark(109,204,"B",violet)
+for(let i=0;i<6;i++){
+const x=143+32*i
+const fraction=clip(10*liquidA-i)
+frame(x,151,23,17,gold,1,0.38,3)
+box(x,151,23,17,gold,0.86*fraction,3)
+}
+for(let i=0;i<3;i++){
+const x=143+32*i
+box(x,197,23,15,violet,0.77,3)
+}
+arrow(341,171,405,205,gold,2,0.35+0.55*t)
+for(let i=0;i<2;i++){
+const x=424+36*i
+const fraction=clip(10*solidA-i)
+frame(x,208,28,22,gold,1,0.38,2)
+box(x,208,28,22,gold,0.88*fraction,2)
+line(x+3,225,x+22,211,ink,1,0.42*fraction)
+}
+meter("液相甲盐",liquidA,2,"mol",blue)
+meter("固相甲盐",solidA,2,"mol",gold)

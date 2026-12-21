@@ -1,0 +1,28 @@
+最后184焦耳要等多久？
+走完最后一段
+秒盘顶部是计时起点，顺时针转满一圈就是1秒。功率保持1000瓦时，一圈对应输入1000焦耳。金针扫过青色短弧时走了全圈的0.184，正好用0.184秒补齐184焦耳。
+===画面===
+const s=0.184*t
+const a=-pi/2+2*pi*s
+const b=-pi/2+2*pi*0.184
+const x=320+94*cos(a)
+const y=155+94*sin(a)
+ring(320,155,100,violet,2)
+ring(320,155,108,faint,1)
+for(let i=0;i<20;i++){
+const q=-pi/2+2*pi*i/20
+const r=i%5==0?84:91
+line(320+r*cos(q),155+r*sin(q),320+99*cos(q),155+99*sin(q),muted,2)
+}
+arc(320,155,100,-pi/2,b,aqua,7)
+if(t>0){
+arc(320,155,100,-pi/2,a,gold,7)
+}
+dash(320,155,320+94*cos(b),155+94*sin(b),aqua,2)
+line(320,155,x,y,gold,4)
+dot(x,y,5,gold)
+dot(320,155,7,ink)
+mark(320,29,"0/1",ink)
+mark(464,103,"ΔE",aqua)
+meter("第四秒后",s,3,"s",gold)
+meter("补入能量",1000*s,1,"J",aqua)

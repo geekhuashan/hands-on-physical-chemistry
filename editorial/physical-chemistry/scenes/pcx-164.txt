@@ -1,0 +1,70 @@
+同样压到三百，氧气能差多少？
+氧占21%
+氧占10%
+压进空气|看活塞向下压缩同一份混合气，蓝色氧气随青色氮气一起撞壁，总压逐渐升高。|p_i=y_i p
+截取小步|沿右侧曲线追踪金点，分压越高摩尔体积越小，金色窄片表示当前一小步的面积。|\mathrm d\mu_i=RT\,\mathrm dp_i/p_i
+累加面积|把红色面积从当前分压累加到参考压力，读数取负号，两种配比终点相差约一千八百四十焦耳每摩尔。|\mu_i-\mu_i^\circ=RT\ln(p_i/p^\circ)
+假设298开尔文理想混合气等温压缩，总绝压从100升至300千帕，终点氧分压63或30千帕，百粒仅示意摩尔配比。
+混合气活塞
+摩尔体积
+缓缓压下活塞
+===画面===
+const u=ease(t,0,0.9), fraction=k===0?0.21:0.10, pressure=100+200*u, partial=fraction*pressure;
+const piston=69+180*(1-100/pressure), height=249-piston, potential=8.314*298*log(partial/100)/1000;
+const gx=365+(partial-10)*2.55, vm=8.314*298/partial, gy=260-vm*0.78;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.08,18);
+box(67,48,180,212,blue,0.06,9);
+box(77,piston,160,height,blue,0.10);
+line(69,49,69,255,ink,4);
+line(245,49,245,255,ink,4);
+line(69,255,245,255,ink,4);
+line(62,49,76,49,muted,3);
+line(238,49,252,49,muted,3);
+frame(76,69,162,180,muted,1,0.4);
+dash(80,69,234,69,muted,1,0.65);
+for(let i=0;i<9;i++){
+const yy=75+i*20;
+line(248,yy,256,yy,muted,1.5);
+}
+for(let i=0;i<100;i++){
+const col=i%10, row=floor(i/10), phase=2*pi*(u*3+i*0.137), px=87+col*15+2*sin(phase), py=piston+height*((row+0.5)/10)+height*0.012*cos(phase);
+dot(px,py,2.3,i<fraction*100?blue:aqua,0.95);
+}
+box(78,piston-9,158,9,muted,1,3);
+line(80,piston-2,234,piston-2,ink,2);
+box(149,26,16,piston-35,muted,1,3);
+box(126,23,62,9,ink,1,3);
+arrow(112,31,112,52,gold,2.5);
+arrow(202,31,202,52,gold,2.5);
+const collision=0.35+0.65*pow(sin(8*pi*u),2);
+arrow(91,234,91,247,blue,2,collision);
+arrow(220,235,220,247,aqua,2,collision);
+line(365,260,607,260,muted,2);
+arrow(365,260,610,260,muted,2);
+arrow(365,260,365,34,muted,2);
+mark(605,278,"p_i",ink);
+mark(375,26,"V_m",ink);
+for(let i=0;i<4;i++){
+const yy=210-i*50;
+line(366,yy,602,yy,faint,1,0.5);
+}
+for(let i=0;i<60;i++){
+const pa=10+i*1.5, pb=pa+1.5, xa=365+(pa-10)*2.55, xb=365+(pb-10)*2.55, ya=260-0.78*8.314*298/pa, yb=260-0.78*8.314*298/pb;
+const start=max(pa,partial), end=min(pb,100), mid=(start+end)/2;
+if(end>start){
+box(365+(start-10)*2.55,260-0.78*8.314*298/mid,(end-start)*2.55,0.78*8.314*298/mid,red,0.20);
+}
+line(xa,ya,xb,yb,blue,2.5);
+}
+const dp=min(2,100-partial), stripHeight=0.78*8.314*298/(partial+dp/2);
+box(gx,260-stripHeight,dp*2.55,stripHeight,gold,0.65);
+dash(gx,gy,gx,260,gold,1.5,0.8);
+dash(365,gy,gx,gy,muted,1,0.7);
+ring(594.5,260-0.78*8.314*298/100,4,ink,1.5);
+const slope=0.78*8.314*298/(partial*partial*2.55), span=min(10,0.1*partial*2.55);
+line(gx-span,gy-span*slope,gx+span,gy+span*slope,aqua,2);
+dot(gx,gy,5,gold);
+ring(365+(fraction*100-10)*2.55,260-0.78*8.314*298/(fraction*100),4,muted,1.5,0.8);
+meter("氧分压",partial,1,"kPa",blue);
+meter("化学势差",potential,3,"kJ/mol",gold);

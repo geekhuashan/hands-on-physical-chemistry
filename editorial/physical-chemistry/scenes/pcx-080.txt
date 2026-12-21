@@ -1,0 +1,79 @@
+两盘烧到同处，能算出合成热吗？
+终点液态水
+终点气态水
+配好两盘|上盘摆乙酸和乙醇，下盘摆酯和水，两盘各添五份氧气再同步推进。|R+5O_2\to4CO_2+5H_2O
+同归终点|蓝青两路沿焓轴向下走，终点水改成气态时，两路末端一起抬高。|\Delta_cH=H_F-H_{\mathrm{start}}
+相减求热|看两路累计热量读数相减，右侧放大的微小落差对应生成一摩尔酯放热。|\Delta_rH=\Delta_cH_R-\Delta_cH_P=-3\,\mathrm{kJ}
+假设纯液态物料在25℃、1 bar下按一摩尔反应计，液态终点上盘读数为−2241 kJ，右侧三千焦落差刻意放大。
+两盘配平物料
+共同终点焓图
+推进燃烧核算
+===画面===
+const u=ease(t,0,0.9), qR=-2241+220*k, qP=-2238+220*k;
+const yR=48, yP=48.27, yF=250-19.8*k, yr=lerp(yR,yF,u), yp=lerp(yP,yF,u);
+const fade=1-ease(t,0.12,0.78), born=ease(t,0.12,0.78);
+frame(24,25,266,115,muted,2,1,12);
+frame(24,158,266,115,muted,2,1,12);
+line(37,124,277,124,muted,3);
+line(37,257,277,257,muted,3);
+mark(41,44,"R",blue);
+mark(41,177,"P",aqua);
+frame(56,41,85,43,blue,2,fade,7);
+frame(151,41,85,43,blue,2,fade,7);
+frame(56,174,85,43,aqua,2,fade,7);
+frame(151,174,85,43,aqua,2,fade,7);
+for(let i=0;i<4;i++){
+const xx=73+17*i;
+dot(xx,62,6,i<2?muted:red,fade);
+dot(xx+95,62,6,i<2?muted:ink,fade);
+dot(xx,195,6,muted,fade);
+}
+dot(185,195,7,red,fade);
+dot(174,202,4,ink,fade);
+dot(196,202,4,ink,fade);
+for(let i=0;i<5;i++){
+const xx=85+35*i;
+dot(xx-4,103,4,red,fade);
+dot(xx+4,103,4,red,fade);
+dot(xx-4,236,4,red,fade);
+dot(xx+4,236,4,red,fade);
+}
+for(let i=0;i<4;i++){
+const xx=76+50*i;
+line(xx-10,65,xx+10,65,muted,2,born);
+dot(xx,65,5,muted,born);
+dot(xx-11,65,5,red,born);
+dot(xx+11,65,5,red,born);
+line(xx-10,198,xx+10,198,muted,2,born);
+dot(xx,198,5,muted,born);
+dot(xx-11,198,5,red,born);
+dot(xx+11,198,5,red,born);
+}
+for(let i=0;i<5;i++){
+const xx=72+43*i, lift=k*(7+4*sin(2*pi*u+i));
+dot(xx,104-lift,6,aqua,born);
+dot(xx-6,110-lift,3,ink,born);
+dot(xx+6,110-lift,3,ink,born);
+dot(xx,237-lift,6,aqua,born);
+dot(xx-6,243-lift,3,ink,born);
+dot(xx+6,243-lift,3,ink,born);
+}
+arrow(360,265,360,30,muted,2);
+mark(360,20,"H",ink);
+dash(378,yF,538,yF,faint,1);
+line(385,yR,435,yR,blue,3);
+line(475,yP,525,yP,aqua,3);
+line(405,yR,451,yF,faint,2);
+line(495,yP,451,yF,faint,2);
+line(405,yR,lerp(405,451,u),yr,blue,4);
+line(495,yP,lerp(495,451,u),yp,aqua,4);
+dot(lerp(405,451,u),yr,6,gold);
+dot(lerp(495,451,u),yp,6,gold);
+line(426,yF,476,yF,ink,3);
+dash(525,49,558,58,muted,1);
+frame(550,39,63,113,faint,1,1,7);
+line(560,62,601,62,blue,3);
+line(560,122,601,122,aqua,3);
+arrow(582,65,582,65+54*u,gold,3);
+meter("上盘热量",qR*u,0,"kJ",blue);
+meter("下盘热量",qP*u,0,"kJ",aqua);

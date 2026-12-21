@@ -1,0 +1,36 @@
+氢线下移，窗口多出多少？
+增加析氢偏移
+蓝色锌线固定在−0.88伏。析氢超电势从−0.60伏降到−0.75伏，紫色氢线随之下移。灰虚线标出原氢门槛，淡紫带最终增加0.15伏，使窗口由0.13伏增至0.28伏。
+===画面===
+const eta=-0.60-0.15*t;
+const h=-0.41+eta;
+const width=-0.88-h;
+const ym=184;
+const old=223;
+const yh=223+45*t;
+line(155,35,155,275,muted,2);
+line(180,43,425,43,violet,3);
+line(180,ym,425,ym,blue,3);
+dash(180,old,435,old,muted,2);
+for(let i=0;i<20;i++){
+const xx=200+i*10;
+line(xx,ym,xx,old,gold,9,0.18);
+if(t>0){
+line(xx,old,xx,yh,violet,9,0.20);
+}
+}
+line(180,yh,425,yh,violet,4);
+arrow(455,43,455,yh,violet,3);
+line(510,ym,510,yh,ink,2);
+line(499,ym,521,ym,ink,2);
+line(499,yh,521,yh,ink,2);
+dot(155,43,5,violet);
+dot(155,ym,5,blue);
+dot(155,yh,6,violet);
+mark(115,43,"φeq",violet);
+mark(115,ym,"M",blue);
+mark(115,yh,"H",violet);
+mark(490,100,"ηH",violet);
+mark(555,(ym+yh)/2,"Δφ",ink);
+meter("氢超电势",eta,2,"V",violet);
+meter("窗口宽度",width,2,"V",gold);

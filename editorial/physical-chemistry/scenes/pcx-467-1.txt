@@ -1,0 +1,30 @@
+两股电流怎么变成一股？
+轻推电势
+示意取298开尔文，α为0.5，j₀为10安每平方米。η从零往上推，金色氧化箭头伸长，蓝色还原箭头缩短。下方把两股电流从同一点量起，露出的红段就是相减所得的j。
+===画面===
+const eta = 0.010*t
+const x = 96485*eta/(8.314*298)
+const ox = 10*exp(0.5*x)
+const re = 10*exp(-0.5*x)
+const start = 170
+const goldEnd = start+29*ox
+const blueEnd = start+29*re
+box(102,51,435,134,aqua,0.10,13)
+frame(102,51,435,134,muted,1,13)
+line(104,74,535,74,aqua,2,0.65)
+box(286,39,48,145,muted,0.23,4)
+frame(286,39,48,145,muted,2,4)
+line(334,77,334,176,ink,2)
+arrow(334,103,334+14*ox,103,gold,5)
+arrow(334+14*re,148,334,148,blue,5)
+mark(235,115,"η",ink)
+dash(start,199,start,259,muted,1)
+line(start,211,goldEnd,211,gold,5)
+line(start,237,blueEnd,237,blue,5)
+dash(goldEnd,211,goldEnd,260,muted,1)
+dash(blueEnd,237,blueEnd,260,muted,1)
+line(blueEnd,260,goldEnd,260,red,5)
+dot(goldEnd,260,3,red)
+mark(blueEnd-23,269,"j",ink)
+meter("氧化电流密度",ox,2,"A/m²",gold)
+meter("还原电流密度",re,2,"A/m²",blue)

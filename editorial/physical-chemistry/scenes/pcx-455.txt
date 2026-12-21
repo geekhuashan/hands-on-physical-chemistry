@@ -1,0 +1,77 @@
+穿过水面薄层，电位能升多少？
+间距0.10纳米
+间距0.20纳米
+放大水面|顺着杯中液面的引线看放大框，蓝色负片朝外，紫色正片朝内，两片电荷等量异号。|\sigma_{\text{外}}=-\sigma
+逆场推球|夹缝里两片的电场都朝左，沿细杆把正试探球向右推，右图每前进一小段便升高一截。|dV=-\mathcal E_x\,dx
+读出内电位|沿右图斜线累加每一小段的升幅，越过正片后曲线变平，末端读数就是内电位。|\phi=\psi+\frac{\sigma d}{\varepsilon_0}
+示意图放大了薄层，假设两张无限大均匀带电薄片之间是真空，外电位取零点二零零伏，间距零点一零纳米时内电位约零点三一三伏。
+杯中液面
+电位剖面
+向内推试探球
+===画面===
+const d=k===0?0.10:0.20, x=lerp(-0.024,d+0.024,clip(t/0.94)), g=0.010*1e-9/8.85e-12, v=0.200+g*d*clip(x/d);
+const a=89, b=a+650*d, p=a+650*x, l=414, r=l+680*d, q=l+680*x;
+const y0=252, yo=y0-400*0.200, yi=yo-400*g*d, h=y0-400*v;
+const sweep=clip((t-0.06)/0.25), field=0.3+0.7*sweep;
+line(320,26,320,274,faint,1);
+box(46,202,223,63,blue,0.17,16);
+oval(157,202,111,12,aqua,0.19);
+arc(157,202,1,0,pi,aqua,1,0.5);
+line(46,201,268,201,aqua,2,0.9);
+line(40,181,51,252,muted,3);
+line(276,181,265,252,muted,3);
+line(51,252,62,269,muted,3);
+line(265,252,254,269,muted,3);
+line(62,269,254,269,muted,3);
+oval(158,181,118,11,muted,0.14);
+line(41,181,75,181,muted,2);
+line(242,181,275,181,muted,2);
+oval(101,195,27,6,ink,0.38);
+oval(101,193,22,4,aqua,0.44);
+line(122,192,169,179,muted,6);
+line(125,190,170,178,ink,2,0.7);
+ring(184,201,6,gold,2);
+line(180,196,122,146,gold,1,0.65);
+line(188,196,221,146,gold,1,0.65);
+frame(27,23,260,123,muted,1,12);
+box(a,34,b-a,82,aqua,0.11,3);
+line(a,34,a,116,blue,4);
+line(b,34,b,116,violet,4);
+for(let i=0;i<4;i++){
+const j=40+23*i;
+line(a-5,j,a+5,j,blue,2);
+line(b-5,j,b+5,j,violet,2);
+line(b,j-5,b,j+5,violet,2);
+}
+arrow(b-12,55,a+12,55,aqua,2,field);
+arrow(b-12,104,a+12,104,aqua,2,field);
+dash(49,79,268,79,faint,1);
+line(p+7,79,p+24,79,muted,3);
+ring(p,79,9,gold,1,0.48);
+dot(p,79,5,gold);
+line(a,130,b,130,muted,1);
+line(a,126,a,134,muted,1);
+line(b,126,b,134,muted,1);
+arrow(370,y0,608,y0,muted,1.5);
+arrow(370,y0,370,28,muted,1.5);
+mark(605,271,"x",ink);
+mark(353,38,"V",ink);
+dash(l,y0,l,yo,faint,1);
+dash(r,y0,r,yi,faint,1);
+dash(371,yo,l,yo,blue,1,0.6);
+dash(371,yi,r,yi,violet,1,0.55);
+line(381,yo,l,yo,blue,3);
+line(l,yo,r,yi,blue,3);
+line(r,yi,600,yi,blue,3);
+line(398,yo,l+680*min(x,0),yo,gold,3,0.8);
+if(x>0){
+line(l,yo,min(q,r),h,gold,3,0.9);
+}
+if(x>d){
+line(r,yi,q,yi,gold,3,0.9);
+}
+dash(q,y0,q,h,gold,1,0.65);
+ring(q,h,9,gold,1,0.45);
+dot(q,h,5,gold);
+meter("向内位置",x,3,"nm",blue);
+meter("局部电位",v,3,"V",gold);

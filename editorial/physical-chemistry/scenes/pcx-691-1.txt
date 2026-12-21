@@ -1,0 +1,28 @@
+单体多一点，化学势怎么变？
+增加单体份额
+沿蓝线移动金点，横轴x是单体摩尔分数，纵轴Δμ是单体化学势减去标准态值。温度固定在298开尔文，x从百万分之一增至五万分之一，对数项逐渐接近零，金点随之升高。
+===画面===
+const x=0.000001+0.000019*t;
+const rt=8.314*298;
+const dmu=rt*log(x);
+const px=95+450*(x-0.000001)/0.000019;
+const py=245-(dmu+35000)/100;
+dash(95,145,550,145,faint,1);
+dash(95,195,550,195,faint,1);
+arrow(75,260,575,260,muted,2);
+arrow(75,260,75,35,muted,2);
+mark(590,260,"x",ink);
+mark(48,40,"Δμ",ink);
+for(let i=0;i<60;i++){
+const xa=0.000001+0.000019*i/60;
+const xb=0.000001+0.000019*(i+1)/60;
+const ya=245-(rt*log(xa)+35000)/100;
+const yb=245-(rt*log(xb)+35000)/100;
+line(95+450*i/60,ya,95+450*(i+1)/60,yb,blue,3);
+}
+dash(px,py,px,260,gold,2);
+dash(75,py,px,py,gold,2);
+dot(px,py,7,gold);
+ring(px,py,12,gold,2,0.4);
+meter("单体摩尔分数",x,7,"",blue);
+meter("化学势差",dmu/1000,2,"kJ/mol",gold);

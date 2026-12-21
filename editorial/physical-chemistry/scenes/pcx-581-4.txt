@@ -1,0 +1,31 @@
+同样三秒，两只钟各走多远？
+让两只钟同走
+按算例把两只钟都拨过同样的三秒。金针走过三个大格，每格是中间体的τᵢ，蓝针只走了原料估计尺度τₐ的0.03格。同一时间里蓝针走的格数只有金针的百分之一，这个比值就是ε。
+===画面===
+const time=3*t
+const tauI=1
+const tauA=100
+const start=2.5*pi/4
+const step=pi/2
+const angleI=start+step*time/tauI
+const angleA=start+step*time/tauA
+arc(174,156,89,start,start+3*step,faint,8)
+arc(466,156,89,start,start+3*step,faint,8)
+for(let i=0;i<4;i++){
+const a=start+i*step
+line(174+80*cos(a),156+80*sin(a),174+98*cos(a),156+98*sin(a),muted,2)
+line(466+80*cos(a),156+80*sin(a),466+98*cos(a),156+98*sin(a),muted,2)
+}
+line(174,156,466,156,faint,2)
+dash(174,156,174+75*cos(start),156+75*sin(start),muted,1,0.6)
+dash(466,156,466+75*cos(start),156+75*sin(start),muted,1,0.6)
+arc(174,156,89,start,angleI,gold,6)
+arc(466,156,89,start,angleA,blue,6)
+arrow(174,156,174+75*cos(angleI),156+75*sin(angleI),gold,4)
+arrow(466,156,466+75*cos(angleA),156+75*sin(angleA),blue,4)
+dot(174,156,7,gold)
+dot(466,156,7,blue)
+mark(174,46,"τᵢ",ink)
+mark(466,46,"τₐ",ink)
+meter("恢复尺度数",time/tauI,2,"1",gold)
+meter("原料尺度数",time/tauA,3,"1",blue)

@@ -1,0 +1,47 @@
+两个8各是哪一块体积？
+沿横向扫过
+青、紫底面共用c在yz面上的投影，分别由b和c、c和a的投影撑出，面积各为4平方厘米。沿x方向扫满2厘米，两项各贡献8立方厘米。c的x分量为零，两项相加再除以6得8/3。
+===画面===
+const d=2*t
+const u=100*d
+const x=231
+const y=88
+const ax=68
+const ay=39
+const bx=-96
+const by=45
+const cx=ax+bx
+const cy=ay+by
+dash(x,y,x+200,y,muted,1)
+dash(x+ax,y+ay,x+ax+200,y+ay,muted,1)
+dash(x+bx,y+by,x+bx+200,y+by,muted,1)
+dash(x+cx,y+cy,x+cx+200,y+cy,muted,1)
+dash(x+cx+ax,y+cy+ay,x+cx+ax+200,y+cy+ay,muted,1)
+dash(x+cx+bx,y+cy+by,x+cx+bx+200,y+cy+by,muted,1)
+line(x,y,x+ax,y+ay,violet,2)
+line(x+ax,y+ay,x+cx+ax,y+cy+ay,violet,2)
+line(x+cx+ax,y+cy+ay,x+cx,y+cy,violet,2)
+line(x,y,x+bx,y+by,aqua,2)
+line(x+bx,y+by,x+cx+bx,y+cy+by,aqua,2)
+line(x+cx+bx,y+cy+by,x+cx,y+cy,aqua,2)
+line(x,y,x+cx,y+cy,gold,2)
+line(x,y,x+u,y,gold,2)
+line(x+ax,y+ay,x+ax+u,y+ay,violet,2)
+line(x+bx,y+by,x+bx+u,y+by,aqua,2)
+line(x+cx,y+cy,x+cx+u,y+cy,gold,2)
+line(x+cx+ax,y+cy+ay,x+cx+ax+u,y+cy+ay,violet,2)
+line(x+cx+bx,y+cy+by,x+cx+bx+u,y+cy+by,aqua,2)
+line(x+ax+u,y+ay,x+cx+ax+u,y+cy+ay,violet,3)
+line(x+cx+ax+u,y+cy+ay,x+cx+u,y+cy,violet,3)
+line(x+bx+u,y+by,x+cx+bx+u,y+cy+by,aqua,3)
+line(x+cx+bx+u,y+cy+by,x+cx+u,y+cy,aqua,3)
+arrow(x+u,y,x+ax+u,y+ay,violet,3)
+arrow(x+u,y,x+bx+u,y+by,aqua,3)
+arrow(x+u,y,x+cx+u,y+cy,gold,3)
+dot(x+u,y,5,gold)
+mark(x+u,y-26,"x",gold)
+mark(x+ax+u,y+ay-24,"a",violet)
+mark(x+bx+u,y+by-24,"b",aqua)
+mark(x+cx+u,y+cy+24,"c",gold)
+meter("扫过宽度",d,2,"cm",gold)
+meter("每块扫出",4*d,2,"cm³",aqua)

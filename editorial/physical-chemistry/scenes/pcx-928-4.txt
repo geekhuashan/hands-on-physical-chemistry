@@ -1,0 +1,32 @@
+升温时哪一边变轻？
+升高温度
+蓝盘的硬核贡献b始终是40立方厘米每摩尔。升温让吸引多出的邻居变少，红盘的a÷RT从约48.1降到36.1。天平示意两项相减，约1083开尔文时盘面齐平，B就等于零。
+===画面===
+const temp = 900 + 300*t
+const b = 40
+const attraction = 1e6*0.360/(8.314*temp)
+const difference = b-attraction
+const shift = 4*difference
+const ly = 110+shift
+const ry = 110-shift
+const mass = 29*sqrt(attraction/b)
+line(320,110,267,249,muted,4)
+line(320,110,373,249,muted,4)
+line(248,249,392,249,ink,3)
+dash(85,110,555,110,muted,1)
+line(155,ly,485,ry,ink,4)
+dot(320,110,9,ink)
+line(155,ly,93,ly+101,muted,2)
+line(155,ly,217,ly+101,muted,2)
+line(485,ry,423,ry+101,muted,2)
+line(485,ry,547,ry+101,muted,2)
+oval(155,ly+101,63,9,blue,0.25)
+oval(485,ry+101,63,9,red,0.23)
+dot(155,ly+100-29,29,blue,0.78)
+dot(485,ry+100-mass,mass,red,0.78)
+line(93,ly+101,217,ly+101,blue,2)
+line(423,ry+101,547,ry+101,red,2)
+mark(155,46,"b",blue)
+mark(485,46,"a/RT",red)
+meter("温度",temp,0,"K",gold)
+meter("斜率",difference,1,"cm³/mol",blue)

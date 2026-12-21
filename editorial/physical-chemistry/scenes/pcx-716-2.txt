@@ -1,0 +1,31 @@
+为什么贴上和离开能一样快？
+调高A分压
+剖面里青色是已占的θ_A，右边浅灰是剩下的1−θ_A。p_A从2.0升到4.0千帕，空位从一半缩到三分之一，乘上K_Ap_A＝2就得到三分之二。上下箭头一样长，表示贴上和离开的速率近似相等。
+===画面===
+const pressure=2+2*t
+const ratio=0.5*pressure
+const coverage=ratio/(1+ratio)
+const edge=80+480*coverage
+const flow=96*coverage
+box(80,151,480,36,faint,1,4)
+box(80,151,edge-80,36,aqua,0.40,4)
+box(80,187,480,21,muted,0.22,3)
+frame(80,151,480,36,muted,1,1)
+line(edge,151,edge,187,aqua,3)
+for(let i=0;i<12;i++){
+const x=80+40*i
+const fill=clip((edge-x)/40)
+line(x,151,x,187,muted,1,0.56)
+line(x+8,198,x+22,198,muted,1,0.55)
+if(fill>0){
+oval(x+20,151,12,7,aqua,fill)
+}
+}
+arrow(110,144,110,144-flow,aqua,3)
+arrow(531,144-flow,531,144,violet,3)
+dot(531,133-flow,7,violet)
+mark(151,99,"θₐ",aqua)
+mark(477,80,"pₐ",violet)
+mark((edge+560)/2,229,"1−θ",muted)
+meter("A分压",pressure,1,"kPa",violet)
+meter("A占位",100*coverage,1,"%",aqua)

@@ -1,0 +1,30 @@
+一小片压强怎样变成化学势？
+增加液体压强
+蓝色长方形示意把液体看作不可压缩，条高Vₘ始终不变，金色窄片的宽就是dpₗ。压强增量从1.46增至2.92兆帕，铺出的总面积也翻倍，化学势增量便从26.28增至52.56焦耳每摩尔。
+===画面===
+const dp=(1.46+1.46*t)*1000000;
+const vm=18*pow(10,-6);
+const w=200*dp/1460000;
+const dx=w/20;
+line(90,235,555,235,muted,2)
+arrow(555,235,575,235,muted,2)
+line(90,235,90,55,muted,2)
+arrow(90,55,90,35,muted,2)
+dash(90,95,550,95,faint,1)
+box(90,95,w,140,blue,0.12)
+for(let i=0;i<20;i++){
+const x=90+i*dx;
+line(x,95,x,235,blue,1,0.5)
+}
+box(90+w-dx,95,dx,140,gold,0.6)
+line(90,95,90+w,95,blue,3)
+line(90+w,95,90+w,235,blue,2)
+line(90+w-dx,247,90+w,247,gold,2)
+line(90+w-dx,243,90+w-dx,251,gold,2)
+line(90+w,243,90+w,251,gold,2)
+mark(53,95,"Vₘ",blue)
+mark(566,265,"Δpₗ",ink)
+mark(90+w-dx*0.5,275,"dpₗ",gold)
+mark(90+w*0.45,166,"Δμₗ",blue)
+meter("压强增量",dp/1000000,2,"MPa",aqua)
+meter("化学势增量",vm*dp,2,"J/mol",blue)

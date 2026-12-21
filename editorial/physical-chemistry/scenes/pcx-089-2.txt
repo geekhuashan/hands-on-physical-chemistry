@@ -1,0 +1,33 @@
+一小段概率怎样变成热量？
+展开概率薄片
+示意仍取低态0、高态ε。蓝色矩形的高是固定的ε，横向金线扫过的宽是高态概率增量，面积就是ε乘这段增量。宽从0.005增至0.018，吸热从0.021增至0.075仄焦，内部切线只分片，不改变总面积。
+===画面===
+const dp=0.005+0.013*t;
+const epsilon=4.14e-21;
+const x0=155;
+const y0=235;
+const h=145;
+const w=20000*dp;
+line(75,235,575,235,muted,2);
+arrow(75,235,575,235,muted,2);
+arrow(75,235,75,48,muted,2);
+dash(75,90,555,90,faint,2);
+box(x0,y0-h,w,h,blue,0.20);
+line(x0,y0-h,x0+w,y0-h,blue,3);
+line(x0,y0-h,x0,y0,blue,2);
+line(x0+w,y0-h,x0+w,y0,gold,4);
+for(let i=1;i<5;i++){
+const x=x0+w*i/5;
+dash(x,y0-h,x,y0,faint,2);
+}
+dash(x0,240,x0,265,muted,1);
+dash(x0+w,240,x0+w,265,muted,1);
+arrow(x0,260,x0+w,260,gold,3);
+arrow(x0+w/2,205,x0+w/2,125,blue,3);
+mark(48,48,"Eᵢ",ink);
+mark(590,235,"pᵢ",ink);
+mark(48,90,"ε",ink);
+mark(x0+w/2,282,"dpᵢ",ink);
+mark(x0+w/2+30,155,"dU",ink);
+meter("概率增量",dp,3,"",gold);
+meter("吸热",epsilon*dp/1e-21,3,"仄焦",blue);

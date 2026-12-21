@@ -1,0 +1,32 @@
+为什么要把取样段缩短？
+缩短取样段
+两扇蓝窗从相距２微米逐渐靠到０．４微米。散点示意右侧较密，读数用窗中心的模型密度差除以间距，再除以虚线处的密度。窗越近，读数越接近中央的相对斜率。斜率为正，扩散沿红箭头向左。
+===画面===
+const h = 1 - 0.8 * t
+const left = 320 - 150 * h
+const right = 320 + 150 * h
+const nLeft = exp(-h)
+const nRight = exp(h)
+frame(39,52,562,139,muted,2,12)
+for(let i=0;i<60;i++){
+const col = floor(i/5)
+const row = i - 5 * col
+const u = (col+0.25+0.12*row)/12
+const x = 56 + 150 * (log(exp(-1.76)+u*(exp(1.76)-exp(-1.76)))+1.76)
+const y = 68 + row * 26 + 5 * sin(i * 2.4)
+dot(x,y,2.7,aqua,0.86)
+}
+dash(320,61,320,184,muted,1)
+box(left-9,59,18,124,blue,0.12,3)
+box(right-9,59,18,124,blue,0.12,3)
+frame(left-9,59,18,124,blue,2,3)
+frame(right-9,59,18,124,blue,2,3)
+line(left,191,left,211,blue,1)
+line(right,191,right,211,blue,1)
+line(left,210,right,210,blue,2)
+arrow(316,236,224,236,red,3)
+arrow(324,236,416,236,gold,3)
+mark(244,265,"−",red)
+mark(402,265,"+",ink)
+meter("窗间距",2*h,2,"μm",blue)
+meter("相对割线",(nRight-nLeft)/(2*h),3,"μm⁻¹",blue)

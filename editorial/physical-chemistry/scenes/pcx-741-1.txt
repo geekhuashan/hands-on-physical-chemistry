@@ -1,0 +1,33 @@
+负电表面旁哪种离子更多？
+移动取样窗
+示意中，青色是正离子，紫色是负离子，左右两窗取同样大小。贴壁时，负的ψ让正离子的指数为正，n₊约为远处的1.22倍。把金框拖远，ψ趋近零，两种离子的数密度就都接近各自的nᵢ₀。
+===画面===
+const q = 0.2 * exp(-4 * t)
+const pos = exp(q)
+const neg = exp(-q)
+const sx = 105 + 230 * t
+box(48,55,37,173,blue,0.2,4)
+line(85,55,85,228,blue,4)
+for(let i=0;i<6;i++){
+line(57,70+28*i,69,70+28*i,blue,2)
+line(49,78+28*i,72,55+28*i,blue,1,0.36)
+}
+dash(105,239,500,239,faint,2)
+arrow(105,239,500,239,muted,2)
+mark(517,239,"x",ink)
+line(sx+47,213,sx+47,239,gold,2)
+box(sx,64,94,149,gold,0.09,8)
+frame(sx,64,94,149,gold,2,1,8)
+frame(485,64,94,149,muted,2,0.55,8)
+for(let i=0;i<12;i++){
+const dx = 16 + 20 * (i - 4 * floor(i / 4))
+const dy = 18 * floor(i / 4)
+dot(sx+dx,83+dy,5,aqua,clip(9*pos-i))
+dot(sx+dx,157+dy,5,violet,clip(9*neg-i))
+dot(485+dx,83+dy,5,aqua,clip(9-i))
+dot(485+dx,157+dy,5,violet,clip(9-i))
+}
+mark(sx+47,43,"nᵢ",ink)
+mark(532,43,"nᵢ₀",ink)
+meter("正离子比",pos,2,"1",aqua)
+meter("负离子比",neg,2,"1",violet)

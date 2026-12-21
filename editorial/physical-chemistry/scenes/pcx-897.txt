@@ -1,0 +1,69 @@
+把分子放大两倍还能验出平面吗？
+原尺寸模型
+两倍尺寸模型
+看珠子|白色小珠代表氢，蓝色碳珠连着红色氧珠，拖动时四珠一起舒展且始终共面。|I_a=\sum_i m_i(y_i^2+z_i^2)
+看平方|沿灰色面内轴看离轴距离，模型逐渐放大，距离平方使惯量增加并让转动常数下降。|A=\frac{h}{8\pi^2I_a}
+验倒数|右侧蓝绿两段相加给出横坐标，金点沿对角线前进，纵坐标与横坐标始终相等。|\frac1A+\frac1B=\frac1C
+采用正文刚性质点假设数据，原尺寸终点为280、40、35 GHz，两倍尺寸时常数均除以四，珠子大小仅为示意。
+共面的四颗珠
+倒数是否相等
+逐渐放大模型
+===画面===
+const u=ease(t,0,0.9), s=(0.6+0.4*u)*(k===0?1:2);
+const A=280/(s*s), B=40/(s*s), C=35/(s*s);
+const ra=1/A, rb=1/B, rc=1/C, q=ra+rb;
+const theta=0.24*sin(2*pi*u), ct=cos(theta), st=sin(theta), e=sqrt(9/14), d=46*s;
+const cx=158, cy=151, ox=cx+0.5*d*ct, oy=cy+0.5*d*st;
+const bx=cx-0.5*d*ct, by=cy-0.5*d*st;
+const hx=cx+d*(-ct-e*st), hy=cy+d*(-st+e*ct);
+const jx=cx+d*(-ct+e*st), jy=cy+d*(-st-e*ct);
+const gx=370, gy=254, span=218, vmax=0.12, px=gx+span*q/vmax, py=gy-span*rc/vmax;
+box(20,18,274,264,ink,0.025,18);
+box(348,18,272,264,ink,0.025,18);
+oval(cx,cy,125,113,blue,0.035);
+ring(cx,cy,123,faint,1,0.5);
+dash(cx-125*ct,cy-125*st,cx+125*ct,cy+125*st,muted,1.5,0.8);
+dash(cx+112*st,cy-112*ct,cx-112*st,cy+112*ct,muted,1.5,0.8);
+mark(cx+132*ct,cy+132*st,"a",muted);
+mark(cx+121*st,cy-121*ct,"b",muted);
+line(bx,by,ox,oy,muted,7);
+line(bx,by,hx,hy,muted,4);
+line(bx,by,jx,jy,muted,4);
+line(bx-3*st,by+3*ct,ox-3*st,oy+3*ct,ink,1.4,0.7);
+line(bx+3*st,by-3*ct,ox+3*st,oy-3*ct,ink,1.4,0.7);
+dash(hx,hy,cx-d*ct,cy-d*st,aqua,1.5,0.8);
+dash(jx,jy,cx-d*ct,cy-d*st,aqua,1.5,0.8);
+dot(ox,oy,14,red);
+dot(ox-4,oy-4,4,ink,0.35);
+dot(bx,by,12,blue);
+dot(bx-3,by-3,3,ink,0.4);
+dot(hx,hy,7,ink);
+dot(jx,jy,7,ink);
+ring(cx,cy,4,gold,1.5);
+arrow(50,250,50-27*u,250,aqua,2,0.8);
+arrow(266,250,266+27*u,250,aqua,2,0.8);
+for(let i=1;i<5;i++){
+const g=i*span/5;
+line(gx+g,gy,gx+g,gy-span,faint,1,0.5);
+line(gx,gy-g,gx+span,gy-g,faint,1,0.5);
+}
+arrow(gx,gy,604,gy,muted,2);
+arrow(gx,gy,gx,25,muted,2);
+mark(602,275,"X",muted);
+mark(358,32,"Y",muted);
+line(gx,gy,gx+span,gy-span,muted,1.5,0.6);
+for(let i=0;i<40;i++){
+const v0=i/40*u, v1=(i+1)/40*u, s0=(0.6+0.4*v0)*(k===0?1:2), s1=(0.6+0.4*v1)*(k===0?1:2);
+const r0=s0*s0/35, r1=s1*s1/35;
+line(gx+span*r0/vmax,gy-span*r0/vmax,gx+span*r1/vmax,gy-span*r1/vmax,gold,3,0.9);
+}
+const start=span*pow(0.6*(k===0?1:2),2)/35/vmax;
+ring(gx+start,gy-start,4,ink,1.5,0.7);
+line(gx,gy-5,gx+span*ra/vmax,gy-5,blue,5);
+line(gx+span*ra/vmax,gy-5,px,gy-5,aqua,5);
+dash(px,gy,px,py,gold,1.4,0.7);
+dash(gx,py,px,py,gold,1.4,0.7);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.35);
+meter("常数A",A,2,"GHz",blue);
+meter("倒数C",rc,5,"GHz⁻¹",gold);

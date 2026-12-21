@@ -1,0 +1,37 @@
+轴下的面积怎么变成折扣？
+推高总压
+二氧化碳占六成时，蓝线表示固定的负偏摩尔体积差。总压升高，轴下的青绿矩形随之加宽。将带负号的面积用统一单位表示后除以RT，再取指数。总压达250千帕时，逸度因子约为0.9908。
+===画面===
+const p = 250000*t
+const temperature = 300
+const rt = 8.314*temperature
+const dv = -92*0.000001
+const lnphi = p*dv/rt
+const phi = exp(lnphi)
+const x0 = 94
+const y0 = 90
+const span = 456
+const bottom = y0-110*dv/0.000092
+const edge = x0+span*p/250000
+dash(x0,bottom,580,bottom,faint,1)
+dash(x0+span,y0,x0+span,237,muted,1)
+if (edge>x0) {
+box(x0,y0,edge-x0,bottom-y0,aqua,0.27)
+for(let i=1;i<10;i++){
+const cut = x0+span*i/10
+if (cut<edge) {
+line(cut,y0,cut,bottom,aqua,1,0.65)
+}
+}
+}
+arrow(x0,237,x0,44,muted,2)
+arrow(x0,y0,589,y0,muted,2)
+line(x0,bottom,x0+span,bottom,blue,3)
+line(edge,y0,edge,bottom,gold,3)
+dot(edge,y0,4,gold)
+dot(edge,bottom,4,gold)
+mark(53,52,"ΔV̄ᵢ",ink)
+mark(72,90,"0",muted)
+mark(604,90,"p",ink)
+meter("总压",p/1000,0,"kPa",blue)
+meter("逸度因子",phi,4,"",ink)

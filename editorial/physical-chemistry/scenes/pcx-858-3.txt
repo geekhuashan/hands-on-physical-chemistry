@@ -1,0 +1,36 @@
+新轨道为什么还要送回去？
+收拢更新差异
+蓝色实线表示输入轨道，金色虚线表示更新结果，环形箭头表示把结果送回下一轮。示意中把输入宽度与一取平均得到更新宽度。拖到末端，两条轮廓重合，表示这次更新前后的宽度一致。
+===画面===
+const a=1.6-0.6*t;
+const b=(a+1)/2;
+const ra=49*a;
+const rb=49*b;
+arc(320,150,111,3.65,5.78,muted,2);
+arc(320,150,111,0.5,2.64,muted,2);
+arrow(416,94,421,113,muted,3);
+arrow(224,206,219,187,muted,3);
+oval(320,150,ra,ra*0.72,blue,0.06);
+oval(320,150,rb,rb*0.72,gold,0.08);
+for(let i=0;i<48;i++){
+const u=2*pi*i/48;
+const v=2*pi*(i+1)/48;
+line(320+ra*cos(u),150+ra*0.72*sin(u),320+ra*cos(v),150+ra*0.72*sin(v),blue,3);
+}
+for(let i=0;i<48;i++){
+const u=2*pi*i/48;
+const v=2*pi*(i+1)/48;
+if(i-2*floor(i/2)==0){
+line(320+rb*cos(u),150+rb*0.72*sin(u),320+rb*cos(v),150+rb*0.72*sin(v),gold,3);
+}
+}
+dot(320,150,5,ink);
+line(320,150,320+ra,150,blue,2);
+line(320,155,320+rb,155,gold,3);
+dash(320+ra,150,320+ra,232,blue,1);
+dash(320+rb,155,320+rb,219,gold,1);
+line(320+rb,219,320+ra,219,red,3);
+mark(175,150,"a",blue);
+mark(465,150,"b",gold);
+meter("输入宽度",a,2,"示意长度",blue);
+meter("更新宽度",b,2,"示意长度",gold);

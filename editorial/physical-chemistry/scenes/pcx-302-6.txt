@@ -1,0 +1,32 @@
+金点怎么从负值跨过零？
+增大反应商
+蓝点钉在标准值−16.7，金箭头从同一高度向上量出RT ln Q。298 K下，Q从1升到1000，这段高度从零增至约17.1千焦每摩尔，刚好把金点推过零线，停在约＋0.4。
+===画面===
+const factor=0.008314*298
+const lmax=log(1000)
+const lq=lmax*t
+const correction=factor*lq
+const net=-16.7+correction
+const x=111+430*t
+const zero=91
+const yBase=zero+8*16.7
+const y=zero-8*net
+box(111,zero,430,yBase-zero,blue,0.055)
+arrow(78,254,590,254,muted,2)
+arrow(78,254,78,34,muted,2)
+dash(78,zero,567,zero,muted,2,0.7)
+dash(78,yBase,556,yBase,blue,2,0.52)
+line(111,yBase,541,yBase-8*factor*lmax,ink,3)
+dash(x,y,x,254,muted,1,0.5)
+line(101,yBase,124,yBase,blue,4)
+dot(111,yBase,5,blue)
+if(correction>0.25){
+arrow(x,yBase,x,y,gold,3)
+}
+dot(x,y,7,gold)
+ring(x,y,10,gold,1,0.45)
+mark(42,39,"ΔG′",ink)
+mark(55,91,"0",muted)
+mark(574,274,"lnQ",ink)
+meter("配比修正",correction,1,"kJ·mol⁻¹",gold)
+meter("净转移",net,1,"kJ·mol⁻¹",blue)

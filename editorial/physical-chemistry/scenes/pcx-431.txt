@@ -1,0 +1,81 @@
+盐水湿纸条哪端电位高？
+右杯 10 mmol/L
+右杯 2 mmol/L
+接上盐水|左杯始终较淡，沿金色探针从左向右划过湿纸条，左侧读数随盐浓度升高。|c=c_L+(c_R-c_L)x/L
+通量补偿|蓝绿离子都向淡杯移动，开路时两色净通量相等，右图的电位向浓杯升高。|J_+=J_-,\quad d\phi=A\,dc/c,\quad A=\frac{RT}{F}\frac{D_--D_+}{D_++D_-}
+累加电位|右图的金色游标沿青色曲线移动，显示沿途累加的电位升幅，抵达浓杯时读出右杯比左杯高多少。|E_j=A\ln(c_R/c_L)
+假设二十五摄氏度下理想稀盐水在湿纸条内呈线性浓度分布，扫到十倍浓度的右端读出约12.3毫伏。
+双杯与湿纸条
+沿程电位
+向右扫过纸条
+===画面===
+const travel=ease(t,0,0.91), rightC=k===0?10:2, cNow=1+(rightC-1)*travel;
+const factor=1000*8.314*298/96485*(2.03-1.33)/(2.03+1.33), voltage=factor*log(cNow);
+const leftX=82, rightX=232, scanX=lerp(leftX,rightX,travel), plotX=383, plotW=217, baseY=246, scaleY=14.1;
+const cursorX=plotX+plotW*travel, cursorY=baseY-scaleY*voltage;
+box(0,0,640,300,faint,1,0);
+line(320,24,320,276,faint,1,0.34);
+box(22,33,271,234,faint,0.11,18);
+line(27,251,289,251,muted,1,0.32);
+box(34,147,96,96,blue,0.09,10);
+box(184,147,96,96,blue,0.09,10);
+box(42,174,80,62,blue,0.21,5);
+box(192,174,80,62,blue,k===0?0.51:0.31,5);
+oval(82,174,40,4,aqua,0.34);
+oval(232,174,40,4,aqua,k===0?0.76:0.49);
+for(let i=0;i<10;i++){
+const beadY=189+floor(i/5)*25+3*sin(i*2), beadX=200+(i-5*floor(i/5))*15;
+if(i<rightC){
+dot(beadX,beadY,2.7,blue,0.9);
+dot(beadX+5,beadY+5,2.7,aqua,0.9);
+}
+}
+dot(76,198,2.7,blue,0.9);
+dot(81,203,2.7,aqua,0.9);
+for(let i=0;i<4;i++){
+const tickY=160+i*21;
+line(37,tickY,46,tickY,ink,1,0.48);
+line(268,tickY,277,tickY,ink,1,0.48);
+}
+frame(34,147,96,96,muted,2,10);
+frame(184,147,96,96,muted,2,10);
+oval(82,148,47,5,muted,0.23);
+oval(232,148,47,5,muted,0.23);
+line(82,191,82,113,ink,15,0.76);
+line(82,113,232,113,ink,15,0.76);
+line(232,113,232,191,ink,15,0.76);
+line(82,191,82,113,blue,8,0.55);
+line(82,113,232,113,blue,8,0.55);
+line(232,113,232,191,blue,8,0.75);
+arrow(180,89,135,89,muted,2,0.78);
+for(let i=0;i<4;i++){
+const phase=i/4+0.48-0.45*travel, beadPhase=phase-floor(phase), ribbonX=88+138*beadPhase, visibility=sin(pi*beadPhase);
+dot(ribbonX,110,2.5,blue,visibility);
+dot(ribbonX,116,2.5,aqua,visibility);
+}
+dash(leftX,66,leftX,103,muted,1,0.55);
+line(scanX,64,scanX,101,gold,2,0.9);
+ring(scanX,113,11,gold,2,0.93);
+dot(scanX,64,3,gold,1);
+for(let i=0;i<6;i++){
+const gridX=plotX+plotW*i/5, gridY=baseY-i*37;
+line(gridX,61,gridX,246,faint,1,0.36);
+line(plotX,gridY,600,gridY,faint,1,0.36);
+}
+arrow(plotX,baseY,607,baseY,muted,2,0.92);
+arrow(plotX,baseY,plotX,48,muted,2,0.92);
+mark(365,44,"φ",ink);
+mark(606,267,"x",ink);
+for(let i=0;i<44;i++){
+const s0=i/44, s1=(i+1)/44, sLit=max(s0,min(s1,travel)), y0=baseY-scaleY*factor*log(1+(rightC-1)*s0), y1=baseY-scaleY*factor*log(1+(rightC-1)*s1);
+line(plotX+plotW*s0,y0,plotX+plotW*s1,y1,blue,2,0.52);
+if(sLit>s0){
+line(plotX+plotW*s0,y0,plotX+plotW*sLit,baseY-scaleY*factor*log(1+(rightC-1)*sLit),aqua,3,0.97);
+}
+}
+dash(cursorX,baseY,cursorX,cursorY,gold,1,0.52);
+dash(plotX,cursorY,cursorX,cursorY,gold,1,0.52);
+ring(plotX,baseY,4,ink,1,0.82);
+dot(cursorX,cursorY,4.5,gold,1);
+meter("局部浓度",cNow,2,"mmol/L",blue);
+meter("相对电位",voltage,k===0?1:2,"mV",gold);

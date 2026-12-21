@@ -1,0 +1,32 @@
+圈缩一半，动能为何翻四倍？
+缩小运动半径
+灰圈是平桌上此刻的运动半径，金珠旁的蓝箭头表示切向速率vₜ。这里假设μ为1千克，L固定为0.12千克米平方每秒。r从0.20缩到0.10米，箭头加倍长，动能由0.18增至0.72焦耳，四倍来自速率的平方。
+===画面===
+const r=lerp(0.20,0.10,t);
+const mu=1;
+const L=0.12;
+const v=L/(mu*r);
+const K=mu*v*v/2;
+const R=550*r;
+const cx=285;
+const cy=157;
+const px=cx+R;
+ring(cx,cy,110,faint,2);
+ring(cx,cy,R,muted,2);
+dash(cx,cy-120,cx,cy+115,faint,1);
+dash(cx-125,cy,cx+170,cy,faint,1);
+dot(cx,cy,5,ink);
+line(cx,cy,px,cy,gold,3);
+dot(px,cy,11,gold);
+arc(px,cy,18,-pi/2,0,muted,1);
+arrow(px,cy-14,px,cy-14-68*v,blue,4);
+arrow(px-15,cy,px-55,cy,aqua,3);
+mark(cx+R/2,cy+25,"r",ink);
+mark(px+30,cy-22-68*v,"vₜ",blue);
+mark(cx-23,cy+26,"μ",ink);
+for(let i=0;i<12;i++){
+const a=2*pi*i/12;
+line(cx+116*cos(a),cy+116*sin(a),cx+122*cos(a),cy+122*sin(a),faint,1);
+}
+meter("切向速率",v,2,"m/s",blue)
+meter("横向动能",K,2,"J",gold)

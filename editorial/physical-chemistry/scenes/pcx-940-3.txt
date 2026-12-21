@@ -1,0 +1,36 @@
+少掉的地为什么正好是平方？
+放长横边
+灰虚线框住6米见方的地。横边多出d米，竖边就少d米。把底下的青条转个直角，恰好补到右边，只剩红角。拖到x＝8米时，红角两边各是2米，少4平方米，所以A从36降到32平方米。
+===画面===
+const d=2*t
+const x=6+d
+const y=6-d
+const s=33
+const left=146
+const top=61
+const corner=left+6*s
+const bottom=top+6*s
+const cut=top+y*s
+const turn=corner-d*s
+const right=corner+d*s
+box(left,top,corner-left,cut-top,blue,0.13,0)
+box(left,cut,turn-left,bottom-cut,aqua,0.24,0)
+box(corner,top,right-corner,cut-top,aqua,0.55,0)
+box(turn,cut,corner-turn,bottom-cut,red,0.55,0)
+for(let i=1;i<4;i++){
+const p=i/4
+line(left+p*(turn-left),cut,left+p*(turn-left),bottom,aqua,1,t)
+line(corner,top+p*(cut-top),right,top+p*(cut-top),aqua,1,t)
+}
+dash(left,top,corner,top,muted,2,1)
+dash(corner,top,corner,bottom,muted,2,1)
+dash(corner,bottom,left,bottom,muted,2,1)
+dash(left,bottom,left,top,muted,2,1)
+frame(left,top,right-left,cut-top,blue,3,0.92,0)
+line(turn,cut,turn,bottom,red,2,t)
+line(turn,bottom+7,corner,bottom+7,red,2,t)
+mark((turn+corner)/2,281,"d",red)
+mark((left+right)/2,34,"x",blue)
+mark(118,(top+cut)/2,"y",blue)
+meter("少掉面积",d*d,2,"平方米",red)
+meter("围住面积",36-d*d,2,"平方米",blue)

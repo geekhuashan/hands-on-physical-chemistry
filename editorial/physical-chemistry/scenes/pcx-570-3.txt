@@ -1,0 +1,34 @@
+负六十加三十，箭头指哪边？
+提高后步能垒
+把三层箭头当成同一把尺。青箭头代表ΔHₚᵣₑ，从零向左走60千焦每摩尔。蓝箭头接着向右走30，终点还在零左边30。因为两项共用分母RT²，乘回它就只剩箭头的净位移，也就是表观活化能。
+===画面===
+const barrier=lerp(30,90,t)
+const enthalpy=-60
+const observed=enthalpy+barrier
+const zero=365
+const start=zero+4*enthalpy
+const end=zero+4*observed
+dash(zero,57,zero,245,muted,1)
+dash(start,84,start,153,muted,1)
+dash(end,153,end,233,muted,1)
+line(76,233,554,233,faint,2)
+for(let i=0;i<12;i++){
+const x=85+40*i
+line(x,229,x,237,muted,1)
+}
+arrow(zero,84,start,84,aqua,5)
+arrow(start,153,end,153,blue,5)
+dot(zero,233,4,muted)
+if(abs(observed)>3){
+arrow(zero,233,end,233,observed<0?red:violet,5)
+}
+if(abs(observed)<=3){
+line(zero,233,end,233,gold,5)
+}
+dot(end,233,5,gold)
+mark(244,53,"ΔH",aqua)
+mark((start+end)/2,122,"E₂",blue)
+mark(365,258,"0",muted)
+mark(555,206,"Eₐ",violet)
+meter("后步能垒",barrier,0,"kJ/mol",blue)
+meter("表观能垒",observed,0,"kJ/mol",gold)

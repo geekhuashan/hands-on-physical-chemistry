@@ -1,0 +1,31 @@
+pH升高，电压为什么下降？
+调高示意pH
+灰虚线从截距C横着伸出，红箭头从这条线向下扣去S乘pH。往右拖，扣掉的这一截就变长。蓝点锁在标准液的4.00和180.0毫伏，金点到约4.60时读144.5毫伏。中途是示意。
+===画面===
+const slope=1000*8.314*298.15*log(10)/96485
+const intercept=180+slope*4
+const acidity=lerp(4.20,4+35.5/slope,t)
+const voltage=intercept-slope*acidity
+const top=247-0.43*intercept
+const sx=68+88*4
+const sy=247-0.43*180
+const px=68+88*acidity
+const py=247-0.43*voltage
+arrow(68,247,601,247,muted,2)
+arrow(68,247,68,34,muted,2)
+dash(68,top,590,top,muted,1)
+dash(68,sy,sx,sy,faint,2)
+dash(sx,sy,sx,247,muted,1)
+dash(px,py,px,247,gold,1)
+line(68,top,578,247-0.43*(intercept-slope*510/88),blue,2)
+arrow(px,top+4,px,py-7,red,3)
+dot(68,top,4,blue)
+dot(sx,sy,5,blue)
+dot(px,py,6,gold)
+mark(47,top,"C",ink)
+mark(45,37,"E",ink)
+mark(595,271,"pH",ink)
+mark(sx-18,sy+20,"s",blue)
+mark(px+18,py-15,"x",gold)
+meter("示意酸碱度",acidity,2,"pH",gold)
+meter("正接电压",voltage,1,"mV",gold)

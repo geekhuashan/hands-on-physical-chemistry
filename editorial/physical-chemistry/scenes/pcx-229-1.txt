@@ -1,0 +1,33 @@
+整颗焊珠的B都在哪儿？
+提高起始B配比
+示意剖面里，右侧液区的金带占其高度的40%，所以液体份额fₗ乘以xₑ，就数出了全珠的B。左边蓝晶全是A，那里要乘零。拖到右端，金带仍占液区四成，B却从全珠的28%增到32%。
+===画面===
+const z=0.28+0.04*t;
+const xE=0.40;
+const fL=z/xE;
+const left=75;
+const right=565;
+const edge=right-(right-left)*fL;
+const goldTop=220-140*xE;
+line(63,230,577,230,muted,4);
+box(left,80,edge-left,140,blue,0.16);
+box(edge,80,right-edge,140,aqua,0.18);
+box(edge,goldTop,right-edge,220-goldTop,gold,0.62);
+for(let i=0;i<6;i++){
+const y=91+23*i;
+line(83,y,edge-10,y,blue,2,0.62);
+}
+frame(left,80,right-left,140,ink,2);
+line(edge,81,edge,219,blue,3);
+dash(edge+4,goldTop,right-4,goldTop,gold,2);
+line(edge,63,right,63,aqua,2);
+line(edge,58,edge,68,aqua,2);
+line(right,58,right,68,aqua,2);
+mark((edge+right)/2,43,"fₗ",ink);
+mark((left+edge)/2,53,"×0",blue);
+line(578,goldTop,578,220,gold,2);
+line(574,goldTop,582,goldTop,gold,2);
+line(574,220,582,220,gold,2);
+mark(600,(goldTop+220)/2,"xₑ",ink);
+meter("整珠B",100*z,0,"%",gold);
+meter("剩液份额",100*fL,0,"%",aqua);

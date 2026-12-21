@@ -1,0 +1,39 @@
+为什么要减掉室温？
+降低茶温
+蓝点和灰点在同一刻度上分别标出茶温和室温，金色括线表示两者相减得到的温差θ。室温保持在二十摄氏度，茶温从八十降到五十摄氏度时，括线表示的温差从六十开尔文缩到三十开尔文。
+===画面===
+const tea = 80 - 30*t
+const room = 20
+const gap = tea - room
+const hotY = 244 - 2.7*tea
+const roomY = 244 - 2.7*room
+frame(88,89,196,142,ink,3,15)
+box(100,135,172,84,blue,0.16,8)
+line(101,135,271,135,blue,2)
+arc(292,153,31,-pi/2,pi/2,ink,3)
+line(283,122,292,122,ink,3)
+line(283,184,292,184,ink,3)
+line(78,235,292,235,muted,2)
+line(172,75,172,182,ink,7)
+line(172,77,172,177,blue,3)
+dot(172,182,5,blue)
+frame(326,94,29,95,muted,2,10)
+line(340,102,340,173,muted,4)
+dot(340,177,7,muted)
+line(447,25,447,244,muted,2)
+for(let i=0;i<9;i++){
+const y = 244 - 27*i
+line(439,y,447,y,muted,2)
+}
+dash(447,hotY,560,hotY,blue,2)
+dash(447,roomY,560,roomY,muted,2)
+dot(447,hotY,5,blue)
+dot(447,roomY,5,muted)
+line(544,hotY,544,roomY,gold,3)
+line(537,hotY,551,hotY,gold,3)
+line(537,roomY,551,roomY,gold,3)
+mark(414,hotY,"T",blue)
+mark(410,roomY,"Tₐ",muted)
+mark(578,(hotY+roomY)/2,"θ",gold)
+meter("茶温",tea,1,"°C",blue)
+meter("温差",gap,1,"K",gold)

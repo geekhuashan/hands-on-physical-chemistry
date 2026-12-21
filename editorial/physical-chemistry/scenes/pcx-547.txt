@@ -1,0 +1,73 @@
+半杯奶里的乳糖减半要多久？
+初浓度 10 mM
+初浓度 20 mM
+杯中乳糖|左杯液面始终贴着同一刻度，蓝点逐渐稀疏，用点的多少表示取样测得的乳糖浓度。|c(0)=c_0
+等时等降|杯底酶位点持续处理乳糖，沿右侧直线看，金色折线每横跨同样久就下降同样多。|-\frac{dc}{dt}=k_0
+走到一半|沿直线累加每分钟的降幅，金点抵达初值一半时，从反应时间读数看这杯用了多久。|t_{1/2}=\frac{c_0}{2k_0}
+假设两杯等体积、酶量相同且全程近似饱和，蓝点为示意，初浓度十毫摩尔每升的杯子在十分钟后剩八毫摩尔每升。
+杯中乳糖
+浓度随时间
+推进反应
+===画面===
+const cStart=k===0?10:20,rate=0.20,halfTime=cStart/(2*rate),elapsed=halfTime*min(1,t/0.93),conc=cStart-rate*elapsed;
+const xZero=375,yZero=251,xScale=4.16,yScale=9.6,xNow=xZero+xScale*elapsed,yNow=yZero-yScale*conc;
+const xHalf=xZero+xScale*halfTime,yHalf=yZero-yScale*cStart/2,yStart=yZero-yScale*cStart;
+const step=min(5,elapsed),xPrev=xNow-xScale*step,yPrev=yNow-yScale*rate*step,showSlope=ease(t,0.30,0.43),showHalf=ease(t,0.63,0.78);
+const cycle=elapsed/2.5-floor(elapsed/2.5),movingX=lerp(139,171,ease(cycle,0.36,0.65)),movingY=lerp(199,222,ease(cycle,0,0.36)),signal=1-ease(t,0.93,0.98);
+box(0,0,640,300,faint);
+line(321,29,321,271,faint,1,0.45);
+oval(156,265,107,10,faint,0.35);
+box(62,49,188,207,muted,0.14,22);
+box(69,88,174,161,ink,0.82,15);
+box(69,88,174,30,ink,0.82,0);
+oval(156,89,87,10,ink,0.92);
+oval(156,49,94,11,muted,0.18);
+arc(156,49,1,0,pi,muted,1,0);
+line(65,49,247,49,ink,2,0.57);
+frame(62,49,188,207,muted,2,22);
+line(74,64,74,230,ink,2,0.35);
+line(239,65,239,232,ink,2,0.45);
+for(let i=0;i<8;i++){
+const tickY=89+i*19,tickW=i%2===0?16:9;
+line(249-tickW,tickY,249,tickY,muted,1.4,0.88);
+}
+line(72,89,237,89,aqua,2,0.85);
+for(let i=0;i<40;i++){
+const col=i%8,row=floor(i/8),px=87+col*19+2.4*sin(i*2.4+elapsed*0.15),py=107+row*20+2.7*cos(i*1.8+elapsed*0.13);
+const rank=(i*17)%40;
+dot(px,py,3.3,blue,0.95*clip(2*conc-rank));
+}
+box(120,222,74,17,aqua,0.94,8);
+oval(141,223,20,12,aqua,0.94);
+oval(170,223,20,12,aqua,0.94);
+oval(155,217,10,8,ink,1);
+dot(155,221,4.4,gold,0.88);
+dot(movingX,movingY,3.9,blue,signal*(1-ease(cycle,0.35,0.46)));
+dot(lerp(157,209,ease(cycle,0.51,0.94)),lerp(221,203,cycle),2.7,violet,signal*ease(cycle,0.48,0.61)*(1-ease(cycle,0.84,1)));
+dot(lerp(157,204,ease(cycle,0.54,0.97)),lerp(223,235,cycle),2.7,violet,signal*ease(cycle,0.51,0.64)*(1-ease(cycle,0.84,1)));
+for(let i=1;i<6;i++){
+const gridX=xZero+41.6*i;
+line(gridX,53,gridX,yZero,faint,1,0.43);
+}
+for(let i=1;i<5;i++){
+const gridY=yZero-48*i;
+line(xZero,gridY,591,gridY,faint,1,0.43);
+}
+arrow(xZero,yZero,601,yZero,muted,1.7);
+arrow(xZero,yZero,xZero,41,muted,1.7);
+mark(356,48,"c",ink);
+mark(605,268,"t",ink);
+line(xZero,yZero-yScale*(30-cStart),xZero+xScale*(30-cStart)/(2*rate),yZero-yScale*(30-cStart)/2,violet,2,0.48);
+line(xZero,yStart,xHalf,yHalf,blue,2,0.43);
+line(xZero,yStart,xNow,yNow,blue,3.7);
+dash(xZero,yHalf,xHalf,yHalf,aqua,1.5,showHalf*0.78);
+dash(xHalf,yHalf,xHalf,yZero,aqua,1.5,showHalf*0.78);
+ring(xHalf,yHalf,6.5,aqua,1.6,showHalf);
+dash(xZero,yNow,xNow,yNow,muted,1,0.48);
+dash(xNow,yNow,xNow,yZero,muted,1,0.48);
+line(xPrev,yPrev,xNow,yPrev,gold,2,showSlope);
+arrow(xNow,yPrev,xNow,yNow,gold,1.8,showSlope);
+ring(xZero,yStart,4.7,ink,1.4);
+dot(xNow,yNow,5.1,gold);
+meter("乳糖浓度",conc,2,"mM",blue);
+meter("反应时间",elapsed,1,"min",blue);

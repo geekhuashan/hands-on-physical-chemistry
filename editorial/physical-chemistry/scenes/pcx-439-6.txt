@@ -1,0 +1,33 @@
+取指数后为什么还要乘十？
+调低假设电压
+金点的纵坐标是取指数得到的平均活度a±。右侧每格也代表一个a±，纵向比例为左图的十分之一。因为标准浓度是样品浓度的十倍，十格的总值就是γ±。
+===画面===
+const E=0.3522-0.005*t
+const u=(0.2224-E)/0.05138
+const a=exp(u)
+const x=80+(u+2.7)*880
+const base=225
+const h=a*146
+const y=base-10*h
+arrow(80,base,364,base,muted,2)
+arrow(80,base,80,57,muted,2)
+dash(80,base-1460*0.08,340,base-1460*0.08,muted,1,0.55)
+for(let i=0;i<44;i++){
+const u0=-2.7+i*0.0067
+const u1=u0+0.0067
+line(80+(u0+2.7)*880,base-1460*exp(u0),80+(u1+2.7)*880,base-1460*exp(u1),blue,2.5)
+}
+dash(x,y,x,base,muted,1.5)
+dash(80,y,470,y,gold,1.5,0.65)
+dot(x,y,6,gold)
+for(let i=0;i<10;i++){
+box(470,base-(i+1)*h,78,h-1,aqua,0.15+i*0.035,0)
+}
+frame(470,y,78,10*h,aqua,2,0.9,0)
+mark(50,66,"a±",blue)
+mark(204,255,"lnɑ",ink)
+mark(509,252,"γ±",aqua)
+mark(582,base-h/2,"a±",gold)
+line(555,base,555,base-h,gold,2)
+meter("平均活度",a,4,"1",gold)
+meter("平均因子",10*a,3,"1",aqua)

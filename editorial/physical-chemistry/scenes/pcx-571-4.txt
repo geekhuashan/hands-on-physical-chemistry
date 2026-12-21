@@ -1,0 +1,35 @@
+低温外推差在哪里？
+升温三十开尔文
+蓝线逐温相加两路常数，灰虚线始终用300开尔文时的表观活化能外推。金点到330开尔文，两者约为每天0.080和0.066。红线连接同一温度下的两点，露出份额改变后累积的差。
+===画面===
+const T=300+30*t;
+const R=8.314;
+const ea0=(0.010*40000+0.002*80000)/0.012;
+const q=1/300-1/T;
+const actual=0.010*exp(40000/R*q)+0.002*exp(80000/R*q);
+const predicted=0.012*exp(ea0/R*q);
+const x=100+440*(T-300)/30;
+const ya=245-220*actual/0.09;
+const yp=245-220*predicted/0.09;
+arrow(70,245,585,245,muted,2);
+arrow(70,245,70,30,muted,2);
+for(let i=0;i<60;i++){
+const ta=300+30*i/60;
+const tb=300+30*(i+1)/60;
+const qa=1/300-1/ta;
+const qb=1/300-1/tb;
+line(100+440*i/60,245-220*(0.010*exp(40000/R*qa)+0.002*exp(80000/R*qa))/0.09,100+440*(i+1)/60,245-220*(0.010*exp(40000/R*qb)+0.002*exp(80000/R*qb))/0.09,blue,3);
+if(i-2*floor(i/2)==0){
+line(100+440*i/60,245-220*0.012*exp(ea0/R*qa)/0.09,100+440*(i+1)/60,245-220*0.012*exp(ea0/R*qb)/0.09,muted,2);
+}
+}
+dash(x,yp,x,245,faint,1);
+line(x,ya,x,yp,red,4);
+ring(x,yp,5,muted,2);
+dot(x,ya,7,gold);
+mark(592,246,"T",ink);
+mark(68,20,"k",ink);
+mark(100,270,"300",muted);
+mark(540,270,"330",muted);
+meter("两路合计",actual,3,"天⁻¹",gold);
+meter("低温外推",predicted,3,"天⁻¹",muted);

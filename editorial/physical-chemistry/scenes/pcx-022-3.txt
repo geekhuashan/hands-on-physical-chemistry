@@ -1,0 +1,39 @@
+逐片相加，为什么只剩首尾？
+移动中间切面
+金色切面处的p同时交给上下两段。下段取p/p₁，上段取p₂/p，相乘时中间的p约掉。取ln就把乘法变成加法，两个读数此消彼长，和始终约为−0.00346，所以上下段高度也能直接相加。
+===画面===
+const scale = 8.314*293/(0.029*9.81)
+const total = scale*log(101.30/100.95)
+const fraction = 0.15+0.70*t
+const height = total*fraction
+const pressure = 101.30*exp(-height/scale)
+const cut = 242-182*fraction
+box(226,60,150,182,blue,0.10)
+box(226,cut,150,242-cut,aqua,0.16)
+line(226,60,376,60,blue,3)
+line(226,242,376,242,aqua,3)
+line(226,60,226,242,muted,1.5)
+line(376,60,376,242,muted,1.5)
+line(226,60,247,48,blue,1.5)
+line(376,60,397,48,blue,1.5)
+line(247,48,397,48,blue,1.5)
+line(397,48,397,230,muted,1.2)
+line(397,230,376,242,muted,1.2)
+for(let i=0;i<17;i++){
+const y = 60+(i+1)*182/18
+dash(232,y,370,y,faint,1,0.65)
+}
+line(218,cut,384,cut,gold,4)
+line(384,cut,405,cut-12,gold,3)
+line(239,cut-12,405,cut-12,gold,2)
+arrow(193,237,193,cut+5,aqua,3)
+arrow(432,cut-5,432,65,blue,3)
+dash(403,60,521,60,muted,1)
+dash(403,242,521,242,muted,1)
+line(518,60,518,242,muted,1.5)
+mark(169,60,"p₂",ink)
+mark(169,242,"p₁",ink)
+mark(475,cut,"p",ink)
+mark(555,151,"Δh",ink)
+meter("下段对数",log(pressure/101.30),5,"",aqua)
+meter("上段对数",log(100.95/pressure),5,"",blue)

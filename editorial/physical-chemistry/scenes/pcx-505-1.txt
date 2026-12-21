@@ -1,0 +1,36 @@
+一个锌原子交出几个电子？
+推动锌氧化
+蓝色锌原子起初位于锌壁内缘。拖动后，青绿色二价锌物种移向电解液，两颗金色电子先在锌壁内移向接点，再沿外部导线离开。每转化一个锌原子，就交出两个电子。
+===画面===
+const p=ease(t,0.16,0.9)
+const released=t<0.16?0:1
+box(52,102,214,151,blue,0.10,10)
+box(268,102,312,151,aqua,0.08,10)
+line(267,105,267,251,blue,2,0.45)
+line(73,105,73,62,muted,5)
+line(73,62,514,62,muted,5)
+arrow(514,62,576,62,muted,4)
+for(let i=0;i<5;i++){
+const x=82+36*i
+dot(x,133,12,blue,0.65)
+dot(x,216,12,blue,0.65)
+}
+for(let i=0;i<4;i++){
+dot(100+36*i,175,12,blue,0.65)
+}
+ring(244,175,13,blue,2,0.45)
+arrow(279,175,434,175,aqua,2,0.45)
+const z=244+219*p
+dot(z,175,13,released==0?blue:aqua)
+mark(z,273,released==0?"Zn":"Zn²⁺",ink)
+if(released==1){
+for(let i=0;i<2;i++){
+const d=685*p+20*i
+const ex=244-min(d,171)+max(d-263,0)
+const ey=154-min(max(d-171,0),92)
+dot(ex,ey,7,gold)
+}
+}
+mark(415,33,"e⁻",gold)
+meter("转化锌原子",released,0,"个",blue)
+meter("交出电子",2*released,0,"个",gold)

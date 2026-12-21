@@ -1,0 +1,79 @@
+活塞挪得一样远，要加一样多热吗？
+振动冻结
+振动充分激发
+活塞外移|拖动滑条给封口针筒升温，金色活塞向右移，两次每升一度都扫过同样大的体积。|p\Delta V_m=R\Delta T
+看斜率|蓝线的斜率来自分子储能，振动充分激发时再添一份，青色带宽显示推活塞所做的功。|C_{V,m}=(\frac52+k)R
+算热量|金点沿热量线右移，斜率把储能和做功都算进去，拖到十开尔文比较两次读数。|Q=n(C_{V,m}+R)\Delta T
+假设零点零一摩尔理想双原子气体在各自平台等压升温十开尔文，充分激发时需约三点七四焦耳，初始筒长示意。
+封口注射器
+升温与热量
+缓慢加热
+===画面===
+const u=ease(t,0,0.94), dt=10*u, n=0.010, rGas=8.314, pressure=100000;
+const work=n*rGas*dt, energy=(2.5+k)*work, heat=energy+work, swept=1000000*work/pressure;
+const start=129+47*k, piston=start+34*u, right=590, ox=377, oy=249, sx=(right-ox)/10, sy=49;
+const gx=ox+sx*dt, gy=oy-sy*heat, uy=oy-sy*energy;
+for(let i=0;i<5;i++){
+const yy=oy-i*sy;
+line(ox,yy,right,yy,faint,1,0.42);
+}
+for(let i=0;i<6;i++){
+const xx=ox+i*(right-ox)/5;
+line(xx,53,xx,oy,faint,1,0.42);
+}
+box(50,90,183,116,muted,0.08,9);
+box(52,96,piston-52,104,blue,0.17,5);
+box(30,139,22,18,muted,0.22,3);
+frame(30,139,23,18,muted,2,1,3);
+box(23,134,10,28,muted,1,3);
+line(25,139,25,157,ink,1,0.65);
+frame(50,90,183,116,muted,2,1,9);
+line(57,96,224,96,ink,1,0.32);
+line(232,79,232,102,muted,5);
+line(232,194,232,217,muted,5);
+for(let i=0;i<13;i++){
+const tick=63+12*i;
+line(tick,92,tick,98+(i%3==0?7:0),muted,1,0.85);
+}
+dash(start,72,start,214,muted,1,0.74);
+for(let i=0;i<9;i++){
+const col=i%3, row=floor(i/3), phase=2*pi*(1.45*u+i*0.171);
+const cx=62+(piston-76)*(col+0.5)/3+3*sin(phase);
+const cy=116+31*row+4*cos(phase+i);
+const spin=phase+i*0.83, span=4.2+k*(1.4+0.7*u)*sin(17*pi*u+i);
+const dx=span*cos(spin), dy=span*sin(spin);
+line(cx-dx,cy-dy,cx+dx,cy+dy,blue,2);
+dot(cx-dx,cy-dy,3,aqua,0.92);
+dot(cx+dx,cy+dy,3,blue,0.95);
+}
+box(piston+8,143,56,10,muted,0.88,3);
+box(piston+60,124,8,48,ink,0.85,3);
+box(piston-2,98,12,100,gold,1,4);
+line(piston+5,104,piston+5,192,ink,1,0.6);
+if(u>0.01){
+arrow(start,74,piston+3,74,gold,2,0.85);
+}
+for(let i=0;i<4;i++){
+const hx=68+15*i, lift=4*sin(2*pi*u+i);
+arrow(hx,243+lift,hx,214,gold,2,0.28+0.56*u);
+}
+line(ox,oy,606,oy,muted,2);
+line(ox,oy,ox,43,muted,2);
+mark(606,269,"ΔT",ink);
+mark(357,43,"E",ink);
+dash(ox,oy,right,oy-sy*(4.5-k)*n*rGas*10,muted,1,0.7);
+line(ox,oy,right,oy-sy*(2.5+k)*n*rGas*10,blue,2,0.35);
+line(ox,oy,right,oy-sy*(3.5+k)*n*rGas*10,gold,2,0.35);
+for(let i=0;i<60;i++){
+const f=u*(i+0.5)/60, w=n*rGas*10*f;
+line(ox+(right-ox)*f,oy-sy*(2.5+k)*w,ox+(right-ox)*f,oy-sy*(3.5+k)*w,aqua,3,0.24);
+}
+line(ox,oy,gx,uy,blue,3);
+line(ox,oy,gx,gy,gold,3);
+dash(gx,uy,gx,oy,muted,1,0.72);
+dash(ox,gy,gx,gy,muted,1,0.72);
+line(gx,uy,gx,gy,aqua,2);
+dot(gx,uy,4,blue);
+dot(gx,gy,5,gold);
+meter("扫过体积",swept,2,"mL",blue);
+meter("吸收热量",heat,2,"J",gold);

@@ -1,0 +1,28 @@
+为什么低处只占间隔的五分之二？
+拉宽轨道间隔
+灰虚线是零线，蓝色三格各下降eℓ的绝对值，紫色两格各上升eₕ。间隔Δ取100时，三段40恰好抵消两段60。把每个eₕ换成eℓ加Δ，合起来就是五份eℓ加两份Δ，要抵消，eℓ就得等于−2Δ/5。
+===画面===
+const gap = 100 + 40*t
+const low = -2*gap/5
+const high = 3*gap/5
+const zero = 143
+const lower = zero - 1.1*low
+const upper = zero - 1.1*high
+dash(48,zero,598,zero,muted,2)
+for(let i=0;i<5;i++){
+const x = 113+89*i
+const end = i<3 ? lower : upper
+const color = i<3 ? blue : violet
+arrow(x,zero,x,end,color,3)
+line(x-27,end,x+27,end,color,5)
+dot(x,zero,3,muted)
+}
+line(519,upper,552,upper,gold,2)
+line(519,lower,552,lower,gold,2)
+line(544,upper,544,lower,gold,3)
+mark(577,107,"Δ",gold)
+mark(39,zero,"0",muted)
+mark(204,lower+32,"eℓ",blue)
+mark(425,upper-26,"eₕ",violet)
+meter("轨道间隔",gap,1,"千焦每摩尔",gold)
+meter("低轨道能量",low,1,"千焦每摩尔",blue)

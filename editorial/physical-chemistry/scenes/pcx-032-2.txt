@@ -1,0 +1,31 @@
+扣掉全液体积，剩下哪一截？
+拉大摩尔体积
+沿用示意模型，灰线标出全液体积 Vₗ。短金线从这里量到 Vₘ，长蓝线量到全气的 Vg。短线长到 3 升每摩尔时，恰好是长线 6 升每摩尔的一半，所以 x 等于二分之一。
+===画面===
+const x=0.25+0.5*t
+const vl=2
+const vg=8
+const vm=vl+x*(vg-vl)
+const ox=55
+const scale=62
+const left=ox+scale*vl
+const right=ox+scale*vg
+const piston=ox+scale*vm
+frame(ox,111,right-ox,65,muted,2,1,9)
+box(ox+2,113,left-ox-2,61,aqua,0.15)
+box(left,113,piston-left,61,gold,0.2)
+box(piston-5,108,10,71,gold,1,3)
+dash(left,97,left,249,muted,2)
+dash(right,97,right,249,muted,2)
+dash(piston,179,piston,221,gold,2)
+mark(left,78,"Vₗ",muted)
+mark(piston,78,"Vₘ",ink)
+mark(right,78,"Vg",blue)
+line(left,215,piston,215,gold,4)
+line(piston,209,piston,221,gold,2)
+line(left,209,left,221,gold,2)
+line(left,245,right,245,blue,4)
+line(left,239,left,251,blue,2)
+line(right,239,right,251,blue,2)
+meter("多占体积",vm-vl,2,"L/mol",gold)
+meter("气相份额",100*x,0,"%",blue)

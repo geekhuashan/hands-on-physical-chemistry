@@ -1,0 +1,79 @@
+铜散热片越冷，电子能分到几成热？
+起始温度 4 K
+起始温度 2 K
+同热试温|沿左边温度计往下拖，比较同样热脉冲顶出的金色温升，升得越多说明热容越小。|C_V\simeq Q/\Delta T
+拆开热容|右图横向看温度平方，竖向看热容除以温度，青段恒定，紫段随降温缩短。|C_V/T=\gamma+BT^2
+算出份额|把青段长度除以整根彩线长度，降温时紫段退得更快，电子热容所占比例便上升。|f_e=\gamma/(\gamma+BT^2)
+示意一摩尔正常态铜在各起始温度接收同样的小热脉冲，温升在图中放大，降到四开尔文时约升一点七毫开尔文。
+铜散热片
+热容分解
+调低起始温度
+===画面===
+const endTemp=k===0?4:2, temp=lerp(5,endTemp,ease(t,0,0.9));
+const gamma=0.70, coeff=0.048, heat=0.010, scaled=gamma+coeff*temp*temp, rise=heat/(temp*scaled);
+const bg=faint, chamber=faint, copper="#bb633f", edge="#f3a778", darkCopper="#743e35";
+const level=211-21*(temp-2), initialLevel=148, cap=level-2400*rise;
+const ax=378, ay=246, xs=8.35, ys=100, gx=ax+xs*temp*temp, gy=ay-ys*scaled, split=ay-ys*gamma;
+box(0,0,640,300,bg);
+line(321,33,321,268,faint,1,0.5);
+box(29,42,253,216,chamber,1,20);
+frame(29,42,253,216,muted,2,0.9,20);
+frame(36,49,239,202,faint,1,0.7,15);
+line(54,64,201,64,faint,1,0.65);
+line(54,235,201,235,faint,1,0.65);
+box(50,207,156,12,muted,0.55,3);
+box(62,185,134,20,darkCopper,1,4);
+box(62,181,134,16,copper,1,4);
+line(66,183,191,183,edge,2);
+for(let i=0;i<7;i++){
+const fx=67+18*i;
+box(fx,101,11,82,copper,1,2);
+box(fx+7,104,4,76,darkCopper,0.7,1);
+line(fx+2,103,fx+7,103,edge,2);
+line(fx+1,107,fx+1,177,edge,1,0.8);
+}
+line(30,223,86,223,muted,2);
+line(86,223,86,205,muted,2);
+box(87,200,79,7,gold,0.85,2);
+arrow(126,224,126,208,gold,2,0.9);
+line(165,204,189,204,muted,2);
+line(189,204,189,223,muted,2);
+line(189,223,207,223,muted,2);
+line(195,190,233,190,muted,2,0.8);
+box(229,85,14,141,bg,1,7);
+frame(229,85,14,141,muted,1.5,0.9,7);
+for(let i=0;i<9;i++){
+const tick=100+13*i, tickWidth=i%2===0?10:6;
+line(248,tick,248+tickWidth,tick,muted,1,0.72);
+}
+line(236,218,236,level,blue,5);
+dot(236,224,9,blue);
+ring(236,224,10,muted,1.5);
+dash(222,initialLevel,258,initialLevel,ink,1,0.45);
+line(236,level,236,cap,gold,4);
+line(232,cap,240,cap,gold,1.5);
+line(264,level,264,cap,gold,1);
+line(261,level,267,level,gold,1);
+line(261,cap,267,cap,gold,1);
+for(let i=0;i<5;i++){
+const tx=ax+40*i, ty=ay-40*i;
+line(tx,ay,tx,49,faint,1,0.55);
+line(ax,ty,597,ty,faint,1,0.55);
+}
+arrow(ax,ay,606,ay,muted,1.6);
+arrow(ax,ay,ax,42,muted,1.6);
+mark(594,268,"T²",ink);
+mark(399,35,"C/T",ink);
+dash(ax,split,ax+25*xs,split,aqua,1.5,0.65);
+line(ax,split,ax+25*xs,ay-ys*(gamma+25*coeff),blue,2,0.6);
+dash(ax+25*xs,ay,ax+25*xs,ay-ys*(gamma+25*coeff),muted,1,0.65);
+ring(ax+25*xs,ay-ys*(gamma+25*coeff),5,muted,1.5);
+line(ax+25*xs,ay-ys*(gamma+25*coeff),gx,gy,blue,3,0.95);
+dash(ax,gy,gx,gy,muted,1,0.65);
+line(gx,ay,gx,split,aqua,5);
+line(gx,split,gx,gy,violet,5);
+dot(ax,split,4,aqua);
+dot(gx,split,3,ink);
+dot(gx,gy,5,gold);
+meter("温升",1000*rise,2,"mK",blue);
+meter("电子份额",100*gamma/scaled,1,"%",aqua);

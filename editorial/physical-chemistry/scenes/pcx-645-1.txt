@@ -1,0 +1,34 @@
+为什么要乘上两种浓度？
+增加游离配体
+左边灰圆是M，青绿小片是L，右边蓝圆旁的一片表示ML，不画化学键。此处假设c_M固定为10微摩尔每升，K₁取1000升每摩尔。游离配体增至十倍，蓝色结合态浓度也增至十倍，这就是乘回分母的意思。
+===画面===
+const u=0.1+0.9*t;
+const cm=10;
+const cml=10*u;
+dash(52,150,586,150,faint,1);
+frame(40,65,155,170,muted,2,1,18);
+frame(438,65,160,170,blue,2,1,18);
+for(let i=0;i<3;i++){
+const y=100+50*i;
+dot(84,y,13,muted);
+}
+for(let i=0;i<10;i++){
+const x=133+30*(i%2);
+const y=88+29*floor(i/2);
+frame(x-6,y-6,12,12,aqua,2,0.1+0.9*t,3);
+}
+arrow(218,150,407,150,ink,3);
+dot(259,150,16,muted);
+frame(322-34*t,143,14,14,aqua,2,1,3);
+for(let i=0;i<10;i++){
+const x=474+65*(i%2);
+const y=91+29*floor(i/2);
+dot(x,y,10,blue,u);
+frame(x+11,y-5,10,10,aqua,2,u,2);
+}
+mark(83,38,"M",ink);
+mark(150,38,"L",aqua);
+mark(519,38,"ML",blue);
+mark(316,207,"K₁",ink);
+meter("游离配体",u,2,"毫摩尔/升",aqua);
+meter("单扣浓度",cml,1,"微摩尔/升",blue);

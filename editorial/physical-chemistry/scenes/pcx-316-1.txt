@@ -1,0 +1,31 @@
+补齐后为什么比实卡多？
+逐叠补齐
+蓝卡就是各叠的Wₐ，中间最高，有六张。把五叠蓝卡都数上，Ω是十六张。拖动时，金色空白卡滑进缺口，补完后五叠都和中间一样高，五乘六得三十张。这十六张实卡夹在六张和三十张之间。
+===画面===
+const filled = floor(14*t)
+line(41,242,599,242,muted,2)
+dash(41,115,599,115,muted,1)
+mark(295,80,"6",ink)
+for(let i=0;i<5;i++){
+const x = 54+108*i
+const cards = i==2 ? 6 : i==1 ? 4 : i==3 ? 4 : 1
+for(let j=0;j<6;j++){
+const y = 220-21*j
+const order = (i==0 ? 0 : i==1 ? 5 : i==3 ? 7 : 9)+j-cards
+if(j<cards){
+box(x,y,68,19,blue,0.8,3)
+line(x+8,y+5,x+59,y+5,ink,1,0.22)
+}else{
+const slide = ease(14*t-order,0,1)
+frame(x,y,68,19,faint,1,1,3)
+if(slide>0){
+const left = x+23*(1-slide)
+box(left,y,68,19,gold,0.85,3)
+line(left+8,y+5,left+59,y+5,ink,1,0.22)
+}
+}
+}
+mark(x+34,266,i==0 ? "0" : i==1 ? "1" : i==2 ? "2" : i==3 ? "3" : "4",ink)
+}
+meter("实卡",16,0,"张",blue)
+meter("已补卡",filled,0,"张",gold)

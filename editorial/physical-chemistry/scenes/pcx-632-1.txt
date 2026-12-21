@@ -1,0 +1,32 @@
+光子要带多少能量才刚好？
+调高光频率
+蓝色两条横线之间的高度就是能级差 ΔE。琥珀箭头从低处量起，长度表示光子能量 hν。示意中，频率从共振值的八成调到一倍，箭尖刚好碰到上沿，这时一个光子就够粒子迈上这一阶。
+===画面===
+const ratio=0.8+0.2*t
+const low=232
+const high=68
+const tip=low-(low-high)*ratio
+line(277,68,607,68,blue,3)
+line(277,232,607,232,blue,3)
+dash(237,68,277,68,muted,1)
+dash(237,232,277,232,muted,1)
+line(237,68,237,232,blue,2)
+line(229,68,245,68,blue,2)
+line(229,232,245,232,blue,2)
+mark(199,148,"ΔE",blue)
+dash(32,149,171,149,faint,1)
+for(let i=0;i<64;i++){
+const x=32+2.15*i
+const y=149+17*sin(2*pi*ratio*i/14-2*pi*t)
+const yn=149+17*sin(2*pi*ratio*(i+1)/14-2*pi*t)
+line(x,y,x+2.15,yn,gold,2.5)
+}
+mark(93,109,"ν",gold)
+dash(453,tip,505,tip,gold,1,0.6)
+arrow(453,232,453,tip,gold,4)
+mark(548,tip+28,"hν",gold)
+ring(332,232,10,blue,2)
+dot(332,232,5,blue)
+ring(453,68,9,gold,2,ease(t,0.85,1))
+meter("相对频率",ratio,2,"ν₀",blue)
+meter("光子能量",ratio,2,"ΔE",gold)

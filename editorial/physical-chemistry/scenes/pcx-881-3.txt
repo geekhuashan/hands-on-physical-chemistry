@@ -1,0 +1,28 @@
+总能量为什么要乘二？
+增强桥上耦合
+灰虚线是关闭耦合时每个电子的能量α。两支反向箭头表示自旋相反的电子，它们同占下方金线，各降√2|t|。取α＝0，t从−0.50变到−1.00时，两份降能相加，总能量约从−1.41变到−2.83电子伏特。
+===画面===
+const coupling=-lerp(0.5,1,t)
+const alpha=0
+const drop=sqrt(2)*abs(coupling)
+const energy=alpha-drop
+const baseline=78
+const low=baseline+93*drop
+arrow(84,257,84,36,muted,2)
+mark(84,23,"E",muted)
+dash(111,baseline,546,baseline,muted,2)
+mark(573,baseline,"α",muted)
+line(193,low,447,low,gold,4)
+line(202,baseline,202,low,faint,1)
+line(438,baseline,438,low,faint,1)
+arrow(202,baseline+5,202,low-5,red,2)
+arrow(438,baseline+5,438,low-5,red,2)
+line(188,baseline,216,baseline,muted,1)
+line(424,baseline,452,baseline,muted,1)
+line(278,low-7,302,low-7,gold,1)
+line(338,low-7,362,low-7,gold,1)
+arrow(290,low-11,290,low-47,blue,3)
+arrow(350,low-47,350,low-11,aqua,3)
+mark(482,low,"E₋",gold)
+meter("单电子能量",energy,2,"eV",blue)
+meter("双电子总能",2*energy,2,"eV",gold)

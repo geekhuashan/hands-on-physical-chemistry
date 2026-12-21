@@ -1,0 +1,31 @@
+少数分子怎么存下能量？
+给半频蒸气升温
+青条长度正比于占据概率的平方根。基态占据最多，能量却记作零。图中金片面积之和近似表示每个分子的平均振动能量，读数则计入所有能级，并把平均能量除以玻尔兹曼常数，折算成开尔文。
+===画面===
+const T=lerp(373,746,t)
+const theta=2640
+const x=theta/T
+const r=exp(-x)
+const mean=theta*r/(1-r)
+mark(72,39,"v",ink)
+mark(252,39,"Pᵥ",aqua)
+mark(493,39,"PE",gold)
+line(100,61,100,260,muted,1)
+line(410,61,410,260,muted,1)
+for(let i=0;i<4;i++){
+const y=248-i*54
+const p=(1-r)*pow(r,i)
+const width=274*sqrt(p)
+const areaWidth=5200*p
+const areaHeight=8*i
+line(100,y,583,y,faint,1)
+line(100,y,112,y,blue,2)
+box(112,y-14,width,14,aqua,0.7,2)
+if(i>0){
+box(410,y-areaHeight,areaWidth,areaHeight,gold,0.8,0)
+}
+}
+mark(72,248,"0",ink)
+mark(72,86,"3",ink)
+meter("蒸气温度",T,0,"K",blue)
+meter("折算温度",mean,1,"K",gold)

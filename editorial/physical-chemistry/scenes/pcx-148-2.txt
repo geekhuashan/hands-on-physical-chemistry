@@ -1,0 +1,34 @@
+热浴至少得接过多少熵？
+增加排热
+天平示意同一笔熵账。左盘红块代表记忆少掉的k_B乘ln2，右盘青块代表热浴收到的Q除以T。固定300开尔文，排热加到约2.87仄焦时，两盘刚好平衡，合计为零。再多排一点，合计就为正。
+===画面===
+const loss = log(2)
+const gain = loss*(0.55+0.9*t)
+const q = 1.380649e-2*300*gain
+const angle = 0.52*(gain-loss)
+const dx = 187*cos(angle)
+const dy = 187*sin(angle)
+const lx = 320-dx
+const rx = 320+dx
+const ly = 146-dy
+const ry = 146+dy
+const lh = 64*loss
+const rh = 64*gain
+dash(100,146,540,146,muted,1)
+line(320,148,283,249,ink,3)
+line(320,148,357,249,ink,3)
+line(271,249,369,249,ink,3)
+line(lx,ly,rx,ry,ink,4)
+dot(320,146,6,gold)
+line(lx,ly,lx-49,ly+80,muted,1)
+line(lx,ly,lx+49,ly+80,muted,1)
+line(rx,ry,rx-49,ry+80,muted,1)
+line(rx,ry,rx+49,ry+80,muted,1)
+box(lx-27,ly+80-lh,54,lh,red,0.55,3)
+box(rx-27,ry+80-rh,54,rh,aqua,0.65,3)
+arc(lx,ly+72,50,0.16,pi-0.16,ink,2)
+arc(rx,ry+72,50,0.16,pi-0.16,ink,2)
+mark(132,66,"−",red)
+mark(508,66,"Q/T",aqua)
+meter("热浴收热",q,2,"zJ",aqua)
+meter("熵变合计",gain-loss,3,"k_B",gold)

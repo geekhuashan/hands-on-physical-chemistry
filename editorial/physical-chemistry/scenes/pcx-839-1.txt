@@ -1,0 +1,30 @@
+往下掉的曲线怎么向上弯？
+缩短取样间距
+蓝线是1.00电子伏高差下的衰减支示意，入口波幅取1。两条金色切线都朝下，右边却更平。用右斜率减左斜率，再除以两点间距，结果为正。距离缩到0.04纳米时，这个比值就更接近中点的d²ψ/dx²。
+===画面===
+const decay=5.12
+const h=lerp(0.34,0.04,t)
+const left=0.23-h/2
+const right=0.23+h/2
+const a=exp(-decay*left)
+const b=exp(-decay*right)
+dash(70,74,565,74,faint,1)
+line(70,236,570,236,muted,2)
+line(70,236,70,52,muted,2)
+mark(68,34,"ψ",ink)
+mark(591,236,"x",ink)
+for(let i=0;i<64;i++){
+const u=i*0.01
+line(70+760*u,236-162*exp(-decay*u),70+760*(u+0.01),236-162*exp(-decay*(u+0.01)),blue,3)
+}
+dash(70+760*left,236-162*a,70+760*left,236,muted,1)
+dash(70+760*right,236-162*b,70+760*right,236,muted,1)
+line(70+760*(left-0.045),236-162*a*(1+decay*0.045),70+760*(left+0.045),236-162*a*(1-decay*0.045),gold,3)
+line(70+760*(right-0.045),236-162*b*(1+decay*0.045),70+760*(right+0.045),236-162*b*(1-decay*0.045),gold,3)
+dot(70+760*left,236-162*a,4,gold)
+dot(70+760*right,236-162*b,4,gold)
+line(70+760*left,253,70+760*right,253,muted,1)
+line(70+760*left,249,70+760*left,257,muted,1)
+line(70+760*right,249,70+760*right,257,muted,1)
+meter("取样间距",h,2,"nm",gold)
+meter("斜率差商",decay*(a-b)/h,2,"nm⁻²",blue)

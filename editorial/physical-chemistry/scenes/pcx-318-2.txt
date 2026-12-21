@@ -1,0 +1,35 @@
+两点靠近后怎么看斜率？
+缩小占据增量
+示意取 gᵢ＝100，蓝线画出这一能级对 ln Wᴮ 的近似贡献。金点从 nᵢ＝150 向蓝点的 100 靠拢，灰色横段和红色竖段同时缩短。竖段除以横段越来越接近蓝点处虚线的斜率。
+===画面===
+const n=100
+const g=100
+const h=lerp(50,1,t)
+const base=(n+g)*log(n+g)-n*log(n)-g*log(g)
+const at=n+h
+const gain=(at+g)*log(at+g)-at*log(at)-g*log(g)-base
+const x0=141
+const y0=218
+const x=x0+7*h
+const y=y0-4.4*gain
+arrow(67,255,591,255,muted,2)
+arrow(67,255,67,33,muted,2)
+mark(603,254,"nᵢ",muted)
+mark(43,36,"fᵢ",muted)
+dash(x0,y0,x0,255,muted,1)
+dash(67,y0,x0,y0,muted,1)
+dash(x0-48,y0+4.4*log(2)*48/7,x0+420,y0-4.4*log(2)*60,blue,1.5,0.55)
+for(let i=0;i<70;i++){
+const a=90+i
+const b=a+1
+const fa=(a+g)*log(a+g)-a*log(a)-g*log(g)-base
+const fb=(b+g)*log(b+g)-b*log(b)-g*log(g)-base
+line(x0+7*(a-n),y0-4.4*fa,x0+7*(b-n),y0-4.4*fb,blue,2)
+}
+line(x0,y0,x,y0,muted,2)
+line(x,y0,x,y,red,2)
+line(x0,y0,x,y,gold,2)
+dot(x0,y0,5,blue)
+ring(x,y,4,gold,2)
+meter("占据增量",h,1,"个",blue)
+meter("割线斜率",gain/h,3,"每粒",gold)

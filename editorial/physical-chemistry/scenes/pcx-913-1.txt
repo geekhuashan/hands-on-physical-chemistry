@@ -1,0 +1,32 @@
+薄片越薄，怎么算下降速度？
+切薄路径片
+取裸区10000计数。金线Δs从3.0纳米缩到0.6纳米，红线ΔI也跟着缩短。把红线所示的计数变化除以金线所示的路长，越切越薄就越接近灰虚线的斜率。信号在下降，所以斜率带负号。
+===画面===
+const ds=lerp(3,0.6,t)
+const s0=1.2
+const s1=s0+ds
+const x0=76+68*s0
+const x1=76+68*s1
+const y0=242-170*exp(-s0/3)
+const y1=242-170*exp(-s1/3)
+const dI=10000*(exp(-s1/3)-exp(-s0/3))
+arrow(76,242,588,242,muted,2)
+arrow(76,242,76,37,muted,2)
+dash(x0,y0,x0,242,faint,2)
+dash(x1,y1,x1,242,faint,2)
+dash(x0-43,y0-43*(242-y0)/204,x0+186,y0+186*(242-y0)/204,muted,2)
+for(let i=0;i<60;i++){
+const a=7.2*i/60
+const b=7.2*(i+1)/60
+line(76+68*a,242-170*exp(-a/3),76+68*b,242-170*exp(-b/3),blue,3)
+}
+line(x0,y0,x1,y0,gold,4)
+arrow(x1,y0,x1,y1,red,3)
+dot(x0,y0,5,blue)
+dot(x1,y1,5,red)
+mark(52,43,"I",ink)
+mark(586,267,"s",ink)
+mark((x0+x1)/2,105,"Δs",gold)
+mark(x1+28,(y0+y1)/2,"ΔI",red)
+meter("薄片路长",ds,1,"纳米",gold)
+meter("平均变化率",dI/ds,0,"计数/纳米",red)

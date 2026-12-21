@@ -1,0 +1,36 @@
+放走一个氢分子，为何要两个电子？
+推进脱附补位
+第一个电子转移时，蓝色吸附氢和青色氢离子形成H₂并开始离槽。随后电极再供给一个电子，紫色氢离子接受电子，补回同一位点。一轮生成一个氢分子并消耗两个电子，所以电流密度用2F乘产氢速率。
+===画面===
+const release=ease(t,0.25,0.52)
+const refill=ease(t,0.55,0.94)
+const first=ease(t,0,0.25)
+const second=ease(t,0.54,0.94)
+box(60,220,520,53,muted,0.20,7)
+line(62,220,302,220,ink,3)
+arc(320,220,18,0,pi,ink,3)
+line(338,220,578,220,ink,3)
+arrow(126,249,304,226,gold,2,0.45)
+arrow(513,249,336,226,gold,2,0.45)
+dash(464,94,331,188,violet,2,0.38)
+dash(305,184,204,87,muted,2,0.40)
+const outX=320-119*release
+const outY=201-112*release
+const incoming=ease(t,0,0.25)
+dot(outX,outY,11,blue)
+dot(lerp(394,337,incoming)-119*release,lerp(133,188,incoming)-112*release,11,aqua)
+dot(464-144*refill,94+107*refill,11,violet)
+dot(lerp(126,304,first),lerp(249,226,first),7,gold,1-ease(t,0.24,0.25))
+if(t>=0.54){
+dot(lerp(513,336,second),lerp(249,226,second),7,gold,1-ease(t,0.93,0.94))
+}
+mark(100,247,"e⁻",ink)
+mark(540,247,"e⁻",ink)
+if(t>=0.25){
+mark(outX-34,outY-12,"H₂",ink)
+if(t<0.94){
+mark(320,252,"*",ink)
+}
+}
+meter("已放氢分子",t<0.25?0:1,0,"个",blue)
+meter("已耗电子",t<0.25?0:t<0.94?1:2,0,"个",gold)

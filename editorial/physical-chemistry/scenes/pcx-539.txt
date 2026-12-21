@@ -1,0 +1,71 @@
+只添红珠，三色同格会多常见？
+红珠10颗/升
+红珠20颗/升
+盯住一格|红珠逐颗加入透明盒，蓝珠和黄珠数量固定，先用数密度乘小格体积估算各色入格概率。|P_i\simeq n_i\delta V
+三色同格|三色珠子聚进胶带小格，示范同一张照片要满足的条件，位置独立时把三项入格概率相乘。|P_{ABC}\simeq n_An_Bn_C(\delta V)^3
+读出机会|沿右侧斜线读琥珀点，红珠密度加倍时同格机会也约加倍，六张变十二张都按每百万张估计。|10^6P_{ABC}\simeq0.6n_A
+假设一升盒内粒子独立均匀分布，千分之一升小格放大示意，三珠聚拢演示同格条件，读数六代表每百万张约六张同格。
+透明珠盒
+三色同格概率
+逐颗添红珠
+===画面===
+const limit=k===0?10:20, n=min(limit,2+floor((limit-2)*t+0.000001)), chance=0.6*n;
+const gx=157, gy=152, pull=ease(t,0.25,0.91), px=377+10.4*n, py=246-13*chance;
+box(24,33,266,234,faint,0.16,22);
+frame(24,33,266,234,muted,2,1,22);
+box(35,47,244,204,blue,0.08,13);
+frame(35,47,244,204,muted,1.5,0.65,13);
+line(45,258,269,258,ink,1,0.18);
+line(46,41,267,41,ink,1,0.26);
+for(let i=0;i<11;i++){
+const tx=47+22*i;
+line(tx,49,tx,49+(i%5===0?8:4),muted,1,0.65);
+}
+box(138,133,38,38,gold,0.09+0.12*pull,3);
+frame(138,133,38,38,gold,2.5,0.9,3);
+frame(142,137,30,30,gold,1,0.32,2);
+for(let i=0;i<70;i++){
+const hue=i<20?red:i<40?blue:gold;
+const visible=i<20?i<n:true;
+const slot=(i*23+11)%70;
+const bx=53+23*(slot%10), by=70+26*floor(slot/10);
+const phase=0.87*i+6.5*t, dx=bx+3*sin(phase), dy=by+3*cos(phase*1.3);
+const near=abs(dx-gx)<27&&abs(dy-gy)<25, xx=near?(dx<gx?129:185):dx;
+const demo=i===0||i===20||i===40;
+if(visible){
+if(demo){
+const ax=i===0?85:i===20?229:157, ay=i===40?226:101;
+const ex=i===0?149:i===20?165:157, ey=i===40?160:146;
+const mx=lerp(ax,ex,pull), my=lerp(ay,ey,pull);
+dash(ax,ay,ex,ey,hue,1.25,0.37*pull);
+ring(mx,my,8,hue,1.2,0.38);
+dot(mx,my,5.8,hue);
+dot(mx-1.7,my-1.9,1.6,ink,0.65);
+} else {
+dot(xx,dy,5,hue,0.83);
+dot(xx-1.4,dy-1.6,1.25,ink,0.48);
+}
+}
+}
+for(let i=1;i<5;i++){
+const gyGrid=246-39*i, gxGrid=377+52*i;
+line(377,gyGrid,600,gyGrid,faint,1,0.52);
+line(gxGrid,246,gxGrid,76,faint,1,0.42);
+}
+arrow(377,246,607,246,muted,1.8);
+arrow(377,246,377,62,muted,1.8);
+mark(416,67,"10^6P",ink);
+mark(590,268,"n_A",ink);
+line(377,246,595.4,82.2,blue,2,0.55);
+dash(481,246,481,168,muted,1,0.48);
+dash(585,246,585,90,muted,1,0.48);
+ring(481,168,5,blue,1.6,0.85);
+ring(585,90,5,blue,1.6,0.85);
+line(397.8,230.4,px,py,aqua,3);
+dot(397.8,230.4,3.5,aqua);
+dash(px,246,px,py,gold,1.4,0.8);
+dash(377,py,px,py,gold,1.4,0.8);
+ring(px,py,10,gold,1.4,0.48);
+dot(px,py,5.5,gold);
+meter("红珠密度",n,0,"颗/升",red);
+meter("同格照数",chance,1,"张/百万",gold);

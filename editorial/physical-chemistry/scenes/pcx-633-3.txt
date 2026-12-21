@@ -1,0 +1,29 @@
+减完后为什么还是负的？
+升高壶温
+紫段与蓝框的长度分别表示高层每态人数n₂和低层每态人数n₁，红段表示两者的差距。到600 K，两者分别约为140和280，每行净差约为负140。三行净差相加再乘正的B₂₁，结果仍为负。
+===画面===
+const T=300+300*t
+const f=exp(-416/T)
+const a=700/(1+3*f)
+const b=a*f
+const xa=160+.95*a
+const xb=160+.95*b
+const d=b-a
+mark(88,150,"g₂",violet)
+line(121,71,121,229,violet,2)
+line(121,71,139,71,violet,2)
+line(121,229,139,229,violet,2)
+dash(xb,46,xb,247,violet,1.5,.55)
+dash(xa,53,xa,254,blue,1.5,.55)
+for(let i=0;i<3;i++){
+const y=84+66*i
+box(160,y-13,xb-160,26,violet,.36,3)
+box(xb,y-13,xa-xb,26,red,.16,0)
+frame(160,y-13,xa-160,26,blue,2,3)
+line(xb,y-13,xb,y+13,violet,2)
+arrow(xa-8,y,xb+8,y,red,2)
+}
+mark(xb,27,"n₂",violet)
+mark(xa,273,"n₁",blue)
+meter("模型温度",T,0,"K",gold)
+meter("每态净差",d,0,"个",red)

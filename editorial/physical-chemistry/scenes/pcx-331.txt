@@ -1,0 +1,71 @@
+水多一倍，能量起伏会缩小吗？
+水量100克
+水量200克
+水浴中的杯|蓝色水杯始终浸在同温水浴里，滑条依次扫过可能的能量偏差，金点标出当前状态。|T=300\,\mathrm K
+偏差平方|左侧金点离中央越远，右侧曲线上的金点越靠尾部，把当前能量偏差平方就得到右侧读数。|\Delta E=E-U,\quad(\Delta E)^2
+起伏尺度|曲线宽度给出标准差，切换到两倍水量后宽度增大，热容乘温度平方再乘常数即可算出方差。|\sigma_E=\sqrt{k_{\mathrm B}T^2C_V}
+假设水固定体积且只与三百开尔文热库换热，一百克水的标准差约二十三纳焦，曲线为高斯近似，扫描示意可能状态。
+同温水浴
+能量偏差分布
+扫过能量偏差
+===画面===
+const u=ease(t,0,0.9), mass=100*(1+k), cv=4.1*mass;
+const sigma=sqrt(1.38e-23*300*300*cv)*1e9, delta=lerp(-3,3,u)*sigma;
+const gx=484+delta*1.22, gy=246-160*exp(-delta*delta/(2*sigma*sigma))/sqrt(1+k);
+const lx=157+delta*0.9, level=134-26*k;
+box(22,34,270,219,faint,0.35,16);
+box(31,119,252,122,blue,0.16,10);
+line(32,119,282,119,aqua,2,0.6);
+frame(25,63,264,184,muted,3,1,13);
+line(39,72,39,231,muted,1,0.65);
+for(let i=0;i<8;i++){
+line(39,85+i*19,47,85+i*19,muted,1,0.7);
+}
+box(89,level,136,229-level,blue,0.68,7);
+line(91,level,223,level,aqua,3);
+line(86,72,86,230,ink,3);
+line(228,72,228,230,ink,3);
+line(86,230,228,230,ink,3);
+line(81,72,94,72,ink,3);
+line(220,72,233,72,ink,3);
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5), row=floor(i/5), px=102+col*27+3*sin(i*2+u*5), py=level+15+row*(214-level)/4+3*cos(i+u*5);
+dot(px,py,3,aqua,0.75);
+}
+line(55,53,259,53,muted,2);
+line(55,48,55,58,muted,2);
+line(259,48,259,58,muted,2);
+dash(157,37,157,67,muted,1);
+line(157,53,lx,53,gold,4);
+dot(lx,53,6,gold);
+mark(266,40,"ΔE",ink);
+arrow(59,169,77,169,aqua,2,0.7);
+arrow(238,195,259,195,aqua,2,0.7);
+ring(157,178,29,ink,2,0.7);
+line(157,178,157+23*sin(delta/(3*sigma)*1.15),178-23*cos(delta/(3*sigma)*1.15),gold,3);
+dot(157,178,4,gold);
+line(353,246,613,246,muted,2);
+line(484,259,484,37,muted,2);
+mark(602,269,"ΔE",ink);
+mark(467,38,"p",ink);
+for(let i=0;i<60;i++){
+const a=-3*sigma*1.22+i*6*sigma*1.22/60, b=a+6*sigma*1.22/60, ya=246-160*exp(-pow(a/1.22,2)/(2*sigma*sigma))/sqrt(1+k), yb=246-160*exp(-pow(b/1.22,2)/(2*sigma*sigma))/sqrt(1+k);
+line(484+a,ya,484+b,yb,blue,3);
+}
+for(let i=0;i<60;i++){
+const z=-3*sigma+i*6*sigma/60, sx=484+1.22*z, sy=246-160*exp(-z*z/(2*sigma*sigma))/sqrt(1+k);
+if(z<=delta){
+line(sx,245,sx,sy,aqua,2,0.16);
+}
+}
+dash(484-1.22*sigma,246,484-1.22*sigma,246-160*exp(-0.5)/sqrt(1+k),muted,1);
+dash(484+1.22*sigma,246,484+1.22*sigma,246-160*exp(-0.5)/sqrt(1+k),muted,1);
+line(484-1.22*sigma,230,484+1.22*sigma,230,violet,3);
+dot(484-1.22*sigma,230,3,violet);
+dot(484+1.22*sigma,230,3,violet);
+dash(gx,246,gx,gy,gold,2);
+dash(484,gy,gx,gy,gold,1,0.6);
+dot(gx,gy,6,gold);
+ring(gx,gy,10,gold,1,0.35);
+meter("能量偏差",delta,1,"nJ",gold);
+meter("偏差平方",delta*delta,0,"nJ²",violet);

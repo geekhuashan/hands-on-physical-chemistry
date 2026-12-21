@@ -1,0 +1,29 @@
+两种化学势怎么抵消？
+增大配比步长
+示意取甘油份额0.25，用起点的斜率估算小步变化。紫块的dμᵦ朝上，高度是蓝块的三倍，宽度xᵦ却只有蓝块的三分之一。两块面积一样，符号相反，加起来刚好为零。
+===画面===
+const dx = 0.004+0.016*t
+const dA = -7000*dx/3
+const dB = 7000*dx
+const hA = -0.85*dA
+const hB = 0.85*dB
+const y0 = 161
+const split = 419
+dash(66,y0,561,y0,muted,1)
+box(95,y0,324,hA,blue,0.25)
+box(split,y0-hB,108,hB,violet,0.27)
+frame(95,y0,324,hA,blue,2)
+frame(split,y0-hB,108,hB,violet,2)
+arrow(257,y0,257,y0-hA*(-1),red,2)
+arrow(473,y0,473,y0-hB,violet,2)
+mark(72,199,"dμₐ",red)
+mark(568,104,"dμᵦ",violet)
+line(95,246,419,246,blue,2)
+line(419,246,527,246,violet,2)
+line(95,241,95,251,blue,2)
+line(419,241,419,251,muted,2)
+line(527,241,527,251,violet,2)
+mark(257,270,"xₐ",blue)
+mark(473,270,"xᵦ",violet)
+meter("水加权项",0.75*dA,1,"J/mol",blue)
+meter("甘油加权项",0.25*dB,1,"J/mol",violet)

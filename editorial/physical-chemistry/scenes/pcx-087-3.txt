@@ -1,0 +1,32 @@
+为什么整块能量只除一次？
+把权重除以Z
+固定在300 K，紫片的高度是E₁，宽度起初是高态权重，面积就是两者的乘积。低态高度为零，只剩青绿底边。把两段宽度都除以同一个Z，紫片高度不动，面积也只需除一次，最后约为0.957仄焦。
+===画面===
+const w = exp(-2.87e-21/(1.38e-23*300))
+const z = 1+w
+const d = lerp(1,z,t)
+const x0 = 75
+const x1 = x0+300/d
+const x2 = x0+300*z/d
+const g1 = x0+300
+const g2 = x0+300*z
+line(x0,204,g2,204,faint,3)
+dash(g1,87,g2,87,muted,2)
+dash(g1,87,g1,204,muted,2)
+dash(g2,87,g2,204,muted,2)
+box(x1,87,x2-x1,117,violet,0.26)
+frame(x1,87,x2-x1,117,violet,2)
+line(x0,204,x1,204,aqua,6)
+line(x0,196,x0,212,ink,2)
+line(x1,198,x1,214,violet,2)
+line(x2,198,x2,214,violet,2)
+line(552,87,552,204,muted,2)
+line(545,87,559,87,muted,2)
+line(545,204,559,204,muted,2)
+mark(582,146,"E₁",ink)
+mark(43,204,"E₀",aqua)
+line(x0,249,x2,249,gold,2)
+line(x0,243,x0,255,gold,2)
+line(x2,243,x2,255,gold,2)
+meter("当前除数",d,3,"1",blue)
+meter("紫片能量",2.87*w/d,3,"zJ",violet)

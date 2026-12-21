@@ -1,0 +1,26 @@
+转动差额把谱线推向哪边？
+减小转动常数
+两支都从J＝1出发。青箭头对应J′＝0，括号里是0减2，谱线从2100往左退2B。紫箭头对应J′＝2，括号里是6减2，谱线往右进4B。B减半，两支到灰虚线的距离都减半。
+===画面===
+const B=2-t
+const origin=270
+const p=origin-36*2*B
+const r=origin+36*4*B
+arrow(44,213,611,213,muted,2)
+mark(602,244,"ν̃",ink)
+dash(origin,57,origin,224,muted,2)
+mark(origin,251,"ν̃₀",ink)
+line(p,145,p,213,aqua,5)
+line(r,145,r,213,violet,5)
+line(p,208,p,220,aqua,2)
+line(r,208,r,220,violet,2)
+dash(p,101,p,140,aqua,1)
+dash(r,101,r,140,violet,1)
+arrow(origin-3,101,p+3,101,aqua,3)
+arrow(origin+3,101,r-3,101,violet,3)
+mark(p,65,"P",ink)
+mark(r,65,"R",ink)
+mark((origin+p)/2,132,"−",red)
+mark((origin+r)/2,132,"+",violet)
+meter("左线波数",2100-2*B,1,"cm⁻¹",aqua)
+meter("右线波数",2100+4*B,1,"cm⁻¹",violet)

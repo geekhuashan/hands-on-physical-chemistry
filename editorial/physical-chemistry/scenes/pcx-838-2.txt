@@ -1,0 +1,34 @@
+能量为什么要开平方根？
+改变方阵边长
+每个蓝格代表同样多的能量，两条金色标尺各跨n格。半波数从2增到4，方阵从4格增到16格，能量变成四倍。倒查时，先用总能量除以每格的能量得到格数，再开正平方根找回边长n。
+===画面===
+const n=2+min(2,floor(3*t))
+const h=6.626e-34
+const m=0.0027
+const L=1
+const E=n*n*h*h/(8*m*L*L)
+const cell=29
+const side=n*cell
+const x=320-side/2
+const y=133-side/2
+for(let i=0;i<6;i++){
+for(let j=0;j<6;j++){
+if(i<n){
+if(j<n){
+box(x+i*cell+1,y+j*cell+1,cell-2,cell-2,blue,0.24,2)
+}
+}
+}
+}
+frame(x,y,side,side,blue,2)
+line(x,y+side+17,x+side,y+side+17,gold,3)
+line(x,y+side+11,x,y+side+23,gold,2)
+line(x+side,y+side+11,x+side,y+side+23,gold,2)
+line(x-17,y,x-17,y+side,gold,3)
+line(x-23,y,x-11,y,gold,2)
+line(x-23,y+side,x-11,y+side,gold,2)
+mark(320,y+side+43,"n",ink)
+mark(x-42,133,"n",ink)
+mark(x+side+38,133,"n²",blue)
+meter("半波段数",n,0,"段",gold)
+meter("本级能量",E/1e-64,2,"×10⁻⁶⁴ J",blue)

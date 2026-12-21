@@ -1,0 +1,42 @@
+浓侧什么时候成了下坡？
+抬高浓侧电势
+温度为298开尔文，两侧钠浓度之比为1比10。蓝色台阶表示浓度代价，ΔE标出每摩尔电能变化zFΔφ。当电势差为负100毫伏时，红色台阶下降得比蓝色台阶上升得多，终点低于虚线，运输自由能为负。
+===画面===
+const phi=-0.1+0.15*t
+const chemical=8.314*298*log(10)/1000
+const electrical=96485*phi/1000
+const total=chemical+electrical
+const base=113
+const step=base-7*chemical
+const end=base-7*total
+dash(98,base,567,base,muted,1.5,0.62)
+line(145,base,275,base,blue,2)
+arrow(275,base,275,step,blue,3)
+line(275,step,435,step,blue,2)
+if(abs(electrical)>0.55){
+arrow(435,step,435,end,electrical<0?red:gold,3)
+} else {
+line(435,step,435,end,electrical<0?red:gold,3)
+}
+line(435,end,505,end,electrical<0?red:gold,2)
+dot(505,end,5,ink)
+mark(468,step-17,"ΔE",electrical<0?red:gold)
+mark(540,end,"ΔG",ink)
+box(102,178,436,72,aqua,0.11,8)
+box(323,178,215,72,blue,0.16,8)
+frame(102,178,436,72,muted,2,0.85,8)
+line(316,178,316,250,ink,2)
+line(324,178,324,250,ink,2)
+dot(154,198,4,blue)
+dot(192,230,4,blue)
+dot(251,202,4,blue)
+for(let i=0;i<30;i++){
+const row=floor(i/10)
+const col=i-10*row
+dot(340+19*col+4*row,191+22*row+2*sin(i*2.1),3.5,blue,0.86)
+}
+arrow(292,214,334,214,gold,2.5)
+mark(208,270,"c₁",blue)
+mark(429,270,"c₂",blue)
+meter("电势差",1000*phi,1,"mV",gold)
+meter("运输自由能",total,2,"kJ/mol",blue)

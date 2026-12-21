@@ -1,0 +1,29 @@
+多等一会儿，交点往哪走？
+延长观察时间
+蓝线画出20纳米颗粒的能垒与热能之比H。观察时间从1秒延长到1万秒，它与尝试时间之比的自然对数增大，紫线升高。金色交点沿蓝线左移，阻塞温度从约559开尔文降到387开尔文。
+===画面===
+const obs=pow(10,4*t)
+const L=log(obs/pow(10,-9))
+const C=16000/1.38
+const TB=C/L
+const x=62+1.22*(TB-200)
+const y=250-3.5*L
+arrow(62,250,608,250,muted,2)
+arrow(62,250,62,35,muted,2)
+dash(62,180,574,180,faint,1)
+dash(306,45,306,250,faint,1)
+for(let i=0;i<42;i++){
+const A=200+10*i
+const B=A+10
+line(62+1.22*(A-200),250-3.5*C/A,62+1.22*(B-200),250-3.5*C/B,blue,3)
+}
+line(62,y,575,y,violet,2)
+dash(x,y,x,250,gold,2)
+dot(x,y,12,gold,0.25)
+dot(x,y,6,gold)
+mark(35,51,"H",blue)
+mark(592,y,"ln",violet)
+mark(x,272,"Tᵦ",gold)
+mark(594,272,"T",muted)
+meter("观察时间",obs,obs<10?1:0,"s",violet)
+meter("阻塞温度",TB,0,"K",gold)

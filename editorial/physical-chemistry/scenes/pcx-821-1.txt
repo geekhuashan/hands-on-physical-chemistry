@@ -1,0 +1,30 @@
+振得更快，每颗就更有劲吗？
+提高振荡频率
+蓝色波纹示意光的振荡，两条灰虚线夹住同一段时间。频率ν加倍，里面的波峰也加倍。下方金色波包仍代表一次交换，读数中的Eγ从3.98升到7.95，单位都是10⁻¹⁹焦耳，因为乘数h始终相同。
+===画面===
+const nu=6e14*(1+t);
+const energy=6.626e-34*nu;
+const cycles=3*(1+t);
+dash(90,60,90,166,muted,1);
+dash(550,60,550,166,muted,1);
+line(90,114,550,114,faint,1);
+for(let i=0;i<100;i++){
+const u=i/100;
+const v=(i+1)/100;
+line(90+460*u,114-32*sin(2*pi*cycles*u),90+460*v,114-32*sin(2*pi*cycles*v),blue,3);
+}
+line(90,46,550,46,muted,1);
+line(90,40,90,52,muted,1);
+line(550,40,550,52,muted,1);
+mark(320,33,"Δt",ink);
+mark(588,113,"ν",blue);
+const radius=30+12*t;
+oval(320,223,70,26,faint,0.5);
+for(let i=0;i<40;i++){
+const u=i/40;
+const v=(i+1)/40;
+line(250+140*u,223-radius*sin(8*pi*u)*sin(pi*u),250+140*v,223-radius*sin(8*pi*v)*sin(pi*v),gold,2);
+}
+mark(430,223,"Eγ",gold);
+meter("频率",nu/1e15,2,"10¹⁵ Hz",blue);
+meter("光子能量",energy/1e-19,2,"10⁻¹⁹ J",gold);

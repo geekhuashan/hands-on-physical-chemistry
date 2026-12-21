@@ -1,0 +1,33 @@
+膜厚翻倍，坡度怎么变？
+加厚袋膜
+左侧蓝点的高度是Kc_o，右侧金点的高度是Kc_i，两端浓度固定。红箭头标出内端减外端，始终是−2。把金点沿底边推远，L从50微米变到100微米，同一个负浓度差除以两倍的厚度，斜率大小就减半。
+===画面===
+const L=50+50*t
+const co=8
+const ci=0
+const K=0.25
+const dc=K*(ci-co)
+const slope=dc/(L*0.000001)
+const left=112
+const right=left+4.2*L
+const top=200-59*K*co
+const bottom=200-59*K*ci
+box(left,top,right-left,bottom-top,blue,0.08)
+arrow(left,bottom,580,bottom,muted,2)
+arrow(left,bottom,left,47,muted,2)
+dash(left,top,right,top,faint,2)
+line(left,top,right,bottom,blue,3)
+arrow(right,top,right,bottom-8,red,3)
+dot(left,top,5,blue)
+dot(right,bottom,6,gold)
+line(left,bottom+12,left,242,muted,1)
+line(right,bottom+12,right,242,muted,1)
+line(left,235,right,235,muted,2)
+mark((left+right)/2,256,"L",ink)
+mark(71,top,"Kcₒ",blue)
+mark(right+37,bottom+34,"Kcᵢ",ink)
+mark(right+39,(top+bottom)/2,"Δcₘ",red)
+mark(78,47,"cₘ",ink)
+mark(597,bottom,"z",ink)
+meter("膜厚",L,1,"μm",gold)
+meter("浓度斜率",slope/10000,2,"×10⁴ mol/m⁴",blue)

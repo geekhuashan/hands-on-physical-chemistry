@@ -1,0 +1,39 @@
+电流多一点，电压多爬哪一截？
+缩短电流间隔
+以工作点为增量零点，右端越靠近它，青色割线越贴近界面切线。同一电流增量下，金线比青线多升的红段ΔVᵣ等于电阻乘以电流增量。缩到1毫安时，红段仍有10毫伏，两者相除得10欧。
+===画面===
+const di = 4 - 3*t
+const ox = 215
+const oy = 197
+const x = ox + 74*di
+const dw = 5*di + 0.3*di*di
+const dr = 10*di
+const yw = oy - 2*dw
+const yu = oy - 2*(dw+dr)
+const labelX = x + lerp(51,85,t)
+const labelI = (labelX-ox)/74
+const labelY = oy - 2*(10*labelI+0.3*labelI*labelI)
+arrow(63,oy,593,oy,muted,2)
+arrow(ox,267,ox,34,muted,2)
+dash(64,oy-100,581,oy-100,faint,1)
+dash(ox+74,48,ox+74,255,faint,1)
+dash(76,oy+18.8,572,oy-48.25,muted,1)
+for(let i=0;i<40;i++){
+const a = -1.88 + 0.167625*i
+const b = a + 0.167625
+line(ox+74*a,oy-2*(5*a+0.3*a*a),ox+74*b,oy-2*(5*b+0.3*b*b),aqua,2,0.65)
+line(ox+74*a,oy-2*(15*a+0.3*a*a),ox+74*b,oy-2*(15*b+0.3*b*b),gold,2,0.65)
+}
+line(ox,oy,x,yw,aqua,3)
+line(ox,oy,x,yu,gold,3)
+dash(x,yw,x,oy+40,muted,1)
+line(x,yw,x,yu,red,4)
+arrow(ox,oy+40,x,oy+40,blue,2)
+dot(ox,oy,4,ink)
+dot(x,yw,5,aqua)
+dot(x,yu,5,gold)
+mark(170,43,"ΔV",muted)
+mark(591,222,"ΔI",muted)
+mark(labelX,labelY,"ΔVᵣ",red)
+meter("电流增量",di,2,"mA",blue)
+meter("液路增压",dr,1,"mV",red)

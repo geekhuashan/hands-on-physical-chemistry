@@ -1,0 +1,37 @@
+融掉两份冰要吸多少热？
+推进融化
+示意图把一克冰分成四个等质量小格。每多一格从蓝冰变成青色融水，融化的摩尔数 n 就多四分之一克所含的量，吸热 Q 也多约八十三焦耳。每摩尔都需要同样多的热，所以用 n 乘摩尔熔化焓。
+===画面===
+const m=0.25+0.75*t
+const n=m/18.0
+const q=n*6010
+const x=112+416*m
+frame(98,83,444,105,muted,2,1,9)
+for(let i=0;i<4;i++){
+const left=112+104*i
+const w=104*clip(4*m-i)
+box(left,98,104,74,blue,0.19)
+box(left,98,w,74,aqua,0.28)
+line(left+2,166,left+102,166,blue,1,0.38)
+if(w>7){
+line(left+3,125,left+w-3,125,aqua,2,0.92)
+line(left+4,134,left+w-4,134,aqua,1,0.49)
+}
+line(left,98,left,172,muted,1,0.55)
+}
+line(528,98,528,172,muted,1,0.55)
+line(x,98,x,172,aqua,3)
+line(112,73,x,73,aqua,2)
+line(112,68,112,78,aqua,2)
+line(x,68,x,78,aqua,2)
+mark((112+x)/2,50,"n",ink)
+box(109,222,x-109,9,gold,0.47,4)
+for(let i=0;i<4;i++){
+const opacity=clip(4*m-i)
+if(opacity>0){
+arrow(164+104*i,213,164+104*i,193,gold,2,opacity)
+}
+}
+mark(78,226,"Q",ink)
+meter("融化量",n,4,"mol",blue)
+meter("吸热",q,1,"J",gold)

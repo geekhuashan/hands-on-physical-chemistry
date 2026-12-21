@@ -1,0 +1,42 @@
+除以Q，怎么就成平均压力？
+移动两态活塞
+基态能量和压力均为零，激发态能量与体积的平方成反比。蓝箭头表示激发态压力，金色扇区表示其权重除以Q所得的概率。体积增大时，这个概率升高，激发态压力下降，两者相乘得到右侧的平均压力。
+===画面===
+const v=1+t;
+const energy=1/(v*v);
+const weight=exp(-energy);
+const probability=weight/(1+weight);
+const statePressure=2/(v*v*v);
+const pressure=probability*statePressure;
+const piston=65+70*v;
+line(65,55,250,55,muted,2);
+line(65,110,250,110,muted,2);
+line(65,55,65,110,muted,2);
+line(piston,55,piston,110,blue,6);
+line(65,170,250,170,muted,2);
+line(65,225,250,225,muted,2);
+line(65,170,65,225,muted,2);
+line(piston,170,piston,225,blue,6);
+for(let i=0;i<50;i++){
+const u=i/50;
+const w=(i+1)/50;
+line(68+(piston-71)*u,197-17*sin(pi*u),68+(piston-71)*w,197-17*sin(pi*w),blue,3);
+}
+arrow(piston+5,197,piston+5+48*statePressure,197,blue,3);
+for(let i=0;i<60;i++){
+const angle=-pi/2+2*pi*(i+0.5)/60;
+const color=(i+0.5)/60<probability?gold:faint;
+line(330,140,330+39*cos(angle),140+39*sin(angle),color,5);
+}
+ring(330,140,41,muted,2);
+arrow(385,140,415,140,muted,2);
+frame(430,95,100,90,muted,2,1,4);
+line(510,98,510,182,gold,6);
+arrow(514,140,514+100*pressure,140,gold,4);
+mark(153,34,"E₀",muted);
+mark(150,251,"E₁",blue);
+mark(285,222,"π₁",blue);
+mark(330,77,"P₁",gold);
+mark(558,107,"p",gold);
+meter("激发态概率",100*probability,1,"%",gold)
+meter("平均压力",pressure,3,"Pa",gold)

@@ -1,0 +1,32 @@
+开根号怎么提出2cₛ？
+改变外盐
+两只直角三角形形状相同。蓝底原长2cₛ，右图把它除以2cₛ变成1，金边和青绿竖边也跟着除。外盐从100升到200毫摩尔每升时，右图的竖边减半。用两条直角边的平方和开根求出右图金边，再乘回2cₛ，就得左图金边。
+===画面===
+const cs=100+100*t
+const base=2*cs
+const ratio=10/base
+const total=sqrt(base*base+100)
+const left=42
+const joint=left+0.83*base
+const bottom=158
+const start=437
+const unit=149
+const end=start+unit
+const high=bottom-unit*ratio
+line(left,bottom,joint,bottom,blue,4)
+line(joint,bottom,joint,bottom-8.3,aqua,4)
+line(left,bottom,joint,bottom-8.3,gold,2)
+line(start,bottom,end,bottom,blue,4)
+line(end,bottom,end,high,aqua,4)
+line(start,bottom,end,high,gold,2)
+dot(joint,bottom-8.3,3,gold)
+dot(end,high,3,gold)
+dash(joint,bottom-8.3,joint,110,muted,1)
+dash(end,high,end,110,muted,1)
+mark(joint,90,"C𝒇",aqua)
+mark(end,90,"√x",aqua)
+mark((left+joint)/2,190,"2cₛ",blue)
+mark((start+end)/2,190,"1",blue)
+arrow(371,210,425,210,muted,2)
+meter("原图斜边",total,3,"mol/m³",gold)
+meter("根内小量",ratio*ratio,6,"1",aqua)

@@ -1,0 +1,36 @@
+角宽翻倍，十次多过几次？
+加倍放行角宽
+假设宽口基准每次都过，圆内青色扇区就是当前可过的角度。四段角宽一起加倍，熵差从−11.53变到约−5.77 J/(mol·K)，指数给出的k₂/k₁从约0.25升至0.50，十次平均从2.5次增到5次。
+===画面===
+const R=8.314;
+const ds=-11.53+R*log(1+t);
+const q=exp(ds/R);
+const cx=320;
+const cy=150;
+const radius=112;
+const half=pi*q/4;
+ring(cx,cy,radius,faint,2);
+for(let i=0;i<80;i++){
+const a=2*pi*(i+0.5)/80;
+const local=a-pi/2*floor((a+pi/4)/(pi/2));
+if(abs(local)<half){
+line(cx,cy,cx+109*cos(a),cy+109*sin(a),aqua,7,0.28);
+}
+}
+for(let i=0;i<4;i++){
+const a=i*pi/2;
+arc(cx,cy,radius,a-half,a+half,aqua,7);
+line(cx,cy,cx+radius*cos(a-half),cy+radius*sin(a-half),aqua,2);
+line(cx,cy,cx+radius*cos(a+half),cy+radius*sin(a+half),aqua,2);
+const old=pi*exp(-11.53/R)/4;
+dash(cx,cy,cx+radius*cos(a-old),cy+radius*sin(a-old),muted,1);
+dash(cx,cy,cx+radius*cos(a+old),cy+radius*sin(a+old),muted,1);
+}
+const angle=2*pi*t+pi/8;
+line(cx,cy,cx+94*cos(angle),cy+94*sin(angle),gold,4);
+dot(cx+94*cos(angle),cy+94*sin(angle),6,gold);
+dot(cx,cy,7,ink);
+mark(160,150,"2π",muted);
+mark(485,150,"k₂/k₁",aqua);
+meter("速率比",q,2,"",aqua);
+meter("十次平均",10*q,2,"次",gold);

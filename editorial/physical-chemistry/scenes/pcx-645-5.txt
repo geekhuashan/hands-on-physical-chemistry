@@ -1,0 +1,44 @@
+双扣为什么要记两份？
+增加游离配体
+三个浅框示意同一溶液里的配体去向。青绿片表示游离配体，蓝圆旁一片、紫圆旁两片表示已结合的配体，不画化学键。各框内的图样数量随该类浓度相对于滑条终点的比例分档增加，读数按平衡式连续计算。到滑条终点时，单扣贡献0.0333、双扣贡献0.0667毫摩尔每升，加上游离的1.00，总量就是1.10毫摩尔每升。
+===画面===
+const u=0.1+0.9*t;
+const d=1+u+u*u;
+const single=0.1*u/d;
+const twice=0.2*u*u/d;
+const bound=single+twice;
+const total=u+bound;
+const freeCount=ceil(12*u);
+const singleCount=ceil(90*single);
+const doubleCount=ceil(45*twice);
+frame(42,73,168,155,aqua,2,1,16);
+frame(234,73,154,155,blue,2,1,16);
+frame(412,73,184,155,violet,2,1,16);
+for(let i=0;i<12;i++){
+if(i<freeCount){
+const x=70+37*(i%4);
+const y=105+44*floor(i/4);
+frame(x-6,y-6,12,12,aqua,2,0.45+0.55*u,3);
+}
+}
+for(let i=0;i<3;i++){
+const y=107+43*i;
+if(i<singleCount){
+dot(294,y,12,blue);
+frame(313,y-6,12,12,aqua,2,1,3);
+}
+if(i<doubleCount){
+dot(501,y,12,violet);
+frame(476,y-6,12,12,aqua,2,1,3);
+frame(514,y-6,12,12,aqua,2,1,3);
+}
+}
+line(62,244,576,244,muted,2);
+line(62,237,62,244,muted,2);
+line(576,237,576,244,muted,2);
+mark(125,46,"L",aqua);
+mark(311,46,"ML",blue);
+mark(504,46,"ML₂",violet);
+mark(319,263,"cLT",ink);
+meter("结合配体",bound,4,"毫摩尔/升",violet);
+meter("配体总量",total,2,"毫摩尔/升",aqua);

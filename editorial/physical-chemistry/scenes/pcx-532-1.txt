@@ -1,0 +1,28 @@
+蓝粒子变青绿，总数会变吗？
+把蓝变青绿
+蓝点是A，青绿点是B。示意里同一个密封槽放了20颗粒子。拖到一半，8颗换成青绿，蓝色就剩12颗。每次都是a少一份、b多一份，槽的体积也固定，所以两种浓度加起来始终是cₜ。
+===画面===
+const converted=floor(16*t)
+frame(77,72,486,156,muted,2,1,22)
+line(92,85,548,85,faint,1)
+line(92,215,548,215,faint,1)
+line(77,119,64,119,muted,3)
+line(77,181,64,181,muted,3)
+line(563,119,576,119,muted,3)
+line(563,181,576,181,muted,3)
+for(let i=0;i<20;i++){
+const row=floor(i/10)
+const col=i-10*row
+const x=113+46*col
+const y=125+53*row
+const color=i<converted?aqua:blue
+dot(x,y,13,color,0.17)
+ring(x,y,11,color,2)
+dot(x-3,y-3,4,color)
+}
+const cursor=101+438*t
+arrow(101,259,cursor+1,259,gold,3)
+mark(110,45,"A",blue)
+mark(530,45,"B",aqua)
+meter("蓝粒子",20-converted,0,"颗",blue)
+meter("青绿粒子",converted,0,"颗",aqua)

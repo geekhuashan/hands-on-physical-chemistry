@@ -1,0 +1,33 @@
+为什么人越多，净增越慢？
+推移计时
+蓝管每秒补入600个粒子，平均停留时间为2秒。青色液面越高，粒子数Nᵢ越多，红色出流就越粗。到第2秒，流出约379个每秒，净增约221个每秒。
+===画面===
+const elapsed=6*t
+const population=1200*(1-exp(-elapsed/2))
+const outflow=population/2
+const depth=86*population/1200
+const jet=outflow/600
+line(65,99,255,99,faint,23)
+line(65,99,255,99,blue,10)
+arrow(151,99,218,99,blue,10)
+line(255,99,255,154,blue,10)
+arrow(255,114,255,154,blue,8)
+box(218,241-depth,204,depth,aqua,0.28)
+if(depth>0){
+line(218,241-depth,422,241-depth,aqua,3)
+}
+line(216,155,216,243,ink,3)
+line(216,243,424,243,ink,3)
+line(424,155,424,219,ink,3)
+line(424,219,459,219,ink,3)
+line(424,243,459,243,ink,3)
+line(459,231,573,231,faint,3)
+if(jet>0){
+arrow(436,231,573,231,red,12*jet)
+}
+mark(113,66,"Jᵢ",blue)
+mark(320,82,"Nᵢ",aqua)
+dash(320,101,320,153,muted,1)
+mark(490,185,"τᵢ",ink)
+meter("每秒流出",outflow,0,"个/秒",red)
+meter("每秒净增",600-outflow,0,"个/秒",blue)

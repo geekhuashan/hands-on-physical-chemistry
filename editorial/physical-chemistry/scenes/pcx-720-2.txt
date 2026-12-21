@@ -1,0 +1,37 @@
+每颗球的地盘有多宽？
+缩小立方小屋
+示意中，青色小屋的体积 1/n 就是每颗球分到的空间。体积由三条一样长的边相乘，开立方就取回一条边。两颗球都居中，所以金线跨的球心距 ℓ 等于屋宽。半径从40降到20时，屋宽从160纳米降到80纳米。
+===画面===
+const a = 40-20*t
+const ell = 4*a
+const s = 1.02*ell
+const x = 320-s-0.19*s
+const y = 156-0.35*s
+const dx = 0.38*s
+const dy = 0.30*s
+const cy = y+0.35*s
+const cx = x+0.5*s+dx/2
+const r = 1.02*a
+box(x,y,2*s,s,aqua,0.06)
+dash(x+dx,y-dy,x+dx,y+s-dy,muted,1)
+dash(x+dx,y+s-dy,x+2*s+dx,y+s-dy,muted,1)
+for(let i=0;i<3;i++){
+const u = x+i*s
+line(u,y,u+dx,y-dy,aqua,2)
+line(u,y,u,y+s,aqua,2)
+}
+dot(cx,cy,r,blue,0.23)
+dot(cx+s,cy,r,blue,0.23)
+ring(cx,cy,r,blue,2)
+ring(cx+s,cy,r,blue,2)
+line(x,y,x+2*s,y,aqua,2)
+line(x,y+s,x+2*s,y+s,aqua,2)
+line(x+dx,y-dy,x+2*s+dx,y-dy,aqua,2)
+line(x+2*s+dx,y-dy,x+2*s+dx,y+s-dy,aqua,2)
+line(x+2*s,y+s,x+2*s+dx,y+s-dy,aqua,2)
+line(cx,cy,cx+s,cy,gold,4)
+dot(cx,cy,4,ink)
+dot(cx+s,cy,4,ink)
+mark(320,cy-24,"ℓ",ink)
+meter("每球分得体积",ell*ell*ell,0,"nm³",aqua)
+meter("球心距",ell,0,"nm",gold)

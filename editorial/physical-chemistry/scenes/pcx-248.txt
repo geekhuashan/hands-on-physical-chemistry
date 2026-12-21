@@ -1,0 +1,74 @@
+两盘盐水晒到同一点，哪盘盘底有晶体？
+A投料 0.60 mol
+A投料 0.40 mol
+晒浅盘|看盘里的蓝色液层逐渐变薄，析晶前两种盐都留在水里，配方点沿投料比例的斜线走。|\frac{n_A^L}{w}=\frac{n_{A,0}}{n_{B,0}}\frac{n_B^L}{w}
+碰饱和|金点碰到青绿饱和线时，若水还在减少，溶不下的甲盐就转到盘底，金点接着向右走。|n_A^L=\min\left(n_{A,0},(1.00\,\mathrm{mol/kg})\,w\right)
+对终点|把两盘都晒到同样的剩水量，切换投料看金点落在同一处，再看盘底有没有留下晶体。|\frac{n_A^L}{n_B^L}=\frac{0.40}{0.30}=\frac43
+假设恒温下甲盐饱和浓度固定、乙盐始终未饱和，液层高度示意剩水量，读到零点四零千克时两盘液相组成相同。
+窗台浅盘
+母液配方
+慢慢晒去水
+===画面===
+const u=ease(t,0,0.92), water=1-0.6*u, initialA=k===0?0.6:0.4, initialB=0.3;
+const dissolvedA=min(initialA,water), solidA=initialA-dissolvedA, concA=dissolvedA/water, concB=initialB/water;
+const surface=211-86*water, bottom=211, ox=369, oy=252, sx=282, sy=140;
+const px=ox+sx*concB, py=oy-sy*concA, startX=ox+sx*initialB, startY=oy-sy*initialA, satY=oy-sy;
+const bendX=ox+sx*initialB/initialA, endX=ox+sx*0.75;
+box(0,0,640,300,faint);
+line(320,31,320,268,faint,1,0.6);
+oval(157,237,124,12,faint,0.32);
+box(32,104,250,122,muted,0.16,21);
+frame(32,104,250,122,muted,2,1,21);
+box(41,115,232,107,faint,0.28,13);
+box(46,surface,222,bottom-surface,blue,0.32,6);
+oval(157,surface,111,7,blue,0.39);
+arc(157,surface,1,0,pi,aqua,1,0.4);
+line(48,surface,266,surface,aqua,2,0.9);
+line(49,212,265,212,muted,2,0.8);
+line(42,113,42,205,ink,2,0.28);
+line(272,113,272,205,ink,2,0.28);
+for(let i=0;i<6;i++){
+const tickY=125+14*i;
+line(250-4*(i%2),tickY,260,tickY,ink,1,0.42);
+}
+for(let i=0;i<3;i++){
+const vaporX=87+63*i, vaporY=57-15*sin(pi*u+0.64*i);
+arrow(vaporX-5,vaporY+31,vaporX+4,vaporY,aqua,2,0.56);
+}
+for(let i=0;i<7;i++){
+const crystalX=65+26*i, growth=clip(8*solidA/0.2-0.92*i), size=growth*(8+3*sin(i*2));
+if(size>0){
+line(crystalX,210-size,crystalX,210-size*0.58,violet,size,0.87);
+line(crystalX-size*0.63,210-size*0.52,crystalX,210-size*1.49,ink,1.4,0.88);
+line(crystalX,210-size*1.49,crystalX+size*0.63,210-size*0.52,ink,1.4,0.88);
+line(crystalX+size*0.63,210-size*0.52,crystalX,210,ink,1.4,0.76);
+line(crystalX,210,crystalX-size*0.63,210-size*0.52,ink,1.4,0.76);
+}
+}
+frame(26,100,262,17,muted,2,1,8);
+line(43,110,272,110,ink,1,0.24);
+for(let i=1;i<5;i++){
+line(ox+sx*0.15*i,47,ox+sx*0.15*i,oy,faint,1,0.46);
+line(ox,oy-sy*0.25*i,595,oy-sy*0.25*i,faint,1,0.46);
+}
+arrow(ox,oy,611,oy,muted,1.5);
+arrow(ox,oy,ox,38,muted,1.5);
+mark(353,40,"A",ink);
+mark(609,270,"B",ink);
+dash(ox,oy,endX,oy-sy*initialA/0.4,muted,1.5,0.6);
+line(ox,satY,596,satY,aqua,1.5,0.7);
+line(startX,startY,bendX,satY,blue,2,0.38);
+line(bendX,satY,endX,satY,blue,3,0.38);
+dash(px,py,px,oy,gold,1,0.57);
+dash(ox,py,px,py,gold,1,0.57);
+line(startX,startY,min(px,bendX),oy-sy*min(concA,1),blue,4,0.95);
+if(concB>initialB/initialA){
+line(bendX,satY,px,satY,gold,4,0.94);
+}
+ring(startX,startY,5,blue,2,0.95);
+ring(bendX,satY,5,aqua,2,0.94);
+ring(endX,satY,8,ink,1,0.48);
+dot(px,py,5,gold,1);
+ring(px,py,8,gold,1,0.48);
+meter("剩水",water,2,"kg",blue);
+meter("乙盐浓度",concB,2,"mol/kg",gold);

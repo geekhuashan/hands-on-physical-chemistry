@@ -1,0 +1,33 @@
+模板翻倍，满槽比例也翻倍吗？
+增加模板总量
+蓝框是空模板，装着蓝紫原料的是满槽模板，位置排布只作示意。假设原料过量且近似平衡，K[A][B]=1，右列便与左列一样多。拖动让两列同步增加，[TAB]/[T]仍为1，所以满槽始终占总量c_T的一半。
+===画面===
+const q=1+t;
+line(82,58,558,58,faint,1);
+const shift=10*t;
+for(let i=0;i<4;i++){
+const y=92+49*i;
+const a=i<2?1:t;
+const x=155-shift;
+const z=415+shift;
+frame(x-48,y-15,96,30,blue,2,a,7);
+frame(x-30,y-9,22,18,muted,1,a,4);
+frame(x+8,y-9,22,18,muted,1,a,4);
+frame(z-48,y-15,96,30,blue,2,a,7);
+frame(z-30,y-9,22,18,muted,1,a,4);
+frame(z+8,y-9,22,18,muted,1,a,4);
+oval(z-19,y,8,6,blue,a);
+oval(z+19,y,8,6,violet,a);
+}
+mark(145,33,"T",blue);
+mark(425,33,"TAB",violet);
+arrow(288,119,332,119,muted,2);
+arrow(332,133,288,133,muted,2);
+oval(298,180,8,6,blue);
+oval(329,205,8,6,violet);
+arrow(295,191,285,207,muted,2);
+arrow(332,190,343,174,muted,2);
+line(91,271,219,271,blue,2);
+line(361,271,489,271,violet,2);
+meter("空槽浓度",q*0.000001,7,"mol/L",blue);
+meter("满槽浓度",q*0.000001,7,"mol/L",violet);

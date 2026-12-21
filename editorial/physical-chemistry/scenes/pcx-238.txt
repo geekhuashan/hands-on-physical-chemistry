@@ -1,0 +1,77 @@
+熔区向右推，哪头的硅会更纯？
+分配比0.5
+分配比1.5
+推熔区|看琥珀液段向右移动，右沿熔入原棒，左沿留下青色薄片，两沿扫过的体积相等。|c_S=kc_L
+算收支|看右图两条曲线随液段推进，蓝线表示液体，青线表示新固体，进出差决定蓝线升降。|l\frac{\mathrm{d}c_L}{\mathrm{d}x}=c_0-kc_L
+读末端|右沿抵达棒端时，沿虚线读出液体与新固体浓度，切换分配比可见富集方向反转。|c_S=c_0[1-(1-k)e^{-kx/l}]
+假设液段混匀且分配比恒定，棒长30厘米、液段10厘米，主例末端液体为16.32微克每立方厘米，色点仅示意杂质。
+移动的硅熔区
+液体与新固体
+向右推移熔区
+===画面===
+const p=ease(t,0,0.9),q=k===0?0.5:1.5,x=20*p,l=10,c0=10;
+const cl=c0/q+(c0-c0/q)*exp(-q*x/l),cs=q*cl;
+const left=32+8*x,right=left+80,gx=370,gy=248,sx=11,sy=10;
+box(20,18,274,264,ink,0.025,12);
+box(348,18,272,264,ink,0.025,12);
+box(32,117,240,66,muted,0.13,5);
+for(let i=0;i<40;i++){
+const xx=32+6*i,dist=0.75*i,cc=10*(1-(1-q)*exp(-q*dist/10));
+if(dist<x){
+box(xx,120,min(6,left-xx),60,aqua,0.12+0.36*cc/20);
+}
+}
+box(left,120,80,60,gold,0.18+0.3*cl/20);
+box(right,120,max(0.01,272-right),60,blue,0.14);
+frame(32,117,240,66,ink,2,0.75,5);
+dash(32,108,112,108,gold,2,0.35);
+dash(32,192,112,192,gold,2,0.35);
+line(left,111,left,189,gold,3);
+line(right,111,right,189,gold,3);
+for(let i=0;i<31;i++){
+const tx=32+8*i;
+line(tx,204,tx,i%5===0?215:210,muted,1,0.8);
+}
+line(32,204,272,204,muted,1);
+arrow(65,76,237,76,muted,2,0.6);
+arrow(left+18,91,right-18,91,gold,3);
+frame(left+25,98,30,12,gold,2,0.7,3);
+for(let i=0;i<16;i++){
+const a=2*pi*i/16+3*p,rr=9+4*(i%3);
+dot(left+40+26*cos(a),150+rr*sin(a),2.2,gold,0.85);
+}
+for(let i=0;i<24;i++){
+const px=38+10*i,dist=(px-32)/8,conc=dist<x?10*(1-(1-q)*exp(-q*dist/10)):10;
+if(px<left-3||px>right+3){
+dot(px,135+(i%3)*15,1.5+0.07*conc,dist<x?aqua:blue,0.8);
+}
+}
+box(left,120,3,60,aqua,0.85);
+arrow(left+17,166,left-14,166,aqua,2);
+arrow(right+15,136,right-15,136,blue,2);
+for(let i=0;i<5;i++){
+const yy=gy-50*i;
+line(gx,yy,598,yy,faint,1,0.55);
+}
+arrow(gx,gy,gx,35,muted,2);
+arrow(gx,gy,607,gy,muted,2);
+mark(607,269,"x",ink);
+mark(359,35,"c",ink);
+dash(gx,148,590,148,muted,1,0.7);
+dash(590,gy,590,42,muted,1,0.3);
+for(let i=0;i<60;i++){
+const a=20*i/60,b=20*(i+1)/60,ca=c0/q+(c0-c0/q)*exp(-q*a/10),cb=c0/q+(c0-c0/q)*exp(-q*b/10);
+line(gx+sx*a,gy-sy*ca,gx+sx*b,gy-sy*cb,blue,2.5,a<=x?1:0.24);
+line(gx+sx*a,gy-sy*q*ca,gx+sx*b,gy-sy*q*cb,aqua,2.5,a<=x?1:0.24);
+}
+const px=gx+sx*x,yl=gy-sy*cl,ys=gy-sy*cs,slope=(c0-q*cl)/10;
+dash(px,gy,px,min(yl,ys),gold,1,0.7);
+dash(gx,yl,px,yl,blue,1,0.6);
+dash(gx,ys,px,ys,aqua,1,0.6);
+line(max(gx,px-18),yl+sy*slope*(px-max(gx,px-18))/sx,min(598,px+18),yl-sy*slope*(min(598,px+18)-px)/sx,gold,3);
+ring(gx,148,4,blue,2,0.65);
+ring(gx,gy-sy*q*c0,4,aqua,2,0.65);
+dot(px,yl,5,blue);
+dot(px,ys,5,aqua);
+meter("液体浓度",cl,2,"μg/cm³",blue);
+meter("新固浓度",cs,2,"μg/cm³",aqua);

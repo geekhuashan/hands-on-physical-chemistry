@@ -1,0 +1,30 @@
+越酸，水里为什么越少A⁻？
+降低水相pH
+示意取pKₐ为4.8。水框里青绿是A⁻，蓝是HA，半深半浅的点按颜色深浅计。pH从5.8降到4.8，H⁺活度增到十倍。Kₐ固定，除以更大的H⁺活度，A⁻与HA的活度比就从10降到1。
+===画面===
+const pH = 5.8 - 2 * t
+const aH = pow(10, -pH)
+const Ka = pow(10, -4.8)
+const r = Ka / aH
+const ionCount = 40 * r / (1 + r)
+const reach = 30 + 62 * t
+box(178,83,393,153,aqua,0.09,15)
+frame(178,83,393,153,muted,2,0.8,15)
+dash(197,103,552,103,muted,1,0.45)
+line(198,219,551,219,blue,1,0.25)
+mark(48,117,"H⁺",gold)
+arrow(58,159,58+reach,159,gold,4)
+dash(156,159,176,159,muted,1,0.6)
+for(let i=0;i<40;i++){
+const row = i - 4 * floor(i / 4)
+const col = floor(i / 4)
+const x = 207 + col * 37 + 4 * (row - 1)
+const y = 119 + 27 * row
+const charged = clip(ionCount - i)
+dot(x,y,6,blue,1-charged)
+dot(x,y,6,aqua,charged)
+}
+mark(213,266,"A⁻",aqua)
+mark(535,266,"HA",blue)
+meter("水相酸度",pH,1,"pH",gold)
+meter("活度比",r,2,"1",aqua)

@@ -1,0 +1,33 @@
+过了门槛，膏体错动多快？
+增大剪切应力
+示意中，假设塑性黏度ηₚ为20帕秒，屈服应力τᵧ为100帕。蓝色膏层上下相隔2毫米。应力从100升到200帕时，上下两面的速度差从0增到每秒10毫米。速度差除以层厚，γ̇就从0增到每秒5。
+===画面===
+const rate=5*t
+const stress=100+20*rate
+const shift=10*rate
+const top=90
+const bottom=190
+box(104,190,382,15,faint,1,3)
+line(104,190,486,190,ink,3)
+dash(125,90,125,190,muted,1)
+line(125+shift,90,427+shift,90,ink,4)
+for(let i=0;i<20;i++){
+const f=(i+0.5)/20
+const y=lerp(bottom,top,f)
+line(125+shift*f,y,427+shift*f,y,blue,5,0.26)
+}
+for(let i=0;i<7;i++){
+const x=143+43*i
+line(x,bottom,x+shift,top,aqua,1.5,0.75)
+}
+line(125,bottom,125+shift,top,blue,2)
+line(427,bottom,427+shift,top,blue,2)
+line(125+shift,82,427+shift,82,ink,8)
+arrow(280+shift,56,322+shift+12*t,56,gold,3)
+mark(256+shift,56,"τ",gold)
+dash(81,90,118,90,muted,1)
+dash(81,190,118,190,muted,1)
+line(89,90,89,190,muted,1.5)
+mark(525,139,"γ̇",blue)
+meter("剪切应力",stress,0,"Pa",gold)
+meter("剪切速率",rate,1,"s⁻¹",blue)

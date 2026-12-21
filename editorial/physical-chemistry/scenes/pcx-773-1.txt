@@ -1,0 +1,38 @@
+长绳为什么也只算一份？
+拉长下方绳
+假设上下两组各有0.025摩尔链的千分之一。下方蓝绳拉长时，M₂从一万增到三万克每摩尔，n₂始终没变。秤上加起来的是两组各自的nᵢMᵢ，再除以两组合计的链量，才得到Mₙ。
+===画面===
+const massFirst=10000
+const massSecond=10000+20000*t
+const amount=0.000025
+const totalMass=amount*(massFirst+massSecond)
+const average=totalMass/(2*amount)
+const left=143
+const tip=left+125*massSecond/massFirst
+line(92,201,548,201,ink,4)
+line(92,201,112,222,muted,2)
+line(548,201,528,222,muted,2)
+line(112,222,528,222,muted,2)
+frame(265,222,110,49,muted,2,1,8)
+arc(320,251,16,pi,2*pi,muted,2)
+line(320,251,310+20*(totalMass-0.5)/0.5,241,gold,2)
+dot(320,251,3,ink)
+line(left,93,left+125,93,aqua,12)
+line(left,151,tip,151,blue,12)
+line(left,90,left+125,90,ink,1,0.30)
+line(left,148,tip,148,ink,1,0.30)
+for(let i=0;i<30;i++){
+const x=left+6+12*i
+if(x<left+121){
+line(x,97,x+4,89,ink,1,0.45)
+}
+if(x<tip-4){
+line(x,155,x+4,147,ink,1,0.45)
+}
+}
+mark(108,93,"n₁",aqua)
+mark(108,151,"n₂",blue)
+mark(left+62.5,58,"M₁",aqua)
+mark((left+tip)/2,119,"M₂",blue)
+meter("总质量",totalMass,2,"g",gold)
+meter("数均摩尔质量",average,1,"g/mol",blue)

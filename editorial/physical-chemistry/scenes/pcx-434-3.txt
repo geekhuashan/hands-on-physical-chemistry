@@ -1,0 +1,28 @@
+电势升高，自由能为何降低？
+升高接收板电势
+这里用两块平行板示意电子的能量变化。金色电子沿红箭头移向电势更高的接收板，电场却朝反方向，因为电子带负电。φ升到0.10伏时，两摩尔电子的ΔG记为约−19.3千焦每摩尔。
+===画面===
+const v=0.10*t
+const g=-2*96485*v/1000
+const right=482-112*t
+box(154,70,right-154,160,blue,0.07)
+box(134,66,20,168,muted,0.48,4)
+box(right,66,20,168,gold,0.66,4)
+line(110,150,134,150,muted,3)
+line(right+20,150,right+62,150,gold,3)
+for(let i=0;i<5;i++){
+dash(158,86+32*i,right-4,86+32*i,muted,1,0.33)
+}
+arrow(right-12,90,right-12-86*t,90,blue,2,t)
+arrow(right-12,210,right-12-86*t,210,blue,2,t)
+const x=lerp(184,right-36,t)
+arrow(x-14,128,x+24,128,red,3,t)
+arrow(x-14,172,x+24,172,red,3,t)
+dot(x,128,8,gold)
+dot(x,172,8,gold)
+mark(144,255,"0",muted)
+mark(right+10,255,"φ",ink)
+mark(105,48,"e⁻",ink)
+mark(273,49,"E",blue)
+meter("接收板电势",v,3,"V",gold)
+meter("自由能变化",g,1,"kJ/mol",red)

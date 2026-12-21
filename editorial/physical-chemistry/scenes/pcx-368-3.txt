@@ -1,0 +1,31 @@
+为什么要把电流乘上间距？
+拉开电极
+右电极拉远，间距 l 和电压同步翻倍，电场 ℰ 和电流 I 保持不变。蓝绿亮点表示两电极之间的离子。框住的盐量随间距翻倍，分子乘上 l 就能抵消这一变化。
+===画面===
+const ell=0.10*(1+t)
+const x=112+2100*ell
+const m=(112+x)/2
+box(75,104,490,106,blue,0.07,12)
+box(112,104,x-112,106,aqua,0.13)
+frame(75,104,490,106,blue,2,12)
+for(let i=0;i<22;i++){
+const p=88+22*i
+const q=p+8
+const blueShade=p>112?p<x?0.86:0.26:0.26
+const aquaShade=q>112?q<x?0.86:0.26:0.26
+dot(p,127,4,blue,blueShade)
+dot(q,183,4,aqua,aquaShade)
+}
+dash(322,96,322,222,muted,2,0.55)
+line(112,95,112,218,blue,4)
+line(x,95,x,218,blue,4)
+arrow(m-42,151,m+42,151,gold,3)
+arrow(123,79,193,79,blue,3)
+line(112,238,x,238,muted,2)
+line(112,229,112,247,muted,2)
+line(x,229,x,247,muted,2)
+mark(95,76,"I",ink)
+mark(m,259,"l",ink)
+mark(m,76,"ℰ",ink)
+meter("电极电压",10*ell,2,"V",blue)
+meter("段内盐量",2*0.01*ell,4,"mol",aqua)

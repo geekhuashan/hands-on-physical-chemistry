@@ -1,0 +1,32 @@
+熵更负，速率怎么变？
+调低活化熵
+蓝箭头加上频率因子的自然对数，紫箭头加上熵项s＝ΔS‡/R。活化熵从−40降到−60，紫箭头向下多走约2.41。红箭头扣去的焓项q＝ΔH‡/RT恒定，末端的ln k也降低约2.41。
+===画面===
+const temperature = 298
+const entropy = -40 - 20*t
+const gas = 8.314
+const frequency = 1.380649e-23*temperature/6.62607015e-34
+const entropyTerm = entropy/gas
+const enthalpyTerm = 60000/(gas*temperature)
+const logRate = log(frequency) + entropyTerm - enthalpyTerm
+const baseY = 221
+const frequencyY = baseY - 5.3*log(frequency)
+const entropyY = frequencyY - 5.3*entropyTerm
+const rateY = entropyY + 5.3*enthalpyTerm
+dash(53,baseY,567,baseY,faint,2)
+line(75,baseY,126,baseY,muted,2)
+arrow(126,baseY,126,frequencyY,blue,4)
+line(126,frequencyY,291,frequencyY,ink,2)
+arrow(291,frequencyY,291,entropyY,violet,4)
+line(291,entropyY,441,entropyY,ink,2)
+arrow(441,entropyY,441,rateY,red,4)
+line(441,rateY,552,rateY,gold,3)
+dot(75,baseY,4,muted)
+dot(552,rateY,6,gold)
+mark(75,251,"0",muted)
+mark(84,140,"lnν",blue)
+mark(341,frequencyY + 53,"s",violet)
+mark(493,(entropyY + rateY)/2,"−q",red)
+mark(552,rateY + 32,"lnk",ink)
+meter("活化熵",entropy,1,"J/(mol·K)",violet)
+meter("速率常数",exp(logRate),2,"s⁻¹",blue)

@@ -1,0 +1,69 @@
+镜中四颗球转半圈能全对上吗？
+四球各异
+两球同色
+转动模型|看实心球绕中心转动并追赶空心目标，镜像保持硬杆长度，先观察同色球是否靠近。|\chi_{\rm mir}=-\chi
+追踪间距|右侧亮点随转角描出一颗球到目标的距离，左侧金线同步连接它与对应的空心球。|d=\|\mathbf r'_1-\mathbf r_j\|
+停下核对|转到半圈后检查四个球，各异时仍有两球错位，两球同色时可交换对应并全部重合。|\chi=\frac83,\quad\chi_{\rm mir}=-\frac83
+示意采用正文厘米坐标，原件有向体积为8/3立方厘米；两球同色时允许交换对应，右侧仅追踪其中一球的间距。
+硬杆与镜像
+转角与间距
+转动镜像模型
+===画面===
+const u=ease(t,0,0.9),theta=pi*u,ct=cos(theta),st=sin(theta);
+const gap=sqrt(max(0,k===0?6-2*ct-4*sqrt(2)*st:6+6*ct));
+const targetX=1,targetY=k===0?1:-1,targetZ=k===0?1:-1;
+const gx=156+43*(targetX+0.35*targetZ),gy=150-43*(targetY+0.22*targetZ);
+const movingX=-ct+sqrt(2)*st,movingY=ct+st/sqrt(2),movingZ=ct+st/sqrt(2);
+const mx=156+43*(movingX+0.35*movingZ),my=150-43*(movingY+0.22*movingZ);
+frame(25,23,264,254,faint,1,0.6,16);
+line(156,61,156,239,faint,1,0.65);
+line(56,150,256,150,faint,1,0.65);
+oval(156,254,81,9,faint,0.45);
+for(let i=0;i<4;i++){
+const rx=i<2?1:-1,ry=i===0||i===2?1:-1,rz=i===0||i===3?1:-1;
+const px=156+43*(rx+0.35*rz),py=150-43*(ry+0.22*rz);
+const shade=i===0?blue:i===1?(k===0?gold:blue):i===2?red:violet;
+dash(156,150,px,py,shade,1.5,0.45);
+ring(px,py,12,shade,2,0.6);
+}
+for(let i=0;i<4;i++){
+const rx=i<2?1:-1,ry=i===0||i===2?1:-1,rz=i===0||i===3?1:-1;
+const xx=-rx*ct+(rz+ry)*st/sqrt(2);
+const yy=ry*ct+rx*st/sqrt(2)+(ry-rz)*(1-ct)/2;
+const zz=rz*ct+rx*st/sqrt(2)-(ry-rz)*(1-ct)/2;
+const px=156+43*(xx+0.35*zz),py=150-43*(yy+0.22*zz);
+const shade=i===0?blue:i===1?(k===0?gold:blue):i===2?red:violet;
+line(156,150,px,py,muted,5,0.9);
+dot(px,py,8,shade);
+dot(px-2,py-2,2,ink,0.55);
+}
+dot(156,150,9,ink);
+line(mx,my,gx,gy,gold,2.5,0.85);
+ring(mx,my,12,gold,2);
+arc(156,150,96,0.16,0.16+theta,aqua,2,0.7);
+dot(156+96*cos(0.16+theta),150+96*sin(0.16+theta),3,aqua);
+line(370,250,602,250,muted,2);
+line(370,250,370,61,muted,2);
+mark(605,272,"θ",ink);
+mark(354,53,"d",ink);
+for(let i=0;i<3;i++){
+const gridY=250-55*(i+1);
+line(371,gridY,597,gridY,faint,1,0.6);
+}
+for(let i=0;i<80;i++){
+const v0=pi*i/80,v1=pi*(i+1)/80;
+const d0=sqrt(max(0,k===0?6-2*cos(v0)-4*sqrt(2)*sin(v0):6+6*cos(v0)));
+const d1=sqrt(max(0,k===0?6-2*cos(v1)-4*sqrt(2)*sin(v1):6+6*cos(v1)));
+line(370+224*i/80,250-45*d0,370+224*(i+1)/80,250-45*d1,faint,2);
+if(v1<=theta){
+line(370+224*i/80,250-45*d0,370+224*(i+1)/80,250-45*d1,aqua,3);
+}
+}
+const chartX=370+224*u,chartY=250-45*gap;
+dash(chartX,250,chartX,chartY,gold,1.5,0.75);
+dash(370,chartY,chartX,chartY,gold,1.5,0.75);
+dot(370,250-45*sqrt(k===0?4:12),5,blue);
+dot(chartX,chartY,6,gold);
+ring(594,250-45*(k===0?sqrt(8):0),8,k===0?red:aqua,2,0.8);
+meter("转角",theta*180/pi,0,"°",aqua);
+meter("球间距",gap,2,"cm",gold);

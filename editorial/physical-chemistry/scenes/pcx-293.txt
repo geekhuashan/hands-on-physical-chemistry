@@ -1,0 +1,69 @@
+多压五兆帕，反应方向会翻转吗？
+升压10MPa
+升压5MPa
+压满液筒|看左侧活塞缓缓下移，蓝色液体始终充满筒内，读数表示相对初态增加的均匀压力。|\Delta p=p-p_1
+追踪斜率|沿右侧蓝线向右走，每升高一小段压力，负反应体积就让当前金点向下移动。|\left(\frac{\partial\Delta_rG}{\partial p}\right)_{T,\mathbf x}=\Delta_rV
+看过零点|把负斜率乘上累计压差，再加初始三十；金点落在横轴下方时，正向才变得有利。|\Delta_rG=30\,\mathrm{J\,mol^{-1}}+\Delta_rV\Delta p
+假设恒温恒组成且反应体积恒为负五立方厘米每摩尔，升压十兆帕得负二十焦耳每摩尔，活塞位移为放大示意。
+满液活塞筒
+反应自由能
+缓缓压下活塞
+===画面===
+const u=ease(t,0,0.9), limit=k===0?10:5, dp=limit*u, q=dp/10, g=30-5*dp;
+const py=88+38*q, gx=390+200*q, gy=90+130*q, zy=168;
+frame(55,48,218,216,muted,3,1,12);
+box(65,py+13,198,231-py,blue,0.16,3);
+box(65,244,198,10,muted,0.5,2);
+line(65,66,65,251,ink,3);
+line(263,66,263,251,ink,3);
+dash(68,88,260,88,muted,1,0.7);
+for(let i=0;i<7;i++){
+const yy=105+22*i;
+line(264,yy,272,yy,muted,1.5);
+}
+for(let i=0;i<24;i++){
+const col=i%6, row=floor(i/6), px=83+32*col, yy=py+33+row*(204-py)/4;
+ring(px,yy,5,aqua,1.6,0.85);
+dot(px-1,yy-1,1.6,ink,0.7);
+}
+box(149,29,30,py-26,muted,0.9,4);
+box(123,25,82,10,ink,0.9,4);
+box(65,py,198,14,muted,1,3);
+line(70,py+3,258,py+3,ink,2,0.9);
+line(70,py+12,258,py+12,aqua,2,0.8);
+arrow(94,49,94,py-8,gold,3);
+arrow(234,49,234,py-8,gold,3);
+arrow(91,py+25,91,py+44,aqua,2,0.8);
+arrow(236,py+25,236,py+44,aqua,2,0.8);
+line(68,259,260,259,ink,3);
+for(let i=0;i<6;i++){
+const xx=390+40*i;
+line(xx,62,xx,240,faint,1,0.6);
+}
+for(let i=0;i<5;i++){
+const yy=64+39*i;
+line(382,yy,598,yy,faint,1,0.6);
+}
+line(390,54,390,243,muted,2);
+arrow(381,zy,610,zy,muted,2);
+mark(369,45,"ΔrG",ink);
+mark(609,190,"Δp",ink);
+dash(390,90,590,90,muted,1,0.5);
+dash(510,zy,510,239,muted,1,0.6);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40;
+line(390+200*a,90+130*a,390+200*b,90+130*b,blue,2,0.5);
+const h=min(a,q), j=min(b,q);
+line(390+200*h,90+130*h,390+200*j,90+130*j,aqua,3);
+}
+const lo=max(0,q-0.08), hi=min(1,q+0.08);
+dash(390+200*lo,90+130*lo,390+200*hi,90+130*lo,gold,1.5);
+arrow(390+200*hi,90+130*lo,390+200*hi,90+130*hi,gold,2);
+dash(gx,gy,gx,zy,gold,1.5,0.8);
+dash(390,gy,gx,gy,muted,1,0.7);
+ring(390,90,5,ink,2);
+ring(510,zy,4,muted,1.5);
+dot(gx,gy,7,gold);
+ring(gx,gy,12,gold,1,0.3);
+meter("升压",dp,1,"MPa",blue);
+meter("反应自由能",g,1,"J/mol",gold);

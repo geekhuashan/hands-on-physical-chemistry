@@ -1,0 +1,34 @@
+下坡怎么读出正能量？
+缩短两点间隔
+横轴是βΔE，纵轴是ln Z。右点靠近300 K的琥珀点时，割线逐渐贴近切线。红线表示的纵轴改变量为负，除以正的横轴间隔得到负斜率。取负再乘能隙ΔE，读数逼近0.957仄焦。
+===画面===
+const q = 2.87e-21/(1.38e-23*300)
+const dq = lerp(0.45,0.025,t)
+const q2 = q+dq
+const f = log(1+exp(-q))
+const f2 = log(1+exp(-q2))
+const m = -1/(1+exp(q))
+const x = 85+450*(q-0.42)
+const y = 245-660*(f-0.22)
+const x2 = 85+450*(q2-0.42)
+const y2 = 245-660*(f2-0.22)
+arrow(85,260,555,260,muted,2)
+arrow(85,260,85,32,muted,2)
+mark(593,260,"βΔE",muted)
+mark(50,39,"lnZ",muted)
+dash(85,y,x,y,faint,2)
+dash(x,y,x,260,muted,1)
+dash(x2,y2,x2,260,faint,1)
+for(let i=0;i<48;i++){
+const a = 0.42+i*0.021
+const b = a+0.021
+line(85+450*(a-0.42),245-660*(log(1+exp(-a))-0.22),85+450*(b-0.42),245-660*(log(1+exp(-b))-0.22),blue,3)
+}
+line(x-47,y+660*m*47/450,x+210,y-660*m*210/450,aqua,2)
+line(x,y,x2,y2,violet,3)
+dash(x,y,x2,y,muted,2)
+line(x2,y,x2,y2,red,3)
+dot(x2,y2,4,violet)
+dot(x,y,6,gold)
+meter("横轴间隔",dq,3,"1",blue)
+meter("割线换算",2.87*(f-f2)/dq,3,"zJ",gold)

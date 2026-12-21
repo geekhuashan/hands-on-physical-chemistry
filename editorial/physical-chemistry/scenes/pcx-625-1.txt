@@ -1,0 +1,35 @@
+后面的薄片为何截得更少？
+增加染料浓度
+青色液层分为四个等厚薄片，金色光带的宽度表示剩余光量。每片截走入射光的同一比例，后面的薄片截走的光量更少。浓度升到每升100微摩尔时，透过份额为0.1，吸收份额为0.9。
+===画面===
+const c=20+80*t;
+const a=10000*1*c*0.000001;
+const q=pow(10,-a/4);
+const f=1-pow(q,4);
+frame(160,65,320,170,aqua,2);
+for(let i=0;i<4;i++){
+const left=160+80*i;
+const outgoing=pow(q,i+1);
+box(left+2,67,76,166,aqua,0.07+0.12*t);
+for(let j=0;j<20;j++){
+const start=left+4*j;
+const startHalf=55*pow(q,i+j/20);
+const endHalf=55*pow(q,i+(j+1)/20);
+const midHalf=55*pow(q,i+(j+0.5)/20);
+box(start,150-midHalf,4,2*midHalf,gold,0.24);
+line(start,150-startHalf,start+4,150-endHalf,gold,3);
+line(start,150+startHalf,start+4,150+endHalf,gold,3);
+}
+dash(left,70,left,230,muted,1,0.5);
+arrow(left+40,150-55*outgoing,left+40,91,blue,2,0.7);
+}
+line(45,150,160,150,gold,110,0.25);
+arrow(55,150,140,150,gold,3);
+line(480,150,580,150,gold,110*pow(q,4),0.4);
+arrow(490,150,580,150,gold,2);
+line(590,70,590,230,muted,5);
+mark(100,55,"1",ink);
+mark(320,265,"l",ink);
+mark(548,55,"1−f",ink);
+meter("浓度",c,0,"μmol/L",blue)
+meter("吸收份额",f,3,"无量纲",gold)

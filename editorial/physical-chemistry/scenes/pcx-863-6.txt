@@ -1,0 +1,35 @@
+抬高b，哪种住法更省能量？
+抬高轨道b
+左边两电子都占据a，配对总能固定在0.90电子伏特。右边两电子分占a和b，抬高b使分占三重态总能从0.60升到1.00电子伏特。两边金线等高时，两种构型总能相等。
+===画面===
+const Eb=0.10+0.40*t
+const triplet=Eb+0.60-0.10
+const yb=169-140*Eb
+const yp=240-105*0.90
+const yt=240-105*triplet
+oval(178,169,92,23,blue,0.15)
+oval(460,169,92,6,blue,0.15)
+oval(460,yb,92,6,violet,0.20)
+line(86,169,270,169,blue,2)
+line(368,169,552,169,blue,2)
+line(368,yb,552,yb,violet,2)
+dot(151,169,10,blue)
+dot(205,169,10,blue)
+dot(432,169,10,blue)
+dot(488,yb,10,violet)
+arrow(151,175,151,162,ink,2)
+arrow(205,162,205,175,ink,2)
+arrow(432,175,432,162,ink,2)
+arrow(488,yb+6,488,yb-7,ink,2)
+dash(72,yp,576,yp,muted,1,0.65)
+line(72,yp,113,yp,gold,3)
+line(537,yt,576,yt,gold,3)
+dot(72,yp,5,gold)
+dot(576,yt,5,gold)
+mark(126,207,"a",blue)
+mark(521,yb-25,"b",violet)
+mark(56,yp-22,"Eₚ",ink)
+mark(585,yt-23,"E₋",ink)
+mark(498,206,"a",blue)
+meter("配对总能",0.90,2,"eV",blue)
+meter("分占总能",triplet,2,"eV",gold)

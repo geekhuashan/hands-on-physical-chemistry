@@ -1,0 +1,34 @@
+两种物质为何共用一步？
+缩短反应步长
+以一比一互变为示意，横向金段 Δξ 缩到0.20摩尔时，A 少0.20摩尔，B 多0.20摩尔。两项都乘同一步长，提到括号外就只剩 μB−μA。竖向红段除以横向金段，割线坡度便越来越接近白圈处的切线坡度。
+===画面===
+const h=1.2-t
+const x0=158
+const y0=80
+const s=270
+const v=36
+const xh=x0+s*h
+const yh=y0+v*(4*h-h*h)
+const xEnd=1.52
+arrow(83,249,603,249,muted,2)
+arrow(83,249,83,29,muted,2)
+mark(52,39,"G",muted)
+mark(602,272,"ξ",muted)
+dash(x0,y0,x0,249,faint,1)
+dash(xh,yh,xh,249,faint,1)
+for(let i=0;i<64;i++){
+const a=-0.18+(xEnd+0.18)*i/64
+const b=a+(xEnd+0.18)/64
+line(x0+s*a,y0+v*(4*a-a*a),x0+s*b,y0+v*(4*b-b*b),ink,2)
+}
+dash(x0-s*0.15,y0-v*0.60,x0+s*1.12,y0+v*4.48,blue,2)
+line(x0,y0,xh,yh,gold,3)
+line(x0,y0,xh,y0,gold,2)
+line(xh,y0,xh,yh,red,2)
+dot(x0,y0,7,ink)
+ring(x0,y0,4,faint,3)
+dot(xh,yh,5,gold)
+mark((x0+xh)/2,55,"Δξ",gold)
+mark(xh+35,(y0+yh)/2,"ΔG",red)
+meter("反应步长",h,2,"mol",gold)
+meter("割线坡度",h-4,2,"J/mol",blue)

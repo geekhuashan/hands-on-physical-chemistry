@@ -1,0 +1,36 @@
+紫线什么时候由升转降？
+推进反应
+按慢杯近似，蓝箭头表示生成速率，红箭头表示消耗速率，紫槽液位表示中间体存量。前两支箭头等长时恰好是10秒，净速率为零。此后净箭头朝下，紫槽液位开始下降。
+===画面===
+const seconds = 20*t
+const left = exp(-0.10*seconds)
+const stock = 0.10*seconds*left
+const incoming = 0.001*left
+const outgoing = 0.001*stock
+const net = incoming-outgoing
+const fill = 115*stock
+const tip = 237-34*net/0.001
+frame(267,66,106,119,muted,2,12)
+if (fill > 0) {
+box(269,183-fill,102,fill,violet,0.42,4)
+}
+line(275,179,365,179,violet,2,0.65)
+line(251,120,267,120,muted,3)
+line(373,120,389,120,muted,3)
+dash(51,120,251,120,faint,2)
+dash(389,120,589,120,faint,2)
+arrow(251-190*incoming/0.001,120,251,120,blue,5)
+if (outgoing > 0) {
+arrow(389,120,389+190*outgoing/0.001,120,red,5)
+}
+mark(153,79,"v₁",blue)
+mark(478,79,"v₂",red)
+mark(320,45,"cᵢ",violet)
+dash(272,237,368,237,muted,1)
+if (net == 0) {
+dot(320,237,4,gold)
+} else {
+arrow(320,237,320,tip,net > 0 ? violet : red,3)
+}
+meter("生成速率",incoming,5,"mol/(L·s)",blue)
+meter("消耗速率",outgoing,5,"mol/(L·s)",red)

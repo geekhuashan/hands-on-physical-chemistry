@@ -1,0 +1,31 @@
+糖水平分，糖占比会变吗？
+移动分隔线
+蓝色是搅匀的蔗糖水，金点示意糖均匀散开。左份从100克缩到50克，水和糖的摩尔数都减半。各自再除以左份质量m，每克里的水和糖都照旧，所以用wₐ和wᵦ算出的xᵦ仍约为0.58%。
+===画面===
+const m = lerp(100,50,t)
+const nA = 0.9*m/18
+const nB = 0.1*m/342
+const left = 75
+const width = 490
+const split = left+width*m/100
+box(left,106,width,108,blue,0.09,4)
+box(left,106,split-left,108,blue,0.22,4)
+line(left,106,left+width,106,blue,2)
+line(left,84,left,215,ink,2)
+line(left,215,left+width,215,ink,2)
+line(left+width,84,left+width,215,ink,2)
+for(let i=0;i<60;i++){
+const col = i%20
+const row = floor(i/20)
+const x = left+width*(col+0.35+0.15*row)/20
+const y = 128+row*30+4*sin(col*2+row)
+dot(x,y,2.9,gold,x<split ? 0.95 : 0.3)
+}
+line(split,85,split,214,muted,3)
+line(split-8,85,split+8,85,muted,3)
+line(left,237,split,237,ink,1.5)
+line(left,231,left,243,ink,1.5)
+line(split,231,split,243,ink,1.5)
+mark((left+split)/2,264,"m",ink)
+meter("左份质量",m,1,"g",blue)
+meter("糖摩尔分数",100*nB/(nA+nB),2,"%",gold)

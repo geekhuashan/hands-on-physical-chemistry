@@ -1,0 +1,72 @@
+沿一根吸管转，哪个管口会抬起？
+弯形水分子
+直形二氧化碳
+标出三点|盯住接头和两个管口的圆心，每个圆心都需要三个坐标来记录小位移。|f_{\rm total}=3N=9
+沿杆轻转|看右图金点能否离开原位。换成直杆，青色参照线转过同一个角度，金点还在轴心。|z/L=\sin\alpha\sin\theta
+扣出振动|先从九项扣掉三项整体平移，再按这条轴能否移动圆心，扣三项或两项转动。|f_v=9-3-f_{\rm rot}
+图中用等长吸管示意平衡构型附近的小偏移，转到二十四度时，弯形端点抬高约为杆长的百分之三十九，直形端点仍在轴上。
+吸管模型
+垂轴截面
+沿右杆轻转
+===画面===
+const bend=k===0, ang=(bend?104.5:180)*pi/180, turn=24*ease(t,0,0.9), theta=turn*pi/180;
+const radial=bend?sin(ang):0, lift=radial*sin(theta), side=radial*cos(theta);
+const cx=154, cy=137, tube=99, hx=cx+tube*cos(ang), hy=cy+tube*radial;
+const px=hx+42*lift, py=cy+tube*side-101*lift;
+const gx=427, gy=197, scale=144, sx=gx+scale*radial, qx=gx+scale*side, qy=gy-scale*lift;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+for(let i=0;i<5;i++){
+const gridY=145+24*i;
+line(43,gridY,267,gridY,faint,1,0.32);
+}
+for(let i=0;i<7;i++){
+const gridX=55+28*i;
+line(gridX,140,gridX+20,246,faint,1,0.32);
+}
+line(44,137,269,137,muted,1.5,0.8);
+arrow(253,137,273,137,muted,1.5);
+line(cx,cy,hx,hy,muted,13,0.27);
+ring(hx,hy,12,muted,1.5,0.8);
+if(bend){
+dash(hx,hy,px,py,muted,1.5,0.65);
+arc(cx,cy,33,0,ang,aqua,2,0.65);
+}
+line(cx,cy,cx+tube,cy,blue,15);
+line(cx,cy,cx+tube,cy,ink,3,0.42);
+line(cx,cy,px,py,blue,15);
+line(cx,cy,px,py,ink,3,0.42);
+for(let i=0;i<4;i++){
+const ridge=216+i*6;
+line(ridge,131,ridge,143,aqua,1.5,0.8);
+}
+dot(cx+tube,cy,10,aqua);
+dot(cx+tube,cy,3,ink);
+dot(cx,cy,14,violet);
+dot(cx,cy,4,ink);
+dot(px,py,10,gold);
+dot(px,py,3,ink);
+for(let i=0;i<4;i++){
+const latticeX=gx+36*i, latticeY=gy-36*i;
+line(latticeX,66,latticeX,220,faint,1,0.55);
+line(396,latticeY,582,latticeY,faint,1,0.55);
+}
+arrow(394,gy,588,gy,muted,2);
+arrow(gx,225,gx,56,muted,2);
+mark(603,gy,"y",ink);
+mark(gx,42,"z",ink);
+if(!bend){ring(gx,gy,70,faint,2); line(gx,gy,gx+70,gy,muted,2); line(gx,gy,gx+70*cos(theta),gy-70*sin(theta),aqua,3); dot(gx+70*cos(theta),gy-70*sin(theta),5,aqua);} if(bend){
+arc(gx,gy,scale*radial,-24*pi/180,0,muted,2,0.75);
+line(gx,gy,sx,gy,muted,3,0.45);
+dash(qx,qy,qx,gy,aqua,1.5,0.75);
+dash(gx,qy,qx,qy,aqua,1.5,0.75);
+line(gx,gy,qx,qy,blue,3);
+if(turn>0){
+arc(gx,gy,scale*radial,-theta,0,aqua,3);
+}
+ring(sx,gy,8,muted,2);
+}
+ring(gx,gy,11,muted,2);
+dot(qx,qy,6,gold);
+meter("绕轴转角",turn,1,"°",blue);
+meter("抬高比",100*lift,1,"%",gold);

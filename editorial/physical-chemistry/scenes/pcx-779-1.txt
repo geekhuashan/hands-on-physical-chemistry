@@ -1,0 +1,31 @@
+摩擦接触多了，堵塞线往哪走？
+增加摩擦接触
+示意中，沿斜面移动的金点把权重从左端的φ₀交给右端的φₘ。f到一半时，两端各占一半，金点也落在两端高度的正中，φⱼ是57%。再往右，较低的φₘ占得更多，堵塞阈值就继续降。
+===画面===
+const f=t
+const j=0.60*(1-f)+0.54*f
+const x=lerp(125,515,f)
+const y=lerp(90,184,f)
+const w=390*f
+line(125,90,515,184,ink,4)
+line(125,241,515,241,ink,3)
+line(125,90,125,241,muted,2)
+line(515,184,515,241,muted,2)
+for(let i=0;i<12;i++){
+const a=(i+1)/13
+const s=lerp(125,515,a)
+line(s,lerp(90,184,a)+5,s,237,faint,2)
+}
+dash(125,y,x,y,gold,2)
+line(x,y,x,241,gold,4)
+line(125,248,125+w,248,aqua,6)
+line(125+w,248,515,248,blue,6)
+dot(125,90,5,blue)
+dot(515,184,5,aqua)
+dot(x,y,8,gold)
+mark(93,82,"φ₀",blue)
+mark(548,177,"φₘ",aqua)
+mark(x,y-27,"φⱼ",gold)
+mark(320,271,"f",aqua)
+meter("摩擦占比",f,2,"1",aqua)
+meter("堵塞阈值",100*j,1,"%",gold)

@@ -1,0 +1,81 @@
+两台冰箱的压力表谁会指得更高？
+同对比温度
+同实际温度
+压下活塞|看两只透明筒里的活塞下移，蓝色流体占据的空间缩短，把体积换成各自临界体积的倍数。|v_r=\frac{V_m}{V_c}
+换算刻度|看右图的点随活塞左移，沿曲线读出对比压强，乘回各自的临界压强才得到左侧表盘读数。|p=p_c\left(\frac{8T_r}{3v_r-1}-\frac{3}{v_r^2}\right)
+读出绝压|两筒都压到各自临界体积的两倍时，看两根指针，乙若继续降温，右图的琥珀点就竖直下落，乙表读数低过甲。|p_r=\frac{8T_r}{5}-0.75
+透明筒为一摩尔单相流体的范德华示意，表盘读绝对压强，乙锁住活塞降到五百开尔文时读四点二五兆帕。
+双筒压力表
+对比压强曲线
+调节活塞与温度
+===画面===
+const compress=ease(t,0,0.64), cool=k===1?ease(t,0.65,0.94):0, v=lerp(2.52,2,compress), temp=1.25-0.25*cool;
+const prA=10/(3*v-1)-3/(v*v), prB=8*temp/(3*v-1)-3/(v*v), pa=4.5*prA, pb=5*prB;
+const gx=382, gy=245, sx=281, sy=260, vMin=1.84, pMin=0.69, px=gx+sx*(v-vMin), ya=gy-sy*(prA-pMin), yb=gy-sy*(prB-pMin);
+const startP=10/(3*2.52-1)-3/(2.52*2.52), startX=gx+sx*(2.52-vMin), startY=gy-sy*(startP-pMin);
+box(20,18,274,264,faint,0.15,16);
+box(348,18,272,264,faint,0.15,16);
+for(let i=0;i<2;i++){
+const cx=91+132*i, tone=i===0?aqua:gold, pressure=i===0?pa:pb, volumeScale=i===0?0.277:0.312, height=150*volumeScale*v, py=257-height, refY=257-150*volumeScale*2.52;
+const needle=0.75*pi+1.5*pi*clip((pressure-3)/4), initial=0.75*pi+1.5*pi*clip((((i===0?4.5:5)*startP)-3)/4);
+const gasTone=i===1&&k===1?blue:tone, gasOpacity=i===1?0.24-0.11*cool:0.24;
+box(cx-4,102,8,31,muted,0.65,3);
+dot(cx,69,39,faint,1);
+ring(cx,69,39,muted,2);
+arc(cx,69,32,0.75*pi,2.25*pi,tone,2,0.75);
+for(let j=0;j<9;j++){
+const a=0.75*pi+j*1.5*pi/8, r=j%2===0?25:28;
+line(cx+r*cos(a),69+r*sin(a),cx+31*cos(a),69+31*sin(a),ink,1,0.8);
+}
+dash(cx,69,cx+24*cos(initial),69+24*sin(initial),muted,1.5,0.85);
+line(cx,69,cx+27*cos(needle),69+27*sin(needle),tone,2.5);
+dot(cx,69,4,tone);
+box(cx-41,126,82,137,blue,0.09,8);
+box(cx-38,py,76,height,gasTone,gasOpacity,4);
+for(let j=0;j<12;j++){
+const fx=((j*7)%13+0.5)/13, fy=(floor(j/4)+0.5)/3, drift=sin(t*14+j*2.1)*(i===1?1-0.42*cool:1);
+dot(cx-34+68*fx+3*drift,py+height*fy+4*drift,2.4,gasTone,0.8);
+}
+frame(cx-41,126,82,137,muted,2,8);
+line(cx-35,257,cx+35,257,muted,2);
+line(cx,129,cx,py-4,ink,4,0.76);
+dash(cx-38,refY,cx+38,refY,muted,1.5,0.85);
+box(cx-39,py-4,78,8,tone,1,3);
+for(let j=0;j<6;j++){
+const yy=257-j*150*volumeScale/2;
+line(cx+42,yy,cx+(j%2===0?51:47),yy,muted,1.3,0.9);
+}
+if(compress<0.98){
+arrow(cx-53,py-20,cx-53,py+5,tone,2,0.75*(1-compress));
+}
+if(i===1&&cool>0){
+arrow(cx-33,219,cx-59,219,blue,2,cool);
+arrow(cx-33,237,cx-59,237,blue,2,cool);
+}
+}
+for(let j=0;j<5;j++){
+line(gx,gy-39*j,599,gy-39*j,faint,1,0.7);
+line(gx+42*j,44,gx+42*j,gy,faint,1,0.7);
+}
+arrow(gx,gy,601,gy,muted,1.5);
+arrow(gx,gy,gx,34,muted,1.5);
+mark(603,263,"vᵣ",muted);
+mark(365,39,"pᵣ",muted);
+for(let j=0;j<42;j++){
+const a=vMin+0.75*j/42, b=vMin+0.75*(j+1)/42, ax=gx+sx*(a-vMin), bx=gx+sx*(b-vMin), ca=10/(3*a-1)-3/(a*a), cb=10/(3*b-1)-3/(b*b);
+line(ax,gy-sy*(ca-pMin),bx,gy-sy*(cb-pMin),blue,2,0.7);
+if(b>=v){
+line(max(ax,px),ax<px?ya:gy-sy*(ca-pMin),bx,gy-sy*(cb-pMin),aqua,3,0.9);
+}
+}
+dash(px,ya,px,gy,muted,1,0.65);
+dash(gx,ya,px,ya,aqua,1,0.55);
+dash(gx,yb,px,yb,gold,1,0.55);
+ring(startX,startY,5,muted,1.5,0.9);
+if(cool>0){
+line(px,ya,px,yb,gold,2.5,0.9);
+}
+ring(px,ya,8,aqua,2);
+dot(px,yb,4.5,gold);
+meter("甲绝压",pa,3,"MPa",aqua);
+meter("乙绝压",pb,3,"MPa",gold);

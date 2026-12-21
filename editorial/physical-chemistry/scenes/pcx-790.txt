@@ -1,0 +1,72 @@
+裂纹短到四分之一，要多用多少拉力？
+半长10微米
+半长2.5微米
+钵中裂口|研杵压向钵底的颜料，放大图里蓝色颗粒中的横缝在局部拉伸下逐渐张开。|A_{\rm new}/h=4l
+两面算账|右图青绿曲线是裂纹每伸长一点释放的能量，金色竖线量出它离表面代价还有多远。|\frac{d\Delta G}{dl}=4\gamma_s-\frac{2\pi\sigma^2l}{E}
+碰到门槛|金点碰到白线时两项刚好相抵，切到短裂纹可见交点右移到两倍拉应力处。|\sigma_c=\sqrt{\frac{2E\gamma_s}{\pi l}}
+薄板示意采用线弹性平面应力，裂口开度夸大，假设半长十微米时，门槛约为56.4兆帕。
+研钵与裂口
+扩展能量收支
+逐渐加压
+===画面===
+const u=ease(t,0,0.94), half=k===0?10:2.5, elastic=50*pow(10,9), surface=1;
+const critical=sqrt(2*elastic*surface/(pi*half/1000000))/1000000, stress=u*critical, release=2*pi*pow(stress*1000000,2)*(half/1000000)/elastic, cost=4*surface;
+const cx=112, cy=97, span=4.4*half, opening=1+u*half*0.53, push=12*stress/113;
+const ox=379, oy=246, sx=1.83, sy=35, px=ox+sx*stress, py=oy-sy*release, level=oy-sy*cost;
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1);
+ring(cx,cy,65,faint,1);
+line(142,155,186,225,muted,1);
+oval(155,269,124,9,faint,0.45);
+oval(155,228,117,46,muted,0.65);
+oval(155,216,119,29,ink);
+oval(155,217,111,24,muted);
+oval(155,220,102,19,blue,0.28);
+arc(155,140,101,0.79,2.35,ink,1,0.4);
+oval(161,226,74,11,violet,0.72);
+for(let i=0;i<9;i++){
+const grainX=105+13*i, grainY=226+4*sin(i*2.3);
+dot(grainX,grainY,3+cos(i*2),blue,0.86);
+}
+line(264,107+push,192,211+push,muted,23);
+line(260,102+push,190,207+push,ink,17);
+oval(189,207+push,13,9,ink);
+line(263,144+push,244,173+push,gold,2,0.25+0.75*u);
+arrow(244,173+push,236,185+push,gold,2,0.25+0.75*u);
+ring(186,225,6,aqua,1);
+oval(cx,cy,57,41,blue,0.8);
+oval(cx,cy-7,49,26,aqua,0.13);
+arc(cx,cy,39,3.65,5.77,ink,1,0.42);
+dash(cx-span,cy,cx+span,cy,ink,1,0.62);
+oval(cx,cy,span,opening,faint);
+dot(cx-span,cy,2,gold);
+dot(cx+span,cy,2,gold);
+arrow(cx,cy-13,cx,cy-22-13*u,gold,2,0.34+0.66*u);
+arrow(cx,cy+13,cx,cy+22+13*u,gold,2,0.34+0.66*u);
+for(let i=0;i<6;i++){
+const gridX=ox+sx*20*(i+1);
+line(gridX,70,gridX,oy,faint,1);
+}
+for(let i=0;i<4;i++){
+const gridY=oy-sy*(i+1);
+line(ox,gridY,599,gridY,faint,1);
+}
+arrow(ox,oy,609,oy,muted,1.5);
+arrow(ox,oy,ox,60,muted,1.5);
+mark(607,269,"σ",ink);
+mark(379,42,"g",ink);
+line(ox,level,599,level,ink,1.5);
+for(let i=0;i<32;i++){
+const a=i/32, b=(i+1)/32;
+line(ox+sx*critical*a,oy-sy*cost*a*a,ox+sx*critical*b,oy-sy*cost*b*b,aqua,1.5,0.38);
+line(ox+sx*stress*a,oy-sy*release*a*a,ox+sx*stress*b,oy-sy*release*b*b,aqua,3);
+}
+dash(ox+sx*critical,level,ox+sx*critical,oy,muted,1,0.55);
+ring(ox+sx*critical,level,5,ink,1);
+dash(px,py,px,oy,gold,1,0.72);
+dash(ox,py,px,py,aqua,1,0.55);
+line(px,level,px,py,gold,2,0.84);
+line(px-4,level,px+4,level,gold,1.5);
+dot(px,py,4.5,gold);
+meter("拉应力",stress,1,"MPa",blue);
+meter("释放斜率",release,2,"J/m²",aqua);

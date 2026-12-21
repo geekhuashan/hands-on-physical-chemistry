@@ -1,0 +1,76 @@
+果冻孔口收紧，大球还剩多少空间？
+孔半径 5 nm
+孔半径 4 nm
+坑底洇色|杯里浅坑下的淡色慢慢往下洇，沿虚线放大一个水孔，看收窄的孔怎样限制球心。|r=R_p-a
+球心亮区|青色圆面收进孔边，球越大，球心越得离壁远些，用亮区面积除以整个孔口面积。|K=(1-a/R_p)^2
+扩散折减|右图两点随孔口收窄而下移，紫色大球降得更低，金色小球的读数再乘水中扩散系数和孔隙率并除以曲折度。|D_{\rm eff}\approx D_0\varepsilon K/\tau
+杯中洇色与纳米孔口均为放大示意，假设孔隙率零点八、曲折度二，五纳米孔中小球的有效扩散系数为一点二八乘十的负十次方平方米每秒。
+果冻与水孔
+球心面积比
+收窄水孔
+===画面===
+const u=ease(t,0,0.94), target=k===0?5:4, pore=lerp(6,target,u), smallK=pow(1-1/pore,2), largeK=pow(1-3/pore,2);
+const cx=221, cy=149, scale=10, outer=scale*pore, inner=outer-scale, bigInner=outer-3*scale;
+const gx=376, gy=247, gw=221, gh=190, domain=4, sx=gx+gw/domain, lx=gx+3*gw/domain, sy=gy-gh*smallK, ly=gy-gh*largeK;
+box(0,0,640,300,faint);
+line(321,30,321,271,faint,1,0.7);
+oval(88,246,55,8,faint,0.65);
+box(41,99,94,132,blue,0.18,15);
+oval(88,101,47,14,aqua,0.23);
+line(46,118,46,214,ink,2,0.25);
+for(let i=0;i<6;i++){
+const yy=123+i*17;
+line(117,yy,129,yy,muted,1,0.5);
+}
+line(33,91,40,219,muted,2);
+line(143,91,136,219,muted,2);
+arc(88,218,48,0,pi,muted,2);
+oval(88,91,55,16,muted,0.13);
+arc(88,91,55,0,pi,muted,2,0.8);
+arc(88,91,55,pi,2*pi,muted,2,0.5);
+for(let i=0;i<6;i++){
+const layer=5-i, depth=layer*(2+7*t);
+oval(88,109+depth,11+layer*(0.9+2*t),4+layer*(0.45+0.75*t),violet,0.19-0.024*layer);
+}
+oval(88,102,18,7,faint,0.72);
+arc(88,99,17,0,pi,violet,2,0.65);
+oval(88,105,10,4,violet,0.82);
+ring(108,130,8,aqua,1,0.8);
+dash(116,126,165,116,aqua,1,0.5);
+dash(114,136,168,177,aqua,1,0.5);
+ring(cx,cy,60,muted,1,0.55);
+dot(cx,cy,outer,blue,0.23);
+dot(cx,cy,inner,aqua,0.22);
+ring(cx,cy,outer,blue,2.5);
+ring(cx,cy,inner,aqua,1.4,0.85);
+ring(cx,cy,bigInner,violet,1.4,0.9);
+const angle=2*pi*u-pi/3, bx=cx+inner*cos(angle), by=cy+inner*sin(angle);
+line(cx,cy,bx,by,aqua,1.5,0.8);
+line(bx,by,cx+outer*cos(angle),cy+outer*sin(angle),gold,2);
+dot(bx,by,scale,gold,0.3);
+ring(bx,by,scale,gold,1.6);
+dot(bx,by,2.7,gold);
+dot(cx,cy,2.5,ink,0.8);
+for(let i=0;i<4;i++){
+const y=gy-gh*i/4;
+line(gx,y,gx+gw,y,faint,1,0.52);
+}
+arrow(gx,gy,607,gy,muted,1.6);
+arrow(gx,gy,gx,46,muted,1.6);
+mark(357,53,"K",ink);
+mark(606,267,"a",ink);
+for(let i=0;i<44;i++){
+const a0=domain*i/44, a1=domain*(i+1)/44, x0=gx+gw*i/44, x1=gx+gw*(i+1)/44;
+line(x0,gy-gh*pow(1-a0/6,2),x1,gy-gh*pow(1-a1/6,2),muted,1.4,0.55);
+line(x0,gy-gh*pow(1-a0/pore,2),x1,gy-gh*pow(1-a1/pore,2),aqua,2.5);
+}
+dash(sx,sy,sx,gy,gold,1,0.55);
+dash(lx,ly,lx,gy,violet,1,0.65);
+dash(gx,sy,sx,sy,gold,1,0.42);
+dash(gx,ly,lx,ly,violet,1,0.46);
+ring(sx,gy-gh*pow(1-1/6,2),4,gold,1.3,0.65);
+ring(lx,gy-gh*pow(1-3/6,2),4,violet,1.3,0.75);
+dot(sx,sy,5.2,gold);
+dot(lx,ly,5.2,violet);
+meter("孔半径",pore,2,"nm",blue);
+meter("小球扩散",2*smallK,3,"×10⁻¹⁰ m²/s",gold);

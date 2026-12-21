@@ -1,0 +1,31 @@
+左杯翻倍，回程怎么变四倍？
+抬高左杯液面
+示意取a＝1、b＝2，右杯y固定为2。左杯x从0.5升到1，青箭头所指的去程bx只翻倍，金箭头所指的回程x²y却从0.5升到2，因为两个x因子都翻倍。每支箭头从一杯扣掉多少，就给另一杯加多少。
+===画面===
+const a=1
+const b=2
+const x=lerp(0.5,1,t)
+const y=2
+const forward=b*x
+const back=x*x*y
+const leftLevel=237-44*x
+const rightLevel=237-44*y
+oval(320,251,236,12,faint,0.55)
+box(96,leftLevel,130,237-leftLevel,blue,0.24,4)
+box(414,rightLevel,130,237-rightLevel,violet,0.24,4)
+line(98,leftLevel,224,leftLevel,blue,3)
+line(416,rightLevel,542,rightLevel,violet,3)
+frame(96,132,130,105,ink,2,8)
+frame(414,132,130,105,ink,2,8)
+dash(102,215,220,215,muted,1,0.65)
+arrow(228,168,412,168,aqua,2+2*forward)
+arrow(412,208,228,208,gold,2+3*back)
+arrow(160,68,160,130,blue,2+2*a)
+arrow(94,222,38,222,red,2+3*x)
+mark(130,82,"a",ink)
+mark(321,147,"bx",aqua)
+mark(321,232,"x²y",ink)
+mark(54,198,"x",red)
+mark(475,115,"y",violet)
+meter("去程",forward,2,"无量纲",aqua)
+meter("回程",back,2,"无量纲",gold)

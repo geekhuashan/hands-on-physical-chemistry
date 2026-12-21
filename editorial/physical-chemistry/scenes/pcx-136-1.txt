@@ -1,0 +1,30 @@
+第二刀为什么只切下四分之一？
+拉开两次切口
+上方虚线标出原长，蓝框标出本轮切开前的长度。第一刀把对应280 K的纸带平分，左侧金色一段对应140 K。第二刀只把这段再平分，留下的金色一段对应70 K，正好是原长的四分之一。
+===画面===
+const second=t>=0.5
+const phase=second?2*t-1:2*t
+const gap=24*sin(pi*phase/2)
+const current=second?140:280
+const next=0.5*current
+const x=65
+const y=132
+const full=476
+const width=full*current/280
+const half=width/2
+const cut=x+half
+dash(x,91,x+full,91,muted,2)
+line(x,84,x,99,muted,2)
+line(x+full,84,x+full,99,muted,2)
+mark(x+full/2,62,"T₀",ink)
+box(x,y,half,42,gold,0.88,3)
+box(cut+gap,y,half,42,blue,0.52,3)
+frame(x,y,width,42,blue,2,0.78,3)
+dash(cut,y-18,cut,y+52,muted,2)
+line(x,y+75,cut,y+75,gold,2)
+line(x,y+69,x,y+81,gold,2)
+line(cut,y+69,cut,y+81,gold,2)
+mark(x+half/2,y+106,"Tₙ₊₁",ink)
+mark(x+width+24,y-23,"Tₙ",blue)
+meter("本轮温度",current,0,"K",blue)
+meter("下轮温度",next,0,"K",gold)

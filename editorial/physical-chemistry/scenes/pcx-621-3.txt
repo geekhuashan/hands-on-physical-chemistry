@@ -1,0 +1,34 @@
+峰数少了，峰距为何更长？
+加大能量损失
+上下两列波用同一把尺，横箭头各跨一个峰距。损失项ΔE除以hc后，从1/λₐ里扣掉。蓝波在同样长的距离里排下的周期就更少，峰距λₑ便从约440纳米拉宽到约470纳米。
+===画面===
+const inputWave=365
+const loss=lerp(0.58,0.76,t)
+const inverse=1/inputWave-loss/1240
+const outputWave=1/inverse
+const scale=0.49
+const start=94
+const endA=start+scale*inputWave
+const endE=start+scale*outputWave
+line(47,105,593,105,faint,1)
+line(47,217,593,217,faint,1)
+for(let i=0;i<96;i++){
+const x1=48+i*5.65
+const x2=x1+5.65
+line(x1,105-26*cos(2*pi*(x1-start)/(scale*inputWave)),x2,105-26*cos(2*pi*(x2-start)/(scale*inputWave)),violet,3)
+line(x1,217-26*cos(2*pi*(x1-start)/(scale*outputWave)),x2,217-26*cos(2*pi*(x2-start)/(scale*outputWave)),blue,3)
+}
+dash(start,51,start,77,muted,1)
+dash(endA,51,endA,77,muted,1)
+arrow(start,51,endA,51,violet,2)
+dash(start,194,start,263,muted,1)
+dash(endE,194,endE,263,muted,1)
+arrow(start,263,endE,263,blue,2)
+dot(start,79,4,violet)
+dot(endA,79,4,violet)
+dot(start,191,4,blue)
+dot(endE,191,4,blue)
+mark((start+endA)/2,28,"λₐ",violet)
+mark((start+endE)/2,285,"λₑ",blue)
+meter("波长倒数",inverse*1000,2,"10⁻³ nm⁻¹",muted)
+meter("发射波长",outputWave,0,"nm",blue)

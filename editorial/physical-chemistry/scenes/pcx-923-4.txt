@@ -1,0 +1,34 @@
+并入一块，平均数怎么变？
+扩大取样体积
+灰色虚线标出原取样区的右边界，金色边界向右移动，取样体积逐渐加倍。温度和压强固定，平均分子数随体积从约两千五百万增到五千万，标准差增至原来的√2倍。蓝点只示意分子。
+===画面===
+const volume=1+t;
+const mean=1.04e5*volume*1e-18/(1.38e-23*300);
+const sigma=sqrt(mean);
+const left=125;
+const right=left+150*volume;
+const top=100;
+const bottom=235;
+line(left+65,55,right+65,55,faint,2);
+line(right+65,55,right+65,190,faint,2);
+line(left+65,190,right+65,190,faint,2);
+box(left,top,150*volume,135,blue,0.05);
+line(left,top,left+65,55,blue,2);
+line(left,bottom,left+65,190,blue,2);
+line(left+65,55,left+65,190,blue,2);
+frame(left,top,150*volume,135,blue,2);
+line(right,top,right+65,55,gold,3);
+line(right,bottom,right+65,190,gold,3);
+line(right,top,right,bottom,gold,3);
+dash(275,100,275,235,muted,2);
+dash(275,100,340,55,muted,2);
+for(let i=0;i<36;i++){
+const u=(i+0.5)/36;
+const px=left+12+(150*volume-24)*u;
+const py=top+18+99*(0.5+0.5*sin(i*2.4+2*pi*t));
+dot(px,py,3,blue,0.7);
+}
+mark(110,65,"V",ink);
+mark(480,245,"pV",ink);
+meter("平均分子数",mean/1e6,1,"百万个",blue);
+meter("标准差",sigma/1000,1,"千个",gold);

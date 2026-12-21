@@ -1,0 +1,29 @@
+空位乘回来，怎么成了已占？
+拉伸空位薄片
+示意中，滑到浓度3毫摩尔每升时，上方灰色空位宽占整片的四分之一。把它平移复制到下方，再沿宽度放大Kc倍。此时Kc等于3，放大后的青色薄片正好贴齐上方的θ，乘积就是已占比例。
+===画面===
+const c = 1 + 2*t
+const whole = 440
+const vacant = whole/(1+c)
+const covered = c*vacant
+const edge = 100 + covered
+const tip = 100 + vacant
+box(100,76,whole,43,muted,0.22,4)
+box(100,76,covered,43,aqua,0.65,4)
+frame(100,76,whole,43,ink,1,1,4)
+line(edge,76,edge,119,ink,2)
+mark((100+edge)/2,53,"θ",aqua)
+mark((edge+540)/2,53,"1−θ",muted)
+dash(edge,122,100,190,muted,1,0.55)
+dash(540,122,tip,190,muted,1,0.55)
+box(100,190,covered,40,aqua,0.55,4)
+frame(100,190,covered,40,aqua,2,1,4)
+line(100,190,tip,190,ink,3)
+line(tip,185,tip,197,ink,2)
+dash(edge,122,edge,234,aqua,1,0.65)
+line(100,241,edge,241,aqua,2)
+line(100,235,100,247,aqua,2)
+line(edge,235,edge,247,aqua,2)
+mark((100+edge)/2,267,"Kc",ink)
+meter("放大倍数",c,2,"倍",blue)
+meter("乘积",100*covered/whole,1,"%",aqua)

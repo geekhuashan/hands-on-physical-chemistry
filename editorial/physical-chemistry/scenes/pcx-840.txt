@@ -1,0 +1,71 @@
+两颗珠子能合成多重的一颗？
+各50克
+80与20克
+找质心|看金色十字沿托盘向右滑，蓝珠与青珠绕它转，质量较大的珠子离十字更近。|\displaystyle m_1a=m_2b,\quad a+b=r
+合成一颗|右上把珠间箭头的尾端固定，箭头尖随左边细杆转动，两珠质量合成约化质量。|\displaystyle \mu=\frac{m_1m_2}{m_1+m_2}
+沿线算能|两边同步加快转动，金点沿能量抛物线上升，到相同末速时比较两组的终点高度。|\displaystyle T_{\rm rel}=\frac12\mu r^2\omega^2
+示意采用点珠轻杆，珠距为0.20米，假设外力矩使两组同步加速至5弧度每秒，等质量组终值为0.0125焦耳。
+滑行的双珠
+相对运动能量
+逐渐拨快细杆
+===画面===
+const s=min(t/0.9,1), w=5*s, theta=5*s*s;
+const m1=k===0?0.050:0.080, m2=k===0?0.050:0.020, total=m1+m2, mu=m1*m2/total;
+const energy=0.5*mu*0.20*0.20*w*w, cx=139+30*s, cy=150, rod=116;
+const a=rod*m2/total, b=rod*m1/total, ux=cos(theta), uy=sin(theta);
+const x1=cx+a*ux, y1=cy+a*uy, x2=cx-b*ux, y2=cy-b*uy;
+const pr1=k===0?13:16, pr2=k===0?13:10, gx=382+210*s, gy=261-104*energy/0.0125;
+box(22,24,270,252,faint,0.35,25);
+frame(22,24,270,252,muted,3,1,25);
+frame(30,32,254,236,faint,1,1,20);
+for(let i=0;i<9;i++){
+line(44+27*i,35,44+27*i,41,muted,1,0.7);
+}
+dash(85,150,236,150,muted,1,0.6);
+arrow(200,244,247,244,muted,2,0.8);
+ring(139+rod*m2/total,150,pr1,blue,2,0.3);
+ring(139-rod*m1/total,150,pr2,aqua,2,0.3);
+line(139-rod*m1/total,150,139+rod*m2/total,150,muted,3,0.25);
+ring(cx,cy,a,blue,1,0.24);
+ring(cx,cy,b,aqua,1,0.24);
+for(let i=0;i<32;i++){
+const z0=s*i/32, z1=s*(i+1)/32, h0=5*z0*z0, h1=5*z1*z1;
+line(139+30*z0+a*cos(h0),150+a*sin(h0),139+30*z1+a*cos(h1),150+a*sin(h1),blue,2,0.35);
+line(139+30*z0-b*cos(h0),150-b*sin(h0),139+30*z1-b*cos(h1),150-b*sin(h1),aqua,2,0.35);
+}
+line(x2,y2,x1,y1,ink,5,0.9);
+dot(x1,y1,pr1,blue);
+dot(x2,y2,pr2,aqua);
+dot(x1-4,y1-4,3,ink,0.7);
+dot(x2-3,y2-3,2.5,ink,0.7);
+line(cx-6,cy,cx+6,cy,gold,2);
+line(cx,cy-6,cx,cy+6,gold,2);
+arrow(x1,y1,x1-uy*25*s*m2/total,y1+ux*25*s*m2/total,blue,2);
+arrow(x2,y2,x2+uy*25*s*m1/total,y2-ux*25*s*m1/total,aqua,2);
+ring(484,79,39,faint,1);
+arc(484,79,39,0,theta,blue,2,0.6);
+dot(484,79,3,muted);
+arrow(484,79,484+39*ux,79+39*uy,gold,2);
+dot(484+39*ux,79+39*uy,8,violet);
+arrow(484+39*ux,79+39*uy,484+39*ux-uy*22*s,79+39*uy+ux*22*s,aqua,2);
+mark(548,79,"r",ink);
+line(382,261,607,261,muted,2);
+arrow(382,261,382,144,muted,2);
+mark(608,280,"ω",ink);
+mark(361,149,"T",ink);
+for(let i=0;i<5;i++){
+line(382,261-26*i,592,261-26*i,faint,1,0.55);
+}
+for(let i=0;i<40;i++){
+const v0=5*i/40, v1=5*(i+1)/40, other=k===0?0.016:0.025;
+line(382+42*v0,261-104*0.02*other*v0*v0/0.0125,382+42*v1,261-104*0.02*other*v1*v1/0.0125,muted,2,0.35);
+line(382+42*v0,261-104*0.02*mu*v0*v0/0.0125,382+42*v1,261-104*0.02*mu*v1*v1/0.0125,blue,2);
+const v2=w*i/40, v3=w*(i+1)/40;
+line(382+42*v2,261-104*0.02*mu*v2*v2/0.0125,382+42*v3,261-104*0.02*mu*v3*v3/0.0125,gold,3);
+}
+dash(gx,261,gx,gy,gold,1,0.65);
+dash(382,gy,gx,gy,gold,1,0.65);
+ring(592,261-104*mu/0.025,5,blue,2,0.6);
+dot(gx,gy,5,gold);
+meter("角速度",w,2,"rad/s",blue);
+meter("相对动能",energy*1000,2,"mJ",gold);

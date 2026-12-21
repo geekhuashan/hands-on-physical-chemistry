@@ -1,0 +1,31 @@
+两边都在转，为什么不增不减？
+推进平衡时间
+沿用后面的演算设定。上方蓝箭头送A变成B，下方青绿箭头送B变回A。左槽的aₑ虽只有右槽bₑ的三分之一，k_f却是k_r的三倍。过4分钟，两向各累计转过相当于总量3%的浓度，右槽恰好补回流出的量。
+===画面===
+const minutes=8*t
+const phase=minutes/4
+frame(52,76,150,150,muted,2,1,18)
+frame(438,76,150,150,muted,2,1,18)
+mark(127,48,"aₑ",blue)
+mark(513,48,"bₑ",aqua)
+line(202,115,438,115,faint,10)
+line(202,187,438,187,faint,10)
+arrow(210,115,430,115,blue,4)
+arrow(430,187,210,187,aqua,4)
+for(let i=0;i<12;i++){
+const row=floor(i/4)
+const col=i-4*row
+dot(462+34*col,103+48*row,8,aqua,0.82)
+}
+for(let i=0;i<4;i++){
+dot(91+69*(i-2*floor(i/2)),110+80*floor(i/2),8,blue,0.82)
+}
+for(let i=0;i<3;i++){
+const p=phase+i/3-floor(phase+i/3)
+dot(213+214*p,115,6,blue)
+dot(427-214*p,187,6,aqua)
+}
+mark(320,84,"k_f",blue)
+mark(320,219,"k_r",aqua)
+meter("正向累计",0.75*minutes,1,"%",blue)
+meter("逆向累计",0.75*minutes,1,"%",aqua)

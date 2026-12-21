@@ -1,0 +1,43 @@
+颜色停住时，两边怎么算平？
+调高有效光强
+每档光强都看稳态。上排紫段和金段合计是正向光致速率常数乘总浓度。下排紫段与上排对齐，两段红色分别表示光致和热致消耗，合计恰与上排金段等长。光强从半档升至全档，窗内蓝区由五成增至六成。
+===画面===
+const light=0.5+0.5*t
+const forward=0.030*light
+const reverse=0.010*light
+const thermal=0.010
+const f=forward/(forward+reverse+thermal)
+const origin=154
+const common=origin+12000*forward*f
+const joint=common+12000*reverse*f
+const end=origin+12000*forward
+const split=104+432*(1-f)
+const reverseMid=(common+joint)/2
+const thermalMid=(joint+end)/2
+box(104,101,432,96,faint,0.9,18)
+box(106,103,split-106,92,aqua,0.24,14)
+box(split,103,534-split,92,blue,0.30,14)
+frame(104,101,432,96,ink,2,18)
+line(split,103,split,195,blue,2)
+for(let i=0;i<8;i++){
+const y=114+10*i
+line(117,y,523,y,muted,1,0.19)
+}
+dash(origin,75,origin,224,muted,1,0.55)
+dash(common,75,common,224,violet,1,0.6)
+dash(end,75,end,224,muted,1,0.55)
+line(origin,75,common,75,violet,8)
+line(common,75,end,75,gold,8)
+line(origin,224,common,224,violet,8)
+line(common,224,joint,224,red,8,0.52)
+line(joint,224,end,224,red,8)
+line(reverseMid,230,reverseMid-12,241,muted,1)
+line(thermalMid,230,thermalMid+12,241,muted,1)
+mark(110,75,"j_f",gold)
+mark(110,224,"Σ",ink)
+mark(185,149,"A",ink)
+mark(453,149,"B",ink)
+mark(reverseMid-12,260,"j_r",red)
+mark(thermalMid+12,260,"k_d",red)
+meter("稳态深色",100*f,1,"%",blue)
+meter("光致正向",forward,3,"s⁻¹",gold)

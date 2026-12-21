@@ -1,0 +1,37 @@
+纯石头变厚，活度也变吗？
+加厚碳酸钙
+蓝色晶块从2克加到4克，新添部分仍排着同样的格点，这里只示意纯固体，不画化学键。紫色氧化钙也保持纯相，两处活度都取1。假设气体逸度固定为10千帕，代入Q中的两个1，仍得10除以100等于0.10。
+===画面===
+const m=2+2*t;
+const h=55+55*t;
+frame(65,40,510,215,muted,2);
+line(65,245,575,245,muted,2);
+box(100,245-h,225,h,blue,0.18);
+frame(100,245-h,225,h,blue,2);
+box(390,190,120,55,violet,0.18);
+frame(390,190,120,55,violet,2);
+for(let i=0;i<40;i++){
+const c=i%8;
+const r=floor(i/8);
+const x=115+28*c;
+const y=232-20*r;
+const a=clip((h-13-20*r)/8);
+dot(x,y,3,blue,a);
+}
+for(let i=0;i<12;i++){
+const c=i%6;
+const r=floor(i/6);
+dot(402+19*c,205+23*r,3,violet);
+}
+for(let i=0;i<8;i++){
+const x=120+57*i+6*sin(2*pi*t+i);
+const y=78+15*cos(2*pi*t+i);
+dot(x,y,5,aqua);
+}
+dash(90,190,335,190,muted,1);
+arrow(345,190,345,245-h,gold,3);
+mark(205,115,"1",blue);
+mark(450,163,"1",violet);
+mark(550,85,"Q",aqua);
+meter("碳酸钙",m,1,"g",blue);
+meter("反应商",0.10,2,"",aqua);

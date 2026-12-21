@@ -1,0 +1,34 @@
+样品走完了两杯间的几成？
+移动样品位置
+示意把两杯之间做成一条斜尺，金色滑块代表饮料。它从全程三分之一走到三分之二时，Eₓ从118降到59毫伏，pₓ从5.00升到6.00。蓝色已走段除以整段，就是式中电压差的比值，乘3再加4便找到样品。
+===画面===
+const f=(1+t)/3;
+const px=4+3*f;
+const ex=177*(1-f);
+const x=110+420*f;
+const y=85+120*f;
+line(110,85,530,205,muted,16,0.18);
+line(110,85,530,205,ink,2);
+line(110,99,530,219,muted,2);
+line(110,85,x,y,blue,8);
+for(let i=0;i<7;i++){
+const q=i/6;
+const xx=110+420*q;
+const yy=85+120*q;
+line(xx-3,yy-9,xx+3,yy+9,ink,2);
+}
+ring(110,85,10,aqua,3);
+ring(530,205,10,aqua,3);
+dot(x,y,10,gold);
+ring(x,y,15,gold,2);
+line(x,y-18,x,y-40,gold,2);
+mark(x,y-57,"pₓ",gold);
+mark(83,60,"p₁",ink);
+mark(554,235,"p₂",ink);
+dash(110,255,530,255,muted,1);
+arrow(110,255,x,255,blue,3);
+line(110,246,110,264,muted,2);
+line(530,246,530,264,muted,2);
+mark(320,281,"3",ink);
+meter("样品电压",ex,0,"mV",blue);
+meter("样品酸度",px,2,"",gold);

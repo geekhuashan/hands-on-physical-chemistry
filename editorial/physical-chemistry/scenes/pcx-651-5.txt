@@ -1,0 +1,31 @@
+底物加到27还差平台多少？
+增加底物
+红线量出橙点离平台还有多远。自由抑制剂固定在每升2毫摩尔时，竞争项是每升3毫摩尔。上下同除以cₛ后，底物加到每升27毫摩尔，分母就是1＋3÷27，初速达到平台的九成，红线还留着一成。
+===画面===
+const s=3+24*t
+const v=0.010*s/(3+s)
+const x=82+17*s
+const y=243-176*v/0.010
+dash(82,67,574,67,muted,2)
+dash(82,155,574,155,faint,1)
+arrow(82,243,587,243,muted,2)
+arrow(82,243,82,32,muted,2)
+mark(58,40,"v",ink)
+mark(600,261,"cₛ",ink)
+mark(116,43,"vₘ",ink)
+for(let i=0;i<72;i++){
+const a=28*i/72
+const b=28*(i+1)/72
+const ya=243-176*a/(3+a)
+const yb=243-176*b/(3+b)
+line(82+17*a,ya,82+17*b,yb,blue,3)
+}
+dash(x,y,x,242,muted,1)
+dash(x,67,x+19,67,red,1)
+dash(x,y,x+19,y,red,1)
+line(x+19,67,x+19,y,red,2)
+line(x+14,67,x+24,67,red,2)
+line(x+14,y,x+24,y,red,2)
+dot(x,y,6,gold)
+meter("自由底物",s,1,"mmol/L",blue)
+meter("初速",v,5,"mmol/(L·min)",gold)

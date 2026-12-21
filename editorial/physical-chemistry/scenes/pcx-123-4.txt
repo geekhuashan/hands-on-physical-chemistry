@@ -1,0 +1,28 @@
+减去TS，哪一块抵消？
+加大温度小步
+固定V做示意，细条放大显示。金长边是T，竖边是S。青色横条T dS先记进dU，再随d(TS)扣掉。温度小步拉到3开尔文，两笔各约0.037焦耳，只留下右侧紫条的负值−S dT。
+===画面===
+const dT=1+2*t
+const dS=0.012471*dT/300
+const w=308
+const h=100
+const dw=w*dT/300*14
+const dh=h*dS/0.030*14
+box(108,112,w,h,gold,0.15)
+frame(108,112,w,h,gold,2)
+box(108,112-dh,w,dh,aqua,0.65)
+box(416,112,dw,h,violet,0.68)
+frame(108,241,w,dh,aqua,2)
+dash(108,112-dh,78,112-dh,muted,1)
+dash(108,241,78,241,muted,1)
+arrow(78,235,78,109-dh,muted,2)
+line(108,221,416,221,gold,2)
+line(98,112,98,212,gold,2)
+mark(266,184,"TS",gold)
+mark(266,227,"T",ink)
+mark(61,167,"S",ink)
+mark(269,60,"TdS",aqua)
+mark(506,161,"−SdT",violet)
+line(416+dw+4,161,466,161,violet,2)
+meter("内能加项",300*dS,3,"J",aqua)
+meter("乘积减项",-300*dS,3,"J",red)

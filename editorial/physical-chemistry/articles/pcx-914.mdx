@@ -1,0 +1,77 @@
+---
+title: "一种乙醇，氢核为何分站两处？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-914"
+summary: "免洗洗手液中的乙醇只有一种分子，核磁谱上的甲基氢和亚甲基氢却分站两处。"
+tags: ["生活里的物理化学"]
+---
+
+指尖把玻璃片斜过来，透明凝胶只往下挪了一点。取同一团凝胶做两次氢核磁，乙醇的两组峰心在一台仪器上隔着960赫兹，换台仪器，间距就变了。
+
+两份样品取法相同，温度一样，沿用同一种参照，只把外磁场加倍。若两张谱都用每格100赫兹的尺，第二张谱上的两颗峰心会隔几格？
+
+<Experiment name="pcx-914" revision="6db0ceebb7f219cd" />
+
+滑杆增强外场，让参照从400兆赫走到800兆赫。右图两条斜线各追踪一组峰心，同一竖线上两点的高度差就是赫兹间距。两点越拉越开，换算成百万分率，间距却始终是2.4 ppm。这对读数能帮我们看清磁场究竟放大了什么。
+
+## 同样长的箭头，为什么扣掉的不同
+
+乙醇一端的蓝色碳带三个氢，挨着红色氧的碳带两个氢。氧上也有一个氢，容易和配方里的水交换，信号会随条件变动。我们只追碳上的两组。两组核都放在同一个外场里，可电子受外场作用后会产生感应磁场。沿外场轴看，这里的感应分量指向反方向，算核实际感到的场，就得从外场里扣掉这一截。
+
+$$
+B_{\rm eff}=B_0-\sigma B_0=B_0(1-\sigma)
+$$
+
+<StepFigure name="pcx-914-1" revision="9c052850038a0e03" />
+
+$B_0$是外场，$B_{\rm eff}$是有效场，都用特斯拉。$\sigma$是抵消量占外场的比例，没有单位。把外场提出来，括号里就只剩扣完后的份额。液体里的分子快速改变取向，这里用平均屏蔽描述每组氢。紫色反箭头特意画大了，靠氧一组通常屏蔽较弱，扣得少，留下的箭头反而更长。
+
+## 核多转几圈，谱上怎么看出来
+
+把氢核的磁矩想成一根绕竖直方向打转的陀螺轴，有效场越强，它进动越快。谱仪报的是一秒转几圈，需要把一秒转过的弧度换成圈数。
+
+$$
+\nu=\frac{\gamma_N B_{\rm eff}}{2\pi}=\frac{\gamma_N B_0}{2\pi}(1-\sigma)
+$$
+
+<StepFigure name="pcx-914-2" revision="3137e7c5fe516011" />
+
+$\gamma_N$是氢核的磁旋比，以弧度每秒每特斯拉计，乘上有效场就得到每秒转过的弧度。一圈是$2\pi$弧度，除过去，$\nu$就以赫兹计。再把有效场换成外场乘剩余份额，就看得出靠氧的一组为什么频率更高。邻近氢核的耦合还会把一组峰拆成几条线，量两组的距离得认准各自的中心。
+
+## 零点会跟着走，格子也得跟着换
+
+同一外场里的参照信号给谱定零点。样品频率减去参照频率，高于参照记正，低于参照记负。这个赫兹差还会随外场拉伸。要让两台仪器的读数能直接比较，就用参照频率来量这个差。
+
+$$
+\delta=10^6\frac{\nu-\nu_{\rm ref}}{\nu_{\rm ref}}
+$$
+
+<StepFigure name="pcx-914-3" revision="99cac04f0c4e311c" />
+
+$\nu_{\rm ref}$是参照频率，和$\nu$一样用赫兹。相除后单位消掉，再乘一百万，把比值写成百万分率，记作化学位移$\delta$，谱上标作ppm。要看磁场为什么能约掉，可以把样品和参照的频率都换成上节的写法。
+
+$$
+\delta=10^6\frac{\sigma_{\rm ref}-\sigma}{1-\sigma_{\rm ref}}\simeq10^6(\sigma_{\rm ref}-\sigma)
+$$
+
+<small className="pc-formula-note">化学位移用参照的屏蔽量减去样品的屏蔽量，再除以参照未被屏蔽的比例，最后乘一百万。</small>
+
+相减时两个剩余份额里的常数一互相抵消，留下参照屏蔽$\sigma_{\rm ref}$减样品屏蔽$\sigma$。一除，分子分母共有的外场和磁旋比因子一起约掉。参照屏蔽远小于一，分母近似为一。样品屏蔽越弱，读出的化学位移越大。
+
+<figure className="pc-model not-prose"><fieldset><legend>谱峰在 2 ppm，换一台仪器</legend><div className="pc-choices"><label><input name="pc-H11-10" className="pc-choice-0" type="radio" value="0" defaultChecked />300 MHz</label><label><input name="pc-H11-10" className="pc-choice-1" type="radio" value="1" />500 MHz</label><label><input name="pc-H11-10" className="pc-choice-2" type="radio" value="2" />600 MHz</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">相对参照峰的频差 <strong>600 Hz</strong></span><span className="pc-now pc-now-1">相对参照峰的频差 <strong>1000 Hz</strong></span><span className="pc-now pc-now-2">相对参照峰的频差 <strong>1200 Hz</strong></span></div><div className="pc-row pc-row-0"><span>300 MHz</span><span><b style={{width:"50.000%"}} /></span><span>600 Hz</span></div><div className="pc-row pc-row-1"><span>500 MHz</span><span><b style={{width:"83.333%"}} /></span><span>1000 Hz</span></div><div className="pc-row pc-row-2"><span>600 MHz</span><span><b style={{width:"100.000%"}} /></span><span>1200 Hz</span></div><figcaption>化学位移用百万分比表示。把 2 ppm 乘以核磁共振仪的工作频率，得到与参照峰相差的赫兹数。</figcaption></figure>
+
+## 同一段峰距，两把尺各读多少
+
+假设两组中心是1.2和3.6 ppm。各除以一百万，再乘400兆赫，也就是4亿赫兹，得到离零点480和1440赫兹，相减是960赫兹。外场加倍，参照跟着到800兆赫，平均屏蔽保持不变，两组变成960和2880赫兹。峰距1920赫兹，在每格100赫兹的谱上占19.2格。用1920赫兹除以8亿赫兹，再乘一百万，仍是2.4 ppm。两张谱若每格取同样的ppm，两组峰心就会各自对齐。
+
+要是换了含水量不同的配方，乙醇周围的环境变了，平均屏蔽也可能变，别的成分还可能盖住某组峰。把玻璃片放平，那团凝胶的亮边还在缓缓挪动。同一团胶换磁场可以把赫兹间距拉长，换了配方，就得重新找峰心。
+
+<small>生活里的物理化学　·　914　·　[知识树 · 核磁屏蔽与化学位移](/topics/physical-chemistry#s-H11.7)</small>
+
+<details>
+<summary>对照课本　·　胡英《物理化学》第六版下册，§H11.7「核磁共振」，第 474–479 页</summary>
+
+核自旋 I 决定磁量子数 mI 的取值，核磁旋比 γN 把角动量连到磁矩。外场 B0使自旋能级分裂，式（11-24）、（11-25）把能差与共振频率接起来。电子屏蔽改变局部场，式（11-26）以标准物质归一化化学位移 δ，扫描磁场写法的分子是 B 标准减 B 样品。谱峰积分反映核数，邻核耦合再造成多重峰。纵向 T1描述能量恢复，横向 T2描述相位相干衰减，两者物理含义须分清。
+
+</details>

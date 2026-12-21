@@ -1,0 +1,35 @@
+为什么要减去一个正方形？
+增大耦合
+示意取上解，蓝矩形两边是 Eₛ−E 和 Eᵦ−E 的绝对值。耦合波数取 24 时，两边对应 16 和 36 个每厘米，原式两个括号都为负，乘积等于蓝面积。减去紫色的 V²，同面积相减就得零。
+===画面===
+const v=24+24*t
+const r=sqrt(100+v*v)
+const a=r-10
+const b=r+10
+const scale=3
+const bw=b*scale
+const ah=a*scale
+const vs=v*scale
+const y=236
+box(95,y-ah,bw,ah,blue,0.16)
+box(369,y-vs,vs,vs,violet,0.16)
+frame(95,y-ah,bw,ah,blue,2)
+frame(369,y-vs,vs,vs,violet,2)
+line(95,y-ah-8,95,y-ah-49,faint,1)
+line(95+bw,y-ah-8,95+bw,y-ah-49,faint,1)
+line(95,y-ah-39,95+bw,y-ah-39,blue,2)
+line(59,y-ah,71,y-ah,blue,2)
+line(59,y,71,y,blue,2)
+line(65,y-ah,65,y,blue,2)
+line(369,y-vs-9,369,y-vs-19,violet,2)
+line(369+vs,y-vs-9,369+vs,y-vs-19,violet,2)
+line(369,y-vs-14,369+vs,y-vs-14,violet,2)
+line(369+vs+12,y-vs,369+vs+22,y-vs,violet,2)
+line(369+vs+12,y,369+vs+22,y,violet,2)
+line(369+vs+17,y-vs,369+vs+17,y,violet,2)
+mark(95+bw/2,y-ah-21,"Δᵦ",blue)
+mark(35,y-ah/2,"Δₛ",blue)
+mark(369+vs/2,y-vs/2,"V²",violet)
+mark(320,199,"＝",ink)
+meter("两差乘积",a*b,0,"cm⁻²",blue)
+meter("耦合平方",v*v,0,"cm⁻²",violet)

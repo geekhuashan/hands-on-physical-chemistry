@@ -1,0 +1,35 @@
+四分之一怎么从指数里回来？
+降低蓝色份额
+理想混合示意用蓝色面积表示xₐˢ，紫色补满原有格位。蓝色缩到四分之一时，从零向下的红箭头表示(μₐˢ−μₐˢ﹡)/RT等于ln(0.25)。取指数刚好撤销对数，金框圈出的蓝色份额就是aₐˢ。
+===画面===
+const x=lerp(1,0.25,t)
+const d=log(x)
+const end=94-104*d
+const start=116
+const span=304
+for(let i=0;i<4;i++){
+const left=start+76*i
+const part=clip(4*x-i)
+box(left,112,76,84,violet,0.25)
+if(part>0){
+box(left,112,76*part,84,blue,0.63)
+}
+frame(left,112,76,84,ink,1,0.7)
+}
+frame(start,112,span*x,84,gold,3)
+line(start,210,start+span*x,210,gold,2)
+line(start,205,start,217,gold,2)
+line(start+span*x,205,start+span*x,217,gold,2)
+dash(449,94,563,94,muted,2)
+if(end>102){
+arrow(510,94,510,end,red,3)
+}else{
+dot(510,end,4,red)
+}
+line(496,end,524,end,red,2)
+mark(93,154,"xₐˢ",blue)
+mark(start+span*x/2,237,"aₐˢ",ink)
+mark(554,72,"0",muted)
+mark(551,end+23,"Δμ",red)
+meter("化学势差比",d,2,"1",red)
+meter("固相活度",x,2,"1",blue)

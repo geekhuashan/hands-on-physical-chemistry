@@ -1,0 +1,32 @@
+糖转化得越多，电荷怎样变？
+拉长平台时段
+蓝线表示稳定电流，约为19.3微安。滑块把琥珀色区间从1秒拉到5秒，转化的葡萄糖量和阴影所代表的电荷量都增至原来的五倍。每摩尔糖对应两摩尔电子，电子的物质的量乘法拉第常数就是电荷量。
+===画面===
+const duration = 1 + 4*t
+const rate = 0.10
+const current = 2*96485*rate/1000
+const sugar = rate*duration
+const charge = current*duration
+const left = 126
+const right = left + 80*duration
+const base = 211
+const level = base - 6*current
+box(left,level,right-left,base-level,gold,0.26)
+dash(76,level,568,level,muted,1,0.55)
+dash(left,level,left,base,muted,1,0.7)
+dash(right,level,right,base,gold,2)
+line(76,level,568,level,blue,4)
+arrow(76,base,603,base,muted,2)
+arrow(76,base,76,41,muted,2)
+line(left,base-5,left,base+6,muted,2)
+line(right,base-5,right,base+6,gold,2)
+line(left,245,right,245,gold,2)
+arrow(left+14,245,left,245,gold,2)
+arrow(right-14,245,right,245,gold,2)
+dot(right,level,6,gold)
+mark(76,28,"I",ink)
+mark(611,234,"t",ink)
+mark((left+right)/2,269,"Δt",gold)
+mark((left+right)/2,(level+base)/2,"ΔQ",ink)
+meter("转化糖量",sugar,2,"nmol",gold)
+meter("经过电荷",charge,1,"μC",blue)

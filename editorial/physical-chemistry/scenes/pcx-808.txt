@@ -1,0 +1,71 @@
+温差十度能让热端少多少溶质？
+热端303 K
+热端313 K
+沿槽取样|金色探针从蓝色冷端滑向暖色热端，读取同一稳态窄槽各处的溶质份额。|r=y/(1-y)
+双向抵消|青色箭头指向热端，表示普通扩散，紫色箭头反向且等长，表示热扩散恰好抵消。|d\ln r=-2\,d\ln T
+累加微元|右图金点沿下降直线移动，把各小段变化累加，到热端便读出两端比值。|r_h/r_c=(293/T_h)^2
+假设无对流且热扩散因子为2，两状态各给定稳态冷端份额1.00%，色差放大示意，右图横纵轴分别为温度比与组成比的自然对数。
+封闭透明窄槽
+对数变化累加
+沿槽移动探针
+===画面===
+const u=ease(t,0,0.9),Tc=293,Th=k===0?303:313,T=Tc+(Th-Tc)*u;
+const rc=0.0100/0.9900,R=pow(Tc/T,2),r=rc*R,y=r/(1+r);
+const L=log(313/293),X=log(T/Tc),H=log(Th/Tc),px=58+210*u,qx=382+210*X/L,qy=64+166*X/L;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(32,88,250,134,muted,0.14,16);
+box(42,98,240,114,ink,0.12,10);
+for(let i=0;i<42;i++){
+const s=i/41,Ti=Tc+(Th-Tc)*s,ri=rc*pow(Tc/Ti,2),yi=ri/(1+ri),strength=clip((0.0100-yi)/0.0013);
+box(53+i*5.1,108,5.3,94,blue,0.72-0.46*strength);
+box(53+i*5.1,108,5.3,94,gold,0.38*strength);
+}
+line(52,104,270,104,ink,2,0.8);
+line(52,206,270,206,ink,2,0.8);
+box(43,102,10,106,muted,1,3);
+box(270,102,10,106,muted,1,3);
+line(57,113,265,113,ink,1,0.22);
+line(57,197,265,197,ink,1,0.22);
+box(30,126,8,58,blue,0.9,4);
+box(284,126,7,58,gold,0.9,3);
+for(let i=0;i<11;i++){
+const sx=58+21*i;
+line(sx,215,sx,221+(i===0||i===10?5:0),muted,1,0.8);
+}
+line(58,229,268,229,muted,1,0.5);
+ring(58,229,3,blue,1.5);
+ring(268,229,3,gold,1.5);
+dash(58,82,58,205,blue,1,0.35);
+line(px,77,px,204,gold,2,0.9);
+box(px-7,66,14,13,gold,1,3);
+ring(px,155,8,gold,2);
+dot(px,155,3,ink);
+const a=24+12*(y/0.0100)*(1-y)/0.99;
+arrow(158-a,140,158+a,140,aqua,3,0.95);
+arrow(158+a,174,158-a,174,violet,3,0.95);
+line(79,252,243,252,muted,1,0.6);
+arrow(94,252,227,252,muted,2,0.8);
+mark(253,252,"z",ink);
+for(let i=0;i<5;i++){
+const gx=382+52.5*i,gy=64+41.5*i;
+line(gx,48,gx,247,faint,1,0.45);
+line(371,gy,602,gy,faint,1,0.45);
+}
+arrow(374,64,607,64,muted,2);
+arrow(382,254,382,48,muted,2);
+mark(605,43,"X",ink);
+mark(365,258,"Y",ink);
+line(382,64,382+210*H/L,64+166*H/L,blue,2,0.35);
+line(382,64,qx,qy,aqua,3,1);
+dot(382,64,4,blue);
+ring(382+210*H/L,64+166*H/L,6,blue,2);
+dash(qx,64,qx,qy,gold,1.5,0.8);
+dash(382,qy,qx,qy,gold,1.5,0.8);
+const dx=min(0.006,H-X),ex=382+210*(X+dx)/L,ey=64+166*(X+dx)/L;
+line(qx,qy,ex,qy,gold,3,0.95);
+line(ex,qy,ex,ey,violet,3,0.95);
+dot(qx,qy,6,gold);
+ring(qx,qy,10,gold,1,0.35);
+meter("局部份额",100*y,3,"%",blue);
+meter("组成比值",R,3,"",gold);

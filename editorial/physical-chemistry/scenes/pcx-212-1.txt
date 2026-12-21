@@ -1,0 +1,32 @@
+压力步子缩小，斜率怎么看？
+缩小压差
+蓝线是假设κₜ恒定时的摩尔体积曲线。压差从2兆帕缩到0.1兆帕，金色割线逐渐贴近灰色切线。红箭头向下表示体积减小。割线斜率除以起点摩尔体积再取负，所得估值趋近κₜ。
+===画面===
+const dp=lerp(2,0.1,t)
+const ratio=exp(-0.040*dp)
+const x=145+205*dp
+const y=66+1700*(1-ratio)
+arrow(100,245,598,245,muted,2)
+arrow(100,245,100,30,muted,2)
+dash(100,66,145,66,muted,1)
+dash(145,66,145,245,muted,1)
+dash(145,66,568,206.3,muted,2)
+for(let i=0;i<42;i++){
+const a=i*0.048
+const b=(i+1)*0.048
+line(145+205*a,66+1700*(1-exp(-0.040*a)),145+205*b,66+1700*(1-exp(-0.040*b)),blue,4)
+}
+dash(x,y,x,245,muted,1)
+line(145,66,x,y,gold,2)
+line(145,66,x,66,gold,2,0.65)
+dot(145,66,5,blue)
+dot(x,y,4,gold)
+const head=min(8,0.65*(y-66))
+line(x,66,x,y,red,1.5)
+line(x-0.65*head,y-head,x,y,red,1.5)
+line(x+0.65*head,y-head,x,y,red,1.5)
+mark(69,35,"Vₘ",ink)
+mark(604,264,"p",ink)
+mark(145,269,"p₁",ink)
+meter("压差",dp,2,"MPa",gold)
+meter("割线估值",(1-ratio)/dp,4,"MPa⁻¹",blue)

@@ -1,0 +1,79 @@
+从乳液颗粒走到水里，哪层降压多？
+外层0.20 F/m²
+外层0.40 F/m²
+贴着颗粒|从乳液里放大一颗正电颗粒，金色探针先穿过贴面的紧密层，再进入水中的扩散层。|\Delta\psi_s=\sigma/C_s
+沿水外移|过了紫色界线，净负电荷逐渐补足表面正电荷，右图曲线也随探针外移逐渐变平。|\Delta\psi_d=\sigma/C_d
+合计压降|把右图折点前后的两段竖直落差相加，切换外层电容可见折点后的落差怎样改变。|\Delta\psi=\Delta\psi_s+\Delta\psi_d
+示意放大颗粒局部，假设表面近似平坦且两层响应线性，紧密层无额外净电荷，两种条件下跨过紧密层都降五毫伏。
+乳液颗粒剖面
+沿途电势
+向水中移动探针
+===画面===
+const cd=k===0?0.20:0.40, sigma=0.001, cs=0.20;
+const vs=1000*sigma/cs, vd=1000*sigma/cd, v0=vs+vd;
+const edge=32, span=182, decay=26*0.20/cd, p=span*ease(t,0,0.94);
+const surface=102, boundary=surface+edge, px=surface+p;
+const outside=max(0,p-edge), residual=exp(-outside/decay);
+const potential=p<=edge?v0-vs*p/edge:vd*residual;
+const ox=380, oy=238, scaleX=1.16, scaleY=16;
+const bend=ox+edge*scaleX, gx=ox+p*scaleX, gy=oy-scaleY*potential;
+box(23,49,265,188,blue,0.09,13);
+box(boundary,50,154,186,aqua,0.06);
+box(surface,50,edge,186,violet,0.20);
+box(23,49,79,188,blue,0.29,13);
+frame(23,49,265,188,faint,1.5,0.8,13);
+for(let i=0;i<6;i++){
+const yy=66+30*i;
+line(35,yy+11,55,yy-1,blue,2,0.35);
+line(62,yy+11,81,yy-1,blue,2,0.35);
+line(94,yy,102,yy,ink,1.5,0.95);
+line(98,yy-4,98,yy+4,ink,1.5,0.95);
+oval(117,yy+4,7,3,violet,0.72);
+dot(121,yy+4,2,ink,0.7);
+}
+for(let i=0;i<15;i++){
+const col=i%5, row=floor(i/5);
+const xx=148+28*col+5*row, yy=77+56*row+9*(col%2);
+const neg=(col+row)%2===0;
+ring(xx,yy,4.6,neg?aqua:red,1.2,0.54);
+line(xx-2,yy,xx+2,yy,neg?aqua:red,1,0.76);
+if(!neg){
+line(xx,yy-2,xx,yy+2,red,1,0.76);
+}
+}
+for(let i=0;i<12;i++){
+const frac=(i+0.5)/12, xx=boundary-decay*log(1-frac), yy=63+30*(i%6)+8*floor(i/6);
+dot(xx,yy,4.8,aqua,0.87);
+line(xx-2.5,yy,xx+2.5,yy,ink,1,0.95);
+}
+line(surface,50,surface,236,blue,3,0.95);
+dash(boundary,50,boundary,236,violet,1.5,0.85);
+arrow(surface,254,286,254,muted,1.5,0.83);
+line(surface,249,surface,259,muted,1.5);
+line(boundary,249,boundary,259,violet,1.5);
+line(px,53,px,252,gold,1.4,0.7);
+dot(px,254,4.5,gold);
+box(ox,45,edge*scaleX,193,violet,0.09);
+arrow(ox,oy,606,oy,muted,1.6);
+arrow(ox,oy,ox,45,muted,1.6);
+mark(368,42,"ψ",ink);
+mark(606,260,"x",ink);
+dash(bend,oy,bend,oy-scaleY*vd,violet,1.4,0.85);
+dash(ox,oy-scaleY*vd,bend,oy-scaleY*vd,violet,1.1,0.65);
+dash(gx,gy,gx,oy,gold,1.2,0.62);
+dash(ox,gy,gx,gy,gold,1.2,0.62);
+line(ox,oy-scaleY*v0,bend,oy-scaleY*vd,violet,3,0.65);
+line(ox,oy-scaleY*v0,ox+min(p,edge)*scaleX,oy-scaleY*(v0-vs*min(p,edge)/edge),gold,3);
+for(let i=0;i<48;i++){
+const a=(span-edge)*i/48, b=(span-edge)*(i+1)/48;
+line(bend+a*scaleX,oy-scaleY*vd*exp(-a/decay),bend+b*scaleX,oy-scaleY*vd*exp(-b/decay),aqua,2.5,0.68);
+if(outside>a){
+const end=min(b,outside);
+line(bend+a*scaleX,oy-scaleY*vd*exp(-a/decay),bend+end*scaleX,oy-scaleY*vd*exp(-end/decay),gold,3);
+}
+}
+ring(ox,oy-scaleY*v0,4,ink,1.5,0.9);
+ring(bend,oy-scaleY*vd,4,violet,1.8,0.95);
+dot(gx,gy,4.7,gold);
+meter("净负电荷",1000*sigma*(1-residual),3,"mC/m²",aqua);
+meter("累计压降",v0-potential,1,"mV",gold);

@@ -1,0 +1,76 @@
+同样大的电极，电流能差多少？
+粗糙因子3
+粗糙因子6
+沟槽展开|蓝色电极的沟槽逐渐加深，底部标出的投影宽度固定，沿青色表面走过的路越来越长。|A_{\rm real}=fA_g
+电流相加|青色斜面上每平方厘米的电流相同，逐块相加后，沟槽越深，总电流读数越大。|I=j_{\rm real}A_{\rm real}
+投影归一|把总电流除以固定的投影面积，右图的金点沿直线上升，停下时可切换比较终点高度。|j_g=I/A_g=fj_{\rm real}
+沟槽深度为示意，假设表面化学、局部超电势和供料一致，投影为一平方厘米，粗糙因子为三时总电流为六毫安。
+电极剖面
+几何电流密度
+加深电极沟槽
+===画面===
+const u=ease(t,0,0.94), endFactor=k===0?3:6;
+const pitch=32, half=pitch/2, depth=half*sqrt(endFactor*endFactor-1)*u;
+const factor=sqrt(1+depth*depth/(half*half)), area=1, localDensity=2;
+const realArea=factor*area, current=localDensity*realArea, geoDensity=current/area;
+const left=61, right=253, peak=128, base=235;
+const gx=377, gy=250, sx=34, sy=16, px=gx+sx*factor, py=gy-sy*geoDensity;
+box(0,0,640,300,faint);
+line(321,24,321,276,faint,1,0.55);
+box(38,86,238,158,blue,0.14,8);
+box(43,91,228,28,blue,0.07,4);
+line(45,91,269,91,blue,2,0.55);
+line(38,63,38,233,muted,3,0.85);
+arc(49,233,11,pi/2,pi,muted,3,0.85);
+line(49,244,265,244,muted,3,0.85);
+arc(265,233,11,0,pi/2,muted,3,0.85);
+line(276,63,276,233,muted,3,0.85);
+line(34,63,43,63,ink,2,0.7);
+line(271,63,280,63,ink,2,0.7);
+for(let i=0;i<8;i++){
+const tick=108+15*i, span=i%2===0?8:5;
+line(38,tick,38+span,tick,muted,1,0.6);
+line(276-span,tick,276,tick,muted,1,0.6);
+}
+box(left,223,right-left,base-223,blue,0.62,3);
+for(let i=0;i<96;i++){
+const off=2*i+1, fraction=off/pitch-floor(off/pitch), profile=1-abs(2*fraction-1);
+const top=peak+depth*profile;
+box(left+2*i,top,2,base-top,blue,0.62);
+}
+line(left,peak,left,base,blue,2,0.8);
+line(right,peak,right,base,blue,2,0.8);
+line(left,base,right,base,blue,2,0.8);
+dash(left,peak,right,peak,ink,1,0.52);
+for(let i=0;i<6;i++){
+const ridge=left+i*pitch, valley=ridge+half, next=ridge+pitch, midY=peak+depth/2;
+line(ridge,peak,valley,peak+depth,aqua,2.4);
+line(valley,peak+depth,next,peak,aqua,2.4);
+arrow(ridge+8,midY-17,ridge+8,midY-3,gold,1.15,0.78);
+arrow(valley+8,midY-17,valley+8,midY-3,gold,1.15,0.78);
+}
+dash(left,247,left,268,muted,1,0.65);
+dash(right,247,right,268,muted,1,0.65);
+arrow(157,263,left,263,muted,1.5);
+arrow(157,263,right,263,muted,1.5);
+for(let i=0;i<6;i++){
+const gridX=gx+sx*(i+1), gridY=gy-32*(i+1);
+line(gridX,gy,gridX,53,faint,1,0.53);
+line(gx,gridY,588,gridY,faint,1,0.53);
+}
+arrow(gx,gy,603,gy,muted,1.6);
+arrow(gx,gy,gx,42,muted,1.6);
+mark(606,270,"f",ink);
+mark(375,29,"j_g",ink);
+line(gx,gy,gx+6*sx,gy-192,blue,2,0.57);
+const firstX=gx+sx, firstY=gy-32, endX=gx+sx*endFactor, endY=gy-32*endFactor;
+ring(endX,endY,6,violet,1.7,0.88);
+dash(firstX,firstY,firstX,gy,muted,1,0.68);
+line(firstX,firstY,px,py,aqua,3,0.95);
+dot(firstX,firstY,3.3,ink,0.85);
+dash(px,py,px,gy,gold,1.2,0.72);
+dash(gx,py,px,py,gold,1.2,0.72);
+dot(px,py,9,gold,0.17);
+dot(px,py,4.5,gold);
+meter("真实面积",realArea,2,"cm²",blue);
+meter("几何流密度",geoDensity,2,"mA/cm²",gold);

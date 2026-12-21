@@ -1,0 +1,21 @@
+怎么从落差读回用量？
+增加碳数差
+两杯各为0.100升，蓝框总面积代表十碳那杯的0.90毫摩尔。每多一个碳，金色面积就变为原来的三分之一。金色先剩一列，再剩一格，对应0.30和0.10毫摩尔。
+===画面===
+const dn=2*t
+const b=log10(3)
+const rw=pow(10,0-b*min(dn,1))
+const rh=pow(10,0-b*max(dn-1,0))
+const ratio=rw*rh
+const w=396*rw
+const h=174*rh
+box(122,57,396,174,blue,0.09)
+box(122,231-h,w,h,gold,0.58)
+for(let i=1;i<3;i++){
+line(122+132*i,57,122+132*i,231,muted,1,0.67)
+line(122,57+58*i,518,57+58*i,muted,1,0.67)
+}
+frame(122,57,396,174,blue,2)
+frame(122,231-h,w,h,gold,3)
+meter("浓度比",ratio,3,"1",blue)
+meter("所需用量",0.90*ratio,2,"mmol",gold)

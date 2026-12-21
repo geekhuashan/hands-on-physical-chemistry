@@ -1,0 +1,32 @@
+核撑开一点，外场该退多少？
+调低外磁场
+沿用氮十四的+1投影，青绿一截固定是42兆赫。把蓝段向左缩同样长，连同青绿段的右端就对齐金色hν。分子里减去AmI，正是在扣除这份能量，再除以gμB，便知外场要少1.50毫特斯拉。
+===画面===
+const center=9500/28
+const offset=42*(1-t)
+const field=(9500-42+offset)/28
+const photon=389
+const scale=3.4
+const join=photon-scale*(42-offset)
+const tip=photon+scale*offset
+const target=photon-42*scale
+frame(52,119,535,62,faint,2,1,12)
+dash(target,100,target,213,muted,1)
+dash(photon,68,photon,213,gold,2)
+box(66,135,join-66,30,blue,0.22,4)
+box(join,135,tip-join,30,aqua,0.35,4)
+line(66,150,join,150,blue,5)
+line(join,150,tip,150,aqua,5)
+line(join,134,join,166,ink,2)
+line(tip,130,tip,170,aqua,2)
+if(offset>0){
+line(photon,106,tip,106,red,3)
+}
+arrow(photon,215,target,215,red,3)
+dot(photon,215,3,red)
+mark(photon,50,"hν",gold)
+mark(144,99,"B₀",blue)
+mark((join+tip)/2,191,"A",aqua)
+mark((target+photon)/2,246,"−",red)
+meter("外磁场",field,1,"mT",blue)
+meter("超出光子",offset,1,"MHz",red)

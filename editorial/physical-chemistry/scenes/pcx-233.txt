@@ -1,0 +1,78 @@
+降到同温，哪枚镍铜币先冻透？
+含镍35%
+含镍38%
+熔体结晶|往右拖动开始冷却，青色镍和紫色铜从下方排进同一套晶格，直到整枚圆坯凝固。|\mu_i^L=\mu_i^S
+读两相线|在两相区沿右图金线横读，左端是液相镍分数，右端是固相镍分数，端点随温度移动。|x_i^L/x_i^S=e^{-\Delta_{\mathrm{fus}}G_i^*/RT}
+算固相量|金点标出总体镍分数，在两相区内，从左端到金点的距离除以全线长就是固相份额。|f_S=(x_0-x^L)/(x^S-x^L)
+假设压力固定且固液均为理想溶液，忽略热容差，降到1500 K时含镍35%的合金约有18%凝固，剖面高度示意固相份额。
+合金圆坯剖面
+镍分数与温度
+缓慢冷却合金
+===画面===
+const bulk=k===0?0.35:0.38,u=ease(t,0.04,0.96),temp=lerp(1530,1470,u);
+const ni=exp(-17480/8.314*(1/temp-1/1728)),cu=exp(-13050/8.314*(1/temp-1/1358));
+const solid=(cu-1)/(cu-ni),liquid=ni*solid,frac=clip((bulk-liquid)/(solid-liquid));
+const top=87,bottom=220,front=lerp(bottom,top,frac),left=40,right=274;
+const gx=377,gy=237,gw=220,gh=195,xmin=0.26,xspan=0.22;
+const px=gx+gw*(bulk-xmin)/xspan,py=gy-gh*(temp-1470)/60;
+const lx=gx+gw*(liquid-xmin)/xspan,sx=gx+gw*(solid-xmin)/xspan;
+oval(157,234,112,23,blue,0.12);
+oval(157,230,113,25,muted,0.22);
+box(34,82,246,145,muted,0.23,15);
+box(40,87,234,133,blue,0.18,7);
+if(frac>0){
+box(left,front,right-left,bottom-front,aqua,0.17);
+}
+oval(157,82,122,39,blue,0.23);
+arc(157,82,1,0,pi,blue,1,0.1);
+oval(157,78,113,32,muted,0.28);
+oval(157,78,105,26,frac===1?aqua:blue,0.40);
+for(let i=0;i<5;i++){
+const radius=28+15*i;
+arc(157,78,radius,3.46,3.72,ink,1,0.14);
+}
+for(let i=0;i<70;i++){
+const col=i%10,row=floor(i/10),bx=54+col*22+(row%2)*8,by=99+row*18;
+const seed=((i*37+13)%71)/71,inSolid=by>=front;
+const share=inSolid?(frac===1?bulk:solid):(frac===0?bulk:liquid);
+const wobble=inSolid?0:min(5,abs(by-front)*0.55);
+const dx=wobble*sin(u*25+i*2.7),dy=wobble*cos(u*21+i*1.9);
+dot(bx+dx,by+dy,4,seed<share?aqua:violet,0.88);
+}
+if(frac>0&&frac<1){
+line(left,front,right,front,gold,2,0.9);
+}
+frame(34,82,246,145,muted,2,0.95,15);
+line(45,221,269,221,ink,1,0.30);
+for(let i=0;i<9;i++){
+const xx=53+i*26;
+line(xx,222,xx,226,muted,1,0.75);
+}
+for(let i=0;i<5;i++){
+const yy=42+i*gh/4;
+line(gx,yy,gx+gw,yy,faint,1,0.38);
+}
+arrow(gx,gy,gx+gw+8,gy,muted,2);
+arrow(gx,gy,gx,32,muted,2);
+mark(359,36,"T",muted);
+mark(606,258,"x",muted);
+dash(px,42,px,gy,gold,1,0.38);
+for(let i=0;i<36;i++){
+const a=1530-60*i/36,b=1530-60*(i+1)/36,ya=42+gh*i/36,yb=42+gh*(i+1)/36;
+const na=exp(-17480/8.314*(1/a-1/1728)),nb=exp(-17480/8.314*(1/b-1/1728));
+const ca=exp(-13050/8.314*(1/a-1/1358)),cb=exp(-13050/8.314*(1/b-1/1358));
+const sa=(ca-1)/(ca-na),sb=(cb-1)/(cb-nb);
+line(gx+gw*(na*sa-xmin)/xspan,ya,gx+gw*(nb*sb-xmin)/xspan,yb,blue,2.5);
+line(gx+gw*(sa-xmin)/xspan,ya,gx+gw*(sb-xmin)/xspan,yb,aqua,2.5);
+}
+dash(gx,py,max(px,sx),py,muted,1,0.7);
+if(frac>0&&frac<1){
+line(lx,py,sx,py,gold,2,0.58);
+line(lx,py,px,py,gold,4,0.95);
+}
+ring(lx,py,4,blue,2);
+ring(sx,py,4,aqua,2);
+ring(px,42,5,gold,1,0.55);
+dot(px,py,5,gold);
+meter("固相份额",100*frac,1,"%",blue);
+meter("温度",temp,1,"K",blue);

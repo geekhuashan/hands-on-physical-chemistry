@@ -1,0 +1,30 @@
+为什么要除以出口常数之和？
+调高原料浓度
+示意中每停一帧就冻住原料。蓝色入口带有多宽，下方青绿和紫色两段合起来就有多宽，这时水线不再升降。出口常数之和乘金色水线cᵢ*才是总流出，所以用入口除以这个和。原料增到1，目标就到0.01。
+===画面===
+const cA=0.25+0.75*t
+const input=0.01*cA
+const target=input/(0.8+0.2)
+const y=212-11200*target
+const width=12000*input
+const left=320-width/2
+const split=left+0.8*width
+const right=320+width/2
+line(left,83,split,242,aqua,1,0.32)
+line(right,83,right,242,violet,1,0.32)
+box(left,42,width,40,blue,0.24,3)
+arrow(320,45,320,77,blue,3)
+frame(185,91,270,138,ink,2,8)
+box(187,y,266,227-y,gold,0.19,2)
+line(187,y,453,y,gold,4)
+dash(457,y,483,y,gold,1.5)
+box(left,242,split-left,30,aqua,0.62,2)
+box(split,242,right-split,30,violet,0.62,2)
+arrow((left+split)/2,246,(left+split)/2,268,aqua,2)
+arrow((split+right)/2,246,(split+right)/2,268,violet,2)
+mark(228,57,"k₁",blue)
+mark(514,y,"cᵢ*",gold)
+mark(198,257,"k₋₁",aqua)
+mark(440,257,"k₂",violet)
+meter("入口速率",input,4,"mmol L⁻¹ s⁻¹",blue)
+meter("目标浓度",target,4,"mmol L⁻¹",gold)

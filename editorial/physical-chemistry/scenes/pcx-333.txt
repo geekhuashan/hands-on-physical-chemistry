@@ -1,0 +1,87 @@
+弹簧伸长时，哪张权重票会变轻？
+三项独立
+转振耦合
+追踪小车|看悬空小车沿轨平移，跟着轮辐与弹簧辨认转动和伸缩，每次停靠对应一组状态。|a,b,c\in\{0,1\}
+称量权重|看琥珀点沿折线逐段爬升，每段的升高等于一张票的权重，总能量越高就升得越少。|w_{abc}=e^{-\beta\varepsilon_{abc}}
+合计八票|沿右图读完八段升高，独立时可把三项小计相乘，耦合时用红色虚线比较少算进去的权重。|q=\sum_{a,b,c}w_{abc}
+固定温度下假设每类运动只取两态，车的姿态是示意，终点无量纲总和从独立的2.700降到耦合的2.625。
+悬空玩具车
+权重累加图
+逐组核对
+===画面===
+const u=ease(t,0,0.94), p=8*u, j=min(7,floor(p)), f=p-j;
+const a=floor(j/4), b=floor(j/2)-2*a, c=j-2*floor(j/2);
+const n=min(7,j+1), na=floor(n/4), nb=floor(n/2)-2*na, nc=n-2*floor(n/2);
+const h=ease(f,0.76,1), cx=lerp(119+73*a,119+73*na,h), angle=lerp(0.22+1.42*b,0.22+1.42*nb,h), span=lerp(34+32*c,34+32*nc,h);
+const joint=k===1 && b===1 && c===1, ticket=pow(0.5,a+b)*pow(0.2,c)*(joint?0.5:1);
+const gx=374, gy=244, dx=27, sy=68, xNow=gx+dx*p;
+const springX=cx-span/2, springY=111, bodyY=151, wheelY=193;
+line(29,53,286,53,muted,4);
+line(29,59,286,59,faint,2);
+for(let i=0;i<9;i++){
+const tx=39+29*i;
+line(tx,59,tx,65,muted,1,0.65);
+}
+line(30,238,284,238,muted,2);
+for(let i=0;i<12;i++){
+const tx=34+21*i;
+line(tx,246,tx+7,239,faint,1);
+}
+dash(119,70,119,220,faint,1);
+dash(192,70,192,220,faint,1);
+oval(cx,232,55,4,blue,0.19);
+box(cx-13,46,26,16,blue,1,5);
+dot(cx,53,3,ink);
+line(cx,62,cx,84,muted,2);
+line(cx,84,cx-49,155,muted,2,0.7);
+line(cx,84,cx+49,155,muted,2,0.7);
+box(cx-60,bodyY+6,120,28,blue,0.85,8);
+box(cx-55,bodyY,110,12,aqua,1,4);
+line(cx-49,174,cx+49,174,ink,2,0.55);
+box(springX-6,springY-6,6,46,muted,1,2);
+box(springX+span,springY-6,6,46,joint?red:muted,1,2);
+for(let i=0;i<14;i++){
+const x1=springX+span*i/14, x2=springX+span*(i+1)/14;
+const y1=springY+(i===0?0:9*cos(pi*i)), y2=springY+(i===13?0:9*cos(pi*(i+1)));
+line(x1,y1,x2,y2,joint?red:gold,2.5);
+}
+for(let i=0;i<2;i++){
+const wx=cx-40+80*i;
+dot(wx,wheelY,19,muted);
+dot(wx,wheelY,14,blue);
+ring(wx,wheelY,17,ink,1,0.6);
+for(let s=0;s<3;s++){
+const theta=angle+2*pi*s/3;
+line(wx,wheelY,wx+12*cos(theta),wheelY+12*sin(theta),gold,2);
+}
+dot(wx,wheelY,3,ink);
+}
+for(let i=0;i<3;i++){
+const yy=gy-68*(i+1);
+line(gx,yy,598,yy,faint,1);
+}
+arrow(gx,gy,610,gy,muted,1.6);
+arrow(gx,gy,gx,28,muted,1.6);
+mark(355,37,"q",ink);
+mark(607,264,"n",ink);
+mark(355,244,"0",ink);
+for(let i=0;i<8;i++){
+const aa=floor(i/4), bb=floor(i/2)-2*aa, cc=i-2*floor(i/2), filled=clip(p-i), xx=gx+dx*i;
+const base=1.8*aa+pow(0.5,aa)*(1.2*bb+cc*pow(0.5,bb));
+const weight=pow(0.5,aa+bb)*pow(0.2,cc), start=base-k*0.05*aa, loss=k*0.05*pow(0.5,aa)*bb*cc, end=start+weight-loss;
+line(xx+dx,gy,xx+dx,gy-4,muted,1);
+line(xx,gy-sy*start,xx+dx,gy-sy*end,muted,2,0.55);
+if(k===1 && i>=3){
+dash(xx,gy-sy*base,xx+dx,gy-sy*(base+weight),red,1.5,0.82);
+}
+line(xx,gy-sy*start,xx+dx*filled,gy-sy*(start+(weight-loss)*filled),aqua,3);
+if(p>=i+1){
+dot(xx+dx,gy-sy*end,2.6,aqua);
+}
+}
+const q=1.8*a+pow(0.5,a)*(1.2*b+c*pow(0.5,b))-k*0.05*a+ticket*f, yNow=gy-sy*q;
+dash(xNow,gy,xNow,yNow,gold,1,0.65);
+dash(gx,yNow,xNow,yNow,gold,1,0.45);
+dot(xNow,yNow,5,gold);
+meter("当前权重",ticket,3,"",blue);
+meter("权重总和",q,3,"",blue);

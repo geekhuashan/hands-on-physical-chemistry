@@ -1,0 +1,42 @@
+右上角怎么被扣了两遍？
+调小半径读数
+读小一成，两条红带各扣原面积10%，却都扣到了右上金角。金角占1%，把多扣的一次加回，速度偏差就是−20%＋1%＝−19%。蓝方纸留下81%的面积，正好对应原速度的0.81倍。
+===画面===
+const error = lerp(-0.05,-0.10,t)
+const side = 196
+const cut = -error*side
+const x = 224
+const y = 52
+const right = x+side
+const bottom = y+side
+const inner = right-cut
+box(x,y,side,side,blue,0.05)
+box(x,y+cut,side-cut,side-cut,blue,0.18)
+box(x,y,side,cut,red,0.15)
+box(inner,y,cut,side,red,0.15)
+for(let i=0;i<20;i++){
+const offset = (i+0.5)*side/20
+line(x+offset,y+1,x+offset,y+cut-1,red,1,0.65)
+line(inner+1,y+offset,right-1,y+offset,red,1,0.65)
+}
+box(inner,y,cut,cut,gold,0.80)
+for(let i=0;i<3;i++){
+const offset = (i+0.5)*cut/3
+line(inner+offset,y+1,inner+offset,y+cut-1,red,1,0.7)
+line(inner+1,y+offset,right-1,y+offset,red,1,0.7)
+}
+frame(x,y,side,side,muted,1.5)
+frame(x,y+cut,side-cut,side-cut,blue,2)
+frame(inner,y,cut,cut,gold,1.5)
+line(205,y+cut,205,bottom,blue,1.5)
+line(200,y+cut,210,y+cut,blue,1.5)
+line(200,bottom,210,bottom,blue,1.5)
+mark(176,154,"r′",ink)
+line(468,y,468,bottom,muted,1.5)
+line(463,y,473,y,muted,1.5)
+line(463,bottom,473,bottom,muted,1.5)
+mark(501,150,"r",ink)
+line(inner+cut/2,y+cut/2,478,52,gold,1.2)
+mark(510,45,"ε²",ink)
+meter("一阶估计",200*error,2,"%",red)
+meter("实际偏差",100*(2*error+error*error),2,"%",blue)

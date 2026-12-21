@@ -1,0 +1,80 @@
+同一颗电池过三百六十库仑要交换多少能量？
+1.2伏放电
+1.5伏充电
+接上电池|看左侧电池接上车轮或充电器，右图金点向右走，横向距离按每秒通过的电荷累加。|q=It
+看清方向|金箭头指向电功传递的方向，右图每多走一库仑，金点就按端电压对应的焦耳数升降。|\mathrm dW=\pm U\,\mathrm dq
+读到终点|金点到达同一条竖虚线时，两程通过的电荷相同，纵向读数的正负和大小由方向与电压决定。|W=\pm Uq
+假设两程各以零点二安运行三十分钟，用恒定端电压示意，充电取平均值一点五伏，累计三百六十库仑时电池收到五百四十焦耳。
+镍氢电池
+电荷与电功
+推进通电过程
+===画面===
+const u=ease(t,0,0.94), volts=k==0?1.2:1.5, direction=k==0?-1:1, charge=360*u, work=direction*volts*charge, level=k==0?1-u:u;
+const gx=377, gy=148, span=209, xs=gx+span*u, rise=volts*360/5.5, endY=gy-direction*rise, ys=lerp(gy,endY,u);
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.65);
+line(61,196,39,196,muted,3);
+line(39,196,39,78,muted,3);
+line(39,78,110,78,muted,3);
+line(203,78,276,78,muted,3);
+line(276,78,276,196,muted,3);
+line(276,196,249,196,muted,3);
+if(k==0){
+box(109,69,31,20,muted,0.9,5);
+box(177,69,28,20,muted,0.9,5);
+box(115,50,85,29,blue,0.85,8);
+line(129,51,139,36,blue,4);
+line(139,36,169,36,blue,4);
+line(169,36,182,51,blue,4);
+box(140,40,27,9,aqua,0.4,3);
+dot(132,80,14,ink);
+dot(181,80,14,ink);
+dot(132,80,10,blue);
+dot(181,80,10,blue);
+line(132-7*cos(18*pi*u),80-7*sin(18*pi*u),132+7*cos(18*pi*u),80+7*sin(18*pi*u),ink,2);
+line(181-7*cos(18*pi*u),80-7*sin(18*pi*u),181+7*cos(18*pi*u),80+7*sin(18*pi*u),ink,2);
+}else{
+box(109,51,96,53,blue,0.5,10);
+frame(109,51,96,53,blue,2,1,10);
+box(143,38,5,14,ink,1,1);
+box(166,38,5,14,ink,1,1);
+line(120,79,194,79,faint,1);
+dot(157,68,4,aqua,0.45+0.55*u);
+box(125,87,64*u+1,4,aqua,0.85,2);
+}
+arrow(157,k==0?150:113,157,k==0?113:150,gold,3);
+dot(157,lerp(k==0?149:114,k==0?114:149,u),4,gold);
+box(59,168,183,58,blue,0.16,14);
+frame(59,168,183,58,ink,2,0.95,14);
+box(242,185,9,22,ink,0.9,3);
+box(68,179,6,36,violet,0.95,2);
+box(227,179,6,36,aqua,0.95,2);
+box(81,180,139,34,violet,0.26,5);
+box(81,180,1+138*level,34,aqua,0.55,5);
+dash(82+137*(1-k),181,82+137*(1-k),213,ink,1,0.65);
+for(let i=0;i<7;i++){
+const dx=91+19*i, dy=196+6*sin(pi*i/2+direction*8*pi*u);
+dot(dx,dy,2,ink,0.74);
+line(87+20*i,231,87+20*i,235,muted,1,0.63);
+}
+line(62,196,66,196,ink,2);
+line(238,196,241,196,ink,2);
+for(let i=0;i<5;i++){
+const xx=gx+span*i/4, yy=gy+(i-2)*48;
+line(xx,42,xx,252,faint,1,0.47);
+line(gx,yy,596,yy,faint,1,0.47);
+}
+dash(gx+span,42,gx+span,252,muted,1,0.65);
+arrow(gx,gy,610,gy,muted,2);
+arrow(gx,254,gx,37,muted,2);
+mark(358,35,"W",ink);
+mark(607,169,"q",ink);
+line(gx,gy,gx+span,endY,blue,2,0.6);
+ring(gx+span,endY,5,blue,2,0.85);
+dash(xs,gy,xs,ys,gold,1,0.65);
+dash(gx,ys,xs,ys,gold,1,0.52);
+line(gx,gy,xs,ys,gold,3);
+dot(gx,gy,3,ink);
+dot(xs,ys,5,gold);
+meter("累计电荷",charge,1,"C",blue);
+meter("电池电功",work,1,"J",gold);

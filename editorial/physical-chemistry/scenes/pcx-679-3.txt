@@ -1,0 +1,41 @@
+为什么只够搬整颗钠？
+抬高浓侧电势
+圆盘一整圈是 −ΔGₐₜₚ，也就是每摩尔50千焦。每块蓝扇形代表一份 ΔGₜᵣ。电势差从50升到100毫伏，每份变宽，整块从四块减到三块。金色余角只够付一份的零头，所以 n 要向下取整。
+===画面===
+const phi=0.050+0.050*t
+const cost=(8.314*298*log(10)+96485*phi)/1000
+const limit=50/cost
+const count=floor(limit)
+const start=-pi/2
+const sector=2*pi*cost/50
+const used=start+count*sector
+const cx=306
+const cy=150
+const r=117
+const finish=start+2*pi
+ring(cx,cy,r,muted,1.5)
+for(let i=0;i<72;i++){
+const a=start+(i+0.5)*2*pi/72
+line(cx,cy,cx+(r-3)*cos(a),cy+(r-3)*sin(a),a<used?blue:gold,9,0.17)
+}
+for(let i=0;i<4;i++){
+if(i<count){
+const a=start+i*sector
+const b=a+sector/2
+const x=cx+76*cos(b)
+const y=cy+76*sin(b)
+line(cx,cy,cx+r*cos(a),cy+r*sin(a),ink,1.8)
+arc(cx,cy,r,a,a+sector,blue,3)
+dot(x,y,13,blue)
+line(x-5,y,x+5,y,ink,1.4)
+line(x,y-5,x,y+5,ink,1.4)
+}
+}
+line(cx,cy,cx+r*cos(used),cy+r*sin(used),gold,2.5)
+arc(cx,cy,r,used,finish,gold,4)
+const mid=(used+finish)/2
+line(cx+(r+4)*cos(mid),cy+(r+4)*sin(mid),cx+(r+23)*cos(mid),cy+(r+23)*sin(mid),gold,1.5)
+mark(481,118,"ΔG",blue)
+line(453,118,417,118,blue,1.5)
+meter("电势差",1000*phi,0,"mV",gold)
+meter("钠离子上限",limit,2,"",blue)

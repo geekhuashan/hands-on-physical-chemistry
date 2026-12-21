@@ -1,0 +1,29 @@
+温差缩小，焓差怎么变？
+缩小温差
+沿蓝色冰升温线看金色直角。横边是 dT，竖边是 dH。用正文的近似，20克冰的 Cₚ 为42焦耳每开尔文。横边从4开尔文缩到1开尔文，竖边也从168焦耳缩到42焦耳，两边的比值始终是 Cₚ。
+===画面===
+const dT=4-3*t
+const dH=42*dT
+const x=140+43*dT
+const y=210-17*dT
+line(75,250,577,250,muted,1.5)
+line(75,250,75,33,muted,1.5)
+arrow(555,250,577,250,muted,1.5)
+arrow(75,55,75,33,muted,1.5)
+dash(75,210,140,210,faint,1.5)
+dash(75,y,x,y,muted,1,0.6)
+dash(x,210,x,250,muted,1,0.6)
+line(97,227,527,57,blue,4)
+line(140,210,x,210,gold,4)
+line(x,210,x,y,gold,4)
+line(x-7,210,x-7,203,gold,1.5)
+line(x-7,203,x,203,gold,1.5)
+dot(140,210,5,blue)
+dot(x,y,6,gold)
+mark(48,42,"H",ink)
+mark(596,251,"T",ink)
+mark((140+x)/2,230,"dT",ink)
+mark(x+27,(210+y)/2-9,"dH",ink)
+mark(456,64,"Cₚ",ink)
+meter("温差",dT,1,"K",gold)
+meter("焓差",dH,1,"J",blue)

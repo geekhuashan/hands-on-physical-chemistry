@@ -1,0 +1,32 @@
+割线怎么贴到切线上？
+缩短糖量间隔
+蓝线按下文的假设画出ΔH。金色横边是糖量增量，金色竖边是焓差，两边一除就是割线斜率。横边从0.040缩到0.004摩尔，斜率从5.20降到4.84千焦每摩尔，贴近左点的切线。
+===画面===
+const dn=lerp(0.040,0.004,t)
+const n0=0.04
+const n=n0+dn
+const h0=4000*n0+10000*n0*n0
+const h=4000*n+10000*n*n
+const x0=152
+const y0=257-0.43*h0
+const x=x0+9000*dn
+const y=257-0.43*h
+arrow(67,257,582,257,muted,2)
+arrow(67,257,67,34,muted,2)
+mark(605,257,"nᵦ",muted)
+mark(39,35,"ΔH",muted)
+dash(68,y0,x0,y0,faint,2)
+dash(x0,y0,x0,256,muted,1)
+for(let i=0;i<48;i++){
+const a=0.032+0.0012*i
+const b=a+0.0012
+line(x0+9000*(a-n0),257-0.43*(4000*a+10000*a*a),x0+9000*(b-n0),257-0.43*(4000*b+10000*b*b),blue,3)
+}
+dash(98,y0+0.43*4800*0.006,548,y0-0.43*4800*0.044,aqua,2)
+line(x0,y0,x,y0,gold,3)
+line(x,y0,x,y,gold,3)
+line(x0,y0,x,y,violet,3)
+dot(x0,y0,5,ink)
+dot(x,y,5,gold)
+meter("糖量增量",dn,3,"mol",gold)
+meter("割线斜率",(h-h0)/dn/1000,2,"kJ/mol",violet)

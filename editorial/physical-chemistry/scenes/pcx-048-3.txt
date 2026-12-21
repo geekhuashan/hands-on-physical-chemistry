@@ -1,0 +1,37 @@
+净储能怎么换成温升？
+延长通电时间
+示意中，锅内的探针连着右侧放大的温标。蓝液柱从零线每升一格，整锅要多留住4000焦耳，这就是热容 C 对应的一开尔文。到60秒，净储能28000焦耳除以 C，液柱刚好到第7格。
+===画面===
+const s=15+45*t
+const stored=600*s-8000*pow(s/60,2)
+const rise=stored/4000
+const zeroY=231
+const level=zeroY-24*rise
+box(65,128,313,130,muted,0.19,26)
+frame(65,128,313,130,ink,2,1,26)
+box(83,155,277,78,aqua,0.24,16)
+line(85,155,356,155,aqua,2)
+line(55,127,388,127,ink,4)
+arc(204,124,21,pi,2*pi,ink,4)
+oval(118,190,9,3,gold)
+oval(156,208,9,3,gold)
+oval(219,179,9,3,gold)
+oval(264,218,9,3,gold)
+line(92,242,349,242,gold,5)
+line(302,196,333,93,ink,4)
+dot(302,196,5,blue)
+dash(333,93,469,56,muted,1)
+dash(302,196,469,247,muted,1)
+frame(469,50,22,196,muted,2,1,11)
+dot(480,247,14,blue)
+line(480,247,480,level,blue,8)
+for(let i=0;i<8;i++){
+const y=zeroY-24*i
+line(495,y,513,y,muted,2)
+}
+dash(515,zeroY,544,zeroY,muted,1)
+line(517,level,540,level,blue,2)
+line(540,level,540,zeroY,blue,2)
+mark(579,(zeroY+level)/2,"ΔT",blue)
+meter("净储能",stored,0,"J",aqua)
+meter("温升",rise,1,"K",blue)

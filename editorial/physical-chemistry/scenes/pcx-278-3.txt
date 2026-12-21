@@ -1,0 +1,31 @@
+压紧后，金点怎样回到平衡？
+压缩再反应
+先看金点竖落，α还在一半，压力从1巴升到5巴，负二次方让Q只剩原来的二十五分之一。再沿蓝线往右，压力保持5巴，氮继续转化。当α到四分之三，Q回到紫色的K线。
+===画面===
+const K=16/3
+const p=1+4*clip(2*t)
+const a=0.5+0.25*clip(2*t-1)
+const q=16*a*a*(2-a)*(2-a)/(27*pow(1-a,4)*p*p)
+const x=114+1720*(a-0.5)
+const y=246-33*q
+const ky=246-33*K
+line(79,246,584,246,muted,2)
+line(79,246,79,38,muted,2)
+dash(80,ky,573,ky,violet,2,0.85)
+dash(114,ky,114,246,muted,1,0.7)
+dash(544,ky,544,246,muted,1,0.7)
+for(let i=0;i<32;i++){
+const u=0.5+0.25*i/32
+const v=0.5+0.25*(i+1)/32
+const qu=16*u*u*(2-u)*(2-u)/(675*pow(1-u,4))
+const qv=16*v*v*(2-v)*(2-v)/(675*pow(1-v,4))
+line(114+1720*(u-0.5),246-33*qu,114+1720*(v-0.5),246-33*qv,blue,3)
+}
+arrow(114,ky,114,246-33*K/25,red,2,0.85)
+ring(544,ky,7,violet,2)
+dot(x,y,7,gold)
+mark(49,43,"Q",ink)
+mark(598,245,"α",ink)
+mark(593,ky,"K",violet)
+meter("氮转化率",100*a,1,"%",blue)
+meter("反应商",q,2,"",gold)

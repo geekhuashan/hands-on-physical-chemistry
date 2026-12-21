@@ -1,0 +1,29 @@
+换个位置怎么还是零？
+移动第二处
+蓝圈代表a，紫圈代表b，两轨道都配向上自旋，处处共用同一条空间曲线。示意把第二处的φ从2拖到3，第一处固定为2。无论把a填进哪一栏，乘积都从4涨到6。两项每一步都相等，所以D始终为零。
+===画面===
+const x2 = lerp(299,549,t)
+const phi2 = 2+t
+const y2 = 237-50*phi2
+arrow(70,237,597,237,muted,1.5)
+arrow(70,237,70,44,muted,1.5)
+mark(607,255,"x",muted)
+mark(48,48,"φ",muted)
+dash(71,137,577,137,muted,1,0.5)
+dash(154,137,154,237,muted,1,0.65)
+dash(x2,y2,x2,237,muted,1,0.65)
+dash(71,y2,x2,y2,gold,1,0.5)
+line(95,137,299,137,ink,3)
+line(299,137,574,82,ink,3)
+dot(154,137,3,ink)
+ring(154,137,10,blue,2)
+ring(154,137,16,violet,2)
+dot(x2,y2,3,ink)
+ring(x2,y2,10,blue,2)
+ring(x2,y2,16,violet,2)
+dot(154,237,4,muted)
+dot(x2,237,4,gold)
+mark(154,264,"1",ink)
+mark(x2,264,"2",ink)
+meter("任一乘积",2*phi2,1,"m⁻³",blue)
+meter("两项之差",2*phi2-phi2*2,1,"m⁻³",gold)

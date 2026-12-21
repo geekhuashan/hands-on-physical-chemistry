@@ -1,0 +1,72 @@
+漆膜厚一倍，一天少掉多少铁？
+干膜100 μm
+干膜200 μm
+看漆膜|从左往右看，蓝色干膜覆在银灰色铁片的左侧，切换厚度会拉长氧到达铁面的路。|L=100,\,200\,\mu\mathrm{m}
+算来氧|沿着青绿示意点从膜外看到铁面，浓度越走越低，同样的浓度差摊得越远，氧通量越小。|J_O=D_f\frac{\Delta c}{L}
+算失铁|每摩尔到达的氧对应两摩尔失铁，右侧金点沿直线累计到一天，厚膜的失铁量减半。|m_{\mathrm{Fe}}=2M_{\mathrm{Fe}}AJ_Ot
+假设干膜完整且氧稳态扩散，铁损失由到达的氧决定，面积为零点零一平方米，薄膜一天约失铁零点一九三毫克。
+涂漆铁片
+失铁累计
+推进计时
+===画面===
+const u=ease(t,0,0.94), seconds=86400*u, thickness=k===0?100:200;
+const flux=1e-12*0.20/(thickness*1e-6), oxygen=flux*0.010*seconds, loss=2*55.85*oxygen*1000;
+const ironX=183, outerX=ironX-thickness*0.49, filmW=ironX-outerX;
+const gx=381, gy=247, gw=208, gh=186, scale=gh/0.22;
+const dayThin=2*55.85*2e-9*0.010*86400*1000, dayThick=dayThin/2;
+const endY=gy-(k===0?dayThin:dayThick)*scale, px=gx+gw*u, py=gy-loss*scale;
+box(29,64,248,162,faint,0.13,13);
+box(ironX,71,80,147,muted,0.30,7);
+for(let i=0;i<13;i++){
+const yy=79+10.7*i;
+line(ironX+10,yy,ironX+70,yy,faint,1,0.34);
+}
+frame(ironX,71,80,147,muted,2,0.9,7);
+line(252,81,252,208,ink,2,0.17);
+box(outerX,71,filmW,147,blue,0.22);
+line(outerX,71,ironX,71,blue,2,0.9);
+line(outerX,218,ironX,218,blue,2,0.9);
+line(outerX,71,outerX,218,blue,3,1);
+line(ironX,71,ironX,218,ink,2,0.75);
+for(let i=0;i<12;i++){
+const ax=36+((i*19)%43)*0.88, ay=85+i*10.2;
+dot(ax,ay,2.1,aqua,0.36);
+}
+for(let i=0;i<10;i++){
+const depth=(i+0.5)/10, cx=outerX+depth*filmW;
+const count=ceil(7*(1-depth));
+for(let j=0;j<7;j++){
+const cy=81+j*19+3*sin(2*pi*u+i*0.9+j);
+if(j<count){
+dot(cx,cy,2.2,aqua,0.69);
+}
+}
+}
+arrow(outerX+8,144,ironX-6,144,aqua,2,0.82);
+box(ironX+2,84,2+5*loss/dayThin,121,gold,0.35*loss/dayThin,2);
+dash(outerX,222,outerX,251,muted,1,0.7);
+dash(ironX,222,ironX,251,muted,1,0.7);
+arrow((outerX+ironX)/2,245,outerX,245,blue,2);
+arrow((outerX+ironX)/2,245,ironX,245,blue,2);
+mark((outerX+ironX)/2,269,"L",ink);
+for(let i=1;i<5;i++){
+const xx=gx+i*gw/4, yy=gy-i*gh/4;
+line(gx,yy,gx+gw,yy,faint,1,0.42);
+line(xx,gy,xx,gy-gh,faint,1,0.32);
+}
+arrow(gx,gy,gx+226,gy,muted,2);
+arrow(gx,gy,gx,48,muted,2);
+mark(367,41,"m",ink);
+mark(607,269,"t",ink);
+dash(gx,gy,gx+gw,gy-dayThin*scale,blue,2,k===0?0.67:0.32);
+dash(gx,gy,gx+gw,gy-dayThick*scale,violet,2,k===1?0.67:0.32);
+ring(gx+gw,gy-dayThin*scale,4,blue,2,0.8);
+ring(gx+gw,gy-dayThick*scale,4,violet,2,0.8);
+ring(gx,gy,4,muted,2,0.85);
+line(gx,gy,px,py,k===0?blue:violet,3,0.95);
+dash(px,gy,px,py,gold,1,0.68);
+dash(gx,py,px,py,gold,1,0.68);
+ring(gx+gw,endY,8,gold,1.5,0.18+0.55*u);
+dot(px,py,5,gold);
+meter("到达氧",oxygen*1e6,3,"μmol",blue);
+meter("失铁量",loss,4,"mg",blue);

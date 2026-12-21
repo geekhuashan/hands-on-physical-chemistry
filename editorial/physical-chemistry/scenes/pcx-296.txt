@@ -1,0 +1,72 @@
+后一步更占优势，杯里还剩多少甜的？
+K₂＝0.25
+K₂＝1
+杯里开变|沿着杯底的圆点看，蓝色原料逐渐变成金色甜味物质，三种颜色合计始终代表同一总量。|x_A+x_B+x_C=1
+两步分流|紫色产物也在增加，右侧金点沿甜味轨迹前进，等到平衡再用两步常数把三种份额都写成蓝色份额的倍数。|x_B=K_1x_A,\quad x_C=K_1K_2x_A
+平衡分账|把三种倍数加起来作分母，取其中甜味所占的份额，再乘六十毫摩尔，便得到曲线末端对应的余量。|n_B=60\frac{K_1}{1+K_1+K_1K_2}\,\mathrm{mmol}
+封闭恒温的一升杯用假设速率示意可逆过程，低常数档末端约有四十毫摩尔甜味物质，占反应物质总量的三分之二。
+杯中三种物质
+甜味份额轨迹
+让反应继续
+===画面===
+const q=k===0?0.25:1, total=60, end=16, time=end*ease(t,0,0.94);
+const aEq=1/(5+4*q), bEq=4*aEq, sum=6+q, gap=sqrt(sum*sum-4*(5+4*q));
+const slow=(sum-gap)/2, fast=(sum+gap)/2, bSlow=(4-fast*bEq)/gap, bFast=-bEq-bSlow;
+const aSlow=(-4+fast*(1-aEq))/gap, aFast=1-aEq-aSlow;
+const decaySlow=exp(-slow*time), decayFast=exp(-fast*time);
+const aNow=aEq+aSlow*decaySlow+aFast*decayFast, bNow=bEq+bSlow*decaySlow+bFast*decayFast;
+const x0=380, y0=243, span=218, rise=184, nowX=x0+span*time/end, nowY=y0-rise*bNow, eqY=y0-rise*bEq;
+box(0,0,640,300,faint);
+line(320,31,320,268,faint,1,0.48);
+box(48,65,220,163,blue,0.07,18);
+box(53,101,210,122,blue,0.17,12);
+line(55,102,261,102,aqua,2,0.7);
+frame(48,65,220,163,muted,2,18);
+box(43,57,230,16,muted,0.31,6);
+frame(43,57,230,16,muted,2,6);
+line(54,61,262,61,ink,1,0.48);
+for(let i=0;i<6;i++){
+const yy=116+17*i;
+line(51,yy,i%2===0?63:58,yy,muted,1,0.63);
+}
+for(let i=0;i<60;i++){
+const px=74+18*(i%10), py=208-17*floor(i/10), wa=clip(total*aNow-i), wab=clip(total*(aNow+bNow)-i);
+dot(px,py,5.1,blue,wa);
+dot(px,py,5.1,gold,wab-wa);
+dot(px,py,5.1,violet,1-wab);
+}
+dot(64,253,5,blue);
+mark(80,253,"A",ink);
+dot(139,253,5,gold);
+mark(155,253,"B",ink);
+dot(214,253,5,violet);
+mark(230,253,"C",ink);
+for(let i=1;i<5;i++){
+const gy=y0-rise*i/5;
+line(x0,gy,x0+span,gy,faint,1,0.55);
+}
+for(let i=1;i<5;i++){
+const gx=x0+span*i/5;
+line(gx,y0-rise,gx,y0,faint,1,0.45);
+}
+arrow(x0,y0,608,y0,muted,1.5);
+arrow(x0,y0,x0,47,muted,1.5);
+mark(360,65,"x_B",ink);
+mark(603,264,"τ",ink);
+dash(x0,eqY,x0+span,eqY,aqua,1.5,0.75);
+for(let i=0;i<80;i++){
+const s0=end*i/80, s1=end*(i+1)/80, cut=min(s1,max(s0,time));
+const f0=bEq+bSlow*exp(-slow*s0)+bFast*exp(-fast*s0), f1=bEq+bSlow*exp(-slow*s1)+bFast*exp(-fast*s1);
+const fc=bEq+bSlow*exp(-slow*cut)+bFast*exp(-fast*cut);
+line(x0+span*s0/end,y0-rise*f0,x0+span*s1/end,y0-rise*f1,gold,1.5,0.24);
+if(cut>s0){
+line(x0+span*s0/end,y0-rise*f0,x0+span*cut/end,y0-rise*fc,gold,3);
+}
+}
+dash(nowX,y0,nowX,nowY,muted,1,0.65);
+dash(x0,nowY,nowX,nowY,muted,1,0.65);
+ring(x0,y0,4,gold,1.4,0.66);
+ring(nowX,nowY,9,gold,1,0.52);
+dot(nowX,nowY,4.5,gold);
+meter("甜味物量",total*bNow,2,"mmol",blue);
+meter("甜味占比",100*bNow,2,"%",blue);

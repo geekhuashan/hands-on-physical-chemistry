@@ -1,0 +1,25 @@
+两个对数一除，为什么是负一？
+拉开起点
+假设二级反应，R是起始浓度比，S是半衰期比。横纵轴分别取两者的自然对数。滑到浓度比为2时，半衰期比为一半。蓝箭头向右，红箭头等长向下，纵坐标除以横坐标得−1，1减去它就得2。
+===画面===
+const ratio = 1.2+0.8*t
+const timeRatio = 1/ratio
+const span = 202*log(ratio)
+const x = 240+span
+const y = 99+span
+const ref = 202*log(2)
+box(240,99,span,span,blue,0.07)
+dash(240,99+ref,410,99+ref,faint,2)
+dash(240+ref,99,240+ref,259,faint,2)
+dash(240,y,x,y,muted,1)
+arrow(72,99,552,99,muted,2)
+arrow(240,268,240,36,muted,2)
+line(211,70,399,258,violet,3)
+arrow(240,99,x,99,blue,4)
+arrow(x,99,x,y,red,4)
+dot(x,y,5,gold)
+mark(216,120,"0",muted)
+mark(582,99,"lnR",muted)
+mark(206,42,"lnS",muted)
+meter("浓度比",ratio,2,"",blue)
+meter("时间比",timeRatio,2,"",red)

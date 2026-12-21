@@ -1,0 +1,34 @@
+纯A什么时候一点也不剩？
+减少液相含B
+示意圆盘代表整管，青色扇面是0.30除以xₗ得到的液相份额，琥珀色扇面是从整圆扣掉它后剩下的fₐ。xₗ降到0.40时，纯A还占四分之一。降到0.30时，液相刚好占满整圆，纯A就没有余量了。
+===画面===
+const xL=0.60-0.30*t
+const fL=min(1,0.30/xL)
+const fA=1-fL
+const cx=320
+const cy=150
+const r=103
+const start=-pi/2
+const split=start+2*pi*fL
+oval(cx,cy,r,r,aqua,0.73)
+if(fA>0){
+for(let i=0;i<100;i++){
+const ang=split+(i+0.5)*2*pi*fA/100
+line(cx,cy,cx+(r-2)*cos(ang),cy+(r-2)*sin(ang),gold,min(4,740*fA/100))
+}
+line(cx,cy,cx+r*cos(split),cy+r*sin(split),ink,1.5,0.72)
+line(cx,cy,cx,cy-r,ink,1.5,0.72)
+}
+ring(cx,cy,r,muted,2)
+dash(cx,cy-r-12,cx,cy-r-3,muted,1.5)
+dot(cx,cy,3,ink)
+const middleA=(split+start+2*pi)/2
+if(fA>0.002){
+arc(cx,cy,r+10,split,start+2*pi,gold,3)
+line(174,115,cx+(r+10)*cos(middleA),cy+(r+10)*sin(middleA),gold,1.5)
+}
+line(463,177,419,177,aqua,1.5)
+mark(151,115,"fₐ",ink)
+mark(484,177,"fₗ",ink)
+meter("液相含B",100*xL,1,"%",blue)
+meter("纯A份额",100*fA,1,"%",gold)

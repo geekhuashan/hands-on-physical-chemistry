@@ -1,0 +1,33 @@
+为什么不能直接取一的对数？
+扩大取样体积
+蓝框是深度固定的取样槽示意，向右扩大就多取一些同浓度溶液，圆点只表示混合，不代表逐个计数。取到一升时有0.001摩尔单体和约55.5摩尔水。两者随体积一起增加，相除仍约为1.80乘十的负五次方，单位也约掉了。
+===画面===
+const v=0.25+0.75*t;
+const w=440*v;
+const ns=0.001*v;
+const nw=55.5*v;
+const right=95+w;
+frame(95,75,w,150,blue,2,1,5);
+line(95,105,right,105,aqua,2);
+for(let i=0;i<8;i++){
+for(let j=0;j<4;j++){
+const px=95+w*(i+0.5)/8;
+const py=118+j*27;
+dot(px,py,3,aqua,0.65);
+}
+}
+const sx=95+w*0.38;
+const sy=151;
+line(sx,sy,sx+13,sy+12,ink,2);
+dot(sx,sy,6,blue);
+const ux=95+w*0.73;
+line(ux,191,ux+13,203,ink,2);
+dot(ux,191,6,blue);
+dash(95,235,95,260,muted,1);
+dash(right,235,right,260,muted,1);
+arrow(95,250,right,250,gold,2);
+mark(95+w/2,276,"V",ink);
+mark(53,151,"n₁",ink);
+mark(min(right+37,580),151,"n水",ink);
+meter("单体摩尔数",ns,5,"mol",blue);
+meter("水摩尔数",nw,3,"mol",aqua);

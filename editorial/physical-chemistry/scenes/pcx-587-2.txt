@@ -1,0 +1,36 @@
+为什么要扣掉偏量比的平方？
+增大碰撞偏量
+左侧三角形以球心距为斜边，归一化后斜边为一，横边是速率比，竖边是偏量比。右侧红色小正方形的面积是偏量比的平方，从单位正方形扣去它，余下的青绿色面积就是沿线动能占比。
+===画面===
+const q=t
+const c=sqrt(max(0,1-q*q))
+const side=190
+const anchor=302
+const bottom=240
+const leg=side*q
+const run=side*c
+const top=bottom-leg
+box(anchor,bottom-side,side,side,aqua,0.24)
+if(leg>0){
+box(anchor,top,leg,leg,red,0.35)
+line(anchor,top,anchor+leg,top,red,2)
+line(anchor+leg,top,anchor+leg,bottom,red,2)
+}
+frame(anchor,bottom-side,side,side,ink,2)
+line(anchor-run,bottom,anchor,bottom,blue,3)
+line(anchor-run,bottom,anchor,top,ink,2)
+line(anchor,top,anchor,bottom,red,3)
+if(run>12){
+if(leg>12){
+line(anchor-10,bottom,anchor-10,bottom-10,muted,1)
+line(anchor-10,bottom-10,anchor,bottom-10,muted,1)
+}
+}
+dot(anchor-run,bottom,3,ink)
+dot(anchor,top,3,ink)
+mark(anchor-run/2,bottom+26,"余弦",blue)
+mark(anchor-run/2-24,bottom-leg/2-21,"1",ink)
+mark(529,216,"b/d",red)
+line(514,238,546,238,red,3)
+meter("偏量比",q,2,"",red)
+meter("沿线能量比",c*c,3,"",aqua)

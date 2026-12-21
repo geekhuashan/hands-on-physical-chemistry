@@ -1,0 +1,72 @@
+两个分子碰面前要等扩散吗？
+甲乙等速
+甲扩散翻倍
+寻找对方|从杯中色素的铺展想到分子输运，沿左图金色箭头向接触圈取样，看右侧浓度一路降低。|D_{\rm rel}=D_A+D_B
+读出斜率|右侧金点沿浓度曲线移向球面，短线随之转陡，读出接触处单位距离的浓度变化。|c'(R)=c_\infty/R
+算出上限|金点到达接触面时，把通量读数乘球面积，再按阿伏伽德罗常数和远处浓度折算。|k_D=4\pi N_ARD_{\rm rel}
+假设稀溶液稳态供给、接触即反应，远处浓度取每立方米一摩尔，甲乙等速时球面通量为每平方米每秒四摩尔。
+分子接触圈
+径向浓度曲线
+向球面取样
+===画面===
+const u=ease(t,0,0.94), s=lerp(4,1,u), f=1-1/s, d=2+k;
+const cx=149, cy=150, R=29, a=-0.46, ux=cos(a), uy=sin(a);
+const px=cx+R*s*ux, py=cy+R*s*uy, ex=cx+R*ux, ey=cy+R*uy;
+const gx=379, gy=246, sx=64, sy=200, X=gx+sx*(s-1), Y=gy-sy*f;
+const phase=t*3*d/2;
+line(320,27,320,273,faint,1,0.55);
+dot(cx,cy,120,blue,0.055);
+for(let i=0;i<22;i++){
+const rr=119-4*i, density=1-R/rr;
+ring(cx,cy,rr,blue,4,0.23*density);
+}
+ring(cx,cy,116,muted,1,0.47);
+ring(cx,cy,87,muted,1,0.24);
+ring(cx,cy,58,muted,1,0.24);
+for(let i=0;i<28;i++){
+const r=41+73*sqrt((i+0.5)/28), b=i*2.399963;
+dot(cx+r*cos(b),cy+r*sin(b),2.4,aqua,0.24+0.63*(1-R/r));
+}
+for(let i=0;i<6;i++){
+const b=0.38+i*pi/3, p=phase+i/6-floor(phase+i/6), rr=R+(1-p)*79;
+const tail=rr+10, head=max(R+2,rr-6);
+arrow(cx+tail*cos(b),cy+tail*sin(b),cx+head*cos(b),cy+head*sin(b),aqua,1.6,0.65*sin(pi*p));
+}
+dash(cx,cy,cx+116*ux,cy+116*uy,muted,1,0.7);
+dot(cx,cy,R,blue,0.16);
+ring(cx,cy,R,blue,2.3,0.92);
+dot(cx,cy,11,blue,0.9);
+dot(cx-3,cy-3,3,ink,0.65);
+ring(cx,cy,R*s,gold,1,0.32);
+dot(cx+116*ux,cy+116*uy,4,muted,0.8);
+if(s>1.22){
+arrow(px,py,ex,ey,gold,2,0.82);
+}
+dot(px,py,6,gold);
+dot(px,py,2,ink,0.88);
+line(gx,gy-sy,590,gy-sy,faint,1,0.65);
+line(gx,gy-sy/2,590,gy-sy/2,faint,1,0.52);
+for(let i=0;i<4;i++){
+const xx=gx+i*sx;
+line(xx,gy,xx,65,faint,1,0.46);
+}
+arrow(gx,gy,594,gy,muted,1.6);
+arrow(gx,gy,gx,29,muted,1.6);
+mark(359,39,"c",ink);
+mark(608,248,"r",ink);
+for(let i=0;i<64;i++){
+const l=1+3*i/64, h=1+3*(i+1)/64, m=max(l,s);
+line(gx+sx*(l-1),gy-sy*(1-1/l),gx+sx*(h-1),gy-sy*(1-1/h),blue,2.5);
+if(h>s){
+line(gx+sx*(m-1),gy-sy*(1-1/m),gx+sx*(h-1),gy-sy*(1-1/h),aqua,3);
+}
+}
+ring(gx+3*sx,gy-0.75*sy,5,muted,1.5);
+dash(X,gy,X,Y,muted,1,0.7);
+dash(gx,Y,X,Y,muted,1,0.7);
+const lo=min(0.19,s-1), hi=min(0.24,4.2-s), slope=sy/(s*s);
+line(X-sx*lo,Y+slope*lo,X+sx*hi,Y-slope*hi,gold,2.3);
+dot(X,Y,5,gold);
+dot(X,Y,1.8,ink);
+meter("乙浓度",f,2,"mol/m³",aqua);
+meter("向内通量",2*d/(s*s),2,"mol/(m²·s)",gold);

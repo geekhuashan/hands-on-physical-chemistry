@@ -1,0 +1,37 @@
+长链多了，占比怎会降？
+改变溶剂组成
+示意图把滤纸上的干胶铺成等厚的一层，蓝色宽度对应分子里的长链克数，蓝紫总宽对应分母。蓝色从0.60克增到0.80克，紫色又添了0.30克，整层增到1.10克，蓝色占比就从100%降到约73%。
+===画面===
+const volume=0.10
+const longMass=1-(4-2*t)*volume
+const shortMass=max(0,1-(12-5*t)*volume)
+const total=longMass+shortMass
+const left=122
+const joint=left+360*longMass
+const end=left+360*total
+const center=(left+end)/2
+line(82,108,122,188,muted,2)
+line(122,188,531,188,muted,2)
+line(531,188,568,108,muted,2)
+line(96,144,130,201,faint,2)
+line(130,201,524,201,faint,2)
+line(524,201,554,144,faint,2)
+box(left,108,joint-left,78,blue,0.30)
+if(shortMass>0){
+box(joint,108,end-joint,78,violet,0.35)
+line(joint,108,joint,186,muted,1)
+}
+line(left,108,end,108,ink,1,0.52)
+for(let i=0;i<36;i++){
+const x=left+6+11*(i-12*floor(i/12))+132*floor(i/12)
+const y=124+17*(i-4*floor(i/4))
+line(x,y,x+10,y-4,blue,2,clip((joint-x-10)/5))
+line(x,y,x+5,y+2,violet,2,clip((x-joint)/5)*clip((end-x-5)/5))
+}
+mark((left+joint)/2,70,"mᵢ",blue)
+line(left,223,end,223,muted,1)
+line(left,218,left,228,muted,1)
+line(end,218,end,228,muted,1)
+mark(center,253,"Σ",ink)
+meter("长链析出",longMass,2,"克",blue)
+meter("长链占比",100*longMass/total,0,"%",blue)

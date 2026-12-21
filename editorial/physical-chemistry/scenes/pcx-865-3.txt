@@ -1,0 +1,28 @@
+百分之一格怎么换成焦耳？
+放大一小格
+示意图把蓝色的1 Eₕ等分成10行10列。金色一格只占整面的百分之一。拖动时右边展开的是同一格的放大图，这份ΔE始终只值4.3597×10⁻²⁰焦耳，指数比整格低两位。
+===画面===
+const zoom = 2 + 6 * t
+const side = 19 * zoom
+const left = 457 - side/2
+const top = 151 - side/2
+box(62,56,190,190,blue,0.1)
+box(233,132,19,19,gold,0.55)
+for(let i=0;i<9;i++){
+const offset = 19 * (i+1)
+line(62+offset,56,62+offset,246,blue,1,0.52)
+line(62,56+offset,252,56+offset,blue,1,0.52)
+}
+frame(62,56,190,190,blue,2)
+frame(233,132,19,19,gold,2)
+line(252,132,left,top,gold,1,0.65)
+line(252,151,left,top+side,gold,1,0.65)
+box(left,top,side,side,gold,0.18)
+frame(left,top,side,side,gold,3)
+line(62,260,252,260,muted,1)
+line(62,255,62,265,muted,1)
+line(252,255,252,265,muted,1)
+mark(157,276,"Eₕ",ink)
+mark(457,259,"ΔE",ink)
+meter("边长放大",zoom,1,"倍",blue)
+meter("单分子差额",4.3597,4,"×10⁻²⁰ J",gold)

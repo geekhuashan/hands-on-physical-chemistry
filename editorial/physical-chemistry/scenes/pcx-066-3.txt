@@ -1,0 +1,30 @@
+半小时的电功怎么累加？
+延长通电时间
+蓝线的高度是平均功率P，始终为120瓦。每过一秒，金色面积就多一条代表120焦的窄条。把时间t拖过900秒，面积是108千焦，到1800秒翻倍成216千焦，这就是W等于P乘t。
+===画面===
+const sec=1800*t
+const power=120
+const energy=power*sec/1000
+const origin=86
+const base=235
+const top=base-power*1.25
+const span=456
+const edge=origin+span*sec/1800
+dash(origin+span/2,top,origin+span/2,base,muted,1,0.65)
+dash(origin+span,top,origin+span,base,muted,1,0.65)
+box(origin,top,edge-origin,base-top,gold,0.28)
+for(let i=1;i<12;i++){
+const slice=origin+span*i/12
+if(slice<edge){
+line(slice,top+2,slice,base,gold,1,0.65)
+}
+}
+line(origin,top,origin+span,top,blue,3)
+arrow(origin,base,577,base,muted,2)
+arrow(origin,base,origin,48,muted,2)
+line(edge,top,edge,base,gold,3)
+dot(edge,top,5,gold)
+mark(57,51,"P",muted)
+mark(591,258,"t",muted)
+meter("累计时间",sec,0,"s",blue)
+meter("累计电功",energy,1,"kJ",gold)

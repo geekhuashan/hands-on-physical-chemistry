@@ -1,0 +1,35 @@
+两份吸热凭什么能约掉温差？
+拉宽共同温差
+用末尾算例铺格子，蓝框的5层对应Cᵥ，紫框连同上面两层共7层，对应Cₚ。拖到20开尔文时，两框同宽，面积分别对应415.5和581.7焦耳。共同的宽度ΔT在相除时约掉，只剩层数之比7比5。
+===画面===
+const dT = 5 + 15 * t;
+const w = 21 * dT;
+const x = 112 + w;
+for(let i=0;i<7;i++){
+const y = 51 + 26 * i;
+const c = i < 2 ? violet : blue;
+box(112,y,w,26,c,0.18);
+line(112,y,x,y,c,1,0.55);
+}
+for(let i=1;i<20;i++){
+const gx = 112 + 21 * i;
+if(i < dT){
+line(gx,51,gx,233,muted,1,0.22);
+}
+}
+frame(112,51,w,182,violet,2);
+frame(112,103,w,130,blue,2);
+line(85,103,85,233,blue,2);
+line(85,103,96,103,blue,2);
+line(85,233,96,233,blue,2);
+mark(58,168,"Qᵥ",blue);
+line(x+14,51,x+14,233,violet,2);
+line(x+6,51,x+14,51,violet,2);
+line(x+6,233,x+14,233,violet,2);
+mark(x+43,142,"Qₚ",violet);
+line(112,251,x,251,gold,2);
+line(112,246,112,256,gold,2);
+line(x,246,x,256,gold,2);
+mark((112+x)/2,275,"ΔT",ink);
+meter("定容吸热",20.775*dT,1,"J",blue);
+meter("恒压吸热",29.085*dT,1,"J",violet);

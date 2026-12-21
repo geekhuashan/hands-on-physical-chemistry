@@ -1,0 +1,31 @@
+四倍乘积藏在哪儿？
+拉大浓度方块
+右侧括线标出蓝段c₊和紫段c₋，合起来正好是大正方形的边。把四块一长一短、面积都为c₊c₋的青绿长方形绕着摆，中间剩下的金色小方块边长恰为两段之差。外盐加倍时，四块都变大，金色小方块仍是原来的大小。
+===画面===
+const cs=100+100*t
+const total=sqrt(100+4*cs*cs)
+const a=0.58*(total+10)/2
+const b=0.58*(total-10)/2
+const side=a+b
+const x=320-side/2
+const y=159-side/2
+box(x,y,a,b,aqua,0.43)
+box(x+a,y,b,a,aqua,0.60)
+box(x+b,y+a,a,b,aqua,0.43)
+box(x,y+b,b,a,aqua,0.60)
+box(x+b,y+b,a-b,a-b,gold)
+frame(x,y,side,side,ink,2)
+line(x+a,y,x+a,y+a,ink,1.5)
+line(x+b,y+b,x+b,y+side,ink,1.5)
+line(x,y+b,x+a,y+b,ink,1.5)
+line(x+b,y+a,x+side,y+a,ink,1.5)
+const r=x+side+15
+line(r,y,r,y+a,blue,2)
+line(r,y+a,r,y+side,violet,2)
+line(r-4,y,r+4,y,blue,2)
+line(r-4,y+a,r+4,y+a,ink,2)
+line(r-4,y+side,r+4,y+side,violet,2)
+mark(r+23,y+a/2,"c₊",blue)
+mark(r+23,y+a+b/2,"c₋",violet)
+meter("差的平方",100,0,"(mol/m³)²",gold)
+meter("四倍乘积",4*cs*cs,0,"(mol/m³)²",aqua)

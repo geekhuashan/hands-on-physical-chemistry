@@ -1,0 +1,79 @@
+盐水没变淡，黄瓜进盐为何慢了？
+泡到100秒
+泡到400秒
+盐浸切面|青绿盐水只贴着黄瓜左侧切面，亮蓝盐迹随浸泡向右深入，深处的颜色仍浅。|u=\frac{c-c_0}{c_s-c_0}
+盐坡展宽|右图蓝线从同一高度起步，随等待向右展宽，贴在起点的金色切线也逐渐放平。|u=\operatorname{erfc}\!\frac{z}{2\sqrt{Dt}}
+通量变小|金色切线越平，右侧通量读数越小；到四百秒，盐迹的特征深度翻倍，通量减半。|j(0,t)=(c_s-c_0)\sqrt{\frac{D}{\pi t}}
+假设切面浓度恒定且黄瓜足够厚，画面从第4秒示意；泡到400秒时，盐迹特征深度约为1.26毫米。
+黄瓜纵剖
+盐浓度升幅
+延长浸泡
+===画面===
+const seconds=4+((k===0?100:400)-4)*ease(t,0,0.94);
+const depth=2*sqrt(0.001*seconds), initialDepth=2*sqrt(0.004);
+const flux=1e8*sqrt(1e-9/(pi*seconds));
+const left=94, span=180, gx=382, gy=247, gw=220, gh=174;
+box(0,0,640,300,faint);
+line(321,28,321,272,faint,1,0.7);
+box(29,98,66,122,aqua,0.19,8);
+line(29,98,93,98,aqua,2,0.85);
+line(28,83,28,220,muted,2);
+line(28,220,94,220,muted,2);
+box(94,110,180,94,"#a5c881",1,12);
+box(94,106,175,11,"#467f52",1,5);
+box(94,199,175,11,"#467f52",1,5);
+box(94,117,14,82,"#a5c881");
+box(265,112,9,92,"#467f52",1,4);
+frame(92,105,184,106,ink,2,0.45,11);
+for(let i=0;i<60;i++){
+const z=3*(i+0.5)/60, eta=z/depth, q=1/(1+0.3275911*eta);
+const rise=q*(0.254829592+q*(-0.284496736+q*(1.421413741+q*(-1.453152027+q*1.061405429))))*exp(-eta*eta);
+box(left+span*i/60,117,span/60+0.2,82,blue,0.87*rise);
+}
+for(let i=0;i<9;i++){
+const seedX=107+18*i;
+oval(seedX,147+3*sin(i*0.9),5,2,"#e1ecc1",0.73);
+oval(seedX+5,171-3*sin(i*0.9),5,2,"#e1ecc1",0.73);
+}
+for(let i=0;i<12;i++){
+const saltX=37+8*(i-6*floor(i/6));
+const saltY=124+44*floor(i/6)+8*sin(i*2);
+dot(saltX,saltY,1.9,aqua,0.82);
+}
+line(left,108,left,209,aqua,3);
+arrow(64,185,64+23*sqrt(4/seconds)+13,185,gold,2,0.95);
+const lx=left+span*depth/3, px=gx+gw*depth/3;
+dash(left+span*initialDepth/3,120,left+span*initialDepth/3,199,ink,1,0.55);
+dash(lx,119,lx,228,gold,1.4,0.92);
+line(left,228,lx,228,gold,2);
+line(left,223,left,233,gold,2);
+dot(lx,228,3,gold);
+for(let i=1;i<6;i++){
+line(gx+gw*i/6,gy-gh,gx+gw*i/6,gy,faint,1,0.65);
+}
+for(let i=1;i<5;i++){
+line(gx,gy-gh*i/4,gx+gw,gy-gh*i/4,faint,1,0.65);
+}
+arrow(gx,gy,gx+gw+5,gy,muted,1.5);
+arrow(gx,gy,gx,49,muted,1.5);
+mark(364,47,"u",ink);
+mark(606,269,"z",ink);
+for(let i=0;i<80;i++){
+const za=3*i/80, zb=3*(i+1)/80;
+const a=za/depth, b=zb/depth, c=za/initialDepth, d=zb/initialDepth;
+const qa=1/(1+0.3275911*a), qb=1/(1+0.3275911*b), qc=1/(1+0.3275911*c), qd=1/(1+0.3275911*d);
+const ua=qa*(0.254829592+qa*(-0.284496736+qa*(1.421413741+qa*(-1.453152027+qa*1.061405429))))*exp(-a*a);
+const ub=qb*(0.254829592+qb*(-0.284496736+qb*(1.421413741+qb*(-1.453152027+qb*1.061405429))))*exp(-b*b);
+const uc=qc*(0.254829592+qc*(-0.284496736+qc*(1.421413741+qc*(-1.453152027+qc*1.061405429))))*exp(-c*c);
+const ud=qd*(0.254829592+qd*(-0.284496736+qd*(1.421413741+qd*(-1.453152027+qd*1.061405429))))*exp(-d*d);
+line(gx+gw*i/80,gy-gh*uc,gx+gw*(i+1)/80,gy-gh*ud,muted,1.5,0.78);
+line(gx+gw*i/80,gy-gh*ua,gx+gw*(i+1)/80,gy-gh*ub,blue,3);
+}
+const ty=gy-gh*0.1572992;
+dash(px,ty,px,gy,gold,1.4,0.85);
+dash(gx,ty,px,ty,gold,1,0.55);
+line(gx,gy-gh,gx+gw*depth*sqrt(pi)*0.37/3,gy-gh*0.26,gold,2.5);
+dot(gx,gy-gh,4,aqua);
+dot(px,ty,4.5,gold);
+meter("特征深度",depth,2,"mm",blue);
+meter("表面通量",flux,1,"μmol/m²/s",gold);

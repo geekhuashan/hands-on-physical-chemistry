@@ -1,0 +1,32 @@
+新增界面从哪里开始算？
+减小终点半径
+灰虚线守住起点面积0.15平方米，金点上移后，红线只量新增的ΔA。取5毫升油、γ恒为0.020牛顿每米，r₂到50微米时新增0.15平方米，乘γ得3毫焦。到25微米时新增0.45平方米，便是9毫焦。
+===画面===
+line(60,260,580,260,muted,2)
+line(60,260,60,35,muted,2)
+const u=1+3*t;
+const r=100/u;
+const a=0.15*u;
+const da=a-0.15;
+const g=0.020*da;
+const x=60+120*u;
+const y=260-50*u;
+dash(60,210,570,210,muted,1.5)
+dash(x,y,x,260,faint,1.5)
+dash(60,y,x,y,faint,1.5)
+line(60,260,540,60,blue,3)
+dot(180,210,5,muted)
+line(x,210,x,y,red,5)
+line(x-7,210,x+7,210,red,2)
+line(x-7,y,x+7,y,red,2)
+dot(x,y,7,gold)
+ring(x,y,11,gold,1,0.5)
+mark(592,260,"1/r",muted)
+mark(60,22,"A",muted)
+mark(148,235,"r₁",muted)
+mark(x+27,y-17,"r₂",gold)
+if(t>0.15){
+mark(x+32,(210+y)/2,"ΔA",red)
+}
+meter("新增面积",da,3,"平方米",red)
+meter("自由能增量",g*1000,2,"毫焦",gold)

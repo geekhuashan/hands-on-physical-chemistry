@@ -1,0 +1,31 @@
+除以温度后哪段还会缩？
+降低铜温
+沿横轴从16拖到4，温度就从4降到2开尔文。纵向彩线把定容热容除以温度的结果拆成青色γ和紫色BT²。电子项除以温度后恒为0.70，晶格项随温度平方减小，紫段缩到原来的四分之一。
+===画面===
+const temperature = lerp(4,2,t)
+const squared = temperature*temperature
+const gamma = 0.70
+const lattice = 0.048*squared
+const x0 = 91
+const y0 = 244
+const sx = 27
+const sy = 125
+const x = x0+sx*squared
+const base = y0-sy*gamma
+const y = base-sy*lattice
+arrow(x0,y0,571,y0,muted,1.8)
+arrow(x0,y0,x0,38,muted,1.8)
+mark(56,39,"C/T",muted)
+mark(594,245,"T²",muted)
+dash(x0,base,x,base,faint,1.5)
+dash(x0,y,x,y,muted,1,0.55)
+line(x0,base,x0+16*sx,base-sy*0.048*16,blue,2)
+line(x,y0,x,base,aqua,6)
+line(x,base,x,y,violet,6)
+dot(x,y,5,gold)
+dot(x0,base,4,aqua)
+mark(x-24,(y0+base)/2,"γ",aqua)
+mark(x+46,max((y+base)/2,y0-sy*(gamma+lattice)+23),"BT²",violet)
+mark(x0+16*sx,269,"16",muted)
+meter("温度平方",squared,1,"K²",gold)
+meter("晶格除温",lattice,3,"mJ/(mol·K²)",violet)

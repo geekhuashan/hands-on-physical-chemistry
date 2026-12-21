@@ -1,0 +1,34 @@
+多出的碳为何只要一圈？
+加宽渗碳体
+左图用金环的面积份额表示先析渗碳体的质量份额。右图蓝圆和金圆的面积分别表示等质量奥氏体和渗碳体的含碳量。滑到终点时，换入约百分之二点七的渗碳体，整片碳含量就增加零点一六个百分点。
+===画面===
+const d=lerp(0.08,0.16,t)
+const wE=0.76
+const wt=6.67
+const f=d/(wt-wE)
+const r=106
+const core=r*sqrt(1-f)
+const inset=72
+const ref=inset*sqrt(wE/wt)
+dot(188,150,r,gold)
+dot(188,150,core,blue,0.27)
+dot(188,150,core,faint)
+for(let i=0;i<16;i++){
+const y=150+(i-7.5)*12
+const dx=sqrt(core*core-(y-150)*(y-150))
+line(188-dx+3,y,188+dx-3,y,blue,1.1,0.39)
+}
+ring(188,150,r+0.75,ink,1.5)
+ring(188,150,core-0.5,blue,1,0.6)
+dot(296,150,4,gold)
+line(297,148,412,92,muted,1.5)
+line(297,152,412,208,muted,1.5)
+dot(463,150,inset,gold,0.6)
+dot(463,150,ref,blue,0.7)
+ring(463,150,inset,gold,2)
+ring(463,150,ref,blue,2)
+mark(463,150,"wᴇ",ink)
+mark(556,150,"wθ",gold)
+mark(188,150,"γ",ink)
+meter("总碳增幅",d,2,"百分点",blue)
+meter("渗碳体质量",100*f,1,"g",gold)

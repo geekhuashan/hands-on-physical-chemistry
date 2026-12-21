@@ -1,0 +1,31 @@
+正离子怎样分到一半？
+增大正迁移率
+圆盘面积示意总电流，蓝色扇区占比就是t₊，青色对应t₋。只把u₊从5调到8，均以10⁻⁸平方米每伏秒计，蓝色份额便从5/13增到8/16。共同乘数同时放大两块面积，除以总面积时就约掉了。
+===画面===
+const up=5+3*t;
+const um=8;
+const share=up/(up+um);
+const total=0.965*(up+um);
+const r=104*sqrt(total/15.44);
+const split=-pi/2+2*pi*share;
+oval(320,150,r,r,aqua,0.15);
+for(let i=0;i<100;i++){
+const angle=-pi/2+2*pi*(i+0.5)/100;
+const colorAngle=(i+0.5)/100;
+if(colorAngle<share){
+line(320,150,320+r*cos(angle),150+r*sin(angle),blue,6);
+}else{
+line(320,150,320+r*cos(angle),150+r*sin(angle),aqua,6);
+}
+}
+ring(320,150,r,ink,2);
+line(320,150,320,150-r,ink,2);
+line(320,150,320+r*cos(split),150+r*sin(split),ink,2);
+const bp=-pi/2+pi*share;
+const bm=split+pi*(1-share);
+line(320+(r+8)*cos(bp),150+(r+8)*sin(bp),320+(r+30)*cos(bp),150+(r+30)*sin(bp),blue,2);
+line(320+(r+8)*cos(bm),150+(r+8)*sin(bm),320+(r+30)*cos(bm),150+(r+30)*sin(bm),aqua,2);
+mark(320+(r+55)*cos(bp),150+(r+55)*sin(bp),"t₊",blue);
+mark(320+(r+55)*cos(bm),150+(r+55)*sin(bm),"t₋",aqua);
+meter("正离子份额",100*share,1,"%",blue);
+meter("总电流",total,2,"μA",ink);

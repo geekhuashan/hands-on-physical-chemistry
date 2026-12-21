@@ -1,0 +1,35 @@
+水面变宽，两边的账怎么变？
+拉宽水面
+账线使水的表面过剩为零，青点示意活性剂的过剩。配比小步相同时，面积从五十增至一百平方厘米，活性剂的过剩总量翻倍。蓝箭头表示面积乘张力变化，金箭头表示各过剩量乘相应化学势变化后求和，两项等大反号。
+===画面===
+const area=50+50*t
+const width=200+200*t
+const left=320-width/2
+const right=320+width/2
+const energy=area
+const length=0.9*energy
+box(left,126,width,76,aqua,0.15,3)
+oval(320,126,width/2,26,aqua,0.29)
+line(left,126,left,202,muted,2)
+line(right,126,right,202,muted,2)
+line(left,202,right,202,muted,2)
+dash(left-20,126,right+20,126,muted,2)
+line(left,154,right,154,aqua,1,0.45)
+for(let i=0;i<20;i++){
+const x=left+10+20*i
+if(x<right-5){
+dot(x,118,3,aqua)
+dot(x,141,3,aqua)
+}
+}
+line(left,217,left,230,muted,1)
+line(right,217,right,230,muted,1)
+line(left,224,right,224,muted,2)
+mark(320,252,"A",ink)
+dot(320,62,3,muted)
+arrow(320,62,320-length,62,blue)
+arrow(320,62,320+length,62,gold)
+mark(320-length-38,62,"Adγ",ink)
+mark(320+length+38,62,"Σ",ink)
+meter("张力项",-energy,0,"nJ",blue)
+meter("化学势项",energy,0,"nJ",gold)

@@ -1,0 +1,84 @@
+再添盐，怎样从三角形算出罐底多了多少？
+盐至2.8摩尔
+盐至4.8摩尔
+看分层|拖动时看白盐层托起两层液体，蓝色盐水和青色油层的厚度保持不变。|\mathbf z=\sum_i f_i\mathbf x_i
+量面积|沿着油点和盐水点的连线看，金点离这条边越远，同底小三角形的面积就越大。|f_\alpha=\frac{A_{Z\beta\gamma}}{A_{\alpha\beta\gamma}}
+算盐量|把右侧的小三角形面积除以大三角形面积，再乘整罐总摩尔数，就得到左侧的固体盐量。|n_\alpha=f_\alpha n_{\rm tot}
+假设同温下油水互不相溶，饱和盐水含盐摩尔分数为零点一，层厚为示意，盐加至二点八摩尔时罐底固体盐约二点三三摩尔。
+油盐水分层
+盐油相图
+缓缓添盐
+===画面===
+const s=ease(t,0,0.9), added=(k===0?1:3)*s, total=9+added, salt=1.8+added, solid=salt-7/15;
+const xs=salt/total, yo=3/total, area=(xs-0.1*(1-yo))/2;
+const bed=14+9*solid, base=261, brine=base-bed, oilTop=brine-75, surface=oilTop-43;
+const x0=371, y0=254, scale=207, ax=x0+scale, bx=x0, by=y0-scale, cx=x0+0.1*scale;
+const zx=x0+scale*xs, zy=y0-scale*yo, ix=x0+scale*1.8/9, iy=y0-scale*3/9;
+const endAdded=k===0?1:3, ex=x0+scale*(1.8+endAdded)/(9+endAdded), ey=y0-scale*3/(9+endAdded);
+const proj=((zx-bx)*(cx-bx)+(zy-by)*(y0-by))/(pow(cx-bx,2)+pow(y0-by,2));
+const fx=lerp(bx,cx,proj), fy=lerp(by,y0,proj);
+box(0,0,640,300,faint);
+line(321,24,321,277,faint,1,0.45);
+oval(155,273,90,7,blue,0.12);
+box(75,82,160,184,blue,0.09,18);
+box(82,brine,146,base-brine,ink,0.19,5);
+box(82,oilTop,146,75,blue,0.29);
+box(82,surface,146,43,aqua,0.26);
+oval(155,surface,73,5,aqua,0.38);
+line(84,oilTop,226,oilTop,aqua,1.5,0.8);
+line(84,brine,226,brine,ink,1,0.48);
+dash(85,base-(14+9*(1.8-7/15)),225,base-(14+9*(1.8-7/15)),muted,1,0.75);
+for(let i=0;i<48;i++){
+const row=floor(i/12), col=i-12*row, px=89+11.65*col+2*(row-2*floor(row/2)), py=base-4-row*9-1.3*sin(i*2.1);
+if(py>brine+3){
+box(px-2,py-2,4+1.8*abs(sin(i)),4,ink,0.57+0.38*abs(cos(i)),1);
+}
+}
+for(let i=0;i<7;i++){
+const gy=106+22*i;
+line(216-4*(i-2*floor(i/2)),gy,228,gy,ink,1,0.37);
+}
+frame(75,78,160,188,muted,2.5,17);
+oval(155,80,80,8,blue,0.25);
+line(104,69,206,69,muted,3,0.95);
+line(104,69,104,83,muted,2,0.9);
+line(206,69,206,83,muted,2,0.9);
+arc(155,82,51,0,pi,ink,1,0.32);
+line(94,104,94,174,ink,2,0.23);
+arrow(156,26,156,62,gold,2,0.84);
+for(let i=0;i<4;i++){
+const grain=21+((s*3+i*0.25)-floor(s*3+i*0.25))*40;
+box(138+10*i,grain,4,4,ink,0.84,1);
+}
+line(247,base,258,base,muted,1);
+line(247,brine,258,brine,gold,1.5);
+line(253,brine,253,base,gold,1.5);
+for(let i=0;i<9;i++){
+const g=(i+1)*scale/10;
+line(x0+g,by,x0+g,y0,faint,1,0.26);
+line(x0,y0-g,ax,y0-g,faint,1,0.26);
+}
+arrow(x0,y0,608,y0,muted,1.5);
+arrow(x0,y0,x0,29,muted,1.5);
+mark(604,272,"xₛ",ink);
+mark(352,39,"xₒ",ink);
+for(let i=0;i<88;i++){
+const q=i/87;
+line(lerp(bx,cx,q),lerp(by,y0,q),zx,zy,gold,1.6,0.14);
+}
+line(bx,by,ax,y0,blue,2);
+line(cx,y0,ax,y0,blue,2);
+line(bx,by,cx,y0,aqua,2.8);
+line(zx,zy,bx,by,gold,1.2,0.66);
+line(zx,zy,cx,y0,gold,1.2,0.66);
+dash(fx,fy,zx,zy,ink,1.5,0.85);
+dot(fx,fy,2.5,ink);
+dash(ix,iy,ex,ey,muted,1.3);
+line(ix,iy,zx,zy,violet,2.4);
+ring(ix,iy,4,ink,1,0.7);
+dot(ax,y0,4,blue);
+dot(bx,by,4,aqua);
+dot(cx,y0,4,aqua);
+dot(zx,zy,5,gold);
+meter("固体盐",solid,2,"mol",blue);
+meter("小三角面积",area,4,"",blue);

@@ -1,0 +1,31 @@
+送出电功，为什么还要加热？
+升高温度
+示意中，升温时蓝箭头ΔᵣG向下伸长，青箭头TΔᵣS也向上伸长。以300开尔文为例，从零点先降约232，再升约116，每摩尔反应净降约116千焦，正好落在紫色ΔᵣH线上。
+===画面===
+const temp = 200 + 200*t
+const slope = 0.002
+const charge = 2*96485
+const voltage = 1.20 + slope*(temp-300)
+const g = -charge*voltage/1000
+const heat = charge*temp*slope/1000
+const h = g+heat
+const zeroY = 52
+const gY = zeroY-0.76*g
+const hY = zeroY-0.76*h
+dash(55,zeroY,184,zeroY,muted,1)
+line(184,zeroY,253,zeroY,blue,2)
+line(253,gY,413,gY,blue,2)
+line(413,hY,561,hY,violet,3)
+dash(413,hY,301,hY,violet,1,0.5)
+arrow(253,zeroY,253,gY,blue,5)
+arrow(413,gY,413,hY,aqua,5)
+arrow(555,zeroY,555,hY,violet,3)
+dash(263,zeroY,555,zeroY,muted,1,0.55)
+dot(253,gY,4,blue)
+dot(413,hY,4,aqua)
+mark(43,zeroY,"0",muted)
+mark(191,(zeroY+gY)/2,"ΔᵣG",blue)
+mark(359,(gY+hY)/2,"TΔᵣS",aqua)
+mark(595,(zeroY+hY)/2,"ΔᵣH",violet)
+meter("自由能变",g,1,"kJ/mol",blue)
+meter("可逆吸热",heat,1,"kJ/mol",aqua)

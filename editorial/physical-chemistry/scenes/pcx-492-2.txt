@@ -1,0 +1,35 @@
+步子越短，斜率会变吗？
+缩短电位步长
+示意用第一档。金点到原点的横移是η，竖升是j，竖升除以横移就是蓝线的斜率。横移从36毫伏缩到1毫伏，蓝线贴近紫色切线，比值趋近0.385，也就是零点处每毫伏带来的净电流密度增量。
+===画面===
+const beta=0.120
+const rp=2600
+const jcorr=1000000*beta/(2*log(10)*rp)
+const eta=lerp(0.036,0.001,t)
+const j=jcorr*(pow(10,eta/beta)-pow(10,-eta/beta))
+const px=102+11600*eta
+const py=246-12*j
+for(let i=0;i<3;i++){
+const y=246-48*(i+1)
+dash(102,y,555,y,faint,1)
+}
+arrow(102,246,563,246,muted,2)
+arrow(102,246,102,37,muted,2)
+mark(587,246,"η",ink)
+mark(79,43,"j",ink)
+mark(85,265,"0",muted)
+dash(102,246,554,246-12*(452/11600)*1000000/rp,violet,2.5)
+for(let i=0;i<48;i++){
+const a=0.038*i/48
+const b=0.038*(i+1)/48
+const ja=jcorr*(pow(10,a/beta)-pow(10,-a/beta))
+const jb=jcorr*(pow(10,b/beta)-pow(10,-b/beta))
+line(102+11600*a,246-12*ja,102+11600*b,246-12*jb,ink,2)
+}
+line(102,246,554,246+(py-246)*452/(px-102),blue,1.5,0.45)
+line(102,246,px,246,gold,3)
+line(px,246,px,py,gold,3)
+line(102,246,px,py,blue,3)
+dot(px,py,5,gold)
+meter("电位步长",eta*1000,1,"mV",gold)
+meter("割线斜率",j/(eta*1000),3,"μA/(cm²·mV)",blue)

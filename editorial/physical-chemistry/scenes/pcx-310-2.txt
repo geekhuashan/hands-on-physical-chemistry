@@ -1,0 +1,37 @@
+拿走分子怎么会写成加号？
+增加罐内占用
+设βμ＝0.5。罐内取走能量，沿灰色切线向左，红箭头表示对数态数减少βEₛ。再固定环境能量，罐内有几个分子，环境就比罐内无分子时少几个。环境每少一个分子，对数态数就增加0.5。
+===画面===
+const e = 0.5+1.5*t
+const n = 1+min(2,floor(3*t))
+const x = 490-155*e
+const y = 104+43*e
+const gain = 0.5*n
+const top = y-43*gain
+arrow(80,245,580,245,muted,2)
+arrow(80,245,80,43,muted,2)
+dash(80,104,490,104,muted,1,0.45)
+dash(490,104,490,245,muted,1,0.45)
+line(112,104+43*(490-112)/155,548,104+43*(490-548)/155,muted,1,0.75)
+for(let i=0;i<32;i++){
+const a = 112+436*i/32
+const b = 112+436*(i+1)/32
+const ya = 104-860*log(1+(a-490)/3100)
+const yb = 104-860*log(1+(b-490)/3100)
+line(a,ya,b,yb,blue,2)
+}
+dot(490,104,5,gold)
+dash(x,104,x,245,faint,1)
+arrow(x,104,x,y,red,3)
+dot(x,y,4,gold)
+dash(x-32,y,x,y,muted,1,0.65)
+arrow(x-32,y,x-32,top,aqua,3)
+dot(x-32,top,4,aqua)
+arrow(490,230,x,230,gold,2)
+mark((490+x)/2,208,"Eₛ",ink)
+mark(x-56,(y+top)/2,"Nₛ",aqua)
+mark(490,76,"C",ink)
+mark(47,43,"lnΩ",ink)
+mark(557,269,"Eᵦ",ink)
+meter("能量修正",-e,2,"1",red)
+meter("粒数修正",gain,2,"1",aqua)

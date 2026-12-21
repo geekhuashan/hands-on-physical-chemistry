@@ -1,0 +1,34 @@
+往低温走，势差为何变正？
+往低温走
+蓝色小箭头从Tₘ往左走，每格的dT′都带负号。青色窄片的高度对应示意中近似恒定的负斜率−ΔSₘ。两个负号相乘，每格都给Δμ加上正值。往左走满2开尔文，窄片加起来约是44焦耳每摩尔。
+===画面===
+const d=lerp(0.5,2,t)
+const s=6010/273.15
+const tmX=525
+const w=180*d/8
+const end=tmX-8*w
+const zero=104
+const bottom=zero+4*s
+arrow(87,zero,587,zero,muted,2)
+arrow(87,231,87,44,muted,2)
+dash(87,bottom,tmX,bottom,muted,1,0.75)
+for(let i=0;i<8;i++){
+const right=tmX-i*w
+const left=right-w
+box(left,zero,w,bottom-zero,aqua,0.19+i*0.035)
+line(left,zero,left,bottom,aqua,1.5)
+arrow(right-2,zero+23,left+2,zero+23,blue,2)
+}
+line(end,bottom,tmX,bottom,aqua,3)
+dash(tmX,zero,tmX,228,muted,2)
+dash(end,bottom,end,228,blue,1)
+dot(end,zero,5,gold)
+dot(tmX,zero,4,ink)
+mark(575,76,"T′",ink)
+mark(53,53,"斜率",muted)
+mark(48,bottom,"−ΔS",aqua)
+mark(66,zero,"0",muted)
+mark(tmX,251,"Tₘ",ink)
+mark(end,251,"T",gold)
+meter("离熔点温差",-d,2,"K",blue)
+meter("累计势差",s*d,0,"J mol⁻¹",aqua)

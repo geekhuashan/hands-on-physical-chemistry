@@ -1,0 +1,39 @@
+时间片切窄，哪儿更贴合？
+缩窄时间片
+金色横段是从第2分钟起截取的时间片。细红竖线表示缺口的实际减少量，粗红线表示切线估计的误差。时间片越窄，紫色切线的末端越贴近蓝线，实际变化除以起点缺口也越接近−kΔt。
+===画面===
+const rate=0.20
+const width=lerp(2,0.1,t)
+const start=2
+const d=20*exp(-rate*start)
+const end=d*exp(-rate*width)
+const x=75+97*start
+const right=x+97*width
+const y=247-10*d
+const actual=247-10*end
+const tangent=y+10*rate*d*width
+dash(75,47,560,47,faint,1)
+dash(75,y,560,y,muted,1,0.55)
+dash(x,y,x,247,muted,1,0.6)
+dash(right,actual,right,247,muted,1,0.6)
+arrow(75,247,583,247,muted,2)
+arrow(75,247,75,29,muted,2)
+for(let i=0;i<60;i++){
+const a=i/12
+const b=(i+1)/12
+line(75+97*a,247-200*exp(-rate*a),75+97*b,247-200*exp(-rate*b),blue,3)
+}
+line(x,y,right,tangent,violet,3)
+line(right,actual,right,tangent,red,4)
+line(right+7,y,right+7,actual,red,2)
+dot(x,y,4,blue)
+dot(right,actual,4,blue)
+line(x,233,right,233,gold,3)
+line(x,229,x,237,gold,2)
+line(right,229,right,237,gold,2)
+mark((x+right)/2,209,"Δt",gold)
+mark(right+7,y-24,"ΔD",red)
+mark(48,42,"D",ink)
+mark(591,268,"t",ink)
+meter("时间片",width,2,"min",gold)
+meter("缺口变化",end-d,2,"g·L⁻¹",red)

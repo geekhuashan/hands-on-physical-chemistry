@@ -1,0 +1,34 @@
+两股电流相减后剩哪一截？
+左右调电势
+青箭头向右走jₐ，蓝箭头从青箭头尖折回j𝒸，长度按同一比例画。x为0时刚好回到起点。滑到−1，蓝箭头多退了约1.04安培每平方米，金箭头向左，所以净电流密度j为负。
+===画面===
+const x = 2*t-1
+const ja = exp(0.5*x)
+const jc = exp(-0.5*x)
+const j = ja-jc
+const start = 310
+const turn = start+153*ja
+const end = start+153*j
+dash(62,224,584,224,faint,2)
+dash(start,89,start,237,muted,1)
+line(turn,89,turn,153,muted,1)
+dash(end,153,end,224,muted,1)
+arrow(start,89,turn,89,aqua,5)
+arrow(turn,153,end,153,blue,5)
+dot(start,89,4,aqua)
+dot(turn,89,4,aqua)
+dot(turn,153,4,blue)
+dot(end,153,4,blue)
+ring(start,224,6,muted,2)
+if(abs(j)>0.08){
+arrow(start,224,end,224,gold,5)
+} else {
+line(start,224,end,224,gold,4)
+}
+dot(end,224,4,gold)
+mark((start+turn)/2,60,"jₐ",ink)
+mark((turn+end)/2,126,"j𝒸",ink)
+mark(start,250,"0",muted)
+mark(end,195,"j",ink)
+meter("超电势",25.69*x,2,"mV",muted)
+meter("净电流密度",j,2,"A/m²",gold)

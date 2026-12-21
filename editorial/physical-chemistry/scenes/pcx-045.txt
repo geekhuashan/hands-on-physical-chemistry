@@ -1,0 +1,76 @@
+冷却和加压，哪种让水缩得更多？
+降温10 K
+加压100 kPa
+看水位|左边虚线留在五百毫升处，沿着下移的弯月面或活塞底边看水柱缩短。|V=Ah
+找方向|右图金点随降温向左走，随加压向右走，两条路径上的体积都在减小。|\frac{dV}{V}=\alpha\,dT-\kappa_T\,dp
+算缩量|把这一程的温差或压差乘上对应系数，再用指数换回体积，读出金点终值。|V_2\simeq V_1e^{\alpha\Delta T-\kappa_T\Delta p}
+假设水量固定且沿途系数恒定，恒压降温十度读得约四百九十八点七二毫升，两种工况的下移幅度分别放大示意。
+水面与活塞
+体积轨迹
+逐步改变条件
+===画面===
+const progress=ease(t,0,0.92), cooling=k===0, exponent=cooling?0.00256:0.000046;
+const volume=500*exp(-exponent*progress), fullLoss=500-500*exp(-exponent);
+const fraction=(500-volume)/fullLoss, startY=117, waterY=startY+(cooling?48:26)*fraction;
+const leftX=82, rightX=233, bottomY=247, firstX=cooling?582:394, lastX=cooling?394:582;
+const pointX=lerp(firstX,lastX,progress), pointY=69+133*fraction;
+box(54,249,207,15,muted,0.2,6);
+box(67,262,182,6,faint,0.55,3);
+box(77,77,161,174,blue,0.07,9);
+box(leftX,waterY,rightX-leftX,bottomY-waterY,blue,0.28,4);
+box(88,waterY+8,7,bottomY-waterY-16,aqua,0.13,3);
+box(217,waterY+9,10,bottomY-waterY-17,blue,0.23,4);
+dash(70,startY,244,startY,ink,1.4,0.50);
+if(cooling){
+oval(157,waterY-1,75,6,blue,0.55);
+arc(157,waterY-279,285,pi/2-0.266,pi/2+0.266,aqua,2.7,0.95);
+line(77,85,77,242,ink,2.2,0.68);
+line(238,85,238,242,ink,2.2,0.68);
+line(77,242,85,251,ink,2.2,0.68);
+line(238,242,230,251,ink,2.2,0.68);
+line(85,251,230,251,ink,2.2,0.68);
+box(70,68,175,9,muted,0.82,4);
+box(138,57,39,11,muted,0.75,5);
+arrow(64,79,47,79,muted,1.6,0.72);
+for(let i=0;i<13;i++){
+const tickY=102+i*10, tickWidth=i-3*floor(i/3)===0?17:8;
+line(237-tickWidth,tickY,235,tickY,ink,1.05,0.56);
+}
+}else{
+frame(77,77,161,174,ink,2.2,0.69,6);
+box(151,waterY-61,13,50,muted,0.90,3);
+box(83,waterY-13,149,13,ink,0.82,3);
+line(84,waterY,231,waterY,aqua,2.7,0.95);
+box(112,waterY-69,91,9,muted,0.88,3);
+arrow(157,waterY-76-13*progress,157,waterY-73,gold,2.8,0.95);
+}
+if(fraction>0.16){
+arrow(259,startY+2,259,waterY,gold,2.1,0.9);
+}
+dot(248,waterY,3,gold);
+line(376,222,601,222,muted,1.6,0.82);
+line(376,222,376,44,muted,1.6,0.82);
+arrow(593,222,604,222,muted,1.6,0.82);
+arrow(376,54,376,42,muted,1.6,0.82);
+mark(363,34,"V",ink);
+mark(604,245,cooling?"T":"p",ink);
+for(let i=0;i<5;i++){
+const gridX=394+i*47, gridY=69+i*33.25;
+line(gridX,62,gridX,221,faint,1,0.38);
+line(377,gridY,588,gridY,faint,1,0.38);
+}
+dash(376,pointY,pointX,pointY,gold,1.1,0.56);
+dash(pointX,pointY,pointX,222,gold,1.1,0.56);
+for(let i=0;i<32;i++){
+const a=i/32, b=(i+1)/32, c=min(b,progress);
+const xa=lerp(firstX,lastX,a), xb=lerp(firstX,lastX,b);
+const ya=69+133*(500-500*exp(-exponent*a))/fullLoss, yb=69+133*(500-500*exp(-exponent*b))/fullLoss;
+line(xa,ya,xb,yb,blue,2,0.36);
+if(c>a){
+line(xa,ya,lerp(firstX,lastX,c),69+133*(500-500*exp(-exponent*c))/fullLoss,aqua,3,0.93);
+}
+}
+ring(firstX,69,5,ink,1.6,0.8);
+dot(pointX,pointY,5,gold);
+meter("体积",volume,cooling?2:3,"mL",blue);
+meter(cooling?"水温":"增压",cooling?30-10*progress:100*progress,1,cooling?"°C":"kPa",gold);

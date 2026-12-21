@@ -1,0 +1,33 @@
+拆价涨20，终点怎么走？
+调高氯氯拆价
+灰虚线以Hᵣ为零。假设氯氯键焓从243调到263，氢氢键仍取436，紫箭头顶端就抬高20。红色落差始终是两次431，上下两端一起抬高20，终点便从负183移到负163。
+===画面===
+const clCost = 243+20*t
+const peak = 436+clCost
+const result = peak-2*431
+const baseline = 213
+const scale = 0.254
+const firstY = baseline-scale*436
+const topY = baseline-scale*peak
+const midY = topY+scale*431
+const endY = baseline-scale*result
+const oldEnd = baseline+scale*183
+line(70,266,70,31,muted,2)
+dash(70,baseline,587,baseline,muted,1)
+dash(414,oldEnd,580,oldEnd,muted,1,0.55)
+arrow(133,baseline,133,firstY,blue,4)
+line(133,firstY,257,firstY,blue,2)
+arrow(257,firstY,257,topY,violet,4)
+line(257,topY,401,topY,violet,2)
+arrow(401,topY,401,midY,red,4)
+line(401,midY,518,midY,red,2)
+arrow(518,midY,518,endY,red,4)
+line(518,endY,566,endY,red,2)
+dot(401,topY,6,gold)
+dot(566,endY,7,gold)
+mark(46,32,"H",ink)
+mark(45,213,"Hᵣ",ink)
+mark(362,66,"Hₐ",ink)
+mark(601,250,"Hₚ",ink)
+meter("氯氯键焓",clCost,0,"kJ/mol 键",violet)
+meter("摩尔反应焓",result,0,"kJ/mol 反应",red)

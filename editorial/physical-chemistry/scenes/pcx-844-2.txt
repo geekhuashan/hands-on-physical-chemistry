@@ -1,0 +1,37 @@
+合力为零时，珠子会停吗？
+回看穿标过程
+取正文中10克珠子和4牛顿每米的刚度，示意忽略阻尼。金箭头是−κx，始终指向纸标。珠心从标下5毫米穿到标上5毫米，合力由负变正。经过纸标时金箭头消失，蓝色速度箭头最长，说明零合力并不等于零速度。
+===画面===
+const theta=pi*t;
+const x=0.005*cos(theta);
+const v=-0.1*sin(theta);
+const f=-4*x;
+const cy=180+11000*x;
+const end=cy-17;
+line(180,35,440,35,ink,4);
+for(let i=0;i<9;i++){
+line(192+28*i,35,204+28*i,25,muted,2);
+}
+line(290,35,290,49,ink,2);
+for(let i=0;i<20;i++){
+const ya=49+(end-49)*i/20;
+const yb=49+(end-49)*(i+1)/20;
+const xa=i===0?290:(i%2===0?280:300);
+const xb=i===19?290:(i%2===0?300:280);
+line(xa,ya,xb,yb,muted,2);
+}
+dash(140,180,460,180,muted,1);
+frame(140,173,34,14,muted,1,1,2);
+oval(290,cy,17,20,gold);
+arc(287,cy,10,1.8,4.4,ink,1,0.4);
+dot(290,cy,3,ink);
+line(345,180,345,cy,aqua,3);
+mark(365,(180+cy)/2,"x",ink);
+if(abs(f)>0.000001){
+arrow(290,cy,290,cy+3000*f,gold,5);
+}
+arrow(420,cy,420,cy+750*v,blue,4);
+mark(450,cy+750*v-15,"v",blue);
+mark(245,cy+3000*f,"F",ink);
+meter("合力",f,3,"N",gold);
+meter("加速度",f/0.010,2,"m/s²",aqua);

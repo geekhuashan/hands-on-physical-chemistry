@@ -1,0 +1,34 @@
+少一半分子，能多飞多远？
+减少分子数
+金色通道的截面半径是d，其他分子的球心进入通道就可能发生碰撞。蓝球数量示意数密度n，同温下压强从101降到50.5千帕，n减半，金箭头表示的平均自由程ℓ约从67增到134纳米。
+===画面===
+const q=1-0.5*t;
+const p=101000*q;
+const n=p/(1.38e-23*300);
+const d=0.37e-9;
+const ell=1/(sqrt(2)*pi*d*d*n);
+const len=180/q;
+const count=round(18*q);
+oval(125+len,150,19,43,gold,0.22);
+line(125,107,125+len,107,gold,2);
+line(125,193,125+len,193,gold,2);
+oval(125,150,19,43,gold,0.16);
+for(let i=0;i<18;i++){
+const col=i-9*floor(i/9);
+const row=floor(i/9);
+const x=85+55*col+20*row;
+const y=65+180*row;
+const rank=(7*i)-18*floor(7*i/18);
+if(rank<count){
+dot(x,y,8,blue,0.7);
+}
+}
+arrow(125,150,125+len,150,gold,4);
+dot(125,150,8,gold);
+ring(125+len,150,8,gold,2);
+line(125,150,125,107,gold,3);
+mark(91,124,"d",gold);
+mark(125+len/2,215,"ℓ",gold);
+mark(575,245,"n",blue);
+meter("分子数密度",n/1e25,2,"10²⁵米⁻³",blue);
+meter("平均自由程",ell*1e9,0,"纳米",gold);

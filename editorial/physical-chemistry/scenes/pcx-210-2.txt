@@ -1,0 +1,40 @@
+等式两边加回什么？
+两边加回
+上方从零开始累加青色面积，下方红色扣除区退去同样的面积。补完后露出的整块蓝面代表焓差ΔHₜ，蓝面的高代表熵差ΔSₜ。面积除以高，得到横宽所代表的转变温度Tₜ，为368.5 K。
+===画面===
+const H=405.35
+const S=1.10
+const Tt=H/S
+const added=t*H
+const x=91
+const w=1.18*Tt
+const end=x+w
+const split=x+w*t
+box(x,49,w,77,faint,0.26)
+line(x,127,end,127,muted,1)
+line(x,48,x,128,muted,2)
+box(x,49,w*t,77,aqua,0.61)
+line(split,48,split,128,aqua,3)
+box(x,147,w,77,blue,0.22)
+for(let i=1;i<11;i++){
+line(x,147+7*i,end,147+7*i,blue,1,0.27)
+}
+if(t<1){
+box(split,147,w*(1-t),77,red,0.42)
+}
+if(end-split>16){
+arrow(end,185,split,185,red,3)
+}
+frame(x,147,w,77,blue,2)
+dash(split,128,split,146,aqua,1)
+line(end+9,147,end+21,147,blue,1)
+line(end+21,147,end+21,224,blue,1)
+line(end+9,224,end+21,224,blue,1)
+arrow(x,242,end,242,blue,2)
+mark(62,91,"0",muted)
+mark(559,86,"+",aqua)
+mark(61,185,"ΔHₜ",blue)
+mark(589,185,"ΔSₜ",blue)
+mark(309,269,"Tₜ",blue)
+meter("加回量",added,2,"J/mol",aqua)
+meter("余下扣量",H-added,2,"J/mol",red)

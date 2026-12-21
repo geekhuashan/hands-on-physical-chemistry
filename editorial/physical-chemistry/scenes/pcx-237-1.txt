@@ -1,0 +1,39 @@
+等号成立，碳还会来回跑吗？
+拉平化学势
+蓝点示意碳在晶格间隙间跳动。左缝红箭头指向碳化学势较低的β相。两处化学势差都为零时，红箭头消失，蓝色双向箭头仍表示碳可来回跳动。铁也要分别检验两处化学势差。
+===画面===
+const gap = 200 * (1 - t)
+const offset = 38 * (1 - t)
+for(let i=0;i<3;i++){
+const x = 42 + 198 * i
+box(x,83,160,149,i==0?aqua:i==1?violet:muted,0.14,12)
+frame(x,83,160,149,i==0?aqua:i==1?violet:muted,2,0.75,12)
+for(let j=0;j<20;j++){
+const px = x + 20 + 30 * (j - 5 * floor(j / 5))
+const py = 107 + 32 * floor(j / 5)
+dot(px,py,5,muted,0.64)
+}
+dot(x+65,123,4,blue)
+dot(x+95,187,4,blue)
+}
+mark(122,260,"α",ink)
+mark(320,260,"β",ink)
+mark(518,260,"γ",ink)
+dash(52,64,588,64,muted,1,0.6)
+line(179,64-offset,225,64-offset,blue,3)
+line(235,64,282,64,blue,3)
+line(372,64,469,64,blue,3)
+mark(80,47,"μ",ink)
+arrow(197,158,246,158,blue,2,0.65)
+arrow(246,190,197,190,blue,2,0.65)
+arrow(395,158,444,158,blue,2,0.65)
+arrow(444,190,395,190,blue,2,0.65)
+dot(221+23*sin(4*pi*t),147,4,blue)
+dot(221-23*sin(4*pi*t),201,4,blue)
+dot(419+23*sin(4*pi*t),147,4,blue)
+dot(419-23*sin(4*pi*t),201,4,blue)
+if(gap>0){
+arrow(201,174,201+43*(1-t),174,red,3,1-t)
+}
+meter("左侧碳势差",gap,0,"J/mol",blue)
+meter("右侧碳势差",0,0,"J/mol",blue)

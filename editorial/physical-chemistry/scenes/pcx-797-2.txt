@@ -1,0 +1,39 @@
+曲率为啥要除两次距离？
+拉宽同一落差
+示意中，紫色Δc固定。把灰色横距L从1毫米拉到2毫米，蓝线右端的切线斜率减半。曲率还要用斜率的变化除以横距，此时横距又翻倍，所以曲率只剩四分之一，式子里就有了L²。
+===画面===
+const L = 0.001*(1+t)
+const dc = 0.001
+const run = 160*(1+t)
+const x0 = 116
+const y0 = 209
+const rise = 94
+const end = x0+run
+const top = y0-rise
+arrow(75,235,75,43,muted,2)
+arrow(75,235,590,235,muted,2)
+mark(54,50,"c",muted)
+mark(606,235,"z",muted)
+dash(x0,y0,end+29,y0,muted,1)
+dash(76,top,end+29,top,muted,1)
+dash(x0,y0,x0,235,muted,1)
+dash(end,top,end,235,muted,1)
+for(let i=0;i<40;i++){
+const a = i/40
+const b = (i+1)/40
+line(x0+run*a,y0-rise*a*a,x0+run*b,y0-rise*b*b,blue,3)
+}
+line(x0-17,y0,x0+34,y0,aqua,3)
+line(end-0.18*run,top+0.36*rise,end+0.22*run,top-0.44*rise,aqua,3)
+dot(x0,y0,4,blue)
+dot(end,top,4,blue)
+line(end+29,top,end+29,y0,violet,2)
+line(end+23,top,end+35,top,violet,2)
+line(end+23,y0,end+35,y0,violet,2)
+mark(end+58,(top+y0)/2,"Δc",violet)
+line(x0,252,end,252,muted,2)
+line(x0,246,x0,258,muted,2)
+line(end,246,end,258,muted,2)
+mark((x0+end)/2,274,"L",ink)
+meter("右端斜率",2*dc/L,2,"kg/m⁴",aqua)
+meter("曲率",2*dc/(L*L),0,"kg/m⁵",blue)

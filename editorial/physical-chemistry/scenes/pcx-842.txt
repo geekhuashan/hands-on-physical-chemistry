@@ -1,0 +1,69 @@
+北极帽张到三十度能接住多少？
+J=1，M=0
+J=0 均匀态
+球上定向|白箭头从球心指向帽沿，抬头方向是极角的起点，亮线围出同一极角的一整圈。|\rho=\lvert Y_{J0}\rvert^2
+纬带收点|帽沿越往下走，整圈就越长，把贴纸上的方向密度乘上带长，便得到右图的曲线高度。|p=2\pi\rho\sin\theta
+圆帽累加|把北极到金点之间各条窄带的贡献累加，右图着色面积就是左边整顶帽子接住箭头的概率。|P=\int_0^{\theta_0}p\,d\theta
+透明球示意刚性线性转子的测量方向，假设帽沿张到三十度，主算例的帽内概率约为百分之十七点五。
+透明方向球
+极角概率密度
+向下拉开帽沿
+===画面===
+const sweep=ease(t,0,0.94), theta=pi*sweep/6, capCos=cos(theta), uniform=k===1;
+const hue=uniform?violet:aqua, chance=(1-(uniform?capCos:pow(capCos,3)))/2;
+const cx=154, cy=150, radius=103, tilt=35*pi/180, vertical=cos(tilt), depth=sin(tilt);
+const poleY=cy-radius*vertical, rimY=cy-radius*capCos*vertical, rimR=radius*sin(theta);
+box(0,0,640,300,faint);
+line(319,34,319,266,faint,1,0.45);
+dot(cx,cy,radius,blue,0.11);
+oval(cx-24,cy-24,69,72,blue,0.06);
+for(let i=0;i<64;i++){
+const a=2*pi*i/64, b=2*pi*(i+1)/64;
+line(cx+radius*cos(a),cy+radius*depth*sin(a),cx+radius*cos(b),cy+radius*depth*sin(b),muted,1,sin((a+b)/2)>0?0.56:0.23);
+}
+ring(cx,cy,radius,blue,2,0.85);
+dash(cx,cy+radius*vertical,cx,cy,muted,1,0.4);
+arrow(cx,cy,cx,35,muted,1.5,0.85);
+mark(cx+16,36,"z",ink);
+for(let i=0;i<34;i++){
+const latitude=theta*(i+1)/34, latitudeR=radius*sin(latitude);
+oval(cx,cy-radius*cos(latitude)*vertical,latitudeR,latitudeR*depth,hue,0.075);
+}
+for(let i=0;i<64;i++){
+const a=2*pi*i/64, b=2*pi*(i+1)/64;
+line(cx+rimR*cos(a),rimY+rimR*depth*sin(a),cx+rimR*cos(b),rimY+rimR*depth*sin(b),gold,2,sin((a+b)/2)>0?1:0.64);
+}
+const tipX=cx+rimR*cos(pi/4), tipY=rimY+rimR*depth*sin(pi/4);
+arrow(cx,cy,tipX,tipY,ink,2,0.9);
+dot(cx,cy,3,ink,0.7);
+ring(cx,poleY,5,ink,1.3,0.78);
+dot(tipX,tipY,3.8,gold);
+const axisX=378, axisY=243, plotW=208, scaleY=244, limit=pi/3, currentX=axisX+plotW*theta/limit;
+const bandDensity=(uniform?0.5:1.5*capCos*capCos)*sin(theta), currentY=axisY-scaleY*bandDensity;
+for(let i=1;i<5;i++){
+const gy=axisY-40*i, gx=axisX+52*i;
+line(axisX,gy,axisX+plotW,gy,faint,1,0.4);
+line(gx,axisY,gx,43,faint,1,0.32);
+}
+for(let i=0;i<96;i++){
+const left=theta*i/96, right=theta*(i+1)/96, mid=(left+right)/2;
+const h=scaleY*(uniform?0.5:1.5*pow(cos(mid),2))*sin(mid);
+const x=axisX+plotW*left/limit, w=plotW*(right-left)/limit;
+if(w>0){
+box(x,axisY-h,w,h,hue,0.32);
+}
+}
+for(let i=0;i<72;i++){
+const a=limit*i/72, b=limit*(i+1)/72;
+const ya=axisY-scaleY*(uniform?0.5:1.5*pow(cos(a),2))*sin(a), yb=axisY-scaleY*(uniform?0.5:1.5*pow(cos(b),2))*sin(b);
+line(axisX+plotW*a/limit,ya,axisX+plotW*b/limit,yb,hue,2.5,1);
+}
+arrow(axisX,axisY,607,axisY,muted,1.6);
+arrow(axisX,axisY,axisX,37,muted,1.6);
+mark(601,262,"θ",ink);
+mark(360,45,"p",ink);
+dash(currentX,axisY,currentX,currentY,gold,1.5,0.86);
+dash(axisX,currentY,currentX,currentY,gold,1,0.48);
+dot(currentX,currentY,5,gold);
+meter("帽沿极角",theta*180/pi,1,"°",gold);
+meter("帽内概率",100*chance,1,"%",hue);

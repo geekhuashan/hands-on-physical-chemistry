@@ -1,0 +1,75 @@
+针筒少掉十毫升，拇指做了多少功？
+三百开等温慢推
+一百二十千帕恒压
+推活塞|沿着筒壁刻度看金色活塞往左走，蓝色空气从六十毫升缩到五十毫升。|dU=\delta Q+\delta W
+算小格|右图金线标出当前载荷，每扫过一小格就累加一份功，青色箭头指向筒外热浴。|dU=T\,dS-p\,dV
+读面积|比较两种推法扫过的面积，恒压多做的功也随气体回到室温时交给热浴。|W=\int_V^{V_0}p_{\rm ext}\,dV
+假设空气为理想气体，恒压行程与放热箭头为示意，两次终温均为三百开，恒压终点做功一点二零焦耳。
+封口针筒
+载荷与扫过面积
+向里推活塞
+===画面===
+const u=k===0?ease(t,0,0.93):0.66*ease(t,0,0.49)+0.34*ease(t,0.12,0.93);
+const v=60-10*u, work=k===0?6*log(60/v):0.12*(60-v);
+const piston=242-82*u, xc=571-165*u, pc=k===0?6000/v:120, yc=233-1.49*pc;
+for(let i=0;i<6;i++){
+const sx=72+35*i;
+line(sx,48,sx+13,48,aqua,2,0.35);
+line(sx,232,sx+13,232,aqua,2,0.35);
+}
+frame(66,62,200,156,aqua,1,0.3,22);
+box(55,105,215,73,blue,0.11,8);
+box(60,111,piston-60,61,blue,0.36,3);
+box(27,130,33,22,blue,0.37,4);
+frame(27,130,33,22,muted,2,1,4);
+box(22,125,9,32,ink,0.85,3);
+dash(242,93,242,188,ink,1,0.5);
+for(let i=0;i<11;i++){
+const sx=160+8.2*i;
+line(sx,105,sx,i%5===0?120:114,ink,i%5===0?2:1,0.58);
+}
+frame(55,105,215,73,muted,2,1,8);
+line(61,173,266,173,ink,1,0.28);
+box(piston,109,9,65,gold,1,3);
+box(piston+8,137,273-piston-8,9,muted,1,3);
+box(273,116,11,51,ink,0.94,4);
+const heat=k===0?ease(u,0,0.18):ease(u,0.12,0.85);
+for(let i=0;i<3;i++){
+const hx=70+i*(piston-78)/3;
+arrow(hx,99,hx,87-18*heat,aqua,2,0.82*heat);
+arrow(hx,183,hx,195+18*heat,aqua,2,0.82*heat);
+}
+const push=k===0?ease(t,0,0.12):ease(t,0,0.045);
+arrow(282,90,282-36*push,90,gold,2,0.9*push);
+for(let i=0;i<4;i++){
+const gy=233-49*i;
+line(382,gy,598,gy,faint,1,0.45);
+}
+dash(406,54,406,233,muted,1,0.37);
+dash(571,54,571,233,muted,1,0.37);
+dash(382,54.2,598,54.2,muted,1,0.38);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60;
+const xa=571-165*a, xb=571-165*b;
+const ya=233-8940/(60-10*a), yb=233-8940/(60-10*b);
+line(xa,ya,xb,yb,blue,2,k===0?0.95:0.55);
+const q=u*a, xm=571-165*q, ym=k===0?233-8940/(60-10*q):54.2;
+line(xm,ym,xm,233,aqua,2.9,0.38*ease(u,0,0.08));
+}
+if(k===1){
+line(406,54.2,571,54.2,violet,2,0.85);
+dash(571,84,571,54.2,violet,2,0.75);
+}
+const strip=min(9,165*u);
+box(xc,yc,strip,233-yc,gold,0.23);
+arrow(382,234,606,234,muted,2);
+arrow(382,234,382,29,muted,2);
+dash(383,yc,xc,yc,gold,1,0.65);
+line(xc,yc,xc,233,gold,2,0.9);
+ring(571,84,4,blue,2);
+ring(406,54.2,6,blue,2,0.9);
+dot(xc,yc,4,gold);
+mark(361,36,"p",ink);
+mark(604,258,"V",ink);
+meter("气体体积",v,1,"mL",blue);
+meter("外界做功",work,2,"J",gold);

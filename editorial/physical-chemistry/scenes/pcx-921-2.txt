@@ -1,0 +1,30 @@
+两个箭头掉头还会同号吗？
+调大电场
+左侧电场从一伏每米增至三伏每米，蓝色电场箭头、青绿诱导偶极箭头和正负电荷中心间距都增至原来的三倍。右侧是反演伙伴，两箭头同时掉头，极化率的比值保号，换块只需乘两态的宇称乘积。
+===画面===
+const field=1+2*t
+const e=28*field
+const p=23*field
+const charge=15*field
+dash(74,99,566,99,faint,1)
+dash(74,183,566,183,faint,1)
+line(113,182,527,182,muted,1,0.45)
+dot(320,182,4,ink)
+oval(169,182,46+charge,37,aqua,0.13)
+oval(471,182,46+charge,37,aqua,0.13)
+oval(169-charge,182,19,25,violet,0.25)
+oval(471+charge,182,19,25,violet,0.25)
+ring(169+charge,182,13,gold,2)
+ring(471-charge,182,13,gold,2)
+line(164+charge,182,174+charge,182,gold,2)
+line(169+charge,177,169+charge,187,gold,2)
+line(466-charge,182,476-charge,182,gold,2)
+line(471-charge,177,471-charge,187,gold,2)
+arrow(169-e/2,99,169+e/2,99,blue,4)
+arrow(471+e/2,99,471-e/2,99,blue,4)
+arrow(169-p/2,235,169+p/2,235,aqua,4)
+arrow(471+p/2,235,471-p/2,235,aqua,4)
+mark(320,75,"E",ink)
+mark(320,235,"μ",ink)
+meter("左侧电场",field,1,"V/m",blue)
+meter("左侧诱导偶极",2*field,1,"×10⁻⁴² C·m",aqua)

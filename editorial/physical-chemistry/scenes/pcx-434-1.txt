@@ -1,0 +1,31 @@
+一个氢分子要接几个电子？
+拖动反应方向
+示意中，两个蓝色H⁺从液侧靠向灰色铂面，两个金色e⁻各从铂侧赶来。到达后，两颗氢核一起进入青色轮廓，成为一个H₂。沿原路拖回去，拆开一个H₂就会放回两个电子。
+===画面===
+const p=ease(t,0.04,0.8)
+const pair=ease(t,0.79,0.96)
+const spread=lerp(83,10,p)
+const x=lerp(126,321,p)-55*pair
+const eX=lerp(523,321,p)
+const r=1-ease(t,0.67,0.8)
+box(73,65,255,168,aqua,0.10,14)
+box(328,65,228,168,muted,0.12,14)
+line(328,61,328,238,muted,4)
+for(let i=0;i<7;i++){
+line(350,82+22*i,549,82+22*i,faint,1)
+}
+dash(124,67,311,140,blue,1,0.35)
+dash(124,233,311,160,blue,1,0.35)
+dash(351,137,523,100,gold,1,0.45)
+dash(351,163,523,200,gold,1,0.45)
+dot(eX,lerp(100,142,p),6,gold,r)
+dot(eX,lerp(200,158,p),6,gold,r)
+oval(x,150,18,29,aqua,pair)
+dot(x,150-spread,8,blue)
+dot(x,150+spread,8,blue)
+mark(97,45,"H⁺",blue)
+mark(518,45,"e⁻",ink)
+mark(268,107,"H₂",ink)
+mark(328,259,"Pt",muted)
+meter("已接电子",t>=0.8?2:0,0,"个",gold)
+meter("生成分子",t>=0.96?1:0,0,"个",aqua)

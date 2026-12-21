@@ -1,0 +1,35 @@
+换到右杯，式子哪里变？
+调右杯活度
+假设两杯都在298.15开尔文，左杯活度固定为2。灰虚线是两片铜共用的φ°，金点到虚线的距离表示修正量。右杯活度从1升到10，右点从线上升到约29.6毫伏。温度和铜都相同，式里只把a_L换成a_R。
+===画面===
+const a = exp(t*log(10))
+const coefficient = 8.314*298.15/(2*96485)
+const left = coefficient*log(2)*1000
+const right = coefficient*log(a)*1000
+const yLeft = 176-3.45*left
+const yRight = 176-3.45*right
+line(105,222,105,246,muted,2)
+line(105,246,534,246,muted,2)
+line(534,246,534,222,muted,2)
+dash(91,176,551,176,muted,2,0.66)
+mark(320,195,"φ°",muted)
+box(133,198,102,35,blue,0.15,6)
+box(405,198,102,35,blue,0.08+0.20*t,6)
+line(137,200,231,200,blue,2,0.53)
+line(409,200,503,200,blue,2,0.53)
+box(173,181,22,44,gold,0.35,3)
+box(445,181,22,44,gold,0.35,3)
+frame(173,181,22,44,ink,2,0.73,3)
+frame(445,181,22,44,ink,2,0.73,3)
+line(184,176,184,181,ink,2)
+line(456,176,456,181,ink,2)
+arrow(184,176,184,yLeft,gold,3)
+if(176-yRight>5){
+arrow(456,176,456,yRight,gold,3)
+}
+dot(184,yLeft,5,gold)
+dot(456,yRight,5,gold)
+mark(151,yLeft-12,"φL",ink)
+mark(489,yRight-12,"φR",ink)
+meter("右杯活度",a,2,"1",blue)
+meter("右片修正",right,2,"mV",gold)

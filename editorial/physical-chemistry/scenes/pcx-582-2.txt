@@ -1,0 +1,33 @@
+比例稳了，粒子还在跑吗？
+观察比例调整
+先关出口，示意从每升10.5毫摩尔A和0.5毫摩尔I开始调整，往返常数仍为0.20和2.0每秒。紫色存量增加时，回退箭头也变粗。两股流量逐渐靠近，说明比例稳定靠的是来回抵消，粒子仍在交换。
+===画面===
+const s=3*t;
+const ci=1-0.5*exp(-2.2*s);
+const ca=11-ci;
+const ri=0.20*ca;
+const rb=2*ci;
+frame(72,78,190,154,muted,2,1,14);
+frame(378,78,190,154,muted,2,1,14);
+box(76,228-10*ca,182,10*ca,blue,0.13,10);
+box(382,228-90*ci,182,90*ci,violet,0.16,10);
+for(let i=0;i<15;i++){
+const x=96+35*(i-5*floor(i/5));
+const y=156+27*floor(i/5);
+dot(x,y,4,blue);
+}
+for(let i=0;i<10;i++){
+const x=402+34*(i-5*floor(i/5));
+const y=185+27*floor(i/5);
+dot(x,y,5,violet,clip(10*ci-i));
+}
+arrow(268,112,372,112,blue,3+3*ri);
+arrow(372,190,268,190,violet,3+3*rb);
+line(568,180,594,180,muted,3);
+line(594,166,594,194,red,5);
+mark(166,43,"A",blue);
+mark(474,43,"I",violet);
+mark(320,76,"k₁",blue);
+mark(320,234,"k₋₁",violet);
+meter("送入流量",ri,3,"mmol L⁻¹ s⁻¹",blue);
+meter("回退流量",rb,3,"mmol L⁻¹ s⁻¹",violet);

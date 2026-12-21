@@ -1,0 +1,71 @@
+挪动碳的零点会改掉多少能差？
+原始零点
+碳参考加4
+四杯刻线|沿四只透明杯的刻线往下找到杯底，再对照横向虚线读出各物种的基态位置。|\varepsilon_{ij}=\varepsilon_{0i}+\varepsilon_{ij}^{*}
+配比入账|蓝杯渐淡，青杯渐亮，沿反应进度按杯脚的一格或两格给各物种的杯底能量加权。|\Delta E_0=\sum_i\nu_i\varepsilon_{0i}
+读出落差|沿右图从起点的虚线向下读到金点，走完全程后，把分子配比的落差折算成每摩尔能差。|\Delta_rE_{0,m}=N_{\mathrm A}\Delta E_0
+杯底采用正文假设值，碳参考加四指每个碳原子加四乘十的负十九次方焦耳，两档终点均比各自起点低每摩尔602.2千焦。
+四只分子杯
+基态能量账
+推进甲烷燃烧
+===画面===
+const u=ease(t,0,0.94), carbon=4*k, scale=60.22;
+const start=-16+carbon, end=-26+carbon, energy=lerp(start,end,u);
+const x0=389, x1=594, y0=47, y1=255, gain=7.1;
+const cx=lerp(x0,x1,u), cy=y0-gain*energy, sy=y0-gain*start, ey=y0-gain*end;
+for(let i=0;i<4;i++){
+const x=53+61*i+(i<2?0:11), reactant=i<2;
+const color=reactant?blue:aqua, fraction=reactant?1-u:u;
+const initial=i==0?-8:i==1?-4:i==2?-14:-6;
+const offset=i==0||i==2?carbon:0, base=57-10*(initial+offset), top=base-61;
+const pair=i==1||i==3;
+box(x-14,base+3,28,225-base,color,0.07,3);
+frame(x-14,base+3,28,225-base,muted,1,0.32,3);
+if(offset>0){
+dash(x-22,base+40,x+22,base+40,violet,1.5,0.76);
+arrow(x+24,base+38,x+24,base+4,violet,1.5,0.9);
+}
+box(x-20,top,40,61,color,0.09,8);
+box(x-17,top+11,34,48,color,0.5*fraction,6);
+line(x-19,top,x-19,base-6,muted,2);
+line(x+19,top,x+19,base-6,muted,2);
+oval(x,top,20,4,color,0.27+0.4*fraction);
+arc(x,top,20,0,0.14,muted,1,0.4);
+for(let j=0;j<3;j++){
+const level=base-13-13*j;
+line(x-11,level,x+11,level,color,1.4,0.58+0.36*fraction);
+}
+box(x-20,base-6,40,8,color,0.52+0.48*fraction,4);
+dot(x-(pair?6:0),241,3.4,color,0.33+0.67*fraction);
+if(pair){
+dot(x+6,241,3.4,color,0.33+0.67*fraction);
+}
+}
+dash(25,57,293,57,muted,1.2,0.69);
+line(32,228,288,228,muted,2,0.65);
+line(36,264,285,264,muted,1.2,0.62);
+line(36,264,lerp(36,285,u),264,gold,2.3,0.93);
+dot(lerp(36,285,u),264,4,gold);
+for(let i=0;i<5;i++){
+const gridY=y0+44*i;
+line(x0,gridY,607,gridY,faint,1,0.55);
+}
+arrow(x0,y1,x0,31,muted,1.5);
+arrow(x0,y1,613,y1,muted,1.5);
+mark(367,39,"E",ink);
+mark(607,270,"ξ",ink);
+dash(x0,sy,x1,sy,blue,1.25,0.66);
+dash(x1,ey,x1,y1,muted,1.2,0.47);
+line(x0,sy,x1,ey,aqua,2,0.43);
+line(x0,sy,cx,cy,aqua,3,0.95);
+dash(x0,cy,cx,cy,gold,1.15,0.64);
+dash(cx,cy,cx,y1,gold,1.15,0.6);
+if(cy-sy>10){
+arrow(cx,sy+2,cx,cy-5,gold,1.8,0.89);
+}
+ring(x1,ey,4.5,aqua,1.5,0.74);
+ring(x0,sy,4.5,blue,1.8,1);
+dot(cx,cy,8,gold,0.17);
+dot(cx,cy,4.1,gold);
+meter("反应进度",100*u,1,"%",blue);
+meter("基态总能",scale*energy,1,"kJ/mol",gold);

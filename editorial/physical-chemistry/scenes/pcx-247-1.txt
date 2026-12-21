@@ -1,0 +1,34 @@
+晶粒边缘什么时候打平？
+改变母液化学势
+示意中，蓝色晶格边缘的两支箭头分别指向溶解和析晶。红箭头指着总吉布斯能下降的方向。母液的μᴸ比晶体的μˢ低时，盐净溶入水中。拖到中点，差值为零，两支箭头一样长，交换仍在继续。
+===画面===
+const mu = 200*t
+const delta = mu-100
+const out = 90-0.45*delta
+const back = 90+0.45*delta
+box(252,46,310,205,aqua,0.1,22)
+box(77,78,175,146,blue,0.09,8)
+line(252,61,252,235,blue,2,0.55)
+for(let i=0;i<24;i++){
+const col = i%6
+const row = floor(i/6)
+const x = 96+27*col
+const y = 99+34*row
+dot(x,y,9,i%2==row%2?blue:aqua,0.8)
+dot(x-2,y-2,2,faint,0.85)
+}
+for(let i=0;i<10;i++){
+const x = 419+26*(i%5)+6*sin(2*pi*t+i)
+const y = 99+85*floor(i/5)+13*cos(2*pi*t+2*i)
+dot(x,y,4+i%2,i%2==0?blue:aqua,0.6)
+}
+arrow(263,120,263+out,120,delta<0?red:blue,3)
+arrow(263+back,178,263,178,delta>0?red:blue,3)
+dot(263+out*0.63,105,6,blue)
+dot(263+out*0.80,105,6,aqua)
+dot(263+back*0.43,193,6,aqua)
+dot(263+back*0.63,193,6,blue)
+mark(159,50,"μˢ",ink)
+mark(484,68,"μᴸ",ink)
+meter("母液化学势",mu,0,"J/mol",blue)
+meter("液固势差",delta,0,"J/mol",red)

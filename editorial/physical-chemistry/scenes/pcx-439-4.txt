@@ -1,0 +1,32 @@
+正电压为何对应负能量变化？
+改变假设电压
+固定宽度代表每摩尔反应转移的电荷F，金色矩形的高度是E，面积对应电功FE。假设E降到0.3472伏，电功约为33.50千焦每摩尔，红箭头仍向下，所以ΔᵣG取负。
+===画面===
+const E=0.3522-0.005*t
+const F=96485
+const work=F*E/1000
+const x=169
+const w=299
+const y=72
+const h=450*E
+const bottom=y+h
+box(x,y,w,h,gold,0.18,0)
+for(let i=1;i<10;i++){
+const xx=x+w*i/10
+line(xx,y,xx,bottom,gold,1,0.29)
+}
+frame(x,y,w,h,gold,2,0.86,0)
+line(x,y,x+w,y,ink,3)
+dash(x+w,y,550,y,muted,1,0.7)
+dash(x+w,bottom,550,bottom,muted,1,0.7)
+line(x-17,y,x-17,bottom,blue,2)
+line(x-24,y,x-10,y,blue,2)
+line(x-24,bottom,x-10,bottom,blue,2)
+arrow(535,y+4,535,bottom-3,red,4)
+line(x,bottom+16,x+w,bottom+16,muted,1.5)
+mark(116,y+h/2,"E",blue)
+mark(x+w/2,y+h/2,"FE",ink)
+mark(x+w/2,270,"F",ink)
+mark(581,y+h/2,"ΔᵣG",red)
+meter("电动势",E,4,"V",blue)
+meter("反应能变化",-work,2,"kJ/mol",red)

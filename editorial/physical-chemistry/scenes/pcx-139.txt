@@ -1,0 +1,81 @@
+一盆水的温差消失会增多少熵？
+20与40 ℃
+25与35 ℃
+双探头|两支探头插在盆中同一深度，蓝侧升温，金侧降温，等量热从暖侧流向凉侧。|dU_b=C\,dT
+切小步|把两侧的温变各切成小段，沿曲线用当时的绝对温度除每段内能变化，再把各段相加。|dS_b=dU_b/T
+合熵账|两侧温度在虚线处汇合，等宽区间的基准面积相抵，曲线与虚线间的两块面积相加。|\Delta S=C\ln\frac{T_f^2}{T_{i,c}T_{i,h}}
+假设两份水各一千克且各自均温，忽略散热和搅拌做功，滑条示意传热进度，初温二十与四十摄氏度时熵增约为4.55焦每开。
+盆水双探头
+温度与熵面积
+让热流向凉侧
+===画面===
+const mid=303.15, C=4180, a=k==0?10:5, progress=ease(t,0,0.93), moved=a*progress, gap=a-moved;
+const cold=mid-gap, warm=mid+gap, startCold=mid-a, startWarm=mid+a;
+const xMid=488, scaleX=10, yMid=140, scaleY=168, base=C/mid;
+const xCold=xMid-scaleX*gap, xWarm=xMid+scaleX*gap, yCold=yMid-scaleY*(C/cold-base), yWarm=yMid-scaleY*(C/warm-base);
+const xStartCold=xMid-scaleX*a, xStartWarm=xMid+scaleX*a, depthColor=gap/10;
+box(0,0,640,300,faint);
+box(29,23,257,254,faint,0.15,19);
+box(349,23,270,254,faint,0.15,19);
+line(320,34,320,267,faint,1,0.7);
+oval(157,247,111,10,blue,0.12);
+box(43,117,228,122,muted,0.26,29);
+box(51,124,212,107,aqua,0.20,22);
+for(let i=0;i<24;i++){
+const j=i+0.5, y=127+i*4.1, inset=12*pow(clip((i-17)/7),2);
+line(54+inset,y,157,y,blue,4.4,0.17+0.53*depthColor);
+line(157,y,260-inset,y,gold,4.4,0.05+0.52*depthColor);
+}
+frame(43,117,228,122,muted,2,0.9,29);
+oval(157,120,117,12,muted,0.25);
+oval(157,121,110,8,aqua,0.34);
+oval(101,121,53,7,blue,0.13+0.53*depthColor);
+oval(212,121,53,7,gold,0.07+0.48*depthColor);
+line(45,122,269,122,ink,1,0.39);
+for(let i=0;i<2;i++){
+const x=100+114*i, probeColor=i==0?blue:gold, shift=(i==0?-1:1)*gap*1.2;
+line(x,82,x,177,ink,5,0.9);
+line(x,89,x,172,muted,2,1);
+box(x-20,48,40,39,muted,0.8,7);
+box(x-16,52,32,30,faint,1,5);
+line(x-10,67,x+10,67,faint,1,1);
+dot(x+shift,67,4,probeColor);
+frame(x-19,159,38,37,aqua,1.4,0.78,6);
+dot(x,177,5,probeColor);
+}
+if(gap>0.08){
+arrow(191,211,190-67*depthColor,211,gold,2.6,0.35+0.6*depthColor);
+}
+for(let i=0;i<4;i++){
+const y=60+i*48;
+line(371,y,605,y,faint,1,0.55);
+}
+arrow(371,243,607,243,muted,1.7);
+arrow(371,243,371,43,muted,1.7);
+mark(604,259,"T",ink);
+mark(395,42,"C/T",ink);
+dash(373,yMid,602,yMid,muted,1.3,0.75);
+dash(xMid,yMid,xMid,243,muted,1,0.55);
+dash(xStartCold,yMid-scaleY*(C/startCold-base),xStartCold,243,blue,1,0.35);
+dash(xStartWarm,yMid-scaleY*(C/startWarm-base),xStartWarm,243,gold,1,0.35);
+for(let i=0;i<32;i++){
+const f=(i+0.5)/32, tl=startCold+moved*f, tr=startWarm-moved*f;
+const xl=xMid+scaleX*(tl-mid), xr=xMid+scaleX*(tr-mid), yl=yMid-scaleY*(C/tl-base), yr=yMid-scaleY*(C/tr-base);
+line(xl,yl,xl,yMid,blue,0.3+scaleX*moved/32,0.57);
+line(xr,yMid,xr,yr,gold,0.3+scaleX*moved/32,0.57);
+}
+for(let i=0;i<48;i++){
+const tempA=mid-11+22*i/48, tempB=mid-11+22*(i+1)/48;
+line(xMid+scaleX*(tempA-mid),yMid-scaleY*(C/tempA-base),xMid+scaleX*(tempB-mid),yMid-scaleY*(C/tempB-base),aqua,2.3,0.95);
+}
+ring(xStartCold,yMid-scaleY*(C/startCold-base),5,blue,1.8,0.8);
+ring(xStartWarm,yMid-scaleY*(C/startWarm-base),5,gold,1.8,0.8);
+dash(xCold,yCold,xCold,243,blue,1.4,0.65);
+dash(xWarm,yWarm,xWarm,243,gold,1.4,0.65);
+dot(xCold,yCold,4.6,blue);
+dot(xWarm,yWarm,4.6,gold);
+if(gap<0.15){
+dot(xMid,yMid,5,ink);
+}
+meter("两侧温差",2*gap,1,"K",blue);
+meter("全盆熵增",C*log((cold*warm)/(startCold*startWarm)),2,"J/K",gold);

@@ -1,0 +1,32 @@
+正负电荷怎么没抵消？
+增加钙盐投料
+青色大方块分成四格，对应钙的z²＝4。紫色两小块各一格，对应两个氯的负一平方得一。这是面积记账示意，拖动时各格随b₂增大。正负号经平方都给正贡献，六格合计后再取半，才得到钙盐增加的离子强度。
+===画面===
+const b2=lerp(0.001,0.002,t);
+const s=38*sqrt(b2/0.001);
+const cy=151;
+dash(74,cy,565,cy,faint,1);
+box(106,cy-s,2*s,2*s,aqua,0.22);
+frame(106,cy-s,2*s,2*s,aqua,3);
+line(106+s,cy-s,106+s,cy+s,aqua,2);
+line(106,cy,106+2*s,cy,aqua,2);
+box(305,cy-s/2,s,s,violet,0.20);
+frame(305,cy-s/2,s,s,violet,3);
+box(401,cy-s/2,s,s,violet,0.20);
+frame(401,cy-s/2,s,s,violet,3);
+line(106,cy+s+15,106+2*s,cy+s+15,muted,2);
+line(106,cy+s+10,106,cy+s+20,muted,2);
+line(106+2*s,cy+s+10,106+2*s,cy+s+20,muted,2);
+mark(106+s,58,"+2",aqua);
+mark(305+s/2,58,"−1",violet);
+mark(401+s/2,58,"−1",violet);
+mark(106+s,254,"z²",aqua);
+arrow(477,151,550,151,gold,3);
+mark(554,107,"½",gold);
+for(let i=0;i<2;i++){
+const x=106+(i+0.5)*s;
+dot(x,cy-s/2,3,aqua);
+dot(x,cy+s/2,3,aqua);
+}
+meter("加权总量",6*b2,3,"mol/kg",violet);
+meter("强度增量",3*b2,3,"mol/kg",gold);

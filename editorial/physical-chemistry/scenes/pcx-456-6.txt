@@ -1,0 +1,31 @@
+电位拨到哪儿刚好抵消？
+寻找平衡电位
+蓝线从浓差项的负值出发。钾的z是＋1，电位每升1毫伏，金点就升约96.5焦每摩尔。要补足约5705焦每摩尔，就用这段能量差除以每摩尔的电荷量。金点约在59.1毫伏碰到零线。
+===画面===
+const mv=80*t
+const c=8.314*298*log(0.1)
+const d=c+96.485*mv
+const eq=-c/96.485
+const x=87+5.95*mv
+const xe=87+5.95*eq
+const y=112-0.023*d
+const y0=112-0.023*c
+line(87,255,87,39,muted,2)
+arrow(87,112,597,112,muted,2)
+dash(87,y0,xe,y0,faint,2)
+dash(xe,112,xe,y0,muted,2)
+box(87,112,xe-87,y0-112,blue,0.06)
+line(87,y0,563,112-0.023*(c+96.485*80),blue,3)
+line(87,y0+12,xe,y0+12,violet,2)
+line(87,y0+7,87,y0+17,violet,2)
+line(xe,y0+7,xe,y0+17,violet,2)
+arrow(xe+16,y0,xe+16,114,violet,2)
+dash(x,112,x,y,gold,2)
+ring(xe,112,8,violet,2)
+dot(x,y,6,gold)
+mark(48,58,"Δμ̃",ink)
+mark(66,112,"0",muted)
+mark(585,143,"Δφ",ink)
+mark((87+xe)/2,271,"φₑ",violet)
+meter("电位差",mv,1,"mV",gold)
+meter("自由能差",d,0,"J/mol",blue)

@@ -1,0 +1,30 @@
+为什么每格都一样高？
+延长累计时间
+蓝色窄条的宽是小段时间。每段的浓度变化率除以当时的c_A，都得到纵轴上的−q，所以各条一样高。条面在零线下方，要带负号。滑到2分钟，合起来是−0.20，也就是浓度比的自然对数。
+===画面===
+const q = 0.10
+const time = lerp(0.2,2,t)
+const x0 = 80
+const y0 = 83
+const yq = 218
+const w = 248*time
+const dx = w/20
+const end = x0+w
+dash(x0,yq,599,yq,muted,2)
+for(let i=0;i<20;i++){
+const left = x0+i*dx
+box(left,y0,dx,yq-y0,blue,0.18)
+line(left,y0,left,yq,blue,1,0.48)
+line(left,yq,left+dx,yq,blue,2)
+}
+box(end-dx,y0,dx,yq-y0,gold,0.52)
+line(end,y0,end,yq,gold,3)
+dash(end,yq,end,248,muted,1)
+arrow(x0,y0,609,y0,muted,2)
+arrow(x0,252,x0,35,muted,2)
+dot(end,y0,4,gold)
+mark(606,53,"t",ink)
+mark(43,83,"0",muted)
+mark(43,yq,"−q",ink)
+meter("累计时间",time,2,"min",blue)
+meter("带符号面积",-q*time,3,"1",blue)

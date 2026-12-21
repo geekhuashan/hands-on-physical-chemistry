@@ -1,0 +1,27 @@
+四纳米能跨过百秒线吗？
+缩小磁粒
+金点表示平均等待时间τ，向右每跨一格就是原来的十倍。边长从20纳米缩到16纳米，能垒与热能之比从38.65降到约19.8，等待时间从约6100万秒降到0.39秒，途中越过紫色百秒线。
+===画面===
+const a=20-4*t
+const H=2.0*pow(a,3)/414
+const z=H/log(10)-9
+const tau=exp(H)*pow(10,-9)
+const q=pow(10,floor(z)-1)
+const read=round(tau/q)*q
+const x=75+55*(z+1)
+const b=75+55*3
+line(53,163,584,163,muted,2)
+for(let i=0;i<10;i++){
+const u=75+55*i
+line(u,154,u,172,muted,2)
+}
+dash(b,71,b,207,violet,2)
+mark(b,224,"100",violet)
+mark(185,189,"10",muted)
+mark(580,192,"τ",ink)
+dash(x,91,x,149,gold,2)
+dot(x,163,14,gold,0.23)
+dot(x,163,8,gold)
+mark(x,74,"τ",gold)
+meter("能垒指数",H,2,"1",blue)
+meter("平均等待",read,z<0?2:z<1?1:0,"s",gold)

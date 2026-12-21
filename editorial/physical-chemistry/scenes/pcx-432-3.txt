@@ -1,0 +1,37 @@
+共同因子怎么约掉？
+调高右盐电导
+蓝、青两块的宽度对应A和B，共用的高度代表F²/(RT)，所以面积之比Λₗ/Λᵣ就等于宽度之比A/B。右盐从氯化钠换到假想氯盐时，青块变宽，两块面积更接近，电势差便从约4.48降到0.87毫伏。
+===画面===
+const right=t<=0.5?lerp(0.0126,0.0145,2*t):lerp(0.0145,0.0150,2*t-1)
+const width=215*right/0.0150
+const edge=318+width
+const voltage=25.69*log(0.0150/right)
+box(103,88,215,110,blue,0.17)
+box(318,88,width,110,aqua,0.22)
+for(let i=1;i<5;i++){
+const y=88+22*i
+line(103,y,318,y,blue,1,0.28)
+line(318,y,edge,y,aqua,1,0.32)
+}
+for(let i=1;i<10;i++){
+const x=21.5*i
+line(103+x,88,103+x,198,blue,1,0.25)
+if(x<width){
+line(318+x,88,318+x,198,aqua,1,0.30)
+}
+}
+frame(103,88,215,110,blue,2)
+frame(318,88,width,110,aqua,2)
+dash(103,88,74,88,muted,1)
+dash(103,198,74,198,muted,1)
+arrow(74,143,74,89,muted,2)
+arrow(74,143,74,197,muted,2)
+line(103,220,318,220,blue,2)
+line(318,220,edge,220,aqua,2)
+line(edge,211,edge,229,gold,2)
+mark(210.5,61,"Λₗ",blue)
+mark(318+width/2,61,"Λᵣ",aqua)
+mark(210.5,246,"A",blue)
+mark(318+width/2,246,"B",aqua)
+meter("右盐极限电导",right,4,"S·m²/mol",aqua)
+meter("右端电势升幅",voltage,2,"mV",gold)

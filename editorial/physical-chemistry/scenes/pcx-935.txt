@@ -1,0 +1,77 @@
+骑回同一扇门，手表攒了多少米？
+回程峰顶120米
+回程峰顶150米
+车轮出门|车轮从门口沿蓝色坡面前进，左表跟着车轮报海拔，同样高的两扇门代表出发和回家。|\Delta h=h(s)-h(0)
+正负相抵|右图蓝点随上坡抬高、随下坡回落，每小段的高度差首尾相消，回到门口时蓝点归零。|\oint dh=0
+只加上坡|右图金线在上坡时累加高度差，下坡时走平，把去程和回程两次上坡的米数加起来。|H_+=\int_0^L\max(h'(s),0)\,ds
+假设四段路程等长且海拔准确，左图纵向放大示意，两条路线都回到海拔四十米，原回程的右表停在两百米。
+自行车与坡道
+净高差与爬升
+沿路线骑行
+===画面===
+const u=clip(t/0.96), peak=k===0?80:110, w=sin(2*pi*u), dh=(u<0.5?120:peak)*w*w, gain=u<0.25?dh:u<0.5?120:u<0.75?120+dh:120+peak;
+const bx=48+218*u, gy=232-0.93*dh, gx=377+224*u, ny=244-0.76*dh, hy=244-0.76*gain;
+box(0,0,640,300,faint);
+line(321,27,321,271,faint,1,0.55);
+for(let i=0;i<80;i++){
+const a=i/80,b=(i+1)/80,sa=sin(2*pi*a),sb=sin(2*pi*b),ya=232-0.93*(a<0.5?120:peak)*sa*sa,yb=232-0.93*(b<0.5?120:peak)*sb*sb;
+line(48+218*a,ya,48+218*a,254,blue,3,0.14);
+line(48+218*a,ya,48+218*b,yb,blue,2.5);
+}
+dash(40,232,274,232,muted,1,0.45);
+line(24,233,48,232,blue,2.5);
+line(266,232,290,233,blue,2.5);
+for(let i=0;i<2;i++){
+const dx=31+218*i;
+box(dx,190,34,42,muted,0.18,3);
+frame(dx,190,34,42,muted,1.4,0.8,3);
+frame(dx+6,197,22,35,muted,1.3,0.8,2);
+dot(dx+23,216,1.6,aqua);
+line(dx-3,233,dx+37,233,aqua,2,0.7);
+}
+dot(157,232,3,aqua,0.85);
+const ru=clip(u-12/218), fu=clip(u+12/218), rs=sin(2*pi*ru), fs=sin(2*pi*fu);
+const ry=223-0.93*(ru<0.5?120:peak)*rs*rs, fy=223-0.93*(fu<0.5?120:peak)*fs*fs, cy=(ry+fy)/2, rx=bx-12, fx=bx+12;
+const sx=bx-5, sy=cy-15, hx=bx+8, by=fy-17;
+ring(rx,ry,9,ink,1.8);
+ring(fx,fy,9,ink,1.8);
+line(rx-6,ry,rx+6,ry,muted,1);
+line(fx,fy-6,fx,fy+6,muted,1);
+line(rx,ry,sx,sy,gold,2);
+line(sx,sy,bx,cy,gold,2);
+line(bx,cy,rx,ry,gold,2);
+line(sx,sy,hx,by+4,gold,2);
+line(bx,cy,hx,by+4,gold,2);
+line(fx,fy,hx,by,gold,2);
+line(hx,by,hx+5,by-2,ink,2);
+line(sx-4,sy,sx+3,sy,ink,2);
+ring(bx,cy,2.8,ink,1);
+dot(bx,gy,2.8,gold);
+for(let i=0;i<4;i++){
+const yy=244-44*(i+1), xx=377+56*i;
+line(377,yy,601,yy,faint,1,0.45);
+line(xx,58,xx,244,faint,1,0.45);
+}
+arrow(377,244,612,244,muted,1.6);
+arrow(377,244,377,51,muted,1.6);
+mark(360,51,"H",ink);
+mark(608,264,"s",ink);
+for(let i=0;i<80;i++){
+const a=i/80,b=(i+1)/80,c=min(b,u),sa=sin(2*pi*a),sb=sin(2*pi*b),sc=sin(2*pi*c);
+const da=(a<0.5?120:peak)*sa*sa,db=(b<0.5?120:peak)*sb*sb,dc=(c<0.5?120:peak)*sc*sc;
+const ga=a<0.25?da:a<0.5?120:a<0.75?120+da:120+peak,gb=b<0.25?db:b<0.5?120:b<0.75?120+db:120+peak,gc=c<0.25?dc:c<0.5?120:c<0.75?120+dc:120+peak;
+line(377+224*a,244-0.76*da,377+224*b,244-0.76*db,blue,1.4,0.35);
+line(377+224*a,244-0.76*ga,377+224*b,244-0.76*gb,gold,1.4,0.28);
+if(u>a){
+line(377+224*a,244-0.76*da,377+224*c,244-0.76*dc,blue,3);
+line(377+224*a,244-0.76*ga,377+224*c,244-0.76*gc,gold,2);
+}
+}
+dash(gx,hy,gx,244,muted,1,0.75);
+dash(377,hy,gx,hy,gold,1,0.34);
+ring(377,244,4,aqua,1.4);
+ring(601,244,4,aqua,1.4);
+dot(gx,ny,5,blue);
+ring(gx,hy,4,gold,2);
+meter("海拔",40+dh,1,"m",blue);
+meter("累计爬升",gain,1,"m",gold);

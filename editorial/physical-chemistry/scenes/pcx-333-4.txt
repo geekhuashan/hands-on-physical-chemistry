@@ -1,0 +1,36 @@
+取对数后，三段怎么接起来？
+改变振动权重
+把尺上的 1 当起点，两数相除得到的倍率相同，间距就相同。蓝段和青绿段各乘 1.5，所以等长。示意中把紫段的倍率从 1.2 调到 1.5，只有紫段变长。三段各量一次自然对数，接起来就是 ln q。
+===画面===
+const qt=1.5
+const qr=1.5
+const qv=1.2+0.3*t
+const q=qt*qr*qv
+const start=78
+const scale=370
+const p=start+scale*log(qt)
+const r=p+scale*log(qr)
+const v=r+scale*log(qv)
+line(start,185,556,185,muted,2)
+for(let i=0;i<11;i++){
+const val=1+i*0.25
+const x=start+scale*log(val)
+line(x,180,x,192,muted,1)
+}
+dash(start,125,start,181,muted,1)
+dash(p,125,p,181,muted,1)
+dash(r,125,r,181,muted,1)
+dash(v,125,v,181,violet,1)
+line(start,123,p,123,blue,9)
+line(p,123,r,123,aqua,9)
+line(r,123,v,123,violet,9)
+dot(p,123,4,ink)
+dot(r,123,4,ink)
+dot(v,123,6,gold)
+mark((start+p)/2,87,"qₜ",blue)
+mark((p+r)/2,87,"qᵣ",aqua)
+mark((r+v)/2,87,"qᵥ",violet)
+mark(start,214,"1",ink)
+mark(v,214,"q",gold)
+meter("总票重",q,3,"无量纲",blue)
+meter("对数总长",log(q),3,"无量纲",violet)

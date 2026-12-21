@@ -1,0 +1,31 @@
+多等一倍，D会变多少？
+延长平均等待
+圆周示意同样长的30皮秒，金弧是一次平均等待τ，蓝刻度按这个间隔排开。中间蓝方片的边长a始终是0.30纳米。τ从1.5变成3.0皮秒，圆周从容下20段变成10段，a²不变，除以6τ就少一半。
+===画面===
+const tau=1.5+1.5*t
+const steps=30/tau
+const diffusion=0.0000000003*0.0000000003/(6*tau*0.000000000001)
+const angle=2*pi/steps
+const start=-pi/2
+const end=start+angle
+ring(320,150,105,muted,2)
+ring(320,150,91,faint,1)
+for(let i=0;i<20;i++){
+if(i<steps){
+const phase=start+i*angle
+line(320+86*cos(phase),150+86*sin(phase),320+98*cos(phase),150+98*sin(phase),blue,2)
+}
+}
+arc(320,150,105,start,end,gold,6)
+dot(320,45,4,gold)
+dot(320+105*cos(end),150+105*sin(end),4,gold)
+mark(320+126*cos(start+angle/2),150+126*sin(start+angle/2),"τ",gold)
+box(285,112,70,70,blue,0.15)
+frame(285,112,70,70,blue,2)
+mark(320,146,"a²",blue)
+line(285,193,355,193,blue,2)
+line(285,188,285,198,blue,2)
+line(355,188,355,198,blue,2)
+mark(320,208,"a",blue)
+meter("平均等待",tau,2,"ps",gold)
+meter("扩散系数",diffusion*100000000,2,"10⁻⁸ m²/s",blue)

@@ -1,0 +1,39 @@
+糖量加一点，比例为何下降？
+缩小糖量增量
+两个等面积长方形都表示同一份水，宽是糖量，高是水糖比。加糖后右侧补上的青绿面积等于上方削去的红面积，所以水糖比下降。逐渐缩小加糖量，两条底边的乘积趋近原糖量的平方。
+===画面===
+const sugar=0.020
+const added=0.010-0.009*t
+const next=sugar+added
+const ratio=1.00/sugar
+const nextRatio=1.00/next
+const quotient=-1.00/(sugar*next)
+const left=118
+const bottom=221
+const middle=365
+const right=left+(middle-left)*next/sugar
+const oldTop=bottom-3.2*ratio
+const newTop=bottom-3.2*nextRatio
+box(left,newTop,middle-left,bottom-newTop,blue,0.20)
+box(left,oldTop,middle-left,newTop-oldTop,red,0.45)
+box(middle,newTop,right-middle,bottom-newTop,aqua,0.55)
+frame(left,newTop,right-left,bottom-newTop,blue,2)
+dash(left,oldTop,middle,oldTop,muted,2)
+dash(middle,oldTop,middle,bottom,muted,2)
+line(94,oldTop,94,bottom,muted,2)
+line(88,oldTop,100,oldTop,muted,2)
+line(88,bottom,100,bottom,muted,2)
+mark(67,(oldTop+bottom)/2,"r",ink)
+line(right+16,newTop,right+16,bottom,muted,2)
+line(right+11,newTop,right+21,newTop,muted,2)
+line(right+11,bottom,right+21,bottom,muted,2)
+mark(right+45,(newTop+bottom)/2,"r₁",ink)
+line(left,242,middle,242,muted,2)
+line(middle,242,right,242,aqua,2)
+line(left,236,left,248,muted,2)
+line(middle,236,middle,248,muted,2)
+line(right,236,right,248,aqua,2)
+mark((left+middle)/2,267,"nₛ",ink)
+mark((middle+right)/2,267,"Δnₛ",ink)
+meter("加糖后水糖比",nextRatio,1,"",aqua)
+meter("比例差商",quotient,0,"mol⁻¹",red)

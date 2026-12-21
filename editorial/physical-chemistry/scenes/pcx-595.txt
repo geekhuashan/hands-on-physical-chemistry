@@ -1,0 +1,70 @@
+伙伴加倍，分子会快断多少？
+低浓度加倍
+高浓度加倍
+硬罐加气|沿滑条向右只给恒温硬罐补入灰蓝色伙伴气体，青色原料的浓度视为不变。|v_1=k_1c_Ac_M
+活化分流|金点活化后可沿红箭头失活，也可向右分解，用入口速率除以总离开速率求稳态浓度。|c_{A^*}\simeq\frac{v_1}{k_{-1}c_M+k_2}
+曲线读数|用活化浓度乘分解常数再除以原料浓度，沿虚线读金点高度，对比两次加倍的升幅。|k_{\rm obs}=\frac{k_2c_{A^*}}{c_A}
+假设两罐等容恒温且活化近似稳态，粒子仅作示意，横轴为对数刻度，低浓度档从每秒零点零九一升至零点一六七。
+恒温硬罐
+表观速率曲线
+缓慢补入伙伴
+===画面===
+const u=ease(t,0,0.9), base=k===0?0.1:10, cm=base*(1+u), obs=cm/(1+cm), stay=1/(1+cm);
+const gx=378, gy=250, gw=224, gh=184, span=3, xc=gx+gw*log10(cm/0.1)/span, yc=gy-gh*obs;
+const xa=gx+gw*log10(base/0.1)/span, ya=gy-gh*base/(1+base);
+const xb=gx+gw*log10(2*base/0.1)/span, yb=gy-gh*(2*base)/(1+2*base);
+box(0,0,640,300,faint);
+line(321,30,321,270,faint,1,0.45);
+box(30,61,251,185,blue,0.09,33);
+box(143,29,26,31,blue,0.22,4);
+frame(143,29,26,32,muted,2,4);
+line(135,35,177,35,muted,4,0.88);
+arrow(156,43,156,76,blue,2,0.45+0.5*u);
+frame(30,61,251,185,muted,3,33);
+frame(39,69,233,169,blue,1,20);
+line(54,151,257,151,faint,1,0.35);
+for(let i=0;i<44;i++){
+const col=i-11*floor(i/11), row=floor(i/11), phase=i*2.399+u*(2.2+0.5*log10(cm/0.1));
+const px=59+19*col+5*sin(phase), py=(row<2?87+21*row:195+20*(row-2))+5*cos(phase);
+dot(px,py,2.4,muted,0.68*clip(10+10*log10(cm/0.1)-i));
+}
+const forward=ease(t,0.02,0.33), branch=ease(t,0.33,0.9), flux=0.72+0.55*log10(cm/0.1);
+arrow(81,146,133,146,blue,2+flux,0.7);
+arrow(140,162,82,162,red,2,0.27+0.67*(1-stay));
+arrow(165,147,222,147,gold,2,0.27+0.67*stay);
+ring(66,151,12,aqua,1,0.36);
+dot(66,151,7,aqua);
+ring(151,151,14,gold,1,0.35+0.36*forward);
+dot(151,151,8,gold,0.42+0.56*forward);
+dot(239,145,4,violet,0.78);
+dot(245,157,4,violet,0.78);
+dot(lerp(84,133,forward),146,3,blue,0.95-0.6*forward);
+dot(lerp(138,85,branch),162,2.8,red,(1-stay)*(0.3+0.7*branch));
+dot(lerp(167,221,branch),147,2.8,gold,stay*(0.3+0.7*branch));
+for(let i=0;i<4;i++){
+const tickX=gx+i*gw/3, tickY=gy-i*gh/3;
+line(tickX,gy,tickX,gy-gh,faint,1,0.46);
+line(gx,tickY,gx+gw,tickY,faint,1,0.46);
+line(tickX,gy,tickX,gy+5,muted,1,0.85);
+}
+arrow(gx,gy,614,gy,muted,1.5);
+arrow(gx,gy,gx,45,muted,1.5);
+mark(361,47,"k",ink);
+mark(592,272,"cM",ink);
+dash(gx,gy-gh,gx+gw,gy-gh,aqua,1,0.65);
+for(let i=0;i<84;i++){
+const p=i/84, q=(i+1)/84, cp=0.1*pow(10,span*p), cq=0.1*pow(10,span*q);
+line(gx+gw*p,gy-gh*cp/(1+cp),gx+gw*q,gy-gh*cq/(1+cq),blue,2.5,0.78);
+}
+const p0=log10(base/0.1)/span, pc=log10(cm/0.1)/span;
+for(let i=0;i<28;i++){
+const p=lerp(p0,pc,i/28), q=lerp(p0,pc,(i+1)/28), cp=0.1*pow(10,span*p), cq=0.1*pow(10,span*q);
+line(gx+gw*p,gy-gh*cp/(1+cp),gx+gw*q,gy-gh*cq/(1+cq),gold,3.5,0.95);
+}
+dash(xc,yc,xc,gy,gold,1,0.66);
+dash(gx,yc,xc,yc,gold,1,0.66);
+ring(xb,yb,5,gold,1,0.48);
+ring(xa,ya,6,aqua,1.5,0.95);
+dot(xc,yc,3.8,gold);
+meter("伙伴浓度",cm,2,"mol/m³",blue);
+meter("表观速率",obs,3,"s⁻¹",gold);

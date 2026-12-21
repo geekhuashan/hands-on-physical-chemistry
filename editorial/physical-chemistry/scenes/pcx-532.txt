@@ -1,0 +1,80 @@
+同样等五分钟，两态转化能走多远？
+原速转化
+双向十倍速
+密封两态|油碟引出等待的问题，左侧密封槽从全蓝开始，青绿渐多而粒子总数始终固定。|a+b=c_T
+流量相抵|看槽内两支反向箭头的粗细，正逆流量越接近，右侧轨迹向平衡虚线靠拢得越慢。|\dot b=(k_f+k_r)(b_e-b)
+五分钟处|对照五分钟竖线上的亮点，再拖动滑条往后看，两条曲线以不同速度靠近同一水平线。|b/c_T=0.75(1-e^{-(k_f+k_r)t})
+左槽示意恒温定容的封闭两态模型，起初全为蓝色A，原速五分钟时青绿B约占总量的百分之十三点六。
+密封反应槽
+两态转化曲线
+延长等待
+===画面===
+const scale=k===0?1:10;
+const forward=0.03*scale, reverse=0.01*scale, rate=forward+reverse;
+const equilibrium=forward/rate;
+const minutes=5*ease(t,0,0.63)+95*ease(t,0.71,0.95);
+const fraction=equilibrium*(1-exp(-rate*minutes));
+const flowForward=forward*(1-fraction), flowReverse=reverse*fraction;
+const x0=370, y0=249, plotW=228, plotH=194;
+const currentX=x0+plotW*minutes/100, currentY=y0-plotH*fraction;
+const equilibriumY=y0-plotH*equilibrium, sampleX=x0+plotW*0.05;
+const slowY=y0-plotH*equilibrium*(1-exp(-0.2)), fastY=y0-plotH*equilibrium*(1-exp(-2));
+box(0,0,640,300,faint);
+box(37,70,240,166,blue,0.09,22);
+frame(37,70,240,166,muted,2,22);
+frame(44,77,226,152,blue,1,0.38,17);
+box(53,87,208,132,faint,0.17,12);
+box(35,106,10,92,muted,0.8,4);
+box(269,106,10,92,muted,0.8,4);
+box(124,61,66,16,muted,0.88,5);
+box(133,55,48,9,ink,0.72,3);
+line(144,66,170,66,ink,1,0.7);
+for(let i=0;i<48;i++){
+const col=i%8, row=floor(i/8);
+const order=(i*17)%48;
+const share=clip(48*fraction-order);
+const px=69+25*col+2*sin(minutes*0.46+i*1.7);
+const py=99+21*row+2*cos(minutes*0.39+i*2.1);
+dot(px,py,6,blue,0.85);
+dot(px,py,6,aqua,share);
+dot(px-1.6,py-1.6,1.6,ink,0.38);
+}
+arrow(114,252,197,252,aqua,1+19*sqrt(flowForward),0.9);
+if(minutes>0){
+arrow(197,269,114,269,blue,1+19*sqrt(flowReverse),clip(minutes*3)*0.9);
+}
+for(let i=1;i<5;i++){
+const gx=x0+plotW*i/4, gy=y0-plotH*i/4;
+line(gx,55,gx,y0,faint,1,0.3);
+line(x0,gy,598,gy,faint,1,0.3);
+}
+dash(x0,equilibriumY,598,equilibriumY,aqua,1.5,0.69);
+dash(sampleX,fastY-13,sampleX,y0,muted,1,0.75);
+arrow(x0,y0,607,y0,muted,1.7);
+arrow(x0,y0,x0,40,muted,1.7);
+mark(608,270,"t",ink);
+mark(369,25,"B",ink);
+for(let i=0;i<100;i++){
+const p=i/100, q=(i+1)/100;
+const sx=x0+plotW*p, ex=x0+plotW*q;
+const slowStart=y0-plotH*equilibrium*(1-exp(-4*p));
+const slowEnd=y0-plotH*equilibrium*(1-exp(-4*q));
+const fastStart=y0-plotH*equilibrium*(1-exp(-40*p));
+const fastEnd=y0-plotH*equilibrium*(1-exp(-40*q));
+line(sx,slowStart,ex,slowEnd,blue,k===0?2.7:1.5,k===0?0.9:0.5);
+line(sx,fastStart,ex,fastEnd,violet,k===1?2.7:1.5,k===1?0.9:0.5);
+const endTime=max(p,min(q,minutes/100));
+const startY=y0-plotH*equilibrium*(1-exp(-rate*100*p));
+const endY=y0-plotH*equilibrium*(1-exp(-rate*100*endTime));
+if(endTime>p){
+line(sx,startY,x0+plotW*endTime,endY,k===0?blue:violet,3.6);
+}
+}
+ring(sampleX,slowY,4,blue,1.6);
+ring(sampleX,fastY,4,violet,1.6);
+ring(x0,y0,3.5,muted,1.4);
+dash(currentX,currentY,currentX,y0,gold,1.2,0.62);
+dash(x0,currentY,currentX,currentY,gold,1.2,0.48);
+dot(currentX,currentY,4.8,gold);
+meter("等待",minutes,1,"min",blue);
+meter("B占比",100*fraction,1,"%",blue);

@@ -1,0 +1,36 @@
+温度够跨几级？
+调低伸缩频率
+蓝色一级台阶代表 hν，除以 kＢ 后就能用开尔文标出台阶高度 θᵥ。右边青色的 T 固定在373开尔文。蓝阶从5280降到2640开尔文时，同一根青尺只需量约7次，原先要量约14次。
+===画面===
+const theta=lerp(5280,2640,t)
+const T=373
+const scale=0.031
+const base=244
+const h=theta*scale
+const step=T*scale
+const top=base-h
+const x=theta/T
+dash(62,base,565,base,faint,2)
+dash(230,top,523,top,muted,1)
+box(65,base,165,12,blue,0.15,2)
+box(230,top,178,h+12,blue,0.12,2)
+line(65,base,230,base,blue,4)
+line(230,base,230,top,blue,4)
+line(230,top,408,top,blue,4)
+arrow(188,(base+top)/2,188,top,blue,2)
+arrow(188,(base+top)/2,188,base,blue,2)
+mark(147,(base+top)/2,"θᵥ",blue)
+for(let i=0;i<15;i++){
+const y=base-i*step
+const len=min(step,max(0,y-top))
+if(len>0){
+box(494,y-len,29,len,i%2==0?aqua:blue,0.24,1)
+line(492,y,525,y,aqua,1)
+}
+}
+line(545,base-step,545,base,aqua,3)
+line(539,base-step,551,base-step,aqua,2)
+line(539,base,551,base,aqua,2)
+mark(573,base-step/2,"T",aqua)
+meter("台阶温度",theta,0,"K",blue)
+meter("温度比",x,2,"1",aqua)

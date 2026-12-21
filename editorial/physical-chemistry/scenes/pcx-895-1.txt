@@ -1,0 +1,33 @@
+邻居的波幅怎么加到账里？
+放大环上波幅
+蓝箭头表示波幅。取α＝0、β＝−1电子伏特，相位每格转π/3。右侧青绿和金箭头首尾相接，依次表示右邻和左邻乘β后的贡献。拖大波幅，竖直分量始终抵消，红色合矢量对应E＝−1电子伏特。
+===画面===
+const amp=lerp(0.45,1,t);
+const r=54*amp;
+const ox=505;
+const oy=150;
+const h=r*sin(pi/3);
+ring(157,150,83,faint,2);
+for(let i=0;i<6;i++){
+const p=i*pi/3;
+const x=157+83*cos(p);
+const y=150+83*sin(p);
+dot(x,y,12,faint);
+ring(x,y,12,muted,1);
+arrow(x,y,x+29*amp*cos(p),y-29*amp*sin(p),blue,2);
+}
+mark(265,115,"cₙ",ink);
+dash(405,150,565,150,faint,1);
+dash(505,65,505,235,faint,1);
+arrow(ox,oy,ox-r/2,oy+h,aqua,3);
+arrow(ox-r/2,oy+h,ox-r,oy,gold,3);
+arrow(ox,oy,ox-r,oy,red,4);
+arrow(ox,oy,ox+r,oy,blue,3);
+dot(ox-r/2,oy+h,4,gold);
+dot(ox-r,oy,4,red);
+mark(563,120,"cₙ",blue);
+mark(445,244,"βc₊",aqua);
+mark(530,244,"βc₋",gold);
+mark(432,115,"Ecₙ",red);
+meter("波幅",amp,2,"",blue);
+meter("能量乘波幅",-amp,2,"eV",red);

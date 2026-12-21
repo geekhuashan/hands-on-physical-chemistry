@@ -1,0 +1,36 @@
+拉长分子，哪笔能量会涨？
+拉长分子
+把两端原子之间的伸缩看作弹簧，这是示意。紫色原子离中心越远，右侧紫段 εᵛ 就越长。位移拉到原来的两倍，振动能变成四倍。蓝色平动箭头和青绿转动弧保持原样，总能量只增加紫段多出来的那一截。
+===画面===
+const displacement=14+14*t
+const half=61+displacement
+const left=245-half
+const right=245+half
+const vibration=0.4*pow(displacement/14,2)
+const top=171-50*vibration
+dash(170,107,170,198,muted,1,0.6)
+dash(320,107,320,198,muted,1,0.6)
+dash(245,91,245,210,muted,1)
+line(left,149,right,149,faint,2)
+for(let i=0;i<12;i++){
+const x=left+18+(right-left-36)*i/12
+const next=left+18+(right-left-36)*(i+1)/12
+line(x,149+(i%2==0?8:-8),next,149+(i%2==0?-8:8),violet,2)
+}
+oval(left,149,19,23,violet)
+oval(right,149,19,23,violet)
+oval(left-5,142,7,8,faint,0.55)
+oval(right-5,142,7,8,faint,0.55)
+dot(245,149,4,ink)
+arc(245,149,45,3.7,5.55,aqua,3)
+arrow(274,113,281,124,aqua,3)
+arrow(190,228,300,228,blue,3)
+dash(right+23,149,488,149,faint,1)
+box(490,206,38,42,blue,0.8)
+box(490,171,38,35,aqua,0.8)
+box(490,top,38,171-top,violet,0.8)
+mark(559,226,"εᵗ",blue)
+mark(559,188,"εʳ",aqua)
+mark(559,(top+171)/2-3,"εᵛ",violet)
+meter("振动能",vibration,2,"10⁻²¹ J",violet)
+meter("总能量",1.54+vibration,2,"10⁻²¹ J",blue)

@@ -1,0 +1,31 @@
+怎么从系数认出这把速度尺？
+提高气体温度
+金色正方形的边长代表σ，面积代表σ²，灰框标出300开尔文时的大小。氮分子质量固定，温度升至400开尔文时，面积增至原来的四分之三的倒数倍，边长按面积的平方根增至约1.155倍。
+===画面===
+dash(120,255,485,255,faint,1)
+const temp=lerp(300,400,t)
+const m=4.65*pow(10,-26)
+const kb=1.38*pow(10,-23)
+const variance=kb*temp/m
+const sigma=sqrt(variance)
+const base=sqrt(kb*300/m)*0.55
+const side=sigma*0.55
+const left=220
+const bottom=250
+const dimY=bottom-side-12
+box(left,bottom-side,side,side,gold,0.24)
+frame(left,bottom-side,side,side,gold,3)
+frame(left,bottom-base,base,base,muted,1)
+dash(left+base,bottom-base,left+side,bottom-base,muted,1)
+dash(left+base,bottom-base,left+base,bottom-side,muted,1)
+line(left,dimY,left+side,dimY,gold,2)
+line(left,dimY-6,left,dimY+6,gold,2)
+line(left+side,dimY-6,left+side,dimY+6,gold,2)
+mark(left+side/2,dimY-17,"σ",gold)
+mark(left+side/2,bottom-side/2,"σ²",ink)
+line(175,bottom-side,175,bottom,blue,2)
+line(169,bottom-side,181,bottom-side,blue,2)
+line(169,bottom,181,bottom,blue,2)
+mark(143,bottom-side/2,"σ",blue)
+meter("温度",temp,0,"K",gold)
+meter("标准差",sigma,0,"m/s",blue)

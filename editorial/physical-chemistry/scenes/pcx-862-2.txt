@@ -1,0 +1,34 @@
+五格怎么贴成大方阵？
+把五格贴上去
+左上蓝色四格已围成边长为二的方阵。把下方五格逐个搬来，右边贴两格，底边贴三格，右下角只放一次。全部归位时，九格恰好排成三乘三，式中的求和与 n² 数的是同一批空间轨道。
+===画面===
+const s=54;
+const joined=min(5,floor(5*t));
+for(let i=0;i<4;i++){
+const x=212+s*(i-2*floor(i/2));
+const y=39+s*floor(i/2);
+box(x+3,y+3,48,48,blue,0.12,4);
+frame(x+3,y+3,48,48,blue,2,1,4);
+}
+for(let i=0;i<5;i++){
+const u=ease(t,i/5,(i+1)/5);
+const sx=158+54*i;
+const sy=218;
+const tx=i<2?320:212+54*(i-2);
+const ty=i<2?39+54*i:147;
+const x=lerp(sx,tx,u);
+const y=lerp(sy,ty,u);
+frame(tx+3,ty+3,48,48,faint,2,1,4);
+box(x+3,y+3,48,48,gold,0.18,4);
+frame(x+3,y+3,48,48,gold,2,1,4);
+}
+line(212,29,374,29,muted,2);
+line(212,25,212,33,muted,2);
+line(374,25,374,33,muted,2);
+mark(293,15,"n",ink);
+line(392,39,392,201,muted,2);
+line(388,39,396,39,muted,2);
+line(388,201,396,201,muted,2);
+mark(416,120,"n",ink);
+meter("轨道总数",9,0,"个",blue);
+meter("新贴格数",joined,0,"格",gold);

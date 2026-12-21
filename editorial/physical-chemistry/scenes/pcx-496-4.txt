@@ -1,0 +1,30 @@
+为什么电流跟着空位缩小？
+增加表面覆盖
+按正文假设，灰色裸露区的金色箭头示意电荷转移，每单位裸露面积的速率一直相同。浓度从1升到3毫摩尔每升，灰区从半片缩到四分之一片。仍按整片面积算，基准j₀乘以1−θ，读数便从5降到2.5。
+===画面===
+const c = 1 + 2*t
+const free = 1/(1+c)
+const edge = 90 + 440*free
+const travel = 3*t - floor(3*t)
+box(90,159,440,72,muted,0.25,5)
+box(edge,159,530-edge,72,aqua,0.55,5)
+frame(90,159,440,72,ink,2,1,5)
+box(90,231,440,20,muted,0.45,4)
+line(90,231,530,231,ink,2)
+line(edge,159,edge,230,aqua,2)
+for(let i=0;i<20;i++){
+const x = 95 + 11*i
+const fraction = clip((edge-x)/11)
+if(fraction>0){
+arrow(x,150-56*travel,x,130-56*travel,gold,2,fraction)
+}
+}
+box(90,64,440,90,blue,0.07,4)
+line(90,64,530,64,blue,1,0.55)
+line(90,258,edge,258,muted,2)
+line(90,253,90,263,muted,2)
+line(edge,253,edge,263,muted,2)
+mark((90+edge)/2,277,"1−θ",ink)
+mark((edge+530)/2,195,"θ",ink)
+meter("裸露比例",100*free,1,"%",blue)
+meter("腐蚀电流密度",10*free,2,"μA/cm²",gold)

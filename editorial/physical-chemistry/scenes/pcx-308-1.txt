@@ -1,0 +1,31 @@
+为什么加起来刚好是一？
+逐张拼纸带
+每张纸签代表一个不同的抽签结果。金色纸签移入空格后，已拼份额增加十二分之一。十二张签恰好填满灰框。一次抽签必定且只会抽中一张，所以这些互斥结果的概率之和等于一。
+===画面===
+const n=min(12,floor(12*t))
+frame(50,193,540,47,muted,2,1,3)
+for(let i=0;i<12;i++){
+if(i>0){
+const x=50+45*i
+line(x,194,x,239,faint,1)
+}
+}
+for(let i=0;i<12;i++){
+const x=50+45*i
+const cx=50+90*(i%6)
+const cy=i<6?103:42
+const q=clip(12*t-i)
+const a=lerp(cx,x,clip(3*q-1))
+const b=lerp(cy,148,clip(3*q))+45*clip(3*q-2)
+const c=q==1?blue:q>0?gold:muted
+box(a+2,b+2,41,43,c,0.22,3)
+frame(a+2,b+2,41,43,c,2,1,3)
+dot(a+22.5,b+23,2.5,c)
+}
+line(50,251,590,251,muted,1)
+line(50,247,50,255,muted,1)
+line(590,247,590,255,muted,1)
+mark(320,271,"1",ink)
+mark(72,271,"pα",ink)
+meter("已拼格数",n,0,"格",blue)
+meter("已拼份额",n/12,3,"",blue)

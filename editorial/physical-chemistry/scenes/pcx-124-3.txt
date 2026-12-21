@@ -1,0 +1,36 @@
+窄条怎么拼成总熵差？
+增加末压
+蓝线表示近似恒定的熵斜率−αV。每片青条的宽度是一小段压差，蓝线在横轴下，因此每片面积计为负值。压差从五万帕增至十万帕时，条带总宽翻倍，熵减量也翻倍。
+===画面===
+const alpha=2.6/10000
+const V=1/10000
+const dp=50000+50000*t
+const x1=133
+const scale=430/100000
+const x2=x1+scale*dp
+const axisY=97
+const slope=-alpha*V
+const curveY=axisY-slope*(109/(2.6e-8))
+const count=8+floor(10*t)
+const width=(x2-x1)/count
+arrow(100,axisY,594,axisY,muted,2)
+arrow(101,237,101,36,muted,2)
+dash(101,curveY,x1,curveY,muted,1)
+dash(x1,curveY,x1,249,muted,1)
+dash(x2,curveY,x2,249,muted,1)
+for(let i=0;i<18;i++){
+if(i<count){
+const x=x1+i*width
+box(x,axisY,width,curveY-axisY,aqua,0.28)
+line(x,axisY,x,curveY,aqua,1,0.75)
+}
+}
+line(x1,curveY,x2,curveY,blue,3)
+frame(x2-width,axisY,width,curveY-axisY,gold,2)
+mark(x1,262,"p₁",ink)
+mark(x2,262,"p₂",ink)
+mark(607,axisY,"p",muted)
+mark(101,24,"S′",muted)
+mark(66,curveY,"−αV",blue)
+meter("压差",dp,0,"Pa",gold)
+meter("熵差",slope*dp,5,"J/K",blue)

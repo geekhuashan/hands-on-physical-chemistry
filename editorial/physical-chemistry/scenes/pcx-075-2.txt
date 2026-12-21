@@ -1,0 +1,35 @@
+为什么还要乘水的摩尔数？
+增加产水量
+蓝色容器里的水全部由同温蒸气凝成，容器加宽表示水量增加，形状仅作示意。假设每摩尔反应产水νw从1增到2摩尔，每摩尔水都交出44.0千焦，红箭头所示的总焓差便从−44.0变为−88.0千焦每摩尔反应。
+===画面===
+const n=1+t;
+const w=150*n;
+const xl=320-w/2;
+const xr=320+w/2;
+dash(140,80,500,80,muted,1)
+line(xl,100,xl,235,ink,3)
+line(xl,235,xr,235,ink,3)
+line(xr,100,xr,235,ink,3)
+box(xl+3,173,w-6,59,blue,0.3)
+line(xl+4,173,xr-4,173,blue,3)
+for(let i=0;i<12;i++){
+const x=xl+15+(w-30)*(i+0.5)/12;
+const y=115+14*sin(i*2);
+dot(x,y,3,aqua)
+arrow(x,y+10,x,162,aqua,1,0.6)
+}
+for(let i=0;i<16;i++){
+const x=xl+12+(w-24)*(i%8+0.5)/8;
+const y=191+23*floor(i/8);
+dot(x,y,4,blue)
+}
+arrow(xr+8,202,565,202,red,2*n)
+line(xl,259,xr,259,gold,2)
+line(xl,252,xl,266,gold,2)
+line(xr,252,xr,266,gold,2)
+mark(320,280,"νw",gold)
+mark(550,173,"ΔH",red)
+mark(320,52,"g",aqua)
+mark(xl+22,216,"l",blue)
+meter("产水系数",n,2,"mol水/mol反应",gold)
+meter("反应焓差",-44.0*n,1,"kJ/mol反应",red)

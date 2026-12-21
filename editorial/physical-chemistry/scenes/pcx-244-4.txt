@@ -1,0 +1,40 @@
+向两边各偏一点，为何更稳定？
+缩小组成偏移
+两份等摩尔液体的组成从中点向两侧等量偏开时，金线中点低于蓝色曲线，表示平均自由能降低。紫色切线在左端斜率为正、右端为负，斜率差除以两点间距为负。拖动缩小间距，差商趋近中点的曲率f″。
+===画面===
+const chi=2*log(3);
+const d=0.1-0.085*t;
+const a=0.5-d;
+const b=0.5+d;
+const fa=a*log(a)+(1-a)*log(1-a)+chi*a*(1-a);
+const fb=b*log(b)+(1-b)*log(1-b)+chi*b*(1-b);
+const fc=-log(2)+chi/4;
+const sa=log(a/(1-a))+chi*(1-2*a);
+const sb=log(b/(1-b))+chi*(1-2*b);
+const xa=70+500*a;
+const xb=70+500*b;
+const ya=250-8000*(fa+0.15);
+const yb=250-8000*(fb+0.15);
+const yc=250-8000*(fc+0.15);
+const ym=(ya+yb)/2;
+const arm=min(12,180*d);
+arrow(60,260,584,260,muted,2)
+arrow(70,267,70,35,muted,2)
+mark(599,260,"u",muted)
+mark(47,36,"f",muted)
+dash(320,55,320,260,muted,1)
+for(let i=0;i<80;i++){
+const p=0.38+0.24*i/80;
+const q=0.38+0.24*(i+1)/80;
+const fp=p*log(p)+(1-p)*log(1-p)+chi*p*(1-p);
+const fq=q*log(q)+(1-q)*log(1-q)+chi*q*(1-q);
+line(70+500*p,250-8000*(fp+0.15),70+500*q,250-8000*(fq+0.15),blue,3)
+}
+line(xa,ya,xb,yb,gold,2)
+line(xa-arm,ya+16*arm*sa,xa+arm,ya-16*arm*sa,violet,2)
+line(xb-arm,yb+16*arm*sb,xb+arm,yb-16*arm*sb,violet,2)
+dot(xa,ya,4,gold)
+dot(xb,yb,4,gold)
+line(320,yc,320,ym,red,2)
+meter("斜率差商",(sb-sa)/(b-a),3,"1",violet)
+meter("自由能变化",(fa+fb)/2-fc,6,"1",red)

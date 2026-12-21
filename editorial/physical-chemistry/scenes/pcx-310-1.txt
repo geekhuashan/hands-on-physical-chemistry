@@ -1,0 +1,33 @@
+罐里摆定后，外面还能怎么摆？
+切换分子位置
+示意中只有一颗水分子，五个位置的能量相同。蓝点在外面时，罐内的Nₛ是0，右边四个蓝圈各算一种相容摆法。移到左边后，Nₛ变成1，外头只剩全空这一种摆法，所以空罐格的Pₛ是装水格的四倍。
+===画面===
+const slot = min(4,floor(5*t))
+const inside = slot == 4
+const px = 370+145*(slot-2*floor(slot/2))
+const py = 112+82*floor(slot/2)
+box(106,89,148,136,aqua,0.10,20)
+line(132,63,132,89,ink,2)
+line(228,63,228,89,ink,2)
+line(132,89,106,108,ink,2)
+line(228,89,254,108,ink,2)
+line(106,108,106,205,ink,2)
+line(254,108,254,205,ink,2)
+arc(126,205,20,pi/2,pi,ink,2)
+arc(234,205,20,0,pi/2,ink,2)
+line(126,225,234,225,ink,2)
+line(120,122,120,192,aqua,3,0.65)
+frame(312,69,261,169,muted,2,0.75,18)
+dash(443,83,443,224,faint,1)
+dash(326,153,559,153,faint,1)
+ring(180,156,20,inside ? blue : muted,2)
+for(let i=0;i<4;i++){
+const x = 370+145*(i-2*floor(i/2))
+const y = 112+82*floor(i/2)
+ring(x,y,20,inside ? muted : blue,2)
+}
+dot(inside ? 180 : px,inside ? 156 : py,12,blue)
+mark(180,256,"Nₛ",ink)
+mark(443,265,"Ωᵦ",ink)
+meter("罐内分子",inside ? 1 : 0,0,"个",blue)
+meter("环境排法",inside ? 1 : 4,0,"种",blue)

@@ -1,0 +1,77 @@
+铜片不动，换左杯能多几伏？
+标准态锌铜
+标准态镁铜
+两杯接线|沿上方导线追踪一对亮点，左片失去金属原子，右杯的铜离子在铜片上沉积。|Q=2F\xi
+左片氧化|左杯沿还原箭头的反向放电，自由能项随之变号，两杯的自由能变化加起来。|\Delta_rG=2F(\varphi_L-\varphi_R)
+斜率读伏|右图金点沿直线累积电功，纵向增量除以横向电荷增量，换镁后斜率更大。|E=W/Q=\varphi_R-\varphi_L
+假设二十五摄氏度下两杯始终维持标准态，忽略液接电势，锌铜每推进一摩尔反应最多输出约二百一十二千焦电功。
+盐桥电池
+电荷与电功
+推进放电反应
+===画面===
+const bg=faint;
+const u=ease(t,0,0.94),potential=k==0?1.10:2.71,charge=192970*u,work=potential*charge/1000,metal=k==0?blue:violet;
+const x0=391,y0=248,span=200,scale=194/550,xNow=x0+span*u,yNow=y0-scale*work,yEnd=y0-scale*potential*192.97;
+box(0,0,640,300,bg);
+line(321,24,321,276,faint,1);
+box(28,154,108,98,metal,0.18,10);
+box(174,154,108,98,aqua,0.17,10);
+line(30,155,134,155,metal,2,0.8);
+line(176,155,280,155,aqua,2,0.8);
+frame(28,123,108,130,muted,2,11);
+frame(174,123,108,130,muted,2,11);
+line(30,123,134,123,bg,4);
+line(176,123,280,123,bg,4);
+for(let i=0;i<4;i++){
+line(31,169+19*i,40+(i%2)*5,169+19*i,muted,1,0.7);
+line(270-(i%2)*5,169+19*i,279,169+19*i,muted,1,0.7);
+}
+line(112,175,112,127,muted,13);
+line(198,127,198,175,muted,13);
+line(112,127,198,127,muted,13);
+line(112,175,112,127,faint,8);
+line(198,127,198,175,faint,8);
+line(112,127,198,127,faint,8);
+dot(155-36*u,127,3,violet);
+dot(155+36*u,127,3,aqua);
+line(112,133,112,168,violet,2,0.55);
+line(198,133,198,168,aqua,2,0.55);
+const leftW=19-7*u,rightW=13+7*u;
+frame(57,103,19,130,metal,1,3);
+frame(233,103,13,130,red,1,3);
+box(57,103,leftW,130,metal,0.9,3);
+box(246-rightW,103,rightW,130,red,0.92,3);
+line(60,110,60,225,ink,1,0.43);
+line(243,110,243,225,ink,1,0.44);
+line(64,104,64,65,muted,3);
+line(64,65,238,65,muted,3);
+line(238,65,238,104,muted,3);
+box(59,91,10,18,muted,1,3);
+box(233,91,10,18,red,1,3);
+arrow(103,53,195,53,gold,2,0.63);
+dot(64+174*u,65,4,gold);
+dot(64+174*u,65,9,gold,0.16);
+dot(64+174*u,65,2,ink);
+dot(64+174*u,65-8*sin(pi*u),3.3,gold);
+ring(lerp(73,96,u),lerp(190,217,u),6,metal,2);
+dot(lerp(73,96,u),lerp(190,217,u),2,metal);
+ring(lerp(205,228,u),lerp(205,184,u),6,red,2,1-u);
+dot(lerp(205,228,u),lerp(205,184,u),3,red);
+for(let i=0;i<4;i++){
+line(x0,y0-43*(i+1),603,y0-43*(i+1),faint,1);
+line(x0+48*(i+1),y0,x0+48*(i+1),48,faint,1);
+}
+arrow(x0,y0,609,y0,muted,2);
+arrow(x0,y0,x0,36,muted,2);
+mark(608,268,"Q",ink);
+mark(365,42,"W",ink);
+dash(x0,y0,591,yEnd,metal,2,0.55);
+ring(591,yEnd,5,metal,1.5);
+dash(xNow,yNow,xNow,y0,gold,1,0.66);
+dash(x0,yNow,xNow,yNow,gold,1,0.66);
+line(x0,y0,xNow,yNow,aqua,3.5);
+dot(x0,y0,4,ink);
+dot(xNow,yNow,10,gold,0.16);
+dot(xNow,yNow,5,gold);
+meter("电动势",potential,2,"V",metal);
+meter("可逆电功",work,1,"kJ",gold);

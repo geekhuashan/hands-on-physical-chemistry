@@ -1,0 +1,34 @@
+尾链填球内，头基又铺在哪里？
+增添表活分子
+示意把分子数从16加到128，蓝色内核的Nv从4.8增到38.4立方纳米，半径翻倍。金色球面的Na₀却只增为四倍，因为体积数三个方向，面积只数两个方向。这两份账都属于同一批分子。
+===画面===
+const number = 16+round(112*t)
+const volume = number*0.30
+const radius = pow(3*volume/(4*pi),1/3)
+const baseline = pow(3*4.8/(4*pi),1/3)
+const r = 56*radius/baseline
+dot(310,151,r,blue,0.10)
+oval(310,151,r,r*0.28,blue,0.09)
+oval(310,151,r*0.30,r,blue,0.06)
+ring(310,151,56,faint,1.2,0.75)
+for(let i=0;i<5;i++){
+const u = (i-2)/3
+const half = r*sqrt(1-u*u)
+for(let j=0;j<32;j++){
+const a = 2*pi*j/32
+const b = 2*pi*(j+1)/32
+line(310+half*cos(a),151+u*r+half*0.14*sin(a),310+half*cos(b),151+u*r+half*0.14*sin(b),gold,1,0.48)
+}
+}
+ring(310,151,r,gold,2.2)
+dash(310-r,151,310+r,151,muted,1,0.5)
+line(310,151,310+0.80*r,151+0.60*r,blue,2.5)
+dot(310,151,3,blue)
+line(147,204,310-r*0.36,177,blue,1.2)
+mark(123,216,"Nv",ink)
+line(478,81,310+r*0.77,151-r*0.64,gold,1.2)
+mark(510,68,"Na₀",ink)
+line(457,222,310+r*0.50,151+r*0.38,blue,1.2)
+mark(482,235,"R",ink)
+meter("内核体积",volume,1,"nm³",blue)
+meter("球面面积",4*pi*radius*radius,1,"nm²",gold)

@@ -1,0 +1,40 @@
+切得越细，为什么越准？
+切窄浓度小片
+蓝色长方形的宽是浓度增量dc，高取左边的1/c。曲线往下弯，红角就是这块多算的面积。第一片从4.5切到0.45毫摩尔每升，红角明显缩小。把各片面积加起来，就越来越接近积分。
+===画面===
+const w=9/(2+18*t)
+const err=w-log(1+w)
+const x0=115
+const y0=230
+const sx=49
+const sy=160
+dash(78,70,556,70,faint,1.5)
+dash(78,150,556,150,faint,1.5)
+for(let i=0;i<20;i++){
+const l=1+i*w
+if(l<10){
+const r=min(10,l+w)
+const x=x0+sx*(l-1)
+const b=sx*(r-l)
+box(x,y0-sy/l,b,sy/l,blue,0.18)
+for(let j=0;j<24;j++){
+const c=l+(r-l)*(j+0.5)/24
+box(x+b*j/24,y0-sy/l,b/24,sy/l-sy/c,red,0.58)
+}
+frame(x,y0-sy/l,b,sy/l,blue,1,0.7)
+}
+}
+for(let i=0;i<90;i++){
+const c=1+i/10
+line(x0+4.9*i,y0-sy/c,x0+4.9*(i+1),y0-sy/(c+0.1),ink,2)
+}
+arrow(78,y0,581,y0,muted,1.5)
+arrow(78,y0,78,45,muted,1.5)
+dash(x0,y0,x0,249,muted,1)
+dash(556,y0,556,249,muted,1)
+mark(78,29,"1/c",ink)
+mark(600,y0,"c",ink)
+mark(x0,268,"cₗ",ink)
+mark(556,268,"cᵣ",ink)
+meter("首片宽",w,2,"mmol/L",blue)
+meter("首片误差",err,3,"",red)

@@ -1,0 +1,32 @@
+这一小片为什么要高乘宽？
+增加薄片宽度
+假设这小段电压恒为4.0伏，蓝色薄片的高度U就不变。拖宽底边Δq，从100到500库仑，面积ΔW便从400增到2000焦耳。每多过一库仑都带来4焦耳，所以这一片的能量正好是高乘宽。
+===画面===
+const dq=100+400*t;
+const x=125;
+const y=240;
+const w=dq*0.8;
+const h=160;
+dash(80,80,560,80,faint,1);
+dash(525,50,525,240,faint,1);
+box(x,y-h,w,h,blue,0.18);
+for(let i=0;i<10;i++){
+const a=i*50;
+const b=min(50,max(0,dq-a));
+if(b>0){
+box(x+a*0.8,y-h,b*0.8,h,blue,0.12);
+line(x+a*0.8,y-h,x+a*0.8,y,blue,1,0.5);
+}
+}
+frame(x,y-h,w,h,blue,2);
+arrow(80,240,565,240,muted,2);
+arrow(80,240,80,45,muted,2);
+line(x,255,x+w,255,gold,3);
+line(105,y,105,y-h,gold,3);
+mark(575,239,"q",ink);
+mark(80,30,"U",ink);
+mark(x+w/2,278,"Δq",gold);
+mark(105,57,"U",gold);
+mark(x+w/2,155,"ΔW",blue);
+meter("小段电荷",dq,0,"C",blue);
+meter("小段能量",4*dq,0,"J",gold);

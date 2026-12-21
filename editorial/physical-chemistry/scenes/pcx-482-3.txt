@@ -1,0 +1,38 @@
+时间变长，为什么效率不变？
+延长通电时间
+这张电荷薄片是示意，每一行同样宽，青绿八行代表产氯，紫色两行代表析氧。时间从38.6秒增到193秒，两色一起伸长，产氯电荷从308.8增到1544库仑，占比始终80％。上下共有的t就这样约掉，留下电流之比。
+===画面===
+const seconds=38.6+154.4*t;
+const total=10*seconds;
+const chlorine=8*seconds;
+const w=440*seconds/193;
+const x=85;
+const y=67;
+box(x,y,w,144,aqua,0.32)
+box(x,y+144,w,36,violet,0.32)
+frame(x,y,w,180,ink,2)
+for(let i=0;i<9;i++){
+const yy=y+18*(i+1);
+line(x,yy,x+w,yy,faint,1)
+}
+line(x,y+144,x+w,y+144,ink,2)
+for(let i=0;i<4;i++){
+const xx=x+w*(i+1)/5;
+line(xx,y,xx,y+180,faint,1)
+}
+dash(525,60,525,255,muted,1)
+arrow(x,41,x+w,41,gold,3)
+line(x,34,x,48,gold,2)
+line(x+w,34,x+w,48,gold,2)
+line(62,67,62,211,aqua,3)
+line(56,67,68,67,aqua,2)
+line(56,211,68,211,aqua,2)
+line(548,67,548,247,muted,2)
+line(542,67,554,67,muted,2)
+line(542,247,554,247,muted,2)
+mark(x+w/2,22,"t",ink)
+mark(33,139,"2Fn",ink)
+mark(580,157,"It",ink)
+mark(305,278,"η",ink)
+meter("产氯电荷",chlorine,1,"C",aqua)
+meter("总电荷",total,1,"C",blue)

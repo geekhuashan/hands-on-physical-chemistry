@@ -1,0 +1,67 @@
+晶场增强时，戒面会少透过哪束光？
+间隔3.60
+间隔3.96
+透过戒面|沿着白光穿过戒面的方向看，右侧展开的彩色细线中，变暗的一束标出模型吸收的位置。|\lambda=\frac{hc}{\Delta}
+轨道分档|右图五条短线原先齐平，三条青线向下，两条蓝线向上，升降按轨道数配平。|3\varepsilon_t+2\varepsilon_e=0
+读出波长|拖到末端读波长，再切换到较大间隔，琥珀箭头拉长，戒面后的暗线移向短波一端。|\lambda'=\frac{\lambda}{1.10}
+假设单电子处于近似八面体晶场，间隔以10⁻¹⁹焦耳计，主算例终点的552纳米是模型读数，暗线宽度为示意。
+红宝石戒面
+五轨道能级
+逐渐增强晶场
+===画面===
+const u=ease(t,0,0.91), end=k===0?3.60:3.96;
+const gap=end*(0.68+0.32*u), wavelength=6.626*2.998*100/gap;
+const zeroY=147, span=gap*39, highY=zeroY-0.6*span, lowY=zeroY+0.4*span;
+const absorbY=69+132*clip((wavelength-420)/260), visible=1-ease(wavelength,672,690);
+box(20,18,274,264,faint,0.11,16);
+box(348,18,272,264,faint,0.11,16);
+line(32,121,114,121,ink,13,0.12);
+line(32,121,114,121,ink,4,0.82);
+arrow(61,121,99,121,ink,2,0.9);
+ring(129,201,42,gold,10,0.78);
+arc(129,201,47,0.18,2.94,gold,2,0.42);
+arc(129,201,37,0.25,2.85,ink,1,0.42);
+box(106,144,46,21,gold,0.84,5);
+line(104,151,93,140,gold,3,0.85);
+line(154,151,165,140,gold,3,0.85);
+for(let i=0;i<27;i++){
+const band=420+10*i, y=69+132*i/26;
+const ray=band<455?violet:band<483?blue:band<520?aqua:band<568?"#73d85a":band<598?gold:red;
+const distance=(band-wavelength)/12, strength=0.86-0.77*exp(-0.5*distance*distance);
+line(166,121,241,y,ray,2,0.14+0.47*strength);
+line(241,y,275,y,ray,3,strength);
+}
+line(280,69,280,201,muted,1,0.45);
+dash(238,absorbY,283,absorbY,gold,1,0.72*visible);
+dot(280,absorbY,3,gold,visible);
+oval(129,121,38,29,red,0.3);
+line(91,120,107,97,red,3);
+line(107,97,149,97,red,3);
+line(149,97,167,120,red,3);
+line(167,120,129,151,red,3);
+line(129,151,91,120,red,3);
+line(91,120,167,120,ink,1.5,0.56);
+line(107,97,118,120,ink,1.5,0.57);
+line(149,97,140,120,ink,1.5,0.57);
+line(118,120,129,151,ink,1.5,0.45);
+line(140,120,129,151,ink,1.5,0.45);
+dot(114,104,2,ink,0.75);
+arrow(374,248,374,44,muted,1.5);
+mark(374,32,"E",muted);
+dash(374,zeroY,595,zeroY,muted,1,0.65);
+for(let i=0;i<5;i++){
+const x=406+i*34, upper=i>=3, y=upper?highY:lowY, color=upper?blue:aqua;
+const startY=zeroY+(upper?-0.6:0.4)*end*0.68*39;
+line(x-11,zeroY,x+11,zeroY,muted,2,0.68);
+line(x,startY,x,y,color,1,0.37);
+line(x-7,startY,x+7,startY,color,1,0.28);
+line(x-11,y,x+11,y,color,3,0.98);
+dot(x,y,3,color);
+}
+dash(553,highY,598,highY,blue,1,0.62);
+dash(485,lowY,598,lowY,aqua,1,0.62);
+arrow(588,highY+5,588,lowY-5,gold,2.5);
+arrow(588,lowY-5,588,highY+5,gold,2.5);
+mark(604,(highY+lowY)/2,"Δ",gold);
+meter("模型波长",wavelength,0,"nm",blue);
+meter("能级间隔",gap,2,"10⁻¹⁹ J",blue);

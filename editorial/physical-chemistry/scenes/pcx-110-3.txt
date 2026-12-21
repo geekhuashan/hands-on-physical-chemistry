@@ -1,0 +1,33 @@
+熵多一点，电为什么少一点？
+减小熵产生
+圆盘把正文的12焦耳画成等面积份额，固定室温300开尔文。红色扇区表示T₀Sᵢ，蓝色余下面积就是Wₒ。拖动时Sᵢ从0.020降到0.010焦耳每开尔文，红区从6缩到3焦耳，送电便从6升到9焦耳，整圆始终不变。
+===画面===
+const si = 0.020-0.010*t;
+const loss = 300*si;
+const work = 12-loss;
+const split = 2*pi*loss/12;
+const cx = 285;
+const cy = 153;
+const r = 93;
+for(let i=0;i<46;i++){
+const rr = 1+2*i;
+arc(cx,cy,rr,-pi/2,-pi/2+split,red,2.2);
+arc(cx,cy,rr,-pi/2+split,3*pi/2,blue,2.2);
+}
+ring(cx,cy,r,ink,2);
+line(cx,cy,cx,cy-r,ink,2);
+line(cx,cy,cx+r*sin(split),cy-r*cos(split),ink,2);
+const ar = -pi/2+split/2;
+const ab = -pi/2+split+(2*pi-split)/2;
+line(cx+72*cos(ar),cy+72*sin(ar),438,104,red,2);
+line(438,104,481,104,red,2);
+line(cx+72*cos(ab),cy+72*sin(ab),129,198,blue,2);
+line(129,198,83,198,blue,2);
+mark(515,104,"T₀Sᵢ",red);
+mark(64,198,"Wₒ",blue);
+arc(cx,cy,111,pi,3*pi/2,muted,2);
+line(cx-111,cy,cx-125,cy,muted,2);
+line(cx,cy-111,cx,cy-124,muted,2);
+mark(163,50,"−ΔE",ink);
+meter("熵产生",si,3,"J/K",red);
+meter("送出电能",work,1,"J",blue);

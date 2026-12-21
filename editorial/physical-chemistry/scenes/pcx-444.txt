@@ -1,0 +1,80 @@
+锅底水膜的酸碱度变了，两条线差多少？
+氧逸度 1 倍
+氧逸度 0.1 倍
+锅底薄膜|拖动滑条把水膜从酸性调向中性，膜色随之变浅，右图的两个亮点同时下行。|\mathrm{pH}=-\log_{10}a_{\mathrm{H^+}}
+同斜率|沿两条斜线向右看，两种反应里氢离子与电子都是一比一，每升一格就同降一份。|\varphi=\varphi^\circ-\frac{m}{n}S\,\mathrm{pH},\quad m/n=1
+读窗口|右侧竖线量出两点的高度差，拖动时长度恒定，切到低氧逸度时上沿略降、窗口变窄。|\Delta\varphi=\varphi_{O_2}-\varphi_{H_2}
+假设25℃、水活度为一、氢逸度为标准值，电势以标准氢电极为零，标准氧逸度下终点氢线为−0.414伏，膜色仅作示意。
+铁锅薄水膜
+水的稳定窗口
+升高水膜酸碱度
+===画面===
+const u=ease(t,0,0.95), ph=4+3*u, s=0.05916;
+const eh=-s*ph, eo=1.229+eh-k*s/4;
+const x0=390, x1=579, x=x0+(x1-x0)*u;
+const yh=177-110*eh, yo=177-110*eo, yh0=177+440*s, yo0=177-110*(1.229-4*s-k*s/4);
+const film=0.85-0.68*u;
+box(20,19,273,261,faint,0.12,20);
+box(348,19,271,261,faint,0.12,20);
+line(53,240,258,240,muted,3,0.55);
+line(74,240,70,257,muted,4,0.45);
+line(229,240,234,257,muted,4,0.45);
+oval(165,233,86,10,faint,0.18);
+line(199,180,229,134,muted,13);
+line(227,136,274,113,ink,15);
+line(231,134,272,114,muted,10);
+line(248,126,272,114,faint,2,0.7);
+line(65,139,80,170,muted,13);
+line(80,170,108,193,muted,13);
+line(108,193,188,213,muted,13);
+line(188,213,216,204,muted,13);
+line(216,204,235,187,muted,13);
+line(65,135,80,166,ink,2,0.85);
+line(80,166,108,189,ink,2,0.85);
+line(108,189,189,209,ink,2,0.85);
+line(189,209,216,200,ink,2,0.85);
+line(216,200,235,183,ink,2,0.85);
+line(107,184,189,204,aqua,6,0.9);
+line(189,204,215,195,aqua,5,0.9);
+line(107,184,189,204,blue,6,film);
+line(189,204,215,195,blue,5,film);
+line(118,185,163,196,ink,1,0.65);
+oval(217,227,4,7,aqua,0.75);
+mark(78,64,"O₂",ink);
+for(let i=0;i<10;i++){
+const gx=107+15*i;
+ring(gx,64,4,muted,1,0.55);
+if(k==0||i==0){
+dot(gx,64,3,aqua,0.95);
+}
+}
+arrow(177,79,177,114,muted,1,0.65);
+box(x0,yo0,x1-x0, yh0-yo0,aqua,0.035);
+for(let i=0;i<4;i++){
+const gx=x0+63*i;
+line(gx,43,gx,244,faint,1,0.27);
+line(gx,242,gx,248,muted,1);
+}
+arrow(370,244,370,45,muted,1.7);
+arrow(369,244,605,244,muted,1.7);
+mark(370,32,"φ",ink);
+mark(597,265,"pH",ink);
+line(370,177,584,177,faint,1,0.63);
+line(x0,yo0,x1,yo0+330*s,aqua,2,0.40);
+line(x0,yh0,x1,yh0+330*s,blue,2,0.48);
+if(x>x0){
+line(x0,yo0,x,yo,aqua,3);
+line(x0,yh0,x,yh,blue,3);
+}
+dash(x,yo,x,244,muted,1,0.48);
+dash(x,yo,607,yo,aqua,1,0.6);
+dash(x,yh,607,yh,blue,1,0.67);
+line(607,yo,607,yh,gold,2,0.83);
+line(602,yo,612,yo,gold,2);
+line(602,yh,612,yh,gold,2);
+ring(x0,yo0,4,aqua,1.4);
+ring(x0,yh0,4,blue,1.4);
+dot(x,yo,4.5,gold);
+dot(x,yh,4.5,gold);
+meter("氢线",eh,3,"V",blue);
+meter("氧线",eo,3,"V",aqua);

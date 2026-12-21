@@ -1,0 +1,30 @@
+剩得越少，为什么掉得越慢？
+推迟下刀
+蓝纸带是当时的余量 q。假设 k 每月为 0.10，余量从 2000 降到约 1482 毫安时，kq 就从 200 降到约 148 毫安时每月。红箭头指向纸带缩短的方向，对应负号。红边按当时速率示意半个月的损失。
+===画面===
+const q = 2000 * exp(-0.10 * 3 * t)
+const tip = 112 + 416 * q / 2000
+const cut = 112 + 416 * q * (1 - 0.10 * 0.5) / 2000
+const loss = 0.10 * q
+frame(71, 78, 496, 138, muted, 2, 1, 12)
+for(let i=0;i<23;i++){
+const x = 99 + 20 * i
+line(x, 83, x, 210, faint, 1)
+}
+for(let i=0;i<6;i++){
+const y = 95 + 21 * i
+line(80, y, 558, y, faint, 1)
+}
+box(112, 116, cut - 112, 61, blue, 0.22)
+box(cut, 116, tip - cut, 61, red, 0.45)
+frame(112, 116, tip - 112, 61, blue, 2)
+dash(cut, 112, cut, 182, red, 2)
+line(112, 76, 112, 62, muted, 1)
+line(tip, 76, tip, 62, muted, 1)
+line(112, 67, tip, 67, muted, 1)
+mark((112 + tip) / 2, 43, "q", blue)
+dash(tip, 182, tip, 245, muted, 1)
+arrow(tip, 245, tip - 0.76 * loss, 245, red, 3)
+mark(tip - 0.38 * loss, 269, "−kq", red)
+meter("余量", q, 0, "毫安时", blue)
+meter("变化速率", -loss, 0, "毫安时/月", red)

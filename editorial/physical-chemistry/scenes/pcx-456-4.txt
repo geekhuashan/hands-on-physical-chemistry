@@ -1,0 +1,32 @@
+右边越淡会把总差拉多低？
+调大活度比
+横轴是右侧与左侧的活度比，纵轴按每摩尔自由能差刻度。温度为298开尔文，右侧高20毫伏。比值越大，蓝点所示的化学项越接近零。对钾离子，加上金箭头所示的固定电势项，箭尖就给出总差。
+===画面===
+const a=0.1+0.4*t
+const c=8.314*298*log(a)
+const e=96485*0.020
+const x=83+476*a
+const y=98-0.025*c
+const top=y-0.025*e
+line(83,253,83,39,muted,2)
+arrow(83,98,594,98,muted,2)
+dash(131,240.62,559,240.62,faint,2)
+dash(321,98,321,251,faint,2)
+dash(559,98,559,251,faint,2)
+for(let i=0;i<60;i++){
+const a0=0.1+0.9*i/60
+const a1=0.1+0.9*(i+1)/60
+line(83+476*a0,98-0.025*8.314*298*log(a0),83+476*a1,98-0.025*8.314*298*log(a1),blue,3)
+}
+dash(83,y,x,y,muted,1)
+dash(x,98,x,y,muted,1)
+arrow(x,y,x,top,gold,4)
+dot(x,y,5,blue)
+dot(x,top,5,gold)
+mark(47,54,"ΔGₘ",ink)
+mark(602,126,"r",ink)
+mark(106,77,"0",muted)
+mark(559,124,"1",muted)
+mark(x+35,top-18,"FΔφ",ink)
+meter("活度比",a,2,"无量纲",blue)
+meter("自由能差",c+e,0,"J/mol",gold)

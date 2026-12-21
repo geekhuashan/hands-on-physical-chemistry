@@ -1,0 +1,75 @@
+糖水里ATP越少，磷酸还交得出去吗？
+低产物至等比
+降ATP升ADP
+杯中配比|看杯中带尾珠的粒子，左簇是磷酸供体，右簇是交出磷酸后的产物，亮度随配比变化。|Q=\frac{a_{ADP}a_{G6P}}{a_{ATP}a_{Glc}}
+水解作差|以右图蓝色短线为标准参照，从ATP的水解值减去葡萄糖六磷酸的水解值，得到净转移的起算值。|\begin{gathered}\Delta_rG^{\circ\prime}/(\mathrm{kJ\,mol^{-1}})\\=-30.5-(-13.8)=-16.7\end{gathered}
+读出方向|沿右图斜线追踪金点，把配比修正加到标准值上，金点若越过零线，正向转移就变得不利。|\Delta_rG^\prime=-16.7\,\mathrm{kJ\,mol^{-1}}+RT\ln Q
+假设稀溶液在298开尔文下固定酸碱度和游离镁，两种糖的活度相等且保持不变，反应商升至1000时读到约0.4千焦每摩尔。
+糖水杯
+净转移自由能
+调高产物比例
+===画面===
+const u=ease(t,0,0.94), atp=k===0?1:pow(10,-2*u), adp=k===0?pow(10,u-1):pow(10,u);
+const q=adp/atp, lnQ=log(q), rt=0.008314*298, dg=-16.7+rt*lnQ;
+const xLo=377, xHi=580, xRef=0.25*xHi+0.75*xLo, px=xRef+(xHi-xLo)*lnQ/(4*log(10)), py=64-7.4*dg;
+const firstX=k===0?xLo:xRef, firstY=64-7.4*(-16.7+(k===0?-rt*log(10):0)), refY=64+7.4*16.7;
+box(0,0,640,300,faint,1);
+dash(321,30,321,268,faint,1,0.55);
+box(37,85,239,171,faint,0.22,22);
+box(44,107,225,143,blue,0.13,15);
+oval(156,107,112,10,blue,0.22);
+line(44,107,269,107,aqua,1,0.55);
+line(37,85,37,234,muted,2);
+line(276,85,276,234,muted,2);
+arc(59,234,22,pi/2,pi,muted,2);
+arc(254,234,22,0,pi/2,muted,2);
+line(59,256,254,256,muted,2);
+oval(156,84,119,10,blue,0.14);
+line(33,84,280,84,ink,2,0.75);
+for(let i=0;i<5;i++){
+line(253-4*(i%2),122+23*i,267,122+23*i,muted,1,0.7);
+}
+mark(95,52,"ATP",ink);
+mark(211,52,"ADP",ink);
+for(let i=0;i<10;i++){
+const sx=54+18*(i%5), sy=133+27*floor(i/5), f=clip(atp-i), g=clip(adp-i), g0=clip((k===0?0.1:1)-i);
+ring(sx,sy,4,blue,1,i===0?0.5:0.12);
+ring(sx+116,sy,4,violet,1,0.12+0.38*g0);
+dot(sx,sy,4,blue,f);
+dot(sx+5,sy-4,1.6,blue,f);
+dot(sx+8,sy-7,1.6,blue,f);
+dot(sx+11,sy-10,1.7,gold,f);
+dot(sx+116,sy,4,violet,g);
+dot(sx+121,sy-4,1.6,violet,g);
+dot(sx+124,sy-7,1.6,violet,g);
+}
+for(let i=0;i<6;i++){
+const sugarX=74+30*(i%3)+112*floor(i/3), sugarY=211+10*sin(i*2);
+for(let j=0;j<6;j++){
+const a=j*pi/3, b=(j+1)*pi/3;
+line(sugarX+8*cos(a),sugarY+8*sin(a),sugarX+8*cos(b),sugarY+8*sin(b),aqua,1.6,0.8);
+}
+if(i>=3){
+line(sugarX+4,sugarY-7,sugarX+8,sugarY-13,aqua,1.4);
+dot(sugarX+8,sugarY-13,2.7,gold);
+}
+}
+arrow(367,247,367,39,muted,1.5);
+arrow(367,247,603,247,muted,1.5);
+mark(367,24,"ΔᵣG′",ink);
+mark(586,269,"lnQ",ink);
+dash(369,64,598,64,muted,1,0.85);
+dash(xRef,67,xRef,247,faint,1,0.75);
+line(xRef-10,refY,xRef+10,refY,blue,3);
+line(xLo,64-7.4*(-16.7-rt*log(10)),xHi,64-7.4*(-16.7+rt*log(1000)),blue,2,0.42);
+dash(xRef,refY,px,refY,blue,1,0.8);
+dash(px,py,px,247,muted,1,0.68);
+if(abs(py-refY)>7){
+arrow(px,refY,px,py,aqua,1.6,0.82);
+}
+line(firstX,firstY,px,py,aqua,3,0.9);
+ring(firstX,firstY,4,blue,1.5);
+ring(px,py,10,gold,1,0.4);
+dot(px,py,4.5,gold);
+meter("反应商",q,2,"",blue);
+meter("净自由能",dg,1,"kJ/mol",gold);

@@ -1,0 +1,37 @@
+台阶高一倍，存能为何更少？
+增大能隙
+温度固定在320开尔文，两层各一个态。金点随能隙增大向右移动。蓝线的x只翻倍，紫线的e⁻ˣ却急降，两者相乘所得的青线显示，能量比约降了15个数量级。
+===画面===
+const x=(1+t)/(8.617*pow(10,-5)*320)
+const xmin=1/(8.617*pow(10,-5)*320)
+const pos=90+440*t
+const logx=log10(x)
+const logw=-x*log10(exp(1))
+const logratio=logx+logw
+line(90,46,90,258,muted,2)
+line(90,258,550,258,muted,2)
+for(let i=0;i<4;i++){
+const y=66+54*i
+dash(90,y,550,y,faint,2)
+line(85,y,90,y,muted,2)
+}
+dash(pos,52,pos,258,muted,1,0.65)
+for(let i=0;i<40;i++){
+const a=xmin*(1+i/40)
+const b=xmin*(1+(i+1)/40)
+const xa=90+11*i
+const xb=xa+11
+const wa=-a*log10(exp(1))
+const wb=-b*log10(exp(1))
+line(xa,66-5.4*log10(a),xb,66-5.4*log10(b),blue,2)
+line(xa,66-5.4*wa,xb,66-5.4*wb,violet,2)
+line(xa,66-5.4*(log10(a)+wa),xb,66-5.4*(log10(b)+wb),aqua,3)
+}
+dot(pos,258,5,gold)
+ring(pos,66-5.4*logx,5,gold,2)
+ring(pos,66-5.4*logratio,5,gold,2)
+dot(pos,66-5.4*logw,2,violet)
+mark(55,51,"lg",muted)
+mark(570,267,"x",muted)
+meter("热能倍数",x,1,"无量纲",gold)
+meter("能量比对数",logratio,1,"无量纲",aqua)

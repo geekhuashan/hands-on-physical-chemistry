@@ -1,0 +1,33 @@
+边变长，为什么要使更大劲？
+加长亮边
+灰虚线到金边的距离始终是同一个Δx。把铺开新水面所需的功与拉力做的功相等，约去Δx，就得到F＝γL。表面张力固定时，亮边从0.20米增至0.60米，金箭头的长度也增至三倍。
+===画面===
+const length = 0.20 + 0.40*t
+const gamma = 0.073
+const force = gamma*length
+const half = 360*length
+const left = 305-half
+const right = 305+half
+const tip = 142+2250*force
+box(left,58,2*half,37,aqua,0.16,3)
+for(let i=0;i<3;i++){
+const y = 65+10*i
+line(left+9,y,right-9,y,aqua,1,0.38)
+}
+box(left,95,2*half,42,blue,0.18)
+dash(left,95,right,95,muted,2)
+line(left,95,left,137,blue,2)
+line(right,95,right,137,blue,2)
+line(left,137,right,137,gold,5)
+line(left,41,right,41,ink,1.5)
+line(left,35,left,47,ink,1.5)
+line(right,35,right,47,ink,1.5)
+mark(305,25,"L",ink)
+dash(right+5,95,549,95,muted,1)
+dash(right+5,137,549,137,muted,1)
+arrow(545,95,545,137,blue,2)
+mark(579,116,"Δx",blue)
+arrow(305,142,305,tip,gold,4)
+mark(334,tip+4,"F",ink)
+meter("亮边长度",length,2,"m",blue)
+meter("所需拉力",force,3,"N",gold)

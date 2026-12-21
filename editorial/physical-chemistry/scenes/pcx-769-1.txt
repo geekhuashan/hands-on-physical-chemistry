@@ -1,0 +1,33 @@
+链数减半，整杯怎么更亮？
+把短链合成长链
+右侧短链的质量逐渐并入左侧，总质量始终相同。方片的边长对应链的摩尔质量，面积对应单链散射强度。合并后，单链散射是原先一条短链的四倍，总散射则翻倍，重均摩尔质量M_w也随之翻倍。
+===画面===
+const left=1+t
+const right=1-t
+const x1=190
+const x2=448
+const s1=52*left
+const s2=52*right
+dash(96,253,545,253,faint,1)
+box(x1-s1/2,253-s1,s1,s1,blue,0.16)
+frame(x1-s1/2,253-s1,s1,s1,blue,2)
+if (right>0){
+box(x2-s2/2,253-s2,s2,s2,aqua,0.20)
+frame(x2-s2/2,253-s2,s2,s2,aqua,2)
+}
+for(let i=0;i<32;i++){
+const u=i/32
+const v=(i+1)/32
+line(x1+s1*(u-0.5),94+14*left*sin(4*pi*u),x1+s1*(v-0.5),94+14*left*sin(4*pi*v),blue,3)
+if (right>0){
+line(x2+s2*(u-0.5),94+14*right*sin(4*pi*u),x2+s2*(v-0.5),94+14*right*sin(4*pi*v),aqua,3)
+}
+}
+arrow(354,94,282,94,gold,2)
+mark(190,41,"M₁",blue)
+if (right>0){
+mark(448,41,"M₂",aqua)
+}
+mark(320,211,"Mᵢ²",ink)
+meter("相对散射",1+t*t,2,"倍",blue)
+meter("重均摩尔质量",50000*(1+t*t),0,"g/mol",blue)

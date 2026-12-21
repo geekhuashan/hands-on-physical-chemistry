@@ -1,0 +1,81 @@
+---
+title: "半杯冰沙，图上怎么数出多少冰？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-214"
+summary: "冰沙里有多少冰，除了看温度，还要知道整杯配方落在固液两相线的什么位置。"
+tags: ["生活里的物理化学"]
+---
+
+两杯冰沙摆在同一块冷板上，各舀一勺贴着透明杯壁压开。左边刮出一道白痕，右边先涌出一弯亮水。两杯一样冷，右杯却是加糖更多的那杯。
+
+两杯都等到平衡，总量各十摩尔。右杯用蔗糖换掉等摩尔的水，把整杯糖的摩尔分数从1%提到2%。如果左杯有135克冰，你猜右杯会少几克？
+
+<Experiment name="pcx-214" revision="21e02ff0737c7e83" />
+
+滑杆每挪一点，就换一份同温、同总量的平衡配方。杯里的浅蓝冰晶会缩小，青绿糖水仍填在冰晶之间。盯住琥珀点右边的青段和下方的冰量读数。青段一缩，冰量就沿斜线下降。冰晶大小只作示意，定量得看线段。
+
+## 多放糖，哪处的浓度会变？
+
+勺尖挑起一粒冰，甜的是它挂着的糖水。在水和蔗糖组成的冰沙里，冰晶近似纯水，蔗糖留在液相。把冰记作$\alpha$，糖水记作$\beta$。$x_\alpha$和$x_\beta$是各相的蔗糖摩尔分数，用该相的蔗糖摩尔数除以水和蔗糖合计的摩尔数。整杯也这么算，记作$z$。三个分数都无单位，冰端近似为零，两相共存时$z$夹在两端之间。
+
+容易猜错的是，以为整杯加糖就会把冰缝里的糖水调得更浓。只要同温平衡时两相都在，液端浓度就由温度定住。冰少一些，液相多一些，多出来的糖才有地方待。
+
+## 冰碗少领的糖去了哪儿？
+
+设想把冰和糖水分进两个碗，挂在冰上的液滴也拨进糖水碗。要知道两碗各分了多少，先记总账。$n$是整杯的总物质的量，$n_\alpha$和$n_\beta$是两碗各自的量，单位都是摩尔。
+
+$$
+n=n_\alpha+n_\beta
+$$
+
+<StepFigure name="pcx-214-1" revision="f523f2611b81d4df" />
+
+总账只管合起来有多少摩尔。还得数糖，才能用上浓度。各碗的总摩尔数乘本碗的糖摩尔分数，得到各碗的糖摩尔数，两笔加起来应当等于分碗前的糖量。
+
+$$
+nz=n_\alpha x_\alpha+n_\beta x_\beta
+$$
+
+<small className="pc-formula-note">把两碗各自的总量按糖的占比折出糖量，再合起来对上分碗前的糖账。</small>
+
+把第一式的两碗之和代入第二式左边，就像让每碗先按整杯浓度领糖。冰碗实际少领，糖水碗实际多领。移项时用平均浓度减冰端浓度，用液端浓度减平均浓度，两笔差额都取正值。
+
+$$
+n_\alpha(z-x_\alpha)=n_\beta(x_\beta-z)
+$$
+
+<StepFigure name="pcx-214-2" revision="c2ec85ac52ab5291" />
+
+图上两个括号恰好是琥珀点左右的距离。要问一摩尔糖水配几摩尔冰，就把两边同除以液相摩尔数和左段长度。
+
+$$
+\frac{n_\alpha}{n_\beta}=\frac{x_\beta-z}{z-x_\alpha}
+$$
+
+<StepFigure name="pcx-214-3" revision="6d67d3ad06fc8967" />
+
+这一步把左段挪到分母，冰相的多少就得看对面的右段。把右段除以全长，得到冰占整杯的摩尔份额，再乘整杯摩尔数，就能读出冰有多少摩尔。
+
+## 白痕变薄，少了多少克？
+
+假设这个温度下冰端为零，液端为0.04。整杯10摩尔，$z$为0.01时，左段0.01，右段0.03，冰和糖水的摩尔数是三比一，分得7.5摩尔冰和2.5摩尔糖水。验一下糖账，2.5摩尔乘0.04得0.10摩尔糖，正好等于10摩尔乘0.01。
+
+等摩尔换水加糖后，$z$到了0.02，两段都是0.02，冰和糖水各5摩尔。按冰近似为纯水、每摩尔约18克算，两杯分别约有135克和90克冰，差了45克。冰粒打得粗细不同，堆高也会变，比较这45克得看质量。
+
+<figure className="pc-model not-prose"><fieldset><legend>两相总组成落在哪里</legend><div className="pc-choices"><label><input name="pc-5-5" className="pc-choice-0" type="radio" value="0" defaultChecked />0.3</label><label><input name="pc-5-5" className="pc-choice-1" type="radio" value="1" />0.5</label><label><input name="pc-5-5" className="pc-choice-2" type="radio" value="2" />0.7</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">右侧相所占比例 <strong>16.7 %</strong></span><span className="pc-now pc-now-1">右侧相所占比例 <strong>50 %</strong></span><span className="pc-now pc-now-2">右侧相所占比例 <strong>83.3 %</strong></span></div><div className="pc-row pc-row-0"><span>0.3</span><span><b style={{width:"20.048%"}} /></span><span>16.7 %</span></div><div className="pc-row pc-row-1"><span>0.5</span><span><b style={{width:"60.024%"}} /></span><span>50 %</span></div><div className="pc-row pc-row-2"><span>0.7</span><span><b style={{width:"100.000%"}} /></span><span>83.3 %</span></div><figcaption>同一条系线上，左右端组成为 0.2 和 0.8。总组成减 0.2，再除以 0.6，得到右侧相按同一基准计的比例。</figcaption></figure>
+
+## 杯壁上的亮水能信几分？
+
+刚打好的冰沙可能杯边先暖、杯心还冷，冰也在继续融。温度一变，液端就得重找。换成果汁，其他溶质也会影响结冰，水和蔗糖的两端就不能直接照搬。
+
+两杯同温放稳后，再把勺背贴着杯壁拉一道。右杯先漫进刮痕的那弯亮水，和图上缩短的青段说的是同一件事。相同的十摩尔里，右杯分给冰的少了2.5摩尔。
+
+<small>生活里的物理化学　·　214　·　[知识树 · 两相数量的杠杆衡算](/topics/physical-chemistry#s-5.5)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§5.5「二组分系统的相图及其应用」，第 285–313 页</summary>
+
+本节从完全互溶液体的分压关系建立泡点、露点和气液组成，再用式（5.24）的杠杆衡算连接相点与物系点，解释蒸馏和共沸。接着依互溶程度读双液相区及蒸汽蒸馏。固液部分从步冷曲线、溶解度测定转入低共熔、同成分及异成分熔化，再讨论水合物解离、完全与部分固溶体。区域熔炼以分凝系数比较固液溶质浓度，利用移动熔区迁移杂质。
+
+</details>

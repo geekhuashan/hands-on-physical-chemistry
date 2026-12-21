@@ -1,0 +1,33 @@
+扣完之后还能怎么抖？
+依次看四模
+灰圈标出等质量珠子的平衡位置。前两段中，两侧珠距先同增同减，再一增一减。后两段中，两端同向侧移，中珠反向补偿，两侧实际珠距始终相等。两种弯曲方向在空间中垂直，加上两种伸缩共四模。
+===画面===
+const a1 = sin(pi*clip(4*t))
+const a2 = sin(pi*clip(4*t-1))
+const a3 = sin(pi*clip(4*t-2))
+const a4 = sin(pi*clip(4*t-3))
+const step = 144
+const shift = 22
+dash(80,155,560,155,muted,1.4)
+line(268,179,372,131,muted,1.4,0.55)
+line(320,95,320,215,muted,1.4,0.55)
+mark(564,132,"x",muted)
+mark(390,113,"y",muted)
+mark(300,89,"z",muted)
+for(let i=0;i<3;i++){
+const side = i-1
+const bend = 3*abs(side)-2
+const x0 = 320+step*side
+const x = x0+shift*(side*a1+bend*(a2+0.85*a3))
+const y = 155-shift*bend*(0.4*a3+a4)
+const shade = a3>0.000001?aqua:a4>0.000001?violet:blue
+ring(x0,155,15,muted,1.5,0.75)
+if(hypot(x-x0,y-155)>3){
+arrow(x0,155,x,y,shade,2.5)
+}
+dot(x,y,11,shade)
+dot(x-3,y-3,3,faint,0.75)
+}
+const transverse = 3*shift*hypot(a3,a4)
+meter("左侧珠距",100*hypot(step+shift*(a1-3*a2),transverse)/step,1,"%",blue)
+meter("右侧珠距",100*hypot(step+shift*(a1+3*a2),transverse)/step,1,"%",blue)

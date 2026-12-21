@@ -1,0 +1,30 @@
+冰变小了，配方也变了吗？
+缩小冰片
+示意中，左边冰片缩到原来的四分之一，右边取自冰片的组成尺仍整段是蓝色，水的摩尔分数一直是1。液水和水蒸气的配方也同样填满，所以每相的C−1都是0，Nᵥ只数温度和压力两项。
+===画面===
+const remaining=1-0.75*t
+const w=124*remaining
+const x=207-w/2
+box(64,174,300,72,aqua,0.19)
+frame(64,58,300,188,muted,2,1,8)
+line(64,174,364,174,aqua,2)
+for(let i=0;i<12;i++){
+const px=88+22*i
+const py=86+16*(i-3*floor(i/3))
+dot(px,py,2.5,blue,0.52)
+}
+box(x,151,w,36,blue,0.23,4)
+frame(x,151,w,36,blue,2,1,4)
+line(x+3,159,x+w-3,159,blue,1,0.62)
+line(x+4,181,x+w-4,181,blue,1,0.42)
+dash(x+w+5,159,393,144,muted,1.5)
+arrow(393,144,417,144,muted,1.5)
+box(426,130,145,28,blue,0.72,3)
+frame(426,130,145,28,blue,2,1,3)
+line(426,169,426,177,muted,1.5)
+line(571,169,571,177,muted,1.5)
+line(426,173,571,173,muted,1.5)
+mark(426,204,"0",ink)
+mark(571,204,"1",ink)
+meter("剩余冰量",100*remaining,0,"%",blue)
+meter("变量数",2,0,"",blue)

@@ -1,0 +1,29 @@
+能量除以电荷，图上是哪一截？
+增加反应量
+把蓝色面积示意成能量，底边 C 代表两份电子的总电荷。反应量从半摩尔增到一摩尔，面积和底边都翻倍，高度 V 仍约为 0.01285 伏。这段高度就是每库仑分到的能量，也就是 RT 除以 2F。
+===画面===
+const amount = 0.5+0.5*t
+const energy = amount*8.314*298.15
+const charge = amount*2*96485
+const volts = energy/charge
+const w = 400*charge/(2*96485)
+const h = 110*volts/0.01285
+const x = 320-w/2
+const y = 208-h
+const mid = x+w/2
+const right = x+w
+box(x,y,w/2,h,blue,0.22)
+box(mid,y,w/2,h,blue,0.36)
+frame(x,y,w,h,blue,2)
+line(mid,y,mid,208,blue,2)
+mark(x+w/4,y+h/2,"J",blue)
+line(x,219,x,230,muted,2)
+line(right,219,right,230,muted,2)
+line(x,226,right,226,muted,2)
+mark(320,252,"C",ink)
+line(right+12,y,right+24,y,gold,2)
+line(right+12,208,right+24,208,gold,2)
+line(right+19,y,right+19,208,gold,2)
+mark(right+43,y+h/2,"V",gold)
+meter("对应能量",energy/1000,3,"kJ",blue)
+meter("转移电荷",charge/1000,2,"kC",gold)

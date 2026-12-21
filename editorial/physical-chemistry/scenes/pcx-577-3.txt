@@ -1,0 +1,32 @@
+平方项里的2从哪来？
+缩小压力差
+青色正方形边长为固定压力p。压力增加h时，两条红色长条各添面积ph，金色小方块添面积h²。把总增量除以h再乘以−b，压差越小，平方损失项的割线斜率越接近−2bp。
+===画面===
+const p=2
+const b=1
+const h=lerp(0.8,0.1,t)
+const side=70*p
+const strip=70*h
+const left=244
+const edge=left+side
+const top=239-side
+box(left,top,side,side,aqua,0.22)
+box(edge,top,strip,side,red,0.28)
+box(left,top-strip,side,strip,red,0.28)
+box(edge,top-strip,strip,strip,gold,0.8)
+frame(left,top-strip,side+strip,side+strip,ink,2)
+line(left,top,edge+strip,top,red,1.5)
+line(edge,top-strip,edge,239,red,1.5)
+for(let i=0;i<9;i++){
+line(left+(i+1)*14,top,left+(i+1)*14,239,aqua,1,0.35)
+line(left,top+(i+1)*14,edge,top+(i+1)*14,aqua,1,0.35)
+}
+arrow(190,top-strip/2,left-6,top-strip/2,red,2)
+arrow(493,top+side/2,edge+strip+6,top+side/2,red,2)
+dash(edge+strip,top-strip/2,493,top-strip/2,muted,1)
+mark(167,top-strip/2,"ph",red)
+mark(518,top+side/2,"ph",red)
+mark(518,top-strip/2,"h²",gold)
+mark(left+side/2,262,"p",ink)
+meter("压力差",h,2,"kPa",blue)
+meter("平方项斜率",-b*(2*p+h),2,"kPa⁻¹ s⁻¹",red)

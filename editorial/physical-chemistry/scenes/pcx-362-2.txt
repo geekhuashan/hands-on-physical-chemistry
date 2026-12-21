@@ -1,0 +1,37 @@
+补进来的盐够抵扣吗？
+继续通电
+每对青紫圆点代表左槽的0.10毫摩尔盐。金色镀层记录阴极取走的阳离子，青箭头指向左槽，表示补回其中四成。终点取走1.00毫摩尔，补回0.40毫摩尔，盐净少0.60毫摩尔。
+===画面===
+const ne=t
+const incoming=0.40*ne
+const delta=incoming-ne
+const w=46*ne
+box(64,107,512,148,aqua,0.09)
+line(64,107,576,107,aqua,2)
+line(64,90,64,255,muted,2)
+line(64,255,576,255,muted,2)
+line(576,255,576,90,muted,2)
+box(80,89,18,153,ink,0.9,2)
+if(ne>0){
+box(98,107,w,135,gold,0.75)
+line(98+w,108,98+w,242,gold,2)
+}
+box(388,88,14,54,muted,0.55,2)
+box(388,208,14,47,muted,0.55,2)
+dash(395,144,395,206,muted,1)
+arrow(515-65*t,155,383-18*t,155,aqua,3)
+arrow(365,193,420+90*t,193,violet,3)
+for(let i=0;i<50;i++){
+const col=i-10*floor(i/10)
+const x=164+20*col
+const y=126+25*floor(i/10)
+const missing=clip((i+1)-(50+10*delta))
+dot(x,y,3.5,aqua,1-0.88*missing)
+dot(x+7,y,3.5,violet,1-0.88*missing)
+ring(x+3.5,y,8,red,1,0.8*missing)
+}
+mark(112,62,"nₑ",gold)
+mark(477,130,"t₊",aqua)
+mark(315,273,"Δn",red)
+meter("补进阳离子",incoming,2,"mmol",aqua)
+meter("阳离子变化",delta,2,"mmol",red)

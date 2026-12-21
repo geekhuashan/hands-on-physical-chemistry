@@ -1,0 +1,37 @@
+切细时间，为什么算得更准？
+切细时间段
+蓝线给出原料的精确剩余浓度，金色台阶用每段起点的库存估算该段消耗。段内库存逐渐下降，沿用起点值会多扣。段长从2分钟缩到0.25分钟，右侧红线所示的第10分钟误差随之缩小。
+===画面===
+const h=lerp(2,0.25,t)
+const n=floor(10/h)
+const f=1-0.20*h
+const end=100*pow(f,n)*(1-0.20*(10-n*h))
+const exact=100*exp(-2)
+arrow(72,250,608,250,muted,2)
+arrow(72,250,72,32,muted,2)
+dash(72,55,582,55,faint,1)
+dash(327,55,327,250,faint,1)
+dash(582,55,582,250,faint,1)
+for(let i=0;i<50;i++){
+const a=i/5
+const b=(i+1)/5
+line(72+51*a,250-195*exp(-0.20*a),72+51*b,250-195*exp(-0.20*b),blue,3)
+}
+for(let i=0;i<40;i++){
+const a=i*h
+if(a<10){
+const b=min(a+h,10)
+const v=100*pow(f,i)
+const w=v*(1-0.20*(b-a))
+line(72+51*a,250-1.95*v,72+51*b,250-1.95*v,gold,2)
+line(72+51*b,250-1.95*v,72+51*b,250-1.95*w,gold,2)
+}
+}
+line(582,250-1.95*exact,601,250-1.95*exact,blue,1)
+line(582,250-1.95*end,601,250-1.95*end,gold,1)
+line(601,250-1.95*exact,601,250-1.95*end,red,2)
+dot(582,250-1.95*exact,3,blue)
+mark(101,31,"c_A",ink)
+mark(609,273,"t",ink)
+meter("每段时长",h,2,"min",gold)
+meter("末刻估算",end,1,"mmol/L",gold)

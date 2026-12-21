@@ -1,0 +1,33 @@
+磁矩前的负号翻转了什么？
+转动两张卡片
+两张卡片中，蓝箭头表示S_z，紫箭头表示μ_z，灰箭头指向正z。代入正半个ℏ，上下的ℏ约掉，负号让左卡的紫箭头指向反向。取g_s为2.00，两档的磁矩大小都等于一个μB。转动卡片时，这个对应关系始终成立。
+===画面===
+const deg=55*t
+const a=deg*pi/180
+const ux=sin(a)
+const uy=-cos(a)
+const vx=cos(a)
+const vy=sin(a)
+for(let i=0;i<2;i++){
+const x=192+248*i
+const y=150
+const s=1-2*i
+const ax=x-29*vx
+const ay=y-29*vy
+const bx=x+29*vx
+const by=y+29*vy
+line(ax-73*ux,ay-73*uy,ax+73*ux,ay+73*uy,muted,2)
+line(ax+73*ux,ay+73*uy,bx+73*ux,by+73*uy,muted,2)
+line(bx+73*ux,by+73*uy,bx-73*ux,by-73*uy,muted,2)
+line(bx-73*ux,by-73*uy,ax-73*ux,ay-73*uy,muted,2)
+dash(x-65*ux,y-65*uy,x+64*ux,y+64*uy,faint,1.5)
+arrow(x+73*ux,y+73*uy,x+95*ux,y+95*uy,muted,2)
+dot(x,y,6,ink)
+arrow(x-15*vx,y-15*vy,x-15*vx+48*s*ux,y-15*vy+48*s*uy,blue,4)
+arrow(x+15*vx,y+15*vy,x+15*vx-48*s*ux,y+15*vy-48*s*uy,violet,4)
+mark(x-54*vx,y-54*vy,"S_z",blue)
+mark(x+54*vx,y+54*vy,"μ_z",violet)
+}
+mark(320,54,"z",muted)
+meter("卡片转角",deg,0,"°",gold)
+meter("磁矩大小",2.00*0.5,2,"μB",violet)

@@ -1,0 +1,71 @@
+同样的孔壁能接住多少活性物？
+投料60微摩尔
+投料100微摩尔
+看孔壁|青绿颗粒沿着蓝色孔道逐渐落下，先看灰色空位如何被填入，再把每克面积乘上载体质量。|A=Sm_s=50\times2=100
+算容量|沿四排孔壁数满二十个位置，每点代表四微摩尔，右图蓝线在八十微摩尔处转为水平。|n_{\rm mono}=0.80\times100=80
+找富余|继续拖动看金点向右走，蓝线只累计单层量，超过容量后红线抬头，对应左侧出现的红色堆积。|n_{\rm crystal}\approx\max(0,n_{\rm add}-80)
+假设投入全部保留且优先填单层，载体为二克，孔壁和颗粒均为放大示意，每点代表四微摩尔，投一百时约二十微摩尔留成晶态。
+载体孔壁
+投料与分散
+逐渐加入活性物
+===画面===
+const u=ease(t,0,0.9), total=k===0?60:100, n=total*u, mono=min(n,80), excess=max(0,n-80);
+const gx=374, gy=250, scale=2.1, px=gx+scale*n, py=gy-scale*mono;
+box(38,64,246,202,blue,0.19,27);
+frame(38,64,246,202,muted,2,1,27);
+arc(68,94,19,pi,1.5*pi,aqua,2,0.5);
+arrow(92,26,127,56,aqua,3,0.8);
+dot(80,25,5,aqua,0.9);
+dot(65,33,4,aqua,0.6);
+dash(316,25,316,275,faint,1);
+for(let i=0;i<4;i++){
+const yy=79+45*i;
+box(55,yy,211,29,faint,0.52,12);
+line(66,yy+28,255,yy+28,blue,3,0.85);
+line(67,yy+4,254,yy+4,muted,1,0.4);
+}
+for(let i=0;i<20;i++){
+const row=floor(i/5), col=i-5*row, sx=78+39*col, sy=101+45*row;
+if(n<4*(i+1)){ring(sx,sy,6,muted,1.5,0.65);}
+}
+for(let i=0;i<20;i++){
+const row=floor(i/5), col=i-5*row, sx=78+39*col, sy=101+45*row, fill=clip((n-4*i)/4), travel=ease(fill,0,1);
+const dx=lerp(132,sx,travel), dy=lerp(47,sy,travel)-18*sin(pi*travel);
+if(fill>0){
+dot(dx,dy,5.5,aqua,min(1,fill*4));
+}
+}
+for(let i=0;i<5;i++){
+const fill=clip((excess-4*i)/4), travel=ease(fill,0,1), cx=210+12*(i-3*floor(i/3)), cy=58-11*floor(i/3);
+if(fill>0){
+dot(lerp(132,cx,travel),lerp(40,cy,travel)-16*sin(pi*travel),5.5,red,min(1,fill*4));
+}
+}
+for(let i=0;i<5;i++){
+const v=20*(i+1), xx=gx+scale*v, yy=gy-scale*v;
+line(xx,gy,xx,40,faint,1,0.6);
+line(gx,yy,584,yy,faint,1,0.6);
+}
+dash(gx,82,596,82,muted,1.5,0.7);
+arrow(gx,gy,605,gy,muted,2);
+arrow(gx,gy,gx,29,muted,2);
+mark(603,273,"n",ink);
+mark(357,30,"q",ink);
+for(let i=0;i<50;i++){
+const a=2*i, b=2*(i+1);
+line(gx+scale*a,gy-scale*min(a,80),gx+scale*b,gy-scale*min(b,80),blue,2,0.24);
+line(gx+scale*a,gy-scale*max(0,a-80),gx+scale*b,gy-scale*max(0,b-80),red,2,0.2);
+const c=min(a,n), d=min(b,n);
+if(d>c){
+line(gx+scale*c,gy-scale*min(c,80),gx+scale*d,gy-scale*min(d,80),aqua,3);
+line(gx+scale*c,gy-scale*max(0,c-80),gx+scale*d,gy-scale*max(0,d-80),red,3);
+}
+}
+dash(px,gy,px,py,gold,1.5,0.7);
+dash(gx,py,px,py,gold,1.5,0.5);
+ring(gx+scale*80,82,5,blue,2);
+ring(gx,gy,4,ink,1.5,0.8);
+dot(px,py,6,gold);
+dot(px,gy-scale*excess,4.5,red);
+meter("投入量",n,1,"μmol",aqua);
+meter("单层量",mono,1,"μmol",blue);

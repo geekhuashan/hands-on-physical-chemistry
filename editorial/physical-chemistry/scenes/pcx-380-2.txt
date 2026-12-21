@@ -1,0 +1,33 @@
+导电份额为何能估算解离？
+降低醋酸浓度
+示意中蓝、青绿离子沿金箭头反向移动，灰色双片保持完整。把贡献按每摩尔醋酸算，若每对离子的贡献已接近极限，约4.10%的醋酸拆开，就有约4.10%的极限贡献。于是Λₘ除以Λₘ∞便可估出α。
+===画面===
+const c=0.010/(1+9*t)
+const q=0.0000175/c
+const alpha=2*q/(sqrt(q*q+4*q)+q)
+const lambda=0.0391*alpha
+box(73,48,494,204,blue,0.07,10)
+frame(73,48,494,204,muted,1,0.7,10)
+box(91,60,13,180,ink,0.85,3)
+box(536,60,13,180,ink,0.85,3)
+line(91,150,64,150,ink,2)
+line(549,150,576,150,ink,2)
+mark(45,150,"−",ink)
+mark(595,150,"+",ink)
+for(let i=0;i<100;i++){
+const row=floor(i/10)
+const col=i-10*row
+const rank=37*i-100*floor(37*i/100)
+const split=clip(100*alpha-rank)
+const x=131+42*col
+const y=67+18.4*row
+oval(x,y,4.2,2.6,muted,0.55*(1-split))
+if(split>0){
+dot(x-4-4*split,y,2.6,blue,split)
+dot(x+4+4*split,y,2.6,aqua,split)
+arrow(x-11,y,x-18,y,gold,1.3,split)
+arrow(x+11,y,x+18,y,gold,1.3,split)
+}
+}
+meter("摩尔电导率",lambda,5,"S·m²/mol",blue)
+meter("极限份额",100*lambda/0.0391,2,"%",aqua)

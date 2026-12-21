@@ -1,0 +1,73 @@
+牛奶里的小颗粒十秒能偏多远？
+黏度1 mPa·s
+黏度2 mPa·s
+玻片下|沿着玻片放大视野里的蓝线看球粒怎样折返，底部金色线段量出它离起点的横向位移。|\Delta x=x-x_0
+水的阻力|液体分子的热撞击让球粒反复换向，同样粒径下黏度越大，阻力系数越大，扩散越慢。|D=\frac{k_BT}{6\pi\eta a}
+位移尺度|把许多球粒的横向位移平方后取平均再开根，右图金点越往右走，读数增长得越慢。|\sigma_x=\sqrt{2Dt}
+假设球粒半径为0.25微米且温度为298开尔文，左图轨迹为示意，黏度为1毫帕秒时，十秒的一维均方根位移约为4.18微米。
+盖玻片下的奶滴
+位移尺度曲线
+延长观察
+===画面===
+const eta=0.001*(1+k), a=0.25e-6, temp=298, drag=6*pi*eta*a, diff=1e12*1.380649e-23*temp/drag;
+const u=ease(t,0,0.95), tau=10*u, rms=sqrt(2*diff*tau), scale=13;
+const cx=151, cy=147, dx=rms*(0.76*sin(19*u)+0.38*sin(49*u)+0.28*u), dy=rms*(0.62*sin(25*u)-0.33*sin(55*u));
+const px=cx+scale*dx, py=cy+scale*dy;
+const gx=375, gy=246, gw=219, gh=176, rise=gh/4.5, qx=gx+gw*u, qy=gy-rise*rms;
+const other=diff*(k==0?0.5:2), oneX=gx+gw/10;
+box(0,0,640,300,faint);
+line(320,27,320,273,faint,1,0.65);
+box(24,76,262,142,blue,0.10,14);
+frame(24,76,262,142,muted,2,0.85,14);
+line(37,83,272,83,ink,1,0.28);
+line(37,211,272,211,blue,2,0.35);
+box(32,101,27,92,ink,0.12,4);
+oval(265,147,12,34,blue,0.26);
+frame(58,65,186,164,ink,1,0.42,7);
+dot(cx,cy,100,faint);
+ring(cx,cy,100,muted,2,0.9);
+ring(cx,cy,94,blue,1,0.36);
+arc(cx,cy,100,3.83,5.09,ink,3,0.66);
+arc(cx,cy,100,0.54,1.1,aqua,2,0.72);
+for(let i=0;i<23;i++){
+const ang=i*2.39996, rr=82*sqrt((i+1)/23), bx=cx+rr*cos(ang)+2*sin(35*u+i), by=cy+rr*sin(ang)+2*cos(29*u+i);
+dot(bx,by,1.5+(i%3)*0.55,aqua,0.18+(i%3)*0.1);
+}
+dash(cx,65,cx,222,muted,1,0.35);
+for(let i=0;i<80;i++){
+const s=min(u,i/80), v=min(u,(i+1)/80), rs=sqrt(20*diff*s)*scale, rv=sqrt(20*diff*v)*scale;
+const sx=cx+rs*(0.76*sin(19*s)+0.38*sin(49*s)+0.28*s), sy=cy+rs*(0.62*sin(25*s)-0.33*sin(55*s));
+const ex=cx+rv*(0.76*sin(19*v)+0.38*sin(49*v)+0.28*v), ey=cy+rv*(0.62*sin(25*v)-0.33*sin(55*v));
+if(v>s){line(sx,sy,ex,ey,blue,2,0.4+0.55*v);}
+}
+dash(px,py,px,222,gold,1,0.55);
+line(cx,222,px,222,gold,3,0.94);
+line(cx,218,cx,226,muted,1);
+line(px,218,px,226,gold,1);
+ring(cx,cy,5,ink,1,0.75);
+dot(px,py,11,gold,0.15);
+dot(px,py,5.5,gold);
+dot(px-1.5,py-1.5,1.8,ink,0.85);
+for(let i=0;i<4;i++){
+const yy=gy-(i+1)*rise;
+line(gx,yy,594,yy,faint,1,0.56);
+line(gx-4,yy,gx,yy,muted,1,0.8);
+}
+dash(oneX,gy,oneX,gy-rise*sqrt(2*diff),muted,1,0.75);
+for(let i=0;i<72;i++){
+const s=i/72, v=(i+1)/72, w=min(u,v);
+line(gx+gw*s,gy-rise*sqrt(20*other*s),gx+gw*v,gy-rise*sqrt(20*other*v),violet,1.5,0.47);
+line(gx+gw*s,gy-rise*sqrt(20*diff*s),gx+gw*v,gy-rise*sqrt(20*diff*v),blue,1.5,0.39);
+if(w>s){line(gx+gw*s,gy-rise*sqrt(20*diff*s),gx+gw*w,gy-rise*sqrt(20*diff*w),blue,3,1);}
+}
+arrow(gx,gy,606,gy,muted,1.6);
+arrow(gx,gy,gx,55,muted,1.6);
+mark(604,266,"t",ink);
+mark(363,37,"σₓ",ink);
+dot(oneX,gy-rise*sqrt(2*diff),3,aqua,0.95);
+dash(qx,gy,qx,qy,gold,1,0.65);
+dash(gx,qy,qx,qy,gold,1,0.65);
+dot(qx,qy,9,gold,0.18);
+dot(qx,qy,4.5,gold);
+meter("横向位移",dx,2,"μm",gold);
+meter("均方根",rms,2,"μm",blue);

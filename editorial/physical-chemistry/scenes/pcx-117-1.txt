@@ -1,0 +1,35 @@
+切线和曲线差多少？
+缩小转移量
+示意中，把横向的δξ从1毫摩尔缩到一半，蓝色切线给出的G′δξ也减半。青色竖段是二次修正，随δξ的平方缩到四分之一。红色剩余差距缩得更快，所以小步时前两项就能贴近曲线。
+===画面===
+const d=1-0.75*t
+const x=170+365*d
+const yL=160+48*d
+const yQ=yL-85*d*d
+const yG=yQ-20*d*d*d
+line(79,247,598,247,muted,1.5)
+line(89,251,89,36,muted,1.5)
+dash(89,160,570,160,faint,1.5)
+mark(62,43,"G",ink)
+mark(607,258,"ξ",ink)
+line(115,160+48*(115-170)/365,573,160+48*(573-170)/365,blue,2)
+for(let i=0;i<40;i++){
+const a=-0.15+1.25*i/40
+const b=-0.15+1.25*(i+1)/40
+line(170+365*a,160+48*a-85*a*a-20*a*a*a,170+365*b,160+48*b-85*b*b-20*b*b*b,ink,2.5)
+}
+dash(170,160,170,247,muted,1)
+dash(x,yL,x,247,muted,1)
+line(170,232,x,232,gold,2)
+line(170,228,170,236,gold,2)
+line(x,228,x,236,gold,2)
+mark((170+x)/2,273,"δξ",ink)
+line(x+16,160,x+16,yL,blue,3)
+line(x+16,yL,x+16,yQ,aqua,3)
+line(x+16,yQ,x+16,yG,red,3)
+line(x,yG,x+16,yG,red,1)
+dot(170,160,4,ink)
+dot(x,yL,3,blue)
+dot(x,yG,5,gold)
+meter("转移量",d,2,"mmol",blue)
+meter("二次修正",0.17*d*d,3,"J",aqua)

@@ -1,0 +1,79 @@
+凉水升温十度，轮子少做多少功？
+冷端300 K
+冷端310 K
+热进轮转|看上杯热量沿红管流入机器，轮轴带动砝码上升，先累计同一份吸热量再比较做功。|Q_h=320s
+熵流配平|右图蓝线与青线共享横向熵读数，同一竖线上两点的高度分别给出吸热和排热。|\frac{Q_c}{T_c}=\frac{Q_h}{320}=s
+余热做功|金色竖段随累计吸热伸长，它对应砝码得到的功，冷端调暖后末端间距与功都减半。|W=Q_h-Q_c=(320-T_c)s
+示意把许多可逆循环的热量连续累计，假设两端恒温，吸热达320焦耳时，冷端300开尔文对应做功20焦耳，砝码位移经放大。
+恒温热源与轮轴
+热量随熵累计
+逐渐运转热机
+===画面===
+const u=ease(t,0,0.9),tc=300+10*k,s=u,qh=320*s,qc=tc*s,w=qh-qc;
+const gx=370+224*s,hy=258-192*s,cy=258-0.6*tc*s,ang=8*pi*u,wy=233-2.5*w;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(42,37,110,48,red,0.15,6);
+box(45,52,104,30,red,0.65,3);
+frame(40,32,114,55,ink,2,1,5);
+line(45,52,149,52,red,2);
+line(50,40,64,40,muted,2);
+line(50,45,59,45,muted,2);
+box(42,222,110,48,aqua,0.15,6);
+box(45,237-5*k,104,30+5*k,aqua,0.65,3);
+frame(40,217,114,55,ink,2,1,5);
+line(45,237-5*k,149,237-5*k,aqua,2);
+line(50,225,64,225,muted,2);
+line(50,230,59,230,muted,2);
+line(96,88,96,120,red,8,0.35);
+line(96,181,96,215,aqua,8,0.35);
+arrow(96,94,96,115,red,3);
+arrow(96,187,96,210,aqua,3);
+box(64,121,66,60,blue,0.16,8);
+frame(64,121,66,60,blue,2,1,8);
+frame(77,131,26,39,muted,2,1,3);
+box(79,143+7*sin(ang),22,6,ink,1,2);
+line(103,146+7*sin(ang),158+13*cos(ang),151+13*sin(ang),gold,3);
+line(130,151,174,151,muted,5);
+ring(174,151,26,ink,3);
+ring(174,151,18,blue,2);
+dot(174,151,4,gold);
+for(let i=0;i<6;i++){
+const a=ang+i*pi/3;
+line(174,151,174+24*cos(a),151+24*sin(a),blue,2);
+}
+line(201,151,244,151,muted,2);
+ring(244,151,9,ink,2);
+line(253,151,253,wy,gold,2);
+box(240,wy,26,20,gold,1,3);
+dash(234,253,274,253,muted,1);
+arrow(278,250,278,wy+10,gold,2,0.3+0.7*u);
+for(let i=0;i<3;i++){
+const p=(u*4+i/3)-floor(u*4+i/3);
+dot(96,93+22*p,3,red,0.75);
+dot(96,188+22*p,3,aqua,0.75);
+}
+for(let i=0;i<4;i++){
+const xx=370+56*i;
+line(xx,48,xx,258,faint,1,0.5);
+}
+for(let i=0;i<4;i++){
+const yy=78+60*i;
+line(370,yy,602,yy,faint,1,0.5);
+}
+arrow(370,258,608,258,muted,2);
+arrow(370,258,370,35,muted,2);
+mark(607,278,"S",ink);
+mark(357,30,"Q",ink);
+line(370,258,594,66,blue,2,0.35);
+line(370,258,594,258-0.6*tc,aqua,2,0.35);
+line(370,258,gx,hy,blue,4);
+line(370,258,gx,cy,aqua,4);
+dash(gx,258,gx,hy,muted,1);
+dash(370,hy,gx,hy,blue,1,0.6);
+dash(370,cy,gx,cy,aqua,1,0.6);
+line(gx,hy,gx,cy,gold,5);
+dot(gx,hy,5,blue);
+dot(gx,cy,4,aqua);
+meter("累计吸热",qh,0,"J",blue);
+meter("累计做功",w,1,"J",gold);

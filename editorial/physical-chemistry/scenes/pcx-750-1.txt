@@ -1,0 +1,30 @@
+加水后，两笔电荷会变吗？
+加水稀释
+示意中只加水，蓝色液面从2毫升升到3毫升，两色液滴摊得更开。每毫升的滴数n变少，但乘回总体积V，还是原来的滴数。再乘每滴的电荷大小Ze，琥珀色记正，青绿色记负。
+===画面===
+const V=2+t
+const n=10/V
+const h=95+46*t
+const y=242-h
+box(156,y,328,h,blue,0.13)
+line(156,y,484,y,blue,3)
+line(156,69,156,242,muted,3)
+line(484,69,484,242,muted,3)
+line(156,242,484,242,muted,3)
+dash(126,147,151,147,faint,2)
+dash(126,101,151,101,faint,2)
+arrow(113,239,113,y,blue,2)
+mark(83,201,"V",blue)
+for(let i=0;i<6;i++){
+const x=192+51*i
+const a=y+h*(0.24+0.12*(i%2))
+const b=y+h*(0.67+0.12*(i%2))
+dot(x,a,12,gold,0.34)
+ring(x,a,12,gold,2)
+dot(x,b,12,aqua,0.32)
+ring(x,b,12,aqua,2)
+}
+mark(536,y+h*0.30,"Q₊",gold)
+mark(536,y+h*0.73,"Q₋",aqua)
+meter("总体积",V,2,"mL",blue)
+meter("各滴数密度",n,2,"10⁹ 颗/mL",aqua)

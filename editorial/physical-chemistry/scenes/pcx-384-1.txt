@@ -1,0 +1,30 @@
+银和氯怎样一对一沉下去？
+增加送入银量
+蓝点代表氯，紫点代表银。每点代表零点一毫摩尔，渐亮或渐隐表示不足一整点的量。蓝紫成对下沉表示生成氯化银，青色硝酸根和金色钾离子留在水中。
+===画面===
+const x=0.100+0.800*t;
+box(55,65,530,170,aqua,0.06,8)
+line(55,45,55,245,ink,3)
+line(55,245,585,245,ink,3)
+line(585,245,585,45,ink,3)
+line(55,65,585,65,aqua,2)
+for(let i=0;i<10;i++){
+const f=clip(10*x-i);
+const px=92+50*i;
+const py=118+105*f;
+dot(px,118,7,blue,1-f)
+dot(px-5,py,7,blue,f)
+dot(px+5,py,7,violet,f)
+ring(px,py,13,muted,1,f)
+dot(px+24,168,6,aqua,f)
+dot(px-24,195,6,gold)
+}
+arrow(320,80,320,105,violet,3)
+arrow(320,183,320,210,muted,2)
+mark(105,32,"Cl⁻",blue)
+mark(245,32,"Ag⁺",violet)
+mark(425,32,"NO₃",aqua)
+mark(548,275,"K⁺",gold)
+mark(320,275,"↓",muted)
+meter("累计加银",x,3,"mmol",violet)
+meter("剩余氯",1-x,3,"mmol",blue)

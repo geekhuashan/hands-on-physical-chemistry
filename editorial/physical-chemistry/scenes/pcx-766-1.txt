@@ -1,0 +1,37 @@
+一千段能分出几个链头？
+增加每链段数
+蓝珠示意固定一千段里的百段，金珠是每串第一段。每行十段，把相邻的行接成一串，每链段数 m 就变大。十行全接起来，图里十个链头只剩一个，整盘的链数 Nₚ 也从一百降到十。
+===画面===
+const rows = t < 0.25 ? 1 : t < 0.5 ? 2 : t < 0.75 ? 5 : 10
+const m = 10 * rows
+const count = 1000 / m
+const dx = 49 - 5 * t
+const dy = 18 + 5 * t
+const left = 320 - 4.5 * dx
+const top = 150 - 4.5 * dy
+for(let i=0;i<100;i++){
+const row = floor(i / 10)
+const col = i - 10 * row
+const even = row - 2 * floor(row / 2) == 0
+const x = left + dx * (even ? col : 9 - col)
+const y = top + dy * row
+if(col < 9){
+line(x,y,x+(even ? dx : -dx),y,blue,3,0.65)
+}
+if(col == 9 && row < 9 && row+1 != rows*floor((row+1)/rows)){
+line(x,y,x,y+dy,blue,3,0.65)
+}
+}
+for(let i=0;i<100;i++){
+const row = floor(i / 10)
+const col = i - 10 * row
+const even = row - 2 * floor(row / 2) == 0
+const x = left + dx * (even ? col : 9 - col)
+const y = top + dy * row
+const head = col == 0 && row == rows * floor(row / rows)
+dot(x,y,head ? 7 : 5,head ? gold : blue)
+}
+mark(320,31,"m",ink)
+mark(573,151,"Nₚ",ink)
+meter("每链段数",m,0,"段",blue)
+meter("整盘链数",count,0,"条",gold)

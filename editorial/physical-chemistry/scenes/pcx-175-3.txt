@@ -1,0 +1,37 @@
+为什么弯曲的对数能当直线？
+增加溶质比例
+横轴表示溶质与水的摩尔数之比。蓝线给出水摩尔分数的自然对数，灰线是它在零点的切线。溶质比例增加时，蓝点仍略高于切线，右侧把两者的竖向差距放大八十倍。
+===画面===
+const z=0.002+0.018*t;
+const exact=-log(1+z);
+const approx=-z;
+const X=100+18000*z;
+const Y=65-8000*exact;
+const Yline=65-8000*approx;
+line(80,65,530,65,muted,2);
+line(100,45,100,255,muted,2);
+mark(553,65,"z",muted);
+mark(58,37,"lnx",blue);
+dash(100,225,500,225,faint,1);
+dash(460,65,460,245,faint,1);
+for(let i=0;i<60;i++){
+const a=0.022*i/60;
+const b=0.022*(i+1)/60;
+line(100+18000*a,65+8000*log(1+a),100+18000*b,65+8000*log(1+b),blue,3);
+}
+line(100,65,496,241,muted,2);
+dash(X,65,X,Yline,faint,1);
+dot(X,Y,5,blue);
+ring(X,Yline,8,red,2);
+const gap=80*(exact-approx);
+const insetY=225-8000*gap;
+line(550,90,550,230,muted,2);
+dash(550,225,594,225,faint,1);
+dash(550,insetY,572,insetY,faint,1);
+dot(550,225,5,muted);
+dot(572,insetY,5,blue);
+line(594,225,594,insetY,red,2);
+mark(548,267,"×80",red);
+mark(488,101,"−z",muted);
+meter("摩尔数比",z,3,"1",gold);
+meter("自然对数",exact,5,"1",blue);

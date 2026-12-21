@@ -1,0 +1,42 @@
+压强条切窄有啥用？
+切细压强条
+蓝条按右端的偏摩尔体积取高，叠上红带就得到按左端取高的长方形。体积随压力微降，左端面积和偏大。压强条越细，红带总面积越小，面积和越接近补回化学势亏差所需的每摩尔６２．７焦耳。
+===画面===
+const energy=-8.314*298*log(0.975)
+const volume=18.0*pow(10,-6)
+const pressure=energy/volume
+const count=4+28*t
+const step=1/count
+const whole=floor(count)
+const tail=max(0,1-whole*step)
+const excess=0.05*(whole*step*step+tail*tail)
+const base=239
+const start=95
+const span=461
+const height=145
+arrow(78,239,604,239,muted,2)
+arrow(78,239,78,39,muted,2)
+dash(79,94,556,94,faint,1)
+dash(556,76,556,239,muted,1)
+mark(42,55,"V̄Ａ",ink)
+mark(605,264,"p",ink)
+mark(95,264,"p",muted)
+mark(554,264,"p+Π",ink)
+for(let i=0;i<32;i++){
+const left=i*step
+const right=min(1,(i+1)*step)
+if(right>left){
+const x=start+span*left
+const w=span*(right-left)
+const top=height*(1.05-0.1*left)
+const bottom=height*(1.05-0.1*right)
+box(x,base-bottom,w,bottom,blue,0.17)
+frame(x,base-bottom,w,bottom,blue,1,0.65)
+box(x,base-top,w,top-bottom,red,0.75)
+}
+}
+line(start,base-height*1.05,start+span,base-height*0.95,ink,2)
+line(start,74,start+span*step,74,blue,2)
+mark(start+span*step/2,53,"dp",blue)
+meter("首条宽度",pressure*step/1000000,3,"MPa",blue)
+meter("面积和",energy*(1+excess),2,"J/mol",gold)

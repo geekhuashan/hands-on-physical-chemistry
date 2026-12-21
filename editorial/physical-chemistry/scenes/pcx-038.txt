@@ -1,0 +1,71 @@
+套上杯套，咖啡多久降到40 ℃？
+无杯套
+加隔热杯套
+同温开场|看带盖杯里的探针，两种状态都从八十度起步，右图灰蓝虚线标出共同的室温。|T_0-T_a=80-20
+热向外流|杯外金箭头随散热减弱而缩短，右图金点沿曲线下移，切线也逐渐变平。|C\frac{dT}{dt}=-K(T-T_a)
+等到四十|沿四十度的青绿横线找到亮色曲线交点，再向下投到时间轴，就能比较两次等待。|T-T_a=60e^{-t/\tau},\quad t_{40}=\tau\ln3
+假设咖啡与杯子同温且总热容恒定，室温为二十度，杯套使散热系数减半，等二十分钟时有套杯仍约五十六点四度。
+带盖咖啡杯
+温度随时间
+延长静置时间
+===画面===
+const minutes=48*t, tau=k===0?20:40, otherTau=60-tau, excess=60*exp(-minutes/tau), temp=20+excess, power=(14/tau)*excess;
+const x0=383, y0=244, dx=4.55, dy=3.22, x=x0+dx*minutes, y=y0-dy*excess, goalY=y0-20*dy, goalX=x0+dx*tau*log(3), twentyX=x0+20*dx;
+const hot=excess/60, arrowLen=9+31*power/42, tipX=162, tipY=168, slope=dy*excess/(dx*tau), tangentL=min(15,x-x0), tangentR=min(15,610-x);
+dash(321,37,321,263,faint,1,0.65);
+oval(149,253,106,10,muted,0.21);
+line(35,247,275,247,muted,1,0.6);
+box(81,93,136,145,faint,0.31,17);
+box(88,123,122,107,gold,0.24,12);
+box(88,123,122,107,gold,0.24*hot,12);
+oval(149,125,61,9,gold,0.39+0.30*hot);
+arc(149,122,58,0.09,3.05,gold,1.5,0.75);
+frame(81,93,136,145,blue,2,0.9,17);
+line(88,104,88,221,muted,1,0.65);
+line(210,104,210,221,muted,1,0.65);
+if (k===1) {
+box(76,146,146,66,violet,0.29,8);
+frame(76,146,146,66,violet,2,0.95,8);
+for(let i=0;i<8;i++){
+const yy=153+7*i;
+line(78,yy+4,86,yy,violet,1.5,0.85);
+line(212,yy+4,220,yy,violet,1.5,0.85);
+}
+}
+box(73,83,152,15,blue,0.76,6);
+box(87,74,124,12,blue,0.5,5);
+line(82,91,217,91,ink,1,0.57);
+line(111,77,121,77,muted,3,1);
+line(tipX,57,tipX,tipY,ink,2,0.93);
+box(153,47,18,20,blue,1,5);
+ring(tipX,tipY,7,gold,1.5,0.75);
+dot(tipX,tipY,3,gold);
+arrow(73,162,73-arrowLen,162,gold,2,0.46+0.49*hot);
+arrow(225,162,225+arrowLen,162,gold,2,0.46+0.49*hot);
+arrow(73,192,73-arrowLen,192,gold,2,0.46+0.49*hot);
+arrow(225,192,225+arrowLen,192,gold,2,0.46+0.49*hot);
+dash(x0,y0,610,y0,muted,1,0.8);
+dash(x0,goalY,606,goalY,aqua,1.4,0.7);
+dash(twentyX,51,twentyX,258,faint,1,0.95);
+arrow(x0,259,611,259,muted,1.5);
+arrow(x0,259,x0,32,muted,1.5);
+mark(363,36,"T",muted);
+mark(611,276,"t",muted);
+for(let i=0;i<48;i++){
+const a=i, b=i+1, xa=x0+dx*a, xb=x0+dx*b;
+line(xa,y0-60*dy*exp(-a/otherTau),xb,y0-60*dy*exp(-b/otherTau),violet,1.6,0.53);
+line(xa,y0-60*dy*exp(-a/tau),xb,y0-60*dy*exp(-b/tau),blue,2,0.62);
+const pa=a*t, pb=b*t;
+line(x0+dx*pa,y0-60*dy*exp(-pa/tau),x0+dx*pb,y0-60*dy*exp(-pb/tau),blue,3,1);
+}
+dash(goalX,goalY,goalX,258,aqua,1.3,0.85);
+ring(goalX,goalY,4,aqua,1.5);
+dot(twentyX,y0-60*dy*exp(-20/tau),3,blue);
+dot(twentyX,y0-60*dy*exp(-20/otherTau),3,violet);
+ring(x0,y0-60*dy,4,ink,1.4,0.83);
+dash(x0,y,x,y,gold,1,0.44);
+dash(x,y,x,258,gold,1,0.53);
+line(x-tangentL,y-slope*tangentL,x+tangentR,y+slope*tangentR,gold,1.5,0.9);
+dot(x,y,5,gold);
+meter("咖啡温度",temp,1,"°C",blue);
+meter("静置时间",minutes,1,"min",blue);

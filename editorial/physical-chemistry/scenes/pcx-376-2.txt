@@ -1,0 +1,31 @@
+三维的增长量怎么加起来？
+推进观察时间
+平均等待固定为1.5皮秒。竖直彩尺的三段分别表示三个方向的均方位移，每段高2Dt。观察到15皮秒时，每段是0.30平方纳米，三段加起来，金点就读到0.90平方纳米。
+===画面===
+const time=5+25*t
+const component=0.02*time
+const total=3*component
+const x=105+15*time
+const y=238-100*total
+const middle=238-100*component
+const upper=238-200*component
+arrow(105,238,591,238,muted,2)
+arrow(105,238,105,29,muted,2)
+dash(105,178,555,178,faint,1)
+dash(105,118,555,118,faint,1)
+dash(105,58,555,58,faint,1)
+line(105,238,555,58,blue,3)
+line(105,238,555,178,aqua,2)
+dash(107,y,x,y,muted,1)
+dash(x,y,x,238,muted,1)
+line(x,238,x,middle,aqua,6)
+line(x,middle,x,upper,violet,6)
+line(x,upper,x,y,blue,6)
+dot(x,middle,3,ink)
+dot(x,upper,3,ink)
+dot(x,y,6,gold)
+mark(574,263,"t",muted)
+mark(60,47,"均方",muted)
+mark(575,168,"2Dt",aqua)
+meter("单轴均方",component,2,"nm²",aqua)
+meter("总均方位移",total,2,"nm²",blue)

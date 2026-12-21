@@ -1,0 +1,39 @@
+五厘米怎么变成十毫升？
+推入活塞
+把截面积为2平方厘米的活塞面画成蓝色。向左推进到2.5厘米时，金色扫过层已有5毫升。推满5厘米，面积乘厚度就是10毫升。气体少掉这块空间，所以 ΔV 写成−10毫升。
+===画面===
+const travel = 5*t
+const start = 445
+const front = start-40*travel
+const top = 106
+const depth = 56.6
+const bottom = top+depth
+const shift = 38
+const lift = 25
+box(107,top,front-107,depth,aqua,0.15)
+box(front,top,start-front,depth,gold,0.42)
+line(107,top,516,top,ink,2)
+line(107,bottom,516,bottom,ink,2)
+line(107,top,107,bottom,ink,2)
+line(107,top,107+shift,top-lift,muted,2)
+line(107+shift,top-lift,516+shift,top-lift,muted,2)
+dash(start,top,start,bottom,muted,2)
+dash(start,top,start+shift,top-lift,muted,2)
+dash(start+shift,top-lift,start+shift,bottom-lift,muted,2)
+line(front+shift,top-lift,start+shift,top-lift,gold,4)
+line(front+shift,bottom-lift,start+shift,bottom-lift,gold,2)
+box(front+19,129,520-front,12,muted,0.54,3)
+for(let i=0;i<13;i++){
+const fraction = i/12
+line(front+shift*fraction,top-lift*fraction,front+shift*fraction,bottom-lift*fraction,blue,4)
+}
+line(front,top,front+shift,top-lift,ink,2)
+line(front,bottom,front+shift,bottom-lift,ink,2)
+mark(front+19,53,"A",ink)
+dash(front,bottom+8,front,228,muted,1)
+dash(start,bottom+8,start,228,muted,1)
+line(front,221,start,221,gold,3)
+dot(front,221,4,gold)
+mark((front+start)/2,252,"Δx",ink)
+meter("内移距离",travel,2,"cm",blue)
+meter("体积变化",-2*travel,1,"mL",gold)

@@ -1,0 +1,32 @@
+两份一半怎么加成ln2？
+拼满两半
+示意图里，蓝、青两块各宽½，等高都取−ln½，也就是ln2。拖动时，两块从中线向外铺开。铺满后，每块面积都是½乘ln2，拼在一起宽度正好为1，所以总面积就是S除以k_B得到的ln2。
+===画面===
+const h = 150
+const w = 230
+const a = 0.15 + 0.85*t
+const s = w*a
+const l = 320-s
+const y = 83
+const b = y+h
+box(l,y,s,h,blue,0.24)
+box(320,y,s,h,aqua,0.28)
+frame(90,y,460,h,muted,2)
+dash(90,158,550,158,faint,1)
+line(l,y,l,b,blue,3)
+line(320+s,y,320+s,b,aqua,3)
+line(l,y,320,y,blue,3)
+line(320,y,320+s,y,aqua,3)
+line(320,y,320,b,ink,2)
+line(90,253,550,253,muted,1)
+line(90,247,90,259,muted,1)
+line(320,247,320,259,muted,1)
+line(550,247,550,259,muted,1)
+line(66,y,66,b,muted,1)
+line(61,y,71,y,muted,1)
+line(61,b,71,b,muted,1)
+mark(53,56,"ln2",ink)
+mark(205,274,"½",blue)
+mark(435,274,"½",aqua)
+meter("覆盖权重",a,2,"1",blue)
+meter("已拼面积",a*log(2),3,"1",aqua)

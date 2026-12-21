@@ -1,0 +1,34 @@
+单桥变弱，整片怎么反而更强？
+缩薄传力层
+灰框表示固定面积的截面，金线标出随半径缩小的传力层厚度。青桥按整行整列显示，读数按连续模型计算。半径减半时，每平方米的桥数增至四倍，单桥拉力减半，屈服应力因此翻倍。
+===画面===
+const a=20-10*t;
+const q=20/a;
+const stepX=64/q;
+const stepY=48/q;
+const depth=44/q;
+const radius=10/q;
+const cols=floor(6*q);
+const rows=floor(3*q);
+frame(110,65,420,170,faint,1);
+frame(110-depth/2,65+depth/2,420,170,muted,1);
+line(110-depth/2,65+depth/2,110+depth/2,65-depth/2,muted,2);
+line(530-depth/2,235+depth/2,530+depth/2,235-depth/2,muted,2);
+for(let i=0;i<72;i++){
+const col=i%12;
+const row=floor(i/12);
+if(col<cols&&row<rows){
+const x=320+(col+0.5-cols/2)*stepX;
+const y=150+(row+0.5-rows/2)*stepY;
+dot(x-depth/2,y+depth/2,radius,gold,0.35);
+line(x-depth/2,y+depth/2,x+depth/2,y-depth/2,aqua,3);
+dot(x+depth/2,y-depth/2,radius,gold,0.8);
+}
+}
+frame(110+depth/2,65-depth/2,420,170,ink,2);
+line(75-depth/2,150+depth/2,75+depth/2,150-depth/2,gold,3);
+line(69-depth/2,146+depth/2,81-depth/2,154+depth/2,gold,2);
+line(69+depth/2,146-depth/2,81+depth/2,154-depth/2,gold,2);
+mark(35,150,"a",gold);
+meter("面桥数倍数",q*q,2,"倍",aqua);
+meter("门槛倍数",q,2,"倍",gold);

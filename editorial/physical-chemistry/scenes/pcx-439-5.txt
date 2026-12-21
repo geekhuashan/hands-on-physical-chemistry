@@ -1,0 +1,28 @@
+电压式里的二从哪来？
+切换假设样品
+上排把lnQ拆成两段，每段ℓ都是平均活度的自然对数。它们在本例中为负，所以向左。乘上负的换算系数后，两段都向右，从E°出发到达约零点三五伏。
+===画面===
+const S=0.05138
+const E=0.3522-0.005*t
+const l=(0.2224-E)/S
+const d=-l*45
+const x=320
+dash(x,54,x,246,muted,1,0.58)
+line(70,106,572,106,faint,2)
+line(70,196,572,196,faint,2)
+dash(x-2*d,106,x+2*d,196,muted,1,0.34)
+dash(x-d,106,x+d,196,muted,1,0.34)
+arrow(x,106,x-d,106,blue,4)
+arrow(x-d,106,x-2*d,106,aqua,4)
+arrow(x,196,x+d,196,blue,4)
+arrow(x+d,196,x+2*d,196,aqua,4)
+dot(x,106,5,ink)
+dot(x,196,5,ink)
+dot(x+2*d,196,6,gold)
+mark(x,76,"0",muted)
+mark(x-2*d,73,"lnQ",ink)
+mark(x-d/2,76,"ℓ",blue)
+mark(x,228,"E°",ink)
+mark(x+2*d,228,"E",gold)
+meter("对数单段",l,3,"1",blue)
+meter("电动势",E,4,"V",gold)

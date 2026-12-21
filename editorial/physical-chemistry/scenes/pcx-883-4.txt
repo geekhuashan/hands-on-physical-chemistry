@@ -1,0 +1,32 @@
+势垒是哪两点的高度差？
+从谷底爬坡
+势垒取12。金点从60°的谷底爬到0°的峰顶，金线就从谷底的虚线量到峰顶的虚线。走到30°时，已升高6，离峰顶还差6。两段合起来才是峰顶能量减谷底能量，也就是整段势垒V₃。
+===画面===
+const phi=(1-t)*pi/3
+const v=6*(1+cos(3*phi))
+const x=125+330*(1-t)
+const y=230-15*v
+arrow(96,248,490,248,muted,2)
+arrow(96,248,96,34,muted,2)
+dash(96,230,550,230,muted,1)
+dash(96,50,550,50,muted,1)
+for(let i=0;i<60;i++){
+const a=pi*i/180
+const b=pi*(i+1)/180
+line(125+5.5*i,230-90*(1+cos(3*a)),125+5.5*(i+1),230-90*(1+cos(3*b)),blue,3)
+}
+dash(x,y,536,y,gold,2)
+line(536,50,536,y,muted,3)
+line(536,y,536,230,gold,5)
+line(526,50,546,50,ink,2)
+line(526,230,546,230,ink,2)
+dot(125,50,5,blue)
+dot(455,230,5,blue)
+dot(x,y,7,gold)
+mark(72,32,"V",muted)
+mark(490,269,"φ",muted)
+mark(125,269,"0",muted)
+mark(455,269,"π/3",muted)
+mark(574,140,"V₃",ink)
+meter("已升能量",v,1,"kJ/mol",gold)
+meter("距峰顶差",12-v,1,"kJ/mol",muted)

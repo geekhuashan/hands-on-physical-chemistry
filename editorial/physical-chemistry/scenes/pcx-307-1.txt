@@ -1,0 +1,27 @@
+整枚硬币怎么平均出半枚？
+增减硬币总数
+公平抛掷时，每个蓝色半圆代表一枚硬币跨许多轮平均贡献的半枚，也就是p。把25个半圆的贡献加起来，Np就是12.5枚。灰圈仍代表整枚硬币，每一轮只会记一枚或零枚正面。
+===画面===
+const n = 25 + floor(75 * t)
+const cols = ceil(n / 5)
+const left = 320 - (cols - 1) * 28 / 2
+const right = left + (cols - 1) * 28
+line(left - 10, 57, right + 10, 57, muted, 1)
+line(left - 10, 57, left - 10, 66, muted, 1)
+line(right + 10, 57, right + 10, 66, muted, 1)
+mark(320, 36, "N", ink)
+for(let i=0;i<100;i++){
+if(i<n){
+const col = floor(i / 5)
+const row = i - 5 * col
+const x = left + 28 * col
+const y = 86 + 37 * row
+oval(x, y + 2, 10, 11, muted, 0.2)
+dot(x, y, 10, faint)
+arc(x, y, 4, pi / 2, 3 * pi / 2, blue, 8)
+line(x, y - 8, x, y + 8, blue, 1)
+ring(x, y, 10, muted, 1)
+}
+}
+meter("硬币总数",n,0,"枚",ink)
+meter("平均正面数",n / 2,1,"枚",blue)

@@ -1,0 +1,64 @@
+氢原子多落一截，光会更红吗？
+第三层到第二层
+第四层到第二层
+排能级|把灰色横线当作脱离原子的零点，蓝线在它下方，层数越高就越贴近零点。|E_n=-hcR_\mu/n^2
+量落差|看左侧金色竖线从上层指向第二层，两条蓝线的间距就是单个光子带走的能量。|h\nu=E_{n_i}-E_2
+读波长|用光速除以频率，右侧从起点描到同相位处就是一波长，能级落差越大，彩波越短。|\lambda=\frac{1}{R_\mu(1/4-1/n_i^2)}
+假设普通氢的真空跃迁，左侧亮度示意原子群布居，右侧放慢描出一个周期，红波终点走过约656纳米。
+氢原子能级
+真空光波
+推进发光过程
+===画面===
+const upperN=k===0?3:4, waveColor=k===0?red:aqua;
+const rydberg=1.0968e7, gap=0.25-1/(upperN*upperN), wavelength=1e9/(rydberg*gap);
+const progress=ease(t,0,0.94), zeroY=58, energyScale=688;
+const secondY=zeroY+energyScale/4, thirdY=zeroY+energyScale/9, fourthY=zeroY+energyScale/16;
+const upperY=k===0?thirdY:fourthY, otherY=k===0?fourthY:thirdY;
+const leftEnd=206, gapX=235, dashStart=84;
+const waveStart=373, midY=150, amplitude=42, nmScale=0.331;
+const waveWidth=wavelength*nmScale, drawnWidth=waveWidth*progress, frontX=waveStart+drawnWidth;
+const frontY=midY-amplitude*sin(2*pi*progress);
+box(47,36,210,219,faint,0.12,16);
+frame(47,36,210,219,faint,1,15);
+arrow(66,240,66,47,muted,1.5);
+mark(32,48,"E",ink);
+dash(dashStart,zeroY,gapX,zeroY,muted,1.4,0.8);
+line(dashStart,otherY,leftEnd,otherY,blue,1.5,0.27);
+box(dashStart,upperY-3,leftEnd-dashStart,6,blue,0.85,3);
+box(dashStart,secondY-3,leftEnd-dashStart,6,blue,0.85,3);
+dash(leftEnd+5,upperY,gapX+9,upperY,muted,1.2,0.6);
+dash(leftEnd+5,secondY,gapX+9,secondY,muted,1.2,0.6);
+arrow(gapX,upperY+5,gapX,secondY-5,gold,2.4,0.9);
+const populationX=144, upperGlow=sqrt(1-progress), lowerGlow=sqrt(progress);
+ring(populationX,upperY,12,muted,1,0.48);
+ring(populationX,secondY,12,muted,1,0.48);
+dot(populationX,upperY,11*upperGlow+0.1,gold,0.24*upperGlow);
+dot(populationX,upperY,7*upperGlow+0.1,gold,upperGlow);
+dot(populationX,secondY,11*lowerGlow+0.1,aqua,0.24*lowerGlow);
+dot(populationX,secondY,7*lowerGlow+0.1,aqua,lowerGlow);
+box(351,55,267,200,faint,0.11,16);
+frame(351,55,267,200,faint,1,15);
+dash(waveStart,midY-amplitude,601,midY-amplitude,faint,1,0.55);
+dash(waveStart,midY+amplitude,601,midY+amplitude,faint,1,0.55);
+arrow(waveStart,midY,602,midY,muted,1.4);
+mark(600,174,"x",ink);
+dash(waveStart,midY-65,waveStart,224,muted,1.2,0.65);
+dash(waveStart+waveWidth,midY-65,waveStart+waveWidth,224,muted,1.2,0.65);
+ring(waveStart+waveWidth,midY,4,waveColor,1.5,0.65);
+for(let i=0;i<56;i++){
+const phase0=progress*i/56, phase1=progress*(i+1)/56;
+const x0=waveStart+waveWidth*phase0, x1=waveStart+waveWidth*phase1;
+const y0=midY-amplitude*sin(2*pi*phase0), y1=midY-amplitude*sin(2*pi*phase1);
+line(x0,y0,x1,y1,waveColor,7,0.13);
+line(x0,y0,x1,y1,waveColor,2.8,0.96);
+}
+dash(frontX,frontY,frontX,225,gold,1.2,0.55);
+line(waveStart,225,waveStart+waveWidth,225,muted,1.3,0.65);
+line(waveStart,219,waveStart,231,muted,1.3);
+line(waveStart+waveWidth,219,waveStart+waveWidth,231,muted,1.3);
+line(waveStart,225,frontX,225,gold,2.6);
+dot(frontX,225,2.8,gold);
+dot(waveStart,midY,3.3,ink,0.85);
+dot(frontX,frontY,5.3,gold);
+meter("上层占比",100*(1-progress),1,"%",blue);
+meter("描过距离",wavelength*progress,1,"nm",waveColor);

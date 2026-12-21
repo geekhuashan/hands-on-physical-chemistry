@@ -1,0 +1,31 @@
+一降一升，怎么算出正值？
+增大电势差
+红箭头从灰虚线向下走Fφ₂°，对应白层还原。蓝箭头从低处向上走Fφ₁°，对应亮银氧化。模型中固定φ₂°，电势差从0.5773伏增大到0.6365伏，金箭头标出的净上升也随之增大。
+===画面===
+const f=96485
+const v2=0.2223
+const dv=lerp(0.5773,0.6365,t)
+const v1=v2+dv
+const scale=0.0019
+const base=179
+const low=base+scale*f*v2
+const high=low-scale*f*v1
+dash(54,base,565,base,muted,1.5)
+line(64,base,142,base,ink,4)
+line(142,base,142,low,red,2,0.45)
+line(142,low,317,low,ink,4)
+line(317,low,317,high,blue,2,0.45)
+line(317,high,574,high,ink,4)
+dash(142,low,317,low,muted,1)
+dash(447,high,573,high,muted,1)
+arrow(176,base,176,low,red,4)
+arrow(350,low,350,high,blue,4)
+arrow(525,base,525,high,gold,4)
+dot(142,base,5,red)
+dot(317,low,5,ink)
+dot(317,high,5,blue)
+mark(226,(base+low)/2,"−Fφ₂°",red)
+mark(412,(low+high)/2,"+Fφ₁°",blue)
+mark(575,(base+high)/2,"ΔᵣG°",ink)
+meter("电势差",dv,4,"V",gold)
+meter("标准自由能",f*dv/1000,2,"kJ/mol",blue)

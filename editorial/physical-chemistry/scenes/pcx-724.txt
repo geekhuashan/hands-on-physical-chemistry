@@ -1,0 +1,80 @@
+同样等一会儿，哪只袋里盐更少？
+膜面100 cm²
+膜面200 cm²
+清水浸袋|白浆里的白颗粒留在袋内，蓝点示意溶解的盐，顺着膜边的箭头看盐往哪里走。|J=Pc
+合计出盐|把每平方米膜送出的盐乘上有效膜面积，再除以袋内体积，便得到曲线此刻向下的斜率。|\frac{dc}{dt}=-\frac{PA}{V}c
+沿线读数|沿金色轨迹读剩余盐浓度，两档都从同一高度出发，膜面较大时更早碰到青色虚线。|c=c_0e^{-PAt/V}
+假设袋内混匀且恒为100毫升，外水持续更新到盐浓度可忽略，小膜面过10000秒还剩约7.4毫摩尔每升。
+透析袋剖面
+袋内盐浓度
+让盐向外扩散
+===画面===
+const u=ease(t,0,0.94), seconds=10000*u, rate=0.0001*(1+k), c=20*exp(-rate*seconds), target=20*exp(-1);
+const x0=380, y0=245, span=218, scale=9, px=x0+span*u, py=y0-scale*c, ty=y0-scale*target, tx=x0+span/(1+k);
+box(33,97,249,154,blue,0.08,17);
+box(36,103,243,145,blue,0.13,15);
+line(37,103,278,103,aqua,1,0.62);
+arc(48,235,13,pi/2,pi,muted,2,0.85);
+arc(267,235,13,0,pi/2,muted,2,0.85);
+line(35,78,35,235,muted,2,0.85);
+line(280,78,280,235,muted,2,0.85);
+line(48,248,267,248,muted,2,0.85);
+for(let i=0;i<6;i++){
+const yy=117+i*19;
+line(40,yy,40+(i%2===0?10:6),yy,muted,1,0.65);
+}
+box(105,79,102,147,ink,0.11,25);
+box(111,110,90,110,ink,0.09,16);
+frame(105,79,102,147,ink,2,0.7,25);
+line(121,112,191,112,ink,1,0.4);
+box(137,58,38,27,muted,0.28,5);
+frame(137,58,38,27,muted,1,0.8,5);
+box(131,69,50,8,ink,0.78,3);
+for(let i=0;i<15;i++){
+const dx=120+(i%5)*17+3*sin(i*2.2), dy=127+floor(i/5)*35+9*cos(i*1.8);
+oval(dx,dy,3.5,2.9,ink,0.72);
+}
+for(let i=0;i<24;i++){
+const dx=118+(i%6)*15+3*sin(i*2.7+u*6), dy=122+floor(i/6)*30+5*cos(i*2+u*7);
+dot(dx,dy,2.2,blue,0.8*clip(24*c/20-i));
+}
+line(207,122,207,199,aqua,4,0.85);
+line(105,122,105,199,k===1?aqua:muted,4,0.85);
+for(let i=0;i<4;i++){
+const yy=131+i*20, phase=(u*8+i*0.29)%1, strength=c/20;
+arrow(212,yy,223+25*strength,yy,aqua,2,0.43+0.48*strength);
+dot(209+phase*47,yy-4,2.1,blue,0.95*strength*(1-phase));
+if(k===1){
+arrow(100,yy,89-25*strength,yy,aqua,2,0.43+0.48*strength);
+dot(103-phase*47,yy-4,2.1,blue,0.95*strength*(1-phase));
+}
+}
+arrow(62+9*sin(u*11),231,94+9*sin(u*11),231,blue,1.5,0.53);
+arrow(220+9*sin(u*11),231,252+9*sin(u*11),231,blue,1.5,0.53);
+for(let i=0;i<5;i++){
+line(x0,65+i*45,598,65+i*45,faint,1,0.32);
+}
+arrow(x0,y0,607,y0,muted,1.5,0.9);
+arrow(x0,y0,x0,46,muted,1.5,0.9);
+mark(361,50,"c",ink);
+mark(606,266,"t",ink);
+dash(x0,ty,598,ty,aqua,1,0.65);
+dash(tx,ty,tx,y0,aqua,1,0.49);
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64, fa=20*exp(-rate*10000*a), fb=20*exp(-rate*10000*b);
+line(x0+span*a,y0-scale*fa,x0+span*b,y0-scale*fb,blue,2,0.45);
+if(u>a){
+const end=min(u,b), fe=20*exp(-rate*10000*end);
+line(x0+span*a,y0-scale*fa,x0+span*end,y0-scale*fe,gold,2.7,0.98);
+}
+}
+dash(px,py,px,y0,gold,1,0.58);
+dash(x0,py,px,py,gold,1,0.45);
+const tangent=scale*rate*10000*c/span, lo=max(x0,px-25), hi=min(598,px+25);
+line(lo,py+tangent*(lo-px),hi,py+tangent*(hi-px),violet,2,0.85*ease(t,0.28,0.39)*(1-0.65*ease(t,0.66,0.8)));
+ring(x0,65,4,ink,1.5,0.9);
+ring(tx,ty,5,aqua,1.5,0.9);
+ring(px,py,7,gold,1.5,0.8);
+dot(px,py,3.6,gold,1);
+meter("经过时间",seconds,0,"s",blue);
+meter("袋内盐浓度",c,1,"mmol/L",gold);

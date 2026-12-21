@@ -1,0 +1,32 @@
+加浓一格，读数升多少？
+从稀样推到浓样
+从左侧蓝点c₁出发，琥珀点沿青线移到c₂。下方横段量的是浓度差，每立方厘米多0.001克，右侧竖段量的是读数差，从14升到16微摩尔每克。直线的斜率就是竖段的增量除以横段的增量。
+===画面===
+const c=0.002+0.001*t
+const value=10+2000*c
+const x1=164
+const x2=499
+const y1=187
+const y2=77
+const x=x1+(c-0.002)*335000
+const y=y1-(value-14)*55
+arrow(98,238,571,238,muted,2)
+arrow(98,238,98,40,muted,2)
+dash(98,y1,x1,y1,faint,1)
+dash(98,y2,x2,y2,faint,1)
+dash(x1,y1,x1,238,muted,1)
+dash(x2,y2,x2,238,muted,1)
+line(x1,y1,x2,y2,aqua,3)
+dash(x1,y1,x2,y1,blue,1,0.55)
+line(x1,y1,x,y1,blue,3)
+line(x,y1,x,y,gold,3)
+ring(x1,y1,7,blue,2)
+ring(x2,y2,7,aqua,2)
+dot(x,y,5,gold)
+mark(71,52,"y",ink)
+mark(583,238,"c",ink)
+mark(x1,263,"c₁",blue)
+mark(x2,263,"c₂",aqua)
+mark(532,132,"Δy",gold)
+meter("质量浓度",c,4,"g/cm³",blue)
+meter("零角读数",value,1,"μmol/g",blue)

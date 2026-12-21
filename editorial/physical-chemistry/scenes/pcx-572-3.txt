@@ -1,0 +1,32 @@
+四倍氯气为何只快两倍？
+调高氯气浓度
+紫色正方形的面积示意根号内的值，蓝边就是开根得到的cCl。氯气浓度从0.010升到0.040，面积变四倍，边长只翻倍。乘上固定的k₂和氢气浓度，再把两路金色产物流相加，总速率便从0.004升到0.008。
+===画面===
+const cCl2 = lerp(0.010,0.040,t)
+const cCl = sqrt(0.01*cCl2/100)
+const stepRate = 100*0.020*cCl
+const side = 86000*cCl
+const right = 63+side
+const band = 28*stepRate/0.002
+box(63,224-side,side,side,violet,0.17)
+frame(63,224-side,side,side,violet,2)
+line(63+side/2,224-side,63+side/2,224,violet,1,0.38)
+line(63,224-side/2,right,224-side/2,violet,1,0.38)
+line(63,224,right,224,blue,5)
+line(63,233,63,243,blue,2)
+line(right,233,right,243,blue,2)
+line(63,238,right,238,blue,2)
+mark(63+side/2,262,"cCl",blue)
+arrow(right+12,224-side/2,291,150,blue,2,0.65)
+line(296,150,321,150,blue,2)
+line(321,94,321,206,blue,2)
+arrow(321,94,345,94,blue,2)
+arrow(321,206,345,206,blue,2)
+line(350,94,439,94,gold,band,0.48)
+line(350,206,439,206,gold,band,0.48)
+line(439,94,494,150,gold,band,0.48)
+line(439,206,494,150,gold,band,0.48)
+arrow(494,150,598,150,gold,2*band,0.68)
+mark(538,74,"HCl",ink)
+meter("氯气浓度",cCl2,3,"mol/L",violet)
+meter("总生成速率",2*stepRate,4,"mol/(L·s)",gold)

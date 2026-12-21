@@ -1,0 +1,75 @@
+负离子慢一半，电流变多少？
+两队等迁移率
+负离子迁移率减半
+盐水小窗|调强向右的电场，沿杯中虚线观察蓝色正离子向右穿窗，紫色负离子向左穿窗。|J_\pm=\pm cu_\pm\mathcal{E}
+两笔同向|负离子向左穿窗时，窗右少了一份负电，右图便把这笔电流也从蓝段顶端向上加。|j_i=z_iFJ_i
+读出总量|电场非零时，沿右图的两色竖段往上看，蓝段顶端是正离子的贡献，金点高度是两段相加的总电流密度。|j=Fc\mathcal{E}(u_++u_-)
+假设一价稀盐水中每类离子浓度均为1摩尔每立方米，只计漂移，粒子位移放大示意，主算例终点读0.0965安每平方米。
+盐水杯剖面
+电流密度图
+逐渐增强电场
+===画面===
+const field=10*(2*t-t*t), travel=1.5*t*t-0.5*t*t*t, ratio=k===0?1:0.5;
+const positive=96485*5e-8*field, total=positive*(1+ratio);
+const x0=378, y0=250, span=210, scale=1950, px=x0+span*field/10;
+const py=y0-scale*total, split=y0-scale*positive, full=96485*5e-8*10;
+box(0,0,640,300,faint);
+line(320,26,320,274,faint,1,0.65);
+box(43,99,230,153,blue,0.15,15);
+box(43,104,230,141,aqua,0.055,10);
+line(44,100,272,100,aqua,2,0.7);
+line(41,76,41,234,muted,3);
+arc(59,234,18,0.5*pi,pi,muted,3);
+line(59,252,257,252,muted,3);
+arc(257,234,18,0,0.5*pi,muted,3);
+line(275,76,275,234,muted,3);
+line(34,76,49,76,ink,2,0.7);
+line(268,76,282,76,ink,2,0.7);
+for(let i=0;i<5;i++){
+line(257,115+24*i,267,115+24*i,muted,1.4,0.52);
+}
+box(150,108,16,133,gold,0.10,4);
+dash(158,108,158,241,gold,1.5,0.86);
+line(151,108,165,108,gold,1.5);
+line(151,241,165,241,gold,1.5);
+line(104,57,212,57,faint,1,0.7);
+if(field>0.05){
+arrow(104,57,104+108*field/10,57,aqua,2.5);
+}
+mark(158,35,"E",aqua);
+for(let i=0;i<20;i++){
+const lane=floor(i/4), slot=i-4*lane, pos=(lane+slot)%2===0;
+const raw=slot*49+9*lane+12+(pos?72:-72*ratio)*travel;
+const phase=raw-196*floor(raw/196), x=58+phase, y=123+25*lane;
+const opacity=min(1,phase/12,(196-phase)/12), color=pos?blue:violet;
+dot(x,y,6.5,color,0.88*opacity);
+line(x-3,y,x+3,y,ink,1.3,opacity);
+if(pos){
+line(x,y-3,x,y+3,ink,1.3,opacity);
+}
+}
+if(field>0.05){
+arrow(75,267,75+52*field/10,267,blue,2);
+arrow(241,267,241-52*ratio*field/10,267,violet,2);
+}
+for(let i=1;i<5;i++){
+line(x0,y0-47*i,594,y0-47*i,faint,1,0.45);
+line(x0+42*i,50,x0+42*i,y0,faint,1,0.38);
+}
+arrow(x0,y0,606,y0,muted,1.7);
+arrow(x0,y0,x0,37,muted,1.7);
+mark(606,269,"E",muted);
+mark(358,39,"j",muted);
+line(x0,y0,588,y0-scale*full,blue,1.7,0.38);
+line(x0,y0,588,y0-scale*full*(1+ratio),aqua,1.8,0.38);
+ring(588,y0-scale*full*(1+ratio),4.5,aqua,1.3,0.66);
+line(x0,y0,px,split,blue,2.5,0.9);
+line(x0,y0,px,py,aqua,2.5,0.9);
+dash(x0,py,px,py,gold,1,0.45);
+dash(px,py,px,y0,gold,1,0.45);
+line(px,y0,px,split,blue,4);
+line(px,split,px,py,violet,4);
+dot(px,split,3,blue);
+dot(px,py,5,gold);
+meter("电场强度",field,2,"V/m",blue);
+meter("电流密度",total,4,"A/m²",gold);

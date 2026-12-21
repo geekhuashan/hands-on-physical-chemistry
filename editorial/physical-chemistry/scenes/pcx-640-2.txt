@@ -1,0 +1,36 @@
+为什么夹子和中间体都约掉了？
+叠合相反项
+紫色I在第一步加上、第二步减去，青色C则先减后加。拖动时，同类色块重叠的部分相消，读数显示各对尚未抵消的比例。完全重合后，自由能差只剩P项减去A项。
+===画面===
+const d=72*(1-t)
+const left=320-d
+const right=320+d
+const remaining=min(88,2*d)
+const radius=min(8,remaining/2)
+const alpha=min(1,2*(1-t))
+box(71,91,88,66,ink,0.09,8)
+frame(71,91,88,66,ink,2,1,8)
+box(481,91,88,66,blue,0.25,8)
+frame(481,91,88,66,blue,2,1,8)
+if(remaining>0){
+box(left-44,91,remaining,66,violet,0.35,radius)
+box(right+44-remaining,91,remaining,66,violet,0.35,radius)
+box(left-44,177,remaining,66,aqua,0.38,radius)
+box(right+44-remaining,177,remaining,66,aqua,0.38,radius)
+line(left-44,91,left-44,157,violet,3,alpha)
+line(right+44,91,right+44,157,violet,3,alpha)
+line(left-44,177,left-44,243,aqua,3,alpha)
+line(right+44,177,right+44,243,aqua,3,alpha)
+arrow(left-44,102,left-44,145,red,3,alpha)
+arrow(right+44,145,right+44,102,violet,3,alpha)
+arrow(left-44,231,left-44,188,aqua,3,alpha)
+arrow(right+44,188,right+44,231,red,3,alpha)
+}
+arrow(115,166,115,204,red,3)
+arrow(525,204,525,166,blue,3)
+mark(115,124,"A",ink)
+mark(525,124,"P",blue)
+mark(320,63,"I",violet)
+mark(320,264,"C",aqua)
+meter("中间体未叠",100*remaining/88,0,"%",violet)
+meter("夹子未叠",100*remaining/88,0,"%",aqua)

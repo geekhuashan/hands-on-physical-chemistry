@@ -1,0 +1,46 @@
+间距减半怎么能多存电？
+缩短层间距
+两层的面积A均为一平方厘米，圆印面积表示局部电荷量的大小。电势差固定为零点一伏，层间距d从一纳米减到半纳米时，面电容翻倍，正电荷量从两微库仑增至四微库仑。
+===画面===
+const d=1-0.5*t
+const epsilon=2.0*pow(10,-10)
+const area=pow(10,-4)
+const voltage=0.1
+const capacitance=epsilon/(d*pow(10,-9))
+const charge=capacitance*area*voltage
+const gap=300*d
+const left=320-(147+gap)/2
+const right=left+gap
+const radius=7*sqrt(charge/(2*pow(10,-6)))
+for(let i=0;i<64;i++){
+const y=67+2*i
+line(left,y,left+147,y+36,aqua,2.5,0.16)
+line(right,y,right+147,y+36,gold,2.5,0.17)
+}
+line(left,67,left+147,103,blue,2)
+line(left+147,103,left+147,229,blue,2)
+line(left+147,229,left,193,blue,2)
+line(left,193,left,67,blue,2)
+line(right,67,right+147,103,muted,2)
+line(right+147,103,right+147,229,muted,2)
+line(right+147,229,right,193,muted,2)
+line(right,193,right,67,muted,2)
+for(let i=0;i<12;i++){
+const row=floor(i/4)
+const col=i-4*row
+const x=21+35*col
+const y=92+37*row+36*x/147
+dot(left+x,y,radius,blue,0.78)
+dot(right+x,y,radius,gold,0.85)
+line(left+x-4,y,left+x+4,y,ink,1.6)
+line(right+x-4,y,right+x+4,y,ink,1.6)
+line(right+x,y-4,right+x,y+4,ink,1.6)
+}
+dash(left,194,left,253,muted,1.2)
+dash(right,194,right,253,muted,1.2)
+arrow((left+right)/2,252,left,252,muted,2)
+arrow((left+right)/2,252,right,252,muted,2)
+mark((left+right)/2,274,"d",ink)
+mark(right+76,61,"A",ink)
+meter("面电容",capacitance,2,"F/m²",blue)
+meter("电荷量",charge*pow(10,6),2,"μC",gold)

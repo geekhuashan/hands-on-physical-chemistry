@@ -1,0 +1,32 @@
+一压紧，比值为何反而低了？
+压缩气体
+示意中先固定组成。蓝方块的边按pₐ/p°伸长，两边相乘就是分母的平方。金长片只沿宽度增加，代表分子里的相对分压。总压从750升到1500帕时，金片面积翻倍，蓝方块面积变成四倍，比值降到50。
+===画面===
+const p = 750+1250*t
+const p0 = 100000
+const pA = 2*p/3
+const p2 = p/3
+const q = (p2/p0)/pow(pA/p0,2)
+const factor = p/750
+const width = 55*factor
+const height = 52*factor
+const x = 245
+const barY = 61
+const squareY = 131
+const bottom = squareY+height
+box(x,barY,width,27,gold,0.43,3)
+frame(x,barY,width,27,gold,2,1,3)
+dash(x+55,barY-8,x+55,barY+34,muted,1)
+mark(206,74,"p₂",ink)
+line(188,110,444,110,ink,2)
+box(x,squareY,height,height,blue,0.22)
+frame(x,squareY,height,height,blue,2)
+dash(x,squareY+52,x+52,squareY+52,muted,1)
+dash(x+52,squareY,x+52,squareY+52,muted,1)
+line(x,squareY,x+height,bottom,blue,1,0.45)
+line(x-12,squareY,x-12,bottom,blue,1)
+line(x-17,squareY,x-7,squareY,blue,1)
+line(x-17,bottom,x-7,bottom,blue,1)
+mark(x-42,(squareY+bottom)/2,"pₐ",ink)
+meter("总压",p,0,"Pa",gold)
+meter("当前比值",q,1,"无量纲",blue)

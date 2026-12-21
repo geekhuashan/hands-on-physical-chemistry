@@ -1,0 +1,41 @@
+两条线反着走，斜率怎么加？
+缩窄温区
+三条线都从303开尔文处的相对零点量起。右侧虚线处，青线降的幅度约是蓝线上升的两倍，相加后紫线仍向下。三段高度都除以同一个温差，斜率就能直接相加。温区缩窄时，割线越来越贴近曲线。
+===画面===
+const base=303
+const span=lerp(9,0.5,t)
+const temperature=base+span
+const reciprocal=1/base-1/temperature
+const observed=-30000/8.314*reciprocal
+const scale=140
+const x=325+25*span
+const down=145+scale*60000/8.314*reciprocal
+const up=145-scale*30000/8.314*reciprocal
+const sum=145-scale*observed
+arrow(75,263,75,29,muted,2)
+arrow(75,145,588,145,muted,2)
+dash(325,38,325,262,muted,1)
+dash(x,38,x,262,muted,1)
+for(let i=0;i<40;i++){
+const left=293+i*0.5
+const right=left+0.5
+const a=scale*30000/8.314*(1/base-1/left)
+const b=scale*30000/8.314*(1/base-1/right)
+const px=75+i*12.5
+line(px,145+2*a,px+12.5,145+2*b,aqua,2)
+line(px,145-a,px+12.5,145-b,blue,2)
+line(px,145+a,px+12.5,145+b,violet,2)
+}
+line(325,145,x,down,aqua,3)
+line(325,145,x,up,blue,3)
+line(325,145,x,sum,violet,3)
+dot(x,down,4,aqua)
+dot(x,up,4,blue)
+dot(x,sum,4,violet)
+mark(42,38,"Δln",muted)
+mark(603,145,"T",muted)
+mark(595,251,"K",aqua)
+mark(595,84,"k₂",blue)
+mark(595,204,"kₒ",violet)
+meter("温差",span,1,"K",gold)
+meter("合成割线",observed/span,4,"K⁻¹",violet)

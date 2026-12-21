@@ -1,0 +1,74 @@
+同样慢搅，哪杯会越搅越稠？
+初始结构0.1
+初始结构0.9
+匀速搅动|勺子沿椭圆轨迹匀速转圈，留意杯中青色连线是逐渐亮起还是暗下去。|\eta=1+10\lambda
+追向稳态|亮点和灰蓝横线的高度差越大，黏度变化越快，差距每百秒缩至原来的约三成七。|\eta-\eta_{ss}=(\eta_0-\eta_{ss})e^{-Kt}
+读出黏度|沿金色曲线读右侧黏度，起点在横线下方就往上升，在上方就往下降。|7+(\eta_0-7)e^{-0.01t}
+假设剪切条件和速率常数固定，勺子与连线只作示意，主算例在一百秒时的黏度约为五点一六帕秒。
+搅动中的浆料
+黏度随时间
+继续匀速搅动
+===画面===
+const elapsed=200*t, initial=k===0?0.1:0.9, steady=0.6, rate=0.01;
+const structure=steady+(initial-steady)*exp(-rate*elapsed), viscosity=1+10*structure, initialViscosity=1+10*initial;
+const phase=4*pi*t, spoonX=156+72*cos(phase), spoonY=109+23*sin(phase);
+const axisX=376, axisY=251, span=224, scale=18;
+const currentX=axisX+span*t, currentY=axisY-scale*viscosity, steadyY=axisY-scale*7, initialY=axisY-scale*initialViscosity;
+box(0,0,640,300,faint);
+box(47,85,218,165,blue,0.13,24);
+box(55,97,202,145,blue,0.16,20);
+oval(156,96,101,29,blue,0.32);
+frame(47,85,218,165,muted,2,0.76,24);
+arc(156,85,109,0.14,0.43,faint,1,0);
+line(57,127,57,222,ink,2,0.22);
+line(255,127,255,222,blue,2,0.38);
+line(72,239,240,239,blue,2,0.36);
+for(let i=0;i<5;i++){
+const tickY=130+18*i;
+line(238-(i%2===0?12:6),tickY,238,tickY,muted,1,0.55);
+}
+for(let i=0;i<10;i++){
+const column=i%5, row=floor(i/5), sway=3*sin(phase+0.85*column+row);
+const pairX=78+37*column+sway, pairY=166+43*row+5*cos(phase+column);
+const rank=(7*i)%10, brightness=clip(10*structure-rank);
+line(pairX-7,pairY+4,pairX+8,pairY-4,faint,1,0.32);
+line(pairX-7,pairY+4,pairX+8,pairY-4,aqua,3,brightness);
+dot(pairX-7,pairY+4,4,blue,0.87);
+dot(pairX+8,pairY-4,4,blue,0.87);
+}
+for(let i=0;i<36;i++){
+const a=2*pi*i/36, b=2*pi*(i+1)/36;
+line(156+72*cos(a),109+23*sin(a),156+72*cos(b),109+23*sin(b),aqua,1,0.33);
+}
+const ahead=phase+0.39, tail=phase+0.17;
+arrow(156+72*cos(tail),109+23*sin(tail),156+72*cos(ahead),109+23*sin(ahead),aqua,2,0.85);
+oval(spoonX,spoonY,17,11,ink,0.92);
+oval(spoonX+2,spoonY+1,12,7,muted,0.82);
+line(spoonX-3,spoonY-5,spoonX-24,spoonY-71,muted,10);
+line(spoonX-5,spoonY-7,spoonX-26,spoonY-71,ink,3,0.94);
+dot(spoonX-24,spoonY-71,5,ink,0.9);
+for(let i=0;i<5;i++){
+const gridX=axisX+56*i, gridY=axisY-36*(i+1);
+line(gridX,58,gridX,axisY,faint,1,0.25);
+line(axisX,gridY,600,gridY,faint,1,0.25);
+}
+arrow(axisX,axisY,608,axisY,muted,2);
+arrow(axisX,axisY,axisX,49,muted,2);
+mark(358,53,"η",ink);
+mark(609,269,"t",ink);
+dash(axisX,steadyY,600,steadyY,muted,1,0.85);
+dash(currentX,currentY,currentX,axisY,muted,1,0.64);
+dash(axisX,currentY,currentX,currentY,gold,1,0.4);
+line(currentX,steadyY,currentX,currentY,violet,3,0.85);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, p=min(a,t), q=min(b,t);
+const ya=steadyY-scale*(initialViscosity-7)*exp(-2*a), yb=steadyY-scale*(initialViscosity-7)*exp(-2*b);
+line(axisX+span*a,ya,axisX+span*b,yb,blue,2,0.37);
+if(q>p){
+line(axisX+span*p,steadyY-scale*(initialViscosity-7)*exp(-2*p),axisX+span*q,steadyY-scale*(initialViscosity-7)*exp(-2*q),gold,3);
+}
+}
+ring(axisX,initialY,5,aqua,2);
+dot(currentX,currentY,4,gold);
+meter("结构比例",structure,3,"",blue);
+meter("黏度",viscosity,2,"Pa·s",gold);

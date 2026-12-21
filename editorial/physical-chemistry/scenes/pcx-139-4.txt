@@ -1,0 +1,34 @@
+两侧的熵为什么抵不平？
+拉开两侧温差
+纵轴从约12.74起，虚线下等宽等高的两块面积因积分方向相反而抵消。蓝片是凉侧多得的熵，红片是暖侧少失的熵。滑杆拉大初温差，两片随之增大，合计熵增从约1.14升至4.55焦耳每开尔文。
+===画面===
+const C = 4180
+const Tf = 303.15
+const h = 5+5*t
+const cold = Tf-h
+const warm = Tf+h
+const base = C/Tf
+line(67,216,588,216,muted,2)
+line(67,216,67,41,muted,2)
+dash(68,105,565,105,gold,2)
+dash(320,105,320,216,muted,2)
+for(let i=0;i<96;i++){
+const a = -h+2*h*i/96
+const b = -h+2*h*(i+1)/96
+const x = 320+22*a
+const z = 320+22*b
+const y = 105-106*(C/(Tf+a)-base)
+const v = 105-106*(C/(Tf+b)-base)
+line(x,105,x,y,i<48?blue:red,5,0.7)
+line(x,y,z,v,ink,2.5)
+}
+dash(320-22*h,105,320-22*h,216,muted,1)
+dash(320+22*h,105,320+22*h,216,muted,1)
+arrow(328-22*h,173,309,173,blue,3)
+arrow(312+22*h,173,331,173,red,3)
+dot(320,105,4,gold)
+mark(68,27,"C/T",muted)
+mark(595,235,"T",muted)
+mark(320,246,"Tᶠ",gold)
+meter("初温差",2*h,1,"K",blue)
+meter("净熵增",C*log(Tf*Tf/(cold*warm)),2,"J/K",aqua)

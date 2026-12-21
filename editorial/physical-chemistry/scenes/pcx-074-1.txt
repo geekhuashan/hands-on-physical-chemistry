@@ -1,0 +1,27 @@
+为什么用终点减起点？
+移动焓零线
+灰虚线是示意中任选的焓零线。蓝色 A 和青色 C 都从这条线读高度。把零线从 A 移到 C，两盘的读数一起增加约 2802.7 千焦。金箭头仍从 A 向下指到 C，所以 H꜀ 减 Hₐ 始终是负的。
+===画面===
+const yA = 65
+const yC = 228
+const yZero = lerp(yA,yC,t)
+const hA = 2802.7*t
+const hC = hA-2802.7
+dash(80,yZero,556,yZero,muted,2,0.75)
+line(105,yA,494,yA,blue,1,0.25)
+line(194,yC,535,yC,aqua,1,0.25)
+box(125,yA,14,yZero-yA,blue,0.28,3)
+box(260,yZero,14,yC-yZero,aqua,0.28,3)
+line(116,yZero,148,yZero,blue,2)
+line(251,yZero,283,yZero,aqua,2)
+line(100,yA,164,yA,blue,4)
+line(235,yC,299,yC,aqua,4)
+line(474,yA,513,yA,gold,2)
+line(474,yC,513,yC,gold,2)
+arrow(495,yA+4,495,yC-4,gold,4)
+mark(132,37,"Hₐ",blue)
+mark(267,258,"H꜀",aqua)
+mark(567,yZero,"0",muted)
+mark(536,146,"ΔH",ink)
+meter("A盘焓",hA,1,"kJ",blue)
+meter("C盘焓",hC,1,"kJ",aqua)

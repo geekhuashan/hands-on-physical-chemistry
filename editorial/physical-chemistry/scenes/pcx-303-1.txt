@@ -1,0 +1,35 @@
+一杯水里的电势怎么入账？
+抬高杯内电势
+示意杯里的温度和质子活度固定，蓝段RT ln a就一直扣去约37.1。滑到头，杯内ψ从−150升到−80毫伏，红段仍朝下，却少扣了约6.75千焦每摩尔，所以末端μ̃向上移。
+===画面===
+const psi=lerp(-0.150,-0.080,t)
+const chem=8.314*298*(-6.5*log(10))/1000
+const elec=96485*psi/1000
+const ref=45
+const mid=ref-3.8*chem
+const end=mid-3.8*elec
+box(83,109,211,135,aqua,0.13,15)
+line(84,109,293,109,aqua,2)
+line(83,76,83,226,ink,2)
+arc(101,226,18,pi/2,pi,ink,2)
+line(101,244,276,244,ink,2)
+arc(276,226,18,0,pi/2,ink,2)
+line(294,76,294,226,ink,2)
+for(let i=0;i<6;i++){
+const x=113+29*i
+const y=148+29*(i%3)
+ring(x,y,8,gold,2)
+line(x-4,y,x+4,y,gold,1.5)
+line(x,y-4,x,y+4,gold,1.5)
+}
+dash(330,ref,548,ref,muted,1)
+mark(573,ref,"μ°",ink)
+arrow(393,ref,393,mid,blue,4)
+mark(355,112,"ln a",blue)
+line(393,mid,472,mid,muted,1.5)
+arrow(472,mid,472,end,red,4)
+mark(517,(mid+end)/2,"Fψ",red)
+dot(472,end,5,gold)
+mark(436,end+14,"μ̃",ink)
+meter("杯内电势",1000*psi,0,"mV",blue)
+meter("势减标准值",chem+elec,1,"kJ/mol H⁺",gold)

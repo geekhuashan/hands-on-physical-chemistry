@@ -1,0 +1,69 @@
+同一团空气多占一升，熵增一样吗？
+扩到2升
+扩到4升
+气柱伸长|看左边青色气柱随活塞上升，虚线留下初态，同一批粒子始终留在筒内。|\Delta V=A\,\Delta x
+热量补入|金色箭头示意水向气体补热，右侧曲线逐渐降低，同宽窄条的面积也变小。|dS=\frac{\delta Q_{\mathrm{rev}}}{T}=nR\frac{dV}{V}
+面积累加|拖到末尾看右侧青色面积累积，体积每翻一倍，外侧熵增读数就再加约零点二三。|\Delta S=nR\ln(V_2/V_1)
+假设密闭理想气体为0.040摩尔、恒温300开尔文，可逆膨胀到2升时熵增约0.23焦耳每开尔文，粒子与传热箭头均为示意。
+恒温活塞筒
+体积倒数面积
+缓缓抬起活塞
+===画面===
+const u=ease(t,0,0.9),v=1+(k===0?1:3)*u,s=0.040*8.314*log(v);
+const py=250-45*v,gx=380+70*(v-1),gy=250-170/v;
+box(35,46,244,222,blue,0.07,16);
+frame(35,46,244,222,muted,2,0.7,16);
+line(42,76,272,76,aqua,2,0.6);
+box(92,py,132,250-py,aqua,0.15);
+frame(87,55,142,200,ink,3,0.85,4);
+line(92,250,224,250,ink,4);
+dash(92,205,224,205,muted,2,0.75);
+for(let i=0;i<13;i++){
+const yy=250-i*15;
+line(230,yy,238+(i%3===0?7:0),yy,muted,1.5,0.8);
+}
+for(let i=0;i<16;i++){
+const col=i%4,row=floor(i/4),px=107+31*col+4*sin(2*pi*u+i),qy=py+12+(250-py-24)*(row+0.5)/4+3*sin(4*pi*u+i);
+dot(px,qy,3.8,aqua,0.95);
+}
+box(90,py-7,136,9,muted,1,2);
+line(158,py-7,158,py-26,ink,5);
+line(137,py-26,179,py-26,ink,5);
+arrow(261,205,261,max(85,py+10),gold,2.5,0.85);
+for(let i=0;i<3;i++){
+const hy=py+(250-py)*(i+1)/4,ha=0.25+0.65*u;
+arrow(56,hy,82,hy,gold,2,ha);
+}
+line(368,250,610,250,muted,2);
+line(380,260,380,55,muted,2);
+mark(609,273,"V",ink);
+mark(354,47,"1/V",ink);
+for(let i=0;i<4;i++){
+const xx=380+70*i;
+line(xx,250,xx,255,muted,1.5);
+}
+for(let i=0;i<3;i++){
+const yy=250-170/(i+1);
+line(376,yy,380,yy,muted,1.5);
+dash(383,yy,600,yy,faint,1,0.45);
+}
+for(let i=0;i<60;i++){
+const a=1+3*i/60,b=1+3*(i+1)/60,mid=(a+b)/2;
+const xx=380+70*(a-1),hh=170/mid,fill=clip((v-a)/(b-a));
+if(fill>0){
+box(xx,250-hh,3.5*fill,hh,aqua,0.28);
+}
+line(xx,250-170/a,380+70*(b-1),250-170/b,blue,2.5,0.9);
+}
+const dv=min(0.12,v-1),sx=380+70*(v-dv-1),sh=170/v;
+if(dv>0){
+box(sx,250-sh,70*dv,sh,gold,0.5);
+}
+dash(gx,gy,gx,250,gold,1.5,0.9);
+dash(380,gy,gx,gy,muted,1.5,0.7);
+ring(380,80,5,ink,2,0.9);
+dot(gx,gy,5,gold);
+ring(gx,gy,9,gold,1.5,0.5);
+dot(380,250,3,muted);
+meter("体积",v,2,"L",aqua);
+meter("熵增",s,3,"J/K",gold);

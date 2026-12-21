@@ -1,0 +1,77 @@
+空气袋再压一点，压差会涨多少？
+压到0.80升
+压到0.90升
+压小空气|上方的袋膜随压板下凹，下方用密封活塞模拟压缩，活塞越往里，空气体积越小。|V=AL
+读取斜率|右图青线表示每粒子的对数配分函数变化量，金色切线的斜率乘粒子数和热能尺度就得到压力。|p=k_{\mathrm B}T\,\partial_V\ln Q
+算出压差|沿青线向左追踪金点，切线逐渐变陡，用初始体积除以当前体积乘初压，再减去外压。|\Delta p=p_1(V_1/V-1)
+假设气量固定且空气在室温下等温压缩，活塞是袋内气体的示意模型，压到零点八零升时表中压差为二十五千帕。
+空气袋与活塞
+对数配分函数
+慢慢压下去
+===画面===
+const progress=ease(t,0,0.94), compression=k===0?0.20:0.10, volume=1-compression*progress, delta=100*(1/volume-1);
+const plateY=32+114*(1-volume), bagY=plateY+12, piston=50+218*volume;
+const graphLeft=378, graphRight=602, graphBottom=248, xScale=760, yScale=570, baseX=570, baseY=65;
+const pointX=baseX+xScale*(volume-1), pointY=baseY-yScale*log(volume);
+box(0,0,640,300,faint);
+line(321,28,321,270,faint,1,0.55);
+box(56,116,210,7,muted,0.55,3);
+box(62,65,198,50,blue,0.13,24);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, xa=62+198*a, xb=62+198*b;
+const ya=91-31*sin(pi*a)+(bagY-60)*pow(sin(pi*a),12), yb=91-31*sin(pi*b)+(bagY-60)*pow(sin(pi*b),12);
+line(xa,ya,xb,yb,aqua,2);
+line(xa,91+24*sin(pi*a),xb,91+24*sin(pi*b),aqua,2);
+}
+box(128,plateY,66,12,muted,1,5);
+line(135,plateY+2,187,plateY+2,ink,1,0.65);
+arrow(161,20,161,plateY-3,gold,2,0.9);
+box(44,164,233,91,blue,0.10,7);
+box(50,170,piston-50,79,blue,0.24,3);
+for(let i=0;i<24;i++){
+const col=i%8, row=floor(i/8), fx=(col+0.5+0.18*sin(i*2.1+17*t))/8;
+const py=183+26*row+5*sin(i*1.7+13*t);
+dot(52+(piston-61)*fx,py,2.6,aqua,0.83);
+}
+frame(44,164,233,91,muted,2,0.95,7);
+line(50,170,50,249,ink,2,0.49);
+dash(268,157,268,259,muted,1,0.65);
+line(piston+7,209,286,209,muted,6);
+box(piston-4,169,9,81,gold,1,3);
+line(piston-2,174,piston-2,245,ink,1,0.66);
+for(let i=0;i<11;i++){
+const tickX=50+21.8*i;
+line(tickX,255,tickX,260+(i%5===0?5:0),muted,1,0.75);
+}
+for(let i=0;i<3;i++){
+const arrowY=185+24*i;
+arrow(piston-30,arrowY,piston-9,arrowY,aqua,2,0.82);
+}
+for(let i=0;i<5;i++){
+const gridY=65+38*i;
+line(graphLeft,gridY,graphRight,gridY,faint,1,0.48);
+}
+arrow(graphLeft,graphBottom,graphRight,graphBottom,muted,1.5);
+arrow(graphLeft,graphBottom,graphLeft,34,muted,1.5);
+mark(613,260,"V",ink);
+mark(359,37,"q",ink);
+dash(baseX,baseY,baseX,graphBottom,muted,1,0.65);
+for(let i=0;i<60;i++){
+const a=0.76+0.28*i/60, b=0.76+0.28*(i+1)/60;
+const xa=baseX+xScale*(a-1), xb=baseX+xScale*(b-1), yb=baseY-yScale*log(b);
+line(xa,baseY-yScale*log(a),xb,yb,aqua,1.6,0.45);
+const start=min(max(volume,a),b);
+if(b>start){
+line(baseX+xScale*(start-1),baseY-yScale*log(start),xb,yb,aqua,3);
+}
+}
+dash(pointX,pointY,pointX,graphBottom,gold,1,0.7);
+dash(graphLeft,pointY,pointX,pointY,gold,1,0.58);
+const width=23, rise=width*yScale/(xScale*volume);
+line(pointX-width,pointY+rise,pointX+width,pointY-rise,gold,2.2);
+line(pointX,pointY,pointX-width,pointY,gold,1,0.62);
+line(pointX-width,pointY,pointX-width,pointY+rise,gold,1,0.62);
+ring(baseX,baseY,5,ink,1.4,0.85);
+dot(pointX,pointY,3.8,gold);
+meter("气体体积",volume,2,"L",blue);
+meter("内外压差",delta,1,"kPa",gold);

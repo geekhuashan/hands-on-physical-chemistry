@@ -1,0 +1,30 @@
+B一多，斜率为何变正？
+把A转成B
+等宽容器示意物质的量，蓝色A和青色B原本齐平，nB除以nA等于1。右移0.20摩尔后，青柱的1.20除以蓝柱的0.80得到1.50。比值大于1，ln就为正，ΔᵣG也为正。
+===画面===
+const xi=0.4*t
+const nA=1-xi
+const nB=1+xi
+const ratio=nB/nA
+const slope=8.31*300*log(ratio)
+const yA=224-106*nA
+const yB=224-106*nB
+box(95,yA,190,224-yA,blue,0.22)
+box(355,yB,190,224-yB,aqua,0.24)
+line(95,yA,285,yA,blue,3)
+line(355,yB,545,yB,aqua,3)
+line(95,65,95,224,ink,3)
+line(95,224,285,224,ink,3)
+line(285,224,285,65,ink,3)
+line(355,65,355,224,ink,3)
+line(355,224,545,224,ink,3)
+line(545,224,545,65,ink,3)
+dash(75,118,565,118,muted,1,0.65)
+if(xi>0.025){
+arrow(304,118,304,yA,blue,2)
+arrow(336,118,336,yB,aqua,2)
+}
+mark(190,254,"nA",blue)
+mark(450,254,"nB",aqua)
+meter("组成比",ratio,2,"",aqua)
+meter("反应斜率",slope,0,"J/mol",gold)

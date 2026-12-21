@@ -1,0 +1,35 @@
+为什么要把两项加起来再取倒数？
+增加气相甲份额
+示意长方形的蓝、青宽度分别代表 y甲/80 和 y乙/20。两段相加是总宽，乘上高度 p_d 才凑满份额 1。甲从五成升到八成时，总宽从 0.03125 缩到 0.02 每千帕，同样大的长方形就得从 32 千帕长到 50 千帕。
+===画面===
+const yA = 0.5+0.3*t
+const sA = yA/80
+const sB = (1-yA)/20
+const sum = sA+sB
+const pd = 1/sum
+const wA = 12200*sA
+const wB = 12200*sB
+const edge = 132+wA
+const right = edge+wB
+const top = 218-3.15*pd
+box(132,top,wA,218-top,blue,0.25)
+box(edge,top,wB,218-top,aqua,0.29)
+frame(132,top,wA+wB,218-top,ink,2)
+line(edge,top,edge,218,muted,2)
+for(let i=0;i<8;i++){
+const yy = top+(218-top)*(i+1)/9
+line(134,yy,right-2,yy,muted,1,0.21)
+}
+dash(106,top,132,top,muted,1)
+dash(108,218,132,218,muted,1)
+arrow(106,216,106,top,gold,3)
+mark(72,(top+218)/2,"p_d",ink)
+mark((132+right)/2,top-22,"1",ink)
+line(132,229,edge-3,229,blue,3)
+line(edge+3,229,right,229,aqua,3)
+mark(132+wA/2,254,"甲",blue)
+mark(edge+wB/2,254,"乙",ink)
+line(132,229,132,237,blue,2)
+line(right,229,right,237,aqua,2)
+meter("倒数之和",sum,5,"每千帕",blue)
+meter("露点压力",pd,1,"千帕",gold)

@@ -1,0 +1,32 @@
+两项压强怎么加到一起？
+压缩看合力
+蓝箭头从活塞向右量出排斥项，红箭头从蓝箭头的终点向左量出负的吸引项，金箭头表示两项相加后的总压强。压到每摩尔0.50升时，从5.407兆帕扣去0.548兆帕，剩下约4.86兆帕。
+===画面===
+const vm=0.001-0.0005*t
+const rep=8.314*300/(vm-0.0000387)/1000000
+const att=0.137/(vm*vm)/1000000
+const p=rep-att
+const origin=156
+const right=origin+80*rep
+const net=origin+80*p
+const left=origin-107*vm/0.001
+box(left,77,origin-left,145,blue,0.09)
+line(left,77,origin,77,muted,2)
+line(left,222,origin,222,muted,2)
+line(left,77,left,222,muted,2)
+box(origin-11,72,11,155,ink,0.9,2)
+for(let i=0;i<15;i++){
+const x=left+6+(origin-left-23)*((i%3+0.42+0.19*cos(i*8+t*9))/3)
+const y=92+floor(i/3)*27+5*sin(i*5+t*9)
+dot(x,y,3.3,blue,0.65)
+}
+arrow(origin,101,right,101,blue,4)
+dash(right,108,right,147,blue,1.5,0.6)
+arrow(right,154,net,154,red,3)
+dash(net,163,net,202,gold,1.5,0.8)
+arrow(origin,211,net,211,gold,4)
+mark((origin+right)/2,73,"pᵣ",blue)
+mark((net+right)/2,128,"p吸",red)
+mark((origin+net)/2,241,"p",gold)
+meter("排斥项",rep,3,"MPa",blue)
+meter("总压强",p,2,"MPa",gold)

@@ -1,0 +1,36 @@
+两点靠近，短尺会贴向哪儿？
+缩小两杯温差
+蓝点固定在293 K，金点从313 K向它靠近。虚线围出的横边是 ΔT，竖边是 Δy，即两杯速率比的对数。横竖边一起缩短，金尺的倾斜却逐渐贴近蓝点处的切线，Δy 除以 ΔT 就趋向式中的导数。
+===画面===
+const delta=20-19*t
+const base=293
+const energyOverR=40000/8.314
+const rise=2*log((base+delta)/base)+energyOverR*(1/base-1/(base+delta))
+const slope=2/base+energyOverR/pow(base,2)
+const x0=86
+const y0=226
+const x=x0+21*delta
+const y=y0-142*rise
+dash(x0,y0,x0,250,faint,1)
+dash(61,y0,x0,y0,faint,1)
+arrow(61,250,576,250,muted,2)
+arrow(61,250,61,36,muted,2)
+for(let i=0;i<40;i++){
+const a=i*0.55
+const b=(i+1)*0.55
+const ya=y0-142*(2*log((base+a)/base)+energyOverR*(1/base-1/(base+a)))
+const yb=y0-142*(2*log((base+b)/base)+energyOverR*(1/base-1/(base+b)))
+line(x0+21*a,ya,x0+21*b,yb,blue,3,0.6)
+}
+dash(x0,y0,x0+462,y0-142*slope*22,violet,2)
+dash(x0,y0,x,y0,muted,2)
+dash(x,y0,x,y,muted,2)
+line(x0,y0,x,y,gold,3)
+dot(x0,y0,5,blue)
+dot(x,y,5,gold)
+mark(580,271,"T",muted)
+mark(43,33,"y",muted)
+mark((x0+x)/2,274,"ΔT",muted)
+mark(x+30,(y+y0)/2,"Δy",muted)
+meter("温差",delta,1,"K",blue)
+meter("平均斜率",rise/delta,4,"K⁻¹",gold)

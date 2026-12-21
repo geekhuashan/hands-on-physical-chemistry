@@ -1,0 +1,30 @@
+孔内浓度怎么变成开放比例？
+增加可进孔比例
+左边取珠间液，右边取同体积的孔液，卷线示意溶解的高分子。假设珠间浓度c固定为1纳摩尔每毫升，拖动后孔内平均浓度从0升到1。两边一样浓时，式中的比值K_d就是1，表示全部孔液都能容纳线团。
+===画面===
+const d=t;
+const cp=d;
+frame(65,65,180,175,blue,2,1,12);
+oval(440,152,90,90,aqua,0.08+0.15*d);
+ring(440,152,90,muted,3);
+line(75,85,235,85,blue,2,0.5);
+dash(290,55,290,245,faint,2);
+arrow(270,150,325,150,gold,3);
+for(let i=0;i<20;i++){
+const col=i-4*floor(i/4);
+const row=floor(i/4);
+const x=94+40*col;
+const y=105+27*row;
+arc(x,y,6,0,1.7*pi,blue,2);
+arc(x+2,y,3,0.3*pi,1.8*pi,blue,2);
+const px=389+34*col;
+const py=98+27*row;
+const visible=clip(20*d-i);
+arc(px,py,6,0,1.7*pi,aqua,2,visible);
+arc(px+2,py,3,0.3*pi,1.8*pi,aqua,2,visible);
+}
+mark(155,40,"c",blue);
+mark(440,35,"c̄孔",aqua);
+mark(300,205,"K_d",gold);
+meter("开放比例",d,2,"",gold);
+meter("孔内浓度",cp,2,"nmol/mL",aqua);

@@ -1,0 +1,33 @@
+每秒消掉的是哪一截？
+推进恢复时间
+假设目标冻住，起步在它上方。金色竖线是还剩的δ，红色短箭头朝下，对应斜率里的负号。每过一个τᵢ都只留下当时那截的约37％，所以第一秒剩约37％，第三秒剩约5％，而且越贴近目标，曲线越平。
+===画面===
+const time=3*t
+const tau=1
+const fraction=exp(-time/tau)
+const x=88+156*time
+const y=226-165*fraction
+const guide1=226-165*exp(-1)
+const guide3=226-165*exp(-3)
+arrow(88,226,88,36,muted,2)
+arrow(88,226,592,226,muted,2)
+dash(88,guide1,244,guide1,muted,1,0.55)
+dash(244,guide1,244,226,muted,1,0.55)
+dash(88,guide3,556,guide3,muted,1,0.45)
+dash(556,guide3,556,226,muted,1,0.55)
+for(let i=0;i<60;i++){
+const a=i/20
+const b=(i+1)/20
+line(88+156*a,226-165*exp(-a),88+156*b,226-165*exp(-b),blue,3)
+}
+dot(244,guide1,4,blue)
+dot(556,guide3,4,blue)
+line(x,y,x,226,gold,4)
+dot(x,y,5,gold)
+arrow(x+5,y-12,x+43,y-12+38*165/156*fraction,red,2.5)
+mark(49,68,"δ",ink)
+mark(589,252,"t",ink)
+mark(244,252,"τᵢ",muted)
+mark(546,252,"3τᵢ",muted)
+meter("已过时间",time,2,"s",blue)
+meter("剩余偏差",100*fraction,1,"%",gold)

@@ -1,0 +1,33 @@
+速度偏了，为什么会回来？
+拨快或拨慢
+滑块从左到右，金点由稳态速度左侧移到右侧。速度稍低时，蓝曲线在横轴上方，速度增大。速度稍高时，曲线在横轴下方，速度减小。紫色切线的斜率为−2ε。
+===画面===
+const d=1.2*t-0.6
+const a=2+d
+const f=-0.005*a*(a+2)*d
+const x=320+390*d
+const y=143-1860*f
+arrow(63,143,588,143,muted,2)
+arrow(63,223,63,37,muted,2)
+dash(320,48,320,239,faint,2)
+for(let i=0;i<60;i++){
+const u=-0.6+0.02*i
+const v=u+0.02
+const p=-0.005*(2+u)*(4+u)*u
+const q=-0.005*(2+v)*(4+v)*v
+line(320+390*u,143-1860*p,320+390*v,143-1860*q,blue,3)
+}
+dash(259,131.36,381,154.64,violet,2)
+dash(x,y,x,236,muted,2)
+dot(320,143,5,violet)
+dot(x,y,6,gold)
+line(86,236,554,236,faint,2)
+dot(320,236,4,violet)
+if(abs(x-320)>12){
+arrow(x,236,320,236,d>0?red:aqua,3)
+}
+mark(42,37,"f",ink)
+mark(600,143,"A",ink)
+mark(320,263,"A*",violet)
+meter("速度偏差",d,2,"mm/s",gold)
+meter("速度变化率",f,3,"mm/s²",blue)

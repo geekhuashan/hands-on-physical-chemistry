@@ -1,0 +1,30 @@
+为什么用一减容积比？
+增加回弹量
+圆盘把力的比例画成面积，整圆代表外压推力pₐA，青圆占V₁/V₂，代表盘内反推力。回弹到1.25毫升时，青圆占整圆的八成，1减0.8留下两成金环，100牛顿的两成就是20牛顿。
+===画面===
+const volume=1+t
+const ratio=1/volume
+const force=100*(1-ratio)
+const radius=105
+const innerRadius=radius*sqrt(ratio)
+const cx=318
+const cy=150
+oval(cx,cy,radius,radius,gold,0.82)
+oval(cx,cy,innerRadius,innerRadius,aqua)
+ring(cx,cy,radius,ink,2)
+ring(cx,cy,innerRadius,aqua,2)
+dash(cx,cy,cx,cy-innerRadius,ink,1,0.5)
+dot(cx,cy,3,ink)
+line(152,78,199,78,muted,2)
+line(199,78,234,87,muted,2)
+dot(234,87,3,ink)
+mark(109,78,"pₐA",ink)
+line(149,189,205,189,aqua,2)
+line(205,189,cx-innerRadius*0.55,174,aqua,2)
+mark(99,189,"V₁/V₂",ink)
+line(cx+(radius+innerRadius)/2,cy,466,cy,gold,2)
+line(466,cy,489,177,gold,2)
+line(489,177,508,177,gold,2)
+mark(544,177,"F⊥",ink)
+meter("容积比",ratio,2,"1",aqua)
+meter("压紧力",force,1,"N",gold)

@@ -1,0 +1,29 @@
+两点靠近，斜率会变吗？
+缩小温差
+从蓝点出发，沿灰虚线向右走的是ΔT，再沿紫线向上走的是ΔU。定容时，把温差从10 K缩到2 K，内能差也缩到原来的五分之一，斜率便保持不变。再除以摩尔数n，就得到每摩尔的3R/2。
+===画面===
+const n=0.0100
+const gas=8.314
+const gap=10-8*t
+const change=1.5*n*gas*gap
+const left=182
+const base=207
+const right=left+34*gap
+const high=base-112*change
+const edge=580
+const edgeEnergy=1.5*n*gas*(edge-left)/34
+arrow(86,244,605,244,muted,2)
+arrow(86,244,86,33,muted,2)
+mark(611,245,"T",muted)
+mark(65,38,"U",muted)
+line(116,base+112*1.5*n*gas*(left-116)/34,edge,base-112*edgeEnergy,blue,3)
+dash(86,base,left,base,muted,1)
+dash(left,base,left,244,muted,1)
+dash(left,base,right,base,muted,2)
+line(right,base,right,high,violet,3)
+dot(left,base,6,blue)
+dot(right,high,7,gold)
+mark((left+right)/2,base+21,"ΔT",muted)
+mark(right+28,(base+high)/2,"ΔU",violet)
+meter("温差",gap,1,"K",muted)
+meter("内能差",change,3,"J",violet)

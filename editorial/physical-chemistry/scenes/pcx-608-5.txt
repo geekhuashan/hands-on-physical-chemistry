@@ -1,0 +1,32 @@
+为什么剩下两个乘积？
+增大离子强度
+把同号的总电荷平方画成一块分四格的正方形。灰色对角两格是 zA² 和 zB²，减去它们后，两个金格各是一份 zAzB。示意中每格面积随 A√I 变大，两份交叉项始终一起计入。
+===画面===
+const I=lerp(0.001,0.004,t)
+const w=0.509*sqrt(I)
+const s=87*sqrt(w/(0.509*sqrt(0.004)))
+const x=320-s
+const y=153-s
+box(x,y,s,s,muted,0.13)
+box(320,153,s,s,muted,0.13)
+box(320,y,s,s,gold,0.62)
+box(x,153,s,s,gold,0.62)
+frame(x,y,2*s,2*s,ink,2)
+line(320,y,320,y+2*s,ink,2)
+line(x,153,x+2*s,153,ink,2)
+line(x+10,y+10,310,143,muted,2)
+line(x+10,143,310,y+10,muted,2)
+line(330,163,310+s,143+s,muted,2)
+line(330,143+s,310+s,163,muted,2)
+line(x,y-10,318,y-10,blue,2)
+line(322,y-10,320+s,y-10,aqua,2)
+line(x-10,y,x-10,151,blue,2)
+line(x-10,155,x-10,153+s,aqua,2)
+dash(320+s/2,y+s/2,465,y+s/2,gold,2)
+dash(x+s/2,153+s/2,175,153+s/2,gold,2)
+mark(x+s/2,y-27,"zA",blue)
+mark(320+s/2,y-27,"zB",aqua)
+mark(490,y+s/2,"AB",gold)
+mark(150,153+s/2,"BA",gold)
+meter("单份乘积项",w,4,"1",gold)
+meter("速率比对数",2*w,4,"1",gold)

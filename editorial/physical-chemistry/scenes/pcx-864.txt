@@ -1,0 +1,68 @@
+三格六颗纽扣，遇到磁场怎么分？
+终点 3 mT
+终点 6 mT
+三格六颗|先看针线盒上排的三格，每格一蓝一绿，两色对应同一轨道投影下的两种自旋投影。|(2L+1)(2S+1)=3\times2
+投影归列|纽扣移到下排时按两投影之和归列，中间两列各有两个位置，右图两支各占其中一个。|m_J=m_L+m_S,\quad g_J=2J+1
+弱场拉开|沿右图金色竖线看同一支的相邻能级，间距随磁场增大，右侧读数显示四态那支的间隔。|\Delta E/h=g_{\mathrm L}(\mu_B/h)B
+假设原子满足LS耦合与线性弱场条件，两支零场间距为示意，磁场到3毫特斯拉时四态那支的相邻间隔约为56兆赫。
+针线盒排扣
+弱场能级扇形
+逐渐调强磁场
+===画面===
+const u=ease(t,0,0.9), sort=ease(t,0.12,0.65), field=(k===0?3:6)*u;
+const gx=379, span=219, tip=gx+span*field/6, scale=0.29;
+box(0,0,640,300,faint);
+line(321,28,321,272,faint,1,0.65);
+box(27,28,260,245,faint,0.5,24);
+box(33,34,248,233,muted,0.23,19);
+box(42,46,230,92,blue,0.10,13);
+box(42,165,230,88,aqua,0.08,13);
+frame(27,28,260,245,muted,2,0.88,24);
+frame(42,46,230,92,muted,1,0.74,13);
+frame(42,165,230,88,muted,1,0.74,13);
+box(139,262,36,10,muted,0.65,4);
+line(118,49,118,135,muted,2,0.6);
+line(195,49,195,135,muted,2,0.6);
+line(99,167,99,251,muted,2,0.6);
+line(157,167,157,251,muted,2,0.6);
+line(215,167,215,251,muted,2,0.6);
+arrow(157,143,157,159,gold,2,0.35+0.55*sort);
+for(let i=0;i<6;i++){
+const cell=floor(i/2), spin=i-2*cell, col=cell+spin;
+const x0=80+77*cell, y0=70+43*spin;
+const x1=70+58*col, y1=col===0||col===3?209:186+43*spin;
+const x=lerp(x0,x1,sort), y=lerp(y0,y1,sort);
+const hue=spin===0?blue:aqua;
+ring(x0,y0,14,hue,1,0.52*sort);
+ring(x1,y1,14,hue,1,0.24);
+oval(x+1,y+4,15,14,faint,0.8);
+dot(x,y,14,hue,0.95);
+ring(x,y,10,ink,1,0.55);
+dot(x-3.7,y,1.9,faint);
+dot(x+3.7,y,1.9,faint);
+}
+for(let i=0;i<4;i++){
+const xx=gx+span*i/3;
+line(xx,27,xx,251,faint,1,0.58);
+}
+for(let i=0;i<5;i++){
+const yy=36+48*i;
+line(gx,yy,598,yy,faint,1,0.58);
+}
+arrow(gx,251,607,251,muted,1.5,0.9);
+arrow(gx,251,gx,22,muted,1.5,0.9);
+mark(356,29,"E/h",ink);
+mark(601,273,"B",ink);
+dash(tip,28,tip,251,gold,1,0.65);
+for(let i=0;i<6;i++){
+const upper=i<4, mid=upper?83:196, m=upper?i-1.5:i-4.5;
+const slope=14*(upper?4/3:2/3)*m, hue=upper?violet:aqua;
+const yy=mid-scale*slope*field, end=mid-scale*slope*6;
+line(gx,mid,gx+span,mid,hue,1.3,0.35);
+line(gx,mid,tip,yy,hue,2.3,0.94);
+dot(tip,yy,3.6,gold);
+}
+ring(gx,83,5,violet,1.5,0.95);
+ring(gx,196,5,aqua,1.5,0.95);
+meter("磁场",field,2,"mT",blue);
+meter("四态间隔",14*4/3*field,1,"MHz",gold);

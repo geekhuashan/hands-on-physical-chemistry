@@ -1,0 +1,34 @@
+平面在这道切口哪儿贴上？
+转动试托平面
+固定u＝0.10，蓝线表示g除以K，金线表示试托平面在切口上的高度。切点的v从0.06移到0.12，两线只在切点等高。红段量的是v＝0.02处的能量差，随滑块增大且始终为正。
+===画面===
+const s=lerp(0.05,0.10,t)
+const denom=1.2
+const contact=denom*s
+const sample=0.02
+const gap=pow(sample-contact,2)/denom
+const base=187
+const scale=6000
+const sampleX=90+3000*sample
+const contactX=90+3000*contact
+const contactY=base-scale*contact*contact/denom
+line(90,base,587,base,muted,2)
+arrow(90,base,587,base,muted,2)
+arrow(90,264,90,42,muted,2)
+dash(sampleX,base,sampleX,base-scale*sample*sample/denom,faint,2)
+dash(contactX,base,contactX,contactY,muted,1.5)
+dash(90,contactY,contactX,contactY,faint,1.5)
+for(let i=0;i<40;i++){
+const a=0.004*i
+const b=a+0.004
+line(90+3000*a,base-scale*a*a/denom,90+3000*b,base-scale*b*b/denom,blue,3)
+}
+line(90,base+scale*s*s*denom,570,base-scale*(2*s*0.16-s*s*denom),gold,3)
+line(sampleX,base-scale*sample*sample/denom,sampleX,base-scale*(2*s*sample-s*s*denom),red,4)
+dot(sampleX,base-scale*sample*sample/denom,3,red)
+dot(sampleX,base-scale*(2*s*sample-s*s*denom),3,red)
+ring(contactX,contactY,6,gold,3)
+mark(52,44,"g/K",ink)
+mark(603,185,"v",ink)
+meter("切点醇偏移",contact,3,"无量纲",gold)
+meter("红段能量差",1000*gap,2,"J/mol",red)

@@ -1,0 +1,39 @@
+水少占一点，为什么要更热？
+减少水的比例
+蓝点和紫块分别示意水和溶质，液面上方单独画出气泡的受压示意。水的摩尔分数从一降到零点九八，金色温柱随之升高，使溶液的饱和蒸气压始终等于外压。
+===画面===
+const Tb=373.15;
+const C=40700/8.314;
+const x=1-0.02*t;
+const T=1/(1/Tb+log(x)/C);
+const h=45+140*(T-Tb)/3;
+line(100,80,100,255,ink,3);
+line(100,255,450,255,ink,3);
+line(450,255,450,80,ink,3);
+box(102,165,346,88,blue,0.12);
+line(102,165,448,165,blue,2);
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5);
+const row=floor(i/5);
+const X=130+66*col;
+const Y=184+18*row;
+if(i<19){
+dot(X,Y,5,blue);
+}else{
+dot(X,Y,5,blue,1-t);
+box(X-5,Y-5,10,10,violet,t,2);
+}
+}
+oval(275,126,48,30,aqua,0.12);
+oval(275,126,48,30,aqua,0.25);
+arrow(275,126,335,126,aqua,3);
+arrow(395,126,335,126,muted,3);
+mark(272,76,"内压",aqua);
+mark(397,76,"外压",muted);
+frame(511,55,20,178,ink,2,10);
+box(517,230-h,8,h,gold,1,4);
+dot(521,238,14,gold);
+mark(561,57,"T",gold);
+mark(61,204,"x_A",blue);
+meter("水摩尔分数",x,3,"1",blue);
+meter("平衡温度",T,2,"K",gold);

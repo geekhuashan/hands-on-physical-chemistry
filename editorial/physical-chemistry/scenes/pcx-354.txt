@@ -1,0 +1,69 @@
+零温反应焓少五千焦，平衡常数翻几倍？
+零温焓−90
+零温焓−95
+数卡片|蓝色氮气卡撤一张，青色氢气卡撤三张，紫色氨卡添两张，张数就是三种气体的计量权重。|\nu_i=(-1,-3,+2)
+合两项|把三种气体的自由能函数按带符号的张数加总，乘温度得负九十五千焦每摩尔，再加零温反应焓。|\Delta_rG^\circ=\Delta_rH^\circ(0)+T\sum_i\nu_i\Phi_i
+取指数|用负的反应自由能除以气体常数与温度的乘积，再取指数，沿右侧曲线看琥珀点陡升。|K^\circ=e^{-\Delta_rG^\circ/(RT)}
+假设温度为500开，滑动示意逐步加上温度项，两档终点的平衡常数相差约3.33倍，零温焓按千焦每摩尔反应计。
+分子计量卡
+平衡常数曲线
+滑入温度项
+===画面===
+const u=ease(t,0,0.94), h=k===0?90:95, rt=8.314*500, g=h+95*u, kval=exp(1000*g/rt), x0=381, y0=251, xs=2.16, ys=187, scale=7.5*pow(10,19);
+const px=x0+(g-85)*xs, py=y0-ys*kval/scale, hx=x0+(h-85)*xs, hy=y0-ys*exp(1000*h/rt)/scale;
+box(20,26,274,248,faint,0.18,18);
+frame(20,26,274,248,muted,1,0.5,18);
+line(36,108,278,108,faint,1,0.7);
+line(36,183,278,183,faint,1,0.7);
+line(320,28,320,272,faint,1,0.7);
+for(let row=0;row<3;row++){
+const cy=69+75*row, c=row===0?blue:row===1?aqua:violet, direction=row===2?-1:1, count=row===0?1:row===1?3:2;
+const start=row===2?164:40, end=start+114*direction, x=start+114*direction*u;
+for(let j=0;j<3;j++){
+if(j<count&&(row===2?u>j/3:u<(j+1)/(count+1))){
+const offset=j*39, gx=start+offset, ax=x+offset, cx=ax+16;
+frame(gx,cy-21,32,42,c,1,0.34,5);
+frame(end+offset,cy-21,32,42,c,1,0.22,5);
+box(ax,cy-21,32,42,c,0.24,5);
+frame(ax,cy-21,32,42,c,1.5,0.94,5);
+line(ax+6,cy-13,ax+26,cy-13,c,1,0.56);
+if(row===2){
+line(cx,cy+1,cx-7,cy+8,c,1.5);
+line(cx,cy+1,cx+7,cy+8,c,1.5);
+line(cx,cy+1,cx,cy-7,c,1.5);
+dot(cx,cy+1,4,c);
+dot(cx-7,cy+8,2.4,ink);
+dot(cx+7,cy+8,2.4,ink);
+dot(cx,cy-7,2.4,ink);
+}else{
+const atom=row===0?4.8:3.5;
+line(cx-6,cy+3,cx+6,cy+3,c,2);
+dot(cx-6,cy+3,atom,c);
+dot(cx+6,cy+3,atom,c);
+}
+}
+}
+arrow(150-15*direction,cy+29,150+15*direction,cy+29,c,1.8,0.85);
+}
+for(let j=1;j<5;j++){
+const gx=x0+j*47, gy=y0-j*43;
+line(gx,48,gx,y0,faint,1,0.5);
+line(x0,gy,609,gy,faint,1,0.5);
+}
+arrow(x0,y0,612,y0,muted,1.6);
+arrow(x0,y0,x0,42,muted,1.6);
+mark(362,58,"K",ink);
+mark(552,272,"−ΔᵣG° (kJ/mol)",ink);
+for(let j=0;j<56;j++){
+const a=85+105*j/56, b=85+105*(j+1)/56;
+line(x0+(a-85)*xs,y0-ys*exp(1000*a/rt)/scale,x0+(b-85)*xs,y0-ys*exp(1000*b/rt)/scale,blue,1.8,0.56);
+const p=h+(g-h)*j/56, q=h+(g-h)*(j+1)/56;
+line(x0+(p-85)*xs,y0-ys*exp(1000*p/rt)/scale,x0+(q-85)*xs,y0-ys*exp(1000*q/rt)/scale,gold,2.7,0.9);
+}
+dash(px,y0,px,py,gold,1,0.6);
+dash(x0,py,px,py,gold,1,0.45);
+ring(hx,hy,4,blue,1.6);
+ring(px,py,8,gold,1.4,0.48);
+dot(px,py,4,gold);
+meter("累计自由能",-g,1,"kJ/mol",blue);
+meter("指数值",kval,2,"",blue);

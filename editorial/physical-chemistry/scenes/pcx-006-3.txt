@@ -1,0 +1,49 @@
+分母里的体积从哪来？
+拉大方盒边长
+示意中，三颗分子的质量与法向速率各自固定，金色轨迹都要跟着盒子变长。边长 L 加倍，往返时间加倍，每颗的平均力减半。再摊到放大四倍的蓝色壁面 L² 上，压强 p 就剩八分之一，分母合成了体积 V。
+===画面===
+const L=1+t
+const m=1
+const sum=1*1+2*2+3*3
+const V=L*L*L
+const p=m*sum/V
+const w=160*L
+const h=75*L
+const dx=44*L
+const dy=24*L
+const left=320-(w+dx)/2
+const right=left+w
+const top=148-(h-dy)/2
+const bottom=top+h
+line(left,top,right,top,ink,2)
+line(left,top,left,bottom,ink,2)
+line(left,bottom,right,bottom,ink,2)
+line(left,top,left+dx,top-dy,ink,2)
+line(left+dx,top-dy,right+dx,top-dy,ink,2)
+dash(left+dx,top-dy,left+dx,bottom-dy,muted,1)
+dash(left+dx,bottom-dy,right+dx,bottom-dy,muted,1)
+dash(left,bottom,left+dx,bottom-dy,muted,1)
+for(let i=0;i<13;i++){
+const f=i/12
+line(right+dx*f,top-dy*f,right+dx*f,bottom-dy*f,blue,3,0.25)
+}
+line(right,top,right+dx,top-dy,blue,2)
+line(right,bottom,right+dx,bottom-dy,blue,2)
+for(let i=0;i<3;i++){
+const f=(i+1)/4
+const y=top+h*f-dy*0.35
+const start=left+dx*0.35
+const end=right+dx*0.35
+const phase=(i+1)*t/L
+const x=start+w*(1-abs(2*(phase-floor(phase))-1))
+dash(start,y,end,y,gold,2,0.75)
+dot(x,y,6,gold)
+line(right,y+dy*0.35,right+dx,y-dy*0.65,blue,1,0.65)
+}
+line(left,bottom+16,right,bottom+16,muted,1)
+line(left,bottom+11,left,bottom+21,muted,1)
+line(right,bottom+11,right,bottom+21,muted,1)
+mark((left+right)/2,bottom+34,"L",ink)
+mark(right+dx+31,top+h/2-dy/2,"L²",blue)
+meter("盒内体积",V,2,"m³",blue)
+meter("右壁压强",p,2,"Pa",blue)

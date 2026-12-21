@@ -1,0 +1,76 @@
+同一块冰在盐水里会多露多少？
+淡水 1.000
+盐水 1.050
+结冰变大|蓝色冰块上端的虚线标出同一份水冻前的高度，冰顶与虚线之间就是冻结多出的体积。|V_i=\frac{91.7}{0.917}=100
+松手上浮|冰顶穿出水面后，排水体积随冰块上升而减小，右边金点沿蓝线向左下方移动。|F_b=\rho_w gV_{\rm sub}
+水线停稳|金点落在整块冰的重量线上，读出它所需的排水体积，再用冰的总体积减去这一份。|V_i-V_{\rm sub}=V_i-\frac{m}{\rho_w}
+近零度示意中假设冰块保持直立且忽略融化，密度用克每立方厘米，淡水中浮稳时露出八点三立方厘米。
+杯中冰块
+排水与浮力
+松手让冰上浮
+===画面===
+const density=k===0?1:1.05, equilibrium=91.7/density, weight=91.7*0.00981;
+const travel=ease(t,0,0.94), iceHeight=124, riseFactor=0.39;
+const lift=8+(1.24-riseFactor)*(100-equilibrium);
+const heightAbove=max(0,(lift*travel-8)/(1-riseFactor/1.24));
+const exposed=heightAbove/1.24, submerged=100-exposed, force=density*submerged*0.00981;
+const waterY=148-riseFactor*submerged, iceY=148-riseFactor*100+8-lift*travel;
+const frozenMark=iceY+1.24*8.3, freezeCue=1-ease(t,0.25,0.47);
+const graphLeft=370, graphBottom=248, graphWidth=224, graphHeight=188;
+const pointX=graphLeft+(submerged-84)*graphWidth/18, startX=graphLeft+16*graphWidth/18;
+const pointY=graphBottom-(force-0.80)*graphHeight/0.26;
+const startY=graphBottom-(density*100*0.00981-0.80)*graphHeight/0.26;
+const weightY=graphBottom-(weight-0.80)*graphHeight/0.26;
+const topLineY=graphBottom-(density*102*0.00981-0.80)*graphHeight/0.26;
+const bottomLineY=graphBottom-(density*84*0.00981-0.80)*graphHeight/0.26;
+box(0,0,640,300,faint);
+line(320,32,320,268,faint,1,0.4);
+box(53,58,208,204,blue,0.06,18);
+box(62,waterY,190,254-waterY,k===0?blue:aqua,0.20,4);
+dash(64,148,250,148,muted,1,0.55);
+dash(64,109,250,109,aqua,1,0.52);
+line(60,61,60,245,muted,3);
+line(254,61,254,245,muted,3);
+arc(76,245,16,pi/2,pi,muted,3);
+arc(238,245,16,0,pi/2,muted,3);
+line(76,261,238,261,muted,3);
+line(51,61,68,61,ink,2,0.75);
+line(246,61,263,61,ink,2,0.75);
+for(let i=0;i<10;i++){
+const tickY=81+i*16, tickWidth=i%2===0?9:5;
+line(253-tickWidth,tickY,252,tickY,muted,1,0.65);
+}
+frame(112,117,90,iceHeight,aqua,1,0.33,5);
+box(112,iceY,90,iceHeight,blue,0.44,5);
+if(heightAbove>0){
+box(112,iceY,90,heightAbove,ink,0.20,3);
+}
+frame(112,iceY,90,iceHeight,ink,2,0.9,5);
+line(119,iceY+6,195,iceY+6,ink,1,0.35);
+dash(114,frozenMark,200,frozenMark,ink,1.5,freezeCue);
+line(211,iceY,211,frozenMark,gold,2,freezeCue);
+line(207,iceY,215,iceY,gold,2,freezeCue);
+line(207,frozenMark,215,frozenMark,gold,2,freezeCue);
+line(62,waterY,112,waterY,aqua,2);
+line(112,waterY,202,waterY,aqua,2,0.8);
+line(202,waterY,252,waterY,aqua,2);
+dot(239,waterY,3,gold);
+arrow(91,iceY+57,91,iceY+30,gold,2,0.82*(1-ease(t,0.65,0.94)));
+for(let i=0;i<6;i++){
+const gridX=graphLeft+i*graphWidth/5, gridY=graphBottom-i*graphHeight/5;
+line(gridX,graphBottom,gridX,60,faint,1,0.38);
+line(graphLeft,gridY,594,gridY,faint,1,0.38);
+}
+arrow(graphLeft,graphBottom,605,graphBottom,muted,2);
+arrow(graphLeft,graphBottom,graphLeft,49,muted,2);
+mark(371,33,"F",ink);
+mark(604,268,"V",ink);
+dash(graphLeft,weightY,594,weightY,violet,2,0.85);
+line(graphLeft,bottomLineY,594,topLineY,blue,2,0.72);
+line(startX,startY,pointX,pointY,aqua,4,0.9);
+dash(pointX,pointY,pointX,graphBottom,gold,1,0.8);
+dash(graphLeft,pointY,pointX,pointY,gold,1,0.55);
+ring(startX,startY,5,aqua,1.5,0.9);
+dot(pointX,pointY,5,gold);
+meter("露出体积",exposed,1,"cm³",blue);
+meter("浮力",force,3,"N",blue);

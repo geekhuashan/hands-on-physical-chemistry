@@ -1,0 +1,80 @@
+铝盒盖弹出的电子会落在哪两档？
+光子1486.6eV
+光子1496.6eV
+照盒盖|沿左图的斜光束找到盒盖薄膜，青点从膜中逸出，蓝点从下方金属穿膜而出。|E_k=\frac{m_ev^2}{2}
+换能标|滑动时看右上金点逐档向右扫过动能谱，每档扣除动能和功函数，右下对应点就向左走。|E_b=h\nu-E_k-\phi_a
+量峰距|沿虚线找青峰与蓝峰的位置，青峰在动能轴偏左，换成结合能后偏右，两峰仍相隔一点七电子伏特。|\Delta E_b=-\Delta E_k
+假设样品接地且无荷电，膜厚与电子飞行均为示意，主例中金属峰的动能为1409.8电子伏特。
+铝盒盖剖面
+双能标谱
+扫过动能档
+===画面===
+const u=ease(t,0,0.94), photon=1486.6+10*k, work=4.0;
+const metal=photon-work-72.8, oxide=photon-work-74.5;
+const scan=metal-3.4+5.2*u, binding=photon-work-scan;
+const scale=15, kineticOrigin=1406, bindingOrigin=69;
+const gateX=363+scale*(scan-kineticOrigin), bindX=419+scale*(binding-bindingOrigin);
+const oxX=363+scale*(oxide-kineticOrigin), metX=363+scale*(metal-kineticOrigin);
+const oxB=419+scale*(74.5-bindingOrigin), metB=419+scale*(72.8-bindingOrigin);
+const oxH=exp(-pow((scan-oxide)/0.34,2)/2), metH=exp(-pow((scan-metal)/0.40,2)/2);
+const topY=112-52*oxH-62*metH, bottomY=239-52*oxH-62*metH;
+box(0,0,640,300,faint);
+box(28,170,192,45,blue,0.22,8);
+box(32,174,184,14,blue,0.19,4);
+frame(28,170,192,45,muted,1.5,0.9,8);
+box(28,164,192,8,aqua,0.39,4);
+line(33,164,215,164,aqua,2,0.88);
+line(39,207,208,207,ink,1,0.18);
+box(41,215,20,18,muted,0.32,4);
+box(185,215,20,18,muted,0.32,4);
+for(let i=0;i<12;i++){
+const x=41+15*i;
+dot(x,195,2.2,blue,0.66);
+dot(x,168,1.25,aqua,0.9);
+}
+line(51,43,114,161,violet,15,0.13);
+arrow(51,43,114,161,violet,k===0?2.5:4,0.95);
+oval(119,165,21,4,violet,0.42);
+box(233,59,59,56,muted,0.23,12);
+frame(233,59,59,56,muted,1.5,0.86,12);
+box(229,73,9,28,blue,0.55,3);
+line(234,81,234,94,ink,2,0.9);
+line(246,87,280,87,muted,2,0.7);
+dot(279,87,4,gold,0.22+0.75*max(oxH,metH));
+dash(113,168,231,83,aqua,1,0.46);
+dash(130,192,231,93,blue,1,0.55);
+for(let i=0;i<5;i++){
+const phase=t*8+i/5;
+const travel=phase-floor(phase);
+dot(lerp(113,231,travel),lerp(168,83,travel),2.7,aqua,0.9);
+dot(lerp(130,231,travel),lerp(192,93,travel),2.7,blue,0.93);
+}
+arrow(363,112,608,112,muted,1.4);
+arrow(363,112,363,37,muted,1.4);
+arrow(363,239,608,239,muted,1.4);
+arrow(363,239,363,164,muted,1.4);
+mark(595,131,"Eₖ",ink);
+mark(595,259,"Eᵦ",ink);
+dash(oxX,60,oxX,112,aqua,1,0.43);
+dash(metX,50,metX,112,blue,1,0.43);
+dash(oxB,187,oxB,239,aqua,1,0.43);
+dash(metB,177,metB,239,blue,1,0.43);
+for(let i=0;i<96;i++){
+const x=363+2.5*i, nextX=x+2.5;
+const kinetic=kineticOrigin+(x-363)/scale, nextKinetic=kineticOrigin+(nextX-363)/scale;
+const corresponding=photon-work-kinetic, nextBinding=photon-work-nextKinetic;
+const displayB=bindingOrigin+(x-419)/scale, nextDisplayB=bindingOrigin+(nextX-419)/scale;
+const height=52*exp(-pow((kinetic-oxide)/0.34,2)/2)+62*exp(-pow((kinetic-metal)/0.40,2)/2);
+const nextHeight=52*exp(-pow((nextKinetic-oxide)/0.34,2)/2)+62*exp(-pow((nextKinetic-metal)/0.40,2)/2);
+const heightB=52*exp(-pow((displayB-74.5)/0.34,2)/2)+62*exp(-pow((displayB-72.8)/0.40,2)/2);
+const nextHeightB=52*exp(-pow((nextDisplayB-74.5)/0.34,2)/2)+62*exp(-pow((nextDisplayB-72.8)/0.40,2)/2);
+line(x,112-height,nextX,112-nextHeight,corresponding>73.65?aqua:blue,2.6,nextKinetic<=scan?1:0.30);
+line(x,239-heightB,nextX,239-nextHeightB,displayB>73.65?aqua:blue,2.6,displayB>=binding?1:0.30);
+}
+dash(gateX,topY,gateX,112,gold,1,0.75);
+dash(bindX,bottomY,bindX,239,gold,1,0.75);
+dot(gateX,topY,3.7,gold);
+dot(bindX,bottomY,3.7,gold);
+line(metB,250,oxB,250,ink,1.3,ease(t,0.75,0.94));
+meter("动能档",scan,1,"eV",blue);
+meter("结合能档",binding,1,"eV",blue);

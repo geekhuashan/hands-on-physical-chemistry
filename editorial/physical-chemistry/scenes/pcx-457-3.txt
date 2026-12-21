@@ -1,0 +1,28 @@
+一加一减怎么刚好抵消？
+调大电位偏移
+条长表示两笔负数各自的绝对值，灰虚线标出偏移为零时的接缝。调大偏移时，蓝段缩短多少，青段就增长多少。总长固定，两笔带负号的账相加始终为每摩尔负两万焦耳。
+===画面===
+const delta=0.010+0.010*t
+const shift=96485*delta
+const seam=78+0.024*(8000-shift)
+const ref=270
+box(78,113,seam-78,74,blue,0.23)
+box(seam,113,558-seam,74,aqua,0.25)
+box(seam,113,ref-seam,74,gold,0.43)
+for(let i=0;i<8;i++){
+const y=120+i*8
+line(seam+4,y,ref-4,y,aqua,1,0.65)
+}
+frame(78,113,480,74,ink,2)
+dash(ref,99,ref,200,muted,2)
+line(seam,113,seam,187,ink,3)
+line(78,216,558,216,ink,2)
+line(78,208,78,223,ink,2)
+line(558,208,558,223,ink,2)
+arrow(ref,90,seam,90,gold,3)
+mark((seam+ref)/2,64,"Fδ",ink)
+mark((78+seam)/2,150,"μ₊′",ink)
+mark((ref+558)/2,150,"μ₋′",ink)
+mark(318,247,"Σ",ink)
+meter("抵消量",shift,2,"J/mol",gold)
+meter("两项合计",-20000,0,"J/mol",ink)

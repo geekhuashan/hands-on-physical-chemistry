@@ -1,0 +1,38 @@
+同一级台阶，为何变矮了？
+升高温度
+蓝色台阶的能量是紫色截止能量的一半，截止能量除以玻尔兹曼常数得到40开尔文的德拜温度。温度从5升到10开尔文，金色热能尺加倍，同一台阶从四把尺高变成两把。
+===画面===
+const temperature=5+5*t
+const stepInKelvin=20
+const cutoffInKelvin=40
+const base=239
+const scale=4
+const stepTop=base-scale*stepInKelvin
+const cutoffTop=base-scale*cutoffInKelvin
+const rulerTop=base-scale*temperature
+const ratio=stepInKelvin/temperature
+line(99,base,548,base,muted,2)
+box(250,stepTop,192,base-stepTop,blue,0.15)
+line(250,base,250,stepTop,blue,4)
+line(250,stepTop,442,stepTop,blue,4)
+line(442,stepTop,442,base,blue,2,0.5)
+dash(250,cutoffTop,548,cutoffTop,violet,2)
+dash(183,stepTop,250,stepTop,blue,1,0.6)
+box(153,rulerTop,21,base-rulerTop,gold,0.32)
+line(153,rulerTop,174,rulerTop,gold,3)
+line(153,base,174,base,gold,3)
+arrow(163,base-2,163,rulerTop,gold,2)
+for(let i=1;i<4;i++){
+const y=base-i*scale*temperature
+if(y>stepTop){
+line(207,y,233,y,gold,2)
+}
+}
+line(207,base,233,base,gold,2)
+arrow(482,base,482,stepTop,blue,2)
+arrow(548,base,548,cutoffTop,violet,2)
+mark(112,210,"kBT",gold)
+mark(482,142,"ℏω",blue)
+mark(548,56,"ℏωᴅ",violet)
+meter("温度",temperature,1,"K",gold)
+meter("台阶比",ratio,2,"1",blue)

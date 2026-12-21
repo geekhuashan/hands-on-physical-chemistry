@@ -1,0 +1,32 @@
+取倒数后为何每分钟加一样多？
+延长反应时间
+示意中矩形宽是c，高是1/c，乘积总为1。二级式里，浓度下降得多快本就含c²，取倒数时除以c²，恰好抵消，只剩k。蓝高是起点的0.100，10分钟里金高再加0.100，宽就从10缩到5。
+===画面===
+const T=10*t
+const r=0.100+0.010*T
+const c=1/r
+const w=36*c
+const h=900*r
+const extra=900*0.010*T
+const x=320-w/2
+const right=320+w/2
+const top=229-h
+dash(140,139,500,139,muted,1.5,0.6)
+box(x,139,w,90,blue,0.20)
+box(x,top,w,extra,gold,0.32)
+frame(x,top,w,h,ink,2)
+line(x,139,right,139,blue,2)
+line(x,240,right,240,blue,1.5)
+line(x,234,x,246,blue,1.5)
+line(right,234,right,246,blue,1.5)
+line(x-20,top,x-20,229,aqua,2)
+line(x-26,top,x-14,top,aqua,2)
+line(x-26,229,x-14,229,aqua,2)
+line(right+18,139,right+18,top,gold,2)
+line(right+12,top,right+24,top,gold,2)
+line(right+12,139,right+24,139,gold,2)
+mark(320,262,"c",blue)
+mark(x-52,(top+229)/2,"1/c",aqua)
+mark(right+47,(top+139)/2,"kt",gold)
+meter("浓度",c,2,"mmol/L",blue)
+meter("浓度倒数",r,3,"L/mmol",blue)

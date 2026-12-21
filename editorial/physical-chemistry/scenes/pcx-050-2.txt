@@ -1,0 +1,33 @@
+活塞变宽，功怎么没变？
+增大截面积
+筒内截面为矩形，垂直纸面的深度固定。外压恒为150千帕，金色薄片始终占1毫升。截面积由2增至4平方厘米时，总外力由30增至60牛顿，左移量由5减至2.5毫米，输入功始终为0.15焦耳。
+===画面===
+const area = lerp(2,4,t)
+const travel = 10/area
+const half = 15*area
+const top = 147-half
+const bottom = 147+half
+const start = 388
+const end = start-20*travel
+const force = 15*area
+box(99,top,end-99,2*half,aqua,0.16)
+box(end,top,start-end,2*half,gold,0.46)
+line(99,top,501,top,ink,3)
+line(99,bottom,501,bottom,ink,3)
+line(99,top,99,bottom,ink,3)
+dash(start,top-8,start,bottom+8,muted,2)
+box(end+12,140,505-end,14,muted,0.42,3)
+box(end,top+2,14,2*half-4,blue,1,3)
+line(end+4,top+8,end+4,bottom-8,aqua,2)
+line(end-18,top+4,end-18,bottom-4,blue,2)
+line(end-24,top+4,end-12,top+4,blue,2)
+line(end-24,bottom-4,end-12,bottom-4,blue,2)
+mark(end-42,147,"A",ink)
+arrow(end+16+2*force,top-24,end+16,top-24,blue,3)
+mark(end+16+force,36,"Fₑ",ink)
+dash(end,bottom+6,end,242,muted,1)
+dash(start,bottom+9,start,242,muted,1)
+arrow(start,240,end,240,red,3)
+mark((start+end)/2,266,"Δx",red)
+meter("总外力",force,1,"N",blue)
+meter("左移量",travel,2,"mm",red)

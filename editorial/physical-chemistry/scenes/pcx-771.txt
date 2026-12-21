@@ -1,0 +1,79 @@
+多收半克胶，长链还占几成？
+溶解度4/12
+溶解度2/7
+杯中起絮|沿滑条调差溶剂组成，蓝色长链先从液中聚成絮，紫色短链也可能随后聚入。|m_{i,0}=m_{i,\rm sol}+m_{i,\rm ppt}
+扣掉容量|从每档一克里扣掉溶解度乘液量，余量低于零就取零，右图两线各记一档析出量。|m_{i,\rm ppt}=\max(0,m_{i,0}-S_iV)
+算长链占比|蓝线读数除以两线读数之和，第一档条件下长链占百分之百，第二档约占百分之七十三。|w_{L,\rm ppt}=\frac{m_{L,\rm ppt}}{\sum_j m_{j,\rm ppt}}
+示意假设同温、液相恒为零点一零升且两档独立，按钮按长链和短链顺序列溶解度，单位为克每升，第一档终点收零点六克干胶。
+杯中胶液
+两档析出量
+提高差溶剂比例
+===画面===
+const u=ease(t,0,0.91), end=k===0?0.6:1, x=u*end;
+const first=min(x/0.6,1), next=max((x-0.6)/0.4,0);
+const capL=1.2-0.8*first-0.2*next, capS=1.8-0.6*first-0.5*next;
+const longMass=max(0,1-capL), shortMass=max(0,1-capS);
+const gx=375+215*x, gyL=247-214*longMass, gyS=247-214*shortMass;
+box(59,72,189,177,faint,0.18,17);
+box(64,103,179,141,aqua,0.08+0.13*x,13);
+line(65,103,242,103,aqua,2,0.82);
+line(69,108,238,108,aqua,1,0.26);
+oval(154,219,67,27,ink,0.14*(longMass+shortMass));
+for(let i=0;i<10;i++){
+const row=floor(i/2), col=i-2*row, drift=2*sin(7*x+i*1.7);
+const a=79+67*col+drift, b=112+17*row+2*cos(6*x+i);
+const c=117+66*col-drift, d=118+17*row+2*sin(5*x+i);
+const fL=clip(10*longMass-i), fS=clip(10*shortMass-i);
+const pL=lerp(a,93+54*col+6*row,fL), qL=lerp(b,205+7*row+3*col,fL);
+const pS=lerp(c,157+29*col+5*row,fS), qS=lerp(d,214+5*row-4*col,fS);
+line(pL,qL,pL+8,qL-2,blue,2);
+line(pL+8,qL-2,pL+15,qL+4,blue,2);
+line(pL+15,qL+4,pL+25,qL+1,blue,2);
+dot(pL,qL,2,blue);
+dot(pL+25,qL+1,2,blue);
+line(pS,qS,pS+9,qS-3,violet,2);
+dot(pS,qS,2,violet);
+dot(pS+9,qS-3,2,violet);
+}
+frame(59,72,189,177,muted,2,17);
+oval(153.5,72,94.5,10,faint,0.45);
+line(60,72,247,72,muted,1,0.63);
+for(let i=0;i<6;i++){
+const yy=120+19*i, xx=i-2*floor(i/2)===0?219:227;
+line(xx,yy,238,yy,muted,1,0.7);
+}
+line(84,85,84,96,aqua,1,0.45);
+line(92,85,92,93,aqua,1,0.27);
+line(55,265,252,265,faint,2,0.46);
+box(120,26,68,17,aqua,0.13,8);
+frame(120,26,68,17,muted,1,0.8,8);
+line(132,34,176,34,faint,2);
+line(132,34,132+44*x,34,aqua,2);
+dot(132+44*x,34,3,gold);
+arrow(154,48,154,62,aqua,2,0.76);
+for(let i=0;i<5;i++){
+const yy=247-53.5*i;
+line(375,yy,590,yy,faint,1,0.6);
+}
+dash(504,76,504,247,muted,1,0.34);
+dash(590,76,590,247,muted,1,0.34);
+arrow(375,247,606,247,muted,2);
+arrow(375,247,375,26,muted,2);
+mark(360,35,"m",ink);
+mark(607,265,"x",ink);
+for(let i=0;i<50;i++){
+const a0=i/50, a1=(i+1)/50;
+const l0=max(0,-0.2+0.8*min(a0/0.6,1)+0.2*max((a0-0.6)/0.4,0)), l1=max(0,-0.2+0.8*min(a1/0.6,1)+0.2*max((a1-0.6)/0.4,0));
+const s0=max(0,-0.8+0.6*min(a0/0.6,1)+0.5*max((a0-0.6)/0.4,0)), s1=max(0,-0.8+0.6*min(a1/0.6,1)+0.5*max((a1-0.6)/0.4,0));
+const opacity=a1<=x?0.96:0.29;
+line(375+215*a0,247-214*l0,375+215*a1,247-214*l1,blue,3,opacity);
+line(375+215*a0,247-214*s0,375+215*a1,247-214*s1,violet,2,opacity);
+}
+dash(gx,gyL,gx,247,gold,1,0.63);
+dash(375,gyL,gx,gyL,blue,1,0.57);
+dash(375,gyS,gx,gyS,violet,1,0.47);
+ring(gx,gyL,6,gold,2);
+dot(gx,gyL,3,blue);
+dot(gx,gyS,3,violet);
+meter("干胶总量",longMass+shortMass,2,"g",blue);
+meter("长链析出",longMass,2,"g",blue);

@@ -1,0 +1,32 @@
+为什么电量要取较小值？
+减少负极材料
+上排每个青格可接收一份电子，下排每个蓝格可交出两份。负极材料从五枚的量减到两枚的量，金条只覆盖两极都能供给或接收的范围。取两极电子上限的较小值乘以法拉第常数，电量从约1544库仑降到约772库仑。
+===画面===
+const metal=5-3*t
+const nickel=0.016
+const electrons=min(0.004*metal,nickel)
+const charge=96485*electrons
+const left=76
+const step=49
+const edge=left+2*step*metal
+line(left,85,left+8*step,85,aqua,2,0.6)
+line(left,211,edge,211,blue,2,0.65)
+for(let i=0;i<8;i++){
+const x=left+step*i
+box(x+4,94,41,40,aqua,0.35,5)
+frame(x+4,94,41,40,aqua,2,1,5)
+}
+box(left,151,step*min(2*metal,8),8,gold)
+for(let i=0;i<5;i++){
+const x=left+2*step*i
+const fill=min(90,max(0,edge-x-4))
+frame(x+4,176,90,35,muted,1,0.55,5)
+if(fill>0){
+box(x+4,176,fill,35,blue,0.78,5)
+}
+}
+dash(edge,172,edge,231,blue,2,0.7)
+mark(54,194,"M",blue)
+mark(55,154,"e⁻",ink)
+meter("电子上限",electrons,4,"mol",gold)
+meter("理论电量",charge,0,"C",blue)

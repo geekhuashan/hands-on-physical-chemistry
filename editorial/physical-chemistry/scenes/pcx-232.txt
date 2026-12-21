@@ -1,0 +1,76 @@
+浴盐罐口多干时，晶格水会往外跑？
+湿度20%
+湿度40%
+罐口换气|换入另一种湿度的空气时，先看罐口的青色水分子，再读左侧水蒸气分压。|p_w=\mathrm{RH}\,p_{\rm sat}
+从边界出发|右图虚线标出解离压力，金点沿曲线从边界移向选定湿度对应的一侧，罐里箭头指示水的迁移方向。|p_d=p^\circ e^{-\Delta_rG^\circ/(rRT)}
+读出方向|从金点向左读脱水自由能，落在零线下方时水倾向离开晶格，上方时倾向回到晶格。|\Delta_rG=rRT\ln(p_w/p_d)
+假设在298 K下两种纯固相共存且无盐水，湿度20%时分压为0.634 kPa，颗粒变白只作示意。
+浴盐罐剖面
+脱水自由能
+给罐口换气
+===画面===
+const temp=298, factor=2*8.314*temp, pd=100*exp(-24000/factor), target=3.17*(k===0?0.2:0.4);
+const u=ease(t,0,0.94), p=lerp(pd,target,u), dg=factor*log(p/pd)/1000, strength=abs(dg)/(k===0?1.1:2.4);
+const motion=ease(u,0,1), flow=0.15+0.85*strength, dry=k===0?1:0;
+const gx=377, gy=151, xscale=245, yscale=29, pmin=0.50, pmax=1.42;
+const edge=gx+(pd-pmin)*xscale, px=gx+(p-pmin)*xscale, py=gy-dg*yscale;
+for(let i=0;i<5;i++){
+const gridY=65+i*43;
+line(377,gridY,603,gridY,faint,1,0.42);
+}
+for(let i=0;i<5;i++){
+const gridX=400+i*43;
+line(gridX,50,gridX,230,faint,1,0.42);
+}
+box(73,78,168,179,blue,0.10,25);
+box(80,163,154,87,blue,0.16,17);
+frame(73,78,168,179,muted,3,0.9,25);
+line(84,109,84,217,ink,2,0.25);
+line(230,111,230,222,ink,2,0.25);
+box(68,70,178,19,blue,0.38,6);
+frame(68,70,178,19,ink,2,0.82,6);
+for(let i=0;i<4;i++){
+const tickY=119+i*25;
+line(244,tickY,253+(i===2?6:0),tickY,muted,1.5,0.8);
+}
+for(let i=0;i<12;i++){
+const row=floor(i/4), col=i-row*4, cx=103+col*32+(row===1?9:0), cy=168+row*29+3*sin(i*2.4);
+const frost=row===0?(0.28+0.63*dry*motion-0.23*(1-dry)*motion):0.08;
+line(cx-10,cy+2,cx-2,cy+8,blue,11,0.82);
+line(cx-3,cy+8,cx+8,cy+1,aqua,11,0.61);
+line(cx-8,cy-3,cx+3,cy-8,blue,10,0.9);
+line(cx+3,cy-8,cx+10,cy-1,aqua,9,0.8);
+line(cx-8,cy-3,cx+3,cy-8,ink,2,0.57);
+line(cx-4,cy-3,cx+4,cy+4,ink,2,frost);
+dot(cx+7,cy-2,3.8,ink,frost);
+dot(cx-6,cy+4,2.5,ink,frost);
+}
+if(k===0){
+arrow(189,145,189,102,aqua,2,0.85*strength);
+}else{
+arrow(189,102,189,145,aqua,2,0.85*strength);
+}
+for(let i=0;i<2;i++){
+const travel=clip(u*1.26-i*0.20), mx=137+i*17+4*sin(travel*pi), my=lerp(k===0?152:100,k===0?100:152,travel);
+ring(mx,my,7,aqua,1,0.42*flow);
+dot(mx,my,3.5,aqua,flow);
+}
+arrow(377,230,377,41,muted,1.6,0.95);
+arrow(377,230,606,230,muted,1.6,0.95);
+mark(378,29,"ΔG",ink);
+mark(607,249,"p",ink);
+dash(377,gy,602,gy,muted,1.2,0.78);
+dash(edge,gy,edge,230,aqua,1.5,0.65);
+mark(edge,249,"pᵈ",aqua);
+for(let i=0;i<40;i++){
+const a=lerp(pmin,pmax,i/40), b=lerp(pmin,pmax,(i+1)/40);
+line(gx+(a-pmin)*xscale,gy-factor*log(a/pd)*yscale/1000,gx+(b-pmin)*xscale,gy-factor*log(b/pd)*yscale/1000,blue,2,0.7);
+const c=lerp(pd,p,i/40), d=lerp(pd,p,(i+1)/40);
+line(gx+(c-pmin)*xscale,gy-factor*log(c/pd)*yscale/1000,gx+(d-pmin)*xscale,gy-factor*log(d/pd)*yscale/1000,gold,3,0.9);
+}
+dash(px,py,px,230,gold,1,0.52);
+dash(gx,py,px,py,gold,1,0.52);
+ring(edge,gy,5,aqua,2,0.9);
+dot(px,py,4.5,gold);
+meter("水分压",p,3,"kPa",aqua);
+meter("自由能",dg,2,"kJ/mol",gold);

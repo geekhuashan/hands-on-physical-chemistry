@@ -1,0 +1,33 @@
+时间片变窄，斜率怎么看？
+缩短时间片
+演示假设初始有100个激发分子，寿命为5纳秒。灰虚线夹出的横宽是Δt，红箭头向下，表示ΔN为负。把右端往左推，金色割线贴近蓝色切线，ΔN除以Δt就趋近此刻的变化率。
+===画面===
+const u = lerp(1.15,0.08,t)
+const n = 100*exp(-u)
+const nLeft = 100*exp(-0.5)
+const nRight = 100*exp(-0.5-u)
+const xLeft = 192
+const xRight = xLeft+220*u
+const yLeft = 235-1.8*nLeft
+const yRight = 235-1.8*nRight
+arrow(82,235,565,235,muted,2)
+arrow(82,235,82,35,muted,2)
+dash(xLeft,yLeft,xLeft,235,muted,1)
+dash(xRight,yLeft,xRight,235,muted,1)
+dash(xLeft,yLeft,xRight,yLeft,muted,1)
+line(130,yLeft-1.8*nLeft*62/220,427,yLeft+1.8*nLeft*235/220,blue,2,0.55)
+for(let i=0;i<48;i++){
+const a = i*2.1/48
+const b = (i+1)*2.1/48
+line(82+220*a,235-180*exp(-a),82+220*b,235-180*exp(-b),ink,3)
+}
+line(xLeft,yLeft,xRight,yRight,gold,3)
+arrow(xRight+10,yLeft,xRight+10,max(yRight,yLeft+8),red,2)
+dot(xLeft,yLeft,4,blue)
+dot(xRight,yRight,4,gold)
+mark(50,47,"N*",ink)
+mark(580,235,"t",ink)
+mark((xLeft+xRight)/2,261,"Δt",ink)
+mark(xRight+44,(yLeft+yRight)/2,"ΔN",red)
+meter("片宽",5*u,2,"ns",blue)
+meter("割线斜率",(nRight-nLeft)/(5*u),1,"10⁹ s⁻¹",red)

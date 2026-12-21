@@ -1,0 +1,30 @@
+十倍本领，能兑现多少？
+增大动力学电流
+蓝框宽度代表动力学电流密度，左侧括线标出金色高度，金色高度占框高的比例为f，对应公式里的括号。供料上限固定时，蓝框变宽，金色变矮，金色面积所代表的实际电流密度只升到约一点八二倍。
+===画面===
+const jK=100+900*t
+const jLimit=100
+const current=jK*jLimit/(jK+jLimit)
+const fraction=1-current/jLimit
+const fullHeight=190
+const filledHeight=fullHeight*fraction
+const totalWidth=0.46*jK
+const left=115
+const right=left+totalWidth
+const bottom=229
+const top=bottom-fullHeight
+const splitY=bottom-filledHeight
+box(left,top,totalWidth,fullHeight,blue,0.09)
+box(left,splitY,totalWidth,filledHeight,gold,0.78)
+frame(left,top,totalWidth,fullHeight,blue,2)
+line(left,splitY,right,splitY,gold,2)
+line(left,252,right,252,blue,2)
+line(left,245,left,259,blue,2)
+line(right,245,right,259,blue,2)
+line(94,splitY,94,bottom,gold,2)
+line(88,splitY,101,splitY,gold,2)
+line(88,bottom,101,bottom,gold,2)
+mark((left+right)/2,274,"jₖ",blue)
+mark(67,bottom-filledHeight/2,"f",ink)
+meter("动力电流密度",jK,0,"A/m²",blue)
+meter("实际电流密度",current,1,"A/m²",blue)

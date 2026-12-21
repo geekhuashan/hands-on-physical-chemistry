@@ -1,0 +1,36 @@
+珠窝翻倍，内能为何没变？
+抬高上层
+起点能隙为零，珠窝分层摆放只是为了看清。右盒每层两个圆的面积相加，始终等于左盒同层空环的面积，表示该层的总概率相同。两盒各层能量也相同，所以右盒总权重翻倍，平均内能仍与左盒相等。
+===画面===
+const w = exp(-t * log(2))
+const qa = 1 + w
+const p = w / qa
+const y = 147 - 49 * t
+const hi = 38 * sqrt(p)
+const lo = 38 * sqrt(1-p)
+line(229,248,578,248,muted,2)
+line(578,248,603,215,muted,2)
+line(229,248,254,215,muted,2)
+line(254,215,603,215,muted,2)
+line(229,y+28,578,y+28,muted,2)
+line(578,y+28,603,y-5,muted,2)
+line(229,y+28,254,y-5,muted,2)
+line(254,y-5,603,y-5,muted,2)
+line(229,y+28,229,248,faint,2)
+line(578,y+28,578,248,faint,2)
+oval(335,y+3,41,15,gold,0.19)
+oval(486,y-12,41,15,gold,0.19)
+oval(335,223,41,15,blue,0.19)
+oval(486,208,41,15,blue,0.19)
+dot(335,y,hi/sqrt(2),gold)
+dot(486,y-15,hi/sqrt(2),gold)
+dot(335,220,lo/sqrt(2),blue)
+dot(486,205,lo/sqrt(2),blue)
+ring(119,y,hi,gold,3)
+ring(119,220,lo,blue,3)
+dash(155,y,225,y,muted,1)
+dash(155,220,225,220,muted,1)
+mark(119,47,"A",ink)
+mark(409,47,"B",ink)
+meter("甲总权重",qa,2,"",blue)
+meter("乙总权重",2*qa,2,"",aqua)

@@ -1,0 +1,36 @@
+门口的浓度怎会变成速率？
+增加原料浓度
+蓝点向右穿过金色分界面后变为青绿。温度固定在298开尔文，κ取1，频率因子固定。原料浓度加倍，分界面的有效浓度c‡和每升每秒的正向转化量r也都加倍。
+===画面===
+const source = 0.5+0.5*t
+const crossing = source*exp(-80000/(8.314*298))
+const frequency = 6.21*pow(10,12)
+const spacing = 85/source
+const phase = 7*t-floor(7*t)
+box(62,83,516,144,blue,0.07,18)
+box(329,84,248,142,aqua,0.08,14)
+frame(62,83,516,144,muted,1.5,0.8,18)
+line(78,92,563,92,faint,1.5)
+line(78,218,563,218,faint,1.5)
+dash(320,71,320,237,gold,2)
+mark(320,50,"c‡",ink)
+mark(106,50,"cA",ink)
+mark(548,50,"r",ink)
+for(let i=0;i<36;i++){
+const row = floor(i/9)
+const column = i-9*row
+const offset = phase+0.12+0.21*row
+const x = 63+spacing*(column+offset-floor(offset))
+const y = 110+30*row
+if(x>76){
+if(x<563){
+const color = x<320 ? blue : aqua
+dot(x,y,4.7,color,0.9)
+ring(x,y,7.2,color,1,0.25)
+}
+}
+}
+arrow(285,246,355,246,gold,2.5)
+arrow(492,246,562,246,aqua,2.5)
+meter("有效浓度",crossing*pow(10,15),2,"10⁻¹⁵ mol/L",blue)
+meter("转化速率",frequency*crossing,4,"mol/(L·s)",aqua)

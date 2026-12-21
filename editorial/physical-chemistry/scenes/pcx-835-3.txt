@@ -1,0 +1,37 @@
+右墙为什么只收整半波？
+增加箱内相位
+蓝线的左端始终在零线上。把右端相位从π增到3π，金点在离开零线后，会在2π和3π处回到零线。右端相位每增加π，箱内就多一个半波，只有两端同时落在零线上的波形才满足箱壁条件。
+===画面===
+const phase=pi*(1+2*t);
+const end=sin(phase);
+const left=105;
+const right=535;
+const base=155;
+line(70,base,575,base,muted,2);
+arrow(575,base,595,base,muted,2);
+arrow(75,255,75,40,muted,2);
+dash(left,60,right,60,faint,1);
+dash(left,250,right,250,faint,1);
+line(left,55,left,255,ink,4);
+line(right,55,right,255,ink,4);
+for(let i=0;i<80;i++){
+const u=i/80;
+const v=(i+1)/80;
+line(left+430*u,base-70*sin(phase*u),left+430*v,base-70*sin(phase*v),blue,3);
+}
+for(let i=1;i<4;i++){
+const u=i*pi/phase;
+if(u<1){
+ring(left+430*u,base,6,aqua,2);
+}
+}
+dot(left,base,5,blue);
+dot(right,base-70*end,6,gold);
+ring(right,base,9,aqua,2);
+line(552,base,552,base-70*end,red,3);
+mark(48,42,"ψ",ink);
+mark(593,185,"x",ink);
+mark(left,278,"0",ink);
+mark(right,278,"L",ink);
+meter("箱内相位",phase,2,"rad",gold);
+meter("右端值",end,2,"示意单位",gold);

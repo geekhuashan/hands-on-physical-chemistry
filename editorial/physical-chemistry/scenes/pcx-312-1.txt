@@ -1,0 +1,42 @@
+灯位选好后，还要乘几个选法？
+逐张换图样
+上排六格分成四个灭灯地址和两个亮灯地址，对应分母里的各个Nᵢ!，段内交换不添新灯位。下排固定同一对亮灯，金色选框依次移到四种图样上。两个亮灯地址各有两种图样，对应2²＝4种选法。翻到第四张，十五对灯位就共有六十张照片。
+===画面===
+const q=1+min(3,floor(4*t));
+const selected=q-1;
+dash(42,140,598,140,faint,1);
+for(let i=0;i<6;i++){
+const x=80+96*i;
+frame(x-29,48,58,58,i<4?muted:gold,2,1,8);
+if(i<4){
+ring(x,77,9,muted,2);
+}else{
+dot(x,77,9,gold);
+}
+}
+line(51,120,397,120,blue,3);
+line(435,120,589,120,gold,3);
+mark(222,28,"N₀",blue);
+mark(512,28,"N₁",gold);
+for(let i=0;i<4;i++){
+const x=48+146*i;
+const seen=i<q;
+frame(x,172,106,84,seen?muted:faint,2,1,7);
+for(let j=0;j<6;j++){
+const cx=x+23+30*(j%3);
+const cy=194+34*floor(j/3);
+if(j<4){
+ring(cx,cy,5,muted,1.5);
+}else{
+const bar=j===4?floor(i/2):i%2;
+if(bar===0){
+dot(cx,cy,6,seen?gold:muted);
+}else{
+line(cx-7,cy,cx+7,cy,seen?gold:muted,4);
+}
+}
+}
+}
+frame(42+146*selected,166,118,96,gold,3,1,10);
+meter("每对已见",q,0,"张",gold);
+meter("对应照片",15*q,0,"张",blue);

@@ -1,0 +1,80 @@
+把共轭链接长，吸走的光往哪边移？
+四个位置
+两个位置
+看链找格|左侧圆片代表参与共轭的位置，下方青色电子两两坐满低能级，金色光波逐渐拉长。|E_j=\alpha+2\beta\cos\frac{j\pi}{N+1}
+瞄准能隙|观察左侧最高占据格与最低空格的间距，金色光子的能量降到这道缝时，电子开始上跳。|\Delta E=4\lvert\beta\rvert\sin\frac{\pi}{2(N+1)}
+沿线读光|右侧金点沿反比曲线向左上移动，停点对应吸收波长，切换位置数可比较紫端与紫外。|\lambda=\frac{1240\,\mathrm{eV}\cdot\mathrm{nm}}{\Delta E}
+假设等价位置组成开链，固定耦合绝对值为2.5 eV，四位置终点约401 nm；圆片与电子跃迁均为示意。
+共轭链与电子
+光子能量与波长
+调长入射光波
+===画面===
+const n=k===0?4:2, gap=10*sin(pi/(2*(n+1))), hit=(6-gap)/4, u=ease(t,0,1), en=6-4*(u<hit?u:hit), lam=1240/en, jump=ease(u,hit,hit+0.15);
+const px=380+32*en, py=260-0.36*lam, low=217+6*gap, high=217-6*gap;
+box(20,18,274,264,ink,0.025,14);
+box(348,18,272,264,ink,0.025,14);
+frame(34,76,246,64,muted,1.5,0.65,12);
+line(47,108,267,108,faint,2);
+for(let i=0;i<3;i++){
+const xa=65+180*i/(n-1), xb=65+180*(i+1)/(n-1);
+if(i<n-1){
+line(xa+14,108,xb-14,108,blue,4,0.75);
+}
+}
+for(let i=0;i<4;i++){
+if(i<n){
+const xx=65+180*i/(n-1);
+oval(xx,97,12,18,blue,0.35);
+oval(xx,119,12,18,violet,0.35);
+ring(xx,108,14,ink,1.5,0.85);
+dot(xx,108,4,aqua);
+}
+}
+for(let i=0;i<48;i++){
+const xa=43+4.8*i, xb=43+4.8*(i+1), wl=lam/14;
+const ya=48+9*sin(2*pi*(xa-43)/wl-8*pi*t), yb=48+9*sin(2*pi*(xb-43)/wl-8*pi*t);
+line(xa,ya,xb,yb,gold,2,0.9);
+}
+arrow(244,48,273,48,gold,2);
+line(48,154,48,271,muted,1.5);
+arrow(48,177,48,151,muted,1.5);
+mark(48,145,"E",ink);
+for(let i=0;i<4;i++){
+if(i<n){
+const ej=-5*cos((i+1)*pi/(n+1)), yy=217-12*ej;
+line(78,yy,219,yy,i<n/2?aqua:blue,2.5,0.85);
+if(i<n/2){
+dot(117,yy,4,aqua);
+if(i<n/2-1){
+dot(143,yy,4,aqua);
+}else{
+ring(143,yy,4,muted,1.5,0.65);
+dot(143,lerp(yy,high,jump),4,gold);
+}
+}
+}
+}
+dash(230,low,263,low,muted,1,0.7);
+dash(230,high,263,high,muted,1,0.7);
+line(252,low,252,high,gold,2);
+line(247,low,257,low,gold,2);
+line(247,high,257,high,gold,2);
+arrow(169,low-3,169,lerp(low-8,high+5,jump),gold,2,0.4+0.6*jump);
+arrow(374,260,608,260,muted,1.5);
+arrow(380,266,380,28,muted,1.5);
+mark(608,279,"E",ink);
+mark(363,32,"λ",ink);
+for(let i=0;i<60;i++){
+const ea=2+4*i/60, eb=2+4*(i+1)/60;
+line(380+32*ea,260-0.36*1240/ea,380+32*eb,260-0.36*1240/eb,blue,2.5,0.6);
+if(ea>=en){
+line(380+32*ea,260-0.36*1240/ea,380+32*eb,260-0.36*1240/eb,gold,3,0.9);
+}
+}
+dash(px,260,px,py,gold,1.5,0.7);
+dash(380,py,px,py,gold,1.5,0.7);
+ring(572,185.6,5,muted,1.5,0.8);
+ring(380+32*gap,260-0.36*1240/gap,8,aqua,1.5,0.75);
+dot(px,py,5,gold);
+meter("光子能",en,2,"eV",gold);
+meter("波长",lam,0,"nm",gold);

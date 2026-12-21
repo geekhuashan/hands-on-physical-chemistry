@@ -1,0 +1,35 @@
+活塞往外走，为什么要减？
+增大加热步长
+示意恒压下的一小步。蓝箭头是传进气体的热 TdS，金活塞扫过的青色薄层是 dV。薄层增到约 0.33 毫升时，气体沿红箭头送出约 0.033 焦耳，所以算留下的 dU 时要减去 p dV。
+===画面===
+const step = lerp(0.2,1,t)
+const dv = 100*step/300
+const work = 0.1*dv
+const heat = 0.25*step
+const face = 363+126*dv
+box(150,90,213,128,blue,0.10,0)
+box(363,90,face-363,128,aqua,0.30,0)
+for(let i=0;i<24;i++){
+const row = floor(i/6)
+const col = i-6*row
+const px = 163+(col+0.45+0.12*cos(i*3+t*4))*(face-165)/6
+const py = 107+28*row+5*sin(i*4+t*5)
+dot(px,py,2.7,blue,0.62)
+}
+line(150,90,517,90,ink,3)
+line(150,218,517,218,ink,3)
+line(150,90,150,218,ink,4)
+dash(363,94,363,214,muted,2)
+box(face,94,12,120,gold,0.92,3)
+line(face+12,158,face+52,158,ink,6)
+oval(face+66,158,16,23,gold,0.28)
+arrow(45,148,143,148,blue,3+14*heat)
+arrow(face+87,158,574,158,red,3+46*work)
+line(363,231,363,242,aqua,2)
+line(face,231,face,242,aqua,2)
+line(363,237,face,237,aqua,2)
+mark(87,116,"TdS",blue)
+mark(385,264,"dV",aqua)
+mark(550,124,"−",red)
+meter("体积增量",dv,2,"mL",aqua)
+meter("对外功",work,3,"J",red)

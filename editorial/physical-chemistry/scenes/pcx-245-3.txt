@@ -1,0 +1,40 @@
+蓝相变多会变浓吗？
+增加第一种
+三列是 α、β、γ，每列的颜色高度对应各组分的摩尔分数，列宽对应相的摩尔数。全瓶共 240 摩尔，α 从 80 增到 120 摩尔时，左列随之变宽，但蓝色仍占这列高度的 90%，因为 a 没变。
+===画面===
+const total=240
+const a=0.90
+const b=0.05
+const n=lerp(80,120,t)
+const other=(total-n)/2
+const width=540
+const wa=width*n/total
+const wb=width*other/total
+const left=50
+const mid=left+wa
+const right=mid+wb
+const top=61
+const h=174
+const ha=h*a
+const hb=h*b
+box(left,top,wa,ha,blue,0.72)
+box(left,top+ha,wa,hb,aqua,0.72)
+box(left,top+ha+hb,wa,hb,violet,0.72)
+box(mid,top,wb,hb,blue,0.72)
+box(mid,top+hb,wb,ha,aqua,0.72)
+box(mid,top+hb+ha,wb,hb,violet,0.72)
+box(right,top,wb,hb,blue,0.72)
+box(right,top+hb,wb,hb,aqua,0.72)
+box(right,top+2*hb,wb,ha,violet,0.72)
+frame(left,top,width,h,ink,2)
+line(mid,top,mid,top+h,ink,2)
+line(right,top,right,top+h,ink,2)
+mark(left+wa/2,37,"α",ink)
+mark(mid+wb/2,37,"β",ink)
+mark(right+wb/2,37,"γ",ink)
+line(35,top,35,top+ha,blue,2)
+line(31,top,39,top,blue,2)
+line(31,top+ha,39,top+ha,blue,2)
+mark(19,top+ha/2,"a",ink)
+meter("全瓶第一种",100*(a*n+2*b*other)/total,2,"%",blue)
+meter("蓝相摩尔数",n,0,"mol",blue)

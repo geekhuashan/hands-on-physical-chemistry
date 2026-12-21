@@ -1,0 +1,32 @@
+温度间隔缩小，斜率会变吗？
+缩小温度间隔
+蓝线示意一摩尔晶格的U随T变化，橙色两点间的横步是ΔT，竖步是ΔU。把横步从20 K缩到2 K，竖步便从约499 J缩到50 J。两步同比缩短，相除始终是3NkB，除以n就是3R。
+===画面===
+const c=3*8.314;
+const dt=20-18*t;
+const ta=290;
+const tb=ta+dt;
+const xa=90+(ta-280)*11;
+const xb=90+(tb-280)*11;
+const ya=240-(ta-280)*4.5;
+const yb=240-(tb-280)*4.5;
+arrow(70,255,575,255,muted,2);
+arrow(70,255,70,32,muted,2);
+mark(592,255,"T",ink);
+mark(70,20,"U",ink);
+mark(90,278,"280",muted);
+dash(90,240,550,240,faint,1);
+dash(90,60,550,60,faint,1);
+dash(90,240,90,255,muted,1);
+line(90,240,530,60,blue,3);
+dash(xa,ya,xa,255,muted,1);
+dash(xb,yb,xb,255,muted,1);
+line(xa,ya,xb,ya,gold,3);
+line(xb,ya,xb,yb,aqua,3);
+line(xa,ya,xb,yb,gold,5,0.65);
+dot(xa,ya,5,gold);
+dot(xb,yb,5,gold);
+mark((xa+xb)/2,ya+29,"ΔT",gold);
+mark(xb+34,(ya+yb)/2,"ΔU",aqua);
+meter("温度增量",dt,1,"K",gold)
+meter("内能增量",c*dt,1,"J",aqua)

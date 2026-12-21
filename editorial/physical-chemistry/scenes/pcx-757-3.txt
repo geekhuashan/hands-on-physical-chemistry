@@ -1,0 +1,34 @@
+浓度减半，为啥得等四倍久？
+降低蛋白浓度
+目标Γ＊固定，金边长度ℓ等于Γ＊除以2c。浓度减半，边长从0.5微米增至1微米，蓝色正方形从占一格长到铺满四格。正方形面积ℓ²等于Dt＊除以π，扩散系数不变，等待时间也变为四倍。
+===画面===
+const concentration = 1/(1+t)
+const target = 0.000001
+const diffusion = 0.0000000001
+const length = target/(2*concentration)
+const seconds = pi*length*length/diffusion
+const side = 192*length*1000000
+const left = 227
+const bottom = 246
+const right = left+side
+const top = bottom-side
+box(left,54,192,192,blue,0.07)
+box(left,top,side,side,blue,0.28)
+dash(left,54,419,54,muted,1.5)
+dash(419,54,419,bottom,muted,1.5)
+dash(323,54,323,bottom,muted,1.5)
+dash(left,150,419,150,muted,1.5)
+line(left,top,right,top,blue,2)
+line(right,top,right,bottom,blue,2)
+line(left,bottom,left,top,blue,2)
+line(left,bottom,right,bottom,gold,4)
+dot(left,bottom,4,gold)
+dot(right,bottom,4,gold)
+dash(left,253,left,269,muted,1)
+dash(right,253,right,269,muted,1)
+arrow((left+right)/2,264,left+5,264,gold,2)
+arrow((left+right)/2,264,right-5,264,gold,2)
+mark(178,264,"ℓ",gold)
+mark(462,135,"ℓ²",ink)
+meter("蛋白浓度",concentration,2,"kg/m³",blue)
+meter("等待时间",seconds*1000,1,"ms",gold)

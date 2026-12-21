@@ -1,0 +1,74 @@
+拨到几伏，电解槽才不用供热？
+端电压1.40伏
+端电压1.60伏
+看电解槽|沿着蓝色液面看两极冒出的气泡，再拨动电压，左侧读数随之改变每摩尔的输入电能。|W_{\mathrm{el},m}=2FU
+算热差|用每摩尔的反应焓变减去输入电能，右图金点在零线上方时槽要吸热，在下方时槽要排热。|q_{\mathrm{in},m}=\Delta_r H-2FU
+找零点|顺着斜线回看零线交点，把每摩尔的反应焓变除以所需电荷，就能求出热中性电压。|U_{\mathrm{tn}}=\frac{\Delta_r H}{2F}
+假设槽温约二十五摄氏度，纯液态水生成标准压力下的干燥纯气体，箭头示意热流方向，端电压一点四伏时每摩尔水需吸热约十五点六千焦。
+恒温电解槽
+每摩尔热收支
+调节端电压
+===画面===
+const progress=ease(t,0,0.92), neutral=285800/192970, target=k===0?1.40:1.60;
+const voltage=lerp(neutral,target,progress), heat=(285800-192970*voltage)/1000;
+const zeroX=382+(neutral-1.36)*750, pointX=382+(voltage-1.36)*750, pointY=150-heat*3.8;
+const heatColor=k===0?gold:red, strength=clip(abs(heat)/23), heatAlpha=ease(strength,0,0.26);
+box(59,121,184,125,faint,0.23,16);
+frame(59,121,184,125,muted,1.5,0.65,16);
+box(76,91,150,145,blue,0.1,10);
+box(79,152,144,81,blue,0.23,7);
+line(79,152,223,152,blue,2,0.85);
+frame(76,91,150,145,ink,2,0.85,10);
+line(87,92,215,92,muted,5,0.95);
+line(36,158,76,158,muted,5,0.8);
+line(36,158,76,158,blue,2,0.9);
+arrow(39+8*progress,158,59+8*progress,158,blue,2,0.95);
+line(99,92,99,66,muted,5,0.9);
+line(99,66,72,66,muted,5,0.9);
+arrow(94,66,73,66,aqua,2,0.95);
+line(203,92,203,66,muted,5,0.9);
+line(203,66,230,66,muted,5,0.9);
+arrow(208,66,229,66,violet,2,0.95);
+box(130,27,42,25,faint,0.75,5);
+frame(130,27,42,25,muted,1.5,0.85,5);
+line(137,40,145,40,aqua,2);
+line(157,40,165,40,violet,2);
+line(161,36,161,44,violet,2);
+line(130,39,118,39,aqua,2);
+line(118,39,118,163,aqua,2);
+line(172,39,184,39,violet,2);
+line(184,39,184,163,violet,2);
+box(113,155,10,57,aqua,0.95,3);
+box(179,155,10,57,violet,0.95,3);
+dash(151,97,151,229,muted,1,0.5);
+for(let i=0;i<3;i++){
+const phase=t*2.4+i/3-floor(t*2.4+i/3), bubbleY=199-103*phase, opacity=ease(phase,0,0.12)*(1-ease(phase,0.84,1));
+ring(108-9*phase+2*sin(phase*13+i),bubbleY,3+phase,aqua,1.3,opacity);
+ring(122-22*phase+2*sin(phase*15+i),bubbleY-8,2.5+phase,aqua,1.3,opacity);
+ring(191+12*phase+2*sin(phase*13+i),bubbleY-4,3+phase,violet,1.3,opacity);
+}
+line(151,237,151,260,muted,5,0.8);
+dot(151,263,7,muted,0.9);
+line(151,244,151,263,aqua,2);
+dot(151,263,3,aqua);
+for(let i=0;i<3;i++){
+const row=168+23*i, reach=253+34*strength;
+arrow(k===0?reach:246,row,k===0?246:reach,row,heatColor,2.5,heatAlpha);
+}
+for(let i=0;i<5;i++){
+const gridY=54+i*48;
+line(382,gridY,592,gridY,faint,1,0.55);
+}
+arrow(382,258,382,34,muted,1.5);
+arrow(374,150,599,150,muted,1.5);
+mark(363,37,"q",ink);
+mark(610,150,"U",ink);
+dash(zeroX,150,zeroX,254,muted,1,0.55);
+line(382,150-(285800-192970*1.36)*0.0038,592,150-(285800-192970*1.64)*0.0038,blue,2,0.8);
+line(zeroX,150,pointX,pointY,heatColor,3,heatAlpha);
+dash(pointX,150,pointX,pointY,heatColor,1.2,heatAlpha);
+dash(382,pointY,pointX,pointY,heatColor,1,0.65*heatAlpha);
+ring(zeroX,150,5,ink,1.5);
+dot(pointX,pointY,4,gold);
+meter("端电压",voltage,3,"V",blue);
+meter("净吸热",heat,1,"kJ/mol",blue);

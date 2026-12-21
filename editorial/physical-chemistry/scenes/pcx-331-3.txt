@@ -1,0 +1,32 @@
+热容加倍，方差怎么变？
+增加水量
+水浴固定在300 K。蓝杯里的水从100克增到200克，Cᵥ随之加倍。把kᴮT²乘上Cᵥ，就得到右边金色方块所代表的方差。方块面积加倍，边长σ只增到原来的√2倍，约从23纳焦变成32纳焦。
+===画面===
+const mass = 100 + 100 * t
+const temp = 300
+const capacity = 4.1 * mass
+const variance = 1.38e-23 * temp * temp * capacity
+const reference = 1.38e-23 * temp * temp * 410
+const side = 100 * sqrt(variance / reference)
+const waterHeight = 68 * mass / 100
+const waterY = 218 - waterHeight
+const squareX = 382
+const squareY = 218 - side
+frame(97,61,161,167,ink,2,8)
+box(105,waterY,145,waterHeight,blue,0.26)
+line(105,waterY,250,waterY,blue,3)
+line(105,218,250,218,blue,2)
+dash(105,150,250,150,muted,1.5)
+mark(177,251,"Cᵥ",ink)
+arrow(278,146,357,146,muted,2.5)
+frame(squareX,118,100,100,muted,1.5)
+box(squareX,squareY,side,side,gold,0.33)
+frame(squareX,squareY,side,side,gold,2.5)
+dash(squareX,118,squareX+100,118,muted,1.5)
+dash(squareX+100,118,squareX+100,218,muted,1.5)
+line(squareX,239,squareX+side,239,ink,2)
+line(squareX,233,squareX,245,ink,2)
+line(squareX+side,233,squareX+side,245,ink,2)
+mark(squareX+side/2,266,"σ",ink)
+meter("定容热容",capacity,0,"J/K",blue)
+meter("标准差",sqrt(variance)*1e9,0,"nJ",gold)

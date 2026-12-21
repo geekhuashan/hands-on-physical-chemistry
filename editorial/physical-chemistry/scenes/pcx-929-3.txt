@@ -1,0 +1,39 @@
+半径收一点，怎么少这么多？
+收小计数半径
+横轴是r³，青色面积乘球体积系数4π／3和数密度ρ，就得到平均邻居数。金线对应的半径从1.10缩到0.80纳米，青色只剩左侧小三角形，邻居数就从6.53降到1.19。
+===画面===
+const r=lerp(1.10,0.80,t)
+const u=r*r*r
+const left=92
+const base=237
+const sx=382
+const sy=75
+const origin=left-0.125*sx
+const peak=left+0.604*sx
+const end=left+1.206*sx
+const cut=left+(u-0.125)*sx
+const g=u<=0.729 ? 2*(u-0.125)/0.604 : 2-1.5*(u-0.729)/0.602
+const a=u<=0.729 ? (u-0.125)*(u-0.125)/0.604 : 0.604+(u-0.729)*(2+g)/2
+dash(left,base-2*sy,590,base-2*sy,faint,1)
+dash(peak,base-2*sy,peak,base,muted,1)
+dash(end,base-0.5*sy,end,base,muted,1)
+for(let i=0;i<100;i++){
+const lo=1.206*i/100
+const hi=min(1.206*(i+1)/100,u-0.125)
+if(hi>lo){
+const mid=(lo+hi)/2
+const h=mid<=0.604 ? 2*mid/0.604 : 2-1.5*(mid-0.604)/0.602
+box(left+lo*sx,base-h*sy,(hi-lo)*sx,h*sy,aqua,0.48)
+}
+}
+arrow(38,base,604,base,muted,2)
+arrow(origin,base+8,origin,43,muted,2)
+line(origin,base,left,base,blue,2)
+line(left,base,peak,base-2*sy,blue,3)
+line(peak,base-2*sy,end,base-0.5*sy,blue,3)
+line(cut,base,cut,base-g*sy,gold,3)
+dot(cut,base-g*sy,5,gold)
+mark(origin,25,"g",ink)
+mark(591,265,"r³",ink)
+meter("计数半径",r,2,"nm",gold)
+meter("邻居数",4*pi*1.15*a/3,2,"个",aqua)

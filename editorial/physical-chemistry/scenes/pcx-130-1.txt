@@ -1,0 +1,38 @@
+砝码不动，加热为何会膨胀？
+升高气温
+同一枚砝码随金色活塞上移，载荷和活塞面积固定，气体压强保持不变。灰虚线标出加热前的活塞位置，两者之间新增的空间是ΔV。定压偏导数表示气温每升高一开尔文时体积的增量。
+===画面===
+const temp=303.15+50*t
+const volume=10*temp/100000
+const base=258
+const start=base-0.52*303.15
+const top=base-0.52*temp
+box(160,top,300,base-top,blue,0.10)
+if(t>0){
+box(160,top,300,start-top,gold,0.24)
+}
+for(let i=0;i<36;i++){
+const col=i%9
+const row=floor(i/9)
+const x=180+32*col+5*sin(2*pi*t+i)
+const y=top+(base-top)*(0.14+0.23*row)+4*cos(2*pi*t+i)
+dot(x,y,3.2,blue,0.68)
+}
+line(157,41,157,base,ink,4)
+line(463,41,463,base,ink,4)
+line(157,base,463,base,ink,4)
+dash(163,start,493,start,muted,1.5)
+box(160,top-9,300,9,gold,1,2)
+box(287,top-32,46,23,violet,1,3)
+line(294,top-25,326,top-25,ink,1,0.35)
+arrow(355,top-39,355,top-13,violet,2)
+mark(378,top-34,"p",violet)
+line(485,top,498,top,gold,2)
+if(t>0){
+line(485,start,498,start,gold,2)
+line(492,top,492,start,gold,2)
+}
+mark(531,(top+start)/2,"ΔV",ink)
+mark(128,183,"T",blue)
+meter("气温",temp,1,"K",blue)
+meter("体积",volume,4,"m³",blue)

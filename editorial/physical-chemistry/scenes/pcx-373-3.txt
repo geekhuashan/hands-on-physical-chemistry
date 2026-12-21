@@ -1,0 +1,38 @@
+为什么能把 κ₀ 提出来？
+升高盐水温度
+把蓝色整块面积看作 κ₀，宽度记作 1。金边和蓝块等高，所以宽度是 αₜΔT，面积就是 κ₀ 乘这段宽度。示意中升高 5 K，金边正好占蓝块的十分之一，合起来的面积就是 κ₀ 的 1.10 倍。
+===画面===
+const delta=2+3*t
+const extra=0.020*delta
+const left=68
+const top=82
+const width=460
+const height=132
+const right=left+width
+const growth=width*extra
+box(left,top,width,height,blue,0.17)
+box(right,top,growth,height,gold,0.55)
+for(let i=0;i<9;i++){
+const x=left+(i+1)*width/10
+line(x,top,x,top+height,blue,1,0.48)
+}
+for(let i=0;i<3;i++){
+const y=top+(i+1)*height/4
+line(left,y,right,y,blue,1,0.48)
+line(right,y,right+growth,y,gold,1,0.9)
+}
+frame(left,top,width,height,blue,2)
+frame(right,top,growth,height,gold,2)
+line(left,63,right+growth,63,muted,1)
+line(left,58,left,68,muted,1)
+line(right+growth,58,right+growth,68,muted,1)
+mark((left+right+growth)/2,42,"κ",ink)
+line(left,239,right,239,blue,1.5)
+line(left,232,left,246,blue,1.5)
+line(right,232,right,246,blue,1.5)
+mark((left+right)/2,267,"1",blue)
+line(right+growth/2,217,557,245,gold,1.5)
+mark(557,267,"αΔT",ink)
+mark(38,149,"κ₀",blue)
+meter("温差",delta,1,"K",blue)
+meter("倍率",1+extra,3,"倍",blue)

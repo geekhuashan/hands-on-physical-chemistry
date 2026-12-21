@@ -1,0 +1,38 @@
+浓度倒数为何每毫秒涨一样多？
+累加反应时间
+用等面积矩形示意左池，底边代表cₓ，高度就代表1/cₓ。紫色虚线是起始高度，金色每一格是2毫秒内累加的倒数增量。因为每毫秒都增加10000升每摩尔，到10毫秒，五格共高出100000升每摩尔。
+===画面===
+const time = 0.010*t
+const inverse = 100000+10000000*time
+const gain = inverse-100000
+const w = 330*100000/inverse
+const h = 90*inverse/100000
+const top = 226-h
+const right = 122+w
+frame(122,136,330,90,faint,2)
+box(122,136,w,90,blue,0.17,0)
+for(let i=0;i<5;i++){
+const bottom = 136-18*i
+const part = 18*clip(gain/20000-i)
+if(part>0){
+box(122,bottom-part,w,part,gold,0.42,0)
+line(122,bottom-part,right,bottom-part,gold,1)
+}
+}
+frame(122,top,w,h,ink,2)
+dash(108,136,490,136,violet,2)
+dash(right,top,490,top,muted,1)
+line(122,239,122,254,blue,2)
+line(right,239,right,254,blue,2)
+line(122,246,right,246,blue,2)
+mark((122+right)/2,271,"cₓ",blue)
+line(100,top,100,226,blue,2)
+line(94,top,106,top,blue,2)
+line(94,226,106,226,blue,2)
+mark(61,(top+226)/2,"1/c",blue)
+line(498,top,498,136,gold,3)
+line(490,top,506,top,gold,2)
+line(490,136,506,136,gold,2)
+mark(533,(top+136)/2,"Δ",gold)
+meter("反应时间",1000*time,1,"ms",blue)
+meter("倒数增量",gain/1000,1,"10³ L/mol",gold)

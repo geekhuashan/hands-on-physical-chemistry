@@ -1,0 +1,33 @@
+水柱多一截，体积怎么加？
+增加水柱高度
+示意把半径固定为一百微米，蓝色圆片都铺满同一个截面πr²。拖动让h从0.010米增至0.020米，每层一起变厚，总体积V便翻倍。侧面的金线标出h，说明截面积乘叠起的高度就得到体积。
+===画面===
+const r=0.000100;
+const h=0.010+0.010*t;
+const height=85+85*t;
+const top=243-height;
+const volume=pi*r*r*h;
+dash(155,243,490,243,muted,1.5)
+box(225,top,170,height,blue,0.16)
+oval(310,243,85,23,blue,0.22)
+line(225,top,225,243,blue,2.5)
+line(395,top,395,243,blue,2.5)
+for(let i=0;i<11;i++){
+const y=243-height*i/10;
+for(let j=0;j<32;j++){
+const a=2*pi*j/32;
+const b=2*pi*(j+1)/32;
+line(310+85*cos(a),y+23*sin(a),310+85*cos(b),y+23*sin(b),blue,1,0.5)
+}
+}
+oval(310,top,85,23,aqua,0.5)
+line(310,top,395,top,ink,2)
+dot(310,top,3,ink)
+mark(352,top-31,"r",ink)
+line(453,top,453,243,gold,3)
+line(442,top,464,top,gold,2)
+line(442,243,464,243,gold,2)
+mark(482,(top+243)/2,"h",gold)
+mark(184,174,"V",blue)
+meter("高度",h,3,"m",gold)
+meter("体积",volume*10000000000,2,"10⁻¹⁰ m³",blue)

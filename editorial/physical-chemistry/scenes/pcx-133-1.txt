@@ -1,0 +1,33 @@
+为什么氧气耗三份，铁耗四份？
+增加耗氧量
+每块色片的面积代表物质的量。同一时刻，左边四块灰片和三块蓝片表示消耗，右边两块金片表示生成，各片面积相同。耗氧量从三毫摩尔增至六毫摩尔时，每片面积翻倍，块数仍由反应式决定。
+===画面===
+const oxygen=3+3*t
+const extent=oxygen/3
+const r=20*sqrt(extent)
+const s=r*sqrt(pi)/2
+frame(28,79,584,142,faint,2,18)
+line(53,150,591,150,faint,1)
+for(let i=0;i<4;i++){
+const x=71+55*(i-2*floor(i/2))
+const y=120+60*floor(i/2)
+box(x-s,y-s,2*s,2*s,muted,0.85)
+line(x-s+7,y-s+6,x+s-7,y-s+6,ink,1,0.35)
+}
+mark(166,150,"+",muted)
+for(let i=0;i<3;i++){
+const x=218+61*i
+dot(x,150,r,blue,0.85)
+ring(x,150,r-4,blue,1,0.75)
+}
+arrow(380,150,446,150,ink,3)
+for(let i=0;i<2;i++){
+const x=489+70*i
+box(x-s,150-s,2*s,2*s,gold,0.85)
+line(x-s+5,150+s-6,x+s-5,150+s-6,ink,1,0.35)
+}
+mark(98,246,"Fe",ink)
+mark(279,246,"O₂",blue)
+mark(525,246,"产物",ink)
+meter("耗氧量",oxygen,2,"mmol",blue)
+meter("耗铁量",4*extent,2,"mmol",muted)

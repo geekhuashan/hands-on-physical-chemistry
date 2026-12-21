@@ -1,0 +1,37 @@
+多热20度要多补多少热？
+提高出口温度
+右侧温度柱从100℃升至120℃，出口比焓按两端数值线性插值。入口状态和每秒一克的质量流率固定，净供热速率从2592瓦升至2633瓦，每秒多吸收41焦。
+===画面===
+const temperature=100+20*t;
+const ho=2676+41*t;
+const power=0.001*(ho-84)*1000;
+const extra=power-2592;
+const top=168-78*(temperature-100)/20;
+line(65,150,145,150,muted,12);
+line(65,150,145,150,blue,7);
+for(let i=0;i<60;i++){
+const a=i/60*6*pi;
+const b=(i+1)/60*6*pi;
+const x1=145+300*i/60;
+const x2=145+300*(i+1)/60;
+line(x1,150+48*sin(a),x2,150+48*sin(b),muted,12);
+line(x1,150+48*sin(a),x2,150+48*sin(b),gold,7);
+}
+line(445,150,482,150,muted,12);
+line(445,150,482,150,gold,7);
+arrow(70,150,124,150,blue,3);
+arrow(451,150,484,150,gold,3);
+arrow(228,253,228,211,red,3+3*t);
+arrow(345,253,345,211,red,3+3*t);
+frame(520,61,22,153,muted,2,1,11);
+box(527,top,8,214-top,red,0.8,4);
+dot(531,224,17,muted);
+dot(531,224,12,red);
+line(548,168,558,168,muted,2);
+line(548,90,558,90,muted,2);
+mark(531,36,"T",ink);
+mark(287,265,"Q̇",red);
+mark(92,115,"hᵢ",blue);
+mark(470,111,"hₒ",gold);
+meter("供热速率",power,0,"W",gold);
+meter("额外供热",extra,0,"W",red);

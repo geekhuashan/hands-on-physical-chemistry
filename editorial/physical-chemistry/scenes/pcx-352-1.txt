@@ -1,0 +1,34 @@
+二分之三次方从哪来？
+升高气温
+蓝盒的三条边分别表示三个方向的热动量尺度。体积和分子质量固定，气温从300 K升到600 K时，每条边和对应的积分都增至原来的√2倍，三轴积分相乘使qₜ增至约2.83倍。
+===画面===
+const T=300+300*t
+const s=sqrt(T/300)
+const d=104*s
+const u=0.48*d
+const v=0.30*d
+const x=320-(d+u)/2
+const y=153+(d+v)/2
+frame(x,y-104,104,104,faint,1.5)
+dash(x,y-104,x+49.92,y-135.2,faint,1.5)
+dash(x+49.92,y-135.2,x+153.92,y-135.2,faint,1.5)
+dash(x+153.92,y-135.2,x+153.92,y-31.2,faint,1.5)
+dash(x+104,y,x+153.92,y-31.2,faint,1.5)
+line(x+u,y-v,x+u+d,y-v,blue,1.5,0.26)
+line(x+u,y-v,x+u,y-v-d,blue,1.5,0.26)
+line(x+u,y-v,x,y,blue,1.5,0.26)
+box(x,y-d,d,d,blue,0.10)
+line(x,y-d,x+d,y-d,blue,2)
+line(x+d,y-d,x+d,y,blue,2)
+line(x,y-d,x+u,y-d-v,blue,2)
+line(x+u,y-d-v,x+d+u,y-d-v,blue,2)
+line(x+d,y-d,x+d+u,y-d-v,blue,2)
+line(x+d+u,y-d-v,x+d+u,y-v,blue,2)
+arrow(x,y,x+d,y,blue,3)
+arrow(x,y,x,y-d,blue,3)
+arrow(x+d,y,x+d+u,y-v,blue,3)
+mark(x+d/2,y+22,"pₓ",ink)
+mark(x-27,y-d/2,"pᵧ",ink)
+mark(x+d+u*0.72+23,y-v*0.52+8,"p_z",ink)
+meter("气温",T,0,"K",blue)
+meter("平动倍数",s*s*s,2,"",blue)

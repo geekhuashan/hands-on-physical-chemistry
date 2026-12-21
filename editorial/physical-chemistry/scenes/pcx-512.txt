@@ -1,0 +1,84 @@
+一摩尔氢能给台灯多少电？
+可逆1.23伏
+实际0.70伏
+氢变成水|左侧燃料电池持续送电给灯，杯底水位随耗氢量上升，右图横轴记录已反应的氢。|H_2+\tfrac12 O_2\to H_2O(l)
+热往哪走|青色箭头指向恒温水箱，右图青色基线随放热量上升，可逆放热由反应熵变决定。|q_{\rm rev}=T\Delta_r S
+电能占比|同样耗完一摩尔氢，沿金线比较蓝色电能段和总高度，两者的比值就是电能效率。|\eta=\frac{W_{\rm el}}{-n\Delta_r H}
+假设全程保持25摄氏度和1巴并生成液态水，耗完一摩尔氢时，可逆状态的水箱接收约48.69千焦热量。
+电池与台灯
+电能与放热
+逐步消耗氢气
+===画面===
+const n = ease(t,0,0.94), total = 285.83, work = k === 0 ? 237.14 : 0.70 * 192970 / 1000, heat = total - work;
+const cx = 390 + 205 * n, top = 248 - 196 * n, split = 248 - 196 * n * heat / total;
+const level = 244 - 42 * n, glow = (work / total) * ease(t,0,0.12);
+box(32,117,58,86,blue,0.11,11);
+frame(32,117,58,86,muted,2,1,11);
+box(48,110,26,9,muted,1,3);
+mark(61,140,"H₂",ink);
+line(90,167,110,167,muted,5);
+arrow(92,167,108,167,blue,2,0.75);
+for(let i=0;i<6;i++){
+const px = 48 + (i - 2 * floor(i / 2)) * 23, py = 158 + 14 * floor(i / 2);
+dot(px,py,3,blue,0.12 + 0.80 * clip(6 * (1 - n) - i));
+dot(px + 5,py - 2,3,blue,0.12 + 0.80 * clip(6 * (1 - n) - i));
+}
+line(120,143,120,54,muted,3);
+line(120,54,217,54,muted,3);
+line(144,143,144,76,muted,3);
+line(144,76,217,76,muted,3);
+dot(120 + 86 * n,54,4,gold,0.93);
+dot(144 + 62 * n,76,3,gold,0.85);
+dot(239,58,32,gold,0.19 * glow);
+dot(239,58,25,gold,0.30 * glow);
+oval(239,57,19,22,gold,0.12 + 0.8 * glow);
+ring(239,56,20,ink,2,0.8);
+line(231,64,235,54,gold,2,0.35 + glow * 0.65);
+line(235,54,241,61,gold,2,0.35 + glow * 0.65);
+line(241,61,247,53,gold,2,0.35 + glow * 0.65);
+box(229,74,20,9,muted,1,3);
+line(227,86,251,86,muted,3);
+box(108,139,57,54,blue,0.22,8);
+frame(108,139,57,54,blue,2,1,8);
+line(126,146,126,185,blue,3);
+line(136,146,136,185,violet,4);
+line(146,146,146,185,aqua,3);
+line(136,120,166,120,muted,2,0.75);
+arrow(136,120,136,137,muted,2);
+mark(183,119,"O₂",ink);
+arrow(173,167,207,167,aqua,2 + 4 * heat / total,0.35 + 0.55 * n);
+box(211,143,65,52,aqua,0.14,8);
+frame(211,143,65,52,aqua,2,0.85,8);
+box(216,162,55,28,aqua,0.18 + 0.26 * n * heat / total,4);
+line(216,162,271,162,aqua,1,0.7);
+line(227,151,227,181,ink,2,0.7);
+dot(227,181,4,ink,0.8);
+line(136,194,136,205,muted,4);
+oval(136,208 + 20 * (8 * n - floor(8 * n)),3,5,aqua,0.9 * sin(pi * (8 * n - floor(8 * n))));
+box(106,251,60,22,aqua,0.11,5);
+box(106,251 - 0.50 * (244 - level),60,22 + 0.50 * (244 - level),aqua,0.32 * n,5);
+frame(102,226,68,51,ink,2,0.75,7);
+line(100,226,172,226,ink,2,0.75);
+for(let i=0;i<3;i++){
+line(158,238 + 11 * i,165,238 + 11 * i,muted,1);
+}
+for(let i=0;i<48;i++){
+const a = i / 48, b = (i + 1) / 48, p = min(b,n), x = 390 + 205 * p, y = 248 - 196 * p, s = 248 - 196 * p * heat / total;
+line(390 + 205 * a,248 - 196 * a,390 + 205 * b,248 - 196 * b,faint,2,0.65);
+if(a < n){
+line(x,s,x,248,aqua,5,0.21);
+line(x,y,x,s,blue,5,0.26);
+line(390 + 205 * a,248 - 196 * a * heat / total,x,s,aqua,2,0.9);
+line(390 + 205 * a,248 - 196 * a,x,y,blue,2,0.95);
+}
+}
+arrow(390,248,390,34,muted,2);
+arrow(390,248,609,248,muted,2);
+mark(370,42,"E",ink);
+mark(608,266,"n",ink);
+dash(390,top,cx,top,gold,1,0.45);
+line(cx,248,cx,top,gold,2,0.8);
+dot(cx,split,4,aqua);
+dot(cx,top,4,gold);
+meter("耗氢量",n,3,"mol",blue);
+meter("输出电能",n * work,2,"kJ",blue);

@@ -1,0 +1,76 @@
+交换项减半，氧的能隙缩多少？
+K为0.40eV
+K为0.20eV
+瓶中氧|先看油瓶上方相连的两个蓝色圆点，放大框保留氧的双原子结构，再把注意力移到两条能级。|\Psi_\pm=\frac{a(1)b(2)\pm b(1)a(2)}{\sqrt{2}}
+能级分开|拖动时青绿线向下、紫线向上，右侧沿交换积分逐步展开，两支分别从共同能量减去和加上同一个量。|E_T=E_c-K,\quad E_S=E_c+K
+读出间隔|看金色竖线随拖动拉长，上下能量相减留下两份交换积分，切换按钮后终点间隔也随之减半。|\Delta E=2K
+示意采用固定轨道模型，假设共同能量为5.00 eV，拖动只展开交换项，主例终点间隔0.80 eV，不代表照光过程。
+油瓶中的氧
+交换项与能级
+逐步展开交换项
+===画面===
+const u=ease(t,0,0.9), Kmax=k===0?0.40:0.20, q=Kmax*u, gap=2*q;
+const px=390+480*q, ys=150-160*q, yt=150+160*q;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(56,49,66,17,muted,1,4);
+frame(60,65,58,22,ink,2,0.8,4);
+box(40,86,98,177,blue,0.06,18);
+box(44,164,90,94,gold,0.28,12);
+oval(89,164,45,6,gold,0.5);
+frame(40,86,98,177,ink,2.5,0.9,18);
+line(51,106,51,146,ink,3,0.35);
+line(124,191,133,191,muted,1);
+line(124,214,133,214,muted,1);
+line(124,237,133,237,muted,1);
+line(72,124,99,124,blue,5);
+dot(72,124,10,blue);
+dot(99,124,10,blue);
+ring(85,124,29,gold,1.5,0.7);
+dash(112,111,168,67,muted,1.5);
+dash(112,137,168,161,muted,1.5);
+frame(166,40,112,133,muted,1.5,0.8,12);
+oval(203,91,24,32,blue,0.12);
+oval(243,91,24,32,blue,0.12);
+line(203,91,243,91,blue,5);
+dot(203,91,13,blue);
+dot(243,91,13,blue);
+ring(203,91,19,aqua,1.5,0.6);
+ring(243,91,19,violet,1.5,0.6);
+const insetShift=55*q; line(183,145-insetShift,263,145-insetShift,violet,3);
+line(183,145+insetShift,263,145+insetShift,aqua,3);
+line(174,221,279,221,muted,1.5);
+dash(174,221-105*q,279,221-105*q,violet,1,0.3);
+line(184,221-105*q,264,221-105*q,violet,3);
+line(184,221+105*q,264,221+105*q,aqua,3);
+dot(224,221-105*q,4,violet);
+dot(224,221+105*q,4,aqua);
+line(274,221-105*q,274,221+105*q,gold,2);
+line(270,221-105*q,278,221-105*q,gold,2);
+line(270,221+105*q,278,221+105*q,gold,2);
+arrow(374,251,605,251,muted,2);
+arrow(374,251,374,42,muted,2);
+mark(605,272,"K",ink);
+mark(359,37,"E",ink);
+dash(380,150,597,150,muted,1.5,0.7);
+for(let i=0;i<4;i++){
+const gx=390+48*i;
+line(gx,62,gx,243,faint,1,0.45);
+}
+line(390,150,582,86,violet,2,0.25);
+line(390,150,582,214,aqua,2,0.25);
+for(let i=0;i<32;i++){
+const a=q*i/32, b=q*(i+1)/32, xa=390+480*a, xb=390+480*b;
+line(xa,150-160*a,xb,150-160*b,violet,3);
+line(xa,150+160*a,xb,150+160*b,aqua,3);
+line(xa,150-160*a,xa,150+160*a,gold,1,0.12);
+}
+dash(px,yt,px,251,gold,1.5,0.65);
+dash(374,ys,px,ys,violet,1,0.5);
+dash(374,yt,px,yt,aqua,1,0.5);
+line(px,ys,px,yt,gold,3);
+dot(390,150,4,ink);
+dot(px,ys,6,violet);
+dot(px,yt,6,aqua);
+meter("交换积分",q,2,"eV",blue);
+meter("能量间隔",gap,2,"eV",gold);

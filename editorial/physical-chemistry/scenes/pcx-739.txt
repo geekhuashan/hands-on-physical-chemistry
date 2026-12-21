@@ -1,0 +1,75 @@
+压滤芯越用力，电压会升多少？
+电导率 0.010
+电导率 0.020
+压水过芯|活塞下移时压差增大，蓝色水流向下穿过滤芯，近壁的青点代表被水带走的净正电荷。|\Delta p=p_{\rm in}-p_{\rm out}
+两流相抵|出口电势升高，紫色箭头指向入口，开路稳态下反向导电电流与向下的流动电流等大。|\lvert I_c\rvert=\lvert I_s\rvert
+读出电压|沿曲线从原点追到金点，压差相同时电导率加倍，只需一半电压就能维持同样的回流。|\lvert\Delta V\rvert=\frac{\varepsilon\lvert\zeta\rvert\Delta p}{\eta\kappa}
+假设双电层薄、滑移面电势弱且忽略表面导电，孔道和电荷均为放大示意，压差到十千帕时主算例读七点零毫伏。
+活塞滤芯
+压差与电压
+慢慢压下活塞
+===画面===
+const u=ease(t,0,0.9), dp=10000*u, conductivity=k===0?0.010:0.020, voltage=1000*7e-10*0.010*dp/(0.001*conductivity);
+const head=58+46*u, reach=30*u, phase=(9*u*u)%1;
+box(88,46,116,194,faint,0.18,14);
+box(96,head+9,100,225-head,blue,0.19,7);
+frame(88,46,116,194,muted,2,14);
+for(let i=0;i<7;i++){
+const y=60+9*i;
+line(77,y,i%2===0?85:82,y,muted,1.4,0.8);
+}
+box(129,22,34,8,ink,0.88,4);
+box(142,30,8,head-29,muted,0.95,3);
+box(94,head,104,10,ink,0.92,4);
+dash(96,58,196,58,muted,1,0.6);
+box(91,134,110,77,muted,0.42,8);
+frame(91,134,110,77,muted,1.5,0.95,8);
+for(let i=0;i<4;i++){
+const x=108+25*i;
+box(x-7,137,14,71,blue,0.32,5);
+line(x-7,140,x-7,205,blue,1.2,0.8);
+line(x+7,140,x+7,205,blue,1.2,0.8);
+for(let j=0;j<3;j++){
+const a=phase+j/3+i/12, b=a-floor(a), y=142+60*b;
+line(x-11,149+20*j,x-8,149+20*j,muted,1.2,0.9);
+dot(x-4,y,1.65,aqua,min(1,7*b,7*(1-b))*0.92);
+}
+}
+if(u>0.015){
+arrow(143,152,143,152+reach,aqua,2.2);
+arrow(151,192,151,192-reach,violet,2.2);
+arrow(117,115,117,115+12*u,blue,2);
+}
+box(136,237,20,10,muted,0.9,3);
+box(141,239,10,8,blue,0.65,2);
+oval(146,253+19*phase,3+2*u,5+2*u,blue,0.7);
+line(190,120,234,120,muted,1.8);
+line(234,120,234,146,muted,1.8);
+line(190,224,263,224,muted,1.8);
+line(263,224,263,194,muted,1.8);
+dot(190,120,4,violet,0.9);
+dot(190,224,4,gold,0.9);
+frame(217,146,63,48,muted,2,8);
+arc(248,183,17,3.76,5.66,muted,1.4);
+const angle=3.76+1.90*voltage/7;
+line(248,183,248+15*cos(angle),183+15*sin(angle),gold,2);
+dot(248,183,2.6,gold);
+for(let i=0;i<5;i++){
+const gx=392+49*i, gy=238-45*i;
+line(392,gy,590,gy,faint,1,0.48);
+line(gx,58,gx,238,faint,1,0.48);
+}
+arrow(392,238,608,238,muted,1.8);
+arrow(392,238,392,38,muted,1.8);
+mark(370,45,"ΔV",ink);
+mark(598,263,"Δp",ink);
+line(392,238,588,238-(k===0?90:180),violet,2,0.62);
+line(392,238,588,238-(k===0?180:90),blue,2.3,0.56);
+const px=392+196*u, py=238-180*voltage/7;
+dash(px,py,px,238,muted,1,0.8);
+dash(392,py,px,py,muted,1,0.8);
+line(392,238,px,py,blue,3.4);
+ring(392,238,4,muted,1.3);
+dot(px,py,5,gold);
+meter("压差",dp/1000,2,"kPa",blue);
+meter("电压",voltage,2,"mV",gold);

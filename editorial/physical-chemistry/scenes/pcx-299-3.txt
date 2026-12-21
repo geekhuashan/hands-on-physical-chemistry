@@ -1,0 +1,29 @@
+等于零时，两项怎么抵消？
+靠近抵消点
+蓝箭头把能量往下拉，金箭头从它的末端往上走，示意负焓与负熵的组合。拖到中间，金箭头恰好回到零线，两个长度相等。此时 T*乘熵变的大小等于焓变的大小，再除以非零的熵变，就能单独留下 T*。
+===画面===
+const r=0.8+0.4*t;
+const top=85;
+const bottom=235;
+const end=bottom-150*r;
+dash(80,top,560,top,muted,1.5);
+line(210,top,210,bottom,blue,12,0.15);
+line(430,bottom,430,end,gold,12,0.15);
+arrow(210,top,210,bottom,blue,5);
+line(210,bottom,430,bottom,ink,2);
+arrow(430,bottom,430,end,gold,5);
+dot(210,top,6,blue);
+dot(210,bottom,6,blue);
+dot(430,bottom,6,gold);
+dot(430,end,7,gold);
+dash(210,top,430,top,muted,1.5);
+line(195,top,225,top,blue,2);
+line(415,end,445,end,gold,2);
+mark(165,160,"H",blue);
+mark(485,175,"−TS",gold);
+mark(80,60,"0",muted);
+if(abs(r-1)<0.015){
+ring(430,top,14,violet,3);
+}
+meter("温度比",r,2,"",gold);
+meter("两项长度比",r,2,"",violet);

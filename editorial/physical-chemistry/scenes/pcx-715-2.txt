@@ -1,0 +1,35 @@
+乙的权重没变，为何占比变小？
+拉长甲权重
+上排每格代表1份权重，两种吸附常数都取每帕1，乙固定1帕。灰色空槽和青绿KBpB各占1份。甲从1帕加到8帕，总权重从3变10。斜虚线把上排投到等宽的下排，乙便从三分之一缩到十分之一。
+===画面===
+const p = 1 + 7*t
+const total = 2 + p
+const left = 66
+const unit = 49
+const end = left + unit*total
+const span = 490
+const empty = left + span/total
+const eth = left + 2*span/total
+dash(left,118,left,202,muted,1)
+dash(left+unit,118,empty,202,muted,1)
+dash(left+2*unit,118,eth,202,aqua,2,0.65)
+dash(end,118,left+span,202,blue,2,0.6)
+box(left,80,unit,38,muted,0.23)
+box(left+unit,80,unit,38,aqua,0.38)
+box(left+2*unit,80,unit*p,38,blue,0.32)
+frame(left,80,end-left,38,ink,2)
+for(let i=1;i<10;i++){
+if(i<total){
+line(left+unit*i,81,left+unit*i,117,ink,1,0.4)
+}
+}
+mark(left+unit/2,53,"1",muted)
+mark(left+1.5*unit,53,"KBpB",aqua)
+mark(left+unit*(2+p/2),53,"KApA",blue)
+box(left,202,empty-left,35,muted,0.23)
+box(empty,202,eth-empty,35,aqua,0.38)
+box(eth,202,left+span-eth,35,blue,0.32)
+frame(left,202,span,35,ink,2)
+mark((empty+eth)/2,261,"θB",aqua)
+meter("总权重",total,2,"无量纲",blue)
+meter("乙占比",1/total,3,"无量纲",aqua)

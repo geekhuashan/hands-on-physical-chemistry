@@ -1,0 +1,36 @@
+密度高，整圈就一定收得多吗？
+移动窄纬带
+金带按中心两侧各0.02弧度绘出，越过北极的部分截去。青线标出中心纬圈的半径r，等于sinθ。中心到北极时，方向密度ρ仍约为0.239每球面度，纬圈周长却为零，所以极角密度也为零。
+===画面===
+const a=(1-t)*pi/3;
+const d=0.04;
+const r=108*sin(a);
+const y=153-108*cos(a);
+const lo=max(0,a-d/2);
+const hi=a+d/2;
+const rho=3/(4*pi)*cos(a)*cos(a);
+const p=2*pi*rho*sin(a);
+ring(302,153,108,blue,2);
+oval(302,153,108,26,blue,0.06);
+dash(194,153,410,153,muted,1);
+arrow(302,268,302,27,muted,2);
+mark(275,30,"z",ink);
+for(let i=0;i<12;i++){
+const b=lo+(hi-lo)*(i+0.5)/12;
+oval(302,153-108*cos(b),108*sin(b),max(0.8,22*sin(b)),gold,0.12);
+}
+oval(302,y,max(0.8,r),max(0.8,22*sin(a)),gold,0.3);
+line(302,153,302+r,y,blue,2);
+dash(302+r,y,460,y,muted,1);
+if(r>0){
+line(302,y,302+r,y,aqua,4);
+}
+dot(302+r,y,4,gold);
+mark(479,y,"ρ",violet);
+mark(353,197,"r",aqua);
+if(a>0){
+arc(302,153,40,-pi/2,a-pi/2,blue,2);
+}
+mark(175,104,"θ",blue);
+meter("方向密度",rho,3,"sr⁻¹",violet);
+meter("极角密度",p,3,"rad⁻¹",gold);

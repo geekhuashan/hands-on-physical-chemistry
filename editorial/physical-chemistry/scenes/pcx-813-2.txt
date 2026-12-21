@@ -1,0 +1,31 @@
+转半圈还能指向原处吗？
+转动液块
+青色圆片示意各方向条件相同的液块。灰虚线标出假想的 𝐚，金箭头 R𝐚 在圆片平面内转半圈，沿原方向的投影与原长度之比从 1 变为 −1。若转前转后的向量必须重合，长度只能为零。
+===画面===
+const angle = pi*t
+const projection = cos(angle)
+const x = 320
+const y = 162
+const length = 184
+const px = x+length*projection
+const py = y-length*sin(angle)*106/239
+oval(x,y,239,106,aqua,0.09)
+line(81,162,81,178,muted,2,0.65)
+line(559,162,559,178,muted,2,0.65)
+oval(x,178,239,106,aqua,0.12)
+oval(x,y,239,106,aqua,0.22)
+for(let i=0;i<3;i++){
+const rx = 100+46*i
+oval(x,y,rx,rx*0.44,aqua,0.08)
+}
+dash(x,y,506,y,muted,3)
+line(506,y,494,y-7,muted,2)
+line(506,y,494,y+7,muted,2)
+ring(506,y,10,muted,2,0.6)
+arrow(x,y,px,py,gold,5)
+ring(x,y,9,ink,2)
+dot(x,y,3,ink)
+mark(535,192,"𝐚",muted)
+mark(px,py-23,"R𝐚",gold)
+meter("转角",180*t,0,"°",blue)
+meter("原向投影比",projection,2,"1",gold)

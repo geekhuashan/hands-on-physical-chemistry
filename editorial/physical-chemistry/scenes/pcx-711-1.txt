@@ -1,0 +1,35 @@
+分母里的负平方从哪来？
+拉宽并剪低
+取C＝4。蓝块宽、高都代表1，右侧青块加宽(C−1)x。再从底端剪去高为x的红带。x到0.25时，右下角宽是0.75、高是0.25，剪掉的面积就是(C−1)x²，所以这项带负号。
+===画面===
+const x=lerp(0.05,0.25,t)
+const C=4
+const extra=(C-1)*x
+const w=300
+const h=160
+const left=56
+const top=68
+const join=left+w
+const right=join+w*extra
+const cut=top+h*(1-x)
+const bottom=top+h
+box(left,top,w,cut-top,blue,0.24)
+box(join,top,right-join,cut-top,aqua,0.43)
+box(left,cut,w,bottom-cut,red,0.14)
+box(join,cut,right-join,bottom-cut,red,0.42)
+frame(left,top,right-left,h,muted,1)
+line(join,top,join,bottom,muted,1)
+dash(left,cut,right,cut,red,2)
+line(left,54,join,54,muted,1)
+line(join,54,right,54,aqua,2)
+line(left,50,left,58,muted,1)
+line(join,49,join,59,muted,1)
+line(right,50,right,58,aqua,2)
+line(right+8,cut,right+8,bottom,red,2)
+line(right+5,cut,right+11,cut,red,1)
+line(right+5,bottom,right+11,bottom,red,1)
+mark((left+join)/2,36,"1",ink)
+mark((join+right)/2,36,"3x",aqua)
+mark(right+25,(cut+bottom)/2,"x",red)
+meter("湿度",x,3,"1",blue)
+meter("分母", (1-x)*(1+extra),3,"1",aqua)

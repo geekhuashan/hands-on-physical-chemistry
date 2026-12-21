@@ -1,0 +1,34 @@
+收窄核距，动能为何反而涨？
+收窄核距分布
+青色标尺从中心向两侧各量一个标准差s，全长为2s。高斯分布取到不确定关系的下限时，红色箭头所示的动量标准差与s成反比。核距分布收窄，动能下限升高，平均势能降低。
+===画面===
+const h=1.055e-34;
+const mu=8.36e-28;
+const s=(0.24-0.16*t)*1e-10;
+const dp=h/(2*s);
+const kinetic=h*h/(8*mu*s*s);
+const potential=100*s*s/2;
+const w=s*3e12;
+const reach=dp*2.2e25;
+line(95,150,545,150,faint,2);
+dash(195,55,195,245,muted,1);
+dash(405,55,405,245,muted,1);
+for(let i=0;i<18;i++){
+const f=1-i/20;
+oval(405,150,w*f,36*f,aqua,0.035);
+}
+ring(195,150,19,blue,3);
+dot(195,150,8,blue);
+ring(405,150,19,blue,3);
+dot(405,150,8,blue);
+arrow(195,87,405,87,ink,2);
+mark(300,65,"Rₑ",ink);
+line(405-w,205,405+w,205,aqua,3);
+line(405-w,198,405-w,212,aqua,2);
+line(405+w,198,405+w,212,aqua,2);
+mark(405,235,"2s",aqua);
+arrow(405,150,405+reach,150,red,3);
+arrow(405,150,405-reach,150,red,3);
+mark(545,118,"Δp",red);
+meter("动能下限",kinetic/1.602e-19,3,"eV",red);
+meter("平均势能",potential/1.602e-19,3,"eV",aqua);

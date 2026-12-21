@@ -1,0 +1,75 @@
+回补加倍后，杯里何时开始褪色？
+回补率 0.25
+回补率 0.50
+杯色渐深|从同一杯蓝色液体出发，沿滑条推进反应时间，杯色随活化物种浓度加深或变浅。|\dot x=v_1-v_2+v_3-2v_4
+回补压坡|自催化还在补进活化物种，也留下中间物种供回补，右图金点随抑制物种积累向右移。|\dot y=k_5z-(k_1a+k_2x)y
+零线判读|每帧沿蓝线读金点，点在零线上方时杯色仍加深，落到零线下方时杯色开始转浅。|\dot x=x-0.2x^2-(x-0.2)y
+假设供料恒定且杯中混匀，杯色示意活化物种浓度，两档起点均净增每秒零点六四毫摩尔每升。
+杯中蓝色
+净增速率
+推进反应时间
+===画面===
+const f=k===0?0.25:0.5, h=3.6*ease(t,0,0.9)/8, d=h/2;
+const a0=1,b0=0.2,c0=2;
+const p0=a0+d*(a0*(1-0.2*a0)-(a0-0.2)*b0), q0=b0+d*(f*c0-(a0+0.2)*b0), r0=c0+d*(a0-f*c0);
+const a1=a0+h*(p0*(1-0.2*p0)-(p0-0.2)*q0), b1=b0+h*(f*r0-(p0+0.2)*q0), c1=c0+h*(p0-f*r0);
+const p1=a1+d*(a1*(1-0.2*a1)-(a1-0.2)*b1), q1=b1+d*(f*c1-(a1+0.2)*b1), r1=c1+d*(a1-f*c1);
+const a2=a1+h*(p1*(1-0.2*p1)-(p1-0.2)*q1), b2=b1+h*(f*r1-(p1+0.2)*q1), c2=c1+h*(p1-f*r1);
+const p2=a2+d*(a2*(1-0.2*a2)-(a2-0.2)*b2), q2=b2+d*(f*c2-(a2+0.2)*b2), r2=c2+d*(a2-f*c2);
+const a3=a2+h*(p2*(1-0.2*p2)-(p2-0.2)*q2), b3=b2+h*(f*r2-(p2+0.2)*q2), c3=c2+h*(p2-f*r2);
+const p3=a3+d*(a3*(1-0.2*a3)-(a3-0.2)*b3), q3=b3+d*(f*c3-(a3+0.2)*b3), r3=c3+d*(a3-f*c3);
+const a4=a3+h*(p3*(1-0.2*p3)-(p3-0.2)*q3), b4=b3+h*(f*r3-(p3+0.2)*q3), c4=c3+h*(p3-f*r3);
+const p4=a4+d*(a4*(1-0.2*a4)-(a4-0.2)*b4), q4=b4+d*(f*c4-(a4+0.2)*b4), r4=c4+d*(a4-f*c4);
+const a5=a4+h*(p4*(1-0.2*p4)-(p4-0.2)*q4), b5=b4+h*(f*r4-(p4+0.2)*q4), c5=c4+h*(p4-f*r4);
+const p5=a5+d*(a5*(1-0.2*a5)-(a5-0.2)*b5), q5=b5+d*(f*c5-(a5+0.2)*b5), r5=c5+d*(a5-f*c5);
+const a6=a5+h*(p5*(1-0.2*p5)-(p5-0.2)*q5), b6=b5+h*(f*r5-(p5+0.2)*q5), c6=c5+h*(p5-f*r5);
+const p6=a6+d*(a6*(1-0.2*a6)-(a6-0.2)*b6), q6=b6+d*(f*c6-(a6+0.2)*b6), r6=c6+d*(a6-f*c6);
+const a7=a6+h*(p6*(1-0.2*p6)-(p6-0.2)*q6), b7=b6+h*(f*r6-(p6+0.2)*q6), c7=c6+h*(p6-f*r6);
+const p7=a7+d*(a7*(1-0.2*a7)-(a7-0.2)*b7), q7=b7+d*(f*c7-(a7+0.2)*b7), r7=c7+d*(a7-f*c7);
+const x=a7+h*(p7*(1-0.2*p7)-(p7-0.2)*q7), y=b7+h*(f*r7-(p7+0.2)*q7);
+const gain=x*(1-0.2*x), loss=x-0.2, rate=gain-loss*y, shade=clip(0.35+0.25*(x-1));
+const gx=378, gy=154, sx=150, sy=75, px=gx+sx*y, py=gy-sy*rate, stop=min(1.45,(gain+1.38)/loss);
+box(20,18,600,264,faint,1,14);
+oval(154,247,121,24,muted,0.21);
+oval(154,241,122,22,muted,0.40);
+oval(154,239,102,15,faint,0.66);
+oval(122,235,74,11,blue,0.12);
+ring(188,144,48,muted,5,0.85);
+ring(188,144,40,faint,2,0.85);
+box(49,79,141,157,faint,1,16);
+box(56,117,127,111,faint,1,14);
+box(56,117,127,111,blue,shade,14);
+oval(119.5,117,63.5,15,blue,0.7);
+oval(119.5,116,59,10,aqua,0.16+0.18*shade);
+frame(49,79,141,157,muted,3,0.92,16);
+oval(119.5,79,70,16,faint,0.60);
+arc(119.5,79,70,0,0.22,muted,1,0.35);
+line(60,91,60,211,ink,2,0.28);
+line(177,93,177,211,ink,2,0.18);
+for(let i=0;i<5;i++){
+const ty=139+15*i;
+line(160-(i===2?5:0),ty,174,ty,ink,1,0.55);
+}
+line(204,239,272,214,muted,5,0.95);
+line(207,237,271,213,ink,1,0.55);
+oval(202,240,15,6,muted,1);
+oval(201,239,11,3,ink,0.32);
+for(let i=0;i<5;i++){
+const lx=gx+45*i, ly=gy-40*(i-2);
+line(lx,48,lx,258,faint,1,0.55);
+line(gx,ly,598,ly,faint,1,0.55);
+}
+arrow(gx,260,gx,40,muted,1.5);
+arrow(gx,gy,602,gy,muted,1.5);
+mark(359,42,"ẋ",ink);
+mark(610,171,"y",ink);
+dash(gx,gy-60,gx+217.5,gy-sy*(0.8-0.8*1.45),muted,1.5,0.65);
+ring(gx+30,gy-48,4,muted,1.5,0.95);
+line(gx,gy-sy*gain,gx+sx*stop,gy-sy*(gain-loss*stop),blue,3,0.96);
+ring(gx+sx*gain/loss,gy,4,aqua,2);
+dash(px,gy,px,py,gold,1.5,0.72);
+dash(gx,py,px,py,gold,1,0.40);
+dot(px,py,9,gold,0.19);
+dot(px,py,4.5,gold);
+meter("活化浓度",x,2,"mM",blue);
+meter("净增速率",rate,2,"mM/s",gold);

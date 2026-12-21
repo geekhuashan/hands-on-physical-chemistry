@@ -1,0 +1,34 @@
+三轮排出的溶质怎么加？
+改变添水量
+三个接液杯里，琥珀色的高度按溶质质量画。每轮添20毫升时，q是二分之一，第一杯接走4毫克，第二杯只接走2毫克，因为这轮开洗前只剩4毫克。把三杯的质量相加，就是S₃。
+===画面===
+const q = 20/(40+40*t)
+const m = 8
+const n = 3
+box(60,228,520,14,muted,0.18,5)
+line(78,242,562,242,muted,2)
+line(92,242,92,256,muted,3)
+line(548,242,548,256,muted,3)
+for(let i=0;i<3;i++){
+const x = 88+170*i
+const mass = m*(1-q)*pow(q,i)
+const y = 224-23*mass
+box(x+3,72,118,154,aqua,0.07,8)
+box(x+4,y,116,224-y,gold,0.48,4)
+line(x+5,y,x+119,y,gold,2)
+line(x,74,x,214,ink,2.5)
+arc(x+10,214,10,pi/2,pi,ink,2.5)
+line(x+10,224,x+114,224,ink,2.5)
+arc(x+114,214,10,0,pi/2,ink,2.5)
+line(x+124,214,x+124,74,ink,2.5)
+oval(x+62,74,62,6,muted,0.24)
+for(let j=1;j<7;j++){
+const tick = 224-23*j
+line(x+110,tick,x+122,tick,muted,1,0.65)
+}
+}
+mark(150,44,"q⁰",ink)
+mark(320,44,"q¹",ink)
+mark(490,44,"q²",ink)
+meter("首轮排出",m*(1-q),2,"毫克",gold)
+meter("三轮排出",m*(1-pow(q,n)),2,"毫克",gold)

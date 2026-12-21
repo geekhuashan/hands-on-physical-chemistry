@@ -1,0 +1,28 @@
+黏一点，为什么平衡浓度比不变？
+增大阻力
+温度和浮重固定，阻力系数加倍时，红箭头所示的沉降速率减半，蓝色轨迹的位移尺度缩至原来的约七成，同一时长的均方位移减半。沉降速率与扩散系数同比减小，平衡浓度比不变。
+===画面===
+const ratio=1+t
+const speed=1/ratio
+const spread=sqrt(speed)
+const y=151+55*speed
+frame(109,48,422,203,muted,2,17)
+line(111,78,529,78,aqua,2,0.55)
+box(111,80,418,169,aqua,0.065,12)
+dash(130,126,508,126,muted,1,0.6)
+ring(218,126,10,muted,1)
+arrow(218,139,218,y-12,red,3)
+dot(218,y,9,blue)
+mark(168,185,"vₛ",ink)
+ring(388,126,10,muted,1)
+line(388,126,388+21*spread,126-35*spread,blue,2)
+line(388+21*spread,126-35*spread,388+54*spread,126-18*spread,blue,2)
+line(388+54*spread,126-18*spread,388+35*spread,126+24*spread,blue,2)
+line(388+35*spread,126+24*spread,388+76*spread,126+49*spread,blue,2)
+line(388+76*spread,126+49*spread,388+101*spread,126+28*spread,blue,2)
+dash(388,126,388+101*spread,126+28*spread,muted,1)
+dot(388+101*spread,126+28*spread,8,blue)
+mark(453,207,"D",ink)
+mark(321,61,"f",ink)
+meter("沉速比例",100*speed,1,"%",red)
+meter("扩散比例",100*speed,1,"%",blue)

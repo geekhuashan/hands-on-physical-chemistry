@@ -1,0 +1,69 @@
+同一秒里，钠离子能走多远？
+黏度1毫帕秒
+黏度2毫帕秒
+板间漂移|把护理液中的钠离子放进板间模型，青色箭头朝右，钠离子的平均漂移也朝右。|f_e=\lvert z\rvert e\mathcal E
+推拉相抵|看金点上下两支等长反向箭头，稳态时电场力抵住黏滞阻力，用推力除以阻力系数就得漂移速率。|v=\frac{f_e}{6\pi\eta r}
+一秒走远|沿右图金线读同一时刻的高度，斜率给出漂移速率，蓝线是另一黏度，加倍黏度会让位移减半。|u=\frac{v}{\mathcal E},\quad \Delta x=vt
+假设离子是连续液体中的小球，电场为每米一百伏，低黏度时一秒平均漂移约四点二微米，球和位移均放大示意。
+板间护理液
+漂移距离
+延长漂移时间
+===画面===
+const eta = (k === 0 ? 1 : 2) * 0.001;
+const charge = 1.60 * pow(10,-19), radius = 2.0 * pow(10,-10), field = 100;
+const speed = charge * field / (6 * pi * eta * radius) * 1000000;
+const otherSpeed = speed * (k === 0 ? 0.5 : 2);
+const elapsed = ease(t,0,0.9), distance = speed * elapsed;
+const startX = 93, centerY = 152, ionX = startX + 31 * distance;
+const axisX = 374, axisY = 252, span = 211, scaleY = 43;
+const graphX = axisX + span * elapsed, graphY = axisY - scaleY * distance;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(37,68,240,158,blue,0.12,12);
+frame(37,68,240,158,muted,2,0.7,12);
+line(47,79,267,79,aqua,1,0.35);
+line(47,215,267,215,aqua,1,0.35);
+box(54,86,10,121,muted,0.8,3);
+box(250,86,10,121,muted,0.8,3);
+line(59,56,59,86,muted,2,0.75);
+line(255,56,255,86,muted,2,0.75);
+mark(59,43,"+",ink);
+mark(255,43,"−",ink);
+for(let i=0;i<3;i++){
+const arrowX = 82 + 54 * i;
+arrow(arrowX,103,arrowX+33,103,aqua,2,0.76);
+}
+for(let i=0;i<7;i++){
+const tickX = startX + i * 24;
+line(tickX,217,tickX,211,muted,1,0.55);
+}
+dash(startX,centerY+15,startX,210,muted,1,0.6);
+dash(ionX,centerY+15,ionX,210,gold,1,0.75);
+line(startX,centerY,ionX,centerY,gold,3,0.58);
+ring(startX,centerY,10,muted,2,0.8);
+dot(ionX,centerY,10,gold);
+line(ionX-4,centerY,ionX+4,centerY,faint,1.5);
+line(ionX,centerY-4,ionX,centerY+4,faint,1.5);
+arrow(ionX,centerY-22,ionX+28,centerY-22,aqua,2.5);
+arrow(ionX,centerY+22,ionX-28,centerY+22,violet,2.5);
+for(let i=1;i<5;i++){
+const gridY = axisY-i*scaleY;
+line(axisX,gridY,594,gridY,faint,1,0.35);
+}
+for(let i=1;i<5;i++){
+const gridX = axisX+i*span/4;
+line(gridX,54,gridX,axisY,faint,1,0.35);
+}
+arrow(axisX,axisY,axisX,53,muted,2);
+arrow(axisX,axisY,603,axisY,muted,2);
+mark(axisX,37,"Δx",ink);
+mark(601,268,"t",ink);
+line(axisX,axisY,axisX+span,axisY-scaleY*otherSpeed,blue,2.5,0.85);
+line(axisX,axisY,axisX+span,axisY-scaleY*speed,gold,1.5,0.32);
+line(axisX,axisY,graphX,graphY,gold,3);
+dash(graphX,graphY,graphX,axisY,muted,1,0.8);
+dash(axisX,graphY,graphX,graphY,muted,1,0.8);
+dot(axisX,axisY,3,muted);
+dot(graphX,graphY,5,gold);
+meter("平均位移",distance,2,"μm",blue);
+meter("漂移时间",elapsed,2,"s",blue);

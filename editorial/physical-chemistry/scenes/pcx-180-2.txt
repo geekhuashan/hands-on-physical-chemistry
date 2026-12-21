@@ -1,0 +1,35 @@
+为什么能把RT约掉？
+拉开邻瓶间隔
+仍用起点的切线示意。贴桌的蓝边和青边代表两项加权后的对数分压变化，一个向左，一个向右。两块都沿金边加上同样的RT厚度，侧面面积就代表加权的化学势变化。厚度相同，面积能抵消，底边也能抵消。
+===画面===
+const step=lerp(0.002,0.01,t)
+const weightedA=0.20*(-2*step)
+const weightedB=0.80*(0.50*step)
+const left=320+weightedA*55000
+const right=320+weightedB*55000
+const front=203
+const top=117
+const depth=29
+line(61,front,579,front,faint,2)
+box(left,top,320-left,front-top,blue,0.15)
+box(320,top,right-320,front-top,aqua,0.22)
+frame(left,top,320-left,front-top,blue,1.5)
+frame(320,top,right-320,front-top,aqua,1.5)
+line(left,top,left+depth,top-depth,blue,2)
+line(320,top,320+depth,top-depth,muted,2)
+line(right,top,right+depth,top-depth,aqua,2)
+line(left+depth,top-depth,320+depth,top-depth,blue,2)
+line(320+depth,top-depth,right+depth,top-depth,aqua,2)
+line(right+depth,top-depth,right+depth,front-depth,aqua,2)
+line(right+depth,front-depth,right,front,aqua,2)
+line(320,top,320,front,gold,3)
+dash(320,top,301,top,gold,1)
+dash(320,front,301,front,gold,1)
+mark(320,65,"RT",gold)
+line(320,78,320,109,gold,1.5)
+arrow(315,front,left,front,red,3)
+arrow(325,front,right,front,aqua,3)
+mark((left+320)/2,232,"A",blue)
+mark((right+320)/2,232,"B",aqua)
+meter("酒精加权",weightedA,4,"1",blue)
+meter("水加权",weightedB,4,"1",aqua)

@@ -1,0 +1,32 @@
+反应商每翻十倍走多远？
+增加反应商
+横轴每跨一整格，lg Qₒₓ就加1，反应商就乘10。看金点走到第一格时，两条灰虚线把它投到横轴和纵轴，读出这一格对应约9.85毫伏。走到第二格，边界相对φ°的位移就加倍。
+===画面===
+const u=3*t
+const step=8.314*298*log(10)*1000/(6*96485)
+const shift=step*u
+const x=132+143*u
+const y=226-55*shift/step
+arrow(122,226,584,226,muted,2)
+arrow(132,237,132,42,muted,2)
+mark(599,225,"lg",muted)
+mark(99,43,"Δφ",muted)
+mark(101,248,"0",muted)
+for(let i=1;i<4;i++){
+const gx=132+143*i
+const gy=226-55*i
+dash(gx,226,gx,gy,faint,2)
+dash(132,gy,gx,gy,faint,2)
+line(gx,223,gx,233,muted,2)
+line(126,gy,138,gy,muted,2)
+}
+mark(275,255,"1",muted)
+mark(418,255,"2",muted)
+mark(561,255,"3",muted)
+line(132,226,561,61,blue,3)
+dash(x,226,x,y,muted,1.5)
+dash(132,y,x,y,muted,1.5)
+ring(x,y,10,gold,2)
+dot(x,y,5,gold)
+meter("反应商对数",u,2,"",blue)
+meter("边界位移",shift,2,"mV",gold)

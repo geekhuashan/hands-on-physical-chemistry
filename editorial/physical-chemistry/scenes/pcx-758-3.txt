@@ -1,0 +1,35 @@
+怎么把倒平方换回膜厚？
+推进排液时间
+左边蓝色正方形的面积代表 h⁻²，开平方就得到边长 1/h。右边青色矩形沿用这条边，面积固定为一格，另一边就得取它的倒数。到 11.25 秒，蓝色面积涨到四格，边长加倍，青色的 h 就减到 0.50 微米。
+===画面===
+const time = 11.25*t
+const q = 1 + 4*time/15
+const h = 1/sqrt(q)
+const side = 76*sqrt(q)
+const height = 76*h
+const left = 106
+const right = 371
+const base = 218
+box(left,base-side,side,side,blue,0.17)
+frame(left,base-side,side,side,blue,2)
+dash(left+76,base-76,left+76,base,blue,1,0.7)
+dash(left,base-76,left+76,base-76,blue,1,0.7)
+line(left,base+10,left+side,base+10,blue,1)
+line(left,base+5,left,base+15,blue,1)
+line(left+side,base+5,left+side,base+15,blue,1)
+mark(left+side/2,253,"1/h",blue)
+mark(left+side/2,base-side-20,"h⁻²",blue)
+arrow(278,181,350,181,gold,3)
+frame(right,base-76,76,76,muted,1)
+box(right,base-height,side,height,aqua,0.22)
+frame(right,base-height,side,height,aqua,2)
+line(right,base+10,right+side,base+10,aqua,1)
+line(right,base+5,right,base+15,aqua,1)
+line(right+side,base+5,right+side,base+15,aqua,1)
+mark(right+side/2,253,"1/h",aqua)
+line(right+side+11,base-height,right+side+11,base,ink,1)
+line(right+side+6,base-height,right+side+16,base-height,ink,1)
+line(right+side+6,base,right+side+16,base,ink,1)
+mark(right+side+34,base-height/2,"h",ink)
+meter("倒平方",q,2,"10¹² m⁻²",blue)
+meter("膜厚",h,2,"µm",aqua)

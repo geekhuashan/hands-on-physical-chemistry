@@ -1,0 +1,31 @@
+取指数怎样找回活度？
+移动试算指数
+金点先沿横轴试算指数，再沿紫线找到纵轴上的活度。假设两相的标准态差值为3.43千焦每摩尔，换成3430焦耳每摩尔再除以RT，横轴走到约1.38，取指数便读出饱和活度约4.0。
+===画面===
+const target=3430/(8.314*298)
+const x=target*t
+const a=exp(x)
+const px=105+295*x
+const py=231-40*a
+const tx=105+295*target
+const ty=231-40*exp(target)
+arrow(105,231,591,231,muted,2)
+arrow(105,231,105,29,muted,2)
+dash(105,ty,tx,ty,muted,1,0.55)
+dash(tx,ty,tx,231,muted,1,0.65)
+for(let i=0;i<40;i++){
+const u=1.48*i/40
+const v=1.48*(i+1)/40
+line(105+295*u,231-40*exp(u),105+295*v,231-40*exp(v),violet,3)
+}
+dash(px,py,px,231,gold,2)
+dash(105,py,px,py,gold,2)
+ring(tx,ty,11,violet,2)
+dot(px,py,6,gold)
+dot(px,231,4,gold)
+dot(105,py,4,gold)
+mark(607,230,"x",muted)
+mark(77,37,"aᴮ",muted)
+mark(554,53,"exp",violet)
+meter("试算指数",x,2,"1",gold)
+meter("对应活度",a,2,"1",violet)

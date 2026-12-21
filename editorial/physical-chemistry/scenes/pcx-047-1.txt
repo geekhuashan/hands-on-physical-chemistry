@@ -1,0 +1,27 @@
+轴转一小格，功怎么跟着算？
+增大小转角
+灰色圆环标出叶尖的路，金色弧是这次扫过的 dθ，蓝箭头沿切向推。示意取恒定力矩 τ＝0.10牛顿米，转角从0.20增到0.80弧度，功便从0.020增到0.080焦耳，正对应 τ 乘这一小格。
+===画面===
+const a=lerp(0.20,0.80,t);
+const r=100;
+const x=320+r*cos(a);
+const y=158-r*sin(a);
+ring(320,158,r,faint,2);
+arc(320,158,112,-a,0,gold,5);
+dash(320,158,420,158,muted,2);
+line(320,158,x,y,blue,12);
+line(320,158,320-65*cos(a),158+65*sin(a),blue,9);
+oval(x,y,13,9,aqua);
+oval(320-65*cos(a),158+65*sin(a),11,8,aqua);
+ring(320,158,19,ink,3);
+dot(320,158,7,ink);
+line(320,158,320+76*cos(a/2),158-76*sin(a/2),faint,1);
+arc(320,158,43,-a,0,gold,3);
+arrow(x,y,x-44*sin(a),y-44*cos(a),blue,4);
+arrow(432,158,432,129,gold,3);
+mark(373,191,"r",ink);
+mark(391,139-45*sin(a),"dθ",gold);
+mark(x-52*sin(a)-17,y-44*cos(a)-15,"F",blue);
+mark(289,195,"τ",ink);
+meter("小转角",a,2,"rad",gold);
+meter("小份功",0.10*a,3,"J",blue);

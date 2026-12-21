@@ -1,0 +1,42 @@
+次数不同，面积还能拼一样吗？
+延长录像
+上方每轮先在蓝色房间待２秒得２分，再在青色房间待４秒得８分。下方把同色片段平移拼齐，宽度就是各房累计停留时间。录满６０秒时，两房各占２０秒和４０秒，面积合计３６０分乘秒。
+===画面===
+const duration=6+54*t;
+const cycles=floor(duration/6);
+const remainder=duration-6*cycles;
+const left=2*cycles+min(2,remainder);
+const right=4*cycles+max(0,remainder-2);
+dash(65,37,570,37,faint,1);
+dash(65,185,570,185,faint,1);
+line(65,27,65,101,muted,1);
+line(65,101,575,101,muted,1);
+line(65,175,65,249,muted,1);
+line(65,249,575,249,muted,1);
+for(let i=0;i<10;i++){
+const a=min(2,max(0,duration-6*i));
+const b=min(4,max(0,duration-6*i-2));
+if(a>0){
+box(70+48*i,85,a*8,16,blue,0.65);
+frame(70+48*i,85,a*8,16,blue,1);
+box(70+16*i,233,a*8,16,blue,0.3);
+frame(70+16*i,233,a*8,16,blue,1);
+}
+if(b>0){
+box(86+48*i,37,b*8,64,aqua,0.65);
+frame(86+48*i,37,b*8,64,aqua,1);
+box(250+32*i,185,b*8,64,aqua,0.3);
+frame(250+32*i,185,b*8,64,aqua,1);
+}
+}
+arrow(78,113,78,221,blue,2);
+arrow(102,113,266,173,aqua,2);
+line(70,259,70+left*8,259,blue,2);
+line(250,259,250+right*8,259,aqua,2);
+mark(44,37,"A",ink);
+mark(596,101,"t",ink);
+mark(596,249,"τ",ink);
+mark(70+left*4,278,"τ₁",blue);
+mark(250+right*4,278,"τ₂",aqua);
+meter("左房累计",left,1,"秒",blue);
+meter("右房累计",right,1,"秒",aqua);

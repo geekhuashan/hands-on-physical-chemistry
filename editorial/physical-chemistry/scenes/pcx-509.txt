@@ -1,0 +1,74 @@
+助听器电池供电一小时要吃多少氧？
+电流 1.0 mA
+电流 2.0 mA
+揭开气孔|看琥珀色贴纸掀起，青色氧分子沿银壳小孔下行，到达多孔正极后参与反应。|\mathrm{Zn}+\tfrac12\mathrm{O_2}\to\mathrm{ZnO}
+数回耗氧|每摩尔锌送出两摩尔电子，只消耗半摩尔氧，所以用累计电荷除以四倍法拉第常数。|n_{\mathrm{O_2}}=\frac{q}{4F}
+读出体积|供电满一小时，看金点向左投影读耗氧体积，电流加倍时同一刻的金点走到两倍远。|V_{\mathrm{O_2}}=\frac{V_m It}{4F}
+假设揭开后恒流供电、锌全按总反应供电，按二十五摄氏度和一标准大气压折算，低电流一小时耗氧约零点二三毫升。
+纽扣电池剖面
+电荷与耗氧
+揭贴后延长供电
+===画面===
+const peel=ease(t,0,0.13), run=clip((t-0.13)/0.82), current=k==0?0.001:0.002, charge=current*3600*run, oxygen=24.5*1000*charge/(4*96485);
+const gx=378,gy=249,px=gx+charge*28,py=gy-oxygen*404;
+box(61,146,197,91,muted,0.28,18);
+box(68,155,183,75,blue,0.17,12);
+box(75,182,169,18,aqua,0.14,4);
+box(76,201,167,26,violet,0.49,7);
+for(let i=0;i<13;i++){
+const zx=85+i*12,zy=209+5*(i%2);
+dot(zx,zy,3.1,violet,0.95);
+dot(zx+2,zy+6,1.6,ink,0.34);
+}
+frame(61,146,197,91,muted,2.5,18);
+line(74,231,245,231,ink,1,0.27);
+oval(159,147,98,17,muted,1);
+oval(159,145,94,14,ink,0.67);
+arc(159,145,1,0,pi,ink,1,0.3);
+for(let i=0;i<3;i++){
+const hx=110+i*49;
+oval(hx,145,7.8,3.9,blue,0.95);
+oval(hx,145,5.1,2.4,faint,1);
+dash(hx,151,hx,173,aqua,1.4,0.21+0.45*peel);
+}
+box(78,174,163,8,aqua,0.52,4);
+for(let i=0;i<19;i++){
+dot(86+i*8,178,1.7,blue,0.87);
+}
+for(let i=0;i<6;i++){
+const ph=(run*7+i*0.5+i*0.13)%1, airx=110+(i%3)*49, airy=86+94*ph, opacity=peel*min(1,ph*8,(1-ph)*18);
+if(i<3 || k==1){
+line(airx-2.7,airy+1,airx+2.7,airy-1,aqua,2,opacity);
+dot(airx-2.7,airy+1,2.8,aqua,opacity);
+dot(airx+2.7,airy-1,2.8,aqua,opacity);
+}
+}
+dash(85,142,235,142,gold,2,0.38*peel);
+for(let i=0;i<24;i++){
+const s=i/24, v=(i+1)/24, sx=83+153*s+25*peel*s, ex=83+153*v+25*peel*v, sy=142-peel*(89+18*sin(pi*s)-14*s), ey=142-peel*(89+18*sin(pi*v)-14*v);
+line(sx,sy+4,ex,ey+4,muted,10,0.67);
+line(sx,sy,ex,ey,gold,9,1);
+line(sx,sy-3,ex,ey-3,ink,1.2,0.64);
+}
+for(let i=0;i<5;i++){
+const gridx=gx+i*50, gridy=gy-i*46;
+line(gridx,65,gridx,gy,faint,1,0.55);
+line(gx,gridy,589,gridy,faint,1,0.55);
+}
+arrow(gx,gy,603,gy,muted,1.8);
+arrow(gx,gy,gx,49,muted,1.8);
+mark(609,269,"q",ink);
+mark(356,48,"V",ink);
+line(gx,gy,gx+7.2*28,gy-24.5*1000*7.2/(4*96485)*404,blue,2,0.62);
+dot(gx,gy,3.6,ink,0.86);
+if(run>0){
+dash(gx,py,px,py,aqua,1.4,0.7);
+dash(px,py,px,gy,gold,1.4,0.65);
+line(gx,gy,px,py,aqua,3);
+dot(gx,py,3,aqua);
+dot(px,gy,3,gold);
+}
+ring(px,py,8,gold,1.3,0.55);
+dot(px,py,4.7,gold);
+meter("累计电荷",charge,2,"C",gold);
+meter("耗氧体积",oxygen,3,"mL",aqua);

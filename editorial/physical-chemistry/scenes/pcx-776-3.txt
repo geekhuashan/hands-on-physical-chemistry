@@ -1,0 +1,34 @@
+扣掉外液还剩多少？
+调高外盐
+隔网上方把浓度差放大来看。左刻线对齐外液总量2cₛ，金点是胶内总量，两者隔开的短线就是括号里相减的结果。外盐从100拨到200毫摩尔每升，这一小段近乎减半，乘固定的RT后，向胶内的压差也从约619帕降到310帕。
+===画面===
+const cs=100+100*t
+const total=sqrt(100+4*cs*cs)
+const excess=100/(total+2*cs)
+const pressure=8.314*298*excess
+const tip=249+610*excess
+box(59,131,522,127,aqua,0.12,18)
+box(320,131,261,127,aqua,0.17,18)
+frame(59,131,522,127,ink,2,0.75,18)
+line(320,132,320,258,aqua,2)
+for(let i=0;i<9;i++){
+const y=140+14*i
+line(313,y,327,y,ink,1.5)
+}
+for(let i=0;i<8;i++){
+const x=87+65*i
+const shift=11*sin(2*pi*t+i)
+dot(x+shift,156+9*sin(i),5,blue,0.7)
+dot(x+14-shift,234+8*cos(i),5,violet,0.7)
+}
+arrow(320-305*excess,196,320+305*excess,196,gold,4)
+dash(249,85,320,130,muted,1)
+dash(tip,85,320,130,muted,1)
+line(230,85,425,85,faint,2)
+line(249,85,tip,85,gold,4)
+line(249,78,249,92,muted,2)
+dot(tip,85,6,gold)
+mark(249,55,"2cₛ",ink)
+mark(tip,55,"Σ",gold)
+meter("内外浓度差",excess,3,"mol/m³",gold)
+meter("离子压差",pressure,0,"Pa",blue)

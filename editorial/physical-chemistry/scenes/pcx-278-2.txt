@@ -1,0 +1,29 @@
+活塞压紧，氨分压怎么变？
+压入活塞
+示意中，活塞压入时组成来不及变，六个圆点里始终有两个青绿色的氨，yₐ就是三分之一。气室缩小到原来的五分之一，总压p从1巴升到5巴，氨分压pₐ始终取总压的三分之一，也升到原来的五倍。
+===画面===
+const p=1+4*t
+const yA=1/3
+const pA=yA*p
+const left=76
+const w=430/p
+const piston=left+w
+box(left,83,w,136,aqua,0.10)
+line(left,82,518,82,ink,3)
+line(left,220,518,220,ink,3)
+line(left,82,left,220,ink,4)
+line(piston+12,151,piston+61,151,muted,9)
+box(piston,84,13,134,gold,0.95,2)
+dash(506,64,506,238,muted,1,0.45)
+dot(left+0.23*w,111,8,blue)
+dot(left+0.68*w,112,8,muted)
+dot(left+0.74*w,151,8,muted)
+dot(left+0.64*w,191,8,muted)
+dot(left+0.34*w,150,8,aqua)
+dot(left+0.26*w,192,8,aqua)
+arrow(piston+75,62,piston+21,62,gold,3)
+mark(46,107,"p",ink)
+mark(46,185,"pₐ",aqua)
+line(59,185,65,185,aqua,2)
+meter("总压",p,2,"bar",blue)
+meter("氨分压",pA,2,"bar",aqua)

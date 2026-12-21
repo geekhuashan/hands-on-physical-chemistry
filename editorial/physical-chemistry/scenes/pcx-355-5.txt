@@ -1,0 +1,33 @@
+面积在上方为何还要减？
+从六百降温
+蓝色高度是恒定的热容差20，红箭头从600向左走到300，扫过的金色长方形宽300，带方向的温差却是负300。相乘得负6000焦耳每摩尔，除以1000再加到负100上，就得到负106。
+===画面===
+const T=600-300*t
+const cp=20
+const correction=cp*(T-600)/1000
+const x=123+1.38*(T-300)
+const start=537
+const bottom=216
+const top=bottom-5.4*cp
+box(x,top,start-x,bottom-top,gold,0.27)
+for(let i=0;i<15;i++){
+const edge=start-27.6*i
+if(edge>x){
+line(edge,top,edge,bottom,gold,1.1,0.68)
+}
+}
+arrow(83,bottom,581,bottom,muted,1.6)
+arrow(93,235,93,49,muted,1.6)
+dash(93,top,116,top,muted,1.4)
+dash(123,top,123,234,muted,1.25)
+dash(start,top,start,234,muted,1.25)
+line(123,top,start,top,blue,3)
+dash(x,top,x,236,gold,1.7)
+dot(x,top,5.5,gold)
+arrow(x+40,top-24,x,top-24,red,2.5)
+mark(49,58,"ΔCₚ",ink)
+mark(594,bottom,"T",ink)
+mark(123,255,"300",ink)
+mark(start,255,"600",ink)
+meter("当前温度",T,0,"K",blue)
+meter("标准反应焓",-100+correction,1,"kJ·mol⁻¹",gold)

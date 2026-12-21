@@ -1,0 +1,33 @@
+两杯一除，为什么只剩B？
+改变浓度比
+下两层宽度分别表示两杯共有的因子，金边片宽度表示B浓度因子。每杯的速率由三个因子相乘得到，取比时下两层约掉。β＝−1时，B浓度比增到2，右侧金边片缩到左侧的一半，速率比也降到一半。
+===画面===
+const ratio = 1 + t
+const rateRatio = 1 / ratio
+const mid = 320
+const width = 235
+const rightWidth = width * rateRatio
+const left = mid - width
+const right = mid + rightWidth
+const top = 92
+const step = 48
+const height = 40
+for(let i=0;i<3;i++){
+const y = top + step * i
+const rowRightWidth = i == 0 ? rightWidth : width
+box(left,y,width,height,blue,0.21,3)
+box(mid,y,rowRightWidth,height,aqua,0.26,3)
+frame(left,y,width,height,blue,1.5,0.8,3)
+frame(mid,y,rowRightWidth,height,aqua,1.5,0.9,3)
+}
+line(mid,78,mid,238,muted,2)
+frame(left,top,width,height,gold,3,1,3)
+frame(mid,top,rightWidth,height,gold,3,1,3)
+line(left,62,mid,62,blue,1.5)
+line(mid,62,right,62,aqua,1.5)
+line(left,56,left,68,blue,1.5)
+line(right,56,right,68,aqua,1.5)
+mark(left+width/2,39,"r₁",blue)
+mark(mid+rightWidth/2,39,"r₂",aqua)
+meter("浓度比",ratio,2,"1",aqua)
+meter("速率比",rateRatio,3,"1",gold)

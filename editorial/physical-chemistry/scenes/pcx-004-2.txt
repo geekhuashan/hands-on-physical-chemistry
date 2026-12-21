@@ -1,0 +1,36 @@
+为什么要把五分钟切细？
+切细五分钟
+原盖模型里，青线是温差 θ。每片蓝边用片首温差撑平，红色表示把它当作片内温差时多算的部分。首片从5分钟缩到0.5分钟，温差下降占片首的比例也变小，片首值就更能代表整片。
+===画面===
+const rate=-log(0.70)/5
+const width=lerp(5,0.5,t)
+dash(78,210,572,210,faint,2)
+arrow(78,250,581,250,muted,2)
+arrow(78,250,78,30,muted,2)
+for(let i=0;i<10;i++){
+const a=i*width
+const b=min(5,a+width)
+if(a<b){
+const top=48+9*(60-60*exp(-rate*a))
+const left=78+98*a
+const right=78+98*b
+for(let j=0;j<60;j++){
+const s=a+(b-a)*(j+0.5)/60
+const bottom=48+9*(60-60*exp(-rate*s))
+box(left+(right-left)*j/60,top,(right-left)/60,bottom-top,red,0.24)
+}
+line(left,top,left,250,faint,1)
+line(left,top,right,top,blue,2)
+}
+}
+for(let i=0;i<60;i++){
+const a=i/12
+const b=(i+1)/12
+line(78+98*a,48+9*(60-60*exp(-rate*a)),78+98*b,48+9*(60-60*exp(-rate*b)),aqua,3)
+}
+dash(568,210,568,250,muted,1)
+mark(48,40,"θ",ink)
+mark(600,254,"t",ink)
+mark(568,274,"5",ink)
+meter("首片时长",width,2,"min",blue)
+meter("首片变化",(exp(-rate*width)-1)*100,1,"%",blue)

@@ -1,0 +1,72 @@
+稀瓶褪到一半要等几分钟？
+初浓度1毫摩尔/升
+初浓度半毫摩尔/升
+瓶中褪色|拖动滑条看瓶中紫色逐渐变浅，右侧两块色片分别留住起初与半浓度的颜色。|-\frac{dc}{dt}=kc^3
+换尺成线|把浓度换成平方倒数，金点随时间沿直线上升，青色小阶梯标出一小段时间内的增量。|\frac{1}{c^2}-\frac{1}{c_0^2}=2kt
+减半计时|到半浓度时，金点高度升到起点的四倍，沿竖虚线向下读出从混匀到减半的分钟数。|t_{1/2}=\frac{3}{2kc_0^2}
+假设两瓶等温定容且共用三级速率常数，浓度按毫摩尔每升计，瓶色深浅为示意，浓瓶在三分钟降至零点五毫摩尔每升。
+褪色小瓶
+平方倒数
+推进褪色
+===画面===
+const c0=k===0?1:0.5;
+const rate=0.50, start=1/(c0*c0), halfTime=3*start/(2*rate);
+const elapsed=halfTime*clip(t/0.96), inverse=start+2*rate*elapsed, concentration=1/sqrt(inverse);
+const x0=380, y0=252, sx=17.2, sy=12.35;
+const x=x0+sx*elapsed, y=y0-sy*inverse;
+const targetX=x0+sx*halfTime, targetY=y0-sy*4*start;
+const otherStart=k===0?4:1, otherTime=3*otherStart/(2*rate);
+const stepTime=min(elapsed,0.75), stepX=x-sx*stepTime, stepY=y+sy*2*rate*stepTime;
+const stepOpacity=ease(t,0.29,0.39)*(1-0.65*ease(t,0.63,0.73));
+const targetOpacity=0.24+0.46*ease(t,0.64,0.96);
+for(let i=0;i<5;i++){
+const gridY=y0-i*4*sy;
+line(x0,gridY,596,gridY,faint,1,0.42);
+}
+for(let i=0;i<5;i++){
+const gridX=x0+i*3*sx;
+line(gridX,46,gridX,y0,faint,1,0.42);
+}
+oval(142,259,91,11,faint,0.24);
+box(71,88,142,157,blue,0.09,25);
+box(113,57,58,43,blue,0.12,6);
+box(78,126,128,111,violet,0.73*concentration,19);
+box(78,126,128,84,violet,0.22*concentration,0);
+oval(142,127,64,8,violet,0.51*concentration);
+line(85,127,199,127,violet,1,0.35+0.38*concentration);
+frame(71,88,142,157,muted,2,0.84,25);
+line(113,57,113,88,muted,2,0.85);
+line(171,57,171,88,muted,2,0.85);
+box(105,36,74,23,blue,0.25,6);
+frame(105,36,74,23,muted,2,0.93,6);
+for(let i=0;i<7;i++){
+line(115+i*9,42,115+i*9,52,ink,1,0.30);
+}
+line(84,108,84,208,ink,2,0.37);
+arc(99,218,13,1.62,2.88,ink,1.5,0.33);
+for(let i=0;i<5;i++){
+line(194-i%2*5,145+i*15,202,145+i*15,ink,1,0.36);
+}
+box(244,112,29,37,violet,0.90*c0,5);
+frame(244,112,29,37,muted,1.5,0.8,5);
+arrow(258.5,156,258.5,178,muted,1.5,0.75);
+box(244,186,29,37,violet,0.45*c0,5);
+frame(244,186,29,37,gold,1.5,targetOpacity,5);
+arrow(x0,y0,604,y0,muted,1.6);
+arrow(x0,y0,x0,37,muted,1.6);
+mark(610,270,"t",ink);
+mark(367,31,"c⁻²",ink);
+dash(x0,y0-sy*otherStart,x0+sx*otherTime,y0-4*sy*otherStart,violet,1.5,0.48);
+ring(x0+sx*otherTime,y0-4*sy*otherStart,3,violet,1.5,0.64);
+dash(x0,targetY,targetX,targetY,muted,1,targetOpacity);
+dash(targetX,targetY,targetX,y0,muted,1,targetOpacity);
+line(x0,y0-sy*start,targetX,targetY,blue,2,0.30);
+line(x0,y0-sy*start,x,y,aqua,3,0.96);
+line(stepX,stepY,x,stepY,aqua,1.7,stepOpacity);
+line(x,stepY,x,y,aqua,1.7,stepOpacity);
+dash(x,y,x,y0,gold,1.3,0.56);
+dot(x0,y0-sy*start,3.2,blue,0.95);
+ring(targetX,targetY,6.5,gold,1.5,targetOpacity);
+dot(x,y,4.4,gold);
+meter("当前浓度",concentration,2,"mmol/L",blue);
+meter("经过时间",elapsed,2,"min",gold);

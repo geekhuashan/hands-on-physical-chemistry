@@ -1,0 +1,37 @@
+减出来是负数怎么办？
+增加活性物投料
+每个满圆代表四微摩尔。投料从六十增至八十微摩尔时，青色圆片逐步填满单层空位，估算晶态量为零。单层填满后，继续投料才会在右侧出现红色圆片，表示预计留成晶体的超额部分。
+===画面===
+const n=60+40*t;
+const mono=min(n,80);
+const crystal=max(0,n-80);
+box(55,225,530,22,muted,0.2,5)
+line(55,225,585,225,blue,4)
+for(let i=0;i<20;i++){
+const col=i%10;
+const row=floor(i/10);
+const x=78+35*col;
+const y=190-48*row;
+const f=clip(mono/4-i);
+line(x,y+11,x,row==0?223:178,blue,1,0.35)
+ring(x,y,10,muted,2,0.65)
+if(f>0){
+dot(x,y,9*sqrt(f),aqua)
+}
+}
+for(let i=0;i<5;i++){
+const row=i<3?0:1;
+const col=i<3?i:i-3;
+const x=476+27*col+13.5*row;
+const y=211-24*row;
+const f=clip(crystal/4-i);
+if(f>0){
+dot(x,y,12*sqrt(f),red)
+}
+}
+arrow(250,60,250,108,gold,4)
+dash(439,125,439,223,muted,1)
+mark(250,37,"n",gold)
+mark(235,271,"80",blue)
+meter("投料量",n,1,"微摩尔",gold)
+meter("估算晶态量",crystal,1,"微摩尔",red)

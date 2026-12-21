@@ -1,0 +1,78 @@
+原料多耗一会儿，左碗会多占几成？
+反应五分钟
+反应十分钟
+双碗接料|上盒里的同一份原料沿两条管道落下，青绿左碗比亮蓝右碗积得更快。|A\to B,\quad A\to C
+沿线分流|看右图的直角虚线，同一段里纵向增加量是横向的三倍，累加后仍是三比一。|\frac{dc_B}{dc_C}=\frac{c_B}{c_C}=\frac{k_1}{k_2}=3
+算出浓度|沿斜线读到琥珀点，把初始浓度减去剩余原料，再将消耗量的四分之三分给左碗。|c_B=0.75(100-100e^{-0.2t})
+假设恒温定容且两路均为不可逆一级反应，五分钟时左碗约为每升四十七点四毫摩尔，占总产物的四分之三。
+原料盒与双碗
+双产物浓度图
+延长反应时间
+===画面===
+const elapsed=(k===0?5:10)*min(t/0.93,1);
+const remaining=100*exp(-0.2*elapsed), consumed=100-remaining;
+const productB=0.75*consumed, productC=0.25*consumed;
+const leftFill=0.94*productB, rightFill=0.94*productC;
+const originX=389, originY=244, scaleX=8.4, scaleY=2.48;
+const pointX=originX+scaleX*productC, pointY=originY-scaleY*productB;
+const startC=max(0,productC-4.5), startX=originX+scaleX*startC, startY=originY-3*scaleY*startC;
+const ink="#f1f6ff", muted="#8da4c1", faint="#263e5c", blue="#51aaff", aqua="#49ddc2", gold="#ffc168";
+box(85,40,144,95,faint,0.58,14);
+box(95,125-72*remaining/100,124,72*remaining/100,aqua,0.27,5);
+line(98,125-72*remaining/100,216,125-72*remaining/100,aqua,2,0.78);
+frame(85,40,144,95,muted,2,1,14);
+for(let i=0;i<5;i++){
+const tickY=53+18*i;
+line(220-i%2*5,tickY,228,tickY,muted,1,0.85);
+}
+line(119,136,83,184,faint,18);
+line(195,136,231,184,faint,18);
+line(111,136,75,184,muted,1.5);
+line(127,136,91,184,muted,1.5);
+line(187,136,223,184,muted,1.5);
+line(203,136,239,184,muted,1.5);
+for(let i=0;i<8;i++){
+const travel=consumed*0.062+i*0.25, phase=travel-floor(travel);
+const visibility=clip(phase*10)*clip((1-phase)*10)*clip(consumed*0.25);
+if(i<3){
+dot(119-36*phase,139+57*phase,2.8,aqua,visibility);
+}else if(i===4){
+dot(195+36*phase,139+57*phase,2.8,blue,visibility);
+}
+}
+box(31,192,104,76,faint,0.54,13);
+box(179,192,104,76,faint,0.54,13);
+if(consumed>0){
+box(37,261-leftFill,92,leftFill,aqua,0.46,4);
+box(185,261-rightFill,92,rightFill,blue,0.52,4);
+line(40,261-leftFill,126,261-leftFill,aqua,2);
+line(188,261-rightFill,274,261-rightFill,blue,2);
+}
+frame(31,192,104,76,aqua,2,0.9,13);
+frame(179,192,104,76,blue,2,0.9,13);
+line(43,261,123,261,aqua,1,0.35);
+line(191,261,271,261,blue,1,0.35);
+mark(157,25,"A",ink);
+mark(83,230,"B",ink);
+mark(231,230,"C",ink);
+for(let i=1;i<6;i++){
+line(originX+42*i,originY,originX+42*i,48,faint,1,0.8);
+line(originX,originY-37.2*i,599,originY-37.2*i,faint,1,0.8);
+}
+arrow(originX,originY,606,originY,muted,2);
+arrow(originX,originY,originX,43,muted,2);
+mark(369,44,"cB",aqua);
+mark(601,264,"cC",blue);
+dash(originX,originY,599,58,muted,1.5,0.68);
+if(consumed>0){
+dash(originX,pointY,pointX,pointY,aqua,1,0.35);
+dash(pointX,originY,pointX,pointY,blue,1,0.35);
+line(originX,originY,pointX,pointY,aqua,3,0.95);
+dash(startX,startY,pointX,startY,blue,2,0.95);
+dash(pointX,startY,pointX,pointY,aqua,2,0.95);
+}
+ring(originX,originY,3,muted,1.5);
+ring(pointX,pointY,8,gold,1.5,0.45);
+dot(pointX,pointY,4.5,gold);
+meter("左碗浓度",productB,1,"mmol/L",aqua);
+meter("右碗浓度",productC,1,"mmol/L",blue);

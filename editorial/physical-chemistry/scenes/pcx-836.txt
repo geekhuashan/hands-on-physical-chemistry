@@ -1,0 +1,71 @@
+中央观察窗缩半，电子少多少？
+半宽0.10 nm
+半宽0.05 nm
+认出节点|上方琴弦两瓣反向振动，下方蓝色波函数保留同形，中点金点始终落在零线上。|\psi_2=\sqrt{2/L}\sin(2\pi x/L)
+平方成碗|金色观察带持续收窄，右侧蓝线显示节点附近密度，离中点越近曲线越贴近横轴。|\rho\simeq8\pi^2y^2/L^3
+积出概率|右侧金色面积随窗口缩小，概率读数同步下降，终点切换半宽可比较约八倍差距。|P\simeq16\pi^2\delta^3/(3L^3)
+假设电子处于长10纳米无限深势阱的第二定态，半宽0.10纳米时概率约0.00526%，右图放大中央邻域，琴弦仅作形状示意。
+琴弦与波函数
+节点邻域密度
+收窄中央观察窗
+===画面===
+const u=ease(t,0,0.90), d=lerp(0.12,k===0?0.10:0.05,u), q=d/0.10;
+const prob=2*d/10-sin(4*pi*d/10)/(2*pi), phase=cos(12*pi*min(t,0.90)/0.90);
+const cx=484, base=250, sx=86, sy=126650;
+oval(168,82,91,53,faint,0.55);
+oval(168,82,84,47,blue,0.12);
+frame(78,31,180,102,muted,2,0.8,42);
+box(29,67,104,30,muted,0.6,5);
+box(31,73,105,18,faint,1,3);
+oval(175,82,22,24,muted,0.8);
+oval(175,82,17,19,faint,1);
+box(231,61,8,42,ink,0.8,2);
+line(40,82,272,82,muted,1);
+line(40,64,40,100,ink,3);
+line(272,64,272,100,ink,3);
+dash(156,34,156,131,gold,1,0.55);
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64;
+line(40+232*a,82-26*sin(2*pi*a)*phase,40+232*b,82-26*sin(2*pi*b)*phase,aqua,3);
+}
+dot(156,82,4,gold);
+arrow(100,47,100,62,aqua,2,0.8);
+arrow(212,117,212,102,aqua,2,0.8);
+frame(35,155,244,115,muted,2,1,4);
+box(36,156,5,113,muted,0.6);
+box(273,156,5,113,muted,0.6);
+line(41,212,273,212,muted,1.5);
+box(157-232*d/10,158,464*d/10,109,gold,0.24);
+dash(157,158,157,267,gold,1,0.7);
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64;
+line(41+232*a,212-38*sin(2*pi*a),41+232*b,212-38*sin(2*pi*b),blue,3);
+}
+dot(157,212,3,gold);
+mark(257,177,"\u03c8",blue);
+dash(157-232*d/10,264, cx-sx*q,274,gold,1,0.35);
+dash(157+232*d/10,264, cx+sx*q,274,gold,1,0.35);
+for(let i=0;i<5;i++){
+const h=i/4;
+line(363,250-190*h,605,250-190*h,faint,1,0.55);
+}
+for(let i=0;i<64;i++){
+const a=-q+2*q*i/64, b=-q+2*q*(i+1)/64, m=(a+b)/2, dens=0.2*pow(sin(2*pi*0.1*m/10),2);
+box(cx+sx*a,base-sy*dens,sx*(b-a)+0.3,max(0.02,sy*dens),gold,0.55);
+}
+arrow(361,base,608,base,muted,2);
+arrow(cx,259,cx,35,muted,2);
+for(let i=0;i<80;i++){
+const a=-1.35+2.7*i/80, b=-1.35+2.7*(i+1)/80;
+line(cx+sx*a,base-sy*0.2*pow(sin(2*pi*0.1*a/10),2),cx+sx*b,base-sy*0.2*pow(sin(2*pi*0.1*b/10),2),blue,3);
+}
+const edge=base-sy*0.2*pow(sin(2*pi*d/10),2);
+dash(cx-sx*q,base,cx-sx*q,edge,gold,1.5);
+dash(cx+sx*q,base,cx+sx*q,edge,gold,1.5);
+dot(cx-sx*q,edge,4,gold);
+dot(cx+sx*q,edge,4,gold);
+dot(cx,base,3,ink);
+mark(611,271,"y",ink);
+mark(506,37,"\u03c1",ink);
+meter("半宽",d,3,"nm",gold);
+meter("概率",100*prob,6,"%",gold);

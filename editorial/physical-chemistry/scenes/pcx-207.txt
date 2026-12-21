@@ -1,0 +1,72 @@
+给饭盒加气，水蒸气会多几帕？
+加压100千帕
+加压50千帕
+饭盒加气|看灰蓝气点在饭盒内增多，平坦水面承受的压力随气相总压一起升高。|p_l\simeq p
+两相平衡|沿右图琥珀点向右看，液水每摩尔化学势随压力上升，水蒸气靠少量蒸发跟上。|RT\ln(p_w/p_{w,0})\simeq V_m\Delta p_l
+读出增量|把对数还原成指数后，沿琥珀点的横虚线读分压增量，从零走到的终值也只有几帕。|\Delta p_w\simeq p_{w,0}(e^{V_m\Delta p_l/RT}-1)
+假设恒温二十五摄氏度、气相一升，每步加气后重建平衡，气点仅作示意，主算例加压一百千帕时分压仅增约二点三帕。
+透明饭盒
+平衡分压增量
+缓慢加入惰性气体
+===画面===
+const u=ease(t,0,0.94), rise=k===0?100:50, dp=rise*u, rt=8.314*298.15, a=0.018/rt, dw=3170*(exp(a*dp)-1);
+const ox=383, oy=247, sx=2.09, sy=75, px=ox+sx*dp, py=oy-sy*dw;
+box(327,39,1,221,faint,0.55);
+box(45,237,229,15,faint,0.28,7);
+box(47,59,223,184,blue,0.09,20);
+box(47,144,223,99,aqua,0.24,18);
+box(48,144,221,18,aqua,0.13);
+line(51,144,266,144,aqua,2.5);
+line(64,151,256,151,aqua,1,0.32);
+frame(47,59,223,184,muted,2.5,20);
+line(53,76,53,223,ink,1,0.28);
+box(38,55,241,16,blue,0.23,6);
+frame(38,55,241,16,muted,2,1,6);
+box(58,68,15,17,muted,0.8,3);
+box(244,68,15,17,muted,0.8,3);
+box(216,24,18,31,muted,0.32,4);
+frame(216,24,18,31,muted,1.5,1,4);
+line(217,34,233,34,ink,1,0.55);
+for(let i=0;i<5;i++){
+const gy=163+i*13, gx=i===1||i===3?249:254;
+line(gx,gy,261,gy,ink,1,0.48);
+}
+for(let i=0;i<48;i++){
+const row=floor(i/12), col=i-row*12, j=col*4+row;
+const dx=60+17.5*col+2.6*sin(i*4.1+t*11), dy=89+13*row+2*cos(i*2.9-t*12);
+const opacity=j<24?0.75:0.75*clip(dp*0.24-(j-24));
+dot(dx,dy,1.9,muted,opacity);
+}
+for(let i=0;i<3;i++){
+const wx=80+58*i+4*sin(i*3+t*12), wy=101+9*cos(i*2-t*10);
+ring(wx,wy,3.5,aqua,1.4,0.9);
+}
+const feed=24+25*(t*6-floor(t*6)), active=clip(u*15)*clip((0.94-t)*14);
+dot(225,feed,2.8,gold,active);
+arrow(225,76,225,91,gold,2,active);
+arrow(160,161,160,133,aqua,1.8,0.68*u);
+for(let i=1;i<6;i++){
+const gy=oy-i*0.5*sy;
+line(ox,gy,597,gy,faint,1,0.48);
+}
+for(let i=1;i<5;i++){
+const gx=ox+i*25*sx;
+line(gx,oy,gx,51,faint,1,0.48);
+}
+arrow(ox,oy,608,oy,muted,1.6);
+arrow(ox,oy,ox,44,muted,1.6);
+mark(364,42,"Δp_w",ink);
+mark(597,271,"Δp_l",ink);
+for(let i=0;i<50;i++){
+const d0=i*2, d1=d0+2, y0=oy-sy*3170*(exp(a*d0)-1), y1=oy-sy*3170*(exp(a*d1)-1);
+line(ox+sx*d0,y0,ox+sx*d1,y1,blue,1.5,d1<=rise?0.7:0.25);
+const q0=dp*i/50, q1=dp*(i+1)/50;
+line(ox+sx*q0,oy-sy*3170*(exp(a*q0)-1),ox+sx*q1,oy-sy*3170*(exp(a*q1)-1),aqua,2.6);
+}
+dash(px,py,px,oy,gold,1,0.68);
+dash(ox,py,px,py,gold,1,0.68);
+ring(ox,oy,4,ink,1.2);
+ring(px,py,9,gold,1,0.35);
+dot(px,py,4.5,gold);
+meter("液体压力",100+dp,1,"kPa",blue);
+meter("分压增量",dw,2,"Pa",gold);

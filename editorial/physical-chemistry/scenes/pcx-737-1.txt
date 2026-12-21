@@ -1,0 +1,30 @@
+电场加倍，颜料怎么走？
+增大场强
+蓝箭头是向右的E，取正。金箭头是颜料向左的平均速度v，取负。同一配方里，E从500增到1000伏每米，v从−8.75变到−17.5微米每秒。两者大小一起翻倍，带符号的商v/E仍是同一个负值μₑ。
+===画面===
+const field=500+500*t
+const mobility=-1.75e-8
+const velocity=mobility*field
+const span=220*field/1000
+const end=338-span
+frame(48,102,544,124,muted,2,0.8,16)
+line(64,119,576,119,blue,1,0.28)
+line(64,208,576,208,blue,1,0.28)
+dash(338,95,338,239,muted,2,0.65)
+for(let i=0;i<17;i++){
+const tick=82+28*i
+line(tick,215,tick,225,muted,1,0.7)
+}
+arrow(338,68,338+span,68,blue,4)
+mark(338+span/2,39,"E",blue)
+oval(338,156,24,15,faint)
+ring(338,156,18,muted,1,0.55)
+oval(329,154,19,12,ink)
+oval(345,158,15,12,ink)
+arc(330,155,10,3.5,5.4,muted,2)
+arrow(310,156,end,156,gold,4)
+line(338,156,310,156,gold,3,0.75)
+mark((310+end)/2,185,"v",gold)
+mark(338,259,"0",muted)
+meter("电场",field,0,"V/m",blue)
+meter("速度",velocity*1e6,2,"μm/s",gold)

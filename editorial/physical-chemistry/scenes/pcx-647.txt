@@ -1,0 +1,79 @@
+抓住蛋渍后有几成能转化？
+转化 1 s⁻¹
+转化 0.1 s⁻¹
+衣角蛋渍|看水线下的衣角，放大圈里的蓝色酶和琥珀色蛋渍粒子已经结合，从这一刻开始计时。|E+S\rightleftharpoons ES
+两条出路|灰蓝支路表示松手，青绿支路表示转化，两条支路按各自速率分走仍结合的复合物。|p_{\mathrm{succ}}=\frac{k_2}{k_{-1}+k_2}
+乘回效率|沿右图读出平台对应的最终转化份额，把它乘以结合速率常数就得到低底物效率。|k_{\mathrm{eff}}=k_1p_{\mathrm{succ}}
+示意从已经结合开始，假设两个出口的速率恒定，转化常数为每秒一时，等零点六秒已有约百分之十完成转化。
+盆中衣角
+累计转化
+推进结合后时间
+===画面===
+const u=ease(t,0,0.93), seconds=0.6*u, catalytic=k===0?1:0.1, total=9+catalytic;
+const yieldLimit=catalytic/total, departed=1-exp(-total*seconds), converted=yieldLimit*departed, released=departed-converted;
+const gx=378, gy=244, gw=225, gh=182, px=gx+gw*u, py=gy-gh*converted/0.11;
+box(25,73,116,157,blue,0.08,18);
+line(28,132,138,132,aqua,2,0.55);
+box(29,133,108,92,aqua,0.12,15);
+line(27,108,38,213,muted,3);
+line(38,213,49,225,muted,3);
+line(49,225,118,225,muted,3);
+line(118,225,138,108,muted,3);
+line(25,108,47,108,ink,3,0.8);
+line(120,108,141,108,ink,3,0.8);
+line(49,63,68,174,blue,22);
+line(73,59,95,181,blue,23);
+line(97,56,118,153,blue,21);
+line(60,63,92,59,blue,19);
+line(55,66,73,166,ink,1,0.55);
+line(79,64,99,172,ink,1,0.55);
+line(68,174,95,181,blue,12);
+line(95,181,118,153,blue,9);
+oval(87,151,15,10,gold,0.85);
+dot(98,159,4,gold,0.75);
+ring(88,152,21,ink,1,0.7);
+line(108,147,150,121,muted,1,0.65);
+line(106,162,150,197,muted,1,0.65);
+frame(150,86,141,143,faint,1,0.85,18);
+line(177,153,211,153,muted,4,0.5);
+arrow(211,153,260,115,muted,2+6*(1-yieldLimit),0.75);
+arrow(211,153,260,197,aqua,2+42*yieldLimit,0.8);
+ring(176,153,17,blue,2,0.75);
+const boundSize=sqrt(1-departed);
+dot(176,153,14*boundSize,blue);
+dot(181,148,6*boundSize,gold);
+ring(272,108,12,muted,1,0.65);
+ring(272,204,12,aqua,1,0.65);
+dot(272,108,10*sqrt(released),gold);
+dot(272,204,10*sqrt(converted),aqua);
+dot(211+35*u,153-27*u,2.5,muted,departed);
+dot(211+35*u,153+31*u,2.5,aqua,departed);
+for(let i=0;i<6;i++){
+const gridX=gx+gw*i/5;
+line(gridX,62,gridX,gy,faint,1,0.42);
+}
+for(let j=0;j<6;j++){
+const gridY=gy-gh*j/5;
+line(gx,gridY,603,gridY,faint,1,0.42);
+}
+arrow(gx,gy,609,gy,muted,2);
+arrow(gx,gy,gx,49,muted,2);
+mark(607,263,"τ",ink);
+mark(357,53,"P",ink);
+const limitY=gy-gh*yieldLimit/0.11;
+dash(gx,limitY,603,limitY,aqua,1,0.58);
+for(let m=0;m<48;m++){
+const a=m/48, b=(m+1)/48, c=min(b,u);
+const ya=gy-gh*yieldLimit*(1-exp(-0.6*total*a))/0.11, yb=gy-gh*yieldLimit*(1-exp(-0.6*total*b))/0.11;
+line(gx+gw*a,ya,gx+gw*b,yb,blue,2,0.42);
+if(c>a){
+const yc=gy-gh*yieldLimit*(1-exp(-0.6*total*c))/0.11;
+line(gx+gw*a,ya,gx+gw*c,yc,aqua,3);
+}
+}
+dash(px,gy,px,py,gold,1,0.65);
+dash(gx,py,px,py,gold,1,0.65);
+ring(gx,gy,4,ink,1,0.75);
+dot(px,py,4.5,gold);
+meter("已转化",100*converted,2,"%",blue);
+meter("低底物效率",100*yieldLimit,2,"10⁴ L/mol/s",blue);

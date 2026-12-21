@@ -1,0 +1,87 @@
+---
+title: "小电池能做多少事写在电压里吗？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-420"
+summary: "小电池能让玩具车走动，车轮的运动来自内部反应的能量下降。若让这一转换无限接近平衡，每消耗一份反应物，最多能向外送出多少电功？"
+tags: ["生活里的物理化学"]
+---
+
+两只锌铜教学电池，电压表都停在1.1伏。一只可供反应的材料只有另一只一半，接上同样的小电机，谁能多抬几次砝码？表针齐平，很容易让人押平局。
+
+先把电阻损耗暂时拿走，让两只电池都在恒温恒压下可逆供电，电动势始终保持1.1伏。把反应量从1毫摩尔切到半毫摩尔，猜猜电功图的终点会移到哪里。
+
+<Experiment name="pcx-420" revision="850c98f51970d79f" />
+
+拖动反应进度，沿上方导线看电子从锌侧流向铜侧，锌片变薄，铜片增厚。切换存量时，盯住右侧青色水平线和金色竖线扫出的面积。线高不变，面积却会少一半，这才是电压表没告诉你的事。粒子和电极变化都是示意。
+
+## 表针一样，少掉的材料去了哪里
+
+写定总反应为一摩尔锌与一摩尔铜离子生成锌离子和铜，每推进一摩尔，转移两摩尔电子。反应进度$\xi$以摩尔计，电子计量数$z$为2。要知道材料能送出多少电荷，得先给这一步换单位。
+
+$$
+\mathrm dq=zF\,\mathrm d\xi
+$$
+
+<StepFigure name="pcx-420-1" revision="efc359774ece9630" />
+
+$\mathrm d\xi$是一小片反应量，$\mathrm dq$是随之转移的电荷。$F$约为96485库仑每摩尔，把电子的摩尔数换成库仑。反应式若整体加倍，$z$加倍，同一次实际变化的$\xi$减半，电荷照旧，电压也照旧。计量数必须跟着所写反应走。
+
+## 每库仑的价钱，不能当作总账
+
+1伏意味着每库仑对应1焦耳。要把电压变成电功，还缺电荷这笔数量。在恒温恒压、除体积功外只有电功的条件下，可逆过程给出输出上限。
+
+$$
+\delta W_{\mathrm{out,rev}}=E\,\mathrm dq=-\mathrm dG
+$$
+
+<StepFigure name="pcx-420-2" revision="0bfa7f911b84c911" />
+
+$E$是可逆电动势，单位伏特，$G$是系统吉布斯自由能，单位焦耳。这里把输出电功记正，所以供电时$\mathrm dG$为负。系统还可能交换热、发生体积变化，不能把反应焓全算成电功。
+
+把第一式代入，再除以那一小片反应进度，就能问每摩尔所写反应能提供多少。
+
+$$
+\Delta_{\mathrm r}G_{\mathrm m}=\left(\frac{\partial G}{\partial\xi}\right)_{T,p}=-zFE
+$$
+
+<small className="pc-formula-note">用每摩尔反应送出的电荷乘电压，再添个负号，就读出自由能曲线的斜率。</small>
+
+偏导数像沿反应方向给自由能曲线作切线，温度、压力固定，斜率单位为焦耳每摩尔。反应向前自发供电时，斜率为负，$E$为正。
+
+假设$z=2$，电动势恒为1.1伏，反应1毫摩尔得到192.97库仑。乘以1.1焦耳每库仑，最大输出约212.3焦耳，对应摩尔反应自由能约负212.3千焦耳每摩尔。反应量减半，电功约106.1焦耳，表针仍不动。
+
+## 把溶液换浓，水平线还守得住吗
+
+若放电改变了组成，恒定1.1伏的条件就可能失效。化学反应等温式把这种影响写成$\Delta_{\mathrm r}G_{\mathrm m}=\Delta_{\mathrm r}G_{\mathrm m}^{\circ}+RT\ln Q$。代入第三式，得到能斯特方程$E=E^{\circ}-RT\ln Q/(zF)$。
+
+$R$是气体常数，$T$用开尔文。反应商$Q$用无量纲活度组成，纯固体、纯液体常取一，气体用逸度与标准逸度之比。对数里的数不能带单位。
+
+各组分处于标准态时，$Q=1$，电动势为$E^\circ$。平衡时$E=0$且$Q=K^\circ$，于是$E^\circ=RT\ln K^\circ/(zF)$。标准电动势由此接上了平衡常数。
+
+<figure className="pc-model not-prose"><fieldset><legend>可逆电池的电动势</legend><div className="pc-choices"><label><input name="pc-9-4" className="pc-choice-0" type="radio" value="0" defaultChecked />0.5 V</label><label><input name="pc-9-4" className="pc-choice-1" type="radio" value="1" />1 V</label><label><input name="pc-9-4" className="pc-choice-2" type="radio" value="2" />1.5 V</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">每摩尔反应最多输出的电功 <strong>96.5 kJ</strong></span><span className="pc-now pc-now-1">每摩尔反应最多输出的电功 <strong>193 kJ</strong></span><span className="pc-now pc-now-2">每摩尔反应最多输出的电功 <strong>289.5 kJ</strong></span></div><div className="pc-row pc-row-0"><span>0.5 V</span><span><b style={{width:"33.333%"}} /></span><span>96.5 kJ</span></div><div className="pc-row pc-row-1"><span>1 V</span><span><b style={{width:"66.667%"}} /></span><span>193 kJ</span></div><div className="pc-row pc-row-2"><span>1.5 V</span><span><b style={{width:"100.000%"}} /></span><span>289.5 kJ</span></div><figcaption>每摩尔反应转移两摩尔电子，法拉第常数取每摩尔 96 500 库仑。取恒温恒压下可逆电功的输出大小。</figcaption></figure>
+
+## 弯下去的线，要一片片结账
+
+电动势若随反应改变，就让每小片反应量乘上当时的电动势，再累加。
+
+$$
+W_{\mathrm{out,max}}=\int_{\xi_1}^{\xi_2}zF E(\xi)\,\mathrm d\xi
+$$
+
+<StepFigure name="pcx-420-3" revision="7f57370838efd212" />
+
+切片越薄，求和越逼近积分。横轴取反应进度时，曲线下面积乘$zF$。动画横轴取电荷，面积直接就是焦耳。真实电机还受内阻、极化和转换损失影响，得到的机械功更少。
+
+电压随温度的斜率也有用。同一反应在近可逆条件下测得$\left(\partial E/\partial T\right)_p$，便有$\Delta_{\mathrm r}S_{\mathrm m}=zF\left(\partial E/\partial T\right)_p$。乘以温度得到每摩尔反应的可逆吸热，正值吸热，负值放热。再用$\Delta_{\mathrm r}H_{\mathrm m}=\Delta_{\mathrm r}G_{\mathrm m}+T\Delta_{\mathrm r}S_{\mathrm m}$，才能合出反应焓。
+
+再看那片较少的锌，电压表仍可停在1.1伏，可供反应的材料却先耗尽。下一次砝码没抬起来时，看看锌片，别只盯表针。
+
+<small>生活里的物理化学　·　420　·　[知识树 · 电动势与最大非体积功](/topics/physical-chemistry#s-9.4)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§9.4「可逆电池的热力学」，第 68–72 页</summary>
+
+式（9.2b）把反应吉布斯自由能与电动势相连，电子计量数 z 必须对应所写总反应。教材将化学反应等温式代入，推得式（9.9）的能斯特方程，反应商采用无量纲活度，纯固液体常取一，气体由逸度表示。令各组分处于标准态，再由式（9.12）联系 E°与平衡常数 K°。随后对自由能求温度导数得到反应熵与可逆热，并与吉布斯关系合求反应焓，测量须在同一反应及近可逆条件下进行。 在本篇算例里，电功如按输出大小报告，取正值。
+
+</details>

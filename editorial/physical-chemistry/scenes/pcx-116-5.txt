@@ -1,0 +1,32 @@
+两份熵增为何能用总摩尔数？
+拉开活塞
+蓝绿缸示意两种气体各走一条等温参考路径，金色活塞都从0.500升移到1.00升。每种气体的V相对起点都翻倍，熵增都有同一个ln2，提出来后就能把两份摩尔数相加，约得0.231焦耳每开尔文。
+===画面===
+const ratio=1+t;
+const b=320+220*t;
+const s=(100000*0.00100/300)*log(ratio);
+for(let j=0;j<2;j++){
+const y=67+94*j;
+const c=j==0?blue:aqua;
+box(100,y,b-100,59,c,0.16);
+line(100,y,540,y,muted,2);
+line(100,y+59,540,y+59,muted,2);
+line(100,y,100,y+59,ink,3);
+dash(320,y+3,320,y+56,muted,1);
+for(let i=0;i<12;i++){
+const x=100+(b-100)*(0.09+0.155*(i%6))+5*sin(i+3*t+j);
+const h=y+17+24*floor(i/6)+4*cos(i+4*t+j);
+dot(x,h,3.5,c,0.88);
+}
+box(b-4,y+2,8,55,gold,1,2);
+line(b+4,y+29,min(595,b+54),y+29,ink,3);
+}
+line(100,228,100,250,muted,1);
+line(320,228,320,250,muted,1);
+line(540,228,540,250,muted,1);
+line(100,242,b,242,gold,2);
+mark(320,44,"Vᵢ",muted);
+mark(540,44,"Vf",muted);
+mark((100+b)/2,267,"V",gold);
+meter("单种可达体积",0.500*ratio,3,"L",gold);
+meter("总熵增",s,3,"J/K",blue);

@@ -1,0 +1,30 @@
+分数都变小，比值怎么不变？
+增加兑水量
+沿用后文20.0克、初始水分数0.50的算例。蓝色水块变宽，青色乙醇块和紫色油块宽度仅作示意，各自保持不变。加到6.0克时，总量变成26.0克。两份质量同除这个总量，再相除，共同分母就约掉了。
+===画面===
+const dm=6*t;
+const total=20+dm;
+const waterWidth=150+15*dm;
+const right=495+15*dm;
+line(45,245,595,245,faint,1);
+box(195,85,waterWidth,120,blue,0.32);
+box(195+waterWidth,85,120,120,aqua,0.55);
+box(315+waterWidth,85,30,120,violet,0.65);
+line(195,70,195,210,ink,3);
+line(195,210,right,210,ink,3);
+line(right,70,right,210,ink,3);
+dash(345,65,345,220,muted,1);
+arrow(65,115,165,115,blue,4);
+oval(83,155,13,19,blue,0.5);
+oval(125,174,10,15,blue,0.5);
+line(195+waterWidth,85,195+waterWidth,205,ink,1);
+line(315+waterWidth,85,315+waterWidth,205,ink,1);
+mark(195+waterWidth/2,145,"W",ink);
+mark(255+waterWidth,145,"E",ink);
+mark(330+waterWidth,145,"O",ink);
+line(195,235,right,235,muted,2);
+line(195,229,195,241,muted,2);
+line(right,229,right,241,muted,2);
+mark((195+right)/2,265,"m",ink);
+meter("总质量",total,1,"克",blue);
+meter("水分数",(10+dm)/total,3,"",blue);

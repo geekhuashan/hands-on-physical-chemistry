@@ -1,0 +1,74 @@
+同倒一勺，拿铁配方会变吗？
+添原配方
+添高溶质液
+杯中加料|细流入杯后液面逐渐升高，两种加法都让杯中水和可溶物的总摩尔数增加。|n=n_A+n_B
+沿线读比|沿横轴向右看总摩尔数增加，再看金点高度，纵轴给出可溶物占总量的摩尔比例。|x_B=\frac{n_B}{n}
+末点验算|到达末点时把可溶物用量除以杯中总摩尔数，再用一减去该比例便得到水的比例。|x_A=1-x_B
+假设杯中水相均匀、恒温恒压且无反应，液面升幅为示意，添高溶质液后可溶物摩尔分数约为千分之二点七二。
+敞口拿铁杯
+总量与组成
+慢慢倒入一勺
+===画面===
+const u=ease(t,0,0.96), extra=k===0?0.001:0.005;
+const water=5+0.5*u, solute=0.010+extra*u, total=water+solute, fraction=1000*solute/total;
+const initial=1000*0.010/5.010, other=0.006-extra;
+const x=382+390*(total-5.010), y=221-154*(fraction-initial);
+const level=165-24*u, flow=ease(t,0,0.08)*(1-ease(t,0.89,0.96));
+const spoonX=123-8*u, spoonY=63+5*u, tipX=spoonX+26;
+oval(155,263,113,11,faint,0.65);
+oval(155,260,101,7,muted,0.22);
+line(48,257,260,257,muted,1,0.64);
+frame(204,124,60,83,muted,5,0.81,25);
+frame(205,136,48,60,faint,2,1,18);
+box(70,111,150,141,faint,1,24);
+box(74,level,142,247-level,"#805249",1,18);
+box(74,level,142,40,"#805249",1,1);
+oval(145,level,71,9,"#C99572",1);
+oval(145,level-1,60,5,"#EDC4A0",0.60);
+dash(79,165,211,165,ink,1,0.36);
+for(let i=0;i<6;i++){
+const tickY=124+18*i;
+line(197-5*(i-2*floor(i/2)),tickY,209,tickY,ink,1,0.42);
+}
+for(let i=0;i<5;i++){
+const swirlY=level+12+9*i, swirlX=145+8*sin(8*u+i);
+line(swirlX-16-3*i,swirlY,swirlX+13+3*i,swirlY+5,"#F4D8B9",2,flow*(0.76-0.11*i));
+}
+frame(70,111,150,141,muted,2,1,24);
+oval(145,113,75,9,faint,0.75);
+line(76,113,214,113,ink,1,0.20);
+arc(78,113,8,pi/2,3*pi/2,muted,1,0.8);
+line(spoonX-17,spoonY-3,42,40,muted,8,1);
+line(spoonX-17,spoonY-5,42,38,ink,2,0.62);
+oval(spoonX,spoonY,30,10,muted,1);
+oval(spoonX+1,spoonY-2,26,6,faint,1);
+oval(spoonX+10*u,spoonY-2,23-21*u,4-3.3*u,k===0?"#C99572":"#F7E6D1",1-u);
+line(tipX,spoonY+4,tipX+2,level-2,k===0?"#C99572":"#F7E6D1",2+2*flow,flow);
+oval(tipX+2,level,8,2,ink,0.55*flow);
+arrow(236,165,236,level-1,gold,2,ease(t,0.06,0.36));
+for(let i=0;i<5;i++){
+const gridY=69+38*i;
+line(380,gridY,595,gridY,faint,1,0.71);
+}
+for(let i=0;i<5;i++){
+const gridX=382+51*i;
+line(gridX,60,gridX,246,faint,1,0.60);
+}
+arrow(378,246,603,246,muted,2,1);
+arrow(378,246,378,53,muted,2,1);
+mark(607,263,"n",ink);
+mark(365,39,"xB",ink);
+for(let i=0;i<24;i++){
+const a=i/24,b=(i+1)/24;
+const na=5.010+(0.5+other)*a, nb=5.010+(0.5+other)*b;
+line(382+390*(na-5.010),221-154*(1000*(0.010+other*a)/na-initial),382+390*(nb-5.010),221-154*(1000*(0.010+other*b)/nb-initial),muted,2,0.42);
+const p=min(a,u), q=min(b,u), np=5.010+(0.5+extra)*p, nq=5.010+(0.5+extra)*q;
+line(382+390*(np-5.010),221-154*(1000*(0.010+extra*p)/np-initial),382+390*(nq-5.010),221-154*(1000*(0.010+extra*q)/nq-initial),aqua,3,1);
+}
+dash(x,y,x,245,gold,1,0.67);
+dash(379,y,x,y,gold,1,0.52);
+ring(382,221,5,ink,1,0.78);
+ring(x,y,9,gold,1,0.42);
+dot(x,y,4,gold,1);
+meter("总量",total,3,"mol",blue);
+meter("溶质摩比",fraction,3,"‰",aqua);

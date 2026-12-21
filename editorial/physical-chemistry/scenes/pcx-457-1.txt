@@ -1,0 +1,30 @@
+为什么两笔都乘同一个dn？
+增加这勺盐量
+蓝色钠离子和青色氯离子成对入水，琥珀色括线表示这一勺盐的量。每加dn摩尔盐，两种离子就各增加dn摩尔，所以两笔能量变化都乘同一个dn。图中计算能量变化时把局部斜率视为常数。
+===画面===
+const dn=0.01+0.02*t
+const x=174+9200*dn
+line(48,66,48,216,muted,3)
+arc(69,216,21,pi/2,pi,muted,3)
+line(69,237,571,237,muted,3)
+arc(571,216,21,0,pi/2,muted,3)
+line(592,216,592,66,muted,3)
+box(51,87,538,129,aqua,0.08)
+box(69,212,502,22,aqua,0.08,10)
+line(51,87,589,87,aqua,2,0.55)
+box(174,106,x-174,96,gold,0.13,9)
+dash(x,105,x,203,gold,2)
+for(let i=0;i<9;i++){
+const cx=188+30*i
+const visible=clip((x-cx-12)/10)
+dot(cx,131,10,blue,visible)
+dot(cx,177,10,aqua,visible)
+}
+line(174,213,x,213,gold,2)
+line(174,207,174,219,gold,2)
+line(x,207,x,219,gold,2)
+mark((174+x)/2,261,"dn",ink)
+mark(128,131,"+",blue)
+mark(128,177,"−",aqua)
+meter("加盐量",dn,3,"mol",gold)
+meter("能量变化",-20000*dn,1,"J",blue)

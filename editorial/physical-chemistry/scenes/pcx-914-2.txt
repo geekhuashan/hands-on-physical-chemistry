@@ -1,0 +1,39 @@
+弧度怎么换成每秒圈数？
+增强有效场
+蓝色磁矩绕灰色竖轴进动。有效场从一增到两特斯拉时，氢核在同样的二十五纳秒内约转一又百分之六圈到两又百分之十三圈。金弧从右端标出扣掉整圈后的余角，每圈有２π弧度，角速度除以２π就是进动频率。
+===画面===
+const B=1+t
+const omega=267.5*B
+const nu=omega/(2*pi)
+const angle=omega*0.025
+const phase=angle-2*pi*floor(angle/(2*pi))
+const cx=322
+const cy=105
+const rx=176
+const ry=49
+const px=cx+rx*cos(phase)
+const py=cy+ry*sin(phase)
+oval(cx,241,93,16,faint,0.45)
+line(cx,240,cx,50,muted,2,0.7)
+arrow(cx,50,cx,27,muted,2)
+mark(279,34,"Bₑ",ink)
+oval(cx,cy,rx,ry,aqua,0.10)
+dash(cx,cy,cx+rx,cy,muted,1,0.7)
+for(let i=0;i<80;i++){
+const a=2*pi*i/80
+const b=2*pi*(i+1)/80
+line(cx+rx*cos(a),cy+ry*sin(a),cx+rx*cos(b),cy+ry*sin(b),aqua,2,0.75)
+const u=phase*i/80
+const v=phase*(i+1)/80
+if(phase>0){
+line(cx+rx*cos(u),cy+ry*sin(u),cx+rx*cos(v),cy+ry*sin(v),gold,4)
+}
+}
+dot(cx+rx,cy,5,muted)
+mark(540,105,"0",muted)
+arrow(cx,229,px,py,blue,4)
+dot(px,py,6,gold)
+ring(cx,229,16,blue,2)
+dot(cx,229,7,blue)
+meter("角速度",omega,1,"Mrad/s",gold)
+meter("进动频率",nu,1,"MHz",blue)

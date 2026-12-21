@@ -1,0 +1,33 @@
+体积少一点，压强涨多少？
+缩短压缩距离
+从十五毫升出发，蓝色横箭头表示负的体积变化，红色竖箭头表示正的压强变化。起初压缩五毫升，压强约升高六十七千帕。压强变化除以体积变化就是金色割线的斜率，压缩距离越短，割线越接近起点的切线。
+===画面===
+const v=15
+const dv=-(5-4.6*t)
+const p=2000/v
+const dp=2000/(v+dv)-p
+const x0=350
+const x1=x0+40*dv
+const y0=245-2*(p-100)
+const y1=y0-2*dp
+arrow(69,245,603,245,muted,2)
+arrow(69,245,69,28,muted,2)
+mark(610,268,"V",muted)
+mark(46,34,"p",muted)
+dash(70,y0,581,y0,faint,1)
+dash(x0,34,x0,245,muted,1,0.42)
+for(let i=0;i<64;i++){
+const a=9.7+10.3*i/64
+const b=9.7+10.3*(i+1)/64
+line(x0+40*(a-v),245-2*(2000/a-100),x0+40*(b-v),245-2*(2000/b-100),ink,2)
+}
+line(x0,y0,x1,y1,gold,3)
+arrow(x0,y0,x1,y0,blue,2)
+arrow(x1,y0,x1,y1,red,2)
+dot(x0,y0,4,gold)
+dot(x1,y1,4,gold)
+mark((x0+x1)/2,212,"ΔV",blue)
+line(x1-8,(y0+y1)/2,x1-29,(y0+y1)/2,red,1,0.55)
+mark(x1-56,(y0+y1)/2,"Δp",red)
+meter("体积变化",dv,1,"mL",blue)
+meter("压强变化",dp,1,"kPa",red)

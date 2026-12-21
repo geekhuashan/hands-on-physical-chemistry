@@ -1,0 +1,33 @@
+取对数后，负号从哪来？
+加入溶剂
+示意中蓝格固定代表一千个链段，青绿区加到九份时，φₚ 降到 0.10，每个链头的可选格数增至十倍。下方两支箭头等长反向，表示 ln10 和 ln0.10 互为相反数，式中的负号把收益转回正值。
+===画面===
+const R = 1 + 9 * t
+const phi = 1 / R
+const gain = log(R)
+const tile = 50
+const x = 320 - tile * R / 2
+const w = tile * R
+const span = 210 * gain / log(10)
+box(x,51,w,88,aqua,0.32)
+box(x,51,tile,88,blue,0.64)
+for(let i=1;i<10;i++){
+if(i < R){
+line(x+i*tile,51,x+i*tile,139,muted,1,0.65)
+}
+}
+frame(x,51,w,88,ink,2)
+mark(x+25,30,"φₚ",blue)
+mark(x+w+24,94,"R",ink)
+line(75,209,565,209,muted,1.5)
+dash(320,180,320,238,muted,1)
+dot(320,209,3,ink)
+if(span > 1){
+arrow(320,198,320+span,198,gold,3)
+arrow(320,220,320-span,220,red,3)
+}
+mark(320,258,"0",ink)
+mark(373+0.75*span,174,"lnR",ink)
+mark(267-0.75*span,248,"lnφ",ink)
+meter("体积分数",phi,3,"1",blue)
+meter("百链熵增",100*gain,1,"k_B",gold)

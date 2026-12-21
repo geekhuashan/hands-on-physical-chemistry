@@ -1,0 +1,75 @@
+混合液少掉的体积该怎么算？
+三摩尔甲一摩尔乙
+一摩尔甲三摩尔乙
+倒进量筒|两侧纯液按固定配比流入中间量筒，青色液面随混合量上升，虚线标出混合前体积之和。|V=nV_m(x_B)
+贴上切线|金点落在乙的摩尔分数对应的曲线上，沿切线向左减去斜率乘横距，向右加上这一项。|V_m'=32+16x_B
+两端分账|切线伸到横轴两端后，青点和紫点各读出一种偏摩尔体积，乘各自摩尔数相加便得中筒读数。|\bar V_A=V_m-x_BV_m',\quad\bar V_B=V_m+(1-x_B)V_m'
+示意取恒温恒压下始终互溶的假想液体，主算例共四摩尔，完全混匀后中筒读数为一百零六毫升。
+混合量筒
+切线截距
+将两液混匀
+===画面===
+const a=k===0?3:1,b=4-a,x=b/4,u=ease(t,0,0.96),q=ease(t,0.19,0.96);
+const vm=18+32*x+8*x*x,slope=32+16*x,total=4*vm,pure=18*a+58*b;
+const base=246,scale=0.96,ya=base-scale*18*a*(1-u),yb=base-scale*58*b*(1-u),ym=base-scale*total*u,yp=base-scale*pure;
+const ax=369,span=232,oy=247,sy=3.43,px=ax+span*x,py=oy-sy*vm;
+const xl=x*(1-q),xr=x+(1-x)*q,vl=vm+slope*(xl-x),vr=vm+slope*(xr-x);
+const lx=ax+span*xl,rx=ax+span*xr,ly=oy-sy*vl,ry=oy-sy*vr;
+line(320,28,320,272,faint,1,0.55);
+line(24,253,291,253,faint,1,0.8);
+box(32,40,55,206,blue,0.08,6);
+box(130,40,55,206,blue,0.12,6);
+box(228,40,55,206,blue,0.08,6);
+box(33,ya,53,max(0.01,base-ya),aqua,0.46,2);
+box(131,ym,53,max(0.01,base-ym),aqua,0.59,2);
+box(229,yb,53,max(0.01,base-yb),violet,0.53,2);
+for(let i=0;i<19;i++){
+const yy=base-scale*10*(i+1),tick=i%5===4?11:5;
+line(86-tick,yy,86,yy,muted,1,0.56);
+line(184-tick,yy,184,yy,muted,1,0.66);
+line(282-tick,yy,282,yy,muted,1,0.56);
+}
+frame(31,39,57,208,muted,2,0.88,6);
+frame(129,39,57,208,ink,2,0.85,6);
+frame(227,39,57,208,muted,2,0.88,6);
+oval(59.5,39,28.5,4,muted,0.64);
+oval(157.5,39,28.5,4,ink,0.71);
+oval(255.5,39,28.5,4,muted,0.64);
+dash(34,base-scale*18*a,84,base-scale*18*a,aqua,1,0.7);
+dash(231,base-scale*58*b,281,base-scale*58*b,violet,1,0.7);
+dash(132,yp,197,yp,ink,1.3,0.83);
+const flow=4*u*(1-u);
+arrow(94,112,122,112,aqua,2,0.22+0.72*flow);
+arrow(221,112,193,112,violet,2,0.22+0.72*flow);
+dot(lerp(96,119,u),112,2.3,aqua,flow);
+dot(lerp(219,196,u),112,2.3,violet,flow);
+line(35,ya,84,ya,aqua,2,1-u);
+line(231,yb,280,yb,violet,2,1-u);
+line(133,ym,181,ym,gold,2,u);
+line(195,yp,195,yp+(pure-total)*scale,red,2.5,u);
+line(191,yp+(pure-total)*scale,199,yp+(pure-total)*scale,red,1.4,u);
+for(let i=0;i<6;i++){
+const yy=oy-sy*10*(i+1);
+line(ax,yy,601,yy,faint,1,0.65);
+}
+dash(601,oy,601,43,muted,1,0.52);
+arrow(ax,oy,610,oy,muted,1.5);
+arrow(ax,oy,ax,32,muted,1.5);
+line(ax,232,601,oy-sy*58,gold,1,0);
+dash(ax,oy-sy*18,601,oy-sy*58,muted,1,0.52);
+for(let i=0;i<48;i++){
+const z=i/48,w=(i+1)/48;
+line(ax+span*z,oy-sy*(18+32*z+8*z*z),ax+span*w,oy-sy*(18+32*w+8*w*w),blue,2.7);
+}
+dash(px,py,px,oy,gold,1,0.52);
+dash(lx,ly,lx,oy,aqua,1,0.65*q);
+dash(rx,ry,rx,oy,violet,1,0.65*q);
+line(lx,ly,rx,ry,gold,2.2);
+dot(lx,ly,4,aqua,q);
+dot(rx,ry,4,violet,q);
+ring(px,py,8,gold,1,0.64);
+dot(px,py,4,gold);
+mark(387,29,"Vm",ink);
+mark(595,267,"xB",ink);
+meter("混合体积",total*u,1,"mL",aqua);
+meter("尺右端",vr,1,"mL/mol",violet);

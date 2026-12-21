@@ -1,0 +1,32 @@
+自由能下降，总熵为何上升？
+推进溶解
+灰色虚线标出两端变化量为零的位置。推进时红端向下，表示自由能变为负，蓝端同时向上，表示总熵变为正。两端用各自的刻度表示读数，绝对温度为正，公式里的负号让两项变化取相反符号。
+===画面===
+const p=t
+const T=298.15
+const g=(2000-T*8)*p
+const s=-g/T
+const travel=-g*0.17
+const yG=161+travel
+const yS=161-travel
+const a=0.6-travel/26
+dash(109,161,531,161,muted,1)
+line(177,63,177,yG,ink,3)
+line(463,63,463,yS,ink,3)
+line(203,37,437,37,ink,3)
+arc(203,63,26,pi,1.5*pi,ink,3)
+arc(437,63,26,1.5*pi,2*pi,ink,3)
+ring(203,63,24,muted,2)
+ring(437,63,24,muted,2)
+line(203-19*cos(a),63-19*sin(a),203+19*cos(a),63+19*sin(a),muted,3)
+line(437-19*cos(a),63-19*sin(a),437+19*cos(a),63+19*sin(a),muted,3)
+dot(203,63,4,ink)
+dot(437,63,4,ink)
+box(154,yG-10,46,20,red,0.84,5)
+box(440,yS-10,46,20,blue,0.84,5)
+arrow(220,yG-17,220,yG+17,red,2)
+arrow(420,yS+17,420,yS-17,blue,2)
+mark(119,yG,"ΔG",red)
+mark(520,yS,"ΔSₜ",blue)
+meter("自由能变",g,1,"J",red)
+meter("总熵变",s,2,"J/K",blue)

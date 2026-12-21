@@ -1,0 +1,30 @@
+水让出的那份去哪儿了？
+增大糖的份额
+蓝色部分代表水的摩尔份额，移出的金色扇片代表糖的摩尔份额。滑动时金色扇片变大，蓝色部分变小。同温下按理想溶液计算，水汽分压相对纯水的下降比例恰好等于糖的摩尔份额。
+===画面===
+const b=0.10+0.20*t;
+const a=1-b;
+const theta=2*pi*b;
+const shift=22;
+const dx=shift*cos(theta/2);
+const dy=shift*sin(theta/2);
+const cx=310;
+const cy=145;
+const radius=96;
+for(let i=0;i<100;i++){
+const angle=2*pi*(i+0.5)/100;
+const sugar=angle<theta;
+const ox=sugar?dx:0;
+const oy=sugar?dy:0;
+line(cx+ox,cy+oy,cx+ox+radius*cos(angle),cy+oy+radius*sin(angle),sugar?gold:blue,7);
+}
+arc(cx,cy,radius,theta,2*pi,blue,2);
+arc(cx+dx,cy+dy,radius,0,theta,gold,2);
+line(cx,cy,cx+radius,cy,ink,1);
+line(cx,cy,cx+radius*cos(theta),cy+radius*sin(theta),ink,1);
+line(200,104,234,116,muted,1);
+line(cx+dx+74*cos(theta/2),cy+dy+74*sin(theta/2),478,172,muted,1);
+mark(174,95,"x_A",blue);
+mark(510,178,"x_B",gold);
+meter("糖摩尔份额",100*b,1,"%",gold);
+meter("分压下降比",100*(1-a),1,"%",gold);

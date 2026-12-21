@@ -1,0 +1,28 @@
+约掉水层浓度后还剩什么？
+提高水层浓度
+总浓度的两项都除以水层的 c_M^w。单体项约完只剩蓝线的 P，成对项原有两个 c_M^w，约完还留一个，所以青绿竖段随水层读数成正比。水层从1升到2，竖段从2变4，金点的 D_app 就从4升到6。
+===画面===
+const n=0.5+0.9*t
+const cw=(sqrt(9+80*n)-3)/4
+const p=2
+const extra=2*0.25*p*p*cw
+const d=p+extra
+const x0=88
+const y0=239
+const x=x0+203*cw
+const yp=y0-29*p
+const y=y0-29*d
+arrow(x0,y0,568,y0,muted,2)
+arrow(x0,y0,x0,36,muted,2)
+dash(x0,y,x,y,muted,1,0.55)
+dash(x,y,x,y0,muted,1,0.55)
+line(x0,yp,540,yp,blue,2)
+line(x0,yp,540,y0-29*(p+2*(540-x0)/203),gold,2,0.6)
+line(x,yp,x,y,aqua,4)
+line(x-7,yp,x+7,yp,aqua,2)
+dot(x,y,7,gold)
+mark(555,yp,"P",blue)
+mark(58,52,"D",ink)
+mark(570,267,"cᴍʷ",ink)
+meter("水层单体",cw,2,"mmol/L",blue)
+meter("表观分配比",d,2,"1",gold)

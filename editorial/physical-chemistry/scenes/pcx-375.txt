@@ -1,0 +1,72 @@
+减号后换一杯，还能算出醋酸吗？
+减去氯化钠
+减去氯化钾
+探头入杯|探头依次移向三杯，蓝色与青色粒子反向漂移，先看盐酸贡献沿右图向右展开。|\Lambda_H^\infty=349.6+76.4=426.0
+贡献相加|中杯的两种离子继续贡献，右图青线接上蓝线，两杯的极限贡献逐步加到同一终点。|426.0+91.0=517.0
+减去一杯|探头移到末杯，琥珀线向左扣除该杯贡献，切换盐种后看终点偏移与红色差距。|\Lambda_{\mathrm{HAc}}^\infty=517.0-126.4=390.6
+采用正文二十五摄氏度极限值，线长示意每摩尔贡献，累计读数随揭示变化。扣除氯化钠时终值为390.6，扣除氯化钾时终值为367.1，单位均为西门子平方厘米每摩尔。
+三杯极限贡献
+贡献首尾相接
+逐杯核算贡献
+===画面===
+const a=ease(t,0,0.29), b=ease(t,0.34,0.61), d=ease(t,0.67,0.91);
+const salt=k===0?126.4:149.9, added=426*a+91*b, net=added-salt*d;
+const scale=0.43, x0=366, x1=x0+426*scale, x2=x1+91*scale, x3=x2-salt*scale;
+const probeX=t<1/3?72:t<2/3?157:242, phase=t<1/3?a:t<2/3?b:d;
+line(28,250,286,250,muted,2);
+for(let i=0;i<3;i++){
+const cx=72+85*i;
+box(cx-30,112,60,122,blue,0.12,5);
+frame(cx-32,83,64,153,muted,2,1,6);
+line(cx-29,112,cx+29,112,aqua,2,0.7);
+line(cx-34,83,cx-25,83,ink,2);
+line(cx+25,83,cx+34,83,ink,2);
+for(let j=0;j<4;j++){
+line(cx+24,136+23*j,cx+30,136+23*j,muted,1);
+}
+for(let j=0;j<6;j++){
+const positive=j<3, row=j<3?j:j-3, drift=sin(2*pi*(t*2+row/3))*7;
+const px=cx+(positive?-13:13)+(positive?drift:-drift), py=143+31*row;
+dot(px,py,6,positive?blue:aqua,0.9);
+line(px-3,py,px+3,py,ink,1.4);
+if(positive){
+line(px,py-3,px,py+3,ink,1.4);
+}
+}
+arrow(cx-21,124,cx-6,124,blue,2,0.8);
+arrow(cx+21,124,cx+6,124,aqua,2,0.8);
+}
+box(probeX-20,37,40,31,ink,0.9,6);
+box(probeX-14,65,8,65,muted,1,3);
+box(probeX+6,65,8,65,muted,1,3);
+line(probeX,37,probeX,24,muted,3);
+ring(probeX,160,25+3*sin(phase*pi),gold,2,0.5);
+mark(72,266,"H",ink);
+mark(157,266,"A",ink);
+mark(242,266,k===0?"N":"K",ink);
+for(let i=0;i<6;i++){
+const gx=x0+i*43;
+line(gx,48,gx,244,faint,1,0.65);
+}
+arrow(x0,251,611,251,muted,2);
+mark(610,273,"Λ",muted);
+line(x0,53,x0,251,muted,2);
+dash(x1,72,x1,251,faint,1);
+dash(x2,72,x2,251,faint,1);
+line(x0,80,x1,80,blue,5,0.18);
+line(x1,138,x2,138,aqua,5,0.18);
+line(x2,196,x3,196,gold,5,0.18);
+line(x0,80,x0+426*a*scale,80,blue,5);
+dash(x1,80,x1,138,muted,1,a);
+line(x1,138,x1+91*b*scale,138,aqua,5,b);
+dash(x2,138,x2,196,muted,1,b);
+line(x2,196,x2-salt*d*scale,196,gold,5,d);
+dot(x0+426*a*scale,80,5,blue);
+dot(x1+91*b*scale,138,5,aqua,b);
+dot(x2-salt*d*scale,196,6,gold,d);
+dash(x0+net*scale,207,x0+net*scale,251,gold,1,0.8);
+dot(x0+net*scale,251,5,gold);
+dash(x0+390.6*scale,213,x0+390.6*scale,247,red,1,d);
+line(x3,225,x0+390.6*scale,225,red,4,k*d);
+meter("已加贡献",added,1,"S·cm²/mol",aqua);
+meter("净贡献",net,1,"S·cm²/mol",gold);

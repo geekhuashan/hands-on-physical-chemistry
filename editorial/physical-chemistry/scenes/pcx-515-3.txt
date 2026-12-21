@@ -1,0 +1,39 @@
+一秒的小条怎么变成电荷？
+延长通电时间
+这里示意前八秒，蓝色上沿始终停在I＝1，每个竖格宽一秒、高一安培，面积就是一库仑。把金色右边缘从两秒推到八秒，Q便从2库仑增到8库仑，正好把Q＝It里的乘法铺成了面积。
+===画面===
+const duration=2+6*t;
+const current=1;
+const charge=current*duration;
+const left=88;
+const base=242;
+const top=92;
+const right=left+52*duration;
+dash(left,top,550,top,faint,1);
+dash(504,top,504,base,faint,1);
+box(left,top,right-left,base-top,blue,0.12);
+for(let i=0;i<8;i++){
+const width=52*clip(duration-i);
+if(width>0){
+box(left+52*i,top,width,base-top,i%2===0?blue:aqua,0.13);
+}
+}
+for(let i=1;i<9;i++){
+const x=left+52*i;
+if(x<=right){
+line(x,top,x,base,faint,1);
+}
+line(x,base,x,base+5,muted,1);
+}
+arrow(left,base,563,base,muted,2);
+arrow(left,base,left,48,muted,2);
+line(left,top,right,top,blue,3);
+line(right,top,right,base,gold,3);
+dot(right,top,5,gold);
+mark(62,51,"I",ink);
+mark(575,242,"t",ink);
+mark(62,92,"1",blue);
+mark((left+right)/2,166,"Q",blue);
+mark(504,270,"8",muted);
+meter("通电时间",duration,1,"秒",gold);
+meter("累计电荷",charge,1,"库仑",blue);

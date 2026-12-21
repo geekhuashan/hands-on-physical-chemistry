@@ -1,0 +1,32 @@
+初浓度翻倍，为什么要等两倍？
+提高初浓度
+示意图中，蓝色留下，琥珀色消耗，两块各占初浓度c₀的一半。琥珀色每满一格就要5分钟，因为1毫摩尔每升除以k₀等于5分钟。初浓度从10增到20时，要消耗的格数从5增到10，等待也从25增到50分钟。
+===画面===
+const initial = 10 + 10 * t
+const half = initial / 2
+const minutes = half / 0.20
+const width = 24 * half
+const left = 320 - width
+const right = 320 + width
+line(left,67,right,67,muted,2)
+line(left,67,left,80,muted,2)
+line(right,67,right,80,muted,2)
+mark(320,40,"c₀",ink)
+box(left,98,width,79,blue,0.20)
+box(320,98,width,79,gold,0.37)
+frame(left,98,2*width,79,ink,2)
+for(let i=1;i<10;i++){
+if (i < half){
+line(320-24*i,99,320-24*i,176,blue,1,0.55)
+line(320+24*i,99,320+24*i,176,gold,1,0.9)
+}
+}
+line(320,91,320,185,ink,2)
+dash(320,185,320,238,muted,1)
+dash(right,179,right,238,muted,1)
+line(320,230,right,230,gold,3)
+line(320,224,320,236,gold,2)
+line(right,224,right,236,gold,2)
+mark((320+right)/2,260,"t½",ink)
+meter("初浓度",initial,1,"毫摩尔每升",blue)
+meter("半衰期",minutes,1,"分钟",gold)

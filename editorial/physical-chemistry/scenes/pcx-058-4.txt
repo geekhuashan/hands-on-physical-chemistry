@@ -1,0 +1,32 @@
+积出来的零从哪来？
+拉近两个温度
+示意中，蓝线表示始终为正的 Cᵥ，红箭头从 T₁ 向左指向 T₂，所以框内面积要记负号。温差从负 4 开尔文收至零时，红色面积才完全消失。向右走会积出正面积。
+===画面===
+const dt=-4*(1-t)
+const x1=480
+const x2=x1+86*dt
+const w=x1-x2
+arrow(77,216,582,216,muted,2)
+arrow(77,216,77,44,muted,2)
+dash(77,102,581,102,faint,1)
+dash(x1,72,x1,216,muted,1)
+if(w>0){
+box(x2,102,w,114,red,0.18)
+line(x2,102,x2,216,red,2)
+for(let i=0;i<20;i++){
+const x=x2+w*i/20
+line(x,104,x,214,red,1,0.2)
+}
+}
+line(93,102,570,102,blue,3)
+if(w>12){
+arrow(x1-3,176,x2+3,176,red,3)
+}
+dot(x1,216,5,ink)
+ring(x2,216,5,gold,2)
+mark(582,251,"T",muted)
+mark(43,51,"Cᵥ",blue)
+mark(x1,245,"T₁",ink)
+mark(x2,273,"T₂",gold)
+meter("终温减初温",dt,2,"K",gold)
+meter("有向面积",2*dt,2,"J",red)

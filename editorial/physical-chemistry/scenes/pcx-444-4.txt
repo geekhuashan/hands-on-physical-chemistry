@@ -1,0 +1,31 @@
+从零扣掉一截落在哪里？
+提高酸碱度
+蓝色井口固定在零电势，金色横截面代表氢线的平衡电势。温度为25℃时，pH从四升到七，红箭头所量的下移量等于S乘以pH，金色横截面由−0.237伏降到−0.414伏。
+===画面===
+const p=4+3*t;
+const S=0.05916;
+const drop=S*p;
+const phi=-drop;
+const y=65+420*drop;
+line(170,65,170,260,muted,2);
+line(470,65,470,260,muted,2);
+line(170,260,470,260,muted,2);
+line(145,65,495,65,blue,3);
+line(170,65,200,45,blue,2);
+line(470,65,500,45,blue,2);
+line(200,45,500,45,blue,2);
+line(500,45,500,240,faint,2);
+line(470,260,500,240,faint,2);
+line(200,45,200,65,faint,2);
+box(171,65,298,y-65,gold,0.09);
+line(170,y,470,y,gold,4);
+line(170,y,200,y-20,gold,2);
+line(470,y,500,y-20,gold,2);
+line(200,y-20,500,y-20,gold,2);
+arrow(320,65,320,y,red,3);
+dash(110,y,160,y,muted,2);
+mark(115,65,"0",blue);
+mark(85,y,"φ",gold);
+mark(365,(65+y)/2,"|φ|",red);
+meter("酸碱度",p,2,"",blue);
+meter("氢线电势",phi,3,"V",gold);

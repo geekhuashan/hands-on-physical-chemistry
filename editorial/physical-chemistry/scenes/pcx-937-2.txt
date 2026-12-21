@@ -1,0 +1,37 @@
+为什么两项乘积要相减？
+拉平青边
+同一横坐标的点一起竖向错开，每条竖条的高度不变，面积也不变。青边拉平后，紫边的有向高度从一降到零点七五。青边宽乘剩下的高度，正好等于两项交叉乘积之差。
+===画面===
+const span=200
+const rise=145
+const ox=103
+const oy=242
+const ax=ox+span
+const ay=oy-rise*0.5*(1-t)
+const bx=ox+span*0.5
+const height=1-0.25*t
+const by=oy-rise*height
+const cx=ax+bx-ox
+const cy=ay+by-oy
+arrow(ox-22,oy,548,oy,muted,2)
+arrow(ox,oy+14,ox,40,muted,2)
+dash(ox,oy-rise,548,oy-rise,faint,2)
+dash(ox,by,548,by,muted,1)
+dash(ax,ay,ax,oy,muted,1)
+for(let i=0;i<45;i++){
+const x=ox+(i+0.5)*(cx-ox)/45
+const top=x<bx ? lerp(oy,by,(x-ox)/(bx-ox)) : lerp(by,cy,(x-bx)/(cx-bx))
+const bottom=x<ax ? lerp(oy,ay,(x-ox)/(ax-ox)) : lerp(ay,cy,(x-ax)/(cx-ax))
+line(x,top,x,bottom,blue,3,0.18)
+}
+line(ax,ay,cx,cy,violet,2,0.65)
+line(bx,by,cx,cy,aqua,2,0.65)
+arrow(ox,oy,ax,ay,aqua,4)
+arrow(ox,oy,bx,by,violet,4)
+line(485,oy-rise,485,by,red,3)
+mark(567,242,"x",muted)
+mark(103,25,"y",muted)
+mark(245,268,"xₜ",aqua)
+mark(66,97,"yₚ",violet)
+meter("紫边高度",height,2,"",violet)
+meter("有向面积",0.75,2,"",blue)

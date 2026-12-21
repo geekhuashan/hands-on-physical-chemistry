@@ -1,0 +1,27 @@
+配比怎么把斜率推过零？
+调高反应商
+取298 K作示意，蓝箭头从零出发，向左走到标准项ΔᵣG°。青箭头从那里接着向右走，长度是RT ln Q。Q从2增到5时，金点从零的左边走到右边，它离零的带符号距离就是ΔᵣG。
+===画面===
+const q=2+3*t
+const rt=8.314*298
+const standard=-rt*log(4)
+const correction=rt*log(q)
+const total=standard+correction
+const scale=0.065
+const origin=425
+const left=origin+scale*standard
+const tip=origin+scale*total
+line(87,231,555,231,muted,1.5)
+dash(origin,52,origin,231,muted,1.5)
+dash(left,101,left,200,blue,1.5)
+dash(tip,199,tip,231,gold,1.5)
+arrow(origin,101,left,101,blue,5)
+arrow(left,199,tip,199,aqua,5)
+dot(origin,101,4,muted)
+dot(left,199,4,blue)
+dot(tip,199,7,gold)
+mark((origin+left)/2,72,"Δ°",ink)
+mark((left+tip)/2,171,"ln",ink)
+mark(origin,255,"0",ink)
+meter("反应商",q,2,"无量纲",aqua)
+meter("实际斜率",total,0,"J/mol",gold)

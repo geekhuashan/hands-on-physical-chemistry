@@ -1,0 +1,73 @@
+同样十枚棋，五秒后哪边剩得多？
+损失率0.1/s
+损失率0.5/s
+换棋|看左上两条棋路，分支撤下一枚旧棋再补两枚，损失撤下一枚后只留下空位。|(2-1)b-d=\lambda
+看斜率|看右图琥珀点的切线，把当前浓度乘以净增长率，就得到这一刻曲线升降的斜率。|\dot c_X=\lambda c_X
+推五秒|沿右图从起始虚线追到曲线末端，把净增长率乘经过的秒数放进指数，再乘起始浓度。|c_X=c_{X,0}e^{\lambda t}
+棋盘示意多次开局的平均浓度，假设均匀混合且速率恒定，每格代表每升一纳摩尔，低损失时五秒读到二十七点二。
+白棋推演
+浓度曲线
+推进时间
+===画面===
+const seconds=5*t, growth=k===0?0.2:-0.2, concentration=10*exp(growth*seconds);
+const loss=k===0?0.1:0.5, branchPhase=(seconds*0.6)-floor(seconds*0.6), lossPhase=(seconds*2*loss)-floor(seconds*2*loss);
+const stepX=43, stepY=23, x0=370, y0=252, span=226, scale=7.2;
+const px=x0+span*t, py=y0-scale*concentration, startY=y0-10*scale;
+box(24,22,266,254,blue,0.07,17);
+frame(24,22,266,254,muted,1.4,17);
+box(35,33,244,75,faint,0.16,11);
+line(49,70,264,70,faint,1,0.65);
+for(let i=0;i<2;i++){
+const yy=52+i*37, tint=i===0?aqua:red, phase=i===0?branchPhase:lossPhase;
+const shift=ease(phase,0.05,0.48), reveal=ease(phase,0.49,0.72), reset=1-ease(phase,0.83,1);
+ring(66,yy,8,tint,1.2,0.65);
+arrow(91,yy,170,yy,tint,1.8,0.75);
+ring(194,yy,8,tint,1.2,0.66);
+dot(lerp(66,194,shift),yy,5.6,ink,(1-reveal)*reset);
+dot(66,yy,5.6,ink,1-reset);
+if(i===0){
+ring(218,yy,8,tint,1.2,0.66);
+dot(194,yy,5.6,ink,reveal*reset);
+dot(218,yy,5.6,ink,reveal*reset);
+}else{
+arc(194,yy,12,-pi/2,-pi/2+2*pi*reveal,red,1.5,reveal*reset);
+}
+}
+box(35,121,244,146,blue,0.11,11);
+frame(35,121,244,146,faint,1,11);
+for(let i=0;i<30;i++){
+const column=i%5, row=floor(i/5), cx=71+column*stepX, cy=137+row*stepY;
+const fill=clip(concentration-i), tint=i<10?ink:aqua;
+ring(cx,cy,7,i<10?muted:faint,1,i<10?0.85:0.53);
+dot(cx,cy,6*sqrt(fill),tint,0.94*fill);
+}
+for(let i=0;i<6;i++){
+const gx=x0+i*span/5;
+line(gx,33,gx,y0,faint,1,0.44);
+}
+for(let i=1;i<6;i++){
+const gy=y0-i*5*scale;
+line(x0,gy,x0+span,gy,faint,1,0.44);
+}
+arrow(x0,y0,610,y0,muted,1.6,0.9);
+arrow(x0,y0,x0,23,muted,1.6,0.9);
+mark(353,37,"cₓ",ink);
+mark(607,271,"t",ink);
+dash(x0,startY,x0+span,startY,muted,1,0.62);
+for(let i=0;i<72;i++){
+const a=i/72, b=(i+1)/72, q=min(b,t);
+const xa=x0+span*a, ya=y0-10*scale*exp(5*growth*a);
+line(xa,ya,x0+span*b,y0-10*scale*exp(5*growth*b),blue,2,0.36);
+if(t>a){
+line(xa,ya,x0+span*q,y0-10*scale*exp(5*growth*q),aqua,3,0.95);
+}
+}
+dash(px,py,px,y0,gold,1,0.58);
+dash(x0,py,px,py,gold,1,0.58);
+const slope=-scale*concentration*growth*5/span, left=min(24,px-x0), right=min(24,x0+span-px);
+line(px-left,py-slope*left,px+right,py+slope*right,gold,1.8,0.9);
+ring(x0,startY,4,ink,1.4,0.9);
+ring(px,py,8,gold,1.2,0.62);
+dot(px,py,4.3,gold);
+meter("经过时间",seconds,2,"s",blue);
+meter("平均浓度",concentration,concentration>=10?1:2,"nmol/L",aqua);

@@ -1,0 +1,35 @@
+银离子变成固态银时，电子去哪了？
+推进一粒银还原
+示意中，青绿银离子从溶液靠近银面，金属里的紫色电子也向同一处移动。两者在银面相遇，那里就多了一粒琥珀色固态银。倒着拖，固态银又变成银离子，把一个电子留在金属里，这就是式子里的双向箭头。
+===画面===
+const travel=clip(t/0.78)
+const seat=clip((t-0.78)/0.22)
+const x=lerp(420,348,travel)
+const y=lerp(76,164,travel)
+const ex=lerp(185,348,travel)
+const ey=lerp(224,164,travel)
+const solid=t<0.78?0:1
+box(58,52,524,112,blue,0.07,12)
+box(58,164,524,98,muted,0.12,10)
+for(let i=0;i<12;i++){
+const sx=78+i*44
+if(i!=6){
+dot(sx,178,10,muted,0.43)
+}
+dot(sx,248,8,muted,0.26)
+}
+line(58,164,582,164,ink,2)
+dash(420,76,348,164,aqua,2,0.55)
+dash(185,224,348,164,violet,2,0.45)
+ring(348,178,13,gold,2,0.5)
+if(solid==0){
+dot(x,y,12,aqua)
+dot(ex,ey,6,violet)
+}else{
+dot(348,lerp(164,178,seat),12,gold)
+}
+mark(464,78,"Ag⁺",aqua)
+mark(144,224,"e⁻",violet)
+mark(397,210,"Ag",ink)
+meter("固态银",solid,0,"粒",gold)
+meter("接收电子",solid,0,"个",violet)

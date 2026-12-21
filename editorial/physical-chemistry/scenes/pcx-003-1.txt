@@ -1,0 +1,36 @@
+搅快一点，糖怎么溶得更快？
+加快搅拌
+示意图中蓝色糖面露出的面积 A 和液体体积 V 固定。蓝面旁是 cₛ，青绿水流里是 c。起初每升都差20克，搅快时富糖水被带走得更快，h 和 k 随之增大，c 每分钟的初始增量就从每升4克升到8克。
+===画面===
+const rate=lerp(0.20,0.40,t)
+const gap=880-860
+const rise=rate*gap
+box(62,58,516,160,aqua,0.09,18)
+box(156,183,328,35,blue,0.12,4)
+line(156,183,484,183,blue,4)
+line(156,183,171,218,blue,2)
+line(171,218,463,218,blue,2)
+line(463,218,484,183,blue,2)
+for(let i=0;i<9;i++){
+const x=182+32*i
+line(x,191,x+8,207,blue,1,0.4)
+}
+box(157,172,326,10,blue,0.14,4)
+for(let i=0;i<18;i++){
+const lane=i-3*floor(i/3)
+const p=0.11+0.13*floor(i/3)+0.18*t
+const x=175+345*p+11*lane
+const y=177-(88+7*lane)*p
+dot(x,y,2+lane,blue,0.77)
+}
+arrow(85,149,180+49*t,149,aqua,4)
+arrow(393,92,487+55*t,92,aqua,4)
+line(156,242,484,242,muted,2)
+line(156,235,156,249,muted,2)
+line(484,235,484,249,muted,2)
+mark(320,264,"A",ink)
+mark(120,178,"cₛ",blue)
+mark(115,119,"c",aqua)
+mark(461,54,"h",ink)
+meter("传质常数",rate,2,"min⁻¹",blue)
+meter("初始增速",rise,1,"g·L⁻¹·min⁻¹",gold)

@@ -1,0 +1,85 @@
+---
+title: "一滴奶进水，光路怎么突然现形？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-734"
+summary: "一滴奶进入清水，侧面照来的柔光忽然有了可见路径。原本穿过杯子的光，被小颗粒散向了眼睛。"
+tags: ["生活里的物理化学"]
+---
+
+两只一样的杯子盛着等量的水。同一支手电从同样远的地方横照过去，清水杯的杯壁上有亮斑。另一杯搅进一滴奶，从侧面看，连两面杯壁之间都多出一道白线。
+
+眼睛避开直射光，只比杯子中央。清水和其中的浮尘也会散射，奶让更多光拐进眼睛。要是杯里颗粒的总体积守住不变，把每颗的半径翻倍，侧光会亮几倍？
+
+<Experiment name="pcx-734" revision="e19a9d8ac955473c" />
+
+滑杆能把球的半径从五纳米拖到十纳米。蓝点变大，也变少，盯着右边金点的读数，就能看到这两种变化合起来有多大。切换到终点含量减半，再看同样大的球能合出多亮的光带。
+
+## 一颗球凭什么亮六十四倍
+
+把奶里的颗粒暂时换成同材质、同尺寸、彼此离得够远的小球。球的半径远小于液中波长，光的电场能让球内正负电荷发生微小的相对位移，来回振荡，向侧面发光。球的体积越大，散射电场的振幅越大。光强随振幅的平方变，半径的三次方就成了六次方。要连波长的影响一起算，可以用瑞利散射的关系。
+
+$$
+I_1=C\frac{a^6}{\lambda^4}
+$$
+
+<StepFigure name="pcx-734-1" revision="e2b3de80b499a420" />
+
+$I_1$是固定方向和距离处单球贡献的辐照度，单位是瓦每平方米。半径$a$和液中波长$\lambda$都用米，波长越长，散射越弱。$C$收进照明强度、折射率差和观察几何，单位是瓦每四次方米。守住这些条件和波长，半径翻倍，单球贡献就乘上六十四。
+
+## 杯里还能放下多少颗
+
+六十四倍很容易让人忘记数球。想象把同一团面团重新搓圆，大球每颗用料更多。要算少了几颗，得先知道一颗占多少体积。
+
+$$
+v=\frac{4\pi a^3}{3}
+$$
+
+<StepFigure name="pcx-734-2" revision="c99e6a4aa119e2b3" />
+
+$v$是单球体积，单位是立方米。半径翻倍，每球就吃掉八份原来的用料。把颗粒总体积占混合液体积的比例记作$\phi$，它没有单位。每立方米液体里，拿分给颗粒的体积除以每颗的体积，就得到数密度。
+
+$$
+n=\frac{\phi}{v}=\frac{3\phi}{4\pi a^3}
+$$
+
+<small className="pc-formula-note">框出一立方米混合液，把球占的那部分按一颗球的大小分份，数一数有几份。</small>
+
+$n$的单位是每立方米。体积分数守住时，翻倍后的球只剩原来八分之一那么密。
+
+## 白线要算整束光
+
+在亮带中央框住同一小段，受光体积$V$以立方米计，平均装着$nV$颗球。球稀疏且随机分布，忽略光在球之间接连散射，随机相位造成的干涉起伏在平均后抵消。于是可以直接把各颗球贡献的辐照度加起来。
+
+$$
+I_{\rm tot}=nVI_1=\frac{3CV\phi}{4\pi}\frac{a^3}{\lambda^4}
+$$
+
+<StepFigure name="pcx-734-3" revision="916c6e7cbfba483e" />
+
+$I_{\rm tot}$仍以瓦每平方米计。把数密度和单球贡献乘进去，分母里的半径三次方抵掉分子六次方中的三次方。总量看的是六十四倍乘八分之一。
+
+<figure className="pc-model not-prose"><fieldset><legend>单个小球半径相对原来</legend><div className="pc-choices"><label><input name="pc-14-7" className="pc-choice-0" type="radio" value="0" defaultChecked />1 倍</label><label><input name="pc-14-7" className="pc-choice-1" type="radio" value="1" />1.5 倍</label><label><input name="pc-14-7" className="pc-choice-2" type="radio" value="2" />2 倍</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">单颗粒散射强度比 <strong>1 倍</strong></span><span className="pc-now pc-now-1">单颗粒散射强度比 <strong>11.39 倍</strong></span><span className="pc-now pc-now-2">单颗粒散射强度比 <strong>64 倍</strong></span></div><div className="pc-row pc-row-0"><span>1 倍</span><span><b style={{width:"1.562%"}} /></span><span>1 倍</span></div><div className="pc-row pc-row-1"><span>1.5 倍</span><span><b style={{width:"17.797%"}} /></span><span>11.39 倍</span></div><div className="pc-row pc-row-2"><span>2 倍</span><span><b style={{width:"100.000%"}} /></span><span>64 倍</span></div><figcaption>在瑞利近似下，粒子远小于波长，固定波长、折射率和观察方向。只比一颗粒子，半径翻倍，散射强度变成六十四倍。</figcaption></figure>
+
+## 金点落在八，奶杯呢
+
+设液中波长为六百纳米，$\phi=10^{-5}$，照明和观察体积固定，折射率差适中，散射足够弱。五纳米和十纳米都远小于波长。用十纳米除以五纳米，单位约掉，再把所得的二取三次方，就能读出终点相对初态的倍数。
+
+$$
+\frac{I_{\rm tot,2}}{I_{\rm tot,1}}=\left(\frac{10}{5}\right)^3=8
+$$
+
+<StepFigure name="pcx-734-4" revision="2dee58739372f892" />
+
+若十纳米时的体积分数减半，同样大小的球只剩一半，八倍就落到四倍。真奶的颗粒有大有小，不少脂肪滴已超出瑞利近似的范围。再多倒些奶，光还可能一路衰减、反复散射。杯形、背景和观察角度也会改变肉眼看到的亮度，白线很难直接用来反推粒径。
+
+把手电往上挪一点。杯壁之间那道白线也跟着抬高，奶还在整杯水里发白，眼睛却能沿着颗粒送来的侧光，指出光束此刻穿过哪里。
+
+<small>生活里的物理化学　·　734　·　[知识树 · 小颗粒对光的散射](/topics/physical-chemistry#s-14.4)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§14.4「溶胶的光学性质」，第 424–428 页</summary>
+
+先以 Tyndall 现象辨认散射，再看 Rayleigh 近似如何把散射强度连到波长、粒子体积和折射率差。粒子远小于波长且相互散射可忽略时，固定质量浓度 c 下，式（14.15）给出强度随 r 的三次方变化，不能与固定粒子数时的六次方混用。透射光衰减可用浊度表示。超显微镜利用散射亮点计数，再由已知分散相总质量和密度反算球粒尺寸，亮点大小本身不等于粒径。
+
+</details>

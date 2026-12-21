@@ -1,0 +1,34 @@
+温差缩小后，斜率是多少？
+缩小温差
+示意曲线f是带负号的指数。蓝点固定在300 K，金点靠过来时，灰色横边ΔT和红色竖边Δf一起缩短。用竖边除以横边，就读出金色割线的斜率。两点重合时，割线贴成切线，斜率约为0.006667每开尔文。
+===画面===
+const gap=240*(1-t)
+const rightTemperature=300+gap
+const slope=600/(300*rightTemperature)
+const leftX=154
+const leftY=189
+const rightX=leftX+1.48*gap
+const rightY=45+43200/rightTemperature
+arrow(65,248,608,248,muted,2)
+arrow(65,248,65,38,muted,2)
+mark(606,269,"T",ink)
+mark(46,42,"f",ink)
+dash(65,leftY,leftX,leftY,muted,1)
+dash(leftX,leftY,leftX,248,muted,1)
+for(let i=0;i<72;i++){
+const first=240+5*i
+const second=first+5
+line(65+1.48*(first-240),45+43200/first,65+1.48*(second-240),45+43200/second,blue,3)
+}
+const risePerPixel=72*slope/1.48
+line(112,leftY+42*risePerPixel,566,leftY-412*risePerPixel,gold,2)
+dash(leftX,leftY,rightX,leftY,muted,2)
+line(rightX,leftY,rightX,rightY,red,3)
+dot(rightX,rightY,6,gold)
+dot(leftX,leftY,5,blue)
+if(gap>65){
+mark((leftX+rightX)/2,214,"ΔT",ink)
+mark(rightX+30,(leftY+rightY)/2,"Δf",ink)
+}
+meter("温差",gap,1,"K",blue)
+meter("斜率",slope,6,"K⁻¹",blue)

@@ -1,0 +1,37 @@
+取指数后，怎么读出分压？
+改变活度因子
+瓶里两支反向箭头示意平衡时仍有分子进出。两边取指数后，pᵢ/pᵢ*就等于aᵢ。右边同一根金针，左侧读到aᵢ为0.60时，右侧就读满刻度8千帕的六成，也就是4.80千帕。
+===画面===
+const a=0.5*(0.8+0.4*t)
+const p=8*a
+const y=237-162*a
+const up=159-53*t
+const down=106+53*t
+frame(66,67,251,170,ink,2,18)
+box(68,151,247,84,blue,0.15,15)
+line(67,151,316,151,blue,2)
+box(138,48,107,20,muted,0.2,5)
+frame(138,48,107,20,ink,2,5)
+for(let i=0;i<18;i++){
+const px=90+40*(i-6*floor(i/6))+5*floor(i/6)
+const py=178+21*floor(i/6)
+dot(px,py,4,i-2*floor(i/2)==0?blue:aqua,0.85)
+}
+dot(110,100,4,aqua)
+dot(279,119,4,blue)
+arrow(157,168,157,97,blue,2)
+arrow(218,97,218,168,blue,2)
+dot(157,up,5,blue)
+dot(218,down,5,blue)
+line(431,75,431,237,muted,2)
+line(530,75,530,237,muted,2)
+line(431,75,530,75,muted,2)
+line(431,237,530,237,muted,2)
+dash(431,156,530,156,faint,2)
+line(421,y,540,y,gold,3)
+dot(480,y,6,gold)
+mark(431,50,"aᵢ",blue)
+mark(530,50,"pᵢ",blue)
+mark(564,76,"pᵢ*",muted)
+meter("活度",a,2,"无量纲",aqua)
+meter("A的分压",p,2,"千帕",blue)

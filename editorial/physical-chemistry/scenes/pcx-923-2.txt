@@ -1,0 +1,31 @@
+空盒为什么也得算进去？
+增加逸度因子
+假设q₁固定为1，让z从0.5增到2。拼带各块的面积表示权重，左起是空盒、一个、两个及更多分子。空盒那块始终占一份，总面积却随Ξ增大，所以空盒概率从约0.61降到0.14。
+===画面===
+const z=0.5+1.5*t;
+const total=exp(z);
+const a=60;
+const b=60*z;
+const c=30*z*z;
+const d=60*(total-1-z-z*z/2);
+const left=320-30*total;
+const x1=left+a;
+const x2=x1+b;
+const x3=x2+c;
+const right=x3+d;
+dash(70,235,570,235,faint,1);
+box(left,100,a,100,faint);
+box(x1,100,b,100,blue,0.22);
+box(x2,100,c,100,aqua,0.3);
+box(x3,100,d,100,violet,0.22);
+frame(left,100,60*total,100,ink,2);
+line(x1,100,x1,200,ink,1);
+line(x2,100,x2,200,ink,1);
+line(x3,100,x3,200,ink,1);
+mark(left+a/2,70,"0",ink);
+mark(x1+b/2,225,"1",ink);
+mark(x2+c/2,70,"2",ink);
+mark(x3+d/2,225,"…",ink);
+mark(320,265,"Ξ",ink);
+meter("总权重",total,2,"",violet);
+meter("空盒概率",1/total,2,"",blue);

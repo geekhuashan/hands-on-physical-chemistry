@@ -1,0 +1,75 @@
+同样升温，图下面积都算吸热吗？
+可逆传热
+绝热通电
+看横杆|横杆随输入逐渐变暖，切换后看青色热流箭头如何换成导线中的金色电流。|T_1=300\,\mathrm K,\quad T_2=330\,\mathrm K
+切窄带|右侧亮点随横杆升温向右上移动，金色窄带用温度乘熵增，可逆时才是边界热。|\delta Q_{\mathrm{rev}}=T\,dS
+算面积|拖到末端看矩形叠上三角形，可逆传热读出六千三百焦耳，绝热通电边界热为零。|Q_{\mathrm{rev}}=\frac{300+330}{2}\times20=6300\,\mathrm J
+示意假设刚性横杆沿直线可逆路径从300升至330开尔文，熵增20焦耳每开尔文，绝热通电的同态对照忽略其他功。
+横杆与能量
+温熵与边界热
+逐渐送入能量
+===画面===
+const u=ease(t,0,0.9), ds=20*u, temp=300+30*u, energy=300*ds+0.75*ds*ds;
+const gx=386+214*u, gy=80-18*u, heat=k===0?energy:0;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(320,30,320,270,faint,1);
+frame(61,52,202,183,muted,2,1,12);
+box(68,59,188,169,blue,0.05+0.08*u,8);
+line(81,70,81,217,muted,9);
+line(244,70,244,217,muted,9);
+line(81,70,81,217,ink,2,0.5);
+line(244,70,244,217,ink,2,0.5);
+for(let i=0;i<3;i++){
+const ry=94+50*i;
+box(77,ry-10,171,20,muted,1,10);
+box(81,ry-7,163,14,blue,0.6,7);
+box(81,ry-7,163,14,gold,0.12+0.7*u,7);
+line(93,ry-5,231,ry-5,ink,2,0.45);
+}
+box(104,216,117,13,muted,1,4);
+box(155,128,20,34,ink,1,4);
+box(159,132,12,21,blue,1,2);
+dot(165,157,2,gold);
+line(175,144,199,144,ink,2);
+dot(199,144,4,gold);
+if(k===0){
+box(30,246,245,23,aqua,0.13,6);
+line(42,260,263,260,aqua,3);
+for(let i=0;i<3;i++){
+const ax=99+63*i, ay=251-29*((u*4+i/3)-floor(u*4+i/3));
+arrow(ax,ay,ax,ay-14,aqua,2,0.3+0.7*u);
+}
+}else{
+frame(51,42,222,198,violet,3,0.8,15);
+line(114,229,114,254,gold,3);
+line(114,254,227,254,gold,3);
+line(227,254,227,229,gold,3);
+for(let i=0;i<6;i++){
+const ex=119+102*((u*4+i/6)-floor(u*4+i/6));
+dot(ex,254,3,gold,0.4+0.6*u);
+}
+}
+arrow(372,260,609,260,muted,2);
+arrow(386,269,386,34,muted,2);
+mark(609,280,"S",ink);
+mark(367,37,"T",ink);
+dash(386,80,600,80,faint,1);
+dash(600,62,600,260,faint,1);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, xx=386+214*a, yy=80-18*a, part=clip((u-a)*40);
+line(xx,yy,386+214*b,80-18*b,blue,2,0.45);
+if(part>0){
+box(xx,80,214/40*part,180,aqua,k===0?0.24:0.045);
+box(xx,yy,214/40*part,max(0.15,80-yy),gold,k===0?0.55:0.1);
+line(xx,yy,386+214*(a+part/40),80-18*(a+part/40),k===0?aqua:violet,3);
+}
+}
+frame(386,80,max(0.1,214*u),180,k===0?aqua:muted,1,0.6);
+box(max(386,gx-5),gy,min(5,max(0.1,gx-386)),260-gy,gold,0.7);
+dash(gx,gy,gx,260,gold,1,0.8);
+dash(386,gy,gx,gy,gold,1,0.6);
+ring(386,80,5,ink,2);
+dot(gx,gy,5,gold);
+meter("输入能",energy,0,"J",gold);
+meter("边界热",heat,0,"J",k===0?aqua:violet);

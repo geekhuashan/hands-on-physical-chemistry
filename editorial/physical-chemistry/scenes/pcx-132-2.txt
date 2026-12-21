@@ -1,0 +1,34 @@
+晶格热容为什么涨得快？
+升高低温
+用正文的假设数，蓝段是γT，青段是aT³，两段叠起来就是Cₚ,ₘ。把T从5 K拖到10 K，蓝段只翻一倍，青段却乘上三个2，变成八倍。每段再除以T，就各去掉一个T。
+===画面===
+const temp=10*t
+const electronic=0.001*temp
+const lattice=0.0001*temp*temp*temp
+const x=78+474*t
+const mid=245-1800*electronic
+const top=245-1800*(electronic+lattice)
+dash(78,65,552,65,muted,1,0.52)
+dash(78,155,552,155,muted,1,0.52)
+dash(315,48,315,245,muted,1,0.52)
+arrow(78,245,590,245,muted,2)
+arrow(78,245,78,36,muted,2)
+mark(596,265,"T",ink)
+mark(42,47,"Cₚ",ink)
+for(let i=0;i<60;i++){
+const u=i/60
+const v=(i+1)/60
+const l=78+474*u
+const r=78+474*v
+const e=245-18*u
+const f=245-18*v
+line(l,e,r,f,blue,2)
+line(l,e-180*u*u*u,r,f-180*v*v*v,aqua,3)
+}
+line(x,245,x,mid,blue,9)
+line(x,mid,x,top,aqua,9)
+dot(x,top,4,gold)
+mark(501,203,"γT",blue)
+mark(446,91,"aT³",aqua)
+meter("电子热容",electronic,3,"J/(mol·K)",blue)
+meter("晶格热容",lattice,5,"J/(mol·K)",aqua)

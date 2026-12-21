@@ -1,0 +1,32 @@
+账乘三倍，负号还在吗？
+放大反应账
+把自由能变化画成向下叠的蓝色砖层，这是示意。灰虚线框出原式一份的下降量。滑到k等于三时，三层都叠在起点下方，ΔᵣG′从负212.3变成负636.9千焦每摩尔新反应。乘正数只会把下降量放大。
+===画面===
+const scale=1+2*t
+const layer=55
+const base=67
+const depth=layer*scale
+line(91,base,523,base,muted,2)
+line(124,base,124,238,faint,2)
+line(501,base,501,238,faint,2)
+for(let i=0;i<3;i++){
+const height=layer*clip(scale-i)
+const top=base+i*layer
+box(168,top,285,height,blue,0.17+0.08*i)
+if(height>0){
+line(168,top+height,453,top+height,blue,2)
+for(let j=0;j<5;j++){
+const x=188+52*j+18*(i-2*floor(i/2))
+line(x,top+2,x,top+height,blue,1,0.42)
+}
+}
+}
+dash(143,base+layer,465,base+layer,muted,2)
+line(168,base,168,base+depth,blue,2)
+line(453,base,453,base+depth,blue,2)
+arrow(488,base+3,488,base+depth,red,3)
+mark(100,base+layer/2,"ΔᵣG",blue)
+mark(548,base+depth,"ΔᵣG′",blue)
+mark(311,37,"G",ink)
+meter("倍数",scale,2,"",violet)
+meter("自由能变化",-212.3*scale,1,"kJ/mol",blue)

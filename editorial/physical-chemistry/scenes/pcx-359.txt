@@ -1,0 +1,82 @@
+后五分钟加大电流，铜层会更厚吗？
+恒流100毫安
+分段50→150
+发夹入浴|顺着导线找到液面下的发夹，青色面积随通电时间累积，记下流过的总电荷。|q=\int_0^t I(\tau)\,\mathrm d\tau
+铜层长出|每个铜离子接收两个电子后留在夹面，青色面积越大，发夹外沿累积的铜就越多。|m=\frac{Mq}{2F}
+摊匀量厚|把新增的铜按密度换成体积，再摊到发夹两面和边缘，看片尾两档的平均厚度是否相同。|\bar h=\frac{m}{\rho A}
+假设电流全用于镀铜且铜层致密无回溶，十平方厘米夹面十分钟平均增厚约二点二一微米，图中铜边为放大示意。
+镀铜发夹
+电流与时间
+延长通电
+===画面===
+const u=ease(t,0,0.94), seconds=600*u;
+const current=k===0?0.100:seconds<300?0.050:0.150;
+const charge=k===0?0.100*seconds:0.050*min(seconds,300)+0.150*max(0,seconds-300);
+const thickness=10000*63.55*charge/(2*96485*8.96*10.0), coat=6*thickness/2.20532;
+const cx=205, cy=160, radius=32, top=cy-radius, bottom=cy+radius;
+box(41,63,233,203,blue,0.07,16);
+box(43,98,229,166,blue,0.16,14);
+line(43,98,272,98,aqua,2,0.72);
+line(51,103,264,103,aqua,1,0.22);
+line(41,65,41,247,muted,2);
+line(274,65,274,247,muted,2);
+arc(59,247,18,pi/2,pi,muted,2);
+arc(256,247,18,0,pi/2,muted,2);
+line(59,265,256,265,muted,2);
+line(41,65,55,65,muted,2);
+line(260,65,274,65,muted,2);
+for(let i=0;i<6;i++){
+const tickY=115+23*i;
+line(46,tickY,46+(i%2===0?12:7),tickY,muted,1,0.65);
+}
+line(83,37,111,37,muted,3);
+line(111,37,111,top,muted,3);
+dot(83,37,4,blue);
+line(80,37,86,37,ink,1);
+line(101,top,cx,top,muted,12,0.26);
+line(85,bottom+9,123,bottom,muted,12,0.26);
+line(123,bottom,cx,bottom,muted,12,0.26);
+arc(cx,cy,radius,-pi/2,pi/2,muted,12,0.26);
+line(101,top,cx,top,gold,10+2*coat,u>0?0.94:0);
+line(85,bottom+9,123,bottom,gold,10+2*coat,u>0?0.94:0);
+line(123,bottom,cx,bottom,gold,10+2*coat,u>0?0.94:0);
+arc(cx,cy,radius,-pi/2,pi/2,gold,10+2*coat,u>0?0.94:0);
+line(101,top,cx,top,muted,10);
+line(85,bottom+9,123,bottom,muted,10);
+line(123,bottom,cx,bottom,muted,10);
+arc(cx,cy,radius,-pi/2,pi/2,muted,10);
+line(107,top-2,cx,top-2,ink,1,0.55);
+line(125,bottom-2,cx,bottom-2,ink,1,0.55);
+dot(111,top,4,ink);
+const x0=379, y0=248, span=216, mid=x0+span/2, end=x0+span, x=x0+span*u;
+const scale=1120, y=y0-scale*current, split=y0-scale*0.050, high=y0-scale*0.150, steady=y0-scale*0.100;
+for(let i=1;i<4;i++){
+const gy=y0-56*i;
+line(x0,gy,end,gy,faint,1,0.65);
+}
+dash(mid,y0,mid,62,faint,1,0.8);
+if(k===0){
+if(u>0){
+box(x0,steady,x-x0,y0-steady,aqua,0.30);
+}
+line(x0,steady,end,steady,blue,2,0.88);
+}else{
+if(u>0){
+box(x0,split,min(x,mid)-x0,y0-split,aqua,0.30);
+}
+if(x>mid){
+box(mid,high,x-mid,y0-high,aqua,0.30);
+}
+dash(x0,steady,end,steady,muted,1,0.55);
+line(x0,split,mid,split,blue,2,0.88);
+line(mid,split,mid,high,blue,1,0.6);
+line(mid,high,end,high,blue,2,0.88);
+}
+arrow(x0,y0,607,y0,muted,2);
+arrow(x0,y0,x0,54,muted,2);
+mark(360,63,"I",ink);
+mark(601,269,"t",ink);
+dash(x,y0,x,y,gold,1,0.85);
+dot(x,y,4.5,gold);
+meter("平均厚度",thickness,2,"μm",gold);
+meter("累计电荷",charge,1,"C",aqua);

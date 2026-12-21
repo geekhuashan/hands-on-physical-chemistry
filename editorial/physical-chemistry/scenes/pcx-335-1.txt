@@ -1,0 +1,31 @@
+上层有两个态，要加几次？
+升高温度
+借用氟原子的两层做示意，台阶Δ固定为0.050电子伏特。四块蓝片各算1，两块金片各算一份随温度变宽的权重。拖到320开尔文，每块金片约算0.16，加上四块蓝片，qₑ约为4.33。
+===画面===
+const T=240+160*t
+const gap=0.050
+const w=exp(-gap/(8.617*pow(10,-5)*T))
+const qe=4+2*w
+const width=78*w
+line(129,249,571,249,muted,3)
+line(129,143,571,143,muted,3)
+dash(82,249,122,249,faint,2)
+dash(82,143,122,143,faint,2)
+arrow(100,245,100,147,muted,2)
+mark(62,196,"Δ",ink)
+mark(545,99,"g₁",ink)
+mark(545,205,"g₀",ink)
+for(let i=0;i<4;i++){
+const x=151+96*i
+frame(x,208,78,40,blue,2,0.55,5)
+box(x,209,78,39,blue,0.24,5)
+line(x+5,241,x+73,241,blue,2,0.75)
+}
+for(let i=0;i<2;i++){
+const x=247+96*i
+frame(x,102,78,40,gold,2,0.65,5)
+box(x+1,103,width,39,gold,0.65,4)
+line(x+width+1,105,x+width+1,140,gold,2)
+}
+meter("温度",T,0,"K",blue)
+meter("配分函数",qe,2,"无量纲",gold)

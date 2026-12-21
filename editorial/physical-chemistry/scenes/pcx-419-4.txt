@@ -1,0 +1,31 @@
+两个k为什么能约掉？
+加宽反应账
+把蓝色底边按电量nF来刻度，金色面积按电功−ΔᵣG来刻度，这是示意。拖到k等于三，底边和面积一起变成三倍。面积除以底边，读到的仍是原来的高度。这个高度表示每库仑分到的功，也就是E。
+===画面===
+const scale=1+2*t
+const left=116
+const width=134*scale
+const right=left+width
+const top=88
+const bottom=197
+box(left,top,width,bottom-top,gold,0.23,3)
+for(let i=0;i<24;i++){
+const x=left+134*(i+0.5)/8
+if(x<right){
+line(x,top+2,x,bottom-2,gold,1,0.3)
+}
+}
+frame(left,top,width,bottom-top,gold,2,3)
+dash(left+134,top,left+134,bottom,muted,2)
+line(left,bottom,right,bottom,blue,4)
+line(left,211,left,231,blue,2)
+line(right,211,right,231,blue,2)
+line(left,221,right,221,blue,2)
+line(88,top,88,bottom,ink,2)
+line(81,top,95,top,ink,2)
+line(81,bottom,95,bottom,ink,2)
+mark(62,143,"E",ink)
+mark(left+width/2,57,"−ΔG",gold)
+mark(left+width/2,252,"knF",blue)
+meter("倍数",scale,2,"",violet)
+meter("电动势",212300/193000,2,"V",gold)

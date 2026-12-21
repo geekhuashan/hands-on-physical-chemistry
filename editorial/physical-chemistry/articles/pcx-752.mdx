@@ -1,0 +1,81 @@
+---
+title: "蛋黄酱为什么怕一口气倒太多油？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-752"
+summary: "蛋黄酱刚开始搅打时，油倒得太急容易出问题。新油滴增加的表面，蛋黄来得及护住吗？"
+tags: ["生活里的物理化学"]
+---
+
+两只碗里的蛋黄、油量、温度和搅打条件都一样。一只让油沿碗边细细流下，另一只一下倒进一大股。提起打蛋器，一边的钢丝挂着稠酱，另一边的碗壁还滚着亮油珠。
+
+同样多的油，打得更碎会更容易留在酱里吗？把动画的加油滑杆停在100克，猜猜油滴半径减半时，金点会不会越过青线。
+
+<Experiment name="pcx-752" revision="68277589c20fee34" />
+
+滑杆一动，左边便出现放大抽样的油滴，右边金点随油量往右上走。你可以在5微米和2.5微米之间切换，盯住需求线与青线的交点。青线是可用的100毫克乳化物，金点越线后保护弧出现缺口。交点的横坐标告诉你这些材料能护住多少油，铺得多快还得另算
+
+## 油没变多，怎么更难铺满
+
+把碗里的油想成一群等大的球滴。要算蛋黄得护住多少油水交界面，就把球的内部和表面各加一次。$N$是滴数，$r$是以米计的半径，$V_o$是总体积，$A$是总面积。
+
+$$
+V_o=N\frac{4\pi r^3}{3},\quad A=N4\pi r^2
+$$
+
+<StepFigure name="pcx-752-1" revision="37892e1c61888ddb" />
+
+两项分别以立方米和平方米计。面积除以体积，滴数和圆周率都约掉，半径的平方除以立方，剩下半径的倒数，球体积里的三分之一则翻成三。厨房里称的是油质量$m_o$，再用它除以油密度$\rho_o$换出体积。
+
+$$
+A=\frac{3V_o}{r}=\frac{3m_o}{\rho_o r}
+$$
+
+<small className="pc-formula-note">用油的质量除以密度得到体积，再用三倍体积除以油滴半径，得到所有油滴的总表面积。</small>
+
+千克除以千克每立方米得到立方米，再除以米就得到平方米。100克油是0.100千克，按每立方米900千克算，体积约$1.11\times10^{-4}$立方米。半径取$5\times10^{-6}$米，三倍体积除以半径，约得66.7平方米。把一滴油拆小，原来藏在里面的一部分油就挨上了水。
+
+## 一百毫克，能铺到哪儿
+
+蛋黄里的蛋白质和磷脂等可以吸附到油滴表面。蛋黄还含水、脂质等成分，得单算眼下能参与覆盖的质量。把达到设定保护程度所需的每平方米用量记作$\Gamma$，单位是千克每平方米。多种成分可以一起铺，配方一变，每平方米的用量也可能变。
+
+$$
+m_e^{\rm req}=\Gamma A
+$$
+
+<StepFigure name="pcx-752-2" revision="65b2b789dc1e988c" />
+
+面积乘上每平方米的用量，平方米约掉，得到所需质量$m_e^{\rm req}$。按每平方米1毫克，66.7平方米就要66.7毫克。想知道加到哪里刚好用完，就把需求设为可用量$m_e^{\rm avail}$，再把每千克油所需的覆盖质量除掉。
+
+$$
+m_o^{\rm max}=\frac{m_e^{\rm avail}\rho_o r}{3\Gamma}
+$$
+
+<small className="pc-formula-note">先看一千克油摊开的外皮要用掉多少铺料，再数手头的铺料够铺几个这样的一千克。</small>
+
+可用的100毫克换成0.0001千克，每平方米1毫克换成每平方米0.000001千克，代入密度和5微米半径，得0.150千克油。半径减到2.5微米，100克油就摊出约133平方米，要约133毫克，青线交点也退到75克。细滴会改变酱的外观和流动，覆盖也更费材料。真酱里滴有大有小，得用能保住总体积与总面积之比的平均半径。滴挤变形时还得修正球形面积，所以150克只是这套静态假设下的容量。
+
+<figure className="pc-model not-prose"><fieldset><legend>一毫升油，油滴半径取多少</legend><div className="pc-choices"><label><input name="pc-13-7" className="pc-choice-0" type="radio" value="0" defaultChecked />40 μm</label><label><input name="pc-13-7" className="pc-choice-1" type="radio" value="1" />20 μm</label><label><input name="pc-13-7" className="pc-choice-2" type="radio" value="2" />10 μm</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">总界面面积 <strong>0.075 m²</strong></span><span className="pc-now pc-now-1">总界面面积 <strong>0.15 m²</strong></span><span className="pc-now pc-now-2">总界面面积 <strong>0.30 m²</strong></span></div><div className="pc-row pc-row-0"><span>40 μm</span><span><b style={{width:"25.000%"}} /></span><span>0.075 m²</span></div><div className="pc-row pc-row-1"><span>20 μm</span><span><b style={{width:"50.000%"}} /></span><span>0.15 m²</span></div><div className="pc-row pc-row-2"><span>10 μm</span><span><b style={{width:"100.000%"}} /></span><span>0.30 m²</span></div><figcaption>取一毫升油，分成等半径球滴。总面积等于三倍总体积除以半径。油滴变小，需要覆盖的界面更多。</figcaption></figure>
+
+## 够铺，还得赶得上
+
+把倒油过程切成一小段一小段。在半径和密度近似固定时，每小段新添的油都按同一个倍数换成新面积。用这两种增量各除以那段时间，再把时间切得趋近于零，就读到了两条曲线在那一刻的切线斜率。
+
+$$
+\frac{dA}{dt}=\frac{3}{\rho_o r}\frac{dm_o}{dt}
+$$
+
+<StepFigure name="pcx-752-3" revision="af31e55cb2179368" />
+
+$t$以秒计，右边的加油速率用千克每秒计，左边是每秒新增多少平方米。加油时两边都为正。猛倒让新界面集中冒出来，吸附稍慢，保护还缺一块的油滴碰上就容易并回大滴。真实搅打中，猛倒也可能改变打散出的滴径，转速一样也得看实际打散得怎样。
+
+把油壶扶正一点，让碗边的金线细下来。等那道亮油痕被打蛋器卷进酱里，再续上下一线。
+
+<small>生活里的物理化学　·　752　·　[知识树 · 乳化剂的界面覆盖预算](/topics/physical-chemistry#s-14.8)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§14.8「乳状液」，第 446–450 页</summary>
+
+把一小勺乳状液滴进水里，观察它能不能均匀散开。水是连续相时，水包油型（O/W）乳状液通常容易被水稀释。换成油包水型（W/O），情况就不同。分清里外两相，再看乳化剂怎样吸附成膜、阻止相遇的液滴聚结。第 449–450 页把分层、变型和破乳分开讲。分层看液滴在哪里，变型看谁包着谁，破乳看两种液体是否已经分开。
+
+</details>

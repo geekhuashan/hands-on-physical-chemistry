@@ -1,0 +1,35 @@
+温度没升，熵怎么还涨？
+推进相变
+假设这次平衡相变一直停在Tⱼ，也就是300 K。青色液区向右扩展，到一半时已吸收300焦每摩尔。把这笔热除以同一个Tⱼ，熵就增加1焦每摩尔每开尔文，温度计仍停在原处。
+===画面===
+const boundary=62+450*t
+const heat=600*t
+box(62,79,450*t,140,aqua,0.18)
+box(boundary,79,450*(1-t),140,blue,0.08)
+frame(62,79,450,140,ink,2,0.85,5)
+for(let i=0;i<52;i++){
+const col=i-13*floor(i/13)
+const row=floor(i/13)
+const px=78+34.5*col
+const py=97+34*row
+if(px<boundary){
+const dx=6*sin(2.4*i+10*t)
+const dy=7*cos(1.7*i+8*t)
+dot(min(px+dx,boundary-4),py+dy,4,aqua,0.9)
+}
+else{
+dot(px,py,4,blue,0.85)
+}
+}
+line(boundary,80,boundary,218,gold,3)
+arrow(111,250,111,222,gold,3)
+arrow(148,250,148,222,gold,3)
+mark(195,252,"ΔH",gold)
+line(512,150,548,150,muted,2)
+frame(548,104,18,93,muted,2,1,9)
+line(557,150,557,193,red,5)
+dot(557,197,10,red)
+dash(568,150,584,150,muted,1)
+mark(600,150,"Tⱼ",ink)
+meter("已吸收相变热",heat,0,"J/mol",gold)
+meter("相变熵增",heat/300,2,"J/(mol·K)",aqua)

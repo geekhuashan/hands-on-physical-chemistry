@@ -1,0 +1,26 @@
+稀罕的黑格该占多大份？
+增加白格概率
+青块和紫块的宽度分别表示白格概率p和黑格概率1−p，高度表示各自的单次信息量。白格概率从五成增到九成，紫块变高也变窄。两块面积之和表示平均信息量，从1降到约0.469比特每格。
+===画面===
+const p=0.5+0.4*t;
+const iw=-log(p)/log(2);
+const ib=-log(1-p)/log(2);
+const h=p*iw+(1-p)*ib;
+const split=80+480*p;
+const yw=245-55*iw;
+const yb=245-55*ib;
+line(65,245,580,245,muted,2);
+line(80,255,80,42,muted,2);
+dash(80,190,560,190,faint,1);
+box(80,yw,480*p,55*iw,aqua,0.35);
+box(split,yb,480*(1-p),55*ib,violet,0.35);
+frame(80,yw,480*p,55*iw,aqua,2);
+frame(split,yb,480*(1-p),55*ib,violet,2);
+dash(split,245,split,55,muted,1);
+mark(55,40,"Iᵢ",ink);
+mark(600,245,"pᵢ",ink);
+mark(80+240*p,272,"p",aqua);
+mark(split+240*(1-p),272,"1−p",violet);
+mark(54,190,"1",muted);
+meter("黑格信息",ib,3,"比特",violet);
+meter("平均信息",h,3,"比特/格",aqua);

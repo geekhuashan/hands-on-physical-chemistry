@@ -1,0 +1,73 @@
+暖风一直吹，每秒带走多少熵？
+流率0.010 kg/s
+流率0.005 kg/s
+追暖风|沿着蓝色进风追踪金色气团，电功持续加热空气，出口温升由功率和流率决定。|T_o=T_i+\frac{P}{\dot m c_p}
+切薄片|右图曲线高度等于热容流率除以绝对温度，金色竖线扫过的青色面积累计熵流增量。|d\dot S=\frac{\dot m c_p}{T}\,dT
+读收支|金点走到出口后读两表，稳态下暖风比进风每秒多带走的熵，正好等于机箱内每秒产生的熵。|\dot S_i=\dot m c_p\ln\frac{T_o}{T_i}
+假设机壳绝热、进出口同压，电功恒为100瓦，主例出风达310开尔文时，累计面积对应每秒净输出0.328瓦每开尔文的熵流率。
+电脑机箱
+熵流积分
+追踪气团
+===画面===
+const m=k===0?0.010:0.005,capacity=m*1000,inlet=300,outlet=inlet+100/capacity,u=ease(t,0,0.93);
+const temp=lerp(inlet,outlet,u),entropy=capacity*log(temp/inlet),px=74+147*u,py=128-16*sin(pi*u),warm=k===0?gold:red;
+const gx=379,gy=246,sx=9.7,sy=4100,endX=gx+(outlet-inlet)*sx,curX=gx+(temp-inlet)*sx,curY=gy-sy*capacity/temp;
+box(0,0,640,300,faint);
+line(320,27,320,273,faint,1,0.46);
+box(49,63,192,171,blue,0.13,12);
+box(57,207,176,20,muted,0.17,3);
+frame(49,63,192,171,ink,2,0.72,12);
+box(61,234,24,8,muted,0.78,2);
+box(204,234,25,8,muted,0.78,2);
+dot(69,77,3,aqua);
+line(80,77,101,77,muted,2,0.65);
+box(109,150,85,49,blue,0.28,5);
+frame(109,150,85,49,blue,1,0.85,5);
+box(128,161,46,26,gold,0.25,4);
+frame(128,161,46,26,gold,1,0.9,4);
+for(let i=0;i<6;i++){
+const fx=131+i*8;
+line(fx,154,fx,163,gold,2,0.75);
+line(fx,186,fx,194,gold,2,0.75);
+}
+line(52,218,101,218,violet,2,0.76);
+line(101,218,101,176,violet,2,0.76);
+arrow(101,176,123,176,violet,2,0.88);
+for(let i=0;i<3;i++){
+const yy=114+i*13;
+arrow(22,yy,67,yy,blue,2,0.82);
+arrow(233,yy,286,yy,warm,2,0.8);
+}
+ring(221,128,19,muted,2,0.88);
+for(let i=0;i<5;i++){
+const a=i*2*pi/5+t*(k===0?30:15);
+arc(221+5*cos(a),128+5*sin(a),8,a-0.88,a+0.87,muted,4,0.82);
+}
+dot(221,128,4,ink,0.87);
+for(let i=0;i<12;i++){
+const phase=i/12+t*(k===0?2.6:1.3),q=phase-floor(phase),dx=68+158*q,dy=128-16*sin(pi*q);
+dot(dx,dy+5*cos(i*pi),2.2,q<0.43?blue:warm,i<(k===0?12:6)?0.55:0);
+}
+dash(74,128,74,147,blue,1,0.7);
+ring(74,128,6,blue,1,0.8);
+dot(px,py,10,gold,0.22);
+dot(px,py,5,gold);
+for(let i=0;i<4;i++){
+const yy=gy-40*(i+1);
+line(gx,yy,602,yy,faint,1,0.43);
+}
+arrow(gx,gy,610,gy,muted,1.5);
+arrow(gx,gy,gx,51,muted,1.5);
+mark(609,268,"T",ink);
+mark(360,53,"f",ink);
+for(let i=0;i<44;i++){
+const a=lerp(inlet,outlet,i/44),b=lerp(inlet,outlet,(i+1)/44),x=gx+(a-inlet)*sx,y=gy-sy*capacity/a,w=max(0,min(temp,b)-a)*sx;
+box(x,y,w+0.001,gy-y,aqua,w>0?0.29:0);
+line(x,y,gx+(b-inlet)*sx,gy-sy*capacity/b,blue,2,0.9);
+}
+dash(endX,gy,endX,gy-sy*capacity/outlet,warm,1,0.75);
+line(curX,gy,curX,curY,gold,2,0.9);
+ring(gx,gy-sy*capacity/inlet,4,blue,1.5,0.9);
+dot(curX,curY,5,gold);
+meter("气团温度",temp,1,"K",blue);
+meter("累计熵流",entropy,3,"W/K",blue);

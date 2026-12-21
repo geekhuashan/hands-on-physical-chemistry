@@ -1,0 +1,29 @@
+波峰挨近些，光子能量怎么变？
+缩短波长
+蓝线的相邻波峰越近，同样一段距离就容得下更多波。光速固定，波长从5微米缩到4微米，νᵢ就从60太赫兹升到75太赫兹。右边金箭头指着一次跃迁释放的Eᵢ，频率乘上固定的h，能量也增加四分之一。
+===画面===
+const wavelength=lerp(5,4,t)
+const frequency=300/wavelength
+const energy=6.626e-34*frequency*1e12
+const top=220-1.38*frequency
+const period=56*wavelength/5
+dash(39,138,402,138,faint,1)
+for(let i=0;i<82;i++){
+const a=i*4.3
+const b=(i+1)*4.3
+line(42+a,138-22*cos(2*pi*a/period),42+b,138-22*cos(2*pi*b/period),blue,2.5)
+}
+dash(42,113,42,88,muted,1)
+dash(42+period,113,42+period,88,muted,1)
+line(42,92,42+period,92,blue,2)
+mark(221,81,"νᵢ",ink)
+arrow(428,138,405,138,muted,2)
+line(456,top,553,top,blue,3)
+line(456,220,553,220,ink,3)
+dot(471,top-7,5,blue)
+arrow(509,top+5,509,215,gold,3)
+dash(550,top,567,top,muted,1)
+dash(550,220,567,220,muted,1)
+mark(588,(top+220)/2,"Eᵢ",ink)
+meter("频率",frequency,1,"THz",blue)
+meter("光子能量",energy*1e21,1,"zJ",gold)

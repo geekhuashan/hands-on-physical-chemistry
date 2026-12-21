@@ -1,0 +1,34 @@
+多三欧姆，要走几格？
+移动换算游标
+这把双面尺按20℃和40℃的标定画成示意。左端对齐t₁和R₁。琥珀游标每跨一格，上沿的R就多1欧姆，下沿的t就多2.5℃。走完三格时，同一段长上面读出3欧姆，下面读出7.5℃。乘上a，两边就对上了。
+===画面===
+const t1 = 20
+const a = (108 - 100) / (40 - 20)
+const deltaR = 3 * t
+const deltaT = deltaR / a
+const left = 88
+const x = left + 58 * deltaR
+box(left,94,464,110,faint,0.5,4)
+frame(left,94,464,110,muted,2,1,4)
+line(left,149,552,149,muted,1)
+for(let i=0;i<9;i++){
+const tick = left + 58 * i
+line(tick,95,tick,116,blue,2)
+line(tick,182,tick,203,aqua,2)
+dash(tick,120,tick,178,muted,1,0.45)
+}
+line(left,127,x,127,blue,4)
+line(left,171,x,171,aqua,4)
+dash(left,79,left,220,muted,1.5)
+frame(x-9,77,18,144,gold,3,1,3)
+line(x,83,x,215,gold,2)
+dot(x,127,5,gold)
+dot(x,171,5,gold)
+mark(left,56,"R₁",ink)
+mark(left,245,"t₁",ink)
+mark(x+29,77,"R",ink)
+mark(x+29,221,"t",ink)
+mark(552,56,"R₂",ink)
+mark(552,245,"t₂",ink)
+meter("超出电阻",deltaR,2,"Ω",blue)
+meter("超出温度",deltaT,2,"℃",blue)

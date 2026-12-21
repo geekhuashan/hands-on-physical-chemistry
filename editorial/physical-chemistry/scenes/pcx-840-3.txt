@@ -1,0 +1,32 @@
+平方后，多出的两项去哪了？
+增加共同滑速
+紫箭头表示两珠共有的滑行速度。相对质心，蓝珠向右0.20米每秒，青珠向左0.80米每秒。两珠动能展开后，交叉项的系数分别为0.080×0.20和−0.020×0.80，恰好抵消。
+===画面===
+const u=0.10+0.20*t;
+const scale=260;
+const v1=u+0.20;
+const v2=u-0.80;
+const total=0.5*0.100*u*u+0.5*0.016;
+dash(248,55,248,255,faint,1);
+line(248,85,248,225,muted,5);
+dot(248,85,16,blue);
+dot(248,225,10,aqua);
+line(240,113,256,113,gold,3);
+line(248,105,248,121,gold,3);
+arrow(248,85,248+scale*v1,85,blue,4);
+arrow(248,225,248+scale*v2,225,aqua,4);
+arrow(248,48,248+scale*u,48,violet,3);
+arrow(248+scale*u,48,248+scale*v1,48,gold,3);
+dash(248+scale*v1,48,248+scale*v1,85,faint,1);
+arrow(248,262,248+scale*u,262,violet,3);
+arrow(248+scale*u,262,248+scale*v2,262,gold,3);
+dash(248+scale*v2,225,248+scale*v2,262,faint,1);
+arrow(360,155,360+scale*u,155,violet,3);
+line(360,145,360,165,muted,2);
+mark(248+scale*v1+26,85,"v₁",blue);
+mark(248+scale*v2-24,225,"v₂",aqua);
+mark(360+scale*u/2,125,"Ṙ",violet);
+mark(410,48,"+",gold);
+mark(355,262,"−",gold);
+meter("共同动能",0.5*0.100*u*u,5,"焦耳",violet);
+meter("总动能",total,5,"焦耳",gold);

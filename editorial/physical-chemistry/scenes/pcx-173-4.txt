@@ -1,0 +1,32 @@
+起点左移，终点怎么没动？
+调低参考值
+同一杯糖水的质量摩尔浓度固定。参考值减半时，金点向左移约一点七二千焦每摩尔，浓度与参考值之比翻倍，青箭头所示的负修正恰好缩短同样多，终点仍是原来的化学势。
+===画面===
+const reference=1-0.5*t
+const rt=8.314*298.15/1000
+const shift=rt*log(0.997*reference)
+const correction=rt*log(0.00100/reference)
+const origin=552
+const scale=26
+const start=origin+scale*shift
+const end=origin+scale*(shift+correction)
+line(67,155,585,155,muted,2)
+dash(origin,77,origin,215,muted,1)
+dash(end,105,end,215,muted,1)
+dash(start,112,start,191,gold,1)
+line(start,112,origin,112,red,2)
+if(-shift*scale>9){
+arrow(origin,112,start,112,red,3)
+}
+ring(origin,155,7,blue,2)
+dot(start,155,4.5,gold)
+dot(end,155,6,ink)
+arrow(start,191,end,191,aqua,4)
+line(start,191,start,221,gold,1)
+mark(start-13,244,"μᵇ°",gold)
+mark(origin,55,"μᶜ°",blue)
+mark(end,244,"μ_B",ink)
+mark((start+end)/2,226,"Δμ",aqua)
+mark(607,155,"μ",muted)
+meter("起点修正",shift,3,"kJ/mol",gold)
+meter("浓度修正",correction,3,"kJ/mol",aqua)

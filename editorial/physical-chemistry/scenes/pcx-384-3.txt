@@ -1,0 +1,29 @@
+三项余额怎样一起变？
+增加反应进度
+金色钾离子始终留着，对应λ_Kn₀。每沉下一对银和氯，蓝色氯便少一份，青色硝酸根多一份，对应n₀−x和x。圆点只示意份额，加银从0.100增到0.900毫摩尔，κV从0.1493降至0.1455，因为替进来的系数较小。
+===画面===
+const x=0.000100+0.000800*t;
+const Y=73.5*0.00100+76.3*(0.00100-x)+71.5*x;
+box(60,65,520,175,aqua,0.05,6)
+line(60,45,60,245,ink,3)
+line(60,245,580,245,ink,3)
+line(580,245,580,45,ink,3)
+line(60,65,580,65,aqua,2)
+for(let i=0;i<10;i++){
+const px=95+50*i;
+const f=clip(10000*x-i);
+dot(px,97,7,gold)
+dot(px,145,7,blue,1-f)
+dot(px,185,7,aqua,f)
+dot(px-5,227,6,blue,f)
+dot(px+5,227,6,violet,f)
+ring(px,227,11,muted,1,f)
+}
+arrow(78,147,78,176,muted,2)
+mark(115,30,"K⁺",gold)
+mark(255,30,"Cl⁻",blue)
+mark(405,30,"NO₃",aqua)
+mark(160,275,"n₀",gold)
+mark(475,275,"x",aqua)
+meter("累计加银",1000*x,3,"mmol",violet)
+meter("体积乘积",Y,4,"S·cm²",blue)

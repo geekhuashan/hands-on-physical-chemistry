@@ -1,0 +1,38 @@
+斜着的金线怎么量？
+转动青箭头
+金箭头从青箭头尖端指向蓝箭头尖端。青箭头在灰线上的投影向右为正、向左为负，蓝箭长度减去这段有向投影，就是下方蓝段的长度。再把蓝段和青色竖段的长度各自平方相加，开平方就得到相对速率。
+===画面===
+const angle = pi*t
+const originX = 280
+const originY = 211
+const ax = 520
+const bx = originX+160*cos(angle)
+const by = originY-160*sin(angle)
+const relativeSquared = 600*600+400*400-2*600*400*cos(angle)
+dash(65,originY,576,originY,muted,1,0.55)
+dash(originX,45,originX,238,muted,1,0.36)
+if(by<originY-11){
+line(bx+11,originY,bx+11,originY-11,muted,1,0.75)
+line(bx,originY-11,bx+11,originY-11,muted,1,0.75)
+}
+if(by<originY-3){
+dash(bx,by,bx,originY,aqua,3,0.72)
+}
+line(bx,239,ax,239,blue,3,0.8)
+line(bx,232,bx,246,blue,2)
+line(ax,232,ax,246,blue,2)
+if(t>0.02){
+arc(originX,originY,35,-angle,0,violet,2)
+}
+arrow(originX,originY,ax,originY,blue,4)
+arrow(originX,originY,bx,by,aqua,4)
+dot(originX,originY,4,ink)
+dot(ax,originY,5,blue)
+dot(bx,by,5,aqua)
+arrow(bx,by,ax,originY,gold,4)
+mark(ax+23,originY-23,"A",blue)
+mark(bx,by-23,"B",aqua)
+mark(originX+62*cos(angle/2),originY-62*sin(angle/2)-25,"θ",violet)
+mark((bx+ax)/2+12*sin(angle),(by+originY)/2-27,"vᵣ",gold)
+meter("夹角",180*t,0,"°",violet)
+meter("速率平方",relativeSquared,0,"m²/s²",gold)

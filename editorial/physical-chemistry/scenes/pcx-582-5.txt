@@ -1,0 +1,35 @@
+时间片变薄，为什么更准？
+缩短起始时间片
+紫线按正文快出口的一级反应精确解绘制，金色斜线连接起点和稍后一点。横向虚线是Δt，竖向虚线是Δc。把时间片从0.80缩到0.05秒，金线就贴近红色起点切线，平均斜率趋近一进两出给出的负2。
+===画面===
+const dt=0.80-0.75*t;
+const ls=(-4.2+sqrt(16.04))/2;
+const lf=(-4.2-sqrt(16.04))/2;
+const b=(-2-ls)/(lf-ls);
+const c=(1-b)*exp(ls*dt)+b*exp(lf*dt);
+const slope=(c-1)/dt;
+const x=80+400*dt;
+const y=235-170*c;
+arrow(65,235,586,235,muted,2);
+arrow(80,250,80,35,muted,2);
+dash(80,65,560,65,faint,1);
+dash(480,65,480,235,faint,1);
+for(let i=0;i<60;i++){
+const u=1.2*i/60;
+const v=1.2*(i+1)/60;
+const cu=(1-b)*exp(ls*u)+b*exp(lf*u);
+const cv=(1-b)*exp(ls*v)+b*exp(lf*v);
+line(80+400*u,235-170*cu,80+400*v,235-170*cv,violet,3);
+}
+line(80,65,220,184,red,2);
+dash(80,65,x,65,muted,2);
+dash(x,65,x,y,muted,2);
+line(80,65,x,y,gold,4);
+dot(80,65,5,violet);
+dot(x,y,6,gold);
+mark(47,39,"cI",violet);
+mark(592,264,"t",muted);
+mark(80+200*dt,43,"Δt",ink);
+mark(x+31,(65+y)/2,"Δc",ink);
+meter("时间片",dt,2,"s",gold);
+meter("平均斜率",slope,2,"mmol L⁻¹ s⁻¹",violet);

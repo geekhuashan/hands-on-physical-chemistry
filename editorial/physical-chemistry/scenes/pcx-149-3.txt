@@ -1,0 +1,33 @@
+两种加料的贡献怎么合？
+加厚取料片
+示意中，蓝框每格是0.01 mol的水，金框每格是0.005 mol的溶质。各取一格时，局部斜率μᵢ乘上各自的dnᵢ，得到−1和＋0.25 J。红箭头向左，蓝箭头接着向右，起点到终点的净变化是−0.75 J。
+===画面===
+const fraction=0.25+0.75*t
+const cut=80*fraction
+const loss=-2*fraction
+const gain=0.5*fraction
+const origin=535
+const turn=origin+145*loss
+const end=turn+145*gain
+box(88,65,80,70,blue,0.13)
+box(168,65,80,70,gold,0.17)
+box(88,135-cut*0.875,80,cut*0.875,blue,0.43)
+box(168,135-cut*0.875,80,cut*0.875,gold,0.59)
+frame(88,65,160,70,ink,2,1,4)
+line(168,65,168,135,ink,2)
+dash(88,100,248,100,ink,1,0.55)
+line(88,135-cut*0.875,248,135-cut*0.875,ink,2)
+mark(168,41,"dnᵢ",ink)
+line(248,135,271,135,ink,2)
+line(271,135,271,148,ink,2)
+line(271,148,origin,148,ink,2)
+arrow(origin,148,origin,169,ink,2)
+arrow(origin,179,turn,179,red,4)
+line(turn,179,turn,215,muted,1)
+arrow(turn,215,end,215,blue,4)
+dash(end,222,end,260,muted,1)
+dash(origin,187,origin,260,muted,1)
+arrow(origin,260,end,260,violet,3)
+mark((origin+end)/2,235,"dG",ink)
+meter("水的贡献",loss,2,"J",red)
+meter("溶质贡献",gain,2,"J",blue)

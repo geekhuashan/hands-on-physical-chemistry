@@ -1,0 +1,34 @@
+压到一半，浓度项涨多少？
+压缩液室
+温度为298开尔文，电势不变。蓝线标出液室宽度，活塞把宽度压到一半时，液室体积也减半。蓝点数固定，钠浓度从1升到2毫摩尔每升，浓度项增加约1.72千焦每摩尔。
+===画面===
+const T=298
+const c=1+t
+const w=360/c
+const left=83
+const right=left+w
+const change=8.314*T*log(c)/1000
+dash(left,79,443,79,muted,1.5,0.65)
+dash(443,79,443,207,muted,1.5,0.65)
+box(left,81,w,124,aqua,0.13)
+line(left,78,464,78,ink,2)
+line(left,208,464,208,ink,2)
+line(left,78,left,208,ink,3)
+box(right,83,12,120,gold,0.9,3)
+line(right+12,143,531,143,muted,7)
+box(526,121,19,44,gold,0.85,4)
+arrow(581,99,493,99,gold,2.5)
+for(let i=0;i<24;i++){
+const col=i-8*floor(i/8)
+const row=floor(i/8)
+const x=left+w*(col+0.55+0.13*(row-1))/8
+const y=106+36*row+3*sin(i*2.4)
+dot(x,y,5,blue,0.9)
+}
+line(left,235,right,235,blue,2)
+line(left,230,left,240,blue,2)
+line(right,230,right,240,blue,2)
+mark(left+w/2,259,"宽度",blue)
+mark(478,258,"φᵢ",muted)
+meter("钠浓度",c,2,"mmol/L",blue)
+meter("浓度项增量",change,2,"kJ/mol",aqua)

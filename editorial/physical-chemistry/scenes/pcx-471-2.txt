@@ -1,0 +1,35 @@
+过电势每调负一格，速率乘几倍？
+平移等宽电势窗
+两条竖虚线相隔约39.4毫伏，往右表示η更负。采用文末第一块金属的数据，向右跨一格，指数就增加约0.77，所以右端金点的产氢速率始终是左端蓝点的约2.15倍。
+===画面===
+const span=0.1183
+const slope=0.50*96485/(8.314*298)
+const base=0.0001*0.10*0.20
+const left=2*t/3
+const right=left+1/3
+const rLeft=base*exp(slope*span*left)
+const rRight=base*exp(slope*span*right)
+const xLeft=92+454*left
+const xRight=92+454*right
+const yLeft=240-8600000*rLeft
+const yRight=240-8600000*rRight
+arrow(92,240,92,37,muted,2)
+arrow(92,240,576,240,muted,2)
+dash(92,yLeft,xLeft,yLeft,muted,1,0.55)
+dash(92,yRight,xRight,yRight,muted,1,0.65)
+dash(xLeft,240,xLeft,yLeft,muted,2)
+dash(xRight,240,xRight,yRight,muted,2)
+for(let i=0;i<64;i++){
+const u=i/64
+const v=(i+1)/64
+line(92+454*u,240-8600000*base*exp(slope*span*u),92+454*v,240-8600000*base*exp(slope*span*v),u<left?blue:(u>right?blue:gold),3)
+}
+line(xLeft,254,xRight,254,muted,2)
+line(xLeft,249,xLeft,259,muted,2)
+line(xRight,249,xRight,259,muted,2)
+dot(xLeft,yLeft,5,blue)
+dot(xRight,yRight,6,gold)
+mark(50,47,"r_H",ink)
+mark(594,240,"−η",ink)
+meter("右端过电势",-1000*span*right,1,"mV",gold)
+meter("右端速率",1000000*rRight,2,"μmol/(m²·s)",blue)

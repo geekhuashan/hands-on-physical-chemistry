@@ -1,0 +1,31 @@
+一秒能数到几个波峰？
+缩短波长
+蓝色波形随波长缩短而在水平方向压缩，蓝尺标出相邻两峰的间距λ。一秒内光走过的路程由光速决定，这段路能排下多少个波长，固定位置每秒就经过多少个波峰，这个数就是频率ν。
+===画面===
+const lam=600-150*t;
+const gap=lam*0.24;
+const freq=3.00e8/(lam*1e-9);
+const shift=gap*t;
+const crest=75+shift;
+line(45,155,595,155,faint,1);
+for(let i=0;i<96;i++){
+const x=45+550*i/96;
+const xx=45+550*(i+1)/96;
+const y=155-39*cos(2*pi*(x-crest)/gap);
+const yy=155-39*cos(2*pi*(xx-crest)/gap);
+line(x,y,xx,yy,blue,3);
+}
+line(crest,207,crest+gap,207,blue,2);
+line(crest,200,crest,214,blue,2);
+line(crest+gap,200,crest+gap,214,blue,2);
+mark(crest+gap/2,239,"λ",blue);
+dash(crest,120,crest,192,muted,1);
+dash(crest+gap,120,crest+gap,192,muted,1);
+arrow(65,65,575,65,ink,2);
+line(65,56,65,74,ink,2);
+mark(320,38,"cΔt",ink);
+line(560,101,560,190,violet,3);
+mark(585,220,"ν",violet);
+dot(560,155-39*cos(2*pi*(560-crest)/gap),5,gold);
+meter("波长",lam,0,"nm",blue)
+meter("频率",freq/1e14,2,"10¹⁴ Hz",violet)

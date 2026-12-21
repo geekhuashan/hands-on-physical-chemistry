@@ -1,0 +1,75 @@
+孔越细，一秒内湿痕走得越远吗？
+半径10微米
+半径20微米
+水进细孔|看左侧水盘接通水平孔道，青色湿痕向右推进，切换半径后比较同一时刻的位置。|\Delta p=2\gamma/r
+越走越慢|金色弯月面持续右移，水柱越长推进越慢，把毛细压代入流速式便看见半径的作用。|\frac{dx}{dt}=\frac{r\gamma}{4\eta x}
+累出长度|右侧金点沿斜线向右上走，青色面积累成长度平方的一半，一秒时再比较左侧湿痕。|\frac{x^2}{2}=\frac{r\gamma}{4\eta}t
+示意将水平圆孔横向放大，假设水完全润湿且忽略初始惯性，水的黏度取0.001帕秒，10微米孔一秒约走19毫米。
+水平孔道剖面
+长度累积面积
+让水沿孔前进
+===画面===
+const u=t,r=k===0?10:20,h=k===0?14:24;
+const xmm=sqrt(r*36*u),area=xmm*xmm/2,front=70+7*xmm;
+const gx=376+7*xmm,gy=254-7*xmm;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.08,16);
+frame(26,98,42,142,muted,2,1,5);
+box(28,151,38,87,blue,0.32,3);
+line(29,151,64,151,aqua,2);
+box(65,150-h-7,219,2*h+14,muted,0.22,5);
+box(65,150-h,219,2*h,ink,0.04);
+line(65,150-h-6,284,150-h-6,ink,2,0.8);
+line(65,150+h+6,284,150+h+6,ink,2,0.8);
+line(65,150-h,284,150-h,muted,2);
+line(65,150+h,284,150+h,muted,2);
+dash(70,111,70,207,muted,1,0.5);
+for(let i=0;i<7;i++){
+const sx=70+35*i;
+line(sx,192,sx,198,muted,1,0.7);
+}
+if(u>0){
+for(let i=0;i<24;i++){
+const z=-1+(i+0.5)/12,yy=150+h*z,edge=front-min(7,7*xmm)*sqrt(max(0,1-z*z));
+box(66,yy-h/24,max(0.1,edge-66),h/12+0.2,blue,0.62);
+}
+}
+for(let i=0;i<24;i++){
+const za=-1+i/12,zb=-1+(i+1)/12,bend=min(7,7*xmm);
+line(front-bend*sqrt(max(0,1-za*za)),150+h*za,front-bend*sqrt(max(0,1-zb*zb)),150+h*zb,gold,2);
+}
+ring(70,150,3,ink,1,0.7);
+if(xmm>3){
+for(let i=0;i<3;i++){
+const z=(i-1)*0.56,ax=78+(front-88)*0.43,alen=min(27,(front-78)*0.35)*(1-z*z);
+arrow(ax,150+h*z,ax+alen,150+h*z,aqua,2,0.9);
+}
+}
+dash(front,150+h+9,front,220,gold,1,0.8);
+line(70,219,front,219,gold,2);
+dot(front,219,3,gold);
+mark(270,219,"x",ink);
+for(let i=0;i<5;i++){
+const p=42*i;
+line(376+p,44,376+p,254,faint,1,0.6);
+line(376,254-p,586,254-p,faint,1,0.6);
+}
+arrow(376,254,603,254,muted,2);
+arrow(376,254,376,31,muted,2);
+mark(606,275,"x",ink);
+mark(361,34,"x",ink);
+for(let i=0;i<48;i++){
+const a=xmm*i/48,b=xmm*(i+1)/48;
+box(376+7*a,254-7*a,max(0.1,7*(b-a)),max(0.1,7*a),aqua,0.23);
+}
+line(376,254,586,44,blue,2,0.8);
+const dx=min(1.1,xmm),px=376+7*(xmm-dx),py=254-7*(xmm-dx);
+box(px,gy,max(0.1,7*dx),max(0.1,254-gy),gold,0.32);
+line(px,py,gx,gy,gold,4);
+dash(gx,gy,gx,254,gold,1,0.9);
+dash(376,gy,gx,gy,gold,1,0.7);
+dot(376,254,3,ink);
+dot(gx,gy,5,gold);
+ring(gx,gy,9,gold,1,0.5);
+meter("湿痕长度",xmm,1,"mm",blue);
+meter("累积面积",area,1,"mm²",aqua);

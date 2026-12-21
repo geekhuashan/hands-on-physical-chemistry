@@ -1,0 +1,31 @@
+一圈后，产生的熵去了哪？
+增加输入电功
+左侧青箭头是流入的 Qc/Tc，箱内紫箭头是产生的 Sᵢ，右侧红箭头是流出的 Qh/Th。三支箭头用同一长度尺度。电功从60增到100焦耳时，青箭头不动，红箭头多出的长度恰好等于紫箭头的增量。
+===画面===
+const W = 60+40*t
+const sc = 300/270
+const sh = (300+W)/300
+const si = sh-sc
+const scale = 138
+frame(233,56,178,184,muted,2,1,13)
+box(242,66,160,164,faint,0.35,8)
+line(234,244,234,258,muted,3)
+line(410,244,410,258,muted,3)
+line(253,227,390,227,muted,2)
+line(252,172,252,209,muted,3)
+arc(266,209,14,pi/2,pi,blue,3)
+line(266,223,381,223,blue,3)
+arc(381,213,10,0,pi/2,blue,3)
+line(391,186,391,213,blue,3)
+oval(369,222,14,9,ink)
+arrow(228-scale*sc,144,228,144,aqua,7)
+arrow(416,144,416+scale*sh,144,red,7)
+arrow(322,145+scale*si,322,145,violet,5)
+dash(235,144,408,144,muted,1)
+mark(152,107,"Q꜀",aqua)
+mark(151,180,"T꜀",aqua)
+mark(508,107,"Qₕ",red)
+mark(508,180,"Tₕ",red)
+mark(352,188,"Sᵢ",violet)
+meter("流出熵",sh,3,"J/K",red)
+meter("产生熵",si,3,"J/K",violet)

@@ -1,0 +1,34 @@
+多出的质量从哪里进来？
+增加燃烧份量
+左盘是蓝色的蜡和青绿色的氧气，右盘是金色的二氧化碳和紫色的水，块宽与质量成正比。耗蜡达0.352克时，两盘均为1.568克，其中1.216克来自氧气。耗蜡减半时，两盘质量也减半。
+===画面===
+const s=0.5+0.5*t;
+const w=140*0.352*s;
+const o=140*1.216*s;
+const c=140*1.100*s;
+const h=140*0.468*s;
+const total=w+o;
+const left=174-total/2;
+const right=466-total/2;
+line(320,96,320,258,ink,5);
+line(285,270,355,270,ink,5);
+line(285,270,320,235,ink,3);
+line(355,270,320,235,ink,3);
+line(68,98,572,98,ink,4);
+ring(320,98,9,gold,3);
+line(61,224,174,98,muted,2);
+line(287,224,174,98,muted,2);
+line(353,224,466,98,muted,2);
+line(579,224,466,98,muted,2);
+box(left,166,w,57,blue,0.85,2);
+box(left+w,166,o,57,aqua,0.85,2);
+box(right,166,c,57,gold,0.85,2);
+box(right+c,166,h,57,violet,0.85,2);
+line(58,225,290,225,ink,4);
+line(350,225,582,225,ink,4);
+mark(left+w/2,253,"蜡",blue);
+mark(left+w+o/2,253,"O₂",aqua);
+mark(right+c/2,253,"CO₂",gold);
+mark(right+c+h/2,253,"H₂O",violet);
+meter("进入总质量",1.568*s,3,"g",blue);
+meter("产物总质量",1.568*s,3,"g",gold);

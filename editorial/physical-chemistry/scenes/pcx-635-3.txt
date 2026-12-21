@@ -1,0 +1,35 @@
+进出一样快，还能多存吗？
+延长中层寿命
+蓝箭头送入多少，紫箭头就漏回多少，稳态时两边每秒一样多。示意矩形用高度表示这个共同流量，宽度表示寿命 τ。寿命从3毫秒拉到6毫秒，矩形虽然变矮，面积仍从37.5个增到约54.55个，这就是乘上 τ 得到的 N₁。
+===画面===
+const tau = 0.003+0.003*t
+const flow = 200*100/(1+200*tau)
+const n = flow*tau
+const w = 53000*tau
+const h = 0.011*flow
+const left = 320-w/2
+const right = 320+w/2
+const base = 222
+const top = base-h
+const mid = base-h/2
+const reach = 0.0075*flow
+oval(320,234,177,8,faint)
+box(left,top,w,h,aqua,0.22)
+for(let i=1;i<12;i++){
+line(left+i*w/12,top,left+i*w/12,base,aqua,1,0.39)
+}
+for(let i=1;i<5;i++){
+line(left,top+i*h/5,right,top+i*h/5,aqua,1,0.39)
+}
+frame(left,top,w,h,aqua,2)
+arrow(left-reach-9,mid,left-9,mid,blue,4)
+arrow(right+9,mid,right+9+reach,mid,violet,4)
+mark(left-reach/2-9,mid-25,"WN₀",blue)
+mark(right+reach/2+9,mid-25,"N₁/τ",violet)
+mark(320,top-23,"N₁",ink)
+line(left,251,right,251,gold,2)
+line(left,245,left,257,gold,2)
+line(right,245,right,257,gold,2)
+mark(320,275,"τ",ink)
+meter("共同流量",flow,0,"个/秒",blue)
+meter("中层人数",n,2,"个",aqua)

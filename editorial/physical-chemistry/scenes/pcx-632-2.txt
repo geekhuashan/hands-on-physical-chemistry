@@ -1,0 +1,33 @@
+光调亮后，两边各快多少？
+将入射光强逐步加倍
+蓝点在低能级，青点在高能级。每点示意每立方米 10¹⁸ 个粒子。入射光强逐步加倍时，每点旁的箭头随 Bρ 变长、变粗，两个 Bρ 都从每秒 4 增至 8。点数仍是二和三，所以吸收与受激添光的总速率也各自加倍。
+===画面===
+const rate=4*(1+t)
+const depth=0.32+0.36*t
+const stroke=2+0.55*rate
+const travel=10*rate
+frame(107,52,497,197,muted,1.5,16)
+line(108,150,603,150,gold,26,depth*0.24)
+line(33,150,600,150,gold,5,depth)
+arrow(36,150,36+7.25*rate,150,gold,3+3*t)
+line(146,97,283,97,blue,2,0.65)
+line(146,203,283,203,blue,2,0.65)
+line(324,97,570,97,aqua,2,0.65)
+line(324,203,570,203,aqua,2,0.65)
+dash(304,71,304,226,muted,1,0.6)
+for(let i=0;i<2;i++){
+const x=173+79*i
+arrow(x,189,x,189-travel,blue,stroke,depth)
+dot(x,203,8,blue)
+}
+for(let i=0;i<3;i++){
+const x=352+95*i
+arrow(x,111,x,111+travel,aqua,stroke,depth)
+dot(x,97,8,aqua)
+line(x+10,156,x+10+2.375*rate,156,aqua,1+3*t,depth)
+}
+mark(61,111,"ρ",gold)
+mark(214,274,"N₁",blue)
+mark(447,274,"N₂",aqua)
+meter("吸收速率",2*rate,1,"×10¹⁸ m⁻³ s⁻¹",blue)
+meter("受激添光",3*rate,1,"×10¹⁸ m⁻³ s⁻¹",aqua)

@@ -1,0 +1,78 @@
+饭盒先烫再降温，熵会多一份吗？
+直达330 K
+绕经360 K
+饭盒变温|看左侧水浴中的密封饭盒随滑条变暖，绕路时先升温再放热，两条路线都停在同一终温。|Q=C(T-300)
+窄条记账|右侧亮点沿青色曲线移动，金色窄条把每小段升温换成面积，降温时沿原曲线退回。|\mathrm dS=\frac{C}{T}\mathrm dT
+折返抵消|看红色区域在折返时逐渐退去，多走的面积随降温扣回，最终青色面积给出相同熵差。|\Delta S=100\ln(330/300)\approx9.53\,\mathrm{J/K}
+假设密封硬盒总热容恒为100 J/K，盒内均温示意随读数变色，右图沿可逆计算路线积分，终点330 K对应9.53 J/K。
+水浴里的饭盒
+可逆积分面积
+推动冷热历程
+===画面===
+const u=ease(t,0,0.9), p=ease(t,0,0.54), q=ease(t,0.54,0.9);
+const T=k===0?300+30*u:300+60*p-30*q;
+const S=100*log(T/300), bath=k===0?330:(t<0.54?360:330);
+const warm=(T-300)/60, falling=k===1&&t>=0.54, peak=k===0?330:360;
+const gx=374, gy=258, sx=3.4, sy=510;
+const xp=gx+(T-300)*sx, yp=gy-sy*100/T;
+frame(28,76,254,191,muted,3,1,16);
+box(32,115,246,147,blue,0.13,10);
+line(33,115,277,115,aqua,2,0.8);
+for(let i=0;i<8;i++){
+const wx=39+i*31;
+arc(wx,112,10,0.2,2.7,aqua,1,0.45);
+}
+box(70,133,171,103,ink,0.12,13);
+box(77,142,157,85,blue,0.55,8);
+box(77,142,157,85,gold,0.65*warm,8);
+frame(70,133,171,103,ink,3,1,13);
+box(65,126,181,17,muted,1,5);
+line(83,130,228,130,ink,2,0.75);
+box(137,118,38,8,ink,0.85,3);
+for(let i=0;i<12;i++){
+const px=92+(i%4)*37, py=161+floor(i/4)*25;
+dot(px+2*sin(6*pi*u+i),py+2*cos(6*pi*u+i),4,aqua,0.85);
+}
+frame(43,34,17,197,ink,2,1,8);
+dot(51.5,232,12,ink,0.85);
+box(48,54+146*(1-warm),7,225-(54+146*(1-warm)),gold,1,3);
+dot(51.5,232,8,gold);
+for(let i=0;i<7;i++){
+const yy=200-i*24;
+line(61,yy,68,yy,muted,1);
+}
+line(156,126,156,94,muted,2);
+dot(156,94,5,gold);
+const flux=abs(bath-T)/60, pulse=0.55+0.45*sin(12*pi*t)*sin(12*pi*t);
+if(falling&&flux>0){
+arrow(102,241,102,256,red,3,0.2+0.8*flux*pulse);
+arrow(209,241,209,256,red,3,0.2+0.8*flux*pulse);
+}else if(flux>0){
+arrow(102,256,102,241,gold,3,0.2+0.8*flux*pulse);
+arrow(209,256,209,241,gold,3,0.2+0.8*flux*pulse);
+}
+line(gx,gy,610,gy,muted,2);
+line(gx,gy,gx,44,muted,2);
+mark(609,279,"T",ink);
+mark(391,33,"C/T",ink);
+for(let i=0;i<60;i++){
+const a=300+i, b=a+1, xa=gx+(a-300)*sx, xb=xa+sx;
+const ya=gy-sy*100/a, yb=gy-sy*100/b;
+if(a<T){
+box(xa,gy-sy*100/(a+0.5),sx+0.2,sy*100/(a+0.5),aqua,0.22);
+}
+if(falling&&a>=330&&a<T){
+box(xa,gy-sy*100/(a+0.5),sx+0.2,sy*100/(a+0.5),red,0.25*(1-q));
+}
+line(xa,ya,xb,yb,aqua,3);
+}
+dash(gx+102,gy,gx+102,gy-sy*100/330,muted,1,0.7);
+dash(gx+204,gy,gx+204,gy-sy*100/360,muted,1,0.7);
+box(max(gx,xp-3),yp,min(6,xp-gx+0.1),gy-yp,gold,0.65);
+dash(gx,yp,xp,yp,gold,1,0.55);
+line(xp,gy,xp,yp,gold,2,0.8);
+dot(gx,gy-sy/3,4,ink);
+ring(gx+102,gy-sy*100/330,6,ink,2);
+dot(xp,yp,6,gold);
+meter("盒温",T,1,"K",gold);
+meter("盒熵差",S,2,"J/K",aqua);

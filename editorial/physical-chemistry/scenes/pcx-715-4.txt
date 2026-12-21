@@ -1,0 +1,41 @@
+金点过峰后为何往下走？
+增加甲分压
+灰虚线标出峰顶x＝2，金点越过峰顶后速率比开始下降。短线两端随滑块推进逐渐靠拢，斜率表示两端之间的平均变化率。短线跨过峰顶时，它与金点处的切线斜率可能异号。
+===画面===
+const x = 1 + 7*t
+const h = 0.72 - 0.34*t
+const v = x/pow(2+x,2)
+const lo = x-h
+const hi = x+h
+const ox = 65
+const oy = 249
+const sx = 59
+const sy = 1410
+const lx = ox+sx*lo
+const rx = ox+sx*hi
+const ly = oy-sy*lo/pow(2+lo,2)
+const ry = oy-sy*hi/pow(2+hi,2)
+const px = ox+sx*x
+const py = oy-sy*v
+const peakY = oy-sy/8
+arrow(ox,oy,604,oy,muted,2)
+arrow(ox,oy,ox,48,muted,2)
+dash(ox,peakY,ox+2*sx,peakY,muted,1)
+dash(ox+2*sx,peakY,ox+2*sx,oy,muted,1)
+for(let i=0;i<90;i++){
+const u = i/10
+const q = (i+1)/10
+line(ox+sx*u,oy-sy*u/pow(2+u,2),ox+sx*q,oy-sy*q/pow(2+q,2),blue,2)
+}
+dash(lx,ly,rx,ly,muted,1)
+line(rx,ly,rx,ry,ry>ly?red:aqua,2)
+line(lx,ly,rx,ry,ry>ly?red:aqua,3)
+dot(lx,ly,3,ink)
+dot(rx,ry,3,ink)
+dot(px,py,6,gold)
+mark(65,28,"r/k",ink)
+mark(ox+2*sx,273,"2",muted)
+mark(ox+8*sx,273,"8",muted)
+mark(608,272,"x",ink)
+meter("甲权重",x,2,"无量纲",blue)
+meter("速率比",v,3,"无量纲",gold)

@@ -1,0 +1,32 @@
+两股流怎么合成颜色变化？
+推进反应时间
+示意中，红箭头带走左槽的A，对应−k_fc_A，青箭头把B转回A，对应+k_rc_B。从8走到7时，红箭头缩短，青箭头变长。两股流都在继续，A每秒只减少它们相差的那一截。
+===画面===
+const seconds = 2 * log(2) * t / 0.10
+const cA = 6 + 2 * exp(-0.10 * seconds)
+const cB = 10 - cA
+const outgoing = 0.04 * cA
+const incoming = 0.06 * cB
+const redEnd = 320 + 330 * outgoing
+const aquaEnd = 320 - 330 * incoming
+box(39,79,161,153,blue,0.08,16)
+box(440,79,161,153,aqua,0.09,16)
+frame(39,79,161,153,blue,2,0.7,16)
+frame(440,79,161,153,aqua,2,0.7,16)
+for(let i=0;i<40;i++){
+const x = 58 + 24 * (i % 6)
+const y = 91 + 18 * floor(i / 6)
+dot(x,y,4.5,blue,0.8 * clip(4 * cA - i))
+dot(640-x,y,4.5,aqua,0.8 * clip(4 * cB - i))
+}
+dash(208,125,432,125,muted,1,0.4)
+dash(208,175,432,175,muted,1,0.4)
+line(320,108,320,192,muted,1,0.6)
+arrow(320,125,redEnd,125,red,5)
+arrow(320,175,aquaEnd,175,aqua,5)
+mark(120,54,"A",blue)
+mark(520,54,"B",aqua)
+mark(359,96,"−",red)
+mark(281,205,"+",aqua)
+meter("转出速率",outgoing,3,"mmol L⁻¹ s⁻¹",red)
+meter("转入速率",incoming,3,"mmol L⁻¹ s⁻¹",aqua)

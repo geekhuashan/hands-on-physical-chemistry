@@ -1,0 +1,73 @@
+水边再走两厘米平方，会省多少能？
+裸面能105
+裸面能65
+试铺水滴|看玻璃上的蓝色水滴向两侧试铺，金色窄带标出新盖住的面积，虚线留下原形。|\Delta A=\pi(r^2-r_0^2)
+界面记账|沿金色窄带看，紫色裸玻璃被蓝色底界面替换，上方还新增青色水面。|S=(8-40k)\,\mathrm{mJ/m^2}
+能量落点|右侧金点随试铺面积沿直线移动，向下表示省能，向上表示铺开需要付出能量。|\Delta G=(8k-1.6)\,\mathrm{\mu J}
+恒温恒压下假设界面能恒定，按钮数值单位为毫焦耳每平方米；试铺两平方厘米时主例降能1.6微焦耳，剖面厚度示意放大。
+玻璃上的水滴
+面积与自由能
+推动水边外移
+===画面===
+const u=ease(t,0,0.9), area=2*u, spread=8-40*k, energy=-spread*area*0.1;
+const radius=sqrt(0.16+area/pi), half=100*radius, height=65*0.16/(radius*radius);
+const cx=155, base=220, px=380+105*area, py=150-15*energy;
+box(20,18,274,264,faint,0.12,12);
+box(348,18,272,264,faint,0.12,12);
+box(30,224,254,24,faint,0.7,4);
+line(30,224,284,224,ink,2,0.65);
+line(36,245,278,245,muted,1,0.5);
+for(let i=0;i<12;i++){
+line(38+20*i,238,46+20*i,230,muted,1,0.4);
+}
+dash(115,220,115,265,muted,1,0.6);
+dash(195,220,195,265,muted,1,0.6);
+line(115,260,195,260,muted,1,0.65);
+for(let i=0;i<40;i++){
+const q=-1+2*i/40, qn=-1+2*(i+1)/40;
+dash(cx+40*q,base-65*(1-q*q),cx+40*qn,base-65*(1-qn*qn),muted,1,0.65);
+}
+for(let i=0;i<64;i++){
+const q=-1+2*(i+0.5)/64;
+line(cx+half*q,base,cx+half*q,base-height*(1-q*q),blue,2*half/64+0.3,0.65);
+}
+line(32,222,cx-half,222,violet,3);
+line(cx+half,222,282,222,violet,3);
+line(cx-half,222,cx+half,222,blue,4);
+for(let i=0;i<60;i++){
+const q=-1+2*i/60, qn=-1+2*(i+1)/60;
+line(cx+half*q,base-height*(1-q*q),cx+half*qn,base-height*(1-qn*qn),aqua,2.5);
+}
+box(cx+40,218,half-40,7,gold,0.95,1);
+box(cx-half,218,half-40,7,gold,0.95,1);
+arrow(cx+half-20,201,cx+half+12,201,k===0?aqua:red,2,0.9);
+arrow(cx-half+20,201,cx-half-12,201,k===0?aqua:red,2,0.9);
+line(cx,base,cx,base-height,ink,1,0.3);
+dot(cx,base-height,3,aqua);
+for(let i=0;i<5;i++){
+const gx=380+52.5*i;
+line(gx,40,gx,258,faint,1,0.45);
+}
+for(let i=0;i<5;i++){
+const gy=54+48*i;
+line(374,gy,602,gy,faint,1,0.45);
+}
+arrow(372,150,605,150,muted,2);
+arrow(380,260,380,35,muted,2);
+mark(605,173,"A",ink);
+mark(363,32,"G",ink);
+dash(380,150,590,150-15*(8*k-1.6),muted,2,0.6);
+for(let i=0;i<50;i++){
+const a=area*i/50, b=area*(i+1)/50;
+line(380+105*a,150+1.5*spread*a,380+105*b,150+1.5*spread*b,k===0?aqua:red,3);
+}
+dash(px,150,px,py,gold,1.5,0.9);
+dash(380,py,px,py,gold,1.5,0.65);
+const prev=max(0,area-0.16), qx=380+105*prev, qy=150+1.5*spread*prev;
+line(qx,qy,px,qy,gold,3);
+line(px,qy,px,py,gold,3);
+ring(380,150,5,ink,2);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.35);
+meter("新增面积",area,2,"cm²",blue);
+meter("自由能变",energy,2,"μJ",k===0?aqua:red);

@@ -1,0 +1,30 @@
+只占一成也有不少熵吗？
+减少右阱占比
+右边紫块的宽是p，高是−lnp。把p从½拖到一成，紫块变窄却长高。它的面积约为0.230，加上左边蓝块约0.095，合起来才是括号里的和取负得到的0.325。
+===画面===
+const p = 0.5-0.4*t
+const left = 1-p
+const a = -log(left)
+const b = -log(p)
+const split = 78+484*left
+const ha = 73*a
+const hb = 73*b
+const base = 224
+box(78,base-ha,split-78,ha,blue,0.29)
+box(split,base-hb,562-split,hb,violet,0.33)
+frame(78,base-ha,split-78,ha,blue,2)
+frame(split,base-hb,562-split,hb,violet,2)
+line(78,base,562,base,ink,2)
+line(78,243,split,243,blue,2)
+line(split,243,562,243,violet,2)
+line(78,237,78,249,muted,1)
+line(split,237,split,249,muted,1)
+line(562,237,562,249,muted,1)
+line(578,base-hb,578,base,violet,1)
+line(573,base-hb,583,base-hb,violet,1)
+line(573,base,583,base,violet,1)
+mark((78+split)/2,268,"1−p",blue)
+mark((split+562)/2,268,"p",violet)
+mark(602,base-hb-10,"h",violet)
+meter("右阱概率",100*p,1,"%",violet)
+meter("熵除常数",left*a+p*b,3,"1",blue)

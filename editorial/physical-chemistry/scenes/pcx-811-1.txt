@@ -1,0 +1,33 @@
+两边都在走，净速率怎么算？
+拉近正逆速率
+蓝箭头是v₊，紫箭头是v₋，两条虚线把它们的长度投到下方。正逆速率从3和1靠到各2，蓝、紫两段各自仍有长度，但能一一抵消。金箭头只量蓝段多出的那一截，所以净速率v从2降到0。
+===画面===
+const forward=3-t
+const reverse=1+t
+const start=112
+const blueEnd=start+136*forward
+const violetEnd=start+136*reverse
+frame(76,61,488,67,faint,2,1,18)
+frame(76,144,488,67,faint,2,1,18)
+dash(start,52,start,247,muted,1,0.65)
+dash(blueEnd,96,blueEnd,247,blue,1,0.55)
+dash(violetEnd,177,violetEnd,247,violet,1,0.65)
+arrow(start,95,blueEnd,95,blue,4)
+arrow(violetEnd,178,start,178,violet,4)
+for(let i=0;i<9;i++){
+const phase=(i/9+2*t)-floor(i/9+2*t)
+oval(start+12+(blueEnd-start-26)*phase,78,4,3,blue,0.8)
+oval(violetEnd-12-(violetEnd-start-26)*phase,195,4,3,violet,0.8)
+}
+mark(48,95,"v₊",blue)
+mark(48,178,"v₋",violet)
+line(start,247,violetEnd,247,muted,2,0.65)
+if(blueEnd-violetEnd>12){
+arrow(violetEnd,247,blueEnd,247,gold,4)
+}else{
+line(violetEnd,247,blueEnd,247,gold,4)
+dot(blueEnd,247,4,gold)
+}
+mark(48,249,"v",gold)
+meter("正向速率",forward,2,"mmol·m⁻³·s⁻¹",blue)
+meter("净速率",forward-reverse,2,"mmol·m⁻³·s⁻¹",gold)

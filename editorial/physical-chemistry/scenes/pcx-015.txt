@@ -1,0 +1,74 @@
+纸巾不动，分子还跑多快？
+温度300 K
+温度400 K
+纸边碰撞|看纸巾两侧红蓝粒子持续往返，箭头指向相反方向，纸巾仍垂直悬挂。|E_x=\frac12mv_x^2
+速度成峰|沿右图从左向右扫过速度格，金色窄带面积约等于曲线高度乘格宽。|f_x(v_x)=\frac{e^{-v_x^2/(2\sigma^2)}}{\sqrt{2\pi}\sigma}
+平方留痕|金点最终停在正向标准差处，比较两档温度，曲线变宽时这把速度尺也变长。|\sigma=\sqrt{k_BT/m}
+假设氮气均匀平衡且无漂移，300开尔文时分量均方根约298米每秒，粒子与往返时间均为放大示意。
+静垂的纸巾
+速度分量分布
+扫过速度格
+===画面===
+const temp=k===0?300:400, mass=4.65e-26, kb=1.38e-23;
+const sigma=sqrt(kb*temp/mass), base=sqrt(kb*300/mass), u=ease(t,0,0.9);
+const velocity=sigma*(-3+4*u), density=exp(-velocity*velocity/(2*sigma*sigma))/(sqrt(2*pi)*sigma);
+const plotScale=0.105, axisX=484, axisY=246, peak=145*base/sigma;
+const pointX=axisX+plotScale*velocity, pointY=axisY-peak*exp(-velocity*velocity/(2*sigma*sigma));
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.08,14);
+frame(32,40,250,220,muted,2,0.8,6);
+line(34,58,280,58,muted,3);
+line(43,40,43,58,muted,2);
+line(270,40,270,58,muted,2);
+box(142,56,30,7,muted,1,2);
+box(149,64,16,169,ink,0.13,3);
+line(149,64,149,231,ink,2,0.9);
+line(165,64,165,231,ink,2,0.9);
+line(149,231,157,236,ink,2,0.9);
+line(157,236,165,231,ink,2,0.9);
+dash(157,73,157,224,muted,1,0.5);
+for(let i=0;i<10;i++){
+const speed=sigma*(0.18+0.22*i), phase=0.13*i+u*speed/105;
+const travel=phase-floor(phase), fold=1-abs(2*travel-1);
+const leftX=49+87*fold, rightX=314-leftX, rowY=83+15*i;
+const direction=travel<0.5?1:-1, tint=direction>0?red:blue;
+dot(leftX,rowY,4,tint,0.92);
+dot(rightX,rowY,4,direction>0?blue:red,0.92);
+arrow(leftX,rowY,leftX+direction*(7+speed/45),rowY,tint,1.5,0.8);
+arrow(rightX,rowY,rightX-direction*(7+speed/45),rowY,direction>0?blue:red,1.5,0.8);
+ring(136,rowY,4,gold,1,0.6*exp(-pow((fold-1)/0.12,2)));
+ring(178,rowY,4,gold,1,0.6*exp(-pow((fold-1)/0.12,2)));
+}
+arrow(117,245,143,245,red,2,0.8);
+arrow(197,245,171,245,blue,2,0.8);
+for(let i=0;i<5;i++){
+const gridX=axisX+(i-2)*50;
+dash(gridX,64,gridX,246,faint,1,0.7);
+}
+for(let i=0;i<80;i++){
+const va=-1200+i*30, vb=va+30, vm=(va+vb)/2;
+const xa=axisX+va*plotScale, xb=axisX+vb*plotScale;
+const ya=axisY-peak*exp(-va*va/(2*sigma*sigma)), yb=axisY-peak*exp(-vb*vb/(2*sigma*sigma));
+const initialA=axisY-145*exp(-va*va/(2*base*base)), initialB=axisY-145*exp(-vb*vb/(2*base*base));
+line(xa,initialA,xb,initialB,muted,1,0.38);
+line(xa,ya,xb,yb,vm<0?blue:red,2.5,0.95);
+}
+for(let i=0;i<20;i++){
+const sampleV=velocity-30+(i+0.5)*3, sampleX=axisX+sampleV*plotScale;
+const sampleY=axisY-peak*exp(-sampleV*sampleV/(2*sigma*sigma));
+line(sampleX,246,sampleX,sampleY,gold,1,0.48);
+}
+arrow(354,246,615,246,muted,2);
+arrow(484,260,484,48,muted,2);
+mark(603,270,"v_x",ink);
+mark(465,48,"f_x",ink);
+dash(pointX,246,pointX,pointY,gold,1.5,0.85);
+dash(354,pointY,pointX,pointY,gold,1,0.4);
+line(axisX,256,axisX+sigma*plotScale,256,aqua,3,0.9);
+line(axisX+sigma*plotScale,251,axisX+sigma*plotScale,261,aqua,2);
+mark(axisX+sigma*plotScale/2,278,"σ",aqua);
+dot(axisX-3*sigma*plotScale,axisY-peak*exp(-4.5),4,muted,0.9);
+dot(pointX,pointY,5,gold);
+ring(pointX,pointY,9,gold,1.5,0.5);
+meter("速度分量",velocity,0,"m/s",gold);
+meter("概率密度",density*1000,2,"s/km",aqua);

@@ -1,0 +1,42 @@
+往两头走，谁会先用光？
+扫过进度范围
+金标带着两盘一起变，每个满格是5毫摩尔。退到−0.010摩尔，青绿酯盘刚空。走到0.060摩尔，蓝色醇盘刚空。这两个端点由余量不能小于零定出，平衡还要另算。
+===画面===
+const xi=-0.010+0.070*t
+const ester=max(0,0.010+xi)
+const alcohol=max(0,0.060-xi)
+const left=61
+const right=579
+const cursor=left+(right-left)*t
+const zero=left+(right-left)/7
+frame(37,70,234,83,aqua,2,0.75,10)
+frame(369,70,234,83,blue,2,0.75,10)
+for(let i=0;i<14;i++){
+const row=floor(i/7)
+const x=49+31*(i%7)
+const y=82+34*row
+const e=clip(200*ester-i)
+const b=clip(200*alcohol-i)
+frame(x,y,24,24,aqua,1,0.45,4)
+frame(x+332,y,24,24,blue,1,0.45,4)
+if(e>0){
+box(x+2,y+22-20*e,20,20*e,aqua,0.88,2)
+}
+if(b>0){
+box(x+334,y+22-20*b,20,20*b,blue,0.88,2)
+}
+}
+line(left,153,left,222,aqua,1,0.55)
+line(right,153,right,222,violet,1,0.75)
+line(left,222,right,222,muted,2)
+line(left,211,left,233,aqua,3)
+line(right,211,right,233,violet,3)
+line(zero,214,zero,232,muted,2)
+arrow(cursor,185,cursor,222,gold,3)
+dot(cursor,222,5,gold)
+mark(154,42,"E",ink)
+mark(486,42,"B",ink)
+mark(zero,254,"0",muted)
+mark(320,254,"ξ",ink)
+meter("酯余量",ester,3,"mol",aqua)
+meter("醇余量",alcohol,3,"mol",blue)

@@ -1,0 +1,38 @@
+薄片变宽，为什么能约去面积？
+加宽空气薄片
+薄片厚度dh固定0.10米。蓝箭头示意两面共有的压力，金红箭头另行放大，余力ΔF＝−dpA恰好托住重量。面积A从1增到2平方米，两者都翻倍，所以同除A，压强差就与宽窄无关。
+===画面===
+const area = 1+t
+const density = 0.029*101300/(8.314*293)
+const weight = density*9.81*area*0.10
+const width = 144*area
+const left = 300-width/2
+const right = left+width
+const extra = 25*weight
+box(left,126,width,44,blue,0.10)
+box(left,166,width,4,aqua,0.55)
+frame(left,126,width,44,blue,1.6,0.7)
+line(left,126,left+32,109,blue,1.6,0.7)
+line(right,126,right+32,109,blue,1.6,0.7)
+line(left+32,109,right+32,109,blue,1.6,0.7)
+line(right+32,109,right+32,153,blue,1.6,0.7)
+line(right+32,153,right,170,blue,1.6,0.7)
+for(let i=0;i<2;i++){
+const x = left+width*(0.20+0.23*i)
+arrow(x,107-26*area,x,107,blue,3)
+arrow(x,183+26*area,x,183,blue,3)
+}
+arrow(left+0.69*width,183+extra,left+0.69*width,183,gold,4)
+arrow(left+0.90*width,147,left+0.90*width,147+extra,red,4)
+dash(right+37,109,520,109,muted,1)
+dash(right+37,153,520,153,muted,1)
+line(518,109,518,153,muted,1.5)
+line(513,109,523,109,muted,1.5)
+line(513,153,523,153,muted,1.5)
+line(123,210,left+width*0.35,168,aqua,1.2)
+mark(102,219,"A",ink)
+mark(554,131,"dh",ink)
+line(left+0.69*width,251,413,251,gold,1.2)
+mark(444,251,"ΔF",ink)
+meter("薄片面积",area,2,"m²",aqua)
+meter("余力与重量",weight,2,"N",gold)

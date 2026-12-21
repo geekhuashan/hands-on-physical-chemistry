@@ -1,0 +1,32 @@
+两个余量怎么乘成平方？
+增加扣除份额
+把两种原料的剩余比例画成正方形的两条边，这是乘积的几何示意。α从0.10增至0.30，两边都从0.90缩到0.70，青色面积便从0.81降到0.49。式子分母里的平方，正是这两条剩余边相乘。
+===画面===
+const a=0.10+0.20*t;
+const s=210;
+const left=205;
+const top=42;
+const remain=s*(1-a);
+const cut=s*a;
+frame(left,top,s,s,faint,2);
+box(left,top+remain,s,cut,red,0.14);
+box(left+remain,top,cut,remain,red,0.14);
+box(left,top,remain,remain,aqua,0.50);
+for(let i=0;i<9;i++){
+const q=(i+1)*21;
+line(left+q,top,left+q,top+s,faint,1,0.65);
+line(left,top+q,left+s,top+q,faint,1,0.65);
+}
+frame(left,top,remain,remain,aqua,3);
+dash(left+remain,top,left+remain,top+s,red,2);
+dash(left,top+remain,left+s,top+remain,red,2);
+line(left,top-12,left+remain,top-12,blue,3);
+line(left-15,top,left-15,top+remain,blue,3);
+arrow(left+s,top+s+14,left+remain,top+s+14,red,3);
+arrow(left+s+15,top+s,left+s+15,top+remain,red,3);
+mark(left+remain/2,top+remain/2,"S",aqua);
+mark(120,top+remain/2,"1−α",blue);
+mark(left+remain/2,282,"1−α",blue);
+mark(475,top+remain+cut/2,"α",red);
+meter("扣除份额",a,2,"",red);
+meter("余量乘积",(1-a)*(1-a),2,"",aqua);

@@ -1,0 +1,78 @@
+糖浆搅匀后，反应还能快多少？
+扩散常数10⁹
+扩散常数10¹⁰
+搅匀糖浆|褐色糖浆细带随勺子转动而散开，杯底放大图里的青点仍要扩散到接触圈。|\!k_D=4\pi N_A RD
+接触供给|放大图里青点沿径向示意扩散供给，接触圈上供给与消耗相等，便能求出接触浓度。|c_s=\frac{k_D}{k_D+k_R}c_B
+逼近上限|把接触浓度代回反应式，右图琥珀点沿曲线向右走，越靠近虚线上升越少。|k_{\mathrm{obs}}=k_Rc_s/c_B
+杯中搅动与粒子均为示意，球面模型假设局部准稳态，扩散常数到十亿升每摩尔每秒时，接触浓度约为远处的百分之九十九。
+糖浆杯与接触圈
+总体速率常数
+提高扩散能力
+===画面===
+const u=ease(t,0,0.94), progress=2+(k===0?0:1)*u, kd=1e7*pow(10,progress), kr=1e7, ratio=kd/(kd+kr), observed=kr*ratio;
+const spin=2*pi*(1.65*u+0.45*u*u), mix=ease(t,0,0.89);
+box(0,0,640,300,faint);
+line(320,27,320,273,faint,1,0.45);
+box(58,60,154,88,blue,0.09,14);
+frame(56,42,158,106,muted,2,0.9,15);
+oval(135,62,75,20,blue,0.23);
+line(64,69,64,127,ink,2,0.35);
+for(let i=0;i<5;i++){
+const yy=76+12*i;
+line(193,yy,205,yy,muted,1,0.65);
+}
+for(let i=0;i<48;i++){
+const a=i*0.255+spin, r=8+42*i/47, xx=131+r*cos(a), yy=118+0.28*r*sin(a)-23*mix;
+const spreadX=73+121*((i*17)%48)/47, spreadY=72+63*((i*29)%48)/47;
+oval(lerp(xx,spreadX,mix),lerp(yy,spreadY,mix),7-4*mix,3.2-1.7*mix,"#bf8058",0.77-0.44*mix);
+}
+const spoonX=134+28*cos(spin), spoonY=100+8*sin(spin);
+line(181,28,spoonX,spoonY,muted,7);
+line(180,28,spoonX-1,spoonY-2,ink,2,0.8);
+oval(spoonX,spoonY,9,5,ink,0.9);
+arc(134,63,38,3.25,5.65,aqua,1,0.55);
+arrow(162,39,165,42,aqua,2,0.65);
+dash(113,146,93,172,muted,1,0.55);
+dash(154,146,175,172,muted,1,0.55);
+oval(134,219,55,55,blue,0.09);
+ring(134,219,54,muted,1,0.7);
+ring(134,219,36,aqua,1,0.25);
+ring(134,219,18,violet,2,0.95);
+for(let i=0;i<22;i++){
+const a=i*2.39996, phase=(i*0.618+0.75*u+0.45*u*u)%1, radius=18+34*pow(1-phase,0.55+0.65*ratio);
+dot(134+radius*cos(a),219+radius*sin(a),1.6,aqua,0.4+0.5*(1-phase*(1-ratio)));
+}
+for(let i=0;i<4;i++){
+const a=0.37+i*pi/2;
+arrow(134+43*cos(a),219+43*sin(a),134+28*cos(a),219+28*sin(a),aqua,1,0.48);
+}
+dot(134,219,8,blue);
+dot(134+18*cos(spin),219+18*sin(spin),3,gold);
+mark(228,213,"B",aqua);
+mark(228,244,"A",blue);
+line(376,240,612,240,muted,1.5);
+line(376,240,376,39,muted,1.5);
+mark(353,43,"kₒ",ink);
+mark(606,266,"kᴅ",ink);
+for(let i=0;i<4;i++){
+const gx=384+70*i;
+line(gx,64,gx,240,faint,1,0.55);
+line(gx,240,gx,245,muted,1,0.8);
+}
+dash(376,64,607,64,violet,1.5,0.9);
+mark(595,43,"kᵣ",violet);
+for(let i=0;i<60;i++){
+const a=i/20, b=(i+1)/20, end=min(b,max(a,progress));
+const ya=64+164/(1+pow(10,a)), yb=64+164/(1+pow(10,b)), ye=64+164/(1+pow(10,end));
+line(384+70*a,ya,384+70*b,yb,blue,2,0.44);
+if(progress>a){
+line(384+70*a,ya,384+70*end,ye,aqua,2.5);
+}
+}
+const px=384+70*progress, py=64+164*(1-ratio);
+dash(376,py,px,py,gold,1,0.43);
+dash(px,py,px,240,gold,1,0.52);
+ring(524,64+164/101,4,muted,1.5);
+dot(px,py,4.5,gold);
+meter("扩散常数",kd/1e8,2,"亿L/mol/s",blue);
+meter("总体常数",observed/1e4,1,"万L/mol/s",gold);

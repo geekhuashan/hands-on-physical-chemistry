@@ -1,0 +1,77 @@
+锌加倍，手表就能多走一倍吗？
+锌6.54毫克
+锌13.08毫克
+拆看纽扣|剖面上层是锌，下层蓝色银粒逐渐变白，先把两极质量换成摩尔数才能配对。|n_+=\frac{0.02317}{231.74},\quad n_-=\frac{m_-}{65.38}
+配对放电|每个氧化银化学式单位接收两个电子，上层相应一份锌同步变紫，右侧轨迹向左上方延伸。|n_e=2\xi,\quad \xi\leq\min(n_+,n_-)
+银尽停步|下层蓝色颗粒全部变白时轨迹停住，比较上层剩锌，两种配料的终点电量相同。|Q=2F\xi_{\max}\approx19.3\,\mathrm{C}\approx5.36\,\mathrm{mAh}
+假设正文的23.17毫克纯氧化银充分反应，示意每对银粒代表0.010毫摩尔氧化银，横轴读剩余锌量，终点约19.3库仑。
+纽扣电池剖面
+剩锌与电量
+逐渐放出电量
+===画面===
+const u=ease(t,0,0.9), np=0.02317/231.74, nz=(k===0?0.00654:0.01308)/65.38, xi=np*u, charge=2*96485*xi, remain=(nz-xi)*1000;
+const px=374+1080*remain, py=252-10.2*charge;
+frame(40,91,246,158,muted,3,1,22);
+box(47,99,232,142,faint,0.45,16);
+box(56,108,214,48,blue,0.12,9);
+box(56,165,214,21,aqua,0.18,5);
+box(56,195,214,35,blue,0.15,7);
+line(54,160,272,160,muted,2);
+line(54,190,272,190,muted,2);
+line(62,97,62,80,ink,3);
+line(260,244,280,244,ink,3);
+line(280,244,280,78,ink,3);
+line(62,80,62,48,muted,2);
+line(62,48,137,48,muted,2);
+line(183,48,280,48,muted,2);
+line(280,48,280,78,muted,2);
+ring(160,48,22,ink,2);
+line(160,48,160+13*cos(-pi/2+4*pi*u),48+13*sin(-pi/2+4*pi*u),gold,2);
+line(160,48,167,42,ink,2);
+dot(160,48,2,ink);
+arrow(91,38,119,38,gold,2);
+arrow(213,38,242,38,gold,2);
+for(let i=0;i<2;i++){
+const travel=clip(2*u-i*0.16), ex=lerp(72,270,travel);
+dot(ex,48,3,gold,1-0.7*ease(t,0.88,0.95));
+}
+for(let i=0;i<20;i++){
+const present=i<(k===0?10:20), col=i<10?i:i-10, row=i<10?0:1, reacted=clip(u*10-col), zx=70+20*col, zy=120+23*row;
+if(present){
+dot(zx,zy,6,blue);
+dot(zx,zy,6,violet,i<10?reacted:0);
+}
+}
+for(let i=0;i<10;i++){
+const sx=70+20*i, converted=clip(u*10-i);
+line(sx-4,211,sx+4,211,blue,2,1-converted);
+dot(sx-4,211,4,blue);
+dot(sx+4,211,4,blue);
+dot(sx-4,211,4,"ink",converted);
+dot(sx+4,211,4,"ink",converted);
+}
+for(let i=0;i<8;i++){
+const ix=76+25*i, iy=175+5*sin(2*pi*(u+i/8));
+dot(ix,iy,2,aqua,0.8);
+}
+arrow(374,252,610,252,muted,2);
+arrow(374,252,374,28,muted,2);
+mark(566,273,"n (mmol)",ink);
+mark(347,30,"Q (C)",ink);
+for(let i=1;i<5;i++){
+line(374,252-i*49,606,252-i*49,faint,1,0.6);
+line(374+i*54,48,374+i*54,252,faint,1,0.6);
+}
+const startx=374+1080*nz*1000, endx=374+1080*(nz-np)*1000, endy=252-10.2*2*96485*np;
+dash(startx,252,endx,endy,muted,2,0.6);
+ring(startx,252,5,ink,2);
+ring(endx,endy,6,aqua,2);
+for(let i=0;i<40;i++){
+const a=u*i/40, b=u*(i+1)/40;
+line(374+1080*(nz-np*a)*1000,252-10.2*2*96485*np*a,374+1080*(nz-np*b)*1000,252-10.2*2*96485*np*b,aqua,3);
+}
+dash(px,py,px,252,gold,1,0.7);
+dash(374,py,px,py,gold,1,0.7);
+dot(px,py,6,gold);
+meter("余氧化银",(np-xi)*1000,3,"mmol",blue);
+meter("已放电量",charge,1,"C",gold);

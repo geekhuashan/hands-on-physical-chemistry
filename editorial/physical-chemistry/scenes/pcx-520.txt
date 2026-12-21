@@ -1,0 +1,77 @@
+多配一枚氧，能多放多少电？
+锌足量
+锌0.100 mmol
+看正极|纽扣电池剖面里，两枚银片始终留在正极，红色氧片随放电分步移向电解液。|\mathrm{Ag_2O_2\to Ag_2O\to 2Ag}
+数电子|每移出一枚氧片，就和一份水配成两个氢氧根；右图每跨一段，对应每份正极接收两个电子。|z=2\Delta N_{\mathrm O}
+换库仑|把每份接收的电子数乘正极摩尔数，再乘法拉第常数，沿金色引导线读出累计电荷。|Q=nzF
+正极取0.100毫摩尔，假设水足量；锌限量时金点停在19.3库仑，圆片位移示意该步反应进度。
+纽扣电池剖面
+去氧与电荷
+推进放电
+===画面===
+const u=ease(t,0,0.92), n=0.000100, F=96485, removed=(k===0?2:1)*u, z=2*removed, charge=n*z*F;
+const p=clip(removed), q=clip(removed-1), px=lerp(390,588,removed/2), py=lerp(243,54,removed/2);
+const o1x=lerp(101,205,p), o2x=lerp(143,205,q), o1y=lerp(123,99,p), o2y=lerp(123,145,q);
+const zinc=k===0?2:1, zincLeft=clip(1-removed/zinc);
+line(320,35,320,265,faint,1,0.65);
+oval(157,79,117,25,muted,0.25);
+box(40,79,234,147,muted,0.25,24);
+frame(40,79,234,147,muted,2,1,24);
+for(let i=0;i<24;i++){
+const a=pi+pi*i/24,b=pi+pi*(i+1)/24;
+line(157+116*cos(a),79+25*sin(a),157+116*cos(b),79+25*sin(b),muted,1,0.35);
+}
+box(95,47,124,15,muted,0.32,6);
+frame(95,47,124,15,ink,1,0.65,6);
+line(62,83,252,83,ink,2,0.7);
+box(55,91,113,95,blue,0.16,10);
+frame(55,91,113,95,blue,1,0.65,10);
+box(173,91,85,95,aqua,0.12,9);
+line(173,95,173,183,aqua,2,0.65);
+for(let i=0;i<7;i++){
+line(170,99+i*13,176,99+i*13,aqua,1,0.75);
+}
+box(55,192,203,21,violet,0.16,7);
+box(61,198,190*zinc/2,9,violet,0.23,4);
+box(61,198,190*zinc/2*zincLeft,9,violet,0.85,4);
+line(62,220,252,220,muted,1,0.65);
+ring(101,123,12,red,1,0.35);
+ring(143,123,12,red,1,0.35);
+dot(101,158,17,muted);
+dot(143,158,17,muted);
+ring(101,158,17,ink,1,0.85);
+ring(143,158,17,ink,1,0.85);
+dash(101,123,205,99,red,1,0.33);
+dash(143,123,205,145,red,1,0.33);
+dot(o1x,o1y,9,red);
+dot(o2x,o2y,9,red);
+dot(229,106,8,red,0.22+0.78*p);
+dot(229,152,8,red,0.22+0.78*q);
+dot(211,93,3,ink,p);
+dot(235,100,3,ink,p);
+dot(211,139,3,ink,q);
+dot(235,146,3,ink,q);
+line(82,62,63,62,muted,2,0.8);
+line(63,62,63,75,muted,2,0.8);
+line(220,62,251,62,muted,2,0.8);
+line(251,62,251,75,muted,2,0.8);
+dash(390,148.5,588,148.5,faint,1,0.85);
+dash(489,243,489,54,faint,1,0.85);
+dash(588,243,588,54,faint,1,0.85);
+dash(390,54,588,54,faint,1,0.85);
+arrow(390,243,602,243,muted,2);
+arrow(390,243,390,37,muted,2);
+mark(368,40,"Q",ink);
+mark(577,269,"ΔO",ink);
+line(390,243,489,148.5,blue,3,0.55);
+line(489,148.5,588,54,aqua,3,k===0?0.55:0.23);
+ring(390,243,4,blue,2);
+ring(489,148.5,5,blue,2);
+ring(588,54,5,aqua,2,k===0?1:0.45);
+line(390,243,px,py,gold,3,0.9);
+dash(390,py,px,py,gold,1,0.65);
+dash(px,py,px,243,gold,1,0.65);
+ring(px,py,10,gold,1,0.45);
+dot(px,py,5,gold);
+meter("每份电子",z,2,"e⁻",blue);
+meter("累计电荷",charge,1,"C",gold);

@@ -1,0 +1,36 @@
+两笔动能为啥都要平方？
+缩小球半径
+蓝、青方片的面积示意电子和空穴各自增加的动能。两片的边长都随 ℏk₁ 变长，用不同的比例尺表示各自的有效质量。半径从 3.0 缩到 2.0 纳米时，横竖各变成一倍半，两片面积就各变成 2.25 倍，再加起来就是 ΔE。
+===画面===
+const a = 3-t
+const energy = 2.82/(a*a)
+const electron = energy*2/3
+const hole = energy/3
+const eSide = 205*sqrt(electron)
+const hSide = 205*sqrt(hole)
+const base = 251
+const ex = 156-eSide/2
+const hx = 484-hSide/2
+const ey = base-eSide
+const hy = base-hSide
+mark(320,43,"ℏk₁",ink)
+line(305,64,156,64,muted,1)
+line(335,64,484,64,muted,1)
+arrow(156,64,156,ey-9,muted,2)
+arrow(484,64,484,hy-9,muted,2)
+box(ex,ey,eSide,eSide,blue,0.22)
+box(hx,hy,hSide,hSide,aqua,0.26)
+frame(ex,ey,eSide,eSide,blue,3)
+frame(hx,hy,hSide,hSide,aqua,3)
+for(let i=0;i<3;i++){
+const u = (i+1)/4
+line(ex+u*eSide,ey,ex+u*eSide,base,blue,1,0.5)
+line(ex,ey+u*eSide,ex+eSide,ey+u*eSide,blue,1,0.5)
+line(hx+u*hSide,hy,hx+u*hSide,base,aqua,1,0.5)
+line(hx,hy+u*hSide,hx+hSide,hy+u*hSide,aqua,1,0.5)
+}
+mark(156,274,"mₑ*",ink)
+mark(484,274,"mₕ*",ink)
+mark(320,221,"+",ink)
+meter("电子动能",electron,3,"eV",blue)
+meter("空穴动能",hole,3,"eV",aqua)

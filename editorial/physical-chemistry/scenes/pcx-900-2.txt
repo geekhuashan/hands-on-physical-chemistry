@@ -1,0 +1,31 @@
+一小段怎样变成一点的斜率？
+缩短横向小段
+示意取a＝0.05、C＝0，蓝线画出ln Nⱼ。金点固定在J＝1，青点逐渐靠近，灰虚线圈出横移和高度差。横移从2缩到0.1，两点间的金色割线逐渐贴近红色切线，高度差除以横移就逼近这一点的变化率。
+===画面===
+const d=lerp(2,0.1,t);
+const x=1+d;
+const f=log(3)-0.1;
+const g=log(2*x+1)-0.05*x*(x+1);
+const m=(g-f)/d;
+const px=185;
+const py=235-115*f;
+const qx=85+100*x;
+const qy=235-115*g;
+arrow(70,235,575,235,muted,2);
+arrow(85,250,85,35,muted,2);
+mark(585,235,"J",ink);
+mark(55,32,"lnN",ink);
+for(let i=0;i<80;i++){
+const u=4.6*i/80;
+const v=4.6*(i+1)/80;
+line(85+100*u,235-115*(log(2*u+1)-0.05*u*(u+1)),85+100*v,235-115*(log(2*v+1)-0.05*v*(v+1)),blue,3);
+}
+dash(px,py,qx,py,muted,2);
+dash(qx,py,qx,qy,muted,2);
+line(px-65,py+115*(2/3-0.15)*0.65,px+160,py-115*(2/3-0.15)*1.6,red,2,0.7);
+line(px-55,py+115*m*0.55,qx+65,qy-115*m*0.65,gold,3);
+dot(px,py,6,gold);
+dot(qx,qy,6,aqua);
+mark((px+qx)/2,py+25,"ΔJ",ink);
+meter("横移",d,2,"",aqua);
+meter("割线斜率",m,3,"",gold);

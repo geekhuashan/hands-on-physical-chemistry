@@ -1,0 +1,30 @@
+两点靠近，斜率会变吗？
+缩小两点间距
+蓝线只画充分激发的直线段。两点靠近时，灰色横边ΔT从400缩到40开尔文，青色竖边ΔUₘ也缩成十分之一。竖边除以横边仍约为29.1，所以这段直线上，两点离得再近，斜率也一样。
+===画面===
+const gasR=8.314
+const cv=3.5*gasR
+const span=lerp(400,40,t)
+const x1=330-span*0.48
+const x2=330+span*0.48
+const y1=142+span*0.16
+const y2=142-span*0.16
+arrow(75,248,574,248,muted,2)
+arrow(75,248,75,34,muted,2)
+mark(591,248,"T",muted)
+mark(42,41,"Uₘ",muted)
+dash(75,142,538,142,faint,1)
+dash(330,46,330,248,faint,1)
+line(90,222,570,62,blue,3)
+dash(x1,y1,x1,248,muted,1,0.6)
+dash(x2,y1,x2,248,muted,1,0.6)
+line(x1,y1,x2,y1,muted,2)
+line(x2,y1,x2,y2,aqua,4)
+line(x2,y2,x2+34,y2,aqua,1)
+dot(330,142,3,blue)
+dot(x1,y1,5,gold)
+dot(x2,y2,5,gold)
+mark(330,y1+32,"ΔT",muted)
+mark(x2+62,y2,"ΔUₘ",aqua)
+meter("温升",span,0,"K",blue)
+meter("摩尔内能差",cv*span,0,"J/mol",aqua)

@@ -1,0 +1,38 @@
+出口没变，为什么等得更久？
+增加原料态
+同一窄能量带内，青绿色格子的总面积表示原料态数，四条金色通道表示可用的过渡态。能量余额固定为0.10电子伏，格区宽度加倍时，原料态密度加倍，离开速率减半，取其倒数得到的平均等待时间加倍。
+===画面===
+const ratio=1+t
+const columns=9*ratio
+const cell=20
+const right=478
+const left=right-columns*cell
+const rho=1000000*ratio
+const rate=4/(4.136*pow(10,-15)*rho)
+box(left-8,78,right-left+8,144,blue,0.09,5)
+for(let i=0;i<18;i++){
+const x=right-cell*(i+1)
+const w=cell*clip(columns-i)
+if(w>0){
+for(let j=0;j<4;j++){
+const y=92+j*30
+box(x+cell-w,y,w,24,aqua,0.33,2)
+line(x+cell-w,y+24,x+cell,y+24,blue,1)
+}
+}
+}
+line(left-8,78,right,78,blue,2)
+line(left-8,222,right,222,blue,2)
+line(left-8,78,left-8,222,blue,2)
+for(let i=0;i<4;i++){
+const y=104+i*30
+line(right,y-15,right,y-8,ink,2)
+line(right,y+8,right,y+15,ink,2)
+line(right,y-8,578,y-8,gold,1.5)
+line(right,y+8,578,y+8,gold,1.5)
+arrow(right-26,y,568,y,gold,2.5)
+}
+mark((left+right)/2,51,"ρ(E)",ink)
+mark(539,51,"N‡",gold)
+meter("原料态密度",rho/1000000,2,"10⁶ eV⁻¹",blue)
+meter("离开速率",rate/100000000,2,"10⁸ s⁻¹",gold)

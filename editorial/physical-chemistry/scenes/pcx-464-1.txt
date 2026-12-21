@@ -1,0 +1,33 @@
+浓度往右升，铜往哪走？
+收窄取样薄片
+在100微米层内，先假设cₛ为零。青色薄片从60缩到10微米，蓝色两端的浓度差也按同一比例缩小，相除仍是同一个正斜率。式中的负号把通量指向左边，红箭头就指着铜离子要去的金属。
+===画面===
+const dx=60-50*t
+const dc=10*dx/100
+const left=330-2*dx
+const right=330+2*dx
+const low=138+0.7*dx
+const high=138-0.7*dx
+box(101,68,27,140,muted,0.15,4)
+for(let i=0;i<7;i++){
+line(103,78+19*i,123,70+19*i,muted,1,0.45)
+}
+box(left,68,right-left,140,aqua,0.16)
+dash(130,68,530,68,faint,2)
+dash(530,68,530,208,faint,2)
+arrow(130,208,565,208,muted,2)
+arrow(130,208,130,42,muted,2)
+line(130,208,530,68,blue,2,0.55)
+line(left,low,right,high,blue,4)
+line(left,low,right,low,aqua,2)
+line(right,low,right,high,aqua,2)
+dash(left,low,left,208,aqua,1)
+dash(right,low,right,208,aqua,1)
+dot(left,low,4,blue)
+dot(right,high,4,blue)
+arrow(390,251,270,251,red,3)
+mark(419,251,"Jₓ",red)
+mark(107,46,"c",muted)
+mark(585,208,"x",muted)
+meter("薄片厚度",dx,0,"μm",aqua)
+meter("两端浓差",dc,1,"mol/m³",blue)

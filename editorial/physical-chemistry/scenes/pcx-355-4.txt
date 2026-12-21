@@ -1,0 +1,29 @@
+产物加完还要减什么？
+提高反应温度
+假设A生成两个B，热函函数恒定。金线从零温基准起步，蓝段加上两份B，红段退回一份A，这就是TΣνᵢΘᵢ。升到600开尔文时，净增12千焦每摩尔，加在负40上得到负28。
+===画面===
+const T=300+300*t
+const base=-40
+const thetaA=30
+const thetaB=25
+const gain=T*(2*thetaB-thetaA)/1000
+const y0=231
+const y1=y0-4*T*thetaB/1000
+const y2=y1-4*T*thetaB/1000
+const y3=y2+4*T*thetaA/1000
+dash(62,y0,566,y0,muted,1.3)
+mark(73,258,"ΔU₀",ink)
+line(78,y0,155,y0,gold,3)
+dot(78,y0,4,gold)
+arrow(155,y0,247,y1,blue,5)
+arrow(247,y1,339,y2,blue,5)
+arrow(339,y2,451,y3,red,5)
+line(451,y3,550,y3,gold,3)
+dot(550,y3,5,gold)
+dash(550,y0,550,y3,muted,1.3)
+mark(198,(y0+y1)/2-24,"+B",blue)
+mark(290,(y1+y2)/2-24,"+B",blue)
+mark(398,(y2+y3)/2-24,"−A",red)
+mark(549,y3-24,"ΔH",ink)
+meter("热函修正",gain,1,"kJ·mol⁻¹",blue)
+meter("标准反应焓",base+gain,1,"kJ·mol⁻¹",gold)

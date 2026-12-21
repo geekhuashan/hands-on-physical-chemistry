@@ -1,0 +1,30 @@
+同一摩尔挤紧后，密度怎么算？
+推动侧压板
+青点示意同一摩尔二氧化碳，金色压板向左移，M始终不变。假设κₜ恒为0.040，从10推到12兆帕，Vₘ约剩原来的92.3%。用原来的质量除以变小的Vₘ，ρ就约为初态的108.3%。
+===画面===
+const dp=2*t
+const volume=exp(-0.040*dp)
+const width=450*volume
+const wall=70+width
+box(70,82,width,111,aqua,0.13,3)
+line(69,77,541,77,ink,4)
+line(69,199,541,199,ink,4)
+line(69,77,69,199,ink,4)
+dash(520,87,520,190,muted,2)
+for(let i=0;i<40;i++){
+const row=floor(i/10)
+const col=i-10*row
+const px=70+width*(col+0.52+0.19*sin(i*4.1))/10
+const py=98+26*row+5*sin(i*2.3+dp)
+dot(px,py,4,aqua,0.9)
+}
+box(wall-4,82,8,112,gold,1,2)
+line(wall+4,137,594,137,gold,5)
+line(594,122,594,152,gold,5)
+dash(70,217,70,235,muted,1)
+dash(wall,217,wall,235,muted,1)
+line(70,226,wall,226,blue,2)
+mark(70+width/2,252,"Vₘ",ink)
+mark(295,47,"M",ink)
+meter("相对体积",100*volume,1,"%",blue)
+meter("相对密度",100/volume,1,"%",aqua)

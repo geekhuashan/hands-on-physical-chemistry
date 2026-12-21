@@ -1,0 +1,34 @@
+金线为啥只剩下pxₙ？
+拉大带距
+两条量线都从加料端起步，紫色带心把下方长线分成蓝、金两截。p从0.5拨到1时，下一道带心从3毫米移到4毫米。减去始终长2毫米的蓝段xₙ，剩下的金段pxₙ就从1毫米长到2毫米。
+===画面===
+const p=0.5+0.5*t
+const x=2
+const next=(1+p)*x
+const s=108
+const a=82
+const b=a+s*x
+const c=a+s*next
+box(57,64,526,56,aqua,0.14,21)
+frame(57,64,526,56,muted,2,0.8,21)
+line(95,78,564,78,aqua,2,0.35)
+line(95,107,564,107,aqua,2,0.23)
+line(a,66,a,118,ink,2)
+box(b-6,67,12,50,violet,0.72,5)
+box(c-6,67,12,50,violet,0.72,5)
+line(b,72,b,112,violet,2)
+line(c,72,c,112,violet,2)
+dash(a,122,a,245,muted,1)
+dash(b,122,b,194,muted,1)
+dash(c,122,c,245,muted,1)
+line(a,171,b,171,blue,4)
+line(b,171,c,171,gold,4)
+dot(a,171,4,blue)
+dot(b,171,4,ink)
+dot(c,171,4,gold)
+mark((a+b)/2,150,"xₙ",blue)
+mark((b+c)/2,150,"pxₙ",ink)
+arrow(a,235,c,235,muted,2)
+mark((a+c)/2,261,"xₙ₊₁",ink)
+meter("下道带心",next,2,"mm",violet)
+meter("带心间距",p*x,2,"mm",gold)

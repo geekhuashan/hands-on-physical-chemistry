@@ -1,0 +1,72 @@
+多照一倍时间，分子会多醒几次？
+照一份时长
+照两份时长
+蓝光落卡|蓝色光点落向纸套外的卡面，两档都用同一波长，每粒光子的能量相同。|E_\gamma=\frac{hc}{\lambda}
+逐粒记账|沿右图金点向下看累计吸收能量，把它除以每粒光子的能量就得到初级激发次数。|N_{\mathrm{exc}}=\frac{E_a}{E_\gamma}
+换算当量|再用激发次数除以阿伏伽德罗常数，沿金点向左读出纳摩尔数，切换时长可比终点。|n_{\mathrm{exc}}=\frac{N_{\mathrm{exc}}}{N_A}
+假设弱蓝光照射下吸收速率恒定，四百五十纳米蓝光吸收一毫焦对应约三点七六纳摩尔初级激发，卡面变色仅作示意。
+半露变色卡
+激发当量
+延长照射
+===画面===
+const u=t, dose=(1+k)*u, wave=450*1e-9;
+const photon=6.626e-34*2.998e8/wave, amount=dose*1e6/(photon*6.022e23);
+const ox=382, oy=246, dx=101, dy=25, slope=1e6/(photon*6.022e23);
+const gx=ox+dx*dose, gy=oy-dy*amount, rx=ox+dx, ry=oy-dy*slope;
+const glow=0.68*clip(dose/2), beam=t<1?1:0;
+box(47,104,227,146,faint,0.48,16);
+box(52,99,221,145,ink,0.91,13);
+box(60,107,205,129,muted,0.23,9);
+box(147,107,118,129,violet,glow,9);
+frame(52,99,221,145,ink,1,0.6,13);
+for(let i=0;i<6;i++){
+const yy=118+20*i;
+line(151,yy,258,yy,blue,1,0.09);
+}
+for(let i=0;i<20;i++){
+const px=158+24*(i%5), py=132+26*floor(i/5);
+dot(px,py,2,muted,0.48);
+ring(px,py,4+2*clip(dose/2),violet,1,0.62*clip(dose/2));
+}
+box(32,89,117,166,faint,1,12);
+frame(32,89,117,166,muted,2,0.9,12);
+line(44,101,44,242,muted,1,0.53);
+line(143,96,143,248,ink,2,0.74);
+line(148,100,148,243,blue,2,0.52);
+for(let i=0;i<8;i++){
+const yy=111+17*i;
+line(128-(i%2)*5,yy,138,yy,muted,1,0.68);
+}
+box(168,26,82,27,faint,1,8);
+frame(168,26,82,27,muted,1.5,0.86,8);
+box(180,46,58,7,blue,0.65+0.35*beam,3);
+line(180,55,154,99,blue,1,0.49*beam);
+line(238,55,260,99,blue,1,0.49*beam);
+arrow(209,58,209,94,blue,2,0.48*beam);
+for(let i=0;i<6;i++){
+const phase=(u*(1+k)*8+i/6)%1, px=183+10*i+(i-2.5)*6*phase, py=57+53*phase;
+dot(px,py,2.6,aqua,beam*sin(pi*phase));
+}
+line(150,226,263,226,faint,2,0.75);
+line(150,226,150+56*dose,226,gold,2,0.9);
+dot(150+56*dose,226,3,gold);
+for(let i=1;i<5;i++){
+const hy=oy-44*i;
+line(ox,hy,596,hy,faint,1,0.62);
+}
+dash(rx,oy,rx,ry,muted,1,0.55);
+dash(ox,ry,rx,ry,muted,1,0.55);
+arrow(ox,oy,606,oy,muted,2);
+arrow(ox,oy,ox,34,muted,2);
+mark(360,37,"n",ink);
+mark(600,270,"Eₐ",ink);
+line(ox,oy,ox+2*dx,oy-2*dy*slope,blue,2,0.63);
+ring(rx,ry,5,ink,1,0.8);
+ring(ox,oy,4,ink,1,0.8);
+dash(gx,oy,gx,gy,gold,1,0.75);
+dash(ox,gy,gx,gy,gold,1,0.75);
+line(ox,oy,gx,gy,aqua,3,0.95);
+dot(gx,gy,8,gold,0.22);
+dot(gx,gy,4,gold);
+meter("已吸收",dose,2,"mJ",blue);
+meter("激发当量",amount,2,"nmol",gold);

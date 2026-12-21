@@ -1,0 +1,32 @@
+一层层相加，为什么只乘一次？
+推高活塞
+青绿薄层从V₁开始往上叠，碰到金色活塞前的一层也算进去。每趟移动时外压固定，可以先把薄层的体积加起来，再统一乘外压。叠满到V₂时共有0.20升，乘两档外压并带上负号，就得到−24和−20焦耳。
+===画面===
+const f=0.1+0.9*t
+const dv=0.20*f
+const y=215-140*f
+line(140,61,140,255,muted,3)
+line(478,61,478,255,muted,3)
+box(141,215,336,40,blue,0.12)
+oval(309,255,169,15,blue,0.16)
+dash(121,75,497,75,muted,2)
+line(121,215,497,215,blue,2)
+mark(96,75,"V₂",ink)
+mark(96,215,"V₁",blue)
+for(let i=0;i<10;i++){
+const bottom=215-14*i
+const h=min(14,max(0,bottom-y))
+if(h>0){
+box(141,bottom-h,336,h,aqua,0.27)
+line(141,bottom,477,bottom,aqua,1)
+}
+}
+box(140,y-8,338,8,ink,0.24)
+oval(309,y,169,11,gold,0.65)
+line(150,y,468,y,gold,2)
+line(497,y,538,y,muted,1)
+line(497,215,538,215,muted,1)
+arrow(532,215,532,y,aqua,2)
+mark(570,(215+y)/2,"ΔV",aqua)
+meter("晚卸做功",-120*dv,1,"J",violet)
+meter("早卸做功",-100*dv,1,"J",blue)

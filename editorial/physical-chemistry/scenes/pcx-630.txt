@@ -1,0 +1,60 @@
+多晒十秒，紫卡能测出多少瓦？
+照光10秒
+照光20秒
+白卡泛紫|蓝光持续落在卡面，紫色随产物累积逐渐加深，旁边的浅色格保留了起始颜色。|n_P=\Phi n_{\gamma,a}
+倒数光子|把紫格的标定产物量除以零点五，得到两倍的吸收光子量，右图的点随照射向右上移动。|n_{\gamma,a}=\frac{n_P}{\Phi}
+折算能量|把光子量乘上每微摩尔的能量，终点越高表示吸收越多，两档的平均吸收功率都约十二毫瓦。|E_a=\frac{N_Ahc}{\lambda}n_{\gamma,a}
+假设用四百纳米稳定单色光且量子产率恒为零点五，紫色深浅为示意，照十秒时吸收约零点一二焦耳。
+变色光量卡
+吸收能量
+延长照射
+===画面===
+const u=ease(t,0,0.9), duration=k===0?10:20, elapsed=duration*u, product=0.02*elapsed, photons=product/0.50, energy=0.299*photons;
+const x0=382, y0=244, sx=10, sy=720, px=x0+sx*elapsed, py=y0-sy*energy, endX=x0+sx*duration, endY=y0-sy*0.299*0.04*duration;
+box(0,0,640,300,faint);
+line(320,25,320,275,faint,1,0.6);
+box(98,31,118,40,muted,0.27,12);
+frame(98,31,118,40,muted,1.5,0.85,12);
+box(112,42,90,16,blue,0.35,6);
+line(120,62,194,62,aqua,3,0.9);
+line(112,71,97,170,blue,1,0.34);
+line(202,71,217,170,blue,1,0.34);
+for(let i=0;i<5;i++){
+const bx=125+i*16, phase=elapsed*0.64+i*0.39, fy=77+86*(phase-floor(phase));
+line(bx,76,bx,166,blue,1,0.16);
+line(bx,fy,bx,fy+7,aqua,2,0.65);
+dot(bx,fy+7,2.4,aqua,0.9);
+}
+arrow(232,101,232,154,blue,2,0.65);
+box(46,176,222,80,muted,0.24,13);
+box(46,170,222,80,ink,0.85,13);
+frame(46,170,222,80,muted,2,0.9,13);
+box(72,183,170,54,muted,0.45,8);
+box(81,187,152,46,ink,0.94,7);
+line(163,193,163,227,muted,1,0.5);
+box(96,194,54,32,violet,0.08,4);
+box(174,194,46,32,violet,0.08,4);
+box(96,194,54,32,violet,0.92*(1-exp(-5*product)),4);
+frame(96,194,54,32,violet,1.5,0.75,4);
+frame(174,194,46,32,muted,1.5,0.7,4);
+line(96,257,150,257,muted,2,0.55);
+line(96,257,96+54*u*duration/20,257,gold,2,0.95);
+for(let i=0;i<5;i++){
+const gx=x0+50*i, gy=y0-43*i;
+line(gx,62,gx,y0,faint,1,0.47);
+line(x0,gy,598,gy,faint,1,0.47);
+}
+arrow(x0,y0,602,y0,muted,1.5);
+arrow(x0,y0,x0,50,muted,1.5);
+mark(375,32,"Eₐ",ink);
+mark(609,260,"τ",ink);
+line(x0,y0,582,y0-sy*0.299*0.8,blue,2,0.38);
+ring(endX,endY,6,blue,1.5,0.85);
+dot(x0,y0,3,ink,0.8);
+dash(px,y0,px,py,gold,1,0.65);
+dash(x0,py,px,py,gold,1,0.65);
+line(x0,y0,px,py,aqua,3,0.95);
+ring(px,py,8,gold,1.4,0.5);
+dot(px,py,4,gold);
+meter("产物量",product,2,"μmol",violet);
+meter("吸收能量",energy,3,"J",aqua);

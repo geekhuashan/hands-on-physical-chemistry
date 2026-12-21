@@ -1,0 +1,71 @@
+只亮两盏，能拍出多少张照片？
+六格亮两盏
+八格亮两盏
+认灯位|看蓝色灯板上两处亮斑怎样换位置，右边小卡每换一对亮点就记下一组位置。|\binom N2=\frac{N(N-1)}2
+换图样|同一张小卡内灯位保持不动，两盏灯各自切换圆点或短横，依次点亮下方四颗记号。|2\times2=4
+数照片|右边每张小卡填满四颗记号才数完这一对灯位，把所有卡里的记号相加就得到微态数。|W=4\binom N2
+这块灯板示意固定位置的独立粒子，假设灭灯只有一种图样，亮灯的圆点与短横同能，六格数到最后共六十种。
+双亮灯板
+微态相册
+逐张翻看
+===画面===
+const slots=k===0?6:8, pairs=slots*(slots-1)/2, total=4*pairs;
+const progress=ease(t,0,0.96), photo=min(total-1,floor(progress*total)), pair=floor(photo/4), style=photo-4*pair;
+const second=floor((1+sqrt(1+8*pair))/2), first=pair-second*(second-1)/2;
+const spacing=32, start=157-(slots-1)*spacing/2, leftLamp=start+spacing*first, rightLamp=start+spacing*second;
+box(0,0,640,300,faint);
+line(321,26,321,274,faint,1,0.65);
+box(24,58,266,187,faint,0.55,18);
+frame(24,58,266,187,muted,1,0.85,18);
+box(32,91,250,71,blue,0.12,12);
+frame(32,91,250,71,muted,1,0.55,12);
+dot(39,73,2.5,muted);
+dot(275,73,2.5,muted);
+dot(39,230,2.5,muted);
+dot(275,230,2.5,muted);
+box(136,65,42,16,faint,0.85,7);
+dot(150,73,3,aqua);
+dot(164,73,3,aqua);
+line(leftLamp,147,leftLamp,174,gold,1,0.6);
+line(leftLamp,174,112,193,gold,1,0.6);
+line(rightLamp,147,rightLamp,174,aqua,1,0.6);
+line(rightLamp,174,202,193,aqua,1,0.6);
+for(let i=0;i<8;i++){
+if(i<slots){
+const x=start+spacing*i, lit=i===first||i===second, tone=i===first?gold:aqua, bar=i===first?style>=2:style-2*floor(style/2)===1;
+dot(x,126,13,faint);
+ring(x,126,12.5,lit?tone:muted,1,lit?0.95:0.55);
+dot(x,126,10,lit?tone:blue,lit?0.9:0.14);
+arc(x,126,8,3.45,4.75,ink,1,lit?0.55:0.18);
+if(lit){
+if(bar){line(x-4,126,x+4,126,faint,2.5);}
+else{dot(x,126,2.7,faint);}
+}
+line(x,150,x,153,muted,1,0.6);
+}
+}
+dot(112,204,17,gold,0.16);
+dot(202,204,17,aqua,0.16);
+ring(112,204,16,gold,1.2,0.85);
+ring(202,204,16,aqua,1.2,0.85);
+if(style>=2){line(105,204,119,204,gold,3);}
+else{dot(112,204,4,gold);}
+if(style-2*floor(style/2)===1){line(195,204,209,204,aqua,3);}
+else{dot(202,204,4,aqua);}
+for(let j=0;j<28;j++){
+if(j<pairs){
+const row=floor(j/4), col=j-4*row, x=350+68*col, y=22+37*row, current=j===pair;
+const b=floor((1+sqrt(1+8*j))/2), a=j-b*(b-1)/2;
+box(x,y,61,32,current?blue:faint,current?0.27:0.40,5);
+frame(x,y,61,32,current?gold:muted,current?1.6:1,current?1:0.32,5);
+for(let q=0;q<8;q++){
+if(q<slots){dot(x+30+(q-(slots-1)/2)*6.4,y+9,2,q===a?gold:q===b?aqua:muted,j<=pair?1:0.25);}
+}
+for(let s=0;s<4;s++){
+const seen=4*j+s<=photo, active=current&&s===style;
+dot(x+13+12*s,y+22,active?3.4:2.4,active?gold:seen?aqua:muted,seen?1:0.25);
+}
+}
+}
+meter("位置组合",pair+1,0,"组",blue);
+meter("已数微态",photo+1,0,"种",aqua);

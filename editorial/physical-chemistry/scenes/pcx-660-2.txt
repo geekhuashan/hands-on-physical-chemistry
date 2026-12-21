@@ -1,0 +1,32 @@
+细边挪一下扫过多大？
+推开细边
+假设细边长L为10厘米，俯视图把横向位移放大了。琥珀色细边从虚线向右挪，扫出的青色小片始终和细边一样长。dx从1毫米增到3毫米，小片宽了三倍，长乘宽得到的dA也从1增到3平方厘米。
+===画面===
+const lengthCm=10
+const stepMm=1+2*t
+const areaCm2=lengthCm*stepMm/10
+const start=277
+const edge=start+83*stepMm
+box(88,82,453,150,blue,0.08,0)
+frame(81,75,467,164,muted,2,6)
+box(89,83,188,148,blue,0.19,0)
+box(start,83,edge-start,148,aqua,0.36,0)
+line(89,82,edge,82,blue,2)
+line(89,232,edge,232,blue,2)
+line(89,82,89,232,blue,2)
+dash(start,67,start,247,muted,2)
+line(edge,78,edge,236,gold,5)
+dot(edge,82,4,gold)
+dot(edge,232,4,gold)
+line(58,82,58,232,muted,1.5)
+line(52,82,64,82,muted,1.5)
+line(52,232,64,232,muted,1.5)
+mark(36,157,"L",ink)
+line(start,58,start,69,muted,1)
+line(edge,58,edge,69,muted,1)
+arrow(start,62,edge,62,gold,2)
+mark((start+edge)/2,37,"dx",ink)
+line((start+edge)/2,232,(start+edge)/2,250,aqua,2)
+mark((start+edge)/2,269,"dA",ink)
+meter("外移距离",stepMm,1,"mm",gold)
+meter("扫过面积",areaCm2,1,"cm²",aqua)

@@ -1,0 +1,31 @@
+升温一点，μ为什么往下走？
+缩小升温格
+曲线用假设的μᵢ作示意。蓝色横段是升温的ΔT，红色竖箭头是向下的Δμᵢ。把升温格从0.50缩到0.05开尔文，斜线就贴近灰色切线。向下的变化除以正的格宽，得到的局部斜率就是−S̄ᵢ。
+===画面===
+const dt=lerp(0.5,0.05,t)
+const slope=-18-10*dt
+const x0=213
+const y0=97
+const x1=x0+600*dt
+const y1=y0-8*slope*dt
+arrow(63,249,584,249,muted,2)
+arrow(63,249,63,33,muted,2)
+dash(68,y0,566,y0,faint,2)
+dash(x0,y0,x0,249,muted,1,0.65)
+line(103,70.6,550,177.88,muted,2)
+for(let i=0;i<50;i++){
+const a=-0.19+0.015*i
+const b=a+0.015
+line(x0+600*a,y0+8*(18*a+10*a*a),x0+600*b,y0+8*(18*b+10*b*b),ink,3)
+}
+line(x0,y0,x1,y1,gold,3)
+line(x0,y0,x1,y0,blue,4)
+arrow(x1,y0,x1,y1,red,2)
+dot(x0,y0,4,ink)
+dot(x1,y1,4,gold)
+mark(38,44,"μᵢ",ink)
+mark(592,270,"T",ink)
+mark((x0+x1)/2,65,"ΔT",blue)
+mark(x1+34,y1+25,"Δμᵢ",red)
+meter("升温格宽",dt,2,"K",blue)
+meter("两点斜率",slope,1,"J mol⁻¹ K⁻¹",gold)

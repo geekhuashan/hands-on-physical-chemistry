@@ -1,0 +1,37 @@
+功率里怎么有两个电流？
+调低外接电阻
+把蓝边I看成每秒通过的电荷，金边Uₗ看成每份电荷交给负载的能量。两边相乘，涂色面积就表示P。金边又等于I乘Rₗ，所以乘积里有两个I。外阻从1.2欧减到0.3欧，金边缩短，蓝边拉长，功率仍从4.8瓦升到7.5瓦。
+===画面===
+const E=3
+const r=0.3
+const R=1.2-0.9*t
+const I=E/(r+R)
+const U=I*R
+const P=I*U
+const x=124
+const y=225
+const w=80*I
+const h=61*U
+box(x,y-h,w,h,aqua,0.20)
+for(let i=1;i<5;i++){
+const gx=x+80*i
+if(gx<x+w-1){
+line(gx,y-h,gx,y,aqua,1,0.55)
+}
+}
+for(let i=1;i<5;i++){
+const gy=y-30.5*i
+if(gy>y-h+1){
+line(x,gy,x+w,gy,aqua,1,0.55)
+}
+}
+line(x,y-h,x+w,y-h,muted,2)
+line(x+w,y-h,x+w,y,muted,2)
+line(x,y-h,x,y,gold,5)
+line(x,y,x+w,y,blue,5)
+dot(x,y,4,ink)
+mark(83,y-h/2,"Uₗ",gold)
+mark(x+w/2,256,"I",blue)
+mark(x+w/2,y-h/2,"P",ink)
+meter("端电压",U,2,"V",gold)
+meter("功率",P,2,"W",aqua)

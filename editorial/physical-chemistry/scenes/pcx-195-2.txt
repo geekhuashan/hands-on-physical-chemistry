@@ -1,0 +1,27 @@
+一减去什么，就知道有同伴？
+扩大有邻区
+上方整条代表全部结果，蓝区是四邻全为水的概率P₀。下方放大整条最右侧的十分之一。糖占比为百分之一时，金区占上方整条约百分之三点九四。扣掉蓝区，余下每种有邻糖的排法只计一次。
+===画面===
+const x = 0.01+0.01*t
+const p0 = pow(1-x,4)
+const whole = 510
+const cut = 65+whole*p0
+const zoomCut = 185+390*(p0-0.9)/0.1
+box(65,61,whole,54,blue,0.78)
+box(cut,61,575-cut,54,gold)
+frame(65,61,whole,54,ink,2)
+line(cut,61,cut,115,ink,2)
+mark(320,39,"1",ink)
+mark(280,88,"P₀",ink)
+frame(524,59,51,58,ink,2)
+line(524,117,185,181,muted,1.5)
+line(575,117,575,181,muted,1.5)
+box(185,181,zoomCut-185,63,blue,0.78)
+box(zoomCut,181,575-zoomCut,63,gold)
+frame(185,181,390,63,ink,2)
+line(zoomCut,181,zoomCut,244,ink,2)
+dash(cut,117,zoomCut,181,muted,1.5)
+const mid = (zoomCut+575)/2
+mark(mid,270,"≥1",ink)
+meter("无邻糖概率",100*p0,2,"%",blue)
+meter("有邻糖概率",100*(1-p0),2,"%",gold)

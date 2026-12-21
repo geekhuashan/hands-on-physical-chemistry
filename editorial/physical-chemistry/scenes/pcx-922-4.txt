@@ -1,0 +1,29 @@
+吸引只抬高了哪边的机会？
+加大两格吸引
+示意取ε＝0。每个舱里，蓝区和灰区分别是右格有珠和空着的机会。左舱的左格空着，蓝灰宽度比一直是1。右舱的左格有珠，蓝灰比涨到3。两舱的宽度比再相除，就是e的βJ次方。
+===画面===
+const w=exp(t*log(3))
+const split=240/(1+w)
+frame(53,45,534,198,ink,2,1,16)
+line(320,46,320,241,muted,2)
+for(let i=0;i<2;i++){
+const x=66+268*i
+const a=i==0?120:split
+const cx=x+120
+frame(cx-32,66,64,43,muted,1.5,1,6)
+ring(cx,87,11,muted,1.5)
+if(i==1){
+dot(cx,87,11,blue)
+}
+mark(cx-53,87,"s₁",ink)
+line(cx,110,cx,131,muted,1.5)
+box(x,132,a,84,muted,0.13)
+box(x+a,132,240-a,84,blue,0.22)
+frame(x,132,240,84,muted,1.5,1,6)
+line(x+a,132,x+a,216,gold,3)
+ring(x+a/2,173,12,muted,1.5)
+dot(x+a+(240-a)/2,173,12,blue)
+mark(cx,265,"s₂",ink)
+}
+meter("左舱蓝灰比",1,0,"1",muted)
+meter("右舱蓝灰比",w,2,"1",blue)

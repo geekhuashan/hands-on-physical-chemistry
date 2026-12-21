@@ -1,0 +1,32 @@
+流出的热为何带负号？
+拉近两个读数
+蓝线表示裸杯降温，金点固定在1200秒。右侧读数逐渐靠近金点，红段所示的负温差除以灰段所示的正时间差，得到的平均斜率逼近金色切线斜率。瞬时斜率乘热容等于−P。
+===画面===
+const h=900-840*t;
+const T1=20+60*exp(-1);
+const T2=20+60*exp(-(1200+h)/1200);
+const x1=290;
+const y1=245-2.5*(T1-20);
+const x2=80+0.175*(1200+h);
+const y2=245-2.5*(T2-20);
+const s=(T2-T1)/h;
+line(80,245,565,245,muted,2);
+line(80,245,80,60,muted,2);
+mark(580,245,"t",muted);
+mark(55,55,"T",muted);
+dash(80,y1,550,y1,faint,1);
+for(let i=0;i<60;i++){
+const a=2700*i/60;
+const b=2700*(i+1)/60;
+line(80+0.175*a,245-150*exp(-a/1200),80+0.175*b,245-150*exp(-b/1200),blue,3);
+}
+line(210,y1-80*2.5*exp(-1)/3.5,405,y1+115*2.5*exp(-1)/3.5,gold,3);
+line(x1,y1,x2,y2,violet,2);
+dash(x1,y1,x2,y1,muted,2);
+line(x2,y1,x2,y2,red,3);
+dot(x1,y1,4,gold);
+dot(x2,y2,3,violet);
+mark((x1+x2)/2,y1-22,"Δt",muted);
+mark(x2+28,(y1+y2)/2,"ΔT",red);
+meter("读数间隔",h,0,"s",muted);
+meter("平均斜率",s,4,"K/s",violet);

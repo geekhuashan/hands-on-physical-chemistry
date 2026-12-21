@@ -1,0 +1,76 @@
+只换参考卡片，反应会掉头吗？
+参考pH7
+参考pH6
+滴酸入杯|向杯中滴入酸液，紫色逐渐偏粉，左侧酸度读数从七点四降到七，先看实际状态怎样改变。|\mathrm{pH}=-\log_{10}a_H
+拆开账目|右图虚线代表所选参考的标准项，金箭头从虚线接到实点，把实际酸度贡献补进总账。|\Delta_rG=\Delta_rG^\oplus+RT\ln[Q_0a_H/a_{H,0}]
+合看结果|实点沿斜线向左上移动，两种参考都从负四点五九走到负二点二一，标准项改变却不改变合计。|\Delta_rG=-4\,\mathrm{kJ\,mol^{-1}}+RT\ln(2\,10^{7-\mathrm{pH}})
+假设温度310开尔文、净生成一个质子且其余反应商为2，初态读数约为−4.59千焦每摩尔，杯色仅作示意。
+滴酸的透明杯
+标准项与总账
+慢慢滴入酸液
+===画面===
+const u=ease(t,0,0.9), ph=7.4-0.4*u, rt=8.314*310/1000;
+const ref=k===0?7:6, base=-4+(7-ref)*rt*log(10);
+const correction=rt*log(2*pow(10,ref-ph)), energy=base+correction;
+const px=380+500*(ph-7), py=120-18*energy, by=120-18*base;
+box(0,0,640,300,faint);
+frame(24,22,266,256,faint,1,0.5,18);
+frame(348,22,272,256,faint,1,0.5,18);
+box(71,122,174,119,violet,0.42,9);
+box(71,122,174,119,red,0.32*u,9);
+oval(158,122,87,10,violet,0.65);
+oval(158,122,87,10,red,0.42*u);
+line(65,85,65,235,ink,3,0.85);
+line(251,85,251,235,ink,3,0.85);
+arc(81,235,16,pi/2,pi,ink,3,0.85);
+arc(235,235,16,0,pi/2,ink,3,0.85);
+line(81,251,235,251,ink,3,0.85);
+oval(158,85,93,10,ink,0.08);
+arc(158,85,93,0,pi,muted,1,0.5);
+line(79,101,79,226,ink,2,0.2);
+for(let i=0;i<5;i++){
+const yy=139+21*i;
+line(229,yy,242,yy,muted,1.5,0.8);
+}
+box(171,33,35,15,muted,0.85,5);
+box(180,46,17,27,ink,0.8,4);
+line(185,73,185,82,ink,3);
+const phase=6*u-floor(6*u), dy=85+32*phase;
+oval(185,dy,4,6,red,u<1?0.9:0);
+ring(185,124,5+20*phase,red,1.5,u<1?(1-phase)*0.65:0);
+for(let i=0;i<7;i++){
+const cx=96+19*i, cy=174+14*sin(i*1.8+u*2*pi);
+dot(cx,cy,3,aqua,0.42);
+}
+arrow(115,207,139,211,aqua,2,0.5+0.25*sin(pi*u));
+arrow(193,151,173,146,aqua,2,0.5+0.25*sin(pi*u));
+box(94,257,128,13,k===0?blue:gold,0.75,3);
+for(let i=0;i<5;i++){
+const xx=380+50*i;
+line(xx,57,xx,253,faint,1,0.55);
+}
+for(let i=0;i<6;i++){
+const yy=66+36*i;
+line(373,yy,593,yy,faint,1,0.55);
+}
+arrow(372,258,602,258,muted,1.5);
+arrow(373,259,373,44,muted,1.5);
+mark(602,278,"pH",ink);
+mark(359,43,"ΔᵣG",ink);
+dash(376,120,593,120,muted,1,0.7);
+dash(380,by,590,by,k===0?blue:gold,2,0.85);
+mark(605,by,"ΔᵣG⊕",k===0?blue:gold);
+for(let i=0;i<40;i++){
+const a=7+i*0.01, b=a+0.01, ga=-4+rt*log(2*pow(10,7-a)), gb=-4+rt*log(2*pow(10,7-b));
+line(380+500*(a-7),120-18*ga,380+500*(b-7),120-18*gb,blue,2,0.4);
+const c=7.4-0.4*u*i/40, d=7.4-0.4*u*(i+1)/40;
+line(380+500*(c-7),120-18*(-4+rt*log(2*pow(10,7-c))),380+500*(d-7),120-18*(-4+rt*log(2*pow(10,7-d))),aqua,3);
+}
+ring(580,120-18*(-4+rt*log(2*pow(10,-0.4))),5,muted,2);
+dash(px,py,px,258,muted,1,0.7);
+arrow(px,by,px,py,gold,3);
+dot(px,by,4,k===0?blue:gold);
+dot(px,py,6,aqua);
+ring(px,py,10,aqua,1,0.45);
+meter("实际pH",ph,2,"",violet);
+meter("自由能",energy,2,"kJ/mol",aqua);

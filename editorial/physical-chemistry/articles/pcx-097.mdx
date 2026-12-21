@@ -1,0 +1,79 @@
+---
+title: "绕不同冷热路线会欠下两份熵吗？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-097"
+summary: "饭盒可以先泡温水再冷却，也可以经过另一条冷热路线。相同端点会留下不同的熵差吗？"
+tags: ["生活里的物理化学"]
+---
+
+两只饭盒并排坐在水浴里，探针都停在330开尔文。可就在读数稳住之前，一支探针往上爬，另一支却往下掉。同一盆水，怎么一会儿给热，一会儿收热？
+
+两只密封硬盒装得一样，都从300开尔文起步，也都等到盒心和盒盖温度一致才算到站。其中一只在360开尔文折返。猜猜它降温时，右图已经涂出的面积会缩回多少？
+
+<Experiment name="pcx-097" revision="4f624226a0f0c219" />
+
+切换直达和绕经两条路线，拖动滑杆推进冷热历程。左边盒子随均温变色，右边亮点沿同一条曲线进退。盯住折返处那片红色，它的退去让你看见，升温时多记下的面积怎样被降温逐条扣回。
+
+## 热量出了门，账上怎么写
+
+光数吸进和放出的焦耳，容易漏掉热量在哪个温度交接。想象用手推一只小气缸的活塞。气体在高温下吸热膨胀，隔热膨胀到低温，再等温压缩放热，最后隔热压回起点。可逆地走这圈，条件只需微调就能倒走，传热两侧的温差趋于零。卡诺关系说，两段热量的大小之比等于绝对温度之比。各自除以温度，再把放热记成负数，两笔便抵消。
+
+$$
+\frac{Q_h}{T_h}+\frac{Q_c}{T_c}=0
+$$
+
+<StepFigure name="pcx-097-1" revision="7a12353a9e7325b4" />
+
+$Q_h$和$Q_c$是气体收到的带符号热量，单位为焦耳，一正一负。$T_h$和$T_c$是两热源的开尔文温度，每笔热温比都以焦耳每开尔文计。两段隔热路各记零。
+
+## 两条路怎么对上账
+
+卡诺圈只有两个传热温度，饭盒的温度却一路在变。对组成固定、只做体积功的系统，在压强与体积图上用等温线和可逆绝热线铺出许多小卡诺圈。公共边走过两遍，方向相反。等温边上的热量反号、分母相同，绝热边两遍都为零。把网格越铺越细，剩下的外沿就贴向原来的可逆回路。
+
+$$
+\oint\frac{\delta Q_{\mathrm{rev}}}{T}=0
+$$
+
+<StepFigure name="pcx-097-2" revision="ec8efb650ab29bea" />
+
+$\delta Q_{\mathrm{rev}}$是可逆小段传入的带符号热量，$T$取交接当时的绝对温度，积分把各段热温比加起来。一条路去、另一条路倒着回，回程每笔都反号。整圈为零，两条路正着走的总账便相等。于是可以用它给两个平衡状态之间的熵差定值。
+
+$$
+S_2-S_1=\int_1^2\frac{\delta Q_{\mathrm{rev}}}{T}
+$$
+
+<small className="pc-formula-note">沿可逆路线从起点走到终点，每小段用收进或放出的热量除以当时的绝对温度，带着正负号加起来。</small>
+
+$S_1$和$S_2$是起点和终点的熵，差值仍以焦耳每开尔文计。
+
+## 多涂出来的面积去哪了
+
+设盒与内容物合计热容恒为100焦耳每开尔文，体积固定，无相变，也无其他形式的功。两条路线都在各自恒温水浴里等到平衡，忽略转移时的换热。算盒子的熵差时，可以想象换用一串温度紧挨着的水浴，让传热温差趋于零。
+
+盒温挪动$\mathrm dT$，交换的热量是$C\,\mathrm dT$，除以当时的温度，就得到高$C/T$、带符号宽$\mathrm dT$的窄条。升温往右添，降温往左扣。窄条越切越细，面积之和趋于积分。把100焦耳每开尔文代入，从300积到330开尔文。
+
+$$
+\Delta S=C\ln\!\left(\frac{330}{300}\right)\approx9.53\,\mathrm{J/K}
+$$
+
+<StepFigure name="pcx-097-3" revision="4d2dc54378c6fa75" />
+
+$\ln$是自然对数，330和300用同一温标，单位在比值中约去。绕经360开尔文时，330以上的窄条先添后扣，两只盒子的熵都增加约9.53焦耳每开尔文。
+
+<figure className="pc-model not-prose"><fieldset><legend>同样接收 600 焦耳的热</legend><div className="pc-choices"><label><input name="pc-3-6" className="pc-choice-0" type="radio" value="0" defaultChecked />300 K</label><label><input name="pc-3-6" className="pc-choice-1" type="radio" value="1" />400 K</label><label><input name="pc-3-6" className="pc-choice-2" type="radio" value="2" />600 K</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">恒温热源熵增 <strong>2 J/K</strong></span><span className="pc-now pc-now-1">恒温热源熵增 <strong>1.5 J/K</strong></span><span className="pc-now pc-now-2">恒温热源熵增 <strong>1 J/K</strong></span></div><div className="pc-row pc-row-0"><span>300 K</span><span><b style={{width:"100.000%"}} /></span><span>2 J/K</span></div><div className="pc-row pc-row-1"><span>400 K</span><span><b style={{width:"75.000%"}} /></span><span>1.5 J/K</span></div><div className="pc-row pc-row-2"><span>600 K</span><span><b style={{width:"50.000%"}} /></span><span>1 J/K</span></div><figcaption>热源温度保持恒定，用吸收的热量除以热力学温度。低温端得到的熵比高温端失去的多，合起来就是一次热传递的熵增。</figcaption></figure>
+
+## 探针停了，水浴还记得
+
+直达盒吸热3000焦耳，绕路盒先吸6000焦耳，再放3000焦耳。恒温水浴用自己收到的热量除以自身温度，直达时记$-3000/330$，绕路时两盆合记$-6000/360+3000/330$，单位都是焦耳每开尔文。各加上盒子的熵增，两条路线的总熵产生分别约为0.44和1.96焦耳每开尔文。若换成一盒浓汤，升温时盒盖和汤心可能差好几度，实测热量除以盒盖读数便算不出盒子的熵变。
+
+等两支探针都停在330开尔文，再看一眼刚才往下走的那支。多带来的3000焦耳，已经交给最后那盆水了。
+
+<small>生活里的物理化学　·　097　·　[知识树 · 熵的状态函数定义](/topics/physical-chemistry#s-3.4)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§3.4「熵的概念」，第 140–143 页</summary>
+
+把任意可逆循环分解为许多微小 Carnot 循环，内部热量交换互相抵消，剩下边界上的热温商。式（3.7）的闭合积分为零，使两平衡态之间的可逆热温商积分与路径无关。于是式（3.8）用它定义熵差 ΔS，式（3.9）写成 dS=δQ<sub>R</sub>/T。S 是状态函数，δQ<sub>R</sub> 仍表示沿所选可逆路径交换的热，计算熵差时必须保留这一条件。
+
+</details>

@@ -1,0 +1,30 @@
+同一份能量，升温后算几份？
+升高温度
+琥珀线表示固定能量，等于三百开尔文时的热能。青绿每格宽度等于当前热能。温度从一百五十升到三百开尔文，每格宽度翻倍，固定能量从两格变为一格。β表示每焦耳对应的格数。
+===画面===
+const temp=150+150*t
+const thermal=1.380649e-23*temp
+const energy=1.380649e-23*300
+const unit=220*temp/300
+const start=104
+const end=start+220
+const mid=start+unit
+const second=mid+unit
+frame(82,142,480,50,muted,1,5)
+box(start,150,unit,34,aqua,0.26,3)
+box(mid,150,min(unit,550-mid),34,aqua,0.12,3)
+line(start,143,start,193,ink,2)
+line(mid,143,mid,193,aqua,3)
+if(second<550){
+line(second,150,second,184,aqua,2)
+}
+line(start,100,end,100,gold,5)
+line(start,92,start,108,gold,2)
+line(end,92,end,108,gold,2)
+dash(start,109,start,142,muted,1)
+dash(end,110,end,193,gold,2)
+arrow(start,220,mid,220,aqua,2)
+mark(214,70,"ε",gold)
+mark((start+mid)/2,248,"kʙT",aqua)
+meter("倒热能",1e-20/thermal,2,"10²⁰ J⁻¹",blue)
+meter("能量格数",energy/thermal,2,"无量纲",gold)

@@ -1,0 +1,36 @@
+为什么45度会压到1.43度？
+降低垂直热导率
+金色虚线标出45度的降温方向，青箭头表示热流。蓝色横边和紫色竖边按同一比例画出两项热通量。垂直热导率从200降到5时，横边不变，竖边缩为原来的四十分之一，热流夹角降到约1.43度。
+===画面===
+const lp=200-195*t;
+const g=100;
+const theta=pi/4;
+const qx=200*g*cos(theta);
+const qy=lp*g*sin(theta);
+const ratio=qy/qx;
+const phi=atan2(qy,qx);
+const ox=180;
+const oy=238;
+const w=210;
+const h=w*ratio;
+arrow(85,oy,550,oy,muted,2);
+arrow(ox,269,ox,43,muted,2);
+dash(ox,oy,ox+w,oy-w,gold,2,0.7);
+line(ox,oy,ox+w,oy,blue,4);
+line(ox+w,oy,ox+w,oy-h,violet,4);
+arrow(ox,oy,ox+w,oy-h,aqua,4);
+dash(ox+w,oy-w,ox+w,oy-h,muted,1.5);
+arc(ox,oy,65,-phi,0,aqua,2);
+mark(ox+87*cos(phi/2),oy-87*sin(phi/2)-17,"φ",aqua);
+mark(ox+w/2,oy+35,"qₓ",blue);
+mark(ox+w+35,oy-h/2-12,"qᵧ",violet);
+mark(570,oy,"x",muted);
+mark(ox,25,"y",muted);
+dot(ox,oy,4,ink);
+dot(ox+w,oy-h,4,aqua);
+if(h>=24){
+line(ox+w-11,oy,ox+w-11,oy-11,muted,1);
+line(ox+w-11,oy-11,ox+w,oy-11,muted,1);
+}
+meter("通量比",ratio,3,"1",violet);
+meter("热流夹角",phi*180/pi,2,"°",aqua);

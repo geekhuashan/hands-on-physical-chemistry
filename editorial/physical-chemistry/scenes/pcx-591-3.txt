@@ -1,0 +1,35 @@
+算速率比时什么约掉了？
+抬高门槛
+整块网格代表原来的k₁，蓝色面积代表抬高门槛后的k₂。两块面积共用的高度代表相同的频率因子，相除时就约掉了。多出的5千焦每摩尔只缩短蓝色宽度，最后约剩全宽的13.3%。
+===画面===
+const extra = 5000*t
+const fraction = exp(-extra/(8.314*298))
+const left = 112
+const fullWidth = 440
+const edge = left+fullWidth*fraction
+box(left,84,fullWidth,127,red,0.1)
+box(left,84,fullWidth*fraction,127,blue,0.3)
+for(let i=1;i<20;i++){
+const x = left+22*i
+line(x,84,x,211,muted,1,0.27)
+}
+for(let i=1;i<5;i++){
+const y = 84+25.4*i
+line(left,y,left+fullWidth,y,muted,1,0.27)
+}
+frame(left,84,fullWidth,127,muted,1.5)
+line(edge,84,edge,211,blue,2.5)
+line(left,67,left+fullWidth,67,muted,1.5)
+line(left,62,left,72,muted,1.5)
+line(left+fullWidth,62,left+fullWidth,72,muted,1.5)
+mark(332,43,"k₁",ink)
+line(left,229,edge,229,blue,2)
+line(left,224,left,234,blue,2)
+line(edge,224,edge,234,blue,2)
+mark((left+edge)/2,256,"k₂",ink)
+line(86,84,86,211,gold,2)
+line(81,84,91,84,gold,2)
+line(81,211,91,211,gold,2)
+mark(53,147,"ν",ink)
+meter("额外门槛",extra/1000,2,"kJ/mol",gold)
+meter("速率比",fraction,3,"1",blue)

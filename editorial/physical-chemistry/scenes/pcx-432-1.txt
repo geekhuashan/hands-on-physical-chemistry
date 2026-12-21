@@ -1,0 +1,30 @@
+氯离子为什么两边都算？
+移动取样薄片
+示意中，蓝、青两区的宽度是两种阳离子的份额，紫色氯离子也照这条分界线分账。上下带电粒子逆向迁移，却把电流送向同一边。拉到中间，两边各分一半，每份都配有等量的氯离子，所以A和B都加上Dₐ。
+===画面===
+const f=lerp(0.8,0.2,t)
+const split=70+500*f
+box(70,72,500*f,146,blue,0.10,8)
+box(split,72,500*(1-f),146,aqua,0.13,8)
+frame(70,72,500,146,muted,2,8)
+dash(78,145,562,145,muted,1)
+dash(split,63,split,228,gold,2)
+for(let i=0;i<6;i++){
+const left=70+(i+0.5)*500*f/6
+const right=split+(i+0.5)*500*(1-f)/6
+dot(left,116,3.5,blue)
+dot(right,116,3.5,aqua)
+dot(left,174,3.5,violet)
+dot(right,174,3.5,violet)
+}
+arrow(70+250*f+17,94,70+250*f-17,94,blue,2)
+arrow(split+250*(1-f)+8.5,94,split+250*(1-f)-8.5,94,aqua,2)
+arrow(70+250*f-17,197,70+250*f+17,197,violet,2)
+arrow(split+250*(1-f)-17,197,split+250*(1-f)+17,197,violet,2)
+mark(44,116,"+",ink)
+mark(44,174,"−",violet)
+mark(70+250*f,44,"A",blue)
+mark(split+250*(1-f),44,"B",aqua)
+mark(320,252,"Dₐ",violet)
+meter("左项除以浓度",4*f,1,"10⁻⁹ m²/s",blue)
+meter("右项除以浓度",3*(1-f),1,"10⁻⁹ m²/s",aqua)

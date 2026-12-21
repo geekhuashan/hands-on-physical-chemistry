@@ -1,0 +1,32 @@
+三百二十纳库仑怎么算出？
+增加正乳液
+液面从半毫升升到一毫升，正滴数从五十亿增到一百亿。右侧液滴的二十道短线各代表十个元电荷。滴数乘每滴的元电荷数，再乘元电荷，得到的正电荷从一百六十增到三百二十纳库仑。
+===画面===
+const V=0.5+0.5*t
+const N=10*V
+const Q=320*V
+const h=154*V
+const y=236-h
+box(116,y,139,h,gold,0.23)
+line(116,y,255,y,gold,3)
+line(116,70,116,236,muted,3)
+line(255,70,255,236,muted,3)
+line(116,236,255,236,muted,3)
+for(let i=0;i<4;i++){
+const yy=236-38.5*(i+1)
+line(101,yy,115,yy,muted,2)
+}
+arrow(77,235,77,y,blue,2)
+mark(51,211,"V",blue)
+dot(222,y+25,6,gold)
+dash(230,y+22,359,92,muted,1)
+dash(230,y+30,359,208,muted,1)
+oval(439,150,79,79,gold,0.13)
+ring(439,150,79,gold,2)
+for(let j=0;j<20;j++){
+const a=2*pi*j/20
+line(439+62*cos(a),150+62*sin(a),439+73*cos(a),150+73*sin(a),gold,3)
+}
+mark(552,150,"Z₊",gold)
+meter("正滴数",N,2,"10⁹ 颗",blue)
+meter("正电荷",Q,0,"nC",gold)

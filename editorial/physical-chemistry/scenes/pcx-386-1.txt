@@ -1,0 +1,30 @@
+取的水越多，净电荷会变吗？
+扩大取样框
+紫框从四分之一升扩到四分之三升，按点心是否入框计数。每列一个蓝点带两份正电，两个青点各带一份负电。各离子的浓度乘以带符号的价数再相加，得到每升的净电荷，示意中始终为零。
+===画面===
+const V=0.25+0.50*t
+const w=640*V
+frame(34,52,572,196,muted,2,1,22)
+box(36,83,568,162,aqua,0.07,18)
+line(48,83,592,83,aqua,2,0.5)
+box(72,99,w,126,violet,0.08,12)
+for(let i=0;i<8;i++){
+const x=112+64*i
+const y=146+32*(i-2*floor(i/2))
+dot(x,y,15,blue,0.86)
+line(x-9,y,x-1,y,ink,1.4)
+line(x-5,y-4,x-5,y+4,ink,1.4)
+line(x+1,y,x+9,y,ink,1.4)
+line(x+5,y-4,x+5,y+4,ink,1.4)
+dot(x,y-27,9,aqua,0.9)
+dot(x,y+27,9,aqua,0.9)
+line(x-4,y-27,x+4,y-27,ink,1.5)
+line(x-4,y+27,x+4,y+27,ink,1.5)
+}
+frame(72,99,w,126,violet,2,1,12)
+line(72,237,72+w,237,violet,1.5)
+line(72,232,72,242,violet,1.5)
+line(72+w,232,72+w,242,violet,1.5)
+mark(72+w/2,266,"V",violet)
+meter("取样体积",V,2,"L",violet)
+meter("净电荷量",0,0,"mmol",blue)

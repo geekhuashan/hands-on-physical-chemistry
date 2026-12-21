@@ -1,0 +1,73 @@
+气室压到半升，少掉的气体去哪了？
+压至0.50升
+压至0.75升
+压缩气室|看活塞向下压进密闭窑室，蓝色气层随之变薄，两种白色固体仍留在底槽里。|\mathrm{CaCO_3}\rightleftharpoons\mathrm{CaO}+\mathrm{CO_2}
+三量联动|气体每少一摩尔，灰白氧化钙也少一摩尔，左侧亮白碳酸钙便增加一摩尔。|\Delta n_1=-\Delta n_2=-\Delta n_3
+读出余量|沿右侧直线从空心初态追到金点，横轴读气室体积，纵轴读平衡时剩下的气体量。|n_{\mathrm{CO_2}}=\frac{pV}{R_{\mathrm g}T}
+假设在1170 K下缓慢压缩理想气体，两固体始终共存，压力维持1.00巴，半升时气体剩5.14毫摩尔，固体变化为示意。
+密闭窑室
+气量随体积
+缓慢压下活塞
+===画面===
+const u=ease(t,0,0.94), loss=(k===0?0.5:0.25)*u, v=1-loss;
+const n0=100/(8.314*1170)*1000, n=n0*v, consumed=n0*loss;
+const floorY=218, height=124*v, pistonY=floorY-height;
+const carbonate=40+8*consumed, oxide=84-8*consumed;
+const ox=382, oy=247, sx=202, sy=17.1, endV=k===0?0.5:0.75;
+const px=ox+sx*v, py=oy-sy*n, x0=ox+sx, y0=oy-sy*n0;
+const endX=ox+sx*endV, endY=oy-sy*n0*endV;
+box(34,77,246,191,muted,0.13,20);
+frame(34,77,246,191,muted,2,0.85,20);
+box(55,88,204,132,faint,0.3,4);
+box(55,pistonY,204,height,blue,0.18,2);
+dash(57,94,257,94,ink,1,0.44);
+frame(48,84,218,142,muted,2,0.85,5);
+for(let i=0;i<9;i++){
+const gy=94+15*i, gw=i%2===0?9:5;
+line(48,gy,48+gw,gy,muted,1.4,0.75);
+line(266-gw,gy,266,gy,muted,1.4,0.75);
+}
+for(let j=0;j<30;j++){
+const col=j%10, row=floor(j/10), gx=71+19*col+3*sin(j*4+12*t), gy=pistonY+height*(0.19+0.30*row)+3*cos(j*3+15*t);
+if(j<round(30*v)){
+oval(gx,gy,4.0,2.5,blue,0.87);
+dot(gx-2.6,gy,1.35,aqua,0.85);
+dot(gx+2.6,gy,1.35,aqua,0.85);
+}
+}
+box(53,pistonY-10,208,10,muted,1,3);
+line(59,pistonY-9,255,pistonY-9,ink,1.4,0.8);
+box(148,49,18,pistonY-54,muted,1,3);
+box(117,37,80,13,ink,0.93,5);
+arrow(219,43,219,69,gold,2,0.85);
+box(55,223,204,34,faint,0.42,5);
+frame(55,223,204,34,muted,1.5,0.8,5);
+line(59,223,255,223,muted,1.2,0.65);
+box(67,231,carbonate,18,faint,0.94,3);
+box(247-oxide,231,oxide,18,muted,0.95,3);
+for(let i=0;i<5;i++){
+const grain=(i+0.6)/5.2;
+dot(67+carbonate*grain,237+6*(i%2),1.4,muted,0.65);
+dot(247-oxide*grain,237+6*(i%2),1.4,ink,0.55);
+}
+line(326,34,326,268,faint,1,0.65);
+for(let i=1;i<5;i++){
+const gridX=ox+i*sx/4, gridY=oy-i*sy*n0/4;
+line(gridX,63,gridX,oy,faint,1,0.6);
+line(ox,gridY,601,gridY,faint,1,0.6);
+}
+arrow(ox,oy,610,oy,muted,2);
+arrow(ox,oy,ox,49,muted,2);
+mark(365,55,"n",ink);
+mark(605,268,"V",ink);
+line(ox,oy,x0,y0,blue,2,0.68);
+dash(endX,endY,endX,oy,aqua,1,0.48);
+ring(endX,endY,4,aqua,1.6,0.75);
+dash(ox,py,px,py,gold,1.3,0.7);
+dash(px,py,px,oy,gold,1.3,0.7);
+line(x0,y0,px,py,aqua,3,0.95);
+ring(x0,y0,6,ink,1.6,0.86);
+dot(px,py,9,gold,0.2);
+dot(px,py,4.5,gold);
+meter("气室体积",v,2,"L",blue);
+meter("气体量",n,2,"mmol",blue);

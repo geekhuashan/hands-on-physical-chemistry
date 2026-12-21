@@ -1,0 +1,34 @@
+20微米怎样算出2400帕？
+减小代入半径
+总系数暂取一，曲线按正文的γ、φ、z和cosθ计算。金点从a为20微米处移到10微米处，分子始终是0.048牛顿每米，除以换成米的a，σ_y就从2400帕升到4800帕。
+===画面===
+const a=20-10*t;
+const am=a*0.000001;
+const sigma=4*0.50*0.030*0.80/am;
+const x=140+(a-10)*36;
+const y=245-sigma*0.0375;
+dash(100,65,525,65,faint,1);
+dash(100,155,525,155,faint,1);
+dash(140,250,140,55,faint,1);
+dash(500,250,500,55,faint,1);
+arrow(100,250,550,250,muted,2);
+arrow(100,250,100,40,muted,2);
+mark(575,250,"a",ink);
+mark(70,40,"σ_y",ink);
+mark(140,275,"10",muted);
+mark(500,275,"20",muted);
+for(let i=0;i<60;i++){
+const a1=10+10*i/60;
+const a2=10+10*(i+1)/60;
+const x1=140+(a1-10)*36;
+const x2=140+(a2-10)*36;
+const y1=245-(0.048/(a1*0.000001))*0.0375;
+const y2=245-(0.048/(a2*0.000001))*0.0375;
+line(x1,y1,x2,y2,blue,3);
+}
+dash(x,250,x,y,gold,2);
+dash(100,y,x,y,gold,2);
+ring(x,y,9,gold,2);
+dot(x,y,5,gold);
+meter("颗粒半径",a,1,"μm",gold);
+meter("屈服应力",sigma,0,"Pa",blue);

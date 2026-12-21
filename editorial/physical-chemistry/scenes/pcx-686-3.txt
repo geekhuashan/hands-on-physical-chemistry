@@ -1,0 +1,32 @@
+省了水，湿痕为何还慢？
+减小孔径
+蓝色虚线标出同一已湿长度x，青色薄段表示同样短的时间内新填满的水。半径r减半时，毛细压翻倍，体积流量降为八分之一，截面积πr²降为四分之一，因此前沿速度减半。
+===画面===
+const r = 20-10*t
+const radiusM = r/1000000
+const speed = radiusM*0.072/(4*0.001*0.02)
+const flow = speed*pi*radiusM*radiusM
+const radius = 3.4*r
+const start = 355
+const front = start+105*speed/0.018
+const top = 145-radius
+const bottom = 145+radius
+box(85,top,start-85,2*radius,blue,0.16)
+box(start,top,front-start,2*radius,aqua,0.44)
+oval(85,145,0.9*r,radius,blue,0.24)
+oval(front,145,0.7*r,radius,gold,0.35)
+line(85,top,549,top,ink,2)
+line(85,bottom,549,bottom,ink,2)
+dash(start,top,start,bottom,blue,2)
+line(front,top,front,bottom,gold,3)
+arrow(start+7,167,front-7,167,gold,2)
+mark((start+front)/2,143,"dx",ink)
+line(549,top,549,bottom,muted,1,0.5)
+dash(85,234,start,234,muted,1)
+line(85,227,85,241,muted,2)
+line(start,227,start,241,muted,2)
+mark(220,256,"x",ink)
+line(front,top,front+21,top-24,gold,1.5)
+mark(front+32,top-38,"πr²",ink)
+meter("体积流量",flow*1000000000000,2,"nL/s",aqua)
+meter("前沿速度",speed*1000,1,"mm/s",gold)

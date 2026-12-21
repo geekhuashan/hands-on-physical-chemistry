@@ -1,0 +1,38 @@
+液柱拉长，电阻怎么变？
+拉长液柱
+示意中截面积 A 固定为一平方厘米，槽液的 κ 取每米一西门子。蓝柱每拉长一厘米，就多接上一段同样粗的液体，电阻多一百欧姆。把 lᵢ 从一厘米拉到三厘米，Rᵢ 也变成三倍。
+===画面===
+const length = 0.01+0.02*t
+const area = 0.0001
+const conductivity = 1
+const resistance = length/(conductivity*area)
+const width = 140*length/0.01
+const end = 100+width
+for(let i=0;i<3;i++){
+const part = min(140,max(0,width-140*i))
+if(part>0){
+box(100+140*i,109,part,93,i==1?aqua:blue,0.22)
+}
+}
+oval(100,155,16,46,blue,0.25)
+line(100,109,end,109,blue,2)
+line(100,201,end,201,blue,2)
+arc(100,155,46,pi/2,3*pi/2,blue,2,0.55)
+if(width>140){
+dash(240,111,240,199,blue,2,0.55)
+}
+if(width>280){
+dash(380,111,380,199,blue,2,0.55)
+}
+oval(end,155,17,46,aqua,0.42)
+line(end,109,end,201,blue,2)
+dash(100,91,100,65,muted,1)
+dash(end,91,end,65,muted,1)
+line(100,70,end,70,gold,2)
+line(100,64,100,76,gold,2)
+line(end,64,end,76,gold,2)
+mark((100+end)/2,44,"lᵢ",ink)
+line(end+11,191,end+32,219,muted,1)
+mark(end+44,233,"A",ink)
+meter("液柱长",100*length,2,"cm",blue)
+meter("液柱电阻",resistance,0,"Ω",blue)

@@ -1,0 +1,29 @@
+下层少的克数去哪儿了？
+调整两层质量
+两层质量用等高的色块表示，横向每一格代表10克。蓝块是mᵤ，青绿块是mₗ。青绿块从50克缩到25克，蓝块就从50克增到75克。两块始终铺满十格，总质量保持100克。
+===画面===
+const lower=50-25*t
+const upper=100-lower
+const split=80+4.8*upper
+line(62,185,578,185,muted,3)
+line(62,185,104,225,muted,2)
+line(578,185,536,225,muted,2)
+line(104,225,536,225,muted,3)
+box(80,109,split-80,75,blue,0.32)
+box(split,109,560-split,75,aqua,0.41)
+frame(80,109,480,75,ink,2)
+for(let i=1;i<10;i++){
+const x=80+48*i
+line(x,109,x,184,muted,1,0.55)
+}
+line(split,109,split,184,ink,3)
+line((80+split)/2,87,(80+split)/2,102,blue,2)
+line((split+560)/2,87,(split+560)/2,102,aqua,2)
+mark((80+split)/2,65,"mᵤ",ink)
+mark((split+560)/2,65,"mₗ",ink)
+line(80,238,560,238,muted,2)
+line(80,231,80,245,muted,2)
+line(560,231,560,245,muted,2)
+mark(320,264,"M",ink)
+meter("上层质量",upper,1,"g",blue)
+meter("下层质量",lower,1,"g",aqua)

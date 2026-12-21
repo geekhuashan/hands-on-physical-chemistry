@@ -1,0 +1,32 @@
+两个二怎么刚好约掉？
+调高活度
+示意图从圆点向左量负的对数。蓝、青两段各是 ln a，接起来就是 ln Q。把活度从 0.002 加到 0.010，两段一起缩短。分母的 2 来自两个电子，分成两等份后，每份恰好只剩一段 ln a。
+===画面===
+const a=lerp(0.002,0.010,t)
+const l=log(a)
+const w=-32*l
+const r=554
+const m=r-w
+const b=m-w
+box(b,107,w,25,aqua,0.25,3)
+box(m,107,w,25,blue,0.25,3)
+line(b,107,m,107,aqua,3)
+line(m,107,r,107,blue,3)
+line(b,77,b,92,muted,1)
+line(r,77,r,92,muted,1)
+line(b,77,r,77,muted,1)
+mark((b+r)/2,55,"lnQ",ink)
+dot(r,119,5,ink)
+dash(b,138,b,185,aqua,1)
+dash(m,135,m,229,muted,1)
+dash(r,138,r,229,blue,1)
+arrow(m,185,b,185,aqua,3)
+arrow(r,185,m,185,blue,3)
+mark((m+b)/2,207,"lna",aqua)
+mark((r+m)/2,207,"lna",blue)
+ring((m+b)/2,252,17,violet,2)
+ring((r+m)/2,252,17,violet,2)
+mark((m+b)/2,252,"e⁻",violet)
+mark((r+m)/2,252,"e⁻",violet)
+meter("反应商对数",2*l,2,"1",ink)
+meter("活度对数",l,2,"1",blue)

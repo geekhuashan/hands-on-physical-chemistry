@@ -1,0 +1,42 @@
+窄条切细，红角去哪了？
+切细窄条
+液相分数u从0.250到0.400，相对挥发度为2。Δ是气液分数之差，每条取左端的1/Δ为高。曲线在这段下降，红色表示平顶多算的面积。窄条越细，面积之和越接近积分。
+===画面===
+const start=0.25
+const span=0.15
+const step=span/(4+28*t)
+const sx=460/span
+const sy=29
+const end=start+span
+const endY=245-sy*(1+end)/(end*(1-end))
+arrow(99,245,603,245,muted,2)
+arrow(99,245,99,34,muted,2)
+dash(99,endY,559,endY,faint,1.5)
+dash(559,245,559,endY,muted,1,0.55)
+for(let i=0;i<32;i++){
+const a=start+i*step
+const width=max(0,min(step,end-a))
+if(width>0){
+const leftHeight=(1+a)/(a*(1-a))
+for(let j=0;j<8;j++){
+const p=a+j*width/8
+const q=p+width/8
+const curveHeight=(1+q)/(q*(1-q))
+const px=99+(p-start)*sx
+box(px,245-sy*curveHeight,width*sx/8,sy*curveHeight,blue,0.23)
+box(px,245-sy*leftHeight,width*sx/8,sy*(leftHeight-curveHeight),red,0.70)
+}
+line(99+(a-start)*sx,245-sy*leftHeight,99+(a+width-start)*sx,245-sy*leftHeight,gold,1.5)
+line(99+(a-start)*sx,245,99+(a-start)*sx,245-sy*leftHeight,muted,1,0.45)
+}
+}
+for(let i=0;i<80;i++){
+const p=start+span*i/80
+const q=p+span/80
+line(99+460*i/80,245-sy*(1+p)/(p*(1-p)),99+460*(i+1)/80,245-sy*(1+q)/(q*(1-q)),blue,2)
+}
+mark(99+step*sx/2,268,"Δu",ink)
+mark(597,269,"u",ink)
+mark(52,77,"1/Δ",ink)
+meter("首条宽",step,5,"1",blue)
+meter("首条面积",step*(1+start)/(start*(1-start)),3,"1",gold)

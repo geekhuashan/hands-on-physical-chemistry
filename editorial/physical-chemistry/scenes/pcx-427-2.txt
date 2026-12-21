@@ -1,0 +1,44 @@
+窄条为什么会算得更准？
+把电荷格切细
+末值取1.8伏。青色矩形以左端电压为高，末格按剩余电荷取宽。滑到两端时，格宽分别是90和18库仑，红角合计分别是54和10.8焦耳。格宽越小，矩形总面积越接近W。
+===画面===
+const width=lerp(90,18,t)
+const whole=floor(360/width)
+const tail=max(0,360-whole*width)
+const slope=1.2/360
+const error=slope*(whole*width*width+tail*tail)/2
+const left=69
+const right=565
+const base=235
+const scale=496/360
+const height=60
+dash(left,55,right,55,muted,1)
+dash(right,55,right,base,muted,1)
+for(let i=0;i<20;i++){
+const start=i*width
+const span=min(width,360-start)
+if(span>0){
+const x=left+start*scale
+const y=base-height*(3-slope*start)
+const w=span*scale
+box(x,y,w,base-y,aqua,0.25)
+line(x,y,x,base,aqua,1,0.7)
+line(x,y,x+w,y,aqua,2)
+for(let j=0;j<10;j++){
+const f=(j+0.5)/10
+line(x+w*f,y,x+w*f,y+height*slope*span*f,red,1.5,0.8)
+}
+}
+}
+line(left,55,right,127,blue,3)
+arrow(left,base,599,base,muted,2)
+arrow(left,base,left,31,muted,2)
+line(left,base+14,left+width*scale,base+14,gold,2)
+line(left,base+9,left,base+19,gold,2)
+line(left+width*scale,base+9,left+width*scale,base+19,gold,2)
+mark(left+width*scale/2,274,"dq",ink)
+mark(44,41,"U",ink)
+mark(601,253,"q",ink)
+mark(right,260,"qf",ink)
+meter("电荷格宽",width,0,"库仑",gold)
+meter("多算电能",error,1,"焦耳",red)

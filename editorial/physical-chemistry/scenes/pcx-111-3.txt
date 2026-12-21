@@ -1,0 +1,31 @@
+为啥珠子越多，挤一边越少见？
+增加珠子
+每格是一种等可能的摆法，两格红色分别代表全右和全左。珠子从４颗增至８颗，总格数从１６增至２５６，红格始终只有两格，占比从１２．５％降到约０．７８％。
+===画面===
+const count = min(8,4+floor(5*t))
+const cols = pow(2,ceil(count/2))
+const rows = pow(2,floor(count/2))
+const total = pow(2,count)
+const stepX = (456+24*t)/cols
+const stepY = (176+16*t)/rows
+const startX = 320-cols*stepX/2
+const startY = 150-rows*stepY/2
+const gap = count<7 ? 4 : 2
+frame(startX-5,startY-5,cols*stepX+10,rows*stepY+10,muted,1,5)
+for(let i=0;i<16;i++){
+for(let j=0;j<16;j++){
+if(i<cols){
+if(j<rows){
+const end = i==0 ? j==0 : i==cols-1 ? j==rows-1 : false
+const x = startX+i*stepX+gap/2
+const y = startY+j*stepY+gap/2
+box(x,y,stepX-gap,stepY-gap,end ? red : blue,end ? 0.92 : 0.24,2)
+}
+}
+}
+}
+mark(startX+stepX/2,33,"0",red)
+mark(startX+(cols-0.5)*stepX,267,"N",red)
+mark(320,267,"2ᴺ",ink)
+meter("珠子总数",count,0,"颗",blue)
+meter("挤一边概率",200/total,count==4 ? 1 : 2,"%",red)

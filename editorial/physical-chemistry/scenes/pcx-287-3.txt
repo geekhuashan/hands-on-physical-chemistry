@@ -1,0 +1,33 @@
+第二份液态水拉低多少？
+计入第二份水
+蓝线先扣除甲烷的负生成值而上升，再因氧气的生成值为零而走平。紫线计入二氧化碳，青线计入第一份液态水。沿步骤轴拖动，金线逐步计入第二份水，降幅与青线相同，终点为−817.8。
+===画面===
+const value = -580.7-237.1*t
+const y0 = 64
+const scale = 0.218
+const yM = y0-50.8*scale
+const yC = y0+343.6*scale
+const yW = y0+580.7*scale
+const yF = y0+817.8*scale
+const y = y0-value*scale
+const x = 444+111*t
+arrow(74,259,74,34,muted,2)
+arrow(74,259,604,259,muted,2)
+dash(75,y0,576,y0,muted,1)
+dash(75,yW,444,yW,faint,2)
+dash(75,yF,565,yF,faint,2)
+line(104,y0,182,yM,blue,4)
+line(182,yM,249,yM,blue,4)
+line(249,yM,343,yC,violet,4)
+line(343,yC,444,yW,aqua,4)
+dash(444,yW,555,yF,gold,2,0.5)
+line(444,yW,x,y,gold,4)
+dot(104,y0,4,blue)
+dot(343,yC,4,violet)
+ring(555,yF,6,gold,2)
+dot(x,y,6,gold)
+mark(41,33,"ΔG",ink)
+mark(53,64,"0",muted)
+mark(600,231,"步骤",ink)
+meter("第二份水",t,2,"mol",gold)
+meter("入账合计",value,1,"kJ/mol",blue)

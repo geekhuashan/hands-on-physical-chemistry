@@ -1,0 +1,29 @@
+哪份库存先限制电荷？
+减少可用锌
+把库存换成能通过的电子量，再用圆面积示意。蓝圆随锌从10减到5毫摩尔而缩小，紫圈固定代表0.012摩尔电子。金色重合区就是min选出的nₑ，先由紫圈限制，后由蓝圆限制，乘F所得Q从1158降到965库仑。
+===画面===
+const nz=0.010-0.005*t
+const ne=min(2*nz,0.012)
+const rz=105*sqrt(2*nz/0.020)
+const rm=105*sqrt(0.012/0.020)
+const rn=min(rz,rm)
+const q=ne*96500
+dot(285,150,rz,blue,0.18)
+dot(285,150,rn,gold,0.55)
+ring(285,150,rz,blue,3)
+ring(285,150,rm,violet,3)
+line(285,150,285+rz*cos(0.7),150+rz*sin(0.7),blue,2)
+line(285,150,285+rm*cos(2.4),150+rm*sin(2.4),violet,2)
+dot(285,150,3,ink)
+line(285+rz*cos(0.7),150+rz*sin(0.7),425,230,blue,2)
+line(285+rm*cos(2.4),150+rm*sin(2.4),155,230,violet,2)
+mark(449,234,"Zn",blue)
+mark(129,234,"Mn",violet)
+mark(285,126,"nₑ",ink)
+arrow(306,145,450,105,gold,3)
+frame(455,65,110,70,gold,2,1,12)
+mark(510,100,"Q",ink)
+arc(285,150,119,3.5,5.3,muted,1,0.5)
+arrow(351,51,360,65,muted,2,0.5)
+meter("可用锌",nz*1000,1,"mmol",blue)
+meter("电荷",q,0,"C",gold)

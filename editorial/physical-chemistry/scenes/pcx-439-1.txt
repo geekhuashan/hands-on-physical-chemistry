@@ -1,0 +1,32 @@
+一份氢气会放出几个电子？
+推进氢气氧化
+示意中，左侧两个浅蓝圆同属一个H₂。滑到一半，已有一个金色H⁺进入液体，同时一个红色e⁻沿铂片上方的导线离开。用半个H₂作计量单位，右边两项的系数就都写一。
+===画面===
+const p=clip(t)
+const xPt=305
+const y1=154
+const y2=222
+box(318,124,275,139,aqua,0.09,16)
+line(318,124,593,124,aqua,2,0.65)
+box(293,108,24,151,muted,0.26,5)
+line(305,112,305,61,muted,5)
+line(305,61,568,61,muted,5)
+mark(273,94,"Pt",ink)
+mark(146,242,"H₂",blue)
+mark(526,244,"H⁺",gold)
+mark(551,34,"e⁻",red)
+oval(146,185,38,47,blue,0.08*(1-p))
+for(let i=0;i<2;i++){
+const q=clip(2*p-i)
+const y=i==0?y1:y2
+const x=lerp(146,xPt,min(1,2*q))
+const h=lerp(xPt,488+23*i,q)
+const wireY=lerp(y,61,min(1,2*q))
+dot(x,y,13,blue,1-q)
+ring(h,y,12,gold,2,q)
+dot(h,y,8,gold,q)
+dot(lerp(xPt,505+35*i,max(0,2*q-1)),wireY,7,red,q)
+}
+arrow(551,61,583,61,red,2,0.7)
+meter("释出质子",2*p,1,"个（示意当量）",gold)
+meter("释出电子",2*p,1,"个（示意当量）",red)

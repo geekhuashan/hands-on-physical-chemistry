@@ -1,0 +1,35 @@
+走到一半，窄带该有多高？
+沿熵轴前进
+灰虚线标出起始温度T₁。金点走到正中，横向的S−S₁是10焦耳每开尔文，刚好是全程的一半。直线全程升30开尔文，这里就升15，加到300上得315。每条窄带都用它所在位置的温度来算面积。
+===画面===
+const s=20*t
+const temp=300+1.5*s
+const left=112
+const span=424
+const base=245
+const scale=0.62
+const x=left+span*t
+const y1=base-300*scale
+const y2=base-330*scale
+const y=base-temp*scale
+line(85,base,590,base,muted,2)
+line(85,base,85,30,muted,2)
+for(let i=0;i<90;i++){
+const f=(i+0.5)/90
+const xx=left+span*t*f
+const yy=base-(300+1.5*s*f)*scale
+line(xx,yy,xx,base,aqua,span*t/90,0.28)
+}
+dash(85,y1,553,y1,muted,1)
+dash(536,y2,536,base,muted,1)
+line(left,y1,536,y2,blue,2)
+line(x,y,x,base,gold,3)
+line(left,254,x,254,gold,2)
+dot(x,y,5,gold)
+mark(62,32,"T",muted)
+mark(60,62,"T₁",ink)
+mark(112,274,"S₁",ink)
+mark(536,274,"S₂",ink)
+mark(597,270,"S",muted)
+meter("当前温度",temp,1,"K",blue)
+meter("累计可逆热",s*(300+0.75*s),0,"J",aqua)

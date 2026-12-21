@@ -1,0 +1,30 @@
+升温为何让失活加快更多？
+升高水温
+温度升高时，金线向左移。纵轴是各常数相对自身在313开尔文时初值的倍数取自然对数。紫线的活化能是蓝线的三倍，同样的横移使紫线上升三倍，因此失活常数增加的倍数更大。
+===画面===
+const temp=313+20*t
+const invSpan=1/313-1/333
+const invShift=1/313-1/temp
+const x=548-406*invShift/invSpan
+const logCat=40000*invShift/8.314
+const logDecay=120000*invShift/8.314
+const catTop=227-62*40000*invSpan/8.314
+const decayTop=227-62*120000*invSpan/8.314
+const yCat=227-62*logCat
+const yDecay=227-62*logDecay
+arrow(118,237,581,237,muted,2)
+arrow(118,237,118,43,muted,2)
+dash(142,62,142,237,muted,1,0.55)
+dash(548,62,548,237,muted,1,0.55)
+dash(118,227,548,227,muted,1,0.55)
+line(142,catTop,548,227,blue,3)
+line(142,decayTop,548,227,violet,3)
+dash(x,49,x,237,gold,2,0.8)
+dot(x,yCat,7,blue)
+ring(x,yDecay,9,violet,2)
+mark(78,32,"lnρ",ink)
+mark(584,265,"1/T",ink)
+mark(94,170,"c",blue)
+mark(94,61,"d",violet)
+meter("催化常数",exp(logCat),3,"s⁻¹",blue)
+meter("失活常数",0.001*exp(logDecay),5,"s⁻¹",violet)

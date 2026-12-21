@@ -1,0 +1,27 @@
+酸度变了，两种形态怎么分？
+调高酸度
+示意中，整块等高色带代表固定的缓冲总浓度，青绿和金色的宽度分别对应cₐ₋和cₕₐ。把平衡式两边同除以h，青绿宽度除以金色宽度就等于Kₐ/h。h从Kₐ/9升到Kₐ，这个比值便从9降到1。
+===画面===
+const acidity = lerp(1 / 9, 1, t);
+const fraction = acidity / (1 + acidity);
+const left = 76;
+const right = 564;
+const split = left + (right - left) * fraction;
+box(left,104,split-left,78,gold,0.78)
+box(split,104,right-split,78,aqua,0.72)
+frame(left,104,right-left,78,ink,2)
+line(split,104,split,182,ink,2)
+mark((left+split)/2,143,"HA",ink)
+mark((split+right)/2,143,"A−",ink)
+dash(split,87,split,104,muted,1)
+dash(split,182,split,222,muted,1)
+line(left,212,split,212,gold,3)
+line(split,212,right,212,aqua,3)
+line(left,205,left,219,muted,1)
+line(right,205,right,219,muted,1)
+line(left,72,right,72,muted,1)
+line(left,66,left,78,muted,1)
+line(right,66,right,78,muted,1)
+mark(320,47,"Cᵦ",ink)
+meter("相对酸度",acidity,2,"1",blue)
+meter("碱酸浓度比",1/acidity,1,"1",aqua)

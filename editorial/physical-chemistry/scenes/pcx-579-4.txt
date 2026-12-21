@@ -1,0 +1,35 @@
+拨走四个，氢少回几颗？
+拨走羟基
+上排十颗白珠是氧原子从氢气取走一颗氢后留下的另一颗氢，始终计入总数。下方每有一张羟基卡移过半程，就扣去它旁边预计返回的一颗氢。四张都拨走后，共返回二十六颗氢。
+===画面===
+const q=floor(4*t+0.5)
+frame(72,43,525,51,muted,2,1,20)
+frame(72,107,525,99,muted,2,1,19)
+frame(378,234,219,40,red,2,0.6,14)
+mark(43,68,"10",ink)
+mark(40,155,"20−q",ink)
+mark(351,253,"q",red)
+for(let i=0;i<10;i++){
+const x=101+52*i
+dot(x,68,10,ink)
+dot(x,68,8,faint)
+}
+for(let i=0;i<20;i++){
+const col=i<10?i:i-10
+const x=101+52*col
+const y=i<10?133:180
+const a=i<16?0:ease(t,(i-16)/4,(i-15)/4)
+const cy=lerp(y,254,a)
+const keep=i<16+q&&i>=16?0:1
+box(x-19,cy-13,24,26,keep==0?red:aqua,0.2,5)
+frame(x-19,cy-13,24,26,keep==0?red:aqua,1.5,0.85,5)
+dot(x-11,cy+2,5,blue)
+dot(x-4,cy-3,4,ink)
+dot(x-4,cy-3,3,faint)
+if(keep==1){
+dot(x+15,y,8,ink)
+dot(x+15,y,6,faint)
+}
+}
+meter("分流羟基",q,0,"个",red)
+meter("返回氢",10+(20-q),0,"个",blue)

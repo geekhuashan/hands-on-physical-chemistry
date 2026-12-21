@@ -1,0 +1,32 @@
+钾向右爬坡，表上为何是负？
+增加外侧活度
+蓝色剖面的两端是钾在内外侧的电位，红箭头按表的接法从外侧向下量到内侧。外内活度比从0.10增到0.20时，ln仍为负，坡却变矮了。左端减右端得到的Vₘ为负，乘以正的F后，FVₘ也为负。
+===画面===
+const ratio = 0.10+0.10*t
+const logarithm = log(ratio)
+const energy = 8.314*310*logarithm/1000
+const high = 94
+const low = high-20*energy
+const run = 260
+line(82,252,559,252,muted,2)
+line(82,252,82,53,muted,2)
+dash(83,high,550,high,faint,2)
+dash(83,low,550,low,faint,2)
+line(108,low,210,low,blue,4)
+line(210,low,470,high,blue,4)
+line(470,high,550,high,blue,4)
+for(let i=0;i<20;i++){
+const x = 112+22*i
+const y = x<210 ? low : x>470 ? high : low+(high-low)*(x-210)/run
+line(x,y+4,x,250,blue,2,0.16)
+}
+const x = 263+146*t
+const y = low+(high-low)*(x-210)/run
+dot(x,y-9,8,gold)
+mark(x,y-35,"K⁺",ink)
+arrow(573,high,573,low,red,3)
+mark(605,(high+low)/2,"Vₘ",red)
+mark(56,61,"φ",muted)
+mark(548,273,"x",muted)
+meter("活度比对数",logarithm,3,"1",aqua)
+meter("电位项差",energy,2,"kJ/mol",red)

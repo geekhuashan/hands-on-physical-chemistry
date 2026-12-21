@@ -1,0 +1,34 @@
+为什么要把曲线下的窄片切细？
+切细窄片
+横轴用r/a，青色矩形的高度取自金线在每片中点的高度。半径到3a的区间从6片细分到48片，红线显示片顶与曲线的局部差距。切得越细，矩形面积之和就越接近积分给出的圈内概率。
+===画面===
+const count=6+floor(42*t)
+const width=3/count
+const y0=247
+const sx=160
+const sy=315
+line(76,77,576,77,faint,1)
+dash(76,247-0.5*sy,576,247-0.5*sy,muted,1,0.5)
+dash(76+3*sx,247,76+3*sx,247-36*exp(-6)*sy,muted,1)
+for(let i=0;i<48;i++){
+if(i<count){
+const u=(i+0.5)*width
+const h=4*u*u*exp(-2*u)
+box(76+i*width*sx,y0-h*sy,width*sx,h*sy,aqua,0.38)
+line(76+i*width*sx,y0-h*sy,76+(i+1)*width*sx,y0-h*sy,aqua,1.6)
+line(76+i*width*sx,y0,76+i*width*sx,y0-h*sy,aqua,1,0.65)
+const v=(i+0.12)*width
+line(76+v*sx,y0-h*sy,76+v*sx,y0-4*v*v*exp(-2*v)*sy,red,2,0.8)
+}
+}
+for(let i=0;i<96;i++){
+const u=i*3/96
+const v=(i+1)*3/96
+line(76+u*sx,y0-4*u*u*exp(-2*u)*sy,76+v*sx,y0-4*v*v*exp(-2*v)*sy,gold,2.5)
+}
+arrow(76,247,601,247,muted,1.5)
+arrow(76,247,76,55,muted,1.5)
+mark(47,59,"P′",ink)
+mark(589,271,"r/a",ink)
+meter("切片数",count,0,"片",aqua)
+meter("球壳厚度",width,4,"a",gold)

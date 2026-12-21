@@ -1,0 +1,38 @@
+方差变大，温差怎么变小？
+增加材料用量
+在300开尔文下，蓝方块面积代表能量方差，边长代表能量标准差。材料从一份增至四份，热容Cᵥ变为四倍，边长只加倍。用边长除以斜线斜率Cᵥ，得到金色横边所示的等效温度标准差，由0.030降至0.015开尔文。
+===画面===
+const T = 300
+const kB = 1.38e-23
+const CV = 1.38e-15 * lerp(1,4,t)
+const variance = kB * T * T * CV
+const sigmaU = sqrt(variance)
+const sigmaT = sigmaU / CV
+const h = 86 * sigmaU / 4.14e-17
+const w = 194 * sigmaT / 0.030
+const x = 390
+const y = 232
+const diagonal = hypot(w,h)
+arrow(113,y,586,y,muted,2)
+arrow(113,y,113,39,muted,2)
+dash(113,y-h,x,y-h,faint,1.5)
+box(x,y-h,h,h,blue,0.13)
+for(let i=0;i<3;i++){
+line(x+h*(i+1)/4,y-h,x+h*(i+1)/4,y,blue,1,0.23)
+line(x,y-h+h*(i+1)/4,x+h,y-h+h*(i+1)/4,blue,1,0.23)
+}
+frame(x,y-h,h,h,blue,2)
+line(x,y,x,y-h,blue,3)
+line(x-w,y,x,y-h,ink,3)
+line(x-w,y,x,y,gold,4)
+line(x-13,y,x-13,y-13,muted,1.5)
+line(x-13,y-13,x,y-13,muted,1.5)
+dot(x,y-h,4,blue)
+dot(x-w,y,4,gold)
+mark(83,40,"U",muted)
+mark(607,y,"T",muted)
+mark(x+16,y-h-22,"σU",blue)
+mark(x-w/2,y+30,"σT",ink)
+mark(x-w/2-30*h/diagonal,y-h/2-30*w/diagonal,"Cᵥ",ink)
+meter("能量方差",variance/1e-33,2,"10⁻³³ J²",blue)
+meter("温差标准差",sigmaT,3,"K",gold)

@@ -1,0 +1,33 @@
+B加倍，起点斜率怎么变？
+重配右杯
+蓝线和金线分别是左杯和右杯的起点切线。取相同的时间间隔，金色括号的高度等于右杯初速乘以这段时间。右杯B浓度从1.0调到1.5再到2.0时，金线的降幅依次是蓝线的全高、三分之二和一半。
+===画面===
+const cB = 1 + t
+const rate = 0.12 / cB
+const x0 = 104
+const y0 = 68
+const end = 487
+const seconds = 1
+const scale = 1400
+const baseY = y0 + scale * 0.12 * seconds
+const middleY = y0 + scale * 0.08 * seconds
+const currentY = y0 + scale * rate * seconds
+arrow(x0,y0,588,y0,muted,2)
+arrow(x0,266,x0,37,muted,2)
+dash(end,y0,end,255,muted,1.5)
+dash(x0,middleY,end,middleY,muted,1,0.65)
+dash(x0,baseY,end,baseY,muted,1,0.65)
+line(x0,y0,end,baseY,blue,6,0.8)
+line(x0,y0,end,currentY,gold,3)
+dot(end,baseY,6,blue)
+dot(end,currentY,4,gold)
+dot(x0,y0,4,ink)
+line(end+18,y0,end+18,currentY,gold,2)
+line(end+12,y0,end+24,y0,gold,2)
+line(end+12,currentY,end+24,currentY,gold,2)
+mark(553,(y0+currentY)/2,"r₂τ",gold)
+mark(451,258,"r₁τ",blue)
+mark(69,48,"Δc",muted)
+mark(608,68,"τ",muted)
+meter("右杯B浓度",cB,2,"mmol/L",gold)
+meter("右杯初速",rate,3,"mmol/(L·s)",gold)

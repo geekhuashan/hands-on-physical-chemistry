@@ -1,0 +1,32 @@
+B来得更密，为什么反应更快？
+调高B分压
+青色A占着孔壁十二格中的六格，所以θ_A一直是二分之一。金色B排得越密，同样长的时间里就有越多B撞过来。p_B从2.0升到4.0千帕时，撞中青色格的机会没变，乘出来的r正好翻倍。
+===画面===
+const pressure=2+2*t
+const coverage=0.5
+const spacing=96/pressure
+box(56,211,528,43,muted,0.16,5)
+line(56,211,584,211,ink,2)
+line(56,254,584,254,muted,2)
+for(let i=0;i<12;i++){
+const x=56+44*i
+const center=x+22
+const occupied=i-2*floor(i/2)==0
+frame(x,211,44,30,muted,1)
+line(x+8,248,x+17,248,muted,1,0.55)
+if(occupied){
+oval(center,205,13,8,aqua)
+oval(center-3,202,5,2.5,aqua,0.55)
+arrow(center,181,center,193,gold,2)
+}else{
+line(center-10,228,center+10,228,muted,1,0.4)
+}
+for(let j=0;j<3;j++){
+const y=172-j*spacing
+dot(center,y,5,gold)
+}
+}
+mark(42,88,"pᴮ",gold)
+mark(597,187,"θₐ",aqua)
+meter("B分压",pressure,1,"kPa",gold)
+meter("消耗速率",2*pressure*coverage,1,"μmol·m⁻²·s⁻¹",blue)

@@ -1,0 +1,40 @@
+括号里的正负怎么翻转？
+拨动活动量爪
+灰爪固定在熔点Tₘ，金爪随温度T移动。箭头从金爪指向灰爪，向右为正，向左为负。两爪对齐时差为零。升到274.15开尔文时，括号值约为−0.00366。
+===画面===
+const d = 4*t - 2;
+const Tm = 273.15;
+const T = Tm + d;
+const b = -d/Tm;
+const x = 320 + 91*d;
+const c = d > 0 ? red : blue;
+box(83,97,474,67,muted,0.1,10);
+frame(83,97,474,67,muted,2,0.7,10);
+line(101,135,539,135,muted,2);
+for(let i=0;i<21;i++){
+const xi = 138 + 18.2*i;
+line(xi,135,xi,i%5 == 0 ? 151 : 143,muted,1);
+}
+box(305,98,30,30,muted,1,4);
+line(320,125,320,164,muted,4);
+line(320,164,298,180,muted,4);
+box(x-15,140,30,25,gold,1,4);
+line(x,140,x,106,gold,4);
+line(x,106,x+19,91,gold,4);
+dash(320,181,320,218,muted,1);
+dash(x,168,x,218,gold,1);
+if (d == 0) {
+dot(320,218,4,gold);
+} else {
+const head = min(9,abs(x-320)/2);
+const back = 320 + sign(d)*head;
+const width = min(3,head/2);
+line(x,218,320,218,c,width);
+line(back,218-head/2,320,218,c,width);
+line(back,218+head/2,320,218,c,width);
+}
+mark(298,66,"Tₘ",ink);
+mark(x+25,34,"T",ink);
+mark(320,250,"1",muted);
+meter("共同温度",T,2,"K",gold);
+meter("括号值",b,5,"1",c);

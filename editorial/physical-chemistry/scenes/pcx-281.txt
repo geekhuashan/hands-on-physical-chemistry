@@ -1,0 +1,72 @@
+两边都少一点，误差会翻倍吗？
+初浓0.010M
+初浓0.100M
+杯中配对|看杯内蓝绿原料各自减少，金色产物在细管中升起，每生成一份就从两边各扣一份。|c_A=c_B=c_0(1-\alpha),\quad c_C=c_0\alpha
+省掉减法|右图金点沿浅绿直线到初估点，再竖直移到曲线上退回，检查两份剩余量的乘积。|\varepsilon=\frac{\alpha}{(1-\alpha)^2},\quad\alpha_0=\varepsilon
+回代核验|金点经一次回代再落到精确交点，红色间距保留初估偏高，换浓度可见误差明显增大。|\alpha_1=\varepsilon(1-\varepsilon)^2,\quad\frac{\alpha_0}{\alpha_*}-1=\frac{1}{(1-\alpha_*)^2}-1
+假设同温理想稀溶液且K为1，低浓度杯精确转化率约0.9805%，初估高约1.99%；产物液柱高度示意放大十倍。
+等量原料杯
+转化与回代
+推进结合核验
+===画面===
+const e=k===0?0.01:0.1, c=k===0?0.01:0.1, exact=2*e/(1+2*e+sqrt(1+4*e)), once=e*(1-e)*(1-e);
+const p=ease(t,0,0.32), q=ease(t,0.36,0.65), r=ease(t,0.7,0.91), a=e*p+(once-e)*q+(exact-once)*r;
+const px=374+220*a/0.12, py=252-206*(a+(a/((1-a)*(1-a))-a)*ease(t,0.32,0.36))/0.16, ex=374+220*exact/0.12, ey=252-206*e/0.16, ax=374+220*e/0.12;
+const top=86+146*a, prod=1460*a;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(43,top,66,232-top,blue,0.31,4);
+box(109,top,66,232-top,aqua,0.31,4);
+box(220,232-prod,36,prod,gold,0.65,3);
+dash(43,86,175,86,muted,1,0.7);
+line(39,59,39,234,ink,3);
+line(39,234,179,234,ink,3);
+line(179,234,179,59,ink,3);
+line(43,top,109,top,blue,3);
+line(109,top,175,top,aqua,3);
+line(109,90,109,228,muted,1,0.4);
+line(216,67,216,235,ink,2);
+line(216,235,260,235,ink,2);
+line(260,235,260,67,ink,2);
+dash(220,232-1460*e,256,232-1460*e,muted,1,0.5);
+for(let i=0;i<6;i++){
+const yy=102+i*23;
+line(30,yy,38,yy,muted,1);
+line(261,yy,268,yy,muted,1);
+}
+for(let i=0;i<8;i++){
+const xx=58+(i%2)*34, yy=111+floor(i/2)*31+5*sin(2*pi*t+i);
+dot(xx,yy,5,blue,0.8);
+dot(xx+67,yy+4*cos(2*pi*t+i),5,aqua,0.8);
+}
+const travel=ease(t,0.04,0.89), bx=lerp(111,237,travel), by=62-25*sin(pi*travel);
+arrow(183,104,208,104,gold,2,0.75);
+line(bx-5,by,bx+5,by,ink,2);
+dot(bx-5,by,5,blue);
+dot(bx+5,by,5,aqua);
+mark(75,260,"A",blue);
+mark(143,260,"B",aqua);
+mark(238,260,"C",gold);
+for(let i=0;i<5;i++){
+const gx=374+i*55, gy=252-i*45;
+line(gx,36,gx,252,faint,1,0.45);
+line(374,gy,602,gy,faint,1,0.45);
+}
+arrow(374,252,607,252,muted,2);
+arrow(374,252,374,30,muted,2);
+mark(605,272,"α",ink);
+mark(359,31,"ε",ink);
+for(let i=0;i<60;i++){
+const x0=0.12*i/60, x1=0.12*(i+1)/60;
+line(374+220*x0/0.12,252-206*x0/((1-x0)*(1-x0))/0.16,374+220*x1/0.12,252-206*x1/((1-x1)*(1-x1))/0.16,blue,2.5);
+line(374+220*x0/0.12,252-206*x0/0.16,374+220*x1/0.12,252-206*x1/0.16,aqua,1.5,0.65);
+}
+dash(374,ey,ax,ey,muted,1.5);
+dash(ex,ey,ex,252,gold,1.5,0.7);
+line(ex,ey,ax,ey,red,5,0.9);
+ring(ax,ey,5,red,2);
+dot(ex,ey,4,ink);
+dash(px,py,px,252,gold,1,0.6);
+dot(px,py,6,gold);
+meter("转化率",100*a,4,"%",gold);
+meter("回代值",100*e*(1-a)*(1-a),4,"%",blue);

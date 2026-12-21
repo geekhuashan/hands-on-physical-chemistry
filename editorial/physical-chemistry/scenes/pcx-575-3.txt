@@ -1,0 +1,31 @@
+余量在哪一刻刚好用完？
+增加抑制剂初量
+蓝线每小时下降1微摩尔每升。初始浓度从12增至24微摩尔每升，蓝线斜率保持不变，琥珀色落点从12小时移到24小时。横轴上的τ表示诱导时间，等于初始浓度除以每小时的消耗量。
+===画面===
+const initial = 12+12*t
+const Ri = 2
+const q = 2
+const rate = Ri/q
+const duration = initial/rate
+const x = 86+20*duration
+const y = 222-6*initial
+dash(86,150,326,150,faint,1)
+dash(86,78,566,78,faint,1)
+dash(326,150,326,222,faint,1)
+dash(566,78,566,222,faint,1)
+line(86,150,326,222,muted,2,0.55)
+arrow(86,222,604,222,muted,2)
+arrow(86,222,86,34,muted,2)
+line(86,y,x,222,blue,4)
+dot(86,y,5,blue)
+line(326,217,326,227,muted,1)
+line(566,217,566,227,muted,1)
+dot(x,222,9,gold)
+ring(x,222,9,ink,1)
+dash(x,235,x,251,gold,2)
+mark(53,y,"cᵢ₀",blue)
+mark(52,41,"cᵢ",muted)
+mark(605,247,"t",muted)
+mark(x,268,"τ",ink)
+meter("初始浓度",initial,1,"微摩尔每升",blue)
+meter("诱导时间",duration,1,"小时",gold)

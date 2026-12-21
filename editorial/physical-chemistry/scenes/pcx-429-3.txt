@@ -1,0 +1,33 @@
+B 减 A，正负怎么看？
+改变势差
+示意中固定 A 的蓝色电位线，让 B 的金线从下方移到上方。右侧始终从 A 的高度量到 B。拖到最右端，B 的 μₑ 比 A 高 965 焦耳每摩尔，除以 F 就是约 +10.0 毫伏。若改算 A 减 B，箭头反向，差值也变号。
+===画面===
+const charge = 96485
+const chemicalGap = 965*(2*t-1)
+const potentialGap = chemicalGap/charge
+const levelA = 150
+const levelB = levelA-74*potentialGap/(965/charge)
+box(49,52,225,196,blue,0.10,10)
+box(274,52,225,196,gold,0.12,10)
+frame(49,52,450,196,ink,2,0.72,10)
+dash(274,55,274,245,muted,2,0.72)
+for(let i=0;i<7;i++){
+const hatchY = 72+26*i
+line(63,hatchY,77,hatchY-8,blue,1,0.46)
+line(471,hatchY,485,hatchY-8,gold,1,0.58)
+}
+line(93,levelA,274,levelA,blue,4)
+line(274,levelB,455,levelB,gold,4)
+dash(274,levelA,549,levelA,blue,2,0.65)
+dash(455,levelB,549,levelB,gold,2,0.85)
+if (abs(levelB-levelA)>9){
+arrow(549,levelA,549,levelB,levelB<levelA?aqua:red,3)
+} else {
+line(549,levelA,549,levelB,muted,3)
+dot(549,levelB,3,gold)
+}
+mark(157,29,"A",blue)
+mark(382,29,"B",gold)
+mark(593,150,"Δφ",ink)
+meter("化学势差",chemicalGap,0,"J/mol",gold)
+meter("内电位差",potentialGap*1000,1,"mV",blue)

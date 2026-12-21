@@ -1,0 +1,27 @@
+为什么两种接触各减半对？
+交换右侧邻居
+蓝点代表溶剂Ａ，金点代表糖Ｂ。右侧邻居交换后，一对ＡＡ和一对ＢＢ被两对异类接触取代。把少掉的两种同类接触均摊到每对新接触上，两种就各减半对。
+===画面===
+const p=ease(t,0.12,0.88)
+const ax=435+74*sin(pi*p)
+const ay=150-70*cos(pi*p)
+const bx=435-74*sin(pi*p)
+const by=150+70*cos(pi*p)
+const swapped=p>=0.5
+dash(205,80,435,80,faint,2)
+dash(205,220,435,220,faint,2)
+arc(435,150,70,-pi/2,3*pi/2,muted,1,0.32)
+line(205,80,swapped?bx:ax,swapped?by:ay,swapped?aqua:blue,5)
+line(205,220,swapped?ax:bx,swapped?ay:by,swapped?aqua:gold,5)
+oval(205,80,33,24,blue,0.22)
+oval(205,220,33,24,gold,0.27)
+oval(ax,ay,33,24,blue,0.22)
+oval(bx,by,33,24,gold,0.27)
+dot(205,80,12,blue)
+dot(205,220,12,gold)
+dot(ax,ay,12,blue)
+dot(bx,by,12,gold)
+mark(140,80,"A",ink)
+mark(140,220,"B",ink)
+meter("同类接触",swapped?0:2,0,"对",blue)
+meter("异类接触",swapped?2:0,0,"对",aqua)

@@ -1,0 +1,36 @@
+脂肪没变，为什么占比变了？
+继续沥水
+金色这段是固定的四十毫升脂肪 Vₒ，下方括号量的是脂肪和水相加起来的总体积。排液从三十增到四十五毫升，青色缩短，括号从七十缩到五十五毫升。同一段金色除以更短的全长，φₒ 就从约百分之五十七升到七十三。
+===画面===
+const out = 30 + 15 * t
+const oil = 40
+const total = oil + 60 - out
+const join = 91 + 6 * oil
+const edge = 91 + 6 * total
+const startEdge = 91 + 6 * 70
+box(91,113,join-91,69,gold,0.49)
+box(join,113,edge-join,69,aqua,0.32)
+line(91,106,91,189,ink,3)
+line(91,113,startEdge+19,113,ink,2)
+line(91,182,startEdge+19,182,ink,2)
+line(join,113,join,182,gold,3)
+dash(startEdge,107,startEdge,188,muted,1)
+box(edge,106,10,83,ink,0.9,3)
+line(edge+10,147,548,147,ink,4)
+frame(548,130,24,34,ink,3,1,4)
+for(let i=0;i<9;i++){
+const x = 91 + 24 * i
+line(x,169,x,181,gold,1,0.65)
+}
+line(91,80,join,80,gold,2)
+line(91,74,91,86,gold,2)
+line(join,74,join,86,gold,2)
+line(91,221,edge,221,blue,2)
+line(91,214,91,228,blue,2)
+line(edge,214,edge,228,blue,2)
+dash(edge,190,edge,211,muted,1)
+mark((91+join)/2,53,"Vₒ",ink)
+mark((join+edge)/2,146,"Vw",ink)
+mark((91+edge)/2,250,"ΣV",blue)
+meter("总体积",total,1,"mL",blue)
+meter("脂肪占比",100*oil/total,1,"%",gold)

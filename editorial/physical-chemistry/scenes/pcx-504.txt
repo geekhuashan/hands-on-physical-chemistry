@@ -1,0 +1,69 @@
+同容量电池能把功率推到多高？
+内阻0.3欧
+内阻0.6欧
+接上负载|先看电池接上同一负载，金点从曲线右侧起步，内阻较大时端电压更低。|I=\frac{3}{r+1.2}
+减小电阻|拖动时外部电阻逐渐减小，金点沿蓝线向左上行，电流增大推动负载功率上升。|P=\frac{9R_L}{(r+R_L)^2}
+抵达峰顶|金点走到峰顶后停住，金色切线变平，电池内部与外部负载的发热亮度相同。|p_{\max}=\frac{9}{4r(0.1)}
+示意采用固定电动势与线性内阻，容量均为1安时、电动势3伏、质量0.1千克，甲接1.2欧时端电压为2.4伏，峰顶不代表推荐工况。
+电池与负载
+质量比功率
+逐渐减小电阻
+===画面===
+const u=ease(t,0.15,0.88),r=k===0?0.3:0.6,R=lerp(1.2,r,u),I=3/(r+R),U=I*R,P=I*I*R,H=I*I*r,p=P/0.1;
+const px=372+R/1.8*230,py=248-p/80*192,peakx=372+r/1.8*230,peaky=248-9/(4*r*0.1)/80*192;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+frame(50,66,112,168,muted,3,1,14);
+box(88,56,36,10,muted,1,3);
+box(58,74,96,152,blue,0.06,9);
+line(106,50,246,50,ink,2);
+line(106,50,106,88,ink,2);
+line(246,50,246,115,ink,2);
+line(246,195,246,250,ink,2);
+line(106,250,246,250,ink,2);
+line(106,208,106,250,ink,2);
+line(82,94,130,94,aqua,4);
+line(92,107,120,107,aqua,4);
+line(106,107,106,130,ink,2);
+line(106,190,106,208,ink,2);
+box(85,127,42,66,red,0.08+0.28*H/7.5,8);
+for(let i=0;i<6;i++){
+const ya=130+i*10,xa=i===0?106:(i%2===0?95:117),xb=i===5?106:(i%2===0?117:95);
+line(xa,ya,xb,ya+10,red,3);
+}
+box(226,115,40,80,gold,0.08+0.28*P/7.5,7);
+frame(226,115,40,80,ink,2,1,7);
+for(let i=0;i<6;i++){
+const ya=124+i*10,xa=i===0?246:(i%2===0?236:256),xb=i===5?246:(i%2===0?256:236);
+line(xa,ya,xb,ya+10,gold,2);
+}
+arrow(266,198,226,112,aqua,2);
+arrow(197,155+U*12,197,155-U*12,aqua,3);
+mark(182,155,"U",aqua);
+arrow(170,50,205,50,gold,3);
+mark(184,30,"I",gold);
+ring(106,160,31,red,1,0.15+0.45*H/7.5);
+ring(246,155,35,gold,1,0.15+0.45*P/7.5);
+for(let i=0;i<4;i++){
+const yy=248-i*48;
+line(372,yy,602,yy,faint,1,0.5);
+}
+arrow(372,248,610,248,muted,2);
+arrow(372,248,372,31,muted,2);
+mark(603,270,"R",muted);
+mark(358,33,"p",muted);
+for(let i=0;i<90;i++){
+const a=i*1.8/90,b=(i+1)*1.8/90,pa=90*a/((r+a)*(r+a)),pb=90*b/((r+b)*(r+b));
+line(372+a/1.8*230,248-pa/80*192,372+b/1.8*230,248-pb/80*192,blue,2.5);
+}
+dash(peakx,248,peakx,peaky,muted,1,0.6);
+ring(peakx,peaky,6,aqua,2);
+const startp=108/((r+1.2)*(r+1.2));
+ring(372+1.2/1.8*230,248-startp/80*192,5,muted,2);
+dash(px,248,px,py,gold,1,0.7);
+dash(372,py,px,py,gold,1,0.7);
+const slope=90*(r-R)/pow(r+R,3),screenSlope=-slope*192/80/(230/1.8),dx=18/sqrt(1+screenSlope*screenSlope);
+line(px-dx,py-screenSlope*dx,px+dx,py+screenSlope*dx,gold,3);
+dot(px,py,5,gold);
+meter("端电压",U,2,"V",aqua);
+meter("比功率",p,1,"W/kg",gold);

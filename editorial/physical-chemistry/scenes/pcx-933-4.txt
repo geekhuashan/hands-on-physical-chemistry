@@ -1,0 +1,35 @@
+球皮往外，压强为何往下？
+放大球内容积
+放大的球皮剖面里，金色主线从灰色原位向外移。气量和温度固定，容积增加百分之一时，绝对压强变为原来的百分之一百零一分之一百，外压固定，表压也随之下降约一点五三千帕。
+===画面===
+const volumeRatio=1+0.01*t
+const radiusRatio=pow(volumeRatio,1/3)
+const r=93*radiusRatio
+const fixedPressure=150*1.02*296/293
+const pressure=fixedPressure/volumeRatio
+const shift=48*(radiusRatio-1)/(pow(1.01,1/3)-1)
+const shellX=420+shift
+const pressureY=63+171*(fixedPressure-pressure)/(fixedPressure-fixedPressure/1.01)
+oval(158,150,r,r,gold,0.15)
+ring(158,150,93,muted,1.5,0.75)
+ring(158,150,r,ink,2)
+arc(158,150,r-4,0.44,2.7,gold,2,0.7)
+arc(158,150,r-4,3.6,5.82,gold,2,0.7)
+line(158,150-r,158,150+r,ink,1,0.55)
+arc(98,150,73,-0.9,0.9,ink,1.5,0.55)
+arc(158,150,r,-0.25,0.25,gold,5)
+dash(250,127,372,62,muted,1)
+dash(250,173,372,238,muted,1)
+arc(253,150,167,-0.58,0.58,muted,2)
+arc(shellX-167,150,167,-0.58,0.58,gold,4)
+arc(shellX-167,150,172,-0.56,0.56,gold,1.5)
+line(420,150,shellX,150,gold,2)
+mark(371,150,"ΔV",gold)
+dash(516,63,597,63,muted,1)
+line(578,63,578,234,muted,1)
+dash(516,pressureY,578,pressureY,muted,1)
+line(578,63,578,pressureY,red,3)
+dot(578,pressureY,5,red)
+mark(608,pressureY,"p",red)
+meter("容积增幅",100*(volumeRatio-1),2,"%",gold)
+meter("表压",pressure-100,2,"千帕",red)

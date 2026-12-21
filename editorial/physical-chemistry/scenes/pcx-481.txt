@@ -1,0 +1,69 @@
+电流表稳在两安，少冒的氢去哪了？
+铁支路0.40安
+铁支路1.20安
+槽里冒泡|看左窗阴极上的青色气泡脱离后上浮，电流表指针仍停在同一格，两档送入的总电流相同。|I=I_{\mathrm{Fe}}+I_{\mathrm H}
+电荷分流|看右图金点上方的紫色线段，它越长，铁反应用去的电荷越多，余下的析氢电荷就是金点的高度。|Q_{\mathrm H}=(I-I_{\mathrm{Fe}})t
+算出氢量|把金点的高度除以每摩尔氢所需的电荷，再读右侧生成量，切换后比较同一时刻的毫摩尔数。|n_{\mathrm{H_2}}=\frac{Q_{\mathrm H}}{2F}
+模型假设两条支路的电流各自恒定，气泡大小和颗数仅作示意，铁支路为零点四安时一分钟生成约零点五零毫摩尔氢。
+阴极观察窗
+电荷随时间
+延长通电时间
+===画面===
+const u=min(t/0.94,1), seconds=60*u, iron=k===0?0.40:1.20, hydrogen=2-iron, total=2*seconds, gas=hydrogen*seconds, amount=1000*gas/(2*96485);
+const gx=380, gy=248, span=218, rise=184, px=gx+span*u, top=gy-rise*u, py=gy-rise*gas/120, endY=gy-rise*hydrogen/2;
+box(28,100,258,163,faint,0.19,14);
+box(39,136,236,115,blue,0.16,8);
+line(41,136,273,136,aqua,2,0.55);
+frame(28,100,258,163,muted,2,14);
+frame(39,111,236,140,faint,1,9);
+line(93,103,93,51,muted,3);
+line(93,51,230,51,muted,3);
+line(230,51,230,114,muted,3);
+dot(155,51,27,faint);
+ring(155,51,27,muted,2);
+arc(155,56,16,3.55,5.88,ink,1,0.8);
+for(let i=0;i<5;i++){
+const a=3.65+i*0.52;
+line(155+13*cos(a),56+13*sin(a),155+17*cos(a),56+17*sin(a),muted,1);
+}
+line(155,56,164,44,gold,2);
+dot(155,56,2.5,gold);
+box(83,111,20,128,blue,0.85,4);
+line(102,116,102,234,aqua,2);
+box(221,111,18,128,muted,0.75,4);
+line(221,116,221,234,ink,1,0.55);
+for(let i=0;i<6;i++){
+const y=148+i*17;
+line(248,y,i===0||i===5?265:258,y,muted,1,0.7);
+}
+for(let i=0;i<8;i++){
+const p=u*(k===0?3.3:1.65)+i*0.137, f=p-floor(p), y=232-109*f-i*1.35, x=110+21*f+6*sin(i*2.4+f*7), r=3.2+2.1*f;
+ring(x,y,r,aqua,1.5,0.62+0.32*sin(pi*f));
+dot(x-0.9,y-1.2,0.9,ink,0.62);
+}
+for(let i=0;i<6;i++){
+const p=u*(k===0?1.5:3.6)+i*0.18, f=p-floor(p), d=abs(1-2*f), x=109+74*d, y=155+i*14+3*sin(pi*f);
+dot(x,y,3.1,f<0.5?violet:blue,0.88);
+}
+for(let i=0;i<5;i++){
+const f=i/4, x=gx+span*f, y=gy-rise*f;
+line(x,59,x,gy,faint,1,0.62);
+line(gx,y,598,y,faint,1,0.62);
+}
+arrow(gx,gy,613,gy,muted,1.5);
+arrow(gx,gy,gx,48,muted,1.5);
+mark(359,61,"Q",ink);
+mark(607,271,"t",ink);
+dash(gx,gy,598,64,muted,1.4,0.65);
+dash(gx,gy,598,endY,aqua,1.4,0.45);
+line(gx,gy,px,top,ink,2,0.83);
+line(gx,gy,px,py,aqua,3);
+dash(px,py,px,gy,muted,1,0.75);
+dash(gx,py,px,py,gold,1,0.68);
+line(px,top,px,py,violet,4,0.9);
+dot(gx,gy,3,muted);
+dot(px,top,3.5,ink);
+ring(px,py,8,gold,1,0.55);
+dot(px,py,4.6,gold);
+meter("总电荷",total,1,"C",blue);
+meter("生成氢",amount,2,"mmol",blue);

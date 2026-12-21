@@ -1,0 +1,32 @@
+扣数翻倍，上界怎么变？
+增加磁扣数
+横轴上等宽的一格表示扣数翻倍。示意取L等于二，蓝线的高度是L ln(N+1)除以N。每往右走一格，分子增加不到两倍的ln 2，分母却翻倍。到一千枚时，上界约为零点零一三八。
+===画面===
+const span = log(1000/4)
+const count = round(4*exp(span*t))
+const bound = 2*log(count+1)/count
+const x = 80+510*log(count/4)/span
+const y = 238-218*bound
+arrow(80,238,606,238,muted,2)
+arrow(80,238,80,37,muted,2)
+mark(615,262,"N",ink)
+mark(52,47,"b",ink)
+mark(80,262,"4",ink)
+mark(54,237,"0",ink)
+for(let i=1;i<8;i++){
+const gridX = 80+510*i*log(2)/span
+dash(gridX,51,gridX,238,faint,1)
+line(gridX,238,gridX,245,muted,1)
+}
+dash(80,129,590,129,faint,1)
+for(let i=0;i<72;i++){
+const n1 = 4*exp(span*i/72)
+const n2 = 4*exp(span*(i+1)/72)
+line(80+510*i/72,238-436*log(n1+1)/n1,80+510*(i+1)/72,238-436*log(n2+1)/n2,blue,3)
+}
+dash(80,y,x,y,muted,1)
+dash(x,y,x,238,muted,1)
+ring(x,y,8,gold,2)
+dot(x,y,4,gold)
+meter("扣数",count,0,"枚",gold)
+meter("每枚上界",bound,4,"",blue)

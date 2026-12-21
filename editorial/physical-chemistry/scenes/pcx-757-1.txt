@@ -1,0 +1,32 @@
+缺蛋白的地方变宽，到货为啥变慢？
+拉长扩散时间
+蓝线的高度是各处蛋白浓度，左端贴着泡面。灰虚线是深处的浓度c，金线贴着蓝线的起点，显示泡面处的坡度。从4毫秒拖到16毫秒，金线要走两倍远才升到c，坡度减半，式里的到货通量J也减半。
+===画面===
+const seconds = (4+12*t)/1000
+const diffusion = 0.0000000001
+const depth = sqrt(diffusion*seconds)*1000000
+const flux = sqrt(diffusion/(pi*seconds))*1000000
+const reach = 148*sqrt(pi)*depth
+box(63,63,25,190,aqua,0.14,7)
+box(88,215,490,38,blue,0.08,5)
+for(let i=0;i<90;i++){
+const x = i*5.4
+const u = x/(296*depth)
+const v = (x+5.4)/(296*depth)
+const a = 1/(1+0.3275911*u)
+const b = 1/(1+0.3275911*v)
+const p = 1-((((1.061405429*a-1.453152027)*a+1.421413741)*a-0.284496736)*a+0.254829592)*a*exp(-u*u)
+const q = 1-((((1.061405429*b-1.453152027)*b+1.421413741)*b-0.284496736)*b+0.254829592)*b*exp(-v*v)
+box(88+x,215,5.4,38,blue,0.44*p)
+line(88+x,199-124*p,93.4+x,199-124*q,blue,3)
+}
+dash(88,75,583,75,muted,1)
+arrow(88,199,594,199,muted,2)
+arrow(88,199,88,54,muted,2)
+line(88,215,88,253,aqua,4)
+line(88,199,88+reach,75,gold,3)
+dot(88+reach,75,4,gold)
+mark(46,52,"c",ink)
+mark(608,199,"x",ink)
+meter("扩散时间",seconds*1000,1,"ms",gold)
+meter("到货通量",flux,1,"mg/(m²·s)",blue)

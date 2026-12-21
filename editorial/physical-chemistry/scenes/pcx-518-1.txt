@@ -1,0 +1,33 @@
+硫酸根留下，电子去哪儿？
+推进负极反应
+示意中，青色的 SO₄²⁻ 靠到灰色 Pb 表面，原来的铅位点变成紫色 PbSO₄，留在板上。与此同时，两枚金点沿导线离开。数一数，贴上一个硫酸根就送出两个电子，这就是 2e⁻ 前面那个 2。
+===画面===
+const approach=clip(t/0.45)
+const emit=t>=0.45?2:0
+const sx=lerp(520,219,approach)
+const a=clip((t-0.45)/0.48)
+const b=clip((t-0.52)/0.48)
+frame(127,104,469,148,muted,2,0.65,12)
+box(130,129,463,120,aqua,0.12,9)
+line(188,73,188,113,muted,5)
+line(188,73,561,73,muted,5)
+arrow(563,73,589,73,muted,3)
+box(153,109,66,132,muted,0.9,4)
+for(let i=0;i<6;i++){
+line(164,122+20*i,207,122+20*i,ink,1,0.35)
+}
+mark(102,173,"Pb",ink)
+if(t<0.45){
+box(208,159,11,29,ink,0.75,3)
+oval(sx,174,16,11,aqua)
+mark(sx,211,"SO₄²⁻",aqua)
+}else{
+box(207,158,29,32,violet,0.85,5)
+mark(285,211,"PbSO₄",violet)
+line(238,183,264,198,violet,1)
+dot(a<0.16?188:lerp(188,550,(a-0.16)/0.84),a<0.16?lerp(156,73,a/0.16):73,6,gold)
+dot(b<0.16?188:lerp(188,525,(b-0.16)/0.84),b<0.16?lerp(174,73,b/0.16):73,6,gold)
+}
+mark(385,38,"e⁻",gold)
+meter("靠近进度",100*approach,0,"%",aqua)
+meter("送出电子",emit,0,"个",gold)

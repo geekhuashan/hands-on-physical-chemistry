@@ -1,0 +1,70 @@
+同样湿度下哪碟干燥珠更重？
+峰差36毫克
+峰差18毫克
+两碟珠|从干处和湿处来的两碟珠对到同一湿度，看下碟蓝色水层比上碟厚多少。|\Delta n=n_d-n_a
+切一小段|沿右图的对数湿度轴移动金线，每一小截的宽乘两支的高度差，再乘气体常数与温度。|dW=RT\Delta n\,d\ln x
+合成一圈|把青色细片铺满整个三角形，底乘峰差再除以二，最后乘气体常数与温度得每圈耗散。|W=\frac{RT}{2}\ln 2\,\Delta n_{\max}
+假设温度为二百九十八开尔文，左图放大示意珠内积水，主例在约百分之五十七湿度处两碟相差约三十六毫克水。
+硅胶珠剖面
+对数湿度图
+往返调节湿度
+===画面===
+const peak=k===0?0.002:0.001, span=log(2), advance=ease(t,0,0.66), back=ease(t,0.67,0.97);
+const q=advance*(1-back), rh=0.4*exp(span*q), gap=2*min(q,1-q)*peak;
+const base=0.0004+0.0044*q, wet=base+gap;
+const area=advance<=0.5?advance*advance:0.5-(1-advance)*(1-advance);
+const work=8.314*298*span*peak*area;
+const gx=384, gw=216, gy=236, scale=38000, cursor=gx+gw*q;
+const ya=gy-scale*base, yd=gy-scale*wet;
+box(0,0,640,300,faint);
+line(320,26,320,274,faint,1,0.5);
+for(let j=0;j<2;j++){
+const cy=88+124*j, water=j===0?base:wet, tint=j===0?blue:aqua;
+oval(155,cy+34,119,13,faint,0.32);
+box(34,cy+12,242,23,muted,0.25,11);
+frame(34,cy+12,242,23,muted,2,0.78,11);
+line(47,cy+28,263,cy+28,muted,1,0.5);
+for(let i=0;i<5;i++){
+const cx=61+47*i, fill=3+11*water/0.0048;
+dot(cx,cy,20,"#223451");
+oval(cx,cy+12-fill/2,12,fill/2,tint,0.86);
+ring(cx,cy,20,muted,2,0.95);
+arc(cx,cy,15,3.55,5.1,ink,1.5,0.55);
+dot(cx-5,cy-3,1.6,muted,0.65);
+dot(cx+5,cy-7,1.3,muted,0.65);
+}
+line(45,cy+14,265,cy+14,ink,2,0.64);
+const flow=q*(1-q)*4, ox=107+96*q;
+arrow(ox,cy+(j===0?-47:-24),ox,cy+(j===0?-25:-46),tint,2,0.23+0.71*flow);
+}
+for(let i=0;i<5;i++){
+const xx=gx+54*i, yy=gy-36*i;
+line(xx,48,xx,gy,faint,1,0.52);
+line(gx,yy,600,yy,faint,1,0.52);
+}
+arrow(gx,gy,611,gy,muted,2);
+arrow(gx,gy,gx,39,muted,2);
+mark(366,46,"n",ink);
+mark(585,262,"ln x",ink);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, m=(i+0.5)/60;
+const ax=gx+gw*a, bx=gx+gw*b, mx=gx+gw*m;
+const al=gy-scale*(0.0004+0.0044*a), bl=gy-scale*(0.0004+0.0044*b), ml=gy-scale*(0.0004+0.0044*m);
+const au=al-scale*2*min(a,1-a)*peak, bu=bl-scale*2*min(b,1-b)*peak;
+const mu=ml-scale*2*min(m,1-m)*peak;
+line(mx,ml,mx,mu,aqua,3.7,0.08+0.4*clip((advance-a)*60));
+line(ax,al,bx,bl,blue,2.5,0.95);
+line(ax,au,bx,bu,aqua,2.5,0.95);
+}
+const midLow=gy-scale*0.0026, midHigh=midLow-scale*peak;
+dash(492,midHigh,492,gy,muted,1,0.68);
+dot(492,midHigh,3.4,aqua);
+dot(492,midLow,3.4,blue);
+dash(cursor,ya,cursor,gy,gold,1.5,0.78);
+line(cursor,ya,cursor,yd,gold,3,0.95);
+ring(cursor,ya,6,gold,2);
+dot(cursor,ya,3,blue);
+ring(cursor,yd,6,gold,2);
+dot(cursor,yd,3,aqua);
+meter("相对湿度",100*rh,1,"%",blue);
+meter("积分值",work,2,"J",blue);

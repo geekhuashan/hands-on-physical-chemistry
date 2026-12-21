@@ -1,0 +1,75 @@
+泵浦光缩到三分之一，时间分辨能快多少？
+泵浦30飞秒
+泵浦10飞秒
+两束光|青色泵浦激发样品，蓝色探测随后读出。试着拖动，让蓝峰沿时间轴右移。|Q(t-\tau)=e^{-(t-\tau)^2/(2\sigma_q^2)}
+逐片相乘|同一时刻的两束光强相乘，得到一根金色细条。把细条的面积加起来，就得到这次重叠。|C(\tau)=\int P(t)Q(t-\tau)\,dt
+读出宽度|金点越往右，归一面积越小。水平虚线在峰高约六成处，交点的横坐标就是响应标准差。|\sigma_C=\sqrt{\sigma_p^2+\sigma_q^2}
+假设两束光都是峰值归一的高斯脉冲，探测标准差固定为40飞秒，泵浦为30飞秒时响应标准差是50飞秒。
+光束与样品
+重叠面积
+推迟探测光
+===画面===
+const pump=k===0?30:10,probe=40,total=pump*pump+probe*probe,sigma=sqrt(total);
+const delay=125*ease(t,0,0.91),response=exp(-delay*delay/(2*total)),level=exp(-0.5);
+const lx=26,ly=248,lw=260,lh=94,lo=-105,span=315;
+const rx=360,ry=248,rw=239,rh=176,maxDelay=140;
+const px=lx-lw*lo/span,qx=px+lw*delay/span,cx=px+lw*pump*pump*delay/(span*total);
+const gx=rx+rw*delay/maxDelay,gy=ry-rh*response,sx=rx+rw*sigma/maxDelay,sy=ry-rh*level;
+box(183,33,31,84,aqua,0.11,5);
+line(178,35,178,114,muted,2,0.65);
+line(219,35,219,114,muted,2,0.65);
+box(28,42,49,23,muted,0.28,5);
+frame(28,42,49,23,muted,1,0.8,5);
+box(28,84,49,23,muted,0.28,5);
+frame(28,84,49,23,muted,1,0.8,5);
+line(40,53,63,53,aqua,3);
+line(40,95,63,95,blue,3);
+line(77,53,198,74,aqua,10,0.13);
+line(77,95,198,74,blue,10,0.16);
+arrow(80,54,192,73,aqua,2);
+arrow(81,94,192,75,blue,2);
+arrow(204,74,252,74,blue,2,0.44+0.5*response);
+box(253,55,32,38,muted,0.23,5);
+frame(253,55,32,38,muted,1,0.85,5);
+dot(269,74,5,blue,0.44+0.5*response);
+dot(198,74,9,gold,0.12+0.24*response);
+dot(198,74,3,gold);
+line(lx,ly,lx+lw,ly,muted,1);
+line(px,ly+4,px,ly-100,muted,1,0.35);
+dash(qx,ly+4,qx,ly-100,blue,1,0.55);
+mark(285,270,"t",ink);
+arrow(px,139,max(px+0.01,qx),139,gold,1,clip(delay/12));
+line(rx,ry,rx+rw,ry,muted,1);
+line(rx,ry,rx,ry-rh-12,muted,1);
+mark(374,49,"R",ink);
+mark(606,270,"τ",ink);
+dash(rx,sy,sx,sy,muted,1,0.65);
+dash(sx,ry,sx,sy,muted,1,0.65);
+for(let i=0;i<80;i++){
+const a=lo+span*i/80,b=lo+span*(i+1)/80,m=(a+b)/2;
+const x1=lx+lw*i/80,x2=lx+lw*(i+1)/80;
+const p1=exp(-a*a/(2*pump*pump)),p2=exp(-b*b/(2*pump*pump));
+const q1=exp(-pow(a-delay,2)/(2*probe*probe)),q2=exp(-pow(b-delay,2)/(2*probe*probe));
+const h=lh*exp(-m*m/(2*pump*pump)-pow(m-delay,2)/(2*probe*probe));
+line((x1+x2)/2,ly,(x1+x2)/2,ly-h,gold,2.6,0.49);
+line(x1,ly-lh*p1*q1,x2,ly-lh*p2*q2,gold,1.6);
+line(x1,ly-lh*p1,x2,ly-lh*p2,aqua,2);
+line(x1,ly-lh*q1,x2,ly-lh*q2,blue,2);
+}
+line(cx,ly,cx,ly-lh*response,gold,2.5,0.9);
+dot(cx,ly-lh*response,3,gold);
+for(let i=0;i<64;i++){
+const a=maxDelay*i/64,b=maxDelay*(i+1)/64,c=min(b,delay);
+const ya=ry-rh*exp(-a*a/(2*total)),yb=ry-rh*exp(-b*b/(2*total));
+line(rx+rw*a/maxDelay,ya,rx+rw*b/maxDelay,yb,violet,2,0.52);
+if(a<delay){
+const yc=ry-rh*exp(-c*c/(2*total));
+line(rx+rw*a/maxDelay,ya,rx+rw*c/maxDelay,yc,gold,2.5);
+}
+}
+ring(rx,ry-rh,4,muted,1.5);
+ring(sx,sy,4,ink,1.5);
+dash(gx,gy,gx,ry,gold,1,0.68);
+dot(gx,gy,4.6,gold);
+meter("延迟",delay,1,"fs",blue);
+meter("归一面积",100*response,1,"%",gold);

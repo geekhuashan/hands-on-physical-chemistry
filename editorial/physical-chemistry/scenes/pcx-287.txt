@@ -1,0 +1,76 @@
+水换个相态，平衡常数差几倍？
+液态水
+水蒸气
+摆好格子|看火焰上方的两组水分子，每组代表一摩尔水，水的相态决定查表时取哪一行。|\nu_{\mathrm{H_2O}}=2
+逐项加和|折线先因扣除甲烷的负值而上扬，经过氧气的零值平台，再随二氧化碳入账下落。|\Delta_rG^\circ=\sum_i\nu_i\Delta_fG_i^\circ
+折算平衡|两份水陆续入账，金点沿末段下行，到终点用总自由能变化折算平衡常数的对数。|\log_{10}K=-\frac{\Delta_rG^\circ}{RT\ln 10}
+假设温度为298.15 K，气体按1 bar理想气体标准态，液态水按纯液体标准态，液态水终点的对数约为143.3。
+火焰与集水罩
+自由能加和
+逐项计入
+===画面===
+const u=clip(t/0.94), w=k===0?-237.1:-228.6, g=50.8*clip(5*u)-394.4*clip(3*u-1)+w*(clip(6*u-4)+clip(6*u-5)), d=0.008314*298.15*log(10);
+const gx=377+222*u, gy=57-0.222*g, rise=ease(t,0,0.94), flame=sin(8*pi*rise);
+box(45,41,224,212,faint,0.13,22);
+frame(45,41,224,212,muted,2,0.85,22);
+line(61,63,61,229,ink,2,0.18);
+line(252,63,252,229,ink,2,0.18);
+for(let i=0;i<6;i++){
+line(241,77+25*i,251,77+25*i,muted,1,0.55);
+}
+line(61,71,157,46,muted,7);
+line(157,46,252,71,muted,7);
+line(65,75,157,52,ink,1,0.7);
+line(157,52,248,75,ink,1,0.7);
+oval(158,230,61,12,blue,0.22);
+box(105,221,106,17,muted,1,5);
+box(123,215,70,9,ink,0.8,4);
+oval(158,203,28,16,blue,0.48);
+oval(158,192+3*flame,19,24,blue,0.7);
+oval(159,183+4*flame,10,22,aqua,0.58);
+oval(158,204,10,10,gold,0.92);
+arrow(82,202,82,150,muted,1.6,0.66);
+arrow(230,202,230,150,muted,1.6,0.66);
+for(let i=0;i<2;i++){
+const side=2*i-1, travel=ease(t,0.07*i,0.94), booked=clip(6*u-4-i), cx=157+side*(33+27*travel), cy=k===0?145-77*travel+14*booked:145-57*travel+5*sin(pi*travel), drop=k===0?ease(travel,0.57,0.83):0;
+if(k===0){
+oval(cx,cy+14,13+7*drop,8+8*drop,aqua,0.18+0.52*drop);
+oval(cx,cy+7,7+4*drop,10+4*drop,aqua,0.15+0.48*drop);
+}
+ring(cx,cy,24,gold,1.5,0.15+0.8*booked);
+line(cx,cy,cx-10,cy+8,ink,2,0.73);
+line(cx,cy,cx+10,cy+8,ink,2,0.73);
+dot(cx-10,cy+8,4,ink,0.96);
+dot(cx+10,cy+8,4,ink,0.96);
+dot(cx,cy,7,red,0.96);
+}
+for(let i=0;i<5;i++){
+line(377,57+44.4*i,605,57+44.4*i,faint,1,0.65);
+}
+arrow(377,254,377,29,muted,1.6);
+arrow(377,254,605,254,muted,1.6);
+mark(359,34,"G",muted);
+mark(612,271,"s",muted);
+dash(377,gy,gx,gy,gold,1,0.58);
+dash(gx,gy,gx,254,gold,1,0.58);
+for(let i=0;i<90;i++){
+const a=i/90, b=(i+1)/90, pa=min(a,u), pb=min(b,u);
+const ga=50.8*clip(5*a)-394.4*clip(3*a-1)+w*(clip(6*a-4)+clip(6*a-5)), gb=50.8*clip(5*b)-394.4*clip(3*b-1)+w*(clip(6*b-4)+clip(6*b-5));
+const ha=50.8*clip(5*pa)-394.4*clip(3*pa-1)+w*(clip(6*pa-4)+clip(6*pa-5)), hb=50.8*clip(5*pb)-394.4*clip(3*pb-1)+w*(clip(6*pb-4)+clip(6*pb-5));
+line(377+222*a,57-0.222*ga,377+222*b,57-0.222*gb,blue,2,0.42);
+if(i<90*u){
+line(377+222*pa,57-0.222*ha,377+222*pb,57-0.222*hb,i<60?blue:aqua,3);
+}
+}
+for(let i=0;i<4;i++){
+const f=i===0?0:i===1?1/3:i===2?2/3:5/6, h=i===0?0:i===1?50.8:i===2?-343.6:-343.6+w;
+line(377+222*f,251,377+222*f,257,muted,1.4);
+if(f>0){
+ring(377+222*f,57-0.222*h,3.7,ink,1.2,0.64);
+}
+}
+ring(377,57,5,ink,1.4,0.85);
+ring(599,57-0.222*(-343.6+2*w),6,aqua,1.5,0.8);
+dot(gx,gy,5,gold);
+meter("自由能小计",g,1,"kJ/mol",blue);
+meter("对数折算",-g/d,1,"",blue);

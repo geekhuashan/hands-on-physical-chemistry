@@ -1,0 +1,36 @@
+换成温汤，差额为何缩小？
+降低汤温
+固定传热100焦耳。汤温从353降到303开尔文，蓝点沿曲线上移，表示汤的熵减量变大。青点随汤温横移，表示空气的熵增量始终相同。两点间的金色竖线表示总熵增，随汤温降低而缩短。
+===画面===
+const th=353-50*t;
+const sc=100/293;
+const sh=100/th;
+const x=85+(th-293)*6.5;
+const yc=240-(sc-0.26)*1800;
+const yh=240-(sh-0.26)*1800;
+arrow(68,251,575,251,muted,2);
+arrow(68,251,68,47,muted,2);
+mark(587,251,"T",muted);
+mark(68,27,"|ΔS|",muted);
+dash(85,251,85,yc,faint,1);
+dash(475,251,475,240-(100/353-0.26)*1800,faint,1);
+dash(68,yc,551,yc,aqua,2);
+for(let i=0;i<70;i++){
+const ta=293+i;
+const tb=294+i;
+const xa=85+(ta-293)*6.5;
+const xb=85+(tb-293)*6.5;
+const ya=240-(100/ta-0.26)*1800;
+const yb=240-(100/tb-0.26)*1800;
+line(xa,ya,xb,yb,blue,3);
+}
+dash(x,251,x,yh,muted,1);
+line(x,yc,x,yh,gold,6);
+line(x-10,yc,x+10,yc,gold,2);
+line(x-10,yh,x+10,yh,gold,2);
+dot(x,yc,5,aqua);
+dot(x,yh,6,blue);
+mark(581,yc,"冷",aqua);
+mark(x+37,yh+27,"热",blue);
+meter("汤温",th,0,"K",blue);
+meter("总熵增",sc-sh,4,"J/K",gold);

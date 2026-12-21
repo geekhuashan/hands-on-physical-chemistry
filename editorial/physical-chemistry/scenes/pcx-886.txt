@@ -1,0 +1,77 @@
+两颗氩原子靠近一半会降多少能量？
+移至0.60纳米
+移至1.20纳米
+夹层氩云|两片玻璃之间的圆云逐渐靠近，青色箭头标出两颗氩原子之间正在缩短的中心距。|\langle p_1\rangle=\langle p_2\rangle=0
+涨落相关|左下的青色轮廓沿轴向同向位移拉长，表示涨落相关增强，耦合平方后除以正激发能便使能量下降。|\Delta E^{(2)}=-\sum_{n>0}\frac{|V_{n0}|^2}{E_n-E_0}
+读出降能|沿金点的虚线读出间距和能量，间距缩短时曲线向下，比较两档终点可见能量绝对值相差六十四倍。|U(r)\simeq-C_6/r^6
+假设云重叠及传播延迟可忽略，示意轮廓放大位移相关，间距为零点六零纳米时降能约一点一乘十的负二十二次方焦耳。
+玻璃夹层中的氩
+间距与降能
+拉近氩原子
+===画面===
+const u=ease(t,0,0.94), r=lerp(1.8,k===0?0.6:1.2,u);
+const av=1.64e-30, c6=0.75*15.8*1.602e-19*av*av;
+const energy=-c6/pow(r*1e-9,6), depth=c6/pow(0.6e-9,6);
+const a=157-62*r, b=157+62*r, cy=109;
+const x0=384, y0=57, w=218, h=186;
+const xp=x0+w*(r-0.6)/1.2, yp=y0+h*energy/(-depth);
+box(20,25,274,242,blue,0.06,12);
+frame(20,25,274,242,muted,1,0.46,12);
+box(20,34,274,15,blue,0.25,4);
+box(20,245,274,15,blue,0.25,4);
+line(26,49,288,49,aqua,1,0.6);
+line(26,245,288,245,aqua,1,0.6);
+for(let i=0;i<11;i++){
+const x=33+23*i;
+line(x,45,x+7,36,ink,1,0.24);
+line(x,257,x+7,248,ink,1,0.24);
+}
+line(a,cy,b,cy,faint,1,0.8);
+for(let i=0;i<8;i++){
+const radius=24-2.5*i;
+dot(a,cy,radius,blue,0.13);
+dot(b,cy,radius,blue,0.13);
+}
+ring(a,cy,24,blue,1,0.75);
+ring(b,cy,24,blue,1,0.75);
+dot(a,cy,3.5,ink);
+dot(b,cy,3.5,ink);
+dash(a,cy+27,a,151,muted,1,0.7);
+dash(b,cy+27,b,151,muted,1,0.7);
+arrow(157,146,a,146,aqua,1.6);
+arrow(157,146,b,146,aqua,1.6);
+const cx=157, ey=198, rho=55*av/pow(r*1e-9,3), major=23*sqrt(1+rho), minor=23*sqrt(1-rho);
+line(cx-36,ey,cx+36,ey,muted,1,0.53);
+line(cx,ey-35,cx,ey+35,muted,1,0.53);
+ring(cx,ey,23,muted,1,0.50);
+for(let i=0;i<44;i++){
+const p=2*pi*i/44, q=2*pi*(i+1)/44;
+line(cx+(major*cos(p)+minor*sin(p))*0.7071,ey-(major*cos(p)-minor*sin(p))*0.7071,cx+(major*cos(q)+minor*sin(q))*0.7071,ey-(major*cos(q)-minor*sin(q))*0.7071,aqua,1.8,0.9);
+}
+dot(cx,ey,2,ink,0.8);
+mark(207,198,"z₁",muted);
+mark(157,168,"z₂",muted);
+for(let i=1;i<5;i++){
+const gx=x0+w*i/5, gy=y0+h*i/5;
+line(gx,y0,gx,252,faint,1,0.43);
+line(x0,gy,604,gy,faint,1,0.43);
+}
+arrow(x0,253,x0,39,muted,1.5);
+arrow(x0,y0,614,y0,muted,1.5);
+mark(360,43,"U",ink);
+mark(610,77,"r",ink);
+for(let i=0;i<72;i++){
+const f=i/72, g=(i+1)/72, e=max(f,min(g,(r-0.6)/1.2));
+const yf=y0+h*pow(0.6/(0.6+1.2*f),6), yg=y0+h*pow(0.6/(0.6+1.2*g),6);
+line(x0+w*f,yf,x0+w*g,yg,blue,2,0.56);
+if(g>e){
+line(x0+w*e,y0+h*pow(0.6/(0.6+1.2*e),6),x0+w*g,yg,aqua,2.6);
+}
+}
+ring(x0+w,y0+h/729,5,muted,1.5,0.85);
+dash(xp,y0,xp,yp,gold,1,0.75);
+dash(x0,yp,xp,yp,gold,1,0.75);
+ring(xp,yp,8,gold,1,0.4);
+dot(xp,yp,4,gold);
+meter("中心距",r,2,"nm",blue);
+meter("作用能",energy/1e-21,5,"zJ",blue);

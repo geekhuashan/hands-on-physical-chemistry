@@ -1,0 +1,37 @@
+析出的胶原来在哪儿？
+改变溶剂组成
+以长链为例，左杯蓝纹对应仍溶着的量 sol，右边滤纸上的蓝纹对应析出量 ppt。左边从0.40克减到0.20克，右边就从0.60克增到0.80克。一边少多少，另一边就多多少，加起来始终是起初的1克。
+===画面===
+const dissolved=0.40-0.20*t
+const precipitated=1-dissolved
+box(84,124,216,104,aqua,0.13,9)
+line(84,124,300,124,aqua,2)
+line(84,100,84,218,muted,2)
+line(300,100,300,218,muted,2)
+arc(94,218,10,pi/2,pi,muted,2)
+arc(290,218,10,0,pi/2,muted,2)
+line(94,228,290,228,muted,2)
+line(347,190,369,213,muted,2)
+line(369,213,536,213,muted,2)
+line(536,213,574,184,muted,2)
+for(let i=0;i<20;i++){
+const x=112+38*(i-5*floor(i/5))
+const y=145+19*floor(i/5)
+const left=clip(20*dissolved-i)
+const right=clip(20*precipitated-i)
+const u=383+34*(i-5*floor(i/5))
+const v=198-17*floor(i/5)
+line(x-9,y+3,x,y-3,blue,3,left)
+line(x,y-3,x+9,y+1,blue,3,left)
+line(u-9,v+2,u,v-4,blue,3,right)
+line(u,v-4,u+9,v+1,blue,3,right)
+}
+line(84,62,273,62,muted,1)
+line(367,62,574,62,muted,1)
+line(84,62,84,73,muted,1)
+line(574,62,574,73,muted,1)
+mark(320,62,"mᵢ₀",ink)
+mark(192,260,"sol",blue)
+mark(454,248,"ppt",blue)
+meter("仍溶着",dissolved,2,"克",blue)
+meter("已析出",precipitated,2,"克",blue)

@@ -1,0 +1,70 @@
+绕键轴一圈，哪里会找不到电子？
+实π轨道
+σ轨道
+沿轴看|沿两核连线看进圆截面，金点绕轴走动，先用同一个圆固定离轴距离和轴向位置。|\rho,z=\mathrm{const}
+辨变号|蓝色与紫色表示振幅异号，实π穿过竖直节点线时变号，切到σ后整圈同号。|g_\pi=\cos\phi,\quad g_\sigma=1
+读密度|把角因子平方，右侧金点随左侧同步前进，实π在六十度降至四分之一而σ保持一。|D_\pi=\cos^2\phi,\quad D_\sigma=1
+假设孤立双原子无外场且核固定，所选圆上F非零，截面形状为角因子示意，密度各自归一，实π在六十度读作0.25。
+沿键轴看
+绕轴密度
+绕键轴转一圈
+===画面===
+const u=ease(t,0,0.9), ph=2*pi*u, den=k===0?pow(cos(ph),2):1;
+const cx=157, cy=145, rr=92, px=cx+rr*cos(ph), py=cy-rr*sin(ph);
+const gx=370, gy=242, gw=234, gh=180, qx=gx+gw*u, qy=gy-gh*den;
+frame(24,22,266,256,faint,1,0.7,16);
+frame(348,22,272,256,faint,1,0.7,16);
+line(55,145,259,145,faint,1);
+line(157,43,157,247,faint,1);
+ring(cx,cy,rr,muted,1.5,0.8);
+if(k===0){
+box(151,45,12,200,red,0.12,4);
+dash(157,45,157,245,red,1.5,0.8);
+oval(192,145,35,57,blue,0.18);
+oval(122,145,35,57,violet,0.18);
+}else{
+dot(cx,cy,70,blue,0.12);
+ring(cx,cy,70,blue,2,0.65);
+}
+for(let i=0;i<64;i++){
+const a=2*pi*i/64, b=2*pi*(i+1)/64;
+const ra=k===0?70*abs(cos(a)):70, rb=k===0?70*abs(cos(b)):70;
+const col=k===0&&cos(a)<0?violet:blue;
+line(cx+ra*cos(a),cy-ra*sin(a),cx+rb*cos(b),cy-rb*sin(b),col,3,0.95);
+}
+for(let i=0;i<64;i++){
+const a=2*pi*i/64, b=2*pi*min((i+1)/64,u);
+if(i/64<u){
+line(cx+rr*cos(a),cy-rr*sin(a),cx+rr*cos(b),cy-rr*sin(b),gold,3,0.8);
+}
+}
+const rad=k===0?70*abs(cos(ph)):70, sx=cx+rad*cos(ph), sy=cy-rad*sin(ph);
+dash(cx,cy,px,py,gold,1.5,0.65);
+dot(cx+rr,cy,4,ink,0.8);
+dot(sx,sy,5,k===0&&cos(ph)<0?violet:blue);
+ring(px,py,8,gold,2);
+dot(px,py,3,k===0&&cos(ph)<0?violet:blue);
+dot(cx,cy,6,ink);
+ring(cx,cy,10,muted,1.5);
+mark(157,263,"z",muted);
+line(gx,gy,gx+gw+7,gy,muted,2);
+line(gx,gy,gx,49,muted,2);
+dash(gx,gy-gh,gx+gw,gy-gh,faint,1);
+dash(gx+gw/4,gy,gx+gw/4,gy-gh,faint,1);
+dash(gx+gw/2,gy,gx+gw/2,gy-gh,faint,1);
+dash(gx+3*gw/4,gy,gx+3*gw/4,gy-gh,faint,1);
+for(let i=0;i<80;i++){
+const a=2*pi*i/80, b=2*pi*(i+1)/80, da=k===0?pow(cos(a),2):1, db=k===0?pow(cos(b),2):1;
+line(gx+gw*i/80,gy-gh*da,gx+gw*(i+1)/80,gy-gh*db,blue,2,0.45);
+if((i+1)/80<=u){
+line(gx+gw*i/80,gy-gh*da,gx+gw*(i+1)/80,gy-gh*db,aqua,3);
+}
+}
+dash(qx,gy,qx,qy,gold,1.5,0.8);
+dash(gx,qy,qx,qy,gold,1.5,0.55);
+dot(gx,gy-gh,4,ink);
+dot(qx,qy,6,gold);
+mark(603,263,"φ",muted);
+mark(370,34,"D",muted);
+meter("方位角",ph*180/pi,1,"°",gold);
+meter("相对密度",den,2,"",aqua);

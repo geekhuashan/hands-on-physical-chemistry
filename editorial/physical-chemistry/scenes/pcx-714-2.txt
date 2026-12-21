@@ -1,0 +1,30 @@
+填进去和腾出来有多快？
+提高分压
+示意设kdes为每秒1。两侧分别放大空位和已占位，青箭头指向空位，红箭头从已占位出发，箭长表示按总位点折算的快慢。分压升到10帕时，空位和已占位各半，两边都约为每秒0.5。
+===画面===
+const p=2+16*t
+const x=0.10*p
+const theta=x/(1+x)
+const available=1-theta
+const adsorption=x*available
+const desorption=theta
+const down=96*adsorption
+const up=96*desorption
+box(75,175,490,64,faint,1,12)
+frame(75,175,490,64,muted,2,1,12)
+box(149,175,102,47,muted,0.22,12)
+box(389,175,102,47,muted,0.22,12)
+arc(200,175,42,0,pi,muted,3)
+arc(440,175,42,0,pi,muted,3)
+oval(440,183,26,19,blue)
+const incoming=120+13*sin(2*pi*t)
+oval(200,incoming,23,17,aqua)
+arrow(200,170-down,200,170,aqua,4)
+arrow(440,158,440,158-up,red,4)
+dash(273,170,367,170,muted,1)
+mark(320,149,"≈",ink)
+mark(200,57,"pₐ",aqua)
+mark(200,263,"1−θ",aqua)
+mark(440,263,"θₐ",blue)
+meter("填位速率",adsorption,2,"s⁻¹",aqua)
+meter("腾位速率",desorption,2,"s⁻¹",red)

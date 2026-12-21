@@ -1,0 +1,38 @@
+窄条切细为什么更准？
+切细压强窄条
+蓝线给出每处的平均压强 p。金条按左端压强画成平顶，宽是 dv，整片面积对应 p dv。最左一条的宽从 V 的四分之一缩到六十四分之一时，红色多算部分也跟着缩小，条面积之和就逼近积分。
+===画面===
+const step=0.5/(2+30*t)
+const base=247
+const left=105
+const scale=860
+const height=88
+arrow(84,base,562,base,muted,2)
+arrow(84,base,84,49,muted,2)
+dash(left,71,left,base,muted,1)
+dash(535,159,535,base,muted,1)
+for(let i=0;i<32;i++){
+const a=0.5+i*step
+const b=min(1,a+step)
+if(a<1){
+box(left+(a-0.5)*scale,base-height/a,(b-a)*scale,height/a,gold,0.30)
+line(left+(a-0.5)*scale,base-height/a,left+(a-0.5)*scale,base,gold,1,0.8)
+for(let j=0;j<12;j++){
+const u=a+(b-a)*j/12
+const w=(b-a)*scale/12
+const excess=height/a-height/(u+(b-a)/24)
+box(left+(u-0.5)*scale,base-height/a,w,excess,red,0.65)
+}
+}
+}
+for(let i=0;i<100;i++){
+const a=0.5+i/200
+const b=a+1/200
+line(left+(a-0.5)*scale,base-height/a,left+(b-0.5)*scale,base-height/b,blue,2)
+}
+mark(63,52,"p",muted)
+mark(576,247,"v",muted)
+mark(105,270,"V/2",ink)
+mark(535,270,"V",ink)
+meter("首条宽度",step,3,"V",blue)
+meter("首条最大高差",2-1/(0.5+step),2,"kᴮT/V",red)

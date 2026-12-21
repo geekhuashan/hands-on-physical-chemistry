@@ -1,0 +1,39 @@
+两张切片怎样看出负号？
+外移两张切片
+两张青色切片夹住一层正净电荷，片距固定为1纳米，厚度放大示意。蓝箭头都朝左，外侧更短，说明E₂比E₁更接近零，外减内为正。再用E等于电势斜率的负值，便知φ的二阶导数为负，与负的φ同号。
+===画面===
+const lam=sqrt(6.95e-10*8.314*298/(2*96485*96485));
+const x=12e-9*t;
+const e1=-0.005/lam*exp(-x/lam);
+const e2=-0.005/lam*exp(-(x+1e-9)/lam);
+const a=235+120*t;
+const b=a+85;
+const scale=exp(-x/lam);
+box(65,55,16,190,ink,0.8,3);
+line(81,65,81,235,blue,4);
+line(105,222,570,222,faint,1);
+line(a,72,b,72,muted,1);
+line(a+30,52,b+30,52,muted,1);
+line(a,222,b,222,muted,1);
+line(a+30,202,b+30,202,muted,1);
+for(let i=0;i<2;i++){
+const s=i==0?a:b;
+frame(s,72,1,150,aqua,2);
+line(s,72,s+30,52,aqua,2);
+line(s+30,52,s+30,202,aqua,2);
+line(s+30,202,s,222,aqua,2);
+}
+for(let i=0;i<6;i++){
+const px=a+23+(i-2*floor(i/2))*38;
+const py=97+floor(i/2)*41;
+dot(px,py,3+3*sqrt(scale),gold,0.8);
+}
+arrow(a,138,a-125*scale,138,blue,4);
+arrow(b,163,b-125*exp(-(x+1e-9)/lam),163,blue,4);
+dash(a,250,b,250,muted,1);
+mark(a-25,112,"E₁",blue);
+mark(b+24,163,"E₂",blue);
+mark((a+b)/2,190,"ρ",gold);
+mark((a+b)/2,274,"Δx",ink);
+meter("内侧电场",e1/1000,1,"kV/m",blue);
+meter("外侧电场",e2/1000,1,"kV/m",aqua);

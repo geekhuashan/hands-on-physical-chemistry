@@ -1,0 +1,31 @@
+少掉的氢离子怎样加价？
+提高酸碱度
+蓝色斜线把pH接到还原所需的能量上。示意取m＝2、ΔG°＝0，温度固定在298.15开尔文。金点从pH四移到七，氢离子活度缩为千分之一，ΔG约增加34.2千焦每摩尔，每一格加价相同。
+===画面===
+const p=4+3*t;
+const a=pow(10,-p);
+const c=2*8.314*298.15*log(10)/1000;
+const g=c*p;
+const px=85+65*p;
+const py=245-2.1*g;
+line(85,245,580,245,muted,2);
+arrow(85,245,85,35,muted,2);
+arrow(85,245,590,245,muted,2);
+mark(590,275,"pH",ink);
+mark(48,38,"ΔG",ink);
+mark(65,268,"0",muted);
+for(let i=0;i<7;i++){
+const p0=i;
+const p1=i+1;
+line(85+65*p0,245-2.1*c*p0,85+65*p1,245-2.1*c*p1,blue,3);
+}
+dash(345,245,345,245-2.1*c*4,faint,2);
+dash(85,245-2.1*c*4,345,245-2.1*c*4,faint,2);
+dot(345,245-2.1*c*4,5,blue);
+dash(px,245,px,py,gold,2);
+dash(85,py,px,py,gold,2);
+dot(px,py,8,gold);
+mark(345,269,"4",muted);
+mark(540,269,"7",muted);
+meter("氢离子活度",a,7,"",blue);
+meter("自由能变化",g,1,"kJ/mol",gold);

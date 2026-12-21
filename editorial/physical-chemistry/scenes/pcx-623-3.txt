@@ -1,0 +1,32 @@
+窄条为什么要切得更细？
+收窄时间片
+青色窄条用左端的流入速率乘Δt，得到这段流入量，红色小角是多算的。切得越窄，红角越小。图只画头40纳秒，曲线下累计已有约58.9%，把后面的尾巴加齐才得到fₜ的60%。
+===画面===
+const dt=lerp(10,1.25,t)
+const extra=0.06*dt*((1-exp(-floor(40/dt)*dt/10))/(1-exp(-dt/10)))+0.06*(40-floor(40/dt)*dt)*exp(-floor(40/dt)*dt/10)-0.6*(1-exp(-4))
+arrow(85,234,590,234,muted,2)
+arrow(85,234,85,31,muted,2)
+dash(85,64,565,64,faint,1)
+for(let i=0;i<32;i++){
+const start=i*dt
+if(start<40){
+const w=min(dt,40-start)
+const h=170*exp(-start/10)
+box(85+12*start,234-h,12*w,h,aqua,0.34)
+for(let j=0;j<8;j++){
+const offset=w*(j+0.5)/8
+const bottom=170*exp(-(start+offset)/10)
+box(85+12*(start+w*j/8),234-h,12*w/8,h-bottom,red,0.52)
+}
+line(85+12*start,234-h,85+12*(start+w),234-h,aqua,1)
+}
+}
+for(let i=0;i<80;i++){
+line(85+6*i,234-170*exp(-i/20),91+6*i,234-170*exp(-(i+1)/20),blue,2)
+}
+line(85,253,85+12*dt,253,ink,2)
+mark(113+12*dt,263,"Δt",ink)
+mark(47,65,"流率",muted)
+mark(590,258,"t",muted)
+meter("切片宽度",dt,2,"ns",blue)
+meter("多算份额",100*extra,1,"百分点",red)

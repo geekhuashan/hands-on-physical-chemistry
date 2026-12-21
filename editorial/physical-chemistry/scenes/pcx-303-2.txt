@@ -1,0 +1,36 @@
+为什么过膜要连减两笔？
+抬高膜内电势
+灰虚线齐着外侧起点，共同的μ°在内减外时抵消。蓝箭头对应ln(0.10)，固定向下5.70。把膜内电势抬到−80毫伏，红箭头就只再降7.72，两段合起来，Δμ̃约为−13.4千焦每摩尔质子。
+===画面===
+const psi=lerp(-0.150,-0.080,t)
+const ratio=0.10
+const chem=8.314*298*log(ratio)/1000
+const elec=96485*psi/1000
+const top=69
+const mid=top-8*chem
+const end=mid-8*elec
+box(65,top,510,165,aqua,0.08,12)
+box(239,37,44,226,violet,0.12,18)
+line(244,44,244,96,violet,3)
+line(278,44,278,96,violet,3)
+line(244,168,244,256,violet,3)
+line(278,168,278,256,violet,3)
+box(236,99,51,66,aqua,0.25,17)
+oval(261,132,19,26,aqua,0.4)
+dash(98,top,532,top,muted,1)
+dot(116,top,6,gold)
+mark(116,42,"out",ink)
+line(116,top,190,top,blue,2)
+arrow(190,top,190,mid,blue,4)
+mark(146,(top+mid)/2,"ln",blue)
+line(190,mid,342,mid,blue,2)
+arrow(342,mid,342,end,red,4)
+mark(386,(mid+end)/2,"Δψ",red)
+line(342,end,501,end,red,2)
+dot(501,end,6,gold)
+mark(501,end+23,"in",ink)
+dash(501,end,532,end,muted,1)
+arrow(532,top,532,end,ink,2)
+mark(578,(top+end)/2,"Δμ̃",ink)
+meter("膜内外电势差",1000*psi,0,"mV",blue)
+meter("过膜势差",chem+elec,1,"kJ/mol H⁺",red)

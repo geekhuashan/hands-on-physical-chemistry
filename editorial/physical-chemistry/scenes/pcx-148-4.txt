@@ -1,0 +1,31 @@
+300乘ln2要取多长？
+移到三百
+灰框的满宽对应固定的300开尔文。金线从100扫到300，分段算乘积。扫到200时，蓝色斜边把高度压到灰色高度的ln2倍。每开尔文的k_B乘上开尔文，单位只剩焦耳，扫满约得2.87仄焦。
+===画面===
+const temp = 100+200*t
+const f = temp/300
+const ratio = log(2)
+const x = 80+420*f
+const y = 231-168*f
+const z = 231-168*f*ratio
+const q = 1.380649e-2*temp*ratio
+frame(80,63,420,168,faint,2)
+dash(80,231,500,63,muted,2)
+line(80,231,500,231-168*ratio,blue,3,0.55)
+line(80,231,x,z,blue,4)
+line(80,231,x,231,gold,4)
+line(x,231,x,y,gold,2)
+dot(x,y,4,muted)
+dot(x,z,5,blue)
+line(500,63,522,63,muted,1)
+line(500,231-168*ratio,522,231-168*ratio,blue,1)
+line(500,231,522,231,muted,1)
+for(let i=0;i<4;i++){
+const xx = 80+140*i
+line(xx,231,xx,241,muted,1)
+}
+mark(548,63,"1",muted)
+mark(552,231-168*ratio,"ln2",blue)
+mark(500,266,"T",ink)
+meter("已乘温标",temp,0,"K",gold)
+meter("乘积热量",q,2,"zJ",blue)

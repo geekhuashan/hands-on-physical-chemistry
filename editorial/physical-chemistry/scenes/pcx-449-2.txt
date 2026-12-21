@@ -1,0 +1,28 @@
+两股电流怎么加成零？
+开大钠通道
+在这组假设值下，蓝箭头是钾带正电荷向外，红箭头是钠带正电荷向内。钠电导从1增到2纳西门子时，两支箭头一同拉长，读数从正负120变为正负200皮安。每秒进出的电荷一样多，相加仍是零。
+===画面===
+const g=1+t
+const v=(-360+60*g)/(4+g)
+const current=4*(v+90)
+const reach=current*0.42
+const pore=9+9*t
+box(87,158,466,81,aqua,0.11,35)
+line(87,137,553,137,muted,2)
+line(87,157,553,157,muted,2)
+box(178,126,64,45,blue,0.15,12)
+box(430-pore-15,126,2*pore+30,45,red,0.13,12)
+box(195,126,30,45,blue,0.21,9)
+box(430-pore,126,2*pore,45,red,0.24,9)
+line(199,132,199,164,blue,2)
+line(221,132,221,164,blue,2)
+line(430-pore+3,132,430-pore+3,164,red,2)
+line(430+pore-3,132,430+pore-3,164,red,2)
+arrow(210,147+reach,210,147-reach,blue,4)
+arrow(430,147-reach,430,147+reach,red,4)
+dot(210,147+reach*0.45,5,blue)
+dot(430,147-reach*0.45,5,red)
+mark(147,90,"K⁺",blue)
+mark(493,90,"Na⁺",red)
+meter("钾外流",current,0,"pA",blue)
+meter("钠内流",-g*(60-v),0,"pA",red)

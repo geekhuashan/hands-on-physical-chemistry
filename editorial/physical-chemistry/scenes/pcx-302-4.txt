@@ -1,0 +1,29 @@
+减掉负13.8，图上往哪走？
+沿逆向上移
+蓝箭头从零向下走30.5，代表ATP的近似标准水解值。金箭头接着向上，表示把G6P水解反过来。拖到底，向上补回13.8，末端仍在零线下方16.7，这就是两笔合起来的近似标准值。
+===画面===
+const up=13.8*t
+const total=-30.5+up
+const bottom=225
+const y=bottom-5*up
+box(106,72,114,153,blue,0.09,8)
+box(239,156,114,69,gold,0.11,8)
+box(382,72,114,y-72,blue,0.08,8)
+dash(75,72,555,72,muted,2,0.66)
+line(111,72,215,72,muted,2)
+arrow(163,72,163,bottom,blue,4)
+line(163,bottom,296,bottom,blue,2)
+dash(296,bottom,296,156,gold,2,0.55)
+if(t>0.02){
+arrow(296,bottom,296,y,gold,4)
+}
+dash(296,156,496,156,muted,1,0.45)
+line(296,y,438,y,gold,2)
+arrow(438,72,438,y,blue,4,0.77)
+dot(438,y,6,gold)
+mark(578,72,"0",ink)
+mark(131,258,"ATP",blue)
+mark(297,258,"G6P",ink)
+mark(492,118,"ΔG°",blue)
+meter("逆向累计",up,1,"kJ·mol⁻¹",gold)
+meter("当前合计",total,1,"kJ·mol⁻¹",blue)

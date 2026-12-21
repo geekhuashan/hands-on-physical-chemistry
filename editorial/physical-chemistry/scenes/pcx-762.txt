@@ -1,0 +1,79 @@
+乳清少走半厘米能多流多少？
+路长1厘米
+路长半厘米
+杯里出水|白色凝胶里的青色小网缓缓收紧，乳清沿蓝色路径向上排，杯口细管里的金色液柱随之伸长。|V_{\rm out}=Aut
+压差推流|蓝色括线标出排液区到窗口的距离，同一有效压差分摊的路越短，乳清的表观流速就越大。|u=\frac{k\Delta p}{\eta L}
+算出份额|把液柱代表的累计排液体积除以起初的一百毫升，跟着右图金点读份额，路短时直线更陡。|\frac{V_{\rm out}}{V_0}=\frac{Ak\Delta p\,t}{\eta LV_0}
+假设两杯各一百毫升，窗口、有效压差、渗透率和黏度相同且恒定，一厘米走二十秒排出一微升，液柱放大示意。
+酸奶与细管
+累计排液份额
+推进排液时间
+===画面===
+const progress=ease(t,0,0.94), seconds=20*progress, distance=k===0?0.01:0.005;
+const speed=1e-14*100/(0.002*distance), volume=0.001*speed*seconds, micro=volume*1e9, percent=100*volume/0.0001;
+const gelTop=115, sourceY=gelTop+105*distance/0.01, networkWidth=28-5*progress, networkHeight=15-3*progress;
+const tubeStart=114, front=tubeStart+74*micro, plotX=379, plotY=247, plotW=211, plotH=182;
+const pointX=plotX+plotW*seconds/20, pointY=plotY-plotH*percent/0.002, endY=plotY-plotH*(0.001*speed*20/0.0001*100)/0.002;
+box(48,105,176,158,blue,0.13,17);
+box(55,115,162,140,ink,0.86,11);
+oval(136,115,80,10,ink,0.97);
+for(let i=0;i<6;i++){
+const y=135+19*i;
+line(59,y,213,y,blue,1,0.16);
+}
+for(let i=0;i<7;i++){
+const x=65+23*i;
+line(x,126,x,248,blue,1,0.15);
+}
+line(46,105,54,242,muted,3);
+line(226,105,218,242,muted,3);
+arc(70,242,16,pi/2,pi,muted,3);
+arc(202,242,16,0,pi/2,muted,3);
+line(70,258,202,258,muted,3);
+ring(136,106,1,ink,1);
+oval(136,105,92,11,muted,0.35);
+line(54,116,218,116,ink,2,0.78);
+oval(114,sourceY,29,16,blue,0.2);
+for(let i=0;i<4;i++){
+const y=sourceY-networkHeight+i*networkHeight*2/3;
+line(114-networkWidth,y,114+networkWidth,y,aqua,2,0.9);
+const x=114-networkWidth+i*networkWidth*2/3;
+line(x,sourceY-networkHeight,x,sourceY+networkHeight,aqua,2,0.9);
+}
+line(114,sourceY,114,gelTop,blue,5,0.8);
+arrow(114,lerp(gelTop,sourceY,0.64),114,lerp(gelTop,sourceY,0.23),blue,3);
+line(159,gelTop,159,sourceY,blue,2);
+line(152,gelTop,166,gelTop,blue,2);
+line(152,sourceY,166,sourceY,blue,2);
+line(104,gelTop,124,gelTop,ink,4);
+line(tubeStart,gelTop,tubeStart,68,blue,14,0.30);
+line(tubeStart,68,tubeStart,gelTop,muted,2);
+frame(106,58,167,20,muted,2,8);
+for(let i=0;i<9;i++){
+const x=tubeStart+i*18.5;
+line(x,50,x,57,muted,i%4===0?2:1,0.85);
+}
+dash(tubeStart,80,tubeStart,93,muted,1);
+if(micro>0){
+line(tubeStart,68,front,68,gold,9,0.9);
+}
+line(front,62,front,74,gold,2);
+for(let i=0;i<5;i++){
+const y=plotY-i*plotH/4;
+line(plotX,y,plotX+plotW,y,faint,1,0.55);
+const x=plotX+i*plotW/4;
+line(x,plotY-plotH,x,plotY,faint,1,0.55);
+}
+arrow(plotX,plotY,606,plotY,muted,2);
+arrow(plotX,plotY,plotX,46,muted,2);
+mark(364,43,"%",ink);
+mark(607,270,"s",ink);
+dash(plotX,plotY,plotX+plotW,endY,blue,2,0.65);
+ring(plotX+plotW,endY,4,blue,2);
+dash(pointX,plotY,pointX,pointY,muted,1,0.8);
+dash(plotX,pointY,pointX,pointY,muted,1,0.8);
+line(plotX,plotY,pointX,pointY,gold,3);
+ring(plotX,plotY,4,ink,1);
+dot(pointX,pointY,5,gold);
+meter("排出体积",micro,3,"μL",blue);
+meter("排出份额",percent,6,"%",blue);

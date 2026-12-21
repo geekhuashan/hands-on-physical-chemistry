@@ -1,0 +1,73 @@
+气瓶压力翻倍，空气多了几成？
+Z₂ 1.04
+Z₂ 0.98
+气瓶加压|从第一格起看表针随充气转动，瓶壁始终固定，亮点越多表示瓶内空气的摩尔数越大。|\frac{p_2}{p_1}=2
+换算储量|沿青线看同一绝对压力对应的储量，压缩因子越大，右图金点在该压力下就越低。|n=\frac{pV}{ZRT}
+比较倍数|用末端金点与起点的储量相除，再看金点和虚线是否重合，虚线末端对应恰好翻倍。|\frac{n_2}{n_1}=2\frac{Z_1}{Z_2}
+示意气瓶固定为十升、三百开尔文，按绝对压力算，一百巴时约四十点九摩尔，两端之间的压缩因子用线性插值。
+潜水气瓶
+压力与储量
+缓慢充入空气
+===画面===
+const u = ease(t,0,0.93), zEnd = k===0 ? 1.04 : 0.98, delta = zEnd-0.98;
+const p = 100*(1+u), z = 0.98+delta*u, n0 = 100000/(0.98*8.314*300), n = p*1000/(z*8.314*300);
+const gx = 161, gy = 67, start = 5*pi/6, span = 4*pi/3, angle = start+span*u;
+const x0 = 389, y0 = 225, dx = 194, dy = 158;
+const x = x0+dx*u, y = y0-dy*(n/n0-1), yRef = y0-dy*u;
+box(20,18,274,264,faint,0.14,18);
+box(348,18,272,264,faint,0.14,18);
+line(320,32,320,268,faint,1,0.52);
+oval(161,267,84,8,blue,0.15);
+box(102,242,118,24,muted,0.42,8);
+box(150,103,22,26,muted,0.62,4);
+box(139,109,44,12,blue,0.48,4);
+box(94,119,134,141,blue,0.19,30);
+frame(94,119,134,141,blue,2.5,0.92,30);
+frame(101,126,120,127,muted,1,0.56,24);
+line(100,161,100,219,ink,2,0.5);
+line(222,157,222,222,blue,3,0.45);
+line(112,250,210,250,blue,2,0.45);
+for(let i=0;i<42;i++){
+const row = floor(i/7), col = i-7*row, px = 113+16*col, py = 239-17*row;
+const before = clip(n0/2-i), added = clip(n/2-i)-before;
+dot(px,py,2.3,faint,0.38);
+dot(px,py,3.1,aqua,before*0.88);
+dot(px,py,3.1,gold,added*0.95);
+}
+dot(gx,gy,44,blue,0.16);
+ring(gx,gy,44,muted,2,0.88);
+ring(gx,gy,40,faint,1.5,0.86);
+arc(gx,gy,33,start,start+span,muted,1.5,0.62);
+arc(gx,gy,33,start,start+span*max(0.001,u),gold,2.6,0.95);
+for(let i=0;i<9;i++){
+const a = start+span*i/8, ri = i===0 || i===4 || i===8 ? 25 : 28;
+line(gx+ri*cos(a),gy+ri*sin(a),gx+32*cos(a),gy+32*sin(a),muted,1.5,0.9);
+}
+line(gx,gy,gx+24*cos(start),gy+24*sin(start),aqua,1.6,0.66);
+line(gx,gy,gx+28*cos(angle),gy+28*sin(angle),gold,2.6);
+dot(gx,gy,3.7,ink);
+for(let i=0;i<5;i++){
+const gyGrid = y0-i*dy/4, gxGrid = x0+i*dx/4;
+line(375,gyGrid,595,gyGrid,faint,1,0.5);
+line(gxGrid,52,gxGrid,248,faint,1,0.42);
+}
+arrow(375,249,602,249,muted,1.8);
+arrow(375,249,375,43,muted,1.8);
+mark(607,267,"p",ink);
+mark(363,34,"n",ink);
+dash(x0,y0,x0+dx,y0-dy,muted,2.5,0.88);
+for(let i=0;i<48;i++){
+const a = i/48, b = (i+1)/48, c = min(b,max(a,u));
+const ya = y0-dy*((1+a)*0.98/(0.98+delta*a)-1), yb = y0-dy*((1+b)*0.98/(0.98+delta*b)-1), yc = y0-dy*((1+c)*0.98/(0.98+delta*c)-1);
+line(x0+dx*a,ya,x0+dx*b,yb,aqua,1,0.29);
+line(x0+dx*a,ya,x0+dx*c,yc,aqua,2.4,0.95);
+}
+dash(x,249,x,y,muted,1.2,0.76);
+dash(375,y,x,y,muted,1.2,0.76);
+line(x,yRef,x,y,red,2.3,ease(u,0.02,0.18));
+ring(x,yRef,6,muted,1.4,0.86);
+dot(x0,y0,4,aqua);
+ring(x,y,8,gold,1.4,0.55);
+dot(x,y,4.6,gold);
+meter("绝对压力",p,0,"bar",blue);
+meter("储气量",n,1,"mol",aqua);

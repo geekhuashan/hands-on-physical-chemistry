@@ -1,0 +1,77 @@
+酸碱度变了，铁的电势一定变吗？
+调到活度比 10
+调到活度比 1
+水中铁圈|先看托盘水里的铁圈，金点沿反应箭头示意电子转移，青色离子外环逐渐亮起。|\mathrm{Fe}^{3+}+e^-\rightleftharpoons\mathrm{Fe}^{2+}
+调好比例|先沿右图竖向轨迹调好游离离子比，金点到达所选高度后再向右移动。|\varphi=0.771+\frac{RT}{F}\ln\frac{a_3}{a_2}
+横移验算|接着让酸碱度从一升到二，金点沿水平轨迹右移，电势读数保持所选高度。|\left(\frac{\partial\varphi}{\partial\mathrm{pH}}\right)_{T,a_3/a_2}=0
+示意在298.15开尔文下先调比值再固定扫描，活度比10时读0.830伏，粒子仅代表种类，水解与沉淀不计。
+托盘与游离铁
+电势与酸碱度
+调比后改变酸度
+===画面===
+const prep=ease(t,0,0.32),scan=ease(t,0.34,0.9);
+const ratio=pow(10,k===0?prep:1-prep),ph=1+scan;
+const potential=0.771+8.314*298.15/96485*log(ratio);
+const px=390+198*scan,py=244-(potential-0.75)*1800;
+const startV=k===0?0.771:0.771+8.314*298.15/96485*log(10);
+const endV=k===0?0.771+8.314*298.15/96485*log(10):0.771;
+const startY=244-(startV-0.75)*1800,endY=244-(endV-0.75)*1800;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(36,223,242,40,muted,0.35,12);
+oval(157,237,108,17,muted,0.45);
+oval(157,231,98,14,gold,0.2);
+box(50,109,214,113,blue,0.13,8);
+oval(157,109,107,10,aqua,0.14);
+line(49,68,49,220,ink,3);
+line(265,68,265,220,ink,3);
+arc(61,220,12,pi/2,pi,ink,3);
+arc(253,220,12,0,pi/2,ink,3);
+line(61,232,253,232,ink,3);
+line(50,109,264,109,aqua,2);
+for(let i=0;i<5;i++){
+line(250,128+i*18,262,128+i*18,muted,1);
+}
+oval(152,204,62,19,gold,0.65);
+oval(152,200,62,19,muted,1);
+oval(152,200,34,10,faint,1);
+arc(152,200,49,0.15,1.8,gold,4,0.8);
+dot(107,198,4,gold,0.8);
+dot(181,210,3,gold,0.8);
+dash(96,192,85,159,muted,1,0.7);
+ring(85,145,18,blue,2);
+dot(85,145,12,blue,0.85);
+ring(186,145,18,aqua,2);
+dot(186,145,12,aqua,0.85);
+mark(85,145,"3+",ink);
+mark(186,145,"2+",ink);
+arrow(111,145,159,145,muted,2);
+const electronX=111+48*prep;
+dot(electronX,145,5,gold);
+line(electronX-2,145,electronX+2,145,faint,1);
+ring(186,145,23,aqua,2,prep*0.7);
+const acidSize=9-5*scan;
+dot(85,81,9,aqua,0.14);
+ring(85,81,acidSize,red,2);
+mark(116,81,"H+",red);
+arrow(150,81,213,81,red,2,0.35+0.65*scan);
+dot(229,81,acidSize,red,0.8);
+for(let i=0;i<5;i++){
+line(380,64+i*45,600,64+i*45,faint,1,0.5);
+}
+arrow(380,253,605,253,muted,2);
+arrow(380,253,380,41,muted,2);
+mark(586,274,"pH",ink);
+mark(365,40,"φ",ink);
+dash(390,startY,588,startY,muted,1,0.5);
+dash(390,endY,588,endY,blue,2,0.65);
+line(390,startY,390,py,gold,3);
+line(390,py,px,py,gold,3);
+ring(390,startY,5,muted,2);
+ring(390,endY,5,blue,2);
+dash(px,py,px,253,gold,1,0.75);
+dash(380,py,px,py,gold,1,0.75);
+dot(px,py,6,gold);
+arrow(412,endY+19,448+105*scan,endY+19,aqua,2,scan);
+meter("酸碱度",ph,2,"pH",red);
+meter("平衡电势",potential,3,"V",gold);

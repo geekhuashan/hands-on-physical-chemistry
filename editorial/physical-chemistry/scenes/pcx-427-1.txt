@@ -1,0 +1,34 @@
+为什么要减去kq？
+送出更多电荷
+从3伏起步，蓝柱的高度是剩下的端电压U，红括线量出扣掉的kq。按末值为2.4伏的模型，送出180库仑时，压降是0.3伏，蓝柱便只剩2.7伏。送得越多，从U₀扣掉的就越多。
+===画面===
+const q=360*t
+const slope=0.6/360
+const loss=slope*q
+const voltage=3-loss
+const top=43
+const base=241
+const level=base-66*voltage
+const cursor=74+245*t
+line(74,194,319,194,muted,3)
+for(let i=0;i<13;i++){
+const x=74+245*i/12
+line(x,194,x,206,muted,1)
+}
+line(74,194,cursor,194,gold,5)
+dot(cursor,194,7,gold)
+mark(196,235,"q",ink)
+frame(389,43,102,198,muted,2,4)
+box(390,level,100,base-level,blue,0.23)
+line(390,level,490,level,blue,4)
+dash(352,top,385,top,muted,1)
+mark(332,top,"U₀",ink)
+mark(440,151,"U",ink)
+dash(495,top,524,top,muted,1)
+dash(495,level,524,level,red,1)
+line(524,top,524,level,red,2)
+line(520,top,528,top,red,2)
+line(520,level,528,level,red,2)
+mark(562,top+(level-top)/2,"kq",red)
+meter("送出电荷",q,0,"库仑",gold)
+meter("端电压",voltage,2,"伏",blue)

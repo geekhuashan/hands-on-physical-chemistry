@@ -1,0 +1,37 @@
+为什么降温会让速率变小？
+降低温度
+这是简化示意。紫线是能垒 Eₐ，青色面积表示越过能垒的份额。滑到四度，T 从 281.15 降到 277.15 开尔文，青色面积缩小，约为原来的七成三。同一路径上 A 固定，k 也按这个倍数缩小。
+===画面===
+const gas=8.314
+const barrier=50000
+const temp=281.15-4*t
+const ref=281.15
+const scale=gas*ref
+const ratio=exp(barrier/gas*(1/ref-1/temp))
+const base=238
+const left=82
+const width=500
+const edge=left+width*2/5
+arrow(74,base,595,base,muted,2)
+arrow(74,base,74,42,muted,2)
+dash(left,99,582,99,faint,1)
+for(let i=0;i<100;i++){
+const a=i/100
+const b=(i+1)/100
+const ea=barrier+scale*(5*a-2)
+const eb=barrier+scale*(5*b-2)
+const ya=base-139*ref/temp*exp((barrier-ea)/(gas*temp)-2)
+const yb=base-139*ref/temp*exp((barrier-eb)/(gas*temp)-2)
+const guide=base-139*exp((barrier-eb)/(gas*ref)-2)
+if(i>=40){
+box(left+width*a,yb,width/100,base-yb,aqua,0.55)
+}
+line(left+width*a,ya,left+width*b,yb,blue,3)
+dot(left+width*b,guide,1,muted)
+}
+line(edge,base,edge,137,violet,3)
+mark(edge,118,"Eₐ",violet)
+mark(45,44,"p",ink)
+mark(590,261,"E",ink)
+meter("绝对温度",temp,2,"K",blue)
+meter("相对速率",100*ratio,1,"%",aqua)

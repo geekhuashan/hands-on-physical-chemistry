@@ -1,0 +1,31 @@
+两对抵消后，哪两笔留下？
+对齐能量薄片
+左边是内能的两项，右边是加上pV和扣去TS带来的变化。上排蓝片等宽反向，抵消p乘dV。下排青片也等宽反向，抵消T乘dS。剩下金片向右记正的V乘dp，紫片向左记负的S乘dT。
+===画面===
+const fraction=0.25+0.75*t
+const pressureTerm=0.125*fraction
+const temperatureTerm=-0.100*fraction
+const workWidth=104*fraction
+const heatWidth=132*fraction
+const pressureWidth=720*pressureTerm
+const temperatureWidth=-720*temperatureTerm
+const gap=58*(1-ease(t,0,1))
+const join=344+gap
+mark(216,47,"U",ink)
+box(344-workWidth,82,workWidth,44,blue,0.46,4)
+box(join,82,workWidth,44,blue,0.46,4)
+box(join+workWidth,82,pressureWidth,44,gold,0.80,4)
+box(344-heatWidth,172,heatWidth,44,aqua,0.56,4)
+box(join,172,heatWidth,44,aqua,0.56,4)
+box(join+heatWidth,172,temperatureWidth,44,violet,0.55,4)
+arrow(334,104,354-workWidth,104,red,2)
+arrow(join+9,104,join+workWidth-9,104,ink,2)
+arrow(354-heatWidth,194,334,194,ink,2)
+arrow(join+heatWidth-9,194,join+9,194,red,2)
+dash(344,71,344,225,muted,1.2)
+arrow(join+workWidth+3,104,join+workWidth+pressureWidth-3,104,ink,2)
+arrow(join+heatWidth+temperatureWidth-3,194,join+heatWidth+3,194,red,2)
+mark(join+workWidth+pressureWidth/2,57,"Vdp",gold)
+mark(join+heatWidth+temperatureWidth/2,243,"SdT",violet)
+meter("压强项",pressureTerm,3,"J",gold)
+meter("温度项",temperatureTerm,3,"J",violet)

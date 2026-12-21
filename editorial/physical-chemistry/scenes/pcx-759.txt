@@ -1,0 +1,74 @@
+果冻冷回来后还能斜着托住表面吗？
+冷却至0.40
+冷却至0.30
+倾杯看边|滑动时冷却程度逐渐增加，左杯每帧重演同一次倾斜测试，留意液面能否跟着杯口倾斜。|f=4
+数新岔路|沿已接通的来路进入结点，余下三个接口各以蓝线横轴所示的概率接通，把三个平均贡献相加。|B=3p
+判临界线|金点沿蓝线升高，越过横虚线时平均路数逐层增加，停在线下时平均路数逐层减少。|p_c=\frac{1}{3}
+假设四接口独立树模型，两项读数都无单位，较冷档终点的一点二零表示每到一处平均新增一点二条分支，杯面变化为示意。
+倾斜的果冻杯
+平均新分支
+逐步冷却果冻
+===画面===
+const goal=k==0?0.40:0.30,p=lerp(0.20,goal,ease(t,0,0.94)),b=3*p,pc=1/3;
+const angle=0.28,c=cos(angle),s=sin(angle),cx=150,cy=140;
+const hold=ease(p,pc,0.395),slope=lerp(-s/c,0,hold),surface=-20;
+const lx=385,rx=594,by=245,ty=42,pmax=0.45,bmax=1.35;
+const gx=lx+(rx-lx)*p/pmax,gy=by-(by-ty)*b/bmax;
+const tx=lx+(rx-lx)*pc/pmax,hy=by-(by-ty)/bmax;
+const ix=lx+(rx-lx)*0.20/pmax,iy=by-(by-ty)*0.60/bmax;
+box(0,0,640,300,faint);
+line(320,29,320,270,faint,1,0.48);
+oval(137,253,96,10,muted,0.15);
+const rim=-82,base=87,w=79;
+const ax=cx-w*c-rim*s,ay=cy-w*s+rim*c,bx=cx+w*c-rim*s,ey=cy+w*s+rim*c;
+const dx=cx-w*c-base*s,dy=cy-w*s+base*c,ex=cx+w*c-base*s,fy=cy+w*s+base*c;
+for(let i=0;i<79;i++){
+const q=-78+2*i;
+line(cx+q*c-rim*s,cy+q*s+rim*c,cx+q*c-base*s,cy+q*s+base*c,blue,2.2,0.09);
+}
+for(let i=0;i<77;i++){
+const q=-76+2*i,h=surface+slope*q;
+line(cx+q*c-h*s,cy+q*s+h*c,cx+q*c-(base-4)*s,cy+q*s+(base-4)*c,aqua,2.4,0.48);
+}
+const gl=-61,gr=-53;
+line(cx+gl*c-12*s,cy+gl*s+12*c,cx+gl*c-70*s,cy+gl*s+70*c,ink,3,0.26);
+line(cx+gr*c-46*s,cy+gr*s+46*c,cx+gr*c-70*s,cy+gr*s+70*c,ink,1,0.19);
+const left=-77,right=77,h0=surface+slope*left,h1=surface+slope*right;
+const sx=cx+left*c-h0*s,sy=cy+left*s+h0*c,ux=cx+right*c-h1*s,uy=cy+right*s+h1*c;
+dash(44,cy+surface*c,255,cy+surface*c,muted,1,0.62);
+line(sx,sy,ux,uy,aqua,6,0.23);
+line(sx,sy,ux,uy,gold,2.5);
+dot(ux,uy,4,gold);
+line(ax,ay,dx,dy,ink,3,0.8);
+line(bx,ey,ex,fy,ink,3,0.8);
+line(dx,dy,ex,fy,ink,4,0.85);
+line(ax-4*c,ay-4*s,bx+4*c,ey+4*s,ink,4,0.9);
+for(let i=0;i<6;i++){
+const h=-57+22*i,tail=i%2==0?12:7;
+line(cx+w*c-h*s,cy+w*s+h*c,cx+(w-tail)*c-h*s,cy+(w-tail)*s+h*c,ink,1,0.45);
+}
+arrow(269,91,269,137,muted,2,0.8);
+for(let i=0;i<6;i++){
+const y=by-(by-ty)*(i+1)/6;
+line(lx,y,rx,y,faint,1,0.42);
+}
+for(let i=0;i<5;i++){
+const x=lx+(rx-lx)*(i+1)/5;
+line(x,ty,x,by,faint,1,0.42);
+}
+arrow(lx,by,607,by,muted,2);
+arrow(lx,by,lx,30,muted,2);
+mark(607,265,"p",ink);
+mark(364,37,"B",ink);
+dash(lx,hy,rx,hy,violet,1.5,0.85);
+dash(tx,hy,tx,by,violet,1.5,0.85);
+line(lx,by,rx,ty,blue,2,0.65);
+line(ix,iy,gx,gy,aqua,4,0.9);
+dash(gx,by,gx,gy,gold,1,0.65);
+dash(lx,gy,gx,gy,gold,1,0.65);
+ring(ix,iy,4,ink,1.5,0.75);
+ring(tx,hy,5,violet,2);
+ring(gx,gy,10,gold,1,0.42);
+dot(gx,gy,5,gold);
+meter("接通概率",p,2,"",blue);
+meter("平均新路",b,2,"",gold);

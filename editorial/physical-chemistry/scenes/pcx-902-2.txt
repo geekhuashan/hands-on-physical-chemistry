@@ -1,0 +1,36 @@
+点动了，为什么还得减？
+平移转向再拉伸
+示意中，三个金点先一起右移1.5厘米，再绕中点转30度，两次都保留原来的距离和夹角。式中减3扣掉三个方向的整体平移，减fᵣₒₜ扣掉整体转动。最后青点沿原方向拉远，点间距离变了，这才算内部变形。
+===画面===
+const slide=ease(t,0,0.33)
+const turn=ease(t,0.33,0.67)
+const stretch=ease(t,0.67,1)
+const a=-0.30
+const b=a-104.5*pi/180
+const q=pi*turn/6
+const r=112
+const x0=276
+const x=x0+60*slide
+const y=192
+const ax=x+r*cos(a+q)
+const ay=y+r*sin(a+q)
+const bx=x+r*cos(b+q)
+const by=y+r*sin(b+q)
+const cx=ax+35*stretch*cos(a+q)
+const cy=ay+35*stretch*sin(a+q)
+for(let i=0;i<3;i++){
+const px=i==0?0:i==1?r*cos(a):r*cos(b)
+const py=i==0?0:i==1?r*sin(a):r*sin(b)
+ring(x0+px,y+py,8,muted,2)
+line(x0+px+9,y+py,x0+px+9+60*slide,y+py,blue,2,0.55)
+}
+arc(x,y,45,b+q,a+q,muted,2)
+arc(x,y,r,a,a+q,violet,3)
+arc(x,y,r,b,b+q,violet,3)
+dot(x,y,10,gold)
+dot(bx,by,9,gold)
+ring(ax,ay,9,gold,2)
+line(ax,ay,cx,cy,aqua,4)
+dot(cx,cy,8,stretch>0?aqua:gold)
+meter("整体右移",1.5*slide,2,"cm",blue)
+meter("整体转角",30*turn,0,"°",violet)

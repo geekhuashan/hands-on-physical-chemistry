@@ -1,0 +1,36 @@
+原料变少，进度怎么是正的？
+下移紫点
+用2.52克小苏打这碗来倒查。紫点从30.0降到20.0毫摩尔时，向下的红箭头表示现量减初量，得−10.0毫摩尔。每1毫摩尔进度恰好耗去1毫摩尔碳酸氢根，所以除以νᵢ的−1，右侧箭头就向上量出10.0毫摩尔。
+===画面===
+const extent=25*t
+const base=30-extent
+const floorY=240
+const startY=60
+const currentY=floorY-6*base
+const extentY=floorY-6*extent
+line(126,55,126,floorY,muted,2)
+line(490,55,490,floorY,muted,2)
+for(let i=0;i<7;i++){
+const y=floorY-30*i
+line(118,y,134,y,muted,1)
+line(482,y,498,y,muted,1)
+}
+dash(126,startY,233,startY,muted,2)
+dash(126,currentY,233,currentY,violet,2)
+dash(412,extentY,490,extentY,gold,2)
+dash(412,floorY,490,floorY,muted,2)
+ring(126,startY,9,violet,2)
+dot(126,currentY,5,violet)
+dot(490,floorY,4,muted)
+dot(490,extentY,6,gold)
+if(extent>1.5){
+arrow(233,startY,233,currentY,red,4)
+arrow(412,floorY,412,extentY,gold,4)
+}
+mark(76,60,"nᵢ₀",muted)
+mark(76,currentY+30,"nᵢ",violet)
+mark(322,148,"÷−1",ink)
+mark(530,max(55,extentY-16),"ξ",gold)
+mark(527,253,"0",muted)
+meter("碳酸氢根",base,1,"mmol",blue)
+meter("反应进度",extent,1,"mmol",blue)

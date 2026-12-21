@@ -1,0 +1,33 @@
+约去常数后，比例怎么看？
+升高第二瓶总压
+两杯取样体积相同，点数示意平衡浓度。第二瓶二氧化碳占比固定为四分之一，总压升高时，右杯点数从12个增至24个。同温同配方下，右杯与左杯的浓度比等于两瓶的分压比，都从一半升到一。
+===画面===
+const p1=100;
+const p2=50+50*t;
+const c1=0.00033*p1;
+const c2=0.00033*p2;
+const r=c2/c1;
+frame(95,75,180,170,ink,3,1,10);
+frame(365,75,180,170,ink,3,1,10);
+box(98,96,174,146,blue,0.08,6);
+box(368,96,174,146,gold,0.10,6);
+line(98,96,272,96,blue,2);
+line(368,96,542,96,gold,2);
+for(let i=0;i<24;i++){
+const x=118+(i%6)*27;
+const row=floor(i/6);
+const z=119+row*34;
+const opacity=(i+row)%2==0 ? 1 : clip(24*r-12-floor(i/2));
+dot(x+3*sin(2*pi*t+i),z+3*cos(2*pi*t+i),5,blue);
+dot(x+270+3*cos(2*pi*t+i),z+3*sin(2*pi*t+i),5,gold,opacity);
+}
+line(275,163,303,163,muted,2);
+line(337,163,365,163,muted,2);
+ring(320,163,15,muted,2);
+mark(185,47,"c₁",blue);
+mark(455,47,"c₂",gold);
+mark(185,275,"p₁",blue);
+mark(455,275,"p₂",gold);
+mark(320,112,"kₕ",ink);
+meter("浓度比",r,2,"倍",gold);
+meter("分压比",p2/p1,2,"倍",violet);

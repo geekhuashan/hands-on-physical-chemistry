@@ -1,0 +1,33 @@
+冰变宽了，水怎么还托得住？
+加宽冰块
+冰块越宽，整块冰和浸在水下的部分就越大。浮稳时，排开的水与整块冰质量相等，乘以同一个重力加速度后，向上的浮力和向下的冰重也相等，所以两支箭头一起变长，始终等长。
+===画面===
+const rho=0.917
+const vi=100*(0.5+0.5*t)
+const vsub=rho*vi/1.000
+const force=980*vsub
+const width=2.2*vi
+const left=320-width/2
+const right=320+width/2
+const height=141
+const depth=height*vsub/vi
+const surface=150-width*depth/436
+const top=surface-(height-depth)
+const bottom=surface+depth
+const length=64*force/(980*91.7)
+box(102,surface,436,252-surface,blue,0.19)
+box(left,top,width,height,aqua,0.26)
+box(left,surface,width,depth,blue,0.29)
+frame(left,top,width,height,ink,2)
+line(left+width*0.15,bottom-11,left+width*0.36,bottom-24,aqua,2)
+line(left+width*0.36,bottom-24,left+width*0.32,bottom-42,aqua,2)
+line(102,surface,left,surface,blue,3)
+line(right,surface,538,surface,blue,3)
+line(102,56,102,252,muted,3)
+line(538,56,538,252,muted,3)
+line(102,252,538,252,muted,3)
+line(275,166,365,166,muted,1,0.6)
+arrow(275,166,275,166-length,aqua,4)
+arrow(365,166,365,166+length,violet,4)
+meter("浮力",force,0,"dyn",aqua)
+meter("冰重",980*rho*vi,0,"dyn",violet)

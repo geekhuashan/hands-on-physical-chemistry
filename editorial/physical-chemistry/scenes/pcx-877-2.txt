@@ -1,0 +1,32 @@
+两张新图的混合项怎么抵消？
+增大混合角
+示意中固定旧振幅3和4，只看j为1、k为2。青、红两片都把正弦和余弦当作边长比例，面积一样。到45度，两片带符号的贡献是12和−12，沿i相加正好归零，反过来配对也一样。
+===画面===
+const a=pi*t/4
+const c=cos(a)
+const s=sin(a)
+const w=188*c
+const h=118*s
+const v=24*c*s
+const x=320
+const y=150
+line(76,y,564,y,muted,1)
+line(x,40,x,260,muted,1)
+box(x-w,y-h,w,h,aqua,0.24)
+box(x,y,w,h,red,0.20)
+line(x-w,y-h,x,y-h,aqua,3)
+line(x-w,y-h,x-w,y,aqua,3)
+line(x-w,y,x,y,aqua,3)
+line(x,y,x+w,y,red,3)
+line(x+w,y,x+w,y+h,red,3)
+line(x,y+h,x+w,y+h,red,3)
+dash(x-w,y-h,x-211,y-h,aqua,1)
+dash(x+w,y+h,x+211,y+h,red,1)
+line(x-211,y-h,x-211,y,aqua,2)
+line(x+211,y,x+211,y+h,red,2)
+mark(68,y-27,"+",aqua)
+mark(572,y+27,"−",red)
+mark(x-w/2,y-24-h,"i=1",ink)
+mark(x+w/2,y+24+h,"i=2",ink)
+meter("第一图混合项",v,1,"电子/nm³",aqua)
+meter("第二图混合项",-v,1,"电子/nm³",red)

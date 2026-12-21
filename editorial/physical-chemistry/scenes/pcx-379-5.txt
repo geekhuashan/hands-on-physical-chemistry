@@ -1,0 +1,30 @@
+净值减半，波动占几成？
+调低总读数
+蓝弧代表固定的空白0.60。总读数从0.80降到0.70，金弧所示净值减半。紫弧所示标准不确定度保持0.05。用紫弧的圆心角除以金弧的圆心角，波动占比从25％升到50％。
+===画面===
+const blank=0.60
+const total=0.80-0.10*t
+const sample=total-blank
+const us=0.05
+const relative=100*us/sample
+const cx=331
+const cy=150
+const r=96
+const start=-pi/2
+const cut=start+2*pi*blank/0.80
+const end=start+2*pi*total/0.80
+const usEnd=cut+2*pi*us/0.80
+const middle=(cut+end)/2
+ring(cx,cy,r,faint,12)
+arc(cx,cy,r,start,cut,blue,12)
+arc(cx,cy,r,cut,end,gold,12)
+arc(cx,cy,r-23,cut,usEnd,violet,9)
+line(cx+(r-31)*cos(cut),cy+(r-31)*sin(cut),cx+(r+9)*cos(cut),cy+(r+9)*sin(cut),ink,2)
+line(cx+(r-8)*cos(end),cy+(r-8)*sin(end),cx+(r+9)*cos(end),cy+(r+9)*sin(end),ink,2)
+dash(cx+(r-30)*cos(usEnd),cy+(r-30)*sin(usEnd),cx+(r+10)*cos(usEnd),cy+(r+10)*sin(usEnd),violet,1)
+dot(cx,cy-r,4,ink)
+mark(cx+(r+30)*cos(middle),cy+(r+30)*sin(middle),"κₛ",ink)
+mark(450,204,"κᵦ",blue)
+mark(281,150,"uₛ",violet)
+meter("扣后净值",sample,2,"µS/cm",gold)
+meter("波动占比",relative,1,"%",violet)

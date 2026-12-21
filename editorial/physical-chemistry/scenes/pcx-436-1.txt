@@ -1,0 +1,35 @@
+正电势为什么让金线往下？
+调高首步电势
+金片带一份电荷F，首步从0.77升到0.83伏，输出的电功变多，金箭头就向下伸长。两枚紫片合带2F，E₂固定为负，紫箭头始终向上。式里的负号把两步的电势分别换成反向的自由能变化。
+===画面===
+const e1=lerp(0.77,0.83,t)
+const e2=-0.44
+const g1=-96485*e1/1000
+const g2=-2*96485*e2/1000
+const y0=142
+const y1=y0-g1*1.22
+const y2=y0-g2*1.22
+dash(70,y0,570,y0,muted,1)
+mark(54,y0,"0",muted)
+line(112,155,265,155,faint,3)
+line(365,129,528,129,faint,3)
+box(122,174,111,45,gold,0.1,8)
+frame(122,174,111,45,gold,1,0.75,8)
+box(399,64,120,45,violet,0.1,8)
+frame(399,64,120,45,violet,1,0.75,8)
+dot(177,196,16,gold)
+ring(177,196,12,ink,1,0.35)
+dot(433,86,16,violet)
+ring(433,86,12,ink,1,0.35)
+dot(485,86,16,violet)
+ring(485,86,12,ink,1,0.35)
+mark(92,196,"F",gold)
+mark(549,86,"2F",violet)
+arrow(281,y0,281,y1,gold,5)
+arrow(352,y0,352,y2,violet,5)
+line(262,y1,300,y1,gold,2)
+line(333,y2,371,y2,violet,2)
+mark(225,252,"ΔG₁°",gold)
+mark(420,36,"ΔG₂°",violet)
+meter("首步电势",e1,2,"V",gold)
+meter("首步自由能",g1,1,"kJ/mol",gold)

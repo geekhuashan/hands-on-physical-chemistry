@@ -1,0 +1,78 @@
+同样加一成盐，探头读数会往哪走？
+每摩尔降5%
+每摩尔降10%
+清液入杯|看探头下方同样大的一格清液，随着盐量增加，青色小点变多，杯里的水线保持齐平。|\kappa=c\Lambda_m
+两项相争|沿金点的小切线看读数往哪边走，添盐给出正贡献，每摩尔导电贡献下降会抵消一部分。|\kappa'=\Lambda_m+c\Lambda_m'
+终点比读|把金点拖到最右边，沿横虚线与空心起点比高度，浓度同增一成，电导率却能一升一降。|\frac{\kappa_1}{\kappa_0}=1.10\frac{\Lambda_{m,1}}{\Lambda_{m,0}}
+假设清液同温等体积，两条曲线都从每米十西门子出发，青点数量示意浓度，终点分别读十点四五和九点九零。
+清液与探头
+电导率曲线
+逐杯增浓
+===画面===
+const u=ease(t,0,0.94), c=1000+100*u, b=k===0?0:0.0005;
+const lm=0.01-0.0005*u-b*u*u, conductivity=c*lm;
+const gx=384+180*u, gy=226-220*(conductivity-9.8), y0=182;
+const slope=100*lm-c*(0.0005+2*b*u);
+const a=max(0,u-0.105), z=min(1,u+0.105);
+box(35,39,246,222,faint,0.12,18);
+box(47,51,222,48,blue,0.11,9);
+frame(47,51,222,48,muted,1.5,0.75,9);
+line(50,96,266,96,muted,2,0.7);
+for(let i=0;i<15;i++){
+const sx=57+12*(i% 8), sy=72+12*floor(i/8);
+dot(sx,sy,3.4,ink,0.68);
+}
+frame(47,106,222,143,muted,2,0.85,11);
+box(52,143,212,101,blue,0.21,8);
+line(53,143,263,143,aqua,2,0.9);
+line(54,238,259,238,blue,1,0.42);
+for(let i=0;i<5;i++){
+const yy=155+17*i;
+line(248,yy,259,yy,muted,1,0.7);
+}
+dash(64,154,178,154,muted,1,0.55);
+dash(64,229,178,229,muted,1,0.55);
+dash(64,154,64,229,muted,1,0.55);
+dash(178,154,178,229,muted,1,0.55);
+for(let i=0;i<20;i++){
+const shift=2.4*(lm/0.01)*sin(34*t+1.8*i);
+dot(75+22*(i% 5)+shift,164+18*floor(i/5),3,aqua,0.83);
+}
+dot(86+2*sin(30*t),173,3,aqua,clip(2*u));
+dot(152+2*sin(30*t+2),209,3,aqua,clip(2*u-1));
+line(231,40,231,63,muted,4);
+box(209,62,45,31,muted,1,7);
+box(215,68,33,17,faint,1,4);
+line(221,77,221+20*clip((conductivity-9.75)/0.8),77,gold,3);
+box(220,92,23,76,ink,0.85,5);
+line(225,165,225,188,ink,3);
+line(238,165,238,188,ink,3);
+arc(231.5,180,10,0.27*pi,0.73*pi,aqua,1.5,0.7);
+arc(231.5,184,15,0.28*pi,0.72*pi,aqua,1.5,0.43);
+line(320,39,320,261,faint,1,0.55);
+for(let i=0;i<5;i++){
+const yy=226-36*i;
+line(374,yy,584,yy,faint,1,0.55);
+}
+arrow(374,244,590,244,muted,1.7);
+arrow(374,244,374,44,muted,1.7);
+mark(603,244,"c",ink);
+mark(374,27,"κ",ink);
+for(let i=0;i<60;i++){
+const p=i/60, q=(i+1)/60, r=min(q,max(p,u));
+const yp=226-220*((1000+100*p)*(0.01-0.0005*p-b*p*p)-9.8);
+const yq=226-220*((1000+100*q)*(0.01-0.0005*q-b*q*q)-9.8);
+const yr=226-220*((1000+100*r)*(0.01-0.0005*r-b*r*r)-9.8);
+line(384+180*p,yp,384+180*q,yq,blue,2,0.43);
+if(u>p){
+line(384+180*p,yp,384+180*r,yr,aqua,3,0.92);
+}
+}
+dash(384,y0,564,y0,muted,1,0.67);
+dash(gx,gy,gx,244,gold,1,0.7);
+dash(374,gy,gx,gy,gold,1,0.42);
+line(384+180*a,gy-220*slope*(a-u),384+180*z,gy-220*slope*(z-u),slope<0?red:violet,3,ease(t,0.27,0.46));
+ring(384,y0,7,ink,1.5,0.9);
+dot(gx,gy,4.5,gold);
+meter("浓度",c,0,"mol/m³",aqua);
+meter("电导率",conductivity,2,"S/m",gold);

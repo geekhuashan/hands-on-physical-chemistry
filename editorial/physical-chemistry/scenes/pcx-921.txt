@@ -1,0 +1,68 @@
+苯环一伸一缩，两张谱为何不同？
+苯
+单甲基取代
+环在呼吸|看六个碳沿半径同步伸缩，穿过中心找对面的原子，比较换上甲基前后能否配对。|r=r_0+Q
+配对计分|右侧蓝线和紫线画两块的积分贡献，红外两份异号，拉曼两份同号，取代后用假设的权重。|\Delta M_2=-\eta\Delta M_1,\quad\Delta A_2=\eta\Delta A_1
+读出和数|沿横轴累加等比例的小块，跟着金点读两份之和，苯的红外归零，拉曼升到六。|(M,A)=u(2-2\eta,3+3\eta)
+苯按等权示意，甲苯假设对面一块权重减半，苯拉曼终点的六代表六乘十的负四十二次方库仑平方米每伏。
+分子骨架
+两块积分
+累加两块
+===画面===
+const u=ease(t,0,0.94), eta=k===0?1:0.5, phase=2*pi*3*u, shift=cos(phase), cx=143, cy=150, r=62+14*shift;
+const x0=392, x1=606, x=x0+(x1-x0)*u, m=2*(1-eta)*u, a=3*(1+eta)*u;
+box(20,20,274,260,faint,0.10,22);
+box(348,20,272,260,faint,0.10,22);
+ring(cx,cy,76,faint,1,0.42);
+ring(cx,cy,48,faint,1,0.42);
+dash(29,cy,280,cy,muted,1,0.55);
+for(let i=0;i<6;i++){
+const ang=i*pi/3, next=ang+pi/3, vx=cos(ang), vy=sin(ang);
+const px=cx+r*vx, py=cy+r*vy, nx=cx+r*cos(next), ny=cy+r*sin(next);
+const hx=cx+(r+24)*vx, hy=cy+(r+24)*vy;
+line(px,py,nx,ny,blue,5,0.95);
+line(cx+(r-10)*vx,cy+(r-10)*vy,cx+(r-10)*cos(next),cy+(r-10)*sin(next),aqua,1.5,0.55);
+line(px,py,hx,hy,muted,3);
+}
+for(let i=0;i<6;i++){
+const ang=i*pi/3, vx=cos(ang), vy=sin(ang), px=cx+r*vx, py=cy+r*vy;
+const hx=cx+(r+24)*vx, hy=cy+(r+24)*vy;
+if(k===1&&i===0){
+line(hx,hy,hx+13,hy-13,muted,2);
+line(hx,hy,hx+13,hy+13,muted,2);
+line(hx,hy,hx+20,hy,muted,2);
+dot(hx+13,hy-13,3.7,ink);
+dot(hx+13,hy+13,3.7,ink);
+dot(hx+20,hy,3.7,ink);
+dot(hx,hy,7.5,violet);
+}else{
+dot(hx,hy,5,ink);
+}
+dot(px,py,7,blue);
+ring(px,py,7,i===0||i===3?gold:ink,1.4,0.9);
+}
+arrow(cx+21,cy-17,cx+r-12,cy-17,gold,2,0.8);
+arrow(cx-21,cy-17,cx-r+12,cy-17,gold,2,0.8);
+dot(cx,cy,3,gold);
+line(365,148,605,148,faint,1,0.65);
+dash(x,38,x,250,muted,1,0.5);
+for(let i=0;i<2;i++){
+const base=i===0?85:239, scale=i===0?16:12, first=i===0?2:3, second=i===0?-2*eta:3*eta, total=first+second;
+const ya=base-scale*first*u, yb=base-scale*second*u, ys=base-scale*total*u;
+line(x0,base,x1,base,muted,1.5);
+line(x0,i===0?42:160,x0,i===0?125:249,muted,1.5);
+dash(x0,base,x1,base-scale*first,blue,1,0.38);
+dash(x0,base,x1,base-scale*second,violet,1,0.45);
+dash(x0,base,x1,base-scale*total,gold,1,0.4);
+line(x0,base,x,ya,blue,2.5);
+line(x0,base,x,yb,violet,2.5);
+line(x0,base,x,ys,gold,3);
+dot(x,ya,3.6,blue);
+dot(x,yb,3.6,violet);
+dot(x,ys,5,gold);
+}
+mark(367,85,"M",muted);
+mark(367,239,"A",muted);
+mark(603,265,"u",muted);
+meter("红外和",m,2,"10⁻³¹ C·m",gold);
+meter("拉曼和",a,2,"10⁻⁴² C·m²/V",gold);

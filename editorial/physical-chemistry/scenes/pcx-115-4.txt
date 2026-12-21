@@ -1,0 +1,32 @@
+为什么电功上限是−ΔG？
+增大熵减
+蓝箭头向下表示内能下降，金箭头向上加回活塞功，合计下降118焦耳。紫箭头向上加上正的熵项，熵项为18焦耳时，净降100焦耳。右侧蓝箭头反向量出这个降幅，就是电功上限。
+===画面===
+const internal=-128
+const piston=10
+const entropy=-8-20*t
+const deltaG=internal+piston-entropy
+const start=48
+const scale=1.55
+const low=start-scale*internal
+const enthalpy=low-scale*piston
+const end=enthalpy+scale*entropy
+dash(110,start,551,start,muted,1)
+dash(322,end,551,end,muted,1)
+line(110,start,132,start,ink,3)
+arrow(132,start,132,low,blue,5)
+line(132,low,225,low,ink,2)
+arrow(225,low,225,enthalpy,gold,4)
+line(225,enthalpy,322,enthalpy,ink,2)
+arrow(322,enthalpy,322,end,violet,4)
+dot(132,start,4,blue)
+dot(322,end,4,violet)
+arrow(443,start,443,end,red,4)
+arrow(551,end,551,start,blue,4)
+mark(85,137,"ΔU",blue)
+mark(220,271,"pΔV",ink)
+mark(368,245,"−TΔS",violet)
+mark(478,118,"ΔG",red)
+mark(591,118,"−ΔG",blue)
+meter("熵项",-entropy,1,"J",violet)
+meter("电功上限",-deltaG,1,"J",blue)

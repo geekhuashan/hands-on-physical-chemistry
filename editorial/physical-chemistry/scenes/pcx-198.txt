@@ -1,0 +1,75 @@
+同温的水结冰为何放热差百倍？
+水量10克
+水量1000克
+看水结冰|看左侧容器里的青色水逐渐变成浅色冰，切换水量后容器示意尺寸和总质量一起改变。|m'=\lambda m
+追踪冰量|浅色区域从底部向上推进，右侧亮点随已冻结比例向右移动，先把比例乘总质量得到冰量。|m_s=fm
+算出放热|沿右侧亮点向两轴看引导线，再把冰量乘凝固潜热，全部结冰时两种水量的放热相差百倍。|Q_{\mathrm{out}}=m_sL_f
+假设纯水在零摄氏度同压凝固，忽略界面与重力修正，十克全冻放热约3.34千焦，容器与冰层等体积示意，横轴为冻结比例。
+水与冰
+冰量与放热
+逐渐移走热量
+===画面===
+const u=ease(t,0,0.9);
+const mass=k===0?10:1000;
+const frozen=mass*u;
+const heat=frozen*0.334;
+const cx=157;
+const vesselW=k===0?132:232;
+const vesselH=k===0?128:204;
+const left=cx-vesselW/2;
+const top=252-vesselH;
+const innerL=left+9;
+const innerW=vesselW-18;
+const base=242;
+const waterTop=top+24;
+const liquidH=base-waterTop;
+const front=base-liquidH*u;
+const gx=376;
+const gy=250;
+const gw=220;
+const gh=198;
+const px=gx+gw*u;
+const py=gy-gh*u;
+frame(left,top,vesselW,vesselH,muted,3,1,12);
+if(u<1){box(innerL,waterTop,innerW,front-waterTop,blue,0.28,3);}
+box(innerL,front,innerW,max(0.01,base-front),aqua,0.42,3);
+line(left+6,top,left+vesselW-6,top,ink,2,0.65);
+line(innerL,waterTop,innerL+innerW,waterTop,blue,3);
+line(innerL,base,innerL+innerW,base,ink,2,0.7);
+for(let i=0;i<5;i++){
+const tickY=waterTop+liquidH*i/4;
+line(left+vesselW-8,tickY,left+vesselW-17,tickY,muted,1.5,0.8);
+}
+for(let i=0;i<24;i++){
+const col=i-6*floor(i/6);
+const row=floor(i/6);
+const particleX=innerL+innerW*(col+0.5)/6;
+const particleY=waterTop+liquidH*(row+0.5)/4;
+const solid=particleY>=front;
+const wobble=solid?0:2*sin(2*pi*(u*3+i/7));
+dot(particleX+wobble,particleY,solid?3.2:2.6,solid?ink:aqua,0.85);
+}
+line(innerL,front,innerL+innerW,front,gold,3,0.95);
+arrow(cx-23,base-10,cx-23,base+24,gold,2,0.3+0.7*u);
+arrow(cx+23,base-10,cx+23,base+24,gold,2,0.3+0.7*u);
+line(gx,gy-gh,gx+gw,gy-gh,faint,1,0.65);
+line(gx+gw,gy-gh,gx+gw,gy,faint,1,0.65);
+arrow(gx,gy,gx+gw+10,gy,muted,2);
+arrow(gx,gy,gx,gy-gh-13,muted,2);
+mark(gx+gw+13,gy+20,"f",ink);
+mark(gx-14,gy-gh-16,"Q",ink);
+dash(gx,gy,gx+gw,gy-gh,muted,2,0.55);
+for(let i=0;i<40;i++){
+const a=i/40;
+const b=min((i+1)/40,u);
+if(a<u){
+line(gx+gw*a,gy-gh*a,gx+gw*b,gy-gh*b,blue,3);
+}
+}
+dash(px,py,px,gy,gold,1.5,0.8);
+dash(gx,py,px,py,gold,1.5,0.8);
+ring(gx,gy,4,ink,2,0.9);
+ring(gx+gw,gy-gh,5,muted,2,0.9);
+dot(px,py,5,gold);
+meter("冰质量",frozen,k===0?2:1,"g",aqua);
+meter("已放热",heat,k===0?2:1,"kJ",gold);

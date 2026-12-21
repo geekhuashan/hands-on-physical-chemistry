@@ -1,0 +1,31 @@
+多一倍分子为何多一倍功率？
+增加上态人数
+示意中，每个蓝点代表两千万个上态分子。蓝点从5个增到10个，单分子的Aᵢ和每个光子的能量hνᵢ都固定。于是每秒发出的光子数AᵢNᵢ翻倍，穿过右侧收光面的总能量每秒也翻倍，Iᵢ约从0.50升到0.99纳瓦。
+===画面===
+const count=5+5*t
+const population=2e7*count
+const frequency=75e12
+const power=100*6.626e-34*frequency*population
+frame(49,56,359,188,muted,2,16)
+line(408,56,460,77,muted,2)
+line(408,244,460,223,muted,2)
+line(460,77,460,223,aqua,4)
+line(463,77,491,64,muted,1.5)
+line(463,223,491,210,muted,1.5)
+line(491,64,491,210,aqua,2)
+mark(566,150,"Iᵢ",ink)
+mark(88,88,"Nᵢ",ink)
+for(let i=0;i<10;i++){
+const opacity=clip(count-i)
+const column=floor(i/5)
+const y=86+32*(i-5*column)
+const x=145+95*column
+const out=81+14*i
+ring(x,y,9,blue,1,opacity)
+dot(x,y,4,blue,opacity)
+line(x+13,y,406,out,gold,1.5,0.55*opacity)
+line(406,out,476,out,gold,2,opacity)
+arrow(476,out,528,out-5,gold,1.8,opacity)
+}
+meter("上态人数",population/1e8,2,"亿",blue)
+meter("谱线功率",power*1e9,2,"nW",gold)

@@ -1,0 +1,38 @@
+摩尔数怎样换成分子个数？
+增加计数份量
+每格代表0.002摩尔，蓝点是示意样本。下方括号标出一格，N₁表示这一格的分子数。蓝色铺满两格时，n为0.004摩尔，乘每摩尔约6.022×10²³个分子，得到约2.41×10²¹个。
+===画面===
+const n=0.002+0.008*t
+const total=n*6.022e23
+const left=70
+const top=86
+const cell=100
+const fill=cell*n/0.002
+const edge=left+fill
+box(left,top,500,116,faint,0.3,10)
+box(left,top,fill,116,blue,0.14,8)
+frame(left,top,500,116,ink,2,10)
+for(let i=0;i<5;i++){
+const x=left+i*cell
+if(i>0){
+dash(x,top+4,x,top+112,muted,1.5)
+}
+for(let j=0;j<16;j++){
+const col=j-4*floor(j/4)
+const row=floor(j/4)
+const px=x+14+23*col+4*(row-2*floor(row/2))
+const py=top+23+23*row
+dot(px,py,3.8,blue,clip((edge-px+4)/8))
+}
+}
+line(edge,top-6,edge,top+122,gold,3)
+line(left,64,edge,64,blue,2)
+line(left,59,left,69,blue,2)
+line(edge,59,edge,69,blue,2)
+mark((left+edge)/2,41,"n",ink)
+line(left,229,left+cell,229,muted,2)
+line(left,223,left,235,muted,2)
+line(left+cell,223,left+cell,235,muted,2)
+mark(left+cell/2,254,"N₁",ink)
+meter("物质的量",n,5,"摩尔",gold)
+meter("分子个数",total/1e21,2,"×10²¹ 个",blue)

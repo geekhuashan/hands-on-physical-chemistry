@@ -1,0 +1,33 @@
+紫排的优势在哪个温度消失？
+升高两排温度
+沿用正文焓、熵不变的近似，紫减青的自由能差为 −15000＋40T。图中 ρ 表示 K₂/K₁，金点从300开尔文的约3.3降到400开尔文的约0.74，在375开尔文穿过灰色等高线，两排亮暗比恰好相同。
+===画面===
+const T=300+100*t;
+const D=-15000+40*T;
+const ratio=exp(-D/(8.314*T));
+const x=90+4.3*(T-300);
+const y=250-58*ratio;
+line(75,250,555,250,muted,2);
+line(90,260,90,35,muted,2);
+dash(90,192,535,192,muted,1.5);
+dash(412.5,250,412.5,192,faint,1.5);
+for(let i=0;i<60;i++){
+const a=300+100*i/60;
+const b=300+100*(i+1)/60;
+const ra=exp(-(-15000+40*a)/(8.314*a));
+const rb=exp(-(-15000+40*b)/(8.314*b));
+line(90+4.3*(a-300),250-58*ra,90+4.3*(b-300),250-58*rb,violet,3);
+}
+dash(x,250,x,y,gold,1.5);
+dash(90,y,x,y,gold,1.5);
+ring(412.5,192,5,muted,2);
+dot(x,y,7,gold);
+ring(x,y,12,gold,1.5,0.45);
+line(520,245,520,255,muted,2);
+mark(575,250,"T",muted);
+mark(66,36,"ρ",violet);
+mark(60,192,"1",muted);
+mark(90,278,"300",muted);
+mark(520,278,"400",muted);
+meter("温度",T,0,"K",gold);
+meter("平衡常数比",ratio,2,"",violet);

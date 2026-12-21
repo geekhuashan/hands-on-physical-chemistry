@@ -1,0 +1,31 @@
+升温时，热为何还能流出？
+调大多方指数
+假设只看升温1开尔文的局部小段。整块的宽对应负项的大小，金块对应Cᵥ，同乘dT便可直接比面积。k从1.20调到1.40，红色多出的一截从约0.208焦缩到零，δQ也就从负值变到零。
+===画面===
+const exponent = 1.20+0.20*t
+const rise = 1
+const capacity = 2.5*0.010*8.314
+const magnitude = 0.010*8.314/(exponent-1)
+const heat = (capacity-magnitude)*rise
+const left = 102
+const split = left+1050*capacity
+const end = left+1050*magnitude
+box(left,113,1050*capacity,85,gold,0.32)
+if(end>split){
+box(split,113,end-split,85,red,0.24)
+}
+frame(left,113,end-left,85,ink,2)
+line(split,113,split,198,gold,2)
+arrow(end,93,left,93,red,3)
+mark((left+end)/2,63,"−",red)
+arrow(left,219,split,219,gold,3)
+mark((left+split)/2,249,"Cᵥ",gold)
+line(81,113,91,113,muted,2)
+line(81,198,91,198,muted,2)
+line(86,113,86,198,muted,1)
+mark(55,155,"dT",ink)
+dash(end,202,end,232,muted,1)
+line(split,232,end,232,red,2)
+mark(max(split+27,(split+end)/2),259,"δQ",red)
+meter("多方指数",exponent,2,"1",blue)
+meter("流入热",min(0,heat),3,"J",red)

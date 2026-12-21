@@ -1,0 +1,40 @@
+电荷怎么换成铜的重量？
+增加镀铜电荷
+左边两颗蓝点示意一个铜离子要接的两个电子，所以z＝2。镀铜电荷达到193库仑时，除以zF得到0.001摩尔铜，再乘铜的摩尔质量，右边金色镀层的质量就是63.55毫克。
+===画面===
+const copperCharge = 96.5+96.5*t;
+const copperMoles = copperCharge/(2*96500);
+const mass = 63.55*copperMoles*1000;
+const layer = 48*copperMoles/0.001;
+const top = 221-layer;
+const approach = 37*(1-t);
+const electronX = 61+approach;
+const electronY = 99+approach*0.42;
+const distance = hypot(142-electronX,151-electronY);
+const directionX = (142-electronX)/distance;
+const directionY = (151-electronY)/distance;
+oval(142,151,31,31,gold,0.26)
+ring(142,151,31,gold,2)
+mark(142,151,"Cu²⁺",ink)
+dot(electronX,electronY,6,blue)
+dot(electronX,302-electronY,6,blue)
+arrow(electronX+10*directionX,electronY+10*directionY,142-35*directionX,151-35*directionY,blue,2)
+arrow(electronX+10*directionX,302-electronY-10*directionY,142-35*directionX,151+35*directionY,blue,2)
+mark(66,68,"e⁻",blue)
+mark(66,236,"e⁻",blue)
+arrow(193,151,290,151,muted,2)
+mark(245,121,"zF",ink)
+line(309,221,367,top,ink,2)
+box(367,top,174,layer,gold,0.68)
+frame(367,top,174,layer,ink,2)
+line(309,221,367,221,gold,3)
+line(383,top+8,525,top+8,gold,2)
+box(309,221,232,31,gold,0.24,3)
+frame(309,221,232,31,ink,2,1,3)
+line(324,242,523,242,muted,1,0.55)
+line(556,top,556,221,gold,2)
+line(550,top,562,top,gold,2)
+line(550,221,562,221,gold,2)
+mark(584,(top+221)/2,"m",ink)
+meter("镀铜电荷",copperCharge,1,"C",blue)
+meter("铜质量",mass,2,"mg",gold)

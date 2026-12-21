@@ -1,0 +1,35 @@
+送出电功，负号从哪来？
+推进放电
+蓝点示意电荷沿导线移动。电动势恒为1.20伏时，可逆放电送出的电功等于电池自由能的减少量。反应进行一摩尔时，累计自由能变ΔG等于摩尔反应自由能变ΔᵣG乘以一摩尔。
+===画面===
+const extent = 0.25+0.75*t
+const voltage = 1.20
+const charge = extent*2*96485
+const drop = -charge*voltage/1000
+const angle = 8*pi*t
+line(128,107,128,63,muted,4)
+line(128,63,483,63,muted,4)
+line(483,63,483,106,muted,4)
+line(128,215,128,246,muted,4)
+line(128,246,483,246,muted,4)
+line(483,246,483,214,muted,4)
+box(77,107,102,108,blue,0.12,12)
+frame(77,107,102,108,blue,3,1,12)
+box(114,98,28,9,blue,1,3)
+mark(128,158,"E",blue)
+arrow(236,89,360,89,gold,3)
+for(let i=0;i<8;i++){
+const phase = i/8+1.8*t
+dot(138+332*(phase-floor(phase)),63,4,blue)
+}
+ring(483,160,54,muted,2)
+for(let i=0;i<3;i++){
+const a = angle+i*2*pi/3
+arc(483,160,31,a,a+0.85,gold,13)
+line(483+9*cos(a),160+9*sin(a),483+29*cos(a),160+29*sin(a),gold,8)
+}
+dot(483,160,9,ink)
+arrow(216,132,216,132+72*extent,red,4)
+mark(265,158,"ΔG",red)
+meter("通过电荷",charge,0,"C",blue)
+meter("自由能变",drop,1,"kJ",red)

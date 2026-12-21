@@ -1,0 +1,31 @@
+水的活度怎样乘出来？
+提高水的份额
+蓝框的宽是水的份额xₐ，高以1为基准，金色部分把高度补到γₐ。xₐ到0.75时，整块面积代表的活度约为0.788。右侧ℓₐ是活度的自然对数，乘RT再加标准态化学势就得到μₐ。
+===画面===
+const xa = 0.35+0.4*t
+const gamma = exp(0.8*(1-xa)*(1-xa))
+const a = xa*gamma
+const w = 444*xa
+const h = 105*gamma
+const left = 114
+const bottom = 221
+const right = left+w
+const top = bottom-h
+box(left,116,w,105,blue,0.23)
+box(left,top,w,116-top,gold,0.48)
+frame(left,top,w,h,ink,2)
+dash(left,116,464,116,muted,1)
+line(88,top,88,bottom,gold,2)
+line(81,top,96,top,gold,2)
+line(81,bottom,96,bottom,gold,2)
+mark(53,(top+bottom)/2,"γₐ",gold)
+line(left,241,right,241,blue,2)
+line(left,235,left,247,blue,2)
+line(right,235,right,247,blue,2)
+mark(left+w/2,267,"xₐ",blue)
+mark(left+w/2,169,"aₐ",ink)
+arrow(right+24,169,501,169,muted,2)
+mark(523,144,"ln",muted)
+mark(559,169,"ℓₐ",ink)
+meter("水的活度",a,3,"1",blue)
+meter("活度对数",log(a),3,"1",violet)

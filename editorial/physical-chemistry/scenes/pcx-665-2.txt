@@ -1,0 +1,39 @@
+为什么每次加倍都走一样远？
+移动活度起点
+上尺按活度等距排刻线，下尺把同一组刻线放在各自的自然对数位置。滑动时金点的活度始终是蓝点的两倍，上尺两点越离越远，下尺两点始终相隔ln 2。同温时，化学势的增量也就相同。
+===画面===
+const a=0.01*pow(2,t)
+const topLeft=105+410*(a-0.01)/0.03
+const topRight=105+410*(2*a-0.01)/0.03
+const bottomLeft=105+205*t
+const bottomRight=310+205*t
+line(85,88,535,88,muted,2)
+line(85,219,535,219,muted,2)
+for(let i=0;i<13;i++){
+const value=0.01+0.0025*i
+const xTop=105+410*i/12
+const xBottom=105+410*log(value/0.01)/log(4)
+line(xTop,82,xTop,94,muted,1)
+line(xBottom,213,xBottom,225,muted,1)
+if(i==0){
+dash(xTop,97,xBottom,210,faint,1)
+}
+if(i==4){
+dash(xTop,97,xBottom,210,faint,1)
+}
+if(i==12){
+dash(xTop,97,xBottom,210,faint,1)
+}
+}
+line(topLeft,88,bottomLeft,219,blue,2,0.6)
+line(topRight,88,bottomRight,219,gold,2,0.65)
+arrow(topLeft,60,topRight,60,ink,2)
+arrow(bottomLeft,247,bottomRight,247,ink,2)
+dot(topLeft,88,5,blue)
+dot(topRight,88,5,gold)
+dot(bottomLeft,219,5,blue)
+dot(bottomRight,219,5,gold)
+mark(571,88,"a",ink)
+mark(571,219,"ln a",ink)
+meter("起点活度",a,3,"1",blue)
+meter("终点活度",2*a,3,"1",gold)

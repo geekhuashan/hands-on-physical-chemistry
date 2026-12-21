@@ -1,0 +1,33 @@
+同除以后，谁在前会变吗？
+移动目标刻线
+上沿按开尔文读，下沿按起始温度的比例读。蓝线对应35 K，青线下方的τ表示目标比例。青线移到35 K时，两线在上下沿都齐平。同除以正的起始温度只改变刻度，左右顺序照旧。
+===画面===
+const target=52.5-35*t
+const ratio=target/280
+const x=67
+const w=492
+const blueX=x+w*0.125
+const aquaX=x+w*ratio
+box(x,116,w,68,faint,0.55,4)
+box(x,117,w*0.125,32,blue,0.18)
+box(x,151,w*ratio,32,aqua,0.2)
+frame(x,116,w,68,muted,1.5,0.8,4)
+line(x,116,x+w,116,muted,2)
+line(x,184,x+w,184,muted,2)
+line(x,150,x+w,150,faint,1)
+for(let i=0;i<9;i++){
+const tick=x+w*i/8
+line(tick,116,tick,124,muted,1)
+line(tick,176,tick,184,muted,1)
+}
+line(blueX,87,blueX,184,blue,5)
+line(aquaX,116,aquaX,211,aqua,2.5)
+dot(blueX,116,5,blue)
+ring(aquaX,184,5,aqua,2)
+mark(blueX,65,"Tₙ",blue)
+mark(aquaX,237,"τ",aqua)
+mark(x+w,88,"T₀",ink)
+mark(x+w,214,"1",ink)
+mark(x-24,150,"0",ink)
+meter("目标温度",target,1,"K",aqua)
+meter("目标比例",ratio,4,"",aqua)

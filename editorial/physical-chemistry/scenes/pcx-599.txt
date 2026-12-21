@@ -1,0 +1,66 @@
+同温气体只换振动态会快多少？
+高态占四分一
+高态占二分一
+认分子|左侧二十个粒子符号代表等份分子，紫色为高振动态，切换按钮只改变两态占比。|p_L=1-p_H
+逐份加|金圈依次扫过分子，每份按所属振动态贡献，右侧折线先缓后陡地累加速率。|K(s)=2\min(s,p_L)+8\max(0,s-p_L)
+比结果|金点抵达右端后停住，累加读数给出整群速率常数，提高紫色占比使终点上移。|k=(2p_L+8p_H)\times10^{-17}\,\mathrm{m^3/s}
+正文假设两态速率常数为二和八乘十的负十七次方立方米每秒，示意逐份加权，四分之一高态最终读三点五，占比在扫描中固定。
+同温稀薄气体
+逐份加权累积
+逐份扫过分子
+===画面===
+const u=ease(t,0.04,0.88), p=k===0?0.25:0.5, low=1-p, total=2*low+8*p;
+const value=2*min(u,low)+8*max(0,u-low), gx=372+224*u, gy=252-39*value;
+frame(28,32,258,234,muted,2,1,18);
+box(35,39,244,220,blue,0.035,13);
+line(47,48,267,48,faint,1);
+line(47,250,267,250,faint,1);
+for(let i=0;i<20;i++){
+const col=i%5, row=floor(i/5), cx=57+50*col, cy=73+52*row;
+const high=i>=20*low, phase=2*pi*(5*t+i/7), sep=high?8+3*sin(phase):6+sin(phase);
+const fill=clip(20*u-i), tone=high?violet:blue;
+ring(cx,cy,18,faint,1,0.6);
+line(cx-6,cy,cx+6,cy,muted,1,0.3);
+dot(cx-6,cy,2,muted,0.3);
+dot(cx+6,cy,2,muted,0.3);
+line(cx-sep,cy,cx+sep,cy,tone,2,0.9);
+dot(cx-sep,cy,4,tone);
+dot(cx+sep,cy,4,tone);
+arc(cx,cy,18,-pi/2,-pi/2+2*pi*fill,gold,2,fill>0?0.9:0);
+if(fill>0&&fill<1){
+ring(cx,cy,21,gold,1,0.6);
+arrow(cx-12,cy+13,cx+12,cy+13,aqua,2,0.8);
+}
+}
+for(let i=0;i<5;i++){
+const yy=252-39*i;
+line(372,yy,596,yy,faint,1,0.5);
+}
+dash(372+224*low,252,372+224*low,252-78*low,muted,1,0.7);
+arrow(372,252,610,252,muted,2);
+arrow(372,252,372,28,muted,2);
+mark(607,274,"s",ink);
+mark(357,31,"K",ink);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, va=2*min(a,low)+8*max(0,a-low), vb=2*min(b,low)+8*max(0,b-low);
+line(372+224*a,252-39*va,372+224*b,252-39*vb,muted,2,0.65);
+const end=min(b,u), start=min(a,u), sa=2*min(start,low)+8*max(0,start-low), sb=2*min(end,low)+8*max(0,end-low);
+if(end>start){
+box(372+224*start,252-39*sb,224*(end-start),39*sb,a<low?blue:violet,0.12);
+line(372+224*start,252-39*sa,372+224*end,252-39*sb,a<low?blue:violet,3);
+}
+}
+ring(372,252,4,ink,1,0.7);
+ring(596,252-39*total,5,muted,1,0.8);
+dot(372+224*low,252-78*low,4,aqua);
+dash(gx,gy,gx,252,gold,1,0.75);
+dash(372,gy,gx,gy,gold,1,0.6);
+const ds=min(0.055,u), back=u-ds, backValue=2*min(back,low)+8*max(0,back-low);
+if(ds>0){
+line(372+224*back,252-39*backValue,gx,252-39*backValue,gold,2);
+line(gx,252-39*backValue,gx,gy,gold,2);
+}
+dot(gx,gy,6,gold);
+ring(gx,gy,10,gold,1,0.35);
+meter("已扫占比",100*u,0,"%",gold);
+meter("累加贡献",value,2,"10⁻¹⁷ m³/s",aqua);

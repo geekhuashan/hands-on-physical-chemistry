@@ -1,0 +1,32 @@
+铁进了水，电荷去哪了？
+展开粒子去向
+紫色的铁从锈屑进入水中，两个铁在反应前后都为三价。每个红色氧与两个蓝色氢离子结合成一份水，三份水恰好用去六个氢离子。反应两侧总电荷都是正六个元电荷，无需电子进出。
+===画面===
+const s=ease(t,0.05,0.95)
+const w=s*s
+const xf=lerp(173,522,s)
+const yf=lerp(32,44,s)
+oval(357,157,252,101,aqua,0.10)
+for(let i=0;i<20;i++){
+const a=lerp(0.36,2.78,i/20)
+const b=lerp(0.36,2.78,(i+1)/20)
+line(357+252*cos(a),157+101*sin(a),357+252*cos(b),157+101*sin(b),aqua,2,0.35)
+}
+oval(178,157,58,66,red,0.13)
+oval(159,171,43,48,gold,0.18)
+dash(190,125,506,113,violet,1,0.42)
+dash(190,189,506,201,violet,1,0.42)
+for(let i=0;i<3;i++){
+const x=lerp(150+28*i,288+74*i,w)
+const h=lerp(60,13,w)
+dot(x,157,10,red)
+dot(x-7*w,157-h,6,blue)
+dot(x+7*w,157+h,6,blue)
+oval(x,157,19,25,aqua,0.21*w)
+}
+dot(xf,157-yf,14,violet)
+dot(xf,157+yf,14,violet)
+mark(xf,107-yf,"3+",violet)
+mark(xf,207+yf,"3+",violet)
+meter("路径进度",100*s,0,"%",blue)
+meter("总电荷",6,0,"e",violet)

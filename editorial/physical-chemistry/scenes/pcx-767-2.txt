@@ -1,0 +1,32 @@
+同样多根，为什么长串更容易点中？
+挪动两组质量
+示意中，每条横带把一根短串和一根长串首尾接起来，宽度代表质量。五对铺满取样框，闭眼随手点一下，青色占了多少就有多少机会点中长串。长串到十五万时，青色占四分之三，这就是长组的 wᵢ。
+===画面===
+const d=50000*t
+const short=100000-d
+const long=100000+d
+const f=short/(short+long)
+const left=56
+const width=528
+const split=left+width*f
+const right=left+width
+for(let i=0;i<5;i++){
+const y=78+32*i
+box(left,y,split-left,32,blue,0.26)
+box(split,y,right-split,32,aqua,0.32)
+line(left+7,y+16,split-7,y+16,blue,5)
+line(split+7,y+16,right-7,y+16,aqua,5)
+dot(left+7,y+16,2.5,blue)
+dot(right-7,y+16,2.5,aqua)
+line(left,y,right,y,faint,1)
+}
+frame(left,78,width,160,muted,2)
+line(split,75,split,241,gold,3)
+line(left,61,split,61,blue,2)
+line(split,61,right,61,aqua,2)
+line(left,56,left,66,blue,2)
+line(right,56,right,66,aqua,2)
+mark((left+split)/2,34,"w₁",blue)
+mark((split+right)/2,34,"w₂",aqua)
+meter("短组质量份额",100*f,1,"%",blue)
+meter("长组质量份额",100*(1-f),1,"%",aqua)

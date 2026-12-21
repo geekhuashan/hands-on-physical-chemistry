@@ -1,0 +1,34 @@
+空白偏高，净值往哪走？
+调高空白偏差
+总值偏高0.03，沿蓝箭头从零点向右走。减去正的空白偏差εᵦ，就沿红箭头向左退。空白偏差等于0.03时，净偏差εₛ为零。继续增到0.04，净偏差变为−0.01。
+===画面===
+const em=0.03
+const eb=0.01+0.03*t
+const es=em-eb
+const zero=245
+const scale=6500
+const xm=zero+scale*em
+const xs=zero+scale*es
+line(95,126,545,126,muted,2)
+for(let i=0;i<7;i++){
+const x=zero+65*(i-2)
+line(x,121,x,131,muted,1)
+}
+dash(zero,83,zero,220,muted,1)
+dash(xm,83,xm,151,muted,1)
+dash(xs,161,xs,220,muted,1)
+arrow(zero,88,xm,88,blue,4)
+dot(xm,126,4,blue)
+arrow(xm,161,xs,161,red,4)
+dot(xs,161,4,red)
+if(abs(xs-zero)>3){
+arrow(zero,220,xs,220,es<0?red:gold,4)
+}
+dot(xs,220,5,es<0?red:gold)
+mark((zero+xm)/2,58,"εₘ",blue)
+mark((xm+xs)/2,188,"−εᵦ",red)
+mark(xs,251,"εₛ",ink)
+mark(zero-21,106,"0",muted)
+mark(568,126,"ε",muted)
+meter("空白偏差",eb,3,"µS/cm",red)
+meter("净值偏差",es,3,"µS/cm",es<0?red:gold)

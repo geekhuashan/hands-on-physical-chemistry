@@ -1,0 +1,36 @@
+容量少到多少才析出？
+降低短链溶解度
+示意图里，左杯青格合起来是容量 SᵢV，紫纹代表短链。液相始终是0.10升，容量为1.20克时，1克短链全放得下，析出量取零。容量降到0.70克，放不下的0.30克就落在右边滤纸上。
+===画面===
+const volume=0.10
+const solubility=12-5*t
+const capacity=solubility*volume
+const precipitated=max(0,1-capacity)
+const dissolved=1-precipitated
+box(76,106,280,119,aqua,0.09,10)
+line(76,106,356,106,aqua,2)
+line(76,84,76,216,muted,2)
+line(356,84,356,216,muted,2)
+arc(85,216,9,pi/2,pi,muted,2)
+arc(347,216,9,0,pi/2,muted,2)
+line(85,225,347,225,muted,2)
+line(396,167,425,213,muted,2)
+line(425,213,536,213,muted,2)
+line(536,213,571,167,muted,2)
+for(let i=0;i<24;i++){
+const x=96+43*(i-6*floor(i/6))
+const y=115+26*floor(i/6)
+const available=clip(20*capacity-i)
+const filled=clip(20*dissolved-i)
+box(x,y,25,19,aqua,0.55*available,4)
+line(x+7,y+11,x+18,y+7,violet,3,filled)
+}
+for(let i=0;i<6;i++){
+const x=449+31*(i-3*floor(i/3))
+const y=198-19*floor(i/3)
+line(x-6,y+2,x+6,y-2,violet,3,clip(20*precipitated-i))
+}
+mark(216,59,"SᵢV",aqua)
+mark(483,247,"ppt",violet)
+meter("液相容量",capacity,2,"克",aqua)
+meter("短链析出",precipitated,2,"克",violet)

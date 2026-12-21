@@ -1,0 +1,79 @@
+压深一倍，手要多做多少功？
+压深1厘米
+压深2厘米
+压下海绵|看左边压板从虚线位置往下走，海绵孔隙随之压扁，右边金点同步向右移动。|\lambda>0
+能级抬升|看右上点阵随能级横线抬高，每层点数固定，各线随压深变化的斜率按占据份额加权就得到力。|X=\sum_i p_i\,dE_i/d\lambda
+累积做功|金色窄片的高度是当前的力，宽度是一小段压程，把沿途窄片的面积相加就得到输入功。|W=\int_0^{\lambda_f}X\,d\lambda
+假设慢压时每厘米增力一牛顿，压满一厘米读得五毫焦，右上三层能级的抬升幅度为示意。
+干海绵与压板
+力程曲线
+慢慢压下压板
+===画面===
+const u=min(t/0.94,1), depth=(k===0?1:2)*u, force=depth, work=5*depth*depth;
+const top=104+38*depth, bottom=238, height=bottom-top, gx=375, gy=254, dx=105, dy=94, px=gx+dx*depth, py=gy-dy*force;
+frame(24,21,268,258,faint,1,0.55,13);
+frame(349,21,268,258,faint,1,0.55,13);
+line(319,35,319,266,faint,1,0.65);
+box(53,239,216,15,muted,0.48,5);
+box(65,254,192,11,blue,0.19,4);
+line(57,239,265,239,ink,2,0.75);
+frame(79,104,164,134,gold,1,0.32,8);
+dash(53,104,263,104,muted,1,0.8);
+line(264,104,264,180,muted,1.5,0.75);
+for(let i=0;i<5;i++){
+const tickY=104+i*19;
+line(264,tickY,264+(i===0||i===2||i===4?13:7),tickY,muted,1.5,0.8);
+}
+box(79,top,164,height,gold,0.82,8);
+box(84,top+5,154,height-10,gold,0.25,5);
+for(let i=0;i<36;i++){
+const row=floor(i/6), col=i-row*6, poreX=94+25*col+3*(row-2*floor(row/2)), poreY=top+height*(row+0.5)/6;
+oval(poreX,poreY,3+i%4,height*(0.024+0.004*(i%3)),faint,0.9);
+}
+frame(79,top,164,height,gold,1.5,0.95,8);
+box(61,top-13,200,13,blue,0.9,4);
+line(69,top-12,253,top-12,ink,1.5,0.85);
+box(143,top-31,36,18,muted,0.86,5);
+box(151,top-49,20,20,blue,0.75,6);
+arrow(161,top-76,161,top-54,gold,3,0.95);
+dot(264,top,3.6,gold);
+for(let i=1;i<5;i++){
+const gridX=gx+i*dx/2, gridY=gy-i*dy/2;
+line(gridX,53,gridX,gy,faint,1,0.52);
+line(gx,gridY,598,gridY,faint,1,0.52);
+}
+for(let i=0;i<60;i++){
+const left=gx+i*3.5, right=min(left+3.5,px), mid=(left+right)/2, stripH=(mid-gx)*dy/dx;
+if(right>left){
+box(left,gy-stripH,right-left,stripH,aqua,0.16+0.07*(i%2));
+}
+}
+arrow(gx,gy,gx,42,muted,1.5,0.9);
+arrow(gx,gy,603,gy,muted,1.5,0.9);
+mark(363,42,"X",ink);
+mark(602,269,"λ",ink);
+dash(gx,gy,gx+2*dx,gy-2*dy,blue,2,0.55);
+const slice=min(depth,0.08), sliceX=px-dx*slice;
+if(slice>0){
+box(sliceX,gy-dy*(depth-slice/2),dx*slice,dy*(depth-slice/2),gold,0.66);
+dash(gx,py,px,py,muted,1,0.65);
+dash(px,py,px,gy,muted,1,0.65);
+line(gx,gy,px,py,aqua,2.5,0.95);
+}
+dot(gx,gy,3,muted);
+ring(px,py,7,gold,1.5,0.55);
+dot(px,py,4,gold);
+frame(388,39,104,101,muted,1,0.5,7);
+mark(401,54,"Eᵢ",ink);
+for(let i=0;i<3;i++){
+const baseY=128-i*25, levelY=baseY-(3+2*i)*depth*depth;
+dash(419,baseY,481,baseY,muted,1,0.45);
+line(419,levelY,481,levelY,violet,2,0.95);
+for(let j=0;j<3;j++){
+if(j<3-i){
+dot(434+j*13,levelY-4,2.5,aqua);
+}
+}
+}
+meter("压深",depth,2,"cm",blue);
+meter("输入功",work,2,"mJ",aqua);

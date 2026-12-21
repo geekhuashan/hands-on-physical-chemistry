@@ -1,0 +1,36 @@
+宽度减半，能量下限为何翻四倍？
+收窄位置宽度
+蓝色顶面的两条边都代表位置标准差Δx，面积对应分母里的宽度平方。方柱体积固定，金箭头的高度代表横向平均动能的下限。宽度从一点零零纳米减到零点五零纳米，顶面面积变为四分之一，高度增至四倍。
+===画面===
+const x = lerp(1,0.5,t)
+const energy = 1.055*1.055/(8*9.11*1.602*x*x)
+const w = 240*x
+const dx = 96*x
+const dy = 64*x
+const h = 30/(x*x)
+const l = 320-(w+dx)/2
+const r = l+w
+const y = 232
+const top = y-h
+dash(l+dx,y-dy,r+dx,y-dy,muted,1)
+dash(l,y,l+dx,y-dy,muted,1)
+box(l,top,w,h,aqua,0.16)
+for(let i=0;i<32;i++){
+const f = (i+0.5)/32
+line(l+dx*f,top-dy*f,r+dx*f,top-dy*f,blue,3,0.27)
+line(r+dx*f,top-dy*f,r+dx*f,y-dy*f,aqua,3,0.28)
+}
+frame(l,top,w,h,aqua,2)
+line(r,y,r+dx,y-dy,aqua,2)
+line(r+dx,y-dy,r+dx,top-dy,blue,2)
+line(l,top,l+dx,top-dy,blue,2)
+line(l+dx,top-dy,r+dx,top-dy,blue,2)
+line(r+dx,top-dy,r,top,blue,2)
+line(l,top,r,top,blue,3)
+dash(l-28,y,l,y,muted,1)
+dash(l-28,top,l,top,muted,1)
+arrow(l-29,y,l-29,top,gold,3)
+mark(l-58,top+h/2,"Tₓ",gold)
+mark(l+w/2,top+dy*(-0.5)-17,"Δx",blue)
+meter("位置宽度",x,2,"nm",blue)
+meter("动能下限",energy,energy<0.01?5:4,"eV",gold)

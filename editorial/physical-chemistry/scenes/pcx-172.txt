@@ -1,0 +1,74 @@
+第二轮只抽一半，糖的化学势降多少？
+二轮抽九成
+二轮抽一半
+抽液补水|看滴管抽走混匀的糖水，杯中浓度暂时不变，添清水回到刻度时浓度才下降。|c_B=n_B/V
+沿线向下|稀溶质的浓度越低，右图金点越向左下移，沿着对数曲线读出每摩尔化学势的变化。|\mu_B=\mu_B^{c,\circ}+RT\ln(c_B/c^\circ)
+比较降幅|对照蓝点与末尾金点在纵轴上的高度差，用第二轮末浓度除以初浓度求这一轮的降幅。|\Delta\mu_B=RT\ln(c_2/c_1)
+假设蔗糖水在298.15开尔文下始终理想稀，点阵示意糖量，首轮补到原刻度后浓度为每升0.100毫摩尔。
+滴管与糖水
+浓度与化学势
+抽液再补水
+===画面===
+const progress=min(t,0.94)/0.47, second=progress>=1, phase=second?progress-1:progress, start=second?0.1:1, keep=second?(k===0?0.1:0.5):0.1;
+const drain=ease(phase,0,0.39), fill=ease(phase,0.44,0.97), vol=1-(1-keep)*drain+(1-keep)*fill, amount=start*(1-(1-keep)*drain), conc=amount/vol;
+const rt=8.314*298.15/1000, energy=rt*log(conc), end=k===0?0.01:0.05, first=rt*log(0.1), last=rt*log(end);
+const surface=254-123*vol, pipX=145-49*ease(phase,0.38,0.49)+49*ease(phase,0.97,1), pipY=surface+7-32*ease(phase,0.37,0.49), bulbY=pipY-48;
+box(0,0,640,300,faint);
+line(321,25,321,275,faint,1,0.55);
+oval(157,263,112,12,faint,0.24);
+box(55,115,204,145,blue,0.09,15);
+box(63,surface,188,254-surface,aqua,0.24,6);
+box(63,surface,188,254-surface,gold,0.16*sqrt(conc),6);
+dash(47,131,270,131,muted,1,0.58);
+for(let i=0;i<100;i++){
+const order=i*37-100*floor(i*37/100), col=i-10*floor(i/10), row=floor(i/10), px=72+18.7*col+2*sin(12*t+i), py=surface+(254-surface)*(row+0.5)/10;
+dot(px,py,1.55,gold,0.88*clip(100*amount-order));
+}
+line(65,surface,249,surface,aqua,2,0.9);
+line(55,115,55,247,ink,2,0.77);
+line(259,115,259,247,ink,2,0.77);
+arc(68,247,13,pi/2,pi,ink,2,0.77);
+arc(246,247,13,0,pi/2,ink,2,0.77);
+line(68,260,246,260,ink,2,0.77);
+line(45,115,62,115,ink,3,0.86);
+line(252,115,269,115,ink,3,0.86);
+for(let i=0;i<6;i++){
+line(237+(i===0?0:6),131+20*i,258,131+20*i,ink,1.4,0.62);
+}
+line(pipX,bulbY+12,pipX,pipY-9,ink,10,0.76);
+line(pipX,bulbY+13,pipX,pipY-9,blue,6,0.75);
+line(pipX,pipY-10,pipX,pipY,ink,3,0.84);
+oval(pipX,bulbY,12,17,violet,0.9);
+oval(pipX-4,bulbY-6,3,6,ink,0.26);
+if(phase<0.39){
+arrow(pipX+22,pipY+11,pipX+22,pipY-20,gold,2,0.85);
+}else{
+if(phase>0.44){
+const fall=phase*13-floor(phase*13);
+oval(pipX,lerp(pipY+3,surface-3,fall),2.4,4,aqua,0.9*sin(pi*fill));
+}
+}
+const gx=385, gy=49, sx=212, sy=16, cx=gx+sx*conc, cy=gy-sy*energy, midX=gx+sx*0.1, midY=gy-sy*first, endX=gx+sx*end, endY=gy-sy*last;
+arrow(gx,251,gx,28,muted,1.5);
+arrow(gx,251,610,251,muted,1.5);
+mark(368,32,"Δμ",muted);
+mark(610,267,"c",muted);
+dash(gx,gy,gx+sx,gy,faint,1,0.65);
+dash(gx,midY,midX,midY,blue,1,0.62);
+dash(midX,midY,midX,251,blue,1,0.55);
+dash(gx,endY,endX,endY,violet,1,0.68);
+for(let i=0;i<72;i++){
+const ca=exp(lerp(0,log(end),i/72)), cb=exp(lerp(0,log(end),(i+1)/72));
+line(gx+sx*ca,gy-sy*rt*log(ca),gx+sx*cb,gy-sy*rt*log(cb),blue,2,0.47);
+const aa=exp(lerp(0,log(conc),i/72)), ab=exp(lerp(0,log(conc),(i+1)/72));
+line(gx+sx*aa,gy-sy*rt*log(aa),gx+sx*ab,gy-sy*rt*log(ab),aqua,2.8,0.92);
+}
+dash(gx,cy,cx,cy,gold,1,0.72);
+dash(cx,cy,cx,251,gold,1,0.58);
+ring(gx+sx,gy,5,ink,1.5,0.8);
+dot(midX,midY,4,blue,1);
+ring(endX,endY,5,violet,1.5,0.86);
+dot(cx,cy,8,gold,0.2);
+dot(cx,cy,4,gold,1);
+meter("糖浓度",conc,3,"mmol/L",aqua);
+meter("累计势差",energy,2,"kJ/mol",gold);

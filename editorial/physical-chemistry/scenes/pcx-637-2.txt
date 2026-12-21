@@ -1,0 +1,32 @@
+下一片为什么会添得更多？
+缩小薄片厚度
+蓝色光束沿途逐渐变宽，P₁和P₂分别是金色薄片入口和出口的总功率。薄片从40毫米缩到5毫米时，新增功率占入口功率的比例从2.43％降到0.30％，也更接近净增益系数乘以片厚。
+===画面===
+const dx=0.04-0.035*t;
+const x0=0.04;
+const a=100+440*x0/0.1;
+const b=100+440*(x0+dx)/0.1;
+const p=exp(0.6*x0);
+const p2=exp(0.6*(x0+dx));
+box(a,77,b-a,146,gold,0.15)
+for(let i=0;i<40;i++){
+const x=i*0.1/40;
+const xx=(i+1)*0.1/40;
+const r=46*sqrt(exp(0.6*x));
+const rr=46*sqrt(exp(0.6*xx));
+line(100+440*x/0.1,150-r,100+440*xx/0.1,150-rr,blue,3)
+line(100+440*x/0.1,150+r,100+440*xx/0.1,150+rr,blue,3)
+line(100+440*x/0.1,150,100+440*xx/0.1,150,blue,2*r,0.12)
+}
+line(a,88,a,212,gold,2)
+line(b,88,b,212,gold,2)
+arrow(42,150,87,150,aqua,4)
+arrow(553,150,598,150,blue,4)
+line(a,241,b,241,ink,2)
+line(a,235,a,247,ink,2)
+line(b,235,b,247,ink,2)
+mark((a+b)/2,271,"dx",ink)
+mark(a-26,61,"P₁",aqua)
+mark(b+35,61,"P₂",blue)
+meter("薄片厚度",dx*1000,1,"mm",gold)
+meter("新增比例",(p2/p-1)*100,2,"%",blue)

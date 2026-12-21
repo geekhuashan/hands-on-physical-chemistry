@@ -1,0 +1,30 @@
+水隙变窄，两项都变大吗？
+缩小颗粒水隙
+蓝色球面之间的金线就是h，拖动时从10纳米缩到2纳米。青色向外箭头表示排斥，红色向内箭头表示吸引，箭长示意各项能量的大小。排斥项为正，吸引项为负，两者都增强，总能量却要相加后才知道。
+===画面===
+const h=10-8*t;
+const b=20*exp(0.5);
+const ur=b*exp(-0.1*h);
+const ua=-50/h;
+const gap=10*h;
+const xl=320-gap/2;
+const xr=320+gap/2;
+const lr=2.4*ur;
+const la=2.4*abs(ua);
+dash(45,150,595,150,faint,1);
+oval(xl-88,150,88,96,blue,0.16);
+oval(xr+88,150,88,96,blue,0.16);
+arc(xl-88,150,88,-1.35,1.35,blue,3);
+arc(xr+88,150,88,pi-1.35,pi+1.35,blue,3);
+line(xl,150,xr,150,gold,4);
+line(xl,140,xl,160,gold,2);
+line(xr,140,xr,160,gold,2);
+mark(320,183,"h",ink);
+arrow(xl-12,108,xl-12-lr,108,aqua,4);
+arrow(xr+12,108,xr+12+lr,108,aqua,4);
+arrow(xl-12-la,208,xl-12,208,red,4);
+arrow(xr+12+la,208,xr+12,208,red,4);
+mark(320,69,"+",aqua);
+mark(320,235,"−",red);
+meter("排斥能",ur*4.11,1,"10⁻²¹ J",aqua)
+meter("吸引能",ua*4.11,1,"10⁻²¹ J",red)

@@ -1,0 +1,34 @@
+为什么往上走，气压就低了？
+加厚空气层
+青色气层越厚，重量越大。灰箭头示意上下表面所受的压力，底面多出的托力用蓝箭头表示，与红色重量箭头等长。沿Δz向上，压差为顶面压强减去底面压强，读数始终为负。
+===画面===
+const dz=5+15*t
+const dp=-1.2*9.8*dz
+const top=95
+const low=top+6*dz
+const force=-dp*0.16
+box(157,top,278,low-top,aqua,0.15)
+line(157,top,435,top,aqua,2)
+line(157,low,435,low,aqua,2)
+dash(157,top,157,low,muted,1)
+dash(435,top,435,low,muted,1)
+for(let i=0;i<24;i++){
+const col=i%8
+const row=floor(i/8)
+const x=173+34*col+5*cos(i*2.4)
+const y=top+(low-top)*(0.18+0.31*row)+2*sin(i*1.6)
+dot(x,y,2.6,aqua,0.75)
+}
+arrow(203,top-26,203,top-3,muted,2.5)
+arrow(203,low+26+force,203,low+3,muted,2.5)
+arrow(312,(top+low-force)/2,312,(top+low+force)/2,red,3)
+arrow(391,low+force,391,low,blue,3)
+line(449,top,471,top,muted,1.5)
+line(449,low,471,low,muted,1.5)
+arrow(462,low,462,top,muted,2)
+mark(493,(top+low)/2,"Δz",ink)
+mark(177,top-23,"p₂",ink)
+mark(177,low+27,"p₁",ink)
+mark(280,(top+low)/2,"mg",red)
+meter("气层厚度",dz,1,"m",aqua)
+meter("向上压差",dp,0,"Pa",blue)

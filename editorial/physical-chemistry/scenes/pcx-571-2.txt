@@ -1,0 +1,30 @@
+负指数靠近零，怎么就变快？
+提高箱温
+横轴是第一路的阿伦尼乌斯指数，纵轴是指数函数值，等于速率常数除以指前因子。箱温从三百升到三百三十开尔文，金点向右上移动。指前因子固定，速率常数随纵坐标一起增至约四点三倍。
+===画面===
+const T=300+30*t;
+const E=40000;
+const R=8.314;
+const z0=-E/(R*300);
+const z=-E/(R*T);
+const zmax=-E/(R*330);
+const base=exp(z0);
+const x=105+420*(z-z0)/(zmax-z0);
+const y=245-42*exp(z)/base;
+arrow(70,245,70,42,muted,2);
+arrow(70,245,585,245,muted,2);
+for(let i=0;i<60;i++){
+const a=z0+(zmax-z0)*i/60;
+const b=z0+(zmax-z0)*(i+1)/60;
+line(105+420*(a-z0)/(zmax-z0),245-42*exp(a)/base,105+420*(b-z0)/(zmax-z0),245-42*exp(b)/base,blue,3);
+}
+dash(70,y,x,y,faint,1);
+dash(x,y,x,245,faint,1);
+dash(70,203,105,203,muted,1);
+dot(105,203,5,blue);
+dot(x,y,7,gold);
+arrow(x-30,y+32,x-8,y+9,gold,2);
+mark(595,247,"z",ink);
+mark(66,24,"eᶻ",ink);
+meter("箱温",T,0,"K",gold);
+meter("相对倍数",exp(z-z0),2,"倍",blue);

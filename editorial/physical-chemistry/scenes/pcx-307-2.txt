@@ -1,0 +1,27 @@
+两项怎样合成一个乘积？
+改变正面概率
+长方形的宽和高按同一比例画出，分别表示p和1−p。蓝块占全宽的1−p，青块占全宽的p，两块面积分别对应方差的两个加权项。p等于0.50时，两块等大，合成正方形，总面积对应0.25枚²。
+===画面===
+const p = 0.25 + 0.5 * t
+const q = 1 - p
+const w = 250 * p
+const h = 250 * q
+const left = 345 - w / 2
+const top = 159 - h / 2
+const right = left + w
+const bottom = top + h
+const split = left + w * q
+box(left, top, w * q, h, blue, 0.33)
+box(split, top, w * p, h, aqua, 0.42)
+frame(left, top, w, h, ink, 2)
+line(split, top, split, bottom, ink, 2)
+line(left, top - 15, right, top - 15, muted, 1)
+line(left, top - 20, left, top - 10, muted, 1)
+line(right, top - 20, right, top - 10, muted, 1)
+mark(345, top - 35, "p", ink)
+line(left - 14, top, left - 14, bottom, muted, 1)
+line(left - 19, top, left - 9, top, muted, 1)
+line(left - 19, bottom, left - 9, bottom, muted, 1)
+mark(left - 48, 159, "1−p", ink)
+meter("正面概率",p,2,"",blue)
+meter("单枚方差",p * q,3,"枚²",aqua)

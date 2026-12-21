@@ -1,0 +1,44 @@
+氧云摊开后，切面怎么还是零？
+推进扩散时间
+蓝峰和紫色镜像峰分别以a和−a为中心同步展宽。两峰的中心到切面等距，所以在切面处始终等高。青线表示空气侧两峰相减后的存活密度，在切面处始终为零。
+===画面===
+const time = lerp(0.0025,0.05,t)
+const a = 2
+const q = 4*20*time
+const width = sqrt(q)
+const c = 1/sqrt(pi*q)
+const atCut = c*exp(-a*a/q)
+line(53,230,581,230,muted,2)
+arrow(581,230,597,230,muted,2)
+arrow(320,230,320,33,muted,2)
+dash(216,230,216,76,muted,1,0.42)
+dash(424,230,424,76,muted,1,0.42)
+dash(320,230,320,56,faint,3,0.75)
+for(let i=0;i<100;i++){
+const x1 = (i-50)/10
+const x2 = (i-49)/10
+const b1 = c*exp(-pow(x1-a,2)/q)
+const b2 = c*exp(-pow(x2-a,2)/q)
+const v1 = c*exp(-pow(x1+a,2)/q)
+const v2 = c*exp(-pow(x2+a,2)/q)
+line(320+52*x1,230-127*b1,320+52*x2,230-127*b2,blue,6)
+line(320+52*x1,230-127*v1,320+52*x2,230-127*v2,violet,3)
+}
+for(let i=0;i<50;i++){
+const x1 = i/10
+const x2 = (i+1)/10
+const b1 = c*exp(-pow(x1-a,2)/q)
+const b2 = c*exp(-pow(x2-a,2)/q)
+const v1 = c*exp(-pow(x1+a,2)/q)
+const v2 = c*exp(-pow(x2+a,2)/q)
+line(320+52*x1,230-127*(b1-v1),320+52*x2,230-127*(b2-v2),aqua,4)
+}
+ring(320,230,5,aqua,2)
+dot(320,230-127*atCut,3,gold)
+mark(216,257,"−a",violet)
+mark(320,257,"0",muted)
+mark(424,257,"a",blue)
+mark(613,230,"x",muted)
+mark(344,43,"P",aqua)
+meter("展宽尺度",width,2,"mm",blue)
+meter("切面密度",atCut-atCut,0,"mm⁻¹",aqua)

@@ -1,0 +1,32 @@
+团里八成，水里该有多少甲？
+增加甲的配比
+蓝头短尾是甲，圆团为放大示意。配料甲占一半时，团内蓝弧占x甲＝0.8，水中α甲c*＝1.6。拖动后两者联动，始终满足α甲c*＝x甲c甲，这靠理想平衡假设，不能只靠数分子推出。
+===画面===
+const a=lerp(0.5,0.75,t);
+const c=1/(a/2+(1-a)/8);
+const x=a*c/2;
+const m=a*c;
+frame(36,58,220,184,faint,2,1,16);
+const spacing=46/sqrt(m/1.6);
+for(let i=0;i<12;i++){
+const px=76+(i%4)*spacing;
+const py=100+floor(i/4)*spacing;
+line(px,py,px+14,py+13,blue,2);
+dot(px,py,5,blue);
+}
+ring(467,151,69,faint,15);
+arc(467,151,69,-pi/2,-pi/2+2*pi*x,blue,15);
+arc(467,151,69,-pi/2+2*pi*x,3*pi/2,aqua,15);
+for(let i=0;i<40;i++){
+const q=-pi/2+2*pi*(i+0.5)/40;
+const col=(i+0.5)/40<x?blue:aqua;
+line(467+40*cos(q),151+40*sin(q),467+62*cos(q),151+62*sin(q),col,2);
+dot(467+69*cos(q),151+69*sin(q),4,col);
+}
+arrow(277,125,358,125,blue,3);
+arrow(358,177,277,177,blue,3);
+mark(145,32,"α甲",ink);
+mark(467,32,"x甲",ink);
+mark(318,93,"⇌",muted);
+meter("甲单体",m,2,"mmol/L",blue);
+meter("团内甲",x,3,"",blue);

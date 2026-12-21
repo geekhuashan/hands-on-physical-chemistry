@@ -1,0 +1,35 @@
+升温为何让指数差变正？
+升高温度
+金点从一千开移到一千二百开，蓝线上的温度倒数随之降低。红箭头量出初温倒数减当前温度倒数的正差。升温使负指数变得没那么负，指数因子的倍率再乘上温度幂给出的倍率，终点约为三十一倍。
+===画面===
+const temperature=1000+200*t
+const inverseGap=1/1000-1/temperature
+const exponent=1.54*inverseGap/(8.617*0.00001)
+const ratio=pow(temperature/1000,2.5)*exp(exponent)
+const currentX=120+450*t
+const currentY=235-840000*(1/temperature-0.0008)
+arrow(88,241,602,241,muted,2)
+arrow(88,241,88,36,muted,2)
+mark(616,241,"T",muted)
+mark(53,39,"1/T",muted)
+dash(88,67,570,67,faint,2)
+dash(120,67,120,241,faint,2)
+dash(570,207,570,241,faint,2)
+for(let i=0;i<30;i++){
+const start=1000+200*i/30
+const end=1000+200*(i+1)/30
+const x1=120+450*i/30
+const x2=120+450*(i+1)/30
+const y1=235-840000*(1/start-0.0008)
+const y2=235-840000*(1/end-0.0008)
+line(x1,y1,x2,y2,blue,3)
+}
+dash(88,currentY,currentX,currentY,muted,1)
+dash(currentX,currentY,currentX,241,muted,1)
+if(currentY>75){
+arrow(currentX-12,67,currentX-12,currentY,red,2)
+}
+dot(120,67,4,blue)
+dot(currentX,currentY,6,gold)
+meter("指数差",exponent,2,"1",gold)
+meter("平衡常数比",ratio,1,"倍",blue)

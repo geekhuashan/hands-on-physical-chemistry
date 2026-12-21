@@ -1,0 +1,39 @@
+时间片缩短，斜率会怎样？
+缩短时间片
+蓝点是当前仍在等的比例 Sᵢ。把金点拉近，灰色横边 Δt 和红色降幅一起缩小。用带负号的变化量除以横边长度，金色割线就越来越贴近紫色切线。取 kᵢ 为每秒二，蓝点固定在到门后零点二五秒。
+===画面===
+const rate = 2
+const age = 0.25
+const step = lerp(0.5,0.04,t)
+const start = exp(-rate*age)
+const end = exp(-rate*(age+step))
+const slope = (end-start)/step
+const xLeft = 76
+const yBase = 232
+const xScale = 440
+const yScale = 165
+const xStart = xLeft+xScale*age
+const yStart = yBase-yScale*start
+const xEnd = xStart+xScale*step
+const yEnd = yBase-yScale*end
+arrow(76,232,584,232,muted,2)
+arrow(76,232,76,39,muted,2)
+dash(76,yStart,548,yStart,faint,1)
+dash(xStart,yStart,xStart,232,muted,1)
+dash(xEnd,yEnd,xEnd,232,muted,1)
+for(let i=0;i<80;i++){
+const a = i/80*1.08
+const b = (i+1)/80*1.08
+line(xLeft+xScale*a,yBase-yScale*exp(-rate*a),xLeft+xScale*b,yBase-yScale*exp(-rate*b),blue,3)
+}
+line(xStart-72,yStart-72*yScale*rate*start/xScale,xStart+188,yStart+188*yScale*rate*start/xScale,violet,2)
+line(xStart,yStart,xEnd,yStart,muted,2)
+line(xEnd,yStart,xEnd,yEnd,red,3)
+line(xStart,yStart,xEnd,yEnd,gold,3)
+dot(xStart,yStart,5,blue)
+dot(xEnd,yEnd,5,gold)
+mark(48,54,"Sᵢ",ink)
+mark(601,232,"t",ink)
+mark((xStart+xEnd)/2,260,"Δt",ink)
+meter("时间片",step,2,"s",gold)
+meter("割线斜率",slope,2,"s⁻¹",violet)

@@ -1,0 +1,37 @@
+压强怎么比温度涨得更快？
+压向两道停线
+活塞从80毫升刻线移到60毫升刻线，蓝色短线排得更密，金色短线随气温升高而变长。以120毫升的状态为基准，压强比等于温度比乘压缩比，因此压缩比的指数从0.40加到1.40。
+===画面===
+const V=80-20*t;
+const c=120/V;
+const rT=pow(c,0.4);
+const rp=pow(c,1.4);
+const h=2.1*V;
+const y=252-h;
+const s=8*sqrt(rT);
+const force=18*rp;
+line(176,48,176,252,muted,5);
+line(450,48,450,252,muted,5);
+line(176,252,450,252,muted,5);
+oval(313,y+h/2,128,h/2-5,blue,0.08);
+line(181,y,445,y,gold,11);
+line(313,y-48,313,y-8,ink,6);
+line(272,y-48,354,y-48,ink,6);
+for(let i=0;i<24;i++){
+const phase=2*pi*(t+i/24);
+const xx=201+(i%6)*44+5*sin(phase);
+const yy=y+22+floor(i/6)*(h-44)/3+4*cos(phase);
+const dx=s*cos(phase);
+const dy=s*sin(phase);
+line(xx-dx,yy-dy,xx,yy,gold,2,0.65);
+line(xx-4,yy,xx+4,yy,blue,3);
+}
+arrow(355,y+18+force,355,y+18,blue,4);
+arrow(263,y-16-force,263,y-16,ink,4);
+dash(458,84,490,84,muted,1);
+dash(458,126,490,126,muted,1);
+mark(521,84,"80",muted);
+mark(521,126,"60",muted);
+mark(127,y+h/2,"V",blue);
+meter("温度比",rT,2,"",gold);
+meter("压强比",rp,2,"",blue);

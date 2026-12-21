@@ -1,0 +1,43 @@
+多一度为何只降约22焦耳？
+改变冰水温度
+青绿横箭头从熔点量出温差，竖箭头表示熔化自由能差偏离零的方向和大小。蓝线斜率为−6010除以273.15。高于熔点一开尔文时，金点向下约22.0焦耳每摩尔，温差加倍则降幅也加倍。
+===画面===
+const d = 3*t - 1;
+const T = 273.15 + d;
+const G = -6010*d/273.15;
+const x0 = 246;
+const y0 = 119;
+const x = x0 + 108*d;
+const y = y0 - 1.85*G;
+const y1 = y0 + 1.85*6010/273.15;
+const y2 = y0 + 2*1.85*6010/273.15;
+arrow(91,119,548,119,muted,2);
+arrow(91,234,91,43,muted,2);
+dash(x0,60,x0,229,muted,1);
+dash(354,119,354,229,faint,1);
+dash(462,119,462,229,faint,1);
+dash(92,y1,462,y1,faint,1);
+dash(92,y2,462,y2,faint,1);
+line(138,y0-(y1-y0),462,y2,blue,3);
+dot(x0,y0,4,blue);
+if (d != 0) {
+const horizontalHead = min(9,abs(x-x0)/2);
+const verticalHead = min(9,abs(y-y0)/2);
+const horizontalBack = x - sign(d)*horizontalHead;
+const verticalBack = y - sign(d)*verticalHead;
+const horizontalWidth = min(3,horizontalHead/2);
+const verticalWidth = min(3,verticalHead/2);
+const c = d > 0 ? red : aqua;
+line(x0,y0,x,y0,aqua,horizontalWidth);
+line(horizontalBack,y0-horizontalHead/2,x,y0,aqua,horizontalWidth);
+line(horizontalBack,y0+horizontalHead/2,x,y0,aqua,horizontalWidth);
+line(x,y0,x,y,c,verticalWidth);
+line(x-verticalHead/2,verticalBack,x,y,c,verticalWidth);
+line(x+verticalHead/2,verticalBack,x,y,c,verticalWidth);
+}
+dot(x,y,min(6,2+abs(y-y0)/3),gold);
+mark(570,119,"T",muted);
+mark(55,44,"ΔGₘ",muted);
+mark(246,248,"Tₘ",muted);
+meter("共同温度",T,2,"K",gold);
+meter("自由能差",G,1,"J/mol",d > 0 ? red : blue);

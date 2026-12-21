@@ -1,0 +1,78 @@
+蓝水拍浅了，色素每秒少多少？
+恒容消耗
+只调曝光
+追光|沿左图光束看光穿过蓝液再到手机，把样品透光强度除以空白参比得到透射率。|T=\frac{I}{I_0}
+换算|右图金点的高度来自透射率的负对数，再扣去固定背景并除以校准斜率就得到浓度。|c=\frac{-\log_{10}T-S_0}{\varepsilon l}
+算速|沿右图金色割线读吸光度降幅和经过时间，用降幅除以时间再除以校准斜率。|\bar r_c=\frac{S_i-S_f}{\varepsilon l\Delta t}
+假设一厘米光程、背景为零和窄波段线性校准，恒容消耗终点读得每升每秒少零点一零零微摩尔，手机亮度为示意。
+蓝液与手机
+吸光度轨迹
+推进观测时间
+===画面===
+const u=ease(t,0,0.93), seconds=60*u, loss=k===0?0.06*u*(1.4-0.4*u):0, absorb=0.4-loss;
+const transmission=pow(10,-absorb), exposure=k===0?1:1+0.55*u, signal=transmission*exposure;
+const calibration=10000*1.00, rate=k===0?1e6*(seconds>0?loss/seconds:0.084/60)/calibration:0;
+const gx=390, gy=244, span=208, yi=65, scale=2130, px=gx+span*u, py=yi+scale*loss;
+box(0,0,640,300,faint);
+line(321,39,321,262,faint,1,0.38);
+line(35,220,277,220,muted,1,0.32);
+box(35,116,25,56,muted,0.23,7);
+frame(35,116,25,56,muted,2,1,7);
+box(55,124,10,40,gold,0.78,4);
+box(77,84,112,134,blue,0.08,9);
+box(84,108,98,103,blue,0.27+0.54*absorb,5);
+oval(133,108,49,6,blue,0.65);
+line(84,109,182,109,aqua,1,0.55);
+for(let i=0;i<7;i++){
+const heatY=126+12*i;
+line(168,heatY,178,heatY,ink,1,0.35);
+}
+for(let i=0;i<20;i++){
+const beadX=94+65*((i*7-23*floor(i*7/23))/22), beadY=119+83*((i*11-23*floor(i*11/23))/22);
+const fade=clip(20*absorb/0.4-i);
+dot(beadX,beadY,2.5,aqua,0.72*fade);
+}
+frame(77,84,112,134,muted,2,1,9);
+line(84,94,84,202,ink,1,0.38);
+box(219,74,62,143,muted,0.28,11);
+frame(219,74,62,143,ink,2,0.85,11);
+box(225,90,50,109,blue,0.17,5);
+box(231,117,38,66,blue,0.25+0.95*signal,5);
+frame(231,117,38,66,aqua,1,0.62,5);
+line(241,82,259,82,muted,2,0.9);
+ring(250,207,3,muted,1,0.9);
+line(64,145,77,145,gold,12,0.20);
+arrow(64,145,77,145,gold,2,0.95);
+line(79,145,187,145,gold,9,0.15);
+line(79,145,187,145,gold,1,0.65);
+line(190,145,220,145,gold,12,0.4*transmission);
+arrow(190,145,220,145,gold,2,0.4+transmission);
+for(let i=0;i<5;i++){
+const xx=gx+52*i, yy=65+32*i;
+line(xx,49,xx,gy,faint,1,0.42);
+line(gx,yy,598,yy,faint,1,0.42);
+}
+arrow(gx,gy,611,gy,muted,1.5);
+arrow(gx,gy,gx,39,muted,1.5);
+mark(366,43,"S",ink);
+mark(607,262,"t",ink);
+dash(gx,yi,598,yi,muted,1,0.65);
+for(let i=0;i<32;i++){
+const a=i/32, b=(i+1)/32, end=min(b,u);
+const ya=yi+(k===0?scale*0.06*a*(1.4-0.4*a):0), yb=yi+(k===0?scale*0.06*b*(1.4-0.4*b):0);
+const ye=yi+(k===0?scale*0.06*end*(1.4-0.4*end):0);
+line(gx+span*a,ya,gx+span*b,yb,blue,2,0.24);
+if(u>a){
+line(gx+span*a,ya,gx+span*end,ye,aqua,3,0.96);
+}
+}
+dash(px,py,px,gy,muted,1,0.7);
+dash(gx,py,px,py,muted,1,0.58);
+if(u>0.015){
+dash(gx,yi,px,py,gold,2,0.86);
+}
+ring(gx,yi,5,ink,1.5,0.88);
+dot(px,py,9,gold,0.18);
+dot(px,py,4.5,gold);
+meter("相机亮度",100*signal,1,"%",blue);
+meter(seconds>0?"平均速率":"初始瞬时速率",rate,3,"μmol/L/s",blue);

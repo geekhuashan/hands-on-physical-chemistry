@@ -1,0 +1,30 @@
+两项通分后，分子怎么变成C？
+移动浓度切片
+示意中，两块同高的面积共用分母x(C−x)。左边蓝块宽x，约去x后是1/(C−x)。右边青块宽C−x，约去这段后是1/x。拖到两块等宽时，各宽C的一半，拼起来仍宽C，再同乘dx就得到原式。
+===画面===
+const C=1
+const x=0.20+0.30*t
+const rest=C-x
+const span=380
+const left=130
+const right=left+span
+const cut=left+span*x/C
+const bottom=225
+const h=22/(x*rest)
+const top=bottom-h
+box(left,top,cut-left,h,blue,0.30)
+box(cut,top,right-cut,h,aqua,0.32)
+frame(left,top,span,h,ink,2)
+line(cut,top,cut,bottom,gold,3)
+line(left,54,right,54,muted,2)
+line(left,48,left,60,muted,2)
+line(right,48,right,60,muted,2)
+mark(320,33,"C",ink)
+dash(left,61,left,top,muted,1,0.5)
+dash(right,61,right,top,muted,1,0.5)
+line(left,238,cut-5,238,blue,2)
+line(cut+5,238,right,238,aqua,2)
+mark((left+cut)/2,263,"x",blue)
+mark((cut+right)/2,263,"C−x",aqua)
+meter("右块因子",1/x,2,"L/mol",aqua)
+meter("左块因子",1/rest,2,"L/mol",blue)

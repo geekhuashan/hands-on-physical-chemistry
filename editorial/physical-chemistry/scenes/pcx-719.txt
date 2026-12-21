@@ -1,0 +1,78 @@
+为什么同一盒炭后来吸得更慢？
+β＝4
+β＝8
+炭粒占位|看除味盒里炭粒的放大表面，青点越多表示占位越多，后来分子留下的门槛就越高。|E_a=E_0+a\theta
+斜率变缓|琥珀点向右走时，短切线逐渐放平，表示门槛抬高后每秒新占的比例按指数下降。|\frac{d\theta}{dt}=\alpha e^{-\beta\theta}
+算出覆盖|从空表面积起并取自然对数，读末点的覆盖率，再切换条件比较两条曲线的终点高度。|\theta=\frac{\ln(1+\alpha\beta t)}{\beta}
+假设温度和表面气体分压恒定，解吸和空位减少的额外影响可忽略，主算例走到七十五秒时覆盖率约为百分之四十八点六。
+除味盒剖面
+覆盖率曲线
+拨动秒表
+===画面===
+const beta=k==0?4:8, seconds=75*clip(t/0.95), alpha=0.020;
+const theta=log(1+alpha*beta*seconds)/beta, rate=alpha*exp(-beta*theta);
+const x0=369, y0=251, xs=2.98, ys=376, px=x0+xs*seconds, py=y0-ys*theta;
+box(20,24,274,250,faint,0.12,16);
+box(346,24,274,250,faint,0.12,16);
+box(38,42,238,69,muted,0.16,12);
+frame(38,42,238,69,muted,2,0.85,12);
+line(39,63,275,63,muted,2,0.65);
+for(let i=0;i<12;i++){
+const ventX=54+18*i;
+line(ventX,50,ventX+7,50,muted,2,0.85);
+}
+for(let i=0;i<22;i++){
+const row=floor(i/11), col=i-11*row, cx=54+19*col+7*row, cy=77+17*row+3*sin(i*2.1), grain=8+2*cos(i*2.5);
+oval(cx,cy,grain+2,grain,faint);
+arc(cx,cy,grain-3,3.4,5.6,muted,1.4,0.75);
+}
+ring(169,91,13,aqua,1.7,0.88);
+dash(158,101,56,127,aqua,1,0.45);
+dash(180,101,259,127,aqua,1,0.45);
+frame(38,127,238,129,aqua,1.5,0.48,12);
+box(44,178,226,71,faint,0.85,10);
+line(49,179,265,179,muted,1.8,0.7);
+for(let i=0;i<6;i++){
+const gx=61+38*i, phase=0.34*seconds+i*0.37, fall=phase-floor(phase), gy=140+23*fall;
+dot(gx+4*sin(i*2+fall*3),gy,3.1,blue,0.85);
+}
+arrow(96,145,96,170,blue,1.5,0.55);
+arrow(210,145,210,170,blue,1.5,0.55);
+for(let i=0;i<24;i++){
+const row=floor(i/8), col=i-row*8, cx=60+27.5*col+4*row, cy=192+22*row;
+const order=11*i-24*floor(11*i/24), fill=clip(24*theta-order);
+ring(cx,cy,5.5,muted,1.2,0.57);
+dot(cx,cy,4.4*sqrt(fill),aqua,fill>0?0.95:0);
+}
+for(let i=0;i<3;i++){
+const gx=x0+xs*25*(i+1);
+dash(gx,47,gx,y0,faint,1,0.78);
+}
+for(let i=0;i<5;i++){
+const gy=y0-ys*0.1*(i+1);
+line(x0,gy,599,gy,faint,1,0.57);
+}
+arrow(x0,y0,606,y0,muted,1.7);
+arrow(x0,y0,x0,43,muted,1.7);
+mark(363,38,"θ",ink);
+mark(604,264,"t",ink);
+for(let i=0;i<75;i++){
+const s1=i, s2=i+1, other=k==0?8:4;
+const ref1=log(1+alpha*other*s1)/other, ref2=log(1+alpha*other*s2)/other;
+const y1=y0-ys*log(1+alpha*beta*s1)/beta, y2=y0-ys*log(1+alpha*beta*s2)/beta;
+line(x0+xs*s1,y0-ys*ref1,x0+xs*s2,y0-ys*ref2,violet,1.7,0.65);
+line(x0+xs*s1,y1,x0+xs*s2,y2,blue,2,0.32);
+const end=min(seconds,s2), endY=y0-ys*log(1+alpha*beta*end)/beta;
+if(end>s1){
+line(x0+xs*s1,y1,x0+xs*end,endY,aqua,2.8);
+}
+}
+dash(px,py,px,y0,gold,1,0.52);
+dash(x0,py,px,py,gold,1,0.52);
+const back=min(8,seconds), ahead=min(8,75-seconds);
+line(px-xs*back,py+ys*rate*back,px+xs*ahead,py-ys*rate*ahead,gold,2.3,0.85);
+ring(x0,y0,3.5,ink,1.3,0.8);
+ring(px,py,8,gold,1.2,0.55);
+dot(px,py,4.3,gold);
+meter("覆盖率",100*theta,1,"%",aqua);
+meter("经过时间",seconds,1,"s",blue);

@@ -1,0 +1,72 @@
+再等五分钟，茶还会降十八度吗？
+原盖五分62 ℃
+换盖五分56 ℃
+探针入茶|看左侧探针留在茶中同一深度，右侧亮点随计时下移，先记起点与五分钟温差。|\theta=T-20
+热流变缓|看杯外青色箭头随温差缩短，右侧金色切线逐渐变平，相同时间降温越来越少。|\frac{d\theta}{dt}=-\frac{H}{C}\theta
+预测待验|沿右侧曲线走完第二段五分钟，把首次留下的温差比例再乘一次，空心终点等待实测。|\theta_{10}=\frac{\theta_5^2}{\theta_0}
+假设室温恒为20℃、茶水混匀且热容与散热系数不变，原盖十分钟预测49.4℃，箭头长度示意热流，终点须独立实测。
+带盖茶杯
+温度随时间
+继续等待降温
+===画面===
+const u=ease(t,0,0.9), m=10*u, ratio=k===0?0.7:0.6, rate=-log(ratio)/5;
+const theta=60*exp(-rate*m), temp=20+theta, gx=370+23*m, gy=242-3.2*theta, endY=242-192*ratio*ratio;
+const flow=theta/60, teaColor=k===0?gold:aqua;
+box(20,18,274,264,faint,0.15,18);
+box(348,18,272,264,faint,0.1,18);
+line(41,259,278,259,muted,2);
+frame(213,117,53,91,ink,6,1,22);
+frame(217,123,41,78,faint,5,1,17);
+box(66,91,151,168,ink,0.12,15);
+box(75,126,133,114,teaColor,0.25,9);
+oval(141.5,126,66.5,10,teaColor,0.55);
+line(66,94,66,232,ink,4);
+line(217,94,217,232,ink,4);
+frame(66,91,151,168,ink,4,1,15);
+box(60,85,163,12,k===0?blue:violet,0.9,5);
+if(k===1){
+for(let i=0;i<6;i++){
+line(78+24*i,86,85+24*i,96,faint,2);
+}
+}
+box(147,44,25,38,ink,0.9,5);
+line(159,80,159,190,ink,5);
+dot(159,191,6,red);
+line(154,105,164,105,muted,1);
+line(154,128,164,128,muted,1);
+line(154,151,164,151,muted,1);
+for(let i=0;i<4;i++){
+const cy=148+21*i, shift=7*sin(2*pi*(u*2+i/4));
+arc(121+shift,cy,19,0.2,2.5,aqua,1.5,0.3);
+}
+for(let i=0;i<3;i++){
+const ax=91+43*i, ay=72-5*sin(pi*u+i);
+arrow(ax,ay,ax,ay-12-23*flow,aqua,2,0.85);
+}
+arrow(61,173,61-12-20*flow,173,aqua,2);
+arrow(226,221,226+12+20*flow,221,aqua,2);
+line(370,242,607,242,muted,2);
+line(370,250,370,36,muted,2);
+mark(610,264,"t",ink);
+mark(356,32,"T",ink);
+dash(485,50,485,242,faint,1);
+dash(600,50,600,242,faint,1);
+dash(370,50,600,50,faint,1);
+for(let i=0;i<60;i++){
+const a=10*i/60, b=10*(i+1)/60, ya=242-192*exp(-rate*a), yb=242-192*exp(-rate*b);
+line(370+23*a,ya,370+23*b,yb,blue,2,0.25);
+const c=m*i/60, d=m*(i+1)/60;
+line(370+23*c,242-192*exp(-rate*c),370+23*d,242-192*exp(-rate*d),blue,3);
+}
+dash(485,242-192*ratio,600,242-192*(2*ratio-1),red,2,0.55);
+ring(600,242-192*(2*ratio-1),4,red,1.5,0.65);
+dot(370,50,4,ink);
+ring(485,242-192*ratio,5,ink,2);
+ring(600,endY,6,aqua,2);
+dash(gx,gy,gx,242,gold,1,0.65);
+dash(370,gy,gx,gy,gold,1,0.65);
+const half=min(0.6,m,10-m), slope=3.2*rate*theta;
+line(gx-23*half,gy-slope*half,gx+23*half,gy+slope*half,gold,3);
+dot(gx,gy,5,gold);
+meter("计时",m,1,"min",blue);
+meter("茶温",temp,1,"℃",gold);

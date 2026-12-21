@@ -1,0 +1,31 @@
+预放的B怎么立刻推高斜率？
+增加初始存量
+青槽里的粒子示意预放的B。没有预放时，金箭头消失，C的起始斜率为零。第二步速率常数k₂固定为每秒0.01，初始浓度b₀增至2时，箭头所示的起始生成速率就增至0.02。
+===画面===
+const b=2*t;
+const v=0.01*b;
+const h=65*b;
+dash(90,235,550,235,faint,1);
+frame(100,65,185,170,muted,2);
+box(103,232-h,179,h,aqua,0.25,3);
+line(100,65,100,235,ink,3);
+line(285,65,285,235,ink,3);
+line(100,235,285,235,ink,3);
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5);
+const row=floor(i/5);
+const px=123+34*col;
+const py=215-32*row;
+dot(px,py,6,aqua,clip(20*t-i)*clip((h-(238-py))/8));
+}
+frame(450,145,95,90,muted,2);
+line(450,145,450,235,ink,3);
+line(545,145,545,235,ink,3);
+line(450,235,545,235,ink,3);
+arrow(310,180,425,180,gold,2+400*v,clip(20*t));
+ring(367,180,26,gold,2);
+mark(192,40,"b₀",aqua);
+mark(367,125,"k₂",gold);
+mark(497,115,"C",gold);
+meter("初始B",b,2,"mmol L⁻¹",aqua);
+meter("初始斜率",v,3,"mmol L⁻¹ s⁻¹",gold);

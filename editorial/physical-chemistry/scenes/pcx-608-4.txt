@@ -1,0 +1,30 @@
+分母的负项怎么变正？
+增大离子强度
+同号单价离子的活度系数对数ℓA和ℓB各向左一份，过渡态的活度系数对数ℓ‡向左四份。取速率比的对数时要减去ℓ‡，所以金箭头反向走四份，终点ℓᵣ是速率比的对数，落在零右边。
+===画面===
+const I=lerp(0.001,0.004,t)
+const g=-0.509*sqrt(I)
+const d=-1500*g
+const x=325
+const a=x-d
+const b=x-2*d
+const neg=b-4*d
+const pos=b+4*d
+dash(x,46,x,249,muted,2,0.65)
+line(x,97,x,112,ink,2)
+arrow(x,104,a,104,blue,4)
+line(a,104,a,145,muted,2)
+arrow(a,145,b,145,aqua,4)
+line(b,145,b,192,muted,2)
+dash(b,192,neg,192,red,3)
+line(neg,192,neg+10,186,red,2)
+line(neg,192,neg+10,198,red,2)
+arrow(b,192,pos,192,gold,4)
+dot(pos,192,6,gold)
+mark(x,51,"0",muted)
+mark(x+45,104,"ℓA",blue)
+mark(x+45,145,"ℓB",aqua)
+mark((neg+b)/2,226,"ℓ‡",red)
+mark(pos+34,192,"ℓᵣ",gold)
+meter("分子对数",2*g,4,"1",blue)
+meter("速率比对数",-2*g,4,"1",gold)

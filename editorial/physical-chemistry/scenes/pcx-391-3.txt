@@ -1,0 +1,30 @@
+因子变小，为什么溶得更多？
+减小因子乘积
+紫边高度固定为溶度积的平方根。活度因子乘积减小时，它的平方根也变小，金色斜边随之变缓。达到同一高度所需的蓝色底边变长，说明饱和溶解度与标准浓度的比值增大。
+===画面===
+const gammaProduct = lerp(0.25, 0.16, t)
+const slope = sqrt(gammaProduct)
+const root = sqrt(0.000025)
+const c0 = 1
+const s = c0 * root / slope
+const x = 159
+const bottom = 224
+const scale = 22000
+const rise = scale * root
+const top = bottom - rise
+const initial = x + scale * c0 * root / 0.50 / c0
+const end = x + scale * s / c0
+dash(x, top, 487, top, muted, 2, 0.65)
+dash(x, bottom, initial, top, muted, 2, 0.75)
+dash(initial, top, initial, bottom, muted, 2, 0.65)
+line(x, bottom, end, top, gold, 4)
+line(x, bottom, end, bottom, blue, 4)
+line(end, bottom, end, top, violet, 4)
+line(end - 13, bottom, end - 13, bottom - 13, violet, 2)
+line(end - 13, bottom - 13, end, bottom - 13, violet, 2)
+dot(end, top, 6, gold)
+mark((x + end) / 2, 253, "s∕c̊", blue)
+line(end + 14, top + rise / 2, end + 38, top + rise / 2, violet, 2)
+mark(end + 82, top + rise / 2, "√K", violet)
+meter("因子乘积", gammaProduct, 3, "1", gold)
+meter("饱和溶解度", s, 4, "mol/L", blue)

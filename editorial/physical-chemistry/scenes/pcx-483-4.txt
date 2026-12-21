@@ -1,0 +1,37 @@
+电流乘时间怎么变成电荷？
+延长通电时间
+蓝线的高度是恒定的I，底边的长度是通电时间t。每个整格宽300秒，高1.00安，装着300库仑。拖过1800秒再到3600秒，高度没变，铺开的宽度和琥珀色面积都翻倍，所以累计电荷q也翻倍。
+===画面===
+const seconds=1800+1800*t
+const current=1.00
+const q=current*seconds
+const x0=75
+const y0=232
+const width=480
+const h=122*current
+const y=y0-h
+const end=x0+width*seconds/3600
+dash(x0,y,585,y,muted,1.5)
+dash(315,83,315,y0,muted,1)
+dash(555,83,555,y0,muted,1)
+for(let i=0;i<12;i++){
+const x=x0+40*i
+const filled=max(0,min(40,end-x))
+if(filled>0){
+box(x,y,filled,h,gold,0.3)
+}
+line(x,y0-5,x,y0+5,muted,1)
+if(i>0){
+line(x,y+1,x,y0,faint,1)
+}
+}
+line(x0,y,end,y,blue,4)
+line(end,y,end,y0,gold,3)
+dot(end,y,5,gold)
+arrow(x0,y0,594,y0,muted,2)
+arrow(x0,y0,x0,48,muted,2)
+mark(48,58,"I",muted)
+mark(602,256,"t",muted)
+mark(175,160,"q",ink)
+meter("通电时间",seconds,0,"s",blue)
+meter("累计电荷",q,0,"C",gold)

@@ -1,0 +1,28 @@
+正方形缩没了还剩多少？
+拖过括号零点
+固定水汽推动b为1，δ表示a加上1.25。紫色正方形的边长对应2倍的δ绝对值，面积对应平方项。拖到δ为零时，紫色面积消失，只剩对应11/4的青绿底块，此时熵产生最小。
+===画面===
+const a=-2.25+2*t
+const offset=a+1.25
+const side=120*abs(offset)
+const s=4*offset*offset+2.75
+const cx=320
+const base=205
+const left=cx-side/2
+const right=cx+side/2
+const top=base-side
+box(210,base,220,45,aqua,0.42)
+frame(210,base,220,45,aqua,2)
+dash(180,base,460,base,muted,1,0.6)
+dash(cx,65,cx,base,muted,1,0.6)
+if(side>0){
+box(left,top,side,side,violet,0.32)
+frame(left,top,side,side,violet,2)
+line(left,top-8,right,top-8,gold,3)
+}
+dot(cx,base,4,gold)
+line(198,base+22,164,base+22,aqua,2)
+mark(482,103,"4δ²",violet)
+mark(143,base+22,"11/4",aqua)
+meter("温度推动",a,2,"1",blue)
+meter("熵产生",s,2,"1",gold)

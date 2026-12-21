@@ -1,0 +1,39 @@
+槽底近一厘米，铜层厚多少？
+缩短槽底液柱
+示意中两处金色铜层按同一倍率放大，通电都满六百秒。右边 l₂ 从三厘米缩到两厘米，电流密度 j₂ 就从十升到十五，槽底铜层也厚了一半。左边 h₁ 保持原样，所以厚度比从三降到二。
+===画面===
+const lengthOne = 0.01
+const lengthTwo = 0.03-0.01*t
+const currentOne = 0.30/lengthOne
+const currentTwo = 0.30/lengthTwo
+const factor = 0.06355*600*1000000/(2*96485*8960)
+const heightOne = factor*currentOne
+const heightTwo = factor*currentTwo
+const copperOne = 48*heightOne
+const copperTwo = 48*heightTwo
+const anodeTwo = 250-5600*lengthTwo
+box(102,126,177,38,muted,0.43)
+box(102,164,95,86,muted,0.43)
+box(102,250,434,20,muted,0.43)
+box(109,70,163,56,blue,0.19)
+box(365,anodeTwo,163,250-anodeTwo,blue,0.19)
+box(99,62,183,8,ink,0.8,3)
+box(355,anodeTwo-8,183,8,ink,0.8,3)
+box(109,126-copperOne,163,copperOne,gold,0.86)
+box(365,250-copperTwo,163,copperTwo,gold,0.86)
+line(109,126-copperOne,272,126-copperOne,gold,2)
+line(365,250-copperTwo,528,250-copperTwo,gold,2)
+line(88,70,88,126,muted,1)
+line(83,70,93,70,muted,1)
+line(83,126,93,126,muted,1)
+line(549,anodeTwo,549,250,muted,1)
+line(544,anodeTwo,554,anodeTwo,muted,1)
+line(544,250,554,250,muted,1)
+mark(57,98,"l₁",ink)
+mark(582,(anodeTwo+250)/2,"l₂",ink)
+line(273,126-copperOne/2,294,126-copperOne/2,gold,1)
+mark(316,126-copperOne/2,"h₁",ink)
+line(344,250-copperTwo/2,364,250-copperTwo/2,gold,1)
+mark(314,250-copperTwo/2,"h₂",ink)
+meter("槽底铜厚",heightTwo,2,"μm",blue)
+meter("厚度比",heightOne/heightTwo,2,"倍",blue)

@@ -1,0 +1,73 @@
+转得更快，谱线会偏多少？
+500牛/米
+1000牛/米
+珠距变长|拖动滑条让两颗珠子转得更快，蓝色珠心离标出原键长的灰圈越来越远。|Q=J(J+1)
+能量最低|同一转动态里，拉长会抬高弹簧势能并降低转动能，两项斜率相抵便得到伸长。|x\simeq\frac{\hbar^2Q}{\kappa\mu r_e^3}
+谱线下偏|伸长使能级降低，取相邻能级之差得到谱线，金点向下表示波数偏低。|\tilde\nu_J=2Bn-4Dn^3,\ n=J+1
+假设原键长为100皮米，伸长在图中放大35倍；软键算到上能级10时，谱线约在328.8每厘米。
+弹性双珠
+谱线偏移
+加快转动
+===画面===
+const u=ease(t,0,0.94), n=1+9*u, re=100, stiffness=500*(1+k);
+const hbar=1.054571817e-34, mass=1.66e-27, q=n*(n+1);
+const stretch=hbar*hbar*q/(stiffness*mass*1e-30)*1e12;
+const d=0.0023/(1+k), shift=4*d*n*n*n, wn=33.8*n-shift;
+const cx=157, cy=150, base=60, radius=base*(1+35*stretch/re), angle=-0.55+2*pi*(u+2*u*u);
+const dx=cos(angle), dy=sin(angle), bead=20;
+const gx=393, gy=65, sx=22.5, sy=18, px=gx+(n-1)*sx, py=gy+sy*shift;
+box(0,0,640,300,faint,1);
+line(321,30,321,270,faint,1,0.6);
+ring(cx,cy,base,faint,2,0.9);
+ring(cx,cy,radius,blue,1,0.48);
+for(let i=0;i<24;i++){
+const a=i*pi/12, tick=i%6==0?8:4;
+line(cx+(base-tick)*cos(a),cy+(base-tick)*sin(a),cx+base*cos(a),cy+base*sin(a),muted,1,0.8);
+}
+dash(cx-base*dx,cy-base*dy,cx+base*dx,cy+base*dy,muted,1,0.75);
+arc(cx,cy,radius,angle-0.86,angle-0.29,aqua,2,0.85);
+arrow(cx+radius*cos(angle-0.45),cy+radius*sin(angle-0.45),cx+radius*cos(angle-0.29),cy+radius*sin(angle-0.29),aqua,2,0.85);
+const end=radius-bead+3;
+for(let i=0;i<18;i++){
+const a=lerp(-end,end,i/18), b=lerp(-end,end,(i+1)/18);
+const za=i==0?0:(i%2==0?-6:6), zb=i==17?0:(i%2==0?6:-6);
+line(cx+a*dx-za*dy,cy+a*dy+za*dx,cx+b*dx-zb*dy,cy+b*dy+zb*dx,ink,2,0.9);
+}
+dot(cx,cy,3,muted);
+ring(cx+base*dx,cy+base*dy,bead,muted,1,0.65);
+ring(cx-base*dx,cy-base*dy,bead,muted,1,0.65);
+dot(cx+radius*dx,cy+radius*dy,bead,blue);
+dot(cx-radius*dx,cy-radius*dy,bead,blue);
+dot(cx+radius*dx-5,cy+radius*dy-6,6,ink,0.36);
+dot(cx-radius*dx-5,cy-radius*dy-6,6,ink,0.36);
+dot(cx+radius*dx,cy+radius*dy,2.5,gold);
+dot(cx-radius*dx,cy-radius*dy,2.5,gold);
+for(let i=0;i<4;i++){
+const yy=gy+45*i;
+line(382,yy,606,yy,faint,1,0.65);
+}
+arrow(382,239,382,45,muted,1.5);
+arrow(382,239,611,239,muted,1.5);
+mark(367,31,"Δν̃",ink);
+mark(603,263,"n",ink);
+dash(gx,gy,601,gy,muted,1.5,0.85);
+for(let i=0;i<54;i++){
+const a=1+i/6,b=a+1/6;
+line(gx+(a-1)*sx,gy+sy*4*d*a*a*a,gx+(b-1)*sx,gy+sy*4*d*b*b*b,blue,2,0.65);
+const c=min(b,n), prev=min(a,n);
+if(n>a){
+line(gx+(prev-1)*sx,gy+sy*4*d*prev*prev*prev,gx+(c-1)*sx,gy+sy*4*d*c*c*c,aqua,2.5,1);
+}
+}
+for(let i=0;i<10;i++){
+const j=i+1, xx=gx+i*sx, yy=gy+sy*4*d*j*j*j;
+line(xx,236,xx,242,muted,1,0.8);
+dot(xx,yy,2.7,j<=n?aqua:blue,j<=n?1:0.55);
+}
+dash(382,py,px,py,muted,1,0.7);
+dash(px,py,px,239,muted,1,0.7);
+line(px,gy,px,py,red,2,0.9);
+ring(px,gy,3.5,muted,1.5);
+dot(px,py,5,gold);
+meter("键伸长",stretch,3,"pm",blue);
+meter("谱线波数",wn,1,"cm⁻¹",blue);

@@ -1,0 +1,40 @@
+χ过了哪条线才失稳？
+增大接触代价
+示意天平左盘放两个正项之和的一半，N为20、φ为0.20时等于0.75。右盘的χ从0.70增到0.80，越过0.75就压低横梁。曲率等于左盘数值减右盘数值，再乘2，所以从0.10变到−0.10。
+===画面===
+const n = 20
+const p = 0.20
+const chi = lerp(0.70,0.80,t)
+const threshold = (1/(n*p)+1/(1-p))/2
+const curvature = 2*(threshold-chi)
+const angle = 4*(chi-threshold)
+const arm = 159
+const pivot = 142
+const dx = arm*cos(angle)
+const dy = arm*sin(angle)
+const lx = 320-dx
+const rx = 320+dx
+const ly = pivot-dy
+const ry = pivot+dy
+const leftPan = ly+64
+const rightPan = ry+64
+const rLeft = 27*sqrt(threshold/0.75)
+const rRight = 27*sqrt(chi/0.75)
+dash(103,pivot,537,pivot,muted,1.5,0.64)
+line(320,pivot,284,251,muted,3)
+line(320,pivot,356,251,muted,3)
+line(271,251,369,251,ink,3)
+line(lx,ly,rx,ry,ink,5)
+ring(320,pivot,6,ink,2)
+line(lx,ly,lx-46,leftPan,muted,1.5)
+line(lx,ly,lx+46,leftPan,muted,1.5)
+line(rx,ry,rx-46,rightPan,muted,1.5)
+line(rx,ry,rx+46,rightPan,muted,1.5)
+dot(lx,leftPan-rLeft,rLeft,blue,0.83)
+dot(rx,rightPan-rRight,rRight,chi>threshold ? red : gold,0.86)
+arc(lx,leftPan,46,0,pi,ink,2)
+arc(rx,rightPan,46,0,pi,ink,2)
+mark(lx,ly-24,"χc",blue)
+mark(rx,ry-24,"χ",chi>threshold ? red : ink)
+meter("接触代价",chi,3,"无量纲",blue)
+meter("归一化曲率",curvature,3,"无量纲",blue)

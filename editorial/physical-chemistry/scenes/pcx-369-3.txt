@@ -1,0 +1,28 @@
+底边变宽，面积怎么没变？
+增大换算倍数
+琥珀矩形的底边是c′，高是Λₘ′，灰虚线标出按整份计时的底边长度和高度。滑到末端，浓度读数翻倍，矩形高度减半。底边乘以高度始终等于电导率κ，所以矩形面积保持不变。
+===画面===
+const c=10*(1+t)
+const kap=0.100
+const lm=kap/c
+const x=92+20*c
+const y=245-15000*lm
+box(92,y,x-92,245-y,gold,0.21)
+dash(92,95,292,95,muted,1.5)
+dash(292,95,292,245,muted,1.5)
+dash(92,y,x,y,gold,1.5,0.8)
+arrow(92,245,573,245,muted,2)
+arrow(92,245,92,40,muted,2)
+for(let i=0;i<40;i++){
+const a=9+i*0.325
+const b=a+0.325
+line(92+20*a,245-15000*kap/a,92+20*b,245-15000*kap/b,blue,2.5)
+}
+line(92,245,x,245,gold,4)
+line(x,245,x,y,gold,4)
+dot(x,y,6,gold)
+mark(598,245,"c′",ink)
+mark(51,45,"Λₘ′",ink)
+mark(92+(x-92)/2,y+(245-y)/2,"κ",ink)
+meter("浓度",c,1,"mol/m³",blue)
+meter("摩尔电导率",lm,c===10?4:5,"S·m²/mol",gold)

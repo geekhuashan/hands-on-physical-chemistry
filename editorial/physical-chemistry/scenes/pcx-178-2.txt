@@ -1,0 +1,31 @@
+拆开一半为何是1.5倍？
+增加解离比例
+把每份投料平均摊到一个示意托盘里。蓝色整排代表式里的1，拆开后它仍照计。氯化钠每拆一份只多出一个，所以解离一半时，金色额外区只铺满半排，贡献0.5，合起来i就是1.5。
+===画面===
+const alpha = t
+const extra = (2-1)*alpha
+const factor = 1+extra
+const x0 = 98
+const width = 414
+const edge = x0+width*extra
+box(83,53,450,195,blue,0.06,15)
+frame(83,53,450,195,muted,2,0.75,15)
+box(x0,70,width,75,blue,0.18,4)
+frame(x0,70,width,75,blue,2,0.9,4)
+frame(x0,148,width,75,muted,1,0.55,4)
+if(extra>0){
+box(x0,149,width*extra,73,gold,0.42,2)
+}
+for(let i=0;i<12;i++){
+const x = x0+width*(i+0.5)/12
+const filled = clip(12*extra-i)
+ring(x,107,10,blue,2)
+ring(x,185,10,muted,1,0.35)
+dot(x,185,8,gold,filled)
+}
+line(edge,150,edge,221,gold,3)
+dash(305,227,305,243,muted,1)
+mark(563,106,"1",blue)
+mark(563,185,"+α",gold)
+meter("额外倍数",extra,2,"无量纲",gold)
+meter("粒子倍数",factor,2,"无量纲",blue)

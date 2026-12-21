@@ -1,0 +1,29 @@
+拆开一对，活度商怎么变？
+拆开离子对
+示意杯中，蓝色 a₊ 和青色 a₋ 各数一种游离离子，紫色 a₀ 数仍贴在一起的对。拆开比例从一半增到85％，分子里两项都变大，相乘后再除以变小的 a₀，Q 就从0.001增到约0.0096。
+===画面===
+const alpha = 0.5 + 0.35*t
+const a = 0.002*alpha
+const a0 = 0.002*(1-alpha)
+const q = a*a/a0
+box(49,69,507,160,aqua,0.09,14)
+line(49,69,556,69,aqua,2,0.55)
+line(49,49,49,214,muted,2)
+arc(64,214,15,pi/2,pi,muted,2)
+line(64,229,541,229,muted,2)
+arc(541,214,15,0,pi/2,muted,2)
+line(556,49,556,214,muted,2)
+for(let i=0;i<20;i++){
+const x = 72+24*i
+const opened = clip(20*alpha-i)
+const gap = ease(opened,0,1)
+oval(x,148,12,10,violet,0.24*(1-gap))
+ring(x,148,10,violet,1.5,0.8*(1-gap))
+dot(x-4*(1-gap),148-51*gap,4.6,blue)
+dot(x+4*(1-gap),148+51*gap,4.6,aqua)
+}
+mark(593,97,"a₊",blue)
+mark(593,148,"a₀",violet)
+mark(593,199,"a₋",aqua)
+meter("拆开比例",100*alpha,1,"%",gold)
+meter("活度商",q,4,"无量纲",blue)

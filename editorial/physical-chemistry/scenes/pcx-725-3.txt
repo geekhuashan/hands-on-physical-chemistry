@@ -1,0 +1,43 @@
+氯的两股通量会抵消吗？
+增强向右电场
+左浓右稀，蓝箭头表示向右的扩散通量。氯带负电，向右电场越强，红色迁移箭头越向左伸。滑块到一半时，两项大小均为每平方米每秒5微摩尔，方向相反，金色圆环表示净通量为零。
+===画面===
+const e = 10000*8.314*298/(96485*10)*t
+const diffusion = 5
+const migration = -10*t
+const net = diffusion + migration
+box(61,55,518,129,aqua,0.12,16)
+frame(61,55,518,129,muted,2,0.8,16)
+box(68,61,171,117,blue,0.07,10)
+dash(320,64,320,273,muted,1,0.55)
+for(let i=0;i<24;i++){
+const f = (i+0.5)/24
+const x = 82 + 475*(1.2-sqrt(1.44-0.8*f))/0.4
+const y = 122 + 43*sin(2.4*i)
+if(hypot(x-465,y-118)>28){
+if(hypot(x-106,y-157)>28){
+dot(x,y,3.3,blue,0.7)
+}
+}
+}
+mark(114,33,"Cl⁻",ink)
+mark(550,33,"E",ink)
+if(t>0){
+arrow(370,82,370+164*t,82,gold,3)
+}
+arrow(320,118,429,118,blue,4)
+mark(465,118,"J扩",blue)
+if(t>0){
+arrow(320,157,320+21.8*migration,157,red,4)
+}
+mark(106,157,"J迁",red)
+line(61,228,579,228,muted,1,0.45)
+dot(320,228,4,gold)
+if(net==0){
+ring(320,228,9,gold,2)
+}else{
+arrow(320,228,320+29*net,228,gold,4)
+}
+mark(320,261,"J",ink)
+meter("向右电场",e,1,"V/m",gold)
+meter("氯净通量",net,2,"µmol/(m²·s)",gold)

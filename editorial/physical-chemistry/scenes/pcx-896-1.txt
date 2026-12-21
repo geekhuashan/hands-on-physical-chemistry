@@ -1,0 +1,35 @@
+薄片切窄，斜率会怎样？
+切薄茶片
+示意取入射光强为1瓦每平方米。金色横线Δx是茶片厚度，红线ΔI是出口减入口的光强差。把厚度从1.5厘米缩到0.15厘米，蓝色短弦贴近紫色切线，ΔI除以Δx就趋近负的κcI。
+===画面===
+const a=0.15*log(10)
+const h=1.5-1.35*t
+const x0=175
+const x1=x0+125*h
+const i0=exp(-a)
+const i1=exp(-a*(1+h))
+const y0=245-190*i0
+const y1=245-190*i1
+const m=190*a*i0/125
+arrow(50,245,596,245,muted,2)
+arrow(50,245,50,31,muted,2)
+dash(50,y0,x0,y0,muted,1)
+dash(x0,y0,x0,245,muted,1)
+dash(x1,y1,x1,245,muted,1)
+for(let i=0;i<40;i++){
+const u=i/10
+const v=(i+1)/10
+line(50+125*u,245-190*exp(-a*u),50+125*v,245-190*exp(-a*v),ink,2)
+}
+line(103,y0-72*m,381,y0+206*m,violet,2)
+line(x0,y0,x1,y0,gold,3)
+line(x1,y0,x1,y1,red,3)
+line(x0,y0,x1,y1,blue,4)
+dot(x0,y0,4,ink)
+dot(x1,y1,4,blue)
+mark(33,40,"I",ink)
+mark(603,263,"x",ink)
+mark((x0+x1)/2,84,"Δx",gold)
+mark(x1+34,y1+25,"ΔI",red)
+meter("片厚",h,2,"cm",gold)
+meter("短弦斜率",(i1-i0)/h,3,"W/m²/cm",blue)

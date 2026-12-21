@@ -1,0 +1,28 @@
+电流没变，电荷怎么翻倍？
+延长通电时间
+灰框是导线的计数门，蓝带示意已经过门的电荷，每满一格就攒下十秒的电荷。I 稳在十安培，每格都是一百库仑。把运行时间从一百秒拖到两百秒，蓝带从十格长到二十格，Q 就从一千增到两千库仑。
+===画面===
+const s=100+100*t
+const q=10*s
+const end=151+q*0.22
+box(34,109,568,84,muted,0.12,22)
+frame(34,109,568,84,muted,2,22)
+line(51,124,589,124,faint,2)
+line(51,179,589,179,faint,2)
+arrow(55,151,123,151,blue,3)
+box(151,130,end-151,42,blue,0.62,3)
+line(end,130,end,172,gold,3)
+for(let i=0;i<20;i++){
+const x=151+22*(i+1)
+const filled=x<=end+0.000001
+line(x,134,x,168,filled?ink:faint,1,filled?0.35:0.8)
+}
+frame(139,99,12,104,muted,2,4)
+line(151,99,151,203,ink,2)
+line(151,218,151,230,muted,1)
+line(end,218,end,230,muted,1)
+line(151,224,end,224,muted,1)
+mark(89,75,"I",blue)
+mark((151+end)/2,252,"Q",blue)
+meter("运行时间",s,1,"秒",gold)
+meter("累计电荷",q,0,"库仑",blue)

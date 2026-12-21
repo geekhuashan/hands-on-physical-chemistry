@@ -1,0 +1,73 @@
+梳背吹暖后哪条散射线变亮？
+目标300 K
+目标330 K
+照住梳背|蓝光始终照住同一个点，金色光斑随测点升温加深，振动上一级的相对占据随之增加。|N_1/N_0=e^{-1439\,\mathrm{K}/T}
+分看两线|沿分光器看青色高频线和紫色低频线，把占据比乘上散射频率之比的四次方，就得到功率比。|R=(\nu_+/\nu_-)^4N_1/N_0
+反推温度|沿金点的横向虚线读功率比，用频率因子除以它再取自然对数，最后用台阶温标除以所得对数。|T=\frac{1439\,\mathrm K}{\ln(1.53/R)}
+示意假设梳背测点始终处于热平衡，激光波长为532纳米，位移为1000逆厘米，300开尔文时校正后的功率比约为百分之1.265。
+梳背测点
+功率比曲线
+吹暖梳背
+===画面===
+const u=ease(t,0,0.94), endT=k===0?300:330, temp=lerp(270,endT,u);
+const theta=1438.7769, shift=1000*532/10000000, factor=pow((1+shift)/(1-shift),4);
+const ratio=factor*exp(-theta/temp), startRatio=factor*exp(-theta/270);
+const gx=375, gy=244, span=220, scale=8250, px=gx+span*(temp-270)/60, py=gy-scale*ratio;
+const heat=(temp-270)/60, gain=ratio/startRatio, sy=152, sx=151;
+oval(151,260,112,8,faint,0.18);
+for(let i=0;i<13;i++){
+const x=46+16*i, length=72+7*sin(pi*i/12);
+box(x,168,9,length,blue,0.55,4);
+line(x+2,182,x+2,166+length,aqua,1,0.34);
+}
+box(35,135,229,44,blue,0.30,15);
+box(39,138,221,36,blue,0.27,12);
+frame(35,135,229,44,blue,2,0.94,15);
+line(50,174,248,174,aqua,1,0.38);
+line(51,141,248,141,ink,1,0.26);
+oval(sx,sy,17+20*heat,10+7*heat,gold,0.10+0.28*heat);
+oval(sx,sy,9+11*heat,6+4*heat,gold,0.19+0.40*heat);
+box(134,29,34,23,muted,0.28,5);
+frame(134,29,34,23,muted,1.5,0.9,5);
+box(143,48,16,6,blue,0.80,2);
+line(sx,55,sx,sy,blue,9,0.14);
+arrow(sx,55,sx,sy-7,blue,2.5,0.98);
+line(sx,sy,205,89,ink,2,0.66);
+oval(181,117,10,4,blue,0.25);
+line(174,111,187,122,blue,2,0.85);
+box(195,78,20,17,blue,0.22,3);
+frame(195,78,20,17,muted,1.2,0.95,3);
+line(198,93,212,80,muted,1,0.65);
+arrow(215,84,266,58,aqua,1.3+0.85*gain,0.24+0.27*gain);
+arrow(215,89,266,100,violet,3,0.91);
+ring(272,55,5,aqua,2,0.24+0.27*gain);
+ring(272,101,5,violet,2,0.91);
+dot(sx,sy,3,gold);
+for(let j=0;j<4;j++){
+const yy=gy-48*j;
+line(gx,yy,599,yy,faint,1,0.29);
+}
+for(let j=0;j<3;j++){
+const xx=gx+110*j;
+line(xx,56,xx,gy,faint,1,0.29);
+}
+arrow(gx,gy,610,gy,muted,1.5,0.95);
+arrow(gx,gy,gx,46,muted,1.5,0.95);
+mark(357,47,"R",ink);
+mark(608,265,"T",ink);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, ra=factor*exp(-theta/(270+60*a)), rb=factor*exp(-theta/(270+60*b));
+line(gx+span*a,gy-scale*ra,gx+span*b,gy-scale*rb,blue,2,0.46);
+}
+for(let i=0;i<60;i++){
+const a=u*i/60, b=u*(i+1)/60, ra=factor*exp(-theta/lerp(270,endT,a)), rb=factor*exp(-theta/lerp(270,endT,b));
+line(gx+span*(endT-270)*a/60,gy-scale*ra,gx+span*(endT-270)*b/60,gy-scale*rb,aqua,2.8,0.93);
+}
+dash(gx,py,px,py,gold,1.2,0.61);
+dash(px,py,px,gy,gold,1.2,0.61);
+ring(gx,gy-scale*startRatio,4,blue,1.5,0.95);
+dot(px,py,8,gold,0.19);
+dot(px,py,4,gold);
+const inferred=theta/log(factor/ratio);
+meter("测点温度",inferred,1,"K",blue);
+meter("功率比",ratio*100,3,"%",blue);

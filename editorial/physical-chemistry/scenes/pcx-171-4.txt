@@ -1,0 +1,32 @@
+两个一半怎么合成一个对数？
+升温十开尔文
+圆盘两色各半，对应两个0.5。右边从同一零位往下接两段箭头，每段都是2RT乘0.5再乘ln(0.5)。配比不动，升到310开尔文时两段一起伸长，合计约−3573焦耳。
+===画面===
+const temperature = 300 + 10 * t
+const contribution = 2 * 8.314 * temperature * 0.5 * log(0.5)
+const step = -contribution * 0.048
+const start = 51
+const middle = start + step
+const end = middle + step
+const axis = 469
+dot(205,146,79,aqua,0.20)
+for(let i=0;i<40;i++){
+const offset = -78 + (i + 0.5) * 156 / 40
+const half = sqrt(79 * 79 - offset * offset)
+line(205 - half,146 + offset,205,146 + offset,blue,4,0.33)
+}
+arc(205,146,79,pi / 2,3 * pi / 2,blue,2.5)
+arc(205,146,79,-pi / 2,pi / 2,aqua,2.5)
+line(205,67,205,225,ink,1.4,0.65)
+line(147,105,99,71,blue,1.5)
+line(262,103,304,70,aqua,1.5)
+mark(78,56,"½",blue)
+mark(325,56,"½",aqua)
+dash(370,start,axis + 34,start,muted,1.5)
+mark(528,start,"0",muted)
+arrow(axis,start,axis,middle,blue,5)
+arrow(axis,middle,axis,end,aqua,5)
+dash(axis + 7,end,axis + 53,end,muted,1.5)
+mark(549,end,"G",ink)
+meter("温度",temperature,1,"K",gold)
+meter("混合自由能",2 * contribution,0,"J",blue)

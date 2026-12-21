@@ -1,0 +1,29 @@
+开平方后比的是哪两截？
+升高分压
+蓝边长代表θ，青边长代表1−θ，两块正方形的面积比就是Kp。开平方把面积比换成边长比，边长只能取非负值。按文中的假设K，分压从1万帕到4万帕，面积比从1到4，蓝边也从和青边一样长变成它的两倍。
+===画面===
+const p = 10000+30000*t
+const kp = 0.0001*p
+const x = sqrt(kp)
+const theta = x/(1+x)
+const a = 252*theta
+const b = 252*(1-theta)
+const mid = 320
+const y = 212
+box(mid-a,y-a,a,a,blue,0.24)
+box(mid,y-b,b,b,aqua,0.29)
+frame(mid-a,y-a,a,a,blue,2)
+frame(mid,y-b,b,b,aqua,2)
+line(mid-a,y+16,mid,y+16,blue,3)
+line(mid-a,y+10,mid-a,y+22,blue,2)
+line(mid,y+10,mid,y+22,muted,2)
+line(mid,y+16,mid+b,y+16,aqua,3)
+line(mid+b,y+10,mid+b,y+22,aqua,2)
+line(mid-a,y-a,mid,y,blue,1,0.3)
+line(mid,y,mid+b,y-b,aqua,1,0.3)
+mark(mid-a/2-15,y-a/2+16,"θ²",blue)
+mark(mid+b/2+10,y-b/2+12,"v²",aqua)
+mark(mid-a/2,261,"θ",blue)
+mark(mid+b/2,261,"1−θ",aqua)
+meter("面积比",kp,2,"1",gold)
+meter("边长比",x,2,"1",blue)

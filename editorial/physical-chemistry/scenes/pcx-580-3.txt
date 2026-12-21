@@ -1,0 +1,34 @@
+两条长串扣上会少几条？
+合拢两条珠串
+下方灰线标出能独立拎起的珠串。中间两个金色端扣相碰并接合时，接头数 Nᵦ 从四个增到五个，灰线合为一段，独立分子数 N 从两条减到一条。六颗珠子全都保留。
+===画面===
+const joined = t>=0.85 ? 1 : 0
+const shift = 61*ease(t,0,0.85)
+const left = 93+shift
+const right = 407-shift
+line(left-26,134,left+159,134,blue,5)
+line(right-19,134,right+166,134,blue,5)
+for(let i=0;i<6;i++){
+const x = i<3 ? left+70*i : right+70*(i-3)
+oval(x,138,20,21,muted,0.17)
+oval(x,134,20,21,blue)
+oval(x-6,127,8,4,aqua,0.8)
+}
+ring(left-26,134,5,gold,3)
+ring(right+166,134,5,gold,3)
+if(joined==0){
+ring(left+159,134,5,gold,3)
+ring(right-19,134,5,gold,3)
+line(left-26,194,left+159,194,muted,2)
+line(right-19,194,right+166,194,muted,2)
+line(left+159,186,left+159,194,muted,2)
+line(right-19,186,right-19,194,muted,2)
+}else{
+box(311,129,18,10,blue,1,3)
+line(left-26,194,right+166,194,muted,2)
+}
+line(left-26,186,left-26,194,muted,2)
+line(right+166,186,right+166,194,muted,2)
+mark(320,230,"N",ink)
+meter("独立分子",2-joined,0,"条",muted)
+meter("接头数",4+joined,0,"个",blue)

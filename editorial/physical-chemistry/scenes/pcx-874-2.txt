@@ -1,0 +1,36 @@
+左格朝反向，怎么也加正值？
+降低温度
+磁场取1特斯拉，蓝箭等长反向。左格负投影乘负权重修正，右格正乘正，两支金箭都朝正向，长度放大250倍。中央格贡献为零，降到240开尔文时，三格平均约为0.0075个玻尔磁子。
+===画面===
+const temp=300-60*t
+const field=1
+const muB=9.274*pow(10,-24)
+const kB=1.381*pow(10,-23)
+const g=2
+const bias=g*muB*field/(kB*temp)
+const mean=2*g*bias/3
+const base=42
+const extra=250*bias*base
+const left=131
+const middle=320
+const right=509
+for(let i=0;i<3;i++){
+const x=131+189*i
+box(x-82,64,164,169,faint,0.32,15)
+frame(x-82,64,164,169,muted,1,0.55,15)
+dash(x-67,146,x+67,146,muted,1,0.55)
+dash(x,87,x,212,muted,1,0.55)
+}
+arrow(left,111,left-base,111,blue,4)
+arrow(right,111,right+base,111,blue,4)
+dot(middle,111,4,blue)
+arrow(left,181,left+extra,181,gold,4)
+arrow(right,181,right+extra,181,gold,4)
+dot(middle,181,4,gold)
+mark(left,42,"−",ink)
+mark(middle,42,"0",ink)
+mark(right,42,"+",ink)
+arrow(475,256,558,256,muted,2)
+mark(581,256,"z",ink)
+meter("温度",temp,0,"K",blue)
+meter("平均磁矩",mean,4,"μB",gold)

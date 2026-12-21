@@ -1,0 +1,36 @@
+负的四十二焦耳从哪儿看出？
+扩大散热缺口
+整块长方形的面积代表轴功，金色部分代表水停稳后增加的能量，右边红框的面积代表散热量。拖到末端，用水增加的约84焦耳减去约126焦耳的轴功，得到的净热量为负42焦耳，表示热量净流出。
+===画面===
+const W=0.10*400*pi;
+const loss=42*t;
+const retained=W-loss;
+const left=100;
+const top=95;
+const width=420;
+const height=120;
+const cut=left+width*retained/W;
+frame(left,top,width,height,muted,2);
+box(left,top,cut-left,height,gold,0.35);
+if(loss>0){
+box(cut,top,520-cut,height,red,0.10);
+frame(cut,top,520-cut,height,red,2);
+}
+for(let i=1;i<12;i++){
+line(left+35*i,top,left+35*i,top+height,faint,1);
+}
+for(let i=1;i<4;i++){
+line(left,top+30*i,520,top+30*i,faint,1);
+}
+line(cut,top,cut,top+height,gold,3);
+line(left,78,520,78,ink,2);
+line(left,72,left,84,ink,2);
+line(520,72,520,84,ink,2);
+if(loss>0){
+arrow(520,155,540+loss*0.6,155,red,3);
+mark(557,123,"Q",red);
+}
+mark(310,52,"W",ink);
+mark((left+cut)/2,245,"CΔT",gold);
+meter("水留下",retained,0,"J",gold);
+meter("相减得热量",retained-W,0,"J",red);

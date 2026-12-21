@@ -1,0 +1,29 @@
+为什么平均链长会变成十倍？
+继续扣合
+虚线框里的百个位置对应 p＝0.90 时的一百条串，每个金格代表一条仍独立的串。到 p＝0.99 时只剩左边十格。同样一千颗珠子，先分给一百条，再分给十条，后一次的均长就是先前的十倍。
+===画面===
+const remaining = 100-floor(90*t+0.000000001)
+const left = 118
+const top = 54
+dash(left-10,top-10,left+390,top-10,muted,1)
+dash(left-10,top+193,left+390,top+193,muted,1)
+dash(left-10,top-10,left-10,top+193,muted,1)
+dash(left+390,top-10,left+390,top+193,muted,1)
+for(let i=0;i<100;i++){
+const col = floor(i/10)
+const row = i-10*col
+const x = left+39*col
+const y = top+19*row
+if(i<remaining){
+box(x,y,28,12,gold,0.24,6)
+line(x+5,y+6,x+23,y+6,gold,3)
+ring(x+4,y+6,2,gold,1)
+ring(x+24,y+6,2,gold,1)
+}else{
+frame(x,y,28,12,faint,1,0.85,6)
+}
+}
+mark(550,144,"N",ink)
+line(519,144,532,144,muted,1)
+meter("剩余串数",remaining,0,"条",gold)
+meter("均长倍数",100/remaining,2,"",blue)

@@ -1,0 +1,26 @@
+ζ变大，云为什么缩小？
+收紧电子云
+从核到金尺末端的距离就是a₀/ζ。指数里的ζr/a₀在尺端总等于1，所以那里轨道振幅总是核处的约37%。把ζ从1.25拖到2，金尺缩到原来的五分之八，蓝色密度也更集中。
+===画面===
+const z=lerp(1.25,2,t)
+const a=74
+const l=a/z
+const cx=296
+const cy=145
+const peak=0.86*pow(z/2,3)
+for(let i=0;i<30;i++){
+const u=(30-i)*0.07
+const outer=i==0?0:peak*exp(-2*(u+0.07))
+const inner=peak*exp(-2*u)
+const opacity=(inner-outer)/(1-outer)
+oval(cx,cy,u*l,u*l,blue,opacity)
+}
+line(cx,cy,cx+a+37,cy,muted,1,0.5)
+dash(cx+a,cy-15,cx+a,cy+63,muted,1)
+line(cx,cy,cx+l,cy,gold,4)
+line(cx+l,cy-7,cx+l,cy+7,gold,2)
+dot(cx,cy,6,ink)
+mark(cx+l,cy-23,"r",ink)
+mark(cx+a,cy+81,"a₀",muted)
+meter("收紧参数",z,2,"",blue)
+meter("金尺长度",0.0529/z,4,"nm",gold)

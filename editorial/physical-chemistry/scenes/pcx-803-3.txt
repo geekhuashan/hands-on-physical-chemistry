@@ -1,0 +1,39 @@
+缝薄一半，拉力为何翻倍？
+调薄油缝
+青绿油带越薄，同样的速度差U就摊在越短的h上。缝从0.20毫米减到0.10毫米，每平方米的拖力τ就翻倍。蓝板接触面积A始终相同，整片板受到的红色左向拖力也翻倍，金色右拉力F从0.050牛顿升到0.10牛顿。
+===画面===
+const h=lerp(0.00020,0.00010,t);
+const eta=0.10;
+const A=0.0010;
+const U=0.10;
+const tau=eta*U/h;
+const F=A*tau;
+const gap=100*h/0.00020;
+const y=230-gap;
+const pull=130*F/0.10;
+box(112,y,351,gap,aqua,0.16);
+line(112,y,112,230,aqua,2);
+line(463,y,463,230,aqua,2);
+box(112,230,351,17,muted,0.20,2);
+frame(112,230,351,17,muted,2,1,2);
+box(112,y-12,351,12,blue,0.20);
+frame(112,y-12,351,12,blue,2);
+line(112,y-12,171,y-43,blue,2);
+line(171,y-43,522,y-43,blue,2);
+line(522,y-43,463,y-12,blue,2);
+for(let i=1;i<6;i++){
+const x=112+351*i/6;
+line(x,y-12,x+59,y-43,blue,1,0.38);
+}
+arrow(279,y-5,279-pull,y-5,red,4);
+line(463,y-6,474,y-6,muted,2);
+arrow(474,y-6,474+pull,y-6,gold,4);
+line(91,y,91,230,muted,2);
+line(84,y,98,y,muted,2);
+line(84,230,98,230,muted,2);
+mark(69,(y+230)/2,"h",ink);
+mark(327,y-57,"A",blue);
+mark(198,y+20,"Aτ",red);
+mark(473+pull/2,y+20,"F",gold);
+meter("油膜厚度",h*1000,3,"mm",aqua);
+meter("所需拉力",F,t==1?2:3,"N",gold);

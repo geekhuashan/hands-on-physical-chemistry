@@ -1,0 +1,36 @@
+时间片缩窄后，斜率怎么看？
+缩窄时间片
+蓝线是上态存量，金色斜线连起时间片两端，紫线是起点切线。红段表示用起点斜率估算净增量时多算的部分。时间片从25毫秒缩到2毫秒，平均净增速率逐渐接近起点的瞬时变化率。
+===画面===
+const h=lerp(0.025,0.002,t);
+const a=0.02;
+const n=20*(1-exp(-60*a));
+const b=20*(1-exp(-60*(a+h)));
+const slope=1200*exp(-60*a);
+const xa=75+5500*a;
+const xb=75+5500*(a+h);
+const ya=250-9*n;
+const yb=250-9*b;
+const yt=250-9*(n+slope*h);
+dash(75,70,575,70,faint,1);
+line(75,250,580,250,muted,2);
+line(75,250,75,40,muted,2);
+mark(585,273,"t",ink);
+mark(46,40,"Nᵤ",ink);
+for(let i=0;i<80;i++){
+const u=0.09*i/80;
+const v=0.09*(i+1)/80;
+line(75+5500*u,250-180*(1-exp(-60*u)),75+5500*v,250-180*(1-exp(-60*v)),blue,3);
+}
+dash(xa,ya,xa,250,muted,1);
+dash(xb,ya,xb,250,muted,1);
+line(xa,ya,xb,ya,gold,4);
+line(xb,ya,xb,yb,gold,4);
+line(xa,ya,xb,yb,gold,2);
+line(xa-35,ya+315*slope/5500,xb+30,yt-270*slope/5500,violet,2);
+line(xb,yb,xb,yt,red,3);
+dot(xa,ya,5,gold);
+mark((xa+xb)/2,273,"Δt",ink);
+mark(xb+42,(ya+yb)/2+5,"ΔNᵤ",ink);
+meter("平均净增速率",(b-n)/h,1,"个/s",blue);
+meter("时间片",1000*h,1,"ms",gold);

@@ -1,0 +1,32 @@
+为什么过同样久又只剩一半？
+推进经过时间
+拖动滑块推进时间。紫线从零线到任一金点的半段表示偏差大小。每过约六点九三秒，两侧偏差大小都减半，从二到一再到零点五。下方金点的偏差始终为负。
+===画面===
+const half = log(2) / 0.10
+const seconds = 2 * half * t
+const deviation = 2 * exp(-0.10 * seconds)
+const x = 88 + 487 * t
+const offset = 44 * deviation
+arrow(76,149,612,149,muted,2)
+arrow(88,266,88,36,muted,2)
+dash(91,105,575,105,faint,1)
+dash(91,193,575,193,faint,1)
+dash(331.5,58,331.5,241,muted,1,0.42)
+dash(575,58,575,241,muted,1,0.42)
+for(let i=0;i<80;i++){
+const x1 = 88 + 487 * i / 80
+const x2 = 88 + 487 * (i+1) / 80
+const d1 = 88 * exp(-0.10 * 2 * half * i / 80)
+const d2 = 88 * exp(-0.10 * 2 * half * (i+1) / 80)
+line(x1,149-d1,x2,149-d2,blue,3)
+line(x1,149+d1,x2,149+d2,aqua,3)
+}
+line(x,149-offset,x,149+offset,violet,3,0.8)
+dot(x,149,3,muted)
+dot(x,149-offset,5,gold)
+dot(x,149+offset,5,gold)
+mark(51,47,"Δc",ink)
+mark(609,177,"t",ink)
+mark(62,149,"0",muted)
+meter("经过时间",seconds,2,"s",muted)
+meter("偏差大小",deviation,2,"mmol/L",violet)

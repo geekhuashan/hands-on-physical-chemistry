@@ -1,0 +1,37 @@
+同等时间，后段少吸多少？
+推后计时起点
+上方两段各走25秒，下方对应取ln再除以β后的θ。拖到末端，两段从25秒和50秒起步，括号里都加2，但后一次是从5加到7，相对增幅更小，紫段只增加约0.084。
+===画面===
+const start = 25*t
+const middle = start+25
+const finish = middle+25
+const first = log(1+0.020*4*start)/4
+const second = log(1+0.020*4*middle)/4
+const third = log(1+0.020*4*finish)/4
+const x0 = 86
+const span = 465
+const a1 = x0+span*start/75
+const a2 = x0+span*middle/75
+const a3 = x0+span*finish/75
+const b1 = x0+span*first/(log(7)/4)
+const b2 = x0+span*second/(log(7)/4)
+const b3 = x0+span*third/(log(7)/4)
+line(x0,87,560,87,muted,2)
+line(x0,217,560,217,muted,2)
+dash(a1,96,b1,208,muted,1.5)
+dash(a2,96,b2,208,muted,1.5)
+dash(a3,96,b3,208,muted,1.5)
+line(a1,87,a2,87,gold,8)
+line(a2,87,a3,87,violet,8)
+line(b1,217,b2,217,gold,8)
+line(b2,217,b3,217,violet,8)
+for(let i=0;i<3;i++){
+const upper = i==0?a1:i==1?a2:a3
+const lower = i==0?b1:i==1?b2:b3
+line(upper,75,upper,99,ink,2)
+line(lower,205,lower,229,ink,2)
+}
+mark(584,87,"t",ink)
+mark(584,217,"θ",ink)
+meter("前段增量",second-first,3,"",gold)
+meter("后段增量",third-second,3,"",violet)

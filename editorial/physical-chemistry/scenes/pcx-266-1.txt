@@ -1,0 +1,28 @@
+A少掉的量去哪了？
+推进反应
+长槽代表总量两摩尔，蓝段是A，青段是B。隔线左移时，青段接过蓝段让出的同一截。进度变化Δξ达到0.40摩尔时，A减少0.40摩尔，B增加0.40摩尔，两者的变化等大、符号相反。
+===画面===
+const xi=0.4*t
+const nA=1-xi
+const nB=1+xi
+const w=240*nA
+const x=80+w
+box(80,108,w,76,blue,0.22)
+box(x,108,480-w,76,aqua,0.26)
+for(let i=1;i<12;i++){
+const gx=80+40*i
+line(gx,110,gx,182,muted,1,0.25)
+}
+frame(80,108,480,76,ink,2)
+line(x,108,x,184,gold,4)
+dash(320,88,320,105,muted,1)
+dash(320,187,320,219,muted,1)
+line(x,187,x,219,gold,1)
+if(x<316){
+arrow(320,214,x,214,gold,2)
+}
+mark(80+w/2,79,"A",blue)
+mark(x+(480-w)/2,79,"B",aqua)
+mark((x+320)/2,244,"Δξ",ink)
+meter("A的减量",xi,2,"mol",blue)
+meter("B的增量",xi,2,"mol",aqua)

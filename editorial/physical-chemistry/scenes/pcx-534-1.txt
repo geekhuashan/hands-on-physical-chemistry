@@ -1,0 +1,31 @@
+为什么醋酸少掉两份？
+增大这次量变
+拖动滑块，两枚蓝点各向中间移动一格，合起来表示醋酸减少两份。青点向右移动同样一格，表示二氧化碳增加一份。这一格代表进度增量 dξ，乘上带符号的 νᵢ 就得到对应的 dnᵢ。
+===画面===
+const dxi=0.0010+0.0010*t
+const d=62+62*t
+const left=110+d
+const out=380+d
+box(288,79,52,151,faint,0.65,12)
+frame(288,79,52,151,muted,1.5,0.65,12)
+dash(110,112,264,112,blue,1.5,0.36)
+dash(110,196,264,196,blue,1.5,0.36)
+dash(380,154,550,154,aqua,1.5,0.36)
+ring(110,112,13,blue,2,0.42)
+ring(110,196,13,blue,2,0.42)
+ring(380,154,13,aqua,2,0.48)
+arrow(127,112,left-16,112,blue,2.5)
+arrow(127,196,left-16,196,blue,2.5)
+arrow(397,154,out-16,154,aqua,2.5)
+dot(left,112,13,blue)
+dot(left,196,13,blue)
+dot(out,154,13,aqua)
+line(380,208,out,208,gold,2)
+line(380,201,380,215,gold,2)
+line(out,201,out,215,gold,2)
+mark((380+out)/2,239,"dξ",gold)
+mark(110,54,"−2",blue)
+mark(380,98,"+1",aqua)
+mark(567,154,"CO₂",aqua)
+meter("醋酸量变",-2*dxi,4,"mol",blue)
+meter("产气量变",dxi,4,"mol",aqua)

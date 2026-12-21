@@ -1,0 +1,36 @@
+点没动，振幅怎么变了？
+转动取分量轴
+蓝点在旧轴上的振幅是3和4。两根金轴一起转，虚线把固定的蓝点投到新轴上，带符号的投影就是ψ₁和ψ₂。转到45度，两项分别是3与4的和、4与3的差，再各除以√2。
+===画面===
+const a=pi*t/4
+const c=cos(a)
+const s=sin(a)
+const p=3*c+4*s
+const q=4*c-3*s
+const x=298
+const y=209
+const d=27
+const px=x+3*d
+const py=y-4*d
+const ux=x+d*p*c
+const uy=y-d*p*s
+const vx=x-d*q*s
+const vy=y-d*q*c
+line(105,y,529,y,muted,1)
+line(x,267,x,30,muted,1)
+dash(px,y,px,py,faint,1)
+dash(x,py,px,py,faint,1)
+line(x-79*c,y+79*s,x+178*c,y-178*s,gold,2)
+line(x+55*s,y+55*c,x-148*s,y-148*c,gold,2)
+dash(px,py,ux,uy,violet,2)
+dash(px,py,vx,vy,blue,2)
+arrow(x,y,ux,uy,blue,4)
+arrow(x,y,vx,vy,violet,4)
+line(x,y,px,py,ink,2)
+dot(px,py,6,blue)
+mark(550,y,"φ₁",muted)
+mark(x+32,26,"φ₂",muted)
+mark(x+199*c,y-199*s,"ψ₁",blue)
+mark(x-172*s,y-172*c,"ψ₂",violet)
+meter("第一新振幅",p,2,"nm⁻³ᐟ²",blue)
+meter("第二新振幅",q,2,"nm⁻³ᐟ²",violet)

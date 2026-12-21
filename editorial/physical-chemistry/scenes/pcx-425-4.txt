@@ -1,0 +1,38 @@
+为什么斜率差要除以10？
+压低中点电压
+金点下移0.1毫伏后，蓝、青两段分别升0.9和1.1毫伏。假设是二次曲线，每段弦都平行于本段中点的紫色切线。两处斜率相差20微伏每开尔文，沿横轴隔10开尔文，除以10就得到Eₜₜ。
+===画面===
+const ax=92
+const ay=235
+const mid=312
+const last=532
+const lowRise=90-9*t
+const highRise=90+9*t
+const my=ay-lowRise
+const end=ay-180
+const leftY=ay-45+6.75*t
+const rightY=ay-135+6.75*t
+arrow(ax,ay,569,ay,muted,2)
+arrow(ax,ay,ax,37,muted,2)
+mark(592,235,"T",muted)
+mark(65,44,"E",muted)
+dash(ax,ay,last,end,muted,1)
+dash(202,leftY,202,ay,muted,1)
+dash(422,rightY,422,ay,muted,1)
+for(let i=0;i<40;i++){
+const u=i/2
+const v=u+0.5
+line(ax+22*u,ay-9*u-0.09*t*u*(u-20),ax+22*v,ay-9*v-0.09*t*v*(v-20),ink,2)
+}
+line(ax,ay,mid,my,blue,2)
+line(mid,my,last,end,aqua,2)
+line(152,leftY+50*lowRise/220,252,leftY-50*lowRise/220,violet,3)
+line(372,rightY+50*highRise/220,472,rightY-50*highRise/220,violet,3)
+dot(ax,ay,4,ink)
+dot(last,end,4,ink)
+dot(mid,ay-90,3,muted)
+dot(mid,my,5,gold)
+mark(202,261,"295",violet)
+mark(422,261,"305",violet)
+meter("低段斜率",100-10*t,1,"µV/K",blue)
+meter("高段斜率",100+10*t,1,"µV/K",aqua)

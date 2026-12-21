@@ -1,0 +1,34 @@
+负号怎样让造液面更省力？
+升高化学势
+从九成满处迈一小步，近似用起点的表面过剩量Γ。蓝箭头表示液面对右边框原有的拉力，反向红箭头表示拉力的减量。化学势升得越多，张力降得越多，每平方米新液面所需的可逆功也就越少。
+===画面===
+const dmu=5+20*t;
+const excess=0.0000027;
+const decrease=excess*dmu;
+const shift=20+80*t;
+line(95,120,455,120,faint,2);
+line(95,120,145,195,muted,3);
+line(145,195,505,195,muted,3);
+line(455,120,505,195,ink,5);
+dash(485,120,535,195,muted,2);
+dash(455,120,485,120,muted,2);
+dash(505,195,535,195,muted,2);
+for(let i=0;i<9;i++){
+const x=158+31*i;
+const y=138+8*sin(i*2.1);
+ring(x,y,7,blue,2);
+}
+for(let i=0;i<7;i++){
+const x=169+43*i;
+const y=225+8*cos(i*2);
+dot(x,y,3,aqua,0.65);
+}
+arrow(480,158,350,158,blue,4);
+arrow(480,158,480+shift,158,red,4);
+arrow(511,99,541,99,muted,2);
+mark(389,88,"γ",blue);
+mark(557,120,"dγ",red);
+mark(520,229,"dA",muted);
+mark(103,241,"dμ",aqua);
+meter("化学势增量",dmu,0,"焦耳每摩尔",aqua);
+meter("张力变化",-decrease*1000,4,"毫牛每米",red);

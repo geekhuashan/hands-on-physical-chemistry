@@ -1,0 +1,75 @@
+搅棒转快一倍，胶会爬高几倍？
+2 弧度/秒
+4 弧度/秒
+原地转棒|拖动滑条让搅棒原地加速，贴棒的胶绕得快，离棒越远的胶每秒转过的角度越小。|\dot\gamma=2\Omega a^2/r^2
+薄圈叠加|剪切越快，胶沿圆周的拉力越强。右图每条细竖带的面积表示一薄圈贡献的压差。|N_1=\Psi_1\dot\gamma^2
+液面抬升|把右图蓝色面积加起来，再除以每米液柱的压差，就得到左图棒边金线抬升的高度。|\Delta h=\frac{\Psi_1\Omega^2}{\rho g}
+假设低速且忽略惯性和毛细对抬升的影响，每秒转两弧度时棒边升高约零点四一毫米，画面把高度差放大示意。
+透明杯与搅棒
+薄圈压差贡献
+加快搅棒转速
+===画面===
+const u=ease(t,0,0.93), omega=(2+2*k)*u, dp=omega*omega, h=1000*dp/9800;
+const cx=157, a=19, level=173, lift=40*h, phase=omega*8*t;
+const gx=391, gy=243, span=197, scale=177/16, scan=ease(t,0.31,0.96);
+const q=1+3*scan, px=gx+span*scan, py=gy-scale*dp/pow(q,5);
+box(20,18,274,264,faint,0.11,17);
+box(348,18,272,264,faint,0.11,17);
+line(321,42,321,258,faint,1,0.55);
+box(43,101,228,160,blue,0.07,17);
+oval(cx,104,114,17,blue,0.1);
+arc(cx,104,113,pi,2*pi,faint,1,0);
+line(43,104,43,243,muted,2,0.85);
+line(271,104,271,243,muted,2,0.85);
+box(46,level,222,86,blue,0.22,11);
+oval(cx,level,111,11,blue,0.17);
+arc(60,243,17,0.5*pi,pi,muted,2,0.85);
+arc(254,243,17,0,0.5*pi,muted,2,0.85);
+line(60,260,254,260,muted,2,0.85);
+for(let i=0;i<6;i++){
+const yy=126+i*18, tick=i-2*floor(i/2)==0?11:6;
+line(48,yy,48+tick,yy,muted,1,0.66);
+}
+for(let i=0;i<40;i++){
+const d=i*92/40, e=(i+1)*92/40, r=1+d/a, s=1+e/a;
+const b=level-6/pow(r,5), c=level-6/pow(s,5), y=b-lift/pow(r,4), z=c-lift/pow(s,4);
+box(cx+a+d,y,92/40+0.4,level-y,blue,0.39);
+box(cx-a-e,y,92/40+0.4,level-y,blue,0.39);
+line(cx+a+d,y,cx+a+e,z,aqua,2);
+line(cx-a-d,y,cx-a-e,z,aqua,2);
+line(cx+a+d,b,cx+a+e,c,muted,1,0.48);
+line(cx-a-d,b,cx-a-e,c,muted,1,0.48);
+}
+box(cx-a,53,2*a,179,muted,1,7);
+box(cx-a+3,56,9,173,ink,0.22,4);
+oval(cx,53,a,7,ink,0.81);
+oval(cx,52,a-3,5,muted);
+for(let i=0;i<3;i++){
+const ang=phase+i*2*pi/3, sx=cx+14*cos(ang);
+dot(sx,52+3*sin(ang),2.2,gold);
+line(sx,65,sx,91,ink,2,sin(ang)>0?0.48:0.08);
+}
+dash(cx+a,level-6,224,level-6,muted,1,0.8);
+dash(cx+a,level-6-lift,224,level-6-lift,gold,1,0.42);
+line(222,level-6,222,level-6-lift,gold,2);
+dot(cx-a,level-6-lift,3,gold);
+dot(cx+a,level-6-lift,3,gold);
+for(let i=0;i<4;i++){
+const yy=gy-i*44;
+line(gx,yy,595,yy,faint,1,0.68);
+}
+arrow(gx,gy,607,gy,muted,1.7);
+arrow(gx,gy,gx,48,muted,1.7);
+for(let i=0;i<80;i++){
+const f=i/80, g=(i+1)/80, x=gx+span*f, y=gy-scale*dp/pow(1+3*f,5), z=gy-scale*dp/pow(1+3*g,5);
+box(x,y,span/80+0.35,gy-y+0.01,blue,0.3);
+line(x,y,x+span/80,z,aqua,2);
+}
+dash(gx,py,px,py,muted,1,0.65);
+box(px-2,py,4,gy-py+0.01,gold,0.58);
+dot(px,py,4,gold);
+mark(370,57,"f",ink);
+mark(391,263,"a",ink);
+mark(607,263,"r",ink);
+meter("棒边升高",h,3,"mm",gold);
+meter("累计压差",dp,2,"Pa",blue);

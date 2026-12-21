@@ -1,0 +1,70 @@
+占位更少的糖能先产出更多吗？
+甲浓度2mM
+甲浓度4mM
+杯中加酶|看杯里每个凹口代表一个酶位点，甲乙按各自浓度与米氏常数的比值分配占位份数。|w_i=c_i/K_i
+共用位点|把空位的一份也加进总份数，蓝绿占位各除以这个总数，再乘总酶浓度和各自的周转常数。|v_i=k_i c_{E,T}\frac{w_i}{1+w_A+w_B}
+沿线读数|沿两条线的金色点读同一时刻的产物浓度，用各自的增量除以经过时间，再比较两条线的斜率。|v_i=\Delta c_{P_i}/\Delta t
+假设甲乙均可在同一位点转化且底物消耗很少，二十个位点为比例示意，甲浓度加倍时首秒约生成每升四点八微摩尔甲产物。
+杯内酶位点
+产物浓度
+推进反应
+===画面===
+const u=ease(t,0,0.9), wA=k===0?1:2, wB=2, total=1+wA+wB;
+const rateA=12*wA/total, rateB=3*wB/total, countA=20*wA/total, countB=20*wB/total;
+const pA=rateA*u, pB=rateB*u, originX=380, originY=248, span=218, scale=38;
+box(42,75,229,184,blue,0.08,21);
+box(44,103,225,155,aqua,0.09,19);
+oval(156,104,111,10,aqua,0.12);
+line(46,104,267,104,aqua,1,0.55);
+frame(42,75,229,184,muted,2,21);
+frame(35,70,243,13,ink,2,0.8,6);
+line(50,84,50,232,ink,1,0.18);
+for(let i=0;i<6;i++){
+const yy=116+23*i, tick=i%2===0?13:8;
+line(265-tick,yy,265,yy,muted,1,0.65);
+}
+for(let i=0;i<6;i++){
+const xx=74+i*33, yy=45+5*sin(i*2+u*5);
+dot(xx,yy,3,i<2+k?blue:aqua,0.78);
+}
+arrow(155,54,155,66,muted,1.5,0.75);
+for(let i=0;i<20;i++){
+const xx=69+42*(i%5), yy=132+33*floor(i/5), isA=i<countA, occupied=i<countA+countB;
+const hue=isA?blue:aqua;
+oval(xx,yy+5,13,10,muted,0.15);
+arc(xx,yy,10,0.12,pi-0.12,muted,2,0.85);
+if(occupied){
+dot(xx,yy,5,hue,0.95);
+const cycles=u*(isA?12:3)+i*0.37, phase=cycles-floor(cycles);
+const release=ease(phase,0.16,0.88), glow=ease(phase,0.16,0.30)*(1-ease(phase,0.72,0.92))*ease(u,0,0.08);
+dot(xx-5*release,yy-17*release,2.4,hue,glow);
+dot(xx+5*release,yy-13*release,2,hue,glow);
+}
+}
+for(let i=0;i<5;i++){
+const yy=originY-(i+1)*scale;
+line(originX,yy,604,yy,faint,1,0.30);
+}
+for(let i=0;i<4;i++){
+const xx=originX+(i+1)*span/4;
+line(xx,58,xx,originY,faint,1,0.24);
+}
+arrow(originX,originY,615,originY,muted,1.5);
+arrow(originX,originY,originX,38,muted,1.5);
+mark(356,49,"P",ink);
+mark(613,270,"τ",ink);
+const nowX=originX+span*u, nowA=originY-scale*pA, nowB=originY-scale*pB;
+line(originX,originY,originX+span,originY-scale*rateA,blue,1.5,0.30);
+line(originX,originY,originX+span,originY-scale*rateB,aqua,1.5,0.30);
+if(u>0){
+dash(nowX,nowA,nowX,originY,gold,1,0.46);
+dash(originX,nowA,nowX,nowA,blue,1,0.54);
+dash(originX,nowB,nowX,nowB,aqua,1,0.54);
+line(originX,originY,nowX,nowA,blue,3);
+line(originX,originY,nowX,nowB,aqua,3);
+}
+dot(originX,originY,3,ink,0.65);
+dot(nowX,nowA,4.3,gold);
+dot(nowX,nowB,4.3,gold);
+meter("甲产物",pA,2,"μM",blue);
+meter("乙产物",pB,2,"μM",aqua);

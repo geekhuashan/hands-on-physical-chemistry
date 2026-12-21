@@ -1,0 +1,46 @@
+氯离子活度为什么要平方？
+调氯活度
+用长方体做示意，蓝边是钙离子活度a₊，两条青边各对应一枚氯离子的活度a₋。青边同时加倍，底面就变成四倍。金色立方体保留同样的体积，取它的一条边就是a±，所以要开三次方。
+===画面===
+const ap=0.010
+const am=0.010+0.010*t
+const product=ap*am*am
+const mean=pow(product,1/3)
+const h=6400*ap
+const w=6400*am
+const dx=0.5*w
+const dy=0.34*w
+const s=6400*mean
+const sx=0.5*s
+const sy=0.34*s
+box(79,232-h,w,h,blue,0.12)
+for(let i=0;i<21;i++){
+const f=i/20
+line(79+dx*f,232-h-dy*f,79+w+dx*f,232-h-dy*f,aqua,3,0.22)
+line(79+w+dx*f,232-h-dy*f,79+w+dx*f,232-dy*f,aqua,3,0.16)
+line(407+sx*f,232-s-sy*f,407+s+sx*f,232-s-sy*f,gold,3,0.23)
+line(407+s+sx*f,232-s-sy*f,407+s+sx*f,232-sy*f,gold,3,0.19)
+}
+line(79,232,79,232-h,blue,3)
+line(79,232-h,79+w,232-h,muted,1.5)
+line(79,232-h,79+dx,232-h-dy,aqua,2)
+line(79+dx,232-h-dy,79+w+dx,232-h-dy,aqua,2)
+line(79+w+dx,232-h-dy,79+w+dx,232-dy,aqua,2)
+line(79+w,232-h,79+w,232,muted,1.5)
+line(79+w,232-h,79+w+dx,232-h-dy,aqua,2)
+line(79,232,79+w,232,aqua,3)
+line(79+w,232,79+w+dx,232-dy,aqua,3)
+box(407,232-s,s,s,gold,0.18)
+frame(407,232-s,s,s,gold,2)
+line(407,232-s,407+sx,232-s-sy,gold,2)
+line(407+sx,232-s-sy,407+s+sx,232-s-sy,gold,2)
+line(407+s,232-s,407+s+sx,232-s-sy,gold,2)
+line(407+s+sx,232-s-sy,407+s+sx,232-sy,gold,2)
+line(407+s,232,407+s+sx,232-sy,gold,2)
+arrow(291,176,373,176,muted,2)
+mark(50,199,"a₊",blue)
+mark(79+w/2,257,"a₋",aqua)
+mark(97+w+dx/2,252-dy/2,"a₋",aqua)
+mark(407+s/2,257,"a±",gold)
+meter("氯离子活度",am,3,"",aqua)
+meter("平均活度",mean,5,"",gold)

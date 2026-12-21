@@ -1,0 +1,76 @@
+把两态平衡键长差加倍，哪级吸收最强？
+S＝0.6
+S＝2.4
+扫过笔液|拖动滑条，让入射光从低能扫向高能，留意笔液右边的光束在哪几段变暗。|E_{v+1}-E_v=\hbar\omega
+竖直跃迁|看左下金箭头沿同一键长竖直上跳，两条弧底错得越远，逐级权重的比值就越大。|S=\frac{\Delta q^2}{2\ell^2},\quad \frac{F_{0,v+1}}{F_{0v}}=\frac{S}{v+1}
+逐级称重|沿右图从第一根细线往右数，线高就是各级权重，换挡后看紫圈落在哪一级。|F_{0v}=e^{-S}\frac{S^v}{v!}
+假设从振动基态出发且两电子态同频，各谱线用同一示意线宽，位移加倍时第二激发振动级约占百分之二十六。
+荧光笔液
+吸收光谱
+调高光子能量
+===画面===
+const s = k === 0 ? 0.6 : 2.4, u = ease(t,0,0.92), e = lerp(-0.55,6.85,u);
+const p0 = exp(-s), p1 = p0*s, p2 = p1*s/2, p3 = p2*s/3, p4 = p3*s/4, p5 = p4*s/5, p6 = p5*s/6, p7 = p6*s/7, p8 = p7*s/8, p9 = p8*s/9;
+const g = 1/(2*0.26*0.26), a = p0*exp(-g*e*e)+p1*exp(-g*pow(e-1,2))+p2*exp(-g*pow(e-2,2))+p3*exp(-g*pow(e-3,2))+p4*exp(-g*pow(e-4,2))+p5*exp(-g*pow(e-5,2))+p6*exp(-g*pow(e-6,2))+p7*exp(-g*pow(e-7,2))+p8*exp(-g*pow(e-8,2))+p9*exp(-g*pow(e-9,2));
+const tr = exp(-0.9*a), qg = 109, qe = qg+23*sqrt(s/0.6), xc = 383+30*e, yc = 245-290*a;
+box(27,26,260,151,faint,0.13,17);
+box(27,190,260,89,faint,0.13,17);
+line(51,56,108,42,muted,23,0.8);
+line(50,54,106,40,gold,17,0.95);
+line(49,50,102,37,ink,2,0.45);
+line(103,41,116,38,ink,15,0.85);
+line(115,38,130,42,gold,8,0.95);
+dot(137,49,3,gold,0.8);
+box(133,62,73,91,blue,0.14,8);
+box(138,83,63,65,gold,0.23,5);
+oval(169.5,83,31.5,4,gold,0.52);
+frame(133,62,73,91,ink,2,0.72,8);
+oval(169.5,62,36.5,5,muted,0.48);
+line(138,70,138,144,ink,1,0.36);
+for(let i=0;i<4;i++){
+line(192,92+i*13,200,92+i*13,ink,1,0.5);
+}
+box(42,105,24,24,blue,0.65,5);
+frame(42,105,24,24,ink,1,0.75,5);
+line(66,117,132,117,blue,13,0.2);
+arrow(66,117,132,117,blue,3,0.95);
+line(134,117,205,117,gold,4,0.68);
+line(207,117,257,117,blue,12,0.24*tr);
+arrow(207,117,257,117,blue,3,0.95*tr*tr);
+box(257,101,11,32,muted,0.75,4);
+oval(261,117,3,10,blue,tr*tr);
+ring(169,118,22,aqua,1,0.48);
+dash(180,138,201,188,aqua,1,0.6);
+arrow(48,270,253,270,muted,1,0.7);
+mark(270,269,"q",muted);
+dash(qg,207,qg,270,blue,1,0.44);
+dash(qe,217,qe,270,aqua,1,0.44);
+for(let i=0;i<44;i++){
+const q = 58+3*i, r = q+3;
+line(q,262-0.0036*pow(q-qg,2),r,262-0.0036*pow(r-qg,2),blue,2,0.89);
+line(q,222-0.0036*pow(q-qe,2),r,222-0.0036*pow(r-qe,2),aqua,2,0.94);
+}
+dot(qg,262,3,blue);
+dot(qe,222,3,aqua);
+arrow(qg,257,qg,226-0.0036*pow(qg-qe,2),gold,2,0.38+0.62*clip(2*a));
+arrow(363,245,608,245,muted,1.5);
+arrow(363,245,363,55,muted,1.5);
+mark(364,37,"A",muted);
+mark(605,268,"E",muted);
+for(let i=0;i<8;i++){
+const x = 383+30*i, p = i===0?p0:i===1?p1:i===2?p2:i===3?p3:i===4?p4:i===5?p5:i===6?p6:p7;
+line(x,64,x,244,faint,1,0.34);
+line(x,245,x,245-290*p,aqua,2,0.63);
+dot(x,245-290*p,2,aqua,0.82);
+}
+for(let i=0;i<80;i++){
+const f = -0.55+i*0.094, h = f+0.094;
+const b = p0*exp(-g*f*f)+p1*exp(-g*pow(f-1,2))+p2*exp(-g*pow(f-2,2))+p3*exp(-g*pow(f-3,2))+p4*exp(-g*pow(f-4,2))+p5*exp(-g*pow(f-5,2))+p6*exp(-g*pow(f-6,2))+p7*exp(-g*pow(f-7,2))+p8*exp(-g*pow(f-8,2))+p9*exp(-g*pow(f-9,2));
+const c = p0*exp(-g*h*h)+p1*exp(-g*pow(h-1,2))+p2*exp(-g*pow(h-2,2))+p3*exp(-g*pow(h-3,2))+p4*exp(-g*pow(h-4,2))+p5*exp(-g*pow(h-5,2))+p6*exp(-g*pow(h-6,2))+p7*exp(-g*pow(h-7,2))+p8*exp(-g*pow(h-8,2))+p9*exp(-g*pow(h-9,2));
+line(383+30*f,245-290*b,383+30*h,245-290*c,h<=e?blue:muted,2,h<=e?0.95:0.48);
+}
+dash(xc,245,xc,min(yc,237),gold,1,0.75);
+dot(xc,yc,4,gold);
+ring(k===0?383:443,245-290*(k===0?p0:p2),7,violet,2,ease(t,0.66,0.84));
+meter("透射率",100*tr,1,"%",blue);
+meter("相对能量",e,2,"ℏω",blue);

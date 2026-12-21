@@ -1,0 +1,35 @@
+半秒后，两颗珠子还差两倍吗？
+推进释放时间
+两条曲线都从水平起步。拖到半秒，金线穿过蓝线约3.09毫米，穿过青线约6.17毫米。两次释放经历同样的时间，q₀都乘同一个约1.543的倍数，所以距离仍是两倍。
+===画面===
+const seconds=0.9*t
+const factor=(exp(2*seconds)+exp(-2*seconds))/2
+const timeX=72+510*t
+const lo=2*factor
+const hi=4*factor
+const sixY=158
+const early=log(1.5+sqrt(1.5*1.5-1))/2
+const late=log(3+sqrt(8))/2
+arrow(72,248,609,248,muted,1.5)
+arrow(72,248,72,34,muted,1.5)
+dash(72,sixY,593,sixY,muted,1)
+mark(48,sixY,"6",muted)
+mark(49,37,"q",muted)
+mark(609,270,"t",muted)
+mark(48,218,"2",blue)
+mark(48,188,"4",aqua)
+for(let i=0;i<60;i++){
+const u=0.9*i/60
+const v=0.9*(i+1)/60
+const f=(exp(2*u)+exp(-2*u))/2
+const g=(exp(2*v)+exp(-2*v))/2
+line(72+510*i/60,248-30*f,72+510*(i+1)/60,248-30*g,blue,3)
+line(72+510*i/60,248-60*f,72+510*(i+1)/60,248-60*g,aqua,3)
+}
+ring(72+510*early/0.9,sixY,5,aqua,2)
+ring(72+510*late/0.9,sixY,5,blue,2)
+line(timeX,248,timeX,248-15*hi-15,gold,2,0.8)
+ring(timeX,248-15*lo,6,gold,2.5)
+ring(timeX,248-15*hi,6,gold,2.5)
+meter("蓝线位移",lo,2,"mm",blue)
+meter("青线位移",hi,2,"mm",aqua)

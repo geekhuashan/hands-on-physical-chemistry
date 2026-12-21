@@ -1,0 +1,37 @@
+每趟让平均膜厚增加多少？
+增加沉积趟数
+左边把膜体积 V 均摊到蓝色玻璃的整个单面 Aₛ，琥珀色膜高就是 d。每趟交来相当于八成单层的体积，所以均摊后每趟增厚 0.8×2＝1.6 纳米。右边斜线上的蓝点每隔一趟升高同一截，10 趟就是 16 纳米。
+===画面===
+const n=round(10*t)
+const depth=1.6*n
+const y=233-10*depth
+const x=312+25*n
+box(44,233,213,19,blue,0.22)
+frame(44,233,213,19,blue,2)
+line(44,252,257,252,blue,2)
+box(44,y,213,233-y,gold,0.49)
+line(44,y,257,y,gold,2)
+mark(149,273,"Aₛ",ink)
+arrow(312,233,594,233,muted,2)
+arrow(312,233,312,46,muted,2)
+mark(315,28,"d",ink)
+mark(608,234,"n",ink)
+dash(312,73,562,73,faint,2)
+dash(562,73,562,233,faint,2)
+line(312,233,562,73,blue,2,0.52)
+for(let i=0;i<11;i++){
+const px=312+25*i
+const py=233-16*i
+line(px,233,px,239,muted,1)
+dot(px,py,3,blue)
+}
+dash(257,y,x,y,muted,1,0.65)
+if(n>0){
+dash(x,y,x,232,muted,1,0.65)
+line(x-25,y+16,x,y+16,aqua,2)
+line(x,y+16,x,y,gold,3)
+}
+dot(x,y,6,gold)
+ring(x,y,6,ink,1)
+meter("沉积趟数",n,0,"趟",blue)
+meter("平均膜厚",depth,1,"nm",gold)

@@ -1,0 +1,26 @@
+同样一小块，能挤多少邻居？
+向峰顶取样
+两个圆窗是等体积取样区的示意剖面。灰窗代表整份油的平均数密度ρ，蓝窗代表半径r处的ρ(r)。往峰顶取样时，灰点保持原样，蓝点渐渐多到灰点的两倍。体积相同，密度一除，得到的g(r)就是2。
+===画面===
+const u=lerp(0.427,0.729,t)
+const g=2*(u-0.125)/0.604
+const density=1.15*g
+oval(203,142,89,89,faint,0.55)
+oval(437,142,89,89,blue,0.07)
+ring(203,142,89,muted,2)
+ring(437,142,89,blue,2)
+line(292,142,348,142,faint,2)
+for(let i=0;i<8;i++){
+const row=floor(i/2)
+const x=(i-2*row)*53-27+(row-1)*9
+const y= i<2 ? -35 : i<4 ? 34 : i<6 ? -3 : 59
+const xOffset=i>5 ? x-8 : x
+if(i<4){
+dot(203+xOffset,142+y,8,muted)
+}
+dot(437+xOffset,142+y,8,blue,clip(4*g-i))
+}
+mark(203,261,"ρ",ink)
+mark(437,261,"ρ(r)",blue)
+meter("密度比",g,2,"1",blue)
+meter("当地密度",density,2,"个/nm³",blue)

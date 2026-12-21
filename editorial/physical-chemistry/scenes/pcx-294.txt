@@ -1,0 +1,75 @@
+同样升温六十度，颜色会差多少？
+热容差−150
+热容差为零
+暖水样品|左侧密封管随水浴缓慢升温，黄色逐渐加深，右侧亮点同步离开起点向右上方移动。|K\approx[B]/[A]
+焓差变动|沿右侧曲线看金色切线，热容差决定反应焓如何随升温改变，再由焓差算出当地斜率。|\frac{d\ln K}{dT}=\frac{12000+\Delta C_p(T-300)}{8.314T^2}
+累积预报|把沿途斜率逐段累加得到亮点高度，终点两条曲线分开，再取指数读出当前平衡常数。|\ln K=\frac{12000}{8.314}(\frac1{300}-\frac1T)+\frac{\Delta C_p}{8.314}(\ln\frac T{300}+\frac{300}T-1)
+假设同一理想稀溶液逐温达到平衡，初温300 K且K为1；主例360 K时K约1.68，管内颜色仅作深浅示意。
+恒温水浴样品
+温度与对数平衡
+缓慢升温
+===画面===
+const u=ease(t,0,0.9), temp=300+60*u, cp=k===0?-150:0;
+const base=12000/8.314*(1/300-1/temp), corr=cp/8.314*(log(temp/300)+300/temp-1);
+const lk=base+corr, kval=exp(lk), frac=kval/(1+kval), enthalpy=12000+cp*(temp-300);
+const px=378+210*u, py=246-220*lk, slope=enthalpy/(8.314*temp*temp);
+box(22,20,270,260,faint,0.12,18);
+box(40,106,230,153,blue,0.12,12);
+box(44,133,222,122,blue,0.18,8);
+line(45,133,265,133,aqua,2,0.8);
+frame(40,106,230,153,muted,3,12);
+box(91,59,84,180,ink,0.07,24);
+box(99,117,68,113,gold,0.24,20);
+box(99,117,68,113,gold,0.12+1.9*(frac-0.5),20);
+oval(133,117,34,6,gold,0.5);
+line(91,69,91,208,ink,3,0.8);
+line(175,69,175,208,ink,3,0.8);
+arc(133,208,42,0,pi,ink,3,0.8);
+box(87,52,92,19,muted,1,5);
+line(100,82,100,107,ink,3,0.35);
+line(101,143,101,199,ink,3,0.25);
+dash(133,117,133,224,gold,1,0.2);
+box(220,69,12,157,ink,0.1,6);
+frame(220,69,12,157,muted,2,1,6);
+box(224,211-112*u,4,13+112*u,red,0.95,2);
+dot(226,229,11,red);
+ring(226,229,15,muted,2);
+for(let i=0;i<7;i++){
+const yy=91+18*i;
+line(236,yy,244+(i===0||i===6?5:0),yy,muted,2);
+}
+arrow(64,210,64,169,gold,3,0.4+0.5*u);
+arrow(196,210,196,169,gold,3,0.4+0.5*u);
+line(75,266,250,266,muted,4,0.7);
+line(372,246,603,246,muted,2);
+arrow(378,251,378,36,muted,2);
+mark(609,263,"T",ink);
+mark(359,32,"lnK",ink);
+for(let i=0;i<4;i++){
+const gy=202-44*i;
+line(379,gy,592,gy,faint,1,0.5);
+}
+for(let i=0;i<60;i++){
+const ta=300+i, tb=301+i, xa=378+3.5*i, xb=xa+3.5;
+const la=12000/8.314*(1/300-1/ta), lb=12000/8.314*(1/300-1/tb);
+const ca=-150/8.314*(log(ta/300)+300/ta-1), cb=-150/8.314*(log(tb/300)+300/tb-1);
+line(xa,246-220*(la+ca),xb,246-220*(lb+cb),aqua,2,0.3);
+dash(xa,246-220*la,xb,246-220*lb,red,2,0.4);
+if(i<60*u){
+const va=la+(k===0?ca:0), vb=lb+(k===0?cb:0);
+line(xa,246-220*va,xb,246-220*vb,k===0?aqua:red,4,1);
+}
+}
+dash(px,246,px,py,gold,1,0.8);
+dash(378,py,px,py,gold,1,0.6);
+const half=12, rise=220*slope*half/3.5;
+line(px-half,py+rise,px+half,py-rise,gold,3);
+ring(378,246,5,ink,2);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.4);
+const endBase=12000/8.314*(1/300-1/360), endCorr=-150/8.314*(log(360/300)+300/360-1);
+line(598,246-220*endBase,598,246-220*(endBase+endCorr),violet,3,ease(t,0.7,0.9));
+dot(588,246-220*endBase,3,red,0.7);
+dot(588,246-220*(endBase+endCorr),3,aqua,0.7);
+meter("温度",temp,1,"K",gold);
+meter("平衡常数",kval,2,"",k===0?aqua:red);

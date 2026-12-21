@@ -1,0 +1,34 @@
+格子切窄为什么更准？
+缩窄取样格
+示意中，蓝色矩形的高是左边界x处的ρ(x)，宽是Δx。格宽从0.8纳米缩到0.1纳米，格内密度的起伏变小，曲线与矩形顶边之间多算的红角也缩小，所以高乘宽更贴近这一格的ΔP。
+===画面===
+const w=lerp(0.8,0.1,t)
+const h=exp(-0.5*0.5/2)/sqrt(2*pi)
+const l=360
+const r=l+200*w
+const top=246-400*h
+line(44,246,597,246,muted)
+line(260,252,260,61,muted)
+dash(260,top,l,top,muted,1)
+box(l,top,r-l,246-top,blue,0.25)
+for(let i=0;i<48;i++){
+const a=0.5+w*i/48
+const b=0.5+w*(i+1)/48
+const y=246-400*exp(-b*b/2)/sqrt(2*pi)
+box(l+200*(a-0.5),top,200*(b-a),y-top,red,0.75)
+}
+for(let i=0;i<80;i++){
+const a=-1.05+2.7*i/80
+const b=a+2.7/80
+line(260+200*a,246-400*exp(-a*a/2)/sqrt(2*pi),260+200*b,246-400*exp(-b*b/2)/sqrt(2*pi),blue,2)
+}
+frame(l,top,r-l,246-top,blue,1)
+line(l,260,r,260,gold,2)
+line(l,255,l,265,gold,2)
+line(r,255,r,265,gold,2)
+mark((l+r)/2,279,"Δx",ink)
+mark(260,43,"ρ",ink)
+mark(611,246,"x",ink)
+mark(202,top,"ρ(x)",ink)
+meter("格宽",w,2,"nm",blue)
+meter("矩形估算",100*h*w,2,"%",blue)

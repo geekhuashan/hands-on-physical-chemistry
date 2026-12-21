@@ -1,0 +1,31 @@
+两边往里赶，怎么算在一起？
+增加右珠质量
+示意中把氧质量固定为16 u，右珠质量从1连续调到2 u。虚线圈是松手位置，实心珠演示同一小段时间内的内移，左右两截合成珠距缩短量。相同拉力下，两截分别随质量倒数变化，合起来就对应1/μ，μ随之从约0.94 u增至1.78 u。
+===画面===
+const m=1+t;
+const mu=16*m/(16+m);
+const dl=10;
+const dr=160/m;
+const lo=145;
+const ro=490;
+const ln=lo+dl;
+const rn=ro-dr;
+line(65,182,575,182,muted,2);
+ring(lo,145,26,blue,2,0.35);
+ring(ro,145,12,gold,2,0.4);
+dash(lo,103,lo,245,faint,2);
+dash(ro,103,ro,245,faint,2);
+line(ln+26,145,rn-15,145,muted,3);
+dot(ln,145,26,blue);
+dot(rn,145,12*sqrt(m),gold);
+mark(ln,90,"O",blue);
+mark(rn,90,"m",ink);
+arrow(lo,199,ln,199,blue,3);
+arrow(ro,199,rn,199,gold,3);
+line(180,235,180+dl,235,blue,7);
+line(180+dl,235,180+dl+dr,235,gold,7);
+line(180,224,180,246,ink,2);
+line(180+dl+dr,224,180+dl+dr,246,ink,2);
+mark(180+(dl+dr)/2,270,"1/μ",ink);
+meter("右珠质量",m,2,"u",gold)
+meter("约化质量",mu,2,"u",blue)

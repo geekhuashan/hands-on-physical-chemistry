@@ -1,0 +1,37 @@
+近似为零就真没有余数吗？
+增加每侧粒子
+横轴是每侧粒子数，纵轴 sₚ 是以 kᵦ 为单位的每颗熵余量。蓝点按精确阶乘计算，灰虚线表示斯特林前两项给出的零。每侧十颗时，总余量约为 1.74 kᵦ，每颗约为 0.087 kᵦ。
+===画面===
+const n=1+floor(9*t);
+const c=n==1?2:n==2?6:n==3?20:n==4?70:n==5?252:n==6?924:n==7?3432:n==8?12870:n==9?48620:184756;
+const s=2*n*log(2)-log(c);
+const r=s/(2*n);
+arrow(80,252,580,252,muted,2);
+arrow(80,252,80,40,muted,2);
+dash(80,240,555,240,muted,1);
+mark(602,252,"N",muted);
+mark(80,23,"sₚ",muted);
+mark(55,240,"0",muted);
+mark(105,275,"1",muted);
+mark(555,275,"10",muted);
+for(let i=0;i<10;i++){
+const m=i+1;
+const b=m==1?2:m==2?6:m==3?20:m==4?70:m==5?252:m==6?924:m==7?3432:m==8?12870:m==9?48620:184756;
+const h=(2*m*log(2)-log(b))/(2*m);
+const xx=105+50*i;
+const yy=240-520*h;
+dot(xx,yy,4,blue);
+if(m<10){
+const j=m+1;
+const d=j==2?6:j==3?20:j==4?70:j==5?252:j==6?924:j==7?3432:j==8?12870:j==9?48620:184756;
+const hh=(2*j*log(2)-log(d))/(2*j);
+line(xx,yy,xx+50,240-520*hh,blue,2);
+}
+}
+const gx=105+50*(n-1);
+const gy=240-520*r;
+dash(gx,gy,gx,240,gold,1);
+dash(80,gy,gx,gy,gold,1);
+ring(gx,gy,10,gold,3);
+meter("总余数",s,2,"kᵦ",gold);
+meter("每颗余数",r,3,"kᵦ",blue);

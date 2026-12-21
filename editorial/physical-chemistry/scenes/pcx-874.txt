@@ -1,0 +1,79 @@
+同一瓶空气冷下来会更爱磁场吗？
+降至300 K
+降至240 K
+瓶中双自旋|看密闭瓶里成对的圆球，每对代表一个氧分子，两支平行金箭标出未成对电子的自旋。|S=1
+三档偏向|青色箭头指向磁场方向，降温时下方右格多出一点占比，左格少去一点，平均磁矩便朝右。|\langle\mu_z\rangle\simeq\frac{B\mu_{\rm eff}^2}{3k_{\rm B}T}
+降温读数|把平均磁矩乘以氧分子数密度再除以场强，右图金点沿曲线向左上升，虚线对准当前读数。|\chi=\frac{M}{H}\propto\frac1T
+假设密闭定容且弱场恒定，三格占比差放大千倍示意，三百开尔文时氧的体磁化率约为千万分之三点五。
+密闭空气瓶
+氧的体磁化率
+缓缓冷却空气
+===画面===
+const u=ease(t,0,0.92), target=k==0?300:240, temp=lerp(360,target,u);
+const mu0=1.257e-6, muB=9.274e-24, kb=1.381e-23, density=5e24;
+const coeff=1e7*mu0*density*8*muB*muB/(3*kb), chi=coeff/temp;
+const field=0.1, bias=2*muB*field/(kb*temp), shift=1000*bias/3;
+const xx=370+(temp-230)*1.62, yy=244-(chi-2.6)*103;
+box(20,18,274,264,blue,0.035,16);
+box(348,18,272,264,blue,0.035,16);
+line(34,260,280,260,muted,2,0.45);
+box(53,68,208,183,blue,0.12,23);
+frame(53,68,208,183,muted,2,1,23);
+line(62,105,62,216,ink,2,0.27);
+line(252,104,252,214,ink,2,0.18);
+box(115,48,84,27,blue,0.32,5);
+frame(115,48,84,27,ink,2,0.77,5);
+for(let i=0;i<7;i++){
+const cap=123+i*11;
+line(cap,54,cap,66,ink,1,0.36);
+}
+arrow(72,92,243,92,aqua,2,0.75);
+for(let i=0;i<6;i++){
+const row=floor(i/3), col=i-row*3;
+const phase=5*u+i*2.1, mx=94+col*62+5*sin(phase), my=123+row*33+4*cos(phase);
+line(mx-8,my,mx+8,my,ink,3,0.5);
+dot(mx-8,my,8,blue,0.92);
+dot(mx+8,my,8,blue,0.92);
+dot(mx-10,my-2,2,ink,0.46);
+dot(mx+6,my-2,2,ink,0.46);
+if(i==1){
+arrow(mx-8,my+4,mx-8,my-17,gold,2,1);
+arrow(mx+8,my+4,mx+8,my-17,gold,2,1);
+}
+}
+line(68,178,246,178,muted,1,0.5);
+for(let i=0;i<3;i++){
+const bx=75+i*59, level=33+(i-1)*shift*99;
+frame(bx,180,46,57,muted,1,0.56,5);
+box(bx+3,234-level,40,level,i==0?violet:i==1?blue:aqua,0.67,3);
+dash(bx+2,201,bx+44,201,ink,1,0.57);
+}
+mark(98,220,"−",ink);
+mark(157,220,"0",ink);
+mark(216,220,"+",ink);
+for(let i=0;i<5;i++){
+const gx=386+i*49, gy=67+i*39;
+line(gx,52,gx,244,faint,1,0.34);
+line(370,gy,597,gy,faint,1,0.34);
+}
+arrow(370,244,603,244,muted,2,0.9);
+arrow(370,244,370,44,muted,2,0.9);
+mark(370,30,"χ",ink);
+mark(607,264,"T",ink);
+for(let i=0;i<48;i++){
+const ta=235+i*2.75, tb=ta+2.75;
+const xa=370+(ta-230)*1.62, xb=370+(tb-230)*1.62;
+const ya=244-(coeff/ta-2.6)*103, yb=244-(coeff/tb-2.6)*103;
+line(xa,ya,xb,yb,blue,2,0.48);
+const tc=max(ta,temp), xc=370+(tc-230)*1.62, yc=244-(coeff/tc-2.6)*103;
+if(tb>tc){
+line(xc,yc,xb,yb,aqua,3,0.95);
+}
+}
+ring(580.6,244-(coeff/360-2.6)*103,5,ink,2,0.65);
+dash(370,yy,xx,yy,gold,1,0.64);
+dash(xx,yy,xx,244,gold,1,0.64);
+dot(xx,yy,10,gold,0.17);
+dot(xx,yy,5,gold);
+meter("瓶内温度",temp,1,"K",blue);
+meter("体磁化率",chi,2,"×10⁻⁷",aqua);

@@ -1,0 +1,26 @@
+氢离子变少，乘积怎么没变？
+升高酸碱度
+示意矩形的宽是摘帽与戴帽浓度之比，高表示［H⁺］除以c°。pH从5升到6，蓝边拉长到十倍，紫边缩到十分之一。横竖刻度各自固定，所以青色面积始终一样，对应两项相乘得到的Kₐ。
+===画面===
+const p = 5+t
+const h = pow(10,-p)
+const r = pow(10,p-5)
+const w = 43*r
+const d = 148*h/0.00001
+const x = 113
+const y = 220
+box(x,y-d,w,d,aqua,0.30)
+frame(x,y-d,w,d,aqua,2,0.75)
+dash(x,y-148,x+43,y-148,muted,1,0.65)
+dash(x+43,y-148,x+43,y,muted,1,0.65)
+line(x,y,x+w,y,blue,4)
+line(x,y,x,y-d,violet,4)
+line(x-8,y,x+8,y,ink,1)
+line(x-8,y-d,x+8,y-d,violet,1)
+line(x+w,y-7,x+w,y+7,blue,1)
+mark(x-42,y-d/2,"H⁺",violet)
+mark(x+w/2,248,"R",blue)
+mark(343,81,"Kₐ",aqua)
+line(343,101,x+w*0.7,y-d*0.60,aqua,1,0.55)
+meter("氢离子",h,7,"mol/L",violet)
+meter("酸解离常数",h*r,5,"无量纲",aqua)

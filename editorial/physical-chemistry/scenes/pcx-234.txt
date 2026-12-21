@@ -1,0 +1,71 @@
+哪种配比让金属圆片最难熔？
+B为55%侧
+B为45%侧
+换圆片|沿选定一侧逐片换样，圆片晶格与上方第一滴液体同步变色，比较两相配比。|x_B^S=0.5+\frac{u}{10000},\quad x_B^L=0.5+\frac{u}{5000}
+追平衡|右图两点沿固液边界靠近，水平连线逐渐缩短，配比差缩小使温度切线放平。|\frac{\mathrm dT_m}{\mathrm du}=-\frac{u}{100000}
+到峰顶|两点在顶端重合，读数升到一千开尔文，两侧都比这里低，确认这是熔点峰。|T_m=1000-\frac{u^2}{200000}
+假设定压平衡且熔化熵恒为10 J/(mol·K)，主例从998.75 K走到峰顶，双色面积仅示意配比，液滴大小不代表含量。
+刚冒液的圆片
+两相熔化边界
+逐片移向等配比
+===画面===
+const p=ease(t,0,0.9),u=(k===0?500:-500)*(1-p),xs=0.5+u/10000,xl=0.5+u/5000,Tm=1000-u*u/200000;
+const sx=484+1000*(xs-0.5),lx=484+1000*(xl-0.5),py=70+80*(1000-Tm);
+const phase=2*pi*t*6,flow=(t*6-floor(t*6));
+oval(155,251,119,17,faint,0.45);
+box(41,176,228,45,blue,0.28,8);
+oval(155,220,114,33,blue,0.55);
+oval(155,176,114,46,blue,0.3);
+for(let j=0;j<24;j++){
+const a=0+(pi-(0))*j/24,b=0+(pi-(0))*(j+1)/24;
+line(155+114*cos(a),220+33*sin(a),155+114*cos(b),220+33*sin(b),muted,2,0.7);
+}
+oval(155,176,108,40,faint,0.6);
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5),row=floor(i/5),cx=79+38*col,cy=151+16*row;
+if(col<4){
+line(cx,cy,cx+38,cy,muted,1,0.45);
+}
+if(row<3){
+line(cx,cy,cx,cy+16,muted,1,0.45);
+}
+dot(cx,cy,7,blue);
+dot(cx,cy,7*sqrt(xs),aqua);
+}
+oval(155,72,32,28,blue,0.35);
+dot(155,72,25,blue);
+dot(155,72,25*sqrt(xl),aqua);
+arc(155,72,29,3.65,5.55,ink,2,0.65);
+line(140,44,150,33,blue,2,0.7);
+line(170,44,160,33,blue,2,0.7);
+arrow(115,132,115,95,aqua,2,0.7);
+arrow(195,95,195,132,blue,2,0.7);
+dot(115,130-32*flow,3,aqua,0.8);
+dot(195,98+32*flow,3,blue,0.8);
+ring(155,176,12+2*sin(phase),gold,2,0.65);
+line(364,246,609,246,muted,2);
+arrow(609,246,616,246,muted,2);
+line(364,246,364,38,muted,2);
+arrow(364,38,364,29,muted,2);
+mark(603,268,"x_B",ink);
+mark(364,20,"T",ink);
+dash(484,70,484,246,faint,1);
+dash(365,70,603,70,faint,1);
+for(let i=0;i<60;i++){
+const a=-550+1100*i/60,b=-550+1100*(i+1)/60;
+line(484+0.1*a,70+0.0004*a*a,484+0.1*b,70+0.0004*b*b,blue,2.5,0.85);
+line(484+0.2*a,70+0.0004*a*a,484+0.2*b,70+0.0004*b*b,aqua,2.5,0.85);
+const c=(k===0?500:-500)*(1-p*i/60),d=(k===0?500:-500)*(1-p*(i+1)/60);
+line(484+0.1*c,70+0.0004*c*c,484+0.1*d,70+0.0004*d*d,gold,4,0.65);
+}
+dash(364,py,min(sx,lx),py,muted,1,0.75);
+dash(sx,py,sx,246,blue,1,0.6);
+dash(lx,py,lx,246,aqua,1,0.6);
+line(sx,py,lx,py,gold,3);
+const slope=0.008*u;
+line(sx-20,py-20*slope,sx+20,py+20*slope,gold,2,0.8);
+dot(sx,py,6,blue);
+dot(lx,py,4,aqua);
+ring(484,70,9,gold,2,0.4+0.6*p);
+meter("固相B",100*xs,1,"%",blue);
+meter("初熔温度",Tm,2,"K",gold);

@@ -1,0 +1,35 @@
+同一撮钾怎么在两边记账？
+抬高右侧电位
+金圈示意把一撮钾从左槽记到右槽，左边扣去，右边加上，所以电化学势差取右减左。固定温度为298开尔文、活度比为0.1，升高右侧电位，下方净迁移箭头先向右，在平衡点消失，再向左。
+===画面===
+const mv=20+60*t
+const d=8.314*298*log(0.1)+96.485*mv
+const reach=max(10,abs(d)*0.044)
+box(57,102,258,111,blue,0.11)
+box(325,102,258,111,aqua,0.09)
+line(57,102,583,102,blue,2)
+line(57,79,57,213,muted,2)
+line(57,213,583,213,muted,2)
+line(583,79,583,213,muted,2)
+box(315,78,10,135,violet,0.34)
+for(let i=0;i<20;i++){
+const x=79+41*(i-5*floor(i/5))
+const y=119+24*floor(i/5)
+dot(x,y,4,aqua)
+}
+dot(451,128,4,aqua)
+dot(516,183,4,aqua)
+ring(273,145,15,gold,2)
+ring(367,145,15,gold,2)
+dot(367,145,6,aqua)
+dash(290,145,350,145,gold,2)
+arrow(300,145,346,145,gold,2)
+mark(172,63,"L",ink)
+mark(465,63,"R",ink)
+mark(273,177,"−",ink)
+mark(367,177,"+",ink)
+if(abs(d)>0){
+arrow(320-sign(-d)*reach/2,250,320+sign(-d)*reach/2,250,d<0?aqua:red,min(5,reach/4))
+}
+meter("右高电位",mv,1,"mV",gold)
+meter("右减左",d,0,"J/mol",blue)

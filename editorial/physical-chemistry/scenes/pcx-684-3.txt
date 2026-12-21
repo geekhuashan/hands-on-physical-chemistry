@@ -1,0 +1,32 @@
+余弦变大，角怎么变？
+增加柱顶占比
+柱顶占比从0.20增到0.40，表观角的余弦从−0.8684升到−0.7368。右脚的蓝色切线朝竖直方向转，从向左的叶面沿水侧量起，金弧由约150.3度缩到137.5度。
+===画面===
+const f = 0.20+0.20*t
+const c = f*(1-0.342)-1
+const theta = acos(c)
+const s = sin(theta)
+const x = 310
+const y = 227
+const r = 97*pow(4/(2-3*c+c*c*c),1/3)
+const cy = y+r*c
+const a = r*s
+const foot = x+a
+const left = x-a
+box(78,y,484,16,faint,1,3)
+line(78,y,562,y,muted,2)
+line(left,y,foot,y,aqua,5,0.58)
+for(let i=0;i<42;i++){
+const h = (i+0.5)*r*(1-c)/42
+const half = sqrt(max(0,r*r-(y-h-cy)*(y-h-cy)))
+line(x-half,y-h,x+half,y-h,blue,4,0.13)
+}
+arc(x,cy,r,3*pi/2-theta,3*pi/2+theta,blue,3)
+line(foot,y,foot-93*c,y-93*s,blue,3)
+arc(foot,y,56,pi,pi+theta,gold,4)
+dot(left,y,4,blue)
+dot(foot,y,4,blue)
+const label = pi+theta*0.51
+mark(foot+77*cos(label),y+77*sin(label),"θ*",gold)
+meter("表观角余弦",c,4,"",blue)
+meter("表观接触角",theta*180/pi,1,"°",gold)

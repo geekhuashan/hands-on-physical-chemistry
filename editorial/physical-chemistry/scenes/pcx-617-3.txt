@@ -1,0 +1,36 @@
+多少次激发算一纳摩尔？
+增加吸收能量
+括线标出一整格，代表一纳摩尔，约合6.022×10¹⁴次激发。青绿表示满格，金色表示余下的不足一格。波长固定时，吸收能量翻倍，激发当量也从约3.76增至7.52纳摩尔。
+===画面===
+const energy = 1 + t
+const wavelength = 450e-9
+const avogadro = 6.022e23
+const photonEnergy = 6.626e-34 * 2.998e8 / wavelength
+const amount = energy * 1e-3 / (avogadro * photonEnergy) * 1e9
+const left = 64
+const cell = 64
+const right = left + cell * amount
+box(left,95,512,111,faint,0.57,4)
+box(left,101,cell*floor(amount),99,aqua,0.28)
+box(left+cell*floor(amount),101,cell*(amount-floor(amount)),99,gold,0.42)
+for(let i=0;i<96;i++){
+const x = left + (i % 4 + 0.5) * 16 + floor(i / 12) * cell
+const y = 119 + (floor(i / 4) % 3) * 31
+if(x<right){
+dot(x,y,3.5,x<left+cell*floor(amount)?aqua:gold)
+}
+}
+for(let i=1;i<8;i++){
+const x = left + i * cell
+line(x,95,x,206,muted,1.5)
+}
+frame(left,95,512,111,ink,2,0.9,4)
+line(right,98,right,203,gold,3)
+line(left,77,left+cell,77,aqua,2)
+line(left,73,left,82,aqua,2)
+line(left+cell,73,left+cell,82,aqua,2)
+mark(left+cell/2,48,"1格",aqua)
+dash(right,207,right,233,gold,1.5)
+mark(right,254,"n",gold)
+meter("吸收能量",energy,2,"mJ",blue)
+meter("激发当量",amount,2,"nmol",gold)

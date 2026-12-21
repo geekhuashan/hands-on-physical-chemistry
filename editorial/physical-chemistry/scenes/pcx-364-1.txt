@@ -1,0 +1,31 @@
+散得快，为什么也更容易推？
+增大扩散系数
+青色离子云是示意，横向展宽按 ℓ＝√(2Dt) 绘制，观察时间固定为1秒。D从1增到2，云宽只增到约1.41倍。下方金箭头表示同一小力下的平均速度，长度却翻倍，因为温度固定时，D除以同一个kBT，就得到b。
+===画面===
+const D=(1+t)*1e-9;
+const thermal=1.380649e-23*298;
+const b=D/thermal;
+const spread=86*sqrt(D/1e-9);
+dash(320,65,320,205,muted,1);
+frame(75,75,490,120,muted,2,1,16);
+for(let i=0;i<49;i++){
+const row=floor(i/7);
+const col=i-7*row;
+const dx=(col-3)/3;
+const dy=(row-3)/3;
+const x=320+spread*dx;
+const y=135+37*dy;
+const opacity=0.25+0.65*exp(-1.2*(dx*dx+dy*dy));
+dot(x,y,4,aqua,opacity);
+}
+line(320-spread,55,320+spread,55,blue,2);
+line(320-spread,49,320-spread,61,blue,2);
+line(320+spread,49,320+spread,61,blue,2);
+mark(320,30,"ℓ",blue);
+dot(165,244,13,gold);
+arrow(182,244,182+105*(D/1e-9),244,gold,5);
+arrow(165,221,210,221,ink,3);
+mark(145,216,"f",ink);
+mark(425,246,"v",gold);
+meter("扩散系数",D/1e-9,2,"10⁻⁹ m²/s",blue);
+meter("机械迁移率",b/1e11,2,"10¹¹ m/(s·N)",gold);

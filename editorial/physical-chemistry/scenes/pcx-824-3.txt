@@ -1,0 +1,36 @@
+等长的两路怎样暗到零？
+折回第二路
+蓝、青两根箭头都长0.10。同向时，下面的金线量出两段合长0.20，平方得ρ为0.040。转过π弧度时，青箭头折回蓝箭头的起点，金线缩成一点，右侧屏上同一小块的示意亮度也归零。
+===画面===
+const phi=pi*t
+const a=0.10
+const length=2*a*cos(phi/2)
+const rho=length*length
+const ox=72
+const oy=178
+const span=129
+const bx=ox+span
+const px=bx+span*cos(phi)
+const py=oy-span*sin(phi)
+const end=ox+1290*length
+const intensity=rho/(4*a*a)
+frame(412,88,167,133,muted,2,1,8)
+box(423,99,145,111,faint,0.34,4)
+frame(467,126,57,57,muted,1,0.75,3)
+oval(495.5,154.5,25,25,gold,0.20*intensity)
+oval(495.5,154.5,18,18,gold,0.31*intensity)
+oval(495.5,154.5,10,10,gold,0.85*intensity)
+mark(495,66,"ρ",ink)
+dash(345,154,402,154,muted,1)
+dash(ox,oy+8,ox,243,faint,2)
+arrow(ox,oy,bx,oy,blue,8,0.62)
+arrow(bx,oy,px,py,aqua,3)
+dot(ox,oy,4,ink)
+dot(px,py,4,aqua)
+line(ox,243,end,243,gold,4)
+dot(ox,243,3,gold)
+dot(end,243,4,gold)
+mark(136,203,"a",blue)
+mark(ox+1290*length/2,269,"|ψ|",gold)
+meter("合振幅",length,3,"mm⁻¹",gold)
+meter("概率密度",rho,3,"mm⁻²",blue)

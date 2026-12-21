@@ -1,0 +1,34 @@
+为什么两种分数要相乘？
+增加第一种
+矩形的两条边分别代表一对组分的摩尔分数，面积就是它们的乘积。蓝、青、紫三块各算一对。蓝块随 x₁ 增大而变宽、变矮，面积从约 0.111 先增至 0.125，再减至 0.045。
+===画面===
+const x=lerp(1/3,0.90,t)
+const y=(1-x)/2
+const chi=log(18)/0.85
+const scale=190
+const w=scale*x
+const h=scale*y
+const base=218
+const left=64
+const mid=284
+const right=504
+dash(35,base,605,base,muted,1)
+box(left,base-h,w,h,blue,0.24)
+box(mid,base-h,w,h,aqua,0.24)
+box(right,base-h,h,h,violet,0.24)
+frame(left,base-h,w,h,blue,2)
+frame(mid,base-h,w,h,aqua,2)
+frame(right,base-h,h,h,violet,2)
+line(left,base+9,left+w,base+9,blue,3)
+line(mid,base+9,mid+w,base+9,aqua,3)
+line(right,base+9,right+h,base+9,violet,3)
+line(left-9,base-h,left-9,base,blue,3)
+line(mid-9,base-h,mid-9,base,aqua,3)
+line(right-9,base-h,right-9,base,violet,3)
+mark(left+w/2,base+29,"x₁",ink)
+mark(mid+w/2,base+29,"x₁",ink)
+mark(right+h/2,base+29,"x₂",ink)
+mark(left-28,base-h/2-18,"x₂",ink)
+mark(mid-28,base-h/2-18,"x₃",ink)
+meter("对数项",x*log(x)+2*y*log(y),3,"",blue)
+meter("混合代价",chi*(2*x*y+y*y),3,"",violet)

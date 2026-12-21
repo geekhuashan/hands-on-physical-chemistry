@@ -1,0 +1,69 @@
+给弹簧多留能量，产物飞多慢？
+内能10
+内能22
+碰撞放能|蓝青两团迎面接触后向两边离开，沿虚线保留初态，先把碰撞六与放能四十相加。|E_{\mathrm{av}}=6+40=46
+内部留能|盯住两球间伸缩的连线，紫色振动随放能增强，右侧亮点显示内部占用与飞离动能。|E_{\mathrm{tr},P}=46-E_{\mathrm{int},P}
+轻者多得|蓝色轻产物向左走得更远，右侧终点落在守恒虚线上，剩余动能按二比一分给两粒。|E_C=\frac23E_{\mathrm{tr},P}
+假设孤立两体碰撞且轻者质量减半，主例飞离动能为36千焦每摩尔，连续放能与弹簧均为示意，长度不代表真实尺度。
+两体碰撞
+能量分配
+推进碰撞分离
+===画面===
+const u=ease(t,0,0.92),q=ease(t,0.12,0.62),I=k===0?10:22;
+const internal=I*q,trans=6+(40-I)*q,light=2*trans/3;
+const approach=ease(t,0,0.16),flight=ease(t,0.18,0.92),speed=sqrt((46-I)/36);
+const cx=110+37*approach-91*flight*speed,dx=177.5-18.5*approach+45.5*flight*speed;
+const phase=36*pi*u,amp=1+5*sqrt(internal/22),length=15+amp*sin(phase),theta=0.35+1.4*u;
+const ax=length*cos(theta),ay=length*sin(theta),bx=length*cos(-theta),by=length*sin(-theta);
+const gx=370,gy=254,sx=5,sy=4.5,px=gx+sx*internal,py=gy-sy*trans;
+frame(24,26,266,248,faint,1,0.7,16);
+line(37,220,278,220,faint,1);
+dash(153,48,153,247,muted,1,0.5);
+ring(110,147,20,muted,1,0.45);
+ring(177.5,147,24,muted,1,0.45);
+dash(110,174,cx,174,blue,1,0.55);
+dash(177.5,191,dx,191,aqua,1,0.55);
+dot(153,147,3,ink,0.6);
+for(let i=0;i<12;i++){
+const f=i/12,trail=ease(t-f*0.012,0.18,0.92);
+dot(147-91*trail*speed,147,2,blue,0.08+0.18*f);
+dot(159+45.5*trail*speed,147,2,aqua,0.08+0.18*f);
+}
+ring(153,147,12+23*q,gold,2,0.3*(1-q));
+line(cx-ax,147-ay,cx+ax,147+ay,violet,3);
+line(dx-bx,147-by,dx+bx,147+by,violet,3);
+for(let i=0;i<8;i++){
+const f=i/8,g=(i+1)/8,w=i===0?0:3*sin(i*pi/2),z=i===7?0:3*sin((i+1)*pi/2);
+line(cx-ax+2*ax*f,147-ay+2*ay*f+w,cx-ax+2*ax*g,147-ay+2*ay*g+z,violet,2,q);
+line(dx-bx+2*bx*f,147-by+2*by*f+w,dx-bx+2*bx*g,147-by+2*by*g+z,violet,2,q);
+}
+dot(cx-ax,147-ay,7,blue);
+dot(cx+ax,147+ay,7,blue);
+dot(dx-bx,147-by,10,aqua);
+dot(dx+bx,147+by,10,aqua);
+arrow(cx-5,106,cx-5-23*flight*speed,106,blue,2);
+arrow(dx+5,91,dx+5+11.5*flight*speed,91,aqua,2);
+mark(cx,240,"C",blue);
+mark(dx,240,"D",aqua);
+for(let i=0;i<5;i++){
+const v=i*10;
+line(gx,gy-sy*v,600,gy-sy*v,faint,1,0.55);
+line(gx+sx*v,gy,gx+sx*v,39,faint,1,0.55);
+}
+arrow(gx,gy,612,gy,muted,2);
+arrow(gx,gy,gx,30,muted,2);
+mark(603,276,"Eᵢ",muted);
+mark(355,34,"Eₜ",muted);
+dash(gx,gy-46*sy,gx+46*sx,gy,muted,2,0.65);
+line(gx,gy-6*sy,gx+I*sx,gy-(46-I)*sy,blue,2,0.25);
+for(let i=0;i<40;i++){
+const a=q*i/40,b=q*(i+1)/40;
+line(gx+I*a*sx,gy-(6+(40-I)*a)*sy,gx+I*b*sx,gy-(6+(40-I)*b)*sy,gold,3);
+}
+dash(px,py,px,gy,violet,1,0.8);
+dash(gx,py,px,py,blue,1,0.8);
+ring(gx+I*sx,gy-(46-I)*sy,6,ink,2,0.6);
+dot(gx,gy-6*sy,4,ink);
+dot(px,py,6,gold);
+meter("内部能",internal,1,"kJ/mol",violet);
+meter("飞离动能",trans,1,"kJ/mol",blue);

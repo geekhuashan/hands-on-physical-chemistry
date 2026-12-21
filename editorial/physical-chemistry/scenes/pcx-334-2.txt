@@ -1,0 +1,35 @@
+两个核的摆法怎么相乘？
+增加独立核
+假设每个核都有两个等能态，图中分叉只示意搭配关系。沿蓝线向右数，两个核有4个末端，三个核有8个。每添一核，每个末端都再分两路，所以Q_n＝2ᴺ。取自然对数后，每一层就贡献一个ln 2。
+===画面===
+const N=1+min(2,floor(3*t));
+const Q=pow(2,N);
+dash(110,264,530,264,faint,1.5);
+dot(110,150,9,ink);
+for(let d=1;d<4;d++){
+if(d<=N){
+const count=pow(2,d);
+const previous=pow(2,d-1);
+const x=110+140*d;
+const px=x-140;
+for(let j=0;j<8;j++){
+if(j<count){
+const y=45+210*(j+0.5)/count;
+const py=45+210*(floor(j/2)+0.5)/previous;
+line(px,py,x,y,blue,2,0.7);
+const travel=clip(t);
+dot(lerp(px,x,travel),lerp(py,y,travel),3,aqua);
+if(d===N){
+ring(x,y,8,gold,2);
+dot(x,y,4,gold);
+}else{
+dot(x,y,5,blue);
+}
+}
+}
+}
+}
+mark(110,32,"1",muted);
+mark(110+140*N,280,"Qₙ",ink);
+meter("核数",N,0,"",blue)
+meter("组合对数",log(Q),3,"",gold)

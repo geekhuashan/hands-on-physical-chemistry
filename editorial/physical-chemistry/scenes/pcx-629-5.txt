@@ -1,0 +1,33 @@
+为什么还要除以纸厚？
+加厚受光纸层
+示意沿用100勒克斯绿光，纸厚100微米时吸收一半。R先除以Nₐ，换成每平方米每秒的摩尔数。纸厚翻倍时吸收升到75%，紫色纸层的体积却翻倍，同样一平方米上得到的r꜀就降为原来的四分之三。
+===画面===
+const thickness=lerp(50,200,t)
+const depth=thickness*0.000001
+const absorbed=1-exp(-log(2)*thickness/100)
+const flux=(100/683)*0.000000555/(6.62607015*2.99792458*pow(10,-26))
+const amount=flux*0.02*absorbed/(6.02214076*pow(10,23))
+const height=0.55*thickness
+const bottom=123+height
+box(77,123,390,height,violet,0.12)
+for(let i=0;i<20;i++){
+const intensity=exp(-log(2)*thickness*(i+0.5)/2000)
+box(78,123+i*height/20,388,height/20,blue,0.43*intensity)
+}
+for(let i=0;i<18;i++){
+line(79+21*i,122,153+21*i,77,violet,2,0.33)
+}
+frame(77,123,390,height,violet,2)
+line(77,123,151,77,violet,2)
+line(151,77,541,77,violet,2)
+line(541,77,467,123,violet,2)
+line(541,77,541,bottom-46,violet,2)
+line(541,bottom-46,467,bottom,violet,2)
+dash(473,123,584,123,muted,1)
+dash(473,bottom,584,bottom,muted,1)
+line(582,123,582,bottom,violet,2)
+line(577,123,587,123,violet,2)
+line(577,bottom,587,bottom,violet,2)
+mark(605,(123+bottom)/2,"l",ink)
+meter("每平米速率",amount*pow(10,9),2,"nmol/(m²·s)",blue)
+meter("体积平均速率",amount/depth*pow(10,6),1,"µmol/(m³·s)",violet)

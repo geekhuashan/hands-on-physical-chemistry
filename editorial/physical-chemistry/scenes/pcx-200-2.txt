@@ -1,0 +1,35 @@
+比了两次，为何够了？
+缩小化学势差
+示意中，左右红箭头表示冰和蒸气各自比液水的μ高时，水分子净流向液水。两项差值都降到0，青绿路径上仍有双向交换，但没有净转移。两边既然都等于同一个μ，彼此也相等，Φ−1就只数两条等式。
+===画面===
+const gap=1-t
+const travel=2*t-floor(2*t)
+frame(76,91,78,55,blue,2,1,5)
+box(77,92,76,53,blue,0.13,4)
+oval(320,231,61,21,aqua,0.22)
+arc(320,231,60,0,pi,aqua,2,0.6)
+frame(482,91,78,55,muted,1.5,0.8,5)
+for(let i=0;i<6;i++){
+const col=i-3*floor(i/3)
+const row=floor(i/3)
+dot(94+21*col,105+23*row,4,blue)
+dot(286+33*col+8*row,225+12*row,3.5,aqua)
+dot(498+22*col+5*row,103+25*row+3*col,3.5,blue,0.72)
+}
+arrow(158,119,283,211,aqua,2,0.58)
+arrow(276,219,153,131,aqua,2,0.58)
+arrow(478,119,357,211,aqua,2,0.58)
+arrow(364,219,483,131,aqua,2,0.58)
+dot(lerp(158,283,travel),lerp(119,211,travel),4.5,aqua)
+dot(lerp(276,153,travel),lerp(219,131,travel),4.5,aqua)
+dot(lerp(478,357,travel),lerp(119,211,travel),4.5,aqua)
+dot(lerp(364,483,travel),lerp(219,131,travel),4.5,aqua)
+if(gap>0.02){
+arrow(187,111,187+61*gap,111+45*gap,red,3,gap)
+arrow(449,111,449-46*gap,111+35*gap,red,3,gap)
+}
+mark(115,64,"μᵢ",ink)
+mark(320,192,"μₗ",ink)
+mark(521,64,"μᵥ",ink)
+meter("冰液势差",20*gap,0,"J/mol",red)
+meter("汽液势差",15*gap,0,"J/mol",red)

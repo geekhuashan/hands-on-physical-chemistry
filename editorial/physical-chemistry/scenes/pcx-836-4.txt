@@ -1,0 +1,38 @@
+为什么先把窗切成细条？
+增加窗内切片
+蓝色碗底画的是完整的正弦平方密度。每条先取靠外侧的高度，红帽标出它比靠内侧高度多出的部分。切片从8条增至40条，红帽越来越薄，密度乘条宽的总和便贴近积分给出的窗内概率。
+===画面===
+const L=10;
+const d=0.10;
+const n=8+2*floor(16*t);
+const w=2*d/n;
+const P=2*d/L-sin(4*pi*d/L)/(2*pi);
+line(60,245,580,245,muted,2);
+line(320,255,320,40,muted,2);
+dash(100,245,100,55,muted,1);
+dash(540,245,540,55,muted,1);
+for(let i=0;i<40;i++){
+if(i<n){
+const a=-d+i*w;
+const b=a+w;
+const outer=max(abs(a),abs(b));
+const inner=min(abs(a),abs(b));
+const hi=2/L*pow(sin(2*pi*outer/L),2);
+const lo=2/L*pow(sin(2*pi*inner/L),2);
+box(320+2200*a,245-200000*lo,2200*w,200000*lo,aqua,0.3);
+box(320+2200*a,245-200000*hi,2200*w,200000*(hi-lo),red,0.28);
+frame(320+2200*a,245-200000*hi,2200*w,200000*hi,gold,1);
+}
+}
+for(let i=0;i<80;i++){
+const a=-0.115+0.23*i/80;
+const b=-0.115+0.23*(i+1)/80;
+line(320+2200*a,245-200000*2/L*pow(sin(2*pi*a/L),2),320+2200*b,245-200000*2/L*pow(sin(2*pi*b/L),2),blue,3);
+}
+mark(345,35,"ρ",ink);
+mark(600,245,"y",ink);
+mark(100,272,"−δ",muted);
+mark(540,272,"δ",muted);
+mark(320,272,"0",muted);
+meter("切片宽",w,3,"nm",gold);
+meter("窗内概率",P,8,"",blue);

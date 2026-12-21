@@ -1,0 +1,31 @@
+升到多热，两份修正才打平？
+调高入口温度
+用等臂秤作示意，蓝箭头的长度对应两份吸引修正 2a/(RT)，紫箭头对应恒定的 b。升温让蓝箭头缩短，约852 K 时秤梁放平，分子相减得零。再升温，右侧压低，μ 就变负。
+===画面===
+const temp=300+700*t
+const attraction=2*0.137*1000000/(8.314*temp)
+const occupied=3.87e-5*1000000
+const angle=0.004*(occupied-attraction)
+const dx=206*cos(angle)
+const dy=206*sin(angle)
+const left=320-dx
+const right=320+dx
+const ly=184-dy
+const ry=184+dy
+dash(86,184,554,184,muted,1,0.75)
+line(320,184,289,257,muted,3)
+line(320,184,351,257,muted,3)
+line(277,257,363,257,ink,3)
+line(left,ly,right,ry,ink,5)
+ring(320,184,8,gold,3)
+dot(left,ly,5,blue)
+dot(right,ry,5,violet)
+const leftTop=ly-10-1.28*attraction
+const rightTop=ry-10-1.28*occupied
+arrow(left,leftTop,left,ly-9,blue,5)
+arrow(right,rightTop,right,ry-9,violet,5)
+mark(left+55,leftTop+9,"2a/RT",blue)
+mark(right+30,rightTop+8,"b",violet)
+mark(320,105,"T",gold)
+meter("入口温度",temp,0,"K",gold)
+meter("修正差值",attraction-occupied,1,"cm³/mol",blue)

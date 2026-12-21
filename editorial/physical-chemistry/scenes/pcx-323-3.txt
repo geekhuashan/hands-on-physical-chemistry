@@ -1,0 +1,29 @@
+半径翻倍，能量为何翻四倍？
+增大费米半径
+金色正方形只是平方运算的几何示意，边长对应ℏk_F，面积对应它的平方。边长翻倍后，四块原大的蓝色方格恰好铺满。再除以恒定的2m，能量仍翻四倍，从约7.0升到28电子伏。
+===画面===
+const a=1+t;
+const k0=pow(3*pi*pi*8.5e28,1/3);
+const kf=k0*a;
+const p=1.055e-34*kf;
+const energy=p*p/(2*9.11e-31*1.602e-19);
+const s=90*a;
+const left=320-s/2;
+const top=145-s/2;
+box(left,top,s,s,gold,0.17);
+frame(left,top,s,s,gold,3);
+frame(left,top,90,90,blue,2);
+if(a>1){
+line(left+90,top,left+90,top+s,blue,2);
+line(left,top+90,left+s,top+90,blue,2);
+}
+dash(left,top+s+7,left,top+s+27,muted,1);
+dash(left+s,top+s+7,left+s,top+s+27,muted,1);
+line(left,top+s+19,left+s,top+s+19,ink,2);
+line(left,top+s+14,left,top+s+24,ink,2);
+line(left+s,top+s+14,left+s,top+s+24,ink,2);
+mark(320,top+s+43,"ℏk_F",ink);
+mark(left+45,top+45,"E₀",blue);
+mark(left+s+54,145,"E_F",gold);
+meter("费米波数",kf/1e10,2,"10¹⁰ m⁻¹",blue);
+meter("费米能",energy,1,"eV",gold);

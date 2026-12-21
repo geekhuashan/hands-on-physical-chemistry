@@ -1,0 +1,75 @@
+多打些气，球皮会被推多紧？
+球内200千帕
+球内220千帕
+球内轻敲|顺着进气管看向篮球剖面，补气让球里分子增多，金点撞到方盒右壁便折返。|I_x=2m\lvert v_x\rvert
+折返计时|跟着金点从右壁往返一趟，把右壁每次收到的冲量除以两次撞击的间隔。|\bar F_x=\frac{2m\lvert v_x\rvert}{2L/\lvert v_x\rvert}=\frac{mv_x^2}{L}
+读出压强|沿右图金点向左读绝对压强，温度和球内体积固定时，它随物质的量成正比。|p=\frac{nRT}{V}
+假设七升篮球在三百开尔文下等温补气，两档均从绝对压强一百八十千帕出发，亮点只示意分子增多与碰壁，运动刻意放慢。
+篮球与方盒
+气量与压强
+缓慢补气
+===画面===
+const volume=0.007, gasConstant=8.314, temperature=300;
+const targetPressure=k===0?200:220, progress=ease(t,0,0.94);
+const pressure=lerp(180,targetPressure,progress), amount=pressure*1000*volume/(gasConstant*temperature);
+const bx=151, by=147, radius=107, leftWall=93, rightWall=211, topWall=99, bottomWall=194;
+const phase=0.26+7.6*min(t,0.96), cycle=phase-2*floor(phase/2);
+const travel=1-abs(cycle-1), particleX=lerp(leftWall,rightWall,travel);
+const direction=cycle<1?1:-1, impact=1-clip(abs(cycle-1)/0.24);
+dot(bx,by,radius,gold,0.19);
+oval(119,93,59,35,gold,0.08);
+arc(bx,by,radius,0,2*pi,gold,3);
+arc(151,24,145,0.75,2.39,gold,2,0.65);
+arc(151,270,145,3.89,5.53,gold,2,0.65);
+line(44,147,258,147,gold,2,0.55);
+line(151,40,151,254,gold,2,0.45);
+box(250,132,11,27,muted,0.95,4);
+line(260,145,281,145,muted,5);
+line(281,145,281,217,muted,5);
+line(281,217,267,217,muted,5);
+const inletPulse=1-clip((t-0.94)/0.06);
+arrow(281,193,281,158,aqua,2,0.18+0.75*inletPulse);
+arrow(277,145,255,145,aqua,2,0.18+0.75*inletPulse);
+box(leftWall,topWall,rightWall-leftWall,bottomWall-topWall,blue,0.17,3);
+frame(leftWall,topWall,rightWall-leftWall,bottomWall-topWall,muted,1.6,1,3);
+line(rightWall,topWall,rightWall,bottomWall,blue,3);
+dash(leftWall,151,rightWall,151,muted,1,0.55);
+for(let i=0;i<20;i++){
+const driftX=i*0.618+t*(4.8+0.44*(i-3*floor(i/3))), driftY=i*0.417+t*(3.4+0.38*(i-5*floor(i/5)));
+const fx=1-abs(driftX-2*floor(driftX/2)-1), fy=1-abs(driftY-2*floor(driftY/2)-1);
+const visibility=i<17?0.66:0.66*clip((pressure-180)/13-(i-17));
+dot(lerp(96,208,fx),lerp(104,189,fy),2.7,aqua,visibility);
+}
+arrow(particleX-19*direction,151,particleX,151,gold,1.8,1-0.68*impact);
+dot(particleX,151,4.6,gold);
+ring(rightWall,151,8+13*(1-impact),gold,1.5,impact);
+arrow(rightWall+3,151,rightWall+30,151,gold,2.7,0.13+0.87*impact);
+const gx=378, gy=249, gw=209, gh=208;
+const lowAmount=175000*volume/(gasConstant*temperature), highAmount=225000*volume/(gasConstant*temperature);
+const initialAmount=180000*volume/(gasConstant*temperature);
+const initialX=gx+gw*(initialAmount-lowAmount)/(highAmount-lowAmount), initialY=gy-gh*(180-175)/50;
+const currentX=gx+gw*(amount-lowAmount)/(highAmount-lowAmount), currentY=gy-gh*(pressure-175)/50;
+for(let i=0;i<5;i++){
+const gridX=gx+gw*i/5, gridY=gy-gh*i/5;
+line(gridX,gy,gridX,gy-gh,faint,1,0.46);
+line(gx,gridY,gx+gw,gridY,faint,1,0.46);
+}
+arrow(gx,gy,603,gy,muted,1.7);
+arrow(gx,gy,gx,26,muted,1.7);
+mark(606,268,"n",ink);
+mark(359,31,"p",ink);
+line(gx,gy,gx+gw,gy-gh,blue,2,0.5);
+const referenceY=gy-gh*(200-175)/50, referenceX=gx+gw*(200-175)/50;
+dash(gx,referenceY,referenceX,referenceY,muted,1,0.5);
+ring(referenceX,referenceY,4,muted,1.4,0.8);
+dash(gx,initialY,initialX,initialY,muted,1,0.62);
+ring(initialX,initialY,4.5,ink,1.5,0.85);
+line(initialX,initialY,currentX,currentY,aqua,3.3);
+dash(gx,currentY,currentX,currentY,gold,1.3,0.74);
+dash(currentX,currentY,currentX,gy,gold,1.3,0.74);
+dot(gx,currentY,3,gold);
+dot(currentX,gy,3,gold);
+ring(currentX,currentY,9,gold,1.2,0.6);
+dot(currentX,currentY,5,gold);
+meter("物质的量",amount,3,"mol",aqua);
+meter("绝对压强",pressure,1,"kPa",gold);

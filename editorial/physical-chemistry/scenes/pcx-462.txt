@@ -1,0 +1,77 @@
+铜徽章镀铜时，两个负号为何相乘？
+降至290mV
+回到340mV
+辨偏移|左侧金属徽章外缘逐渐覆上铜色，跟着电势刻尺上的金点，看它离平衡刻线还有多远。|\eta=\varphi-\varphi_{\rm eq}
+循电流|右图向左是负超电势，向下是负电流密度，金点沿示意直线移动，虚线投回两轴。|\mathrm dq=jA\,\mathrm dt
+算耗散|青色矩形的宽和高分别取两个负读数的大小，相乘得到每平方米的耗散功率。|P_{\rm irr}/A=j\eta\ge0
+假设温度和表面活度固定，电流密度随超电势线性变化，图中镀层厚度作放大示意，负五十毫伏处的耗散为每平方米一瓦。
+铜镀徽章
+动力学耗散
+调节阴极电势
+===画面===
+const u=clip(t/0.92), s=k===0?u:1-u, start=k===0?0:1;
+const potential=0.340-0.050*s, eta=potential-0.340, density=-20*s, power=density*eta;
+const plated=k===0?u*u:1+2*u-u*u, coat=1+5*plated, scaleY=62+140*s;
+const ox=575, oy=56, dx=191, dy=172, px=ox-dx*s, py=oy+dy*s;
+box(0,0,640,300,faint);
+line(321,29,321,271,faint,1,0.5);
+box(36,79,192,172,blue,0.07,13);
+box(40,117,184,130,blue,0.14,9);
+line(42,117,222,117,blue,2,0.72);
+line(46,121,218,121,aqua,1,0.24);
+line(36,78,36,239,muted,3);
+line(228,78,228,239,muted,3);
+arc(49,239,13,pi/2,pi,muted,3);
+arc(215,239,13,0,pi/2,muted,3);
+line(49,252,215,252,muted,3);
+line(160,35,160,132,ink,4,0.85);
+line(160,35,211,35,ink,4,0.85);
+dot(214,35,4,gold);
+for(let i=0;i<16;i++){
+const col=i%4, row=floor(i/4), phase=(u*1.65+i*0.263)%1;
+const ix=52+col*15+(row%2)*5, iy=138+row*28;
+const pull=0.53*s*phase, ionX=lerp(ix,112,pull), ionY=lerp(iy,185,pull*0.45);
+dot(ionX,ionY,3.1,aqua,0.72);
+dot(ionX-0.7,ionY-0.8,0.9,ink,0.54);
+}
+arrow(76,189,107,189,aqua,2,0.78*s);
+arrow(207,195,203,195,aqua,2,0.78*s);
+dot(160,187,41+coat,"#b97043");
+ring(160,187,40+coat,gold,1.8,0.9);
+dot(160,187,40,"#475c72");
+ring(160,187,35,ink,1,0.32);
+ring(160,187,29,muted,1,0.52);
+for(let i=0;i<10;i++){
+const angle=-pi/2+i*pi/5, next=angle+pi/5, radius=i%2===0?23:10, nextRadius=i%2===0?10:23;
+line(160+radius*cos(angle),187+radius*sin(angle),160+nextRadius*cos(next),187+nextRadius*sin(next),gold,2,0.8);
+}
+line(259,62,259,214,muted,2,0.75);
+for(let i=0;i<6;i++){
+const tickY=62+28*i;
+line(253,tickY,265,tickY,muted,1,0.8);
+}
+dash(243,62,281,62,aqua,1,0.85);
+ring(259,62+140*start,6,muted,1.5);
+line(259,62,259,scaleY,gold,3,0.8);
+dot(259,scaleY,4.5,gold);
+mark(277,234,"φ",ink);
+for(let i=0;i<6;i++){
+const gridX=ox-dx*i/5, gridY=oy+dy*i/5;
+line(gridX,oy,gridX,oy+dy,faint,1,0.45);
+line(ox-dx,gridY,ox,gridY,faint,1,0.45);
+}
+if(s>0){
+box(px,oy,dx*s,dy*s,aqua,0.23);
+dash(px,oy,px,py,gold,1.5,0.9);
+dash(px,py,ox,py,gold,1.5,0.9);
+}
+arrow(365,oy,592,oy,muted,2);
+arrow(ox,245,ox,37,muted,2);
+mark(609,oy,"η",ink);
+mark(598,35,"j",ink);
+line(ox-dx,oy+dy,ox,oy,blue,2,0.68);
+line(ox-dx*start,oy+dy*start,px,py,aqua,3,0.9);
+ring(ox-dx*start,oy+dy*start,7,muted,1.5);
+dot(px,py,5,gold);
+meter("阴极电势",potential,3,"V",gold);
+meter("耗散功率密度",power,3,"W/m²",aqua);

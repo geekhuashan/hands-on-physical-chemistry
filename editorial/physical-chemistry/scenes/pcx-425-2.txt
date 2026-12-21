@@ -1,0 +1,33 @@
+截距取反，怎么就连到焓？
+沿曲线移切点
+从金点沿紫色切线退到T＝0，蓝色竖段表示电动势减少量TEₜ。切点在300开尔文时，这一段是0.030伏，截距便是1.101减0.030伏。把截距取反再乘nF，就得到反应焓变。
+===画面===
+const temp=290+20*t
+const u=temp-300
+const e=1.101+0.0001*u+0.000001*u*u
+const slope=0.0001+0.000002*u
+const intercept=e-temp*slope
+const ax=83
+const ay=251
+const px=ax+1.43*temp
+const py=ay-4000*(e-1.06)
+const iy=ay-4000*(intercept-1.06)
+arrow(ax,ay,582,ay,muted,2)
+arrow(ax,ay,ax,38,muted,2)
+line(77,240,89,234,ink,2)
+line(77,246,89,240,ink,2)
+mark(58,43,"E",muted)
+mark(600,251,"T",muted)
+mark(ax,274,"0",muted)
+dash(ax,iy,px,iy,muted,1)
+dash(px,iy,px,ay,muted,1)
+line(ax,iy,px,py,violet,3)
+arrow(px,py,px,iy,blue,3)
+line(px-7,iy,px+7,iy,blue,2)
+dot(ax,iy,5,violet)
+dot(px,py,6,gold)
+mark(px,py-23,"E",ink)
+mark(px+41,(py+iy)/2,"TEₜ",blue)
+mark(px,274,"T",ink)
+meter("纵截距",intercept,4,"V",violet)
+meter("反应焓变",-2*96485*intercept/1000,2,"kJ/mol",blue)

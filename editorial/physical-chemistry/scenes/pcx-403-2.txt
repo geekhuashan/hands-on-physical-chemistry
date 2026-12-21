@@ -1,0 +1,34 @@
+浓度四倍，拖曳为何翻倍？
+收紧离子氛
+金色钠离子向右漂移，青色离子氛带水向左，红箭头标出反向拖曳，微观位置均为示意。浓度从0.25增至1毫摩尔每升，氛的尺度减半，倒数翻倍，因此−a√(c/c°)的扣减也翻倍。
+===画面===
+const c=0.00025+0.00075*t;
+const q=sqrt(c);
+const s=sqrt(0.00025/c);
+const r=90*s;
+const loss=-60.2*q;
+oval(320,155,r*1.7,r,aqua,0.10);
+oval(320,155,r*1.25,r*0.75,aqua,0.10);
+ring(320,155,r,aqua,2,0.55);
+for(let i=0;i<10;i++){
+const ang=2*pi*i/10;
+const px=320+1.35*r*cos(ang);
+const py=155+0.82*r*sin(ang);
+dot(px,py,7,aqua);
+line(px-3,py,px+3,py,ink,1.5);
+}
+for(let i=0;i<3;i++){
+const yy=110+45*i;
+const len=55*q/sqrt(0.00025);
+arrow(555,yy,555-len,yy,blue,3);
+}
+dot(320,155,18,gold);
+line(312,155,328,155,ink,2);
+line(320,147,320,163,ink,2);
+arrow(342,155,410,155,gold,4);
+arrow(298,155,298-38*q/sqrt(0.00025),155,red,4);
+line(320,155,320,155-r,violet,2);
+mark(320,155-r-20,"ℓ",violet);
+mark(420,128,"Na⁺",gold);
+meter("浓度",c*1000,2,"mmol/L",aqua);
+meter("电泳改变量",loss,2,"S·cm²/mol",red);

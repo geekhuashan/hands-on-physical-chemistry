@@ -1,0 +1,49 @@
+温区切细，红角为什么会变小？
+把温区切细
+固定出风310开尔文，每片的宽是温差，青色高度是10/T。红角是把整片都按偏冷的左端计算时多算的面积。把10开尔文切到每片约1开尔文，红角就缩小，青色面积正是含 ln 的式子给出的净熵流率。
+===画面===
+const capacity=10
+const inlet=300
+const outlet=310
+const span=outlet-inlet
+const slice=span/(1+11*t)
+const scale=3450
+const base=235
+const left=102
+const width=454
+dash(left,120,573,120,muted,1,0.5)
+dash(556,120,556,base,muted,1,0.7)
+for(let i=0;i<12;i++){
+const a=i*slice
+const b=min(span,a+slice)
+if(a<b){
+const x=left+width*a/span
+const y=base-scale*capacity/(inlet+a)
+box(x,y,width*(b-a)/span,base-y,red,0.85)
+line(x,y,left+width*b/span,y,red,1)
+}
+}
+for(let i=0;i<100;i++){
+const dx=width/100
+const a=span*i/100
+const b=span*(i+1)/100
+const y=base-scale*capacity/(inlet+a)
+const next=base-scale*capacity/(inlet+b)
+box(left+i*dx,y,dx,base-y,aqua)
+line(left+i*dx,y,left+(i+1)*dx,next,aqua,1)
+}
+for(let i=1;i<12;i++){
+const a=i*slice
+if(a<span){
+const x=left+width*a/span
+line(x,base-scale*capacity/(inlet+a),x,base,ink,1,0.35)
+}
+}
+arrow(77,base,589,base,muted,2)
+arrow(77,base,77,53,muted,2)
+mark(77,32,"10/T",ink)
+mark(602,235,"T",ink)
+mark(left,259,"Tᵢ",ink)
+mark(556,259,"Tₒ",ink)
+meter("温片宽",slice,2,"K",red)
+meter("青色面积",capacity*log(outlet/inlet),3,"W/K",aqua)

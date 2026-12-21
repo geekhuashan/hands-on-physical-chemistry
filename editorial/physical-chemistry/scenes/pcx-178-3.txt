@@ -1,0 +1,39 @@
+粒子多了，冰点降多少？
+增加粒子倍数
+半千克水里投0.050摩尔，投料浓度固定。粒子倍数从1增到2，金色液面从蓝线经青线降至紫线。它与纯水冰点的距离表示降幅，经过青线时降幅为0.279开尔文。
+===画面===
+const mass = 0.500
+const n = 0.050
+const b0 = n/mass
+const factor = 1+t
+const kf = 1.86
+const drop = kf*factor*b0
+const top = 42
+const scale = 445
+const y = top+scale*drop
+const first = top+scale*kf*b0
+const half = top+scale*kf*1.5*b0
+const last = top+scale*kf*2*b0
+line(182,228,182,45,muted,2)
+arrow(182,57,182,34,muted,2)
+mark(153,40,"T",muted)
+dash(183,top,432,top,muted,1)
+dash(183,first,432,first,faint,1)
+dash(183,half,432,half,faint,1)
+dash(183,last,432,last,faint,1)
+line(175,first,193,first,blue,3)
+line(175,half,193,half,aqua,3)
+line(175,last,193,last,violet,3)
+box(431,31,40,211,blue,0.08,20)
+frame(431,31,40,211,muted,2,1,20)
+box(442,y,18,245-y,gold,0.88,8)
+dot(451,249,21,gold)
+ring(451,249,21,muted,2)
+line(413,y,441,y,gold,3)
+line(333,top,363,top,muted,2)
+arrow(348,top+2,348,y,gold,3)
+dash(348,y,411,y,gold,1)
+mark(296,(top+y)/2,"ΔTｆ",ink)
+mark(508,top,"T₀",muted)
+meter("粒子倍数",factor,2,"无量纲",blue)
+meter("冰点降幅",drop,3,"K",gold)

@@ -1,0 +1,79 @@
+这盆热水要添多少冷水才到三十五度？
+加水1千克
+兑到35度
+添水入盆|水瓢倒入二十度的冷水，浴盆水面随加入量上升，温度计显示搅匀后的温度。|Q_h+Q_c=0
+热量对账|沿蓝线向右看，冷水越多，共同温度越低，热水放出的热量等于冷水吸收的热量。|m_h(T_h-T_f)=m_c(T_f-T_c)
+读出终温|顺着金点的虚线读加水量和终温，切换按钮，看要让水再凉一些还得添多少。|T_f=\frac{90+20m_c}{2+m_c}
+假设两份清水比热相同、盆不吸热、混合不散热且搅拌做功可忽略，二千克四十五度的热水加入一千克冷水后约为三十六点七度。
+水瓢与浴盆
+加水与终温
+倒入更多冷水
+===画面===
+const u=ease(t,0,0.93), mEnd=k===0?1:4/3, m=mEnd*u, tf=(90+20*m)/(2+m);
+const x0=376, xScale=153, y0=247, yScale=16, px=x0+xScale*m, py=y0-yScale*(tf-34);
+const endX=x0+xScale*mEnd, endY=y0-yScale*((90+20*mEnd)/(2+mEnd)-34);
+const surface=212-37*m, cx=103+19*u, cy=67+13*u, tilt=0.14+0.43*sin(pi*u);
+const spoutX=cx+32, spoutY=cy+10, flow=ease(u,0,0.09)*(1-ease(u,0.87,1));
+const leftSurface=59+(surface-148)*0.43, rightSurface=269-(surface-148)*0.43;
+line(320,31,320,269,faint,1,0.7);
+oval(164,266,105,9,faint,0.48);
+line(59,148,101,246,muted,7);
+line(269,148,227,246,muted,7);
+box(99,241,130,13,muted,1,6);
+for(let i=0;i<30;i++){
+const y=surface+(244-surface)*(i+0.5)/30, xl=59+(y-148)*0.43, xr=269-(y-148)*0.43;
+line(xl,y,xr,y,blue,3.5,0.40+0.18*i/29);
+}
+line(leftSurface,surface,rightSurface,surface,aqua,3);
+dash(87,212,241,212,ink,1.2,0.42);
+line(53,147,275,147,ink,2,0.44);
+box(47,139,234,10,muted,1,5);
+line(51,141,277,141,ink,1.5,0.55);
+line(cx-23,cy-7,cx-73,cy-23,muted,9);
+line(cx-25,cy-9,cx-73,cy-25,ink,2,0.58);
+oval(cx,cy+5,34,16,muted);
+oval(cx,cy,35,11,ink,0.92);
+oval(cx,cy+1,31,8,blue,0.48);
+oval(cx+5*u,cy+3,27-21*u,5-3*u,aqua,0.85);
+line(cx-32,cy-1,cx+32,cy+10,aqua,2,0.5+0.5*flow);
+for(let i=0;i<9;i++){
+const s=i/9+t*16-floor(i/9+t*16), dx=spoutX+26*s, dy=spoutY+18*s+(surface-spoutY-18)*s*s;
+dot(dx,dy,2.1+1.1*tilt,aqua,flow);
+}
+oval(spoutX+26,surface+2,9+7*flow,2.5,aqua,flow*0.75);
+oval(spoutX+26,surface+4,17+7*flow,1.3,ink,flow*0.35);
+const probeX=221, bulbY=217, thermY=129+5*(45-tf);
+box(probeX-6,118,12,99,ink,0.95,6);
+box(probeX-3,123,6,94,faint,1,3);
+box(probeX-2,thermY,4,bulbY-thermY,gold,1,2);
+dot(probeX,bulbY,8,ink);
+dot(probeX,bulbY,5,gold);
+for(let i=0;i<5;i++){
+line(probeX+8,129+i*12,probeX+13,129+i*12,ink,1,0.65);
+}
+for(let i=0;i<7;i++){
+const gy=y0-i*32;
+line(x0,gy,602,gy,faint,1,0.68);
+}
+for(let i=0;i<5;i++){
+const gx=x0+i*51;
+line(gx,55,gx,y0,faint,1,0.52);
+}
+arrow(x0,y0,606,y0,muted,1.7);
+arrow(x0,y0,x0,42,muted,1.7);
+mark(358,45,"T",ink);
+mark(609,266,"m",ink);
+for(let i=0;i<48;i++){
+const a=1.44*i/48, b=1.44*(i+1)/48, h=min(b,m);
+line(x0+xScale*a,y0-yScale*((90+20*a)/(2+a)-34),x0+xScale*b,y0-yScale*((90+20*b)/(2+b)-34),blue,2.7,0.73);
+if(h>a){
+line(x0+xScale*a,y0-yScale*((90+20*a)/(2+a)-34),x0+xScale*h,y0-yScale*((90+20*h)/(2+h)-34),aqua,3.3);
+}
+}
+ring(x0,y0-11*yScale,5,ink,1.5);
+ring(endX,endY,8,blue,1.8);
+dash(px,py,px,y0,gold,1.3,0.68);
+dash(x0,py,px,py,gold,1.3,0.68);
+dot(px,py,5,gold);
+meter("加水量",m,2,"kg",blue);
+meter("混合温度",tf,1,"°C",blue);

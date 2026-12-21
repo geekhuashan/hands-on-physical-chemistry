@@ -1,0 +1,27 @@
+错位翻倍，S为什么变四倍？
+拉大平衡位移
+左侧金箭头表示从新弧底指向旧弧底的位移Δq，右侧蓝线表示固定的振动长度ℓ。拖到最右，金色正方形边长翻倍，面积变为四倍。蓝色方格面积不变，S是两块面积之比的一半，从0.6升到2.4。
+===画面===
+const d = sqrt(1.2) * (1 + t)
+const ell = 88
+const a = ell * d
+const x = 249
+const y = 244
+box(x-a,y-a,a,a,gold,0.16)
+frame(x-a,y-a,a,a,gold,2)
+box(x,y-ell,ell,ell,blue,0.12)
+frame(x,y-ell,ell,ell,blue,2)
+line(51,y,440,y,muted,1)
+dash(x-a,y-a,x-a,269,muted,1)
+dash(x,y-ell,x,269,muted,1)
+arrow(x-a,262,x,262,gold,3)
+line(x,262,x+ell,262,blue,3)
+line(x+ell,255,x+ell,269,blue,2)
+dot(x-a,y,4,gold)
+dot(x,y,4,ink)
+mark(x-a/2,282,"Δq",ink)
+mark(x+ell/2,282,"ℓ",blue)
+mark(x-a/2,y-a/2,"Δq²",ink)
+mark(x+ell/2,y-ell/2,"ℓ²",blue)
+meter("相对位移",d,2,"1",gold)
+meter("位移参数",d*d/2,2,"1",blue)

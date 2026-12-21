@@ -1,0 +1,30 @@
+离轴两倍，A会剩多少？
+拉长无重细杆
+两颗金珠的质量各为一原子质量单位。拉长细杆时，蓝段所示的离轴距离r从一埃增至两埃，总转动惯量Iₐ变为四倍。普朗克常数h固定，因此转动常数A降为原来的四分之一。
+===画面===
+const r = 1 + t
+const span = 98 * r
+const cx = 320
+const cy = 151
+const scaledI = 2 * 1.66 * r * r
+const frequency = 66260.7015 / (8 * pi * pi * scaledI)
+oval(cx, cy, span, span * 0.31, faint, 0.34)
+for(let i=0;i<36;i++){
+const a0 = 2 * pi * i / 36
+const a1 = 2 * pi * (i + 1) / 36
+line(cx + span * cos(a0), cy + span * 0.31 * sin(a0), cx + span * cos(a1), cy + span * 0.31 * sin(a1), muted, 1, 0.65)
+}
+arrow(cx, 242, cx, 48, muted, 2)
+line(cx - span, cy, cx, cy, muted, 5)
+line(cx, cy, cx + span, cy, blue, 5)
+arrow(cx + 45, cy + span * 0.3, cx + 13, cy + span * 0.31, aqua, 3)
+dot(cx, cy, 7, ink)
+dot(cx - span, cy, 15, gold)
+dot(cx + span, cy, 15, gold)
+dot(cx - span - 4, cy - 5, 4, ink, 0.22)
+dot(cx + span - 4, cy - 5, 4, ink, 0.22)
+mark(cx + 23, 47, "a", muted)
+mark(cx + span / 2, 123, "r", blue)
+mark(cx - span, 118, "m", gold)
+meter("转动惯量", scaledI, 2, "10⁻⁴⁷ kg·m²", blue)
+meter("转动常数", frequency, 1, "GHz", gold)

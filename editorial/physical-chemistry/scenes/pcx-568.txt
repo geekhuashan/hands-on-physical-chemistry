@@ -1,0 +1,70 @@
+把桥的一端降十格，哪边更难爬？
+反应焓负40
+反应焓负50
+两端起步|用拱桥代替暖手袋里的复杂反应，青珠和紫珠从两端出发，平衡时正逆速率相等。|K=k_f/k_r
+同峰量高|沿两侧虚线向上量到同一峰顶，再比较正逆速率对升温的响应，对数比求导变成两项相减。|RT^2\frac{d\ln K}{dT}=E_{a,f}-E_{a,r}
+降低右端|同一斜率乘上温度因子也等于反应焓，切换时看紫珠要多爬十格，青珠仍只爬六十格。|E_{a,r}=60-\Delta_rH^\circ
+桥高示意同一温度下的假设算例，每格代表一千焦每摩尔，反应焓为负四十时，紫珠到峰顶的读数是一百千焦每摩尔。
+双珠拱桥
+正逆门槛
+推动双珠登桥
+===画面===
+const drop=40+10*k, forward=60, reverse=forward+drop, u=ease(t,0,0.96);
+const xa=44, xp=157, xb=270, ly=76, ls=1.49, la=ly+ls*forward, lb=ly+ls*reverse;
+const ga=393, gp=479, gb=565, gy=56, gs=1.63, ya=gy+gs*forward, yb=gy+gs*reverse;
+const ax=lerp(xa,xp,u), bx=lerp(xb,xp,u), shape=(1+cos(pi*u))/2;
+const ay=ly+ls*forward*shape, by=ly+ls*reverse*shape;
+const pa=lerp(ga,gp,u), pb=lerp(gb,gp,u), qa=gy+gs*forward*shape, qb=gy+gs*reverse*shape;
+line(320,30,320,270,faint,1,.65);
+box(28,255,258,13,muted,.19,5);
+line(29,255,285,255,muted,2,.8);
+box(34,la,31,255-la,blue,.25,3);
+frame(34,la,31,255-la,blue,1,.78,3);
+box(249,lb,31,255-lb,violet,.32,3);
+frame(249,lb,31,255-lb,violet,1,.84,3);
+line(54,la+10,54,254,muted,2,.48);
+line(260,lb+7,260,254,muted,2,.48);
+for(let i=0;i<10;i++){
+const px=57+22*i, v=abs(px-xp)/(xb-xp), h=px<xp?forward:reverse, top=ly+ls*h*(1-cos(pi*v))/2;
+line(px,top+6,px,254,muted,1,.32);
+}
+for(let i=0;i<48;i++){
+const x0=lerp(xa,xb,i/48), x1=lerp(xa,xb,(i+1)/48), h=i<24?forward:reverse;
+const y0=ly+ls*h*(1-cos(pi*abs(x0-xp)/(xb-xp)))/2, y1=ly+ls*h*(1-cos(pi*abs(x1-xp)/(xb-xp)))/2;
+line(x0,y0+5,x1,y1+5,blue,10,.48);
+line(x0,y0,x1,y1,ink,2,.86);
+}
+ring(xa,la-10,7,aqua,1,.46);
+ring(xb,lb-10,7,violet,1,.55);
+dot(ax,ay-11,8,aqua);
+dot(bx,by-11-16*ease(u,.83,1),8,violet);
+dot(ax-2,ay-14,2,ink,.85);
+dot(bx-2,by-14-16*ease(u,.83,1),2,ink,.85);
+arrow(370,249,370,33,muted,1.6);
+arrow(370,249,601,249,muted,1.6);
+mark(352,38,"E",ink);
+mark(605,265,"ξ",ink);
+for(let i=0;i<12;i++){
+const yy=gy+gs*10*i;
+line(368,yy,591,yy,faint,1,.52);
+}
+dash(374,gy,588,gy,muted,1,.75);
+dash(374,ya,gp,ya,aqua,1,.61);
+dash(gp,yb,590,yb,violet,1,.72);
+arrow(386,ya,386,gy,aqua,2,.64);
+arrow(582,yb,582,gy,violet,2,.72);
+for(let i=0;i<48;i++){
+const x0=lerp(ga,gb,i/48), x1=lerp(ga,gb,(i+1)/48), h=i<24?forward:reverse;
+const y0=gy+gs*h*(1-cos(pi*abs(x0-gp)/(gb-gp)))/2, y1=gy+gs*h*(1-cos(pi*abs(x1-gp)/(gb-gp)))/2;
+const mid=(x0+x1)/2, passed=mid<gp?mid<=pa:mid>=pb;
+line(x0,y0,x1,y1,passed?(mid<gp?aqua:violet):blue,passed?3:2,.94);
+}
+dash(386,qa,pa,qa,aqua,1,.58);
+dash(pb,qb,582,qb,violet,1,.65);
+ring(ga,ya,4,aqua,1.5,.85);
+ring(gb,yb,4,violet,1.5,.85);
+ring(gp,gy,10,gold,1,.52);
+ring(pb,qb,7,violet,2);
+dot(pa,qa,4.5,aqua);
+meter("青珠升高",forward*(1-shape),1,"kJ/mol",aqua);
+meter("紫珠升高",reverse*(1-shape),1,"kJ/mol",violet);

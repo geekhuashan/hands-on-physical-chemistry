@@ -1,0 +1,39 @@
+两边各挪一格为何省能？
+缩小拨动幅度
+χ取2.5，灰切线在等摩尔处水平。金弦中点低于灰线，表示拨动后平均自由能下降。把这项带符号的变化量除以单侧步长的平方再乘二，所得估值随步长缩小趋近曲率−1。
+===画面===
+const d=0.30-0.24*t
+const a=0.5-d
+const b=0.5+d
+const chi=2.5
+const f0=log(0.5)+chi*0.25
+const fa=a*log(a)+(1-a)*log(1-a)+chi*a*(1-a)
+const fb=b*log(b)+(1-b)*log(1-b)+chi*b*(1-b)
+const change=(fa+fb)/2-f0
+const xa=320-600*d
+const xb=320+600*d
+const ya=99-3000*(fa-f0)
+const yb=99-3000*(fb-f0)
+const ym=(ya+yb)/2
+arrow(68,246,578,246,muted,1.5)
+arrow(68,246,68,37,muted,1.5)
+dash(68,99,565,99,muted,1.5)
+dash(320,50,320,246,faint,1.5)
+for(let i=0;i<80;i++){
+const u=0.10+i*0.01
+const v=u+0.01
+const fu=u*log(u)+(1-u)*log(1-u)+chi*u*(1-u)
+const fv=v*log(v)+(1-v)*log(1-v)+chi*v*(1-v)
+line(20+600*u,99-3000*(fu-f0),20+600*v,99-3000*(fv-f0),blue,2.5)
+}
+dash(xa,ya,xa,246,muted,1)
+dash(xb,yb,xb,246,muted,1)
+line(xa,ya,xb,yb,gold,3)
+line(320,99,320,ym,red,2)
+dot(xa,ya,5,gold)
+dot(xb,yb,5,gold)
+mark(592,246,"x",muted)
+mark(68,24,"f",muted)
+mark(320,267,"½",muted)
+meter("单侧步长",d,2,"",blue)
+meter("曲率估值",2*change/(d*d),3,"",red)

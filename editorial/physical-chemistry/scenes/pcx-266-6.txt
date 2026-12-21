@@ -1,0 +1,29 @@
+偏移减半为何只剩四分之一？
+把偏移减半
+青色正方形示意二阶近似里的(δξ)²，边长对应偏移。0.010摩尔时铺满蓝框，减到0.005摩尔后只占左下的一格。四格同样大，乘的系数也相同，所以δG从0.2493降到约0.0623焦耳。
+===画面===
+const u=0.010-0.005*t
+const g=0.5*4986*u*u
+const side=192*u/0.010
+const x=224
+const y=228-side
+box(x,y,side,side,aqua,0.26)
+dash(320,36,320,228,blue,1,0.65)
+dash(224,132,416,132,blue,1,0.65)
+frame(224,36,192,192,blue,2)
+frame(x,y,side,side,aqua,2)
+line(x,228,x+side,228,gold,4)
+line(x,y,x,228,gold,4)
+line(x,235,x,249,muted,1)
+line(x+side,235,x+side,249,muted,1)
+arrow(x+side/2,244,x,244,gold,2)
+arrow(x+side/2,244,x+side,244,gold,2)
+line(215,y,202,y,muted,1)
+line(215,228,202,228,muted,1)
+arrow(207,(228+y)/2,207,y,gold,2)
+arrow(207,(228+y)/2,207,228,gold,2)
+mark(x+side/2,268,"δξ",gold)
+mark(177,(228+y)/2,"δξ",gold)
+mark(x+side/2,228-side/2,"δG",ink)
+meter("偏移",u,4,"mol",gold)
+meter("自由能增量",g,4,"J",aqua)

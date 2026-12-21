@@ -1,0 +1,29 @@
+斜率翻倍，多出的能量谁付？
+加大斜率
+圆盘面积示意新增焓，蓝扇区记功，青扇区记热，两块拼成整笔账。斜率绝对值加倍时，蓝色面积保持不变，青色面积加倍，吸热从0.45增到0.90毫焦，总焓便从1.17增到1.62毫焦。
+===画面===
+const factor=1+t;
+const W=0.72;
+const q=0.45*factor;
+const H=W+q;
+const r=98*sqrt(H/1.17);
+const split=2*pi*W/H;
+const cx=320;
+const cy=150;
+for(let i=0;i<100;i++){
+const a=2*pi*(i+0.5)/100-pi/2;
+const c=2*pi*(i+0.5)/100<split?blue:aqua;
+line(cx,cy,cx+(r-2)*cos(a),cy+(r-2)*sin(a),c,7);
+}
+ring(cx,cy,r,ink,2);
+line(cx,cy,cx,cy-r,ink,2);
+line(cx,cy,cx+r*cos(split-pi/2),cy+r*sin(split-pi/2),ink,2);
+const aw=split/2-pi/2;
+const aq=split+(2*pi-split)/2-pi/2;
+line(cx+(r+5)*cos(aw),cy+(r+5)*sin(aw),cx+(r+27)*cos(aw),cy+(r+27)*sin(aw),blue,2);
+line(cx+(r+5)*cos(aq),cy+(r+5)*sin(aq),cx+(r+27)*cos(aq),cy+(r+27)*sin(aq),aqua,2);
+mark(cx+(r+44)*cos(aw),cy+(r+44)*sin(aw),"W",blue);
+mark(cx+(r+44)*cos(aq),cy+(r+44)*sin(aq),"q",aqua);
+mark(cx,cy+24,"ΔH",ink);
+meter("输入功",W,2,"mJ",blue);
+meter("吸收热量",q,2,"mJ",aqua);

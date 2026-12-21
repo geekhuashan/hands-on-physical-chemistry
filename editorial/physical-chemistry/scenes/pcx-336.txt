@@ -1,0 +1,70 @@
+只留一个氮分子，盒子加倍会怎样？
+终点1升
+终点2升
+拉开活塞|向右拉开透明盒的活塞，蓝色可用空间随之加长，盒里始终只画一个氮分子。|\int_V d^3x=V
+累加权重|右图从峰顶向两侧扫过，离中心越远权重越低，三个方向的钟形面积各乘一次。|I=\sqrt{2\pi mk_{\mathrm B}T}
+读出总账|青色曲线随盒子加长而整体抬高，三个方向的动量积分不变，总账随体积同比增加。|q_t=VI^3/h^3
+假设氮分子在三百开尔文下可用连续近似，活塞运动为示意，一升时无量纲总账约为1.45×10²⁹。
+透明活塞盒
+动量加权图
+向右拉活塞
+===画面===
+const u=ease(t,0,0.95), volume=lerp(0.5,1+k,u), piston=52+94*volume;
+const mass=4.65e-26, thermal=1.380649e-23*300, planck=6.62607015e-34;
+const integral=sqrt(2*pi*mass*thermal), partition=volume*1e-3*pow(integral/planck,3);
+const x0=52, y0=102, y1=208, start=99, rail=284;
+const gx=484, gy=234, span=26, height=80*volume, scan=4*ease(t,0.22,0.86);
+const sx=gx+span*scan, sy=gy-height*exp(-scan*scan/2);
+box(20,18,600,264,faint,1,15);
+line(321,34,321,266,faint,1,0.65);
+box(34,80,260,151,faint,0.23,12);
+box(x0,y0,piston-x0,y1-y0,blue,0.18,2);
+box(piston,y0,rail-piston,y1-y0,muted,0.06,2);
+line(48,96,rail,96,ink,3,0.83);
+line(48,214,rail,214,ink,3,0.83);
+box(43,94,9,122,muted,1,2);
+line(52,y0,rail,y0,muted,1,0.75);
+line(52,y1,rail,y1,muted,1,0.75);
+for(let i=0;i<9;i++){
+const tick=52+i*23.5, major=i%2==0;
+line(tick,216,tick,major?231:224,muted,major?2:1,0.83);
+}
+dash(start,105,start,205,ink,1,0.46);
+line(piston+4,155,289,155,muted,5,0.85);
+box(283,139,9,32,muted,0.95,4);
+box(piston-4,100,8,110,gold,1,3);
+line(piston-2,109,piston-2,202,ink,1,0.54);
+dash(start,77,start,96,muted,1,0.65);
+if(piston>start+10){
+arrow(start,68,piston,68,gold,2,0.86);
+}
+const px=61+(piston-72)*(0.5+0.43*sin(17*pi*t+0.6)), py=155+36*sin(12*pi*t+0.8);
+ring(px,py,14,aqua,1,0.33);
+dot(px-4,py,6,aqua,1);
+dot(px+4,py,6,aqua,1);
+dot(px+5,py-2,2,ink,0.8);
+for(let i=0;i<5;i++){
+const yy=74+40*i;
+line(366,yy,604,yy,faint,1,0.65);
+}
+line(366,gy,608,gy,muted,1.5,1);
+arrow(gx,gy,gx,48,muted,1.5,1);
+mark(606,253,"pₓ",muted);
+mark(459,51,"Vw",muted);
+for(let i=0;i<80;i++){
+const a=-4+i*0.1, b=a+0.1, mid=(a+b)/2, x=gx+span*mid;
+const wa=exp(-a*a/2), wb=exp(-b*b/2), wm=exp(-mid*mid/2);
+if(abs(mid)<scan){
+line(x,gy,x,gy-height*wm,aqua,2.7,0.29);
+}
+line(gx+span*a,gy-height*wa,gx+span*b,gy-height*wb,aqua,2.4,1);
+if(volume>0.53){
+line(gx+span*a,gy-40*wa,gx+span*b,gy-40*wb,ink,1.2,0.49);
+}
+}
+dash(sx,sy,sx,gy,gold,1.4,0.8);
+dash(2*gx-sx,sy,2*gx-sx,gy,gold,1.4,0.8);
+dot(sx,sy,4,gold,1);
+dot(2*gx-sx,sy,4,gold,1);
+meter("可用体积",volume,2,"L",blue);
+meter("配分函数",partition/1e29,2,"×10²⁹",blue);

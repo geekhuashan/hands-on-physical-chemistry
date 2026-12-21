@@ -1,0 +1,30 @@
+一份游离铜对应几份络合铜？
+增加游离配体
+左边固定画一份游离铜，右边每个青圈和其中的蓝点合起来代表一份络合铜。每个铜只结合一个配体时，游离配体活度从零点零一升到零点一一，络合铜与游离铜的活度比就从九升到九十九。
+===画面===
+const aL=0.010+0.100*t
+const ratio=900*aL
+box(48,91,105,133,blue,0.06,12)
+frame(48,91,105,133,blue,1)
+box(213,61,374,172,aqua,0.06,12)
+frame(213,61,374,172,aqua,1)
+dot(100,154,12,blue)
+line(100,176,100,195,muted,1)
+mark(100,207,"aₘ",ink)
+dash(159,154,205,154,muted,1)
+mark(398,39,"ML",ink)
+for(let i=0;i<99;i++){
+const x=238+32*(i-11*floor(i/11))
+const y=77+17*floor(i/11)
+const share=clip(ratio-i)
+if(share>0){
+ring(x,y,7,aqua,2,share)
+dot(x,y,3,blue,share)
+}
+}
+line(213,243,213,251,muted,1)
+line(213,251,587,251,muted,1)
+line(587,251,587,243,muted,1)
+mark(400,271,"βaₗ",ink)
+meter("游离配体",aL,3,"1",blue)
+meter("络合份数",ratio,1,"1",aqua)

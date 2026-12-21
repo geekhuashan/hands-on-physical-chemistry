@@ -1,0 +1,74 @@
+纸托转了，两份能量还好分开算吗？
+磁铁近距
+磁铁远距
+纸托转动|松开左边纸托，琥珀尖端逐渐偏转。右边每个亮点都给同一张快照记两份能量。|E=E_1+E_2
+配对偏差|从青色点向两轴投影，读出两份能量各自偏离平均值的方向。同号相乘为正，异号为负。|(\Delta E)^2=(\Delta E_1+\Delta E_2)^2
+合算起伏|沿轨迹累积总偏差的平方，走完一圈便读出总方差，近距例为三，远距对照为二。|\sigma_E^2=\sigma_1^2+\sigma_2^2+2\operatorname{Cov}(E_1,E_2)
+左侧偏转为示意，右侧假设在各自固定间距下取热平衡快照，两份标准差均为一焦耳，近距总方差读到三焦耳平方。
+磁铁与纸托
+配对能量偏差
+松开纸托
+===画面===
+const rho=k===0?0.5:0, orth=sqrt(1-rho*rho), phase=2*pi*t;
+const angle=(k===0?0.78:0.14)*(1-exp(-3*t))/(1-exp(-3));
+const trayX=94, trayY=150, boardX=k===0?180:247;
+const mx=trayX+31*cos(angle), my=trayY-31*sin(angle);
+const nx=trayX-31*cos(angle), ny=trayY+31*sin(angle);
+const ox=484, oy=150, scale=59, amp=sqrt(2);
+const px=ox+scale*amp*cos(phase), py=oy-scale*amp*(rho*cos(phase)+orth*sin(phase));
+const aa=amp*(1+rho), bb=amp*orth;
+const spread=phase>0.0001?(aa*aa+bb*bb)/2+(aa*aa-bb*bb)*sin(2*phase)/(4*phase)+aa*bb*sin(phase)*sin(phase)/phase:aa*aa;
+box(23,50,269,202,faint,0.15,16);
+frame(23,50,269,202,muted,1,0.45,16);
+line(146,150,277,150,muted,1,0.6);
+for(let i=0;i<10;i++){
+const tick=151+i*13;
+line(tick,145,tick,155,muted,1,0.48);
+}
+line(180,92,180,212,muted,1,0.42);
+line(247,92,247,212,muted,1,0.42);
+box(boardX-23,105,46,90,faint,0.85,7);
+frame(boardX-23,105,46,90,muted,1.5,0.85,7);
+box(boardX-8,121,16,29,blue,1,3);
+box(boardX-8,150,16,29,red,1,3);
+dot(boardX,112,2,muted);
+dot(boardX,188,2,muted);
+dot(trayX,trayY,48,faint,0.57);
+ring(trayX,trayY,48,muted,1.5,0.9);
+ring(trayX,trayY,40,muted,1,0.38);
+dash(trayX,trayY,trayX+57,trayY,muted,1.5,0.8);
+arc(trayX,trayY,56,-angle,0,gold,2,0.78);
+line(nx,ny,trayX,trayY,blue,15);
+line(trayX,trayY,mx,my,red,15);
+dot(trayX,trayY,4,ink);
+arrow(mx,my,trayX+53*cos(angle),trayY-53*sin(angle),gold,3);
+line(351,150,610,150,muted,1.5);
+line(484,270,484,27,muted,1.5);
+mark(602,171,"ΔE₁",ink);
+mark(510,34,"ΔE₂",ink);
+for(let i=0;i<4;i++){
+const offset=(i<2?i-2:i-1)*39;
+line(365,oy+offset,601,oy+offset,faint,1,0.6);
+line(ox+offset,51,ox+offset,253,faint,1,0.6);
+}
+for(let i=0;i<72;i++){
+const a=2*pi*i/72, b=2*pi*(i+1)/72;
+const end=max(a,min(b,phase));
+const ax=ox+scale*amp*cos(a), ay=oy-scale*amp*(rho*cos(a)+orth*sin(a));
+const bx=ox+scale*amp*cos(b), by=oy-scale*amp*(rho*cos(b)+orth*sin(b));
+const ex=ox+scale*amp*cos(end), ey=oy-scale*amp*(rho*cos(end)+orth*sin(end));
+line(ax,ay,bx,by,blue,1.5,0.42);
+if(phase>a){
+line(ax,ay,ex,ey,aqua,2.6,0.95);
+}
+}
+const guideAlpha=0.35+0.55*ease(t,0.24,0.48);
+dash(px,py,px,oy,aqua,1.5,guideAlpha);
+dash(px,py,ox,py,violet,1.5,guideAlpha);
+dot(px,oy,3,aqua,guideAlpha);
+dot(ox,py,3,violet,guideAlpha);
+ring(ox+scale*amp,oy-scale*amp*rho,7,ink,1.2,0.62);
+dot(px,py,5,gold);
+ring(px,py,9,gold,1,0.48);
+meter("纸托偏角",angle*180/pi,1,"°",blue);
+meter("均方偏差",spread,2,"J²",aqua);

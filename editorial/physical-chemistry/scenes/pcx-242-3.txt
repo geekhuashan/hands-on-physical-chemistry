@@ -1,0 +1,29 @@
+五克加进去，真能到六成？
+加水验证触线
+圆盘面积示意整杯质量，蓝色扇面代表水，青色代表乙醇与油合计。加水从0到5.0克，圆盘和蓝色扇面一起长大。最后水有15.0克，总量25.0克，蓝色恰占六成，正好验出用2.0除以0.40得到的加水量。
+===画面===
+const dm=5*t;
+const total=20+dm;
+const water=10+dm;
+const fraction=water/total;
+const radius=88*sqrt(total/20);
+const boundary=-pi/2+2*pi*fraction;
+line(65,265,575,265,faint,1);
+dot(335,150,radius,blue,0.65);
+for(let i=0;i<100;i++){
+const angle=boundary+(2*pi*(1-fraction))*(i+0.5)/100;
+line(335,150,335+radius*cos(angle),150+radius*sin(angle),aqua,4);
+}
+ring(335,150,radius,ink,2);
+line(335,150,335,150-radius,ink,2);
+line(335,150,335+radius*cos(boundary),150+radius*sin(boundary),ink,2);
+dash(335,150,335+radius*cos(0.7*pi),150+radius*sin(0.7*pi),violet,2);
+arc(335,150,radius+13,-pi/2,boundary,blue,3);
+mark(335+(radius+38)*cos(-pi/2+pi*fraction),150+(radius+38)*sin(-pi/2+pi*fraction),"W",blue);
+mark(335+65*cos(boundary+pi*(1-fraction)),150+65*sin(boundary+pi*(1-fraction)),"E+O",ink);
+oval(100,110,13,18,blue,0.55);
+oval(145,130,10,15,blue,0.55);
+arrow(80,170,215,170,blue,4);
+mark(140,210,"Δm",ink);
+meter("加水质量",dm,1,"克",blue);
+meter("水分数",fraction,3,"",blue);

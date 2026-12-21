@@ -1,0 +1,31 @@
+添水后，每升少了什么？
+往盆里添水
+蓝点代表同一组分，总点数固定，对应总量 Nᵢ。金色括线标出底部一升，液面升到两升时，恰有一半蓝点落在这一升内。总体积 V 越大，每升分到的量越少，浓度 cᵢ 就是总量除以总体积。
+===画面===
+const q=1+2*t
+const h=66*q
+const y=250-h
+box(100,y,404,h,aqua,0.14)
+for(let i=0;i<24;i++){
+const col=i%8
+const row=floor(i/8)
+const x=124+50*col+5*(row-1)*(col%2)
+const depth=(2*row+1)/6+(row==1?(2*(col%2)-1)/12:0)
+dot(x,250-h*depth,5,blue,0.88)
+}
+line(98,43,98,251,ink,3)
+line(98,251,506,251,ink,3)
+line(506,251,506,43,ink,3)
+line(100,y,504,y,aqua,3)
+dash(101,184,504,184,muted,1.5,0.8)
+line(74,184,74,250,gold,3)
+line(74,184,87,184,gold,3)
+line(74,250,87,250,gold,3)
+line(521,y,521,250,blue,2)
+line(516,y,527,y,blue,2)
+line(516,250,527,250,blue,2)
+mark(558,(y+250)/2,"V",ink)
+mark(48,216,"cᵢ",ink)
+mark(292,270,"Nᵢ",blue)
+meter("总体积",q,2,"L",blue)
+meter("浓度比",1/q,3,"",gold)

@@ -1,0 +1,29 @@
+移过去的一块怎么算？
+拉宽糖浓度边
+两边同除以k₁后，用同一套比例画面积。糖浓度为10时，左边灰块正好和右边紫块等大。两边共有的金块保留。右边紫块与金块同高，都是cₑₛ，所以合起来只要把两段宽相加，再乘这一个高度。
+===画面===
+const sugar = 10+40*t
+const extra = (4+6)/1
+const width = 3.8*sugar
+const extension = 3.8*extra
+const height = 132*sugar/(sugar+extra)
+const top = 221-height
+box(65,89,width,top-89,muted,0.22)
+box(65,top,width,height,gold,0.42)
+frame(65,89,width,132,blue,2)
+line(65,top,65+width,top,muted,2)
+box(352,top,width,height,gold,0.42)
+box(352+width,top,extension,height,violet,0.38)
+frame(352,top,width+extension,height,ink,2)
+line(352+width,top,352+width,221,violet,2)
+arrow(269,(89+top)/2,335,(89+top)/2,violet,2)
+line(65,241,65+width,241,muted,2)
+line(352,241,352+width,241,muted,2)
+line(352+width,241,352+width+extension,241,violet,2)
+dash(330,top,330,221,gold,2)
+mark((130+width)/2,262,"cₛ",ink)
+mark(352+width+extension/2,262,"Kₘ",violet)
+mark(310,top+height/2,"ES",ink)
+mark(307,226,"=",ink)
+meter("糖浓度",sugar,0,"mmol/L",blue)
+meter("米氏常数",extra,0,"mmol/L",violet)

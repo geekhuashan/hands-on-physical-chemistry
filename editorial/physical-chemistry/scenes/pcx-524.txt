@@ -1,0 +1,69 @@
+抽屉里的电池三个月少了多少电？
+每月0.10
+每月0.20
+断路存放|电池两端空着，往后拨动月份，蓝色余量向左退，边框保留刚存放时的长度。|q_0=2000\,\mathrm{mAh}
+按比例减|每小段时间都从当时余量里取走同一比例，右图金点越往下走，切线就越平。|\frac{\mathrm dq}{\mathrm dt}=-kq
+算出余量|把一路累加的相对变化取指数，再乘起始电荷，沿金点向左投影就能读出余量。|q(t)=q_0e^{-kt}
+假设恒温存放且衰减系数固定，电池内蓝带示意可用电荷，主算例存放三个月后约剩一千四百八十二毫安时。
+抽屉里的电池
+余量随月变化
+延长存放时间
+===画面===
+const u=ease(t,0,0.94), month=3*u, decay=k==0?0.10:0.20, fraction=exp(-decay*month), charge=2000*fraction;
+const leftX=53, bandW=202, edge=leftX+bandW*fraction, px=376, base=252, span=216, scale=188, x=px+span*u, y=base-scale*fraction;
+box(22,48,270,204,faint,0.13,21);
+frame(22,48,270,204,muted,2,0.52,21);
+line(36,70,278,70,muted,1,0.32);
+line(36,231,278,231,muted,1,0.32);
+box(124,238,66,5,muted,0.55,2);
+box(40,101,228,94,blue,0.13,14);
+box(268,128,12,40,muted,0.66,4);
+frame(40,101,228,94,ink,2,0.85,14);
+line(52,112,255,112,muted,1,0.44);
+line(52,184,255,184,muted,1,0.44);
+box(leftX,124,bandW,48,blue,0.09,5);
+box(leftX,124,bandW*fraction,48,blue,0.53,5);
+box(leftX+2,128,max(1,bandW*fraction-4),6,aqua,0.34,3);
+frame(leftX,124,bandW,48,muted,1,0.60,5);
+dash(255,118,255,178,ink,1,0.83);
+line(edge,125,edge,171,gold,3,1);
+if(edge<241){
+arrow(252,148,edge+4,148,gold,2,0.82);
+}
+line(leftX,211,255,211,muted,1,0.55);
+line(leftX,211,edge,211,aqua,2,0.83);
+for(let i=0;i<9;i++){
+const tick=leftX+bandW*i/8;
+line(tick,207,tick,215,muted,1,0.62);
+}
+dot(edge,211,4,gold,1);
+for(let j=0;j<5;j++){
+const gy=base-scale*j/4;
+line(px,gy,602,gy,faint,1,0.60);
+}
+for(let i=1;i<4;i++){
+const gx=px+span*i/3;
+line(gx,55,gx,base,faint,1,0.60);
+line(gx,base,gx,base+5,muted,1,0.87);
+}
+arrow(px,base,609,base,muted,1.6,1);
+arrow(px,base,px,41,muted,1.6,1);
+mark(356,48,"q",ink);
+mark(606,269,"t",ink);
+dash(px,base-scale,592,base-scale,muted,1,0.60);
+for(let i=0;i<54;i++){
+const a=i/54, b=(i+1)/54;
+line(px+span*a,base-scale*exp(-3*decay*a),px+span*b,base-scale*exp(-3*decay*b),blue,2,0.38);
+}
+for(let i=0;i<54;i++){
+const a=u*i/54, b=u*(i+1)/54;
+line(px+span*a,base-scale*exp(-3*decay*a),px+span*b,base-scale*exp(-3*decay*b),aqua,3,0.96);
+}
+dash(px,y,x,y,gold,1,0.59);
+dash(x,y,x,base,gold,1,0.59);
+const tangent=scale*3*decay*fraction/span, before=min(35,x-px), after=min(35,602-x);
+line(x-before,y-tangent*before,x+after,y+tangent*after,gold,1.6,0.88);
+ring(px,base-scale,4,ink,1.4,0.9);
+dot(x,y,4.5,gold,1);
+meter("存放时间",month,2,"月",blue);
+meter("可用电荷",charge,0,"mAh",blue);

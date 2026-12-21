@@ -1,0 +1,30 @@
+越难猜，贡献就越大吗？
+减少落下概率
+让单态概率 pₛ 从一降到零。琥珀点的高度 cₛ 是单态熵贡献除以 kᵦ，等于 −pₛ ln pₛ。概率降到一半时，高度约为 0.347，随后升到峰值。峰值出现在 pₛ 等于 1∕e 时，再往左，贡献逐渐降到零。
+===画面===
+const p = 1 - t
+const c = p > 0 ? -p * log(p) : 0
+const xp = 85 + 463 * p
+const yp = 234 - 440 * c
+arrow(85,234,574,234,muted,2)
+arrow(85,234,85,42,muted,2)
+dash(85,72,548,72,faint,1)
+dash(85,153,548,153,faint,1)
+dash(316.5,72,316.5,234,faint,1)
+dash(548,72,548,234,faint,1)
+for(let i=0;i<96;i++){
+const a = i / 96
+const b = (i+1) / 96
+const ca = a > 0 ? -a * log(a) : 0
+const cb = -b * log(b)
+line(85+463*a,234-440*ca,85+463*b,234-440*cb,blue,3)
+}
+dash(85,yp,xp,yp,gold,2,0.65)
+dash(xp,yp,xp,234,gold,2,0.65)
+dot(xp,yp,8,gold)
+mark(55,53,"cₛ",ink)
+mark(593,235,"pₛ",ink)
+mark(66,261,"0",muted)
+mark(548,261,"1",muted)
+meter("单态概率",p,3,"",blue)
+meter("单态贡献",c,3,"kᵦ",gold)

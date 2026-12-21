@@ -1,0 +1,32 @@
+为什么宽减半，伏数也减半？
+缩短层距
+纵轴画的是−E_z，式子前的负号让向下的场变成正的图高σ/ε。每块蓝色窄条的面积就是走过那一薄片时升高的电势。所有窄条正好拼成宽d的矩形。转到60°，宽减半，高不变，0.10伏就降到0.05伏。
+===画面===
+const ratio=cos(t*pi/3)
+const x0=126
+const y0=232
+const y1=90
+const w=390*ratio
+const end=x0+w
+const step=w/8
+dash(82,y1,590,y1,muted,1,0.55)
+dash(x0,54,x0,y0,muted,1,0.45)
+for(let i=0;i<8;i++){
+const x=x0+i*step
+const opacity=i==3?0.43:0.22
+box(x,y1,step,y0-y1,blue,opacity)
+line(x,y1,x,y0,blue,1,0.55)
+}
+line(x0,y1,end,y1,blue,3)
+line(end,y1,end,y0,blue,3)
+line(end,y0,565,y0,blue,2)
+arrow(90,y0,592,y0,muted,2)
+arrow(x0,246,x0,48,muted,2)
+dot(end,y0,4,gold)
+mark(69,y1,"σ/ε",ink)
+mark(78,50,"−E",ink)
+mark(582,260,"z",ink)
+mark(x0,259,"0",muted)
+mark(end,259,"d",gold)
+meter("竖直层距",ratio,2,"ℓ",blue)
+meter("电势差",0.10*ratio,2,"V",blue)

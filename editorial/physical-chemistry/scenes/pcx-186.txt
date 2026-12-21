@@ -1,0 +1,76 @@
+配比没变，自由能为何多出一截？
+偏离至1.10
+回归至1.00
+看瓶口|瓶中蓝绿粒子各占一半，液面上方金色指针移动，先把分压与理想基准相比。|\gamma_i=p_i/(x_i p_i^*)
+读曲线|右侧金点随指针沿对数曲线移动，横向倍数先取自然对数，再乘温度与气体常数。|\Delta\mu_i=RT\ln\gamma_i
+合总账|两种组分共用当前倍数，各自按一半加权，再乘总摩尔数，右侧读数给出整瓶差额。|G^E=2.00RT\ln\gamma
+假设低压平衡液体为298 K、2.00 mol，两组分各半且因子相同，1.10对应约472 J，粒子与指针均为示意。
+等配比小瓶
+倍数换成能量
+调节平衡偏离
+===画面===
+const u=ease(t,0,0.9);
+const g=k===0?lerp(1,1.10,u):lerp(1.10,1,u);
+const energy=2*8.314*298*log(g);
+const gx=378+(g-1)/0.12*220;
+const gy=250-energy/600*210;
+const sway=sin(6*pi*t)*3;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(65,126,185,129,blue,0.14,12);
+box(119,53,77,74,blue,0.04,8);
+frame(119,40,77,54,ink,2,0.85,7);
+box(114,34,87,12,muted,1,4);
+line(119,90,66,126,ink,2,0.85);
+line(196,90,249,126,ink,2,0.85);
+line(65,126,65,244,ink,2,0.85);
+line(250,126,250,244,ink,2,0.85);
+arc(80,244,15,pi/2,pi,ink,2,0.85);
+arc(235,244,15,0,pi/2,ink,2,0.85);
+line(80,259,235,259,ink,2,0.85);
+box(68,169,179,74,aqua,0.12,4);
+for(let i=0;i<24;i++){
+const col=i%2===0?blue:aqua;
+const px=82+(i%6)*29+sin(t*4*pi+i)*3;
+const py=188+floor(i/6)*17+cos(t*4*pi+i)*2;
+dot(px,py,5,col,0.9);
+}
+for(let i=0;i<18;i++){
+const ax=69+i*9.8;
+line(ax,168+sin(i*0.7+t*6*pi)*2,ax+9.8,168+sin((i+1)*0.7+t*6*pi)*2,aqua,2,0.9);
+}
+for(let i=0;i<5;i++){
+line(69,184+i*13,76,184+i*13,muted,1,0.7);
+}
+ring(158,114,30,muted,2,0.9);
+arc(158,114,25,pi,2*pi,blue,3,0.6);
+const ang=pi+(g-1)/0.12*pi;
+line(158,114,158+24*cos(ang),114+24*sin(ang),gold,3);
+dot(158,114,4,gold);
+line(128,114,133,114,ink,2);
+line(183,114,188,114,ink,2);
+for(let i=0;i<6;i++){
+const vx=91+i*26+sin(t*5*pi+i)*4;
+const vy=148+sin(t*4*pi+i*1.9)*6;
+ring(vx,vy,3,i%2===0?blue:aqua,1.5,0.8);
+}
+arrow(93,164,93,145,gold,2,0.4+0.5*(g-1)/0.1);
+arrow(222,145,222,164,aqua,2,0.7);
+for(let i=0;i<4;i++){
+line(378,250-i*70,598,250-i*70,faint,1,0.45);
+}
+arrow(378,250,607,250,muted,2);
+arrow(378,250,378,30,muted,2);
+mark(606,273,"γ",ink);
+mark(363,30,"Gᴱ",ink);
+for(let i=0;i<60;i++){
+const ga=1+0.12*i/60;
+const gb=1+0.12*(i+1)/60;
+line(378+i*220/60,250-2*8.314*298*log(ga)/600*210,378+(i+1)*220/60,250-2*8.314*298*log(gb)/600*210,blue,2.5,0.85);
+}
+dash(gx,250,gx,gy,gold,1.5,0.8);
+dash(378,gy,gx,gy,gold,1.5,0.8);
+ring(378,250,5,ink,2,0.9);
+dot(gx,gy,6,gold);
+meter("分压倍数",g,3,"",gold);
+meter("超额能",energy,0,"J",gold);

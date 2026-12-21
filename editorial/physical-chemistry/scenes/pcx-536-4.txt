@@ -1,0 +1,38 @@
+同样少一成，哪杯颜色更深？
+推进静置时间
+蓝虚线标着两杯起初的水位，右杯加盖，左杯液面一路下降。到十分钟，两杯的 n 都是 0.090 毫摩尔。用同一个 n 除以各自的 V，左边小槽读到 1.125，右边读到 0.900，槽厚相同也能看出深浅差。
+===画面===
+const elapsed = 10*t
+const amount = 0.100-0.001*elapsed
+const openVolume = 0.100-0.002*elapsed
+const openConcentration = amount/openVolume
+const coveredConcentration = amount/0.100
+const surface = 224-124*openVolume/0.100
+const openShade = 0.45+1.65*(openConcentration-1)
+const coveredShade = 0.45+1.65*(coveredConcentration-1)
+box(70,surface,144,224-surface,blue,openShade)
+oval(142,surface,72,7,blue,openShade)
+box(426,100,144,124,blue,coveredShade)
+oval(498,100,72,7,blue,coveredShade)
+line(70,76,70,224,ink,2)
+line(214,76,214,224,ink,2)
+line(70,224,214,224,ink,2)
+line(426,76,426,224,ink,2)
+line(570,76,570,224,ink,2)
+line(426,224,570,224,ink,2)
+frame(417,65,162,11,ink,2,4)
+frame(484,54,28,11,ink,2,4)
+dash(60,100,223,100,blue,1)
+dash(417,100,580,100,blue,1)
+dash(218,172,251,172,muted,1)
+dash(389,172,422,172,muted,1)
+box(261,146,40,56,blue,openShade,4)
+box(339,146,40,56,blue,coveredShade,4)
+frame(256,141,50,66,ink,2,5)
+frame(334,141,50,66,ink,2,5)
+mark(320,115,"c",blue)
+mark(320,243,"n",ink)
+line(142,249,292,249,gold,2)
+line(348,249,498,249,gold,2)
+meter("敞口浓度",openConcentration,3,"mmol/L",blue)
+meter("加盖浓度",coveredConcentration,3,"mmol/L",blue)

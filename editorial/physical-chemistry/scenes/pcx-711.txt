@@ -1,0 +1,71 @@
+同样湿度，两碟珠子谁吸水多？
+较强 C=4
+较弱 C=1
+珠子吸水|逐级调高湿度，每一格都等到平衡，珠缘青色弧段显示首层平均覆盖比例。|x=p/p_0
+比较弯向|沿同样小的湿度步长向右拖，金点落在起点切线下方表示增量放缓，上方表示增量加快。|\theta=Cx+C(2-C)x^2+O(x^3)
+读出水量|金点停在百分之十湿度处，用完整曲线的纵值乘单层容量，读出每克干珠吸水量。|q=\frac{q_m Cx}{(1-x)[1+(C-1)x]}
+假设两碟同温，单层容量均为每克一百毫克，珠缘水层厚度为示意，较强表面在百分之十湿度下吸水约每克三十四点二毫克。
+小碟干燥珠
+平衡等温线
+调高湿度
+===画面===
+const c=k===0?4:1, u=ease(t,0,0.94), x=0.10*u;
+const occupied=c*x/(1+(c-1)*x), theta=occupied/(1-x);
+const gx=384, gy=250, sx=1980, sy=455, px=gx+sx*x, py=gy-sy*theta, ty=gy-sy*c*x;
+box(20,18,274,264,faint,0.12,22);
+box(348,18,272,264,faint,0.12,22);
+oval(157,174,123,86,muted,0.25);
+oval(157,166,123,85,blue,0.22);
+oval(157,162,117,79,ink,0.13);
+oval(157,164,105,68,faint);
+line(53,161,261,161,faint,1,0.26);
+arc(157,154,116,0.11*pi,0.89*pi,muted,2,0.48);
+for(let i=0;i<7;i++){
+const ax=58+33*i, ay=48+6*cos(i*pi/3);
+dot(ax,ay,2+4*u,aqua,0.18+0.62*u);
+arrow(ax,ay+11,ax,ay+28,aqua,1.4,0.15+0.55*u);
+}
+for(let i=0;i<6;i++){
+const row=floor(i/3), col=i-3*row, bx=84+63*col+19*row, by=135+56*row+5*cos(col*pi);
+oval(bx+3,by+13,24,15,faint,0.8);
+ring(bx,by,23,muted,1,0.7);
+dot(bx,by,21,blue,0.58);
+dot(bx-4,by-5,15,blue,0.48);
+oval(bx-7,by-9,8,4,ink,0.22);
+for(let j=0;j<4;j++){
+const ang=-pi/2+j*pi/2, end=ang+pi*occupied/2;
+dot(bx+17*cos(ang+0.26),by+17*sin(ang+0.26),1.5,faint,0.55);
+if(x>0){
+arc(bx,by,23,ang,end,aqua,3.2);
+arc(bx,by,27,ang,ang+pi*occupied*x/2,aqua,2,0.76);
+}
+}
+}
+for(let i=1;i<5;i++){
+const yy=gy-45.5*i, xx=gx+49.5*i;
+line(gx,yy,602,yy,faint,1,0.32);
+line(xx,gy,xx,48,faint,1,0.32);
+}
+arrow(gx,gy,607,gy,muted,1.5);
+arrow(gx,gy,gx,40,muted,1.5);
+mark(603,268,"x",ink);
+mark(366,44,"θ",ink);
+dash(gx,gy,gx+207.9,gy-sy*c*0.105,violet,1.6,0.85);
+for(let i=0;i<48;i++){
+const a=0.105*i/48, b=0.105*(i+1)/48;
+const qa=c*a/((1-a)*(1+(c-1)*a)), qb=c*b/((1-b)*(1+(c-1)*b));
+line(gx+sx*a,gy-sy*qa,gx+sx*b,gy-sy*qb,blue,2,0.45);
+const ra=min(a,x), rb=min(b,x);
+const fa=c*ra/((1-ra)*(1+(c-1)*ra)), fb=c*rb/((1-rb)*(1+(c-1)*rb));
+if(rb>ra){
+line(gx+sx*ra,gy-sy*fa,gx+sx*rb,gy-sy*fb,aqua,3);
+}
+}
+dash(gx,py,px,py,gold,1,0.52);
+dash(px,max(py,ty),px,gy,gold,1,0.52);
+line(px,py,px,ty,k===0?red:violet,2.6,0.94);
+dot(gx,gy,3,ink);
+ring(px,py,7,gold,1,0.62);
+dot(px,py,4,gold);
+meter("相对湿度",100*x,2,"%",blue);
+meter("平衡吸水",100*theta,1,"mg/g",aqua);

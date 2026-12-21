@@ -1,0 +1,37 @@
+熵项为什么会压过焓项？
+延伸温区
+蓝线表示沿途温度u处的a/u。青块和金楔的面积合起来是熵增量。同乘终点温度T后，青块给出焓增量，金楔给出熵项增量超出焓增量的部分，自由能因此降低相同的量。
+===画面===
+const T0=298;
+const T=298+40*t;
+const a=100;
+const x=85+12*(T-T0);
+const y=260-650*a/T;
+dash(85,260-650*a/298,565,260-650*a/298,faint,1);
+arrow(65,260,590,260,muted,2);
+arrow(85,270,85,30,muted,2);
+for(let i=0;i<40;i++){
+const u=298+(T-298)*i/40;
+const v=298+(T-298)*(i+1)/40;
+const left=85+12*(u-298);
+const w=12*(v-u);
+const top=260-650*a/((u+v)/2);
+box(left,y,w,260-y,aqua,0.25);
+box(left,top,w,y-top,gold,0.75);
+}
+for(let i=0;i<40;i++){
+const u=298+i;
+const v=u+1;
+line(85+12*i,260-650*a/u,85+12*(i+1),260-650*a/v,blue,3);
+}
+line(85,y,x,y,aqua,2);
+dash(x,y,x,260,gold,2);
+dot(x,y,5,gold);
+mark(47,33,"a/u",blue);
+mark(85,286,"T₀",ink);
+mark(608,260,"u",muted);
+if(t>0.12){
+mark(x,286,"T",gold);
+}
+meter("焓增量",a*(T-T0),0,"J/mol",aqua);
+meter("熵项超额",a*T*log(T/T0)-a*(T-T0),0,"J/mol",gold);

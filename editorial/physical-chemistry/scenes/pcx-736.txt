@@ -1,0 +1,71 @@
+颗粒变大，光的记忆能多留多久？
+半径50纳米
+半径100纳米
+瓶中微动|蓝光穿过静置样品，青色颗粒仍在挪动，向上散出的光被固定探头接住。|\langle\Delta x^2\rangle=2D\tau
+光的记忆|右侧亮点沿相关曲线下滑，金色切线显示下降速度，大球对应的场相关衰减更慢。|g_1=e^{-\Gamma\tau},\quad\Gamma=Dq^2
+反推尺寸|把曲线衰减率除以波矢平方求扩散，再代入阻力关系，得到按钮所示半径。|a_h=\frac{k_BTq^2}{6\pi\eta\Gamma}\approx50(1+k)\,\mathrm{nm}
+假设稀悬浮球处于298 K水样液体，主例衰减率约1750每秒，半径约50纳米，粒径和轨迹均放大示意。
+固定光路
+相关曲线
+延长等待时间
+===画面===
+const u=ease(t,0,0.9), tau=0.002*u, rate=k===0?1750:873, corr=exp(-rate*tau);
+const px=378+220*u, py=242-166*corr, diffus=rate/4e14;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(74,81,150,181,blue,0.08,10);
+box(81,102,136,152,aqua,0.09,5);
+line(82,102,216,102,aqua,2,0.7);
+frame(74,81,150,181,ink,2,0.8,10);
+line(81,89,81,253,muted,1,0.5);
+line(217,89,217,253,muted,1,0.5);
+box(61,263,176,8,muted,0.6,3);
+box(26,155,36,30,muted,1,5);
+box(50,161,14,18,blue,1,3);
+line(64,170,218,170,blue,5,0.18);
+arrow(64,170,141,170,blue,3);
+line(154,169,154,66,aqua,3,0.7);
+arrow(154,119,154,72,aqua,3);
+box(135,35,38,28,muted,1,5);
+box(142,58,24,8,aqua,0.8,2);
+ring(154,49,7,ink,1.5,0.8);
+arc(154,170,28,-pi/2,0,muted,1,0.8);
+arrow(201,191,177,167,gold,2,0.8);
+mark(207,195,"q",gold);
+for(let i=0;i<12;i++){
+const bx=96+(i%4)*32, by=127+floor(i/4)*48, amp=11*sqrt(u/(1+k)), phase=i*2.399;
+const dx=amp*sin(26*u+phase), dy=amp*cos(31*u+phase*1.7), rad=k===0?4:8;
+ring(bx,by,rad,muted,1,0.4);
+line(bx,by,bx+dx,by+dy,aqua,1,0.35);
+dot(bx+dx,by+dy,rad,aqua,0.9);
+dot(bx+dx-rad*0.25,by+dy-rad*0.3,rad*0.24,ink,0.7);
+}
+for(let i=0;i<5;i++){
+line(225,117+i*28,233,117+i*28,muted,1,0.6);
+}
+line(378,76,598,76,faint,1,0.6);
+line(378,159,598,159,faint,1,0.6);
+line(433,59,433,242,faint,1,0.5);
+line(488,59,488,242,faint,1,0.5);
+line(543,59,543,242,faint,1,0.5);
+arrow(378,242,607,242,muted,2);
+arrow(378,242,378,52,muted,2);
+mark(603,265,"\u03c4",ink);
+mark(365,39,"g\u2081",ink);
+for(let i=0;i<60;i++){
+const s=i/60, e=(i+1)/60, ys=242-166*exp(-rate*0.002*s), ye=242-166*exp(-rate*0.002*e);
+line(378+220*s,ys,378+220*e,ye,blue,2,0.28);
+const a=min(s,u), b=min(e,u);
+line(378+220*a,242-166*exp(-rate*0.002*a),378+220*b,242-166*exp(-rate*0.002*b),aqua,3,1);
+}
+ring(378,76,5,ink,2,0.9);
+dash(px,py,px,242,gold,1,0.7);
+dash(378,py,px,py,gold,1,0.5);
+const step=u>0.88?-0.12:0.12, tx=px+220*step, ty=py+166*corr*rate*0.002*step;
+line(px,py,tx,ty,gold,3,0.9);
+line(px,py,tx,py,gold,1,0.6);
+line(tx,py,tx,ty,gold,1,0.6);
+dot(px,py,9,gold,0.13);
+dot(px,py,5,gold,1);
+meter("等待",tau*1000,2,"ms",blue);
+meter("场相关",corr,3,"",aqua);

@@ -1,0 +1,41 @@
+两格配比一分开会省能吗？
+拉开两格配比
+固定在300开尔文，χ为2.50。两点从0.44和0.56等距外移，平均配比仍为0.50。蓝线的φ表示g／RT，两点始终低于中点切线，红色落差就是两格平均自由能的降幅。
+===画面===
+const d=0.06+0.29*t
+const x=0.5-d
+const chi=2.5
+const mid=log(0.5)+chi/4
+const g=x*log(x)+(1-x)*log(1-x)+chi*x*(1-x)
+const left=320-480*d
+const right=320+480*d
+const level=108+1500*(mid-g)
+arrow(80,244,580,244,muted,2)
+arrow(80,244,80,48,muted,2)
+mark(47,45,"φ",muted)
+mark(599,244,"x",muted)
+dash(81,108,560,108,muted,2)
+dash(320,113,320,244,faint,2)
+for(let i=0;i<64;i++){
+const a=0.025+0.95*i/64
+const b=0.025+0.95*(i+1)/64
+const ga=a*log(a)+(1-a)*log(1-a)+chi*a*(1-a)
+const gb=b*log(b)+(1-b)*log(1-b)+chi*b*(1-b)
+line(80+480*a,108+1500*(mid-ga),80+480*b,108+1500*(mid-gb),blue,3)
+}
+dash(left,level,left,244,faint,2)
+dash(right,level,right,244,faint,2)
+line(left,108,left,level,red,2)
+line(right,108,right,level,red,2)
+if(level>118){
+arrow(left,108,left,level,red,2)
+arrow(right,108,right,level,red,2)
+}
+dot(320,108,4,blue)
+dot(left,level,5,gold)
+dot(right,level,5,gold)
+mark(left,270,"x₁",gold)
+mark(320,270,"½",ink)
+mark(right,270,"x₂",gold)
+meter("较少组分",x,2,"",gold)
+meter("均值变化",g-mid,3,"",red)

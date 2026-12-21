@@ -1,0 +1,37 @@
+偏低的化学势对应哪一格？
+提高实际压强
+沿蓝色理想刻度往回找，青色刻线的逸度对应真实气体的化学势。两项都以标准压力为基准，对数相减后只取决于逸度与实际压强之比。下方按固定倍数放大两刻线的间距。实际压强到一点零兆帕时，逸度约为零点九五三兆帕。
+===画面===
+const rt=8.314*300
+const p=lerp(0.10,1.0,t)
+const phi=exp(-120*p/rt)
+const f=p*phi
+const start=89
+const xp=start+490*p
+const xf=start+490*f
+const standard=start+49
+line(start,104,590,104,muted,2)
+for(let i=0;i<11;i++){
+const x=start+49*i
+line(x,97,x,111,muted,1)
+}
+line(standard,91,standard,117,violet,2)
+line(standard,91,xp,91,blue,3)
+line(standard,117,xf,117,aqua,3)
+line(xp,79,xp,105,blue,3)
+line(xf,104,xf,128,aqua,3)
+dash(xf,130,151,192,muted,1,0.6)
+dash(xp,130,571,192,muted,1,0.6)
+box(151,192,420,49,faint,0.24,8)
+frame(151,192,420,49,muted,1,8)
+const zoomP=539
+const zoomF=zoomP-6600*(p-f)
+line(173,217,551,217,muted,2)
+line(zoomF,217,zoomP,217,red,2)
+line(zoomF,217,zoomF,234,aqua,3)
+line(zoomP,200,zoomP,217,blue,3)
+mark(standard,63,"p°",violet)
+mark(zoomF,260,"f",aqua)
+mark(zoomP,169,"p",blue)
+meter("逸度",f,3,"MPa",aqua)
+meter("逸度因子",phi,3,"1",blue)

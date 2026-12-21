@@ -1,0 +1,33 @@
+升温后，点为什么往左上走？
+提高温度
+示意取正文的恒定吸附热30千焦每摩尔，蓝线各点都对应同一留量q。金点从293移到303开尔文，横坐标1/T减小，纵坐标ln(p/p°)增大。红箭头向左、金箭头向上，把式中负斜率的方向直接摆出来。
+===画面===
+const T=293+10*t;
+const h=30000/8.314;
+const x0=535;
+const y0=235;
+const x=535-400*(1/293-1/T)/(1/293-1/303);
+const y=235-155*h*(1/293-1/T)/(h*(1/293-1/303));
+line(75,260,575,260,muted,2);
+line(75,260,75,40,muted,2);
+mark(565,282,"1/T",muted);
+mark(85,22,"ln",muted);
+for(let i=0;i<40;i++){
+const u=i/40;
+const v=(i+1)/40;
+line(135+400*u,80+155*u,135+400*v,80+155*v,blue,3);
+}
+dash(x,260,x,y,faint,2);
+dash(75,y,x,y,faint,2);
+dash(x0,y0,x,y0,muted,2);
+dash(x,y0,x,y,muted,2);
+if(t>0.02){
+arrow(x0,y0,x,y0,red,3);
+arrow(x,y0,x,y,gold,3);
+}
+dot(x0,y0,5,blue);
+dot(x,y,7,gold);
+mark(553,218,"1",blue);
+mark(x-24,y-18,"2",gold);
+meter("温度",T,1,"K",gold);
+meter("所需分压",0.10*exp(h*(1/293-1/T)),3,"Pa",blue);

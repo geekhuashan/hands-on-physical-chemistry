@@ -1,0 +1,29 @@
+为什么要减掉离子对的那笔？
+改变稳定程度
+示意阶梯从左下的零点走起，蓝、青两箭相加，再沿紫箭倒走 μ₀° 那一段，金点相对零点的高度就是 ΔᵣG°。两种游离离子合计降低7000焦耳每摩尔，离子对也降低2000，所以净值只降低5000。
+===画面===
+const plus = 5000-3000*t
+const minus = 6000-4000*t
+const pair = 7000-2000*t
+const total = plus+minus-pair
+const zero = 229
+const yPlus = zero-0.012*plus
+const ySum = zero-0.012*(plus+minus)
+const yTotal = zero-0.012*total
+dash(62,zero,567,zero,muted,1.5,0.8)
+dot(87,zero,4,muted)
+line(87,zero,153,zero,blue,3)
+arrow(153,zero,153,yPlus,blue,4)
+line(153,yPlus,284,yPlus,blue,3)
+arrow(284,yPlus,284,ySum,aqua,4)
+line(284,ySum,415,ySum,aqua,3)
+arrow(415,ySum,415,yTotal,violet,4)
+line(415,yTotal,543,yTotal,violet,3)
+dot(543,yTotal,6,gold)
+mark(87,253,"0",muted)
+mark(117,(zero+yPlus)/2,"μ₊°",blue)
+mark(248,(yPlus+ySum)/2,"μ₋°",aqua)
+mark(451,(ySum+yTotal)/2,"μ₀°",violet)
+mark(550,yTotal-29,"ΔG°",gold)
+meter("离子对标准值",pair,0,"J/mol",violet)
+meter("标准解离值",total,0,"J/mol",gold)

@@ -1,0 +1,30 @@
+交换求导，负号从哪来？
+压缩并保温层
+单原子理想气体沿等熵路径压缩，体积减小，温度和压力升高，红箭头表示当前压力。两项读数分别是等熵时温度对体积的斜率，以及定容时压力对熵的斜率取反。负号来自内能的体积斜率−p。
+===画面===
+const r=1-0.18*t
+const temp=300*pow(r,-2/3)
+const v=0.00100*8.314*300/100000*r
+const p=0.00100*8.314*temp/v
+const cv=1.5*0.00100*8.314
+const x=112+340*r
+const len=36*p/100000
+frame(77,94,460,134,muted,2,0.8,13)
+frame(112,111,358,100,ink,3,1,5)
+box(114,114,x-114,94,blue,0.13)
+dash(452,104,452,219,muted,2)
+box(x,114,15,94,gold,1,3)
+line(x+15,161,x+74,161,ink,5)
+line(x+74,145,x+74,177,ink,5)
+for(let i=0;i<5;i++){
+const xx=142+(x-160)*i/5
+const yy=148+25*(i%2)
+dot(xx,yy,3,blue)
+arrow(xx+5,yy,xx+5+18*sqrt(temp/300),yy,aqua,2)
+arrow(xx,109,xx,109-len,red,2)
+}
+mark(92,158,"V",blue)
+mark(493,70,"p",red)
+mark(328,247,"S",ink)
+meter("等熵温度斜率",-2*temp/(3*v),0,"K/m³",aqua)
+meter("定容压强反号",-p/cv,0,"K/m³",red)

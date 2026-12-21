@@ -1,0 +1,30 @@
+两步相加时，I去哪了？
+推进两步
+这是一次交接的示意。蓝色A先变成紫色I，I的份数从0升到1。右边第二支箭头收走这同一份I和空心B，交出青色P，I又回到0。两步的式子相加时，第一步交出的I正好抵掉第二步收走的I。
+===画面===
+const first = ease(t,0,0.40)
+const second = ease(t,0.48,0.86)
+const done = t >= 0.86
+const made = t >= 0.40
+const x = 100+220*first+210*second
+const bx = 455+75*second
+const by = 78+82*second
+line(67,198,565,198,faint,2)
+arrow(131,160,285,160,blue,3,0.55)
+arrow(350,160,499,160,aqua,3,0.55)
+dash(455,101,501,149,muted,2,0.65)
+arc(100,160,23,0.12,pi-0.12,blue,2,0.35)
+arc(320,160,23,0.12,pi-0.12,violet,2,0.5)
+arc(530,160,23,0.12,pi-0.12,aqua,2,0.45)
+mark(100,231,"A",blue)
+mark(320,231,"I",violet)
+mark(530,231,"P",aqua)
+mark(186,120,"k₁",ink)
+mark(390,120,"k₂",ink)
+mark(455,42,"B",ink)
+dot(x,160,13,done ? aqua : made ? violet : blue)
+if (!done) {
+ring(bx,by,10,muted,2)
+}
+meter("中间体",made && !done ? 1 : 0,0,"份",violet)
+meter("产物",done ? 1 : 0,0,"份",aqua)

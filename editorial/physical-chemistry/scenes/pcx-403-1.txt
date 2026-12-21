@@ -1,0 +1,32 @@
+除以浓度，究竟留下什么？
+加水撑大盐水
+蓝框圈住同一份盐水，宽度示意体积增大，离子数不变。假设漂移快慢不变，加水至四倍体积，c和κ都降到四分之一。式中除以c/1000，就是把每立方厘米含盐量的影响除掉，Λₘ便保持不变。
+===画面===
+const v=1+3*t;
+const w=120*v;
+const x=320-w/2;
+const c=0.001/v;
+const lm=126.45;
+const kap=lm*c/1000;
+frame(x,85,w,130,blue,3);
+line(x+8,105,x+w-8,105,aqua,2);
+arrow(245,48,395,48,ink,3);
+mark(420,48,"E",ink);
+for(let i=0;i<6;i++){
+const px=x+w*(i+0.5)/6;
+dot(px,140,10,gold);
+line(px-4,140,px+4,140,ink,2);
+line(px,136,px,144,ink,2);
+arrow(px-12,120,px+12,120,gold,2);
+dot(px,185,10,aqua);
+line(px-4,185,px+4,185,ink,2);
+arrow(px+12,205,px-12,205,aqua,2);
+}
+dash(x,232,x,254,muted,1);
+dash(x+w,232,x+w,254,muted,1);
+line(x,244,x+w,244,muted,2);
+line(x,239,x,249,muted,2);
+line(x+w,239,x+w,249,muted,2);
+mark(320,273,"V",ink);
+meter("电导率",kap*1000000,1,"μS/cm",blue);
+meter("摩尔电导率",lm,2,"S·cm²/mol",gold);

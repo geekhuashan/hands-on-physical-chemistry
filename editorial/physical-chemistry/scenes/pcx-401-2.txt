@@ -1,0 +1,30 @@
+斜率怎么变成走过的距离？
+延长漂移时间
+金点沿蓝线升高，蓝线示意平均速度恒定的漂移。下方金色宽度是经过的时间τ，右侧金色高度就是x。拖到0.1微秒，速度仍为每秒5微米，高度便到0.5皮米，正是把v连续积累了这么久。
+===画面===
+const tau=(0.2+0.8*t)*1e-7;
+const v=5e-6;
+const x=v*tau;
+const px=100+420*tau/1e-7;
+const py=245-170*x/5e-13;
+dash(100,75,520,75,faint,1);
+dash(520,75,520,245,faint,1);
+arrow(100,245,565,245,muted,2);
+arrow(100,245,100,42,muted,2);
+mark(580,245,"τ",muted);
+mark(74,43,"x",muted);
+for(let i=0;i<20;i++){
+const a=i/20;
+const b=(i+1)/20;
+line(100+420*a,245-170*a,100+420*b,245-170*b,blue,3);
+}
+dash(px,py,px,245,gold,2);
+dash(100,py,px,py,gold,2);
+line(100,261,px,261,gold,4);
+line(540,245,540,py,gold,4);
+line(534,245,546,245,gold,2);
+line(534,py,546,py,gold,2);
+dot(px,py,8,gold);
+mark(319,115,"v",blue);
+meter("经过时间",tau*1e6,3,"μs",gold);
+meter("漂移距离",x*1e12,2,"pm",blue);

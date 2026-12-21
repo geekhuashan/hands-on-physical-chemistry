@@ -1,0 +1,39 @@
+112为什么还要平方？
+逐份合成振幅
+按假设，200每份钠氯给出28。示意逐份合成，右侧正方形从边长28长到112，面积从784增至12544，对应合成振幅的平方。左下210每份为−8，四份交替掉头归零。中途读数只表示部分和。
+===画面===
+const n=1+min(3,floor(4*t));
+const f=28*n;
+const q=f*f;
+const side=48*n;
+line(330,250,522,250,faint,2);
+line(522,250,522,58,faint,2);
+line(522,58,330,58,faint,2);
+line(330,58,330,250,faint,2);
+for(let i=0;i<4;i++){
+for(let j=0;j<4;j++){
+if(i<n){
+if(j<n){
+box(330+48*i,250-48*(j+1),48,48,aqua,0.25);
+frame(330+48*i,250-48*(j+1),48,48,aqua,1);
+}
+}
+}
+}
+frame(330,250-side,side,side,blue,3);
+arrow(330,275,330+side,275,blue,3);
+mark(565,250-side/2,"F²",aqua);
+mark(330+side/2,35,"F",blue);
+mark(155,45,"200",ink);
+for(let i=0;i<4;i++){
+arrow(55+52*i,90,55+52*(i+1),90,i<n?gold:faint,3);
+dot(55+52*i,90,3,ink);
+}
+mark(155,150,"210",ink);
+arrow(180,195,84,195,blue,4);
+arrow(84,207,180,207,aqua,4);
+arrow(180,219,84,219,blue,4);
+arrow(84,231,180,231,aqua,4);
+mark(235,215,"0",ink);
+meter("部分振幅",f,0,"单电子散射振幅",blue);
+meter("部分和平方",q,0,"",aqua);

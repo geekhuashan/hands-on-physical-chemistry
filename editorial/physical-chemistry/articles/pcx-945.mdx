@@ -1,0 +1,95 @@
+---
+title: "香味每洗一次少一半，十次后还剩多少？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-945"
+summary: "一个装过咖啡的杯子，连续几次用相同水量冲洗，每次都充分混匀、倒到同样干净。"
+tags: ["生活里的物理化学"]
+---
+
+两只透明量杯各装20毫升同一壶淡茶。手指抵着刻线，看虹吸把液面都降回指尖。两杯一样满，右边却明显浅了一截。
+
+刚才左杯添了20毫升清水，右杯添了60毫升，两杯都搅匀了。要是照各自的添水量再洗九轮，猜猜右杯的余量会是左杯的几分之一。
+
+<Experiment name="pcx-945" revision="64cbf3f0906524b4" />
+
+把滑杆从每轮添20毫升拨到60毫升，盯住代表溶质余量的琥珀点。注水时液面升高，点留在原处，虹吸排液时点才下降。沿虚线读第十轮，纵轴每低一格，余量就缩到十分之一。两档都排回同一条刻线，末点的距离记录了添水量的差别怎样一轮轮放大。
+
+## 水一冲，溶质什么时候才走？
+
+清水刚添进去，茶色就浅了，可溶质还全在杯里。搅匀后，想象把水分成一毫升一份，每份含有同样多的溶质。虹吸留下多少比例的水，就留下多少比例的溶质。把留液体积记为$V_{\text{留}}$，排液前的总体积记为$V_{\text{总}}$，就能算留下的比例$q$。
+
+$$
+q=\frac{V_{\text{留}}}{V_{\text{总}}}
+$$
+
+<StepFigure name="pcx-945-1" revision="634c1b47b91911ea" />
+
+两个体积都用毫升，相除后$q$没有单位。模型假定每轮混匀，杯壁既不挂液也不释出溶质。要顺着刻线算到下一轮，就把开洗前的质量记为$m_0$，第$j$轮排完后的质量记为$m_j$，都用毫克。
+
+$$
+m_{j+1}=qm_j,\qquad m_j=m_0q^j
+$$
+
+<small className="pc-formula-note">从开洗那份溶质算起，每排完一轮，就把手头的量再乘一次留水比例。</small>
+
+从第$j$轮到第$j+1$轮，再乘一次$q$。从开洗数到第$j$轮，一共乘了$j$次。第二轮哪怕排掉同样多的水，水已经淡了，带走的溶质也少了。
+
+## 水槽接走的，怎么一笔算清？
+
+每轮排走当轮溶质的$1-q$。洗$n$轮，把水槽收到的质量逐轮相加，记为$S_n$，单位仍是毫克。
+
+$$
+S_n=m_0(1-q)\sum_{j=0}^{n-1}q^j
+$$
+
+<StepFigure name="pcx-945-2" revision="6ce5330e20c31ce3" />
+
+求和从$j=0$数到$n-1$，因为最后一次带走的是第$n-1$轮留下的一部分。把求和号里的幂排成一行，记为$A_n$。再抄一行，每项乘$q$，恰好向右错一格。两行相减时，中间重合的项全部抵消。
+
+$$
+A_n-qA_n=1-q^n
+$$
+
+<small className="pc-formula-note">把下排往右错开一格，对齐的项成对划掉，上排开头留下，下排末尾扣掉。</small>
+
+上排独剩开头的1，下排独剩末尾的$q^n$，被减掉所以带负号。左边提取$A_n$，得到$(1-q)A_n$，正是总排出量里乘在$m_0$后面的因子。
+
+$$
+S_n=m_0(1-q^n)
+$$
+
+<StepFigure name="pcx-945-3" revision="b83ab87f2498ae47" />
+
+杯里还剩多少？从原有质量里扣掉水槽收到的那份。
+
+$$
+m_{\rm left}=m_0-S_n=m_0q^n
+$$
+
+<small className="pc-formula-note">把开洗时的溶质画成一整条，划掉水槽累计接走的那段，余下的还在杯里。</small>
+
+$m_{\rm left}$是剩下的毫克数。只要$|q|<1$，每多乘一次，幂的绝对值就缩小一截，最终趋近于零，等比级数因此收敛。杯里的$q$介于0和1之间时，水槽累计收到的质量就逼近起初的质量。若$q=1$，杯里一滴也没排走。
+
+## 第一轮差一半，第十轮呢？
+
+假定起初20毫升淡茶里有8毫克待算的溶质。每轮添20毫升清水，混匀再排回20毫升，留下的是40毫升的一半。十轮后，8毫克乘$(1/2)^{10}$，也就是除以1024，约剩0.0078毫克，占起初约0.098%。
+
+改成每轮添60毫升，混匀后从80毫升排回20毫升，每轮只留四分之一。右杯第一轮剩左杯的一半，十轮后就剩左杯的$1/1024$，约0.0000076毫克。第一轮的深浅用眼睛就能比，第十轮的差距要靠连乘算出来。
+
+<figure className="pc-model not-prose"><fieldset><legend>每次洗去一半，冲了几遍</legend><div className="pc-choices"><label><input name="pc-M-16" className="pc-choice-0" type="radio" value="0" defaultChecked />1 遍</label><label><input name="pc-M-16" className="pc-choice-1" type="radio" value="1" />3 遍</label><label><input name="pc-M-16" className="pc-choice-2" type="radio" value="2" />5 遍</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">可溶残留物剩余比例 <strong>50 %</strong></span><span className="pc-now pc-now-1">可溶残留物剩余比例 <strong>12.5 %</strong></span><span className="pc-now pc-now-2">可溶残留物剩余比例 <strong>3.125 %</strong></span></div><div className="pc-row pc-row-0"><span>1 遍</span><span><b style={{width:"100.000%"}} /></span><span>50 %</span></div><div className="pc-row pc-row-1"><span>3 遍</span><span><b style={{width:"25.000%"}} /></span><span>12.5 %</span></div><div className="pc-row pc-row-2"><span>5 遍</span><span><b style={{width:"6.250%"}} /></span><span>3.125 %</span></div><figcaption>每一遍都充分混匀并倒掉一半溶质，残留量按二分之一的幂次衰减。第三遍后剩下八分之一。</figcaption></figure>
+
+## 量杯清了，杯盖呢？
+
+给量杯扣上带密封圈的盖子，条件就可能变了。胶圈如果吸进了香味成分，每轮冲洗都可能往水里补一点。鼻子闻到的是跑进空气里的成分，闻起来多香，没法按杯里剩余的毫克数直接换算。
+
+把两只量杯推到一起，指尖沿20毫升刻线横着划过去。水面齐平，右杯透出的刻线更清楚。下次杯底已经清亮，杯口还飘着茶香，就翻开盖子看看那圈湿胶边。
+
+<small>生活里的物理化学　·　945　·　[知识树 · 几何级数与收敛](/topics/physical-chemistry#s-M.14)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册附录，§M.14「函数展成级数形式」，第 468 页</summary>
+
+附录把一些常见函数写成逐项相加的形式。使用这些式子时先查变量允许取到哪里，再看截到哪一项就够用。等比级数最容易亲手核算，截成有限项时保留尾项，就能知道已经冲走了多少、杯里还剩多少。
+
+</details>

@@ -1,0 +1,29 @@
+褶口没变，面积怎么变大了？
+加深沟槽
+示意图里，灰虚线框住从上面看到的 A_g，始终是1平方厘米。往下拖深沟底，青绿薄膜从槽口贴到槽底，沿两侧斜壁越铺越长。当它铺满3平方厘米时，同一个投影里就容下了3倍的反应表面，f 等于3。
+===画面===
+const f=2+t
+const depth=44*sqrt(f*f-1)
+const bottom=71+depth
+dash(124,71,344,71,muted,2)
+dash(344,71,489,111,muted,2)
+dash(124,71,269,111,muted,2)
+dash(269,111,489,111,muted,2)
+for(let i=0;i<37;i++){
+const u=i/36
+const x=124+145*u
+const y=71+40*u
+line(x,y,x+110,bottom+40*u,aqua,4,0.34)
+line(x+110,bottom+40*u,x+220,y,aqua,4,0.34)
+}
+line(124,71,234,bottom,blue,4)
+line(234,bottom,344,71,blue,4)
+line(269,111,379,bottom+40,aqua,5)
+line(379,bottom+40,489,111,aqua,5)
+line(234,bottom,379,bottom+40,blue,3)
+line(124,71,269,111,blue,2)
+line(344,71,489,111,blue,2)
+dot(379,bottom+40,5,gold)
+mark(218,45,"A_g",ink)
+meter("真实面积",f,2,"cm²",aqua)
+meter("粗糙因子",f,2,"",blue)

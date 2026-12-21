@@ -1,0 +1,74 @@
+中间体同样少，为什么后来差这么多？
+出口合计1每秒
+出口慢百倍
+看水线|看左侧漏斗从空开始进水，金色水线随中间体升降，两组初始入口相同而出口速度不同。|\dot c_I=k_1c_A-(k_{-1}+k_2)c_I
+比两钟|沿右侧曲线追踪金点，出口越慢恢复时间越长，须与原料的一百秒估计尺度比较。|\epsilon=\frac{\tau_I}{\tau_A}=\frac{0.01}{k_{-1}+k_2}
+验跟随|拖到末端比较金色实线与青色虚线，实线按完整反应计算，虚线给出原料对应的移动目标。|c_I^*=\frac{0.01c_A}{k_{-1}+k_2}
+漏斗仅示意恒温定容一级反应，初始原料为1毫摩尔每升，中间体为零，快出口组纵向放大百倍，恢复时间为1秒。
+中间体漏斗
+浓度随时间
+推进反应时间
+===画面===
+const u=ease(t,0,0.92), T=100*u, s=k===0?1:0.01, b=k===0?0.8:0.008, gain=k===0?100:1;
+const d=sqrt(pow(0.01+s,2)-4*0.01*(s-b)), rp=(-(0.01+s)+d)/2, rm=(-(0.01+s)-d)/2;
+const ci=0.01*(exp(rp*T)-exp(rm*T))/d, vi=0.01*(rp*exp(rp*T)-rm*exp(rm*T))/d, ca=(vi+s*ci)/0.01, target=0.01*ca/s;
+const level=245-150*gain*ci, gx=370+230*u, gy=255-200*gain*ci;
+box(20,18,274,264,ink,0.025,16);
+box(348,18,272,264,ink,0.025,16);
+line(316,26,316,274,faint,1);
+frame(46,28,70,38,muted,2,1,6);
+box(52,34,58,25,blue,0.22,3);
+line(81,66,81,84,blue,5);
+arrow(81,72,81,105,blue,3);
+line(55,91,55,245,ink,3);
+line(55,245,240,245,ink,3);
+line(240,91,240,245,ink,3);
+line(49,91,65,91,ink,3);
+line(230,91,246,91,ink,3);
+box(58,level,179,max(0.2,245-level),blue,0.25);
+line(58,level,237,level,gold,3);
+line(55,245,119,264,ink,3);
+line(240,245,176,264,ink,3);
+line(119,264,119,277,muted,3);
+line(176,264,176,277,muted,3);
+arrow(130,258,130,276,aqua,2,0.35+0.65*clip(s*ci/0.01));
+arrow(165,258,165,276,violet,2,0.35+0.65*clip(s*ci/0.01));
+for(let i=0;i<6;i++){
+const yy=105+26*i;
+line(241,yy,249,yy,muted,1);
+}
+for(let i=0;i<9;i++){
+const phase=(T*(k===0?0.45:0.08)+i/9)-floor(T*(k===0?0.45:0.08)+i/9), px=75+18*i, py=level+(245-level)*(0.15+0.7*phase);
+dot(px,py,2.2,aqua,clip(ci*1000));
+}
+mark(39,49,"A",blue);
+mark(147,151,"I",ink);
+mark(196,275,"P",violet);
+line(370,255,605,255,muted,2);
+line(370,255,370,36,muted,2);
+mark(608,274,"t",muted);
+mark(358,33,"I",muted);
+for(let i=0;i<5;i++){
+const yy=55+50*i;
+line(371,yy,600,yy,faint,1);
+}
+for(let i=0;i<100;i++){
+const ta=i, tb=i+1, ia=0.01*(exp(rp*ta)-exp(rm*ta))/d, ib=0.01*(exp(rp*tb)-exp(rm*tb))/d;
+const va=0.01*(rp*exp(rp*ta)-rm*exp(rm*ta))/d, vb=0.01*(rp*exp(rp*tb)-rm*exp(rm*tb))/d;
+const aa=(va+s*ia)/0.01, ab=(vb+s*ib)/0.01, xa=370+2.3*ta, xb=370+2.3*tb;
+line(xa,255-200*gain*ia,xb,255-200*gain*ib,blue,2,0.23);
+if(i< T){
+line(xa,255-200*gain*ia,370+2.3*min(tb,T),255-200*gain*(0.01*(exp(rp*min(tb,T))-exp(rm*min(tb,T)))/d),gold,3);
+}
+if(i-floor(i/2)*2===0){
+line(xa,255-200*gain*0.01*aa/s,xb,255-200*gain*0.01*ab/s,aqua,2,0.7);
+}
+}
+dash(gx,gy,gx,255,muted,1);
+dash(370,gy,gx,gy,muted,1);
+line(gx,gy,gx,255-200*gain*target,red,2);
+ring(gx,255-200*gain*target,4,aqua,2);
+dot(gx,gy,5,gold);
+ring(370,255,4,ink,2);
+meter("中间体",ci*1000,2,"μmol/L",gold);
+meter("原料",ca,3,"mmol/L",blue);

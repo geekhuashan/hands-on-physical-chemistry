@@ -1,0 +1,33 @@
+中央为什么有两份平方项？
+增大耦合强度
+蓝线示意c₂经左端带回的一项，青线对应右端。沿任一路径，每过一段就乘一次t。取最低态的c₂＝1/√2，t＝−1.00时，两次负号相乘，每路都带回约0.71电子伏特平方，加起来就是2t²c₂。
+===画面===
+const coupling=-lerp(0.5,1,t)
+const coefficient=1/sqrt(2)
+const contribution=coupling*coupling*coefficient
+const upper=ease(t,0,0.5)
+const lower=ease(t,0.5,1)
+const route=ease(t,0.42,0.58)
+frame(281,30,78,44,violet,2,12)
+frame(69,125,76,50,blue,2,12)
+frame(495,125,76,50,aqua,2,12)
+frame(267,226,106,47,gold,2,12)
+arrow(280,66,145,134,blue,3)
+arrow(360,66,495,134,aqua,3)
+arrow(145,166,267,237,blue,3)
+arrow(495,166,373,237,aqua,3)
+const left=lerp(lerp(280,107,upper),lerp(107,295,lower),route)
+const right=640-left
+const y=lerp(lerp(66,150,upper),lerp(150,249,lower),route)
+const radius=5+5*abs(coupling)
+dot(left,y,radius,blue)
+dot(right,y,radius,aqua)
+dot(295,249,4+8*contribution,blue,0.28)
+dot(345,249,4+8*contribution,aqua,0.28)
+mark(320,52,"c₂",violet)
+mark(107,150,"xc₁",ink)
+mark(533,150,"xc₃",ink)
+mark(205,77,"t",blue)
+mark(320,249,"+",ink)
+meter("每端贡献",contribution,2,"eV²",blue)
+meter("中央合计",2*contribution,2,"eV²",gold)

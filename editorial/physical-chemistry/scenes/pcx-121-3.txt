@@ -1,0 +1,30 @@
+减去TS，为什么还要扣？
+拉开熵薄条
+示意中紫色底块是原来的TS。熵增加时，右侧青条的面积是T乘dS，滑进内能账的凹口，正好抵掉同样大的一笔。温度从300升到315开尔文时，上沿金条还会加厚。整个TS都要扣掉，所以S乘dT带负号。
+===画面===
+const temperature=300+15*t
+const entropy=0.0100+0.0020*t
+const width=200
+const height=135
+const dw=width*(entropy/0.0100-1)
+const dh=height*(temperature/300-1)
+const shift=200*ease(t,0.12,0.92)
+const lift=18*sin(pi*ease(t,0.12,0.92))
+box(68,83,width,height,violet,0.29)
+box(68,83-dh,width,dh,gold,0.9)
+box(268,83-dh,dw,dh,red,0.64)
+frame(68,83-dh,width+dw,height+dh,violet,2)
+dash(268,83,268,218,muted,1.5)
+box(468+dw,83,91-dw,height,ink,0.12,3)
+line(468,83,559,83,ink,2)
+line(559,83,559,218,ink,2)
+line(468,218,559,218,ink,2)
+dash(468+dw,84,468+dw,217,aqua,2)
+box(268+shift,83-lift,dw,height,aqua,0.74)
+line(71,61,266,61,gold,2)
+mark(173,39,"dT",gold)
+mark(167,153,"TS",violet)
+mark(305,243,"dS",aqua)
+mark(519,243,"U",ink)
+meter("温度",temperature,0,"K",gold)
+meter("熵",entropy,4,"J/K",aqua)

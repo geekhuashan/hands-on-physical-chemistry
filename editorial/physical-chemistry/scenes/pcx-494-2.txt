@@ -1,0 +1,37 @@
+窄条变细，少算的电荷去哪了？
+切细窄条
+假设保护电流在1000秒内从1升到2毫安。每条青色窄条用左端电流乘这段时间，红角是漏算的电荷。窄条从4条加到24条，红角合计从0.125缩到约0.021库仑，青色总面积便逼近q。
+===画面===
+const n=4+floor(20*t)
+const w=480/n
+const duration=1000
+const start=0.001
+const rise=0.001
+const q=duration*(start+rise/2)
+const missing=duration*rise/(2*n)
+dash(92,74,572,74,faint,1.5)
+dash(92,154,572,154,faint,1.5)
+dash(572,74,572,234,muted,1.5)
+for(let i=0;i<96;i++){
+const f=(i+0.5)/96
+const y=154-80*f
+const base=154-80*floor(n*f)/n
+line(92+480*f,y,92+480*f,base,red,5,0.47)
+}
+for(let i=0;i<24;i++){
+if(i<n){
+const x=92+i*w
+const h=80+80*i/n
+box(x,234-h,w, h,aqua,0.32)
+line(x,234-h,x+w,234-h,aqua,1.8)
+line(x,234-h,x,234,aqua,1.1,0.8)
+}
+}
+line(92,154,572,74,blue,3)
+arrow(92,234,604,234,muted,2)
+arrow(92,234,92,43,muted,2)
+mark(59,47,"I",ink)
+mark(610,260,"t",ink)
+mark(572,262,"T",ink)
+meter("窄条电荷",q-missing,3,"C",blue)
+meter("漏算电荷",missing,3,"C",red)

@@ -1,0 +1,73 @@
+公交车多跑百秒要多用多少氢？
+运行100秒
+运行200秒
+电从哪走|看蓝色电子沿上方导线经过小灯，每消耗一个氢分子就送出两个电子。|2\mathrm{H_2}\rightarrow4\mathrm{H^+}+4e^-
+两路汇合|青色质子横穿湿膜，在右侧与电子和氧汇合成水；外线通过的电荷随时间累积。|Q=It
+算准耗氢|沿右图斜线看水量随时间增加；电荷除以两倍法拉第常数，就得到耗氢摩尔数。|n_{\mathrm{H_2}}=n_{\mathrm{H_2O}}=\frac{It}{2F}
+假设单体恒定输出十安培并忽略氢渗漏和副反应，百秒耗氢约十点四毫克，图中粒子和水滴均为示意。
+单体电池
+累计产水
+推进运行
+===画面===
+const u=ease(t,0,0.9), duration=k===0?100:200, seconds=u*duration;
+const charge=10*seconds, moles=charge/(2*96485), hydrogen=2016*moles, water=18020*moles;
+const ax=382, ay=250, span=214, rise=180, fullWater=18020*2000/(2*96485);
+const x=ax+span*seconds/200, y=ay-rise*water/fullWater;
+const endX=ax+span*duration/200, endY=ay-rise*duration/200;
+line(320,28,320,272,faint,1,0.65);
+for(let i=0;i<5;i++){
+const row=ay-i*45;
+line(ax,row,607,row,faint,1,0.5);
+}
+for(let i=0;i<5;i++){
+const col=ax+i*53.5;
+line(col,60,col,ay,faint,1,0.45);
+}
+arrow(ax,ay,609,ay,muted,1.5);
+arrow(ax,ay,ax,47,muted,1.5);
+mark(607,270,"t",ink);
+mark(360,43,"m",ink);
+line(ax,ay,endX,endY,aqua,2,0.28);
+ring(endX,endY,5,aqua,1.5,0.7);
+line(ax,ay,x,y,aqua,3);
+dash(ax,y,x,y,gold,1,0.65);
+dash(x,y,x,ay,gold,1,0.65);
+ring(ax,ay,3,muted,1.5);
+dot(x,y,5,gold);
+box(63,114,184,121,muted,0.16,15);
+box(72,125,69,99,blue,0.19,8);
+box(169,125,69,99,violet,0.21,8);
+frame(63,114,184,121,muted,2,0.83,15);
+box(128,125,9,99,blue,0.84,3);
+box(141,121,28,107,aqua,0.25,5);
+frame(141,121,28,107,aqua,1.5,0.85,5);
+box(173,125,9,99,violet,0.85,3);
+line(132,127,132,65,muted,3);
+line(132,65,178,65,muted,3);
+line(178,65,178,127,muted,3);
+dot(155,65,19,gold,0.13);
+dot(155,65,13,gold,0.21);
+ring(155,65,10,gold,2);
+line(150,68,155,61,gold,1.5);
+line(155,61,160,68,gold,1.5);
+arrow(133,94,133,79,blue,2);
+arrow(179,78,179,93,blue,2);
+arrow(113,195,197,195,aqua,2,0.6);
+arrow(27,154,77,154,blue,3);
+arrow(284,154,233,154,violet,3);
+dot(91,153,5,blue);
+dot(99,153,5,blue);
+dot(211,153,5,violet);
+dot(219,153,5,violet);
+for(let i=0;i<4;i++){
+const phase=seconds/16+i/4-floor(seconds/16+i/4), d=170*phase;
+const ex=d<62?132:d<108?132+d-62:178, ey=d<62?127-d:d<108?65:65+d-108;
+dot(ex,ey,3.2,blue);
+dot(135+40*phase,176+7*(i-1.5),3,aqua);
+}
+line(209,221,209,245,muted,8);
+line(209,221,209,245,aqua,3,0.8);
+const dropPhase=seconds/20-floor(seconds/20), dy=250+21*dropPhase;
+oval(209,dy,4.5,6.5,aqua,0.85);
+meter("耗氢量",hydrogen,2,"mg",blue);
+meter("产水量",water,1,"mg",blue);

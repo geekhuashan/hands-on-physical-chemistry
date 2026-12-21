@@ -1,0 +1,33 @@
+为什么过两小时，汞就翻倍？
+延长放电时间
+蓝条始终一样高，高度就是恒定的I。图中每格合计600秒，铺满六格就是一小时，面积It给出96.48库仑。铺满十二格，电量翻倍。每生成一摩尔汞都要用掉2F的电量，所以汞的量也翻倍。
+===画面===
+const seconds=7200*t
+const current=0.0268
+const charge=current*seconds
+const mercury=1000*charge/(2*96485)
+const left=83
+const baseline=237
+const top=94
+const right=left+480*t
+dash(left,top,584,top,muted,1)
+dash(323,top,323,baseline,muted,1)
+dash(563,top,563,baseline,muted,1)
+for(let i=0;i<12;i++){
+const x=left+40*i
+const fill=clip(seconds/600-i)
+frame(x,top,40,baseline-top,faint,1)
+if(fill>0){
+box(x,top,40*fill,baseline-top,blue,0.23)
+line(x,top,x+40*fill,top,blue,3)
+}
+}
+arrow(left,baseline,605,baseline,muted,2)
+arrow(left,baseline,left,47,muted,2)
+line(right,top,right,baseline,gold,3)
+dot(right,top,4,gold)
+mark(54,94,"I",ink)
+mark(597,263,"t",ink)
+mark(323,57,"Q",blue)
+meter("累计电量",charge,2,"C",blue)
+meter("汞的量",mercury,3,"mmol",violet)

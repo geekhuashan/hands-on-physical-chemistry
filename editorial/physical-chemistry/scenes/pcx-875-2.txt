@@ -1,0 +1,28 @@
+同一个K怎么推开两态？
+调大交换积分
+灰虚线把共同能量E_c固定在5.00电子伏。琥珀箭头都从这条线出发。K从0.20增到0.40电子伏时，向上的一支把E_S推到5.40，向下的一支把E_T拉到4.60。式中的加减号就是两个相反的方向。
+===画面===
+const exchange = 0.20+0.20*t
+const common = 5.00
+const singlet = common+exchange
+const triplet = common-exchange
+const yS = 150-220*(singlet-common)
+const yT = 150-220*(triplet-common)
+arrow(100,260,100,37,muted,2)
+mark(100,23,"E",muted)
+dash(107,150,551,150,muted,2,0.72)
+line(171,yS,491,yS,violet,5)
+line(171,yT,491,yT,aqua,5)
+line(95,yS,106,yS,muted,2)
+line(95,yT,106,yT,muted,2)
+line(95,150,106,150,muted,2)
+dot(331,150,5,gold)
+arrow(331,146,331,yS,gold,4)
+arrow(331,154,331,yT,gold,4)
+mark(514,yS,"Eₛ",violet)
+mark(514,yT,"Eₜ",aqua)
+mark(570,150,"E꜀",ink)
+mark(365,(150+yS)/2,"+K",gold)
+mark(365,(150+yT)/2,"−K",gold)
+meter("单重态能量",singlet,2,"电子伏",violet)
+meter("三重态能量",triplet,2,"电子伏",aqua)

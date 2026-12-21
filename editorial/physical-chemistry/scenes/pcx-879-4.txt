@@ -1,0 +1,29 @@
+552纳米是哪一截？
+拉长光的波长
+两条金色竖线夹住相邻波峰，这一截就是λ。示意把间隔从3.96调回3.60，波峰间距随之拉长。读数按正文已取近似的hc＝1.986×10⁻²⁵焦耳米计算，末端约552纳米，对应绿区。
+===画面===
+const d=lerp(3.96,3.60,t);
+const wavelength=1.986e3/d;
+const scale=0.62;
+const period=wavelength*scale;
+const start=100;
+const end=start+period;
+dash(50,165,590,165,faint,1);
+for(let i=0;i<90;i++){
+const x1=50+i*6;
+const x2=x1+6;
+const y1=165-43*cos(2*pi*(x1-start)/period);
+const y2=165-43*cos(2*pi*(x2-start)/period);
+line(x1,y1,x2,y2,aqua,3);
+}
+dash(start,87,start,228,gold,2);
+dash(end,87,end,228,gold,2);
+line(start,85,end,85,gold,2);
+arrow((start+end)/2,85,start,85,gold,2);
+arrow((start+end)/2,85,end,85,gold,2);
+dot(start,122,5,gold);
+dot(end,122,5,gold);
+mark((start+end)/2,57,"λ",gold);
+arrow(499,244,562,244,blue,2);
+meter("能级间隔",d,2,"10⁻¹⁹ J",gold);
+meter("真空波长",wavelength,0,"nm",aqua);

@@ -1,0 +1,37 @@
+为什么数完格还要加一？
+沿投影逐格数
+图中每个圆片代表一个态，横向每跨一格，mⱼ就加一。蓝排从−3⁄2走到3⁄2，跨了三格，可起点已有一个圆片，所以gⱼ是3＋1＝4。紫排只跨一格，连同起点就有两个。
+===画面===
+const x=125+390*t
+const step=floor(3*t+0.000000001)
+const countWide=1+step
+const countNarrow=min(2,step)
+line(125,112,515,112,blue,3,0.42)
+line(255,207,385,207,violet,3,0.42)
+line(125,112,x,112,blue,4)
+line(255,207,max(255,min(x,385)),207,violet,4)
+dash(x,79,x,232,gold,2)
+arrow(x,73,x,94,gold,3)
+for(let i=0;i<4;i++){
+const p=125+130*i
+dash(p,77,p,235,faint,1)
+oval(p,112,22,17,blue,i<=step?0.9:0.17)
+ring(p,112,7,blue,2)
+if(i==1){
+oval(p,207,22,17,violet,step>=1?0.9:0.17)
+ring(p,207,7,violet,2)
+}
+if(i==2){
+oval(p,207,22,17,violet,step>=2?0.9:0.17)
+ring(p,207,7,violet,2)
+}
+}
+mark(125,49,"−3⁄2",ink)
+mark(255,49,"−½",ink)
+mark(385,49,"½",ink)
+mark(515,49,"3⁄2",ink)
+mark(577,49,"mⱼ",ink)
+mark(71,112,"3⁄2",blue)
+mark(71,207,"½",violet)
+meter("四态已数",countWide,0,"个",blue)
+meter("两态已数",countNarrow,0,"个",violet)

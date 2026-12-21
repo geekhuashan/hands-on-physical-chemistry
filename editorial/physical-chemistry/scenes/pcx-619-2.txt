@@ -1,0 +1,33 @@
+两条纸带相减剩什么？
+把纸带截长
+蓝带从1开始，紫带多过一道续传关，从p开始。上下同列的色块一样高，相减时刚好抵消。按p为0.75算，截4格要扣掉右端约0.316步，截到14格只扣约0.018步。
+===画面===
+const p=0.75;
+const n=4+min(10,floor(10*t));
+const tail=pow(p,n);
+const w=38;
+const x0=320-w*(n+1)/2;
+const upper=138-13*t;
+const lower=162+13*t;
+frame(x0,upper-67,w*n,71,blue,1,0.48,4);
+frame(x0+w,lower-4,w*n,71,violet,1,0.48,4);
+for(let i=0;i<15;i++){
+const x=x0+w*i;
+const h=62*pow(p,i);
+if(i==0){
+box(x+4,upper-h,w-8,h,gold,0.86,2);
+}
+if(i>0 && i<n){
+box(x+4,upper-h,w-8,h,blue,0.78,2);
+box(x+4,lower,w-8,h,violet,0.78,2);
+dash(x+w/2,upper+5,x+w/2,lower-5,muted,1,0.5);
+}
+if(i==n){
+box(x+4,lower,w-8,h,red,0.88,1);
+line(x+w/2,lower+h+3,x+w/2,235,red,1,0.63);
+}
+}
+mark(x0+w/2,upper-83,"1",ink);
+mark(x0+w*(n+0.5),252,"pⁿ",red);
+meter("截取格数",n,0,"格",blue);
+meter("末端扣除",tail,3,"步",red);

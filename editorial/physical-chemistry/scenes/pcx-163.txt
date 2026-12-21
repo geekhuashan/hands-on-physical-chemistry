@@ -1,0 +1,79 @@
+只差两度，冰为何走向相反？
+高于熔点2 K
+低于熔点2 K
+看冰面|拖动时杯中金色冰面随升温退缩或随降温外推，先看温差如何从零逐渐拉开。|\Delta T=T-T_m
+比斜率|右侧从交点沿斜线移动，液水比冰每摩尔多出的熵，使化学势差随升温下降。|\Delta S_m\simeq6010/273.15=22.0
+算去向|沿横轴走到所选的两度温差，金点与零线的竖直距离给出正负四十四，指向更稳定的一相。|\Delta\mu\simeq-22.0\Delta T=\mp44\,\mathrm{J\,mol^{-1}}
+假设约一标准大气压下纯水在熔点附近，熵差取常数；高出两开尔文读作负四十四焦耳每摩尔，冰面变化仅示意方向与进程。
+杯中冰与水
+温差与化学势差
+改变恒温温度
+===画面===
+const u=ease(t,0,0.9);
+const d=(k===0?2:-2)*u;
+const dm=-22*d;
+const cx=155,cy=163;
+const r=46+(k===0?-24:22)*u;
+const gx=488+54*d,gy=150-1.82*dm;
+box(23,21,268,258,faint,0.12,18);
+box(350,21,267,258,faint,0.08,18);
+box(65,94,180,151,blue,0.13,12);
+box(70,123,170,116,blue,0.25,8);
+oval(155,123,85,9,aqua,0.2);
+line(65,77,65,231,ink,3,0.85);
+arc(79,231,14,pi/2,pi,ink,3,0.85);
+line(79,245,231,245,ink,3,0.85);
+arc(231,231,14,0,pi/2,ink,3,0.85);
+line(245,77,245,231,ink,3,0.85);
+oval(155,77,90,10,muted,0.2);
+arc(155,77,90,0,pi,muted,2,0.65);
+for(let i=0;i<5;i++){
+const yy=140+i*18;
+line(232,yy,241,yy,muted,1,0.65);
+}
+frame(cx-46,cy-46,92,92,muted,1,0.5,9);
+box(cx-r,cy-r,2*r,2*r,blue,0.32,9);
+frame(cx-r,cy-r,2*r,2*r,gold,3,1,9);
+for(let i=0;i<16;i++){
+const ix=i%4;
+const iy=floor(i/4);
+const px=cx+(ix-1.5)*r*0.46;
+const py=cy+(iy-1.5)*r*0.46;
+dot(px,py,3.2,ink,0.85);
+}
+for(let i=0;i<10;i++){
+const a=2*pi*i/10+0.12*u;
+const px=cx+cos(a)*79;
+const py=cy+sin(a)*68;
+dot(px,py,3,aqua,0.85);
+}
+const ar0=k===0?r+5:r+22;
+const ar1=k===0?r+23:r+4;
+arrow(cx+ar0,cy,cx+ar1,cy,gold,2);
+arrow(cx-ar0,cy,cx-ar1,cy,gold,2);
+line(42,229,42,110,muted,3);
+ring(42,238,8,muted,2);
+line(42,230,42,170-22*d,k===0?gold:aqua,4);
+dot(42,238,5,k===0?gold:aqua);
+for(let i=0;i<5;i++){
+const xx=380+54*i;
+dash(xx,53,xx,246,faint,1,0.5);
+}
+arrow(369,150,607,150,muted,2);
+arrow(488,253,488,44,muted,2);
+mark(602,173,"ΔT",ink);
+mark(464,45,"Δμ",ink);
+line(380,70,596,230,blue,2,0.55);
+for(let i=0;i<40;i++){
+const q0=u*i/40;
+const q1=u*(i+1)/40;
+const dd0=(k===0?2:-2)*q0;
+const dd1=(k===0?2:-2)*q1;
+line(488+54*dd0,150+40.04*dd0,488+54*dd1,150+40.04*dd1,aqua,4);
+}
+dash(gx,150,gx,gy,gold,2,0.9);
+dash(488,gy,gx,gy,muted,1,0.7);
+ring(488,150,5,ink,2);
+dot(gx,gy,6,gold);
+meter("温差",d,2,"K",gold);
+meter("化学势差",dm,1,"J/mol",aqua);

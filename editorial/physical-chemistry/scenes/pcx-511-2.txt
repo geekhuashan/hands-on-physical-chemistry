@@ -1,0 +1,31 @@
+只用一半，为什么得多送氢？
+降低利用率
+硬币示意同一段时间里的氢量。上槽的八枚青币始终代表反应掉的氢，对应r꜀ₒₙₛ。下槽从两枚紫币增到八枚，入口就从十枚增到十六枚。用青币数除以两槽的总数，U𝒻便从80%降到50%。
+===画面===
+const u=0.8-0.3*t
+const total=8/u
+const rest=total-8
+line(39,151,143,151,blue,37,0.14)
+arrow(46,151,137,151,blue,3)
+line(143,151,177,108,muted,2)
+line(143,151,177,204,muted,2)
+box(177,75,404,66,aqua,0.10,19)
+box(177,171,404,66,violet,0.10,19)
+frame(177,75,404,66,aqua,2,0.65,19)
+frame(177,171,404,66,violet,2,0.65,19)
+mark(113,104,"rᵢₙ",ink)
+mark(383,47,"U𝒻",ink)
+for(let i=0;i<8;i++){
+const x=204+49*i
+const f=clip(rest-i)
+oval(x,111,16,13,aqua,0.27)
+dot(x,107,14,aqua)
+ring(x,107,10,ink,1,0.34)
+if(f>0){
+oval(x,207,16*sqrt(f),13*sqrt(f),violet,0.27)
+dot(x,203,14*sqrt(f),violet)
+ring(x,203,10*sqrt(f),ink,1,0.34)
+}
+}
+meter("利用率",100*u,1,"%",aqua)
+meter("入口币数",total,1,"枚",blue)

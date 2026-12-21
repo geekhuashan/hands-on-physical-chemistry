@@ -1,0 +1,73 @@
+气球里最常见的速率换成动能还在峰顶吗？
+300 K
+600 K
+球内分子|松手后球壁慢慢回弹，右侧金点按平方关系把同一速率换成动能。|E=\frac12mv^2
+换尺分组|拖动滑条向右扫，同样宽的速率小格在快处换成更宽的动能格，格内概率守恒。|f_E\,dE=f_v\,dv
+对照双峰|终点上图金点停在速率峰，下图金点落在青色峰的右侧，对应动能恰好是峰值位置的两倍。|E(v_*)=k_BT,\quad E_*=\frac{k_BT}{2}
+假设气球内的氮分子处于经典热平衡，粒子运动和球壁回弹均为示意，三百开尔文时下图能量峰在二点零七仄焦耳。
+回弹的气球
+速率与能量峰
+扫向更快速率
+===画面===
+const temp=300+300*k,theta=0.0138*temp,mass=0.00002325;
+const vp=sqrt(theta/mass),ep=theta/2,scan=ease(t,0,0.94);
+const v=lerp(200,vp,scan),e=mass*v*v,relax=ease(t,0,0.88);
+const cx=154,cy=132,rx=104,ry=98,indent=28*(1-relax);
+const x0=370,w=220,yv=127,ye=258,vmax=1000,emax=18;
+const sv=theta/4.14,uv=v/vp,ue=e/theta,ev=exp(1);
+const xv=x0+w*v/vmax,xe=x0+w*e/emax;
+const hv=75*uv*uv*exp(1-uv*uv)/sqrt(sv),he=75*sqrt(2*ue)*exp(0.5-ue)/sv;
+const pxv=x0+w*vp/vmax,pxe=x0+w*ep/emax;
+const pyv=yv-75/sqrt(sv),pye=ye-75/sv;
+line(320,27,320,273,faint,1,0.55);
+for(let i=0;i<80;i++){
+const a=i*2*pi/80,b=(i+1)*2*pi/80,d=exp(-24*(1-cos(a-3.85))),f=exp(-24*(1-cos(b-3.85)));
+const ax=cx+(rx-indent*d)*cos(a),ay=cy+(ry-indent*d)*sin(a);
+const bx=cx+(rx-indent*f)*cos(b),by=cy+(ry-indent*f)*sin(b);
+line(cx,cy,ax,ay,blue,10,0.065);
+line(ax,ay,bx,by,blue,5,0.94);
+}
+oval(151,234,13,7,blue,0.9);
+line(144,239,159,239,ink,2,0.65);
+line(151,241,146,251,blue,4,0.9);
+line(146,251,161,251,blue,4,0.9);
+line(161,251,155,241,blue,4,0.9);
+arc(154,131,86,4.55,5.37,ink,2,0.45);
+for(let i=0;i<26;i++){
+const phase=i*2.39996+t*(4+i*0.13)*sqrt(sv),r=73*sqrt((i+0.5)/26);
+const px=cx+r*cos(phase),py=cy+0.94*r*sin(phase);
+dot(px,py,2.5,aqua,0.88);
+}
+if(t<0.88){
+arrow(93+indent*0.76,79+indent*0.65,79+indent*0.76,67+indent*0.65,gold,2,0.9*(1-relax));
+}
+arrow(x0,yv,600,yv,muted,1.5);
+arrow(x0,yv,x0,30,muted,1.5);
+arrow(x0,ye,600,ye,muted,1.5);
+arrow(x0,ye,x0,160,muted,1.5);
+mark(611,128,"v",ink);
+mark(611,259,"E",ink);
+for(let i=0;i<88;i++){
+const a=i/88,b=(i+1)/88,va=a*vmax/vp,vb=b*vmax/vp,ea=a*emax/theta,eb=b*emax/theta;
+const ya=yv-75*va*va*exp(1-va*va)/sqrt(sv),yb=yv-75*vb*vb*exp(1-vb*vb)/sqrt(sv);
+const za=ye-75*sqrt(2*ea)*exp(0.5-ea)/sv,zb=ye-75*sqrt(2*eb)*exp(0.5-eb)/sv;
+line(x0+w*a,ya,x0+w*b,yb,a*vmax<v?blue:muted,2.5);
+line(x0+w*a,za,x0+w*b,zb,a*emax<e?aqua:muted,2.5);
+}
+dash(pxv,pyv,pxv,yv,blue,1,0.65);
+dash(pxe,pye,pxe,ye,aqua,1,0.75);
+dash(xv,yv-hv,xv,yv,gold,1,0.8);
+dash(xe,ye-he,xe,ye,gold,1,0.8);
+const dv=10,lx=x0+w*(v-dv/2)/vmax,rxv=x0+w*(v+dv/2)/vmax;
+const le=x0+w*mass*pow(v-dv/2,2)/emax,re=x0+w*mass*pow(v+dv/2,2)/emax;
+line(lx,yv+5,rxv,yv+5,gold,4);
+line(le,ye+5,re,ye+5,gold,4);
+ring(pxv,pyv,7,blue,2);
+ring(pxe,pye,7,aqua,2);
+dot(xv,yv-hv,4,gold);
+dot(xe,ye-he,4,gold);
+if(t>2/3){
+line(pxe,ye+15,xe,ye+15,gold,1.5,ease(t,2/3,0.92));
+}
+meter("当前速率",v,0,"m/s",gold);
+meter("对应动能",e,2,"zJ",gold);

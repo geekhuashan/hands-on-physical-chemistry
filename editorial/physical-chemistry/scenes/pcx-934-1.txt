@@ -1,0 +1,32 @@
+升温和膨胀合起来涨多少？
+一起升温膨胀
+用正文后面的理想气体起点作示意。起点切线下，升温12 K让金箭向右走4千帕，膨胀1.2立方厘米让红箭从金箭尖往回走2千帕。从两笔共同的起点量到红箭尖，蓝箭剩下的2千帕就是dp。
+===画面===
+const dT = 3 + 9*t
+const dV = dT/10
+const rise = dT/3
+const fall = 5*dV/3
+const piston = 415 + 50*dV
+const start = 155
+const peak = start + 75*rise
+const end = start + 75*(rise-fall)
+box(72,42,piston-72,69,gold,0.14,5)
+frame(70,40,464,73,muted,2,1,6)
+dash(415,42,415,112,muted,2)
+for(let i=0;i<18;i++){
+dot(86+(piston-103)*(i%9+0.5)/9,58+32*floor(i/9)+5*sin(i*3),3,gold,0.8)
+}
+box(piston,42,11,69,ink,1,2)
+line(piston+11,77,563,77,muted,6)
+line(563,64,563,90,ink,5)
+dash(start,153,start,251,muted,1)
+dash(peak,157,peak,207,muted,1)
+dash(end,201,end,251,muted,1)
+arrow(start,157,peak,157,gold,4)
+arrow(peak,204,end,204,red,4)
+arrow(start,251,end,251,blue,4)
+mark((start+peak)/2,136,"+",gold)
+mark((peak+end)/2,183,"−",red)
+mark((start+end)/2,275,"dp",blue)
+meter("升温项",rise,2,"kPa",gold)
+meter("压强微分",rise-fall,2,"kPa",blue)

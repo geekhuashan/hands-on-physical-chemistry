@@ -1,0 +1,30 @@
+电阻里的 at 有多长？
+升高标定温度
+示意沿20℃和40℃两点定出的蓝线移动。灰虚线从纵轴上的b出发，琥珀色竖段量出蓝线比它高多少，那一截就是at。温度从20℃升到40℃，这截从8欧姆长到16欧姆。把它加到同一个b上，才得到R。
+===画面===
+const temp = 20 + 20 * t
+const a = (108 - 100) / (40 - 20)
+const b = 100 - a * 20
+const resistance = a * temp + b
+const x = 92 + 12 * temp
+const y = 224 - 10 * (resistance - b)
+dash(92,64,572,64,faint,1.5)
+dash(92,144,572,144,faint,1.5)
+dash(92,224,572,224,muted,1.5)
+arrow(92,247,603,247,muted,2)
+arrow(92,247,92,36,muted,2)
+dash(x,y,x,247,muted,1.5)
+dash(92,y,x,y,gold,1.5,0.65)
+line(92,224,572,64,blue,3)
+line(x,224,x,y,gold,5)
+line(x-7,224,x+7,224,gold,2)
+dot(92,224,4,blue)
+ring(332,144,5,blue,2)
+ring(572,64,5,blue,2)
+dot(x,y,6,gold)
+mark(61,46,"R",ink)
+mark(603,271,"t",ink)
+mark(66,224,"b",ink)
+mark(x+25,(y+224)/2,"at",ink)
+meter("温度",temp,1,"℃",blue)
+meter("电阻",resistance,1,"Ω",blue)

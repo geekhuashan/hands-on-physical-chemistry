@@ -1,0 +1,30 @@
+分子翻倍，涨幅怎么读？
+增加罐内分子
+罐体固定为一百毫升，温度保持三百开尔文。逐渐显现的蓝点示意添入的分子。分子数增至起点的两倍时，数密度也翻倍，每粒的化学势比起点高约二点八七仄焦。
+===画面===
+const r=1+t;
+const kbT=1.380649*3;
+const dm=kbT*log(r);
+frame(130,65,380,185,ink,3,1,18);
+line(240,65,240,44,ink,3);
+line(400,65,400,44,ink,3);
+line(240,44,400,44,ink,3);
+line(252,53,388,53,muted,3);
+line(145,77,145,229,faint,3);
+line(155,239,480,239,faint,2);
+for(let i=0;i<40;i++){
+const col=i-8*floor(i/8);
+const row=floor(i/8);
+const x=163+44*col;
+const y=90+31*row;
+const phase=2*pi*(t+i/40);
+dot(x+5*sin(phase),y+4*cos(phase),5,blue);
+dot(x+19+4*cos(phase),y+13+3*sin(phase),5,blue,t);
+}
+arrow(320,27,320,67,gold,3);
+ring(320,75,6,gold,2);
+mark(557,136,"N₂",blue);
+mark(75,136,"V",ink);
+mark(557,205,"Δμ",gold);
+meter("分子数",r,2,"×10¹⁵",blue);
+meter("化学势差",dm,2,"zJ",gold);

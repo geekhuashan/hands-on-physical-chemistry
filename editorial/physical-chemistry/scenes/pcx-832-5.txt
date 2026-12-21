@@ -1,0 +1,37 @@
+多转的一弧度加在哪？
+推进一飞秒
+取ℏ约为0.658电子伏乘飞秒。滑到1飞秒，金箭头转过1弧度，紫弧再接上C贡献的1弧度，ψC共转2弧度。两支箭头等长，所以下方示意方阱的蓝色密度剖面在每处都一样高。
+===画面===
+const time = t
+const hbar = 0.658
+const angle = 0.658*time/hbar
+const extra = 0.658*time/hbar
+const total = angle+extra
+const cx = 320
+const cy = 88
+const r = 56
+dash(236,cy,422,cy,muted,1)
+dash(cx,27,cx,169,muted,1)
+ring(cx,cy,r,faint,2)
+if (time > 0) {
+arc(cx,cy,68,0,angle,gold,4)
+arc(cx,cy,68,angle,total,violet,4)
+}
+arrow(cx,cy,cx+r*cos(total),cy+r*sin(total),violet,6)
+arrow(cx,cy,cx+r*cos(angle),cy+r*sin(angle),gold,3)
+dot(cx,cy,4,ink)
+line(85,267,555,267,muted,1)
+line(85,267,85,192,muted,1)
+dash(85,202,555,202,muted,1,0.55)
+dash(cx,169,cx,202,muted,1)
+for(let i=0;i<50;i++){
+const u = i/50
+const v = (i+1)/50
+line(85+470*u,267-65*pow(sin(pi*u),2),85+470*v,267-65*pow(sin(pi*v),2),blue,3)
+}
+mark(442,55,"ψ",gold)
+mark(234,132,"ψC",violet)
+mark(85,174,"ρ",blue)
+mark(577,267,"x",muted)
+meter("原转角",angle,2,"rad",gold)
+meter("新转角",total,2,"rad",violet)

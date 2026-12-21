@@ -1,0 +1,32 @@
+从杯底往上量了多少？
+抬高杯底
+示意中，灰虚线是公共零点，蓝箭头从零点向下量出ε₀ᵢ，金箭头再从杯底向上量出εᵢⱼ*。杯底从负8格升到负4格，金箭头始终长3格，所以金刻线的公共读数εᵢⱼ也升4格。
+===画面===
+const unit = 19
+const yZero = 58
+const bottom = -8+4*t
+const gap = 3
+const energy = bottom+gap
+const yBottom = yZero-bottom*unit
+const yLevel = yZero-energy*unit
+const rim = yBottom-116
+dash(47,yZero,586,yZero,muted,1.5)
+mark(602,yZero,"0",muted)
+box(237,rim,178,116,aqua,0.08,10)
+oval(326,rim,89,12,aqua,0.18)
+line(237,rim,249,yBottom-5,blue,2)
+line(415,rim,403,yBottom-5,blue,2)
+oval(326,yBottom-5,77,9,blue,0.20)
+line(249,yBottom,403,yBottom,blue,3)
+line(249,yLevel,403,yLevel,gold,4)
+dash(146,yBottom,249,yBottom,blue,1)
+dash(403,yLevel,539,yLevel,gold,1)
+arrow(146,yZero,146,yBottom,blue,3)
+arrow(461,yBottom,461,yLevel,gold,3)
+line(403,yBottom,461,yBottom,muted,1)
+dot(539,yLevel,5,gold)
+mark(105,(yZero+yBottom)/2,"ε₀ᵢ",blue)
+mark(495,(yBottom+yLevel)/2,"ε*",gold)
+mark(575,yLevel+23,"εᵢⱼ",ink)
+meter("杯底能量",bottom,1,"10⁻¹⁹ J",blue)
+meter("刻线能量",energy,1,"10⁻¹⁹ J",gold)

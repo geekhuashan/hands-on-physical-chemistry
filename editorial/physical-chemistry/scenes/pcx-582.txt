@@ -1,0 +1,78 @@
+杯中色浅了，产物一定变快吗？
+慢出口0.02
+快出口2.0
+看杯色|拖动时杯中紫色逐渐变浅，左侧浓度随之下降，先看清颜色只跟中间形态一起变化。|\ c_I(0)=1.0
+看分流|沿下方双向箭头看形态来回交换，金色出口带走中间形态，出口越快越难维持原比例。|K=\frac{0.20}{2.0}=0.10
+看速率|右侧实线从初始浓度向下延伸，金点与杯色同步，再把当前浓度乘出口常数得到产物速率。|r_P=k_2c_I
+假设初始浓度A为10、I为1毫摩尔每升，演示随后30秒的一级反应精确解，虚线为预平衡预测，流动光点仅示意路径。
+显色饮料
+浓度随时间
+等待反应
+===画面===
+const u=ease(t,0,0.9), T=30*u, a=0.20, b=2.0, c=k===0?0.020:2.0;
+const S=a+b+c, D=sqrt(S*S-4*a*c), ls=(-S+D)/2, lf=(-S-D)/2;
+const C=(-c-lf)/D, E=1-C, I=C*exp(ls*T)+E*exp(lf*T);
+const Ip=ls*C*exp(ls*T)+lf*E*exp(lf*T), A=(Ip+(b+c)*I)/a, P=11-A-I;
+const q=exp(-c*T/11), gx=370+228*u, gy=250-180*I;
+box(20,18,274,264,ink,0.025,16);
+box(348,18,272,264,ink,0.025,16);
+box(62,66,180,99,blue,0.08,8);
+box(62,66,180,99,violet,0.65*I,8);
+oval(152,66,90,9,violet,0.12+0.45*I);
+line(56,39,56,158,ink,3);
+line(248,39,248,158,ink,3);
+arc(70,158,14,pi/2,pi,ink,3);
+arc(234,158,14,0,pi/2,ink,3);
+line(70,172,234,172,ink,3);
+line(62,40,62,154,muted,1,0.6);
+line(242,40,242,154,muted,1,0.6);
+oval(152,40,96,9,muted,0.15);
+arc(152,40,9,0,pi,ink,1,0);
+for(let i=0;i<5;i++){
+const yy=78+17*i;
+line(222,yy,236,yy,ink,1,0.5);
+}
+line(77,82,77,144,ink,3,0.18);
+line(83,86,83,115,ink,2,0.12);
+dash(152,179,152,201,violet,2,0.6);
+arrow(85,218,133,218,blue,3);
+arrow(133,242,85,242,aqua,3);
+arrow(177,230,229,230,gold,2+3*c/(b+c));
+ring(65,230,20,blue,2);
+ring(155,230,20,violet,2);
+ring(251,230,20,gold,2);
+mark(65,230,"A",ink);
+mark(155,230,"I",ink);
+mark(251,230,"P",ink);
+const f=8*u-floor(8*u), h=8*u+0.5-floor(8*u+0.5), j=4*u-floor(4*u);
+dot(lerp(88,130,f),218,3,blue);
+dot(lerp(130,88,h),242,3,aqua);
+dot(lerp(180,226,j),230,3+2*c/(b+c),gold);
+arc(251,230,25,-pi/2,-pi/2+2*pi*P/11,gold,3);
+for(let i=0;i<5;i++){
+const yy=250-45*i;
+line(370,yy,598,yy,faint,1,0.5);
+}
+arrow(370,250,607,250,muted,2);
+arrow(370,250,370,42,muted,2);
+mark(606,270,"t",ink);
+mark(357,34,"I",ink);
+for(let i=0;i<60;i++){
+const z0=30*i/60, z1=30*(i+1)/60, x0=370+228*i/60, x1=370+228*(i+1)/60;
+const v0=C*exp(ls*z0)+E*exp(lf*z0), v1=C*exp(ls*z1)+E*exp(lf*z1);
+line(x0,250-180*v0,x1,250-180*v1,blue,2,0.28);
+if(i<60*u){
+line(x0,250-180*v0,min(x1,gx),250-180*(C*exp(ls*min(z1,T))+E*exp(lf*min(z1,T))),blue,3);
+}
+if(i<30){
+const w0=30*i/30, w1=30*(i+0.6)/30;
+line(370+228*w0/30,250-180*exp(-c*w0/11),370+228*w1/30,250-180*exp(-c*w1/11),muted,2,0.8);
+}
+}
+dash(gx,gy,gx,250,gold,1,0.6);
+dash(370,gy,gx,gy,gold,1,0.6);
+line(gx,gy,gx,250-180*q,red,3,0.8);
+ring(370,70,5,ink,2);
+dot(gx,gy,5,gold);
+meter("显色浓度",I,3,"mmol/L",violet);
+meter("产物速率",c*I,3,"mmol/L/s",gold);

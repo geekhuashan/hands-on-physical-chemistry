@@ -1,0 +1,35 @@
+氟活度升高，电压为何往下掉？
+增大活度比
+纵轴是相对起点的电压变化，横轴是活度比。氟离子带负电，活度升高时金点沿蓝线右移，电压随之下降。红箭头表示降幅，活度翻倍时约降17.81毫伏。
+===画面===
+const r=1+9*t
+const slope=8.314*298.15/96485
+const delta=-slope*log(r)
+const x=92+50*r
+const y=65+155*log10(r)
+const y2=65+155*log10(2)
+dash(92,65,592,65,faint,1.5)
+dash(92,y2,192,y2,faint,1.5)
+dash(192,y2,192,241,faint,1.5)
+dash(92,220,592,220,faint,1.5)
+arrow(92,241,611,241,muted,2)
+arrow(92,241,92,35,muted,2)
+for(let i=0;i<90;i++){
+const a=1+i/10
+const b=a+0.1
+line(92+50*a,65+155*log10(a),92+50*b,65+155*log10(b),blue,3)
+}
+dash(92,y,x,y,gold,1.5,0.75)
+dash(x,y,x,241,gold,1.5,0.75)
+if(y>73){
+arrow(78,65,78,y,red,2.5)
+}
+ring(192,y2,5,blue,2)
+dot(x,y,6,gold)
+mark(36,43,"ΔE",ink)
+mark(142,263,"1",ink)
+mark(191,263,"2",ink)
+mark(589,263,"10",ink)
+mark(614,219,"r",ink)
+meter("活度比",r,2,"无量纲",blue)
+meter("电压变化",delta*1000,2,"mV",gold)

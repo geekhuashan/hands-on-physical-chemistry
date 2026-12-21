@@ -1,0 +1,35 @@
+倒数多出的那截是哪一截？
+推进反应
+用等面积矩形示意，宽是c，高就按1/c变。蓝色虚线框留着初始高度1/c₀，琥珀色顶边升出的一截就是kt。到50天，浓度从2降到1，矩形宽度减半，高度翻倍，多出的高度正好等于初始高度。
+===画面===
+const day = 50*t
+const c = 2/(1+0.02*day)
+const reciprocal = 1/c
+const delta = 0.01*day
+const left = 143
+const base = 248
+const width = 166*c
+const top = base-176*reciprocal
+const initialTop = base-88
+box(left,top,width,base-top,aqua,0.18)
+box(left,top,width,initialTop-top,gold,0.36)
+dash(left,initialTop,475,initialTop,blue,2)
+dash(475,initialTop,475,base,blue,2)
+line(left,top,left,base,aqua,3)
+line(left+width,top,left+width,base,aqua,3)
+line(left,base,475,base,ink,2)
+line(left,top,left+width,top,gold,4)
+dash(left+width+5,top,522,top,gold,1)
+dash(480,initialTop,522,initialTop,blue,1)
+line(522,top,522,initialTop,gold,3)
+line(515,top,529,top,gold,2)
+line(515,initialTop,529,initialTop,gold,2)
+line(113,top,113,base,aqua,2)
+line(106,top,120,top,aqua,2)
+line(106,base,120,base,aqua,2)
+mark(75,(top+base)/2,"1/c",aqua)
+mark(453,initialTop-22,"1/c₀",blue)
+mark(557,(top+initialTop)/2,"kt",gold)
+mark(left+width/2,272,"c",ink)
+meter("经过时间",day,0,"d",blue)
+meter("倒数差",delta,2,"L·mmol⁻¹",gold)

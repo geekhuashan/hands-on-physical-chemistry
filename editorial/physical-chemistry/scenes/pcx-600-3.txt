@@ -1,0 +1,36 @@
+前后差额占总量多少？
+调低余弦系数
+青色是F，紫色是B。紫区的左边界向左镜像到虚线，青区里就划出一块和B同大的面积。余下的金色正是F−B。系数为2时，金色占整板的四分之一，𝒜就是0.25。系数降到0，金色收尽，整板面积始终相同。
+===画面===
+const c=2*(1-t)
+const left=64
+const right=576
+const total=right-left
+const mid=(left+right)/2
+const front=mid+total*c/16
+const mirror=mid-total*c/16
+box(left,103,front-left,112,aqua,0.42)
+box(front,103,right-front,112,violet,0.4)
+if(front>mirror){
+box(mirror,103,front-mirror,112,gold,0.78)
+}
+for(let i=1;i<16;i++){
+const x=left+32*i
+line(x,103,x,215,ink,1,0.17)
+}
+line(left,159,right,159,ink,1,0.17)
+frame(left,103,total,112,ink,2)
+line(front,103,front,215,ink,2)
+dash(mirror,95,mirror,218,muted,2)
+line(left,235,right,235,muted,1.5)
+line(left,228,left,241,muted,1.5)
+line(right,228,right,241,muted,1.5)
+line(mirror,86,front,86,gold,3)
+line(mirror,81,mirror,92,gold,2)
+line(front,81,front,92,gold,2)
+mark((left+front)/2,70,"F",ink)
+mark((front+right)/2,70,"B",ink)
+mark(mid,261,"F+B",ink)
+mark(mid,52,"F−B",gold)
+meter("余弦系数",c,2,"",blue)
+meter("前后不对称",c/8,2,"",gold)

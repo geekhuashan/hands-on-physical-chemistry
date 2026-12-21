@@ -1,0 +1,30 @@
+零浓度的截距怎么看？
+逐步稀释
+蓝点是三个样品。金点从0.30往左移，每少0.10克每分升，ηₛₚ除以c的读数就降0.10分升每克。把这条近似直线继续延到纵轴，读出［η］为1.00，零浓度处读的是截距。
+===画面===
+const c=0.30*(1-t)
+const value=1+c
+const x=124+1360*c
+const y=209-420*c
+arrow(124,246,595,246,muted,2)
+arrow(124,246,124,50,muted,2)
+dash(124,209,584,209,faint,2)
+dash(124,y,x,y,muted,1)
+dash(x,y,x,246,muted,1)
+dash(124,209,260,167,blue,2)
+line(260,167,532,83,blue,3)
+for(let i=0;i<3;i++){
+const sample=i+1
+line(124+136*sample,241,124+136*sample,251,muted,1)
+dot(124+136*sample,209-42*sample,5,blue)
+}
+ring(124,209,7,blue,2)
+ring(x,y,10,gold,3)
+mark(72,68,"ηₛₚ",ink)
+line(49,84,95,84,ink,1)
+mark(72,102,"c",ink)
+mark(75,209,"[η]",blue)
+mark(112,268,"0",muted)
+mark(575,268,"c",muted)
+meter("浓度",c,2,"g/dL",gold)
+meter("直线读值",value,2,"dL/g",blue)

@@ -1,0 +1,33 @@
+添水后，为什么除出来更大？
+给醋酸添水
+示意中投入的醋酸固定，蓝色液体从1升涨到4升，浓度c降到四分之一。假设解离比例随体积的平方根增加，扣去纯水背景的κ只降到一半，所以再除以c，Λ就升到两倍。竖括号跟着液面走。
+===画面===
+const v=1+3*t
+const c=0.01/v
+const alpha=0.2*sqrt(v)
+const molar=390.6*alpha
+const corrected=molar*c/1000
+const y=233-42*v
+box(112,y,392,233-y,blue,0.16)
+line(112,y,504,y,blue,3)
+line(110,45,110,235,ink,3)
+line(110,235,506,235,ink,3)
+line(506,235,506,45,ink,3)
+line(121,228,495,228,blue,1,0.32)
+for(let i=0;i<4;i++){
+const tick=233-42*(i+1)
+line(489,tick,505,tick,ink,2)
+}
+box(253,30,92,16,muted,0.28,5)
+frame(253,30,92,16,muted,2,1,5)
+box(267,46,13,158,ink,0.82,3)
+box(318,46,13,158,ink,0.82,3)
+box(267,y,13,204-y,aqua,0.72,3)
+box(318,y,13,204-y,aqua,0.72,3)
+dash(507,y,553,y,muted,1)
+line(546,y,546,233,gold,2)
+line(537,233,555,233,gold,2)
+mark(578,(y+233)/2,"V",ink)
+mark(368,63,"κ",ink)
+meter("扣水电导率",corrected*1000000,0,"μS/cm",blue)
+meter("摩尔电导率",molar,1,"S·cm²/mol",aqua)

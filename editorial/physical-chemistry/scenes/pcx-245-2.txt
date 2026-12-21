@@ -1,0 +1,41 @@
+交换越少，斜率读到什么？
+缩小交换量
+假设起点的 x₁、x₂ 分别是 0.65、0.30。金点向蓝点靠近，青色横段 Δx 是换入量，紫色竖段是 g/RT 的改变量。竖段除以横段得割线斜率，两点贴近时，它就趋向蓝点处的交换斜率。
+===画面===
+const chi=log(18)/0.85
+const x=0.65
+const y=0.30
+const z=0.05
+const d=lerp(0.16,0.02,t)
+const zTerm=z*log(z)+chi*z*(x+y)
+const g0=x*log(x)+y*log(y)+chi*x*y+zTerm
+const g1=(x+d)*log(x+d)+(y-d)*log(y-d)+chi*(x+d)*(y-d)+zTerm
+const slope=log(x/y)-chi*(x-y)
+const px=157
+const py=86
+const sx=2100
+const sy=2000
+const qx=px+sx*d
+const qy=py-sy*(g1-g0)
+arrow(59,250,601,250,muted,2)
+arrow(59,250,59,43,muted,2)
+dash(59,py,px,py,muted,1)
+dash(px,py,px,250,muted,1)
+mark(64,26,"g/RT",ink)
+mark(595,272,"x₁",ink)
+for(let i=0;i<40;i++){
+const a=lerp(-0.04,0.19,i/40)
+const b=lerp(-0.04,0.19,(i+1)/40)
+const ga=(x+a)*log(x+a)+(y-a)*log(y-a)+chi*(x+a)*(y-a)+zTerm
+const gb=(x+b)*log(x+b)+(y-b)*log(y-b)+chi*(x+b)*(y-b)+zTerm
+line(px+sx*a,py-sy*(ga-g0),px+sx*b,py-sy*(gb-g0),ink,3)
+}
+dash(px-42,py+sy*slope*42/sx,px+366,py-sy*slope*366/sx,blue,2)
+line(px,py,qx,py,aqua,3)
+line(qx,py,qx,qy,violet,3)
+line(px,py,qx,qy,gold,3)
+dot(px,py,5,blue)
+dot(qx,qy,5,gold)
+mark((px+qx)/2,63,"Δx",ink)
+meter("换入分数",d,2,"",aqua)
+meter("割线斜率",(g1-g0)/d,3,"",gold)

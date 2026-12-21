@@ -1,0 +1,29 @@
+圈边的B多了，为什么转化更快？
+提高圈边浓度
+蓝弧是接触圈的一段，青点表示靠近圈边的B，琥珀短线表示转化事件。其余条件固定，圈上浓度从一增到三毫摩尔每升，参与转化的位置增多，尚未完全占据的位置画得较淡，单位体积的转化速率增至三倍。
+===画面===
+const cs=1+2*t
+const rate=cs
+const center=190
+const radius=210
+arc(center,150,radius,-0.61,0.61,blue,3)
+ring(center,150,21,blue,2)
+dot(center,150,10,ink)
+mark(center-33,150,"A",ink)
+mark(465,43,"cₛ",aqua)
+for(let i=0;i<9;i++){
+const angle=(i-4)*0.125
+const dx=cos(angle)
+const dy=sin(angle)
+const age=8*t+i/9
+const phase=age-floor(age)
+const occupancy=clip(cs-i%3)
+const approach=radius+72*(1-min(1,phase*2))
+dot(center+approach*dx,150+approach*dy,4,aqua,occupancy*ease(phase,0,0.13)*(1-ease(phase,0.43,0.52)))
+const flash=occupancy*ease(phase,0.43,0.52)*(1-ease(phase,0.57,0.69))
+line(center+(radius-8)*dx,150+(radius-8)*dy,center+(radius+8)*dx,150+(radius+8)*dy,gold,4,flash)
+const depart=radius-75*clip((phase-0.52)/0.48)
+line(center+depart*dx-4*dy,150+depart*dy+4*dx,center+depart*dx+4*dy,150+depart*dy-4*dx,violet,3,occupancy*ease(phase,0.52,0.63)*(1-ease(phase,0.87,1)))
+}
+meter("圈上浓度",cs,2,"mmol/L",aqua)
+meter("转化速率",rate,2,"μmol/(L·s)",gold)

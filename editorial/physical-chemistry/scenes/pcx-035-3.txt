@@ -1,0 +1,33 @@
+两个Z相等就能翻倍吗？
+调高高压端Z₂
+蓝盘用低压端的n₁定出一份。压力翻倍时，若Z₂等于Z₁，下方两格刚好各装一份。假设只把Z₂升到1.04，青色气量就缩到1.88份，红色空位是离翻倍还差的那一截。
+===画面===
+const Z1 = 0.98
+const Z2 = Z1+0.06*t
+const ratio = 2*Z1/Z2
+const w = 218
+const x = 102
+const end = x+w*ratio
+box(x,72,w,56,blue,0.18,7)
+frame(x,72,w,56,blue,2,1,7)
+box(x,173,2*w,64,faint,0.6,8)
+box(x,173,w*ratio,64,aqua,0.25,7)
+box(end,173,x+2*w-end,64,red,0.32,0)
+for(let i=0;i<20;i++){
+const px = x+11+i*21.8
+if(i<10){
+line(px,86,px,114,blue,2,0.4)
+}
+if(px<end){
+line(px,188,px,222,aqua,2,0.55)
+}
+}
+frame(x,173,2*w,64,ink,2,1,8)
+dash(x+w,159,x+w,249,muted,2)
+dash(x+2*w,154,x+2*w,253,muted,2)
+line(end,174,end,236,gold,3)
+mark(65,100,"n₁",blue)
+mark(65,205,"n₂",aqua)
+mark(538,271,"2n₁",ink)
+meter("高压端因子",Z2,2,"1",gold)
+meter("气量比",ratio,2,"1",aqua)

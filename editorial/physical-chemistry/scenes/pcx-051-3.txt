@@ -1,0 +1,36 @@
+弹簧储能为什么要除以二？
+拉长弹簧
+蓝线每处的高度是弹簧力 kx。伸到 L 为 0.2 米时，右边高 4 牛。金色储能三角形与上方淡蓝三角形绕斜线中点转半圈就能重合，正好各占矩形一半，所以储能是 0.2 乘 4 再除以二，得 0.4 焦耳。
+===画面===
+const kSpring=20
+const L=0.2
+const x=L*t
+const force=kSpring*x
+const w=443*x/L
+const h=41*force
+dash(110,61,553,61,muted,1)
+dash(553,61,553,225,muted,1)
+for(let i=0;i<88;i++){
+const u=110+w*(i+0.5)/88
+const y=225-h*(i+0.5)/88
+if(w>0){
+line(u,225-h,u,y,blue,w/88+0.15,0.19)
+line(u,y,u,225,gold,w/88+0.15,0.56)
+}
+}
+dash(110,225,553,61,blue,2,0.45)
+arrow(110,225,110,36,muted,2)
+arrow(110,225,587,225,muted,2)
+if(w>0){
+line(110,225-h,110+w,225-h,blue,1)
+line(110+w,225-h,110+w,225,gold,2)
+line(110,225,110+w,225-h,blue,3)
+dot(110+w/2,225-h/2,3,ink)
+}
+dot(110+w,225-h,5,gold)
+mark(78,37,"kx",muted)
+mark(605,225,"x",muted)
+mark(110,252,"0",muted)
+mark(553,252,"L",muted)
+meter("弹簧力",force,2,"N",blue)
+meter("弹簧储能",0.5*kSpring*x*x,3,"J",gold)

@@ -1,0 +1,28 @@
+一张签能分到多宽？
+改变平分格数
+蓝色整带始终代表 1，金色只框出其中一格，也就是 p。示意从六等分拖到十二等分，金格宽度缩成原来的一半。因为 Ω 格等宽，拿整带宽除以格数 Ω，就得到一张签的份额 1/Ω。
+===画面===
+const count=6+min(6,floor(7*t))
+const w=528/count
+const left=56
+const mid=left+w/2
+box(left,113,528,79,blue,0.13,3)
+box(left,113,w,79,gold,0.32,3)
+frame(left,113,528,79,blue,2,1,3)
+for(let i=0;i<12;i++){
+if(i>0&&i<count){
+const x=left+w*i
+line(x,113,x,192,blue,1)
+}
+}
+frame(left,113,w,79,gold,2,1,3)
+line(left,91,left+w,91,gold,2)
+line(left,84,left,98,gold,2)
+line(left+w,84,left+w,98,gold,2)
+mark(mid,64,"p",ink)
+line(left,219,584,219,muted,1)
+line(left,212,left,226,muted,1)
+line(584,212,584,226,muted,1)
+mark(320,244,"1",ink)
+meter("平分格数",count,0,"格",blue)
+meter("每签份额",1/count,3,"",blue)

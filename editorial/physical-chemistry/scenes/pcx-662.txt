@@ -1,0 +1,80 @@
+细管缩窄一半能把水托高多少？
+半径 50 μm
+半径 100 μm
+追湿痕|沿浅碟往上看，纸巾湿痕逐渐加深，旁边的透明圆管把纤维间的曲折孔道简化成一条直通道。|V=\pi r^2h
+比两力|管口下方的金色弯月面标出接触线，右图的金色横线是恒定上拉力，蓝色斜线是逐渐增大的水重。|\rho g\pi r^2h=2\pi r\gamma\cos\theta
+读交点|蓝色水重点升到金线时，沿交点的竖虚线向下读平衡高度，切换半径可见粗管的交点离原点更近。|h=\frac{2\gamma\cos\theta}{\rho gr}
+假设室温水完全润湿等径圆管，忽略弯月面体积，半径五十微米时平衡高度约二十九点四厘米，管宽和纸巾湿痕均为示意。
+浅碟与细管
+两力随高度
+升高管内水柱
+===画面===
+const r = k === 0 ? 0.00005 : 0.0001;
+const pull = 2*pi*r*0.072*1000000, slope = 1000*9.8*pi*r*r*10000;
+const limit = pull/slope, height = limit*ease(t,0,0.94), weight = slope*height;
+const otherLimit = k === 0 ? limit/2 : limit*2, otherPull = k === 0 ? pull*2 : pull/2;
+const level = 228, rim = level-height*5, bore = k === 0 ? 9 : 18, center = 215;
+const paperTop = 228-height*4.5;
+const ox = 383, oy = 248, sx = 6.55, sy = 3.7;
+const px = ox+height*sx, py = oy-weight*sy, fx = ox+limit*sx, fy = oy-pull*sy;
+const gx = ox+otherLimit*sx, gy = oy-otherPull*sy;
+const ghostEnd = min(32,53*otherLimit/otherPull), end = min(32,53/slope);
+box(41,224,240,46,blue,0.13,17);
+box(48,228,226,34,blue,0.29,13);
+box(57,75,67,174,ink,0.82,7);
+box(61,79,59,165,muted,0.45,4);
+box(62,paperTop+5,57,239-paperTop,aqua,0.44,4);
+for(let i=0;i<7;i++){
+const x = 65+i*8, tip = paperTop+2+5*sin(i*2);
+line(x,85,x+4,240,ink,1,0.30);
+box(x,tip,7,242-tip,blue,0.40,3);
+}
+for(let i=0;i<10;i++){
+const y = 87+i*16;
+line(62,y,119,y+4*sin(i*1.8),ink,1,0.24);
+}
+box(center-bore-5,47,2*bore+10,205,blue,0.14,4);
+frame(center-bore-5,47,2*bore+10,205,muted,2,0.82,4);
+line(center-bore,50,center-bore,249,ink,1,0.54);
+line(center+bore,50,center+bore,249,ink,1,0.54);
+box(center-bore,rim+bore,2*bore,250-rim-bore,aqua,0.52);
+for(let i=0;i<32;i++){
+const a = -1+(i+0.5)/16, y = rim+bore*sqrt(1-a*a);
+box(center-bore+i*bore/16,y,bore/16, rim+bore-y,aqua,0.52);
+}
+arc(center,rim,bore,0,pi,gold,2.4,1);
+dot(center-bore,rim,2.2,gold);
+dot(center+bore,rim,2.2,gold);
+arrow(center-bore,rim-3,center-bore,rim-17,gold,1.8);
+arrow(center+bore,rim-3,center+bore,rim-17,gold,1.8);
+line(46,level,277,level,aqua,1,0.45);
+frame(41,224,240,46,muted,2,0.88,17);
+line(56,260,265,260,ink,1,0.24);
+for(let i=0;i<9;i++){
+const y = level-i*20, tick = i%2 === 0 ? 9 : 5;
+line(264-tick,y,264,y,muted,1,0.72);
+}
+line(264,68,264,228,muted,1,0.44);
+dash(center+bore+5,rim,264,rim,gold,1,0.68);
+for(let i=1;i<6;i++){
+line(ox,oy-i*37,595,oy-i*37,faint,1,0.48);
+}
+for(let i=1;i<5;i++){
+line(ox+i*45,51,ox+i*45,oy,faint,1,0.48);
+}
+arrow(ox,oy,607,oy,muted,1.5);
+arrow(ox,oy,ox,39,muted,1.5);
+mark(607,268,"h",ink);
+mark(363,43,"F",ink);
+dash(ox,oy,ox+ghostEnd*sx,oy-ghostEnd*otherPull/otherLimit*sy,violet,1.4,0.55);
+dash(gx,gy,gx,oy,violet,1,0.52);
+ring(gx,gy,4,violet,1.5,0.78);
+line(ox,oy,ox+end*sx,oy-end*slope*sy,blue,1.6,0.44);
+line(ox,fy,595,fy,gold,1.6,0.78);
+dash(fx,fy,fx,oy,gold,1.1,0.59);
+ring(fx,fy,5,gold,1.8,0.95);
+line(ox,oy,px,py,blue,3.2);
+dash(px,fy,px,py,red,1.5,0.72);
+dot(px,py,4.3,aqua);
+meter("上升高度",height,1,"cm",blue);
+meter("水柱重量",weight,1,"μN",blue);

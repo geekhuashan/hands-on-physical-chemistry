@@ -1,0 +1,39 @@
+比例没变，化学势怎么升高？
+增强基底偏差
+液面下金色香料的比例保持不变，气相金点只作示意。假设298开尔文、xᵢ为0.010，γᵢ从1增到2，aᵢ便从0.010到0.020。右侧金色能级按RT ln γᵢ升高，终点比理想参照高约1.72千焦每摩尔。
+===画面===
+const g=1+t;
+const a=0.010*g;
+const d=8.314*298*log(g)/1000;
+const Y=222-70*d;
+frame(65,40,310,220,ink,3,12);
+box(68,163,304,94,aqua,0.12);
+line(68,163,372,163,aqua,3);
+for(let i=0;i<50;i++){
+const col=i-10*floor(i/10);
+const row=floor(i/10);
+const x=83+29*col+3*sin(i*2);
+const y=180+15*row;
+if(i===12){
+dot(x,y,5,gold);
+}else{
+dot(x,y,3.3,aqua,0.7);
+}
+}
+for(let i=0;i<20;i++){
+const opacity=clip(10*g-i);
+const x=88+29*(i-10*floor(i/10))+4*sin(2*pi*t+i);
+const y=76+43*floor(i/10)+6*cos(2*pi*t+i);
+dot(x,y,3.5,gold,opacity);
+}
+arrow(195,181,195,143,blue,2);
+arrow(238,143,238,181,blue,2);
+dash(417,222,583,222,muted,2);
+line(425,Y,575,Y,gold,3);
+dot(500,Y,6,gold);
+arrow(593,222,593,Y,violet,3);
+mark(500,246,"μᵢⁱᵈ",muted);
+mark(500,Y-23,"μᵢ",gold);
+mark(601,65,"Δμ",violet);
+meter("活度",a,3,"",gold);
+meter("偏离理想",d,2,"千焦每摩尔",violet);

@@ -1,0 +1,28 @@
+外壳更大，浓度坡为什么更缓？
+向外移球壳
+示意中，蓝圈是接触面，紫圈是半径为ρ的球壳剖面。沿紫圈向内的青箭头越短，浓度斜率就越小。ρ翻倍，整个球壳的面积变成四倍，斜率降到四分之一，公式右边每秒向内通过的Q仍一样大。
+===画面===
+const rho=1+0.5+1.5*t
+const shell=40*rho
+const slope=1/(rho*rho)
+const area=4*pi*rho*rho
+const arrowLength=66*slope
+ring(320,150,40,blue,3)
+ring(320,150,180/2,faint,1)
+ring(320,150,126,faint,1)
+ring(320,150,shell,violet,3)
+dot(320,150,7,ink)
+dash(320,150,320+shell,150,muted,1)
+dot(320+shell,150,4,violet)
+mark(320+shell*0.65,170,"ρ",violet)
+dash(320,150,320,110,blue,1)
+mark(303,128,"R",blue)
+for(let i=0;i<10;i++){
+const angle=2*pi*(i+0.5)/10
+const dx=cos(angle)
+const dy=sin(angle)
+const reach=shell+arrowLength
+arrow(320+reach*dx,150+reach*dy,320+(shell-4)*dx,150+(shell-4)*dy,aqua,3)
+}
+meter("球壳面积",area,1,"m²",violet)
+meter("浓度斜率",slope,3,"mol/m⁴",aqua)

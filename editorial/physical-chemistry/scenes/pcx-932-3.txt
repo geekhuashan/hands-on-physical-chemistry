@@ -1,0 +1,31 @@
+第一片越薄，斜率怎样变？
+削薄第一片
+半升汤含三克盐。蓝点是起点，青点是第一片水加完的位置。横向的 ΔV 越短，连两点的青线就越贴近金色切线。读数从约负十一点七六靠近负十二，因为除去 ΔV 后，分母 V(V+ΔV) 越来越接近 V²。
+===画面===
+const V=0.5
+const m=3
+const dV=0.01-0.0098*t
+const x0=100
+const y0=66
+const x1=x0+460*dV/0.01
+const y1=y0+720*(6-m/(V+dV))
+arrow(81,244,588,244,muted,2)
+arrow(81,244,81,37,muted,2)
+dash(82,y0,560,y0,faint,1)
+dash(x0,y0,x0,244,muted,1)
+dash(x1,y1,x1,244,muted,1)
+line(x0,y0,560,y0+720*0.12,gold,4)
+for(let i=0;i<40;i++){
+const a=0.01*i/40
+const b=0.01*(i+1)/40
+line(x0+460*a/0.01,y0+720*(6-m/(V+a)),x0+460*b/0.01,y0+720*(6-m/(V+b)),blue,2)
+}
+line(x0,y0,x1,y1,aqua,2)
+dot(x0,y0,5,blue)
+ring(x1,y1,5,aqua,2)
+line(x0,222,x1,222,aqua,2)
+mark(53,45,"c",muted)
+mark(602,243,"V",muted)
+mark((x0+x1)/2+20,199,"ΔV",aqua)
+meter("首片水量",1000*dV,1,"毫升",blue)
+meter("割线斜率",-m/(V*(V+dV)),2,"克每平方升",aqua)

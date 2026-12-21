@@ -1,0 +1,31 @@
+同样一勺，为什么能直接比？
+增加透过比例
+示意中，两把勺子舀起的液体一样多。右勺每升有32克蛋白，左勺的紫点增到右勺的四分之一时，cₚ也就是cᵣ的四分之一，因为两边都除以同一个勺子体积。用1减去这个比例，R就是0.75。
+===画面===
+const ratio=0.25*t
+const cp=32*ratio
+line(146,117,47,76,ink,17)
+line(146,117,47,76,muted,11)
+line(494,117,593,76,ink,17)
+line(494,117,593,76,muted,11)
+oval(215,150,95,57,ink)
+oval(425,150,95,57,ink)
+oval(215,150,92,54,muted)
+oval(425,150,92,54,muted)
+oval(215,145,84,45,aqua,0.34)
+oval(425,145,84,45,blue,0.34)
+arc(215,145,30,0.23*pi,0.77*pi,faint,2)
+arc(425,145,30,0.23*pi,0.77*pi,faint,2)
+for(let i=0;i<16;i++){
+const a=i*pi*0.763932
+const r=sqrt((i+0.5)/16)
+dot(425+68*r*cos(a),145+34*r*sin(a),4,violet)
+}
+for(let i=0;i<4;i++){
+const a=i*pi*0.763932
+dot(215+48*cos(a),145+24*sin(a),4,violet,clip(16*ratio-i))
+}
+mark(215,237,"cₚ",ink)
+mark(425,237,"cᵣ",ink)
+meter("滤液蛋白",cp,1,"g/L",blue)
+meter("截留率",1-ratio,2,"",gold)

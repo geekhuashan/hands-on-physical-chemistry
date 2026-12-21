@@ -1,0 +1,36 @@
+乙的表针为什么低近三十毫伏？
+增大乙的活度
+把甲乙两根针放在同一表盘上，蓝针固定在甲的位置。滴内活度从0.0010升到0.010，金针随对数里的比值从十降到一而左移。两针共用φ°，相减时它抵消，乙减甲就读成约−29.6毫伏。
+===画面===
+const ai=0.010
+const ad=0.0010*exp(log(10)*t)
+const ratio=ai/ad
+const c=1000*8.314*298/(2*96485)
+const dv=c*(log(ratio)-log(10))
+const zero=-2.34
+const start=-1.66
+const end=-0.70
+const theta=start+(end-start)*log(ratio)/log(10)
+const cx=320
+const cy=245
+oval(cx,232,250,22,muted,0.10)
+arc(cx,cy,197,zero,-0.57,muted,3,0.75)
+arc(cx,cy,162,zero,-0.57,faint,1.5)
+for(let i=0;i<13;i++){
+const a=zero+(-0.57-zero)*i/12
+const rr=i%2==0?182:188
+line(cx+rr*cos(a),cy+rr*sin(a),cx+194*cos(a),cy+194*sin(a),muted,1.5,0.8)
+}
+dash(cx+29*cos(start),cy+29*sin(start),cx+198*cos(start),cy+198*sin(start),muted,1.5,0.65)
+if(t>0){
+arc(cx,cy,102,theta,end,red,5,0.82)
+}
+arrow(cx,cy,cx+176*cos(end),cy+176*sin(end),blue,4)
+arrow(cx,cy,cx+142*cos(theta),cy+142*sin(theta),gold,4)
+dot(cx,cy,10,ink)
+dot(cx,cy,4,muted)
+mark(289,31,"φ°",muted)
+mark(493,102,"φ甲",blue)
+mark(cx+125*cos(theta)-21*sin(theta),cy+125*sin(theta)+21*cos(theta),"φ乙",gold)
+meter("滴内活度",ad,4,"",aqua)
+meter("乙减甲",dv,1,"mV",red)

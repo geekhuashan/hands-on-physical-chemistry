@@ -1,0 +1,72 @@
+锁住针筒推杆，氦原子的热波长会缩多少？
+升至300 K
+升至600 K
+锁住推杆|看左侧针筒里的青色圆点保持原有间距，推杆锁住后，原子数与体积都固定。|d=n^{-1/3}
+缩短波长|升温时沿同一把尺子看蓝色波纹向圆点收拢，温度越高，热波长就越短。|\lambda=h/\sqrt{2\pi mk_{\mathrm B}T}
+算出占据|把热波长与间距的比值立方，右图金点降到百万分之一量级，分母里的加减一便可近似略去。|e^{\beta\mu}\simeq n\lambda^3/g
+假设筒内氦四均匀且忽略相互作用，每立方米有十的二十五次方个原子，三百开尔文时热波长约五十皮米，蓝色波纹为放大示意。
+封住的针筒
+零能态占据
+逐渐升温
+===画面===
+const progress=ease(t,0,0.94), target=k==0?300:600, temp=lerp(200,target,progress);
+const density=1e25, mass=6.64e-27, h=6.62607015e-34, kb=1.380649e-23;
+const wavelength=h/sqrt(2*pi*mass*kb*temp), occupancy=density*pow(wavelength,3);
+const refWavelength=h/sqrt(2*pi*mass*kb*200), refOccupancy=density*pow(refWavelength,3);
+const waveRadius=15*wavelength/refWavelength, traceX=376+216*(temp-200)/400, traceY=244-174*occupancy/refOccupancy;
+line(320,34,320,266,faint,1,0.55);
+box(60,87,138,126,blue,0.10,6);
+box(45,141,21,18,blue,0.16,3);
+frame(45,141,22,18,muted,2,0.9,3);
+box(23,125,24,50,violet,0.72,11);
+arc(34,150,9,1.9,4.4,ink,1,0.4);
+box(205,144,63,12,muted,0.48,3);
+frame(203,144,65,12,muted,2,0.85,3);
+box(263,117,12,66,muted,0.7,4);
+frame(263,117,12,66,ink,1,0.65,4);
+box(192,89,14,122,muted,0.73,4);
+line(195,96,195,204,ink,2,0.64);
+line(204,96,204,204,faint,2,0.85);
+frame(60,87,166,126,muted,2,1,6);
+box(223,73,8,154,muted,0.68,4);
+for(let i=0;i<10;i++){
+const tickX=72+15*i, tickLength=i%3==0?12:6;
+line(tickX,87,tickX,87+tickLength,ink,1,0.6);
+}
+for(let i=0;i<9;i++){
+const col=i%3, row=floor(i/3), atomX=82+41*col, atomY=123+32*row;
+ring(atomX,atomY,15,faint,1,0.78);
+ring(atomX,atomY,waveRadius,blue,1.6,0.9);
+ring(atomX,atomY,waveRadius*0.61,blue,1,0.42);
+dot(atomX,atomY,2.4,aqua);
+}
+dash(82,193,82,239,faint,1,0.8);
+dash(123,193,123,239,faint,1,0.8);
+line(82,235,123,235,aqua,1.5,0.85);
+line(82,230,82,240,aqua,1.5,0.85);
+line(123,230,123,240,aqua,1.5,0.85);
+mark(103,254,"d",aqua);
+for(let i=0;i<5;i++){
+const gx=376+54*i, gy=244-43.5*i;
+line(gx,58,gx,244,faint,1,0.48);
+line(376,gy,592,gy,faint,1,0.48);
+}
+arrow(376,244,608,244,muted,1.6);
+arrow(376,244,376,49,muted,1.6);
+mark(601,265,"T",ink);
+mark(354,52,"nλ³",ink);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, ax=376+216*a, bx=376+216*b;
+const ay=244-174*pow(1+2*a,-1.5), by=244-174*pow(1+2*b,-1.5);
+line(ax,ay,bx,by,blue,2,0.48);
+const c=min(b,(temp-200)/400), cx=376+216*c, cy=244-174*pow(1+2*c,-1.5);
+if(c>a){
+line(ax,ay,cx,cy,aqua,2.8,1);
+}
+}
+dash(376,traceY,traceX,traceY,gold,1,0.6);
+dash(traceX,traceY,traceX,244,gold,1,0.6);
+ring(376,70,4,ink,1.4,0.85);
+dot(traceX,traceY,4.8,gold);
+meter("热波长",wavelength*1e12,1,"pm",blue);
+meter("占据尺度",occupancy,9,"",blue);

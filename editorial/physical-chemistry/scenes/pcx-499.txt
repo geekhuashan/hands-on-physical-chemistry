@@ -1,0 +1,74 @@
+电势调高一档，铁片会少溶多少？
+高电势钝化
+低电势活化
+看铁面|看槽里铁片右缘向左退，青线表示稳定钝化膜，虚线标出铁面最初的位置。|\Delta h=\frac{\Delta V}{A}
+算电荷|沿右图横轴读计时，金点每秒升高的幅度由暴露面积与溶铁电流密度的乘积决定。|q=jAt
+折厚度|用金点的电荷除以两倍法拉第常数，再把铁的物质的量换成体积并摊回暴露面。|\Delta h=\frac{Mq}{2F\rho A}
+假设十平方厘米铁面稳定后均匀溶出二价铁，钝态十小时累计三点六库仑，左图放大约零点一三二微米的退缩。
+槽中铁片
+溶铁电荷
+延长浸泡
+===画面===
+const area=10, seconds=36000*t, j=k===0?0.00001:0.0001;
+const charge=j*area*seconds, loss=10000*55.85*charge/(2*96485*7.87*area);
+const retreat=32*loss, edge=158-retreat, surface=k===0?aqua:blue;
+const px=380+218*t, py=238-5*charge, finalY=238-5*j*area*36000;
+box(31,70,250,179,faint,0.22,15);
+box(39,94,234,147,blue,0.15,9);
+line(40,94,273,94,blue,2,0.85);
+frame(31,70,250,179,muted,2,0.95,15);
+for(let i=0;i<7;i++){
+const yy=107+19*i;
+line(257,yy,271,yy,muted,1,0.5);
+}
+line(83,37,83,62,ink,2);
+line(83,37,227,37,ink,2);
+line(227,37,227,58,ink,2);
+dot(83,37,3,gold);
+dot(227,37,3,gold);
+box(221,58,12,147,muted,0.85,4);
+line(226,101,226,198,ink,1,0.45);
+box(68,61,30,168,muted,0.9,5);
+box(78,105,edge-78,113,ink,0.88,3);
+for(let i=0;i<5;i++){
+const yy=115+23*i;
+line(83,yy,edge-5,yy,muted,1,0.55);
+}
+if(t>0){
+box(edge,105,retreat,113,gold,0.16);
+}
+line(edge,105,edge,218,surface,k===0?4:2);
+dash(158,100,158,235,ink,1,0.58);
+if(retreat>2){
+line(edge,241,158,241,gold,2);
+line(edge,236,edge,245,gold,1);
+line(158,236,158,245,gold,1);
+}
+for(let i=0;i<20;i++){
+const count=k===0?2:20, phase=t*5+i/count-floor(t*5+i/count);
+const yy=113+(i*37-99*floor(i*37/99));
+if(i<count){
+dot(edge+8+49*phase,yy+3*sin(pi*phase),2.5,surface,min(1,18*t)*(1-phase));
+}
+}
+for(let i=0;i<5;i++){
+const yy=238-45*i;
+line(380,yy,598,yy,faint,1,0.56);
+}
+for(let i=0;i<5;i++){
+const xx=380+54.5*i;
+line(xx,58,xx,238,faint,1,0.42);
+}
+arrow(380,238,610,238,muted,2);
+arrow(380,238,380,44,muted,2);
+mark(359,48,"q",ink);
+mark(610,261,"t",ink);
+dash(380,238,598,finalY,surface,2,0.45);
+line(380,238,px,py,surface,3,0.95);
+dash(px,py,px,238,gold,1,0.65);
+dash(380,py,px,py,gold,1,0.65);
+ring(598,finalY,5,surface,1,0.7);
+dot(380,238,3,ink);
+dot(px,py,5,gold);
+meter("减薄",loss,3,"μm",blue);
+meter("溶铁电荷",charge,2,"C",blue);

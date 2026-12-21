@@ -1,0 +1,33 @@
+少掉的那截张力在哪儿？
+向左挤油膜
+示意取同温洁净水面的γ₀为72毫牛顿每米，蓝箭头保持原长。金挡条把绿点挤得更密，覆膜张力γ从62降到50，绿箭头随之缩短。两支箭尖之间的红色差段就是γ₀减γ，表面压π从10增到22。
+===画面===
+const clean=72
+const film=62-12*t
+const gate=412-105*t
+const origin=115
+const cleanTip=origin+5.7*clean
+const filmTip=origin+5.7*film
+box(55,59,530,153,aqua,0.10,10)
+box(56,138,gate-56,73,aqua,0.16)
+frame(55,59,530,153,muted,2,10)
+line(55,135,585,135,muted,2)
+for(let i=0;i<12;i++){
+const x=76+(i+0.5)*(gate-96)/12
+dot(x,151,3,aqua,0.8)
+dot(x,197,3,aqua,0.8)
+}
+box(gate-4,137,8,73,gold,0.76,2)
+line(origin,89,origin,189,muted,1)
+arrow(origin,101,cleanTip,101,blue,4)
+arrow(origin,175,filmTip,175,aqua,4)
+dash(cleanTip,105,cleanTip,241,blue,1,0.5)
+dash(filmTip,181,filmTip,241,aqua,1,0.65)
+line(filmTip,241,cleanTip,241,red,3)
+line(filmTip,235,filmTip,247,red,2)
+line(cleanTip,235,cleanTip,247,red,2)
+mark(300,82,"γ₀",blue)
+mark(246,175-15,"γ",aqua)
+mark((filmTip+cleanTip)/2,264,"π",red)
+meter("覆膜张力",film,1,"mN/m",aqua)
+meter("表面压",clean-film,1,"mN/m",red)

@@ -1,0 +1,77 @@
+右边多挂一根，夹子会停在哪？
+钠电导1 nS
+钠电导2 nS
+松开夹子|松开纸箭头，沿桌上两道虚线看夹子左滑，左侧四根橡皮筋一起缩短。|I_K=g_K(V_m-E_K)
+找零电流|沿金色竖线看两色电流分居零轴上下，随着夹子移动，两点逐渐离零轴等远。|g_K(V_m-E_K)+g_{Na}(V_m-E_{Na})=0
+读平衡点|把平衡式中的电压项合并再除以总电导，金点落到零轴时读出停稳电压。|V_m=\frac{g_KE_K+g_{Na}E_{Na}}{g_K+g_{Na}}
+假设只有钾钠通道导电，电导和浓度固定且无外加电流，滑动快慢为示意，钠电导为一纳西门子时停在负六十毫伏。
+长尾夹与橡皮筋
+电压与电流
+松手让夹子滑动
+===画面===
+const gNa=1+k, eK=-90, eNa=60, gK=4;
+const settled=(gK*eK+gNa*eNa)/(gK+gNa), u=ease(t,0,0.94);
+const v=lerp(0,settled,u), iK=gK*(v-eK), iNa=gNa*(v-eNa), net=iK+iNa;
+const leftZero=65, rightZero=255, span=eNa-eK, px=leftZero+(rightZero-leftZero)*(v-eK)/span;
+const xStart=leftZero+(rightZero-leftZero)*(-eK)/span;
+const gx=378, gw=220, gy=174, scale=0.215, dotX=gx+gw*(v-eK)/span;
+box(24,45,266,210,faint,0.22,20);
+frame(24,45,266,210,muted,1,0.58,20);
+box(33,120,248,68,blue,0.08,12);
+dash(leftZero,77,leftZero,220,aqua,1.5,0.65);
+dash(rightZero,77,rightZero,220,violet,1.5,0.65);
+line(51,221,268,221,muted,1,0.75);
+for(let j=0;j<16;j++){
+const tickX=leftZero+j*(rightZero-leftZero)/15, tickH=j%5==0?8:4;
+line(tickX,221,tickX,221+tickH,muted,1,0.72);
+}
+dash(xStart,86,xStart,220,muted,1.3,0.65);
+frame(xStart-13,129,26,48,muted,1,0.35,5);
+box(39,126,12,57,muted,0.35,5);
+box(269,126,12,57,muted,0.35,5);
+line(45,130,45,179,ink,2,0.58);
+line(275,130,275,179,ink,2,0.58);
+for(let j=0;j<4;j++){
+const bandY=136+j*12;
+line(45,bandY,px-11,bandY,aqua,3,0.88);
+dot(45,bandY,2.6,aqua);
+}
+for(let j=0;j<2;j++){
+if(j<gNa){
+const bandY=154+(j-(gNa-1)/2)*14;
+line(px+11,bandY,275,bandY,violet,3,0.92);
+dot(275,bandY,2.6,violet);
+}
+}
+box(px-13,129,26,48,blue,1,5);
+frame(px-13,129,26,48,ink,1.4,0.86,5);
+oval(px-6,138,4,6,ink,0.78);
+oval(px+6,138,4,6,ink,0.78);
+box(px-4,145,8,48,ink,1,2);
+arrow(px,184,px,215,gold,4,1);
+arrow(px-16,109,px-16-iK*0.15,109,aqua,2.5,0.95);
+arrow(px+16,109,px+16-iNa*0.15,109,violet,2.5,0.95);
+for(let j=0;j<8;j++){
+const gridY=45+j*28;
+line(gx,gridY,gx+gw,gridY,faint,1,0.37);
+}
+arrow(gx,247,gx,35,muted,1.5,0.9);
+arrow(gx,gy,609,gy,muted,1.5,0.9);
+mark(362,45,"I",ink);
+mark(607,194,"V",ink);
+dash(gx+gw,45,gx+gw,245,violet,1,0.45);
+dash(gx+gw*(-eK)/span,45,gx+gw*(-eK)/span,245,muted,1,0.55);
+line(gx,gy,gx+gw,gy-scale*gK*span,aqua,2.3,0.86);
+line(gx,gy+scale*gNa*span,gx+gw,gy,violet,2.3,0.86);
+line(gx,gy+scale*gNa*span,gx+gw,gy-scale*gK*span,gold,1.5,0.42);
+ring(gx,gy,4,aqua,1.6,1);
+ring(gx+gw,gy,4,violet,1.6,1);
+ring(gx+gw*(-eK)/span,gy-scale*(gK*(-eK)-gNa*eNa),4,muted,1.5,0.9);
+dash(dotX,gy-scale*iK,dotX,gy-scale*iNa,gold,1.3,0.8);
+line(dotX,gy-scale*net,gx+gw*(-eK)/span,gy-scale*(gK*(-eK)-gNa*eNa),gold,2.8,0.95);
+dot(dotX,gy-scale*iK,4.5,aqua);
+dot(dotX,gy-scale*iNa,4.5,violet);
+dot(dotX,gy-scale*net,5,gold);
+ring(dotX,gy-scale*net,8,gold,1,0.55);
+meter("膜电位",v,1,"mV",blue);
+meter("净电流",net,1,"pA",gold);

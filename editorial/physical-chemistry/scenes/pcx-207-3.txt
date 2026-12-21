@@ -1,0 +1,37 @@
+这么大的加压怎么只涨一点？
+增加液侧压力
+蓝块是一摩尔液水，紫块是一摩尔假想理想气体，气体压力取液侧加压量。加压从50增至100千帕，紫块缩小，蓝块与紫块的体积比就是修正指数，终点也仅约0.000726，水蒸气分压多约2.30帕。
+===画面===
+const dp=50000+50000*t;
+const rt=8.314462618*298.15;
+const vm=18e-6;
+const vg=rt/dp;
+const e=vm/vg;
+const dw=3170*(exp(e)-1);
+const s=145*pow(vg/(rt/100000),1/3);
+const l=145*pow(vm/(rt/100000),1/3);
+const x=330;
+const y=252;
+const q=s*0.22;
+const u=135;
+const v=220;
+const z=l*0.22;
+line(65,267,575,267,faint,1);
+box(x,y-s,s,s,violet,0.10);
+frame(x,y-s,s,s,violet,2);
+line(x,y-s,x+q,y-s-q,violet,2);
+line(x+s,y-s,x+s+q,y-s-q,violet,2);
+line(x+s,y,x+s+q,y-q,violet,2);
+line(x+q,y-s-q,x+s+q,y-s-q,violet,2);
+line(x+s+q,y-s-q,x+s+q,y-q,violet,2);
+box(u,v-l,l,l,blue,0.45);
+frame(u,v-l,l,l,blue,2);
+line(u,v-l,u+z,v-l-z,blue,2);
+line(u+l,v-l,u+l+z,v-l-z,blue,2);
+line(u+l,v,u+l+z,v-z,blue,2);
+line(u+z,v-l-z,u+l+z,v-l-z,blue,2);
+line(u+l+z,v-l-z,u+l+z,v-z,blue,2);
+mark(140,170,"Vₘ",blue);
+mark(300,y-s/2,"V",violet);
+meter("指数",e,6,"",gold);
+meter("分压增量",dw,2,"Pa",blue);

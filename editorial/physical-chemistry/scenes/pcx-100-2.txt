@@ -1,0 +1,29 @@
+体积变小，功怎么是正的？
+向内推活塞
+压强恒为120千帕。金色活塞向左移动，蓝片的宽度表示活塞扫过的体积。气体体积由此减小，体积变化为负，乘以负压强后得到正功，表示外界把能量传给气体。
+===画面===
+const swept=0.10+0.90*t
+const face=449-152*swept
+box(115,100,face-12-115,106,aqua,0.11,2)
+box(face,100,449-face,106,blue,0.25)
+line(110,94,497,94,ink,3)
+line(110,212,497,212,ink,3)
+line(110,94,110,212,ink,4)
+box(96,131,14,43,muted,0.65,4)
+dash(449,72,449,241,muted,2,0.72)
+box(face-12,97,12,112,gold,1,3)
+box(face,147,540-face,12,muted,0.65,3)
+box(538,125,13,56,ink,0.82,4)
+arrow(593,153,556,153,red,4)
+mark(575,120,"p",red)
+line(face,218,face,240,blue,2)
+line(face,236,449,236,blue,2)
+line(449,230,449,242,blue,2)
+mark((face+449)/2,262,"ΔV",blue)
+for(let i=0;i<9;i++){
+const x=144+(face-166)*(i-3*floor(i/3))/2
+const y=122+29*floor(i/3)
+dot(x,y,3,aqua,0.7)
+}
+meter("体积变化",-swept,2,"mL",blue)
+meter("外界做功",0.120*swept,3,"J",gold)

@@ -1,0 +1,34 @@
+多一克能多送多少电子？
+增加负极质量
+沿蓝色负极片的斜线看右侧放大图。质量m从3克增到4克，材料的量m/M就从0.060摩尔增到0.080摩尔。这组假设里z等于1，每份材料对应一份电子额度，所以Nₑ也跟着增到0.080摩尔。
+===画面===
+const m = 3+t
+const M = 50
+const z = 1
+const n = m/M
+const w = 48*m
+box(48,130,w,83,blue,0.23,5)
+frame(48,130,w,83,blue,2,1,5)
+line(48,130,65,111,blue,2)
+line(65,111,65+w,111,blue,2)
+line(48+w,130,65+w,111,blue,2)
+line(65+w,111,65+w,194,blue,2)
+line(48+w,213,65+w,194,blue,2)
+frame(91,148,47,47,blue,2)
+dash(138,148,345,85,muted,1)
+dash(138,195,345,240,muted,1)
+frame(345,85,239,155,muted,2,1,12)
+for(let i=0;i<8;i++){
+const x = 372+26*i
+const a = clip(100*n-i)
+frame(x-7,113,14,23,blue,1,0.25,2)
+box(x-7,136-23*a,14,23*a,blue,0.65,2)
+arrow(x,145,x,179,muted,1,a)
+ring(x,200,8,gold,1,0.3)
+dot(x,200,5,gold,a)
+}
+mark(69,238,"m",ink)
+mark(559,66,"m/M",ink)
+mark(564,265,"Nₑ",ink)
+meter("负极质量",m,2,"g",blue)
+meter("电子额度",z*n,3,"mol",gold)

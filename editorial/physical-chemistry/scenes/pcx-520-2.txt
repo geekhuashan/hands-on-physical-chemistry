@@ -1,0 +1,35 @@
+最后一枚氧去了哪里？
+移走剩余氧
+两枚银片留在原位，移出的氧与水分出的一个氢组成一份氢氧根，水留下的氧和氢组成另一份。滑块推到底，银片对应两枚金属银原子。两份氢氧根各带一个负电荷，这一步需接收两个电子。
+===画面===
+const p=ease(t,0,1);
+const ox=lerp(237,457,p);
+const oy=lerp(158,187,p);
+const hx=lerp(501,457,p)+28*sin(pi*p);
+const hy=lerp(72,162,p);
+oval(191,236,115,20,faint);
+line(93,224,290,224,ink,3);
+line(93,224,105,242,ink,3);
+line(290,224,278,242,ink,3);
+oval(150,205,37,16,muted);
+oval(232,205,37,16,muted);
+line(113,196,113,205,muted,3);
+line(187,196,187,205,muted,3);
+line(195,196,195,205,muted,3);
+line(269,196,269,205,muted,3);
+oval(150,196,37,16,faint);
+oval(232,196,37,16,faint);
+dash(237,158,457,187,red,2,0.3);
+dot(ox,oy,14,red);
+dot(477,98,14,red);
+dot(457,72,7,ink);
+dot(hx,hy,7,ink);
+ring(477,98,38,violet,2,p);
+ring(457,187,38,violet,2,p);
+arrow(80,105,179,105,violet,2);
+mark(124,74,"2e⁻",violet);
+mark(191,275,"Ag",ink);
+mark(548,99,"−",violet);
+mark(528,188,"−",violet);
+meter("移氧进度",100*p,0,"%",gold);
+meter("所需电子",2,0,"个",violet);

@@ -1,0 +1,25 @@
+六个正电荷怎么抵平？
+逐份核对电荷
+每格代表一份锰，两个紫点表示二价锰仍带的正电荷。每枚金点到达H⁺栏时，锰格同时变紫，表示锰接过一个电子后少一份正电荷，恰由一个H⁺补上。金点在两栏间移动表示记账，六枚移完后总数仍是十八份。
+===画面===
+const count = floor(6*t)
+const step = 6*t-count
+const travel = ease(step,0,1)
+frame(83,73,474,94,muted,2,0.7,12)
+frame(83,192,474,52,muted,2,0.7,12)
+mark(46,118,"Mn",ink)
+mark(46,218,"H⁺",ink)
+for(let i=0;i<6;i++){
+const x = 132+75*i
+const moved = i<count
+const progress = moved ? 1 : i==count ? travel : 0
+const y = lerp(103,218,progress)
+frame(x-26,85,52,68,moved ? violet : aqua,2,0.75,8)
+ring(x,218,12,gold,1.5,0.35)
+dot(x-17,134,7,violet)
+dot(x+17,134,7,violet)
+dash(x,157,x,186,muted,1,0.4)
+dot(x,y,8,gold)
+}
+meter("氢离子入账",count,0,"个",blue)
+meter("正电荷总数",18,0,"份",blue)

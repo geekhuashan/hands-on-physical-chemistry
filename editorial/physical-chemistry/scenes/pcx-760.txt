@@ -1,0 +1,78 @@
+刮刀里的硅胶错开一毫米能存多少能量？
+链密度100
+链密度200
+错开方块|把刮刀上的一小块硅胶夹在两板之间，上板向右滑，顶面移量除以原高度就是应变。|\gamma=u/h
+读出斜率|看方块里的网眼随上板歪斜，右图金点沿直线上升，有效链越密，直线越陡。|G\approx\nu_eRT,\;\sigma=G\gamma
+累加做功|青色细条把每一小截做功累加起来，合成三角形，底乘末端应力再折半就是每立方米的储能。|w=\int_0^\gamma\sigma(s)\,ds=\tfrac12G\gamma^2
+假设三百开尔文下等温小剪切，错位示意放大三倍，有效链密度为每立方米一百摩尔时推满一毫米约存一千二百五十焦耳每立方米。
+刮刀硅胶剖面
+应力应变图
+横推上板
+===画面===
+const u=ease(t,0,0.9), gamma=0.10*u, density=k===0?100:200;
+const modulus=density*8.314*300, stress=modulus*gamma, energy=0.5*stress*gamma;
+const dx=36*u, xL=83, xR=219, yT=119, yB=239;
+const ox=390, oy=241, span=188, scale=172/54000;
+const px=ox+span*u, py=oy-stress*scale, ey=oy-modulus*0.10*scale;
+box(0,0,640,300,faint,1);
+line(320,24,320,276,faint,1,0.65);
+box(30,48,118,14,muted,1,7);
+box(112,44,50,22,blue,1,8);
+box(145,30,98,48,aqua,1,14);
+line(156,37,225,37,ink,2,0.35);
+arc(225,54,12,-pi/2,pi/2,ink,2,0.45);
+ring(42,55,3,ink,1.5,0.8);
+frame(192,42,23,23,ink,1.5,0.85,3);
+dash(192,65,84,101,muted,1,0.55);
+dash(215,65,219,101,muted,1,0.55);
+frame(xL,101,xR-xL,138,muted,1,0.60,3);
+for(let i=0;i<40;i++){
+const y=yT+(i+0.5)*3, shift=dx*(yB-y)/120;
+line(xL+shift,y,xR+shift,y,blue,3,k===0?0.16:0.23);
+}
+for(let i=0;i<6;i++){
+const y=yT+i*24, nx=xL+dx*(1-i/5);
+line(nx,y,nx+136,y,aqua,1,k===0?0.45:0.60);
+}
+for(let i=0;i<9;i++){
+const gx=xL+i*17;
+line(gx+dx,yT,gx,yB,aqua,1.3,k===0?0.50:0.68);
+for(let j=0;j<6;j++){
+const gy=yT+j*24, nx=gx+dx*(1-j/5);
+if(k===1||i%2===0){
+dot(nx,gy,k===0?2.4:2.1,aqua,0.92);
+}
+}
+}
+line(xL+dx,yT,xL,yB,blue,2.5,1);
+line(xR+dx,yT,xR,yB,blue,2.5,1);
+box(69,239,164,16,muted,1,4);
+line(73,243,229,243,ink,1,0.42);
+box(69+dx,103,164,16,ink,1,4);
+line(75+dx,108,227+dx,108,blue,2,0.68);
+if(dx>2){
+arrow(xR+8,92,xR+8+dx,92,gold,2,1);
+}
+for(let i=0;i<5;i++){
+const gridX=ox+span*i/4, gridY=oy-40*i;
+line(gridX,61,gridX,oy,faint,1,0.55);
+line(ox,gridY,596,gridY,faint,1,0.55);
+}
+arrow(ox,oy,601,oy,muted,2,1);
+arrow(ox,oy,ox,53,muted,2,1);
+mark(371,53,"σ",muted);
+mark(604,263,"γ",muted);
+dash(ox,oy,ox+span,ey,blue,2,0.55);
+for(let i=0;i<64;i++){
+const x=ox+span*(i+0.5)/64, width=span/64, fill=clip((px-x+width/2)/width), xx=x-width/2+width*fill/2;
+if(fill>0){
+line(xx,oy,xx,oy-(xx-ox)*modulus*0.10*scale/span,aqua,width*fill,0.42);
+}
+}
+line(ox,oy,px,py,aqua,2.5,0.95);
+dash(ox,py,px,py,gold,1.2,0.65);
+line(px,oy,px,py,gold,2,0.9);
+ring(ox+span,ey,4,blue,1.5,0.8);
+dot(px,py,5,gold,1);
+meter("应变",gamma,3,"",blue);
+meter("储能",energy/1000,2,"kJ/m³",blue);

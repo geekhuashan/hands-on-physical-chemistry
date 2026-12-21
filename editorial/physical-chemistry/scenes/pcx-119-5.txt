@@ -1,0 +1,37 @@
+硫化氢变稀为何抬高修正？
+稀释硫化氢
+假设298 K、氧气活度固定为0.21。蓝方片两边都代表H₂S的活度，从0.10降到0.01，面积a²就缩到百分之一。Q取分母的倒数，因此增大，RT ln Q也随之升高。
+===画面===
+const temp = 298
+const oxygen = 0.21
+const activity = 0.10*exp(-log(10)*t)
+const q = 1/(activity*activity*oxygen)
+const correction = 8.314*temp*log(q)/1000
+const initial = 8.314*temp*log(1/(0.10*0.10*oxygen))/1000
+const side = 153*activity/0.10
+const bx = 187+side
+const by = 221-side
+frame(187,68,153,153,faint,2)
+line(187,68,216,48,faint,1)
+line(216,48,369,48,faint,1)
+line(369,48,340,68,faint,1)
+line(369,48,369,201,faint,1)
+line(369,201,340,221,faint,1)
+box(187,by,side,side,blue,0.24)
+frame(187,by,side,side,blue,2)
+line(187,by,216,by-20,aqua,2)
+line(216,by-20,bx+29,by-20,aqua,2)
+line(bx+29,by-20,bx,by,aqua,2)
+line(bx+29,by-20,bx+29,201,aqua,2)
+line(bx+29,201,bx,221,aqua,2)
+mark(163,by+side/2,"a",blue)
+mark(187+side/2,248,"a",blue)
+mark(136,231,"a²",blue)
+mark(408,49,"O₂",aqua)
+arrow(540,233,540,60,muted,2)
+dash(474,187,553,187,faint,1)
+arrow(503,224,503,187-9*(correction-initial),gold,4)
+dot(540,187-9*(correction-initial),5,gold)
+mark(538,33,"RTlnQ",ink)
+meter("硫化氢活度",activity,3,"1",blue)
+meter("自由能修正",correction,1,"kJ/mol",gold)

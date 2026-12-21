@@ -1,0 +1,72 @@
+外液酸一格，玻璃泡的电压升多少？
+终点 3.00
+终点 3.50
+浸泡玻璃|蓝色内液封在玻璃泡里，拖动滑条降低泡外液的酸碱读数，氢离子活度随之升高。|\mathrm{pH}=-\lg a_H
+湿面换离|青绿细弧标出与外液交换离子的湿面，外液氢离子活度的自然对数变化量乘上温度系数就给出膜电势变化。|\Delta\varphi_m=\frac{RT}{F}\Delta\ln a_H
+斜线上读|沿虚线从琥珀点向下读酸碱度，向左读相对起点升高的电压，酸碱度每降一格升幅相同。|\Delta E=-\frac{RT\ln10}{F}\Delta\mathrm{pH}
+假设外液酸碱度连续下降且膜始终平衡，湿面厚度作放大示意，二十五摄氏度时从四点零零降到三点零零，电压升约五十九点二毫伏。
+封液玻璃泡
+酸碱度与电压
+逐渐调酸
+===画面===
+const u = ease(t,0,0.96), drop = k==0 ? 1 : 0.5;
+const ph = 4-drop*u, activity = pow(10,-ph), slope = 1000*8.314*298.15*log(10)/96485;
+const volts = slope*(4-ph), response = log(activity*10000)/log(10), glow = 0.28+0.72*response;
+const edge = 0.22+0.58*ease(t,0.24,0.62);
+box(20,18,274,264,blue,0.045,18);
+box(348,18,272,264,blue,0.045,18);
+box(49,131,217,123,blue,0.13+0.08*response,10);
+line(49,131,265,131,aqua,2,0.62);
+line(47,108,47,239,muted,2);
+line(268,108,268,239,muted,2);
+arc(65,239,18,pi/2,pi,muted,2);
+arc(250,239,18,0,pi/2,muted,2);
+line(65,257,250,257,muted,2);
+line(42,108,55,108,ink,2,0.7);
+line(260,108,273,108,ink,2,0.7);
+for(let i=0;i<7;i++){
+const tickY = 146+13*i;
+line(252-(i%2==0 ? 6 : 0),tickY,265,tickY,muted,1,0.6);
+}
+for(let i=0;i<12;i++){
+const px = 66+17*(i%3)+0.28*sin(9*t+i), py = 150+26*floor(i/3);
+dot(px,py,2.1,aqua,0.15+0.68*clip((1+i/5)*response+0.12));
+}
+line(148,42,221,42,muted,2);
+box(205,54,31,152,ink,0.1,8);
+frame(205,54,31,152,muted,2,8);
+line(220,43,220,175,violet,2);
+dot(220,198,3,ink,0.85);
+box(124,56,48,111,blue,0.2,6);
+oval(148,186,37,40,blue,0.23);
+line(125,64,125,155,ink,2,0.82);
+line(171,64,171,155,ink,2,0.82);
+arc(148,185,38,-0.92,4.06,ink,2,0.85);
+arc(148,185,41,0.22,2.92,aqua,3,glow*edge);
+arc(148,185,33,0.22,2.92,blue,2,0.85);
+line(148,43,148,174,ink,2,0.8);
+dot(148,174,4,violet);
+box(119,52,58,17,muted,1,5);
+line(130,57,166,57,ink,1,0.62);
+const ox = 385, oy = 243, sx = 192, sy = 166, xx = ox+sx*(1.08-response), yy = oy-sy*volts/slope;
+const startX = ox+sx*1.08, endX = ox+sx*(1.08-drop), endY = oy-sy*drop;
+for(let i=0;i<5;i++){
+const gy = oy-i*sy/4;
+line(ox,gy,598,gy,faint,1,0.68);
+}
+arrow(ox,oy,598,oy,muted,2);
+arrow(ox,oy,ox,63,muted,2);
+mark(369,45,"ΔE",ink); mark(359,243,"0",ink); mark(354,160,"29.6",ink); mark(354,77,"59.2",ink); mark(396,45,"mV",ink);
+mark(589,280,"pH",ink); mark(400,260,"3.00",ink); mark(496,260,"3.50",ink); mark(592,260,"4.00",ink);
+line(ox+sx*0.08,oy-sy,startX,oy,blue,2,0.48);
+dash(ox,endY,endX,endY,blue,1,0.45);
+dash(endX,endY,endX,oy,blue,1,0.45);
+ring(endX,endY,5,blue,2,0.85);
+line(startX,oy,xx,yy,aqua,3,0.94);
+dot(startX,oy,4,ink,0.9);
+dash(ox,yy,xx,yy,gold,1,0.7);
+dash(xx,yy,xx,oy,gold,1,0.7);
+ring(xx,yy,9,gold,1,0.38);
+dot(xx,yy,5,gold);
+meter("外液酸碱",ph,2,"pH",aqua);
+meter("电压增量",volts,1,"mV",gold);

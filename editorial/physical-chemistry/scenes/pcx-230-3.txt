@@ -1,0 +1,39 @@
+晶边退尽，液体配比变吗？
+移动熔化边界
+示意在 Tₘᶜ 下从已有 6 毫摩尔液相原子画起。蓝晶每退一截，就按两蓝一绿往液体补原子。液相原子增到 30 毫摩尔时，绿色乙仍占三分之一，所以熔化一路都有 xᴸʙ＝xᶜʙ。
+===画面===
+const liquid=6+24*t
+const solid=30-liquid
+const left=52
+const right=588
+const edge=left+(right-left)*solid/30
+box(left,95,right-left,131,aqua,0.13,9)
+box(left,95,edge-left,131,blue,0.20,0)
+frame(left,95,right-left,131,muted,2,0.8,9)
+dash(edge,92,edge,229,gold,2,0.9)
+for(let i=0;i<15;i++){
+const x=left+16+35*i
+if(x+12<edge){
+dot(x,124,9,aqua)
+dot(x,160,9,blue)
+dot(x,196,9,blue)
+}
+}
+for(let i=0;i<15;i++){
+const anchor=right-21-35*i
+const x=anchor+3*sin(i+5*t)
+const y=126+6*cos(i+4*t)
+if(anchor-12>edge){
+dot(x,y,9,aqua)
+dot(x-4*sin(i+2*t),y+34,9,blue)
+dot(x+4*cos(i+3*t),y+66,9,blue)
+}
+}
+if(solid>1){
+mark((left+edge)/2,66,"C",blue)
+}
+mark((edge+right)/2,66,"L",aqua)
+arrow(right-9,252,left+9,252,muted,2,0.6)
+dot(edge,252,6,gold)
+meter("液相原子",liquid,1,"mmol",aqua)
+meter("晶体原子",solid,1,"mmol",blue)

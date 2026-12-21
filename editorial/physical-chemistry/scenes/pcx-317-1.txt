@@ -1,0 +1,40 @@
+左边换一排，右边怎么算？
+逐个数搭配
+左侧红牌和右侧黑牌分别显示当前的 A 和 B 排法。金环圈出当前搭配，走完一行便数齐同一种红牌排法对应的六种黑牌排法。红牌每换一种，就再数满一行，六行各有六格，合计 36 种。
+===画面===
+const n=1+min(35,floor(36*t))
+const a=floor((n-1)/6)
+const b=n-1-6*a
+const ay=109+26*a
+const bx=374+37*b
+box(52,93,263,121,faint,0.55,10)
+box(355,96,222,156,faint,0.6,8)
+line(183,108,183,199,muted,1,0.65)
+arrow(315,154,345,154,muted,2)
+for(let i=0;i<36;i++){
+const row=floor(i/6)
+const col=i-6*row
+dot(374+37*col,109+26*row,5,i<n?aqua:muted,i<n?0.85:0.27)
+}
+ring(bx,ay,9,gold,2.5)
+for(let i=0;i<6;i++){
+const p=i<3?a:b
+const j=i<3?i:i-3
+const first=floor(p/2)
+const low=first===0?1:0
+const high=3-first-low
+const second=p-2*floor(p/2)===0?low:high
+const id=j===0?first:j===1?second:3-first-second
+const x=62+40*i+(i<3?0:12)
+frame(x,120,32,68,i<3?red:ink,2,0.9,5)
+for(let h=0;h<3;h++){
+if(h<=id){
+dot(x+16,154+9*(h-id/2),2.7,i<3?red:ink)
+}
+}
+}
+mark(118,68,"A",ink)
+mark(249,68,"B",ink)
+mark(467,68,"Ω",ink)
+meter("已数搭配",n,0,"种",gold)
+meter("左边排法",a+1,0,"种",blue)

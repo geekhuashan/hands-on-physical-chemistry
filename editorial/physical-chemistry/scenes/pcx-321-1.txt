@@ -1,0 +1,31 @@
+无穷多格怎么加得完？
+缩小相邻权重比
+示意把权重排成一整块。最左蓝块宽度是1，右边每格都是前一格的e⁻ˣ倍。拖到比值为0.25时，整块缩到约1.33。去掉蓝块，余下各格正好是整块缩小到原来的四分之一，所以总宽乘以1减去这个比值就等于1。
+===画面===
+const x = 70
+const q = 0.5 - 0.25 * t
+const z = 1 / (1 - q)
+const u = 220
+const end = x + u * z
+const next = x + u * (1 + q)
+box(x,105,u,76,blue,0.24)
+box(x+u,105,end-x-u,76,aqua,0.20)
+box(x+u,105,u*q,76,aqua,0.44)
+for(let i=1;i<10;i++){
+const edge = x + u * (1 - pow(q,i)) / (1 - q)
+line(edge,105,edge,181,ink,1,0.52)
+}
+frame(x,105,end-x,76,ink,2)
+line(x,77,end,77,ink,1.5)
+line(x,70,x,84,ink,1.5)
+line(end,70,end,84,ink,1.5)
+mark((x+end)/2,54,"𝒵ν",ink)
+line(x,203,x+u,203,blue,2)
+line(x,197,x,209,blue,2)
+line(x+u,197,x+u,209,blue,2)
+mark(x+u/2,229,"1",blue)
+line(x+u,203,next,203,aqua,2)
+line(next,197,next,209,aqua,2)
+mark(x+u+u*q/2,229,"e⁻ˣ",ink)
+meter("相邻权重比",q,2,"",blue)
+meter("总权重",z,2,"",aqua)

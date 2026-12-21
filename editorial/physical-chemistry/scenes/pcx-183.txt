@@ -1,0 +1,73 @@
+改了水的因子，甘油还能照旧吗？
+参数0.8
+参数1.2
+滴入清水|蓝色清水滴入青色液体，杯面升高时甘油份额降低，两种颜色共同标出当前组成。|\;x=x_B,\quad x_A=1-x
+斜率牵动|右侧曲线给出甘油对数因子的负斜率，金色竖线向左移动，阴影逐段累积。|\;-\frac{d\ln\gamma_B}{dx}=2k(1-x)
+积分得数|从纯甘油端向左累加阴影面积，再取指数得到甘油因子，切换参数看两栏读数同步变化。|\gamma_A=e^{kx^2},\quad\gamma_B=e^{k(1-x)^2}
+假设同温同压的均匀二元液相，参数无量纲且非实测，杯中颜色仅示意组成，终点主算例甘油因子为1.568。
+清水滴入甘油
+斜率累积面积
+逐渐滴入清水
+===画面===
+const q=ease(t,0,0.90), c=k===0?0.8:1.2, x=1-0.75*q;
+const ga=exp(c*x*x), gb=exp(c*(1-x)*(1-x)), level=248-40/x;
+const px=374+222*x, py=248-78*2*c*(1-x);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(76,level,166,248-level,aqua,0.30,3);
+box(76,level,166,248-level,blue,0.62*(1-x),3);
+oval(159,level,83,7,aqua,0.38);
+line(70,70,70,249,ink,3);
+line(248,70,248,249,ink,3);
+arc(80,249,10,pi/2,pi,ink,3);
+line(80,259,238,259,ink,3);
+arc(238,249,10,0,pi/2,ink,3);
+line(64,70,76,70,ink,3);
+line(242,70,254,70,ink,3);
+for(let i=0;i<5;i++){
+const yy=230-30*i;
+line(226,yy,241,yy,muted,1.5);
+}
+frame(133,24,26,35,muted,2,1,5);
+box(139,27,14,27,blue,0.65,3);
+line(139,59,144,72,ink,2);
+line(153,59,148,72,ink,2);
+line(144,72,148,72,ink,2);
+const fall=(t*12-floor(t*12)), dropY=80+(level-88)*fall;
+oval(146,dropY,4,7,blue,1-q);
+arrow(109,100,109,130,blue,2,0.7*(1-q));
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5), row=floor(i/5), phase=i*1.7;
+const cx=94+31*col+3*sin(9*q+phase), cy=level+15+(row+0.5)*(233-level)/4+2*sin(12*q+phase);
+const mix=clip(20*x-i);
+dot(cx,cy,4,blue,0.85);
+dot(cx,cy,4,aqua,0.85*mix);
+}
+dash(79,208,239,208,muted,1,0.6);
+arrow(264,208,264,level,gold,2,q);
+ring(159,level,10,gold,2,0.8);
+for(let i=0;i<4;i++){
+const gy=248-52*i;
+line(374,gy,596,gy,faint,1,0.6);
+}
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, mid=(a+b)/2, xx=374+222*mid;
+const h=78*2*c*(1-mid);
+if(mid>=x){
+box(xx-2.7,248-h,5.4,h,aqua,0.23);
+}
+line(374+222*a,248-78*2*c*(1-a),374+222*b,248-78*2*c*(1-b),blue,3);
+}
+arrow(374,248,607,248,muted,2);
+arrow(374,248,374,42,muted,2);
+mark(608,270,"x",ink);
+mark(359,35,"f",ink);
+dash(px,py,px,248,gold,1.5);
+dash(374,py,px,py,gold,1.5,0.7);
+dot(596,248,5,ink);
+ring(596,248,8,muted,1);
+line(px,248,596,248,aqua,4,0.8);
+dot(px,py,6,gold);
+dot(px,248,4,gold);
+meter("水因子",ga,3,"",blue);
+meter("甘油因子",gb,3,"",aqua);

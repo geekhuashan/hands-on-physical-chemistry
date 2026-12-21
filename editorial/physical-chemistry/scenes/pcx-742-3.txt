@@ -1,0 +1,34 @@
+除掉σ后，为什么剩宽度？
+增大扩散电容
+两块矩形共用同一个高σ，宽度分别表示紧密层和扩散层电容的倒数，合计面积表示总压降。面积除以共同的高，就得到总宽。增大扩散层电容时，右块变窄，总电容随之增大。
+===画面===
+const cd=0.20+0.20*t;
+const ws=36/0.20;
+const wd=36/cd;
+const xm=110+ws;
+const xr=xm+wd;
+const ct=1/(1/0.20+1/cd);
+box(110,90,ws,120,blue,0.16);
+box(xm,90,wd,120,aqua,0.20);
+frame(110,90,xr-110,120,ink,2);
+line(xm,90,xm,210,violet,2);
+for(let i=0;i<10;i++){
+const y=96+12*i;
+line(115,y,xm-5,y,blue,1,0.3);
+line(xm+5,y,xr-5,y,aqua,1,0.4);
+}
+line(75,90,95,90,muted,2);
+line(75,210,95,210,muted,2);
+arrow(85,150,85,94,gold,2);
+arrow(85,150,85,206,gold,2);
+line(110,225,110,245,muted,2);
+line(xm,225,xm,245,muted,2);
+line(xr,225,xr,245,muted,2);
+arrow(110,235,xm-4,235,blue,2);
+arrow(xm,235,xr-4,235,aqua,2);
+mark(48,150,"σ",gold);
+mark(200,264,"⅟Cₛ",blue);
+mark((xm+xr)/2,264,"⅟Cd",aqua);
+mark((110+xr)/2,55,"Δψ",ink);
+meter("外层电容",cd,2,"F/m²",aqua);
+meter("总电容",ct,3,"F/m²",gold);

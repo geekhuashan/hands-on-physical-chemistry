@@ -1,0 +1,35 @@
+同一笔转化为何一减一加？
+增加下碟浓度
+取a、b、c的数值均为1，固定上碟浓度x为2。金色箭头表示同一笔转化bxy，上碟扣除，下碟加上。下碟浓度y从0.5升到1.5时，转化速率从1增到3，上碟净速率从正1变为负1。
+===画面===
+const x=2;
+const y=0.5+t;
+const q=x*y;
+const dx=x-q;
+const dy=q-y;
+frame(65,65,170,160,blue,3,1,18)
+frame(405,65,170,160,aqua,3,1,18)
+oval(150,170,65,25,blue,0.12)
+oval(490,190-30*y,65,18+8*y,aqua,0.16)
+for(let i=0;i<12;i++){
+const px=105+30*(i%3);
+const py=112+24*floor(i/3);
+dot(px,py,6,blue)
+}
+for(let i=0;i<18;i++){
+const px=445+30*(i%3);
+const py=205-20*floor(i/3);
+dot(px,py,6,aqua,clip(6*y-i))
+}
+arrow(150,28,150,58,blue,5)
+arrow(490,230,490,270,red,3+y)
+arrow(245,142,395,142,gold,3+2*q)
+const p=lerp(260,380,t);
+dot(p,142,8,gold)
+mark(150,245,"x",ink)
+mark(490,40,"y",ink)
+mark(320,111,"bxy",ink)
+mark(99,39,"ax",blue)
+mark(541,257,"cy",red)
+meter("上碟净速率",dx,2,"mM/min",blue)
+meter("下碟净速率",dy,2,"mM/min",aqua)

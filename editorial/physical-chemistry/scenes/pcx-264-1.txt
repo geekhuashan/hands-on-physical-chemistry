@@ -1,0 +1,34 @@
+少一份醇，会多几份酯？
+推进反应
+每格是5毫摩尔的示意份量。蓝色A和B各少满一格时，青绿色E和W各添满一格。四格总是同步增减，所以同一段进度乘上各自的计量数，变化量大小相同，正负号由增减方向决定。
+===画面===
+const xi=0.025*t
+frame(35,91,111,128,blue,2,0.7,13)
+frame(170,91,111,128,blue,2,0.7,13)
+frame(359,91,111,128,aqua,2,0.7,13)
+frame(494,91,111,128,aqua,2,0.7,13)
+mark(90,61,"A",ink)
+mark(225,61,"B",ink)
+mark(414,61,"E",ink)
+mark(549,61,"W",ink)
+arrow(295,142,345,142,gold,3)
+arrow(345,171,295,171,muted,2)
+for(let i=0;i<5;i++){
+const x=48+30*(i%3)
+const y=114+43*floor(i/3)
+const filled=clip(5*t-i)
+frame(x,y,23,30,blue,1,0.55,4)
+frame(x+135,y,23,30,blue,1,0.55,4)
+frame(x+324,y,23,30,aqua,1,0.55,4)
+frame(x+459,y,23,30,aqua,1,0.55,4)
+if(filled<1){
+box(x+2,y+2+26*filled,19,26*(1-filled),blue,0.88,2)
+box(x+137,y+2+26*filled,19,26*(1-filled),blue,0.88,2)
+}
+if(filled>0){
+box(x+326,y+28-26*filled,19,26*filled,aqua,0.88,2)
+box(x+461,y+28-26*filled,19,26*filled,aqua,0.88,2)
+}
+}
+meter("醇变化",-xi,3,"mol",blue)
+meter("酯变化",xi,3,"mol",aqua)

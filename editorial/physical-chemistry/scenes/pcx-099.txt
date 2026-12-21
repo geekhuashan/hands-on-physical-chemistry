@@ -1,0 +1,80 @@
+暖手袋同温后总熵多了多少？
+温差20 K
+温差40 K
+贴袋传热|看左侧两枚温标圆点向中线靠拢，热袋交出的热量全进了凉袋，终温取初温平均。|T_f=(T_1+T_2)/2
+逐段算熵|沿可逆温变路径把每小段热量除以当时的绝对温度再累加，热袋减熵，凉袋增熵。|\Delta S_i=C\ln(T_i'/T_i)
+同温结账|把一减一增的两项熵变相加，右侧金点到终点仍高于零线，初温差越大终点越高。|\Delta S=C\ln\frac{T_f^2}{T_1T_2}
+示意中假设两袋等热容且各为1000 J/K，整体与外界隔绝，初温差20 K时同温于303 K，总熵增加约1.09 J/K。
+保温套内双袋
+传热与总熵
+让两袋继续传热
+===画面===
+const delta = k === 0 ? 10 : 20, mean = 303, capacity = 1000;
+const progress = ease(t,0,0.92), moved = delta*progress, gap = delta-moved;
+const heat = capacity*moved/1000, entropy = capacity*log((mean*mean-gap*gap)/(mean*mean-delta*delta));
+const strength = gap/20, phase = t*10-floor(t*10);
+const warmStart = 157+5.1*delta, coolStart = 157-5.1*delta, warmNow = 157+5.1*gap, coolNow = 157-5.1*gap;
+const gx = 371, gy = 244, sx = 11.5, sy = 42, px = gx+heat*sx, py = gy-entropy*sy;
+const endX = gx+delta*sx, endY = gy-capacity*log(mean*mean/(mean*mean-delta*delta))*sy;
+box(23,36,268,178,faint,0.18,28);
+frame(23,36,268,178,muted,2,0.78,28);
+frame(31,44,252,162,faint,1,0.8,22);
+for(let i=0;i<2;i++){
+const bx = 44+112*i, cx = bx+56, tint = i === 0 ? red : blue;
+box(cx-18,58,36,24,muted,0.46,6);
+box(cx-21,55,42,10,muted,0.95,4);
+for(let j=0;j<5;j++){
+line(cx-14+7*j,57,cx-14+7*j,62,ink,1,0.47);
+}
+box(bx,77,112,114,aqua,0.24,22);
+box(bx,77,112,114,tint,strength*0.83,22);
+box(bx+7,100,98,84,aqua,0.29,16);
+box(bx+7,100,98,84,tint,strength*0.8,16);
+line(bx+14,103,bx+98,103,ink,1.5,0.58);
+line(bx+14,111,bx+38,111,ink,1,0.24);
+oval(bx+29,125,4,2,ink,0.34);
+frame(bx,77,112,114,ink,2,0.74,22);
+frame(bx+7,84,98,100,ink,1,0.22,16);
+}
+arrow(116,145,197,145,gold,3,0.85*strength);
+dot(119+68*phase,145,4,gold,strength*sin(pi*phase));
+line(55,241,259,241,muted,1,0.52);
+line(55,262,259,262,muted,1,0.52);
+for(let i=0;i<9;i++){
+const tick = 55+25.5*i;
+line(tick,237,tick,245,muted,1,0.63);
+line(tick,258,tick,266,muted,1,0.63);
+}
+dash(157,226,157,273,aqua,1.5,0.8);
+ring(warmStart,241,6,red,1.5,0.8);
+ring(coolStart,262,6,blue,1.5,0.8);
+line(warmNow,241,warmStart,241,red,2,0.65);
+line(coolStart,262,coolNow,262,blue,2,0.65);
+dot(warmNow,241,4.5,gold);
+dot(coolNow,262,4.5,aqua);
+for(let i=0;i<5;i++){
+line(gx,gy-42*i,601,gy-42*i,faint,1,0.56);
+line(gx+57.5*i,52,gx+57.5*i,gy,faint,1,0.56);
+}
+arrow(gx,gy,615,gy,muted,1.7);
+arrow(gx,gy,gx,44,muted,1.7);
+mark(378,31,"ΔS",ink);
+mark(611,266,"Q",ink);
+for(let i=0;i<48;i++){
+const a = delta*i/48, b = delta*(i+1)/48, c = min(b,moved);
+const ya = gy-sy*capacity*log((mean*mean-(delta-a)*(delta-a))/(mean*mean-delta*delta));
+const yb = gy-sy*capacity*log((mean*mean-(delta-b)*(delta-b))/(mean*mean-delta*delta));
+const yc = gy-sy*capacity*log((mean*mean-(delta-c)*(delta-c))/(mean*mean-delta*delta));
+line(gx+sx*a,ya,gx+sx*b,yb,blue,2,0.58);
+if(moved>a){
+line(gx+sx*a,ya,gx+sx*c,yc,aqua,3,0.95);
+}
+}
+dash(endX,endY,endX,gy,blue,1,0.54);
+dash(gx,py,px,py,gold,1,0.65);
+dash(px,py,px,gy,gold,1,0.65);
+ring(gx,gy,4,muted,1.5);
+ring(endX,endY,5.5,blue,2);
+dot(px,py,4.5,gold);
+meter("传热量",heat,2,"kJ",blue);
+meter("总熵增",entropy,2,"J/K",gold);

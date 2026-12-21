@@ -1,0 +1,36 @@
+液柱下移，压强差会变吗？
+下移液柱
+示意取清水，蓝色液柱高ℓ＝0.10米。往下拖，顶面和底面同步加深，压强箭头各长出同一截。底面始终比顶面深0.10米，所以p_b减p_t时，共同增加的部分抵消，仍差981帕。
+===画面===
+const rho = 1000;
+const g = 9.81;
+const ell = 0.10;
+const depth = lerp(0.05,0.16,t);
+const pt = rho*g*depth;
+const dp = rho*g*ell;
+const pb = pt+dp;
+const surface = 45;
+const top = surface+620*depth;
+const bottom = top+620*ell;
+box(88,surface,464,222,aqua,0.10);
+line(88,surface,88,267,muted,2);
+line(552,surface,552,267,muted,2);
+line(88,267,552,267,muted,2);
+line(88,surface,552,surface,aqua,2);
+box(232,top,176,bottom-top,blue,0.18);
+frame(232,top,176,bottom-top,blue,2);
+for(let i=0;i<3;i++){
+const x = 264+56*i;
+arrow(x,top-0.017*pt,x,top,blue,2);
+arrow(x,bottom+0.017*pb,x,bottom,blue,2);
+}
+dash(409,top,465,top,faint,1);
+dash(409,bottom,465,bottom,faint,1);
+line(458,top,458,bottom,ink,1);
+line(453,top,463,top,ink,1);
+line(453,bottom,463,bottom,ink,1);
+mark(482,(top+bottom)/2,"ℓ",ink);
+mark(186,top,"p_t",blue);
+mark(186,bottom,"p_b",blue);
+meter("顶面表压",pt,0,"Pa",blue);
+meter("底顶压差",dp,0,"Pa",gold);

@@ -1,0 +1,70 @@
+把光扫过带中央，会碰到吸收线吗？
+B＝2 cm⁻¹
+B＝1 cm⁻¹
+扫过气体|光束扫过气体，左边放大的双原子分子边转边伸缩，右边金点沿波数轴寻找吸收凹痕。|\tilde\nu=T(1,J')-T(0,J)
+转动差额|每碰到一条凹痕就看分子旁的弧箭头，青色表示转动降一档，紫色表示转动升一档。|\tilde\nu-\tilde\nu_0=B[J'(J'+1)-J(J+1)]
+中央空档|从中央虚线向两边各找第一道凹痕，两侧各距两倍转动常数，扫过正中央时没有凹痕。|\Delta\tilde\nu_{\rm gap}=4B
+假设上下振动态共用转动常数，两档的中央空档分别为8和4每厘米，左侧键长比以平衡键长为一并放大示意。
+气室内的分子
+透射光谱
+调高入射波数
+===画面===
+const b=k===0?2:1, scan=lerp(-14,14,t), center=486, scale=8, axis=94, cursor=center+scale*scan;
+const side=scan<0?-1:1, rank=min(3,max(1,round(abs(scan)/(2*b)))), near=abs(scan-side*2*b*rank);
+const branch=side<0?aqua:violet, pulse=exp(-pow(near/0.43,2)), amplitude=0.20+0.65*pulse;
+const phase=2*pi*(5*t+0.04), angle=2*pi*(2*t+0.055), ratio=1+(0.055+0.11*pulse)*sin(phase);
+const cx=161, cy=150, ux=cos(angle), uy=sin(angle), ax=cx-33*ratio*ux, ay=cy-33*ratio*uy, bx=cx+42*ratio*ux, by=cy+42*ratio*uy;
+box(20,18,274,264,faint,0.20,16);
+box(348,18,272,264,faint,0.20,16);
+box(53,61,218,178,blue,0.10,32);
+frame(53,61,218,178,muted,2,0.85,32);
+frame(61,69,202,162,blue,1,0.45,25);
+box(27,130,26,40,muted,0.26,5);
+frame(27,130,26,40,muted,2,0.85,5);
+box(271,130,16,40,muted,0.26,4);
+frame(271,130,16,40,muted,2,0.85,4);
+line(30,150,282,150,gold,1,0.18);
+for(let i=0;i<40;i++){
+const x1=31+2.9*i, x2=x1+2.9, f=0.18+0.065*t;
+line(x1,150+8*sin(f*(x1-31)-phase),x2,150+8*sin(f*(x2-31)-phase),gold,2,0.68);
+}
+ring(cx,cy,66,blue,1,0.24);
+const a0=side<0?3.75:4.75, a1=side<0?4.95:5.95, tip=side<0?a0:a1, back=tip-side*0.25;
+arc(cx,cy,65,a0,a1,branch,3,pulse);
+arrow(cx+65*cos(back),cy+65*sin(back),cx+65*cos(tip),cy+65*sin(tip),branch,3,pulse);
+for(let i=0;i<12;i++){
+const q1=i/12, q2=(i+1)/12, z1=i===0?0:5*cos(pi*i), z2=i===11?0:5*cos(pi*(i+1));
+line(lerp(ax,bx,q1)-uy*z1,lerp(ay,by,q1)+ux*z1,lerp(ax,bx,q2)-uy*z2,lerp(ay,by,q2)+ux*z2,ink,2,0.85);
+}
+dot(ax,ay,17,blue);
+dot(bx,by,20,aqua);
+dot(ax-5,ay-5,4,ink,0.52);
+dot(bx-6,by-6,5,ink,0.52);
+dot(cx,cy,2,ink,0.65);
+for(let i=0;i<5;i++){
+const y=62+39*i;
+line(367,y,604,y,faint,1,0.46);
+}
+arrow(365,244,608,244,muted,2);
+arrow(365,244,365,42,muted,2);
+mark(600,265,"ν̃",ink);
+mark(366,29,"I",ink);
+dash(center,52,center,242,muted,1,0.7);
+line(374,axis,598,axis,muted,1,0.48);
+for(let i=0;i<6;i++){
+const s=i<3?-1:1, n=i<3?3-i:i-2, x=center+scale*s*2*b*n, depth=106-15*(n-1), color=s<0?aqua:violet, strength=x<=cursor?0.96:0.41;
+dash(x,axis+depth+4,x,242,color,1,0.22);
+for(let j=0;j<16;j++){
+const d1=-5+0.625*j, d2=d1+0.625;
+line(x+d1,axis+depth*exp(-pow(d1/2.15,2)),x+d2,axis+depth*exp(-pow(d2/2.15,2)),color,2,strength);
+}
+}
+const depthNow=106-15*(rank-1), yNow=axis+depthNow*exp(-pow(scale*near/2.15,2)), gapAlpha=ease(t,0.67,0.95);
+line(center-2*b*scale,221,center+2*b*scale,221,ink,1,gapAlpha);
+line(center-2*b*scale,216,center-2*b*scale,226,aqua,2,gapAlpha);
+line(center+2*b*scale,216,center+2*b*scale,226,violet,2,gapAlpha);
+dash(cursor,57,cursor,240,gold,1,0.68);
+ring(cursor,yNow,7,gold,1,0.52);
+dot(cursor,yNow,3.5,gold);
+meter("键长比",ratio,3,"",blue);
+meter("入射波数",2100+scan,2,"cm⁻¹",blue);

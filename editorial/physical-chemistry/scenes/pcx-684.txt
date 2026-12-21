@@ -1,0 +1,71 @@
+水珠少踩多少固体才会鼓起来？
+固体占两成
+固体占四成
+看落点|拖动时看绿柱顶逐渐变窄，水珠跨过柱间气隙，底部在叶面上的投影也随之收窄。|f=A_s/A
+算余弦|沿右图蓝线向左走，脚印里空气占比升高，空气对应的负一在余弦加权中占得更多。|c=\cos\theta^*=f(1+\cos\theta_Y)-1
+读夹角|把右图金点的余弦取反余弦，再看左边水珠脚内的金弧，固体占比越小夹角越大。|\theta^*=\arccos c
+示意假设水珠等体积且呈球冠，同材平滑角为110度，柱间留有空气时，固体占两成算得约150.3度。
+荷叶水珠剖面
+占比与余弦
+逐渐收窄柱顶
+===画面===
+const target=k===0?0.20:0.40, u=ease(t,0,0.94), f=lerp(1,target,u);
+const young=110*pi/180, cyoung=cos(young), c=f*(1+cyoung)-1, theta=acos(c);
+const base=235, cx=156, r=76*pow(4/((1-c)*(1-c)*(2+c)),1/3), yc=base+r*c;
+const half=r*sin(theta), top=yc-r, left=cx-half, right=cx+half;
+const r0=76*pow(4/((1-cyoung)*(1-cyoung)*(2+cyoung)),1/3), y0=base+r0*cyoung, h0=r0*sin(young);
+const pitch=14, bw=pitch*f, angle=theta-pi/2, a0=young-pi/2;
+const gx=378, gy=237, gw=211, gh=218, px=gx+gw*f, py=gy-gh*(1+c), endY=gy-gh*(1+cyoung);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(321,39,321,261,faint,1,0.65);
+box(35,235,242,23,aqua,0.11,5);
+box(35,252,242,13,aqua,0.43,5);
+line(40,263,272,263,aqua,1.2,0.72);
+for(let i=0;i<16;i++){
+const bx=51+pitch*i;
+box(bx-bw/2,base,bw,18,aqua,0.56,1);
+line(bx-bw/2,base,bx+bw/2,base,aqua,2,0.92);
+}
+for(let i=0;i<15;i++){
+const ax=58+pitch*i;
+if(ax>left&&ax<right){
+oval(ax,244,4*(1-f),1.5,aqua,0.62);
+}
+}
+for(let i=0;i<72;i++){
+const sy=lerp(top,base,(i+0.5)/72), dx=sqrt(max(0,r*r-(sy-yc)*(sy-yc)));
+line(cx-dx,sy,cx+dx,sy,blue,(base-top)/72+0.6,0.33);
+}
+arc(cx,y0,r0,pi-a0,2*pi+a0,muted,1.2,0.48*u);
+dash(cx-h0,base+3,cx+h0,base+3,muted,1,0.65*u);
+line(left,base,right,base,blue,2.2,0.95);
+arc(cx,yc,r,pi-angle,2*pi+angle,blue,2.6,1);
+arc(cx,yc,r-8,3.78,4.57,ink,2,0.63);
+arc(cx,yc,r-8,4.69,4.83,ink,2,0.44);
+line(left,base,left+41,base,gold,1.5,0.85);
+line(left,base,left+42*cos(theta),base-42*sin(theta),gold,1.5,0.92);
+arc(left,base,26,-theta,0,gold,2.3,0.97);
+dot(left,base,3,gold,1);
+dot(right,base,2.5,blue,1);
+for(let i=0;i<5;i++){
+const gridX=gx+gw*i/5, gridY=gy-39*i;
+line(gridX,42,gridX,gy,faint,1,0.65);
+line(gx,gridY,gx+gw,gridY,faint,1,0.65);
+}
+arrow(gx,gy,gx+gw+10,gy,muted,1.6,1);
+arrow(gx,gy,gx,43,muted,1.6,1);
+mark(604,256,"f",ink);
+mark(363,43,"c",ink);
+line(gx,gy,gx+gw,endY,blue,2.6,0.83);
+if(u>0){
+line(px,py,gx+gw,endY,aqua,3.2,0.96);
+}
+dash(px,py,px,gy,gold,1,0.65);
+dash(gx,py,px,py,gold,1,0.65);
+dot(gx,gy,3.4,blue,1);
+ring(gx+gw,endY,5,muted,1.6,0.93);
+ring(px,py,10,gold,1.3,0.45);
+dot(px,py,5,gold,1);
+meter("固体占比",100*f,1,"%",aqua);
+meter("表观角",theta*180/pi,1,"°",gold);

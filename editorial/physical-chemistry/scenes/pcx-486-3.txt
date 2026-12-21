@@ -1,0 +1,42 @@
+凹凸的膜怎么求平均厚度？
+把膜摊平
+以五分钟的算例为例。金色膜料从左边高处移到右边低处，膜体积和灰底所示的处理面积A都保持不变。摊平后，两边都约厚2.8微米。用膜体积除以处理面积就得到虚线对应的平均厚度h。
+===画面===
+const volume = 0.80*102*60/(6*96485*3.0)
+const average = volume/10*10000
+const transfer = ease(t,0,1)
+const extra = average*0.48*(1-transfer)
+const high = average+extra
+const low = average-extra
+const base = 208
+const scale = 33
+const middle = base-average*scale
+const upper = base-high*scale
+const lower = base-low*scale
+const initialLower = base-average*0.52*scale
+box(105,base,430,24,muted,0.32)
+frame(105,base,430,24,muted,2)
+box(105,middle,215,base-middle,blue,0.78)
+if(t<1){
+box(105,upper,215,middle-upper,gold,0.86)
+}
+box(320,initialLower,215,base-initialLower,blue,0.78)
+if(t>0){
+box(320,lower,215,max(0,initialLower-lower),gold,0.86)
+}
+line(105,upper,320,upper,ink,2)
+if(t<1){
+line(320,upper,320,lower,ink,2)
+}
+line(320,lower,535,lower,ink,2)
+dash(90,middle,558,middle,muted,2)
+if(t<1){
+arrow(260,59,365,59,gold,2,1-transfer)
+}
+line(73,middle,73,base,muted,2)
+line(67,middle,79,middle,muted,2)
+line(67,base,79,base,muted,2)
+mark(49,(middle+base)/2,"h",ink)
+mark(320,256,"A",ink)
+meter("左边膜厚",high,1,"微米",gold)
+meter("右边膜厚",low,1,"微米",blue)

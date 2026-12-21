@@ -1,0 +1,38 @@
+往中心挤，哪笔能量反而涨？
+收紧读数分布
+青珠标出中心两侧各距一个位置标准差的地方。标准差减半时，紫块所示的平均势能降到四分之一，蓝块所示的平均动能下限升到四倍。两块面积相加，对应平均总能量的下限。
+===画面===
+const mu = 2e-26
+const w = 1e13
+const hbar = 1.055e-34
+const x = sqrt(hbar/(2*mu*w))*(sqrt(2)-t/sqrt(2))
+const s = x*x
+const kinetic = hbar*hbar/(8*mu*s)
+const potential = mu*w*w*s/2
+const scale = 2.5e23
+const blueH = kinetic*scale
+const violetH = potential*scale
+const d = x*5e12
+line(48,106,48,194,ink,3)
+line(56,151,357,151,faint,2)
+dash(230,77,230,218,muted,1)
+for(let i=0;i<16;i++){
+const a = i/16
+const b = (i+1)/16
+const offset = i==0 ? 0 : 12*cos(pi*i)
+const next = i==15 ? 0 : 12*cos(pi*(i+1))
+line(48+(182+d)*a,151+offset,48+(182+d)*b,151+next,aqua,2)
+}
+ring(230-d,151,12,aqua,2,0.65)
+oval(230+d,151,12,12,aqua)
+arrow(230,198,230+d,198,aqua,2)
+mark(230+d/2,221,"Δx",aqua)
+box(408,232-violetH,139,violetH,violet,0.62)
+box(408,232-violetH-blueH,139,blueH,blue,0.64)
+frame(408,232-violetH-blueH,139,violetH+blueH,ink,2)
+line(408,232-violetH,547,232-violetH,ink,1)
+mark(478,232-violetH/2,"V",ink)
+mark(478,232-violetH-blueH/2,"K",ink)
+mark(580,232-(violetH+blueH)/2,"L",ink)
+meter("位置标准差",x*1e12,1,"pm",aqua)
+meter("总能量下限",(kinetic+potential)*1e22,2,"10⁻²² J",blue)

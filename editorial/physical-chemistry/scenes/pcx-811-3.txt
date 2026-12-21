@@ -1,0 +1,39 @@
+倒着走，熵也会倒扣吗？
+从正向拨到逆向
+横边表示净速率v，竖边表示每摩尔的熵账𝒜⁄T，金框面积对应熵产生率。两边先缩短，正逆速率相等时同时归零。继续拨动，两边同时反向，两个负量相乘，熵产生率重新增大。
+===画面===
+const forward=3-2*t
+const reverse=1+2*t
+const net=forward-reverse
+const entropy=8.314*log(forward/reverse)
+const sigma=net*entropy
+const x=320+107*net
+const y=150-10.6*entropy
+const direction=net<0 ? red : blue
+dash(106,53,106,247,faint,2)
+dash(534,53,534,247,faint,2)
+dash(106,53,534,53,faint,2)
+dash(106,247,534,247,faint,2)
+arrow(65,150,578,150,muted,2)
+arrow(320,260,320,34,muted,2)
+mark(598,150,"v",muted)
+mark(277,40,"𝒜/T",muted)
+mark(298,172,"0",muted)
+if(abs(net)>0){
+box(min(x,320),min(y,150),abs(x-320),abs(y-150),gold,0.25)
+line(x,150,x,y,gold,2)
+line(320,y,x,y,gold,2)
+}
+if(abs(x-320)>12){
+arrow(320,150,x,150,direction,3)
+}else{
+line(320,150,x,150,direction,3)
+}
+if(abs(y-150)>12){
+arrow(320,150,320,y,direction,3)
+}else{
+line(320,150,320,y,direction,3)
+}
+dot(x,y,5,gold)
+meter("净速率",net,2,"µmol/L/s",blue)
+meter("熵产生率",sigma,3,"µJ/L/K/s",gold)

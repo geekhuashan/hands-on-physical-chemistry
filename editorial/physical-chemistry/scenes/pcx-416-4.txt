@@ -1,0 +1,28 @@
+能量升高，电压为何降低？
+改变反应商
+把横杆当作正负号的示意，两头的虚线各代表自己的标准态。左端能量比标准态高约 496 焦耳每摩尔时，右端电压就低约 2.57 毫伏。因为从能量换到电压要除以 −2F，同一次偏移便一升一降。
+===画面===
+const logQ = 0.4*t-0.2
+const dg = 8.314*298.15*logQ
+const dE = -dg/(2*96485)
+const angle = 2.1*logQ
+const dx = 205*cos(angle)
+const dy = 205*sin(angle)
+const lx = 320-dx
+const rx = 320+dx
+const ly = 147-dy
+const ry = 147+dy
+dash(85,147,555,147,muted,1)
+line(320,149,283,223,muted,4)
+line(320,149,357,223,muted,4)
+line(268,224,372,224,ink,3)
+line(lx,ly,rx,ry,ink,7)
+ring(320,147,9,ink,3)
+dot(lx,ly,8,blue)
+dot(rx,ry,8,red)
+line(lx-16,147,lx-16,ly,blue,2)
+line(rx+16,147,rx+16,ry,red,2)
+mark(lx,ly+(dy>=0 ? -24 : 24),"ΔG",blue)
+mark(rx,ry+(dy>=0 ? 24 : -24),"ΔE",red)
+meter("能量偏移",dg,0,"J/mol",blue)
+meter("电压偏移",1000*dE,2,"mV",red)

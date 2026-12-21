@@ -1,0 +1,39 @@
+为什么要减掉两段？
+降低温度
+把整条组成尺当作1。左边蓝段长xα，右边蓝段是它的镜像，所以右端xβ＝1−xα。随降温，若xα从0.20缩到0.10，两头就各短0.10，中间青段Δx便从0.60增到0.80。
+===画面===
+const a=lerp(0.20,0.10,t)
+const b=1-a
+const gap=b-a
+const left=53
+const right=587
+const mid=320
+const p=left+534*a
+const q=left+534*b
+box(left,112,p-left,54,blue,0.24)
+box(p,112,q-p,54,aqua,0.24)
+box(q,112,right-q,54,blue,0.24)
+frame(left,112,534,54,muted,2)
+for(let i=0;i<11;i++){
+const u=left+53.4*i
+line(u,149,u,165,muted,1)
+}
+dash(mid,76,mid,174,muted,1)
+line(p,103,p,180,blue,3)
+line(q,103,q,180,blue,3)
+mark(left,88,"0",muted)
+mark(right,88,"1",muted)
+mark(mid,61,"½",muted)
+mark(p,83,"xα",blue)
+mark(q,83,"xβ",blue)
+line(left,180,left,244,muted,1)
+line(right,180,right,244,muted,1)
+line(p,180,p,244,blue,1)
+line(q,180,q,244,blue,1)
+line(left,190,p,190,blue,4)
+line(q,190,right,190,blue,4)
+arrow(mid,232,p,232,aqua,3)
+arrow(mid,232,q,232,aqua,3)
+mark(mid,260,"Δx",ink)
+meter("左端组成",a,2,"无量纲",blue)
+meter("互溶间隙",gap,2,"无量纲",aqua)

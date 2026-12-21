@@ -1,0 +1,75 @@
+轻推后的颜色多久回稳？
+各0.25 M
+各0.50 M
+看颜色|左侧光束穿过比色杯，金色读针随颜色回落，追踪产物距新平衡还多多少。|\Delta A\propto x=c-c_e
+拆速率|产物偏多使正向生成放慢、逆向消耗加快，两者共同拉低右侧曲线。|\dot x\simeq-[k_f(a_e+b_e)+k_r]x
+读时间|拖动看金点落到虚线，偏差剩约百分之三十七，两杯分别用零点五与零点三三秒。|\tau_0=0.50\,s,\quad\tau_1\approx0.33\,s
+假设单步定容且终温相同，正逆常数为2 L/(mol·s)与1 s⁻¹，初始偏差0.002 M，杯色变化示意放大。
+透光比色杯
+归一偏差
+放手等待回稳
+===画面===
+const u=ease(t,0,0.9), sec=1.5*u, rate=k===0?2:3, tau=1/rate, fraction=exp(-rate*sec);
+const ce=k===0?0.125:0.5, excess=0.002*fraction, cx=374+146*sec, cy=244-190*fraction;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(36,254,279,254,muted,2);
+box(94,65,116,178,blue,0.06,9);
+box(103,99,98,135,blue,0.22+0.45*fraction,3);
+oval(152,99,49,7,blue,0.28+0.35*fraction);
+line(103,100,103,232,aqua,2,0.6);
+line(201,100,201,232,aqua,2,0.6);
+frame(94,65,116,178,ink,3,0.85,9);
+frame(102,73,100,162,muted,1,0.65,5);
+box(90,59,124,12,muted,1,3);
+for(let i=0;i<6;i++){
+const yy=119+19*i;
+line(204,yy,210,yy,ink,1,0.6);
+}
+box(33,135,39,42,muted,1,7);
+dot(55,156,9,gold,0.9);
+box(231,135,43,42,muted,1,7);
+dot(250,156,10,ink,0.8);
+arrow(73,156,93,156,gold,3);
+line(104,156,200,156,gold,4,0.75);
+arrow(212,156,231,156,gold,3,0.35+0.5*(1-fraction));
+line(250,177,250,201,muted,2);
+frame(221,201,58,39,muted,2,1,5);
+arc(250,230,20,pi,2*pi,faint,2);
+line(250,230,250+17*cos(pi+pi*fraction),230+17*sin(pi+pi*fraction),gold,3);
+dot(250,230,3,gold);
+for(let i=0;i<12;i++){
+const px=117+23*(i%3), py=119+29*floor(i/3);
+dot(px,py,4,blue,0.45);
+}
+arrow(126,39,149,39,aqua,2);
+arrow(179,45,156,45,violet,2);
+dot(119,39,5,aqua);
+dot(186,45,6,violet);
+line(374,54,374,244,muted,2);
+arrow(374,244,607,244,muted,2);
+mark(365,36,"x/x₀",ink);
+mark(607,266,"t",ink);
+for(let i=0;i<4;i++){
+const gy=54+190*i/3;
+line(375,gy,601,gy,faint,1,0.6);
+}
+dash(374,244-190/exp(1),601,244-190/exp(1),muted,1,0.8);
+for(let i=0;i<60;i++){
+const s0=1.5*i/60, s1=1.5*(i+1)/60;
+line(374+146*s0,244-190*exp(-2*s0),374+146*s1,244-190*exp(-2*s1),k===0?blue:muted,2,k===0?0.9:0.4);
+line(374+146*s0,244-190*exp(-3*s0),374+146*s1,244-190*exp(-3*s1),k===1?blue:muted,2,k===1?0.9:0.4);
+const q0=sec*i/60, q1=sec*(i+1)/60;
+line(374+146*q0,244-190*exp(-rate*q0),374+146*q1,244-190*exp(-rate*q1),gold,3);
+}
+dash(374+146*tau,244,374+146*tau,244-190/exp(1),aqua,2,0.9);
+ring(374+146*tau,244-190/exp(1),6,aqua,2);
+mark(374+146*tau,264,"τ",aqua);
+dash(cx,cy,cx,244,gold,1,0.6);
+dash(374,cy,cx,cy,gold,1,0.6);
+const ds=min(0.09,sec,1.5-sec), slope=190*rate*fraction/146;
+line(cx-146*ds,cy-slope*146*ds,cx+146*ds,cy+slope*146*ds,aqua,2);
+dot(374,54,4,ink);
+dot(cx,cy,6,gold);
+meter("经过时间",sec,2,"s",blue);
+meter("剩余偏差",100*fraction,1,"%",gold);

@@ -1,0 +1,71 @@
+磁片没熔化，吸热曲线为何拐弯？
+温区宽2 K
+温区宽1 K
+加热磁片|看左侧磁片保持方整，温度柱缓缓升高，右侧亮点同步沿吸热曲线前进。|dQ=C_p\,dT
+跨过拐点|青色箭头随升温缩短，过居里点后消失，右侧切线由陡转缓，曲线仍然相接。|C_p=\begin{cases}8&T<300\\5&T>300\end{cases}
+收窄窗口|宽窗口走完吸热十三焦耳，切换半宽只需六点五焦耳，拐点保留而总热量减半。|Q=8\Delta T_-+5\Delta T_+
+示意恒压零外场下缓慢加热，假设居里点为300 K，两侧热容为8与5 J/K，青色箭头代表磁化，十三焦耳不含潜热。
+加热中的磁片
+累计热量曲线
+缓缓升高温度
+===画面===
+const u=ease(t,0,0.9), h=k===0?1:0.5, T0=300-h, T=T0+2*h*u;
+const Q=T<=300?8*(T-T0):8*h+5*(T-300), m=sqrt(max(0,(300-T)/h));
+const gx=380+100*(T-299), gy=254-14*Q, sx=380+100*(T0-299), ex=480+100*h;
+const cy=254-112*h, ey=254-182*h, th=244-96*(T-299);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.08,16);
+box(54,77,170,133,muted,0.18,12);
+box(60,83,158,121,blue,0.24,8);
+frame(54,77,170,133,ink,2,0.85,12);
+line(67,91,205,91,ink,1,0.3);
+line(67,197,205,197,ink,1,0.3);
+box(70,220,138,12,muted,0.6,5);
+line(84,235,194,235,gold,3,0.8);
+for(let i=0;i<4;i++){
+const hx=91+29*i, hy=251+4*sin(7*u+1.5*i);
+arrow(hx,hy,hx,239,gold,2,0.65);
+}
+for(let i=0;i<16;i++){
+const px=79+40*(i-floor(i/4)*4), py=105+26*floor(i/4), a=(1-m)*(i*2.399+u*2);
+dot(px,py,3,ink,0.6);
+line(px-10*cos(a),py-10*sin(a),px+10*cos(a),py+10*sin(a),muted,1.5,0.5);
+if(m>0.015){
+arrow(px-11*m,py,px+11*m,py,aqua,2,0.95);
+}
+}
+box(252,56,12,188,muted,0.2,6);
+box(256,th,4,244-th,gold,0.95,2);
+ring(258,253,10,muted,2);
+dot(258,253,6,gold);
+for(let i=0;i<5;i++){
+const yy=244-48*i;
+line(269,yy,276,yy,muted,1.5);
+}
+dash(244,148,280,148,aqua,1,0.7);
+ring(258,244-96*(T0-299),5,blue,1.5,0.8);
+line(380,254,601,254,muted,2);
+arrow(380,254,380,40,muted,2);
+arrow(380,254,604,254,muted,2);
+mark(609,275,"T",ink);
+mark(363,38,"Q",ink);
+dash(480,254,480,54,muted,1,0.45);
+mark(480,275,"Tc",muted);
+line(sx,254,480,cy,blue,3,0.3);
+line(480,cy,ex,ey,blue,3,0.3);
+for(let i=0;i<40;i++){
+const va=i/40, vb=(i+1)/40, ta=T0+2*h*va, tb=T0+2*h*min(vb,u);
+const qa=ta<=300?8*(ta-T0):8*h+5*(ta-300), qb=tb<=300?8*(tb-T0):8*h+5*(tb-300);
+if(va<u){
+line(380+100*(ta-299),254-14*qa,380+100*(tb-299),254-14*qb,aqua,3);
+}
+}
+ring(sx,254,5,blue,2);
+ring(480,cy,5,ink,2,0.8);
+dash(gx,gy,gx,254,gold,1,0.65);
+dash(380,gy,gx,gy,gold,1,0.65);
+const slope=T<300?1.12:0.7, dx=16;
+if(T!==300) line(gx-dx,gy+dx*slope,gx+dx,gy-dx*slope,gold,2,0.9);
+dot(gx,gy,5,gold);
+meter("温度",T,2,"K",gold);
+meter("累计热量",Q,2,"J",aqua);

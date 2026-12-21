@@ -1,0 +1,34 @@
+切得更细，为什么总量不变？
+把进度切细
+假设终点固定在0.025摩尔，图中只看酸。每片都从灰色零线向下伸到−1，所以酸的变化是片宽乘−1。切得再细，所有片宽加起来仍是整段ξ，只需把整段乘一次−1。
+===画面===
+const xi=0.025
+const subdivision=pow(2,min(4,floor(5*t)))
+const width=484/subdivision
+const left=79
+const right=left+484
+const zero=104
+const lower=207
+dash(left,lower,597,lower,muted,1,0.65)
+dash(right,zero,right,243,muted,1,0.65)
+for(let i=0;i<16;i++){
+if(i<subdivision){
+const x=left+i*width
+box(x,zero,width,lower-zero,blue,0.16)
+line(x,zero,x,lower,blue,1,0.65)
+line(x,lower,x+width,lower,blue,2)
+}
+}
+line(right,zero,right,lower,blue,1,0.65)
+arrow(52,zero,605,zero,muted,2)
+arrow(left,238,left,51,muted,2)
+line(left,247,right,247,gold,2)
+line(left,240,left,254,gold,2)
+line(right,240,right,254,gold,2)
+mark(79,32,"νᵢ",ink)
+mark(50,124,"0",muted)
+mark(48,207,"−1",blue)
+mark(604,78,"ξ′",ink)
+mark(321,271,"ξ",ink)
+meter("单片进度",1000*xi/subdivision,2,"mmol",gold)
+meter("酸总变化",-xi,3,"mol",blue)

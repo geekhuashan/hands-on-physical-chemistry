@@ -1,0 +1,32 @@
+化学势差减半，落点在哪？
+减小化学势差
+金点沿蓝色平衡线向左下移动，纵轴是B减A的电子化学势差，横轴是内电位差。滑到中点时，化学势差减半，内电位差从约10.0降到5.0毫伏。滑到底时，两者都为零。
+===画面===
+const charge = 96485
+const maxGap = 965
+const gap = maxGap*(1-t)
+const voltage = gap/charge
+const maxVoltage = maxGap/charge
+const x = 111+434*voltage/maxVoltage
+const y = 237-165*gap/maxGap
+dash(111,72,545,72,faint,1.5)
+dash(111,154.5,545,154.5,faint,1.5)
+dash(328,72,328,237,faint,1.5)
+dash(545,72,545,237,faint,1.5)
+arrow(111,237,599,237,muted,2)
+arrow(111,237,111,39,muted,2)
+line(111,237,545,72,blue,3)
+line(328,233,328,241,muted,2)
+line(545,233,545,241,muted,2)
+dot(111,237,3,muted)
+dot(328,154.5,4,blue)
+dot(545,72,4,blue)
+dash(111,y,x,y,gold,2)
+dash(x,y,x,237,gold,2)
+ring(x,y,9,gold,3)
+dot(x,y,4,gold)
+mark(53,54,"Δμₑ",ink)
+mark(586,267,"Δφ",ink)
+mark(94,260,"0",muted)
+meter("化学势差",gap,0,"J/mol",gold)
+meter("内电位差",voltage*1000,1,"mV",blue)

@@ -1,0 +1,31 @@
+相加怎么变成相乘？
+拉开状态能差
+每粒各有三个状态，行高和列宽分别与两粒的状态权重成正比，每格面积表示两项权重的乘积。拉大能差时，左上格不变，其余八格缩小。整张正方形的两条边都表示单粒权重合计q，所以总面积表示q²。
+===画面===
+const x=lerp(0.5,2,t);
+const w=exp(-x);
+const v=exp(-2*x);
+const q=1+w+v;
+const u=96;
+const left=320-u*q/2;
+const top=150-u*q/2;
+box(left,top,u,u,blue,0.24);
+box(left+u,top,u*w,u,aqua,0.28);
+box(left+u+u*w,top,u*v,u,violet,0.28);
+box(left,top+u,u,u*w,aqua,0.28);
+box(left+u,top+u,u*w,u*w,gold,0.65);
+box(left+u+u*w,top+u,u*v,u*w,aqua,0.28);
+box(left,top+u+u*w,u,u*v,violet,0.28);
+box(left+u,top+u+u*w,u*w,u*v,aqua,0.28);
+box(left+u+u*w,top+u+u*w,u*v,u*v,violet,0.4);
+frame(left,top,u*q,u*q,ink,2);
+line(left+u,top,left+u,top+u*q,muted,1);
+line(left+u+u*w,top,left+u+u*w,top+u*q,muted,1);
+line(left,top+u,left+u*q,top+u,muted,1);
+line(left,top+u+u*w,left+u*q,top+u+u*w,muted,1);
+line(left,top-13,left+u*q,top-13,blue,2);
+line(left-19,top,left-19,top+u*q,aqua,2);
+mark(320,top-29,"q",blue);
+mark(left-39,150,"q",aqua);
+meter("单粒合计",q,2,"",blue);
+meter("两粒合计",q*q,2,"",gold);

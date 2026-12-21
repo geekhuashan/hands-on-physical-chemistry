@@ -1,0 +1,34 @@
+往左半格，电压为什么反升？
+降低酸碱度
+青绿斜线固定。琥珀点从 pH 4.00 往左到 3.50，横向变化是 −0.50。式子里 pH 前的系数也是负的，两负相乘，琥珀竖箭头就向上。半格升约 29.6 毫伏，走满一格就升约 59.2 毫伏。
+===画面===
+const slope = 8.314*298.15*log(10)/96485
+const p = 4-t
+const rise = slope*(4-p)
+const x = 523-360*t
+const y = 222-2350*rise
+const yEnd = 222-2350*slope
+const yHalf = 222-2350*slope/2
+arrow(87,251,572,251,muted,2)
+arrow(87,251,87,37,muted,2)
+mark(595,251,"pH",ink)
+mark(57,44,"E",ink)
+dash(87,222,523,222,muted,1)
+dash(87,yHalf,343,yHalf,faint,1)
+dash(87,yEnd,163,yEnd,faint,1)
+dash(163,yEnd,163,251,faint,1)
+dash(343,yHalf,343,251,faint,1)
+dash(523,222,523,251,faint,1)
+line(163,yEnd,523,222,aqua,3)
+dot(163,yEnd,4,aqua)
+dot(343,yHalf,4,aqua)
+ring(523,222,6,blue,2)
+if(t>0.04){
+arrow(523,222,x,222,red,2)
+arrow(x,222,x,y,gold,3)
+}
+dash(87,y,x,y,gold,1,0.60)
+dash(x,222,x,251,gold,1,0.60)
+dot(x,y,5,gold)
+meter("酸碱度",p,2,"",blue)
+meter("电压升幅",1000*rise,1,"mV",gold)

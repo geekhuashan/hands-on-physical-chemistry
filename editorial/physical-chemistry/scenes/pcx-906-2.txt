@@ -1,0 +1,26 @@
+光子要付哪一截？
+调整转动常数
+示意中断轴略去两态之间的大段空白。金箭头从蓝色下态T到紫色上态T，只跨两档之间那一截。B从2减到1时，上态少6，下态也少2，所以箭头所指的吸收波数从2108降到2104。
+===画面===
+const B=2-t
+const lower=254-7*2*B
+const upper=145-7*6*B
+arrow(90,269,90,30,muted,2)
+mark(63,39,"T",ink)
+box(81,174,18,19,faint,1)
+line(81,183,99,175,muted,2)
+line(81,191,99,183,muted,2)
+dash(91,145,348,145,muted,1)
+dash(91,254,348,254,muted,1)
+box(173,upper,125,145-upper,violet,0.18,3)
+box(173,lower,125,254-lower,blue,0.18,3)
+line(139,upper,350,upper,violet,4)
+line(139,lower,350,lower,blue,4)
+mark(232,upper-20,"J′",violet)
+mark(232,lower-20,"J",blue)
+dash(353,upper,488,upper,violet,1)
+dash(353,lower,488,lower,blue,1)
+arrow(480,lower-3,480,upper+3,gold,4)
+mark(526,(upper+lower)/2,"ν̃",ink)
+meter("转动常数",B,1,"cm⁻¹",blue)
+meter("吸收波数",2100+4*B,1,"cm⁻¹",gold)

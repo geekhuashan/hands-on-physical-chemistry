@@ -1,0 +1,33 @@
+来回都在动，怎么还平衡？
+加快双向交换
+示意用两条通道放大同一条边，蓝色粒子从A到B，紫色粒子返回。固定平衡浓度为1和2微摩尔每升，让kAB从2增至4、kBA从1增至2每秒。两向通量便一起从2升到4，来回等量，所以两边同除后仍得到浓度比2。
+===画面===
+const speed=1+t;
+const flux=2*speed;
+const phase=2*t+t*t;
+line(175,105,465,105,faint,18);
+line(175,195,465,195,faint,18);
+frame(65,65,110,170,blue,3,1,15);
+frame(465,65,110,170,violet,3,1,15);
+line(175,90,465,90,muted,2);
+line(175,120,465,120,muted,2);
+line(175,180,465,180,muted,2);
+line(175,210,465,210,muted,2);
+arrow(270,76,370,76,blue,flux);
+arrow(370,224,270,224,violet,flux);
+for(let i=0;i<4;i++){
+const p=(i/4+phase)-floor(i/4+phase);
+dot(190+260*p,105,6,blue);
+dot(450-260*p,195,6,violet);
+}
+for(let i=0;i<6;i++){
+const px=91+27*(i-floor(i/2)*2);
+const py=100+42*floor(i/2);
+dot(px,py,5,blue,0.8);
+dot(px+400,py-9,5,violet,0.8);
+dot(px+400,py+9,5,violet,0.8);
+}
+mark(120,40,"A",blue);
+mark(520,40,"B",violet);
+meter("正向通量",flux,2,"μmol/(L·s)",blue)
+meter("逆向通量",flux,2,"μmol/(L·s)",violet)

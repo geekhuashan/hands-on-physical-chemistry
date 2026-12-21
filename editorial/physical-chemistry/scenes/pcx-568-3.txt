@@ -1,0 +1,30 @@
+放热时升温，K为何变小？
+升高温度
+示意取标准反应焓恒为−40 kJ/mol，300 K时K假设为2。金点随T向右走，红箭头沿切线斜向下。RT²为正，反应焓为负，ln K的斜率就为负。升到330 K时，K降到约0.47。
+===画面===
+const R=8.314
+const H=-40000
+const T=300+30*t
+const lnK=log(2)+H/R*(1/300-1/T)
+const xpos=194+8*(T-300)
+const ypos=119-79*lnK
+const slope=H/(R*T*T)
+arrow(78,248,578,248,muted,2)
+arrow(78,248,78,35,muted,2)
+dash(78,119,559,119,faint,2)
+dash(194,119-79*log(2),194,248,muted,1)
+dash(xpos,ypos,xpos,248,gold,1)
+dash(78,ypos,xpos,ypos,gold,1)
+mark(591,248,"T",ink)
+mark(41,41,"lnK",ink)
+mark(58,119,"0",muted)
+for(let i=0;i<48;i++){
+const a=295+i
+const b=a+1
+line(194+8*(a-300),119-79*(log(2)+H/R*(1/300-1/a)),194+8*(b-300),119-79*(log(2)+H/R*(1/300-1/b)),blue,3)
+}
+dot(194,119-79*log(2),4,blue)
+arrow(xpos-56,ypos+79*slope*7,xpos+72,ypos-79*slope*9,red,3)
+ring(xpos,ypos,7,gold,3)
+meter("温度",T,1,"K",gold)
+meter("平衡常数",exp(lnK),2,"1",blue)

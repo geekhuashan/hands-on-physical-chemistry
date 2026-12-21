@@ -1,0 +1,33 @@
+表面缺料，远处基准会动吗？
+加重表面缺料
+示意图里，右侧取样框的蓝点一直一样密，对应固定的 aᵦ，灰线标出它的平衡电势。两处的 φ° 与 RT/(2F) 相同。表面活度降至体相的一半时，左侧金线比灰线低约8.9毫伏。
+===画面===
+const ratio = 1 - 0.9 * t
+const ab = 0.01
+const delta = 12.85 * log(ratio)
+const y = 176 - 2.65 * delta
+box(103,55,458,88,aqua,0.13,8)
+box(77,51,27,96,gold,0.34,4)
+line(104,54,104,144,ink,3)
+line(84,60,84,138,gold,2,0.85)
+frame(119,63,79,72,blue,1,0.7,5)
+frame(466,63,79,72,blue,1,0.7,5)
+for(let i=0;i<32;i++){
+const col = i - 8 * floor(i / 8)
+const row = floor(i / 8)
+const near = clip(4 * ratio - row)
+dot(130 + 8 * col,72 + 17 * row,2.4,blue,near)
+dot(477 + 8 * col,72 + 17 * row,2.4,blue)
+}
+mark(157,40,"aₛ",ink)
+mark(505,40,"aᵦ",ink)
+dash(157,143,157,y,muted,1,0.55)
+dash(505,143,505,176,muted,1,0.55)
+dash(210,176,454,176,muted,1,0.65)
+line(454,176,553,176,muted,3)
+line(107,y,210,y,gold,4)
+if(delta < -1.5){
+arrow(235,176,235,y,red,2)
+}
+meter("体相活度",ab,2,"",blue)
+meter("表面减体相",delta,1,"mV",gold)

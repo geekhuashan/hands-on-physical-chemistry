@@ -1,0 +1,66 @@
+同一袋暖宝宝改写算式会多放热吗？
+原式每份2铁
+倍式每份4铁
+铁粉氧化|看空气沿蓝箭头进入透气袋，灰蓝铁粉逐列转成橙色氧化物，左边的耗铁量取正值，等于铁的净变化量取反。|\Delta n_{\mathrm{Fe}}=\nu_{\mathrm{Fe}}\xi
+重数份数|把已耗铁量除以每份铁的消耗量，沿横轴读反应进度，同量铁用翻倍写法只走一半宽。|\xi=\Delta n_{\mathrm{Fe}}/\nu_{\mathrm{Fe}}
+面积算热|金色面积由进度乘每摩尔放热量得到，切换写法会改变矩形宽高，到终点读数相同。|Q=-\Delta H^\circ=\xi|\Delta_r H_m^\circ|
+假设袋中5.585克铁在25℃、1巴的标准态模型中完全变成三氧化二铁，颗粒为示意，终点放热41.21千焦。
+透气暖宝宝
+放热面积图
+推进铁氧化
+===画面===
+const u=ease(t,0,0.94), scale=1+k, iron=0.100*u, extent=iron/(2*scale), molarHeat=824.2*scale, heat=extent*molarHeat;
+const x0=387, y0=247, fullWidth=202/scale, height=84*molarHeat/824.2, liveWidth=fullWidth*u, topY=y0-height;
+const otherWidth=202/(2-k), otherY=y0-84*(2-k);
+const front=77+161*u;
+box(48,100,223,127,blue,0.12,22);
+frame(48,100,223,127,ink,2,0.86,22);
+frame(56,108,207,111,muted,1,0.77,16);
+box(65,139,189,64,faint,0.29,13);
+line(65,130,254,130,muted,1,0.72);
+line(65,210,254,210,muted,1,0.6);
+for(let i=0;i<15;i++){
+const poreX=75+i*12;
+dot(poreX,117,1.6,blue,0.78);
+line(poreX-2,214,poreX+2,214,muted,1,0.64);
+}
+for(let i=0;i<5;i++){
+const airX=79+i*40;
+arrow(airX,64,airX,108,blue,1.5,0.54);
+const phase=5*u+i*0.21-floor(5*u+i*0.21);
+const airY=63+42*phase;
+dot(airX-4,airY,2.4,blue,0.83);
+dot(airX+4,airY,2.4,blue,0.83);
+}
+for(let i=0;i<40;i++){
+const column=i%10, row=floor(i/10), px=77+18*column, py=148+14*row;
+const oxidized=clip(40*u-(4*column+row)), grain=3.6+0.9*oxidized;
+dot(px,py,3.6,muted,0.94-0.72*oxidized);
+dot(px,py,grain,gold,0.91*oxidized);
+dot(px-1,py-1,1.1,ink,0.52);
+}
+line(front,135,front,198,gold,1.4,0.8*4*u*(1-u));
+for(let i=0;i<4;i++){
+const hx=83+20*i+58*u;
+const intensity=clip(4*u)*(1-0.8*ease(t,0.84,0.98));
+arrow(hx,231,hx,254+12*intensity,red,1.7,0.72*intensity);
+}
+for(let i=1;i<5;i++){
+line(x0+50.5*i,71,x0+50.5*i,y0,faint,1,0.55);
+line(x0,y0-42*i,597,y0-42*i,faint,1,0.55);
+}
+box(x0,topY,max(0.001,liveWidth),height,gold,u>0?0.24:0);
+dash(x0,otherY,x0+otherWidth,otherY,violet,1.6,0.86);
+dash(x0+otherWidth,otherY,x0+otherWidth,y0,violet,1.6,0.86);
+dash(x0,topY,x0+fullWidth,topY,aqua,1.5,0.8);
+dash(x0+fullWidth,topY,x0+fullWidth,y0,aqua,1.5,0.8);
+arrow(x0,y0,607,y0,muted,1.7);
+arrow(x0,y0,x0,58,muted,1.7);
+mark(362,65,"qₘ",ink);
+mark(606,269,"ξ",ink);
+line(x0,topY,x0+liveWidth,topY,gold,2.5);
+line(x0+liveWidth,topY,x0+liveWidth,y0,gold,2.2,0.92);
+dot(x0+liveWidth,topY,4.8,gold);
+dot(x0+liveWidth,y0,3.3,gold);
+meter("耗铁量",iron,4,"mol",blue);
+meter("放热",heat,2,"kJ",gold);

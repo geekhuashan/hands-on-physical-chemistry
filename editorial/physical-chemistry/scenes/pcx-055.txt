@@ -1,0 +1,79 @@
+活塞解锁后，升温要多吸多少热？
+锁住活塞
+恒压抬升
+温水加热|拖动滑条让两种条件都从三百开尔文升温，沿虚线看活塞是否离开起点。|\Delta U=C_V\Delta T
+推开负载|右图青线跟踪内能增量，琥珀点若高过青线，竖直差就是气体抬升负载所做的功。|Q=\Delta U+W
+终点对账|拖到终点读累计吸热，锁定时沿青线读数，恒压时沿紫线读数，两者用同一温升比较。|Q_V=C_V\Delta T,\quad Q_p=C_p\Delta T
+假设一摩尔理想双原子气体缓慢升温且热容恒定，升高二十开尔文时恒压多吸收166.2焦耳，活塞位移放大四倍示意。
+温水活塞筒
+温升与吸热
+缓慢加热
+===画面===
+const u=ease(t,0,0.94), dT=20*u, cv=20.775, gasR=8.31, cp=cv+gasR;
+const energy=cv*dT, work=k*gasR*dT, heat=energy+work;
+const start=133, bottom=237, rise=4*(bottom-start)*k*dT/300, piston=start-rise;
+const x0=371, y0=247, sx=10.5, sy=0.314, px=x0+sx*dT, py=y0-sy*heat, uy=y0-sy*energy;
+frame(35,147,242,117,muted,2,0.85,14);
+box(37,169,238,93,blue,0.14,12);
+line(43,169,76,169,aqua,2,0.65);
+line(216,169,269,169,aqua,2,0.65);
+box(79,47,136,198,ink,0.09,9);
+frame(79,47,136,198,muted,2,0.94,9);
+box(87,53,120,184,faint,0.2,4);
+box(87,piston,120,bottom-piston,blue,0.29,4);
+box(87,piston,120,bottom-piston,gold,0.12*u,4);
+line(86,237,208,237,ink,3,0.7);
+for(let i=0;i<10;i++){
+const tickY=63+17*i;
+line(218,tickY,218+(i%2==0?9:5),tickY,muted,1,0.65);
+}
+for(let i=0;i<20;i++){
+const seedX=i-5*floor(i/5), seedY=floor(i/5), phase=1.71*i+t*(12+2*u);
+const gx=100+23*seedX+5*sin(phase), gy=piston+(bottom-piston)*(0.16+0.22*seedY+0.035*cos(phase*1.13));
+dot(gx,gy,2.6,aqua,0.87);
+}
+dash(88,start,207,start,ink,1,0.47);
+box(88,piston-8,118,8,ink,0.92,2);
+box(143,piston-39,8,31,muted,1,2);
+box(117,piston-53,60,14,violet,0.94,3);
+line(123,piston-49,171,piston-49,ink,1,0.54);
+if(k==0){
+frame(194,111,13,11,gold,2,1,3);
+box(191,118,19,12,gold,1,3);
+dot(201,124,1.5,muted);
+}else{
+dash(235,start,263,start,muted,1,0.65);
+if(rise>3){
+arrow(250,start,250,piston,gold,2,0.92);
+dash(216,piston,262,piston,gold,1,0.55);
+}
+}
+arrow(54,219,75,219,gold,2,0.3+0.65*u);
+arrow(253,219,221,219,gold,2,0.3+0.65*u);
+for(let i=1;i<6;i++){
+const gridY=y0-100*sy*i;
+line(x0,gridY,598,gridY,faint,1,0.33);
+}
+for(let i=1;i<5;i++){
+const gridX=x0+52.5*i;
+line(gridX,51,gridX,y0,faint,1,0.33);
+}
+arrow(x0,y0,608,y0,muted,1.5);
+arrow(x0,y0,x0,45,muted,1.5);
+mark(365,30,"Q",ink);
+mark(587,268,"ΔT",ink);
+dash(x0,y0,x0+20*sx,y0-20*sy*cp,violet,2,0.45);
+line(x0,y0,x0+20*sx,y0-20*sy*cv,aqua,2,0.4);
+line(x0,y0,px,uy,aqua,3,0.95);
+if(k==1){
+line(x0,y0,px,py,violet,3,0.98);
+line(px,uy,px,py,gold,2,0.9);
+dot(px,uy,3,aqua);
+}
+dash(x0,py,px,py,muted,1,0.68);
+dash(px,max(py,uy),px,y0,muted,1,0.68);
+dot(px,y0,2.5,gold);
+ring(px,py,7,gold,1,0.56);
+dot(px,py,4.3,gold);
+meter("气温",300+dT,1,"K",blue);
+meter("累计吸热",heat,1,"J",gold);

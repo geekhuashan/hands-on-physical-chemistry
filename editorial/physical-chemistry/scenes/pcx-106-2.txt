@@ -1,0 +1,30 @@
+活塞挪一格要补多少热？
+外移活塞
+金色薄片表示等宽的小步dV′，红箭头表示起点压强pᵢ。活塞越往外，压强越低，同宽一步补进的热越少。起点压强乘步长只给出近似值，读数按步内压强积分，等于气体做的功。
+===画面===
+const R = 8.314
+const T = 298
+const n = 0.20
+const V = R*T/100000
+const start = V*(0.20+0.79*t)
+const step = 0.01*V
+const p = n*R*T/start
+const piston = 80 + 480*start/V
+const slice = 480*step/V
+box(80,82,piston-80,119,blue,0.13)
+box(piston,82,slice,119,gold,0.65)
+line(80,80,560,80,ink,3)
+line(80,203,560,203,ink,3)
+line(80,80,80,203,ink,3)
+dash(piston+slice,83,piston+slice,200,gold,2)
+line(piston,83,piston,200,ink,4)
+line(piston,142,min(309+piston/2,590),142,muted,4)
+const force = 83*p/100000
+arrow(piston-force-9,111,piston-9,111,red,3)
+mark(piston-force/2-9,61,"pᵢ",red)
+line(piston+slice/2,207,piston+slice/2,222,gold,2)
+mark(piston+slice/2,244,"dV′",ink)
+arrow(99,252,99,207,aqua,3)
+mark(54,250,"δQ",aqua)
+meter("气体压强",p/1000,1,"kPa",blue)
+meter("步内吸热",n*R*T*log((start+step)/start),2,"J",aqua)

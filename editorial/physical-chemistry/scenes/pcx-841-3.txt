@@ -1,0 +1,35 @@
+为什么要乘J和J加一？
+切换转动量子数
+示意图把ℏ²当成一块蓝砖的面积。J从2切到3，蓝砖从两行三列变成三行四列，角动量平方从6ℏ²变成12ℏ²。每一级都用同一个2I去除砖块代表的总量，就得到对应的Eⱼ。
+===画面===
+const j=min(3,floor(4*t))
+const columns=j+1
+const tile=46
+const left=320-columns*tile/2
+const right=left+columns*tile
+const bottom=226
+const top=bottom-j*tile
+dash(192,bottom,448,bottom,muted,1)
+for(let row=0;row<3;row++){
+for(let col=0;col<4;col++){
+if(row<j&&col<columns){
+const x=left+col*tile
+const y=bottom-(row+1)*tile
+box(x+2,y+2,42,42,blue,0.85,4)
+line(x+8,y+9,x+34,y+9,aqua,2)
+}
+}
+}
+line(left,top-12,right,top-12,gold,2)
+line(left,top-17,left,top-7,gold,2)
+line(right,top-17,right,top-7,gold,2)
+mark(320,top-37,"J+1",gold)
+line(left-13,top,left-13,bottom,violet,2)
+line(left-18,top,left-8,top,violet,2)
+line(left-18,bottom,left-8,bottom,violet,2)
+mark(left-43,(top+bottom)/2,"J",violet)
+if(j==0){
+dot(320,bottom,5,blue)
+}
+meter("转动量子数",j,0,"1",violet)
+meter("平方系数",j*columns,0,"1",blue)

@@ -1,0 +1,33 @@
+指数缩短的是哪一段？
+缩短剩余差距
+示意尺上，紫点是λₛₛ，上排细线量出起初的差。到100秒时，金线只剩上排的约0.37倍，因为e⁻¹约等于0.37。它从紫点向左量，仍是负差。把这段带符号的差加到λₛₛ，就找到青点λ。
+===画面===
+const seconds=200*t
+const steady=0.6
+const initial=0.1
+const difference=(initial-steady)*exp(-0.01*seconds)
+const fraction=steady+difference
+const left=60
+const scale=520
+const startX=left+scale*initial
+const steadyX=left+scale*steady
+const currentX=left+scale*fraction
+line(left,181,580,181,muted,2)
+for(let i=0;i<11;i++){
+const x=left+scale*i/10
+line(x,175,x,189,muted,2)
+}
+dash(startX,94,startX,175,faint,2)
+dash(steadyX,103,steadyX,175,violet,2)
+line(startX,94,steadyX,94,blue,3)
+line(startX,86,startX,102,blue,2)
+line(steadyX,86,steadyX,102,blue,2)
+arrow(steadyX,151,currentX,151,gold,4)
+line(currentX,151,currentX,174,gold,2)
+dot(steadyX,181,7,violet)
+dot(currentX,181,6,aqua)
+mark(startX,64,"λ₀",blue)
+mark(steadyX,64,"λₛₛ",violet)
+mark(currentX,222,"λ",aqua)
+meter("搅拌时间",seconds,0,"s",blue)
+meter("剩余结构差",difference,3,"1",gold)

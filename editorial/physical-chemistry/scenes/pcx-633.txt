@@ -1,0 +1,70 @@
+上层粒子更多，穿过壶的光会变强吗？
+升至 300 K
+升至 600 K
+壶中试光|拖动滑条给水壶加热，沿青色光束从左往右看，比较进壶和出壶的亮度。|\Delta E=h\nu
+按态均分|右图蓝线是低层每态人数，紫线是高层每态人数，升温时两点靠近。|\frac{N_2/g_2}{N_1/g_1}=e^{-\Delta E/(k_BT)}
+光子得失|看右图同温两点的竖直间距，高层每态仍较少，所以受激吸收占优。|B_{21}N_2-B_{12}N_1\propto N_2/g_2-N_1/g_1
+假设七百个粒子只占据这两个热平衡能级，六百开尔文时高层每态约一百四十个，壶和光束亮度均为示意。
+水壶与试光
+每态粒子数
+逐渐加热
+===画面===
+const u=ease(t,0,0.92), endT=k===0?300:600, temp=lerp(240,endT,u), q=exp(-416/temp), low=700/(1+3*q), high=low*q, gap=low-high;
+const x0=389, x1=607, y0=248, scale=0.43, px=lerp(x0,x1,(temp-240)/360), py1=y0-scale*low, py2=y0-scale*high;
+const transmission=exp(-3*gap/400), heat=(temp-240)/360;
+box(0,0,640,300,faint);
+line(320,36,320,270,faint,1,0.45);
+oval(157,247,102,12,faint,0.40);
+arc(213,145,47,-1.48,1.48,muted,9,0.85);
+arc(213,145,47,-1.40,1.40,ink,1,0.45);
+line(91,133,66,102,muted,5);
+line(66,102,54,80,muted,5);
+line(54,80,81,80,ink,3);
+line(81,80,104,107,muted,4);
+box(91,89,132,146,blue,0.14,24);
+box(96,130,122,100,blue,0.33,17);
+oval(157,131,60,6,aqua,0.27);
+line(104,131,211,131,aqua,1,0.65);
+frame(91,89,132,146,ink,2,0.86,24);
+box(101,230,112,12,muted,0.78,5);
+line(115,233,199,233,gold,3,0.24+0.70*u);
+line(111,86,206,86,ink,3,0.78);
+box(141,68,35,14,muted,0.78,6);
+for(let j=0;j<5;j++){
+const tickY=144+14*j;
+line(204-4*(j%2),tickY,213,tickY,ink,1,0.46);
+}
+for(let j=0;j<3;j++){
+const phase=(u*2.2+j/3)%1, bx=116+28*j+5*sin(2*pi*phase), by=216-34*phase;
+arrow(bx,by+5,bx+3,by-5,aqua,1.5,(0.22+0.55*u)*sin(pi*phase));
+}
+line(28,158,283,158,faint,1,0.58);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, xa=28+255*a, xb=28+255*b, depth=clip(((xa+xb)/2-91)/132), amp=exp(-3*gap*depth/400);
+line(xa,158+5*sin(16*pi*a-10*pi*t),xb,158+5*sin(16*pi*b-10*pi*t),aqua,2.5,amp);
+}
+arrow(270,158,286,158,aqua,2,transmission);
+for(let j=0;j<4;j++){
+const gy=248-45*(j+1);
+line(x0,gy,x1,gy,faint,1,0.55);
+}
+arrow(x0,y0,616,y0,muted,1.5);
+arrow(x0,y0,x0,34,muted,1.5);
+mark(368,43,"N/g",muted);
+mark(610,270,"T",muted);
+for(let i=0;i<72;i++){
+const a=i/72, b=(i+1)/72, qa=exp(-416/(240+360*a)), qb=exp(-416/(240+360*b)), na=700/(1+3*qa), nb=700/(1+3*qb), xa=lerp(x0,x1,a), xb=lerp(x0,x1,b), alpha=xb<=px?0.92:0.26;
+line(xa,y0-scale*na,xb,y0-scale*nb,blue,2,alpha);
+line(xa,y0-scale*na*qa,xb,y0-scale*nb*qb,violet,2,alpha);
+}
+const startQ=exp(-416/240), startLow=700/(1+3*startQ);
+ring(x0,y0-scale*startLow,4,blue,1.5,0.8);
+ring(x0,y0-scale*startLow*startQ,4,violet,1.5,0.8);
+dash(px,py2,px,y0,muted,1,0.72);
+line(px,py1,px,py2,gold,2,0.80);
+dot(px,py1,5,blue);
+dot(px,py2,5,violet);
+ring(px,py1,6,gold,1,0.85);
+ring(px,py2,6,gold,1,0.85);
+meter("模型温度",temp,0,"K",blue);
+meter("每态差额",gap,0,"粒",gold);

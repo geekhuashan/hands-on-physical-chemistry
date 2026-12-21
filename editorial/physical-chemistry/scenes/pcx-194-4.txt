@@ -1,0 +1,33 @@
+份额倒过来，负号从哪来？
+换一颗红珠
+十槽里有两颗红珠时，左段占全盘的份额x_A是0.2，倒过来的N/N_A是5。下方在对数轴上标出两者，蓝箭头从ln 1向右走，红箭头向左走同样远，所以ln(1/x_A)等于−ln x_A。蓝珠的份额也这样算。
+===画面===
+const a=1+round(4*t)
+const f=a/10
+const d=-log(f)
+const split=70+50*a
+const left=320-99*d
+const right=320+99*d
+frame(70,47,500,60,ink,2,10)
+for(let i=0;i<10;i++){
+const x=95+50*i
+ring(x,77,19,muted,1)
+dot(x,77,13,i<a?red:blue)
+}
+line(split,46,split,108,gold,3)
+line(70,122,split,122,red,2)
+line(70,117,70,127,red,2)
+line(split,117,split,127,red,2)
+mark((70+split)/2,145,"x_A",red)
+dash(320,161,320,234,muted,1)
+arrow(66,219,581,219,muted,2)
+arrow(320,185,left,185,red,3)
+arrow(320,185,right,185,blue,3)
+dash(left,188,left,219,red,1)
+dash(right,188,right,219,blue,1)
+mark(left,244,"x_A",red)
+mark(right,244,"1/x",blue)
+mark(320,244,"1",ink)
+mark(586,244,"ln",muted)
+meter("红珠份额",f,1,"",red)
+meter("反向对数",d,2,"",blue)

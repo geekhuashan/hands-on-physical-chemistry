@@ -1,0 +1,30 @@
+弹簧存了能，总能量为何还降？
+拉到平衡伸长
+左边灰线是x为零时的转动能。沿切线估算，蓝箭头向下走的能量差随x成正比，金箭头向上补回的弹簧储能随x²增加。拖到近似平衡伸长时，金箭头只有蓝箭头的一半，总能量仍低于灰线。
+===画面===
+const a=1.054571817e-34
+const mu=1.66e-27
+const re=1e-10
+const kappa=500
+const f=a*a*110/(mu*re*re*re)
+const x=f/kappa*(0.42+0.58*t)
+const loss=f*x*1e21
+const gain=0.5*kappa*x*x*1e21
+const y0=75
+const y1=y0+149*loss
+const y2=y1-149*gain
+line(63,y0,208,y0,muted,3)
+dash(208,y0,570,y0,muted,1)
+mark(104,48,"E₀",muted)
+arrow(208,y0,208,y1,blue,4)
+line(208,y1,385,y1,blue,2)
+arrow(385,y1,385,y2,gold,4)
+line(385,y2,570,y2,ink,3)
+dash(570,y0,570,y2,red,2)
+line(563,y0,577,y0,red,2)
+line(563,y2,577,y2,red,2)
+mark(173,(y0+y1)/2,"−",blue)
+mark(416,(y1+y2)/2,"+",gold)
+mark(523,y2+29,"E",ink)
+meter("转动能变化",-loss,2,"zJ",blue)
+meter("弹簧储能",gain,2,"zJ",gold)

@@ -1,0 +1,37 @@
+两段平均等待怎么相加？
+加快第一步
+接缝左边的金纸带是 t̄₁，右边的蓝纸带是 t̄₂。第二段固定为十秒，第一步提速十倍后，金段从十秒缩到一秒。两段用同一把尺首尾接起来，紫色括线量的是整条纸带，正好从二十秒缩到十一秒。
+===画面===
+const rateFirst = 0.1*pow(10,t)
+const rateSecond = 0.1
+const first = 1/rateFirst
+const second = 1/rateSecond
+const total = first+second
+const seam = 320
+const left = seam-24*first
+const right = seam+24*second
+box(left,118,seam-left,55,gold,0.28)
+box(seam,118,right-seam,55,blue,0.18)
+line(left,118,seam,118,gold,2)
+line(left,173,seam,173,gold,2)
+line(left,118,left,173,gold,2)
+line(seam,118,right,118,blue,2)
+line(seam,173,right,173,blue,2)
+line(right,118,right,173,blue,2)
+line(seam,115,seam,176,ink,2)
+for(let i=1;i<20;i++){
+const x = right-24*i
+if(x>left){
+line(x,157,x,172,muted,1,0.8)
+}
+}
+dash((left+seam)/2,89,(left+seam)/2,109,gold,1)
+dash((seam+right)/2,89,(seam+right)/2,109,blue,1)
+line(left,187,left,208,violet,2)
+line(right,187,right,208,violet,2)
+line(left,208,right,208,violet,2)
+mark((left+seam)/2,68,"t̄₁",ink)
+mark((seam+right)/2,68,"t̄₂",ink)
+mark((left+right)/2,244,"t̄",violet)
+meter("第一段",first,2,"s",gold)
+meter("全程平均",total,2,"s",violet)

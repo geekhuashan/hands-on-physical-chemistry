@@ -1,0 +1,73 @@
+多加一点油，卸妆液哪一层会变厚？
+全瓶含油50%
+全瓶含油65%
+瓶里分层|从均匀配方出发，青色水多层逐渐长出，金色层随界面上移而变薄，两层合计的油量始终固定。|z=(1-f)x_\alpha+fx_\beta
+连线下降|右端蓝点沿曲线右移，层份额随之调整，让金点沿竖虚线下降，直到两端切线与连线同斜率。|g'(x_\alpha)=g'(x_\beta)=m
+算层份额|用青点到金点的横向距离除以两端点间距，就能读出瓶中富油层占总摩尔数的份额。|f=\frac{z-x_\alpha}{x_\beta-x_\alpha}
+同温同压下用等摩尔体积示意层高，滑动试算平衡组成，全瓶含油百分之五十时，自由能由每摩尔三百三十一焦耳降到二百五十焦耳。
+卸妆液瓶
+自由能曲线
+调高上层油比例
+===画面===
+const z=k===0?0.50:0.65, u=ease(t,0,0.92), a=0.20, b=lerp(z,0.80,u), f=(z-a)/(b-a);
+const gz=200+100*z+10000*pow((z-0.20)*(z-0.80),2);
+const ga=220, gb=200+100*b+10000*pow((b-0.20)*(b-0.80),2), gs=(1-f)*ga+f*gb;
+const xa=373+224*a, xb=373+224*b, xz=373+224*z;
+const ya=248-0.59*(ga-195), yb=248-0.59*(gb-195), yz=248-0.59*(gs-195), yh=248-0.59*(gz-195);
+const surface=81, bottom=248, seam=surface+(bottom-surface)*f;
+box(68,246,170,13,faint,0.48,11);
+box(76,69,151,188,faint,0.62,18);
+box(85,surface,133,bottom-surface,gold,0.46,8);
+box(87,surface+4,7,seam-surface,gold,0.38,3);
+if(seam<bottom){
+box(85,seam,133,bottom-seam,aqua,0.56,7);
+box(87,seam+1,7,bottom-seam,aqua,0.35,3);
+line(88,seam,215,seam,ink,2,0.84);
+arrow(244,seam+24,244,seam+3,aqua,2,0.85);
+}
+line(91,surface,213,surface,gold,2,0.9);
+frame(76,69,151,188,muted,2,1,18);
+line(101,79,101,242,ink,2,0.23);
+line(209,89,209,239,ink,1,0.18);
+box(112,48,79,23,faint,0.95,5);
+box(105,31,93,27,blue,0.49,6);
+frame(105,31,93,27,muted,2,1,6);
+for(let i=0;i<9;i++){
+line(114+9*i,38,114+9*i,51,muted,1,0.69);
+}
+for(let i=0;i<9;i++){
+const yy=84+20*i;
+line(225,yy,233+(i%2===0?6:0),yy,muted,1,0.69);
+}
+for(let i=0;i<5;i++){
+const gy=53+44*i, gx=373+56*i;
+line(373,gy,597,gy,faint,1,0.57);
+line(gx,46,gx,249,faint,1,0.57);
+}
+arrow(373,249,607,249,muted,2);
+arrow(373,249,373,34,muted,2);
+mark(356,43,"g",ink);
+mark(606,268,"x",ink);
+dash(373,248-0.59*(200-195),597,248-0.59*(300-195),violet,1,0.66);
+for(let i=0;i<80;i++){
+const p=i/80, q=(i+1)/80;
+const gp=200+100*p+10000*pow((p-0.20)*(p-0.80),2), gq=200+100*q+10000*pow((q-0.20)*(q-0.80),2);
+line(373+224*p,248-0.59*(gp-195),373+224*q,248-0.59*(gq-195),blue,2,0.93);
+}
+dash(xa,ya,xa,249,aqua,1,0.62);
+dash(xb,yb,xb,249,blue,1,0.74);
+dash(xz,yh,xz,249,gold,1,0.64);
+line(xa,258,xb,258,muted,2,0.7);
+line(xa,258,xz,258,gold,3,0.94);
+dot(xa,258,2.5,aqua);
+dot(xb,258,2.5,blue);
+dot(xz,258,3,gold);
+line(xa,ya,xb,yb,aqua,2,0.88);
+const slope=100+20000*(b-0.20)*(b-0.80)*(2*b-1);
+line(xb-15,yb+0.59*slope*15/224,xb+15,yb-0.59*slope*15/224,violet,2,0.9);
+ring(xz,yh,6,muted,1.5);
+dot(xa,ya,4,aqua);
+dot(xb,yb,4,blue);
+dot(xz,yz,4.5,gold);
+meter("富油层",100*f,1,"%",gold);
+meter("自由能",gs,1,"J/mol",blue);

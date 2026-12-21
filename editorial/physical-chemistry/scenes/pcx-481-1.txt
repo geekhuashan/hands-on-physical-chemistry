@@ -1,0 +1,35 @@
+铁多接电流，氢少接多少？
+调大铁支路
+阴极下方的箭头表示电子流向，I表示总电流的大小。紫色段从左边多占一截，青色段就让出同样长的一截。铁支路从0.40安增到1.20安，析氢从1.60安降到0.80安，总和始终是2.00安。
+===画面===
+const iron = lerp(0.40,1.20,t)
+const hydrogen = 2.00-iron
+const split = 95+450*iron/2.00
+const fe = (95+split)/2
+const h = (split+545)/2
+frame(75,45,490,154,muted,2,0.65,12)
+box(77,88,486,102,blue,0.07)
+line(77,88,563,88,blue,2,0.45)
+box(95,186,450,27,muted,0.22,3)
+frame(95,186,450,27,muted,2,1,3)
+box(95,181,split-95,7,violet)
+box(split,181,545-split,7,aqua)
+line(split,164,split,212,ink,2)
+box(302,214,36,60,muted,0.22,4)
+arrow(320,267,320,220,ink,3)
+for(let i=0;i<5;i++){
+const f = (i+0.5)/5
+const x = lerp(95,split,f)
+const y = lerp(split,545,f)
+arrow(x,174,x,143,violet,2)
+arrow(y,174,y,143,aqua,2)
+}
+oval(fe-10,122,7,6,violet,0.55)
+oval(fe+10,115,6,5,violet,0.55)
+ring(h-12,121,7,aqua,2)
+ring(h+12,111,9,aqua,2)
+mark(fe,66,"Fe",violet)
+mark(h,66,"H₂",aqua)
+mark(355,252,"I",ink)
+meter("铁支路",iron,2,"A",violet)
+meter("析氢支路",hydrogen,2,"A",aqua)

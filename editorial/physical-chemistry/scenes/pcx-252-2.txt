@@ -1,0 +1,34 @@
+三个份额何时刚好装满？
+升高试算温度
+这里沿用后文的熔点与熔化焓，蓝、青、紫三段宽度分别代表甲、乙、丙的液相份额。虚线是总和为1的位置。升温时三段一起变宽，400开尔文时恰好填满，继续升温就越界，所以只有这个温度能让三者共用一池液体。
+===画面===
+const T=380+40*t;
+const q=2000*(1/T-1/500);
+const a=exp(-log(2)*q);
+const b=exp(-log(4)*q);
+const c=b;
+const S=a+b+c;
+const xa=65+420*a;
+const xb=xa+420*b;
+const xc=xb+420*c;
+frame(65,95,420,125,muted,2,1,6)
+box(65,97,420*a,121,blue,0.18,3)
+box(xa,97,420*b,121,aqua,0.20,3)
+box(xb,97,420*c,121,violet,0.18,3)
+for(let i=0;i<15;i++){
+const u=(i-5*floor(i/5)+0.5)/5;
+const v=floor(i/5);
+dot(65+420*a*u,119+v*37,5,blue)
+dot(xa+420*b*u,119+v*37,5,aqua)
+dot(xb+420*c*u,119+v*37,5,violet)
+}
+line(xa,97,xa,218,blue,2)
+line(xb,97,xb,218,aqua,2)
+line(xc,97,xc,218,gold,3)
+dash(485,62,485,244,muted,2)
+mark(65+210*a,70,"x甲",blue)
+mark(xa+210*b,70,"x乙",aqua)
+mark(xb+210*c,70,"x丙",violet)
+mark(485,267,"1",muted)
+meter("温度",T,0,"K",blue)
+meter("份额总和",S,3,"",gold)

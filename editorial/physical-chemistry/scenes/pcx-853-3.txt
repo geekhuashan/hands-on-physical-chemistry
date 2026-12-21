@@ -1,0 +1,28 @@
+负的方向分量怎么平方？
+缩短横轴投影
+示意取赤道上径向函数非零的一圈。红箭头朝左，表示 x/r 为负。把它的长度当作青色正方形的边，缩到一半时，长和宽都减半，面积只剩金框的 0.25，正好是密度占同半径峰值的比例。
+===画面===
+const q=-1+0.5*t
+const density=q*q
+const side=180*abs(q)
+const right=416
+const top=86
+const left=right-side
+const bottom=top+side
+const half=side/2
+box(left,top,side,side,aqua,0.23)
+box(left+half,top+half,half,half,aqua,0.2)
+line(left+half,top,left+half,bottom,aqua,1,0.65)
+line(left,top+half,right,top+half,aqua,1,0.65)
+frame(236,top,180,180,gold,2)
+frame(left,top,side,side,aqua,3)
+dash(left,62,left,top,muted,1)
+dash(right,62,right,top,muted,1)
+arrow(right,61,left,61,red,4)
+dot(right,61,4,ink)
+mark(466,60,"x/r",red)
+mark((left+right)/2,top+half-19,"ρ",ink)
+line(right+10,255,right+32,255,gold,2)
+mark(right+67,255,"ρₘ",gold)
+meter("方向分量",q,2,"1",red)
+meter("峰值占比",density,2,"1",aqua)

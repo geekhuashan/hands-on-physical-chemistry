@@ -1,0 +1,76 @@
+把台灯调亮，电子就能跳出铝罐吗？
+550 nm可见光
+250 nm紫外光
+照亮罐身|左侧灯束逐渐变亮，沿光线移动的亮点表示入射光子，先由波长算出单颗能量。|E_\gamma=hc/\lambda
+逐颗过槛|右侧短横线标出固定逸出功，彩色圆点标出单颗能量，加亮只让更多光子到达。|E_\gamma\geq W
+算清去向|右侧曲线随功率向右上延伸，光子数持续增加，能否逸出仍取决于圆点是否过槛。|\dot N=P/E_\gamma
+假设洁净铝处于真空且仅有单光子过程，逸出功为4.20 eV；550 nm光子约2.25 eV，图中光束与粒子均为示意。
+灯照铝罐
+光子数与门槛
+逐渐调亮灯
+===画面===
+const u=ease(t,0,0.9), wavelength=k===0?550:250, photon=6.626e-34*3e8/(wavelength*1e-9), ev=photon/1.602e-19;
+const power=0.2+0.8*u, rate=power/photon/1e18, hue=k===0?aqua:violet, phase=18*t;
+const gx=370, gy=252, px=gx+164*power, py=gy-65*rate, ey=244-34*ev, wy=244-34*4.2;
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+box(35,258,245,8,muted,0.5,4);
+line(58,252,83,252,muted,6);
+line(70,250,70,192,muted,7);
+line(70,192,96,133,muted,7);
+dot(70,192,6,ink);
+line(96,133,115,122,muted,5);
+oval(211,245,46,12,muted,0.65);
+box(165,104,92,138,muted,0.55,8);
+box(177,107,13,132,ink,0.12,5);
+box(235,108,12,132,ink,0.2,5);
+oval(211,104,46,12,ink,0.8);
+oval(211,104,37,7,muted);
+oval(211,241,46,11,muted,0.9);
+arc(211,104,19,0.1,3.04,ink,2);
+line(200,103,218,103,ink,3);
+for(let i=0;i<7;i++){
+const sy=125+i*4, ty=129+i*15;
+line(121,sy,166,ty,hue,1.5,0.12+0.65*u);
+}
+oval(166,176,4+3*u,44,ink,0.2+0.55*u);
+box(97,113,25,40,blue,0.95,6);
+oval(122,133,6,20,hue,0.7+0.3*u);
+for(let i=0;i<12;i++){
+const q=phase*(0.45+0.55*power)+i/12, f=q-floor(q), lane=i-4*floor(i/4), yy=143+lane*21;
+dot(127+36*f,133+(yy-133)*f,2.2,hue,0.25+0.75*u);
+}
+for(let i=0;i<4;i++){
+const yy=145+i*23, q=phase*0.6+i/4, f=q-floor(q);
+dot(192,yy,2.8,blue,0.8);
+if(k===1){
+dot(164-30*f,yy-23*f,2.8,gold,0.35+0.65*u);
+}
+}
+arrow(132,224,157,224,hue,2,0.5+0.5*u);
+line(365,252,544,252,muted,2);
+line(370,257,370,39,muted,2);
+mark(538,270,"P",ink);
+mark(367,28,"Ṅ",ink);
+for(let i=1;i<4;i++){
+line(371,252-i*60,534,252-i*60,faint,1,0.55);
+}
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, ya=252-65*a/photon/1e18, yb=252-65*b/photon/1e18;
+line(370+164*a,ya,370+164*b,yb,hue,2,0.25);
+if(b<=power){
+line(370+164*a,ya,370+164*b,yb,hue,3,1);
+}
+}
+dash(px,252,px,py,muted,1);
+dash(370,py,px,py,muted,1);
+dot(px,py,5,gold);
+line(568,244,568,49,muted,2);
+mark(568,32,"E",ink);
+line(553,wy,607,wy,gold,2);
+mark(602,wy-15,"W",gold);
+line(553,ey,586,ey,hue,3);
+dot(568,ey,5,hue);
+arrow(588,ey,588,wy,k===0?red:aqua,2);
+meter("入射功率",power,2,"W",hue);
+meter("光子率",rate,2,"10¹⁸/s",hue);

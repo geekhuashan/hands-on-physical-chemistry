@@ -1,0 +1,30 @@
+低估了多少该跟谁比？
+调大输入电阻
+整圈代表E，青色圆弧对应U，红色小扇区对应少掉的E−U。100千欧档时，红角占整圈的10/110，约9.09%。因为红段和整圈都按同一个I把电阻换成电压，相除时I就约掉了。
+===画面===
+const Rv=100*pow(100,t)
+const p=10/(10+Rv)
+const loss=1.5*p
+const a=-0.3
+const b=a+2*pi*p
+const m=(a+b)/2
+const cx=291
+const cy=150
+const radius=111
+oval(cx,cy,radius,radius,aqua,0.10)
+for(let i=0;i<40;i++){
+const h=a+(b-a)*i/39
+line(cx,cy,cx+radius*cos(h),cy+radius*sin(h),red,1,0.30)
+}
+arc(cx,cy,radius,b,a+2*pi,aqua,4)
+arc(cx,cy,radius,a,b,red,4)
+line(cx,cy,cx+radius*cos(a),cy+radius*sin(a),red,1,0.65)
+line(cx,cy,cx+radius*cos(b),cy+radius*sin(b),red,1,0.65)
+dot(cx,cy,3,ink)
+dot(cx+radius*cos(m),cy+radius*sin(m),3,red)
+line(cx+(radius+9)*cos(m),cy+(radius+9)*sin(m),472,cy+(radius+9)*sin(m),red,1)
+mark(513,cy+(radius+9)*sin(m),"E−U",red)
+mark(211,91,"U",aqua)
+mark(291,128,"E",ink)
+meter("少读电压",loss,4,"V",red)
+meter("低估比例",100*p,3,"%",red)

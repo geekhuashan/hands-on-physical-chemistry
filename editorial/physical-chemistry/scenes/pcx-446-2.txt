@@ -1,0 +1,31 @@
+铁活度翻倍，Q变几倍？
+提高铁活度
+把紫色方片的一条边看作一份铁活度。固定 pH 为 1.5，铁活度从百万分之一翻倍时，两条边都翻倍，铺满四块原来的方片。这就是分子里的平方。分母保持原值，所以 Q 也从 0.001 变成 0.004。
+===画面===
+const f=1+t
+const a=0.000001*f
+const q=a*a/0.000000001
+const d=78*f
+const x=116
+const y=227
+oval(322,226,246,31,aqua,0.10)
+box(x,y-d,d,d,violet,0.22,0)
+box(x,y-78,78,78,violet,0.26,0)
+frame(x,y-d,d,d,violet,2)
+dash(x+78,y-d,x+78,y,violet,1,0.56)
+dash(x,y-78,x+d,y-78,violet,1,0.56)
+line(x,y+15,x+d,y+15,violet,2)
+line(x-15,y-d,x-15,y,violet,2)
+mark(86,y-d/2,"a",violet)
+mark(x+d/2,262,"a",violet)
+mark(x+d/2,y-d-20,"a²",violet)
+arrow(x+d+25,156,349,156,muted,2)
+oval(446,155,68,56,aqua,0.13)
+for(let i=0;i<6;i++){
+const angle=2*pi*i/6
+dot(446+45*cos(angle),155+33*sin(angle),6,blue)
+}
+mark(446,154,"H⁺",blue)
+mark(445,229,"Q",ink)
+meter("铁活度",a,7,"无量纲",violet)
+meter("反应商",q,4,"无量纲",gold)

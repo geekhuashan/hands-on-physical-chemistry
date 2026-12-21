@@ -1,0 +1,33 @@
+同一对态能过两道门吗？
+切换宇称乘积
+金色圆片写着p_fp_i。拖过中点，乘积从−1切到+1。红外还要乘偶极带来的−1，所以前半程上门打开。拉曼沿用乘积本身，后半程下门打开。开门只表示这条反演规则允许，峰强还得另算。
+===画面===
+const parity=t<0.5?-1:1
+const progress=t<0.5?2*t:2*t-1
+const lane=parity<0?83:217
+const x=94+403*progress
+const y=150+(lane-150)*clip((x-140)/136)
+line(75,150,140,150,muted,24,0.14)
+line(140,150,276,83,muted,24,0.14)
+line(140,150,276,217,muted,24,0.14)
+line(270,83,535,83,muted,24,0.14)
+line(270,217,535,217,muted,24,0.14)
+line(140,150,276,lane,blue,3)
+arrow(276,lane,535,lane,blue,3)
+line(394,52,394,67,ink,4)
+line(394,99,394,114,ink,4)
+line(394,186,394,201,ink,4)
+line(394,233,394,248,ink,4)
+if(parity<0){
+line(394,67,421,58,aqua,5)
+line(394,201,394,233,red,5)
+}else{
+line(394,67,394,99,red,5)
+line(394,233,421,242,aqua,5)
+}
+dot(x,y,20,gold)
+mark(x,y,parity<0?"−1":"+1",ink)
+mark(568,83,"IR",ink)
+mark(568,217,"R",ink)
+meter("红外系数",-parity,0,"",blue)
+meter("拉曼系数",parity,0,"",violet)

@@ -1,0 +1,29 @@
+铁没少耗，尺子怎么短了？
+放大每份
+上排灰片始终代表同一批耗掉的0.100摩尔铁。蓝尺按每份2摩尔折算，读出ξ为0.0500摩尔。紫尺把每份的耗铁量放大到k倍，走过的进度就是ξ除以k。拖到翻倍，紫尺正好缩到蓝尺的一半。
+===画面===
+const factor=1+t
+const original=0.05
+const revised=original/factor
+const lowerEnd=100+440/factor
+frame(87,48,466,60,muted,2,0.65,9)
+for(let i=0;i<16;i++){
+const x=105+28*i
+box(x-6,63,12,11,muted,0.74,2)
+box(x-6,82,12,11,muted,0.74,2)
+}
+mark(56,78,"Fe",ink)
+dash(100,112,100,252,muted,2,0.7)
+dash(540,112,540,252,muted,2,0.7)
+line(100,152,540,152,blue,4)
+line(100,140,100,164,blue,2)
+line(540,140,540,164,blue,2)
+line(100,220,540,220,faint,2)
+line(100,220,lowerEnd,220,violet,4)
+line(100,208,100,232,violet,2)
+line(lowerEnd,208,lowerEnd,232,violet,2)
+dash(lowerEnd,181,lowerEnd,203,violet,2,0.75)
+mark(60,152,"ξ",blue)
+mark(60,220,"ξ′",violet)
+meter("每份倍数",factor,2,"倍",blue)
+meter("新进度",revised,4,"mol",blue)

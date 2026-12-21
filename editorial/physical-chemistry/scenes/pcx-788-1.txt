@@ -1,0 +1,34 @@
+半道波挤短了，波数为啥变大？
+缩小球半径
+蓝色半波的两端，一端钉在球心，一端钉在球壁。金线是半径 a，右边的半圆表示这段路总共走过的相位 π。半径从 3.0 缩到 2.0 纳米，同样的 π 得在更短的路里走完，所以每米走过的相位 k₁ 变成原来的一倍半。
+===画面===
+const a = 3-t
+const r = 36*a
+const cx = 200
+const cy = 145
+const wall = cx+r
+oval(cx,cy,r,r,blue,0.07)
+oval(cx,cy,r*0.36,r,blue,0.07)
+ring(cx,cy,r,blue,2)
+dash(cx-r,cy,cx,cy,muted,1)
+dash(cx,cy,wall,cy,muted,1)
+for(let i=0;i<36;i++){
+const u = i/36
+const v = (i+1)/36
+line(cx+r*u,cy-0.57*r*sin(pi*u),cx+r*v,cy-0.57*r*sin(pi*v),blue,4)
+}
+dot(cx,cy,4,ink)
+dot(wall,cy,4,ink)
+dash(cx,cy+7,cx,cy+32,muted,1)
+dash(wall,cy+7,wall,cy+32,muted,1)
+line(cx,cy+27,wall,cy+27,gold,3)
+mark(cx+r/2,cy+47,"a",ink)
+dash(wall+10,cy,427,cy,muted,1)
+line(437,cy,567,cy,muted,1)
+arc(502,cy,65,pi,2*pi,violet,3)
+arrow(566,134,567,145,violet,3)
+dot(437,cy,4,violet)
+mark(502,58,"π",violet)
+mark(502,175,"k₁a",ink)
+meter("半径",a,1,"nm",gold)
+meter("波数",pi/(a*0.000000001),0,"m⁻¹",blue)

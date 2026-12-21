@@ -1,0 +1,32 @@
+升温后，远处的格子为何变深？
+升高温度
+这是速度空间的剖面示意。蓝框里的速率v固定在600米每秒。T从300升到330开尔文时，分母变大，a就变小，蓝框里的−av²更接近零，格子随之变深。青色等权重圈外移，表示同样的权重现在能延伸到更远处。
+===画面===
+const temperature=300+30*t
+const a=4.65e-26/(2*1.38e-23*temperature)
+const v=600
+const weight=exp(-a*v*v)
+const cx=290
+const cy=150
+const scale=0.16
+const radius=scale/sqrt(a)
+const sample=cx+scale*v
+oval(cx,cy,1.65*radius,1.65*radius,aqua,0.07)
+oval(cx,cy,1.3*radius,1.3*radius,aqua,0.09)
+oval(cx,cy,radius,radius,aqua,0.12)
+oval(cx,cy,0.65*radius,0.65*radius,aqua,0.16)
+ring(cx,cy,radius,aqua,2)
+ring(cx,cy,1.65*radius,aqua,1,0.45)
+dash(152,cy,442,cy,muted,1,0.55)
+dash(cx,28,cx,271,muted,1,0.55)
+box(cx-9,cy-9,18,18,blue,1)
+box(sample-9,cy-9,18,18,blue,weight)
+frame(sample-9,cy-9,18,18,blue,2)
+dash(cx,cy+12,cx,cy+29,muted,1)
+dash(sample,cy+12,sample,cy+29,muted,1)
+arrow(cx,cy+29,sample,cy+29,ink,1.7)
+mark(338,203,"v",ink)
+mark(463,150,"vₓ",muted)
+mark(314,40,"vᵧ",muted)
+meter("温度",temperature,0,"K",gold)
+meter("蓝格权重",weight,3,"1",blue)

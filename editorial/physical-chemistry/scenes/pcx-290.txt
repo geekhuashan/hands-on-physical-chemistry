@@ -1,0 +1,75 @@
+推到半格，筒里的产物会变多吗？
+两份变一份
+两份变两份
+推压活塞|沿筒壁刻度推入活塞，彩点总数暂时固定，同样多的气体挤进更短的一截筒身。|p_i'=\lambda p_i
+比较幂次|分压一起升高，右图金点随压缩右移，产物与反应物的压力幂次不同才会改变反应商。|Q'/Q=\lambda^{\Delta\nu}
+读出方向|从平衡出发，金点下沉对应负推动力，随后会多生成产物，若贴着初始水平线则组成不变。|\Delta_rG'=RT\ln(Q'/K)
+假设筒内是二百九十八开尔文的理想气体，彩点间距为示意，体积减半时主例推动力约为负一点七二千焦每摩尔。
+封口注射器
+反应商轨迹
+缓缓推入活塞
+===画面===
+const u=ease(t,0,0.94),v=1-0.5*u,lambda=1/v;
+const dn=k===0?-1:0,q=pow(lambda,dn),dg=8.314*298*log(q)/1000;
+const piston=64+192*v,pressure=(k===0?3:4)*lambda;
+const gx=390,gy=244,gw=208,gh=156,px=gx+gw*(lambda-1),py=gy-gh*q;
+box(0,0,640,300,faint);
+line(321,32,321,268,faint,1,0.6);
+box(49,89,216,124,blue,0.09,12);
+box(64,98,piston-64,106,blue,0.17+0.14*u,3);
+box(39,139,16,24,muted,0.6,4);
+box(29,145,14,12,blue,0.45,3);
+box(22,141,9,20,ink,0.85,3);
+frame(49,89,216,124,muted,2,0.9,12);
+line(64,99,64,203,muted,1,0.65);
+for(let i=0;i<9;i++){
+const tx=64+i*24,th=i%2===0?11:6;
+line(tx,216,tx,216+th,muted,1,0.7);
+}
+dash(160,98,160,204,muted,1,0.5);
+dash(256,94,256,208,ink,1,0.33);
+line(160,233,256,233,faint,1,0.85);
+dot(160,233,2,muted);
+dot(256,233,2,muted);
+dot(piston,233,4,gold);
+for(let i=0;i<24;i++){
+const row=floor(i/6),col=i%6;
+const fx=(col+0.5+0.13*sin(17*t+i*2.4))/6;
+const dy=3*sin(21*t+i*1.7);
+const cy=k===0?119+32*row+dy:112+26*row+dy;
+const shade=k===0?(row<2?blue:aqua):(row===0?blue:row===1?aqua:row===2?violet:red);
+if(k===1||row<3){
+dot(64+(piston-64)*fx,cy,5,shade,0.9);
+dot(63+(piston-64)*fx,cy-1,1.4,ink,0.55);
+}
+}
+box(piston,143,280-piston,16,muted,0.9,4);
+line(piston+5,147,276,147,ink,1,0.55);
+box(piston-5,94,10,114,ink,0.91,4);
+line(piston+2,100,piston+2,202,blue,2,0.72);
+box(277,128,10,46,ink,0.88,4);
+arrow(255,63,171,63,gold,2,0.78);
+dot(piston,63,4,gold);
+line(gx,gy,gx+gw+8,gy,muted,1.5);
+line(gx,gy,gx,56,muted,1.5);
+mark(368,52,"Q/K",ink);
+mark(607,263,"λ",ink);
+dash(gx,gy-gh,gx+gw,gy-gh,muted,1,0.5);
+dash(gx,gy-gh*0.5,gx+gw,gy-gh*0.5,faint,1,0.65);
+dash(gx+gw,gy,gx+gw,gy-gh,faint,1,0.65);
+for(let i=0;i<48;i++){
+const a=i/48,b=(i+1)/48,c=min(b,lambda-1);
+const ax=gx+gw*a,bx=gx+gw*b,cx=gx+gw*c;
+const ay=gy-gh*pow(1+a,dn),by=gy-gh*pow(1+b,dn),cy=gy-gh*pow(1+c,dn);
+line(ax,ay,bx,by,blue,2,0.48);
+if(c>a){
+line(ax,ay,cx,cy,aqua,3,0.95);
+}
+}
+dash(px,py,px,gy,gold,1,0.63);
+dash(gx,py,px,py,gold,1,0.53);
+ring(gx,gy-gh,5,ink,1.5,0.8);
+ring(px,py,9,gold,1,0.47);
+dot(px,py,5,gold);
+meter("总压",pressure,2,"bar",blue);
+meter("推动力",dg,2,"kJ/mol",gold);

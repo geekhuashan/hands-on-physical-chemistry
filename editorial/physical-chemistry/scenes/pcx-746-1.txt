@@ -1,0 +1,33 @@
+球面翻大，浓度坡度怎么变？
+向外移球壳
+紫点是来粒的球心，两球刚好相切时，金线R等于两段半径a。蓝壳移到两倍R时，球面面积变成四倍。同样多的粒子每秒穿过两层球面，所以青绿短线所示的浓度坡度只剩四分之一。
+===画面===
+const cx=310
+const cy=150
+const capture=56
+const scale=1+t
+const shell=capture*scale
+const slope=1/(scale*scale)
+ring(cx,cy,capture,muted,2,0.65)
+ring(cx,cy,shell,blue,2.5)
+for(let i=0;i<12;i++){
+const angle=2*pi*i/12
+if(i>0){
+const ux=cos(angle)
+const uy=sin(angle)
+line(cx+(shell-11*slope)*ux,cy+(shell-11*slope)*uy,cx+(shell+11*slope)*ux,cy+(shell+11*slope)*uy,aqua,3)
+}
+}
+dot(cx,cy,28,blue,0.22)
+ring(cx,cy,28,blue,2)
+dot(cx+capture,cy,28,violet,0.22)
+ring(cx+capture,cy,28,violet,2)
+line(cx,cy,cx+capture,cy,gold,3)
+line(cx+capture,cy,cx+capture+28,cy,violet,2)
+dot(cx,cy,4,ink)
+dot(cx+28,cy,3,gold)
+dot(cx+capture,cy,4,violet)
+mark(cx+28,cy-38,"R",ink)
+mark(cx+77,cy+40,"a",violet)
+meter("球壳半径",200*scale,0,"nm",blue)
+meter("相对坡度",100*slope,0,"%",aqua)

@@ -1,0 +1,33 @@
+指数反号后曲线上去哪？
+增大离子强度
+横轴是指数 x，纵轴 y 读 10 的 x 次方。I 为 0.001 时，金点约在 1.077，紫点约在 0.929。I 升到 0.004，指数只翻一倍，两点沿同一条曲线向左右分开，变成 1.160 和 0.862。
+===画面===
+const I=lerp(0.001,0.004,t)
+const e=2*0.509*sqrt(I)
+const p=pow(10,e)
+const m=pow(10,-e)
+const xp=320+3400*e
+const xm=320-3400*e
+const yp=148-620*(p-1)
+const ym=148-620*(m-1)
+arrow(73,244,575,244,muted,2)
+arrow(73,244,73,35,muted,2)
+dash(73,148,575,148,faint,2)
+dash(320,48,320,244,faint,2)
+for(let i=0;i<40;i++){
+const a=-0.07+0.14*i/40
+const b=-0.07+0.14*(i+1)/40
+line(320+3400*a,148-620*(pow(10,a)-1),320+3400*b,148-620*(pow(10,b)-1),blue,3)
+}
+dash(xp,yp,xp,244,gold,2,0.7)
+dash(xm,ym,xm,244,violet,2,0.7)
+dot(xp,yp,7,gold)
+dot(xm,ym,7,violet)
+dot(320,148,4,ink)
+mark(572,265,"x",muted)
+mark(49,43,"y",muted)
+mark(320,266,"0",muted)
+mark(51,148,"1",muted)
+mark(xp-20,yp-17,"+",gold)
+meter("同号速率比",p,3,"1",gold)
+meter("异号速率比",m,3,"1",violet)

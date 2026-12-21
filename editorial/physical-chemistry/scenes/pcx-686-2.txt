@@ -1,0 +1,35 @@
+细一半，流量为何只剩一成不到？
+收窄圆管
+假设压差和已湿长度x固定。蓝箭头是各层速度，贴壁为零，轴心最快。半径r从20缩到10微米，轴心速度只剩四分之一，整组速度也按这个比例缩小。再乘只剩四分之一的过水面积，Q便只剩十六分之一。
+===画面===
+const r = 20 - 10*t
+const radius = 4.8*r
+const radiusM = r/1000000
+const peak = 7200*radiusM*radiusM/(4*0.001*0.02)
+const flow = pi*radiusM*radiusM*peak/2
+const top = 150-radius
+const bottom = 150+radius
+box(128,top,383,2*radius,aqua,0.12)
+oval(128,150,radius*0.28,radius,aqua,0.19)
+oval(511,150,radius*0.28,radius,aqua,0.19)
+line(128,top,511,top,ink,2)
+line(128,bottom,511,bottom,ink,2)
+dash(128,150,511,150,muted,1)
+for(let i=0;i<17;i++){
+const fraction = (i-8)/8
+const y = 150+fraction*radius
+const length = 250*(peak/0.036)*(1-fraction*fraction)
+if (i>0 && i<16){
+arrow(207,y,207+length,y,blue,2)
+} else {
+dot(207,y,3,blue)
+}
+}
+arrow(548,150,548,top,gold,2)
+mark(574,150-radius/2,"r",gold)
+dash(128,262,511,262,muted,1)
+line(128,255,128,269,muted,2)
+line(511,255,511,269,muted,2)
+mark(320,280,"x",ink)
+meter("轴心速度",peak*1000,0,"mm/s",blue)
+meter("体积流量",flow*1000000000000,2,"nL/s",aqua)

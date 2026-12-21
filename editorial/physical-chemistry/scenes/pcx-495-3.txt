@@ -1,0 +1,36 @@
+再降一次为何少降些？
+增加负移量
+金点沿曲线走，横向是ΔU，纵向是jₐ。按正文数值，负移50毫伏时，0.20降到约0.074安培每平方米，再负移50毫伏降到约0.027。两步都乘约0.368，第二步乘的是较小的余量，所以金点下降的距离也更短。
+===画面===
+const u=0.100*t;
+const ratio=exp(-u/0.050);
+const current=0.20*ratio;
+const px=90+450*t;
+const py=245-950*current;
+line(90,245,575,245,muted,2);
+line(90,245,90,35,muted,2);
+mark(585,270,"ΔU",ink);
+mark(56,39,"jₐ",ink);
+dash(90,55,540,55,faint,1);
+dash(315,55,315,245,muted,1);
+dash(540,55,540,245,muted,1);
+for(let i=0;i<60;i++){
+const a=0.100*i/60;
+const b=0.100*(i+1)/60;
+line(90+4500*a,245-190*exp(-a/0.050),90+4500*b,245-190*exp(-b/0.050),blue,3);
+}
+const middle=245-190*exp(-1);
+const end=245-190*exp(-2);
+dot(90,55,5,blue);
+dot(315,middle,5,blue);
+dot(540,end,5,blue);
+dash(105,55,280,55,muted,1);
+arrow(270,55,270,middle,red,3);
+dash(325,middle,500,middle,muted,1);
+arrow(490,middle,490,end,red,3);
+dash(px,py,px,245,gold,1);
+dash(90,py,px,py,gold,1);
+dot(px,py,7,gold);
+mark(56,py+20,"jₐ",gold);
+meter("电流密度",current,3,"A/m²",gold);
+meter("剩余比例",100*ratio,1,"%",blue);

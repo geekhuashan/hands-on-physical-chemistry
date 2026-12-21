@@ -1,0 +1,32 @@
+为什么要开方才对得上？
+拉宽活度矩形
+食盐每份有两个离子。蓝色长方形用a₊和a₋作两边，面积就是活度乘积。当两边是0.04和0.01时，右边同面积的正方形边长是0.02。开方就是从面积找这条边，它便是a±。
+===画面===
+const plus=0.01+0.03*t
+const minus=0.01
+const product=plus*minus
+const mean=sqrt(product)
+const scale=7800
+const w=scale*plus
+const h=scale*minus
+const s=scale*mean
+const x=70
+const z=448
+const base=222
+box(x,base-h,w,h,blue,0.18)
+frame(x,base-h,w,h,blue,2)
+box(z,base-s,s,s,aqua,0.2)
+frame(z,base-s,s,s,aqua,2)
+for(let i=1;i<4;i++){
+line(x+w*i/4,base-h,x+w*i/4,base,blue,1,0.45)
+line(z+s*i/4,base-s,z+s*i/4,base,aqua,1,0.45)
+}
+dash(x,base-h-9,x+w,base-h-9,blue,1.5)
+dash(x-9,base-h,x-9,base,violet,1.5)
+dash(z,base-s-9,z+s,base-s-9,aqua,1.5)
+mark(x+w/2,base-h-29,"a₊",blue)
+mark(37,base-h/2,"a₋",violet)
+mark(z+s/2,base-s-29,"a±",aqua)
+arrow(x+w+12,base-38,z-12,base-38,gold,2)
+meter("活度乘积",product,6,"1",blue)
+meter("平均活度",mean,4,"1",aqua)

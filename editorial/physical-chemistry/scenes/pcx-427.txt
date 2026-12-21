@@ -1,0 +1,79 @@
+同样电量为何让灯收到不同能量？
+降到2.4伏
+降到1.8伏
+灯在放电|沿导线看电池给小灯供电，拖动时灯光随端电压变暗，两档都在送出相同电荷时结束。|\ U(q)=3-\alpha q
+窄条记账|右图金点沿电压线向右走，青色窄条逐格累积，当前金条的高度乘宽度就是这一小份电能。|\mathrm{d}W=U(q)\,\mathrm{d}q
+面积结账|走到同一终点，比较斜线上方红色缺口，缺口越大灯所得越少，两档末值分别为九百七十二与八百六十四焦耳。|W=3q_f-\frac{\alpha q_f^2}{2}
+假设端电压随电荷直线下降且忽略导线损耗，主例送出360库仑时得到972焦耳，灯光强弱仅为示意。
+电池与小灯
+电压下的面积
+逐渐放出电荷
+===画面===
+const u=ease(t,0,0.9), q=360*u, slope=k===0?1/600:1/300, voltage=3-slope*q, energy=3*q-slope*q*q/2;
+const gx=375, gy=240, gw=225, scale=50, px=gx+gw*u, py=gy-scale*voltage;
+box(20,18,274,264,ink,0.025,16);
+box(348,18,272,264,ink,0.025,16);
+oval(230,244,47,13,gold,0.06+0.09*voltage/3);
+line(80,75,230,75,muted,4);
+line(80,75,80,136,muted,4);
+line(230,75,230,108,muted,4);
+line(230,162,230,225,muted,4);
+line(80,225,230,225,muted,4);
+line(80,194,80,225,muted,4);
+box(58,140,44,50,blue,0.18,7);
+frame(58,140,44,50,blue,3,1,7);
+box(70,134,20,7,ink,0.85,2);
+box(70,190,20,6,muted,1,2);
+line(70,153,90,153,ink,2);
+line(80,146,80,160,ink,2);
+line(70,178,90,178,muted,2);
+box(64,165,32*u,5,aqua,0.8,2);
+dot(230,135,37,gold,0.035+0.06*voltage/3);
+dot(230,135,29,gold,0.08+0.18*voltage/3);
+ring(230,135,25,ink,2,0.8);
+line(218,155,221,169,muted,3);
+line(242,155,239,169,muted,3);
+box(220,164,20,12,muted,0.9,3);
+line(220,168,240,168,ink,1,0.6);
+line(224,148,222,133,gold,2);
+line(222,133,228,138,gold,2);
+line(228,138,234,131,gold,2);
+line(234,131,238,148,gold,2);
+arrow(121,63,170,63,aqua,2,0.8);
+arrow(252,182,252,210,aqua,2,0.8);
+for(let i=0;i<8;i++){
+const phase=(i/8+u*2)-floor(i/8+u*2), travel=phase*600;
+const cx=travel<150?80+travel:travel<300?230:travel<450?230-(travel-300):80;
+const cy=travel<150?75:travel<300?75+travel-150:travel<450?225:225-(travel-450);
+dot(cx,cy,3,aqua,0.85);
+}
+for(let i=0;i<4;i++){
+const yy=gy-i*50;
+line(gx,yy,600,yy,faint,1,0.5);
+}
+frame(gx,90,gw,150,muted,1,0.45);
+for(let i=0;i<45;i++){
+const a=i/45, b=min((i+1)/45,u), width=gw*max(0,b-a), height=scale*(3-slope*360*(a+b)/2);
+if(width>0){
+box(gx+gw*a,gy-height,width,height,aqua,0.26);
+line(gx+gw*a,gy-height,gx+gw*a,gy,aqua,1,0.24);
+}
+const ra=i/45, rb=(i+1)/45, rh=scale*slope*360*(ra+rb)/2;
+box(gx+gw*ra,90,gw/45,rh,red,0.12);
+}
+line(gx,90,600,gy-scale*(3-slope*360),blue,3);
+dash(gx,90,600,90,muted,1,0.65);
+const slice=min(5,gw*u), sliceheight=scale*(3-slope*max(0,q-4));
+if(slice>0){
+box(px-slice,gy-sliceheight,slice,sliceheight,gold,0.65);
+}
+dash(px,py,px,gy,gold,1,0.8);
+dash(gx,py,px,py,gold,1,0.45);
+arrow(gx,gy,610,gy,muted,2);
+arrow(gx,gy,gx,51,muted,2);
+mark(608,263,"q",ink);
+mark(365,39,"U",ink);
+dot(gx,90,4,ink,0.8);
+dot(px,py,6,gold);
+meter("已送电荷",q,0,"C",aqua);
+meter("累计电能",energy,0,"J",gold);

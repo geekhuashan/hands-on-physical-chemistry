@@ -1,0 +1,34 @@
+指数里的这一从哪来？
+拉长占据区
+示意固定 gᵢ＝100，青段长度不动，蓝段 nᵢ 从 100 拉到 400。两段合起来除以蓝段，得到取指数后的比值，从 2 降到 1.25。减一就去掉整段蓝色，只剩 gᵢ/nᵢ，再取倒数就是每态占据。
+===画面===
+const n=lerp(100,400,t)
+const g=100
+const ratio=(n+g)/n
+const start=320-(n+g)/2
+const join=start+n
+const end=join+g
+box(start,113,n,56,blue,0.2)
+box(join,113,g,56,aqua,0.3)
+frame(start,113,n+g,56,ink,2)
+line(join,113,join,169,ink,2)
+for(let i=1;i<10;i++){
+const step=50*i
+if(step<n+g){
+line(start+step,155,start+step,169,muted,1,0.5)
+}
+}
+line(start,89,end,89,muted,2)
+line(start,83,start,95,muted,2)
+line(end,83,end,95,muted,2)
+mark(320,60,"nᵢ+gᵢ",ink)
+mark((start+join)/2,139,"nᵢ",blue)
+mark((join+end)/2,139,"gᵢ",ink)
+dash(start,176,start,206,blue,1)
+dash(join,176,join,206,blue,1)
+line(start,206,join,206,blue,2)
+line(start,200,start,212,blue,2)
+line(join,200,join,212,blue,2)
+mark((start+join)/2,235,"1",blue)
+meter("指数值",ratio,2,"无量纲",blue)
+meter("每态占据",n/g,2,"个",gold)

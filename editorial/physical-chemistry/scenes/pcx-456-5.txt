@@ -1,0 +1,30 @@
+两笔账为何能直接相加？
+升到二十毫伏
+蓝箭头是浓差项C，等于RT乘以活度比的自然对数，约为−5705焦每摩尔。右侧电位升高20毫伏时，钾离子的金箭头回升约1930焦每摩尔。两箭头共用刻度，合计约为−3775焦每摩尔。
+===画面===
+const mv=20*t
+const c=8.314*298*log(0.1)
+const e=96485*(mv/1000)
+const bottom=57-0.032*c
+const end=bottom-0.032*e
+const x=276
+const right=474
+dash(66,57,574,57,muted,2)
+dash(88,bottom,521,bottom,faint,2)
+line(110,57,x,57,blue,3)
+arrow(x,57,x,bottom,blue,4)
+line(x,bottom,right,bottom,blue,3)
+if(bottom-end>2){
+arrow(right,bottom,right,end,gold,min(5,(bottom-end)/3))
+}
+dot(110,57,5,ink)
+dot(x,bottom,5,blue)
+dot(right,end,6,gold)
+dash(right+8,end,543,end,red,1)
+arrow(543,57,543,end,red,3)
+mark(80,57,"0",muted)
+mark(221,147,"C",blue)
+mark(424,167,"FΔφ",ink)
+mark(577,112,"Δμ̃",red)
+meter("电位差",mv,1,"mV",gold)
+meter("自由能差",c+e,0,"J/mol",blue)

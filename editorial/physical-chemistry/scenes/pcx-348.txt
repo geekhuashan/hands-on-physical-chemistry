@@ -1,0 +1,73 @@
+铜铝都降十度，哪块放热多？
+各1 mol
+各63.5 g
+先数原子|看铜铝两块金属共用的液柱下降，再按质量除以摩尔质量算各有多少摩尔。|n=m/M
+振动存能|块面亮点示意原子振动，三个方向各有动能和势能两项，六项均分给出摩尔热容。|C_{V,m}=\frac{d(3nRT)}{n\,dT}=3R
+沿线读热|沿横轴向右拖大温降，跟着两点向上读累计放热，哪条线越陡，哪块每降一度放热越多。|Q=3nR\Delta T
+液柱示意两块金属从四十摄氏度同步冷却，假设定容、振动近似谐振且量子冻结可忽略，一摩尔降十度约放热二百四十九焦耳。
+冷却的铜铝块
+温降与放热
+让铜铝降温
+===画面===
+const u=ease(t,0,0.93), drop=10*u, temp=313.15-drop, al=k===0?1:63.5/27, slope=3*8.314, cuHeat=slope*drop, alHeat=al*cuHeat;
+const left=64, cuWidth=64, alWidth=k===0?90:212, top=79, lower=184, thick=46, depth=11;
+const fillY=60+166*u, phase=48*t, amp=3.7*sqrt(temp/313.15), fade=0.75*(1-ease(t,0.84,0.93));
+const x0=372, y0=250, span=222, scale=0.306, px=x0+span*u, cy=y0-cuHeat*scale, ay=y0-alHeat*scale;
+box(0,0,640,300,faint);
+line(321,24,321,275,faint,1,0.48);
+oval(129,132,64,8,faint,0.23);
+oval(left+alWidth/2+4,237,alWidth/2+6,8,faint,0.23);
+box(28,53,13,187,faint,0.28,6);
+frame(28,53,13,187,muted,1.5,0.9,6);
+box(32,fillY,5,235-fillY,gold,0.92,2);
+dot(34.5,239,9,muted);
+dot(34.5,239,7,gold);
+for(let j=0;j<6;j++){
+const tickY=60+33.2*j;
+line(44,tickY,j===0?52:49,tickY,muted,1,0.8);
+}
+for(let b=0;b<2;b++){
+const y=b===0?top:lower, w=b===0?cuWidth:alWidth, metal=b===0?"#a86c53":"#7599b8", edge=b===0?"#edac86":"#bdd8ef";
+box(left+depth,y-depth,w,thick,metal,0.34,5);
+line(left+3,y+2,left+depth+3,y-depth+2,edge,2,0.74);
+line(left+w-3,y+2,left+w+depth-3,y-depth+2,edge,2,0.74);
+line(left+w-3,y+thick-2,left+w+depth-3,y+thick-depth-2,edge,2,0.74);
+line(left+depth+3,y-depth+2,left+w+depth-3,y-depth+2,edge,2,0.74);
+box(left,y,w,thick,metal,1,4);
+frame(left,y,w,thick,edge,1.5,0.88,4);
+line(left+7,y+7,left+w-7,y+7,ink,1,0.25);
+for(let i=0;i<6;i++){
+const col=i%3, row=floor(i/3), cx=left+14+16*col, yy=y+18+14*row;
+dot(cx,yy,4.8,edge,0.26);
+dot(cx+amp*sin(phase+i*2.2+b),yy+amp*cos(phase*1.31+i*1.7+b),2.2,ink,0.88);
+}
+mark(left+23,y-27,b===0?"Cu":"Al",edge);
+for(let a=0;a<3;a++){
+const hx=left+13+a*18, travel=8*ease(t,0.03,0.9);
+arrow(hx,y+thick+6+travel,hx,y+thick+21+travel,gold,1.5,fade);
+}
+}
+for(let g=0;g<5;g++){
+const gx=x0+span*g/4, gy=y0-45.9*g;
+line(gx,55,gx,y0,faint,1,0.38);
+line(x0,gy,599,gy,faint,1,0.38);
+}
+arrow(x0,y0,607,y0,muted,1.6);
+arrow(x0,y0,x0,44,muted,1.6);
+mark(361,32,"Q",ink);
+mark(594,271,"ΔT",ink);
+line(x0,y0,x0+span,y0-10*slope*scale,blue,3,0.42);
+dash(x0,y0,x0+span,y0-10*al*slope*scale,aqua,2,0.63);
+dash(px,y0,px,ay,muted,1.2,0.9);
+dash(x0,ay,px,ay,aqua,1,0.55);
+if(k===1){
+dash(x0,cy,px,cy,blue,1,0.55);
+}
+line(x0,y0,px,cy,blue,4,0.94);
+dash(x0,y0,px,ay,aqua,2.5,1);
+ring(x0,y0,4,muted,1.3);
+dot(px,cy,4.2,blue);
+ring(px,ay,7,aqua,2);
+dot(px,ay,3.2,gold);
+meter("温降",drop,1,"K",gold);
+meter("铝放热",alHeat,0,"J",aqua);

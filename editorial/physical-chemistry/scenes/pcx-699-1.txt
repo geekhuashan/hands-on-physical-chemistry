@@ -1,0 +1,36 @@
+一份钙皂要收走几个离子？
+推进钙皂生长
+蓝圆示意自由钙，青绿椭圆示意自由皂根。每组含一份钙和两份皂根，三者全部进入右侧固相框后，读数才增加。拖到末端，固相共收进四份钙和八份皂根。溶解时按原比例归还。
+===画面===
+frame(395,65,190,185,muted,2,1,8)
+dash(370,45,370,255,faint,2)
+mark(85,42,"Ca",blue)
+mark(220,42,"R",aqua)
+mark(490,42,"s",ink)
+for(let i=0;i<4;i++){
+const p=ease(t,i/4,(i+1)/4);
+const sy=90+i*44;
+const dx=440+(i-2*floor(i/2))*90;
+const dy=115+floor(i/2)*90;
+const cx=lerp(95,dx,p);
+const cy=lerp(sy,dy,p);
+const rx=lerp(210,dx-22,p);
+const ry=lerp(sy-10,dy+24,p);
+const ux=lerp(270,dx+22,p);
+const uy=lerp(sy+10,dy+24,p);
+arrow(305,sy,345,sy,muted,2,0.4)
+dot(cx,cy,12,blue)
+oval(rx,ry,15,9,aqua)
+oval(ux,uy,15,9,aqua)
+ring(cx,cy,16,blue,1,0.25)
+}
+const nearEntry=200/208;
+const farEntry=316/435;
+const first=ease(t,0,0.25)>=nearEntry?1:0;
+const second=ease(t,0.25,0.5)>=farEntry?1:0;
+const third=ease(t,0.5,0.75)>=nearEntry?1:0;
+const fourth=ease(t,0.75,1)>=farEntry?1:0;
+const n=first+second+third+fourth;
+line(405,258,575,258,muted,2)
+meter("收进钙",n,0,"份",blue)
+meter("收进皂根",2*n,0,"份",aqua)

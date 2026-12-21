@@ -1,0 +1,36 @@
+滴重没变，张力比为何变大？
+调低校正比
+左边两盘各一克，蓝盘25滴，青盘40滴，青盘每滴仍是25毫克。f₂/f₁从1降到0.90，同样滴重就要除以更小的校正比。右边金箭头沿红段伸长，γ₂/γ₁从0.625升到约0.694。
+===画面===
+const correction=1-0.1*t
+const base=25/40
+const ratio=base/correction
+const foot=234
+const height=186
+const original=foot-height*base
+const current=foot-height*ratio
+oval(145,151,106,91,faint)
+oval(145,151,96,81,blue,0.09)
+oval(357,151,102,91,faint)
+oval(357,151,92,81,aqua,0.12)
+for(let i=0;i<25;i++){
+const x=145+26*(i-5*floor(i/5)-2)
+const y=151+25*(floor(i/5)-2)
+oval(x,y,7,9,blue,0.81)
+oval(x-2,y-3,2,3,aqua,0.55)
+}
+for(let i=0;i<40;i++){
+const x=357+18*(i-8*floor(i/8)-3.5)
+const y=151+23*(floor(i/8)-2)
+oval(x,y,5,8,aqua,0.88)
+oval(x-1.5,y-2,1.5,2.5,blue,0.38)
+}
+line(479,foot,601,foot,muted,1)
+arrow(501,foot,501,foot-height,blue,4)
+dash(529,original,601,original,muted,1)
+arrow(568,foot,568,current,gold,4)
+line(586,original,586,current,red,3)
+mark(501,260,"γ₁",ink)
+mark(568,260,"γ₂",ink)
+meter("校正比",correction,2,"",red)
+meter("张力比",ratio,3,"",gold)

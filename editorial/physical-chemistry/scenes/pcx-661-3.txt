@@ -1,0 +1,31 @@
+泡膜的两面怎么各算一次？
+缩小泡膜半径
+圆环是泡膜剖面，膜厚已夸大，两面半径近似都取r。沿箭头向外，先跨蓝色内面，再跨金色外面，每跨一面压力都降2γ/r。每面张力为0.030牛顿每米，半径减半时，总压降从6帕增至12帕。
+===画面===
+const r=0.020-0.010*t;
+const radius=110-45*t;
+const cx=285;
+const cy=150;
+const inner=radius-6;
+const outer=radius+6;
+for(let i=0;i<80;i++){
+const angle=2*pi*i/80;
+line(cx+inner*cos(angle),cy+inner*sin(angle),cx+outer*cos(angle),cy+outer*sin(angle),aqua,3,0.25);
+}
+ring(cx,cy,inner,blue,3);
+ring(cx,cy,outer,gold,3);
+dot(cx,cy,3,ink);
+arrow(cx,cy,cx+radius*cos(-2.35),cy+radius*sin(-2.35),ink,2);
+mark(cx-30,cy+16,"r",ink);
+dash(cx+inner,cy,cx+inner,cy+43,muted,1);
+arrow(cx+inner-38,cy,cx+inner+3,cy,blue,3);
+arrow(cx+radius+1,cy,cx+outer+45,cy,gold,3);
+mark(cx+inner-46,cy+37,"p₀",blue);
+mark(cx+radius+58,cy-65,"p₁",aqua);
+mark(cx+outer+69,cy+30,"p₂",gold);
+line(cx+radius*cos(-0.35),cy+radius*sin(-0.35),cx+radius+41,cy-59,aqua,1);
+const gamma=0.030;
+const single=2*gamma/r;
+const total=4*gamma/r;
+meter("单面压降",single,1,"Pa",blue);
+meter("泡内超压",total,1,"Pa",gold);

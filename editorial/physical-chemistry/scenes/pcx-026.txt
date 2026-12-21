@@ -1,0 +1,74 @@
+袋里空气压到一半，小方框会多闪几倍？
+压到半升
+压到四分之三升
+挤紧气袋|两侧掌心往里推，袋中粒子总数固定，青色方框大小不变，框内平均粒子数随密度增加。|n=N/V
+追踪一颗|同温下碰撞截面和平均相对速率固定，金色粒子扫过的体积里，碰撞伙伴随密度成比例增加。|z_1=n\sigma\bar v_{\rm rel}
+合并计数|一对相撞只记一次，金点沿平方曲线上移；整袋还要乘剩余体积，增幅与蓝线相同。|Z=\tfrac12nz_1
+假设袋内是均匀的室温稀薄气体，粒子和扫掠范围均为示意，压到半升时框内每立方米每秒约碰撞三乘十的三十五次方次。
+捏紧的密封袋
+碰撞频率倍率
+向内挤压气袋
+===画面===
+const u=ease(t,0,0.9), volume=1-(k===0?0.5:0.25)*u, density=1/volume;
+const cx=157, cy=148, hw=99*volume, lx=cx-hw, rx=cx+hw;
+const gx=369, gy=248, dx=220, dy=49, px=gx+dx*(density-1), py=gy-dy*(density*density-1), ly=gy-dy*(density-1);
+box(20,18,274,264,faint,0.12,21);
+box(348,18,272,264,faint,0.12,21);
+oval(cx,253,108,9,blue,0.10);
+box(lx,56,2*hw,183,blue,0.14,25);
+frame(lx,56,2*hw,183,blue,2.5,25);
+frame(lx+5,61,2*hw-10,173,ink,1,0.26,21);
+line(lx+16,68,rx-16,68,aqua,3,0.78);
+line(lx+16,73,rx-16,73,blue,1,0.8);
+line(lx+18,228,rx-18,228,blue,1,0.55);
+box(lx-25,109,31,79,violet,0.55,13);
+box(rx-6,109,31,79,violet,0.55,13);
+oval(lx-5,115,10,17,violet,0.82);
+oval(rx+5,115,10,17,violet,0.82);
+arrow(lx-27,91,lx-5,91,ink,2,0.77);
+arrow(rx+27,91,rx+5,91,ink,2,0.77);
+box(cx-29,cy-29,58,58,aqua,0.10,3);
+frame(cx-29,cy-29,58,58,aqua,1.5,0.82,3);
+for(let i=0;i<48;i++){
+const col=i%8,row=floor(i/8), phase=i*2.39996;
+const x=cx+((col-3.5)/4)*hw+0.067*hw*sin(21*t+phase);
+const y=90+row*24+7*cos(21*t+phase*1.6);
+const inside=abs(x-cx)<29&&abs(y-cy)<29;
+dot(x,y,inside?2.7:2.2,inside?aqua:blue,inside?0.95:0.76);
+}
+const focusX=cx-13+5*sin(21*t), focusY=cy+5*cos(21*t), sweep=ease(t,0.24,0.49);
+if(sweep>0){
+box(focusX,focusY-5,36*sweep,10,gold,0.14,2);
+line(focusX,focusY-5,focusX+36*sweep,focusY-5,gold,1,0.55);
+line(focusX,focusY+5,focusX+36*sweep,focusY+5,gold,1,0.55);
+oval(focusX+36*sweep,focusY,2.6,5,gold,0.36);
+arrow(focusX+5,focusY-12,focusX+10+26*sweep,focusY-12,gold,1.5,0.8);
+}
+ring(focusX,focusY,6,gold,1,0.44);
+dot(focusX,focusY,3.8,gold);
+for(let i=0;i<4;i++){
+const yy=gy-i*dy;
+line(gx,yy,gx+dx,yy,faint,1,0.35);
+}
+line(gx+dx,gy,gx+dx,gy-3*dy,faint,1,0.35);
+arrow(gx,gy,607,gy,muted,1.6);
+arrow(gx,gy,gx,76,muted,1.6);
+mark(369,57,"R",muted);
+mark(601,266,"n",muted);
+line(gx,gy,gx+dx,gy-dy,blue,1.4,0.44);
+for(let i=0;i<32;i++){
+const a=i/32,b=(i+1)/32,p=a*(density-1),q=b*(density-1);
+line(gx+dx*a,gy-dy*(2*a+a*a),gx+dx*b,gy-dy*(2*b+b*b),aqua,1.4,0.38);
+line(gx+dx*p,gy-dy*(2*p+p*p),gx+dx*q,gy-dy*(2*q+q*q),aqua,3,0.94);
+}
+line(gx,gy,px,ly,blue,3,0.95);
+if(u>0){
+dash(px,gy,px,py,muted,1,0.65);
+dash(gx,py,px,py,gold,1,0.55);
+dot(px,ly,4.2,blue);
+}
+dot(gx,gy,3.2,ink,0.88);
+ring(px,py,8,gold,1,0.44);
+dot(px,py,4.7,gold);
+meter("单粒频率",6e9*density,2,"s⁻¹",blue);
+meter("碰撞密度",7.5e34*density*density,2,"m⁻³ s⁻¹",gold);

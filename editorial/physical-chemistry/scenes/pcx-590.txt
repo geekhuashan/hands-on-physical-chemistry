@@ -1,0 +1,75 @@
+起点远一倍，半秒能滚多远？
+正向2毫米
+正向4毫米
+弯纸成鞍|蓝线标出前后下坡方向，青线标出左右上坡方向，金色珠子从起点圆环处静止释放。|U=U^\ddagger-aq^2/2+bx^2/2
+沿坡受力|右侧金点沿势能曲线向右下移动，短切线越来越陡，左侧向前的金箭头随偏离增长。|F_q=-\partial U/\partial q=aq
+半秒读数|拖到末端看半秒读数，起点二毫米变成约三点零九毫米，切换后四毫米变成约六点一七毫米。|q(0.5)=q_0\cosh(1)
+假设有效质量为0.020千克、曲率为0.080牛顿每米且无耗散，半秒读得3.09毫米，纸板高度与珠子均作放大示意。
+马鞍纸板
+势能与坡度
+松手让珠滚动
+===画面===
+const u=ease(t,0,0.9), tau=0.5*u, q0=k===0?2:4;
+const q=q0*(exp(2*tau)+exp(-2*tau))/2, s=q/8, s0=q0/8;
+const bx=151+95*s, by=145+40*s+42*s*s, ix=151+95*s0, iy=145+40*s0+42*s0*s0;
+const gx=484+112*s, gy=76+125*s*s, slope=250*s/112;
+box(22,225,270,40,faint,0.6,12);
+frame(22,225,270,40,muted,2,0.8,12);
+line(38,239,276,239,muted,2,0.6);
+line(57,222,57,240,muted,3);
+line(252,204,252,240,muted,3);
+for(let i=0;i<9;i++){
+const v=-1+i/4;
+for(let j=0;j<20;j++){
+const p=-1+j/10, r=p+0.1;
+line(151+95*p+35*v,145+40*p-45*v-28*v*v+42*p*p,151+95*r+35*v,145+40*r-45*v-28*v*v+42*r*r,faint,2,0.85);
+}
+}
+for(let i=0;i<9;i++){
+const p=-1+i/4;
+for(let j=0;j<20;j++){
+const v=-1+j/10, w=v+0.1;
+line(151+95*p+35*v,145+40*p-45*v-28*v*v+42*p*p,151+95*p+35*w,145+40*p-45*w-28*w*w+42*p*p,muted,1,0.6);
+}
+}
+for(let i=0;i<40;i++){
+const p=-1+i/20, r=p+0.05;
+line(151+95*p,145+40*p+42*p*p,151+95*r,145+40*r+42*r*r,blue,3);
+line(151+35*p,145-45*p-28*p*p,151+35*r,145-45*r-28*r*r,aqua,3);
+}
+dot(151,145,3,ink);
+ring(ix,iy-7,8,ink,2,0.65);
+for(let i=0;i<30;i++){
+const p=lerp(s0,s,i/30), r=lerp(s0,s,(i+1)/30);
+line(151+95*p,138+40*p+42*p*p,151+95*r,138+40*r+42*r*r,gold,3,0.8);
+}
+oval(bx+2,by+2,12,4,muted,0.5);
+dot(bx,by-9,10,gold);
+ring(bx,by-9,10,ink,1,0.85);
+dot(bx-3,by-13,3,ink,0.9);
+arrow(bx+9,by-7,bx+9+35*s,by-7+(35*s)*(40+84*s)/95,gold,3);
+mark(263,151,"q",blue);
+mark(202,92,"x",aqua);
+line(363,76,610,76,muted,2);
+arrow(484,251,484,30,muted,2);
+arrow(363,76,612,76,muted,2);
+mark(606,57,"q",muted);
+mark(466,31,"U",muted);
+for(let i=0;i<4;i++){
+const z=(i+1)/4;
+line(484+112*z,73,484+112*z,79,muted,1);
+dash(371,76+125*z*z,604,76+125*z*z,faint,1,0.55);
+}
+for(let i=0;i<60;i++){
+const z=-1+i/30, w=z+1/30;
+line(484+112*z,76+125*z*z,484+112*w,76+125*w*w,blue,3);
+}
+dash(gx,76,gx,gy,gold,1.5,0.8);
+dash(484,gy,gx,gy,gold,1.5,0.6);
+line(gx-17,gy-17*slope,gx+17,gy+17*slope,gold,3);
+ring(484+112*s0,76+125*s0*s0,5,ink,2,0.65);
+dot(484,76,4,ink);
+dot(gx,gy,6,gold);
+arrow(gx,gy+17,gx+24*s,gy+17,gold,2);
+meter("时间",tau,2,"s",aqua);
+meter("位移",q,2,"mm",gold);

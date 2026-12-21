@@ -1,0 +1,33 @@
+六成进去，能亮出多少？
+提高无光失活
+方格按每百次初始激发的平均结果铺开，右侧六列是进入T的60次，其中金格对应磷光。kₚ固定为每秒800，滑到无光失活也为800时，两条路各占一半，金格就从48格减到30格。
+===画面===
+const knr=200+600*t
+const share=800/(800+knr)
+const photons=60*share
+frame(58,63,518,177,faint,2,1,8)
+box(253,70,315,163,aqua,0.12,5)
+line(248,69,248,233,aqua,2)
+for(let i=0;i<100;i++){
+const col=floor(i/10)
+const row=i-10*col
+const x=72+50*col
+const y=76+15*row
+const fill=clip(photons-(i-40))
+box(x,y,41,11,col<4?muted:aqua,col<4?0.24:0.48,2)
+if(col>=4){
+if(fill>0){
+box(x,y,41*fill,11,gold,1,2)
+}
+}
+}
+line(260,53,563,53,aqua,2)
+line(260,53,260,61,aqua,2)
+line(563,53,563,61,aqua,2)
+mark(412,35,"T",aqua)
+line(260,253,260+5*photons,253,gold,2)
+line(260,246,260,253,gold,2)
+line(260+5*photons,246,260+5*photons,253,gold,2)
+mark(260+2.5*photons,273,"Φₚ",gold)
+meter("无光失活",knr,0,"s⁻¹",aqua)
+meter("每百次光子",photons,1,"个",gold)

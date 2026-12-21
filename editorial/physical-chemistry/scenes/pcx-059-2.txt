@@ -1,0 +1,32 @@
+外压怎么收到括号里？
+拉开恒压温差
+蓝块记单原子理想气体增加的内能，金块记膨胀对外做的功。前后压强相同，压强与体积乘积的增量就是压强乘体积差。温升达到十开尔文时，金块对应八点三一焦耳，两块相加就是焓增量。
+===画面===
+const n=0.100
+const R=8.31
+const dT=2+8*t
+const du=1.5*n*R*dT
+const pdv=n*R*dT
+const x0=64
+const x1=x0+24*du
+const x2=x1+24*pdv
+box(x0,109,x1-x0,103,blue,0.24,0)
+box(x1,109,x2-x1,103,gold,0.44,0)
+for(let i=0;i<25;i++){
+const xi=x0+20*(i+1)
+if(xi<x2-2){
+line(xi,110,xi,211,faint,1)
+}
+}
+line(x0,160,x2,160,faint,1)
+frame(x0,109,x2-x0,103,ink,2)
+line(x1,109,x1,212,ink,2)
+dash(x1,78,x1,102,muted,1)
+mark((x0+x1)/2,74,"ΔU",blue)
+mark((x1+x2)/2,74,"pΔV",ink)
+line(x0,228,x0,244,ink,2)
+line(x2,228,x2,244,ink,2)
+line(x0,236,x2,236,ink,2)
+mark((x0+x2)/2,263,"ΔH",ink)
+meter("内能增量",du,2,"J",blue)
+meter("焓增量",du+pdv,2,"J",ink)

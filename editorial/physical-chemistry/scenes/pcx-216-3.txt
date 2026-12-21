@@ -1,0 +1,30 @@
+第六级为什么过半？
+逐级接力
+用两块方片的面积示意摩尔数，把蓝色B固定为比较基准。青片起初占蓝片的1/9，每走一级就在上一级的面积上乘1.5，走N级就乘了N次。第五级青片还小一圈，第六级青片超过蓝片，A才占总量过半。
+===画面===
+const n=round(6*t)
+const r=pow(1.5,n)/9
+const side=150*sqrt(r)
+const top=228-side
+box(120,78,150,150,blue,0.24)
+frame(120,78,150,150,blue,2)
+box(270,top,side,side,aqua,0.45)
+dash(270,78,420,78,muted,1.5)
+dash(420,78,420,228,muted,1.5)
+for(let i=0;i<6;i++){
+const s=50*pow(1.5,i/2)
+line(270,228-s,270+s,228-s,ink,1,0.26)
+line(270+s,228-s,270+s,228,ink,1,0.26)
+}
+frame(270,top,side,side,gold,3)
+line(120,228,270+max(150,side),228,ink,2)
+mark(195,51,"B",blue)
+mark(270+side/2,top-18,"A",ink)
+for(let i=0;i<7;i++){
+const x=144+58*i
+dot(x,257,i==n?6:3,i==n?gold:muted)
+}
+line(144,257,492,257,muted,1,0.4)
+mark(530,257,"N",ink)
+meter("级数",n,0,"级",gold)
+meter("青色份额",100*r/(1+r),1,"%",aqua)

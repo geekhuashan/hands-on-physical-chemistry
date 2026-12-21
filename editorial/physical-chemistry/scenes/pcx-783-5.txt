@@ -1,0 +1,40 @@
+为什么要先减1再比？
+加厚右杯外圈
+两杯的底液和核体积分数相同，流线示意液体绕过各自的随行层。右侧外半径从一百二十增至一百五十纳米。各自减去底液基准一后，黏度增量之比随外半径比的立方从一升至约一点九五。
+===画面===
+const ah=120+30*t;
+const r1=48;
+const r2=0.4*ah;
+const inc1=2.5*0.005*pow(120/100,3);
+const inc2=2.5*0.005*pow(ah/100,3);
+for(let i=0;i<4;i++){
+const offset=25+13*i;
+for(let j=0;j<44;j++){
+const u=-135+270*j/44;
+const v=-135+270*(j+1)/44;
+const bendU=pow(max(0,1-pow(u/105,2)),2);
+const bendV=pow(max(0,1-pow(v/105,2)),2);
+const leftU=offset+(r1-15)*bendU;
+const leftV=offset+(r1-15)*bendV;
+const rightU=offset+(r2-15)*bendU;
+const rightV=offset+(r2-15)*bendV;
+line(175+u,150-leftU,175+v,150-leftV,aqua,2,0.75);
+line(175+u,150+leftU,175+v,150+leftV,aqua,2,0.75);
+line(465+u,150-rightU,465+v,150-rightV,aqua,2,0.75);
+line(465+u,150+rightU,465+v,150+rightV,aqua,2,0.75);
+}
+}
+dot(175,150,r1,aqua,0.2);
+dot(465,150,r2,aqua,0.2);
+ring(175,150,r1,gold,2);
+ring(465,150,r2,gold,2);
+dot(175,150,40,blue);
+dot(465,150,40,blue);
+line(175,150,175+r1,150,gold,3);
+line(465,150,465+r2,150,gold,3);
+arrow(43,125,65,125,aqua,2);
+arrow(333,125,355,125,aqua,2);
+mark(175,273,"1",ink);
+mark(465,273,"2",ink);
+meter("右杯增量",100*inc2,2,"%",gold);
+meter("增量之比",inc2/inc1,2,"倍",aqua);

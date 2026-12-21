@@ -1,0 +1,38 @@
+体积变小，面积怎么还在长？
+逐级加砝码
+蓝线的高度就是V。温度固定在300开尔文，压强从100升到125千帕，同一个nRT除以更大的p，体积便从约24.9降到20.0毫升。金色新条虽然一条比一条矮，每条的V乘dp仍为正，累积面积就继续长。
+===画面===
+const energy=0.00100*8.314*300
+const pressure=100+25*t
+const volume=1000*energy/pressure
+const x0=119
+const y0=239
+const span=451
+const scale=6.8
+arrow(72,y0,599,y0,muted,1.8)
+arrow(82,247,82,38,muted,1.8)
+dash(x0,52,x0,y0,muted,1.2)
+dash(x0+span,52,x0+span,y0,muted,1.2)
+for(let i=0;i<60;i++){
+const left=i/60
+const right=(i+1)/60
+const filled=max(0,min(t,right)-left)
+const h=scale*1000*energy/(100+25*(left+filled/2))
+if(filled>0){
+box(x0+span*left,y0-h,span*filled,h,gold,0.35)
+}
+const yLeft=y0-scale*1000*energy/(100+25*left)
+const yRight=y0-scale*1000*energy/(100+25*right)
+line(x0+span*left,yLeft,x0+span*right,yRight,blue,3)
+}
+const x=x0+span*t
+const y=y0-scale*volume
+dash(82,y,x,y,muted,1.2)
+line(x,y,x,y0,gold,3)
+dot(x,y,5,gold)
+mark(45,43,"V",muted)
+mark(608,263,"p",muted)
+mark(x0,265,"p₁",muted)
+mark(x0+span,265,"p₂",muted)
+meter("绝对压强",pressure,1,"kPa",gold)
+meter("气囊体积",volume,1,"mL",blue)

@@ -1,0 +1,78 @@
+两条糖转化路线差多少才拉开比例？
+第一路 −3 kJ/mol
+第一路 −5 kJ/mol
+同杯分路|杯中墨色原料沿两路变为蓝色与青色产物，先看两路如何共用同一份原料。|K_1=a_B/a_A,\quad K_2=a_C/a_A
+能差放大|拖动时第一路能量逐渐降低，右侧金点沿指数曲线上移，共同原料被约去。|r=K_1/K_2=e^{E/(RT)}
+终点分份|金点停下后比较杯中蓝青份额，再把产物比换成蓝色产物在两者中的占比。|f_B=r/(1+r)
+假设298 K理想溶液，每帧示意一组参数的平衡组成，第二路固定−1千焦每摩尔，主例终点产物比为2.24。
+同杯三种糖
+能差与产物比
+逐渐降低能量
+===画面===
+const u=ease(t,0,0.9);
+const RT=8.314*298;
+const E=(k===0?2000:4000)*u;
+const K2=exp(1000/RT),K1=exp((1000+E)/RT);
+const total=1+K1+K2,pA=1/total,pB=K1/total,pC=K2/total;
+const ratio=K1/K2;
+const px=378+220*E/4000,py=246-36*(ratio-1);
+box(20,18,274,264,ink,0.025,18);
+box(348,18,272,264,ink,0.025,18);
+line(66,69,66,247,muted,4);
+line(246,69,246,247,muted,4);
+arc(156,247,90,0,pi,muted,3,0);
+line(66,247,78,260,muted,4);
+line(78,260,234,260,muted,4);
+line(234,260,246,247,muted,4);
+oval(156,80,90,12,blue,0.12);
+box(69,80,174,165,blue,0.08);
+oval(156,245,87,9,blue,0.08);
+arc(156,80,88,0,pi,blue,2,0.6);
+oval(156,68,90,12,muted,0.12);
+oval(156,68,90,12,ink,0.06);
+line(250,101,267,101,muted,3);
+arc(267,131,30,-pi/2,pi/2,muted,3);
+line(267,161,250,161,muted,3);
+for(let i=0;i<6;i++){
+const sy=104+26*i;
+line(70,sy,79,sy,muted,1,0.65);
+}
+for(let i=0;i<60;i++){
+const q=(i+0.5)/60;
+const col=q<pA?ink:q<pA+pB?blue:aqua;
+const cx=82+21*(i%1);
+const xx=82+21*(i-8*floor(i/8));
+const yy=99+20*floor(i/8);
+dot(xx+2*sin(2*pi*u+i*1.7),yy+2*cos(2*pi*u+i*1.3),5.5,col,0.95);
+}
+mark(156,29,"A",ink);
+mark(92,49,"B",blue);
+mark(220,49,"C",aqua);
+arrow(142,35,109,48,blue,2,0.9);
+arrow(170,35,203,48,aqua,2,0.9);
+for(let i=0;i<5;i++){
+const gx=378+55*i;
+line(gx,60,gx,246,faint,1,0.5);
+const gy=246-36*i;
+line(378,gy,604,gy,faint,1,0.5);
+}
+arrow(378,246,609,246,muted,2);
+arrow(378,246,378,49,muted,2);
+mark(605,268,"E",muted);
+mark(362,43,"r",muted);
+for(let i=0;i<80;i++){
+const e0=4000*i/80,e1=4000*(i+1)/80;
+const x0=378+220*e0/4000,x1=378+220*e1/4000;
+const y0=246-36*(exp(e0/RT)-1),y1=246-36*(exp(e1/RT)-1);
+line(x0,y0,x1,y1,blue,2,0.45);
+if(e1<=E){
+line(x0,y0,x1,y1,gold,3,1);
+}
+}
+ring(378,246,5,ink,2);
+dash(px,py,px,246,gold,1,0.7);
+dash(378,py,px,py,gold,1,0.7);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.4);
+meter("能差",E/1000,2,"kJ/mol",gold);
+meter("产物比",ratio,2,"",blue);

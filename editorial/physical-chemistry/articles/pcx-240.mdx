@@ -1,0 +1,79 @@
+---
+title: "三种配料只有两只手，怎么在一张图上全记住？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-240"
+summary: "糖、盐、水三份配料不必挤上三条独立坐标，一张等边三角形就能装下完整配方。"
+tags: ["生活里的物理化学"]
+---
+
+秤上摆着水杯和两只碟。舀走十克糖，补上十克盐，秤又显示一百克。两张配方卡上的金点离水角远近不同，水的读数却都停在六十克。
+
+两张卡分别锁住十克盐和二十克盐。试着沿十克盐那张卡的轨道推金点，把水的蓝线从六厘米拉到七厘米，猜糖碟要少几克。
+
+<Experiment name="pcx-240" revision="4cb727a7259c8162" />
+
+切换滑杆的固定条件，盐碟就锁在十克或二十克，拖动金点则是在同一条件下用水换糖。左侧虚线留着起始位置，右侧三块三角形始终铺满整图。盯住蓝色垂线和糖的那块面积，一个长、一个缩，盐的面积守在原数。杯里抬高的蓝色只示意水的质量，实际液面要另量。
+
+## 两个数怎么管住三只容器
+
+杯和碟先去皮。要让一百克和按比例放大的一公斤落在同一点，秤上的克数得换成各自占全批的份额。用$i$指水、糖或盐，$m_i$是这份的质量，$M$是三份的总质量。
+
+$$
+w_i=\frac{m_i}{M},\qquad \sum_i w_i=1
+$$
+
+<StepFigure name="pcx-240-1" revision="60bbf7430262c058" />
+
+总量大于零，分子分母都用克，单位约掉，得到无单位的$w_i$。三份相加是整批，所以知道两份，就能用一减去它们求第三份。糖和盐若各占六成，水就得占负两成，这张卡上没有那个点。可行的配方有三条边界，每条边上一种配料恰好为零。三种纯料各占一个顶点。
+
+## 一根线长了，哪里得让位
+
+在等边三角形里按住金点，向三个角各划一刀。每块小三角形都拿原图的一整条边作底。要量水，就把尺子垂直抵在水角的对边上，量到金点。三条这样的垂距记作$d_i$，和边长$a$、整图的高$h$一样用厘米。
+
+每块面积$A_i$都是底乘高再除以二，单位是平方厘米。三块拼成整张纸，求总面积$A$时，可以把共同的半个底长提出去。
+
+$$
+A=\sum_i A_i=\frac{a}{2}\sum_i d_i
+$$
+
+<StepFigure name="pcx-240-2" revision="3867c3f1f28ec39a" />
+
+同一张纸也能用整条底和整段高来算。两种算法的面积相等，约去共同的$a/2$，就只剩下尺子能量的长度。
+
+$$
+A=\frac{ah}{2}\quad\Longrightarrow\quad \sum_i d_i=h
+$$
+
+<small className="pc-formula-note">把整张纸和三小块的面积摆在等号两边，划掉同一个半边长，三段垂线就拼成整段高。</small>
+
+所以三条垂距加起来总是一整段高。贴住某条边，对应的小三角形就压成零。到了水角，蓝线正好长到整图的高，另两条边都经过金点，糖和盐的垂距归零。要把这些厘米换成配方份额，每一段都除以整图的高。
+
+$$
+w_i=\frac{d_i}{h},\qquad \sum_i w_i=1
+$$
+
+<StepFigure name="pcx-240-3" revision="acc987cf2f8747b0" />
+
+厘米约掉，读数就在零到一之间，加起来刚好是一。边上和角上的配方也用同一把尺读。
+
+## 离水角近了，水就多了吗
+
+取高十厘米的图，配一百克料。水、糖、盐依次称六十、三十、十克，垂距依次是六、三、一厘米。拨走十克糖，用十克盐补齐，读数变成六、二、二厘米。两个金点都在平行于水角对边的同一条直线上。把尺子沿那条边平移，量到两点的垂线一样长，即使斜着量到水角的距离变了，水仍占六成。
+
+<figure className="pc-model not-prose"><fieldset><legend>水和油各 45 克，再加乳化剂</legend><div className="pc-choices"><label><input name="pc-5-8" className="pc-choice-0" type="radio" value="0" defaultChecked />5 g</label><label><input name="pc-5-8" className="pc-choice-1" type="radio" value="1" />10 g</label><label><input name="pc-5-8" className="pc-choice-2" type="radio" value="2" />30 g</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">乳化剂质量分数 <strong>5.26 %</strong></span><span className="pc-now pc-now-1">乳化剂质量分数 <strong>10 %</strong></span><span className="pc-now pc-now-2">乳化剂质量分数 <strong>25 %</strong></span></div><div className="pc-row pc-row-0"><span>5 g</span><span><b style={{width:"21.040%"}} /></span><span>5.26 %</span></div><div className="pc-row pc-row-1"><span>10 g</span><span><b style={{width:"40.000%"}} /></span><span>10 %</span></div><div className="pc-row pc-row-2"><span>30 g</span><span><b style={{width:"100.000%"}} /></span><span>25 %</span></div><figcaption>分母包括新加入的乳化剂。配方点从水油边的中点沿直线走向乳化剂顶点，水和油的质量比始终是一比一。</figcaption></figure>
+
+## 蓝线多一厘米，秤上腾多少
+
+把糖和盐恢复到三十克和十克。沿盐的等份额线挪点，盐的垂距守在一厘米，蓝线从六长到七，糖的便从三缩到二。七厘米除以十厘米，再乘一百克，得七十克水。糖剩二十克，盐仍是十克，两碟合计从四十克降到三十克。
+
+真往原来的一百克配料里添十克水，总量会涨到一百一十克。七十克水只占约百分之六十三点六，蓝线约长六点三六厘米。投料顺序也得另记，同一个点画不出杯底还剩几粒糖。把尺沿水角的对边滑过最初两个金点，蓝线都卡在六厘米。再想让它多长一厘米，就从糖碟舀走和加水一样重的十克。
+
+<small>生活里的物理化学　·　240　·　[知识树 · 等边三角形组成坐标](/topics/physical-chemistry#s-5.6)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§5.6「三组分系统相图及其应用」，第 313–325 页</summary>
+
+三组分的组成和为一，先用等边三角形读组成，再由连线和重心规则做混合、分相衡算。部分互溶系统依一对、两对、三对互溶关系展开，系线端点给两相组成，三相区则由相三角形给定端点。随后转到两固一液水盐、复盐与三元低共熔。末尾的直角坐标以固定100克水中的两盐量作轴，读图须保留此基准，通常的线段杠杆法不能直接移用。
+
+</details>

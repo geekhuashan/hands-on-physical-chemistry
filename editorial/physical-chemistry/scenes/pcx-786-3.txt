@@ -1,0 +1,33 @@
+多出的压力能托起多高？
+增加搅棒转速
+灰虚线是静止弯月面的高度，金色液柱只画多抬的一截，竖向已放大。Ω从2增到4弧度每秒，多出的压力由4增到16帕。ρg始终是每米9800帕，所以Δh也从约0.41增到1.63毫米。
+===画面===
+const omega=2+2*t;
+const psi=1;
+const rho=1000;
+const gravity=9.8;
+const pressure=psi*omega*omega;
+const height=pressure/(rho*gravity);
+const scale=120000;
+const rise=scale*height;
+const surface=250-rise;
+box(218,30,38,238,muted,0.2,6)
+line(218,34,218,266,muted,2)
+line(256,34,256,266,ink,3)
+box(257,surface,115,rise,aqua,0.2)
+box(257,surface,8,rise,gold,0.45)
+line(257,surface,372,surface,gold,3)
+dash(170,250,465,250,muted,2)
+line(257,267,372,267,aqua,2)
+arrow(286,263,286,263-pressure*2,blue,3)
+arrow(341,263,341,263-pressure*2,blue,3)
+dash(376,surface,432,surface,muted,1)
+line(424,surface,424,250,gold,2)
+line(417,surface,431,surface,gold,2)
+line(417,250,431,250,gold,2)
+mark(459,(250+surface)/2,"Δh",gold)
+mark(314,284,"Δp",blue)
+arc(237,53,13,0.3,4.8,ink,2)
+mark(183,54,"Ω",ink)
+meter("角速度",omega,1,"弧度每秒",blue)
+meter("液面抬升",height*1000,2,"毫米",gold)

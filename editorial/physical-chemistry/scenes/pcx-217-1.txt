@@ -1,0 +1,35 @@
+右上角为什么要加回来？
+缩小蒸出量
+示意中，锅从2.00摩尔减到1.50摩尔时，右边金条宽0.50摩尔，上边紫条高是x降下的量。按原高和原宽各减一条，红角就被减了两次，要加回一次。步子缩小时，红角的宽和高一起缩，剩下两条窄边给出d(Nx)。
+===画面===
+const N=lerp(1.50,1.95,t)
+const r=2/N
+const b=2+r/2
+const x=2/(b+sqrt(b*b-4))
+const w=200*N
+const h=310*x
+const edge=140+w
+const top=230-h
+box(140,75,w,top-75,violet,0.46)
+box(edge,top,540-edge,h,gold,0.52)
+box(edge,75,540-edge,top-75,red,0.65)
+box(140,top,w,h,blue,0.17)
+frame(140,75,400,155,muted,1.5)
+frame(140,top,w,h,blue,2)
+dash(edge,75,edge,top,blue,1.5)
+dash(edge,top,540,top,violet,1.5)
+line(edge,57,540,57,gold,2)
+line(edge,52,edge,62,gold,2)
+line(540,52,540,62,gold,2)
+mark(566,57,"ΔN",ink)
+line(116,75,116,top,violet,2)
+line(111,75,121,75,violet,2)
+line(111,top,121,top,violet,2)
+mark(82,84,"Δx",ink)
+mark(114,169,"x",ink)
+line(140,248,edge,248,blue,1.5)
+line(140,243,140,253,blue,1.5)
+line(edge,243,edge,253,blue,1.5)
+mark(140+w/2,269,"N",ink)
+meter("蒸出量",2-N,2,"mol",gold)
+meter("红角面积",(2-N)*(0.5-x),3,"mol",red)

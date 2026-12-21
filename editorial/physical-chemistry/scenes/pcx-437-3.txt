@@ -1,0 +1,37 @@
+哪两项刚好抵消？
+增大反应商
+以298 K作示意。从蓝点沿红箭头向左走，代表固定的标准项，再沿青箭头向右走，代表RT ln Q。Q从1增到K时，ln Q从0增到约14.4，金点回到出发处，两项相加刚好为零。
+===画面===
+const thermal = 8.314*298
+const standard = -96485*(0.52-0.15)
+const lnQ = -standard/thermal*t
+const correction = thermal*lnQ
+const net = standard+correction
+const startX = 520
+const leftX = 112
+const tipX = lerp(leftX,startX,t)
+line(89,225,552,225,muted,2)
+dash(startX,70,startX,244,muted,1.5)
+dash(leftX,106,leftX,225,muted,1)
+dash(tipX,159,tipX,225,muted,1)
+for(let i=0;i<5;i++){
+const tickX = leftX+102*i
+line(tickX,221,tickX,229,muted,1.5)
+}
+arrow(startX,106,leftX,106,red,4)
+line(leftX,106,leftX,159,muted,2)
+line(leftX,159,startX,159,faint,2)
+if(tipX-leftX>8){
+arrow(leftX,159,tipX,159,aqua,4)
+}else{
+line(leftX,159,tipX,159,aqua,4)
+}
+dot(leftX,159,4,aqua)
+dot(startX,106,6,blue)
+dot(tipX,225,7,gold)
+ring(tipX,225,11,gold,1.5)
+mark(312,80,"ΔG°",red)
+mark(312,186,"+",aqua)
+mark(520,260,"0",muted)
+meter("反应商对数",lnQ,2,"1",aqua)
+meter("反应自由能",net/1000,1,"kJ/mol",gold)

@@ -1,0 +1,31 @@
+底板变宽，功怎么算？
+加宽活塞
+活塞向右走的距离始终相同。底板面积加倍时，同一外压给出的阻力也加倍。青色底板扫出的金色区域表示新增体积，面积加倍，新增体积和气体对外做的功也都加倍。
+===画面===
+const A=0.004*(1+t)
+const p=100000
+const x=0.01
+const r=54*sqrt(A/0.004)
+const rx=r/3
+const dV=A*x
+const top=150-r
+const bottom=150+r
+box(126,top,200,2*r,blue,0.09)
+oval(126,150,rx,r,blue,0.13)
+box(326,top,162,2*r,gold,0.28)
+oval(326,150,rx,r,gold,0.28)
+oval(488,150,rx,r,aqua,0.55)
+line(126,top,488,top,ink,2)
+line(126,bottom,488,bottom,ink,2)
+dash(326,top,326,bottom,muted,2)
+line(488+rx,150,537,150,ink,5)
+arrow(541+32*(1+t),150,541,150,red,3)
+mark(573,118,"pA",red)
+mark(489,47,"A",aqua)
+mark(404,47,"ΔV",ink)
+dash(326,bottom+5,326,250,muted,1)
+dash(488,bottom+5,488,250,muted,1)
+arrow(326,250,488,250,gold,2)
+mark(407,272,"x",ink)
+meter("新增体积",dV,6,"m³",gold)
+meter("对外做功",p*dV,2,"J",gold)

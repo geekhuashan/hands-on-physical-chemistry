@@ -1,0 +1,34 @@
+重叠的地方怎么只扣一次？
+缩小颗粒间隙
+间隙从20纳米缩到0，蓝色禁入区逐渐叠出琥珀色透镜。把两个禁入球的体积相加时，透镜被算了两遍。减去这份重复的体积，周围线团可用的空间就增加同样多。
+===画面===
+const s=20*(1-t)
+const d=200+s
+const left=320-d/2
+const right=320+d/2
+const h=10-s/2
+const v=2*pi*h*h*(110-h/3)/10000
+line(85,150,555,150,faint,1)
+oval(left,150,110,110,blue,0.12)
+oval(right,150,110,110,blue,0.12)
+oval(left,150,100,100,blue,0.18)
+oval(right,150,100,100,blue,0.18)
+ring(left,150,100,blue,2,0.8)
+ring(right,150,100,blue,2,0.8)
+ring(left,150,110,blue,2)
+ring(right,150,110,blue,2)
+if(h>0){
+for(let i=0;i<51;i++){
+const dx=(i/25-1)*h
+const y=sqrt(max(0,110*110-pow(d/2+abs(dx),2)))
+line(320+dx,150-y,320+dx,150+y,gold,1.4)
+}
+}
+dash(320,91,320,103,muted,1)
+mark(320,74,"Vₒᵥ",ink)
+dash(left+100,150,left+100,177,muted,1)
+dash(right-100,150,right-100,177,muted,1)
+line(left+100,177,right-100,177,ink,2)
+mark(320,222,"s",ink)
+meter("重叠体积",v,2,"10⁻²³ m³",gold)
+meter("新增体积",v,2,"10⁻²³ m³",aqua)

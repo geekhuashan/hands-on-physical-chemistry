@@ -1,0 +1,36 @@
+密度翻倍，这格多挨几下？
+增加水汽密度
+蓝点示意气层里的水分子，金边圈住同一块1平方厘米袋壁。速率和来向分布不变时，数密度翻倍，各来向能赶到的分子数也翻倍。方格撞击率从1.43增到2.86，读数单位为10²¹次/秒。
+===画面===
+const density=1+t
+const rate=density*572/4/100
+box(508,48,17,193,aqua,0.22,5)
+line(525,48,525,241,aqua,2)
+line(525,48,576,26,aqua,2)
+line(525,241,576,219,aqua,2)
+line(576,26,576,219,aqua,2)
+line(508,48,525,48,aqua,2)
+line(508,241,525,241,aqua,2)
+line(508,48,508,241,aqua,2)
+line(508,77,549,59,gold,3)
+line(549,59,549,198,gold,3)
+line(549,198,508,216,gold,3)
+line(508,216,508,77,gold,3)
+dash(115,77,508,77,faint,1.5)
+dash(115,216,508,216,faint,1.5)
+dash(115,77,115,216,faint,1.5)
+for(let i=0;i<32;i++){
+const col=i%8
+const row=floor(i/8)
+const x=137+44*col+7*sin(i*3)
+const y=94+33*row+5*cos(i*2)
+dot(x,y,4,blue,0.88)
+dot(x+15,y+11,4*sqrt(t),blue,0.88*t)
+}
+arrow(451,108,504,111,gold,2)
+arrow(461,161,504,146,gold,2)
+arrow(450,177,504,191,gold,2)
+mark(95,139,"n",blue)
+mark(601,160,"A",gold)
+meter("水汽数密度",density,2,"10²³个/立方米",blue)
+meter("方格撞击率",rate,2,"10²¹次/秒",gold)

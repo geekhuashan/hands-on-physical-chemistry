@@ -1,0 +1,69 @@
+同样挤到三千帕，哪个管口会出膏？
+半径2毫米
+半径1毫米
+缓缓加压|看琥珀点随压差向右移，左边透明筒的膏体已填满管口，压差乘端面积就是向外的净推力。|F=\Delta p\,\pi R^2
+壁面分力|净推力由整圈管壁的拖力平衡，除以侧面积就得壁面应力，右图斜线越陡，同压下应力越大。|\tau_w=\frac{\Delta pR}{2L}
+越过门槛|斜线与紫色门槛的交点给出启动压差，琥珀点越过它才有膏条伸出，比比两种管口的终点。|\Delta p_{\mathrm{start}}=\frac{2L\tau_y}{R}
+假设直管长二十毫米、壁面无滑移，膏体屈服应力为一百帕，管径放大示意，三千帕时粗管壁面应力为一百五十帕。
+透明挤膏筒
+压差与壁应力
+缓缓加压
+===画面===
+const radius=k===0?2:1, length=20, yieldStress=100, ramp=0.88, p=3000*min(t/ramp,1);
+const wall=p*radius/(2*length), start=2*length*yieldStress/radius, ratio=wall/yieldStress, s=max(1,ratio);
+const timeIntegral=ramp*start/3000*((s*s-1)/2-2*(s-1)+log(s))+max(0,t-ramp)*(s-2+1/s);
+const extrude=940*timeIntegral, centerY=150, half=9*radius, top=centerY-half, bottom=centerY+half, plug=1/s;
+box(0,0,640,300,faint);
+line(321,28,321,272,faint,1,0.5);
+box(28,140,29,20,muted,0.65,4);
+box(24,124,8,52,ink,0.8,3);
+box(50,96,105,108,blue,0.14,10);
+box(64,102,85,96,aqua,0.29,5);
+box(145,top,108,2*half,aqua,0.38,2);
+line(149,102,160,top,ink,2,0.8);
+line(149,198,160,bottom,ink,2,0.8);
+frame(50,96,105,108,muted,2,0.9,9);
+box(55,103,9,94,ink,0.82,3);
+for(let i=0;i<6;i++){
+const tick=72+14*i;
+line(tick,98,tick,106,muted,1,0.8);
+}
+line(160,top,252,top,ink,2,0.9);
+line(160,bottom,252,bottom,ink,2,0.9);
+line(252,top-4,252,bottom+4,muted,2);
+dash(160,centerY,252,centerY,aqua,1,0.55);
+arrow(76,centerY,76+61*p/3000,centerY,gold,2.5,0.9);
+if(ratio>1){
+box(161,top+1,90,half*(1-plug),violet,0.45);
+box(161,centerY+half*plug,90,half*(1-plug),violet,0.45);
+for(let i=0;i<7;i++){
+const q=(i-3)/4, r=max(abs(q),plug), speed=max(0,ratio*(1-r*r)-2*(1-r)), yy=centerY+q*half;
+if(speed>0.004){
+arrow(182,yy,182+240*speed,yy,aqua,1.2,0.85);
+}
+}
+box(252,centerY-half+1,max(0.01,extrude),2*half-2,aqua,0.94,half-1);
+}
+const ox=390, oy=238, px=0.046, sy=0.98, endP=4200;
+const thresholdY=oy-yieldStress*sy, thresholdX=ox+start*px, currentX=ox+p*px, currentY=oy-wall*sy;
+for(let i=1;i<5;i++){
+const gx=ox+i*1000*px, gy=oy-i*40*sy;
+line(gx,38,gx,oy,faint,1,0.46);
+line(ox,gy,584,gy,faint,1,0.46);
+}
+arrow(ox,oy,594,oy,muted,1.6);
+arrow(ox,oy,ox,29,muted,1.6);
+mark(606,254,"Δp",ink);
+mark(367,40,"τw",ink);
+mark(367,thresholdY,"τy",violet);
+dash(ox,thresholdY,583,thresholdY,violet,1.6,0.88);
+line(ox,oy,ox+endP*px,oy-endP*radius/(2*length)*sy,blue,2,0.36);
+line(ox,oy,currentX,currentY,blue,3);
+dash(thresholdX,thresholdY,thresholdX,oy,violet,1.3,0.7);
+ring(thresholdX,thresholdY,4,violet,2);
+dash(currentX,currentY,currentX,oy,gold,1.2,0.65);
+dash(ox,currentY,currentX,currentY,gold,1.2,0.65);
+ring(ox,oy,3,muted,1.3);
+dot(currentX,currentY,4.5,gold);
+meter("两端压差",p/1000,2,"kPa",blue);
+meter("壁面应力",wall,1,"Pa",gold);

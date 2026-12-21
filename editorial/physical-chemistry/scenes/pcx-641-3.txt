@@ -1,0 +1,36 @@
+位点翻倍，每个位点多做了吗？
+增加分摊位点
+这里用蓝色产物堆和金色位点托盘示意分摊，宽度都随c_C增加，高度表示商TON。固定六百秒、每秒一百轮，位点翻倍时，新增浓度从600变成1200，托盘也加宽一倍，所以相除后的高度始终是六万轮。
+===画面===
+const c=0.010+0.010*t;
+const dc=100*c*600;
+const w=230+230*t;
+const x=320-w/2;
+box(x,91,w,132,blue,0.14);
+box(x,223,w,22,gold,0.35);
+frame(x,91,w,154,muted,2);
+line(x,223,x+w,223,gold,3);
+line(x,91,x+20,69,blue,2);
+line(x+w,91,x+w+20,69,blue,2);
+line(x+20,69,x+w+20,69,blue,2);
+line(x+w+20,69,x+w+20,223,muted,2);
+line(x+w,245,x+w+20,223,muted,2);
+for(let i=0;i<18;i++){
+const px=x+13+26*i;
+if(px<x+w-8){
+arc(px,234,6,0.2*pi,1.8*pi,gold,2);
+line(px,94,px,219,blue,1,0.25);
+}
+}
+for(let i=0;i<6;i++){
+const py=107+20*i;
+line(x+5,py,x+w-5,py,blue,1,0.4);
+}
+arrow(55,223,55,91,ink,2);
+dash(65,91,x,91,muted,1);
+dash(65,223,x,223,muted,1);
+mark(55,65,"TON",ink);
+mark(320,43,"Δcₚ",blue);
+mark(320,275,"c_C",gold);
+meter("位点浓度",c,3,"μmol/L",gold);
+meter("新增浓度",dc,0,"μmol/L",blue);

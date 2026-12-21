@@ -1,0 +1,36 @@
+能量除以电荷怎么变成伏？
+增大示意份额
+用矩形示意能量随电荷同比增加。蓝色宽度从半份F增到整份F，金色面积从约2479焦增到4958焦。面积除以宽度总是同一高度，焦耳除以库仑就是伏。
+===画面===
+const R=8.314
+const T=298.15
+const F=96485
+const W=2*R*T
+const S=W/F
+const f=0.5+0.5*t
+const x=132
+const w=413
+const y=103
+const h=2200*S
+const qx=x+w*f
+const bottom=y+h
+frame(x,y,w,h,muted,1.5,0.6,0)
+box(x,y,w*f,h,gold,0.22,0)
+for(let i=1;i<16;i++){
+const xx=x+w*i/16
+if(xx<qx){
+line(xx,y,xx,bottom,gold,1,0.43)
+}
+}
+line(x,y,qx,y,gold,3)
+line(x,bottom,qx,bottom,blue,4)
+line(qx,y,qx,bottom,gold,3)
+dash(x,y,94,y,muted,1)
+dash(x,bottom,94,bottom,muted,1)
+arrow(102,bottom,102,y,blue,2)
+mark(64,y+h/2,"V",blue)
+mark(x+w/2,68,"2RT",gold)
+mark(qx,248,"q",blue)
+mark(566,bottom,"F",muted)
+meter("示意电荷",F*f,0,"C",blue)
+meter("对应能量",W*f,0,"J",gold)

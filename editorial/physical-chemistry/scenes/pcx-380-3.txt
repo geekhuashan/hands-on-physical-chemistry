@@ -1,0 +1,34 @@
+除以未拆份额怎么约分？
+增大摩尔电导
+示意取α从四分之一到五分之三。金小方和紫条各除以全框面积，就得到α²和1−α。前者再除以后者，全框面积约掉，只剩金小方除以紫条。紫条的高是Λₘ∞，宽是Λₘ∞减Λₘ。
+===画面===
+const alpha=0.25+0.35*t
+const limit=0.0391
+const lambda=limit*alpha
+const side=184
+const length=side*lambda/limit
+const left=228
+const top=58
+const right=left+side
+const bottom=top+side
+const cut=left+length
+const squareTop=bottom-length
+box(left,top,side,side,blue,0.07)
+box(cut,top,right-cut,side,violet,0.35)
+box(left,squareTop,length,length,gold,0.85)
+frame(left,top,side,side,ink,2)
+line(cut,top,cut,bottom,violet,2)
+line(left,squareTop,cut,squareTop,gold,2)
+line(left,39,right,39,muted,1)
+line(left,34,left,45,muted,1)
+line(right,34,right,45,muted,1)
+mark(320,24,"Λₘ∞",ink)
+line(left,256,cut,256,gold,1.5)
+line(left,250,left,262,gold,1.5)
+line(cut,250,cut,262,gold,1.5)
+mark((left+cut)/2,277,"Λₘ",ink)
+dash(211,squareTop,left,squareTop,muted,1)
+dash(211,bottom,left,bottom,muted,1)
+mark(183,(squareTop+bottom)/2,"Λₘ",ink)
+meter("摩尔电导率",lambda,5,"S·m²/mol",blue)
+meter("距极限差值",limit-lambda,5,"S·m²/mol",violet)

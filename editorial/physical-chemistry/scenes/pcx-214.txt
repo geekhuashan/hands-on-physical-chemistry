@@ -1,0 +1,73 @@
+同样一杯冰沙，换些糖能少多少冰？
+蔗糖摩尔分数1%
+蔗糖摩尔分数2%
+看冰沙|沿滑条逐份换配方，每杯平衡后再看，浅蓝冰晶缩小，青绿糖水仍填在冰晶之间。|n=n_\alpha+n_\beta
+量线段|琥珀点向右移时，冰端到点的蓝段变长，点到液端的青段缩短，两段各乘同侧的摩尔数。|n_\alpha z=n_\beta(x_\beta-z)
+算冰量|用青段除以整条线段，再乘整杯的摩尔数，沿虚线找到下方斜线上的冰量。|n_\alpha=n(1-z/x_\beta)
+假设同温平衡且每杯总量为十摩尔，杯中冰晶大小仅作示意，整杯蔗糖摩尔分数为百分之一时约有一百三十五克冰。
+半杯冰沙
+组成与冰量
+用糖替换水
+===画面===
+const u=ease(t,0,0.94), z0=0.005, zb=0.04, z=lerp(z0,k===0?0.01:0.02,u);
+const ice=10*(1-z/zb), mass=18*ice, scale=sqrt(ice/8.75);
+const xA=387, xB=596, xZ=lerp(xA,xB,z/zb), xI=lerp(xA,xB,z0/zb);
+const yTie=65, yBase=250, yTop=112, yIce=lerp(yBase,yTop,ice/10), yInit=lerp(yBase,yTop,0.875);
+const surface=lerp(149,128,(z-z0)/0.015);
+oval(157,260,107,10,faint,0.4);
+box(58,44,198,208,blue,0.09,31);
+box(66,surface,182,239-surface,aqua,0.24,18);
+oval(157,surface,90,10,aqua,0.3);
+line(73,surface,241,surface,aqua,2,0.72);
+for(let i=0;i<3;i++){
+const yy=surface+22+i*24;
+line(74,yy,87+i*3,yy,aqua,2,0.48);
+line(225-i*4,yy+8,239,yy+8,aqua,2,0.48);
+}
+for(let i=0;i<12;i++){
+const col=i%4, row=floor(i/4), cx=94+col*41+(row===1?7:0);
+const cy=115+row*43+4*sin(i*2.1)+(1-scale)*(112-row*24);
+const r=(15+3*cos(i*2.4))*scale, angle=i*1.37;
+for(let j=0;j<6;j++){
+const a=angle+j*pi/3, b=a+pi/3;
+const ra=r*(0.95+0.16*cos(i+j*2.2)), rb=r*(0.95+0.16*cos(i+(j+1)*2.2));
+line(cx,cy,cx+ra*cos(a),cy+ra*sin(a),blue,8,0.34);
+line(cx+ra*cos(a),cy+ra*sin(a),cx+rb*cos(b),cy+rb*sin(b),ink,1.55,0.82);
+}
+line(cx,cy,cx+r*0.82*cos(angle),cy+r*0.82*sin(angle),ink,1.2,0.48);
+}
+frame(58,44,198,208,muted,2.4,31);
+oval(157,47,98,16,blue,0.09);
+arc(157,47,1,0,2*pi,ink,1,0.35);
+line(73,66,73,106,ink,2,0.28);
+line(63,239,251,239,muted,2,0.47);
+for(let i=0;i<5;i++){
+const sy=91+26*i;
+line(255,sy,255+(i%2===0?13:8),sy,muted,1.4,0.8);
+}
+line(xA,yTie,xB,yTie,muted,2);
+line(xA,yTie,xZ,yTie,blue,5);
+line(xZ,yTie,xB,yTie,aqua,5);
+line(xA,53,xA,77,blue,2);
+line(xB,53,xB,77,aqua,2);
+ring(xI,yTie,7,muted,1.5,0.9);
+dot(xZ,yTie,5,gold);
+mark(609,64,"x",ink);
+for(let i=1;i<5;i++){
+const xx=lerp(xA,xB,i/5), yy=lerp(yBase,yTop,i/5);
+line(xx,yTop,xx,yBase,faint,1,0.6);
+line(xA,yy,xB,yy,faint,1,0.6);
+}
+arrow(xA,yBase,615,yBase,muted,1.6);
+arrow(xA,yBase,xA,96,muted,1.6);
+mark(366,108,"nα",ink);
+mark(609,270,"z",ink);
+line(xA,yTop,xB,yBase,blue,2,0.73);
+dash(xI,yInit,xI,yBase,muted,1.2,0.6);
+line(xI,yInit,xZ,yIce,gold,3,0.85);
+ring(xI,yInit,6,ink,1.3,0.8);
+dash(xZ,yTie+10,xZ,yBase,gold,1.2,0.65);
+dash(xA,yIce,xZ,yIce,gold,1.2,0.65);
+dot(xZ,yIce,5,gold);
+meter("冰质量",mass,1,"g",blue);
+meter("冰摩尔数",ice,2,"mol",gold);

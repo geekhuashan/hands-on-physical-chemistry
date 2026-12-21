@@ -1,0 +1,28 @@
+蓝白一对会数两遍吗？
+改变白珠比例
+从中央蓝珠A出发，沿灰虚线看z＝6个邻位。青弧占一圈的比例就是xB。随机混匀且蓝白各半时，每颗蓝珠平均遇到3颗白珠。总量取一摩尔，数遍所有蓝端就有1.5摩尔对，白端不用再报数。
+===画面===
+const xb=0.1+0.4*t
+const xa=1-xb
+const pairs=6*xa*xb
+const cx=320
+const cy=150
+for(let i=0;i<6;i++){
+const x=i==0?108:i==1?532:i==2?320:i==3?320:i==4?208:432
+const y=i==0?150:i==1?150:i==2?61:i==3?239:i==4?217:83
+const rank=i==0?0.18:i==1?0.64:i==2?0.31:i==3?0.82:i==4?0.44:0.95
+const white=rank<=xb
+dash(cx,cy,x,y,muted,2,0.65)
+dot(x,y,20,white?faint:blue)
+ring(x,y,20,white?muted:blue,2)
+dot(x-6,y-7,4,white?muted:faint,0.4)
+ring(x,y,28,faint,2)
+arc(x,y,28,-pi/2,-pi/2+2*pi*xb,aqua,4)
+}
+dot(cx,cy,29,blue)
+dot(cx-9,cy-10,6,faint,0.5)
+mark(320,195,"A",blue)
+mark(586,101,"xB",aqua)
+line(566,115,552,128,aqua,1)
+meter("白珠比例",100*xb,0,"%",aqua)
+meter("蓝白对数",pairs,2,"mol 对",blue)

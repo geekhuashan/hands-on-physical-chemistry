@@ -1,0 +1,31 @@
+主干少算了哪两块？
+从半副加牌
+紫框内的面积是主干少算的量。金色一格是积分式里的＋1，紫色余块是矩形比积分多出的量。到52张时，余块约1.896，取指数就是约6.66倍。虚线框面积为1＋ln N，罩住整块误差。
+===画面===
+const n=26+round(26*t)
+const a=(n>=27?27:1)*(n>=28?28:1)*(n>=29?29:1)*(n>=30?30:1)*(n>=31?31:1)*(n>=32?32:1)*(n>=33?33:1)*(n>=34?34:1)*(n>=35?35:1)
+const b=(n>=36?36:1)*(n>=37?37:1)*(n>=38?38:1)*(n>=39?39:1)*(n>=40?40:1)*(n>=41?41:1)*(n>=42?42:1)*(n>=43?43:1)*(n>=44?44:1)
+const c=(n>=45?45:1)*(n>=46?46:1)*(n>=47?47:1)*(n>=48?48:1)*(n>=49?49:1)*(n>=50?50:1)*(n>=51?51:1)*(n>=52?52:1)
+const sum=log(403291461126605635584000000*a*b*c)
+const main=n*log(n)-n
+const err=sum-main
+const d=99*sqrt(err)
+const bound=99*sqrt(1+log(n))
+const x=198
+const y=259
+box(x,y-d,d,d,violet,0.25)
+frame(x,y-d,d,d,violet,2)
+box(x,y-99,99,99,gold,0.7)
+frame(x,y-99,99,99,gold,2)
+dash(x,y-bound,x+bound,y-bound,muted,2)
+dash(x+bound,y-bound,x+bound,y,muted,2)
+dash(x,y-bound,x,y-d,muted,2)
+dash(x+d,y,x+bound,y,muted,2)
+line(157,209,188,209,gold,1.5)
+mark(140,209,"1",ink)
+line(x+d,y-d+18,417,y-d+18,violet,1.5)
+mark(438,y-d+18,"O",violet)
+line(x+bound,y-bound,451,y-bound,muted,1.5)
+mark(502,y-bound,"1+lnN",muted)
+meter("主干少算",err,3,"",violet)
+meter("积分差倍数",exp(err-1),2,"倍",gold)

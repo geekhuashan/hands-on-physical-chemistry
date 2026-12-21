@@ -1,0 +1,40 @@
+同样剩八成，为什么要等更久？
+降低冷藏温度
+灰瓶在第五天到八成。两瓶液面齐平，青色深浅示意 C/C₀。降到四度，同在第五天，右瓶颜色更深。两瓶到线所需的 −ln f 一样，右瓶的 k 更小，所以金点要沿时间尺走到约第六点八天。
+===画面===
+const temp=281.15-4*t
+const refRate=-log(0.8)/5
+const rate=refRate*exp(50000/8.314*(1/281.15-1/temp))
+const days=-log(0.8)/rate
+const leftFraction=exp(-refRate*5)
+const rightFraction=exp(-rate*5)
+const x=365+96*(days-5)
+const leftOpacity=0.25+0.45*leftFraction
+const rightOpacity=0.25+0.45*rightFraction
+box(131,101,108,91,aqua,leftOpacity,13)
+box(341,101,108,91,aqua,rightOpacity,13)
+frame(131,78,108,118,muted,2,14)
+frame(341,78,108,118,blue,2,14)
+frame(160,57,50,22,muted,2,4)
+frame(370,57,50,22,blue,2,4)
+box(156,46,58,12,muted,0.75,3)
+box(366,46,58,12,blue,0.75,3)
+line(139,101,230,101,aqua,2)
+line(349,101,440,101,aqua,2)
+line(143,114,143,174,ink,2,0.17)
+line(353,114,353,174,ink,2,0.17)
+dash(185,200,365,235,muted,2)
+dash(395,200,x,235,blue,2)
+arrow(82,235,580,235,muted,2)
+for(let i=0;i<4;i++){
+const tick=269+96*i
+line(tick,231,tick,239,muted,2)
+}
+ring(365,235,8,muted,2)
+dot(x,235,5,gold)
+mark(185,222,"k₁",muted)
+mark(438,214,"k₂",blue)
+mark(365,264,"5",muted)
+mark(584,262,"t",ink)
+meter("冷藏温度",temp-273.15,1,"°C",blue)
+meter("八成用时",days,1,"天",gold)

@@ -1,0 +1,33 @@
+负号怎样把热流翻向冷面？
+减小两面温差
+玻璃左暖右冷，蓝箭头∇T指向升温的左方，青箭头J_q指向冷面。厚度d保持四毫米，导热系数κ恒为一。温差从四开尔文减到两开尔文，两支箭头的长度都减半。
+===画面===
+const dT=4-2*t;
+const grad=dT/0.004;
+const flux=grad;
+const L=180*grad/1000;
+frame(110,90,420,115,muted,2,1,5);
+line(110,92,110,203,blue,6);
+line(530,92,530,203,aqua,6);
+for(let i=0;i<13;i++){
+const x=128+32*i;
+line(x,98,x,197,faint,1);
+}
+for(let i=0;i<4;i++){
+const y=110+24*i;
+line(115,y,525,y,blue,1,0.13);
+}
+line(110,215,110,234,muted,1);
+line(530,215,530,234,muted,1);
+line(110,228,530,228,muted,1);
+line(110,224,110,232,muted,2);
+line(530,224,530,232,muted,2);
+arrow(320+L/2,60,320-L/2,60,blue,4);
+arrow(320-L/2,150,320+L/2,150,aqua,6);
+mark(320,30,"∇T",blue);
+mark(320,183,"J_q",aqua);
+mark(78,146,"Tₕ",blue);
+mark(562,146,"T꜀",aqua);
+mark(320,257,"d",ink);
+meter("温度梯度",grad,0,"K/m",blue);
+meter("热流密度",flux,0,"W/m²",aqua);

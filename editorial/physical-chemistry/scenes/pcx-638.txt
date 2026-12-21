@@ -1,0 +1,73 @@
+放热产物越多，光就一定变强吗？
+上层600/s
+上层1500/s
+产物入格|看青色产物持续流入，上排分成三格，下排只有一格，亮点随时间积累。|N_i(t)=J_i\tau_i(1-e^{-t/\tau_i})
+进出相抵|沿右侧曲线看亮点前进，人数越多流出越快，曲线逐渐变平时进出相抵。|\dot N_i=J_i-N_i/\tau_i
+逐格比较|比较彩色竖线两端，上层每格超过下层才有反转，切换补给可见高低翻转。|\frac{N_{u,s}}{g_u}=\frac{2J_u}{3},\quad\frac{N_{l,s}}{g_l}=900
+假设弱光、两层独立恒定补给且初始为空，动画推演24秒模型时间，主例上层稳态每格400个，每个亮点示意100个分子。
+生成态分格
+每格人数
+持续补入产物
+===画面===
+const u=ease(t,0,0.9), s=24*u, Ju=k===0?600:1500;
+const Nu=Ju*2*(1-exp(-s/2)), Nl=900*(1-exp(-s/3)), pu=Nu/3, pl=Nl;
+const xu=380+220*u, yu=250-0.18*pu, yl=250-0.18*pl;
+box(22,20,270,260,faint,0.18,16);
+box(350,20,268,260,faint,0.12,16);
+dash(42,152,274,152,muted,1,0.4);
+frame(48,76,222,62,muted,2,8);
+line(122,76,122,138,muted,2);
+line(196,76,196,138,muted,2);
+frame(48,198,222,62,muted,2,8);
+box(58,125,54,5,blue,0.5,2);
+box(132,125,54,5,blue,0.5,2);
+box(206,125,54,5,blue,0.5,2);
+box(58,247,202,5,aqua,0.5,2);
+mark(34,105,"u",blue);
+mark(34,226,"l",aqua);
+for(let i=0;i<3;i++){
+const cx=85+74*i;
+arrow(cx,33,cx,67,blue,2,0.8);
+const py=36+29*((s*0.65+i/3)-floor(s*0.65+i/3));
+dot(cx,py,3,blue);
+arrow(cx+19,139,cx+19,166,muted,2,0.7);
+const oy=142+20*((s*0.4+i/3)-floor(s*0.4+i/3));
+dot(cx+19,oy,2.5,blue,min(1,pu/400));
+}
+arrow(159,160,159,189,aqua,2,0.8);
+dot(159,162+24*((s*0.5)-floor(s*0.5)),3,aqua);
+arrow(273,228,285,228,muted,2,0.8);
+for(let i=0;i<30;i++){
+const cell=floor(i/10), j=i-cell*10, fraction=clip(pu/100-j);
+dot(67+74*cell+12*(j-5*floor(j/5)),96+17*floor(j/5),4,blue,fraction);
+}
+for(let i=0;i<9;i++){
+dot(72+21*i,226,5,aqua,clip(pl/100-i));
+}
+line(380,250,605,250,muted,2);
+line(380,250,380,42,muted,2);
+arrow(595,250,608,250,muted,2);
+arrow(380,54,380,40,muted,2);
+mark(603,269,"t",ink);
+mark(366,38,"N/g",ink);
+dash(382,250-0.18*Ju*2/3,600,250-0.18*Ju*2/3,blue,1,0.4);
+dash(382,88,600,88,aqua,1,0.4);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, q=min(b,u), xa=380+220*a, xb=380+220*b;
+const ua=250-0.18*Ju*2/3*(1-exp(-24*a/2)), ub=250-0.18*Ju*2/3*(1-exp(-24*b/2));
+const la=250-162*(1-exp(-24*a/3)), lb=250-162*(1-exp(-24*b/3));
+line(xa,ua,xb,ub,blue,1,0.25);
+line(xa,la,xb,lb,aqua,1,0.25);
+if(a<u){
+line(xa,ua,380+220*q,250-0.18*Ju*2/3*(1-exp(-24*q/2)),blue,3);
+line(xa,la,380+220*q,250-162*(1-exp(-24*q/3)),aqua,3);
+}
+}
+dash(xu,250,xu,min(yu,yl),muted,1,0.65);
+line(xu,yu,xu,yl,pu>pl?gold:red,4,0.8);
+dot(380,250,4,ink,0.7);
+dot(xu,yu,5,blue);
+dot(xu,yl,5,aqua);
+ring(xu,yu,8,gold,2);
+meter("上层每格",pu,0,"个",blue);
+meter("下层每格",pl,0,"个",aqua);

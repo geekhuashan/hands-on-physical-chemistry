@@ -1,0 +1,33 @@
+换到盐水点起步，少了哪一段？
+增加投盐量
+把起点搬到盐水点γ，盐水指向自己，位移就是零。青绿虚线指向油，蓝箭头只走它的fᵦ倍，紫箭头再走盐方向的fₐ倍。油的份额从0.30降到0.25，蓝箭头也跟着缩短，两段接起来仍到Z。
+===画面===
+const n = 10 + 2 * t
+const fa = (7 / 3 + 2 * t) / n
+const fb = 3 / n
+const left = 80
+const base = 243
+const sx = 485
+const sy = 194
+const gx = left + 0.10 * sx
+const ax = left + sx
+const top = base - sy
+const bx = gx - 0.10 * sx * fb
+const by = base - sy * fb
+const zx = bx + 0.90 * sx * fa
+dash(gx,base,left,top,aqua,2)
+line(left,top,ax,base,faint,2)
+line(gx,base,ax,base,muted,2)
+arrow(gx,base,zx,by,gold,3,0.8)
+arrow(gx,base,bx,by,blue,5)
+arrow(bx,by,zx,by,violet,5)
+ring(gx,base,6,aqua,2)
+dot(left,top,4,blue)
+dot(ax,base,4,violet)
+dot(zx,by,6,gold)
+mark(gx,268,"γ",aqua)
+mark(left - 21,top,"β",blue)
+mark(ax + 20,base,"α",violet)
+mark(zx + 17,by - 18,"Z",gold)
+meter("油份额",fb,3,"无量纲",blue)
+meter("固盐份额",fa,3,"无量纲",violet)

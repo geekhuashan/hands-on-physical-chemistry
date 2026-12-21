@@ -1,0 +1,76 @@
+同一杯温水能报出两个温度吗？
+上端40 ℃
+上端60 ℃
+入水回温|探针刚入水时比杯水凉，琥珀色感温头逐渐升温，右图引导线随电阻一起上移。|T_p\to T_w
+两点定标|沿蓝线看两个标定点的横向温差和纵向电阻差，后者除以前者就是换算斜率。|a=\frac{R_2-R_1}{T_2-T_1}
+电阻换温|沿琥珀色横线找到蓝线上的交点，再向下读报温，两档在同一电阻下会停在不同位置。|T=T_1+\frac{R-R_1}{a}
+假设杯水恒温，探针从二十摄氏度回温至电阻读数约为103 Ω，两档按各自的标定直线报出约27.5和26.7摄氏度。
+杯中探针
+电阻标定
+延长浸水时间
+===画面===
+const u=min(t/0.94,1), warm=1-exp(-7*u), resistance=100+3*warm, slope=k===0?0.4:0.45;
+const reported=20+(resistance-100)/slope, x0=382, y0=229, sx=5.05, sy=9;
+const endT=k===0?40:60, endR=k===0?108:118, endX=x0+(endT-20)*sx, endY=y0-(endR-100)*sy;
+const px=x0+(reported-20)*sx, py=y0-(resistance-100)*sy, guide=0.32+0.54*ease(t,0.28,0.7);
+const flow=(1-warm), rise=7*ease(t,0,0.18), tip=185+rise;
+box(0,0,640,300,faint);
+line(321,34,321,266,faint,1,0.48);
+oval(156,258,101,11,faint,0.34);
+box(64,95,185,155,blue,0.08,19);
+box(70,136,173,109,blue,0.25,14);
+oval(156,137,86,9,aqua,0.29);
+oval(156,137,85,5,blue,0.29);
+frame(64,95,185,155,muted,2,19);
+oval(156,98,92,12,blue,0.12);
+arc(156,98,92,0.04,0.10,muted,1,0.35);
+line(82,102,230,102,muted,1,0.49);
+line(76,119,76,225,ink,2,0.29);
+for(let i=0;i<6;i++){
+const gy=120+18*i, length=i===0?16:i===3?16:9;
+line(229-length,gy,229,gy,ink,1,0.46);
+}
+line(91,238,221,238,blue,2,0.37);
+box(146,60+rise,20,tip-56-rise,muted,1,9);
+box(149,62+rise,5,tip-64-rise,ink,0.72,2);
+box(128,35+rise,56,39,ink,1,9);
+box(132,39+rise,48,31,muted,1,6);
+box(140,47+rise,32,14,faint,1,4);
+line(146,54+rise,166,54+rise,aqua,2,0.55+0.45*warm);
+oval(156,tip,16+9*warm,19+12*warm,gold,0.08+0.18*warm);
+box(147,tip-12,18,24,gold,0.30+0.70*warm,8);
+dot(156,tip,3,ink,0.48+0.44*warm);
+arrow(104,tip-15,136,tip-4,aqua,2,0.88*flow);
+arrow(208,tip+15,176,tip+4,aqua,2,0.88*flow);
+for(let i=0;i<5;i++){
+const gx=x0+i*10*sx, gy=y0-i*5*sy;
+line(gx,53,gx,247,faint,1,0.35);
+line(365,gy,596,gy,faint,1,0.35);
+}
+arrow(365,247,601,247,muted,2);
+arrow(365,247,365,46,muted,2);
+mark(607,267,"T",ink);
+mark(364,32,"R",ink);
+for(let i=0;i<24;i++){
+const d1=i*40/24, d2=(i+1)*40/24;
+const r1=0.4*d1+0.005*pow(max(d1-20,0),2), r2=0.4*d2+0.005*pow(max(d2-20,0),2);
+line(x0+d1*sx,y0-r1*sy,x0+d2*sx,y0-r2*sy,violet,2,0.67);
+}
+dash(x0,y0,endX,y0,blue,1,guide*0.56);
+dash(endX,y0,endX,endY,blue,1,guide*0.56);
+line(x0,y0,endX,endY,blue,2,0.83);
+line(x0,y0,px,py,gold,3,0.92);
+dash(366,py,px,py,gold,1,guide);
+dash(px,py,px,247,gold,1,guide);
+ring(x0,y0,5,ink,1,0.85);
+dot(endX,endY,5,blue);
+if(k===1){
+const midX=x0+20*sx, midY=y0-8*sy;
+line(midX,midY,midX,midY-sy,red,2,0.81);
+dot(midX,midY,3,violet);
+dot(midX,midY-sy,3,red);
+}
+dot(px,py,8,gold,0.20);
+dot(px,py,4,gold);
+meter("探针电阻",resistance,1,"Ω",blue);
+meter("换算温度",reported,1,"℃",gold);

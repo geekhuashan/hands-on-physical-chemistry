@@ -1,0 +1,37 @@
+热和功怎样合成高度差？
+增加熵的降幅
+沿青绿边减小熵，红箭头表示温度乘熵变化带来的下降。沿蓝边减小体积，蓝箭头表示负压强乘体积变化带来的上升。两箭头等长时，金点与起点等高，内能变化为零。
+===画面===
+const fraction=(1+2*t)/3
+const sx=260-130*fraction
+const sy=111+90*fraction
+const dx=sx+201
+const dy=sy-21
+const base=138+18*fraction
+const entropy=-0.10-0.20*t
+const internal=60+300*entropy
+for(let i=0;i<20;i++){
+const f=i/19
+line(260-130*f,111+90*f,461-130*f,90+90*f,aqua,4.5,0.14)
+}
+line(260,111,130,201,muted,1.4,0.6)
+line(130,201,331,180,muted,1.4,0.6)
+line(331,180,461,90,muted,1.4,0.6)
+line(260,111,461,90,muted,1.4,0.6)
+dash(260,111,sx,111+18*fraction,muted,1.6)
+dash(sx,111+18*fraction,dx,base,muted,1.6)
+dash(sx,sy,dx,sy+27,muted,1.6)
+line(260,111,sx,sy,aqua,4)
+line(sx,sy,dx,dy,blue,4)
+arrow(sx,111+18*fraction,sx,sy,red,3)
+arrow(dx,sy+27,dx,dy,blue,3)
+dash(dx,base,dx+27,base,muted,1.5)
+line(dx,dy,dx+27,dy,gold,1.7)
+line(dx+27,base,dx+27,dy,gold,3)
+dot(260,111,5,ink)
+dot(dx,dy,6,gold)
+mark(94,165,"dS",aqua)
+mark(281,254,"dV",blue)
+mark(dx+63,(base+dy)/2,"dU",ink)
+meter("熵的变化",entropy,2,"mJ/K",aqua)
+meter("内能变化",internal,0,"mJ",gold)

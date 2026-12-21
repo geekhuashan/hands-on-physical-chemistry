@@ -1,0 +1,30 @@
+平方根为什么能缩小占比？
+扩大平均数
+把方差等于N̄画成蓝色正方形，面积代表N̄，边长就代表σₙ。这是数学示意，均值从4增到36，边长只从2增到6。金色边长与面积相比，占比便从50%降到约17%，对应式中的倒数平方根。
+===画面===
+const s=2+4*t;
+const n=s*s;
+const side=30*s;
+const left=320-side/2;
+const top=150-side/2;
+const right=320+side/2;
+const bottom=150+side/2;
+frame(230,60,180,180,faint,1);
+box(left,top,side,side,blue,0.13);
+for(let i=1;i<6;i++){
+const offset=30*i;
+if(offset<side){
+line(left+offset,top,left+offset,bottom,blue,1,0.3);
+line(left,top+offset,right,top+offset,blue,1,0.3);
+}
+}
+frame(left,top,side,side,blue,2);
+line(left,bottom,right,bottom,gold,5);
+line(left,bottom+12,left,bottom+26,gold,2);
+line(right,bottom+12,right,bottom+26,gold,2);
+arrow(320,bottom+19,right,bottom+19,gold,2);
+arrow(320,bottom+19,left,bottom+19,gold,2);
+mark(320,150,"N̄",ink);
+mark(320,bottom+47,"σₙ",ink);
+meter("标准差",s,1,"个",gold);
+meter("相对涨落",100/s,1,"%",blue);

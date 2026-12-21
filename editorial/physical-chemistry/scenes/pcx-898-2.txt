@@ -1,0 +1,42 @@
+J乘J加一怎么数出来？
+升高转动级
+左侧每块方砖代表一个转动常数B。拖到J＝2时，两排各有三块，共六块。一般有J排，每排J＋1块。右侧横线的高度表示Eⱼ除以hc，金线标出当前能级。
+===画面===
+const j = min(4,floor(5*t))
+const phase = min(1,5*t-j)
+const n = j*(j+1)
+const y = 240-9*n
+const size = 31
+const left = 208-(j+1)*size/2
+const top = 157-j*size/2
+line(109,233,307,233,muted,2)
+line(122,241,294,241,faint,2)
+for(let i=0;i<20;i++){
+const row = floor(i/5)
+const col = i-5*row
+if(row<j){
+if(col<=j){
+const dx = row==j-1 ? -15*(1-phase) : 0
+box(left+col*size+dx,top+row*size,size-3,size-3,blue,0.2,3)
+frame(left+col*size+dx,top+row*size,size-3,size-3,blue,1.5,1,3)
+}
+}
+}
+if(j==0){
+frame(192,142,30,30,muted,1.5,0.65,3)
+line(197,167,217,147,muted,1.5)
+}
+dash(336,240,513,240,muted,1)
+for(let i=0;i<5;i++){
+const level = 240-9*i*(i+1)
+const shade = i==j ? gold : muted
+line(397,level,510,level,shade,3)
+}
+arrow(360,244,360,54,muted,2)
+if(j>0){
+arrow(381,240,381,y,gold,2)
+}
+mark(360,30,"Ẽ",ink)
+mark(549,y,j==0 ? "J＝0" : j==1 ? "J＝1" : j==2 ? "J＝2" : j==3 ? "J＝3" : "J＝4",gold)
+meter("转动级",j,0,"",blue)
+meter("能级波数",1.93*n,2,"cm⁻¹",blue)

@@ -1,0 +1,37 @@
+输入的功存进记忆了吗？
+增加复位数
+示意图用同一条灰虚线对齐复位前后的阱底。把三个位都归零，右阱占据变成左阱占据，前后平均内能仍相同，ΔU为零。按各半起点的可逆下限，金箭头送入的功和青箭头排出的热都约为8.61仄焦。
+===画面===
+const n = 1+floor(7*t)
+const q = n*1.380649e-2*300*log(2)
+const reach = 40+8*n
+frame(153,43,334,211,muted,2,14)
+dash(172,200,468,200,muted,1)
+line(320,57,320,240,faint,1)
+for(let i=0;i<64;i++){
+const j = i<32 ? i : i-32
+const x0 = i<32 ? 172 : 331
+const u = j/32
+const v = (j+1)/32
+line(x0+137*u,162+38*sin(2*pi*u)*sin(2*pi*u),x0+137*v,162+38*sin(2*pi*v)*sin(2*pi*v),ink,2)
+}
+for(let i=0;i<8;i++){
+const row = floor(i/2)
+const col = i-2*row
+const xp = col==0 ? 202 : 271
+const yy = 91+22*row
+ring(xp,yy,6,muted,1)
+ring(358+15*col,yy,6,muted,1)
+if(i<n){
+dot(xp,yy,5,blue)
+dot(358+15*col,yy,5,aqua)
+}
+}
+arrow(156-reach,141,150,141,gold,4)
+arrow(490,141,490+reach,141,aqua,4)
+arrow(288,225,352,225,muted,2)
+mark(86,107,"W",gold)
+mark(552,107,"Q",aqua)
+mark(320,276,"ΔU",ink)
+meter("输入功",q,2,"zJ",gold)
+meter("排出热",q,2,"zJ",aqua)

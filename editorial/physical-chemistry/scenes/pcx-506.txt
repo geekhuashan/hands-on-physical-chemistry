@@ -1,0 +1,70 @@
+锌减半，电池能少送多少电荷？
+锌10毫摩尔
+锌5毫摩尔
+按键放电|沿上方金线看电子从锌负极流向正极，每转化一份锌就有两份电子通过外电路。|n_e=2\Delta n_{\mathrm{Zn}}
+两端记账|右图两条斜线同步下降，每通过一份电子，正极就消耗一份二氧化锰，先触底的一极决定上限。|n_e^{\max}=\min(2n_{\mathrm{Zn},0},n_{\mathrm{MnO_2},0})
+算出电荷|沿金色竖线读横轴，把电子的摩尔数乘以法拉第常数，锌减半时终点向左移了约六分之一。|Q=Fn_e
+假设水充足且全程按初段反应计，原量锌一侧的二氧化锰先耗尽，放电终点读作一千一百五十八库仑。
+遥控器电池
+两极剩余余量
+推进放电
+===画面===
+const u=ease(t,0,0.92), z=k===0?0.010:0.005, m=0.012, limit=min(2*z,m), n=u*limit, q=96500*n;
+const zr=max(0,2*z-n), mr=max(0,m-n), x=384+216*n/0.012, yz=234-4200*zr, ym=234-8400*mr;
+const zw=70*z/0.010, zwr=70*zr/0.020, mwr=67*mr/m, flow=1-ease(t,0.89,0.92);
+box(35,107,236,115,faint,0.22,18);
+frame(35,107,236,115,muted,2,18);
+box(271,145,12,39,muted,0.85,4);
+box(43,130,11,69,muted,0.7,4);
+box(57,128,194,76,aqua,0.09,9);
+box(58,135,zw,61,violet,0.52,5);
+box(183,135,67,61,violet,0.52,5);
+if(zwr>0) {
+box(58,135,zwr,61,blue,0.92,4);
+}
+if(mwr>0) {
+box(250-mwr,135,mwr,61,aqua,0.86,4);
+}
+frame(58,135,70,61,blue,1,0.33,5);
+frame(183,135,67,61,aqua,1,0.40,5);
+box(149,128,18,76,muted,0.25,5);
+for(let i=0;i<7;i++){
+line(153,136+10*i,163,136+10*i,muted,1,0.65);
+}
+line(48,130,48,63,muted,2);
+line(48,63,255,63,gold,2,0.55);
+line(255,63,255,164,muted,2);
+line(255,164,272,164,muted,2);
+box(127,45,49,36,muted,1,10);
+box(134,52+4*u,35,19,gold,0.9,6);
+arrow(78,63,112,63,gold,2);
+arrow(188,63,227,63,gold,2);
+for(let i=0;i<3;i++){
+const p=u*6+i/3-floor(u*6+i/3);
+dot(52+199*p,63,3,gold,flow);
+}
+arrow(177,215,137,215,aqua,2,0.4+0.6*flow);
+mark(96,254,"Zn",blue);
+mark(158,254,"OH⁻",aqua);
+mark(205,34,"e⁻",gold);
+for(let i=0;i<4;i++){
+const gy=66+42*i;
+line(384,gy,600,gy,faint,1,0.55);
+}
+arrow(384,234,384,45,muted,2);
+arrow(384,234,613,234,muted,2);
+mark(364,47,"n",ink);
+mark(384,257,"0",ink); mark(564,257,"10",ink); mark(600,257,"12",ink); mark(510,280,"nₑ (mmol)",ink);
+const end=384+216*limit/0.012, z0=234-8400*z, m0=234-8400*m;
+line(384,z0,end,234-4200*(2*z-limit),blue,2,0.38);
+line(384,m0,end,234-8400*(m-limit),aqua,2,0.38);
+ring(384,z0,4,blue,1.5);
+ring(384,m0,4,aqua,1.5);
+dash(x,234,x,min(yz,ym),gold,1,0.67);
+line(384,z0,x,yz,blue,3);
+line(384,m0,x,ym,aqua,3);
+dot(x,yz,4,blue);
+dot(x,ym,4,aqua);
+ring(x,k===0?ym:yz,7,gold,2);
+meter("剩余锌",zr*500,2,"mmol",blue);
+meter("已送电荷",q,1,"C",blue);

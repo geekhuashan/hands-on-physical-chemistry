@@ -1,0 +1,35 @@
+杯底多出来的盐从哪来？
+拖向更冷一档
+示意图里，蓝块表示母液里的 nᴸ，金块表示杯底的 nˢ，两排合起来就是甲盐的初始量 n₀。往冷处拖，蓝排从 0.120 摩尔缩到 0.090 摩尔，少的那 0.030 摩尔全补到金排，所以两排总量不变。
+===画面===
+const liquid=(120-30*t)/1000
+const solid=0.180-liquid
+const start=160
+const blueWidth=300*liquid/0.180
+const goldWidth=300*solid/0.180
+box(113,94,414,145,aqua,0.12,12)
+line(112,56,112,227,ink,3)
+line(528,56,528,227,ink,3)
+arc(125,227,13,pi/2,pi,ink,3)
+arc(515,227,13,0,pi/2,ink,3)
+line(125,240,515,240,ink,3)
+line(119,94,521,94,aqua,2)
+dash(start,68,start+300,68,muted,1)
+line(start,62,start,74,muted,2)
+line(start+300,62,start+300,74,muted,2)
+mark(310,43,"n₀",ink)
+box(start,118,blueWidth,28,blue,0.82,4)
+box(start,208,goldWidth,30,gold,0.9,3)
+for(let i=1;i<18;i++){
+if(1000*liquid>10*i){
+line(start+300*i/18,120,start+300*i/18,144,ink,1,0.28)
+}
+if(1000*solid>10*i+0.000001){
+line(start+300*i/18,210,start+300*i/18,236,ink,1,0.36)
+}
+}
+arrow(start+blueWidth,154,start+goldWidth,199,gold,2)
+mark(473,132,"nᴸ",blue)
+mark(473,221,"nˢ",ink)
+meter("液相甲盐",liquid,3,"mol",blue)
+meter("固相甲盐",solid,3,"mol",gold)

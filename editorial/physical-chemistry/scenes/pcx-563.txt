@@ -1,0 +1,71 @@
+样瓶离开冰箱一小时还剩多少成分？
+先五度后卅五度
+全程二十度
+瓶中余量|拖动滑条看瓶中圆点变淡，每一小段都按当时的余量扣掉一小部分。|-\frac{dc}{c}=k[T(t)]\,dt
+累加消耗|右侧金点向右走，扫过的蓝面积逐段累加，同样宽的一段越高贡献越大。|A=\int_0^t k[T(s)]\,ds
+求剩余量|走满一小时，把右侧累计面积取负再求指数，就得到左侧瓶中剩余的百分比。|c/c_0=e^{-A}
+假设瓶内混合均匀、体积恒定，样品温度按指定值瞬时切换，先冷后热的一小时结束时约剩百分之七十四。
+配方样瓶
+速率累积
+推进样品经历
+===画面===
+const u=min(t/0.94,1), minutes=60*u, cold=k==0&&minutes<30;
+const rate=k==1?0.003:(cold?0.001:0.009), area=k==1?0.003*minutes:0.001*min(minutes,30)+0.009*max(0,minutes-30);
+const remaining=exp(-area), temperature=k==1?20:(cold?5:35), thermal=k==1?aqua:(cold?blue:red);
+const x0=380, x1=602, y0=247, scale=18500, mid=(x0+x1)/2;
+const x=x0+(x1-x0)*u, y=y0-scale*rate, low=y0-scale*0.001, high=y0-scale*0.009, steady=y0-scale*0.003;
+line(320,36,320,264,faint,1,0.65);
+oval(157,253,96,8,muted,0.18);
+box(79,80,156,168,blue,0.11,23);
+box(120,51,74,51,blue,0.15,10);
+box(83,115,148,128,thermal,0.24,17);
+line(91,115,223,115,thermal,3,0.9);
+frame(79,80,156,168,ink,2,0.85,23);
+line(119,80,119,54,ink,2,0.85);
+line(195,80,195,54,ink,2,0.85);
+box(111,34,92,24,muted,0.9,6);
+frame(111,34,92,24,ink,1.5,0.8,6);
+for(let i=0;i<9;i++){
+line(121+i*9,39,121+i*9,53,faint,1.4,0.85);
+}
+line(91,94,91,139,ink,2,0.48);
+line(91,145,91,168,ink,2,0.26);
+for(let i=0;i<30;i++){
+const col=i%6, row=floor(i/6), px=107+19*col+2*sin(i*3.1+u*6), py=129+23*row+2*cos(i*2.4+u*6);
+ring(px,py,4.8,ink,1,0.26);
+dot(px,py,4.1,aqua,0.9*remaining);
+}
+line(260,112,260,222,muted,3,0.8);
+line(260,222,260,222-(temperature-5)*3.2,thermal,4,1);
+dot(260,222,8,thermal,1);
+for(let i=0;i<7;i++){
+line(266,222-i*16,273,222-i*16,muted,1,0.75);
+}
+for(let i=1;i<5;i++){
+line(x0,y0-i*37,x1,y0-i*37,faint,1,0.58);
+}
+line(x0,steady,x1,steady,faint,1,0.56);
+dash(mid,58,mid,y0,faint,1,0.75);
+for(let i=0;i<60;i++){
+const left=x0+(x1-x0)*i/60, width=min((x1-x0)/60,x-left), h=scale*(k==1?0.003:(i<30?0.001:0.009));
+if(width>0){
+box(left,y0-h,width,h,blue,0.32);
+line(left,y0-h,left,y0,blue,1,0.38);
+}
+}
+if(k==0){
+line(x0,low,mid,low,blue,2.5,1);
+dash(mid,low,mid,high,blue,1.5,0.75);
+line(mid,high,x1,high,blue,2.5,1);
+}else{
+line(x0,steady,x1,steady,aqua,2.5,1);
+}
+arrow(x0,y0,612,y0,muted,2);
+arrow(x0,y0,x0,50,muted,2);
+mark(606,267,"t",ink);
+mark(359,59,"k",ink);
+dash(x0,y,x,y,gold,1,0.58);
+line(x,y0,x,y,gold,2.5,0.96);
+dot(x,y,5,gold);
+meter("剩余",100*remaining,1,"%",aqua);
+meter("累计量",area,3,"",gold);

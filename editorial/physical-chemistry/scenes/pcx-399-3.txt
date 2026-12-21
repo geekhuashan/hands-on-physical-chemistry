@@ -1,0 +1,34 @@
+充电功为什么要除以二？
+增加已充电荷
+取0.60纳米那档，金点走到qᵢ的一半时，电势也只降到终值的一半。青色三角形在零线下，表示负功。每一刻围住它的金色矩形，宽是已充电荷，高是此刻电势的幅度，斜边正好把矩形平分。
+===画面===
+const qi=1.602176634e-19
+const kB=1.380649e-23
+const T=298.15
+const lnGamma=-0.117/(1+0.60/3.04)
+const psi=2*kB*T*lnGamma/qi
+const q=qi*t
+const potential=psi*t
+const x=111+433*q/qi
+const y=75+151*potential/psi
+arrow(111,75,598,75,muted,1.5)
+arrow(111,253,111,30,muted,1.5)
+mark(613,75,"q",muted)
+mark(80,39,"ψ",muted)
+mark(88,76,"0",muted)
+dash(111,75,544,226,muted,1.5)
+dash(544,75,544,226,faint,1)
+dash(111,226,544,226,faint,1)
+mark(544,50,"qᵢ",muted)
+for(let i=0;i<90;i++){
+const f=(i+0.5)/90
+if(f<t){
+line(111+433*f,77,111+433*f,75+151*f,aqua,5,0.42)
+}
+}
+dash(111,y,x,y,gold,1.5)
+line(x,75,x,y,gold,2)
+line(111,75,x,y,blue,2.5)
+dot(x,y,6,gold)
+meter("已充电荷",q/qi,2,"e",gold)
+meter("累计充电功",q*potential/2*1e22,2,"10⁻²² J",blue)

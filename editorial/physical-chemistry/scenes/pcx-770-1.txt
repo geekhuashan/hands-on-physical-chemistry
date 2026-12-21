@@ -1,0 +1,25 @@
+多等的24秒该除以谁？
+拉长过线时间
+示意两种液体在管中各自匀速前进100秒。蓝点刚到第二道刻线，金点还差一段红线。金点走完这段还要24秒，用多等的24秒除以蓝点走完全程的100秒，等密度时就得到ηₛₚ＝0.24。
+===画面===
+const time=100+24*t
+const ratio=time/100
+const front=112+416/ratio
+frame(45,112,550,78,muted,2,1,29)
+line(66,128,574,128,faint,2)
+line(66,174,574,174,faint,2)
+line(112,99,112,202,ink,2)
+line(528,99,528,202,ink,2)
+line(112,138,528,138,blue,3,0.45)
+line(112,163,front,163,gold,3,0.65)
+dot(528,138,7,blue)
+dot(front,163,7,gold)
+dash(front,177,front,219,muted,1)
+dash(528,203,528,219,muted,1)
+if (front<528) {
+line(front,219,528,219,red,3)
+}
+mark(528,76,"ηₛ",blue)
+mark(front,247,"η",gold)
+meter("胶液时间",time,1,"s",gold)
+meter("增比黏度",ratio-1,2,"",blue)

@@ -1,0 +1,42 @@
+除以厚度后，图上剩下什么？
+缩窄速率档
+青色面积表示这一档的概率。把它摊成同宽的长方形，金线的高度就是概率除以档宽所得的平均密度。左端固定在每秒三百米，当档宽趋于零时，平均密度趋近蓝线在左端的高度。
+===画面===
+const a=4.65e-26/(2*1.38e-23*300)
+const c=4*pi*pow(a/pi,1.5)
+const dv=300-299*t
+const v=300
+const x0=76
+const y0=248
+const sx=0.56
+const sy=95000
+const xa=x0+sx*v
+const xb=xa+sx*dv
+const l=v+(0.5-0.5*sqrt(3/5))*dv
+const m=v+0.5*dv
+const h=v+(0.5+0.5*sqrt(3/5))*dv
+const avg=c*(5*l*l*exp(-a*l*l)+8*m*m*exp(-a*m*m)+5*h*h*exp(-a*h*h))/18
+dash(x0,y0-sy*0.001,x0+500,y0-sy*0.001,muted,1,0.45)
+arrow(x0,y0,601,y0,muted,1.5)
+arrow(x0,y0,x0,32,muted,1.5)
+for(let i=0;i<40;i++){
+const p=v+i*dv/40
+const q=p+dv/80
+const density=c*q*q*exp(-a*q*q)
+box(x0+sx*p,y0-sy*density,sx*dv/40,sy*density,aqua,0.48)
+}
+for(let i=0;i<80;i++){
+const p=11*i
+const q=p+11
+line(x0+sx*p,y0-sy*c*p*p*exp(-a*p*p),x0+sx*q,y0-sy*c*q*q*exp(-a*q*q),blue,2.4)
+}
+dash(xa,y0,xa,y0-sy*c*v*v*exp(-a*v*v),ink,1)
+dash(xb,y0,xb,y0-sy*avg,gold,1.5)
+line(xa,y0-sy*avg,xb,y0-sy*avg,gold,3)
+dot((xa+xb)/2,y0-sy*avg,3,gold)
+mark(46,39,"f",muted)
+mark(608,265,"v",muted)
+mark(xa-18,270,"v",ink)
+mark((xa+xb)/2+18,270,"dv",gold)
+meter("档宽",dv,0,"m/s",gold)
+meter("平均密度",avg,6,"s/m",gold)

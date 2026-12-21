@@ -1,0 +1,73 @@
+窗边空气框大一倍，分子数更稳吗？
+一立方微米
+两立方微米
+划出小盒|亮边圈出窗前取样的空间，粒子穿过虚线进出，左侧计数随快照改变。|\bar N=pV/(k_{\rm B}T)
+数出概率|把同一计数的运动状态合并，再把各组权重归一，右侧金点标出当前计数。|P_N=e^{-\bar N}\bar N^N/N!
+比较波动|终点金点停在高于均值一个标准差处，切到双倍体积，计数偏得更多但百分比更小。|\frac{\sigma_N}{\bar N}=\frac{1}{\sqrt{\bar N}}
+假设窗边是三百开尔文、压强约十万四千帕的单组分理想气体，一立方微米平均约有两千五百万个分子，终点高约百分之零点零二，粒子运动为示意。
+窗前取样盒
+计数概率
+拖动查看快照
+===画面===
+const u=ease(t,0,0.92), mean=(1+k)*25000000, sigma=sqrt(mean), phase=4.5*pi*u, count=mean+round(sigma*sin(phase)), rel=100*(count-mean)/mean, spread=100/sigma;
+const left=89, edge=153+64*k, top=106, bottom=196, dx=27, dy=23;
+const mid=480, plotW=109, base=244, scale=plotW/0.06, peak=150*5000/sigma, gx=mid+scale*rel, gy=base-peak*exp(-0.5*pow(rel/spread,2));
+box(0,0,640,300,faint);
+box(31,31,252,238,muted,0.18,12);
+box(43,43,228,214,blue,0.13,5);
+frame(43,43,228,214,muted,1,0.65,5);
+line(158,44,158,256,muted,2,0.36);
+line(44,151,270,151,muted,2,0.36);
+line(49,97,94,52,ink,2,0.13);
+line(49,82,79,52,ink,2,0.13);
+line(212,248,258,202,ink,2,0.13);
+box(left-11,top-11,edge-left+22,112,ink,0.85,3);
+box(left,top,edge-left,90,faint);
+frame(left,top,edge-left,90,blue,2,0.95,1);
+box(left+dx,top-dy,edge-left,90,aqua,0.07);
+dash(left,top,left+dx,top-dy,aqua,1.5,0.75);
+dash(edge,top,edge+dx,top-dy,aqua,1.5,0.75);
+dash(edge,bottom,edge+dx,bottom-dy,aqua,1.5,0.75);
+dash(left,bottom,left+dx,bottom-dy,aqua,1.5,0.55);
+dash(left+dx,top-dy,edge+dx,top-dy,aqua,1.5,0.75);
+dash(edge+dx,top-dy,edge+dx,bottom-dy,aqua,1.5,0.75);
+dash(left+dx,bottom-dy,edge+dx,bottom-dy,aqua,1.5,0.48);
+dash(left+dx,top-dy,left+dx,bottom-dy,aqua,1.5,0.48);
+if(k==1){
+dash(153,top,153,bottom,aqua,1,0.58);
+dash(153,top,153+dx,top-dy,aqua,1,0.58);
+}
+for(let i=0;i<22;i++){
+const speed=2.1+0.24*(i-4*floor(i/4)), s=i*0.618+speed*u, f=s-floor(s), dir=i-2*floor(i/2)==0?1:-1, px=54+202*(dir>0?f:1-f), py=73+155*(i*0.381-floor(i*0.381))+5*sin(2*pi*f+i);
+const seen=clip(12*f)*clip(12*(1-f)), inside=px>left+dx&&px<edge+dx&&py>top-dy&&py<bottom-dy;
+line(px-5*dir,py,px,py,inside?aqua:blue,1,0.45*seen);
+dot(px,py,inside?2.8:2,inside?aqua:blue,0.82*seen);
+}
+const flow=cos(phase), a=0.23+0.62*abs(flow);
+if(u<1&&abs(flow)>0.08){
+arrow(edge+dx+(flow>0?16:-16),119,edge+dx+(flow>0?-12:12),119,gold,2,a);
+}
+for(let i=0;i<5;i++){
+const xx=mid+(i-2)*plotW/2;
+line(xx,74,xx,base,faint,1,0.45);
+}
+line(361,194,599,194,faint,1,0.4);
+line(361,144,599,144,faint,1,0.4);
+line(361,94,599,94,faint,1,0.4);
+arrow(360,base,603,base,muted,1.5,0.9);
+arrow(360,base,360,66,muted,1.5,0.9);
+dash(mid,79,mid,base,blue,1,0.58);
+for(let i=0;i<80;i++){
+const r0=lerp(-0.06,0.06,i/80), r1=lerp(-0.06,0.06,(i+1)/80);
+const y0=base-peak*exp(-0.5*pow(r0/spread,2)), y1=base-peak*exp(-0.5*pow(r1/spread,2));
+line(mid+scale*r0,y0,mid+scale*r1,y1,aqua,2.5,0.95);
+}
+ring(mid,base-peak,5,ink,1.5,0.8);
+dash(gx,gy,gx,base,gold,1.5,0.85);
+dash(361,gy,gx,gy,gold,1,0.48);
+dot(gx,gy,4.5,gold);
+dot(gx,base,3,gold);
+mark(360,50,"P",ink);
+mark(601,265,"Δ%",ink);
+meter("分子数",count/10000,2,"万",aqua);
+meter("相对偏差",rel,4,"%",gold);

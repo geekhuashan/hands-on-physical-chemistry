@@ -1,0 +1,31 @@
+为什么一根线要记两端？
+挪动右端电子
+蓝点和紫点表示两个电子的瞬时位置，中央深墨圆点是固定的核。拖动紫点，金线 r 随之变长，正的排斥项 1/r 就减小。红箭头始终朝向核，提醒你核吸引另记在各自的 hᵢ 中，一对电子只连一根金线。
+===画面===
+const x=390+110*t;
+const y=110+55*t;
+const d=hypot(x-190,y-110)/70;
+line(190,110,320,205,faint,2);
+line(x,y,320,205,faint,2);
+ring(320,205,15,ink,2);
+dot(320,205,5,ink);
+line(310,205,330,205,ink,2);
+line(320,195,320,215,ink,2);
+dash(390,75,390,180,muted,1);
+dash(500,75,500,180,muted,1);
+line(190,110,x,y,gold,4);
+arrow(205,121,251,155,red,3);
+const dx=320-x;
+const dy=205-y;
+const q=hypot(dx,dy);
+arrow(x+dx*0.14,y+dy*0.14,x+dx*0.48,y+dy*0.48,red,3);
+ring(190,110,19,blue,2,0.35);
+dot(190,110,9,blue);
+ring(x,y,19,violet,2,0.35);
+dot(x,y,9,violet);
+mark(171,70,"i",blue);
+mark(x+20,y-36,"j",violet);
+mark((190+x)/2,(110+y)/2-28,"r",gold);
+mark(320,249,"+",ink);
+meter("两点距离",d,2,"玻尔半径",gold);
+meter("排斥能",1/d,3,"哈特里",violet);

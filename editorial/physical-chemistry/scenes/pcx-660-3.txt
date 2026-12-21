@@ -1,0 +1,34 @@
+多出的五微焦藏在哪儿？
+换一组液样
+蓝色是15毫牛每米的基准，琥珀色是超出基准的部分，两色总高度代表当前γ₁₂估值。每组扩面时张力恒定，新增面积均为10平方厘米。估值升至20毫牛每米时，琥珀色面积对应多出的5微焦。
+===画面===
+const gamma=15+5*t
+const area=10
+const energy=gamma*area/10
+const left=114
+const span=area*43
+const right=left+span
+const bottom=230
+const base=bottom-15*7
+const top=bottom-gamma*7
+dash(left,90,580,90,faint,1)
+dash(left,base,580,base,muted,1)
+dash(right,52,right,bottom,muted,1)
+for(let i=0;i<10;i++){
+const x=left+i*span/10
+box(x,base,span/10,bottom-base,blue,0.22,0)
+box(x,top,span/10,base-top,gold,0.43,0)
+line(x,top,x,bottom,blue,1,0.47)
+}
+line(right,top,right,bottom,blue,1,0.47)
+line(left,top,right,top,gold,3)
+arrow(left,bottom,581,bottom,muted,2)
+arrow(left,bottom,left,52,muted,2)
+mark(60,59,"γ₁₂",ink)
+mark(600,230,"A",ink)
+line(left,249,right,249,muted,1.5)
+line(left,243,left,255,muted,1.5)
+line(right,243,right,255,muted,1.5)
+mark((left+right)/2,272,"ΔA",ink)
+meter("张力估值",gamma,1,"mN/m",gold)
+meter("能量估值",energy,1,"µJ",blue)

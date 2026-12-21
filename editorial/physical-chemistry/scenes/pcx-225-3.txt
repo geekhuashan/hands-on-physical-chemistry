@@ -1,0 +1,36 @@
+添甲之后，锅里什么变了？
+增加甲的量
+这是100千帕下添纯甲的示意。青层厚度涨到原来的两倍，蓝层和上方蒸气都还在。式子里的2数甲乙两组分，3数釜里的三相，加1用的是定压相律。fₚ等于0，添甲能让青层变厚，蒸气中甲仍占七成。
+===画面===
+const depth=40*(1+t)
+const interfaceY=187
+const surface=interfaceY-depth
+const lid=surface-60
+box(174,lid,292,60,faint,0.38,8)
+box(174,surface,292,depth,aqua,0.47)
+box(174,interfaceY,292,68,blue,0.28,13)
+box(174,interfaceY,292,25,blue,0.13)
+line(174,surface,466,surface,aqua,2)
+line(174,interfaceY,466,interfaceY,blue,2)
+line(172,lid,172,242,ink,2)
+line(468,lid,468,242,ink,2)
+arc(185,242,13,pi/2,pi,ink,2)
+arc(455,242,13,0,pi/2,ink,2)
+line(185,255,455,255,ink,2)
+box(166,lid-5,308,9,muted,0.74,4)
+for(let i=0;i<10;i++){
+const x=197+27*i+5*sin(i*5+16*t)
+const y=lid+30+15*cos(i*4+15*t)
+const color=i<7?aqua:blue
+dot(x,y,4.5,color)
+}
+dash(471,surface,515,surface,muted,1)
+dash(471,interfaceY,515,interfaceY,muted,1)
+line(509,surface,509,interfaceY,aqua,2)
+mark(552,(surface+interfaceY)/2,"l₁",ink)
+mark(552,221,"l₂",ink)
+mark(552,lid+30,"v",ink)
+mark(112,(surface+interfaceY)/2,"A",aqua)
+mark(112,221,"B",blue)
+meter("甲层厚度",100*depth/40,0,"%",aqua)
+meter("蒸气甲占比",100*70/100,0,"%",blue)

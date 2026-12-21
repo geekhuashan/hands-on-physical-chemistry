@@ -1,0 +1,38 @@
+磁场减半，温度也减半吗？
+缓慢减场
+蓝箭头长度和金色液柱高度都随减场缩短，灰线标记各自的初态。理想等熵减场中，磁场与绝对温度的比值固定。滑到三分之二时，两者都降到初值的一半，滑到底时都剩四分之一。
+===画面===
+const ratio = lerp(1,0.25,t)
+const fieldEnd = 112+254*ratio
+const top = 222-150*ratio
+box(102,98,277,114,faint,0.46,20)
+frame(102,98,277,114,muted,2,0.65,20)
+box(124,120,230,71,aqua,0.15,12)
+frame(124,120,230,71,aqua,1.5,0.75,12)
+for(let i=0;i<9;i++){
+const coilX = 113+31*i
+oval(coilX,155,10,64,faint,0.55)
+line(coilX,98,coilX,212,muted,1.3,0.4)
+}
+dash(112,78,366,78,muted,1.5)
+line(112,72,112,84,muted,1.5)
+line(366,72,366,84,muted,1.5)
+arrow(112,138,fieldEnd,138,blue,3)
+arrow(112,155,fieldEnd,155,blue,4)
+arrow(112,172,fieldEnd,172,blue,3)
+dash(fieldEnd,177,fieldEnd,213,blue,1.2)
+mark(389,77,"Bᵢ",muted)
+mark(fieldEnd,241,"B",blue)
+frame(474,61,28,169,muted,2,1,14)
+box(481,top,14,230-top,gold,1,7)
+dot(488,233,16,gold)
+ring(488,233,19,muted,2)
+dash(505,72,548,72,muted,1.5)
+line(505,147,522,147,muted,1.5)
+line(505,184.5,522,184.5,muted,1.5)
+line(505,222,522,222,muted,1.5)
+line(456,top,477,top,gold,2)
+mark(568,72,"Tᵢ",muted)
+mark(435,top,"T",ink)
+meter("当前磁场",ratio,2,"T",blue)
+meter("当前温度",ratio,2,"K",gold)

@@ -1,0 +1,35 @@
+一次伸缩为什么算两份？
+让弹簧回弹
+示意中，金色弹簧从拉长回到原长，势能降到零，珠子沿蓝箭头跑得最快。同一次伸缩里，动能随速度变，势能随伸长量变。充分激发时，两份平均各占½RT，加起来就是末项RT。
+===画面===
+const phase=pi*t/2
+const stretch=62*cos(phase)
+const speed=sin(phase)
+const left=196-stretch
+const right=444+stretch
+const start=left+35
+const end=right-35
+dash(100,150,540,150,faint,1)
+dash(196,86,196,213,muted,1)
+dash(444,86,444,213,muted,1)
+line(left,150,start,150,gold,4)
+line(end,150,right,150,gold,4)
+for(let i=0;i<16;i++){
+const y1=i==0?150:i%2==0?135:165
+const y2=i==15?150:i%2==0?165:135
+line(lerp(start,end,i/16),y1,lerp(start,end,(i+1)/16),y2,gold,4)
+}
+dot(left,150,25,ink)
+dot(right,150,25,ink)
+ring(left,150,20,muted,2)
+ring(right,150,20,muted,2)
+oval(left-6,143,8,5,faint,0.65)
+oval(right-6,143,8,5,faint,0.65)
+if(speed>0.06){
+arrow(left,209,left+74*speed,209,blue,3)
+arrow(right,209,right-74*speed,209,blue,3)
+}
+mark(320,106,"Eₚ",gold)
+mark(320,241,"Eₖ",blue)
+meter("动能占比",100*speed*speed,0,"%",blue)
+meter("势能占比",100*cos(phase)*cos(phase),0,"%",gold)

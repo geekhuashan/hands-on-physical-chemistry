@@ -1,0 +1,35 @@
+四份能量分完会更大吗？
+增加酸碱度
+蓝框把氢反应的能量增量分成两份，青框把氧反应的增量分成四份，每格对应一摩尔电子的电荷。升一格时氧反应的总增量是氢反应的两倍，每格却同高，红箭头表示两条平衡电势下降同样多。
+===画面===
+const dp=t;
+const T=298.15;
+const S=2.303*8.314*T/96485;
+const h=95*dp;
+const gh=2*96485*S*dp/1000;
+const go=4*96485*S*dp/1000;
+const y=205+60*dp;
+dash(45,165,610,165,faint,2);
+frame(65,60,160,105,blue,2);
+frame(285,60,320,105,aqua,2);
+box(65,165-h,160,h,blue,0.22);
+box(285,165-h,320,h,aqua,0.22);
+line(145,60,145,165,blue,2);
+for(let i=0;i<3;i++){
+const x=365+80*i;
+line(x,60,x,165,aqua,2);
+}
+line(65,165-h,225,165-h,gold,3);
+line(285,165-h,605,165-h,gold,3);
+mark(145,32,"H₂",blue);
+mark(445,32,"O₂",aqua);
+mark(105,190,"F",muted);
+mark(325,190,"F",muted);
+dash(100,y,490,y,red,1,0.5);
+if(dp>0){
+arrow(145,205,145,y,red,3,min(1,6*dp));
+arrow(445,205,445,y,red,3,min(1,6*dp));
+}
+mark(535,245,"φ",red);
+meter("氢反应增量",gh,2,"kJ/mol",blue);
+meter("氧反应增量",go,2,"kJ/mol",aqua);

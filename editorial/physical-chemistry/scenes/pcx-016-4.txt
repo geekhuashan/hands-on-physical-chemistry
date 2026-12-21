@@ -1,0 +1,49 @@
+上限翻倍，概率为何变八倍？
+提高散步上限
+低速时指数权重近似为一。上限翻倍后，青色区域的宽度变为两倍，平方曲线在上限处的高度变为四倍，面积便变为八倍。红色是长方形多算的面积，固定上限时，分得越细，多算的面积越小。
+===画面===
+const a=4.65e-26/(2*1.38e-23*300)
+const vp=1/sqrt(a)
+const u=0.5+0.5*t
+const probability=4/(3*sqrt(pi))*pow(u/vp,3)
+const x0=78
+const y0=248
+const sx=475
+const sy=184
+const end=x0+sx*u
+const n=6+floor(18*t)
+const step=u/n
+dash(x0,y0-sy,x0+sx,y0-sy,muted,1,0.45)
+dash(x0+sx,y0,x0+sx,y0-sy,muted,1,0.45)
+arrow(x0,y0,597,y0,muted,1.5)
+arrow(x0,y0,x0,29,muted,1.5)
+for(let i=0;i<24;i++){
+if(i<n){
+const left=i*step
+const right=(i+1)*step
+box(x0+sx*left,y0-sy*right*right,sx*step,sy*right*right,red,0.43)
+}
+}
+for(let i=0;i<96;i++){
+const p=u*i/96
+const q=u*(i+0.5)/96
+box(x0+sx*p,y0-sy*q*q,sx*u/96,sy*q*q,aqua,1)
+}
+for(let i=0;i<24;i++){
+if(i<n){
+const p=(i+1)*step
+line(x0+sx*p,y0,x0+sx*p,y0-sy*p*p,aqua,1,0.68)
+}
+}
+for(let i=0;i<80;i++){
+const p=i/80
+const q=(i+1)/80
+line(x0+sx*p,y0-sy*p*p,x0+sx*q,y0-sy*q*q,blue,2)
+}
+line(end,y0,end,y0-sy*u*u,gold,2.4)
+dot(end,y0-sy*u*u,3.5,gold)
+mark(47,42,"f",muted)
+mark(608,264,"v",muted)
+mark(end,272,"u",gold)
+meter("速率上限",u,2,"m/s",gold)
+meter("近似概率",probability*1e8,2,"×10⁻⁸",aqua)

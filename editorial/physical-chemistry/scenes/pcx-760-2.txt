@@ -1,0 +1,35 @@
+多一些传力链，为什么更难推？
+增加有效链密度
+两排接头间的弯曲路径示意有效弹性链，并不表示化学键。青色路径逐渐加入，表示νₑ从100增到200摩尔每立方米。固定T为300开尔文，RT不变，G≈νₑRT就从约25万帕增到50万帕，红色回拉箭头也加长。
+===画面===
+const nu=100+100*t;
+const T=300;
+const G=nu*8.314*T;
+const shift=35;
+dash(125,245,125,65,faint,1);
+dash(485,245,485,65,faint,1);
+line(100,249,510,249,ink,5);
+line(135,66,545,66,ink,5);
+for(let i=0;i<6;i++){
+const x=135+65*i;
+for(let j=0;j<12;j++){
+const q=j/12;
+const r=(j+1)/12;
+line(x+shift*q+9*sin(4*pi*q),241-167*q,x+shift*r+9*sin(4*pi*r),241-167*r,blue,2.5);
+line(x+shift*q-9*sin(4*pi*q),241-167*q,x+shift*r-9*sin(4*pi*r),241-167*r,aqua,2.5,t);
+}
+dot(x,241,5,ink);
+dot(x+shift,74,5,ink);
+}
+line(277,241,280,217,muted,2);
+line(280,217,270,202,muted,2);
+line(270,202,278,188,muted,2);
+dot(277,241,5,ink);
+ring(278,188,4,muted,1.5);
+arrow(410,43,410-65*(nu/100),43,red,4);
+arrow(125,104,160,104,gold,2);
+mark(116,80,"u",gold);
+mark(457,37,"G",red);
+mark(555,159,"νₑ",aqua);
+meter("有效链密度",nu,0,"mol/m³",aqua);
+meter("剪切模量",G/1000,1,"kPa",red);

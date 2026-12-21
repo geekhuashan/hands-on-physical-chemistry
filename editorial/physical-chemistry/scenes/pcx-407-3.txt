@@ -1,0 +1,35 @@
+少放的热怎样换算成熵？
+调小放电压差
+金色带的宽度代表这 60 库仑放完后交给环境的总热量 W。右边的环境一直是 300 开尔文，所以每次都除以同一个 T。热量从 6 焦耳降到 0.6 焦耳，熵产生 S 也刚好缩为十分之一。
+===画面===
+const delta = lerp(0.1,0.01,t)
+const charge = 60
+const temperature = 300
+const loss = charge*delta
+const entropy = loss/temperature
+const halfWidth = 8*loss
+line(39,150,76,150,ink,4)
+line(186,150,218,150,ink,4)
+box(76,122,110,56,faint,1,8)
+frame(76,122,110,56,ink,3,1,8)
+for(let i=0;i<7;i++){
+line(87+13*i,164,99+13*i,136,muted,2)
+}
+mark(131,94,"r",ink)
+box(229,150-halfWidth,211,2*halfWidth,gold,0.68,2)
+arrow(229,150,451,150,gold,3)
+mark(324,78,"W",ink)
+box(461,121,133,91,aqua,0.16,7)
+frame(459,91,137,123,ink,3,1,8)
+for(let i=0;i<3;i++){
+const y = 130+27*i
+arc(478,y,9,0,pi,aqua,2)
+arc(496,y,9,pi,2*pi,aqua,2)
+arc(514,y,9,0,pi,aqua,2)
+arc(532,y,9,pi,2*pi,aqua,2)
+arc(550,y,9,0,pi,aqua,2)
+arc(568,y,9,pi,2*pi,aqua,2)
+}
+mark(529,62,"T",ink)
+meter("总热量",loss,2,"J",gold)
+meter("熵产生",entropy,4,"J/K",aqua)

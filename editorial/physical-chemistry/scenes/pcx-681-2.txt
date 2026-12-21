@@ -1,0 +1,35 @@
+相减时为什么能提出A？
+扩大共用面积
+示意中，两块能量矩形共用底边A，灰色虚线标出γₛᵥ对应的高度，青色顶边标出γₛₗ对应的高度。求G𝒇减Gᵢ时，重合的部分抵消，只剩红带从上往下的落差。A加倍，落差照旧，ΔG的幅度也加倍。
+===画面===
+const area=0.010+0.010*t
+const initial=0.045
+const last=0.025
+const width=340*area/0.020
+const left=320-width/2
+const right=320+width/2
+const base=223
+const top=base-3200*initial
+const boundary=base-3200*last
+box(left,top,width,base-top,faint)
+box(left,boundary,width,base-boundary,aqua,0.38)
+box(left,top,width,boundary-top,red,0.22)
+for(let i=0;i<8;i++){
+const x=left+(i+0.5)*width/8
+line(x,top,x,boundary,red,1,0.27)
+line(x,boundary,x,base,aqua,1,0.55)
+}
+frame(left,top,width,base-top,muted,1.5)
+dash(left-15,top,right+15,top,muted,2)
+line(left-15,boundary,right+15,boundary,aqua,2)
+line(left,base,right,base,ink,2)
+mark(left-45,top,"γₛᵥ",muted)
+mark(left-45,boundary,"γₛₗ",aqua)
+arrow(right+33,top+5,right+33,boundary-5,red,3)
+mark(right+77,(top+boundary)/2,"ΔG",red)
+line(left,239,right,239,ink,1.5)
+line(left,233,left,245,ink,1.5)
+line(right,233,right,245,ink,1.5)
+mark(320,262,"A",ink)
+meter("换壁面积",area,3,"m²",blue)
+meter("能量变化",(last-initial)*area,5,"J",red)

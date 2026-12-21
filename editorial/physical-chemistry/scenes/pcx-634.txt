@@ -1,0 +1,70 @@
+灯再亮，上层能挤满一百粒吗？
+W=20每秒
+W=90每秒
+照亮圆片|蓝灯持续照向两层圆片，金色圆片逐渐上移，下层减少的数量正好补到上层。|N_1=100-N_2
+双向跃迁|沿青色箭头吸光上行，同时沿蓝色和红色箭头回落，右侧曲线的斜率随之变小。|\frac{dN_2}{dt}=W(100-2N_2)-10N_2
+逐渐停稳|金点沿曲线趋平，对照灰色半数线，分母计入两条下行通道便得到最终占比。|f_s=\frac{W}{2W+10}<\frac12
+示意一百粒等简并两能级粒子从下层出发，假设持续共振照射且自发速率为每秒十，主例稳态平均四十粒在上层，拖动可观察各时刻的粒子分布。
+灯与两层圆片
+上层占比轨迹
+持续照射
+===画面===
+const u=ease(t,0,0.9), W=k===0?20:90, A=10, T=0.2*u*u, rate=2*W+A, f=W/rate*(1-exp(-rate*T)), n=100*f;
+const gx=374, gy=252, gw=224, gh=208, px=gx+gw*T/0.2, py=gy-gh*f/0.55;
+box(20,18,274,264,faint,0.16,16);
+box(348,18,272,264,faint,0.12,16);
+box(94,35,188,228,muted,0.18,12);
+frame(94,35,188,228,muted,2,0.8,12);
+box(101,44,174,99,blue,0.06,6);
+box(101,165,174,91,aqua,0.06,6);
+line(102,137,274,137,muted,2);
+line(102,258,274,258,muted,2);
+box(28,122,35,52,muted,1,7);
+box(54,127,16,42,blue,0.7,4);
+oval(70,148,5,20,blue,0.9);
+for(let i=0;i<7;i++){
+const yy=132+i*5.3, endy=63+i*30;
+line(76,yy,91,endy,blue,1.5,0.12+0.035*k);
+}
+for(let i=0;i<6;i++){
+const phase=(u*5+i/6)-floor(u*5+i/6), xx=76+15*phase;
+dot(xx,143+9*sin(i*2),1.8,blue,0.8);
+}
+for(let i=0;i<100;i++){
+const col=i%10, row=floor(i/10), lift=clip(n-i), xx=111+17*col, yy=lerp(178+8*row,54+8*row,lift);
+dot(xx,yy,3.5,lift>0?gold:aqua,0.9);
+}
+arrow(108,155,143,147,aqua,2.5,0.75);
+arrow(174,147,209,155,blue,2.5,0.75);
+arrow(236,146,265,158,red,2.5,0.75);
+dot(127,151,2.5,aqua);
+dot(191,151,2.5,blue);
+dot(250,152,2.5,red);
+line(gx,gy,gx,36,muted,2);
+line(gx,gy,606,gy,muted,2);
+arrow(gx,48,gx,34,muted,2);
+arrow(590,gy,608,gy,muted,2);
+mark(362,30,"f",ink);
+mark(608,273,"t",ink);
+for(let i=1;i<5;i++){
+const yy=gy-gh*(i/10)/0.55;
+line(gx,yy,598,yy,faint,1,0.45);
+line(gx-3,yy,gx+3,yy,muted,1);
+}
+dash(gx,gy-gh*0.5/0.55,598,gy-gh*0.5/0.55,muted,1.5,0.8);
+mark(601,49,"½",muted);
+for(let i=0;i<64;i++){
+const ta=0.2*i/64, tb=0.2*(i+1)/64, fa=W/rate*(1-exp(-rate*ta)), fb=W/rate*(1-exp(-rate*tb));
+line(gx+gw*ta/0.2,gy-gh*fa/0.55,gx+gw*tb/0.2,gy-gh*fb/0.55,blue,2,0.22);
+const ca=min(ta,T), cb=min(tb,T), ya=W/rate*(1-exp(-rate*ca)), yb=W/rate*(1-exp(-rate*cb));
+line(gx+gw*ca/0.2,gy-gh*ya/0.55,gx+gw*cb/0.2,gy-gh*yb/0.55,gold,3,0.95);
+}
+dash(gx,py,px,py,gold,1,0.45);
+dash(px,py,px,gy,gold,1,0.45);
+const slope=W*exp(-rate*T), half=min(0.012,0.025/(slope+0.001)), left=max(0,T-half), right=min(0.2,T+half);
+line(gx+gw*left/0.2,gy-gh*(f+slope*(left-T))/0.55,gx+gw*right/0.2,gy-gh*(f+slope*(right-T))/0.55,aqua,3,0.9);
+ring(px,py,7,gold,2,0.4);
+dot(px,py,4.5,gold);
+dot(gx,gy,3,ink);
+meter("上层均数",n,1,"粒",gold);
+meter("照射时间",T*1000,1,"ms",blue);

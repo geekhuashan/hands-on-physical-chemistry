@@ -1,0 +1,28 @@
+图上的面积怎么变回半径？
+推进生长
+蓝方块是起始面积 a₀²，青色两条和金色角块合起来是新增面积。浓度差取0.01摩尔每立方米，75秒时整块面积为40000平方纳米。要读出金线代表的边长 a，就对面积开方，得到200纳米。
+===画面===
+const seconds = 75*t
+const area = 10000+400*seconds
+const a = sqrt(area)
+const base = 97
+const side = 0.97*a
+const extra = side-base
+const x = 208
+const y = 51
+box(x,y,base,base,blue,0.26)
+box(x+base,y,extra,base,aqua,0.43)
+box(x,y+base,base,extra,aqua,0.43)
+box(x+base,y+base,extra,extra,gold,0.51)
+frame(x,y,side,side,ink,2)
+line(x+base,y,x+base,y+side,blue,1.5,0.65)
+line(x,y+base,x+side,y+base,blue,1.5,0.65)
+dash(x,y+side+2,x,y+side+18,muted,1)
+dash(x+side,y+side+2,x+side,y+side+18,muted,1)
+line(x,y+side+14,x+side,y+side+14,gold,3)
+line(x,y+side+9,x,y+side+19,gold,2)
+line(x+side,y+side+9,x+side,y+side+19,gold,2)
+mark(x+base/2,y+base/2,"a₀²",ink)
+mark(x+side/2,y+side+35,"a",ink)
+meter("经过时间",seconds,1,"s",muted)
+meter("半径平方",area,0,"nm²",blue)

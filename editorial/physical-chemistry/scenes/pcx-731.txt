@@ -1,0 +1,74 @@
+半径翻倍，一厘米能早到多久？
+半径1 μm
+半径2 μm
+杯中下沉|两档共用同一静置时钟，金圈随颗粒下移，向下浮重由球体积和密度差共同决定。|F_b=\frac{4\pi a^3}{3}\Delta\rho g
+等长双箭|向下的浮重与向上的黏性阻力平衡后仍可匀速运动，半径翻倍时，平衡速度必须增至四倍。|v_s=\frac{2\Delta\rho ga^2}{9\eta}
+一厘米|右图一厘米虚线与两条斜线分别相交，大颗粒更早越线，所需时间由同一距离除以速度求出。|t=\frac{L}{v_s}
+假设球粒稀疏、液体静止，密度差300千克每立方米，黏度1毫帕秒。两档共用时钟，虚线标一厘米，粒子放大。
+可可杯剖面
+沉降距离
+改变静置时长
+===画面===
+const a=1+k, eta=0.001, rho=300, g=9.81;
+const v=2*rho*g*pow(a*0.000001,2)/(9*eta)*3600000;
+const u=ease(t,0,0.96), hours=10*u/(2*rho*g*0.000000000001/(9*eta)*3600000), distance=v*hours;
+const r=5*a, start=87, cy=start+139*distance/40;
+const ox=375, oy=246, sx=48, sy=4.4, slow=2*rho*g*0.000000000001/(9*eta)*3600000;
+const gx=ox+hours*sx, gy=oy-distance*sy;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+frame(45,47,193,205,muted,2,0.72,20);
+frame(225,104,53,91,muted,4,0.65,18);
+box(48,53,187,195,ink,0.10,17);
+box(54,72,175,169,gold,0.15,12);
+oval(141.5,73,87.5,9,gold,0.23);
+line(58,87,58,215,ink,2,0.22);
+line(225,91,225,218,ink,2,0.18);
+line(65,240,218,240,gold,2,0.65);
+line(70,252,212,252,muted,2,0.55);
+line(244,start,244,start+139,muted,1,0.7);
+for(let i=0;i<11;i++){
+const tickY=start+13.9*i;
+line(244,tickY,244+(i%5==0?10:5),tickY,muted,1,0.75);
+}
+dash(92,start+139/4,239,start+139/4,aqua,1,0.65);
+dash(153,cy,244,cy,gold,1,0.65);
+line(141,start,141,cy,gold,2,0.62);
+ring(141,start,r+3,aqua,1,0.55);
+for(let i=0;i<18;i++){
+const j=i%6, row=floor(i/6), px=68+27*j+4*(row-1);
+const py=84+46*row+((i*13)%23), bed=241-r-2*row;
+dot(px,min(bed,py+139*distance/40),r,gold,0.34+0.12*row);
+}
+dot(141,cy,r+3,blue);
+ring(141,cy,r+3,gold,2);
+dot(139,cy-2,2,ink,0.8);
+const arm=6*pow(a,3)*ease(t,0.28,0.42), fx=166;
+if(arm>1){
+arrow(fx,cy,fx,cy+arm,aqua,2.5);
+arrow(fx,cy,fx,cy-arm,violet,2.5);
+}
+for(let i=0;i<5;i++){
+const gridY=oy-45*(i+1);
+line(ox,gridY,605,gridY,faint,1,0.45);
+}
+for(let i=0;i<4;i++){
+const gridX=ox+sx*(i+1);
+line(gridX,oy,gridX,55,faint,1,0.45);
+}
+arrow(ox,oy,607,oy,muted,1.5);
+arrow(ox,oy,ox,43,muted,1.5);
+mark(365,42,"L",ink);
+mark(604,266,"t",ink);
+dash(ox,oy-10*sy,605,oy-10*sy,aqua,1,0.75);
+line(ox,oy,ox+10/slow*sx,oy-10*sy,blue,2,k==0?0.76:0.33);
+line(ox,oy,ox+10/slow*sx,oy-40*sy,violet,2,k==1?0.83:0.40);
+ring(ox+10/slow*sx,oy-10*sy,4,blue,1.5);
+ring(ox+10/(4*slow)*sx,oy-10*sy,4,violet,1.5);
+dash(gx,oy,gx,gy,gold,1,0.6);
+dash(ox,gy,gx,gy,gold,1,0.6);
+line(ox,oy,gx,gy,gold,3);
+dot(gx,gy,5,gold);
+ring(gx,gy,8,gold,1,0.65);
+meter("沉降距离",distance,2,"mm",blue);
+meter("静置时间",hours,2,"h",blue);

@@ -1,0 +1,30 @@
+交叉项怎么只剩实部？
+转动相对相位
+假设取一微米长的无限深势阱，在盒长三分之一处取样。青、紫两针互为共轭，竖向分量一上一下，正好抵消。横向投影相同，等权的二分之一让式中只留一个Re。转过半圈，投影朝左，恰好抵消两项平方的平均值。
+===画面===
+const x = 318
+const y = 150
+const r = 108
+const a = 2*pi*t
+const c = cos(a)
+const p = x+r*c
+const d = r*sin(a)
+const y1 = y+d
+const y2 = y-d
+ring(x,y,r,faint,2)
+line(132,y,509,y,muted,1)
+dash(x,35,x,265,muted,1,0.55)
+dash(p,y1,p,y2,muted,2)
+arrow(x,y,p,y2,violet,7,0.68)
+arrow(x,y,p,y1,aqua,4)
+dot(p,y2,6,violet,0.7)
+dot(p,y1,4,aqua)
+const shade = c < 0 ? red : gold
+if(abs(p-x)>2){
+arrow(x,y,p,y,shade,5)
+}
+dot(x,y,4,ink)
+dot(p,y,5,shade)
+mark(543,150,"Re",ink)
+meter("交叉项",1500000*c,0,"m⁻¹",shade)
+meter("位置密度",1500000*(1+c),0,"m⁻¹",blue)

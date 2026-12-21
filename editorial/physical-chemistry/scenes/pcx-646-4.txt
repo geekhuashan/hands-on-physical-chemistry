@@ -1,0 +1,28 @@
+多加糖还能占满多少？
+提高糖浓度
+整圈代表总酶浓度，金弧占整圈的比例就是cₛ除以Kₘ＋cₛ。糖浓度为10时，金弧刚好半圈，初速为3。拖到200，固定的Kₘ只占分母的一小份，金弧接近整圈，初速也接近6。
+===画面===
+const sugar = 10+190*t
+const fraction = sugar/(10+sugar)
+const speed = 6*fraction
+const start = -pi/2
+const end = start+2*pi*fraction
+ring(270,150,106,faint,2)
+ring(270,150,90,blue,12,0.24)
+arc(270,150,90,start,end,gold,12)
+ring(270,150,77,faint,2)
+for(let i=0;i<12;i++){
+const angle = start+2*pi*i/12
+line(270+101*cos(angle),150+101*sin(angle),270+106*cos(angle),150+106*sin(angle),muted,1)
+}
+line(270,38,270,49,muted,2)
+dot(270+90*cos(end),150+90*sin(end),6,gold)
+arc(262,150,35,0.76,5.52,blue,8)
+oval(274,150,13,8,aqua)
+mark(260,205,"ES",ink)
+arrow(394,150,488,150,gold,3)
+oval(519,150,10,8,gold)
+mark(519,113,"P",ink)
+mark(443,118,"k₂",ink)
+meter("糖浓度",sugar,0,"mmol/L",blue)
+meter("葡萄糖初速",speed,2,"μmol/(L·min)",gold)

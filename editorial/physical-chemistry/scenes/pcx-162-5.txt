@@ -1,0 +1,33 @@
+水质变浓，零点往哪挪？
+降低进水活度
+金点是两侧化学势差恰好为零的位置。活度从0.996降到0.994，整条蓝线下移，金点就向右走。负的RT ln a_w移到等号右边变正，再除以正的V̄w，得到所需压差，起点约为0.552兆帕。
+===画面===
+const aw=0.996-0.002*t;
+const c=8.314*298.15*log(aw);
+const peq=-c/18;
+const xeq=80+460*peq;
+const zero=135;
+const left=zero-5*c;
+const right=zero-5*(c+18);
+line(80,260,570,260,muted,2);
+line(80,260,80,38,muted,2);
+dash(80,zero,550,zero,muted,1);
+dash(xeq,zero,xeq,260,gold,2);
+dash(540,48,540,260,faint,1);
+for(let i=0;i<40;i++){
+const p0=i/40;
+const p1=(i+1)/40;
+const y0=zero-5*(c+18*p0);
+const y1=zero-5*(c+18*p1);
+line(80+460*p0,y0,80+460*p1,y1,blue,3);
+}
+dot(xeq,zero,7,gold);
+ring(xeq,zero,12,gold,2,0.45);
+arrow(110,left,110,zero,red,3);
+mark(43,40,"Δμ",ink);
+mark(588,263,"Δp",ink);
+mark(58,zero,"0",muted);
+mark(xeq,282,"eq",gold);
+mark(540,282,"1",muted);
+meter("水活度",aw,3,"",blue);
+meter("平衡压差",peq,3,"MPa",gold);

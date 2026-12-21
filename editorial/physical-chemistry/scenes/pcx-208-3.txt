@@ -1,0 +1,33 @@
+负号怎么对应冰面失水？
+调回平衡分压
+示意里蓝箭头代表飞出，青箭头代表落回，假设落回速率随p_w成正比。20帕时青箭头约是蓝箭头的五分之一，红箭头指向净失水的方向，ΔG为负。回到103帕，两箭头等长，ΔG归零。
+===画面===
+const pw=20+83*t
+const ratio=pw/103
+const out=110
+const back=out*ratio
+const net=out-back
+const dg=8.314*253.15*log(ratio)
+box(62,201,516,61,blue,0.15,8)
+line(62,201,578,201,blue,3)
+dash(105,86,545,86,muted,1,0.55)
+for(let i=0;i<25;i++){
+const x=81+20*i
+ring(x,221,4,blue,1,0.53)
+dot(x+8,241,3,blue,0.39)
+}
+for(let i=0;i<3;i++){
+const x=127+140*i
+arrow(x,196,x,196-out,blue,3)
+arrow(x+55,196-back,x+55,196,aqua,3)
+}
+line(504,196,545,196,muted,1,0.6)
+if(net>6){
+arrow(525,196,525,196-net,red,4)
+}else{
+line(525,196,525,196-net,red,4)
+}
+dot(525,196-net,3,red)
+mark(322,45,"p_w",aqua)
+meter("压力比",ratio,3,"1",aqua)
+meter("自由能变",dg,0,"J/mol",red)

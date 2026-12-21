@@ -1,0 +1,31 @@
+从1扣掉后为何约等于x？
+移近零浓度
+蓝线是透过份额e⁻ˣ，红线是从1出发的切线1−x。金色竖段从1量到蓝线，长度就是f，再加上红色短段才是x。滑块向右时，x随浓度降低而减小，红色短段也随之缩短。
+===画面===
+const x=0.20-0.18*t;
+const T=exp(-x);
+const f=1-T;
+const px=95+2100*x;
+const py=65+800*f;
+const ty=65+800*x;
+line(75,255,585,255,muted,2);
+arrow(565,255,585,255,muted,2);
+line(95,270,95,35,muted,2);
+arrow(95,55,95,35,muted,2);
+dash(95,65,560,65,faint,1);
+for(let i=0;i<60;i++){
+const u=0.22*i/60;
+const v=0.22*(i+1)/60;
+line(95+2100*u,65+800*(1-exp(-u)),95+2100*v,65+800*(1-exp(-v)),blue,3);
+}
+line(95,65,557,241,red,2,0.7);
+dash(px,65,px,255,muted,1);
+box(px-3,65,6,py-65,gold);
+box(px-3,py,6,ty-py,red);
+line(px-9,65,px+9,65,gold,2);
+mark(610,255,"x",ink);
+mark(59,33,"e⁻ˣ",ink);
+mark(65,65,"1",ink);
+mark(px,39,"f",ink);
+meter("吸收份额",f,4,"无量纲",gold)
+meter("近似值",x,4,"无量纲",red)

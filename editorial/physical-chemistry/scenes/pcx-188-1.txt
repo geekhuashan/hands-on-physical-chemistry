@@ -1,0 +1,27 @@
+减去负的熵项为何会升高？
+升高水温
+以无热算例为例，Hᴱ为零，紫箭头TSᴱ指向零点左边。式中的减号把这一步反向，琥珀箭头等长向右。温度从300升到330开尔文时，两支箭头的长度都从600增到660焦耳每摩尔。
+===画面===
+const T=300+30*t
+const S=-2
+const H=0
+const TS=T*S
+const G=H-TS
+const x0=320
+const xL=x0+0.39*TS
+const xR=x0+0.39*G
+frame(49,108,542,84,muted,2,0.65,12)
+line(61,150,579,150,faint,2)
+line(61,177,579,177,faint,2)
+dash(x0,77,x0,223,muted,1.5)
+line(xL,123,xL,190,violet,2,0.45)
+line(xR,111,xR,177,gold,2,0.6)
+arrow(x0,164,xL,164,violet,5)
+arrow(x0,134,xR,134,gold,5)
+dot(x0,164,5,ink)
+dot(x0,134,5,ink)
+mark(xL+25,217,"TSᴱ",violet)
+mark(xR-18,83,"Gᴱ",ink)
+mark(x0,248,"Hᴱ",ink)
+meter("水浴温度",T,1,"K",blue)
+meter("超额自由能",G,1,"J/mol",gold)

@@ -1,0 +1,72 @@
+拆开再拼回去，哪一步决定放热？
+氯氯键243
+假设氯氯键263
+拆旧键|把青绿的氢球和紫色的氯球看作两对积木，旧接头逐个松开时，右侧光点沿折线升高。|\sum_R D_j=436+D_{\rm Cl-Cl}
+搭新键|四颗球散开时光点停在最高处，随后每颗氢球各接一颗氯球，两根新键让光点一起下落。|\sum_P D_j=2\times431
+算净账|对照起点的水平虚线读终点，降下的焓比拆键升高的焓更多，两段相减便得到负值。|\Delta_r H\approx\sum_R D_j-\sum_P D_j
+四颗球示意同温气相的计量比例，拆拼是演算路线，氯氯键取二百四十三时每摩尔反应的焓约降一百八十三千焦。
+分子积木盘
+拆拼焓路径
+拆旧键搭新键
+===画面===
+const h=ease(t,0.06,0.33), c=ease(t,0.33,0.61), p=ease(t,0.67,0.94);
+const dc=k===0?243:263, up=436*h+dc*c, net=up-862*p;
+const hx1=lerp(lerp(92,77,h),132,p), hy1=lerp(lerp(105,93,h),93,p);
+const hx2=lerp(lerp(127,77,h),132,p), hy2=lerp(lerp(105,207,h),207,p);
+const cx1=lerp(lerp(187,235,c),174,p), cy1=lerp(lerp(105,93,c),93,p);
+const cx2=lerp(lerp(226,235,c),174,p), cy2=lerp(lerp(105,207,c),207,p);
+box(21,43,272,215,muted,0.13,24);
+frame(21,43,272,215,muted,2,0.65,24);
+frame(31,53,252,195,faint,1,0.8,17);
+box(117,37,80,10,muted,0.28,5);
+line(47,150,269,150,faint,1,0.58);
+dash(92,105,127,105,muted,2,0.38);
+dash(187,105,226,105,muted,2,0.38);
+ring(92,105,12,aqua,1,0.30);
+ring(127,105,12,aqua,1,0.30);
+ring(187,105,15,violet,1,0.30);
+ring(226,105,15,violet,1,0.30);
+ring(77,207,12,aqua,1,0.22);
+ring(235,207,15,violet,1,0.22);
+line(hx1,hy1,hx2,hy2,aqua,6,1-h);
+line(cx1,cy1,cx2,cy2,k===0?violet:gold,k===0?6:9,1-c);
+line(hx1,hy1,cx1,cy1,gold,6,p);
+line(hx2,hy2,cx2,cy2,gold,6,p);
+dot(hx1,hy1,12,aqua);
+dot(hx2,hy2,12,aqua);
+dot(cx1,cy1,15,violet);
+dot(cx2,cy2,15,violet);
+dot(hx1-3,hy1-4,4,ink,0.38);
+dot(hx2-3,hy2-4,4,ink,0.38);
+dot(cx1-4,cy1-5,5,ink,0.38);
+dot(cx2-4,cy2-5,5,ink,0.38);
+const x0=385,x1=455,x2=510,x3=591,y0=208,sc=0.216;
+const y1=y0-436*sc, y2=y0-(436+dc)*sc, y3=y0-(436+dc-862)*sc;
+const xp=x0+(x1-x0)*h+(x2-x1)*c+(x3-x2)*p, yp=y0-net*sc;
+for(let i=0;i<5;i++){
+const gy=74+i*34;
+line(375,gy,600,gy,faint,1,0.52);
+}
+arrow(374,266,374,29,muted,1.5,0.86);
+arrow(374,266,618,266,muted,1.5,0.86);
+mark(357,41,"H",ink);
+mark(608,244,"s",ink);
+dash(x0,y0,601,y0,muted,1.5,0.70);
+dash(x2,y2,x2,266,muted,1,0.37);
+dash(xp,yp,xp,266,gold,1,0.51);
+line(x0,y0,x1,y1,blue,2,0.42);
+line(x1,y1,x2,y2,blue,2,0.42);
+line(x2,y2,x3,y3,aqua,2,0.42);
+line(x0,y0,lerp(x0,x1,h),lerp(y0,y1,h),blue,4);
+line(x1,y1,lerp(x1,x2,c),lerp(y1,y2,c),k===0?blue:violet,4,c>0?1:0);
+line(x2,y2,lerp(x2,x3,p),lerp(y2,y3,p),aqua,4,p>0?1:0);
+dot(x0,y0,4,ink);
+ring(x2,y2,4,blue,1.5,0.82);
+ring(x3,y3,4,aqua,1.5,0.82);
+if(p>0.92){
+arrow(603,y0,603,y3,gold,2,ease(p,0.92,1));
+}
+ring(xp,yp,9,gold,1,0.45);
+dot(xp,yp,5,gold);
+meter("拆键耗能",up,0,"kJ/mol",blue);
+meter("累计焓变",net,0,"kJ/mol",gold);

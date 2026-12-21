@@ -1,0 +1,33 @@
+两份活度贡献怎么加？
+升高温度
+示意中水和乙醇各一摩尔。蓝、青两块共用金色宽度T，各自的高度是R nᵢ ln γᵢ的大小。两块都在零线下，面积带负号，相加就是Gᴱ。宽度从300变到310 K时，拿总面积除以当时的宽度T，就只剩带符号的总高度。
+===画面===
+const u=10*t
+const T=300+u
+const lw=-0.040+0.0008*u-0.00002*u*u
+const le=-0.020+0.0002*u-0.000005*u*u
+const R=8.314
+const w=340*T/300
+const hw=-400*R*lw
+const he=-400*R*le
+const x=320-w/2
+const r=x+w
+dash(75,73,565,73,muted,1)
+box(x,73,w,hw,blue,0.19)
+box(x,73+hw,w,he,aqua,0.24)
+frame(x,73,w,hw,blue,2)
+frame(x,73+hw,w,he,aqua,2)
+line(x,51,r,51,gold,3)
+line(x,44,x,58,gold,2)
+line(r,44,r,58,gold,2)
+arrow(x-15,77,x-15,73+hw+he,red,2)
+line(r+13,74,r+13,73+hw+he,ink,1.5)
+line(r+13,74,r+21,74,ink,1.5)
+line(r+13,73+hw+he,r+21,73+hw+he,ink,1.5)
+mark(320,28,"T",ink)
+mark(70,73,"0",muted)
+mark(320,73+hw/2,"γ水",blue)
+mark(320,73+hw+he/2,"γ醇",aqua)
+mark(551,73+(hw+he)/2,"Gᴱ/T",ink)
+meter("温度",T,1,"K",gold)
+meter("超额自由能",R*T*(lw+le),1,"J",blue)

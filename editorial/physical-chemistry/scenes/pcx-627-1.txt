@@ -1,0 +1,34 @@
+浓度涨得多快，怎么看？
+缩短取样间隔
+蓝线表示开灯后激发态浓度的变化。红色竖段表示浓度增量，灰色横段表示取样间隔。用浓度增量除以取样间隔，得到金色割线的斜率。两点越靠近，割线斜率越接近起点处的瞬时净增长率。
+===画面===
+const a=0.12;
+const b=a+lerp(0.20,0.02,t);
+const ca=1-exp(-11*a);
+const cb=1-exp(-11*b);
+const xa=80+1200*a;
+const xb=80+1200*b;
+const ya=240-175*ca;
+const yb=240-175*cb;
+const slope=(cb-ca)/(b-a);
+dash(80,65,560,65,faint,1);
+line(80,240,580,240,muted,2);
+line(80,240,80,40,muted,2);
+mark(595,240,"t",ink);
+mark(52,40,"cₛ*",ink);
+for(let i=0;i<80;i++){
+const u=0.4*i/80;
+const v=0.4*(i+1)/80;
+line(80+1200*u,240-175*(1-exp(-11*u)),80+1200*v,240-175*(1-exp(-11*v)),blue,3);
+}
+dash(xa,ya,xa,240,muted,1);
+dash(xb,yb,xb,240,muted,1);
+line(xa,ya,xb,ya,muted,3);
+line(xb,ya,xb,yb,red,3);
+line(xa-30,ya+175*slope*30/1200,xb+30,yb-175*slope*30/1200,gold,3);
+dot(xa,ya,5,blue);
+dot(xb,yb,5,gold);
+mark((xa+xb)/2,266,"Δt",ink);
+mark(xb+38,ya+31,"Δc",red);
+meter("取样间隔",1000*(b-a),0,"ms",muted);
+meter("平均净增",slope,2,"nmol·L⁻¹·s⁻¹",gold);

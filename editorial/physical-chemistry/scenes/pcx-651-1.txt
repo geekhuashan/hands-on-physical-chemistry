@@ -1,0 +1,37 @@
+夹口换了状态，总数会变吗？
+增加底物
+示意中，24个夹口等分总酶浓度。把滑条拖到中间，青粒占了9个口，灰色空口还剩5个，紫粒占了10个。三个数加起来仍是24，因为每个夹口只记在总账的一项里。
+===画面===
+const n=floor(6*t+0.000000001)
+const free=8-n
+const boundS=3*n
+const boundI=2*free
+line(157,35,157,48,ink,3)
+line(157,48,177,48,ink,3)
+line(177,48,177,35,ink,3)
+mark(204,43,"E",muted)
+line(277,35,277,48,ink,3)
+line(277,48,297,48,ink,3)
+line(297,48,297,35,ink,3)
+dot(287,37,6,aqua)
+mark(328,43,"ES",aqua)
+line(407,35,407,48,ink,3)
+line(407,48,427,48,ink,3)
+line(427,48,427,35,ink,3)
+dot(417,37,6,violet)
+mark(455,43,"EI",violet)
+dash(84,69,556,69,faint,1)
+for(let i=0;i<24;i++){
+const row=floor(i/6)
+const x=115+82*(i-6*row)
+const y=101+48*row
+const state=i<free?muted:i<free+boundS?aqua:violet
+line(x-15,y-8,x-18,y+3,state,4)
+arc(x,y+3,18,0,pi,state,4)
+line(x+18,y+3,x+15,y-8,state,4)
+if(i>=free){
+oval(x,y+1,9,8,state)
+}
+}
+meter("总酶浓度",0.024,3,"mmol/L",ink)
+meter("青夹浓度",0.001*boundS,3,"mmol/L",aqua)

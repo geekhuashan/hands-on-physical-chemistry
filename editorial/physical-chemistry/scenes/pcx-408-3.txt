@@ -1,0 +1,29 @@
+为什么活度高了，差额反而低？
+升高锌活度
+能级位置是示意。青色起点代表溶液中的锌离子，活度升高时它上移，金属锌终点留在原处。青色下坡比灰色标准下坡短了多少，就是RT ln Q。活度从0.010到0.10，这个差额从约11.42降到5.71千焦每摩尔。
+===画面===
+const a=0.01*exp(t*log(10))
+const q=1/a
+const g=8.314*298.15*log(q)/1000
+const y=53+9*g
+const end=229
+dash(83,53,557,53,muted,1)
+dash(345,y,557,y,muted,1)
+line(83,53,208,53,muted,3)
+line(345,y,478,y,aqua,4)
+line(83,end,478,end,blue,4)
+line(208,53,270,end,muted,2,0.6)
+line(345,y,285,end,aqua,3)
+arrow(147,67,147,end-10,muted,2)
+arrow(411,y+13,411,end-10,aqua,2)
+arrow(540,55,540,y-2,violet,2)
+line(533,53,547,53,violet,2)
+line(533,y,547,y,violet,2)
+dot(345,y,6,aqua)
+dot(285,end,6,blue)
+mark(109,124,"ΔG°",muted)
+mark(453,(y+end)/2,"ΔG",aqua)
+mark(583,(y+53)/2,"Δ",violet)
+mark(285,258,"Zn",blue)
+meter("反应商",q,1,"",violet)
+meter("自由能差",g,2,"kJ/mol",aqua)

@@ -1,0 +1,81 @@
+敞口杯的清水会变多导电？
+分压0.042 kPa
+分压0.168 kPa
+气入清水|看蓝点穿过杯中水面，水里中性形态逐渐积累，平衡浓度由分压乘亨利常数得到。|c_{\rm eq}=Hp
+一分为二|看青紫两色离子成对出现，浓度近似相等，把中性浓度乘上两个常数再开平方。|c_{\rm H}\simeq\sqrt{K_1c^\circ c}
+探头读数|看两色离子向探头两极反向移动，各用浓度乘摩尔电导率，再相加便得到曲线纵值。|\kappa\simeq(\lambda_++\lambda_-)c_{\rm H}
+假设水温二十五摄氏度，示意溶入过程并略去水自解离，低分压下平衡电导率约为每厘米零点九八微西门子。
+敞口玻璃杯
+电导率曲线
+让水接触空气
+===画面===
+const pressure=k===0?0.042:0.168, progress=0.04+0.96*ease(t,0,0.96), equilibrium=0.33*pressure, neutral=equilibrium*progress;
+const hydrogen=sqrt(4.45e-7*1000*neutral), conductivity=10000*(0.03498+0.00445)*hydrogen, maxNeutral=0.33*0.168;
+const ratio=neutral/maxNeutral, startRatio=0.04*equilibrium/maxNeutral, peak=10000*(0.03498+0.00445)*sqrt(4.45e-7*1000*maxNeutral);
+const gx=379, gy=246, gw=210, gh=182, px=gx+gw*ratio, py=gy-gh*conductivity/peak;
+line(320,31,320,269,faint,1,0.65);
+oval(154,265,106,11,faint,0.37);
+box(51,89,207,172,blue,0.07,25);
+box(58,131,193,124,blue,0.23,20);
+box(58,131,193,29,blue,0.23);
+oval(154.5,133,96.5,9,blue,0.37);
+arc(80,232,22,pi/2,pi,blue,2,0.55);
+arc(229,232,22,0,pi/2,blue,2,0.55);
+line(81,254,229,254,blue,2,0.55);
+frame(51,89,207,172,muted,2,1,25);
+oval(154.5,90,105,11,faint,0.65);
+oval(154.5,88,105,9,blue,0.08);
+arc(0,0,0,0,0,ink,1,0);
+line(59,135,126,135,blue,2,0.8);
+line(219,135,250,135,blue,2,0.8);
+line(62,148,62,220,ink,2,0.31);
+for(let i=0;i<5;i++){
+line(246-5*(i%2),156+17*i,256,156+17*i,muted,1.5,0.72);
+}
+for(let i=0;i<12;i++){
+const lane=i%4, phase=(t*2.65+i*0.31)%1, airX=74+lane*15+4*sin(i*3), airY=37+115*phase;
+dot(airX,airY,2.7,blue,(i<4||k===1?0.88:0.10)*(1-ease(phase,0.86,1)));
+}
+arrow(138,107,138,154,blue,2,0.72);
+for(let i=0;i<16;i++){
+const cloudX=76+12*(i%6)+3*sin(t*9+i), cloudY=161+20*floor(i/6)+4*cos(t*8+i);
+dot(cloudX,cloudY,3,blue,0.84*clip(ratio*16-i));
+}
+line(179,63,179,44,muted,3);
+line(217,63,217,44,muted,3);
+box(165,56,67,29,muted,1,8);
+box(173,62,51,16,faint,1,4);
+dot(216,70,3,gold,0.25+0.75*sqrt(ratio));
+box(175,84,8,121,muted,1,4);
+box(213,84,8,121,muted,1,4);
+box(175,160,8,45,aqua,0.88,4);
+box(213,160,8,45,violet,0.88,4);
+for(let i=0;i<5;i++){
+const drift=(t*2.2+i*0.37)%1, row=165+i*8, intensity=clip(sqrt(ratio)*5-i);
+dot(197-11*drift,row,2.5,aqua,intensity);
+dot(199+11*drift,row+4,2.5,violet,intensity);
+}
+arrow(196,215,178,215,aqua,1.6,0.85);
+arrow(201,215,219,215,violet,1.6,0.85);
+for(let i=1;i<5;i++){
+line(gx+gw*i/4,gy,gx+gw*i/4,gy-gh,faint,1,0.6);
+line(gx,gy-gh*i/4,gx+gw,gy-gh*i/4,faint,1,0.6);
+}
+arrow(gx,gy,609,gy,muted,1.7);
+arrow(gx,gy,gx,38,muted,1.7);
+mark(606,269,"c",ink);
+mark(358,44,"κ",ink);
+for(let i=0;i<48;i++){
+const a=pow(i/48,2), b=pow((i+1)/48,2), end=min(ratio,b);
+line(gx+gw*a,gy-gh*sqrt(a),gx+gw*b,gy-gh*sqrt(b),blue,2,0.42);
+if(end>a){
+line(gx+gw*a,gy-gh*sqrt(a),gx+gw*end,gy-gh*sqrt(end),aqua,3);
+}
+}
+dash(gx,py,px,py,gold,1.3,0.68);
+dash(px,py,px,gy,gold,1.3,0.68);
+ring(gx+gw*startRatio,gy-gh*sqrt(startRatio),4,ink,1.3,0.68);
+ring(px,py,8,gold,1.4,0.55);
+dot(px,py,4.5,gold);
+meter("中性浓度",neutral*1000,1,"μmol/L",blue);
+meter("电导率",conductivity,2,"μS/cm",gold);

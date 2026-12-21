@@ -1,0 +1,30 @@
+两片的电场为什么都朝左？
+增大面电荷
+这是平面薄片示意。左边是带负电的液层，右边是带正电的金属。夹层里，蓝箭头指向负片，青箭头背离正片，都朝左。σ翻倍时，两支等长箭头都变成原来的两倍。把它们相加就得到红箭头，它逆着x，所以ℰₓ带负号。
+===画面===
+const sigma=0.02+0.02*t
+const epsilon=2.0*pow(10,-10)
+const field=-sigma/epsilon
+const halfLength=55*abs(field)/pow(10,8)
+box(50,41,119,186,aqua,0.12,10)
+box(473,41,117,186,muted,0.18,8)
+line(169,43,169,225,blue,4)
+line(473,43,473,225,gold,4)
+for(let i=0;i<6;i++){
+const y=59+30*i
+line(149,y,161,y,blue,2.5)
+line(481,y,493,y,gold,2.5)
+line(487,y-6,487,y+6,gold,2.5)
+}
+arrow(426,76,426-halfLength,76,blue,4)
+arrow(426,134,426-halfLength,134,aqua,4)
+arrow(426,193,426-2*halfLength,193,red,5)
+mark(277,76,"E₁",blue)
+mark(277,134,"E₂",aqua)
+mark(183,193,"ℰₓ",red)
+dash(169,229,169,258,faint,1.5)
+dash(473,229,473,258,faint,1.5)
+arrow(169,258,473,258,muted,2)
+mark(497,258,"x",ink)
+meter("面电荷",sigma,3,"C/m²",blue)
+meter("电场分量",field/pow(10,6),0,"MV/m",red)

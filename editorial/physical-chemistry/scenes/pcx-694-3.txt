@@ -1,0 +1,31 @@
+链长这把尺，怎样卡住球半径？
+缩小头基留位
+金尺固定为最大链长l_c的1.80纳米，蓝色半径R随头基留位缩小而增长。R从1.50长到1.80纳米时，球心刚好落在尺端，R/l_c等于1，再除以3，堆积参数P就到了三分之一。
+===画面===
+const area = lerp(0.60,0.50,t)
+const radius = 0.90/area
+const chain = 1.8
+const r = 50*radius
+const surface = 425
+const center = surface-r
+const reach = surface-50*chain
+dot(center,165,r,aqua,0.09)
+ring(center,165,r,muted,1.5)
+for(let i=0;i<20;i++){
+const a = 2*pi*i/20
+line(center+(r-5)*cos(a),165+(r-5)*sin(a),center+6*cos(a),165+6*sin(a),blue,1.5,0.45)
+dot(center+r*cos(a),165+r*sin(a),3.8,gold,0.85)
+}
+line(reach,58,surface,58,gold,3)
+line(reach,51,reach,65,gold,2)
+line(surface,51,surface,65,gold,2)
+dash(reach,69,reach,165,gold,1.5,0.8)
+dash(surface,69,surface,165,muted,1,0.6)
+arrow(surface,165,center,165,blue,3)
+dot(center,165,3.5,ink)
+ring(center,165,7,blue,1.5)
+line(477,220,center+r*0.53,171,blue,1.2)
+mark(500,232,"R",ink)
+mark((reach+surface)/2,37,"l_c",ink)
+meter("所需半径",radius,2,"nm",blue)
+meter("堆积参数",radius/(3*chain),3,"",gold)

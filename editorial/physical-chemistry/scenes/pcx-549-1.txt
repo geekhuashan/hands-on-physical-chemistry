@@ -1,0 +1,24 @@
+浓度加倍，初速为何能变四倍？
+增大初浓度
+青框表示基准面积，蓝色方格的两条边都代表A的初浓度a。假设α＝2且B的初浓度固定，a加倍时蓝框面积变为基准的四倍，初速也从1升到4微摩尔每升每秒。
+===画面===
+const q=1+t;
+const s=100*q;
+const x=320-s/2;
+const y=148-s/2;
+for(let i=0;i<10;i++){
+for(let j=0;j<10;j++){
+const px=x+i*s/10;
+const py=y+j*s/10;
+frame(px,py,s/10,s/10,blue,1,0.55);
+}
+}
+frame(x,y,s,s,blue,3);
+frame(x,y,100,100,aqua,2);
+arrow(x,y+s+9,x+s,y+s+9,gold,3);
+arrow(x-17,y+s,x-17,y,gold,3);
+mark(320,y+s+27,"a",ink);
+mark(x-38,148,"a",ink);
+mark(320,y-22,"r₀",gold);
+meter("初浓度a",0.001*q,4,"mol/L",blue);
+meter("初速",q*q,2,"μmol/(L·s)",gold);

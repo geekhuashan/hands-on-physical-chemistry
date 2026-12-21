@@ -1,0 +1,34 @@
+频率比为什么要用5除以4？
+拉长青线波长
+沿同一段20微米看，蓝波排进5个整波，青波拉到5微米时只排进4个。两束光走完这段用时相同，所以ν₁/ν₂是5除以4。假设功率和跃迁率保持算例数值，0.8先乘2，再乘这个频率比，N₂/N₁就等于2。
+===画面===
+const wavelength=4+t
+const ratio=0.8*2*wavelength/4
+const width=480
+const x=94
+const end=x+width
+const bluePeriod=width*4/20
+const aquaPeriod=width*wavelength/20
+dash(x,59,x,251,muted,1.5)
+dash(end,59,end,251,muted,1.5)
+line(x,66,end,66,muted,1.5)
+line(x,58,x,74,muted,1.5)
+line(end,58,end,74,muted,1.5)
+dash(x,123,end,123,faint,1)
+dash(x,215,end,215,faint,1)
+for(let i=0;i<100;i++){
+const a=width*i/100
+const b=width*(i+1)/100
+line(x+a,123-20*cos(2*pi*a/bluePeriod),x+b,123-20*cos(2*pi*b/bluePeriod),blue,2.5)
+line(x+a,215-20*cos(2*pi*a/aquaPeriod),x+b,215-20*cos(2*pi*b/aquaPeriod),aqua,2.5)
+}
+line(x,158,x+bluePeriod,158,blue,2)
+line(x,152,x,164,blue,2)
+line(x+bluePeriod,152,x+bluePeriod,164,blue,2)
+line(x,253,x+aquaPeriod,253,aqua,2)
+line(x,247,x,259,aqua,2)
+line(x+aquaPeriod,247,x+aquaPeriod,259,aqua,2)
+mark(54,158,"λ₁",ink)
+mark(54,253,"λ₂",ink)
+meter("青线波长",wavelength,2,"µm",aqua)
+meter("上态人数比",ratio,2,"倍",gold)

@@ -1,0 +1,70 @@
+转动偏光镜，光子会变省电吗？
+转到30°
+转到60°
+转镜片|白屏外圈保持明亮，镜片随滑条转动并变暗，青色透光轴截取水平电场的投影。|T=\cos^2\theta
+拆偏振|看镜片内金色投影随转角缩短，两个正交偏振分量能量相同，组合仍有确定能量。|\hat H(c_1\phi_1+c_2\phi_2)=E(c_1\phi_1+c_2\phi_2)
+算通量|金点沿右侧曲线下降，两项读数同步减少。每秒入射的光子数记为N₀，每秒通过的光子数乘固定的单光子能量就得到功率。|E=h\nu,\quad P=N_0TE
+示意把白屏简化为频率5.00×10¹⁴赫兹的单色光，假设每秒入射一百万个光子，转到30°时平均每秒通过七十五万个。
+白屏与镜片
+转角与透过率
+慢慢转动镜片
+===画面===
+const u=ease(t,0,0.9),theta=((k===0?0:1)+u)*pi/6,T=pow(cos(theta),2),energy=6.626e-34*5e14;
+const cx=157,cy=148,r=65,ax=cos(theta),ay=-sin(theta),px=cx+49*ax*ax,py=cy+49*ax*ay;
+const gx=370+230*theta/(pi/2),gy=241-174*T;
+box(28,33,258,211,muted,1,13);
+box(34,39,246,193,ink,1,8);
+box(44,49,226,173,blue,0.08,4);
+line(115,254,199,254,muted,5);
+line(157,244,157,254,muted,7);
+box(108,257,98,9,muted,1,4);
+frame(39,44,236,183,ink,2,0.8,5);
+for(let i=0;i<6;i++){
+line(49,64+i*28,265,64+i*28,blue,1,0.09);
+}
+dot(cx,cy,r,blue,0.12);
+dot(cx,cy,r,ink,0.86*T);
+dot(cx,cy,r,muted,0.77*(1-T));
+line(cx+63*ax,cy+63*ay,cx+103*ax,cy+103*ay,muted,9);
+line(cx+103*ax,cy+103*ay,cx+114*ax,cy+103*ay+17,muted,7);
+ring(cx,cy,r+4,muted,6);
+ring(cx,cy,r,ink,1,0.7);
+dash(cx-53,cy,cx+55,cy,blue,2,0.8);
+line(cx-56*ax,cy-56*ay,cx+56*ax,cy+56*ay,aqua,3);
+arrow(cx,cy,cx+49,cy,blue,4);
+dash(cx+49,cy,px,py,gold,2,0.9);
+arrow(cx,cy,px,py,gold,4);
+dot(cx,cy,4,ink);
+dot(px,py,4,gold);
+arc(cx,cy,31,-theta,0,gold,2,0.9);
+for(let i=0;i<4;i++){
+const q=(i+1)/5;
+line(cx-49*ax+98*q*ax-5*ay,cy-49*ay+98*q*ay+5*ax,cx-49*ax+98*q*ax+5*ay,cy-49*ay+98*q*ay-5*ax,aqua,1,0.35);
+}
+line(370,67,370,241,muted,2);
+line(370,241,604,241,muted,2);
+arrow(370,241,370,48,muted,2);
+arrow(370,241,613,241,muted,2);
+mark(354,48,"T",ink);
+mark(608,263,"θ",ink);
+for(let i=0;i<4;i++){
+const yy=241-43.5*(i+1);
+dash(373,yy,600,yy,faint,1,0.6);
+}
+for(let i=0;i<60;i++){
+const a=pi*i/120,b=pi*(i+1)/120,xa=370+230*i/60,xb=370+230*(i+1)/60,ya=241-174*pow(cos(a),2),yb=241-174*pow(cos(b),2);
+line(xa,ya,xb,yb,blue,3,0.65);
+if(b<=theta){
+line((xa+xb)/2,(ya+yb)/2,(xa+xb)/2,240,aqua,3,0.16);
+line(xa,ya,xb,yb,aqua,3,1);
+}
+}
+ring(370,67,5,ink,2,0.9);
+dash(gx,gy,gx,241,gold,1.5,0.9);
+dash(370,gy,gx,gy,gold,1.5,0.9);
+line(gx,237,gx,246,gold,3);
+line(366,gy,374,gy,gold,3);
+dot(gx,gy,6,gold);
+ring(gx,gy,10,gold,1,0.3);
+meter("通过数",100*T,1,"万/s",aqua);
+meter("透过功率",1e6*T*energy*1e15,1,"fW",gold);

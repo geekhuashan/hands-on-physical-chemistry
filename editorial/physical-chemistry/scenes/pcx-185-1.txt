@@ -1,0 +1,34 @@
+活度一降，水往哪边走？
+降低右槽活度
+左槽纯水的活度始终为一。右槽aＡ从0.975降到0.930时，ln aＡ更负，蓝色能级离纯水的灰虚线更远。膜孔里两向都有水通过，青箭头指向化学势较低的一侧，表示净流方向。
+===画面===
+const activity=lerp(0.975,0.93,t)
+const difference=8.314*298*log(activity)
+const level=62-difference*0.31
+box(75,138,490,105,blue,0.09)
+frame(75,138,490,105,ink,2)
+box(308,139,24,103,muted,0.26)
+dash(95,62,547,62,muted,1)
+line(111,62,252,62,muted,3)
+line(388,level,529,level,blue,3)
+mark(181,39,"μ*",ink)
+mark(457,level-19,"μ",blue)
+arrow(552,64,552,level,red,2)
+line(116,98,116,129,muted,1,0.6)
+line(524,level+3,524,129,blue,1,0.6)
+for(let i=0;i<24;i++){
+const row=floor(i/8)
+const column=i-8*row
+dot(95+28*column+5*sin(i*4),156+35*row+4*cos(i*3),3,blue,0.62)
+dot(350+28*column+5*cos(i*3),156+35*row+4*sin(i*4),3,blue,0.62)
+}
+for(let i=0;i<7;i++){
+oval(320,147+14*i,12,3,faint)
+}
+arrow(284,175,354,175,blue,2)
+arrow(348,203,289,203,blue,2)
+dot(291+54*t,175,4,blue)
+dot(344-48*t,203,4,blue)
+arrow(281,265,281-difference*0.49,265,aqua,4)
+meter("右槽活度",activity,3,"",blue)
+meter("化学势差",difference,1,"J/mol",red)

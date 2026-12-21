@@ -1,0 +1,30 @@
+两个减号怎样乘出正号？
+扩大扣除方块
+蓝色面积是剩余的两份库存之积（a−ξ）（b−ξ）。从原方块扣去右侧和底部两条时，红色交叠角被扣了两次，因此要补回金框标出的ξ²。
+===画面===
+const x = 0.0001+0.0007*t;
+const side = 184;
+const cut = side*x/0.001;
+const keep = side-cut;
+const left = 228;
+const top = 54;
+box(left,top,side,side,faint);
+box(left,top,keep,keep,blue,0.65);
+box(left+keep,top,cut,keep,red,0.22);
+box(left,top+keep,keep,cut,red,0.22);
+box(left+keep,top+keep,cut,cut,red,0.4);
+frame(left,top,side,side,ink,2);
+line(left+keep,top,left+keep,top+side,muted,2);
+line(left,top+keep,left+side,top+keep,muted,2);
+frame(left+keep,top+keep,cut,cut,gold,3);
+arrow(454,top+keep/2,419,top+keep/2,red,3);
+arrow(left+keep/2,275,left+keep/2,245,red,3);
+line(left,39,left+keep,39,muted,1);
+line(left+keep,251,left+side,251,gold,2);
+mark(left+keep/2,23,"a−ξ",blue);
+mark(177,top+keep/2,"b−ξ",blue);
+mark(left+keep+cut/2,275,"ξ",gold);
+mark(500,top+keep+cut/2,"ξ²",gold);
+line(476,top+keep+cut/2,left+keep+cut/2,top+keep+cut/2,gold,1);
+meter("反应进度",x,6,"摩尔",gold);
+meter("库存乘积",pow(0.001-x,2),8,"摩尔平方",blue);

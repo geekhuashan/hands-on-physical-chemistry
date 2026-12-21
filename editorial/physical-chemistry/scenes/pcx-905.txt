@@ -1,0 +1,72 @@
+偶极变化翻倍，红外强度因子变几倍？
+导数 1×10⁻¹⁹ C
+导数 2×10⁻¹⁹ C
+伸缩改偶极|拖动滑条让两颗原子从靠近变为分开，青箭头在平衡位置缩到零后反向。|\mu(x)\simeq\mu_e+\mu'_e x
+重叠累加|右图金点扫过两瓣，位移和第一激发态波形同时反号，让两侧的贡献同号累加。|M_{10}\simeq\mu'_e\langle1\lvert x\rvert0\rangle
+平方比强弱|拖到末端读出两瓣累加后再平方的结果，切换导数便可比较强度因子的倍数。|\lvert M_{10}\rvert^2=(\mu'_e)^2\frac{\hbar}{2\mu_r\omega}
+假设谐振且偶极随位移线性变化，左图放大伸缩，位移矩阵元约八点一二皮米，导数为零时基频强度因子归零。
+双原子伸缩
+重叠贡献
+扫过伸缩位移
+===画面===
+const u=ease(t,0,0.94), q=lerp(-3.5,3.5,u), d=k===0?1:2;
+const hbar=1.054571817e-34, xm=sqrt(hbar/(2*1.60e-27*5.0e14)), xpm=sqrt(2)*xm*q*1e12;
+const z=1/(1+0.3275911*abs(q)), gauss=exp(-q*q);
+const erfq=sign(q)*(1-(((((1.061405429*z-1.453152027)*z+1.421413741)*z-0.284496736)*z+0.254829592)*z)*gauss);
+const fraction=clip((1+erfq)/2-q*gauss/sqrt(pi)), strength=pow(d*1e-19*xm*fraction,2);
+const cx=156, cy=147, rest=66, half=rest+9*q, l=cx-half, r=cx+half;
+const zero=222, gx=370, gw=225, scale=165, px=gx+gw*u;
+const fy=zero-scale*d*2/sqrt(pi)*q*q*gauss;
+dash(40,cy,272,cy,faint,1,0.65);
+dash(cx,55,cx,238,muted,1,0.45);
+ring(cx-rest,cy,26,muted,1,0.55);
+ring(cx+rest,cy,26,muted,1,0.55);
+ring(cx-rest+31.5,cy,26,blue,1,0.32);
+ring(cx+rest-31.5,cy,26,blue,1,0.32);
+box(l+13,cy-8,r-l-26,16,muted,0.85,8);
+line(l+20,cy-4,r-20,cy-4,ink,2,0.35);
+dot(l,cy,26,blue);
+dot(r,cy,26,violet);
+arc(l,cy,20,3.55,5.12,ink,2,0.65);
+arc(r,cy,20,3.55,5.12,ink,2,0.65);
+dot(l-8,cy-8,5,ink,0.48);
+dot(r-8,cy-8,5,ink,0.48);
+line(49,224,263,224,muted,1,0.45);
+for(let j=0;j<13;j++){
+const tick=54+17*j;
+line(tick,220,tick,228,muted,1,0.55);
+}
+dash(l,176,l,224,blue,1,0.7);
+dash(r,176,r,224,violet,1,0.7);
+dot(l,224,3,gold);
+dot(r,224,3,gold);
+ring(cx,81,4,muted,1,0.7);
+if(abs(q)>0.06){
+arrow(cx,81,cx+13*d*q,81,aqua,3,min(1,abs(q)*3));
+}
+mark(156,51,"μ",aqua);
+for(let j=0;j<5;j++){
+const gy=62+32*j;
+line(gx,gy,gx+gw,gy,faint,1,0.55);
+}
+dash(gx+gw/2,52,gx+gw/2,zero,muted,1,0.45);
+for(let i=0;i<90;i++){
+const a=i/90, b=(i+1)/90, c=min(b,u);
+const qa=lerp(-3.5,3.5,a), qb=lerp(-3.5,3.5,b), qc=lerp(-3.5,3.5,c);
+const ya=zero-scale*d*2/sqrt(pi)*qa*qa*exp(-qa*qa), yb=zero-scale*d*2/sqrt(pi)*qb*qb*exp(-qb*qb), yc=zero-scale*d*2/sqrt(pi)*qc*qc*exp(-qc*qc);
+const xa=gx+gw*a, xb=gx+gw*b, xc=gx+gw*c;
+line(xa,ya,xb,yb,blue,2,0.68);
+if(u>a){
+line((xa+xc)/2,(ya+yc)/2,(xa+xc)/2,zero,aqua,2.5,0.34);
+line(xa,ya,xc,yc,aqua,2);
+}
+}
+arrow(365,zero,608,zero,muted,1.5,0.95);
+arrow(gx,235,gx,42,muted,1.5,0.95);
+dash(px,fy,px,zero,gold,1.5,0.85);
+dot(gx,zero,3,blue);
+dot(px,fy,5,gold);
+mark(367,29,"f",ink);
+mark(606,247,"x",ink);
+meter("伸缩位移",xpm,2,"pm",blue);
+meter("矩平方",strength,2,"C²·m²",blue);

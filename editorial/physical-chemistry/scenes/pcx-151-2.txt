@@ -1,0 +1,31 @@
+一样沉，怎么能多装糖？
+换成三成糖液
+秤上整块代表净重相同的两种糖液，净重都为1130克。金色糖份从300克增到339克，青色水份就少39克。金色占整块的比例是蔗糖的质量分数，从约26.5%升到30%。
+===画面===
+const total = 1130
+const sugar = 300 + 39 * t
+const fraction = sugar / total
+const left = 94
+const width = 452
+const boundary = left + width * fraction
+oval(320,264,234,11,muted,0.13)
+box(114,209,412,47,ink,0.91,11)
+box(277,224,86,17,aqua,0.35,4)
+line(295,232,345,232,aqua,2)
+box(86,194,468,16,muted,0.8,5)
+box(left,111,width,82,aqua,0.37)
+box(left,111,width * fraction,82,gold,0.65)
+frame(left,111,width,82,ink,2)
+for(let i=0;i<17;i++){
+const x = 108 + i * 26
+line(x,177,x,186,ink,1,0.30)
+}
+line(boundary,111,boundary,193,ink,2)
+dash(left + width * 300 / total,95,left + width * 300 / total,111,muted,2)
+line(left,94,boundary,94,gold,2)
+line(left,88,left,101,gold,2)
+line(boundary,88,boundary,101,gold,2)
+mark((left + boundary) / 2,68,"mᴮ",ink)
+mark(320,78,"mₜₒₜ",muted)
+meter("蔗糖质量",sugar,1,"g",gold)
+meter("质量分数",100 * fraction,1,"%",aqua)

@@ -1,0 +1,32 @@
+金属等势，压差从哪儿来？
+缩短湿纸桥
+两块金属等势，图中越往下电势越低。蓝紫箭头分别量出金属到铁侧和铜侧盐水的电势差。两者相减，剩下青色箭头标出的液路压降。纸桥缩短时，这段压降从150降到100毫伏。
+===画面===
+const Rs=600-400*t
+const I=0.20/(200+Rs)
+const left=176
+const right=504-96*t
+const ya=55+500*(0.164+80*I)
+const yc=55+500*(0.364-120*I)
+box(left-108,134,132,120,aqua,0.15,5)
+box(right-24,134,112,120,aqua,0.15,5)
+frame(left-108,121,132,133,muted,2,6)
+frame(right-24,121,112,133,muted,2,6)
+box(left+20,234,right-left-40,13,aqua,0.52,4)
+line(left+24,240,right-24,240,aqua,2)
+line(left-56,55,right+57,55,ink,3)
+box(left-64,55,16,122,blue,0.8,2)
+box(right+49,55,16,122,gold,0.85,2)
+dash(left-29,ya,right+31,ya,muted,1)
+dash(right-12,yc,right+36,yc,muted,1)
+arrow(left,55,left,ya,blue,3)
+arrow(right,yc-6,right,yc,violet,2)
+line(right,55,right,yc-6,violet,3)
+arrow(right+31,ya,right+31,yc,aqua,3)
+dot(left,ya,5,blue)
+dot(right,yc,5,violet)
+mark(left+25,106,"Uₐ",blue)
+mark(right-33,102,"U𝚌",violet)
+mark(right+63,(ya+yc)/2+14,"IRₛ",aqua)
+meter("液路电阻",Rs,0,"Ω",aqua)
+meter("液路压降",1000*I*Rs,0,"mV",aqua)

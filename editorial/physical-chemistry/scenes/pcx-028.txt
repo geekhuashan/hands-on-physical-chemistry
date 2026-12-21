@@ -1,0 +1,68 @@
+小孔直径翻倍，两罐各漏出多少？
+孔径 100 nm
+孔径 200 nm
+双罐开孔|上下两只硬罐分别装氦和氮，切换孔径时，两道亮边之间的开口同时变宽。|A=\pi(d/2)^2
+穿孔计数|看两股粒子向右穿孔，同温同压下数密度相同，平均速率较大的氦每秒穿过更多。|\dot N=An\bar v/4
+斜率比值|沿两条轨迹读同一时刻的累计逸出量，氦约为氮的二点六五倍，孔径翻倍时两条斜率都变为四倍。|\frac{\Delta N_{\rm He}}{\Delta N_{\rm N_2}}=\sqrt{28/4}
+假设三百开尔文、一千帕的等容硬罐向真空逸流，孔和粒子均为放大示意，百纳米孔在十毫秒内漏出约五十九点六亿个氦原子。
+等容硬罐
+累计逸出量
+推进逸流时间
+===画面===
+const u=ease(t,0,0.94), elapsed=0.01*u, diameter=(1+k)*1e-7, area=pi*diameter*diameter/4;
+const density=1000/(1.38e-23*300), speedHe=sqrt(8*8.314*300/(pi*0.004)), speedN=sqrt(8*8.314*300/(pi*0.028));
+const rateHe=area*density*speedHe/4, rateN=area*density*speedN/4, he=rateHe*elapsed/1e9, nitrogen=rateN*elapsed/1e9;
+const gap=5*(1+k), originX=374, originY=252, span=224, scale=198/25, nowX=originX+span*u;
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1,0.35);
+for(let j=0;j<2;j++){
+const cy=82+134*j, gas=j==0?aqua:blue, rate=j==0?rateHe:rateN, speed=j==0?speedHe:speedN;
+box(58,cy-47,131,94,muted,0.17,17);
+box(63,cy-42,122,84,gas,0.09,13);
+frame(58,cy-47,131,94,muted,2,0.9,17);
+frame(63,cy-42,122,84,muted,1,0.45,13);
+box(181,cy-gap,13,2*gap,faint);
+line(181,cy-gap,190,cy-gap,ink,2);
+line(181,cy+gap,190,cy+gap,ink,2);
+dash(194,cy,287,cy,muted,1,0.32);
+arrow(248,cy+29,283,cy+29,muted,1.4,0.7);
+for(let i=0;i<14;i++){
+const px=76+(i%5)*21+5*sin(2*pi*u*speed/speedN+i*2.4), py=cy-28+floor(i/5)*27+6*cos(2*pi*u*speed/speedN+i*1.7);
+dot(px,py,2.5,gas,0.74);
+}
+for(let i=0;i<9;i++){
+const age=elapsed-i*1e9/rate, travel=age*speed*37, spread=((i%3)-1)*0.18;
+if(age>0 && travel<95){
+dot(193+travel,cy+spread*travel,2.8,gas,1-travel/110);
+}
+}
+line(69,cy+49,69,cy+55,muted,3,0.8);
+line(176,cy+49,176,cy+55,muted,3,0.8);
+}
+mark(37,82,"He",aqua);
+mark(37,216,"N₂",blue);
+for(let g=1;g<6;g++){
+const gy=originY-5*g*scale;
+line(originX,gy,603,gy,faint,1,0.36);
+}
+for(let g=1;g<5;g++){
+const gx=originX+span*g/4;
+line(gx,52,gx,originY,faint,1,0.3);
+}
+arrow(originX,originY,610,originY,muted,1.7);
+arrow(originX,originY,originX,39,muted,1.7);
+mark(358,44,"N",ink);
+mark(608,270,"t",ink);
+const yHe=originY-scale*he, yN=originY-scale*nitrogen;
+dash(originX,originY,originX+span,originY-scale*rateHe*0.01/1e9,aqua,1,0.34);
+dash(originX,originY,originX+span,originY-scale*rateN*0.01/1e9,blue,1,0.39);
+line(originX,originY,nowX,yHe,aqua,3);
+line(originX,originY,nowX,yN,blue,3);
+dash(nowX,yHe,nowX,originY,gold,1,0.64);
+dash(originX,yHe,nowX,yHe,aqua,1,0.53);
+dash(originX,yN,nowX,yN,blue,1,0.53);
+ring(originX,originY,4,muted,1.5);
+dot(nowX,yHe,4.6,aqua);
+dot(nowX,yN,3.4,blue);
+meter("逸出氦",he,2,"×10⁹",aqua);
+meter("逸出氮",nitrogen,2,"×10⁹",blue);

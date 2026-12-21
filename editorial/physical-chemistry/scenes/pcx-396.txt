@@ -1,0 +1,77 @@
+加盐后电场走多远就剩约三成七？
+盐浓度1毫摩尔/升
+盐浓度4毫摩尔/升
+薄片聚离子|沿玻璃杯里的负电薄片向右看，近处青色正离子较密，紫色负离子较疏。|\Delta c_i\simeq-c_i\frac{z_iF\phi}{RT}
+沿程衰减|两类离子的浓度偏差都贡献净正电荷，右图金点随探针外移，显示剩余场强比例。|E/E_0=e^{-x/\lambda_D}
+量出距离|金点到达三成七虚线时，左侧金线量出德拜长度，盐浓度增至四倍便缩为一半。|\lambda_D=\sqrt{\frac{\varepsilon RT}{2F^2I_c}}
+假设二十五摄氏度的稀盐水中，平坦薄片维持同一弱负电势，主算例的探针走约九点六纳米，场强剩约百分之三十七，杯内距离放大示意。
+盐水与薄片
+相对场强
+移开探针
+===画面===
+const salt=k===0?1:4, lambda=1e9*sqrt(6.95e-10*8.314*298/(2*96485*96485*salt));
+const progress=ease(t,0,0.94), distance=lambda*progress, ratio=exp(-distance/lambda), threshold=exp(-1);
+const face=91, px=face+8*distance, limit=face+8*lambda, gx=375, gy=244, scale=10.1, height=178;
+const cx=gx+scale*distance, cy=gy-height*ratio, endY=gy-height*threshold;
+box(39,84,239,172,blue,0.16,12);
+oval(158,84,119,13,blue,0.23);
+arc(158,84,0,0,0,blue,1,0);
+line(39,85,39,245,muted,2,0.8);
+line(278,85,278,245,muted,2,0.8);
+line(50,256,267,256,muted,2,0.8);
+line(39,245,50,256,muted,2,0.8);
+line(278,245,267,256,muted,2,0.8);
+oval(158,50,123,14,faint,0.25);
+oval(158,49,119,10,muted,0.18);
+line(35,52,39,85,muted,2,0.7);
+line(281,52,278,85,muted,2,0.7);
+line(41,86,276,86,blue,2,0.6);
+box(70,62,21,175,muted,0.8,4);
+box(73,65,14,169,blue,0.26,3);
+line(91,66,91,233,blue,2,0.95);
+for(let i=0;i<7;i++){
+const yy=77+24*i;
+line(76,yy,85,yy,ink,1.4,0.9);
+}
+for(let i=0;i<96;i++){
+const lane=floor(i/24), j=i-24*lane, col=j-6*floor(j/6), row=floor(j/6);
+const positive=j-2*floor(j/2)===row-2*floor(row/2), ax=104+29*col+3*lane+2*cos(j*2.1);
+const ay=101+42*row+(row>=2?9:0)+4*lane+2*sin(j*2.4), weight=exp(-(ax-face)/(8*lambda));
+const particleX=ax+(positive?-1:1)*0.18*(8*lambda)*(1-weight);
+if(lane<salt){
+dot(particleX,ay,3.3,positive?aqua:violet,0.58+0.28*(positive?weight:-weight));
+if(positive){
+line(particleX,ay-1.6,particleX,ay+1.6,ink,0.8,0.75);
+}
+line(particleX-1.6,ay,particleX+1.6,ay,ink,0.8,0.75);
+}
+}
+dash(limit,139,limit,202,faint,1.3,0.8);
+dash(face,170,271,170,muted,1,0.45);
+line(px,145,px,197,gold,1.5,0.8);
+line(face,194,px,194,gold,2.8);
+arrow(px+9+25*ratio/lambda*9.6,170,px+5,170,gold,2.3);
+ring(px,170,4.6,gold,2);
+for(let i=0;i<4;i++){
+const yy=gy-height*i/4;
+line(gx,yy,607,yy,faint,1,0.26);
+}
+arrow(gx,gy,613,gy,muted,1.6);
+arrow(gx,gy,gx,42,muted,1.6);
+mark(607,264,"x",muted);
+mark(400,42,"E/E₀",muted);
+dash(gx,endY,gx+scale*lambda,endY,aqua,1.3,0.72);
+dash(gx+scale*lambda,endY,gx+scale*lambda,gy,aqua,1.3,0.72);
+for(let i=0;i<72;i++){
+const a=22*i/72, b=22*(i+1)/72, m=min(b,distance);
+line(gx+scale*a,gy-height*exp(-a/lambda),gx+scale*b,gy-height*exp(-b/lambda),blue,2.2,0.84);
+if(m>a){
+line(gx+scale*a,gy-height*exp(-a/lambda),gx+scale*m,gy-height*exp(-m/lambda),gold,3.2);
+}
+}
+dot(gx,gy-height,3.5,blue);
+dash(cx,cy,cx,gy,gold,1,0.6);
+dash(gx,cy,cx,cy,gold,1,0.55);
+dot(cx,cy,4.4,gold);
+meter("离片距离",distance,2,"nm",gold);
+meter("剩余场强",100*ratio,1,"%",gold);

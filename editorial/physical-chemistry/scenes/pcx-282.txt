@@ -1,0 +1,81 @@
+窑拉大一倍，压力表还能守住十吗？
+石灰石 4 克
+石灰石 2 克
+窑里生气|封闭窑从真空起步，蓝色石灰石逐渐缩短，每分解一摩尔就放出一摩尔二氧化碳。|\Delta n_{\rm CO_2}=-\Delta n_{\rm CaCO_3}
+两相稳压|窑顶上移后，跟着金点向右看，两种纯固体都在时，活度各取一，气压沿青线维持。|p_e=Kp^\circ
+余量见底|把已放出的气体量乘以气体常数和温度，再除以体积，蓝层耗尽后金点就沿红线下滑。|p=\frac{nRT}{V}
+假设窑内只有理想二氧化碳，温度恒为1050开尔文，窑顶位移为示意，二十升时两克组约为8.7千帕。
+恒温密闭窑
+压力随容积
+推高窑顶
+===画面===
+const fill=ease(t,0,0.30), expand=ease(t,0.30,0.94), volume=10+10*expand;
+const rt=8.314*1050, initial=k===0?4:2, demand=10*volume/rt*fill;
+const gas=min(initial/100,demand), remain=max(0,initial-100*gas), pressure=gas*rt/volume;
+const roof=128-58*expand, initialRoof=128, bed=242, rock=35*remain, oxide=22+gas*1800;
+const gx=390, gy=244, dx=18, dy=17, px=gx+dx*(volume-10), py=gy-dy*pressure;
+const limit=initial*rt/1000, turn=gx+dx*(min(20,limit)-10), stop=gy-10*dy;
+box(0,0,640,300,faint);
+line(320,25,320,277,faint,1,0.48);
+box(36,roof,190,bed-roof+16,blue,0.12,14);
+box(24,bed+17,215,12,muted,0.36,5);
+frame(36,57,190,201,muted,2,0.9,14);
+dash(45,initialRoof,218,initialRoof,muted,1,0.52);
+line(49,roof+8,49,bed-3,blue,2,0.34);
+box(120,35,22,roof-35,muted,0.76,4);
+box(98,29,66,10,ink,0.76,4);
+box(39,roof-5,184,11,blue,0.9,4);
+line(49,roof+1,213,roof+1,ink,1,0.67);
+for(let i=0;i<6;i++){
+const yy=70+i*11.6;
+line(226,yy,235,yy,muted,1,0.75);
+}
+if(t>0.30){
+arrow(247,roof+36,247,roof+8,aqua,2,0.8);
+}
+for(let i=0;i<28;i++){
+const a=(i*0.61803399)%1, b=(i*0.41421356)%1;
+const mx=58+148*(0.08+0.84*a+0.06*sin(18*t+i)), my=roof+14+(bed-roof-48)*(0.09+0.82*b+0.07*cos(21*t+i));
+oval(mx,my,3.8,2,aqua,clip(gas*1200-i)*0.85);
+}
+frame(55,bed-18,35*initial,18,blue,1,0.54,3);
+if(rock>0){
+box(55,bed-17,rock,17,blue,0.88,3);
+line(55,bed-15,55+rock,bed-15,ink,1,0.49);
+}
+box(55,bed+2,oxide,8,violet,0.92,3);
+line(225,162,247,162,muted,4);
+dot(269,162,23,faint);
+ring(269,162,23,muted,2);
+arc(269,162,16,2.5,6.92,ink,1,0.63);
+const angle=2.5+4.42*pressure/10;
+line(269,162,269+14*cos(angle),162+14*sin(angle),gold,2);
+dot(269,162,2.4,gold);
+for(let i=0;i<5;i++){
+const gridX=gx+i*45, gridY=gy-i*42.5;
+line(gridX,54,gridX,gy,faint,1,0.32);
+line(gx,gridY,585,gridY,faint,1,0.32);
+}
+arrow(gx,gy,598,gy,muted,2);
+arrow(gx,gy,gx,43,muted,2);
+mark(608,245,"V",ink);
+mark(389,29,"p",ink);
+dash(gx,stop,585,stop,aqua,1,0.62);
+const fillPressure=min(pressure,10); line(gx,gy,gx,gy-dy*fillPressure,gold,2,0.58);
+if(t>=0.30){
+line(gx,gy,gx,stop,gold,2,0.58);
+line(gx,stop,min(px,turn),stop,aqua,3);
+}
+for(let i=0;i<30;i++){
+const v1=min(volume,lerp(min(20,limit),20,i/30)), v2=min(volume,lerp(min(20,limit),20,(i+1)/30));
+if(v2>v1){
+line(gx+dx*(v1-10),gy-dy*initial*rt/(100*v1),gx+dx*(v2-10),gy-dy*initial*rt/(100*v2),red,3);
+}
+}
+dash(px,py,px,gy,gold,1,0.56);
+dash(gx,py,px,py,gold,1,0.56);
+ring(gx,gy,4,muted,1,0.85);
+dot(px,py,9,gold,0.18);
+dot(px,py,4.5,gold);
+meter("容积",volume,1,"L",blue);
+meter("气压",pressure,2,"kPa",gold);

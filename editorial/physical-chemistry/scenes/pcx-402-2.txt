@@ -1,0 +1,35 @@
+加上负水速，落点在哪？
+增大局部回流
+青色水片的左端表示一秒后的水标，紫色连杆从这里向右跨5微米，末端托着金色离子。回流从每秒1增到2微米，水片左移，金点便从4退到3微米。这正是v_s加上qℰ/ζ，紫色长度始终不变。
+===画面===
+const back=1+t;
+const origin=215;
+const water=origin-48*back;
+const ion=water+240;
+line(55,220,585,220,muted,2);
+for(let i=0;i<11;i++){
+line(71+48*i,220,71+48*i,211,muted,1);
+}
+dash(origin,64,origin,236,muted,1);
+mark(origin,260,"0",muted);
+oval(water+105,118,125,34,aqua,0.1);
+line(water,96,water+210,96,aqua,2,0.6);
+line(water,140,water+210,140,aqua,2,0.6);
+for(let i=0;i<6;i++){
+arc(water+20+35*i,118,10,0.3,2.5,aqua,1,0.7);
+}
+ring(water,118,8,aqua,3);
+arrow(origin,73,water,73,aqua,3);
+mark((origin+water)/2,45,"v_s",aqua);
+line(water,155,ion,155,violet,4);
+line(water,145,water,165,violet,2);
+line(ion,145,ion,165,violet,2);
+mark((water+ion)/2,185,"v−v_s",violet);
+line(ion,155,ion,118,gold,2);
+dot(ion,118,16,gold);
+mark(ion,118,"+",ink);
+dash(ion,139,ion,220,gold,1);
+arrow(origin,236,ion,236,gold,3);
+mark((origin+ion)/2,269,"v",gold);
+meter("回流水速",-back,1,"µm/s",aqua)
+meter("离子速度",5-back,1,"µm/s",gold)

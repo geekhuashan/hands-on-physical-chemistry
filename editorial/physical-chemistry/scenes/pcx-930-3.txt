@@ -1,0 +1,40 @@
+两边放行后为何一样多？
+改变两格能差
+上路从X出发，下路从Y出发。以灰色路径全长为一，金段表示出发概率乘以接受率，红段表示乘以拒绝率。Y高约一个kT时，两条金段各占约27%，再乘同一个提议概率便得到相等的往返概率流。
+===画面===
+const delta = 4.14 * (2*t-1)
+const ratio = exp(-delta * 1e-21 / (1.38e-23 * 300))
+const px = 1 / (1 + ratio)
+const py = ratio / (1 + ratio)
+const flow = min(px,py)
+const reach = 300 * flow
+const cutX = 300 * (px-flow)
+const cutY = 300 * (py-flow)
+frame(34,76,122,154,blue,2,1,15)
+frame(484,76,122,154,violet,2,1,15)
+mark(95,51,"X",blue)
+mark(545,51,"Y",violet)
+for(let i=0;i<6;i++){
+const x = 59 + (i%2)*26
+const y = 110 + floor(i/2)*38
+oval(x,y,9,7,blue,0.24)
+oval(x+450,y,9,7,violet,0.24)
+}
+dot(121,131,10,gold)
+dot(572,176,10,gold)
+arrow(170,114,470,114,muted,2,0.65)
+arrow(470,193,170,193,muted,2,0.65)
+line(170,114,170+reach,114,gold,9)
+line(470,193,470-reach,193,gold,9)
+if(cutX>0){
+line(170+reach,114,170+reach+cutX,114,red,5,0.75)
+}
+if(cutY>0){
+line(470-reach,193,470-reach-cutY,193,red,5,0.75)
+}
+arrow(170+reach-13,114,170+reach,114,gold,3)
+arrow(470-reach+13,193,470-reach,193,gold,3)
+mark(320,84,"πₓA",blue)
+mark(320,224,"πᵧA",violet)
+meter("正向乘积",px*min(1,ratio)*100,0,"%",gold)
+meter("反向乘积",py*min(1,1/ratio)*100,0,"%",gold)

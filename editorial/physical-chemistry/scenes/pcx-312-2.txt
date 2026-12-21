@@ -1,0 +1,32 @@
+那些减去的格数去哪了？
+移动分段边界
+这块长板示意六百个地址，蓝段是N₀，金段是N₁，亮灯仍有两种图样。拖动时蓝段从三百增到四百，金段等量缩短。两段始终合成N，所以斯特林近似留下的−N与各段加回的Nᵢ恰好抵消。
+===画面===
+const n0=300+100*t;
+const n1=600-n0;
+const cut=50+540*n0/600;
+const lw=600*log(600)-n0*log(n0)-n1*log(n1/2);
+box(50,93,cut-50,100,blue,0.13);
+box(cut,93,590-cut,100,gold,0.2);
+for(let i=0;i<31;i++){
+const x=50+18*i;
+line(x,93,x,193,faint,1);
+}
+for(let i=0;i<6;i++){
+const y=93+20*i;
+line(50,y,590,y,faint,1);
+}
+frame(50,93,540,100,ink,2,1,3);
+line(cut,84,cut,202,gold,4);
+line(50,58,590,58,muted,2);
+line(50,51,50,65,muted,2);
+line(590,51,590,65,muted,2);
+mark(320,34,"N",ink);
+mark((50+cut)/2,145,"N₀",blue);
+mark((cut+590)/2,145,"N₁",gold);
+arrow(cut-42,221,cut+30,221,blue,3);
+arrow(cut+30,245,cut-42,245,gold,3);
+mark(128,231,"−N",muted);
+mark(518,231,"ΣNᵢ",muted);
+meter("灭灯格数",n0,0,"格",blue);
+meter("近似对数",lw,2,"",gold);

@@ -1,0 +1,34 @@
+乘回体积能补回什么？
+增加示意清水
+这里只加清水作稀释示意，蓝色液面的升幅已夸大。两色离子的量各固定为0.400毫摩尔，V从104增到106立方厘米，κ约从0.350降至0.343毫西门子每厘米，乘回V却始终得到同一份总贡献。
+===画面===
+const V=104+2*t;
+const kap=36.4/V;
+const top=112-42*t;
+const h=245-top;
+line(105,55,105,245,ink,3);
+line(105,245,535,245,ink,3);
+line(535,245,535,55,ink,3);
+box(107,top,426,h-2,blue,0.07);
+line(107,top,533,top,blue,3);
+dash(80,112,557,112,muted,1);
+arrow(320,38,320,top-9,blue,3);
+for(let i=0;i<12;i++){
+const col=i-4*floor(i/4);
+const row=floor(i/4);
+const px=155+105*col;
+const py=top+25+(h-48)*row/2;
+dot(px,py,10,gold);
+line(px-4,py,px+4,py,ink,1.5);
+line(px,py-4,px,py+4,ink,1.5);
+dot(px+32,py+8,11,aqua);
+line(px+27,py+8,px+37,py+8,ink,1.5);
+}
+line(563,top,573,top,muted,2);
+line(568,top,568,245,muted,2);
+line(563,245,573,245,muted,2);
+mark(592,166,"V",ink);
+mark(162,275,"Na⁺",gold);
+mark(468,275,"Ac⁻",aqua);
+meter("电导率",kap,3,"mS/cm",blue)
+meter("体积校正",kap*V/1000,4,"S·cm²",aqua)

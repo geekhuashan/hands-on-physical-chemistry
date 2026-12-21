@@ -1,0 +1,71 @@
+多添一勺，上方蒸气会更富含甲吗？
+外压100千帕
+外压115千帕
+添液看层|拖动滑条添入甲，青色上层随液面升高而增厚，蓝色下层和上方蒸气始终保留。|a_A^{l_1}=a_B^{l_2}=1
+分压相加|沿右图横向追踪上层厚度，两种纯液体各按同温饱和蒸气压贡献分压，两项相加等于外压。|p=p_A^*+p_B^*
+分压占比|把甲的分压除以总压，读出金点高度，沿水平轨迹回看加料前后，蒸气中甲的占比相同。|y_A=p_A^*/p
+示意假设两液完全互不相溶且蒸气理想，纵向刻度局部放大，外压一百千帕时甲占百分之七十。
+透明实验釜
+蒸气甲占比
+缓缓添入甲
+===画面===
+const u=ease(t,0,0.94), thick=24+24*u, pA=k===0?70:80, pB=k===0?30:35, pct=100*pA/(pA+pB);
+const sy=216-2*thick, lid=sy-78, gx=389+194*u, gy=204-(pct-69.4)*190;
+line(321,32,321,268,faint,1,0.6);
+box(69,263,199,7,muted,0.32,3);
+box(81,252,175,11,muted,0.52,4);
+box(89,40,159,213,blue,0.07,8);
+line(89,40,89,242,muted,4);
+line(248,40,248,242,muted,4);
+frame(89,234,159,19,muted,2,8);
+box(92,216,153,34,blue,0.48,4);
+box(92,sy,153,216-sy,aqua,0.36,0);
+box(92,lid+9,153,sy-lid-9,violet,0.08,0);
+dash(96,168,241,168,ink,1,0.42);
+line(92,216,245,216,blue,2);
+line(92,sy,245,sy,aqua,3);
+line(99,sy+5,146,sy+5,aqua,1,0.55);
+for(let i=0;i<10;i++){
+const yy=112+12*i, tick=i%2===0?11:6;
+line(250,yy,250+tick,yy,muted,1,0.68);
+}
+for(let i=0;i<10;i++){
+const px=108+13*i+3*sin(16*t+2*i), py=lid+23+12*(i%3)+4*cos(19*t+3*i);
+dot(px,py,2.4,i<7?aqua:violet,0.74);
+}
+box(92,lid,153,9,muted,0.92,3);
+line(96,lid+2,241,lid+2,ink,1,0.8);
+box(110,lid-7,40,7,muted,0.83,2);
+box(187,lid-7,40,7,muted,0.83,2);
+if(k===1){
+box(110,lid-14,40,7,gold,0.78,2);
+box(187,lid-14,40,7,gold,0.78,2);
+}
+frame(160,20,17,lid-11,muted,2,3);
+line(168,24,168,lid+9,aqua,3,0.86);
+if(t<0.94){
+const phase=9*t-floor(9*t), dropY=lid+15+57*phase;
+oval(168,dropY,3,4.5,aqua,0.82);
+}
+line(76,sy,76,216,gold,1,0.85);
+line(72,sy,80,sy,gold,2);
+line(72,216,80,216,gold,2);
+for(let i=0;i<5;i++){
+const xx=389+48.5*i, yy=66+38*i;
+line(xx,55,xx,234,faint,1,0.62);
+line(379,yy,594,yy,faint,1,0.62);
+}
+arrow(379,234,605,234,muted,2);
+arrow(379,234,379,46,muted,2);
+mark(362,55,"yA",ink);
+mark(603,255,"H",ink);
+dash(389,gy,583,gy,aqua,1,0.48);
+dash(379,gy,gx,gy,muted,1,0.8);
+dash(gx,gy,gx,234,gold,1,0.65);
+line(389,gy,gx,gy,aqua,3,0.94);
+ring(389,gy,5,aqua,2);
+dot(gx,gy,5,gold);
+ring(gx,gy,9,gold,1,0.52);
+dot(gx,234,3,gold);
+meter("甲层厚度",thick,1,"mm",blue);
+meter("蒸气甲占比",pct,1,"%",gold);

@@ -1,0 +1,40 @@
+同配方倒进去能约掉什么？
+倒入同配方
+大槽起初含水和乙醇各一摩尔。倒入同配方液体时，两种成分的摩尔数与总体积都按同一比例增加，偏摩尔体积保持不变。约去共同的增加比例，就得到原来整槽的体积关系。
+===画面===
+const fraction = 0.50*t
+const dose = 36*t
+const volume = 72 + dose
+const level = 244 - 1.20*volume
+const donor = 42 + 41*t
+const flow = sin(pi*t)
+if(t < 1){
+box(55,donor,117,83-donor,blue,0.22)
+line(55,donor,172,donor,blue,2)
+}
+line(54,25,54,83,ink)
+line(173,25,173,77,ink)
+line(54,83,173,83,ink)
+line(173,77,226,77,ink,2)
+line(173,83,224,83,ink,2)
+line(226,77,254,90,ink,2)
+line(224,83,249,96,ink,2)
+line(252,94,308,103,blue,3,flow)
+line(308,103,332,level,blue,3,flow)
+box(287,level,240,244-level,blue,0.22)
+line(286,105,286,244,ink,2)
+line(528,105,528,244,ink,2)
+line(286,244,528,244,ink,2)
+line(287,level,527,level,blue,3)
+dash(310,157.6,555,157.6,muted,1)
+for(let i=0;i<8;i++){
+const px = 310 + 27*i
+const py = 187 + 17*sin(i*2)
+dot(px,py,4,aqua)
+dot(px+9,py+21,4,violet)
+}
+line(528,level,555,level,muted,1)
+line(554,157.6,554,level,muted,2)
+mark(581,135,"V",ink)
+meter("各添摩尔",fraction,2,"mol",aqua)
+meter("槽内体积",volume,1,"mL",blue)

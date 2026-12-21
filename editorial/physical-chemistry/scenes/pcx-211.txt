@@ -1,0 +1,82 @@
+同一筒气体，降温后能压出液面吗？
+恒温 330 K
+恒温 300 K
+推下活塞|沿金色箭头缓缓下压，比较活塞到筒底的距离，同样多的分子占据的体积越来越小。|V_m=V/n
+读懂曲线|蓝线由状态方程给出，低温时青色平台接替弯折。紫线在两阶导数同时为零处形成水平拐点。|p=\frac{RT}{V_m-b}-\frac{a}{V_m^2}
+越过临界|把水平拐点的摩尔体积三倍于占位参数代入，算得约三百二十一开尔文，对照两温下有无液面。|T_c=\frac{8a}{27Rb}
+假设同量纯流体缓慢等温压缩，三百开尔文时青色平台约为6.33兆帕，筒底青色液层的高度示意液体体积。
+恒温活塞筒
+压缩等温线
+缓缓下压活塞
+===画面===
+const temp=k===0?330:300, gas=5.714, liquid=1.9629, volume=lerp(8,1.8,t), coeff=8.31*temp*0.00004/0.36, pc=1/27
+const plateau=0.028133, fraction=k===0?0:clip((gas-volume)/(gas-liquid)), pressure=k===1&&volume<=gas&&volume>=liquid?plateau:coeff/(volume-1)-1/(volume*volume)
+const baseY=252, height=24*volume, head=baseY-height, liquidH=24*liquid*fraction+(k===1&&volume<liquid?24*(volume-liquid):0), surface=baseY-liquidH
+const left=375, right=603, bottom=251, sx=(right-left)/6.2, sy=2760
+const px=left+(volume-1.8)*sx, py=bottom-pressure*sy, cx=left+1.2*sx, cy=bottom-pc*sy
+box(0,0,640,300,faint)
+line(321,30,321,270,faint,1,0.55)
+box(39,77,236,192,blue,0.10,15)
+frame(39,77,236,192,blue,1.5,0.5,15)
+line(41,88,70,88,aqua,2,0.65)
+line(246,88,273,88,aqua,2,0.65)
+for(let i=0;i<8;i++){
+const y=104+19*i
+line(47,y,64,y,blue,1,0.26)
+line(250,y,267,y,blue,1,0.26)
+}
+box(77,44,159,214,blue,0.10,5)
+box(85,head,143,height,blue,0.12+0.25*(8-volume)/6.2,1)
+if(liquidH>0){
+box(85,surface,143,liquidH,aqua,0.37,1)
+line(86,surface,227,surface,aqua,2)
+}
+for(let i=0;i<24;i++){
+const inLiquid=(i+0.5)/24<fraction, row=floor(i/6), col=i%6, jitter=sin(i*2.4+t*8), lane=(row+0.5)/4
+const x=96+24*col+3*jitter, y=inLiquid?surface+liquidH*(0.13+0.74*((i*7)%24+0.5)/24):head+(surface-head)*(lane+0.045*jitter)
+dot(x,y,2.3,inLiquid?ink:blue,inLiquid?0.85:0.78)
+}
+line(77,44,77,253,ink,3,0.8)
+line(236,44,236,253,ink,3,0.8)
+line(77,253,236,253,ink,3,0.8)
+for(let i=0;i<10;i++){
+const y=60+19*i
+line(229-i%2*4,y,235,y,muted,1,0.8)
+}
+dash(87,60,226,60,ink,1,0.48)
+box(151,24,11,head-24,muted,1,3)
+box(134,23,45,6,ink,0.9,3)
+box(81,head-7,151,12,ink,0.93,3)
+line(86,head+3,227,head+3,gold,2)
+arrow(55,32,55,67,gold,2)
+for(let i=0;i<5;i++){
+const gx=left+i*57, gy=bottom-i*50
+line(gx,38,gx,bottom,faint,1,0.46)
+line(left,gy,right,gy,faint,1,0.46)
+}
+arrow(left,bottom,613,bottom,muted,1.6)
+arrow(left,bottom,left,33,muted,1.6)
+mark(358,39,"p",ink)
+mark(598,274,"Vₘ",ink)
+dash(cx,cy,cx,bottom,violet,1,0.5)
+line(cx-13,cy,cx+13,cy,violet,1.4,0.7)
+for(let i=0;i<96;i++){
+const va=8-6.2*i/96, vb=8-6.2*(i+1)/96, live=max(vb,min(va,volume)), xa=left+(va-1.8)*sx, xb=left+(vb-1.8)*sx, xl=left+(live-1.8)*sx
+const qa=coeff/(va-1)-1/(va*va), qb=coeff/(vb-1)-1/(vb*vb), ql=coeff/(live-1)-1/(live*live)
+const a=k===1&&va<=gas&&va>=liquid?plateau:qa, b=k===1&&vb<=gas&&vb>=liquid?plateau:qb, c=k===1&&live<=gas&&live>=liquid?plateau:ql
+line(xa,bottom-(8/27/(va-1)-1/(va*va))*sy,xb,bottom-(8/27/(vb-1)-1/(vb*vb))*sy,violet,1.5,0.65)
+line(xa,bottom-qa*sy,xb,bottom-qb*sy,blue,1.5,0.55)
+if(va>volume){
+line(xa,bottom-a*sy,xl,bottom-c*sy,k===1&&va<=gas&&vb>=liquid?aqua:blue,2.8)
+}
+}
+if(k===1){
+line(left+(liquid-1.8)*sx,bottom-plateau*sy,left+(gas-1.8)*sx,bottom-plateau*sy,aqua,1.5,0.64)
+}
+dot(cx,cy,3,violet)
+ring(right,bottom-(coeff/7-1/64)*sy,4,ink,1.2,0.7)
+dash(left,py,px,py,gold,1,0.6)
+dash(px,py,px,bottom,gold,1,0.6)
+dot(px,py,5,gold)
+meter("摩尔体积",40*volume,1,"mL/mol",blue)
+meter("压强",225*pressure,2,"MPa",gold)

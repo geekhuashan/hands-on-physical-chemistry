@@ -1,0 +1,30 @@
+传走的能量从哪里扣？
+增加能量损失
+示意图中，紫箭头的全高是hνₐ。纤维带走的ΔE从0.58增到0.76电子伏，红箭头就拉长，分界线随之下移。发光只能用分界线到原能级的余量，所以蓝箭头变短，hνₑ随之减小。
+===画面===
+const absorbed=1240/365
+const loss=lerp(0.58,0.76,t)
+const emitted=absorbed-loss
+const ground=244
+const top=53
+const middle=top+(ground-top)*loss/absorbed
+line(119,top,338,top,violet,3)
+line(119,ground,338,ground,ink,3)
+line(211,middle,338,middle,blue,3)
+arrow(142,ground-4,142,top+4,violet,4)
+arrow(242,top+3,242,middle-3,red,4)
+arrow(293,middle+4,293,ground-4,blue,4)
+mark(84,145,"hνₐ",violet)
+mark(205,32,"ΔE",red)
+mark(337,167,"hνₑ",blue)
+arrow(342,middle,412,middle,red,2)
+for(let i=0;i<84;i++){
+const strand=floor(i/28)
+const x=424+(i-28*strand)*6
+const base=middle-1+strand*25
+const y1=base+(4+5*t)*sin((x-424)/14+strand*0.6-6*pi*t)
+const y2=base+(4+5*t)*sin((x-418)/14+strand*0.6-6*pi*t)
+line(x,y1,x+6,y2,aqua,3)
+}
+meter("能量损失",loss,2,"eV",red)
+meter("发光能量",emitted,3,"eV",blue)

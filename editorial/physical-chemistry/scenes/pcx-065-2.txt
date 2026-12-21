@@ -1,0 +1,30 @@
+除以W，图上是在分什么？
+增加输入电功
+金段的宽度代表输入电功，蓝段的宽度代表室外吸热。滑动时两段一起变宽。每次都用当前的金段宽度当一格，蓝段始终占两格半，所以整条供热带占三格半。
+===画面===
+const W=0.4+0.6*t;
+const u=120*W;
+const x=320-1.75*u;
+const end=x+3.5*u;
+box(x,108,u,90,gold,0.65)
+box(x+u,108,2.5*u,90,blue,0.35)
+frame(x,108,3.5*u,90,ink,2)
+line(x+u,108,x+u,198,ink,2)
+dash(x+2*u,108,x+2*u,131,blue,2)
+dash(x+2*u,175,x+2*u,198,blue,2)
+dash(x+3*u,108,x+3*u,131,blue,2)
+dash(x+3*u,175,x+3*u,198,blue,2)
+line(x,82,end,82,ink,2)
+line(x,76,x,88,ink,2)
+line(end,76,end,88,ink,2)
+mark(320,51,"Q_h",ink)
+mark(x+0.5*u,153,"W",ink)
+mark(x+2.25*u,153,"Q_c",blue)
+line(x,220,x+u,220,gold,3)
+line(x,213,x,227,gold,2)
+line(x+u,213,x+u,227,gold,2)
+mark(x+0.5*u,251,"W",gold)
+line(end,103,end,96,ink,2)
+line(x,103,x,96,ink,2)
+meter("输入电功",W,2,"千瓦时",gold)
+meter("供暖系数",3.5,1,"",blue)

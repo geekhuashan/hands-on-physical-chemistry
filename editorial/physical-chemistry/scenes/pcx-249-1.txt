@@ -1,0 +1,35 @@
+溶掉一份明矾，水去哪了？
+溶掉晶体薄层
+示意中，金色薄层退去，蓝紫两块各代表一份盐组分A、B，右边四排青点共二十四个，对应νW里的ν。溶到半层时，母液每种盐各收回0.50摩尔，水收回12.0摩尔，三样始终按同一比例交还。
+===画面===
+const edge = 260-66*t
+const water = 24*t
+line(58,86,58,241,muted,2)
+line(58,241,582,241,muted,2)
+line(582,241,582,86,muted,2)
+line(60,105,580,105,aqua,2,0.55)
+box(60,106,520,134,aqua,0.07)
+box(103,139,91,75,gold,0.32)
+box(194,139,edge-194,75,gold,0.72)
+line(103,139,edge,139,gold,2)
+line(103,214,edge,214,gold,2)
+line(103,139,103,214,gold,2)
+line(edge,139,edge,214,gold,3)
+dash(260,135,260,218,muted,1)
+line(103,139,131,120,gold,2)
+line(131,120,edge+28,120,gold,2)
+line(edge+28,120,edge,139,gold,2)
+arrow(284,177,338,177,muted,2)
+box(364,140,23,23,blue,0.14+0.78*t,3)
+box(364,190,23,23,violet,0.14+0.78*t,3)
+for(let i=0;i<24;i++){
+const row = floor(i/6)
+const col = i-6*row
+dot(441+21*col,140+23*row,5,aqua,0.12+0.82*t)
+}
+mark(143,174,"Dₛ",ink)
+mark(375,75,"A",blue)
+mark(375,265,"B",violet)
+mark(494,75,"W",aqua)
+meter("每种盐",t,2,"mol",blue)
+meter("水",water,1,"mol",aqua)

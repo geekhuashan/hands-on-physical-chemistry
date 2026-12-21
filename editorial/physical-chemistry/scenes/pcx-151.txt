@@ -1,0 +1,73 @@
+一升糖液装了三百克糖，算几成？
+每升300克
+每升339克
+读液面|把已经溶匀的糖液倒进量杯，跟着青色液面读体积，到一升刻线时再看含糖量。|\rho_B=\frac{m_B}{V}
+看净重|杯子已经去皮，虚线在横轴上标出净重落点，数值看净重读数，用它除以左边读到的体积就得密度。|\rho=\frac{m_{\rm tot}}{V}
+算几成|沿斜线看糖重和净重同步增加，两者之比始终相同，到一升时分别算得约百分之二十六点五和三十。|w_B=\frac{\rho_B}{\rho}=\frac{m_B}{m_{\rm tot}}
+示意两种二十摄氏度的均匀蔗糖液，密度均假设为每升一千一百三十克，所以液面到一升刻线时去皮净重都是一千一百三十克。
+秤上的量杯
+净重与糖重
+倒入糖液
+===画面===
+const concentration=k===0?300:339, density=1130;
+const progress=ease(t,0,0.94), volume=lerp(0.25,1,progress);
+const total=density*volume, sugar=concentration*volume;
+const fill=224-152*volume, initialFill=224-152*0.25;
+const gx=383, gy=248, sx=204/1200, sy=178/360;
+const px=gx+sx*total, py=gy-sy*sugar;
+const ix=gx+sx*density*0.25, iy=gy-sy*concentration*0.25;
+const ex=gx+sx*density, ey=gy-sy*concentration;
+frame(25,24,264,252,faint,1,0.65,16);
+frame(350,24,268,252,faint,1,0.65,16);
+box(93,fill,122,226-fill,aqua,0.24,7);
+oval(154,fill,61,5,aqua,0.32);
+line(96,fill,212,fill,aqua,2);
+dash(98,initialFill,209,initialFill,ink,1,0.4);
+line(88,58,88,220,ink,2,0.74);
+line(220,58,220,220,ink,2,0.74);
+arc(97,220,9,pi/2,pi,ink,2,0.74);
+arc(211,220,9,0,pi/2,ink,2,0.74);
+line(97,229,211,229,ink,2,0.74);
+line(75,54,88,62,ink,2,0.74);
+line(220,58,227,54,ink,2,0.74);
+for(let i=0;i<9;i++){
+const depth=72+19*i, tick=i%2===0?15:8;
+line(219-tick,depth,219,depth,i===0?gold:ink,i===0?2:1,i===0?1:0.56);
+}
+dash(96,72,199,72,gold,1,0.38);
+frame(220,99,37,71,muted,2,0.82,11);
+box(78,231,154,7,muted,0.75,3);
+box(66,239,178,24,blue,0.23,7);
+frame(66,239,178,24,muted,2,0.9,7);
+box(128,245,53,12,aqua,0.18,3);
+line(141,251,168,251,aqua,2,0.68);
+if(t<0.94){
+const stream=sin(pi*progress);
+line(147,37,147,fill-5,aqua,2,stream);
+line(153,37,153,fill-5,aqua,4,stream);
+oval(150,fill+2,12+10*stream,3,aqua,0.58*stream);
+arrow(72,fill+13,72,fill-13,aqua,2,0.45+0.55*stream);
+}
+for(let i=1;i<7;i++){
+const gridX=gx+34*i;
+line(gridX,70,gridX,gy,faint,1,0.7);
+}
+for(let i=1;i<6;i++){
+const gridY=gy-29.667*i;
+line(gx,gridY,587,gridY,faint,1,0.7);
+}
+arrow(gx,gy,597,gy,muted,2);
+arrow(gx,gy,gx,57,muted,2);
+mark(547,262,"m_tot (g)",muted);
+mark(373,46,"m_B (g)",muted);
+dash(gx,gy,ex,ey,blue,2,0.58);
+dash(gx,py,px,py,gold,1,0.55);
+dash(px,py,px,gy,gold,1,0.55);
+line(ix,iy,px,py,aqua,3);
+ring(ex,ey,6,blue,2,0.8);
+ring(ix,iy,5,ink,1,0.74);
+dot(px,gy,3,gold);
+dot(gx,py,3,gold);
+dot(px,py,5,gold);
+meter("液体体积",volume,3,"L",aqua);
+meter("糖液净重",total,1,"g",gold);

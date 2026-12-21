@@ -1,0 +1,34 @@
+每秒搬的热为何也翻倍？
+增大正向电流
+同温时，蓝线上的点示意电荷通过中间截面，金线示意同向搬热。电流从0.50安增到1.00安，搬热从3.0瓦增到6.0瓦。两种流密度都除以同一面积，相除时面积约掉，Π保持6瓦每安。
+===画面===
+const current = 0.50+0.50*t
+const heat = 6*current
+const phase = 8*t+4*t*t
+const spacing = 42/current
+box(110,80,429,145,blue,0.07,8)
+frame(110,80,429,145,muted,2,0.8,8)
+box(84,69,27,168,ink,0.22,4)
+box(538,69,27,168,ink,0.22,4)
+line(96,81,96,224,muted,2)
+line(552,81,552,224,muted,2)
+mark(62,153,"甲",ink)
+mark(586,153,"乙",ink)
+box(309,81,30,143,aqua,0.19)
+frame(309,81,30,143,aqua,2,0.85)
+dash(324,85,324,221,muted,1,0.55)
+arrow(117,126,528,126,blue,2,0.55)
+arrow(117,182,528,182,gold,2,0.55)
+mark(163,53,"Jₑ",blue)
+mark(163,250,"Jq",gold)
+mark(324,250,"A",aqua)
+for(let i=0;i<11;i++){
+const x = 119+(i+phase-floor(phase))*spacing
+if(x<510){
+dot(x,126,5,blue)
+line(x-7,182,x+7,182,gold,5)
+arc(x,182,9,-1.05,1.05,gold,2)
+}
+}
+meter("电流",current,2,"A",blue)
+meter("搬热功率",heat,1,"W",gold)

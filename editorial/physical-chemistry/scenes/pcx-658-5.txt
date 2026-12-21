@@ -1,0 +1,32 @@
+相除时，什么被约掉了？
+移动终温
+蓝块和金块的面积分别代表起点和终点的张力。叠合后两块等高，面积比就等于宽度比，也就是临界温差之比。终温升到313开尔文时，蓝块宽度对应354开尔文，金块对应334开尔文。
+===画面===
+const temp = 293+20*t
+const gap = 647-temp
+const left = 96
+const right = 552
+const cut = right-(right-left)*gap/354
+const lower = 197-103*ease(t,0.08,0.92)
+box(left,94,right-left,59,blue,0.17)
+frame(left,94,right-left,59,blue,2)
+for(let i=0;i<5;i++){
+const y = 104+10*i
+line(left,y,right,y,blue,1,0.16)
+}
+box(cut,lower,right-cut,59,gold,0.22)
+frame(cut,lower,right-cut,59,gold,2)
+dash(right,158,right,254,muted,1)
+line(77,94,77,153,blue,1.5)
+line(71,94,83,94,blue,1.5)
+line(71,153,83,153,blue,1.5)
+line(left,68,right,68,blue,1.5)
+line(left,62,left,74,blue,1.5)
+line(right,62,right,74,blue,1.5)
+mark(324,43,"γ₁",blue)
+line(cut,lower+77,right,lower+77,gold,1.5)
+line(cut,lower+71,cut,lower+83,gold,1.5)
+line(right,lower+71,right,lower+83,gold,1.5)
+mark(581,lower+30,"γ₂",gold)
+meter("终点温差",gap,0,"K",gold)
+meter("张力比值",gap/354,3,"1",blue)

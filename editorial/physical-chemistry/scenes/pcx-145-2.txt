@@ -1,0 +1,35 @@
+为什么斜率要加个负号？
+缩小取点间隔
+沿用三能级示意，固定能级间距。把金点向蓝点拖近，横向的Δβ仍为正，竖向的ΔlnZ却为负，虚线所示的落差与横距相除就得到负斜率。取相反数便得到正的能量读数，间隔趋近零时，这个读数趋近蓝点处的U。
+===画面===
+const gap = 1.38e-23 * 300
+const h = lerp(0.8,0.035,t)
+const x0 = 225
+const scaleX = 370
+const scaleY = 340
+const f0 = log(1+exp(-1)+exp(-2))
+const f1 = log(1+exp(-1-h)+exp(-2*(1+h)))
+const x1 = x0 + scaleX*h
+const y1 = 125 + scaleY*(f0-f1)
+const U = (exp(-1)+2*exp(-2))/(1+exp(-1)+exp(-2))
+arrow(86,246,596,246,muted,1.5)
+arrow(86,246,86,34,muted,1.5)
+mark(603,267,"β",muted)
+mark(49,49,"lnZ",muted)
+dash(86,125,x0,125,faint,1.5)
+dash(x0,125,x0,246,faint,1.5)
+dash(x1,y1,x1,246,faint,1.5)
+for(let i=0;i<60;i++){
+const a = lerp(0.67,1.95,i/60)
+const b = lerp(0.67,1.95,(i+1)/60)
+line(x0+scaleX*(a-1),125+scaleY*(f0-log(1+exp(-a)+exp(-2*a))),x0+scaleX*(b-1),125+scaleY*(f0-log(1+exp(-b)+exp(-2*b))),ink,2)
+}
+dash(x0-72,125-scaleY*U*72/scaleX,x0+168,125+scaleY*U*168/scaleX,blue,1.5,0.65)
+dash(x0,125,x1,125,muted,1.5)
+dash(x1,125,x1,y1,red,2)
+line(x0,125,x1,y1,gold,2.5)
+dot(x0,125,4,blue)
+dot(x1,y1,4,gold)
+mark(x0,268,"β₀",blue)
+meter("取点间隔",h/gap/1e20,2,"10²⁰ J⁻¹",blue)
+meter("负斜率",gap*(f0-f1)/h/1e-21,2,"10⁻²¹ J",blue)

@@ -1,0 +1,29 @@
+同样深的负面积，怎么差十倍？
+拉宽压力区间
+在这个恒定体积差的假设里，灰色零线下的红色深度始终是B的大小，金线向右拉出的宽度才是p。压力从0.10升到1.0兆帕，宽度变成十倍，带负号的面积Bp也从负12变成负120焦耳每摩尔。
+===画面===
+const p=lerp(0.10,1.0,t)
+const b=-1.20*pow(10,-4)
+const x0=106
+const y0=93
+const yB=y0-1000000*b
+const edge=x0+467*p
+for(let i=0;i<11;i++){
+const x=x0+46.7*i
+dash(x,y0,x,yB+12,faint,1)
+line(x,y0-4,x,y0+4,muted,1)
+}
+dash(x0,yB,590,yB,muted,1,0.65)
+box(x0,y0,edge-x0,yB-y0,red,0.20)
+line(x0,yB,edge,yB,red,3)
+arrow(x0,255,x0,34,muted,2)
+arrow(x0,y0,607,y0,muted,2)
+line(edge,y0,edge,yB,gold,4)
+dot(edge,y0,5,gold)
+dot(edge,yB,4,red)
+mark(49,43,"ΔVₘ",ink)
+mark(73,92,"0",muted)
+mark(72,yB,"B",red)
+mark(605,66,"p",ink)
+meter("绝对压强",p,2,"MPa",gold)
+meter("化学势差",b*p*1000000,0,"J/mol",red)

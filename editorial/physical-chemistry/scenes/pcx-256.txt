@@ -1,0 +1,73 @@
+磁化归零前，谷底怎么走？
+从316 K升温
+从319 K升温
+悬空贴片|贴片离开铁门后放在加热台上，随温度升高，片内青色箭头缩短，表示平衡磁化减弱。|\Delta g=a(T-T_c)m^2+bm^4
+追踪谷底|右图金点标出两侧谷底，谷底处的金色短线水平，表示自由能对磁化量的导数为零。|\partial_m g=2a(T-T_c)m+4bm^3=0
+算出磁化|在非零解里约去磁化量，温差代入后再开平方，金点到中轴的距离随升温缩到零。|m^2=\frac{a(T_c-T)}{2b}
+假设贴片是零外场下达到热平衡的单磁畴，临界温度为320开尔文，316开尔文时无量纲磁化幅度为0.20，片内箭长示意其大小。
+加热台上的贴片
+自由能剖面
+缓慢升温
+===画面===
+const start=k===0?316:319, progress=ease(t,0,0.94);
+const temp=lerp(start,320,progress), gap=max(0,320-temp), initialGap=320-start;
+const eq=sqrt(gap/100), initialEq=sqrt(initialGap/100), well=-gap*gap/100;
+const center=480, baseline=126, scaleX=490, scaleY=255;
+const left=center-scaleX*eq, right=center+scaleX*eq, low=baseline-scaleY*well;
+const fillY=190-108*(temp-316)/4, arrowLength=115*eq;
+line(320,34,320,266,faint,1,0.6);
+oval(143,246,107,14,blue,0.12);
+box(39,209,209,32,muted,0.28,9);
+frame(39,209,209,32,muted,1.5,0.8,9);
+box(52,204,184,10,muted,0.85,4);
+line(62,208,226,208,gold,2,0.85);
+for(let i=0;i<4;i++){
+const heatX=70+48*i;
+line(heatX-8,224,heatX+8,224,gold,2,0.5+0.4*progress);
+}
+box(56,184,174,23,faint,0.72,5);
+box(48,89,190,108,blue,0.21,12);
+frame(48,89,190,108,blue,2,0.9,12);
+box(54,97,178,86,blue,0.16,8);
+line(62,188,224,188,blue,2,0.65);
+for(let i=0;i<12;i++){
+const px=75+45*(i%4), py=113+27*floor(i/4);
+line(px-11.5,py,px+11.5,py,muted,1,0.24);
+dot(px,py,2.4,ink,0.72);
+if(arrowLength>1.5){
+arrow(px-arrowLength/2,py,px+arrowLength/2,py,aqua,min(2.5,arrowLength/4),0.9);
+}
+}
+box(262,73,12,128,faint,0.48,6);
+frame(262,73,12,128,muted,1.4,0.84,6);
+box(266,fillY,4,202-fillY,gold,0.95,2);
+dot(268,201,8,gold,0.95);
+for(let i=0;i<5;i++){
+const tickY=190-27*i;
+line(278,tickY,284,tickY,muted,1.3,0.78);
+}
+arrow(355,baseline,606,baseline,muted,1.5,0.8);
+arrow(center,235,center,28,muted,1.5,0.8);
+mark(610,147,"m",ink);
+mark(501,32,"Δg",ink);
+for(let i=0;i<72;i++){
+const m0=-0.24+0.48*i/72, m1=-0.24+0.48*(i+1)/72;
+const q0=m0*m0, q1=m1*m1, x0=center+scaleX*m0, x1=center+scaleX*m1;
+const g0=100*q0*q0, g1=100*q1*q1;
+line(x0,baseline-scaleY*(g0-2*initialGap*q0),x1,baseline-scaleY*(g1-2*initialGap*q1),violet,1.8,0.38);
+line(x0,baseline-scaleY*(g0-2*gap*q0),x1,baseline-scaleY*(g1-2*gap*q1),aqua,2.5,0.95);
+}
+const initialY=baseline+scaleY*initialGap*initialGap/100;
+ring(center-scaleX*initialEq,initialY,5,violet,1.4,0.65);
+ring(center+scaleX*initialEq,initialY,5,violet,1.4,0.65);
+if(eq>0){
+dash(left,low,left,221,gold,1.2,0.6);
+dash(right,low,right,221,gold,1.2,0.6);
+line(left-8,low,left+8,low,gold,2,0.9);
+line(right-8,low,right+8,low,gold,2,0.9);
+dot(left,low,4.5,gold);
+}
+line(right-8,low,right+8,low,gold,2,0.9);
+dot(right,low,4.5,gold);
+meter("温度",temp,2,"K",gold);
+meter("磁化幅度",eq,3,"",aqua);

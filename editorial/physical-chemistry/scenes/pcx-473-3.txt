@@ -1,0 +1,35 @@
+扣掉充电后还剩多少？
+增大电极面积
+两片薄片示意双电层。单位面积电容固定，增宽使电容从二百增至四百微法。电势同样升高零点一伏，充电电荷从二十增至四十微库仑。紫箭头示意反应电荷，扣除充电后始终是三十微库仑。
+===画面===
+const capacitance=200+200*t;
+const width=160+160*t;
+const left=320-width/2;
+const right=320+width/2;
+const charging=capacitance*0.1;
+const travel=18+30*t;
+line(left-12,101,right-12,101,muted,2);
+line(left-12,101,left,115,muted,2);
+line(right-12,101,right,115,muted,2);
+box(left,115,width,24,gold,0.22);
+frame(left,115,width,24,gold,2);
+box(left,175,width,24,aqua,0.18);
+frame(left,175,width,24,aqua,2);
+for(let i=0;i<8;i++){
+const x=left+(i+0.5)*width/8;
+line(x-5,127,x+5,127,gold,2);
+line(x,122,x,132,gold,2);
+line(x-5,187,x+5,187,aqua,2);
+dash(x,143,x,169,faint,1);
+}
+line(65,75,left-12,75,ink,2);
+line(left-12,75,left-12,101,ink,2);
+arrow(right+42,242,right+42,145,violet,3);
+arrow(right+42,145,right+8,127,violet,3);
+dot(right+42,242-travel,5,violet);
+dot(right+42,212-travel,5,violet);
+mark(320,67,"C",gold);
+mark(left-38,157,"Δη",ink);
+mark(right+75,214,"q_F",violet);
+meter("总净电荷",30+charging,0,"μC",blue)
+meter("反应净电荷",30,0,"μC",violet)

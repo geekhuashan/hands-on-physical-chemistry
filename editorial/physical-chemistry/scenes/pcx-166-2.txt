@@ -1,0 +1,34 @@
+压差越小，斜率怎么看？
+缩小压差
+示意取300开尔文的理想气体，此时f等于p。金色横段是压差，从25千帕缩到2千帕。青线沿起点切线抬升，抬升量是起点Vₘ乘压差。上端逐渐贴近蓝线上的真实终点，所以压差趋近零时，瞬时斜率就是Vₘ。
+===画面===
+const rt = 8.314*300
+const dp = lerp(25,2,t)
+const dm = rt*log((50+dp)/50)
+const x0 = 220
+const y0 = 184
+const x = x0+10*dp
+const y = y0-0.094*dm
+const yt = y0-0.094*rt*dp/50
+arrow(69,244,601,244,muted,2)
+arrow(69,244,69,32,muted,2)
+mark(613,244,"p",ink)
+mark(46,36,"μ",ink)
+dash(69,y0,x0,y0,muted,1)
+dash(x0,y0,x0,244,muted,1)
+dash(x,y0,x,244,muted,1)
+for(let i=0;i<40;i++){
+const a = 40+1.05*i
+const b = a+1.05
+line(x0+10*(a-50),y0-0.094*rt*log(a/50),x0+10*(b-50),y0-0.094*rt*log(b/50),blue,3)
+}
+line(150,y0+0.094*rt*7/50,x,yt,aqua,2)
+line(x0,y0,x,y0,gold,3)
+line(x,y0,x,yt,aqua,2)
+dot(x0,y0,4,ink)
+dot(x,y,5,blue)
+ring(x,yt,4,aqua,2)
+mark(159,153,"Vₘ",aqua)
+mark((x0+x)/2,214,"Δp",gold)
+meter("压差",dp,1,"kPa",blue)
+meter("化学势增量",dm,0,"J/mol",blue)

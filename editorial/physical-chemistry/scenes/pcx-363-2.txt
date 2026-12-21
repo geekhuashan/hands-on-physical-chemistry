@@ -1,0 +1,35 @@
+摩尔数怎么换成库仑？
+推进取样边界
+蓝框示意被色界扫过的液体，金色圆点表示其中的一价阳离子，圆点数量仅作示意。保持正文浓度和截面积，位移从5.00增至10.0毫米，n₊随之加倍。每摩尔都乘同一个F，电荷便从约0.0482增至0.0965库仑。
+===画面===
+const x=5+5*t;
+const length=24*x;
+const right=150+length;
+const n=0.0000001*x;
+frame(150,74,240,150,faint,2);
+for(let i=0;i<40;i++){
+const px=150+length*i/40;
+line(px,75,px,223,blue,length/40+0.5,0.12);
+}
+line(150,74,150,224,ink,3);
+line(150,74,right,74,blue,2);
+line(150,224,right,224,blue,2);
+line(right,74,right,224,aqua,4);
+for(let i=0;i<40;i++){
+const col=i%8;
+const row=floor(i/8);
+const px=165+30*col;
+const py=89+30*row;
+if(px<right-7){
+ring(px,py,7,gold,2);
+line(px-3,py,px+3,py,gold,1.5);
+line(px,py-3,px,py+3,gold,1.5);
+}
+}
+arrow(right+18,148,right+66,148,gold,3);
+dash(150,245,right,245,muted,1);
+mark((150+right)/2,264,"x",ink);
+mark(112,149,"n₊",blue);
+mark(486,149,"q₊",gold);
+meter("阳离子量",n,7,"mol",blue);
+meter("阳离子电荷",96485*n,4,"C",gold);

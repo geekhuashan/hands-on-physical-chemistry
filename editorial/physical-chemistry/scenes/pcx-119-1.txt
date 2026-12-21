@@ -1,0 +1,28 @@
+一摩尔反应吃掉多少银？
+推进黑纹
+示意戒指上，深色弧长随反应进度ξ增长。把滑条推到一半，ξ走了0.5摩尔，银就少了2摩尔，硫化银多了1摩尔。因为配平式里银的νᵢ是−4，硫化银的是+2。
+===画面===
+const angle = -pi / 2
+const end = angle + 2 * pi * t
+oval(296,249,132,13,muted,0.20)
+oval(296,151,158,96,muted)
+oval(296,140,158,96,ink)
+oval(296,132,158,90,muted)
+oval(296,130,150,84,faint)
+oval(296,143,111,54,muted)
+oval(296,145,101,47,ink)
+oval(296,152,89,33,faint)
+oval(296,156,80,26,faint)
+ring(296,132,78,muted,1,0.55)
+ring(296,132,82,muted,2)
+if (t > 0) {
+arc(296,132,82,angle,end,ink,11)
+arc(296,132,82,angle,end,muted,2)
+}
+dot(296+82*cos(end),132+82*sin(end),5,gold)
+line(128,105,147,110,muted,1)
+mark(105,100,"Ag",ink)
+line(429,174,469,188,muted,1)
+mark(508,197,"ξ",ink)
+meter("耗银",4*t,2,"mol",blue)
+meter("生成硫化银",2*t,2,"mol",aqua)

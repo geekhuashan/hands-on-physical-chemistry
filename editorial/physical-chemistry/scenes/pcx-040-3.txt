@@ -1,0 +1,30 @@
+通分后为什么还会降温？
+增大针热容
+通分后，两份共有的蓝色面积相消。右侧红块表示探针初温比汤低40度造成的差额，宽度随针热容增大。把同样的面积摊到总热容对应的全宽，底部浅红带的厚度就是降温幅度。终温低于汤初温，所以温差为负。
+===画面===
+const cp = 0.5+1.5*t
+const delta = -40*cp/(42+cp)
+const x = 75
+const split = x+420
+const edge = split+10*cp
+const depth = -3*delta
+box(x,60,420,180,blue,0.12)
+box(split,180,10*cp,60,violet,0.35)
+box(split,60,10*cp,120,red,0.52)
+frame(x,60,edge-x,180,ink,2)
+line(split,60,split,240,ink,2)
+dash(split,180,edge+40,180,muted,2)
+line(x+38,85,split-38,215,blue,2,0.32)
+line(x+38,215,split-38,85,blue,2,0.32)
+box(x,240-depth,edge-x,depth,red,0.36)
+line(x,240,edge,240,ink,2)
+arrow(edge+29,64,edge+29,176,red,3)
+line(x,255,edge,255,muted,2)
+line(x,250,x,260,muted,2)
+line(edge,250,edge,260,muted,2)
+mark(276,146,"CₛTₛ",blue)
+mark(split-1,35,"Cₚ",violet)
+mark(edge+59,119,"−40",red)
+mark(283,275,"C总",ink)
+meter("针热容",cp,2,"J/K",violet)
+meter("终温减初温",delta,2,"°C",red)

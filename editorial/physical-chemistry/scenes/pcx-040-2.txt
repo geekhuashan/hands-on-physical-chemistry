@@ -1,0 +1,30 @@
+终温为什么偏向汤？
+调轻探针
+把横梁当作温度尺，示意砝码的重量按热容来配。右边汤的Cₛ固定为42，左边针的Cₚ从2减到0.5。支点要往右挪才能托平，让重的一边力臂更短。支点位置就是按两份热容加权后的Tᶠ。
+===画面===
+const cp = 2-1.5*t
+const tf = (42*60+cp*20)/(42+cp)
+const left = 75
+const right = 548
+const pivot = left+(right-left)*(tf-20)/40
+const top = 148-28*cp
+line(left,155,right,155,ink,10)
+line(left,152,right,152,muted,3)
+dash(left,162,left,217,muted,2)
+dash(right,162,right,217,muted,2)
+box(left-20,top,40,148-top,violet,0.72,4)
+frame(left-20,top,40,148-top,violet,2,1,4)
+box(right-41,63,82,85,blue,0.28,7)
+frame(right-41,63,82,85,blue,2,1,7)
+for(let i=0;i<5;i++){
+line(right-29,78+13*i,right+29,78+13*i,blue,2,0.56)
+}
+line(pivot,161,pivot-30,217,gold,5)
+line(pivot,161,pivot+30,217,gold,5)
+line(pivot-40,217,pivot+40,217,ink,4)
+dot(pivot,160,5,gold)
+mark(left,239,"Tₚ",violet)
+mark(right+36,240,"Tₛ",blue)
+mark(pivot-20,257,"Tᶠ",ink)
+meter("针热容",cp,2,"J/K",violet)
+meter("共同终温",tf,2,"°C",gold)

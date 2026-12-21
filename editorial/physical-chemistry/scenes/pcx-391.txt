@@ -1,0 +1,72 @@
+加盐后杯底石膏会少多少？
+清水杯
+硝酸钠淡盐水
+白块变薄|杯底白块逐渐变薄，每溶掉一份石膏，水里就成对增加钙离子和硫酸根。|c_+=c_-=s
+活度相乘|沿右图向右拖，游离浓度增加，活度积沿曲线上升，直到碰到紫色的溶度积水平线。|Q=\gamma_+\gamma_-(s/c^\circ)^2
+杯底余量|切换两杯看交点，盐水杯要积累更多游离离子才饱和，杯底留下的白块也更薄。|s_{\rm sat}\simeq\frac{c^\circ\sqrt{K_{\rm sp}}}{\sqrt{\gamma_+\gamma_-}}
+示意中两杯各一百毫升且同温，假设活度因子各自恒定并忽略离子缔合，盐水杯饱和时多溶约四十三毫克。
+杯底石膏
+活度积曲线
+让石膏溶解
+===画面===
+const u=ease(t,0,0.95), g=k===0?0.25:0.16, sat=k===0?10:12.5, s=min(12.5*u,sat), mass=17.2*s, h=60-mass*0.16, top=241-h;
+const x0=372, y0=248, dx=16, dy=150, xmax=12.5, x=x0+dx*s, y=y0-dy*g*s*s/25, eqX=x0+dx*sat, eqY=y0-dy;
+box(0,0,640,300,faint,0.12);
+box(305,29,1,240,faint,0.5);
+box(46,49,224,206,blue,0.07,15);
+box(51,92,214,155,blue,0.20,9);
+oval(158,93,107,9,blue,0.19);
+line(53,93,263,93,aqua,2,0.65);
+line(46,73,46,233,ink,2,0.75);
+line(270,73,270,233,ink,2,0.75);
+arc(68,233,22,pi/2,pi,ink,2,0.75);
+arc(248,233,22,0,pi/2,ink,2,0.75);
+line(68,255,248,255,ink,2,0.75);
+oval(158,73,112,12,muted,0.09);
+arc(158,73,12,0,pi,muted,1,0.15);
+line(39,73,57,73,ink,3,0.7);
+line(259,73,277,73,ink,3,0.7);
+for(let i=0;i<6;i++){
+line(249-6*(i%2),110+21*i,259,110+21*i,muted,1,0.65);
+}
+if(k===1){
+for(let i=0;i<18;i++){
+dot(64+28*(i%7)+2*sin(8*u+i),101+15*floor(i/7)+4*(i%3),2.1,i%2===0?violet:muted,0.75);
+}
+}
+for(let i=0;i<10;i++){
+const f=clip(s/1.25-i), px=78+33*(i%5), py=158+24*floor(i/5), lift=top-8+(py-top+8)*ease(f,0,1);
+dot(px,lift,3.4,aqua,f);
+ring(px+11,lift+4,3.3,blue,1.8,f);
+}
+frame(81,181,153,60,ink,1,0.42,8);
+box(81,top,153,h,ink,0.90,8);
+line(91,top+7,224,top+7,ink,2,0.9);
+line(94,232,219,232,muted,2,0.6);
+line(109,top+11,129,232,muted,1,0.42);
+line(188,top+11,173,232,muted,1,0.42);
+arrow(235,182,235,top+5,gold,2,u);
+for(let i=0;i<5;i++){
+line(x0,y0-30*i,602,y0-30*i,faint,1,0.46);
+line(x0+48*i,56,x0+48*i,y0,faint,1,0.35);
+}
+arrow(x0,y0,608,y0,muted,1.5);
+arrow(x0,y0,x0,38,muted,1.5);
+mark(608,267,"s",ink);
+mark(355,43,"Q",ink);
+dash(x0,eqY,602,eqY,violet,2,0.85);
+dash(eqX,eqY,eqX,y0,violet,1,0.48);
+for(let i=0;i<54;i++){
+const a=xmax*i/54, b=xmax*(i+1)/54, end=max(a,min(s,b)), ya=y0-dy*g*a*a/25, yb=y0-dy*g*b*b/25;
+line(x0+dx*a,ya,x0+dx*b,yb,blue,2,0.51);
+if(end>a){
+line(x0+dx*a,ya,x0+dx*end,y0-dy*g*end*end/25,aqua,3,0.95);
+}
+}
+dash(x0,y,x,y,gold,1,0.50);
+dash(x,y,x,y0,gold,1,0.65);
+ring(eqX,eqY,6,violet,2,0.95);
+dot(x0,y0,3,ink,0.8);
+dot(x,y,4.5,gold);
+meter("已溶石膏",mass,1,"mg",blue);
+meter("游离钙",s,2,"mmol/L",blue);

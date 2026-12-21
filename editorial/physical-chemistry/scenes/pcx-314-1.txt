@@ -1,0 +1,35 @@
+每把只算半份，怎么换成人数？
+沿上层添椅
+每把上层椅子的青线只有下层的一半。下层固定四把，上层从六把添到十二把。公共因子 C 随两层总权重调整，使下方二十格始终铺满。末态金色占十二格，蓝色占八格，分别表示上下层的平均粒子数。
+===画面===
+const g = 6 + floor(6 * t)
+const w = g / 2
+const C = 20 / (4 + w)
+const n = C * w
+line(57,169,196,169,ink,3)
+line(196,169,196,107,ink,3)
+line(196,107,586,107,ink,3)
+for(let i=0;i<16;i++){
+const upper = i >= 4
+const x = upper ? 214 + (i - 4) * 31 : 65 + i * 31
+const y = upper ? 107 : 169
+if(i < 4 + g){
+line(x,y-33,x,y-3,ink,2)
+line(x,y-12,x+19,y-12,ink,2)
+line(x+17,y-12,x+17,y-3,ink,2)
+line(x+4,y-25,x+(upper ? 12 : 20),y-25,aqua,4)
+}
+}
+mark(405,53,"g₂",ink)
+arrow(320,183,320,224,muted,2)
+mark(348,203,"C",ink)
+box(60,240,26*n,22,gold,0.68)
+box(60+26*n,240,26*(20-n),22,blue,0.48)
+frame(60,240,520,22,ink,2)
+for(let i=0;i<19;i++){
+line(86+26*i,240,86+26*i,262,ink,1,0.42)
+}
+mark(92,218,"N₂",ink)
+mark(548,218,"N₁",ink)
+meter("上层平均",n,2,"个",gold)
+meter("下层平均",20-n,2,"个",blue)

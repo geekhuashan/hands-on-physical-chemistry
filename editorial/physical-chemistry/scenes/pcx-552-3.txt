@@ -1,0 +1,30 @@
+一小口一小口怎么加？
+拉长受光时间
+蓝格把受光时间均分成八片。每格宽为Δt，底边对应相对变化率−k，所以带符号面积是−kΔt。八格相加得到−kτ。停留时间τ从2分钟增到4分钟，负面积的绝对值也翻倍。
+===画面===
+const rate=log(4)/4
+const tau=2+2*t
+const w=110*tau
+const h=370*rate
+const right=116+w
+arrow(116,91,610,91,muted,2)
+arrow(116,246,116,38,muted,2)
+mark(600,65,"t",ink)
+mark(62,43,"相对率",ink)
+mark(65,91+h,"−k",ink)
+mark(96,70,"0",ink)
+dash(85,91+h,592,91+h,muted,1,0.65)
+for(let i=0;i<8;i++){
+const x=116+i*w/8
+box(x,92,w/8,h-1,blue,i==3?0.36:0.18)
+line(x,92,x,91+h,blue,1,0.55)
+}
+line(116,91+h,right,91+h,red,2)
+line(right,92,right,91+h,blue,2)
+arrow(97,96,97,87+h,red,2)
+line(116,248,right,248,gold,2)
+line(116,242,116,254,gold,2)
+line(right,242,right,254,gold,2)
+mark(116+w/2,269,"τ",ink)
+meter("停留时间",tau,2,"分钟",gold)
+meter("带符号面积",-rate*tau,2,"",red)

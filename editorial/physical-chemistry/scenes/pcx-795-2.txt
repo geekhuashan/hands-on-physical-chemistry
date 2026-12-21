@@ -1,0 +1,30 @@
+朝下的两份去哪了？
+缩放两份
+示意图左列把两份朝上振幅首尾相接，右列的朝下振幅一正一负，走回灰点。两份组合各乘1/√2后，左列的合长从√2变成1，右列仍为零。把这两个合振幅分别平方再相加，总概率就是1。
+===画面===
+const weight=lerp(1,1/sqrt(2),t)
+const length=121*weight/sqrt(2)
+const start=196
+const upper=start-2*length
+const join=start-length
+box(114,48,196,178,blue,0.06,12)
+box(330,48,196,178,violet,0.06,12)
+arrow(150,45,150,26,ink,2)
+arrow(363,26,363,45,ink,2)
+line(132,start,506,start,muted,1,0.5)
+dash(179,75,287,75,muted,1,0.5)
+dot(220,start,4,muted)
+dot(418,start,4,muted)
+arrow(220,start,220,join,gold,7)
+arrow(220,join,220,upper,violet,7)
+line(220,upper,266,upper,blue,2,0.6)
+arrow(266,start,266,upper,blue,3)
+line(418,start,401,start,muted,2)
+arrow(401,start,401,join,gold,7)
+line(401,join,435,join,muted,2)
+arrow(435,join,435,start,violet,7)
+line(435,start,418,start,muted,2)
+mark(220,255,"+",gold)
+mark(420,255,"−",violet)
+meter("组合权重",weight,3,"",gold)
+meter("振幅平方和",2*weight*weight,2,"",blue)

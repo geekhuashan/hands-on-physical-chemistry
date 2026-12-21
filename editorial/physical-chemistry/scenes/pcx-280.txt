@@ -1,0 +1,82 @@
+两个平衡根，哪个装得进杯子？
+B量1毫摩尔
+B量¼毫摩尔
+杯中扣账|看杯中蓝绿两列同步下降，金列每升一格，两列就各降一格，先见底的一列划定上限。|n_A=a-\xi,\;n_B=b-\xi,\;n_C=\xi
+浓度入账|固定杯中体积，把浓度换成物质的量再交叉相乘，右图金点沿二次曲线逼近零线。|F=(a-\xi)(b-\xi)-\xi Vc^\circ/K
+验根入杯|青色底带标出库存允许的范围，金点停在带内零点，右侧红点也过零却会让库存为负。|F=0,\quad 0\le\xi<\min(a,b)
+假设恒温、体积恒为十毫升的理想溶液，杯内色柱示意物质的量，主算例停在产物零点五零零毫摩尔。
+杯中物料
+方程的两根
+推进反应
+===画面===
+const b0=k===0?1:0.25, s=1.5+b0, d=sqrt(s*s-4*b0);
+const root=(s-d)/2, other=(s+d)/2, u=ease(t,0,0.90);
+const xi=root*u, na=1-xi, nb=b0-xi, f=na*nb-0.5*xi;
+const x0=378, y0=157, sx=103, sy=82, span=2.15;
+const xc=x0+sx*xi, yc=y0-sy*f, edge=x0+sx*b0;
+const xr=x0+sx*root, xo=x0+sx*other;
+oval(155,266,108,10,blue,0.15);
+line(44,58,65,232,muted,3);
+line(266,58,245,232,muted,3);
+line(65,232,72,250,muted,3);
+line(245,232,238,250,muted,3);
+line(72,250,238,250,muted,3);
+for(let i=0;i<20;i++){
+const v=i/19, yy=82+v*162, inset=48+20*v;
+line(inset,yy,310-inset,yy,blue,10,0.065);
+}
+oval(155,82,108,13,blue,0.13);
+for(let rim=0;rim<32;rim++){
+const a0=pi+pi*rim/32,a1=pi+pi*(rim+1)/32;
+line(155+111*cos(a0),58+12*sin(a0),155+111*cos(a1),58+12*sin(a1),muted,2,0.42);
+}
+oval(155,58,111,12,muted,0.16);
+line(44,58,266,58,muted,1,0.45);
+for(let i=0;i<5;i++){
+const yy=105+28*i, xx=50+0.12*(yy-105);
+line(xx,yy,xx+10,yy,ink,1,0.45);
+}
+frame(78,94,38,126,faint,1,5);
+frame(136,94,38,126,faint,1,5);
+frame(194,94,38,126,faint,1,5);
+box(79,220-126*na,36,126*na,blue,0.81,4);
+box(137,220-126*nb,36,126*nb,aqua,0.78,4);
+if(xi>0){
+box(195,220-126*xi,36,126*xi,gold,0.88,4);
+}
+dash(76,94,118,94,ink,1,0.7);
+dash(134,220-126*b0,176,220-126*b0,ink,1,0.7);
+line(192,220,234,220,gold,2,0.9);
+arrow(124,102,124,123,blue,2,0.65);
+arrow(182,228-126*b0,182,249-126*b0,aqua,2,0.65);
+arrow(239,213,239,191,gold,2,0.72);
+mark(97,239,"A",ink);
+mark(155,239,"B",ink);
+mark(213,239,"C",ink);
+box(x0,52,edge-x0,188,aqua,0.10);
+box(x0,233,edge-x0,7,aqua,0.45,3);
+dash(edge,52,edge,240,aqua,1,0.65);
+line(x0,75,600,75,faint,1,0.5);
+line(x0,198,600,198,faint,1,0.5);
+arrow(x0,246,x0,44,muted,2);
+arrow(369,y0,608,y0,muted,2);
+mark(361,43,"F",ink);
+mark(608,177,"ξ",ink);
+for(let i=0;i<64;i++){
+const a0=span*i/64, a1=span*(i+1)/64, mid=(a0+a1)/2;
+const y1=y0-sy*((1-a0)*(b0-a0)-0.5*a0), y2=y0-sy*((1-a1)*(b0-a1)-0.5*a1);
+line(x0+sx*a0,y1,x0+sx*a1,y2,mid<=b0?blue:violet,2.4,0.82);
+}
+for(let i=0;i<24;i++){
+const a0=xi*i/24, a1=xi*(i+1)/24;
+line(x0+sx*a0,y0-sy*((1-a0)*(b0-a0)-0.5*a0),x0+sx*a1,y0-sy*((1-a1)*(b0-a1)-0.5*a1),gold,3,0.9);
+}
+dash(xr,y0,xr,233,aqua,1,0.7);
+dash(xo,y0,xo,233,red,1,0.7);
+ring(x0,y0-sy*b0,4,ink,1,0.72);
+ring(xr,y0,8,aqua,2);
+ring(xo,y0,6,red,2);
+dash(xc,yc,xc,y0,gold,1,0.68);
+dot(xc,yc,4,gold);
+meter("产物量",xi,3,"mmol",blue);
+meter("方程余量",abs(f)<1e-10?0:f,3,"mmol²",gold);

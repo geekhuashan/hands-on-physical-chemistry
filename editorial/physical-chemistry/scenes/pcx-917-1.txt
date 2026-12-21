@@ -1,0 +1,29 @@
+升温后，上层为何追近下层？
+升高温度
+蓝色上层比青色下层高出固定的ΔE，右下金色块放大示意下层多出的份额。300升到330开尔文时，ΔE不变，kT变大，指数里的负值更靠近零，所以上层除以下层的r更接近1。
+===画面===
+const T=300+30*t
+const gap=2*9.2740100783/1.380649*0.34/10
+const r=exp(-gap/T)
+const excess=(1-r)/(1+r)
+const initial=(1-exp(-gap/300))/(1+exp(-gap/300))
+dash(126,80,416,80,faint,1)
+dash(126,204,416,204,faint,1)
+line(132,80,407,80,blue,3)
+line(132,204,407,204,aqua,3)
+arrow(104,137,104,84,muted,2)
+arrow(104,147,104,200,muted,2)
+mark(61,142,"ΔE",ink)
+mark(157,40,"Nᵤ",ink)
+mark(157,164,"Nₗ",ink)
+for(let i=0;i<8;i++){
+dot(196+27*i,66,7,blue)
+dot(196+27*i,190,7,aqua)
+}
+line(407,204,432,204,aqua,2)
+line(432,204,456,226,muted,2)
+frame(456,226,146,28,muted,1,1,4)
+box(458,228,142*excess/initial,24,gold,0.85,3)
+mark(528,196,"ΔN",ink)
+meter("温度",T,0,"K",gold)
+meter("人数比",r,6,"1",blue)

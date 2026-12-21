@@ -1,0 +1,41 @@
+两个加一怎么抵消？
+缩小添氮量
+示意取n₀为1摩尔，氮气和另一组分各1摩尔，蓝、紫割线都向右跨过同一小份氮气。越缩短这一份，读数越接近此处的斜率。两处的对数变化各贡献一个＋1，相减只留下ln(1/2)。
+===画面===
+const h=0.6-0.54*t
+const a=1
+const b=2
+const ga=a*log(a)
+const gb=b*log(b)
+const da=(a+h)*log(a+h)-ga
+const db=(b+h)*log(b+h)-gb
+const xa=149
+const xb=319
+const ya=234-65*ga
+const yb=234-65*gb
+const dx=170*h
+arrow(76,234,560,234,muted,1.5)
+arrow(76,259,76,29,muted,1.5)
+dash(xa,ya,xa,253,faint,1.5)
+dash(xb,yb,xb,234,muted,1,0.6)
+for(let i=0;i<76;i++){
+const x=0.57+i*0.03
+const u=x+0.03
+line(xa+170*(x-1),234-65*x*log(x),xa+170*(u-1),234-65*u*log(u),ink,2)
+}
+line(xa,ya,xa+dx,ya,blue,2,0.55)
+line(xa+dx,ya,xa+dx,ya-65*da,blue,2,0.55)
+line(xb,yb,xb+dx,yb,violet,2,0.55)
+line(xb+dx,yb,xb+dx,yb-65*db,violet,2,0.55)
+line(xa,ya,xa+dx,ya-65*da,blue,4)
+line(xb,yb,xb+dx,yb-65*db,violet,4)
+dot(xa,ya,5,blue)
+dot(xb,yb,5,violet)
+dot(xa+dx,ya-65*da,4,gold)
+dot(xb+dx,yb-65*db,4,gold)
+mark(49,38,"g",muted)
+mark(585,234,"x",muted)
+mark(xa,267,"nᵢ",blue)
+mark(xb,267,"n",violet)
+meter("蓝线斜率",da/h,2,"",blue)
+meter("紫线斜率",db/h,2,"",violet)

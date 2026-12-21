@@ -1,0 +1,72 @@
+同样放热，哪盒会把产物变回去？
+A与B等压
+B分压十倍
+拨动配比|把链片旁的透明气盒当作纸上对照，拖动时看青绿区所占的比例怎样改变。|x_B=\frac{p_B}{p_A+p_B}
+看清坡向|沿横轴向右代表生成更多产物，金色切线的坡度由此刻两种气体的分压比决定。|\Delta_\mathrm rG=-2.48+2.48\ln\frac{x_B}{1-x_B}
+走向谷底|从白圈出发沿曲线下滑，比较两盒的起始坡度，再看右侧读数怎样向零靠近。|\Delta_\mathrm rG=\left(\frac{\partial G}{\partial\xi}\right)_{T,p}
+假设封闭气盒中两种理想气体在298 K同压互变，等分压时起始斜率为负2.48千焦每摩尔，链片仅作示意。
+链片与气盒
+自由能曲线
+沿下坡调配比
+===画面===
+const startB=k===0?0.5:10/11, equilibrium=1/(1+exp(-1)), travel=0.88*ease(t,0,0.96), fraction=lerp(startB,equilibrium,travel), slope=2.48*(log(fraction/(1-fraction))-1);
+const left=398, axisY=251, xScale=364, low=0.42, high=0.96, scale=120, baseline=-log(1+exp(1));
+const ptX=left+(fraction-low)*xScale, ptY=axisY-15-scale*2.48*(fraction*log(fraction)+(1-fraction)*log(1-fraction)-fraction-baseline);
+const startX=left+(startB-low)*xScale, startY=axisY-15-scale*2.48*(startB*log(startB)+(1-startB)*log(1-startB)-startB-baseline), eqX=left+(equilibrium-low)*xScale;
+box(24,18,264,264,blue,0.035,18);
+box(352,18,266,264,blue,0.035,18);
+box(38,70,232,124,blue,0.12,10);
+box(39,115,230,75,blue,0.07,8);
+line(153,32,153,58,muted,5);
+box(139,26,28,9,muted,0.85,3);
+box(40,55,228,15,muted,0.8,4);
+line(44,60,264,60,ink,1,0.6);
+frame(38,49,232,145,muted,2,0.9,10);
+for(let i=0;i<22;i++){
+const col=i%11, row=floor(i/11), px=54+20*col+3*sin(8*t+1.7*i), py=100+43*row+9*sin(7*t+2.4*i), rank=(7*i)%22, mix=clip(22*fraction-rank), tone=mix>0.5?aqua:blue;
+ring(px,py,5,tone,1.5,0.8);
+dot(px,py,2.3,tone,0.95);
+}
+const split=268-228*fraction;
+box(40,166,228,15,blue,0.8,4);
+box(split,166,268-split,15,aqua,0.92,3);
+line(split,163,split,184,ink,2,0.9);
+const oldSplit=268-228*startB;
+dash(oldSplit,157,oldSplit,190,ink,1,0.55);
+for(let i=0;i<3;i++){
+const linkX=88+65*i, linkY=235+7*sin(i*1.5);
+oval(linkX,linkY,48,22,faint,0.32);
+box(linkX-39,linkY-15,78,30,muted,0.95,15);
+box(linkX-36,linkY-11,72,22,blue,0.23,11);
+line(linkX-21,linkY+12,linkX+22,linkY+12,gold,3,0.66);
+ring(linkX-24,linkY,8,ink,1.5,0.7);
+dot(linkX-24,linkY,5,muted,1);
+ring(linkX+24,linkY,8,ink,1.5,0.7);
+dot(linkX+24,linkY,5,muted,1);
+}
+oval(207,218,23,5,aqua,0.38);
+oval(221,213,5,7,aqua,0.68);
+dot(220,211,1.5,ink,0.82);
+for(let i=0;i<4;i++){
+const gridY=59+48*i;
+line(left,gridY,602,gridY,faint,1,0.45);
+}
+arrow(left,axisY,604,axisY,muted,1.6);
+arrow(left,axisY,left,34,muted,1.6);
+mark(377,48,"G",ink);
+mark(606,268,"ξ",ink);
+dash(eqX,214,eqX,axisY,aqua,1,0.5);
+for(let i=0;i<60;i++){
+const a=lerp(low,high,i/60), b=lerp(low,high,(i+1)/60), ya=axisY-15-scale*2.48*(a*log(a)+(1-a)*log(1-a)-a-baseline), yb=axisY-15-scale*2.48*(b*log(b)+(1-b)*log(1-b)-b-baseline), traversed=(a+b)*0.5>=min(startB,fraction)&&(a+b)*0.5<=max(startB,fraction);
+line(left+(a-low)*xScale,ya,left+(b-low)*xScale,yb,traversed?gold:blue,traversed?3.5:2.5,0.94);
+}
+dot(eqX,axisY-15,3,aqua,0.95);
+dash(startX,startY,startX,axisY,muted,1,0.55);
+dash(ptX,ptY,ptX,axisY,gold,1,0.67);
+dash(left,ptY,ptX,ptY,gold,1,0.48);
+const dx=15, dy=-scale*slope*dx/xScale;
+line(ptX-dx,ptY-dy,ptX+dx,ptY+dy,gold,2,0.85);
+ring(startX,startY,6,ink,1.4,0.9);
+dot(ptX,ptY,4,gold,1);
+meter("产物占比",100*fraction,1,"%",aqua);
+meter("当前斜率",slope,2,"kJ/mol",gold);

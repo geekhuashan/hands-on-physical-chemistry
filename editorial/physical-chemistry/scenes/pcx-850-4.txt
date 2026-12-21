@@ -1,0 +1,32 @@
+四分之一减九分之一剩几格？
+数出剩余格
+把整块正方形分成36格，左上角蓝色的9格是四分之一，青色的4格是九分之一。沿着L形数完，正好剩5格，所以差是5/36。乘上Rμ再取倒数，分数就翻成36除以5Rμ，约656纳米。
+===画面===
+const cell=34
+const x=218
+const y=47
+const counted=5*t
+box(x,y,6*cell,6*cell,blue,0.07)
+box(x,y,3*cell,3*cell,blue,0.27)
+box(x,y,2*cell,2*cell,aqua,0.67)
+for(let i=0;i<5;i++){
+const col=i<2?2:4-i
+const row=i<2?i:2
+const fill=clip(counted-i)
+box(x+col*cell,y+row*cell,cell,cell,gold,0.18)
+box(x+col*cell,y+row*cell,cell*fill,cell,gold,0.93)
+}
+for(let i=0;i<7;i++){
+line(x+i*cell,y,x+i*cell,y+6*cell,muted,1,0.65)
+line(x,y+i*cell,x+6*cell,y+i*cell,muted,1,0.65)
+}
+frame(x,y,3*cell,3*cell,blue,2)
+frame(x,y,2*cell,2*cell,aqua,2)
+line(168,81,211,81,aqua,2)
+mark(135,81,"1/9",aqua)
+line(168,149,211,149,blue,2)
+mark(135,149,"1/4",blue)
+line(327,132,448,132,gold,2)
+mark(487,132,"Δ",ink)
+meter("已数余格",counted,1,"格",gold)
+meter("真空波长",36/(5*1.0968e7)*1e9,0,"nm",blue)

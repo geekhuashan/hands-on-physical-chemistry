@@ -1,0 +1,84 @@
+香气增多时，炭上会少几格鞋味？
+香气0.30帕
+香气0.80帕
+看炭袋|拖动滑条让香气分压升高，下方格阵里紫色代表香气，青色代表鞋味，暗格留空。|\theta_*+\theta_o+\theta_f=1
+共用空位|紫格向空位扩展，青格边缘也在后退，两种分子每次达到平衡时都按同一空位比例算占位。|\theta_*=\frac{1}{1+K_op_o+K_fp_f}
+算出鞋味|沿金点向左读鞋味占位，空位比例乘以固定的零点二，就得到这个高度对应的鞋味覆盖率。|\theta_o=\frac{0.20}{1.20+K_fp_f}
+假设温度与鞋味分压恒定，两种分子共用同类位点，格阵示意各分压下的平衡，当香气分压为0.80帕时，300格中有30格是鞋味。
+鞋柜与炭袋
+鞋味占位曲线
+提高香气分压
+===画面===
+const u=ease(t,0,0.94), endP=k===0?0.30:0.80, pf=endP*u;
+const denom=1+2*0.10+1*pf, shoe=0.20/denom, scent=pf/denom;
+const gx=390, gy=251, gw=211, scale=20, yBase=9;
+const px=gx+gw*pf/0.80, py=gy-(100*shoe-yBase)*scale;
+const startY=gy-(100*0.20/1.20-yBase)*scale;
+box(0,0,640,300,faint);
+box(31,24,252,136,faint,0.27,12);
+frame(31,24,252,136,muted,2,0.8,12);
+line(42,137,272,137,muted,2,0.75);
+line(42,144,272,144,faint,2);
+line(50,160,50,167,muted,3);
+line(264,160,264,167,muted,3);
+line(246,26,246,45,muted,1.5);
+box(231,44,30,36,violet,0.40,5);
+frame(231,44,30,36,violet,1.5,0.9,5);
+dot(246,49,2,ink,0.85);
+line(239,61,253,61,violet,1.5);
+line(239,68,250,68,violet,1.5);
+box(56,91,33,39,blue,0.45,7);
+oval(89,120,31,11,blue,0.50);
+box(71,87,33,44,blue,0.93,7);
+oval(112,119,37,12,blue,0.93);
+box(70,123,80,8,blue,1,4);
+line(72,131,147,131,ink,2,0.75);
+line(91,100,103,100,ink,1.5,0.8);
+line(96,106,110,106,ink,1.5,0.8);
+oval(205,119,28,17,muted,0.64);
+frame(178,103,54,30,muted,1.5,0.85,12);
+line(184,109,225,109,ink,1,0.35);
+box(195,98,20,7,muted,0.75,3);
+for(let i=0;i<8;i++){
+dot(186+5*i,119+3*sin(i*2),2,faint,0.96);
+}
+for(let i=0;i<3;i++){
+const q=0.5+0.5*sin(2*pi*(u+i/3));
+dot(103+22*i+9*q,77-9*q-4*i,2.3,aqua,0.65);
+}
+arrow(231,82,214,99,violet,2,0.18+0.78*pf/0.80);
+arrow(145,103,174,112,aqua,2,0.68);
+dash(182,132,61,182,muted,1,0.57);
+dash(229,132,263,182,muted,1,0.57);
+box(44,179,227,99,faint,0.21,8);
+frame(44,179,227,99,muted,1.4,0.8,8);
+for(let row=0;row<15;row++){
+for(let col=0;col<20;col++){
+const j=row*20+col, x=52+col*10.6, y=186+row*5.7;
+const a=clip(300*shoe-j), b=clip(j+1-300*(1-scent));
+box(x,y,8.5,4.1,muted,0.33,1);
+if(a>0){box(x,y,8.5*a,4.1,aqua,0.95,1);}
+if(b>0){box(x+8.5*(1-b),y,8.5*b,4.1,violet,0.95,1);}
+}
+}
+for(let i=0;i<4;i++){
+dash(gx,gy-40*i,601,gy-40*i,faint,1,0.65);
+}
+arrow(gx,gy,609,gy,muted,1.6);
+arrow(gx,gy,gx,53,muted,1.6);
+mark(367,57,"θₒ",muted);
+mark(602,273,"p_f",muted);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48, ya=gy-(20/(1.20+0.80*a)-yBase)*scale, yb=gy-(20/(1.20+0.80*b)-yBase)*scale;
+line(gx+gw*a,ya,gx+gw*b,yb,aqua,1.7,0.36);
+}
+for(let i=0;i<48;i++){
+const a=i*u/48, b=(i+1)*u/48, ya=gy-(20/(1.20+endP*a)-yBase)*scale, yb=gy-(20/(1.20+endP*b)-yBase)*scale;
+line(gx+gw*endP*a/0.80,ya,gx+gw*endP*b/0.80,yb,aqua,3,0.93);
+}
+dash(gx,py,px,py,gold,1.2,0.77);
+dash(px,py,px,gy,gold,1.2,0.77);
+ring(gx,startY,4,aqua,1.6);
+dot(px,py,5,gold);
+meter("香气分压",pf,2,"Pa",violet);
+meter("鞋味占位",100*shoe,1,"%",aqua);

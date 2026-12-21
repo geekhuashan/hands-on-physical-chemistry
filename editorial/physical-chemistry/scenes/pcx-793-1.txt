@@ -1,0 +1,34 @@
+横着绕的路有多长？
+加宽薄片
+金线的竖段合起来等于膜厚L。薄片加宽时，两段青绿横线各从片宽中点绕到片边，长度都是半个片宽。两段横移合计从一个膜厚增到两个膜厚，曲折度也就从二升到三。
+===画面===
+const alpha=100+100*t
+const phi=0.02
+const thickness=160
+const half=thickness*alpha*phi/4
+const x=233
+const edge=x+half
+const middle=x+half/2
+const left=x-half
+const right=x+2*half
+box(65,65,510,160,aqua,0.08,5)
+line(65,65,575,65,muted,2)
+line(65,225,575,225,muted,2)
+dash(125,65,125,225,muted,2)
+line(115,65,135,65,muted,2)
+line(115,225,135,225,muted,2)
+box(left,110,2*half,8,blue,0.82,3)
+box(x,172,2*half,8,blue,0.82,3)
+line(x,65,x,103,gold,4)
+arrow(x,103,edge,103,aqua,4)
+line(edge,103,edge,165,gold,4)
+arrow(edge,165,x,165,aqua,4)
+arrow(x,165,x,225,gold,4)
+dash(x,190,right,190,muted,1)
+line(x,185,x,195,muted,1)
+line(right,185,right,195,muted,1)
+mark(99,145,"L",ink)
+mark(middle,83,"w/2",aqua)
+mark(edge+half/2,208,"w",blue)
+meter("长厚比",alpha,0,"倍",blue)
+meter("曲折度",1+alpha*phi/2,2,"倍",gold)

@@ -1,0 +1,33 @@
+两端相加为何能超过一？
+提高阳极效率
+每个整圆都代表同一个965库仑。左侧蓝色表示阳极效率，从60%增至90%，右侧青绿色表示阴极效率，始终为80%。两端各以同一个q为分母，效率相加得到140%至170%，两圆全满时合计200%。
+===画面===
+const eta=lerp(0.60,0.90,t);
+const total=eta+0.80;
+const leftCharge=965*eta;
+dash(245,150,300,150,faint,2);
+dash(340,150,395,150,faint,2);
+oval(161,150,82,82,faint,0.45);
+oval(479,150,82,82,faint,0.45);
+for(let i=0;i<80;i++){
+const r=1+i;
+arc(161,150,r,-pi/2,-pi/2+2*pi*eta,blue,2);
+arc(479,150,r,-pi/2,-pi/2+2*pi*0.80,aqua,2);
+}
+ring(161,150,82,muted,2);
+ring(479,150,82,muted,2);
+line(161,150,161,68,ink,2);
+line(161,150,161+82*sin(2*pi*eta),150-82*cos(2*pi*eta),blue,3);
+line(479,150,479,68,ink,2);
+line(479,150,479+82*sin(2*pi*0.80),150-82*cos(2*pi*0.80),aqua,3);
+mark(161,41,"ηₐ",ink);
+mark(479,41,"η꜀",ink);
+mark(320,150,"+",ink);
+arrow(250,50,390,50,gold,3);
+mark(320,27,"q",ink);
+line(161,248,161,262,blue,2);
+line(161,262,479,262,muted,2);
+line(479,248,479,262,aqua,2);
+mark(320,237,"ηΣ",ink);
+meter("阳极折合",leftCharge,1,"C",blue)
+meter("合计效率",total*100,0,"%",gold)

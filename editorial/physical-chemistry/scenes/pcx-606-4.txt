@@ -1,0 +1,29 @@
+逃逸减半，份额为何没减半？
+降低逃逸速率
+整圆代表初始近邻总量，琥珀扇区占的比例就是fₑ。kₑ从每秒200万降到100万时，紫色复合那一路的kᵣ仍是每秒300万，总速率却从每秒500万降到400万，所以琥珀份额从40%降到25%。
+===画面===
+const ke=2-t
+const kr=3
+const f=ke/(ke+kr)
+const first=-pi/2
+const edge=first+2*pi*f
+const mid=(first+edge)/2
+const other=(edge+first+2*pi)/2
+dot(320,150,108,violet,0.16)
+for(let i=0;i<96;i++){
+const a=first+(edge-first)*i/96
+const b=first+(edge-first)*(i+1)/96
+arc(320,150,54,a,b,gold,108,0.82)
+}
+ring(320,150,108,ink,2)
+line(320,150,320,42,ink,2)
+line(320,150,320+108*cos(edge),150+108*sin(edge),ink,2)
+arc(320,150,83,first,edge,gold,3)
+arc(320,150,83,edge,first+2*pi,violet,3)
+dot(320,150,3,ink)
+line(320+109*cos(mid),150+109*sin(mid),320+127*cos(mid),150+127*sin(mid),gold,2)
+line(320+109*cos(other),150+109*sin(other),320+127*cos(other),150+127*sin(other),violet,2)
+mark(320+150*cos(mid),150+150*sin(mid),"fₑ",ink)
+mark(320+150*cos(other),150+150*sin(other),"fᵣ",violet)
+meter("逃逸速率",ke,2,"10⁶ s⁻¹",gold)
+meter("逃逸份额",100*f,1,"%",gold)

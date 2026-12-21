@@ -1,0 +1,84 @@
+滑块推回原处会少收多少功？
+摩擦力1牛
+摩擦力0.5牛
+拉长弹簧|看滑块向右拉开弹簧线圈，右图手力沿上方斜线增加，起点高度就是摩擦力。|F_+=20x+F_f
+沿路折返|滑块向左时摩擦箭头翻向右，手力改走下方斜线，跨过零线后手也得向左拉。|F_-=20x-F_f
+合计耗散|滑块回到原处时弹簧圈距复原，右图两条斜线之间的色带面积就是整轮净输入功。|W=2F_fL
+假设水平导杆上的滑动摩擦力恒定，忽略换向瞬间，往返各走零点二米，一牛摩擦时累计耗散零点四焦。
+弹簧滑块
+手力与位移
+推开再拉回
+===画面===
+const friction=k===0?1:0.5, progress=min(2*t/0.94,2), outbound=progress<=1;
+const stretch=progress<=1?progress:2-progress, x=0.2*stretch, travel=0.2*progress;
+const bx=151+107*stretch, force=20*x+(outbound?friction:-friction);
+const ox=373, span=207, zero=211, scale=29, gx=ox+span*stretch, gy=zero-scale*force;
+const upper=zero-scale*friction, lower=zero+scale*friction;
+for(let i=0;i<6;i++){
+const yy=zero-(i-1)*scale;
+line(ox,yy,590,yy,faint,1,0.5);
+}
+for(let i=0;i<5;i++){
+const xx=ox+i*span/4;
+line(xx,50,xx,250,faint,1,0.5);
+}
+box(29,82,22,107,muted,0.28,4);
+for(let i=0;i<7;i++){
+const yy=88+14*i;
+line(30,yy+7,46,yy,muted,1,0.65);
+}
+line(51,82,51,183,ink,2,0.8);
+box(51,169,239,16,muted,0.25,4);
+line(51,170,290,170,ink,2,0.55);
+line(56,184,286,184,muted,1,0.65);
+line(73,185,69,201,muted,3,0.65);
+line(278,185,282,201,muted,3,0.65);
+line(151,215,258,215,muted,1,0.7);
+for(let i=0;i<9;i++){
+const xx=151+107*i/8;
+line(xx,215,xx,i%4===0?226:221,muted,1,0.8);
+}
+dash(151,172,151,211,muted,1,0.55);
+line(bx,173,bx,213,gold,1,0.7);
+dot(bx,215,4,gold);
+dash(151,105,151,169,muted,1,0.55);
+frame(129,110,44,58,muted,1,0.55,6);
+line(51,139,64,139,blue,3);
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64, length=bx-89;
+line(64+length*a+4*sin(16*pi*a),139+11*sin(16*pi*a),64+length*b+4*sin(16*pi*b),139+11*sin(16*pi*b),blue,2);
+}
+line(bx-25,139,bx-19,139,blue,3);
+box(bx-22,110,44,58,blue,0.85,6);
+frame(bx-22,110,44,58,ink,1.5,0.8,6);
+ring(bx,139,8,ink,1.5,0.8);
+dot(bx,139,3,ink,0.85);
+if(progress>0&&progress<2){
+const direction=outbound?1:-1, shaft=17+17*friction;
+arrow(bx+direction*shaft/2,192,bx-direction*shaft/2,192,red,2.5);
+if(force!==0){arrow(bx-6*force,94,bx+6*force,94,aqua,2.5);}
+}
+for(let i=0;i<66;i++){
+const a=i/66, xx=ox+span*a, yy=zero-4*scale*a;
+if(a<=(outbound?stretch:1)){
+line(xx,yy,xx,yy-friction*scale,red,3.3,0.27);
+}
+if(!outbound&&a>=stretch){
+line(xx,yy,xx,yy+friction*scale,red,3.3,0.27);
+}
+}
+arrow(ox-8,zero,600,zero,muted,1.5);
+arrow(ox,251,ox,37,muted,1.5);
+mark(361,36,"F",ink);
+mark(606,230,"x",ink);
+dash(ox,zero,ox+span,zero-4*scale,blue,1.5,0.7);
+line(ox,upper,ox+span,upper-4*scale,aqua,1.5,0.45);
+line(ox,lower,ox+span,lower-4*scale,violet,1.5,0.45);
+line(ox,upper,outbound?gx:ox+span,outbound?gy:upper-4*scale,aqua,2.8);
+if(!outbound){
+line(ox+span,lower-4*scale,gx,gy,violet,2.8);
+}
+dash(gx,zero,gx,gy,gold,1.4,0.65);
+dot(gx,gy,5,gold);
+meter("伸长",x*100,1,"cm",blue);
+meter("累计耗散",friction*travel,3,"J",red);

@@ -1,0 +1,36 @@
+转动保号，照镜为何翻号？
+绕轴转动
+示意中，青紫两箭头在灰色yz镜面内一起转过90度，蓝色a仍指向它们定出的正侧。照镜时，只有垂直镜面的a指向反了，红箭头与它等长，所以镜像的χ大小照旧，符号翻转。
+===画面===
+const q=t*pi/2
+const by=cos(q)
+const bz=sin(q)
+const cy=-sin(q)
+const cz=cos(q)
+const bx=320+65*by-38*bz
+const bh=151+30*by-69*bz
+const cx=320+65*cy-38*cz
+const ch=151+30*cy-69*cz
+line(278,232,426,232,muted,2)
+line(426,232,362,70,muted,2)
+line(362,70,214,70,muted,2)
+line(214,70,278,232,muted,2)
+dash(246,151,394,151,muted,1)
+dash(288,70,352,232,muted,1)
+line(486,151,bx,bh,blue,2)
+line(486,151,cx,ch,blue,2)
+line(154,151,bx,bh,red,2)
+line(154,151,cx,ch,red,2)
+line(bx,bh,cx,ch,ink,2)
+arrow(320,151,486,151,blue,3)
+arrow(320,151,154,151,red,3)
+arrow(320,151,bx,bh,aqua,3)
+arrow(320,151,cx,ch,violet,3)
+dot(320,151,6,ink)
+dot(bx,bh,5,aqua)
+dot(cx,ch,5,violet)
+mark(512,151,"a",blue)
+mark(127,151,"a′",red)
+mark(397,65,"yz",muted)
+meter("绕轴转角",90*t,0,"°",blue)
+meter("镜像体积",-4/3,2,"cm³",red)

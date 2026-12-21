@@ -1,0 +1,78 @@
+同样搅两百圈，吹风会少升温多少？
+近似无散热
+吹风散热42焦
+碗里转|看白线带着叶片扫过转角，每多转一圈，同一力矩就再送进一圈的轴功。|W=\tau\Delta\theta
+水纹退|青色水纹逐渐慢下来，旋流的动能经黏性耗散转入水的热力学能，停稳后即可结账。|C\Delta T=Q+W
+读温升|沿金点的虚线读停稳时的温升，同一转角处与蓝线的高度差对应散掉的能量。|\Delta T=(Q+W)/C
+假设碗中有零点二千克水，无散热时停稳约升温零点一五摄氏度，轴的转动放慢示意。
+加盖搅拌碗
+转角与温升
+转轴再等水停
+===画面===
+const u=ease(t,0,0.9), rest=ease(t,0.9,1), phase=4*pi*u;
+const angle=400*pi*u, work=0.10*angle, loss=42*k*u;
+const kinetic=15*u*(1-rest), rise=(work-loss-kinetic)/836;
+const cx=153, cy=141, bx=382, by=245, span=214, scale=1080;
+const px=bx+span*u, py=by-scale*rise, ref=by-scale*work/836;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+oval(cx,245,81,11,faint,0.22);
+oval(cx,168,105,75,muted,0.34);
+oval(cx,158,107,78,blue,0.18);
+dot(cx,cy,108,ink,0.92);
+dot(cx,cy,101,muted,1);
+dot(cx,cy,96,blue,0.58);
+dot(cx,cy,92,faint,1);
+ring(cx,cy,99,ink,1,0.56);
+ring(cx,cy,91,aqua,1,0.36);
+const swirl=phase*0.73+0.55*rest, flow=sqrt(kinetic/15);
+for(let i=0;i<9;i++){
+const rr=49+15*(i%3), a=i*2*pi/9+swirl*(1.15-rr/200);
+arc(cx,cy,rr,a-0.54*flow,a,aqua,2,0.78*flow);
+dot(cx+rr*cos(a),cy+rr*sin(a),2.1,aqua,0.3+0.55*flow);
+}
+for(let i=0;i<2;i++){
+const a=phase+i*pi, ex=cx+42*cos(a), ey=cy+42*sin(a);
+line(cx,cy,ex,ey,blue,13,0.93);
+dot(ex,ey,6.5,blue);
+line(cx+25*cos(a),cy+25*sin(a),ex,ey,ink,2,0.7);
+}
+dot(cx,cy,13,muted);
+ring(cx,cy,13,ink,1.5,0.89);
+line(cx,cy,cx+11*cos(phase),cy+11*sin(phase),ink,2.6);
+line(87,99,108,76,ink,2,0.24);
+line(96,106,128,72,ink,1,0.16);
+if(k==1){
+for(let i=0;i<3;i++){
+const wy=119+22*i, wx=267+4*sin(8*pi*t+i), wind=ease(t,0,0.15);
+arrow(wx,wy,290,wy,red,1.7,0.25+0.68*wind);
+}
+}
+for(let i=0;i<5;i++){
+const gx=bx+span*i/4, gy=by-42*i;
+line(gx,77,gx,by,faint,1,0.25);
+line(bx,gy,bx+span,gy,faint,1,0.25);
+}
+arrow(bx,by,607,by,muted,1.6);
+arrow(bx,by,bx,58,muted,1.6);
+mark(366,54,"ΔT",ink);
+mark(603,264,"θ",ink);
+const full=40*pi, refEnd=by-scale*full/836;
+dash(bx,by,bx+span,refEnd,blue,2,0.68);
+for(let i=0;i<48;i++){
+const a=t*i/48, b=t*(i+1)/48, ua=ease(a,0,0.9), ub=ease(b,0,0.9);
+const ea=(full-42*k-15*(1-ease(a,0.9,1)))*ua;
+const eb=(full-42*k-15*(1-ease(b,0.9,1)))*ub;
+line(bx+span*ua,by-scale*ea/836,bx+span*ub,by-scale*eb/836,aqua,3,0.93);
+}
+dash(px,py,px,by,muted,1,0.57);
+dash(bx,py,px,py,muted,1,0.57);
+if(k==1){
+line(px,ref,px,py,red,2,0.8);
+}
+dot(px,ref,3,blue);
+ring(bx,by,3.5,ink,1,0.82);
+ring(px,py,8,gold,1,0.42);
+dot(px,py,4.6,gold);
+meter("轴功",work,1,"J",blue);
+meter("温升",rise*1000,1,"mK",gold);

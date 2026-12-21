@@ -1,0 +1,34 @@
+ln pₛ 为何要减 ln Q？
+抬高上层
+从右端的零向左走 βEₛ，得到权重的对数。除以 Q 后再向左走 ln Q，青点 ℓₛ 就是概率的自然对数。末端两段路程分别为 ln 2 和 ln 1.5，合起来是 ln 3，故青点读作 −ln 3。
+===画面===
+const b = t * log(2)
+const q = 1 + exp(-b)
+const x0 = 551
+const xw = x0 - 315 * b
+const xp = xw - 315 * log(q)
+line(65,211,579,211,muted,2)
+arrow(579,211,600,211,muted,2)
+for(let i=0;i<10;i++){
+const x = 101 + 45 * i
+line(x,207,x,215,faint,2)
+}
+dash(x0,56,x0,210,muted,1)
+dash(xw,104,xw,209,gold,1)
+dash(xp,153,xp,209,aqua,1)
+dot(x0,78,4,red)
+if(b > 0.025){
+arrow(x0,78,xw,78,red,4)
+}
+dot(xw,78,5,red)
+line(xw,83,xw,135,gold,2)
+arrow(xw,136,xp,136,violet,4)
+line(xp,141,xp,211,aqua,2)
+dot(xp,211,8,aqua)
+dot(xw,211,5,gold)
+mark(x0,244,"0",ink)
+mark((x0+xw)/2,47,"βEₛ",red)
+mark((xw+xp)/2,111,"lnQ",violet)
+mark(xp,246,"ℓₛ",aqua)
+meter("权重对数",-b,3,"",red)
+meter("概率对数",-b-log(q),3,"",aqua)

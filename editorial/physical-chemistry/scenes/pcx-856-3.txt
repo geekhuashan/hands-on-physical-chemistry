@@ -1,0 +1,35 @@
+为什么要量金线的全长？
+增大场强
+在E＝−μ_zB里，正档μ_z为负，所以蓝点在零线上方，紫点等距落在下方。金线从上点量到下点，减去负能量等于加上下半段。B从10增到20毫特时，两半各加倍，全长也加倍。
+===画面===
+const b=0.020*t
+const mu=2.00*9.274e-24/2
+const e=mu*b
+const x0=98
+const y0=150
+const x1=538
+const x=x0+(x1-x0)*b/0.020
+const h=4.8e26*e
+const h1=4.8e26*mu*0.020
+const yTop=y0-h
+const yBot=y0+h
+dash(318,58,318,242,faint,1.5)
+dash(x1,58,x1,242,faint,1.5)
+arrow(x0,251,x0,49,muted,2)
+arrow(77,y0,577,y0,muted,2)
+line(318,y0-5,318,y0+5,muted,1.5)
+line(x1,y0-5,x1,y0+5,muted,1.5)
+line(x0,y0,x1,y0-h1,blue,2.5)
+line(x0,y0,x1,y0+h1,violet,2.5)
+line(x,yTop,x,y0,gold,5)
+line(x,y0,x,yBot,gold,5)
+line(x-8,y0,x+8,y0,muted,1.5)
+dot(x,yTop,5,blue)
+ring(x,yBot,7,violet,2)
+mark(74,57,"E",muted)
+mark(599,y0,"B",muted)
+mark(568,y0-h1,"E₊",blue)
+mark(568,y0+h1,"E₋",violet)
+mark(65,y0,"0",muted)
+meter("场强",1000*b,1,"mT",blue)
+meter("能量差",2*e/1e-25,2,"10⁻²⁵ J",gold)

@@ -1,0 +1,26 @@
+每百次吸光能留下几个产物？
+调快失活
+示意每个蓝圈算一次吸光，青绿填色合起来是预计产物数。同一体积、同一时段，两边都乘上相同的体积和时间，相除就约掉，只剩rₚ除以J。蓝圈固定一百个，青绿填色从二十格减到十格。
+===画面===
+const kd=8000+10000*t
+const yieldP=2000/(2000+kd)
+const products=100*yieldP
+frame(50,65,540,183,muted,2,0.7,13)
+mark(320,40,"Φₚ",ink)
+for(let i=0;i<3;i++){
+const divider=185+135*i
+line(divider,78,divider,235,faint,1)
+}
+for(let i=0;i<100;i++){
+const col=floor(i/5)
+const row=i-5*col
+const x=63.5+27*col
+const y=91+33*row
+const filled=clip(products-i)
+ring(x,y,8,blue,2,0.8)
+if(filled>0){
+dot(x,y,6*sqrt(filled),aqua)
+}
+}
+meter("吸光次数",100,0,"次",blue)
+meter("预计产物",products,1,"个",aqua)

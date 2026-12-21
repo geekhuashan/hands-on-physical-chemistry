@@ -1,0 +1,36 @@
+水团走到管口还剩几成？
+沿管追水团
+金圈框住同一团水，走过的管长对应 τ，圈内红色深浅对应 C。每过同样长的时间，水团都按同一比例褪色。流量为每分钟1升时，走满60秒，−kV/q 等于−1，管口剩约37％。
+===画面===
+const r=65
+const straight=400
+const bend=pi*r
+const total=2*straight+bend
+const tau=60*t
+const ratio=exp(-tau/60)
+line(77,82,477,82,muted,32,0.65)
+arc(477,147,r,-pi/2,pi/2,muted,32,0.65)
+line(477,212,77,212,muted,32,0.65)
+for(let i=0;i<100;i++){
+const a=total*i/100
+const b=total*(i+1)/100
+const ua=clip((a-straight)/bend)
+const ub=clip((b-straight)/bend)
+const xa=77+min(a,straight)+r*sin(pi*ua)-max(0,a-straight-bend)
+const xb=77+min(b,straight)+r*sin(pi*ub)-max(0,b-straight-bend)
+const ya=147-r*cos(pi*ua)
+const yb=147-r*cos(pi*ub)
+line(xa,ya,xb,yb,red,25,0.72*exp(-(i+0.5)/100))
+}
+const p=total*t
+const u=clip((p-straight)/bend)
+const x=77+min(p,straight)+r*sin(pi*u)-max(0,p-straight-bend)
+const y=147-r*cos(pi*u)
+dot(x,y,11,red,ratio)
+ring(x,y,14,gold,3)
+arrow(36,82,60,82,ink,2)
+arrow(60,212,36,212,ink,2)
+mark(86,42,"c₀",ink)
+mark(87,254,"Cₒ",ink)
+meter("入管时长",tau,0,"s",gold)
+meter("水团浓度",10*ratio,2,"mg/L",red)

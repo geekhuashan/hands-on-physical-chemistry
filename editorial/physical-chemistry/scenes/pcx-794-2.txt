@@ -1,0 +1,28 @@
+越顶机会小，为什么等得久？
+升高门槛
+用示意转盘看一次尝试。金色扇区是越顶机会，热能尺kᵦT固定。门槛从约0.69把尺升到2.08把尺，金区就从半圈缩到八分之一圈，平均尝试次数从2次增到8次。用这个倒数乘τ₀，就得到平均等待τ。
+===画面===
+const H=lerp(log(2),log(8),t)
+const p=exp(-H)
+const h=78*H
+const angle=-pi/2+2*pi*p
+oval(196,150,105,105,blue,0.13)
+ring(196,150,105,blue,2)
+for(let i=0;i<60;i++){
+const q=-pi/2+2*pi*p*i/59
+line(196,150,196+99*cos(q),150+99*sin(q),gold,2)
+}
+arc(196,150,101,-pi/2,angle,gold,7)
+line(196,150,196,48,ink,2)
+line(196,150,196+102*cos(angle),150+102*sin(angle),ink,2)
+dot(196,150,5,ink)
+line(355,235,529,235,muted,2)
+arrow(435,233,435,235-h,gold,4)
+dash(445,235-h,538,235-h,gold,2)
+line(500,235,500,157,violet,3)
+line(492,157,508,157,violet,2)
+line(492,235,508,235,violet,2)
+mark(537,196,"kᵦT",violet)
+mark(396,235-h,"KV",ink)
+meter("越顶机会",100*p,1,"%",gold)
+meter("平均尝试",1/p,1,"次",blue)

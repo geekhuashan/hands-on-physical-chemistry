@@ -1,0 +1,35 @@
+走一段德拜长度还剩多少？
+向水里走
+金色取样片从壁面向水里滑动，蓝箭头从零电势线向下量出负电势的幅度。德拜长度为9.6纳米，走到第一条紫刻线时幅度约为壁面值的37%，走到第二条紫刻线时约为14%。
+===画面===
+const x=96+228*(2*t)
+const d=19.2*t
+const r=exp(-d/9.6)
+const tip=68+126*r
+const left=max(96,x-8)
+box(96,70,483,137,aqua,0.08,10)
+box(73,69,23,139,muted,0.32,4)
+line(96,70,96,207,muted,2)
+for(let i=0;i<9;i++){
+const y=77+15*i
+line(74,y+8,94,y,muted,1,0.6)
+}
+dash(96,68,579,68,muted,1.5)
+dash(324,76,324,224,violet,1.5,0.65)
+dash(552,76,552,224,violet,1.5,0.65)
+line(96,224,552,224,muted,1.5)
+line(96,218,96,230,muted,1.5)
+line(324,218,324,230,violet,2)
+line(552,218,552,230,violet,2)
+box(left,76,x+8-left,131,gold,0.20,3)
+line(left,76,left,207,gold,1,0.65)
+line(x+8,76,x+8,207,gold,1,0.65)
+arrow(x,68,x,tip,blue,3)
+dot(x,224,4,gold)
+mark(96,42,"ψ",ink)
+mark(96,253,"0",ink)
+mark(324,253,"λᴅ",violet)
+mark(552,253,"2λᴅ",violet)
+mark(601,224,"x",ink)
+meter("离壁距离",d,1,"nm",gold)
+meter("剩余幅度",100*r,0,"%",blue)

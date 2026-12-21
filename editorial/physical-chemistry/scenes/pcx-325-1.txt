@@ -1,0 +1,32 @@
+高能状态为什么算得少？
+升高能级
+蓝线表示三个示意状态，最低能量取零。拖动会拉大相邻能差，中间状态的权重从约0.61降到0.14，最低状态的权重恒为1。彩色实心圆的面积与权重成正比，三项权重相加得到q。
+===画面===
+const x=lerp(0.5,2,t);
+const w=exp(-x);
+const v=exp(-2*x);
+const q=1+w+v;
+const y0=245;
+const y1=y0-38*x;
+const y2=y0-76*x;
+dash(90,245,555,245,faint,1);
+line(120,y0,255,y0,blue,3);
+line(275,y1,410,y1,blue,3);
+line(430,y2,565,y2,blue,3);
+line(187,y0,187,y0-70,muted,1);
+line(342,y1,342,y1-70,muted,1);
+line(497,y2,497,y2-70,muted,1);
+dot(187,y0-35,30,blue,0.22);
+ring(187,y0-35,30,blue,2);
+dot(342,y1-35,30*sqrt(w),aqua,0.55);
+ring(342,y1-35,30,muted,1);
+dot(497,y2-35,30*sqrt(v),violet,0.55);
+ring(497,y2-35,30,muted,1);
+arrow(80,y0-5,80,y1,gold,3);
+line(95,y1,115,y1,gold,2);
+mark(54,(y0+y1)/2,"Δε",ink);
+mark(187,273,"0",ink);
+mark(342,y1+25,"Δε",ink);
+mark(497,y2+25,"2Δε",ink);
+meter("相邻能差",x,2,"kBT",gold);
+meter("权重合计",q,2,"",blue);

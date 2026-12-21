@@ -1,0 +1,36 @@
+用氧减半，铁为什么也少一半？
+增加实际用氧
+假设电子全由氧还原接收，蓝色铁片按相同厚度示意质量。用氧从0.50增到1.0微摩尔，两块各代表一份铁的区域一起变宽，总铁量从1.0增到2.0微摩尔。乘55.85后，失铁从约56增到112微克。
+===画面===
+const oxygen=0.5+0.5*t;
+const iron=2*oxygen;
+const mass=55.85*iron;
+const w=420*oxygen;
+const left=110;
+const top=88;
+const bottom=218;
+const mid=left+w/2;
+const right=left+w;
+frame(110,88,420,130,faint,2)
+dash(110,65,530,65,muted,1)
+line(110,58,110,72,muted,1)
+line(530,58,530,72,muted,1)
+box(left,top,w/2,130,blue,0.5)
+box(mid,top,w/2,130,blue,0.72)
+line(mid,top,mid,bottom,ink,2)
+frame(left,top,w,130,blue,2)
+for(let i=0;i<20;i++){
+const sx=left+10+20*i;
+if(sx<right-5){
+line(sx,top+10,sx,bottom-10,blue,1,0.2)
+}
+}
+line(left,bottom,left+12,bottom+12,ink,2)
+line(left+12,bottom+12,right+12,bottom+12,ink,2)
+line(right,bottom,right+12,bottom+12,ink,2)
+line(right,top,right+12,top+12,ink,2)
+line(right+12,top+12,right+12,bottom+12,ink,2)
+mark(left+w/4,151,"Fe",ink)
+mark(left+3*w/4,151,"Fe",ink)
+meter("实际用氧",oxygen,2,"微摩尔",blue)
+meter("失铁质量",mass,0,"微克",gold)

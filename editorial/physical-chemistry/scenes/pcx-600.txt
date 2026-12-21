@@ -1,0 +1,65 @@
+前飞的产物能透露碰撞有多快吗？
+余弦系数 2
+余弦系数 0
+定下前方|沿白箭头看一对分子相遇，右侧是前方，青色和紫色射线记录多次碰撞的出射方向。|\cos\theta>0
+扫过球带|两道亮环从赤道等距扫向两极，右图把等立体角球带摊成等宽细条，再按曲线高度累加。|d\Omega=-2\pi\,d(\cos\theta)
+比较前后|看青紫两片面积的差占总面积多少，扫完整球后读数定格，再切换条件比较两片面积。|\mathcal A=\frac{F-B}{F+B}
+示意假设质心系中分布轴对称且总截面固定，余弦系数为二时扫完整球读到零点二五，表示前向占八分之五。
+碰撞与球壳
+前后截面积
+扫向两极
+===画面===
+const u=ease(t,0,0.96), a=k===0?2:0, cx=158, cy=150, r=95, gx=482, gy=243, sx=108, sy=27, forward=2*pi*(4*u+a*u*u/2), backward=2*pi*(4*u-a*u*u/2);
+dot(cx,cy,r,blue,0.065);
+ring(cx,cy,r,muted,1.5,0.7);
+dash(49,150,269,150,muted,1,0.45);
+for(let i=0;i<32;i++){
+const p=2*pi*i/32, q=2*pi*(i+1)/32;
+line(cx+19*cos(p),cy+r*sin(p),cx+19*cos(q),cy+r*sin(q),faint,1.2,0.8);
+}
+line(48,44,110,44,ink,1.8,0.85);
+arrow(110,44,138,44,ink,1.8,0.85);
+line(95,49,95,64,muted,1,0.45);
+line(123,49,123,61,muted,1,0.45);
+for(let i=0;i<24;i++){
+const side=i<12?-1:1, j=i<12?i:i-12, z=(j+0.5)/12, ysign=j%2===0?1:-1, px=cx+side*r*z, py=cy+ysign*r*sqrt(1-z*z), tone=side===1?aqua:violet, density=(4+a*side*z)/6, show=ease(u,z-0.04,z+0.04);
+line(lerp(cx,px,0.23),lerp(cy,py,0.23),px,py,tone,1.4,show*density*0.65);
+dot(px,py,2.1,tone,show*density);
+}
+for(let i=0;i<64;i++){
+const side=i<32?-1:1, j=i<32?i:i-32, p=2*pi*j/32, q=2*pi*(j+1)/32, h=r*sqrt(1-u*u), w=19*(1-u*u), bx=cx+side*r*u, tone=side===1?aqua:violet;
+line(bx+w*cos(p),cy+h*sin(p),bx+w*cos(q),cy+h*sin(q),tone,1.7,0.9);
+}
+const approach=ease(t,0,0.24), depart=ease(t,0.24,0.61), spin=k===0?0.28*depart:8*pi*depart, gap=55*(1-approach)+12;
+dot(cx,cy,17,blue,0.13);
+ring(cx,cy,17,faint,1,0.65);
+line(cx-gap*cos(spin),cy-gap*sin(spin),cx+8*cos(spin),cy+8*sin(spin),ink,1,0.24);
+dot(cx-gap*cos(spin),cy-gap*sin(spin),8,blue,0.96);
+dot(cx+8*cos(spin),cy+8*sin(spin),6,ink,0.94);
+dot(cx-gap*cos(spin)-2,cy-gap*sin(spin)-2,2.3,ink,0.6);
+dot(cx+8*cos(spin)-1.5,cy+8*sin(spin)-1.5,1.8,aqua,0.8);
+for(let i=0;i<4;i++){
+const yy=gy-54*i;
+line(369,yy,600,yy,faint,1,0.55);
+}
+dash(gx,gy,gx,65,muted,1,0.6);
+for(let i=0;i<64;i++){
+const side=i<32?-1:1, j=i<32?i:i-32, zl=j/32, zr=min(u,(j+1)/32), dz=max(0,zr-zl), zm=zl+dz/2, top=sy*(4+a*side*zm), xx=gx+sx*side*zm, tone=side===1?aqua:violet;
+if(dz>0){
+box(xx-sx*dz/2,gy-top,sx*dz,top,tone,0.27);
+}
+}
+arrow(369,gy,604,gy,muted,1.5,0.9);
+arrow(374,gy,374,65,muted,1.5,0.9);
+line(374,gy-sy*(4-a),590,gy-sy*(4+a),blue,2.6,1);
+line(gx-sx*u,gy-sy*(4-a*u),gx,gy-sy*4,violet,3,0.95);
+line(gx,gy-sy*4,gx+sx*u,gy-sy*(4+a*u),aqua,3,0.95);
+dash(gx-sx*u,gy-1,gx-sx*u,gy-sy*(4-a*u),gold,1.2,0.83);
+dash(gx+sx*u,gy-1,gx+sx*u,gy-sy*(4+a*u),gold,1.2,0.83);
+dot(gx-sx*u,gy-sy*(4-a*u),4.5,gold);
+dot(gx+sx*u,gy-sy*(4+a*u),4.5,gold);
+mark(374,45,"f",ink);
+mark(586,265,"cos",ink);
+mark(611,265,"θ",ink);
+meter("已扫截面",forward+backward,2,"nm²",blue);
+meter("不对称度",a*u/8,3,"",blue);

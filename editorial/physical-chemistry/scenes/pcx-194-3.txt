@@ -1,0 +1,35 @@
+窄条比曲线多出哪一块？
+增大整数
+从一到m分成单位宽的小格，每格用右端的对数作高度。蓝线是自然对数曲线，红色部分是窄条比曲线下多算的面积。格数从三增到十九，曲线下面积为m ln m−m＋1，近似式省去常数一。
+===画面===
+const m=4+round(16*t)
+const span=524
+const scale=59
+const base=237
+const cell=span/(m-1)
+const step=cell/5
+const area=m*log(m)-m+1
+dash(66,base-scale*log(m),590,base-scale*log(m),muted,1)
+for(let j=0;j<19;j++){
+if(j<m-1){
+const left=66+j*cell
+const top=base-scale*log(j+2)
+for(let i=0;i<5;i++){
+const x1=1+j+i/5
+const x2=1+j+(i+1)/5
+const mid=base-scale*log((x1+x2)/2)
+box(left+i*step,mid,step,base-mid,blue,0.24)
+box(left+i*step,top,step,mid-top,red,0.7)
+line(left+i*step,base-scale*log(x1),left+(i+1)*step,base-scale*log(x2),blue,2)
+}
+line(left+cell,base,left+cell,top,muted,1,0.55)
+}
+}
+arrow(66,base,615,base,muted,2)
+arrow(66,base,66,38,muted,2)
+mark(40,41,"y",muted)
+mark(66,263,"1",ink)
+mark(590,263,"m",gold)
+mark(614,262,"x",muted)
+meter("整数",m,0,"",gold)
+meter("曲线面积",area,2,"",blue)

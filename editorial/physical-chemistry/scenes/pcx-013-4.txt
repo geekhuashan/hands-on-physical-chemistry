@@ -1,0 +1,35 @@
+为什么往左退会抬高截距？
+推近第二点
+金点从40移到80千帕，y₂由8.30降到8.20。连线绕20千帕的蓝点向右下方倾得更陡，往左退同样的p₁就升得更多。红箭头表示−bp₁，圆环从8.32升到约8.347。
+===画面===
+const p=40+40*t
+const y=8.31+(p-20)*(25-p)/30000
+const b=(y-8.31)/(p-20)
+const r=8.31-20*b
+const axis=89
+const x1=199
+const x2=axis+5.5*p
+const y1=104
+const y2=y1+1070*(8.31-y)
+const yr=y1+1070*(8.31-r)
+line(axis,33,axis,251,muted,2)
+line(axis,251,576,251,muted,2)
+dash(axis,y1,x1,y1,faint,2)
+dash(x1,y1,x1,251,faint,1)
+dash(x2,y2,x2,251,faint,1)
+dash(axis,y2,x2,y2,faint,1)
+dash(axis,yr,x1,y1,blue,3)
+line(x1,y1,x2,y2,ink,3)
+line(axis-13,y1,axis-13,yr,red,3)
+line(axis-18,yr+5,axis-13,yr,red,2)
+line(axis-8,yr+5,axis-13,yr,red,2)
+ring(axis,yr,6,blue,3)
+dot(x1,y1,6,blue)
+dot(x2,y2,7,gold)
+mark(48,yr,"R",blue)
+mark(axis,21,"y",muted)
+mark(x1,274,"p₁",blue)
+mark(x2,274,"p₂",ink)
+mark(597,251,"p",muted)
+meter("第二点体积",y*0.0100*300/p,4,"L",gold)
+meter("外推截距",r,3,"J/(mol·K)",blue)

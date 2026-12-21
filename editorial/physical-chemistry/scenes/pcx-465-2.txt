@@ -1,0 +1,32 @@
+为什么合并时要减掉还原？
+调节氧化强度
+琥珀箭头向右表示氧化电流密度，青绿箭头从它的尖端向左表示还原电流密度的贡献。下方从零点到终点的箭头表示两者之差。终点在左时净值为负，重合时为零，在右时为正。
+===画面===
+const jc=96485*0.000001
+const ja=jc*(0.5+t)
+const j=ja-jc
+const origin=176
+const span=258
+const turn=origin+span*ja/jc
+const end=origin+span*j/jc
+const netColor=j<0?red:j>0?gold:muted
+arrow(34,217,581,217,muted,2)
+dash(origin,60,origin,231,muted,2,0.65)
+dash(turn,106,turn,156,muted,2,0.65)
+dash(end,156,end,217,aqua,2,0.65)
+arrow(origin,106,turn,106,gold,6)
+arrow(turn,156,end,156,aqua,6)
+dot(origin,106,5,muted)
+dot(origin,217,5,muted)
+if(abs(end-origin)>8){
+arrow(origin,217,end,217,netColor,5)
+}else{
+line(origin,217,end,217,netColor,5)
+}
+dot(end,217,4,netColor)
+mark((origin+turn)/2,73,"jₐ",ink)
+mark((turn+end)/2,131,"j꜀",ink)
+mark(origin,249,"0",muted)
+mark(602,217,"j",muted)
+meter("氧化电流密度",ja,4,"A/m²",gold)
+meter("净电流密度",j,4,"A/m²",netColor)

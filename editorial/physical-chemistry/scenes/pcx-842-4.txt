@@ -1,0 +1,35 @@
+均匀态的帽子，为什么只看高度？
+下移帽子边沿
+左侧金色帽面投到右侧圆柱侧面，示意每条纬带与对应圆柱带等面积。展开后，帽面占高度1−cosθ₀，全球占高度2，共同宽度2π便约掉。帽沿从π/6移到赤道，均匀态概率由约0.067升到0.500。
+===画面===
+const a=pi/6+t*pi/3;
+const u=cos(a);
+const y=150-105*u;
+const r=105*sin(a);
+const p0=(1-u)/2;
+const p1=(1-u*u*u)/2;
+ring(188,150,105,blue,2);
+oval(188,150,105,22,blue,0.06);
+dash(83,150,293,150,muted,1);
+line(188,45,188,255,muted,1);
+for(let i=0;i<40;i++){
+const z=u+(1-u)*(i+0.5)/40;
+const rr=105*sqrt(max(0,1-z*z));
+line(188-rr,150-105*z,188+rr,150-105*z,gold,3,0.65);
+}
+oval(188,y,r,max(1,20*sin(a)),gold,0.35);
+line(188,150,188+r,y,ink,2);
+arc(188,150,35,-pi/2,a-pi/2,ink,2);
+mark(229,109,"θ₀",ink);
+frame(405,45,160,210,blue,2);
+box(405,45,160,105*(1-u),gold,0.4);
+line(405,y,565,y,gold,3);
+dash(188,45,405,45,muted,1);
+dash(188+r,y,405,y,muted,1);
+dash(188,255,405,255,muted,1);
+mark(380,45,"1",ink);
+mark(380,y+18,"u",gold);
+mark(380,255,"−1",ink);
+mark(485,278,"2π",blue);
+meter("均匀态概率",p0,3,"",blue);
+meter("定向态概率",p1,3,"",gold);

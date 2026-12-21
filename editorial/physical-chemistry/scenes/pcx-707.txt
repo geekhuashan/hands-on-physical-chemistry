@@ -1,0 +1,73 @@
+炭包从半满再吸一点要加多少压？
+吸到六成
+加压至7.4倍
+炭包占位|从半满开始加压，袋里逐渐亮起的青点代表新增占位，每多吸一摩尔的放热随之下降。|Q=Q_0-b\theta
+空位变少|沿右图蓝线向右上走，空位越少，维持平衡所需的分压就比紫色简式给出的更高。|\ln(K_0p)=\ln\frac{\theta}{1-\theta}+\frac{b\theta}{RT}
+同压对照|沿金点的横虚线找到紫点，同一分压下简式估的覆盖率偏高，分压倍数看读数表。|p/p_i=e^{\Delta\ln(K_0p)}
+假设干燥单一气体在300开尔文下逐步达平衡，从半满加压至约7.4倍时，完整模型算得覆盖率约58.3%。
+炭包占位
+对数分压
+逐步升高分压
+===画面===
+const u=ease(t,0,0.91), bRT=20, target=2;
+const guess=0.583, stepOne=guess-(bRT*(guess-0.5)+log(guess/(1-guess))-target)/(bRT+1/(guess*(1-guess)));
+const stepTwo=stepOne-(bRT*(stepOne-0.5)+log(stepOne/(1-stepOne))-target)/(bRT+1/(stepOne*(1-stepOne)));
+const theta=lerp(0.5,k===0?0.6:stepTwo,u), logRatio=bRT*(theta-0.5)+log(theta/(1-theta));
+const x0=377, y0=248, sx=1540, sy=64, xNow=x0+sx*(theta-0.5), yNow=y0-sy*logRatio, xApprox=x0+sx*logRatio/bRT;
+line(320,32,320,270,faint,1,0.75);
+box(37,101,241,157,muted,0.12,24);
+box(46,112,223,137,blue,0.08,18);
+frame(37,101,241,157,muted,2,0.9,24);
+frame(45,109,225,141,muted,1,0.42,18);
+dash(53,119,262,119,muted,1,0.65);
+dash(53,238,262,238,muted,1,0.65);
+box(105,91,105,13,muted,0.26,5);
+frame(105,91,105,13,muted,1,0.65,5);
+line(118,96,197,96,ink,1,0.32);
+for(let i=0;i<50;i++){
+const rowIndex=floor(i/10), colIndex=i-10*rowIndex;
+const siteIndex=5*((3*colIndex+2*rowIndex)%10)+(2*rowIndex)%5;
+const cx=58+22*colIndex+4*(rowIndex%2), cy=135+22*rowIndex;
+const fill=clip(50*theta-siteIndex);
+oval(cx,cy,9,8,muted,0.21);
+ring(cx,cy,5,muted,1,0.78);
+dot(cx,cy,3.8,siteIndex<25?blue:aqua,fill);
+}
+for(let i=0;i<12;i++){
+const phase=(i*0.173+u*(0.55+i*0.04))%1;
+const gasX=63+17*i+4*sin(2*pi*phase), gasY=24+57*phase;
+dot(gasX,gasY,2.3,aqua,0.22+0.65*clip(logRatio/2.5));
+}
+arrow(124,66,134,85,aqua,2,0.42+0.44*u);
+arrow(190,66,180,85,aqua,2,0.42+0.44*u);
+for(let i=1;i<5;i++){
+const gy=y0-43*i;
+line(x0,gy,602,gy,faint,1,0.65);
+}
+for(let i=1;i<8;i++){
+const gx=x0+28*i;
+line(gx,42,gx,y0,faint,1,0.65);
+}
+arrow(x0,y0,603,y0,muted,1.6);
+arrow(x0,y0,x0,33,muted,1.6);
+mark(604,267,"θ",ink);
+mark(393,27,"ln(p/pᵢ)",ink);
+dash(x0,y0,596,y0-sy*bRT*219/sx,violet,2,0.82);
+for(let i=0;i<36;i++){
+const a=0.5+0.133*i/36, c=0.5+0.133*(i+1)/36;
+const ya=y0-sy*(bRT*(a-0.5)+log(a/(1-a))), yc=y0-sy*(bRT*(c-0.5)+log(c/(1-c)));
+line(x0+sx*(a-0.5),ya,x0+sx*(c-0.5),yc,blue,2,0.72);
+}
+for(let i=0;i<30;i++){
+const a=lerp(0.5,theta,i/30), c=lerp(0.5,theta,(i+1)/30);
+const ya=y0-sy*(bRT*(a-0.5)+log(a/(1-a))), yc=y0-sy*(bRT*(c-0.5)+log(c/(1-c)));
+line(x0+sx*(a-0.5),ya,x0+sx*(c-0.5),yc,aqua,3,0.95);
+}
+dash(xNow,yNow,xNow,y0,muted,1,0.85);
+dash(xApprox,yNow,xApprox,y0,violet,1,0.58);
+dash(x0,yNow,xApprox,yNow,gold,1,0.73);
+ring(x0,y0,5,blue,1.6,0.95);
+ring(xApprox,yNow,5,violet,2,ease(u,0.04,0.25));
+dot(xNow,yNow,4.5,gold);
+meter("覆盖率",100*theta,1,"%",blue);
+meter("分压倍数",exp(logRatio),1,"×",blue);

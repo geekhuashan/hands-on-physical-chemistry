@@ -1,0 +1,27 @@
+斜率何时刚好变成零？
+转动三倍角
+示意圆上，紫色半径扫过的是3φ，青色竖线带方向的长度就是sin(3φ)。每当紫点回到灰色横轴，竖线就缩成零，斜率也为零。紫点每转半圈就碰到一次横轴，所以φ每增加60°便再遇到一个驻点。
+===画面===
+const phi=2*pi*t
+const a=3*phi
+const s=sin(a)
+const x=320+100*cos(a)
+const y=150-100*s
+line(165,150,475,150,muted,2)
+line(320,36,320,264,muted,2)
+dash(213,50,320,50,faint,1)
+dash(213,250,320,250,faint,1)
+ring(320,150,100,blue,2)
+dot(220,150,4,ink)
+dot(420,150,4,ink)
+arc(320,150,35,-(a-2*pi*floor(a/(2*pi))),0,violet,2)
+arrow(320,150,x,y,violet,3)
+dash(320,y,x,y,muted,1)
+line(320,150,320,y,aqua,5)
+dot(320,y,4,aqua)
+dot(x,y,6,violet)
+mark(499,150,"cos",muted)
+mark(320,22,"sin",muted)
+mark(375,119,"3φ",violet)
+meter("二面角",360*t,0,"°",violet)
+meter("正弦值",s,2,"1",aqua)

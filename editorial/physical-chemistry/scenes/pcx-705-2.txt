@@ -1,0 +1,28 @@
+除以参考值后，两个比值怎么变？
+拉大浓度比
+沿用文末 n＝2 的假设，以 c₀＝1、q₀＝2 为参考。青色方块的面积是蓝色方块的 4 倍时，金边只长到 2 倍。两条金边都按同一个 Kꜰ 换算成吸附量，求 q/q₀ 时这个系数就约掉了。
+===画面===
+const cRatio = 1 + 3*t
+const qRatio = sqrt(cRatio)
+const s = 84*qRatio
+const left = 134
+const right = 360
+const base = 215
+const top = base-s
+dash(left+84,base,right,base,muted,1,0.55)
+box(left,base-84,84,84,blue,0.15)
+frame(left,base-84,84,84,blue,2)
+box(right,top,s,s,aqua,0.19)
+frame(right,top,s,s,aqua,2)
+if(s>84){
+dash(right+84,top,right+84,base,aqua,1.5,0.72)
+dash(right,base-84,right+s,base-84,aqua,1.5,0.72)
+}
+line(left,base,left+84,base,gold,5)
+line(right,base,right+s,base,gold,5)
+mark(left-32,base-42,"c₀",blue)
+mark(right+s+28,base-s/2,"c",aqua)
+mark(left+42,base+29,"q₀",gold)
+mark(right+s/2,base+29,"q",gold)
+meter("浓度比",cRatio,2,"",blue)
+meter("吸附量比",qRatio,2,"",gold)

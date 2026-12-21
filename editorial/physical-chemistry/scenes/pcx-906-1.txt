@@ -1,0 +1,31 @@
+转到第几档，就要加多少？
+切换转动档
+示意中把v＝0的振动项值G取作零点。左边双珠绕质心转，右边蓝砖排成J行，每行J＋1块。拨到J＝2时，正好有两行三列，每块代表一个B，所以总项值T比G多6B。
+===画面===
+const J=min(2,floor(3*t))
+const B=2
+const angle=J==0?0:2*pi*(t-J/3)*J
+const dx=77*cos(angle)
+const dy=77*sin(angle)
+ring(167,147,77,faint,2)
+dash(78,147,256,147,muted,1)
+line(167-dx,147-dy,167+dx,147+dy,ink,6)
+dot(167-dx,147-dy,15,blue)
+dot(167+dx,147+dy,15,blue)
+dot(167,147,5,gold)
+mark(167,254,"J",ink)
+line(222,254,353,254,muted,2)
+mark(399,254,"T",ink)
+for(let i=0;i<2;i++){
+for(let j=0;j<3;j++){
+const x=362+63*j
+const y=174-54*i
+frame(x,y,55,46,faint,2,1,5)
+if(i<J && j<J+1){
+box(x,y,55,46,blue,0.82,5)
+mark(x+27.5,y+23,"B",ink)
+}
+}
+}
+meter("转动档",J,0,"",blue)
+meter("总项值",B*J*(J+1),0,"cm⁻¹",gold)

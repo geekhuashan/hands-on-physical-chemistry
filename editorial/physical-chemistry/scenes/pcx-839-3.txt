@@ -1,0 +1,32 @@
+波幅平方怎么让指数翻倍？
+加厚绝缘层
+示意里把入口波幅取1，蓝方块的边长表示出口波幅，面积就表示它的平方。厚度到0.25纳米时，每条边约是淡框的0.28，面积只剩约0.077。两个方向各乘一次e⁻ᵏᵈ，指数相加，衰减量就翻倍。
+===画面===
+const d=lerp(0.05,0.25,t)
+const decay=5.12
+const a=exp(-decay*d)
+const side=190*a
+const left=225
+const bottom=225
+const edge=left+side
+const top=bottom-side
+frame(left,35,190,190,muted,2,0.55)
+box(left,top,side,side,blue,0.24)
+for(let i=1;i<10;i++){
+const p=i*19
+line(left+p,35,left+p,bottom,faint,1)
+line(left,35+p,415,35+p,faint,1)
+}
+frame(left,top,side,side,blue,3)
+line(left,248,edge,248,gold,2)
+line(left,241,left,254,gold,2)
+line(edge,241,edge,254,gold,2)
+line(199,top,199,bottom,gold,2)
+line(192,top,206,top,gold,2)
+line(192,bottom,206,bottom,gold,2)
+mark((left+edge)/2,269,"|ψ|",gold)
+mark(157,(top+bottom)/2,"|ψ|",gold)
+line(edge,(top+bottom)/2,448,(top+bottom)/2,blue,1)
+mark(481,(top+bottom)/2,"|ψ|²",blue)
+meter("出口波幅",a,3,"",blue)
+meter("透射指数因子",a*a,3,"",aqua)

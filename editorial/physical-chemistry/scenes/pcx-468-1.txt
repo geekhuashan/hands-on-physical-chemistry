@@ -1,0 +1,36 @@
+电势变得更负，峰顶怎么走？
+把电势往负调
+灰峰是平衡时的峰，蓝峰是当前的峰。示意取平衡峰高为24千焦每摩尔。把η拨到−118毫伏，αFη约为−5.7千焦每摩尔。红箭头朝下，这一段从灰峰的高度里扣掉，得到蓝峰的高度。
+===画面===
+const eta=-0.118*t
+const g0=24
+const change=0.50*96485*eta/1000
+const gc=g0+change
+const base=243
+const scale=7
+const y0=base-scale*g0
+const yc=base-scale*gc
+line(98,base,544,base,muted,2)
+dash(113,y0,514,y0,muted,1,0.6)
+dash(321,yc,514,yc,blue,1,0.7)
+for(let i=0;i<60;i++){
+const a=i/60
+const b=(i+1)/60
+const x=116+410*a
+const xx=116+410*b
+const h=sin(pi*a)*sin(pi*a)
+const hh=sin(pi*b)*sin(pi*b)
+line(x,base-scale*gc*h,xx,base-scale*gc*hh,blue,3)
+line(x,base-scale*g0*h,xx,base-scale*g0*hh,muted,1.5)
+}
+arrow(113,base,113,y0,muted,2)
+arrow(514,base,514,yc,blue,2)
+if(yc-y0>3){
+arrow(464,y0,464,yc,red,2)
+}
+dot(321,yc,5,gold)
+mark(77,155,"G₀",muted)
+mark(550,168,"G꜀",blue)
+mark(464,51,"αFη",red)
+meter("过电位",eta*1000,0,"mV",blue)
+meter("峰高",gc,1,"kJ/mol",blue)

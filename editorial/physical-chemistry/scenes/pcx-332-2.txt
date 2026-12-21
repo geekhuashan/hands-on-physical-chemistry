@@ -1,0 +1,27 @@
+权重都变小，份额会变吗？
+抬高每粒能量
+温度固定在三百开尔文，圆盘四块的面积各代表一个状态的权重。金色两块对应恰有一粒在高能级。拖动滑块时，各块面积按同一比例缩小，金色两块合计始终占整盘的39.3%。
+===画面===
+const z=1+2*exp(-1)+exp(-2);
+const factor=exp(-2*t);
+const r=108*sqrt(factor);
+const p0=1/z;
+const p1=exp(-1)/z;
+const p2=exp(-2)/z;
+ring(320,150,108,faint,2);
+for(let i=0;i<100;i++){
+const f=(i+0.5)/100;
+const angle=-pi/2+2*pi*f;
+const color=f<p0?blue:f<p0+2*p1?gold:violet;
+line(320,150,320+r*cos(angle),150+r*sin(angle),color,7*sqrt(factor));
+}
+ring(320,150,r,ink,2);
+line(320,150,320,150-r,ink,2);
+line(320,150,320+r*cos(-pi/2+2*pi*p0),150+r*sin(-pi/2+2*pi*p0),ink,2);
+line(320,150,320+r*cos(-pi/2+2*pi*(p0+p1)),150+r*sin(-pi/2+2*pi*(p0+p1)),ink,2);
+line(320,150,320+r*cos(-pi/2+2*pi*(p0+2*p1)),150+r*sin(-pi/2+2*pi*(p0+2*p1)),ink,2);
+mark(454,165,"0",blue);
+mark(185,166,"a",gold);
+mark(286,26,"2a",violet);
+meter("总权重",z*factor,3,"",blue);
+meter("单高概率",200*p1,1,"%",gold);

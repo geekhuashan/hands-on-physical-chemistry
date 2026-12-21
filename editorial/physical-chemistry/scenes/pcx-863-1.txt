@@ -1,0 +1,30 @@
+交换坐标时，哪两项对调？
+转动坐标
+蓝环上的轨道a处处同值，紫色正负号标出轨道b的两侧。转过半圈后，坐标1和2恰好互换位置，两个乘积随之对调，所以它们的和保持原值，差变为原值的相反数。
+===画面===
+const angle=pi*t
+const c=cos(angle)
+const s=sin(angle)
+const x1=320+155*c
+const y1=150-92*s
+const x2=320-155*c
+const y2=150+92*s
+const A=-c/(pi*sqrt(2))
+const B=c/(pi*sqrt(2))
+oval(240,150,83,52,violet,0.20)
+oval(400,150,83,52,violet,0.20)
+dash(320,74,320,226,muted,1)
+for(let i=0;i<72;i++){
+const u=2*pi*i/72
+const v=2*pi*(i+1)/72
+line(320+155*cos(u),150-92*sin(u),320+155*cos(v),150-92*sin(v),blue,3)
+}
+mark(320,105,"a",blue)
+mark(241,150,"−",violet)
+mark(399,150,"+",violet)
+dot(x1,y1,10,gold)
+dot(x2,y2,10,muted)
+mark(320+191*c,150-116*s,"1",ink)
+mark(320-191*c,150+116*s,"2",ink)
+meter("乘积甲",abs(A)<0.0005?0:A,3,"",blue)
+meter("乘积乙",abs(B)<0.0005?0:B,3,"",violet)

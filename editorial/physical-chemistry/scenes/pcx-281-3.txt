@@ -1,0 +1,35 @@
+初估到底高了百分之几？
+提高初始浓度
+金点按K＝1、c°＝1 M的模型移动，横向是精确α，纵向r是初估除以α再减一。c₀从0.010升至0.100 M，金点由灰线下方升到上方，高估从约1.99%涨到19.2%，越过5%的容许线。
+===画面===
+const c=0.010+0.090*t;
+const e=c;
+const a=2*e/(1+2*e+sqrt(1+4*e));
+const r=1/((1-a)*(1-a))-1;
+const x0=85;
+const y0=248;
+const sx=4800;
+const sy=800;
+dash(x0,y0-0.05*sy,565,y0-0.05*sy,muted,2);
+dash(x0+0.05*sx,40,x0+0.05*sx,y0,faint,1);
+dash(x0,88,565,88,faint,1);
+arrow(x0,y0,580,y0,muted,2);
+arrow(x0,y0,x0,30,muted,2);
+for(let i=0;i<60;i++){
+const u=0.1*i/60;
+const v=0.1*(i+1)/60;
+const ru=1/((1-u)*(1-u))-1;
+const rv=1/((1-v)*(1-v))-1;
+line(x0+sx*u,y0-sy*ru,x0+sx*v,y0-sy*rv,blue,3);
+}
+const px=x0+sx*a;
+const py=y0-sy*r;
+dash(px,y0,px,py,gold,2);
+dash(x0,py,px,py,gold,2);
+ring(px,py,9,gold,2);
+dot(px,py,5,gold);
+mark(590,274,"α",ink);
+mark(55,30,"r",ink);
+mark(49,208,"5%",muted);
+meter("精确转化率",100*a,3,"%",blue);
+meter("相对高估",100*r,2,"%",gold);

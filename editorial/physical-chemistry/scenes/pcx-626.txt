@@ -1,0 +1,75 @@
+同一副变色眼镜进屋后能退多浅？
+撤去激发光
+激发光减半
+纸上镜片|拖动滑条让镜片慢慢变浅，透过镜片看的纸上横纹会逐渐清楚起来。|f=c_B/c_T
+斜率变缓|沿蓝线看金点向右下移动，深色分子比例越接近虚线，金色切线就越平。|\dot f=j_f-(j_f+j_r+k_d)f
+两次半衰|走完两次暗处半衰期，撤光时深色分子约占百分之十五，半光下仍约占一半。|f=f_s+(f_0-f_s)e^{-(j_f+j_r+k_d)t}
+假设室温恒定，两种情况都从深色分子占百分之六十开始，撤光约六十九秒后降至百分之三十，镜片灰度为示意。
+白纸上的眼镜
+深色分子比例
+等待镜片退色
+===画面===
+const duration=2*log(2)/0.010, seconds=duration*t;
+const jf=k===0?0:0.015, jr=k===0?0:0.005, kd=0.010;
+const rate=jf+jr+kd, steady=jf/rate, initial=0.60;
+const fraction=steady+(initial-steady)*exp(-rate*seconds);
+const tint=1-exp(-2.35*fraction);
+const gx=372, gy=246, gw=223, gh=285;
+const px=gx+gw*t, py=gy-gh*fraction, sy=gy-gh*steady, iy=gy-gh*initial;
+box(0,0,640,300,faint);
+line(321,32,321,270,faint,1,0.55);
+box(36,83,246,171,ink,0.09,13);
+box(33,77,246,171,ink,0.96,13);
+line(48,232,264,232,muted,1,0.35);
+if(k===1){
+for(let i=0;i<5;i++){
+const lx=82+38*i;
+arrow(lx+11,29,lx,62,violet,2,0.7);
+}
+}
+for(let i=0;i<8;i++){
+const row=95+18*i, length=14*(i%3);
+line(49,row,261-length,row,"#22314b",3,0.68);
+}
+line(53,136,74,110,faint,7);
+line(74,110,94,103,faint,7);
+line(259,136,238,110,faint,7);
+line(238,110,218,103,faint,7);
+arc(156,154,18,3.52,5.91,faint,6);
+box(51,120,93,76,faint,tint,24);
+box(168,120,93,76,faint,tint,24);
+frame(51,120,93,76,faint,6,1,24);
+frame(168,120,93,76,faint,6,1,24);
+frame(55,124,85,68,blue,1,0.63,20);
+frame(172,124,85,68,blue,1,0.63,20);
+line(68,140,87,131,ink,2,0.63);
+line(185,140,204,131,ink,2,0.63);
+for(let i=0;i<5;i++){
+const gridx=gx+gw*i/4, gridy=gy-gh*i*0.15;
+line(gridx,56,gridx,gy,faint,1,0.55);
+line(gx,gridy,603,gridy,faint,1,0.55);
+}
+arrow(gx,gy,608,gy,muted,1.5);
+arrow(gx,gy,gx,44,muted,1.5);
+mark(357,48,"f",ink);
+mark(609,265,"t",ink);
+dash(gx,sy,602,sy,aqua,2,0.8);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60;
+const ya=gy-gh*(steady+(initial-steady)*exp(-rate*duration*a));
+const yb=gy-gh*(steady+(initial-steady)*exp(-rate*duration*b));
+line(gx+gw*a,ya,gx+gw*b,yb,blue,2,0.4);
+if(t>a){
+const c=min(t,b), yc=gy-gh*(steady+(initial-steady)*exp(-rate*duration*c));
+line(gx+gw*a,ya,gx+gw*c,yc,blue,3);
+}
+}
+ring(gx,iy,4,blue,2);
+dash(px,py,px,gy,gold,1,0.55);
+dash(gx,py,px,py,gold,1,0.55);
+const slope=gh*rate*duration*(fraction-steady)/gw;
+const left=min(20,px-gx), right=min(20,gx+gw-px);
+line(px-left,py-slope*left,px+right,py+slope*right,gold,2);
+dot(px,py,5,gold);
+meter("经过时间",seconds,1,"s",blue);
+meter("深色比例",100*fraction,1,"%",blue);

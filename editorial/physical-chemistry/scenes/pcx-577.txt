@@ -1,0 +1,72 @@
+压力翻六倍，活泼粒子总会增多吗？
+壁损失 d=1
+壁损失 d=5
+气体入罐|看蓝色分子随进气逐渐增多，罐体尺寸保持不变，右侧金点同步向高压移动。|p:0.5\to3\,\mathrm{kPa}
+三路竞争|金色粒子向上分支，青色碰撞与紫色器壁接走粒子，三项相减决定右侧金点高度。|\lambda=3p-p^2-d/p
+越峰回落|沿金色轨迹读净增长率，切线逐渐转向下方，比较终点与零线判断粒子增减。|\lambda(3)=-d/3
+假设定温定组成且罐体不变，蓝点仅示意分子增多。主算例在压力1千帕时净增长率为每秒1，切换仅改变壁损失系数。
+定容反应罐
+压力与净增长
+逐渐充入气体
+===画面===
+const u=ease(t,0,0.9), p=0.5+2.5*u, d=k===0?1:5;
+const g=3*p-p*p-d/p, slope=3-2*p+d/(p*p), xx=370+92*(p-0.5), yy=100-15*g;
+const branch=3*p, triple=p*p, wall=d/p, phase=18*t;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(370,250,604,250,muted,1);
+arrow(370,252,370,38,muted,2);
+arrow(358,100,608,100,muted,2);
+mark(608,122,"p",ink);
+mark(389,38,"λ",ink);
+for(let i=0;i<5;i++){
+const gx=370+57.5*i;
+line(gx,50,gx,248,faint,1,0.35);
+}
+for(let i=0;i<80;i++){
+const pa=0.5+2.5*i/80, pb=0.5+2.5*(i+1)/80;
+const ga=3*pa-pa*pa-d/pa, gb=3*pb-pb*pb-d/pb;
+line(370+92*(pa-0.5),100-15*ga,370+92*(pb-0.5),100-15*gb,blue,2,0.45);
+if(pb<=p){
+line(370+92*(pa-0.5),100-15*ga,370+92*(pb-0.5),100-15*gb,gold,3);
+}
+}
+frame(51,67,214,181,muted,4,1,24);
+frame(58,74,200,167,blue,1,0.5,18);
+box(135,39,45,30,muted,1,5);
+box(145,37,25,42,blue,0.2,3);
+line(80,39,145,39,muted,4);
+line(80,51,145,51,muted,4);
+arrow(91,45,127,45,aqua,3);
+for(let i=0;i<30;i++){
+const cx=78+31*(i%1===0?i-6*floor(i/6):0), cy=91+31*floor(i/6);
+const dx=3*sin(phase+i*2), dy=3*cos(phase*0.8+i*3);
+if(i<floor(10*p)){
+dot(cx+dx,cy+dy,4,blue,0.8);
+}
+}
+dot(157,153,9,gold);
+arrow(152,141,120,117,gold,1+branch/3);
+arrow(162,141,192,117,gold,1+branch/3);
+dot(116,113,6,gold);
+dot(196,113,6,gold);
+arrow(168,157,214,170,aqua,1+triple/3);
+dot(225,173,7,aqua);
+dot(239,167,4,blue);
+ring(225,173,13,aqua,1,0.5+0.4*sin(phase)*sin(phase));
+arrow(149,162,92,211,violet,1+wall/4);
+dot(85,218,6,violet);
+line(66,208,66,232,violet,5);
+for(let i=0;i<4;i++){
+const q=clip((phase/4+i/4)-floor(phase/4+i/4));
+dot(lerp(149,85,q),lerp(162,218,q),3,violet,0.75);
+}
+ring(157,153,16,gold,1,0.4);
+dash(xx,100,xx,yy,gold,1,0.75);
+dash(370,yy,xx,yy,gold,1,0.45);
+dot(370,100-15*(1.5-0.25-2*d),4,muted);
+line(xx-11.04,yy+1.8*slope,xx+11.04,yy-1.8*slope,ink,2);
+dot(xx,yy,6,gold);
+ring(xx,yy,10,gold,1,0.5);
+meter("压力",p,2,"kPa",blue);
+meter("净增长率",g,2,"s⁻¹",gold);

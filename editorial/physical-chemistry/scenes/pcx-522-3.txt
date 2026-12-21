@@ -1,0 +1,31 @@
+划掉两项后锂还在吗？
+继续放电
+这张占位账图假设两侧各有1.00毫摩尔宿主，圆圈仅作示意，淡圈表示平均占用。δ从0.05增到0.10，左侧锂由0.75降至0.70毫摩尔，右侧由0.55升至0.60毫摩尔。划掉的是两式间等量传递的Li⁺和e⁻，合计仍为1.30毫摩尔。
+===画面===
+const d=0.05+0.05*t;
+const a=0.80-d;
+const b=0.50+d;
+frame(65,100,510,160,faint,2,1,12);
+line(320,100,320,260,muted,2);
+line(80,145,305,145,faint,2);
+line(335,145,560,145,faint,2);
+for(let i=0;i<20;i++){
+const c=i-5*floor(i/5);
+const r=floor(i/5);
+const u=100+45*c;
+const v=130+33*r;
+ring(u,v,10,muted,1,0.35);
+ring(u,v,9,aqua,3,clip(20*a-i));
+ring(u+260,v,10,muted,1,0.35);
+ring(u+260,v,9,aqua,3,clip(20*b-i));
+}
+arrow(205,65,435,65,gold,3);
+line(205,65,205,94,gold,2);
+line(435,65,435,94,gold,2);
+ring(lerp(205,435,t),65,9,aqua,3);
+mark(122,43,"x−δ",ink);
+mark(517,43,"y+δ",ink);
+mark(180,282,"C₆",ink);
+mark(450,282,"MO₂",ink);
+meter("石墨中锂",a,2,"毫摩尔",blue);
+meter("氧化物中锂",b,2,"毫摩尔",aqua);

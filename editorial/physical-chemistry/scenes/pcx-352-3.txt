@@ -1,0 +1,30 @@
+相减为何只剩第零级？
+推金色权重
+假设θⱼ/T为1，色块宽度代表权重。蓝排第零级宽度为1，往后每级都乘公比e⁻¹。金排已整串乘过这个公比，向右挪一级后就和蓝排从第一级起逐项等宽。两串相减，只留下蓝排最左边的1。
+===画面===
+const r=exp(-1)
+const x=89
+const step=92
+const w=72
+const shift=step*t
+const match=ease(t,0.78,1)
+line(56,145,583,145,muted,1)
+line(56,224,583,224,muted,1)
+for(let i=0;i<5;i++){
+const p=x+i*step
+const a=w*pow(r,i)
+const b=a*r
+dash(p,88,p,239,faint,1.5)
+box(p,107,a,33,blue,i==0?1:1-0.45*match,2)
+box(p+shift,186,b,33,gold,1-0.45*match,2)
+if(i>0){
+line(p+a/2,148,p+a/2,181,muted,1,match*0.55)
+}
+}
+mark(x,64,"0",ink)
+mark(x+step,64,"1",ink)
+mark(x+2*step,64,"2",ink)
+mark(554,113,"…",muted)
+mark(554,201,"…",muted)
+meter("右移级数",t,2,"",gold)
+meter("公比",r,3,"",blue)

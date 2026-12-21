@@ -1,0 +1,29 @@
+为什么还要乘小格的体积？
+缩小取样格
+青绿小立方体是式中的 dV。示意中，格内两份振幅都近似取 0.40，先相乘得 0.16。边长减半时，这份乘积照旧，小格体积和它对 S 的贡献都只剩八分之一。把各格的贡献加起来，才得到 S。
+===画面===
+const edge=lerp(0.20,0.10,t)
+const volume=edge*edge*edge
+const w=420*edge
+const d=0.32*w
+const x=320-w/2-d/2
+const y=150-w/2+d/2
+oval(232,150,176,100,blue,0.09)
+oval(408,150,176,100,violet,0.09)
+oval(232,150,124,72,blue,0.10)
+oval(408,150,124,72,violet,0.10)
+dot(157,150,9,blue)
+dot(483,150,9,violet)
+mark(157,177,"A",blue)
+mark(483,177,"B",violet)
+line(x,y,x+d,y-d,aqua,2)
+line(x+d,y-d,x+w+d,y-d,aqua,2)
+line(x+w+d,y-d,x+w+d,y+w-d,aqua,2)
+line(x+w,y,x+w+d,y-d,aqua,2)
+line(x+w,y+w,x+w+d,y+w-d,aqua,2)
+box(x,y,w,w,aqua,0.24)
+frame(x,y,w,w,aqua,2)
+dash(320,220,320,y+w+5,muted,1)
+mark(320,239,"dV",ink)
+meter("小格体积",volume,6,"nm³",aqua)
+meter("重叠贡献",0.16*volume,6,"1",blue)

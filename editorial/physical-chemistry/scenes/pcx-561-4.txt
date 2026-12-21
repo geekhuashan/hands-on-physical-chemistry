@@ -1,0 +1,29 @@
+加快一对箭头，会破坏等式吗？
+同步加快底边
+三角形只示意路径，箭杆粗细对应速率常数，蓝色顺环，紫色逆环。沿用正文六个数，把底边的2和1同步加倍，另外四个不动。顺环乘积从6变12，逆环也从6变12，商始终为1，乘回分母就得到下一行的相等。
+===画面===
+const scale=1+t;
+const kab=2*scale;
+const kba=scale;
+const forward=kab*3*1;
+const reverse=kba*1*6;
+line(115,237,320,52,faint,2);
+line(320,52,525,237,faint,2);
+line(115,237,525,237,faint,2);
+ring(115,237,12,muted,2);
+ring(525,237,12,muted,2);
+ring(320,52,12,muted,2);
+arrow(150,225,490,225,blue,2*kab);
+arrow(490,250,150,250,violet,2*kba);
+arrow(493,205,347,73,blue,6);
+arrow(363,62,514,198,violet,2);
+arrow(291,74,146,205,blue,2);
+arrow(127,192,273,60,violet,12);
+const p=t;
+dot(160+310*p,225,6,gold);
+ring(480-310*p,250,7,gold,2);
+mark(78,249,"A",ink);
+mark(562,249,"B",ink);
+mark(320,27,"C",ink);
+meter("顺环乘积",forward,1,"s⁻³",blue)
+meter("逆环乘积",reverse,1,"s⁻³",violet)

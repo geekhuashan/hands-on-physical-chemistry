@@ -1,0 +1,35 @@
+电流减半时哪段变长？
+推进阶跃时间
+金色括线是2√Dt，从1秒到4秒伸长一倍，指向平板的蓝箭头随Jₛ缩到一半。n取1，乘F后，单位面积上的电流j꜀也减半。深色板的面积A始终是1.00平方厘米，乘上它，总电流就从约0.172降到0.0861毫安。
+===画面===
+const seconds=1+3*t
+const factor=sqrt(seconds)
+const current=96485*sqrt(0.000000001/(pi*seconds))
+const face=175
+const front=face+165*factor
+const span=125/factor
+box(167,77,402,135,aqua,0.07)
+line(165,77,569,77,aqua,2)
+line(569,77,569,212,muted,2)
+line(165,212,569,212,muted,2)
+box(155,91,20,121,ink,0.88,2)
+line(155,91,101,123,ink,4)
+line(101,123,101,244,ink,4)
+line(101,244,155,212,ink,4)
+line(101,123,155,123,muted,1)
+line(101,183,155,151,muted,1)
+line(101,212,155,180,muted,1)
+line(128,108,128,228,muted,1)
+dash(front,85,front,212,gold,2)
+for(let i=0;i<3;i++){
+const y=112+34*i
+arrow(183+span,y,183,y,blue,4)
+}
+line(face,235,front,235,gold,2)
+line(face,228,face,242,gold,2)
+line(front,228,front,242,gold,2)
+mark(72,180,"A",ink)
+mark(201+span,112,"Jₛ",blue)
+mark((face+front)/2,263,"2ℓ",gold)
+meter("电流密度",current,2,"A/m²",blue)
+meter("总电流",0.1*current,current<1?4:3,"mA",gold)

@@ -1,0 +1,34 @@
+降到零层还剩多少能量？
+逐层往下降
+示意把ℏω画成台阶的一级。金点从v＝3逐级下移，每降一级，层数和以ℏω计的能量都减一。到v＝0时，最低一级离灰色零线还有半级。再做降低操作只得到零向量，台阶没有下一层。
+===画面===
+const v=3-min(3,floor(4*t))
+const unit=56
+const ground=250
+const x=140+110*v
+const y=ground-unit*(v+0.5)
+dash(81,ground,561,ground,muted,2)
+for(let j=0;j<4;j++){
+const sx=140+110*j
+const sy=ground-unit*(j+0.5)
+box(sx,sy,110,ground-sy,blue,0.11)
+line(sx,sy,sx+110,sy,blue,3)
+if(j>0){
+line(sx,sy,sx,sy+unit,blue,2,0.65)
+}
+}
+line(140,222,140,250,blue,2,0.65)
+line(580,54,580,110,muted,2)
+line(574,54,586,54,muted,2)
+line(574,110,586,110,muted,2)
+line(112,222,112,250,violet,2)
+line(107,222,117,222,violet,2)
+line(107,250,117,250,violet,2)
+line(x+8,y,x+102,y,gold,5)
+dot(x+55,y,8,gold)
+mark(62,250,"0",muted)
+mark(87,233,"½",violet)
+mark(605,82,"ℏω",ink)
+mark(503,31,"Eᵥ",ink)
+meter("层数",v,0,"",blue)
+meter("能量格数",v+0.5,1,"ℏω",gold)

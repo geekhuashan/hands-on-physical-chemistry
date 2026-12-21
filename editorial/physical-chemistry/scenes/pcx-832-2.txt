@@ -1,0 +1,37 @@
+各处的ψ怎么共用一只钟？
+转动同一相位
+假设是宽2纳米的无限深方阱，蓝线画归一化的φ，金箭头画三处的ψ。a从1转过四分之一圈时，三支箭头一起转向下方，长短仍由各自的φ决定。两端的φ是零，乘同一个a也还是零。
+===画面===
+const angle = pi*t/2
+const left = 75
+const width = 490
+const base = 127
+const hub = 209
+line(left,base,565,base,muted,1)
+line(left,base,left,48,ink,2)
+line(565,base,565,48,ink,2)
+dash(left,55,565,55,muted,1,0.55)
+for(let i=0;i<40;i++){
+const u = i/40
+const v = (i+1)/40
+line(left+width*u,base-72*sin(pi*u),left+width*v,base-72*sin(pi*v),blue,3)
+}
+for(let i=0;i<3;i++){
+const u = (i+1)/4
+const x = left+width*u
+const amp = sin(pi*u)
+const r = 57*amp
+dash(x,base-72*amp,x,hub,muted,1,0.65)
+dot(x,base-72*amp,4,blue)
+arc(x,hub,r,0,pi/2,faint,2)
+dash(x,hub,x+r,hub,muted,1)
+arrow(x,hub,x+r*cos(angle),hub+r*sin(angle),gold,3)
+dot(x,hub,4,ink)
+}
+dot(left,base,4,blue)
+dot(565,base,4,blue)
+mark(385,37,"φ",blue)
+mark(292,175,"a",gold)
+mark(587,128,"x",muted)
+meter("顺时针角",angle,2,"rad",gold)
+meter("中央实部",cos(angle),2,"nm⁻¹ᐟ²",blue)

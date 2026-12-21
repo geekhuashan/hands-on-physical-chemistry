@@ -1,0 +1,32 @@
+半温差翻倍为何约是四倍？
+增大半温差
+示意图把δ画成金色方形的边，虚线框住δ为10 K时的一份。滑到20 K，整块正好铺下四份。平均温度T̄仍是303 K，C也固定，所以δ²让近似熵增从1.09升到4.36。
+===画面===
+const delta=10+10*t
+const mean=303
+const side=10*delta
+const half=side/2
+const x=220
+const y=244
+box(x,y-side,half,half,gold,0.34)
+box(x+half,y-side,half,half,gold,0.48)
+box(x,y-half,half,half,gold,0.48)
+box(x+half,y-half,half,half,gold,0.34)
+frame(x,y-side,side,side,gold,3)
+line(x+half,y-side,x+half,y,ink,1)
+line(x,y-half,x+side,y-half,ink,1)
+dash(x,y-100,x+100,y-100,blue,2)
+dash(x+100,y-100,x+100,y,blue,2)
+dash(x,y-100,x,y,blue,2)
+dash(x,y,x+100,y,blue,2)
+line(x,258,x+side,258,muted,1)
+line(x,252,x,264,muted,2)
+line(x+side,252,x+side,264,muted,2)
+mark(x+half,277,"δ",ink)
+line(204,y,204,y-side,muted,1)
+line(198,y,210,y,muted,2)
+line(198,y-side,210,y-side,muted,2)
+mark(184,y-half,"δ",ink)
+mark(466,157,"δ²",ink)
+meter("半温差",delta,1,"K",blue)
+meter("近似熵增",1000*pow(delta/mean,2),2,"J/K",gold)

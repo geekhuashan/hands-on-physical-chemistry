@@ -1,0 +1,36 @@
+升温后，负指数怎么变？
+升高壁温
+左边青点是暂留在孔壁上的分子。示意图里，紫箭头的高度是固定的 Eₐ，右边蓝梯每一级高 RT。壁温从 350 K 升到 450 K，跨过同一高度所需的级数从约 17 降到 13。取负后，指数更接近零，k/A 就变大。
+===画面===
+const temp = 350+100*t
+const barrier = 50000
+const ratio = 8.314*temp/barrier
+const step = 184*ratio
+box(44,190,180,52,muted,0.18,5)
+frame(44,190,180,52,muted,2,0.8,5)
+line(44,190,224,190,ink,3)
+for(let i=0;i<6;i++){
+oval(60+29*i,203,9,4,muted,0.48)
+oval(73+29*i,223,9,4,muted,0.35)
+}
+oval(122,178,9,7,aqua)
+oval(151,179,8,6,aqua,0.8)
+oval(179,177,10,7,aqua,0.85)
+dash(251,242,577,242,muted,1,0.65)
+dash(251,58,577,58,violet,2,0.75)
+arrow(289,242,289,58,violet,3)
+mark(255,147,"Eₐ",violet)
+for(let i=0;i<18;i++){
+const y = 242-i*step
+if(y>=58){
+line(365,y,498,y,blue,2,0.76)
+line(365,y,365,max(58,y-step),blue,2,0.62)
+line(498,y,498,max(58,y-step),blue,2,0.62)
+}
+}
+line(512,242,512,242-step,gold,3)
+line(507,242,517,242,gold,2)
+line(507,242-step,517,242-step,gold,2)
+mark(549,242-step/2,"RT",ink)
+meter("负指数",-1/ratio,2,"",violet)
+meter("速率比前因",exp(-1/ratio),9,"",blue)

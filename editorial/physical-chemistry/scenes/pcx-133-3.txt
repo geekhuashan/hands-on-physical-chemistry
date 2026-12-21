@@ -1,0 +1,40 @@
+为什么加了一笔，结果还向下？
+逐笔入账
+金箭头先向上走174.8，记下式里的2倍产物熵。灰箭头向下扣4倍铁的表值，红箭头再向下扣3倍氧气的表值。光红箭头就向下走615.45，超过金箭头升起的高度，三笔相加落到−549.77。
+===画面===
+const y=105
+const scale=0.23
+const gain=2*87.4
+const iron=4*27.28
+const oxygen=3*205.15
+const first=y-scale*gain
+const second=first+scale*iron
+const end=second+scale*oxygen
+const u=clip(3*t)
+const v=clip(3*t-1)
+const w=clip(3*t-2)
+const x=lerp(112,506,clip(3*t/2))
+const current=gain*u-iron*v-oxygen*w
+dash(54,y,580,y,muted,1)
+mark(39,y,"0",muted)
+dash(112,first,301,first,muted,1)
+dash(301,second,506,second,muted,1)
+arrow(112,y,112,first,gold,3,0.28)
+arrow(301,first,301,second,muted,3,0.35)
+arrow(506,second,506,end,red,3,0.28)
+if(u>0){
+arrow(112,y,112,y-scale*gain*u,gold,5)
+}
+if(v>0){
+arrow(301,first,301,first+scale*iron*v,muted,5)
+}
+if(w>0){
+arrow(506,second,506,second+scale*oxygen*w,red,5)
+}
+const activeX=t<1/3?112:(t<2/3?301:506)
+dot(activeX,y-scale*current,5,ink)
+mark(112,38,"产物",ink)
+mark(301,122,"Fe",ink)
+mark(540,180,"O₂",red)
+meter("已计产物",gain*u,2,"J/(mol·K)",gold)
+meter("入账合计",current,2,"J/(mol·K)",blue)

@@ -1,0 +1,31 @@
+金圈推远后，外面还剩多少？
+向外推金圈
+金圈半径R从2.66a增到4.20a，紫环提示圈外仍有球壳。虽然公式中的括号变大，指数因子却降得更快，乘积所给的圈外概率由约10%降到约1%。用1减去圈外概率就是圈内概率。
+===画面===
+const u=2.66+1.54*t
+const x=2*u
+const outside=exp(-x)*(1+x+x*x/2)
+const cx=306
+const cy=150
+const scale=22
+const radius=u*scale
+oval(cx,cy,radius,radius,gold,0.09)
+for(let i=0;i<36;i++){
+const distance=(i+0.5)*5.55/36
+ring(cx,cy,distance*scale,blue,3.5,0.75*exp(-2*distance))
+}
+for(let i=0;i<10;i++){
+const shell=u+(5.55-u)*(i+1)/11
+ring(cx,cy,shell*scale,violet,1,0.34-0.02*i)
+}
+dash(cx,cy,cx+5.55*scale,cy,muted,1,0.55)
+ring(cx,cy,radius,gold,3)
+arrow(cx+9,cy,cx+radius,cy,gold,2)
+dot(cx,cy,6,gold)
+mark(cx+radius/2,cy-20,"R",ink)
+const edgeX=cx+5.42*scale
+line(cx+4.88*scale,cy-2.1*scale,edgeX+17,cy-77,violet,1.5)
+line(edgeX+17,cy-77,edgeX+39,cy-77,violet,1.5)
+mark(edgeX+79,cy-77,"1−P",violet)
+meter("金圈半径",u,2,"a",gold)
+meter("圈外概率",100*outside,2,"%",violet)

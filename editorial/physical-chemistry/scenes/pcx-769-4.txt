@@ -1,0 +1,32 @@
+没有聚合物，截距怎么读？
+沿直线往左推
+青线上的空心点对应两份有聚合物的样品。沿虚线把琥珀点从每升2克推到0，读数从14降到10微摩尔每克。左端的b来自直线延伸，纯溶剂处的c和R₀都为零，直接相除读不出这个值。
+===画面===
+const c=0.002*(1-t)
+const value=10+2000*c
+const x0=105
+const y0=245
+const x=x0+c*140000
+const y=y0-10*value
+const yb=y0-100
+arrow(x0,y0,574,y0,muted,2)
+arrow(x0,y0,x0,43,muted,2)
+dash(x0,yb,525,yb,faint,1)
+dash(385,y0,385,105,faint,1)
+dash(525,y0,525,85,faint,1)
+dash(x0,105,385,105,faint,1)
+dash(x0,85,525,85,faint,1)
+dash(x0,yb,385,105,aqua,3)
+line(385,105,525,85,aqua,3)
+dash(x,y,x,y0,muted,1)
+dash(x0,y,x,y,muted,1)
+ring(385,105,7,aqua,2)
+ring(525,85,7,aqua,2)
+ring(x0,yb,8,aqua,2)
+dot(x,y,5,gold)
+mark(73,54,"y",ink)
+mark(584,245,"c",ink)
+mark(76,yb,"b",aqua)
+mark(105,270,"0",muted)
+meter("外推浓度",c,4,"g/cm³",blue)
+meter("外推读数",value,1,"μmol/g",blue)

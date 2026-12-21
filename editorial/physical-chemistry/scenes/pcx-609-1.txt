@@ -1,0 +1,30 @@
+外圈更大，薄壳里会攒下乙吗？
+削薄球壳
+示意图里，蓝圈和金圈是同一薄壳的内外表面，箭头越长，单位面积流过的乙越多。金圈半径从3R缩到2R，浓度坡度从接触处的九分之一升到四分之一，正好补回面积的变化。进出总量相等，所以∇²c＝0。
+===画面===
+const inner = 1.5
+const outer = 3 - t
+const ri = 40 * inner
+const ro = 40 * outer
+const li = 72 / (inner * inner)
+const lo = 72 / (outer * outer)
+dot(320,150,ro,gold,0.14)
+dot(320,150,ri,blue,0.09)
+oval(320,150,ro,ro*0.29,gold,0.08)
+ring(320,150,ro,gold,2)
+ring(320,150,ri,blue,2)
+ring(320,150,40,muted,1)
+dot(320,150,5,ink)
+line(320,150,280,150,muted,1)
+mark(293,172,"R",ink)
+for(let i=0;i<8;i++){
+const a = (i+0.5)*pi/4
+const dx = cos(a)
+const dy = sin(a)
+arrow(320+(ro+lo)*dx,150+(ro+lo)*dy,320+ro*dx,150+ro*dy,gold,2)
+arrow(320+ri*dx,150+ri*dy,320+(ri-li)*dx,150+(ri-li)*dy,blue,2)
+}
+dash(320+ro,150,490,150,gold,1)
+mark(509,150,"r",gold)
+meter("外层半径",outer,2,"R",blue)
+meter("相对坡度",1/(outer*outer),3,"倍",gold)

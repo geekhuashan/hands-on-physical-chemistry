@@ -1,0 +1,80 @@
+电池中点少零点一毫伏，热容差多少？
+中点低0.1毫伏
+中点等于弦中点
+恒温槽|把电池浸在恒温槽中，随温度计扫过三档，把每档稳定后的开路电压落到右图。|E=E(T)
+切线转动|沿灰色弦线比较两段升幅，再看紫色切线随金点右移时，是否越走越陡。|E_{TT}=(E_{T,2}-E_{T,1})/10
+回到中档|金点回到中档，把斜率差除以十开尔文，再乘电子转移数、法拉第常数和当前温度。|\Delta_r C_p=nFTE_{TT}
+假设定压且各档达到开路平衡，低中点组在三百开尔文时的反应热容差约为每摩尔反应每开尔文一百一十六焦。
+恒温槽电池
+电动势曲线
+转动温控旋钮
+===画面===
+const sweep = ease(t,0,0.66), back = ease(t,0.68,0.94), u = sweep-0.5*back, temperature = 290+20*u, curvature = k===0 ? 0.1 : 0;
+const xNow = 380+208*u, yNow = 230-168*u+336*curvature*u*(1-u), slope = (-168+336*curvature*(1-2*u))/208;
+const tangentLeft = max(368,xNow-46), tangentRight = min(605,xNow+46), level = 211-77*u, angle = -2.35+3.1*u;
+const visited = 380+208*sweep, guides = 0.25+0.75*ease(t,0.25,0.43);
+box(0,0,640,300,faint);
+box(35,106,252,153,blue,0.09,15);
+box(43,142,236,109,aqua,0.15,8);
+line(43,142,279,142,aqua,2,0.65);
+frame(35,106,252,153,muted,2,0.82,15);
+line(45,113,277,113,ink,2,0.35);
+line(53,248,267,248,aqua,1,0.25);
+box(87,153,96,76,blue,0.72,11);
+frame(87,153,96,76,ink,1.5,0.8,11);
+box(98,163,74,56,muted,0.3,6);
+box(105,169,60,44,aqua,0.3,4);
+box(107,169,11,44,ink,0.8,2);
+box(152,169,11,44,violet,0.96,2);
+box(106,144,13,11,ink,0.8,2);
+box(151,144,13,11,violet,0.95,2);
+line(112,144,112,85,ink,2);
+line(112,85,105,85,ink,2);
+line(157,144,157,85,violet,2);
+line(157,85,167,85,violet,2);
+box(77,30,118,56,muted,0.22,9);
+frame(77,30,118,56,muted,2,1,9);
+box(91,39,90,34,faint,0.38,6);
+arc(136,75,27,3.68,5.75,muted,2);
+for(let i=0;i<5;i++){
+const a = 3.68+0.5175*i;
+line(136+22*cos(a),75+22*sin(a),136+27*cos(a),75+27*sin(a),ink,1,0.7);
+}
+line(136,72,136+23*cos(4.14+0.95*(230-yNow)/168),75+23*sin(4.14+0.95*(230-yNow)/168),gold,2);
+dot(136,71,3,gold);
+mark(198,59,"V",ink);
+box(227,119,15,99,ink,0.15,7);
+frame(227,119,15,99,ink,1.5,0.75,7);
+line(234.5,level,234.5,216,red,5);
+dot(234.5,219,9,red);
+for(let i=0;i<5;i++){
+line(245,134+19*i,253,134+19*i,muted,1.5);
+}
+ring(253,66,23,muted,2);
+dot(253,66,17,blue,0.45);
+line(253,66,253+16*cos(angle),66+16*sin(angle),gold,3);
+dot(253,66,3,gold);
+arrow(365,248,614,248,muted,1.6);
+arrow(365,248,365,32,muted,1.6);
+mark(607,268,"T",ink);
+mark(383,34,"E",ink);
+dash(380,230,588,62,muted,1.5,0.83);
+dash(484,247,484,142+84*curvature,faint,1.5,guides);
+for(let i=0;i<52;i++){
+const a = i/52, b = (i+1)/52;
+line(380+208*a,230-168*a+336*curvature*a*(1-a),380+208*b,230-168*b+336*curvature*b*(1-b),blue,2.5,0.33);
+const c = min(b,sweep);
+if(380+208*a<visited){
+line(380+208*a,230-168*a+336*curvature*a*(1-a),380+208*c,230-168*c+336*curvature*c*(1-c),aqua,3);
+}
+}
+dot(380,230,4,ink);
+dot(588,62,4,ink);
+ring(484,146,5,muted,1.5,guides);
+line(484,146,484,146+84*curvature,red,2,guides);
+dot(484,146+84*curvature,3,curvature>0 ? red : ink,guides);
+dash(xNow,yNow,xNow,247,gold,1,0.6);
+line(tangentLeft,yNow+slope*(tangentLeft-xNow),tangentRight,yNow+slope*(tangentRight-xNow),violet,2);
+dot(xNow,yNow,5,gold);
+meter("槽温",temperature,1,"K",blue);
+meter("热容差",2*96485*temperature*2*curvature/100000,0,"J/(mol·K)",blue);

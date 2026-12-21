@@ -1,0 +1,33 @@
+同样重，为什么冰顶更高？
+增加冻结份额
+示意中，筒里始终是91.7克。蓝色的水逐渐变成上方浅青色的冰。每克冰占的体积1/ρᵢ比水的1/ρw大。全冻后，两项用的是同一个m，金色括线量出的ΔV就是100减91.7，等于8.3立方厘米。
+===画面===
+const m=91.7
+const vw=m/1.000
+const vi=m/0.917
+const liquid=vw*(1-t)
+const frozen=vi*t
+const volume=liquid+frozen
+const base=248
+const seam=base-2*liquid
+const top=base-2*volume
+const old=base-2*vw
+box(206,seam,221,base-seam,blue,0.23)
+box(206,top,221,seam-top,aqua,0.27)
+line(204,38,204,248,muted,3)
+line(429,38,429,248,muted,3)
+line(204,248,429,248,muted,3)
+line(206,top,427,top,ink,3)
+if(t>0){
+line(206,seam,427,seam,aqua,2)
+line(238,top+0.15*(seam-top),270,top+0.35*(seam-top),aqua,2,0.65)
+line(270,top+0.35*(seam-top),258,top+0.58*(seam-top),aqua,2,0.65)
+line(362,top+0.28*(seam-top),389,top+0.49*(seam-top),aqua,2,0.65)
+}
+dash(157,old,467,old,muted,2)
+line(468,top,482,top,gold,2)
+line(468,old,482,old,gold,2)
+line(475,top,475,old,gold,3)
+mark(526,(top+old)/2,"ΔV",ink)
+meter("总体积",volume,1,"cm³",blue)
+meter("增量",volume-vw,1,"cm³",gold)

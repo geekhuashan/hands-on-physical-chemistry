@@ -1,0 +1,75 @@
+镀十八秒，拉手上铜占几成？
+铜 0.20 A
+铜 0.30 A
+拉手入槽|沿左侧电线看到浸在液里的拉手，青绿和琥珀粒子分别示意锌和铜向镀面靠近。|\mathrm{M}^{2+}+2e^-\to\mathrm{M}
+电荷折算|两种离子各收两个电子才留在镀面，每股电流除以两倍法拉第常数就得到沉积速率。|\dot n_i=I_i/(2F)
+读出铜比|右图横向读锌量，纵向读铜量，把同一亮点的铜量除以铜锌总量就得到铜的原子分数。|x_{\rm Cu}=\frac{n_{\rm Cu}}{n_{\rm Cu}+n_{\rm Zn}}
+假设只有恒流铜锌共沉积且镀层不溶解，十八秒后两档锌都约为9.33微摩尔，镀层厚度和粒子大小均作示意。
+镀液里的拉手
+铜锌沉积量
+延长通电时间
+===画面===
+const zc=2, faraday=96485, copper=k===0?0.20:0.30, zinc=0.10;
+const progress=min(t/0.94,1), seconds=18*progress;
+const nZn=zinc*seconds*1000000/(zc*faraday), nCu=copper*seconds*1000000/(zc*faraday);
+const axisX=388, axisY=246, scaleX=19, scaleY=6.5;
+const endX=axisX+scaleX*zinc*18*1000000/(zc*faraday), endY=axisY-scaleY*copper*18*1000000/(zc*faraday);
+const pointX=axisX+scaleX*nZn, pointY=axisY-scaleY*nCu;
+const cx=162, cy=197, baseRadius=65, layer=0.43*(nCu+nZn), coatRadius=baseRadius+0.5*layer;
+box(20,18,274,264,faint,0.07,16);
+box(348,18,272,264,faint,0.07,16);
+box(44,91,228,163,blue,0.13,12);
+box(44,107,228,142,aqua,0.04,10);
+line(45,91,271,91,aqua,2,0.72);
+line(47,95,269,95,blue,1,0.38);
+line(43,75,43,246,muted,3);
+arc(54,246,11,0.5*pi,pi,muted,3);
+line(54,257,262,257,muted,3);
+arc(262,246,11,0,0.5*pi,muted,3);
+line(273,75,273,246,muted,3);
+line(37,75,50,75,ink,2,0.7);
+line(266,75,279,75,ink,2,0.7);
+line(28,49,70,49,blue,5);
+line(70,49,70,214,blue,5);
+line(70,214,97,214,blue,5);
+dot(28,49,4,ink);
+for(let i=0;i<5;i++){
+const tickY=113+24*i;
+line(251,tickY,264,tickY,muted,1,0.55);
+}
+arc(cx,cy,baseRadius,pi,2*pi,muted,13);
+line(97,197,97,221,muted,13);
+line(227,197,227,221,muted,13);
+box(80,217,34,15,muted,1,5);
+box(210,217,34,15,muted,1,5);
+oval(96,224,5,3,faint);
+oval(228,224,5,3,faint);
+arc(cx,cy,baseRadius+4,pi,2*pi,ink,1.3,0.55);
+arc(cx,cy,coatRadius,pi,2*pi,gold,max(0.5,layer+5),0.9*min(1,progress*9));
+arc(cx,cy,baseRadius+0.86*layer+2,1.19*pi,1.66*pi,ink,1.5,min(0.72,progress*7));
+for(let i=0;i<24;i++){
+const angle=pi+0.14+(pi-0.28)*(i+0.5)/24;
+const ion=(i% (k===0?3:4))===0?aqua:gold;
+const phase=progress*3+i*0.381;
+const radial=baseRadius+layer+4+(1-(phase-floor(phase)))*24;
+dot(cx+radial*cos(angle),cy+radial*sin(angle),2.9,ion,0.86);
+dot(cx+(baseRadius+layer+3)*cos(angle),cy+(baseRadius+layer+3)*sin(angle),1.7,ion,min(1,progress*8));
+}
+for(let i=0;i<5;i++){
+const gridX=axisX+38*(i+1), gridY=axisY-39*(i+1);
+line(gridX,axisY,gridX,43,faint,1,0.55);
+line(axisX,gridY,590,gridY,faint,1,0.55);
+}
+arrow(axisX,axisY,600,axisY,muted,2);
+arrow(axisX,axisY,axisX,38,muted,2);
+mark(603,265,"nZn",ink);
+mark(367,43,"nCu",ink);
+dash(axisX,axisY,endX,endY,blue,2,0.58);
+ring(endX,endY,6,blue,2,0.85);
+line(axisX,axisY,pointX,pointY,violet,3);
+dash(pointX,pointY,pointX,axisY,aqua,1.5,0.8);
+dash(axisX,pointY,pointX,pointY,gold,1.5,0.8);
+dot(axisX,axisY,3,muted);
+dot(pointX,pointY,5,gold);
+meter("沉积锌",nZn,2,"μmol",aqua);
+meter("沉积铜",nCu,2,"μmol",gold);

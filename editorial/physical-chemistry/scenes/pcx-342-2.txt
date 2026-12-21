@@ -1,0 +1,35 @@
+两点靠近会读出什么？
+缩小温差
+金点固定在2 K，蓝点向它靠近。灰色横边是ΔT，蓝色竖边是Δln qᵣ。竖边除以横边，就是斜线的坡度。温差从0.300缩到0.015 K，读数更接近式中2 K处的导数。
+===画面===
+const step = lerp(0.3,0.015,t)
+const temp = 2 + step
+const base = log(1+3*exp(-20/2))
+const value = log(1+3*exp(-20/temp))
+const left = 84
+const bottom = 245
+const scaleX = 1040
+const scaleY = 295000
+const x0 = left + 0.1*scaleX
+const x1 = x0 + step*scaleX
+const y0 = bottom - base*scaleY
+const y1 = bottom - value*scaleY
+arrow(84,245,594,245,muted,2)
+arrow(84,245,84,33,muted,2)
+mark(43,38,"lnqᵣ",ink)
+mark(609,245,"T",ink)
+dash(x0,y0,x0,245,muted,1)
+dash(84,y0,x0,y0,muted,1)
+for(let i=0;i<48;i++){
+const a = 1.9 + 0.47*i/48
+const b = a + 0.47/48
+line(left+(a-1.9)*scaleX,bottom-scaleY*log(1+3*exp(-20/a)),left+(b-1.9)*scaleX,bottom-scaleY*log(1+3*exp(-20/b)),violet,3)
+}
+line(x0,y0,x1,y0,muted,2)
+line(x1,y0,x1,y1,blue,2)
+line(x0,y0,x1,y1,gold,3)
+dot(x0,y0,5,gold)
+dot(x1,y1,4,blue)
+mark(x0+step*scaleX/2,225,"ΔT",ink)
+meter("温差",step,3,"K",gold)
+meter("割线斜率",(value-base)/step,6,"K⁻¹",blue)

@@ -1,0 +1,26 @@
+两种珠子各占一半时怎么算？
+调成等份
+每颗珠子代表同样多的液体。拖动滑条，珠子按颜色左右分列，蓝珠数除以总珠数就是它的摩尔分数 xᵢ。总量取两摩尔，温度固定在300开尔文。拖到两色各半时，两项都是0.5乘ln(0.5)，加起来正好是一个ln(0.5)。
+===画面===
+const blueCount = 4 + round(16 * t)
+const x = blueCount / 40
+const other = 1 - x
+const ratio = x * log(x) + other * log(other)
+const g = 2 * 8.314 * 300 * ratio
+frame(38,48,564,196,muted,2,0.75,16)
+line(58,235,582,235,muted,1,0.35)
+for(let i=0;i<40;i++){
+const column = floor(i / 4)
+const row = i - 4 * column
+const isBlue = i < blueCount
+const color = isBlue ? blue : aqua
+const cx = 83 + 52 * column + (isBlue ? -8 : 8)
+const cy = 77 + 45 * row
+oval(cx + 2,cy + 11,13,5,ink,0.09)
+dot(cx,cy,15,color,0.90)
+ring(cx,cy,15,color,1.5)
+oval(cx - 4,cy - 5,5,3,faint,0.75)
+}
+mark(320,269,"xᵢ",ink)
+meter("蓝珠份额",x,3,"1",blue)
+meter("混合自由能",g,0,"J",gold)

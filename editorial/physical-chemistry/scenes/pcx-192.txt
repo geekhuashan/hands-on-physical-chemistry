@@ -1,0 +1,78 @@
+多加一点，油水浓度比会升多少？
+投料0.5 mmol
+投料1.4 mmol
+瓶中分层|沿滑条加料，每一格都等到平衡再读，油层里独自待着的分子浓度始终是水层的两倍。|c_M^o=P c_M^w
+油中成对|看油层右侧的青绿小对，单体浓度翻倍时二聚体浓度变为四倍，检测时每对要记两份。|c_D^o=K_d(c_M^o)^2
+比值上升|把油层的单体和成对份数加起来，再除以水层浓度，金点离蓝线越远，缔合抬高的比值越多。|D_{\rm app}=P+2K_dP^2c_M^w
+假设两层各一百毫升且始终处于稀溶液平衡，粒子为示意，水层每升一毫摩尔时表观分配比为四。
+油水小瓶
+表观分配比
+逐量加料
+===画面===
+const u=ease(t,0,0.92), dose=lerp(0.2,k===0?0.5:1.4,u);
+const water=(sqrt(9+80*dose)-3)/4, oil=2*water, pair=0.25*oil*oil, ratio=(oil+2*pair)/water;
+const left=74, right=250, mid=148, base=245, axis=381, scale=101, step=28;
+const px=axis+scale*water, py=base-step*ratio, initialX=axis+scale*0.5, initialY=base-step*3;
+box(0,0,640,300,faint);
+line(320,27,320,273,faint,1,0.45);
+box(69,70,186,188,blue,0.075,21);
+box(left,73,right-left,173,blue,0.14,16);
+box(left,78,right-left,70,gold,0.13,0);
+box(left,mid,right-left,96,blue,0.20,0);
+line(left,78,right,78,gold,2,0.62);
+line(left,mid,right,mid,aqua,2,0.72);
+line(left+7,mid+4,right-7,mid+4,blue,1,0.30);
+frame(68,64,188,194,muted,2,0.9,22);
+box(118,30,88,28,muted,0.24,6);
+frame(118,30,88,28,muted,2,0.9,6);
+line(123,62,201,62,muted,2,0.8);
+for(let i=0;i<8;i++){
+line(125+i*10,36,125+i*10,51,muted,1,0.40);
+}
+for(let i=0;i<9;i++){
+const sy=84+i*18;
+line(73,sy,73+(i===4?12:7),sy,muted,1,0.65);
+}
+line(85,92,85,137,ink,2,0.17);
+line(85,162,85,225,ink,2,0.17);
+line(168,89,168,135,faint,1,0.55);
+for(let i=0;i<8;i++){
+const col=i-4*floor(i/4), row=floor(i/4), phase=sin(12*pi*t+i*1.7);
+const sx=101+17*col, gx=180+18*col, sy=102+23*row, alpha=clip(2*oil-i), beta=clip(2*pair-i);
+dot(sx,sy+1.5*phase,4,blue,alpha);
+line(gx-3,sy+phase,gx+3,sy-phase,aqua,2,beta);
+dot(gx-4,sy+phase,3.5,aqua,beta);
+dot(gx+4,sy-phase,3.5,aqua,beta);
+}
+for(let i=0;i<4;i++){
+const wx=112+32*i, wy=202+7*cos(i*2)+2*sin(12*pi*t+i);
+dot(wx,wy,5,blue,clip(2*water-i));
+}
+const flow=0.62+0.26*sin(12*pi*t);
+arrow(143,171,143,136,blue,2,flow);
+arrow(158,136,158,171,blue,2,1.24-flow);
+for(let i=0;i<7;i++){
+const gy=base-i*step;
+line(axis,gy,593,gy,faint,1,0.62);
+}
+for(let i=0;i<4;i++){
+const gx=axis+0.5*(i+1)*scale;
+line(gx,base,gx,75,faint,1,0.58);
+}
+arrow(axis,base,602,base,muted,2,0.9);
+arrow(axis,base,axis,53,muted,2,0.9);
+mark(369,39,"D_app",ink);
+mark(607,264,"c",ink);
+line(axis,base-2*step,593,base-2*step,blue,2,0.82);
+line(axis,base-2*step,593,base-step*(2+2*(593-axis)/scale),aqua,2,0.42);
+dash(initialX,initialY,initialX,base,muted,1,0.55);
+ring(initialX,initialY,5,muted,2,0.9);
+line(initialX,initialY,px,py,aqua,4,0.9);
+dash(axis,py,px,py,gold,1,0.52);
+dash(px,base-2*step,px,base,muted,1,0.72);
+line(px,base-2*step,px,py,gold,2,0.86);
+dot(px,base-2*step,3,blue);
+ring(px,py,10,gold,1,0.45);
+dot(px,py,5,gold);
+meter("投料量",dose,2,"mmol",blue);
+meter("分配比",ratio,2,"",gold);

@@ -1,0 +1,30 @@
+全冻的冰越多，放热怎么算？
+增大全冻质量
+蓝色冰片是示意，厚度固定，铺开的面积随全冻的质量 m 增大。红箭头指向外面。每冻一克都约放出334焦耳，也就是 Lf。把 m 从10克拖到1000克，这个每克数照旧，总放热就从3.34千焦增到334千焦。
+===画面===
+const mass=10+990*t
+const heat=mass*334/1000
+const side=224*sqrt(mass/1000)
+const left=156
+const mid=150
+const top=mid-side/2
+const right=left+side
+const bottom=top+side
+const offset=0.24*side
+box(left,top,side,side,blue,0.18,0)
+box(left,bottom,side,12,blue,0.33,0)
+frame(left,top,side,side,blue,2,0.92,0)
+line(left,bottom+12,right,bottom+12,blue,2)
+line(left,bottom,left,bottom+12,blue,2)
+line(right,bottom,right,bottom+12,blue,2)
+line(left,top+offset,left+offset,top,blue,1.5,0.52)
+line(right-offset,bottom,right,bottom-offset,blue,1.5,0.52)
+line(left+offset,top+side*0.13,right-side*0.13,bottom-offset,aqua,2,0.56)
+line(left+side*0.13,top+offset,right-offset,bottom-side*0.13,aqua,2,0.56)
+arrow(right+16,mid-0.24*side,right+105,mid-0.30*side,red,2)
+arrow(right+21,mid,right+133,mid,red,2)
+arrow(right+16,mid+0.24*side,right+105,mid+0.30*side,red,2)
+mark(111,mid,"m",blue)
+mark(right+173,mid,"Q",red)
+meter("全冻质量",mass,0,"g",blue)
+meter("向外放热",heat,2,"kJ",red)

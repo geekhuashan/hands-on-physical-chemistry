@@ -1,0 +1,34 @@
+回补为什么要等存量？
+推进积累时间
+青绿小池装着z，蓝色入口对应v₃，金色出口对应v₅，出口流量随池中存量增加。这里假设x固定为1，沿用正文参数演示这条方程。经过4秒，z从2增至约3.26，v₅从0.50增至约0.82，流入改变后，回补便要等存量逐渐响应。
+===画面===
+const s=4*t;
+const zz=4-2*exp(-0.25*s);
+const out=0.25*zz;
+const level=230-40*zz;
+frame(205,60,220,180,muted,2,1,12);
+box(208,level,214,237-level,aqua,0.2,6);
+line(210,level,420,level,aqua,3);
+dash(210,150,420,150,muted,1);
+arrow(75,95,200,95,blue,4);
+line(100,95,100,120,blue,4);
+line(425,210,470,210,gold,3+3*out);
+arrow(470,210,560,210,gold,3+3*out);
+mark(119,57,"v₃",blue);
+mark(315,47,"z",aqua);
+mark(481,168,"v₅",gold);
+mark(566,254,"y",gold);
+for(let i=0;i<12;i++){
+const col=i-4*floor(i/4);
+const row=floor(i/4);
+const px=245+46*col+4*sin(2*pi*t+i);
+const py=level+18+(220-level-18)*row/3;
+ring(px,py,5,aqua,2);
+}
+for(let i=0;i<4;i++){
+const p=(t+i/4)-floor(t+i/4);
+dot(78+117*p,95,5,blue);
+dot(435+115*p,210,3+3*out,gold);
+}
+meter("中间浓度",zz,2,"毫摩尔每升",aqua);
+meter("回补速率",out,2,"毫摩尔每升每秒",gold);

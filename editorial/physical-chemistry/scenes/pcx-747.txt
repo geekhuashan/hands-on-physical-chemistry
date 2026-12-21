@@ -1,0 +1,82 @@
+油醋汁里两滴油挤近要花多少能量？
+B取原值
+B减半
+油滴靠近|拖动滑条让两颗油滴靠近，青蓝长链先伸进同一片水域，金色区域随重叠加深而扩大。|c=c_1+c_2
+多算哪项|同一块水域里，两边的链段也能成对相遇，从总平方扣掉各层原有的平方，只留下交叉项。|\Delta f_{\rm ex}=2Bk_BT c_1c_2
+读出代价|把每立方米多出的自由能乘以重叠体积，沿右图虚线读出当前代价，切换按钮看终点落在哪条曲线上。|U_{\rm rep}\approx\Delta f_{\rm ex}V_{\rm ov}
+假设两层的链段密度均匀且固定在每立方米约十的二十五次方，原值档终点的排斥约为二十倍热能，链层厚度为示意。
+裹链油滴
+排斥自由能
+推近两颗油滴
+===画面===
+const u=ease(t,0,0.93), R=60, core=43, depth=24*u, cy=147;
+const xl=157-R+depth/2, xr=157+R-depth/2, gap=2*R-depth;
+const vmax=24*24*(6*R-24), fraction=depth*depth*(6*R-depth)/vmax;
+const scale=k===0?20:10, energy=scale*fraction, active=k===0?aqua:violet;
+const gx=370, gy=249, span=216, sy=9.25, px=gx+span*u, py=gy-sy*energy;
+box(20,30,274,234,blue,0.07,24);
+frame(20,30,274,234,faint,1,0.65,24);
+line(320,35,320,265,faint,1,0.65);
+for(let i=0;i<7;i++){
+const wy=51+i*31;
+line(30,wy,284,wy,faint,1,0.26);
+}
+ring(97,cy,R,muted,1,0.42);
+ring(217,cy,R,muted,1,0.42);
+dot(xl,cy,R,blue,0.13);
+dot(xr,cy,R,aqua,0.13);
+ring(xl,cy,R,blue,1.5,0.7);
+ring(xr,cy,R,aqua,1.5,0.7);
+const half=sqrt(max(0,R*R-gap*gap/4));
+for(let i=0;i<32;i++){
+const v0=half*(i/16-1), v1=half*((i+1)/16-1), v=(v0+v1)/2;
+const w=2*sqrt(max(0,R*R-v*v))-gap;
+if(w>0.05 && half>0.05){
+box(157-w/2,cy+v0,w,v1-v0,gold,0.38);
+}
+}
+for(let i=0;i<18;i++){
+const a=2*pi*i/18, b=pi-a, bend=i%2===0?0.065:-0.065;
+const l0x=xl+core*cos(a), l0y=cy+core*sin(a), r0x=xr+core*cos(b), r0y=cy+core*sin(b);
+const l1x=xl+51*cos(a+bend), l1y=cy+51*sin(a+bend), r1x=xr+51*cos(b-bend), r1y=cy+51*sin(b-bend);
+const l2x=xl+58*cos(a-bend/2), l2y=cy+58*sin(a-bend/2), r2x=xr+58*cos(b+bend/2), r2y=cy+58*sin(b+bend/2);
+line(l0x,l0y,l1x,l1y,blue,2,0.88);
+line(l1x,l1y,l2x,l2y,blue,2,0.88);
+line(r0x,r0y,r1x,r1y,aqua,2,0.88);
+line(r1x,r1y,r2x,r2y,aqua,2,0.88);
+dot(l2x,l2y,1.65,blue);
+dot(r2x,r2y,1.65,aqua);
+}
+dot(xl,cy,core,gold,0.20);
+dot(xr,cy,core,gold,0.20);
+ring(xl,cy,core,gold,2,0.88);
+ring(xr,cy,core,gold,2,0.88);
+arc(xl,cy,33,3.6,4.75,ink,2,0.42);
+arc(xr,cy,33,3.6,4.75,ink,2,0.42);
+arrow(xl-29,230,xl+21,230,blue,2.5);
+arrow(xr+29,230,xr-21,230,aqua,2.5);
+for(let i=0;i<5;i++){
+const yy=gy-i*5*sy, xx=gx+i*span/4;
+line(gx,yy,602,yy,faint,1,0.55);
+line(xx,53,xx,gy,faint,1,0.4);
+}
+arrow(gx,gy,610,gy,muted,1.5);
+arrow(gx,gy,gx,42,muted,1.5);
+mark(356,44,"U",ink);
+mark(607,268,"δ",ink);
+for(let i=0;i<56;i++){
+const a=i/56, b=(i+1)/56, m=min(b,u);
+const fa=a*a*(360-24*a)/336, fb=b*b*(360-24*b)/336, fm=m*m*(360-24*m)/336;
+const ax=gx+span*a, bx=gx+span*b;
+line(ax,gy-20*sy*fa,bx,gy-20*sy*fb,aqua,1.5,k===0?0.52:0.26);
+line(ax,gy-10*sy*fa,bx,gy-10*sy*fb,violet,1.5,k===1?0.52:0.32);
+if(m>a){
+line(ax,gy-scale*sy*fa,gx+span*m,gy-scale*sy*fm,active,3);
+}
+}
+dash(px,gy,px,py,gold,1,0.72);
+dash(gx,py,px,py,gold,1,0.72);
+ring(px,py,8,gold,1,0.55);
+dot(px,py,4,gold);
+meter("重叠体积",100000*fraction,0,"nm³",blue);
+meter("排斥能",energy,2,"kBT",blue);

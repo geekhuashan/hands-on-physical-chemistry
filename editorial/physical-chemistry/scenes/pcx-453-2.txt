@@ -1,0 +1,33 @@
+一份过氧化氢交几个电子？
+推进氧化
+示意中，每有一颗青绿的H₂O₂在电极表面反应，上方溶液就多一颗灰色O₂和两颗红色H⁺，下方多两颗蓝色e⁻。推进到第三份，电极共收到六个电子。每份的两正两负相抵，反应前后总电荷相同。
+===画面===
+const n = 1 + floor(3*t)
+const front = 166 + 103*3*t
+box(42,52,551,126,aqua,0.08,13)
+frame(42,52,551,126,aqua,2,0.55,13)
+box(42,178,551,77,gold,0.25,8)
+line(43,178,592,178,gold,4)
+line(166,166,475,166,muted,1,0.45)
+dot(front,166,5,gold)
+mark(77,81,"O₂",muted)
+mark(77,119,"H⁺",red)
+mark(77,151,"H₂O₂",aqua)
+mark(77,229,"e⁻",blue)
+for(let i=0;i<4;i++){
+const x = 166 + 103*i
+if(i < n){
+arrow(x,143,x,93,muted,2,0.65)
+oval(x,77,13,8,muted,0.9)
+dot(x-17,118,7,red)
+dot(x+17,118,7,red)
+arrow(x-13,181,x-13,211,blue,2)
+arrow(x+13,181,x+13,211,blue,2)
+dot(x-13,229,7,blue)
+dot(x+13,229,7,blue)
+}else{
+oval(x,148,17,9,aqua,0.9)
+}
+}
+meter("已氧化份数",n,0,"个",aqua)
+meter("交出电子",2*n,0,"个",blue)

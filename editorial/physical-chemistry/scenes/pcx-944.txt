@@ -1,0 +1,70 @@
+同接十秒，晚关水会多接多少？
+十秒匀减
+末秒才关
+接住水流|水柱随流量减小而收细，杯中水面仍然上升。两只量杯都从每秒一百毫升开始接水。|Q_0=100\,\mathrm{mL/s},\quad \tau=10\,\mathrm{s}
+切成小口|金色窄条取段首流量作高度，乘一小段时间得到该口水量的估计，关水时略高于曲线。|\Delta V\approx Q(t)\Delta t
+累成一杯|已经流过的水累成青色面积，终点分别是五百和九百五十毫升，相同关停流量仍可留下不同总量。|V=\int_0^{10}Q(t)\,\mathrm{d}t
+假设初始流量为每秒一百毫升，量杯容量一升，水柱宽度仅作示意，匀减十秒的终点读数为五百毫升。
+龙头与量杯
+流量下的面积
+逐渐关小水流
+===画面===
+const u=ease(t,0,0.9), s=10*u, a=9*k, d=10-a, e=max(0,s-a), q=100*(1-e/d), v=100*(min(s,a)+e-e*e/(2*d));
+const gx=378, gy=238, gw=220, gh=166, px=gx+gw*u, py=gy-gh*q/100, wy=266-118*v/1000;
+box(35,42,26,83,muted,1,5);
+box(50,48,126,25,muted,1,7);
+box(150,59,26,34,muted,1,4);
+box(40,49,12,69,ink,0.18,3);
+line(67,53,149,53,ink,2,0.5);
+frame(147,83,32,11,ink,2,0.8,3);
+dot(91,42,8,ink);
+const angle=-0.65+1.3*(1-q/100);
+line(91-25*cos(angle),42-25*sin(angle),91+25*cos(angle),42+25*sin(angle),gold,7);
+dot(91,42,4,muted);
+frame(95,143,167,128,ink,3,0.85,6);
+line(96,143,84,134,ink,3,0.85);
+line(84,134,113,134,ink,3,0.85);
+box(100,wy,157,max(0.01,266-wy),aqua,0.38,2);
+line(101,wy,256,wy,aqua,3);
+dash(101,207,255,207,blue,1,0.4);
+for(let i=0;i<10;i++){
+const yy=266-11.8*(i+1);
+line(237,yy,253,yy,muted,1.5);
+}
+if(q>0.01){
+box(163-6*sqrt(q/100),95,12*sqrt(q/100),max(1,wy-95),blue,0.45,3);
+line(163,97,163,wy,ink,1,0.55);
+for(let i=0;i<6;i++){
+const phase=(u*8+i/6)-floor(u*8+i/6), dy=101+phase*max(1,wy-109);
+dot(163+2*sin(i*2+u*25),dy,1.5+sqrt(q/100),aqua,0.9);
+}
+}
+line(81,276,275,276,muted,3,0.7);
+for(let i=0;i<5;i++){
+const yy=gy-gh*i/4;
+dash(gx,yy,gx+gw,yy,faint,1,0.6);
+}
+dash(gx+gw,gy,gx+gw,gy-gh,faint,1,0.7);
+for(let i=0;i<60;i++){
+const z=i/60, zz=(i+1)/60, h=100*(1-max(0,10*z-a)/d), hh=100*(1-max(0,10*zz-a)/d), w=clip((u-z)*60);
+if(w>0){
+const meanHeight=gh*(h+(hh-h)*w/2)/100;
+box(gx+gw*z,gy-meanHeight,gw/60*w,meanHeight,aqua,0.30);
+}
+line(gx+gw*z,gy-gh*h/100,gx+gw*zz,gy-gh*hh/100,blue,3,0.95);
+}
+const step=0.025, left=max(0,u-step), qleft=100*(1-max(0,10*left-a)/d), bx=gx+gw*left, bw=max(0.2,gw*(u-left)), by=gy-gh*qleft/100;
+box(bx,by,bw,max(0.1,gy-by),gold,0.48);
+line(bx,by,px,by,gold,2);
+dash(px,py,px,gy,gold,1.5,0.8);
+dash(gx,py,px,py,gold,1,0.5);
+arrow(gx,gy,gx+gw+9,gy,muted,2);
+arrow(gx,gy,gx,gy-gh-12,muted,2);
+mark(610,258,"t",ink);
+mark(365,48,"Q",ink);
+dot(gx,gy-gh,4,ink,0.8);
+ring(gx+gw,gy,5,blue,2);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.45);
+meter("已接水量",v,0,"mL",aqua);
+meter("当前流量",q,1,"mL/s",gold);

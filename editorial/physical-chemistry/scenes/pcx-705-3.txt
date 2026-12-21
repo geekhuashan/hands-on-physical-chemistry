@@ -1,0 +1,29 @@
+为什么浓度越高，切线越平？
+移动切点
+按文末的假设，切线斜率为 1/√c。灰点从 c＝1 滑到 5，金色横边 dc 保持等长，青色竖边 dq 逐渐缩短。当 c＝4 时，竖边长度和斜率都降到起点的一半。
+===画面===
+const c = 1 + 4*t
+const q = 2*sqrt(c)
+const slope = 1/sqrt(c)
+const x = 130+100*(c-1)
+const y = 195-62*(q-2)
+const h = 40*62*slope/100
+arrow(70,258,597,258,muted,2)
+arrow(70,258,70,30,muted,2)
+mark(610,258,"c",muted)
+mark(70,16,"q",muted)
+dash(70,y,x,y,muted,1,0.5)
+dash(x,y,x,258,muted,1,0.5)
+for(let i=0;i<40;i++){
+const a = 1+i/10
+const b = a+0.1
+line(130+100*(a-1),195-62*(2*sqrt(a)-2),130+100*(b-1),195-62*(2*sqrt(b)-2),blue,3)
+}
+line(x-40,y+h,x+40,y-h,muted,2)
+line(x-40,y+h,x+40,y+h,gold,3)
+line(x+40,y+h,x+40,y-h,aqua,3)
+dot(x,y,5,muted)
+mark(x,y+h+21,"dc",gold)
+mark(x+64,y,"dq",aqua)
+meter("平衡浓度",c,2,"mg/m³",blue)
+meter("切线斜率",slope,2,"m³/g",aqua)

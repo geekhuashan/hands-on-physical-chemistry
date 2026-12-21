@@ -1,0 +1,72 @@
+水流翻倍，出口蓝色会深多少？
+30毫升每分
+60毫升每分
+追水片|看金色薄片从左端进入受光管，随滑条向右平推，走到出口所用时间由管容积除以流量得到。|\tau=V/q
+看褪色|右侧金点跟随同一薄片沿蓝色曲线下行，青色切线逐渐变平，表示剩得越少每分钟褪得越少。|\frac{dc}{dt}=-kc
+比出口|金点到达虚线出口时读剩余比例，慢流留下四分之一，快流留下一半，下面等深瓷碟呈现对应蓝色。|c_{\rm out}/c_0=e^{-kV/q}
+示意假设平推流、恒温且均匀受光，管容积120毫升，慢流停留4分钟，速率常数取每分钟ln(4)/4，碟中色深仅作示意。
+受光透明管
+水片浓度轨迹
+跟随水片前进
+===画面===
+const u=ease(t,0,0.9),q=k===0?30:60,tau=120/q,rate=log(4)/4,age=tau*u,remain=exp(-rate*age),out=exp(-rate*tau);
+const px=48+216*u,gx=374+226*age/4,gy=228-166*remain,ex=374+226*tau/4,ey=228-166*out;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(64,34,192,16,ink,0.92,7);
+box(76,50,168,5,gold,0.8,2);
+for(let i=0;i<7;i++){
+const lx=80+i*26;
+arrow(lx,61,lx,86,gold,2,0.48);
+}
+box(40,94,232,60,ink,0.12,10);
+for(let i=0;i<36;i++){
+const z=i/36,con=exp(-rate*tau*(z+1/72));
+box(48+216*z,102,6.2,44,blue,0.12+0.78*con);
+}
+line(38,98,274,98,ink,3,0.85);
+line(38,150,274,150,ink,3,0.85);
+line(38,94,38,154,muted,2);
+line(274,94,274,154,muted,2);
+for(let i=0;i<9;i++){
+const sx=48+i*27;
+line(sx,151,sx,157,muted,1);
+}
+dash(48,89,48,162,aqua,2,0.65);
+box(px-3,101,6,46,gold,0.75,2);
+line(px,90,px,158,gold,2);
+arrow(max(48,px-27),174,min(274,px+13),174,gold,3);
+line(274,124,284,124,muted,3);
+line(284,124,284,197,muted,3);
+line(278,130,278,197,muted,2);
+box(279,131,4,66,blue,0.2+0.65*out,2);
+oval(210,244,62,23,ink,0.92);
+oval(210,238,62,23,ink);
+oval(210,238,52,15,blue,0.16+0.76*out);
+arc(210,238,58,0,pi,muted,2,0.65);
+dot(281,205+10*(u-floor(u)),3,blue,0.2+0.7*out);
+line(281,214,264,232,blue,2,0.4);
+line(374,62,600,62,faint,1);
+line(374,145,600,145,faint,1);
+line(374,228,600,228,muted,2);
+arrow(374,238,374,43,muted,2);
+arrow(366,228,606,228,muted,2);
+mark(605,250,"t",ink);
+mark(365,35,"c/c₀",ink);
+for(let i=0;i<64;i++){
+const a=4*i/64,b=4*(i+1)/64,ya=228-166*exp(-rate*a),yb=228-166*exp(-rate*b);
+line(374+226*a/4,ya,374+226*b/4,yb,blue,2,0.45);
+if(b<=age){
+line(374+226*a/4,ya,374+226*b/4,yb,aqua,3);
+}
+}
+dash(ex,ey,ex,228,gold,1.5,0.7);
+dash(374,ey,ex,ey,gold,1.5,0.55);
+ring(ex,ey,6,gold,2,0.7);
+dash(gx,gy,gx,228,aqua,1,0.65);
+const left=min(17,gx-374),right=min(17,600-gx),slope=166*rate*remain*4/226;
+line(gx-left,gy-slope*left,gx+right,gy+slope*right,aqua,3);
+dot(374,62,4,ink);
+dot(gx,gy,6,gold);
+meter("受光时间",age,2,"min",gold);
+meter("剩余浓度",100*remain,1,"%",aqua);

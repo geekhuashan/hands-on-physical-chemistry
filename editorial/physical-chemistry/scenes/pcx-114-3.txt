@@ -1,0 +1,33 @@
+自由能下降，功为何取正？
+加大摩擦
+示意图里，紫色落差表示−ΔA，气体同样从一升到两升，这段始终约173焦耳。金段是负载拿到的Wₒ。摩擦耗散30焦耳后，右侧红段占去30焦耳，金段便只剩约143焦耳。
+===画面===
+const limit=0.100*8.314*300*log(2)
+const dissipation=30*t
+const work=limit-dissipation
+const topY=76
+const bottomY=236
+const split=bottomY-160*work/limit
+line(88,topY,270,topY,ink,4)
+line(244,topY,244,bottomY,muted,2)
+line(244,bottomY,588,bottomY,ink,4)
+box(107,51,90,24,blue,0.22,4)
+frame(107,51,90,24,ink,2,4)
+line(165,52,165,74,ink,4)
+line(165,63,210,63,ink,3)
+arrow(215,topY+4,215,bottomY-4,violet,4)
+mark(178,143,"−ΔA",violet)
+dash(251,topY,537,topY,muted,2)
+line(406,topY,406,bottomY,ink,2)
+ring(406,topY,12,ink,2)
+line(418,topY,418,split+31,ink,2)
+box(393,split+31,50,31,gold,0.30,4)
+frame(393,split+31,50,31,gold,2,4)
+arrow(488,bottomY-4,488,split+3,gold,4)
+mark(520,(bottomY+split)/2,"Wₒ",gold)
+if(t>0){
+line(543,topY,543,split,red,5)
+line(537,split,549,split,red,2)
+}
+meter("外功",work,1,"J",gold)
+meter("摩擦耗散",dissipation,1,"J",red)

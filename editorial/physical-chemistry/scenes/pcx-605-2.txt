@@ -1,0 +1,34 @@
+为什么靠近一格，扣得更多？
+推近离子
+底部两离子的中心间距就是R。间距从1.20缩到0.40纳米时，琥珀点到灰虚线的落差从1.20增至3.60电子伏。越靠近，吸力越强，走同样一小段，电场做功越多。
+===画面===
+const r=1.2-0.8*t
+const work=1.44/r
+const energy=3-work
+const x=110+390*r
+const y=146-34*energy
+arrow(110,198,110,29,muted,1.5)
+arrow(110,198,604,198,muted,1.5)
+dash(111,44,585,44,muted,1.5)
+line(111,146,585,146,aqua,2)
+for(let i=0;i<40;i++){
+const a=0.4+0.02*i
+const b=a+0.02
+line(110+390*a,146-34*(3-1.44/a),110+390*b,146-34*(3-1.44/b),blue,2.5)
+}
+line(x,44,x,y,red,2)
+line(x-5,44,x+5,44,red,2)
+dash(x,y,x,226,muted,1)
+dot(x,y,6,gold)
+line(110,257,x,257,muted,1.5)
+oval(110,244,16,16,blue,0.17)
+oval(x,244,16,16,aqua,0.22)
+ring(110,244,13,blue,2)
+ring(x,244,13,aqua,2)
+mark(110,244,"+",ink)
+mark(x,244,"−",ink)
+mark(83,35,"U",ink)
+mark(65,72,"ΔE∞",muted)
+mark(601,220,"R",ink)
+meter("离子间距",r,2,"nm",blue)
+meter("电场做功",work,2,"eV",red)

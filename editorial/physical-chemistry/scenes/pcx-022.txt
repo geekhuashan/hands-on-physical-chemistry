@@ -1,0 +1,79 @@
+少了三百五十帕，相当于几层楼？
+上行约三十米
+上行约十五米
+轿厢上行|轿厢和手机一起上行，右图金点向右下走，气压随着高度增加而逐渐降低。|p_2\le p_1
+薄层平衡|底面的青箭头向上，顶面青箭头与紫色重力箭头向下，两侧压力的差托住薄层重量。|dp=-\rho g\,dh
+压比换高|金点对应当前高度和气压，两处压强先取比，再取自然对数，最后乘以同一个高度尺度。|\Delta h=\frac{RT}{Mg}\ln\frac{p_1}{p_2}
+假设空气静止且等温于293开尔文，大堂气压101.30千帕。全程约29.6米，压降与力箭头均放大示意。
+电梯与空气柱
+高度与气压
+升高轿厢
+===画面===
+const scale=8.314*293/(0.029*9.81), topH=scale*log(101.30/100.95);
+const goal=topH*(k===0?1:0.5), travel=ease(t,0,0.96), height=goal*travel;
+const pressure=101.30*exp(-height/scale), drop=101.30-pressure, liftY=232-174*height/topH;
+const x0=378, y0=251, py=53, span=213, fall=165;
+const gx=x0+span*height/topH, gy=py+fall*drop/0.35;
+const endX=x0+span*goal/topH, endY=py+fall*(101.30-101.30*exp(-goal/scale))/0.35;
+line(320,27,320,273,faint,1,0.65);
+box(43,29,167,243,muted,0.13,9);
+box(62,37,128,227,blue,0.07,4);
+frame(43,29,167,243,muted,2,0.74,9);
+line(62,38,62,262,muted,2,0.74);
+line(190,38,190,262,muted,2,0.74);
+for(let i=0;i<11;i++){
+const yy=232-174*i/10;
+line(48,yy,59,yy,muted,1.5,0.8);
+line(193,yy,205,yy,muted,1.5,0.8);
+line(66,yy,186,yy,faint,1,0.54);
+}
+dash(68,232,185,232,aqua,1,0.64);
+dash(68,232-174*goal/topH,185,232-174*goal/topH,gold,1.5,0.66);
+line(76,39,76,262,blue,1.5,0.47);
+line(176,39,176,262,blue,1.5,0.47);
+dot(126,32,3,muted);
+line(126,35,126,liftY-22,ink,1.5,0.57);
+box(82,liftY-21,88,42,blue,0.89,5);
+box(88,liftY-16,76,30,blue,1,3);
+frame(82,liftY-21,88,42,ink,1.5,0.87,5);
+line(126,liftY-14,126,liftY+13,ink,1,0.47);
+line(87,liftY+15,165,liftY+15,ink,1.5,0.76);
+box(139,liftY-13,13,24,ink,0.94,3);
+box(141,liftY-10,9,17,blue,1,1);
+dot(145.5,liftY-2,2.4,gold);
+line(170,liftY,213,liftY,gold,1.5,0.8);
+box(217,31,62,237,blue,0.09,9);
+frame(217,31,62,237,muted,1.5,0.55,9);
+const focus=0.55+0.45*ease(t,0.26,0.43);
+box(222,liftY-7,52,14,blue,0.53*focus,3);
+line(222,liftY-7,274,liftY-7,blue,1.5,focus);
+line(222,liftY+7,274,liftY+7,blue,1.5,focus);
+arrow(234,liftY+38,234,liftY+10,aqua,2.5,focus);
+arrow(234,liftY-28,234,liftY-10,aqua,2.5,focus);
+arrow(260,liftY-5,260,liftY+5,violet,2.5,focus);
+for(let i=0;i<5;i++){
+const gridX=x0+i*span/4, gridY=py+i*fall/4;
+line(gridX,39,gridX,y0,faint,1,0.67);
+line(x0,gridY,604,gridY,faint,1,0.67);
+}
+arrow(x0,y0,607,y0,muted,1.5);
+arrow(x0,y0,x0,31,muted,1.5);
+mark(360,35,"p",ink);
+mark(608,269,"h",ink);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, c=min(b,height/topH), d=min(a,height/topH);
+const ya=py+fall*101.30*(1-exp(-a*topH/scale))/0.35, yb=py+fall*101.30*(1-exp(-b*topH/scale))/0.35;
+line(x0+span*a,ya,x0+span*b,yb,blue,2,0.48);
+if(c>d){
+const yc=py+fall*101.30*(1-exp(-c*topH/scale))/0.35;
+line(x0+span*d,ya,x0+span*c,yc,aqua,3,0.94);
+}
+}
+dash(endX,endY,endX,y0,muted,1,0.52);
+ring(endX,endY,5,blue,1.5,0.86);
+dash(x0,gy,gx,gy,gold,1.2,0.72);
+dash(gx,gy,gx,y0,gold,1.2,0.72);
+ring(x0,py,4,aqua,1.5,0.95);
+dot(gx,gy,5,gold);
+meter("升高",height,1,"m",blue);
+meter("气压",pressure,3,"kPa",gold);

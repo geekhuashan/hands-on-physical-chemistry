@@ -1,0 +1,30 @@
+一个锌原子留下几个电子？
+移出锌原子
+示意图里，金色锌原子离开蓝色锌片，进入汁液后标成Zn²⁺。同时，两颗青绿电子沿金属向左移。式里2e⁻前的2数的是两颗电子，Zn²⁺右上角的2+记的是同一个锌离子带的电荷。
+===画面===
+const released=t>=0.25?1:0
+const travel=ease(t,0.25,1)
+const zx=345+170*travel
+const zy=149-28*travel
+const ex=337-238*travel
+box(345,60,247,172,aqua,0.09,18)
+box(67,88,278,123,blue,0.15,10)
+frame(67,88,278,123,blue,2,1,10)
+for(let i=0;i<7;i++){
+const px=88+36*i
+dot(px,111,8,blue,0.72)
+dot(px,149,9,blue,0.82)
+dot(px,187,8,blue,0.72)
+}
+dash(358,149,528,119,muted,1,0.55)
+ring(329,149,14,muted,1,0.7*released)
+dot(zx-16*(1-released),zy,12,gold)
+mark(zx-16*(1-released),zy-34,released==1?"Zn²⁺":"Zn",ink)
+if(released==1){
+arrow(285,224,121,224,aqua,2)
+dot(ex,134,4,aqua)
+dot(ex,165,4,aqua)
+mark(ex,250,"e⁻",aqua)
+}
+meter("入液锌离子",released,0,"个",blue)
+meter("留下电子",2*released,0,"个",aqua)

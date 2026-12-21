@@ -1,0 +1,40 @@
+液气拉力往哪边拉？
+转动接触角
+蓝箭头沿水珠轮廓的切线拉，灰虚线上的红标记显示它沿叶面的投影。水侧金弧从70度增到110度，投影由朝左变为朝右。取向左为正，γSV与γSL之差由正变负。
+===画面===
+const theta = (70+40*t)*pi/180
+const c = cos(theta)
+const s = sin(theta)
+const x = 382
+const y = 224
+const r = 101
+const cx = x-r*s
+const cy = y+r*c
+const px = x-90*c
+const py = y-90*s
+const gLV = 0.050
+const gSL = 0.060
+const gSV = gSL+gLV*c
+box(76,y,488,15,faint,1,3)
+line(76,y,564,y,muted,2)
+line(cx-r*s,y,x,y,aqua,5,0.55)
+arc(cx,cy,r,3*pi/2-theta,3*pi/2+theta,aqua,4)
+dash(x,y-124,x,y,muted,1)
+dash(x-56,y-124,x+56,y-124,muted,1)
+dash(px,py,px,y-124,blue,1)
+arrow(x,y,x-1800*gSL,y,violet,4)
+arrow(x,y,x+1800*gSV,y,ink,4)
+arrow(x,y,px,py,blue,4)
+arc(x,y,45,pi,pi+theta,gold,3)
+if(abs(px-x)>5){
+arrow(x,y-124,px,y-124,red,3)
+}else{
+dot(px,y-124,3,red)
+}
+dot(x,y,4,ink)
+mark(262,257,"γSL",violet)
+mark(489,257,"γSV",ink)
+mark(px+48,py-3,"γLV",blue)
+mark(x-49,y-63,"θY",gold)
+meter("固气减固液",gLV*c,3,"N/m",red)
+meter("水侧角",theta*180/pi,0,"°",gold)

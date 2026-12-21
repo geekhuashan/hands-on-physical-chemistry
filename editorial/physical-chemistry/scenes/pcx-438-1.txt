@@ -1,0 +1,34 @@
+一摩尔的能量差怎么变成伏？
+调左杯活度
+温度取298.15开尔文。每个铜离子还原时接收两个电子，每摩尔铜离子对应的电荷量是zF。把摩尔化学势差除以这份电荷，就得到右侧的电势修正。活度等于一时，箭头缩为零。
+===画面===
+const q = (2*t-1)*log(2)
+const a = exp(q)
+const energy = 8.314*298.15*q
+const voltage = energy/(2*96485)
+const y = 150-74*q/log(2)
+box(60,61,251,179,blue,0.10,18)
+line(76,82,290,82,blue,2,0.48)
+box(293,60,121,180,gold,0.20,12)
+frame(293,60,121,180,ink,2,0.76,12)
+line(293,74,293,226,gold,4)
+for(let i=0;i<7;i++){
+dot(312,81+23*i,4,gold,0.74)
+dot(334,81+23*i,4,gold,0.68)
+}
+dot(193,150,15,blue,0.84)
+dash(212,150,278,150,blue,2,0.62)
+ring(293,150,10,gold,3)
+arrow(367,111,305,141,violet,3)
+arrow(367,189,305,159,violet,3)
+mark(177,116,"Cu²⁺",blue)
+mark(377,150,"2e⁻",violet)
+dash(435,150,595,150,muted,2,0.68)
+mark(565,173,"φ°",muted)
+if(abs(y-150)>5){
+arrow(503,150,503,y,q<0?red:gold,4)
+}
+dot(503,y,5,q<0?red:gold)
+mark(552,115,"Δφ",ink)
+meter("化学势差",energy/1000,2,"kJ/mol",blue)
+meter("电势修正",voltage*1000,2,"mV",gold)

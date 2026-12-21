@@ -1,0 +1,38 @@
+割线缩短后，哪里会变平？
+缩短并移动割线
+示意中，金线两端的横距是Δs。先把它缩短，金线就贴近切线。再往右移，右侧红箭头所示的倒数项降幅率变小，紫箭头所示的正比项增幅率恒定。两箭头等长时，斜率为零。
+===画面===
+const q = 0.72+0.72*ease(t,0.48,1)
+const h = 0.21-0.185*ease(t,0,0.48)
+const a = q-h
+const b = q+h
+const qa = (a+1/a)/2
+const qb = (b+1/b)/2
+const xa = 67+(a-0.44)*284
+const xb = 67+(b-0.44)*284
+const ya = 221-(qa-1)*330
+const yb = 221-(qb-1)*330
+const negative = 1/(a*b)
+line(67,246,464,246,muted,2)
+line(67,246,67,44,muted,2)
+dash(67,221,451,221,faint,1)
+dash(226.04,246,226.04,61,muted,1)
+mark(473,246,"s",ink)
+mark(44,49,"L",ink)
+for(let i=0;i<60;i++){
+const u = 0.44+1.34*i/60
+const v = u+1.34/60
+line(67+(u-0.44)*284,221-330*((u+1/u)/2-1),67+(v-0.44)*284,221-330*((v+1/v)/2-1),ink,2.5)
+}
+dash(xa,ya,xa,246,gold,1)
+dash(xb,yb,xb,246,gold,1)
+line(xa-20,ya-20*(yb-ya)/(xb-xa),xb+20,yb+20*(yb-ya)/(xb-xa),gold,3)
+dot(xa,ya,3.5,gold)
+dot(xb,yb,3.5,gold)
+dash(498,149,608,149,muted,1)
+arrow(522,149,522,149+48*negative,red,3)
+arrow(580,149,580,101,violet,3)
+mark(496,177,"−",red)
+mark(606,119,"+",violet)
+meter("方差间隔",2*h*(1.055e-34/(2*2e-26*1e13))*1e22,2,"10⁻²² m²",gold)
+meter("割线斜率",2e-26*1e26/2*(1-negative),2,"J/m²",gold)

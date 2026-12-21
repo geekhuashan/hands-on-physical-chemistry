@@ -1,0 +1,39 @@
+分子分母里的时间去哪了？
+拖长通电时间
+共同的宽度是通电时间，从15秒增到60秒。整块的高度是总电流，青色的高度是析氢电流。两块面积相除时，共同的宽度约掉，所以析氢电流效率等于两者的高度比，始终是40%。
+===画面===
+const seconds = lerp(15,60,t)
+const total = 2.00*seconds
+const hydrogen = 0.80*seconds
+const left = 135
+const width = 390*seconds/60
+const right = left+width
+const top = 62
+const bottom = 210
+const split = bottom-(bottom-top)*0.80/2.00
+box(left,top,width,split-top,violet,0.23)
+box(left,split,width,bottom-split,aqua,0.30)
+for(let i=1;i<12;i++){
+const x = left+i*390/12
+if(x<right){
+line(x,top,x,bottom,muted,1,0.32)
+}
+}
+frame(left,top,width,bottom-top,ink,2)
+line(left,split,right,split,ink,2)
+line(87,top,87,bottom,muted,2)
+line(81,top,93,top,muted,2)
+line(81,bottom,93,bottom,muted,2)
+line(right+19,split,right+19,bottom,aqua,2)
+line(right+14,split,right+24,split,aqua,2)
+line(right+14,bottom,right+24,bottom,aqua,2)
+dash(left,214,left,249,muted,1)
+dash(right,214,right,249,muted,1)
+arrow(left,243,right,243,gold,2)
+mark(64,136,"I",ink)
+mark(left+width/2,271,"t",ink)
+mark(left+width/2,(top+split)/2,"Fe",violet)
+mark(left+width/2,(split+bottom)/2,"H₂",aqua)
+mark(right+48,(split+bottom)/2,"Iₕ",aqua)
+meter("总电荷",total,1,"C",ink)
+meter("析氢电荷",hydrogen,1,"C",aqua)

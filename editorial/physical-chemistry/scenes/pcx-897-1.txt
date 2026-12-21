@@ -1,0 +1,28 @@
+珠子顺着轴滑，惯量会变吗？
+沿轴滑珠子
+示意中金珠沿灰色a轴的方向滑动，灰轴上青点的落脚处也跟着移。蓝段yᵢ始终是3厘米，紫段zᵢ始终是4厘米，所以金珠离轴一直是5厘米。质量也照旧，这颗珠子给Iₐ添上的量就没变。
+===画面===
+const foot = 150 + 245 * t
+const axisY = 172
+const cornerX = foot + 72
+const cornerY = axisY + 36
+const beadX = cornerX + 44
+const beadY = cornerY - 88
+arrow(48, axisY, 563, axisY, muted, 2)
+mark(580, 173, "a", muted)
+dash(254, 120, 525, 120, faint, 2)
+dash(150, axisY, 150, 223, faint, 1)
+dash(395, axisY, 395, 223, faint, 1)
+line(foot, axisY, beadX, beadY, gold, 2, 0.8)
+line(foot, axisY, cornerX, cornerY, blue, 5)
+line(cornerX, cornerY, beadX, beadY, violet, 5)
+line(cornerX - 12, cornerY - 6, cornerX - 6, cornerY - 18, ink, 1)
+line(cornerX - 6, cornerY - 18, cornerX + 6, cornerY - 12, ink, 1)
+dot(foot, axisY, 5, aqua)
+dot(beadX, beadY, 12, gold)
+dot(beadX - 3, beadY - 4, 3, ink, 0.25)
+mark(foot + 24, 220, "yᵢ", blue)
+mark(cornerX + 48, 178, "zᵢ", violet)
+mark(foot + 47, 111, "r", gold)
+meter("沿轴坐标", 10 * t, 1, "cm", blue)
+meter("离轴距离", sqrt(3 * 3 + 4 * 4), 1, "cm", gold)

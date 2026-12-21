@@ -1,0 +1,37 @@
+这圈干孔壁的能量怎么算？
+扩大干壁取样
+示意中，紫色边界圈住仍贴着空气的孔壁，右边把这圈壁沿轴剪开摊平。短边是固定的周长，长边随取样范围增大，两边相乘就是A。面积从0.010增到0.020平方米，每平方米的γₛᵥ照旧，Gᵢ就翻倍。
+===画面===
+const area=0.010+0.010*t
+const energy=0.045*area
+const length=110+110*t
+const edge=351+length
+const tubeEdge=99+0.7*length
+oval(99,156,23,54,faint)
+box(99,102,178,108,faint,0.65)
+oval(277,156,23,54,faint)
+box(99,102,tubeEdge-99,108,violet,0.22)
+line(99,102,277,102,muted,2)
+line(99,210,277,210,muted,2)
+arc(99,156,23,0,pi,muted,1,0.4)
+for(let i=0;i<24;i++){
+const a=2*pi*i/24
+const b=2*pi*(i+1)/24
+line(99+23*cos(a),156+54*sin(a),99+23*cos(b),156+54*sin(b),violet,2)
+line(tubeEdge+23*cos(a),156+54*sin(a),tubeEdge+23*cos(b),156+54*sin(b),violet,2)
+line(277+23*cos(a),156+54*sin(a),277+23*cos(b),156+54*sin(b),muted,1.5)
+}
+dash(99,102,tubeEdge,102,ink,2)
+arrow(306,156,338,156,muted,2)
+box(351,102,length,108,violet,0.22)
+frame(351,102,length,108,violet,2)
+dash(351,102,edge,102,ink,2)
+dash(351,210,edge,210,ink,2)
+line(351,226,edge,226,violet,2)
+line(351,220,351,232,violet,2)
+line(edge,220,edge,232,violet,2)
+mark(351+length/2,251,"ℓ",ink)
+mark(351+length/2,156,"A",ink)
+mark(351+length/2,75,"γₛᵥ",violet)
+meter("换壁面积",area,3,"m²",violet)
+meter("初态能量",energy,5,"J",blue)

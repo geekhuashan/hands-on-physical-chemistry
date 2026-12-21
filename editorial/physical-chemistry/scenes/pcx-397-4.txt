@@ -1,0 +1,35 @@
+电场为什么不能直接读高度？
+缩小探针间距
+金色割线连起10纳米处和外侧探针。间距从4缩到0.2纳米，红色电势落差随之缩小，落差除以间距逐渐接近青色切线所对应的电场。此处电场向外，大小约为同距离裸电场的74%。
+===画面===
+const d=lerp(4,0.2,t);
+const A=1.60e-19/(4*pi*7.08e-10);
+const p=A/1e-8*exp(-1)*1000;
+const b=A/((10+d)*1e-9)*exp(-(10+d)/10)*1000;
+const E=(p-b)*1e6/d;
+const E0=A/1e-16;
+const exact=E0*2*exp(-1);
+const x=330;
+const y=250-120*p;
+const X=330+30*d;
+const Y=250-120*b;
+dash(90,y,560,y,faint,1);
+arrow(75,250,580,250,muted,2);
+arrow(90,262,90,35,muted,2);
+for(let i=0;i<40;i++){
+const a=6+0.3*i;
+const c=6+0.3*(i+1);
+line(30+30*a,250-120*A/(a*1e-9)*exp(-a/10)*1000,30+30*c,250-120*A/(c*1e-9)*exp(-c/10)*1000,blue,3);
+}
+line(x-90,y-360*exact/1e6,x+135,y+540*exact/1e6,aqua,2);
+line(x,y,X,Y,gold,5);
+dash(x,y,X,y,muted,2);
+line(X,y,X,Y,red,3);
+dot(x,y,5,gold);
+dot(X,Y,5,gold);
+mark(604,250,"r",ink);
+mark(90,20,"ψ",ink);
+mark((x+X)/2,y-24,"Δr",muted);
+mark(X+35,(y+Y)/2-20,"Δψ",red);
+meter("割线电场",E,0,"伏每米",gold);
+meter("切线电场",exact,0,"伏每米",aqua);

@@ -1,0 +1,72 @@
+同一勺水为何更能淡化半锅汤？
+整锅1升
+半锅0.5升
+添清水|看蓝色勺水逐渐流进汤锅，半锅起始液面更低，两种状态都加入同样十毫升水。|c=\frac mV
+沿切线|右侧青线随加水向右下弯，金色点沿起点切线移动，用初始斜率估计浓度下降。|dc=-\frac m{V^2}dV
+比读数|看青色实点略高于金色估点，比较两侧浓度读数，半锅同一勺造成的下降更大。|\Delta c=-\frac{m\Delta V}{V(V+\Delta V)}
+假设清汤充分混匀且体积可加，每粒示意半克盐，整锅加十毫升后约为5.9406克每升，右图纵向放大浓度变化。
+汤锅与清水勺
+曲线与切线
+缓缓倒入清水
+===画面===
+const u=ease(t,0,0.9), v0=k===0?1:0.5, mass=6*v0, dv=0.01*u, conc=mass/(v0+dv), estimate=6-6*dv/v0;
+const level=252-140*(v0+dv), startLevel=252-140*v0, gx=390+210*u, gy=230-(conc-5.86)*1200, ty=230-(estimate-5.86)*1200;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+frame(56,94,200,164,ink,3,1,18);
+frame(30,124,26,42,muted,5,1,10);
+frame(256,124,26,42,muted,5,1,10);
+box(61,level,190,252-level,blue,0.3,8);
+oval(156,level,95,7,aqua,0.55);
+line(65,252,247,252,muted,3);
+dash(64,startLevel,248,startLevel,muted,1,0.7);
+for(let i=0;i<5;i++){
+const yy=112+35*i;
+line(234,yy,248,yy,muted,1.5);
+}
+for(let i=0;i<12;i++){
+if(i<12*v0){
+const col=i-4*floor(i/4), row=floor(i/4), depth=(row+0.6)/(3*v0+0.3), px=87+44*col+5*sin(2*pi*u+i), py=level+12+(240-level-12)*depth;
+dot(px,py,4.5,gold,0.95);
+ring(px,py,7,gold,1,0.2);
+}
+}
+const sx=150+20*u, sy=48+8*u;
+line(sx+24,sy-2,sx+104,sy-18,ink,6);
+oval(sx,sy,32,13,ink);
+oval(sx,sy-2,27,9,blue,0.85*(1-u));
+arc(sx,sy,32,0,pi,muted,2);
+if(u>0.001){
+if(u<0.999){
+line(sx-17,sy+10,139,level-4,aqua,3,0.65);
+for(let i=0;i<5;i++){
+const fall=(u*4+i/5)-floor(u*4+i/5);
+dot(lerp(sx-17,139,fall),lerp(sy+12,level-7,fall),2.5,aqua,0.85);
+}
+}
+}
+arc(139,level,12+10*u,0.1,pi-0.1,aqua,1.5,0.6);
+arrow(78,83,78,103,blue,2,0.8);
+line(366,250,606,250,muted,2);
+arrow(366,250,366,31,muted,2);
+arrow(590,250,610,250,muted,2);
+mark(605,270,"ΔV",ink);
+mark(366,21,"c",ink);
+dash(390,62,598,62,faint,1);
+dash(390,62,390,250,faint,1);
+for(let i=0;i<50;i++){
+const a=i/50, b=(i+1)/50, ca=mass/(v0+0.01*a), cb=mass/(v0+0.01*b);
+line(390+210*a,230-(ca-5.86)*1200,390+210*b,230-(cb-5.86)*1200,aqua,2,0.25);
+const aa=min(a,u), bb=min(b,u), cca=mass/(v0+0.01*aa), ccb=mass/(v0+0.01*bb);
+line(390+210*aa,230-(cca-5.86)*1200,390+210*bb,230-(ccb-5.86)*1200,aqua,3);
+}
+line(390,62,600,62+72/v0,gold,2,0.35);
+line(390,62,gx,ty,gold,2.5);
+dash(gx,gy,gx,250,muted,1,0.7);
+dash(366,gy,gx,gy,muted,1,0.7);
+line(gx,gy,gx,ty,red,4);
+dot(390,62,5,ink);
+ring(gx,ty,6,gold,2);
+dot(gx,gy,4,aqua);
+meter("实际浓度",conc,4,"g/L",aqua);
+meter("切线估计",estimate,4,"g/L",gold);

@@ -1,0 +1,73 @@
+同一格气压，逸度为何偏低？
+升至1兆帕
+升至0.1兆帕
+看活塞|两只气筒同步升压，蓝色理想活塞与青色真实活塞向左移动，留意同压时的错位。|V_m^{\mathrm{real}}=RT/p+B
+积面积|右侧横线表示恒定的负体积差，金色竖条随压力右移，扫过的阴影累积化学势差。|\mu-\mu^{\mathrm{id}}=\int_0^p B\,\mathrm{d}p=Bp
+折回压力|阴影越宽，化学势修正越负，将带符号的面积除以RT，取指数后乘以当前压强，得到低于当前压强的逸度。|f=p\exp(Bp/RT)
+假设同种纯气体在300开尔文保持单一气相，体积差恒为负120立方厘米每摩尔，1兆帕时逸度约0.953兆帕，活塞间距示意放大。
+同压双气筒
+体积差的累积
+缓缓压入活塞
+===画面===
+const u=ease(t,0,0.9), target=k===0?1:0.1, p=0.01+(target-0.01)*u;
+const RT=8.314*300, B=-0.00012, pressure=p*1000000, correction=B*pressure, fugacity=p*exp(correction/RT);
+const volume=RT/pressure, initialVolume=RT/10000, piston=112+140*volume/initialVolume, realPiston=piston-14;
+const gx=380, gy=88, endX=604, currentX=gx+224*p, by=190;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(42,61,piston-42,66,blue,0.12,5);
+box(42,173,realPiston-42,66,aqua,0.14,5);
+line(42,61,270,61,muted,3);
+line(42,127,270,127,muted,3);
+line(42,173,270,173,muted,3);
+line(42,239,270,239,muted,3);
+line(42,61,42,127,ink,4);
+line(42,173,42,239,ink,4);
+for(let i=0;i<9;i++){
+const tickX=66+i*24;
+line(tickX,61,tickX,67,muted,1);
+line(tickX,239,tickX,233,muted,1);
+}
+for(let i=0;i<12;i++){
+const column=i%4, row=floor(i/4), wiggle=2*sin(2*pi*(u*2+i/12));
+dot(52+(piston-64)*(column+0.5)/4,76+row*18+wiggle,3,blue,0.85);
+dot(52+(realPiston-64)*(column+0.5)/4,188+row*18+wiggle,3,aqua,0.85);
+}
+box(piston-4,63,8,62,blue,1,2);
+box(realPiston-4,175,8,62,aqua,1,2);
+line(piston+4,94,piston+26,94,ink,4);
+line(realPiston+4,206,realPiston+26,206,ink,4);
+line(piston+26,82,piston+26,106,ink,4);
+line(realPiston+26,194,realPiston+26,218,ink,4);
+dash(252,47,252,139,muted,1,0.6);
+dash(238,159,238,251,muted,1,0.6);
+arrow(271,145,244,145,gold,2);
+ring(72,39,14,muted,2);
+ring(72,151,14,muted,2);
+const angle=-2.4+2.8*p;
+line(72,39,72+10*cos(angle),39+10*sin(angle),gold,2);
+line(72,151,72+10*cos(angle),151+10*sin(angle),gold,2);
+line(72,53,72,61,muted,2);
+line(72,165,72,173,muted,2);
+box(gx,gy,max(0.1,currentX-gx),by-gy,gold,0.18);
+for(let i=0;i<5;i++){
+const gridX=gx+i*56;
+line(gridX,gy,gridX,242,faint,1,0.6);
+}
+arrow(366,gy,612,gy,muted,2);
+arrow(gx,246,gx,40,muted,2);
+line(gx,by,endX,by,aqua,3);
+dash(currentX,gy,currentX,238,gold,1,0.8);
+box(max(gx,currentX-2),gy,2,by-gy,gold,0.65);
+dot(currentX,by,5,gold);
+dot(gx,by,3,aqua);
+mark(609,67,"p",ink);
+mark(365,35,"ΔVₘ",ink);
+mark(363,190,"B",aqua);
+const mappedX=gx+224*fugacity;
+mark(mappedX,gy-12,"f",aqua);
+dot(currentX,gy,4,gold);
+arc(491,253,15,0.3,2.8,muted,2,0.7);
+arrow(506,257,500,266,muted,2,0.7);
+meter("压强",p,3,"MPa",blue);
+meter("化学势差",correction,1,"J/mol",gold);

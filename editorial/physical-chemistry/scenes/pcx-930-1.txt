@@ -1,0 +1,36 @@
+升能后，Y还占X的几成？
+增加试探能差
+金粒换位得到构型Y。下方方片与各自的框同色，面积分别表示两构型的平衡概率。相除时共同的归一化因子约掉。能差从零增到约一个kT时，紫片面积变为蓝片的约37%。
+===画面===
+const delta = 4.14 * t
+const ratio = exp(-delta * 1e-21 / (1.38e-23 * 300))
+const px = 1 / (1 + ratio)
+const py = ratio / (1 + ratio)
+const sx = 124 * sqrt(px)
+const sy = 124 * sqrt(py)
+frame(75,61,190,81,blue,2,1,12)
+frame(375,61,190,81,violet,2,1,12)
+mark(170,40,"X",blue)
+mark(470,40,"Y",violet)
+arrow(283,101,357,101,muted,2)
+mark(320,73,"ΔE",ink)
+for(let i=0;i<6;i++){
+const x = 107 + (i%3) * 32
+const y = 85 + floor(i/3) * 30
+oval(x,y,11,9,blue,0.23)
+oval(x+300,y,11,9,violet,0.23)
+}
+ring(208,112,10,gold,2,0.55)
+dot(208,112,9,gold)
+ring(508,112,10,muted,1,0.6)
+dot(540,86,9,gold)
+line(170,142,170,158,blue,1)
+line(470,142,470,158,violet,1)
+box(170-sx/2,162,sx,sx,blue,0.27)
+frame(170-sx/2,162,sx,sx,blue,2)
+box(470-sy/2,162,sy,sy,violet,0.27)
+frame(470-sy/2,162,sy,sy,violet,2)
+mark(94,212,"πₓ",blue)
+mark(546,212,"πᵧ",violet)
+meter("能差",delta,2,"×10⁻²¹ J",gold)
+meter("概率比",ratio*100,0,"%",violet)

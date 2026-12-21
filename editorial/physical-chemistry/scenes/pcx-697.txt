@@ -1,0 +1,74 @@
+同样拉薄，哪张皂膜牵水更有力？
+20毫牛/米
+40毫牛/米
+拉开膜|看左侧线框右边缓缓外移，金色小块随之摊开，青色圆点总数保持不变。|\Gamma A=N
+分子变稀|金色小块变宽时圆点间距增大，右侧亮点沿直线上行，表示张力随拉伸升高。|d\gamma=E\,d\ln A
+牵引增强|看右侧亮点停在终点，将面积比取自然对数再乘所选弹性，读出单面张力增量。|\Delta\gamma=E\ln(1.05)
+假设快速拉伸且单面分子守恒，面积从1.00到1.05平方厘米，弹性恒定时两档单面张力分别增加约0.98和1.95毫牛每米，圆点仅示意。
+平放的皂膜
+面积与张力
+轻轻拉开线框
+===画面===
+const u=ease(t,0,0.88), E=k===0?20:40, ratio=1+0.05*u, strain=log(ratio), gain=E*strain;
+const edge=43+217*ratio, patchW=90*ratio, patchX=164, patchY=75, patchH=150;
+const gx=378, gy=248, gw=218, gh=194, xmax=0.055, ymax=2.2;
+const px=gx+gw*strain/xmax, py=gy-gh*gain/ymax, endX=gx+gw*log(1.05)/xmax;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(43,50,edge-43,200,blue,0.09,6);
+for(let i=0;i<6;i++){
+const yy=66+i*32;
+line(47,yy,edge-5,yy+5*sin(i+u*2),violet,2,0.18);
+}
+frame(43,50,217,200,muted,1,0.38,6);
+dash(254,65,254,235,muted,1,0.6);
+box(patchX,patchY,patchW,patchH,aqua,0.11,4);
+frame(patchX,patchY,90,patchH,muted,1,0.55,4);
+frame(patchX,patchY,patchW,patchH,gold,2,1,4);
+for(let i=0;i<12;i++){
+const col=i-4*floor(i/4), row=floor(i/4), dx=patchX+(col+0.5)*patchW/4, dy=patchY+(row+0.5)*patchH/3;
+dot(dx,dy,4,aqua,0.95);
+ring(dx,dy,7,aqua,1,0.14);
+}
+for(let i=0;i<3;i++){
+const yy=102+i*48, travel=18*u*(E/20);
+dash(76,yy,145,yy,muted,1,0.35);
+arrow(99,yy,121+travel,yy,aqua,2,0.25+0.65*u);
+dot(90+travel,yy,3.5,ink,0.7);
+}
+line(43,50,edge,50,ink,4);
+line(43,250,edge,250,ink,4);
+line(43,50,43,250,ink,4);
+line(edge,50,edge,250,gold,5);
+line(edge-8,42,edge+8,42,muted,3);
+line(edge-8,258,edge+8,258,muted,3);
+arrow(230,33,277,33,gold,2,0.85);
+for(let i=0;i<5;i++){
+const xx=174+i*20;
+line(xx,242,xx,248,muted,1,0.7);
+}
+for(let i=0;i<5;i++){
+const yy=gy-i*gh/4;
+line(gx,yy,gx+gw,yy,faint,1,0.4);
+}
+for(let i=0;i<5;i++){
+const xx=gx+i*gw/4;
+line(xx,gy,xx,gy-gh,faint,1,0.4);
+}
+arrow(gx,gy,gx+gw+7,gy,muted,2);
+arrow(gx,gy,gx,gy-gh-10,muted,2);
+mark(493,274,"ln(A/A₀)",ink);
+mark(365,33,"Δγ",ink);
+line(gx,gy,endX,gy-gh*20*log(1.05)/ymax,blue,2,k===0?0.45:0.2);
+line(gx,gy,endX,gy-gh*40*log(1.05)/ymax,violet,2,k===1?0.45:0.2);
+for(let i=0;i<40;i++){
+const s0=strain*i/40, s1=strain*(i+1)/40;
+line(gx+gw*s0/xmax,gy-gh*E*s0/ymax,gx+gw*s1/xmax,gy-gh*E*s1/ymax,gold,3);
+}
+dash(px,py,px,gy,gold,1,0.7);
+dash(gx,py,px,py,gold,1,0.7);
+dot(gx,gy,4,ink,0.8);
+ring(px,py,8,gold,2,0.6);
+dot(px,py,4.5,gold);
+meter("面积",ratio,2,"cm²",aqua);
+meter("增张力",gain,2,"mN/m",gold);

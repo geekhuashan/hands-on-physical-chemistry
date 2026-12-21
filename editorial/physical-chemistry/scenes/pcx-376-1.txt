@@ -1,0 +1,31 @@
+看了这么久，平均跳几步？
+拉长观察时间
+示意图把等待时间排成等宽格，每格的蓝色宽度就是τ，金线从起点量到现在，长度就是式子里的t。平均每格算一步，所以用总时长除以格宽。看到18皮秒时，沿尺数过12格，N就是12。
+===画面===
+const tau=1.5
+const time=6+24*t
+const steps=time/tau
+const now=60+26*steps
+line(60,197,580,197,muted,2)
+for(let i=0;i<20;i++){
+const x=60+26*i
+const fill=clip(steps-i)
+line(x,187,x,208,muted,1)
+if(fill>0){
+box(x+1,156,24*fill,30,blue,0.18,2)
+}
+dot(x+13,171,2,blue,0.5)
+}
+line(580,187,580,208,muted,1)
+line(60,97,now,97,gold,3)
+line(60,91,60,103,gold,2)
+line(now,91,now,103,gold,2)
+dash(now,108,now,151,gold,2)
+dot(now,197,5,gold)
+line(60,229,86,229,blue,2)
+line(60,222,60,236,blue,2)
+line(86,222,86,236,blue,2)
+mark(73,260,"τ",blue)
+mark((60+now)/2,65,"t",gold)
+meter("观察时间",time,1,"ps",gold)
+meter("平均步数",steps,1,"",blue)

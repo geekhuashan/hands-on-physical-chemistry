@@ -1,0 +1,71 @@
+哪道笔迹拖得久却放光更少？
+发光速率原值
+发光速率减半
+笔迹余光|脉冲结束后青绿笔迹渐暗，下方亮点随激发态减少，右侧曲线同步下落。|c_*(t)=c_*(0)e^{-(k_f+k_{nr})t}
+两路退场|青绿箭头表示放光，紫色箭头表示无辐射，两路速率相加决定曲线何时降到约三成七。|\tau=\frac{1}{k_f+k_{nr}}
+数回光子|用发光速率除以总速率，乘百得到整次闪光的平均光子数，再对照逐渐趋稳的累计读数。|\Phi_f=\frac{k_f}{k_f+k_{nr}}
+假设每吸收一个光子就建立一个激发态，亮点示意百次激发的平均剩余量，发光速率减半后寿命约为六点七纳秒。
+荧光笔迹
+激发态衰减
+推进关灯后计时
+===画面===
+const ns=40*ease(t,0,0.94),rateF=k===0?0.1:0.05,rateNR=0.1,totalRate=rateF+rateNR,tau=1/totalRate;
+const remaining=exp(-totalRate*ns),population=100*remaining,photons=100*(rateF/totalRate)*(1-remaining);
+const x0=371,x1=603,y0=247,height=190,scale=(x1-x0)/40,px=x0+scale*ns,py=y0-height*remaining;
+const tx=x0+scale*tau,ty=y0-height*exp(-1),otherRate=k===0?0.15:0.2;
+box(39,34,235,85,ink,0.14,8);
+box(35,29,235,85,ink,0.88,8);
+line(52,49,249,49,muted,1,0.34);
+line(52,96,249,96,muted,1,0.34);
+box(54,65,191,15,aqua,0.24*(rateF/0.1)*remaining,7);
+box(51,61,197,23,aqua,0.34*(rateF/0.1)*remaining,10);
+box(54,66,191,11,aqua,0.61*(rateF/0.1)*remaining,5);
+ring(107,72,20,blue,2,0.78);
+line(93,87,60,133,blue,1.5,0.64);
+line(122,87,184,133,blue,1.5,0.64);
+box(44,133,156,134,blue,0.09,12);
+frame(44,133,156,134,blue,1.5,0.7,12);
+for(let i=0;i<100;i++){
+const row=floor(i/10),col=i-10*row,order=37*i-100*floor(37*i/100);
+const sx=65+12.5*col,sy=148+11.4*row,active=clip(population-order);
+ring(sx,sy,2.9,muted,0.8,0.47);
+dot(sx,sy,2.7,gold,active);
+}
+line(200,154,200,178,aqua,k===0?5:2.5,0.84);
+line(200,221,200,245,violet,5,0.84);
+arrow(205,166,268,166,aqua,2,0.18+0.75*(rateF/0.1)*remaining);
+arrow(205,233,268,233,violet,2,0.18+0.75*remaining);
+const rayPhase=ns/2.4-floor(ns/2.4),rayX=212+49*rayPhase,rayAlpha=(rateF/0.1)*remaining*sin(pi*rayPhase);
+line(rayX-5,166,rayX+5,166,aqua,2,rayAlpha);
+line(rayX,161,rayX,171,aqua,2,rayAlpha);
+const heatX=212+49*rayPhase,heatAlpha=remaining*sin(pi*rayPhase);
+arc(heatX,233,5,-1,1,violet,1.5,heatAlpha);
+arc(heatX,233,9,-0.8,0.8,violet,1.5,heatAlpha);
+for(let j=0;j<5;j++){
+const gy=y0-height*j/4,gx=x0+(x1-x0)*j/4;
+line(x0,gy,x1,gy,faint,1,0.46);
+line(gx,y0-height,gx,y0,faint,1,0.46);
+}
+arrow(x0,y0,612,y0,muted,1.5,0.85);
+arrow(x0,y0,x0,36,muted,1.5,0.85);
+mark(354,48,"c*",ink);
+mark(597,267,"t (ns)",ink);
+dash(x0,ty,tx,ty,muted,1,0.66);
+dash(tx,ty,tx,y0,muted,1,0.66);
+mark(tx,266,"τ",muted);
+for(let j=0;j<72;j++){
+const a=40*j/72,b=40*(j+1)/72,end=min(b,ns);
+const ax=x0+scale*a,bx=x0+scale*b,ay=y0-height*exp(-totalRate*a),by=y0-height*exp(-totalRate*b);
+line(ax,y0-height*exp(-otherRate*a),bx,y0-height*exp(-otherRate*b),muted,1.4,0.46);
+line(ax,ay,bx,by,blue,1.7,0.51);
+if(ns>a){
+line(ax,ay,x0+scale*end,y0-height*exp(-totalRate*end),blue,3,1);
+}
+}
+ring(tx,ty,5,ink,1.4,0.82);
+dash(px,py,px,y0,gold,1,0.48);
+const tangentStart=max(0,ns-1.6),tangentEnd=min(40,ns+1.6),slope=height*totalRate*remaining;
+line(x0+scale*tangentStart,py+slope*(tangentStart-ns),x0+scale*tangentEnd,py+slope*(tangentEnd-ns),gold,2,0.8);
+dot(px,py,4,gold);
+meter("剩余激发",population,1,"个",blue);
+meter("累计光子",photons,1,"个",aqua);

@@ -1,0 +1,29 @@
+一百秒后还差多少？
+推进算例时间
+紫色虚线在7帕秒，起步时金点低5帕秒。拖到100秒，红线所示的剩余差距缩为5e⁻¹，约1.84帕秒。从紫线往下扣掉这一截，就读到5.16帕秒。再过100秒，缩小的是此刻剩下的红线。
+===画面===
+const seconds=200*t
+const gap=5*exp(-0.01*seconds)
+const viscosity=7-gap
+const x=100+2.2*seconds
+const y=76+30*gap
+arrow(78,247,587,247,muted,2)
+arrow(78,247,78,42,muted,2)
+dash(78,76,558,76,violet,2)
+dash(320,76,320,247,faint,2)
+for(let i=0;i<40;i++){
+const start=5*i
+const end=start+5
+line(100+2.2*start,76+150*exp(-0.01*start),100+2.2*end,76+150*exp(-0.01*end),blue,3)
+}
+dash(78,y,x,y,faint,2)
+dash(x,y,x,247,muted,1)
+line(x,76,x,y,red,4)
+dot(x,y,7,gold)
+mark(49,49,"η",muted)
+mark(598,266,"t",muted)
+mark(53,76,"7",violet)
+mark(320,268,"100",muted)
+mark(540,268,"200",muted)
+meter("搅拌时间",seconds,0,"s",blue)
+meter("黏度",viscosity,2,"Pa·s",gold)

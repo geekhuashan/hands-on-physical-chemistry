@@ -1,0 +1,41 @@
+薄片加起来为什么是对数？
+把薄片切细
+横轴用相对色差u，从右向左由1减到0.50。青片的宽是每段减少的色差比例，高是片首的1/u，相乘就得该段的相对降幅。切细后红角缩小，青片总面积趋近曲线下的面积ln 2，也就是求D时的分子。
+===画面===
+const span = log(2)
+const step = span/(3+21*t)
+const count = floor(span/step)
+const last = span-count*step
+const area = count*(1-exp(-step))+1-exp(-last)
+const left = 107
+const base = 248
+const width = 453
+const height = 92
+arrow(72,base,607,base,muted,2)
+arrow(72,base,72,39,muted,2)
+dash(left,base-height*2,left,base,muted,1)
+dash(left+width,base-height,left+width,base,muted,1)
+for(let i=0;i<90;i++){
+const u = 0.5+0.5*(i+0.5)/90
+const x = left+2*width*(u-0.5)
+line(x,base,x,base-height/u,red,5.1,0.42)
+}
+for(let i=0;i<24;i++){
+const hi = exp(-i*step)
+const lo = max(0.5,exp(-(i+1)*step))
+if(hi>lo){
+box(left+2*width*(lo-0.5),base-height/hi,2*width*(hi-lo),height/hi,aqua)
+line(left+2*width*(lo-0.5),base-height/hi,left+2*width*(lo-0.5),base,ink,1,0.34)
+}
+}
+for(let i=0;i<40;i++){
+const u = 0.5+0.5*i/40
+const v = u+0.5/40
+line(left+2*width*(u-0.5),base-height/u,left+2*width*(v-0.5),base-height/v,blue,2)
+}
+mark(47,39,"1/u",ink)
+mark(107,272,"½",ink)
+mark(560,272,"1",ink)
+mark(605,220,"u",ink)
+meter("青片总面积",area,3,"",aqua)
+meter("红角总面积",span-area,3,"",red)

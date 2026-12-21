@@ -1,0 +1,80 @@
+同加一勺水，哪杯糖浆放热更多？
+初始水糖比10
+初始水糖比20
+沿壁添水|青色水流沿杯壁汇入糖浆，液面随之抬高，糖量固定使水糖比向右增加。|r=n_w/n_s
+沿坡推算|右图金点沿焓曲线右移，短切线显示加一点水时每摩尔糖的焓降得有多快。|dr=dn_w/n_s
+算出热量|竖向金线量出起点到当前的焓降，乘糖的摩尔数得到负值，表示糖浆向水浴放热。|Q_p=n_s[L(r_2)-L(r_1)]
+示意中假设恒温恒压且忽略搅拌功，两杯各含零点一摩尔糖，同加约九克水，初始水糖比为十时读到负三十焦耳，表示放热。
+水浴里的糖浆
+溶解焓曲线
+沿杯壁加水
+===画面===
+const u=ease(t,0,0.92), added=0.50*u, r0=10+10*k, r=r0+added/0.10;
+const a=r-10, b=r-15, c=r-20, L=a<=5?1000-80*a+4*a*a:b<=5?700-40*b+2*b*b:550-20*c+2*c*c;
+const L0=k===0?1000:550, Q=0.10*(L-L0), slope=a<=5?-80+8*a:b<=5?-40+4*b:-20+4*c;
+const X0=388+13*r0-130, X=388+13*a, Y0=232-(L0-450)*0.29, Y=232-(L-450)*0.29;
+const water=169-39*k-39*added, start=169-39*k, flow=sin(pi*u), heat=(-slope/80)*flow;
+box(26,163,259,99,blue,0.12,15);
+oval(155,246,105,10,blue,0.13);
+line(31,164,280,164,blue,2,0.6);
+frame(26,146,259,116,blue,2,0.7,15);
+box(78,78,156,157,ink,0.035,13);
+box(83,water,146,230-water,gold,0.28,8);
+oval(156,water,72,6,gold,0.49);
+oval(154,229,68,5,gold,0.26);
+dash(83,start,229,start,ink,1,0.38);
+for(let i=0;i<6;i++){
+const gy=99+21*i;
+line(211,gy,225,gy,ink,1,0.45);
+}
+for(let i=0;i<24;i++){
+const px=94+17*(i-8*floor(i/8))+4*sin(11*u+i);
+const py=water+12+(218-water)*(floor(i/8)+0.32+0.14*cos(9*u+i))/3;
+dot(px,py,1.8,gold,0.76);
+}
+for(let i=0;i<19;i++){
+const f=i/19, g=(i+1)/19, p=2*pi*f-14*u, q=2*pi*g-14*u;
+const wx=157+56*f, wy=water+11+25*f, zx=157+56*g, zy=water+11+25*g;
+line(wx,wy+5*sin(p),zx,zy+5*sin(q),aqua,2,0.72*flow);
+}
+frame(78,78,156,157,ink,2,0.75,13);
+oval(156,79,78,9,ink,0.09);
+arc(156,79,78,0.06,0.30,ink,1,0.24);
+line(193,50,150,199,muted,9,0.76);
+line(192,51,150,199,ink,3,0.85);
+oval(148,205,8,14,muted,0.95);
+oval(147,203,5,10,ink,0.44);
+line(265,44,239,61,ink,8,0.78);
+line(264,44,239,61,aqua,4,0.82);
+line(239,62,225,83,aqua,3,0.84*flow);
+line(225,83,224,water,aqua,2,0.58*flow);
+for(let i=0;i<5;i++){
+const f=clip(i*0.14+0.24*u);
+dot(224+14*pow(1-f,4),63+(water-63)*f,2.4,aqua,flow);
+}
+arrow(75,195,44,195,gold,2,0.9*heat);
+arrow(237,210,267,210,gold,2,0.9*heat);
+for(let i=0;i<4;i++){
+const gy=72+48*i;
+line(371,gy,602,gy,faint,1,0.65);
+}
+arrow(371,244,607,244,muted,1.5);
+arrow(371,244,371,42,muted,1.5);
+mark(356,41,"L",ink);
+mark(609,264,"r",ink);
+for(let i=0;i<60;i++){
+const j=i/4, h=(i+1)/4, v=j-5, w=h-5, m=j-10, n=h-10;
+const lj=j<=5?1000-80*j+4*j*j:j<=10?700-40*v+2*v*v:550-20*m+2*m*m;
+const lh=h<=5?1000-80*h+4*h*h:h<=10?700-40*w+2*w*w:550-20*n+2*n*n;
+const active=j>=10*k&&h<=a;
+line(388+13*j,232-(lj-450)*0.29,388+13*h,232-(lh-450)*0.29,active?aqua:blue,active?3.5:2,active?1:0.63);
+}
+dash(X0,Y0,X0,244,muted,1,0.65);
+dash(X,Y,X,244,gold,1,0.58);
+dash(X0,Y0,X,Y0,aqua,1,0.68);
+line(X,Y0,X,Y,gold,2.5,0.85);
+line(X-13,Y+slope*0.29,X+13,Y-slope*0.29,violet,1.8,ease(t,0.24,0.40)*(1-0.7*ease(t,0.66,0.84)));
+ring(X0,Y0,5,aqua,1.8);
+dot(X,Y,4.5,gold);
+meter("水糖比",r,2,"",blue);
+meter("稀释热",Q,1,"J",gold);

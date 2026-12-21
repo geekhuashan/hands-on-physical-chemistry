@@ -1,0 +1,39 @@
+减去存活面积，为什么剩两条尾巴？
+抬高释放点
+两峰移到同一个中心后，原峰从−a往右算，镜像峰从a往右算，共有的右尾一减就没了。蓝色中央是存活比例，拿总面积一减去它，两块金尾就是F。a从2到4毫米，金尾合计从约15.7％缩到0.47％。
+===画面===
+const a = lerp(2,4,t)
+const q = 4*20*0.05
+const width = sqrt(q)
+const u = a/width
+const c = 1/sqrt(pi*q)
+const r = 1/(1+0.3275911*u)
+const f = r*(0.254829592+r*(-0.284496736+r*(1.421413741+r*(-1.453152027+r*1.061405429))))*exp(-u*u)
+const left = 320-48*a
+const right = 320+48*a
+for(let i=0;i<100;i++){
+const centerStep = 2*a/100
+const tailStep = (5.5-a)/100
+const middle = -a+(i+0.5)*centerStep
+const tail = a+(i+0.5)*tailStep
+const h = 510*c*exp(-middle*middle/q)
+const edge = 510*c*exp(-tail*tail/q)
+box(320+48*(middle-centerStep*0.5),222-h,48*centerStep,h,blue,0.34)
+box(320+48*(tail-tailStep*0.5),222-edge,48*tailStep,edge,gold,0.89)
+box(320-48*(tail+tailStep*0.5),222-edge,48*tailStep,edge,gold,0.89)
+const x1 = -5.5+11*i/100
+const x2 = -5.5+11*(i+1)/100
+line(320+48*x1,222-510*c*exp(-x1*x1/q),320+48*x2,222-510*c*exp(-x2*x2/q),ink,2)
+}
+arrow(49,222,596,222,muted,2)
+arrow(320,222,320,46,muted,2)
+dash(49,150,591,150,muted,1,0.4)
+line(left,222,left,222-510*c*exp(-a*a/q),gold,2)
+line(right,222,right,222-510*c*exp(-a*a/q),gold,2)
+mark(left,251,"−a",gold)
+mark(right,251,"a",gold)
+mark(320,251,"0",muted)
+mark(593,253,"x−a",muted)
+mark(342,44,"g",muted)
+meter("首次碰面",100*f,2,"%",gold)
+meter("存活比例",100*(1-f),2,"%",blue)

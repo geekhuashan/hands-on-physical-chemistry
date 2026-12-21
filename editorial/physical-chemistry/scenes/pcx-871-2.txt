@@ -1,0 +1,34 @@
+偏离两倍，为什么要付四倍？
+增大核距偏离
+蓝色谷底两侧的金点离平衡核距一样远，势能也一样高。青色方块的边长表示偏离大小，边长翻倍，面积就变成四倍。在谷底的平方近似下，势能增量也变成四倍。
+===画面===
+const d=(0.05+0.20*t)*1e-10;
+const u=100*d*d/2;
+const ev=1.602e-19;
+const dx=d*4e12;
+const side=d*3.2e12;
+const energyScale=4e21;
+line(65,250,365,250,muted,2);
+line(215,250,215,44,muted,2);
+mark(382,250,"R",ink);
+mark(215,25,"E",ink);
+dash(75,240,360,240,faint,2);
+for(let i=0;i<60;i++){
+const q1=(-0.30+0.60*i/60)*1e-10;
+const q2=(-0.30+0.60*(i+1)/60)*1e-10;
+line(215+q1*4e12,240-100*q1*q1/2*energyScale,215+q2*4e12,240-100*q2*q2/2*energyScale,blue,3);
+}
+const yy=240-u*energyScale;
+dash(215-dx,yy,215+dx,yy,gold,2);
+dot(215-dx,yy,5,gold);
+dot(215+dx,yy,5,gold);
+arrow(215,240,215+dx,240,aqua,3);
+mark(215,275,"Rₑ",ink);
+line(405,240,575,240,faint,2);
+box(435,240-side,side,side,aqua,0.24);
+frame(435,240-side,side,side,aqua,2);
+arrow(435,254,435+side,254,aqua,2);
+mark(435+side/2,275,"ΔR",aqua);
+line(215+dx,yy,435,240-side,faint,1);
+meter("偏离大小",d/1e-10,2,"Å",aqua);
+meter("势能增量",u/ev,4,"eV",gold);

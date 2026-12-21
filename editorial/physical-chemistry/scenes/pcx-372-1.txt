@@ -1,0 +1,35 @@
+板距翻倍，K怎么变？
+拉开两片电极
+两片蓝色电极的正对面积 A 固定为一平方厘米，板间电流近似均匀。拉开右板时，金色箭头标出的板距 l 从一厘米增至两厘米，池常数 K 也从每米一百增至每米二百。
+===画面===
+const l=0.01*(1+t)
+const A=0.0001
+const K=l/A
+const left=184
+const right=left+166*(l/0.01)
+for(let i=0;i<17;i++){
+const u=i/16
+line(left-54*u,190-124*u,right-54*u,190-124*u,aqua,2,0.17)
+}
+for(let i=0;i<4;i++){
+const u=(i+1)/5
+arrow(left-54*u+8,190-124*u,right-54*u-9,190-124*u,aqua,2,0.85)
+}
+for(let i=0;i<34;i++){
+const u=i/33
+line(left-54*u,190-124*u,left-54*u,124-124*u+46,blue,3,0.82)
+line(right-54*u,190-124*u,right-54*u,170-124*u,blue,3,0.82)
+}
+line(left-54,46,left,170,ink,2)
+line(right-54,46,right,170,ink,2)
+line(left-54,66,left,190,blue,3)
+line(right-54,66,right,190,blue,3)
+line(99,126,149,124,muted,1)
+dash(left,199,left,232,muted,1)
+dash(right,199,right,232,muted,1)
+arrow((left+right)/2,224,left,224,gold,2)
+arrow((left+right)/2,224,right,224,gold,2)
+mark(84,125,"A",blue)
+mark((left+right)/2,254,"l",gold)
+meter("板距",100*l,1,"cm",gold)
+meter("池常数",K,0,"m⁻¹",blue)

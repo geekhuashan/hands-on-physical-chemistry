@@ -1,0 +1,33 @@
+两行相减怎么只剩系数差？
+调齐两份系数
+取能量为同相能量。每行蓝箭头表示第一项，青箭头接着表示第二项，金点相对起点的位移就是该行余量。两行余量等大反向，相减得到上行余量的两倍。两系数调到相等时，余量同时归零。
+===画面===
+const ratio = 0.4+0.6*t
+const diagonal = -16+25/1.4
+const cross = -9+0.4*25/1.4
+const scale = 140
+const origin = 320
+const upperTurn = origin+scale*diagonal
+const lowerTurn = origin+scale*cross
+const upperEnd = upperTurn+scale*cross*ratio
+const lowerEnd = lowerTurn+scale*diagonal*ratio
+dash(origin,70,origin,143,faint,2)
+dash(origin,181,origin,254,faint,2)
+dot(origin,85,5,ink)
+dot(origin,196,5,ink)
+arrow(origin,85,upperTurn,85,blue,5)
+line(upperTurn,85,upperTurn,107,muted,1)
+arrow(upperTurn,107,upperEnd,107,aqua,5)
+arrow(origin,196,lowerTurn,196,blue,5)
+line(lowerTurn,196,lowerTurn,218,muted,1)
+arrow(lowerTurn,218,lowerEnd,218,aqua,5)
+dash(upperEnd,108,upperEnd,137,faint,1)
+dash(lowerEnd,219,lowerEnd,248,faint,1)
+line(origin,137,upperEnd,137,gold,3)
+line(origin,248,lowerEnd,248,gold,3)
+dot(upperEnd,137,4,gold)
+dot(lowerEnd,248,4,gold)
+mark(320,49,"Ⅰ",ink)
+mark(320,160,"Ⅱ",ink)
+meter("右侧系数",ratio,2,"",aqua)
+meter("两行之差",(diagonal-cross)*(1-ratio),2,"eV",gold)

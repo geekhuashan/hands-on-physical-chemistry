@@ -1,0 +1,31 @@
+金点往左为什么先上坡？
+调低外接电阻
+蓝线上的金点往左走时，红色切线朝右下斜，说明Rₗ每增加一点，P反会降低，所以减小Rₗ是在上坡。走到虚线标出的0.6欧，Rₗ等于r，分子里的r－Rₗ变成零，切线放平。再往左，切线朝右上斜，金点就开始下坡。
+===画面===
+const E=3
+const r=0.6
+const R=1.2-t
+const P=E*E*R/pow(r+R,2)
+const slope=E*E*(r-R)/pow(r+R,3)
+const x=81+382*R
+const y=246-47*P
+const dx=0.105
+const dy=47*slope*dx
+arrow(81,246,598,246,muted,2)
+arrow(81,246,81,47,muted,2)
+dash(81+382*r,246,81+382*r,246-47*3.75,muted,1)
+dash(81,246-47*3.75,81+382*r,246-47*3.75,muted,1)
+for(let i=0;i<78;i++){
+const a=i/60
+const b=(i+1)/60
+const pa=E*E*a/pow(r+a,2)
+const pb=E*E*b/pow(r+b,2)
+line(81+382*a,246-47*pa,81+382*b,246-47*pb,blue,3)
+}
+line(x-382*dx,y+dy,x+382*dx,y-dy,red,3)
+dot(x,y,6,gold)
+mark(50,54,"P",muted)
+mark(593,272,"Rₗ",muted)
+mark(81+382*r,272,"r",muted)
+meter("负载功率",P,2,"W",gold)
+meter("切线斜率",slope,2,"W/Ω",red)

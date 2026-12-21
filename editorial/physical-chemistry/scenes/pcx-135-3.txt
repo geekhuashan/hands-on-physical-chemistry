@@ -1,0 +1,40 @@
+吸热量为何只剩八分之一？
+缩小温度因子
+用方柱示意吸热量。青色底面的面积是ΔS，金色竖边是T。20降到10开尔文，底面的两条边各减半，面积只剩四分之一，柱高还要再减半。乘出来的吸热量就从8降到1焦耳每摩尔。
+===画面===
+const temp=20-10*t
+const entropy=0.001*temp*temp
+const heat=temp*entropy
+const width=9*temp
+const depth=2.5*temp
+const height=6*temp
+const left=172
+const right=left+width
+const base=248
+const back=base-depth
+const top=base-height
+dash(172,248,222,198,muted,1.5,0.65)
+dash(222,198,402,198,muted,1.5,0.65)
+dash(402,198,352,248,muted,1.5,0.65)
+dash(172,128,352,128,muted,1.5,0.65)
+dash(352,128,402,78,muted,1.5,0.65)
+dash(402,78,222,78,muted,1.5,0.65)
+dash(402,78,402,198,muted,1.5,0.65)
+for(let i=0;i<36;i++){
+const offset=depth*i/35
+line(left+offset,base-offset,right+offset,base-offset,aqua,2,0.33)
+line(left+offset,top-offset,right+offset,top-offset,gold,2,0.19)
+}
+line(left,base,right,base,aqua,3)
+line(right,base,right+depth,back,aqua,3)
+line(left,top,right,top,ink,2)
+line(right,top,right+depth,top-depth,ink,2)
+line(right+depth,top-depth,left+depth,top-depth,ink,2)
+line(left+depth,top-depth,left,top,ink,2)
+line(left,base,left,top,gold,4)
+line(right,base,right,top,ink,2)
+line(right+depth,back,right+depth,top-depth,ink,2)
+mark(145,(base+top)/2,"T",gold)
+mark(left+width/2,272,"ΔS",aqua)
+meter("熵差",entropy,2,"J/(mol·K)",aqua)
+meter("吸热量",heat,2,"J/mol",gold)

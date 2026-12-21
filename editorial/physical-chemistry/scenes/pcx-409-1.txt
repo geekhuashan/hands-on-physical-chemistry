@@ -1,0 +1,40 @@
+一个镉离子要接几个电子？
+推动离子入滴
+蓝色的Mᶻ⁺是溶液里的镉离子，两枚金点是从电极送来的电子。示意中，三者在滴面会合，青点M随即进入汞齐。每进入一个镉，就有两个电子交给它，所以左边的ze⁻里，镉的z取二。
+===画面===
+const p=ease(t,0,0.58)
+const q=ease(t,0.58,1)
+const joined=t>=0.58
+const x=lerp(148,318,p)
+const y=lerp(98,156,p)
+const ex=lerp(295,318,p)
+const ey=lerp(225,156,p)
+const fx=lerp(382,318,p)
+const fy=lerp(225,156,p)
+box(42,67,553,161,blue,0.08,18)
+line(58,67,579,67,blue,2,0.32)
+box(257,217,265,38,muted,0.25,8)
+line(267,218,512,218,ink,2,0.35)
+oval(421,157,104,64,muted,0.35)
+oval(421,154,101,59,aqua,0.28)
+arc(421,155,62,3.55,5.15,ink,2,0.24)
+oval(430,117,43,8,aqua,0.27)
+mark(469,156,"Hg",ink)
+dash(161,103,318,156,blue,2,0.36)
+dash(295,225,318,156,gold,2,0.45)
+dash(382,225,318,156,gold,2,0.45)
+if(joined){
+const mx=lerp(318,397,q)
+dot(mx,156,12,aqua)
+ring(mx,156,12,ink,1.5,0.65)
+mark(mx,123,"M",ink)
+}else{
+dot(x,y,12,blue)
+ring(x,y,12,ink,1.5,0.55)
+mark(x,y-33,"Mᶻ⁺",ink)
+dot(ex-5,ey,5,gold)
+dot(fx+5,fy,5,gold)
+mark(343,263,"e⁻",ink)
+}
+meter("已接电子",joined?2:0,0,"个",aqua)
+meter("待接电子",joined?0:2,0,"个",gold)

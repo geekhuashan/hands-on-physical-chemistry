@@ -1,0 +1,33 @@
+为什么宽度翻倍要等四倍？
+延长扩散时间
+青色正方形的边长是扩散宽度L，面积是均方位移L²。每过1000秒，面积就增加1平方毫米，等于一格。从零时刻起，铺满一格要1000秒，铺满四格要4000秒，两者相隔3000秒。
+===画面===
+const seconds = 4000 * t
+const D = 5 * pow(10,-10)
+const area = 2 * D * seconds
+const width = 1000 * sqrt(area)
+const side = 96 * width
+const x = 224
+const y = 233
+const tip = x + side
+const top = y - side
+frame(x,y - 192,192,192,muted,2,0.65)
+box(x,top,side,side,aqua,0.32)
+dash(x + 96,y - 192,x + 96,y,muted,1.5)
+dash(x,y - 96,x + 192,y - 96,muted,1.5)
+line(x,top,tip,top,aqua,3)
+line(tip,top,tip,y,aqua,3)
+line(x,top,x,y,aqua,3)
+line(x,y,tip,y,gold,4)
+dot(x,y,4,ink)
+dot(tip,y,4,gold)
+line(x,243,x,253,muted,1.5)
+line(tip,243,tip,253,muted,1.5)
+line(x,248,tip,248,gold,2)
+mark((x + tip) / 2,271,"L",ink)
+dash(196,y,196,y - 96,muted,1.5)
+line(190,y,202,y,muted,1.5)
+line(190,y - 96,202,y - 96,muted,1.5)
+mark(173,y - 48,"1",muted)
+meter("等待时间",seconds,0,"s",gold)
+meter("均方位移",area * 1000000,2,"mm²",aqua)

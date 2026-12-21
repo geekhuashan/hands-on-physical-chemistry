@@ -1,0 +1,40 @@
+同样添水，哪杯焓降更大？
+同步添水
+两杯各添半摩尔水，两颗金点都向右移动五个水糖比单位。红色竖线的长度表示每摩尔糖的积分溶解焓降幅。将末值减初值再乘各杯的糖量，所得稀释热分别为负三十和负五焦耳。
+===画面===
+const u=5*t
+const L1=1000-75*u+3*u*u
+const L2=550-15*u+u*u
+const x1=83+31*u
+const x2=393+31*u
+const y1=251-0.37*(L1-480)
+const y2=251-0.37*(L2-480)
+const start1=251-0.37*(1000-480)
+const start2=251-0.37*(550-480)
+line(65,251,581,251,muted,2)
+line(65,251,65,46,muted,2)
+dash(65,start1,548,start1,faint,2)
+dash(65,start2,548,start2,faint,2)
+mark(65,31,"L",muted)
+mark(605,251,"r",muted)
+for(let i=0;i<60;i++){
+const a=i/4
+const b=(i+1)/4
+const la=a<10?1000-75*a+3*a*a:550-15*(a-10)+(a-10)*(a-10)
+const lb=b<10?1000-75*b+3*b*b:550-15*(b-10)+(b-10)*(b-10)
+line(83+31*a,251-0.37*(la-480),83+31*b,251-0.37*(lb-480),blue,3)
+}
+dot(83,start1,4,blue)
+dot(393,start2,4,blue)
+if(t>0){
+dash(83,start1,x1,start1,gold,2)
+dash(393,start2,x2,start2,gold,2)
+line(x1,start1,x1,y1,red,3)
+line(x2,start2,x2,y2,red,3)
+}
+dot(x1,y1,5,gold)
+dot(x2,y2,5,gold)
+mark(83,275,"10",muted)
+mark(393,275,"20",muted)
+meter("首杯热量",0.10*(L1-1000),1,"J",red)
+meter("次杯热量",0.10*(L2-550),1,"J",violet)

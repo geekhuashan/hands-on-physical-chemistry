@@ -1,0 +1,34 @@
+液层错动快了，拖拽怎么变？
+加快液层错动
+蓝、青两层液体沿相反方向滑动，层间距h固定。黏度η保持为0.50帕秒，剪切速率γ̇由每秒20增至200，剪切应力τ也由10增至100帕，团块两侧的拖拽随之增强。
+===画面===
+const g=20+180*t;
+const eta=0.50;
+const tau=eta*g;
+const reach=18+0.48*g;
+const shift=90*t;
+line(75,100,565,100,faint,2);
+line(75,200,565,200,faint,2);
+box(80,70,480,30,blue,0.12,8);
+box(80,200,480,30,aqua,0.15,8);
+for(let i=0;i<9;i++){
+const x=90+55*i;
+const upper=80+(x-80+shift)-480*floor((x-80+shift)/480);
+const lower=80+(x-80-shift+480)-480*floor((x-80-shift+480)/480);
+line(upper,78,upper+8,92,blue,3);
+line(lower,208,lower+8,222,aqua,3);
+}
+oval(320,150,63,35,violet,0.13);
+ring(296,143,13,violet,2);
+ring(321,134,14,violet,2);
+ring(343,151,15,violet,2);
+ring(315,162,14,violet,2);
+arrow(263,113,263+reach,113,blue,4);
+arrow(377,187,377-reach,187,aqua,4);
+line(112,100,112,200,muted,2);
+line(106,100,118,100,muted,2);
+line(106,200,118,200,muted,2);
+mark(88,150,"h",ink);
+mark(420,143,"τ",ink);
+meter("剪切速率",g,0,"s⁻¹",blue);
+meter("剪切应力",tau,0,"Pa",aqua);

@@ -1,0 +1,34 @@
+坎越高，速率为什么越小？
+抬高氘的能垒
+示意中假设蓝色氢坎高为 2RT，青色氘坎再高 1000 到 2000 焦耳每摩尔。两座坎都从灰色起点线量起。青峰抬高时，指数里的 −ΔG‡/RT 变得更负，氘的 k_D/C 就从约 0.090 降到 0.060。
+===画面===
+const rt=8.314*298
+const gap=1000+1000*t
+const h=2*rt
+const d=h+gap
+const scale=0.021
+const base=220
+const yh=base-h*scale
+const yd=base-d*scale
+dash(74,base,566,base,faint,1)
+line(74,254,74,47,muted,2)
+line(74,254,568,254,muted,2)
+mark(47,49,"G",muted)
+mark(583,254,"s",muted)
+dash(74,yh,315,yh,blue,1,0.35)
+dash(74,yd,315,yd,aqua,1,0.5)
+for(let i=0;i<40;i++){
+const u=i/40
+const v=(i+1)/40
+const f=pow(sin(pi*u),2)
+const g=pow(sin(pi*v),2)
+line(104+422*u,base-h*scale*f,104+422*v,base-h*scale*g,blue,3)
+line(104+422*u,base-d*scale*f,104+422*v,base-d*scale*g,aqua,3)
+}
+arrow(315,base,315,yd,aqua,2)
+dot(315,yh,5,blue)
+dot(315,yd,5,aqua)
+mark(315,yd-20,"D",aqua)
+mark(349,yh+22,"H",blue)
+meter("能垒差",gap,0,"J/mol",gold)
+meter("氘速率份额",exp(-d/rt),3,"1",aqua)

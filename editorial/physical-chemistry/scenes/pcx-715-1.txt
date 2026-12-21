@@ -1,0 +1,35 @@
+空槽为什么也要算进去？
+增加甲分压
+把这一排凹槽的总宽当作1。蓝色θA是甲，青绿θB是乙，灰色θ*是空槽，三段正好铺满一排。按示意模型把甲从1帕加到8帕，蓝色从三分之一扩到八成，另外两段缩短，总宽仍是1。
+===画面===
+const p = 1 + 7*t
+const total = 2 + p
+const a = p/total
+const b = 1/total
+const left = 50
+const span = 540
+const ab = left + span*a
+const bb = ab + span*b
+line(50,87,590,87,muted,2)
+line(50,80,50,94,muted,2)
+line(590,80,590,94,muted,2)
+mark(320,62,"1",ink)
+box(left,126,span,72,faint,0.65,8)
+box(left,134,ab-left,56,blue,0.29)
+box(ab,134,bb-ab,56,aqua,0.36)
+box(bb,134,left+span-bb,56,muted,0.16)
+for(let i=0;i<20;i++){
+const sx = left + 27*i
+frame(sx+2,131,23,62,muted,1,0.65,5)
+}
+line(ab,125,ab,200,blue,2)
+line(bb,125,bb,200,aqua,2)
+frame(left,125,span,74,ink,2,1,8)
+dash((left+ab)/2,201,(left+ab)/2,225,blue,1)
+dash((ab+bb)/2,201,(ab+bb)/2,225,aqua,1)
+dash((bb+590)/2,201,(bb+590)/2,225,muted,1)
+mark((left+ab)/2,246,"θA",blue)
+mark((ab+bb)/2,246,"θB",aqua)
+mark((bb+590)/2,246,"θ*",muted)
+meter("甲占比",a,3,"无量纲",blue)
+meter("空槽占比",b,3,"无量纲",muted)

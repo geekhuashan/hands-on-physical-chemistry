@@ -1,0 +1,31 @@
+沿中面移动，为什么仍是零？
+沿中面移点
+灰色虚线等长，所以两份原轨道在琥珀点都读 a。示意取 S＝0.25，移远时 a 从 0.40 降到 0.20，同相密度降为原来的四分之一。反相的两支箭头始终等长反向，a 减 a 仍是零。
+===画面===
+const offset=34+110*t
+const y=225-offset
+const distance=hypot(150,offset)
+const start=hypot(150,34)
+const end=hypot(150,144)
+const a=0.40*exp(-log(2)*(distance-start)/(end-start))
+const rho=2*a*a/1.25
+const reach=180*a
+oval(320,150,36,119,faint,0.75)
+dash(320,34,320,266,muted,1)
+oval(170,225,87,45,blue,0.10)
+oval(470,225,87,45,violet,0.10)
+oval(170,225,46,24,blue,0.12)
+oval(470,225,46,24,violet,0.12)
+dash(170,225,320,y,muted,2)
+dash(470,225,320,y,muted,2)
+dot(170,225,9,blue)
+dot(470,225,9,violet)
+mark(170,258,"A",blue)
+mark(470,258,"B",violet)
+arrow(320-13-reach,y,307,y,blue,3)
+arrow(333+reach,y,333,y,red,3)
+mark(294-reach,y-24,"a",blue)
+mark(346+reach,y-24,"−a",red)
+dot(320,y,6,gold)
+meter("同相密度",rho,3,"nm⁻³",gold)
+meter("反相密度",0,0,"nm⁻³",red)

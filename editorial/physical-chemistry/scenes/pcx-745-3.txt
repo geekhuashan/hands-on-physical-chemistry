@@ -1,0 +1,38 @@
+为什么浓度要除以六十四？
+增大离子价数
+左边金方边长随 κ 缩，右边每块离子的蓝方边长随 z 长。示意中间态只用于过渡。价数翻倍时，金方面积剩十六分之一，每块蓝方面积却变成四倍。要配平乘积，浓度就从64降到1毫摩尔每升。
+===画面===
+const valence = 1 + t
+const screening = 1 / (valence * valence)
+const targetSide = 136 * screening
+const ionSide = 32 * valence
+const concentration = 64 * screening * screening / (valence * valence)
+frame(65,84,136,136,muted,1)
+for(let i=1;i<4;i++){
+line(65+34*i,84,65+34*i,220,faint,1)
+line(65,84+34*i,201,84+34*i,faint,1)
+}
+box(65,220-targetSide,targetSide,targetSide,gold,0.28)
+frame(65,220-targetSide,targetSide,targetSide,gold,2)
+line(65,235,65+targetSide,235,gold,3)
+line(65,230,65,240,gold,2)
+line(65+targetSide,230,65+targetSide,240,gold,2)
+mark(133,261,"κ",gold)
+line(224,152,308,152,muted,2)
+line(308,152,373,101,muted,2)
+line(308,152,373,203,muted,2)
+line(373,101,415,101,muted,2)
+line(373,203,415,203,muted,2)
+dot(460,101,35,aqua,0.18)
+dot(460,203,35,blue,0.16)
+ring(460,101,35,aqua,2)
+ring(460,203,35,blue,2)
+mark(460,101,"+",ink)
+mark(460,203,"−",ink)
+box(527-ionSide/2,101-ionSide/2,ionSide,ionSide,blue,0.26)
+box(527-ionSide/2,203-ionSide/2,ionSide,ionSide,blue,0.26)
+frame(527-ionSide/2,101-ionSide/2,ionSide,ionSide,blue,2)
+frame(527-ionSide/2,203-ionSide/2,ionSide,ionSide,blue,2)
+mark(527,261,"z",blue)
+meter("价数",valence,2,"",blue)
+meter("临界盐浓度",concentration,1,"mmol/L",gold)

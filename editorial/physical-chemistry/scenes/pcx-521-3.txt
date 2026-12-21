@@ -1,0 +1,34 @@
+氢的摩尔数怎样变成电荷？
+增加反应氢量
+横向距离表示反应掉的氢n，金点的高度表示Q。拖到0.045摩尔，电荷约为4342库仑。再到0.060摩尔，约为5789库仑。紫色直角三角形示意同一换算比例F，每增加一摩尔氢，就增加约96485库仑电荷。
+===画面===
+const n=lerp(0.015,0.060,t);
+const F=96485;
+const Q=F*n;
+const x=100+440*n/0.060;
+const y=250-200*Q/(F*0.060);
+const bx=100+440*0.030/0.060;
+const by=250-200*(F*0.030)/(F*0.060);
+const cx=100+440*0.045/0.060;
+const cy=250-200*(F*0.045)/(F*0.060);
+dash(100,50,540,50,faint,1);
+dash(540,50,540,250,faint,1);
+arrow(75,250,578,250,muted,2);
+arrow(100,269,100,30,muted,2);
+for(let i=1;i<5;i++){
+line(100+i*88,250,100+i*88,255,muted,1);
+line(95,250-i*40,100,250-i*40,muted,1);
+}
+line(100,250,540,50,blue,3);
+line(bx,by,cx,by,violet,2);
+line(cx,by,cx,cy,violet,2);
+line(bx,by,cx,cy,violet,4,0.65);
+dash(x,250,x,y,gold,2);
+dash(100,y,x,y,gold,2);
+dot(x,y,7,gold);
+ring(x,y,12,gold,2,0.4);
+mark(594,250,"n",ink);
+mark(75,32,"Q",ink);
+mark(365,101,"F",violet);
+meter("反应氢",n,3,"mol",aqua);
+meter("放出电荷",Q,0,"C",gold);

@@ -1,0 +1,37 @@
+一次幂怎么收下两种排法？
+逐个摊开硬币
+两枚硬币的四种排法依次显现，箭头朝上记作x，朝下记作1。沿蓝线看每对硬币的乘积，只有左枚朝上和只有右枚朝上都落到x，因此一次项的系数是2。
+===画面===
+const spread=45+25*t;
+const a=ease(t,0,0.33);
+const b=ease(t,0.33,0.66);
+const c=ease(t,0.66,1);
+const q=1+(a>0?1:0)+(b>0?1:0)+(c>0?1:0);
+line(390,70,510,70,faint,2);
+line(390,150,510,150,faint,2);
+line(390,230,510,230,faint,2);
+mark(555,70,"1",ink);
+mark(555,150,"x",ink);
+mark(555,230,"x²",ink);
+for(let i=0;i<4;i++){
+const s=i==0?1:i==1?a:i==2?b:c;
+if(s>0){
+const yy=150+(i-1.5)*52;
+const xx=200+(i-1.5)*8*(1-s);
+const up1=i>=2?1:0;
+const up2=i==1||i==3?1:0;
+const dest=70+80*(up1+up2);
+line(xx+spread+22,yy,505,dest,blue,2,0.83*s);
+oval(xx-spread,yy,22,18,gold,s);
+oval(xx+spread,yy,22,18,gold,s);
+ring(xx-spread,yy,18,ink,1,s);
+ring(xx+spread,yy,18,ink,1,s);
+arrow(xx-spread,yy+(up1?10:-10),xx-spread,yy+(up1?-10:10),ink,2,s);
+arrow(xx+spread,yy+(up2?10:-10),xx+spread,yy+(up2?-10:10),ink,2,s);
+}
+}
+ring(510,70,9,blue,2);
+ring(510,150,13,blue,3);
+ring(510,230,9,blue,2);
+meter("摊开排法",q,0,"种",blue);
+meter("其中单朝上",min(2,q-1),0,"种",gold);

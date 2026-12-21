@@ -1,0 +1,82 @@
+冷到哪一档，杯底会多出第二种盐？
+冷到第一档
+冷到更低档
+分杯降温|两只加盖杯起初一样清，左杯保温，拖动滑条让右杯降温，留意杯底何时出现晶粒。|n_{A,0}=n_A^L+n_A^s
+读母液|右图的点随降温向右移，有晶体时，曲线高度就是母液饱和值乘以水质量所得的存量。|n_i^L=b_i m_W
+算杯底|沿竖线看当前点比起点低了多少，降下的量就是杯底晶体，紫线下弯时乙盐也析出。|n_i^s=n_{i,0}-n_i^L
+假设两杯各有0.200千克水，降温途中平衡曲线为示意，第一档母液剩0.120摩尔甲盐，杯底便有0.060摩尔甲盐。
+暖杯与冷杯
+母液存量
+逐步降低冷杯温度
+===画面===
+const progress=ease(t,0,0.92), end=k===0?0.66:1, cool=end*progress;
+const solidA=60*clip((cool-0.16)/0.50)+30*clip((cool-0.66)/0.34), solidB=20*clip((cool-0.74)/0.26);
+const liquidA=180-solidA, liquidB=100-solidB;
+const gx=374, gy=251, span=218, scale=1.08;
+const px=gx+span*cool, ya=gy-scale*liquidA, yb=gy-scale*liquidB;
+const ya0=gy-scale*180, yb0=gy-scale*100;
+for(let i=0;i<2;i++){
+const x=34+132*i, bath=i===0?gold:blue;
+box(x-9,166,122,91,bath,0.15,12);
+line(x-7,166,x+111,166,bath,1.5,0.6);
+frame(x-9,148,122,109,muted,1.5,0.7,12);
+box(x+7,112,90,124,blue,0.24,9);
+oval(x+52,113,45,5,aqua,0.25);
+line(x+9,113,x+95,113,aqua,1.5,0.8);
+frame(x+6,68,92,170,ink,2,0.8,10);
+box(x+1,61,102,10,muted,1,4);
+line(x+10,64,x+93,64,ink,1,0.42);
+line(x+13,82,x+13,211,ink,1.5,0.25);
+for(let j=0;j<5;j++){
+line(x+77,128+j*19,x+89,128+j*19,muted,1,0.62);
+}
+line(x+14,266,x+90,266,bath,2,0.64);
+}
+const thermometerY=95+42*cool;
+line(279,92,279,142,muted,9,0.5);
+dot(279,144,7,muted,0.8);
+line(279,thermometerY,279,144,gold,3);
+dot(279,144,4,gold);
+for(let i=0;i<18;i++){
+const fill=clip(solidA/5-i), col=i-6*floor(i/6), row=floor(i/6);
+const cx=184+12*col+3*row, cy=228-11*row+(col-2*floor(col/2))*2, r=4.5*sqrt(fill);
+if(fill>0){
+line(cx-r,cy+2,cx,cy-r,aqua,2.6,fill);
+line(cx,cy-r,cx+r,cy+2,aqua,2.6,fill);
+line(cx+r,cy+2,cx-r,cy+2,aqua,2.6,fill);
+}
+}
+for(let i=0;i<4;i++){
+const fill=clip(solidB/5-i), cx=192+16*i, cy=195, r=4.1*sqrt(fill);
+if(fill>0){
+line(cx-r,cy-r,cx+r,cy+r,violet,2.6,fill);
+line(cx-r,cy+r,cx+r,cy-r,violet,2.6,fill);
+}
+}
+dash(gx,ya0,gx+span,ya0,faint,1,0.85);
+dash(gx,yb0,gx+span,yb0,faint,1,0.85);
+arrow(gx,gy,gx,31,muted,1.5);
+arrow(gx,gy,609,gy,muted,1.5);
+mark(354,37,"n",ink);
+mark(607,271,"ΔT",ink);
+dash(px,ya0,px,gy,muted,1,0.42);
+for(let i=0;i<50;i++){
+const a=end*i/50, b=end*(i+1)/50, h=min(b,cool), d=max(a,h);
+const f=60*clip((a-0.16)/0.50)+30*clip((a-0.66)/0.34), g=60*clip((b-0.16)/0.50)+30*clip((b-0.66)/0.34);
+const v=60*clip((d-0.16)/0.50)+30*clip((d-0.66)/0.34);
+const p=20*clip((a-0.74)/0.26), q=20*clip((b-0.74)/0.26), s=20*clip((d-0.74)/0.26);
+line(gx+span*a,ya0+scale*f,gx+span*b,ya0+scale*g,aqua,2,0.32);
+line(gx+span*a,yb0+scale*p,gx+span*b,yb0+scale*q,violet,2,0.32);
+if(cool>a){
+line(gx+span*a,ya0+scale*f,gx+span*d,ya0+scale*v,aqua,2.7);
+line(gx+span*a,yb0+scale*p,gx+span*d,yb0+scale*s,violet,2.7);
+}
+}
+line(px,ya0,px,ya,aqua,3,0.64);
+line(px,yb0,px,yb,violet,3,0.64);
+ring(gx,ya0,4,aqua,1.5);
+ring(gx,yb0,4,violet,1.5);
+dot(px,ya,4.5,gold);
+dot(px,yb,4.5,gold);
+meter("甲盐晶体",solidA/1000,3,"mol",aqua);
+meter("乙盐留液",liquidB/1000,3,"mol",violet);

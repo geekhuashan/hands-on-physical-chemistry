@@ -1,0 +1,33 @@
+每格电量换来多少苯胺？
+增加通入电量
+效率固定在 90% 时，金点每向右跨一格，就多通入 3860 库仑。其中九成计入苯胺，再除以 6F，正好向上走 0.0060 摩尔。五格都走完，横轴上的 q 是 19300 库仑，纵轴上的 n 是 0.0300 摩尔。
+===画面===
+const q = 19300*t
+const n = 0.90*q/(6*96500)
+const x = 84+460*q/19300
+const y = 244-184*n/0.03
+for(let i=0;i<5;i++){
+const gx = 84+92*(i+1)
+const gy = 244-36.8*(i+1)
+dash(gx,244,gx,gy,faint,1)
+dash(84,gy,gx,gy,faint,1)
+line(gx,241,gx,249,muted,1)
+line(80,gy,87,gy,muted,1)
+}
+arrow(84,244,584,244,muted,2)
+arrow(84,244,84,32,muted,2)
+mark(601,244,"q",ink)
+mark(84,22,"n",ink)
+line(84,244,544,60,blue,2,0.38)
+line(84,244,x,y,blue,4)
+const step = min(4,floor(5*t))
+const sx = 84+92*step
+const sy = 244-36.8*step
+line(sx,sy,sx+92,sy,aqua,2)
+line(sx+92,sy,sx+92,sy-36.8,aqua,2)
+dash(x,y,x,244,muted,1)
+dash(84,y,x,y,muted,1)
+dot(x,y,7,gold)
+ring(x,y,8,ink,1)
+meter("通入电量",q,0,"C",gold)
+meter("苯胺量",n,4,"mol",blue)

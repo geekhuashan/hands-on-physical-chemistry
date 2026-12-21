@@ -1,0 +1,34 @@
+两团波幅在正中怎么加？
+翻转右侧波幅
+蓝线是φ_A，青线是乘了c_B的φ_B，金线是两者逐点相加的ψ。沿正中虚线看，c_B从−1拨到0再拨到1，金线的高度依次是单份中点波幅的0、1、2倍，平方后的相对密度就是0、1、4。曲线形状为示意。
+===画面===
+const ratio = 2*t-1
+const middle = 320
+const baseline = 166
+const centerA = 218
+const centerB = 422
+const scale = 46
+line(55,baseline,586,baseline,muted,1)
+arrow(55,baseline,55,49,muted,1)
+arrow(565,baseline,586,baseline,muted,1)
+dash(middle,49,middle,242,faint,2)
+for(let i=0;i<100;i++){
+const x = 65+5.1*i
+const next = x+5.1
+const left = exp((102-abs(x-centerA))/120)
+const leftNext = exp((102-abs(next-centerA))/120)
+const right = ratio*exp((102-abs(x-centerB))/120)
+const rightNext = ratio*exp((102-abs(next-centerB))/120)
+line(x,baseline-scale*left,next,baseline-scale*leftNext,blue,2)
+line(x,baseline-scale*right,next,baseline-scale*rightNext,aqua,2)
+line(x,baseline-scale*(left+right),next,baseline-scale*(leftNext+rightNext),gold,3)
+}
+dot(centerA,247,6,ink)
+dot(centerB,247,6,ink)
+dot(middle,baseline-scale*(1+ratio),5,gold)
+mark(centerA,272,"A",ink)
+mark(centerB,272,"B",ink)
+mark(29,49,"ψ",ink)
+mark(596,184,"x",ink)
+meter("右侧系数",ratio,2,"",aqua)
+meter("中点密度比",(1+ratio)*(1+ratio),2,"",gold)

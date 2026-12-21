@@ -1,0 +1,32 @@
+放热的好处怎么被抵消？
+升高温度
+蓝色向下箭头是青排的 ΔH°ads，放热让能量降低。金色箭头从它的终点向上接出，表示 −TΔS°ads。温度从300升至400开尔文，这一截变长，终点就从每摩尔−12升到−6千焦，正是两项相加的 ΔG°ads。
+===画面===
+const T=300+100*t;
+const H=-30000;
+const C=60*T;
+const G=H+C;
+const y0=58;
+const yH=y0-H*0.006;
+const yG=y0-G*0.006;
+dash(115,y0,535,y0,muted,1.5);
+dash(115,yH,535,yH,faint,1.5);
+dash(115,yG,535,yG,faint,1.5);
+line(155,44,155,252,muted,2);
+line(145,y0,165,y0,muted,2);
+line(145,yH,165,yH,muted,2);
+arrow(235,y0,235,yH,blue,6);
+arrow(325,yH,325,yG,gold,6);
+arrow(455,y0,455,yG,aqua,6);
+line(235,yH,325,yH,blue,2);
+line(325,yG,455,yG,gold,2);
+ring(235,y0,5,blue,2);
+dot(325,yH,5,blue);
+dot(325,yG,6,gold);
+dot(455,yG,6,aqua);
+mark(115,38,"0",muted);
+mark(200,151,"ΔH°",blue);
+mark(370,(yH+yG)/2,"−TΔS",gold);
+mark(510,(y0+yG)/2,"ΔG°",aqua);
+meter("温度",T,0,"K",gold);
+meter("吸附自由能",G/1000,1,"kJ/mol",aqua);

@@ -1,0 +1,31 @@
+糖一样多，添一勺为何更费劲？
+调强邻居影响
+蓝框里糖的数目和体积固定，金色糖标出要添的位置。邻居靠拢只示意环境变化。假设298 K时γ从1升到2，式中γc/c°也翻倍，蓝框下的读数显示，添糖的化学势因此增加约1.7千焦每摩尔。
+===画面===
+const gamma = 1+t
+const dmu = 8.314*298*log(gamma)
+const rx = 147-72*t
+const ry = 70-29*t
+box(116,33,408,226,aqua,0.08,21)
+frame(116,33,408,226,blue,2,21)
+oval(320,145,175,89,blue,0.06)
+oval(320,145,113,59,blue,0.08)
+for(let i=0;i<8;i++){
+const a = pi*i/4+pi/8
+const x = 320+rx*cos(a)
+const y = 145+ry*sin(a)
+oval(x,y+3,15,10,ink,0.12)
+oval(x,y,15,10,blue,0.83)
+oval(x-4,y-3,6,3,aqua,0.62)
+}
+ring(320,145,22,gold,2,0.5)
+oval(320,145,14,10,gold,0.9)
+oval(316,142,5,3,ink,0.19)
+arrow(320,228,320,177,gold,3)
+line(116,99,139,99,blue,2)
+line(116,107,129,107,blue,2)
+line(116,115,139,115,blue,2)
+mark(88,107,"c",blue)
+mark(482,219,"γ",aqua)
+meter("活度系数",gamma,2,"",aqua)
+meter("化学势增量",dmu/1000,2,"kJ/mol",gold)

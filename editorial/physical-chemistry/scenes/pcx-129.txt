@@ -1,0 +1,77 @@
+针筒降压两次，自由能各降多少？
+终压50 kPa
+终压25 kPa
+拉开针筒|看左侧封口针筒的金色活塞右移，同一份蓝色空气逐渐占满更长的筒身。|pV=nRT
+切片累加|右侧金点沿曲线向左上移，青色面积逐渐铺开，降压箭头指向负的压力增量。|\Delta G=\int_{p_1}^{p_2}V\,dp
+读出降幅|继续拉动活塞，看自由能读数变负；终压每减半，累计降幅就再增加约一点七二千焦。|\Delta G=nRT\ln(p_2/p_1)
+假设大号封口针筒内有一摩尔理想空气，恒温298开尔文，降到50千帕时约占49.6升，粒子和筒径均为示意。
+封口大针筒
+体积压力积分
+缓缓拉开活塞
+===画面===
+const u=ease(t,0,0.9);
+const pf=k===0?50:25;
+const p=100*pow(pf/100,u);
+const c=8.314*298;
+const v=c/p;
+const dg=c*log(p/100)/1000;
+const piston=70+44*100/p;
+const gx=380+2*p;
+const gy=246-1.8*v;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(70,96,260,96,ink,3);
+line(70,210,260,210,ink,3);
+line(70,96,70,137,ink,3);
+line(70,169,70,210,ink,3);
+frame(42,137,28,32,ink,3,1,4);
+line(30,137,42,137,ink,3);
+line(30,169,42,169,ink,3);
+line(30,135,30,171,gold,5);
+box(71,98,piston-71,110,blue,0.12);
+dash(114,87,114,218,muted,1,0.65);
+for(let i=0;i<9;i++){
+const xx=70+22*i;
+line(xx,97,xx,105+(i%2===0?5:0),muted,1);
+}
+for(let i=0;i<20;i++){
+const col=i%5;
+const row=floor(i/5);
+const xx=76+(piston-84)*(col+0.5)/5+2*sin(12*t+i);
+const yy=120+22*row+3*cos(14*t+i*2);
+dot(xx,yy,3.3,blue,0.95);
+}
+box(piston-4,100,8,106,gold,1,3);
+line(piston+4,153,279,153,ink,5);
+line(280,130,280,176,ink,5);
+arrow(116,237,piston+7,237,gold,3,0.8);
+line(70,252,246,252,muted,1);
+line(114,248,114,256,muted,2);
+line(158,248,158,256,muted,2);
+line(246,248,246,256,muted,2);
+for(let i=0;i<4;i++){
+const yy=246-54*i;
+dash(380,yy,590,yy,faint,1,0.6);
+}
+for(let i=0;i<60;i++){
+const pa=25+75*i/60;
+const pb=25+75*(i+1)/60;
+const pm=(pa+pb)/2;
+const yy=246-1.8*c/pm;
+if(pm>=p){
+box(380+2*pa,yy,2*(pb-pa),246-yy,aqua,0.2);
+}
+line(380+2*pa,246-1.8*c/pa,380+2*pb,246-1.8*c/pb,blue,2.5);
+}
+arrow(380,246,601,246,muted,2);
+arrow(380,246,380,45,muted,2);
+mark(607,266,"p",ink);
+mark(366,43,"V",ink);
+dash(gx,gy,gx,246,gold,1.5);
+dash(380,gy,gx,gy,gold,1.5);
+ring(580,246-1.8*c/100,5,ink,2);
+line(gx,gy,gx,246,gold,5,0.45);
+dot(gx,gy,6,gold);
+arrow(580,265,gx,265,gold,2.5);
+meter("绝对压",p,1,"kPa",blue);
+meter("自由能差",dg,2,"kJ",gold);

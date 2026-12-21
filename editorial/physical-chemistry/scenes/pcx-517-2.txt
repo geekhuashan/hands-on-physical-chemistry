@@ -1,0 +1,39 @@
+半个氧分子怎么数？
+推进两次反应
+示意图里，上方一枚蓝色双瓣代表一个完整的O₂，两条支路各对应一次反应。两次合起来用掉一个O₂，生成两个碳酸根，所以每生成一个碳酸根，式中就给O₂记½。每条支路还各接收两个电子。
+===画面===
+const feed = min(1,2*t)
+const product = max(0,2*t-1)
+const reacted = t >= 0.5 ? 1 : 0
+box(84,139,120,118,blue,0.09,8)
+frame(84,139,120,118,blue,2,0.45,8)
+box(204,139,18,118,ink,0.18,4)
+line(412,55,412,101,blue,3)
+line(412,101,317,101,blue,3)
+arrow(317,101,224,171,blue,2)
+arrow(412,101,224,223,blue,2)
+arrow(547,172,224,172,aqua,2)
+arrow(547,225,224,225,aqua,2)
+line(480,248,349,248,violet,2)
+arrow(349,248,230,226,violet,2)
+arrow(349,248,230,175,violet,2)
+mark(447,53,"O₂",blue)
+mark(520,143,"CO₂",aqua)
+mark(484,265,"e⁻",violet)
+mark(138,112,"CO₃",blue)
+if (reacted == 0) {
+oval(412,lerp(60,101,feed),13,8,blue)
+oval(412,lerp(70,111,feed),13,8,blue)
+}
+for(let i=0;i<2;i++){
+const y = 172+53*i
+if (reacted == 0) {
+oval(lerp(531,233,feed),y,14,9,aqua)
+dot(lerp(343,246,feed),lerp(241,y+11,feed),5,violet)
+dot(lerp(362,261,feed),lerp(246,y+13,feed),5,violet)
+} else {
+oval(lerp(202,106,product),y,17,11,blue)
+}
+}
+meter("消耗氧分子",reacted,0,"个",blue)
+meter("生成碳酸根",2*reacted,0,"个",blue)

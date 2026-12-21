@@ -1,0 +1,31 @@
+盐少掉的量怎么换成浓度？
+增加露水膜面
+示意图里，青色膜面 A 随灰盖移开而增大，蓝色袋腔的体积 V 始终是 100 毫升。比较 c 同为 20 的瞬间，膜面翻倍，向外送盐也翻倍。用同一个 V 去除每秒送出的盐量，就得到浓度每秒少多少，红箭头表示负号。
+===画面===
+const area=100+100*t
+const a=area/10000
+const v=0.00010
+const c=20
+const p=0.000001
+const exposed=156*area/100
+const edge=131+exposed
+box(108,113,358,112,blue,0.14,19)
+frame(108,113,358,112,ink,2,19)
+box(131,106,312,14,faint,1,4)
+box(131,106,exposed,14,aqua,0.65,4)
+box(edge,102,443-edge,22,muted,0.85,3)
+line(131,132,edge,132,aqua,2)
+for(let i=0;i<9;i++){
+const x=148+34*i
+if(x<edge-5){
+arrow(x,100,x,72,gold,2.4)
+}
+dot(x,150+12*sin(i*2),3.3,blue)
+dot(x+6,195+12*cos(i),3.3,blue)
+}
+arrow(505,143,505,143+36*area/100,red,4)
+mark((131+edge)/2,46,"A",ink)
+mark(287,254,"V",ink)
+mark(551,171,"−",red)
+meter("有效膜面积",area,0,"cm²",aqua)
+meter("浓度变化率",-p*a*c/v,4,"mol/(m³·s)",red)

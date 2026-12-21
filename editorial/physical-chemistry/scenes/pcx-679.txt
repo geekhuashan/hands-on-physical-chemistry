@@ -1,0 +1,80 @@
+把钠往浓处送，一份ATP够搬几个？
+电势差 50 mV
+电势差 100 mV
+送钠入浓侧|沿金点从浅蓝液室穿过膜泵看向深蓝液室，两边点阵的疏密标出浓度比。|c_2/c_1=10
+算单份账|抬高浓侧电势时，正钠离子还要多付一笔，把这笔加到固定的浓度代价上。|\Delta G_{\rm tr}=RT\ln10+F\Delta\phi
+看供能上限|沿曲线看金点随电势差增大而下移，用供能除以单份代价，再向下取整。|n\leq-\Delta G_{\rm ATP}/\Delta G_{\rm tr}
+假设两侧稀溶液同为298开尔文，搬运量很小，浓度近似不变，电势差到50毫伏时上限读数约为4.75。
+双室膜泵
+供能上限
+抬高浓侧电势
+===画面===
+const maxVoltage=k===0?50:100;
+const u=ease(t,0,0.9),voltage=maxVoltage*u;
+const chemical=8.314*298*log(10)/1000,electric=96485/1000000;
+const limit=50/(chemical+electric*voltage);
+const baseX=379,baseY=255,dx=2.22,dy=24;
+const px=baseX+dx*voltage,py=baseY-dy*limit;
+const ionX=lerp(68,245,u),poleY=lerp(91,55,voltage/100);
+box(32,105,248,143,ink,0.06,13);
+box(37,131,116,112,blue,0.16,8);
+box(159,131,116,112,blue,0.43,8);
+line(39,131,151,131,blue,2,0.6);
+line(161,131,273,131,blue,2,0.9);
+frame(32,105,248,143,muted,2,0.95,13);
+box(150,106,12,141,faint,1,3);
+line(151,109,151,244,muted,1,0.8);
+line(161,109,161,244,muted,1,0.8);
+for(let j=0;j<20;j++){
+const cx=174+23*(j-4*floor(j/4)),cy=174+14*floor(j/4);
+dot(cx,cy,3.2,aqua,0.83);
+}
+dot(62,183,3.2,aqua,0.83);
+dot(119,220,3.2,aqua,0.83);
+line(50,91,263,91,faint,1,0.8);
+line(54,91,94,91,muted,3,0.9);
+line(219,91,259,91,muted,1,0.55);
+dash(239,91,239,poleY,muted,1,0.8);
+line(219,poleY,259,poleY,violet,3);
+dot(239,poleY,3.4,violet);
+mark(239,poleY-19,"φ",violet);
+mark(68,66,"Na⁺",aqua);
+box(135,135,42,30,violet,1,11);
+frame(135,135,42,30,ink,1.3,0.85,11);
+box(135,145,42,10,faint,1,5);
+arrow(54,150,259,150,ink,1.6,0.62);
+line(68,150,ionX,150,gold,2,0.85);
+ring(68,150,6,gold,1,0.43);
+dot(ionX,150,11,gold,0.16);
+dot(ionX,150,5.5,gold);
+dot(ionX-1.4,148.5,1.6,ink,0.9);
+for(let j=0;j<9;j++){
+const gy=baseY-dy*(j+1);
+line(baseX,gy,601,gy,faint,1,j===2||j===3?0.9:0.45);
+line(baseX-3,gy,baseX,gy,muted,1,0.8);
+}
+arrow(baseX,baseY,608,baseY,muted,1.5);
+arrow(baseX,baseY,baseX,27,muted,1.5);
+mark(361,34,"n",ink);
+mark(596,274,"Δφ",ink);
+const targetX=baseX+dx*maxVoltage,targetY=baseY-dy*50/(chemical+electric*maxVoltage);
+dash(targetX,targetY,targetX,baseY,violet,1,0.5);
+for(let j=0;j<50;j++){
+const v0=2*j,v1=v0+2,vy0=baseY-dy*50/(chemical+electric*v0),vy1=baseY-dy*50/(chemical+electric*v1);
+line(baseX+dx*v0,vy0,baseX+dx*v1,vy1,blue,2.3,v1<=maxVoltage?0.67:0.27);
+const done=max(v0,min(v1,voltage)),doneY=baseY-dy*50/(chemical+electric*done);
+if(done>v0){
+line(baseX+dx*v0,vy0,baseX+dx*done,doneY,aqua,2.8);
+}
+}
+const integerY=baseY-dy*floor(limit),stepAlpha=ease(t,0.61,0.77);
+dash(baseX,py,px,py,gold,1.2,0.64);
+dash(px,py,px,baseY,gold,1.2,0.64);
+line(baseX,integerY,px,integerY,violet,2,stepAlpha*0.8);
+dot(px,integerY,3,violet,stepAlpha);
+ring(baseX,baseY-dy*50/chemical,4,aqua,1.3,0.9);
+ring(targetX,targetY,7,violet,1.4,0.86);
+dot(px,py,9,gold,0.21);
+dot(px,py,4.5,gold);
+meter("电势差",voltage,1,"mV",violet);
+meter("供能上限",limit,2,"Na⁺/ATP",gold);

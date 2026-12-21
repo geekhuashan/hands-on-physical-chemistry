@@ -1,0 +1,36 @@
+同一格进度，三种量怎么变？
+推进反应
+把小格当作物质的量刻度。ξ每增加5.0毫摩尔，蓝槽和紫槽各少一格，青绿槽多一格。槽里的彩色部分就是现量nᵢ，灰虚线标着初量。νᵢ取−1就从初量扣一格，取+1就往初量添一格。
+===画面===
+const extent=15*t
+const acidY=226-6*(25-extent)
+const baseY=226-6*(15-extent)
+const gasY=226-6*extent
+frame(58,69,132,157,muted,2,1,8)
+frame(254,69,132,157,muted,2,1,8)
+frame(450,69,132,157,muted,2,1,8)
+box(60,acidY,128,226-acidY,blue,0.30)
+box(256,baseY,128,226-baseY,violet,0.30)
+box(452,gasY,128,226-gasY,aqua,0.34)
+for(let i=1;i<5;i++){
+const y=226-30*i
+line(60,y,188,y,faint,1)
+line(256,y,384,y,faint,1)
+line(452,y,580,y,faint,1)
+}
+dash(60,76,188,76,muted,2)
+dash(256,136,384,136,muted,2)
+dash(452,226,580,226,muted,2)
+line(60,acidY,188,acidY,blue,3)
+line(256,baseY,384,baseY,violet,3)
+line(452,gasY,580,gasY,aqua,3)
+if(extent>1.5){
+arrow(206,76,206,acidY,red,3)
+arrow(402,136,402,baseY,red,3)
+arrow(598,226,598,gasY,aqua,3)
+}
+mark(124,40,"a",blue)
+mark(320,40,"b",violet)
+mark(516,40,"CO₂",aqua)
+meter("反应进度",extent,1,"mmol",blue)
+meter("产气量",extent,1,"mmol",blue)

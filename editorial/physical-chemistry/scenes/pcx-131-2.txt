@@ -1,0 +1,31 @@
+曲线的斜率怎么变成能量？
+缩短截取间隔
+横轴x等于β乘以能隙ΔE。金点向蓝点靠近时，红色直角的竖边表示ln Z的下降量，除以横轴增量就是割线斜率的相反数。割线趋近蓝点处的切线时，这个比值趋近U／ΔE。
+===画面===
+const h=1.5-1.45*t;
+const a=1;
+const b=a+h;
+const ya=log(1+exp(-a));
+const yb=log(1+exp(-b));
+const q=(ya-yb)/h;
+const u=1/(1+exp(a));
+line(70,250,575,250,muted,2);
+line(70,250,70,45,muted,2);
+mark(595,250,"x",muted);
+mark(70,28,"lnZ",muted);
+for(let i=0;i<80;i++){
+const x0=3*i/80;
+const x1=3*(i+1)/80;
+line(70+160*x0,250-260*log(1+exp(-x0)),70+160*x1,250-260*log(1+exp(-x1)),blue,3);
+}
+dash(230,250,230,250-260*ya,faint,1);
+dash(70,250-260*ya,230,250-260*ya,faint,1);
+line(230,250-260*ya,70+160*b,250-260*yb,gold,3);
+line(230,250-260*ya,70+160*b,250-260*ya,red,2);
+line(70+160*b,250-260*ya,70+160*b,250-260*yb,red,2);
+line(182,250-260*(ya+u*0.3),326,250-260*(ya-u*0.6),aqua,2);
+dot(230,250-260*ya,4,blue);
+dot(70+160*b,250-260*yb,4,gold);
+mark(230+80*h,145,"Δx",red);
+meter("负割线斜率",q,4,"",gold);
+meter("能量比",u,4,"",aqua);

@@ -1,0 +1,32 @@
+冰和水的焓怎么加起来？
+融掉十克冰
+上槽示意一百克冰水，蓝冰从五十克减到四十克，青水就从五十克增到六十克。下方同色带把两份质量各乘自己的比焓，再首尾接成总焓 H。为画出两段长度，示意选取使 hₛ＝L 的焓零点。
+===画面===
+const x=0.5+0.1*t
+const iceWidth=472*(1-x)
+const solidH=220*(1-x)
+const liquidH=440*x
+mark(84+iceWidth/2,46,"1−x",blue)
+mark(84+iceWidth+(472-iceWidth)/2,46,"x",aqua)
+box(84,70,iceWidth,72,blue,0.19)
+box(84+iceWidth,70,472-iceWidth,72,aqua,0.22)
+frame(84,70,472,72,muted,2,1,6)
+line(84+iceWidth,71,84+iceWidth,141,blue,3)
+line(99,86,84+iceWidth-14,86,blue,2,0.45)
+line(96,123,125,94,blue,2,0.35)
+line(132,131,155,108,blue,2,0.25)
+for(let i=0;i<5;i++){
+const ripple=84+iceWidth+17+i*(472-iceWidth-30)/5
+line(ripple,100,ripple+15,100,aqua,2,0.55)
+line(ripple+4,119,ripple+19,119,aqua,2,0.35)
+}
+arrow(84+iceWidth/2,154,84+solidH/2,204,blue,2)
+arrow(84+iceWidth+(472-iceWidth)/2,154,84+solidH+liquidH/2,204,aqua,2)
+box(84,215,solidH,24,blue,0.72)
+box(84+solidH,215,liquidH,24,aqua,0.8)
+line(84,252,84+solidH+liquidH,252,muted,1.5)
+line(84,246,84,252,muted,1.5)
+line(84+solidH+liquidH,246,84+solidH+liquidH,252,muted,1.5)
+mark(84+(solidH+liquidH)/2,274,"H",ink)
+meter("冰质量",100*(1-x),1,"g",blue)
+meter("水质量",100*x,1,"g",aqua)

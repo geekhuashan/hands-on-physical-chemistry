@@ -1,0 +1,35 @@
+为什么两份热容要加起来？
+一起升温
+茶和内胆从同一温度一起升温，蓝格和青绿格分别记录两者吸收的热量，每满一格是60焦耳。两份热容相加为900焦耳每开尔文，乘以1开尔文的温升，得到合计供热900焦耳。
+===画面===
+const rise=t
+const heat=900*rise
+const probe=126-40*rise
+box(91,55,458,146,faint,0.75,18)
+frame(91,55,458,146,muted,2,18)
+box(105,56,430,130,aqua,0.24,12)
+box(120,58,362,112,faint,1,8)
+box(120,92,362,78,gold,0.23,8)
+line(121,92,481,92,gold,2,0.65)
+line(238,79,238,146,muted,10,0.25)
+line(507,79,507,146,muted,10,0.25)
+dash(216,126,526,126,muted,1,0.75)
+line(238,probe,238,146,blue,6)
+line(507,probe,507,146,aqua,6)
+dot(238,146,8,blue)
+dot(507,146,8,aqua)
+arrow(301,224,301,174,blue,3,0.35+0.65*rise)
+arrow(508,224,508,186,aqua,3,0.35+0.65*rise)
+for(let i=0;i<15;i++){
+const x=119+26*i
+const color=i<14?blue:aqua
+frame(x,229,22,42,color,1,0.65,2)
+if(rise>0){
+box(x+2,269-38*rise,18,38*rise,color,0.8,1)
+}
+}
+mark(238,34,"C_w",blue)
+mark(507,34,"C_b",aqua)
+mark(367,109,"ΔT",muted)
+meter("共同升温",rise,2,"K",gold)
+meter("合计供热",heat,0,"J",blue)

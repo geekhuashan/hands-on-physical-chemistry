@@ -1,0 +1,29 @@
+三颗珠子为什么要九个坐标？
+沿桌沿推珠串
+每颗珠旁的三条蓝线指向三个坐标方向。沿桌沿把整串推远1毫米，三颗珠都沿金箭头挪了1毫米，这次平动只报一个数就够了。要单独记下每颗珠的位置，仍得每颗报三个数，所以a取3时，f就是9。
+===画面===
+const dx = 62*t
+line(55,225,494,225,muted,2)
+line(494,225,580,171,muted,2)
+line(580,171,141,171,muted,2)
+line(141,171,55,225,muted,2)
+mark(536,235,"x",muted)
+mark(579,203,"y",muted)
+mark(77,111,"z",muted)
+for(let i=0;i<3;i++){
+const x0 = 154+140*i
+const x = x0+dx
+dash(x,151,x,200,muted,1)
+oval(x,200,13,4,muted,0.22)
+ring(x0,151,13,muted,1.5,0.55)
+arrow(x,151,x+41,151,blue,1.8)
+arrow(x,151,x+32,130,blue,1.8)
+arrow(x,151,x,106,blue,1.8)
+if(dx>2){
+arrow(x0,178,x,178,gold,2.5)
+}
+dot(x,151,13,ink)
+dot(x-4,147,3,faint,0.8)
+}
+meter("平移距离",t,2,"mm",gold)
+meter("坐标数",9,0,"",blue)

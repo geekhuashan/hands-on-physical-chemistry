@@ -1,0 +1,30 @@
+两种糖固定，Q为何变大？
+调高产物比例
+两块矩形等高且高度固定，对应相等的两种糖活度。青色宽度随ADP活度增大，蓝色宽度随ATP活度减小。两块着色面积分别表示产物和反应物的活度乘积，青蓝面积之比Q从1升到1000。
+===画面===
+const adp=pow(10,t)
+const atp=pow(10,-2*t)
+const wTop=23*adp
+const wBottom=23*atp
+frame(77,42,486,216,faint,2,1,19)
+line(102,150,538,150,ink,2)
+frame(205,63,230,66,aqua,1,0.48)
+frame(205,171,230,66,blue,1,0.48)
+box(205,63,wTop,66,aqua,0.56)
+box(205,171,wBottom,66,blue,0.56)
+line(205+wTop,63,205+wTop,129,aqua,2)
+line(205+wBottom,171,205+wBottom,237,blue,0.45)
+for(let i=0;i<3;i++){
+const y=63+22*i
+line(205,y,205+wTop,y,aqua,1,0.84)
+line(205,y+108,205+wBottom,y+108,blue,1,0.84)
+}
+line(181,63,181,129,muted,2)
+line(181,171,181,237,muted,2)
+mark(134,96,"G6P",ink)
+mark(134,204,"Glc",ink)
+mark(502,96,"ADP",aqua)
+mark(502,204,"ATP",blue)
+mark(583,150,"Q",ink)
+meter("反应商",adp/atp,2,"",gold)
+meter("ATP活度比",atp,3,"",blue)

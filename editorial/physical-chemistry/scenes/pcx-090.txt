@@ -1,0 +1,68 @@
+同重的铜勺铝勺谁更费热？
+铜 63.5 g
+铝 63.5 g
+勺柄升温|沿虚线看勺柄的放大剖面，勺形保持稳定，亮点在各自的平衡位置两侧往返。|E_x=\tfrac12mv_x^2+\tfrac12\kappa x^2
+数能量项|升温时蓝圈扩大，每个独立振动模式各有一项动能和势能，把约三倍于原子数的模式加总。|U\approx6N\cdot\tfrac12k_BT=3Nk_BT
+读出热量|把右图金点投到两轴，横向读升温，纵向读增能，同样升十开尔文时线越陡就越费热。|\Delta U\approx(m/M)3R\Delta T
+假设两块金属定容并满足经典谐振近似，忽略电子贡献，铜从三百开尔文升高十开尔文约需补入249.4焦耳，蓝圈为振幅放大示意。
+金属勺柄
+升温与增能
+缓缓加热
+===画面===
+const u=ease(t,0,0.94), warming=10*u, temperature=300+warming;
+const metal=k===0?gold:aqua, molarMass=k===0?63.5:27.0, heat=63.5/molarMass*3*8.314*warming;
+const baseX=383, baseY=248, run=210, scaleY=0.32, px=baseX+run*u, py=baseY-scaleY*heat;
+const amplitude=8*sqrt(temperature/300), phase=2*pi*7*t;
+box(0,0,640,300,faint);
+line(320,26,320,274,faint,1,0.6);
+box(83,59,198,20,muted,1,10);
+box(83,61,196,15,metal,0.65,7);
+oval(77,69,49,30,muted);
+oval(77,67,46,26,metal,0.89);
+oval(76,66,37,19,ink,0.19);
+oval(77,69,32,14,metal,0.66);
+line(115,64,267,64,ink,2,0.4);
+frame(181,56,30,26,ink,1,0.85,4);
+dash(182,84,45,126,muted,1,0.75);
+dash(210,84,276,126,muted,1,0.75);
+box(36,126,247,143,blue,0.09,12);
+frame(36,126,247,143,metal,2,0.75,12);
+for(let i=0;i<15;i++){
+const col=i%5, row=floor(i/5), x=65+47*col, y=153+44*row;
+if(col<4){
+line(x,y,x+47,y,muted,1,0.27);
+}
+if(row<2){
+line(x,y,x,y+44,muted,1,0.27);
+}
+}
+for(let i=0;i<15;i++){
+const x=65+47*(i%5), y=153+44*floor(i/5), angle=phase+i*1.83, direction=i*2.4;
+const dx=amplitude*cos(angle)*cos(direction), dy=amplitude*cos(angle)*sin(direction);
+ring(x,y,8,muted,1,0.34);
+ring(x,y,amplitude*1.85,blue,1.4,0.71);
+dot(x,y,1.6,ink,0.65);
+line(x,y,x+1.85*dx,y+1.85*dy,metal,1.5,0.8);
+dot(x+1.85*dx,y+1.85*dy,4.8,metal);
+}
+for(let i=0;i<5;i++){
+const gx=baseX+run*i/4, gy=baseY-48*i;
+line(gx,53,gx,baseY,faint,1,0.75);
+line(baseX,gy,593,gy,faint,1,0.75);
+}
+arrow(baseX,baseY,610,baseY,muted,1.7);
+arrow(baseX,baseY,baseX,39,muted,1.7);
+mark(597,270,"ΔT",ink);
+mark(385,25,"ΔU",ink);
+const copperEnd=baseY-scaleY*3*8.314*10, aluminumEnd=baseY-scaleY*63.5/27*3*8.314*10;
+dash(baseX,baseY,593,copperEnd,gold,2,k===0?0.65:0.38);
+dash(baseX,baseY,593,aluminumEnd,aqua,2,k===1?0.65:0.38);
+ring(593,copperEnd,4,gold,1.4,0.8);
+ring(593,aluminumEnd,4,aqua,1.4,0.8);
+dash(px,py,px,baseY,muted,1,0.88);
+dash(baseX,py,px,py,muted,1,0.88);
+line(baseX,baseY,px,py,metal,3);
+ring(px,py,10,gold,1,0.45);
+dot(px,py,5,gold);
+meter("勺柄温度",temperature,2,"K",blue);
+meter("振动增能",heat,1,"J",blue);

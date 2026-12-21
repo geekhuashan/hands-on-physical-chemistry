@@ -1,0 +1,72 @@
+石膏还在，水里究竟溶了多少？
+小块石膏
+大块石膏
+清水藏盐|杯底石膏逐渐缩小，水中蓝绿粒子逐渐显现，观察探头读数随溶解上升。|c_+=c_-=s
+两路相加|蓝绿离子向相反电极移动，右图两条细线的高度相加，得到金色点的高度。|\Delta\kappa=s(0.0119+0.0160)
+读数倒推|沿金色虚线从电导差找到浓度，终点两种石膏都算得每升约一点三八克。|s=\frac{0.2234-0.0002}{0.0279}=8.0
+假设25摄氏度，终点电导率0.2234 S/m；忽略离子对，粒子与趋近平衡过程均为示意，大块仅假设更快达到同一终点。
+杯底与探头
+浓度与电导差
+继续轻搅浸泡
+===画面===
+const u=ease(t,0,0.9),a=k===0?1.5:3;
+const q=(1-exp(-a*u))/(1-exp(-a)),s=8*q,dk=0.0279*s,kap=0.0002+dk;
+const gx=374,gy=254,gw=218,gh=210,px=gx+gw*q,py=gy-gh*q;
+const rockw=(k===0?48:76)-12*q,rockh=(k===0?29:45)-7*q;
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+box(49,89,217,164,blue,0.08,8);
+line(49,89,266,89,aqua,2,0.65);
+line(46,61,46,254,ink,3);
+line(46,254,269,254,ink,3);
+line(269,61,269,254,ink,3);
+oval(157,252,106,7,muted,0.16);
+box(103,35,111,15,muted,1,5);
+line(124,50,124,75,muted,5);
+line(194,50,194,75,muted,5);
+box(119,73,10,93,ink,0.85,3);
+box(189,73,10,93,ink,0.85,3);
+line(129,78,189,78,muted,2);
+mark(124,60,"−",blue);
+mark(194,60,"+",aqua);
+dash(49,89,43,89,muted,2);
+dash(49,130,43,130,muted,2);
+dash(49,171,43,171,muted,2);
+dash(49,212,43,212,muted,2);
+frame(157-(k===0?48:76)/2,247-(k===0?29:45),k===0?48:76,k===0?29:45,muted,1,0.5,7);
+box(157-rockw/2,247-rockh,rockw,rockh,ink,0.8,7);
+line(157-rockw/2+8,242,155,247-rockh+5,muted,2,0.8);
+line(161,242,157+rockw/2-7,247-rockh+8,muted,2,0.8);
+for(let i=0;i<12;i++){
+const row=floor(i/4),col=i-4*row,drift=11*sin(2*pi*u+i*0.8),yy=107+row*40+5*sin(pi*u+i);
+const xx=76+col*49;
+dot(xx-drift,yy,4,blue,0.12+0.88*q);
+dot(xx+drift+12,yy+15,4,aqua,0.12+0.88*q);
+}
+arrow(169,119,143,119,blue,2,0.35+0.65*q);
+arrow(143,145,169,145,aqua,2,0.35+0.65*q);
+arc(157,210,65,3.65,5.55,muted,2,0.45);
+arrow(201,169,210,181,muted,2,0.45);
+for(let i=0;i<5;i++){
+const xx=gx+gw*i/4,yy=gy-gh*i/4;
+line(xx,44,xx,254,faint,1,0.45);
+line(gx,yy,592,yy,faint,1,0.45);
+}
+arrow(gx,gy,606,gy,muted,2);
+arrow(gx,gy,gx,30,muted,2);
+mark(609,272,"s",ink);
+mark(370,20,"Δκ",ink);
+line(gx,gy,592,44,muted,2,0.45);
+line(gx,gy,592,gy-gh*0.0119/0.0279,blue,2,0.6);
+line(gx,gy,592,gy-gh*0.0160/0.0279,aqua,2,0.6);
+line(gx,gy,px,py,gold,4);
+dash(px,gy,px,py,gold,1.5,0.8);
+dash(gx,py,px,py,gold,1.5,0.8);
+line(px,gy,px,gy-gh*q*0.0119/0.0279,blue,6,0.9);
+line(px,gy-gh*q*0.0119/0.0279,px,py,aqua,6,0.9);
+ring(592,44,7,ink,1.5,0.5);
+dot(gx,gy,4,ink);
+dot(px,py,6,gold);
+dot(px,gy-gh*q*0.0119/0.0279,3,ink);
+meter("电导率",kap,4,"S/m",blue);
+meter("溶解量",s*0.172,2,"g/L",gold);

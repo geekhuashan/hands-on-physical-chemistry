@@ -1,0 +1,39 @@
+同样一勺为何多吸18焦？
+摊平两块梯形
+两块底都宽0.01摩尔。金角绕虚线中点从上方转进左侧缺口，梯形等面积变成矩形。虚线高度是两端的平均值。矩形的高乘底宽，第一勺吸热41焦耳，第十勺吸热59焦耳，相差18焦耳。
+===画面===
+const base=244
+const w=132
+const s=25
+const angle=-pi*t
+line(63,base,587,base,muted,2)
+line(63,base,63,38,muted,2)
+mark(42,48,"h",ink)
+mark(609,244,"nʙ",ink)
+for(let i=0;i<2;i++){
+const x=109+287*i
+const lo=4+1.8*i
+const hi=lo+0.2
+const avg=(lo+hi)/2
+const y=base-s*avg
+const d=s*(hi-avg)
+const mid=x+w/2
+for(let j=0;j<66;j++){
+const u=2*j+1
+const top=y+d*max(0,1-2*u/w)
+line(x+u,top,x+u,base,blue,2,0.32)
+}
+line(x,base,x,y+d,blue,2)
+line(x+w,base,x+w,y,blue,2)
+line(x,y+d,mid,y,blue,1.5)
+dash(x-13,y,x+w+13,y,violet,1.5)
+for(let j=0;j<33;j++){
+const u=2*j+1
+const v=-d*u/(w/2)
+line(mid+u*cos(angle),y+u*sin(angle),mid+u*cos(angle)-v*sin(angle),y+u*sin(angle)+v*cos(angle),gold,2,0.82)
+}
+line(mid,y,mid+(w/2)*cos(angle)+d*sin(angle),y+(w/2)*sin(angle)-d*cos(angle),gold,1.5)
+mark(mid,272,i==0?"q₁":"q₁₀",ink)
+}
+meter("已转过角度",180*t,0,"°",gold)
+meter("两勺热量差",1000*0.01*((5.8+6)/2-(4+4.2)/2),0,"J",violet)

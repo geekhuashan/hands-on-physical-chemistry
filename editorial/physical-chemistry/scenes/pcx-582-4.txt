@@ -1,0 +1,39 @@
+来回快十倍，紫色会多吗？
+同步加快双向转换
+固定 A 为每升 10 毫摩尔，按预平衡估算，I 约为每升 1.0 毫摩尔。两个转换速率常数同步放大到原来的 10 倍，往返流量均从 2 增至 20 毫摩尔每升每秒，箭头随流量变长、变粗，平衡常数 K 仍为 0.10。右侧出口速率常数保持为每秒 0.020，产物生成速率仍约为 0.020 毫摩尔每升每秒。
+===画面===
+const f=1+9*t;
+const kf=0.20*f;
+const kb=2.0*f;
+const flux=2*f;
+const w=2+0.35*flux;
+const r=116;
+const span=0.10+0.023*flux;
+const dx=r*sin(span/2);
+const dy=r*cos(span/2);
+oval(160,153,70,62,blue,0.12);
+oval(450,153,70,62,violet,0.16);
+arc(305,153,r,pi,1.5*pi-span/2,blue,w);
+arc(305,153,r,1.5*pi+span/2,2*pi,blue,w);
+arc(305,153,r,0,0.5*pi-span/2,violet,w);
+arc(305,153,r,0.5*pi+span/2,pi,violet,w);
+arrow(305-dx,153-dy,305+dx,153-dy,blue,w);
+arrow(305+dx,153+dy,305-dx,153+dy,violet,w);
+for(let i=0;i<8;i++){
+const ang=2*pi*i/8;
+dot(160+39*cos(ang),153+33*sin(ang),4,blue);
+}
+for(let i=0;i<4;i++){
+const ang=2*pi*i/4;
+dot(450+30*cos(ang),153+25*sin(ang),5,violet);
+}
+line(520,153,550,153,muted,3);
+frame(550,141,12,24,muted,2,1,2);
+arrow(565,153,600,153,gold,3);
+mark(160,153,"A",blue);
+mark(450,153,"I",violet);
+mark(305,87,"K",ink);
+mark(556,108,"k₂",ink);
+mark(600,195,"P",gold);
+meter("送入流量",flux,1,"mmol L⁻¹ s⁻¹",blue);
+meter("回退流量",flux,1,"mmol L⁻¹ s⁻¹",violet);

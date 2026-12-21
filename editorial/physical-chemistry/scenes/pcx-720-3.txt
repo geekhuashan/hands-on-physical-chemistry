@@ -1,0 +1,35 @@
+球变小了，怎么还量出四格？
+缩小半径尺
+示意中，紫尺每格都是一个半径 a。球心间的金线 ℓ 从160纳米缩到80纳米，紫尺也从每格40纳米缩到20纳米，所以 ℓ/a 始终数出四格。两端蓝球各占一格，中间还剩两格，正好是一颗球的直径。
+===画面===
+const a = 40-20*t
+const ell = 4*a
+const r = 2.22*a
+const x = 320-2*r
+const y = 116
+const ruler = 232
+dot(x,y,r,blue,0.16)
+dot(x+4*r,y,r,blue,0.16)
+ring(x,y,r,blue,2)
+ring(x+4*r,y,r,blue,2)
+oval(x,y,r,r*0.26,blue,0.10)
+oval(x+4*r,y,r,r*0.26,blue,0.10)
+line(x,y,x+4*r,y,gold,4)
+dot(x,y,4,ink)
+dot(x+4*r,y,4,ink)
+mark(320,83,"ℓ",ink)
+line(x+r,y+5,x+r,y+17,blue,2)
+line(x+3*r,y+5,x+3*r,y+17,blue,2)
+line(x+r,y+17,x+3*r,y+17,aqua,3)
+dash(x,y+r+4,x,ruler-7,muted,1)
+dash(x+4*r,y+r+4,x+4*r,ruler-7,muted,1)
+dash(x+r,y+21,x+r,ruler-7,muted,1)
+dash(x+3*r,y+21,x+3*r,ruler-7,muted,1)
+line(x,ruler,x+4*r,ruler,violet,3)
+for(let i=0;i<5;i++){
+const u = x+i*r
+line(u,ruler-7,u,ruler+7,violet,2)
+}
+mark(x+0.5*r,258,"a",ink)
+meter("球心距",ell,0,"nm",gold)
+meter("半径倍数",ell/a,0,"倍",violet)

@@ -1,0 +1,35 @@
+层距变大，角度为何变小？
+撑开相邻晶面
+示意把层距从 0.282 拉到 0.350 纳米，好看清转角。一级峰的金线始终是半个 λ。紫斜边 dₕₖₗ 拉长时，金线占斜边的比例 sinθ 就变小。灰晶面更贴近蓝射线，峰位 2θ 从约 31.69° 降到 25.42°。
+===画面===
+const d = 0.282+0.068*t
+const lambda = 0.154
+const s = lambda/(2*d)
+const theta = asin(s)
+const c = cos(theta)
+const x = 340
+const y = 237
+const w = 520*lambda/2
+const top = y-520*d*c
+const left = x-w
+line(left-145*c,top+145*s,left+115*c,top-115*s,muted,2)
+line(x-145*c,y+145*s,x+160*c,y-160*s,muted,2)
+for(let i=0;i<9;i++){
+const u = 30*i-120
+dot(left+u*c,top-u*s,3,muted,0.55)
+dot(x+u*c,y-u*s,3,muted,0.55)
+}
+dash(left,top,left,y,muted,2)
+line(left,top,x,y,violet,4)
+arrow(x,y,571,y,blue,3)
+line(left,y,x,y,gold,5)
+line(left,y-10,left+10,y-10,muted,1)
+line(left+10,y-10,left+10,y,muted,1)
+dot(left,top,5,violet)
+dot(x,y,5,ink)
+arc(x,y,113,-theta,0,ink,2)
+mark(476,220,"θ",ink)
+mark((left+x)/2+29,(top+y)/2,"d",violet)
+mark((left+x)/2,265,"λ/2",gold)
+meter("晶面层距",d,3,"nm",violet)
+meter("峰位",2*theta*180/pi,2,"°",blue)

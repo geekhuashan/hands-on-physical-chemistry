@@ -1,0 +1,39 @@
+切线变平，活化能怎么变？
+沿曲线升温
+纵轴ℓ是速率与参考速率之比的自然对数。青色直角的两边给出切线上的对数变化和倒温变化。升温时金点左移，切线变平。斜率乘以−R得活化能，从60.0降到54.0千焦每摩尔，其中包含活化焓和RT。
+===画面===
+const R = 8.314
+const A = -208.3 + R
+const T = 300 + 30*t
+const dx = 1/300 - 1/330
+const E = 60000 + A*(T-300)
+const L = (60000*(1/300-1/T)+A*(log(T/300)+300/T-1))/R
+const x = 555 - 450*(1/300-1/T)/dx
+const y = 231 - 77*L
+const m = 77*E*dx/(450*R)
+const q = max(91,min(432,x-55))
+const p = q + 108
+const left = min(q,max(75,x-105))
+const right = min(574,x+105)
+const yq = y + m*(q-x)
+const yp = y + m*(p-x)
+arrow(61,246,592,246,muted,2)
+arrow(61,246,61,31,muted,2)
+mark(581,272,"1/T",muted)
+mark(108,29,"ℓ",muted)
+dash(61,231,555,231,faint,1)
+dash(x,y,x,246,muted,1)
+dash(61,y,x,y,muted,1)
+for(let i=0;i<60;i++){
+const a = 1/330 + dx*i/60
+const b = a + dx/60
+const ya = 231 - 77*(60000*(1/300-a)+A*(-log(300*a)+300*a-1))/R
+const yb = 231 - 77*(60000*(1/300-b)+A*(-log(300*b)+300*b-1))/R
+line(105+450*i/60,ya,105+450*(i+1)/60,yb,blue,3)
+}
+line(left,y+m*(left-x),right,y+m*(right-x),aqua,3)
+line(q,yq,p,yq,aqua,2)
+line(p,yq,p,yp,aqua,2)
+dot(x,y,6,gold)
+meter("当前温度",T,1,"K",blue)
+meter("活化能",E/1000,1,"kJ/mol",gold)

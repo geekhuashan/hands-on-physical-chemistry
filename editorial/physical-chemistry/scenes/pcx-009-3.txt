@@ -1,0 +1,34 @@
+为什么要先乘再减？
+调低今早温度
+上方虚线框住昨晚的340千帕。把 T₂ 调到273开，下方整段跟着 T₂/T₁ 缩到约317千帕。紫色尺仍量出车外的100千帕，从整段扣掉它，青色那截就是表压，约217千帕。
+===画面===
+const temp=293-20*t
+const absolute=340*temp/293
+const gauge=absolute-100
+const left=61
+const scale=1.5
+const initial=left+340*scale
+const end=left+absolute*scale
+const split=end-100*scale
+dash(left,106,initial,106,muted,2)
+dash(initial,106,initial,185,muted,2)
+line(left,99,left,185,muted,2)
+mark((left+initial)/2,78,"p₁",muted)
+box(left,134,end-left,42,blue,0.13,2)
+box(left,136,split-left,38,aqua,0.34,0)
+box(split,136,end-split,38,violet,0.27,0)
+frame(left,134,end-left,42,blue,2,1,2)
+line(split,135,split,179,violet,2)
+dot(end,134,4,gold)
+mark(end-26,111,"p₂",blue)
+dash(split,179,split,211,violet,1)
+dash(end,179,end,211,violet,1)
+line(left,211,split,211,aqua,3)
+line(split,211,end,211,violet,3)
+line(left,205,left,217,aqua,2)
+line(split,205,split,217,violet,2)
+line(end,205,end,217,violet,2)
+mark((left+split)/2,244,"pɡ₂",aqua)
+mark((split+end)/2,244,"pₐ",violet)
+meter("今早温度",temp,0,"开尔文",gold)
+meter("今早表压",gauge,0,"千帕",aqua)

@@ -1,0 +1,32 @@
+两颗单飞的碘要数几次？
+加热碘蒸气
+总压固定为一巴，升温时更多碘分子拆成单个原子。按气体粒子数，贴近的一对算一个分子，分开的各算一个原子，热端单个原子约占百分之四十二。若把分子里的碘也逐颗计入总数，游离份额约为百分之二十七。
+===画面===
+const temperature=1000+200*t
+const exponent=1.54*(1/1000-1/temperature)/(8.617*0.00001)
+const equilibrium=0.010*pow(temperature/1000,2.5)*exp(exponent)
+const atomicFraction=2*equilibrium/(equilibrium+sqrt(equilibrium*equilibrium+4*equilibrium))
+const freeFraction=atomicFraction/(2-atomicFraction)
+const splitCount=30*freeFraction
+frame(38,63,564,194,ink,3,1,20)
+line(58,69,580,69,muted,1,0.45)
+line(58,251,580,251,muted,1,0.45)
+for(let i=0;i<30;i++){
+const row=floor(i/10)
+const column=i-10*row
+const order=i*13-30*floor(i*13/30)
+const split=clip(splitCount-order)
+const x=78+54*column+3*sin(i*7)
+const y=101+57*row+4*cos(i*5)
+const dx=5+12*split
+const dy=(4+7*split)*cos(i*2)
+oval(x,y,17,12,aqua,0.23*(1-split))
+dot(x-dx,y-dy,4.5,aqua,1-split)
+dot(x+dx,y+dy,4.5,aqua,1-split)
+dot(x-dx,y-dy,4.5,blue,split)
+dot(x+dx,y+dy,4.5,blue,split)
+}
+mark(78,38,"I",blue)
+mark(187,38,"I₂",aqua)
+meter("原子摩尔分数",100*atomicFraction,1,"%",blue)
+meter("游离份额",100*freeFraction,1,"%",aqua)

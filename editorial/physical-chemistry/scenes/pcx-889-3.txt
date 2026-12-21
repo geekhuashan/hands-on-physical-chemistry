@@ -1,0 +1,39 @@
+少掉的游离客体去了哪儿？
+增加主体浓度
+示意中每颗完整金珠代表0.25毫摩尔每升，淡珠代表其中一部分。左边游离的G从四颗减到两颗，右边筒里的珠子从四颗增到六颗。右边每个占用的筒恰装一客，所以这一份是θ[H]ₜₒₜ，两边合计始终八颗。
+===画面===
+const h=2+2.5*t
+const q=h-1
+const g=4/(sqrt(q*q+8)+q)
+const bound=2-g
+frame(45,93,190,118,blue,2,0.65,19)
+line(50,118,230,118,blue,1,0.55)
+for(let i=0;i<4;i++){
+const col=i-2*floor(i/2)
+const x=102+78*col
+const y=143+42*floor(i/2)
+const f=clip(4*g-i)
+oval(x,y,12,8,gold,f)
+oval(x-3,y-2,4,2,ink,0.12*f)
+}
+arrow(255,151,313,151,aqua,3,0.85)
+for(let i=0;i<18;i++){
+const row=i-3*floor(i/3)
+const x=343+46*floor(i/3)
+const y=112+48*row
+const f=clip(4*h-i)
+const p=clip(4*bound-i)
+box(x-15,y,30,23,blue,0.19*f,4)
+oval(x,y+20,15,5,blue,0.22*f)
+oval(x,y,15,7,blue,0.48*f)
+oval(x,y,11,4,ink,0.17*f)
+oval(x,y,9,6,gold,p)
+}
+mark(140,66,"[G]",gold)
+mark(458,66,"[HG]",aqua)
+mark(320,257,"Gₜₒₜ",ink)
+line(63,239,578,239,muted,2)
+line(63,230,63,239,muted,2)
+line(578,230,578,239,muted,2)
+meter("游离客体",g,2,"mmol/L",gold)
+meter("包合客体",bound,2,"mmol/L",aqua)

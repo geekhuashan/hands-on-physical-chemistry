@@ -1,0 +1,33 @@
+每克的面积怎么变成总面积？
+增加载体质量
+示意把同批载体分成三份，每份1克，蓝色孔壁表示选中的部分。拖到2.0克，就选中了两份各50平方米的孔壁，合计100平方米。式中S乘m_s，就是把每克可接触的面积按质量累加，克随之约掉。
+===画面===
+const m=1+2*t;
+const a=50*m;
+const edge=65+170*m;
+box(65,85,510,140,faint,0.5,8)
+box(65,85,170*m,140,blue,0.12,8)
+frame(65,85,510,140,muted,2,1,8)
+for(let i=0;i<12;i++){
+const x=77+42*i;
+const y=112+14*(i%2);
+line(x,y,x+15,y+48,muted,5,0.4)
+line(x+15,y+48,x+30,y,muted,5,0.4)
+const p=clip((edge-x)/15);
+const q=clip((edge-x-15)/15);
+if(p>0){
+line(x,y,x+15*p,y+48*p,blue,5)
+}
+if(q>0){
+line(x+15,y+48,x+15+15*q,y+48-48*q,blue,5)
+}
+}
+dash(235,85,235,225,muted,1)
+dash(405,85,405,225,muted,1)
+line(edge,73,edge,237,gold,3)
+arrow(65,255,edge,255,blue,2)
+line(65,248,65,262,blue,2)
+mark(320,53,"S",ink)
+mark(320,279,"A",blue)
+meter("载体质量",m,1,"克",gold)
+meter("总面积",a,0,"平方米",blue)

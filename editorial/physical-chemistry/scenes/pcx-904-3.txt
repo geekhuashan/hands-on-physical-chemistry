@@ -1,0 +1,29 @@
+停在最远处，怎么还在加速？
+推进圆周投影
+这里假设振幅为1 cm、频率为1 Hz，圆周投影只作几何示意。金点走到右端，蓝投影的 x 最大，红色加速度却朝左。转过四分之一圈，x 与加速度同时归零，两者始终反向，正对应式子中带负号的 x。
+===画面===
+const theta=2*pi*t;
+const px=320+90*cos(theta);
+const py=137+90*sin(theta);
+const x=0.01*cos(theta);
+const a=-4*pi*pi*x;
+ring(320,137,90,faint,2);
+line(200,137,440,137,muted,2);
+line(320,35,320,250,muted,2);
+mark(462,137,"x",muted);
+mark(320,269,"y",muted);
+dash(px,py,px,137,muted,2);
+line(320,137,px,py,gold,3);
+arc(320,137,72,theta-0.32,theta,gold,3);
+dot(px,py,9,gold);
+dot(px,137,7,blue);
+dot(320,137,3,ink);
+line(155,235,485,235,muted,2);
+dash(320,217,320,253,faint,2);
+line(px,223,px,247,blue,3);
+arrow(px,235,px-75*cos(theta),235,red,4);
+mark(510,235,"a",red);
+mark(180,137,"−",muted);
+mark(435,107,"+",muted);
+meter("位移",x*100,2,"cm",blue)
+meter("加速度",a,2,"m/s²",red)

@@ -1,0 +1,29 @@
+功率翻倍，颗数怎么算？
+增加光功率
+沿金点向下读P，向左读Ṅ。用hc除以λ，先算出一颗光子的能量Eγ，再拿每秒的能量P除以它。650纳米红光的Eγ固定，P从1.00增到2.00毫瓦，Ṅ也从约3.27增到6.54千万亿颗每秒。
+===画面===
+const power = 1+t
+const energy = 6.63*3.00/6.50
+const rate = power*10/energy
+const slope = 10/energy
+const x = 90+220*power
+const y = 249-28*rate
+const midY = 249-28*slope
+const topY = 249-56*slope
+arrow(90,249,603,249,muted,2)
+arrow(90,249,90,29,muted,2)
+dash(90,midY,310,midY,faint,2)
+dash(310,midY,310,249,faint,2)
+dash(90,topY,530,topY,faint,2)
+dash(530,topY,530,249,faint,2)
+line(90,249,552,249-28*2.10*slope,blue,3)
+dot(310,midY,4,blue)
+dot(530,topY,4,blue)
+dash(90,y,x,y,gold,2)
+dash(x,y,x,249,gold,2)
+ring(x,y,9,gold,2)
+dot(x,y,5,gold)
+mark(592,275,"P",ink)
+mark(61,43,"Ṅ",ink)
+meter("光功率",power,2,"mW",gold)
+meter("光子速率",rate,2,"10¹⁵ s⁻¹",blue)

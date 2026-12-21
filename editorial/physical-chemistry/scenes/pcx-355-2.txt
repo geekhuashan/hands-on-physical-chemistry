@@ -1,0 +1,38 @@
+恒压时为何多一个T？
+给气体升温
+示意中，蓝框是固定的v*，活塞围出的空间是kᵦT除以p°。从300升到600开尔文，顶上的负载原样保留，活塞升高，体积比从1变成2。这个比值乘上ψᵢ，就把参考体积换成了标准压力下的体积。
+===画面===
+const T=300+300*t
+const ratio=T/300
+const x=103
+const w=344
+const base=237
+const h=76*ratio
+const piston=base-h
+box(x,piston,w,h,aqua,0.16)
+box(x,base-76,w,76,blue,0.13)
+line(x,57,x,base,ink,3)
+line(x+w,57,x+w,base,ink,3)
+line(x,base,x+w,base,ink,4)
+dash(x,base-76,x+w,base-76,blue,2)
+box(x+2,piston-8,w-4,8,muted,1,2)
+box(235,piston-30,80,21,ink,0.88,3)
+line(247,piston-25,303,piston-25,faint,1.5)
+arrow(165,piston-34,165,piston-11,muted,2)
+arrow(385,piston-34,385,piston-11,muted,2)
+mark(275,piston-45,"p°",ink)
+for(let i=0;i<18;i++){
+const px=x+30+55*(i-6*floor(i/6))+7*sin(9*t+i)
+const py=base-h*(0.2+0.29*floor(i/6))+4*cos(10*t+2*i)
+dot(px,py,3,blue,0.85)
+}
+line(469,base-76,469,base,blue,1.5)
+line(464,base-76,474,base-76,blue,1.5)
+line(464,base,474,base,blue,1.5)
+mark(493,base-38,"v*",blue)
+line(534,piston,534,base,aqua,2)
+line(529,piston,539,piston,aqua,2)
+line(529,base,539,base,aqua,2)
+mark(561,(piston+base)/2,"v°",ink)
+meter("温度",T,0,"K",gold)
+meter("体积比",ratio,2,"1",blue)

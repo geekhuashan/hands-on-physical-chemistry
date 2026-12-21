@@ -1,0 +1,32 @@
+为什么压强少升，熵却多增？
+在末温扩容
+灰虚线是10.0升时的胎腔边界，蓝线标出当前边界。温度保持330开尔文，扩到10.5升时，绝对压强从约274降至261千帕。相较于只升温，扩容让总熵增多出约0.406焦耳每开尔文。
+===画面===
+const V = 10+0.5*t
+const rx = 205*V/10
+const cx = 96+rx
+const cy = 151
+const ry = 74
+const p = 8.314*330/(V/1000)
+const S = 20.8*log(330/300)+8.314*log(V/10)
+oval(cx,cy,rx+15,ry+13,ink,0.18)
+oval(cx,cy,rx+10,ry+9,ink,0.21)
+oval(cx,cy,rx,ry,blue)
+oval(cx,cy,rx-3,ry-3,aqua)
+for(let i=0;i<40;i++){
+const a = 2*pi*i/40
+const b = a+2*pi*0.54/40
+line(301+205*cos(a),cy+ry*sin(a),301+205*cos(b),cy+ry*sin(b),muted,2)
+}
+for(let i=0;i<20;i++){
+const a = 2*pi*i/20
+line(cx+(rx+8)*cos(a),cy+(ry+7)*sin(a),cx+(rx+14)*cos(a),cy+(ry+12)*sin(a),ink,1,0.54)
+}
+dash(506,151,506,251,muted,1)
+line(cx+rx,151,cx+rx,102,blue,1)
+line(cx+rx,102,558,68,blue,1)
+mark(578,55,"V₂",ink)
+mark(506,266,"V₁",ink)
+mark(301,151,"T₂",ink)
+meter("总熵增",S,2,"J/K",gold)
+meter("绝对压强",p/1000,0,"kPa",blue)

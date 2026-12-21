@@ -1,0 +1,70 @@
+同样浓的香料液，瓶顶为何差一倍？
+基底甲 γ=1
+基底乙 γ=2
+看瓶顶|沿细管缓慢补入香料，青色液面上方仍在来回交换，金色表针随平衡分压向右转动。|\displaystyle p_i=\gamma_i x_i p_i^*
+找斜率|右侧金点沿对数曲线向右上移动，短切线逐渐变缓，同样增压带来的化学势增量变小。|\displaystyle \mathrm{d}\mu_i=RT\,\mathrm{d}p_i/p_i
+读终点|补液停下后比较金点与蓝色理想点，同样组成下换基底使终点分压加倍，化学势差随之改变。|\displaystyle \mu_i-\mu_i^{\mathrm{id}}=RT\ln\gamma_i
+假设298 K、纯香料蒸气压100 Pa，逐个平衡态补液且活度因子恒定，终点摩尔分数0.010时甲读1.0 Pa，粒子仅示意。
+密闭香料瓶
+分压与化学势
+缓慢补入香料
+===画面===
+const u=ease(t,0,0.9),g=k===0?1:2,x=0.002+0.008*u,p=100*g*x,R=8.314,T=298,m=R*T*log(p/100)/1000;
+const px=374+104*p,py=256-67*log(p/0.2),ip=100*x,ix=374+104*ip,iy=256-67*log(ip/0.2);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+for(let i=0;i<5;i++){
+line(374,256-48*i,606,256-48*i,faint,1,0.45);
+}
+box(91,66,132,190,blue,0.06,20);
+box(95,167,124,85,aqua,0.22,10);
+oval(157,167,62,9,aqua,0.34);
+line(95,167,219,167,aqua,2);
+frame(91,66,132,190,ink,3,0.85,20);
+box(118,46,78,24,muted,1,5);
+frame(118,46,78,24,ink,2,0.8,5);
+line(137,46,137,29,ink,3);
+line(137,29,70,29,ink,3);
+line(70,29,70,105,ink,3);
+line(145,46,145,22,ink,3);
+line(145,22,62,22,ink,3);
+line(62,22,62,105,ink,3);
+line(62,105,70,105,ink,2);
+const drop=80+58*((t*5)-floor(t*5));
+dot(141,drop,3,gold,1-u*0.8);
+for(let i=0;i<20;i++){
+const a=i*2.399,b=19+6*(i%5),cx=157+cos(a)*b,cy=205+sin(a)*30;
+dot(cx+2*sin(t*12+i),cy+2*cos(t*10+i),3,blue,0.55);
+}
+for(let i=0;i<4;i++){
+const phase=t*5+i/4,cy=155-43*sin(phase*2*pi),cx=111+i*29;
+dot(cx,cy,3,gold,0.85);
+}
+arrow(105,181,105,144,gold,2,0.8);
+arrow(209,144,209,181,aqua,2,0.8);
+line(223,115,244,115,muted,2);
+ring(257,115,25,muted,2);
+arc(257,115,20,pi,2*pi,faint,3);
+const theta=pi+p*pi/2.2;
+arrow(257,115,257+19*cos(theta),115+19*sin(theta),gold,3);
+dot(257,115,3,ink);
+arrow(374,262,374,37,muted,2);
+arrow(368,256,608,256,muted,2);
+mark(608,274,"p",ink);
+mark(361,32,"μ",ink);
+for(let i=0;i<80;i++){
+const pa=0.2+2*i/80,pb=0.2+2*(i+1)/80;
+line(374+104*pa,256-67*log(pa/0.2),374+104*pb,256-67*log(pb/0.2),blue,2,0.7);
+const qa=0.2+(p-0.2)*i/80,qb=0.2+(p-0.2)*(i+1)/80;
+line(374+104*qa,256-67*log(qa/0.2),374+104*qb,256-67*log(qb/0.2),gold,3);
+}
+dash(px,py,px,256,muted,1,0.8);
+dash(374,py,px,py,muted,1,0.8);
+ring(ix,iy,6,blue,2);
+line(px-12,py+67*12/(104*p),px+12,py-67*12/(104*p),aqua,3);
+if(k===1){
+arrow(ix,iy,px,py,violet,2,0.8);
+}
+dot(px,py,5,gold);
+meter("分压",p,2,"Pa",gold);
+meter("势差",m,2,"kJ/mol",aqua);

@@ -1,0 +1,33 @@
+补给没变，上层怎么越积越慢？
+延长供能时间
+左边蓝箭头是恒定补给 J，槽里蓝色越高，Nᵤ 就越大，右边红箭头所示的流出 Nᵤ/τᵤ 也越长。供能到 100 微秒时，流出约占补给的 63%，所以相减后只剩约 37% 用来增加上层存量。
+===画面===
+const elapsed = 300*t
+const fraction = 1-exp(-elapsed/100)
+const level = 212-112*fraction
+const outlet = 428+147*fraction
+frame(224,83,192,137,muted,2,1,10)
+line(231,212,409,212,faint,1)
+dash(233,100,407,100,muted,1,0.65)
+box(233,level,174,212-level,blue,0.20)
+if (fraction>0) {
+line(233,level,407,level,blue,3)
+}
+for(let i=0;i<5;i++){
+const y = 121+20*i
+line(399,y,407,y,muted,1,0.6)
+}
+line(171,145,224,145,faint,8)
+line(416,178,589,178,faint,8)
+arrow(54,145,212,145,blue,4)
+if (fraction>0.04) {
+arrow(428,178,outlet,178,red,4)
+}
+if (fraction<=0.04) {
+line(428,178,outlet,178,red,4)
+}
+mark(126,113,"J",blue)
+mark(320,53,"Nᵤ",blue)
+mark(506,148,"−",red)
+meter("上层流出",fraction,2,"10¹⁸ m⁻³ s⁻¹",red)
+meter("净积累率",1-fraction,2,"10¹⁸ m⁻³ s⁻¹",blue)

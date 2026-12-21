@@ -1,0 +1,39 @@
+同能量的两个状态都要加吗？
+升高水浴温度
+假设有三个状态，蓝块的E₁取零，青、紫两块的E₂和E₃相同。升温时β变小，指数里的负值更靠近零，两段等长的权重就一起变宽。每个状态各贡献一段，三段拼起来的总长就是Q。
+===画面===
+const temp = 300 + 150 * t
+const energy = 1.38e-23 * 300
+const beta = 1 / (1.38e-23 * temp)
+const weight = exp(-beta * energy)
+const x0 = 108
+const x1 = x0 + 196
+const width = 196 * weight
+const x2 = x1 + width
+const x3 = x2 + width
+mark(155,44,"E₁",ink)
+mark(320,44,"E₂",ink)
+mark(485,44,"E₃",ink)
+frame(99,70,112,70,faint,2,10)
+frame(264,70,112,70,faint,2,10)
+frame(429,70,112,70,faint,2,10)
+oval(155,125,22,4,faint)
+oval(320,125,22,4,faint)
+oval(485,125,22,4,faint)
+dot(155,109,12,blue)
+dot(306,106,12,aqua)
+dot(485,119,12,violet)
+arrow(322,106,353,106,aqua,3)
+arrow(485,103,485,72,violet,3)
+line(155,144,x0+98,190,blue,1.5,0.65)
+line(320,144,x1+width/2,190,aqua,1.5,0.65)
+line(485,144,x2+width/2,190,violet,1.5,0.65)
+box(x0,190,196,35,blue)
+box(x1,190,width,35,aqua)
+box(x2,190,width,35,violet)
+line(x0,241,x3,241,ink,2)
+line(x0,235,x0,247,ink,2)
+line(x3,235,x3,247,ink,2)
+mark((x0+x3)/2,266,"Q",ink)
+meter("水浴温度",temp,0,"K",blue)
+meter("权重和",1+2*weight,2,"1",gold)

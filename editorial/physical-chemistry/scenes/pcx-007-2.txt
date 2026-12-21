@@ -1,0 +1,36 @@
+墙的面积怎么变成盒子的体积？
+拉大立方盒
+蓝色右墙的两条边都长L。金箭头指向左墙，右墙沿这个垂直于墙面的方向扫过L，就得到体积V＝L×L²。粒子数、质量和横向速度的均方值固定时，边长加倍，体积变为八倍，压强降到八分之一。
+===画面===
+const L=0.1*(1+t)
+const size=90*(1+t)
+const dx=0.55*size
+const dy=0.30*size
+const x=320-(size+dx)/2
+const y=144-(size-dy)/2
+const r=x+size
+const b=y+size
+const N=1e20
+const m=6.64e-27
+const V=L*L*L
+dash(x+dx,y-dy,x+dx,b-dy,muted,1)
+dash(x+dx,b-dy,r+dx,b-dy,muted,1)
+dash(x,b,x+dx,b-dy,muted,1)
+frame(x,y,size,size,ink,2)
+line(x,y,x+dx,y-dy,muted,2)
+line(x+dx,y-dy,r+dx,y-dy,muted,2)
+for(let i=0;i<20;i++){
+const u=(i+0.5)/20
+line(r+dx*u,y-dy*u,r+dx*u,b-dy*u,blue,dx/20+1,0.22)
+}
+line(r,y,r+dx,y-dy,blue,3)
+line(r,b,r+dx,b-dy,blue,3)
+line(r+dx,y-dy,r+dx,b-dy,blue,3)
+line(r,y,r,b,blue,3)
+arrow(r,b+17,x,b+17,gold,2)
+mark(r+dx+22,(y+b)/2-dy,"L",ink)
+mark(r+dx/2+12,y-dy/2-23,"L",ink)
+mark(x-23,(y+b)/2,"L",ink)
+mark(x+size/2,(y+b)/2,"V",ink)
+meter("盒子容积",V*1000,2,"L",blue)
+meter("压强",N*m*250000/V,1,"Pa",gold)

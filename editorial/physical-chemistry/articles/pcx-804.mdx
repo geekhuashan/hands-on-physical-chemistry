@@ -1,0 +1,95 @@
+---
+title: "黄瓜越腌越慢，盐在门口堵了吗？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-804"
+summary: "黄瓜刚入盐水，表层先有味，厚处还很淡。边界一直咸，盐为什么越进去越慢？"
+tags: ["生活里的物理化学"]
+---
+
+刀尖挑起一张黄瓜薄片，盘里多了一弯湿亮的绿。两截等厚黄瓜只露出一样大的切面，盐水浓度和温度相同，一截泡100秒，另一截泡400秒。
+
+后捞的那截，咸味已经到了更深的薄片。可要是只数捞起前那一秒穿过切面的盐，哪截进得多？
+
+<Experiment name="pcx-804" revision="e720bf39f22afbf4" />
+
+拖动「延长浸泡」滑杆，在100秒和400秒之间切换。画面从第4秒示意。右图蓝线的起点始终一样高，金色切线却越躺越平。到400秒，盐迹的特征深度翻倍，约为1.26毫米，通量读数减半。起点等高，把差别留给了切面下那道坡。
+
+## 切面一样咸，进盐就一样快？
+
+从切面向里量距离$z$，用米，时间$t$用秒。组织浓度$c$用摩尔每立方米，起初处处为$c_0$。浸入后，组织一侧的表面维持在较高的$c_s$，这个值须与外面盐水的浓度读数区分。要算进盐有多快，得量切面附近每米落下多少浓度。
+
+$$
+j=-D\frac{\partial c}{\partial z}
+$$
+
+<StepFigure name="pcx-804-1" revision="86e8ebf81dd85e45" />
+
+两片之间的浓度差除以间距，间距缩到零，就读到切线斜率$\partial c/\partial z$。向里浓度降低，斜率为负，式中的负号让向内通量$j$为正，单位是摩尔每平方米每秒。均匀组织的扩散系数$D$暂取常数，单位是平方米每秒。
+
+## 盐穿过薄片，能留下多少？
+
+夹住一层薄片，靠外一面进盐，靠里一面出盐。要知道它咸得有多快，就把两面通量的差除以片厚，再让片厚趋近于零。
+
+$$
+\frac{\partial c}{\partial t}=-\frac{\partial j}{\partial z}=D\frac{\partial^2c}{\partial z^2}
+$$
+
+<StepFigure name="pcx-804-2" revision="003e91a5709e9427" />
+
+左边是每立方米每秒积下的盐，右边先用负号把通量沿深度的下降换成积盐。换入上一式，两个负号相消，常数$D$留下，浓度就要沿深度求两次，量的是坡度怎么变。
+
+## 多等四倍，盐迹走多远？
+
+把时间坐标拉到四倍，同一曲线对新时间坐标的导数缩为四分之一。距离坐标拉到两倍，每求一次位置导数就减半，两次也缩为四分之一。只要盐迹离另一端还远，就能用一把随时间伸长的尺把各时刻的曲线叠起来
+
+$$
+\eta=\frac{z}{2\sqrt{Dt}},\qquad u=\frac{c-c_0}{c_s-c_0}=f(\eta)
+$$
+
+<StepFigure name="pcx-804-3" revision="fb5718b66712f324" />
+
+尺长$2\sqrt{Dt}$以米计，位置$\eta$和升幅比例$u$都无单位，$f$是叠出的曲线。固定深度等一会儿，$\eta$以$-\eta/(2t)$的速率下降。固定时间向里走，$\eta$每米增加$1/(2\sqrt{Dt})$。把这两个变化率代回，约去共同因子，就能求曲线的形状。
+
+$$
+f''+2\eta f'=0
+$$
+
+<small className="pc-formula-note">同一深度的读数会随时间向左移，曲线斜率沿刻度的变化等于当地斜率乘读数再乘二后取反。</small>
+
+一撇是斜率，两撇是斜率的变化率。$e^{-\eta^2}$求导恰好会多出因子$-2\eta$，所以斜率是这条钟形曲线乘一个负常数。表面升幅比例为一，深处为零。把当前位置到无穷远的钟形面积除以从零起算的总面积，就把曲线定了下来。
+
+$$
+u=\operatorname{erfc}\!\left(\frac{z}{2\sqrt{Dt}}\right)
+$$
+
+<StepFigure name="pcx-804-4" revision="c4d63dbbc5e5438a" />
+
+这就是余误差函数。刚浸入时，任一固定的内部位置都对应极大的$\eta$，尾部面积趋近于零，组织还保持初始浓度。
+
+<figure className="pc-model not-prose"><fieldset><legend>扩散要穿过多厚的水层</legend><div className="pc-choices"><label><input name="pc-H6-9" className="pc-choice-0" type="radio" value="0" defaultChecked />0.1 mm</label><label><input name="pc-H6-9" className="pc-choice-1" type="radio" value="1" />0.2 mm</label><label><input name="pc-H6-9" className="pc-choice-2" type="radio" value="2" />0.4 mm</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">一维扩散的特征时间 <strong>5 s</strong></span><span className="pc-now pc-now-1">一维扩散的特征时间 <strong>20 s</strong></span><span className="pc-now pc-now-2">一维扩散的特征时间 <strong>80 s</strong></span></div><div className="pc-row pc-row-0"><span>0.1 mm</span><span><b style={{width:"6.250%"}} /></span><span>5 s</span></div><div className="pc-row pc-row-1"><span>0.2 mm</span><span><b style={{width:"25.000%"}} /></span><span>20 s</span></div><div className="pc-row pc-row-2"><span>0.4 mm</span><span><b style={{width:"100.000%"}} /></span><span>80 s</span></div><figcaption>取扩散系数为每秒十亿分之一平方米，用均方位移等于两倍扩散系数乘时间估算。距离增加一倍，时间变为四倍。</figcaption></figure>
+
+## 后捞的更咸，最后一秒呢？
+
+钟形曲线从零起的面积为$\sqrt{\pi}/2$，所以$f$在表面的斜率为$-2/\sqrt{\pi}$。乘上$\eta$每米的增量和浓度差，再按第一式乘$-D$，就得到切面的瞬时通量。
+
+$$
+j(0,t)=(c_s-c_0)\sqrt{\frac{D}{\pi t}}
+$$
+
+<StepFigure name="pcx-804-5" revision="007360783608bc03" />
+
+取$D=10^{-9}\,\mathrm{m^2/s}$、$c_s-c_0=100\,\mathrm{mol/m^3}$，代入$t=100\,\mathrm{s}$，得约$1.78\times10^{-4}\,\mathrm{mol/(m^2\,s)}$。换成400秒，根号里的分母变成四倍，读数降到约$8.92\times10^{-5}\,\mathrm{mol/(m^2\,s)}$。通量仍为正，盐还在积，只是每秒添得少了。
+
+想核对速率，可在两个时刻附近各取同样短的时间窗，用盐水失盐量除以时长和切面面积。模型略去溶胀、组织结合盐和液体流动。若把黄瓜换成背面封住的薄片，盐迹碰到背面后，整片会逐渐趋于同样咸，通量就会偏离这个算法。
+
+把盘里两弯湿亮的薄片并齐，再从两截黄瓜同样深的位置各削一片。选在盐迹拉开的那一段，后捞的那片更咸。舌尖尝到的是盐一路攒下的分量。
+
+<small>生活里的物理化学　·　804　·　[知识树 · 恒浓度边界下的扩散渗入](/topics/physical-chemistry#s-H6.3)</small>
+
+<details>
+<summary>对照课本　·　胡英《物理化学》第六版上册，§H6.3「恒稳与非恒稳态传递过程」，第 229–231 页</summary>
+
+先以两侧浓度恒定的多孔板为例，恒稳态要求各处没有物质积累。通量沿 z 不变，常数 D 使浓度成为直线，端点 c<sub>B</sub>0、c<sub>B</sub>L 与板厚 L 确定斜率及通量。非恒稳态则须同时给出初始条件和边界条件。对微小体积列流入减流出等于积累，以费克第一定律的通量代入，得到式（6-12）的费克第二定律。式（6-13）给出脉冲弥散的高斯解，分布随时间展宽。
+
+</details>

@@ -1,0 +1,28 @@
+两个氢离子要配几个电子？
+推进生成氢气
+蓝色氢离子与紫色电子各走一条通道，两两配齐后汇入右侧氢气。这里示意一摩尔反应逐渐完成，进度到一半，消耗一摩尔H⁺和一摩尔电子，生成半摩尔H₂，所以式中的两个系数必须一起数。
+===画面===
+const q=t;
+const x=lerp(135,385,q);
+const spread=lerp(45,18,q);
+dash(65,90,390,90,faint,2);
+dash(65,210,390,210,faint,2);
+line(390,90,445,150,muted,2);
+line(390,210,445,150,muted,2);
+arrow(445,150,490,150,muted,2);
+ring(535,150,43,faint,2);
+mark(80,45,"H⁺",blue);
+mark(80,255,"e⁻",violet);
+mark(535,80,"H₂",ink);
+dot(x-spread,90,13,blue,1-q);
+dot(x+spread,90,13,blue,1-q);
+ring(x-spread,90,18,blue,2,1-q);
+ring(x+spread,90,18,blue,2,1-q);
+dot(x-spread,210,7,violet,1-q);
+dot(x+spread,210,7,violet,1-q);
+arrow(255,90,305,90,blue,3,1-q);
+arrow(255,210,305,210,violet,3,1-q);
+oval(535,150,35,24,aqua,q);
+ring(535,150,43,aqua,2,q);
+meter("消耗氢离子",2*q,2,"mol",blue);
+meter("生成氢气",q,2,"mol",aqua);

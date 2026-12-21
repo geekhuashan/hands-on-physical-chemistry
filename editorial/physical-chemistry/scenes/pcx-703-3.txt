@@ -1,0 +1,34 @@
+分母怎么把香气也装进来？
+加大香气权重
+这张示意纸片按1、Kₒpₒ、K𝒻p𝒻拼出分母，三段高度相同，长度代表权重。青段一直长0.20份，紫段从0.30份拉到0.80份，整片就从1.50份变成2.00份。青段除以全长，鞋味占位便从约13.3%降到10%。
+===画面===
+const p=lerp(0.30,0.80,t);
+const total=1.20+p;
+const scale=240;
+const left=60;
+const edge=left+scale*total;
+const shoeLeft=left+scale;
+const fragranceLeft=shoeLeft+0.20*scale;
+box(left,100,scale,110,muted,0.22);
+box(shoeLeft,100,0.20*scale,110,aqua,0.65);
+box(fragranceLeft,100,p*scale,110,violet,0.55);
+frame(left,100,scale*total,110,ink,2);
+line(shoeLeft,100,shoeLeft,210,ink,2);
+line(fragranceLeft,100,fragranceLeft,210,ink,2);
+for(let i=0;i<10;i++){
+const x=left+12+i*24;
+line(x,110,x,200,muted,1,0.45);
+}
+line(left,238,edge,238,ink,2);
+line(left,230,left,246,ink,2);
+line(edge,230,edge,246,ink,2);
+line(shoeLeft,77,fragranceLeft,77,aqua,3);
+line(shoeLeft,70,shoeLeft,84,aqua,2);
+line(fragranceLeft,70,fragranceLeft,84,aqua,2);
+arrow(edge-45,155,edge-8,155,violet,3);
+mark(180,59,"1",ink);
+mark(324,49,"0.2",ink);
+mark((fragranceLeft+edge)/2,59,"K𝒻p𝒻",ink);
+mark((left+edge)/2,269,"Σ",ink);
+meter("分母",total,2,"",violet);
+meter("鞋味占位",100*0.20/total,1,"%",aqua);

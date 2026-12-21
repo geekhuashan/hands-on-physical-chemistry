@@ -1,0 +1,81 @@
+---
+title: "两个泡泡相通，小的会赢吗？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-661"
+summary: "一大一小两个肥皂泡连通后，小泡可能继续缩小。直觉里更弱的小泡，为什么反而把气送出去？"
+tags: ["生活里的物理化学"]
+---
+
+拇指刚松开软管，左杯泡顶的亮斑就往下掉，右杯的泡却鼓高了。两只泡蘸的是同一碟泡液，右边半径两厘米，左边一厘米。个头更大的那只，竟然还在收气。
+
+把管子重新捏住，右泡照旧，只把左泡的初始半径减半。再松手的那一刻，两泡之间的压差会变成原来的几倍？
+
+<Experiment name="pcx-661" revision="32033b305fd96892" />
+
+把小泡半径从一厘米拨到半厘米，松开软管。青色箭头仍指向右杯，虚线衬出左泡缩小的轮廓。更值得盯的是两条超压刻线之间的金色线段。它量出刚接通时推动气流的压差。模型把气体总体积视为近似不变，动画里的快慢只作示意。
+
+## 泡面往外挪一点，要花多少功
+
+泡里装了多少气，光看个头就有数。气往哪边走，得比两边的压力。先从泡顶圈出一小块，只看一层气液界面。让它垂直于自身慢慢外移，内外压力一推一顶，净推力做的功等于压差乘以扫过的体积。温度和界面组成近似不变，忽略加速和流动耗散，这笔功就用来铺开新界面。
+
+$$
+dW=\Delta p\,dV=\gamma\,dA
+$$
+
+<StepFigure name="pcx-661-1" revision="ea359ee2016117ea" />
+
+$dW$是功，用焦耳计。$\Delta p$是内压减外压，用帕计。外移扫出的$dV$为正，用立方米计，新增的$dA$也为正，用平方米计。$\gamma$是表面张力，用牛顿每米计，也等于焦耳每平方米，正好标出每多铺一平方米要花多少功。
+
+## 同样挪一步，哪里更费膜
+
+想象沿泡面的两个主弯曲方向各切一刀，两条短截线各贴着一段圆弧。弧往外挪，张角照旧，弧长就按半径增长的比例变长。挪同样的距离，原来半径越小，边拉长的比例越大。
+
+$$
+\frac{dA}{A}=\frac{dh}{R_1}+\frac{dh}{R_2},\qquad dV=A\,dh
+$$
+
+<StepFigure name="pcx-661-2" revision="8e30cdec4fddfa34" />
+
+$R_1$、$R_2$是两段弧的曲率半径，$dh$是外移距离，都用米计。小块原有面积$A$用平方米计，两条边各自拉长的比例相加，就是面积的一阶相对增量。两边同时拉长还会多出一个乘积项，步子减半，它就缩到四分之一。让步子趋近于零，扫出的薄片也就可以按原底面积乘厚度来算。
+
+要知道这点弯曲能撑起多大的压差，就把铺开的面积摊到扫过的体积上。
+
+$$
+\Delta p=\gamma\frac{dA}{dV}=\gamma\left(\frac1{R_1}+\frac1{R_2}\right)
+$$
+
+<small className="pc-formula-note">新增膜面积除以扫过的体积，约掉共同的原面积与外移距离，再乘表面张力得到压差。</small>
+
+把上一式的面积增量除以体积增量，$A$和$dh$一起约掉，只剩两个曲率半径的倒数。倒数的单位是每米，乘上张力就得到帕。弯得越紧，每扫过一点体积就得多铺些膜，顶住膜所需的超压也越大。
+
+## 一层亮膜，为什么要算两次
+
+球面的两个主曲率半径都等于$r$，用米计。液滴只跨一层界面，肥皂泡从内到外要跨液膜的两面，两次压降相加。膜厚远小于$r$，两面张力又相同，就能用同一个半径算两次。
+
+$$
+\Delta p_{\rm drop}=\frac{2\gamma}{r},\qquad \Delta p_{\rm film}=\frac{4\gamma}{r}
+$$
+
+<StepFigure name="pcx-661-3" revision="6e484672d2836cde" />
+
+$\Delta p_{\rm drop}$和$\Delta p_{\rm film}$分别是液滴和泡内比外界高出的压力，都以帕计。杯口远比泡窄时，可把泡近似看成整球。两泡外面是同一大气压，每面张力取每米0.030牛顿。用四乘这个读数，再分别除以0.010米和0.020米，得到12和6牛顿每平方米，也就是12帕和6帕。共同的外压一减就消掉，刚通管时左边高6帕。
+
+<figure className="pc-model not-prose"><fieldset><legend>水中气泡的半径有多大</legend><div className="pc-choices"><label><input name="pc-13-3" className="pc-choice-0" type="radio" value="0" defaultChecked />0.5 mm</label><label><input name="pc-13-3" className="pc-choice-1" type="radio" value="1" />1 mm</label><label><input name="pc-13-3" className="pc-choice-2" type="radio" value="2" />2 mm</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">气泡内外压差 <strong>288 Pa</strong></span><span className="pc-now pc-now-1">气泡内外压差 <strong>144 Pa</strong></span><span className="pc-now pc-now-2">气泡内外压差 <strong>72 Pa</strong></span></div><div className="pc-row pc-row-0"><span>0.5 mm</span><span><b style={{width:"100.000%"}} /></span><span>288 Pa</span></div><div className="pc-row pc-row-1"><span>1 mm</span><span><b style={{width:"50.000%"}} /></span><span>144 Pa</span></div><div className="pc-row pc-row-2"><span>2 mm</span><span><b style={{width:"25.000%"}} /></span><span>72 Pa</span></div><figcaption>选单个气液界面，表面张力取 72 毫牛每米。用两倍表面张力除以半径，半径翻倍，压差减半。</figcaption></figure>
+
+## 半径减半，金线为什么变三倍
+
+杯口、软管、泡液、大泡尺寸和成泡后等待的时间都照旧。小泡半径改成0.005米，超压翻到24帕，再扣掉右边的6帕，压差是18帕，金线长到三倍。泡沿移动的快慢还受管内气流阻力和泡的大小影响。
+
+要是表面活性分子来不及补到大泡新铺开的地方，大泡的张力可能升高。小泡收缩时，表面分子挤得更密，张力可能降低。张力随面积变动得越明显，也就是表面弹性越强，原先的压差就越可能被削弱。
+
+趁两边张力还接近，松开拇指，拿杯沿当尺。左边的亮斑往杯沿落，右边的泡顶抬起来。那一降一升，就是气从高压的左杯流进右杯留下的痕迹。
+
+<small>生活里的物理化学　·　661　·　[知识树 · 曲率造成的压差](/topics/physical-chemistry#s-13.2)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§13.2「弯曲表面上的附加压力和蒸气压」，第 318–324 页</summary>
+
+先对曲面作力或功的平衡，得到附加压力与曲率的联系。Young–Laplace 关系使用两个主曲率半径，球滴只有一个液气界面，肥皂泡须计入两面。再把液相压强变化写成化学势变化，与蒸气的 RTlnp 项相接，得到 Kelvin 式。凸面半径取正，凹面取负，曲率半径须远大于界面厚度。这条路径把毛细上升、微滴较高蒸气压及新相形成的困难接在一起。
+
+</details>

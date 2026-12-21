@@ -1,0 +1,28 @@
+波长缩短，光子能量怎么变？
+缩短波长
+蓝色波形上方的括线跨过相邻两个波峰，表示波长λ。右侧琥珀色箭头的长度表示单个光子的能量。波长从555纳米缩到450纳米时，能量随波长的倒数增大，约为原来的1.23倍。
+===画面===
+const wavelength=lerp(555,450,t)
+const energy=6.62607015*2.99792458*100/wavelength
+const period=0.39*wavelength
+const start=42
+const crest1=start+period/4
+const crest2=crest1+period
+const top=234-25*energy
+dash(32,154,483,154,faint,1)
+for(let i=0;i<96;i++){
+const x1=440*i/96
+const x2=440*(i+1)/96
+line(start+x1,154-31*sin(2*pi*x1/period),start+x2,154-31*sin(2*pi*x2/period),blue,3)
+}
+dash(crest1,99,crest1,123,muted,1)
+dash(crest2,99,crest2,123,muted,1)
+line(crest1,91,crest2,91,blue,2)
+line(crest1,83,crest1,99,blue,2)
+line(crest2,83,crest2,99,blue,2)
+mark((crest1+crest2)/2,58,"λ",ink)
+line(501,234,605,234,faint,2)
+arrow(550,234,550,top,gold,5)
+mark(591,top-9,"Eₚₕ",ink)
+meter("波长",wavelength,0,"nm",blue)
+meter("光子能量",energy,2,"10⁻¹⁹ J",gold)

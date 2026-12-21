@@ -1,0 +1,35 @@
+为什么能量越低，K越大？
+降低第一路能量
+温度固定在298 K。金点随第一路的标准反应自由能降低而向左上方移动，紫点标出固定的第二路。自由能除以RT后取负，再取自然指数，得到纵轴上的平衡常数K。
+===画面===
+const rt=8.314*298
+const g=-3-2*t
+const k1=exp(-1000*g/rt)
+const k2=exp(1000/rt)
+const x1=570+90*g
+const y1=232-24*k1
+const x2=480
+const y2=232-24*k2
+dash(75,136,575,136,faint,1)
+dash(75,40,575,40,faint,1)
+dash(x1,232,x1,y1,muted,1.5,0.75)
+dash(75,y1,x1,y1,muted,1.5,0.75)
+dash(x2,232,x2,y2,violet,1.5,0.55)
+dash(75,y2,x2,y2,violet,1.5,0.55)
+arrow(75,232,589,232,muted,2)
+arrow(75,232,75,29,muted,2)
+for(let i=0;i<53;i++){
+const g0=-5.3+i/10
+const g1=g0+0.1
+line(570+90*g0,232-24*exp(-1000*g0/rt),570+90*g1,232-24*exp(-1000*g1/rt),blue,3)
+}
+arrow(x2,251,x1,251,red,2)
+dot(x2,y2,6,violet)
+dot(x1,y1,8,gold)
+ring(x1,y1,8,ink,1.5)
+mark(48,40,"K",muted)
+mark(568,266,"ΔG°",muted)
+mark(x1+25,y1-15,"K₁",ink)
+mark(x2+16,y2-21,"K₂",violet)
+meter("第一路自由能",g,2,"kJ/mol",gold)
+meter("平衡常数一",k1,2,"",blue)

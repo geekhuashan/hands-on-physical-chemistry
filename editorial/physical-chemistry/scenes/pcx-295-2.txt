@@ -1,0 +1,34 @@
+共用的A怎么约掉？
+加入溶剂
+示意中，蓝糖、青糖和原料各留在杯里，加入溶剂后三段一起缩短。上方蓝、青两块分别摆在等长的墨色A上。两条账相除时，共用的aA约掉，直接比蓝段和青段，始终是三份对一份。
+===画面===
+const total=6+4*t
+const u=540/total
+const b=3*u
+const a=u
+const c=u
+const xa=50+b
+const xc=xa+a
+const p=142
+const q=481
+box(50,215,540,42,faint,0.72,8)
+box(50,215,b,42,blue,0.64,4)
+box(xa,215,a,42,ink,0.78)
+box(xc,215,c,42,aqua,0.72)
+frame(50,215,540,42,muted,2,0.85,8)
+dash(50+b/2,214,p,105,blue,1.5,0.55)
+dash(xa+a/2,214,p,160,muted,1.5,0.65)
+dash(xa+a/2,214,q,160,muted,1.5,0.65)
+dash(xc+c/2,214,q,105,aqua,1.5,0.55)
+box(p-b/2,81,b,24,blue,0.72,4)
+box(q-c/2,81,c,24,aqua,0.8,4)
+line(75,118,209,118,muted,2)
+line(414,118,548,118,muted,2)
+box(p-a/2,134,a,26,ink,0.78,4)
+box(q-a/2,134,a,26,ink,0.78,4)
+mark(p,55,"aB",blue)
+mark(q,55,"aC",aqua)
+mark(p,183,"aA",ink)
+mark(q,183,"aA",ink)
+meter("蓝糖活度",3/total,3,"",blue)
+meter("青糖活度",1/total,3,"",aqua)

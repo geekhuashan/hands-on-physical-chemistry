@@ -1,0 +1,38 @@
+十次升温，怎样加成总能量？
+增加升温量
+蓝线高度代表恒定的定容热容，每升高一开尔文，金色面积就多出相当于24.94焦耳的一格。升高十开尔文时总增能为249.4焦耳，63.5克铜和27.0克铝各含一摩尔原子，共用这块面积。
+===画面===
+const C=24.94;
+const dT=10*t;
+const Q=C*dT;
+const left=95;
+const base=235;
+const top=95;
+const width=46*dT;
+frame(left,top,460,140,faint,1);
+if(width>0){
+box(left,top,width,140,gold,0.35);
+}
+for(let i=0;i<10;i++){
+const xx=left+46*i;
+dash(xx,top,xx,base,faint,1);
+const filled=46*clip(dT-i);
+if(filled>4){
+line(xx+2,base-3,xx+filled-2,base-3,gold,3);
+}
+}
+line(left,top,555,top,blue,4);
+arrow(70,base,585,base,muted,2);
+arrow(70,base,70,50,muted,2);
+dash(70,top,left,top,muted,1);
+line(left,base,left,base+7,muted,1);
+line(141,base,141,base+7,muted,1);
+line(555,base,555,base+7,muted,1);
+line(left+width,top,left+width,base,gold,3);
+mark(70,35,"Cᵥ",blue);
+mark(598,262,"ΔT",muted);
+mark(141,263,"1",muted);
+mark(555,263,"10",muted);
+mark(325,62,"ΔU",gold);
+meter("升温",dT,1,"K",gold)
+meter("增能",Q,1,"J",gold)

@@ -1,0 +1,34 @@
+根号量的是哪一段？
+拉大耦合
+示意中，蓝边是原能差的一半，紫边是 V，两条直角边的平方相加再开根号，就得到金色斜边。耦合波数取 24 时，斜边对应 26 个每厘米。从固定中点向上、向下各量这段距离，就得到两峰。
+===画面===
+const v=24+24*t
+const r=sqrt(100+v*v)
+const scale=2.15
+const x=151
+const y=150
+const end=x+scale*v
+const top=y-scale*r
+const bottom=y+scale*r
+const corner=y-10*scale
+dash(x,top,430,top,gold,1,0.65)
+dash(x,y,557,y,muted,1)
+line(x,y,end,y,violet,4)
+line(end,y,end,corner,blue,4)
+line(x,y,end,corner,gold,4)
+line(end-7,y,end-7,y-7,muted,1)
+line(end-7,y-7,end,y-7,muted,1)
+arc(x,y,scale*r,1.5*pi,2*pi-atan2(10,v),gold,2,0.65)
+dot(x,top,4,gold)
+arrow(430,y-3,430,top,gold,2)
+arrow(430,y+3,430,bottom,gold,2)
+line(444,top,557,top,gold,4)
+line(444,bottom,557,bottom,gold,4)
+dot(430,y,3,muted)
+mark((x+end)/2,177,"V",violet)
+mark(end+25,corner-8,"Δ/2",blue)
+mark(x-31,top+11,"√",gold)
+mark(590,top,"E₊",ink)
+mark(590,bottom,"E₋",ink)
+meter("上峰",1330+r,1,"cm⁻¹",gold)
+meter("下峰",1330-r,1,"cm⁻¹",gold)

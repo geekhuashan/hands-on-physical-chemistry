@@ -1,0 +1,32 @@
+灯亮十倍，每颗也变贵了吗？
+增加到达功率
+光路里的蓝色短波纹只示意光子，每个都保持同样形状，对应550纳米的固定单颗能量。假设功率从1增到10毫瓦，波包变密，每秒光子数也从约2.77×10¹⁵增到2.77×10¹⁶，因为总收入除以同一个hν就得到颗数。
+===画面===
+const power=1+9*t;
+const energy=6.626e-34*3e8/(550e-9);
+const rate=power*1e-3/energy;
+const spacing=100/power;
+frame(40,105,33,90,ink,2,1,6);
+line(73,116,530,116,faint,1);
+line(73,184,530,184,faint,1);
+frame(535,65,40,170,muted,2,1,4);
+for(let i=0;i<10;i++){
+line(540,77+i*15,570,67+i*15,muted,1,0.5);
+}
+for(let i=0;i<60;i++){
+const x=95+i*spacing-60*t;
+if(x>82&&x<519){
+const y=150+14*sin(i*pi/2);
+line(x-4,y,x-2,y-7,blue,2);
+line(x-2,y-7,x+2,y+7,blue,2);
+line(x+2,y+7,x+4,y,blue,2);
+}
+}
+arrow(235,82,390,82,gold,3);
+mark(310,53,"P",gold);
+mark(310,221,"hν",blue);
+line(280,242,340,242,blue,2);
+line(280,237,280,247,blue,2);
+line(340,237,340,247,blue,2);
+meter("到达功率",power,1,"mW",gold);
+meter("每秒光子数",rate/1e15,2,"10¹⁵ s⁻¹",blue);

@@ -1,0 +1,34 @@
+单体翻倍，成对浓度为何变四倍？
+增加油中单体
+把油中单体浓度 c_M^o 同时放在琥珀方块的两条边上，一条边代表有多少单体，另一条边代表每个单体遇到伙伴的机会。边从2变4时，面积示意从一格扩到四格。平衡时拆对得跟上成对，二聚体浓度也从1升到4。
+===画面===
+const n=0.5+0.9*t
+const cw=(sqrt(9+80*n)-3)/4
+const co=2*cw
+const cd=0.25*co*co
+const x0=240
+const y0=38
+const side=50*co
+frame(x0,y0,200,200,faint,2)
+dash(x0+100,y0,x0+100,y0+200,muted,1,0.55)
+dash(x0,y0+100,x0+200,y0+100,muted,1,0.55)
+box(x0,y0,side,side,gold,0.23)
+frame(x0,y0,side,side,gold,2)
+for(let i=0;i<4;i++){
+const col=i-2*floor(i/2)
+const row=floor(i/2)
+const w=clip(side/100-col)
+const h=clip(side/100-row)
+const x=x0+100*col+50*w
+const y=y0+100*row+50*h
+oval(x,y,21,12,aqua,0.22*w*h)
+dot(x-9*w,y,7,aqua,w*h)
+dot(x+9*w,y,7,aqua,w*h)
+}
+line(x0,253,x0+side,253,blue,2)
+line(x0-15,y0,x0-15,y0+side,blue,2)
+mark(x0+side/2,276,"cᴍᵒ",blue)
+mark(192,y0+side/2,"cᴍᵒ",blue)
+mark(474,83,"D",aqua)
+meter("油层单体",co,2,"mmol/L",blue)
+meter("油层二聚体",cd,2,"mmol/L",aqua)

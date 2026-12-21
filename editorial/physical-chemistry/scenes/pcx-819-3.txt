@@ -1,0 +1,41 @@
+同一个比值怎么换回温度和压力？
+升高对应温度
+上下两组分别看温度和压力。金点在每根尺上占同样一份，换到青色乙尺就用乙的临界值乘回去。温度占0.80时，甲的288开尔文对应乙的320开尔文。压力比固定在0.03，换到乙尺就是0.15兆帕。
+===画面===
+const ratio=0.80+0.05*t
+const pressureRatio=0.03
+const origin=111
+const tempA=396
+const tempB=440
+const pressA=352
+const pressB=440
+const xTA=origin+tempA*ratio
+const xTB=origin+tempB*ratio
+const xPA=origin+pressA*pressureRatio
+const xPB=origin+pressB*pressureRatio
+line(origin,58,origin+tempA,58,blue,5,0.28)
+line(origin,111,origin+tempB,111,aqua,5,0.28)
+line(origin,190,origin+pressA,190,blue,5,0.28)
+line(origin,241,origin+pressB,241,aqua,5,0.28)
+line(origin,58,xTA,58,blue,5)
+line(origin,111,xTB,111,aqua,5)
+line(origin,190,xPA,190,blue,5)
+line(origin,241,xPB,241,aqua,5)
+dash(origin,58,origin,111,muted,1.5)
+dash(origin,190,origin,241,muted,1.5)
+dash(origin+tempA,58,origin+tempB,111,muted,1.5)
+dash(origin+pressA,190,origin+pressB,241,muted,1.5)
+line(xTA,58,xTB,111,gold,2)
+line(xPA,190,xPB,241,gold,2)
+dot(xTA,58,5,gold)
+dot(xTB,111,5,gold)
+dot(xPA,190,5,gold)
+dot(xPB,241,5,gold)
+mark(70,84,"Tr",ink)
+mark(70,216,"pr",ink)
+mark(541,57,"TcA",blue)
+mark(584,111,"TcB",aqua)
+mark(496,190,"pcA",blue)
+mark(584,241,"pcB",aqua)
+meter("乙温度",400*ratio,0,"K",aqua)
+meter("乙压力",5*pressureRatio,2,"MPa",aqua)

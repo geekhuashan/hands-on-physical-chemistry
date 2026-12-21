@@ -1,0 +1,32 @@
+水多一倍，为何要除以体积？
+增加起始水量
+蓝色水柱从500增到1000毫升，示意恒压升温1 K。金色薄层表示增加的体积，厚度放大300倍，从0.128增到0.256毫升。薄层和原水柱一起加倍，所以除以V后，α dT仍是同一个比例。
+===画面===
+const V=500+500*t;
+const dV=V*0.000256;
+const h=100*V/500;
+const dh=100*dV/500*300;
+const y=265-h;
+dash(125,265,495,265,faint,2);
+frame(195,28,250,237,muted,3,1,8);
+box(200,y,240,h,blue,0.24);
+box(200,y-dh,240,dh,gold,0.48);
+oval(320,265,120,5,blue,0.25);
+line(200,y-dh,440,y-dh,gold,3);
+dash(180,y,459,y,muted,2);
+line(165,y,165,265,blue,3);
+line(157,y,173,y,blue,3);
+line(157,265,173,265,blue,3);
+line(475,y-dh,475,y,gold,3);
+line(467,y-dh,483,y-dh,gold,3);
+line(467,y,483,y,gold,3);
+mark(135,(y+265)/2,"V",blue);
+mark(516,y-dh/2,"dV",gold);
+arrow(240,145,240,125,aqua,3);
+arrow(280,145,280,125,aqua,3);
+arrow(320,145,320,125,aqua,3);
+mark(280,101,"dT",aqua);
+line(211,45,211,57,muted,2);
+line(433,45,433,57,muted,2);
+meter("原体积",V,0,"mL",blue);
+meter("增加体积",dV,3,"mL",gold);

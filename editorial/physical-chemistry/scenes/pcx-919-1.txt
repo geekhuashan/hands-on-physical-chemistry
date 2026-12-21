@@ -1,0 +1,38 @@
+下层多走的两截在哪？
+转动两束射线
+示意中层距 dₕₖₗ 固定为 0.282 纳米。灰虚线垂直于射线，金线是下层射线从齐线到散射点多走的两截。θ 增到 30° 时，每截正好是层距的一半。两截相加，Δs 就等于一整个层距。
+===画面===
+const theta = 15 + 15*t
+const angle = theta*pi/180
+const c = cos(angle)
+const s = sin(angle)
+const d = 0.282
+const p = 100*s
+const x = 320
+const a = 96
+const b = 196
+line(54,a,586,a,muted,2)
+line(54,b,586,b,muted,2)
+for(let i=0;i<13;i++){
+dot(68+42*i,a,3,muted,0.55)
+dot(68+42*i,b,3,muted,0.55)
+}
+line(x,a,x,b,violet,2)
+line(x-7,a+2,x+7,a+2,violet,2)
+line(x-7,b-2,x+7,b-2,violet,2)
+arrow(x-125*c,a-125*s,x,a,blue,3)
+arrow(x,a,x+125*c,a-125*s,blue,3)
+arrow(x-212*c,b-212*s,x,b,aqua,3)
+arrow(x,b,x+212*c,b-212*s,aqua,3)
+dash(x,a,x-p*c,b-p*s,muted,2)
+dash(x,a,x+p*c,b-p*s,muted,2)
+line(x-p*c,b-p*s,x,b,gold,5)
+line(x,b,x+p*c,b-p*s,gold,5)
+dot(x,a,5,blue)
+dot(x,b,5,ink)
+arc(x,a,63,-angle,0,ink,2)
+mark(407,83,"θ",ink)
+mark(338,143,"d",violet)
+mark(320,228,"Δs",gold)
+meter("布拉格角",theta,1,"°",blue)
+meter("总路差",2*d*s,3,"nm",gold)

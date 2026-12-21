@@ -1,0 +1,33 @@
+为什么斜率前要加负号？
+缩小两点间隔
+沿用三个状态的示意。金点向蓝点靠近时，灰虚线的横段是β的增量，红箭头向下，表示ln Q减小。用纵向变化除以横向变化，割线斜率为负。两点越近，斜率越贴近青色切线，取反就得到平均内能U。
+===画面===
+const energy = 1.38e-23 * 300
+const step = 0.50 - 0.42 * t
+const start = log(1+2*exp(-1))
+const end = log(1+2*exp(-1-step))
+const mean = energy * 2*exp(-1)/(1+2*exp(-1))
+const x0 = 335
+const y0 = 255 - 210 * start
+const x1 = x0 + 350 * step
+const y1 = 255 - 210 * end
+const slope = 210 * mean / (350 * energy)
+arrow(88,247,580,247,muted,2)
+arrow(88,247,88,38,muted,2)
+mark(59,43,"lnQ",ink)
+mark(598,248,"β",ink)
+dash(88,y0,x0,y0,faint,1.5)
+dash(x0,y0,x0,247,faint,1.5)
+for(let i=0;i<48;i++){
+const a = 0.35 + 1.30 * i/48
+const b = a + 1.30/48
+line(107.5+350*(a-0.35),255-210*log(1+2*exp(-a)),107.5+350*(b-0.35),255-210*log(1+2*exp(-b)),blue,3)
+}
+line(x0-85,y0-85*slope,x0+205,y0+205*slope,aqua,2)
+line(x0-48,y0-48*(y1-y0)/(x1-x0),x1+38,y1+38*(y1-y0)/(x1-x0),gold,2)
+dash(x0,y0,x1,y0,muted,2)
+arrow(x1,y0,x1,y1,red,2)
+dot(x0,y0,5,blue)
+dot(x1,y1,5,gold)
+meter("横段长度",step/energy/1e19,1,"10¹⁹ J⁻¹",blue)
+meter("割线斜率",(end-start)/step*energy/1e-21,2,"10⁻²¹ J",gold)

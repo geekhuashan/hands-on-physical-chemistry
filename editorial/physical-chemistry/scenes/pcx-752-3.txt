@@ -1,0 +1,38 @@
+时间切短，斜率怎么读？
+缩短时间段
+假设按图中曲线加油，左右蓝点都在第2秒。把金点拉近，两图共用的Δt越短，金线越贴近蓝点的切线。半径固定为5微米时，同一小段新增的油每克摊开约0.667平方米，除以同一段时间后仍按这个倍数换算。
+===画面===
+const interval=1-0.97*t
+const later=2+interval
+const massNow=0.01*2*2
+const massLater=0.01*later*later
+const conversion=3/(900*0.000005)
+const rate=(massLater-massNow)/interval
+const xNow=202
+const xLater=58+72*later
+const yNow=232-1850*massNow
+const yLater=232-1850*massLater
+for(let i=0;i<2;i++){
+const offset=310*i
+arrow(58+offset,232,290+offset,232,muted,1)
+arrow(58+offset,232,58+offset,47,muted,1)
+dash(58+offset,yNow,xNow+offset,yNow,muted,1,0.55)
+dash(xNow+offset,yNow,xNow+offset,232,muted,1,0.55)
+for(let j=0;j<40;j++){
+const a=3*j/40
+const b=3*(j+1)/40
+line(58+offset+72*a,232-18.5*a*a,58+offset+72*b,232-18.5*b*b,blue,2)
+}
+line(xNow+offset-45,yNow+46.25,xNow+offset+70,yNow-71.944,aqua,1,0.85)
+line(xNow+offset,yNow,xLater+offset,yNow,gold,1)
+line(xLater+offset,yNow,xLater+offset,yLater,gold,1)
+line(xNow+offset,yNow,xLater+offset,yLater,gold,3)
+dot(xNow+offset,yNow,4,blue)
+ring(xLater+offset,yLater,5,gold,2)
+mark(279+offset,257,"t",muted)
+}
+mark(59,30,"mₒ",ink)
+mark(369,30,"A",ink)
+mark(312,191,"Δt",gold)
+meter("区间加油率",rate,4,"kg/s",blue)
+meter("区间增面积",conversion*rate,1,"m²/s",gold)

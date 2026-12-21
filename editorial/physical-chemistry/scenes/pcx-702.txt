@@ -1,0 +1,70 @@
+分压同加一帕，炭包能多留多少气味分子？
+1→2 Pa
+9→10 Pa
+炭包放大|顺着虚线看炭粒表面，右边每个小圈代表一个位点，有色圆点显示被分子占据的份额。|\theta=N_{\rm occ}/N
+进出相抵|缓缓提高分压，沿右图蓝线看平衡占位上升，曲线上每一点的吸附与解吸速率相等。|k_ap(1-\theta)=k_d\theta
+一帕之差|看右图当前金点比空心起点高多少，左图金色部分显示每百个位点多占多少。|\theta=\frac{Kp}{1+Kp}
+假设温度固定且每次都等到平衡，K 取每帕一，九帕时每百个位点约占九十个，左图格阵为单层位点示意。
+炭包与位点
+平衡占位曲线
+缓缓提高分压
+===画面===
+const p0=1+8*k, u=ease(t,0,0.94), p=p0+u, theta=p/(1+p), theta0=p0/(1+p0), occupied=100*theta, baseline=100*theta0;
+const x0=378, y0=251, sx=21, sy=211, xp=x0+sx*p, yp=y0-sy*theta, xi=x0+sx*p0, yi=y0-sy*theta0;
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1,0.52);
+oval(83,241,54,7,faint,0.55);
+box(27,87,112,150,faint,0.58,22);
+frame(27,87,112,150,muted,2,22);
+box(49,68,68,25,muted,0.7,6);
+line(49,85,117,85,ink,2,0.6);
+arc(83,68,17,pi,2*pi,muted,3);
+for(let i=0;i<7;i++){
+const yy=103+18*i;
+line(35,yy,131,yy,muted,1,0.18);
+}
+for(let i=0;i<30;i++){
+const row=floor(i/5), col=i-5*row, xx=44+18*col+3*sin(i*2.1), yy=141+15*row+3*cos(i*1.9);
+oval(xx,yy,6+1.7*sin(i*1.3),5+1.6*cos(i*2.1),blue,0.24+0.16*(1+sin(i*1.9)));
+line(xx-3,yy+1,xx+2,yy-2,muted,1,0.56);
+}
+dash(110,166,150,77,aqua,1,0.6);
+dash(110,188,150,232,aqua,1,0.6);
+ring(105,177,12,aqua,2);
+box(150,75,142,160,faint,0.31,12);
+frame(150,75,142,160,aqua,1.4,12);
+for(let i=0;i<100;i++){
+const row=floor(i/10), col=i-10*row, xx=162+13*col, yy=223-15*row, init=clip(baseline-i), added=clip(occupied-i);
+ring(xx,yy,4.25,muted,1,0.64);
+if(added>0){
+dot(xx,yy,3.55*sqrt(added),gold);
+}
+if(init>0){
+dot(xx,yy,3.55*sqrt(init),aqua);
+}
+}
+for(let i=0;i<5;i++){
+const gy=y0-sy*i/4, gx=x0+sx*2.5*i;
+line(x0,gy,607,gy,faint,1,0.5);
+line(gx,40,gx,y0,faint,1,0.5);
+}
+arrow(x0,y0,613,y0,muted,1.6);
+arrow(x0,y0,x0,24,muted,1.6);
+mark(609,272,"p",ink);
+mark(354,40,"θ",ink);
+for(let i=0;i<80;i++){
+const a=10.8*i/80, b=10.8*(i+1)/80;
+line(x0+sx*a,y0-sy*a/(1+a),x0+sx*b,y0-sy*b/(1+b),blue,2.4,0.85);
+}
+dash(xi,yi,xi,y0,aqua,1,0.42);
+dash(x0,yi,xi,yi,aqua,1,0.56);
+dash(xp,yp,xp,y0,gold,1,0.56);
+dash(x0,yp,xp,yp,gold,1,0.56);
+for(let i=0;i<24;i++){
+const a=p0+u*i/24, b=p0+u*(i+1)/24;
+line(x0+sx*a,y0-sy*a/(1+a),x0+sx*b,y0-sy*b/(1+b),gold,3.6);
+}
+ring(xi,yi,5.7,aqua,1.7);
+dot(xp,yp,3.9,gold);
+meter("新增占位",occupied-baseline,2,"位",gold);
+meter("平衡占比",occupied,2,"%",blue);

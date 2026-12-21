@@ -1,0 +1,73 @@
+油珠鼓到多高时更容易脱离？
+油内角60°
+油内角120°
+油边回退|沿着饭盒底的虚线看油边向中间退去，水接手露出的盒底，等量的油越聚越高。|h=R(1-\cos\theta)
+量角取余弦|从盒底朝油珠内部转到金色切线，读出油内角，再用三处界面张力算角的余弦。|\cos\theta=\frac{\gamma_{sw}-\gamma_{so}}{\gamma_{ow}}
+算脱离功|把余弦加一再乘油水界面张力，右侧金点越往右下走，每平方米所需的理想脱离功越小。|W_{\rm det}=\gamma_{ow}(1+\cos\theta)
+假设盒底光滑，油水界面张力固定为每米30毫牛，忽略重力。油内角从60°增至120°，每平方米的理想脱离功从45毫焦降到15毫焦。
+水下饭盒
+角度与脱离功
+让油边回缩
+===画面===
+const u=ease(t,0,0.94), start=35, end=k===0?60:120, deg=lerp(start,end,u), theta=deg*pi/180;
+const c=cos(theta), s=sin(theta), work=30*(1+c);
+const cx=155, base=219, r=57/pow((1-c)*(1-c)*(2+c),1/3), h=r*(1-c), cy=base+r*c, foot=r*s;
+const a0=start*pi/180, c0=cos(a0), r0=57/pow((1-c0)*(1-c0)*(2+c0),1/3), f0=r0*sin(a0);
+const gx=380, gy=246, sx=1.22, sy=3.16, px=gx+sx*deg, py=gy-sy*work;
+line(320,33,320,267,faint,1,0.62);
+box(42,82,226,137,blue,0.13,0);
+line(43,82,267,82,aqua,2,0.67);
+line(48,87,130,87,blue,1,0.38);
+line(175,87,260,87,blue,1,0.38);
+box(30,59,12,177,muted,0.38,4);
+box(268,59,12,177,muted,0.38,4);
+box(30,219,250,25,muted,0.42,7);
+line(42,65,42,215,muted,2,0.9);
+line(268,65,268,215,muted,2,0.9);
+line(28,61,48,61,ink,3,0.68);
+line(262,61,282,61,ink,3,0.68);
+line(42,219,268,219,ink,2,0.79);
+line(39,241,271,241,muted,2,0.53);
+dash(cx-f0,base+2,cx+f0,base+2,ink,1,0.55);
+line(cx-f0,base,cx-f0,base+8,muted,1);
+line(cx+f0,base,cx+f0,base+8,muted,1);
+arc(cx,base+r0*c0,r0,1.5*pi-a0,1.5*pi+a0,muted,1,0.57);
+for(let i=0;i<80;i++){
+const yy=base-h+h*(i+0.5)/80, half=sqrt(max(0,r*r-pow(yy-cy,2)));
+line(cx-half,yy,cx+half,yy,gold,1.1,0.35+0.23*i/80);
+}
+arc(cx,cy,r,1.5*pi-theta,1.5*pi+theta,gold,2.4,1);
+line(cx-foot,base,cx+foot,base,gold,2,0.87);
+line(cx-f0,base-1,cx-foot,base-1,aqua,2,0.9);
+line(cx+foot,base-1,cx+f0,base-1,aqua,2,0.9);
+arrow(59,base-8,79,base-8,aqua,2,0.85);
+arrow(251,base-8,231,base-8,aqua,2,0.85);
+const fx=cx+foot, emphasis=0.55+0.45*ease(t,0.18,0.43);
+dash(fx,base,fx-47,base,ink,1,0.65);
+line(fx,base,fx-44*c,base-44*s,gold,1.8,emphasis);
+arc(fx,base,18,pi,pi+theta,ink,1.4,emphasis);
+dot(fx,base,3,gold);
+mark(fx-27*cos(theta/2)-4,base-30*sin(theta/2)-4,"θ",ink);
+for(let i=1;i<6;i++){
+line(gx,gy-30*i,gx+219,gy-30*i,faint,1,0.55);
+line(gx+36*i,gy-190,gx+36*i,gy,faint,1,0.55);
+}
+arrow(gx,gy,gx,43,muted,1.5);
+arrow(gx,gy,610,gy,muted,1.5);
+mark(358,46,"W",ink);
+mark(608,266,"θ",ink);
+for(let i=0;i<72;i++){
+const d1=2.5*i, d2=2.5*(i+1), y1=gy-sy*30*(1+cos(d1*pi/180)), y2=gy-sy*30*(1+cos(d2*pi/180));
+line(gx+sx*d1,y1,gx+sx*d2,y2,blue,2,0.52);
+}
+for(let i=0;i<48;i++){
+const d1=lerp(start,deg,i/48), d2=lerp(start,deg,(i+1)/48);
+line(gx+sx*d1,gy-sy*30*(1+cos(d1*pi/180)),gx+sx*d2,gy-sy*30*(1+cos(d2*pi/180)),aqua,2.8,0.94);
+}
+dash(gx,py,px,py,gold,1,0.66);
+dash(px,py,px,gy,gold,1,0.66);
+ring(gx+sx*start,gy-sy*30*(1+c0),3.8,ink,1.3,0.72);
+ring(px,py,8,gold,1,0.36);
+dot(px,py,4.4,gold);
+meter("油内角",deg,1,"°",gold);
+meter("脱离功",work,1,"mJ/m²",aqua);

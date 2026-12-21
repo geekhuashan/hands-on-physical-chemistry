@@ -1,0 +1,32 @@
+缺口小了，为什么更早打平？
+调低电离能
+示意中，紫边是缺口ΔE∞，蓝边是交叉间距R꜀。两边相乘一直是1.44电子伏·纳米，所以拼片铺满的面积不变。缺口从3.0降到2.0电子伏，短下来的紫边就得配上更长的蓝边，间距由0.48拉到0.72纳米。
+===画面===
+const gap=3-t
+const rc=1.44/gap
+const w=520*rc
+const h=49*gap
+const left=320-w/2
+const top=213-h
+const right=left+w
+box(left,top,w,h,aqua,0.17,0)
+for(let i=0;i<48;i++){
+const col=i-12*floor(i/12)
+const row=floor(i/12)
+box(left+col*w/12+1,top+row*h/4+1,w/12-2,h/4-2,aqua,0.32,2)
+}
+frame(left,top,w,h,ink,1.5)
+line(left,top,left,213,violet,4)
+line(left,213,right,213,blue,4)
+dash(left,216,left,239,muted,1)
+dash(right,216,right,239,muted,1)
+line(left,237,right,237,blue,1.5)
+line(left,232,left,242,blue,1.5)
+line(right,232,right,242,blue,1.5)
+line(left-19,top,left-19,213,violet,1.5)
+line(left-24,top,left-14,top,violet,1.5)
+line(left-24,213,left-14,213,violet,1.5)
+mark(left-54,(top+213)/2,"ΔE∞",violet)
+mark(320,264,"R꜀",blue)
+meter("远处缺口",gap,1,"eV",violet)
+meter("交叉间距",rc,2,"nm",blue)

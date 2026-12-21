@@ -1,0 +1,79 @@
+针筒再推五毫升会多顶手？
+20 mL封口
+15 mL封口
+封口缓推|沿蓝色筒壁看活塞向下扫过刻度，封住的空气占得越少，回顶越明显。|pV=nRT
+沿线变陡|跟着琥珀点向左上走，青绿折线圈出一小段体积变化，竖段越高表示压强升得越快。|\frac{dp}{dV}=-\frac{nRT}{V^2}
+压差顶手|把曲线上当前的压强减去起点的外界压强，再乘同一片活塞的面积，就得到右侧读数。|F=A(p-p_{\rm atm})
+假设空气等温且忽略摩擦和尖嘴余量，活塞面积取两平方厘米，从二十毫升封口推到十毫升时，右侧读数为二十牛。
+封口针筒
+等温状态图
+缓慢压下活塞
+===画面===
+const startV=k===0?20:15, u=ease(t,0,0.9), volume=lerp(startV,10,u);
+const product=100*startV, pressure=product/volume, force=0.2*(pressure-100);
+const piston=218-6*volume, initial=218-6*startV;
+const px=382+21*(volume-10), py=238-1.62*(pressure-100);
+const sx=382+21*(startV-10), reveal=ease(t,0.29,0.45);
+oval(151,267,74,7,faint,0.25);
+box(139,216,24,30,blue,0.18,5);
+frame(139,216,24,30,muted,2,0.85,5);
+box(132,243,38,14,gold,0.86,5);
+box(84,85,134,134,blue,0.08,10);
+box(94,piston,114,218-piston,blue,0.24,8);
+box(96,piston+8,6,203-piston,aqua,0.12,3);
+for(let i=0;i<24;i++){
+const col=i%6, row=floor(i/6), rows=k===0?4:3;
+const dx=104+18*col+2.5*sin(i*2.4+7*u);
+const dy=piston+15+(row+0.5)*(192-piston)/rows+2*cos(i*1.8+8*u);
+if(i<6*rows){
+dot(dx,dy,2.6,aqua,0.78);
+}
+}
+line(84,86,84,209,blue,3,0.9);
+line(218,86,218,209,blue,3,0.9);
+arc(94,209,10,pi/2,pi,blue,3,0.9);
+arc(208,209,10,0,pi/2,blue,3,0.9);
+line(94,219,208,219,blue,3,0.9);
+box(65,81,172,10,blue,0.82,4);
+for(let i=0;i<11;i++){
+const tick=98+6*i, tickLength=i%5===0?18:8;
+line(218-tickLength,tick,218,tick,ink,i%5===0?2:1,i%5===0?0.8:0.35);
+}
+dash(91,initial,213,initial,ink,1.4,0.58);
+box(142,piston-48,18,46,muted,0.95,4);
+box(113,piston-50,76,9,blue,1,4);
+box(87,piston-5,128,13,ink,0.95,4);
+line(92,piston+3,210,piston+3,gold,2.5);
+arrow(246,piston-34,246,piston-8,gold,2.5,0.85);
+arrow(252,piston+21+0.55*force,252,piston+7,aqua,2.5,0.35+0.032*force);
+for(let i=0;i<5;i++){
+const gy=238-40.5*i;
+line(368,gy,605,gy,faint,1,0.45);
+}
+for(let i=0;i<3;i++){
+const gx=382+105*i;
+line(gx,67,gx,254,faint,1,0.62);
+line(gx,250,gx,258,muted,1.5);
+}
+arrow(368,254,606,254,muted,1.8);
+arrow(368,254,368,62,muted,1.8);
+mark(368,43,"p",ink);
+mark(608,273,"V",ink);
+for(let i=0;i<40;i++){
+const a=lerp(startV,10,i/40), b=lerp(startV,10,(i+1)/40);
+line(382+21*(a-10),238-1.62*(product/a-100),382+21*(b-10),238-1.62*(product/b-100),blue,2,0.53);
+const c=lerp(startV,volume,i/40), d=lerp(startV,volume,(i+1)/40);
+line(382+21*(c-10),238-1.62*(product/c-100),382+21*(d-10),238-1.62*(product/d-100),aqua,3,0.92);
+}
+ring(sx,238,5,ink,1.5,0.76);
+dash(px,py,px,250,gold,1.2,0.48);
+dash(370,py,px,py,gold,1.2,0.42);
+const step=lerp(1.8,0.95,ease(t,0.36,0.88)), aV=max(10,min(volume-step/2,startV-step)), bV=aV+step;
+const ax=382+21*(aV-10), ay=238-1.62*(product/aV-100), bx=382+21*(bV-10), by=238-1.62*(product/bV-100);
+line(bx,by,ax,by,aqua,1.7,reveal);
+line(ax,by,ax,ay,aqua,1.7,reveal);
+line(ax,ay,bx,by,ink,1.4,0.68*reveal);
+dot(px,py,8,gold,0.24);
+dot(px,py,4.5,gold);
+meter("筒内容积",volume,1,"mL",blue);
+meter("回顶力",force,1,"N",blue);

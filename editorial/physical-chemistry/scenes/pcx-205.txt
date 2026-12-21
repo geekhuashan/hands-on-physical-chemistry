@@ -1,0 +1,83 @@
+从八十度再加热，直线会多估多少？
+加热到90 ℃
+加热到100 ℃
+密闭水室|加热时看密闭小室底部仍有液态水共存，随温度升高，压力表指针向高压侧转动。|p_s(T)=p_0\,10^{A-B/(T+C)}
+贴住曲线|蓝线在对数坐标上越往右越平，金色切线保持八十度起点的斜率，逐渐偏到蓝线上方。|m_0=\frac{B\ln 10}{(T_0+C)^2}
+换回千帕|同一温度的两个亮点由红线相连，把对应的对数值换回千帕，就能在读数表里比较差值。|p_{\rm est}=p_s(T_0)e^{m_0(T-T_0)}
+假设密闭室只含达到平衡的液态水和水蒸气，气泡与液面变化为示意，升到一百度时拟合曲线约给出101.3千帕。
+密闭水室
+对数蒸气压
+缓慢加热
+===画面===
+const u=ease(t,0,0.93), span=k==0?10:20, d=span*u, base=353.15-39.724, coeff=1730.63*log(10);
+const s0=(7.1962-1730.63/base)*log(10), slope=coeff/(base*base), gain=coeff*d/(base*(base+d)), est=slope*d;
+const pressure=exp(s0+gain), estimate=exp(s0+est), water=182+10*d/20, angle=-2.65+2.15*gain/0.82;
+const px=386+10.6*d, py=241-230*gain, ey=241-230*est, endX=386+10.6*span;
+box(20,18,274,264,faint,0.09,18);
+box(348,18,272,264,faint,0.09,18);
+line(321,30,321,270,faint,1,0.35);
+box(80,251,132,17,muted,0.27,6);
+frame(80,251,132,17,muted,1.5,6);
+for(let i=0;i<7;i++){
+const hx=94+17*i;
+line(hx,260,hx+8,260,gold,3,0.2+0.75*u);
+}
+box(130,77,32,30,muted,0.38,3);
+frame(130,77,32,30,muted,2,3);
+box(62,96,168,151,blue,0.10,20);
+box(68,water,156,240-water,blue,0.34,10);
+line(72,water,220,water,aqua,2.5,0.95);
+dash(70,182,222,182,aqua,1,0.34);
+for(let i=0;i<18;i++){
+const gx=79+26*(i-6*floor(i/6))+3*sin(2*i+7*u), gy=122+21*floor(i/6)+4*cos(3*i+9*u);
+dot(gx,gy,2.1,aqua,0.31+0.42*u);
+}
+for(let i=0;i<5;i++){
+const phase=2*u+i*0.217-floor(2*u+i*0.217);
+ring(91+25*i+3*sin(phase*6+i),water-3-23*phase,2.6+phase,aqua,1,0.54*(1-phase));
+}
+frame(62,96,168,151,muted,2,20);
+line(70,117,70,169,ink,2,0.20);
+for(let i=0;i<6;i++){
+line(209,170+10*i,222,170+10*i,muted,1,0.62);
+}
+box(253,109,12,105,blue,0.12,6);
+frame(253,109,12,105,muted,1.5,6);
+line(259,217,259,210-69*d/20,gold,4,0.95);
+dot(259,221,8,gold,0.92);
+for(let i=0;i<5;i++){
+line(270,210-17*i,277,210-17*i,muted,1,0.65);
+}
+dot(146,57,34,blue,0.17);
+ring(146,57,34,muted,2);
+for(let i=0;i<9;i++){
+const a=-2.65+0.35*i;
+line(146+25*cos(a),57+25*sin(a),146+29*cos(a),57+29*sin(a),muted,1.5,0.8);
+}
+line(146,57,146+22*cos(-2.65),57+22*sin(-2.65),muted,1.5,0.6);
+line(146,57,146+23*cos(angle),57+23*sin(angle),gold,2.5);
+dot(146,57,3,ink);
+for(let i=0;i<5;i++){
+line(376,241-46*i,604,241-46*i,faint,1,0.48);
+}
+arrow(376,251,608,251,muted,1.5);
+arrow(376,251,376,38,muted,1.5);
+mark(606,270,"T",ink);
+mark(357,44,"ln",ink);
+dash(endX,246,endX,48,muted,1,0.35);
+dash(386,241,endX,241-230*slope*span,gold,1.5,0.45);
+for(let i=0;i<40;i++){
+const a=span*i/40, b=span*(i+1)/40, c=min(d,b);
+line(386+10.6*a,241-230*coeff*a/(base*(base+a)),386+10.6*b,241-230*coeff*b/(base*(base+b)),blue,2,0.48);
+if(c>a){
+line(386+10.6*a,241-230*coeff*a/(base*(base+a)),386+10.6*c,241-230*coeff*c/(base*(base+c)),blue,3);
+}
+}
+dash(px,251,px,py,muted,1,0.8);
+line(386,241,px,ey,gold,1.7,0.93);
+line(px,py,px,ey,red,3);
+ring(386,241,4,ink,1.5);
+dot(px,py,3,blue);
+dot(px,ey,2.5,gold);
+meter("曲线压力",pressure,1,"kPa",blue);
+meter("切线压力",estimate,1,"kPa",gold);

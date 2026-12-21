@@ -1,0 +1,37 @@
+距离一缩，哪一项长得快？
+拉开粒子
+左边两粒子的中心相隔r。右边蓝框面积代表(σ/r)⁶，金框面积代表它的平方，也就是十二次幂。拖到r等于σ，两框刚好重合，两项一加一减，u归零。再靠近一点，金框多出的红边就冒出来了。
+===画面===
+const s=0.96+0.18*t
+const r=0.350*s
+const q=pow(1/s,6)
+const a=152*sqrt(q)
+const b=152*q
+const u=4*4.14*(q*q-q)
+const d=144*s
+const x=143-d/2
+const z=143+d/2
+oval(x,145,32,27,blue,0.15)
+oval(z,145,32,27,aqua,0.17)
+oval(x,145,24,20,blue,0.20)
+oval(z,145,24,20,aqua,0.23)
+ring(x,145,9,blue,2)
+ring(z,145,9,aqua,2)
+dash(x,154,x,199,muted,1)
+dash(z,154,z,199,muted,1)
+line(x,194,z,194,ink,2)
+line(x,188,x,200,ink,2)
+line(z,188,z,200,ink,2)
+mark(143,219,"r",ink)
+box(353,45,a,a,blue,0.18)
+box(353,45,b,b,gold,0.24)
+if(b>a){
+box(353+a,45,b-a,b,red,0.32)
+box(353,45+a,a,b-a,red,0.32)
+}
+frame(353,45,b,b,gold,3)
+frame(353,45,a,a,blue,2)
+mark(585,82,"¹²",gold)
+mark(585,119,"⁶",blue)
+meter("粒子间距",r,3,"nm",blue)
+meter("位能",u,2,"zJ",gold)

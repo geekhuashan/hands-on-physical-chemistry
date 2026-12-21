@@ -1,0 +1,77 @@
+杯垫加厚后，怎样扣掉接触的账？
+接触保持相同
+厚垫接触变差
+夹住杯垫|看上下平板夹住整块蓝色杯垫，拖动时厚度增大，向下箭头随热通量减小而变短。|q=\frac{12}{L/\lambda+2R_c}
+拆开温降|看杯垫两侧金色间隙与右图纵轴截距，接触温降也被两端温度计收进总阻力。|R_A=\frac{12}{q}=\frac{L}{\lambda}+2R_c
+相减验算|沿右图亮点比较增厚前后的阻力，接触相同可算回零点二，变差则只得零点一。|\lambda_{\rm fit}=\frac{L_2-L_1}{R_{A2}-R_{A1}}
+假设一维稳态、端温差十二开尔文，薄垫厚二毫米时热通量为六百瓦每平方米，接触间隙仅作放大示意。
+平板夹杯垫
+厚度与总热阻
+逐渐换厚整垫
+===画面===
+const u=ease(t,0,0.9), L=0.002+0.002*u, Rc=0.005+0.005*k*u, R=L/0.20+2*Rc, q=12/R;
+const h=56+56*u, gap=8+8*k*u, top=150-h/2, bot=150+h/2, px=446+132*u, py=174-(66+66*k)*u;
+const contact=12*Rc/R, inner=12-2*contact, flow=30*q/600;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(58,top-gap-30,190,30,red,0.85,6);
+box(58,bot+gap,190,30,blue,0.85,6);
+box(65,top,176,h,blue,0.72,5);
+box(65,top-gap,176,gap,gold,0.23,2);
+box(65,bot,176,gap,gold,0.23,2);
+frame(65,top,176,h,aqua,2,0.9,5);
+line(58,top-gap,248,top-gap,gold,2);
+line(58,bot+gap,248,bot+gap,gold,2);
+for(let i=0;i<12;i++){
+const xx=73+14*i, bump=2+2*k*u;
+line(xx,top-gap,xx+5,top-gap+bump,gold,2);
+line(xx+5,bot+gap-bump,xx+10,bot+gap,gold,2);
+}
+for(let i=0;i<8;i++){
+const yy=top+7+(h-14)*i/7;
+line(72,yy,234,yy,ink,1,0.10);
+}
+for(let i=0;i<4;i++){
+const xx=91+41*i, phase=t*3-floor(t*3), yy=top+8+phase*(h-16);
+arrow(xx,yy-flow/2,xx,yy+flow/2,aqua,3,0.9);
+}
+dash(254,top,273,top,muted,1);
+dash(254,bot,273,bot,muted,1);
+line(267,top,267,bot,muted,2);
+line(262,top,272,top,muted,2);
+line(262,bot,272,bot,muted,2);
+mark(280,150,"L",ink);
+dot(52,top-gap-15,5,red);
+dot(52,bot+gap+15,5,blue);
+line(45,top-gap-15,45,bot+gap+15,muted,1);
+for(let i=0;i<5;i++){
+const gy=240-33*i;
+line(380,gy,596,gy,faint,1,0.55);
+}
+for(let i=0;i<4;i++){
+const gx=380+66*i;
+line(gx,42,gx,240,faint,1,0.55);
+}
+arrow(380,240,603,240,muted,2);
+arrow(380,240,380,34,muted,2);
+mark(605,260,"L",ink);
+mark(366,30,"R_A",ink);
+dash(380,174,446,174,muted,1);
+dash(446,174,446,240,muted,1);
+line(380,207,446,174,blue,2,0.55);
+dot(380,207,4,gold);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40;
+line(446+132*a,174-(66+66*k)*a,446+132*b,174-(66+66*k)*b,k?red:blue,2,0.25);
+if(b<=u){
+line(446+132*a,174-(66+66*k)*a,446+132*b,174-(66+66*k)*b,k?red:aqua,3);
+}
+}
+dash(px,py,px,240,gold,1);
+dash(380,py,px,py,gold,1);
+line(446,174,px,174,gold,2,0.8);
+line(px,174,px,py,gold,2,0.8);
+ring(446,174,5,ink,2);
+dot(px,py,6,gold);
+meter("热通量",q,0,"W/m²",aqua);
+meter("总热阻",R,3,"m²K/W",gold);

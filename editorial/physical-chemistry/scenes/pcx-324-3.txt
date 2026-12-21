@@ -1,0 +1,34 @@
+三只高能碟怎么超过一半？
+升高温度
+圆盘示意总权重，蓝区是低能的一份，金区三瓣各占一只高能碟的份额。三瓣的面积加起来再除以整圆面积，就是Pₕ。从300 K到600 K，金区由28.9%扩到52.5%，边缘越过下方的半圆刻线。
+===画面===
+const temperature=300+300*t
+const weight=exp(-600/temperature)
+const probability=3*weight/(1+3*weight)
+const start=-pi/2
+const sweep=2*pi*probability
+const end=start+sweep
+const cx=320
+const cy=149
+const radius=94
+oval(cx,cy,radius,radius,blue,0.9)
+for(let i=0;i<100;i++){
+const angle=start+sweep*i/99
+line(cx,cy,cx+(radius-2)*cos(angle),cy+(radius-2)*sin(angle),gold,4)
+}
+arc(cx,cy,radius,start,end,gold,2)
+for(let i=0;i<4;i++){
+const angle=start+sweep*i/3
+line(cx,cy,cx+radius*cos(angle),cy+radius*sin(angle),ink,1,0.65)
+}
+ring(cx,cy,radius,ink,1,0.55)
+dash(cx,cy,cx,cy+radius,ink,1,0.55)
+line(cx,cy+radius+3,cx,cy+radius+13,muted,2)
+mark(cx,273,"½",ink)
+const target=start+sweep/2
+line(442,112,cx+(radius+4)*cos(target),cy+(radius+4)*sin(target),muted,1)
+mark(468,112,"gw",ink)
+line(188,165,221,165,muted,1)
+mark(165,165,"1",ink)
+meter("温度",temperature,0,"K",blue)
+meter("高能占比",100*probability,1,"%",blue)

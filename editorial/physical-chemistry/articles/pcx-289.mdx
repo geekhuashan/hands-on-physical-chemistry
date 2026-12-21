@@ -1,0 +1,83 @@
+---
+title: "汽水一暖就跑气，温度改了哪本账？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-289"
+summary: "冷汽水变暖后更容易释放二氧化碳，温度在改写气体与溶液共同遵守的平衡常数。"
+tags: ["生活里的物理化学"]
+---
+
+两只透明控温杯装着同一批汽水，液面等高，杯口接着维持相同二氧化碳分压的气路。手掌贴上去，一只冰凉，一只温和。等探头读数站稳，暖杯里溶着的二氧化碳竟只剩冷杯的六成左右。
+
+看起来一样满的两杯，怎么会差这么多？把冷杯定在278开尔文，暖杯原本升到298开尔文。动手切到288开尔文前，猜猜留气读数能不能回到冷杯的四分之三。
+
+<Experiment name="pcx-289" revision="139f2104bf55ad46" />
+
+把冷时的浓度记作一。你可以切换升温终点，盯住右侧金点相对冷态虚线落了多少，再看这个落差换成几成留气。蓝色液层里的亮点随升温变淡，只用来示意。金点的高度用的是对数刻度，读出浓度比例还得取一次指数。
+
+## 液面一样高，杯里一样有气吗
+
+把二氧化碳从气相进入水中定为正向。要给肉眼看不出的溶解量找把尺，就拿水中浓度和液面上方的二氧化碳分压各自去比标准值。
+
+$$
+K \simeq \frac{c/c^\circ}{p/p^\circ}
+$$
+
+<StepFigure name="pcx-289-1" revision="ac72588c71c5f1a1" />
+
+稀溶液里，浓度$c$除以标准浓度$c^\circ$近似给出溶解态的活度，两者都用摩尔每升，标准值为一。气体压力不高、接近理想时，气相活度可用分压$p$除以标准压力$p^\circ$，两者都用巴，标准值也是一。平衡时，两种活度之比就是无量纲的$K$。两杯分压相同，谁的$K$小，谁的平衡浓度就低。
+
+## 放热为何让切线朝下
+
+光看杯壁上的温度，猜不出$K$往哪边走。标准反应吉布斯自由能$\Delta_rG^\circ$衡量每摩尔二氧化碳按正向转移的标准自由能变化，单位是焦耳每摩尔。把它与$K$的关系两边同除以绝对温度$T$，就能把右边随温度的变化集中到$\ln K$上。
+
+$$
+\frac{\Delta_rG^\circ}{T}=-R\ln K
+$$
+
+<StepFigure name="pcx-289-2" revision="2b49358601b9c78e" />
+
+$T$用开尔文，$R$取8.314焦耳每摩尔每开尔文，$\ln$是自然对数。想象温度轴上一小段，把两端连成直线，再把间距缩到趋近于零，连线斜率就逼近切线斜率。在固定标准压力下，分子的斜率是负的标准反应熵$\Delta_rS^\circ$，单位是焦耳每摩尔每开尔文。分母也在增大，商的斜率要把这两份变化都算进去。
+
+$$
+\frac{\mathrm d(\Delta_rG^\circ/T)}{\mathrm dT}=-\frac{T\Delta_rS^\circ+\Delta_rG^\circ}{T^2}=-\frac{\Delta_rH^\circ}{T^2}
+$$
+
+<small className="pc-formula-note">温度往右挪一小格，把分子变动和分母变大带来的两笔变化换成同一分母，再合成一笔。</small>
+
+分子变化贡献$-\Delta_rS^\circ/T$，分母变化贡献$-\Delta_rG^\circ/T^2$。通分后，括号里的自由能加上温度乘熵，合成标准反应焓$\Delta_rH^\circ$，单位是焦耳每摩尔。这条吉布斯－亥姆霍兹关系给出了左边的斜率，再除以右边对数前的$-R$，就得到范特霍夫式。
+
+$$
+\frac{\mathrm d\ln K}{\mathrm dT}=\frac{\Delta_rH^\circ}{RT^2}
+$$
+
+<StepFigure name="pcx-289-3" revision="a97fb04eb1559720" />
+
+两个负号抵消后，切线的方向由焓变决定。二氧化碳入水放热，焓变为负，金点往右走就往下落。每个温度都等到平衡、分压又稳住时，这条下坡才直接对应杯里溶解浓度的下降。
+
+## 切线有多斜，和整段掉多少是两回事
+
+沿温度轴切出一条条窄片，每片用斜率乘宽度，估算这一小步掉了多少。切得越细，加起来就越接近两端的对数差。若溶解焓在这段近似恒定，就能把它提出积分号，用$-1/T$在两端相减来累加$1/T^2$。
+
+$$
+\ln\frac{K_2}{K_1}=-\frac{\Delta_rH^\circ}{R}\left(\frac1{T_2}-\frac1{T_1}\right)
+$$
+
+<StepFigure name="pcx-289-4" revision="b7ca825389c8fff4" />
+
+下标$1$是冷端，$2$是暖端。把负19 000焦耳每摩尔除以$R$，单位剩开尔文，再带上式前的负号，乘以298和278开尔文各自取倒数后的差。倒数差为负，单位抵消，得到约负0.552。两端对数相减等于比值的对数，取指数便得0.576。同分压下，这也是浓度之比。从约5摄氏度升到25摄氏度，暖杯留住57.6％。终点换成288开尔文，读数约75.2％，刚过四分之三。
+
+<figure className="pc-model not-prose"><fieldset><legend>给吸热反应升温</legend><div className="pc-choices"><label><input name="pc-6-6" className="pc-choice-0" type="radio" value="0" defaultChecked />298 K</label><label><input name="pc-6-6" className="pc-choice-1" type="radio" value="1" />308 K</label><label><input name="pc-6-6" className="pc-choice-2" type="radio" value="2" />318 K</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">平衡常数相对初值 <strong>1 倍</strong></span><span className="pc-now pc-now-1">平衡常数相对初值 <strong>1.69 倍</strong></span><span className="pc-now pc-now-2">平衡常数相对初值 <strong>2.76 倍</strong></span></div><div className="pc-row pc-row-0"><span>298 K</span><span><b style={{width:"36.232%"}} /></span><span>1 倍</span></div><div className="pc-row pc-row-1"><span>308 K</span><span><b style={{width:"61.232%"}} /></span><span>1.69 倍</span></div><div className="pc-row pc-row-2"><span>318 K</span><span><b style={{width:"100.000%"}} /></span><span>2.76 倍</span></div><figcaption>取标准摩尔反应焓 40 千焦，假定温区内不变。用范特霍夫关系估算升温时平衡常数怎样变，反应速度要另算。</figcaption></figure>
+
+## 探头站稳之前，气还在换地方
+
+刚升温的那杯还带着冷时的溶解量，高于新温度下的平衡值，于是往气相放出二氧化碳。$K$给得出最后留多少，几秒见泡、多久站稳还要看气泡怎么长、气体怎么传出去。换成密封汽水瓶，气液重新分配会改变瓶内分压，拧开又会让分压骤降，糖和盐也会改变溶解量。再摸一下暖杯，液面仍和冷杯齐平，探头却稳稳停在更低的一格。
+
+<small>生活里的物理化学　·　289　·　[知识树 · 温度对平衡常数的影响](/topics/physical-chemistry#s-6.6)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§6.6「温度、压力及惰性气体对化学平衡的影响」，第 362–367 页</summary>
+
+从式（6.49）的吉布斯—亥姆霍兹关系出发，代入标准自由能与 K 的关系，得到式（6.50）的温度导数。反应焓近恒定时用式（6.51）积分，温区较宽则保留热容差。压力部分先追踪气体组成商及反应体积，再分别讨论惰性气体在恒容、恒总压约束下的作用。改变条件后应重算当前反应商，再用同温平衡关系判断移动方向。
+
+</details>

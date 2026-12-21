@@ -1,0 +1,32 @@
+电位升高，为什么要减？
+升高内电位
+示意中把蓝色刻线上的 μₑ 固定在 965 焦耳每摩尔。φ 从 0 升到约 10.0 毫伏，红箭头就向下拉开约 965 焦耳每摩尔。电子带负电，所以 −Fφ 要往下量，金点上的 μ̃ₑ 正好降到零。
+===画面===
+const charge = 96485
+const chemical = 965
+const potential = chemical*t/charge
+const electrical = charge*potential
+const total = chemical-electrical
+const level = 72+138*electrical/chemical
+box(72,51,192,182,blue,0.09,9)
+frame(72,51,192,182,blue,2,0.72,9)
+for(let i=0;i<7;i++){
+line(87,67+i*24,101,67+i*24,blue,1,0.28)
+}
+line(110,72,239,72,blue,4)
+dash(239,72,542,72,blue,2,0.58)
+dash(110,210,542,210,muted,1,0.55)
+line(158,level,239,level,gold,4)
+line(239,level,369,level,gold,2,0.8)
+if (level>82){
+arrow(442,72,442,level,red,3)
+} else {
+dot(442,72,4,red)
+}
+ring(369,level,10,gold,3)
+dot(369,level,4,ink)
+mark(151,32,"μₑ",blue)
+mark(534,141,"−Fφ",red)
+mark(318,level+23,"μ̃ₑ",ink)
+meter("内电位",potential*1000,1,"mV",blue)
+meter("电化学势",total,0,"J/mol",gold)

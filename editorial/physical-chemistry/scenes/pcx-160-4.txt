@@ -1,0 +1,35 @@
+坡度差怎么变成焦耳？
+增加同量糖
+金色长方形的高是两杯起点的坡度差，约5.71千焦每摩尔，宽是各自添入的Δn_B。宽展到0.100毫摩尔时，高乘宽约得0.571焦耳。糖加得少，才可以用固定的高近似这段变化。
+===画面===
+const added=0.100*t
+const slope=8.314*298.15*log(10)/1000
+const energy=slope*added
+const left=145
+const right=548
+const top=77
+const bottom=210
+const edge=lerp(left,right,t)
+frame(left,top,right-left,bottom-top,faint,1.5)
+box(left,top,edge-left,bottom-top,gold,0.22)
+for(let i=0;i<10;i++){
+const x=left+(right-left)*(i+1)/10
+dash(x,top,x,bottom,faint,1)
+}
+for(let i=0;i<3;i++){
+const y=top+(bottom-top)*(i+1)/4
+line(left,y,edge,y,gold,1,0.63)
+}
+line(left,top,edge,top,gold,2)
+line(left,bottom,edge,bottom,gold,2)
+line(edge,top,edge,bottom,gold,3)
+line(119,top,119,bottom,violet,2)
+line(113,top,125,top,violet,2)
+line(113,bottom,125,bottom,violet,2)
+line(left,229,edge,229,aqua,2)
+line(left,223,left,235,aqua,2)
+line(edge,223,edge,235,aqua,2)
+mark(72,144,"Δμ",violet)
+mark((left+edge)/2,254,"Δn",aqua)
+meter("各添糖量",added,3,"mmol",aqua)
+meter("自由能差",energy,3,"J",gold)

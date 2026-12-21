@@ -1,0 +1,79 @@
+同一瓶增稠液测浓一点，长链会变轻吗？
+浓度 2 g/L
+浓度 3 g/L
+照亮样品|蓝光穿过透明样品池，侧面探头收集散射光，右图琥珀点把亮度换成散射强度的归一化倒数。|y=\frac{Kc}{R_\theta}
+转向前方|探头沿弧靠近蓝光前进方向，链内散射的相位差缩小，右图读数在同一浓度落到青色直线上。|y_0=\frac1{M_w}+2A_2c
+读出链重|换上更稀的样品，琥珀点沿青线向左滑，延伸到纵轴所得的截距取倒数就是重均摩尔质量。|M_w=1/b=10^5\,\mathrm{g/mol}
+角度变化为示意，假设溶剂和温度固定且溶液足够稀，浓度为三克每升时，零角读数为十六微摩尔每克，直线外推至十。
+散射样品池
+浓度外推
+转探头再换稀样
+===画面===
+const turn=ease(t,0,0.665), dilute=ease(t,0.667,0.94), theta=0.91*(1-turn);
+const startC=2+k, c=startC*(1-dilute), phase=sin(theta/2), form=exp(-0.95*phase*phase);
+const value=10/form+2*c, startValue=10/exp(-0.95*pow(sin(0.91/2),2))+2*startC;
+const sx=393, sy=247, dx=62, dy=10.5, gx=sx+dx*c, gy=sy-dy*value, intercept=sy-10*dy;
+const cx=145, cy=162, arm=115, hx=cx+arm*cos(theta), hy=cy-arm*sin(theta);
+const ox=cx+arm*cos(0.91), oy=cy-arm*sin(0.91), visible=1-ease(turn,0.82,1);
+const nx=sin(theta), ny=cos(theta), fill=c/3;
+box(0,0,640,300,faint);
+line(320,31,320,269,faint,1,0.45);
+arc(cx,cy,arm,-0.98,0.09,muted,1,0.36);
+dash(cx,cy,cx+132,cy,blue,1,0.45);
+line(24,cy,276,cy,blue,13,0.13);
+box(26,147,32,30,faint,0.85,5);
+frame(26,147,32,30,muted,1,1,5);
+box(53,152,9,20,blue,0.86,3);
+box(86,71,111,166,aqua,0.055,11);
+box(92,101,99,129,aqua,0.12,6);
+line(94,101,189,101,aqua,1,0.75);
+frame(86,71,111,166,muted,2,1,11);
+frame(91,76,101,156,ink,1,0.24,8);
+line(83,73,200,73,ink,2,0.66);
+for(let i=0;i<6;i++){
+const yy=109+i*19, tick=i%2;
+line(88,yy,94+3*tick,yy,muted,1,0.56);
+}
+for(let j=0;j<9;j++){
+const px=111+(j%3)*28+3*sin(j*4), py=118+floor(j/3)*43+5*cos(j*3);
+const alpha=clip(9*fill-j)*0.88;
+for(let i=0;i<12;i++){
+const a=i*0.49, b=(i+1)*0.49, tilt=j*2.4;
+const ax=9*cos(a)+0.8*i-4, ay=6*sin(1.6*a), bx=9*cos(b)+0.8*(i+1)-4, by=6*sin(1.6*b);
+line(px+ax*cos(tilt)-ay*sin(tilt),py+ax*sin(tilt)+ay*cos(tilt),px+bx*cos(tilt)-by*sin(tilt),py+bx*sin(tilt)+by*cos(tilt),violet,2,alpha);
+}
+}
+arrow(62,cy,280,cy,blue,2,0.86);
+dot(cx,cy,12,blue,0.17*fill);
+dot(cx,cy,3,ink,0.85*fill);
+arc(cx,cy,35,-theta,0,gold,2,visible*0.8);
+ring(ox,oy,9,muted,1,0.55);
+dash(cx,cy,hx,hy,gold,2,0.84*visible*sqrt(fill));
+ring(hx,hy,10,gold,1,0.72);
+line(hx-8*nx,hy-8*ny,hx+8*nx,hy+8*ny,gold,4,visible);
+for(let i=0;i<4;i++){
+const yy=sy-i*52.5;
+line(sx,yy,598,yy,faint,1,0.49);
+}
+for(let i=1;i<4;i++){
+const xx=sx+i*dx;
+line(xx,sy,xx,51,faint,1,0.42);
+}
+arrow(sx,sy,608,sy,muted,1);
+arrow(sx,sy,sx,35,muted,1);
+mark(608,266,"c",ink);
+mark(369,40,"y",ink);
+dash(sx,intercept,598,sy-dy*(10+2*(598-sx)/dx),aqua,1,0.66);
+line(sx,sy-dy*10/form,598,sy-dy*(10/form+2*(598-sx)/dx),blue,2,0.72*(1-turn));
+for(let i=1;i<4;i++){
+ring(sx+dx*i,sy-dy*(10+2*i),3,aqua,1,0.75);
+}
+line(gx,sy-dy*(10+2*c),sx+dx*startC,sy-dy*(10+2*startC),aqua,3,0.95*turn);
+ring(sx+dx*startC,sy-dy*startValue,6,muted,1,0.73);
+dash(gx,gy,gx,sy,gold,1,0.49);
+dash(sx,gy,gx,gy,gold,1,0.49);
+ring(sx,intercept,8,aqua,1,0.28+0.65*dilute);
+dot(gx,gy,8,gold,0.22);
+dot(gx,gy,4,gold);
+meter("浓度",c,2,"g/L",blue);
+meter("纵坐标",value,2,"μmol/g",gold);

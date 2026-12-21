@@ -1,0 +1,76 @@
+等到四秒，电流会减半吗？
+读到1秒
+读到4秒
+杯中缺口|平板电极消耗抵达表面的反应物，贴板的点先变淡，远处依然密集。|c(0,t)=0
+浓度坡面|右图横向表示离板距离，蓝线随时间向右拉宽，琥珀色的表面切线逐渐变平。|\eta=\frac{x}{2\sqrt{Dt}}
+斜率变电流|表面斜率乘扩散系数得到通量，再乘每摩尔转移的电荷和电极面积，读出电流。|I=nFAc_b\sqrt{\frac{D}{\pi t}}
+假设静止溶液中的平板电极面积为一平方厘米，表面浓度近零，一秒时电流约为零点一七二毫安，图中缺口作放大示意。
+杯中平板
+浓度剖面
+推进阶跃后时间
+===画面===
+const end=k==0?1:4;
+const seconds=0.25+(end-0.25)*ease(t,0,0.92);
+const spread=2*sqrt(1000*seconds), initial=sqrt(1000);
+const current=96485*sqrt(0.000000001/(pi*seconds))*0.1;
+const lx=82, ly=63, lw=176, gh=151, gx=383, gy=244, gw=218;
+const depth=320, bulkY=gy-gh;
+box(0,0,640,300,faint);
+line(320,33,320,267,faint,1,0.45);
+box(46,63,222,177,blue,0.15,10);
+for(let i=0;i<32;i++){
+const x=(i+0.5)*depth/32, z=x/spread, p=1/(1+0.3275911*z);
+const c=1-p*(0.254829592+p*(-0.284496736+p*(1.421413741+p*(-1.453152027+p*1.061405429))))*exp(-z*z);
+box(lx+i*lw/32,ly,lw/32,174,aqua,0.12*c);
+for(let j=0;j<6;j++){
+const px=lx+(i+0.5)*lw/32+1.6*sin(i*4+j*2);
+const py=82+j*27+5*cos(i*3+j*5);
+dot(px,py,1.55,aqua,0.84*c);
+}
+}
+line(46,46,46,226,muted,3);
+arc(60,226,14,pi/2,pi,muted,3);
+line(60,240,254,240,muted,3);
+arc(254,226,14,0,pi/2,muted,3);
+line(268,46,268,226,muted,3);
+line(46,63,268,63,blue,2,0.65);
+box(67,45,15,179,muted,1,3);
+box(76,63,6,161,blue,1,2);
+line(74,45,74,32,ink,2);
+line(74,32,113,32,ink,2);
+dot(113,32,3,ink);
+for(let i=0;i<5;i++){
+line(251,91+i*28,266,91+i*28,muted,1,0.75);
+}
+const leftStart=lx+initial*lw/depth, leftEdge=lx+spread*lw/depth;
+dash(leftStart,66,leftStart,232,muted,1,0.62);
+dash(leftEdge,66,leftEdge,232,gold,1,0.8);
+arrow(leftEdge,252,lx+2,252,gold,2);
+arrow(lx+24,120,lx+3,120,aqua,2,0.9);
+arrow(lx+24,174,lx+3,174,aqua,2,0.9);
+line(gx,bulkY,606,bulkY,faint,1);
+line(gx,gy-gh/2,606,gy-gh/2,faint,1);
+arrow(gx,gy,gx,58,muted,2);
+arrow(gx,gy,611,gy,muted,2);
+mark(370,46,"c",ink);
+mark(608,264,"x",ink);
+for(let i=0;i<64;i++){
+const x0=i*depth/64, x1=(i+1)*depth/64;
+const a=x0/spread, b=x1/spread, d=x0/initial, e=x1/initial;
+const p=1/(1+0.3275911*a), q=1/(1+0.3275911*b), r=1/(1+0.3275911*d), s=1/(1+0.3275911*e);
+const ca=1-p*(0.254829592+p*(-0.284496736+p*(1.421413741+p*(-1.453152027+p*1.061405429))))*exp(-a*a);
+const cb=1-q*(0.254829592+q*(-0.284496736+q*(1.421413741+q*(-1.453152027+q*1.061405429))))*exp(-b*b);
+const cd=1-r*(0.254829592+r*(-0.284496736+r*(1.421413741+r*(-1.453152027+r*1.061405429))))*exp(-d*d);
+const ce=1-s*(0.254829592+s*(-0.284496736+s*(1.421413741+s*(-1.453152027+s*1.061405429))))*exp(-e*e);
+line(gx+i*gw/64,gy-gh*cd,gx+(i+1)*gw/64,gy-gh*ce,muted,1.5,0.65);
+line(gx+i*gw/64,gy-gh*ca,gx+(i+1)*gw/64,gy-gh*cb,blue,2.7);
+}
+const pointX=gx+gw*spread/depth, pointY=gy-gh*0.84270079;
+dash(pointX,gy,pointX,pointY,gold,1,0.72);
+dash(gx,pointY,pointX,pointY,gold,1,0.45);
+const tangentX=gx+0.62*spread*gw/depth, tangentY=gy-gh*1.24/sqrt(pi);
+line(gx,gy,tangentX,tangentY,gold,2);
+dot(gx,gy,3,gold);
+ring(pointX,pointY,5,gold,2);
+meter("经过时间",seconds,2,"s",blue);
+meter("电流大小",current,4,"mA",gold);

@@ -1,0 +1,76 @@
+电流尖峰过去后有多少电荷做了反应？
+电容200微法
+电容400微法
+槽边排队|拖动滑条看两片电极浸在液中，青色负离子逐渐靠近左片，隔着界面与正电荷相对。|q_{\mathrm{dl}}=C_{\mathrm{dl}}\Delta\eta
+尖峰回落|沿右图曲线向右看，电势爬升逐渐放缓，青色充电带随之变薄，紫色反应带保持等高。|I=I_F+C_{\mathrm{dl}}\frac{\mathrm d\eta}{\mathrm dt}
+面积扣账|竖线扫到窗口末端时，从总面积扣去青色充电面积，两档电容都留下三十微库仑的反应电荷。|q_F=q-C_{\mathrm{dl}}\Delta\eta
+假设一秒内界面电势升高零点一伏，电容和反应电流各自恒定，离子位移为示意，二百微法档终点左表读二十微库仑。
+电解小槽
+电流与面积
+接通并推进
+===画面===
+const s=clip(t/0.94), cap=k===0?200:400, remain=1-s;
+const fraction=1-pow(remain,4), stored=cap*0.10*fraction, reaction=30*s;
+const gain=cap*0.40, current=30+gain*pow(remain,3);
+const x0=382, y0=254, span=216, scale=1.02, base=y0-30*scale;
+const cursor=x0+span*s, tip=y0-current*scale;
+box(42,110,232,139,blue,0.08,14);
+box(47,132,222,112,blue,0.16,9);
+line(48,132,268,132,aqua,2,0.55);
+frame(42,110,232,139,muted,2,14);
+line(32,110,284,110,ink,2,0.68);
+line(82,93,82,66,muted,3);
+line(82,66,140,66,muted,3);
+line(176,66,232,66,muted,3);
+line(232,66,232,93,muted,3);
+frame(138,51,40,30,muted,2,7);
+oval(158,66,9,6,gold,0.16+0.84*fraction);
+box(74,92,16,140,muted,0.86,4);
+box(224,92,16,140,muted,0.86,4);
+line(90,136,90,226,gold,2,0.28+0.60*fraction);
+line(224,136,224,226,aqua,2,0.28+0.60*fraction);
+for(let i=0;i<12;i++){
+const px=99+((i*37)%115), py=147+((i*23)%76);
+dot(px,py,2.6,i%2===0?aqua:gold,0.23);
+}
+const pairs=k===0?5:10;
+for(let i=0;i<10;i++){
+if(i<pairs){
+const py=143+i*8.8+(k===0?20:0), start=132+(i%3)*8, px=lerp(start,102+(i%2)*4,fraction);
+const fade=0.22+0.78*fraction;
+dash(102+(i%2)*4,py,start,py,aqua,1,0.20);
+dot(px,py,3.3,aqua,fade);
+line(px-1.6,py,px+1.6,py,ink,1,fade);
+line(79,py,85,py,gold,1.3,fraction);
+line(82,py-3,82,py+3,gold,1.3,fraction);
+const mirror=314-px;
+dot(mirror,py,2.8,gold,fade);
+line(229,py,235,py,aqua,1.3,fraction);
+}
+}
+arrow(148,232,105,232,aqua,1.5,0.75*pow(remain,2));
+for(let i=0;i<4;i++){
+const gy=y0-i*54;
+line(x0,gy,598,gy,faint,1,0.55);
+}
+for(let i=0;i<72;i++){
+const a=i/72, b=(i+1)/72, xa=x0+span*a, xb=x0+span*b;
+const ya=base-scale*gain*pow(1-a,3), yb=base-scale*gain*pow(1-b,3);
+const width=max(0,min(xb,cursor)-xa);
+if(width>0){
+const mid=a+width/(2*span), upper=base-scale*gain*pow(1-mid,3);
+box(xa,base,width,y0-base,violet,0.48);
+box(xa,upper,width,base-upper,aqua,0.51);
+}
+line(xa,ya,xb,yb,blue,2.4);
+}
+line(x0,base,598,base,violet,2);
+arrow(x0,y0,609,y0,muted,1.5);
+arrow(x0,y0,x0,45,muted,1.5);
+dash(cursor,tip,cursor,y0,gold,1.3,0.80);
+ring(x0,y0-(30+gain)*scale,4.5,ink,1.4,0.65);
+dot(cursor,tip,4.2,gold);
+mark(363,49,"I",muted);
+mark(608,273,"t",muted);
+meter("充电电荷",stored,2,"μC",blue);
+meter("总电荷",stored+reaction,2,"μC",blue);

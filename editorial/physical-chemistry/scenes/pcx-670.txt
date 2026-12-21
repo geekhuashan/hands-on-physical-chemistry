@@ -1,0 +1,69 @@
+油斑半径多长，才够分子铺一层？
+0.10微克
+0.20微克
+数清分子|看左边水盘中的蓝色油斑向外摊开，油酸质量固定，用摩尔质量和阿伏伽德罗常数换算分子总数。|N=\frac{m}{M}N_A
+量出圆斑|沿左边金色箭头从斑心量到亮边，右边金点随半径右移，曲线越陡说明同样多的一截半径扫过的面积越大。|A=\pi R^2
+平分面积|等亮边停稳，若油酸已均匀铺成一层，就把右图终点的面积除以分子总数，开方得到等面积方块的边长。|\sqrt{A/N}\approx 0.46\,\mathrm{nm}
+假设纯油酸全留在均匀单层里，两份排得一样紧，零点一零微克的圆斑终点半径读作一点二零厘米，扩展过程为示意。
+水盘油酸斑
+半径与面积
+摊开油斑
+===画面===
+const mass=0.10*(1+k), endR=1.2*sqrt(mass/0.10), u=ease(t,0,0.93);
+const radius=endR*lerp(0.25,1,u), area=pi*radius*radius;
+const cx=155, cy=149, scale=54, r=scale*radius, start=scale*endR*0.25;
+const x0=378, y0=250, sx=121, sy=19.8, px=x0+sx*radius, py=y0-sy*area;
+const dx=cos(-0.34), dy=sin(-0.34), band=min(4,r*0.16);
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.45);
+oval(155,159,122,115,faint,0.9);
+dot(cx,cy,119,"#314964");
+dot(cx,cy,115,faint);
+ring(cx,cy,116,muted,1.5,0.8);
+ring(cx,cy,109,blue,2,0.35);
+dot(cx,cy,107,faint);
+arc(cx,cy,102,3.57,4.68,aqua,2,0.42);
+arc(cx,cy,98,3.70,4.41,ink,1,0.17);
+arc(cx,cy,112,0.47,2.35,muted,2,0.62);
+for(let i=0;i<24;i++){
+const ang=2*pi*i/24, inner=i%3==0?111:114;
+line(cx+inner*cos(ang),cy+inner*sin(ang),cx+117*cos(ang),cy+117*sin(ang),ink,1,0.42);
+}
+dot(cx,cy,r,blue,0.5);
+dot(cx,cy,r-band,"#194c76",0.82);
+ring(cx,cy,r,aqua,2.5,0.95);
+arc(cx,cy,r-band*0.5,-1.05,0.34,gold,2,0.85);
+arc(cx,cy,r*0.85,3.75,4.64,ink,2,0.42);
+arc(cx,cy,r*0.73,3.84,4.52,ink,1,0.22);
+ring(cx,cy,start,ink,1,0.37);
+arrow(cx,cy,cx+r*dx,cy+r*dy,gold,2);
+dot(cx,cy,3,ink);
+dot(cx+r*dx,cy+r*dy,3,gold);
+for(let j=1;j<6;j++){
+line(x0,y0-j*39.6,607,y0-j*39.6,faint,1,0.46);
+}
+for(let j=1;j<7;j++){
+line(x0+j*36.3,42,x0+j*36.3,y0,faint,1,0.46);
+}
+arrow(x0,y0,610,y0,muted,1.7);
+arrow(x0,y0,x0,37,muted,1.7);
+mark(363,38,"A",ink);
+mark(610,268,"R",ink);
+for(let i=0;i<48;i++){
+const a=1.79*i/48, b=1.79*(i+1)/48, c=min(b,radius);
+line(x0+sx*a,y0-sy*pi*a*a,x0+sx*b,y0-sy*pi*b*b,blue,2,0.55);
+if(a<radius){
+line(x0+sx*a,y0-sy*pi*a*a,x0+sx*c,y0-sy*pi*c*c,aqua,3,0.95);
+}
+}
+const initialR=endR*0.25, endX=x0+sx*endR, endY=y0-sy*pi*endR*endR;
+ring(x0+sx*initialR,y0-sy*pi*initialR*initialR,4,ink,1.3,0.62);
+ring(endX,endY,7,aqua,1.3,0.65);
+dash(px,y0,px,py,gold,1.3,0.65);
+dash(x0,py,px,py,gold,1.3,0.65);
+dot(px,y0,2.5,gold);
+dot(x0,py,2.5,gold);
+ring(px,py,9,gold,1,0.35);
+dot(px,py,4.5,gold);
+meter("半径",radius,2,"cm",gold);
+meter("面积",area,2,"cm²",aqua);

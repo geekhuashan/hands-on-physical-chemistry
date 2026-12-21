@@ -1,0 +1,28 @@
+减去标准态，留下哪一段？
+降低临界份额
+把左侧单体标准态选作能量零点，金色向下箭头就是两态相减留下的Δgₘᵢ𝚌°，粒子位置仅示意能量高低。298开尔文下，把门槛摩尔分数降至十分之一，右侧胶束下降约5.7千焦每摩尔，正是RT乘以负的ln 10。
+===画面===
+const x=0.001/55.5*pow(10,-t);
+const dg=8.314*298*log(x)/1000;
+const lower=78-dg*4.3;
+dash(65,78,565,78,muted,2);
+line(95,78,240,78,blue,3);
+line(385,lower,545,lower,aqua,3);
+line(158,65,177,48,ink,3);
+dot(158,65,9,blue);
+line(202,65,219,48,ink,3);
+dot(202,65,9,blue);
+ring(462,lower-37,28,aqua,2,0.4);
+for(let i=0;i<10;i++){
+const a=2*pi*i/10;
+line(462+25*cos(a),lower-37+25*sin(a),462+12*cos(a),lower-37+12*sin(a),ink,2);
+dot(462+28*cos(a),lower-37+28*sin(a),5,blue);
+}
+dash(320,78,385,78,faint,1);
+dash(320,lower,385,lower,faint,1);
+arrow(320,85,320,lower-5,gold,4);
+mark(260,48,"μ₁°",ink);
+mark(565,lower-21,"μm°",ink);
+mark(279,(78+lower)/2,"Δg°",ink);
+meter("临界摩尔分数",x,8,"",blue);
+meter("转移自由能",dg,1,"kJ/mol",gold);

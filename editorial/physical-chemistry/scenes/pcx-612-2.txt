@@ -1,0 +1,29 @@
+两边都在走，C怎么还会少？
+增大产物偏差
+第一杯的双向反应示意把箭头相对虚线的伸缩放大了。x 从零增到 0.002 摩尔每升时，上方生成 C 的蓝箭头缩短，下方消耗 C 的红箭头伸长。两股速率相减，生成赶不上消耗，ẋ 就小于零。
+===画面===
+const x=0.002*t
+const f=2*(0.25-x)*(0.25-x)
+const r=0.125+x
+const scale=22000
+const forwardTip=470+(f-0.125)*scale
+const reverseTip=170-(r-0.125)*scale
+dash(470,76,470,143,muted,1.5)
+dash(170,158,170,225,muted,1.5)
+arc(320,149,106,3.54,5.89,faint,2)
+arc(320,149,106,0.4,2.74,faint,2)
+arrow(176,113,forwardTip,113,blue,4)
+arrow(464,188,reverseTip,188,red,4)
+mark(319,66,"k_f",blue)
+mark(319,241,"k_r",red)
+dot(78,128,19,blue,0.17)
+ring(78,128,19,blue,2)
+dot(115,169,19,violet,0.17)
+ring(115,169,19,violet,2)
+mark(78,128,"A",ink)
+mark(115,169,"B",ink)
+dot(554,149,27,aqua,0.22)
+ring(554,149,27,aqua,2)
+mark(554,149,"C",ink)
+meter("正向速率",f,4,"mol/(L·s)",blue)
+meter("逆向速率",r,4,"mol/(L·s)",red)

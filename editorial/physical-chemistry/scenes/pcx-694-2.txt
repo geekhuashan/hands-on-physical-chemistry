@@ -1,0 +1,34 @@
+体积除以面积，三分之一哪来的？
+缩小头基留位
+示意把球心连到极小球面片，整个球就拆成许多小锥体。金色底面对应a₀，高是R，每块体积v等于a₀R/3。全部相加后再相除，块数N约掉，留下v/a₀＝R/3，单位也只剩长度。
+===画面===
+const area = lerp(0.72,0.60,t)
+const radius = 0.90/area
+const ratio = 0.30/area
+const r = 74*radius
+const angle = acos(1-area/(2*pi*radius*radius))
+dot(254,151,r,aqua,0.07)
+ring(254,151,r,muted,1.5,0.65)
+for(let i=0;i<48;i++){
+const a = -angle+2*angle*i/47
+line(254,151,254+r*cos(a),151+r*sin(a),blue,2,0.20)
+}
+line(254,151,254+r*cos(angle),151-r*sin(angle),blue,1.7)
+line(254,151,254+r*cos(angle),151+r*sin(angle),blue,1.7)
+arc(254,151,r,-angle,angle,gold,5)
+for(let i=0;i<18;i++){
+const a = 2*pi*i/18
+dash(254,151,254+r*cos(a),151+r*sin(a),faint,1,0.40)
+}
+dash(254,151,254+r,151,blue,1.5)
+dot(254,151,3,blue)
+line(254,53,254+r,53,blue,1.5)
+line(254,48,254,58,blue,1.5)
+line(254+r,48,254+r,58,blue,1.5)
+mark(254+r/2,37,"R",ink)
+line(458,114,254+r*cos(angle*0.45),151-r*sin(angle*0.45),gold,1.2)
+mark(487,102,"a₀",ink)
+line(435,213,254+r*0.62,158,blue,1.2)
+mark(458,228,"v",ink)
+meter("头基留位",area,2,"nm²",gold)
+meter("体积面积比",ratio,3,"nm",blue)

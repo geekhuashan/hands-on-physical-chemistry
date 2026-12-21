@@ -1,0 +1,69 @@
+同样暖，多一倍可达构型会怎样？
+两微态
+四微态
+看构型|看温水中的盒内圆珠，左右分支表示可区分构型，圆面积随各态概率改变。|\Delta=k_{\mathrm B}T\ln2
+算概率|上排能级缓缓抬高，金箭头标出能隙增量，权重归一后决定每个圆的面积。|Q=\sum_s e^{-E_s/(k_{\mathrm B}T)}
+合熵账|右侧两点沿熵贡献曲线移动，逐态相加，终点两态与四态的熵相差零点六九三倍常数。|S/k_{\mathrm B}=-\sum_s p_s\ln p_s
+假设始终在300 K准静态平衡，示意把能隙从零调至正文的2.87×10⁻²¹ J，末态两微态熵读作0.6365 kB。
+热浴中模型盒
+逐态熵贡献
+缓缓抬高能级
+===画面===
+const u=ease(t,0,0.90), g=k===0?1:2, a=u*log(2), w=exp(-a), q=g*(1+w);
+const p0=1/q, p1=w/q, h0=-p0*log(p0), h1=-p1*log(p1), entropy=g*(h0+h1);
+const yHigh=115-48*u, yLow=211, scaleX=228, scaleY=445;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(30,174,254,96,blue,0.10,12);
+line(32,181,282,181,aqua,2,0.6);
+frame(30,36,254,234,muted,2,1,13);
+frame(43,47,228,207,ink,2,0.75,8);
+line(43,147,271,147,muted,2,0.55);
+if(k===1){
+line(157,47,157,254,muted,2,0.65);
+}
+for(let i=0;i<9;i++){
+const xx=44+i*28;
+line(xx,261,xx+12,261,aqua,2,0.5);
+}
+for(let i=0;i<2;i++){
+const cx=k===0?157:100+114*i;
+if(i<g){
+frame(cx-39,96,78,29,faint,1,0.75,4);
+line(cx-40,yHigh+12,cx+40,yHigh+12,gold,3);
+line(cx-40,yLow+12,cx+40,yLow+12,blue,3);
+ring(cx,110,28*sqrt(1/(2*g)),muted,1,0.7);
+ring(cx,206,28*sqrt(1/(2*g)),muted,1,0.7);
+dot(cx,yHigh-7,35*sqrt(p1),gold,0.85);
+dot(cx,yLow-7,35*sqrt(p0),aqua,0.85);
+dot(cx-5,yHigh-12,3,ink,0.7);
+dot(cx-5,yLow-12,3,ink,0.7);
+}
+}
+arrow(58,125,58,125-48*u-1,gold,2,0.85);
+line(51,125,65,125,muted,1);
+mark(77,79,"E",ink);
+line(378,248,609,248,muted,2);
+arrow(378,248,614,248,muted,2);
+arrow(378,248,378,40,muted,2);
+mark(606,271,"p",ink);
+mark(365,35,"h",ink);
+for(let i=0;i<4;i++){
+const yy=248-i*44.5;
+line(379,yy,607,yy,faint,1,0.55);
+}
+for(let i=0;i<80;i++){
+const x0=i/80, x1=(i+1)/80, f0=x0===0?0:-x0*log(x0), f1=-x1*log(x1);
+line(378+scaleX*x0,248-scaleY*f0,378+scaleX*x1,248-scaleY*f1,blue,2,0.7);
+const b0=u*i/80*log(2), b1=u*(i+1)/80*log(2), r0=exp(-b0), r1=exp(-b1);
+const v0=1/(g*(1+r0)), v1=1/(g*(1+r1)), z0=r0/(g*(1+r0)), z1=r1/(g*(1+r1));
+line(378+scaleX*v0,248+scaleY*v0*log(v0),378+scaleX*v1,248+scaleY*v1*log(v1),aqua,4);
+line(378+scaleX*z0,248+scaleY*z0*log(z0),378+scaleX*z1,248+scaleY*z1*log(z1),gold,4);
+}
+ring(378+scaleX/(2*g),248+scaleY*log(1/(2*g))/(2*g),6,ink,2,0.7);
+dash(378+scaleX*p0,248,378+scaleX*p0,248-scaleY*h0,aqua,1,0.7);
+dash(378+scaleX*p1,248,378+scaleX*p1,248-scaleY*h1,gold,1,0.7);
+dot(378+scaleX*p0,248-scaleY*h0,6,aqua);
+dot(378+scaleX*p1,248-scaleY*h1,5,gold);
+meter("配分函数",q,3,"",blue);
+meter("熵",entropy,4,"kB",aqua);

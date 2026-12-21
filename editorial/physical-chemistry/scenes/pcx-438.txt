@@ -1,0 +1,78 @@
+右杯的铜离子活度降下来，表针会退多少？
+右杯起初十倍
+右杯起初两倍
+铜片入液|两片铜各浸在一杯蓝液里，右杯颜色逐渐变浅，同时看表针怎样向左回摆。|r=a_R/a_L
+界面平衡|铜离子与铜在两侧铜面上双向转化，右图沿蓝线向左读，活度比越小电压越低。|E=\frac{RT}{2F}\ln r
+电压归零|沿金点的虚线向左读电压，两杯活度相等时，比值降到一，表针也回到零位。|\ln 1=0\Rightarrow E=0
+假设开路、温度为二九八点一五开尔文且液接电势可忽略，右杯活度起初为左杯十倍时读数约为二十九点六毫伏，蓝色深浅仅作示意。
+铜片与溶液
+活度比与电压
+降低右杯活度
+===画面===
+const startRatio=k==0?10:2, progress=ease(t,0,0.94), ratio=lerp(startRatio,1,progress), scale=1000*8.314*298.15/(2*96485), voltage=scale*log(ratio), initialVoltage=scale*log(startRatio);
+const graphX=384, graphY=242, xStep=23, yStep=5.7, pointX=graphX+xStep*(ratio-1), pointY=graphY-yStep*voltage, startX=graphX+xStep*(startRatio-1), startY=graphY-yStep*initialVoltage;
+const tint=0.22+0.59*log(ratio)/log(10), needleAngle=lerp(3.83,5.60,voltage/30);
+box(0,0,640,300,faint);
+box(24,133,264,138,faint,0.14,19);
+line(28,258,284,258,muted,1,0.29);
+line(80,135,80,65,muted,2);
+line(80,65,116,65,muted,2);
+line(232,135,232,65,red,2);
+line(232,65,196,65,red,2);
+box(113,27,86,73,faint,0.85,12);
+frame(113,27,86,73,muted,2,0.9,12);
+box(121,35,70,48,faint,1,8);
+arc(156,77,27,3.83,5.60,muted,1.5,0.8);
+for(let i=0;i<7;i++){
+const ang=lerp(3.83,5.60,i/6);
+line(156+23*cos(ang),77+23*sin(ang),156+27*cos(ang),77+27*sin(ang),ink,1,0.7);
+}
+line(156,77,156+23*cos(needleAngle),77+23*sin(needleAngle),gold,2);
+dot(156,77,3,gold);
+dot(118,65,3,muted);
+dot(194,65,3,red);
+mark(103,49,"−",muted);
+mark(209,49,"+",red);
+for(let i=0;i<2;i++){
+const cupX=33+147*i, copperX=71+152*i, strength=i==0?0.22:tint;
+box(cupX+3,177,96,75,blue,strength,8);
+line(cupX+4,177,cupX+98,177,blue,2,0.5+0.45*strength);
+line(cupX,154,cupX,242,muted,2);
+line(cupX+102,154,cupX+102,242,muted,2);
+arc(cupX+11,242,11,pi/2,pi,muted,2);
+arc(cupX+91,242,11,0,pi/2,muted,2);
+line(cupX+11,253,cupX+91,253,muted,2);
+line(cupX-4,154,cupX+9,154,muted,2);
+line(cupX+93,154,cupX+106,154,muted,2);
+box(copperX,137,18,95,"#ba704a",1,4);
+line(copperX+4,142,copperX+4,226,gold,2,0.68);
+box(copperX+2,128,14,18,muted,1,3);
+const pulse=0.6+0.25*sin(29*t);
+arrow(copperX+34,196,copperX+21,196,aqua,2,pulse);
+arrow(copperX+21,217,copperX+34,217,aqua,2,1.2-pulse);
+dot(copperX+38+2*sin(29*t),196,2.6,aqua,pulse);
+dot(copperX+38-2*sin(29*t),217,2.6,aqua,1.2-pulse);
+}
+line(126,198,126,142,aqua,5,0.7);
+arc(156,142,30,pi,2*pi,aqua,5,0.7);
+line(186,142,186,198,aqua,5,0.7);
+dot(126,198,3,aqua);
+dot(186,198,3,aqua);
+for(let i=0;i<5;i++){
+line(graphX,graphY-i*42,601,graphY-i*42,faint,1,0.55);
+}
+arrow(graphX,graphY,610,graphY,muted,2);
+arrow(graphX,graphY,graphX,44,muted,2);
+mark(365,44,"E",ink);
+mark(609,262,"r",ink);
+for(let i=0;i<60;i++){
+const a=1+9*i/60, b=1+9*(i+1)/60;
+line(graphX+xStep*(a-1),graphY-yStep*scale*log(a),graphX+xStep*(b-1),graphY-yStep*scale*log(b),a<ratio?blue:b<=startRatio?gold:blue,a<ratio?2:b<=startRatio?3:2,a<ratio?0.85:b<=startRatio?0.95:0.38);
+}
+dash(startX,startY,startX,graphY,blue,1,0.5);
+ring(startX,startY,6,blue,2);
+dash(graphX,pointY,pointX,pointY,gold,1,0.7);
+dash(pointX,pointY,pointX,graphY,gold,1,0.7);
+dot(pointX,pointY,4.5,gold);
+meter("活度比",ratio,2,"",blue);
+meter("开路电压",voltage,2,"mV",gold);

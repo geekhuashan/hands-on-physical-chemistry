@@ -1,0 +1,65 @@
+勺子升温一度，要加多少压力才不胀？
+体膨胀原值
+体膨胀加倍
+勺子变暖|上方勺子随温升向外胀，下方勺子受均匀加压，仍贴着起点轮廓。|\frac{dV}{V}=\alpha\,dT-\kappa_T\,dp
+加压抵消|沿右图斜线看等容所需的压升，每升一度的压升等于体膨胀系数除以压缩系数。|\left(\frac{\partial p}{\partial T}\right)_V=\frac{\alpha}{\kappa_T}
+算热容差|把斜线斜率乘以等压体积斜率和起点温度，两档结果分别是每开尔文零点二五和一点零零焦。|C_p-C_V=\frac{TV\alpha^2}{\kappa_T}
+假设两立方厘米的勺子在三百开尔文附近均匀缓慢升温，轮廓放大示意，原值档升一度时等容需增压约八点三三兆帕。
+勺子剖面示意
+压升随温升
+缓慢升温
+===画面===
+const rise=ease(t,0,0.92), alpha=0.00005*(1+k), compressibility=0.000000000006;
+const volumeGain=2000*alpha*rise, pressureGain=alpha*rise/compressibility/1000000;
+const scale=1+0.11*(1+k)*rise, bowlX=151-58*scale, bowlY=86+5*scale;
+const tipX=151+83*scale, tipY=86-12*scale, jointX=151-29*scale, jointY=86-2*scale;
+const originX=382, originY=244, plotWidth=202, pressureScale=10.8;
+const pointX=originX+plotWidth*rise, pointY=originY-pressureScale*pressureGain;
+box(20,18,274,264,faint,0.08,16);
+box(348,18,272,264,faint,0.08,16);
+line(35,149,279,149,faint,1,0.55);
+for(let i=0;i<4;i++){
+const gx=originX+plotWidth*(i+1)/4, gy=originY-45*(i+1);
+line(gx,64,gx,244,faint,1,0.4);
+line(originX,gy,584,gy,faint,1,0.4);
+}
+line(originX,originY,599,originY,muted,2);
+arrow(originX,originY,originX,47,muted,2);
+mark(601,263,"ΔT",ink);
+mark(361,47,"Δp",ink);
+const endY=originY-pressureScale*alpha/compressibility/1000000;
+line(originX,originY,584,endY,blue,2,0.42);
+line(originX,originY,pointX,pointY,blue,3);
+line(originX,originY,pointX,originY,aqua,3,0.9);
+dash(pointX,pointY,pointX,originY,gold,1,0.72);
+dash(originX,pointY,pointX,pointY,gold,1,0.48);
+dot(originX,originY,4,muted);
+ring(584,endY,5,blue,2);
+dot(pointX,originY,4,aqua);
+ring(pointX,pointY,9,gold,1,0.42);
+dot(pointX,pointY,5,gold);
+frame(38,164,238,104,muted,1,0.55,21);
+line(122,216,234,206,blue,12);
+line(124,213,234,203,ink,2,0.75);
+oval(93,223,35,18,blue);
+oval(92,220,30,13,ink,0.77);
+oval(93,222,25,9,aqua,0.54);
+line(jointX,jointY,tipX,tipY,blue,12*scale);
+line(jointX,jointY-3*scale,tipX,tipY-3*scale,ink,2,0.75);
+oval(bowlX,bowlY,35*scale,18*scale,blue);
+oval(bowlX-scale,bowlY-3*scale,30*scale,13*scale,ink,0.77);
+oval(bowlX,bowlY-scale,25*scale,9*scale,aqua,0.54);
+for(let i=0;i<24;i++){
+const angle=2*pi*i/24, nextAngle=angle+pi/24;
+line(93+35*cos(angle),91+18*sin(angle),93+35*cos(nextAngle),91+18*sin(nextAngle),muted,1,0.3+0.55*rise);
+}
+dash(122,84,234,74,muted,1,0.3+0.55*rise);
+const arrowLength=5+pressureGain*0.8;
+arrow(94,199-arrowLength,94,199,gold,2,0.2+0.8*rise);
+arrow(94,246+arrowLength,94,246,gold,2,0.2+0.8*rise);
+arrow(174,197-arrowLength,174,197,gold,2,0.2+0.8*rise);
+arrow(174,224+arrowLength,174,224,gold,2,0.2+0.8*rise);
+arrow(55-arrowLength,223,55,223,gold,2,0.2+0.8*rise);
+arrow(243+arrowLength,206,243,206,gold,2,0.2+0.8*rise);
+meter("等压体积增",volumeGain,3,"mm³",aqua);
+meter("等容压升",pressureGain,2,"MPa",gold);

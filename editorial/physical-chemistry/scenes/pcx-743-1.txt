@@ -1,0 +1,31 @@
+每走两纳米还剩几成？
+沿蓝线外移
+蓝线从ψd＝−20毫伏起步。两枚小蓝点依次标出2和4纳米。滑到第一枚时，金色竖段只剩起点高度的约37％。再走同样远，又乘一次e⁻¹，所以第二次抬升更小。两段的因子相乘，就得到e⁻²。
+===画面===
+const x = 4*t
+const p = exp(-0.5*x)
+const gx = 86+84*x
+const gy = 48+190*p
+dash(86,143,590,143,faint,1)
+dash(86,238,590,238,faint,1)
+dash(254,48,254,254,faint,1)
+dash(422,48,422,254,faint,1)
+arrow(86,254,86,28,muted,2)
+arrow(86,254,601,254,muted,2)
+line(86,48,590,48,muted,1.5)
+line(86,48,86,238,blue,4,0.35)
+line(gx,48,gx,gy,gold,4)
+for(let i=0;i<60;i++){
+const a = i/10
+const b = (i+1)/10
+line(86+84*a,48+190*exp(-0.5*a),86+84*b,48+190*exp(-0.5*b),blue,3)
+}
+dot(254,48+190*exp(-1),4,blue)
+dot(422,48+190*exp(-2),4,blue)
+dot(gx,gy,7,gold)
+mark(48,34,"ψ",ink)
+mark(64,62,"0",muted)
+mark(51,237,"ψd",blue)
+mark(597,277,"x",ink)
+meter("外移距离",x,1,"纳米",gold)
+meter("起点占比",100*p,0,"％",blue)

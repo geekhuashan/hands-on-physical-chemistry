@@ -1,0 +1,37 @@
+四摩尔的总体积怎么看？
+换入等量乙
+示意里，蓝、青两块的宽分别数甲和乙的摩尔数，合起来始终是n＝4。青色宽n_B从一格变三格，x_B就从四分之一变成四分之三。整块随Vₘ长高，面积用总宽乘共同高度，体积便从106变成186毫升。
+===画面===
+const xB = 0.25 + 0.5 * t
+const n = 4
+const nB = n * xB
+const Vm = 18 + 40 * xB - 8 * xB * (1 - xB)
+const V = n * Vm
+const left = 126
+const right = 570
+const bottom = 232
+const top = bottom - 3.5 * Vm
+const split = right - 111 * nB
+box(left,top,split-left,bottom-top,blue,0.18)
+box(split,top,right-split,bottom-top,aqua,0.28)
+for(let i=1;i<4;i++){
+const tick = left + 111 * i
+dash(tick,top,tick,bottom,muted,1,0.65)
+}
+frame(left,top,right-left,bottom-top,ink,2)
+line(split,top,split,bottom,aqua,3)
+mark(348,top+45,"V",ink)
+line(83,top,83,bottom,muted,2)
+line(77,top,90,top,muted,2)
+line(77,bottom,90,bottom,muted,2)
+mark(51,(top+bottom)/2,"Vₘ",ink)
+line(left,253,right,253,muted,2)
+line(left,247,left,259,muted,2)
+line(right,247,right,259,muted,2)
+mark((left+right)/2,272,"n",ink)
+line(split,top-12,right,top-12,aqua,2)
+line(split,top-17,split,top-7,aqua,2)
+line(right,top-17,right,top-7,aqua,2)
+mark((split+right)/2,top-33,"n_B",aqua)
+meter("乙的份额",xB,2,"",aqua)
+meter("总体积",V,1,"mL",blue)

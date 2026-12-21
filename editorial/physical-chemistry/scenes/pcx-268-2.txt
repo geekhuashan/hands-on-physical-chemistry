@@ -1,0 +1,33 @@
+条切细了，红角为何变小？
+把窄条切细
+把总进度等分，每条取蓝线在左端的高度。红角表示多算的降幅。切成两条时合计为−5千焦，切成二十条时为−4.10千焦。条越窄，合计越接近−4千焦。
+===画面===
+const n=2+floor(18*t)
+const w=412/n
+line(112,48,112,246,muted)
+line(112,57,555,57,muted)
+dash(112,225,524,225,faint,2)
+dash(524,57,524,246,muted,1)
+for(let i=0;i<20;i++){
+if(i<n){
+const x=112+i*w
+const y=225-112*i/n
+box(x,57,w,y-57,aqua,0.26)
+line(x,57,x,y,muted,1,0.6)
+line(x,y,x+w,y,red,2)
+}
+}
+for(let j=0;j<100;j++){
+const u=(j+0.5)/100
+const x=112+412*u
+const y=225-112*u
+const bottom=225-112*floor(n*u)/n
+line(x,y,x,bottom,red,3,0.66)
+}
+line(112,225,524,113,blue,3)
+mark(68,111,"ΔᵣG",ink)
+mark(563,76,"ξ",ink)
+mark(112,266,"ξ₁",ink)
+mark(524,266,"ξ₂",ink)
+meter("窄条合计",-4-2/n,2,"kJ",aqua)
+meter("多算降幅",2/n,2,"kJ",red)

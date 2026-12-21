@@ -1,0 +1,29 @@
+两种浓度怎么乘起来？
+调低A浓度
+用两个分级数都为一的情形作示意，浅框是原来的乘积。蓝边代表 A 的浓度，青绿边代表 B。青绿边和 k 都固定，蓝边缩到一半时，着色面积也减半，所以 r 跟着减半。
+===画面===
+const f=1-0.75*t
+const w=294*f
+const x=177+w
+box(177,67,w,154,gold,0.28)
+frame(177,67,294,154,faint,2)
+for(let i=1;i<6;i++){
+const gx=177+49*i
+line(gx,68,gx,220,muted,1,0.25)
+}
+for(let i=1;i<4;i++){
+const gy=67+38.5*i
+line(178,gy,470,gy,muted,1,0.25)
+}
+line(177,67,x,67,gold,2)
+line(x,67,x,221,gold,2)
+line(177,67,177,221,aqua,4)
+line(177,221,x,221,blue,4)
+line(177,233,x,233,blue,1.5)
+line(177,228,177,238,blue,1.5)
+line(x,228,x,238,blue,1.5)
+mark(177+w/2,258,"c_A",blue)
+mark(126,144,"c_B",aqua)
+mark(177+w/2,143,"r",ink)
+meter("浓度比",f,3,"",blue)
+meter("速率比",f,3,"",gold)

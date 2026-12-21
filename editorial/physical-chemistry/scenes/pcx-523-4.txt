@@ -1,0 +1,32 @@
+库仑相除时，究竟在比什么？
+放大循环电量
+示意比较同比例放大的完整循环，蓝色路径表示充入，青色路径表示放出，每段短线代表同样多的电荷。两笔数从900与891一起增到3600与3564库仑，比值始终是0.99，同单位相除就没有单位。
+===画面===
+const s=0.25+0.75*t;
+const qi=3600*s;
+const qo=3564*s;
+dash(95,150,545,150,faint,1);
+frame(250,75,140,150,ink,3,1,12);
+line(287,65,353,65,ink,5);
+line(275,125,365,125,faint,2);
+line(275,175,365,175,faint,2);
+arrow(70,110,235,110,blue,3);
+arrow(405,190,570,190,aqua,3);
+for(let i=0;i<20;i++){
+const pos=i/20;
+const x1=80+150*pos;
+const x2=410+150*pos;
+const a=clip(20*s-i);
+const b=clip(20*0.99*s-i);
+if(a>0){
+line(x1,95,x1,95+30*a,blue,4);
+}
+if(b>0){
+line(x2,175,x2,175+30*b,aqua,4);
+}
+}
+mark(150,65,"qch",blue);
+mark(490,145,"qdis",aqua);
+mark(320,151,"ηq",ink);
+meter("充入电荷",qi,0,"C",blue);
+meter("放出电荷",qo,0,"C",aqua);

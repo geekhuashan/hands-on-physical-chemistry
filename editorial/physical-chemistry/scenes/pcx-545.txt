@@ -1,0 +1,74 @@
+配走同样多的白扣要等多久？
+蓝扣初浓度 6
+蓝扣初浓度 10
+移走一对|看上排蓝扣和下排白扣同步缩小并移入托盘，两排各少同一份，瞬时速率随剩余浓度乘积下降。|\frac{dx}{dt}=k(a-x)(b-x)
+累加用时|沿右图向右拖，白扣越少曲线越高，同宽窄条的面积越大，除以速率常数就是这小步的用时。|kt=\int_0^x\frac{du}{(a-u)(b-u)}
+半量计时|拖到末端，两组都恰好用掉一半白扣，把当前消耗量代入对数式，再切换蓝扣初浓度比较秒数。|t=\frac{\ln\frac{b(a-x)}{a(b-x)}}{k(a-b)}
+扣面面积示意浓度，假设溶液混合均匀、体积和温度固定且忽略逆反应，蓝扣初浓度为每升六毫摩尔时，白扣减半约用十五点三秒。
+桌上的蓝白扣
+用时积分图
+逐步移走扣子
+===画面===
+const a=k===0?6:10,b=2,rate=0.5,x=ease(t,0,0.92),seconds=60*log(b*(a-x)/(a*(b-x)))/(rate*(a-b));
+const pale=ink, left=385, base=248, span=213, uMax=1.08, scale=845, px=left+span*x/uMax, py=base-scale/((a-x)*(b-x));
+box(0,0,640,300,faint);
+line(320,27,320,273,faint,1,0.7);
+box(26,27,262,245,faint,0.12,19);
+frame(26,27,262,245,muted,1,0.55,19);
+box(43,45,228,87,blue,0.07,12);
+box(43,142,228,48,ink,0.06,12);
+box(96,216,122,42,gold,0.11,12);
+frame(96,216,122,42,gold,1,0.55,12);
+dash(157,191,157,211,gold,1,0.45);
+arrow(157,194,157,211,gold,2,0.45+0.45*x);
+for(let i=0;i<10;i++){
+const cx=61+48*(i-5*floor(i/5)),cy=65+45*floor(i/5),r=i===a-1?13*sqrt(1-x):13;
+if(i<a){
+ring(cx,cy,13,blue,1,0.36);
+dot(cx,cy,r,blue,0.9);
+ring(cx,cy,0.77*r,ink,1,0.26);
+dot(cx-0.23*r,cy,0.115*r,faint);
+dot(cx+0.23*r,cy,0.115*r,faint);
+}
+}
+for(let j=0;j<2;j++){
+const cx=61+48*j, r=j===1?13*sqrt(1-x):13;
+ring(cx,166,13,ink,1,0.36);
+dot(cx,166,r,pale,0.95);
+ring(cx,166,0.77*r,muted,1,0.75);
+dot(cx-0.23*r,166,0.115*r,faint);
+dot(cx+0.23*r,166,0.115*r,faint);
+}
+for(let j=0;j<2;j++){
+const cx=133+48*j,r=13*sqrt(x),color=j===0?blue:pale;
+ring(cx,237,13,gold,1,0.36);
+dot(cx,237,r,color,0.94);
+dot(cx-0.23*r,237,0.115*r,faint);
+dot(cx+0.23*r,237,0.115*r,faint);
+}
+for(let j=1;j<5;j++){
+line(left,base-42*j,599,base-42*j,faint,1,0.58);
+line(left+42*j,base,left+42*j,43,faint,1,0.58);
+}
+arrow(left,base,607,base,muted,1.5);
+arrow(left,base,left,34,muted,1.5);
+mark(606,266,"u",ink);
+mark(363,43,"f",ink);
+const strip=max(0,x-0.045), stripPx=left+span*strip/uMax, stripY=base-scale/((a-strip)*(b-strip));
+for(let i=0;i<72;i++){
+const u=uMax*i/72,v=uMax*(i+1)/72,xx=left+span*i/72,next=left+span*(i+1)/72,yy=base-scale/((a-u)*(b-u)),ny=base-scale/((a-v)*(b-v));
+const mid=min(v,x), sample=(u+mid)/2, sampleY=base-scale/((a-sample)*(b-sample));
+if(u<x){
+box(xx,sampleY,span*(mid-u)/uMax,base-sampleY,u>=strip?gold:aqua,u>=strip?0.54:0.23);
+}
+line(xx,yy,next,ny,u<x?aqua:blue,2.4,u<x?1:0.72);
+}
+if(x>0){
+dash(stripPx,stripY,stripPx,base,gold,1,0.72);
+dash(left,py,px,py,muted,1,0.75);
+dash(px,py,px,base,gold,1,0.9);
+}
+ring(left,base-scale/(a*b),4,ink,1.5,0.75);
+dot(px,py,5,gold);
+meter("白扣余量",b-x,2,"mmol/L",blue);
+meter("累计用时",seconds,1,"s",gold);

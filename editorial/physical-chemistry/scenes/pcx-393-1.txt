@@ -1,0 +1,28 @@
+壳一样薄，为什么外层电荷更多？
+增大壳半径
+蓝箭头是内半径r，金边的径向宽度是dr。薄壳体积约等于整张内球面的面积乘厚度。r从2.0增到4.0纳米，球面横竖都放大两倍，4πr²变成四倍，厚度和密度没变，dQ的大小也变成四倍。
+===画面===
+const r = 2 + 2*t
+const dr = 0.10
+const scale = 27
+const inner = r*scale
+const thickness = dr*scale
+const outer = inner + thickness
+const volume = 4*pi*pow(r*1e-9,2)*dr*1e-9
+const charge = -2e6*volume
+const cx = 290
+const cy = 150
+dot(cx,cy,outer,blue,0.07)
+oval(cx,cy,inner,inner*0.28,blue,0.10)
+dash(cx-inner,cy,cx+inner,cy,muted,1,0.55)
+ring(cx,cy,inner+thickness/2, gold,thickness)
+ring(cx,cy,inner,blue,1.3)
+arc(cx,cy,inner+thickness/2,-0.24,0.24,gold,4)
+arrow(cx,cy,cx+inner,cy,blue,2.5)
+dot(cx,cy,6,ink)
+mark(cx+inner/2,cy-21,"r",blue)
+line(cx+outer,cy+4,cx+outer+27,cy+37,gold,1.5)
+line(cx+outer+27,cy+37,cx+outer+42,cy+37,gold,1.5)
+mark(cx+outer+65,cy+37,"dr",ink)
+meter("内半径",r,2,"nm",blue)
+meter("壳净电荷",charge/1.60e-19,3,"e",gold)

@@ -1,0 +1,35 @@
+同样一毫米，薄片为什么更歪？
+增加薄片厚度
+底端固定，顶端始终右移一毫米，图中横移有所放大。原高度h从十毫米增至二十毫米，金线更接近竖直，剪切应变γ减半。模量固定时，向右施加在样品上的剪切应力也减半，红箭头表示样品对上板的向左回拉力。
+===画面===
+const h=10+10*t;
+const u=1;
+const g=u/h;
+const G=100*8.314*300;
+const H=8*h;
+const U=24*u;
+const top=245-H;
+dash(205,245,205,45,muted,1);
+dash(205,top,385,top,faint,1);
+line(180,250,405,250,ink,5);
+line(205,245,365,245,blue,3);
+line(205,245,205+U,top,blue,3);
+line(365,245,365+U,top,blue,3);
+line(205+U,top,365+U,top,blue,3);
+for(let i=0;i<5;i++){
+const q=(i+1)/6;
+line(205+U*q,245-H*q,365+U*q,245-H*q,aqua,2,0.65);
+}
+line(190+U,top-6,390+U,top-6,ink,5);
+line(285,245,285+U,top,gold,4);
+arrow(365+U,top-24,365+U-65*g/0.1,top-24,red,4);
+arrow(205,top-45,205+U,top-45,gold,2);
+line(155,245,155,top,muted,2);
+line(148,245,162,245,muted,2);
+line(148,top,162,top,muted,2);
+mark(130,(245+top)/2,"h",ink);
+mark(217,top-61,"u",ink);
+mark(315,(245+top)/2,"γ",gold);
+mark(415,top-29,"Fᵣ",red);
+meter("原高度",h,1,"mm",blue);
+meter("剪切应力",G*g/1000,1,"kPa",red);

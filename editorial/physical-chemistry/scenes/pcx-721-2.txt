@@ -1,0 +1,32 @@
+外层要补到哪里才够？
+扩大球形边界
+蓝珠旁十二枚青点示意紧密层，外面十八枚示意扩散层多出的反离子，每枚带−2e。金圈向外扫过一层，圈内净电荷就少12e。扫完三层，36e降到零，三笔电荷才抵平。图中距离为示意。
+===画面===
+const r=72+50*t;
+const layers=(r>=85?1:0)+(r>=100?1:0)+(r>=115?1:0);
+const q=36-12*layers;
+oval(320,150,50,50,blue,0.24);
+ring(320,150,65,aqua,1,0.3);
+for(let i=0;i<6;i++){
+const a=2*pi*i/6;
+const x=320+30*cos(a);
+const y=150+30*sin(a);
+line(x-5,y,x+5,y,ink,2);
+line(x,y-5,x,y+5,ink,2);
+}
+for(let i=0;i<12;i++){
+const a=2*pi*i/12;
+dot(320+65*cos(a),150+65*sin(a),4,aqua);
+}
+for(let i=0;i<18;i++){
+const layer=floor(i/6);
+const a=2*pi*(i-6*layer)/6+0.18*layer;
+const d=85+15*layer;
+dot(320+d*cos(a),150+d*sin(a),4,aqua);
+}
+ring(320,150,r,gold,3);
+line(320+r,150,480,150,gold,1.5);
+mark(515,150,"Q",gold);
+mark(320,150,"Q₀",ink);
+meter("圈内净电荷",q*1.602,3,"10⁻¹⁹ C",gold)
+meter("已圈外层电荷",-12*layers*1.602,3,"10⁻¹⁹ C",aqua)

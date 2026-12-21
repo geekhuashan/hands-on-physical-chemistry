@@ -1,0 +1,37 @@
+乘八成，哪一截跟着缩短？
+调平均因子
+蓝边表示固定的无量纲比值β，由b±除以b°得到。沿底边从全长滑到八成时，小三角与外框的坡度相同，金边也缩到蓝边的八成，a±由约0.01587降至0.01270。
+===画面===
+const b=0.010
+const bp=pow(4,1/3)*b
+const standard=1
+const ratio=bp/standard
+const gamma=1-0.20*t
+const activity=gamma*ratio
+const height=10330*ratio
+const rise=10330*activity
+const x=86+417*gamma
+for(let i=0;i<48;i++){
+const f=(i+1)/48
+const px=86+417*f
+line(px,225,px,225-height*f,blue,9,0.085)
+}
+for(let i=0;i<48;i++){
+const f=(i+1)/48
+const px=86+417*gamma*f
+line(px,225,px,225-rise*f,gold,6.5,0.23)
+}
+line(86,225,503,225,muted,2)
+line(86,225,503,225-height,ink,2)
+line(503,225,503,225-height,blue,9)
+line(86,243,x,243,gold,2)
+line(86,238,86,248,gold,2)
+line(x,238,x,248,gold,2)
+dash(x,227,x,238,muted,1)
+line(x,225,x,225-rise,gold,3)
+dot(x,225-rise,5,gold)
+mark(277,265,"γ±",gold)
+mark(541,174,"β",blue)
+mark(442,41,"a±",gold)
+meter("平均活度因子",gamma,2,"无量纲",gold)
+meter("平均活度",activity,5,"无量纲",gold)

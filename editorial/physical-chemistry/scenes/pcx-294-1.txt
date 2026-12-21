@@ -1,0 +1,33 @@
+升温后，两份焓账差多少？
+升高温度
+示意取A、B的定压摩尔热容分别为250和100焦耳每摩尔每开尔文。蓝、青两层随升温一起上移，青层涨得慢。升高60 K，两层间的紫色焓差便从12000降到3000焦耳每摩尔，这就是ΔCₚ乘温差。
+===画面===
+const T=300+60*t;
+const dT=T-300;
+const hA=250*dT;
+const hB=12000+100*dT;
+const yA=245-0.009*hA;
+const yB=245-0.009*hB;
+dash(85,245,555,245,faint,2);
+dash(85,137,555,137,faint,2);
+frame(110,48,145,211,muted,2,1,12);
+frame(385,48,145,211,muted,2,1,12);
+line(114,yA,251,yA,blue,5);
+line(389,yB,526,yB,aqua,5);
+for(let i=0;i<6;i++){
+const xA=130+20*i;
+dot(xA,yA+11,4,blue,0.7);
+dot(xA+275,yB+11,4,aqua,0.7);
+}
+arrow(180,245,180,yA,blue,3,t);
+arrow(455,137,455,yB,aqua,3,t);
+dash(255,yA,335,yA,muted,1.5);
+dash(335,yB,385,yB,muted,1.5);
+line(320,yB,320,yA,violet,3);
+line(311,yB,329,yB,violet,3);
+line(311,yA,329,yA,violet,3);
+mark(180,30,"A",blue);
+mark(455,30,"B",aqua);
+mark(355,(yA+yB)/2,"ΔH",violet);
+meter("温度",T,0,"K",gold);
+meter("反应焓",hB-hA,0,"J/mol",violet);

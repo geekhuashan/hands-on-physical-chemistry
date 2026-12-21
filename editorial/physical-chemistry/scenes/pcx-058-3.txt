@@ -1,0 +1,32 @@
+切得越窄，斜线为何越准？
+缩窄温差
+示意曲线上，金色横段是从 300 开尔文起取的小温差，竖段是按切线斜率 Cᵥ 算的 dU。横段从 4 缩到 2 开尔文，红色差距就只剩原来的四分之一，切线更贴近曲线。
+===画面===
+const dt=4-3.75*t
+const x0=164
+const y0=206
+const x=x0+86*dt
+const tangentY=y0-28*dt
+const curveY=tangentY-2.8*dt*dt
+arrow(72,233,592,233,muted,2)
+arrow(72,233,72,34,muted,2)
+dash(72,y0,576,y0,faint,1)
+dash(x0,54,x0,233,faint,1)
+dash(x,curveY,x,233,muted,1)
+for(let i=0;i<60;i++){
+const a=-0.9+i*5.65/60
+const b=a+5.65/60
+line(x0+86*a,y0-28*a-2.8*a*a,x0+86*b,y0-28*b-2.8*b*b,blue,3)
+}
+line(x0-52,y0+28*52/86,548,y0-28*384/86,aqua,2,0.8)
+line(x0,y0,x,y0,gold,4)
+line(x,y0,x,tangentY,gold,4)
+line(x,tangentY,x,curveY,red,3)
+dot(x0,y0,4,ink)
+dot(x,curveY,4,blue)
+mark(596,259,"T",muted)
+mark(45,39,"U",muted)
+mark((x0+x)/2,260,"dT",gold)
+mark(x+27,(y0+tangentY)/2-14,"dU",gold)
+meter("温差",dt,2,"K",gold)
+meter("切线能量差",2*dt,2,"J",gold)

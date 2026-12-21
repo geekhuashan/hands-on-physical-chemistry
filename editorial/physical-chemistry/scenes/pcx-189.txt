@@ -1,0 +1,69 @@
+多加一勺油，水里还剩多少橙香？
+加油10毫升
+加油20毫升
+瓶中转移|蓝色水层的亮点沿界面向上进入琥珀色油层，两层的香味分子总量始终相同。|n_B=c_\alpha V_\alpha+c_\beta V_\beta
+趋向平衡|右图金点沿总量线左上移，表示水变稀而油变浓，直到两相化学势相等。|\mu_\alpha=\mu_\beta\Rightarrow c_\beta=Dc_\alpha
+读出余香|交点向下投影读水中浓度，把油浓度换成水浓度的四倍，便能用总量求出这个读数。|c_\alpha=\frac{n_B}{V_\alpha+DV_\beta}
+假设油水近似不互溶且香味分子稀到可用稀溶液模型，点的迁移是示意，十毫升油达到平衡时水层读数为每升一百微摩尔。
+橙皮水瓶
+两相浓度
+延长接触时间
+===画面===
+const u=ease(t,0,0.91), oil=k===0?10:20, h=1.5*oil;
+const eq=14/(0.1+4*oil/1000), cw=lerp(140,eq,u), co=(140-cw)*100/oil;
+const moved=(140-cw)/5, ox=383, oy=246, sx=1.48, sy=0.42;
+const ex=ox+sx*eq, ey=oy-sy*4*eq, px=ox+sx*cw, py=oy-sy*co;
+const start=ox+sx*(140-480*oil/100);
+box(20,18,274,264,blue,0.045,18);
+box(348,18,272,264,blue,0.045,18);
+box(66,105,166,150,blue,0.22,9);
+box(66,105-h,166,h,gold,0.26,2);
+line(67,105-h,231,105-h,gold,2,0.82);
+line(67,105,231,105,aqua,2,0.75);
+line(64,100,64,253,muted,3);
+line(234,100,234,253,muted,3);
+arc(74,253,10,pi/2,pi,muted,3);
+arc(224,253,10,0,pi/2,muted,3);
+line(74,263,224,263,muted,3);
+line(64,100,64,92,muted,3);
+line(234,100,234,92,muted,3);
+line(64,92,111,56,muted,3);
+line(234,92,187,56,muted,3);
+line(111,56,111,45,muted,3);
+line(187,56,187,45,muted,3);
+box(106,29,86,17,muted,0.26,4);
+frame(106,29,86,17,ink,2,0.72,4);
+for(let i=0;i<9;i++){
+line(115+8*i,33,115+8*i,41,muted,1,0.85);
+}
+for(let i=0;i<10;i++){
+line(67,113+14*i,i%2===0?77:73,113+14*i,ink,1,0.28);
+}
+for(let i=0;i<28;i++){
+const row=floor(i/7), wx=87+20*(i-7*row), wy=128+33*row;
+const q=clip(moved-i+0.5), tx=78+11*i, ty=105-h/2;
+const drift=sin(2*pi*t+i*2.4)*2*sin(pi*u);
+dot(lerp(wx,tx,q)+drift,lerp(wy,ty,q),3, q>0.5?gold:aqua,0.93);
+}
+arrow(250,131,250,131-lerp(43,23,u),gold,2.6,0.9);
+arrow(267,91,267,91+lerp(12,23,u),aqua,2.6,lerp(0.25,0.9,u));
+for(let i=1;i<5;i++){
+line(ox,oy-42*i,604,oy-42*i,faint,1,0.42);
+line(ox+44*i,42,ox+44*i,oy,faint,1,0.42);
+}
+arrow(ox,oy,610,oy,muted,1.8);
+arrow(ox,oy,ox,35,muted,1.8);
+mark(365,39,"cβ",ink);
+mark(604,265,"cα",ink);
+line(ox,oy,ox+120*sx,oy-480*sy,aqua,2,0.78);
+line(start,oy-480*sy,ox+140*sx,oy,blue,2.5,0.95);
+line(ox+140*sx,oy,px,py,gold,3.3,0.9);
+dash(ex,ey,ex,oy,aqua,1,0.5);
+dash(ox,ey,ex,ey,aqua,1,0.4);
+dash(px,py,px,oy,gold,1.3,0.82);
+dash(ox,py,px,py,gold,1.3,0.65);
+ring(ox+140*sx,oy,4,blue,1.7);
+ring(ex,ey,7,aqua,1.8);
+dot(px,py,4.5,gold);
+meter("水中浓度",cw,1,"μmol/L",blue);
+meter("油中浓度",co,1,"μmol/L",gold);

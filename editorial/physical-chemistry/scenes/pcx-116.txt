@@ -1,0 +1,75 @@
+隔片偏到一边，混合能降多少？
+初始体积一比一
+初始体积一比三
+抽开隔片|上方软袋和下方硬盒的隔片一起抽出，蓝绿两种气体逐渐占据整个容器。|dU=\delta Q-p_0dV
+看容器壁|硬盒锁住体积，软袋允许胀缩，琥珀点沿等温参考路径累加混合带来的能量降幅。|dA+p_0dV=-T_0dS_{\rm tot}\le0
+读出降幅|两只容器在这个算例里都保持总体积，软袋的吉布斯能与硬盒的亥姆霍兹能降得一样多。|\Delta G=\Delta A=nRT\sum_i x_i\ln x_i
+假设理想气体在300开尔文下混合，等分时能量降低69.3焦耳，粒子铺展是计算熵差的路径示意。
+软袋与硬盒
+能量下降轨迹
+抽出隔片
+===画面===
+const u=ease(t,0,0.9), a=k===0?0.5:0.25, b=1-a;
+const RTn=100, nR=RTn/300;
+const fN=a+b*u, fO=b+a*u;
+const s=nR*(a*log(fN/a)+b*log(fO/b));
+const energy=-300*s;
+const L=43, W=227, split=L+W*a;
+const X=390, Y=53, GW=207, GH=185, scale=GH/75;
+line(321,32,321,269,faint,1,0.65);
+box(40,67,233,81,blue,0.08,34);
+box(40,182,233,81,blue,0.08,4);
+frame(36,63,241,89,muted,3,39);
+frame(40,67,233,81,blue,1,35);
+frame(36,178,241,89,muted,4,6);
+frame(40,182,233,81,blue,1,3);
+for(let j=0;j<2;j++){
+const top=71+j*115, cy=top+37;
+dash(split,top+2,split,top+72,muted,1,0.25);
+box(split-3,top-42*u,6,74-38*u,ink,1-0.65*u,3);
+line(split-8,top-42*u,split+8,top-42*u,ink,2,1-0.65*u);
+for(let i=0;i<16;i++){
+const count=k===0?8:4, first=i<count;
+const idx=first?i:i-count, group=first?count:16-count;
+const q=(idx+0.5)/group;
+const offset=first?0:1-fO, span=first?fN:fO;
+const px=L+12+(W-24)*(offset+span*q);
+const phase=(idx*5+(first?1:3))/group;
+const row=phase-floor(phase);
+const py=cy+42*(row-0.5)+3*sin(2*pi*(u+q));
+const pigment=first?blue:aqua;
+dot(px,py,6,pigment,0.14);
+dot(px,py,3.5,pigment,0.96);
+}
+}
+for(let j=1;j<5;j++){
+const guideY=Y+GH*j/4, guideX=X+GW*j/4;
+line(X,guideY,X+GW,guideY,faint,1,0.68);
+line(guideX,Y,guideX,Y+GH,faint,1,0.68);
+}
+arrow(X,Y,611,Y,muted,2);
+arrow(X,Y,X,253,muted,2);
+mark(606,77,"u",ink);
+mark(367,36,"ΔF",ink);
+const endEnergy=RTn*(a*log(a)+b*log(b));
+dash(X,Y-endEnergy*scale,X+GW,Y-endEnergy*scale,violet,1,0.52);
+ring(X+GW,Y-endEnergy*scale,4,violet,2);
+for(let i=0;i<48;i++){
+const z0=i/48, z1=(i+1)/48;
+const h0=RTn*(a*log((a+b*z0)/a)+b*log((b+a*z0)/b));
+const h1=RTn*(a*log((a+b*z1)/a)+b*log((b+a*z1)/b));
+line(X+GW*z0,Y+scale*h0,X+GW*z1,Y+scale*h1,violet,2,0.55);
+const z2=max(z0,min(z1,u));
+const h2=RTn*(a*log((a+b*z2)/a)+b*log((b+a*z2)/b));
+if(u>z0){
+line(X+GW*z0,Y+scale*h0,X+GW*z2,Y+scale*h2,aqua,3);
+}
+}
+const hx=X+GW*u, hy=Y-scale*energy;
+dash(hx,Y,hx,hy,gold,1,0.7);
+dash(X,hy,hx,hy,gold,1,0.7);
+ring(X,Y,4,ink,1,0.8);
+ring(hx,hy,8,gold,1,0.55);
+dot(hx,hy,4.5,gold);
+meter("混合熵增",s,3,"J/K",aqua);
+meter("能量差",energy,1,"J",gold);

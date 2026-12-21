@@ -1,0 +1,32 @@
+排斥水的代价会随甲乙比例变吗？
+把乙换成甲
+每个小格代表相同摩尔数，青色是水，蓝色是甲，金色是乙。拖动时用等摩尔的甲替换乙，水始终占一半。排斥项只取决于水和基底的总份额，因而保持不变，混合项则随甲乙各自的份额变化。
+===画面===
+const r=0.2+0.6*t;
+const u=0.5;
+const chi=2*log(3);
+const a=u*r;
+const b=u*(1-r);
+const c=1-u;
+const mix=a*log(a)+b*log(b)+c*log(c);
+const cost=chi*c*u;
+frame(86,52,468,176,muted,2,1,12)
+for(let i=0;i<24;i++){
+const col=i-6*floor(i/6);
+const row=floor(i/6);
+const x=101+col*76;
+const y=67+row*39;
+box(x,y,64,27,faint,1,4)
+box(x,y,32,27,aqua,0.8,4)
+box(x+32,y,32*r,27,blue,0.9)
+box(x+32+32*r,y,32*(1-r),27,gold,0.9)
+}
+line(102,247,538,247,muted,1)
+dot(163,265,5,aqua)
+mark(184,265,"C",ink)
+dot(304,265,5,blue)
+mark(325,265,"A",ink)
+dot(445,265,5,gold)
+mark(466,265,"B",ink)
+meter("混合项",mix,3,"1",blue)
+meter("排斥项",cost,3,"1",gold)

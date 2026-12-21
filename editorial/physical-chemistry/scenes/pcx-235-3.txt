@@ -1,0 +1,34 @@
+新层何时赶上原配方？
+推动凝固前沿
+在等密度的圆截面示意中，固区面积占比对应凝固份额，金边指向新层。凝固到四分之三时，青色余液的浓度升至初始值的两倍，为2.00质量％。新层浓度取余液的一半，恰好回到1.00质量％。
+===画面===
+const f = 0.75*t
+const radius = 116
+const r = radius*sqrt(f)
+const liquid = 1/sqrt(1-f)
+const solid = 0.50*liquid
+const probe = 320+r
+oval(320,150,radius,radius,aqua,0.16+0.18*(liquid-1))
+ring(320,150,radius,ink,2)
+if (r>0) {
+oval(320,150,r,r,blue)
+for(let i=0;i<48;i++){
+const ri = r*(i+0.5)/48
+const fi = pow(ri/radius,2)
+const ci = 0.50/sqrt(1-fi)
+ring(320,150,ri,violet,r/48+0.25,0.10+0.75*(ci-0.50))
+}
+ring(320,150,r,gold,3)
+}
+dot(320,150,3,gold)
+dash(320,150,320-r,150,ink,1,0.65)
+line(320-r,150,170,150,muted,1)
+mark(140,150,"fₛ",blue)
+line(420,105,478,87,aqua,2)
+mark(503,78,"cₗ",aqua)
+line(probe,150,461,150,gold,2)
+line(461,150,490,198,gold,2)
+dot(probe,150,4,gold)
+mark(514,207,"cₛ",gold)
+meter("余液浓度",liquid,2,"质量%",aqua)
+meter("新层浓度",solid,2,"质量%",gold)

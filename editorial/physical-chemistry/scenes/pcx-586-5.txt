@@ -1,0 +1,40 @@
+分给一颗后还剩多少？
+加倍B数密度
+管长ℓ表示一秒内的平均相对行程，截面σ和平均相对速率固定。青色B的数密度加倍时，单颗A的平均相遇频率约从每秒18400次增至36800次，取倒数得到的平均间隔约从54微秒缩至27微秒。
+===画面===
+line(75,258,565,258,faint,1)
+const nb=1e20*(1+t);
+const sigma=2.83e-19;
+const speed=651;
+const za=nb*sigma*speed;
+const tau=1e6/za;
+const spacing=48/(1+t);
+oval(185,151,18,60,blue,0.1)
+oval(515,151,18,60,blue,0.1)
+line(185,91,515,91,blue,3)
+line(185,211,515,211,blue,3)
+for(let i=0;i<20;i++){
+const a=-pi/2+i*pi/20;
+const b=a+pi/20;
+line(515+18*cos(a),151+60*sin(a),515+18*cos(b),151+60*sin(b),blue,2)
+}
+for(let i=0;i<60;i++){
+const col=i%15;
+const row=floor(i/15);
+const x=205+col*spacing;
+const y=111+row*26;
+if(x<521){
+dot(x,y,4,aqua,0.85);
+}
+}
+dot(143,151,13,gold)
+arrow(159,151,230,151,gold,3)
+line(185,69,515,69,muted,2)
+line(185,62,185,76,muted,2)
+line(515,62,515,76,muted,2)
+mark(350,44,"ℓ",ink)
+mark(143,120,"A",gold)
+mark(554,151,"σ",blue)
+mark(350,239,"n_B",aqua)
+meter("单颗相遇",za,0,"s⁻¹",gold)
+meter("平均间隔",tau,0,"μs",violet)

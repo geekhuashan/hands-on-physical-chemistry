@@ -1,0 +1,34 @@
+相电位换账后总能量变吗？
+调大电位偏移
+以一价钠离子为例，换账前的相电位取零点零四伏。蓝箭头向左表示负的化学项，青箭头向右叠加正的电位项。偏移调大时，两支箭头等量缩短，金点所示的电化学势保持不变。
+===画面===
+const delta=0.010+0.010*t
+const mu=-8000+96485*delta
+const electric=96485*(0.040-delta)
+const start=548
+const turn=start+0.057*mu
+const end=turn+0.057*electric
+box(171,35,376,67,aqua,0.11,12)
+line(172,53,546,53,aqua,2,0.65)
+line(172,35,172,89,muted,2)
+line(546,35,546,89,muted,2)
+line(184,102,534,102,muted,2)
+arc(184,90,12,pi/2,pi,muted,2)
+arc(534,90,12,0,pi/2,muted,2)
+dot(243,77,10,blue,0.7)
+dot(295,80,8,aqua,0.7)
+dot(399,76,13,blue)
+dot(472,76,8,aqua,0.7)
+ring(399,76,18,blue,1,0.5)
+mark(437,77,"+",ink)
+dash(end,103,end,222,muted,1,0.65)
+dot(start,153,5,ink)
+arrow(start,153,turn,153,blue,4)
+line(turn,153,turn,222,muted,2)
+arrow(turn,222,end,222,aqua,4)
+dot(end,222,6,gold)
+mark((start+turn)/2,128,"μ′",blue)
+mark((turn+end)/2,251,"Fφ′",aqua)
+mark(end+28,222,"μ̃",ink)
+meter("化学项",mu,2,"J/mol",blue)
+meter("电位项",electric,2,"J/mol",aqua)

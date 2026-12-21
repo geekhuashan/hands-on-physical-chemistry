@@ -1,0 +1,35 @@
+两项相乘怎么就成了热？
+拉宽吸水量
+蓝色矩形的宽是吸附量x，高是积分吸附热q̄。每整格宽1毫摩尔、高5千焦每摩尔，代表5焦耳。吸附量从1增到2.1毫摩尔，矩形变矮也变宽，累计热从35增到61.95焦耳。
+===画面===
+const x=1+1.1*t
+const q=40-5*x
+const Q=q*x
+const W=177*x
+const H=5*q
+const X=87+W
+const Y=249-H
+box(87,Y,W,H,blue,0.19)
+frame(87,Y,W,H,blue,2)
+for(let i=1;i<8;i++){
+const gy=249-25*i
+if(gy>Y){
+line(87,gy,X,gy,blue,1,0.4)
+}
+}
+for(let i=1;i<3;i++){
+const gx=87+177*i
+if(gx<X){
+line(gx,Y,gx,249,blue,1.5,0.55)
+}
+}
+dash(68,Y,87,Y,muted,1)
+line(68,249,68,Y,muted,1.5)
+line(87,257,X,257,gold,2)
+line(87,253,87,261,gold,2)
+line(X,253,X,261,gold,2)
+mark(42,(Y+249)/2,"q̄",blue)
+mark(87+W/2,275,"x",ink)
+mark(X+27,Y+16,"Q",blue)
+meter("平均热",q,2,"kJ/mol",blue)
+meter("累计热",Q,2,"J",blue)

@@ -1,0 +1,71 @@
+同样降一百千焦，哪袋提得更高？
+熵降 30 J/K
+熵降 60 J/K
+提起麦片|看右边的麦片袋沿吊绳升高，反应筒经电路带动马达，焓降由放热和输出功分摊。|W=Q-\Delta H
+热流入浴|青绿箭头指向水浴，筒内每减少一点熵，水浴就补回等量的熵，乘温度便得到放热量。|Q_{\rm rev}=T\Delta S
+读出上限|沿琥珀点的横向虚线读输出功，一百千焦扣除水浴收到的热量，就是提袋可用的最大功。|W_{\max}=-\Delta H+T\Delta S=-\Delta G
+假设三百开尔文恒压可逆反应，热与功随反应进度同比累积，主算例水浴收九千焦，袋子升高的距离按功示意。
+反应筒与麦片
+放热与输出功
+推进氧化反应
+===画面===
+const u=ease(t,0,0.94), heatEnd=k===0?9:18, workEnd=100-heatEnd;
+const heat=heatEnd*u, work=workEnd*u, base=198, bagY=base-1.18*work;
+const ox=390, oy=247, sx=10, sy=1.94, px=ox+sx*heat, py=oy-sy*work;
+const ax=ox+90, ay=oy-91*sy, bx=ox+180, by=oy-82*sy;
+box(0,0,640,300,faint);
+line(320,29,320,271,faint,1,0.45);
+box(26,137,145,125,blue,0.13,10);
+frame(26,137,145,125,muted,1.5,10);
+line(32,152,165,152,aqua,1.5,0.55);
+box(55,78,85,131,blue,0.24,7);
+frame(55,78,85,131,ink,2,7);
+box(59,103,77,12,muted,0.9,2);
+box(92,56,11,47,muted,0.8,2);
+line(81,56,114,56,ink,2);
+line(63,195,132,195,blue,2,0.65);
+for(let i=0;i<9;i++){
+const col=i-3*floor(i/3), row=floor(i/3), xx=72+25*col+3*sin(6*u+i), yy=129+24*row+3*cos(6*u+i);
+dot(xx,yy,3.1,blue,0.9-0.65*u);
+dot(xx+5*u,yy-4*u,2.5,violet,0.8*u);
+}
+arrow(77,212,77,213+1.85*heat,aqua,2,0.22+0.78*u);
+arrow(119,212,119,213+1.85*heat,aqua,2,0.22+0.78*u);
+line(140,94,181,94,muted,2);
+line(181,94,181,53,muted,2);
+line(181,53,227,53,gold,2,0.4+0.6*u);
+box(227,39,41,28,blue,0.34,5);
+frame(227,39,41,28,ink,1.5,5);
+ring(247,53,8,gold,1.5);
+line(247,53,247+7*cos(12*u),53+7*sin(12*u),gold,2);
+line(247,67,247,bagY-1,ink,1.5);
+line(193,266,287,266,muted,2);
+frame(218,base,58,66,muted,1,5);
+box(218,bagY,58,66,"#8e633a",1,5);
+frame(218,bagY,58,66,gold,2,5);
+line(223,bagY+8,271,bagY+8,ink,1,0.55);
+line(223,bagY+59,271,bagY+59,ink,1,0.55);
+box(230,bagY+17,34,33,gold,0.85,5);
+line(241,bagY+43,253,bagY+24,"#644726",1.4);
+oval(244,bagY+31,3,5,"#644726",0.85);
+oval(251,bagY+36,5,2.4,"#644726",0.85);
+arrow(284,240,284,239-1.18*work,gold,2,0.3+0.7*u);
+for(let i=0;i<5;i++){
+const gx=ox+50*i, gy=oy-48.5*i;
+line(gx,oy,gx,47,faint,1,0.38);
+line(ox,gy,590,gy,faint,1,0.38);
+}
+arrow(ox,oy,603,oy,muted,1.5);
+arrow(ox,oy,ox,40,muted,1.5);
+mark(606,269,"−Q",aqua);
+mark(367,38,"W",ink);
+line(ox,oy,ax,ay,blue,1.5,0.55);
+line(ox,oy,bx,by,violet,1.5,0.55);
+ring(ax,ay,4,blue,1.5);
+ring(bx,by,4,violet,1.5);
+line(ox,oy,px,py,gold,2.4);
+dash(ox,py,px,py,gold,1,0.65*u);
+dash(px,py,px,oy,aqua,1,0.8*u);
+dot(px,py,5,gold);
+meter("水浴收热",heat,1,"kJ",aqua);
+meter("提袋做功",work,1,"kJ",gold);

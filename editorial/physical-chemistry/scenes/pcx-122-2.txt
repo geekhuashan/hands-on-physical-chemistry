@@ -1,0 +1,40 @@
+一片片的功怎么加起来？
+切细体积条
+示意仍取1摩尔、300开尔文，V从10升增到20升。每条用左边的p乘条宽，得到这片的功。曲线往下走，红色就是多算的部分。条宽从2.5升缩到0.4升，红角变小，累加的功更接近对数给出的1729焦耳。
+===画面===
+const nRT=8.314*300
+const slices=4+21*t
+const width=0.010/slices
+const base=245
+const scale=0.00066
+dash(95,80,95,245,muted,1)
+dash(585,162,585,245,muted,1)
+dash(67,80.3828,95,80.3828,faint,1)
+dash(67,162.6914,585,162.6914,faint,1)
+for(let i=0;i<25;i++){
+const left=i/slices
+const right=min(1,(i+1)/slices)
+if(left<right){
+const height=scale*nRT/(0.010+0.010*left)
+box(95+490*left,base-height,490*(right-left),height,red,0.75)
+}
+}
+for(let i=0;i<100;i++){
+const left=i/100
+const height=scale*nRT/(0.010+0.010*(left+0.005))
+box(95+490*left,base-height,4.9,height,aqua)
+line(95+490*left,base-scale*nRT/(0.010+0.010*left),95+490*(left+0.01),base-scale*nRT/(0.010+0.010*(left+0.01)),blue,2)
+}
+for(let i=0;i<25;i++){
+const left=i/slices
+if(left<1){
+line(95+490*left,base-scale*nRT/(0.010+0.010*left),95+490*left,base,ink,1,0.45)
+}
+}
+arrow(67,245,611,245,muted,2)
+arrow(67,245,67,44,muted,2)
+mark(607,272,"V",ink)
+mark(47,44,"p",ink)
+mark(95,270,"V*",ink)
+meter("切片宽",width*1000,2,"L",gold)
+meter("气体做功",nRT*log(2),0,"J",aqua)

@@ -1,0 +1,36 @@
+窄条切细，哪里更准了？
+把温差切细
+假设一摩尔二氧化碳的定压热容随温度直线上升。每条用右端热容乘温差来估算吸热。蓝色是斜线下的吸热面积，红角是右端高估的部分。从两条切到十六条，红角总面积降为原来的八分之一。
+===画面===
+const span = 802000/400.68
+const n = 2+floor(14*t)
+const step = 440/n
+const dx = span/n
+const slice = step/32
+line(97,225,570,225,muted,2)
+arrow(97,225,97,39,muted,2)
+arrow(545,225,579,225,muted,2)
+dash(97,49.5,537,49.5,faint,2)
+dash(97,103.5,537,103.5,faint,2)
+dash(537,49.5,537,225,muted,1,0.65)
+for(let i=0;i<16;i++){
+if(i<n){
+const x = 97+i*step
+const top = 103.5-54*(i+1)/n
+for(let j=0;j<32;j++){
+const sliceX = x+j*slice
+const curveY = 103.5-54*(i+(j+0.5)/32)/n
+box(sliceX,curveY,slice,225-curveY,blue,0.36)
+box(sliceX,top,slice,curveY-top,red,0.33)
+}
+frame(x,top,step,225-top,blue,1,0.5)
+}
+}
+line(97,103.5,537,49.5,ink,2)
+line(97,238,97+step,238,gold,2)
+mark(97+step/2,260,"ΔT",gold)
+mark(61,68,"Cₚ",ink)
+mark(537,250,"Tₐd",ink)
+mark(582,247,"T",muted)
+meter("每条温差",dx,0,"K",blue)
+meter("红角多算",10*span/n,0,"J",red)

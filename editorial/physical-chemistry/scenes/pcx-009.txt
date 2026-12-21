@@ -1,0 +1,77 @@
+轮胎少了二十三千帕就漏气了吗？
+冷到273 K
+冷到283 K
+起始读表|胎壁保持原位，右图同温下的两个起点相差一份外压，表上二百四十对应绝压三百四十。|p_1=340\,\mathrm{kPa}
+冷却定容|胎腔里的亮点随冷却放慢，沿右图上方蓝线向左下看，绝对压强随开尔文温度成比例降低。|\frac{p_2}{p_1}=\frac{T_2}{T_1}
+冷后读表|沿右图竖线从蓝点向下找到青点，扣掉同一份车外气压，就得到冷却后的表压。|p_{g2}=p_2-p_a
+假设胎腔容积和气量固定，车外气压恒为一百千帕，粒子运动为示意，冷到二百七十三开时表压约二百一十七千帕。
+轮胎剖面
+温度与胎压
+给轮胎降温
+===画面===
+const progress=min(t/0.92,1), cooling=k===0?20:10, temperature=293-cooling*progress;
+const absolute=340*temperature/293, gauge=absolute-100;
+const cx=151, cy=148, phase=180*293*(1-pow(temperature/293,1.5))/cooling;
+const gx=383, gy=250, sx=7.6, sy=1.36;
+const xNow=gx+(temperature-270)*sx, xStart=gx+23*sx;
+const yAbs=gy-(absolute-190)*sy, yGauge=gy-(gauge-190)*sy;
+const yAbsStart=gy-150*sy, yGaugeStart=gy-50*sy;
+line(321,32,321,268,faint,1,0.55);
+box(30,251,243,12,faint,0.45,6);
+line(32,251,271,251,muted,1,0.6);
+dot(cx,cy,102,muted,0.27);
+dot(cx,cy,94,blue,0.11);
+ring(cx,cy,101,muted,3);
+ring(cx,cy,93,ink,1,0.53);
+ring(cx,cy,87,blue,2,0.82);
+for(let i=0;i<36;i++){
+const angle=i*pi/18;
+line(cx+94*cos(angle),cy+94*sin(angle),cx+100*cos(angle+0.025),cy+100*sin(angle+0.025),muted,2,0.76);
+}
+for(let i=0;i<24;i++){
+const band=i-3*floor(i/3), a=i*2.399963+(0.39+band*0.16)*phase;
+const radius=69+16*sin(i*1.73+phase*(0.58+band*0.16));
+const tail=0.072*sqrt(temperature/293);
+line(cx+radius*cos(a-tail),cy+radius*sin(a-tail),cx+radius*cos(a),cy+radius*sin(a),aqua,2,0.38);
+dot(cx+radius*cos(a),cy+radius*sin(a),2.25,lerp(0,1,progress)>0.5?aqua:gold,0.86);
+}
+dot(cx,cy,50,muted,0.23);
+ring(cx,cy,50,ink,2,0.65);
+ring(cx,cy,38,muted,1,0.75);
+for(let i=0;i<5;i++){
+const a=i*2*pi/5-pi/2;
+line(cx+13*cos(a),cy+13*sin(a),cx+37*cos(a),cy+37*sin(a),muted,8,0.55);
+dot(cx+24*cos(a),cy+24*sin(a),3,ink,0.74);
+}
+dot(cx,cy,11,muted,0.77);
+ring(cx,cy,11,ink,1,0.67);
+line(190,118,204,107,ink,4,0.88);
+dot(204,107,3,aqua);
+for(let i=0;i<6;i++){
+const yy=gy-(10+25*i)*sy;
+line(gx,yy,586,yy,faint,1,0.59);
+}
+for(let i=0;i<5;i++){
+const xx=gx+(3+5*i)*sx;
+line(xx,gy,xx,37,faint,1,0.52);
+line(xx,gy-3,xx,gy+3,muted,1);
+}
+arrow(gx,gy,596,gy,muted,1.5);
+arrow(gx,gy,gx,33,muted,1.5);
+mark(364,33,"p",ink);
+mark(607,250,"T",ink);
+dash(xStart,yAbsStart,xStart,gy,muted,1,0.62);
+dash(gx,yAbs,xNow,yAbs,blue,1,0.57);
+dash(gx,yGauge,xNow,yGauge,aqua,1,0.57);
+dash(xNow,yAbs,xNow,gy,gold,1,0.72);
+const xEnd=gx+(23-cooling)*sx, pEnd=340*(293-cooling)/293;
+line(xEnd,gy-(pEnd-190)*sy,xStart,yAbsStart,blue,2,0.35);
+line(xEnd,gy-(pEnd-290)*sy,xStart,yGaugeStart,aqua,2,0.35);
+line(xNow,yAbs,xStart,yAbsStart,blue,3);
+line(xNow,yGauge,xStart,yGaugeStart,aqua,3);
+ring(xStart,yAbsStart,5,blue,1.5);
+ring(xStart,yGaugeStart,5,aqua,1.5);
+dot(xNow,yAbs,5,blue);
+dot(xNow,yGauge,5,aqua);
+meter("胎温",temperature,1,"K",blue);
+meter("表压",gauge,1,"kPa",aqua);

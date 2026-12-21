@@ -1,0 +1,35 @@
+每次除以三，图上降多少？
+增加尾链碳数
+按每添一碳就除以三的假设，浓度从9到3，再从3到1。灰虚线把三个点对到纵轴，两段红色落差都等于log₁₀3，也就是式里的b。n每增加1，右边就减去一个b，蓝线因此向右下走。
+===画面===
+const n=10+2*t
+const b=log10(3)
+const c=9*pow(3,10-n)
+const y=218-144*log10(c)
+const x=135+192*(n-10)
+const y10=218-288*b
+const y11=218-144*b
+dash(86,y10,135,y10,faint,2)
+dash(86,y11,327,y11,faint,2)
+dash(135,y10,135,218,faint,2)
+dash(327,y11,327,218,faint,2)
+dash(519,218,519,244,faint,2)
+dash(86,218,519,218,muted,1,0.55)
+arrow(86,245,86,43,muted,2)
+arrow(86,245,579,245,muted,2)
+dash(135,y10,327,y10,muted,1)
+dash(327,y11,519,y11,muted,1)
+arrow(327,y10+4,327,y11-5,red,2)
+arrow(519,y11+4,519,211,red,2)
+line(135,y10,519,218,blue,4)
+dot(135,y10,4,blue)
+dot(327,y11,4,blue)
+dot(519,218,4,blue)
+dash(x,y+9,x,245,gold,1,0.8)
+dot(x,y,8,gold)
+mark(46,52,"log",ink)
+mark(598,245,"n",ink)
+mark(350,(y10+y11)/2,"b",red)
+mark(543,(y11+218)/2,"b",red)
+meter("所需浓度",c,2,"mmol/L",blue)
+meter("浓度对数",log10(c),3,"1",gold)

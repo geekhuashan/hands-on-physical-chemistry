@@ -1,0 +1,73 @@
+压缩二氧化碳，压力会偏高还是偏低？
+900 K
+1200 K
+推入活塞|筒口封住后慢慢推入活塞，气体占据的空间缩短，相同数量的分子变得更密。|\rho=n/V
+比较两项|右图灰线是理想值，排斥让蓝线向上偏，吸引让蓝线向下偏，升温会减弱吸引项。|B\simeq b-\frac{a}{RT}
+读出偏差|沿蓝线追到末端，同一密度下看金点落在灰线哪一侧，就知道压力偏高还是偏低。|Z-1\simeq B\rho
+假设二氧化碳等温且足够稀，右图放大纵向偏差，900开尔文压到每立方米100摩尔时，压力比理想值低约0.81‰。
+封口注射器
+压缩因子曲线
+推入活塞
+===画面===
+const temp = k==0?900:1200, otherTemp = k==0?1200:900, gasR = 8.314;
+const repel = 0.00004, attract = 0.360, virial = repel-attract/(gasR*temp), otherVirial = repel-attract/(gasR*otherTemp);
+const travel = ease(t,0,0.94), density = 5500/lerp(100,55,travel), deviation = virial*density;
+const gasStart = 78, pistonStart = 223, piston = gasStart+145*55/density;
+const axisX = 380, idealY = 132, axisBottom = 248, xScale = 2, yScale = 100000;
+const pointX = axisX+xScale*density, pointY = idealY-yScale*deviation, startY = idealY-yScale*virial*55;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(26,136,13,32,muted,0.45,4);
+frame(26,136,13,32,ink,1.5,0.65,4);
+box(39,146,21,12,blue,0.2,2);
+frame(39,146,21,12,muted,2,1,2);
+line(59,146,73,127,muted,2);
+line(59,158,73,177,muted,2);
+box(73,108,169,88,blue,0.08,8);
+box(gasStart,115,piston-gasStart,74,blue,0.21,3);
+frame(73,108,169,88,muted,2,1,8);
+line(79,115,237,115,ink,1,0.32);
+line(79,189,237,189,ink,1,0.32);
+for(let i=0;i<15;i++){
+const tickX = 82+i*10, tickLength = i-3*floor(i/3)==0?10:5;
+line(tickX,97-tickLength,tickX,97,muted,1.2,0.85);
+}
+for(let j=0;j<24;j++){
+const row = floor(j/6), col = j-6*row;
+const particleX = gasStart+(piston-gasStart)*(0.09+0.157*col)+1.6*sin(2*j+18*t), particleY = 126+17*row+3*sin(3*j-19*t);
+dot(particleX,particleY,2.35,k==0?aqua:violet,0.88);
+}
+dash(pistonStart,117,pistonStart,187,ink,1,0.45);
+box(piston+8,147,46,10,muted,0.8,3);
+line(piston+10,149,piston+53,149,ink,1,0.45);
+box(piston,113,9,78,muted,1,3);
+line(piston+1,117,piston+1,187,ink,2,0.85);
+box(piston+50,127,8,50,ink,0.79,3);
+line(241,102,241,121,ink,2,0.7);
+line(241,183,241,202,ink,2,0.7);
+dash(pistonStart,202,pistonStart,221,muted,1,0.65);
+line(piston,199,piston,223,gold,1.5,0.8);
+arrow(pistonStart+32,222,piston+4,222,gold,2.5,0.9);
+for(let i=0;i<5;i++){
+const gridX = axisX+48*i, gridY = 52+40*i;
+line(gridX,42,gridX,axisBottom,faint,1,0.29);
+line(axisX,gridY,598,gridY,faint,1,0.29);
+}
+arrow(axisX,axisBottom,602,axisBottom,muted,1.8);
+arrow(axisX,axisBottom,axisX,30,muted,1.8);
+mark(365,36,"Z",ink);
+mark(606,266,"ρ",ink);
+dash(axisX,idealY,598,idealY,muted,1.6,0.9);
+dash(axisX,idealY,580,idealY-yScale*otherVirial*100,k==0?violet:aqua,1.8,0.65);
+line(axisX,idealY,580,idealY-yScale*virial*100,blue,2,0.48);
+line(490,startY,pointX,pointY,blue,3.5,1);
+dot(axisX,idealY,3,ink,0.85);
+ring(490,startY,4.5,ink,1.3,0.76);
+dash(pointX,axisBottom,pointX,max(pointY,idealY),muted,1,0.75);
+dash(axisX,pointY,pointX,pointY,gold,1,0.44);
+line(pointX,idealY,pointX,pointY,gold,2,0.85);
+ring(pointX,idealY,3,muted,1.1,0.9);
+ring(pointX,pointY,8,gold,1.2,0.35);
+dot(pointX,pointY,4.6,gold);
+meter("摩尔密度",density,1,"mol/m³",blue);
+meter("相对压差",1000*deviation,2,"‰",gold);

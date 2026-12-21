@@ -1,0 +1,36 @@
+两次读数怎么消掉C？
+平移电压零点
+灰色零点向右移，两次读数同时减去相同的电压，移到C时恰好扣掉共同项。蓝点始终在金点右边，标准读数减样品读数恒为正的35.5毫伏，除以每格电压S就得到约0.60格。
+===画面===
+const slope=1000*8.314*298.15*log(10)/96485
+const intercept=180+4*slope
+const shift=t*intercept
+const origin=76+1.13*shift
+const standard=76+1.13*180
+const sample=76+1.13*144.5
+const cap=76+1.13*intercept
+box(62,131,516,28,faint,0.58,7)
+arrow(66,145,586,145,muted,2)
+for(let i=0;i<21;i++){
+const tick=76+22.6*i
+line(tick,151,tick,157,muted,1,0.55)
+}
+dash(cap,101,cap,166,violet,1)
+ring(cap,145,5,violet,2)
+dash(standard,91,standard,215,blue,1)
+dash(sample,115,sample,215,gold,1)
+line(origin,90,origin,175,muted,2)
+line(origin,91,standard,91,origin>standard?red:blue,3)
+line(origin,115,sample,115,origin>sample?red:gold,3)
+dot(standard,145,6,blue)
+dot(sample,145,6,gold)
+line(sample,215,standard,215,gold,3)
+line(sample,208,sample,222,gold,2)
+line(standard,208,standard,222,gold,2)
+mark(standard,65,"Eₛ",blue)
+mark(sample,65,"Eₓ",ink)
+mark(cap,76,"C",violet)
+mark(origin,193,"0",muted)
+mark((standard+sample)/2,246,"ΔE",ink)
+meter("标准平移值",180-shift,1,"mV",blue)
+meter("样品平移值",144.5-shift,1,"mV",gold)

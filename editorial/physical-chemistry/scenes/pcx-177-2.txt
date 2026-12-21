@@ -1,0 +1,28 @@
+对数为什么能换成粒子比？
+增加粒子比
+金点横坐标x就是n_B/n_A，蓝线画ln(1+x)，灰色切线画x。把粒子比从0.20减到0.02，红色间隙明显缩小，所以稀溶液可用x近似对数。水的比例是1/(1+x)，取对数还要带上负号。
+===画面===
+const x=0.02+0.18*t;
+const q=log(1+x);
+const px=95+2100*x;
+const py=245-900*q;
+const ty=245-900*x;
+line(95,245,570,245,muted,2);
+line(95,245,95,40,muted,2);
+dash(px,245,px,ty,faint,1);
+dash(95,py,px,py,faint,1);
+line(95,245,536,56,muted,2);
+for(let i=0;i<40;i++){
+const a=0.21*i/40;
+const b=0.21*(i+1)/40;
+line(95+2100*a,245-900*log(1+a),95+2100*b,245-900*log(1+b),blue,3);
+}
+line(px,ty,px,py,red,5);
+ring(px,ty,5,muted,2);
+dot(px,py,6,gold);
+mark(590,245,"x",muted);
+mark(72,42,"y",muted);
+mark(553,60,"x",muted);
+mark(515,111,"ln",blue);
+meter("粒子比",x,3,"",gold);
+meter("对数值",q,4,"",blue);

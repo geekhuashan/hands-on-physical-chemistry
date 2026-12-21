@@ -1,0 +1,42 @@
+细条怎么加出一个对数？
+把温度条切细
+蓝曲线的高度是1/T。第一条从300开尔文出发，条宽从30缩到1开尔文，金色平顶多盖的红角跟着缩小。细条加起来就逼近曲线下的面积。右端每挪一小步，新增面积约等于条高乘步宽，正好也是ln T增加的量。
+===画面===
+const h = 30-29*t
+const x0 = 107
+const y0 = 230
+const scale = 55500
+const y1 = y0-scale/300
+const y2 = y0-scale/330
+dash(x0,y1,570,y1,faint,1)
+dash(x0,y2,570,y2,faint,1)
+for(let i=0;i<30;i++){
+const a = min(330,300+i*h)
+const b = min(330,a+h)
+if(b>a){
+const x = x0+15*(a-300)
+const w = 15*(b-a)
+const y = y0-scale/a
+box(x,y,w,scale/a,aqua,0.29)
+line(x,y,x,y0,aqua,1,0.78)
+for(let j=0;j<16;j++){
+const u = a+(b-a)*j/16
+const z = a+(b-a)*(j+1)/16
+box(x0+15*(u-300),y,15*(z-u),scale/a-scale/((u+z)/2),red,0.75)
+}
+line(x,y,x+w,y,i==0?gold:aqua,2)
+}
+}
+for(let i=0;i<60;i++){
+const a = 300+i/2
+const b = a+0.5
+line(x0+15*(a-300),y0-scale/a,x0+15*(b-300),y0-scale/b,blue,2)
+}
+arrow(81,y0,600,y0,muted,2)
+arrow(x0,248,x0,27,muted,2)
+mark(592,199,"T",ink)
+mark(59,43,"1/T",ink)
+mark(x0,259,"T₁",ink)
+mark(557,259,"T₂",ink)
+meter("首条宽度",h,1,"K",blue)
+meter("首条多算",h/300-log((300+h)/300),6,"1",red)

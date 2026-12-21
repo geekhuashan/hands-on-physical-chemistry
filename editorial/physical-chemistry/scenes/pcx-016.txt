@@ -1,0 +1,74 @@
+为什么慢得像散步的氮分子少？
+温度300 K
+温度330 K
+速度珠|把氮分子的速度画成珠子，青色箭头朝不同方向伸出，珠子到盒心的距离只记录快慢。|\displaystyle v=\sqrt{v_x^2+v_y^2+v_z^2}
+数薄壳|金色薄壳向外扩张时，可选方向随球面积增加，珠子颜色却随能量权重下降而变淡。|\displaystyle f(v)=4\pi(a/\pi)^{3/2}v^2e^{-av^2}
+找峰顶|右侧金点沿曲线上行，阴影累计所扫过的概率，到水平切线处读出当前温度的峰值。|\displaystyle v_{\mathrm p}=\sqrt{2k_BT/m}
+假设氮气均匀且热平衡，三百开尔文时峰值约422米每秒，图中十六颗珠子只示意方向，散步速率以内的概率约一亿分之一。
+速度空间盒
+速率概率曲线
+向外扫描薄壳
+===画面===
+const u=ease(t,0,0.9),temp=k===0?300:330,mass=4.65e-26,kb=1.38e-23;
+const vp=sqrt(2*kb*temp/mass),v=vp*u,a=mass/(2*kb*temp);
+const density=4*pi*pow(a/pi,1.5)*v*v*exp(-a*v*v),radius=90*v/443,thick=90*10/443;
+const cx=155,cy=153,px=370+230*v/1100,py=255-88000*density;
+box(20,18,274,264,faint,0.12,12);
+box(348,18,272,264,faint,0.12,12);
+frame(40,62,205,185,muted,1.5,0.7,4);
+line(40,62,76,33,muted,1.5,0.7);
+line(245,62,281,33,muted,1.5,0.7);
+line(245,247,281,218,muted,1.5,0.7);
+line(76,33,281,33,muted,1.5,0.7);
+line(281,33,281,218,muted,1.5,0.7);
+dash(40,247,76,218,faint,1);
+dash(76,33,76,218,faint,1);
+dash(76,218,281,218,faint,1);
+ring(cx,cy,90*vp/443,faint,1.5,0.8);
+oval(cx,cy,max(1,radius),max(0.5,radius*0.32),blue,0.08);
+ring(cx,cy,max(1,radius),gold,thick,0.65);
+arc(cx,cy,max(1,radius),pi,2*pi,gold,1.5,0.9);
+arrow(64,cy,263,cy,muted,1.5,0.85);
+arrow(cx,245,cx,51,muted,1.5,0.85);
+arrow(99,199,213,106,muted,1.5,0.85);
+mark(267,170,"vₓ",ink);
+mark(143,48,"vᵧ",ink);
+mark(225,101,"v𝓏",ink);
+for(let i=0;i<16;i++){
+const z=1-2*(i+0.5)/16,theta=i*2.39996323+0.6*u,h=sqrt(1-z*z);
+const dx=h*cos(theta),dy=0.43*h*sin(theta)-0.78*z;
+const bx=cx+radius*dx,by=cy+radius*dy;
+arrow(cx,cy,bx,by,aqua,1,0.16+0.2*exp(-a*v*v));
+dot(bx,by,3.4,aqua,0.25+0.75*exp(-a*v*v));
+}
+dot(cx,cy,3,ink);
+arrow(cx,cy,cx+radius*0.8,cy-radius*0.6,gold,2.5,0.95);
+dot(cx+radius*0.8,cy-radius*0.6,4,gold);
+for(let i=0;i<4;i++){
+const gx=370+i*230/3;
+line(gx,39,gx,255,faint,1,0.5);
+const gy=255-i*65;
+line(370,gy,602,gy,faint,1,0.5);
+}
+for(let i=0;i<80;i++){
+const s0=1100*i/80,s1=1100*(i+1)/80;
+const f0=4*pi*pow(a/pi,1.5)*s0*s0*exp(-a*s0*s0),f1=4*pi*pow(a/pi,1.5)*s1*s1*exp(-a*s1*s1);
+const x0=370+230*s0/1100,x1=370+230*s1/1100,y0=255-88000*f0,y1=255-88000*f1;
+if(s1<=v){
+box(x0,y0,x1-x0+0.3,max(0.1,255-y0),aqua,0.2);
+}
+line(x0,y0,x1,y1,blue,2.5,0.95);
+}
+arrow(370,255,608,255,muted,1.5);
+arrow(370,255,370,30,muted,1.5);
+mark(610,274,"v",ink);
+mark(359,29,"f",ink);
+dash(px,255,px,py,gold,1.5,0.8);
+dash(370,py,px,py,gold,1,0.45);
+box(px-1,py,2,max(0.1,255-py),gold,0.6);
+const slope=-88000*density*(v>0?2/v-2*a*v:0)*1100/230;
+const tangent=14*ease(t,0.58,0.85);
+line(px-tangent,py-slope*tangent,px+tangent,py+slope*tangent,gold,2,0.9);
+dot(px,py,4.5,gold);
+meter("扫描速率",v,0,"m/s",gold);
+meter("概率密度",1000*density,3,"s/km",blue);

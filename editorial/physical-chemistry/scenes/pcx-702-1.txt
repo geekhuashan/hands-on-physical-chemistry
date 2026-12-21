@@ -1,0 +1,32 @@
+分压升高，哪边变快？
+提高分压
+示意取θ＝0.4，十个碟里四个有豆。p从1帕升到2帕，指向空碟的蓝箭加长，rₐ翻倍，因为撞向空位的机会随p翻倍。指离豆子的红箭等长，有豆的比例θ没变，r_d也没变。
+===画面===
+const p=1+t
+const theta=0.4
+const ka=0.1
+const kd=0.1
+const ra=ka*p*(1-theta)
+const rd=kd*theta
+const a=52+800*ra
+const d=52+800*rd
+box(42,169,556,75,muted,0.17,18)
+frame(42,163,556,75,ink,2,1,18)
+for(let i=0;i<10;i++){
+const x=77+54*i
+oval(x,199,22,12,faint)
+arc(x,196,19,0,pi,muted,2)
+if(i<4){
+oval(x,191,11,8,violet)
+oval(x-3,188,4,2,ink,0.24)
+}
+}
+arrow(131,177,131,177-d,red,4)
+arrow(401,177-a,401,177,blue,4)
+dot(401,168-a,6,blue)
+mark(169,78,"r_d",red)
+mark(445,68,"rₐ",blue)
+mark(160,266,"θ",violet)
+mark(427,266,"1−θ",blue)
+meter("吸附速率",ra,2,"s⁻¹",blue)
+meter("解吸速率",rd,2,"s⁻¹",red)

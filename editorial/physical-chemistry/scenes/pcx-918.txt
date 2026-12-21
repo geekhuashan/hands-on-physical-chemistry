@@ -1,0 +1,80 @@
+换一根细管，中间那条线会去哪？
+氮十四探针
+氮十五探针
+细管扫场|透明细管留在样品腔里，拖动滑条让右图金点向右走，仪器始终用同一微波频率探测。|\nu=9.50\,\mathrm{GHz}
+能隙对齐|蓝色能级随扫场逐渐分开，同一列的上下两级相减，碰到金色短线就对上微波能量。|\Delta E_{m_I}=g\mu_B B_0+Am_I
+读出线位|从微波能量扣掉核耦合项，再除以磁响应系数，所得场强落在右图成对波瓣之间的过零点。|B_{m_I}=\frac{h\nu-Am_I}{g\mu_B}
+假设强场下稀溶液快速翻滚且仅一枚氮核主导，左图放大能隙变化，扫到约339.3毫特斯拉时只有氮十四出现中心线。
+样品与能级
+扫场微分谱
+从低向高扫场
+===画面===
+const u=ease(t,0,0.94),field=lerp(336.9,341.7,u),center=9500/28,coupling=k===0?42:58.9,count=k===0?3:2,offset=k===0?1:0.5;
+const low=center-coupling*offset/28,high=center+coupling*offset/28;
+const nearest=min(abs(field-low),abs(field-high),k===0?abs(field-center):10);
+const x0=369,x1=595,y0=151,scan=lerp(x0,x1,u),width=0.64,scale=167;
+box(0,0,640,300,faint,1);
+box(21,23,273,254,faint,0.12,16);
+box(348,23,272,254,faint,0.12,16);
+frame(21,23,273,254,faint,1,16);
+frame(348,23,272,254,faint,1,16);
+box(34,92,87,124,muted,0.18,13);
+frame(34,92,87,124,muted,1.5,13);
+box(36,131,24,46,blue,0.35,4);
+box(95,131,24,46,blue,0.35,4);
+line(40,139,56,139,blue,2,0.7);
+line(99,169,115,169,blue,2,0.7);
+box(67,52,21,151,ink,0.07,10);
+box(69,111,17,89,aqua,0.31,8);
+oval(77.5,111,8.5,2.8,aqua,0.85);
+frame(67,52,21,151,ink,1.7,10);
+box(65,48,25,13,muted,1,3);
+line(71,67,71,102,ink,1.4,0.52);
+arrow(43,239,lerp(80,116,u),239,blue,2.6,0.9);
+mark(77,260,"B₀",muted);
+mark(209,59,"E",muted);
+arrow(129,212,129,87,muted,1.4,0.7);
+dash(138,151,282,151,faint,1,0.6);
+for(let j=0;j<3;j++){
+if(j<count){
+const m=offset-j, x=k===0?151+55*j:176+64*j, shift=28*(field-center)+coupling*m;
+const gap=85+0.54*shift,bottom=151+gap/2,top=151-gap/2,target=bottom-85,active=abs(shift)/28<=nearest+0.000001;
+line(x-13,top,x+13,top,blue,3,1);
+line(x-13,bottom,x+13,bottom,blue,3,1);
+dash(x+4,target,x+19,target,gold,2,active?1:0.45);
+arrow(x,bottom-4,x,top+4,aqua,1.5,active?0.85:0.30);
+dot(x+13,top,3,gold,0.9*exp(-pow(shift/6,2)));
+}
+}
+for(let j=0;j<5;j++){
+const y=63+44*j;
+line(x0,y,x1,y,faint,1,0.43);
+}
+arrow(x0,243,x0,50,muted,1.5,0.85);
+arrow(x0,y0,605,y0,muted,1.5,0.85);
+mark(605,177,"B₀",muted);
+for(let j=0;j<3;j++){
+if(j<count){
+const resonance=center-coupling*(offset-j)/28,rx=lerp(x0,x1,(resonance-336.9)/4.8);
+dash(rx,68,rx,231,aqua,1,0.36);
+ring(rx,y0,3.5,aqua,1.3,0.9);
+}
+}
+for(let i=0;i<96;i++){
+const a=i/96,b=(i+1)/96,stop=min(b,u),fa=lerp(336.9,341.7,a),fb=lerp(336.9,341.7,b),fs=lerp(336.9,341.7,stop);
+const al=(fa-low)/width,ah=(fa-high)/width,ac=(fa-center)/width,bl=(fb-low)/width,bh=(fb-high)/width,bc=(fb-center)/width,sl=(fs-low)/width,sh=(fs-high)/width,sc=(fs-center)/width;
+const ya=y0+scale*(al*pow(max(0,1-al*al),3)+ah*pow(max(0,1-ah*ah),3)+(k===0?ac*pow(max(0,1-ac*ac),3):0));
+const yb=y0+scale*(bl*pow(max(0,1-bl*bl),3)+bh*pow(max(0,1-bh*bh),3)+(k===0?bc*pow(max(0,1-bc*bc),3):0));
+const ys=y0+scale*(sl*pow(max(0,1-sl*sl),3)+sh*pow(max(0,1-sh*sh),3)+(k===0?sc*pow(max(0,1-sc*sc),3):0));
+line(lerp(x0,x1,a),ya,lerp(x0,x1,b),yb,muted,1.4,0.42);
+if(a<u){
+line(lerp(x0,x1,a),ya,lerp(x0,x1,stop),ys,aqua,2.6,1);
+}
+}
+const ql=(field-low)/width,qh=(field-high)/width,qc=(field-center)/width;
+const signalY=y0+scale*(ql*pow(max(0,1-ql*ql),3)+qh*pow(max(0,1-qh*qh),3)+(k===0?qc*pow(max(0,1-qc*qc),3):0));
+dot(x0,y0,3,muted,0.9);
+dash(scan,58,scan,233,gold,1.3,0.58);
+dot(scan,signalY,4.5,gold,1);
+meter("扫描场",field,2,"mT",blue);
+meter("距最近线",nearest,2,"mT",gold);

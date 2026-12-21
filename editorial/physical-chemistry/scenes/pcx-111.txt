@@ -1,0 +1,74 @@
+四颗和八颗珠子，哪盒更易挤回一边？
+四颗彩珠
+八颗彩珠
+越过中线|拖动滑条让彩珠逐颗滚过盒底中线，左边每少一颗，右图金点就向左移一档。|\Omega_n=\frac{N!}{n!(N-n)!}
+数清摆法|每颗珠子独立选左或右，总摆法每多一颗就翻倍，柱高是该档摆法占总数的比例。|P(n)=\frac{\Omega_n}{2^N}
+合看两端|把右图两端红点各自的概率相加，中间较高的柱子对应两边都有珠子的分法。|P(n\in\{0,N\})=2^{1-N}
+滚动轨迹是示意，假设每颗珠子独立且等概率分边，四颗时每轮摆完挤在任意一边的概率为百分之十二点五。
+透明珠盒
+左侧颗数分布
+逐颗滚过中线
+===画面===
+const total=k===0?4:8, steps=total/2, progress=steps*clip(t/0.94);
+const moved=min(steps,floor(progress+0.5)), leftCount=total-moved;
+const count=total===4?(moved===0?1:moved===1?4:6):(moved===0?1:moved===1?8:moved===2?28:moved===3?56:70);
+const outcomes=pow(2,total), emphasis=ease(t,0.66,0.88);
+const x0=373, x1=602, y0=245, scale=440, spacing=(x1-x0)/total;
+const currentX=x0+leftCount*spacing, currentY=y0-scale*count/outcomes;
+box(25,49,264,207,blue,0.08,24);
+box(37,61,120,183,blue,0.08,15);
+box(157,61,120,183,aqua,0.05,15);
+frame(25,49,264,207,muted,2,0.9,24);
+frame(32,56,250,193,blue,1,0.48,19);
+line(53,49,261,49,ink,2,0.33);
+line(53,256,261,256,blue,3,0.4);
+dash(157,68,157,235,muted,2,0.8);
+for(let i=0;i<8;i++){
+if(i<total){
+const column=i%2, row=floor(i/2);
+const homeX=75+42*column, homeY=total===4?123+59*row:89+42*row;
+ring(homeX,homeY,14,faint,1,0.44);
+}
+}
+for(let i=0;i<4;i++){
+if(i<steps){
+const row=i, guideY=total===4?123+59*row:89+42*row;
+const active=clip(1-2*abs(progress-i-0.5));
+arrow(130,guideY,197,guideY,gold,2,0.14+0.62*active);
+}
+}
+for(let i=0;i<8;i++){
+if(i<total){
+const column=i%2, row=floor(i/2), shift=column===1?ease(progress,row,row+1):0;
+const beadX=75+42*column+80*shift, beadY=(total===4?123+59*row:89+42*row)-12*sin(pi*shift);
+const beadColor=i===0?red:i===1?blue:i===2?gold:i===3?aqua:i===4?violet:i===5?ink:i===6?muted:aqua;
+oval(beadX+2,beadY+11,15,7,faint,0.48);
+dot(beadX,beadY,13,beadColor,0.92);
+ring(beadX,beadY,13,ink,1,0.39);
+oval(beadX-4,beadY-5,4,2,ink,0.6);
+if(i===7){ring(beadX,beadY,7,ink,1.4,0.8);}
+}
+}
+for(let j=0;j<4;j++){
+const gridY=y0-44*(j+1);
+line(x0,gridY,x1,gridY,faint,1,0.37);
+}
+arrow(x0-8,y0,x1+13,y0,muted,1.5,0.88);
+arrow(x0-8,y0,x0-8,46,muted,1.5,0.88);
+mark(365,30,"P",ink);
+mark(611,266,"n",ink);
+dash(x0-8,currentY,currentX,currentY,gold,1,0.55);
+for(let j=0;j<9;j++){
+if(j<=total){
+const symmetric=min(j,total-j), endpoint=symmetric===0;
+const ways=total===4?(symmetric===0?1:symmetric===1?4:6):(symmetric===0?1:symmetric===1?8:symmetric===2?28:symmetric===3?56:70);
+const px=x0+j*spacing, py=y0-scale*ways/outcomes;
+const stem=j===leftCount?gold:endpoint?red:j>leftCount?aqua:blue;
+line(px,y0+4,px,py,stem,j===leftCount?3:2,j>=leftCount?0.8:0.46);
+dot(px,py,j===leftCount?5:3.3,endpoint?red:stem);
+if(endpoint){ring(px,py,8+3*emphasis,red,1.5,0.22+0.72*emphasis);}
+}
+}
+ring(currentX,currentY,8,gold,1.5,0.9);
+meter("左边珠数",leftCount,0,"颗",blue);
+meter("当前档概率",100*count/outcomes,2,"%",blue);

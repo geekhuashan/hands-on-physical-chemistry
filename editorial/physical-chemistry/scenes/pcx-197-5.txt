@@ -1,0 +1,26 @@
+两条线变高，交点往哪走？
+抬高能量零点
+蓝色气相线和青色液相线的每个高度都乘上同一个因子。拖到头时，金点的 λ 从 0.0317 升到 0.0634，却始终沿同一根灰虚线走，因为等式两边同乘二，原来相等的地方仍相等。
+===画面===
+const s=exp(t*log(2))
+const sat=3.17
+const xp=84+96*sat
+const y=244-2050*s*sat/100
+const end=4.65
+arrow(84,244,592,244,muted,2)
+arrow(84,244,84,32,muted,2)
+dash(84,244-2050*sat/100,565,244-2050*sat/100,aqua,1,0.45)
+dash(84,244,84+96*end,244-2050*end/100,blue,1,0.45)
+dash(xp,102,xp,244,muted,2,0.75)
+dash(84,y,xp,y,muted,1,0.55)
+line(84,244,84+96*end,244-2050*s*end/100,blue,3)
+line(84,y,570,y,aqua,3)
+ring(xp,244-2050*sat/100,7,gold,2)
+dot(xp,y,6,gold)
+line(xp,240,xp,249,muted,2)
+mark(57,43,"λᵢ",muted)
+mark(602,246,"pᵢ",muted)
+mark(553,244-2050*s*end/100,"β",blue)
+mark(590,y,"α",aqua)
+meter("交点分压",sat,2,"kPa",blue)
+meter("交点绝对活度",s*sat/100,4,"1",gold)

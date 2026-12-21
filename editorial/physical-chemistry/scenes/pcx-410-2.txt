@@ -1,0 +1,32 @@
+减号对应图里哪一段？
+降低氢离子活度
+假设T为298.15开尔文、f为1。aₕ降到0.5时，Q升到4，红色矩形就长高。它的面积代表增加的RT ln Q，宽是每摩尔反应对应的电荷2F。面积除以宽就是少掉的电压，向下的箭头对应减号。
+===画面===
+const temperature=298.15
+const charge=2*96485
+const activity=1-0.5*t
+const quotient=1/(activity*activity)
+const extra=8.314*temperature*log(quotient)
+const voltage=-1000*extra/charge
+const top=86
+const bottom=top-7.2*voltage
+const left=158
+const right=460
+const width=right-left
+dash(78,top,554,top,muted,2)
+mark(111,60,"φ°",ink)
+box(left,top,width,bottom-top,red,0.17,0)
+line(left,top,left,bottom,red,2)
+line(right,top,right,bottom,red,2)
+line(left,bottom,right,bottom,red,3)
+dash(right,bottom,548,bottom,red,1)
+if (bottom-top>10) {
+arrow(520,top,520,bottom,red,3)
+}
+mark(566,158,"Δφ",red)
+line(left,237,right,237,ink,2)
+line(left,229,left,245,ink,2)
+line(right,229,right,245,ink,2)
+mark(309,265,"2F",ink)
+meter("氢离子活度",activity,2,"",blue)
+meter("电势变化",voltage,2,"mV",red)

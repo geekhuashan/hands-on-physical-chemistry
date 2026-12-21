@@ -1,0 +1,37 @@
+右减左后，为什么只剩比值？
+缩小活度比
+假设左杯活度为2。上尺从φ°起，按自然对数标活度。把青点和金点一起左移，让青点对齐零，金点代表的就是右减左的E。右杯从左杯的10倍调到2倍，金线从约29.6毫伏缩到8.90毫伏，两点重合就归零。
+===画面===
+const lnRatio = t<0.5?lerp(log(10),log(2),2*t):lerp(log(2),0,2*t-1)
+const ratio = exp(lnRatio)
+const voltage = 1000*8.314*298.15/(2*96485)*lnRatio
+const xStandard = 92
+const xZero = 126
+const xLeft = xStandard+126*log(2)
+const span = 126*lnRatio
+const xRight = xLeft+span
+const xEnd = xZero+span
+arrow(66,108,566,108,muted,2)
+arrow(66,214,566,214,muted,2)
+dash(xStandard,83,xStandard,226,muted,2,0.55)
+for(let i=0;i<5;i++){
+const shift = 126*i*log(2)
+line(xStandard+shift,102,xStandard+shift,114,muted,2)
+line(xZero+shift,208,xZero+shift,220,muted,2)
+}
+line(xStandard,108,xLeft,108,violet,5,0.65)
+line(xLeft,108,xRight,108,gold,5)
+line(xZero,214,xEnd,214,gold,5)
+arrow(xLeft,119,xZero,201,aqua,2)
+arrow(xRight,119,xEnd,201,gold,2,0.78)
+ring(xLeft,108,8,aqua,3)
+dot(xRight,108,5,gold)
+ring(xZero,214,8,aqua,3)
+dot(xEnd,214,5,gold)
+mark(xStandard,72,"φ°",muted)
+mark(xLeft-15,70,"aL",ink)
+mark(xRight+22,82,"aR",ink)
+mark(xZero,244,"0",muted)
+mark(xEnd+30,243,"E",gold)
+meter("活度比",ratio,2,"1",blue)
+meter("电动势",voltage,2,"mV",gold)

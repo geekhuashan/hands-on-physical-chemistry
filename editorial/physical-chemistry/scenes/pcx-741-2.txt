@@ -1,0 +1,34 @@
+电势明明在升，哪里向下弯？
+移动两处切点
+示意曲线上，琥珀切线的坡度起初约为每纳米0.43毫伏，右边青色切线更平。右处斜率减左处斜率是负数，再除以正的步长仍为负。把步长取得很小，得到的ψ″正对应式中正ρ前的负号。
+===画面===
+const a = 0.2 + 1.7 * t
+const b = a + 0.55
+const ea = exp(-a)
+const eb = exp(-b)
+const xa = 83 + 163 * a
+const xb = 83 + 163 * b
+const ya = 58 + 171 * ea
+const yb = 58 + 171 * eb
+arrow(83,244,83,34,muted,2)
+arrow(83,58,594,58,muted,2)
+mark(57,37,"ψ",ink)
+mark(605,78,"x",ink)
+dash(83,229,580,229,faint,2)
+for(let i=0;i<64;i++){
+const u = 3 * i / 64
+const v = 3 * (i + 1) / 64
+line(83+163*u,58+171*exp(-u),83+163*v,58+171*exp(-v),blue,3)
+}
+dash(xa,ya+7,xa,211,muted,1,0.6)
+dash(xb,yb+7,xb,211,muted,1,0.6)
+line(xa,211,xb,211,muted,2)
+line(xa,205,xa,217,muted,2)
+line(xb,205,xb,217,muted,2)
+mark((xa+xb)/2,245,"Δx",ink)
+line(xa-32,ya+32*171*ea/163,xa+32,ya-32*171*ea/163,gold,4)
+line(xb-32,yb+32*171*eb/163,xb+32,yb-32*171*eb/163,aqua,4)
+dot(xa,ya,5,gold)
+dot(xb,yb,5,aqua)
+meter("左处斜率",5*ea/9.6,2,"mV/nm",gold)
+meter("右处斜率",5*eb/9.6,2,"mV/nm",aqua)

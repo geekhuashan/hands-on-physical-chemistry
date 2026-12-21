@@ -1,0 +1,77 @@
+同一筒氢气压到一半，电势会升吗？
+等温压到半容
+补氢扩到双容
+看气筒|看银色活塞划出的气室，青点疏密表示氢气分压，气室变大时还要数新增的点。|p/p_0=(n/n_0)(V_0/V)
+看产物|氢气在还原反应的产物侧，酸度固定时，分压升高几倍，反应商就升高几倍。|Q/Q_0=p/p_0
+读电势|沿金点往左读相对初态的电势，分压翻倍时读数下移，分压不变时金点留在原处。|\Delta\varphi=-\frac{RT}{2F}\ln(p/p_0)
+假设纯氢在298.15开尔文等温变化且氢离子活度固定，分压从1.00升至2.00巴时，平衡还原电势降低约8.90毫伏。
+气筒与铂片
+分压与电势
+移动活塞
+===画面===
+const u=ease(t,0,0.94), v=k===0?1-0.5*u:1+u, n=k===0?1:1+u, p=n/v;
+const mv=1000*8.314*298.15/(2*96485), drop=-mv*log(p), piston=61+96*v;
+const gx=411, gy=72, sx=174, sy=17, px=gx+sx*(p-1), py=gy-sy*drop;
+box(0,0,640,300,faint);
+line(320,30,320,270,faint,1,0.45);
+line(61,72,253,72,muted,1,0.45);
+for(let i=0;i<17;i++){
+const xx=61+12*i;
+line(xx,72,xx,i%4===0?59:65,muted,1.2,0.8);
+}
+box(51,91,218,91,blue,0.11,8);
+box(61,99,piston-61,75,aqua,0.11);
+box(piston+5,130,22,13,muted,0.85,3);
+box(piston+25,113,8,47,ink,0.88,3);
+for(let i=0;i<48;i++){
+const j=i%24, col=j%8, row=floor(j/8), extra=i>=24;
+const xx=61+(piston-61)*(col+0.5+0.16*sin(i*2.4+(extra?2.1:0)+t*12))/8;
+const yy=105+22*row+(extra?11:3)+3*sin(i*1.7+t*11);
+dot(xx,yy,2.05,aqua,extra?(k===1?0.92*clip(24*u-j):0):0.92);
+}
+dash(157,96,157,177,ink,1.2,0.42);
+box(piston-4,97,9,79,muted,1,3);
+line(piston+1,102,piston+1,171,ink,1.4,0.9);
+frame(51,91,218,91,muted,2,0.88,8);
+line(61,95,61,178,ink,2,0.72);
+oval(51,136,17,11,blue,0.32);
+line(35,126,51,126,muted,2);
+line(35,146,51,146,muted,2);
+line(35,127,35,145,ink,2.5);
+arrow(k===0?149:166,47,k===0?110:252,47,gold,2,0.88);
+line(73,182,73,218,muted,6);
+line(73,182,73,218,aqua,2,0.8);
+box(48,229,92,37,blue,0.25,6);
+frame(48,211,92,55,muted,1.6,0.95,6);
+line(51,229,137,229,blue,1.5,0.85);
+box(88,219,9,37,ink,0.92,2);
+line(93,218,93,201,ink,1.6);
+line(93,201,130,201,ink,1.6);
+dot(132,201,3,ink);
+for(let i=0;i<3;i++){
+ring(70+5*sin(i*2+t*8),224+9*i,2+i*0.4,aqua,1.2,0.8);
+}
+mark(115,249,"Pt",ink);
+for(let i=0;i<5;i++){
+const xx=gx+sx*i/4, yy=gy+38*i;
+line(xx,52,xx,247,faint,1,0.48);
+line(389,yy,603,yy,faint,1,0.48);
+}
+arrow(389,247,605,247,muted,1.8);
+arrow(389,247,389,47,muted,1.8);
+mark(375,33,"Δφ",ink);
+mark(609,265,"p",ink);
+for(let i=0;i<48;i++){
+const a=1+i/48, b=1+(i+1)/48, pa=1+(p-1)*i/48, pb=1+(p-1)*(i+1)/48;
+line(gx+sx*(a-1),gy+sy*mv*log(a),gx+sx*(b-1),gy+sy*mv*log(b),blue,2.6,0.72);
+if(p>1){
+line(gx+sx*(pa-1),gy+sy*mv*log(pa),gx+sx*(pb-1),gy+sy*mv*log(pb),aqua,3.2);
+}
+}
+dash(px,py,px,247,gold,1,0.6);
+dash(389,py,px,py,gold,1,0.6);
+ring(gx,gy,9,ink,1.5,0.85);
+ring(gx+sx,gy+sy*mv*log(2),5,blue,1.5,0.88);
+dot(px,py,5.2,gold);
+meter("氢分压",p,2,"bar",blue);
+meter("电势变化",abs(drop)<0.005?0:drop,2,"mV",gold);

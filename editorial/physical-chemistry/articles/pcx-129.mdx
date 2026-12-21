@@ -1,0 +1,77 @@
+---
+title: "抽瘪收纳袋时空气的自由能往哪变？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-129"
+summary: "收纳袋被抽瘪，里面剩余空气的量不断改变。先追踪定量空气，两种压力之间的G差怎样算？"
+tags: ["生活里的物理化学"]
+---
+
+两支一样的针筒并排，活塞都从同一刻度拉到两倍体积。等筒身恢复室温，封口那支的绝对压力只剩一半，敞口那支却还等于室内气压。手走了同样远，敞口那支一路有空气补进来。
+
+给封口那支接上绝对压力表，从100千帕拉到50，再拉到25。第二段只少了25千帕，你猜这段掉的自由能有第一段的一半吗？
+
+<Experiment name="pcx-129" revision="df255f558326be80" />
+
+拖动滑杆，封口针筒的金色活塞向右走，蓝色空气铺满更长的筒身。切换50和25千帕两个终点，盯住右图新铺开的青色区域。第二段横着更窄，金点却爬得更高。比较两段面积，才能看出压差小了，自由能降幅会不会跟着变小。
+
+## 活塞多走一格，压力表能告诉你多少
+
+封口让我们跟住同一份空气。把它视为组成固定的混合物，恒温慢拉，让压力来得及均匀。要知道压力表少跳一小格，自由能会掉多少，就把吉布斯自由能对压力画成曲线，在读数处贴一根切线。
+
+$$
+\left(\frac{\partial G}{\partial p}\right)_{T,n}=V
+$$
+
+<StepFigure name="pcx-129-1" revision="37b4a363541e4834" />
+
+$G$是吉布斯自由能，单位为焦耳。$p$是绝对压力，单位为帕。下标表示温度$T$和物质的量$n$固定，分别用开尔文和摩尔计。切线斜率就是当时的体积$V$，用立方米计。筒内空气占得越宽，同样向左挪一小格压力，$G$就掉得越多。帕乘立方米正好是焦耳。
+
+## 窄下来的面积，怎么又长高了
+
+活塞一路外移，体积一直在变。把压力轴切成许多窄条，每条暂用一个体积作高度，乘上那一小段带方向的压差。切得越细，矩形越贴合曲线，取极限就得到从初压$p_1$到终压$p_2$的总变化。
+
+$$
+\Delta G=\int_{p_1}^{p_2}V(T,p)\,dp
+$$
+
+<StepFigure name="pcx-129-2" revision="036128d73f57ddc0" />
+
+青色面积本身为正，积分却从右往左走，每一小段$dp$都为负，所以$\Delta G$为负。室温下，接近或低于大气压的空气可近似看成理想气体。把矩形的高度换成$nRT/p$，将恒定的$nRT$提出去。剩下的$1/p$积成自然对数，两端相减就合成压力比。
+
+$$
+\Delta G_g=nRT\ln(p_2/p_1)
+$$
+
+<small className="pc-formula-note">把两段同比例降压的窄条一一对齐，宽度缩多少倍，体积撑起的高度就增多少倍。</small>
+
+下标$g$指气体。$R$约为每摩尔每开尔文8.314焦耳，两个绝对压力用同一单位，比值就没有单位。动画从100千帕起步，取1摩尔、298开尔文，算$1\times8.314\times298$焦耳乘$\ln(0.5)$，到50千帕约降1.72千焦。继续到25千帕，压力比又是0.5，再降约1.72千焦，累计约降3.43千焦。三处刻度依次约为24.8、49.6和99.1升。后半程压差虽小，起步时的体积已经翻倍。
+
+## 换成一升水，压差就管用了
+
+同样恒温，把计算对象换成一升水。这个压力范围里，水的体积几乎不动，窄条差不多一样高。把共同的高度提出积分，带符号的宽度加起来就是终压减初压。
+
+$$
+\Delta G_c\approx V(p_2-p_1)
+$$
+
+<StepFigure name="pcx-129-3" revision="499587f1d2838add" />
+
+下标$c$指液体或固体这类凝聚相。一升是0.001立方米，乘上从100到50千帕的负50000帕，得到负50焦耳。再到25千帕，只多降25焦耳。若压差大到体积明显改变，就得把各段实际的体积放回积分。
+
+<figure className="pc-model not-prose"><fieldset><legend>把液体的压力抬高多少</legend><div className="pc-choices"><label><input name="pc-3-13" className="pc-choice-0" type="radio" value="0" defaultChecked />0.1 MPa</label><label><input name="pc-3-13" className="pc-choice-1" type="radio" value="1" />1 MPa</label><label><input name="pc-3-13" className="pc-choice-2" type="radio" value="2" />5 MPa</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">摩尔吉布斯自由能增加 <strong>1.8 J/mol</strong></span><span className="pc-now pc-now-1">摩尔吉布斯自由能增加 <strong>18 J/mol</strong></span><span className="pc-now pc-now-2">摩尔吉布斯自由能增加 <strong>90 J/mol</strong></span></div><div className="pc-row pc-row-0"><span>0.1 MPa</span><span><b style={{width:"2.000%"}} /></span><span>1.8 J/mol</span></div><div className="pc-row pc-row-1"><span>1 MPa</span><span><b style={{width:"20.000%"}} /></span><span>18 J/mol</span></div><div className="pc-row pc-row-2"><span>5 MPa</span><span><b style={{width:"100.000%"}} /></span><span>90 J/mol</span></div><figcaption>把液态水的摩尔体积近似为每摩尔 18 立方厘米。温度固定，体积乘压差就是这段变化的近似大小。</figcaption></figure>
+
+## 袋子越瘪，哪份空气在膨胀
+
+整袋变小，很容易让人把袋膜的位移当成同一份空气的体积变化。只跟最后留在袋里的那些分子，前后温度和组成相同，就能用压力比算它们的$G$降了多少。针筒和袋子可以走不同的路，这笔账只看起点和终点。要算整袋前后的差，还要扣掉被抽走的空气起初在袋里具有的$G$。要追这部分的去向，得沿阀门算到泵和排气口，计入流出空气的量和状态。袋内压降单独给不出泵的耗电量。
+
+抽完气，指腹沿袋膜摸过毛衣，隔着膜还能数出针脚。针筒靠手拉开空间，袋膜则在内压降下去以后，被外面的空气压进了针脚间的凹处。
+
+<small>生活里的物理化学　·　129　·　[知识树 · 吉布斯自由能的压力积分](/topics/physical-chemistry#s-3.13)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§3.13「几个热力学函数间的关系」，第 167–176 页</summary>
+
+先由定义推得式（3.55）至（3.58）的四个基本微分式，限定定组成、内部平衡、仅体积功的简单系统。识别 U(S,V)、H(S,p)、A(T,V)、G(T,p)的自然变量后，用交叉偏导相等得到 Maxwell 关系，再求 U、H 的体积或压力响应及焦耳–汤姆孙系数。式（3.75）把 ΔG/T 的恒压温度导数联系到−ΔH/T²，结合热容积分和 Vdp 积分，分别处理温度、压力改变。
+
+</details>

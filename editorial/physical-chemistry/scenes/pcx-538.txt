@@ -1,0 +1,74 @@
+同一秒掀盖，哪杯攒了更多香气产物？
+首步0.10/s
+首步0.20/s
+杯中接力|看杯里蓝点逐渐让位给紫点和青点，原料先变成中间体，再与过量原料反应生成香气产物。|A\to I,\quad I+B\to P
+紫点存量|沿右侧紫线看金点移动，短斜线指向此刻浓度变化的方向，生成量扣去消耗量便得到净变化率。|\frac{dc_I}{dt}=k_1c_A-k_2c_Ic_B
+同秒出香|把滑条推到末端，再切换首步快慢，比较青线终点，起始原料扣掉剩余原料和中间体就是产物。|c_P=c_0-c_A-c_I
+杯内混匀恒温定容，空心圈示意过量原料，假设其浓度近似恒定，首步较慢时约六点九三秒积成每升一点五三毫摩尔产物。
+混匀模型杯
+浓度随时间
+延长反应时间
+===画面===
+const progress=ease(t,0,0.94), duration=10*log(2), seconds=duration*progress;
+const first=k===0?0.10:0.20, decay=exp(-0.10*seconds), remaining=exp(-first*seconds);
+const intermediate=k===0?0.10*seconds*decay:2*(decay-remaining), product=max(0,1-remaining-intermediate);
+const axisX=381, axisY=245, span=219, scale=330, currentX=axisX+span*progress;
+const currentI=axisY-scale*intermediate, currentP=axisY-scale*product;
+box(0,0,640,300,faint);
+line(320,26,320,274,faint,1,0.55);
+mark(98,36,"A",blue);
+mark(157,36,"I",violet);
+mark(216,36,"P",aqua);
+oval(157,248,104,10,faint,0.34);
+box(53,65,208,177,faint,0.30,17);
+box(62,91,190,142,blue,0.11,12);
+line(64,91,250,91,blue,1.5,0.65);
+frame(53,65,208,177,muted,2,0.9,17);
+line(70,65,244,65,ink,2,0.6);
+line(57,77,57,214,ink,1,0.25);
+for(let i=0;i<6;i++){
+const tickY=107+20*i;
+line(239,tickY,250,tickY,muted,1,0.55);
+}
+for(let i=0;i<12;i++){
+const row=floor(i/4), col=i-4*row;
+ring(97+34*col+3*sin(seconds+i),120+44*row+3*cos(seconds+i),3.1,muted,1,0.65);
+}
+for(let i=0;i<36;i++){
+const row=floor(i/6), col=i-6*row, rank=i*13-36*floor(i*13/36);
+const px=78+29*col+3*sin(1.5*seconds+i), py=104+22*row+3*cos(1.2*seconds+i);
+const fractionA=clip(36*remaining-rank), fractionAI=clip(36*(remaining+intermediate)-rank);
+dot(px,py,4.9*sqrt(fractionA),blue);
+arc(px,py,3.4,-pi/2+2*pi*fractionA,-pi/2+2*pi*fractionAI,violet,2.8,fractionAI>fractionA?1:0);
+arc(px,py,3.4,-pi/2+2*pi*fractionAI,3*pi/2,aqua,2.8,fractionAI<1?1:0);
+}
+for(let i=0;i<4;i++){
+const gridY=axisY-41.25*(i+1);
+line(axisX,gridY,600,gridY,faint,1,0.55);
+}
+arrow(axisX,axisY,axisX,58,muted,1.5);
+arrow(axisX,axisY,610,axisY,muted,1.5);
+mark(365,65,"c",ink);
+mark(606,265,"t",ink);
+for(let i=0;i<40;i++){
+const f0=i/40, f1=(i+1)/40, s0=duration*f0, s1=duration*f1;
+const d0=exp(-0.10*s0), d1=exp(-0.10*s1), a0=exp(-first*s0), a1=exp(-first*s1);
+const b0=k===0?0.10*s0*d0:2*(d0-a0), b1=k===0?0.10*s1*d1:2*(d1-a1);
+const x0=axisX+span*f0, x1=axisX+span*f1;
+const y0=axisY-scale*b0, y1=axisY-scale*b1, z0=axisY-scale*(1-a0-b0), z1=axisY-scale*(1-a1-b1);
+const shown=clip(40*progress-i);
+line(x0,y0,x1,y1,violet,1.5,0.27);
+line(x0,z0,x1,z1,aqua,1.5,0.27);
+line(x0,y0,lerp(x0,x1,shown),lerp(y0,y1,shown),violet,2.5,shown>0?1:0);
+line(x0,z0,lerp(x0,x1,shown),lerp(z0,z1,shown),aqua,2.5,shown>0?1:0);
+}
+dash(currentX,axisY,currentX,currentI,muted,1,0.75);
+dash(axisX,currentI,currentX,currentI,violet,1,0.35);
+const slope=-scale*duration*(first*remaining-0.10*intermediate)/span;
+const tangentLeft=max(axisX,currentX-13), tangentRight=min(614,currentX+13);
+line(tangentLeft,currentI+slope*(tangentLeft-currentX),tangentRight,currentI+slope*(tangentRight-currentX),gold,2,0.9);
+dot(axisX,axisY,3,ink,0.8);
+dot(currentX,currentP,4.4,aqua);
+dot(currentX,currentI,4.6,gold);
+meter("反应时间",seconds,2,"s",blue);
+meter("香气产物",10*product,3,"mmol/L",aqua);

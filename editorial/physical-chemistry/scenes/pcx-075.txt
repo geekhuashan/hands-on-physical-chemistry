@@ -1,0 +1,73 @@
+锅盖多凝一摩尔水会多放多少热？
+最多凝2摩尔
+最多凝1摩尔
+盖下起珠|蓝色蒸气升到盖底并聚成青色水珠，左侧读数随凝结增加，表示每摩尔甲烷凝下的水量。|n_l=(2-k)f
+凝结放热|琥珀箭头表示凝结放热，右图亮点随凝结量向右下移动，每多凝一摩尔水就释放四十四千焦。|Q=n_l\Delta_vH_m
+修正反应焓|从右图起点沿虚线读到亮点的竖直落差，从气态产水的反应焓减去这笔热便得到当前值。|\Delta_rH_m=-802.3-Q
+锅盖示意以二十五摄氏度的标准态为记账基准，全凝结时每摩尔甲烷多放八十八点零千焦，只计物态变化。
+锅盖与水珠
+凝水与反应焓
+让蒸气凝结
+===画面===
+const progress=ease(t,0,0.94), limit=k===0?2:1, condensed=limit*progress, heat=44*condensed, enthalpy=-802.3-heat;
+const x0=380, y0=58, xNow=x0+105*condensed, yNow=y0+2*heat;
+box(20,18,274,264,faint,0.13,20);
+box(348,18,272,264,faint,0.13,20);
+box(56,112,208,148,blue,0.10,22);
+box(65,201,190,49,blue,0.24,15);
+oval(160,201,94,9,blue,0.32);
+arc(160,201,1,0,pi,blue,1,0.3);
+line(65,201,255,201,blue,1,0.55);
+line(56,116,56,236,muted,4);
+line(264,116,264,236,muted,4);
+arc(78,236,22,pi/2,pi,muted,4);
+arc(242,236,22,0,pi/2,muted,4);
+line(78,258,242,258,muted,4);
+line(42,146,55,146,muted,5);
+line(265,146,278,146,muted,5);
+for(let i=0;i<4;i++){
+line(241-i*2,164+16*i,253,164+16*i,muted,1,0.55);
+}
+for(let i=0;i<8;i++){
+const fraction=clip(4*condensed-i), motion=ease(fraction,0,1), drop=ease(fraction,0.62,1), px=84+i*22, lidY=83+0.0032*(px-161)*(px-161), startY=154+18*(i%2);
+dash(px,startY,px,lidY+9,blue,1,0.16+0.20*motion);
+oval(px+4*sin(pi*motion),lerp(startY,lidY+7,motion),7,5,blue,0.8*(1-drop));
+oval(px,lidY+7,5*sqrt(drop),7*sqrt(drop),aqua,drop);
+dot(px-1,lidY+6,1.5*sqrt(drop),ink,0.8*drop);
+}
+for(let i=0;i<16;i++){
+const lx=48+14*i, rx=lx+14;
+line(lx,83+0.0032*(lx-161)*(lx-161),rx,83+0.0032*(rx-161)*(rx-161),muted,8);
+line(lx,80+0.0032*(lx-161)*(lx-161),rx,80+0.0032*(rx-161)*(rx-161),ink,2,0.8);
+}
+box(145,69,30,10,muted,1,4);
+box(135,60,50,12,muted,1,6);
+line(144,63,176,63,ink,1,0.7);
+for(let i=0;i<2;i++){
+const ax=106+108*i, arrowLength=8+24*progress;
+arrow(ax,74,ax,74-arrowLength,gold,2,0.9*progress);
+}
+for(let i=0;i<4;i++){
+const gridX=380+52.5*(i+1), gridY=58+44*(i+1);
+line(gridX,43,gridX,249,faint,1,0.55);
+line(380,gridY,594,gridY,faint,1,0.55);
+}
+arrow(380,249,606,249,muted,1.5);
+arrow(380,249,380,36,muted,1.5);
+mark(363,38,"H",ink);
+mark(606,269,"nₗ",ink);
+dash(x0,y0,590,y0,muted,1,0.7);
+dash(x0,y0,590,234,blue,2,0.65);
+const xEnd=x0+105*limit, yEnd=y0+88*limit;
+dash(xEnd,yEnd,xEnd,249,aqua,1,0.45);
+ring(xEnd,yEnd,6,aqua,2);
+line(x0,y0,xNow,yNow,aqua,3,progress>0?1:0);
+dash(x0,yNow,xNow,yNow,muted,1,0.75);
+dash(xNow,yNow,xNow,249,gold,1,0.85);
+if(heat>4){
+arrow(xNow,y0,xNow,yNow-5,gold,2,0.85);
+}
+ring(x0,y0,5,ink,1.5);
+dot(xNow,yNow,5,gold);
+meter("凝水量",condensed,2,"mol/mol",aqua);
+meter("反应焓",enthalpy,1,"kJ/mol",gold);

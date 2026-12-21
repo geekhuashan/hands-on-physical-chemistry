@@ -1,0 +1,30 @@
+炭多一倍，每克也变吗？
+增加同批干炭
+示意中，灰色炭层越宽，代表干炭质量m越大，青色孔壁也跟着加长。取同样的炭，从1.00克添到2.00克时，总面积A也加倍。用A除以m，好比把孔壁按克均分，每克分到的面积一样多。
+===画面===
+const m=1+t
+const w=202*m
+const x=108
+const end=x+w
+const area=975.564*m
+box(x,67,w,142,ink,0.15,10)
+box(x,108,w,57,blue,0.09,2)
+line(x,108,end,108,ink,3)
+line(x,165,end,165,ink,3)
+for(let i=0;i<20;i++){
+const frac=clip(w/20.2-i)
+const left=x+20.2*i
+const right=left+20.2*frac
+line(left,108,right,108,aqua,4,frac)
+line(left,165,right,165,aqua,4,frac)
+line(left,83,right,93,muted,1,0.5*frac)
+line(left,190,right,181,muted,1,0.5*frac)
+}
+dash(310,56,310,234,muted,1)
+line(x,234,end,234,gold,2)
+line(x,227,x,241,gold,2)
+line(end,227,end,241,gold,2)
+mark(76,137,"A",aqua)
+mark(77,234,"m",ink)
+meter("总孔壁",area,0,"m²",aqua)
+meter("每克面积",area/m,0,"m²/g",blue)

@@ -1,0 +1,30 @@
+换成米后，为什么还要立方？
+增大棱长
+顺着三支彩箭头看，立方体的长、宽、高都是同一条棱长。每条都要先用米来写，所以从16纳米增到20纳米后，要把20×10⁻⁹米连乘三次，才填满图中的V，得到8.0×10⁻²⁴立方米。
+===画面===
+const a=16+4*t
+const v=pow(a,3)/1000
+const w=9*a
+const d=5*a
+const h=6*a
+const x=202
+const y=230-h
+oval(337,245,163,12,faint,0.65)
+box(x,y,w,h,blue,0.16)
+for(let i=0;i<20;i++){
+const f=i/19
+line(x+d*f,y-d*f/2,x+w+d*f,y-d*f/2,aqua,4,0.42)
+line(x+w+d*f,y-d*f/2,x+w+d*f,230-d*f/2,blue,5,0.29)
+}
+frame(x,y,w,h,ink,2)
+line(x,y,x+d,y-d/2,ink,2)
+line(x+d,y-d/2,x+w+d,y-d/2,ink,2)
+line(x+w+d,y-d/2,x+w,y,ink,2)
+line(x+w+d,y-d/2,x+w+d,230-d/2,ink,2)
+line(x+w,230,x+w+d,230-d/2,ink,2)
+arrow(x,263,x+w,263,blue,3)
+arrow(169,230,169,y,violet,3)
+arrow(x+w+18,245,x+w+d+18,245-d/2,aqua,3)
+mark(x+w/2,y+h/2,"V",ink)
+meter("棱长",a,1,"10⁻⁹ m",blue)
+meter("体积",v,1,"10⁻²⁴ m³",aqua)

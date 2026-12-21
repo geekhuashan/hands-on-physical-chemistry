@@ -1,0 +1,27 @@
+为什么往下量会得负数？
+沿落差向下量
+蓝点从上方的Hᵣ向共同终点Hꜰ移动。灰色虚线把起点高度留在原处，每向下一截，当前焓减去Hᵣ就更负一些。量到一半约是−1120千焦，量到底便得到Hꜰ−Hᵣ，也就是上盘的−2241千焦。
+===画面===
+const top=65
+const bottom=245
+const y=top+(bottom-top)*t
+const drop=-2241*t
+arrow(126,260,126,39,muted,2)
+mark(126,25,"H",muted)
+dash(130,top,530,top,muted,1)
+dash(130,bottom,530,bottom,muted,1)
+line(232,top,411,top,blue,5)
+line(232,bottom,411,bottom,ink,5)
+line(320,top,320,bottom,blue,3,0.22)
+line(320,top,320,y,blue,7)
+dash(132,y,310,y,blue,1,0.55)
+line(422,top,447,top,red,2)
+if(y>top+12){
+arrow(439,top+3,439,y,red,3)
+}
+ring(320,top,7,blue,2)
+dot(320,y,6,blue)
+mark(478,top,"Hᵣ",ink)
+mark(478,bottom,"Hꜰ",ink)
+meter("已量焓差",drop,0,"kJ",blue)
+meter("全程焓差",-2241,0,"kJ",red)

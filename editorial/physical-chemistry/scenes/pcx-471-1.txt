@@ -1,0 +1,34 @@
+隔壁空着也能放出氢气吗？
+推进脱附
+蓝色的H*原先占住左槽，青色的H⁺从溶液靠近，金色的e⁻由电极供给。两份氢结合成H₂并向左上方离开，露出的*标记腾出的空位，右槽一直空着。相对间距以初始间距为基准。
+===画面===
+const approach=ease(t,0,0.52)
+const depart=ease(t,0.52,1)
+const electron=ease(t,0.12,0.52)
+const hx=278-78*depart
+const hy=201-123*depart
+const px=lerp(484,296,approach)-78*depart
+const py=lerp(81,190,approach)-123*depart
+box(60,220,520,53,muted,0.20,7)
+line(62,220,260,220,ink,3)
+arc(278,220,18,0,pi,ink,3)
+line(296,220,402,220,ink,3)
+arc(420,220,18,0,pi,ink,3)
+line(438,220,578,220,ink,3)
+dash(475,96,315,182,aqua,2,0.35)
+dash(274,187,211,91,muted,2,0.40)
+arrow(131,249,252,228,gold,2,0.55)
+dot(lerp(131,278,electron),lerp(249,208,electron),7,gold,1-ease(t,0.44,0.52))
+dot(hx,hy,12,blue)
+dot(px,py,12,aqua)
+mark(420,245,"*",ink)
+if(t<0.52){
+mark(242,189,"H*",ink)
+mark(px+28,py-17,"H⁺",ink)
+mark(96,249,"e⁻",ink)
+}else{
+mark(hx-39,hy-12,"H₂",ink)
+mark(278,249,"*",ink)
+}
+meter("相对间距",hypot(px-hx,py-hy)/hypot(484-278,81-201),2,"倍",blue)
+meter("脱附用电子",t<0.52?0:1,0,"个",gold)

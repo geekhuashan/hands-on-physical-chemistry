@@ -1,0 +1,29 @@
+为什么每层的对数能相加？
+抬高测量线
+蓝点的深浅表示各层浓度，每跨过一层，就乘上同一个浓度比。取ln后，这串乘法变成逐层相加，金线越高，加进去的负数越多。20纳米瓶里，金线升到1厘米，z/ℓɡ约为0.8，浓度还剩约45%。
+===画面===
+const z=10*t
+const y=244-18*z
+const exponent=-z/12.5
+const concentration=exp(exponent)
+frame(115,46,353,198,muted,2,12)
+box(117,64,349,178,aqua,0.06,8)
+for(let i=0;i<10;i++){
+const height=i+0.5
+const row=244-18*height
+const shade=exp(-height/12.5)
+line(117,244-18*i,466,244-18*i,muted,1,0.24)
+for(let j=0;j<15;j++){
+dot(135+22*j,row,3,blue,shade)
+}
+}
+box(117,y,349,244-y,gold,0.1)
+line(107,y,475,y,gold,3)
+dot(480,y,5,gold)
+line(519,y,519,244,gold,2)
+line(512,y,526,y,gold,2)
+line(512,244,526,244,gold,2)
+mark(549,(244+y)/2,"z",ink)
+mark(73,y,"n",ink)
+meter("对数浓度比",exponent,2,"1",gold)
+meter("剩余浓度",100*concentration,1,"%",blue)

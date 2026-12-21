@@ -1,0 +1,37 @@
+斜着飞，三份动能怎么合起来？
+改变横向分量
+蓝、青、紫三块正方形，把三个速度分量的平方画成面积，边长按速度大小缩放，属于几何示意。拖动时，vₓ从−300变到300，中途蓝方面积归零，两端却一样大。三块面积相加再乘m/2，就是E，反向运动也有动能。
+===画面===
+dash(45,165,595,165,faint,1)
+const vx=lerp(-300,300,t)
+const vy=200
+const vz=150
+const m=4.65*pow(10,-26)
+const energy=m*(vx*vx+vy*vy+vz*vz)/2
+const a=abs(vx)*0.29
+const b=vy*0.29
+const c=vz*0.29
+line(75,90,185,90,muted,2)
+line(270,90,380,90,muted,2)
+line(465,90,575,90,muted,2)
+if(abs(vx)>1){
+arrow(130,90,130+vx*0.16,90,blue,4)
+}
+arrow(300,90,355,90,aqua,4)
+arrow(495,90,536,90,violet,4)
+dot(130+vx*0.16,90,7,blue)
+dot(355,90,7,aqua)
+dot(536,90,7,violet)
+box(130-a/2,255-a,a,a,blue,0.25)
+box(325-b/2,255-b,b,b,aqua,0.25)
+box(520-c/2,255-c,c,c,violet,0.25)
+line(130-a/2,255,130+a/2,255,blue,3)
+line(325-b/2,255,325+b/2,255,aqua,3)
+line(520-c/2,255,520+c/2,255,violet,3)
+mark(130,45,"vₓ",blue)
+mark(325,45,"vᵧ",aqua)
+mark(520,45,"v_z",violet)
+mark(225,218,"+",ink)
+mark(425,218,"+",ink)
+meter("横向分量",vx,0,"m/s",blue)
+meter("动能",energy/pow(10,-21),2,"10⁻²¹ J",gold)

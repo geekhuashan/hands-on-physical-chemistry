@@ -1,0 +1,32 @@
+纬带切窄后，哪里更准？
+切细纬带
+半角α取60°，纵轴f表示2πsinθ。蓝色矩形的宽是每带的角宽，高取带中央的函数值。红线标出左侧多算、右侧少算的部分。纬带从六条切到三十条，矩形的面积和逐渐贴近曲线下的立体角Ωᵣ。
+===画面===
+const alpha=pi/3
+const n=6+floor(24*t)
+const step=alpha/n
+const dx=480/n
+line(76,244,574,244,muted,2)
+line(76,244,76,34,muted,2)
+dash(556,244,556,61,muted,1)
+for(let i=0;i<30;i++){
+if(i<n){
+const x=76+i*dx
+const h=210*sin((i+0.5)*step)
+box(x,244-h,max(1,dx-1),h,blue,0.23)
+line(x,244-h,x+dx,244-h,blue,1.5)
+for(let j=0;j<8;j++){
+const u=(j+0.5)/8
+const trueH=210*sin((i+u)*step)
+line(x+u*dx,244-h,x+u*dx,244-trueH,red,max(1,dx/8),0.55)
+}
+}
+}
+for(let i=0;i<96;i++){
+line(76+5*i,244-210*sin(alpha*i/96),81+5*i,244-210*sin(alpha*(i+1)/96),ink,2)
+}
+mark(48,35,"f",ink)
+mark(594,244,"θ",ink)
+mark(556,270,"α",ink)
+meter("带的角宽",step,3,"rad",blue)
+meter("带积之和",pi*step/(2*sin(step/2)),4,"sr",blue)

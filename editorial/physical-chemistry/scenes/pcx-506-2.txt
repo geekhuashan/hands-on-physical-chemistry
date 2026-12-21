@@ -1,0 +1,35 @@
+两个电子为什么要两份锰？
+送入两个电子
+上下两组各有一份二氧化锰和一份水。每组的锰各接收一个金色电子，水把一个氢交给二氧化锰，形成羟基氧化锰。水中余下的一个氧和一个氢组成氢氧根，向右移出。
+===画面===
+frame(65,45,510,215,faint,2,1,18)
+const s=ease(t,0.12,0.88)
+const ex=lerp(100,255,s)
+const hx=lerp(395,305,s)
+const ox=lerp(425,510,s)
+const hy=lerp(33,25,s)
+arrow(90,72,233,72,gold,2,0.55)
+arrow(90,182,233,182,gold,2,0.55)
+for(let i=0;i<2;i++){
+const cy=105+110*i
+frame(225,cy-40,105,80,blue,2,0.45,14)
+dot(270,cy,18,blue)
+dot(244,cy-23,12,aqua)
+dot(294,cy+23,12,aqua)
+dot(hx,cy-hy,7,violet)
+dot(ox,cy,12,aqua)
+dot(ox+21,cy+14,7,violet)
+dot(ex,cy-33,6,gold,1-s)
+}
+dash(370,65,370,245,muted,1,0.6)
+arrow(395,150,475,150,aqua,2,0.6)
+mark(270,157,"Mn",ink)
+mark(100,45,"e⁻",ink)
+if(s==0){
+mark(ox+2,257,"H₂O",ink)
+}
+if(s==1){
+mark(ox+2,257,"OH⁻",ink)
+}
+meter("电子行程",100*s,0,"%",gold)
+meter("电子计量数",2,0,"个",blue)

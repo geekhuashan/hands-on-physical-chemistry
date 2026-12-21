@@ -1,0 +1,35 @@
+金点下面为什么要铺薄片？
+切细时间片
+采用正文算例的短时近似，金线表示dc_C/dt，2秒处高0.04。蓝片用各片右端的速率乘片宽，红角就是多算的部分。把2片切成20片，多算浓度从0.02缩到0.002，薄片总和便逐渐靠近三角形面积0.04。
+===画面===
+const n=2+floor(18*t);
+const w=420/n;
+const dt=2/n;
+const extra=0.04/n;
+dash(90,70,510,70,faint,1);
+dash(510,70,510,240,faint,1);
+arrow(70,240,555,240,muted,2);
+arrow(90,255,90,43,muted,2);
+for(let i=0;i<20;i++){
+if(i<n){
+const x0=90+i*w;
+const x1=x0+w;
+const yr=240-170*(i+1)/n;
+const yl=240-170*i/n;
+box(x0,yr,w,240-yr,blue,0.18);
+line(x0,yr,x1,yr,blue,2);
+line(x0,yr,x0,240,faint,1);
+for(let j=0;j<4;j++){
+const q=(j+0.5)/4;
+line(x0+q*w,yr,x0+q*w,yl-(yl-yr)*q,red,2,0.75);
+}
+}
+}
+line(90,240,510,70,gold,4);
+dot(510,70,6,gold);
+mark(570,240,"t",muted);
+mark(62,44,"C′",muted);
+mark(533,60,"v",gold);
+mark(90+w/2,270,"Δt",blue);
+meter("薄片合计",0.04+extra,3,"mmol L⁻¹",blue);
+meter("多算浓度",extra,3,"mmol L⁻¹",red);

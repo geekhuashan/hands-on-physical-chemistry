@@ -1,0 +1,70 @@
+升降一度，杯里的冰往哪边变？
+升到1 ℃
+降到−1 ℃
+冰水同杯|杯中冰块和液水从共存起步，拖动滑条改变比较温度，看冰的边缘向哪边移动。|\Delta G_m=G_{m,l}-G_{m,s}
+熔点校准|右图的斜线穿过熔点零差处，因为此时熔化吸热恰好等于温度乘熔化熵。|\Delta S_m=\Delta H_m/T_m
+读出方向|沿金点的横虚线读自由能差，落在零线下偏向熔化，升到零线上偏向结冰。|\Delta G_m\approx6010(1-T/273.15)
+假设纯冰和水在约一标准大气压下比较，熔点附近的熔化焓和熵视为常数，升到一摄氏度读得约负二十二焦每摩尔，冰块变化幅度为示意。
+玻璃杯里的冰
+熔化自由能差
+调节比较温度
+===画面===
+const u=ease(t,0,0.9), direction=k===0?1:-1, celsius=direction*u;
+const tm=273.15, temperature=tm+celsius, dg=6010*(1-temperature/tm);
+const cx=155, waterY=143, side=90-37*celsius, top=waterY-0.15*side, bottom=top+side;
+const left=cx-side/2, right=cx+side/2, bevel=side*0.16;
+const originX=482, originY=144, xScale=94, yScale=3.65;
+const px=originX+xScale*celsius, py=originY-yScale*dg;
+oval(155,260,111,12,faint,0.28);
+box(48,50,214,207,blue,0.07,24);
+box(57,waterY,196,105,aqua,0.15,15);
+oval(155,waterY,98,10,aqua,0.18);
+line(60,waterY,250,waterY,aqua,1,0.53);
+frame(48,50,214,207,muted,2,24);
+oval(155,54,106,13,blue,0.13);
+line(65,54,245,54,ink,2,0.56);
+line(59,76,59,225,ink,2,0.29);
+line(250,79,250,222,blue,2,0.42);
+line(74,247,235,247,ink,2,0.29);
+for(let i=0;i<6;i++){
+const tickY=86+i*22, tickLength=i%2===0?12:7;
+line(235-tickLength,tickY,235,tickY,muted,1,0.56);
+}
+frame(cx-45,waterY-13.5,90,90,muted,1,0.43,9);
+box(left,top,side,side,blue,0.45,side*0.1);
+box(left+bevel,top+bevel,side-2*bevel,side-2*bevel,blue,0.17,side*0.07);
+frame(left,top,side,side,blue,2,0.98,side*0.1);
+line(left+bevel,top+bevel,right-bevel,top+bevel,ink,2,0.74);
+line(left+bevel,top+bevel,left+bevel,bottom-bevel,ink,1,0.41);
+line(right-bevel,top+bevel,right-bevel,bottom-bevel,blue,2,0.84);
+line(left+bevel,bottom-bevel,right-bevel,bottom-bevel,blue,2,0.77);
+line(right-bevel,top+bevel,right-3,top+5,ink,1,0.48);
+line(left+bevel,bottom-bevel,left+4,bottom-5,blue,1,0.75);
+line(right-bevel,bottom-bevel,right-4,bottom-5,blue,1,0.75);
+line(57,waterY,253,waterY,aqua,2,0.73);
+oval(78,waterY+5,11,2,aqua,0.47);
+oval(234,waterY+6,10,2,aqua,0.44);
+if(u>0.02){
+const edgeY=top+side*0.49, edgeGap=4+3*sin(pi*u);
+arrow(k===0?left-25:left-edgeGap,edgeY,k===0?left-edgeGap:left-25,edgeY,gold,2,u);
+arrow(k===0?right+25:right+edgeGap,edgeY,k===0?right+edgeGap:right+25,edgeY,gold,2,u);
+}
+for(let i=0;i<5;i++){
+const gridX=originX+(i-2)*47, gridY=originY+(i-2)*40.15;
+line(gridX,48,gridX,240,faint,1,0.44);
+line(374,gridY,592,gridY,faint,1,0.44);
+}
+arrow(366,originY,602,originY,muted,1.5,0.9);
+arrow(originX,248,originX,39,muted,1.5,0.9);
+mark(606,162,"T",ink);
+mark(482,24,"ΔG",ink);
+const slope=6010/tm*yScale;
+line(originX-xScale,originY-slope,originX+xScale,originY+slope,blue,2,0.53);
+dash(px,originY,px,py,gold,1,0.72);
+dash(originX,py,px,py,gold,1,0.72);
+line(originX,originY,px,py,aqua,3,0.95);
+ring(originX,originY,5,ink,1.5,0.91);
+ring(px,py,9,gold,1.5,0.6);
+dot(px,py,4,gold,1);
+meter("比较温度",celsius,2,"°C",blue);
+meter("自由能差",dg,1,"J/mol",gold);

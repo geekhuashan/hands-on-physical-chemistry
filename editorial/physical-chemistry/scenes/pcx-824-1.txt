@@ -1,0 +1,32 @@
+第二根箭头该接在哪里？
+转动第二路
+蓝箭头ψ₁走到哪，青箭头就从哪接着走。示意取两路振幅等长，拨到π/2弧度时，青箭头直往上，长度没变。金箭头从原点直指青箭头的尖端，横着走和竖着走的两段都算进ψ。
+===画面===
+const phi=pi*(1+4*t)/6
+const a=0.10
+const scale=1350
+const ox=169
+const oy=217
+const bx=ox+scale*a
+const dx=scale*a*cos(phi)
+const dy=scale*a*sin(phi)
+const px=bx+dx
+const py=oy-dy
+line(84,oy,554,oy,muted,1)
+line(ox,253,ox,48,muted,1)
+dash(ox,py,px,py,faint,2)
+dash(px,py,px,oy,faint,2)
+dash(bx,oy-2,bx+50,oy-2,muted,1)
+arc(bx,oy,31,-phi,0,violet,2)
+arrow(ox,oy,bx,oy,blue,4)
+arrow(bx,oy,px,py,aqua,4)
+arrow(ox,oy,px,py,gold,3)
+dot(ox,oy,4,ink)
+dot(bx,oy,4,blue)
+mark(573,oy,"Re",muted)
+mark(ox,33,"Im",muted)
+mark(236,245,"ψ₁",blue)
+mark(px,py-24,"ψ",gold)
+mark(bx+45*cos(phi/2),oy-45*sin(phi/2),"φ",violet)
+meter("额外相位",phi,2,"rad",violet)
+meter("合振幅",hypot(a+a*cos(phi),a*sin(phi)),3,"mm⁻¹",gold)

@@ -1,0 +1,40 @@
+总电流不变，电荷怎么分？
+增加析氧电流
+把蓝色总管看作每秒输送10库仑电荷的示意通道，右侧两条支管的宽度对应I_Cl和I_O。拖动时，紫管从2安培增到4安培，青绿管便从8安培减到6安培，两支始终合回10安培，所以I等于两项相加。
+===画面===
+const io=2+2*t;
+const ic=10-io;
+const wc=8*ic;
+const wo=8*io;
+line(65,150,270,150,blue,80,0.16)
+line(270,150,330,150,blue,80,0.16)
+line(330,150,330,88,aqua,wc,0.22)
+line(330,88,565,88,aqua,wc,0.22)
+line(330,150,330,222,violet,wo,0.22)
+line(330,222,565,222,violet,wo,0.22)
+line(65,110,270,110,blue,2)
+line(65,190,270,190,blue,2)
+line(365,88-wc/2,565,88-wc/2,aqua,2)
+line(365,88+wc/2,565,88+wc/2,aqua,2)
+line(365,222-wo/2,565,222-wo/2,violet,2)
+line(365,222+wo/2,565,222+wo/2,violet,2)
+arrow(95,150,235,150,blue,4)
+arrow(390,88,540,88,aqua,4)
+arrow(390,222,540,222,violet,4)
+for(let i=0;i<10;i++){
+const x=80+17*i;
+dot(x,126,3,blue)
+}
+for(let i=0;i<8;i++){
+const y=88+(i-3.5)*wc/9;
+dot(375,y,2.5,aqua)
+}
+for(let i=0;i<4;i++){
+const y=222+(i-1.5)*wo/5;
+dot(375,y,2.5,violet)
+}
+mark(155,76,"I",ink)
+mark(474,33,"I_Cl",ink)
+mark(474,273,"I_O",ink)
+meter("产氯电流",ic,1,"A",aqua)
+meter("析氧电流",io,1,"A",violet)

@@ -1,0 +1,32 @@
+高层每格少，怎么总数还多？
+升高壶温
+上方三个紫格各是一种高层状态，下方蓝格是唯一的低层状态。升到600 K，负指数给出的折扣约为0.50，紫格每格只到蓝格一半高。把三个紫格的人数加起来，N₂/N₁就约为1.5。
+===画面===
+const T=300+300*t
+const f=exp(-416/T)
+const ratio=3*f
+const n1=700/(1+ratio)
+const n2=n1*f
+const h1=n1*.18
+const h2=n2*.18
+for(let j=0;j<3;j++){
+const x=153+128*j
+box(x,120-h2,92,h2,violet,.22,3)
+frame(x,40,92,80,violet,2,5)
+for(let i=0;i<24;i++){
+const row=floor(i/8)
+dot(x+11+10*(i-8*row),113-8*row,2.5,violet,clip((h2-3-8*row)/6))
+}
+line(x,120-h2,x+92,120-h2,violet,2)
+}
+box(281,251-h1,92,h1,blue,.22,3)
+frame(281,171,92,80,blue,2,5)
+for(let i=0;i<72;i++){
+const row=floor(i/8)
+dot(292+10*(i-8*row),244-8*row,2.5,blue,clip((h1-3-8*row)/6))
+}
+line(281,251-h1,373,251-h1,blue,2)
+mark(108,80,"g₂",violet)
+mark(236,211,"g₁",blue)
+meter("每态折扣",f,2,"倍",violet)
+meter("总人数比",ratio,2,"倍",blue)

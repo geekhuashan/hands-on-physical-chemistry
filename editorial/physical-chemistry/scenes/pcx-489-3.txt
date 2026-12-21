@@ -1,0 +1,38 @@
+纸桥缩短，电流为什么只翻倍？
+缩短湿纸桥
+青色纸桥缩短，Rₛ从600降到200欧姆。两边金属照样浸着，Rₐ和R𝚌合起来仍是200欧姆，所以分母从800减到400欧姆。分子仍是0.20伏，除出来的I就从0.25翻到0.50毫安。
+===画面===
+const Rs=600-400*t
+const total=80+120+Rs
+const I=0.20/total
+const left=160
+const right=520-144*t
+const bridge=right-left-96
+const angle=pi*(1.15+0.70*(I-0.00025)/0.00025)
+frame(left-65,164,130,98,muted,2,6)
+frame(right-65,164,130,98,muted,2,6)
+box(left-64,190,128,70,aqua,0.15,4)
+box(right-64,190,128,70,aqua,0.15,4)
+box(left+48,192,bridge,18,aqua,0.60,4)
+line(left+49,197,right-49,197,aqua,2)
+line(left+49,205,right-49,205,aqua,1)
+box(left-13,155,26,83,blue,0.85,3)
+box(right-13,155,26,83,gold,0.9,3)
+line(left,155,left,94,ink,3)
+line(left,94,283,94,ink,3)
+line(357,94,right,94,ink,3)
+line(right,94,right,155,ink,3)
+ring(320,94,37,ink,2)
+arc(320,101,25,1.15*pi,1.85*pi,muted,2)
+for(let i=0;i<5;i++){
+const a=pi*(1.15+0.175*i)
+line(320+21*cos(a),101+21*sin(a),320+26*cos(a),101+26*sin(a),muted,1)
+}
+arrow(320,101,320+22*cos(angle),101+22*sin(angle),red,2)
+dot(320,101,3,ink)
+mark(320,40,"I",ink)
+mark(left-38,221,"Rₐ",blue)
+mark(right+38,221,"R𝚌",violet)
+mark((left+right)/2,174,"Rₛ",ink)
+meter("总电阻",total,0,"Ω",blue)
+meter("电偶电流",1000*I,2,"mA",blue)

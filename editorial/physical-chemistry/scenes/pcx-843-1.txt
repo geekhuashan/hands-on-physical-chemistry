@@ -1,0 +1,27 @@
+J为什么还要乘上J加一？
+增加转动态标签
+把蓝色小方砖看成一份ℏ²，图形只是平方量的面积示意。拖到J等于2，横排有2块、竖排有3块，共6块，正好对应J(J+1)。M²数的是整片面积，M则要再开平方，不能直接数砖。
+===画面===
+const j=1+floor(2.999*t);
+const s=48;
+const x=320-j*s/2;
+const y=150-(j+1)*s/2;
+for(let i=0;i<3;i++){
+for(let n=0;n<4;n++){
+if(i<j&&n<j+1){
+box(x+i*s+2,y+n*s+2,s-4,s-4,blue,0.22,3);
+frame(x+i*s+2,y+n*s+2,s-4,s-4,blue,1.5);
+}
+}
+}
+line(x,y-15,x+j*s,y-15,ink,2);
+line(x,y-20,x,y-10,ink,2);
+line(x+j*s,y-20,x+j*s,y-10,ink,2);
+line(x+j*s+15,y,x+j*s+15,y+(j+1)*s,ink,2);
+line(x+j*s+10,y,x+j*s+20,y,ink,2);
+line(x+j*s+10,y+(j+1)*s,x+j*s+20,y+(j+1)*s,ink,2);
+mark(320,y-34,"J",ink);
+mark(x+j*s+53,150,"J+1",ink);
+mark(x-48,150,"ℏ²",blue);
+meter("标签J",j,0,"无量纲",blue);
+meter("角动量",1.055*sqrt(j*(j+1)),3,"10⁻³⁴焦耳秒",gold);

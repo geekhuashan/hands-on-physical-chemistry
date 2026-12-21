@@ -1,0 +1,29 @@
+降一格，为何比值只剩一成？
+降低酸碱度
+示意图把一格紫帽头基当作比较基准，右边每满一格就表示同样多的A⁻。pKₐ固定为5，pH从6降到5，指数pH−pKₐ从1变成0，青色由十格退到一格，比值便从10缩到1。
+===画面===
+const p = 6-t
+const r = pow(10,p-5)
+const x = 145
+const y = 157
+const s = 45
+frame(58,132,45,50,violet,2,0.8,5)
+box(59,133,43,48,violet,0.22,4)
+dot(80.5,160,8,blue)
+box(75,146,11,6,violet,1,2)
+line(122,117,122,195,muted,1,0.65)
+box(x,132,450,50,faint,0.35,5)
+for(let i=0;i<10;i++){
+const a = x+i*s
+const f = clip(r-i)
+box(a,133,s*f,48,aqua,0.45)
+frame(a,132,s,50,muted,1,0.60)
+ring(a+s/2,y,8,aqua,1,0.38)
+}
+line(x,189,x+s*r,189,aqua,3)
+line(x,186,x,194,aqua,2)
+line(x+s*r,185,x+s*r,195,aqua,2)
+mark(81,218,"HA",violet)
+mark(370,218,"A⁻",aqua)
+meter("酸碱度",p,2,"pH",gold)
+meter("浓度比",r,2,"无量纲",aqua)

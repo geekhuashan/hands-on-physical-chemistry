@@ -1,0 +1,30 @@
+两笔账为什么刚好抵消？
+逐段核对账目
+示意取v＊为每摩尔12.4升。两格各有1.00摩尔，上排分开记，下排合起来记。金线扫到中点时，两排都数到1.00摩尔。每摩尔都是24.8升，对数里都是2，所以两排扫过的体积项始终相等。
+===画面===
+const counted=2*t
+const x=100+440*t
+box(100,68,220,59,blue,0.1,4)
+box(320,68,220,59,aqua,0.12,4)
+box(100,173,440,59,violet,0.09,4)
+box(100,68,440*t,59,gold,0.25)
+box(100,173,440*t,59,gold,0.25)
+for(let i=0;i<20;i++){
+const px=111+22*i
+const dy=12*(i-3*floor(i/3))
+dot(px,83+dy,3,i<10?blue:aqua,0.72)
+dot(px+5,113-dy/2,2,i<10?blue:aqua,0.65)
+dot(px,188+dy,3,violet,0.72)
+dot(px+5,218-dy/2,2,violet,0.65)
+}
+frame(100,68,440,59,ink,2,4)
+frame(100,173,440,59,ink,2,4)
+line(320,68,320,127,ink,2)
+line(x,64,x,131,gold,3)
+dash(x,133,x,167,gold,2)
+line(x,169,x,236,gold,3)
+mark(210,45,"n₁",blue)
+mark(430,45,"n₂",aqua)
+mark(320,257,"n",violet)
+meter("分记体积项",counted*8.314*log(2),2,"J/K",blue)
+meter("合记体积项",counted*8.314*log(2),2,"J/K",violet)

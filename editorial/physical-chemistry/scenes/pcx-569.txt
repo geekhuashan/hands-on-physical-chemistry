@@ -1,0 +1,69 @@
+前因子变小，放热更多的杯还快吗？
+前因子相同
+前因子四分之一
+同浴取样|蓝杯和青杯浸在同一恒温水浴里，从相同浓度起跑，杯内颜色越淡，剩余反应物越少。|c/c_0=e^{-kt}
+估算门槛|青杯每摩尔多放十千焦，把带负号的焓差乘同族拟合斜率，估得青杯的门槛低二点五千焦每摩尔。|\Delta E_a\simeq0.25(-10)
+比较快慢|把门槛降低带来的二点七四倍乘前因子比，再看右图，同一竖线上位置越低的杯消耗越快。|k_2/k_1\simeq2.74A_2/A_1
+假设同族反应均为一级，水浴保持二百九十八开尔文，图中初始浓度均为百分之百，横轴以蓝杯的时间常数为单位。
+恒温双杯
+浓度轨迹
+推进取样时间
+===画面===
+const tau=1.35*ease(t,0,0.94), ratio=(k==0?1:0.25)*exp(2.5/(0.008314*298));
+const cBlue=exp(-tau), cAqua=exp(-ratio*tau), x0=382, y0=242, sx=160, sy=186, xNow=x0+sx*tau;
+const yBlue=y0-sy*cBlue, yAqua=y0-sy*cAqua;
+box(29,100,259,153,faint,0.22,16);
+box(35,128,247,118,blue,0.14,10);
+frame(29,100,259,153,muted,2,0.8,16);
+for(let i=0;i<5;i++){
+const y=139+21*i;
+line(36,y,280,y,blue,1,0.17);
+}
+line(36,128,280,128,blue,2,0.62);
+for(let i=0;i<2;i++){
+const x=53+119*i, color=i==0?blue:aqua, concentration=i==0?cBlue:cAqua;
+box(x,66,88,159,ink,0.08,12);
+box(x+6,113,76,106,color,0.1+0.53*concentration,9);
+oval(x+44,114,37,6,color,0.2+0.57*concentration);
+frame(x,66,88,159,ink,2,0.78,12);
+oval(x+44,67,44,7,ink,0.17);
+line(x+5,67,x+83,67,ink,2,0.82);
+for(let j=0;j<5;j++){
+const y=126+17*j;
+line(x+65,y,x+79,y,ink,1,0.49);
+}
+line(x+44,53,x+44,62,color,2,0.76);
+dot(x+44,44,6,color);
+}
+box(151,64,15,106,ink,0.13,7);
+frame(151,64,15,106,muted,1.5,0.91,7);
+line(158.5,100,158.5,157,red,2,0.82);
+dot(158.5,158,4,red,0.92);
+for(let i=0;i<4;i++){
+const y=y0-sy*i/4;
+line(x0,y,598,y,faint,1,0.65);
+}
+line(x0,56,598,56,faint,1,0.65);
+arrow(x0,y0,608,y0,muted,1.7);
+arrow(x0,y0,x0,37,muted,1.7);
+mark(358,52,"c*",muted);
+mark(600,265,"τ",muted);
+for(let i=0;i<42;i++){
+const a=1.35*i/42, b=1.35*(i+1)/42, p=min(a,tau), q=min(b,tau);
+const xa=x0+sx*a, xb=x0+sx*b, xp=x0+sx*p, xq=x0+sx*q;
+line(xa,y0-sy*exp(-a),xb,y0-sy*exp(-b),blue,1.5,0.27);
+line(xa,y0-sy*exp(-ratio*a),xb,y0-sy*exp(-ratio*b),aqua,1.5,0.27);
+if(q>p){
+line(xp,y0-sy*exp(-p),xq,y0-sy*exp(-q),blue,2.8);
+line(xp,y0-sy*exp(-ratio*p),xq,y0-sy*exp(-ratio*q),aqua,2.8);
+}
+}
+dash(xNow,min(yBlue,yAqua),xNow,y0,gold,1.3,0.75);
+dash(x0,yBlue,xNow,yBlue,blue,1,0.47);
+dash(x0,yAqua,xNow,yAqua,aqua,1,0.47);
+ring(x0,56,5,ink,1.5,0.85);
+dot(xNow,yBlue,4.5,blue);
+dot(xNow,yAqua,3.8,aqua);
+dot(xNow,y0,3,gold);
+meter("蓝杯剩余",100*cBlue,1,"%",blue);
+meter("青杯剩余",100*cAqua,1,"%",aqua);

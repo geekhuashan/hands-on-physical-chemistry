@@ -1,0 +1,30 @@
+多装一份，自由能怎么加？
+增加同配方液体
+示意中，同温同压的一份均匀液体占下方虚线所标的高度，假设它的 G 是12焦耳。圆筒每升高同样一截，就多装同样多的各组分。液面升到第二道虚线时，恰好加了一份，两个12焦耳相加，λG 就是24焦耳。
+===画面===
+const scale=1+2*t
+const base=232
+const step=41
+const surface=base-step*scale
+const cx=299
+const rx=151
+const left=cx-rx
+const right=cx+rx
+oval(cx,base,rx,15,aqua,0.26)
+box(left,surface,2*rx,base-surface,aqua,0.26,0)
+oval(cx,surface,rx,15,aqua,0.53)
+line(left,77,left,base,ink,2)
+line(right,77,right,base,ink,2)
+oval(cx,77,rx,15,faint,0.42)
+line(left,77,left,base,ink,2)
+line(right,77,right,base,ink,2)
+line(cx-122,surface,cx+122,surface,aqua,2,0.65)
+dash(left-34,base-step,right+19,base-step,muted,1.5)
+dash(left-34,base-2*step,right+19,base-2*step,muted,1.5)
+mark(91,base-step,"G",muted)
+line(right+48,surface,right+48,base,gold,2)
+line(right+41,surface,right+55,surface,gold,2)
+line(right+41,base,right+55,base,gold,2)
+mark(right+99,(surface+base)/2,"λG",ink)
+meter("放大倍数",scale,2,"倍",aqua)
+meter("总自由能",12*scale,1,"J",gold)

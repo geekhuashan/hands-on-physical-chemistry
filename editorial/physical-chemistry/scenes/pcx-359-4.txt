@@ -1,0 +1,30 @@
+电荷怎样变成铜的克数？
+延长恒流镀铜
+用0.100安恒流看夹背剖面，铜层厚度放大示意。每通电100秒就多10库仑，青色积分记下的每10库仑都按M除以zF换成等量铜。到第300秒，三层合起来约重9.88毫克。
+===画面===
+const seconds=600*t
+const q=0.100*seconds
+const mass=63.55*q/(2*96485)
+const h=102*t
+box(69,196,502,61,muted,0.2,12)
+frame(69,196,502,61,ink,2,0.85,12)
+for(let i=0;i<18;i++){
+const x=86+27*i
+line(x-6,246,x+6,234,muted,1,0.42)
+}
+dash(92,94,548,94,faint,1)
+for(let i=0;i<6;i++){
+const part=clip(6*t-i)
+const y=196-17*i
+if(part>0){
+box(92,y-17*part,456,17*part,i-2*floor(i/2)==0?gold:violet,0.45)
+line(92,y-17*part,548,y-17*part,gold,1.5)
+}
+}
+line(69,196,571,196,ink,2)
+dash(548,196-h,581,196-h,muted,1)
+dash(548,196,581,196,muted,1)
+line(581,196-h,581,196,gold,2)
+mark(600,76,"mₘ",ink)
+meter("累计电荷",q,1,"C",blue)
+meter("铜的质量",1000*mass,2,"mg",blue)

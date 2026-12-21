@@ -1,0 +1,30 @@
+糖量减半，斜率为什么不变？
+调节加糖量
+看吸热的那杯。蓝色横边是糖量 nᵦ，金色竖边是混合焓。糖量从 0.00100 摩尔减半，竖边也从 2.00 焦耳降到 1.00 焦耳。两条边按同一比例缩短，相除仍是斜率 χ。
+===画面===
+const n=0.00025+0.00075*t
+const chi=2000
+const h=n*chi
+const x0=83
+const y0=245
+const sx=455000
+const sy=89
+const x=x0+n*sx
+const y=y0-h*sy
+const xm=x0+0.0005*sx
+const ym=y0-chi*0.0005*sy
+dash(x0,ym,xm,ym,muted,1)
+dash(xm,y0,xm,ym,muted,1)
+arrow(x0,y0,586,y0,muted,2)
+arrow(x0,y0,x0,36,muted,2)
+line(x0,y0,x0+0.001*sx,y0-chi*0.001*sy,ink,3)
+line(x0,y0,x,y0,blue,5)
+line(x,y0,x,y,gold,5)
+dash(x0,y,x,y,muted,1)
+ring(xm,ym,5,muted,1)
+dot(x,y,7,gold)
+mark(601,246,"nᵦ",ink)
+mark(49,47,"ΔH",ink)
+mark(492,62,"χ",ink)
+meter("加糖量",n,5,"mol",blue)
+meter("混合焓",h,2,"J",gold)

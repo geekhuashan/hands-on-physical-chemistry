@@ -1,0 +1,35 @@
+弯串凭什么多扣一项？
+依次试转
+示意中先朝两个方向偏转，再沿灰轴拧，浅Ｖ的弯曲幅度已放大。最后拧到60°时，紫色端珠离开灰圈，轴上的蓝点原地不动。三项平动加上前两项转动共扣5项，弯串还能把Ｖ面翻转，所以扣6项。
+===画面===
+const yaw = pi/9*ease(t,0,0.32)
+const pitch = pi/8*ease(t,0.32,0.65)
+const roll = pi/3*ease(t,0.65,1)
+const h = 172
+const r = 20*h*tan(pi/360)
+const ux = cos(yaw)*cos(pitch)-0.3*sin(pitch)
+const uy = sin(yaw)*cos(pitch)+0.4*sin(pitch)
+const vx = -sin(yaw)*cos(roll)+(cos(yaw)*sin(pitch)+0.3*cos(pitch))*sin(roll)
+const vy = cos(yaw)*cos(roll)+(sin(yaw)*sin(pitch)-0.4*cos(pitch))*sin(roll)
+dash(320-222*ux,150-222*uy,320+222*ux,150+222*uy,muted,1.5)
+mark(320+235*ux,150+235*uy-18,"u",muted)
+for(let i=0;i<2;i++){
+const s = 2*i-1
+const x = 320+s*h*ux
+const y = 150+s*h*uy
+const x0 = x-r*sin(yaw)
+const y0 = y+r*cos(yaw)
+const x1 = x+r*vx
+const y1 = y+r*vy
+ring(x0,y0,10,muted,1.5,0.8)
+dot(x,y,7,blue)
+line(x,y,x1,y1,violet,1.5,0.6)
+if(roll>0.05){
+arrow(x0,y0,x1,y1,gold,2)
+}
+dot(x1,y1,9,violet)
+}
+dot(320,150,12,ink)
+dot(316,146,3,faint,0.8)
+meter("第一偏转",yaw*180/pi,0,"°",blue)
+meter("绕轴转角",roll*180/pi,0,"°",violet)

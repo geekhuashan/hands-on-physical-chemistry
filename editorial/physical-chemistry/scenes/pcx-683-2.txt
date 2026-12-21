@@ -1,0 +1,33 @@
+珠脚停稳时，斜率怎么看？
+移过最低点
+示意曲线最低点的自由能记作0。蓝点两侧的金点逐渐靠拢，割线贴近切线。蓝点在左时，往右走会降低G。在谷底，两侧金点等高，橙线水平，当前位置的∂G/∂x正好为0。
+===画面===
+const x = lerp(-8,8,t)
+const h = lerp(4,1,t)
+const a = x - h
+const b = x + h
+const g = 0.01 * x * x
+const slope = 0.02 * x
+const ox = 320
+const oy = 231
+const sx = 18
+const sy = 100
+dash(60,131,580,131,faint,1.5)
+dash(ox,50,ox,oy,muted,1,0.52)
+arrow(60,oy,585,oy,muted,1.5)
+arrow(ox,oy,ox,38,muted,1.5)
+for(let i=0;i<64;i++){
+const u = -13 + 26 * i / 64
+const v = u + 26 / 64
+line(ox+sx*u,oy-sy*0.01*u*u,ox+sx*v,oy-sy*0.01*v*v,blue,2.5)
+}
+line(ox+sx*(x-4.4),oy-sy*(g-4.4*slope),ox+sx*(x+4.4),oy-sy*(g+4.4*slope),violet,2)
+line(ox+sx*a,oy-sy*0.01*a*a,ox+sx*b,oy-sy*0.01*b*b,gold,3)
+dot(ox+sx*a,oy-sy*0.01*a*a,4.5,gold)
+dot(ox+sx*b,oy-sy*0.01*b*b,4.5,gold)
+dot(ox+sx*x,oy-sy*g,5,blue)
+mark(301,48,"G",muted)
+mark(602,231,"x",muted)
+mark(320,257,"0",muted)
+meter("珠脚位置",x,1,"µm",blue)
+meter("切线斜率",slope,2,"mN",violet)

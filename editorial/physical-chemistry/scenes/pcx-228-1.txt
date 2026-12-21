@@ -1,0 +1,37 @@
+平衡了，原子还会来回跑吗？
+增加液中A
+温度固定在共晶点。液中A的摩尔分数从0.35升至0.65，混合负项的绝对值逐渐减小。五五时混合项恰好抵消纯液与晶体的势差，两支箭头等长，原子进出相抵。
+===画面===
+const R=8.314
+const T=1/(1/500+R*log(2)/10000)
+const x=0.35+0.30*t
+const mix=R*T*log(x)
+const gap=10000*(1-T/500)+mix
+const flow=gap/(R*T)
+const phase=2*pi*t
+box(77,73,484,157,aqua,0.10,12)
+box(77,73,166,157,blue,0.15,12)
+frame(77,73,484,157,muted,2,12)
+line(243,74,243,229,blue,2)
+for(let i=0;i<24;i++){
+const cx=98+27*(i%6)
+const cy=96+36*floor(i/6)
+dot(cx,cy,7,blue,0.85)
+}
+for(let i=0;i<40;i++){
+const rank=(17*i)%40
+const cx=376+20*(i%9)+4*sin(phase+i*2)
+const cy=91+29*floor(i/9)+5*cos(phase+i*3)
+const a=clip(40*x-rank)
+dot(cx,cy,5,aqua,1-a)
+dot(cx,cy,5,blue,a)
+}
+arrow(254,114,314-74*flow,114,blue,3)
+arrow(326+74*flow,184,266,184,blue,3)
+dot(258+(52-74*flow)*t,114,5,gold)
+dot(322+74*flow-(52+74*flow)*t,184,5,gold)
+mark(161,48,"μˢ",ink)
+mark(471,48,"μˡ",ink)
+mark(472,255,"xₐ",ink)
+meter("A摩尔分数",x,2,"",blue)
+meter("混合项",mix,0,"J/mol",violet)

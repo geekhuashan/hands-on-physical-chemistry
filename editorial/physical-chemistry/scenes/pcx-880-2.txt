@@ -1,0 +1,31 @@
+六个电子为什么只加一次P？
+拉宽轨道间隔
+四个电子占蓝色低轨道，两个占紫色高轨道。只有金框内的两个电子同占一格且自旋相反，因此只计一次配对能。Δ从100增至140，配对能保持120，高自旋总能量从80降至64。
+===画面===
+const gap = 100+40*t
+const pair = 120
+const low = -2*gap/5
+const high = 3*gap/5
+const orbital = 4*low+2*high
+const zero = 156
+const lower = zero-1.18*low
+const upper = zero-1.18*high
+dash(51,zero,590,zero,muted,2)
+for(let i=0;i<5;i++){
+const x = 116+99*i
+const y = i<3 ? lower : upper
+const color = i<3 ? blue : violet
+line(x-31,y,x+31,y,color,4)
+line(x-31,y-16,x-31,y,color,2)
+line(x+31,y-16,x+31,y,color,2)
+const offset = i==0 ? 10 : 0
+arrow(x-offset,y-8,x-offset,y-38,ink,3)
+}
+arrow(126,lower-38,126,lower-8,ink,3)
+frame(78,lower-47,76,55,gold,2,1,8)
+mark(116,lower+33,"P",gold)
+mark(267,lower+32,"eℓ",blue)
+mark(578,upper-12,"eₕ",violet)
+mark(36,zero,"0",muted)
+meter("轨道能量和",orbital,1,"千焦每摩尔",blue)
+meter("高自旋能量",orbital+pair,1,"千焦每摩尔",gold)

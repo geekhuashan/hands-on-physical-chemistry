@@ -1,0 +1,30 @@
+截面变宽，电流怎样相加？
+拓宽有效截面
+青色水路右端的金色截面就是A，示意它从1增到2平方厘米。假设U为1伏、l为0.01米，κ沿用0.02西门子每米，j便固定为2安培每平方米。新增截面也让电流通过，因此I从0.2增到0.4毫安。
+===画面===
+const half=45+45*t;
+const area=0.0001*(1+t);
+const current=2*area;
+oval(320,150,220,half,aqua,0.13)
+box(125,150-half,390,2*half,aqua,0.12)
+oval(125,150,20,half,blue,0.28)
+oval(515,150,20,half,gold,0.3)
+line(125,150-half,515,150-half,blue,2)
+line(125,150+half,515,150+half,blue,2)
+for(let i=0;i<7;i++){
+const y=150-half+(i+0.5)*2*half/7;
+line(145,y,495,y,aqua,1,0.45)
+arrow(260,y,335,y,gold,3)
+}
+for(let i=0;i<6;i++){
+const y=150-half+(i+0.5)*2*half/6;
+line(505,y,525,y,gold,2,0.7)
+}
+line(558,150-half,558,150+half,muted,2)
+line(549,150-half,567,150-half,muted,2)
+line(549,150+half,567,150+half,muted,2)
+mark(589,150,"A",gold)
+mark(291,34,"j",ink)
+mark(451,150,"I",ink)
+meter("有效面积",area*10000,2,"cm²",blue)
+meter("总电流",current*1000,2,"mA",gold)

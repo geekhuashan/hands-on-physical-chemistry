@@ -1,0 +1,31 @@
+退得一样远，密度为何不同？
+拉开两侧取样
+两个同大的取样框离蓝色节点圆周一样远。各退0.2格时，括号是0.2和−0.2，平方后相同，约掉就只剩指数项。内框对应的指数是−1.8，比外框的−2.2大，所以密度约是外侧的1.49倍。
+===画面===
+const d=0.1+0.2*t
+const ri=2-d
+const ro=2+d
+const xi=320-145*d
+const xo=320+145*d
+const qi=pow(d,2)*exp(-ri)
+const qo=pow(d,2)*exp(-ro)
+const scale=pow(0.3,2)*exp(-1.7)
+arc(30,150,290,-0.43,0.43,blue,3)
+line(42,150,590,150,faint,1)
+dot(30,150,5,ink)
+dash(xi,170,xi,219,muted,1)
+dash(xo,170,xo,219,muted,1)
+dash(320,166,320,228,blue,1)
+line(xi,219,320,219,gold,3)
+line(320,219,xo,219,violet,3)
+box(xi-11,132,22,36,gold,qi/scale)
+box(xo-11,132,22,36,violet,qo/scale)
+frame(xi-11,132,22,36,gold,2)
+frame(xo-11,132,22,36,violet,2)
+line(199,107,xi-9,128,muted,1)
+line(443,107,xo+9,128,muted,1)
+mark(185,93,"ρ内",gold)
+mark(455,93,"ρ外",violet)
+mark(320,255,"2a₀",blue)
+meter("各退格数",d,2,"a₀",gold)
+meter("密度之比",exp(ro-ri),2,"",blue)

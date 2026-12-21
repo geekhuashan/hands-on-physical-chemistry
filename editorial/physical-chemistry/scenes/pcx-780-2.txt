@@ -1,0 +1,37 @@
+半径减半，两块面积怎么变？
+加宽膏柱
+管长L固定为20毫米，压差Δp固定为3000帕。半径R从1增到2毫米，蓝色端面πR²翻两番，青绿侧面2πRL只翻一番。两股力大小相等，把净推力分到每一份侧面上，τw就从75升到150帕。
+===画面===
+const radius=1+t
+const r=29*radius
+const depth=0.44*r
+const length=264
+const x=177
+const y=147
+const end=x+length
+const push=19*radius*radius
+box(x,y-r,length,2*r,aqua,0.28)
+oval(end,y,depth,r,aqua,0.28)
+for(let i=0;i<7;i++){
+const a=pi*(i+1)/8
+const u=sin(a)*depth
+const v=cos(a)*r
+line(x+u,y+v,end+u,y+v,aqua,1.2,0.66)
+}
+oval(x,y,depth,r,blue,0.44)
+arc(x,y,r,0,0,blue,1,0)
+line(x,y-r,end,y-r,ink,2)
+line(x,y+r,end,y+r,ink,2)
+dot(x,y,3,blue)
+line(x,y,x,y-r,blue,2)
+mark(143,y-r/2,"R",blue)
+mark(113,70,"πR²",blue)
+mark(364,70,"2πRL",aqua)
+arrow(143-push,y+20,143,y+20,gold,3)
+arrow(458+push,y+20,458,y+20,red,3)
+line(x,235,end,235,muted,1.5)
+line(x,228,x,242,muted,1.5)
+line(end,228,end,242,muted,1.5)
+mark(309,254,"L",ink)
+meter("端面净推力",3000*pi*radius*radius/1000000,3,"N",gold)
+meter("壁面应力",75*radius,1,"Pa",blue)

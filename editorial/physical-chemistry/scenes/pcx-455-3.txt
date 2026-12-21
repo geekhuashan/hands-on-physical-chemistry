@@ -1,0 +1,32 @@
+斜率没变，为什么多升一倍？
+拉开薄片
+下方灰虚线对准外电位ψ，金色竖箭头量出表面电势χ。片距从0.10纳米增到0.20纳米，蓝色斜段的斜率不变，升幅从0.113伏增到0.226伏。外电位ψ加上升幅χ，就得到右侧平台的内电位φ。
+===画面===
+const d=0.10+0.10*t
+const chi=(0.010/8.85e-12)*d*1e-9
+const start=155
+const end=start+1450*d
+const base=205
+const top=base-600*chi
+arrow(66,241,590,241,muted,2)
+arrow(66,241,66,33,muted,2)
+dash(66,base,558,base,muted,1,0.55)
+dash(66,top,end,top,muted,1,0.55)
+dash(start,base,start,241,muted,1,0.55)
+dash(end,top,end,241,muted,1,0.55)
+line(66,base,start,base,blue,4)
+line(start,base,end,top,blue,4)
+line(end,top,558,top,blue,4)
+dot(start,base,4,blue)
+dot(end,top,5,gold)
+line(start,228,end,228,gold,2)
+line(start,223,start,233,gold,2)
+line(end,223,end,233,gold,2)
+arrow(544,base,544,top+5,gold,3)
+mark(44,42,"V",ink)
+mark(604,241,"x",ink)
+mark(44,base,"ψ",ink)
+mark((start+end)/2,265,"d",ink)
+mark(573,(base+top)/2,"χ",ink)
+meter("片间距",d,2,"nm",gold)
+meter("表面电势",chi,3,"V",blue)

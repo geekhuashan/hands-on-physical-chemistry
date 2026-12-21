@@ -1,0 +1,31 @@
+为什么还要除以1加x？
+升高分压
+把青色空位的总面积当作一，左上金片的面积就是已占与空位之比x，整块面积是1＋x。覆盖率θ是金片占整块的比例。一帕时，x为0.01，金片占0.01除以1.01，约为百分之零点九九。
+===画面===
+const p = 1+3*t
+const x = sqrt(0.0001*p)
+const theta = x/(1+x)
+const left = 95
+const top = 47
+const w = 438
+const h = 19
+const total = w*(1+x)
+const fill = 10*w*x
+box(left,top,total,10*h,aqua,0.23)
+box(left,top,fill,h,gold,0.86)
+for(let i=0;i<9;i++){
+const y = top+(i+1)*h
+line(left,y,left+total,y,muted,1,0.45)
+}
+frame(left,top,total,10*h,ink,1.5)
+line(left+fill,top,left+fill,top+h,gold,2)
+line(left+fill/2,top,left+fill/2,top-10,gold,2)
+mark(left+fill/2,24,"x",ink)
+line(left+total,132,559,132,aqua,2)
+mark(580,132,"1",aqua)
+line(left,251,left+total,251,muted,2)
+line(left,245,left,257,muted,2)
+line(left+total,245,left+total,257,muted,2)
+mark(left+total/2,276,"1+x",ink)
+meter("分压",p,2,"Pa",blue)
+meter("覆盖率",theta,5,"1",gold)

@@ -1,0 +1,69 @@
+---
+title: "一颗玻璃泡怎么尝出酸味？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-441"
+summary: "果汁酸不酸，可以用一颗薄玻璃泡给出读数。玻璃泡没有像试纸一样变色，溶液中的氢离子怎样把信息传到仪表两端？"
+tags: ["生活里的物理化学"]
+---
+
+两杯缓冲液一样清，同一颗玻璃泡冲净后轮流浸入。温度都是 25 摄氏度，pH 从 4.00 换到 3.00，电压竟高了约 59.2 毫伏。泡里封着的蓝色内液纹丝未动。
+
+如果起点照旧，只把第二杯换成 pH 3.50，电压会升多少？把滑杆停在半格，看看电压的升幅会不会也减半。
+
+<Experiment name="pcx-441" revision="2dccb537c7c8f27b" />
+
+拖动「逐渐调酸」滑杆，只改泡外液的 pH。青绿细弧把极薄的湿面放大给你看。模型让外液的 pH 连续下降，并让膜始终处于平衡。切换终点 3.00 和 3.50，沿虚线从琥珀点向下读 pH，向左读电压比起点高多少。两次走的是同一条斜线，半格恰好对应一半升幅。
+
+## 封住的泡，靠哪里接触酸
+
+玻璃泡内外都挨着水，两面各有一层水化层。湿面上有能和溶液交换离子的位点，对氢离子尤其敏感。外液一换，外侧位点的交换平衡就变了，表面电势跟着挪动。氢离子在外侧湿面就能起作用，无须穿过整片玻璃。
+
+同样每升有多少氢离子，换一杯含有其他溶质的液体，有效水平就可能变。离子间的相互作用要算进去，于是用无量纲的活度$a_H$表示氢离子参与平衡的有效水平。温度和内液固定、膜已平衡且主要响应氢离子时，要知道外液能把膜电势推多远，就得把平衡中的能量折成电压。
+
+$$
+\varphi_m=C+\frac{RT}{F}\ln a_H
+$$
+
+<StepFigure name="pcx-441-1" revision="2947da5d27f56a19" />
+
+离子平衡里，每摩尔的活度项是$RT\ln a_H$。用每摩尔氢离子的电荷$F$去除，就从焦耳每摩尔变成焦耳每库仑，也就是伏。$R$是气体常数，单位为焦耳每摩尔每开尔文，$T$用开尔文，$F$用库仑每摩尔。膜电势$\varphi_m$和收进固定内液等贡献的$C$都用伏。按这里的取向，外液活度越高，膜电势越高。
+
+## 半格酸，为什么正好半格电压
+
+活度每乘十，自然对数$\ln a_H$就多一个$\ln 10$。要把这种等倍变化标成等距刻度，可以用以十为底的$\lg$数跨了几个十倍，再用负号让酸性增强时刻度向下走。
+
+$$
+\mathrm{pH}=-\lg a_H,\qquad \ln a_H=-(\ln 10)\,\mathrm{pH}
+$$
+
+<StepFigure name="pcx-441-2" revision="2cd97e9c5095b17c" />
+
+pH 无量纲，活度乘十，pH 就减一。换成自然对数时，每一格要乘$\ln 10$，负号照留。把这个关系代进膜电势，再把固定的内电极和参比贡献并入常数$C'$，就能算仪表输入。这里假定参比和液接电势稳定。
+
+$$
+E=C'-\frac{RT\ln 10}{F}\,\mathrm{pH}
+$$
+
+<StepFigure name="pcx-441-3" revision="c2a1c8bc5035c204" />
+
+$E$和$C'$都用伏，$2.303$近似等于$\ln 10$。沿斜线向低 pH 移一格，负斜率乘上负的一格，电压增量为正。这里取指示电极减参比电极，两端对调，升幅就会读成降幅。酸碱度计用缓冲液校准所得的关系，把电压换成 pH。
+
+<figure className="pc-model not-prose"><fieldset><legend>样液与参照相差几个 pH 单位</legend><div className="pc-choices"><label><input name="pc-9-8" className="pc-choice-0" type="radio" value="0" defaultChecked />1</label><label><input name="pc-9-8" className="pc-choice-1" type="radio" value="1" />2</label><label><input name="pc-9-8" className="pc-choice-2" type="radio" value="2" />3</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">理想响应的电压差大小 <strong>59.16 mV</strong></span><span className="pc-now pc-now-1">理想响应的电压差大小 <strong>118.32 mV</strong></span><span className="pc-now pc-now-2">理想响应的电压差大小 <strong>177.48 mV</strong></span></div><div className="pc-row pc-row-0"><span>1</span><span><b style={{width:"33.333%"}} /></span><span>59.16 mV</span></div><div className="pc-row pc-row-1"><span>2</span><span><b style={{width:"66.667%"}} /></span><span>118.32 mV</span></div><div className="pc-row pc-row-2"><span>3</span><span><b style={{width:"100.000%"}} /></span><span>177.48 mV</span></div><figcaption>25 ℃ 时按理想的一价离子响应计算。这里只比较大小，符号还要按电极接线方向确定。</figcaption></figure>
+
+## 等数字站稳，再看杯里有什么
+
+在 25 摄氏度，把 298.15 开尔文、$R=8.314$和$F=96485$按前述单位代入，每格的电压变化量是$2.303\times8.314\times298.15/96485$伏，约 0.0592 伏，也就是 59.2 毫伏。pH 从 4.00 到 3.00，活度从$10^{-4}$增到$10^{-3}$，电压就升这么多。只换成 3.50，活度约为起点的 3.16 倍，电压升约 29.6 毫伏。
+
+用校准过的同一支探头测两杯同温缓冲液，换杯前冲洗，入杯后等读数稳定。换成果肉橙汁，若刚从冰箱倒出，探头要先和果汁达到温度平衡，每格对应的电压会随温度变。黏稠果汁和泡壁残留都可能拖慢响应，果肉也可能堵住参比液接处，使电压多变一截。
+
+冲洗时，橙色果肉顺着水滑走，泡内那点蓝色还在原处。把同一颗泡放回那杯 pH 4.00 的清液，等电压走回起点。
+
+<small>生活里的物理化学　·　441　·　[知识树 · 玻璃电极测酸碱度](/topics/physical-chemistry#s-9.7)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§9.7「电动势测定的应用」，第 83–101 页</summary>
+
+教材先以无液接电池和式（9.26）求盐酸 γ<sub>±</sub>，再由两种银电极标准电势推氯化银活度积。玻璃膜的氢离子响应引出 pH 测定，式（9.33）、（9.34）依次给出活度定义和标准缓冲液建立的操作定义。随后按有无电子及氢离子交换推导电势–pH 图的水平、竖直和斜线边界，再讨论细胞膜平衡电势与主动输运。末段以离子选择性电极和二氧化碳气敏电极说明化学选择性如何转成可测电信号。
+
+</details>

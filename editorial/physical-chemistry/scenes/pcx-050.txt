@@ -1,0 +1,78 @@
+同一支气筒压下去，要做多少功？
+外压150千帕
+外压200千帕
+活塞内移|看金色活塞沿筒壁向左移动，位移沿向外坐标计为负，气体体积变化等于活塞面积乘该位移。|\Delta V=A\Delta x
+累加窄条|右图的金点随体积向左走，每扫过一条窄带，就按外压乘体积减量计入功。|W=-\int_{V_1}^{V_2}p_e\,dV
+读出总功|到达终点时，用蓝色矩形的高度乘宽度，外压越高且压得越深，输入功就越多。|W=p_e(V_1-V_2)
+假设轻活塞无摩擦，气体最终恢复初温，示意从三十毫升压到二十毫升时，一百五十千帕外压输入一点五焦耳。
+玩具气筒
+外压与体积
+向内推活塞
+===画面===
+const u=ease(t,0,0.94), pressure=k===0?150:200, finalVolume=3000/pressure;
+const volume=lerp(30,finalVolume,u), loss=30-volume, work=pressure*loss/1000;
+const piston=54+4.4*volume, startPiston=186, endPiston=54+4.4*finalVolume;
+const origin=376, baseline=246, scale=7.25, currentX=origin+scale*volume, initialX=origin+scale*30, endX=origin+scale*finalVolume;
+const loadY=baseline-0.88*pressure, initialY=baseline-88;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(50,104,164,92,blue,0.09,8);
+box(54,110,piston-54,80,blue,0.27,4);
+box(54,117,piston-54,15,aqua,0.10,4);
+for(let i=0;i<20;i++){
+const col=i%5, row=floor(i/5), fraction=(col+0.52+0.16*sin(i*2.1+u*4))/5;
+const px=54+(piston-54)*fraction, py=121+row*19+3*sin(i*2.4+u*7);
+dot(px,py,2.6,aqua,0.85);
+}
+box(piston+4,145,269-piston,10,muted,0.85,4);
+line(piston+7,147,267,147,ink,1,0.4);
+box(267,120,12,60,muted,1,5);
+line(270,127,270,173,ink,1,0.55);
+line(54,101,216,101,ink,3,0.85);
+line(54,199,216,199,ink,3,0.85);
+box(45,98,10,104,muted,1,4);
+frame(30,139,16,22,muted,2,4);
+box(32,142,13,16,blue,0.25,2);
+line(35,143,35,157,ink,1,0.45);
+dash(startPiston,108,startPiston,192,ink,1,0.45);
+box(piston-4,106,8,88,gold,1,3);
+line(piston-2,114,piston-2,186,ink,1,0.65);
+arrow(piston+26+0.23*pressure,78,piston+13,78,gold,3);
+line(54,224,214,224,muted,1,0.65);
+for(let i=0;i<8;i++){
+const tick=54+22*i;
+line(tick,224,tick,224+(i%2===0?9:5),muted,1,0.8);
+}
+dash(endPiston,202,endPiston,241,aqua,1,0.65);
+line(piston,218,piston,239,gold,2);
+dot(piston,224,3,gold);
+if(loss>0.1){
+arrow(startPiston,255,piston,255,gold,2,0.82);
+}
+for(let i=1;i<5;i++){
+const gy=baseline-44*i;
+line(origin,gy,601,gy,faint,1,0.5);
+}
+for(let i=1;i<7;i++){
+const gx=origin+5*scale*i;
+line(gx,55,gx,baseline,faint,1,0.45);
+}
+arrow(origin,baseline,607,baseline,muted,2);
+arrow(origin,baseline,origin,44,muted,2);
+mark(607,265,"V",ink);
+mark(369,34,"pₑ",ink);
+dash(endX,loadY,endX,baseline,aqua,1,0.65);
+dash(endX,loadY,initialX,loadY,blue,2,0.65);
+dash(initialX,baseline,initialX,loadY,muted,1,0.6);
+ring(initialX,initialY,4,ink,1.5,0.8);
+ring(endX,loadY,5,aqua,1.5,0.8);
+if(loss>0){
+box(currentX,loadY,initialX-currentX,baseline-loadY,blue,0.36);
+box(currentX,loadY,min(7,initialX-currentX),baseline-loadY,gold,0.32);
+line(currentX,loadY,initialX,loadY,gold,2.5);
+}
+dash(currentX,loadY,currentX,baseline,gold,1.5,0.85);
+dash(origin,loadY,currentX,loadY,muted,1,0.6);
+dot(currentX,loadY,4.5,gold);
+meter("筒内体积",volume,1,"mL",blue);
+meter("输入功",work,2,"J",blue);

@@ -1,0 +1,37 @@
+翻一枚怎么多走一个J？
+翻转第二枚
+两枚硬币的耦合常数取7赫兹，以组中心为零点。上排红箭头始终表示左枚贡献−3.5赫兹。右枚翻面时，下排箭头由向左改为向右，贡献从−3.5变为＋3.5赫兹，金点随即从−7跳到0。
+===画面===
+const flipped=t<0.5?0:1;
+const shift=7*(flipped-1);
+const face=abs(cos(pi*t));
+const thin=max(0.08,face);
+const end=320+20*shift;
+line(65,244,575,244,muted,2);
+arrow(555,244,575,244,muted,2);
+arrow(320,244,320,48,muted,2);
+dash(180,220,180,253,faint,1);
+dash(250,115,250,253,faint,1);
+dash(320,52,320,253,muted,1);
+dash(390,115,390,253,faint,1);
+mark(596,244,"Δν",ink);
+mark(320,25,"Σ",ink);
+mark(180,273,"−J",ink);
+mark(320,273,"0",ink);
+mark(390,273,"J/2",ink);
+oval(120,69,24,21,gold);
+ring(120,69,19,ink,1);
+arrow(120,57,120,81,ink,3);
+oval(480,69,24*thin,21,gold);
+arrow(480,flipped?81:57,480,flipped?57:81,ink,3,face);
+arrow(320,125,250,125,red,4);
+if(flipped==0){
+arrow(250,166,180,166,red,4);
+} else {
+arrow(250,166,320,166,blue,4);
+}
+dash(250,125,250,166,muted,1);
+dash(end,166,end,244,gold,2);
+dot(end,244,7,gold);
+meter("朝上枚数",flipped,0,"枚",blue);
+meter("相对频移",shift,1,"赫兹",gold);

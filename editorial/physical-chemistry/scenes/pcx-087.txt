@@ -1,0 +1,80 @@
+硬币升温后，高能态多占几分？
+降到300 K
+升到330 K
+拨动温度|铜色硬币始终放在热浴里，沿滑条调温，让它在每个温度下都达到平衡。|\beta=1/(k_BT)
+两格分重|下方青绿与紫色条带合起来占满一格，紫带越长，固定的高能态在平均值里占份越多。|p_i=e^{-\beta E_i}/Z
+斜率读能|右图琥珀点沿曲线移动，取短切线斜率的负值再乘能隙，就得到右侧读数里的平均能量。|U=-\Delta E\,\partial_{\beta\Delta E}\ln Z
+假设硬币只有两个能态，热浴中体积和粒子数固定。降到300 K时，高能态约占三分之一，平均能量约为0.957仄焦。
+热浴里的硬币
+配分曲线
+缓缓调温
+===画面===
+const u = ease(t,0,0.92), targetT = k === 0 ? 300 : 330, bathT = lerp(315,targetT,u), gap = 2.87e-21, boltz = 1.38e-23;
+const b = gap/(boltz*bathT), b0 = gap/(boltz*315), weight = exp(-b), prob = weight/(1+weight), p0 = exp(-b0)/(1+exp(-b0)), avg = gap*prob*1e21;
+const bMin = 0.59, bMax = 0.74, sx = 205/(bMax-bMin), sy = 2900, zMin = 0.385;
+const px = 393+(b-bMin)*sx, py = 237-(log(1+weight)-zMin)*sy, xStart = 393+(b0-bMin)*sx, yStart = 237-(log(1+exp(-b0))-zMin)*sy;
+const split = 53+208*(1-prob), split0 = 53+208*(1-p0), heat = k === 0 ? blue : red, halo = u*0.26;
+box(0,0,640,300,faint);
+box(24,22,268,256,faint,0.12,19);
+box(348,22,270,256,faint,0.12,19);
+frame(24,22,268,256,faint,1,0.7,19);
+frame(348,22,270,256,faint,1,0.7,19);
+box(44,43,228,127,blue,0.09,17);
+box(44,43,228,127,heat,halo,17);
+frame(44,43,228,127,muted,1.5,0.75,17);
+for(let i=0;i<6;i++){
+const yy = 62+i*17;
+line(54,yy,62,yy,muted,1.3,0.65);
+line(254,yy,262,yy,muted,1.3,0.65);
+}
+oval(158,133,62,13,faint,0.65);
+oval(158,107,57,26,"#995b39");
+box(101,99,114,9,"#995b39");
+for(let i=0;i<13;i++){
+const dx = (i-6)*8, yy = 99+23*sqrt(1-pow(dx/57,2));
+line(158+dx,yy,158+dx,yy+7,"#e7a66a",1.4,0.8);
+}
+oval(158,99,57,25,"#dfaa70");
+oval(158,99,49,20,"#a86442");
+oval(158,99,46,18,"#cd925f");
+oval(158,99,21,10,"#eebc83");
+line(150,103,158,93,"#9b5d40",2);
+line(158,93,166,103,"#9b5d40",2);
+const head = k === 0 ? 13 : -13;
+arrow(83+head,107,83-head,107,heat,2.3,u);
+arrow(233-head,107,233+head,107,heat,2.3,u);
+box(53,195,208,25,faint,0.45,6);
+box(53,195,split-53,25,aqua,0.84,5);
+box(split,195,261-split,25,violet,0.88,5);
+dash(split0,189,split0,225,ink,1,0.52);
+line(split,194,split,221,gold,2);
+line(53,251,261,251,muted,1.5,0.65);
+dot(53,251,4,aqua);
+dot(261,251,4,violet);
+dash(53+208*p0,241,53+208*p0,261,ink,1,0.45);
+dot(53+208*prob,251,5,gold);
+for(let i=0;i<5;i++){
+const xx = 393+i*51.25, yy = 237-i*45;
+line(xx,44,xx,237,faint,1,0.55);
+line(393,yy,598,yy,faint,1,0.55);
+}
+arrow(393,237,603,237,muted,1.4);
+arrow(393,237,393,43,muted,1.4);
+mark(598,254,"βΔE",ink);
+mark(373,53,"lnZ",ink);
+for(let i=0;i<48;i++){
+const a = lerp(bMin,bMax,i/48), c = lerp(bMin,bMax,(i+1)/48);
+const d = lerp(b0,b,i/48), f = lerp(b0,b,(i+1)/48);
+line(393+(a-bMin)*sx,237-(log(1+exp(-a))-zMin)*sy,393+(c-bMin)*sx,237-(log(1+exp(-c))-zMin)*sy,blue,2,0.7);
+line(393+(d-bMin)*sx,237-(log(1+exp(-d))-zMin)*sy,393+(f-bMin)*sx,237-(log(1+exp(-f))-zMin)*sy,aqua,3);
+}
+dash(px,py,px,237,gold,1.1,0.55);
+dash(393,py,px,py,gold,1.1,0.55);
+ring(xStart,yStart,7,ink,1.3,0.65);
+const dxT = 24, dyT = sy*prob*dxT/sx, show = ease(t,0.48,0.74);
+line(px-dxT,py-dyT,px+dxT,py+dyT,gold,2.5,show);
+dash(px,py,px+dxT,py,gold,1,show*0.65);
+dash(px+dxT,py,px+dxT,py+dyT,gold,1,show*0.65);
+dot(px,py,4.5,gold);
+meter("热浴温度",bathT,1,"K",blue);
+meter("平均能量",avg,3,"zJ",gold);

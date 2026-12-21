@@ -1,0 +1,35 @@
+垫子变厚，内部温差为何变大？
+换厚硅胶垫
+两端温差固定，金色接触层加宽示意。蓝垫上下两排圆点标出测量垫内温差的两个表面。垫厚从两毫米增至四毫米，垫内温差从六开尔文增至八开尔文，每毫米的温降却从三开尔文减至两开尔文，向下的热通量也随之减小。
+===画面===
+const L=0.002+0.002*t
+const q=12/(L/0.20+0.010)
+const dT=q*L/0.20
+const h=50+50*t
+const top=150-h/2
+const bot=150+h/2
+const len=68*q/600
+box(105,top-31,371,20,muted,0.72,4)
+box(105,bot+11,371,20,muted,0.72,4)
+box(119,top-11,343,11,gold,0.36)
+box(119,bot,343,11,gold,0.36)
+box(119,top,343,h,blue,0.23)
+frame(119,top,343,h,blue,2)
+for(let i=0;i<8;i++){
+const x=140+43*i
+line(x,top-24,x-8,top-16,ink,1,0.28)
+line(x,bot+16,x-8,bot+24,ink,1,0.28)
+dot(x,top,2.5,red)
+dot(x,bot,2.5,violet)
+}
+for(let i=0;i<3;i++){
+const x=197+90*i
+arrow(x,150-len/2,x,150+len/2,aqua,3)
+}
+mark(335,150,"q",ink)
+dash(463,top,525,top,muted,1)
+dash(463,bot,525,bot,muted,1)
+line(514,top,514,bot,blue,2)
+mark(538,150,"L",blue)
+meter("垫厚",L*1000,1,"mm",blue)
+meter("垫内温差",dT,1,"K",blue)

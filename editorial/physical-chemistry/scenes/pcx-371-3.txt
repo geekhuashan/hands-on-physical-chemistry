@@ -1,0 +1,30 @@
+总阻抗到底比水阻多多少？
+调快换向
+沿灰弧把青斜边转到蓝边所在的直线上，红段就露出了多算的电阻。ωRC是蓝边除以金边，频率升到1000赫兹时，蓝边已有金边的6倍多，红段从约880欧缩到约13欧，|Z|就贴近R了。
+===画面===
+const f=100+900*t
+const r=1000
+const c=0.000001
+const w=2*pi*f
+const q=1/(w*c)
+const z=hypot(r,q)
+const s=0.135
+const x=182
+const y=56
+const bx=x+s*r
+const ex=x+s*z
+const by=y+s*q
+const angle=atan2(q,r)
+dash(x,y,ex+28,y,muted,1,0.48)
+dash(bx,by,ex,by,muted,1,0.38)
+arc(x,y,s*z,0,angle,muted,1.5,0.75)
+line(x,y,bx,y,blue,4)
+line(bx,y,bx,by,gold,4)
+line(x,y,bx,by,aqua,3)
+line(bx,y,ex,y,red,5)
+dot(bx,by,3,aqua)
+line(ex,y-6,ex,y+6,red,1.5)
+mark((x+bx)/2,32,"R",blue)
+mark((x+bx)/2-29,(y+by)/2+30,"|Z|",aqua)
+meter("横竖边比",w*r*c,2,"",blue)
+meter("多算电阻",z-r,0,"Ω",red)

@@ -1,0 +1,34 @@
+每千克水怎么换成每升？
+增大取样量
+示意中，蓝色液面圈出体积 V，取 1 升时，其中水的质量 m_A 约为 0.997 千克。用 b_B 算出这 0.997 千克水里有多少摩尔糖，再除以 1 升，千克就约掉了，得到 c_B。
+===画面===
+const volume=0.5+0.5*t
+const mass=0.997*volume
+const surface=244-158*volume
+box(132,surface,323,244-surface,blue,0.18,0)
+oval(293.5,surface,161.5,7,blue,0.23)
+line(132,surface,455,surface,blue,2)
+for(let i=0;i<36;i++){
+const row=floor(i/9)
+const column=i-9*row
+const px=150+35*column+7*sin(i*2.7)
+const py=227-39*row+5*cos(i*1.7)
+if(py>surface+11){
+dot(px,py,3.5,violet,0.76)
+}
+}
+line(130,55,130,244,ink,2)
+line(130,244,457,244,ink,2)
+line(457,244,457,55,ink,2)
+line(138,62,138,236,muted,1,0.4)
+line(108,252,477,252,muted,2)
+dash(457,surface,499,surface,muted,1)
+line(495,surface,495,244,blue,2)
+line(487,surface,503,surface,blue,2)
+line(487,244,503,244,blue,2)
+mark(531,(surface+244)/2,"V",blue)
+line(96,211,153,211,violet,1)
+mark(72,211,"n_B",violet)
+mark(295,263,"m_A",ink)
+meter("糖水体积",volume,2,"L",blue)
+meter("水的质量",mass,3,"kg",aqua)

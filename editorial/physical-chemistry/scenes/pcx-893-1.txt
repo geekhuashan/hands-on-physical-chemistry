@@ -1,0 +1,46 @@
+十四个位置怎么只算四个？
+逐处登记份额
+示意图中，琥珀色圆环随登记位置移动，蓝色表示已经登记的位置。角上的一球由八格共用，每处给N加八分之一，八角合起来加一。接着登记面心，每处加二分之一，六个面心再加三，所以N最后等于四。
+===画面===
+const n=1+min(13,floor(14*t))
+const total=min(n,8)/8+max(0,n-8)/2
+const left=105
+const top=86
+const w=268
+const h=144
+const dx=130
+const dy=35
+line(left+dx,top-dy,left+w+dx,top-dy,muted,2)
+line(left+w+dx,top-dy,left+w+dx,top+h-dy,muted,2)
+line(left,top,left+dx,top-dy,ink,2)
+line(left+w,top,left+w+dx,top-dy,ink,2)
+line(left+w,top+h,left+w+dx,top+h-dy,ink,2)
+dash(left,top+h,left+dx,top+h-dy,muted,2)
+dash(left+dx,top-dy,left+dx,top+h-dy,muted,2)
+dash(left+dx,top+h-dy,left+w+dx,top+h-dy,muted,2)
+frame(left,top,w,h,ink,2)
+arrow(left,top,left,35,muted,2)
+arrow(left+w,top+h,548,top+h,muted,2)
+mark(82,35,"y",muted)
+mark(573,230,"x",muted)
+for(let i=0;i<8;i++){
+const d=floor(i/4)
+const x=left+w*(i-2*floor(i/2))+dx*d
+const y=top+h*(floor(i/2)-2*d)-dy*d
+dot(x,y,10,i==n-1?gold:i<n?blue:faint)
+if(i==n-1){
+ring(x,y,17,gold,2)
+}
+}
+for(let i=0;i<6;i++){
+const x=i<2?left+w/2+dx*i:i<4?left+dx/2+w*(i-2):left+(w+dx)/2
+const y=i<2?top+h/2-dy*i:i<4?top+(h-dy)/2:top-dy/2+h*(i-4)
+ring(x,y,10,i+8==n-1?gold:i+8<n?blue:muted,2)
+dot(x,y,5,i+8==n-1?gold:i+8<n?blue:faint)
+if(i+8==n-1){
+ring(x,y,17,gold,2)
+}
+}
+mark(552,127,"N",blue)
+meter("已记位置",n,0,"处",gold)
+meter("阵点数",total,3,"",blue)

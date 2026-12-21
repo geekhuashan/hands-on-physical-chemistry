@@ -1,0 +1,36 @@
+斜着飞，朝袋壁还剩多少速度？
+转动飞行方向
+金箭头表示速率恒为每秒572米的速度，蓝箭头表示朝壁投影。夹角为π/3时，投影减半，等于每秒286米。夹角超过直角后，红箭头表示背离袋壁的投影，朝壁分量记为零。
+===画面===
+const theta=2*pi*t/3
+const dx=145*cos(theta)
+const dy=145*sin(theta)
+const vz=572*cos(theta)
+const x=245
+const y=109
+const wall=502
+box(wall,46,14,213,aqua,0.22,5)
+line(wall,46,wall,259,aqua,3)
+for(let i=0;i<10;i++){
+line(505,53+21*i,513,61+21*i,aqua,1,0.6)
+}
+arrow(134,y,474,y,muted,1.5)
+dash(x+dx,y-31,x+dx,y+dy,muted,1,0.6)
+dash(x,y-31,x,y,muted,1,0.6)
+if(dx>1){
+arrow(x,y-31,x+dx,y-31,blue,4)
+}else{
+if(dx<(-1)){
+arrow(x,y-31,x+dx,y-31,red,4)
+}else{
+dot(x,y-31,3,blue)
+}
+}
+arc(x,y,39,0,theta,gold,2)
+arrow(x,y,x+dx,y+dy,gold,4)
+dot(x,y,5,ink)
+mark(466,87,"z",ink)
+mark(x+63*cos(theta+0.43),y+63*sin(theta+0.43),"θ",gold)
+mark(x+dx+19,y+dy+17,"v",gold)
+meter("垂直分量",vz,0,"米/秒",gold)
+meter("朝壁分量",max(vz,0),0,"米/秒",blue)

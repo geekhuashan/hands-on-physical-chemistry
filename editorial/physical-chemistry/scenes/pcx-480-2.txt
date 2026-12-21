@@ -1,0 +1,33 @@
+镀得更久，铜为何还是三分之二？
+延长通电
+示意中，蓝色两排是铜，青绿一排是锌，每排同样宽，每格代表等量原子。从6秒拖到18秒，三排一起长到三倍。式子的分子数蓝格，分母数全部格，增长倍数相除后约掉，所以xₐ一直约为66.7%。
+===画面===
+const seconds = lerp(6,18,t)
+const copper = 0.20 * seconds * 1000000 / (2 * 96485)
+const zinc = 0.10 * seconds * 1000000 / (2 * 96485)
+const x = 105
+const pitch = 25
+const count = seconds
+const edge = x + pitch*count
+box(64,75,41,150,muted,0.23,7)
+frame(64,75,41,150,muted,2,1,7)
+line(75,88,75,212,muted,2,0.5)
+line(84,88,84,212,muted,2,0.5)
+line(93,88,93,212,muted,2,0.5)
+for(let i=0;i<18;i++){
+const fill = min(1,max(0,count-i))
+const left = x + i*pitch
+if(fill>0){
+box(left,75,pitch*fill,50,blue,0.84)
+box(left,125,pitch*fill,50,blue,0.84)
+box(left,175,pitch*fill,50,aqua,0.88)
+line(left,75,left,225,ink,1,0.26)
+}
+}
+line(x,125,edge,125,ink,1,0.32)
+line(x,175,edge,175,ink,2,0.56)
+line(edge,75,edge,225,gold,3)
+mark(131,51,"A",blue)
+mark(131,251,"B",aqua)
+meter("铜沉积量",copper,2,"μmol",blue)
+meter("铜原子份额",100*copper/(copper+zinc),1,"%",blue)

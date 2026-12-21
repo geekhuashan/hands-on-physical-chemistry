@@ -1,0 +1,35 @@
+整批放大十倍，水还占六成吗？
+放大整批
+蓝格装水，右侧两格依次装糖和盐。每格面积表示该配料的质量，整盘面积表示总质量M。总质量从100克增到1000克，水从60克增到600克，两者都乘以十，所以蓝格仍占整盘的六成。
+===画面===
+const M=100+900*t
+const s=sqrt(M/100)
+const w=170*s
+const h=44*s
+const x=320-w/2
+const y=148-h/2
+const b=x+0.6*w
+const c=x+0.9*w
+box(x,y,0.6*w,h,blue,0.21)
+box(b,y,0.3*w,h,gold,0.23)
+box(c,y,0.1*w,h,violet,0.19)
+frame(x,y,w,h,ink,2)
+line(b,y,b,y+h,ink,2)
+line(c,y,c,y+h,ink,2)
+for(let i=0;i<12;i++){
+const f=(i+0.5)/12
+const q=i*0.618-floor(i*0.618)
+line(x+(0.09+0.38*f)*w,y+(0.2+0.6*q)*h,x+(0.16+0.38*f)*w,y+(0.2+0.6*q)*h,blue,1.5,0.7)
+dot(b+(0.035+0.23*f)*w,y+(0.18+0.64*q)*h,1.8,gold)
+box(c+(0.018+0.056*f)*w,y+(0.18+0.64*q)*h,2.2,2.2,violet,0.8)
+}
+mark(x+0.3*w,y-18,"m₁",blue)
+mark(b+0.10*w,y-18,"m₂",ink)
+mark(c+0.10*w,y-18,"m₃",violet)
+line(c+0.05*w,y,c+0.10*w,y-7,violet,1)
+line(x,y+h+16,x+w,y+h+16,ink,1.5)
+line(x,y+h+10,x,y+h+22,ink,1.5)
+line(x+w,y+h+10,x+w,y+h+22,ink,1.5)
+mark(320,y+h+42,"M",ink)
+meter("总质量",M,0,"克",blue)
+meter("水的份额",60,0,"%",blue)

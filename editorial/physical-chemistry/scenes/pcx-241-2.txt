@@ -1,0 +1,31 @@
+除以总质量，图上怎么算？
+移动份额分界
+上方长框代表整杯质量 m，下方色块的宽度是两份原液各占整杯的份额示意。加五十克时，紫块占三分之一。加到一百克，紫块占一半，青块也只占一半，所以各自的配方要用各自的份额来乘。
+===画面===
+const added = 50 + 50 * t
+const total = 100 + added
+const fraction = added / total
+const left = 66
+const right = 574
+const boundary = right - (right-left) * fraction
+line(left,72,right,72,muted,2)
+line(left,64,left,80,muted,2)
+line(right,64,right,80,muted,2)
+mark(320,43,"m",ink)
+dash(left,83,left,121,muted,1)
+dash(right,83,right,121,muted,1)
+box(left,122,boundary-left,73,aqua,0.34)
+box(boundary,122,right-boundary,73,violet,0.29)
+frame(left,122,right-left,73,ink,2,1,3)
+line(boundary,116,boundary,201,ink,2)
+mark((left+boundary)/2,158,"P",ink)
+mark((boundary+right)/2,158,"Q",ink)
+line(left,224,boundary,224,aqua,3)
+line(boundary,224,right,224,violet,3)
+line(left,217,left,231,aqua,2)
+line(boundary,216,boundary,232,ink,2)
+line(right,217,right,231,violet,2)
+mark((left+boundary)/2,252,"1−t",ink)
+mark((boundary+right)/2,252,"t",violet)
+meter("糖水份额",1-fraction,3,"无量纲",aqua)
+meter("盐水份额",fraction,3,"无量纲",violet)

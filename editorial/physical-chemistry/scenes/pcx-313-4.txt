@@ -1,0 +1,35 @@
+两次峰顶怎么量出温度？
+缩小能量间隔
+蓝点和金点各表示对应能量下的最高熵。金点靠近蓝点，能量间隔从 510Δ 缩到约 5.5Δ。两点的熵差除以能量差就是金色割线的斜率，它逐渐逼近蓝色切线的斜率 1/T。
+===画面===
+const q=0.25+0.25*pow(0.01,t)
+const u=1320*(q+4*q*q)/(1+q+2*q*q)
+const s0=1320*log(1.375)-480*log(0.25)
+const s=1320*log(1+q+2*q*q)-u*log(q)
+const x0=147
+const y0=231-(s0-1000)*0.25
+const x=87+(u-400)*0.75
+const y=231-(s-1000)*0.25
+arrow(87,244,574,244,muted,2)
+arrow(87,244,87,37,muted,2)
+dash(x0,y0,x0,244,muted,1)
+dash(87,y0,x0,y0,muted,1)
+dash(x0,y0,x,y0,muted,1)
+dash(x,y,x,244,muted,1)
+for(let i=0;i<32;i++){
+const p=0.22+0.29*i/32
+const r=p+0.29/32
+const v=1320*(p+4*p*p)/(1+p+2*p*p)
+const w=1320*(r+4*r*r)/(1+r+2*r*r)
+const f=1320*log(1+p+2*p*p)-v*log(p)
+const g=1320*log(1+r+2*r*r)-w*log(r)
+line(87+(v-400)*0.75,231-(f-1000)*0.25,87+(w-400)*0.75,231-(g-1000)*0.25,ink,2)
+}
+line(112,y0+35*log(4)/3,485,y0-338*log(4)/3,blue,2)
+line(x0,y0,x,y,gold,3)
+ring(x0,y0,6,blue,2)
+dot(x,y,4,gold)
+mark(61,44,"S",ink)
+mark(583,265,"U",ink)
+meter("能量间隔",u-480,1,"Δ",blue)
+meter("割线斜率",(s-s0)/(u-480),3,"kB/Δ",gold)

@@ -1,0 +1,34 @@
+能量流停了水汽还往哪走？
+调到能量流零
+粒子上移示意水汽净扩散，向上取正。固定b为1，把a调到−1.25，蓝箭头对应的4a+5恰好为0。青绿箭头对应的5a+9还剩2.75，所以净扩散仍向上。两支箭头用同一长度尺度表示归一化流量。
+===画面===
+const a=-0.25-t
+const j1=4*a+5
+const j2=5*a+9
+const drift=55*(7.75*t-2.5*t*t)/5.25
+const base=211
+frame(86,54,468,191,muted,2,0.65,12)
+line(87,67,553,67,muted,2)
+line(87,232,553,232,muted,2)
+for(let i=0;i<29;i++){
+const x=94+16*i
+line(x,62,x+6,72,muted,1,0.7)
+line(x,227,x+6,237,muted,1,0.7)
+}
+for(let i=0;i<24;i++){
+const row=floor(i/6)
+const col=i-6*row
+const x=118+75*col+8*sin(3*i)
+const y=159+15*row-drift+5*cos(2*i)
+oval(x,y,4,2.8,aqua,0.44)
+}
+dot(242,base,5,blue)
+if(j1>0){
+arrow(242,base,242,base-16*j1,blue,5)
+}
+arrow(396,base,396,base-16*j2,aqua,5)
+dot(396,base,5,aqua)
+mark(242,270,"j₁",blue)
+mark(396,270,"j₂",aqua)
+meter("能量流",j1,2,"1",blue)
+meter("水汽流",j2,2,"1",aqua)

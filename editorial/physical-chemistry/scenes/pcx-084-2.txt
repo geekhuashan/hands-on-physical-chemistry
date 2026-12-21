@@ -1,0 +1,31 @@
+切得更细，红角为何变小？
+细分温宽
+蓝线的高度是热容差，每条用右端的高度乘小温宽。298到318开尔文先切两条，每条宽10开尔文。金边与蓝线之间的红角是多算的面积。切到每条宽1开尔文，条面积之和更接近积分。
+===画面===
+const n = 2+floor(18*t)
+const dt = 20/n
+const dx = 440/n
+arrow(66,229,576,229,muted,1.5)
+arrow(90,249,90,35,muted,1.5)
+dash(90,131,530,131,muted,1)
+dash(530,51,530,229,muted,1)
+for(let i=0;i<20;i++){
+if(i<n){
+const top = 229-10*(9.8+0.4*(i+1)*dt)
+box(90+i*dx,top,dx,229-top,aqua,0.33)
+for(let j=0;j<24;j++){
+const left = 90+(i+j/24)*dx
+const curve = 229-10*(9.8+0.4*(i+(j+0.5)/24)*dt)
+box(left,top,dx/24,curve-top,red,0.55)
+}
+line(90+i*dx,top,90+(i+1)*dx,top,gold,1.5)
+line(90+(i+1)*dx,top,90+(i+1)*dx,229,aqua,1)
+}
+}
+line(90,131,530,51,blue,3)
+mark(47,49,"ΔC",ink)
+mark(90,267,"T₁",ink)
+mark(530,255,"T₂",ink)
+mark(587,229,"T",ink)
+meter("每条温宽",dt,1,"K",blue)
+meter("多算面积",80/n,1,"J/mol",red)

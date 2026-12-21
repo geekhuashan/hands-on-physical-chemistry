@@ -1,0 +1,35 @@
+水越多，乙醇为何降更多？
+调高起点水份额
+色块的宽表示起点摩尔份额，高表示偏摩尔体积变化的大小。青块向上且高度固定。水的份额从一半增至四分之三时，红块宽度减半，向下的高度增至原来的三倍，两块带符号的面积始终相抵。
+===画面===
+const xw = 0.50 + 0.25*t
+const xe = 1 - xw
+const dw = 0.020
+const de = -xw*dw/xe
+const left = 91
+const right = 503
+const split = left + (right-left)*xw
+const y0 = 99
+const upper = y0 - 2200*dw
+const lower = y0 - 2200*de
+box(left,upper,split-left,y0-upper,aqua,0.35)
+box(split,y0,right-split,lower-y0,red,0.25)
+frame(left,upper,split-left,y0-upper,aqua,2)
+frame(split,y0,right-split,lower-y0,red,2)
+line(65,y0,526,y0,ink,2)
+dash(left,upper,split,upper,muted,1)
+dash(split,lower,539,lower,muted,1)
+dash(split,35,split,241,muted,1)
+arrow(73,y0,73,upper,aqua,3)
+arrow(543,y0,543,lower,red,3)
+line(left,241,split,241,aqua,2)
+line(split,241,right,241,violet,2)
+line(left,236,left,246,aqua,2)
+line(split,236,split,246,ink,2)
+line(right,236,right,246,violet,2)
+mark((left+split)/2,263,"x水",aqua)
+mark((split+right)/2,263,"x醇",violet)
+mark(44,73,"+",aqua)
+mark(571,(y0+lower)/2,"−",red)
+meter("水的份额",xw,2,"1",aqua)
+meter("醇斜率变化",de,3,"mL/mol",red)

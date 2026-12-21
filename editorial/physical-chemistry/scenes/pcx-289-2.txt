@@ -1,0 +1,31 @@
+两点靠拢，怎么找到切线？
+缩短取样间距
+蓝线是ΔᵣG°除以T后得到的曲线。示意中假设焓和熵恒定。把两个紫点的温差从20缩到2开尔文，沿金线往右一步所对应的上升量也缩小。把上升量除以温差，所得斜率就逼近灰虚线的切线斜率。
+===画面===
+const h=10-9*t
+const xl=328-20*h
+const xr=328+20*h
+const yc=141
+const yl=yc-24*(19000/288-19000/(288-h))
+const yr=yc-24*(19000/288-19000/(288+h))
+const s=19000/(288*288)
+arrow(81,248,602,248,muted,1.5)
+arrow(81,248,81,39,muted,1.5)
+mark(609,270,"T",muted)
+mark(43,42,"G/T",blue)
+dash(81,yc,328,yc,faint,1.5)
+dash(328,yc,328,248,faint,1.5)
+for(let i=0;i<48;i++){
+const a=276+0.5*i
+const b=a+0.5
+line(328+20*(a-288),yc-24*(19000/288-19000/a),328+20*(b-288),yc-24*(19000/288-19000/b),blue,3)
+}
+dash(104,yc+24*s*11.2,552,yc-24*s*11.2,muted,2)
+line(xl,yl,xr,yl,violet,1.5,0.65)
+line(xr,yl,xr,yr,violet,1.5,0.65)
+line(xl,yl,xr,yr,gold,3)
+dot(xl,yl,5,violet)
+dot(xr,yr,5,violet)
+dot(328,yc,3.5,ink)
+meter("两点温差",2*h,1,"K",blue)
+meter("连线斜率",19000/((288-h)*(288+h)),5,"J/(mol·K²)",blue)

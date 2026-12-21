@@ -1,0 +1,32 @@
+两股电流怎么抵消？
+调快落速
+按算例，落速从每秒 25 微米加到 50 微米，紫色颗粒带着负电下沉，上指的 jₛ 大小翻倍。青色正离子顺着 E 下漂，蓝色负离子逆着 E 上漂，两者都贡献向下的 κE。稳态下两支电流箭头等长反向，加起来为零。
+===画面===
+const speed=25+25*t
+const current=1e12*(-2e-16)*speed*1e-6
+const field=-current/0.002
+const length=80*abs(current)/1e-8
+const drift=28*field/5e-6
+const shift=18*(t+t*t/2)
+frame(132,51,376,193,muted,2,0.75,13)
+box(134,65,372,165,blue,0.06,8)
+line(151,68,489,68,muted,4)
+line(151,227,489,227,muted,4)
+arrow(94,149+length/2,94,149-length/2,violet,4)
+arrow(546,149-length/2,546,149+length/2,aqua,4)
+mark(60,149,"jₛ",violet)
+mark(583,149,"κE",aqua)
+oval(218,126+shift,18,11,violet,0.78)
+oval(193,170+shift/2,11,8,violet,0.66)
+arrow(249,116,249,116+drift,violet,2)
+arrow(302,122,302,122+drift,gold,3)
+mark(302,99,"E",gold)
+ring(375,119+shift/2,12,aqua,2)
+line(370,119+shift/2,380,119+shift/2,aqua,2)
+line(375,114+shift/2,375,124+shift/2,aqua,2)
+arrow(375,137+shift/2,375,137+shift/2+drift,aqua,2)
+ring(445,181-shift/2,12,blue,2)
+line(440,181-shift/2,450,181-shift/2,blue,2)
+arrow(445,163-shift/2,445,163-shift/2-drift,blue,2)
+meter("沉降电流",current*1e9,1,"nA/m²",violet)
+meter("导电电流",0.002*field*1e9,1,"nA/m²",aqua)

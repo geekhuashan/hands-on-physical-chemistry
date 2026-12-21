@@ -1,0 +1,34 @@
+化学势往下走，糖怎么往上跑？
+向上移截面
+蓝色截面向上移过1毫米，c从1020降到1000。按298 K、γ恒定的模型，右侧红箭头表示化学势沿z向上降低，所以dμ/dz为负。乘上式首的负号，左侧青箭头所示的j就朝上。
+===画面===
+const c = 1020-20*t
+const slope = 8.314*298*(-20000)/c
+const y = 220-145*t
+const s = 46*abs(slope)/abs(8.314*298*(-20000)/1020)
+line(126,42,126,219,muted,3)
+line(514,42,514,219,muted,3)
+arc(320,219,194,0,0,muted,2)
+line(126,219,148,244,muted,3)
+line(514,219,492,244,muted,3)
+line(148,244,492,244,muted,3)
+box(128,46,384,172,aqua,0.09)
+oval(320,46,192,13,aqua,0.18)
+for(let i=0;i<9;i++){
+const yy = 75+i*18
+line(514,yy,525,yy,muted,1)
+}
+oval(320,y,190,13,blue,0.24)
+line(132,y,508,y,blue,2)
+dot(320,y,5,gold)
+mark(547,y,"c",blue)
+arrow(249,y+24,249,y-47,aqua,5)
+mark(218,y-26,"j",aqua)
+arrow(393,y-s/2,393,y+s/2,red,4)
+mark(424,y,"μ",red)
+arrow(82,223,82,53,muted,2)
+mark(82,36,"z",muted)
+dash(97,75,125,75,faint,2)
+dash(97,220,125,220,faint,2)
+meter("截面浓度",c,0,"mol/m³",blue)
+meter("化学势坡",slope/1000,1,"kJ/(mol·m)",red)

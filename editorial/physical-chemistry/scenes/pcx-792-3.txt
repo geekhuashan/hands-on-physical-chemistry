@@ -1,0 +1,33 @@
+括号里两项额外耗料从哪来？
+向外加厚
+灰色虚线标出芯半径处的球表面积。加厚时，青色楔形和金色弯角随半径范围一起增大。两块面积分别除以蓝色底块面积，得到δ／R和δ²／3R²，加上底块对应的１就是完整的修正系数。
+===画面===
+const R = 100
+const d = 10+20*t
+const x = 105
+const end = x+14*d
+const b = 240
+const y = 170
+for(let i=0;i<84;i++){
+const u = d*i/84
+const v = d*(i+1)/84
+const xx = x+7*(u+v)
+const z = (u+v)/(2*R)
+const l = y-140*z
+const h = l-70*z*z
+line(xx,b,xx,y,blue,5.1,0.29)
+line(xx,y,xx,l,aqua,5.1,0.65)
+line(xx,l,xx,h,gold,5.1,0.98)
+line(x+14*u,y-140*u/R-70*pow(u/R,2),x+14*v,y-140*v/R-70*pow(v/R,2),ink,1.8)
+}
+dash(x,y,549,y,muted,1.3)
+dash(end,y-140*d/R-70*pow(d/R,2),end,b,muted,1.2)
+arrow(x,b,568,b,muted,1.5)
+arrow(x,b,x,49,muted,1.5)
+dot(end,y-140*d/R-70*pow(d/R,2),4,gold)
+mark(79,52,"A",muted)
+mark(571,261,"r",muted)
+mark(x,261,"R",blue)
+mark(end,261,"R+δ",gold)
+meter("一次项",100*d/R,1,"%",aqua)
+meter("二次项",100*d*d/(3*R*R),1,"%",gold)

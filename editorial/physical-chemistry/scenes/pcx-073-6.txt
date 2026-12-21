@@ -1,0 +1,32 @@
+整袋的负41.21怎么算来？
+氧化整袋铁
+袋中5.585克铁折合0.100摩尔。铁全氧化时，耗铁量除以2，得进度0.0500摩尔，乘以每摩尔进度的焓变得−41.21千焦。金箭头表示恒压且只有体积功时向袋外放出的热量。
+===画面===
+const fraction=0.2+0.8*t
+const consumed=0.1*fraction
+const extent=consumed/2
+const heat=824.2*extent
+box(52,69,276,158,muted,0.08,23)
+frame(52,69,276,158,muted,2,0.85,23)
+dash(66,86,314,86,muted,2,0.75)
+dash(66,211,314,211,muted,2,0.75)
+for(let i=0;i<32;i++){
+const row=floor(i/8)
+const col=i-8*row
+const x=77+31*col+4*(row-2*floor(row/2))
+const y=108+26*row+3*sin(i*2)
+const converted=clip(32*fraction-i)
+oval(x,y,8,5,muted,0.85)
+if(converted>0){
+oval(x,y,8,5,gold,converted)
+}
+}
+mark(114,255,"Fe",ink)
+mark(266,255,"产物",ink)
+const tip=351+222*heat/41.21
+arrow(323,128,tip,98,gold,3)
+arrow(329,148,tip,148,gold,5)
+arrow(323,168,tip,198,gold,3)
+mark(tip,226,"放热",gold)
+meter("反应进度",extent,4,"mol",blue)
+meter("整袋焓变",-heat,2,"kJ",blue)

@@ -1,0 +1,72 @@
+换一层窗夹层，探头会升几度？
+两层等传热
+暖侧传热加倍
+中片存热|看两支向右的热流箭头，流入较大时中片存热升温，探头的温度读数随之升高。|\dot Q=J_1-J_2
+切线趋平|右图横轴是倒温度，升温时金点向左滑，流入与流出之差越小，金色切线越平。|\frac{d\dot S_i}{dy}=2(J_1-J_2)
+谷底读数|等两支箭头一样粗，金点便落在谷底，用两段系数加权求倒温度，再取倒数读出稳态温度。|T_*=\frac{K_1+K_2}{K_1y_h+K_2y_c}
+假设两端恒为300和294开尔文，采用近平衡的恒系数模型，暖侧系数加倍后中片停在297.97开尔文，热流箭头粗细示意瓦数。
+夹层窗剖面
+熵产生曲线
+撤去中片冷却
+===画面===
+const hotWeight=1+k, start=298.6, steady=(hotWeight*294+300)/(hotWeight+1);
+const n=steady+(start-steady)*(exp(-7*t)-exp(-7))/(1-exp(-7)), temperature=88200/n;
+const incoming=hotWeight*(n-294), outgoing=300-n, entropy=incoming*(n-294)+outgoing*(300-n);
+const minimum=hotWeight*pow(steady-294,2)+pow(300-steady,2), initial=hotWeight*pow(start-294,2)+pow(300-start,2);
+const px=383+35*(n-294), py=235-2.45*entropy, vx=383+35*(steady-294), vy=235-2.45*minimum;
+const slope=2*(incoming-outgoing), tangent=0.59, warm=(temperature-294)/6;
+box(0,0,640,300,faint);
+line(321,32,321,268,faint,1,0.45);
+box(41,51,233,192,faint,0.20,13);
+box(62,72,92,148,blue,0.12+0.16*k);
+box(162,72,92,148,aqua,0.10);
+for(let i=0;i<7;i++){
+const yy=84+20*i;
+line(67,yy,148,yy,blue,1,0.19+0.23*k);
+line(168,yy,249,yy,aqua,1,0.15);
+}
+box(38,80,12,131,red,0.65,4);
+box(266,80,12,131,aqua,0.65,4);
+box(50,67,12,159,red,0.54,3);
+box(254,67,12,159,aqua,0.57,3);
+box(152,67,12,159,aqua,0.42,3);
+box(152,67,12,159,gold,0.16+0.70*warm,3);
+line(54,77,54,214,ink,1,0.65);
+line(156,77,156,214,ink,1,0.8);
+line(258,77,258,214,ink,1,0.65);
+box(41,51,233,22,muted,0.64,6);
+box(41,220,233,23,muted,0.64,6);
+frame(41,51,233,192,muted,2,0.8,13);
+arrow(72,145,143,145,blue,1.5+incoming*0.78);
+arrow(174,145,245,145,aqua,1.5+outgoing*0.78);
+dot(160,180,7,ink);
+dot(160,180,4,gold);
+line(164,184,181,199,muted,2);
+line(181,199,215,199,muted,2);
+box(213,187,32,25,muted,0.9,5);
+box(217,192,24,14,faint,1,3);
+dot(223+13*warm,199,3,gold);
+for(let i=0;i<5;i++){
+line(376,235-43*i,603,235-43*i,faint,1,0.45);
+}
+arrow(374,235,605,235,muted,1.5);
+arrow(374,235,374,46,muted,1.5);
+mark(608,254,"y",ink);
+mark(356,48,"Ṡᵢ",ink);
+dash(vx,vy,vx,235,muted,1,0.65);
+dash(374,vy,vx,vy,muted,1,0.5);
+dash(px,py,px,235,gold,1,0.62);
+for(let i=0;i<60;i++){
+const a=6*i/60, b=6*(i+1)/60;
+const qa=hotWeight*a*a+pow(6-a,2), qb=hotWeight*b*b+pow(6-b,2);
+line(383+35*a,235-2.45*qa,383+35*b,235-2.45*qb,blue,2);
+const c=lerp(n-294,start-294,i/60), d=lerp(n-294,start-294,(i+1)/60);
+const qc=hotWeight*c*c+pow(6-c,2), qd=hotWeight*d*d+pow(6-d,2);
+line(383+35*c,235-2.45*qc,383+35*d,235-2.45*qd,aqua,3);
+}
+ring(383+35*(start-294),235-2.45*initial,5,ink,1.5,0.65);
+ring(vx,vy,8,aqua,1.6,0.85);
+line(px-35*tangent,py+2.45*slope*tangent,px+35*tangent,py-2.45*slope*tangent,gold,2);
+dot(px,py,5,gold);
+meter("中片温度",temperature,2,"K",blue);
+meter("熵产生率",entropy*1000000/88200,1,"μW/K",blue);

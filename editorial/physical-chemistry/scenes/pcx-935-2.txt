@@ -1,0 +1,34 @@
+中间的海拔怎么消掉？
+移动分段点
+把去程的两段合起来。金箭头算分段点海拔减 h(A)，红箭头算 h(B) 减分段点海拔。分段点抬到 160 米时，一段加 120 米，另一段减 120 米。移动它，两边也总是多加和多减同一个数，门口到路口的总差仍是零。
+===画面===
+const h=100+60*t
+const px=92+228*(h-40)/120
+const py=228-1.15*(h-40)
+box(92,228,456,28,faint,0.45)
+for(let i=0;i<19;i++){
+const x0=92+24*i
+const x1=x0+24
+const y0=228-138*(1-abs(x0-320)/228)
+const y1=228-138*(1-abs(x1-320)/228)
+line(x0,y0,x1,y1,faint,8)
+}
+line(92,228,320,90,muted,2)
+line(320,90,548,228,muted,2)
+line(92,228,px,py,blue,5)
+line(px,py,320,90,aqua,5)
+line(320,90,548,228,aqua,5)
+dash(67,228,574,228,muted,1)
+dash(67,py,574,py,muted,1)
+arrow(67,228,67,py,gold,4)
+arrow(574,py,574,228,red,4)
+dot(92,228,6,blue)
+dot(548,228,6,aqua)
+ring(px,py,8,gold,3)
+dot(px,py,4,gold)
+mark(92,268,"A",blue)
+mark(548,268,"B",aqua)
+mark(42,(py+228)/2,"+",gold)
+mark(599,(py+228)/2,"−",red)
+meter("前段高差",h-40,0,"米",gold)
+meter("后段高差",40-h,0,"米",red)

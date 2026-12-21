@@ -1,0 +1,30 @@
+离子拉开一倍，什么减半？
+拉开离子
+金线和蓝色矩形的宽度都表示珠心间距，矩形的高度表示势能大小。介质和电荷保持不变，珠心间距从零点六零纳米增至一点二零纳米时，矩形宽度翻倍，高度减半，面积始终不变。
+===画面===
+const eps=78.4*8.85*pow(10,-12)
+const e=1.60*pow(10,-19)
+const r=lerp(0.60,1.20,t)
+const u=e*e/(4*pi*eps*r*pow(10,-9))
+const x=120
+const w=350*r
+const y=235
+const h=u*15/pow(10,-21)
+box(x,y-h,w,h,blue,0.15)
+frame(x,y-h,w,h,blue,2,0.72)
+dash(x+210,151,x+210,248,muted,1,0.56)
+dash(x,94,x,129,muted,1,0.72)
+dash(x+w,94,x+w,129,muted,1,0.72)
+line(x,133,x+w,133,gold,3)
+line(x,126,x,140,gold,2)
+line(x+w,126,x+w,140,gold,2)
+oval(x,70,25,22,blue,0.17)
+oval(x+w,70,25,22,violet,0.16)
+ring(x,70,22,blue,2)
+ring(x+w,70,22,violet,2)
+mark(x,70,"+",blue)
+mark(x+w,70,"−",violet)
+mark(x+w/2,108,"r",ink)
+mark(75,y-h/2,"|U|",blue)
+meter("珠心间距",r,2,"nm",gold)
+meter("势能大小",u/pow(10,-21),2,"10⁻²¹ J",blue)

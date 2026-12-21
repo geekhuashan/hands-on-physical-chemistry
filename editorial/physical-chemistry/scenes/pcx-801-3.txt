@@ -1,0 +1,37 @@
+接缝暖了，送到桌面的热多吗？
+加厚软木
+金线标出接缝Tₘ。软木从3毫米加厚到6毫米，下层热阻翻倍。端温和面积固定，传热功率从2.50瓦降到约1.43瓦，蓝箭头随之缩短。上层温降变小，接缝反倒更暖。
+===画面===
+const l = 3 + 3*t
+const q = 40/(0.010+l/100)
+const p = 0.0025*q
+const m = 60-0.010*q
+const foot = 115+17*l
+const length = 24*p
+box(99,55,442,22,red,0.18,4)
+frame(99,55,442,22,ink,2,4)
+box(122,77,396,38,blue,0.22)
+frame(122,77,396,38,blue,2)
+box(122,115,396,foot-115,gold,0.25)
+frame(122,115,396,foot-115,ink,2)
+for(let i=0;i<20;i++){
+const x = 129+19*i
+const y = 121+(foot-130)*(0.15+0.19*(i-5*floor(i/5)))
+if(i<10 || i>12){
+line(x,y,x+10,y+4,ink,1,0.35)
+}
+}
+line(122,115,518,115,gold,4)
+box(99,foot,442,18,aqua,0.28,4)
+frame(99,foot,442,18,ink,2,4)
+arrow(320,foot+8-length,320,foot+8,blue,5)
+mark(351,foot+8-length/2,"Q̇",blue)
+mark(320,33,"Tₕ",ink)
+mark(86,115,"Tₘ",ink)
+mark(320,foot+38,"T꜀",ink)
+line(555,115,555,foot,muted,2)
+line(548,115,562,115,muted,2)
+line(548,foot,562,foot,muted,2)
+mark(586,(115+foot)/2,"L₂",ink)
+meter("接缝温度",m,1,"°C",gold)
+meter("传热功率",p,2,"W",blue)

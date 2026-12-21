@@ -1,0 +1,37 @@
+新凝固的硅有原棒几成杂质？
+推液段到棒端
+示意取三份等体积小样。蓝框是cL，青框是刚凝固的cS，按k只留下蓝框的一半。青框再和原棒的灰框比，就读到cS/c₀。到棒端时，青框每立方厘米约有8.16微克，是原棒的约0.82倍。
+===画面===
+const x=20*t
+const ratio=1-0.5*exp(-0.05*x)
+const cS=10*ratio
+const cL=2*cS
+const left=56+17.6*x
+const right=left+176
+const middle=left+88
+box(56,72,528,50,faint,1,6)
+box(56,72,left-56,50,aqua,0.28)
+box(left,72,176,50,gold,0.38)
+frame(56,72,528,50,muted,2,1,6)
+line(left,73,left,121,aqua,4)
+line(right,73,right,121,gold,3)
+arrow(middle-29,48,middle+29,48,gold,3)
+line(left,124,116,174,aqua,2,0.6)
+line(middle,124,320,174,blue,2,0.6)
+frame(49,174,134,70,aqua,2,1,6)
+frame(253,174,134,70,blue,2,1,6)
+frame(457,174,134,70,muted,2,1,6)
+arrow(243,209,194,209,aqua,2)
+dash(398,209,446,209,muted,1.5)
+for(let i=0;i<18;i++){
+const col=i-6*floor(i/6)
+const row=floor(i/6)
+dot(66+20*col,190+19*row,4,aqua,clip(cS-i))
+dot(270+20*col,190+19*row,4,blue,clip(cL-i))
+dot(474+20*col,190+19*row,4,muted,clip(10-i))
+}
+mark(116,269,"cS",ink)
+mark(320,269,"cL",ink)
+mark(524,269,"c₀",ink)
+meter("新固体浓度",cS,2,"μg/cm³",aqua)
+meter("相对原棒",ratio,2,"倍",aqua)

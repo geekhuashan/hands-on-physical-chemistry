@@ -1,0 +1,34 @@
+少掉的碳能反推换了多重？
+加宽铁素体
+上方金边示意换进的铁素体。下方虚框的高度是每克换入后少碳的成分差 0.738 个百分点，红色只铺在换过的宽度下。红片铺到约 21.7% 时，整片少 0.16 个百分点，用小面积除以满框面积就读出 fα。
+===画面===
+const d=lerp(0.08,0.16,t)
+const full=0.76-0.022
+const f=d/full
+const width=455
+const cut=72+width*f
+box(72,61,width,59,blue,0.21,4)
+box(72,61,width*f,59,gold,0.66)
+frame(72,61,width,59,ink,2,1,4)
+for(let i=0;i<21;i++){
+const px=82+21*i
+line(px,69,px,112,px<cut?gold:blue,1.5,0.55)
+}
+line(cut,61,cut,120,ink,2)
+mark((72+cut)/2,39,"α",gold)
+dash(72,121,72,174,muted,1.5)
+dash(cut,121,cut,174,muted,1.5)
+dash(527,121,527,174,muted,1.5)
+box(72,174,width,78,faint,0.45)
+box(72,174,width*f,78,red,0.47)
+dash(72,174,527,174,muted,1.5)
+dash(527,174,527,252,muted,1.5)
+dash(72,252,527,252,muted,1.5)
+line(72,174,72,252,red,2)
+line(cut,174,cut,252,red,2)
+line(545,174,557,174,muted,2)
+line(551,174,551,252,muted,2)
+line(545,252,557,252,muted,2)
+mark(584,213,"Δw",ink)
+meter("总碳降幅",d,2,"百分点",red)
+meter("铁素体质量",100*f,1,"g",gold)

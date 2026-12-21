@@ -1,0 +1,40 @@
+返回的三颗氢从哪儿来？
+追踪每颗珠
+先看三个氢气分子各送出一颗白珠，凑成右侧三颗返回的氢。再沿虚线看起步的金边氢进入第一分子水。每个氢气分子还各有一颗氢进入水，整轮前后都是七颗氢和两颗氧。
+===画面===
+const r=ease(t,0.02,0.38)
+const v=ease(t,0.38,0.52)
+const p=ease(t,0.52,0.98)
+const gx=476-sqrt(25*25-16*16)
+const dx=sqrt(24*24-16*16)
+const hx=lerp(70,gx,p)
+const hy=lerp(64,69,p)
+dash(70,64,gx,69,gold,1,0.55)
+dot(hx,hy,11,gold)
+dot(hx,hy,8,faint)
+mark(70,30,"H",ink)
+mark(524,30,"H₂O",ink)
+mark(525,266,"3H",ink)
+for(let i=0;i<2;i++){
+const x=lerp(70+28*i,476+96*i,p)
+const y=lerp(122,85,p)
+dot(x,y,14,blue)
+dot(x-4,y-4,3,aqua,0.7)
+}
+mark(37,122,"O₂",ink)
+mark(37,214,"H₂",ink)
+for(let i=0;i<3;i++){
+const y=181+35*i
+const wx=i==0?476+dx:i==1?572-dx:572+dx
+const fx=470+55*i
+const rx=lerp(92,fx,r)
+const ry=lerp(y,218,v)
+const sx=lerp(70,wx,p)
+const sy=lerp(y,101,p)
+dot(sx,sy,10,ink)
+dot(sx,sy,8,faint)
+dot(rx,ry,10,ink)
+dot(rx,ry,8,faint)
+}
+meter("返回氢",t<0.52?0:3,0,"个",blue)
+meter("氢原子账",7,0,"个",aqua)

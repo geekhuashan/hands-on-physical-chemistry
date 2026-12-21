@@ -1,0 +1,30 @@
+取对数后怎么摊给四枚？
+拉开比较倍数
+上方金段的长度是比较倍数的自然对数，下方将它四等分。金点对准蓝色实值刻线时，比较倍数等于十六除以六，每枚实际差值约为零点二四五。灰色刻线对应五叠给出的上界。
+===画面===
+const ratio = 1+4*t
+const length = 494*log(ratio)/log(5)
+const actual = 62+494*log(16/6)/log(5)
+const end = 62+length
+arrow(52,106,586,106,muted,2)
+mark(604,106,"ln",ink)
+line(62,98,62,114,muted,2)
+mark(62,78,"0",ink)
+line(actual,89,actual,123,blue,2)
+mark(actual,66,"实",blue)
+line(556,89,556,123,muted,2)
+mark(556,66,"M",ink)
+line(62,106,end,106,gold,5)
+dot(end,106,6,gold)
+dash(62,119,62,199,muted,1)
+dash(end,119,end,199,gold,1)
+line(62,205,556,205,faint,2)
+for(let i=0;i<4;i++){
+const left = 62+i*length/4
+const right = left+length/4
+line(left,205,right,205,i%2==0 ? aqua : violet,6)
+line(left,194,left,216,ink,1)
+}
+line(end,194,end,216,ink,1)
+meter("比较倍数",ratio,3,"倍",gold)
+meter("对数除以四",log(ratio)/4,3,"",aqua)

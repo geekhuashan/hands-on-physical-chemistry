@@ -1,0 +1,78 @@
+换掉一张透明片的符号，中面还亮吗？
+同相相加
+反相相减
+照着片读|两张透明片对齐两个氢核，沿琥珀线把取样点移向中面，先比较两边振幅。|\rho_0=(\phi_A^2+\phi_B^2)/2
+叠合称重|在同一点按相位加减振幅，再除以归一化因子，右图画出结果平方后的密度。|\psi_\pm=\frac{\phi_A\pm\phi_B}{\sqrt{2(1\pm S)}}
+中面读数|琥珀点停在两核中面，两份原振幅等大，同相曲线抬高，反相曲线落到零。|\rho_+=2a^2/(1+S),\quad\rho_-=0
+示意沿偏离核轴的剖线取样，假设重叠积分为零点二五，中面同相密度读作每立方纳米零点二五六。
+氢轨道叠片
+剖线密度
+移向核间中面
+===画面===
+const phase=k===0?1:-1, tint=k===0?aqua:violet;
+const a0=0.0529177, d=3.559, h=d/2, S=exp(-d)*(1+d+d*d/3);
+const N=1/sqrt(pi*a0*a0*a0), r=log(N/0.4), z=sqrt(r*r-h*h);
+const u=ease(t,0,0.91), q=lerp(-5.4,0,u), norm=2*(1+phase*S);
+const cx=157, cy=165, scale=22, py=cy-z*scale, px=cx+q*scale;
+const a=N*exp(-hypot(q+h,z)), b=N*exp(-hypot(q-h,z));
+const base=(a*a+b*b)/2, rho=pow(a+phase*b,2)/norm;
+const gx=371, gy=253, gw=228, sy=640, mx=gx+gw/2, gxq=mx+q*gw/10.8;
+box(25,30,248,245,blue,0.055,15);
+box(42,21,245,246,violet,0.045,15);
+frame(25,30,248,245,blue,1.5,0.38,15);
+frame(42,21,245,246,violet,1.5,0.38,15);
+line(48,cy,275,cy,muted,1,0.45);
+for(let i=0;i<25;i++){
+for(let j=0;j<23;j++){
+const xx=(i-12)*0.43, yy=(j-11)*0.43;
+const fa=exp(-hypot(xx+h,yy)), fb=exp(-hypot(xx-h,yy));
+const v=fa+phase*fb, p=v*v/norm, cloud=k===0?aqua:xx<0?blue:violet;
+dot(cx+xx*scale,cy+yy*scale,3.7,cloud,0.84*sqrt(clip(p/(p+0.013))));
+}
+}
+for(let i=0;i<3;i++){
+const rr=13+i*10;
+ring(cx-h*scale,cy,rr,blue,1,0.3);
+ring(cx+h*scale,cy,rr,k===0?aqua:violet,1,0.3);
+}
+dash(cx,47,cx,262,k===0?muted:violet,k===0?1:2,k===0?0.55:0.9);
+dot(cx-h*scale,cy,7,gold,0.22);
+dot(cx+h*scale,cy,7,gold,0.22);
+dot(cx-h*scale,cy,3.5,ink);
+dot(cx+h*scale,cy,3.5,ink);
+dash(px,py,cx-h*scale,cy,blue,1.2,0.64);
+dash(px,py,cx+h*scale,cy,k===0?aqua:violet,1.2,0.64);
+line(cx-5.4*scale,py,cx+5.4*scale,py,muted,1,0.6);
+line(cx-5.4*scale,py,px,py,gold,2,0.9);
+ring(cx-5.4*scale,py,4,gold,1.2,0.52);
+ring(px,py,8,gold,1.5,0.52);
+dot(px,py,4,gold);
+for(let i=0;i<4;i++){
+line(gx,gy-i*51,gx+gw,gy-i*51,faint,1,0.53);
+}
+dash(mx,50,mx,gy,muted,1,0.58);
+arrow(gx,gy,612,gy,muted,1.6);
+arrow(gx,gy,gx,47,muted,1.6);
+mark(369,32,"ρ",ink);
+mark(609,273,"x",ink);
+for(let i=0;i<80;i++){
+const l=-5.4+i*10.8/80, m=l+10.8/80;
+const al=N*exp(-hypot(l+h,z)), bl=N*exp(-hypot(l-h,z));
+const am=N*exp(-hypot(m+h,z)), bm=N*exp(-hypot(m-h,z));
+const x1=mx+l*gw/10.8, x2=mx+m*gw/10.8;
+const yl=gy-sy*pow(al+phase*bl,2)/norm, ym=gy-sy*pow(am+phase*bm,2)/norm;
+line(x1,gy-sy*(al*al+bl*bl)/2,x2,gy-sy*(am*am+bm*bm)/2,muted,1.5,0.68);
+line(x1,yl,x2,ym,tint,2.4,0.36);
+const f=clip((q-l)/(m-l));
+if(f>0){
+line(x1,yl,lerp(x1,x2,f),lerp(yl,ym,f),tint,3);
+}
+}
+const yq=gy-rho*sy, ybase=gy-base*sy;
+dash(gxq,gy,gxq,min(yq,ybase),gold,1,0.6);
+dash(gx,yq,gxq,yq,gold,1,0.42);
+dot(gxq,ybase,3,muted);
+ring(gxq,yq,7,gold,1.4,0.62);
+dot(gxq,yq,4,gold);
+meter("平方平均",base,3,"nm⁻³",blue);
+meter("叠合密度",rho,3,"nm⁻³",blue);

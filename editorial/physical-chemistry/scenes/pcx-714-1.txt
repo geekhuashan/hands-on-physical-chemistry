@@ -1,0 +1,26 @@
+五格有活干，速率是多少？
+增加占位
+蓝色格里有A，金箭头表示这些格正在处理A。示意取正文的满板速率20，十格中五格亮时，θₐ是0.5，r就是10。滑动途中，格子的深浅表示它有分子可处理的时间比例，每个占着的格处理得一样快。
+===画面===
+const theta=0.5+0.5*t
+const rate=20*theta
+box(64,141,512,66,faint,1,12)
+frame(64,141,512,66,muted,2,1,12)
+line(76,214,564,214,muted,2)
+line(86,222,554,222,faint,3)
+for(let i=0;i<10;i++){
+const x=101+48*i
+const filled=clip(10*theta-i)
+const lift=5*sin(2*pi*t+i*0.6)
+box(x-17,151,34,43,muted,0.18,7)
+arc(x,166,15,0,pi,muted,2)
+oval(x,160,11,8,blue,filled)
+arrow(x,143,x,105+lift,gold,3,filled)
+}
+mark(320,62,"r",gold)
+dash(81,239,559,239,muted,1)
+line(81,232,81,246,muted,2)
+line(559,232,559,246,muted,2)
+mark(320,265,"θₐ",blue)
+meter("占位比例",theta,2,"1",blue)
+meter("净化速率",rate,1,"μmol·m⁻²·s⁻¹",gold)

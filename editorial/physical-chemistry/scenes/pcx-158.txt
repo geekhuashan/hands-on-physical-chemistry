@@ -1,0 +1,79 @@
+只往量筒加水，乙醇的体积贡献怎么变？
+水占75%
+水占50%
+滴水读数|针筒只往量筒里添水，液面随推杆下移而升高，起点斜率给出每摩尔水的体积增量。|\mathrm dV=\bar V_w\,\mathrm dn_w
+斜率联动|沿右图向右看，青线随水的份额增加而抬升，紫线下降，两种斜率的变化按起点份额加权后相抵。|x_w\mathrm d\bar V_w+x_e\mathrm d\bar V_e=0
+读出降幅|拖到末端读下方两项变化，再切换起点，水的升幅相同，乙醇的降幅随起点份额之比改变。|\mathrm d\bar V_e=-\frac{x_w}{x_e}\mathrm d\bar V_w
+在恒温恒压的均匀底液中，假设水占四分之三时，微量加水使水的偏摩尔体积一阶增加0.020毫升每摩尔，液面位移作放大示意。
+加水量筒
+偏摩尔体积变化
+缓慢推进针筒
+===画面===
+const u=ease(t,0,0.9);
+const waterFraction=k==0?0.75:0.50;
+const waterChange=0.020*u, ethanolChange=-waterFraction/(1-waterFraction)*waterChange;
+const level=179-32*u, plunger=32+24*u;
+const originX=383, zeroY=112, plotWidth=204, scale=1920;
+const currentX=originX+plotWidth*u, waterY=zeroY-scale*waterChange, ethanolY=zeroY-scale*ethanolChange;
+line(321,31,321,269,faint,1,0.65);
+box(49,225,218,42,faint,0.19,10);
+oval(168,260,98,9,faint,0.8);
+box(96,249,144,10,muted,0.65,4);
+frame(96,249,144,10,muted,1.5,0.9,4);
+box(111,109,113,140,blue,0.09,12);
+box(113,level,109,243-level,blue,k==0?0.30:0.49);
+oval(167.5,243,54.5,5,blue,k==0?0.30:0.49);
+oval(167.5,level,54.5,5,aqua,0.23);
+arc(167.5,level-67,86,0.89,2.25,aqua,2,0.92);
+line(111,110,111,234,ink,2.5,0.82);
+line(224,110,224,234,ink,2.5,0.82);
+line(111,234,119,247,ink,2.5,0.82);
+line(224,234,216,247,ink,2.5,0.82);
+line(119,247,216,247,ink,2.5,0.82);
+oval(167.5,109,56.5,7,muted,0.17);
+arc(167.5,109,7,0,pi,aqua,1,0);
+line(111,109,224,109,muted,1.4,0.8);
+line(115,105,220,105,muted,1,0.58);
+for(let i=0;i<12;i++){
+const tickY=121+10*i;
+line(223-(i%3==0?16:8),tickY,223,tickY,ink,1,0.48);
+}
+dash(74,179,111,179,muted,1.3,0.86);
+if(u>0.08){
+arrow(85,178,85,level,gold,2,0.9);
+}
+box(148,47,39,49,blue,0.12,4);
+box(150,plunger+7>48?plunger+7:48,35,93-(plunger+7>48?plunger+7:48),aqua,0.4,2);
+frame(148,47,39,49,ink,1.8,0.8,4);
+line(139,47,196,47,ink,2,0.8);
+line(167.5,plunger,167.5,plunger+10,muted,4);
+line(155,plunger,180,plunger,ink,3);
+line(152,plunger+7,183,plunger+7,gold,3);
+line(167.5,96,167.5,121,ink,1.6,0.8);
+if(t>0&&t<0.9){
+const dropY=123+(level-131)*(t*8-floor(t*8));
+oval(167.5,dropY,2.7,4.1,aqua,0.95);
+}
+line(383,55,598,55,faint,1,0.56);
+line(383,170,598,170,faint,1,0.56);
+line(383,227.2,598,227.2,faint,1,0.56);
+arrow(383,247,383,45,muted,1.6,0.86);
+arrow(378,112,600,112,muted,1.6,0.86);
+mark(378,30,"ΔV̄",ink);
+mark(604,133,"Δx",ink);
+dash(originX,zeroY,587,zeroY-scale*0.020,aqua,1.4,0.34);
+dash(originX,zeroY,587,zeroY+scale*0.020*waterFraction/(1-waterFraction),violet,1.4,0.34);
+line(originX,zeroY,currentX,waterY,aqua,3);
+line(originX,zeroY,currentX,ethanolY,violet,3);
+if(u>0.01){
+dash(currentX,waterY,currentX,ethanolY,gold,1.3,0.72);
+dash(originX,waterY,currentX,waterY,aqua,1,0.45);
+dash(originX,ethanolY,currentX,ethanolY,violet,1,0.45);
+}
+ring(originX,zeroY,4,ink,1.4,0.85);
+dot(currentX,waterY,4.5,aqua);
+dot(currentX,ethanolY,4.5,violet);
+ring(currentX,waterY,7,gold,1.3);
+ring(currentX,ethanolY,7,gold,1.3);
+meter("水的变化",waterChange,3,"mL/mol",aqua);
+meter("乙醇变化",ethanolChange,3,"mL/mol",violet);

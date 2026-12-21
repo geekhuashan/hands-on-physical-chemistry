@@ -1,0 +1,30 @@
+压力降了，乘积也会变小吗？
+向外拉活塞
+假设0.0100摩尔理想气体保持300开尔文。青绿色气柱拉长到两倍时，V和Vₘ都翻倍，金色压箭缩到一半，表示p减半。两种变化刚好抵消，温度不变，y也不变。
+===画面===
+const p=40-20*t
+const y=8.31
+const v=y*0.0100*300/p
+const end=120+280*20/p
+box(120,105,end-120,106,aqua,0.17)
+line(120,105,505,105,ink,4)
+line(120,211,505,211,ink,4)
+line(120,105,120,211,ink,5)
+box(end,110,14,96,ink,0.85,3)
+line(end+14,158,end+82,158,muted,8)
+box(end+76,137,13,42,ink,0.88,4)
+for(let i=0;i<24;i++){
+const f=((i%6)+0.5)/6
+const x=120+(end-120)*(f+0.025*sin(i*7+t*12))
+const h=119+floor(i/6)*23+4*sin(i*4+t*15)
+dot(x,h,2.5,blue,0.75)
+}
+dash(120,218,120,254,muted,1)
+dash(end,218,end,254,muted,1)
+line(120,246,end,246,blue,2)
+mark((120+end)/2,273,"V",blue)
+arrow(end+14+2.4*p,78,end+14,78,gold,4)
+dash(end+14,83,end+14,102,muted,1)
+mark(end+14+1.2*p,47,"p",ink)
+meter("绝对压力",p,1,"kPa",gold)
+meter("气体体积",v,4,"L",blue)

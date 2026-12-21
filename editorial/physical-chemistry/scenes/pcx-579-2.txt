@@ -1,0 +1,27 @@
+氢气里的两颗氢去哪了？
+拆开氢珠
+示意中，两颗白珠挨在一起，代表一分子 H₂。蓝色的 O 靠过来后，下方白珠跟它一起移到左下，组成 OH。上方白珠移到右边，成了式子右边单独的 H。数一数，原来成对的两颗氢各有去处。
+===画面===
+const p=ease(t,0.05,0.48)
+const s=ease(t,0.48,0.95)
+const ox=lerp(152,300,p)-78*s
+const oy=lerp(184,159,p)+59*s
+const hx=342-78*s
+const hy=159+59*s
+const fx=lerp(342,494,s)
+const fy=lerp(121,104,s)
+const n=t<0.48?0:1
+dash(177,182,268,163,muted,1,0.55)
+dash(371,116,465,106,muted,1,0.55)
+dot(ox,oy,23,blue)
+dot(ox-6,oy-6,5,aqua,0.7)
+dot(hx,hy,19,ink)
+dot(hx,hy,16,faint)
+dot(fx,fy,19,ink)
+dot(fx,fy,16,faint)
+mark(152,235,"O",muted)
+mark(342,71,"H₂",muted)
+mark(242,266,"OH",ink)
+mark(494,58,"H",ink)
+meter("氢气",1-n,0,"个",blue)
+meter("单独氢",n,0,"个",aqua)

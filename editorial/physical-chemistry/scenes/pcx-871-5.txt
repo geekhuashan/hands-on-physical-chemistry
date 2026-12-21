@@ -1,0 +1,34 @@
+起点降低，为什么更难拆？
+逐渐换重核
+灰色解离线和蓝色谷底都固定，紫箭头量出完整的Dₑ。示意只把μ加倍，金色基态线便下移，指向灰线的金箭头随之变长。零点能从约0.114降到0.081电子伏特，余下要补的D₀就从约2.68增到2.71电子伏特。
+===画面===
+const mu=8.36e-28*(1+t);
+const ev=1.602e-19;
+const de=2.79;
+const z=1.055e-34*sqrt(100/mu)/(2*ev);
+const d0=de-z;
+const base=244;
+const scale=65;
+const limit=base-de*scale;
+const level=base-z*scale;
+const a=sqrt(100/(2*de*ev));
+dash(75,limit,575,limit,muted,2);
+line(75,base,575,base,faint,2);
+for(let i=0;i<80;i++){
+const q1=(-0.55+3.05*i/80)*1e-10;
+const q2=(-0.55+3.05*(i+1)/80)*1e-10;
+const e1=de*(pow(1-exp(-a*q1),2)-1);
+const e2=de*(pow(1-exp(-a*q2),2)-1);
+line(100+(q1+0.55e-10)*1.4e12,limit-e1*scale,100+(q2+0.55e-10)*1.4e12,limit-e2*scale,blue,3);
+}
+line(135,level,395,level,gold,3);
+arrow(410,level,410,limit,gold,4);
+arrow(550,base,550,limit,violet,4);
+mark(439,148,"D₀",gold);
+mark(580,153,"Dₑ",violet);
+mark(105,level-18,"E₀",gold);
+mark(105,40,"E∞",muted);
+mark(177,275,"Rₑ",blue);
+dot(177,base,4,blue);
+meter("零点能",z,3,"eV",aqua);
+meter("解离所需",d0,2,"eV",gold);

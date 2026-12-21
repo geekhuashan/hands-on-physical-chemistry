@@ -1,0 +1,70 @@
+条纹间距减半，44秒后还能剩多深？
+间距 2 mm
+间距 1 mm
+杯中深纹|拖动滑条，杯中深浅条纹逐渐变淡，平直水面保持原位，条纹显示带记号分子的比例。|x=x_0+\varepsilon\cos(qz)
+双向交换|看中央深纹两侧的箭头，金色标记分子向外净扩散，浅色未标记分子等量向内净扩散。|\frac{d\varepsilon}{dt}=-D_sq^2\varepsilon
+读出余幅|右图金点沿曲线下滑，读数从百分之百降到末值，切换到细纹可见间距减半后衰减速率变成四倍。|\varepsilon/\varepsilon_0=e^{-D_sq^2t}
+示意假设水温均匀、水无整体流动且忽略杯壁影响，条纹取自杯中央，粗纹在44秒后还剩初始幅度的约37%。
+杯中水纹
+剩余幅度
+延长静置时间
+===画面===
+const spacing=k==0?2:1, wave=2*pi/spacing, rate=0.0023*wave*wave;
+const seconds=44*t, remain=exp(-rate*seconds), center=157;
+const waterX=49, waterW=216, waterY=95, waterH=144, cellW=waterW/80;
+const leftFace=center-waterW*spacing/16, rightFace=center+waterW*spacing/16;
+const arrowSize=5+12*wave*remain/pi, arrowAlpha=clip(wave*remain/pi);
+const ox=386, oy=244, span=211, height=173, px=ox+span*t, py=oy-height*remain;
+oval(157,257,120,9,faint,0.38);
+box(34,62,246,185,blue,0.08,22);
+box(43,95,228,144,blue,0.30,13);
+for(let i=0;i<80;i++){
+const position=4*((i+0.5)/80-0.5), variation=remain*cos(wave*position);
+const shade=variation>=0?blue:aqua, strength=variation>=0?0.7*variation:-0.32*variation;
+box(waterX+i*cellW,waterY,cellW+0.15,waterH,shade,strength);
+}
+frame(34,62,246,185,muted,2,22);
+line(45,63,269,63,ink,2,0.72);
+line(43,95,271,95,aqua,2.5,0.9);
+line(54,99,92,99,ink,1,0.45);
+line(50,241,264,241,ink,1.5,0.32);
+for(let i=0;i<5;i++){
+const tickY=113+i*22;
+line(39,tickY,46,tickY,ink,1,0.4);
+line(269,tickY,276,tickY,ink,1,0.4);
+}
+const guide=ease(t,0.21,0.36);
+box(leftFace,136,rightFace-leftFace,57,ink,0.05*guide,3);
+dash(leftFace,134,leftFace,195,ink,1,0.46*guide);
+dash(rightFace,134,rightFace,195,ink,1,0.46*guide);
+arrow(leftFace+arrowSize/2,153,leftFace-arrowSize/2,153,gold,2,guide*arrowAlpha);
+arrow(rightFace-arrowSize/2,153,rightFace+arrowSize/2,153,gold,2,guide*arrowAlpha);
+arrow(leftFace-arrowSize/2,177,leftFace+arrowSize/2,177,aqua,2,guide*arrowAlpha);
+arrow(rightFace+arrowSize/2,177,rightFace-arrowSize/2,177,aqua,2,guide*arrowAlpha);
+dot(center,165,3,ink,0.58*guide);
+line(321,43,321,256,faint,1,0.55);
+for(let i=0;i<5;i++){
+const gridY=oy-height*i/4, gridX=ox+span*i/4;
+line(ox,gridY,597,gridY,faint,1,0.64);
+line(gridX,71,gridX,oy,faint,1,0.53);
+}
+arrow(ox,oy,611,oy,muted,1.5);
+arrow(ox,oy,ox,54,muted,1.5);
+mark(606,263,"t",muted);
+mark(364,67,"ε",muted);
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64, next=min(b,max(a,t));
+const xa=ox+span*a, xb=ox+span*b;
+const ya=oy-height*exp(-rate*44*a), yb=oy-height*exp(-rate*44*b);
+line(xa,ya,xb,yb,blue,2,0.42);
+if(t>a){
+line(xa,ya,ox+span*next,oy-height*exp(-rate*44*next),aqua,2.6,0.9);
+}
+}
+dash(px,py,px,oy,gold,1,0.47);
+dash(ox,py,px,py,gold,1,0.47);
+ring(ox,oy-height,4,ink,1.5,0.85);
+dot(px,py,9,gold,0.14);
+dot(px,py,4.5,gold);
+meter("静置时间",seconds,1,"s",blue);
+meter("剩余幅度",100*remain,1,"%",gold);

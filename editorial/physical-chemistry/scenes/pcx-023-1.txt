@@ -1,0 +1,35 @@
+薄片变薄，负号还在吗？
+减小薄片厚度
+蓝色薄片的组分密度近似取为每立方米一千克，箭头仅示意受力方向。厚度从一毫米减到零点二毫米，上表面分压减下表面分压始终为负，差值的绝对值缩为五分之一。
+===画面===
+const d=lerp(1,0.2,t);
+const dp=-9.81*d/1000;
+const yt=210-110*d;
+const ym=(yt+210)/2;
+arrow(125,245,125,55,muted,2);
+line(115,65,135,65,muted,2);
+line(115,235,135,235,muted,2);
+box(180,yt,290,210-yt,blue,0.12);
+line(180,yt,470,yt,blue,3);
+line(180,210,470,210,blue,3);
+line(180,yt,180,210,blue,2);
+line(470,yt,470,210,blue,2);
+dash(145,yt,175,yt,muted,1);
+dash(145,210,175,210,muted,1);
+line(150,yt,150,210,ink,2);
+line(143,yt,157,yt,ink,2);
+line(143,210,157,210,ink,2);
+arrow(255,yt-48,255,yt-7,aqua,4);
+arrow(395,267,395,217,blue,4);
+arrow(325,ym,325,ym+20+25*d,red,4);
+for(let i=0;i<12;i++){
+const px=200+22*i;
+line(px,yt+5,px+8,yt+5,blue,1,0.45);
+}
+mark(125,36,"h",muted);
+mark(101,ym,"Δh",ink);
+mark(255,yt-65,"pᵢ",aqua);
+mark(428,260,"pᵢ",blue);
+mark(358,ym+14,"Wᵢ",red);
+meter("薄片厚度",d,2,"毫米",blue);
+meter("上减下分压",dp,6,"帕",aqua);

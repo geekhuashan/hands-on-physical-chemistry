@@ -1,0 +1,30 @@
+压强降了，电压升多少？
+拖动压强
+从蓝点的100千帕向左走到75千帕，横向的Δp就是负25000帕。沿负斜率走到金点，竖直的ΔE向上，读作增加1.30微伏。走到125千帕时，横向和竖直的箭头一起反向，读数就变为降低1.30微伏。
+===画面===
+const dp = 50000*(t-0.5)
+const p = 100+dp/1000
+const slope = -0.00001/(2*96485)
+const de = 1000000*slope*dp
+const span = -1000000*slope*25000
+const x = 330+210*dp/25000
+const y = 142-76*de/span
+arrow(78,244,78,33,muted,2)
+arrow(78,244,580,244,muted,2)
+dash(78,142,558,142,muted,1.5)
+dash(330,50,330,244,muted,1.5)
+line(120,66,540,218,blue,3)
+dash(x,y,x,244,muted,1,0.7)
+if(abs(dp)>600){
+arrow(330,142,x,142,gold,3)
+arrow(x,142,x,y,de>0 ? gold : red,3)
+}
+dot(330,142,7,blue)
+ring(x,y,9,gold,3)
+dot(x,y,4,gold)
+mark(79,19,"ΔE",ink)
+mark(602,244,"p",ink)
+mark(330,267,"p₀",ink)
+mark((330+x)/2,dp<0 ? 170 : 114,"Δp",gold)
+meter("压强",p,1,"kPa",blue)
+meter("电动势改变量",de,2,"μV",gold)

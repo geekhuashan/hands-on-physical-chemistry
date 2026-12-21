@@ -1,0 +1,42 @@
+体积减半，温度为何没翻倍？
+压缩到半体积
+蓝色气柱缩到一半时，灰虚线标出的初态体积是当前的2倍。按绝热关系，温度只乘以2的0.4次方，约为1.32倍。琥珀液面从左侧初温刻线升起，右侧标记随液面从298开尔文升到约393开尔文。
+===画面===
+const volume = 1-0.5*t
+const ratio = 1/volume
+const temp = 298*pow(ratio,0.4)
+const x = 126+304*volume
+const level = 221-1.5*(temp-298)
+box(126,91,x-126,116,blue,0.21,4)
+box(112,77,330,14,muted,0.72,4)
+box(112,207,330,14,muted,0.72,4)
+box(112,83,14,132,muted,0.72,4)
+dash(430,90,430,205,muted,2)
+box(x-3,91,12,116,ink,0.9,3)
+box(x+9,143,53,12,ink,0.65,3)
+arrow(x+61,115,x+17,115,gold,3)
+for(let i=0;i<18;i++){
+const col = i-6*floor(i/6)
+const row = floor(i/6)
+const phase = i*2.39+8*t
+const px = 126+(x-126)*(col+0.5)/6+5*sin(phase)
+const py = 111+37*row+6*cos(phase)
+dot(px,py,3,blue,0.9)
+}
+dash(126,57,430,57,muted,2)
+line(126,50,126,63,muted,2)
+line(430,50,430,72,muted,2)
+line(126,241,x,241,blue,2)
+line(126,234,126,247,blue,2)
+line(x,231,x,247,blue,2)
+mark(278,32,"V₁",muted)
+mark((126+x)/2,266,"V₂",blue)
+frame(536,68,18,159,muted,2,9)
+box(541,level,8,10+221-level,gold,1,4)
+dot(545,235,13,gold)
+dash(510,221,533,221,muted,2)
+dash(557,level,576,level,gold,2)
+mark(489,221,"T₁",muted)
+mark(599,level,"T₂",gold)
+meter("初末体积比",ratio,2,"倍",blue)
+meter("空气末温",temp,0,"K",gold)

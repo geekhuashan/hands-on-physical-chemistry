@@ -1,0 +1,31 @@
+路程怎么由时间拼出来？
+增加飞行时间
+蓝色粒子按正文的匀速近似，每秒走500米。每段青色轨迹对应0.200毫秒，恰好长0.100米。拖到1.00毫秒，五段接成0.500米，式中的vt就是这些小段相加得到的L。
+===画面===
+const tau=0.0002+0.0008*t;
+const L=500*tau;
+const x=80+960*L;
+line(65,110,575,110,faint,2);
+line(65,190,575,190,faint,2);
+line(80,100,80,200,blue,4);
+line(560,100,560,200,muted,4);
+for(let i=0;i<5;i++){
+const a=80+96*i;
+const b=min(x,a+96);
+if(b>a){
+line(a,150,b,150,aqua,7);
+}
+line(a,205,a,215,muted,2);
+}
+line(560,205,560,215,muted,2);
+oval(x,150,12,7,blue);
+arrow(x,125,x+35,125,blue,3);
+dash(x,170,x,235,gold,2);
+line(80,235,x,235,gold,3);
+line(80,228,80,242,gold,2);
+line(x,228,x,242,gold,2);
+mark((80+x)/2,265,"L",gold);
+mark(x+18,95,"v",blue);
+mark(80,75,"0",muted);
+meter("飞行时间",tau*1000,3,"ms",aqua);
+meter("路程",L,3,"m",gold);

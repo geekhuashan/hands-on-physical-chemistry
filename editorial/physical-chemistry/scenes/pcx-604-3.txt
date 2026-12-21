@@ -1,0 +1,36 @@
+一样亮，为什么分子数不同？
+同步调光
+把两侧矩形的面积看作信号S的示意，颜色对应初态，下角标区分i和j。高度是每个分子的响应C，面积除以高度便得到代表分子数N的宽度。左边高一倍，同样面积只需一半宽，调光时这个比值也不变。
+===画面===
+const f=0.5+0.5*t
+const ci=0.0001*f
+const cj=0.00005*f
+const s=100*f
+const ni=s/ci
+const nj=s/cj
+const hi=1000000*ci
+const hj=1000000*cj
+const wi=0.00015*ni
+const wj=0.00015*nj
+const x=210
+const y=207
+box(x-wi,y-hi,wi,hi,aqua,0.25)
+box(x,y-hj,wj,hj,violet,0.23)
+frame(x-wi,y-hi,wi,hi,aqua,2)
+frame(x,y-hj,wj,hj,violet,2)
+for(let i=1;i<10;i++){
+line(x+30*i,y-hj,x+30*i,y,violet,1,0.65)
+if(i<5){
+line(x-30*i,y-hi,x-30*i,y,aqua,1,0.65)
+}
+}
+line(46,y-hi,46,y,aqua,2)
+line(525,y-hj,525,y,violet,2)
+line(x-wi,225,x,225,aqua,2)
+line(x,225,x+wj,225,violet,2)
+mark(46,y-hi-19,"Cᵢ",aqua)
+mark(525,y-hj-19,"Cⱼ",violet)
+mark(135,249,"Nᵢ",aqua)
+mark(360,249,"Nⱼ",violet)
+meter("每杯探测数",s,0,"个/脉冲",gold)
+meter("分子数之比",ni/nj,2,"1",ink)

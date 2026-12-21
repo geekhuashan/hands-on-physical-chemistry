@@ -1,0 +1,33 @@
+常数变了，斜率会变吗？
+改变常数项
+参考温度取四百开尔文，拖动滑块只改变常数C。蓝曲线整体上移，金色三角随切点上移，两条直角边的长度始终不变。斜边沿切线延伸，竖边与横边之比就是四百开尔文处的切线斜率。
+===画面===
+const C=0.2+0.9*t;
+const shift=85*C;
+const x0=220;
+const y0=211-shift;
+const slope=1.5/400;
+const dy=85*slope*100;
+const referenceY=211-85*1.5*log((300+(450-100)/1.2)/400);
+line(65,255,585,255,muted,2);
+arrow(65,255,65,35,muted,2);
+dash(220,y0,220,255,faint,1);
+dash(340,y0,340,255,faint,1);
+for(let i=0;i<70;i++){
+const T1=300+400*i/70;
+const T2=300+400*(i+1)/70;
+const p1=100+1.2*(T1-300);
+const p2=100+1.2*(T2-300);
+line(p1,211-85*1.5*log(T1/400)-shift,p2,211-85*1.5*log(T2/400)-shift,blue,3);
+}
+line(x0,y0,340,y0,gold,3);
+line(340,y0,340,y0-dy,gold,3);
+line(x0,y0,340,y0-dy,gold,2);
+dot(x0,y0,5,blue);
+arrow(450,referenceY,450,referenceY-shift,violet,3);
+mark(585,279,"T",ink);
+mark(65,24,"lnqᵣ",ink);
+mark(280,y0+23,"ΔT",gold);
+mark(476,referenceY-shift/2,"C",violet);
+meter("常数项",C,2,"",violet);
+meter("切线斜率",slope,5,"K⁻¹",blue);

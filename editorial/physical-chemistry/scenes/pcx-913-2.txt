@@ -1,0 +1,30 @@
+膜没变厚，斜着走为何更远？
+转动出射方向
+蓝膜的厚度d约为2.08纳米，沿灰色法线量。θ转到60°时，金色路径L伸到约4.16纳米。青绿虚线把出口平移回法线，留下的竖直长度仍是d，恰好是斜路乘cos θ得到的一半。
+===画面===
+const theta=t*pi/3
+const d=3*log(2)
+const L=d/cos(theta)
+const x0=217
+const y0=197
+const y1=87
+const x1=x0+(y0-y1)*tan(theta)
+box(65,y0,510,38,muted,0.24,3)
+box(65,y1,510,y0-y1,blue,0.13)
+line(65,y0,575,y0,muted,2)
+line(65,y1,575,y1,blue,2)
+dash(x0,y0,x0,50,muted,2)
+dash(x0,y1-7,x1,y1-7,aqua,2)
+line(x1,y1-7,x1,y1,aqua,2)
+line(163,y1,177,y1,aqua,2)
+line(163,y0,177,y0,aqua,2)
+line(170,y1,170,y0,aqua,3)
+arrow(x0,y0,x1,y1,gold,4)
+arc(x0,y0,49,-pi/2,-pi/2+theta,muted,2)
+dot(x0,y0,5,ink)
+dot(x1,y1,5,gold)
+mark(146,142,"d",aqua)
+mark((x0+x1)/2+29,131,"L",gold)
+mark(x0+23+60*sin(theta/2),159,"θ",ink)
+meter("出射角",theta*180/pi,0,"°",muted)
+meter("穿膜路长",L,2,"纳米",gold)

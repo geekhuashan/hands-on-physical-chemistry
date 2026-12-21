@@ -1,0 +1,31 @@
+为什么剩的力越小，掉得越慢？
+移动切点
+金点的高度是σ，红边量出沿切线往右走一秒会降多少，所以σ̇带负号。用正文中τM为5秒的胶，金点从10帕移到约3.68帕时，斜率便从每秒负2帕变成约负0.74帕，切线也更平了。
+===画面===
+const sec=5*t
+const stress=10*exp(-sec/5)
+const slope=-stress/5
+const x=100+65*sec
+const y=245-18*stress
+const dy=-18*slope
+dash(100,65,555,65,faint,2)
+dash(100,155,555,155,faint,2)
+arrow(100,245,580,245,muted,2)
+arrow(100,245,100,40,muted,2)
+mark(76,43,"σ",ink)
+mark(589,264,"t",ink)
+for(let i=0;i<56;i++){
+const a=i/8
+const b=(i+1)/8
+line(100+65*a,245-180*exp(-a/5),100+65*b,245-180*exp(-b/5),blue,3)
+}
+dash(100,y,x,y,muted,1)
+dash(x,y,x,245,muted,1)
+line(x,y,x+65,y,aqua,2)
+arrow(x+65,y,x+65,y+dy,red,2)
+line(x-29,y-dy*29/65,x+83,y+dy*83/65,gold,3)
+ring(x,y,8,ink,1)
+dot(x,y,6,gold)
+mark(x+100,y+dy+12,"σ̇",red)
+meter("剪切应力",stress,2,"Pa",blue)
+meter("应力变化率",slope,2,"Pa/s",red)

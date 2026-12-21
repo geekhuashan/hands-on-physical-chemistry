@@ -1,0 +1,34 @@
+为什么要从倒数里扣一截？
+把浓度推到两倍
+这把尺把温度倒数放大示意。蓝色右端是 1/T₀，金色段长是浓度比的对数乘 2R/ΔH。浓度比从1涨到2，对数从0涨到 ln 2，扣掉的金段变长，分界向左移，读到的温度反而升到约310.5 K。
+===画面===
+const A=60000/(2*8.314)
+const ratio=1+t
+const inv0=1/293
+const delta=log(ratio)/A
+const span=log(2)/A
+const left=104
+const right=530
+const scale=328/span
+const x=right-scale*delta
+const T=1/(inv0-delta)
+box(left,115,right-left,56,blue,0.16,4)
+box(x,115,right-x,56,gold,0.72)
+frame(left,115,right-left,56,blue,2,0.8,4)
+for(let i=0;i<14;i++){
+const xx=left+(right-left)*i/13
+line(xx,159,xx,171,muted,1,0.65)
+}
+line(x,103,x,186,ink,2)
+dash(x,186,x,218,muted,1)
+dash(right,87,right,115,blue,1)
+if(x<right-10){
+arrow(right,96,x,96,gold,2)
+}
+arrow(left-19,198,right+24,198,muted,2)
+line(right,191,right,205,blue,2)
+line(x,191,x,205,ink,2)
+mark(right,68,"1/T₀",blue)
+mark(x,237,"1/T",ink)
+meter("浓度比",ratio,2,"1",gold)
+meter("温度",T,1,"K",blue)

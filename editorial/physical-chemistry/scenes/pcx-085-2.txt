@@ -1,0 +1,44 @@
+温度停住时，热量去了哪？
+给样品供热
+示意锅里的蓝块变矮时，温度停在0℃，供热记入 mL_f。到100℃后，青色水面每降到原来一半，就有10克水变成蒸气，供热记入 mL_v 的一半，也就是22.57千焦。两段升温的热量则各由积分给出。
+===画面===
+const s=4*t
+const a=clip(s)
+const b=clip(s-1)
+const c=clip(s-2)
+const d=clip(s-3)
+const temp=-10+10*a+100*c
+const q=0.42*a+6.68*b+8.36*c+45.14*d
+const ice=1-b
+const water=b-d
+const level=232-66*water
+line(118,114,118,227,ink,4)
+arc(132,227,14,pi/2,pi,ink,4)
+line(132,241,498,241,ink,4)
+arc(498,227,14,0,pi/2,ink,4)
+line(512,227,512,114,ink,4)
+line(117,125,72,125,ink,5)
+line(513,125,558,125,ink,5)
+dash(123,166,507,166,muted,1,0.5)
+box(122,level,386,66*water,aqua,0.25)
+if(water>0){
+line(123,level,507,level,aqua,2.5)
+}
+box(182,232-85*ice,106,85*ice,blue,0.36,5)
+if(ice>0){
+line(194,232-72*ice,264,232-72*ice,blue,2)
+line(264,232-72*ice,277,232-82*ice,blue,2)
+}
+for(let i=0;i<9;i++){
+const f=(i+1)/10
+const x=148+41*i+8*sin(11*d+i)
+const y=143-94*f-17*d
+if(i<9*d){
+oval(x,y,14,5,aqua,0.34)
+line(x-9,y+8,x+4,y+3,aqua,1,0.45)
+}
+}
+arrow(316,274,316,247,gold,3)
+mark(349,266,"Q",ink)
+meter("温度",temp,1,"℃",blue)
+meter("累计供热",q,2,"kJ",gold)

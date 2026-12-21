@@ -1,0 +1,35 @@
+加重四分之一，为啥少两成？
+加上壳料
+蓝色矩形的底边表示总质量 m，高表示整机比能 w，面积表示插口输出的 30 瓦时。加壳后总质量从 0.200 增至 0.250 千克，输出不变，比能便从 150 降至 120 瓦时每千克，少了两成。
+===画面===
+const mass=lerp(0.200,0.250,t)
+const output=0.75*400*0.100
+const specific=output/mass
+const left=115
+const bottom=240
+const width=1600*mass
+const height=1.04*specific
+const originalWidth=1600*0.200
+const originalTop=bottom-1.04*(output/0.200)
+const right=left+width
+const top=bottom-height
+box(left,top,width,height,blue,0.20)
+for(let i=1;i<10;i++){
+const x=left+width*i/10
+line(x,top+1,x,bottom-1,blue,1,0.35)
+}
+dash(left,originalTop,left+originalWidth,originalTop,muted,1.5)
+dash(left+originalWidth,originalTop,left+originalWidth,bottom,muted,1.5)
+dash(right,bottom,right,258,muted,1.2)
+line(left,top,right,top,blue,3)
+line(right,top,right,bottom,blue,3)
+arrow(left,bottom,568,bottom,muted,2)
+arrow(left,bottom,left,55,muted,2)
+mark(left,33,"w",ink)
+mark(586,bottom,"m",ink)
+mark(left+width/2,top+height/2,"W",ink)
+line(left,258,right,258,gold,2)
+line(left,251,left,265,gold,2)
+line(right,251,right,265,gold,2)
+meter("总质量",mass,3,"kg",blue)
+meter("整机比能",specific,0,"Wh/kg",blue)

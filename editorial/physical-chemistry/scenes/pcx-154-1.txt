@@ -1,0 +1,29 @@
+糖为什么也要进分母？
+增加糖的份量
+蓝色水份和金色糖份拼在同一个框里，面积示意物质的量。假设水固定为1摩尔，糖从0.02增至0.20摩尔，整个框就从1.02增至1.20摩尔。xᵦ数的是金色占整个框的几成，所以分母必须把两种都收下。
+===画面===
+const nA=1;
+const nB=lerp(0.02,0.20,t);
+const left=90;
+const top=85;
+const waterWidth=380;
+const sugarWidth=380*nB;
+const right=left+waterWidth+sugarWidth;
+dash(left,65,right,65,muted,1);
+line(left,59,left,71,muted,2);
+line(right,59,right,71,muted,2);
+box(left,top,waterWidth,120,blue,0.16);
+box(left+waterWidth,top,sugarWidth,120,gold,0.65);
+frame(left,top,waterWidth+sugarWidth,120,ink,2);
+line(left+waterWidth,top,left+waterWidth,205,ink,2);
+for(let i=0;i<10;i++){
+const x=left+19+38*i;
+line(x,top+12,x,193,blue,1,0.25);
+}
+mark(280,145,"nₐ",blue);
+mark(left+waterWidth+sugarWidth/2,235,"nᵦ",ink);
+line(left+waterWidth+sugarWidth/2,211,left+waterWidth+sugarWidth/2,219,gold,2);
+mark((left+right)/2,40,"Σn",ink);
+arrow(565,145,590,145,gold,3);
+meter("糖物质的量",nB,2,"mol",gold)
+meter("摩尔分数",nB/(nA+nB),4,"",violet)

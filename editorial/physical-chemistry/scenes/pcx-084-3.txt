@@ -1,0 +1,28 @@
+同升二十度，为何少放热？
+升高终点温度
+从298开尔文起，先反应再升温，或先升温再反应，两路同终点。终温从308调到318开尔文，青箭头比蓝箭头多出的金色一截从98增至196焦耳每摩尔，使反应焓更接近零。
+===画面===
+const dt = 10+10*t
+const base = 205
+const react = base-0.065*94.5*dt
+const prod = base-0.065*104.3*dt
+dash(80,base,552,base,muted,1)
+dash(136,react,502,react,muted,1)
+arrow(151,base,487,base,ink,2.5)
+arrow(151,react,487,prod,ink,2.5)
+arrow(136,base-10,136,react+9,blue,4)
+arrow(502,base-10,502,prod+9,aqua,4)
+line(532,prod,532,react,gold,3)
+line(524,prod,540,prod,gold,2)
+line(524,react,540,react,gold,2)
+ring(136,base,7,blue,2)
+ring(136,react,7,blue,2)
+ring(502,base,7,aqua,2)
+ring(502,prod,7,aqua,2)
+mark(55,205,"T₁",ink)
+mark(55,react,"T₂",ink)
+mark(320,232,"ΔH₁",ink)
+mark(320,(react+prod)/2-20,"ΔH₂",ink)
+mark(573,(react+prod)/2,"δH",gold)
+meter("终点温度",298+dt,1,"K",blue)
+meter("反应焓增量",9.8*dt,0,"J/mol",gold)

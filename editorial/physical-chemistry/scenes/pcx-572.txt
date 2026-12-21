@@ -1,0 +1,80 @@
+氯气加到四倍，落豆快几倍？
+氯气 0.010 M
+氯气 0.040 M
+夹子接力|看木夹在两只杯沿间往返，每换一次杯沿就落一颗豆，对应生成一份氯化氢。|r_{\mathrm{HCl}}=2k_2c_{\mathrm{H_2}}c_{\mathrm{Cl}}
+成对收支|沿右图横轴增大氯气浓度，引发随之加快，氯原子靠成对复合平衡新增，浓度取正平方根。|c_{\mathrm{Cl}}=\sqrt{k_1c_{\mathrm{Cl_2}}/k_t}
+沿线读数|沿金点的水平虚线读生成速率，切换终点可见氯气浓度变为四倍时，生成速率只翻一倍。|r_{\mathrm{HCl}}=2k_2c_{\mathrm{H_2}}\sqrt{k_1c_{\mathrm{Cl_2}}/k_t}
+假设光照、氢气浓度和第三体条件固定，滑动示意逐点比较稳态，主算例每升每秒生成0.004摩尔氯化氢。
+杯沿与豆碟
+浓度与速率
+逐步调高氯气
+===画面===
+const u = ease(t,0,0.94);
+const target = k === 0 ? 0.010 : 0.040;
+const fraction = 0.25 + 0.75*u;
+const chlorine = target*fraction;
+const radical = sqrt(0.01*chlorine/100);
+const rate = 2*100*0.020*radical;
+const steps = (k === 0 ? 8 : 16)*(fraction*sqrt(fraction)-0.125)/0.875;
+const swing = (1-cos(pi*steps))/2;
+const clipX = lerp(107,207,swing);
+const clipY = 109-36*sin(pi*swing);
+const pointX = 382+208*chlorine/0.040;
+const pointY = 244-177*rate/0.008;
+line(46,253,269,253,faint,2);
+dash(111,87,203,87,faint,1);
+arrow(137,73,178,73,aqua,1.5,0.8);
+arrow(178,93,137,93,violet,1.5,0.8);
+for(let i=0;i<2;i++){
+const cupX = 44+140*i;
+const tint = i === 0 ? aqua : violet;
+box(cupX+4,114,78,95,tint,0.10,12);
+line(cupX+2,117,cupX+13,195,muted,2);
+line(cupX+84,117,cupX+73,195,muted,2);
+arc(cupX+43,190,31,0.16,pi-0.16,muted,2);
+oval(cupX+43,118,42,10,tint,0.18);
+arc(cupX+43,118,42,pi+0.19,2*pi-0.19,tint,1,0.25);
+for(let j=0;j<10;j++){
+const angle = pi*j/9;
+line(cupX+43+42*cos(angle),118+10*sin(angle),cupX+43+42*cos(angle+pi/9),118+10*sin(angle+pi/9),tint,2);
+}
+}
+oval(157,230,73,17,blue,0.15);
+line(86,230,99,249,muted,2);
+line(228,230,215,249,muted,2);
+oval(157,249,58,4,muted,0.43);
+oval(157,229,68,13,muted,0.20);
+for(let i=0;i<16;i++){
+const beanX = 110+13*(i-8*floor(i/8));
+const beanY = 225+9*floor(i/8);
+if(i<floor(steps+0.000001)){
+oval(beanX,beanY,5,3.2,gold,0.85);
+}
+}
+line(clipX-11,clipY-36,clipX+4,clipY+8,gold,6);
+line(clipX+11,clipY-36,clipX-4,clipY+8,gold,6);
+dot(clipX,clipY-15,6,muted);
+ring(clipX,clipY-15,5,ink,1.4);
+for(let i=1;i<5;i++){
+line(382+52*i,67,382+52*i,244,faint,1);
+line(382,244-44.25*i,590,244-44.25*i,faint,1);
+}
+arrow(382,244,607,244,muted,1.5);
+arrow(382,244,382,46,muted,1.5);
+mark(361,50,"r",ink);
+mark(607,264,"c",ink);
+for(let i=0;i<48;i++){
+const a = i/48;
+const b = (i+1)/48;
+const traced = max(a,min(b,sqrt(chlorine/0.040)));
+line(382+208*a*a,244-177*a,382+208*b*b,244-177*b,blue,2,0.48);
+line(382+208*a*a,244-177*a,382+208*traced*traced,244-177*traced,aqua,3);
+}
+ring(434,155.5,5,muted,1.5);
+ring(590,67,5,muted,1.5);
+ring(382+52*target/0.040,244-88.5*sqrt(target/0.040),3,ink,1.3);
+dash(382,pointY,pointX,pointY,gold,1,0.65);
+dash(pointX,pointY,pointX,244,gold,1,0.65);
+dot(pointX,pointY,5,gold);
+meter("氯气浓度",chlorine,4,"mol/L",blue);
+meter("生成速率",rate,4,"mol/L/s",blue);

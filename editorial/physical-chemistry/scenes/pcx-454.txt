@@ -1,0 +1,82 @@
+汽水没碰到探头，气样减半会升几毫伏？
+80→40 kPa
+40→20 kPa
+瓶口取气|探头悬在汽水液面上方，随着气样逐渐稀释，瓶颈蓝点变稀，膜后溶解的二氧化碳也随之减少。|c_{\mathrm{CO_2}}=k_Hp
+膜后传递|看膜后青点逐渐变少，内液的碳酸氢根活度近似固定，氢离子活度就和膜外分压按同样比例下降。|a_H=K'p
+读出电压|沿金点向左上方滑动，分压每减半一回，读数就升高约十七点八毫伏，空心点保留本轮起点。|\Delta E=-\frac{RT}{F}\ln\frac{p}{p_i}
+示意把换气画成一系列平衡态，假设温度为298.15开尔文且总压为100千帕，80降至40千帕时电压升约17.8毫伏。
+瓶口与探头
+分压与电压
+逐渐稀释气样
+===画面===
+const startP=k===0?80:40, pressure=startP*lerp(1,0.5,ease(t,0,0.92)), slope=1000*8.314*298.15/96485, voltage=slope*log(80/pressure);
+const startV=slope*log(80/startP), startX=390+(startP-18)*3.25, startY=244-5*startV, currentX=390+(pressure-18)*3.25, currentY=244-5*voltage;
+const underlay=faint, glass=faint;
+box(20,18,274,264,underlay,1,16);
+box(348,18,272,264,underlay,1,16);
+frame(20,18,274,264,faint,1,0.55,16);
+frame(348,18,272,264,faint,1,0.55,16);
+box(48,125,218,146,glass,1,23);
+box(101,55,112,87,glass,1,6);
+box(52,179,210,88,gold,0.17,18);
+box(52,179,210,24,gold,0.14);
+line(54,179,260,179,gold,2,0.83);
+line(63,189,94,189,ink,1,0.26);
+line(247,193,247,249,gold,2,0.26);
+line(102,57,102,115,muted,3);
+line(212,57,212,115,muted,3);
+line(102,115,65,132,muted,3);
+line(212,115,249,132,muted,3);
+arc(71,151,20,pi,1.59*pi,muted,3);
+arc(243,151,20,1.41*pi,2*pi,muted,3);
+line(51,151,51,249,muted,3);
+line(263,151,263,249,muted,3);
+arc(71,249,20,0.5*pi,pi,muted,3);
+arc(243,249,20,0,0.5*pi,muted,3);
+line(71,269,243,269,muted,3);
+box(94,51,126,10,glass,1,5);
+frame(94,51,126,10,muted,2,1,5);
+line(154,24,154,37,ink,3,0.8);
+box(126,33,56,89,blue,0.24,9);
+frame(126,33,56,89,blue,2,1,9);
+box(133,92,42,23,aqua,0.14,4);
+line(138,40,138,79,ink,2,0.32);
+box(146,43,16,55,blue,0.72,7);
+oval(154,96,8,4,ink,0.8);
+box(126,116,56,7,aqua,0.8,3);
+for(let j=0;j<7;j++){
+line(131+7*j,117,134+7*j,121,glass,1,0.9);
+}
+arrow(154,148,154,125,blue,2,0.4+0.5*pressure/80);
+for(let i=0;i<20;i++){
+const col=i-10*floor(i/10), row=floor(i/10), drift=2*sin(15*t+i), gasAlpha=clip(pressure/4-((i*7)-20*floor(i*7/20)));
+dot(70+19*col+drift,150+17*row+2*cos(12*t+i),3.3,blue,gasAlpha);
+}
+for(let h=0;h<8;h++){
+const side=h<4?0:1, bead=h-4*side;
+dot(135+27*side+3.1*bead,108-4*(bead-2*floor(bead/2))+sin(13*t+h),1.9,aqua,clip(pressure/10-h));
+}
+for(let g=0;g<5;g++){
+line(390,244-40*g,604,244-40*g,faint,1,0.58);
+line(390+50*g,64,390+50*g,244,faint,1,0.44);
+}
+arrow(390,244,609,244,muted,2);
+arrow(390,244,390,48,muted,2);
+mark(375,38,"ΔE",ink);
+mark(604,265,"p",ink);
+for(let n=0;n<66;n++){
+const p1=18+n, p2=p1+1, x1=390+3.25*n, x2=x1+3.25;
+line(x1,244-5*slope*log(80/p1),x2,244-5*slope*log(80/p2),blue,2,0.64);
+const a=max(pressure,p1), b=min(startP,p2);
+if(b>a){
+line(390+3.25*(a-18),244-5*slope*log(80/a),390+3.25*(b-18),244-5*slope*log(80/b),gold,3);
+}
+}
+dash(startX,244,startX,startY,muted,1,0.7);
+dash(390,currentY,currentX,currentY,gold,1,0.7);
+dash(currentX,244,currentX,currentY,gold,1,0.7);
+dot(startX,startY,6,underlay);
+ring(startX,startY,6,ink,1.5);
+dot(currentX,currentY,4,gold);
+meter("分压",pressure,1,"kPa",blue);
+meter("较原气升",voltage,1,"mV",gold);

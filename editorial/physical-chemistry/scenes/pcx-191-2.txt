@@ -1,0 +1,32 @@
+油水等量取样，P比什么？
+降低水相pH
+示意框取同样体积。青绿水层和琥珀油层里，蓝点都代表HA。pH从5.8降到3.8，两框的蓝点都变密，油框始终是水框的8倍。体积相同，点数就能直接比浓度，油框除以水框得到P。
+===画面===
+const pH = 5.8 - 2 * t
+const r = pow(10, pH - 4.8)
+const P = 8
+const D = P / (1 + r)
+const Fo = D * 20 / (D * 20 + 80)
+const oil = 48 * Fo
+const water = oil / P
+box(110,133,420,133,aqua,0.15,12)
+box(110,35,420,99,gold,0.14,12)
+frame(110,35,420,231,ink,2,0.8,12)
+line(111,133,529,133,muted,2)
+frame(148,56,344,62,gold,2,0.85,5)
+frame(148,153,344,62,aqua,2,0.85,5)
+mark(80,87,"o",gold)
+mark(80,183,"w",aqua)
+mark(560,87,"HA",blue)
+mark(560,183,"HA",blue)
+for(let i=0;i<32;i++){
+const col = floor(i / 2)
+const row = i - 2 * col
+const slot = 13 * i - 32 * floor(13 * i / 32)
+const x = 162 + 21 * col + 7 * row
+const y = 73 + 28 * row
+dot(x,y,5,blue,clip(oil-slot))
+dot(x,y+97,5,blue,clip(water-slot))
+}
+meter("水相酸度",pH,1,"pH",gold)
+meter("分配比",P,1,"1",blue)

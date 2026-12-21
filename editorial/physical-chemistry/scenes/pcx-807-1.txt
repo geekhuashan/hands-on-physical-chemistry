@@ -1,0 +1,37 @@
+斜率为正，J怎么是负的？
+抬高观察点
+示意中，灰色水平虚线从切面上方0.35毫米升到1.25毫米。沿金色切线往上看，蓝线朝右，说明高度x增加时密度P也增加。氧净往密度较低处走，红箭头向下，和x的正方向相反，所以J带负号。
+===画面===
+const x = lerp(0.35,1.25,t)
+const a = 2
+const D = 20
+const time = 0.05
+const q = 4*D*time
+const c = 1/sqrt(pi*q)
+const left = exp(-pow(x-a,2)/q)
+const right = exp(-pow(x+a,2)/q)
+const p = c*(left-right)
+const slope = c*(2*(x+a)*right-2*(x-a)*left)/q
+const j = -D*slope
+const px = 120+1050*p
+const py = 249-40*x
+arrow(120,249,120,36,muted,2)
+arrow(120,249,556,249,muted,2)
+dash(120,py,505,py,muted,1,0.55)
+for(let i=0;i<64;i++){
+const h = 5*i/64
+const next = h+5/64
+const lo = c*(exp(-pow(h-a,2)/q)-exp(-pow(h+a,2)/q))
+const hi = c*(exp(-pow(next-a,2)/q)-exp(-pow(next+a,2)/q))
+line(120+1050*lo,249-40*h,120+1050*hi,249-40*next,blue,3)
+}
+line(px-315*slope,py+12,px+315*slope,py-12,gold,4)
+dot(px,py,5,gold)
+arrow(505,py,505,py-7*j,red,4)
+mark(94,39,"x",muted)
+mark(573,249,"P",muted)
+mark(99,264,"0",muted)
+mark(px+315*slope+31,py-24,"∂ₓP",ink)
+mark(534,py-3.5*j,"J",red)
+meter("切线斜率",slope,3,"mm⁻²",gold)
+meter("净通量",j,2,"s⁻¹",red)

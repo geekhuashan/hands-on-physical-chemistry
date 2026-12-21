@@ -1,0 +1,32 @@
+每段乘一样多，怎么越长越快？
+推进增长时间
+假设 λ 为 0.050 每秒。三根半径是相隔 10 秒的误差 δ，越晚的越长。每隔 10 秒都乘 e⁰·⁵，约 1.65 倍。外圈起算时的半径更长，同样乘 1.65，增加的那一截也更长。
+===画面===
+const s=20*t
+const d=0.001*exp(0.050*s)
+const d1=d*exp(0.050*10)
+const d2=d*exp(0.050*20)
+const scale=14500
+const r=scale*d
+const r1=scale*d1
+const r2=scale*d2
+const cx=304
+const cy=150
+ring(cx,cy,r2,violet,2)
+ring(cx,cy,r1,aqua,2)
+ring(cx,cy,r,blue,2)
+line(cx,cy,cx-r,cy,blue,3)
+line(cx,cy,cx+r1*0.6,cy-r1*0.8,aqua,3)
+line(cx,cy,cx+r2*0.8,cy+r2*0.6,violet,3)
+dot(cx,cy,4,ink)
+dot(cx-r,cy,4,blue)
+dot(cx+r1*0.6,cy-r1*0.8,4,aqua)
+dot(cx+r2*0.8,cy+r2*0.6,4,violet)
+dash(cx-r-6,cy,159,cy,blue,1)
+dash(cx+r1*0.6+4,cy-r1*0.8-4,438,68,aqua,1)
+dash(cx+r2*0.8+5,cy+r2*0.6+3,470,234,violet,1)
+mark(139,150,"δ",blue)
+mark(458,65,"δ′",aqua)
+mark(492,238,"δ″",violet)
+meter("内圈误差",d,5,"",blue)
+meter("外圈误差",d2,5,"",violet)

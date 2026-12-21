@@ -1,0 +1,32 @@
+两条路为什么都除以aA？
+降低第一路能量
+示意杯中，蓝块B和青块C用同一段墨色A做分母，浅灰段是溶剂。拖动时，墨色段变窄，青块也按同一倍数变窄，所以aC除以aA仍约为1.50。蓝块变宽，它除以aA所得的K₁就升高。
+===画面===
+const rt=8.314*298
+const k1=exp((3000+2000*t)/rt)
+const k2=exp(1000/rt)
+const wa=280/(1+k1+k2)
+const wb=wa*k1
+const wc=wa*k2
+const xa=40+wb
+const xc=xa+wa
+const mb=40+wb/2
+const ma=xa+wa/2
+const mc=xc+wc/2
+box(40,107,560,80,faint,0.72,10)
+box(40,107,wb,80,blue,0.64,5)
+box(xa,107,wa,80,ink,0.78)
+box(xc,107,wc,80,aqua,0.72)
+frame(40,107,560,80,muted,2,0.85,10)
+mark(mb,77,"B",blue)
+mark(ma,77,"A",ink)
+mark(mc,77,"C",aqua)
+line(mb,187,mb,226,blue,2)
+line(ma,187,ma,226,ink,2)
+line(mc,187,mc,226,aqua,2)
+arrow(ma-5,208,mb+5,208,blue,2)
+arrow(mb+5,226,ma-5,226,ink,2)
+arrow(ma+5,208,mc-5,208,aqua,2)
+arrow(mc-5,226,ma+5,226,ink,2)
+meter("平衡常数一",k1,2,"",blue)
+meter("平衡常数二",k2,2,"",aqua)

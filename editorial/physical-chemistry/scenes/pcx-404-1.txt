@@ -1,0 +1,40 @@
+自由离子浓度为什么要平方？
+拆开离子对
+示意中，c 固定为 0.10 摩尔每升。左边蓝边和青边各长 αc，对应两种自由离子的浓度，从 0.020 一起增到 0.050。两条边相乘就是方格面积，也就是分子里的 (αc)²。右边金色一截是分母里的 (1−α)c。
+===画面===
+const a=0.2+0.3*t
+const c=0.10
+const free=a*c
+const paired=(1-a)*c
+const s=2400*free
+const x=83
+const y=229
+const r=350
+const w=2400*c
+const split=r+2400*free
+dash(x,76,x,229,muted,1,0.45)
+dash(x,229,x+132,229,muted,1,0.45)
+box(x,y-s,s,s,blue,0.14)
+for(let i=1;i<5;i++){
+const d=i*s/5
+line(x+d,y-s,x+d,y,blue,1,0.45)
+line(x,y-d,x+s,y-d,blue,1,0.45)
+}
+frame(x,y-s,s,s,blue,1.5,0.65)
+line(x,y,x+s,y,blue,4)
+line(x,y-s,x,y,aqua,4)
+mark(x+s/2,257,"αc",blue)
+mark(44,y-s/2,"αc",aqua)
+line(x+s+13,y-s/2,r-16,161,faint,1.5)
+box(r,140,w,42,faint,0.45,6)
+box(r,140,split-r,42,blue,0.22)
+box(split,140,r+w-split,42,gold,0.56)
+frame(r,140,w,42,muted,1.5,0.8,6)
+line(split,135,split,187,ink,2)
+line(r,109,r+w,109,muted,1.5)
+line(r,104,r,114,muted,1.5)
+line(r+w,104,r+w,114,muted,1.5)
+mark(r+w/2,83,"c",ink)
+mark((r+split)/2,208,"αc",blue)
+meter("各色自由",free,3,"mol/L",blue)
+meter("离子对",paired,3,"mol/L",gold)

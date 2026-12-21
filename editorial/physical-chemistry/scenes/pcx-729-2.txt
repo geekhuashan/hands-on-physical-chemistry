@@ -1,0 +1,36 @@
+水片少掉的染料去哪了？
+拉宽水片
+示意中，两张网面积A各为1平方厘米。10秒内，青箭头送进2纳摩尔，金箭头带走2.5到3.5纳摩尔。拉大Δx，右网移到J更大的地方，出账比进账多，水片的Δc就是负的。
+===画面===
+const dx = 0.5 + t
+const right = 245 + 135 * dx
+const depth = 32
+const leftFlow = 2
+const rightFlow = 2 + dx
+const elapsed = 10
+const area = 0.0001
+const lost = (leftFlow - rightFlow) * 1000 * area * elapsed
+box(77,91,464,120,aqua,0.09,13)
+frame(77,91,464,120,muted,1,0.45,13)
+box(245,91,right - 245,120,blue,0.21)
+line(245,91,245 + depth,65,blue,2)
+line(245 + depth,65,right + depth,65,blue,2)
+line(right + depth,65,right,91,blue,2)
+line(right + depth,65,right + depth,185,blue,2)
+line(right + depth,185,right,211,blue,2)
+for(let i=0;i<7;i++){
+const y = 91 + 20 * i
+line(245,y,245 + depth,y - 26,muted,1,0.75)
+line(right,y,right + depth,y - 26,muted,1,0.75)
+}
+line(245,91,245,211,ink,2)
+line(right,91,right,211,ink,2)
+arrow(187,147,187 + 41 * leftFlow,147,aqua,5)
+arrow(right - 18,172,right - 18 + 41 * rightFlow,172,gold,5)
+dash(245,218,245,245,muted,1)
+dash(right,218,right,245,muted,1)
+line(245,243,right,243,ink,2)
+mark((245 + right) / 2,266,"Δx",ink)
+mark(227,67,"A",ink)
+meter("水片厚度",dx,2,"mm",blue)
+meter("片内增量",lost,2,"nmol",red)

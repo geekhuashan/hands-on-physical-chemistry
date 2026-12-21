@@ -1,0 +1,34 @@
+酒精降得多，水怎么接得住？
+放大邻瓶间隔
+在起点配比0.80处作切线示意。蓝片宽占两成，对应x_A，青片宽占八成，对应x_B。把间隔拖到0.01，蓝片向下伸得有青片向上伸的四倍，两片面积仍相等，所以乘上各自占比后正负刚好抵消。
+===画面===
+const step=lerp(0.002,0.01,t)
+const changeA=-2*step
+const changeB=0.50*step
+const widthA=100
+const widthB=400
+const hA=-changeA*5300
+const hB=changeB*5300
+const y=146
+box(70,y,widthA,hA,blue,0.20)
+frame(70,y,widthA,hA,blue,2)
+box(170,y-hB,widthB,hB,aqua,0.24)
+frame(170,y-hB,widthB,hB,aqua,2)
+for(let i=1;i<4;i++){
+line(70,y+hA*i/4,170,y+hA*i/4,blue,1,0.46)
+line(170+100*i,y-hB,170+100*i,y,aqua,1,0.52)
+}
+line(60,y,581,y,muted,1.5)
+arrow(54,y,54,y+hA,red,2)
+arrow(586,y,586,y-hB,aqua,2)
+line(70,82,170,82,blue,2)
+line(170,82,570,82,aqua,2)
+line(70,77,70,87,blue,2)
+line(170,77,170,87,muted,2)
+line(570,77,570,87,aqua,2)
+mark(120,61,"x_A",blue)
+mark(370,61,"x_B",aqua)
+mark(122,119,"−",red)
+mark(370,104,"+",aqua)
+meter("酒精变化",changeA,3,"RT",blue)
+meter("水变化",changeB,3,"RT",aqua)

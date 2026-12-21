@@ -1,0 +1,39 @@
+两小针各抬高多少？
+同时推两针
+两针始终等摩尔加料。起点水和乙醇的偏摩尔体积分别为16和56毫升每摩尔。青段和紫段表示各自的偏摩尔体积乘加料量，首尾相接给出总体积的一阶增量。
+===画面===
+const dn = 0.010 + 0.020*t
+const water = 16*dn
+const ethanol = 56*dn
+const piston = 100 + 2600*dn
+const y0 = 228
+const yw = y0 - 67*water
+const yv = yw - 67*ethanol
+frame(90,90,160,32,ink,2,4)
+frame(90,164,160,32,ink,2,4)
+box(piston,94,246-piston,24,aqua,0.45)
+box(piston,168,246-piston,24,violet,0.45)
+line(52,106,piston,106,muted,3)
+line(52,180,piston,180,muted,3)
+line(52,93,52,119,ink,3)
+line(52,167,52,193,ink,3)
+line(piston,92,piston,120,ink,4)
+line(piston,166,piston,194,ink,4)
+line(250,106,310,106,aqua,3)
+line(250,180,310,180,violet,3)
+line(310,106,360,51,aqua,3)
+line(310,180,389,51,violet,3)
+arrow(360,51,360,75,aqua,3)
+arrow(389,51,389,75,violet,3)
+box(342,yv,119,261-yv,blue,0.23)
+line(342,79,342,261,ink)
+line(461,79,461,261,ink)
+line(342,261,461,261,ink)
+line(342,yv,461,yv,blue,3)
+dash(342,y0,498,y0,muted,1)
+dash(461,yv,498,yv,muted,1)
+line(499,y0,499,yw,aqua,6)
+line(499,yw,499,yv,violet,6)
+mark(552,152,"dV",ink)
+meter("水的增量",water,2,"mL",aqua)
+meter("乙醇增量",ethanol,2,"mL",violet)

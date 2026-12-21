@@ -1,0 +1,27 @@
+一份氧气够几个金属接氧？
+推进氧化计量
+两个青圆合起来代表一摩尔氧气所含的氧。拖到右端，每个青圆各停在一个蓝色M旁，表示一摩尔O₂与两摩尔M反应，生成两摩尔MO。圆的位置只示意计量。
+===画面===
+const p=ease(t,0,1)
+const x=167+253*p
+const spread=17+42*p
+const glow=0.18+0.62*p
+box(353,67,204,166,faint,0.65,14)
+frame(353,67,204,166,muted,1,0.65,14)
+line(354,150,556,150,muted,1,0.45)
+for(let i=0;i<2;i++){
+const y=91+i*118
+box(438,y-18,74,36,blue,0.19,7)
+frame(438,y-18,74,36,blue,2,0.9,7)
+ring(420,y,15,aqua,2,glow)
+mark(475,y,"M",blue)
+}
+dash(190,133,400,91,muted,1,0.45)
+dash(190,167,400,209,muted,1,0.45)
+ring(167,150,36,aqua,1,0.45)
+dot(x,150-spread,10,aqua)
+dot(x,150+spread,10,aqua)
+mark(104,150,"O₂",ink)
+mark(549,48,"MO",ink)
+meter("氧气用量",1,0,"mol",aqua)
+meter("生成氧化物",2*p,2,"mol",blue)

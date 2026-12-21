@@ -1,0 +1,32 @@
+两沿扫过一样多，怎么还会变浓？
+向右推液段
+示意取同样厚的两片。右窗蓝点对应进料c₀，左窗青点对应出料kcL。起步时两边每立方厘米分别带进10微克、带走5微克。同体积只需比较浓度，差额摊进长为l的液段，液体就变浓。
+===画面===
+const x=19.4*t
+const cL=20-10*exp(-0.05*x)
+const cS=0.5*cL
+const left=55+17*x
+const right=left+170
+const dx=17*0.6
+box(55,82,510,48,faint,1,5)
+box(55,82,left-55,48,aqua,0.26)
+box(left,82,170,48,gold,0.34)
+frame(55,82,510,48,muted,2,1,5)
+box(left,82,dx,48,aqua,0.88)
+box(right,82,dx,48,blue,0.81)
+arrow(left+52,60,left+112,60,gold,3)
+mark(left+85,106,"l",ink)
+line(left+dx/2,131,205,182,aqua,2)
+line(right+dx/2,131,435,182,blue,2)
+frame(143,182,124,70,aqua,2,1,6)
+frame(373,182,124,70,blue,2,1,6)
+for(let i=0;i<10;i++){
+const col=i-5*floor(i/5)
+const row=floor(i/5)
+dot(163+21*col,204+25*row,4,aqua,clip(cS-i))
+dot(393+21*col,204+25*row,4,blue)
+}
+mark(205,270,"kcL",ink)
+mark(435,270,"c₀",ink)
+meter("进料浓度",10,0,"μg/cm³",blue)
+meter("出料浓度",cS,2,"μg/cm³",aqua)

@@ -1,0 +1,37 @@
+两边都在推，合力朝哪？
+拉开盘面
+墙在左侧，灰括线标出投影面积A在剖面中的宽度。蓝、青箭头分别表示外压和盘内压强产生的推力，金箭头表示两者的合力。容积为1.25毫升时，100牛顿减去80牛顿，剩下朝墙的20牛顿。
+===画面===
+const volume=1+t
+const inner=100/volume
+const force=100-inner
+const depth=1.25*volume
+const rim=222
+const center=rim+96*depth
+box(187,52,35,173,faint,1,3)
+line(rim,52,rim,225,ink,3)
+for(let i=0;i<32;i++){
+const u=i/32
+const v=(i+1)/32
+const x1=rim+96*depth*sin(pi*u)
+const x2=rim+96*depth*sin(pi*v)
+box(rim,74+4*u*32,max(x1,x2)-rim,4,aqua,0.12)
+line(x1,74+128*u,x2,74+128*v,ink,3)
+}
+dot(rim,74,5,ink)
+dot(rim,202,5,ink)
+dash(158,74,rim-7,74,muted,1)
+dash(158,202,rim-7,202,muted,1)
+line(158,74,158,202,muted,2)
+mark(128,139,"A",muted)
+arrow(center+113,138,center+8,138,blue,4)
+arrow(center-8-1.05*inner,138,center-8,138,aqua,4)
+mark(center+60,107,"pₐ",blue)
+mark(center-58,107,"p₂",aqua)
+dot(367,252,3,gold)
+if(force>0){
+arrow(367,252,367-1.05*force,252,gold,4)
+}
+mark(421,252,"F⊥",gold)
+meter("盘内推力",inner,1,"N",aqua)
+meter("压紧力",force,1,"N",gold)

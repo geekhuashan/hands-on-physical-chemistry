@@ -1,0 +1,34 @@
+底板变宽，蒸气压会变吗？
+加宽气室底板
+示意中两种蒸气同温，油和水都还有液相。底板从10增到20平方厘米时，向下的总托力从10.13增到20.26牛。力和受力面积一起翻倍，相除后p仍是101.3千帕，也就是两种分压之和。
+===画面===
+const area=10+10*t
+const pA=0.7
+const pB=100.6
+const p=pA+pB
+const w=244*area/10
+const l=320-w/2
+const r=320+w/2
+frame(l,72,w,119,muted,2,1,13)
+box(l+2,75,w-4,112,blue,0.08,10)
+box(l-6,187,w+12,11,ink,1,4)
+for(let i=0;i<20;i++){
+const x=l+14+(w-28)*(i+0.5)/20
+const y=104+57*(0.5+0.5*sin(i*4.7))
+dot(x,y,2.6,blue,0.65)
+}
+dot(308,113,4,gold)
+dot(352,149,4,gold)
+mark(280,101,"A",gold)
+mark(383,129,"B",blue)
+for(let i=0;i<5;i++){
+const x=l+w*(i+1)/6
+arrow(x,169,x,222,ink,2)
+}
+dash(l,207,l,249,muted)
+dash(r,207,r,249,muted)
+arrow(320,246,l,246,muted,2)
+arrow(320,246,r,246,muted,2)
+mark(320,53,"p",ink)
+meter("底板面积",area,1,"cm²",blue)
+meter("总托力",p*area*0.1,2,"N",gold)

@@ -1,0 +1,34 @@
+通量剩几成，失水也剩几成吗？
+增大膜阻
+两盘剖面等宽，虚线是共同起始水位，浅色空带把失水体积用同一倍数放大。沿用正文假设，左盘一小时少6克，右盘随膜阻增大从3克降到1.5克。面积与时间相同，J/J₀从二分之一降到四分之一，失水也同比缩小。
+===画面===
+const Rm=300+600*t;
+const ratio=300/(300+Rm);
+const loss=6*ratio;
+const y0=118;
+const yl=y0+7*6;
+const yr=y0+7*loss;
+dash(65,y0,575,y0,muted,1);
+box(75,y0,205,yl-y0,blue,0.07);
+box(360,y0,205,yr-y0,aqua,0.07);
+box(75,yl,205,250-yl,blue,0.2);
+box(360,yr,205,250-yr,aqua,0.2);
+line(65,100,75,250,ink,3);
+line(75,250,280,250,ink,3);
+line(280,250,290,100,ink,3);
+line(350,100,360,250,ink,3);
+line(360,250,565,250,ink,3);
+line(565,250,575,100,ink,3);
+line(75,yl,280,yl,blue,3);
+line(360,yr,565,yr,aqua,3);
+line(365,yr-4,560,yr-4,gold,4);
+for(let i=0;i<12;i++){
+const x=372+16*i;
+oval(x,yr-5,5,2,gold);
+}
+arrow(178,yl-8,178,58,blue,5);
+arrow(463,yr-10,463,yr-10-94*ratio,aqua,5);
+mark(178,35,"J₀",ink);
+mark(463,35,"J",ink);
+meter("通量比",ratio,2,"",aqua);
+meter("铺膜失水",loss,2,"克",gold);

@@ -1,0 +1,80 @@
+绝缘层薄半纳米，电子多容易漏出？
+厚度 3.0 nm
+厚度 2.5 nm
+拔下U盘|从拔下的金属插头看向芯片剖面，金色游标沿绝缘层厚度方向向右扫过。|0\le x\le d
+薄墙里的波|右上蓝线画出墙内的衰减波幅，每向右走同样远，波幅就乘上同一个比例。|\psi(x)/\psi(0)=e^{-\kappa x}
+出口比一比|右下用对数刻度追踪波幅的平方，切换厚度看出口，薄层的因子约大一百六十七倍。|T\propto e^{-2\kappa d}
+假设矩形势垒比电子能量高一电子伏，三纳米出口的透射指数因子约为四点六乘十的负十四次方，剖面厚度为示意。
+U盘与浮栅
+波幅与平方
+沿厚度扫过
+===画面===
+const d=k===0?3:2.5, u=ease(t,0,0.94), x=d*u, decay=5.12, amp=exp(-decay*x), factor=amp*amp;
+const gate=111, span=45*d, edge=gate+span, probe=gate+45*x;
+const gx=382, step=70, end=gx+step*d, px=gx+step*x, base=119, top=38, low=175, bottom=251, py=base-(base-top)*amp, qy=low+(bottom-low)*x/3;
+box(43,40,157,62,blue,0.23,13);
+frame(43,40,157,62,blue,2,13);
+line(55,50,165,50,blue,2,0.55);
+box(198,50,73,42,muted,0.42,5);
+frame(198,50,73,42,muted,2,5);
+box(218,59,13,9,ink,0.65,2);
+box(240,59,13,9,ink,0.65,2);
+line(207,81,260,81,muted,2);
+ring(59,71,5,muted,1.5);
+box(120,59,31,24,aqua,0.24,3);
+frame(120,59,31,24,aqua,1.5,3);
+for(let i=0;i<4;i++){
+line(116,62+6*i,120,62+6*i,aqua,1.5);
+line(151,62+6*i,155,62+6*i,aqua,1.5);
+}
+dash(120,84,41,157,muted,1,0.65);
+dash(151,84,279,157,muted,1,0.65);
+box(34,154,252,93,blue,0.07,9);
+frame(34,154,252,93,muted,1,9);
+box(41,170,70,60,blue,0.32,4);
+box(gate,170,span,60,aqua,0.12);
+box(edge,170,279-edge,60,blue,0.27,4);
+frame(gate,170,span,60,aqua,1.5);
+box(gate,170,max(0.01,probe-gate),60,aqua,0.16);
+for(let i=0;i<3;i++){
+line(51,186+14*i,63,186+14*i,aqua,2,0.8);
+}
+arrow(77,200,104,200,aqua,2);
+dash(gate,165,gate,258,muted,1,0.7);
+dash(edge,165,edge,258,muted,1,0.7);
+for(let i=0;i<7;i++){
+const tick=gate+22.5*i;
+line(tick,246,tick,251,muted,1,0.65);
+}
+line(probe,164,probe,240,gold,2);
+dot(probe,200,4,gold);
+line(gx,base,606,base,muted,1.5);
+line(gx,base,gx,31,muted,1.5);
+line(gx,bottom,606,bottom,muted,1.5);
+line(gx,bottom,gx,167,muted,1.5);
+mark(357,41,"ψ",ink);
+mark(358,177,"lg",ink);
+mark(609,271,"x",ink);
+for(let i=1;i<4;i++){
+const gridX=gx+step*i;
+line(gridX,34,gridX,base,faint,1,0.55);
+line(gridX,low,gridX,bottom,faint,1,0.55);
+}
+dash(end,35,end,base,aqua,1,0.55);
+dash(end,low,end,bottom,aqua,1,0.55);
+for(let i=0;i<60;i++){
+const a=d*i/60, b=d*(i+1)/60, c=min(b,x);
+line(gx+step*a,base-(base-top)*exp(-decay*a),gx+step*b,base-(base-top)*exp(-decay*b),blue,2,0.48);
+if(x>a){
+line(gx+step*a,base-(base-top)*exp(-decay*a),gx+step*c,base-(base-top)*exp(-decay*c),aqua,2.6);
+}
+}
+line(gx,low,end,low+(bottom-low)*d/3,blue,2,0.48);
+line(gx,low,px,qy,aqua,2.6);
+dash(px,py,px,base,gold,1,0.65);
+dash(px,qy,px,bottom,gold,1,0.65);
+dash(gx,qy,px,qy,gold,1,0.65);
+dot(px,py,4,gold);
+dot(px,qy,4,gold);
+meter("扫过距离",x,2,"nm",blue);
+meter("平方因子",factor,3,"",blue);

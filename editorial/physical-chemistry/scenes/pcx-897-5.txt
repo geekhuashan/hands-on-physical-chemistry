@@ -1,0 +1,38 @@
+两段怎么刚好拼成第三段？
+改变珠阵宽高
+四颗等重珠始终共面，各自到中心的距离保持不变。珠阵变宽时，珠子到a轴更近，到b轴更远，蓝块和青块的读数一减一增。两块长度之和始终等于紫框的长度。
+===画面===
+const share = 0.75 - 0.5 * t
+const total = 0.025
+const aInv = total * share
+const bInv = total * (1 - share)
+const dx = 108 * sqrt(1 - share)
+const dy = 108 * sqrt(share)
+const cx = 182
+const cy = 148
+const tileX = 333
+const tileY = 111
+const width = 252
+const split = tileX + width * share
+line(cx - 120, cy, cx + 120, cy, muted, 2)
+line(cx, cy - 108, cx, cy + 108, muted, 2)
+frame(cx - dx, cy - dy, 2 * dx, 2 * dy, faint, 2)
+line(cx, cy, cx + dx, cy, aqua, 4)
+line(cx + dx, cy, cx + dx, cy - dy, blue, 4)
+line(cx, cy, cx + dx, cy - dy, violet, 2)
+dot(cx - dx, cy - dy, 9, gold)
+dot(cx + dx, cy - dy, 9, gold)
+dot(cx - dx, cy + dy, 9, gold)
+dot(cx + dx, cy + dy, 9, gold)
+dot(cx, cy, 4, ink)
+mark(305, 128, "a", muted)
+mark(162, 40, "b", muted)
+box(tileX, tileY, width * share, 74, blue, 0.23)
+box(split, tileY, width * (1 - share), 74, aqua, 0.25)
+line(split, tileY, split, tileY + 74, ink, 2)
+frame(tileX, tileY, width, 74, violet, 3)
+mark((tileX + split) / 2, 148, "1/A", blue)
+mark((split + tileX + width) / 2, 148, "1/B", ink)
+mark(tileX + width / 2, 217, "1/C", violet)
+meter("蓝块倒数", aInv, 5, "GHz⁻¹", blue)
+meter("青块倒数", bInv, 5, "GHz⁻¹", aqua)

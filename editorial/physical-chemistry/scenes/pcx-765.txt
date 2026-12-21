@@ -1,0 +1,77 @@
+第三道色带要等几小时？
+间距参数0.5
+间距参数1
+从端渗入|从左端加料，青色标记向右推进，右图同一位置对应的时间可由距离平方算出。|\;t_n=x_n^2/D_*
+成带留白|到达成带位置时紫带在原处显现，近旁因耗料而变淡，下方两段金线对比带心间距。|\;x_{n+1}-x_n=px_n
+读出等待|沿右图横线看各带的出现时刻，时刻按距离倍数的平方增长，两次等待要分别作差。|\;\frac{t_{n+1}}{t_n}=(1+p)^2
+假设有效常数为每小时一平方毫米，推进标记用来示意成带时间律，两档的第一道带都在第4小时出现在距加料端2毫米处。
+侧放凝胶管
+距离与时刻
+推进扩散标记
+===画面===
+const p=k===0?0.5:1, ratio=1+p, second=2*ratio, third=second*ratio, u=clip(t/0.94), x=third*u, hours=x*x;
+const start=64, scale=25, tip=start+scale*x, gx=382, gy=254, sx=26, sy=3.25, px=gx+sx*x, py=gy-sy*hours;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(29,103,254,86,blue,0.17,19);
+box(33,109,32,74,aqua,0.29,12);
+box(65,109,212,74,blue,0.12,12);
+for(let i=0;i<42;i++){
+const d=(i+0.5)/5, col=start+d*scale, reach=0.48*exp(-pow(d/max(0.04,x),2)), q1=x>=2?exp(-pow((d-2)/0.29,2)):0, q2=x>=second?exp(-pow((d-second)/0.29,2)):0, q3=x>=third?exp(-pow((d-third)/0.29,2)):0, alpha=reach*(1-0.84*max(q1,max(q2,q3)));
+line(col,115,col,177,aqua,5,alpha);
+dot(col,124+8*sin(i*2.1),1.1,aqua,alpha);
+dot(col,164+7*cos(i*1.7),1.1,aqua,alpha);
+}
+frame(29,103,254,86,muted,2,19);
+line(43,110,269,110,ink,1,0.43);
+line(43,182,269,182,ink,1,0.25);
+dash(start,111,start,181,ink,1,0.6);
+arrow(38,146,60,146,aqua,2,0.85);
+dash(tip,116,tip,176,aqua,1.5,0.95);
+dot(tip,116,3,aqua);
+for(let j=0;j<3;j++){
+const pos=2*pow(ratio,j), bx=start+pos*scale;
+if(x>=pos){
+box(bx-3,112,6,68,violet,0.94,2);
+line(bx+1,116,bx+1,175,ink,1,0.45);
+dash(bx,190,bx,239,violet,1,0.65);
+}
+}
+line(start,207,276,207,muted,1.4,0.85);
+for(let i=0;i<17;i++){
+const tick=start+i*scale/2;
+line(tick,207,tick,207+(i%2===0?8:4),muted,1,0.8);
+}
+if(x>=second){
+line(start+2*scale,230,start+second*scale,230,gold,2);
+dot(start+2*scale,230,2.5,gold);
+dot(start+second*scale,230,2.5,gold);
+}
+if(x>=third){
+line(start+second*scale,239,start+third*scale,239,gold,2);
+dot(start+second*scale,239,2.5,gold);
+dot(start+third*scale,239,2.5,gold);
+}
+arrow(gx,gy,602,gy,muted,1.6);
+arrow(gx,gy,gx,32,muted,1.6);
+mark(605,267,"x",ink);
+mark(365,39,"t",ink);
+for(let i=0;i<40;i++){
+const a=8*i/40, b=8*(i+1)/40, c=x*i/40, d=x*(i+1)/40;
+line(gx+sx*a,gy-sy*a*a,gx+sx*b,gy-sy*b*b,blue,1.4,0.38);
+line(gx+sx*c,gy-sy*c*c,gx+sx*d,gy-sy*d*d,blue,2.8,0.95);
+}
+for(let j=0;j<3;j++){
+const pos=2*pow(ratio,j), bx=gx+sx*pos, by=gy-sy*pos*pos;
+if(x>=pos){
+dash(gx,by,bx,by,violet,1,0.8);
+dash(bx,by,bx,gy,violet,1,0.62);
+ring(bx,by,5,violet,2);
+}
+}
+dash(gx,py,px,py,gold,1,0.72);
+dash(px,py,px,gy,gold,1,0.72);
+ring(gx,gy,3,muted,1);
+dot(px,py,3.6,gold);
+meter("推进距离",x,2,"mm",blue);
+meter("加料后",hours,2,"h",blue);

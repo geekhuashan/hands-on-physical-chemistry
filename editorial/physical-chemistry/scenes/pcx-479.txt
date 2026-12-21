@@ -1,0 +1,77 @@
+同样电量，铜片为何少长一截？
+副反应20%
+副反应40%
+铜片入槽|看左侧铜片镀层渐厚，气泡沿片边上浮，右侧亮点随累计电量向右移动。|q=q_M+q_{side}
+电荷分流|沿右图竖线看，蓝点是全部电荷镀铜的上限，金点因副反应分流而降低。|q_M=(1-f)q
+称出增重|看金点沿斜线升至终点，用铜所得电荷除以二倍法拉第常数再乘摩尔质量。|m=\frac{Mq_M}{2F}
+假设铜不溶解脱落且称量只增铜，两片面积相同，通入193库仑时主例增重50.84毫克，镀层与气泡大小均为示意。
+槽中镀铜片
+电量与增重
+持续通入电荷
+===画面===
+const u=ease(t,0,0.9), f=k===0?0.2:0.4, eta=1-f;
+const q=193*u, qm=eta*q, mass=63.55*eta*u;
+const px=380+220*u, py=250-180*eta*u, topy=250-180*u;
+const thick=2+14*eta*u, phase=5*u-floor(5*u);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(45,91,226,163,blue,0.12,8);
+line(45,89,45,252,muted,3);
+line(45,252,271,252,muted,3);
+line(271,252,271,89,muted,3);
+line(47,92,269,92,aqua,2,0.7);
+oval(158,92,111,5,aqua,0.12);
+box(72,112,18,112,muted,0.7,3);
+line(81,112,81,48,muted,3);
+line(81,48,147,48,muted,3);
+frame(147,31,46,34,ink,2,6);
+line(159,48,181,48,ink,2);
+line(170,38,170,58,ink,2);
+line(193,48,211,48,muted,3);
+line(211,48,211,76,muted,3);
+line(211,76,157,76,muted,3);
+line(157,76,157,112,muted,3);
+box(146-thick,114,22+2*thick,112,gold,0.9,3);
+frame(144,112,26,116,faint,2,1,3);
+box(146,114,22,112,muted,1,2);
+line(151,122,151,217,ink,2,0.35);
+for(let i=0;i<6;i++){
+const yy=112+i*23;
+line(260,yy,269,yy,muted,1,0.6);
+}
+for(let i=0;i<8;i++){
+const a=i*2.399, rr=36+8*(i-floor(i/3)*3), drift=12*u;
+const xx=157+cos(a)*rr, yy=168+sin(a)*50-drift;
+ring(xx,yy,4,blue,1.8,0.75);
+}
+for(let i=0;i<4;i++){
+const b=(phase+i/4)-floor(phase+i/4), bx=184+8*sin(i*2.1), by=219-115*b;
+ring(bx,by,(3+5*(1-b))*sqrt(f/0.2),aqua,1.5,min(1,8*u)*sin(pi*b));
+}
+arrow(210,150,181+thick,150,blue,2,0.8);
+arrow(210,192,192,172,aqua,2,0.4+f);
+dash(144,112,144,228,ink,1,0.5);
+arrow(380,250,610,250,muted,2);
+arrow(380,250,380,43,muted,2);
+mark(609,271,"q",ink);
+mark(362,43,"m",ink);
+for(let i=1;i<5;i++){
+line(380,250-40*i,604,250-40*i,faint,1,0.5);
+line(380+44*i,54,380+44*i,250,faint,1,0.4);
+}
+dash(380,250,600,70,blue,2,0.7);
+line(380,250,600,250-180*eta,gold,2,0.25);
+for(let i=0;i<40;i++){
+const a=u*i/40, b=u*(i+1)/40;
+line(380+220*a,250-180*eta*a,380+220*b,250-180*eta*b,gold,3);
+line(380+220*b,250-180*b,380+220*b,250-180*eta*b,red,3,0.12);
+}
+dash(px,250,px,topy,muted,1,0.7);
+dash(380,py,px,py,gold,1,0.5);
+line(px,topy,px,py,red,3,0.85);
+ring(380,250,5,ink,1.5,0.8);
+dot(px,topy,4,blue);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.5);
+meter("总电荷",q,1,"C",blue);
+meter("铜增重",mass,2,"mg",gold);

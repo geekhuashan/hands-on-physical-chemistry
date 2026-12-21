@@ -1,0 +1,37 @@
+每平方米和平方米怎么约掉？
+增加光子面密度
+把青框看成吸收截面σᵢ的等效面积示意。蓝色光子穿过薄片，点数随面密度ℱᵢ增加。面密度从半光照加到原值时，同一块面积上平均经过的光子数加倍。每平方米乘平方米，面积单位刚好抵消，弱光下pᵢ约从0.5％升到1％。
+===画面===
+const f=0.5+0.5*t
+const p=0.01*f
+const n=round(60*f)
+line(564,77,216,77,muted,2)
+line(216,77,73,205,muted,2)
+line(73,205,73,218,faint,2)
+line(73,218,428,218,faint,2)
+line(428,218,564,91,faint,2)
+arrow(73,205,422,205,muted,2)
+arrow(422,205,564,77,muted,2)
+dash(144,141,493,141,faint,1)
+for(let i=0;i<60;i++){
+const j=(23*i)%60
+const u=j%10
+const v=floor(j/10)
+const x=107+33*u+24*v
+const y=190-20*v
+if(i<n){
+line(x+10,y-38,x,y,blue,2,f)
+dot(x+10,y-38,3,blue,f)
+}
+}
+line(249,177,358,177,aqua,3)
+line(358,177,416,125,aqua,3)
+line(416,125,307,125,aqua,3)
+line(307,125,249,177,aqua,3)
+dash(304,181,304,233,aqua,2)
+mark(304,252,"σᵢ",aqua)
+mark(173,67,"ℱᵢ",blue)
+mark(449,219,"x",muted)
+mark(587,66,"y",muted)
+meter("光子面密度",f,2,"10¹⁸ m⁻²",blue)
+meter("吸收概率",100*p,2,"%",aqua)

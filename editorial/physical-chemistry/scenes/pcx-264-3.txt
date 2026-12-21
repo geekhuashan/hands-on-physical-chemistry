@@ -1,0 +1,34 @@
+两个负号怎么得到正进度？
+正向推进反应
+两只容器同宽，虚线标出各自的初量nᵢ,₀。拖到底，蓝色酸面降了0.025摩尔，带符号的差除以−1，得正的ξ。青绿酯面升了同样多，除以+1也得到0.025摩尔。
+===画面===
+const xi=0.025*t
+const acid=0.100-xi
+const ester=0.010+xi
+const bottom=244
+const scale=1460
+const acidStart=bottom-0.100*scale
+const esterStart=bottom-0.010*scale
+const acidTop=bottom-acid*scale
+const esterTop=bottom-ester*scale
+box(102,acidTop,126,bottom-acidTop,blue,0.25)
+box(412,esterTop,126,bottom-esterTop,aqua,0.3)
+frame(100,70,130,176,ink,2,0.75,7)
+frame(410,70,130,176,ink,2,0.75,7)
+dash(88,acidStart,264,acidStart,muted,1.5)
+dash(376,esterStart,552,esterStart,muted,1.5)
+line(102,acidTop,228,acidTop,blue,3)
+line(412,esterTop,538,esterTop,aqua,3)
+line(230,acidTop,254,acidTop,red,1,0.7)
+line(386,esterTop,410,esterTop,aqua,1,0.7)
+if(xi>0){
+arrow(254,acidStart,254,acidTop,red,min(2.5,1+25*t))
+arrow(386,esterStart,386,esterTop,aqua,min(2.5,1+25*t))
+}
+mark(165,43,"A",ink)
+mark(475,43,"E",ink)
+mark(287,110,"−1",red)
+mark(353,219,"+1",aqua)
+mark(320,264,"ξ",gold)
+meter("酸现量",acid,3,"mol",blue)
+meter("酯现量",ester,3,"mol",aqua)

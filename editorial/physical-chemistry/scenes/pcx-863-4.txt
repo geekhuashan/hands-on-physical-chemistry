@@ -1,0 +1,28 @@
+两个一半怎么拼回一个K？
+调大交换积分
+灰色虚线是两态共同的底数。上方两截金箭头各加半个K，下方两截红箭头各减半个K。K从0.10增到0.15电子伏特时，两端各离底数0.15，所以两端之间有两个K。
+===画面===
+const K=0.10+0.05*t
+const dx=1200*K
+const middle=320
+const plus=middle+dx
+const minus=middle-dx
+dash(middle,49,middle,230,muted,2)
+line(94,146,546,146,faint,2)
+line(middle-12,146,middle+12,146,blue,5)
+arrow(middle,100,middle+dx/2,100,gold,4)
+arrow(middle+dx/2,100,plus,100,gold,4)
+arrow(middle,192,middle-dx/2,192,red,4)
+arrow(middle-dx/2,192,minus,192,red,4)
+dash(plus,108,plus,251,gold,1,0.75)
+dash(minus,201,minus,251,red,1,0.75)
+dot(plus,100,6,gold)
+dot(minus,192,6,red)
+line(minus,251,plus,251,ink,2)
+line(minus,243,minus,259,ink,2)
+line(plus,243,plus,259,ink,2)
+mark(plus+22,73,"E₊",ink)
+mark(minus-22,215,"E₋",ink)
+mark(middle,275,"2K",ink)
+meter("交换积分",K,3,"eV",gold)
+meter("两态能差",2*K,3,"eV",blue)

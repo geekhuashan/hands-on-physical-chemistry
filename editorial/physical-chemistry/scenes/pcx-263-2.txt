@@ -1,0 +1,37 @@
+孔撑宽后，贴圆能变多大？
+撑宽椭圆孔
+紫色方格的边长是短半轴b，面积是b²。孔只往上下撑，长半轴a固定，绿圆半径ρ随方格面积增大。b从0.02毫米增到0.04毫米时，面积和贴圆半径都变为原来的四倍。
+===画面===
+const a=0.20
+const b=0.02+0.08*t
+const rho=b*b/a
+const s=900
+const cx=363
+const cy=150
+const tip=cx+s*a
+const h=s*b
+const r=s*rho
+const q=139
+dash(q,cy-h,cx,cy-h,muted,1.5)
+dash(q,cy,cx,cy,muted,1.5)
+oval(cx,cy,s*a,h,blue,0.13)
+for(let i=0;i<80;i++){
+const u=2*pi*i/80
+const v=2*pi*(i+1)/80
+line(cx+s*a*cos(u),cy-h*sin(u),cx+s*a*cos(v),cy-h*sin(v),blue,2)
+}
+box(q-h,cy-h,h,h,violet,0.16)
+frame(q-h,cy-h,h,h,violet,2)
+line(cx,cy,tip,cy,muted,1.5)
+dash(tip,46,tip,247,muted,1.5)
+oval(tip-r,cy,r,r,aqua,0.17)
+ring(tip-r,cy,r,aqua,2)
+line(tip-r,cy,tip,cy,aqua,2)
+dot(tip,cy,3,ink)
+line(563,190,tip-r/2,cy,muted,1)
+mark(577,202,"ρ",aqua)
+mark(q-h-17,cy-h/2,"b",violet)
+mark(q-h/2,174,"b",violet)
+mark(424,173,"a",ink)
+meter("短半轴",b,3,"毫米",blue)
+meter("贴圆半径",rho,3,"毫米",aqua)

@@ -1,0 +1,29 @@
+分母里加减一，差多少？
+增大指数项
+蓝格合起来是指数项，右端红框各宽一格，标出加一和减一。示意中蓝格总宽从20格增到60格，提出指数项后，一格只占整体的比例从5％降到约1.7％，所以取倒数时，两种修正都可以略去。
+===画面===
+const factor=20+40*t
+const x=80
+const y=126
+const cell=7.6
+const w=cell*factor
+const edge=x+w
+box(x,y,w,58,blue,0.24)
+for(let i=0;i<60;i++){
+const tick=x+cell*i
+if(i<factor){
+line(tick,y,tick,y+58,blue,1,0.51)
+}
+}
+frame(x,y,w,58,blue,2)
+box(edge-cell,y+29,cell,29,red,0.36)
+frame(edge-cell,y+29,cell,29,red,2)
+box(edge,y,cell,29,red,0.36)
+frame(edge,y,cell,29,red,2)
+line(edge+cell/2,y,edge+cell/2,94,red,1)
+line(edge-cell/2,y+58,edge-cell/2,217,red,1)
+mark(edge+cell/2,75,"+1",red)
+mark(edge-cell/2,236,"−1",red)
+line(x,y+68,x+w*0.64,y+68,blue,1,0.65)
+meter("指数项",factor,1,"",blue)
+meter("修正比例",100/factor,1,"%",blue)

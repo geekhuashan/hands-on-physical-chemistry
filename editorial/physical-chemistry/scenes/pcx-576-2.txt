@@ -1,0 +1,33 @@
+时间片变薄，斜率怎么变？
+缩短时间片
+低损失局从开局量起，金点的浓度是每升十纳摩尔。缩短时间片，青点向金点靠近，蓝割线的斜率从约2.21降到约2.02，趋近灰切线的瞬时斜率2.00，也就是λ乘开局浓度。
+===画面===
+const h=lerp(1,0.12,t)
+const c=10*exp(0.2*h)
+const slope=(c-10)/h
+const x0=83
+const y0=246
+const sx=96
+const sy=7
+const xe=x0+sx*h
+const ye=y0-sy*c
+dash(83,176,579,176,faint,1.5)
+dash(83,106,579,106,faint,1.5)
+arrow(83,246,595,246,muted,2)
+arrow(83,246,83,32,muted,2)
+for(let i=0;i<50;i++){
+const a=i*0.1
+const z=a+0.1
+line(x0+sx*a,y0-sy*10*exp(0.2*a),x0+sx*z,y0-sy*10*exp(0.2*z),violet,3)
+}
+dash(83,176,553,176-(553-x0)/sx*sy*2,muted,2)
+line(83,176,553,176-(553-x0)/sx*sy*slope,blue,2)
+dash(xe,ye,xe,244,aqua,2,0.75)
+dot(83,176,6,gold)
+ring(xe,ye,4,aqua,2)
+mark(51,45,"cₓ",ink)
+mark(610,245,"s",ink)
+mark(51,176,"10",muted)
+mark(553,126,"ċₓ",muted)
+meter("片宽",h,2,"s",blue)
+meter("割线斜率",slope,2,"nmol/(L·s)",blue)

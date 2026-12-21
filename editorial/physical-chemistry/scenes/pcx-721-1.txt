@@ -1,0 +1,28 @@
+六十份电荷怎么数出来？
+逐份清点电荷
+蓝色圆盘示意胶核连同电位离子，六簇小点各代表十份净正电荷。金圈逐份点过，累计电荷就每次增加一个e。数满六十份时，Z是60，Q₀约为9.612×10⁻¹⁸ C，这就是乘法Ze。
+===画面===
+const n=1+min(59,floor(60*t));
+oval(320,150,220,112,blue,0.12);
+oval(320,150,207,101,blue,0.12);
+mark(320,30,"Q₀",ink);
+for(let i=0;i<6;i++){
+const cx=180+140*(i-3*floor(i/3));
+const cy=110+85*floor(i/3);
+ring(cx,cy,43,blue,1.5,0.45);
+for(let j=0;j<10;j++){
+const x=cx-24+12*(j-5*floor(j/5));
+const y=cy-10+20*floor(j/5);
+const h=10*i+j<n;
+dot(x,y,4,faint);
+line(x-2,y,x+2,y,ink,1);
+line(x,y-2,x,y+2,ink,1);
+if(h){
+ring(x,y,7,gold,2);
+}
+}
+}
+mark(85,150,"Z",blue);
+mark(555,150,"e",gold);
+meter("累计份数",n,0,"",gold)
+meter("累计电荷",n*1.602,3,"10⁻¹⁹ C",blue)

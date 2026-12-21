@@ -1,0 +1,77 @@
+同样通电，糖醇能差多少？
+效率80%
+效率40%
+溶液供氢|看蓝色溶液浸住两块电极，金色箭头把电子送向阴极，氢由溶液中的供氢物种提供。|\mathrm{RCHO}+2H^++2e^-\to\mathrm{RCH_2OH}
+电荷分账|拖动时青绿圆面积随目标产量增加，右侧青线沿总电荷上升，灰虚线给出全用于目标反应的上限。|2Fn=\eta_F q
+产量落点|金点停到右端时读出生成质量，切换效率可见青线斜率减半，同样电荷下产量也减半。|m=\frac{182.17\eta_F q}{2F}
+假设葡萄糖足量且产物不再消耗，末态通电1930库仑，八成效率生成约1.46克；每个满青圆示意1毫摩尔，气泡仅示意。
+葡萄糖电解液
+电荷与生成量
+持续通入电荷
+===画面===
+const u=ease(t,0,0.90), eta=k===0?0.80:0.40, q=1930*u, n=eta*q/192970*1000, m=n*0.18217;
+const px=378+220*u, py=252-19*n;
+box(38,67,240,199,blue,0.10,12);
+box(43,113,230,148,blue,0.19,8);
+line(44,113,272,113,aqua,2,0.65);
+line(38,68,38,253,ink,3);
+line(278,68,278,253,ink,3);
+arc(53,253,15,pi/2,pi,ink,3);
+arc(263,253,15,0,pi/2,ink,3);
+line(53,268,263,268,ink,3);
+box(77,83,15,112,muted,0.90,3);
+box(227,83,15,112,muted,0.90,3);
+line(84,83,84,41,muted,3);
+line(84,41,234,41,muted,3);
+line(234,41,234,83,muted,3);
+frame(139,27,39,28,ink,2,1,5);
+line(148,41,169,41,gold,2);
+line(158,32,158,50,gold,2);
+mark(65,91,"−",ink);
+mark(258,91,"+",ink);
+const flow=u<1?(t*5-floor(t*5)):1;
+arrow(133-28*flow,41,111-28*flow,41,gold,3);
+arrow(106,137,132,137,aqua,2,0.8);
+arrow(106,168,132,168,aqua,2,0.8);
+for(let i=0;i<6;i++){
+const gx=124+(i%3)*39, gy=137+floor(i/3)*30;
+ring(gx,gy,8,blue,2,0.8);
+dot(gx,gy,3,ink,0.6);
+}
+for(let i=0;i<10;i++){
+const cx=115+(i%5)*28, cy=213+floor(i/5)*28, fill=clip(n-i);
+ring(cx,cy,9,faint,1.5);
+if(fill>0){
+dot(cx,cy,8*sqrt(fill),aqua,0.95);
+}
+}
+for(let i=0;i<5;i++){
+const phase=(u*3+i/5)-floor(u*3+i/5), bx=63+9*sin(i*2), by=190-65*phase;
+ring(bx,by,3+3*phase,ink,1.3,(1-eta)*u*(1-0.6*phase));
+}
+line(378,252,608,252,muted,2);
+line(378,252,378,44,muted,2);
+mark(610,274,"q",ink);
+mark(358,39,"n",ink);
+for(let i=1;i<5;i++){
+const yy=252-38*i;
+line(379,yy,598,yy,faint,1,0.65);
+line(378+44*i,251,378+44*i,255,muted,1);
+}
+dash(378,252,598,252-19*1930/192970*1000,muted,2,0.7);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, ya=252-19*eta*1930*a/192970*1000, yb=252-19*eta*1930*b/192970*1000;
+line(378+220*a,ya,378+220*b,yb,aqua,2,0.25);
+if(b<=u){
+line(378+220*a,ya,378+220*b,yb,aqua,3);
+}
+}
+const tail=max(0,u-0.045), tx=378+220*tail, ty=252-19*eta*1930*tail/192970*1000;
+box(tx,py,max(0.5,px-tx),max(0.5,252-py),gold,0.12);
+line(tx,ty,px,py,gold,4);
+dash(px,py,px,252,gold,1.5,0.75);
+dash(378,py,px,py,gold,1.5,0.75);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1.5,0.4);
+meter("总电荷",q,0,"C",blue);
+meter("生成质量",m,2,"g",aqua);

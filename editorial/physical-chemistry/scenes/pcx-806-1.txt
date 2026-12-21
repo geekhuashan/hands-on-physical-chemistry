@@ -1,0 +1,31 @@
+间隔缩短，钟形为什么变窄？
+缩短取样间隔
+取D为1作示意。蓝线保留1秒时的钟形，金线随Δt缩短。金色虚线到零点的距离是标准差σ。Δt从1秒降到0.25秒，根号里的2DΔt变成四分之一，σ就减半，峰高加倍，曲线下的面积仍是1。
+===画面===
+const dt=1-0.75*t;
+const sigma=sqrt(2*dt);
+const base=sqrt(2);
+const peak=1/(sqrt(2*pi)*sigma);
+const edge=320+46*sigma;
+line(52,239,588,239,muted,1);
+line(320,239,320,36,muted,1);
+dash(57,239-285*peak,edge,239-285*peak,faint,1);
+dash(320+46*base,239,320+46*base,239-285*exp(-0.5)/(sqrt(2*pi)*base),blue,1,0.6);
+dash(edge,239,edge,239-285*peak*exp(-0.5),gold,2);
+for(let i=0;i<96;i++){
+const a=-5.5+11*i/96;
+const b=a+11/96;
+const p=peak*exp(-a*a/(4*dt));
+const q=peak*exp(-b*b/(4*dt));
+line(320+46*a,239,320+46*a,239-285*p,gold,5.3,0.12);
+line(320+46*a,239-285*exp(-a*a/4)/(sqrt(2*pi)*base),320+46*b,239-285*exp(-b*b/4)/(sqrt(2*pi)*base),blue,2);
+line(320+46*a,239-285*p,320+46*b,239-285*q,gold,2.5);
+}
+line(320,251,edge,251,gold,2);
+line(edge,246,edge,256,gold,2);
+mark(320,269,"0",muted);
+mark(edge,269,"σ",gold);
+mark(595,239,"x",muted);
+mark(320,21,"P",muted);
+meter("标准差",sigma,3,"µm",gold);
+meter("峰值密度",peak,3,"µm⁻¹",gold);

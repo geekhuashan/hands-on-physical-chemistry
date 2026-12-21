@@ -1,0 +1,34 @@
+同一群分子挤紧会怎样？
+推入活塞
+蓝点代表第i种分子，分子数和温度固定。活塞把气相体积从0.500升压到0.250升，分子撞壁更频繁，金箭头随分压一起增至原来的两倍，分压与体积的乘积保持不变。
+===画面===
+const V=0.500-0.250*t
+const T=298.15
+const n=0.010
+const p=n*8.314*T/V
+const x=78+780*V
+const a=0.90*p
+box(78,106,x-78,116,blue,0.08)
+line(78,104,493,104,ink,4)
+line(78,224,493,224,ink,4)
+line(78,104,78,224,ink,4)
+line(x+12,164,x+104,164,muted,9)
+line(x+104,146,x+104,182,ink,5)
+box(x,109,12,110,muted,0.8,3)
+for(let i=0;i<24;i++){
+const r=i-6*floor(i/6)
+const u=0.5+0.5*sin(2*pi*(t*(1+i*0.024)+i*0.371))
+const px=88+(x-99)*(r+0.12+0.76*u)/6
+const py=122+27*floor(i/6)+5*cos(2*pi*(t+i*0.23))
+line(px-7*cos(i+t*6),py-7*sin(i+t*6),px,py,blue,2,0.35)
+dot(px,py,3.5,blue)
+}
+arrow(78,140,78-a*0.48,140,gold,4)
+arrow(78,184,78-a*0.48,184,gold,4)
+mark(43,107,"pᵢ",gold)
+dash(78,230,78,262,muted,1)
+dash(x,230,x,262,muted,1)
+line(78,254,x,254,muted,2)
+mark((78+x)/2,274,"V",ink)
+meter("气相体积",V,3,"L",blue)
+meter("组分分压",p,1,"kPa",gold)

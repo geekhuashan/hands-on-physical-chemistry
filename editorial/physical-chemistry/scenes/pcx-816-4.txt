@@ -1,0 +1,28 @@
+半径量大一点，黏度差多少？
+调大半径读数
+这是量偏的示意。蓝圈是真实管口，假设金色量爪向外偏，估读半径R从0.250变成0.275毫米。压差和收来的流量Q都没变，公式里只有R⁴变成原来的约1.46倍，倒算的η便从0.100升到0.146帕秒。
+===画面===
+const r=0.250+0.025*t
+const span=420*r
+const eta=0.10*pow(r/0.25,4)
+ring(319,161,118,blue,2,0.36)
+dot(319,161,105,blue,0.12)
+ring(319,161,105,blue,3)
+ring(319,161,span,gold,2)
+line(137,40,503,40,muted,5)
+for(let i=0;i<19;i++){
+const x=139+20*i
+line(x,37,x,44,ink,1,0.45)
+}
+box(301-span,33,18,15,gold,0.85,2)
+box(319+span,33,18,15,gold,0.85,2)
+line(319-span,46,319-span,181,gold,4)
+line(319+span,46,319+span,181,gold,4)
+line(305-span,181,319-span,181,gold,4)
+line(319+span,181,333+span,181,gold,4)
+dash(319,83,319,236,muted,1)
+dot(319,161,3,ink)
+arrow(319,161,319+span,161,gold,3)
+mark(372,133,"R",ink)
+meter("半径读数",r,3,"mm",gold)
+meter("反推黏度",eta,3,"Pa·s",blue)

@@ -1,0 +1,76 @@
+垫片边用掉一微摩尔氧会少多少铁？
+用氧1.0 μmol
+用氧0.50 μmol
+雨挂垫片|看青色水膜怎样贴住垫片边缘，蓝色氧分子向下进入水膜，左下方的铁面逐渐凹下去。|\mathrm{Fe}\to\mathrm{Fe}^{2+}+2e^-
+电子接力|沿金属内的金色箭头看电子从左向右走，两个铁原子交出的四个电子正够一个氧分子接收。|n_{\mathrm{Fe}}=2n_{\mathrm{O}_2}
+读出失铁|横轴累计反应用掉的氧，沿金点的虚线向左读失铁质量，每微摩尔铁按五十五点八五微克换算。|m_{\mathrm{Fe}}=55.85\,n_{\mathrm{Fe}}
+假设近中性水膜里铁交出的电子全用于还原氧，用氧量只计阴极还原消耗，凹坑深度为放大示意，用氧一点零微摩尔时约失铁一百一十二微克。
+湿垫片剖面
+用氧与失铁
+推进腐蚀
+===画面===
+const u=ease(t,0,0.94), supply=k===0?1:0.5, oxygen=supply*u, lost=111.7*oxygen;
+const pit=36*oxygen, spread=26*oxygen, phase=4*u-floor(4*u), flow=1-ease(t,0.90,0.94);
+const px=383+203*oxygen, py=246-184*oxygen, ex=383+203*supply, ey=246-184*supply;
+box(36,171,244,67,aqua,0.14,12);
+line(39,172,58,169,aqua,2,0.75);
+line(58,169,121,169,aqua,2,0.75);
+line(121,169,150,174,aqua,2,0.75);
+line(150,174,259,174,aqua,2,0.75);
+line(259,174,278,178,aqua,2,0.75);
+box(26,211,264,52,muted,0.34,5);
+line(29,258,287,258,muted,1,0.65);
+for(let i=0;i<11;i++){
+const hx=35+23*i;
+line(hx,253,hx+12,242,muted,1,0.32);
+}
+line(28,211,113-spread,211,ink,2,0.72);
+line(113+spread,211,288,211,ink,2,0.72);
+if(oxygen>0){
+oval(113,211,spread,pit,aqua,0.24);
+dash(113-spread,211,113+spread,211,ink,1,0.40);
+arc(113,211,spread,0,pi,aqua,2,0.95);
+}
+box(42,187,48,24,muted,0.86,3);
+frame(42,187,48,24,ink,1,0.64,3);
+box(53,139,23,48,muted,0.90,2);
+box(41,120,47,22,muted,1,4);
+line(45,124,84,124,ink,1,0.70);
+for(let i=0;i<4;i++){
+line(55,148+8*i,74,145+8*i,ink,1,0.52);
+}
+arrow(132,236,229,236,gold,2,0.83);
+for(let i=0;i<4;i++){
+const v=phase+i/4-floor(phase+i/4);
+dot(132+92*v,236,3,gold,flow*(0.35+0.65*sin(pi*v)));
+}
+arrow(113,204,113,180,aqua,2,0.85);
+arrow(225,205,225,181,violet,2,0.80);
+dash(127,187,210,187,aqua,1,0.50);
+arrow(225,121,225,201,blue,2,0.62);
+for(let i=0;i<4;i++){
+const v=phase*(0.5+0.5*supply)+i/4-floor(phase*(0.5+0.5*supply)+i/4), ox=211+9*i, oy=84+117*v;
+const visible=i<4*supply?1:0;
+dot(ox-3,oy,3,blue,visible*flow*sin(pi*v));
+dot(ox+3,oy,3,blue,visible*flow*sin(pi*v));
+}
+ring(225,210,6,violet,2,0.85);
+for(let i=0;i<4;i++){
+const grid=0.25*(i+1);
+line(383,246-184*grid,586,246-184*grid,faint,1,0.35);
+line(383+203*grid,62,383+203*grid,246,faint,1,0.35);
+}
+arrow(383,246,604,246,muted,2);
+arrow(383,246,383,43,muted,2);
+mark(361,48,"m",ink);
+mark(603,270,"n",ink);
+line(383,246,586,62,blue,2,0.32);
+ring(ex,ey,5,blue,2,0.78);
+line(383,246,px,py,blue,4,0.95);
+dash(383,py,px,py,gold,1,0.68);
+dash(px,py,px,246,gold,1,0.68);
+ring(383,246,5,ink,1,0.65);
+ring(px,py,9,gold,1,0.44);
+dot(px,py,5,gold);
+meter("耗氧量",oxygen,2,"μmol",blue);
+meter("失铁质量",lost,0,"μg",gold);

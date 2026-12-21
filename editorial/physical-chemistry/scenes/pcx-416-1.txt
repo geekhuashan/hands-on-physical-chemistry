@@ -1,0 +1,29 @@
+一个镉离开时放出几个电子？
+推进镉氧化
+蓝色圆片从灰色汞齐进入下方溶液，成为式中的 Cd²⁺，两个琥珀色小点则沿导体向上走。示意图依次跟踪四次氧化，每完成一次，镉离子多一个，放出的电子就多两个，这就是 2e⁻ 里系数 2 的来历。
+===画面===
+box(70,153,500,102,aqua,0.12,9)
+box(70,110,500,45,muted,0.22,5)
+line(70,154,570,154,ink,2)
+line(104,52,535,52,ink,5)
+line(70,254,570,254,muted,2)
+mark(91,214,"Cd",blue)
+mark(560,52,"e⁻",gold)
+const step = 4*t
+const done = min(4,floor(step))
+for(let i=0;i<4;i++){
+const x = 145+115*i
+const p = ease(clip(step-i),0,1)
+const y = 132+92*p
+const ey = 132-80*p
+line(x,52,x,110,muted,5)
+line(x,162,x,228,faint,2)
+oval(x,y,12,9,blue)
+ring(x,y,14,blue,1,0.65)
+if(step>i){
+dot(x-8,ey,4,gold)
+dot(x+8,ey,4,gold)
+}
+}
+meter("镉离子",done,0,"个",blue)
+meter("放出电子",2*done,0,"个",gold)

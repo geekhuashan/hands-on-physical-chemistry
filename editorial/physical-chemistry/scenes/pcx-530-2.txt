@@ -1,0 +1,32 @@
+锰交出的电子去哪儿？
+推进阳极交接
+紫点和青绿点分别代表二价锰和三价锰。每份二价锰在阳极交出一个电子后变成三价锰，红点表示沿上方导线离开的电子。拖到一半，已有三份锰完成转化，两个读数同时到三。
+===画面===
+const count = min(6,floor(6.5*t))
+frame(145,105,420,153,muted,2,0.65,14)
+box(304,92,22,156,muted,0.22,4)
+frame(304,92,22,156,ink,2,0.85,4)
+line(315,92,315,55,ink,4)
+arrow(315,55,563,55,ink,4)
+arrow(164,123,282,123,violet,2,0.65)
+arrow(347,123,466,123,aqua,2,0.65)
+mark(140,77,"2⁺",violet)
+mark(474,77,"3⁺",aqua)
+mark(558,28,"e⁻",red)
+for(let i=0;i<6;i++){
+const y = 146+18*i
+const phase = 6.5*t-i
+const before = ease(phase,0,1)
+const after = ease(phase,1,1.5)
+const crossed = phase>=1
+const x = crossed ? lerp(333,469,after) : lerp(187,297,before)
+dot(x,y,7,crossed ? aqua : violet)
+if(crossed){
+const path = ease(phase,1,1.5)*(y-55+193-25*i)
+const ex = 315+max(0,path-(y-55))
+const ey = max(55,y-path)
+dot(ex,ey,5,red)
+}
+}
+meter("三价锰生成",count,0,"份",blue)
+meter("交出电子",count,0,"个",blue)

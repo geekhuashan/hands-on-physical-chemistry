@@ -1,0 +1,26 @@
+温度往下掉，热通量为何是正的？
+缩窄取样薄片
+只看上层。金点沿蓝线向上方取样点靠近，片厚从2毫米缩到0.5毫米，温差从−10变为−2.5开尔文。温差除以片厚始终为负，公式里的负号让向下的热通量q为正。
+===画面===
+const h = 2 - 1.5 * t
+const x = 484 - 24 * 5 * h
+const y = 66 + 79 * h
+arrow(155,66,554,66,muted,2)
+arrow(155,66,155,258,muted,2)
+mark(578,66,"T",muted)
+mark(155,279,"z",muted)
+dash(155,224,244,224,faint,2)
+dash(244,66,244,224,faint,2)
+line(484,66,244,224,blue,4)
+dash(155,y,x,y,muted,1)
+dash(484,66,484,y,muted,1)
+arrow(479,y,x+7,y,red,3)
+arrow(484,72,484,y-5,violet,2)
+dot(484,66,5,blue)
+dot(x,y,6,gold)
+mark(518,y,"Δz",violet)
+mark(x-25,y+29,"ΔT",red)
+arrow(99,94,99,213,aqua,4)
+mark(69,155,"q",aqua)
+meter("片内温差",-5*h,1,"K",red)
+meter("向下热通量",1000,0,"W/m²",aqua)

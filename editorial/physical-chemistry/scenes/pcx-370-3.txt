@@ -1,0 +1,35 @@
+除以R₂，怎么就读出Rₓ？
+调高平衡刻度
+每个刻度都对应一个平衡情形。左边矩形的宽是R₃，高R₁恰好是R₂的两倍。沿中线切开再并排，面积不变，高减为R₂，总宽就是Rₓ。每块宽750欧时，总宽为1500欧。
+===画面===
+const r3=750+750*t
+const rx=1000*r3/500
+const width=0.08*r3
+const height=0.08*500
+box(98,156-height,width,height,blue,0.52)
+box(98,156,width,height,aqua,0.58)
+frame(98,156-height,width,2*height,ink,2)
+dash(98,156,98+width,156,ink,2)
+line(98,102,98+width,102,muted,1)
+line(98,97,98,107,muted,1)
+line(98+width,97,98+width,107,muted,1)
+line(81,156-height,81,156+height,muted,1)
+line(76,156-height,86,156-height,muted,1)
+line(76,156+height,86,156+height,muted,1)
+arrow(248,156,306,156,muted,2)
+box(329,156-height/2,width,height,blue,0.52)
+box(329+width,156-height/2,width,height,aqua,0.58)
+frame(329,156-height/2,2*width,height,ink,2)
+line(329+width,156-height/2,329+width,156+height/2,ink,2)
+line(329,193,329+2*width,193,muted,1)
+line(329,188,329,198,muted,1)
+line(329+2*width,188,329+2*width,198,muted,1)
+line(586,156-height/2,586,156+height/2,muted,1)
+line(581,156-height/2,591,156-height/2,muted,1)
+line(581,156+height/2,591,156+height/2,muted,1)
+mark(98+width/2,79,"R₃",ink)
+mark(53,156,"R₁",ink)
+mark(610,156,"R₂",ink)
+mark(329+width,219,"Rₓ",ink)
+meter("旋钮电阻",r3,0,"Ω",blue)
+meter("水样电阻",rx,0,"Ω",aqua)

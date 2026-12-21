@@ -1,0 +1,75 @@
+膜内电压抬高，还够合成ATP吗？
+内低150mV
+内低80mV
+看膜两侧|三个金色质子沿通道向内移动，外侧更酸的条件固定，滑条同时调低内侧电势。|a_{\rm in}/a_{\rm out}=0.10
+两笔相加|右侧亮点沿斜线升高，起点来自酸度差，随后增加的高度来自逐渐加大的电势差。|-\Delta\tilde\mu=5.70+96.485|\Delta\psi|
+够不够用|把每摩尔质子的可用功乘三，观察亮点是否越过红色门槛，终点分别约为六十或四十。|3(-\Delta\tilde\mu)\mathrel{\gtrless}50
+假设298开尔文、外内pH为6.5和7.5且条件维持，150毫伏时上限约60.5千焦每摩尔ATP，三粒仅示意耦合数。
+质子穿膜
+三质子供能
+调低内侧电势
+===画面===
+const u=ease(t,0,0.9), vmax=k===0?0.150:0.080, v=vmax*u;
+const chem=-8.314*298*log(0.10)/1000, work=3*(chem+96.485*v);
+const gx=374+220*v/0.160, gy=258-3.3*work, ybase=258-3.3*3*chem;
+box(24,26,266,248,blue,0.045,18);
+frame(24,26,266,248,muted,2,0.7,18);
+box(27,29,122,242,aqua,0.065,15);
+box(173,29,114,242,blue,0.08,15);
+box(150,30,22,108,violet,0.24,5);
+box(150,168,22,102,violet,0.24,5);
+for(let i=0;i<12;i++){
+const yy=39+i*20;
+if(yy<137||yy>169){
+dot(153,yy,4,violet,0.85);
+dot(169,yy,4,violet,0.85);
+line(157,yy,165,yy,muted,2,0.65);
+}
+}
+box(143,138,36,30,ink,0.08,6);
+line(143,139,179,139,ink,2,0.75);
+line(143,167,179,167,ink,2,0.75);
+arrow(124,153,198,153,aqua,2,0.65);
+for(let i=0;i<12;i++){
+const px=43+(i%3)*31, py=53+floor(i/3)*57;
+dot(px,py,4,aqua,0.65);
+line(px-2,py,px+2,py,ink,1,0.8);
+line(px,py-2,px,py+2,ink,1,0.8);
+}
+for(let i=0;i<4;i++){
+dot(249,57+i*56,4,aqua,0.55);
+}
+for(let i=0;i<3;i++){
+const sy=93+i*60, px=lerp(91,223,u), py=lerp(sy,149+i*4,sin(pi*u));
+ring(91,sy,7,gold,1,0.35);
+dash(91,sy,133,149+i*4,faint,1,0.5);
+dot(px,py,6,gold);
+line(px-3,py,px+3,py,ink,1.5);
+line(px,py-3,px,py+3,ink,1.5);
+}
+line(201,241,269,241,muted,2,0.7);
+line(201,241-56*u*vmax/0.150,269,241-56*u*vmax/0.150,blue,3);
+arrow(280,239,280,239-56*u*vmax/0.150,blue,2,u);
+line(374,258,608,258,muted,2);
+line(374,258,374,32,muted,2);
+mark(604,278,"V",ink);
+mark(359,31,"W",ink);
+dash(374,93,603,93,red,2,0.8);
+for(let i=0;i<4;i++){
+const xx=429+i*55;
+line(xx,42,xx,258,faint,1,0.4);
+}
+for(let i=0;i<40;i++){
+const va=0.160*i/40, vb=0.160*(i+1)/40;
+line(374+220*va/0.160,258-3.3*3*(chem+96.485*va),374+220*vb/0.160,258-3.3*3*(chem+96.485*vb),blue,2,0.25);
+const aa=v*i/40, bb=v*(i+1)/40;
+line(374+220*aa/0.160,258-3.3*3*(chem+96.485*aa),374+220*bb/0.160,258-3.3*3*(chem+96.485*bb),gold,3);
+}
+line(gx,ybase,gx,258,aqua,5,0.6);
+line(gx,gy,gx,ybase,blue,5,0.7);
+dash(374,gy,gx,gy,muted,1,0.7);
+ring(374,ybase,5,aqua,2);
+dot(gx,gy,6,gold);
+ring(374+220*((50/3-chem)/96.485)/0.160,93,5,red,2);
+meter("内低电压",v*1000,0,"mV",blue);
+meter("供能上限",work,1,"kJ/mol",gold);

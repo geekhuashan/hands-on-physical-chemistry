@@ -1,0 +1,33 @@
+半径翻倍，多用了几份料？
+增大球的半径
+左边八颗蓝球的半径都是五纳米，各用一份材料。右边球的金线标出半径，灰色虚线标出直径。半径从五增到十纳米时，单球体积增至八倍，用料总量固定时，球数降为原来的八分之一。
+===画面===
+line(45,275,595,275,faint,1)
+const a=5+5*t;
+const r=24*a/5;
+const q=pow(a/5,3);
+for(let i=0;i<8;i++){
+const col=i-4*floor(i/4);
+const row=floor(i/4);
+const x=65+55*col;
+const y=115+70*row;
+oval(x,y,24,24,blue,0.2)
+ring(x,y,24,blue,1.5)
+oval(x-5,y-6,7,10,aqua,0.25)
+}
+arrow(280,150,335,150,muted,2)
+oval(445,150,r,r,blue,0.18)
+ring(445,150,r,blue,2.5)
+oval(445,150,r,r*0.3,aqua,0.13)
+arc(445,150,r*0.7,-pi/2,pi/2,aqua,1.5,0.7)
+line(445,150,445+r,150,gold,3)
+dot(445,150,3,ink)
+line(445+r,143,445+r,157,gold,2)
+dash(445-r,220,445+r,220,muted,1)
+line(445-r,215,445-r,225,muted,1)
+line(445+r,215,445+r,225,muted,1)
+mark(520,150,"a",ink)
+mark(445,251,"2a",ink)
+mark(445,74,"v",ink)
+meter("半径",a,1,"nm",gold)
+meter("单球体积",q,2,"倍",blue)

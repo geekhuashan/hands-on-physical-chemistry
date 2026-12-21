@@ -1,0 +1,35 @@
+轻珠圈变大，动能为何反降？
+向重珠转移质量
+珠距固定，角速度保持每秒5弧度。质量由青珠转给蓝珠，金十字仍标出质心。蓝珠的转圈半径从0.10米缩到0.04米，青珠的半径增大，但约化质量μ减小，转动惯量和相对动能随之下降。
+===画面===
+const m1=0.050+0.030*t;
+const m2=0.100-m1;
+const mu=m1*m2/0.100;
+const a=0.20*m2/0.100;
+const b=0.20*m1/0.100;
+const scale=760;
+const c=cos(0.30);
+const s=sin(0.30);
+const x1=320+scale*a*c;
+const y1=150+scale*a*s;
+const x2=320-scale*b*c;
+const y2=150-scale*b*s;
+ring(320,150,scale*a,blue,1,0.4);
+ring(320,150,scale*b,aqua,1,0.4);
+line(x2,y2,x1,y1,muted,5);
+arrow(320,150,x1,y1,blue,3);
+arrow(320,150,x2,y2,aqua,3);
+arrow(x1,y1,x1-0.45*scale*a*s,y1+0.45*scale*a*c,blue,3);
+arrow(x2,y2,x2+0.45*scale*b*s,y2-0.45*scale*b*c,aqua,3);
+dot(x1,y1,12*sqrt(m1/0.050),blue);
+dot(x2,y2,12*sqrt(m2/0.050),aqua);
+line(312,150,328,150,gold,3);
+line(320,142,320,158,gold,3);
+line(x2,y2+48,x1,y1+48,violet,2);
+line(x2,y2+40,x2,y2+56,violet,2);
+line(x1,y1+40,x1,y1+56,violet,2);
+mark((x1+x2)/2,275,"r",violet);
+mark(x1+29,y1-21,"m₁",blue);
+mark(x2-29,y2+22,"m₂",aqua);
+meter("约化质量",mu,3,"千克",violet);
+meter("相对动能",0.5*mu*0.20*0.20*5*5,4,"焦耳",gold);

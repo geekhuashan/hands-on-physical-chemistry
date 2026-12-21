@@ -1,0 +1,33 @@
+再添四分之一瓢够吗？
+添冷水到35度
+金线尽头标出共同终温。冷水原有1千克，终温约36.7度。再添四分之一瓢后，冷水共1.25千克，金线移到上方虚线处，终温仍约35.4度。到下方虚线所示的35度时，红段对应热水降温10度。
+===画面===
+const m=1+t/3
+const f=(90+20*m)/(2+m)
+const bulb=78
+const left=119
+const right=565
+const tip=left+(right-left)*(f-20)/25
+const quarter=left+(right-left)*((90+20*1.25)/3.25-20)/25
+const goal=left+(right-left)*15/25
+frame(78,130,505,42,ink,2,1,20)
+ring(bulb,151,26,ink,2)
+dot(bulb,151,17,gold)
+line(bulb,151,tip,151,gold,9)
+dot(tip,151,5,gold)
+for(let i=0;i<6;i++){
+const x=left+i*(right-left)/5
+line(x,133,x,141,muted,1)
+}
+dash(quarter,103,quarter,127,muted,1.5)
+dash(goal,176,goal,208,muted,1.5)
+line(tip,115,tip,145,gold,2)
+arrow(tip,208,left,208,blue,3)
+arrow(tip,208,right,208,red,3)
+line(left,176,left,215,blue,1.5)
+line(right,176,right,215,red,1.5)
+mark(left,239,"T_c",blue)
+mark(tip,91,"T_f",ink)
+mark(right,239,"Tₕ",red)
+meter("冷水质量",m,2,"kg",blue)
+meter("共同终温",f,1,"°C",gold)

@@ -1,0 +1,37 @@
+斜率里的2是怎么来的？
+缩小湿度格
+用C＝4的二次近似示意。蓝边是格宽Δx，红边是水量增量。平方差除以格宽，留下格子左右两端的湿度之和。右端从0.080挪到0.045，越来越贴近左端0.040，这个和就趋近两倍左端湿度。
+===画面===
+const x=0.04
+const h=lerp(0.04,0.005,t)
+const end=x+h
+const y=4*x-8*x*x
+const endY=4*end-8*end*end
+const left=68
+const base=245
+const sx=5500
+const sy=565
+const ax=left+sx*x
+const ay=base-sy*y
+const bx=left+sx*end
+const by=base-sy*endY
+line(left,base,575,base,muted,1.5)
+line(left,base,left,50,muted,1.5)
+dash(ax,ay,ax,base,muted,1)
+dash(bx,ay,bx,base,muted,1)
+dash(left,ay,ax,ay,muted,1)
+for(let i=0;i<36;i++){
+const a=0.09*i/36
+const b=0.09*(i+1)/36
+line(left+sx*a,base-sy*(4*a-8*a*a),left+sx*b,base-sy*(4*b-8*b*b),ink,2)
+}
+line(ax,ay,bx,ay,blue,3)
+line(bx,ay,bx,by,red,3)
+line(ax,ay,bx,by,violet,1.5)
+dot(ax,ay,4,blue)
+dot(bx,by,4,gold)
+mark(596,247,"x",muted)
+mark(46,48,"θ",muted)
+mark((ax+bx)/2,ay+21,"Δx",blue)
+meter("湿度格宽",h,3,"1",blue)
+meter("割线斜率",(endY-y)/h,2,"1",violet)

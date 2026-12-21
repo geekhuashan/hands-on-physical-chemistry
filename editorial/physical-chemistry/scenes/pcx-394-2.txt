@@ -1,0 +1,31 @@
+负势能怎么变成更多离子？
+加深势能下降
+温度固定在298开尔文。横轴是氯离子的势能差与热能之比，纵轴是近处与远处的密度比。电势从10升到20毫伏时，金点沿青绿曲线向左上移动，指数前的负号让密度比从约1.48升到2.18。
+===画面===
+const v=10+10*t;
+const x=-v/25.7;
+const f=exp(-x);
+const px=320+225*x;
+const py=255-75*f;
+dash(95,180,545,180,faint,1);
+dash(95,105,545,105,faint,1);
+dash(95,30,545,30,faint,1);
+line(75,255,565,255,muted,2);
+arrow(545,255,565,255,muted,2);
+line(320,265,320,25,muted,2);
+arrow(320,45,320,25,muted,2);
+for(let i=0;i<60;i++){
+const a=-1+2*i/60;
+const b=-1+2*(i+1)/60;
+line(320+225*a,255-75*exp(-a),320+225*b,255-75*exp(-b),aqua,3);
+}
+dash(px,255,px,py,gold,2);
+dash(320,py,px,py,gold,2);
+ring(320,180,5,muted,2);
+dot(px,py,7,gold);
+arrow(px+29,py+24,px+9,py+7,gold,2);
+mark(585,255,"x",ink);
+mark(346,34,"f",ink);
+mark(341,181,"1",muted);
+meter("电势",v,1,"mV",gold);
+meter("氯密度倍数",f,2,"倍",aqua);

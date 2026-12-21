@@ -1,0 +1,34 @@
+电势在升，曲线怎么还向下弯？
+移动薄水片
+蓝线是弱电势模型里的ψ，金框夹住一片水，两端的短线各贴着当地的坡。把水片向右挪，两条短线都朝右上，右端却更平。后一个坡度减去前一个是负数，所以正的ρ在泊松方程里要带负号。
+===画面===
+const d=2.4+16.8*t
+const s=500/28.8
+const a=d-1.2
+const b=d+1.2
+const ya=50+175*exp(-a/9.6)
+const yb=50+175*exp(-b/9.6)
+const ma=-(ya-50)/(9.6*s)
+const mb=-(yb-50)/(9.6*s)
+const xa=75+s*a
+const xb=75+s*b
+box(xa,56,xb-xa,182,gold,0.12)
+dash(75,50,591,50,muted,1)
+arrow(75,236,75,30,muted,1.5)
+arrow(75,236,597,236,muted,1.5)
+line(xa,56,xa,236,gold,1,0.65)
+line(xb,56,xb,236,gold,1,0.65)
+for(let i=0;i<80;i++){
+const x0=28.8*i/80
+const x1=28.8*(i+1)/80
+line(75+s*x0,50+175*exp(-x0/9.6),75+s*x1,50+175*exp(-x1/9.6),blue,2.5)
+}
+line(xa-17,ya-17*ma,xa+17,ya+17*ma,gold,3)
+line(xb-17,yb-17*mb,xb+17,yb+17*mb,red,3)
+dot(xa,ya,3,gold)
+dot(xb,yb,3,red)
+mark(47,40,"ψ",ink)
+mark(601,255,"x",ink)
+mark(75+s*d,261,"ρ",ink)
+meter("电势坡度",2.57/9.6*exp(-d/9.6),3,"mV/nm",blue)
+meter("净电荷密度",6.95e-10*2.57e-3/(9.6e-9*9.6e-9)*exp(-d/9.6),1,"C/m³",gold)

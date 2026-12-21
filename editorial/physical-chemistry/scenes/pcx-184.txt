@@ -1,0 +1,79 @@
+盖紧香气杯，分压能升到多少？
+溶剂甲150帕
+溶剂乙100帕
+杯中积累|蓝色液面上方的青点逐渐增多，右图金点随分压上升，曲线越平表示气相积累越慢，达到平衡时两相化学势相等。|\mu_i^l=\mu_i^g
+同温作比|金点靠近蓝色平衡线时，用对应的平衡分压除以同温纯液体的饱和蒸气压，求出活度。|a_i=p_i/p_i^*
+校正配比|再把活度除以两杯相同的液相摩尔分数，蓝线与灰色理想线的高度之比就是活度因子。|\gamma_i=p_i/(x_i p_i^*)
+曲线示意低压密闭杯内香气分压趋稳，假设各杯恒温且液相摩尔分数保持零点一，甲杯平衡分压为150帕。
+密闭香气杯
+分压随时间
+等待蒸气积累
+===画面===
+const pe=k===0?150:100, ps=1000, p=pe*(1-exp(-8*t));
+const x0=385, y0=249, dx=207, scale=1.18;
+const gx=x0+dx*t, gy=y0-scale*p, ey=y0-scale*pe, iy=y0-scale*100;
+box(0,0,640,300,faint);
+line(320,29,320,271,faint,1,0.5);
+box(56,65,214,193,blue,0.09,22);
+box(63,192,200,59,blue,0.30,13);
+box(69,201,188,44,blue,0.13,10);
+line(66,192,260,192,aqua,2,0.9);
+line(73,197,253,197,aqua,1,0.23);
+for(let j=0;j<12;j++){
+const lx=78+14*j, ly=212+6*(j%4);
+oval(lx,ly,3,1.8,j%3===0?aqua:blue,0.52);
+}
+frame(56,65,214,193,muted,2,1,22);
+line(61,88,61,223,ink,1,0.27);
+line(265,89,265,222,ink,1,0.18);
+box(49,48,228,26,muted,1,8);
+box(54,50,218,12,ink,0.15,5);
+box(57,67,212,7,blue,0.8,3);
+box(130,36,66,14,muted,1,5);
+line(142,40,184,40,ink,1,0.55);
+for(let h=0;h<15;h++){
+const hx=65+14*h;
+line(hx,54,hx,65,faint,1,0.65);
+}
+for(let i=0;i<30;i++){
+const col=i%6, row=floor(i/6);
+const px=82+18*col+4*sin(23*t+i*2.4), py=173-21*row+4*cos(19*t+i*1.7);
+const opacity=clip(p/5-i);
+dot(px,py,2.8,aqua,opacity*0.88);
+}
+arrow(201,188,201,137,gold,2,0.87);
+arrow(233,137,233,188,aqua,2,0.12+0.75*p/pe);
+dot(201,187-48*(t*8%1),3,gold,0.95);
+dot(233,139+48*((t*8+0.5)%1),3,aqua,0.12+0.83*p/pe);
+for(let g=1;g<5;g++){
+const yy=y0-47.2*g;
+line(x0,yy,602,yy,faint,1,0.46);
+}
+for(let v=1;v<5;v++){
+const xx=x0+41.4*v;
+line(xx,59,xx,y0,faint,1,0.46);
+}
+dash(x0,iy,601,iy,muted,1,0.8);
+line(x0,ey,588,ey,blue,2,0.66);
+if(k===1){
+dash(x0,iy,601,iy,muted,1,1);
+}
+arrow(x0,y0,606,y0,muted,1.7,1);
+arrow(x0,y0,x0,42,muted,1.7,1);
+mark(363,47,"p",ink);
+mark(610,270,"t",ink);
+dash(gx,y0,gx,gy,gold,1,0.54);
+dash(x0,gy,gx,gy,gold,1,0.48);
+for(let s=0;s<60;s++){
+const a=s/60, b=(s+1)/60, c=min(b,max(a,t));
+const ya=y0-scale*pe*(1-exp(-8*a)), yb=y0-scale*pe*(1-exp(-8*b)), yc=y0-scale*pe*(1-exp(-8*c));
+line(x0+dx*a,ya,x0+dx*b,yb,blue,2,0.34);
+if(c>a){
+line(x0+dx*a,ya,x0+dx*c,yc,aqua,2.6,1);
+}
+}
+ring(x0,y0,3.8,aqua,1.4,0.85);
+dot(gx,gy,9,gold,0.19);
+dot(gx,gy,4.6,gold);
+meter("分压",p,1,"Pa",blue);
+meter("分压比",p/ps,3,"",blue);

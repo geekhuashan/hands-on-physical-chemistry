@@ -1,0 +1,33 @@
+金珠翻倍，份额也翻倍吗？
+增加蒸气金珠
+蓝色矩形阵列固定为99格，每格代表一颗珠子的量。底边金条的宽度表示金珠量，从5格增至10格。金珠量翻倍时，总量也从104增至109，气相金色份额从4.81％升至9.17％。
+===画面===
+dash(135,28,505,28,faint,1)
+const a=5+5*t;
+const total=99+a;
+const y=a/total;
+const left=188;
+const top=38;
+const s=22;
+const bottom=top+9*s;
+const end=left+s*a;
+frame(left,top,11*s,9*s,blue,2)
+for(let i=0;i<99;i++){
+const col=i%11;
+const row=floor(i/11);
+box(left+s*col+1,top+s*row+1,20,20,blue,0.72,2)
+}
+box(left,bottom,s*a,s,gold,0.85)
+for(let i=1;i<10;i++){
+if(i<a){
+line(left+s*i,bottom+1,left+s*i,bottom+s-1,ink,1,0.4)
+}
+}
+line(left,bottom+s,end,bottom+s,ink,2)
+line(end,bottom,end,bottom+s,ink,2)
+arrow(left,273,end,273,gold,2)
+mark(end+33,273,"αxₐ",ink)
+mark(139,137,"x_B",blue)
+line(163,137,182,137,blue,2)
+meter("整堆珠数",total,1,"颗",aqua)
+meter("气相份额",100*y,2,"%",gold)

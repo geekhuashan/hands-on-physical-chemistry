@@ -1,0 +1,34 @@
+液面降了，蛋白去哪了？
+降低膜前液面
+蓝线标出起始液面V₀，金线跟着当前液面Vᵣ下降。全截留且无吸附的示意里，紫点始终留在膜前。液体从1升减到0.5升时，蛋白仍有32克，只是挤得更密，所以cᵣ乘Vᵣ仍等于起始的c₀乘V₀。
+===画面===
+const vr=1-0.5*t
+const h=140*vr
+const y=231-h
+box(111,91,356,140,blue,0.07)
+box(111,y,356,h,aqua,0.27)
+line(109,59,109,244,ink,3)
+line(469,59,469,244,ink,3)
+line(109,244,469,244,ink,3)
+box(110,231,358,12,muted,0.24)
+for(let i=0;i<24;i++){
+const x=116+15*i
+line(x,232,x+5,242,muted,1.5)
+}
+dash(112,91,469,91,blue,2)
+line(112,y,469,y,gold,3)
+dash(469,91,492,91,blue,1.5)
+line(469,y,492,y,gold,1.5)
+mark(518,81,"V₀",blue)
+mark(563,y+14,"Vᵣ",ink)
+line(493,231,493,y,gold,2)
+line(485,231,501,231,gold,2)
+for(let i=0;i<32;i++){
+const row=floor(i/8)
+const col=i-8*row
+const x=133+43*col+8*sin(i*2.7)
+const py=y+h*(row+0.48+0.14*cos(i*1.9))/4
+dot(x,py,4,violet)
+}
+meter("膜前体积",vr,2,"L",blue)
+meter("膜前蛋白量",32,0,"g",violet)

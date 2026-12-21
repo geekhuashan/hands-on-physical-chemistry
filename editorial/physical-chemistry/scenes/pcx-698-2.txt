@@ -1,0 +1,32 @@
+两种份额怎样凑成一整份？
+增加总浓度
+配料各半，蓝区宽度是当前总浓度c乘以0.5再除以2，青区则除以8。两段表示候选份额，随c从1.6增至3.2而从半份合计增至一整份。铺满时才达到门槛，此时c＝c＊。
+===画面===
+const c=lerp(1.6,3.2,t);
+const x=c*0.5/2;
+const y=c*0.5/8;
+const left=80;
+const top=83;
+const w=480;
+const h=144;
+frame(left,top,w,h,faint,2);
+box(left,top,w*x,h,blue,0.28);
+box(left+w*x,top,w*y,h,aqua,0.4);
+for(let i=0;i<11;i++){
+line(left+i*w/10,top,left+i*w/10,top+h,faint,1);
+}
+for(let i=0;i<4;i++){
+line(left,top+i*h/3,left+w,top+i*h/3,faint,1);
+}
+frame(left,top,w,h,ink,2);
+line(left+w*x,top,left+w*x,top+h,blue,3);
+line(left+w*(x+y),top,left+w*(x+y),top+h,gold,4);
+line(left,248,left+w*x,248,blue,3);
+line(left+w*x,248,left+w*(x+y),248,aqua,3);
+line(left,242,left,254,blue,2);
+line(left+w*(x+y),242,left+w*(x+y),254,gold,2);
+mark(left+w*x/2,55,"x甲",blue);
+mark(left+w*(x+y/2),55,"x乙",aqua);
+mark(579,155,"1",ink);
+meter("总浓度",c,2,"mmol/L",gold);
+meter("份额和",x+y,2,"份",blue);

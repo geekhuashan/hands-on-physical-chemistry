@@ -1,0 +1,34 @@
+十秒后哪条线多长了一截？
+推进计时
+青线表示两块电池相同的累计耗氢量。蓝线表示累计进氢量，利用率越低，入口流率越大，蓝线越陡。到10秒时，青线到5.18毫摩尔，两条蓝线分别到6.48和10.36毫摩尔。
+===画面===
+const dt=10*t
+const cons=1000*100/(2*96485)
+const inlet80=cons/0.80
+const inlet50=cons/0.50
+const x=78+47*dt
+const yc=247-18*cons*dt
+const y80=247-18*inlet80*dt
+const y50=247-18*inlet50*dt
+dash(78,247-180*inlet50,548,247-180*inlet50,faint,2)
+dash(78,247-180*inlet80,548,247-180*inlet80,faint,2)
+dash(78,247-180*cons,548,247-180*cons,faint,2)
+for(let i=0;i<10;i++){
+const gx=125+47*i
+dash(gx,61,gx,247,faint,1)
+}
+arrow(78,247,600,247,muted,2)
+arrow(78,247,78,40,muted,2)
+mark(49,47,"Δn",ink)
+mark(593,273,"Δt",ink)
+line(78,247,548,247-180*inlet50,blue,2,0.18)
+line(78,247,548,247-180*inlet80,blue,2,0.18)
+line(78,247,548,247-180*cons,aqua,2,0.20)
+dash(x,51,x,247,muted,1)
+line(78,247,x,y50,blue,4)
+line(78,247,x,y80,blue,3,0.67)
+line(78,247,x,yc,aqua,3)
+mark(580,59,"0.5",blue)
+mark(580,129,"0.8",blue)
+meter("八成入口",inlet80*dt,2,"mmol",blue)
+meter("五成入口",inlet50*dt,2,"mmol",blue)

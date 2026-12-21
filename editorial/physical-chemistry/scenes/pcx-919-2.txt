@@ -1,0 +1,38 @@
+多走一圈怎么又对齐？
+拉长光程差
+示意取 λ 为 0.154 纳米。金箭头量出下方波峰向右错开的 Δs。错半个 λ 时，灰虚线穿过上方波峰和下方波谷，Δφ 是 π。错满一个 λ 时，Δφ 到了 2π，灰线上的两个波峰又对齐了。
+===画面===
+const lambda = 0.154
+const turns = 0.5+0.5*t
+const period = 150
+const shift = period*turns
+const start = 64
+const step = 6.4
+const crest = 245
+const ref = crest+period
+const a = 86
+const b = 184
+dash(start,a,576,a,muted,1)
+dash(start,b,576,b,muted,1)
+dash(ref,43,ref,218,muted,2)
+for(let i=0;i<80;i++){
+const x = start+i*step
+const next = x+step
+const phase = 2*pi*(x-crest)/period
+const nextPhase = 2*pi*(next-crest)/period
+line(x,a-24*cos(phase),next,a-24*cos(nextPhase),blue,3)
+line(x,b-24*cos(phase-2*pi*turns),next,b-24*cos(nextPhase-2*pi*turns),aqua,3)
+}
+dot(ref,a-24,5,blue)
+dot(ref,b-24*cos(2*pi*turns),5,aqua)
+dash(crest,a-24,crest,240,muted,1)
+line(crest+shift,b-24,crest+shift,240,gold,2)
+dot(crest+shift,b-24,4,gold)
+arrow(crest,240,crest+shift,240,gold,3)
+mark(crest+shift/2,265,"Δs",gold)
+line(ref,40,ref+period,40,blue,2)
+line(ref,34,ref,46,blue,2)
+line(ref+period,34,ref+period,46,blue,2)
+mark(ref+period/2,40,"λ",blue)
+meter("光程差",lambda*turns,3,"nm",gold)
+meter("相位差",2*pi*turns,2,"rad",violet)

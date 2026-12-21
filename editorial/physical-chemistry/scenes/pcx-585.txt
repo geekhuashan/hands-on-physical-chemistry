@@ -1,0 +1,74 @@
+醋杯冒泡时少记一格碳会怎样？
+速率1.0
+速率0.5
+醋杯冒泡|小苏打遇到醋，青色气泡穿过液面，生成的二氧化碳无论留在杯里还是逸出都要入账。|\Delta\boldsymbol c=S v\Delta\tau
+逐项数碳|沿曲线向右看，每推进一份反应，红线漏记一个碳，青线把二氧化碳里的那个碳补回。|\boldsymbol l^{\mathsf T}S=-1\ \mathrm{or}\ 0
+核对总账|沿金色竖线比较同一时刻的两份总账，红线按反应进度下落，青线始终保持起点高度。|C_{\rm omit}=50-v\tau,\ C_{\rm full}=50
+假设参考体积为零点一升且五秒内速率恒定，气泡仅作示意，青线始终读每升五十毫摩尔碳。
+白醋与小苏打
+两份碳总账
+推进杯中反应
+===画面===
+const rate=k===0?1:0.5,seconds=5*t,extent=rate*seconds;
+const ox=386,ex=603,top=72,bottom=243,scale=28;
+const px=lerp(ox,ex,t),py=top+extent*scale,endY=top+5*rate*scale;
+oval(153,264,107,9,faint,0.55);
+box(59,74,188,175,blue,0.09,19);
+box(64,145,178,100,blue,0.24,13);
+oval(153,145,89,10,blue,0.34);
+arc(153,145,1,0,pi,blue,1,0.24);
+line(59,75,64,231,muted,2.5);
+line(247,75,242,231,muted,2.5);
+arc(77,231,13,pi/2,pi,muted,2.5);
+arc(229,231,13,0,pi/2,muted,2.5);
+line(77,244,229,244,muted,2.5);
+line(67,87,71,225,ink,2,0.31);
+line(237,87,233,225,ink,2,0.21);
+oval(153,147,87,6,aqua,0.11);
+for(let i=0;i<6;i++){
+const yy=103+i*21,len=i%2===0?13:8;
+line(224-len,yy,224,yy,muted,1.3,0.63);
+}
+for(let i=0;i<20;i++){
+const g=i*2.39996,r=8+31*sqrt(i/20),spread=1+extent*0.09;
+const gx=143+r*cos(g)*spread,gy=220+r*sin(g)*0.31;
+dot(gx,gy,1.4+i%3*0.63,ink,0.43);
+}
+dash(199,133,199,55,aqua,1.3,0.29);
+arrow(199,72,199,52,aqua,1.8,0.67);
+for(let i=0;i<16;i++){
+const age=seconds-i*0.32/rate,p=clip(age/1.55);
+const bx=104+i%4*23+13*sin(i*2.4+p*4.8),by=lerp(218,30,p);
+const br=lerp(2.7,7,p),opacity=ease(p,0,0.09)*(1-ease(p,0.8,1));
+ring(bx,by,br,aqua,1.65,opacity);
+dot(bx-br*0.3,by-br*0.34,1.1,ink,opacity*0.73);
+}
+oval(153,75,94,12,blue,0.12);
+for(let i=0;i<24;i++){
+const a=i*pi/12,b=(i+1)*pi/12;
+line(153+94*cos(a),75+12*sin(a),153+94*cos(b),75+12*sin(b),muted,1.8,0.8);
+}
+for(let i=0;i<6;i++){
+const yy=top+i*scale,xx=lerp(ox,ex,i/5);
+line(ox,yy,ex,yy,faint,1,0.65);
+line(xx,top,xx,bottom,faint,1,0.65);
+}
+arrow(ox,bottom,ox,39,muted,1.7);
+arrow(ox,bottom,615,bottom,muted,1.7);
+mark(365,43,"C",ink);
+mark(610,266,"τ",ink);
+dash(ox,top,ex,top,aqua,2,0.52);
+dash(ox,top,ex,endY,red,2,0.48);
+line(ox,top,px,top,aqua,3);
+line(ox,top,px,py,red,3);
+dash(px,top,px,bottom,gold,1.3,0.67);
+dash(ox,py,px,py,red,1.1,0.45);
+line(px,top,px,py,gold,2.1,0.79);
+ring(ex,top,4.5,aqua,1.6,0.55);
+ring(ex,endY,4.5,red,1.6,0.55);
+ring(ox,top,7.5,muted,1.4,0.85);
+dot(px,top,5,aqua);
+dot(px,py,4.3,red);
+ring(px,py,6.7,gold,1.6);
+meter("生成气体",extent,2,"mmol/L",aqua);
+meter("漏项碳账",50-extent,2,"mmol C/L",red);

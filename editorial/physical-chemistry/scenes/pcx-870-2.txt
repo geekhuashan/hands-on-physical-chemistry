@@ -1,0 +1,29 @@
+绕回原处，相位也接上了吗？
+沿圆走一圈
+固定ρ和z，取F＝1、m＝2。左图的⊙表示z轴朝向纸外，金点沿观察圆走。右图金箭头的长度恒为一，方向表示角因子的相位。金点走完一圈，箭头转完两圈并回到原向，波函数也回到原值。
+===画面===
+const p=2*pi*t;
+const h=2*p;
+const px=210+95*cos(p);
+const py=150-95*sin(p);
+const qx=475+65*cos(h);
+const qy=150-65*sin(h);
+dash(105,150,315,150,faint,1.5);
+dash(210,45,210,255,faint,1.5);
+ring(210,150,95,blue,2);
+arrow(210+19*cos(p),150-19*sin(p),px,py,aqua,2);
+arc(210,150,34,-p,0,gold,3);
+ring(305,150,8,muted,1.5);
+line(px,py,410,150,faint,1.5);
+line(398,150,552,150,muted,1.5);
+line(475,230,475,70,muted,1.5);
+ring(475,150,65,faint,2);
+arc(475,150,65,-h,0,aqua,3);
+arrow(475,150,qx,qy,gold,4);
+dot(px,py,6,gold);
+dot(qx,qy,4,gold);
+mark(210,150,"⊙",muted);
+mark(569,150,"Re",muted);
+mark(475,49,"Im",muted);
+meter("方位角",p,2,"rad",blue);
+meter("相位角",h,2,"rad",gold);

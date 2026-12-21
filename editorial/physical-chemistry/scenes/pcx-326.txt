@@ -1,0 +1,76 @@
+杯子停稳后，升温会把内能抬高多少？
+300 K
+330 K
+静杯升温|杯盖和水面保持平齐，温度计液柱沿刻度上升，蓝色水域里的分子仍在各自移动。|\beta=1/(k_{\rm B}T)
+权重求和|升温让金点沿曲线向左上移动，两态权重相加得到总权重，再取自然对数。|\ln Q=\ln(1+e^{-\beta\varepsilon})
+斜率读能|看金色切线的斜率，取负后就是高能态的概率，再乘能隙便得到右侧内能读数。|U=-\varepsilon\partial_{\beta\varepsilon}\ln Q=\varepsilon p_{\rm H}
+杯水仅作示意，假设定容定粒子数的两态系统逐步达到平衡，在300 K时内能约为0.957 zJ，每zJ等于10⁻²¹焦耳。
+带盖刚性杯
+对数配分曲线
+调暖恒温环境
+===画面===
+const u=ease(t,0,0.94), target=k===0?300:330, startTemp=k===0?280:300, temp=lerp(startTemp,target,u), gap=1.380649*300*log(2)/100, b=300*log(2)/temp, startB=300*log(2)/startTemp, weight=exp(-b), prob=weight/(1+weight), qlog=log(1+weight);
+const liquidY=lerp(198,99,(temp-280)/50), gx=383, gy=247, bs=710, ys=1170, bmin=0.58, ymin=0.372;
+const px=gx+(b-bmin)*bs, py=gy-(qlog-ymin)*ys, sx=gx+(startB-bmin)*bs, sy=gy-(log(1+exp(-startB))-ymin)*ys;
+line(319,37,319,263,faint,1,0.6);
+oval(139,253,105,13,faint,0.44);
+line(29,251,284,251,muted,2,0.55);
+frame(204,108,66,85,muted,7,0.92,25);
+frame(207,113,59,74,blue,2,0.62,22);
+box(48,77,171,167,faint,0.35,20);
+box(58,110,150,124,blue,0.30,12);
+box(58,110,150,104,blue,0.20,0);
+line(59,110,207,110,aqua,2,0.9);
+line(66,121,104,121,ink,1,0.20);
+line(67,220,67,137,blue,2,0.47);
+frame(48,77,171,167,muted,3,1,20);
+frame(54,83,159,155,ink,1,0.24,16);
+box(39,65,189,18,muted,1,6);
+box(43,66,181,4,ink,0.4,2);
+box(105,49,52,17,muted,1,6);
+line(113,51,149,51,ink,2,0.55);
+for(let i=0;i<12;i++){
+const col=i%4, row=floor(i/4), phase=i*2.4+t*(11+i*0.7)*(0.85+0.3*u), dx=78+col*35+7*cos(phase), dy=132+row*35+7*sin(phase*1.19+i);
+line(dx-7*cos(phase+0.8),dy-7*sin(phase+0.8),dx,dy,blue,2,0.65);
+dot(dx,dy,4.2,aqua,0.83);
+dot(dx-1,dy-1,1.35,ink,0.72);
+}
+box(220,86,25,129,faint,0.96,9);
+frame(220,86,25,129,ink,1,0.66,9);
+line(228,99,228,205,muted,4,0.65);
+for(let i=0;i<6;i++){
+const tickY=198-i*19.8;
+line(234,tickY,242,tickY,muted,1,0.95);
+}
+line(228,liquidY,228,205,gold,4);
+dot(228,206,6,gold);
+dot(227,204,2,ink,0.7);
+for(let i=0;i<5;i++){
+const hx=401+i*38, hy=64+i*40;
+line(hx,48,hx,247,faint,1,0.55);
+line(383,hy,596,hy,faint,1,0.55);
+}
+arrow(383,247,601,247,muted,1.5);
+arrow(383,247,383,43,muted,1.5);
+mark(361,46,"lnQ",ink);
+mark(603,270,"βε",ink);
+for(let i=0;i<44;i++){
+const step=(-log(exp(ymin)-1)-0.59)/44, a=0.59+i*step, c=a+step;
+line(gx+(a-bmin)*bs,gy-(log(1+exp(-a))-ymin)*ys,gx+(c-bmin)*bs,gy-(log(1+exp(-c))-ymin)*ys,blue,2.4,0.8);
+}
+for(let i=0;i<32;i++){
+const a=lerp(startB,b,i/32), c=lerp(startB,b,(i+1)/32);
+line(gx+(a-bmin)*bs,gy-(log(1+exp(-a))-ymin)*ys,gx+(c-bmin)*bs,gy-(log(1+exp(-c))-ymin)*ys,aqua,3.1,0.96);
+}
+dash(sx,sy,sx,247,muted,1,0.56);
+dash(383,py,px,py,gold,1,0.52);
+dash(px,py,px,247,gold,1,0.62);
+const span=lerp(20,40,ease(t,0.34,0.79)), rise=span*prob*ys/bs;
+line(px-span,py-rise,px+span,py+rise,gold,1.7,0.8);
+line(px-span,py-rise,px+span,py-rise,gold,1,0.52);
+line(px+span,py-rise,px+span,py+rise,gold,1,0.52);
+ring(sx,sy,6,muted,1.5,0.88);
+dot(px,py,4.8,gold);
+ring(px,py,8,gold,1,0.45);
+meter("温度",temp,1,"K",blue);
+meter("内能",gap*prob,3,"zJ",blue);

@@ -1,0 +1,32 @@
+为什么要用B的势减A的势？
+降低B的势
+示意以蓝色A的化学势为参照，金色B每降一点，红色箭头表示的差值就少一点。生成B记正，消耗A记负，所以从A量到B。B降低6千焦每摩尔后，差值从加5变成减1，箭头也转向下。
+===画面===
+const drop=6*t
+const change=5-drop
+const ay=174
+const by=ay-19*change
+box(68,ay,190,51,blue,0.13,5)
+line(68,ay,258,ay,blue,4)
+line(88,ay+51,238,ay+51,blue,2,0.4)
+line(88,ay+51,88,246,blue,2,0.4)
+line(238,ay+51,238,246,blue,2,0.4)
+box(381,by,176,19,gold,0.23,5)
+line(381,by,557,by,gold,4)
+line(408,58,408,224,muted,1,0.45)
+line(530,58,530,224,muted,1,0.45)
+ring(408,by+10,4,gold,2)
+ring(530,by+10,4,gold,2)
+dash(258,ay,381,ay,muted,1)
+dash(331,by,381,by,gold,1)
+dot(331,ay,3,blue)
+if(abs(change)>0.55){
+arrow(331,ay,331,by,red,3)
+}else{
+line(331,ay,331,by,red,3)
+dot(331,by,3,red)
+}
+mark(161,ay-21,"μA",blue)
+mark(470,by-19,"μB",ink)
+meter("B势降幅",drop,1,"kJ/mol",gold)
+meter("第一步",change,1,"kJ/mol",blue)

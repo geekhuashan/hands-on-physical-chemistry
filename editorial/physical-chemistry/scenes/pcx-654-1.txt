@@ -1,0 +1,30 @@
+每秒只快一点，怎么差到半圈？
+延长走时
+把蓝针当作慢灯的指针，跟着它一起转。灰针是起点时的重合方向，金针每秒多走 f₁−f₂ 圈，走 t 秒就多走 (f₁−f₂)t 圈。一圈有 2π 弧度，约 5000 秒后，金弧就张到半圈。
+===画面===
+const f1=1/10
+const f2=1/10.01
+const s=t/(2*(f1-f2))
+const d=2*pi*(f1-f2)*s
+const cx=320
+const cy=150
+const r=110
+const a=-pi/2
+const b=a+d
+ring(cx,cy,r,faint,2)
+ring(cx,cy,r-13,faint,1)
+for(let i=0;i<24;i++){
+const q=a+i*pi/12
+const ri=i/6==floor(i/6)?r-13:r-7
+line(cx+ri*cos(q),cy+ri*sin(q),cx+r*cos(q),cy+r*sin(q),muted,1.5)
+}
+dash(cx,cy,cx,cy-101,muted,2)
+arc(cx,cy,57,a,b,gold,4)
+arrow(cx,cy,cx+88*cos(b),cy+88*sin(b),gold,4)
+arrow(cx,cy,cx,cy-74,blue,3)
+dot(cx,cy,5,ink)
+mark(288,64,"f₂",blue)
+mark(cx+134*cos(b),cy+124*sin(b),"f₁",gold)
+mark(480,150,"Δφ",gold)
+meter("走时",s,0,"s",blue)
+meter("相位差",d,2,"rad",gold)

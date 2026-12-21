@@ -1,0 +1,38 @@
+为何还要乘A的颗数？
+增加B的密度
+一立方米的箱内有三颗A，每颗在相同时间内扫过一根等长的蓝管。截面和平均相对速率固定，B的数密度加倍时，每根管内的平均相遇数也加倍。把三颗A的每秒相遇次数相加，就得到整箱的每秒碰撞次数Z。
+===画面===
+line(80,260,560,260,faint,1)
+const nb=1e20*(1+t);
+const za=nb*2.83e-19*651;
+const z=3*za;
+frame(100,45,440,195,muted,2,1,7)
+const spacing=46/(1+t);
+for(let i=0;i<60;i++){
+const col=i%15;
+const row=floor(i/15);
+const x=167+col*spacing;
+const y=row<3?80+row*60:224;
+if(x<520){
+dot(x,y,3,aqua,0.8);
+}
+}
+for(let i=0;i<3;i++){
+const y=90+i*60;
+oval(178,y,12,17,blue,0.12)
+oval(490,y,12,17,blue,0.12)
+line(178,y-17,490,y-17,blue,2)
+line(178,y+17,490,y+17,blue,2)
+for(let j=0;j<16;j++){
+const a=-pi/2+j*pi/16;
+const b=a+pi/16;
+line(490+12*cos(a),y+17*sin(a),490+12*cos(b),y+17*sin(b),blue,2)
+}
+dot(150,y,10,gold)
+arrow(166,y,220,y,gold,3)
+}
+mark(150,25,"A",ink)
+mark(515,25,"B",ink)
+mark(313,274,"Z",ink)
+meter("单颗相遇",za,0,"s⁻¹",gold)
+meter("体积相遇",z,0,"m⁻³ s⁻¹",blue)

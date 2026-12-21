@@ -1,0 +1,31 @@
+半径翻倍，浮重为何变八倍？
+增大半径
+蓝球里的横切圆一层层叠满，合起来就是4πa³/3。金箭头标出半径a，它从20增到40纳米时，球的宽、高、深都翻倍，右边排开的液体也跟着变大。密度差固定，扣除同体积液体后，mᵦ就是原来的八倍。
+===画面===
+const a=20+20*t
+const r=2.1*a
+const mb=4*pi/3*pow(a*0.000000001,3)*1000
+dot(174,144,r,blue,0.18)
+dot(466,144,r,aqua,0.13)
+ring(174,144,r,blue,2)
+ring(466,144,r,aqua,2)
+for(let i=0;i<9;i++){
+const h=(i-4)/5
+const w=r*sqrt(1-h*h)
+oval(174,144+h*r,w,0.19*w,blue,0.16)
+}
+for(let i=0;i<7;i++){
+const h=(i-3)/4
+const w=r*sqrt(1-h*h)
+line(466-w,144+h*r,466+w,144+h*r,aqua,1,0.45)
+}
+dash(174+r+7,144-r,466-r-7,144-r,muted,1,0.65)
+dash(174+r+7,144+r,466-r-7,144+r,muted,1,0.65)
+mark(320,144,"−",ink)
+dot(174,144,3,ink)
+arrow(174,144,174+r,144,gold,3)
+mark(174+r+35,171,"a",ink)
+mark(174,258,"ρₚ",ink)
+mark(466,258,"ρₗ",ink)
+meter("半径",a,1,"nm",gold)
+meter("浮重质量",mb*1e20,2,"×10⁻²⁰ kg",blue)

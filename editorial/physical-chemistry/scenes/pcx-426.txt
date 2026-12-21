@@ -1,0 +1,78 @@
+给电池里的反应物加压，电压往哪走？
+降至75 kPa
+升至125 kPa
+开路测量|两支表笔接住电池两端，拖动滑条改变反应物质所受压强，观察表针从中央偏向哪边。|\Delta_r G=-nFE
+体积定向|反应体积为正，升压会抬高反应自由能变，换算成电动势时带负号，右图直线因此向右下倾。|\frac{\partial E}{\partial p}=-\frac{\Delta_r V}{nF}
+斜率算差|从基准点到金点，横向走过压强差，再用它的帕数乘以负斜率，纵向就读出带符号的电动势变化。|\Delta E\simeq-\frac{\Delta_r V}{nF}\Delta p
+假设开路且温度和组成固定，每摩尔反应转移两摩尔电子，反应体积恒为正十立方厘米每摩尔，降至75千帕时升高1.30微伏，表针偏转为放大示意。
+电池与表笔
+压强与电动势
+调节内部压强
+===画面===
+const u=ease(t,0,0.93), direction=k===0?-1:1, dp=direction*25*u, pressure=100+dp, voltage=-0.00001*dp*1000/(2*96485)*1000000;
+const force=15+dp*0.4, angle=voltage*0.69, gx=485, gy=148, px=gx+dp*3.7, py=gy-voltage*57;
+box(39,109,239,153,blue,0.08,19);
+frame(39,109,239,153,muted,2,0.83,19);
+frame(46,116,225,139,blue,1,0.5,14);
+line(53,251,264,251,muted,1,0.26);
+box(108,28,101,67,muted,0.17,12);
+frame(108,28,101,67,muted,2,0.92,12);
+box(119,36,79,47,blue,0.08,8);
+arc(159,78,32,-2.47,-0.67,muted,2,0.85);
+for(let i=0;i<9;i++){
+const a=-2.47+i*0.225;
+line(159+cos(a)*27,78+sin(a)*27,159+cos(a)*32,78+sin(a)*32,i===4?ink:muted,1.4);
+}
+dash(159,78,159,47,ink,1,0.45);
+line(159,78,159+sin(angle)*30,78-cos(angle)*30,gold,2.3);
+dot(159,78,3.1,gold);
+dot(125,88,3.1,aqua);
+dot(192,88,3.1,red);
+line(125,88,76,88,aqua,2);
+line(76,88,59,101,aqua,2);
+line(59,101,59,176,aqua,2);
+line(192,88,242,88,red,2);
+line(242,88,259,101,red,2);
+line(259,101,259,176,red,2);
+ring(59,109,4,muted,2);
+ring(259,109,4,muted,2);
+box(87,161,134,51,blue,0.55,9);
+box(97,162,22,49,aqua,0.26,4);
+box(194,162,25,49,gold,0.54,5);
+frame(87,161,134,51,ink,1.6,0.83,9);
+box(220,177,9,19,ink,0.81,3);
+line(122,169,186,169,ink,1,0.45);
+line(122,205,186,205,blue,2,0.55);
+mark(106,186,"−",ink);
+mark(205,186,"+",ink);
+line(59,176,70,181,aqua,2);
+line(69,181,81,185,aqua,6);
+line(81,185,87,187,ink,2);
+line(259,176,247,181,red,2);
+line(247,181,235,185,red,6);
+line(235,185,229,187,ink,2);
+for(let i=0;i<4;i++){
+const ax=111+i*30;
+dash(ax,128,ax,154,blue,1,0.29);
+dash(ax,219,ax,245,blue,1,0.29);
+arrow(ax,154-force,ax,154,aqua,2,0.88);
+arrow(ax,219+force,ax,219,aqua,2,0.88);
+}
+for(let i=0;i<5;i++){
+const gr=i-2;
+line(gx+gr*46.25,59,gx+gr*46.25,237,faint,1,0.54);
+line(374,gy+gr*37,597,gy+gr*37,faint,1,0.54);
+}
+arrow(363,gy,608,gy,muted,1.5);
+arrow(gx,247,gx,48,muted,1.5);
+mark(480,34,"ΔE",ink);
+mark(610,171,"p",ink);
+line(gx-92.5,gy-25*57*10/192970*1000,gx+92.5,gy+25*57*10/192970*1000,blue,2,0.62);
+dash(px,gy,px,py,gold,1.2,0.69);
+dash(gx,py,px,py,gold,1.2,0.69);
+line(gx,gy,px,py,gold,3,0.92);
+ring(px,py,8,gold,1,0.49);
+dot(px,py,4.5,gold);
+dot(gx,gy,3,ink);
+meter("内部压强",pressure,1,"kPa",aqua);
+meter("电动势差",voltage,2,"μV",gold);

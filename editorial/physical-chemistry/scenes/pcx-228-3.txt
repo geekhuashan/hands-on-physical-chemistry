@@ -1,0 +1,36 @@
+两种晶体何时能共用一滴液体？
+降低温度
+沿用后文的对称模型。蓝绿两侧填入各自液相线算出的摩尔分数。降到共晶点时，两边各占0.50，刚好填满一滴。再冷，两侧同时退开，露出的红缝就是xₐ＋xᵦ离1还差的份额。
+===画面===
+const R=8.314
+const TE=1/(1/500+R*log(2)/10000)
+const T=TE+60*(0.5-t)
+const a=exp(-10000/R*(1/T-1/500))
+const b=a
+const left=76
+const width=488
+const endA=left+width*a
+const startB=left+width*(1-b)
+box(left,104,width,96,faint,0.45,0)
+box(left,104,endA-left,96,blue,0.30,0)
+box(startB,104,left+width-startB,96,aqua,0.34,0)
+if(endA<startB){
+box(endA,105,startB-endA,94,red,0.32,0)
+}
+if(endA>startB){
+box(startB,105,endA-startB,94,violet,0.26,0)
+}
+for(let i=0;i<20;i++){
+const cx=left+width*(i+0.5)/20
+const color=cx<endA?(cx>startB?violet:blue):(cx>startB?aqua:red)
+oval(cx,151,6,9,color,0.62)
+}
+frame(left,104,width,96,ink,2)
+line(endA,95,endA,200,blue,2)
+line(startB,104,startB,209,aqua,2)
+dash(320,212,320,234,muted,1)
+mark((left+endA)/2,69,"xₐ",blue)
+mark((startB+left+width)/2,239,"xᵦ",aqua)
+mark(320,261,"½",muted)
+meter("温度",T,1,"K",gold)
+meter("份额之和",a+b,3,"",violet)

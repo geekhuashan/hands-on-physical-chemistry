@@ -1,0 +1,36 @@
+窄条为什么算得更准？
+切细时间条
+假设电流在600秒内从0.050安均匀升到0.150安。每个青色矩形都取左端的I，宽就是一段Δτ。从3条切到24条，红色漏角合计从10.0库仑缩到约1.3库仑，矩形和就更接近积分q。
+===画面===
+const n=3+floor(21*t)
+const w=480/n
+const x0=86
+const y0=244
+dash(x0,88,566,88,faint,1)
+dash(x0,192,566,192,faint,1)
+dash(566,88,566,y0,muted,1)
+for(let i=0;i<24;i++){
+if(i<n){
+const x=x0+w*i
+const y=192-104*i/n
+box(x,y,w,y0-y,aqua,0.32)
+line(x,y,x+w,y,aqua,2)
+line(x,y,x,y0,aqua,1,0.55)
+for(let j=0;j<8;j++){
+const f=(j+0.5)/8
+const sx=x+w*f
+line(sx,y,sx,y-104*f/n,red,max(1,w/8),0.55)
+}
+}
+}
+line(x0,192,566,88,blue,2.5)
+arrow(x0,y0,603,y0,muted,2)
+arrow(x0,y0,x0,54,muted,2)
+line(x0,259,x0+w,259,gold,2)
+line(x0,255,x0,263,gold,2)
+line(x0+w,255,x0+w,263,gold,2)
+mark(58,57,"I",muted)
+mark(601,268,"τ",muted)
+mark(x0+w/2,279,"Δτ",ink)
+meter("时间条宽",600/n,1,"s",blue)
+meter("漏算电荷",30/n,1,"C",blue)

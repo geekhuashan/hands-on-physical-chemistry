@@ -1,0 +1,29 @@
+分母里为什么多了个一？
+增加药浓度
+上方以灰色空位为一份，青色已占区有Kc份。浓度从0升到9毫摩尔每升时，总份数从一增到十。下方把两色按同一比例缩放到固定宽度，灰色空位就从占满降到十分之一。
+===画面===
+const c = 9*t
+const scale = 44
+const end = 100 + scale*(1+c)
+const edge = 100 + 440/(1+c)
+box(100,77,scale,40,muted,0.38,3)
+box(100+scale,77,scale*c,40,aqua,0.65,3)
+frame(100,77,end-100,40,ink,1,1,3)
+for(let i=1;i<10;i++){
+const x = 100 + scale*i
+if(x<end){
+line(x,78,x,116,ink,1,0.35)
+}
+}
+mark(122,55,"1",ink)
+mark(max(169,(144+end)/2),55,"Kc",aqua)
+dash(100,120,100,195,muted,1)
+dash(144,120,edge,195,muted,1)
+dash(end,120,540,195,muted,1)
+box(100,196,440,48,muted,0.38,4)
+box(edge,196,540-edge,48,aqua,0.65,4)
+frame(100,196,440,48,ink,1,1,4)
+line(edge,196,edge,244,ink,1)
+mark((100+edge)/2,268,"1−θ",ink)
+meter("局部浓度",c,2,"mmol/L",blue)
+meter("空位比例",100/(1+c),1,"%",aqua)

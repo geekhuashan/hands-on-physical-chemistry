@@ -1,0 +1,27 @@
+自由能下降，熵变为何为正？
+拉大温差
+示意中，两条横线是ΔᵣG在相邻温度下的高度。温差拉到2 K时，右侧比左侧低40焦耳每摩尔。沿红箭头向下读是−40，再除以2。式前的负号把方向翻过来，青绿向上的箭头就代表正的熵变。
+===画面===
+const h=1+t
+const drop=20*h
+const y=88+3*drop
+box(87,88,144,146,blue,0.09)
+frame(87,88,144,146,blue,2)
+box(409,y,144,234-y,blue,0.09)
+frame(409,y,144,234-y,blue,2)
+line(87,88,231,88,blue,5)
+line(409,y,553,y,blue,5)
+dash(231,88,409,88,muted,1)
+dash(231,y,409,y,muted,1)
+arrow(288,88,288,y,red,4)
+arrow(352,y,352,88,aqua,4)
+line(87,234,553,234,muted,2)
+line(159,229,159,239,muted,2)
+line(481,229,481,239,muted,2)
+mark(159,57,"ΔᵣG",blue)
+mark(288,y+22,"−",red)
+mark(352,62,"+",aqua)
+mark(159,263,"T",ink)
+mark(481,263,"T′",ink)
+meter("温差",h,1,"K",blue)
+meter("自由能差",-drop,0,"J/mol",red)

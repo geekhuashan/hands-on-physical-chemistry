@@ -1,0 +1,34 @@
+两边都加快，K会变吗？
+同时加快速率
+示意中，左室有4个蓝色A，右室有8个紫色B。kᵣ从0.5升到1.5时，k𝒇也从1升到3。两边每秒通过的粒子数仍相等，所以k𝒇除以kᵣ始终得2，取对数后仍是ln 2。
+===画面===
+const kr=0.5+t
+const kf=2*kr
+const phase=4*t+4*t*t
+const p=phase-floor(phase)
+frame(65,68,510,178,muted,2,1,24)
+line(278,69,278,111,muted,2)
+line(278,201,278,245,muted,2)
+line(362,69,362,111,muted,2)
+line(362,201,362,245,muted,2)
+line(278,111,362,111,muted,2)
+line(278,201,362,201,muted,2)
+dash(278,156,362,156,faint,2)
+arrow(277,134,363,134,blue,2)
+arrow(363,179,277,179,violet,2)
+for(let i=0;i<4;i++){
+const x=110+108*(i-2*floor(i/2))
+const y=104+107*floor(i/2)
+dot(x,y,10,blue)
+}
+for(let i=0;i<8;i++){
+const x=402+40*(i-4*floor(i/4))
+const y=104+107*floor(i/4)
+dot(x,y,10,violet)
+}
+dot(287+66*p,134,8,blue)
+dot(353-66*p,179,8,violet)
+mark(165,156,"A",blue)
+mark(479,156,"B",violet)
+meter("正向常数",kf,2,"s⁻¹",blue)
+meter("逆向常数",kr,2,"s⁻¹",violet)

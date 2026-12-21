@@ -1,0 +1,35 @@
+半径翻倍，光怎么强了六十四倍？
+增大小球半径
+蓝球旁的短线就是半径a，右边蓝色波形示意散射电场。固定λ和C，a从5增到10纳米，球体积变成8倍，波幅也变成8倍。I₁还要把波幅平方，所以读数走到64倍，两次放大接起来就是a⁶。
+===画面===
+line(45,245,595,245,faint,1)
+const a=5+5*t;
+const q=pow(a/5,3);
+const r=22*a/5;
+const amp=5*q;
+arrow(45,150,115,150,blue,3)
+line(55,126,105,126,blue,2,0.4)
+line(55,174,105,174,blue,2,0.4)
+oval(205,150,r,r,blue,0.16)
+ring(205,150,r,blue,2)
+oval(195,140,r*0.46,r*0.65,aqua,0.2)
+dot(205,150,3,ink)
+line(205,150,205+r,150,gold,3)
+line(205+r,143,205+r,157,gold,2)
+mark(205+r/2,183,"a",ink)
+arrow(265,150,325,150,muted,2)
+dash(350,150,590,150,muted,1)
+line(350,95,350,205,faint,1)
+for(let i=0;i<80;i++){
+const x=350+3*i;
+const u=2*pi*i/40;
+const w=2*pi*(i+1)/40;
+line(x,150-amp*sin(u),x+3,150-amp*sin(w),blue,2.5)
+}
+line(380,150,380,150-amp,gold,3)
+line(374,150-amp,386,150-amp,gold,2)
+mark(330,69,"E",ink)
+mark(90,101,"λ",ink)
+mark(474,224,"I₁",ink)
+meter("波幅倍数",q,2,"倍",blue)
+meter("单球倍数",q*q,2,"倍",gold)

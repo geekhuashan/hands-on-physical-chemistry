@@ -1,0 +1,82 @@
+同一泡茶，光多走两厘米还剩多少？
+光程4厘米
+光程2厘米
+看杯宽|两只直壁杯盛着同一泡茶，切换杯宽，看金色光点沿液面下方走向对面杯壁。|0\le x\le l
+逐层扣光|金点每穿过一层等厚茶汤，余光都按同一比例减少，右侧曲线也就越走越平。|\frac{dI}{I}=-\kappa c\,dx
+算出余光|把沿途相对损失累加得到吸光度，用十的负吸光度次方算出杯壁处的余光比例。|A=\varepsilon cl,\quad I/I_0=10^{-A}
+假设茶汤均匀澄清且每厘米吸光度为零点一五，单色光走完四厘米时约余百分之二十五，杯内光束为示意。
+方杯里的茶
+余光曲线
+沿茶汤推进
+===画面===
+const length=k===0?4:2, distance=length*t, transmission=pow(10,-0.15*distance);
+const left=66, wall=left+49*length, beam=158, front=left+49*distance;
+const gx=379, gy=242, sx=53, sy=185, px=gx+sx*distance, py=gy-sy*transmission;
+const endX=gx+sx*length, endY=gy-sy*pow(10,-0.15*length);
+frame(20,18,274,264,faint,1,0.6,14);
+frame(348,18,272,264,faint,1,0.6,14);
+oval((left+wall)/2+7,226,(wall-left)/2+21,10,muted,0.18);
+line(34,224,280,224,muted,1,0.35);
+box(left,72,wall-left,146,blue,0.09,5);
+box(left+2,115,wall-left-4,101,gold,0.19,3);
+line(left+2,115,wall-2,115,gold,2,0.82);
+line(left+5,119,wall-5,119,gold,1,0.38);
+for(let i=0;i<16;i++){
+const xx=left+i*12.25;
+if(i<length*4){
+line(xx+12.25,124,xx+12.25,204,gold,1,0.17);
+const fill=clip(distance*4-i)*12.25, strength=pow(10,-0.15*i/4);
+box(xx,beam-7,12.25,14,gold,0.08+0.18*strength);
+if(fill>0){
+box(xx,beam-5,fill,10,gold,0.18+0.62*strength);
+}
+}
+}
+frame(left,72,wall-left,146,muted,2,0.94,5);
+line(left+5,80,left+5,107,ink,2,0.45);
+line(wall-5,80,wall-5,107,ink,2,0.45);
+line(left+5,212,wall-5,212,ink,1,0.27);
+box(30,146,18,24,blue,0.40,4);
+frame(30,146,18,24,blue,1.5,0.9,4);
+arrow(47,beam,left-2,beam,gold,2,0.92);
+box(wall+13,143,9,30,muted,0.26,3);
+frame(wall+13,143,9,30,muted,1.5,0.85,3);
+if(t>=1){
+line(wall,beam,wall+13,beam,gold,3,transmission);
+dot(wall+17,beam,3,gold,transmission);
+}
+dash(front,beam+10,front,242,gold,1,0.45);
+line(left,242,wall,242,muted,1,0.68);
+for(let i=0;i<17;i++){
+const xx=left+i*12.25, tick=i-4*floor(i/4);
+if(i<=length*4){
+line(xx,242,xx,242+(tick===0?8:4),muted,1,0.8);
+}
+}
+dot(front,242,3,gold);
+dot(front,beam,5,gold);
+dot(front,beam,2,ink);
+for(let i=1;i<5;i++){
+line(gx,gy-i*sy/4,gx+4*sx,gy-i*sy/4,faint,1,0.55);
+line(gx+i*sx,gy,gx+i*sx,gy-sy,faint,1,0.55);
+}
+arrow(gx,gy,604,gy,muted,1.5);
+arrow(gx,gy,gx,39,muted,1.5);
+mark(604,262,"x",ink);
+mark(382,28,"I/I₀",ink);
+for(let i=0;i<48;i++){
+const x0=length*i/48, x1=length*(i+1)/48, tip=min(x1,distance);
+const y0=gy-sy*pow(10,-0.15*x0), y1=gy-sy*pow(10,-0.15*x1);
+line(gx+sx*x0,y0,gx+sx*x1,y1,blue,2,0.55);
+if(tip>x0){
+line(gx+sx*x0,y0,gx+sx*tip,gy-sy*pow(10,-0.15*tip),aqua,3);
+}
+}
+ring(endX,endY,5,blue,1.5,0.8);
+dot(gx,gy-sy,3,ink,0.8);
+dash(gx,py,px,py,gold,1,0.59);
+dash(px,py,px,gy,gold,1,0.59);
+dot(px,py,5,gold);
+dot(px,py,2,ink);
+meter("已走光程",distance,2,"cm",blue);
+meter("余光比例",100*transmission,1,"%",gold);

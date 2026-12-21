@@ -1,0 +1,41 @@
+电极拉远，电流为什么变小？
+拉开电极
+蓝色电极的有效面积 A 和电压 U 固定。灰色虚线标出的间距 L 从 1 厘米拉到 2 厘米，电场减半，正负离子的漂移速率都减半，表示速率的箭头也缩为一半，电流 I 从 4 毫安降到 2 毫安。
+===画面===
+const L=0.01+0.01*t
+const A=0.0004
+const U=1
+const conductivity=0.1
+const I=conductivity*A*U/L
+const span=190*L/0.01
+const left=320-span/2
+const right=320+span/2
+const drift=28*0.01/L
+box(left-22,71,span+44,158,aqua,0.13,12)
+frame(left-22,71,span+44,158,aqua,1.5,0.65,12)
+box(left-7,79,14,142,blue,0.88,3)
+box(right-7,79,14,142,blue,0.88,3)
+line(left,79,left,56,ink,2)
+line(right,79,right,56,ink,2)
+mark(left,40,"−",ink)
+mark(right,40,"+",ink)
+mark(left-38,148,"A",blue)
+for(let i=0;i<6;i++){
+const x=320+((i%3)-1)*span*0.29
+const y=114+72*floor(i/3)
+const direction=i%2==0?-1:1
+const shift=direction*(2*t-1)*(10+drift)*0.22
+const color=direction<0?violet:aqua
+dot(x+shift,y,7,color)
+line(x+shift-3,y,x+shift+3,y,ink,1)
+if(direction<0){
+line(x+shift,y-3,x+shift,y+3,ink,1)
+}
+arrow(x+shift+direction*10,y,x+shift+direction*(10+drift),y,color,2)
+}
+line(left,239,left,257,muted,1)
+line(right,239,right,257,muted,1)
+dash(left,248,right,248,muted,1.5)
+mark(320,273,"L",ink)
+meter("电极间距",L,3,"m",blue)
+meter("电流",I*1000,2,"mA",blue)

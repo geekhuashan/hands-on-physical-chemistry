@@ -1,0 +1,34 @@
+催化频率怎么变成总速率？
+拖长浸泡时间
+用333开尔文的算例示意。蓝色工作位越淡，表示还在工作的酶越少。每个工作位的转速保持不变，对应k_c。30秒时，E约为0.62，乘以每秒2.517次，得到约1.56。右侧金色产物流随v变窄。
+===画面===
+const s=180*t
+const kc=2.517
+const e=exp(-0.01595*s)
+const v=kc*e
+const reach=33*v/kc
+const phase=2*pi*kc*s
+frame(84,73,224,154,muted,2,0.8,18)
+box(86,75,220,150,aqua,0.09,16)
+line(308,95,429,132,muted,2)
+line(308,205,429,168,muted,2)
+line(429,132,556,132,muted,2)
+line(429,168,556,168,muted,2)
+mark(194,48,"E",blue)
+mark(356,82,"k_c",blue)
+mark(504,90,"v",gold)
+for(let i=0;i<6;i++){
+const x=124+72*(i-3*floor(i/3))
+const y=113+73*floor(i/3)
+const a=phase+i*pi/3
+ring(x,y,18,blue,2,0.14+0.76*e)
+line(x,y,x+14*cos(a),y+14*sin(a),blue,3,0.2+0.8*e)
+dot(x,y,3,blue,0.18+0.82*e)
+}
+for(let i=0;i<7;i++){
+const z=i/3-1
+line(312,150+z*reach,429,150+z*reach*0.42,gold,1.5,0.55)
+arrow(429,150+z*reach*0.42,554,150+z*reach*0.42,gold,1.5,0.72)
+}
+meter("活性酶浓度",e,3,"μmol/L",blue)
+meter("反应速率",v,3,"μmol/(L·s)",gold)

@@ -1,0 +1,28 @@
+两条上升，怎么抵三条下降？
+增大能级间隔
+灰虚线标出共同零点。间隔Δ增大时，三条青线各降到−0.40Δ，两条紫线各升到0.60Δ。三条低线的下降量之和始终等于两条高线的上升量之和，因此五条线的平均能量保持为零。
+===画面===
+const d=lerp(3.60,3.96,t);
+const s=40;
+const yt=145+0.4*d*s;
+const ye=145-0.6*d*s;
+dash(65,145,575,145,muted,2);
+mark(40,145,"0",muted);
+for(let i=0;i<3;i++){
+const x=100+i*95;
+line(x,145,x,yt,faint,2);
+line(x-28,yt,x+28,yt,aqua,4);
+arrow(x,151,x,yt-7,aqua,2);
+}
+for(let i=0;i<2;i++){
+const x=410+i*95;
+line(x,ye,x,145,faint,2);
+line(x-28,ye,x+28,ye,violet,4);
+arrow(x,139,x,ye+7,violet,2);
+}
+mark(195,252,"εₜ",aqua);
+mark(458,ye-24,"εₑ",violet);
+arrow(565,yt,565,ye,gold,3);
+mark(590,(yt+ye)/2,"Δ",gold);
+meter("低组每条",-0.4*d,2,"10⁻¹⁹ J",aqua);
+meter("高组每条",0.6*d,2,"10⁻¹⁹ J",violet);

@@ -1,0 +1,69 @@
+同样压到250千帕，谁的逸度因子更小？
+CO₂占20%
+CO₂占60%
+推入活塞|向左推封住的针筒活塞，两色圆点的数目各自固定，气体占据的筒段缩短，总压随之升高。|V\simeq n(RT/p+B)
+算体积差|青点代表二氧化碳，蓝点代表气体A，按两色比例算配对贡献，再扣去混合气体的维里系数。|\Delta V_i=2\sum_j y_jB_{ij}-B
+累加修正|右图横向随总压增加，向下的矩形累加负修正，末端读数将对数取指数得到逸度因子。|\ln\phi_i\simeq p\Delta V_i/RT
+假设三百开尔文且只保留二阶维里修正，青点占两成时压到250千帕，逸度因子约为0.9932。
+封闭针筒
+负修正累加
+向内推活塞
+===画面===
+const u=ease(t,0,0.92), y=k===0?0.2:0.6, rt=8.314*300, p=lerp(70,250,u), b=-100*y*y-50*y*(1-y), dv=2*(-100*y-25*(1-y))-b;
+const lnPhi=p*1000*dv*0.000001/rt, phi=exp(lnPhi), vm=rt/(p*1000)+b*0.000001, vm0=rt/70000+b*0.000001;
+const face=64+151*vm/vm0, ghost=215, gx=382, gy=58, gw=210, px=gx+gw*p/250, py=gy-176*(dv*0.000001/rt)/0.00000004;
+const initialX=gx+gw*70/250, initialY=gy-176*(dv*0.000001/rt)/0.00000004;
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.55);
+box(24,140,24,22,muted,0.26,4);
+frame(24,140,24,22,muted,2,1,4);
+box(35,146,24,10,blue,0.20,2);
+box(48,107,184,88,blue,0.10,8);
+box(51,110,face-51,82,blue,0.24,5);
+line(57,115,face-4,115,blue,2,0.56);
+line(57,187,face-4,187,blue,2,0.56);
+dash(ghost,111,ghost,191,muted,1,0.72);
+box(face+5,145,43,12,muted,0.62,3);
+line(face+10,147,face+46,147,ink,1,0.42);
+box(face+46,130,9,42,muted,1,3);
+frame(48,107,184,88,muted,2,1,8);
+line(232,97,232,118,muted,5);
+line(232,184,232,205,muted,5);
+for(let i=0;i<15;i++){
+const tickX=58+11*i, tickH=i%5===0?12:6;
+line(tickX,108,tickX,108+tickH,muted,1,0.85);
+}
+for(let i=0;i<20;i++){
+const col=i%5, row=floor(i/5), color=(col+2*row)%5<5*y?aqua:blue;
+const jitter=0.07*sin(24*u+i*2.4)+0.03*cos(10*u+i);
+const cx=54+(face-58)*(col+0.5+jitter)/5, cy=129+15*row+2.5*cos(18*u+i*1.7);
+dot(cx,cy,2.8,color,0.98);
+}
+box(face-2,110,9,82,gold,0.94,3);
+line(face+1,115,face+1,187,ink,1,0.45);
+arrow(260,80,face+9,80,gold,2,0.85);
+line(51,223,ghost,223,faint,1);
+line(51,219,51,227,muted,1);
+line(ghost,219,ghost,227,muted,1);
+line(51,223,face,223,blue,3);
+dot(face,223,3.8,gold);
+for(let i=0;i<6;i++){
+const gridX=gx+gw*i/5, gridY=gy+176*i/5;
+line(gridX,gy,gridX,234,faint,1,0.55);
+line(gx,gridY,592,gridY,faint,1,0.55);
+}
+box(gx,gy,px-gx,py-gy,violet,0.22);
+box(px-3,gy,3,py-gy,gold,0.26);
+dash(initialX,gy,initialX,initialY,aqua,1,0.65);
+dash(gx,initialY,initialX,initialY,aqua,1,0.55);
+dash(gx,py,px,py,gold,1,0.75);
+dash(px,gy,px,py,gold,1.5,0.90);
+arrow(gx,240,gx,40,muted,1.5);
+arrow(gx,gy,606,gy,muted,1.5);
+line(gx,py,px,py,gold,2);
+ring(initialX,initialY,4,aqua,1.5);
+dot(px,py,4,gold);
+mark(609,41,"p",ink);
+mark(363,209,"dlnφ/dp",ink);
+meter("总压",p,0,"kPa",blue);
+meter("逸度因子",phi,4,"",violet);

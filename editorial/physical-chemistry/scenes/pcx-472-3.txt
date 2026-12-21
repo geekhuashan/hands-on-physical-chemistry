@@ -1,0 +1,37 @@
+电极加宽，为什么商不变？
+加宽整片电极
+示意图把同样的褶纹横向加宽，灰框的 A_g 和青绿褶壁的面积一起加倍。投影从0.5增到1平方厘米，蓝箭头带走的电流从3增到6毫安。I 除以 A_g 时，这个共同的倍数约掉了，j_g 始终是6毫安每平方厘米。
+===画面===
+const area=0.5+0.5*t
+const w=290*area
+const x=113
+const edge=x+w
+const skew=16
+const tip=edge+2*skew
+dash(x,242,edge,242,muted,2)
+dash(edge,242,tip,211,muted,2)
+dash(tip,211,x+2*skew,211,muted,2)
+dash(x+2*skew,211,x,242,muted,2)
+for(let i=0;i<2;i++){
+const a=x+i*skew
+const b=a+skew
+const y=171-12*i
+for(let h=0;h<12;h++){
+const u=h/11
+line(a+8*u,y-91*u,a+w+8*u,y-91*u,aqua,4,0.42)
+line(a+8+8*u,y-91+79*u,a+w+8+8*u,y-91+79*u,aqua,4,0.28)
+}
+line(a,y,a+w,y,blue,2)
+line(a+8,y-91,a+w+8,y-91,blue,3)
+line(a,y,a+8,y-91,blue,2)
+line(a+8,y-91,b,y-12,blue,2)
+line(a+w,y,a+w+8,y-91,blue,2)
+line(a+w+8,y-91,b+w,y-12,blue,2)
+}
+line(x+32,147,tip,147,blue,2)
+dash(edge,174,edge,237,muted,1)
+arrow(tip+10,119,tip+101,119,blue,3+5*area)
+mark(tip+130,119,"I",ink)
+mark(x+w/2,266,"A_g",ink)
+meter("几何面积",area,2,"cm²",muted)
+meter("总电流",6*area,2,"mA",blue)

@@ -1,0 +1,32 @@
+电势调正，氧化门槛低多少？
+调节超电势
+两座山峰示意两道门槛，灰虚线是各自原来的峰高。取α＝0.5，η从零调到正25.69毫伏，左边青峰降低约1240焦耳每摩尔，这就是减去(1−α)Fη。右边蓝峰则升高同样多。
+===画面===
+const eta = 25.69*(2*t-1)
+const shift = 0.5*96485*eta/1000
+const base = 225
+const peak = 112
+const ya = peak+shift*0.034
+const yc = peak-shift*0.034
+line(54,base,310,base,muted,2)
+line(330,base,586,base,muted,2)
+dash(84,peak,278,peak,muted,1)
+dash(362,peak,556,peak,muted,1)
+for(let i=0;i<48;i++){
+const u = i/48
+const v = (i+1)/48
+const h = pow(sin(pi*u),2)
+const q = pow(sin(pi*v),2)
+line(54+256*u,base-(base-ya)*h,54+256*v,base-(base-ya)*q,aqua,3)
+line(330+256*u,base-(base-yc)*h,330+256*v,base-(base-yc)*q,blue,3)
+}
+dot(182,ya,5,aqua)
+dot(458,yc,5,blue)
+if(abs(shift)>150){
+arrow(216,peak,216,ya,red,2)
+arrow(492,peak,492,yc,red,2)
+}
+mark(182,ya-24,"a",ink)
+mark(458,yc-24,"c",ink)
+meter("氧化偏移",-shift,0,"J/mol",aqua)
+meter("还原偏移",shift,0,"J/mol",blue)

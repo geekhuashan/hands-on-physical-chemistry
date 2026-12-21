@@ -1,0 +1,34 @@
+波拉长了，倒数为什么变小？
+拉长散射波
+两道虚线夹着同样长的一段路，蓝波和青波都从左边开始排。示意窗里，633纳米的蓝波刚好排满8道，拖长青波后只排得下约7.3道。金线标出一道青波的长度 λₛ，每道越长，每厘米的道数 1/λₛ 就越少。
+===画面===
+const incident = 633
+const shift = 1332*t
+const scattered = 10000000/(10000000/incident-shift)
+const span = 8*incident
+const left = 86
+const width = 500
+const upper = 109
+const lower = 203
+const distance = width*scattered/span
+dash(left,77,left,233,muted,1)
+dash(left+width,77,left+width,233,muted,1)
+line(left,upper,left+width,upper,faint,1)
+line(left,lower,left+width,lower,faint,1)
+for(let i=0;i<100;i++){
+const a = i/100
+const b = (i+1)/100
+line(left+width*a,upper-17*cos(2*pi*span*a/incident),left+width*b,upper-17*cos(2*pi*span*b/incident),blue,2)
+line(left+width*a,lower-17*cos(2*pi*span*a/scattered),left+width*b,lower-17*cos(2*pi*span*b/scattered),aqua,2)
+}
+mark(53,upper,"λ₀",blue)
+mark(53,lower,"λₛ",aqua)
+dot(left,lower-17,3,gold)
+dot(left+distance,lower-17,3,gold)
+dash(left+distance,lower-14,left+distance,245,gold,1,0.7)
+line(left,244,left+distance,244,gold,3)
+line(left,239,left,249,gold,2)
+line(left+distance,239,left+distance,249,gold,2)
+mark(left+distance/2,267,"λₛ",gold)
+meter("散射波长",scattered,1,"nm",aqua)
+meter("波数位移",shift,0,"cm⁻¹",blue)

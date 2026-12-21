@@ -1,0 +1,32 @@
+两侧的熵差去了哪儿？
+从两侧靠近
+示意中，蓝、金两根指针分别把低温侧和高温侧的S标在同一把尺上。两端各离居里点1 K时，红线量出两读数的差。靠到300 K，两针都指向0.080 J/K，ΔS为零，乘上Tｃ也就没有潜热。
+===画面===
+const d=1-t
+const sl=0.08+8*log((300-d)/300)
+const sh=0.08+5*log((300+d)/300)
+const yl=145-2800*(sl-0.08)
+const yh=145-2800*(sh-0.08)
+box(298,44,44,211,faint,0.45,9)
+frame(298,44,44,211,muted,2,0.8,9)
+for(let i=0;i<19;i++){
+const y=54+10*i
+const w=i==9?16:8
+line(320-w,y,320+w,y,muted,1,0.75)
+}
+dash(269,145,373,145,muted,2)
+line(96,205,96,yl,blue,6)
+line(544,85,544,yh,gold,6)
+arrow(96,yl,318,yl,blue,4)
+arrow(544,yh,322,yh,gold,4)
+dot(96,205,8,blue)
+dot(544,85,8,gold)
+line(369,yh,369,yl,red,3)
+line(363,yh,375,yh,red,2)
+line(363,yl,375,yl,red,2)
+mark(128,231,"S₋",blue)
+mark(512,57,"S₊",gold)
+mark(407,(yh+yl)/2,"ΔS",red)
+mark(320,25,"S",ink)
+meter("低温侧熵",sl,3,"J/K",blue)
+meter("高温侧熵",sh,3,"J/K",gold)

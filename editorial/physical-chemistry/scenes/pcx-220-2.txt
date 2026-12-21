@@ -1,0 +1,33 @@
+斜率里的两段是哪段？
+右移左端组成
+蓝点沿正文的假想曲线从0.10移到0.20，紫点固定在0.80。灰色横段是分母xβ−xα，金色竖段是分子g(xβ)−g(xα)。竖段除以横段，便是连线每横移一单位升高多少，m随之从30变到100。
+===画面===
+const a=0.10+0.10*t;
+const b=0.80;
+const ga=200+100*a+10000*pow((a-0.20)*(a-0.80),2);
+const gb=280;
+const m=(gb-ga)/(b-a);
+const xa=80+480*a;
+const xb=80+480*b;
+const ya=260-0.5*(ga-180);
+const yb=210;
+line(80,260,580,260,muted,2);
+line(80,260,80,35,muted,2);
+mark(596,260,"x",muted);
+mark(60,35,"g",muted);
+for(let i=0;i<80;i++){
+const u=i/80;
+const v=(i+1)/80;
+line(80+480*u,260-0.5*(20+100*u+10000*pow((u-0.20)*(u-0.80),2)),80+480*v,260-0.5*(20+100*v+10000*pow((v-0.20)*(v-0.80),2)),blue,2);
+}
+dash(xa,ya,xa,260,muted,1);
+dash(xb,yb,xb,260,muted,1);
+line(xa,ya,xb,yb,violet,3);
+arrow(xa,ya,xb,ya,muted,3);
+arrow(xb,ya,xb,yb,gold,4);
+dot(xa,ya,6,blue);
+dot(xb,yb,6,violet);
+mark(xa-22,ya-23,"α",ink);
+mark(xb+24,yb-17,"β",ink);
+meter("横向差",b-a,2,"",muted);
+meter("连线斜率",m,0,"焦耳每摩尔",gold);

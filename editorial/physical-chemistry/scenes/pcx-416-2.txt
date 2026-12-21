@@ -1,0 +1,36 @@
+相加时电子去了哪里？
+跟踪电子
+两个琥珀色电子从左侧负极出发，沿导线依次抵达右侧正极。硫酸亚汞接收两个电子后，生成两个紫色汞滴和一个青色硫酸根。两条半反应分别放出和消耗同一对电子，相加时电子项抵消。
+===画面===
+const p = ease(t,0.08,0.76)
+const q = ease(t,0.76,1)
+const leading = 24+498*p
+const trailing = 8+498*p
+const received = trailing>=506 ? 2 : leading>=506 ? 1 : 0
+box(66,150,508,112,aqua,0.12,10)
+line(66,150,574,150,aqua,2,0.7)
+line(76,260,564,260,muted,2)
+box(99,129,70,44,muted,0.35,6)
+box(471,129,70,44,muted,0.35,6)
+line(134,129,134,62,ink,4)
+line(506,62,506,129,ink,4)
+arrow(134,62,506,62,ink,3)
+oval(134,206,12,9,blue)
+mark(174,206,"Cd",blue)
+mark(321,35,"e⁻",gold)
+if(leading<506){
+dot(134+min(372,max(0,leading-67)),62+max(0,67-leading)+max(0,leading-439),5,gold)
+}
+if(trailing<506){
+dot(134+min(372,max(0,trailing-67)),62+max(0,67-trailing)+max(0,trailing-439),5,gold)
+}
+frame(482,159,48,24,violet,2,1-q,4)
+if(q>0){
+oval(483,202,10,7,violet,q)
+oval(529,202,10,7,violet,q)
+dot(506,236,8,aqua,q)
+mark(563,202,"Hg",violet)
+mark(552,236,"SO₄",aqua)
+}
+meter("导线路程",100*p,0,"%",gold)
+meter("接收电子",received,0,"个",violet)

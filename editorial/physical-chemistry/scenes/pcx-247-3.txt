@@ -1,0 +1,40 @@
+配方定了，晶堆还能长吗？
+增加氯化钠
+第一个三数水和两种盐，第二个三数金线下的母液和杯底两种纯盐晶体。三减三得零，说的是母液配方固定。按算例的假设，拖到底，多投的十克A全进青色晶堆，母液仍是四十五克盐加一百克水。
+===画面===
+const solidA = 10+10*t
+const sizeA = sqrt(solidA/10)
+box(103,76,434,161,aqua,0.12,19)
+line(103,76,537,76,gold,3,0.86)
+arc(320,66,4,0,pi,gold,1,0.6)
+line(98,48,98,212,muted,3)
+line(542,48,542,212,muted,3)
+arc(125,212,27,pi/2,pi,muted,3)
+arc(515,212,27,0,pi/2,muted,3)
+line(125,239,515,239,muted,3)
+for(let i=0;i<36;i++){
+const x = 125+35*(i%12)+4*sin(2*pi*t+i)
+const y = 103+30*floor(i/12)+6*cos(2*pi*t+2*i)
+dot(x,y,2+i%2,i%3==0?violet:i%3==1?aqua:muted,0.47)
+}
+for(let i=0;i<12;i++){
+const row = i<6?0:i<10?1:2
+const col = i<6?i:i<10?i-6:i-10
+const x = 229+(col-(5-2*row)/2)*17*sizeA
+const y = 235-(13+13*row)*sizeA
+box(x-8*sizeA,y,16*sizeA,13*sizeA,aqua,0.82,2)
+line(x-6*sizeA,y+3*sizeA,x+4*sizeA,y+3*sizeA,faint,1,0.9)
+}
+for(let i=0;i<12;i++){
+const row = i<6?0:i<10?1:2
+const col = i<6?i:i<10?i-6:i-10
+const x = 412+(col-(5-2*row)/2)*21
+const y = 219-16*row
+box(x-10,y,20,16,violet,0.8,2)
+line(x-7,y+4,x+6,y+4,faint,1,0.9)
+}
+mark(320,51,"L",ink)
+mark(229,266,"Aˢ",aqua)
+mark(412,266,"Bˢ",violet)
+meter("氯化钠晶体",solidA,0,"g",aqua)
+meter("母液质量",145,0,"g",gold)

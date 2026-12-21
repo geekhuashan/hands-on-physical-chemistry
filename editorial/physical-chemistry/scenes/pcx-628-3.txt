@@ -1,0 +1,34 @@
+每过四分之一秒添多少光能？
+推进反应时间
+金色波纹的前端标示时间进度，hν表示一颗波长为520纳米的光子所带的能量。光功率恒定，四个灰框各代表四分之一秒，每走完一框，累计光能读数就增加约0.58毫焦。
+===画面===
+const photonEnergy=6.63e-34*5.77e14
+const photonRate=6.02e23*0.010*0.20*0.50*1.0e-5
+const power=photonRate*photonEnergy*1000
+const energy=power*t
+const front=72+496*t
+for(let i=0;i<4;i++){
+const x=72+124*i
+frame(x,107,124,82,muted,1,0.7,0)
+line(x+62,181,x+62,189,faint,1)
+}
+for(let i=0;i<96;i++){
+const step=496/96
+const x=72+i*step
+const end=min(x+step,front)
+if(end>x){
+const y1=148+20*sin((x-72)*16*pi/496)
+const y2=148+20*sin((end-72)*16*pi/496)
+line(x,y1,end,y2,gold,3)
+}
+}
+const waveY=148+20*sin((front-72)*16*pi/496)
+dot(front,waveY,4,gold)
+dash(front,195,front,223,muted,1)
+arrow(72,225,568,225,muted,2)
+mark(587,225,"t",ink)
+mark(72,251,"0",ink)
+mark(568,251,"1",ink)
+mark(320,78,"hν",ink)
+meter("经过时间",t,2,"s",muted)
+meter("累计光能",energy,2,"mJ",gold)

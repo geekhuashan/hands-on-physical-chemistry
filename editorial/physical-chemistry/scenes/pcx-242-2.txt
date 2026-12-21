@@ -1,0 +1,28 @@
+加一克水，怎么只填四成？
+增加水片质量
+把加入的水示意成厚度均匀的方片，面积代表质量。上方蓝色六成补上随总量增长的目标水量，下方金色四成才填原缺口。方片从1.0克长到5.0克，两部分分别长到3.0克和2.0克，这就是左边乘以1−w_W,c的意思。
+===画面===
+const dm=1+4*t;
+const side=96*sqrt(dm);
+const left=300-side/2;
+const top=150-side/2;
+const cut=top+0.6*side;
+line(70,265,570,265,faint,1);
+box(left,top,side,0.6*side,blue,0.35);
+box(left,cut,side,0.4*side,gold,0.65);
+for(let i=0;i<6;i++){
+const x=left+side*i/5;
+line(x,top,x,top+side,ink,1,0.45);
+}
+for(let i=0;i<6;i++){
+const y=top+side*i/5;
+line(left,y,left+side,y,ink,1,0.45);
+}
+line(left,cut,left+side,cut,ink,3);
+arrow(left+side+12,top+0.3*side,505,top+0.3*side,blue,3);
+arrow(left+side+12,top+0.8*side,505,top+0.8*side,gold,3);
+mark(545,top+0.3*side,"0.6",blue);
+mark(545,top+0.8*side,"0.4",ink);
+mark(left-42,150,"Δm",ink);
+meter("目标增量",0.6*dm,1,"克",blue);
+meter("填补缺口",0.4*dm,1,"克",gold);

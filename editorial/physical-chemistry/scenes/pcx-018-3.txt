@@ -1,0 +1,35 @@
+换成x后，同一窄带多宽？
+向右挪窄带
+上排蓝带示意氦曲线上宽100米每秒的一小段。换成x＝av²，两端沿斜线落到下排。蓝带越往右，同样宽的一步摊出的金带越宽。中点速率翻倍，Δx也翻倍，所以积分里可用dx除以2a来代替v乘dv。
+===画面===
+const a=6.64e-27/(2*1.38e-23*300)
+const vp=1/sqrt(a)
+const v=lerp(400,1900,t)
+const u=(v-50)/vp
+const q=(v+50)/vp
+const left=76+250*u
+const right=76+250*q
+const xl=76+125*u*u
+const xr=76+125*q*q
+for(let i=0;i<9;i++){
+const s=i/4
+line(76+250*s,92,76+125*s*s,209,faint,1)
+line(76+250*s,86,76+250*s,98,muted,1)
+line(76+125*s*s,203,76+125*s*s,215,muted,1)
+}
+line(76,92,576,92,muted,1)
+line(76,209,576,209,muted,1)
+for(let i=0;i<17;i++){
+const h=i/16
+line(lerp(left,right,h),96,lerp(xl,xr,h),205,aqua,2,0.23)
+}
+line(left,92,xl,209,blue,2)
+line(right,92,xr,209,blue,2)
+box(left,85,right-left,14,blue,0.72,2)
+box(xl,202,xr-xl,14,gold,0.84,2)
+mark(112,44,"Δv",blue)
+mark(112,252,"Δx",gold)
+mark(601,92,"v",ink)
+mark(601,209,"x",ink)
+meter("中点速率",v,0,"m/s",blue)
+meter("换轴带宽",q*q-u*u,3,"1",gold)

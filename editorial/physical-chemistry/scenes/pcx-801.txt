@@ -1,0 +1,77 @@
+软木垫厚一倍，接缝会变暖吗？
+软木厚3毫米
+软木厚6毫米
+杯底升温|杯底热面逐渐升到六十度，桌面冷端保持二十度，金点沿垫边向下扫描。|\Delta T=T_h-T_c
+沿厚度看|右图金点向下每走同样深，往左移得越多就降温越快，接缝处两段线相连。|q=-\lambda_i\frac{dT}{dz}
+温降相加|沿两段线加起温降，用总温差除以总热阻再乘面积，对照接缝温度和传热功率。|\dot Q=\frac{A\Delta T}{L_1/\lambda_1+L_2/\lambda_2}
+示意把杯底逐步调暖，每帧都假设垫内已达一维稳态，终点三毫米软木的接缝是五十摄氏度。
+杯垫剖面
+厚度与温度
+调暖杯底
+===画面===
+const u=ease(t,0,0.92), scan=ease(t,0.03,0.92), soft=k===0?3:6, depth=2+soft;
+const hot=40+20*u, cold=20, rTop=0.002/0.20, rSoft=soft/1000/0.10;
+const flux=(hot-cold)/(rTop+rSoft), seam=hot-flux*rTop, power=0.0025*flux;
+const z=scan*depth, local=z<=2?hot-flux*z/1000/0.20:seam-flux*(z-2)/1000/0.10;
+const top=142, joint=top+24, bottom=joint+12*soft, probe=top+12*z;
+const gx=392, gy=54, gxHot=gx+4.9*(hot-cold), gxSeam=gx+4.9*(seam-cold), gxProbe=gx+4.9*(local-cold);
+const gyJoint=gy+22*2, gyBottom=gy+22*depth, gyProbe=gy+22*z, initialSeam=40-20*rTop/(rTop+rSoft);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(38,bottom+27,276,bottom+27,faint,1);
+box(38,bottom,238,26,"#34445f",1,5);
+line(43,bottom+5,270,bottom+5,blue,2,0.8);
+box(64,joint,168,12*soft,"#704e45",1,3);
+for(let i=0;i<25;i++){
+const grainX=72+((i*47)%151), grainY=joint+5+((i*13)%(12*soft-10));
+line(grainX,grainY,grainX+4+i%3,grainY-1,gold,1.2,0.35);
+}
+box(64,top,168,24,"#476389",1,3);
+line(69,top+7,226,top+7,ink,1,0.22);
+line(65,joint,232,joint,aqua,2);
+oval(208,84,32,26,muted);
+oval(208,84,23,17,faint);
+box(72,45,144,95,"#cedcf1",1,17);
+box(82,58,124,69,"#253c59",1,12);
+box(82,77,124,50,"#a4574d",0.62+0.38*u,10);
+oval(144,78,61,6,gold,0.5+0.4*u);
+line(90,108,90,116,ink,2,0.35);
+oval(144,46,71,10,ink);
+oval(144,46,61,5,"#6985a5");
+box(81,134,126,8,"#aebed6",1,3);
+line(70,top,226,top,red,2,0.55+0.45*u);
+line(49,top,49,bottom,muted,1.4);
+for(let i=0;i<9;i++){
+if(i<=depth){
+line(49,top+12*i,i===0||i===2||i===depth?59:54,top+12*i,muted,1);
+}
+}
+arrow(255,top+4,255,top+14+29*flux/1000,gold,2.5,0.58+0.36*u);
+dash(49,probe,236,probe,gold,1,0.8);
+dot(236,probe,4,gold);
+for(let i=0;i<5;i++){
+line(gx+49*i,gy,gx+49*i,gy+176,faint,1,0.45);
+}
+arrow(378,gy,601,gy,muted,1.5);
+arrow(gx,gy-8,gx,252,muted,1.5);
+mark(602,36,"T",ink);
+mark(376,254,"z",ink);
+dash(gx,gyJoint,587,gyJoint,aqua,1,0.52);
+dash(gx,gyBottom,587,gyBottom,blue,1,0.42);
+dash(gx+98,gy,gx+4.9*(initialSeam-cold),gyJoint,muted,2,0.46);
+dash(gx+4.9*(initialSeam-cold),gyJoint,gx,gyBottom,muted,2,0.46);
+line(gxHot,gy,gxSeam,gyJoint,red,3);
+line(gxSeam,gyJoint,gx,gyBottom,blue,3);
+if(z<=2){
+line(gxHot,gy,gxProbe,gyProbe,gold,3);
+}else{
+line(gxHot,gy,gxSeam,gyJoint,gold,3);
+line(gxSeam,gyJoint,gxProbe,gyProbe,gold,3);
+}
+dash(gxSeam,gyJoint,gxSeam,gy,aqua,1,0.55);
+dash(gx,gyProbe,gxProbe,gyProbe,gold,1,0.65);
+dot(gx,gyBottom,4,blue);
+dot(gxSeam,gyJoint,5,aqua);
+dot(gxProbe,gyProbe,4,gold);
+meter("接缝温度",seam,1,"°C",blue);
+meter("传热功率",power,2,"W",blue);

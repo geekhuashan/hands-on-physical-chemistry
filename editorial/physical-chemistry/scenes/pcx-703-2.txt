@@ -1,0 +1,33 @@
+空位为什么也要算一份？
+提高香气分压
+灰、青、紫三块分别表示空位、鞋味占位和香气占位。每个位点只计入一块，三块的比例相加始终等于1。香气分压从0.30帕升到0.80帕时，紫块从20%扩到40%，灰块和青块同时缩小。
+===画面===
+const p=lerp(0.30,0.80,t);
+const total=1+0.20+p;
+const vacant=1/total;
+const shoe=0.20/total;
+const fragrance=p/total;
+const start=-pi/2;
+const split1=start+2*pi*vacant;
+const split2=split1+2*pi*shoe;
+for(let i=0;i<100;i++){
+const fraction=(i+0.5)/100;
+const angle=start+2*pi*fraction;
+const color=fraction<vacant?muted:fraction<vacant+shoe?aqua:violet;
+line(320,150,320+89*cos(angle),150+89*sin(angle),color,6);
+}
+ring(320,150,92,ink,2);
+line(320,150,320+92*cos(start),150+92*sin(start),ink,2);
+line(320,150,320+92*cos(split1),150+92*sin(split1),ink,2);
+line(320,150,320+92*cos(split2),150+92*sin(split2),ink,2);
+const middle1=start+pi*vacant;
+const middle2=split1+pi*shoe;
+const middle3=split2+pi*fragrance;
+line(320+97*cos(middle1),150+97*sin(middle1),320+101*cos(middle1),150+101*sin(middle1),muted,2);
+line(320+97*cos(middle2),150+97*sin(middle2),320+101*cos(middle2),150+101*sin(middle2),aqua,2);
+line(320+97*cos(middle3),150+97*sin(middle3),320+101*cos(middle3),150+101*sin(middle3),violet,2);
+mark(320+124*cos(middle1),150+118*sin(middle1),"θ*",ink);
+mark(320+124*cos(middle2),150+118*sin(middle2),"θₒ",ink);
+mark(320+124*cos(middle3),150+118*sin(middle3),"θ𝒻",ink);
+meter("空位比例",100*vacant,1,"%",muted);
+meter("香气占位",100*fragrance,1,"%",violet);

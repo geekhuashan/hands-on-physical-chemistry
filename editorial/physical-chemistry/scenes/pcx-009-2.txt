@@ -1,0 +1,34 @@
+气没跑，压强怎么降了？
+冷却密封气体
+示意的针筒里，紫色推杆卡在原处，V 没变，蓝点一个也没少，n 也没变。T 从293开降到273开时，金色短线显示分子跑得稍慢，撞壁传递的动量也少了。于是 p 随 T 同比例下降。
+===画面===
+const temp=293-20*t
+const pressure=340*temp/293
+const speed=sqrt(temp/293)
+const travel=293/30*(1-pow(temp/293,1.5))
+box(79,105,27,30,blue,0.1,4)
+frame(74,103,31,34,muted,2,1,4)
+line(74,104,74,136,ink,5)
+box(105,58,355,124,blue,0.08,12)
+frame(104,57,405,126,muted,2,1,12)
+box(453,59,17,122,violet,0.84,3)
+box(470,112,85,16,violet,0.42,3)
+frame(555,83,12,74,violet,3,1,4)
+line(449,45,473,45,ink,2)
+line(449,195,473,195,ink,2)
+for(let i=0;i<12;i++){
+const u=i*0.618+travel*(0.82+i*0.023)
+const v=i*0.377+travel*(0.96-i*0.019)
+const a=u-2*floor(u/2)
+const b=v-2*floor(v/2)
+const x=115+327*(1-abs(1-a))
+const y=67+105*(1-abs(1-b))
+line(x,y,x+8*speed*(a<1?1:-1),y+5*speed*(b<1?1:-1),gold,2)
+dot(x,y,3.4,blue)
+}
+line(105,217,458,217,muted,2)
+line(105,207,105,227,muted,2)
+line(458,207,458,227,muted,2)
+mark(282,250,"V",violet)
+meter("胎内温度",temp,0,"开尔文",gold)
+meter("绝对压强",pressure,0,"千帕",blue)

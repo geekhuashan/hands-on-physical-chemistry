@@ -1,0 +1,75 @@
+氨瓶压到五巴，还剩多少氮？
+总压1巴
+压到5巴
+瓶里换盖|看每组蓝盖和三枚白盖一起淡去，两枚红盖随之显现，气体总摩尔数也随之减少。|n=(4-2\alpha)\,\mathrm{mol}
+分压入式|先按各组分所占份额分配总压，若活塞快速压下，金点会在组成未变时竖直下降。|Q=\frac{16\alpha^2(2-\alpha)^2}{27(1-\alpha)^4}(p/p^\circ)^{-2}
+读出平衡|沿曲线追踪金点，等它停在青绿横线上，再向下读氮转化率，瓶里仍能看见蓝盖。|Q=K=\frac{16}{3}
+假设气体恒温且理想，瓶盖按四组示意等量投料，五巴终点氮转化率为百分之七十五，氨占总摩尔数的六成。
+活塞反应瓶
+反应商轨迹
+推进反应进程
+===画面===
+const a = k === 0 ? 0.5 * ease(t,0,0.95) : 0.5 * ease(t,0,0.33) + 0.25 * ease(t,0.65,0.95);
+const p = k === 0 ? 1 : 1 + 4 * ease(t,0.35,0.63);
+const total = 4 - 2 * a, ratio = a * a * pow(2-a,2) / (9 * pow(1-a,4) * p * p);
+const h = 180 * total / (4 * p), piston = 253-h;
+const ox = 373, oy = 248, sx = 287, sy = 48, end = 0.78;
+const gx = ox + sx*a, gy = oy - sy*log(1+ratio), ky = oy - sy*log(2);
+box(0,0,640,300,faint);
+line(320,28,320,270,faint,1,0.65);
+box(53,53,218,203,blue,0.06,12);
+box(61,piston,202,h,blue,0.15,4);
+dash(60,73,264,73,muted,1,0.65);
+for(let i=0;i<9;i++){
+const ty = 73+20*i;
+line(48,ty,55,ty,muted,1,0.74);
+}
+for(let i=0;i<4;i++){
+const cx = 87 + 50*i, f = clip(4*a-i), y1 = piston+0.34*h, y2 = piston+0.70*h;
+dot(cx-12,y1,4.7,blue,1-f);
+ring(cx-12,y1,4.7,ink,1,0.45*(1-f));
+dot(cx+1,y1,3.4,ink,1-f);
+dot(cx-12,y2,3.4,ink,1-f);
+dot(cx+1,y2,3.4,ink,1-f);
+dot(cx+15,y1,4.5,red,f);
+dot(cx+15,y2,4.5,red,f);
+ring(cx+15,y1,4.5,ink,1,0.45*f);
+ring(cx+15,y2,4.5,ink,1,0.45*f);
+}
+frame(55,53,214,203,muted,3,11);
+line(65,258,259,258,ink,2,0.45);
+box(146,26,32,piston-24,muted,0.42,5);
+box(128,22,68,9,ink,0.8,4);
+box(59,piston-5,206,10,ink,0.92,3);
+line(64,piston+5,260,piston+5,blue,2,0.9);
+if (piston > 94) {
+arrow(281,73,281,piston,gold,2,0.85);
+}
+for(let i=0;i<4;i++){
+const xx = ox+sx*0.2*(i+1), yy = oy-48*(i+1);
+line(xx,56,xx,oy,faint,1,0.55);
+line(ox,yy,603,yy,faint,1,0.55);
+}
+arrow(ox,oy,607,oy,muted,2);
+arrow(ox,oy,ox,45,muted,2);
+mark(371,31,"Q",ink);
+mark(607,270,"α",ink);
+dash(ox,ky,600,ky,aqua,1.5,0.85);
+mark(355,ky,"K",aqua);
+for(let i=0;i<60;i++){
+const b = end*i/60, c = end*(i+1)/60;
+const rb = pow(b*(2-b),2)/(9*pow(1-b,4)), rc = pow(c*(2-c),2)/(9*pow(1-c,4));
+line(ox+sx*b,oy-sy*log(1+rb),ox+sx*c,oy-sy*log(1+rc),blue,2,k===0 ? 0.88 : 0.63);
+line(ox+sx*b,oy-sy*log(1+rb/25),ox+sx*c,oy-sy*log(1+rc/25),violet,2,k===1 ? 0.9 : 0.48);
+}
+ring(ox+sx*0.5,ky,4,blue,2,0.95);
+ring(ox+sx*0.75,ky,4,violet,2,0.95);
+if (k === 1 && t > 0.35) {
+line(ox+sx*0.5,ky,ox+sx*0.5,oy-sy*log(1+1/(p*p)),gold,2,0.55);
+}
+dash(gx,gy,gx,oy,gold,1,0.68);
+dot(ox,oy,3,muted);
+ring(gx,gy,8,gold,1,0.46);
+dot(gx,gy,4.6,gold);
+meter("总压",p,2,"bar",blue);
+meter("氮转化率",100*a,1,"%",gold);

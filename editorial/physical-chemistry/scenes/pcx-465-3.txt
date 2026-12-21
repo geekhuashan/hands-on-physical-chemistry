@@ -1,0 +1,33 @@
+净电流为零，交换还能加快吗？
+加快双向交换
+青绿轨迹表示银离子还原并沉积到银面，琥珀轨迹表示银氧化成离子后离开银面。滑动时，两向的平均速率始终相等并一起加倍，任一支路的电流密度也加倍，净电流密度仍为零。
+===画面===
+const rate=1+t
+const current=96485*rate/1000000
+const phase=1.4*(t+t*t/2)
+box(48,55,544,98,blue,0.07,12)
+box(48,153,544,106,muted,0.12,10)
+line(48,153,592,153,ink,2)
+for(let i=0;i<14;i++){
+const sx=62+39*i
+dot(sx,168,8,muted,0.55)
+dot(sx+11,195,7,muted,0.3)
+dot(sx,223,7,muted,0.24)
+dot(sx+11,247,7,muted,0.2)
+}
+for(let i=0;i<4;i++){
+const shift=phase+i*0.25
+const p=shift-floor(shift)
+const x=117+i*126
+const fade=min(1,7*p,7*(1-p))
+dash(x-18,84,x+1,160,aqua,1,0.55)
+dash(x+37,160,x+56,84,gold,1,0.55)
+arrow(x-13,105,x-3,145,aqua,2,0.55)
+arrow(x+43,134,x+53,94,gold,2,0.55)
+dot(lerp(x-18,x+1,p),lerp(84,160,p),8,aqua,fade)
+dot(lerp(x+37,x+56,p),lerp(160,84,p),8,gold,fade)
+}
+mark(99,49,"r꜀",aqua)
+mark(173,49,"rₐ",ink)
+meter("共同速率",rate,2,"μmol/(m²·s)",aqua)
+meter("交换电流密度",current,4,"A/m²",gold)

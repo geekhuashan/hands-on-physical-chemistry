@@ -1,0 +1,31 @@
+两道坎相减后剩哪一截？
+拉开两级台阶
+示意中两级台阶都从底线量起。k_H 除以 k_D 时，共同的 C 约掉。取 ln 后，减去氘的负指数，就成了氘坎减氢坎。余下的金色竖段用右边紫色 RT 当尺量，差为 2000 焦耳每摩尔时约占 0.807 格。
+===画面===
+const rt=8.314*298
+const gap=1000+1000*t
+const unit=63
+const base=239
+const yh=base-2*unit
+const yd=yh-gap/rt*unit
+const ruler=yd+unit
+box(106,yh,226,base-yh,blue,0.12)
+box(332,yd,130,base-yd,aqua,0.12)
+box(332,yd,130,yh-yd,gold,0.27)
+line(77,base,558,base,muted,2)
+line(106,base,106,yh,blue,2)
+line(106,yh,332,yh,blue,4)
+line(332,yh,332,yd,gold,5)
+line(332,yd,462,yd,aqua,4)
+line(462,yd,462,base,aqua,2)
+dash(336,yh,520,yh,gold,1,0.8)
+dash(467,yd,520,yd,aqua,1,0.65)
+line(520,yd,520,ruler,violet,3)
+line(511,yd,529,yd,violet,2)
+line(511,ruler,529,ruler,violet,2)
+mark(190,yh-22,"H",blue)
+mark(400,yd-21,"D",aqua)
+mark(394,(yd+yh)/2,"ΔΔG",ink)
+mark(556,(yd+ruler)/2,"RT",violet)
+meter("能垒差",gap,0,"J/mol",gold)
+meter("速率比对数",gap/rt,3,"1",violet)

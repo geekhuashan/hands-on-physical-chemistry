@@ -1,0 +1,34 @@
+能量归零为何还留着熵？
+降低激发权重
+示意模型有左右两种同能的基态，以及上方一个激发态，小圆表示格点上的粒子，不画化学键。降温时，上方蓝色概率片缩小，下方两片各趋近一半。平均能量趋零，两个基态仍各有机会，熵便趋近0.693k_B。
+===画面===
+const x=1+7*t;
+const w=exp(-x);
+const z=2+w;
+const p=1/z;
+const q=w/z;
+const s=log(z)+x*q;
+line(85,155,555,155,muted,2);
+line(245,55,395,55,muted,2);
+frame(90,170,170,65,gold,2);
+frame(380,170,170,65,gold,2);
+frame(245,65,150,65,blue,2);
+for(let i=0;i<6;i++){
+const col=i-3*floor(i/3);
+const row=floor(i/3);
+dot(125+50*col,188+30*row,7,i<3?gold:aqua);
+dot(415+50*col,188+30*row,7,i<3?aqua:gold);
+dot(270+50*col,86+25*row-(i==1?12:0),7,i<3?gold:aqua);
+}
+box(90,245,170*p,14,gold,0.65);
+frame(90,245,170,14,muted,1);
+box(380,245,170*p,14,gold,0.65);
+frame(380,245,170,14,muted,1);
+box(245,32,150*q,12,blue,0.65);
+frame(245,32,150,12,muted,1);
+mark(175,145,"0",ink);
+mark(465,145,"0",ink);
+mark(440,80,"ΔE",blue);
+arrow(320,115,320,180,blue,2,q*2);
+meter("平均能量比",q,5,"",blue);
+meter("熵除以kB",s,4,"",gold);

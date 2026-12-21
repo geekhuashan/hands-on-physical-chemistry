@@ -1,0 +1,35 @@
+同一块透镜为何收益翻倍？
+加倍线团数密度
+两球保持接触，琥珀色透镜的体积不变。温度固定在300开尔文，线团数密度加倍，红箭头示意渗透压从41.4帕升至82.8帕。接触能的绝对值也加倍，从负0.67倍热能降至负1.34倍。
+===画面===
+const n=1+t
+const p=41.4*n
+const v=2*pi*100*(100+20/3)
+const u=-n*v/1000000
+oval(230,150,99,99,blue,0.1)
+oval(410,150,99,99,blue,0.1)
+oval(230,150,90,90,blue,0.2)
+oval(410,150,90,90,blue,0.2)
+ring(230,150,90,blue,2)
+ring(410,150,90,blue,2)
+ring(230,150,99,blue,2)
+ring(410,150,99,blue,2)
+for(let i=0;i<37;i++){
+const dx=(i/18-1)*9
+const y=sqrt(max(0,99*99-pow(90+abs(dx),2)))
+line(320+dx,150-y,320+dx,150+y,gold,1.4)
+}
+for(let i=0;i<3;i++){
+const a=(i-1)*0.47
+const ex=104*cos(a)
+const ey=104*sin(a)
+const ax=(104+34*n)*cos(a)
+const ay=(104+34*n)*sin(a)
+arrow(230-ax,150+ay,230-ex,150+ey,red,3)
+arrow(410+ax,150+ay,410+ex,150+ey,red,3)
+}
+dash(320,82,320,106,muted,1)
+mark(320,65,"Vₒᵥ",ink)
+mark(77,250,"Πₚ",ink)
+meter("渗透压",p,1,"Pa",red)
+meter("接触能",u,2,"k_BT",blue)

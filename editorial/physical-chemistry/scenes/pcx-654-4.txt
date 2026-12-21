@@ -1,0 +1,36 @@
+初误差缩小十倍，能多看多久？
+缩小初误差
+纵轴是误差的自然对数。青线固定从初误差 0.001 出发，金线与它斜率相同。把金线的初误差减到 0.0001，金线碰到共同上限的时间就从约 92 秒延至约 138 秒。
+===画面===
+const lambda=0.050
+const limit=0.1
+const base=0.001
+const d0=base*exp(-t*log(10))
+const s0=log(limit/base)/lambda
+const s=log(limit/d0)/lambda
+const x0=100
+const y0=240
+const yTop=53
+const sx=3.2
+const sy=23
+const xRef=x0+sx*s0
+const xHit=x0+sx*s
+line(x0,y0,590,y0,muted,1.5)
+line(x0,y0,x0,32,muted,1.5)
+dash(x0,yTop,590,yTop,muted,1.5)
+line(x0,yTop+sy*log(limit/base),xRef,yTop,aqua,5)
+line(x0,yTop+sy*log(limit/d0),xHit,yTop,gold,2.5)
+dash(xRef,yTop,xRef,y0,aqua,1.5)
+dash(xHit,yTop,xHit,y0,gold,1.5)
+dot(xRef,yTop,6,aqua)
+dot(xHit,yTop,3.5,gold)
+line(xRef,253,xHit,253,gold,2)
+line(xRef,248,xRef,258,aqua,2)
+line(xHit,248,xHit,258,gold,2)
+mark(100,22,"lnδ",muted)
+mark(62,yTop,"lnδ*",muted)
+mark(62,yTop+sy*log(limit/d0),"lnδ₀",gold)
+mark(602,241,"t",muted)
+mark((xRef+xHit)/2,276,"Δt",gold)
+meter("初误差",d0,5,"",gold)
+meter("碰线时间",s,0,"s",gold)

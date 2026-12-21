@@ -1,0 +1,34 @@
+水路还通，电流为何变小？
+降低水相电导
+示意中，金色油滴固定占 10%，电场也固定。青色通道一直连着两端，蓝箭头越短，表示电流越小。κc 从 1.00 降到零时，κeff 始终约是它的 0.857 倍，所以两项读数一起归零。
+===画面===
+const fraction=0.10
+const continuous=1-t
+const effective=continuous*2*(1-fraction)/(2+fraction)
+const reach=175*effective
+box(67,59,506,184,aqua,0.18,14)
+frame(67,59,506,184,muted,2,0.85,14)
+box(67,77,13,148,ink,0.82,3)
+box(560,77,13,148,ink,0.82,3)
+for(let i=0;i<2;i++){
+const side=2*i-1
+const edge=151+side*29
+const bend=151+side*63
+line(80,edge,185,edge,aqua,3,0.77)
+line(185,edge,224,bend,aqua,3,0.77)
+line(224,bend,416,bend,aqua,3,0.77)
+line(416,bend,455,edge,aqua,3,0.77)
+line(455,edge,560,edge,aqua,3,0.77)
+if(reach>1){
+arrow(320-reach/2,bend,320+reach/2,bend,blue,3,0.25+0.75*continuous)
+}
+}
+for(let i=0;i<3;i++){
+const x=238+82*i
+dot(x,151,29,gold,0.55)
+ring(x,151,29,gold,2)
+arc(x,151,23,3.65,5.3,ink,1,0.25)
+}
+mark(142,91,"κc",ink)
+meter("水相电导率",continuous,3,"S/m",aqua)
+meter("整体电导率",effective,3,"S/m",blue)

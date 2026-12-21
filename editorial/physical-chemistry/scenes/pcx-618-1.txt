@@ -1,0 +1,39 @@
+光穿得更深，会多吸收多少？
+加厚液层
+蓝光从左边进池，金色部分是留在液层里的 Nₐᵦₛ，右边蓝束是穿出的光。入射数 Nᵢₙ 固定，液层加厚时，右边蓝束变窄，金色部分变宽。每进来一百个光子，平均吸收数从十个增到二十个，所以 f 从零点一升到零点二。
+===画面===
+const d0=log(0.9)/log(0.8)
+const d=lerp(d0,1,t)
+const f=1-pow(0.8,d)
+const w=260*d
+const x=174+w
+const h=120*f
+box(174,62,w,174,aqua,0.13,6)
+frame(174,62,w,174,muted,2,0.8,6)
+line(181,78,x-7,78,aqua,2,0.7)
+box(42,93,132,120,blue,0.17)
+box(x,93,586-x,120-h,blue,0.17)
+for(let i=0;i<24;i++){
+const y=95+5*i
+const s=(i+0.5)/24
+const a=-log(s)/(-log(0.8))
+const end=174+260*min(a,d)
+line(42,y,174,y,blue,1,0.44)
+line(174,y,end,y,blue,1,0.48)
+if(a<=d){
+dot(end,y,2.6,gold)
+}else{
+line(x,y,586,y,blue,1,0.42)
+}
+}
+box(50,213-h,111,h,gold,0.36)
+line(49,213-h,161,213-h,gold,2)
+line(586,88,586,218,muted,3)
+mark(94,68,"Nᵢₙ",ink)
+mark(98,245,"Nₐᵦₛ",gold)
+dash(174,251,x,251,muted,1)
+line(174,245,174,257,muted,1)
+line(x,245,x,257,muted,1)
+mark((174+x)/2,272,"d",ink)
+meter("吸收光子",20*f,1,"×10¹⁶ 个",gold)
+meter("吸收份额",f,3,"—",blue)

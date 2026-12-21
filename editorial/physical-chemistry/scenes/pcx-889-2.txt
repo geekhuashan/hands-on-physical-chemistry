@@ -1,0 +1,30 @@
+总量里怎么提出同一个［H］？
+增大游离主体
+固定K［G］为0.50，每只筒的宽度与它代表的浓度成正比。两只蓝空筒的宽度之和代表游离主体，青筒宽度始终是这个和的一半。把三只筒的宽度相加，主体总浓度就是游离主体浓度的1.50倍。
+===画面===
+const h=1+2*t
+const w=36*h
+const left=320-1.5*w-22
+const end=left+3*w+44
+for(let i=0;i<3;i++){
+const x=left+i*(w+22)
+const c=i<2?blue:aqua
+box(x,126,w,69,c,0.15)
+oval(x+w/2,195,w/2,13,c,0.23)
+line(x,126,x,195,c,2)
+line(x+w,126,x+w,195,c,2)
+oval(x+w/2,126,w/2,13,c,0.38)
+oval(x+w/2,126,w/2-5,8,ink,0.13)
+line(x,101,x+w,101,c,2)
+line(x,101,x,109,c,2)
+line(x+w,101,x+w,109,c,2)
+line(x,229,x+w,229,muted,2)
+line(x,221,x,229,muted,2)
+line(x+w,221,x+w,229,muted,2)
+}
+oval(end-w/2,127,13,9,gold)
+mark(left+w+11,77,"[H]",blue)
+mark(end-w/2,77,"HG",aqua)
+mark(320,254,"Hₜ",ink)
+meter("游离主体",h,2,"mmol/L",blue)
+meter("主体总量",1.5*h,2,"mmol/L",aqua)

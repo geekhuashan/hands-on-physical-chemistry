@@ -1,0 +1,36 @@
+金点的斜率怎么变成零？
+沿曲线移动
+纵轴L是a₀Pᵣ的自然对数。紫箭头向上，红箭头向下，两段高度对应同一径向步长下的两项斜率贡献。金线是蓝曲线的切线，半径等于a₀时两项抵消，切线变平。
+===画面===
+const a0=0.0529;
+const u=lerp(0.5,2,t);
+const x=75+190*u;
+const y=55-110*log(4*u*u*exp(-2*u));
+const step=0.25;
+const end=x+190*step;
+const top=y-110*step*2/u;
+const bottom=top+110*step*2;
+const peak=55-110*log(4*exp(-2));
+dash(265,47,265,245,faint,2);
+dash(120,peak,583,peak,faint,2);
+arrow(120,245,589,245,muted,2);
+arrow(120,245,120,41,muted,2);
+mark(594,267,"r",muted);
+mark(88,53,"L",muted);
+mark(265,270,"a₀",muted);
+for(let i=0;i<96;i++){
+const p=lerp(0.3,2.3,i/96);
+const q=lerp(0.3,2.3,(i+1)/96);
+line(75+190*p,55-110*log(4*p*p*exp(-2*p)),75+190*q,55-110*log(4*q*q*exp(-2*q)),blue,2);
+}
+dash(x,y,end,y,muted,1);
+arrow(end,y,end,top,violet,2);
+dash(end,top,end+15,top,muted,1);
+arrow(end+15,top,end+15,bottom,red,2);
+dash(end,bottom,end+15,bottom,muted,1);
+line(x-23,y-(bottom-y)*23/(190*step),end,bottom,gold,3);
+dot(x,y,5,gold);
+mark(end-18,top-17,"2/r",violet);
+mark(end+55,(top+bottom)/2,"−2̅",red);
+meter("离核距离",u*a0,4,"nm",gold);
+meter("对数斜率",(2/u-2)/a0,1,"nm⁻¹",blue);

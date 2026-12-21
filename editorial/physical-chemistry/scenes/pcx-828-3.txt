@@ -1,0 +1,30 @@
+为什么均值就是刻度？
+转动整体相位
+取和出口的本征态，a 是正2毫米。两路等幅，蓝箭头转到半圈时，紫箭头也转半圈，每一路都保持同方向、两倍数值。内积里，原振幅取共轭后乘回自身，两路各给二分之一，合起来是1，所以均值就是 a。
+===画面===
+const phase=2*pi*t
+const c=cos(phase)
+const s=sin(phase)
+const amp=1/sqrt(2)
+const length=40
+box(103,57,434,186,faint,0.22,24)
+frame(103,57,434,186,faint,1,24)
+line(319,80,319,222,faint,1)
+mark(209,36,"ψ",blue)
+mark(432,36,"Âψ",violet)
+mark(133,101,"1",muted)
+mark(133,199,"2",muted)
+for(let i=0;i<2;i++){
+const y=101+98*i
+dash(157,y,500,y,faint,1)
+ring(209,y,length*amp,faint,2)
+ring(432,y,2*length*amp,faint,2)
+dot(209,y,3,ink)
+dot(432,y,3,ink)
+arrow(209,y,209+length*amp*c,y-length*amp*s,blue,4)
+arrow(432,y,432+2*length*amp*c,y-2*length*amp*s,violet,4)
+}
+arrow(267,150,374,150,gold,3)
+mark(320,124,"a",gold)
+meter("原振幅实部",amp*c,2,"",blue)
+meter("作用后实部",2*amp*c,2,"毫米",violet)

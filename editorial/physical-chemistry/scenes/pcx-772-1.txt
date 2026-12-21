@@ -1,0 +1,35 @@
+撑大线团，两笔账怎么变？
+撑开线团
+青色轮廓和蓝色折线示意线团。链段数、段长和排斥参数固定，金色箭头所示的半径从160增到260纳米。伸展代价从2.56升至6.76，拥挤代价约从3.05降至0.71。
+===画面===
+const R=160+100*t;
+const s=0.4*R;
+const A=R*R/10000;
+const B=12500000/(R*R*R);
+oval(320,145,s,0.84*s,aqua,0.07)
+ring(320,145,s,aqua,2,0.65)
+dash(320-s,145,320+s,145,faint,1)
+for(let i=0;i<40;i++){
+const u=i/40;
+const w=(i+1)/40;
+const x=320+s*0.75*sin(6*pi*u)*cos(2*pi*u);
+const y=145+s*0.72*cos(8*pi*u);
+const xx=320+s*0.75*sin(6*pi*w)*cos(2*pi*w);
+const yy=145+s*0.72*cos(8*pi*w);
+line(x,y,xx,yy,blue,2.5,0.85)
+}
+dot(320,145,3,gold)
+arrow(320,145,320+s,145,gold,3)
+line(320+s,138,320+s,152,gold,2)
+mark(320+s*0.55,145-0.85*s-19,"R",ink)
+const qx=320+s*0.43;
+const qy=145-s*0.49;
+frame(qx-13,qy-13,26,26,violet,1.5,0.8,3)
+dot(qx-5,qy-4,3,violet)
+dot(qx+5,qy+5,3,violet)
+line(320-s-15,145,320-s-38,145,muted,1)
+arrow(320-s-38,145,320-s-58,145,blue,2)
+line(320+s+15,145,320+s+38,145,muted,1)
+arrow(320+s+38,145,320+s+58,145,blue,2)
+meter("伸展代价",A,2,"1",blue)
+meter("拥挤代价",B,2,"1",violet)

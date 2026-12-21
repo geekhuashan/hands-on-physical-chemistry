@@ -1,0 +1,79 @@
+锅里八成乙醇，蒸气里有几成？
+配到80.0%
+配到89.5%
+锅中取样|每次换一锅配比，在同一压力下等到刚沸腾，比较蓝色液体和上方青色蒸气的乙醇份额。|y_i p=x_i\gamma_i p_i^*
+比较份额|右图金点的横坐标是液相份额，纵坐标是气相份额，点落在对角线上时两相配比相同。|\alpha_{AB}=\frac{y_A(1-x_A)}{x_A(1-y_A)}
+读出结果|代入当前液相份额和相对挥发度，沿金点的竖虚线看气相多出多少，虚线缩为零时达到共沸。|y_A=\frac{\alpha_{AB}x_A}{1-x_A+\alpha_{AB}x_A}
+约一百零一点三千帕下用线性示意连接两处相对挥发度，液相八成处假设相对挥发度为一点二，算得气相约八成二八。
+沸腾的锅
+气液份额
+提高乙醇配比
+===画面===
+const u=ease(t,0,0.92), xStart=k===0?0.77:0.815, xEnd=k===0?0.8:0.895, x=lerp(xStart,xEnd,u);
+const a=1+0.2*(0.895-x)/0.095, y=a*x/(1-x+a*x);
+const off=0.755, scale=1320, ox=374, oy=253, px=ox+scale*(x-off), py=oy-scale*(y-off), eq=oy-scale*(x-off);
+const lx=67, rx=250, ly=157, by=240;
+box(20,18,274,264,faint,0.09,15);
+box(348,18,272,264,faint,0.09,15);
+for(let i=0;i<6;i++){
+const g=i*38;
+line(ox+g,42,ox+g,oy, faint,1,0.34);
+line(ox,oy-g,584,oy-g,faint,1,0.34);
+}
+arrow(ox,oy,604,oy,muted,1.5);
+arrow(ox,oy,ox,34,muted,1.5);
+mark(607,270,"x",ink);
+mark(355,36,"y",ink);
+dash(ox,oy,ox+200,oy-200,muted,1.5,0.85);
+for(let i=0;i<60;i++){
+const h0=lerp(0.76,0.905,i/60), h1=lerp(0.76,0.905,(i+1)/60);
+const a0=1+0.2*(0.895-h0)/0.095, a1=1+0.2*(0.895-h1)/0.095;
+const f0=a0*h0/(1-h0+a0*h0), f1=a1*h1/(1-h1+a1*h1);
+line(ox+scale*(h0-off),oy-scale*(f0-off),ox+scale*(h1-off),oy-scale*(f1-off),aqua,1.8,0.55);
+}
+for(let i=0;i<42;i++){
+const h0=lerp(xStart,x,i/42), h1=lerp(xStart,x,(i+1)/42);
+const a0=1+0.2*(0.895-h0)/0.095, a1=1+0.2*(0.895-h1)/0.095;
+line(ox+scale*(h0-off),oy-scale*(a0*h0/(1-h0+a0*h0)-off),ox+scale*(h1-off),oy-scale*(a1*h1/(1-h1+a1*h1)-off),gold,2.8,0.9);
+}
+const ref=ox+scale*(0.895-off), refY=oy-scale*(0.895-off), aStart=1+0.2*(0.895-xStart)/0.095, yStart=aStart*xStart/(1-xStart+aStart*xStart);
+ring(ref,refY,6,aqua,1.7);
+ring(ox+scale*(xStart-off),oy-scale*(yStart-off),5,ink,1.3,0.8);
+dash(ox,py,px,py,aqua,1,0.72);
+dash(px,eq,px,oy,blue,1,0.75);
+dash(px,py,px,eq,gold,2.6,0.95);
+dot(px,eq,3.1,blue);
+dot(px,py,4.5,gold);
+box(32,121,36,12,muted,0.9,5);
+box(249,121,36,12,muted,0.9,5);
+box(lx,101,rx-lx,by-101,faint,0.24,19);
+box(lx+4,ly,rx-lx-8,by-ly-4,blue,0.24,15);
+line(lx+5,ly,rx-5,ly,blue,2.6,0.9);
+frame(lx,100,rx-lx,by-100,muted,2.8,1,18);
+oval(158,100,101,14,muted,0.95);
+oval(158,96,95,11,faint,0.95);
+frame(140,69,36,19,ink,2.5,0.85,7);
+line(59,101,257,101,ink,2,0.72);
+for(let i=0;i<50;i++){
+const col=i-10*floor(i/10), row=floor(i/10), rank=i*17-50*floor(i*17/50);
+const bx=86+16*col+1.8*sin(i+2*pi*t), yy=169+13*row+2*cos(i+2*pi*t);
+dot(bx,yy,2.7,(rank+0.5)/50<x?blue:violet,0.92);
+}
+for(let i=0;i<50;i++){
+const col=i-10*floor(i/10), row=floor(i/10), rank=i*23-50*floor(i*23/50);
+const bx=85+16*col+1.7*cos(i+2*pi*t), yy=113+8*row+2*sin(i+2*pi*t);
+dot(bx,yy,1.85,(rank+0.5)/50<y?aqua:violet,0.88);
+}
+for(let i=0;i<4;i++){
+const phase=0.5-0.5*cos(2*pi*(t+i*0.21)), bx=105+35*i;
+ring(bx+3*sin(phase*pi),224-63*phase,2.8+2.3*phase,aqua,1.1,0.65);
+}
+const drip=ease(t,0.18,0.92);
+line(241,93,262,100,muted,2.2,0.8);
+oval(263,106+9*drip,3+2*drip,4+4*drip,aqua,0.85);
+line(83,254,233,254,muted,1.8,0.6);
+for(let i=0;i<4;i++){
+arc(99+i*39,257,8,0.2,pi-0.2,gold,1.6,0.65+0.23*sin(2*pi*t+i));
+}
+meter("液相乙醇",100*x,1,"%",blue);
+meter("气相乙醇",100*y,1,"%",aqua);

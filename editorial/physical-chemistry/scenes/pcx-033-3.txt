@@ -1,0 +1,41 @@
+为什么临界体积是三份b？
+把两排对齐
+上排两块各宽Vₘ，下排三块各宽Vₘ−b。两排左端齐平，右端也齐时，两倍Vₘ就等于三倍Vₘ−b的整体宽度。每块青砖比蓝砖短b，于是V꜀是3b。把3b代回斜率等式，算出T꜀约126开尔文。
+===画面===
+const b=0.0000387
+const v=lerp(2,3,t)
+const unit=78
+const start=82
+const top=v*unit
+const bottom=(v-1)*unit
+const topEnd=start+2*top
+const bottomEnd=start+3*bottom
+frame(68,77,503,156,muted,2,10)
+line(68,155,571,155,muted,1,0.55)
+for(let i=0;i<2;i++){
+const x=start+i*top
+box(x,94,top,52,blue,0.2,4)
+frame(x,94,top,52,blue,2,4)
+line(x+8,101,x+top-8,101,blue,2,0.48)
+}
+for(let i=0;i<3;i++){
+const x=start+i*bottom
+box(x,164,bottom,52,aqua,0.26,4)
+frame(x,164,bottom,52,aqua,2,4)
+line(x+8,171,x+bottom-8,171,aqua,2,0.55)
+}
+line(start,86,start,224,ink,2)
+dash(topEnd,82,topEnd,228,blue,1.5,0.7)
+dash(bottomEnd,154,bottomEnd,228,aqua,1.5,0.8)
+line(start,63,start+top,63,blue,2)
+line(start,57,start,69,blue,2)
+line(start+top,57,start+top,69,blue,2)
+mark(start+top/2,41,"Vₘ",blue)
+line(start,249,start+bottom,249,aqua,2)
+line(start+bottom,start>0?243:249,start+bottom,255,aqua,2)
+line(start+bottom,249,start+top,249,muted,2)
+line(start+top,243,start+top,255,muted,2)
+mark(start+bottom/2,275,"Vₘ−b",aqua)
+mark(start+bottom+unit/2,275,"b",muted)
+meter("上排体积",2*v*b,7,"m³/mol",blue)
+meter("下排体积",3*(v-1)*b,7,"m³/mol",aqua)

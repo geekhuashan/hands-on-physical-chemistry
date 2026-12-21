@@ -1,0 +1,36 @@
+吸热怎么反倒降温？
+增加已溶盐量
+金箭头朝向杯底盐粒，表示溶解从杯内取能。红箭头向下，表示溶液降温。溶掉0.025摩尔时，溶解吸收约0.098千焦，降温使溶液的焓减少同样多，温差约为负0.046开尔文。
+===画面===
+const n = 0.05*t
+const sol = 3.9
+const C = 2.1
+const q = n*sol
+const dT = -q/C
+const progress = q/0.195
+const grain = 1-t
+box(145,79,350,160,aqua,0.14,16)
+line(145,79,495,79,aqua,2)
+line(145,64,145,220,muted,2)
+arc(164,220,19,pi/2,pi,muted,2)
+line(164,239,476,239,muted,2)
+arc(476,220,19,0,pi/2,muted,2)
+line(495,64,495,220,muted,2)
+dash(163,108,270,108,muted,1)
+for(let i=0;i<12;i++){
+const row = floor(i/4)
+const col = i-4*row
+const size = 11*grain
+box(434+(col-1.5)*18*grain-size/2,228-row*13*grain-size,size,size,i-2*floor(i/2)==0?blue:violet,grain)
+}
+if(t>0){
+arrow(199,108,199,108+108*progress,red,3)
+arrow(264,174,lerp(264,426,progress),lerp(174,225,progress),gold,3)
+}
+dot(199,108,4,red)
+dot(264,174,4,gold)
+mark(104,156,"CΔT",red)
+mark(324,143,"n",ink)
+mark(433,194,"sol",ink)
+meter("溶解焓变",q,3,"kJ",gold)
+meter("温差",dT,3,"K",red)

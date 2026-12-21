@@ -1,0 +1,32 @@
+为什么要把曲线切细？
+把窄条切细
+示意中取 G∞ 为100帕、τ 为1秒。金框用每条左边的高度乘宽度，框顶高出蓝线的部分多算了。把前5τ从4条切成40条，多算的面积就缩小。沿蓝线把尾巴也算进去，总面积才是 G∞τ。
+===画面===
+const n=4+floor(36*t)
+const dt=5/n
+const height=158
+const area=100*dt*(1-exp(-5))/(1-exp(-dt))
+const excess=area-100*(1-exp(-5))
+dash(84,83,581,83,faint,1)
+dash(184,241,184,241-height*exp(-1),muted,1)
+for(let i=0;i<40;i++){
+if(i<n){
+const h=height*exp(-i*dt)
+box(84+100*i*dt,241-h,100*dt,h,gold,0.13)
+frame(84+100*i*dt,241-h,100*dt,h,gold,1,0.85)
+}
+}
+for(let i=0;i<100;i++){
+const a=i/20
+const b=(i+1)/20
+line(84+100*a,241-height*exp(-a),84+100*b,241-height*exp(-b),blue,3)
+}
+arrow(84,241,610,241,muted,2)
+arrow(84,241,84,53,muted,2)
+mark(58,49,"G",ink)
+mark(49,83,"G∞",ink)
+mark(184,268,"τ",ink)
+mark(574,268,"5τ",ink)
+mark(608,268,"t",ink)
+meter("窄条面积",area,1,"Pa·s",gold)
+meter("多算面积",excess,1,"Pa·s",blue)

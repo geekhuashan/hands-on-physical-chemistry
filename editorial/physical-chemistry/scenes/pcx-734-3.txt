@@ -1,0 +1,32 @@
+球少了，总光还能更亮吗？
+重分颗粒用料
+蓝框圈出固定的受光体积，淡金底标出受光区，半透明球示意平均球数的小数部分。用料不变时，半径翻倍使平均球数从三十二降到四，单球贡献增至六十四倍，右侧光斑所示的平均总贡献增至八倍。
+===画面===
+dash(45,75,365,75,faint,1)
+const a=5+5*t;
+const q=pow(a/5,3);
+const count=32/q;
+const total=q;
+box(66,91,278,133,gold,0.12,7)
+frame(65,90,280,135,blue,2,1,8)
+arrow(30,157,60,157,blue,3)
+for(let i=0;i<32;i++){
+const col=i-8*floor(i/8);
+const row=floor(i/8);
+const x=88+33*col;
+const y=108+32*row;
+const visible=clip(count-i);
+dot(x,y,a,blue,0.75*visible)
+ring(x,y,a+3,gold,1,visible*(0.15+0.65*t))
+}
+arrow(355,142,477,112,gold,2,0.25+0.65*t)
+arrow(355,157,477,157,gold,2,0.25+0.65*t)
+arrow(355,172,477,202,gold,2,0.25+0.65*t)
+frame(485,85,70,145,muted,2,1,8)
+oval(520,157,24,52,gold,0.08+0.56*(total/8))
+oval(520,157,12,32,gold,0.12+0.75*(total/8))
+mark(205,51,"V",ink)
+mark(205,257,"nV",ink)
+mark(520,57,"I",ink)
+meter("平均球数",count,2,"颗",blue)
+meter("总光倍数",total,2,"倍",gold)

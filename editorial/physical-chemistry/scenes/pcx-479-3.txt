@@ -1,0 +1,33 @@
+怎样从增重读出效率？
+增加副反应份额
+总电荷固定为193库仑，副反应份额增加时金点下移。同一高度的蓝点横坐标是镀铜电荷qₘ。末档增重38.13毫克，对应镀铜电荷115.8库仑，除以总电荷得到60％。
+===画面===
+const total = 193;
+const efficiency = 0.80-0.20*t;
+const copperCharge = total*efficiency;
+const mass = 63.55*copperCharge/(2*96500)*1000;
+const originX = 75;
+const originY = 244;
+const endX = 547;
+const limitY = 60;
+const blueX = originX+(endX-originX)*copperCharge/total;
+const currentY = originY-(originY-limitY)*mass/63.55;
+dash(originX,limitY,endX,limitY,faint,2)
+dash(endX,limitY,endX,originY,muted,1)
+dash(originX,currentY,endX,currentY,muted,1)
+dash(blueX,currentY,blueX,originY,muted,1)
+arrow(originX,originY,591,originY,muted,2)
+arrow(originX,originY,originX,33,muted,2)
+line(originX,originY,endX,limitY,blue,3)
+line(originX,originY,endX,currentY,gold,3)
+line(blueX,originY-4,blueX,originY+5,blue,2)
+line(endX,originY-4,endX,originY+5,gold,2)
+ring(endX,limitY,5,blue,2)
+dot(originX,currentY,3,muted)
+dot(blueX,currentY,6,blue)
+dot(endX,currentY,7,gold)
+mark(43,42,"m",ink)
+mark(blueX,270,"qₘ",blue)
+mark(endX,270,"q",ink)
+meter("称得增重",mass,2,"mg",gold)
+meter("电流效率",100*efficiency,0,"%",blue)

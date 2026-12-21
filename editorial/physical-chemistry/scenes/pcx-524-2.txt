@@ -1,0 +1,40 @@
+剪下同一片，怎么读出占比？
+缩短时间片
+上沿表示时间片起点的余量，红边表示这段时间内的损失。把上沿等比缩成下沿的１，红边就能读成损失比例。时间片缩到０．２个月时，有符号的相对变化约为−１．９８％，接近−２％。
+===画面===
+const h = lerp(1, 0.2, t)
+const ratio = exp(-0.10 * h)
+const topCut = 82 + 476 * ratio
+const bottomCut = 184 + 272 * ratio
+for(let i=0;i<65;i++){
+const s = i / 64
+const y = lerp(89, 211, s)
+const left = lerp(82, 184, s)
+const cut = lerp(topCut, bottomCut, s)
+const right = lerp(558, 456, s)
+line(left, y, cut, y, blue, 2, 0.28)
+line(cut, y, right, y, red, 2, 0.62)
+}
+for(let i=0;i<9;i++){
+const s = i / 10 + 0.1
+line(82 + 476 * s, 89, 184 + 272 * s, 211, blue, 1, 0.35)
+}
+line(82, 89, 184, 211, muted, 2)
+line(558, 89, 456, 211, muted, 2)
+line(82, 89, topCut, 89, blue, 3)
+line(topCut, 89, 558, 89, red, 3)
+line(184, 211, bottomCut, 211, blue, 3)
+line(bottomCut, 211, 456, 211, red, 3)
+line(topCut, 89, bottomCut, 211, red, 2)
+line(82, 65, 558, 65, muted, 1)
+line(82, 59, 82, 71, muted, 1)
+line(558, 59, 558, 71, muted, 1)
+mark(320, 42, "q", blue)
+mark(581, 42, "−Δq", red)
+line(581, 58, (topCut + 558) / 2, 89, red, 1)
+line(184, 234, 456, 234, muted, 1)
+line(184, 228, 184, 240, muted, 1)
+line(456, 228, 456, 240, muted, 1)
+mark(320, 261, "1", blue)
+meter("时间片", h, 2, "月", blue)
+meter("相对变化", -100 * (1 - ratio), 2, "%", red)

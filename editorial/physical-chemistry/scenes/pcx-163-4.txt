@@ -1,0 +1,37 @@
+为什么要除以273.15？
+加宽算图截段
+蓝框是几何示意，整块用面积表示6010焦耳每摩尔，横宽代表Tₘ。熔点上ΔHₘ等于TₘΔSₘ，所以面积除以273.15开尔文就得到高度ΔSₘ。金片每加宽1开尔文，代表的份额就多约22焦耳每摩尔。
+===画面===
+const tm=273.15
+const h=6010
+const s=h/tm
+const portion=lerp(50,150,t)
+const x=92
+const y=87
+const w=455
+const height=112
+const cut=w*portion/tm
+box(x,y,w,height,blue,0.10)
+box(x,y,cut,height,gold,0.48)
+for(let i=0;i<10;i++){
+const gx=x+(i+1)*w/11
+line(gx,y,gx,y+height,blue,1,0.20)
+}
+frame(x,y,w,height,blue,2)
+line(x+cut,y,x+cut,y+height,gold,4)
+dot(x+cut,y,4,gold)
+line(x,67,x+cut,67,gold,2)
+line(x,62,x,74,gold,2)
+line(x+cut,62,x+cut,74,gold,2)
+mark(x+cut/2,42,"δT",gold)
+line(x,224,x+w,224,muted,2)
+line(x,216,x,232,muted,2)
+line(x+w,216,x+w,232,muted,2)
+mark(x+w/2,252,"Tₘ",ink)
+line(70,y,70,y+height,aqua,2)
+line(64,y,76,y,aqua,2)
+line(64,y+height,76,y+height,aqua,2)
+mark(42,y+height/2,"ΔSₘ",aqua)
+mark(488,143,"ΔHₘ",blue)
+meter("截段温宽",portion,1,"K",gold)
+meter("截段份额",s*portion,0,"J mol⁻¹",gold)

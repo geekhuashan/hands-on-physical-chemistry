@@ -1,0 +1,31 @@
+为什么越靠近零压越直？
+缩小压力范围
+蓝虚线是从R出发的切线，红线是金点与切线的纵差。压力从40降到10千帕，纵轴随之放大，使bp的画面高度保持不变。实际bp的大小剩四分之一，平方项的大小剩十六分之一。
+===画面===
+const p=40-30*t
+const bp=-0.001*p
+const error=-0.00004*p*p
+const scale=70/abs(bp)
+const axis=80
+const right=545
+const bend=-error*scale
+line(axis,35,axis,255,muted,2)
+line(axis,255,578,255,muted,2)
+dash(axis,61,right,61,faint,1)
+dash(right,61,right,255,faint,1)
+dash(axis,61,right,131,blue,2)
+for(let i=0;i<40;i++){
+const a=i/40
+const c=(i+1)/40
+line(axis+(right-axis)*a,61+70*a+bend*a*a,axis+(right-axis)*c,61+70*c+bend*c*c,ink,3)
+}
+line(right,131,right,131+bend,red,4)
+dot(right,131,4,blue)
+dot(right,131+bend,6,gold)
+ring(axis,61,5,blue,2)
+mark(52,61,"R",blue)
+mark(80,22,"y",muted)
+mark(599,255,"p",muted)
+mark(461,91,"bp",blue)
+meter("压力",p,1,"kPa",gold)
+meter("平方项",error,4,"J/(mol·K)",red)

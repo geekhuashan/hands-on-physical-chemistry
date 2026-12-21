@@ -1,0 +1,35 @@
+泵还开着，怎么越攒越慢？
+推进泵浦时间
+蓝箭头长短对应送入速率 WN₀，紫箭头对应漏回速率 N₁/τ。假设杯起初为空，寿命取3毫秒。刚开泵时，每秒送入两万个、漏回零个。杯越满，两支箭头的长度越接近，剩下的金色一截就是净增速率。
+===画面===
+const elapsed = 0.012*t
+const tau = 0.003
+const n = 37.5*(1-exp(-(200+1/tau)*elapsed))
+const incoming = 200*(100-n)
+const outgoing = n/tau
+const a = 240*incoming/20000
+const b = 240*outgoing/20000
+const cupHeight = 2.3*n
+const trayHeight = 0.73*(100-n)
+oval(105,247,73,9,faint)
+oval(535,247,73,9,faint)
+box(43,236-trayHeight,124,trayHeight,blue,0.23,3)
+frame(39,149,132,90,muted,2,1,7)
+box(473,236-cupHeight,124,cupHeight,aqua,0.29,3)
+frame(469,137,132,102,muted,2,1,7)
+oval(535,137,66,6,aqua,0.19)
+mark(105,119,"N₀",ink)
+mark(535,107,"N₁",ink)
+dash(200,89,440,89,faint,2)
+dash(200,177,440,177,faint,2)
+arrow(200,89,200+a,89,blue,4)
+if(b>0){
+arrow(200+b,177,200,177,violet,4)
+}
+mark(320,56,"WN₀",blue)
+mark(320,143,"N₁/τ",violet)
+dash(200+a,100,200+a,219,muted,1,0.46)
+dash(200+b,188,200+b,219,muted,1,0.46)
+line(200+b,219,200+a,219,gold,5)
+meter("送入速率",incoming,0,"个/秒",blue)
+meter("漏回速率",outgoing,0,"个/秒",violet)

@@ -1,0 +1,32 @@
+走多远才算走完一圈？
+沿纹距移动
+固定在起始时刻，金色探针沿蓝线走。灰虚线是平均比例x₀，金线量的是偏离它的那一截。走到1毫米，qz到π，余弦为−1，比例降到四成。走满2毫米，qz到2π，比例回到六成。
+===画面===
+const phase=2*pi*t
+const px=98+446*t
+const py=135-68*cos(phase)
+arrow(64,235,588,235,muted,2)
+arrow(70,239,70,34,muted,2)
+dash(73,135,563,135,muted,1,0.65)
+dash(98,72,98,233,faint,2)
+dash(321,206,321,233,faint,2)
+dash(544,72,544,233,faint,2)
+for(let i=0;i<64;i++){
+const a=i/64
+const b=(i+1)/64
+line(98+446*a,135-68*cos(2*pi*a),98+446*b,135-68*cos(2*pi*b),blue,3)
+}
+dash(px,135,px,233,muted,1,0.45)
+line(px,135,px,py,gold,4)
+dot(px,135,3,muted)
+dot(px,py,6,gold)
+line(98,260,544,260,blue,2)
+line(98,253,98,267,blue,2)
+line(544,253,544,267,blue,2)
+mark(321,279,"λ",blue)
+mark(50,36,"x",muted)
+mark(585,254,"z",muted)
+mark(45,135,"x₀",muted)
+mark(px,py<135?py-24:py+24,"x",gold)
+meter("位置",2*t,2,"mm",blue)
+meter("相位",phase,2,"rad",gold)

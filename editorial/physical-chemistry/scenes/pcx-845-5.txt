@@ -1,0 +1,34 @@
+劲度翻四倍，间隙翻几倍？
+调硬理想弹簧
+假设螺母每次从同一位置松手，画面取同一时刻。质量μ固定，劲度k变为四倍时，开平方让ω变为两倍，螺母已从虚线越到另一边。右侧金色括号表示ΔE＝ℏω，也从2.11增到4.22，单位为10⁻²⁰焦耳。
+===画面===
+const ratio=1+3*t
+const freq=sqrt(ratio)
+const equilibrium=326
+const end=equilibrium+75*cos(pi*freq/2)
+const y=150
+const gap=62*freq
+const upper=y-gap/2
+const lower=y+gap/2
+box(65,106,20,88,muted,0.28,3)
+line(85,106,85,194,ink,3)
+dash(equilibrium,81,equilibrium,218,muted,2)
+dash(equilibrium+75,118,equilibrium+75,188,faint,2)
+line(85,y,105,y,ink,3)
+for(let j=0;j<40;j++){
+const a=j/40
+const b=(j+1)/40
+line(105+(end-127)*a,y+19*sin(20*pi*a),105+(end-127)*b,y+19*sin(20*pi*b),ink,2.5)
+}
+line(end-22,y,end-16,y,ink,3)
+box(end-16,y-21,32,42,blue,0.87,6)
+ring(end,y,8,"#faf7ef",3)
+line(442,upper,525,upper,blue,3)
+line(442,lower,525,lower,blue,3)
+line(536,upper,536,lower,gold,3)
+line(530,upper,542,upper,gold,3)
+line(530,lower,542,lower,gold,3)
+mark(112,101,"k",ink)
+mark(573,150,"ΔE",ink)
+meter("角频率",2*freq,2,"10¹⁴ rad/s",blue)
+meter("能级间距",2.11*freq,2,"10⁻²⁰ J",gold)

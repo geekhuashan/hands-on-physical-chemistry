@@ -1,0 +1,37 @@
+格子相乘，熵怎么接起来？
+给右盒添格
+左盒固定四态，右盒从一态逐列增到八态，每添一列就多出四种配对。下方用自然对数作熵尺，蓝段量左盒的熵，青段量右盒的熵。首步青段从零长到 ln 2，两段的总长始终等于整体的熵。
+===画面===
+const y=1+min(7,floor(8*t))
+const end=144+54*y
+const j=144+125*log(4)
+const s=144+125*log(4*y)
+frame(62,82,59,128,muted,2,1,10)
+frame(144,82,54*y,128,muted,2,1,8)
+frame(144,37,54*y,35,muted,2,1,8)
+box(end-52,84,50,124,aqua,0.16,5)
+for(let i=0;i<4;i++){
+ring(91,98+32*i,10,blue,2)
+}
+for(let i=0;i<8;i++){
+if(i<y){
+ring(171+54*i,54,10,aqua,2)
+for(let j=0;j<4;j++){
+frame(147+54*i,85+32*j,48,26,faint,1,1,4)
+oval(171+54*i,98+32*j,8,5,aqua,0.75)
+}
+}
+}
+line(144,235,144+125*log(32),235,faint,2)
+line(144,235,j,235,blue,8)
+if(y>1){
+line(j,235,s,235,aqua,8)
+}
+line(j,227,j,243,blue,2)
+dot(s,235,6,gold)
+mark(91,62,"x",blue)
+mark(116,54,"y",aqua)
+mark(220,261,"fₓ",blue)
+mark(s,261,"fₓᵧ",ink)
+meter("右盒态数",y,0,"态",aqua)
+meter("整体态数",4*y,0,"态",blue)

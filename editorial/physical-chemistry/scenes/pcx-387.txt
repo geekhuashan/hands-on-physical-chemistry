@@ -1,0 +1,71 @@
+加水到四倍体积，平均活度降多少？
+体积100 mL
+体积400 mL
+盐水加水|看左杯水面升高，蓝紫离子随水分散，两色粒子数量始终相等且保持不变。|\frac{a_i}{0.01}=\frac{100\,\mathrm{mL}}{V}
+乘积成弧|右侧蓝弧把平均活度与两种活度的乘积相连，金点随加水沿弧向左下移动。|P=a_+a_-=a_\pm^2
+开方读数|沿金色虚线向横轴读出平均活度，终点分别为零点零一或零点零零二五。|a_\pm=\sqrt{P}=\frac{1\,\mathrm{mL}}{V}
+以理想稀溶液近似，从75毫升加水到100或400毫升，两次终点的平均活度分别为0.01和0.0025，粒子仅为示意。
+加水的盐水杯
+乘积与平均活度
+慢慢加水
+===画面===
+const u=ease(t,0,0.9), v=lerp(75,k===0?100:400,u), a=1/v, p=a*a;
+const level=266-0.52*v, px=378+220*a/0.022, py=254-210*p/0.000484;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(49,level,218,266-level,blue,0.22,3);
+line(49,214,267,214,muted,1,0.5);
+dash(49,214,267,214,muted,1,0.4);
+dash(49,162,267,162,muted,1,0.4);
+dash(49,110,267,110,muted,1,0.4);
+dash(49,58,267,58,muted,1,0.4);
+line(45,35,45,261,ink,3);
+line(45,261,51,270,ink,3);
+line(51,270,265,270,ink,3);
+line(265,270,271,261,ink,3);
+line(271,261,271,35,ink,3);
+line(36,35,45,35,ink,3);
+line(271,35,280,35,ink,3);
+dash(52,214,264,214,ink,1,0.65);
+line(49,level,267,level,aqua,3);
+for(let i=0;i<4;i++){
+line(273,266-52*(i+1),282,266-52*(i+1),muted,2);
+}
+for(let i=0;i<6;i++){
+const col=i%3, row=floor(i/3), wobble=sin(2*pi*u+i)*3;
+const ix=80+col*73+wobble, iy=level+(266-level)*(0.28+row*0.45);
+dot(ix,iy,4.5,blue);
+line(ix-2,iy,ix+2,iy,ink,1);
+line(ix,iy-2,ix,iy+2,ink,1);
+dot(ix+24,iy+3,4.5,violet);
+line(ix+22,iy+3,ix+26,iy+3,ink,1);
+}
+const flow=k===0?0:(1-ease(t,0.86,0.92))*ease(t,0,0.06);
+line(205,25,205,level-5,aqua,3,flow*0.65);
+for(let i=0;i<5;i++){
+const dy=31+(level-40)*((i/5+u*3)%1);
+oval(205,dy,2.5,4,aqua,flow);
+}
+arrow(231,level-23,231,level-6,aqua,2,flow);
+line(378,44,378,254,muted,2);
+line(378,254,599,254,muted,2);
+arrow(378,58,378,35,muted,2);
+arrow(582,254,606,254,muted,2);
+mark(366,31,"P",ink);
+mark(601,275,"a±",ink);
+for(let i=0;i<40;i++){
+const q0=0.022*i/40, q1=0.022*(i+1)/40;
+line(378+220*q0/0.022,254-210*q0*q0/0.000484,378+220*q1/0.022,254-210*q1*q1/0.000484,blue,2.5);
+}
+ring(478,254-210*0.0001/0.000484,5,muted,2);
+for(let i=0;i<30;i++){
+const z0=lerp(0.01,a,i/30), z1=lerp(0.01,a,(i+1)/30);
+line(378+220*z0/0.022,254-210*z0*z0/0.000484,378+220*z1/0.022,254-210*z1*z1/0.000484,aqua,4);
+}
+dash(px,py,px,254,gold,1.5);
+dash(378,py,px,py,gold,1.5);
+dot(px,py,6,gold);
+dot(px,254,3,gold);
+dot(378,py,3,gold);
+meter("体积",v,0,"mL",blue);
+meter("平均活度",a,4,"",gold);

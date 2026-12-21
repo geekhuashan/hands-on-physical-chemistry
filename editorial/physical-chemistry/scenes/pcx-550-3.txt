@@ -1,0 +1,28 @@
+向下的切线怎么会越走越平？
+沿曲线拖动
+纵轴L是浓度比的自然对数。灰线是起点切线，斜率为−0.10。金线沿二级反应曲线移到第10分钟，斜率升到−0.05，仍为负。二阶导数为正，说明斜率在增大，下坡逐渐变平。
+===画面===
+const T=lerp(1,10,t)
+const c=10/(1+0.1*T)
+const slope=-0.010*c
+const x=92+42*T
+const y=59+205*log(1+0.1*T)
+line(68,249,600,249,muted,1.5)
+line(92,249,92,37,muted,1.5)
+dash(92,59,580,59,muted,1,0.5)
+dash(92,y,x,y,muted,1,0.5)
+dash(x,y,x,249,muted,1,0.5)
+line(92-24,59-24*20.5/42,92+124,59+124*20.5/42,muted,2.5)
+for(let i=0;i<72;i++){
+const u=11.4*i/72
+const v=11.4*(i+1)/72
+line(92+42*u,59+205*log(1+0.1*u),92+42*v,59+205*log(1+0.1*v),aqua,3)
+}
+line(x-56,y+56*205*slope/42,x+56,y-56*205*slope/42,gold,3)
+dot(92,59,4,muted)
+dot(x,y,5,gold)
+mark(55,42,"L",ink)
+mark(606,249,"t",ink)
+mark(x+63,y-18,"−kc",gold)
+meter("切线斜率",slope,3,"min⁻¹",blue)
+meter("二阶导数",slope*slope,4,"min⁻²",blue)

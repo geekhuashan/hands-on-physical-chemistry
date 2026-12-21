@@ -1,0 +1,31 @@
+抬顶板时哪笔能量在变？
+抬高顶板
+蓝绳和青绳各占一条1纳米的底边，合起来给出括号里的2/L²。金色竖绳有两拱，平方后分子是4。箱高从1增到2纳米时，只有金绳两拱变宽，竖直项从4降到1。
+===画面===
+const h=1+t
+const top=213-78*h
+line(144,213,386,213,muted,2)
+line(386,213,497,259,muted,2)
+line(497,259,255,259,muted,2)
+line(255,259,144,213,muted,2)
+line(144,213,144,top,muted,2)
+line(386,213,386,top,muted,2)
+line(497,259,497,top+46,muted,2)
+line(144,top,386,top,muted,3)
+line(386,top,497,top+46,muted,3)
+line(497,top+46,255,top+46,muted,2)
+line(255,top+46,144,top,muted,2)
+dash(386,(top+213)/2,497,(top+213)/2+46,faint,2)
+for(let i=0;i<32;i++){
+const a=i/32
+const b=(i+1)/32
+line(144+242*a,213-25*sin(pi*a),144+242*b,213-25*sin(pi*b),blue,3)
+line(386+111*a+20*sin(pi*a),213+46*a-13*sin(pi*a),386+111*b+20*sin(pi*b),213+46*b-13*sin(pi*b),aqua,3)
+line(386+31*sin(2*pi*a),213-78*h*a,386+31*sin(2*pi*b),213-78*h*b,gold,4)
+}
+dot(386,(top+213)/2,4,red)
+mark(221,166,"Lx",blue)
+mark(469,201,"Ly",aqua)
+mark(342,(top+213)/2,"Lz",gold)
+meter("竖直项",4/(h*h),2,"nm⁻²",gold)
+meter("括号值",2+4/(h*h),2,"nm⁻²",ink)

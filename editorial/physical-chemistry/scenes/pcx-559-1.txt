@@ -1,0 +1,33 @@
+青槽到底在涨还是在降？
+推进反应
+青色槽代表充分混匀的B，槽高随浓度变化，箭头表示反应转化，均为示意。沿用正文算例，从0秒走到20秒，蓝色来料由2降到约1.34，金色去料升到约0.30。两笔相减才是B的净增长，所以式中消耗项带负号。
+===画面===
+const s=20*t;
+const a=100*exp(-0.02*s);
+const b=200*(exp(-0.01*s)-exp(-0.02*s));
+const vin=0.02*a;
+const vout=0.01*b;
+const h=4*b;
+dash(65,238,575,238,faint,1);
+frame(245,70,150,168,muted,2);
+box(248,235-h,144,max(3,h),aqua,0.3,3);
+line(245,70,245,238,ink,3);
+line(395,70,395,238,ink,3);
+line(245,238,395,238,ink,3);
+arrow(70,125,225,125,blue,3+4*vin);
+arrow(415,175,570,175,gold,3+10*vout);
+arrow(320,220,320,220-30*(vin-vout),aqua,3);
+for(let i=0;i<12;i++){
+const px=267+24*(i-5*floor(i/5));
+const py=222-23*floor(i/5);
+dot(px,py,4,aqua,clip((h-(238-py))/8));
+}
+line(100,145,205,145,blue,1);
+line(435,195,545,195,gold,1);
+mark(145,91,"A",blue);
+mark(320,45,"B",aqua);
+mark(500,140,"C",gold);
+mark(155,170,"+",blue);
+mark(485,220,"−",red);
+meter("生成速率",vin,2,"mmol L⁻¹ s⁻¹",blue);
+meter("消耗速率",vout,2,"mmol L⁻¹ s⁻¹",gold);

@@ -1,0 +1,75 @@
+盐粒溶完，温度计往哪走？
+2.92克食盐
+4.10克无水乙酸钠
+杯底散粒|看杯底的晶粒逐渐缩小，水中两色彩点散开，左侧读数累计已溶的物质的量。|n=f n_0
+两笔热账|拆开晶格要吸热，水合贡献为负，两项相加后看右侧金点落在零线哪一边。|\Delta H_m=\Delta H_{\rm sep}+\Delta H_{\rm hyd}
+探头读数|把右侧金点对应的净溶解焓取反，再除以整杯热容，左侧探头便显出升温或降温。|\Delta T=-n\Delta H_m/C
+假设两杯各用五百克水，从二十五摄氏度近似隔热恒压溶解，探头位移放大示意，食盐溶完约降零点零九摄氏度。
+杯底与探头
+溶解焓变化
+搅拌溶解
+===画面===
+const u=ease(t,0,0.94), n=0.05*u, hm=k===0?3.9:-17, q=n*hm, dt=-q/2.1;
+const x0=375, y0=104, span=220, scale=150, px=x0+span*u, py=y0-scale*q;
+const base=112, tip=base-120*dt, crystal=k===0?ink:violet;
+box(0,0,640,300,faint);
+line(321,30,321,269,faint,1,0.65);
+box(53,78,184,175,muted,0.12,17);
+box(61,120,168,126,blue,0.19,12);
+oval(145,120,84,8,blue,0.28);
+line(62,120,228,120,aqua,1.5,0.66);
+line(53,80,53,234,muted,3);
+line(237,80,237,234,muted,3);
+arc(72,234,19,pi/2,pi,muted,3);
+arc(218,234,19,0,pi/2,muted,3);
+line(72,253,218,253,muted,3);
+oval(145,80,92,9,muted,0.19);
+arc(145,80,1,0,pi,ink,1,0.18);
+line(53,80,237,80,muted,1,0.54);
+for(let i=0;i<7;i++){
+const yy=136+i*14;
+line(58,yy,65+(i%2)*5,yy,muted,1,0.72);
+}
+const spoon=5*sin(8*pi*u+0.4)*sin(pi*u);
+line(77,35,118+spoon,184,muted,8);
+line(77,35,118+spoon,184,ink,2,0.55);
+oval(123+spoon,187,17,8,muted,0.85);
+oval(125+spoon,185,12,4,ink,0.27);
+for(let i=0;i<12;i++){
+const col=i%6, row=floor(i/6), sx=107+col*12+row*5, sy=237+row*7, r=(k===0?4.8:5.5)*sqrt(1-u);
+const drift=sin(2*pi*u+i*0.83)*7*u, tx=83+((i*37)%130), ty=132+((i*23)%91);
+const xx=lerp(sx,tx,u)+drift, yy=lerp(sy,ty,u), ion=i%2===0?aqua:violet;
+oval(sx,sy,k===0?4.8:5.5,3,crystal,0.13);
+dot(sx,sy,r+0.01,crystal,0.92*(1-u));
+ring(xx,yy,5.5+2*u,blue,1,0.72*u);
+dot(xx,yy,2.5,ion,u);
+}
+box(183,34,14,135,muted,0.57,7);
+box(187,40,6,123,ink,0.16,3);
+dot(190,167,8,muted,0.76);
+dot(190,167,4.8,gold);
+line(190,167,190,tip,gold,4);
+line(199,base,214,base,ink,1,0.66);
+line(199,tip,215,tip,gold,2);
+for(let i=0;i<7;i++){
+const yy=58+16*i;
+line(200,yy,205,yy,muted,1,0.55);
+}
+for(let i=0;i<5;i++){
+const gx=x0+55*i, gy=y0-48+48*i;
+line(gx,46,gx,247,faint,1,0.62);
+line(x0,gy,602,gy,faint,1,0.62);
+}
+arrow(x0,247,x0,38,muted,1.7);
+arrow(x0,y0,609,y0,muted,1.7);
+mark(375,24,"Q",ink);
+mark(610,126,"n",ink);
+line(x0,y0,x0+span,y0-scale*0.05*hm,blue,2,0.48);
+dash(px,y0,px,py,muted,1,0.84);
+dash(x0,py,px,py,muted,1,0.84);
+line(x0,y0,px,py,k===0?red:aqua,3,0.96);
+ring(x0,y0,3.5,ink,1,0.8);
+ring(px,py,9,gold,1,0.5);
+dot(px,py,4.6,gold);
+meter("已溶盐量",1000*n,1,"mmol",blue);
+meter("探头温差",dt,3,"°C",blue);

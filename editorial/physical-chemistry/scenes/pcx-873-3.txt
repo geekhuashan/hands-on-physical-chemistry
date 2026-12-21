@@ -1,0 +1,33 @@
+添两枚怎么把键级扣光？
+填满反键轨道
+示意中，下方青绿云里的两枚电子始终留在成键轨道。上方紫云的两瓣属于同一条反键轨道，每落入一枚金色电子，Nₐ 就加一，b 就少半格。两枚都到位时，(2−2)÷2 正好是零。
+===画面===
+const a = ease(t, 0.06, 0.43)
+const c = ease(t, 0.49, 0.89)
+const n = t < 0.43 ? 0 : t < 0.89 ? 1 : 2
+const x1 = lerp(107, 244, a)
+const x2 = lerp(533, 396, c)
+const y1 = lerp(172, 95, a) - 22 * sin(pi * a)
+const y2 = lerp(172, 95, c) - 22 * sin(pi * c)
+for(let i=0;i<7;i++){
+oval(244, 95, 65 - 6 * i, 43 - 4 * i, violet, 0.065)
+oval(396, 95, 65 - 6 * i, 43 - 4 * i, violet, 0.065)
+oval(320, 218, 144 - 11 * i, 46 - 5 * i, aqua, 0.065)
+}
+dash(320, 47, 320, 143, muted, 2, 0.65)
+dot(244, 218, 5, ink)
+dot(396, 218, 5, ink)
+ring(279, 218, 14, aqua, 2)
+ring(361, 218, 14, aqua, 2)
+arrow(279, 227, 279, 209, ink, 2)
+arrow(361, 209, 361, 227, ink, 2)
+dot(x1, y1, 15, gold, 0.5)
+dot(x2, y2, 15, gold, 0.5)
+ring(x1, y1, 15, gold, 2)
+ring(x2, y2, 15, gold, 2)
+arrow(x1, y1 + 9, x1, y1 - 9, ink, 2)
+arrow(x2, y2 - 9, x2, y2 + 9, ink, 2)
+mark(139, 89, "σ₁ₛ*", violet)
+mark(139, 224, "σ₁ₛ", aqua)
+meter("反键电子", n, 0, "", violet)
+meter("键级", (2 - n) / 2, 1, "", blue)

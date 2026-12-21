@@ -1,0 +1,74 @@
+温水里的果冻还容易结网吗？
+Q＝0.10
+Q＝1
+果冻变软|拖动滑条给小碗升温，看碗里的凝胶逐渐摊开，再把网中的一处连接看成两段分子的结合。|A+B\rightleftharpoons C
+熵项抬升|沿右图的蓝线向右看，温度每升高一开尔文，正的熵代价就把标准自由能抬高一百焦每摩尔。|\Delta_rG^\circ=-30000+100T
+看过零点|琥珀点在零线下表示还能继续连接，反应商为一时它在三百开尔文过零，另一档始终低于零线。|\Delta_rG=\Delta_rG^\circ+RT\ln Q
+碗形变化是示意，假设焓熵在二百九十至三百一十开尔文恒定，三百一十开尔文时标准自由能为正一千焦每摩尔。
+温水果冻
+连接自由能
+缓缓升温
+===画面===
+const u=ease(t,0,0.94), temp=290+20*u, quotient=k===0?0.1:1;
+const entropyTerm=8.314*log(quotient), standard=(100*temp-30000)/1000, driving=standard+temp*entropyTerm/1000;
+const spread=42+32*u, gelHeight=45-25*u, gelTop=185-2*gelHeight;
+const xNow=374+222*u, zeroY=79, yNow=zeroY-29*driving, yStart=zeroY-29*(-1+290*entropyTerm/1000);
+box(25,109,264,142,blue,0.09,17);
+box(27,153,260,95,blue,0.18,14);
+frame(25,109,264,142,muted,2,17);
+line(31,153,66,153,aqua,2,0.55);
+line(248,153,283,153,aqua,2,0.55);
+for(let i=0;i<5;i++){
+const tickY=166+15*i, tickLength=i%2===0?10:6;
+line(276-tickLength,tickY,276,tickY,muted,1,0.65);
+}
+oval(157,113,92,17,faint,1);
+arc(157,113,92,0,pi,ink,3,0.95);
+oval(157,113,89,13,blue,0.12);
+box(157-spread,gelTop,2*spread,2*gelHeight,aqua,0.32,gelHeight);
+oval(157,gelTop+gelHeight,spread,gelHeight,aqua,0.19);
+oval(157,185,spread*0.76,8,aqua,0.23);
+for(let i=0;i<6;i++){
+const fraction=(i-2.5)/3, nodeX=157+fraction*spread, nodeY=gelTop+gelHeight*(0.9+0.2*cos(i*pi));
+const nextX=157+((i-1.5)/3)*spread, nextY=gelTop+gelHeight*(0.9-0.2*cos(i*pi));
+if(i<5){
+line(nodeX,nodeY,nextX,nextY,aqua,2,0.8);
+}
+dot(nodeX,nodeY,3,ink,0.82);
+}
+oval(157,113,92,17,muted,0.2);
+line(66,113,92,117,ink,2,0.6);
+line(222,117,248,113,ink,2,0.6);
+frame(76,21,162,53,faint,2,15);
+dot(101,47,7,aqua);
+dot(213,47,7,violet);
+const reach=27*clip(abs(driving)/2);
+if(driving<0){
+arrow(117,47,117+reach,47,gold,2,clip(reach/9));
+arrow(197,47,197-reach,47,gold,2,clip(reach/9));
+}else if(driving>0){
+arrow(144,47,144-reach,47,red,2,clip(reach/9));
+arrow(170,47,170+reach,47,red,2,clip(reach/9));
+}
+dash(157,75,157,94,muted,1,0.55);
+for(let i=0;i<7;i++){
+const gridY=zeroY-29*(1-i);
+line(374,gridY,596,gridY,faint,1,0.65);
+}
+dash(485,39,485,250,muted,1,0.42);
+arrow(374,250,607,250,muted,2);
+arrow(374,250,374,25,muted,2);
+line(374,zeroY,596,zeroY,muted,1,0.85);
+mark(607,271,"T",muted);
+mark(354,32,"G",muted);
+line(374,108,596,50,blue,2,0.9);
+ring(485,zeroY,5,blue,2);
+line(374,yStart,596,zeroY-29*(1+310*entropyTerm/1000),violet,2,0.8);
+dash(xNow,yNow,xNow,250,gold,1,0.55);
+dash(374,yNow,xNow,yNow,gold,1,0.55);
+line(374,yStart,xNow,yNow,gold,3,0.95);
+ring(374,yStart,4,ink,1,0.8);
+ring(xNow,yNow,8,gold,1,0.45);
+dot(xNow,yNow,4,gold);
+meter("温度",temp,1,"K",aqua);
+meter("反应自由能",driving,2,"kJ/mol",gold);

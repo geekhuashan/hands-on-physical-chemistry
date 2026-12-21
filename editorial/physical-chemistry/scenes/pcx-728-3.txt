@@ -1,0 +1,28 @@
+拖得越费力，为何扩散越慢？
+增大液体黏度
+温度、推力和粒径固定，热平衡的密度分布也固定。黏度翻倍时，阻力系数翻倍，扩散系数减半。金色漂移通量和红色扩散通量的箭头等长反向，同时缩到一半，净通量始终为零。
+===画面===
+const eta = 1 + t
+const a = 0.25e-6
+const temperature = 298
+const thermal = 1.380649e-23 * temperature
+const f = 6 * pi * eta * 0.001 * a
+const diffusion = thermal / f
+const reach = 194 / eta
+const overshoot = 20 / eta
+frame(50,52,540,189,muted,2,18)
+dash(320,66,320,228,muted,2)
+for(let i=0;i<36;i++){
+const col = floor(i/4)
+const row = i-4*col
+const x = 80 + 490 * log(1+2.3*(col+0.36+row*0.11)/9) / log(3.3)
+const y = 75 + 48*row + 5*cos(i*2.3)
+dot(x,y,3,aqua,0.7)
+}
+arrow(320-reach,109,320+overshoot,109,gold,4)
+arrow(320+reach,183,320-overshoot,183,red,4)
+mark(320-reach,147,"J₊",gold)
+mark(320+reach,147,"J₋",red)
+mark(320,265,"J=0",ink)
+meter("阻力系数",f*1e9,2,"10⁻⁹ kg/s",blue)
+meter("扩散系数",diffusion*1e12,3,"μm²/s",red)

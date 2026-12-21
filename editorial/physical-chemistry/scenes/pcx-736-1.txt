@@ -1,0 +1,30 @@
+指数前的负号在图上是哪一截？
+延长等待时间
+蓝箭头示意把高斯相位的平均效果画成一对等效光波。上下分量抵消，金箭头留下的水平投影就是g₁。等到1毫秒，相位方差的一半Dq²t增到1.75，指数前的负号让投影从1缩到约0.17。
+===画面===
+const wait=t/1000
+const gamma=1750
+const g=exp(-gamma*wait)
+const cx=255
+const cy=142
+const r=104
+const px=cx+r*g
+const dy=r*sqrt(max(0,1-g*g))
+ring(cx,cy,r,faint,2)
+dash(104,cy,530,cy,muted,1)
+line(cx,cy-r,cx,cy+r,faint,1)
+dash(px,cy+dy,px,265,gold,1)
+if (dy>0) {
+dash(px,cy-dy,px,cy+dy,blue,1)
+arrow(cx,cy,px,cy-dy,blue,3)
+arrow(cx,cy,px,cy+dy,blue,3)
+}
+arrow(cx,cy,px,cy,gold,4)
+dot(cx,cy,4,ink)
+dot(px,cy-dy,4,blue)
+dot(px,cy+dy,4,blue)
+dot(px,cy,5,gold)
+mark(389,112,"1",muted)
+mark(px,278,"g₁",ink)
+meter("等待时间",1000*wait,2,"ms",blue)
+meter("场相关",g,2,"",gold)

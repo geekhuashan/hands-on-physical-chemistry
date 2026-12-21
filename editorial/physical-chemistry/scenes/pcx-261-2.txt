@@ -1,0 +1,29 @@
+青壳接下了哪两份碳？
+汇入两份碳
+用约81.8克蓝色δ和18.2克紫色L做示意。两边各用自己的质量乘含碳量，随料送进γ。推到底，蓝路带来约0.0736克碳，紫路带来约0.0965克。两份相加就是这100克料里的约0.170克碳。
+===画面===
+const massD=81.8
+const massL=18.2
+const feed=1-t
+const carbonD=massD*0.0009*t
+const carbonL=massL*0.0053*t
+box(63,72,144,108,faint,0.5,8)
+box(463,72,76,108,faint,0.5,8)
+box(67,176-100*feed,136,100*feed,blue,0.84,4)
+box(467,176-100*feed,68,100*feed,violet,0.76,4)
+frame(63,72,144,108,muted,2,8)
+frame(463,72,76,108,muted,2,8)
+mark(135,48,"δ",blue)
+mark(501,48,"L",violet)
+line(135,180,135,203,blue,5)
+line(135,203,258,203,blue,5)
+arrow(191+47*t,203,220+47*t,203,blue,3)
+line(501,180,501,203,violet,5)
+line(501,203,382,203,violet,5)
+arrow(449-47*t,203,420-47*t,203,violet,3)
+box(258,120,124,140,faint,0.55,8)
+box(262,256-132*t,116,132*t,aqua,0.9,5)
+frame(258,120,124,140,muted,2,8)
+mark(320,93,"γ",ink)
+meter("枝条供碳",carbonD,4,"克",blue)
+meter("铁水供碳",carbonL,4,"克",violet)

@@ -1,0 +1,44 @@
+斜着走一步，升高多少？
+加长横向步子
+示意纸片上，蓝色 dx 从 0.4 米加到 1.2 米，左侧金箭头所示的 hₓdx 就从 0.3 米增到 0.9 米。青色 dy 对应右侧红箭头，始终降 0.2 米。把一升一降带着正负号相加，就得到紫色 dh。
+===画面===
+const dx=0.4+0.8*t
+const dy=0.8
+const hx=0.75
+const hy=-0.25
+const dh=hx*dx+hy*dy
+const x=126+192*dx
+const y=213+18*dx
+const ex=x+100*dy
+const ey=y-54*dy
+const mid=y-100*hx*dx
+const end=ey-100*dh
+for(let i=0;i<9;i++){
+const u=1.9*i/8
+line(126+192*u,213-57*u,246+192*u,178.2-57*u,faint,1.5)
+}
+for(let i=0;i<7;i++){
+const v=1.2*i/6
+line(126+100*v,213-29*v,490.8+100*v,104.7-29*v,faint,1.5)
+}
+line(126,213,490.8,104.7,muted,1)
+line(490.8,104.7,610.8,69.9,muted,1)
+line(610.8,69.9,246,178.2,muted,1)
+line(246,178.2,126,213,muted,1)
+arrow(126,213,x,y,blue,3)
+arrow(x,y,ex,ey,aqua,3)
+dash(x,mid,ex,end-20,muted,1)
+arrow(x,y,x,mid,gold,3)
+arrow(ex,end-20,ex,end,red,3)
+line(126,213,x,mid,blue,4)
+line(x,mid,ex,end,aqua,4)
+dash(ex,ey,ex+62,ey,muted,1)
+dash(ex,end,ex+62,end,muted,1)
+arrow(ex+54,ey,ex+54,end,violet,3)
+dot(126,213,4,ink)
+dot(ex,end,4,ink)
+mark((126+x)/2,253,"dx",blue)
+mark(ex+19,ey+25,"dy",aqua)
+mark(ex+84,(ey+end)/2-15,"dh",violet)
+meter("横向位移",dx,2,"米",blue)
+meter("升高",dh,2,"米",violet)

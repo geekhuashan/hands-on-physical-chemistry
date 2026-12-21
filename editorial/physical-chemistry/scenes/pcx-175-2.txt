@@ -1,0 +1,39 @@
+负号为什么正好对应升温？
+延长升温路程
+蓝线表示汽化焓与气体常数之比再除以温度平方。金色窄片近似表示从纯水沸点到终点的积分面积。面积等于水摩尔分数的自然对数取反，终点越热，对数就越负。
+===画面===
+const Tb=373.15;
+const C=40700/8.314;
+const T=374.15+4*t;
+const q=C*(1/Tb-1/T);
+const left=95;
+const bottom=245;
+const sx=76;
+const sy=4500;
+line(75,245,560,245,muted,2);
+line(95,260,95,40,muted,2);
+mark(581,245,"T",muted);
+mark(57,43,"斜率",blue);
+dash(95,245-sy*C/(Tb*Tb),550,245-sy*C/(Tb*Tb),faint,1);
+for(let i=0;i<20;i++){
+const a=Tb+(T-Tb)*i/20;
+const b=Tb+(T-Tb)*(i+1)/20;
+const mid=(a+b)/2;
+const h=sy*C/(mid*mid);
+box(left+sx*(a-Tb),bottom-h,sx*(b-a),h,gold,0.25);
+line(left+sx*(a-Tb),bottom-h,left+sx*(a-Tb),bottom,gold,1,0.6);
+}
+for(let i=0;i<60;i++){
+const a=Tb+6*i/60;
+const b=Tb+6*(i+1)/60;
+line(left+sx*(a-Tb),bottom-sy*C/(a*a),left+sx*(b-Tb),bottom-sy*C/(b*b),blue,3);
+}
+const X=left+sx*(T-Tb);
+const Y=bottom-sy*C/(T*T);
+dash(X,Y,X,bottom,muted,1);
+dot(X,Y,5,gold);
+mark(95,279,"T_b",muted);
+mark(X,279,"T",gold);
+mark((left+X)/2,157,"面积",ink);
+meter("终点温度",T,2,"K",gold);
+meter("自然对数",-q,4,"1",blue);

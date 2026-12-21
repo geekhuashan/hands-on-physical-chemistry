@@ -1,0 +1,28 @@
+电压怎样分给每一段水？
+拉长水层
+把青色水层等分成十片，总电压固定为1伏，每片始终分到0.1伏。间距l从1厘米拉到2厘米，每片也随之变厚。同样的电压降摊到两倍长的水路上，电场强度ℰ减半，金色箭头也缩短一半。
+===画面===
+const len=200+200*t;
+const left=320-len/2;
+const right=320+len/2;
+const field=1/(0.01+0.01*t);
+box(left,85,len,130,aqua,0.15,5)
+for(let i=0;i<9;i++){
+const x=left+len*(i+1)/10;
+line(x,87,x,99,blue,1,0.45)
+line(x,170,x,213,blue,1,0.45)
+}
+box(left-8,75,8,150,ink,0.8,2)
+box(right,75,8,150,ink,0.8,2)
+line(left,55,right,55,muted,2)
+line(left,49,left,61,muted,2)
+line(right,49,right,61,muted,2)
+mark(320,34,"U",ink)
+arrow(280,150,280+field*0.8,150,gold,5)
+mark(320,114,"ℰ",gold)
+line(left,249,right,249,muted,2)
+line(left,241,left,257,muted,2)
+line(right,241,right,257,muted,2)
+mark(320,273,"l",ink)
+meter("间距",0.01+0.01*t,3,"m",blue)
+meter("电场强度",field,1,"V/m",gold)

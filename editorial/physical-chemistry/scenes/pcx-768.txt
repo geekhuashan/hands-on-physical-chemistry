@@ -1,0 +1,70 @@
+留出百分之一的质量给长链，平均值涨多少？
+长链百万
+长链两百万
+拉长绳段|把上下两段等粗绳看作两类胶链，下方绳段逐渐伸长，所代表的一类始终占总质量百分之一。|w_L=0.01
+再加权|沿右图从左往右看，青线按质量占比求重均，金线再乘一次摩尔质量并除以重均。|M_w=\sum w_iM_i,\quad M_z=\frac{\sum w_iM_i^2}{M_w}
+读出差距|同一横坐标上，金点比青点高出的距离等于质量加权方差除以重均，终点可对照两项读数。|M_z-M_w=\frac{\mathrm{Var}_w(M)}{M_w}
+假设只有两类胶链，示意绳长与摩尔质量成正比，长链到一百万克每摩尔时，右表的金色读数约为十八点二六万克每摩尔。
+胶链绳段
+两种平均
+拉长尾部胶链
+===画面===
+const limit=k===0?10:20, ratio=1+(limit-1)*ease(t,0,0.94);
+const mw=0.99+0.01*ratio, mz=(0.99+0.01*ratio*ratio)/mw;
+const startX=44, unit=11.3, endX=startX+unit*ratio, shortX=startX+unit;
+const x0=378, y0=224, sx=11.5, sy=53, cx=x0+sx*(ratio-1), wy=y0-sy*(mw-1), zy=y0-sy*(mz-1);
+box(0,0,640,300,faint);
+box(23,38,269,220,faint,0.12,19);
+frame(23,38,269,220,muted,1.5,0.55,19);
+box(32,58,251,65,blue,0.1,12);
+box(32,137,251,108,blue,0.1,12);
+line(39,108,275,108,muted,1,0.35);
+line(39,226,275,226,muted,1,0.65);
+dash(shortX,117,shortX,226,faint,1,0.8);
+for(let i=0;i<20;i++){
+const tick=startX+unit*i;
+line(tick,226,tick,226+(i%5===0?8:4),muted,1,0.7);
+}
+line(startX,91,shortX,91,aqua,7,0.45);
+line(startX,89,shortX,89,aqua,4);
+dot(startX,89,3,aqua);
+dot(shortX,89,3,aqua);
+line(startX,184,shortX,184,muted,3,0.5);
+ring(shortX,184,6,muted,1.3,0.65);
+for(let i=0;i<80;i++){
+const a=ratio*i/80, b=ratio*(i+1)/80, ax=startX+unit*a, bx=startX+unit*b;
+const ay=183+1.8*sin(2*pi*a), by=183+1.8*sin(2*pi*b);
+line(ax,ay+2,bx,by+2,gold,7,0.38);
+line(ax,ay,bx,by,gold,4);
+}
+const tipY=183+1.8*sin(2*pi*ratio);
+dot(startX,183,3,gold);
+dot(endX,tipY,4,gold);
+dash(endX,tipY+7,endX,223,gold,1,0.65);
+if(ratio>3){
+arrow(shortX+4,208,endX-2,208,gold,1.7,0.85);
+}
+for(let i=0;i<4;i++){
+const gy=y0-sy*i;
+line(x0,gy,601,gy,faint,1,0.58);
+}
+arrow(x0,237,x0,32,muted,1.7);
+arrow(x0,237,610,237,muted,1.7);
+mark(355,49,"M",ink);
+mark(593,264,"Mʟ",ink);
+for(let i=0;i<76;i++){
+const r1=1+i/4, r2=r1+0.25, a1=0.99+0.01*r1, a2=0.99+0.01*r2;
+const z1=(0.99+0.01*r1*r1)/a1, z2=(0.99+0.01*r2*r2)/a2;
+const p1=x0+sx*(r1-1), p2=x0+sx*(r2-1);
+line(p1,y0-sy*(z1-1),p2,y0-sy*(z2-1),gold,r2<=ratio?3:1.2,r2<=ratio?0.95:0.28);
+line(p1,y0-sy*(a1-1),p2,y0-sy*(a2-1),aqua,r2<=ratio?3:1.2,r2<=ratio?0.95:0.33);
+}
+dash(x0,zy,cx,zy,gold,1,0.46);
+dash(cx,wy,cx,237,muted,1,0.75);
+line(cx,zy,cx,wy,red,2,0.85);
+ring(x0,y0,7,muted,1.3,0.8);
+dot(cx,wy,4.5,aqua);
+ring(cx,zy,6.5,gold,2);
+dot(cx,zy,2.8,gold);
+meter("重均",mw*10,2,"万 g/mol",aqua);
+meter("z均",mz*10,2,"万 g/mol",gold);

@@ -1,0 +1,37 @@
+末端往右挪，绕法少多少？
+拉远链端
+蓝色折线示意同一条链在纸面投影中的几种走法，金格只收指定位置的末端。假设 N 为一千、b 为一纳米，把 L 从二十拉到四十纳米，L² 变成四倍。指数带负号，Ω 与 Ω₀ 的比值便从约零点五五降到零点零九。
+===画面===
+const L = 8 + 32*t
+const N = 1000
+const b = 1
+const ratio = exp(-3*L*L/(2*N*b*b))
+const x = 100 + 11*L
+for(let i=0;i<25;i++){
+const gx = 66 + 22*i
+line(gx,57,gx,233,faint,1)
+}
+for(let i=0;i<9;i++){
+const gy = 57 + 22*i
+line(66,gy,594,gy,faint,1)
+}
+dash(72,145,594,145,muted,1,0.65)
+frame(x-8,137,16,16,gold,2)
+for(let i=0;i<5;i++){
+for(let j=0;j<20;j++){
+const u = j/20
+const v = (j+1)/20
+const a = (i-2)*25
+const y = 145 + a*sin(pi*u) + 14*sin((6+i)*pi*u)*sin(pi*u)
+const z = 145 + a*sin(pi*v) + 14*sin((6+i)*pi*v)*sin(pi*v)
+line(100+(x-100)*u,y,100+(x-100)*v,z,blue,2,0.42+0.45*ratio)
+}
+}
+dot(100,145,6,ink)
+dot(x,145,4,gold)
+line(100,237,100,253,muted,1)
+line(x,237,x,253,muted,1)
+line(100,245,x,245,ink,1.5)
+mark((100+x)/2,270,"L",ink)
+meter("端距",L,1,"nm",blue)
+meter("构象数比",ratio,2,"1",gold)

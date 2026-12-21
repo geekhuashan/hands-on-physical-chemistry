@@ -1,0 +1,42 @@
+条切细了，红角去哪了？
+把窄条切细
+每个蓝条用靠中央一侧的权重作高度，再乘条宽，顶上就多算了红角。示意只画钟形中间一段，中央条宽减到一半时，红角也变矮。让每条无限窄，并把两翼都算上，累加的面积就是 I。
+===画面===
+const sigma=sqrt(4.65e-26*1.380649e-23*300)
+const n=3+floor(9*t)
+const w=3/n
+const dx=84*w
+const mid=320
+const base=243
+const h=163
+dash(68,80,572,80,faint,2)
+dash(mid,80,mid,243,faint,2)
+arrow(54,243,590,243,muted,2)
+arrow(mid,243,mid,47,muted,2)
+for(let i=0;i<24;i++){
+const j=i-n
+const a=j*w
+const b=a+w
+if(i<2*n){
+const top=exp(-min(abs(a),abs(b))*min(abs(a),abs(b))/2)
+const low=exp(-max(abs(a),abs(b))*max(abs(a),abs(b))/2)
+const x=mid+84*a
+box(x,base-h*low,dx,h*low,blue,0.18)
+for(let s=0;s<12;s++){
+const p=a+w*(s+0.5)/12
+const hh=exp(-p*p/2)
+box(x+s*dx/12,base-h*top,dx/12,h*(top-hh),red,0.54)
+}
+frame(x,base-h*top,dx,h*top,blue,1,0.62)
+}
+}
+for(let i=0;i<96;i++){
+const a=-3+i/16
+const b=a+1/16
+line(mid+84*a,base-h*exp(-a*a/2),mid+84*b,base-h*exp(-b*b/2),ink,2)
+}
+mark(606,244,"pₓ",muted)
+mark(321,31,"w",muted)
+mark(319,266,"0",muted)
+meter("每条宽度",w*sigma/1e-23,2,"10⁻²³ kg·m/s",blue)
+meter("中央条高差",1-exp(-w*w/2),3,"1",red)

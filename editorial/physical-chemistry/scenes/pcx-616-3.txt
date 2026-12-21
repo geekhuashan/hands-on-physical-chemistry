@@ -1,0 +1,35 @@
+一片片打折，为何要连乘？
+增加切片数
+每片都从蓝光剩下的功率里取走同样的比例，所以下一片要在上一片的余光上再乘一次1−αl/n。两片时，1毫瓦连乘两次0.5，剩0.25毫瓦。总长l固定，切到20片时，余光约0.36毫瓦，已接近指数式的0.37毫瓦。
+===画面===
+const count = floor(2+18*t)
+const alpha = 50
+const length = 0.02
+const input = 1
+const fraction = 1-alpha*length/count
+const transmitted = input*pow(fraction,count)
+const left = 111
+const span = 420
+const width = span/count
+const center = 145
+const half = 34
+box(left,77,span,136,gold,0.11,4)
+box(46,center-half,left-46,2*half,blue,0.52,2)
+for(let i=0;i<20;i++){
+if(i<count){
+const front = left+i*width
+const remaining = input*pow(fraction,i)
+box(front,center-half*remaining,width,2*half*remaining,blue,0.52)
+line(front,78,front,212,gold,1.5,0.84)
+}
+}
+frame(left,77,span,136,muted,2,0.8,4)
+box(left+span,center-half*transmitted,63,2*half*transmitted,blue,0.52,2)
+mark(73,94,"P₀",ink)
+mark(568,109,"Pₜ",ink)
+line(left,243,left+span,243,muted,2)
+line(left,235,left,251,muted,2)
+line(left+span,235,left+span,251,muted,2)
+mark(left+span/2,268,"l",ink)
+meter("切片数",count,0,"片",gold)
+meter("逐片估算",transmitted,2,"mW",blue)

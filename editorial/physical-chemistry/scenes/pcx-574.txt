@@ -1,0 +1,77 @@
+新生自由基增至四倍，接力会更长吗？
+引发通量2纳摩尔每升每秒
+引发通量8纳摩尔每升每秒
+夹子交接|看红夹子沿青绿箭头滑到下一张纸片，传播每发生一次，夹子总数仍然相同。|X+A\to X'+P
+成对离场|看下排两枚红夹子相遇后一起淡出，稳态下每秒撤走的夹子数等于新来的夹子数。|R_i=2k_tc_X^2
+平摊轮数|传播通量除以引发通量就是平均轮数，沿右图追踪金点，引发越快，每枚分到的轮数越少。|\ell=\frac{R_p}{R_i}=\frac{k_pc_A}{\sqrt{2k_tR_i}}
+夹子是示意，假设体系混匀、温度和反应物浓度固定且只发生双体终止，引发通量为每升每秒两纳摩尔时稳态链长为一百次。
+灶火与夹子
+引发与链长
+调高引发通量
+===画面===
+const u=ease(t,0,0.92), endRate=k===0?2:8, rate=lerp(2,endRate,u), cx=sqrt(rate*0.000000001/(2*1000000000)), rp=200*cx, ell=rp/(rate*0.000000001);
+const heat=sqrt(rate/8), move=ease(t,0.07,0.84), hand=lerp(72,242,move), meet=ease(t,0.29,0.72), gone=ease(t,0.69,0.9), born=ease(t,0.76,0.96);
+oval(157,96,119,15,faint,0.55);
+box(42,78,230,20,muted,0.42,8);
+frame(42,78,230,20,muted,1.5,0.9,8);
+oval(130,79,68,14,muted,0.85);
+oval(130,76,61,11,faint,1);
+oval(130,74,49,8,blue,0.25);
+for(let i=0;i<13;i++){
+const angle=2*pi*i/13, fx=130+54*cos(angle), fy=75+10*sin(angle), fh=8+9*heat+2*sin(19*t+i);
+oval(fx,fy-fh*0.4,4,fh*0.55,blue,0.85);
+oval(fx,fy-fh*0.25,1.8,fh*0.31,aqua,0.93);
+}
+ring(242,87,7,ink,1.4,0.7);
+line(242,87,246,83,ink,1.4,0.7);
+line(78,40,182,40,ink,2,0.84);
+line(182,40,217,29,muted,5,0.9);
+arc(130,39,42,0.12,pi-0.12,muted,2,0.9);
+line(110,111,110,126,muted,1,0.5);
+line(204,111,204,126,muted,1,0.5);
+box(29,129,256,139,faint,0.27,12);
+frame(29,129,256,139,muted,1.6,0.83,12);
+line(42,198,272,198,faint,1,0.75);
+arrow(90,151,139,151,aqua,1.6,0.78);
+arrow(175,151,224,151,aqua,1.6,0.78);
+for(let i=0;i<3;i++){
+const card=72+85*i;
+box(card-19,156,38,29,blue,0.19,4);
+frame(card-19,156,38,29,muted,1,0.72,4);
+line(card-10,175,card+10,175,muted,1,0.44);
+}
+line(72,147,hand,147,aqua,2,0.75);
+arc(72,147,5,0,2*pi,red,1.3,0.53);
+frame(hand-5,141,10,15,red,2.2,1,4);
+const pa=lerp(88,157,meet), pb=lerp(226,157,meet);
+arrow(96,249,142,249,muted,1.4,0.72);
+arrow(218,249,172,249,muted,1.4,0.72);
+box(pa-9,221,18,20,blue,0.26,3);
+box(pb-9,221,18,20,blue,0.26,3);
+frame(pa-4,215,8,13,red,2,1-gone,3);
+frame(pb-4,215,8,13,red,2,1-gone,3);
+frame(68,220,8,13,red,2,born,3);
+frame(238,220,8,13,red,2,born,3);
+const ax=382, ay=246, sx=52, sy=0.94, px=ax+sx*rate/2, py=ay-sy*ell;
+for(let i=1;i<5;i++){
+line(ax+sx*i,45,ax+sx*i,ay,faint,1,0.47);
+line(ax,ay-47*i,598,ay-47*i,faint,1,0.47);
+}
+arrow(ax,ay,609,ay,muted,1.7,0.92);
+arrow(ax,ay,ax,38,muted,1.7,0.92);
+mark(602,269,"Rᵢ",ink);
+mark(361,41,"ℓ",ink);
+for(let i=0;i<48;i++){
+const a=0.25+3.75*i/48, b=0.25+3.75*(i+1)/48;
+line(ax+sx*a,ay-sy*100/sqrt(a),ax+sx*b,ay-sy*100/sqrt(b),blue,1.7,0.49);
+const c=lerp(1,rate/2,i/48), d=lerp(1,rate/2,(i+1)/48);
+line(ax+sx*c,ay-sy*100/sqrt(c),ax+sx*d,ay-sy*100/sqrt(d),aqua,2.4,0.95);
+}
+dash(px,py,px,ay,gold,1,0.62);
+dash(ax,py,px,py,gold,1,0.62);
+ring(ax+sx,ay-sy*100,4,ink,1.3,0.75);
+ring(ax+sx,ay-sy*100,5,violet,1.5,0.86);
+ring(ax+sx*4,ay-sy*50,5,violet,1.5,0.86);
+dot(px,py,4,gold);
+meter("引发通量",rate,2,"nM/s",blue);
+meter("平均链长",ell,1,"次",gold);

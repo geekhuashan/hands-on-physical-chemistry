@@ -1,0 +1,36 @@
+两点靠拢后能读出什么？
+缩小两点温差
+纵轴 ε 是总振动能量除以分子数和玻尔兹曼常数。横向虚线表示温差，竖向红线表示 ε 的差。右点靠近左点时，金色割线逼近三百七十三开尔文处的切线，斜率趋近归一化的定容振动热容。
+===画面===
+const theta=5280
+const T=373
+const dT=lerp(75,1,t)
+const u0=theta/(exp(theta/T)-1)
+const u1=theta/(exp(theta/(T+dT))-1)
+const slope=(u1-u0)/dT
+const x0=82+(T-350)*4.4
+const x1=x0+dT*4.4
+const y0=250-u0*3000
+const y1=250-u1*3000
+const gx0=x0-28
+const gx1=max(x1+18,x0+123)
+const gy0=y0+slope*3000*(x0-gx0)/4.4
+const gy1=y0-slope*3000*(gx1-x0)/4.4
+arrow(82,250,589,250,muted,2)
+arrow(82,250,82,28,muted,2)
+mark(51,42,"ε",ink)
+mark(605,250,"T",ink)
+dash(x0,y0,x0,250,muted,1)
+dash(x1,y1,x1,250,muted,1)
+for(let i=0;i<100;i++){
+const a=350+i*1.08
+const b=a+1.08
+line(82+(a-350)*4.4,250-3000*theta/(exp(theta/a)-1),82+(b-350)*4.4,250-3000*theta/(exp(theta/b)-1),blue,3)
+}
+dash(x0,y0,x1,y0,muted,2)
+line(x1,y0,x1,y1,red,3)
+line(gx0,gy0,gx1,gy1,gold,2)
+ring(x0,y0,min(5,2*dT),blue,2)
+dot(x1,y1,min(3,1.25*dT),gold)
+meter("两点温差",dT,1,"K",blue)
+meter("归一斜率",slope,5,"1",gold)

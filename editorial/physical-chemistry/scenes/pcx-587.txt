@@ -1,0 +1,70 @@
+同一条擦边路线提速后能过关吗？
+偏量 0.30 nm
+偏量 0 nm
+对准来路|沿蓝色虚线看向目标珠，青色垂线量出偏量，白色球心连线给出接触角。|\sin\theta=b/d
+沿线分能|看目标珠前方的箭头，方向沿球心连线，把速率投影的比例平方就得到沿线能量占比。|\varepsilon_n/\varepsilon=1-(b/d)^2
+圈出截面|右图青圆从中心向外扩张，圆内路线都达到阈能，拿临界偏量作半径就能算面积。|\sigma_r=\pi b_{\max}^2
+示意采用光滑硬球，假设碰撞直径为0.40纳米，速率翻倍时擦边路线的沿线能量达到阈能的1.75倍。
+玻璃珠俯视
+迎面看截面
+提高入射速率
+===画面===
+const u=ease(t,0,0.93), speed=1+u, energy=speed*speed
+const diameter=0.40, offset=k===0?0.30:0, ratio=offset/diameter
+const normal=sqrt(1-ratio*ratio), along=energy*normal*normal
+const fraction=max(0,1-1/energy), limit=sqrt(fraction), area=pi*diameter*diameter*fraction
+const tx=207, ty=123, r=36, bx=tx-2*r*normal, by=ty+2*r*ratio
+const c=along>=1?aqua:red, cx=484, cy=150, outer=100, inner=outer*limit, pointY=cy+outer*ratio
+const vector=21*speed, projection=vector*normal
+box(20,18,274,264,faint,0.12,16)
+box(348,18,272,264,faint,0.12,16)
+frame(20,18,274,264,faint,1,0.75,16)
+frame(348,18,272,264,faint,1,0.75,16)
+for(let i=0;i<10;i++){
+const gx=38+25*i
+line(gx,37,gx,263,faint,1,0.26)
+}
+for(let i=0;i<9;i++){
+const gy=46+26*i
+line(32,gy,282,gy,faint,1,0.26)
+}
+dash(37,by,tx+18,by,blue,1.5,0.85)
+line(42,by-11,61+15*u,by-11,blue,2,0.85)
+arrow(61+15*u,by-11,75+20*u,by-11,blue,2,0.95)
+ring(tx,ty,r+6,muted,1,0.45)
+dot(tx,ty,r,blue,0.24)
+ring(tx,ty,r,blue,2,0.95)
+dot(bx,by,r,blue,0.33)
+ring(bx,by,r,blue,2,1)
+oval(tx-12,ty-14,11,5,ink,0.20)
+oval(bx-12,by-14,11,5,ink,0.26)
+line(bx,by,tx,ty,ink,1.5,0.85)
+if(k===0){
+line(tx,ty,tx,by,aqua,2,0.95)
+line(tx-8,by,tx-8,by-8,aqua,1,0.8)
+line(tx-8,by-8,tx,by-8,aqua,1,0.8)
+arc(bx,by,22,2*pi-asin(ratio),2*pi,gold,2,1)
+}
+dot(bx,by,3.2,ink)
+dot(tx,ty,3.2,ink)
+dot((bx+tx)/2,(by+ty)/2,4,gold)
+arrow(tx+normal*12,ty-ratio*12,tx+normal*(12+projection),ty-ratio*(12+projection),gold,3,1)
+dot(cx,cy,outer,blue,0.12)
+dot(cx,cy,inner,aqua,0.27)
+dash(cx-110,cy,cx+110,cy,muted,1,0.50)
+dash(cx,cy-110,cx,cy+110,muted,1,0.50)
+ring(cx,cy,outer,blue,2,0.9)
+if(inner>0){
+ring(cx,cy,inner,aqua,2,1)
+line(cx,cy,cx+inner*cos(pi/5),cy-inner*sin(pi/5),aqua,2,0.9)
+dot(cx+inner*cos(pi/5),cy-inner*sin(pi/5),3.5,aqua)
+}
+dot(cx,cy,3,aqua)
+if(k===0){
+line(cx,cy,cx,pointY,gold,2,0.92)
+line(cx-6,pointY,cx+6,pointY,gold,1,0.8)
+}
+ring(cx,pointY,9,c,1.5,0.85)
+dot(cx,pointY,4.5,gold)
+meter("沿线能量",along,2,"ε₀",blue)
+meter("反应截面",area,3,"nm²",blue)

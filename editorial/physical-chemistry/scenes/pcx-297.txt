@@ -1,0 +1,76 @@
+抽走多少中间体，第一步才肯向前？
+原设定
+C势低5kJ/mol
+共用通道|看两室中央的青色通道，两步共用同一份中间体，等量向前时它在净反应账上抵消。|A+C\rightleftharpoons D
+一升一降|向右拖动让中间体的化学势下降，蓝线随之下移，紫线上移，两步的自由能变化相加保持不变。|\Delta_r G_{\rm net}=\Delta_r G_1+\Delta_r G_2
+同过零线|看两个亮点能否同时落在零线下方，第一步要降幅超过五，第二步则要求降幅小于它起初的驱动力。|\Delta_r G_1<0,\ \Delta_r G_2<0
+恒温恒压下示意调低共享中间体的化学势，各档其余化学势固定，原设定降到每摩尔六千焦时两步分别为负一和负三。
+双室反应器
+两步自由能
+调低中间体势
+===画面===
+const drop=6*t, g1=5-drop, g2=-9+5*k+drop;
+const px=384+35*drop, y1=112-13*g1, y2=112-13*g2;
+const b=exp(-drop/2.48);
+box(341,18,275,254,faint,0.14,14);
+box(k===0 ? 559 : 524,40,35,195,k===0 ? aqua : red,0.14,4);
+for(let i=0;i<4;i++){
+const gy=60+52*i;
+line(384,gy,594,gy,faint,1,0.65);
+}
+arrow(377,112,602,112,muted,1.5);
+arrow(384,240,384,33,muted,1.5);
+mark(361,40,"ΔG",ink);
+mark(602,254,"δ",ink);
+dash(559,94,559,240,blue,1,0.62);
+if(k===1){
+dash(524,94,524,240,violet,1,0.7);
+}
+line(384,47,594,125,blue,2,0.4);
+line(384,229-65*k,594,151-65*k,violet,2,0.4);
+line(384,47,px,y1,blue,3.5);
+line(384,229-65*k,px,y2,violet,3.5);
+ring(384,47,5,blue,2);
+ring(384,229-65*k,5,violet,2);
+dash(px,min(112,min(y1,y2)),px,max(112,max(y1,y2)),gold,1.5,0.65);
+dot(px,112,3,gold);
+ring(px,y1,7,blue,2);
+ring(px,y2,7,violet,2);
+dot(px,y1,3.5,gold);
+dot(px,y2,3.5,gold);
+box(129,129,58,34,muted,0.65,6);
+box(132,133,52,26,aqua,0.17+0.36*b,4);
+box(26,77,113,143,blue,0.17,16);
+box(177,77,113,143,violet,0.17,16);
+frame(26,77,113,143,muted,2,1,16);
+frame(177,77,113,143,muted,2,1,16);
+line(139,129,177,129,ink,1.5,0.8);
+line(139,163,177,163,ink,1.5,0.8);
+box(135,132,8,28,aqua,0.35,2);
+box(173,132,8,28,aqua,0.35,2);
+oval(85,175,52,36,blue,0.13);
+oval(231,175,52,36,violet,0.13);
+mark(58,103,"A",ink);
+mark(158,103,"B",aqua);
+mark(258,103,"D",ink);
+for(let i=0;i<6;i++){
+const row=floor(i/2), col=i-2*row;
+dot(50+17*col+4*row,158+17*row,4,blue,0.82);
+dot(246+17*col-4*row,158+17*row,4,violet,0.82);
+}
+for(let i=0;i<5;i++){
+const bx=118+20*i+3*sin(10*t+i);
+dot(bx,146+4*cos(i*2+8*t),4,aqua,0.16+0.84*b);
+}
+line(143,110,121,133,aqua,1,0.55);
+line(173,110,195,133,aqua,1,0.55);
+line(77,146,111,146,blue,1,0.4);
+line(205,146,239,146,violet,1,0.4);
+if(abs(g1)>0.02){
+arrow(g1<0 ? 77 : 111,146,g1<0 ? 111 : 77,146,blue,2,clip(abs(g1)/2));
+}
+if(abs(g2)>0.02){
+arrow(g2<0 ? 205 : 239,146,g2<0 ? 239 : 205,146,violet,2,clip(abs(g2)/2));
+}
+meter("势降幅",drop,2,"kJ/mol",aqua);
+meter("首步变",g1,2,"kJ/mol",blue);

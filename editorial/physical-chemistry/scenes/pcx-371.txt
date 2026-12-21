@@ -1,0 +1,72 @@
+同一杯盐水，调快换向会读出什么？
+频率100Hz
+频率1000Hz
+探头入水|看杯中两片电极旁的青紫粒子往返移动，拖动探头图，调高换向频率，同向搬运电荷的时间随之缩短。|\omega=2\pi f
+界面分压|看右侧蓝色横边保持不动，金色竖边随频率升高缩短，界面充电造成的阻抗贡献随之减小。|X_C=\frac{1}{2\pi fC}
+合成读数|沿青色斜边看总阻抗读数，横竖两边平方相加再开方，终点可比较两种频率的测量偏差。|\lvert Z\rvert=\sqrt{R^2+X_C^2}
+假设溶液电阻1000欧、等效界面电容1微法，100赫兹时约1880欧，粒子与界面厚度放大示意，往返运动刻意放慢。
+盐水中的探头
+阻抗三角形
+逐渐调快换向
+===画面===
+const u=ease(t,0,0.9), f=80*pow((k===0?100:1000)/80,u);
+const xc=1000000/(2*pi*f), z=sqrt(1000000+xc*xc);
+const phase=12*pi*u, q=1/sqrt(1+pow(2*pi*f*0.001,2)), shift=17*q*sin(phase);
+const ox=414, oy=66, ex=494, ey=oy+0.08*xc;
+box(0,0,640,300,faint);
+box(47,108,222,153,blue,0.10,12);
+box(51,133,214,124,blue,0.16,8);
+line(45,103,45,252,muted,3);
+arc(60,252,15,pi/2,pi,muted,3);
+line(60,267,255,267,muted,3);
+arc(255,252,15,0,pi/2,muted,3);
+line(270,252,270,103,muted,3);
+line(50,133,265,133,aqua,2,0.7);
+oval(158,133,107,5,aqua,0.15);
+box(105,29,106,57,muted,1,13);
+box(113,36,90,37,faint,1,8);
+line(128,46,188,46,aqua,3,0.7);
+line(128,57,170,57,aqua,3,0.4);
+box(119,80,15,145,ink,0.9,4);
+box(182,80,15,145,ink,0.9,4);
+box(134,140,7,82,violet,0.12+0.5*q*abs(sin(phase)),3);
+box(175,140,7,82,aqua,0.12+0.5*q*abs(sin(phase)),3);
+line(126,86,126,116,muted,2);
+line(189,86,189,116,muted,2);
+for(let i=0;i<6;i++){
+const yy=149+i*13, dx=shift*(i%2===0?1:0.8);
+dot(151+dx,yy,4,aqua,0.95);
+line(148+dx,yy,154+dx,yy,ink,1);
+line(151+dx,yy-3,151+dx,yy+3,ink,1);
+dot(166-dx,yy+5,4,violet,0.95);
+line(163-dx,yy+5,169-dx,yy+5,ink,1);
+}
+arrow(147,238,147+23*sin(phase),238,aqua,2,0.85);
+arrow(169,248,169-23*sin(phase),248,violet,2,0.85);
+for(let i=0;i<5;i++){
+line(53,155+i*20,60,155+i*20,muted,1,0.6);
+}
+line(385,66,590,66,muted,2);
+arrow(414,43,414,257,muted,2);
+mark(594,66,"Re",muted);
+mark(391,255,"−Im",muted);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40;
+const fa=80*pow((k===0?100:1000)/80,a), fb=80*pow((k===0?100:1000)/80,b);
+const ya=66+80000/(2*pi*fa), yb=66+80000/(2*pi*fb);
+line(ex,ya,ex,yb,faint,3,0.8);
+if(b<=u){
+line(ex,ya,ex,yb,gold,3,0.85);
+}
+}
+dash(ox,ey,ex,ey,muted,1,0.5);
+arrow(ox,oy,ex,oy,blue,4);
+arrow(ex,oy,ex,ey,gold,4);
+arrow(ox,oy,ex,ey,aqua,4);
+frame(ex-9,oy,9,9,muted,1,0.8);
+ring(ex,66+80000/(2*pi*80),5,muted,2,0.7);
+dot(ex,ey,5,gold);
+mark(455,44,"R",blue);
+mark(519,(oy+ey)/2,"Xc",gold);
+meter("频率",f,0,"Hz",gold);
+meter("总阻抗",z,0,"Ω",aqua);

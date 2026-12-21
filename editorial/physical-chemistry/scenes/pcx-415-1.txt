@@ -1,0 +1,33 @@
+多走几格，压降怎么加起来？
+向右移动滑片
+灰色电阻线每一小段都相同，金色滑片向右走，青色括线就把经过的小段收进来。这里每米压降恒为2.00伏，长度l从0.25米增至0.75米，压降U便从0.50伏增至1.50伏，这就是gl。
+===画面===
+const l=0.25+0.50*t;
+const U=2*l;
+const x=70+500*l;
+line(70,145,570,145,faint,10);
+for(let i=0;i<50;i++){
+const a=70+10*i;
+line(a,145,a+2.5,134,muted,2);
+line(a+2.5,134,a+7.5,156,muted,2);
+line(a+7.5,156,a+10,145,muted,2);
+}
+for(let i=0;i<11;i++){
+const a=70+50*i;
+line(a,178,a,187,muted,1);
+}
+line(70,187,570,187,muted,1);
+dot(70,145,5,ink);
+line(x,79,x,128,gold,5);
+arrow(x,109,x,139,gold,4);
+ring(x,145,8,gold,3);
+line(70,209,x,209,aqua,3);
+line(70,201,70,217,aqua,2);
+line(x,201,x,217,aqua,2);
+mark((70+x)/2,238,"l",aqua);
+arrow(78,99,x-9,99,blue,3);
+mark((70+x)/2,68,"U",blue);
+mark(70,113,"0",ink);
+dash(x,158,x,197,gold,1);
+meter("长度",l,2,"m",aqua);
+meter("压降",U,2,"V",blue);

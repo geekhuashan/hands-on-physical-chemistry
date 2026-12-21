@@ -1,0 +1,35 @@
+怎样挪粒子才守住能量？
+成对转移
+示意中三层能量等间距，金色粒子成对从中层移出，一颗去低层，一颗去高层。转移两对后，中层少四颗，上下各多两颗。动画按转移比例显示平均占据，Σnᵢ 和 Σnᵢεᵢ 都守恒。
+===画面===
+const e=1e-30
+const moved=2*t
+const middle=6-2*moved
+arrow(66,258,66,40,muted,2)
+mark(42,43,"ε",muted)
+dash(66,75,128,75,muted,1)
+dash(66,150,128,150,muted,1)
+dash(66,225,128,225,muted,1)
+arc(310,40,34,0,pi,blue,2)
+arc(310,115,34,0,pi,blue,2)
+arc(310,190,34,0,pi,blue,2)
+line(130,75,276,75,blue,2)
+line(344,75,570,75,blue,2)
+line(130,150,276,150,blue,2)
+line(344,150,570,150,blue,2)
+line(130,225,276,225,blue,2)
+line(344,225,570,225,blue,2)
+arrow(361,125,432,78,aqua,2)
+arrow(361,160,432,208,aqua,2)
+for(let i=0;i<2;i++){
+const f=clip(moved-i)
+const x=453+36*i
+dot(179+36*i,136,9,blue)
+dot(241-36*i,136,9,gold,1-f)
+dot(373+36*i,136,9,gold,1-f)
+dot(x,61,9,gold,f)
+dot(x,211,9,gold,f)
+}
+mark(592,145,"nᵢ",ink)
+meter("中层占据",middle,1,"个",blue)
+meter("总能量",6*e/1e-30,0,"10⁻³⁰ J",gold)

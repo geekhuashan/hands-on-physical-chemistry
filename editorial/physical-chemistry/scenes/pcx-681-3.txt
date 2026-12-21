@@ -1,0 +1,35 @@
+面积减半，金点会抬多高？
+减小换壁面积
+横轴的蓝色虚线标出A，纵轴的红色虚线标出ΔG。金点从0.020移到0.010平方米时，每平方米仍少0.020焦耳，所以能量变化从负400变成负200微焦。金点到零线的竖直距离也减半。
+===画面===
+const area=0.020-0.010*t
+const delta=(0.025-0.045)*area
+const left=107
+const zero=69
+const scaleX=21600
+const scaleY=425000
+const x=left+scaleX*area
+const y=zero-scaleY*delta
+const midX=left+scaleX*0.010
+const midY=zero-scaleY*(0.025-0.045)*0.010
+const endX=left+scaleX*0.020
+const endY=zero-scaleY*(0.025-0.045)*0.020
+dash(left,midY,endX,midY,faint,1.5)
+dash(left,endY,endX,endY,faint,1.5)
+dash(midX,zero,midX,midY,faint,1.5)
+dash(endX,zero,endX,endY,faint,1.5)
+arrow(84,zero,586,zero,muted,2)
+arrow(left,260,left,33,muted,2)
+mark(604,69,"A",ink)
+mark(64,37,"ΔG",ink)
+mark(84,46,"0",muted)
+line(left,zero,endX,endY,blue,2.5)
+ring(midX,midY,5,blue,1.5)
+ring(endX,endY,5,blue,1.5)
+dash(x,zero,x,y,blue,2)
+dash(left,y,x,y,red,2)
+arrow(x+17,zero+5,x+17,y,red,2)
+dot(x,y,7,gold)
+ring(x,y,7,ink,1.5)
+meter("换壁面积",area,3,"m²",blue)
+meter("能量变化",delta*1000000,0,"μJ",red)

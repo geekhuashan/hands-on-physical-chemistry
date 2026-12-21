@@ -1,0 +1,35 @@
+半径翻倍，薄壳为何约大四倍？
+增大壳半径
+金色薄壳的厚度dv始终是8米每秒，虚线圈保留了起点。把半径v从160拖到320米每秒，蓝色球面的面积就变成四倍。薄壳可看成给整个球面铺一层同样厚的材料，所以用4πv²乘dv，壳体积也约变成四倍。
+===画面===
+const v=160+160*t
+const dv=8
+const cx=306
+const cy=150
+const scale=0.34
+const r=scale*v
+const outer=scale*(v+dv)
+const initial=scale*160
+const volume=4*pi*v*v*dv
+oval(cx,cy,outer,outer,gold,0.72)
+oval(cx,cy,r,r,aqua,0.94)
+oval(cx,cy,r,r,blue,0.16)
+ring(cx,cy,r,blue,1.4)
+ring(cx,cy,outer,gold,1.6)
+dash(cx-r,cy,cx+r,cy,blue,1,0.45)
+for(let i=0;i<32;i++){
+const p=i*pi/16
+const q=(i+1)*pi/16
+line(cx+r*cos(p),cy+0.32*r*sin(p),cx+r*cos(q),cy+0.32*r*sin(q),blue,1.3,0.7)
+line(cx+0.42*r*cos(p),cy+r*sin(p),cx+0.42*r*cos(q),cy+r*sin(q),blue,1,0.48)
+line(cx+initial*cos(p),cy+initial*sin(p),cx+initial*cos(q),cy+initial*sin(q),ink,1,i%2==0?0.46:0)
+}
+dot(cx,cy,3,ink)
+arrow(cx,cy,cx-0.8*r,cy+0.6*r,ink,2)
+mark(cx-0.4*r-12,cy+0.3*r+22,"v",ink)
+line(cx+r,cy-5,cx+r,cy-34,blue,1)
+line(cx+outer,cy-5,cx+outer+28,cy-15,gold,1.5)
+line(cx+outer+28,cy-15,cx+outer+49,cy-15,gold,1.5)
+mark(cx+outer+70,cy-15,"dv",ink)
+meter("内半径",v,0,"m/s",blue)
+meter("薄壳体积",volume/1e6,2,"10⁶ (m/s)³",gold)

@@ -1,0 +1,27 @@
+同一股电流为何还要多耗氢？
+接入第二片
+青色椭圆代表氢分子，蓝点示意各片氢电极释放的电子。每摩尔氢对应2F库仑电荷。串联时每片电流仍为2.00安培，接入第二片后，两片各自耗氢，全堆耗氢流率从10.36升至20.73微摩尔每秒。
+===画面===
+const N = t < 0.5 ? 1 : 2
+const a = N == 2 ? 1 : 0.22
+const p = 4*t-floor(4*t)
+mark(114,66,"e⁻",blue)
+line(72,244,490,244,aqua,7)
+arrow(115,244,161,244,aqua,3)
+mark(72,211,"H₂",aqua)
+for(let i=0;i<2;i++){
+const x = 220+270*i
+const active = i == 0 || N == 2 ? 1 : a
+frame(x-66,119,132,75,ink,2,active,8)
+box(x-56,155,112,12,gold,active,3)
+line(x,194,x,244,aqua,5,active)
+line(x,119,x,66,blue,3,active)
+if (i == 0 || N == 2) {
+oval(x,230-57*p,10,6,aqua)
+dot(x,109-28*p,4,blue)
+dot(x,99-28*p,4,blue)
+}
+}
+mark(114,162,"2F",gold)
+meter("串联电流",2,2,"A",blue)
+meter("耗氢流率",N*2/(2*96485)*1000000,2,"µmol/s",aqua)

@@ -1,0 +1,38 @@
+三角形里的二分之一哪来的？
+把路程切细
+示意中，手的拉力随位移x直线增加。每道窄条都按右端的拉力算功，切得越细，红角多算的功就越少。蓝三角的底是x，高是kx，刚好占同底同高长方形的一半，所以V＝kx²／2。
+===画面===
+const n=2+floor(10*t)
+const left=94
+const base=248
+const span=448
+const rise=188
+const dx=span/n
+dash(left,base-rise,left+span,base-rise,faint,1)
+dash(left+span,base-rise,left+span,base,muted,1)
+for(let j=0;j<12;j++){
+if(j<n){
+const x0=left+j*dx
+const h=rise*(j+1)/n
+box(x0,base-h,dx, h,red,0.30)
+}
+}
+for(let j=0;j<96;j++){
+const x0=left+span*j/96
+const h=rise*j/96
+box(x0,base-h,span/96+0.2,h,blue)
+}
+for(let j=0;j<12;j++){
+if(j<n){
+line(left+j*dx,base,left+j*dx,base-rise*(j+1)/n,muted,1,0.65)
+}
+}
+line(left,base,left+span,base-rise,ink,2)
+arrow(70,base,581,base,muted,2)
+arrow(left,base+10,left,34,muted,2)
+mark(600,248,"x",ink)
+mark(61,36,"−F",ink)
+mark(542,274,"x",ink)
+mark(571,60,"kx",ink)
+meter("切分条数",n,0,"条",blue)
+meter("多算的功",100/n,1,"%",red)

@@ -1,0 +1,34 @@
+框缩了，怎么还装着七成？
+随峰收窄窗口
+青色和蓝色各占窗口内的一半面积。σ从2纳米缩到1纳米，两道边界也从±2移到±1纳米，换成u刻度后仍是±1。每片随窗口变窄而等比长高，左右两块加起来仍约占68.27%。
+===画面===
+const s=lerp(2,1,t)
+const p=1/(s*sqrt(2*pi))
+const l=320-38*s
+const r=320+38*s
+line(48,237,592,237,muted)
+line(320,243,320,52,muted)
+dash(320,237-420*p,555,237-420*p,muted,1)
+for(let i=0;i<80;i++){
+const u=-1+2*i/80
+const v=u+2/80
+const m=(u+v)/2
+const h=420*p*exp(-m*m/2)
+box(320+38*s*u,237-h,38*s*(v-u),h,i<40?aqua:blue,0.48)
+}
+for(let i=0;i<80;i++){
+const a=-3.5+7*i/80
+const b=a+7/80
+line(320+38*s*a,237-420*p*exp(-a*a/2),320+38*s*b,237-420*p*exp(-b*b/2),ink,2)
+}
+const edge=237-420*p*exp(-0.5)
+dash(l,edge-12,l,250,gold,2)
+dash(r,edge-12,r,250,gold,2)
+dot(l,edge,4,gold)
+dot(r,edge,4,gold)
+mark(l,271,"−σ",ink)
+mark(r,271,"σ",ink)
+mark(320,35,"ρ",ink)
+mark(607,237,"x",ink)
+meter("窗口宽",2*s,2,"nm",blue)
+meter("框内概率",68.268949,2,"%",blue)

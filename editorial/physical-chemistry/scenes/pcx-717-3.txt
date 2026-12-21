@@ -1,0 +1,31 @@
+负号让哪一截变短？
+推进开机时间
+固定外框的宽度代表θₑ，蓝色是已经占到的θ，右边琥珀色那截就是差距g。每过20秒，剩下的宽度变成原来的约37％，因为−rt又减了1。第一段从80％缩到约29％，下一段只缩到约11％。
+===画面===
+const s=60*t
+const g=0.8*exp(-0.05*s)
+const c=0.8-g
+const x=73
+const w=480
+const filled=w*c/0.8
+const edge=x+filled
+box(x,104,w,92,gold,0.22,4)
+if(filled>0){
+box(x,104,filled,92,blue,0.65,3)
+}
+for(let i=0;i<16;i++){
+const gx=x+30*i
+line(gx,108,gx,192,ink,1,0.14)
+}
+frame(x,104,w,92,ink,2,0.8,4)
+line(edge,104,edge,196,ink,2)
+line(edge,93,edge,81,gold,2)
+line(edge,87,x+w,87,gold,2)
+line(x+w,93,x+w,81,gold,2)
+mark((edge+x+w)/2,58,"g",ink)
+line(x,218,x+w,218,muted,2)
+line(x,211,x,225,muted,2)
+line(x+w,211,x+w,225,muted,2)
+mark(313,248,"θₑ",ink)
+meter("剩余差距",100*g,1,"%",gold)
+meter("开机时间",s,1,"s",blue)

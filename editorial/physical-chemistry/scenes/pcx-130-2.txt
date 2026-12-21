@@ -1,0 +1,34 @@
+每帕降几度，为什么只看附近？
+缩短压降
+示意取整团空气的 Cₚ 为1000焦耳每开尔文。拖动时，左侧蓝点靠近固定金点，紫线的斜率是温差除以压差。压降从10000帕缩到500帕，紫线就更贴近金色切线。切线斜率等于 V/Cₚ，向左读就是降压也降温。
+===画面===
+const ratio=0.287
+const pref=95000
+const fixedTemp=293.15*pow(pref/100000,ratio)
+const dp=-10000+9500*t
+const p=pref+dp
+const temp=293.15*pow(p/100000,ratio)
+const slope=ratio*fixedTemp/pref
+const x=76+(p-83000)*0.028
+const xf=76+(pref-83000)*0.028
+const y=245-(temp-276)*11
+const yf=245-(fixedTemp-276)*11
+arrow(76,248,600,248,muted,2)
+arrow(76,248,76,26,muted,2)
+dash(76,yf,xf,yf,muted,1,0.55)
+dash(xf,yf,xf,248,muted,1,0.55)
+mark(605,230,"p",muted)
+mark(51,39,"T",muted)
+for(let i=0;i<60;i++){
+const pa=83000+300*i
+const pb=pa+300
+const ta=293.15*pow(pa/100000,ratio)
+const tb=293.15*pow(pb/100000,ratio)
+line(76+(pa-83000)*0.028,245-(ta-276)*11,76+(pb-83000)*0.028,245-(tb-276)*11,blue,3)
+}
+line(xf-96,yf+96*slope*11/0.028,xf+114,yf-114*slope*11/0.028,gold,6,0.8)
+line(x,y,xf,yf,violet,2.5)
+dot(x,y,5,blue)
+dot(xf,yf,6,gold)
+meter("压强变化",dp,0,"Pa",blue)
+meter("割线斜率",(temp-fixedTemp)/dp,8,"K/Pa",violet)

@@ -1,0 +1,29 @@
+每个状态怎样凑成Z？
+增大冷度
+图中有两个基态和一个激发态。两块金色面积各代表一份基态权重，蓝块面积代表激发态权重e⁻ˣ，三块面积之和就是Z。拖动滑块让x从1增至5，蓝块随之缩小，Z逐渐靠近2。
+===画面===
+const x=1+4*t;
+const w=exp(-x);
+const z=2+w;
+const left=65;
+const top=110;
+const scale=180;
+line(55,225,585,225,faint,1);
+frame(left,top,scale,90,gold,2);
+box(left,top,scale,90,gold,0.32);
+frame(left+scale,top,scale,90,gold,2);
+box(left+scale,top,scale,90,gold,0.32);
+frame(left+2*scale,top,scale*exp(-1),90,muted,1);
+box(left+2*scale,top,scale*w,90,blue,0.65);
+line(left+2*scale,top,left+2*scale,top+90,ink,2);
+mark(155,80,"1",gold);
+mark(335,80,"1",gold);
+mark(500,80,"e⁻ˣ",blue);
+line(left,240,left+scale*z,240,ink,2);
+line(left,234,left,246,ink,2);
+line(left+scale*z,234,left+scale*z,246,ink,2);
+mark(300,270,"Z",ink);
+arrow(550,150,left+2*scale+scale*w,150,blue,2);
+mark(320,40,"x",ink);
+meter("冷度x",x,2,"",blue);
+meter("总权重Z",z,3,"",gold);

@@ -1,0 +1,48 @@
+窄条切细，为什么就算得更准？
+切细效率条
+从T₀向右数到T₁，每条的宽是该段温差，高取右端的效率η。最宽的条从10开尔文缩到1开尔文时，曲线上方多算的红色面积缩小。曲线下的青色面积乘热容C，就是能做的最大总功。
+===画面===
+const T0=293
+const T1=313
+const span=T1-T0
+const n=2+18*t
+const h=span/n
+const dx=465/n
+const scale=2640
+dash(94,243-scale*(1-T0/T1),559,243-scale*(1-T0/T1),faint,1)
+dash(559,243-scale*(1-T0/T1),559,243,muted,1)
+for(let i=0;i<100;i++){
+const x=94+4.65*i
+const temperature=T0+span*(i+0.5)/100
+const top=243-scale*(1-T0/temperature)
+box(x,top,4.65,243-top,aqua,0.35)
+}
+for(let j=0;j<20;j++){
+if(j<n){
+const right=min(j+1,n)
+const y=243-scale*(1-T0/(T0+h*right))
+const width=(right-j)/25
+for(let i=0;i<25;i++){
+const left=j+i*width
+const temperature=T0+h*(left+width/2)
+const top=243-scale*(1-T0/temperature)
+box(94+dx*left,y,dx*width,max(0,top-y),red,0.32)
+}
+line(94+dx*j,y,94+dx*right,y,red,1.5)
+line(94+dx*j,y,94+dx*j,243,muted,1,0.6)
+}
+}
+for(let i=0;i<100;i++){
+const x=94+4.65*i
+const temperature=T0+span*i/100
+const next=T0+span*(i+1)/100
+line(x,243-scale*(1-T0/temperature),x+4.65,243-scale*(1-T0/next),aqua,2)
+}
+arrow(94,243,591,243,muted,2)
+arrow(94,243,94,46,muted,2)
+mark(59,54,"η",ink)
+mark(608,243,"T",ink)
+mark(94,268,"T₀",ink)
+mark(559,268,"T₁",ink)
+meter("最宽条宽",h,2,"K",aqua)
+meter("最大超高",100*(1-T0/(T0+h)),2,"百分点",red)

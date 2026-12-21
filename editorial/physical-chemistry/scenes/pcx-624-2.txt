@@ -1,0 +1,33 @@
+比产率时为什么能约掉 k_f？
+增加膜内氧
+用同高的面积来示意产率。蓝框和青绿区的高度都是 k_f，宽度分别是 τ₀ 和 τ。拖到膜氧为 100 微摩尔每升，青绿区宽 37.5 微秒，蓝框宽 60 微秒。高度相同，面积相除只需比宽度，得到 62.5%。
+===画面===
+const c=100*t
+const ratio=1/(1+0.006*c)
+const tau=60*ratio
+const edge=104+428*ratio
+box(104,67,428,128,blue,0.12)
+box(104,67,428*ratio,128,aqua,0.42)
+for(let i=0;i<18;i++){
+const x=116+23*i
+const color=x<=edge?aqua:blue
+for(let j=0;j<4;j++){
+dot(x,85+30*j,2.5,color,0.52)
+}
+}
+frame(104,67,428,128,blue,2)
+line(edge,68,edge,194,gold,4)
+line(77,67,77,195,muted,2)
+line(70,67,85,67,muted,2)
+line(70,195,85,195,muted,2)
+mark(46,131,"k_f",ink)
+line(104,215,edge,215,aqua,2)
+line(104,209,104,221,aqua,2)
+line(edge,209,edge,221,aqua,2)
+mark(104+214*ratio,239,"τ",ink)
+line(104,255,532,255,blue,2)
+line(104,249,104,261,blue,2)
+line(532,249,532,261,blue,2)
+mark(553,254,"τ₀",blue)
+meter("有氧寿命",tau,2,"μs",aqua)
+meter("产率之比",100*ratio,1,"%",blue)

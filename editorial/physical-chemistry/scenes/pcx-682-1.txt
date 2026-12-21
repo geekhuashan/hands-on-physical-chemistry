@@ -1,0 +1,33 @@
+水盖过去，哪三笔要算？
+推开水膜边
+示意中两层玻璃剖面上下对齐。上方红线是原先露着的玻璃，下方同一段变成蓝色水面和青绿玻璃水界面。窄带增至0.4平方厘米时，三项都乘同一个dA，新添两项相加，消失的γSV那项扣掉。
+===画面===
+const area = lerp(0.2,0.4,t)
+const start = 285
+const edge = start+500*area
+box(60,91,520,34,faint,1,3)
+box(60,209,520,40,faint,1,3)
+line(60,91,580,91,muted,2)
+line(60,125,580,125,muted,2)
+line(60,209,580,209,muted,2)
+line(60,249,580,249,muted,2)
+box(66,77,219,14,blue,0.2,2)
+box(66,195,edge-66,14,blue,0.2,2)
+line(66,77,start,77,blue,2)
+line(66,195,start,195,blue,2)
+line(start,77,start,91,blue,2)
+line(edge,195,edge,209,blue,2)
+dash(start,94,start,192,muted,1)
+dash(edge,94,edge,192,muted,1)
+line(start,91,edge,91,red,4)
+line(start,195,edge,195,blue,4)
+line(start,209,edge,209,aqua,4)
+line(start,268,edge,268,gold,2)
+line(start,262,start,274,gold,2)
+line(edge,262,edge,274,gold,2)
+mark((start+edge)/2,56,"SV",red)
+mark((start+edge)/2,170,"LV",blue)
+mark((start+edge)/2,232,"SL",aqua)
+mark(start-33,268,"dA",ink)
+meter("新盖面积",area,2,"cm²",gold)
+meter("自由能变化",-8*area/10,2,"µJ",blue)

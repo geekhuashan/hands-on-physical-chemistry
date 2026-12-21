@@ -1,0 +1,28 @@
+两路怎么合出四份ATP？
+增加葡萄糖量
+示意图中，上下各是一条三碳路线，每路经过两个产ATP的位置。拖到葡萄糖为2毫摩尔时，每个青环都代表2毫摩尔ATP。两路各有两个青环，把它们加起来就是8毫摩尔，对应式子里的4nGlc。
+===画面===
+const n = 1+t;
+const r = 17*sqrt(n);
+const s = 43+12*t;
+for(let i=0;i<2;i++){
+const y = 150+(2*i-1)*s;
+frame(39,y-25,127,50,blue,2,0.65,16)
+dot(68,y,0.64*r,blue,0.8)
+dot(102,y,0.64*r,blue,0.8)
+dot(136,y,0.64*r,blue,0.8)
+arrow(178,y,264-r-7,y,muted,2)
+arrow(264+r+7,y,423-r-7,y,muted,2)
+arrow(423+r+7,y,550,y,muted,2)
+ring(264,y,r,aqua,5)
+ring(423,y,r,aqua,5)
+arc(264,y,r-6,3.6,5.2,aqua,2,0.65)
+arc(423,y,r-6,3.6,5.2,aqua,2,0.65)
+}
+line(566,150-s,580,150-s,muted,2)
+line(580,150-s,580,150+s,muted,2)
+line(566,150+s,580,150+s,muted,2)
+mark(102,54,"C₃",ink)
+mark(343,54,"ATP",ink)
+meter("丙酮酸",2*n,2,"毫摩尔",blue)
+meter("生成量",4*n,2,"毫摩尔",aqua)

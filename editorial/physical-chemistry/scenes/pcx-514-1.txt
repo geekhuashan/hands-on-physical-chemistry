@@ -1,0 +1,33 @@
+六成水是占谁的六成？
+增加孔内水量
+剖面各处等深，孔的高度占整块一半，所以孔隙率ε为0.50。青色水膜只在孔内增厚，水占孔的比例s从0.20升到0.60，蓝色气体占整块的比例随之从0.40降到0.20。
+===画面===
+const s=lerp(0.2,0.6,t)
+const porosity=0.5
+const gas=porosity*(1-s)
+const film=60*s
+const top=102+film
+const bottom=222-film
+box(92,42,400,240,muted,0.22)
+box(92,102,400,120,aqua,0.58)
+box(92,top,400,bottom-top,blue,0.24)
+for(let i=0;i<14;i++){
+const x=100+28*i
+line(x,72,x+18,52,muted,1,0.48)
+line(x,272,x+18,252,muted,1,0.48)
+}
+line(92,102,492,102,ink,2)
+line(92,222,492,222,ink,2)
+line(92,top,492,top,blue,2)
+line(92,bottom,492,bottom,blue,2)
+frame(92,42,400,240,ink,2)
+line(72,102,72,222,muted,2)
+line(65,102,79,102,muted,2)
+line(65,222,79,222,muted,2)
+mark(47,162,"ε",ink)
+line(512,top,512,bottom,blue,2)
+line(505,top,519,top,blue,2)
+line(505,bottom,519,bottom,blue,2)
+mark(574,162,"1−s",blue)
+meter("孔内水占比",s,2,"",aqua)
+meter("整块气占比",gas,2,"",blue)

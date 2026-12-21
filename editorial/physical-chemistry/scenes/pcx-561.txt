@@ -1,0 +1,69 @@
+三格都稳定了，珠子还会净绕圈吗？
+正向二每秒
+正向四每秒
+珠入三格|起初珠子全在左格，沿三角形的双向通道扩散，青色液柱显示各格浓度。|c_A+c_B+c_C=9
+逐边配对|沿底边看两支箭头，箭长随各自通量改变，右图描出顺向减逆向的差。|J_{AB}=k_{AB}c_A-k_{BA}c_B
+绕环查账|先乘三支顺向箭头的速率常数，再除以逆向乘积，比值为一时曲线落向零。|Q=\frac{k_{AB}k_{BC}k_{CA}}{k_{BA}k_{CB}k_{AC}}=1\ \text{or}\ 2
+假设恒温理想溶液中三种形态各自单分子互变，初始总浓度为每升九微摩尔，四每秒档的非零尾线示意参数与热平衡冲突。
+三格珠盘
+底边净通量
+推进珠子交换
+===画面===
+const a=2+2*k,b=a+7,elapsed=1.6*ease(t,0,0.94),ae=9/b,be=(9+(a-1)*ae)/5,d=(a-1)*(9-ae)/(5-b)
+const ca=ae+(9-ae)*exp(-b*elapsed),cb=be+d*exp(-b*elapsed)-(be+d)*exp(-5*elapsed),cc=9-ca-cb
+const j=a*ca-cb,je=a*ae-be,jb=a*(9-ae)-d,jf=be+d
+const px=374+228*elapsed/1.6,py=238-5*j
+box(20,18,274,264,blue,0.045,20)
+frame(20,18,274,264,faint,1,0.65,20)
+box(348,18,272,264,blue,0.045,20)
+frame(348,18,272,264,faint,1,0.65,20)
+line(65,219,249,219,muted,10,0.22)
+line(65,219,157,82,muted,10,0.22)
+line(249,219,157,82,muted,10,0.22)
+line(94,208,220,208,muted,1,0.5)
+line(94,230,220,230,muted,1,0.5)
+arrow(96,208,104+106*a*ca/36,208,gold,3)
+arrow(218,230,210-106*cb/36,230,aqua,3)
+arrow(224,194,224-(0.08+0.47*3*cb/27)*54,194-(0.08+0.47*3*cb/27)*84,gold,3)
+arrow(180,108,180+(0.08+0.47*cc/27)*54,108+(0.08+0.47*cc/27)*84,aqua,3)
+arrow(134,108,134-(0.08+0.68*cc/54)*54,108+(0.08+0.68*cc/54)*84,gold,3)
+arrow(90,194,90+(0.08+0.68*ca/9)*54,194-(0.08+0.68*ca/9)*84,aqua,3)
+for(let i=0;i<3;i++){
+const cx=i===0?65:i===1?249:157,cy=i===2?82:219,c=i===0?ca:i===1?cb:cc,h=5*c
+box(cx-27,cy-33,54,66,muted,0.19,10)
+box(cx-22,cy-26,44,52,blue,0.14,5)
+if(h>0.01){
+box(cx-21,cy+24-h,42,h,aqua,0.55,2)
+line(cx-20,cy+24-h,cx+20,cy+24-h,aqua,1.5,0.85)
+}
+frame(cx-27,cy-33,54,66,muted,1.5,0.9,10)
+for(let q=1;q<4;q++){
+line(cx+15,cy+24-15*q,cx+21,cy+24-15*q,ink,1,0.45)
+}
+mark(cx,cy-47,i===0?"A":i===1?"B":"C",ink)
+}
+for(let i=0;i<5;i++){
+const gx=374+57*i,gy=238-45*i
+line(gx,44,gx,238,faint,1,0.55)
+line(374,gy,602,gy,faint,1,0.55)
+}
+arrow(374,238,607,238,muted,1.5)
+arrow(374,238,374,37,muted,1.5)
+mark(362,43,"J",ink)
+mark(603,259,"t",ink)
+dash(374,238-5*je,602,238-5*je,k===0?aqua:red,1,0.65)
+for(let i=0;i<64;i++){
+const s0=1.6*i/64,s1=1.6*(i+1)/64,s2=min(elapsed,s1)
+const y0=238-5*(je+jb*exp(-b*s0)+jf*exp(-5*s0)),y1=238-5*(je+jb*exp(-b*s1)+jf*exp(-5*s1))
+line(374+142.5*s0,y0,374+142.5*s1,y1,blue,2,0.42)
+if(s2>s0){
+const y2=238-5*(je+jb*exp(-b*s2)+jf*exp(-5*s2))
+line(374+142.5*s0,y0,374+142.5*s2,y2,aqua,2.6)
+}
+}
+dash(px,py,px,238,gold,1,0.55)
+dash(374,py,px,py,gold,1,0.55)
+ring(374,238-45*a,4,blue,1.5)
+dot(px,py,4.5,gold)
+meter("C格浓度",cc,2,"μM",aqua)
+meter("净通量",j,2,"μM/s",gold)

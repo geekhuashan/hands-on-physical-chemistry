@@ -1,0 +1,32 @@
+摩尔体积怎么变成一面？
+升高液温
+把一摩尔液体想成立方块，整块体积是Vₘ，青绿正面的面积A是Vₘ的三分之二次方。方块大小固定，液温升高时，右侧金段随临界温差同比缩短，温差从354降到334开尔文。
+===画面===
+const temp = 293 + 20*t
+const gap = 647-temp
+const start = 560-245*gap/354
+box(66,112,114,114,aqua,0.26)
+for(let i=0;i<44;i++){
+const offset = i+0.5
+line(66+offset,112-offset,180+offset,112-offset,blue,1.6,0.24)
+line(180+offset,112-offset,180+offset,226-offset,blue,1.6,0.34)
+}
+frame(66,112,114,114,aqua,2)
+line(66,112,110,68,blue,2)
+line(180,112,224,68,blue,2)
+line(180,226,224,182,blue,2)
+line(110,68,224,68,blue,2)
+line(224,68,224,182,blue,2)
+line(123,188,123,244,aqua,1.5)
+mark(123,261,"A",aqua)
+line(179,77,195,51,blue,1.5)
+mark(204,38,"Vₘ",blue)
+line(295,155,560,155,muted,2)
+dash(560,155,610,155,muted,2)
+line(start,155,560,155,gold,5)
+line(560,140,560,170,ink,2)
+dot(start,155,6,gold)
+mark(start,125,"T",gold)
+mark(560,125,"T꜀",ink)
+meter("液温",temp,0,"K",blue)
+meter("临界温差",gap,0,"K",gold)

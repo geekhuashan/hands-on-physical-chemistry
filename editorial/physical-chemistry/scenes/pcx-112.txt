@@ -1,0 +1,77 @@
+两盒珠子能配出多少种微态？
+右盒八态
+右盒十六态
+逐格配对|盯住两颗珠子，右盒逐格走完一轮，左盒才换一格，每对亮格算一种安排。|\Omega_{AB}=\Omega_A\Omega_B
+压低斜率|沿右图蓝线向右看，横向再添同样多的状态，曲线越低，添上的熵就越少。|xf'(x)=f'(1)=k_B
+累加成熵|从起点到金色竖线，把蓝线下的青色面积加起来，读出当前计数对应的熵。|S=k_B\ln\Omega
+假设两盒独立且各态等可能，格子示意微态，逐对数到三十二种时，熵为约4.785×10⁻²³焦耳每开尔文。
+双盒托盘
+熵的斜率
+逐格枚举配对
+===画面===
+const rightCount=k===0?8:16,total=4*rightCount,u=ease(t,0,0.93),step=u*(total-1),count=1+floor(step),phase=step-floor(step);
+const leftIndex=floor((count-1)/rightCount),rightIndex=count-1-leftIndex*rightCount,join=ease(t,0,0.29),ax=27+13*join,bx=161-17*join,top=60;
+const gx=383,gy=247,span=213,height=185,px=gx+span*(count-1)/63,py=gy-height/count;
+box(0,0,640,300,faint);
+line(320,25,320,274,faint,1,0.55);
+box(ax+3,top+6,94,163,blue,0.08,13);
+box(bx+3,top+6,123,163,aqua,0.08,13);
+box(ax,top,94,163,blue,0.12,13);
+box(bx,top,123,163,aqua,0.10,13);
+frame(ax,top,94,163,blue,2,0.76,13);
+frame(bx,top,123,163,aqua,2,0.76,13);
+frame(ax+6,top+9,82,145,muted,1,0.55,9);
+frame(bx+6,top+9,111,145,muted,1,0.55,9);
+line(ax+17,top+19,ax+77,top+19,blue,2,0.55);
+line(bx+17,top+19,bx+106,top+19,aqua,2,0.55);
+line(ax+21,top+141,ax+73,top+141,blue,2,0.36);
+line(bx+24,top+141,bx+99,top+141,aqua,2,0.36);
+for(let i=0;i<4;i++){
+const x=ax+31+32*(i%2),y=125+34*floor(i/2),active=i===leftIndex;
+box(x-14,y-14,28,28,active?gold:blue,active?0.23:0.11,5);
+frame(x-14,y-14,28,28,active?gold:blue,1.3,active?1:0.51,5);
+if(i===0){ring(x,y,9,blue,1,0.63);}
+if(active){dot(x,y,7.5,gold);dot(x-2,y-2,2,ink,0.78);}
+}
+for(let i=0;i<16;i++){
+if(i<rightCount){
+const x=bx+24+25*(i%4),y=142-12*(rightCount/4-1)+24*floor(i/4),active=i===rightIndex;
+box(x-10,y-10,20,20,active?gold:aqua,active?0.25:0.11,4);
+frame(x-10,y-10,20,20,active?gold:aqua,1.15,active?1:0.5,4);
+if(i===0){ring(x,y,7.4,aqua,1,0.67);}
+if(i<rightIndex){dot(x,y,2.2,aqua,0.62);}
+if(active){ring(x,y,7.2+1.1*sin(pi*phase),gold,1,0.55);dot(x,y,5.8,gold);dot(x-1.5,y-1.5,1.6,ink,0.78);}
+}
+}
+line(ax+47,230,ax+47,247,muted,1.5,0.75);
+line(bx+61,230,bx+61,247,muted,1.5,0.75);
+line(ax+47,247,bx+61,247,muted,1.5,0.75);
+const mid=(ax+47+bx+61)/2,progress=count/total;
+line(mid,247,mid,258,muted,1.5,0.75);
+box(69,259,164,5,faint,0.62,2);
+box(69,259,164*progress,5,gold,0.91,2);
+dot(69+164*progress,261.5,3.3,gold);
+for(let i=0;i<4;i++){
+const y=gy-height*i/4,x=gx+span*i/4;
+line(gx,y,gx+span,y,faint,1,0.48);
+line(x,gy-height,x,gy,faint,1,0.40);
+}
+for(let i=0;i<95;i++){
+const x=gx+span*i/95,n=1+63*i/95;
+if(x<px){line(x,gy-height/n,x,gy,aqua,2.6,0.27);}
+}
+arrow(gx-7,gy,606,gy,muted,1.6);
+arrow(gx-7,gy,gx-7,47,muted,1.6);
+for(let i=0;i<90;i++){
+const a=pow(i/90,2),b=pow((i+1)/90,2);
+line(gx+span*a,gy-height/(1+63*a),gx+span*b,gy-height/(1+63*b),blue,2.5,0.96);
+}
+dash(gx-7,py,px,py,muted,1,0.42);
+line(px,py,px,gy,gold,1.5,0.86);
+ring(gx,gy-height,4.7,blue,1.5,0.9);
+dot(px,py,4.3,gold);
+dot(px,gy,3,gold);
+mark(606,268,"Ω",muted);
+mark(373,34,"S′",muted);
+meter("配对数",count,0,"种",blue);
+meter("累计熵",1.380649*log(count),3,"10⁻²³ J/K",aqua);

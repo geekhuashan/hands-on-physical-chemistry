@@ -1,0 +1,77 @@
+探针移到十纳米处，电场还剩几成？
+屏蔽长10纳米
+屏蔽长5纳米
+探针外移|沿托盘刻痕向外拖探针，金色圆圈标出同距球面的截面，蓝点越亮表示负电荷偏聚越明显。|u=r\psi
+剥去几何|把电势乘以半径可去掉球面摊开的距离效应；图中蓝线与灰线仍分别表示屏蔽电势与裸电势。|u''=\kappa_D^2u,\ u\propto e^{-\kappa_Dr}
+斜率读场|看金色割线收成切线，取斜率的负值，再除以同距离的裸电场，就能从右表读出还剩几成。|\lvert E\rvert/E_0=(1+\kappa_Dr)e^{-\kappa_Dr}
+假设稀溶液中的单价点电荷满足线性屏蔽模型，屏蔽长十纳米时，探针走到十纳米读得约零点六六毫伏，托盘为放大示意。
+离子托盘
+径向电势
+向外移动探针
+===画面===
+const lambda=k===0?10:5, r=4+6*t, cx=153, cy=150, scale=9, rr=scale*r;
+const amp=1.60e-19/(4*pi*7.08e-10)*1e12, psi=amp*exp(-r/lambda)/r, ratio=(1+r/lambda)*exp(-r/lambda);
+const gx=374, gy=245, sx=30, sy=43, px=gx+sx*(r-4), py=gy-sy*psi;
+const h=1.35-1.30*ease(t,0.52,0.94), hpsi=amp*exp(-(r+h)/lambda)/(r+h), slope=-psi*(1/r+1/lambda);
+const tangent=ease(t,0.64,0.94);
+box(0,0,640,300,faint);
+line(320,30,320,270,faint,1,0.65);
+ring(cx,cy,120,muted,2,0.72);
+dot(cx,cy,116,blue,0.09);
+ring(cx,cy,114,blue,1,0.46);
+arc(cx,cy,119,3.55,5.18,ink,2,0.36);
+arc(cx,cy,119,0.38,1.26,aqua,2,0.45);
+for(let j=0;j<5;j++){
+const rad=18+18*j;
+ring(cx,cy,rad,faint,1,0.68);
+}
+for(let i=0;i<90;i++){
+const a=i*2.399963, d=16+94*sqrt((i+0.5)/90), dn=d/scale;
+const glow=clip(0.56*pow(10/lambda,2)*exp(-dn/lambda)*4/dn);
+dot(cx+d*cos(a),cy+d*sin(a),2.25,blue,0.12+0.86*glow);
+}
+dash(cx+15,cy,cx+105,cy,muted,1,0.68);
+for(let j=0;j<9;j++){
+const tx=cx+18+9*j;
+line(tx,cy-3,tx,cy+3,muted,1,0.8);
+}
+ring(cx,cy,36,ink,1,0.23);
+ring(cx,cy,rr+3,gold,1,0.25);
+ring(cx,cy,rr,gold,1.5,0.8);
+line(cx+12,cy,cx+rr,cy,gold,1.5,0.76);
+dot(cx,cy,15,red,0.17);
+dot(cx,cy,10,red);
+line(cx-4,cy,cx+4,cy,ink,1.6);
+line(cx,cy-4,cx,cy+4,ink,1.6);
+oval(cx+rr+7,cy-3,7,4,gold,0.23);
+line(cx+rr,cy,cx+rr+12,cy-7,gold,2);
+dot(cx+rr,cy,4,gold);
+mark(cx+103,cy+17,"r",ink);
+for(let j=1;j<5;j++){
+line(gx,gy-43*j,603,gy-43*j,faint,1,0.63);
+}
+for(let j=1;j<8;j++){
+line(gx+sx*j,43,gx+sx*j,gy,faint,1,0.47);
+}
+arrow(gx,gy,608,gy,muted,1.5);
+arrow(gx,gy,gx,34,muted,1.5);
+mark(361,36,"ψ",ink);
+mark(609,263,"r",ink);
+for(let i=0;i<74;i++){
+const a=4+i*0.1, b=a+0.1, xa=gx+sx*(a-4), xb=xa+sx*0.1;
+line(xa,gy-sy*amp/a,xb,gy-sy*amp/b,muted,1.6,0.82);
+line(xa,gy-sy*amp*exp(-a/lambda)/a,xb,gy-sy*amp*exp(-b/lambda)/b,blue,2.4,0.86);
+}
+dash(px,gy,px,gy-sy*amp/r,muted,1,0.66);
+dash(gx,py,px,py,gold,1,0.52);
+ring(gx,gy-sy*amp*exp(-4/lambda)/4,4,ink,1,0.65);
+dot(px,gy-sy*amp/r,3,muted);
+line(px,py,px+sx*h,py,aqua,1.3,0.7*(1-tangent));
+line(px+sx*h,py,px+sx*h,gy-sy*hpsi,aqua,1.3,0.7*(1-tangent));
+line(px,py,px+sx*h,gy-sy*hpsi,gold,2,1-tangent);
+dot(px+sx*h,gy-sy*hpsi,3,aqua,1-tangent);
+line(px-24,py+sy*slope*24/sx,px+24,py-sy*slope*24/sx,gold,2,tangent);
+dot(px,py,7,gold,0.22);
+dot(px,py,4,gold);
+meter("电势",psi,2,"mV",blue);
+meter("剩余电场",100*ratio,0,"%",gold);

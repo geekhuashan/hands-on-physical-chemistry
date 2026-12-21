@@ -1,0 +1,28 @@
+为什么两次半步要相乘？
+加大每次负移
+示意用蓝色小方块作面积单位。负移59毫伏时，电流密度从10变为约31.5安每平方米。青色方形的长和宽各放大约3.15倍，两条边各代表一次半步，所以走两次要把两个倍率相乘，得到约十倍。
+===画面===
+const b=8.314*298*log(10)/(0.50*96485)
+const step=0.059*t
+const ratio=pow(10,step/b)
+const unit=56
+const side=unit*ratio
+const left=320-side/2
+const right=left+side
+const bottom=224
+const top=bottom-side
+box(left,top,side,side,aqua,0.26)
+box(left,bottom-unit,unit,unit,blue,0.72)
+frame(left,top,side,side,aqua,2)
+dash(left+unit,top,left+unit,bottom,blue,1,0.65)
+dash(left,bottom-unit,right,bottom-unit,blue,1,0.65)
+line(left,bottom,left,260,muted,1)
+line(right,bottom,right,260,muted,1)
+arrow(left,253,right,253,gold,2)
+line(left-48,top,left,top,muted,1)
+line(left-48,bottom,left,bottom,muted,1)
+arrow(left-40,bottom,left-40,top,gold,2)
+mark(left+unit/2,bottom-unit/2,"1",ink)
+mark(320,277,"×",ink)
+meter("每次负移",step*1000,0,"mV",blue)
+meter("单步倍率",ratio,2,"倍",blue)

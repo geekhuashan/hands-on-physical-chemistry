@@ -1,0 +1,77 @@
+同一颗盐，换个方向为何峰消失？
+反射200
+反射210
+看盐格|蓝绿两色粒子各有四颗，拖动时金点绕粒子转动，把盒内位置换成相位方向。|F=\sum_j f_j e^{i\phi_j}
+看掉头|看四处蓝色箭头逐渐展开，终点同向便相加，两正两反便让相同的原子对抵消。|L=1+(-1)^{h+k}+(-1)^{h+l}+(-1)^{k+l}
+看合成|右侧金点沿合振幅轨迹移动，终点落在实轴或原点，外侧强度读数随长度平方变化。|I=|L[10+18(-1)^{h+k+l}]|^2
+假设两态散射因子均取10与18，中途仅作相位插值示意，终点200振幅为112、归一化强度12544，210抵消为零。
+盐粒晶胞
+振幅复平面
+展开相位差
+===画面===
+const u=ease(t,0,0.9), h=2, j=k===0?0:1, s=0.85;
+const a=pi*u*(h+j), b=pi*u*h, c=pi*u*j;
+const lr=1+cos(a)+cos(b)+cos(c), li=sin(a)+sin(b)+sin(c);
+const pr=10+18*cos(a), qi=18*sin(a);
+const fr=lr*pr-li*qi, fi=lr*qi+li*pr, intensity=fr*fr+fi*fi;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+oval(172,244,96,17,muted,0.16);
+line(95,218,195,218,muted,2);
+line(195,218,250,178,muted,2);
+line(250,178,150,178,muted,2);
+dash(150,178,95,218,muted,1);
+line(95,113,195,113,ink,2);
+line(195,113,250,73,ink,2);
+line(250,73,150,73,ink,2);
+line(150,73,95,113,ink,2);
+line(95,113,95,218,ink,2);
+line(195,113,195,218,ink,2);
+line(250,73,250,178,ink,2);
+dash(150,73,150,178,muted,1);
+arrow(29,162,77,162,blue,3);
+line(30,155,69,155,blue,1,0.4);
+line(30,169,69,169,blue,1,0.4);
+for(let i=0;i<8;i++){
+const x=i===0?0:i===1?0.5:i===2?0.5:i===3?0:i===4?0.5:i===5?0:i===6?0:0.5;
+const y=i===0?0:i===1?0.5:i===2?0:i===3?0.5:i===4?0.5:i===5?0:i===6?0.5:0;
+const z=i===0?0:i===1?0:i===2?0.5:i===3?0.5:i===4?0.5:i===5?0.5:0;
+const px=95+100*x+55*y, py=218-105*z-40*y, phase=2*pi*u*(h*x+j*y);
+ring(px,py,14,faint,1);
+dot(px,py,i<4?6:8,i<4?blue:aqua,0.9);
+dot(px+14*cos(phase),py-14*sin(phase),3,gold);
+}
+for(let i=0;i<4;i++){
+const px=i===0?95:i===1?172.5:i===2?145:122.5;
+const py=i===0?218:i===1?198:i===2?165.5:145.5;
+const phase=i===0?0:i===1?a:i===2?b:c;
+arrow(px,py,px+25*cos(phase),py-25*sin(phase),blue,2);
+}
+line(363,153,608,153,muted,1);
+line(480,268,480,35,muted,1);
+arrow(599,153,610,153,muted,2);
+arrow(480,45,480,33,muted,2);
+mark(602,174,"Re",ink);
+mark(502,39,"Im",ink);
+ring(480,153,95.2,faint,1);
+for(let i=0;i<80;i++){
+const v=i/80, w=(i+1)/80;
+const av=pi*v*(h+j), bv=pi*v*h, cv=pi*v*j;
+const aw=pi*w*(h+j), bw=pi*w*h, cw=pi*w*j;
+const rv=1+cos(av)+cos(bv)+cos(cv), iv=sin(av)+sin(bv)+sin(cv);
+const rw=1+cos(aw)+cos(bw)+cos(cw), iw=sin(aw)+sin(bw)+sin(cw);
+const pv=10+18*cos(av), qv=18*sin(av), pw=10+18*cos(aw), qw=18*sin(aw);
+const xv=480+s*(rv*pv-iv*qv), yv=153-s*(rv*qv+iv*pv);
+const xw=480+s*(rw*pw-iw*qw), yw=153-s*(rw*qw+iw*pw);
+line(xv,yv,xw,yw,violet,2,0.2);
+if(w<=u){
+line(xv,yv,xw,yw,aqua,3,0.9);
+}
+}
+ring(575.2,153,5,ink,2);
+dash(480+s*fr,153-s*fi,480+s*fr,153,muted,1);
+dash(480+s*fr,153-s*fi,480,153-s*fi,muted,1);
+arrow(480,153,480+s*fr,153-s*fi,gold,3);
+dot(480+s*fr,153-s*fi,5,gold);
+meter("展开",100*u,0,"%",gold);
+meter("归一强度",abs(intensity)<1e-10?0:intensity,0,"",aqua);

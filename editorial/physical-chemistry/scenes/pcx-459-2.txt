@@ -1,0 +1,28 @@
+四摩尔电子从哪儿数？
+送入电子
+右边上下两组各有两个氢的位置，对应两份H₂。示意中，每个金点代表一摩尔电子，每个蓝圈代表一摩尔待还原的氢。每圈接收一个金点，每到达一个就记一份F。四个都到达时，qᵣ就是4F。
+===画面===
+const base = 4.5*t
+const arrived = min(4,floor(base))
+line(67,67,67,233,muted,5)
+frame(451,43,104,97,blue,2,12)
+frame(451,160,104,97,blue,2,12)
+mark(585,91,"H₂",blue)
+mark(585,208,"H₂",blue)
+mark(67,37,"e⁻",gold)
+for(let i=0;i<4;i++){
+const y = 67+48*i+21*floor(i/2)
+const travel = clip(base-i)
+const x = lerp(97,503,travel)
+line(67,y,479,y,muted,1)
+dot(67,y,3,ink)
+arrow(397,y,472,y,muted,2)
+ring(503,y,16,blue,2)
+if(travel>=1){
+dot(503,y,13,blue,0.19)
+}
+dot(x,y,7,gold)
+ring(x,y,7,ink,1)
+}
+meter("到达电子",arrived,0,"mol",gold)
+meter("通过电荷",96485*arrived,0,"C",blue)

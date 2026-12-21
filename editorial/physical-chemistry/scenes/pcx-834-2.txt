@@ -1,0 +1,32 @@
+为什么两个分量能共用一个E？
+转动偏振箭头
+滑动时，左侧金箭头随实系数改变方向，蓝边和青边分别表示两个分量。转到四十五度时，两边等长。右侧两边都乘同一个正能量因子E，因此两支金箭头始终平行同向。
+===画面===
+const angle=(15+60*t)*pi/180
+const c1=cos(angle)
+const c2=sin(angle)
+const scale=3.313
+const x=67*c1
+const y=67*c2
+const bx=scale*x
+const by=scale*y
+const ox=315
+const oy=267
+dash(80,oy,156,oy,muted,1)
+dash(80,oy,80,177,muted,1)
+dash(ox,oy,565,oy,muted,1)
+dash(ox,oy,ox,49,muted,1)
+line(80,oy,80+x,oy,blue,4)
+line(80+x,oy,80+x,oy-y,aqua,4)
+arrow(80,oy,80+x,oy-y,gold,3)
+line(ox,oy,ox+bx,oy,blue,4)
+line(ox+bx,oy,ox+bx,oy-by,aqua,4)
+arrow(ox,oy,ox+bx,oy-by,gold,3)
+arrow(207,218,269,218,muted,2)
+mark(238,190,"Ĥ",ink)
+mark(80,155,"c₂",aqua)
+mark(178,267,"c₁",blue)
+mark(315,27,"Ec₂",aqua)
+mark(591,267,"Ec₁",blue)
+meter("横向权重",c1,3,"1",blue)
+meter("竖向权重",c2,3,"1",aqua)

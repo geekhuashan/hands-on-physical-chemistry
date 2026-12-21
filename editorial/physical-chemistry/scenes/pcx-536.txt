@@ -1,0 +1,77 @@
+果茶越放越深，色素还剩多少？
+敞口每分钟少2毫升
+加盖零蒸发
+看水线|把蓝色虚线当作起初的水线，再看杯中茶色怎样随时间改变，水量也要一起读。|c=n/V
+读斜率|沿右图追踪金点，看切线向上还是向下，再用杯中水量的变化率校正浓度斜率。|\frac{dn}{dt}=V\frac{dc}{dt}+c\frac{dV}{dt}
+算余量|拖到十分钟，把此刻水量换成升再乘右侧浓度，两种杯况都能算出同样的剩余量。|n=cV=0.090\,\mathrm{mmol}
+假设茶液均匀、同光程校准且目标组分匀速减少，示意敞口十分钟后八十毫升，浓度为每升一点一二五毫摩尔。
+透明果茶杯
+校准浓度曲线
+让果茶静置
+===画面===
+const mins=10*t, loss=k===0?0.002:0, vol=0.100-loss*mins, amount=0.100-0.001*mins, conc=amount/vol;
+const slope=(-0.001+loss*conc)/vol, surface=85+149*(0.100-vol)/0.100, tint=clip((conc-0.900)/0.225);
+const gx=382, gy=246, sx=21.4, sy=680, px=gx+sx*mins, py=gy-sy*(conc-0.850), startY=gy-sy*0.150;
+box(0,0,640,300,faint);
+line(320,35,320,266,faint,1,0.58);
+oval(157,257,105,13,faint,0.29);
+box(68,76,178,168,blue,0.10,12);
+oval(157,241,89,12,blue,0.13);
+box(74,surface,166,149-(surface-85),gold,0.22+0.54*tint,4);
+oval(157,233,83,11,gold,0.22+0.54*tint);
+oval(157,surface,83,10,gold,0.46+0.39*tint);
+arc(157,surface,0.5,0,pi,gold,1,0.65);
+line(84,surface,230,surface,gold,2,0.92);
+line(68,74,68,241,ink,2,0.73);
+line(246,74,246,241,ink,2,0.73);
+oval(157,245,89,8,blue,0.21);
+arc(75,239,7,pi,pi/2+pi,ink,2,0.72);
+arc(239,239,7,0,pi/2,ink,2,0.72);
+line(75,246,239,246,ink,2,0.72);
+oval(157,74,90,10,blue,0.20);
+line(68,74,246,74,ink,2,0.75);
+line(81,91,81,227,ink,2,0.28);
+dash(76,85,238,85,blue,2,0.95);
+for(let i=0;i<6;i++){
+const tickY=85+28.8*i, tickWidth=i===0?14:8;
+line(246,tickY,246+tickWidth,tickY,muted,1.5,0.88);
+}
+line(247,surface,267,surface,gold,2,0.95);
+dot(269,surface,3,gold);
+if(k===0){
+for(let j=0;j<3;j++){
+const vaporX=108+49*j, phase=mins*0.32+j*0.27-floor(mins*0.32+j*0.27), vaporY=69-25*phase;
+arrow(vaporX+4*sin(pi*phase),vaporY,vaporX+4*sin(pi*phase),vaporY-12,aqua,1.5,0.23+0.59*sin(pi*phase));
+}
+}else{
+box(62,61,190,15,blue,0.72,6);
+frame(62,61,190,15,ink,1.5,0.86,6);
+box(136,51,42,10,blue,0.78,4);
+}
+for(let g=0;g<6;g++){
+const gyTick=gy-40*g, gxTick=gx+42.8*g;
+line(gx,gyTick,596,gyTick,faint,1,0.55);
+line(gxTick,46,gxTick,gy,faint,1,0.48);
+}
+arrow(gx,gy,607,gy,muted,1.5);
+arrow(gx,gy,gx,33,muted,1.5);
+mark(361,45,"c",ink);
+mark(607,266,"t",ink);
+dash(gx,startY,596,startY,blue,1,0.45);
+for(let s=0;s<60;s++){
+const a=s/6, b=(s+1)/6, ay=gy-sy*((0.100-0.001*a)/(0.100-loss*a)-0.850), by=gy-sy*((0.100-0.001*b)/(0.100-loss*b)-0.850);
+line(gx+sx*a,ay,gx+sx*b,by,aqua,1.5,0.34);
+const pa=min(a,mins), pb=min(b,mins), pay=gy-sy*((0.100-0.001*pa)/(0.100-loss*pa)-0.850), pby=gy-sy*((0.100-0.001*pb)/(0.100-loss*pb)-0.850);
+if(pb>pa){
+line(gx+sx*pa,pay,gx+sx*pb,pby,aqua,3,0.95);
+}
+}
+dash(px,py,px,gy,gold,1,0.63);
+dash(gx,py,px,py,gold,1,0.63);
+const lo=max(0,mins-1.65), hi=min(10,mins+1.65);
+line(gx+sx*lo,py-sy*slope*(lo-mins),gx+sx*hi,py-sy*slope*(hi-mins),gold,2,ease(t,0.20,0.34));
+ring(gx,startY,4,blue,2);
+ring(px,py,8,gold,1.5,0.52);
+dot(px,py,4,gold);
+meter("茶液体积",1000*vol,1,"mL",blue);
+meter("色素浓度",conc,3,"mmol/L",gold);

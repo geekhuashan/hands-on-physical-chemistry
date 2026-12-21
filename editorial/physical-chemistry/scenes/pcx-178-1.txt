@@ -1,0 +1,28 @@
+拆开的那批该数几个？
+增加解离比例
+示意中，每格占投料量n₀的十分之一，淡圆点表示这格只计入一部分。上槽每份合算一个，下槽每份分成两个。滑到一半，上槽计0.025摩尔，下槽计0.050摩尔，两槽相加就是nₚₐᵣₜ。
+===画面===
+const n = 0.050
+const alpha = t
+const remaining = n*(1-alpha)
+const released = 2*alpha*n
+box(92,54,506,74,blue,0.07,17)
+frame(92,54,506,74,muted,1,0.65,17)
+box(92,157,506,94,aqua,0.08,17)
+frame(92,157,506,94,muted,1,0.65,17)
+mark(54,91,"×1",ink)
+mark(54,204,"×2",ink)
+for(let i=0;i<10;i++){
+const x = 120+50*i
+const fraction = clip(10*alpha-i)
+dash(x,119,x,166,faint,1)
+ring(x,91,13,faint,1)
+oval(x,91,13,10,blue,1-fraction)
+oval(x+4,91,8,8,aqua,1-fraction)
+const y = 204-21*(1-fraction)
+const spread = 7+8*fraction
+dot(x-spread,y,8,blue,fraction)
+dot(x+spread,y,8,aqua,fraction)
+}
+meter("未解离粒子",remaining,3,"mol",blue)
+meter("解离后粒子",released,3,"mol",aqua)

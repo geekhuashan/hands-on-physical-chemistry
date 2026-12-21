@@ -1,0 +1,70 @@
+同宽的等待，为何换出不同速度跨度？
+时间窗2—3ms
+时间窗4—5ms
+分子报到|蓝色分子从短暂开启的门飞向右侧探测器，金色光点标出此刻刚到达的一颗。|v=L/t
+翻转刻度|右图金点沿反比曲线向右下移动，横向时间窗逐渐展开，纵向速率跨度随之增长。|\Delta v=L/t_a-L/t_b
+比较窗宽|滑到终点看两端虚线，前窗跨约一百六十七米每秒，后窗只跨五十米每秒。|\Delta v=1000(1/2-1/3)\approx167
+假设飞行距离一米、瞬时开门且途中无碰撞，二毫秒报到对应五百米每秒，粒子与装置尺寸均为示意。
+开门后的分子束
+时间映到速率
+延长报到等待
+===画面===
+const u=ease(t,0,0.9), ta=k===0?2:4, tb=ta+1, tm=ta+u;
+const v=1000/tm, va=1000/ta, vb=1000/tb;
+const px=380+(tm-2)*72, py=240-(v-200)*0.6;
+const ax=380+(ta-2)*72, bx=380+(tb-2)*72;
+const ay=240-(va-200)*0.6, by=240-(vb-200)*0.6;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(31,107,253,96,faint,0.18,12);
+line(35,107,280,107,muted,3);
+line(35,203,280,203,muted,3);
+dash(54,155,268,155,faint,1);
+box(32,114,19,82,blue,0.18,4);
+frame(32,114,19,82,blue,2,1,4);
+box(65,107,8,31,muted,1,2);
+box(65,172,8,31,muted,1,2);
+dash(69,139,69,171,gold,2,0.7);
+arrow(83,89,119,89,aqua,2);
+box(267,113,13,84,muted,1,4);
+box(264,121,5,68,aqua,0.75,2);
+line(69,222,267,222,muted,1);
+line(69,216,69,228,muted,2);
+line(267,216,267,228,muted,2);
+mark(168,242,"L",ink);
+for(let i=0;i<12;i++){
+const speed=200+i*300/11, travel=speed*tm/1000, xx=69+198*min(1,travel), yy=125+(i%6)*12;
+dot(69,yy,2,faint,0.55);
+if(travel<1){
+line(max(73,xx-10),yy,xx,yy,blue,2,0.45);
+dot(xx,yy,3.5,blue,0.95);
+}else{
+dot(274,yy,3,aqua,0.75);
+}
+}
+line(75,155,258,155,gold,1,0.45);
+dot(264,155,5,gold);
+ring(264,155,9+3*sin(pi*u),gold,1.5,0.65);
+arrow(230,155,254,155,gold,2);
+line(370,250,608,250,muted,2);
+line(370,250,370,37,muted,2);
+mark(607,272,"t",ink);
+mark(359,32,"v",ink);
+for(let i=0;i<60;i++){
+const qa=2+3*i/60, qb=2+3*(i+1)/60;
+line(380+(qa-2)*72,240-(1000/qa-200)*0.6,380+(qb-2)*72,240-(1000/qb-200)*0.6,blue,2.5,0.85);
+}
+dash(ax,250,ax,ay,aqua,1.5,0.7);
+dash(370,ay,ax,ay,aqua,1.5,0.7);
+dash(bx,250,bx,by,muted,1,0.5);
+dash(370,by,bx,by,muted,1,0.5);
+line(ax,258,px,258,gold,4);
+line(362,ay,362,py,gold,4);
+dash(px,250,px,py,gold,1.5,0.9);
+dash(370,py,px,py,gold,1.5,0.9);
+dot(ax,ay,4,aqua);
+dot(bx,by,4,muted);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.35);
+meter("报到时间",tm,2,"ms",gold);
+meter("到达速率",v,1,"m/s",gold);

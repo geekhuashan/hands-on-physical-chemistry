@@ -1,0 +1,31 @@
+剪切翻倍，拉应力为何变四倍？
+增大剪切速率
+把γ̇画成金色正方形的边长，面积就代表γ̇²，这是平方关系的几何示意。取正文Ψ₁为1帕·秒²，γ̇从4增到8每秒，两边一起翻倍，面积由16增到64，对应N₁也从16增到64帕。
+===画面===
+const gamma=4+4*t;
+const psi=1;
+const stress=psi*gamma*gamma;
+const side=28*gamma;
+const left=208;
+const bottom=264;
+box(left,bottom-side,side,side,gold,0.16)
+for(let i=0;i<9;i++){
+const offset=28*i;
+if(offset<=side){
+line(left+offset,bottom-side,left+offset,bottom,gold,1,0.65)
+line(left,bottom-offset,left+side,bottom-offset,gold,1,0.65)
+}
+}
+frame(left,bottom-side,side,side,gold,3)
+frame(left,bottom-112,112,112,blue,2)
+line(left,bottom+8,left,bottom+15,muted,2)
+line(left+side,bottom+8,left+side,bottom+15,muted,2)
+line(left,bottom+12,left+side,bottom+12,muted,1)
+line(left-15,bottom,left-8,bottom,muted,2)
+line(left-15,bottom-side,left-8,bottom-side,muted,2)
+line(left-12,bottom,left-12,bottom-side,muted,1)
+mark(left+side/2,286,"γ̇",ink)
+mark(172,bottom-side/2,"γ̇",ink)
+mark(left+side/2,bottom-side/2,"N₁",ink)
+meter("剪切速率",gamma,1,"每秒",blue)
+meter("法向应力差",stress,1,"帕",gold)

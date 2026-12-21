@@ -1,0 +1,38 @@
+净增为零时还在换层吗？
+靠近稳态人数
+左盘蓝砝码代表固定的 WNₜ，右盘紫、红砝码分别代表 2WN₂ 和 AN₂。上层增至 40 粒时，两盘的计算值同为每秒 2000，秤达到平衡。此时上层净增为零，上下跃迁仍在继续。
+===画面===
+const N2=30+10*t
+const W=20
+const A=10
+const supply=W*100
+const debit=(2*W+A)*N2
+const angle=0.16*(1-t)
+const dx=192*cos(angle)
+const dy=192*sin(angle)
+const xl=320-dx
+const xr=320+dx
+const yl=150+dy
+const yr=150-dy
+const hp=2*W*N2/28
+const hr=A*N2/28
+const hl=supply/28
+dash(90,150,550,150,faint,2)
+line(320,155,275,249,muted,3)
+line(320,155,365,249,muted,3)
+line(258,249,382,249,ink,4)
+line(xl,yl,xr,yr,ink,5)
+ring(320,150,7,ink,3)
+line(xl,yl,xl-57,yl+63,muted,2)
+line(xl,yl,xl+57,yl+63,muted,2)
+line(xr,yr,xr-57,yr+63,muted,2)
+line(xr,yr,xr+57,yr+63,muted,2)
+box(xl-30,yl+63-hl,60,hl,blue,0.86,3)
+box(xr-30,yr+63-hp,60,hp,violet,0.86,2)
+box(xr-30,yr+63-hp-hr,60,hr,red,0.79,2)
+line(xl-61,yl+63,xl+61,yl+63,ink,3)
+line(xr-61,yr+63,xr+61,yr+63,ink,3)
+mark(xl,yl-32,"WNₜ",blue)
+mark(xr,yr-26,"N₂",gold)
+meter("上层平均",N2,1,"粒",gold)
+meter("每秒净增",supply-debit,1,"粒/秒",blue)

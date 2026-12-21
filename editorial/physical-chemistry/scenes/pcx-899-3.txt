@@ -1,0 +1,31 @@
+扫过赤道，贡献还往上加吗？
+向南扫球面
+金线从北极扫向南极，每片立体角以u²加权，u是朝向与竖轴夹角的余弦。离赤道越远，填色越深。过赤道后，偶极投影和Y₁₀同时变负，乘积仍为正。扫到南极，累计权重是4π除以3。
+===画面===
+const u=1-2*t
+const edgeY=150-106*u
+const edgeW=106*sqrt(max(0,1-u*u))
+const solidAngle=2*pi*(1-u)
+const weightedAngle=2*pi*(1-u*u*u)/3
+oval(319,150,106,106,blue,0.07)
+for(let i=0;i<100;i++){
+const stripTop=44+2.12*i
+const filled=min(2.12,max(0,edgeY-stripTop))
+if(filled>0){
+const stripU=(150-stripTop-filled/2)/106
+const outerU=max(abs(150-stripTop),abs(150-stripTop-filled))/106
+const stripW=max(0.5,106*sqrt(max(0,1-outerU*outerU)))
+box(319-stripW,stripTop,2*stripW,filled,aqua,0.09+0.73*stripU*stripU)
+}
+}
+ring(319,150,106,muted,2)
+dash(214,150,424,150,muted,1,0.7)
+dash(319,44,319,256,muted,1,0.55)
+line(319-edgeW,edgeY,319+edgeW,edgeY,gold,3)
+dot(319+edgeW,edgeY,4,gold)
+line(319+edgeW,edgeY,477,edgeY,gold,1,0.7)
+mark(505,edgeY,"Ω",gold)
+mark(319,25,"z",muted)
+mark(158,150,"u²",aqua)
+meter("扫过立体角",solidAngle,2,"sr",gold)
+meter("累计权重",weightedAngle,2,"sr",aqua)

@@ -1,0 +1,79 @@
+---
+title: "擦边撞上为何经常白撞？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-587"
+summary: "玻璃珠擦边碰上另一颗，常常轻轻一偏就滚走，正面撞上的效果明显不同。"
+tags: ["生活里的物理化学"]
+---
+
+两颗一样大的玻璃珠轮流从同一高度滚下，各走过同样长的一段平路才撞上目标珠。正撞时，目标珠蹿出去。换一条平行的来路，珠子明明也碰响了，目标珠却斜斜地慢起步。
+
+把目标珠拨回原来的记号，保留擦边的路线。要是来珠的速率翻倍，这一撞能跨过分子的反应门槛吗？
+
+<Experiment name="pcx-587" revision="57e842812da799d1" />
+
+动画里可以切换偏量 0 和 0.30 纳米，再拖动滑杆提高入射速率。固定在 0.30 纳米时，盯住球心连线方向上的能量何时越过阈值，再看右图的青圆扩到哪里。同一条来路能从圆外变成圆内，变的是这次碰撞够不够格。
+
+## 擦得越偏，哪一截速度越短
+
+俯视两颗珠子，把来珠球心的直线路径延长。目标珠球心到这条直线的垂距叫碰撞参数$b$。刚接触时，两球心相距$d$，即两珠半径之和，也叫碰撞直径。两者都可用米计。$b=0$是正撞，$b=d$刚好相切，再偏就碰不到。
+
+光滑硬球不变形，接触前沿直线接近，碰撞冲量沿球心连线。想知道目标珠为什么起步慢，就把来珠相对目标珠的速度投影到这条线上。相对速率$v$与沿线接近速率$v_n$都用米每秒计，$\theta$是相对速度与来珠指向目标珠的球心连线之间的夹角。垂距是对边，球心距是斜边。
+
+$$
+v_n=v\cos\theta,\qquad \sin\theta=\frac{b}{d}
+$$
+
+<StepFigure name="pcx-587-1" revision="5b738acef911014f" />
+
+偏量越大，夹角越大，余弦越小。投影从正撞时的全长缩到相切时的零。目标珠斜着起步的方向，正是这条线的方向。
+
+## 碰到了，还得凑够能量
+
+反应门槛按能量算。相对动能$\varepsilon$和沿线动能$\varepsilon_n$都用焦耳计，计算时乘的是同一个质量因子，所以能量占比要把速率占比平方。再用一减去正弦的平方得到余弦的平方，就能直接用偏量算。
+
+$$
+\varepsilon_n=\varepsilon\cos^2\theta=\varepsilon\left(1-\frac{b^2}{d^2}\right)
+$$
+
+<StepFigure name="pcx-587-2" revision="829f04edae6bc729" />
+
+偏量占直径的比例越大，从 1 里扣掉的份额越多。线心模型要求沿线动能至少达到阈能$\varepsilon_0$，单位也是焦耳。总能量够用时，最偏的合格路线恰好卡在门槛上。把沿线能量换成阈能，两边除以总动能，用 1 减去阈能占比，再乘直径的平方，就留下临界偏量$b_{\max}$的平方。
+
+$$
+b_{\max}^2=d^2\left(1-\frac{\varepsilon_0}{\varepsilon}\right)
+$$
+
+<small className="pc-formula-note">碰撞直径的平方乘以扣除门槛后剩余动能所占的比例，就得到最大碰撞偏距的平方。</small>
+
+## 一条来路，怎么变成一块面积
+
+迎着来珠看，把垂直于来向的平面想成一张靶纸。每条平行来路都在纸上扎一个点，离靶心的距离就是偏量。分子可以从四周擦过，所有合格的点填满一个圆。用临界偏量作半径，算出的面积就是反应截面$\sigma_r$，单位是平方米。
+
+$$
+\sigma_r=\pi b_{\max}^2=\pi d^2\left(1-\frac{\varepsilon_0}{\varepsilon}\right),\quad \varepsilon\ge\varepsilon_0
+$$
+
+<StepFigure name="pcx-587-3" revision="5ae54132cd19cb87" />
+
+低于阈能时，连靶心上的正撞也过不了关，截面为零。恰好达到阈能时，只有靶心这一个点合格，面积仍是零。
+
+<figure className="pc-model not-prose"><fieldset><legend>势垒增高几个 RT</legend><div className="pc-choices"><label><input name="pc-12-4" className="pc-choice-0" type="radio" value="0" defaultChecked />0</label><label><input name="pc-12-4" className="pc-choice-1" type="radio" value="1" />1</label><label><input name="pc-12-4" className="pc-choice-2" type="radio" value="2" />2</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">热激活因子相对值 <strong>100 %</strong></span><span className="pc-now pc-now-1">热激活因子相对值 <strong>36.8 %</strong></span><span className="pc-now pc-now-2">热激活因子相对值 <strong>13.5 %</strong></span></div><div className="pc-row pc-row-0"><span>0</span><span><b style={{width:"100.000%"}} /></span><span>100 %</span></div><div className="pc-row pc-row-1"><span>1</span><span><b style={{width:"36.800%"}} /></span><span>36.8 %</span></div><div className="pc-row pc-row-2"><span>2</span><span><b style={{width:"13.500%"}} /></span><span>13.5 %</span></div><figcaption>在同一温度下固定指前因子，只改能垒。能垒每增加一个 RT，指数因子乘以约 0.368。</figcaption></figure>
+
+## 原路提速，青圆能包住它吗
+
+设$d=0.40$纳米，初始相对动能与阈能都为$2.0\times10^{-20}$焦耳。质量和阈能固定，速率翻倍，总动能变成四倍。阈能占四分之一，临界偏量的平方就是$0.40^2\times0.75=0.12$平方纳米。乘上$\pi$，反应截面约为 0.38 平方纳米，占几何碰撞截面的四分之三。
+
+偏量 0.30 纳米时，沿线分到的比例是$1-(0.30/0.40)^2=0.4375$。提速前只够阈能的 0.4375 倍，提速后达到 1.75 倍，青圆把这条来路包了进去。
+
+换成会转动的分子，同样的偏量和速率，反应部位也可能朝着别处。分子间的吸引或排斥还能弯曲来路，能否反应要看接近姿态以及势能怎样随原子位置变化。再推一次桌上的珠子，用指尖顺着目标珠刚滚出的方向划一下。那道斜线越偏离来路，来珠沿它送进去的能量就越少。
+
+<small>生活里的物理化学　·　587　·　[知识树 · 碰撞截面与反应阈能](/topics/physical-chemistry#s-12.1)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§12.1「碰撞理论」，第 225–235 页</summary>
+
+从硬球模型的互碰频率 Z<sub>AB</sub> 出发，先把单位体积粒子数换成浓度，再用有效碰撞份额修正全碰即反应的估计。随后引入碰撞参数、反应阈能 E<sub>c</sub> 和反应截面 σ<sub>r</sub>，将相对速度加权平均接回宏观 k(T)。式（12.29）给出 E<sub>a</sub>=E<sub>c</sub>+RT/2，区分阈值与温度斜率定义。末尾的概率因子 P 汇总取向等修正，适用性仍受硬球模型与阈能来源限制。
+
+</details>

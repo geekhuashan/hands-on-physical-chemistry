@@ -1,0 +1,32 @@
+多来的高态怎样拉高平均值？
+增加高态占比
+按算例假设，蓝块和紫块的宽度是两态的实际份额pᵢ，高度分别是各自的kᵢ，面积就是乘积。紫块从四分之一宽到一半，高态贡献从2格增到4格。蓝块虽缩小，两块合起来仍从3.5格增到5格。
+===画面===
+const high = 0.25 + 0.25*t
+const low = 1-high
+const left = 92
+const width = 456
+const bottom = 222
+const row = 20
+const seam = left+width*low
+const right = left+width
+box(left,bottom-2*row,width*low,2*row,blue,0.25)
+box(seam,bottom-8*row,width*high,8*row,violet,0.25)
+frame(left,bottom-2*row,width*low,2*row,blue,2)
+frame(seam,bottom-8*row,width*high,8*row,violet,2)
+for(let i=1;i<8;i++){
+line(seam,bottom-i*row,right,bottom-i*row,violet,1,0.45)
+}
+line(left,bottom-row,seam,bottom-row,blue,1,0.55)
+dash(left+width/2,48,left+width/2,168,muted,1)
+line(left,234,left,251,muted,1)
+line(seam,231,seam,252,gold,2)
+line(right,234,right,251,muted,1)
+line(left,242,seam,242,blue,2)
+line(seam,242,right,242,violet,2)
+mark((left+seam)/2,270,"pᵢ",blue)
+mark((seam+right)/2,270,"pᵢ",violet)
+mark(61,bottom-row,"2",blue)
+mark(579,bottom-4*row,"8",violet)
+meter("高态占比",100*high,1,"%",violet)
+meter("合计速率",2*low+8*high,2,"10⁻¹⁷ m³/s",gold)

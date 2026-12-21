@@ -1,0 +1,35 @@
+为什么三张照片不能凑一张？
+增加红珠密度
+三叠照片依次筛红、蓝、黄，彩色小方块的面积表示每次从上一叠留下的比例。Pₐ从0.01涨到0.02，后两次仍分别只留2%和3%。一直筛同一批照片，三个保留比例才相乘，每百万张约由六张增到十二张。
+===画面===
+const pA=(10+10*t)*0.001
+const pB=20*0.001
+const pC=30*0.001
+for(let i=0;i<3;i++){
+const x=45+i*202
+const p=i==0?pA:i==1?pB:pC
+const color=i==0?red:i==1?blue:gold
+const s=110*sqrt(p)
+frame(x+7,95,126,146,muted,1,0.5,4)
+frame(x+3,91,126,146,muted,1,0.7,4)
+frame(x,87,126,146,muted,2,1,4)
+frame(x+8,95,110,110,faint,2)
+box(x+8,205-s,s,s,color,0.84)
+frame(x+8,205-s,s,s,color,2)
+frame(x+77,109,32,32,muted,1,0.55)
+dot(x+86,120,3,red)
+if(i>0){
+dot(x+99,118,3,blue)
+}
+if(i>1){
+dot(x+93,131,3,gold)
+}
+if(i<2){
+arrow(x+137,160,x+188,160,muted,2)
+}
+}
+mark(108,58,"Pₐ",red)
+mark(310,58,"Pᵦ",blue)
+mark(512,58,"P꜀",gold)
+meter("留红比例",pA,3,"",red)
+meter("合格张数",1e6*pA*pB*pC,1,"张／百万张",gold)

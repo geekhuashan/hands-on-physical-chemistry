@@ -1,0 +1,28 @@
+接住电子后，电荷去哪了？
+移近一个电子
+紫点代表电极送来的电子，向右靠近蓝色铁离子。接收电子时青环变亮，铁离子的标记由Fe³⁺变为Fe²⁺。整个过程中只有一个铁离子，接收前两者的电荷相加为＋2，接收后总电荷仍为＋2。
+===画面===
+const s=ease(t,0,0.8);
+const x=lerp(150,400,s);
+const received=t>=0.8;
+line(75,242,565,242,faint,1);
+frame(80,65,38,155,muted,2,5);
+line(92,80,92,205,faint,2);
+line(105,80,105,205,faint,2);
+arrow(135,105,320,105,muted,2);
+ring(430,155,54,blue,3);
+oval(430,155,41,45,blue,0.12);
+ring(430,155,39,aqua,2,received?1:0.25);
+dot(430,155,22,blue,0.8);
+if (received) {
+arc(430,155,46,-0.55,0.55,violet,4);
+} else {
+dot(x,155,7,violet);
+mark(x,195,"e⁻",violet);
+}
+mark(430,70,received?"Fe²⁺":"Fe³⁺",blue);
+line(360,230,500,230,aqua,2);
+line(360,225,360,235,aqua,2);
+line(500,225,500,235,aqua,2);
+meter("铁离子电荷",received?2:3,0,"e",blue);
+meter("总电荷",2,0,"e",violet);

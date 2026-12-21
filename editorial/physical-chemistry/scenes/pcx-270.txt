@@ -1,0 +1,81 @@
+同样甜的两瓶会同时过线吗？
+慢瓶原速
+快瓶十倍速
+瓶中转化|瓶盖拧紧后，蓝点代表较不甜的形态，青点渐多，表示较甜形态正在积累。|\dot c_B=k_+c_A-k_-c_B
+同一终点|瓶旁两支箭头分别表示生成和消耗，箭身趋向等宽时，青色比例趋向三分之二。|c_B^e/c_A^e=k_+/k_-=2
+过线计时|沿选中曲线移动的金点碰到细虚线时，读出对应秒数，两瓶的等待时间相差十倍。|t_{95}=\frac{\ln 20}{k_++k_-}
+假设瓶内恒温定容、混合均匀且起初全是较不甜形态，虚线取每升一点九零毫摩尔，慢瓶约一百秒过线。
+密封小瓶
+浓度随时间
+滑动推进反应
+===画面===
+const sec=110*t*t*t, speed=k===0?1:10, rate=0.03*speed, b=2*(1-exp(-rate*sec)), a=3-b;
+const forward=0.02*speed*a, reverse=0.01*speed*b, slowHit=log(20)/0.03, fastHit=slowHit/10;
+const gx=368, gy=253, sx=2.04, sy=89, px=gx+sx*sec, py=gy-sy*b;
+line(320,28,320,272,faint,1,0.65);
+box(71,82,146,178,blue,0.10,24);
+box(78,116,132,137,blue,0.17,17);
+line(85,116,203,116,blue,2,0.7);
+line(71,109,71,236,muted,2);
+line(217,109,217,236,muted,2);
+arc(97,109,26,pi,1.5*pi,muted,2);
+arc(191,109,26,1.5*pi,2*pi,muted,2);
+arc(97,236,26,0.5*pi,pi,muted,2);
+arc(191,236,26,0,0.5*pi,muted,2);
+line(97,262,191,262,muted,2);
+line(97,83,110,83,muted,2);
+line(178,83,191,83,muted,2);
+frame(110,57,68,28,muted,2,4);
+box(102,32,84,30,blue,0.38,6);
+frame(102,32,84,30,ink,1.5,6);
+for(let j=0;j<9;j++){
+line(112+8*j,39,112+8*j,54,muted,1,0.75);
+}
+line(116,72,172,72,ink,1,0.4);
+line(81,131,81,224,ink,2,0.28);
+for(let i=0;i<30;i++){
+const row=floor(i/6), col=i-6*row, permutation=13*i-30*floor(13*i/30);
+const x=94+19*col+3*(row-2*floor(row/2)), y=137+24*row+2*sin(i*2.1);
+const fraction=clip(10*b-permutation);
+dot(x,y,4.7,blue);
+dot(x,y,4.7,aqua,fraction);
+}
+dot(241,149,4.5,blue);
+dot(281,149,4.5,aqua);
+arrow(239,169,283,169,aqua,1+8*forward,0.95);
+arrow(283,192,239,192,blue,1+8*reverse,0.95);
+const phase=sec*rate, phase2=phase-floor(phase);
+dot(241+38*phase2,169,2.3,ink,0.7);
+dot(281-38*phase2,192,2.3,ink,clip(reverse*4));
+for(let j=0;j<4;j++){
+const xx=gx+sx*25*(j+1);
+line(xx,45,xx,gy,faint,1,0.48);
+}
+line(gx,gy-sy,gx+sx*110,gy-sy,faint,1,0.55);
+dash(gx,gy-2*sy,gx+sx*110,gy-2*sy,aqua,1.5,0.65);
+const threshold=gy-1.9*sy;
+dash(gx,threshold,gx+sx*110,threshold,gold,1,0.58);
+arrow(gx,gy,607,gy,muted,1.5);
+arrow(gx,gy,gx,45,muted,1.5);
+mark(359,34,"cB",ink);
+mark(608,271,"t",ink);
+for(let j=0;j<82;j++){
+const s0=110*pow(j/82,1.65), s1=110*pow((j+1)/82,1.65);
+const q0=min(s0,sec), q1=min(s1,sec);
+const otherRate=k===0?0.3:0.03;
+line(gx+sx*s0,gy-2*sy*(1-exp(-otherRate*s0)),gx+sx*s1,gy-2*sy*(1-exp(-otherRate*s1)),violet,1.5,0.72);
+line(gx+sx*s0,gy-2*sy*(1-exp(-rate*s0)),gx+sx*s1,gy-2*sy*(1-exp(-rate*s1)),blue,1.5,0.63);
+if(q1>q0){
+line(gx+sx*q0,gy-2*sy*(1-exp(-rate*q0)),gx+sx*q1,gy-2*sy*(1-exp(-rate*q1)),gold,2.8);
+}
+}
+const hx=gx+sx*(k===0?slowHit:fastHit), ox=gx+sx*(k===0?fastHit:slowHit);
+dash(ox,threshold,ox,gy,violet,1,0.58);
+dash(hx,threshold,hx,gy,gold,1.25,0.7);
+ring(ox,threshold,3.2,violet,1.5);
+ring(hx,threshold,4,gold,1.5);
+dash(px,py,px,gy,muted,1,0.72);
+dot(gx,gy,3,ink);
+dot(px,py,4.8,gold);
+meter("较甜浓度",b,2,"mmol/L",aqua);
+meter("反应时间",sec,1,"s",gold);

@@ -1,0 +1,73 @@
+同放六十库仑，能少发多少热？
+压差 0.1 V
+压差 0.01 V
+电势相抵|左边电池与外电源相接，蓝点沿放电方向移动，压差越小，电流越小。|I=\frac{E-E_{\rm ext}}{r}=\frac{\delta}{r}
+同量计时|右图金点的横位置表示已通过的电荷，拖到最右端便可比较放完所需的时间。|\tau=\frac{q}{I}=\frac{qr}{\delta}
+沿线算热|金点沿直线抬升，竖向高度就是累计损失，同样的电荷走到较缓线的终点时发热更少。|W_{\rm loss}=I^2r\tau=q\delta
+假设电池电动势和外电压各自恒定，耗散电阻为一欧姆，小压差档走完六十库仑用一百分钟，累计发热零点六焦耳，蓝点速度为示意。
+电池放电回路
+电荷与发热
+推进放电
+===画面===
+const delta=k===0?0.1:0.01, current=delta/1, charge=60*t, minutes=charge/current/60, heat=charge*delta;
+const x0=374, y0=250, x1=596, rise=192, gx=lerp(x0,x1,t), gy=y0-rise*heat/6;
+const hot=k===0?1:0.2, phase=t*(k===0?10:1);
+line(62,147,62,63,muted,3);
+line(62,63,253,63,muted,3);
+line(253,63,253,147,muted,3);
+line(62,210,62,260,muted,3);
+line(62,260,253,260,muted,3);
+line(253,260,253,210,muted,3);
+for(let i=0;i<8;i++){
+const p=162*((i/8+phase)-floor(i/8+phase));
+const px=p<32?62:62+p-32, py=p<32?95-p:63;
+dot(px,py,3.2,blue,0.93);
+}
+arrow(200,63,222,63,blue,3);
+box(50,136,24,13,muted,1,3);
+box(49,209,26,8,muted,0.9,2);
+box(33,146,58,65,blue,0.18,8);
+frame(33,146,58,65,blue,2,1,8);
+line(55,159,69,159,ink,2);
+line(62,152,62,166,ink,2);
+line(55,199,69,199,ink,2);
+box(46,176,32,10,blue,0.28,3);
+box(46,176,32*t,10,aqua,0.9,3);
+box(218,146,70,65,violet,0.18,8);
+frame(218,146,70,65,violet,2,1,8);
+line(246,159,260,159,ink,2);
+line(253,152,253,166,ink,2);
+line(246,199,260,199,ink,2);
+line(231,181,275,181,violet,3,0.24);
+line(231,181,231+44*(1.2-delta)/1.2,181,violet,3);
+box(124,248,67,24,gold,0.15,6);
+frame(124,248,67,24,gold,2,0.82,6);
+for(let i=0;i<8;i++){
+const sx=130+i*7, sy=260+(i-2*floor(i/2)===0?6:-6);
+line(sx,sy,sx+7,520-sy,gold,2);
+}
+for(let i=0;i<3;i++){
+const hx=141+i*16, hy=221+8*cos(2*pi*(phase+i/3));
+arc(hx,hy,6,pi*0.15,pi*0.85,red,2,hot);
+arc(hx,hy-8,6,pi*1.15,pi*1.85,red,2,hot);
+}
+for(let i=0;i<4;i++){
+const xx=x0+(i+1)*(x1-x0)/4, yy=y0-(i+1)*rise/4;
+line(xx,53,xx,y0,faint,1,0.65);
+line(x0,yy,x1,yy,faint,1,0.65);
+}
+arrow(x0,y0,611,y0,muted,2);
+arrow(x0,y0,x0,38,muted,2);
+mark(609,271,"q",ink);
+mark(354,37,"W",ink);
+line(x0,y0,x1,y0-rise,blue,2,k===0?0.8:0.42);
+line(x0,y0,x1,y0-rise/10,aqua,2,k===1?0.85:0.5);
+ring(x1,y0-rise,4,blue,2,0.8);
+ring(x1,y0-rise/10,4,aqua,2,0.85);
+dash(gx,gy,gx,y0,gold,1,0.7);
+dash(x0,gy,gx,gy,gold,1,0.7);
+line(x0,y0,gx,gy,gold,3,0.95);
+ring(x0,y0,4,ink,1,0.75);
+dot(gx,gy,5,gold);
+meter("已用时间",minutes,2,"min",blue);
+meter("累计发热",heat,3,"J",gold);

@@ -1,0 +1,39 @@
+对数为什么近似等于步长？
+增加蔗糖浓度
+横轴的x是Mₐbᵦ。沿灰色竖虚线上看，蓝曲线给出ln(1+x)，金直线的高度恰好是x。拖到每千克水含0.500摩尔糖，步长是0.009，红色放大图里的差也只有约0.00004。
+===画面===
+const b=0.2+0.3*t
+const x=0.018*b
+const y=log(1+x)
+const error=x-y
+const scale=18500
+const px=83+scale*x
+const py=245-scale*y
+const tangentY=245-scale*x
+const inset=76+58*error/(0.009-log(1.009))
+dash(83,78.5,270,78.5,faint,1.5)
+dash(249.5,245,249.5,72,faint,1.5)
+arrow(83,245,335,245,muted,1.5)
+arrow(83,245,83,38,muted,1.5)
+line(83,245,268,60,gold,4,0.77)
+for(let i=0;i<48;i++){
+const a=0.01*i/48
+const c=0.01*(i+1)/48
+line(83+scale*a,245-scale*log(1+a),83+scale*c,245-scale*log(1+c),blue,2)
+}
+dash(px,245,px,py,muted,1.5)
+dash(px,py,83,py,muted,1.5)
+dot(px,py,5,blue)
+dash(px+9,tangentY,413,76,muted,1,0.55)
+dash(px+9,py,413,inset,muted,1,0.55)
+line(413,76,570,76,gold,3)
+line(413,inset,570,inset,blue,3)
+line(531,76,531,inset,red,3)
+dot(531,76,3,red)
+dot(531,inset,3,red)
+mark(331,266,"x",ink)
+mark(59,48,"y",ink)
+mark(51,263,"0",muted)
+mark(552,165,"ε",red)
+meter("步长",x,5,"",gold)
+meter("对数差",error,6,"",red)

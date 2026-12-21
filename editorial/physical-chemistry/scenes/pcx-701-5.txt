@@ -1,0 +1,33 @@
+圆片变大，面积怎么少了？
+增大探针占地
+灰色孔壁留在原位，金色探针变宽后，右侧窄孔里可计入的青线逐渐变短。中间大小是示意。拖到底时，单片aₘ约是原来的1.54倍，单层片数却只剩四成。两者相乘，每克面积就从约976降到602平方米。
+===画面===
+const a=0.162+0.088*t
+const r=10*sqrt(a/0.162)
+const lost=(r-10)/(10*sqrt(0.250/0.162)-10)
+const reach=552-182*lost
+const half=10*sqrt(0.250/0.162)
+const tip=half-(half-10)*(reach-370)/182
+const s=602.2+373.364*(1-lost)
+const n=s/(602200*a)
+line(79,93,314,93,ink,4)
+line(79,205,314,205,ink,4)
+line(314,93,370,149-half,ink,4)
+line(314,205,370,149+half,ink,4)
+line(370,149-half,552,139,ink,4)
+line(370,149+half,552,159,ink,4)
+line(552,139,552,159,ink,3)
+line(84,93,314,93,aqua,5)
+line(84,205,314,205,aqua,5)
+line(314,93,370,149-half,aqua,4)
+line(314,205,370,149+half,aqua,4)
+line(370,149-half,reach,149-tip,aqua,4)
+line(370,149+half,reach,149+tip,aqua,4)
+dot(reach-r,149,r,gold,0.9)
+ring(reach-r,149,r,ink,1)
+dot(162,149,r,gold,0.9)
+line(162-r,149,162+r,149,ink,1)
+mark(162,117,"aₘ",ink)
+mark(460,192,"S′",ink)
+meter("单层容量",n,5,"mol",blue)
+meter("每克面积",s,0,"m²/g",aqua)

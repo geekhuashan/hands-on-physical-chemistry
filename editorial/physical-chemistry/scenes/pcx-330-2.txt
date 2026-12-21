@@ -1,0 +1,30 @@
+分母怎么变成括号里的减号？
+增加单粒子权重
+蓝色正方形示意q²，取N=2，让q从2增到4。金色半块表示除以2!后剩下的Z，从2增到8。取对数时，平方贡献2 ln q，除数贡献−ln 2，最后整个括号再乘−kᴮT，才得到A。
+===画面===
+const q=2+2*t;
+const s=42*q;
+const left=320-s/2;
+const top=150-s/2;
+const z=q*q/2;
+frame(left,top,s,s,blue,3);
+for(let i=0;i<40;i++){
+const u=(i+0.5)/40;
+line(left+u*s,top+s,left+u*s,top+u*s,gold,s/40,0.65);
+}
+line(left,top,left+s,top+s,ink,2);
+dash(left,top,left+s,top+s,muted,1);
+line(left,top+s+18,left+s,top+s+18,blue,2);
+line(left,top+s+12,left,top+s+24,blue,2);
+line(left+s,top+s+12,left+s,top+s+24,blue,2);
+line(left-18,top,left-18,top+s,blue,2);
+line(left-24,top,left-12,top,blue,2);
+line(left-24,top+s,left-12,top+s,blue,2);
+mark(320,top+s+42,"q",ink);
+mark(left-42,150,"q",ink);
+mark(left+s*0.72,top+s*0.25,"q²",blue);
+mark(left+s*0.28,top+s*0.73,"Z",ink);
+arrow(480,100,480,190,red,3);
+mark(527,145,"−ln",red);
+meter("配分函数",z,2,"",gold);
+meter("自由能",-1.380649*3*log(z),2,"zJ",blue);

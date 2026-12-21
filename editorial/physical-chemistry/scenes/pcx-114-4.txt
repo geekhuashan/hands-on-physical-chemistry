@@ -1,0 +1,31 @@
+体积翻倍，压力怎么变？
+拉出活塞
+蓝色气体占据的筒长表示体积V，点数始终相同，表示物质的量固定。恒温下，活塞从一升移到两升，气体体积翻倍，压力p减半。活塞面积固定，所以表示气体推力的金箭头也缩短到一半。
+===画面===
+const volume=1+t
+const pressure=0.100*8.314*300/(0.001*volume)
+const piston=73+225*volume
+box(73,87,piston-79,125,blue,0.13,3)
+line(73,87,565,87,ink,3)
+line(73,212,565,212,ink,3)
+line(73,87,73,212,ink,3)
+for(let i=0;i<24;i++){
+const row=floor(i/8)
+const column=i-8*row
+const x=73+(piston-79)*(column+0.54+0.18*sin(i*5.7+6*t))/8
+const y=(row==0 ? 108 : row==1 ? 137 : 192)+7*cos(i*4.1+5*t)
+dot(x,y,3,blue,0.78)
+}
+box(piston-6,87,12,125,ink,1,2)
+line(piston+6,149,587,149,ink,5)
+const reach=98*pressure/249420
+arrow(piston-reach-9,165,piston-9,165,gold,4)
+mark(piston-reach/2-9,59,"p",gold)
+line(73,239,piston,239,blue,2)
+line(73,233,73,245,blue,2)
+line(piston,233,piston,245,blue,2)
+dash(298,217,298,231,muted,2)
+dash(523,217,523,231,muted,2)
+mark((73+piston)/2,263,"V",blue)
+meter("体积",volume,2,"L",blue)
+meter("压力",pressure/1000,1,"kPa",gold)

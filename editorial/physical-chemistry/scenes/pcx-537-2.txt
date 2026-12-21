@@ -1,0 +1,34 @@
+读数里哪一截才来自蓝液？
+增加标样浓度
+这里假设S₀为0.050，ε为一万，l固定为1厘米。蓝液变浓，右侧蓝色括线εlc从0.100长到0.400，灰色底段始终不动。总高度S先减去这段S₀，再除以εl，就能把蓝液贡献换回浓度c。
+===画面===
+const c=0.000010+0.000030*t;
+const contribution=10000*c;
+const total=0.05+contribution;
+const top=250-400*total;
+const joint=230;
+frame(100,55,250,200,muted,3,1,12);
+box(108,80,234,167,blue,0.10+0.25*t,6);
+line(108,80,342,80,blue,2);
+line(85,155,365,155,gold,8,0.65);
+arrow(365,155,390,155,gold,3);
+dash(112,110,338,110,muted,1);
+line(112,103,112,117,muted,2);
+line(338,103,338,117,muted,2);
+mark(225,104,"l",ink);
+for(let i=0;i<40;i++){
+const x=126+27*(i-8*floor(i/8));
+const y=98+32*floor(i/8);
+dot(x,y,3,blue,clip(10+30*t-i));
+}
+line(455,250,505,250,muted,2);
+line(480,250,480,joint,muted,7);
+line(480,joint,480,top,blue,7);
+line(468,joint,492,joint,ink,2);
+line(468,top,492,top,blue,2);
+dash(350,80,440,80,faint,1);
+mark(537,240,"S₀",muted);
+mark(538,(joint+top)/2,"εlc",blue);
+mark(480,top-24,"S",ink);
+meter("浓度",c,6,"mol/L",blue);
+meter("吸光度",total,3,"",gold);

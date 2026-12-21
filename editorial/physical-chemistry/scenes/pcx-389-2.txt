@@ -1,0 +1,32 @@
+两项取半怎么就剩下b？
+增加加盐量
+把面积当作浓度的示意账，左蓝块记钠的b，右青块记氯的b，两块随加盐一起长高。沿虚线取上半，每种留下b的一半，拼起来恰好是一整块。b从0.005增至0.010时，I_b也同样翻倍，所以½(b+b)=b。
+===画面===
+const b=0.005+0.005*t;
+const h=160*b/0.010;
+const y=75;
+const mid=y+h/2;
+line(100,255,540,255,faint,1);
+box(120,y,200,h/2,blue,0.8);
+box(320,y,200,h/2,aqua,0.8);
+box(120,mid,200,h/2,blue,0.16);
+box(320,mid,200,h/2,aqua,0.16);
+frame(120,y,400,h,ink,2);
+line(320,y,320,y+h,ink,2);
+dash(105,mid,535,mid,red,2);
+for(let i=0;i<8;i++){
+const x=135+50*i;
+line(x,mid+8,x+22,mid+h/2-8,muted,1,0.45);
+}
+line(110,y,100,y,muted,2);
+line(100,y,100,mid,muted,2);
+line(100,mid,110,mid,muted,2);
+line(530,y,540,y,muted,2);
+line(540,y,540,y+h,muted,2);
+line(530,y+h,540,y+h,muted,2);
+mark(220,45,"b",blue);
+mark(420,45,"b",aqua);
+mark(73,y+h/4,"½",red);
+mark(568,y+h/2,"b",ink);
+meter("加盐量",b,3,"mol/kg",gold);
+meter("离子强度",b,3,"mol/kg",blue);

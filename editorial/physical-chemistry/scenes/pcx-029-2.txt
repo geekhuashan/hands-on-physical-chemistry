@@ -1,0 +1,38 @@
+密度翻倍，为何要扣四倍？
+把气体压密
+近壁蓝点渐显，表示固定厚度内的平均分子数增加。红箭头朝筒内，长度表示单个分子的平均回拉强度。摩尔体积减半时，两者都翻倍，压强扣减量便从0.137增至0.548兆帕。
+===画面===
+const vm=0.001-0.0005*t
+const ratio=0.001/vm
+const att=-0.137/(vm*vm)/1000000
+const gap=72/ratio
+box(95,49,418,200,blue,0.06)
+box(447,49,66,200,blue,0.12)
+dash(447,49,447,249,muted,1.5)
+line(95,49,518,49,muted,2)
+line(95,249,518,249,muted,2)
+box(513,44,23,210,ink,0.85,3)
+for(let i=0;i<25;i++){
+const col=i%5
+const row=floor(i/5)-2
+const x=420-col*(57/ratio)+5*sin(i*7+t*9)
+const y=149+row*gap+5*cos(i*5+t*7+col)
+const opacity=clip((y-55)/15)*clip((243-y)/15)
+if(y>55){
+if(y<243){
+dot(x,y,4.5,blue,opacity)
+}
+}
+}
+for(let i=0;i<6;i++){
+const x=489+5*sin(i*7+t*9)
+const y=69+i*32+5*cos(i*5+t*7)
+const opacity=i%2==0?1:ratio-1
+if(opacity>0){
+dot(x,y,5.5,blue,opacity)
+arrow(x-8,y,x-8-18*ratio,y,red,2.6,opacity)
+}
+}
+mark(569,148,"−",red)
+meter("摩尔密度",1/vm,0,"mol/m³",blue)
+meter("吸引项",att,3,"MPa",red)

@@ -1,0 +1,38 @@
+水速翻倍，Pe为啥也翻倍？
+加快沿线水流
+蓝线标出固定距离，扩散系数也固定。水速从每秒半毫米增至一毫米，金点两秒走过的距离从一毫米增至两毫米，越过蓝色虚线所需时间减半，佩克莱数从一千增至两千。
+===画面===
+const u = 0.0005*(1+t)
+const L = 0.001
+const D = 5*pow(10,-10)
+const travel = 2*u
+const start = 124
+const scale = 200/L
+const current = start+scale*travel
+const gate = start+scale*L
+frame(68,91,504,104,muted,2,0.7,20)
+box(73,99,494,88,aqua,0.09,15)
+for(let i=0;i<6;i++){
+const x = 91+81*i
+line(x,111,x+31,111,aqua,2,0.45)
+line(x+12,175,x+46,175,aqua,2,0.45)
+}
+line(start,208,start+2*scale*L,208,muted,2)
+for(let i=0;i<9;i++){
+const x = start+i*scale*L/4
+line(x,208,x,216+6*(i==0?1:i==4?1:i==8?1:0),muted,2)
+}
+dash(start,96,start,205,muted,1)
+dash(gate,84,gate,226,blue,2)
+arrow(117,65,117+125*u/0.001,65,blue,3)
+mark(92,65,"u",blue)
+line(start,144,current,144,gold,3,0.55)
+ring(start,144,8,muted,2)
+oval(current,144,24,13,gold,0.23)
+dot(current,144,8,gold)
+line(start,245,gate,245,blue,2)
+line(start,239,start,251,blue,2)
+line(gate,239,gate,251,blue,2)
+mark((start+gate)/2,269,"L",blue)
+meter("过线时间",L/u,2,"s",gold)
+meter("佩克莱数",u*L/D,0,"1",blue)

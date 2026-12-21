@@ -1,0 +1,32 @@
+为什么用一减掉最后的幂？
+改变添水量
+整条刻度带代表起初的8毫克，等分成8格。蓝段占qⁿ，三轮后还留在杯里。每轮添20毫升时，蓝段正好占一格，也就是1毫克。整条减去这段，余下七格归水槽，所以Sₙ等于7毫克。
+===画面===
+const q = 20/(40+40*t)
+const n = 3
+const m = 8
+const left = m*pow(q,n)
+const split = 542-56*left
+box(94,112,448,42,faint,0.55,5)
+box(94,112,split-94,42,gold,0.46,4)
+box(split,112,542-split,42,blue,0.68)
+frame(94,112,448,42,ink,2,1,5)
+for(let i=1;i<8;i++){
+const x = 94+56*i
+line(x,141,x,154,ink,1.25,0.65)
+}
+line(split,106,split,159,blue,2)
+line(94,79,542,79,muted,2)
+line(94,74,94,86,muted,2)
+line(542,74,542,86,muted,2)
+mark(318,52,"m₀",ink)
+const b = (split+542)/2
+line(b,101,b,93,blue,1.5)
+line(b,93,568,93,blue,1.5)
+mark(588,93,"qⁿ",blue)
+line(94,176,split,176,gold,2)
+line(94,168,94,182,gold,2)
+line(split,168,split,182,gold,2)
+mark((94+split)/2,204,"Sₙ",ink)
+meter("杯中剩余",left,3,"毫克",blue)
+meter("累计排出",m-left,3,"毫克",gold)

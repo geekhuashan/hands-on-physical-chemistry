@@ -1,0 +1,40 @@
+光面角度怎么量出能差？
+延长所取滴边
+示意中θY固定为60°。青色滴边取到两厘米时，紫色箭头向左的投影仍是原长的一半，恰好抵住向右的金箭头。两边同除滴边长度，固气与固水的单位面积自由能差就是γLV的一半。
+===画面===
+const L=1+t
+const x=352
+const y=182
+const h=50
+const R=2*h
+const cx=x-sqrt(3)*h
+const cy=y+h
+const ox=44*L
+const oy=29*L
+const F=64*L
+const px=x-F/2
+const py=y-F*sqrt(3)/2
+line(96,y,540,y,muted,1.5)
+dash(96+ox,y-oy,540,y-oy,faint,1)
+arc(cx+ox,cy-oy,R,7*pi/6,11*pi/6,aqua,2,0.58)
+line(cx+ox,y-h-oy,cx,y-h,aqua,2,0.5)
+line(cx-sqrt(3)*h,y,cx-sqrt(3)*h+ox,y-oy,aqua,2,0.5)
+for(let i=0;i<46;i++){
+const a=cx-sqrt(3)*h+2*sqrt(3)*h*(i+0.5)/46
+const b=cy-sqrt(R*R-(a-cx)*(a-cx))
+line(a,b,a,y,aqua,4,0.14)
+}
+arc(cx,cy,R,7*pi/6,11*pi/6,aqua,3)
+line(x,y,x+ox,y-oy,aqua,4)
+mark(x+ox/2+14,y-oy/2-14,"L",aqua)
+arc(x,y,31,pi,4*pi/3,ink,1.5)
+mark(292,158,"θY",ink)
+dash(px,py,px,y,muted,1.5)
+arrow(x,y,px,py,violet,3)
+arrow(x,y,px,y,blue,3)
+arrow(x,y,x+F/2,y,gold,3)
+dot(x,y,4,ink)
+mark(px-13,py+7,"F",violet)
+mark(x+F/2+16,y+24,"Fₛ",gold)
+meter("所取滴边",L,2,"cm",aqua)
+meter("投影力除张力",L/2,2,"cm",blue)

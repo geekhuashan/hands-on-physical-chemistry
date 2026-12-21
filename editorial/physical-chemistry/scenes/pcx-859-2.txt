@@ -1,0 +1,34 @@
+收紧时哪笔能量涨得更快？
+收紧轨道
+蓝方块的边长表示ζ，面积表示动能随ζ的平方增长。右侧箭头首尾相接，红色核吸引能向下扣减，蓝色动能和青色电子排斥能向上累加。吸引能的大小和排斥能都正比于ζ，金点标出总能量。
+===画面===
+const z=1+t
+const kinetic=z*z
+const nuclear=-4*z
+const repulsion=5*z/8
+const s=40*z
+const base=64
+const scale=25
+const low=base-scale*nuclear
+const up=low-scale*kinetic
+const end=up-scale*repulsion
+box(164-s,217-s,s,s,blue,0.19)
+frame(164-s,217-s,s,s,blue,2)
+line(164-s,230,164,230,muted,1)
+line(164-s,225,164-s,235,muted,1)
+line(164,225,164,235,muted,1)
+mark(164-s/2,253,"ζ",ink)
+mark(164-s/2,217-s/2,"ζ²",blue)
+dash(260,base,570,base,muted,1)
+arrow(300,base,300,low,red,4)
+line(300,low,403,low,muted,1)
+arrow(403,low,403,up,blue,4)
+line(403,up,503,up,muted,1)
+arrow(503,up,503,end,aqua,4)
+line(503,end,559,end,muted,1)
+dot(559,end,5,gold)
+mark(270,(base+low)/2,"Vₙ",red)
+mark(376,(low+up)/2,"T",blue)
+mark(600,(up+end)/2,"Vₑₑ",aqua)
+meter("动能",kinetic,2,"Eₕ",blue)
+meter("总能量",kinetic+nuclear+repulsion,3,"Eₕ",gold)

@@ -1,0 +1,30 @@
+吸引项为何跟平方有关？
+扩大分布体积
+紫色正方形的边长ℓ代表摩尔体积的倒数，面积ℓ²代表倒数的平方。摩尔体积加倍时，边长减半，面积缩到四分之一。红色减号表示从压强中扣除这项吸引修正，扣除量不随温度变化。
+===画面===
+const vm=0.010+0.010*t;
+const inv=1/vm;
+const side=1.7*inv;
+const correction=0.36*inv*inv;
+const left=220;
+const bottom=230;
+frame(left,60,170,170,faint,2);
+box(left,bottom-side,side,side,violet,0.13);
+frame(left,bottom-side,side,side,violet,3);
+for(let i=0;i<9;i++){
+const f=(i+1)/10;
+line(left+f*side,bottom-side,left+f*side,bottom,violet,1,0.3);
+line(left,bottom-f*side,left+side,bottom-f*side,violet,1,0.3);
+}
+line(left,250,left+side,250,violet,2);
+line(left,244,left,256,violet,2);
+line(left+side,244,left+side,256,violet,2);
+mark(left+side/2,277,"ℓ",violet);
+arrow(left+side+18,bottom-side/2,455,bottom-side/2,red,3);
+arc(482,bottom-side/2,20,0.25*pi,1.75*pi,ink,2);
+line(482,bottom-side/2,494,bottom-side/2-11,red,3);
+line(467,bottom-side/2+24,497,bottom-side/2+24,red,3);
+mark(505,bottom-side/2+52,"−",red);
+mark(305,35,"ℓ²",violet);
+meter("体积倒数",inv,0,"mol/m³",violet);
+meter("吸引扣压",correction,0,"Pa",red);

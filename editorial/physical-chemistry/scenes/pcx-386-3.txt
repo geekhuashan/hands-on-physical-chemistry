@@ -1,0 +1,34 @@
+两个正号为什么只算一个粒子？
+加水稀释
+示意中，每排一个蓝点和两个青点。蓝点上的两个正号都归同一颗钙离子，数粒子时它只占一份。水从 1.00 升加到 2.00 升，三份粒子摊得更开，但 cions 始终是 cCa 的三倍。
+===画面===
+const V=1+t
+const w=275*V
+const left=320-w/2
+box(left,70,w,163,aqua,0.09,18)
+frame(left,70,w,163,muted,2,1,18)
+line(left+12,87,left+w-12,87,aqua,1.5,0.45)
+for(let i=0;i<3;i++){
+const y=112+43*i
+const xCa=left+w*(0.23+0.018*sin(2*pi*t+i))
+const xCl1=left+w*(0.50+0.023*sin(pi*t+i))
+const xCl2=left+w*(0.77-0.020*sin(pi*t+i))
+dot(xCa,y,14,blue,0.9)
+line(xCa-9,y,xCa-1,y,ink,1.5)
+line(xCa-5,y-4,xCa-5,y+4,ink,1.5)
+line(xCa+1,y,xCa+9,y,ink,1.5)
+line(xCa+5,y-4,xCa+5,y+4,ink,1.5)
+dot(xCl1,y,11,aqua,0.9)
+dot(xCl2,y,11,aqua,0.9)
+line(xCl1-4,y,xCl1+4,y,ink,1.5)
+line(xCl2-4,y,xCl2+4,y,ink,1.5)
+}
+mark(left+w*0.23,42,"Ca",blue)
+mark(left+w*0.50,42,"Cl",aqua)
+mark(left+w*0.77,42,"Cl",aqua)
+line(left+4,253,left+w-4,253,violet,1.5)
+line(left+4,247,left+4,259,violet,1.5)
+line(left+w-4,247,left+w-4,259,violet,1.5)
+mark(320,276,"V",violet)
+meter("钙浓度",0.010/V,3,"mol/L",blue)
+meter("总离子浓度",0.030/V,3,"mol/L",aqua)

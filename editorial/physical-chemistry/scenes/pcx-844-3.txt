@@ -1,0 +1,37 @@
+余弦怎样走完一次往返？
+推进振动时刻
+取10克珠子、κ为4牛顿每米，A为5毫米，忽略阻尼。左侧金点匀速绕圆，水平虚线把它的高度送到右侧位移曲线。半径对应A，高度对应Acos(ωt)。转过π时到上端，转过2π才回到下端，用时约0.314秒。
+===画面===
+const theta=2*pi*t;
+const tau=theta/20;
+const x=0.005*cos(theta);
+const cx=130+65*sin(theta);
+const cy=150+65*cos(theta);
+const gx=285+300*t;
+line(65,150,195,150,faint,1);
+line(130,80,130,220,faint,1);
+ring(130,150,65,blue,2);
+line(130,150,cx,cy,gold,3);
+dot(130,150,3,muted);
+dot(cx,cy,6,gold);
+arc(130,150,25,pi/2-theta,pi/2,aqua,2);
+mark(95,55,"A",ink);
+arrow(275,150,595,150,muted,2);
+arrow(285,60,285,245,muted,2);
+mark(602,150,"t",ink);
+mark(265,55,"x",ink);
+dash(285,85,585,85,faint,1);
+dash(285,215,585,215,faint,1);
+dash(435,75,435,230,faint,1);
+dash(585,75,585,230,faint,1);
+for(let i=0;i<80;i++){
+const p=2*pi*i/80;
+const q=2*pi*(i+1)/80;
+line(285+300*i/80,150+65*cos(p),285+300*(i+1)/80,150+65*cos(q),blue,3);
+}
+dash(cx,cy,gx,cy,aqua,2);
+line(gx,150,gx,cy,gold,3);
+dot(gx,cy,6,gold);
+mark(585,255,"T",ink);
+meter("时刻",tau,3,"s",aqua);
+meter("位移",x,4,"m",gold);

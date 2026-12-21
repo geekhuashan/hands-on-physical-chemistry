@@ -1,0 +1,31 @@
+速度翻倍，墙受力为何变四倍？
+加快粒子
+蓝点沿盒宽 L 往返，右墙的金箭头表示一次反弹交给墙的冲量。示意中把速度加倍，金箭头变为两倍，走完同样的往返路程只需一半时间。同样长的时间里，墙接到两倍次数、每次两倍的冲量，所以 F₁ 变为四倍。
+===画面===
+const L=0.1
+const m=6.64e-27
+const v=500*(1+t)
+const phase=4*t+2*t*t
+const leg=phase-2*floor(phase/2)
+const direction=leg<1?1:-1
+const x=112+368*(leg<1?leg:2-leg)
+frame(112,101,368,103,muted,2,1,3)
+box(480,101,13,103,muted,0.3,2)
+line(480,101,480,204,ink,3)
+dash(114,152,478,152,faint,2)
+for(let i=0;i<6;i++){
+line(482,108+16*i,491,102+16*i,muted,1,0.7)
+}
+oval(x,168,12,3,faint)
+dot(x,152,10,blue)
+dot(x-3,149,2,aqua)
+arrow(x,127,x+direction*(25+26*t),127,blue,3)
+arrow(494,152,494+52*v/500,152,gold,4)
+mark(545,107,"2m",ink)
+mark(590,107,"|vₓ|",ink)
+line(112,222,112,243,muted,1)
+line(480,222,480,243,muted,1)
+line(112,235,480,235,muted,2)
+mark(296,259,"L",ink)
+meter("碰墙频率",v/(2*L)/1000,2,"kHz",blue)
+meter("平均力",m*v*v/L/1e-21,1,"zN",gold)

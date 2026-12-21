@@ -1,0 +1,32 @@
+分压稳了，分子还在跑吗？
+观察双向交换
+虚线是液面，蓝点向上穿过液面，青点向下穿过液面。两个累计数从滑块起点计起，每过一对就各加一。μˡ和μᵍ相等时，两向交换仍在继续，气相中的香气量保持不变。
+===画面===
+const elapsed = 8*t
+const count = floor(18*elapsed)
+frame(105,46,430,211,muted,3,1,18)
+box(110,151,420,101,aqua,0.12,12)
+line(105,59,535,59,ink,4)
+dash(112,151,528,151,muted,1.5,0.85)
+arrow(150,194,150,106,blue,3)
+arrow(490,106,490,194,aqua,3)
+mark(560,104,"μᵍ",ink)
+mark(560,205,"μˡ",ink)
+for(let i=0;i<14;i++){
+const x = 135+28*i
+const y = 220+13*sin(i*2.4+2*pi*t)
+dot(x,y,3.4,aqua,0.55)
+}
+for(let i=0;i<4;i++){
+const x = 197+78*i
+dot(x,83+8*cos(i*2.6),3.5,blue,0.55)
+}
+for(let i=0;i<6;i++){
+const age = 3*elapsed+i/6
+const phase = age-floor(age)
+const offset = 12*(i-2.5)
+dot(249+offset+9*sin(pi*phase),196-90*phase,4,blue)
+dot(391-offset-9*sin(pi*phase),106+90*phase,4,aqua)
+}
+meter("飞出累计",count,0,"个",blue)
+meter("落回累计",count,0,"个",aqua)

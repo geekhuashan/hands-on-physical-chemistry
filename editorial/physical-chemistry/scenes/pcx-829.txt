@@ -1,0 +1,69 @@
+墨镜转到六十度还剩多少光？
+转到45°
+转到60°
+转镜片|拖动时镜框绕视线转动，镜片内白底逐渐变暗，外侧白边保持明亮作参照。|\theta:0\to45^\circ,\ 60^\circ
+取投影|右上蓝箭头随夹角张开，青色水平投影缩短，虚线把箭头尖端引回透光轴。|c_H=\cos\theta
+平方求数|琥珀方块边长跟随投影缩短，面积给出通过概率，下方亮点标出概率，计量条读出平均通过数。|\bar N=800\cos^2\theta
+假设每个角度均入射八百个同能量光子，采用理想线偏振模型，四十五度平均通过四百个，方块面积示意概率。
+屏前转动墨镜
+投影平方与概率
+慢慢转动镜框
+===画面===
+const u=ease(t,0,0.88), end=k===0?45:60, deg=end*u, a=deg*pi/180, c=cos(a), s=sin(a), p=c*c;
+const cx=157, cy=147, lx=cx-51*c, ly=cy-51*s, rx=cx+51*c, ry=cy+51*s;
+const gx=430, gy=107, r=59, ex=gx+r*c, ey=gy-r*s, side=55*c;
+const px=378+222*deg/90, py=261-79*p;
+frame(28,34,258,224,muted,3,1,12);
+box(36,42,242,198,ink,0.92,5);
+box(118,259,78,7,muted,1,3);
+line(157,258,157,266,muted,4);
+line(49,230,265,230,faint,1,0.5);
+line(cx-120*c,cy-120*s,cx-87*c,cy-87*s,muted,8);
+line(cx+87*c,cy+87*s,cx+120*c,cy+120*s,muted,8);
+line(cx-14*c,cy-14*s,cx+14*c,cy+14*s,muted,8);
+dot(lx,ly,40,faint);
+dot(rx,ry,40,faint);
+dot(lx,ly,37,ink,p);
+dot(rx,ry,37,ink,p);
+ring(lx,ly,40,muted,5);
+ring(rx,ry,40,muted,5);
+line(lx+27*s,ly-27*c,lx-27*s,ly+27*c,gold,3);
+line(rx+27*s,ry-27*c,rx-27*s,ry+27*c,gold,3);
+arrow(52,92,52,62,blue,3);
+arrow(262,208,262,178,blue,3);
+arc(cx,cy,104,-pi/2,-pi/2+a,gold,2,0.85);
+dot(cx+104*s,cy-104*c,4,gold);
+line(365,153,610,153,faint,1);
+line(365,gy,505,gy,muted,2);
+line(gx,137,gx,35,muted,2);
+arc(gx,gy,r,-pi/2,0,faint,1);
+mark(510,gy,"H",muted);
+mark(gx,25,"V",muted);
+dash(ex,ey,ex,gy,aqua,1.5);
+arrow(gx,gy,ex,ey,blue,3);
+arrow(gx,gy,ex,gy,aqua,4);
+dot(ex,ey,4,gold);
+arc(gx,gy,23,-a,0,gold,2);
+frame(542,49,55,55,faint,1);
+box(542,104-side,side,side,gold,0.65);
+line(542,112,542+side,112,aqua,3);
+dot(542+side,112,3,aqua);
+line(378,261,605,261,muted,2);
+line(378,261,378,172,muted,2);
+mark(611,274,"\u03b8",muted);
+mark(364,176,"P",muted);
+dash(378,221.5,600,221.5,faint,1);
+dash(489,182,489,261,faint,1);
+for(let i=0;i<60;i++){
+const d0=90*i/60, d1=90*(i+1)/60, x0=378+222*d0/90, x1=378+222*d1/90, y0=261-79*pow(cos(d0*pi/180),2), y1=261-79*pow(cos(d1*pi/180),2);
+line(x0,y0,x1,y1,blue,2,0.55);
+if(d1<=deg){
+line(x0,y0,x1,y1,aqua,3);
+}
+}
+dash(px,py,px,261,gold,1.5);
+dash(378,py,px,py,gold,1.5);
+ring(378,182,4,ink,1.5);
+dot(px,py,5,gold);
+meter("转角",deg,1,"°",gold);
+meter("平均通过",800*p,0,"个",aqua);

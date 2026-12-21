@@ -1,0 +1,30 @@
+深度没变，η怎么变小了？
+延长浸泡时间
+青绿尺的一整格是2√(Dt)。从100秒等到400秒，这一格伸到原来的两倍。红线始终钉在切面下0.60毫米处，金线量到的z也没变。拿同一段z除以变长的尺格，η就从约0.95降到0.47。
+===画面===
+const seconds=lerp(100,400,t)
+const length=2*sqrt(0.000000001*seconds)*1000
+const eta=0.60/length
+const x0=105
+const px=330
+const fixed=x0+0.60*px
+const end=x0+length*px
+box(77,80,490,80,aqua,0.15,32)
+frame(77,80,490,80,aqua,2,0.72,32)
+oval(105,120,27,40,aqua,0.30)
+line(x0,81,x0,159,blue,2)
+for(let i=0;i<9;i++){
+const x=x0+length*px*i/8
+line(x,200,x,200+(i%4==0?15:8),aqua,2)
+}
+box(x0,194,end-x0,6,aqua,0.75,2)
+line(x0,120,fixed,120,gold,4)
+dash(fixed,62,fixed,216,red,2)
+dot(fixed,120,5,red)
+dot(fixed,197,5,gold)
+mark(x0-15,237,"0",ink)
+mark(end+14,237,"1",aqua)
+mark((x0+fixed)/2,99,"z",ink)
+mark(fixed,41,"η",red)
+meter("一格尺长",length,2,"mm",aqua)
+meter("换算位置",eta,2,"1",gold)

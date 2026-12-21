@@ -1,0 +1,65 @@
+渗碳体析出半摩尔石墨会少多少能量？
+分解半摩尔
+分解一摩尔
+拆出碳|看抛光截面里每组的三个浅色铁粒和一个金色碳粒，碳粒移开后沿横向排成石墨。|\mathrm{Fe_3C}\to3\mathrm{Fe}+\mathrm{C_g}
+算能差|右图金点从初态沿蓝线向右下方走，每分解一摩尔便撤去二十千焦，添回十八千焦。|3\times5+3-20=-2
+读降幅|沿金点的横虚线比对起点高度，再用每摩尔减少的能量乘以已分解的摩尔数。|\Delta G=\xi\Delta_{\mathrm r}G
+恒温恒压下以假设值比较块体，略去界面和应变，半摩尔分解时自由能从二十降到十九千焦，滑条只表示转化进度。
+铸铁抛光截面
+块体自由能
+推进分解
+===画面===
+const limit=k===0?0.5:1, xi=limit*ease(t,0,0.94), energy=20-2*xi;
+const px=382+208*xi, py=58+162*xi;
+box(28,42,258,207,faint,0.23,24);
+box(34,48,246,195,muted,0.2,19);
+frame(28,42,258,207,muted,2,0.9,24);
+frame(34,48,246,195,ink,1,0.22,19);
+for(let j=0;j<8;j++){
+const grainX=48+30*j;
+line(grainX,61,grainX+10,57,muted,1,0.32);
+line(grainX,229,grainX+12,225,muted,1,0.32);
+}
+for(let i=0;i<8;i++){
+const row=floor(i/4), col=i-4*row, cx=72+56*col, cy=94+82*row;
+const p=clip(8*xi-i), s=p*p*(3-2*p);
+const fx=107+col*9, fy=133+82*row+1.5*sin(col*1.6);
+ring(cx,cy,19,blue,1.5,0.62*(1-s)+0.13);
+line(cx-8,cy-6,cx+8,cy-6,blue,1.4,0.75*(1-s));
+line(cx-8,cy-6,cx,cy+8,blue,1.4,0.75*(1-s));
+line(cx+8,cy-6,cx,cy+8,blue,1.4,0.75*(1-s));
+dot(cx-8-8*s,cy-6-8*s,3.8,ink,0.82);
+dot(cx+8+8*s,cy-6-5*s,3.8,ink,0.82);
+dot(cx,cy+8-4*s,3.8,ink,0.82);
+const carbonX=lerp(cx,fx,s), carbonY=lerp(cy-1,fy,s);
+if(p>0){
+dash(cx,cy-1,carbonX,carbonY,aqua,1,0.32*(1-s));
+}
+oval(carbonX,carbonY,3.8+3*s,3.8-1.2*s,gold,0.96);
+ring(carbonX,carbonY,5.5,gold,1.2,4*s*(1-s));
+}
+line(320,43,320,250,faint,1,0.68);
+for(let g=0;g<5;g++){
+const gx=382+52*g, gy=58+40.5*g;
+line(gx,49,gx,245,faint,1,0.55);
+line(382,gy,590,gy,faint,1,0.55);
+}
+arrow(382,245,607,245,muted,1.8);
+arrow(382,245,382,33,muted,1.8);
+mark(361,37,"G",ink);
+mark(606,267,"ξ",ink);
+dash(382,58,590,220,blue,2,0.52);
+const endX=382+208*limit, endY=58+162*limit;
+ring(endX,endY,7,blue,1.5,0.85);
+if(xi>0){
+dash(382,py,px,py,gold,1,0.62);
+dash(px,py,px,245,gold,1,0.62);
+line(382,58,px,py,blue,3.4,1);
+line(371,58,371,py,gold,1.5,0.82);
+line(367,58,375,58,gold,1.5,0.82);
+line(367,py,375,py,gold,1.5,0.82);
+}
+ring(382,58,5.5,ink,1.5,0.9);
+dot(px,py,4.6,gold,1);
+meter("已分解",xi,2,"mol",aqua);
+meter("自由能",energy,2,"kJ",gold);

@@ -1,0 +1,35 @@
+减去负能量怎么得正数？
+从末态往上量
+两条蓝线都在零线下方。把尺的起点移到末态E₂，刻度就改成从E₂向上数，这正是式子里的减E₂。拖到初态E₃时，金色尺段量完两层之间的距离，读到约3.03×10⁻¹⁹焦耳，这就是hν。
+===画面===
+const base=6.62607015*2.99792458*1.0968
+const gap=base*(1/4-1/9)
+const zero=48
+const lower=246
+const upper=zero+(lower-zero)*4/9
+const tip=lerp(lower,upper,t)
+dash(91,zero,545,zero,muted,2)
+mark(65,zero,"0",muted)
+line(112,upper,500,upper,blue,3)
+line(112,lower,500,lower,blue,3)
+mark(76,upper,"E₃",blue)
+mark(76,lower,"E₂",blue)
+line(165,zero,165,upper,muted,1)
+line(218,zero,218,lower,muted,1)
+line(158,zero,172,zero,muted,1)
+line(211,zero,225,zero,muted,1)
+box(330,upper-11,56,lower-upper+22,faint,0.65,5)
+frame(330,upper-11,56,lower-upper+22,muted,1,0.7,5)
+for(let i=0;i<11;i++){
+const y=lerp(lower,upper,i/10)
+line(331,y,i%5==0?351:341,y,muted,1)
+}
+box(357,tip,13,lower-tip,gold,0.8)
+line(353,lower,376,lower,gold,3)
+line(353,tip,401,tip,gold,3)
+line(471,upper,471,lower,gold,2)
+line(464,upper,478,upper,gold,2)
+line(464,lower,478,lower,gold,2)
+mark(525,(upper+lower)/2,"hν",ink)
+meter("已量能差",gap*t,2,"×10⁻¹⁹ J",gold)
+meter("剩余能差",gap*(1-t),2,"×10⁻¹⁹ J",blue)

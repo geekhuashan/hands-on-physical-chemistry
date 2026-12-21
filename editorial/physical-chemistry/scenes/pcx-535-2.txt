@@ -1,0 +1,30 @@
+两点靠近时，割线会贴向哪儿？
+缩短时间窗
+青点固定在照光20分钟处，金点沿蓝色曲线从右侧靠近。窗宽Δt从20分钟缩到1分钟，紫色割线逐渐贴近灰色切线。切线在画面上向右下倾，表示浓度随时间下降，斜率c′取负就是瞬时损失速率。
+===画面===
+const span=20-19*t
+const end=40*pow(2,-span/20)
+const x=240+8*span
+const y=245-2.4*end
+const slope=40*log(2)/20
+const tangentY=149+2.4*slope*span
+arrow(80,250,588,250,muted,1.5)
+arrow(80,250,80,32,muted,1.5)
+dash(80,149,240,149,faint,1.5)
+dash(240,149,240,250,muted,1,0.6)
+dash(x,y,x,250,muted,1,0.6)
+for(let i=0;i<60;i++){
+line(80+8*i,245-192*pow(2,-i/20),88+8*i,245-192*pow(2,-(i+1)/20),blue,2.5)
+}
+line(144,149-2.4*slope*12,464,149+2.4*slope*28,muted,2.5)
+line(144,149-(y-149)*96/(x-240),464,149+(y-149)*224/(x-240),violet,2.5,0.8)
+line(x,y,x,tangentY,red,2.5)
+line(240,246,x,246,gold,3)
+dot(240,149,4,aqua)
+dot(x,y,3,gold)
+mark(56,34,"c",ink)
+mark(603,266,"t",ink)
+mark((240+x)/2,272,"Δt",ink)
+mark(144,140,"c′",muted)
+meter("窗宽",span,1,"min",gold)
+meter("平均损失",(40-end)/span,2,"mg/(L·min)",violet)

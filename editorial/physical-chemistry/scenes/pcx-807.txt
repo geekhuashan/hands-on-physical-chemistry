@@ -1,0 +1,79 @@
+同高出发的氧会一起碰到苹果吗？
+初距 2 mm
+初距 4 mm
+切面放氧|白色虚线标出共同的出发高度，拖动滑条，蓝色氧云便在苹果切面上方逐渐散开。|x(0)=a
+镜像扣除|从原来的扩散峰扣去切面下的镜像峰，越靠近切面蓝带越短，到了切面密度恰好为零。|P=G(x-a)-G(x+a)
+首碰比例|停表越晚，右图两条金线越向中央靠拢，两侧金色尾面积之和就是已首次碰面的比例。|F=\operatorname{erfc}(a/\sqrt{4Dt})
+蓝带宽度示意存活密度，假设静止空气中扩散系数为每秒二十平方毫米，初距两毫米时，零点零五秒内约有百分之十五点七碰面。
+半只苹果
+高斯双尾
+推进扩散时间
+===画面===
+const a=k===0?2:4;
+const u=ease(t,0,0.94), elapsed=0.05*u, spread=sqrt(80*elapsed), s=max(spread,0.022);
+const z=a/s, p=1/(1+0.3275911*z);
+const hit=elapsed>0?exp(-z*z)*p*(0.254829592+p*(-0.284496736+p*(1.421413741+p*(-1.453152027+p*1.061405429)))):0;
+const surface=199, scale=20, startY=surface-a*scale;
+const leftCenter=154, graphCenter=484, baseline=242, zScale=26, peak=170;
+const gate=min(z,4.5), gateX=gate*zScale, gateY=baseline-peak*exp(-gate*gate);
+box(20,18,274,264,faint,0.08,17);
+box(348,18,272,264,faint,0.08,17);
+for(let i=0;i<9;i++){
+const tickY=surface-i*scale;
+line(42,tickY,239,tickY,faint,1,0.25);
+line(42,tickY,50,tickY,muted,1,0.68);
+}
+line(46,199,46,36,muted,1,0.65);
+arrow(46,46,46,32,muted,1.5,0.8);
+mark(46,24,"x",ink);
+dash(55,startY,258,startY,ink,1,0.58);
+for(let i=0;i<81;i++){
+const h=i*0.1, y=surface-h*scale;
+const density=(exp(-pow((h-a)/s,2))-exp(-pow((h+a)/s,2)))/(sqrt(pi)*s);
+const half=92*(1-exp(-2*density));
+if(elapsed>0&&half>0.15){
+line(leftCenter-half,y,leftCenter+half,y,blue,2.4,0.85);
+}
+}
+for(let i=0;i<9;i++){
+dot(88+16*i,startY,2.7,aqua,1-ease(spread,0.022,0.3));
+}
+box(34,258,245,16,gold,0.3,5);
+line(44,263,268,263,gold,1,0.34);
+oval(154,256,84,9,faint,0.52);
+oval(129,217,66,40,red,0.92);
+oval(178,217,67,40,red,0.92);
+arc(178,217,37,0.18,1.09,gold,2,0.55);
+oval(154,201,90,16,gold,1);
+oval(154,199,86,13,ink,0.87);
+oval(154,198,69,8,gold,0.27);
+oval(147,200,4,2.1,red,0.92);
+oval(161,200,4,2.1,red,0.92);
+line(68,surface,240,surface,aqua,1.8,0.95);
+for(let i=0;i<5;i++){
+const dy=i*40;
+line(366,baseline-dy,602,baseline-dy,faint,1,0.35);
+}
+for(let i=0;i<90;i++){
+const q0=i*0.05, q1=q0+0.05, lo=max(gate,q0), mid=(lo+q1)*0.5;
+if(q1>lo){
+const w=(q1-lo)*zScale, top=baseline-peak*exp(-mid*mid);
+box(graphCenter+lo*zScale,top,w,baseline-top,gold,0.65);
+box(graphCenter-q1*zScale,top,w,baseline-top,gold,0.65);
+}
+const y0=baseline-peak*exp(-q0*q0), y1=baseline-peak*exp(-q1*q1);
+line(graphCenter+q0*zScale,y0,graphCenter+q1*zScale,y1,aqua,2,0.95);
+line(graphCenter-q0*zScale,y0,graphCenter-q1*zScale,y1,aqua,2,0.95);
+}
+arrow(365,baseline,607,baseline,muted,1.5);
+arrow(graphCenter,baseline,graphCenter,46,muted,1.5,0.75);
+mark(484,32,"g",ink);
+mark(605,261,"z",ink);
+if(z<4.5){
+dash(graphCenter-gateX,baseline,graphCenter-gateX,gateY,gold,1.4,0.9);
+dash(graphCenter+gateX,baseline,graphCenter+gateX,gateY,gold,1.4,0.9);
+dot(graphCenter-gateX,gateY,3.6,gold);
+dot(graphCenter+gateX,gateY,3.6,gold);
+}
+meter("扩散时间",1000*elapsed,1,"ms",blue);
+meter("首碰比例",100*hit,k===0?1:2,"%",gold);

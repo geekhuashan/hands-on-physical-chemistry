@@ -1,0 +1,77 @@
+炭包升温后，分压够留住气味吗？
+跟随平衡分压
+维持0.10帕
+炭粒升温|暖气旁的炭粒逐渐升温，蓝色孔隙里的青点标出升温前吸附的那份气味。|q=q_1
+沿线找压|沿右图从室温点向左上滑，倒数温度逐渐减小，守住原有留量所需的分压沿直线上升。|\ln(p/p_1)=\frac{q_{st}}R(1/T_1-1/T)
+暖处分岔|把右图的对数差取指数再乘初始分压，若红点低于金点，炭粒就有净放出气味的趋势。|p=p_1e^{\Delta\ln p}
+假设等量吸附热恒为30千焦每摩尔，炭从293升至303开尔文时，保住原留量约需0.15帕，粒子与箭头均为示意。
+暖气旁的炭粒
+等量吸附线
+慢慢升高温度
+===画面===
+const u=ease(t,0,0.92), temp=293+10*u, inv=1/temp, span=(1/293-inv)/(1/293-1/303);
+const logRatio=30000/8.314*(1/293-inv), required=0.10*exp(logRatio), lack=k===1?1-exp(-logRatio):0;
+const gx=585-193*span, gy=218-150*span;
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.55);
+box(24,219,260,12,muted,0.35,4);
+box(36,231,7,29,muted,0.45,2);
+box(266,231,7,29,muted,0.45,2);
+box(32,126,76,80,blue,0.16,10);
+frame(32,126,76,80,muted,2,10);
+for(let i=0;i<5;i++){
+const rib=40+13*i;
+box(rib,132,8,68,gold,0.14+0.53*u,4);
+line(rib+3,139,rib+3,192,gold,1,0.21+0.42*u);
+}
+for(let i=0;i<3;i++){
+const hx=44+23*i, hy=113-35*u+5*sin(6*pi*u+i);
+arrow(hx,hy,hx+5,hy-18,gold,2,0.17+0.66*u);
+}
+box(128,67,151,151,blue,0.1,18);
+frame(128,67,151,151,muted,2,18);
+line(140,87,140,149,ink,2,0.2);
+box(148,60,111,15,blue,0.72,5);
+line(159,65,247,65,ink,1,0.4);
+line(252,67,252,39,muted,4);
+line(252,39,279,39,muted,4);
+arrow(275,48,260,48,aqua,2,0.18+(1-k)*0.64*u);
+for(let i=0;i<8;i++){
+const cx=151+34*(i-4*floor(i/4))+9*floor(i/4), cy=198-25*floor(i/4)+3*sin(i*4);
+oval(cx,cy,15,11,blue,0.55);
+oval(cx-3,cy-1,8,5,faint,0.93);
+dot(cx-3,cy-1,2.6,aqua);
+}
+for(let i=0;i<6;i++){
+const phase=u*2.1+i*0.173-floor(u*2.1+i*0.173), px=155+19*i+4*sin(2*pi*phase+i), py=151-(29+6*i)*phase;
+if(k===0 || i<3 || i===3){
+dot(px,py,2.4,aqua,i<3?0.65:0.17+0.62*u);
+}
+}
+if(k===1 && u>0){
+arrow(187,164,176,130,red,2,clip(4*lack));
+arrow(216,164,222,122,red,2,clip(4*lack));
+arrow(242,166,252,137,red,2,clip(4*lack));
+}
+for(let i=0;i<5;i++){
+const xx=392+48*i, yy=68+37.5*i;
+line(xx,57,xx,243,faint,1,0.58);
+line(375,yy,591,yy,faint,1,0.58);
+}
+arrow(375,243,603,243,muted,2);
+arrow(375,243,375,47,muted,2);
+mark(591,267,"1/T",ink);
+mark(353,51,"ln(p/p°)",ink);
+line(392,68,585,218,blue,2,0.48);
+line(585,218,gx,gy,aqua,3);
+dash(375,gy,gx,gy,gold,1,0.55);
+dash(gx,gy,gx,243,gold,1,0.55);
+dash(375,218,585,218,muted,1,0.62);
+ring(585,218,5,ink,1.5,0.8);
+if(k===1 && u>0){
+dash(gx,gy,gx,218,red,2,clip(5*lack));
+dot(gx,218,4,red,clip(8*lack));
+}
+dot(gx,gy,5,gold);
+meter("炭粒温度",temp,1,"K",blue);
+meter("保量分压",required,3,"Pa",blue);

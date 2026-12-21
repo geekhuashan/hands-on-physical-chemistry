@@ -1,0 +1,69 @@
+透明片转过两弧度，墨点会挪吗？
+能量 0.658 eV
+能量 1.316 eV
+叠片|拖动滑条让透明片上的金箭头开始转，沿底纸横向看，蓝色密度曲线和墨点都留在原位。|\psi(x,t)=\phi(x)a(t)
+沿圆转|固定能量除以约化普朗克常数得到角速度，看右图青色切线指向箭头尖下一瞬的方向。|\frac{da}{dt}=-\frac{iE}{\hbar}a
+数转角|到一飞秒时对比两档扫过的圆弧，第二档转角加倍，箭头长度仍为一，底纸密度照旧。|a=e^{-iEt/\hbar},\ \rho=|\phi|^2
+假设电子处于单个能量本征态且哈密顿算符恒定，墨点仅作示意，主档一飞秒顺时针转约一弧度。
+透明片与底纸
+相位复平面
+推进演化时间
+===画面===
+const elapsed=min(1,t/0.96),energy=0.658*(1+k),angle=energy*elapsed/0.658;
+const cx=476,cy=148,r=87,px=cx+r*cos(angle),py=cy+r*sin(angle);
+const sx=113,sy=91,sr=29,tx=sx+sr*cos(angle),ty=sy+sr*sin(angle);
+box(29,78,252,190,faint,0.38,12);
+box(25,72,252,188,muted,0.16,12);
+frame(25,72,252,188,muted,1.4,0.52,12);
+line(41,245,262,245,muted,1,0.65);
+arrow(46,229,258,229,muted,1.3,0.9);
+mark(262,243,"x",ink);
+for(let i=0;i<9;i++){
+const gx=50+24*i;
+line(gx,224,gx,234,muted,1,0.65);
+}
+for(let i=0;i<48;i++){
+const q=i/48,n=(i+1)/48;
+line(50+192*q,210-63*pow(sin(pi*q),2),50+192*n,210-63*pow(sin(pi*n),2),blue,2.4,0.94);
+}
+for(let i=0;i<12;i++){
+const q=(i+0.5)/12,count=floor(7*pow(sin(pi*q),2)+0.5);
+for(let j=0;j<7;j++){
+if(j<count){
+dot(50+192*q+2.2*sin(8*i+5*j),221-8.8*j,2.15,blue,0.72);
+}
+}
+}
+box(57,33,163,105,aqua,0.07,10);
+frame(57,33,163,105,aqua,1.4,0.52,10);
+line(63,49,63,119,ink,1,0.28);
+line(195,43,208,43,aqua,2,0.42);
+line(195,49,208,49,aqua,2,0.42);
+ring(sx,sy,sr,muted,1,0.55);
+dash(sx,sy,sx+sr,sy,muted,1,0.7);
+arrow(sx,sy,tx,ty,gold,2.4,1);
+dot(sx,sy,2.5,ink,0.9);
+for(let i=0;i<5;i++){
+const offset=29*(i-2);
+line(cx+offset,49,cx+offset,245,faint,1,0.46);
+line(377,cy+offset,575,cy+offset,faint,1,0.46);
+}
+arrow(366,cy,595,cy,muted,1.5,0.88);
+arrow(cx,252,cx,35,muted,1.5,0.88);
+mark(604,cy,"Re",ink);
+mark(cx+21,34,"Im",ink);
+ring(cx,cy,r,blue,1.5,0.56);
+dash(px,py,px,cy,muted,1,0.68);
+dash(px,py,cx,py,muted,1,0.68);
+const arcRadius=57;
+if(angle>0.001){
+arc(cx,cy,arcRadius,0,angle,gold,3,0.84);
+}
+ring(cx+r,cy,5,ink,1.2,0.8);
+arrow(cx,cy,px,py,gold,3.2,1);
+const tangent=17*(1+k),visible=0.25+0.75*ease(t,0.27,0.44);
+arrow(px,py,px-tangent*sin(angle),py+tangent*cos(angle),aqua,2.4,visible);
+dot(px,py,4.1,gold,1);
+dot(cx,cy,3,ink,0.95);
+meter("演化时间",elapsed,2,"fs",blue);
+meter("顺时针角",angle,2,"rad",gold);

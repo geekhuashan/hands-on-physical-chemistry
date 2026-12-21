@@ -1,0 +1,29 @@
+面积变小，分子为什么撑得更紧？
+收紧膜面边界
+圆形边界是可用面积 A 的示意，24个青点代表约2.4×10¹⁴个分子，温度固定为300开尔文。面积从100缩到50平方厘米，分子数不变，每份面积里的分子更多，向外撑边界的 π 便从约0.10增至0.20毫牛顿每米，乘积保持不变。
+===画面===
+const A=100-50*t;
+const R=105*sqrt(A/100);
+const p=0.9936/A*10;
+oval(320,150,R,R,aqua,0.08);
+ring(320,150,105,muted,1,0.45);
+ring(320,150,R,ink,3);
+for(let i=0;i<24;i++){
+const row=floor(i/8);
+const a=2*pi*(i-8*row)/8+0.19*row;
+const r=(0.23+0.25*row)*R;
+const x=320+r*cos(a)+3*sin(12*pi*t+i);
+const y=150+r*sin(a)+3*cos(12*pi*t+i);
+dot(x,y,4,aqua);
+}
+for(let i=0;i<8;i++){
+const a=2*pi*i/8;
+const q=18+22*t;
+arrow(320+(R+3)*cos(a),150+(R+3)*sin(a),320+(R+q)*cos(a),150+(R+q)*sin(a),gold,3);
+}
+line(320,150,320+R,150,muted,1,0.65);
+dot(320,150,2,muted);
+mark(320,39,"A",ink);
+mark(497,150,"π",gold);
+meter("膜面积",A,0,"cm²",aqua);
+meter("表面压",p,2,"mN/m",gold);

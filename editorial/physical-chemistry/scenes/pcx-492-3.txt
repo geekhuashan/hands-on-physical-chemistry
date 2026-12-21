@@ -1,0 +1,38 @@
+为什么电荷要除以2F？
+拉长腐蚀时间
+假设第一档速率恒定，左侧铁面退去的宽度示意质量损失m。一个蓝色铁离子离开时，在铁内留下两个金色电子，所以每摩尔铁对应2F的电荷。一天约交接8.64库仑，除以2F再乘M，约掉2.5毫克铁。
+===画面===
+const seconds=86400*t
+const jcorr=0.120/(2*log(10)*2600)
+const q=jcorr*10*seconds
+const m=1000*q*55.85/(2*96485)
+const edge=390-128*t
+const ionX=edge+41+91*t
+const electronX=edge-17-73*t
+dash(390,71,390,234,muted,2,0.7)
+box(82,83,edge-82,140,muted,0.17,7)
+frame(82,83,edge-82,140,muted,2,0.75,7)
+line(edge,84,edge,222,ink,3)
+for(let i=0;i<55;i++){
+const row=floor(i/11)
+const col=i-11*row
+const x=99+26*col+7*(row-2*floor(row/2))
+const y=105+24*row
+if(x<edge-9){
+dot(x,y,6,muted,0.62)
+}
+}
+arrow(edge+8,153,ionX-12,153,blue,2)
+ring(ionX,153,11,blue,2)
+dot(ionX,153,7,blue,0.75)
+mark(ionX,120,"Fe²⁺",blue)
+line(edge-45,143,edge-9,153,gold,2)
+line(edge-45,163,edge-9,153,gold,2)
+dot(electronX,143,4,gold)
+dot(electronX,163,4,gold)
+mark(electronX,55,"2e⁻",gold)
+line(edge,248,390,248,red,3)
+dot(edge,248,3,red)
+mark(420,248,"m",red)
+meter("交接电荷",q,2,"C",gold)
+meter("铁质量损失",m,2,"mg",red)

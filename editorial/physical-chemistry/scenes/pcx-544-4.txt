@@ -1,0 +1,31 @@
+倒数翻倍，要多走哪一段？
+提高初始浓度
+这把尺量的是浓度倒数。蓝段从零伸到1/c₀，金段再伸到2/c₀，新增长度恰好等于蓝段。c₀从0.10升到0.20时，两段一起缩半。金段所代表的kt₁/₂从10降到5，除以k便由20分钟变成10分钟。
+===画面===
+const c0=lerp(0.10,0.20,t);
+const inv=1/c0;
+const k0=0.50;
+const half=inv/k0;
+const x=105;
+const s=20*inv;
+line(105,185,535,185,muted,2);
+for(let i=0;i<21;i++){
+const px=105+20*i;
+line(px,185,px,193,muted,1);
+}
+box(x,130,s,34,blue,0.16,4);
+box(x+s,130,s,34,gold,0.22,4);
+frame(x,130,s,34,blue,2,1,4);
+frame(x+s,130,s,34,gold,2,1,4);
+line(x,120,x,202,ink,2);
+line(x+s,120,x+s,202,blue,2);
+line(x+2*s,120,x+2*s,202,gold,2);
+arrow(x+s,104,x+2*s,104,gold,3);
+line(x+s,82,x+s,96,blue,1);
+line(x+2*s,58,x+2*s,96,gold,1);
+mark(x,222,"0",muted);
+mark(x+s,66,"1/c₀",blue);
+mark(x+2*s,42,"2/c₀",gold);
+mark(x+1.5*s,222,"kt½",gold);
+meter("初浓度",c0,2,"mol/L",blue);
+meter("半衰期",half,1,"min",gold);

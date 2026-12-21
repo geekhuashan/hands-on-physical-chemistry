@@ -1,0 +1,32 @@
+冰片切薄了，焓还差多少？
+切薄冰片
+蓝冰边的金片有多宽，右边等质量的青片就画多宽。示意把一步 dx 从 0.10 缩到 0.01，融化质量便从十克减到一克。每千克都只补同一个比焓差 L，所以这一步的 dH 也缩为十分之一。
+===画面===
+const dx=0.1-0.09*t
+const width=640*dx
+const mass=0.1*dx
+box(70,105,176,104,blue,0.17,7)
+frame(70,105,176,104,blue,2,0.85,7)
+line(80,119,232,119,blue,2,0.45)
+line(82,181,119,144,blue,2,0.4)
+line(107,196,148,155,blue,2,0.28)
+box(246-width,106,width,102,gold,0.62)
+line(246-width,105,246-width,209,gold,2)
+line(246,105,246,209,blue,2)
+line(246-width,87,246,87,muted,1.5)
+line(246-width,82,246-width,92,muted,1.5)
+line(246,82,246,92,muted,1.5)
+mark(246-width/2,59,"dx",ink)
+arrow(269,157,367,157,gold,3)
+mark(318,126,"dH",ink)
+box(391,105,179,104,aqua,0.15,7)
+box(391,106,width,102,aqua,0.65)
+frame(391,105,179,104,aqua,2,0.9,7)
+line(391+width,106,391+width,208,aqua,2)
+line(465,130,551,130,aqua,2,0.5)
+line(479,154,553,154,aqua,2,0.38)
+line(459,179,535,179,aqua,2,0.3)
+mark(158,237,"hₛ",blue)
+mark(483,237,"hₗ",aqua)
+meter("融化质量",1000*mass,1,"g",blue)
+meter("焓增量",334000*mass,0,"J",gold)

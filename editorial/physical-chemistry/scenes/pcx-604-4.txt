@@ -1,0 +1,43 @@
+万分之一是怎么乘出来的？
+调回原光照
+把青框的一百个位置当作初态 i 的示意。蓝箭头的长度表示相对光照强度，金点的亮度表示激发机会。原光照下，按 pᵢ 平均有一个位置被激发，接着按 Φᵢ 只剩一半的平均荧光，再按 ηᵢ 取百分之二。摊回每个起点，Cᵢ 就是万分之一。
+===画面===
+const f=0.5+0.5*t
+const p=0.01*f
+const phi=0.50
+const eta=0.02
+const c=eta*phi*p
+const startX=113-66*f
+line(28,261,587,261,muted,1)
+line(28,261,28,49,muted,1)
+dash(28,155,600,155,faint,1)
+mark(604,261,"x",muted)
+mark(28,32,"y",muted)
+box(124,66,202,165,faint,0.42,14)
+frame(124,66,202,165,aqua,2,1,14)
+for(let i=0;i<100;i++){
+const row=floor(i/10)
+const x=142+18*(i-10*row)
+const y=81+15*row
+dot(x,y,2.4,aqua,0.6)
+}
+for(let i=0;i<5;i++){
+const y=102+24*i
+arrow(startX,y,113,y,blue,2,f)
+}
+line(304,156,449,110,gold,1,phi*f)
+line(304,156,449,139,gold,2,phi*f)
+line(304,156,449,168,gold,2,phi*f)
+line(304,156,449,197,gold,1,phi*f)
+dot(304,156,11,gold,0.25*f)
+dot(304,156,5,gold,f)
+oval(449,154,10,50,blue,0.25)
+line(449,139,552,155,gold,2,0.6*f)
+line(449,168,552,155,gold,2,0.6*f)
+frame(552,133,34,44,ink,2,1,5)
+dot(558,155,3,gold,f)
+mark(304,42,"pᵢ",blue)
+mark(381,94,"Φᵢ",gold)
+mark(449,229,"ηᵢ",blue)
+meter("吸收概率",100*p,2,"%",blue)
+meter("响应系数",10000*c,2,"10⁻⁴",gold)

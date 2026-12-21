@@ -1,0 +1,75 @@
+滑移面外移，读数能小多少？
+外移2纳米
+外移4纳米
+水随珠走|看左侧白色微珠外的青色水层随包覆向外伸展，金色虚线标出滑移面位置。|\delta=x
+电势衰减|沿右侧蓝线向右看，负电势逐渐靠近零，金点随左侧滑移面同步向外移动。|\psi(x)=\psi_d e^{-\kappa_D x}
+取线读数|把金色取值线的距离乘以屏蔽常数，再取负指数乘起点电势，得到当前读数。|\zeta=-20e^{-0.5\delta}
+示意假设大颗粒局部近似平面且电势足够低，起点电势固定为负20毫伏，屏蔽常数为每纳米0.5，外移2纳米读得约负7.4毫伏。
+包覆微珠剖面
+滑移面取电势
+向外推滑移面
+===画面===
+const u=ease(t,0,0.9);
+const d=(k===0?2:4)*u;
+const z=-20*exp(-0.5*d);
+const r=56+12*d;
+const px=370+46*d;
+const py=65+174*exp(-0.5*d);
+box(0,0,640,300,faint);
+frame(25,30,266,240,muted,2,0.7,16);
+box(29,34,258,232,blue,0.04,12);
+line(36,52,280,52,muted,1,0.5);
+oval(145,150,r,r,aqua,0.09);
+ring(145,150,56,muted,2,0.8);
+for(let i=0;i<16;i++){
+const a=2*pi*i/16;
+const b=a+0.055*sin(5*u+2*i)*u;
+line(145+47*cos(a),150+47*sin(a),145+(r-3)*cos(b),150+(r-3)*sin(b),aqua,2,0.65);
+dot(145+(r-3)*cos(b),150+(r-3)*sin(b),2,aqua,0.65);
+}
+dot(145,150,45,blue,0.9);
+ring(145,150,45,ink,2,0.9);
+for(let i=0;i<8;i++){
+const a=2*pi*i/8;
+const cx=145+32*cos(a);
+const cy=150+32*sin(a);
+line(cx-4,cy,cx+4,cy,ink,2);
+}
+for(let i=0;i<32;i++){
+const a=2*pi*i/32;
+arc(145,150,r,a,a+0.11,gold,2.5);
+}
+for(let i=0;i<8;i++){
+const a=2*pi*(i+0.5)/8;
+const rr=65+8*(i%2===0?0:1);
+const cx=145+rr*cos(a);
+const cy=150+rr*sin(a);
+dot(cx,cy,4,aqua,0.65);
+line(cx-2,cy,cx+2,cy,ink,1);
+line(cx,cy-2,cx,cy+2,ink,1);
+}
+dash(145,150,145,257,faint,1);
+line(201,243,145+r,243,gold,3);
+line(201,238,201,248,muted,2);
+line(145+r,238,145+r,248,gold,2);
+arrow(246,82,246,62,aqua,2,0.8);
+arrow(265,165,265,145,muted,2,0.8);
+line(370,65,609,65,muted,2);
+arrow(370,253,370,44,muted,2);
+mark(355,42,"ψ",ink);
+mark(610,85,"x",ink);
+for(let i=1;i<6;i++){
+dash(370+46*i,69,370+46*i,248,faint,1,0.6);
+}
+for(let i=0;i<80;i++){
+const a=5*i/80;
+const b=5*(i+1)/80;
+line(370+46*a,65+174*exp(-0.5*a),370+46*b,65+174*exp(-0.5*b),blue,3);
+}
+ring(370,239,5,ink,2);
+dash(px,65,px,py,gold,2,0.9);
+dash(370,py,px,py,gold,1,0.65);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.35);
+meter("外移",d,2,"nm",gold);
+meter("ζ电势",z,1,"mV",gold);

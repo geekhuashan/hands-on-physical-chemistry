@@ -1,0 +1,33 @@
+为什么过了峰顶就下降？
+移动切点
+金点沿速率曲线移动，短直线是切线。分母恒正，斜率的符号由分子决定。自由配体浓度达到每升一毫摩尔时，斜率为零，速率达到峰值。继续增加浓度，切线向右下倾，速率随之下降。
+===画面===
+const u=0.3+2.4*t;
+const d=1+u+u*u;
+const r=10*u/d;
+const slope=0.01*(1-u*u)/(d*d);
+const px=76+128*u;
+const py=246-48*r;
+const rise=10*(1-u*u)/(d*d);
+line(76,246,588,246,muted,2);
+line(76,246,76,43,muted,2);
+dash(204,246,204,86,faint,1);
+dash(76,86,588,86,faint,1);
+for(let i=0;i<80;i++){
+const x1=4*i/80;
+const x2=4*(i+1)/80;
+const y1=10*x1/(1+x1+x1*x1);
+const y2=10*x2/(1+x2+x2*x2);
+line(76+128*x1,246-48*y1,76+128*x2,246-48*y2,blue,3);
+}
+dash(px,246,px,py,muted,1);
+dash(76,py,px,py,muted,1);
+line(px-30,py+48*rise*30/128,px+30,py-48*rise*30/128,ink,3);
+arrow(px,py,px+30,py-48*rise*30/128,slope<0?red:aqua,3);
+dot(px,py,6,gold);
+mark(596,269,"cL",ink);
+mark(47,44,"r",ink);
+mark(204,269,"1",muted);
+mark(48,86,"3⅓",muted);
+meter("游离配体",u,2,"毫摩尔/升",aqua);
+meter("曲线斜率",slope,5,"每秒",slope<0?red:aqua);

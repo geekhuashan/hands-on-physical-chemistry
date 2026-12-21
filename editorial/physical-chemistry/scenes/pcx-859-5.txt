@@ -1,0 +1,31 @@
+平均能量为什么低不过基态？
+增加较高态概率
+示意里只取两个能级，青色区的宽是较高态的概率，高是它比E₀多出的1哈特里。宽从零增到总宽的四分之三，青色面积也从零增到0.75。把这份面积摊到总宽，金线E只会在E₀上方或与它重合。
+===画面===
+const p=0.75*t
+const x=116
+const right=548
+const ground=208
+const above=76
+const cut=right-(right-x)*p
+const mean=ground-(ground-above)*p
+const axis=248
+arrow(x,axis,573,axis,muted,1)
+arrow(x,axis,x,45,muted,1)
+dash(x,above,right,above,faint,1)
+dash(x,ground,right,ground,muted,1)
+box(x,ground,cut-x,19,violet,0.25)
+line(x,ground,cut,ground,violet,3)
+if(p>0){
+box(cut,above,right-cut,ground-above,aqua,0.24)
+frame(cut,above,right-cut,ground-above,aqua,2)
+box(cut,ground,right-cut,19,aqua,0.42)
+}
+line(x,mean,right+18,mean,gold,2)
+dot(right+18,mean,4,gold)
+mark(90,47,"ε",muted)
+mark(84,ground,"E₀",violet)
+mark(588,mean,"E",gold)
+mark(596,axis,"μ",muted)
+meter("较高态概率",100*p,1,"%",aqua)
+meter("高出基态",p,3,"Eₕ",gold)

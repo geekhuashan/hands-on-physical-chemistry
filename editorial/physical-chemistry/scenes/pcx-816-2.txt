@@ -1,0 +1,35 @@
+速度往外降，负号从哪来？
+靠拢两层油
+蓝线是速度曲线，红线标出两层的速度落差。两层绕固定半径对称靠拢，金色割线始终与灰色虚线所示的切线平行。向外速度下降，切线斜率为负，乘以−η便得到正的剪切应力大小。
+===画面===
+const d=0.30-0.28*t
+const r=0.30
+const a=r-d/2
+const b=r+d/2
+const xa=91+930*a
+const xb=91+930*b
+const ya=231-2700*(0.25-a*a)
+const yb=231-2700*(0.25-b*b)
+line(91,231,580,231,muted,2)
+line(91,231,91,33,muted,2)
+for(let i=0;i<40;i++){
+const p=i/80
+const q=(i+1)/80
+line(91+930*p,231-675*(0.25-p*p),91+930*q,231-675*(0.25-q*q),blue,3)
+}
+const y1=231-675*(0.25-a*a)
+const y2=231-675*(0.25-b*b)
+dash(556,231,556,56,faint,2)
+dash(204,50.71,542,197.90,muted,2)
+dash(xa,y1,xa,231,muted,1)
+dash(xb,y2,xb,231,muted,1)
+line(xa,y1,xb,y1,aqua,2)
+arrow(xb,y1,xb,y2,red,2)
+line(xa,y1,xb,y2,gold,3)
+dot(xa,y1,4,gold)
+dot(xb,y2,4,gold)
+mark(65,44,"u",ink)
+mark(595,233,"r",ink)
+mark(556,257,"R",ink)
+meter("层间距离",d,2,"mm",aqua)
+meter("速度落差",15*d,2,"mm/s",red)

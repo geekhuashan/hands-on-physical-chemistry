@@ -1,0 +1,45 @@
+为什么要减三块又补一角？
+增大厚径比
+用立方体示意同样的体积分解，切边宽度为便于观察而放大。三片青色薄层各占整份的ｘ，相加后要扣掉三条红边各一份ｘ²。紫角先被计入三次，又随红边扣了三次，所以要补回一份ｘ³。
+===画面===
+const x = 0.30/lerp(30,15,t)
+const w = 12*x
+const f = 3*x-3*x*x+x*x*x
+const cx = 320
+const cy = 120
+for(let j=0;j<3;j++){
+const ax = j==1 ? 190 : -190
+const ay = -45
+const bx = j==0 ? 190 : 0
+const by = j==0 ? -45 : 150
+for(let i=0;i<80;i++){
+const u = i/79
+line(cx+ax*u,cy+ay*u,cx+ax*u+bx,cy+ay*u+by,aqua,3)
+}
+for(let i=0;i<80;i++){
+const p = w*i/79
+line(cx+ax*p,cy+ay*p,cx+ax*p+bx,cy+ay*p+by,red,3)
+line(cx+bx*p,cy+by*p,cx+bx*p+ax,cy+by*p+ay,red,3)
+}
+for(let i=0;i<80;i++){
+const p = w*i/79
+line(cx+ax*p,cy+ay*p,cx+ax*p+bx*w,cy+ay*p+by*w,violet,3)
+}
+}
+line(130,75,320,30,ink,1)
+line(320,30,510,75,ink,1)
+line(510,75,510,225,ink,1)
+line(510,225,320,270,ink,1)
+line(320,270,130,225,ink,1)
+line(130,225,130,75,ink,1)
+line(130,75,cx,cy,ink,1)
+line(510,75,cx,cy,ink,1)
+line(cx,cy,cx,270,ink,1)
+line(113,130,178,143,aqua,1)
+mark(96,129,"x",ink)
+line(533,110,462,cy-45*142/190+75*w,red,1)
+mark(553,110,"x²",red)
+line(127,249,cx-95*w,cy+52.5*w,violet,1)
+mark(105,251,"x³",violet)
+meter("厚径比",x,3,"",blue)
+meter("表层占比",100*f,2,"%",aqua)

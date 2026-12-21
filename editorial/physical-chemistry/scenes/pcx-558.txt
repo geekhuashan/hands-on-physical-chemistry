@@ -1,0 +1,68 @@
+第一道门快十倍能省几秒？
+第一步 2 s⁻¹
+第一步 20 s⁻¹
+两道门|把盘沿残印引出的两段等待画成两道门，看蓝色珠群经青色中间槽流向右边。|A\to B\to C
+越等越少|每道门从珠子到达时单独计时，未过门的比例指数下降，把它沿时间累加就得到平均等待。|S_i=e^{-k_it}
+加总等待|看金点沿累计曲线逼近末端，两段面积相加，切换后两条终点线的间距就是省下的时间。|\bar t=1/k_1+1/k_2
+假设两道门都是恒定的单向一级过程，左槽亮点示意分子比例，右图按各门的等待龄累计，提速后全程平均约十点零五秒。
+双门珠槽
+累计均时
+推进等待
+===画面===
+const u=ease(t,0,0.96), age=80*u*u*u, rate=k===0?2:20, slow=0.1;
+const a=exp(-rate*age), tail=exp(-slow*age), b=rate*(tail-a)/(rate-slow), c=clip(1-a-b);
+const part=(1-tail)/slow, base=part+(1-exp(-2*age))/2, fast=part+(1-exp(-20*age))/20;
+const total=k===0?base:fast, px=370+236*age/80, py=246-18*total;
+box(23,75,269,146,muted,0.11,18);
+frame(23,75,269,146,muted,2,1,18);
+box(32,91,77,112,blue,0.08,10);
+box(119,91,77,112,aqua,0.08,10);
+box(206,91,77,112,violet,0.10,10);
+frame(32,91,77,112,blue,1,0.45,10);
+frame(119,91,77,112,aqua,1,0.45,10);
+frame(206,91,77,112,violet,1,0.45,10);
+line(114,80,114,k===0?132:118,blue,5);
+line(114,k===0?161:175,114,216,blue,5);
+line(201,80,201,139,aqua,5);
+line(201,154,201,216,aqua,5);
+arrow(103,146,125,146,blue,2,0.35+0.65*a);
+arrow(190,146,212,146,aqua,2,0.35+0.65*b);
+for(let i=0;i<20;i++){
+const dx=12*(i%5), yy=185-23*floor(i/5);
+ring(46+dx,yy,3.3,blue,1,0.25);
+ring(133+dx,yy,3.3,aqua,1,0.25);
+ring(220+dx,yy,3.3,violet,1,0.25);
+dot(46+dx,yy,3.5,blue,clip(20*a-i));
+dot(133+dx,yy,3.5,aqua,clip(20*b-i));
+dot(220+dx,yy,3.5,violet,clip(20*c-i));
+}
+mark(70,54,"A",blue);
+mark(157,54,"B",aqua);
+mark(244,54,"C",violet);
+line(44,239,270,239,faint,3,0.55);
+line(44,239,44+226*u*u*u,239,gold,3,0.75);
+dot(44+226*u*u*u,239,4,gold);
+for(let i=1;i<6;i++){
+line(370,246-36*i,606,246-36*i,faint,1,0.5);
+}
+line(370,246,610,246,muted,1.5);
+line(370,246,370,42,muted,1.5);
+mark(353,41,"T",muted);
+mark(608,269,"τ",muted);
+for(let i=0;i<80;i++){
+const s0=i*age/80, s1=(i+1)*age/80, x0=370+236*s0/80, x1=370+236*s1/80;
+const p0=(1-exp(-slow*s0))/slow, p1=(1-exp(-slow*s1))/slow;
+const yb0=246-18*(p0+(1-exp(-2*s0))/2), yb1=246-18*(p1+(1-exp(-2*s1))/2);
+const yf0=246-18*(p0+(1-exp(-20*s0))/20), yf1=246-18*(p1+(1-exp(-20*s1))/20);
+line(x0,246-18*p0,x1,246-18*p1,aqua,1,0.55);
+line(x0,yb0,x1,yb1,blue,k===0?2.8:1.3,k===0?1:0.55);
+line(x0,yf0,x1,yf1,violet,k===1?2.8:1.3,k===1?1:0.55);
+}
+dash(370,57,606,57,blue,1,0.5);
+dash(370,65.1,606,65.1,violet,1,0.5);
+dash(px,246,px,py,muted,1,0.7);
+dash(370,py,px,py,gold,1,0.44);
+ring(370,246,3,muted,1.2);
+dot(px,py,4.4,gold);
+meter("已到终点",100*c,1,"%",aqua);
+meter("累计均时",total,2,"s",gold);

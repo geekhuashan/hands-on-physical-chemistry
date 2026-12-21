@@ -1,0 +1,37 @@
+空位变少，进出怎么还能一样快？
+调快吸附
+青色段占总宽的比例是θₛₛ。吸附速率从每秒二调到五，青色段从三分之二伸到六分之五。金箭头画出全空时的吸附，减去紫段所示的占位损失，剩下的蓝段刚好和反向红箭头等长。
+===画面===
+const ka=2+3*t
+const theta=ka/(ka+1)
+const exchange=ka*(1-theta)
+const edge=87+466*theta
+const tip=94+86*ka
+const split=94+86*exchange
+line(94,61,524,61,faint,2)
+arrow(94,61,tip,61,gold,5)
+dash(94,71,94,127,muted,1)
+dash(tip,71,tip,88,muted,1)
+line(94,101,split,101,blue,6)
+line(split,101,tip,101,violet,6)
+dot(split,101,4,ink)
+arrow(split,131,94,131,red,5)
+dash(split,109,split,123,muted,1)
+mark(59,103,"+",blue)
+mark(59,134,"−",red)
+box(87,174,466,64,faint,0.8,7)
+box(87,174,edge-87,64,aqua,0.22,7)
+for(let i=0;i<32;i++){
+const col=i-16*floor(i/16)
+const x=102+29*col
+const y=191+30*floor(i/16)
+ring(x,y,6,muted,1,0.55)
+if(x<edge){
+dot(x,y,5,aqua)
+}
+}
+frame(87,174,466,64,muted,2,1,7)
+line(edge,170,edge,242,aqua,3)
+mark((87+edge)/2,263,"θₛₛ",aqua)
+meter("稳态覆盖",theta,3,"",aqua)
+meter("进出各为",exchange,3,"s⁻¹",red)

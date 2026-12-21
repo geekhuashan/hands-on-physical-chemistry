@@ -1,0 +1,29 @@
+上层多一枚，下层少几枚？
+把圆片移上去
+蓝色圆片从下层出发，途中仍计入 N₁，到达上层才变成金色并计入 N₂。右侧括线标出的总数 Nₜ 始终是 100。上层从 40 粒增到 50 粒，下层就从 60 粒减到 50 粒。
+===画面===
+const moved=10*t
+const upper=40+floor(moved)
+const lower=100-upper
+frame(82,31,408,104,faint,2,1,12)
+frame(82,165,408,104,faint,2,1,12)
+arrow(296,157,296,141,muted,2,0.65)
+mark(49,83,"N₂",gold)
+mark(49,217,"N₁",blue)
+line(521,31,534,31,muted,2)
+line(534,31,534,269,muted,2)
+line(521,269,534,269,muted,2)
+mark(574,150,"Nₜ",ink)
+for(let i=0;i<100;i++){
+const j=99-i
+const x=96+20*(i-20*floor(i/20))
+const y1=245-28*floor(j/20)
+const y2=55+28*floor(i/20)
+const p=clip(40+moved-i)
+const y=lerp(y1,y2,p)
+const c=p==1?gold:blue
+dot(x,y,5.4,c)
+arc(x,y,3.1,3.5,5.5,c,1,0.6)
+}
+meter("上层粒子",upper,0,"粒",gold)
+meter("下层粒子",lower,0,"粒",blue)

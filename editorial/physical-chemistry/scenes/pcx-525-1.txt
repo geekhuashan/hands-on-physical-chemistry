@@ -1,0 +1,29 @@
+为什么一共要补六个氢？
+逐个配入氢
+示意图里，青点从下方移到上方。紫色 N 旁留两个氢，两个蓝色 O 各分到两个氢去组成水，所以一共要补六个 H⁺。下方每配入一个 H⁺，就记入一个反向电荷 e⁻，两者的电荷相抵。这是净反应的配平账。
+===画面===
+const counted = min(6,floor(6*t))
+frame(104,32,132,114,violet,2,0.65,14)
+frame(254,32,132,114,blue,2,0.65,14)
+frame(404,32,132,114,blue,2,0.65,14)
+dot(170,81,18,violet,0.22)
+dot(320,81,18,blue,0.22)
+dot(470,81,18,blue,0.22)
+mark(170,81,"N",ink)
+mark(320,81,"O",ink)
+mark(470,81,"O",ink)
+mark(65,212,"H⁺",ink)
+mark(65,260,"e⁻",ink)
+dash(100,235,540,235,muted,1)
+for(let i=0;i<6;i++){
+const cx = 170+150*floor(i/2)
+const side = 2*(i-2*floor(i/2))-1
+const x = cx+27*side
+const move = ease(t,i/6,(i+1)/6)
+ring(x,116,9,aqua,1,0.4)
+dot(x,lerp(212,116,move),7,aqua)
+ring(x,260,8,faint,1)
+dot(x,260,5+2*move,gold,0.25+0.75*move)
+}
+meter("已配质子",counted,0,"个",aqua)
+meter("已配电子",counted,0,"个",gold)

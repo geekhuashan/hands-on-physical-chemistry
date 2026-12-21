@@ -1,0 +1,39 @@
+斜着的一块怎么求面积？
+移动终温
+示意图把青色a层压矮了，蓝色bT层用同一比例画高。金线在宽度正中，高度刚好等于蓝层两端的平均高度。终温到80 ℃时，把左上缺的部分用右上多出的部分补齐，就能用金线的高度乘60 K。
+===画面===
+const dT=lerp(30,60,t)
+const T1=293.15
+const T2=T1+dT
+const a=75.3-0.010*T1
+const x1=120
+const x2=x1+7.25*dT
+const xm=(x1+x2)/2
+const ya=211
+const y1=ya-50*0.010*T1
+const y2=ya-50*0.010*T2
+const ym=(y1+y2)/2
+box(x1,ya,x2-x1,34,aqua,0.30)
+for(let i=0;i<80;i++){
+const f=i/80
+const y=lerp(y1,y2,(i+0.5)/80)
+line(lerp(x1,x2,f),y,lerp(x1,x2,(i+1)/80)+0.1,y,blue,2)
+box(lerp(x1,x2,f),y,(x2-x1)/80+0.1,ya-y,blue,0.20)
+}
+arrow(83,245,598,245,muted,2)
+arrow(83,245,83,32,muted,2)
+dash(83,ya,590,ya,muted,1)
+dash(x1,ym,x2,ym,gold,2)
+dash(x2,y2,x2,245,muted,1)
+line(x1,y1,x1,245,blue,2)
+line(x1,y1,x2,y2,blue,2)
+line(xm,ya,xm,ym,gold,3)
+line(77,232,89,226,muted,2)
+line(77,238,89,232,muted,2)
+mark(50,42,"Cₚₘ",ink)
+mark(604,268,"T",ink)
+mark(55,217,"a",ink)
+mark(x2,270,"T₂",ink)
+mark(x1,270,"T₁",ink)
+meter("终温",T2,2,"K",gold)
+meter("总吸热",(a+0.010*(T1+T2)/2)*dT,1,"J",blue)

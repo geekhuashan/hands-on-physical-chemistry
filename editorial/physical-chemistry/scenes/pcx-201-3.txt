@@ -1,0 +1,26 @@
+温度定了，压力还能选吗？
+调共存温度
+三相共存时相律给出f＝1。选定横轴上的T，竖虚线只在蓝线上碰到一个金点，向左就能读到对应的p。纯气体近似理想时可这样用压力读平衡。除1170开尔文、1.00巴这一点外，蓝线斜率仅作示意。
+===画面===
+const temperature=1160+20*t
+const pressure=1+0.01*(temperature-1170)
+const x=155+340*(temperature-1160)/20
+const y=147-650*(pressure-1)
+dash(100,82,535,82,faint,1)
+dash(100,147,535,147,faint,1)
+dash(100,212,535,212,faint,1)
+dash(325,55,325,245,muted,1,0.55)
+arrow(100,245,553,245,muted,2)
+arrow(100,245,100,43,muted,2)
+line(155,212,495,82,blue,4)
+dash(x,y,x,245,muted,2)
+dash(100,y,x,y,muted,2)
+ring(325,147,7,blue,2)
+line(x,239,x,249,gold,3)
+line(94,y,103,y,gold,3)
+dot(x,y,6,gold)
+ring(x,y,8,ink,1)
+mark(75,43,"p",ink)
+mark(575,249,"T",ink)
+meter("温度",temperature,0,"K",gold)
+meter("共存压力",pressure,2,"bar",blue)

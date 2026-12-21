@@ -1,0 +1,41 @@
+升到几度才会换个方向弯？
+升温看弯向
+假设液态可到420开尔文。φ表示g／RT，带面画出中点附近的二阶近似，灰虚线标出中点高度。400开尔文时χ为2，二阶近似变平，此时有限配比偏移仍会提高自由能。
+===画面===
+const temp=300+120*t
+const chi=0.5+600/temp
+const bend=4-2*chi
+const edge=143-100*bend
+const hue=bend<0?red:blue
+arrow(66,273,578,273,muted,2)
+arrow(66,273,66,47,muted,2)
+mark(40,47,"φ",muted)
+mark(602,273,"x",muted)
+dash(67,143,555,143,muted,2)
+line(320,150,320,192,muted,2)
+for(let i=0;i<60;i++){
+const u=-1+2*i/60
+const v=-1+2*(i+1)/60
+const a=143-100*bend*u*u
+const b=143-100*bend*v*v
+line(125+390*i/60,a+11,125+390*(i+1)/60,b+11,hue,17,0.22)
+line(125+390*i/60,a,125+390*(i+1)/60,b,hue,4)
+}
+for(let i=0;i<13;i++){
+const u=-1+i/6
+const px=320+195*u
+const y=143-100*bend*u*u
+line(px,y+4,px,y+17,hue,1,0.45)
+}
+dot(320,143,5,gold)
+dot(125,edge,5,hue)
+dot(515,edge,5,hue)
+if(abs(edge-143)>9){
+arrow(98,143,98,edge,hue,2)
+arrow(542,143,542,edge,hue,2)
+}
+mark(320,211,"½",ink)
+mark(125,edge-29,"x₁",hue)
+mark(515,edge-29,"x₂",hue)
+meter("温度",temp,0,"K",gold)
+meter("中点曲率",bend,2,"",blue)

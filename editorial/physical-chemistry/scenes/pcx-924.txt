@@ -1,0 +1,78 @@
+高能胶束排列能占到一半吗？
+升至300 K
+升至600 K
+杯中胶束|杯中放大的胶束里，分子可以重新排列。右上薄片代表较高能量的排列，越薄表示单态权重越小。|w_B/w_A=e^{-\Delta E/(kT)}
+逐张相加|右上两摞薄片分别有两张和八张，升温时青色片逐渐变厚，用单张厚度乘张数就得到整类权重。|R=P_B/P_A=(8/2)e^{-\Delta E/(kT)}
+读出占比|沿金点的水平虚线读高能类占比，把青色摞的总厚度除以两摞总厚度，就得到曲线上的读数。|f_B=R/(1+R)
+假设粒子数和体积固定，胶束在每个温度都达到热平衡且两类能差与状态数固定，模型在三百开尔文时给出高能类占比百分之五十。
+洗洁精水杯
+权重与占比
+调高模型温度
+===画面===
+const u=ease(t,0,0.94), limit=k===0?300:600, temp=lerp(k===0?150:300,limit,u);
+const weight=exp(-300*log(4)/temp), fraction=8*weight/(2+8*weight);
+const x0=371, y0=249, span=221, rise=126, px=x0+span*(temp-150)/450, py=y0-rise*fraction;
+line(320,25,320,275,faint,1,0.65);
+box(39,81,147,173,faint,0.18,20);
+box(44,116,137,134,blue,0.19,16);
+oval(112,116,68,11,aqua,0.22);
+arc(112,116,68,0,pi,aqua,1,0.45);
+box(44,117,137,68,blue,0.19,0);
+line(41,90,41,229,muted,2);
+line(184,90,184,229,muted,2);
+arc(61,229,20,pi/2,pi,muted,2);
+line(61,249,164,249,muted,2);
+arc(164,229,20,0,pi/2,muted,2);
+oval(112,82,72,10,faint,0.65);
+oval(112,82,69,7,muted,0.24);
+for(let i=0;i<5;i++){
+const tick=143+17*i;
+line(47,tick,55+(i%2)*5,tick,muted,1,0.7);
+}
+for(let i=0;i<7;i++){
+const bx=60+16*i, by=113-3*sin(i*1.6);
+ring(bx,by,3+2*cos(i*2),ink,1,0.55);
+}
+line(108,166,157,105,muted,1,0.65);
+line(110,189,157,171,muted,1,0.65);
+ring(101,178,14,aqua,1,0.75);
+dot(101,178,3,aqua);
+dot(218,136,69,faint);
+ring(218,136,69,muted,2);
+ring(218,136,63,faint,1);
+dot(218,136,30,blue,0.13);
+for(let i=0;i<12;i++){
+const a=i*pi/6+0.22*u, b=a+0.14*sin(i*2+7*u), d=44+2*sin(i*1.7+5*u);
+const hx=218+d*cos(a), hy=136+d*sin(a);
+const tx=218+18*cos(b), ty=136+18*sin(b);
+line(hx,hy,tx,ty,blue,2,0.82);
+dot(hx,hy,5,aqua);
+}
+line(385,101,583,101,faint,1);
+for(let i=0;i<2;i++){
+box(397,99-16*(i+1),53,16,violet,0.86,2);
+}
+for(let i=0;i<8;i++){
+const h=16*weight;
+box(514,99-h*(i+1),53,h,aqua,0.88,1);
+}
+for(let i=0;i<4;i++){
+const gy=y0-rise*(i+1)/4;
+line(x0,gy,592,gy,faint,1,0.57);
+}
+arrow(x0,y0,605,y0,muted,1.5);
+arrow(x0,y0,x0,116,muted,1.5);
+mark(357,115,"fʙ",ink);
+mark(610,270,"T",ink);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, wa=exp(-300*log(4)/(150+450*a)), wb=exp(-300*log(4)/(150+450*b));
+line(x0+span*a,y0-rise*8*wa/(2+8*wa),x0+span*b,y0-rise*8*wb/(2+8*wb),blue,2,0.42);
+const c=(k===0?0:1/3)+a*u*(k===0?150:300)/450, d=(k===0?0:1/3)+b*u*(k===0?150:300)/450, wc=exp(-300*log(4)/(150+450*c)), wd=exp(-300*log(4)/(150+450*d));
+line(x0+span*c,y0-rise*8*wc/(2+8*wc),x0+span*d,y0-rise*8*wd/(2+8*wd),aqua,2.5);
+}
+dash(x0,py,px,py,gold,1,0.65);
+dash(px,py,px,y0,gold,1,0.65);
+ring(x0,y0-rise/5,4,ink,1,0.8);
+dot(px,py,5,gold);
+meter("模型温度",temp,0,"K",blue);
+meter("高能占比",100*fraction,1,"%",gold);

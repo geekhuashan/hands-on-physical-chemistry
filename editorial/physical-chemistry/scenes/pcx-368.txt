@@ -1,0 +1,75 @@
+盐水稀释一倍，每摩尔更导电吗？
+摩尔电导率上升
+摩尔电导率恒定
+水线抬高|清水沿左壁流入，蓝色水线逐渐升高，同样多的盐摊进更大的体积，浓度随之降低。|c=n_{\rm tot}/V
+框定盐量|探头两片电极间的取样体积固定，浓度降低后其中盐量随之减少，电流也随稀释减小。|n=cAl,\ I=\kappa A\mathcal E
+逐摩尔算|把探头电导率除以当前浓度，沿右图从右向左追踪金点，看每摩尔读数是否抬高。|\Lambda_m=\frac{Il}{n\mathcal E}=\frac{\kappa}{c}
+假设同温且每步加水后立即混匀，忽略清水本底，浓度减半时探头读数在上升情形降至每米12.4毫西门子。
+盐水与探头
+逐摩尔换算
+慢慢加入清水
+===画面===
+const u=ease(t,0,0.9), volume=1+u, c=2/volume, gain=k===0?0.2:0;
+const rise=(sqrt(2)-sqrt(c))/(sqrt(2)-1), molar=12.2+gain*rise, conductivity=c*molar;
+const surface=258-72*volume, flow=clip((0.9-t)*14), xNow=377+218*(c-1), yNow=215-520*(molar-12.2);
+box(0,0,640,300,faint);
+line(321,25,321,275,faint,1,0.5);
+box(29,30,256,242,blue,0.06,15);
+box(49,surface,218,258-surface,blue,0.22,2);
+box(49,246,218,12,blue,0.09,2);
+line(49,surface,267,surface,aqua,2.5,0.95);
+dash(49,186,267,186,ink,1,0.36);
+line(46,102,46,260,muted,3);
+line(270,102,270,260,muted,3);
+line(46,260,270,260,muted,3);
+line(41,102,57,102,ink,2,0.7);
+line(259,102,275,102,ink,2,0.7);
+for(let i=0;i<7;i++){
+const tickY=114+24*i;
+line(252,tickY,266,tickY,muted,1,0.65);
+}
+box(63,41,53,14,muted,0.95,4);
+box(63,49,13,24,muted,0.95,3);
+oval(69.5,73,7,3,ink,0.7);
+line(69,77,69,surface-3,aqua,4,0.55*flow);
+for(let i=0;i<7;i++){
+const dropY=78+(surface-81)*((i/7+t*12)-floor(i/7+t*12));
+dot(69+1.4*sin(dropY),dropY,2.1,aqua,0.9*flow);
+}
+for(let i=0;i<24;i++){
+const col=i-6*floor(i/6), row=floor(i/6), px=61+36*col+4*sin(i*8), py=258-(258-surface)*(0.13+0.235*row+0.035*cos(i*4));
+dot(px,py,3.4,i-2*floor(i/2)===0?aqua:violet,0.85);
+}
+box(147,42,64,38,muted,0.95,8);
+box(155,50,48,21,blue,0.28,4);
+line(162,60,195,60,aqua,2,0.7);
+box(167,79,24,124,muted,1,4);
+box(137,201,84,36,blue,0.16,3);
+frame(137,201,84,36,ink,1,0.55,3);
+box(134,196,7,46,ink,0.92,2);
+box(218,196,7,46,ink,0.92,2);
+arrow(151,212,205,212,aqua,2,0.8);
+arrow(205,226,151,226,violet,2,0.8);
+for(let i=0;i<5;i++){
+const gy=111+26*i;
+line(377,gy,603,gy,faint,1,0.55);
+}
+arrow(371,246,609,246,muted,1.5);
+arrow(371,246,371,62,muted,1.5);
+mark(371,45,"Λₘ",ink);
+mark(608,267,"c",ink);
+dash(377,215,595,215,muted,1.5,0.75);
+for(let i=0;i<36;i++){
+const ca=2-i/36, cb=2-(i+1)/36, xa=377+218*(ca-1), xb=377+218*(cb-1), ya=215-520*gain*(sqrt(2)-sqrt(ca))/(sqrt(2)-1), yb=215-520*gain*(sqrt(2)-sqrt(cb))/(sqrt(2)-1);
+line(xa,ya,xb,yb,blue,2,0.4);
+}
+for(let i=0;i<36;i++){
+const ca=2-(2-c)*i/36, cb=2-(2-c)*(i+1)/36, xa=377+218*(ca-1), xb=377+218*(cb-1), ya=215-520*gain*(sqrt(2)-sqrt(ca))/(sqrt(2)-1), yb=215-520*gain*(sqrt(2)-sqrt(cb))/(sqrt(2)-1);
+line(xa,ya,xb,yb,aqua,3,0.95);
+}
+dash(xNow,yNow,xNow,246,gold,1,0.66);
+dash(371,yNow,xNow,yNow,gold,1,0.42);
+ring(595,215,6,ink,1.5,0.85);
+dot(xNow,yNow,4.5,gold);
+meter("电导率",conductivity,1,"mS/m",blue);
+meter("摩尔电导率",molar,2,"mS·m²/mol",gold);

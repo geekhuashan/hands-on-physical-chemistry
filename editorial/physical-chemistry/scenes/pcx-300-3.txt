@@ -1,0 +1,29 @@
+活度比等于一，还修正吗？
+调低实际酸度
+灰框表示活度比为一，蓝片和青绿片各表示一份活度比 r。这里 x＝1、Q₀＝2，两片总宽表示对数内的 2r。实际 pH 降到 7.0 时，每片恰好一框宽，质子修正归零，修正项仍为 RT ln 2。
+===画面===
+const ph = 7.4-0.4*t
+const ratio = pow(10,7-ph)
+const width = 190*ratio
+const left = 126
+const cut = left+width
+const end = cut+width
+const reference = left+190
+const correction = 8.314*310/1000*log(2*ratio)
+box(left,111,width,77,blue,0.36,3)
+box(cut,111,width,77,aqua,0.32,3)
+for(let i=0;i<8;i++){
+const offset = width*(i+1)/9
+line(left+offset,118,left+offset,180,blue,1,0.45)
+line(cut+offset,118,cut+offset,180,aqua,1,0.55)
+}
+line(cut,111,cut,188,blue,2)
+frame(left,105,190,89,muted,2,0.9,3)
+dash(reference,194,reference,220,muted,1)
+mark(reference,237,"1",ink)
+mark(cut,55,"2r",ink)
+line(left,88,end,88,gold,2)
+line(left,82,left,94,gold,2)
+line(end,82,end,94,gold,2)
+meter("活度比",ratio,2,"",blue)
+meter("修正项",correction,2,"kJ/mol",gold)

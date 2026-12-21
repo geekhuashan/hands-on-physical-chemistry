@@ -1,0 +1,36 @@
+同样收百分之二，谁升得多？
+收紧分子膜
+两段膜都从各自的起点往左走，横向虚线量出压缩比例Δa/a。它为负，式首的负号让向上的增量Δπ为正。收满百分之二时，按切线估算，紫线的模量Kₐ是蓝线的两倍，所以分别升约4和2毫牛顿每米。
+===画面===
+const fraction=0.02*t
+const low=100*fraction
+const high=200*fraction
+const start=550
+const x=start-420*t
+const base=224
+const yLow=base-39*low
+const yHigh=base-39*high
+dash(78,146,550,146,faint,1)
+dash(78,68,550,68,faint,1)
+dash(130,68,130,224,muted,1,0.47)
+dash(start,68,start,224,muted,1,0.47)
+arrow(78,224,594,224,muted,2)
+arrow(78,224,78,41,muted,2)
+line(130,146,start,base,blue,2,0.32)
+line(130,68,start,base,violet,2,0.32)
+line(start,base,x,yLow,blue,3)
+line(start,base,x,yHigh,violet,3)
+dash(x,yHigh,x,base,gold,2)
+line(x,224,x,236,gold,2)
+line(start,224,start,236,muted,2)
+dash(x,236,start,236,gold,2)
+dot(x,yLow,5,blue)
+dot(x,yHigh,8,gold)
+ring(x,yHigh,8,violet,2)
+dot(start,base,3,ink)
+mark(62,49,"Δπ",ink)
+mark(602,248,"ε",ink)
+mark(130,258,"−2%",muted)
+mark(start,258,"0",muted)
+meter("蓝线增压",low,1,"mN/m",blue)
+meter("紫线增压",high,1,"mN/m",violet)

@@ -1,0 +1,83 @@
+同样冷到零下0.93度，谁剩糖水多？
+蔗糖6.84克
+蔗糖13.68克
+冰棍入浴|看左侧模具中的青色糖水，浴温从各自冰点缓缓降低，顶部白色冰层随之增厚。|b_{B,0}=\frac{m_s/342}{0.100}
+糖留液中|白色冰层向下推进，金色糖粒留在下方液体中，水越少，右侧曲线就越陡。|b_B=\frac{m_s/342}{(100-m_i)/1000}
+冰水停稳|右侧金点沿曲线上升，到终点冰点降低零点九三开尔文，读出冰量与剩余糖水。|m_i=100-\frac{1000(m_s/342)}{0.93/1.86}
+假设各用100克水并缓慢降温至零下0.93摄氏度，淡杯剩40克液态水；忽略冰种质量与体积差，金点仅示意糖留在液相。
+冰棍模具
+冰量与冰点降低
+缓慢降低浴温
+===画面===
+const u=ease(t,0,0.9);
+const ms=k===0?6.84:13.68,n=ms/342,b0=n/0.1;
+const d0=1.86*b0,d=d0+(0.93-d0)*u;
+const water=1000*n/(d/1.86),ice=max(0,100-water);
+const top=62,bottom=242,front=top+180*ice/100;
+const px=376+ice*3.2,py=256-d*180;
+box(20,18,274,264,ink,0.025,16);
+box(348,18,272,264,ink,0.025,16);
+box(37,41,240,216,blue,0.10,18);
+line(43,52,271,52,aqua,2,0.55);
+frame(37,41,240,216,muted,2,1,18);
+box(138,22,36,57,gold,0.8,8);
+box(77,58,160,188,aqua,0.20,14);
+box(81,62,152,180,aqua,0.32,10);
+if(front>top){box(81,62,152,front-top,"#ffffff",0.82,6);}
+frame(77,58,160,188,ink,3,0.9,14);
+line(81,front,233,front,gold,3);
+dash(84,62,230,62,muted,1,0.8);
+for(let i=0;i<6;i++){
+const yy=78+i*29;
+line(239,yy,246,yy,muted,1.5,0.8);
+}
+for(let i=0;i<16;i++){
+if(i<(k===0?8:16)){
+const col=i%4,row=floor(i/4),rows=k===0?2:4;
+const xx=101+col*36+3*sin(u*pi*2+i);
+const yy=front+12+(row+0.5)*(bottom-front-24)/rows;
+dot(xx,yy,4,gold,0.95);
+ring(xx,yy,6,gold,1,0.25);
+}
+}
+for(let i=0;i<12;i++){
+const xx=96+(i%4)*40,yy=74+floor(i/4)*30;
+if(yy<front-8){
+line(xx-6,yy,xx+6,yy,blue,1.4,0.65);
+line(xx,yy-6,xx,yy+6,blue,1.4,0.65);
+}
+}
+arrow(58,105,58,139,blue,2.5,0.8);
+arrow(256,178,256,212,blue,2.5,0.8);
+if(u>0.03&&u<0.98){
+arrow(157,front+29,157,front+7,aqua,2.5,0.9);
+}
+for(let i=0;i<4;i++){
+const yy=40+i*54;
+line(376,yy,600,yy,faint,1,0.6);
+}
+for(let i=0;i<5;i++){
+const xx=376+i*48;
+line(xx,34,xx,256,faint,1,0.6);
+}
+arrow(376,256,607,256,muted,2);
+arrow(376,256,376,27,muted,2);
+mark(607,276,"m_i",ink);
+mark(359,30,"ΔT_f",ink);
+for(let i=0;i<64;i++){
+const a=i/64*65,c=(i+1)/64*65;
+const ya=256-180*1.86*n/((100-a)/1000),yc=256-180*1.86*n/((100-c)/1000);
+if(ya>=34&&yc>=34){
+line(376+a*3.2,ya,376+c*3.2,yc,blue,2.5,0.8);
+}
+if(c<=ice&&ya>=34&&yc>=34){
+line(376+a*3.2,ya,376+c*3.2,yc,aqua,4,1);
+}
+}
+dash(376,88.6,600,88.6,violet,1.5,0.65);
+ring(376,256-d0*180,5,ink,2,0.9);
+dash(px,py,px,256,gold,1.5,0.7);
+dash(376,py,px,py,gold,1.5,0.7);
+dot(px,py,6,gold);
+meter("结冰水量",ice,1,"g",aqua);
+meter("冰点降低",d,2,"K",gold);

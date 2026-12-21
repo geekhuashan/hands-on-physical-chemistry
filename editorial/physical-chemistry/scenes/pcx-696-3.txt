@@ -1,0 +1,35 @@
+括号里的加一从哪来？
+转动投影半径
+示意用圆半径代表一份γow，蓝色左半径就是新建油水界面贡献的1。金色半径的水平投影代表cosθ，超过90度便向左扣回。下方总长度对应1＋cosθ，角从60度增到120度，便由一份半缩成半份。
+===画面===
+const deg=60+60*t;
+const th=deg*pi/180;
+const cx=300;
+const cy=133;
+const r=88;
+const px=cx+r*cos(th);
+const py=cy-r*sin(th);
+ring(cx,cy,r,faint,2);
+line(cx-r,cy,cx+r,cy,faint,1);
+line(cx,cy-r,cx,cy+r,faint,1);
+line(cx-r,cy,cx,cy,blue,5);
+arrow(cx,cy,px,py,gold,4);
+dot(cx,cy,4,ink);
+dot(px,py,5,gold);
+dash(px,py,px,245,muted,2);
+dash(cx-r,cy,cx-r,245,muted,2);
+dash(cx,cy,cx,245,muted,2);
+arc(cx,cy,30,-th,0,gold,2);
+if(deg<=90){
+arrow(cx,cy,px,cy,aqua,5);
+}else{
+arrow(cx,cy,px,cy,red,5);
+}
+arrow(cx-r,245,px,245,violet,5);
+line(cx-r,238,cx-r,252,violet,2);
+line(px,238,px,252,violet,2);
+mark(255,157,"1",blue);
+mark(414,101,"cosθ",gold);
+mark(300,275,"W",violet);
+meter("括号数值",1+cos(th),2,"",gold)
+meter("脱离功",30*(1+cos(th)),1,"mJ/m²",violet)

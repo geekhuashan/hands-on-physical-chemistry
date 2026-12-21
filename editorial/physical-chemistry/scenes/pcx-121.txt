@@ -1,0 +1,76 @@
+轻板压低时吉布斯能涨多少？
+水浴300 K
+水浴310 K
+轻板下沉|逐级加码时轻板沿刻度下移，同一袋气体在水浴中保持恒温，体积随压强升高而减小。|V=\frac{nRT}{p}
+窄条记账|恒温时吉布斯能只记体积乘压强增量，金色窄条的宽是压强增量，高是当时的体积。|dG=V\,dp
+面积累加|沿蓝色反比曲线累加青色面积得到吉布斯能增量，换到较暖的水浴，每段面积都更大。|\Delta G=nRT\ln\frac{p_2}{p_1}
+假设密封袋内有0.00100摩尔理想气体并缓慢加压，300 K时从100升到125 kPa，吉布斯能增加0.557 J。
+水浴里的气囊
+体积压强图
+逐级加砝码
+===画面===
+const temp=k===0?300:310, nrt=0.001*8.314*temp, u=ease(t,0,0.94), p=100+25*u, v=1000*nrt/p, dg=nrt*log(p/100);
+const base=231, top=base-5.25*v, initial=base-52.5*nrt, load=5*u;
+const x0=390, x1=590, y0=247, scale=6.5, cx=x0+(x1-x0)*u, cy=y0-scale*v, iy=y0-scale*10*nrt;
+frame(38,77,235,179,muted,2,0.85,13);
+box(42,90,227,162,aqua,0.10,9);
+line(44,90,266,90,aqua,2,0.58);
+for(let i=0;i<6;i++){
+const wx=55+35*i;
+arc(wx,89,7,0.16,pi-0.16,aqua,1,0.50);
+}
+box(87,58,5,176,muted,0.65,2);
+box(218,58,5,176,muted,0.65,2);
+line(83,58,96,58,ink,2,0.62);
+line(214,58,227,58,ink,2,0.62);
+for(let i=0;i<14;i++){
+const sy=76+10*i, longTick=i-3*floor(i/3)===0;
+line(228,sy,longTick?243:237,sy,muted,1,0.73);
+}
+box(99,top+3,113,base-top-3,blue,0.31,17);
+frame(99,top+3,113,base-top-3,aqua,2.5,0.9,17);
+dash(82,initial,244,initial,muted,1.4,0.70);
+for(let i=0;i<24;i++){
+const col=i-6*floor(i/6), row=floor(i/6), px=109+18*col+3*sin(17*t+2.3*i), py=top+15+(base-top-30)*(row+0.5)/4+4*cos(15*t+1.9*i);
+dot(px,py,2.4,ink,0.80);
+}
+box(77,base,156,11,muted,0.86,4);
+line(85,base+1,225,base+1,ink,1,0.68);
+box(82,top-5,146,10,blue,0.96,3);
+line(93,top-4,217,top-4,ink,1.7,0.85);
+for(let i=0;i<5;i++){
+const added=clip(load-i), wy=top-13-8*i-10*(1-added);
+box(126+2*i,wy,58-4*i,6,gold,added,2);
+line(131+2*i,wy+1,179-2*i,wy+1,ink,1,0.45*added);
+}
+arrow(253,top-21,253,top+5,gold,2.2,0.88);
+for(let i=0;i<6;i++){
+const gy=y0-30*i;
+line(x0,gy,x1+8,gy,faint,1,0.58);
+}
+for(let i=0;i<6;i++){
+const gx=x0+40*i;
+line(gx,52,gx,y0,faint,1,0.58);
+}
+for(let i=0;i<80;i++){
+const a=i/80, b=(i+1)/80, filled=clip(80*u-i), xa=x0+200*a, ya=y0-scale*1000*nrt/(100+25*a), yb=y0-scale*1000*nrt/(100+25*b), hs=scale*1000*nrt/(100+25*(a+filled/160));
+if(filled>0){
+box(xa,y0-hs,2.5*filled,hs,aqua,0.23);
+}
+line(xa,ya,xa+2.5,yb,blue,2.5,0.95);
+}
+const sw=200*min(u,0.035), sliceOpacity=ease(t,0.27,0.48);
+if(sw>0){
+box(cx-sw,cy,sw,y0-cy,gold,0.29*sliceOpacity);
+line(cx-sw,cy,cx-sw,y0,gold,1,0.58*sliceOpacity);
+}
+arrow(x0,y0,609,y0,muted,1.6,0.9);
+arrow(x0,y0,x0,37,muted,1.6,0.9);
+dash(x0,cy,cx,cy,muted,1.2,0.85);
+dash(cx,cy,cx,y0,gold,1.4,0.86);
+ring(x0,iy,4.5,ink,1.6,0.8);
+dot(cx,cy,4.7,gold);
+mark(375,40,"V",ink);
+mark(610,265,"p",ink);
+meter("袋内体积",v,1,"mL",blue);
+meter("吉布斯能增",dg,3,"J",aqua);

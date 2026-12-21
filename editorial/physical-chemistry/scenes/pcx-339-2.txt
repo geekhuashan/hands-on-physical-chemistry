@@ -1,0 +1,32 @@
+活塞扫过的薄片怎么算功？
+增加吸热量
+青色薄片叠起来，就是活塞从灰虚线升起时扫过的ΔV。每片都顶着同一个压力p，把各片体积相加后乘p，便是气体做的功。氦吸收2.08焦耳时，约0.832焦耳用来推活塞，其余增加内能。
+===画面===
+const heat=2.08*t
+const pressure=100000
+const work=0.4*heat
+const volume=work/pressure
+const rise=105*volume/0.00000832
+const start=198
+const top=start-rise
+box(137,start,366,58,blue,0.09)
+line(137,45,137,256,ink,3)
+line(503,45,503,256,ink,3)
+line(137,256,503,256,ink,3)
+for(let i=0;i<7;i++){
+const yy=top+rise*i/7
+box(141,yy,358,rise/7,aqua,0.23)
+line(141,yy,499,yy,aqua,1,0.65)
+}
+dash(116,start,526,start,muted,2)
+box(139,top-13,362,13,gold,0.9,3)
+line(139,top,501,top,ink,2)
+line(320,top-32,320,top-13,ink,4)
+arrow(222,top-55,222,top-21,red,3)
+mark(193,top-47,"p",red)
+line(515,top,548,top,aqua,1)
+line(527,start,548,start,aqua,1)
+line(548,top,548,start,aqua,2)
+mark(582,(top+start)/2,"ΔV",aqua)
+meter("吸热",heat,2,"J",gold)
+meter("膨胀功",work,3,"J",aqua)

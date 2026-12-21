@@ -1,0 +1,33 @@
+为什么第二笔要翻号？
+沿折线路线走
+假设上盘到终点要下行10千焦，下盘到终点要下行7千焦。蓝线先走完上盘的下坡，青线再把下盘那段倒走，原来的−7就成了＋7。回到右侧Hₚ时，和左侧Hᵣ一比，仍低3千焦。
+===画面===
+const down=clip(2*t)
+const up=clip(2*t-1)
+const leftX=lerp(185,320,down)
+const leftY=lerp(65,235,down)
+const rightX=lerp(320,505,up)
+const rightY=lerp(235,116,up)
+arrow(99,258,99,39,muted,2)
+mark(99,25,"H",muted)
+dash(105,65,555,65,muted,1)
+dash(105,116,555,116,muted,1)
+dash(105,235,316,235,muted,1)
+line(185,65,320,235,blue,4,0.24)
+line(320,235,505,116,aqua,4,0.28)
+if(down>0.06){
+arrow(185,65,leftX,leftY,blue,4)
+}
+if(up>0.06){
+arrow(320,235,rightX,rightY,aqua,4)
+}
+arrow(555,68,555,113,red,3)
+dot(185,65,5,blue)
+dot(320,235,5,ink)
+dot(505,116,5,aqua)
+dot(t<0.5?leftX:rightX,t<0.5?leftY:rightY,7,gold)
+mark(164,44,"Hᵣ",ink)
+mark(526,139,"Hₚ",ink)
+mark(320,263,"Hꜰ",ink)
+meter("累计焓差",-10*down+7*up,1,"kJ",blue)
+meter("回升焓量",7*up,1,"kJ",aqua)

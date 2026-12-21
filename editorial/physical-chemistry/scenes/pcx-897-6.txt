@@ -1,0 +1,33 @@
+为什么1/40占七瓣？
+等比放大模型
+用假设读数画圆片，每瓣起初都代表1/280。青色的1/40能分成7瓣，和蓝色的1/280拼成紫圈内的8瓣，正好是1/35。把模型尺寸翻倍，圆片半径也翻倍，两边的面积一起变成四倍。
+===画面===
+const scale = 1 + t
+const r = 57 * scale
+const x = 319
+const y = 150
+const start = -pi / 2
+const boundary = start + pi / 4
+const s2 = scale * scale
+for(let i=0;i<60;i++){
+const layer = r * (i + 0.5) / 60
+arc(x, y, layer, start, boundary, blue, r / 60 + 0.25, 0.48)
+arc(x, y, layer, boundary, start + 2 * pi, aqua, r / 60 + 0.25, 0.42)
+}
+for(let i=0;i<8;i++){
+const edge = start + i * pi / 4
+line(x, y, x + r * cos(edge), y + r * sin(edge), i < 2 ? blue : ink, i < 2 ? 2 : 1, 0.68)
+}
+ring(x, y, r, violet, 3)
+dot(x, y, 3, violet)
+const leaderX = x + r * cos(start + pi / 8)
+const leaderY = y + r * sin(start + pi / 8)
+line(leaderX, leaderY, leaderX + 22, leaderY - 4, blue, 2)
+line(leaderX + 22, leaderY - 4, 468, leaderY - 4, blue, 2)
+mark(498, leaderY - 4, "1/A", blue)
+line(x - r, y, 156, y, aqua, 2)
+mark(122, y, "1/B", ink)
+line(x + r * 0.7071, y + r * 0.7071, 466, y + r * 0.7071, violet, 2)
+mark(498, y + r * 0.7071, "1/C", violet)
+meter("蓝青之和", s2 / 280 + s2 / 40, 5, "GHz⁻¹", blue)
+meter("紫圈总量", s2 / 35, 5, "GHz⁻¹", violet)

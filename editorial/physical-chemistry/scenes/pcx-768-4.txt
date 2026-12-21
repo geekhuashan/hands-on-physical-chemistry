@@ -1,0 +1,39 @@
+十万和一百万怎么加出十万九？
+拉长那一克
+上方秤盘的蓝粉是99克，右角金粉始终是1克。下方把乘好质量分数的两段接起来。蓝段固定代表99000，长链从一百万拉到两百万时，金段由10000伸到20000，青色全长便从109000增到119000。
+===画面===
+const longM = 1000000+1000000*t
+const shortPart = 0.99*100000
+const longPart = 0.01*longM
+const mw = shortPart+longPart
+const x = 67
+const split = x+0.004*shortPart
+const end = x+0.004*mw
+oval(310,91,209,21,faint)
+oval(284,87,157,14,blue,0.28)
+for(let i=0;i<42;i++){
+const grainX = 132+(i*71)%288
+const grainY = 83+(i*17)%12
+dot(grainX,grainY,1+i%3,blue,0.37)
+}
+oval(466,88,13,5,gold,0.7)
+dot(463,85,2,gold)
+dot(471,87,2,gold)
+arc(310,91,1,0,pi,ink,1,0)
+line(101,94,125,111,muted,2)
+line(125,111,495,111,muted,2)
+line(495,111,519,94,muted,2)
+box(284,112,52,9,muted,0.72,2)
+box(258,121,104,14,muted,0.28,3)
+line(220,114,220,158,blue,1)
+line(466,113,466,144,gold,1)
+line(466,144,(split+end)/2,158,gold,1)
+line(x,166,split,166,blue,7)
+line(split,166,end,166,gold,7)
+line(x,182,x,223,muted,1)
+line(end,182,end,223,muted,1)
+arrow((x+end)/2,219,x,219,aqua,2)
+arrow((x+end)/2,219,end,219,aqua,2)
+mark((x+end)/2,252,"M_w",aqua)
+meter("金段贡献",longPart,0,"g/mol",gold)
+meter("重均",mw,0,"g/mol",aqua)

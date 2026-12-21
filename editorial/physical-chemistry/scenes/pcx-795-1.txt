@@ -1,0 +1,30 @@
+矩阵里的两个1连着谁？
+增大能隙
+示意图左边送入振幅，右边接收。上排沿紫线送到下排，下排沿蓝线送到上排，交叉处的两个1就管这两条路。能隙Δ从1增到2时，两条线一起变粗，右侧两支箭头也随耦合系数一起伸长，因为两路都乘Δ/2，各自的系数从0.5增到1。
+===画面===
+const gap=1+t
+const coupling=gap/2
+const stroke=4+8*coupling
+const outputLength=48*coupling
+frame(58,72,96,150,muted,1,0.55,9)
+frame(486,72,96,150,muted,1,0.55,9)
+dash(155,102,485,102,muted,1,0.4)
+dash(155,192,485,192,muted,1,0.4)
+line(154,102,277,102,violet,stroke,0.85)
+line(277,102,369,192,violet,stroke,0.85)
+arrow(369,192,482,192,violet,stroke,0.85)
+line(154,192,270,192,blue,stroke,0.85)
+line(270,192,306,157,blue,stroke,0.85)
+line(331,133,363,102,blue,stroke,0.85)
+arrow(363,102,482,102,blue,stroke,0.85)
+arrow(106,121,106,83,violet,3)
+arrow(106,173,106,211,blue,3)
+arrow(534,132,534,132-outputLength,blue,3)
+arrow(534,162,534,162+outputLength,violet,3)
+mark(211,74,"0",muted)
+mark(211,220,"0",muted)
+mark(391,74,"1",blue)
+mark(391,220,"1",violet)
+mark(320,252,"Δ/2",gold)
+meter("能隙",gap,2,"neV",blue)
+meter("耦合系数",coupling,2,"neV",violet)

@@ -1,0 +1,30 @@
+青绿为什么占四分之三？
+调大正向速率
+示意中固定k_r，改变k_f。把左边蓝段aₑ当作一份，青绿段里的短线也按这一份来分。k_f是k_r的3倍时，右边正好铺满3份。整槽cₜ一共4份，bₑ占其中3份，所以是75%。
+===画面===
+const kr=0.01
+const kf=0.01+0.02*t
+const ratio=kf/kr
+const width=480
+const aWidth=width*kr/(kf+kr)
+const seam=80+aWidth
+box(80,103,aWidth,94,blue,0.18)
+box(seam,103,width-aWidth,94,aqua,0.22)
+frame(80,103,width,94,ink,2)
+line(seam,103,seam,197,ink,2)
+for(let i=0;i<3;i++){
+const cut=seam+i*aWidth
+if(i>0 && cut<559){
+dash(cut,110,cut,190,aqua,2)
+}
+}
+line(80,83,560,83,muted,1)
+line(80,77,80,89,muted,2)
+line(560,77,560,89,muted,2)
+mark(320,54,"cₜ",ink)
+line(80,222,seam,222,blue,2)
+line(seam,222,560,222,aqua,2)
+mark(80+aWidth/2,250,"aₑ",blue)
+mark((seam+560)/2,250,"bₑ",aqua)
+meter("速率之比",ratio,2,"",blue)
+meter("青绿占比",100*kf/(kf+kr),1,"%",aqua)

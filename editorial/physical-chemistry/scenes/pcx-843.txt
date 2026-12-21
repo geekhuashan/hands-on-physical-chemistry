@@ -1,0 +1,71 @@
+氮分子转着，竖直投影怎会为零？
+J=1，m=0
+J=1，m=1
+看分子|青色双球表示氮分子，金色方向随扫描移动，外圈轮廓显示各朝向的概率密度。|J=1,\quad M=\sqrt{2}\hbar
+扫朝向|金线从上向下扫过朝向，右侧曲线给出极角概率密度，蓝色面积随扫描累积。|p_0=\frac32\cos^2\theta\sin\theta,\quad p_1=\frac34\sin^3\theta
+分清量|扫到末端时概率累计到百分之百，切换标签会重排朝向分布，总角动量量值仍相同。|M_z=m\hbar,\quad \langle M_x^2+M_y^2\rangle=(2-m^2)\hbar^2
+假设无外场的刚性转子，量值均约为1.492×10⁻³⁴焦耳秒。轮廓示意朝向概率，转动双球仅为扫描标记，不代表分子轨迹。
+氮分子朝向
+极角概率
+扫过分子朝向
+===画面===
+const u=ease(t,0,0.9),theta=pi*u,ct=cos(theta),st=sin(theta);
+const prob=k===0?(1-ct*ct*ct)/2:0.5-0.75*ct+0.25*ct*ct*ct;
+const density=k===0?1.5*ct*ct*st:0.75*st*st*st;
+const cx=154,cy=150,px=372+232*u,py=245-220*density;
+line(154,35,154,265,muted,1,0.6);
+line(44,150,264,150,faint,1);
+ring(cx,cy,98,faint,1);
+mark(154,24,"z",muted);
+for(let i=0;i<64;i++){
+const a=2*pi*i/64,b=2*pi*(i+1)/64;
+const ra=30+60*(k===0?cos(a)*cos(a):sin(a)*sin(a));
+const rb=30+60*(k===0?cos(b)*cos(b):sin(b)*sin(b));
+line(cx+ra*sin(a),cy-ra*cos(a),cx+rb*sin(b),cy-rb*cos(b),blue,3,0.8);
+}
+for(let i=0;i<12;i++){
+const a=pi*i/12;
+const w=k===0?cos(a)*cos(a):sin(a)*sin(a);
+line(cx-49*sin(a),cy+49*cos(a),cx+49*sin(a),cy-49*cos(a),aqua,2,0.08+0.16*w);
+dot(cx+49*sin(a),cy-49*cos(a),5,aqua,0.08+0.25*w);
+dot(cx-49*sin(a),cy+49*cos(a),5,aqua,0.08+0.25*w);
+}
+dash(cx,cy-98,cx,cy+98,ink,1,0.3);
+dot(cx,cy-49,8,muted,0.35);
+dot(cx,cy+49,8,muted,0.35);
+arrow(cx,cy,cx+96*st,cy-96*ct,gold,2,0.85);
+arc(cx,cy,26,-pi/2,theta-pi/2,gold,2);
+line(cx-49*st,cy+49*ct,cx+49*st,cy-49*ct,aqua,8);
+dot(cx-49*st,cy+49*ct,14,aqua);
+dot(cx+49*st,cy-49*ct,14,aqua);
+dot(cx-49*st-4,cy+49*ct-4,4,ink,0.55);
+dot(cx+49*st-4,cy-49*ct-4,4,ink,0.55);
+ring(cx+49*st,cy-49*ct,18,gold,2);
+dot(cx,cy,3,ink);
+for(let i=0;i<4;i++){
+const gy=245-i*55;
+line(372,gy,604,gy,faint,1,0.6);
+}
+for(let i=0;i<64;i++){
+const a=pi*i/64,b=pi*(i+1)/64,h=min(b,theta);
+const da=k===0?1.5*cos(a)*cos(a)*sin(a):0.75*pow(sin(a),3);
+const db=k===0?1.5*cos(b)*cos(b)*sin(b):0.75*pow(sin(b),3);
+const dm=k===0?1.5*pow(cos((a+h)/2),2)*sin((a+h)/2):0.75*pow(sin((a+h)/2),3);
+if(a<theta){
+box(372+232*a/pi,245-220*dm,232*(h-a)/pi,220*dm,blue,0.3);
+}
+line(372+232*a/pi,245-220*da,372+232*b/pi,245-220*db,blue,3);
+}
+arrow(372,245,614,245,muted,2);
+arrow(372,245,372,44,muted,2);
+mark(606,269,"\u03b8",muted);
+mark(356,37,"p",muted);
+dash(px,245,px,py,gold,2,0.85);
+dash(372,py,px,py,gold,1,0.45);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.5);
+line(372,249,372,255,muted,2);
+line(488,249,488,255,muted,2);
+line(604,249,604,255,muted,2);
+meter("扫描极角",180*u,1,"°",gold);
+meter("累计概率",100*prob,1,"%",blue);

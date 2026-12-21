@@ -1,0 +1,74 @@
+给盐水加多大压力，水才不净流入？
+NaCl 0.010 mol/L
+NaCl 0.005 mol/L
+水往哪流|看活塞下的盐水与外槽纯水隔膜相遇，青色箭头向上，指向水的化学势较低的一侧。|\Delta\mu_A=RT\ln a_A<0
+加压抵消|随活塞加压，金点沿斜线升高，跨膜净流箭头逐渐缩短，到零线时两侧水的化学势相等。|\bar V_A\Pi=-RT\ln a_A
+浓度定压|把解离后的粒子浓度乘以气体常数和温度，读出金点抵达零线时的压力，盐浓度减半时压力也减半。|\Pi\simeq c_BRT
+假设二十五摄氏度下氯化钠完全解离且加压时浓度近似不变，主算例约需四十九点六千帕，活塞位移仅作示意。
+半透膜盐水槽
+水的化学势差
+逐渐加压
+===画面===
+const gas=8.314, temp=298, volume=0.000018, concentration=k===0?20:10;
+const osmotic=concentration*gas*temp/1000, progress=ease(t,0,0.94), pressure=osmotic*progress;
+const potential=volume*1000*(pressure-osmotic), remaining=1-progress;
+const piston=85+35*pressure/50, membrane=203, surface=146;
+const origin=380, axisY=251, zeroY=127, xScale=3.8, yScale=106;
+const startY=zeroY+yScale*volume*1000*osmotic, pointX=origin+xScale*pressure, pointY=zeroY-yScale*potential;
+const endX=origin+xScale*osmotic;
+box(36,surface,242,104,aqua,0.10,10);
+line(36,surface+7,36,238,muted,3);
+line(278,surface+7,278,238,muted,3);
+arc(48,238,12,pi/2,pi,muted,3);
+arc(266,238,12,0,pi/2,muted,3);
+line(48,250,266,250,muted,3);
+line(38,surface,102,surface,aqua,2,0.72);
+line(214,surface,276,surface,aqua,2,0.72);
+box(103,piston+6,110,membrane-piston-6,blue,0.29,2);
+line(101,64,101,membrane,ink,3,0.84);
+line(215,64,215,membrane,ink,3,0.84);
+line(95,64,108,64,ink,3,0.84);
+line(208,64,221,64,ink,3,0.84);
+dash(109,85,207,85,muted,1,0.5);
+box(153,31,10,piston-29,muted,0.9,3);
+box(137,27,42,8,ink,0.85,4);
+box(103,piston-5,110,11,gold,1,3);
+for(let i=0;i<5;i++){
+const tickY=85+10*i;
+line(217,tickY,224,tickY,muted,1);
+}
+arrow(244,piston-22*progress-5,244,piston+4,gold,2,0.25+0.75*progress);
+for(let i=0;i<8;i++){
+const ionX=116+27*(i%4), ionY=piston+19+floor(i/4)*(membrane-piston-35);
+if(k===0||i%2===0){
+dot(ionX,ionY,4,floor(i/2)%2===0?violet:gold,0.86);
+}
+}
+for(let i=0;i<11;i++){
+const poreX=104+10.8*i;
+box(poreX,membrane-3,7,6,ink,0.88,2);
+}
+for(let i=0;i<3;i++){
+const flowX=126+32*i;
+arrow(flowX,membrane+24*remaining,flowX,membrane-17*remaining,aqua,2,remaining);
+ring(flowX,membrane+31,2.5,aqua,1,0.52);
+}
+for(let i=0;i<5;i++){
+const gridY=zeroY+24*i;
+line(origin,gridY,594,gridY,faint,1,0.55);
+}
+arrow(origin,axisY,599,axisY,muted,2);
+arrow(origin,axisY,origin,52,muted,2);
+mark(609,254,"Π",ink);
+mark(370,36,"Δμ",ink);
+dash(origin,zeroY,594,zeroY,aqua,1,0.68);
+dash(endX,zeroY,endX,axisY,aqua,1,0.4);
+line(origin,startY,endX,zeroY,blue,2,0.6);
+line(origin,startY,pointX,pointY,blue,4,1);
+dash(pointX,pointY,pointX,axisY,gold,1,0.55);
+dash(origin,pointY,pointX,pointY,gold,1,0.45);
+ring(origin,startY,4,blue,2);
+ring(endX,zeroY,6,aqua,2);
+dot(pointX,pointY,5,gold);
+meter("额外压力",pressure,1,"kPa",gold);
+meter("化学势差",potential,3,"J/mol",blue);

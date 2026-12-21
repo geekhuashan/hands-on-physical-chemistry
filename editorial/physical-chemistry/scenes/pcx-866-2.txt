@@ -1,0 +1,34 @@
+核排斥能加在哪一格？
+沿核距取点
+在同一个 R 上，从蓝色 Eₑ 点沿红箭头往上加 Vₙₙ，箭头尖就落在金色 U 上。示意取谷底间距为74皮米，这一格要加约3.12阿焦。往右拖，核离得更远，排斥能变小，两点之间的红箭头也就变短。
+===画面===
+const R=54+40*t
+const x=118+420*t
+const U=-5+0.00025*pow(R-74,2)
+const V=230.7/R
+const Ee=U-V
+arrow(76,264,601,264,muted,2)
+arrow(76,264,76,31,muted,2)
+mark(599,241,"R",muted)
+mark(49,36,"E",muted)
+dash(76,48,560,48,faint,1)
+dash(328,55,328,264,faint,1)
+for(let i=0;i<40;i++){
+const p=54+i
+const q=p+1
+const up=-5+0.00025*pow(p-74,2)
+const uq=-5+0.00025*pow(q-74,2)
+line(118+10.5*i,48-22*up,128.5+10.5*i,48-22*uq,gold,3)
+line(118+10.5*i,48-22*(up-230.7/p),128.5+10.5*i,48-22*(uq-230.7/q),blue,3)
+}
+const yu=48-22*U
+const ye=48-22*Ee
+dash(x,57,x,264,muted,1,0.56)
+arrow(x,ye-4,x,yu+4,red,3)
+dot(x,ye,5,blue)
+dot(x,yu,5,gold)
+mark(x+28,(yu+ye)/2,"Vₙₙ",red)
+mark(567,153,"U",gold)
+mark(567,211,"Eₑ",blue)
+meter("核间距",R,0,"pm",blue)
+meter("核排斥能",V,2,"aJ",red)

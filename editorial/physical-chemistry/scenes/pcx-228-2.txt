@@ -1,0 +1,32 @@
+降温后，纯液体多出哪一块？
+降低温度
+整块板代表熔化焓，蓝块代表温度乘熔化熵。温度从500降到400开尔文，蓝块缩到五分之四，露出的金色部分表示纯液体比纯晶体高出的化学势，终点为2000焦每摩尔。
+===画面===
+const T=500-100*t
+const Tm=500
+const H=10000
+const left=76
+const width=488
+const edge=left+width*T/Tm
+const gap=H*(1-T/Tm)
+box(left,104,width,94,gold,0.30,0)
+box(left,104,edge-left,94,blue,0.31,0)
+for(let i=0;i<15;i++){
+const y=112+5.5*i
+line(left+2,y,edge-2,y,blue,1,0.25)
+}
+frame(left,104,width,94,ink,2)
+line(edge,94,edge,208,blue,3)
+line(left,64,left+width,64,muted,2)
+line(left,58,left,70,muted,2)
+line(left+width,58,left+width,70,muted,2)
+dash(left,73,left,98,muted,1)
+dash(left+width,73,left+width,98,muted,1)
+line(left,229,edge,229,blue,2)
+line(left,223,left,235,blue,2)
+line(edge,223,edge,235,blue,2)
+dash(edge,212,edge,220,blue,1)
+mark(320,39,"ΔH",ink)
+mark((left+edge)/2,258,"T/Tₘ",blue)
+meter("温度",T,1,"K",blue)
+meter("纯液势差",gap,0,"J/mol",gold)

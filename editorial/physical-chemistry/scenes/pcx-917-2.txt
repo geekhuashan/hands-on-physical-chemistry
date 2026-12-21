@@ -1,0 +1,35 @@
+差额和总数怎么用同一个r？
+加大上层份额
+示意中两块蓝色一样大，青框整块代表下层的一份。上层蓝块涨到下层的0.8份时，青框里只剩0.2份金色，整叠却有1.8份。金色占整叠的比例，就是把一减r除以一加r。
+===画面===
+const r=0.4+0.4*t
+const h=112
+const top=253-h*(1+r)
+const split=253-h
+const goldTop=split+h*r
+box(160,top,300,h*r,blue,0.76)
+box(160,split,300,h*r,blue,0.76)
+box(160,goldTop,300,h*(1-r),gold,0.83)
+for(let i=0;i<9;i++){
+line(190+30*i,top,190+30*i,253,ink,1,0.13)
+}
+frame(160,top,300,h*r,blue,2)
+frame(160,split,300,h,aqua,3)
+dash(160,goldTop,460,goldTop,ink,1,0.55)
+line(143,top,143,split,blue,2)
+line(137,top,149,top,blue,2)
+line(137,split,149,split,blue,2)
+line(143,split,143,253,aqua,2)
+line(137,253,149,253,aqua,2)
+mark(109,(top+split)/2,"Nᵤ",ink)
+mark(109,(split+253)/2,"Nₗ",ink)
+line(508,top,508,253,muted,2)
+line(500,top,516,top,muted,2)
+line(500,253,516,253,muted,2)
+mark(544,(top+253)/2,"N",ink)
+line(460,(goldTop+253)/2,477,(goldTop+253)/2,gold,2)
+mark(549,249,"ΔN",ink)
+line(477,(goldTop+253)/2,494,249,gold,2)
+line(518,249,525,249,gold,2)
+meter("人数比",r,2,"1",blue)
+meter("差额占比",100*(1-r)/(1+r),1,"%",gold)

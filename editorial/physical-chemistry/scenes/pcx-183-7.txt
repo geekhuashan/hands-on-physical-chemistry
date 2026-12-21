@@ -1,0 +1,32 @@
+配比不变，甘油因子怎么涨？
+提高模型参数
+蓝三角的宽锁在1−x＝0.75。k从0.8调到1.2，高从1.2升到1.8，金色多出的面积把lnγᵦ从0.45推到0.675。取指数后，水从1.051到1.078，甘油从1.568到1.964。
+===画面===
+const model = 0.8+0.4*t
+const x = 0.25
+const base = 235
+const left = 200
+const right = 560
+const height = 96*2*model*(1-x)
+const oldHeight = 96*2*0.8*(1-x)
+dash(80,base-oldHeight,right,base-oldHeight,faint,1)
+dash(left,54,left,base,muted,1)
+for(let i=0;i<100;i++){
+const u = i/100
+const px = left+(right-left)*u
+line(px,base,px,base-oldHeight*(1-u),blue,4,0.28)
+line(px,base-oldHeight*(1-u),px,base-height*(1-u),gold,4,0.45)
+}
+line(left,base-oldHeight,right,base,blue,2)
+line(left,base-height,right,base,gold,3)
+line(left,base-height,left,base,gold,3)
+arrow(80,base,590,base,muted,2)
+arrow(80,base,80,37,muted,2)
+line(right,base-5,right,base+5,muted,2)
+mark(52,51,"−s",muted)
+mark(598,259,"u",muted)
+mark(left,261,"x",ink)
+mark(right,261,"1",ink)
+mark(387,204,"lnγ",blue)
+meter("水的因子",exp(model*x*x),3,"1",blue)
+meter("甘油因子",exp(model*(1-x)*(1-x)),3,"1",gold)

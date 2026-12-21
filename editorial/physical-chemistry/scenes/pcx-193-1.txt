@@ -1,0 +1,33 @@
+为什么旧接触要取平均？
+调低蓝白接触能
+左边两只浅盘各少一对，蓝蓝是负4，白白是负8。右边两只金边盘各添一对蓝白。把左边的旧账平摊给右边两对，每对分到负6。右边珠距示意εAB降低，拨到负8时再减去负6，ω就是负2。
+===画面===
+const energy=-6-2*t
+const gap=68+18*(energy+6)
+frame(48,47,180,78,faint,2,28)
+frame(48,175,180,78,faint,2,28)
+frame(412,47,180,78,gold,2,28)
+frame(412,175,180,78,gold,2,28)
+arrow(251,150,389,150,muted,2)
+mark(320,117,"ω",ink)
+mark(138,33,"εAA",blue)
+mark(138,159,"εBB",muted)
+mark(502,33,"εAB",gold)
+dot(86,86,18,blue)
+dot(190,86,18,blue)
+dot(100,214,18,faint)
+dot(176,214,18,faint)
+ring(100,214,18,muted,2)
+ring(176,214,18,muted,2)
+for(let i=0;i<2;i++){
+const y=86+128*i
+const ax=502-gap/2
+const bx=502+gap/2
+dot(ax,y,18,blue)
+dot(bx,y,18,faint)
+ring(bx,y,18,muted,2)
+dot(ax-5,y-6,4,faint,0.65)
+dot(bx-5,y-6,4,muted,0.25)
+}
+meter("蓝白接触能",energy,1,"kJ/mol 对",gold)
+meter("交换代价",energy+6,1,"kJ/mol 对",blue)

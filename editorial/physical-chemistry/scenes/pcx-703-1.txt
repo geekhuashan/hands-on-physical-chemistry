@@ -1,0 +1,33 @@
+进出一样多，分子还在动吗？
+提高鞋味分压
+青色粒子沿左箭头落位，右侧粒子同时离开，示意平衡中的持续交换。假设 aᵢ＝2、bᵢ＝1，分压从0.10升到0.30帕，空位随之减少，两侧速率仍一起从约0.167升到0.375。等号说的是进出一样快。
+===画面===
+const p=lerp(0.10,0.30,t);
+const vacant=1/(1+2*p);
+const rate=2*p*vacant;
+const travel=lerp(0,110,t);
+line(65,238,575,238,muted,3);
+frame(65,238,510,30,muted,2);
+for(let i=0;i<12;i++){
+const x=85+i*42;
+line(x,244,x+15,260,faint,2);
+}
+frame(175,208,70,30,ink,2,1,5);
+frame(395,208,70,30,ink,2,1,5);
+line(185,228,235,228,aqua,4);
+line(405,228,455,228,aqua,4);
+dash(210,90,210,202,faint,2);
+dash(430,90,430,202,faint,2);
+arrow(185,105,185,195,blue,3+12*rate);
+arrow(455,195,455,105,red,3+12*rate);
+dot(210,105+travel,12,aqua);
+ring(210,105+travel,15,aqua,1,0.4);
+dot(430,215-travel,12,aqua);
+ring(430,215-travel,15,aqua,1,0.4);
+arrow(270,151,370,151,muted,2);
+arrow(370,174,270,174,muted,2);
+mark(210,55,"θ*",ink);
+mark(430,55,"θᵢ",ink);
+mark(320,115,"=",ink);
+meter("落位速率",rate,3,"s⁻¹",blue);
+meter("离位速率",rate,3,"s⁻¹",red);

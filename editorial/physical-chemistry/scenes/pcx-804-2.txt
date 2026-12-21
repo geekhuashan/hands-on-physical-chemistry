@@ -1,0 +1,31 @@
+两面都过盐，怎么还会积盐？
+改变薄片厚度
+蓝箭头是外侧流入的j，紫箭头是内侧流出的j。取100秒时的剖面，红线标出的内侧移近，通量差会变小，金色薄片也同时变薄。用流入减流出再除以片厚，就得到每立方米每秒积下的盐。
+===画面===
+const a=0.20
+const h=lerp(0.65,0.08,t)
+const b=a+h
+const w=400*h
+const r=220+w
+const base=100*sqrt(0.000000001/(pi*100))
+const jin=base*exp(-a*a/0.4)
+const jout=base*exp(-b*b/0.4)
+const gain=(jin-jout)/(h/1000)
+box(69,78,498,122,aqua,0.10,38)
+frame(69,78,498,122,aqua,2,0.65,38)
+box(220,79,w,120,gold,0.25)
+line(220,78,220,200,blue,3)
+line(r,78,r,200,red,3)
+for(let i=0;i<5;i++){
+const y=100+19*i
+arrow(220-560000*jin,y,220,y,blue,2.5)
+arrow(r,y,r+560000*jout,y,violet,2.5)
+}
+line(220,222,r,222,gold,2)
+line(220,215,220,229,gold,2)
+line(r,215,r,229,gold,2)
+mark(220+w/2,248,"Δz",ink)
+mark(220,54,"j₁",blue)
+mark(r,54,"j₂",violet)
+meter("薄片厚度",h,2,"mm",gold)
+meter("积盐速率",gain,2,"mol/(m³·s)",blue)

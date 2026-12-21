@@ -1,0 +1,30 @@
+每米边缘分到的拉力怎么算？
+加快膜的错动
+示意中，蓝箭头朝上，红箭头朝下，表示膜给金框内那段边缘的反向拉力。膜均匀时，每米边缘分到的力都一样。剪切速率从每秒 1 增到 2，乘同一个表面剪切黏度 ηₛ，每米的力 τₛ 就从 0.002 增到 0.004 牛顿。
+===画面===
+const w = 5
+const U = 5+5*t
+const rate = U/w
+const eta = 0.002
+const tau = eta*rate
+const pull = 44*tau/eta
+box(124,48,280,195,aqua,0.10,7)
+box(105,48,19,195,muted,0.30,4)
+box(404,48,20,195,blue,0.27,4)
+for(let i=0;i<6;i++){
+const f = (i+1)/7
+const x = 124+280*f
+line(x,214,x,79,aqua,1,0.30)
+arrow(x,208,x,208-56*rate*f,aqua,2.5)
+}
+frame(390,101,47,91,gold,2,1,5)
+line(403,106,403,187,gold,4)
+line(424,111,451,111,red,1.5,0.65)
+arrow(451,111,451,111+pull,red,3)
+line(424,145,471,145,red,1.5,0.65)
+arrow(471,145,471,145+pull,red,3)
+arrow(548,201,548,201-52*rate,blue,3)
+mark(571,103,"U",blue)
+mark(490,253,"τₛ",red)
+meter("剪切速率",rate,2,"s⁻¹",aqua)
+meter("每米拉力",tau,4,"N/m",red)

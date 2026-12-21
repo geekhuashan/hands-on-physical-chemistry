@@ -1,0 +1,27 @@
+紫色刻度要叠几次？
+缩小摩尔分数
+紫色括线标出单片高度 pᴿ，等于液相摩尔分数乘纯液态 B 的蒸气压。青色括线标出整叠高度，也就是平衡分压 pᴮ。摩尔分数减半时，两种高度都减半，整叠仍是单片的五倍。
+===画面===
+const x=0.0001-0.00005*t
+const ref=200*x
+const p=1000*x
+const h=1900*ref
+const base=251
+const top=base-5*h
+dash(139,base,507,base,muted,1)
+for(let i=0;i<5;i++){
+const y=base-(i+1)*h
+box(238,y,164,h,i==0?violet:aqua,0.18)
+frame(238,y,164,h,i==0?violet:aqua,1.5)
+line(253,y+h*0.5,387,y+h*0.5,i==0?violet:aqua,1,0.42)
+}
+line(200,base-h,200,base,violet,3)
+line(200,base-h,225,base-h,violet,2)
+line(200,base,225,base,violet,2)
+line(437,top,437,base,aqua,3)
+line(414,top,437,top,aqua,2)
+line(414,base,437,base,aqua,2)
+mark(162,base-h/2,"pᴿ",violet)
+mark(479,(top+base)/2,"pᴮ",ink)
+meter("纯液比例值",ref,3,"Pa",violet)
+meter("平衡分压",p,3,"Pa",aqua)

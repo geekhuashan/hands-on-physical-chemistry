@@ -1,0 +1,34 @@
+权重的斜率怎么带出负能量？
+收窄β间隔
+蓝线表示能量为ε的状态的权重w。琥珀横段是Δβ，红色竖段表示权重下降。用末值减初值得到负的权重变化，再除以Δβ。间隔越窄，割线斜率越接近青色切线的斜率−εw。
+===画面===
+const step = lerp(0.90,0.06,t)
+const start = 0.65
+const end = start+step
+const weight = exp(-start)
+const next = exp(-end)
+const left = 62+start*300
+const right = 62+end*300
+const high = 247-190*weight
+const low = 247-190*next
+const slope = (next-weight)/step
+arrow(62,247,609,247,muted,2)
+arrow(62,247,62,30,muted,2)
+dash(62,high,left,high,faint,2)
+dash(left,high,left,247,muted,1)
+dash(right,low,right,247,muted,1)
+for(let i=0;i<60;i++){
+const a = i*0.03
+const b = a+0.03
+line(62+300*a,247-190*exp(-a),62+300*b,247-190*exp(-b),blue,3)
+}
+line(left-61,high-61*190*weight/300,left+105,high+105*190*weight/300,aqua,2)
+line(left,high,right,low,gold,3)
+line(left,high,right,high,gold,2)
+line(right,high,right,low,red,3)
+dot(left,high,5,blue)
+dot(right,low,5,gold)
+mark(38,39,"w",ink)
+mark(602,272,"β",ink)
+meter("横段宽",step,2,"1/ε",gold)
+meter("割线斜率",slope,2,"ε",blue)

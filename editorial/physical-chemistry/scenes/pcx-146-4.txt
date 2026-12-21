@@ -1,0 +1,31 @@
+为什么五成恰好在峰顶？
+移动切线位置
+金点从左向右走，蓝色切线由上扬转为下斜，斜率一直减小，这就是 H₂″ 为负的图像。走到中间 p＝0.5，黑白各一半，比值为1，对数为0。切线放平，金点正好达到1比特每格。
+===画面===
+const p=0.12+0.76*t;
+const h=-(p*log(p)+(1-p)*log(1-p))/log(2);
+const m=log((1-p)/p)/log(2);
+const x=80+480*p;
+const y=245-180*h;
+const dx=38;
+line(65,245,580,245,muted,2);
+line(80,255,80,40,muted,2);
+dash(80,65,560,65,faint,1);
+dash(320,65,320,245,muted,1);
+for(let i=0;i<80;i++){
+const u=0.01+0.98*i/80;
+const v=0.01+0.98*(i+1)/80;
+const hu=-(u*log(u)+(1-u)*log(1-u))/log(2);
+const hv=-(v*log(v)+(1-v)*log(1-v))/log(2);
+line(80+480*u,245-180*hu,80+480*v,245-180*hv,ink,2);
+}
+dash(x,245,x,y,gold,1);
+line(x-dx,y+180*m*dx/480,x+dx,y-180*m*dx/480,blue,4);
+ring(320,65,8,gold,2);
+dot(x,y,6,gold);
+mark(592,245,"p",ink);
+mark(55,36,"H₂",ink);
+mark(55,65,"1",muted);
+mark(320,273,"½",muted);
+meter("平均信息",h,3,"比特/格",gold);
+meter("切线斜率",m,3,"比特/格",blue);

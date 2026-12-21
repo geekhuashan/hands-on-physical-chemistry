@@ -1,0 +1,34 @@
+抽走一半蓝盐要补多少青盐？
+抽走蓝盐
+金点向左走，灰虚线把它投到横轴的x。同色的竖向箭头读出纵轴的y。蓝盐从1.000减到0.500时，Λ₁x只占κ的一半，剩下的一半除以Λ₂，得0.4359摩尔每立方米的青盐。
+===画面===
+const x=1-t
+const y=(0.01264-0.01264*x)/0.01450
+const ymax=0.01264/0.01450
+const ox=105
+const oy=248
+const run=439
+const scale=208
+const top=oy-scale*ymax
+const px=ox+run*x
+const py=oy-scale*y
+dash(ox,top,ox+run,top,faint,2)
+dash(ox+run,top,ox+run,oy,faint,2)
+dash(ox,(top+oy)/2,ox+run,(top+oy)/2,faint,2)
+dash(ox+run/2,top,ox+run/2,oy,faint,2)
+arrow(ox,oy,588,oy,muted,2)
+arrow(ox,oy,ox,35,muted,2)
+line(ox,top,ox+run,oy,blue,3)
+dot(ox,top,4,blue)
+dot(ox+run,oy,4,blue)
+dash(px,py,px,oy,muted,2)
+dash(ox,py,px,py,muted,2)
+if(y>0.035){
+arrow(ox-14,oy,ox-14,py,gold,3)
+}
+dot(px,py,8,gold)
+mark(607,248,"x",muted)
+mark(105,23,"y",muted)
+mark(73,267,"0",muted)
+meter("蓝盐浓度",x,3,"mol/m³",blue)
+meter("青盐浓度",y,4,"mol/m³",aqua)

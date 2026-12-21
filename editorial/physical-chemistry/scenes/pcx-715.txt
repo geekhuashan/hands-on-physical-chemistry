@@ -1,0 +1,76 @@
+甲越浓，滤芯为何反而变慢？
+只加甲
+甲乙同加
+看滤芯|沿着气流看滤芯剖面，蓝色甲逐渐增多，拖动滑条观察青色乙还能占住多少凹槽。|\theta_*+\theta_A+\theta_B=1
+抢位置|蓝点与青点争抢同一批凹槽，先用分压算各自占比，再把两种占比相乘得到碰面机会。|\theta_i=\frac{K_ip_i}{1+K_Ap_A+K_Bp_B}
+越过峰|跟随右侧金点向右走，只加甲会越过峰顶后下降，甲乙同加则继续上升，对照终点读数。|\frac{r}{k}=\frac{bx}{(1+b+x)^2}
+假设等价位点且吸附平衡，表面反应控速，两吸附常数均为每帕一，固定乙为一帕时甲到八帕，归一速率为0.080，粒子仅作抽样示意。
+滤芯表面剖面
+分压与反应速率
+逐渐增加进气
+===画面===
+const u=ease(t,0,0.9), x=1+7*u, b=k===0?1:x, den=1+x+b, a=x/den, q=b/den, rate=a*q;
+const gx=374, gy=254, sx=27, sy=850, px=gx+sx*x, py=gy-sy*rate;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(35,58,244,188,faint,0.2,12);
+box(42,65,230,172,faint,1,8);
+line(35,58,279,58,muted,4);
+line(35,246,279,246,muted,4);
+line(35,58,35,246,muted,4);
+line(279,58,279,246,muted,4);
+box(24,76,24,27,faint);
+box(266,76,24,27,faint);
+line(24,76,48,76,muted,3);
+line(24,103,48,103,muted,3);
+line(266,76,290,76,muted,3);
+line(266,103,290,103,muted,3);
+arrow(51,89,91,89,muted,2);
+arrow(225,89,264,89,muted,2);
+box(49,112,216,116,muted,0.22,7);
+for(let i=0;i<40;i++){
+const col=i-10*floor(i/10), row=floor(i/10), cx=60+21.5*col, cy=126+27*row, rank=(i*17-40*floor(i*17/40)+0.5)/40;
+frame(cx-8,cy-9,16,18,muted,1,0.65,4);
+if(rank<a){
+dot(cx,cy,6.3,blue);
+}else{
+if(rank<a+q){
+dot(cx,cy,6.3,aqua);
+}else{
+ring(cx,cy,4,faint,1.5);
+}
+}
+}
+for(let i=0;i<8;i++){
+const phase=t*2+i/8, f=phase-floor(phase), cx=53+205*f, cy=76+8*(i-2*floor(i/2));
+dot(cx,cy,3.3,i<5?blue:aqua,0.75);
+}
+mark(110,40,"A",blue);
+mark(204,40,"B",aqua);
+for(let i=0;i<4;i++){
+const yy=gy-51*i;
+line(gx,yy,602,yy,faint,1,0.45);
+}
+arrow(gx,gy,609,gy,muted,2);
+arrow(gx,gy,gx,34,muted,2);
+mark(603,274,"x",muted);
+mark(363,26,"r/k",muted);
+for(let i=0;i<80;i++){
+const z=8*i/80, zz=8*(i+1)/80, bb=k===0?1:z, bc=k===0?1:zz, rr=bb*z/pow(1+bb+z,2), rs=bc*zz/pow(1+bc+zz,2);
+line(gx+sx*z,gy-sy*rr,gx+sx*zz,gy-sy*rs,blue,2.5,0.45);
+if(zz<=x){
+line(gx+sx*z,gy-sy*rr,gx+sx*zz,gy-sy*rs,gold,3);
+}
+}
+const peakY=gy-sy*0.125, slope=k===0?(2-x)/pow(2+x,3):2*x/pow(1+2*x,3);
+if(k===0){
+dash(gx+54,gy,gx+54,peakY,muted,1,0.6);
+ring(gx+54,peakY,5,ink,1.5,0.7);
+}
+dash(px,gy,px,py,gold,1,0.65);
+dash(gx,py,px,py,gold,1,0.65);
+line(px-13,py+13*sy*slope/sx,px+13,py-13*sy*slope/sx,aqua,3);
+ring(px,py,9,gold,1.5,0.4);
+dot(px,py,5,gold);
+meter("甲分压",x,2,"Pa",blue);
+meter("归一速率",rate,3,"",gold);

@@ -1,0 +1,42 @@
+能量加上去，波长为啥缩短？
+缩小球半径
+紫色一段是固定的体相带隙，金色一段是新增的 ΔE。半径从 3.0 缩到 2.0 纳米时，合起来的能量从约 2.113 增到 2.505 电子伏。分子 hc 固定，拿它除以更大的能量，蓝波两峰间的距离 λ 就从约 587 缩到 495 纳米。
+===画面===
+const a = 3-t
+const extra = 2.82/(a*a)
+const total = 1.80+extra
+const wavelength = 1240/total
+const base = 246
+const split = base-75*1.80
+const top = split-75*extra
+const start = 337
+const end = start+0.43*wavelength
+const mid = (start+end)/2
+const waveY = 157
+const amp = 37
+box(118,split,35,base-split,violet,0.24,3)
+box(118,top,35,split-top,gold,0.36,3)
+line(118,base,153,base,violet,2)
+line(118,split,153,split,violet,2)
+line(118,top,153,top,gold,3)
+mark(77,(base+split)/2,"Eɡ",violet)
+mark(77,(split+top)/2,"ΔE",ink)
+dash(157,base,178,base,muted,1)
+dash(157,top,178,top,muted,1)
+arrow(174,base,174,top,ink,2)
+arrow(195,waveY,308,waveY,muted,2)
+dash(start-12,waveY,607,waveY,muted,1)
+for(let i=0;i<60;i++){
+const u = i/60
+const v = (i+1)/60
+line(lerp(start,end,u),waveY-amp*cos(2*pi*u),lerp(start,end,v),waveY-amp*cos(2*pi*v),blue,4)
+}
+dot(start,waveY-amp,4,blue)
+dot(end,waveY-amp,4,blue)
+dash(start,waveY-amp-6,start,88,muted,1)
+dash(end,waveY-amp-6,end,88,muted,1)
+arrow(mid,88,start,88,blue,2)
+arrow(mid,88,end,88,blue,2)
+mark(mid,65,"λ",ink)
+meter("总能量",total,3,"eV",gold)
+meter("峰值波长",wavelength,0,"nm",blue)

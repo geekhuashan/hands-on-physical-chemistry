@@ -1,0 +1,36 @@
+擦掉一比特为何要排热？
+收拢记录空间
+蓝紫点分别示意粒子从两个等概率初态出发的可能位置。撤去隔板后，两组位置逐渐扩展到同一中央空白区。热库保持在300开尔文，缓慢压缩至原体积的一半，理想排热约为2.87仄焦，达到擦除下限。
+===画面===
+const left=72+95*t
+const right=452-95*t
+const ratio=(right-left)/380
+const heat=0.01380649*300*log(1/ratio)
+const progress=log(1/ratio)/log(2)
+box(72,89,380,111,faint,0.5,5)
+frame(72,89,380,111,ink,2,1,5)
+box(left,91,right-left,107,aqua,0.12)
+dash(262,92,262,198,muted,1,1-t)
+for(let i=0;i<10;i++){
+const offset=(i+0.5)*(right-left)/20
+const y=111+17*(i-4*floor(i/4))
+const blankX=left+2*offset
+dot(lerp(left+offset,blankX,t),y,4,blue,0.75)
+dot(lerp(right-offset,blankX,t),lerp(286-y,y,t),4,violet,0.75*(1-t))
+}
+box(left-4,89,8,111,gold,1,2)
+box(right-4,89,8,111,gold,1,2)
+arrow(left-36,145,left-9,145,gold,2)
+arrow(right+36,145,right+9,145,gold,2)
+box(531,95,73,99,aqua,0.18,7)
+frame(531,95,73,99,muted,2,1,7)
+for(let i=0;i<5;i++){
+line(542,111+17*i,593,111+17*i,aqua,2,0.35+0.6*progress)
+}
+line(262,201,262,224,red,2,progress)
+line(262,224,567,224,red,2,progress)
+arrow(567,224,567,200,red,2,progress)
+mark(567,74,"T",ink)
+mark(466,250,"Qₑ",red)
+meter("可用体积",100*ratio,1,"%",blue)
+meter("理想排热",heat,2,"zJ",red)

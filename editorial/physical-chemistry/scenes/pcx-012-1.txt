@@ -1,0 +1,38 @@
+气柱挤短，为什么更难推？
+压短气柱
+蓝点代表封在筒内的同一批分子，红箭头提示分子对活塞的推力。等温压缩时，分子的平均平动动能不变。气柱缩到一半，单位面积的活塞平均每秒受到的碰撞加倍，绝对压强也加倍，pV保持不变。
+===画面===
+const v=240-120*t
+const p=24318/v
+const left=74
+const top=65
+const bottom=224
+const w=408*v/240
+const right=left+w
+box(left,top,w,bottom-top,blue,0.09)
+line(left,top,557,top,ink,4)
+line(left,bottom,557,bottom,ink,4)
+line(left,top,left,bottom,ink,7)
+line(right+10,144,570,144,muted,8)
+line(570,120,570,168,ink,7)
+box(right,top+3,15,bottom-top-6,gold,1,3)
+for(let i=0;i<18;i++){
+const lane=i-3*floor(i/3)
+const y=82+23*floor(i/3)+6*lane
+const phase=i*0.381966+1.55*t*408/w
+const u=phase-floor(phase)
+const x=left+6+(w-12)*(1-abs(2*u-1))
+const dx=u<0.5?11:-11
+line(max(left+4,min(right-4,x-dx)),y,x,y,aqua,2,0.45)
+dot(x,y,3.3,blue)
+if(x>right-26){
+arrow(right+17,y,right+37,y,red,2)
+}
+}
+dash(left,246,right,246,muted,1)
+line(left,239,left,253,muted,2)
+line(right,239,right,253,muted,2)
+mark((left+right)/2,268,"V",ink)
+mark(right+34,39,"p",ink)
+meter("体积",v,0,"毫升",blue)
+meter("绝对压强",p,0,"千帕",gold)

@@ -1,0 +1,29 @@
+高能态的权重为什么小？
+升高温度
+杯底与最低蓝线重合，能量为零，三态等距。金圆面积代表各态权重，能量越高，圆越小。温度从200升到400开尔文时，最高态权重从约0.018增至0.135，三项权重之和是qᵢ。
+===画面===
+const temp = 200+200*t
+const gapOverT = 400/temp
+const topWeight = exp(-2*gapOverT)
+const total = 1+exp(-gapOverT)+topWeight
+box(181,41,279,172,aqua,0.08,12)
+oval(320,47,139,13,aqua,0.17)
+line(181,47,194,213,blue,2)
+line(460,47,447,213,blue,2)
+arrow(115,232,115,68,muted,2)
+mark(115,45,"εᵢⱼ",ink)
+for(let i=0;i<3;i++){
+const y = 213-65*i
+const weight = exp(-i*gapOverT)
+dash(115,y,194,y,muted,1)
+line(194,y,i==0?447:286,y,blue,3)
+dot(495,y,27*sqrt(weight),gold,0.85)
+}
+dash(91,213,115,213,muted,1)
+mark(72,213,"0",muted)
+line(531,83,549,83,muted,1.5)
+line(549,83,549,213,muted,1.5)
+line(531,213,549,213,muted,1.5)
+mark(582,148,"qᵢ",ink)
+meter("温度",temp,0,"K",blue)
+meter("权重总和",total,3,"1",gold)

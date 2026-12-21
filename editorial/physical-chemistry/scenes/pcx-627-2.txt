@@ -1,0 +1,32 @@
+存量不再涨，怎么还有进出？
+增加吸光生成
+框内亮点示意激发态存量，不表示奶的液面。假设光照、氧浓度各自恒定并已稳态，J从2.2增至11，存量从0.2增至1皮摩尔每升。两路流出恰好接住流入，除以总系数，就是求维持收支相等所需的cₛ*。
+===画面===
+const J=lerp(2.2,11,t);
+const c=J/11;
+const rd=10*c;
+const re=c;
+dash(100,150,540,150,faint,1);
+frame(230,70,180,160,muted,2,1,16);
+line(230,125,230,175,faint,5);
+line(410,100,410,125,faint,5);
+line(410,180,410,205,faint,5);
+arrow(70,150,222,150,gold,2+J*0.65);
+arrow(418,112,555,75,muted,2+rd*0.65);
+arrow(418,192,555,235,aqua,2+re*0.65);
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5);
+const row=floor(i/5);
+const x=258+31*col;
+const y=96+35*row;
+ring(x,y,7,faint,1);
+dot(x,y,6,gold,clip(20*c-i));
+}
+ring(575,235,12,aqua,2);
+ring(575,75,12,muted,2);
+mark(140,115,"J",gold);
+mark(320,42,"cₛ*",ink);
+mark(500,45,"k_d",muted);
+mark(575,268,"Q",aqua);
+meter("生成速率",J,1,"nmol·L⁻¹·s⁻¹",gold);
+meter("稳态存量",c,2,"pmol·L⁻¹",gold);

@@ -1,0 +1,70 @@
+完整的脂质囊壁怎样慢慢漏货？
+膜厚4纳米
+膜厚8纳米
+水中装货|青色溶质随内侧水相浓度升高而增多，金色箭头指向始终完整的双层膜。|c_{m,1}=Kc_1,\quad c_{m,2}=Kc_2
+膜内下坡|右侧青线从膜内高浓度端降向零，金色小段沿线移动，横跨越宽坡度越缓。|J=D\frac{c_{m,1}-c_{m,2}}{\delta}
+净流读数|浓度差升到一后保持，观察向外箭头与通量读数，厚膜的终值恰为薄膜一半。|P_4=10^{-7},\quad P_8=5\times10^{-8}\ \mathrm{m/s}
+示意将膜厚放大，假设外水浓度为零，内水缓慢升至1摩尔每立方米，取正文的分配系数与扩散系数，四纳米膜最终通量为100纳摩尔每平方米每秒。
+完整囊壁切面
+膜内浓度坡度
+缓慢增加内浓度
+===画面===
+const u=ease(t,0,0.82), c=u, thick=4+4*k, w=48+48*k, xl=118, xr=xl+w, flux=100*c/(1+k);
+const gx=378, gy=248, gw=216, gh=180, endx=gx+gw*(1+k)/2, topy=gy-gh*c;
+const travel=3*t-floor(3*t), probe=ease(t,0.34,0.88), px=lerp(gx,endx,probe), py=gy-gh*c*(1-probe);
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(32,40,86,220,blue,0.12,12);
+box(xr,40,282-xr,220,aqua,0.07,12);
+box(xl,40,w,220,violet,0.16,4);
+frame(32,40,250,220,muted,1.5,0.65,12);
+line(xl,42,xl,258,blue,2,0.5);
+line(xr,42,xr,258,blue,2,0.5);
+for(let i=0;i<12;i++){
+const yy=49+i*18;
+line(xl+6,yy-3,xl+w/2-3,yy-5,gold,1.5,0.65);
+line(xl+6,yy+3,xl+w/2-3,yy+5,gold,1.5,0.65);
+line(xr-6,yy-3,xl+w/2+3,yy-5,gold,1.5,0.65);
+line(xr-6,yy+3,xl+w/2+3,yy+5,gold,1.5,0.65);
+dot(xl,yy,5,blue);
+dot(xr,yy,5,blue);
+}
+for(let i=0;i<20;i++){
+const sx=46+58*(sin(i*17.3)+1)/2, sy=58+184*(cos(i*11.7)+1)/2;
+dot(sx+3*sin(t*9+i),sy+3*cos(t*8+i),2.8,aqua,0.12+0.88*c);
+}
+for(let i=0;i<8;i++){
+const q=(travel+i/8)-floor(travel+i/8), yy=67+i*24, xx=lerp(xl+9,xr-9,q);
+dot(xx,yy,2.5,aqua,c*(1-q)*0.85);
+}
+arrow(60,150,60+41*c,150,gold,3,0.3+0.7*c);
+arrow(xr+12,150,xr+12+43*c/(1+k),150,gold,3,0.3+0.7*c);
+line(xl,29,xr,29,muted,1.5);
+line(xl,25,xl,33,muted,1.5);
+line(xr,25,xr,33,muted,1.5);
+for(let i=0;i<5;i++){
+const yy=gy-i*gh/4;
+line(gx,yy,594,yy,faint,1,0.45);
+}
+box(gx,54,endx-gx,194,violet,0.07);
+arrow(gx,gy,605,gy,muted,2);
+arrow(gx,gy,gx,40,muted,2);
+mark(606,270,"x",ink);
+mark(366,30,"c_m",ink);
+dash(endx,gy,endx,55,muted,1,0.6);
+dash(gx,topy,endx,topy,aqua,1,0.25);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40;
+line(lerp(gx,endx,a),gy-gh*c*(1-a),lerp(gx,endx,b),gy-gh*c*(1-b),aqua,3);
+}
+const qa=max(0,probe-0.07), qb=min(1,probe+0.07), ax=lerp(gx,endx,qa), bx=lerp(gx,endx,qb), ay=gy-gh*c*(1-qa), by=gy-gh*c*(1-qb);
+line(ax,ay,bx,ay,gold,2);
+line(bx,ay,bx,by,gold,2);
+line(ax,ay,bx,by,gold,5);
+dash(px,py,px,gy,gold,1,0.6);
+dot(gx,topy,4,aqua);
+dot(endx,gy,4,aqua);
+dot(px,py,5,gold);
+ring(px,py,9,gold,1,0.4);
+meter("水相浓差",c,2,"mol/m³",aqua);
+meter("净通量",flux,1,"nmol/m²/s",gold);

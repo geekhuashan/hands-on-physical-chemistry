@@ -1,0 +1,28 @@
+收料更多，边缘怎么更慢？
+增大右侧晶体
+两球的浓度差均为0.01摩尔每立方米，左球半径固定为100纳米。右球半径翻倍时，来料翻倍，球面面积变为四倍。金色箭头按同一比例表示瞬时外移速度ȧ，此时右箭头只有左箭头的一半。
+===画面===
+const a = 100+100*t
+const radius = 0.44*a
+const speed = 200/a
+const arrowScale = 30
+dash(87,154,565,154,muted,1,0.5)
+oval(135,154,44,44,blue,0.22)
+oval(400,154,radius,radius,blue,0.22)
+ring(135,154,44,ink,2)
+ring(400,154,radius,ink,2)
+oval(124,140,21,9,blue,0.30)
+oval(400-0.25*radius,154-0.32*radius,0.48*radius,0.21*radius,blue,0.30)
+arc(135,154,36,0.25,2.8,blue,1.5,0.45)
+arc(400,154,0.82*radius,0.25,2.8,blue,1.5,0.45)
+line(135,154,179,154,blue,2)
+line(400,154,400+radius,154,blue,2)
+dot(135,154,3,ink)
+dot(400,154,3,ink)
+arrow(179,154,179+2*arrowScale,154,gold,4)
+arrow(400+radius,154,400+radius+speed*arrowScale,154,gold,4)
+mark(135,227,"a₀",ink)
+mark(400,260,"a",ink)
+mark(563,121,"ȧ",ink)
+meter("右球半径",a,0,"nm",blue)
+meter("右球外移",speed,2,"nm/s",gold)

@@ -1,0 +1,31 @@
+冷端降温，斜线为何变陡？
+降低冷端温度
+金线起初与蓝色基准线重合，冷端降温时变陡。右端取同一吸热量，旁边红段表示增加的功。热端温度固定，冷端降温使温差变大、分母变小，最低输入功由210焦耳升至约243焦耳。
+===画面===
+const Tc=277-3*t;
+const Th=298;
+const Qc=2770;
+const W=Qc*(Th-Tc)/Tc;
+const x0=80;
+const y0=250;
+const sy=0.7;
+const yRef=y0-sy*210;
+const yNow=y0-sy*W;
+line(x0,y0,580,y0,muted,2);
+line(x0,y0,x0,45,muted,2);
+mark(587,275,"Qc",ink);
+mark(51,42,"W",ink);
+mark(59,271,"0",muted);
+dash(550,250,550,65,faint,1);
+dash(80,yNow,550,yNow,faint,1);
+dash(80,yRef,550,yRef,blue,2,0.7);
+dash(x0,y0,550,yRef,blue,7,0.65);
+line(x0,y0,550,yNow,gold,3);
+if(t>0){
+line(550,yRef,568,yRef,blue,1);
+line(550,yNow,568,yNow,gold,1);
+line(568,yRef,568,yNow,red,4);
+}
+dot(550,yNow,4,gold);
+meter("冷端温度",Tc,1,"K",blue);
+meter("最低输入功",W,0,"J",gold);

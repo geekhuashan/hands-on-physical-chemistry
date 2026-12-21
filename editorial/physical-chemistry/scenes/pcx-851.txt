@@ -1,0 +1,74 @@
+氦离子的电子云比氢的缩多少？
+氦离子 Z=2
+锂离子 Z=3
+云中找峰|从气球放大到单电子云，金圈标出电子最常被找到的薄球壳，右边峰顶给出它的半径。|a_Z=\arg\max_r P_Z(r)
+换尺缩云|看金圈向核收拢，换尺后同一段起伏横向缩短，二阶导数与库仑势能都带上同一个平方因子。|\hat H_Z=Z^2\hat H_1
+读出缩放|沿金色虚线读峰顶的横坐标，用氢的半径除以核电荷数，用氢的能量乘核电荷数的平方。|a_Z=a_1/Z,\ E_Z=Z^2E_1
+假设孤立单电子体系的折合质量等于电子质量，滑动连续换算核电荷作示意，氦离子的峰值半径约为二十六点五皮米。
+气球与电子云
+球壳概率密度
+调大核电荷
+===画面===
+const z=1+(k===0?1:2)*t, cx=162, cy=151, scale=63, shell=scale/z;
+const gx=378, gy=245, sx=59, sy=110, peakX=gx+sx/z, peakY=gy-sy*4*z*exp(-2);
+box(0,0,640,300,faint);
+oval(43,49,18,23,blue,0.9);
+oval(37,41,5,9,ink,0.58);
+line(40,74,46,74,blue,3);
+line(43,75,39,86,muted,1.3);
+line(39,86,44,99,muted,1.3);
+dash(58,60,87,79,muted,1.2,0.7);
+dot(57,59,3,ink,0.8);
+dot(cx,cy,115,faint,0.19);
+for(let i=0;i<48;i++){
+const radius=115-i*2.35, nextRadius=radius+2.35;
+const outer=0.88*exp(-2*z*nextRadius/scale), inner=0.88*exp(-2*z*radius/scale);
+dot(cx,cy,radius,blue,(inner-outer)/(1-outer));
+}
+ring(cx,cy,115,muted,1,0.52);
+dash(53,cy,273,cy,faint,1,0.7);
+dash(cx,42,cx,260,faint,1,0.7);
+for(let i=0;i<7;i++){
+const tickX=cx+(i-3)*31.5;
+line(tickX,cy-4,tickX,cy+4,muted,1,0.65);
+}
+ring(cx,cy,scale,muted,1.35,0.8);
+ring(cx,cy,shell+2,gold,1,0.24);
+ring(cx,cy,shell,gold,2,0.95);
+line(cx,cy,cx+shell,cy,gold,1.6,0.95);
+dot(cx+shell,cy,3.5,gold);
+dot(cx,cy,11+2*z,violet,0.28);
+dot(cx,cy,7,gold);
+line(cx-3,cy,cx+3,cy,faint,1.35);
+line(cx,cy-3,cx,cy+3,faint,1.35);
+for(let i=0;i<5;i++){
+const gridY=gy-i*47;
+line(gx,gridY,609,gridY,faint,1,0.45);
+}
+for(let i=0;i<4;i++){
+const gridX=gx+i*sx;
+line(gridX,42,gridX,gy,faint,1,0.45);
+}
+arrow(gx,gy,613,gy,muted,1.4);
+arrow(gx,gy,gx,33,muted,1.4);
+mark(358,43,"P",muted);
+mark(608,266,"r",muted);
+dash(gx+sx,gy,gx+sx,gy-sy*4*exp(-2),muted,1.1,0.65);
+for(let i=0;i<78;i++){
+const r0=i*0.05, r1=r0+0.05;
+const x0=gx+sx*r0, x1=gx+sx*r1;
+const p0=4*r0*r0*exp(-2*r0), p1=4*r1*r1*exp(-2*r1);
+line(x0,gy-sy*p0,x1,gy-sy*p1,muted,1.5,0.72);
+}
+for(let i=0;i<78;i++){
+const r0=i*0.05, r1=r0+0.05, q0=z*r0, q1=z*r1;
+const p0=4*z*q0*q0*exp(-2*q0), p1=4*z*q1*q1*exp(-2*q1);
+line(gx+sx*r0,gy-sy*p0,gx+sx*r1,gy-sy*p1,aqua,2.3,0.96);
+}
+dash(peakX,gy,peakX,peakY,gold,1.3,0.85);
+dash(gx,peakY,peakX,peakY,gold,1,0.55);
+ring(gx+sx,gy-sy*4*exp(-2),4,muted,1.3,0.85);
+dot(peakX,gy,2.6,gold);
+dot(peakX,peakY,5,gold);
+meter("峰值半径",52.9/z,1,"pm",gold);
+meter("基态能量",-13.6*z*z,1,"eV",aqua);

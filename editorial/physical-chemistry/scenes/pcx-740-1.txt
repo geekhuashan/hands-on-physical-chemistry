@@ -1,0 +1,35 @@
+杯腰上方多远能赶过线？
+调快落速
+蓝色杯腰面是面积 A，青层的高度是 vₛΔt。假设 A 为 1 平方厘米，Δt 为 1 秒，落速从每秒 25 微米加到 50 微米，能赶过线的液层就厚一倍。每立方米的粒数 n 相同，所以过线粒数 N 也翻倍。
+===画面===
+const speed=25+25*t
+const thickness=speed
+const count=1e12*1e-4*thickness*1e-6
+const h=1.8*thickness
+const top=194-h
+line(103,54,103,237,muted,2)
+line(103,237,467,237,muted,2)
+line(467,237,532,206,muted,2)
+line(532,206,532,54,muted,2)
+box(103,top,364,h,aqua,0.16)
+line(103,194,467,194,blue,3)
+line(467,194,532,163,blue,2)
+line(532,163,168,163,blue,2)
+line(168,163,103,194,blue,2)
+line(103,top,467,top,aqua,2)
+line(467,top,532,top-31,aqua,2)
+line(532,top-31,168,top-31,aqua,2)
+line(168,top-31,103,top,aqua,2)
+for(let i=0;i<56;i++){
+const row=floor(i/8)
+const col=i-8*row
+const x=128+44*col+8*sin(i*5)
+const y=64+25*row+4*cos(i*4)
+dot(x,y,3.8,y>=top&&y<=194?aqua:muted,y>=top&&y<=194?0.95:0.45)
+}
+arrow(74,top,74,194,gold,2)
+line(65,top,83,top,gold,2)
+mark(43,(top+194)/2,"vₛΔt",ink)
+mark(283,213,"A",blue)
+meter("层厚",thickness,1,"µm",aqua)
+meter("过线粒数",count,0,"粒",blue)

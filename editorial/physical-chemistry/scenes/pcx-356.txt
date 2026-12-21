@@ -1,0 +1,74 @@
+活塞筒热两百度，多少碘原子会散开？
+总压1巴
+总压2巴
+热筒膨胀|筒底的热源渐亮，砝码不变，活塞随升温上移，筒内相连的亮点代表成对的碘原子。|V=Nk_{\mathrm B}T/p
+平衡改写|金点沿曲线右移，升温减弱拆对的相对能量惩罚，平动和标准体积的权重再乘上温度比的二分之五次幂。|K^\circ\propto T^{5/2}e^{-\Delta E/(k_{\mathrm B}T)}
+换算份额|沿金点的横虚线读游离份额，先用总压把平衡常数换成原子摩尔分数，再把成对的原子计入总数。|K^\circ=\frac{4p}{p^\circ}\frac{\alpha^2}{1-\alpha^2}
+示意中假设碘蒸气理想且内部配分权重固定，冷筒平衡常数取零点零一，一巴下升至1200开时约有百分之二十七的碘原子游离。
+恒压活塞筒
+游离份额曲线
+缓慢加热
+===画面===
+const temp=1000+200*t, pressure=1+k, energy=1.54/(8.617*0.00001);
+const equilibrium=0.01*pow(temp/1000,2.5)*exp(energy*(1/1000-1/temp));
+const fraction=sqrt(equilibrium/(4*pressure+equilibrium)), cold=sqrt(0.01/(4*pressure+0.01));
+const piston=248-132*(temp/1000)*(1+fraction)/(1+cold), load=k===0?58:90;
+const plotX=389+209*t, plotY=240-610*fraction;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(76,48,154,207,faint,0.21,9);
+box(84,piston+7,138,241-piston,blue,0.1+0.13*t);
+dash(54,116,251,116,muted,1,0.52);
+line(77,53,77,244,muted,5);
+line(229,53,229,244,muted,5);
+line(77,248,229,248,ink,4);
+for(let i=0;i<10;i++){
+const tickY=61+19*i;
+line(231,tickY,i%3===0?246:239,tickY,muted,1.3,0.75);
+}
+line(153,piston-36,153,piston,muted,7);
+box(153-load/2,piston-44,load,14,violet,0.95,4);
+frame(153-load/2,piston-44,load,14,ink,1,0.45,4);
+box(81,piston-5,144,13,blue,1,3);
+line(87,piston-3,219,piston-3,ink,1.5,0.9);
+if(t>0.025){
+arrow(262,116,262,max(piston,102),gold,2,0.85);
+}
+for(let i=0;i<16;i++){
+const col=i%4, row=floor(i/4), rank=(i*7)%16;
+const split=ease(16*fraction-rank,0,1);
+const cx=101+34*col+2*sin(i+8*t), cy=lerp(piston+15,229,(row+0.5)/4)+2*cos(i+7*t);
+const dx=(4+5*split)*cos(i*2.4+0.45*t), dy=(4+5*split)*sin(i*2.4+0.45*t);
+line(cx-dx,cy-dy,cx+dx,cy+dy,aqua,2,1-split);
+dot(cx-dx,cy-dy,3.3,aqua,1-split);
+dot(cx+dx,cy+dy,3.3,aqua,1-split);
+dot(cx-dx,cy-dy,3.3,gold,split);
+dot(cx+dx,cy+dy,3.3,gold,split);
+}
+oval(153,264,69,12,gold,0.08+0.23*t);
+box(100,259,106,8,red,0.42+0.52*t,4);
+line(108,261,198,261,gold,2,0.37+0.63*t);
+for(let i=0;i<4;i++){
+line(389,240-61*i,598,240-61*i,faint,1,0.5);
+}
+arrow(386,240,606,240,muted,2);
+arrow(389,243,389,37,muted,2);
+mark(606,262,"T",ink);
+mark(370,43,"α",ink);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48, ta=1000+200*a, tb=1000+200*b;
+const ka=0.01*pow(ta/1000,2.5)*exp(energy*(1/1000-1/ta)), kb=0.01*pow(tb/1000,2.5)*exp(energy*(1/1000-1/tb));
+const xa=389+209*a, xb=389+209*b, ya=240-610*sqrt(ka/(4*pressure+ka)), yb=240-610*sqrt(kb/(4*pressure+kb));
+line(xa,ya,xb,yb,blue,2,0.48);
+if(t>a){
+const part=clip((t-a)*48);
+line(xa,ya,lerp(xa,xb,part),lerp(ya,yb,part),aqua,3);
+}
+}
+dash(389,plotY,plotX,plotY,gold,1,0.65);
+dash(plotX,plotY,plotX,240,gold,1,0.65);
+ring(389,240-610*cold,4,aqua,1.5);
+ring(plotX,plotY,9,gold,1,0.45);
+dot(plotX,plotY,4.5,gold);
+meter("筒内温度",temp,0,"K",blue);
+meter("游离份额",100*fraction,1,"%",blue);

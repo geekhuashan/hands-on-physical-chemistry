@@ -1,0 +1,50 @@
+临界点的曲线怎么变平？
+收窄取点间距
+金线连着临界点两侧。收窄取点间距时，压差比间距缩得更快，割线趋于水平，对应临界点的一阶导数为零。青紫两段的弯曲方向相反，越靠近交接点弯得越轻，临界点的二阶导数也为零。
+===画面===
+const b=0.0000387
+const a=0.137
+const pc=a/(27*b*b)
+const h=lerp(1.1,0.28,t)
+const left=3-h
+const right=3+h
+const pl=8/(left-1)-27/(left*left)
+const pr=8/(right-1)-27/(right*right)
+const xl=91+128*(left-1.85)
+const xr=91+128*(right-1.85)
+const xc=91+128*(3-1.85)
+const yl=157-200*(pl-1)
+const yr=157-200*(pr-1)
+arrow(66,249,597,249,muted,2)
+arrow(66,249,66,35,muted,2)
+dash(67,157,572,157,muted,1,0.66)
+dash(xc,157,xc,248,muted,1,0.66)
+for(let i=0;i<96;i++){
+const u=1.85+3.8*i/96
+const w=u+3.8/96
+const y=157-200*(8/(u-1)-27/(u*u)-1)
+const z=157-200*(8/(w-1)-27/(w*w)-1)
+if(u<3){
+if(w>3){
+line(91+128*(u-1.85),y,xc,157,aqua,3)
+line(xc,157,91+128*(w-1.85),z,violet,3)
+}else{
+line(91+128*(u-1.85),y,91+128*(w-1.85),z,aqua,3)
+}
+}else{
+line(91+128*(u-1.85),y,91+128*(w-1.85),z,violet,3)
+}
+}
+dash(xl,yl,xl,228,gold,1,0.68)
+dash(xr,yr,xr,228,gold,1,0.68)
+line(xl,228,xr,228,gold,2)
+line(xl,yl,xr,yr,gold,3)
+dot(xl,yl,5,gold)
+dot(xr,yr,5,gold)
+ring(xc,157,5,ink,2)
+mark(44,38,"p",muted)
+mark(43,157,"p꜀",muted)
+mark(592,271,"Vₘ",muted)
+mark(xc,271,"V꜀",ink)
+meter("体积间距",2*h*b,7,"m³/mol",gold)
+meter("两端压差",(pl-pr)*pc/1000000,4,"MPa",gold)

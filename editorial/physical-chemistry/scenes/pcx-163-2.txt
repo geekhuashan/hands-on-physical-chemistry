@@ -1,0 +1,36 @@
+熔点一过，哪一项占上风？
+从熔点升温
+蓝箭头向右加上ΔHₘ，金箭头从同一尖端向左减去TΔSₘ。示意中把ΔHₘ和ΔSₘ在这两度内视为常数。熔点时两箭头恰好折返。升高2开尔文，金箭头多走约44焦耳每摩尔，红段指向起点左侧。
+===画面===
+const tm=273.15
+const h=6010
+const s=h/tm
+const temp=tm+2*t
+const remainder=-s*2*t
+const start=194
+const tip=559
+const end=start+2.6*remainder
+dash(start,69,start,229,muted,2)
+line(start,114,tip,114,blue,7,0.16)
+line(end,171,tip,171,gold,7,0.2)
+dash(tip,115,tip,170,muted,2)
+line(start,114,353,114,blue,5)
+arrow(382,114,tip,114,blue,5)
+line(tip,171,382,171,gold,5)
+arrow(353,171,end,171,gold,5)
+line(360,104,367,123,muted,2)
+line(369,104,376,123,muted,2)
+line(360,161,367,180,muted,2)
+line(369,161,376,180,muted,2)
+dash(end,176,end,220,red,1,0.7)
+line(start,222,end,222,red,4)
+if(t>0.045){
+arrow(start,222,end,222,red,3)
+}
+dot(end,222,4,red)
+mark(456,79,"ΔHₘ",blue)
+mark(452,204,"TΔS",gold)
+mark(start,252,"0",muted)
+mark(end-35,222,"Δμ",red)
+meter("熵项",h-remainder,0,"J mol⁻¹",gold)
+meter("势差",remainder,0,"J mol⁻¹",red)

@@ -1,0 +1,36 @@
+降20格怎样攒出84千焦？
+让水降温
+桶里的水位保持齐平。示意图中，水每降1开尔文，右边就铺满一块金砖，对应C给出的4.2千焦。水从T₁的313开尔文降到T₀的293开尔文，正好铺满20块，合起来就是Q的84千焦。
+===画面===
+const T1=313
+const T0=293
+const C=4.2
+const drop=(T1-T0)*t
+const T=T1-drop
+box(68,105,168,119,aqua,0.22,10)
+oval(152,105,84,16,aqua,0.3)
+line(68,105,79,219,ink,3)
+line(236,105,225,219,ink,3)
+oval(152,219,73,12,aqua,0.24)
+arc(152,219,73,0.05,pi-0.05,ink,2,0.5)
+frame(137,63,19,130,muted,2,1,9)
+line(146.5,72,146.5,183,faint,6)
+line(146.5,72+4.8*drop,146.5,183,blue,6)
+dot(146.5,184,7,blue)
+dash(158,72,181,72,muted,1)
+dash(158,168,181,168,muted,1)
+mark(204,71,"T₁",ink)
+mark(205,168,"T₀",ink)
+arrow(245,146,290,146,gold,4)
+mark(451,56,"Q",ink)
+frame(305,75,292,142,muted,2,1,9)
+for(let i=0;i<20;i++){
+const x=315+55*(i-5*floor(i/5))
+const y=181-32*floor(i/5)
+box(x,y,50,26,faint,0.55,3)
+if(drop>i){
+box(x,y,50*clip(drop-i),26,gold,0.84,3)
+}
+}
+meter("水温",T,1,"K",blue)
+meter("累计放热",C*drop,1,"kJ",gold)

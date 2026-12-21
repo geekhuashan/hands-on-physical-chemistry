@@ -1,0 +1,28 @@
+两项怎样接成整份体积？
+等摩尔放大
+按正文的假设，青绿段是水的nₐV̄ₐ，紫段是乙醇的nᵦV̄ᵦ。各取1摩尔时，把17和56毫升首尾相接，末端就对准73毫升的金点。各取2摩尔时，两段都加倍，合到146毫升，离纯液相加的红线还差6毫升。
+===画面===
+const n = 1+t
+const x0 = 79
+const join = x0+3.15*17*n
+const total = x0+3.15*73*n
+const pure = x0+3.15*76*n
+line(x0,207,586,207,muted,2)
+for(let i=0;i<16;i++){
+const x = x0+31.5*i
+line(x,207,x,214,muted,1)
+}
+box(x0,150,join-x0,41,aqua,0.65)
+box(join,150,total-join,41,violet,0.57)
+frame(x0,150,total-x0,41,ink,2)
+line(join,150,join,191,ink,2)
+line(x0,191,x0,207,muted,1)
+dash(total,107,total,207,gold,2)
+line(pure,116,pure,207,red,2)
+line(total,193,pure,193,red,3)
+dot(total,101,6,gold)
+mark(total-18,65,"V",ink)
+mark((x0+join)/2,124,"A",ink)
+mark((join+total)/2,124,"B",ink)
+meter("混合体积",73*n,1,"mL",gold)
+meter("体积差",3*n,1,"mL",red)

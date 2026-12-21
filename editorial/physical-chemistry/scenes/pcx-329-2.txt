@@ -1,0 +1,38 @@
+小权重怎么变成概率？
+拉大能级间隔
+这里示意只有0、ε、2ε三个微态，温度固定。左边半波数标出三个态，右边圆盘把各态权重除以同一个Q，铺满一整圈。ε从0.5kᴮT增至2kᴮT时，紫色高能态所占扇区缩小，说明归一后它也更少出现。
+===画面===
+const a=0.5+1.5*t;
+const w=exp(-a);
+const z=exp(-2*a);
+const q=1+w+z;
+const p0=1/q;
+const p1=w/q;
+const p2=z/q;
+frame(55,45,215,60,muted,2,1,5);
+frame(55,120,215,60,muted,2,1,5);
+frame(55,195,215,60,muted,2,1,5);
+for(let i=0;i<60;i++){
+const u=i/60;
+const v=(i+1)/60;
+line(65+195*u,75-16*sin(pi*u),65+195*v,75-16*sin(pi*v),blue,3);
+line(65+195*u,150-16*sin(2*pi*u),65+195*v,150-16*sin(2*pi*v),aqua,3);
+line(65+195*u,225-16*sin(3*pi*u),65+195*v,225-16*sin(3*pi*v),violet,3);
+}
+for(let i=0;i<100;i++){
+const f=(i+0.5)/100;
+const angle=-pi/2+2*pi*f;
+const color=f<p0?blue:(f<p0+p1?aqua:violet);
+line(448,150,448+88*cos(angle),150+88*sin(angle),color,6);
+}
+ring(448,150,90,ink,2);
+line(448,150,448,60,ink,2);
+line(448,150,448+90*cos(-pi/2+2*pi*p0),150+90*sin(-pi/2+2*pi*p0),ink,2);
+line(448,150,448+90*cos(-pi/2+2*pi*(p0+p1)),150+90*sin(-pi/2+2*pi*(p0+p1)),ink,2);
+mark(35,75,"0",blue);
+mark(35,150,"ε",aqua);
+mark(35,225,"2ε",violet);
+mark(448,35,"Pₛ",ink);
+mark(320,150,"Q",ink);
+meter("配分函数",q,3,"",gold)
+meter("高能态概率",100*p2,1,"%",violet)

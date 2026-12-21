@@ -1,0 +1,34 @@
+甲的起点为什么要往左挪两次？
+降低甲活度
+示意中，甲活度aₐ从1降到0.10，蓝箭头随ln aₐ从零伸到向左约29.6毫伏，把平衡电势拉低。红箭头ηₐ始终再向左20毫伏，因为这里假设达到规定速率所需的额外负移不变。
+===画面===
+const coef=8.314*298/(2*96485)
+const activity=pow(10,0-t)
+const shift=coef*log(activity)
+const standardX=527
+const equilibriumX=standardX+7400*shift
+const onsetX=equilibriumX-148
+line(584,153,64,153,muted,2)
+arrow(88,153,64,153,muted,2)
+for(let i=0;i<13;i++){
+const x=83+i*37
+line(x,148,x,158,muted,1)
+}
+dash(standardX,104,standardX,176,muted,1)
+dash(equilibriumX,104,equilibriumX,213,blue,1)
+dash(onsetX,147,onsetX,213,red,1)
+if(t>0){
+arrow(standardX,104,equilibriumX,104,blue,5)
+}
+dot(equilibriumX,104,4,blue)
+arrow(equilibriumX,213,onsetX,213,red,5)
+ring(standardX,153,10,muted,2)
+dot(equilibriumX,153,5,blue)
+dot(onsetX,153,6,gold)
+mark(standardX,72,"φ°",ink)
+mark(equilibriumX,125,"φ平",blue)
+mark(onsetX,246,"φ起",ink)
+mark((equilibriumX+onsetX)/2,246,"ηₐ",red)
+mark(605,153,"φ",muted)
+meter("甲活度",activity,2,"1",blue)
+meter("平衡负移",0-1000*shift,1,"mV",blue)

@@ -1,0 +1,32 @@
+一升一降，总压往哪边偏？
+拉开两个因子
+灰点表示理想总压。蓝箭头表示A的正贡献，红箭头从蓝箭头末端向左退，表示B的负贡献。滑到最右端时，两项分别为正0.40和负0.20千帕，金圈在灰点右侧0.20千帕。
+===画面===
+const gammaA=1+0.10*t
+const gammaB=1-0.20*t
+const dA=4*(gammaA-1)
+const dB=gammaB-1
+const dP=dA+dB
+const origin=153
+const xa=origin+900*dA
+const xp=origin+900*dP
+line(96,224,556,224,muted,2)
+dash(origin,72,origin,242,muted,2)
+dash(xa,106,xa,168,blue,1)
+dash(xp,168,xp,224,gold,1)
+dot(origin,106,5,muted)
+dot(origin,224,5,muted)
+if(t>0.025){
+arrow(origin,106,xa,106,blue,3)
+arrow(xa,168,xp,168,red,3)
+}
+dot(xa,106,5,blue)
+dot(xa,168,4,blue)
+dot(xp,168,5,red)
+line(origin,224,xp,224,gold,3)
+ring(xp,224,8,gold,3)
+mark(103,104,"A",blue)
+mark(103,167,"B",red)
+mark(108,222,"Δp",ink)
+meter("A的贡献",dA,2,"千帕",blue)
+meter("B的贡献",dB,2,"千帕",red)

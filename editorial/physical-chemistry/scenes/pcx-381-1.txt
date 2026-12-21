@@ -1,0 +1,33 @@
+为什么两种离子的浓度一样？
+增加溶解量
+蓝色圆点代表钙离子，青绿色椭圆代表硫酸根。水量固定且离子完全散开时，每溶去一个石膏化学式单位，两种离子各增加一个。拖动滑块，两种离子的浓度读数同步升高，始终都等于s。
+===画面===
+const amount = 2 + 6*t
+const edge = 383 - 65*t
+const spread = 53 + 61*t
+const lift = 18 + 46*t
+box(87,77,466,173,aqua,0.08,12)
+line(87,77,553,77,aqua,2)
+line(86,54,86,229,muted,3)
+line(554,54,554,229,muted,3)
+arc(107,229,21,pi/2,pi,muted,3)
+arc(533,229,21,0,pi/2,muted,3)
+line(107,250,533,250,muted,3)
+line(226,249,244,221,ink,3)
+line(244,221,283,203,ink,3)
+line(283,203,edge-13,215,ink,3)
+line(edge-13,215,edge,249,ink,3)
+line(244,221,277,238,muted,2)
+line(277,238,283,203,muted,2)
+line(277,238,edge-13,215,muted,2)
+arrow(283,191,291-spread,191-lift,blue,3)
+arrow(301,194,298+spread,194-lift,aqua,3)
+dot(279-spread,185-lift,10,blue)
+oval(313+spread,188-lift,13,9,aqua)
+ring(279-spread,185-lift,15,blue,1,0.35)
+oval(313+spread,188-lift,17,13,aqua,0.18)
+mark(132,125,"c₊",blue)
+mark(504,125,"c₋",aqua)
+mark(320,270,"s",ink)
+meter("钙离子浓度",amount,1,"mol/m³",blue)
+meter("硫酸根浓度",amount,1,"mol/m³",aqua)

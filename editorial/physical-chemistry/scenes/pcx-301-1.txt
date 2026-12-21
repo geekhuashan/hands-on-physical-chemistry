@@ -1,0 +1,33 @@
+水解一步，谁少了谁多了？
+推进水解
+蓝色ATP和青绿色水逐渐淡出，紫色ADP和金色Pᵢ逐渐显现。消耗和生成同步进行，每消耗0.5摩尔ATP，就消耗等量的水，并各生成0.5摩尔ADP和Pᵢ。
+===画面===
+const incoming = ease(t,0,0.58)
+const outgoing = ease(t,0.42,1)
+const leftX = 118+172*incoming
+const rightX = 350+172*outgoing
+const leftTop = 96+41*incoming
+const leftBottom = 208-41*incoming
+const rightTop = 137-41*outgoing
+const rightBottom = 167+41*outgoing
+frame(276,119,88,66,faint,2,12)
+dash(118,96,290,137,muted,2,0.55)
+dash(118,208,290,167,muted,2,0.55)
+dash(350,137,522,96,muted,2,0.55)
+dash(350,167,522,208,muted,2,0.55)
+arrow(304,146,336,146,muted,2)
+arrow(336,158,304,158,muted,2)
+frame(85,77,66,38,blue,2,10)
+ring(118,208,17,aqua,2)
+frame(496,77,52,38,violet,2,10)
+ring(522,208,13,gold,2)
+box(leftX-29,leftTop-15,58,30,blue,1-t,8)
+dot(leftX,leftBottom,13,aqua,1-t)
+box(rightX-22,rightTop-15,44,30,violet,t,8)
+dot(rightX,rightBottom,10,gold,t)
+mark(118,49,"ATP",ink)
+mark(118,251,"H₂O",ink)
+mark(522,49,"ADP",ink)
+mark(522,251,"Pᵢ",ink)
+meter("消耗ATP",0.5*t,2,"mol",blue)
+meter("各产物生成",0.5*t,2,"mol",gold)

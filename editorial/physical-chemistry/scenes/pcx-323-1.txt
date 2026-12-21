@@ -1,0 +1,30 @@
+多转一圈，波数差多少？
+拉长盒子
+蓝波走完盒子恰转一圈，紫波恰转两圈，两端都能接上。示意把L从1米拉到2米，多出的相位始终是2π，分到每米的份额却减半，所以Δk从约6.28降到3.14每米。
+===画面===
+const L=1+t;
+const d=2*pi/L;
+const w=240+260*t;
+const x=320-w/2;
+frame(x,65,w,170,faint,2);
+dash(x,150,x+w,150,muted,1);
+line(x,65,x,235,ink,2);
+line(x+w,65,x+w,235,ink,2);
+for(let i=0;i<80;i++){
+const u=i/80;
+const v=(i+1)/80;
+line(x+w*u,150-48*sin(2*pi*u),x+w*v,150-48*sin(2*pi*v),blue,3);
+line(x+w*u,150-68*sin(4*pi*u),x+w*v,150-68*sin(4*pi*v),violet,2);
+}
+dot(x,150,5,gold);
+dot(x+w,150,5,gold);
+dash(x,240,x,265,muted,1);
+dash(x+w,240,x+w,265,muted,1);
+line(x,255,x+w,255,ink,2);
+line(x,250,x,260,ink,2);
+line(x+w,250,x+w,260,ink,2);
+mark(320,278,"L",ink);
+mark(x+w*0.25,46,"k",blue);
+mark(x+w*0.70,46,"k+Δk",violet);
+meter("盒边长",L,2,"m",blue);
+meter("格点间距",d,2,"m⁻¹",violet);

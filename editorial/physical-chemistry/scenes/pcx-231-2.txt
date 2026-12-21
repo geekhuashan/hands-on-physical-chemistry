@@ -1,0 +1,38 @@
+纯A为什么分不到B？
+稀释液相
+假设整管有1摩尔组分，方格剖面用面积表示摩尔数。青框的宽是fₗ，蓝色占框内高度的比例是xₗ。蓝块压矮到四成时，青框得放宽到四分之三，才能仍装下0.30摩尔B。右侧纯A没有蓝块，B贡献为零。
+===画面===
+const xL=0.60-0.20*t
+const fL=0.30/xL
+const left=85
+const top=83
+const w=470
+const h=140
+const edge=left+w*fL
+const cut=top+h*xL
+box(left,top,w*fL,h,aqua,0.30)
+box(left,top,w*fL,h*xL,blue,0.85)
+box(edge,top,w*(1-fL),h,gold,0.36)
+for(let i=1;i<20;i++){
+const x=left+w*i/20
+line(x,top,x,top+h,ink,1,0.16)
+}
+for(let i=1;i<10;i++){
+const y=top+h*i/10
+line(left,y,left+w,y,ink,1,0.16)
+}
+frame(left,top,w,h,muted,2)
+line(edge,top,edge,top+h,aqua,3)
+line(left,cut,edge,cut,blue,2)
+line(left,top-14,edge,top-14,aqua,2)
+line(left,top-19,left,top-10,aqua,2)
+line(edge,top-19,edge,top-10,aqua,2)
+line(left-12,top,left-12,cut,blue,2)
+line(left-17,top,left-8,top,blue,2)
+line(left-17,cut,left-8,cut,blue,2)
+mark((left+edge)/2,44,"fₗ",ink)
+mark(39,(top+cut)/2,"xₗ",ink)
+mark((left+edge)/2,254,"L",ink)
+mark((edge+left+w)/2,254,"Aₛ",ink)
+meter("液相含B",100*xL,1,"%",blue)
+meter("液相份额",100*fL,1,"%",aqua)

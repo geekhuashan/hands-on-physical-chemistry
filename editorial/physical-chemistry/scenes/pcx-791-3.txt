@@ -1,0 +1,36 @@
+球变大，弯曲账为何不变？
+放大球面小片
+青绿网格上的金色小片代表dA。球半径从30增至60纳米时，总面积增至四倍，两个方向的曲率各减半，单位面积弯曲能降至四分之一，整球弯曲能始终约为2.01阿焦。
+===画面===
+const r=30+30*t;
+const s=r*1.65;
+const A=4*pi*r*r;
+const density=160/(r*r);
+dot(320,150,s,blue,0.09);
+ring(320,150,s,blue,2);
+for(let i=0;i<5;i++){
+const h=-0.8+0.4*i;
+const w=s*sqrt(1-h*h);
+line(320-w,150+h*s,320+w,150+h*s,aqua,1,0.6);
+}
+for(let i=0;i<5;i++){
+const v=-0.8+0.4*i;
+for(let j=0;j<24;j++){
+const a=-pi/2+pi*j/24;
+const b=-pi/2+pi*(j+1)/24;
+line(320+v*s*cos(a),150+s*sin(a),320+v*s*cos(b),150+s*sin(b),aqua,1,0.6);
+}
+}
+for(let i=0;i<8;i++){
+const h=-0.2+0.4*i/7;
+line(320,150+h*s,320+0.4*s*sqrt(1-h*h),150+h*s,gold,5);
+}
+arrow(320,150,320+0.35*s,150,ink,2);
+arrow(320,150,320,150-0.35*s,ink,2);
+line(320,150,320-s*0.707,150+s*0.707,muted,2);
+line(320-s*0.707,150+s*0.707,320-s-7,150+s*0.707,muted,1);
+mark(320-s-24,150+s*0.707,"r",ink);
+line(320+s*0.4,150-s*0.14,320+s+8,150-s*0.14,muted,1);
+mark(320+s+32,150-s*0.14,"dA",ink);
+meter("球面积",A,0,"nm²",blue);
+meter("面能密度",density,3,"mJ/m²",gold);

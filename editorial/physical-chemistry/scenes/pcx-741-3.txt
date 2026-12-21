@@ -1,0 +1,32 @@
+从哪儿出发都剩约37%吗？
+移动起点
+示意中，金点在x，青点在x＋λᴅ，下方括线始终量着一个λᴅ。起点在表面时，电势从约−5.0毫伏升到−1.8毫伏。拖动后两点仍同乘一个随起点变化的因子，相除就只留下这一步的约37%。
+===画面===
+const a = 1.65 * t
+const b = a + 1
+const ea = exp(-a)
+const eb = exp(-b)
+const xa = 88 + 160 * a
+const xb = 88 + 160 * b
+const ya = 62 + 150 * ea
+const yb = 62 + 150 * eb
+arrow(88,224,88,34,muted,2)
+arrow(88,62,586,62,muted,2)
+mark(61,37,"ψ",ink)
+mark(604,62,"x",ink)
+dash(88,yb,xb,yb,muted,1,0.65)
+for(let i=0;i<60;i++){
+const u = i / 20
+const v = (i + 1) / 20
+line(88+160*u,62+150*exp(-u),88+160*v,62+150*exp(-v),blue,3)
+}
+dash(xa,ya+7,xa,238,gold,2,0.7)
+dash(xb,yb+7,xb,238,aqua,2,0.75)
+line(xa,246,xb,246,ink,2)
+line(xa,238,xa,254,gold,3)
+line(xb,238,xb,254,aqua,3)
+mark((xa+xb)/2,271,"λᴅ",ink)
+dot(xa,ya,6,gold)
+dot(xb,yb,6,aqua)
+meter("起点电势",-5*ea,2,"mV",gold)
+meter("终点电势",-5*eb,2,"mV",aqua)

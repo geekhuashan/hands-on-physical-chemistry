@@ -1,0 +1,32 @@
+为什么最后只剩距离倒数？
+拉长云心间距
+蓝紫两团云的宽度固定为约半个玻尔半径，金线 R 从十拉到二十。细线示意不同取点的距离，它们与 R 的差相对很小。把分母都近似成 R 后，全部概率权重相加为一，排斥能便从零点一降到零点零五哈特里。
+===画面===
+const R=10+10*t;
+const cx=115;
+const cy=150;
+const rx=cx+20*R;
+line(cx-10,cy-7,rx+10,cy+7,faint,2);
+line(cx+10,cy+7,rx-10,cy-7,faint,2);
+line(cx-10,cy+7,rx-10,cy+7,faint,2);
+line(cx+10,cy-7,rx+10,cy-7,faint,2);
+oval(cx,cy,15,18,blue,0.08);
+oval(rx,cy,15,18,violet,0.08);
+oval(cx,cy,10,12,blue,0.2);
+oval(rx,cy,10,12,violet,0.2);
+ring(cx,cy,10,blue,2,0.7);
+ring(rx,cy,10,violet,2,0.7);
+line(cx,cy,rx,cy,gold,3);
+line(cx,cy-5,cx,cy+5,ink,2);
+line(rx,cy-5,rx,cy+5,ink,2);
+dash(cx,172,cx,222,muted,1);
+dash(rx,172,rx,222,muted,1);
+line(cx,214,rx,214,gold,2);
+line(cx,208,cx,220,gold,2);
+line(rx,208,rx,220,gold,2);
+mark((cx+rx)/2,245,"R",gold);
+mark(cx,105,"i",blue);
+mark(rx,105,"j",violet);
+mark((cx+rx)/2,92,"1/R",gold);
+meter("中心距离",R,1,"玻尔半径",gold);
+meter("近似排斥",1/R,3,"哈特里",violet);

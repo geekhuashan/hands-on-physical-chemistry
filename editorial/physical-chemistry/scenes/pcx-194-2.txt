@@ -1,0 +1,35 @@
+图案数相乘，长度为何相加？
+增加配对列
+图中假设左盘有四种摆法，每行固定一种，右盘每多开放一种摆法就添一列。开放两列时共有八对。上方紫段长ln 4，蓝段长ln 2，把蓝段接到紫段末端，终点就从ln 4移到ln 8。
+===画面===
+const w1=4
+const w2=1+round(7*t)
+const joint=89+124*log(w1)
+const end=89+124*log(w1*w2)
+line(89,63,joint,63,violet,7)
+line(joint,63,end,63,blue,7)
+dot(89,63,4,ink)
+dot(joint,63,4,violet)
+ring(end,63,6,gold,2)
+mark(66,63,"0",ink)
+mark((89+joint)/2,35,"W₁",violet)
+mark(max(joint+24,(joint+end)/2),35,"W₂",blue)
+frame(79,99,493,159,muted,1,9)
+for(let i=0;i<32;i++){
+const col=i%8
+const row=floor(i/8)
+const x=86+61*col
+const y=107+38*row
+frame(x,y,55,27,col<w2?muted:faint,1,5)
+if(col<w2){
+line(x+21,y+5,x+21,y+22,muted,1)
+for(let j=0;j<4;j++){
+dot(x+5+4*j,y+13,1.8,j==row?red:blue)
+}
+for(let j=0;j<8;j++){
+dot(x+26+3.5*j,y+13,1.5,j==col?red:blue)
+}
+}
+}
+meter("配对数",w1*w2,0,"",gold)
+meter("自然对数",log(w1*w2),2,"",blue)

@@ -1,0 +1,30 @@
+同样多摩尔，为什么不一样重？
+同加物质的量
+假设两盘各取同样多摩尔，盘上色块面积表示质量。各取0.2摩尔时，金盘有30.8克油，蓝盘有3.6克水。换回真实蒸气，就用各自的nᵛ乘各自的摩尔质量M，再用油的克数除以水的克数。
+===画面===
+const n=0.2+0.8*t
+const mA=154*n
+const mB=18*n
+const top=203
+const h=46
+const wA=mA*1.28
+const wB=mB*1.28
+line(74,255,566,255,muted,2)
+box(100,237,440,17,muted,0.18,5)
+frame(100,237,440,17,muted,2,1,5)
+frame(173,211,34,26,muted,2,1,4)
+frame(433,211,34,26,muted,2,1,4)
+line(78,206,302,206,ink,4)
+line(338,206,562,206,ink,4)
+box(190-wA/2,top-h,wA,h,gold,0.65)
+box(450-wB/2,top-h,wB,h,blue,0.65)
+frame(190-wA/2,top-h,wA,h,gold,2)
+frame(450-wB/2,top-h,wB,h,blue,2)
+mark(190,133,"Mₐ",gold)
+mark(450,133,"Mᵦ",blue)
+mark(320,58,"nᵛ",ink)
+line(190,80,450,80,muted,2)
+arrow(190,80,190,106,muted,2)
+arrow(450,80,450,106,muted,2)
+meter("油的质量",mA,1,"g",gold)
+meter("水的质量",mB,1,"g",blue)

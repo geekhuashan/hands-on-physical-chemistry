@@ -1,0 +1,30 @@
+为什么这个比值要平方？
+增加反应比例
+青方块的边长是f，蓝方块的边长是1−f。换成摩尔分数作边长时，两块面积都变为原来的四分之一，面积比不变。拖到f＝⅔，青边是蓝边的两倍，所以青块面积是蓝块的四倍。
+===画面===
+const f = lerp(0.5, 2/3, t)
+const remaining = 1-f
+const ratio = (f/remaining)*(f/remaining)
+const span = 218
+const left = 211
+const top = 39
+const long = span*f
+const short = span*remaining
+const splitX = left+long
+const splitY = top+long
+frame(left,top,span,span,faint,2)
+box(left,top,long,long,aqua,0.27)
+box(splitX,splitY,short,short,blue,0.23)
+frame(left,top,long,long,aqua,2)
+frame(splitX,splitY,short,short,blue,2)
+dash(splitX,top+2,splitX+short,top+2,muted,1,0.55)
+dash(left,splitY+short,left+long,splitY+short,muted,1,0.55)
+line(left,top-11,splitX,top-11,aqua,2)
+line(left-12,top,left-12,splitY,aqua,2)
+line(splitX,splitY+short+10,splitX+short,splitY+short+10,blue,2)
+line(splitX+short+12,splitY,splitX+short+12,splitY+short,blue,2)
+mark(173,top+long/2,"f",ink)
+mark(left+long/2,top+long/2,"f²",ink)
+mark(482,splitY+short/2,"1−f",ink)
+meter("反应比例",f,3,"无量纲",aqua)
+meter("组成商",ratio,2,"无量纲",gold)

@@ -1,0 +1,36 @@
+顶层两种颜色怎么分？
+提高能量预算
+下方长条拼起三层的份额，全长对应 N。顶层两种颜色等能，黄段和紫段各占一份。权重比从 8∶2∶1 变成 2∶1∶1 时，顶层从 120 枚增到 330 枚。每层都除以同一个权重总和，三层才刚好分完 N。
+===画面===
+const q=0.25+0.25*t
+const z=1+q+2*q*q
+const n0=1320/z
+const n1=1320*q/z
+const n2=1320*2*q*q/z
+const a=100
+const w0=440/z
+const w1=440*q/z
+const w2=440*q*q/z
+line(93,177,555,177,muted,2)
+line(93,125,555,125,muted,2)
+line(93,73,555,73,muted,2)
+box(a,153,w0,24,blue,0.76,2)
+box(a,101,w1,24,aqua,0.82,2)
+box(a,49,w2,24,gold,0.88,2)
+box(a+w2,49,w2,24,violet,0.76,2)
+dash(a+w0,180,a+w0,223,blue,1)
+dash(a+w0+w1,188,a+w0+w1,223,aqua,1)
+box(a,224,w0,22,blue,0.76)
+box(a+w0,224,w1,22,aqua,0.82)
+box(a+w0+w1,224,w2,22,gold,0.88)
+box(a+w0+w1+w2,224,w2,22,violet,0.76)
+frame(a,224,440,22,ink,1)
+line(a,256,540,256,muted,1)
+line(a,251,a,261,muted,1)
+line(540,251,540,261,muted,1)
+mark(58,61,"N₂",ink)
+mark(58,113,"N₁",ink)
+mark(58,165,"N₀",ink)
+mark(320,274,"N",ink)
+meter("总能量",(n1+2*n2),1,"Δ",blue)
+meter("顶层片数",n2,1,"枚",gold)

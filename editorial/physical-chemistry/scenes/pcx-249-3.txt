@@ -1,0 +1,31 @@
+活度翻倍，化学势也翻倍吗？
+调高活度
+灰虚线标出活度为1的标准态，红箭头从零线向下指到当前的ln aᵢ。活度从0.20升到0.40时，对数从约−1.61升到−0.92。把这个带符号的读数乘以RT，就得到相对标准态的化学势改变量。
+===画面===
+const a = lerp(0.20,0.40,t)
+const value = log(a)
+const x = 88+460*a
+const y = 66-72*value
+const ref = 548
+arrow(88,245,88,30,muted,2)
+arrow(88,245,591,245,muted,2)
+dash(88,66,ref,66,muted,1)
+dash(ref,71,ref,245,muted,1)
+dash(88,y,x,y,faint,1)
+dash(x,y,x,245,muted,1)
+line(ref,241,ref,250,muted,2)
+for(let i=0;i<44;i++){
+const a0 = 0.10+0.90*i/44
+const a1 = 0.10+0.90*(i+1)/44
+line(88+460*a0,66-72*log(a0),88+460*a1,66-72*log(a1),blue,3)
+}
+arrow(x,66,x,y-6,red,3)
+dot(ref,66,5,blue)
+dot(x,y,9,gold)
+ring(x,y,9,ink,1)
+mark(49,29,"ln",ink)
+mark(50,66,"0",muted)
+mark(ref,270,"1",muted)
+mark(597,270,"aᵢ",ink)
+meter("活度",a,2,"",gold)
+meter("自然对数",value,2,"",red)

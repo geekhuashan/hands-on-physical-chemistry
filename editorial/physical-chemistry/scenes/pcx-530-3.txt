@@ -1,0 +1,28 @@
+再生快一倍，坡有多陡？
+调高再生速率
+从稳态起计时，金线斜率表示苯甲酸生成速率，是三价锰再生速率的六分之一。起点处金线与慢档蓝虚线重合，调到快档时一小时产量由零点六升至一点二毫摩尔。青绿竖段表示四分之一小时的产物增量。
+===画面===
+const r = lerp(3.6,7.2,t)
+const product = r/6
+const yEnd = 248-150*product
+const yLeft = 248-150*product*0.5
+const yRight = 248-150*product*0.75
+dash(86,68,542,68,faint,1.5)
+dash(86,158,542,158,faint,1.5)
+dash(542,68,542,248,muted,1.5,0.55)
+arrow(86,248,596,248,muted,2)
+arrow(86,248,86,40,muted,2)
+line(86,248,542,yEnd,gold,4)
+dash(86,248,542,158,blue,1.5,0.85)
+line(314,yLeft,428,yLeft,aqua,3)
+line(428,yLeft,428,yRight,aqua,3)
+dot(314,yLeft,4,aqua)
+dot(428,yRight,4,aqua)
+dot(542,yEnd,6,gold)
+mark(57,42,"n",ink)
+mark(602,272,"t",ink)
+mark(542,273,"1",ink)
+mark(369,yLeft+24,"Δt",aqua)
+mark(456,(yLeft+yRight)/2+10,"Δn",aqua)
+meter("再生速率",r,2,"毫摩尔每小时",blue)
+meter("生成速率",product,2,"毫摩尔每小时",blue)

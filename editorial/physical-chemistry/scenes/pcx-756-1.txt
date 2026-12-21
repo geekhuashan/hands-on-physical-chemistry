@@ -1,0 +1,33 @@
+球心离界面越远，圆少多少？
+下移球心
+蓝色椭圆是截圆的斜视图，实线是截圆半径。左侧的 h 标出球心到界面的距离，斜边 a 是球半径。球心下移时，截圆面积 π（a²−h²）逐渐减小。截圆占去了原有的油水界面，所以界面面积变化为负。
+===画面===
+const a = 94
+const h = 0.15+0.70*t
+const cx = 320
+const py = 116
+const cy = py+a*h
+const r = a*sqrt(1-h*h)
+const left = cx-r
+const right = cx+r
+oval(cx,cy,a,a,gold,0.14)
+ring(cx,cy,a,ink,2)
+oval(cx,py,r,0.23*r,blue,0.22)
+line(54,py,left,py,muted,2)
+line(right,py,586,py,muted,2)
+dash(left,py,cx,py,blue,1)
+line(cx,py,right,py,blue,3)
+line(cx,py,cx,cy,violet,3)
+line(cx,cy,right,py,ink,2)
+line(cx+8,py,cx+8,py+8,muted,1)
+line(cx+8,py+8,cx,py+8,muted,1)
+dash(200,cy,cx-a,cy,muted,1)
+line(200,py,200,cy,violet,2)
+line(195,py,205,py,violet,2)
+line(195,cy,205,cy,violet,2)
+dot(cx,cy,4,gold)
+dot(right,py,4,blue)
+mark(178,(py+cy)/2+8,"h",violet)
+mark(cx+0.56*r,py+a*h/2+31,"a",ink)
+meter("球心深度",h,2,"μm",violet)
+meter("界面减量",-pi*(1-h*h),2,"μm²",blue)

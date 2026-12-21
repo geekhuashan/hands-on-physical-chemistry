@@ -1,0 +1,33 @@
+第二次减半，为何退得少？
+拉长等候间隔
+两块红区表示撤光后两段等长等待中各退掉的深色量。用段末浓度减去段首浓度，再除以段首浓度，所得相对变化为负，间隔极短时约等于负的热恢复常数乘间隔。每段约69秒时，深色比例从60%降到30%，再降到15%。
+===画面===
+const interval=1+(log(2)/0.010-1)*t
+const remain=exp(-0.010*interval)
+const start=104
+const initial=536
+const first=start+432*remain
+const second=start+432*remain*remain
+box(90,91,460,114,faint,0.80,24)
+box(start,110,second-start,76,blue,0.44,4)
+box(second,110,first-second,76,red,0.25)
+box(first,110,initial-first,76,red,0.48)
+for(let i=0;i<8;i++){
+const y=113+10*i
+line(103,y,537,y,muted,1,0.25)
+}
+frame(90,91,460,114,ink,2,24)
+line(second,107,second,189,blue,2)
+line(first,107,first,189,red,2)
+line(initial,107,initial,189,ink,2)
+line(initial,106,initial,62,muted,1)
+line(initial,62,567,62,muted,1)
+line(first,106,first,63,red,1)
+line(first,63,first-27,63,red,1)
+line(second,189,second,233,blue,1)
+line(second,233,second-23,233,blue,1)
+mark(586,62,"B₀",ink)
+mark(first-46,63,"B₁",red)
+mark(second-43,233,"B₂",blue)
+meter("每段等待",interval,0,"s",gold)
+meter("末段剩余",60*remain*remain,1,"%",blue)

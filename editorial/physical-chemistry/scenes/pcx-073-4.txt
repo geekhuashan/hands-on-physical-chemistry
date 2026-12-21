@@ -1,0 +1,29 @@
+一排金条怎么加出总焓变？
+累加放热
+每根金条的宽是一小段ξ，高都取每摩尔放热量824.2千焦。进度从0.0250走到0.0500摩尔时，宽加倍，高照旧，面积也加倍。红箭头指向焓降低的方向，给金色面积添上负号就是ΔH°。
+===画面===
+const extent=0.025+0.025*t
+const strip=34
+const count=12*extent/0.05
+const end=105+strip*count
+line(105,232,557,232,muted,2)
+line(105,232,105,47,muted,2)
+dash(105,84,534,84,muted,1,0.68)
+dash(309,84,309,244,muted,1,0.68)
+for(let i=0;i<12;i++){
+const x=105+strip*i
+const width=strip*clip(count-i)
+if(width>0){
+box(x,84,width,148,gold,0.36+0.12*(i-2*floor(i/2)))
+line(x,84,x,232,gold,1,0.85)
+}
+}
+line(105,84,end,84,gold,3)
+line(end,84,end,232,gold,3)
+line(309,225,309,239,muted,2)
+arrow(568,90,568,221,red,3)
+mark(105,30,"h",ink)
+mark(574,249,"ξ",ink)
+mark(587,66,"ΔH°",red)
+meter("反应进度",extent,4,"mol",blue)
+meter("批次焓变",-824.2*extent,2,"kJ",blue)

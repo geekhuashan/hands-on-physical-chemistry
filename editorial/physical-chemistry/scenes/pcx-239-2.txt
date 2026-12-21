@@ -1,0 +1,37 @@
+怎样才算等完一轮？
+延长观察
+蓝色细条由夹具锁住弧度，金箭头表示它仍顶着压头的力。按单指数松弛模型，等满一轮τ，力就剩约37％。把观察拉到10000秒，钟面两针仍重合，因为温度调到了让这一轮也恰好走10000秒的Tg。
+===画面===
+const obs = pow(10,2+2*t)
+const Tg = 500 + 3200 / log(obs/1e-12)
+const tau = 1e-12 * exp(3200/(Tg-500))
+const a = -pi/2 + 1.5*pi*log10(obs)/4
+const b = -pi/2 + 1.5*pi*log10(tau)/4
+line(39,231,360,231,muted,3)
+box(51,184,43,47,muted,0.24,5)
+box(298,184,43,47,muted,0.24,5)
+for(let i=0;i<32;i++){
+const u = i/16-1
+const v = (i+1)/16-1
+line(72+248*i/32,195-48*(1-u*u),72+248*(i+1)/32,195-48*(1-v*v),blue,8)
+}
+frame(51,184,43,28,muted,2,4)
+frame(298,184,43,28,muted,2,4)
+box(182,126,28,18,muted,0.28,3)
+frame(182,126,28,18,muted,2,3)
+arrow(196,122,196,60,muted,2,0.55)
+arrow(196,122,196,122-62*exp(-1),gold,4)
+mark(223,94,"F",ink)
+ring(501,150,81,muted,2)
+arc(501,150,70,-pi/2,-pi/2+1.5*pi,faint,5)
+arc(501,150,70,-pi/2,b,blue,5)
+for(let i=0;i<9;i++){
+const q = -pi/2 + 1.5*pi*i/8
+line(501+74*cos(q),150+74*sin(q),501+79*cos(q),150+79*sin(q),muted,1.5)
+}
+line(501,150,501+66*cos(b),150+66*sin(b),blue,8)
+line(501,150,501+62*cos(a),150+62*sin(a),gold,3)
+dot(501,150,5,ink)
+mark(413,73,"τ",ink)
+meter("观察时长",obs,0,"s",gold)
+meter("门槛温度",Tg,1,"K",blue)

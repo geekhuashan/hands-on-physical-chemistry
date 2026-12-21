@@ -1,0 +1,30 @@
+曲线往下，速率怎么是正的？
+沿曲线取点
+沿二级反应曲线移动琥珀点，蓝色切线逐渐变平。灰色横段的时长固定，红箭头向下表示切线估计的浓度变化为负，青绿箭头反向量出同样的落差。取负号后，切线斜率就变成正的消失速率。
+===画面===
+const day = 50*t
+const c = 2/(1+0.02*day)
+const rate = 0.01*c*c
+const x = 70+6.5*day
+const y = 223-83*(c-0.7)
+const slope = 83*rate/6.5
+const dy = 65*slope
+arrow(70,223,588,223,muted,2)
+arrow(70,223,70,34,muted,2)
+dash(70,198.1,414,198.1,faint,2)
+dash(70,115.1,414,115.1,faint,2)
+mark(604,223,"t",muted)
+mark(47,37,"c",muted)
+for(let i=0;i<70;i++){
+const a = i
+const b = i+1
+line(70+6.5*a,223-83*(2/(1+0.02*a)-0.7),70+6.5*b,223-83*(2/(1+0.02*b)-0.7),aqua,3)
+}
+line(x-31,y-31*slope,x+65,y+dy,blue,3)
+dash(x,y,x+65,y,muted,1.5)
+arrow(x+65,y,x+65,y+dy,red,2)
+arrow(x+101,y+dy,x+101,y,aqua,2)
+dot(x,y,5,gold)
+mark(x+138,y+dy/2,"−",red)
+meter("经过时间",day,0,"d",blue)
+meter("消失速率",rate,3,"mmol·L⁻¹·d⁻¹",aqua)

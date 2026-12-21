@@ -1,0 +1,34 @@
+漆厚一倍，来氧为什么减半？
+拉宽干膜
+下方蓝色截面的宽度就是L。上方青绿线两端的高度不动，落差始终是Δc。把膜从100微米拉到200微米，同样的落差摊到两倍的距离上，坡度减半。乘上不变的D_f，朝铁面的J_O也减半。
+===画面===
+const thickness = 100 + 100*t
+const flux = 2e-9*100/thickness
+const left = 156
+const width = 190*thickness/100
+const right = left + width
+dash(105,58,574,58,faint,2)
+dash(105,155,574,155,faint,2)
+dash(right,155,right,216,muted,1)
+line(104,58,104,155,muted,2)
+line(97,58,111,58,muted,2)
+line(97,155,111,155,muted,2)
+arrow(128,181,128,36,muted,2)
+arrow(128,181,585,181,muted,2)
+line(left,58,right,155,aqua,4)
+for(let i=0;i<9;i++){
+const fraction = i/8
+dot(left+width*fraction,58+97*fraction,4,aqua)
+}
+box(left,214,width,26,blue,0.24)
+frame(left,214,width,26,blue,2)
+box(right,214,18,26,ink,0.78)
+line(left,250,left,264,muted,2)
+line(right,250,right,264,muted,2)
+line(left,257,right,257,muted,2)
+mark(72,107,"Δc",ink)
+mark(154,33,"c",ink)
+mark(600,180,"x",ink)
+mark(left+width/2,277,"L",ink)
+meter("干膜厚度",thickness,0,"µm",blue)
+meter("氧通量",flux*1e9,2,"nmol/(m²·s)",aqua)

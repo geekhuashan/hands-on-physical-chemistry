@@ -1,0 +1,37 @@
+同样半格，为什么抵不掉？
+向右拖笔尖
+两钉相距2，蓝绳从3缩到2.5，青绳从3伸到3.5。下方箭头以起点势能为基准，蓝箭头向下比青箭头向上更远，所以两项势能之和从−2/3降到−24/35哈特里。
+===画面===
+const rA=3+0.5*t
+const rB=3-0.5*t
+const c=40
+const left=320-c
+const right=320+c
+const x=320+1.5*c*t
+const y=167-c*sqrt(8-2*t*t)
+const uA=-1/rA
+const uB=-1/rB
+const up=700*(uA+1/3)
+const down=700*(-1/3-uB)
+dash(158,167,482,167,faint,2)
+dash(320,48,320,167,faint,2)
+line(left,167,x,y,aqua,5)
+line(right,167,x,y,blue,5)
+ring(left,167,9,muted,2)
+ring(right,167,9,muted,2)
+dot(left,167,5,ink)
+dot(right,167,5,ink)
+dot(x,y,8,gold)
+mark((left+x)/2-25,(167+y)/2-12,"rA",aqua)
+mark((right+x)/2+29,(167+y)/2-4,"rB",blue)
+dash(154,227,486,227,muted,1)
+dot(246,227,4,aqua)
+dot(394,227,4,blue)
+if(up>2){
+arrow(246,227,246,227-up,aqua,4)
+}
+if(down>2){
+arrow(394,227,394,227+down,blue,4)
+}
+meter("青绳势能",uA,3,"哈特里",aqua)
+meter("蓝绳势能",uB,3,"哈特里",blue)

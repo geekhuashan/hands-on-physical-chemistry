@@ -1,0 +1,29 @@
+一根斜箭头怎么拆成两截？
+转动偏振方向
+蓝箭头的长度定为一。笔尖沿灰虚线往两轴落下，青色横边就是 cosθ，紫色竖边就是 sinθ。转到四十五度，两截一样长，各是 √2/2。把这两截首尾接起来，就能走到同一个笔尖。
+===画面===
+const a=t*pi/2
+const h=t==1?0:cos(a)
+const v=sin(a)
+const x=222
+const y=239
+const r=179
+const px=x+r*h
+const py=y-r*v
+arrow(x-48,y,454,y,muted,2)
+arrow(x,y+29,x,39,muted,2)
+dash(x,py,px,py,muted,2)
+dash(px,y,px,py,muted,2)
+line(x,y,px,y,aqua,7)
+line(x,y,x,py,violet,7)
+arrow(x,y,px,py,blue,4)
+dot(px,py,5,blue)
+dot(x,y,4,ink)
+if(t>0){
+arc(x,y,46,-a,0,gold,2)
+}
+mark(456,217,"H",muted)
+mark(196,42,"V",muted)
+mark(x+71*cos(a/2),y-71*sin(a/2)-15,"θ",gold)
+meter("横向投影",h,3,"1",aqua)
+meter("竖向投影",v,3,"1",violet)

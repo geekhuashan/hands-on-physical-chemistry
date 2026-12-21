@@ -1,0 +1,30 @@
+两条路怎么读出负号？
+缩小状态方格
+示意中，横着升温T，竖着拉长L，两条彩路走到同一角。高温处拉长多付的功，正好抵掉长皮筋升温时少减的自由能。缩小方格并除以两边后，若张力斜率为＋0.002，熵斜率就是−0.002。
+===画面===
+const scale=1-0.72*t
+const dTemp=2*scale
+const dLength=0.02*scale
+const left=176
+const base=213
+const right=left+135*dTemp
+const top=base-6600*dLength
+arrow(108,248,560,248,muted,2)
+arrow(108,248,108,45,muted,2)
+mark(581,247,"T",ink)
+mark(108,27,"L",ink)
+dash(108,top,left,top,muted,1)
+dash(108,base,left,base,muted,1)
+dash(left,base,left,248,muted,1)
+dash(right,base,right,248,muted,1)
+box(left,top,right-left,base-top,blue,0.09)
+arrow(left,base,right,base,blue,4)
+arrow(right,base,right,top,blue,4)
+arrow(left,base,left,top,violet,4)
+arrow(left,top,right,top,violet,4)
+dot(left,base,5,ink)
+dot(right,top,5,gold)
+mark((left+right)/2,272,"dT",ink)
+mark(right+37,(top+base)/2,"dL",ink)
+meter("张力差",0.002*dTemp*1000,2,"mN",blue)
+meter("熵差",-0.002*dLength*1000000,1,"µJ/K",violet)

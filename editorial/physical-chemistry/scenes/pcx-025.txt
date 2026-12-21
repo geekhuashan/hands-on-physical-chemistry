@@ -1,0 +1,74 @@
+橙香跑得快，为何还要等？
+室温常压
+室温半密度
+开瓶|拧开的精油瓶上方放大了一小片空气，沿亮线看分子每次转弯前走过的路。|L=\bar v\Delta t
+碰撞|两颗球的球心擦肩时相隔一个直径，球都在动时还要按平均相对速率算碰撞次数。|z=\sqrt{2}\,n\pi d^2\bar v
+自由程|右图沿金色横虚线读累计平均碰撞次数，再从一次碰撞处沿浅蓝横虚线找到交点，向下读出平均自由程。|\lambda=\bar v/z
+折线放大示意分子转向，假设室温下空气是直径零点三七纳米的同种硬球，常压时平均走约六十六纳米碰撞一次。
+精油瓶与空气
+路长与碰撞
+追踪分子前进
+===画面===
+const u=ease(t,0,0.94), base=1e9/(sqrt(2)*2.5e25*pi*pow(3.7e-10,2)), free=base*(1+k), total=8*base*u, count=total/free;
+const step=0.57*free, c=cos(pi/4), s=sin(pi/4), h=sin(2*pi/3), stride=2*c+0.5;
+const gx=382, gy=251, gw=213, gh=194, px=gx+gw*u, py=gy-gh*count/8, lx=gx+gw*(1+k)/8, ly=gy-gh/8;
+frame(28,29,258,151,muted,1,0.72,13);
+for(let i=0;i<32;i++){
+if(i<16||k==0){
+const cx=44+((i*73)-floor(i*73/224)*224), cy=42+((i*43)-floor(i*43/124)*124);
+dot(cx+4*sin(10*u+i),cy+4*cos(8*u+i),2.1,blue,0.32);
+}
+}
+line(108,204,54,179,muted,1,0.7);
+line(133,204,159,179,muted,1,0.7);
+box(81,226,81,48,gold,0.27,11);
+box(86,246,71,23,gold,0.63,6);
+frame(81,226,81,48,ink,2,0.85,11);
+box(104,205,35,23,gold,0.31,3);
+line(104,207,104,226,ink,2,0.85);
+line(139,207,139,226,ink,2,0.85);
+oval(121.5,205,17.5,4,ink,0.87);
+oval(121.5,205,13.5,2.3,muted);
+line(106,215,137,215,gold,1,0.8);
+line(106,220,137,220,gold,1,0.8);
+box(180,255,42,18,muted,0.28,4);
+frame(180,255,42,18,muted,1.5,0.82,4);
+for(let i=0;i<5;i++){
+line(186+7*i,259,186+7*i,269,muted,1,0.62);
+}
+ring(54,150,5,aqua,1.4,0.8);
+for(let i=0;i<8;i++){
+const group=floor(i/4), leg=i-4*group, origin=54+step*stride*group;
+const ax=origin+step*(leg==0?0:leg==1?c:leg==2?2*c:2*c-0.5);
+const ay=150-step*(leg==1?s:leg==3?h:0);
+const angle=leg==0?-pi/4:leg==1?pi/4:leg==2?-2*pi/3:0;
+const f=clip(count-i), bx=ax+step*cos(angle)*f, by=ay+step*sin(angle)*f;
+if(f>0){
+line(ax,ay,bx,by,aqua,2.3,0.92);
+}
+if(i>0&&count>=i){
+ring(ax,ay,3.6,aqua,1.2,0.95);
+}
+if(i==min(7,floor(count))){
+dot(bx,by,7,gold,0.18);
+dot(bx,by,3.6,gold);
+}
+}
+for(let i=1;i<8;i++){
+const yy=gy-gh*i/8;
+line(gx,yy,gx+gw,yy,faint,1,0.35);
+}
+arrow(gx,gy,606,gy,muted,1.5);
+arrow(gx,gy,gx,42,muted,1.5);
+mark(612,270,"L",ink);
+mark(363,44,"N",ink);
+line(gx,gy,gx+gw,gy-gh/(1+k),blue,1.8,0.55);
+dash(gx,ly,lx,ly,aqua,1,0.72);
+dash(lx,ly,lx,gy,aqua,1,0.72);
+ring(lx,ly,3.8,aqua,1.4,0.9);
+line(gx,gy,px,py,aqua,2.5);
+dash(px,py,px,gy,gold,1.2,0.85);
+dash(gx,py,px,py,gold,1.2,0.85);
+dot(px,py,4.5,gold);
+meter("累计路长",total,1,"nm",aqua);
+meter("平均碰撞",count,2,"次",gold);

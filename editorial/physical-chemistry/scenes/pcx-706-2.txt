@@ -1,0 +1,31 @@
+一格叠三层该数几次？
+向右清点格子
+这八格是假设的清点示意，圆片各代表一颗水分子。金框扫过前六格时，分母数到六格，分子只数到三颗。扫完八格，分母是八，分子也是八。右端三层格在面积里只占一格，在Σi sᵢ里却贡献三份，空格也要留在分母里。
+===画面===
+const count=1+floor(7*t);
+const waters=max(0,min(count,6)-3)+2*(count>=7?1:0)+3*(count>=8?1:0);
+const edge=72+62*count;
+line(72,244,568,244,muted,3);
+frame(72,62,62*count,190,gold,2,0.75,5);
+for(let i=0;i<8;i++){
+const cx=103+62*i;
+const h=i<3?0:i<6?1:i===6?2:3;
+const selected=i<count;
+frame(cx-27,225,54,19,selected?gold:muted,2);
+line(cx-22,234,cx+22,234,faint,1);
+for(let j=0;j<3;j++){
+if(j<h){
+oval(cx,207-43*j,20,13,selected?blue:muted,selected?1:0.35);
+line(cx-12,207-43*j,cx+12,207-43*j,faint,1,0.7);
+}
+}
+}
+arrow(edge,49,edge,70,gold,3);
+line(72,265,edge,265,gold,2);
+line(72,259,72,271,gold,2);
+line(edge,259,edge,271,gold,2);
+mark(42,265,"sᵢ",ink);
+mark(594,122,"i",blue);
+dash(551,122,573,122,muted,1);
+meter("已数格子",count,0,"格",gold);
+meter("已数水分子",waters,0,"颗",blue);

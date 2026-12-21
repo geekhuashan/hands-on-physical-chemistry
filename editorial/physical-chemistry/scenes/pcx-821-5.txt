@@ -1,0 +1,28 @@
+换成焦耳，能量也变了吗？
+移动能量刻线
+这把双面尺示意同一笔能量的两种记法，上缘每大格代表1电子伏特，下缘每大格代表1.602×10⁻¹⁹焦耳。金线移到W时，两边同时读出4.20和6.73，能量没有增加，只是把每一份换成焦耳再相加。
+===画面===
+const energy=0.6+3.6*t;
+const joules=energy*1.602e-19;
+const px=100+energy*100;
+frame(100,112,440,76,muted,2,1,5);
+line(100,150,540,150,faint,1);
+for(let i=0;i<23;i++){
+const x=100+i*20;
+const major=i-5*floor(i/5)==0;
+line(x,112,x,major?134:123,blue,major?2:1);
+line(x,188,x,major?166:177,aqua,major?2:1);
+}
+dash(520,70,520,226,muted,1);
+mark(520,49,"W",ink);
+line(px,91,px,209,gold,3);
+dot(px,112,5,gold);
+dot(px,188,5,gold);
+arrow(100,78,px,78,blue,2);
+arrow(100,222,px,222,aqua,2);
+mark(77,112,"0",muted);
+mark(77,188,"0",muted);
+mark(300,53,"E",blue);
+mark(300,255,"E",aqua);
+meter("电子伏特",energy,2,"eV",blue);
+meter("焦耳",joules/1e-19,2,"10⁻¹⁹ J",aqua);

@@ -1,0 +1,37 @@
+增压怎么补回体积差？
+拉长伸缩小步
+活塞剖面示意，位移放大。升温后金、蓝两线的间距是VₘΔα乘dT。dT取2开尔文时，金线比蓝线多升0.4立方毫米每摩尔。增压又让它多降同样多，两相就落到同一条青绿线上。
+===画面===
+const dT = 1+t
+const dp = 200000*dT
+const volume = 0.00001
+const alphaLow = 0.00002
+const alphaHigh = alphaLow+0.00002
+const kappaLow = 0.0000000002
+const kappaHigh = kappaLow+0.0000000001
+const scale = 125000000000
+const base = 168
+const low = base-volume*alphaLow*dT*scale
+const high = base-volume*alphaHigh*dT*scale
+const end = low+volume*kappaLow*dp*scale
+const gapT = volume*(alphaHigh-alphaLow)*dT
+const gapP = volume*(kappaHigh-kappaLow)*dp
+box(169,end,302,76,aqua,0.12)
+line(162,42,162,252,ink,5)
+line(478,42,478,252,ink,5)
+line(162,252,478,252,ink,5)
+dash(171,base,469,base,muted,2)
+line(171,low,469,low,blue,5)
+line(171,high,469,high,gold,5)
+box(171,end-5,298,10,aqua,0.9,3)
+arrow(218,base,218,high,blue,2)
+arrow(270,base,270,low,blue,2)
+arrow(371,high,371,end,red,2)
+arrow(422,low,422,end,red,2)
+line(489,high,510,high,gold,2)
+line(489,low,510,low,blue,2)
+line(510,high,510,low,muted,2)
+mark(115,base-14,"dT",blue)
+mark(533,end+8,"dp",red)
+meter("升温差",gapT*1000000000,2,"mm³/mol",blue)
+meter("增压差",-gapP*1000000000,2,"mm³/mol",red)

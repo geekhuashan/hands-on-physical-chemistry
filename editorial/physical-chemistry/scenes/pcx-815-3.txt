@@ -1,0 +1,40 @@
+厚垫减薄垫，剩下哪一截？
+拉开厚度差
+两排带子按算例的热阻画，上排薄垫，下排厚垫。虚线牵着两排中等宽的金色接触段，相减时这两对各自抵消。厚垫从 3 换到 4 毫米，蓝色多出的一截从 0.005 增到 0.010，正是厚度差 L₂−L₁ 除以 λ。
+===画面===
+const L1=0.002
+const L2=0.003+0.001*t
+const rc=0.005
+const x=147
+const a=x+10000*rc
+const b1=a+10000*L1/0.20
+const b2=a+10000*L2/0.20
+const c1=b1+10000*rc
+const c2=b2+10000*rc
+dash((x+a)/2,112,(x+a)/2,175,muted,2)
+dash((b1+c1)/2,112,(b2+c2)/2,175,muted,2)
+dash(b1,112,b1,239,blue,1,0.57)
+box(x,64,a-x,48,gold,0.47)
+box(a,64,b1-a,48,blue,0.25)
+box(b1,64,c1-b1,48,gold,0.47)
+box(x,175,a-x,48,gold,0.47)
+box(a,175,b1-a,48,blue,0.25)
+box(b1,175,b2-b1,48,blue,0.59)
+box(b2,175,c2-b2,48,gold,0.47)
+frame(x,64,c1-x,48,ink,1,0.64)
+frame(x,175,c2-x,48,ink,1,0.64)
+for(let i=0;i<4;i++){
+const dy=8+10*i
+line(x+6,64+dy,a-6,64+dy,gold,1)
+line(b1+6,64+dy,c1-6,64+dy,gold,1)
+line(x+6,175+dy,a-6,175+dy,gold,1)
+line(b2+6,175+dy,c2-6,175+dy,gold,1)
+}
+mark(107,88,"Rₐ₁",ink)
+mark(107,199,"Rₐ₂",ink)
+line(b1,239,b2,239,blue,2)
+line(b1,232,b1,246,blue,2)
+line(b2,232,b2,246,blue,2)
+mark((b1+b2)/2,264,"ΔRₐ",blue)
+meter("厚度差",(L2-L1)*1000,1,"mm",blue)
+meter("热阻差",(L2-L1)/0.20,3,"m²·K/W",blue)

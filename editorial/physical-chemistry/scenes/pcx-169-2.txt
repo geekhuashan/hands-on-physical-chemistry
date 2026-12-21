@@ -1,0 +1,32 @@
+溶得更多，怎样配平进出？
+提高气相分压
+紫点代表气相二氧化碳，蓝点代表液中分子。滑条切换同温下的平衡态，分压升高时，平衡浓度随之升高。两颗金点沿相反方向穿过液面，示意分子进出都加快，两向速率仍然相等。
+===画面===
+frame(80,55,480,195,ink,3,1,12);
+const p=50+50*t;
+const c=0.00033*p;
+const q=p/100;
+box(82,153,476,95,blue,0.09,8);
+line(82,153,558,153,blue,3);
+for(let i=0;i<16;i++){
+const x=106+(i%8)*60+6*sin(2*pi*t+i);
+const z=82+floor(i/8)*37+5*cos(2*pi*t+i);
+dot(x,z,5,violet,q);
+}
+for(let i=0;i<24;i++){
+const x=107+(i%8)*60+5*cos(2*pi*t+i);
+const z=177+floor(i/8)*26+4*sin(2*pi*t+i);
+dot(x,z,5,blue,q);
+}
+const cycles=0.25+1.5*t+0.25*t*t;
+const phase=cycles-floor(cycles);
+const visibility=clip(8*min(phase,1-phase));
+dot(269,lerp(110,196,phase),6,gold,visibility);
+dot(371,lerp(196,110,phase),6,gold,visibility);
+arrow(245,113,245,193,gold,2+3*q);
+arrow(395,193,395,113,gold,2+3*q);
+mark(52,103,"p",violet);
+mark(588,207,"c",blue);
+mark(320,30,"kₕ",ink);
+meter("二氧化碳分压",p,0,"千帕",violet);
+meter("平衡浓度",c,4,"摩尔每升",blue);

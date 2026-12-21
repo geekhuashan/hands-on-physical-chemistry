@@ -1,0 +1,74 @@
+轻推铁片电位，一天会掉多少铁？
+2600Ω·cm²
+5200Ω·cm²
+盐水铁片|蓝色铁片浸在盐水里，起点两侧箭头等长，溶铁放出和氧反应接走的电子一样多。|j=j_a-j_c
+看零点斜率|向正方向推电位时，橙箭伸长、青箭缩短，右图金点抬升，零点切线越陡，极化电阻越小。|r_p=1/j'(0)
+换算铁重|沿金点的虚线读净电流密度，用零点斜率反算腐蚀电流密度，再换算一天掉的铁重。|m=\frac{0.120\,AMt}{4F r_p\ln 10}
+假设两支路受电荷转移控制且铁全变成二价离子，浸湿十平方厘米时，前一档一天约掉二点五毫克铁，后一档约一点二五毫克。
+盐水中的铁片
+电位与净电流
+轻推铁片电位
+===画面===
+const u=ease(t,0,0.94), eta=0.008*u, rp=k===0?2600:5200, beta=0.120;
+const corr=beta/(2*log(10)*rp), a=pow(10,eta/beta), c=1/a, j=corr*(a-c);
+const gx=385, gy=237, span=200, scale=49000000, px=gx+span*u, py=gy-scale*j;
+const reach=k===0?54:27, ax=126-reach*a, cx=170+reach*c;
+for(let i=0;i<5;i++){
+const xx=gx+50*i;
+line(xx,72,xx,gy,faint,1,0.45);
+}
+for(let i=0;i<4;i++){
+const yy=gy-42*i;
+line(gx,yy,595,yy,faint,1,0.45);
+}
+arrow(gx,gy,607,gy,muted,1.5);
+arrow(gx,gy,gx,57,muted,1.5);
+mark(368,58,"j",ink);
+mark(606,259,"η",ink);
+dash(gx,gy,gx+span,gy-scale*0.008/rp,muted,2,0.85);
+for(let i=0;i<40;i++){
+const s=i/40, r=(i+1)/40, q=pow(10,0.008*s/beta), w=pow(10,0.008*r/beta);
+line(gx+span*s,gy-scale*corr*(q-1/q),gx+span*r,gy-scale*corr*(w-1/w),blue,2,0.55);
+}
+for(let i=0;i<40;i++){
+const s=u*i/40, r=u*(i+1)/40, q=pow(10,0.008*s/beta), w=pow(10,0.008*r/beta);
+line(gx+span*s,gy-scale*corr*(q-1/q),gx+span*r,gy-scale*corr*(w-1/w),gold,2.5);
+}
+dash(px,gy,px,py,gold,1,0.65);
+dash(gx,py,px,py,gold,1,0.65);
+ring(gx,gy,4,ink,1.5);
+dot(px,py,4.5,gold);
+box(49,113,198,137,blue,0.17,10);
+line(50,113,246,113,aqua,2,0.8);
+line(47,90,47,237,muted,3);
+arc(60,237,13,pi/2,pi,muted,3);
+line(60,250,236,250,muted,3);
+arc(236,237,13,0,pi/2,muted,3);
+line(249,237,249,90,muted,3);
+line(44,90,58,90,ink,2);
+line(238,90,252,90,ink,2);
+for(let i=0;i<5;i++){
+line(233,132+19*i,246,132+19*i,muted,1,0.7);
+}
+line(148,73,148,58,muted,2);
+line(148,58,211,58,muted,2);
+frame(211,30,64,47,muted,2,8);
+line(223,57,261,57,faint,2);
+ring(252,57,3,muted,1);
+dot(224+28*u,57,4,gold);
+box(126,74,44,151,blue,0.9,4);
+frame(126,74,44,151,ink,1.5,0.8,4);
+line(132,81,132,216,ink,2,0.45);
+line(165,118,165,216,blue,3);
+mark(148,146,"Fe",ink);
+dash(126,168,126-reach,168,gold,1,0.6);
+dash(170+reach,168,170,168,aqua,1,0.6);
+arrow(126,186,ax,186,gold,2.5);
+arrow(cx,186,170,186,aqua,2.5);
+for(let i=0;i<3;i++){
+const f=(i+1)/4, travel=0.28+0.72*u;
+dot(126-(126-ax)*f*travel,202+5*i,3,gold,0.85);
+ring(170+(cx-170)*f*(1-0.48*u),202+5*i,3,aqua,1.3,0.85);
+}
+meter("电位偏移",eta*1000,2,"mV",blue);
+meter("净电流密度",j*1000000,3,"μA/cm²",blue);

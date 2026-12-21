@@ -1,0 +1,35 @@
+每过半个τ会剩多少？
+推进回稳时间
+看第一杯蓝曲线下两片一样宽的时间窗，每片长 0.25 秒，也就是半个 τ。每跨一片，右边的高度都是左边约 61%，所以越往后降得越少。金点跨完两片到 τ，虚线处还剩初始偏差的约 37%。
+===画面===
+const tau=0.5
+const s=0.75*t
+const x0=0.002
+const fraction=exp(-s/tau)
+const px=90+640*s
+const py=234-174*fraction
+const halfY=234-174*exp(-0.5)
+const tauY=234-174*exp(-1)
+box(90,54,160,180,blue,0.045)
+box(250,54,160,180,aqua,0.08)
+dash(90,60,570,60,muted,1,0.6)
+dash(90,tauY,570,tauY,muted,1.5)
+dash(250,halfY,250,234,muted,1.5)
+dash(410,tauY,410,234,muted,1.5)
+arrow(90,234,590,234,muted,2)
+arrow(90,234,90,27,muted,2)
+mark(51,43,"x",muted)
+mark(600,255,"t",muted)
+mark(90,260,"0",muted)
+mark(250,260,"τ/2",muted)
+mark(410,260,"τ",muted)
+for(let i=0;i<60;i++){
+const a=i*0.75/60
+const b=(i+1)*0.75/60
+line(90+640*a,234-174*exp(-a/tau),90+640*b,234-174*exp(-b/tau),blue,3)
+}
+dot(250,halfY,4,blue)
+dot(410,tauY,4,blue)
+dot(px,py,7,gold)
+meter("经过时间",s,2,"s",gold)
+meter("产物偏差",x0*fraction,4,"mol/L",blue)

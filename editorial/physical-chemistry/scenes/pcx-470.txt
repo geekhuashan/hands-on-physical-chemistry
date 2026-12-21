@@ -1,0 +1,73 @@
+同样一管氢，阴极要多推多远？
+甲需0.30V
+乙需0.10V
+同流起泡|看槽中阴极旁的气泡上升，两种金属都通相同电流，拖动时电荷读数增加。|Q=It
+表面接力|青色粒子先靠近金属表面，再成对离开，提示每生成一个氢分子需要两个电子。|2\mathrm{H^+}+2\mathrm{e^-}\rightarrow\mathrm{H_2}
+同量异势|右侧金点沿直线走到相同终点，切换金属只改变左侧金色电位箭头的长度。|n_{\mathrm{H_2}}=\frac{19.3}{2\times96500}=0.100\,\mathrm{mmol}
+假设恒流0.100 A持续193 s且电子全用于析氢，终点为0.100 mmol，泡与粒子均为示意，电位已校正溶液电阻降。
+阴极与参比
+电荷与产氢
+持续通入电流
+===画面===
+const u=ease(t,0,0.9), seconds=193*u, charge=0.100*seconds, amount=charge/193, eta=k===0?0.30:0.10;
+const gx=374+218*u, gy=250-196*u, phase=6*u-floor(6*u), approach=ease(phase,0,0.45), release=ease(phase,0.45,0.9);
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+box(43,91,178,164,blue,0.10,8);
+line(43,91,221,91,aqua,2,0.65);
+line(39,54,39,259,ink,3);
+line(39,259,225,259,ink,3);
+line(225,259,225,54,ink,3);
+line(48,263,216,263,muted,2);
+box(67,107,28,132,muted,0.8,3);
+frame(67,107,28,132,ink,2,0.8,3);
+line(81,107,81,44,ink,3);
+line(81,44,136,44,ink,3);
+ring(145,44,9,ink,2,1); mark(145,44,"V",ink);
+frame(157,65,17,93,ink,2,0.85,5);
+line(165,65,165,44,ink,2);
+line(165,158,165,180,ink,2);
+line(159,180,171,180,aqua,3);
+line(154,44,165,44,muted,2);
+mark(81,76,"−",ink);
+mark(183,67,"R",muted);
+for(let i=0;i<6;i++){
+const sy=123+20*i;
+ring(97,sy,3,aqua,1.5,0.8);
+line(202,112+22*i,215,112+22*i,muted,1,0.55);
+}
+const hx=145-43*approach+34*release, hy=166-48*release;
+dot(hx,hy-6*(1-release),4,aqua,1-release*0.65);
+dot(hx,hy+6*(1-release),4,aqua,1-release*0.65);
+line(hx,hy-6*(1-release),hx,hy+6*(1-release),aqua,2,release);
+arrow(74,173,91,173,gold,2,1-release);
+for(let i=0;i<5;i++){
+const born=(i+1)/6, age=clip((u-born)/0.38), visible=u>born?1:0, bx=111+13*sin(2*pi*age+i), by=208-102*age;
+ring(bx,by,5+4*age,aqua,1.8,visible*0.85);
+dot(bx-2,by-2,1.3,ink,visible*0.6);
+}
+line(254,88,254,235,muted,2);
+line(246,88,262,88,muted,2);
+dash(232,88,278,88,muted,1,0.65);
+arrow(254,88,254,88+eta*430,gold,4);
+dot(254,88+eta*430,4,gold);
+mark(275,67,"|\u03b7|",gold);
+arrow(374,250,607,250,muted,2);
+arrow(374,250,374,37,muted,2);
+mark(604,270,"Q",ink);
+mark(361,36,"n",ink);
+dash(374,54,592,54,faint,1);
+dash(592,54,592,250,faint,1);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, end=min(b,u);
+line(374+218*a,250-196*a,374+218*b,250-196*b,blue,2,0.25);
+if(a<u){
+line(374+218*a,250-196*a,374+218*end,250-196*end,aqua,3);
+}
+}
+dash(gx,gy,gx,250,gold,1,0.7);
+dash(374,gy,gx,gy,gold,1,0.7);
+ring(592,54,6,ink,1.5,0.7);
+dot(gx,gy,5,gold);
+meter("电荷",charge,2,"C",gold);
+meter("氢气",amount,3,"mmol",aqua);

@@ -1,0 +1,33 @@
+珠子移远一倍，动能变几倍？
+把珠子往外移
+示意中每颗珠子质量固定为0.5千克，角速度固定为每秒2弧度。蓝色的r从0.25米增到0.50米，青箭头所示的速率rω也翻倍。速率要平方，两颗珠子的总动能便从0.125焦耳升到0.500焦耳。
+===画面===
+const r=lerp(0.25,0.50,t)
+const reach=400*r
+const left=320-reach
+const right=320+reach
+const speed=2*r
+const length=74*speed
+const inertia=2*0.5*r*r
+const energy=0.5*inertia*2*2
+oval(320,224,211,13,faint,0.65)
+box(102,147,436,8,muted,0.75,4)
+box(308,155,24,66,muted,0.75,5)
+box(283,216,74,11,ink,0.8,5)
+ring(320,151,16,ink,2)
+dash(320,152,320,207,muted,1)
+dash(right,167,right,207,muted,1)
+line(320,201,right,201,blue,3)
+line(320,193,320,209,blue,2)
+line(right,193,right,209,blue,2)
+dot(320,151,6,ink)
+dot(left,151,17,ink)
+dot(right,151,17,ink)
+oval(left-5,145,5,3,muted)
+oval(right-5,145,5,3,muted)
+arrow(left,172,left,172+length,aqua,4)
+arrow(right,130,right,130-length,aqua,4)
+mark(320+reach/2,224,"r",blue)
+mark(right+47,97,"rω",aqua)
+meter("离轴距离",r,2,"m",blue)
+meter("总动能",energy,3,"J",aqua)

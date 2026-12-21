@@ -1,0 +1,33 @@
+斜率的负号从哪来？
+缩短浓度间隔
+沿金点走向蓝点，灰色横段 Δc 向左，青色竖段 Δpᵣ 向上。两点靠近时，横竖两段所用的时间相同，Δpᵣ 除以 Δc 时这段时间约掉。到 c 为0.5毫摩尔每升处，斜率约为−0.667，表示原料减少而环在增加。
+===画面===
+const d=0.45-0.43*t
+const c=0.5+d
+const p=log(2/(1+c))
+const q=log(2/1.5)
+const x=85+450*c
+const y=235-240*p
+const u=310
+const v=235-240*q
+arrow(85,235,568,235,muted,1.5)
+arrow(85,235,85,42,muted,1.5)
+dash(85,v,u,v,muted,1,0.55)
+dash(u,v,u,235,muted,1,0.55)
+for(let i=0;i<32;i++){
+const a=i/32
+const b=(i+1)/32
+line(85+450*a,235-240*log(2/(1+a)),85+450*b,235-240*log(2/(1+b)),blue,3)
+}
+dash(u-72,v-25.6,u+84,v+29.87,violet,1.5,0.65)
+arrow(x,y,u,y,muted,2)
+arrow(u,y,u,v,aqua,2)
+line(u,v,x,y,gold,2.5)
+dot(u,v,4,blue)
+dot(x,y,4,gold)
+mark(581,235,"c",ink)
+mark(59,48,"pᵣ",ink)
+mark(348,255,"Δc",muted)
+mark(267,193,"Δpᵣ",aqua)
+meter("浓度间隔",d,2,"mmol/L",blue)
+meter("两点斜率",(p-q)/d,3,"",violet)

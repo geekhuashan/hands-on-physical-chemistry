@@ -1,0 +1,36 @@
+总人数变了，占比会变吗？
+增大粒子总数
+示意中方格代表平均人数，金格是稳态上层的 N₂,ₛ，全盘是 Nₜ。W 和 A 固定时，每加一列五格，上层就多两格。全盘从 50 粒增到 100 粒，金格从 20 粒变成 40 粒，算出的 fₛ 都是 0.4。
+===画面===
+const cols=10+floor(10*t)
+const W=20
+const A=10
+const fs=W/(2*W+A)
+const Ntotal=5*cols
+const Nupper=fs*Ntotal
+const w=25*cols
+const x=320-w/2
+box(x,61,w,70,gold,0.20,4)
+box(x,131,w,105,blue,0.13,4)
+frame(x,61,w,175,muted,2,1,4)
+line(x,131,x+w,131,ink,2)
+for(let i=0;i<20;i++){
+if(i<cols){
+const cx=x+25*i+12.5
+line(cx-12.5,61,cx-12.5,236,muted,1,0.38)
+for(let j=0;j<5;j++){
+const cy=78.5+35*j
+const c=j<2?gold:blue
+dot(cx,cy,6,c)
+}
+}
+}
+for(let j=1;j<5;j++){
+if(j!=2){
+line(x,61+35*j,x+w,61+35*j,muted,1,0.38)
+}
+}
+mark(40,96,"N₂,ₛ",gold)
+mark(320,35,"Nₜ",ink)
+meter("上层平均",Nupper,0,"粒",gold)
+meter("上层占比",fs,2,"1",blue)

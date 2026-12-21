@@ -1,0 +1,29 @@
+为什么恢复应力跟半径有关？
+缩小油滴
+把球形油滴沿赤道切开做示意。金箭头表示界面张力 γₒw 沿圆边往下拉，蓝色切面分摊这股力。r 从50缩到25微米，圆边减半，切面面积变为四分之一，所以 γₒw 除以 r 得到的应力尺度翻倍。
+===画面===
+const r = lerp(50,25,t)
+const stress = 0.01/(r/1000000)
+const radius = 2.5*r
+const depth = radius*0.29
+arc(320,168,radius,pi,2*pi,gold,3)
+oval(320,168,radius,depth,blue,0.19)
+dash(320-radius,168,320+radius,168,muted,1,0.65)
+for(let i=0;i<48;i++){
+const a = 2*pi*i/48
+const b = 2*pi*(i+1)/48
+line(320+radius*cos(a),168+depth*sin(a),320+radius*cos(b),168+depth*sin(b),gold,2)
+}
+for(let i=0;i<7;i++){
+const angle = pi*(i+1)/8
+const x = 320+radius*cos(angle)
+const y = 168+depth*sin(angle)
+arrow(x,y+2,x,y+24,gold,2)
+}
+dot(320,168,3,blue)
+arrow(320,168,320+radius,168,blue,3)
+mark(320+radius*0.54,145,"r",blue)
+line(320+radius+4,179,320+radius+34,194,gold,1)
+mark(320+radius+65,204,"γₒw",ink)
+meter("油滴半径",r,0,"μm",blue)
+meter("应力尺度",stress,0,"Pa",gold)

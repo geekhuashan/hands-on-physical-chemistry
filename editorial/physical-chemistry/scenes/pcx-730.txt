@@ -1,0 +1,76 @@
+同样重的大分子，哪袋能顶住更大压强？
+摩尔质量100千
+摩尔质量50千
+清水进袋|青色箭头指向袋内，水能穿膜而大分子留在袋里，袋身鼓起时溶质也随之稀释。|\mu_{w,\mathrm{in}}<\mu_{w,\mathrm{out}}
+两项相抵|沿右图竖虚线看，亮蓝线随鼓胀上升，青绿线随稀释下降，两线相遇时净进水停止。|\bar V_w\Pi=-RT\ln x_w
+数链算压|终点两点合一，换成短链后，在相同末态质量浓度下链数翻倍，平衡压差也翻倍。|\Pi\approx cRT/M_n
+恒温二百九十八开尔文，假设袋膜压差随体积线性升高，末态每升十克，长链袋约二百四十八帕，鼓胀幅度为示意。
+浸水的软袋
+压差与体积
+让水透入袋内
+===画面===
+const u=ease(t,0,0.95), volume=0.8+0.2*u, concentration=10/volume, mass=k===0?100:50;
+const equilibrium=10*8.314*298/mass, pressure=equilibrium*u, osmotic=equilibrium/volume;
+const rx=66+24*u, ry=62+12*u, cx=155, cy=161;
+const x0=391, span=196, nowX=x0+span*u, y0=247, scale=0.315;
+const pY=y0-scale*pressure, oY=y0-scale*osmotic;
+box(25,81,262,188,blue,0.12,13);
+frame(25,51,262,218,muted,2,0.54,14);
+line(26,81,286,81,aqua,1.5,0.48);
+for(let i=0;i<5;i++){
+const tickY=101+i*31;
+line(266,tickY,279,tickY,muted,1,0.55);
+}
+ring(cx,cy,62,aqua,1,0.12);
+for(let i=0;i<32;i++){
+const a=i*2*pi/32, b=(i+1)*2*pi/32;
+line(cx+66*cos(a),cy+62*sin(a),cx+66*cos(b),cy+62*sin(b),muted,1,0.5);
+}
+oval(cx,cy,rx,ry,aqua,0.22);
+oval(cx-0.15*rx,cy+0.11*ry,0.62*rx,0.67*ry,blue,0.12);
+box(142,cy-ry-20,26,29,aqua,0.32,5);
+line(142,cy-ry-12,168,cy-ry-12,gold,3);
+line(168,cy-ry-12,177,cy-ry-19,gold,2);
+for(let i=0;i<40;i++){
+const a=i*2*pi/40, b=(i+1)*2*pi/40;
+line(cx+rx*cos(a),cy+ry*sin(a),cx+rx*cos(b),cy+ry*sin(b),aqua,2.5,0.86);
+}
+for(let i=0;i<10;i++){
+if(i<5+5*k){
+const column=i-5*floor(i/5), row=floor(i/5), px=cx+(column-2)*rx*0.30, py=cy+(k===0?0:row===0?-0.29:0.29)*ry+6*sin(1.8*column+2*u);
+const step=k===0?5.2:2.8, bend=k===0?4.8:3;
+for(let j=0;j<4;j++){
+const xa=px+(j-2)*step, xb=xa+step, ya=py+bend*sin(1.65*j+0.8*u+column), yb=py+bend*sin(1.65*(j+1)+0.8*u+column);
+line(xa,ya,xb,yb,violet,3);
+dot(xa,ya,2.3,violet);
+if(j===3){dot(xb,yb,2.3,violet);}
+}
+}
+}
+for(let i=0;i<4;i++){
+const a=0.26+1.98*i, bx=cx+rx*cos(a), by=cy+ry*sin(a), fade=1-u;
+if(fade>0.001){arrow(bx+24*cos(a),by+24*sin(a),bx-9*cos(a),by-9*sin(a),aqua,2,0.86*fade);}
+}
+for(let i=0;i<5;i++){
+const gy=47+50*i;
+line(x0,gy,597,gy,faint,1,0.48);
+}
+arrow(379,y0,607,y0,muted,1.5);
+arrow(x0,y0+7,x0,28,muted,1.5);
+mark(369,34,"Δp",muted);
+mark(607,267,"V",muted);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48, xa=x0+span*a, xb=x0+span*b, alpha=b<=u?0.97:0.36;
+line(xa,y0-scale*equilibrium/(0.8+0.2*a),xb,y0-scale*equilibrium/(0.8+0.2*b),aqua,2.5,alpha);
+line(xa,y0-scale*equilibrium*a,xb,y0-scale*equilibrium*b,blue,2.5,alpha);
+}
+ring(x0,y0-scale*equilibrium/0.8,4,aqua,1.5,0.65);
+ring(x0,y0,4,blue,1.5,0.65);
+dash(nowX,y0,nowX,oY,muted,1,0.62);
+dash(x0,pY,nowX,pY,blue,1,0.45);
+line(nowX,oY,nowX,pY,gold,2,0.65);
+dot(nowX,oY,5,aqua);
+dot(nowX,pY,4,gold);
+ring(x0+span,y0-scale*equilibrium,8,gold,1.5,0.26+0.74*u);
+meter("袋内浓度",concentration,1,"g/L",aqua);
+meter("袋内外压差",pressure,0,"Pa",blue);

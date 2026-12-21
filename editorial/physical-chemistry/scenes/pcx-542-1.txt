@@ -1,0 +1,34 @@
+只改B，杯里怎么配？
+重配添加剂
+示意图里，蓝色母液含有A，每次都取同样多。青色B储备液加多，灰色溶剂就等量减掉，液面仍齐着虚线，c_A也就不变。用下文的负一级算例，c_B从1.0加到2.0，r便从0.12降到0.060。
+===画面===
+const cB = 1 + t
+const rate = 0.12 / cB
+const left = 145
+const right = 495
+const top = 80
+const base = 245
+const split = 157
+const stock = (base - top) * cB / 10
+box(left,top,right-left,split-top,faint)
+box(left,split,right-left,base-split,blue,0.22)
+box(left,split-stock,right-left,stock,aqua,0.65)
+dash(108,top,533,top,muted,1.5)
+line(left,split,right,split,blue,1.5)
+line(left,split-stock,right,split-stock,aqua,2)
+line(left,57,left,base,ink)
+line(right,57,right,base,ink)
+line(left,base,right,base,ink,3)
+line(left-11,57,left+11,57,ink)
+line(right-11,57,right+11,57,ink)
+for(let i=0;i<8;i++){
+const x = 168 + 43 * i
+dot(x,181,3,blue,0.8)
+dot(x+13,217,3,blue,0.8)
+}
+line(501,split-stock/2,539,split-stock/2,aqua,1.5)
+line(501,200,539,200,blue,1.5)
+mark(556,split-stock/2,"B",aqua)
+mark(556,200,"A",blue)
+meter("B浓度",cB,2,"mmol/L",aqua)
+meter("初始速率",rate,3,"mmol/(L·s)",blue)

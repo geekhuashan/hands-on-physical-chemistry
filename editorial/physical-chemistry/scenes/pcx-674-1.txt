@@ -1,0 +1,31 @@
+棒长不变，高度差怎么变了？
+转动分子
+示意图里，每根灰棒的红端贡献一个正电荷q，同样大的膜面上棒数没变，所以σ＝nₛq不变。青绿括线量的是两端的竖直间距d。转到60°，这段只有直立时的一半，乘同一个q，μ⊥也减半。
+===画面===
+const theta=t*pi/3
+const rise=150*cos(theta)
+const shift=150*sin(theta)
+const top=150-rise/2
+const bottom=150+rise/2
+dash(68,150,522,150,muted,1,0.45)
+line(78,top,522,top,red,1,0.24)
+line(78,bottom,522,bottom,blue,1,0.24)
+for(let i=0;i<5;i++){
+const center=150+75*i
+const upper=center+shift/2
+const lower=center-shift/2
+line(lower,bottom,upper,top,muted,5)
+dot(lower,bottom,9,blue)
+dot(upper,top,9,red)
+line(upper-4,top,upper+4,top,ink,1.4)
+line(upper,top-4,upper,top+4,ink,1.4)
+line(lower-4,bottom,lower+4,bottom,ink,1.4)
+}
+line(527,top,548,top,aqua,2)
+line(548,top,548,bottom,aqua,2)
+line(527,bottom,548,bottom,aqua,2)
+mark(574,150,"d",aqua)
+mark(552,top-25,"σ",red)
+mark(552,bottom+25,"−σ",blue)
+meter("夹角",60*t,0,"°",blue)
+meter("法向偶极矩",3*cos(theta),1,"10⁻³⁰ C·m",blue)

@@ -1,0 +1,68 @@
+初态多测准一位，闪烁能多预测多久？
+初误差 0.001
+初误差 0.0001
+并排看|拖动时看手机里两杯液体的明暗逐渐分开，右图从两份化学状态的初始距离画起。|\delta_0=\|\boldsymbol\eta(0)\|
+追误差|沿右图追着金点向上走，同样长的一段时间内，青色曲线上的状态距离按同一倍数放大。|\delta(t)\simeq\delta_0e^{\lambda t}
+找时限|金点碰到琥珀虚线时，向下读出预测时长，切换初始误差可比较多测准一位换来多少秒。|t_*\simeq\lambda^{-1}\ln(\delta_*/\delta_0)
+假设增长率每秒零点零五且状态误差尚未饱和，主例约九十二秒达到无量纲误差上限零点一，杯中亮度为放大的示意投影。
+手机里的闪烁
+状态误差曲线
+改变预测时长
+===画面===
+const initial = k === 0 ? 0.001 : 0.0001;
+const rate = 0.05, limit = 0.1, horizon = log(limit / initial) / rate;
+const u = ease(t, 0, 0.93), seconds = u * horizon, distance = initial * exp(rate * seconds);
+const phase = 2 * pi * seconds / 24;
+const leftGlow = 0.50 + 0.28 * cos(phase);
+const rightGlow = leftGlow + 2.24 * distance * sin(phase);
+const plotX = 374, plotY = 246, scaleX = 218 / 140, scaleY = 178 / limit;
+const pointX = plotX + seconds * scaleX, pointY = plotY - distance * scaleY;
+const endX = plotX + horizon * scaleX, topY = plotY - limit * scaleY;
+box(0, 0, 640, 300, faint);
+box(26, 39, 262, 221, muted, 0.15, 26);
+frame(26, 39, 262, 221, muted, 2, 26);
+box(39, 51, 236, 196, faint, 1, 18);
+frame(39, 51, 236, 196, faint, 1, 18);
+line(139, 57, 175, 57, muted, 3, 0.65);
+line(151, 239, 163, 239, muted, 3, 0.75);
+line(157, 76, 157, 228, faint, 1, 0.6);
+for(let i=0;i<2;i++){
+const cx = 98 + 118 * i, glow = i === 0 ? leftGlow : rightGlow;
+const hue = i === 0 ? blue : aqua;
+oval(cx, 208, 40, 12, hue, 0.14 + 0.3 * glow);
+box(cx - 32, 91, 64, 117, hue, 0.09, 10);
+box(cx - 29, 130, 58, 75, hue, glow, 8);
+oval(cx, 131, 29, 6, hue, 0.24 + 0.7 * glow);
+frame(cx - 32, 91, 64, 117, ink, 2, 0.65, 10);
+oval(cx, 93, 32, 6, muted, 0.36);
+line(cx - 26, 104, cx - 26, 193, ink, 2, 0.23);
+for(let j=0;j<4;j++){
+const tickY = 146 + j * 13;
+line(cx + 22, tickY, cx + 29, tickY, ink, 1, 0.46);
+}
+dot(cx, 222, 4, hue, 0.25 + 0.75 * glow);
+}
+for(let i=1;i<5;i++){
+const gridX = plotX + i * 43.6, gridY = plotY - i * 35.6;
+line(gridX, 68, gridX, plotY, faint, 1, 0.45);
+line(plotX, gridY, 592, gridY, faint, 1, 0.45);
+}
+arrow(plotX, plotY, 602, plotY, muted, 2);
+arrow(plotX, plotY, plotX, 47, muted, 2);
+mark(608, 263, "t", ink);
+mark(358, 58, "δ", ink);
+dash(plotX, topY, 592, topY, gold, 1, 0.68);
+dash(endX, topY, endX, plotY, gold, 1, 0.35);
+ring(endX, topY, 6, gold, 1.5, 0.8);
+for(let i=0;i<64;i++){
+const a = horizon * i / 64, b = horizon * (i + 1) / 64;
+line(plotX + a * scaleX, plotY - initial * exp(rate * a) * scaleY, plotX + b * scaleX, plotY - initial * exp(rate * b) * scaleY, aqua, 1.5, 0.27);
+const c = seconds * i / 64, d = seconds * (i + 1) / 64;
+line(plotX + c * scaleX, plotY - initial * exp(rate * c) * scaleY, plotX + d * scaleX, plotY - initial * exp(rate * d) * scaleY, aqua, 3);
+}
+dash(pointX, pointY, pointX, plotY, gold, 1.5, 0.85);
+dash(plotX, pointY, pointX, pointY, gold, 1, 0.55);
+ring(plotX, plotY - initial * scaleY, 4, aqua, 1.5);
+dot(pointX, pointY, 4.5, gold);
+meter("演化时间", seconds, 1, "s", blue);
+meter("状态误差", distance, 4, "", aqua);

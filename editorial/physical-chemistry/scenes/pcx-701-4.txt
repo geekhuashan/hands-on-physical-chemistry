@@ -1,0 +1,28 @@
+小圆片怎样加出大面积？
+清点孔壁面积
+青色小格在折叠的孔壁上逐段亮起。每小格示意同样多的分子，每个分子都分到一份aₘ。清点到一半时，片数和已计面积都到一半。数完整层，把6.022×10²¹份占地相加，就得到约976平方米。
+===画面===
+const f=0.1+0.9*t
+const count=20*f
+for(let i=0;i<5;i++){
+const x=80+96*i
+const rise=i-2*floor(i/2)==0?1:-1
+const y=rise==1?86:135
+line(x,y,x+96,y+49*rise,ink,2)
+line(x,y+83,x+96,y+83+49*rise,ink,2)
+line(x,y,x,y+83,muted,2)
+for(let j=0;j<4;j++){
+const left=x+24*j
+const top=y+12.25*j*rise
+const fill=clip(count-4*i-j)
+line(left,top+1,left,top+82,muted,1,0.55)
+for(let h=0;h<9;h++){
+const dx=4+2*h
+line(left+dx,top+9+dx*49*rise/96,left+dx,top+74+dx*49*rise/96,aqua,3,0.72*fill)
+}
+}
+}
+line(560,135,560,218,ink,2)
+mark(322,53,"A",ink)
+meter("已数分子",6.022*f,3,"×10²¹ 个",blue)
+meter("已计面积",975.564*f,0,"m²",aqua)

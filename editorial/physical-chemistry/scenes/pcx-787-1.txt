@@ -1,0 +1,31 @@
+减号扣掉了球里的哪一块？
+缩小整球半径
+青边是留下的壳，蓝色圆面是内芯的剖面。沿金色半径 a 走到球面，再往回退 δ，也就是固定的 0.30 纳米，就到了内芯边缘。把这条边围出的整个内芯从整球扣掉，剩下的才是 Vₛ。
+===画面===
+const a = lerp(30,15,t)
+const d = 0.30
+const r = 3.9*a
+const q = 3.9*(a-d)
+const cx = 264
+const cy = 150
+const v = 4*pi*(a*a*a-(a-d)*(a-d)*(a-d))/3
+dot(cx,cy,r,aqua)
+dot(cx,cy,q,blue)
+dot(cx,cy,q,faint,0.88)
+ring(cx,cy,r,aqua,1)
+dash(cx-r,cy,cx+r,cy,muted,1,0.35)
+arrow(cx,cy,cx+r,cy,gold,2)
+line(cx+0.48*r,cy+4,cx+0.48*r,cy+19,gold,1)
+mark(cx+0.48*r,cy+36,"a",gold)
+line(cx,cy,cx,cy-q,blue,2)
+dot(cx,cy,3,ink)
+dot(cx,cy-q,2,blue)
+line(cx-8,cy-0.50*q,cx-47,cy-0.50*q,blue,1)
+mark(cx-92,cy-0.50*q,"a−δ",blue)
+line(cx+0.60*(r+q)/2,cy-0.80*(r+q)/2,411,cy-0.80*(r+q)/2,aqua,1)
+line(411,cy-0.80*(r+q)/2,441,cy-0.80*(r+q)/2-16,aqua,1)
+mark(462,cy-0.80*(r+q)/2-16,"δ",aqua)
+line(cx+0.80*(r+q)/2,cy+0.60*(r+q)/2,426,cy+0.60*(r+q)/2,aqua,1)
+mark(456,cy+0.60*(r+q)/2,"Vₛ",ink)
+meter("整球半径",a,1,"nm",gold)
+meter("壳体积",v,0,"nm³",aqua)

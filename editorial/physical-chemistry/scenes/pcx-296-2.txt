@@ -1,0 +1,31 @@
+为什么能把蓝色份额提出来？
+加大紫色配比
+整只框代表总份额 1，蓝格的宽就是 xₐ。金色始终有四个蓝格宽，紫色从一个长到四个。三段都用同一个蓝格量，所以能把 xₐ 提到括号外。总宽固定，格数从六增到九，每格就变窄了。
+===画面===
+const second = 0.25+0.75*t
+const shares = 1+4+4*second
+const left = 48
+const width = 544
+const unit = width/shares
+const goldLeft = left+unit
+const purpleLeft = left+5*unit
+box(left,112,unit,92,blue,0.64)
+box(goldLeft,112,4*unit,92,gold,0.7)
+box(purpleLeft,112,width-5*unit,92,violet,0.63)
+frame(left,112,width,92,ink,2)
+for(let i=1;i<9;i++){
+if(i<shares){
+line(left+i*unit,113,left+i*unit,203,ink,1,0.45)
+}
+}
+line(goldLeft,112,goldLeft,204,ink,2)
+line(purpleLeft,112,purpleLeft,204,ink,2)
+mark(left+unit/2,86,"xₐ",blue)
+mark(left+3*unit,86,"xᵦ",ink)
+mark((purpleLeft+592)/2,86,"x꜀",violet)
+line(left,220,left,233,muted,1)
+line(592,220,592,233,muted,1)
+line(left,226,592,226,muted,1)
+mark(320,251,"1",ink)
+meter("总份数",shares,2,"份",violet)
+meter("蓝色份额",100/shares,1,"%",blue)

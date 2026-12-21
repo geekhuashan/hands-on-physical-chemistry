@@ -1,0 +1,29 @@
+开平方怎么找到谷底？
+升温缩小方块
+把m²示意成青色正方形的面积，开平方就读出边长。温差从4开尔文缩到1，面积从0.04变成0.01，边长从0.20减到0.10。左右金点各离中轴一条边长，分别对应两个谷底。
+===画面===
+const T = 316 + 4*t
+const area = 2*(320-T)/200
+const radius = sqrt(area)
+const side = 900*radius
+const top = 226 - side
+const right = 320 + side
+const left = 320 - side
+dash(320,32,320,244,muted,1)
+frame(320,46,180,180,muted,1)
+dash(410,46,410,226,muted,1)
+dash(320,136,500,136,muted,1)
+box(320,top,side,side,aqua,0.38)
+line(320,top,right,top,aqua,2)
+line(right,top,right,226,aqua,2)
+arrow(73,226,567,226,muted,2)
+line(140,221,140,231,muted,1)
+line(500,221,500,231,muted,1)
+line(left,226,right,226,gold,3)
+dot(left,226,6,gold)
+dot(right,226,6,gold)
+mark(320,260,"0",ink)
+mark(569,253,"m",ink)
+mark(548,77,"m²",aqua)
+meter("方块面积",area,3,"1",aqua)
+meter("离轴距离",radius,3,"1",gold)

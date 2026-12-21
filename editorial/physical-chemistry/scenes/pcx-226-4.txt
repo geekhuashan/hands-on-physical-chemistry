@@ -1,0 +1,33 @@
+冰融完后刻度爬多快？
+延长加热
+蓝色杯里只剩水，20瓦全用来升温。把每秒送进的20焦耳除以整杯水的热容量418焦耳每开尔文，就得到 Ṫ。温度计的灰虚线标着零度，金色液柱每秒升约0.0478度，60秒后高出约2.9度。
+===画面===
+const elapsed=60*t
+const rise=20*elapsed/418
+const level=190-43*rise
+box(89,143,423,82,aqua,0.22,10)
+line(89,143,512,143,aqua,2)
+line(84,112,89,218,muted,2)
+arc(102,218,13,pi/2,pi,muted,2)
+line(102,231,499,231,muted,2)
+arc(499,218,13,0,pi/2,muted,2)
+line(512,218,517,112,muted,2)
+box(122,163,8,27,blue,0.13,4)
+box(138,159,4,16,blue,0.17,2)
+frame(366,44,25,164,muted,2,1,12)
+box(373,level,11,207-level,gold,1,4)
+dot(378.5,208,11,gold)
+ring(378.5,208,12,muted,2)
+for(let i=0;i<7;i++){
+const y=190-21.5*i
+line(395,y,395+(i%2==0?12:7),y,muted,1.5)
+}
+dash(326,190,449,190,muted,1,0.8)
+mark(471,190,"0",ink)
+line(392,level,435,level,gold,2)
+mark(379,26,"T",ink)
+frame(143,263,268,11,muted,2,1,4)
+arrow(278,259,278,235,gold,3)
+mark(318,251,"Q̇",ink)
+meter("冰尽后",elapsed,1,"s",blue)
+meter("温升",rise,2,"°C",gold)

@@ -1,0 +1,36 @@
+同样摊开，哪块膜更紧？
+同步拉大膜面
+两片膜从相同的初始面积同步拉伸。弹簧伸长按同一比例表示单面张力增量。两片膜各自的E恒定，面积都比初始值大5％时，下膜的张力增量是上膜的两倍。各自除以相同的Δln A，下膜的E也是上膜的两倍。
+===画面===
+const ratio=1.01+0.04*t;
+const logStep=log(ratio);
+const edge=67+249*ratio;
+dash(edge+24,38,edge+24,270,muted,1.5);
+for(let i=0;i<2;i++){
+const y=82+128*i;
+const color=i==0?blue:violet;
+const gain=(20+20*i)*logStep;
+const tip=477+54*gain;
+for(let j=0;j<22;j++){
+const f=j/21;
+const yy=y-24+48*f;
+line(67+24*f,yy,edge+24*f,yy,color,2.5,0.19);
+}
+line(67,y-24,edge,y-24,color,2);
+line(91,y+24,edge+24,y+24,color,2);
+line(67,y-24,91,y+24,color,3);
+line(edge,y-24,edge+24,y+24,gold,3);
+line(edge+12,y,392,y,muted,1.5);
+line(392,y-15,392,y+15,muted,3);
+dash(477,y-27,477,y+27,muted,1.2);
+for(let j=0;j<24;j++){
+const a=j/24;
+const b=(j+1)/24;
+line(392+(tip-392)*a,y+8*sin(12*pi*a),392+(tip-392)*b,y+8*sin(12*pi*b),color,2);
+}
+dot(tip,y,4,color);
+mark(507,y-34,"Δγ",color);
+}
+mark(edge-10,145,"A",ink);
+meter("上膜增量",20*logStep,2,"mN/m",blue);
+meter("下膜增量",40*logStep,2,"mN/m",violet);

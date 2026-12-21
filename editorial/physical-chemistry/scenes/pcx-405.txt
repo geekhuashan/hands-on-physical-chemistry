@@ -1,0 +1,74 @@
+同浓度的盐能多拆出多少离子？
+溶剂一
+溶剂二
+看杯中|透明杯里仍可有贴在一起的异号离子，滑动时看每拆开一对怎样各添一个游离离子。|a_+=a_-=\alpha c/c^\circ
+读曲线|沿蓝线往右试算，游离离子越多，剩下的离子对越少，两个活度相乘再除以成对活度。|Q=\frac{\alpha^2}{1-\alpha}\frac{c}{c^\circ}
+找平衡|把金点拖到紫线处读出游离比例，切换溶剂后看金点要沿同一条曲线走到哪里。|Q=K_s=e^{-\Delta_rG_s^\circ/(RT)}
+假设两杯在298开尔文下均为每升2毫摩尔的理想稀溶液，杯中粒子为示意，溶剂一的游离比例到50%时活度商为0.001。
+杯中离子
+活度商曲线
+增大解离比例
+===画面===
+const c=0.002, K=0.001*exp(k*5700/(8.314*298)), ae=2*K/(K+sqrt(K*K+4*c*K));
+const u=ease(t,0,0.94), a=lerp(0.30,ae,u), Q=c*a*a/(1-a);
+const x=382+300*(a-0.2), y=240-76*(log10(Q)+4), ky=240-76*(log10(K)+4);
+const tint=k===0?blue:violet;
+box(52,92,210,160,tint,0.13,15);
+oval(157,93,104,9,tint,0.22);
+arc(66,237,15,pi/2,pi,muted,2);
+arc(248,237,15,0,pi/2,muted,2);
+line(51,57,51,237,muted,2);
+line(263,57,263,237,muted,2);
+line(66,252,248,252,muted,2);
+line(68,259,246,259,faint,2);
+oval(157,56,106,11,muted,0.12);
+line(51,56,263,56,muted,2);
+line(60,93,254,93,tint,2,0.8);
+line(226,25,204,76,muted,7);
+line(226,25,204,76,ink,2,0.75);
+oval(201,83,3,5,tint,0.8);
+for(let i=0;i<6;i++){
+const gy=114+i*22;
+line(243-(i%2)*6,gy,253,gy,muted,1,0.7);
+}
+for(let i=0;i<12;i++){
+const col=i%4, row=floor(i/4), px=82+46*col, py=126+44*row+(col%2)*7;
+const rank=(i*5)%12, w=clip(12*a-rank), d=lerp(6,15,w);
+box(px-14,py-9,28,18,muted,0.2*(1-w),8);
+ring(px-6,py,6,gold,1,0.35*(1-w));
+ring(px+6,py,6,aqua,1,0.35*(1-w));
+dot(px-d,py,5,gold,0.95);
+dot(px+d,py,5,aqua,0.95);
+line(px-d-2,py,px-d+2,py,ink,1);
+line(px-d,py-2,px-d,py+2,ink,1);
+line(px+d-2,py,px+d+2,py,ink,1);
+}
+for(let i=0;i<5;i++){
+const gy=240-38*i;
+line(372,gy,599,gy,faint,1,0.57);
+}
+arrow(371,254,608,254,muted,2);
+arrow(371,254,371,66,muted,2);
+mark(355,66,"Q",ink);
+mark(613,274,"α",ink);
+dash(372,ky,598,ky,violet,2,0.85);
+mark(610,ky,"K",violet);
+dash(472,254,472,164,muted,1,0.62);
+for(let i=0;i<56;i++){
+const a0=0.2+0.7*i/56, a1=0.2+0.7*(i+1)/56;
+const y0=240-76*(log10(c*a0*a0/(1-a0))+4), y1=240-76*(log10(c*a1*a1/(1-a1))+4);
+line(382+300*(a0-0.2),y0,382+300*(a1-0.2),y1,blue,2,0.82);
+const end=min(a,a1), ey=240-76*(log10(c*end*end/(1-end))+4);
+if(a>a0&&a1>0.30){
+const start=max(a0,0.30), sy=240-76*(log10(c*start*start/(1-start))+4);
+line(382+300*(start-0.2),sy,382+300*(end-0.2),ey,aqua,3);
+}
+}
+const ex=382+300*(ae-0.2), iy=240-76*(log10(c*0.30*0.30/0.70)+4);
+ring(412,iy,4,muted,2);
+ring(ex,ky,8,violet,2);
+dash(x,254,x,y,gold,1,0.75);
+dash(372,y,x,y,gold,1,0.50);
+dot(x,y,5,gold);
+meter("游离比例",100*a,1,"%",gold);
+meter("活度商",Q,5,"",blue);

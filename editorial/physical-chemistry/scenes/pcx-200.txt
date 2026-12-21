@@ -1,0 +1,78 @@
+活塞动了，冰水蒸气还能共存吗？
+三相共存
+无冰升至10 ℃
+看缸内三层|沿着活塞往下找水蒸气和液态水，蓝白冰块若还浮着就多一相，纯水的配方始终相同。|N_v=2+\Phi(C-1)=2
+对齐化学势|以液态水为参照，蒸气要与它对齐，有冰时冰也要对齐，右图每个亮点都满足这些条件。|N_e=C(\Phi-1)=\Phi-1
+数升温余地|从两个变量中减去等式数，冰还在时亮点钉在三相点，冰已化尽时亮点沿曲线升高。|f=3-\Phi
+假设缸内纯水缓慢受热且始终有液水，活塞位移示意蒸气体积变化，无冰升至十摄氏度时压力约为1228帕。
+活塞水缸
+温压平衡图
+缓慢供热
+===画面===
+const u=ease(t,0,0.93), temp=lerp(0.01,k===0?0.01:10,u), kelvin=temp+273.15, base=273.16, fit=log(1228/612)/(1/base-1/283.15);
+const pressure=612*exp(fit*(1/base-1/kelvin)), vapor=lerp(40,k===0?70:28,u), rim=220-2.05*vapor, level=220;
+const ice=lerp(27,10,u), iceX=152+8*u, px=391+211*(temp-0.01)/9.99, py=233-173*(pressure-612)/616;
+box(20,18,274,264,faint,0.13,18);
+box(348,18,272,264,faint,0.13,18);
+box(77,249,150,12,muted,0.38,5);
+box(88,43,128,203,blue,0.08,9);
+box(90,rim,124,level-rim,blue,0.11,4);
+box(90,level,124,26,aqua,0.34,3);
+line(92,level+1,212,level+1,aqua,2,0.8);
+line(92,level+19,211,level+19,aqua,1,0.26);
+frame(88,43,128,203,muted,2,1,9);
+line(92,51,92,239,ink,1,0.24);
+line(211,51,211,239,ink,1,0.18);
+for(let i=0;i<10;i++){
+const tickY=64+i*17;
+line(220,tickY,220+(i%2===0?12:7),tickY,muted,1,0.65);
+}
+for(let i=0;i<18;i++){
+const f=(i*7%19+0.5)/19, wobble=sin(2*pi*(u+i*0.19)), particleX=99+(i*37%105)+3*wobble, particleY=rim+15+f*(level-rim-37)+2*wobble;
+dot(particleX,particleY,1.5+(i%3)*0.26,blue,0.36+0.28*clip((vapor*pressure/24480-1)*5-(i-14)*0.3));
+}
+dash(90,138,214,138,muted,1,0.65);
+if(k===0){
+oval(iceX,level-1,ice,ice*0.55,blue,0.92);
+box(iceX-ice*0.82,level-ice*0.55,ice*1.45,ice*0.73,ink,0.82,6);
+line(iceX-ice*0.62,level-ice*0.42,iceX+ice*0.38,level-ice*0.42,ink,1.5,0.85);
+oval(iceX,level+ice*0.15,ice*0.87,ice*0.31,aqua,0.31);
+}
+line(150,49,150,rim-4,muted,8,0.8);
+line(151,49,151,rim-4,ink,1,0.45);
+box(90,rim-7,124,14,muted,1,3);
+line(95,rim-4,209,rim-4,ink,1.5,0.75);
+line(94,rim+6,210,rim+6,blue,2,0.65);
+if(k===0){
+arrow(248,145,248,106,gold,2,0.8);
+}else{
+arrow(248,136,248,175,gold,2,0.8);
+}
+arrow(132,274,132,254,gold,2,0.4+0.5*u);
+arrow(152,278,152,254,gold,2,0.55+0.4*u);
+arrow(172,274,172,254,gold,2,0.4+0.5*u);
+for(let i=0;i<5;i++){
+const gridY=233-i*43.25, gridX=391+i*52.75;
+line(378,gridY,605,gridY,faint,1,0.48);
+line(gridX,53,gridX,249,faint,1,0.48);
+}
+arrow(377,250,609,250,muted,1.5,0.9);
+arrow(377,250,377,45,muted,1.5,0.9);
+mark(367,33,"p",ink);
+mark(606,269,"T",ink);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48, pa=612*exp(fit*(1/base-1/(base+9.99*a))), pb=612*exp(fit*(1/base-1/(base+9.99*b)));
+line(391+211*a,233-173*(pa-612)/616,391+211*b,233-173*(pb-612)/616,blue,2,0.45);
+}
+if(k===1){
+for(let i=0;i<48;i++){
+const a=u*i/48, b=u*(i+1)/48, pa=612*exp(fit*(1/base-1/(base+9.99*a))), pb=612*exp(fit*(1/base-1/(base+9.99*b)));
+line(391+211*a,233-173*(pa-612)/616,391+211*b,233-173*(pb-612)/616,aqua,3,0.95);
+}
+}
+dash(377,py,px,py,gold,1,0.66);
+dash(px,py,px,250,gold,1,0.66);
+ring(391,233,8,violet,2,0.9);
+dot(px,py,5,gold);
+meter("蒸气体积",vapor,1,"mL",blue);
+meter("平衡压力",pressure,0,"Pa",gold);

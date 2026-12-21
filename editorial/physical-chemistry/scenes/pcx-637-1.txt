@@ -1,0 +1,39 @@
+截面乘密度，怎么就成了增益？
+压短粒子柱
+青色端面示意固定的有效截面σ，蓝点代表上层比下层多出的粒子。柱长L压至原来的一半时，粒子数差不变，密度差ΔN翻倍，增益系数也从每米0.40升到0.80。
+===画面===
+const q=1-0.5*t;
+const w=440*q;
+const n=4/q;
+const g=0.4/q;
+oval(100+w,150,24,72,faint,0.6)
+line(100,78,100+w,78,muted,2)
+line(100,222,100+w,222,muted,2)
+oval(100,150,24,72,aqua,0.16)
+for(let i=0;i<40;i++){
+const u=2*pi*i/40;
+const v=2*pi*(i+1)/40;
+line(100+24*cos(u),150+72*sin(u),100+24*cos(v),150+72*sin(v),aqua,2)
+}
+for(let i=0;i<16;i++){
+const col=floor(i/4);
+const row=i-4*col;
+const x=100+w*(col+0.5)/4;
+const y=105+row*30;
+dot(x,y,5,blue,0.85)
+}
+oval(100+w,150,24,72,blue,0.08)
+for(let i=0;i<20;i++){
+const u=-pi/2+pi*i/20;
+const v=-pi/2+pi*(i+1)/20;
+line(100+w+24*cos(u),150+72*sin(u),100+w+24*cos(v),150+72*sin(v),muted,2,0.5)
+}
+arrow(44,150,142,150,gold,4)
+line(100,246,100+w,246,ink,2)
+line(100,239,100,253,ink,2)
+line(100+w,239,100+w,253,ink,2)
+mark(65,95,"σ",aqua)
+mark(100+w*0.5,48,"ΔN",blue)
+mark(100+w*0.5,272,"L",ink)
+meter("密度差",n,1,"10¹⁹ m⁻³",blue)
+meter("增益系数",g,2,"m⁻¹",aqua)

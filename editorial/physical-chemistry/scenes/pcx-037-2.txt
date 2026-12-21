@@ -1,0 +1,33 @@
+两块面积怎么拼成一样大？
+增加冷水宽度
+宽度代表质量，高度代表温度。左边高出虚线的金色面积恰好填满右边的缺口。冷水从1千克增到2千克时，两边等宽，共同终温落在45度与20度的正中。拼平后的总面积等于总质量乘共同终温。
+===画面===
+const m=1+t
+const f=(90+20*m)/(2+m)
+const x=106
+const seam=x+214
+const end=seam+107*m
+const base=242
+const hot=base-3.8*45
+const cold=base-3.8*20
+const mid=base-3.8*f
+box(x,hot,seam-x,base-hot,red,0.13)
+box(seam,cold,end-seam,base-cold,blue,0.24)
+box(x,hot,seam-x,mid-hot,gold,0.65)
+box(seam,mid,end-seam,cold-mid,gold,0.26)
+line(x,base,end,base,ink,2)
+line(x,base,x,hot,muted,1.5)
+line(x,hot,seam,hot,red,2)
+line(seam,hot,seam,base,muted,1.5)
+line(seam,cold,end,cold,blue,2)
+line(end,cold,end,base,muted,1.5)
+dash(78,mid,end+22,mid,muted,1.5)
+dash(end,mid,end,cold,muted,1.5)
+arrow(seam-38,(hot+mid)/2,seam+35,(mid+cold)/2,gold,3)
+mark(66,hot,"Tₕ",red)
+mark(52,mid,"T_f",ink)
+mark(end+32,cold,"T_c",blue)
+mark((x+seam)/2,265,"mₕ",ink)
+mark((seam+end)/2,265,"m_c",ink)
+meter("冷水质量",m,2,"kg",blue)
+meter("共同终温",f,1,"°C",gold)

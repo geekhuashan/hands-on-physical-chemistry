@@ -1,0 +1,33 @@
+同一起点怎样读出反应焓？
+增加反应量
+示意图把共同原料的焓放在灰线上。蓝路先后减去氧化钙和水的生成焓量值，紫路直接走到产物。拖到0.100摩尔反应，紫路终点比蓝路低6.52千焦，红箭头就是产物减反应物得到的负焓变。
+===画面===
+const n=0.025+0.075*t
+const y0=49
+const yCa=y0+2080*635.1*n/1000
+const yR=y0+2080*(635.1+285.8)*n/1000
+const yP=y0+2080*986.1*n/1000
+const q=n*(-986.1+635.1+285.8)
+dash(86,y0,549,y0,muted,2)
+mark(62,y0,"0",muted)
+dot(314,y0,6,ink)
+line(314,y0,181,y0,blue,3)
+arrow(181,y0,181,yCa,blue,3)
+line(181,yCa,284,yCa,blue,3)
+dot(181,yCa,5,blue)
+arrow(284,yCa,284,yR,blue,3)
+line(284,yR,455,yR,blue,3)
+line(314,y0,549,y0,violet,3)
+arrow(549,y0,549,yP,violet,3)
+line(549,yP,455,yP,violet,3)
+dot(455,yR,5,blue)
+dot(455,yP,5,violet)
+dash(455,yR,518,yR,muted,1)
+arrow(455,yR,455,yP,red,2)
+line(457,yP,486,yP+14,red,1)
+mark(139,(y0+yCa)/2+12,"CaO",blue)
+mark(236,yR+26,"H₂O",blue)
+mark(594,yP-14,"P",violet)
+mark(507,yP+25,"ΔᵣH",red)
+meter("反应量",n,3,"mol",blue)
+meter("焓变",q,2,"kJ",red)

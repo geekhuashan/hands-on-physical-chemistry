@@ -1,0 +1,74 @@
+同一瓶饮料的两个活度因子差多少？
+盐量0.500
+盐量1.000
+瓶中数粒|给固定水量的饮料逐渐加盐，青紫离子成对增多，水和离子一起进入总粒数。|x=\frac{\nu mM_A}{1+\nu mM_A}
+对齐基准|两种标度从无限稀释处对齐，金点向右移动时，同一瓶的化学势要求对数输入相等。|\gamma_m\nu mM_A=\gamma_x x
+读出比值|把离子总摩尔分数代回等式，约去共同的离子项，沿金点的横向虚线读出因子比值。|r=\frac{\gamma_m}{\gamma_x}=\frac{1}{1+\nu mM_A}
+示意固定温压下向一千克水加盐，假设氯化钠完全解离，主例中摩尔分数标度的因子取零点九，换算后约为0.8841。
+运动饮料
+因子比值
+逐渐加盐
+===画面===
+const u=ease(t,0,0.94), m=(k===0?0.5:1)*u, q=2*m*0.018, ratio=1/(1+q);
+const x0=380, y0=65, spanX=218, spanY=174, px=x0+spanX*m, py=y0+spanY*(1-ratio)/0.04;
+box(0,0,640,300,faint);
+line(320,29,320,271,faint,1,0.5);
+box(112,248,105,15,blue,0.10,7);
+box(138,50,52,60,blue,0.12,7);
+box(112,97,104,154,blue,0.13,23);
+box(117,119,94,126,blue,0.24,17);
+box(117,119,94,27,blue,0.20,6);
+line(122,120,206,120,aqua,2,0.77);
+line(136,60,136,88,muted,2,0.75);
+line(192,60,192,88,muted,2,0.75);
+line(136,88,116,104,muted,2,0.75);
+line(192,88,212,104,muted,2,0.75);
+line(116,104,112,121,muted,2,0.75);
+line(212,104,216,121,muted,2,0.75);
+line(112,121,112,230,muted,2,0.75);
+line(216,121,216,230,muted,2,0.75);
+arc(132,230,20,pi/2,pi,muted,2,0.75);
+arc(196,230,20,0,pi/2,muted,2,0.75);
+line(132,250,196,250,muted,2,0.75);
+box(132,34,64,25,blue,0.55,6);
+frame(132,34,64,25,blue,2,0.85,6);
+for(let i=0;i<7;i++){
+const cx=139+i*8;
+line(cx,39,cx,51,ink,1,0.30);
+}
+for(let i=0;i<5;i++){
+const cy=127+i*22;
+line(217,cy,i%2===0?235:229,cy,muted,1.5,0.65);
+}
+for(let i=0;i<12;i++){
+const col=i%3, row=floor(i/3), cx=133+col*30+4*sin(i*2+u*4), cy=136+row*27+3*cos(i*3+u*5);
+dot(cx,cy,2.8,blue,0.68);
+}
+for(let i=0;i<10;i++){
+const amount=clip(10*m-i), col=i%2, row=floor(i/2), ix=141+col*43+4*sin(i*2+u*6), iy=224-row*19+3*cos(i+u*5);
+dot(ix-5,iy,3.3,aqua,amount);
+dot(ix+5,iy+2,3.3,violet,amount);
+}
+dash(78,120,110,120,aqua,1,0.55);
+line(78,115,78,125,aqua,1.5,0.7);
+line(380,65,598,65,faint,1,0.6);
+line(380,152,598,152,faint,1,0.6);
+line(489,65,489,239,faint,1,0.55);
+line(598,65,598,239,faint,1,0.55);
+arrow(380,239,380,42,muted,1.6);
+arrow(380,239,611,239,muted,1.6);
+mark(369,40,"r",ink);
+mark(609,261,"m",ink);
+for(let i=0;i<36;i++){
+const a=i/36, b=(i+1)/36, ya=y0+spanY*(1-1/(1+0.036*a))/0.04, yb=y0+spanY*(1-1/(1+0.036*b))/0.04;
+line(x0+spanX*a,ya,x0+spanX*b,yb,blue,2,0.45);
+const c=a*m, d=b*m, yc=y0+spanY*(1-1/(1+0.036*c))/0.04, yd=y0+spanY*(1-1/(1+0.036*d))/0.04;
+line(x0+spanX*c,yc,x0+spanX*d,yd,aqua,3,0.95);
+}
+dash(x0,py,px,py,gold,1,0.7);
+dash(px,py,px,239,gold,1,0.7);
+ring(x0,y0,4,ink,1.4,0.8);
+ring(px,py,9,gold,1.5,0.5);
+dot(px,py,4.5,gold);
+meter("盐量",m,3,"mol/kg",blue);
+meter("因子比值",ratio,4,"",gold);

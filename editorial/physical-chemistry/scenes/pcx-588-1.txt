@@ -1,0 +1,35 @@
+升温后，哪两件事变了？
+升高气温
+示意中，上方两颗硬球在同样长的时间里靠近得更远，碰撞变勤，√T这一项从300到360开尔文约增一成。下方每格是RT，蓝格变宽，固定的E₀所占格数变少，负指数就更接近零，够格的机会也更大。
+===画面===
+const temp=300+60*t
+const speed=sqrt(temp/300)
+const chance=exp(-40000/(8.314*temp))
+const left=139+118*speed
+const right=501-118*speed
+const step=420*8.314*temp/40000
+frame(80,52,480,104,muted,2,1,22)
+dash(104,104,536,104,faint,1)
+ring(139,104,16,blue,2,0.28)
+ring(501,104,16,aqua,2,0.28)
+arrow(161,104,left-22,104,blue,3)
+arrow(479,104,right+22,104,aqua,3)
+dot(left,104,17,blue)
+dot(right,104,17,aqua)
+arc(left,104,12,3.55,4.85,ink,2,0.55)
+arc(right,104,12,3.55,4.85,ink,2,0.55)
+line(110,235,530,235,muted,2)
+for(let i=0;i<17;i++){
+const start=110+i*step
+const span=min(step,530-start)
+if(span>0){
+box(start,212,span,23,blue,0.19)
+line(start,212,start,239,blue,1)
+}
+}
+line(110,207,110+step,207,blue,2)
+line(530,196,530,245,gold,3)
+mark(110+step/2,181,"RT",blue)
+mark(530,171,"E₀",ink)
+meter("碰撞频率比",speed,3,"倍",blue)
+meter("够格概率",chance*1000000,2,"×10⁻⁶",gold)

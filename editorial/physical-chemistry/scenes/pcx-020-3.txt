@@ -1,0 +1,30 @@
+起伏更大，占比怎么更小？
+增加总颗数
+盘宽固定，每个滑块位置都用整盘表示该总颗数下的平均计数⟨X⟩，蓝片按同一刻度表示标准差σₓ。总颗数增至百倍时，平均计数也增至百倍，标准差只增至十倍，因此蓝片占盘宽的比例降为原来的十分之一。
+===画面===
+const p = 0.01
+const n = round(10000*pow(100,t))
+const mean = n*p
+const sd = sqrt(mean*(1-p))
+const ratio = sd/mean
+const w = 512
+const band = w*ratio
+const edge = 64+band
+box(53,111,534,98,muted,0.14,12)
+frame(53,111,534,98,muted,2,1,12)
+box(64,122,w,76,aqua,0.16)
+for(let i=0;i<9;i++){
+line(64+64*i,122,64+64*i,198,muted,1,0.35)
+}
+box(64,122,band,76,blue,0.8)
+frame(64,122,w,76,ink,1.5)
+line(edge,122,edge,198,blue,2)
+line(64+band/2,120,64+band/2,100,blue,1.5)
+line(64+band/2,100,107,77,blue,1.5)
+mark(127,64,"σₓ",blue)
+line(64,234,576,234,muted,1.5)
+line(64,224,64,240,muted,1.5)
+line(576,224,576,240,muted,1.5)
+mark(320,260,"⟨X⟩",ink)
+meter("标准差",sd,2,"颗",blue)
+meter("相对起伏",100*ratio,3,"%",blue)

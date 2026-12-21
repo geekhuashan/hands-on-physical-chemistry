@@ -1,0 +1,34 @@
+100库仑能换出多少氢？
+增加通电时间
+左边整圈对应一摩尔氢所需的2F库仑，金色窄扇形占的比例就是Q除以2F，右边把这个角放大100倍。1秒通了100库仑，对应约0.518毫摩尔氢。把两边都摊到每秒，就得到式里的反应速率。
+===画面===
+const dt=1+9*t
+const Q=100*dt
+const n=Q/(2*96485)
+const a=2*pi*n
+const b=100*a
+const start=-pi/2
+oval(162,153,96,96,blue,0.06)
+ring(162,153,96,muted,2)
+line(162,153,162,57,muted,1)
+arc(162,153,96,start,start+a,gold,4)
+line(162,153,162+96*sin(a),153-96*cos(a),gold,2)
+dot(162,153,3,ink)
+mark(114,265,"2F",ink)
+mark(209,43,"Q",ink)
+dash(181,58,352,66,muted,1,0.50)
+dash(181,88,350,130,muted,1,0.50)
+arrow(271,150,341,150,muted,2)
+oval(464,153,96,96,aqua,0.07)
+ring(464,153,96,aqua,2,0.65)
+for(let i=0;i<75;i++){
+const angle=b*i/74
+line(464,153,464+96*sin(angle),153-96*cos(angle),gold,1.1,0.75)
+}
+line(464,153,464,57,muted,1)
+arc(464,153,96,start,start+b,gold,4)
+line(464,153,464+96*sin(b),153-96*cos(b),gold,2)
+dot(464,153,3,ink)
+mark(495,266,"Δn",ink)
+meter("计时",dt,1,"s",gold)
+meter("耗氢",1000*n,3,"mmol",aqua)

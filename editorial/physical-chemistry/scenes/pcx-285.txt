@@ -1,0 +1,70 @@
+勺里的金属减到四分之一，液中平衡比是多少？
+四分之一A
+八分之一A
+换入原子|看勺碗里的蓝点逐渐换成紫点，整齐的格位全被占满，蓝点所占份额就是固相摩尔分数。|x_A^s=N_A/N
+折算活度|以全蓝的纯金属为参照，理想混合时活度等于蓝点份额，横向虚线随金点降向更低的比值。|a_A^s=x_A^s
+读出平衡|固定温度下把固相活度乘四，从金点向左读出液中产物与反应物的平衡活度比。|a_P/a_R=4a_A^s
+假设各帧都是同温下的单相理想样品，换色示意配方变化，四分之一的蓝色份额对应无量纲平衡比一。
+勺碗晶格
+液中平衡比
+调低蓝点份额
+===画面===
+const u=ease(t,0,0.96);
+const target=k==0?0.25:0.125;
+const fraction=lerp(1,target,u), ratio=4*fraction;
+const x0=385, y0=251, sx=207, sy=198;
+const px=x0+sx*fraction, py=y0-sy*fraction;
+box(20,18,274,264,faint,0.16,18);
+box(348,18,272,264,faint,0.16,18);
+box(41,137,232,124,blue,0.10,14);
+line(42,137,272,137,aqua,2,0.58);
+line(42,118,42,248,muted,2,0.8);
+line(272,118,272,248,muted,2,0.8);
+line(42,248,49,261,muted,2,0.8);
+line(272,248,265,261,muted,2,0.8);
+line(49,261,265,261,muted,2,0.8);
+for(let i=0;i<6;i++){
+const gradY=145+i*18;
+line(251,gradY,263,gradY,muted,1,0.56);
+}
+line(157,121,237,46,muted,27);
+line(157,119,237,44,blue,21,0.8);
+line(171,103,235,43,ink,3,0.65);
+dot(240,41,4,faint);
+oval(146,174,96,69,muted);
+oval(146,171,91,64,faint);
+oval(146,171,86,59,blue,0.16);
+for(let i=0;i<64;i++){
+const col=i-8*floor(i/8), row=floor(i/8);
+const cx=90+16*col, cy=129+12*row;
+const shuffled=37*i+11;
+const rank=shuffled-64*floor(shuffled/64);
+const blueShare=clip(64*fraction-rank);
+dot(cx,cy,4.5,violet,1-blueShare);
+dot(cx,cy,4.5,blue,blueShare);
+dot(cx-1,cy-1,1,ink,0.48);
+}
+line(43,239,85,239,aqua,1,0.43);
+line(212,239,271,239,aqua,1,0.43);
+for(let i=1;i<5;i++){
+const gx=x0+sx*i/4, gy=y0-sy*i/4;
+line(x0,gy,x0+sx,gy,faint,1,0.75);
+line(gx,y0,gx,y0-sy,faint,1,0.75);
+}
+arrow(x0,y0,x0,39,muted,2);
+arrow(x0,y0,608,y0,muted,2);
+mark(365,44,"P/R",ink);
+mark(600,268,"a",ink);
+line(x0,y0,x0+sx,y0-sy,blue,2,0.64);
+line(x0+sx,y0-sy,px,py,aqua,3,0.9);
+ring(x0+sx,y0-sy,5,ink,1.5,0.85);
+ring(x0+sx/4,y0-sy/4,4,muted,1.5,0.85);
+ring(x0+sx/8,y0-sy/8,4,muted,1.5,0.85);
+dash(x0,py,px,py,gold,1.5,0.78);
+dash(px,py,px,y0,gold,1.5,0.78);
+dot(x0,py,3,gold);
+dot(px,y0,3,gold);
+dot(px,py,8,gold,0.25);
+dot(px,py,4.5,gold);
+meter("固相活度",fraction,3,"",blue);
+meter("平衡比",ratio,2,"",gold);

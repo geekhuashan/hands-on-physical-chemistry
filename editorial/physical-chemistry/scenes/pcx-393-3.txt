@@ -1,0 +1,34 @@
+总电荷前为什么有负号？
+增大中心电荷
+示意里把中心电荷Qᵢ连续调大。蓝箭头指向球外，红箭头指向球内，分别表示两笔电荷对整张球面净通量的贡献。Qᵢ从+e增到+2e时，两边箭头等长地增长，通量仍抵消，所以离子氛总电荷变成−2e。
+===画面===
+const charge = 1+t
+const cx = 319
+const cy = 150
+const radius = 89
+const length = 27*charge
+dot(cx,cy,radius,blue,0.055)
+for(let i=0;i<12;i++){
+const band = 21+5*i
+ring(cx,cy,band,aqua,5,0.095*charge*exp(-i/8))
+}
+oval(cx,cy,radius,radius*0.29,blue,0.09)
+ring(cx,cy,radius,muted,1.5)
+dot(cx,cy,12*sqrt(charge),blue)
+line(cx-5,cy,cx+5,cy,ink,1.8)
+line(cx,cy-5,cx,cy+5,ink,1.8)
+mark(cx,cy-33,"Qᵢ",ink)
+for(let i=0;i<3;i++){
+const dy = (i-1)*38
+const dx = sqrt(radius*radius-dy*dy)
+const ux = dx/radius
+const uy = dy/radius
+const inner = radius-length/2
+const outer = radius+length/2
+arrow(cx-inner*ux,cy+inner*uy,cx-outer*ux,cy+outer*uy,blue,2.6)
+arrow(cx+outer*ux,cy+outer*uy,cx+inner*ux,cy+inner*uy,red,2.6)
+}
+mark(179,cy,"+",blue)
+mark(459,cy,"−",red)
+meter("中心电荷",charge,2,"e",blue)
+meter("离子氛总电荷",-charge,2,"e",red)

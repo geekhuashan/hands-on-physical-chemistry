@@ -1,0 +1,32 @@
+油边往外挪，哪三处变了？
+推开油边
+把窄环沿边展开看，金色括线圈出新增面积 dA。蓝色油气面和青色油水面各添这么大一块，红虚线标出被盖住的原水气面，所以它要减掉。用文中的假设张力，多盖 1 平方厘米时，dG 为 −1.3 微焦耳。
+===画面===
+const area=0.2+0.8*t
+const start=225
+const edge=start+285*area
+box(58,163,524,72,aqua,0.13,8)
+box(58,133,edge-58,30,gold,0.19,4)
+line(58,133,start,133,blue,3,0.5)
+line(58,163,start,163,aqua,3,0.5)
+line(edge,163,582,163,muted,2)
+line(start,133,edge,133,blue,4)
+line(start,163,edge,163,aqua,4)
+line(edge,133,edge,163,gold,3)
+dash(start,124,start,204,muted,1,0.55)
+dash(edge,169,edge,204,muted,1,0.55)
+dash(start,181,edge,181,red,2)
+line(start,203,edge,203,gold,2)
+line(start,197,start,209,gold,2)
+line(edge,197,edge,209,gold,2)
+line(76,224,546,224,aqua,1,0.19)
+line(102,215,183,215,aqua,1,0.22)
+mark((start+edge)/2,229,"dA",ink)
+mark((start+edge)/2,110,"γoa",blue)
+mark(139,177,"γow",aqua)
+line(167,176,194,164,aqua,1)
+mark((start+edge)/2,263,"γwa",red)
+line((start+edge)/2+33,251,edge+13,181,red,1,0.55)
+line(edge+13,181,edge+3,181,red,1,0.55)
+meter("新增面积",area,2,"cm²",gold)
+meter("自由能变化",-1.3*area,2,"μJ",blue)

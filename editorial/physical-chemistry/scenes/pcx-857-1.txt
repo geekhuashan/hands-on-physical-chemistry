@@ -1,0 +1,31 @@
+减去两个平方后还剩什么？
+转动自旋箭头
+蓝箭头是L，紫箭头是S，金箭头把两者首尾相接成J。紫箭头向后转，灰色投影缩短再反向，L·S也随之变负。展开J²时，这份投影贡献出现两次，所以最后除以二。这是连续箭头示意，不代表原子的允许态。
+===画面===
+const a=0.7+1.7*t;
+const u=sqrt(2);
+const v=sqrt(0.75);
+const d=u*v*cos(a);
+const q=u*u+v*v+2*d;
+const ox=175;
+const oy=220;
+const lx=ox+110*u;
+const sx=110*v*cos(a);
+const sy=-110*v*sin(a);
+dash(ox,oy,lx+115,oy,faint,1);
+dash(lx+sx,oy+sy,lx+sx,oy,muted,2);
+line(lx,oy+14,lx+sx,oy+14,muted,5);
+line(lx,oy+8,lx,oy+20,muted,2);
+line(lx+sx,oy+8,lx+sx,oy+20,muted,2);
+arrow(ox,oy,lx,oy,blue,5);
+arrow(lx,oy,lx+sx,oy+sy,violet,5);
+arrow(ox,oy,lx+sx,oy+sy,gold,4);
+arc(lx,oy,35,-a,0,violet,2);
+dot(ox,oy,4,ink);
+dot(lx,oy,4,blue);
+dot(lx+sx,oy+sy,4,gold);
+mark(245,255,"L",blue);
+mark(lx+sx/2+28,oy+sy/2,"S",violet);
+mark((ox+lx+sx)/2-22,(oy+oy+sy)/2-22,"J",gold);
+meter("点积",d,2,"ħ²",violet);
+meter("总量平方",q,2,"ħ²",gold);

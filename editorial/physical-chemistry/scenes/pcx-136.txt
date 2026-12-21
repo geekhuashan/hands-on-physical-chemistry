@@ -1,0 +1,72 @@
+每轮减半，差一开尔文要多冷几轮？
+目标35 K
+目标34 K
+冷却样品|左侧冷室包住样品，金色温柱随每轮冷却下降，虚线保留起始高度供比较。|T_0=280\,\mathrm K
+剩余减半|沿右侧蓝线看金点右移，每跨过一个整数步，温度就只剩前一整步的一半。|T_n=T_0(1/2)^n
+跨过目标|青色横线标出目标，整轮结束时金点碰线或落到线下才停，目标略降就可能需要多做完整一轮。|n_{\min}=\lceil\ln(T_*/T_0)/\ln(1/2)\rceil
+假设从280 K起每轮减半，轮内曲线仅作平滑示意，35 K需三轮，34 K需四轮，有限轮后温度仍大于零。
+理想冷室
+温度与轮数
+逐轮抽走热量
+===画面===
+const goal=k===0?35:34, last=k===0?3:4;
+const u=ease(t,0,0.9), s=last*u, temp=280*pow(0.5,s);
+const level=245-190*temp/280, px=380+55*s, py=250-210*temp/280;
+box(22,20,270,260,faint,0.25,18);
+frame(30,28,254,244,muted,2,1,14);
+frame(40,38,234,224,blue,2,0.5,10);
+box(51,49,154,201,faint,0.45,8);
+line(54,225,204,225,muted,3);
+box(76,164,96,58,blue,0.2+0.4*temp/280,5);
+frame(76,164,96,58,blue,2);
+line(76,164,94,150,blue,2);
+line(94,150,188,150,blue,2);
+line(172,164,188,150,blue,2);
+line(188,150,188,208,blue,2);
+line(172,222,188,208,blue,2);
+for(let i=0;i<12;i++){
+const gx=91+23*(i%4), gy=177+16*floor(i/4);
+dot(gx,gy,3,aqua,0.8);
+}
+frame(224,46,20,202,ink,2,0.85,9);
+dot(234,249,12,muted,0.4);
+dot(234,249,8,gold);
+box(229,level,10,249-level,gold,0.95,4);
+dash(215,55,254,55,ink,1,0.5);
+for(let i=0;i<5;i++){
+const yy=245-47.5*i;
+line(246,yy,254,yy,muted,1);
+}
+for(let i=0;i<4;i++){
+const cy=70+22*i;
+arc(123,cy,47,pi,2*pi,aqua,2,0.4);
+}
+const flow=sin(pi*(s-floor(s))), lift=8+14*flow;
+arrow(101,140,101,140-lift,aqua,2,0.65);
+arrow(145,140,145,140-lift,aqua,2,0.65);
+dash(57,236,199,236,muted,1,0.5);
+line(380,250,608,250,muted,2);
+line(380,250,380,32,muted,2);
+mark(610,269,"n",ink);
+mark(361,33,"T",ink);
+for(let i=0;i<5;i++){
+const xx=380+55*i;
+line(xx,250,xx,255,muted,1);
+dash(xx,43,xx,248,faint,1,0.5);
+dot(xx,250-210*pow(0.5,i),3,blue,0.7);
+}
+const targetY=250-210*goal/280;
+dash(382,targetY,605,targetY,aqua,2,0.85);
+ring(380+55*last,250-210*pow(0.5,last),7,aqua,2,0.8);
+for(let i=0;i<80;i++){
+const a=4*i/80, b=4*(i+1)/80;
+line(380+55*a,250-210*pow(0.5,a),380+55*b,250-210*pow(0.5,b),blue,2,0.45);
+const c=min(a,s), d=min(b,s);
+line(380+55*c,250-210*pow(0.5,c),380+55*d,250-210*pow(0.5,d),gold,3,0.95);
+}
+dash(px,py,px,250,gold,1,0.65);
+dash(380,py,px,py,gold,1,0.55);
+ring(380,40,6,ink,2,0.6);
+dot(px,py,5,gold);
+meter("温度",temp,2,"K",gold);
+meter("完成轮数",floor(s),0,"轮",aqua);

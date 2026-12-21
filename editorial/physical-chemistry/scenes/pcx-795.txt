@@ -1,0 +1,77 @@
+冻住的晶粒，磁矩还会掉头吗？
+能隙 1 neV
+能隙 2 neV
+固定晶粒|门上的磁贴压着纸角，放大圈里的晶粒也固定着，亮箭头标出制备时朝上的磁矩。|P_{\downarrow}(0)=0
+相位分开|看下方两根等长指针反向转动，各自累计转过的角度随等待时间增大，取其正弦的平方得到朝下概率。|\theta=\Delta\tau/(2\hbar)
+读出峰值|沿金点向下读等待时间，曲线第一次到顶时朝下概率为一，能隙加倍便只需一半时间。|\tau_{\max}=\pi\hbar/\Delta
+假设晶粒只有两种取向且零偏置，等待期间保持相干，等约1.03微秒时，主算例约半数读数朝下，能隙加倍时几乎全朝下。
+磁贴与晶粒
+朝下概率
+延长等待
+===画面===
+const gap=1+k, hbar=0.6582, end=pi*hbar, u=ease(t,0,0.94), tau=end*u, theta=gap*tau/(2*hbar), p=pow(sin(theta),2);
+const gx=219, gy=112, sx=377, sy=240, span=226, rise=172, px=sx+span*u, py=sy-rise*p;
+frame(23,34,102,219,muted,1,0.65,12);
+box(24,35,100,217,muted,0.14,11);
+line(34,48,34,236,muted,2,0.45);
+box(45,82,61,107,ink,0.82,3);
+line(54,122,94,122,muted,2,0.7);
+line(54,135,90,135,muted,2,0.6);
+line(54,148,94,148,muted,2,0.6);
+line(54,161,79,161,muted,2,0.6);
+box(39,68,73,37,blue,1,10);
+line(48,77,102,77,aqua,2,0.85);
+line(48,97,102,97,ink,1,0.42);
+ring(95,86,6,gold,2);
+line(100,81,169,57,muted,1,0.75);
+line(100,91,169,167,muted,1,0.75);
+dot(gx,gy,67,blue,0.1);
+ring(gx,gy,67,blue,1,0.8);
+frame(176,68,86,88,aqua,1,0.6,15);
+for(let i=0;i<12;i++){
+const ax=184+17*(i%5), ay=82+28*floor(i/5)+(i%2)*7;
+dot(ax,ay,3,aqua,0.28);
+}
+dash(gx,74,gx,150,muted,1,0.5);
+arrow(gx-10,137,gx-10,84,aqua,4,0.18+0.82*(1-p));
+arrow(gx+10,84,gx+10,137,gold,4,0.18+0.82*p);
+line(219,181,219,196,muted,1,0.65);
+line(173,196,257,196,muted,1,0.65);
+line(173,196,173,206,muted,1,0.65);
+line(257,196,257,206,muted,1,0.65);
+ring(173,239,31,faint,1,0.9);
+ring(257,239,31,faint,1,0.9);
+dash(143,239,203,239,muted,1,0.55);
+dash(227,239,287,239,muted,1,0.55);
+arc(173,239,20,0,theta,violet,1.5,0.85);
+arc(257,239,20,-theta,0,aqua,1.5,0.85);
+arrow(173,239,173+27*cos(theta),239+27*sin(theta),violet,3);
+arrow(257,239,257+27*cos(theta),239-27*sin(theta),aqua,3);
+dot(173,239,2.5,ink);
+dot(257,239,2.5,ink);
+for(let i=0;i<3;i++){
+const yy=sy-i*rise/2;
+line(sx,yy,sx+span,yy,faint,1,0.75);
+}
+dash(sx+span/2,sy,sx+span/2,sy-rise,muted,1,0.5);
+arrow(sx,sy,616,sy,muted,1.6);
+arrow(sx,sy,sx,44,muted,1.6);
+mark(355,49,"P↓",ink);
+mark(609,262,"τ",ink);
+for(let i=0;i<80;i++){
+const a=i/80, b=(i+1)/80, c=max(a,min(b,u)), ya=sy-rise*pow(sin(gap*pi*a/2),2), yb=sy-rise*pow(sin(gap*pi*b/2),2);
+line(sx+span*a,ya,sx+span*b,yb,blue,2,0.55);
+if(u>a){
+line(sx+span*a,ya,sx+span*c,sy-rise*pow(sin(gap*pi*c/2),2),aqua,2.8);
+}
+}
+const peak=sx+span/gap;
+dash(peak,sy-rise,peak,sy,blue,1,0.65);
+ring(peak,sy-rise,4,blue,1.5);
+dash(px,py,px,sy,gold,1,0.7);
+dash(sx,py,px,py,gold,1,0.7);
+dot(sx,sy,3,aqua);
+ring(px,py,9,gold,1,0.48);
+dot(px,py,5,gold);
+meter("等待时间",tau,2,"μs",blue);
+meter("朝下概率",abs(100*p)<1e-10?0:100*p,1,"%",gold);

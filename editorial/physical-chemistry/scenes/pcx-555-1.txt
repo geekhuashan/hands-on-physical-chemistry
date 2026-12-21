@@ -1,0 +1,35 @@
+一小段的平均速度怎么看？
+缩短取样时段
+金点卡在第5分钟。蓝色竖边Δc_B是这段时间里B新添的浓度，灰色横边Δt是用时。把5分钟缩到0.25分钟，两边相除得到的平均斜率越来越接近金色切线的斜率，也就是金点这一刻的dc_B/dt。
+===画面===
+const h=lerp(5,0.25,t)
+const c=75*(1-exp(-1))
+const d=75*exp(-1)*(1-exp(-0.20*h))
+const x0=300
+const y0=245-3*c
+const x1=x0+52*h
+const y1=y0-3*d
+arrow(40,245,608,245,muted,2)
+arrow(40,245,40,30,muted,2)
+dash(x0,y0,x0,245,faint,2)
+dash(40,y0,x0,y0,faint,2)
+for(let i=0;i<50;i++){
+const a=i/5
+const b=(i+1)/5
+line(40+52*a,245-225*(1-exp(-0.20*a)),40+52*b,245-225*(1-exp(-0.20*b)),aqua,3)
+}
+line(170,y0+3*0.15*100*exp(-1)*2.5,560,y0-3*0.15*100*exp(-1)*5,gold,2)
+dash(x0,y0,x1,y0,muted,2)
+line(x1,y0,x1,y1,blue,3)
+line(x0,y0,x1,y1,ink,2)
+line(x0,y0+19,x1,y0+19,muted,2)
+line(x0,y0+14,x0,y0+24,muted,2)
+line(x1,y0+14,x1,y0+24,muted,2)
+dot(x0,y0,4,gold)
+ring(x1,y1,4,blue,2)
+mark(69,36,"c_B",ink)
+mark(606,270,"t",ink)
+mark((x0+x1)/2,y0+45,"Δt",muted)
+mark(x1+37,(y0+y1)/2+16,"Δc_B",blue)
+meter("取样时长",h,2,"min",muted)
+meter("平均斜率",d/h,2,"mmol/(L·min)",blue)

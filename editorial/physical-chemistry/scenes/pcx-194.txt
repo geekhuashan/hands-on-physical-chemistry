@@ -1,0 +1,75 @@
+移开隔板后，十槽能摆出几种图案？
+五红五蓝
+一红九蓝
+抽板拨珠|先看托盘两侧按颜色分开的珠子，隔板抽出后，两色珠子交错滑入对方原来的槽位。|W_0=1
+去掉重数|给珠子编号可数出十的阶乘种排法，再除去两色各自互换造成的重复，右图扫过累计图案数。|W=\frac{10!}{N_A!\,N_B!}
+读取熵增|沿金色引导线向上找到曲线上的点，读出图案数的自然对数，再乘玻尔兹曼常数得到熵增。|\Delta S=k_{\mathrm B}\ln W
+十槽每槽一珠且同色不区分，五红五蓝的右侧计数到二百五十二，左侧读数是以槽位为单位的红珠平均位置，滑动路径为示意。
+十槽珠盘
+排法与对数
+拨动珠子
+===画面===
+const reds=k===0?5:1, total=k===0?252:10, move=3*ease(t,0.12,0.96);
+const a=ease(move,0,1), b=ease(move,1,2), c=ease(move,2,3), lift=ease(t,0,0.22);
+const count=1+floor((total-1)*ease(t,0.28,0.97)+0.000000001), entropy=log(count);
+const gx=380, gy=242, ww=218, hh=184, cap=log(252);
+const px=gx+ww*(count-1)/(total-1), py=gy-hh*entropy/cap;
+box(24,86,266,132,muted,0.25,19);
+box(24,80,266,130,muted,0.52,19);
+box(30,88,254,112,faint,0.94,14);
+box(34,95,246,98,muted,0.16,11);
+frame(24,80,266,130,muted,1.5,19);
+line(40,91,274,91,ink,1,0.32);
+line(40,196,274,196,ink,1,0.25);
+const fence=49+24*reds-12;
+dash(fence,104,fence,184,muted,1.2,0.6);
+for(let i=0;i<10;i++){
+const slot=49+24*i;
+oval(slot,149,11,14,faint);
+ring(slot,147,10.4,muted,1,0.85);
+arc(slot,147,9.9,0.15,2.95,ink,0.8,0.35);
+line(slot,177,slot,182,muted,1);
+dot(slot,147,6,i<reds?red:blue,0.24);
+}
+box(fence-3,105-79*lift,6,80,muted,1-0.26*lift,3);
+line(fence-1,110-79*lift,fence-1,179-79*lift,ink,1,0.5);
+for(let i=0;i<10;i++){
+const j=k===0?(i===4?1:i===5?-1:i===2?5:i===7?-5:i===0?9:i===9?-9:0):(i===0?3:i===3?-3:i===6?-3:i===9?-3:0);
+const f=k===0?(i===4||i===5?a:i===2||i===7?b:c):(i===3?a:i===6?b:c);
+const pos=k===1&&i===0?3*(a+b+c):i+j*f;
+const wave=k===1&&i===0?sin(pi*a)+sin(pi*b)+sin(pi*c):abs(sign(j))*sin(pi*f);
+const x=49+24*pos, y=147+(i<reds?-1:1)*39*wave;
+oval(x,y+4,9.4,8.7,faint,0.84);
+dot(x,y,8.9,i<reds?red:blue);
+arc(x,y,8.1,0.2,2.1,faint,1.35,0.55);
+oval(x-2.7,y-3.4,2.8,1.7,ink,0.56);
+}
+if(move>0&&move<3){
+arrow(119,230,194,230,gold,1.6,0.72);
+}
+for(let i=0;i<5;i++){
+line(gx,gy-hh*i/4,gx+ww,gy-hh*i/4,faint,1,0.63);
+line(gx+ww*i/4,gy,gx+ww*i/4,gy-hh,faint,1,0.46);
+}
+arrow(gx,gy,605,gy,muted,1.5);
+arrow(gx,gy,gx,49,muted,1.5);
+mark(602,263,"W",muted);
+mark(377,34,"lnW",muted);
+for(let i=0;i<96;i++){
+const q=i/96, r=(i+1)/96, s=min(r,(count-1)/(total-1));
+const ya=gy-hh*log(1+(total-1)*q)/cap;
+line(gx+ww*q,ya,gx+ww*r,gy-hh*log(1+(total-1)*r)/cap,aqua,1.6,0.28);
+if(s>q){
+line(gx+ww*q,ya,gx+ww*s,gy-hh*log(1+(total-1)*s)/cap,aqua,2.5,0.95);
+}
+}
+if(count>1){
+dash(px,gy,px,py,gold,1,0.68);
+dash(gx,py,px,py,gold,1,0.68);
+}
+ring(gx,gy,3.2,muted,1.2);
+ring(gx+ww,gy-hh*log(total)/cap,4.4,aqua,1.2);
+ring(px,py,7,gold,1.1,0.62);
+dot(px,py,3.6,gold);
+meter("红珠均位",k===0?3+(a+5*b+9*c)/5:1+3*(a+b+c),1,"槽",red);
+meter("累计图案",count,0,"种",aqua);

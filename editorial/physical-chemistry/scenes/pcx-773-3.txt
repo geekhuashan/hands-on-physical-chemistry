@@ -1,0 +1,34 @@
+尾巴减半为何均值翻倍？
+减少端基
+蓝弧示意一条平均链，假设同样粗细下弧长随Mₙ成比例。秤上始终是1.00克，每条链仍有两个红尾。nₑ从0.100降到0.0500毫摩，链量也减半，同一份质量摊给一半的链，Mₙ就从20.0升到40.0千克每摩尔。
+===画面===
+const endsMmol=0.100-0.0500*t
+const endsMol=endsMmol/1000
+const average=2*1.00/endsMol
+const sweep=2.65*average/20000
+const start=2.06
+const finish=start+sweep
+const cx=320
+const cy=132
+const radius=87
+const firstX=cx+radius*cos(start)
+const firstY=cy+radius*sin(start)
+const lastX=cx+radius*cos(finish)
+const lastY=cy+radius*sin(finish)
+line(110,231,530,231,ink,4)
+line(110,231,129,247,muted,2)
+line(530,231,511,247,muted,2)
+line(129,247,511,247,muted,2)
+frame(279,247,82,28,muted,2,1,7)
+line(302,260,338,260,gold,3)
+mark(388,261,"m",gold)
+arc(cx,cy,radius+4,start,finish,ink,2,0.65)
+arc(cx,cy,radius,start,finish,blue,8)
+arc(cx,cy,radius-2,start,finish,aqua,2)
+dot(firstX,firstY,6,red)
+dot(lastX,lastY,6,red)
+dash(188,195,firstX-11,firstY,muted,1)
+mark(166,194,"nₑ",red)
+mark(320,132,"Mₙ",blue)
+meter("端基量",endsMmol,endsMmol>=0.09995?3:4,"mmol",red)
+meter("数均摩尔质量",average/1000,1,"kg/mol",blue)

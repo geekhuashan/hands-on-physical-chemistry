@@ -1,0 +1,34 @@
+薄层切细，为什么比值不变？
+切细空气层
+蓝箭头表示各高度空气的平均速度，越靠上越长。金色括号标出层厚Δy，从0.5毫米缩到0.1毫米，两端的速度差Δu也同比缩小。两者相除始终是U/L，所以切细不改变速度梯度。
+===画面===
+const h=lerp(0.5,0.1,t);
+const du=0.1*h;
+const yb=215;
+const yt=yb-170*h;
+line(75,60,555,60,ink,6);
+line(75,230,555,230,ink,6);
+arrow(355,39,515,39,blue,4);
+arrow(255,39,165,39,red,4);
+mark(540,39,"U",blue);
+mark(140,39,"F",red);
+line(95,60,95,230,muted,1);
+line(88,60,102,60,muted,2);
+line(88,230,102,230,muted,2);
+mark(66,145,"L",ink);
+for(let i=0;i<7;i++){
+const y=80+22*i;
+const u=(230-y)/170;
+arrow(145,y,145+160*u,y,blue,2);
+}
+dash(325,yb,530,yb,faint,1);
+dash(325,yt,530,yt,faint,1);
+line(515,yt,515,yb,gold,4);
+line(507,yt,523,yt,gold,3);
+line(507,yb,523,yb,gold,3);
+arrow(335,yb,335+160*(230-yb)/170,yb,aqua,3);
+arrow(335,yt,335+160*(230-yt)/170,yt,gold,3);
+mark(435,yt-20,"Δu",gold);
+mark(560,(yt+yb)/2,"Δy",gold);
+meter("薄层厚度",h,2,"毫米",gold);
+meter("速度差",du,3,"米每秒",blue);

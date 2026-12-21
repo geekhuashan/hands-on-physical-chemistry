@@ -1,0 +1,30 @@
+寿命比里的 1 从哪来？
+增加膜内氧
+蓝色虚线的高度 1 来自无氧时已有的两条退激路，它们的总速率乘 τ₀ 正好是 1。金点随 c_Q 右移，青绿色竖段就是新增的 k_qτ₀c_Q。膜氧到 100 微摩尔每升时，这一段高 0.6，寿命比就升到 1.6。
+===画面===
+const c=100*t
+const extra=0.006*c
+const ratio=1+extra
+const x=123+408*t
+const y=226-112*ratio
+const base=226-112
+line(123,226,566,226,muted,2)
+arrow(123,226,123,33,muted,2)
+arrow(550,226,573,226,muted,2)
+dash(123,base,550,base,blue,2)
+dash(327,226,327,80.4,faint,2)
+dash(531,226,531,46.8,faint,2)
+line(123,base,531,46.8,ink,2,0.37)
+box(x-9,base,18,112,blue,0.22)
+line(x,base,x,226,blue,3)
+line(x,base,x,y,aqua,6)
+line(123,226,123,233,muted,2)
+line(327,226,327,233,muted,2)
+line(531,226,531,233,muted,2)
+dot(x,y,7,gold)
+mark(75,57,"τ₀/τ",ink)
+mark(99,114,"1",blue)
+mark(100,226,"0",muted)
+mark(579,255,"c_Q",ink)
+meter("新增项",extra,2,"",aqua)
+meter("寿命之比",ratio,2,"",gold)

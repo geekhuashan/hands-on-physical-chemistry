@@ -1,0 +1,34 @@
+面积怎么变成剩余比例？
+推进后半小时
+每个圆盘的面积示意剩余比例，外圈都代表起始的100，甲先冷后热，乙始终二十度。沿箭头看，前半小时甲剩得更多。后半小时走满时，甲累计0.30，乙累计0.18，exp把它们变成约74%和84%，所以甲的末圆更小。
+===画面===
+const minutes=30*t;
+const aMid=exp(-0.001*30);
+const bMid=exp(-0.003*30);
+const aEnd=exp(-0.001*30-0.009*minutes);
+const bEnd=exp(-0.003*30-0.003*minutes);
+const r=43;
+dash(111,101,529,101,faint,1);
+dash(111,223,529,223,faint,1);
+for(let i=0;i<3;i++){
+const x=111+209*i;
+ring(x,101,r,muted,1);
+ring(x,223,r,muted,1);
+}
+dot(111,101,r,blue,0.28);
+dot(111,223,r,blue,0.28);
+dot(320,101,r*sqrt(aMid),aqua,0.6);
+dot(320,223,r*sqrt(bMid),blue,0.5);
+dot(529,101,r*sqrt(aEnd),gold,0.75);
+dot(529,223,r*sqrt(bEnd),blue,0.6);
+arrow(167,101,264,101,aqua,3);
+arrow(167,223,264,223,blue,3);
+arrow(376,101,473,101,gold,3);
+arrow(376,223,473,223,blue,3);
+mark(53,101,"甲",ink);
+mark(53,223,"乙",ink);
+mark(111,30,"0",muted);
+mark(320,30,"30",muted);
+mark(529,30,"t_f",muted);
+meter("甲剩余",100*aEnd,1,"%",gold);
+meter("乙剩余",100*bEnd,1,"%",blue);

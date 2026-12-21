@@ -1,0 +1,34 @@
+气柱减半，理想压力怎么变？
+压缩气柱
+示意取一摩尔气体，保持300开尔文。金色活塞把蓝色气柱压到一半，图中的粒子数照旧，ρ便加倍，RTρ也从约3.12巴升到6.24巴。用同一位置的模型压力P除以这把理想尺，就得到Z。
+===画面===
+const v=8-4*t
+const rho=1/v
+const ideal=0.08314*300*rho
+const pressure=ideal/(1-0.040*rho)-0.99768*rho*rho
+const piston=95+55*v
+box(95,91,piston-95,118,blue,0.13)
+frame(75,86,485,128,muted,2,0.85,8)
+box(75,88,20,124,ink,0.82,4)
+line(95,78,95,222,muted,2)
+for(let i=0;i<9;i++){
+const tick=95+55*i
+line(tick,215,tick,225,muted,1)
+}
+dash(535,65,535,233,muted,1,0.55)
+for(let i=0;i<24;i++){
+const column=i-6*floor(i/6)
+const row=floor(i/6)
+const u=(column+0.58+0.16*sin(i*7+4*t))/6
+const y=108+27*row+5*cos(i*4+5*t)
+dot(95+(piston-95)*u,y,3.5,blue,0.85)
+}
+line(piston,150,583,150,ink,7)
+box(piston-6,88,12,124,gold,1,3)
+box(579,134,16,32,ink,0.9,4)
+line(95,249,piston,249,blue,2)
+line(95,243,95,255,blue,2)
+line(piston,243,piston,255,blue,2)
+mark((95+piston)/2,274,"V",blue)
+meter("理想压力",ideal,3,"巴",blue)
+meter("模型压力",pressure,3,"巴",gold)

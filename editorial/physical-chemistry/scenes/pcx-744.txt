@@ -1,0 +1,78 @@
+撒点盐，粉底颜料更容易抱团吗？
+原样 0.100/nm
+加盐 0.190/nm
+颜料相遇|瓶中两颗颜料沿连心线靠近，金线两端贴着颗粒表面，标出逐渐变窄的水隙。|U(h)=Be^{-\kappa_Dh}-\frac{A_Ha}{12h}
+找势垒顶|两颗颜料继续靠近，右图金点从右向左爬升，短切线转到水平时，两项斜率恰好抵消。|-\kappa_DBe^{-\kappa_Dh_*}+\frac{A_Ha}{12h_*^2}=0
+估算聚集|金点越过峰顶后下滑，虚线保留峰高，把它代入指数式，峰越低，估算的聚集速率比越大。|\frac{k_{\rm agg}}{k_{\rm fast}}\sim e^{-U(h_*)/(k_BT)}
+假设水中颜料半径为100纳米、温度为298开尔文，瓶内放大示意水隙，加盐算例的速率比约为0.053。
+瓶中两颗颜料
+相互作用能
+推近两颗颜料
+===画面===
+const screening=k===0?0.100:0.190, amplitude=20*exp(0.5), nearGap=2.4, farGap=18, axisGap=20;
+const guess=4.22, residual=50/(guess*guess)-screening*amplitude*exp(-screening*guess), curvature=screening*screening*amplitude*exp(-screening*guess)-100/pow(guess,3);
+const peakGap=k===0?5:guess-residual/curvature, peakEnergy=amplitude*exp(-screening*peakGap)-50/peakGap;
+const approach=clip(t*1.5), descent=clip(t*3-2), gap=t<2/3?lerp(farGap,peakGap,1-pow(1-approach,1.25)):lerp(peakGap,nearGap,pow(ease(descent,0,0.83),0.8));
+const repulsion=amplitude*exp(-screening*gap), energy=repulsion-50/gap, slope=50/(gap*gap)-screening*repulsion;
+const radius=43, spacing=gap*4, centerY=153, leftCenter=157-radius-spacing/2, rightCenter=157+radius+spacing/2, cloud=1.7/screening;
+const plotLeft=385, plotRight=596, zeroY=237, energyScale=15.8, gapScale=(plotRight-plotLeft)/(axisGap-nearGap);
+const pointX=plotLeft+(gap-nearGap)*gapScale, pointY=zeroY-energy*energyScale, peakX=plotLeft+(peakGap-nearGap)*gapScale, peakY=zeroY-peakEnergy*energyScale;
+box(0,0,640,300,faint);
+box(30,67,254,173,faint,0.25,23);
+box(34,102,246,134,blue,0.14,17);
+frame(30,67,254,173,muted,2,23);
+box(111,48,92,24,muted,0.32,5);
+frame(111,48,92,24,muted,2,5);
+box(105,26,104,29,blue,0.25,5);
+frame(105,26,104,29,muted,2,5);
+for(let i=0;i<9;i++){
+const ridge=116+i*10;
+line(ridge,32,ridge,48,muted,1,0.65);
+}
+line(44,102,270,102,aqua,1,0.38);
+dash(47,153,267,153,muted,1,0.48);
+ring(78,153,radius,muted,1,0.34);
+ring(236,153,radius,muted,1,0.34);
+for(let i=0;i<2;i++){
+const center=i===0?leftCenter:rightCenter;
+dot(center,centerY,radius+cloud,aqua,0.10);
+ring(center,centerY,radius+cloud,aqua,1,0.48);
+ring(center,centerY,radius+cloud*0.58,aqua,1,0.34);
+for(let j=0;j<12;j++){
+const theta=(j+0.35)*pi/6, shell=radius+cloud*(0.42+0.44*(j-2*floor(j/2)));
+dot(center+shell*cos(theta),centerY+shell*sin(theta),1.65,aqua,0.88);
+}
+dot(center,centerY,radius,blue);
+dot(center-4,centerY-5,radius-7,violet,0.76);
+oval(center-13,centerY-15,13,8,ink,0.19);
+ring(center,centerY,radius,ink,1,0.64);
+}
+line(157-spacing/2,centerY,157+spacing/2,centerY,gold,2);
+dot(157-spacing/2,centerY,2.5,gold);
+dot(157+spacing/2,centerY,2.5,gold);
+arrow(84,260,120,260,aqua,2,0.75);
+arrow(230,260,194,260,aqua,2,0.75);
+for(let i=0;i<4;i++){
+const gridY=zeroY-i*3*energyScale;
+line(370,gridY,607,gridY,faint,1,0.48);
+}
+arrow(370,249,370,44,muted,1.5);
+arrow(370,zeroY,608,zeroY,muted,1.5);
+mark(356,37,"U",ink);
+mark(611,258,"h",ink);
+for(let i=0;i<80;i++){
+const h0=lerp(nearGap,axisGap,i/80), h1=lerp(nearGap,axisGap,(i+1)/80);
+const y0=zeroY-energyScale*(amplitude*exp(-screening*h0)-50/h0), y1=zeroY-energyScale*(amplitude*exp(-screening*h1)-50/h1);
+line(plotLeft+(h0-nearGap)*gapScale,y0,plotLeft+(h1-nearGap)*gapScale,y1,h0>=gap&&h0<=farGap?aqua:blue,2.5);
+}
+const startY=zeroY-energyScale*(amplitude*exp(-screening*farGap)-50/farGap), reveal=ease(t,0.54,2/3);
+ring(plotLeft+(farGap-nearGap)*gapScale,startY,4,muted,1.5);
+dash(peakX,peakY,370,peakY,gold,1,reveal*0.72);
+dash(peakX,peakY,peakX,zeroY,gold,1,reveal*0.72);
+ring(peakX,peakY,5,gold,1.5,reveal);
+dash(pointX,pointY,pointX,zeroY,ink,1,0.54);
+const halfSpan=min(0.95,0.8/(0.35+abs(slope))), back=min(halfSpan,gap-nearGap), ahead=min(halfSpan,axisGap-gap), tangent=ease(t,0.28,0.42)*(1-ease(t,0.71,0.86));
+line(pointX-back*gapScale,pointY+back*slope*energyScale,pointX+ahead*gapScale,pointY-ahead*slope*energyScale,ink,2,tangent);
+dot(pointX,pointY,4.5,gold);
+meter("水隙",gap,2,"nm",blue);
+meter("作用能",energy,2,"kBT",blue);

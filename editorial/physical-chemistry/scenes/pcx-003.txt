@@ -1,0 +1,72 @@
+快搅五分钟能多溶多少糖？
+慢搅 0.20/分钟
+快搅 0.40/分钟
+杯底余糖|勺子带动液体，杯底糖层逐渐变薄，初始每升还差二十克就能达到饱和。|D_0=c_s-c_0=20\,\mathrm{g\,L^{-1}}
+缺口缩小|右图金点越靠近底部，离饱和的缺口越小，蓝线也随之变平，每分钟溶入的糖越来越少。|\frac{dD}{dt}=-kD
+五分对照|紫圈固定标记五分钟，把该点浓度缺口乘杯中升数，就得尚能溶入的克数。|m_{\rm rem}=V D(5\,\mathrm{min})
+假设恒温、体积为零点一升、传质面积近似恒定且杯底始终有糖，慢搅五分钟后还可溶约零点七四克。
+糖液与勺
+饱和缺口
+继续搅拌
+===画面===
+const rate=k===0?0.20:0.40, mins=7.5*t+17.5*pow(clip(3*t-2),2), gap=20*exp(-rate*mins), dissolved=0.1*(20-gap);
+const surface=91, base=244, bed=base-12*(3-dissolved), startBed=208;
+const phase=mins*(k===0?2.1:4.2), spoonX=160+34*sin(phase), spoonTop=spoonX+35;
+const axisX=377, axisY=247, yStart=53, plotW=216, plotH=194, xNow=axisX+plotW*mins/25, yNow=axisY-plotH*gap/20;
+const xFive=axisX+plotW/5, yFive=axisY-plotH*exp(-5*rate);
+box(0,0,640,300,"#18283f",1,16);
+line(320,29,320,271,faint,1,0.65);
+oval(158,259,113,10,faint,0.65);
+box(53,65,210,190,muted,0.13,21);
+box(62,surface,192,153,"#8b502f",0.84,15);
+oval(158,surface,96,10,"#b9794e",0.89);
+oval(158,65,105,12,muted,0.13);
+frame(53,65,210,190,muted,2,0.85,21);
+arc(158,65,105,0.08,0.27,muted,0,0);
+line(61,67,254,67,ink,1,0.26);
+line(65,83,65,228,ink,2,0.22);
+line(251,104,251,226,ink,2,0.3);
+for(let i=0;i<6;i++){
+const tickY=104+21*i, tickW=i%2===0?12:7;
+line(251-tickW,tickY,251,tickY,ink,1,0.55);
+}
+dash(73,startBed,238,startBed,ink,1,0.48);
+box(74,bed,167,base-bed,gold,0.47,5);
+for(let i=0;i<48;i++){
+const col=i%16, row=floor(i/16), grainX=80+col*10+(row%2)*3, grainY=lerp(bed,base,(row+0.5)/3);
+box(grainX-2,grainY-1.6,4,3.2,ink,0.63,0.7);
+}
+line(75,bed+0.5,240,bed+0.5,gold,1.4,0.9);
+for(let i=0;i<3;i++){
+const flowY=112+i*27, shift=10*sin(phase+i*0.9), flowX=87+shift+i*4;
+arrow(flowX,flowY,flowX+24,flowY-4,aqua,1.4,0.31+0.28*gap/20);
+}
+oval(spoonX,174,18,24,muted,0.97);
+oval(spoonX-2,175,13,19,ink,0.51);
+line(spoonX+2,155,spoonTop,34,muted,9);
+line(spoonX+1,154,spoonTop-1,34,ink,3,0.77);
+dot(spoonTop,34,4.5,muted);
+for(let i=0;i<4;i++){
+const gy=yStart+i*plotH/4;
+line(axisX,gy,axisX+plotW,gy,faint,1,0.75);
+}
+dash(xFive,45,xFive,axisY,violet,1.5,0.8);
+arrow(axisX,axisY,605,axisY,muted,1.7);
+arrow(axisX,axisY,axisX,32,muted,1.7);
+mark(356,42,"D",ink);
+mark(602,268,"t",ink);
+for(let i=0;i<75;i++){
+const a=i/75, b=(i+1)/75, end=min(b,mins/25);
+line(axisX+plotW*a,axisY-plotH*exp(-25*rate*a),axisX+plotW*b,axisY-plotH*exp(-25*rate*b),blue,2,0.38);
+if(end>a){
+line(axisX+plotW*a,axisY-plotH*exp(-25*rate*a),axisX+plotW*end,axisY-plotH*exp(-25*rate*end),blue,3,0.95);
+}
+}
+dot(axisX,yStart,3.5,blue);
+dash(axisX,yFive,xFive,yFive,violet,1,0.55);
+ring(xFive,yFive,5,violet,2,0.95);
+dash(xNow,yNow,xNow,axisY,gold,1.3,0.75);
+dash(axisX,yNow,xNow,yNow,gold,1,0.6);
+dot(xNow,yNow,4.8,gold);
+meter("已溶入",dissolved,2,"g",gold);
+meter("浓度缺口",gap,2,"g/L",blue);

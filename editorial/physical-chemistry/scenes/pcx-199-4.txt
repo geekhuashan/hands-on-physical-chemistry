@@ -1,0 +1,36 @@
+为什么扣完还剩一点熵？
+增加传入热量
+按恒温近似，两块面积共用代表热量的高度，宽度各取1/283和1/293。到10焦耳时，冷瓶的蓝色面积扣去房间的红色面积，右边剩下的青边就是ΔS，总熵约多1.21毫焦每开。
+===画面===
+const heat = 10*t
+const height = 148*t
+const base = 220
+const left = 117
+const coldWidth = 431
+const warmWidth = coldWidth*283/293
+const warmEdge = left+warmWidth
+const coldEdge = left+coldWidth
+const entropy = 1000*heat*(1/283-1/293)
+frame(left,72,coldWidth,148,blue,2,0.48)
+dash(warmEdge,72,warmEdge,220,red,2,0.55)
+box(left,base-height,coldWidth,height,blue,0.22)
+box(left,base-height,warmWidth,height,red,0.28)
+box(warmEdge,base-height,coldWidth-warmWidth,height,aqua,0.85)
+line(left,base-height,coldEdge,base-height,blue,2)
+line(left,base,coldEdge,base,ink,2)
+line(97,base-height,left,base-height,muted,1)
+line(97,base,left,base,muted,1)
+line(97,base-height,97,base,gold,3)
+line(left,56,warmEdge,56,red,2)
+line(left,51,left,61,red,2)
+line(warmEdge,51,warmEdge,61,red,2)
+line(left,240,coldEdge,240,blue,2)
+line(left,234,left,246,blue,2)
+line(coldEdge,234,coldEdge,246,blue,2)
+line(coldEdge,base-height/2,564,base-height/2,aqua,2)
+mark(65,base-height/2,"Q",gold)
+mark(324,33,"−S",red)
+mark(330,265,"+S",blue)
+mark(594,base-height/2,"ΔS",aqua)
+meter("传入热量",heat,1,"J",gold)
+meter("总熵增量",entropy,2,"mJ/K",aqua)

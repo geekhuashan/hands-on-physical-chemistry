@@ -1,0 +1,33 @@
+为什么吸热要除以温度？
+熔化更多冰
+金箭头送入的热越多，蓝色水层越厚。温度 T 固定在 273.15 开尔文，所以熔掉半摩尔时，吸热和熵增都正好是一摩尔时的一半。读到一摩尔时，用吸热量 ΔHₘ 除以 T，就得到 ΔSₘ。
+===画面===
+const n=t
+const q=6010*n
+const temp=273.15
+const level=97+12*n
+const edge=248-139*n
+box(231,73,338,185,aqua,0.1,18)
+frame(231,73,338,185,aqua,2,0.7,18)
+frame(266,79,268,169,muted,2,1,4)
+box(268,level,264,edge-level,aqua,0.23)
+box(268,edge,264,248-edge,blue,0.23)
+for(let i=0;i<60;i++){
+const row=floor(i/12)
+const col=i-12*row
+const x=281+21*col+5*(row-2*floor(row/2))
+const y=level+(248-level)*(row+0.5)/5
+dot(x+(y>edge?4*sin(i+3*t):0),y,3,y>edge?blue:aqua,0.8)
+}
+line(268,edge,532,edge,blue,2,0.65)
+box(267,level-8,266,8,ink,0.85,2)
+line(400,level-28,400,level-8,muted,5)
+line(379,level-28,421,level-28,muted,4)
+line(266,248,534,248,muted,2)
+if(q>0){
+arrow(217-165*n,167,217,167,gold,2+4*n)
+}
+mark(194,126,"Q",gold)
+mark(552,222,"T",aqua)
+meter("吸收热量",q,0,"J",gold)
+meter("熵增",q/temp,1,"J/K",blue)

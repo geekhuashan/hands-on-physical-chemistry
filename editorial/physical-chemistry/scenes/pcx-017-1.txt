@@ -1,0 +1,28 @@
+跑得更快，两项怎么变？
+拉长速度箭头
+蓝色薄球壳厚度固定，箭头越长，壳面面积越大。这里取峰值速率为v₀，速率从它的一半增到一点五倍。平方项随之增大，金点所示的指数权重逐渐减小，两项相乘决定密度如何变化。
+===画面===
+const u=0.5+t
+const r=76*u
+const w=exp(-u*u)
+const cx=320
+const cy=150
+const angle=-0.43
+const px=cx+r*cos(angle)
+const py=cy+r*sin(angle)
+oval(cx,cy,r+7,r+7,blue,0.1)
+ring(cx,cy,r-7,blue,1,0.4)
+ring(cx,cy,r+7,blue,2,0.8)
+dash(cx-r,cy,cx+r,cy,muted,1,0.45)
+for(let i=0;i<36;i++){
+const a=2*pi*i/36
+const b=2*pi*(i+1)/36
+line(cx+r*cos(a),cy+0.32*r*sin(a),cx+r*cos(b),cy+0.32*r*sin(b),blue,1,0.55)
+line(cx+0.38*r*cos(a),cy+r*sin(a),cx+0.38*r*cos(b),cy+r*sin(b),blue,1,0.5)
+}
+arrow(cx,cy,px,py,ink,2)
+dot(cx,cy,4,ink)
+dot(px,py,6,gold,w)
+mark(px+28,py-12,"v",ink)
+meter("平方项",u*u,2,"",blue)
+meter("指数权重",w,2,"",gold)

@@ -1,0 +1,35 @@
+速率为什么只剩约27%？
+剥去外侧纬带
+蓝面是留下的球帽，红面是剥开的外带。靠外的纬圈更长，所以从60°收至30°时，蓝面只占原帽面积的约27%。k₁和k₂都用同一个kCT乘各自的p，相除时这个共同乘数约掉，剩下p₂除以p₁。
+===画面===
+const a=(60-30*t)*pi/180
+const x=273
+const y=61
+const R=173
+const edgeX=x+R*sin(a)
+const edgeY=y+R*(1-cos(a))
+const peel=0.82*t
+const hingeX=edgeX+16*t
+const hingeY=edgeY+10*t
+for(let i=0;i<90;i++){
+const b=(i+0.5)*pi/270
+const r=R*sin(b)
+const v=R*(1-cos(b))
+const d=v-(edgeY-y)
+const fy=b<=a?y+v:hingeY+d*cos(peel)
+const fx=b<=a?x:hingeX-R*sin(a)+d*sin(peel)
+line(fx-r,fy,fx+r,fy,b<=a?blue:red,max(1,R*sin(b)*pi/270),0.5)
+}
+for(let i=0;i<60;i++){
+const b=i*pi/180
+const c=(i+1)*pi/180
+line(x-R*sin(b),y+R*(1-cos(b)),x-R*sin(c),y+R*(1-cos(c)),muted,1,0.65)
+line(x+R*sin(b),y+R*(1-cos(b)),x+R*sin(c),y+R*(1-cos(c)),muted,1,0.65)
+}
+dash(x-150,y+R/2,x+150,y+R/2,muted,1)
+line(x-R*sin(a),edgeY,edgeX,edgeY,blue,2)
+dot(x,y,3,ink)
+mark(213,31,"p₂",blue)
+mark(459,151,"p₁",muted)
+meter("剩余速率",200*(1-cos(a)),1,"%",blue)
+meter("移除立角",2*pi*(cos(a)-0.5),2,"sr",red)

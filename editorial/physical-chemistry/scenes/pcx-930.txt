@@ -1,0 +1,76 @@
+同一颗油粒挪一步，升温会放行吗？
+300 K
+600 K
+瓶壁试探|沿瓶壁放大看，金点逐渐离开原来的虚圈，左侧读数给出每个试探位置相对原位的能差。|\Delta E=E_Y-E_X
+往返放行|沿右图蓝线读出上坡放行比例，下坡试探全过，两向各乘出发构型的平衡概率就相等。|A_{XY}=\min(1,e^{-\beta\Delta E})
+掷数判定|把曲线金点和半高虚线比一比，终点金点在虚线上方就放行，在下方就留在原位。|u=0.50\le A_{XY}
+假设末步升能约4.14×10⁻²¹焦耳，三百开尔文时约放行百分之三十七，瓶壁位移是示意。
+油醋瓶壁
+接受率曲线
+拉远试探粒子
+===画面===
+const progress=ease(t,0,0.9), energy=4.14*progress, temp=k===0?300:600, scaled=energy/(0.0138*temp), acceptance=exp(-scaled);
+const originX=192, originY=171, trialX=originX+54*progress, trialY=originY-44*progress, settled=ease(t,0.9,0.97);
+const graphX=373, graphY=248, scaleX=174, scaleY=193, currentX=graphX+scaleX*scaled, currentY=graphY-scaleY*acceptance, drawY=graphY-scaleY*0.5;
+box(0,0,640,300,faint);
+line(321,25,321,275,faint,1,0.7);
+box(74,45,52,45,blue,0.12,8);
+frame(74,45,52,45,muted,2,0.85,8);
+box(68,28,64,25,muted,0.44,5);
+frame(68,28,64,25,ink,2,0.8,5);
+for(let i=0;i<8;i++){
+line(74+7*i,34,74+7*i,46,ink,1,0.45);
+}
+box(35,76,130,187,blue,0.15,29);
+box(42,119,116,136,aqua,0.17,21);
+box(42,119,116,36,gold,0.27,12);
+line(47,123,153,123,gold,2,0.76);
+line(43,155,157,155,ink,1,0.42);
+frame(35,76,130,187,ink,2,0.84,29);
+line(45,109,45,226,ink,2,0.24);
+for(let i=0;i<5;i++){
+line(51,171+15*i,61+(i===2?5:0),171+15*i,muted,1,0.7);
+}
+oval(84,170,12,7,gold,0.65);
+oval(112,193,9,6,gold,0.58);
+oval(79,213,6,4,gold,0.52);
+oval(126,228,13,8,gold,0.45);
+oval(96,242,7,4,gold,0.48);
+ring(151,172,13,ink,1.5,0.75);
+dash(155,159,174,109,muted,1,0.75);
+dash(155,185,174,229,muted,1,0.75);
+box(174,103,109,132,faint,1,12);
+frame(174,103,109,132,muted,1.5,0.85,12);
+line(272,114,272,223,ink,3,0.58);
+line(266,114,266,223,muted,1,0.42);
+for(let i=0;i<7;i++){
+const angle=0.15+i*0.78;
+dot(218+21*cos(angle),190+15*sin(angle),6,aqua,0.51);
+}
+dash(originX,originY,246,127,muted,1.5,0.6);
+ring(originX,originY,8,ink,1.5,0.76);
+if(progress>0.15){
+arrow(originX+4,originY-3,trialX,trialY,gold,2,0.65*(1-settled));
+}
+dot(trialX,trialY,6,gold,1-0.73*settled);
+dot(acceptance>=0.5?trialX:originX,acceptance>=0.5?trialY:originY,6,acceptance>=0.5?aqua:red,settled);
+for(let i=0;i<4;i++){
+line(graphX,graphY-scaleY*i/4,592,graphY-scaleY*i/4,faint,1,0.75);
+}
+arrow(graphX,graphY,603,graphY,muted,1.8,0.9);
+arrow(graphX,graphY,graphX,42,muted,1.8,0.9);
+mark(353,48,"A",ink);
+mark(593,272,"βΔE",ink);
+for(let i=0;i<40;i++){
+const start=1.25*i/40, end=1.25*(i+1)/40, traced=min(end,max(start,scaled));
+line(graphX+scaleX*start,graphY-scaleY*exp(-start),graphX+scaleX*end,graphY-scaleY*exp(-end),blue,2,0.48);
+if(traced>start){
+line(graphX+scaleX*start,graphY-scaleY*exp(-start),graphX+scaleX*traced,graphY-scaleY*exp(-traced),blue,3,1);
+}
+}
+dash(graphX,drawY,592,drawY,ink,1.5,0.65);
+dash(currentX,currentY,currentX,graphY,gold,1.4,0.56);
+line(currentX,currentY,currentX,drawY,acceptance>=0.5?aqua:red,3,settled*0.88);
+dot(currentX,currentY,5,gold,1);
+meter("试探能差",energy,2,"zJ",blue);
+meter("接受率",100*acceptance,1,"%",blue);

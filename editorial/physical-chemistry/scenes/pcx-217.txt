@@ -1,0 +1,83 @@
+换杯后接半摩尔，A少了多少？
+相对挥发度2
+相对挥发度1
+滴落换杯|看左边锅内液面下降，余量降到一摩尔时空杯滑到管口下，每滴都带走当时蒸气中的一份A。|\mathrm d(Nx)=y\,\mathrm dN
+逐滴记账|把锅中A的变化拆成总量和比例两项，右图亮点的轨迹越陡，当下每滴所含的A比例就越高。|N\,\mathrm dx=(y-x)\,\mathrm dN
+两段比浓|右图两段斜线各跨半摩尔，纵向升幅就是带走的A量，分别除以半摩尔便得到两段平均比例。|\bar y=\frac{N_ax_a-N_bx_b}{0.500}
+假设两种成分混匀且气液平衡，管内无积液，液面高度为示意，挥发度比为二时后杯接满半摩尔的读数是百分之四十九点六。
+蒸馏锅与接液杯
+馏出量与其中A
+继续蒸出液滴
+===画面===
+const u=ease(t,0,0.94), m=1.5*u, n=2-m, r=2/n, x=k===0?4/(4+r+sqrt(r*r+8*r)):0.5, y=k===0?2*x/(1+x):x, a=1-n*x;
+const xh=k===0?4/(4+4/3+sqrt(16/9+32/3)):0.5, xs=k===0?4/(6+sqrt(20)):0.5, ah=1-1.5*xh, as=1-xs;
+const first=min(m,1), second=max(0,m-1), af=m<1?a:as, ab=max(0,a-as), avg=m===0?y:m<=1?af/first:ab/second;
+const shift=ease(m,0.97,1.03), c1=225-43*shift, c2=c1+43, level=221-55*n;
+box(29,223,134,17,muted,0.38,6);
+box(48,238,96,8,muted,0.28,4);
+box(34,99,124,125,blue,0.10,14);
+box(40,level,112,218-level,blue,0.46,7);
+box(40,level,112,218-level,aqua,0.67*x,7);
+oval(96,level+2,56,7,aqua,0.22+0.48*x);
+line(44,level+2,148,level+2,aqua,2,0.85);
+dash(42,111,151,111,ink,1,0.42);
+frame(34,99,124,125,muted,2,0.9,14);
+box(29,92,134,14,muted,0.42,6);
+frame(29,92,134,14,ink,1.5,0.75,6);
+for(let i=0;i<6;i++){
+line(132,117+16*i,145-i%2*5,117+16*i,ink,1,0.36);
+}
+line(96,92,96,45,muted,11);
+line(96,45,225,78,muted,11);
+line(225,78,225,139,muted,11);
+line(96,92,96,45,blue,5);
+line(96,45,225,78,blue,5);
+line(225,78,225,139,blue,5);
+line(127,52,200,71,muted,24);
+line(127,52,200,71,blue,18,0.75);
+line(123,47,204,68,aqua,2,0.65);
+line(127,52,200,71,ink,1,0.55);
+const phase=12*m-floor(12*m), drop=143+45*phase*phase;
+oval(225,drop,3.4,5.2,gold,sin(pi*phase)*y+0.22);
+for(let j=0;j<2;j++){
+const cx=j===0?c1:c2, amount=j===0?first:second, mass=j===0?af:ab, fill=52*amount;
+if(amount>0){
+box(cx-15,246-fill,30,fill,aqua,0.27+0.62*mass/amount,4);
+line(cx-14,246-fill,cx+14,246-fill,aqua,1.5,0.83);
+}
+frame(cx-18,188,36,62,muted,2,0.9,5);
+line(cx-19,188,cx+19,188,ink,2,0.8);
+}
+const gx=369, gy=247, sx=148, sy=216, px=gx+sx*m, py=gy-sy*a;
+for(let i=1;i<4;i++){
+line(gx+74*i,49,gx+74*i,gy,faint,1,0.42);
+line(gx,gy-54*i,598,gy-54*i,faint,1,0.35);
+}
+arrow(gx,gy,605,gy,muted,2);
+arrow(gx,gy,gx,44,muted,2);
+mark(609,265,"m",ink);
+mark(352,34,"nA",ink);
+for(let i=0;i<36;i++){
+const d0=1.5*i/36, d1=1.5*(i+1)/36, q0=2/(2-d0), q1=2/(2-d1), z0=k===0?4/(4+q0+sqrt(q0*q0+8*q0)):0.5, z1=k===0?4/(4+q1+sqrt(q1*q1+8*q1)):0.5;
+line(gx+sx*d0,gy-sy*(1-(2-d0)*z0),gx+sx*d1,gy-sy*(1-(2-d1)*z1),blue,d1<=m?3:1.5,d1<=m?0.95:0.35);
+}
+dash(px,py,px,gy,muted,1,0.72);
+dash(gx,py,px,py,muted,1,0.55);
+if(m>=0.5){
+line(gx,gy,gx+74,gy,aqua,1,0.55);
+line(gx+74,gy,gx+74,gy-sy*ah,aqua,1,0.55);
+line(gx,gy,gx+74,gy-sy*ah,aqua,2.2,0.9);
+ring(gx+74,gy-sy*ah,4,aqua,1.5);
+}
+if(m>=1){
+dash(gx+148,gy,gx+148,gy-sy*as,muted,1,0.75);
+dot(gx+148,gy-sy*as,3.5,gold,0.9);
+line(gx+148,gy-sy*as,px,gy-sy*as,gold,1,0.65);
+line(px,gy-sy*as,px,py,gold,1,0.65);
+line(gx+148,gy-sy*as,px,py,gold,2.2,0.9);
+}
+dot(gx,gy,3.5,ink,0.8);
+ring(px,py,8,gold,1.5,0.56);
+dot(px,py,4.2,gold);
+meter("锅中余量",n,2,"mol",blue);
+meter("接液杯A",100*avg,1,"%",blue);

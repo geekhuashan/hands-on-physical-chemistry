@@ -1,0 +1,32 @@
+水片两面为什么拉不平？
+加厚水片
+蓝片下沿靠近孔壁，速度斜率较大，向左的黏性拉力更强。水片越厚，两面拉力差越大，恰好抵消青绿箭头所示的向右电场合力。净黏性力除以水片体积，薄到极限就得到局部净黏性力密度ηu″。
+===画面===
+const a=0.20
+const b=0.35+0.50*t
+const top=225-180*b
+const bottom=225-180*a
+const mid=(top+bottom)/2
+const density=12*(1-(a+b)/2)
+box(80,45,480,180,aqua,0.06,6)
+box(80,225,480,25,muted,0.19,3)
+line(80,225,560,225,ink,3)
+box(80,top,480,bottom-top,blue,0.19)
+line(80,top,560,top,blue,2)
+line(80,bottom,560,bottom,blue,2)
+for(let i=0;i<12;i++){
+const x=98+40*i
+line(x,228,x-11,245,muted,1,0.55)
+}
+arrow(315,top,315+205*(1-b)*(1-b),top,blue,4)
+arrow(315,bottom,315-205*(1-a)*(1-a),bottom,red,4)
+arrow(315,mid,315+205*((1-a)*(1-a)-(1-b)*(1-b)),mid,aqua,4)
+line(575,top,575,bottom,gold,2)
+line(568,top,582,top,gold,2)
+line(568,bottom,582,bottom,gold,2)
+mark(611,mid,"Δy",gold)
+mark(523,mid,"Fₑ",aqua)
+mark(315,top-20,"ηu′",blue)
+mark(315,bottom+17,"ηu′",red)
+meter("水片厚度",100*(b-a),1,"nm",blue)
+meter("平均电场力",density,1,"MN/m³",aqua)

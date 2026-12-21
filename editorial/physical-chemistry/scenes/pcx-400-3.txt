@@ -1,0 +1,25 @@
+为什么要把竖直差除以I？
+增加盐浓度
+每个浓度下都用修正后的活度因子对数减去基准对数，蓝线表示差为零，金点到蓝线的竖直距离表示对数差。离子强度和对数差都增至初值的十倍，两者相除仍为0.10。
+===画面===
+const strength = lerp(0.01,0.1,t)
+const difference = 0.10*strength
+const x = 96+4400*strength
+const y = 235-16000*difference
+line(96,254,96,51,muted,2)
+arrow(96,57,96,37,muted,2)
+arrow(78,235,570,235,muted,2)
+dash(96,75,536,75,faint,1.5)
+dash(96,155,536,155,faint,1.5)
+line(96,235,536,235,blue,3)
+line(96,235,536,75,violet,2)
+box(x-4,y,8,235-y,gold,0.45,2)
+line(x,y,x,235,gold,3)
+dash(96,y,x-8,y,muted,1,0.65)
+dot(x,235,4,blue)
+dot(x,y,6,gold)
+mark(58,46,"Δlg",muted)
+mark(590,235,"I",muted)
+mark(73,254,"0",muted)
+meter("离子强度",strength,3,"mol/kg",blue)
+meter("对数差",difference,4,"1",gold)

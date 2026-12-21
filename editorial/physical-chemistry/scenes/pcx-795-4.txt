@@ -1,0 +1,30 @@
+能隙翻倍要等多久？
+增大能隙
+蓝框以能隙Δ作高，以首次全朝下的等待τ作宽。两边相乘始终是πℏ，因为首次全朝下时，半夹角总要转到π/2。能隙从1增到2 neV，蓝框变成两倍高，宽度就减半，从约2.07缩到1.03微秒。
+===画面===
+const gap=1+t
+const hbar=6.582e-16
+const wait=pi*hbar/(gap*1e-9)*1e6
+const base=229
+const left=131
+const width=417*wait/(pi*hbar/1e-9*1e6)
+const height=81*gap
+const right=left+width
+const top=base-height
+frame(left,148,417,81,muted,1,0.65)
+dash(left,67,548,67,muted,1,0.45)
+dash(548,67,548,229,muted,1,0.55)
+box(left,top,width,height,blue,0.18)
+frame(left,top,width,height,blue,3)
+line(left,top,105,top,muted,1)
+line(left,base,105,base,muted,1)
+line(105,top,105,base,blue,2)
+line(left,base,left,251,muted,1)
+line(right,base,right,251,muted,1)
+line(left,251,right,251,gold,3)
+dot(right,251,4,gold)
+mark(78,base-height/2,"Δ",blue)
+mark(left+width/2,base-height/2,"πℏ",ink)
+mark(left+width/2,272,"τ",gold)
+meter("能隙",gap,2,"neV",blue)
+meter("首次峰值",wait,2,"µs",gold)

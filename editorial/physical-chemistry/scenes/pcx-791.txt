@@ -1,0 +1,73 @@
+多大的脂质膜片合成水袋更省能？
+半径60纳米
+半径120纳米
+一圈切口|拖动滑条让水中的双层膜拢成碗，金色两端标出开口，口沿越短，边缘能越低。|G_{\rm edge}=\lambda_e L
+弯曲加账|青蓝双线围出逐渐弯曲的膜，右侧金点把剩余口沿的代价和整片球冠的弯曲能相加。|G=\lambda_e L+8\pi\kappa_b q^2
+封口比账|口沿收尽时金点落到球能虚线，和左端起点相比，终点更低才表示闭合球占优。|R>4\kappa_b/\lambda_e=80\,\mathrm{nm}
+假设膜面积守恒且只计边缘能与弯曲能，双层厚度为放大示意，两档封口时总能量均约为2.01阿焦。
+水中双层膜
+闭合能量曲线
+慢慢拢起膜片
+===画面===
+const u=ease(t,0,0.93), q=sin(pi*u/2), rim=cos(pi*u/2), theta=pi*u;
+const R=k===0?60:120, kb=8e-20, tension=4e-12;
+const edge0=2*pi*R*1e-9*tension*1e18, sphere=8*pi*kb*1e18;
+const length=2*pi*R*rim, energy=edge0*rim+sphere*q*q;
+const cx=157, size=0.89*R, depth=size*q, bottom=151+depth/2, mouth=151-depth/2;
+const half=size*rim, rad=q>0?size/(2*q):0;
+const gx=383, gy=235, gw=214, scale=52, sy=gy-scale*sphere;
+box(0,0,640,300,faint);
+box(25,38,264,223,blue,0.065,18);
+frame(25,38,264,223,muted,1,0.35,18);
+for(let i=0;i<6;i++){
+const y=57+i*36;
+line(42,y,272,y,faint,1,0.28);
+}
+dash(cx,53,cx,246,muted,1,0.36);
+line(cx-size,151,cx+size,151,blue,2,0.35);
+ring(cx-size,151,3,blue,1,0.65);
+ring(cx+size,151,3,blue,1,0.65);
+if(q>0.001){
+for(let i=0;i<32;i++){
+const v=(i+0.5)/32, w=size*sqrt(v*(1-q*q*v)), y=bottom-depth*v;
+line(cx-w,y,cx+w,y,aqua,1+depth/32,0.15);
+}
+}
+for(let i=0;i<48;i++){
+const a=2*i/48-1, b=2*(i+1)/48-1;
+const x1=cx+(q>0?rad*sin(a*theta):size*a), x2=cx+(q>0?rad*sin(b*theta):size*b);
+const y1=bottom-2*rad*pow(sin(a*theta/2),2), y2=bottom-2*rad*pow(sin(b*theta/2),2);
+line(x1,y1,x2,y2,blue,8,0.31);
+line(x1-2*sin(a*theta),y1-2*cos(a*theta),x2-2*sin(b*theta),y2-2*cos(b*theta),aqua,1.8,0.94);
+line(x1+2*sin(a*theta),y1+2*cos(a*theta),x2+2*sin(b*theta),y2+2*cos(b*theta),blue,1.8,0.98);
+}
+if(u<1){
+dash(cx-half,mouth,cx+half,mouth,gold,1,0.58);
+dot(cx-half,mouth,3.6,gold,1-u*u*u*u);
+dot(cx+half,mouth,3.6,gold,1-u*u*u*u);
+}
+line(323,42,323,260,faint,1,0.55);
+for(let i=1;i<4;i++){
+const y=gy-i*scale;
+line(gx,y,gx+gw,y,faint,1,0.40);
+}
+arrow(gx,gy,610,gy,muted,1.6);
+arrow(gx,gy,gx,48,muted,1.6);
+mark(362,54,"G",ink);
+mark(607,257,"q",ink);
+dash(gx,sy,gx+gw,sy,aqua,1.4,0.72);
+const px=gx+gw*q, py=gy-scale*energy, ey=gy-scale*edge0;
+dash(gx,ey,gx+gw,ey,blue,1,0.34);
+dash(px,gy,px,py,gold,1,0.52);
+for(let i=0;i<72;i++){
+const j=i/72, l=(i+1)/72, a=sin(j*pi/2), b=sin(l*pi/2);
+const ya=gy-scale*(edge0*cos(j*pi/2)+sphere*a*a);
+const yb=gy-scale*(edge0*cos(l*pi/2)+sphere*b*b);
+line(gx+gw*a,ya,gx+gw*b,yb,l<=u?gold:muted,l<=u?2.7:1.8,l<=u?0.95:0.58);
+}
+ring(gx,ey,5,blue,2);
+ring(gx+gw,sy,5,aqua,2);
+dot(px,py,8,gold,0.19);
+dot(px,py,4,gold);
+meter("口沿长",abs(length)<1e-10?0:length,1,"nm",gold);
+meter("总能量",energy,2,"aJ",gold);

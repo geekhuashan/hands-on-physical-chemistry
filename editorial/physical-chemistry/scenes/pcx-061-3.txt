@@ -1,0 +1,32 @@
+温差怎么换成焦耳？
+升高空气温度
+活塞锁住，空气体积不变。蓝色粒子运动越快，温度越高。图中这份空气的定容热容为每开尔文0.0416焦，琥珀温尺升高25开尔文时，空气的内能就增加约1.04焦。
+===画面===
+const rise = 50 * t
+const temp = 298 + rise
+const energy = 0.002 * 20.8 * rise
+const speed = sqrt(temp / 298)
+box(103,72,318,156,blue,0.11,10)
+frame(103,72,318,156,ink,3,10)
+box(386,73,20,154,muted,0.85,3)
+box(406,140,40,18,ink,0.7,3)
+for(let i=0;i<18;i++){
+const col = i - 6 * floor(i/6)
+const row = floor(i/6)
+const phase = i * 2.39 + 36 * (pow(temp/298,1.5)-1) / (1.5*50/298)
+const x = 132 + 43 * col + 9 * sin(phase)
+const y = 104 + 47 * row + 8 * cos(phase)
+line(x-10*speed*cos(phase),y+9*speed*sin(phase),x,y,blue,2,0.55)
+dot(x,y,4,blue)
+}
+frame(512,65,18,148,muted,2,9)
+box(517,208-2.5*rise,8,8+2.5*rise,gold,1,4)
+dot(521,220,13,gold)
+for(let i=0;i<6;i++){
+line(538,208-25*i,547,208-25*i,muted,2)
+}
+dash(476,208,505,208,muted,2)
+mark(570,149,"ΔT",gold)
+mark(471,230,"T₁",muted)
+meter("空气温升",rise,1,"K",gold)
+meter("空气增能",energy,2,"J",blue)

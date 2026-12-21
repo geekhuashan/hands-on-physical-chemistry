@@ -1,0 +1,32 @@
+绕一圈，负号从哪来？
+增大吸水小步
+取μ°为零，矩形宽为水量，高为−μ。先升高化学势，削去的红条对应正贡献。再添水，新增的蓝条对应负贡献。两项相加等于水量与化学势乘积的变化，绕一圈后累计恰好相消。
+===画面===
+const s = 0.25 + 0.75*t
+const n = 0.001 + 0.0001*s
+const x = 0.4 + 0.04*s
+const mu0 = 8.314*298*log(0.4)
+const mu1 = 8.314*298*log(x)
+const left = 123
+const base = 222
+const seam = 473
+const right = left + 350*n/0.001
+const top = base + 0.066*mu0
+const edge = base + 0.066*mu1
+box(left,edge,seam-left,base-edge,aqua,0.24)
+box(seam,edge,right-seam,base-edge,blue,0.65)
+box(left,top,seam-left,edge-top,red,0.55)
+frame(left,edge,right-left,base-edge,ink,2)
+dash(left,top,seam,top,muted,1.5)
+dash(seam,top,seam,base,muted,1.5)
+arrow(left,248,right,248,ink,2)
+arrow(97,base,97,edge,ink,2)
+arrow(right+26,top,right+26,edge,red,2)
+dot(seam,base,4,blue)
+dot(right,base,4,blue)
+mark((left+right)/2,271,"n",ink)
+mark(61,(base+edge)/2,"−μ",ink)
+mark((seam+right)/2,44,"dn",blue)
+mark(right+63,edge+15,"dμ",red)
+meter("吸水项",mu1*(n-0.001),2,"J",blue)
+meter("化学势项",0.001*(mu1-mu0),2,"J",red)

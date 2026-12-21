@@ -1,0 +1,38 @@
+η变了，为何还等于−Λ？
+沿同一圈滑动
+金点沿ξ为3的弧滑动，η从−0.6变到0.6。青箭头代表只依赖ξ的一组，固定ξ时恒为Λ。两组之和为零，所以蓝箭头代表的η组恒为−Λ。在等式两边加Λ，Y式中便出现＋Λ。
+===画面===
+const eta=-0.6+1.2*t
+const xi=3
+const h=76
+const c=h/sqrt(xi*xi-1)
+const a=xi*c
+const left=320-c
+const right=320+c
+const x=320+a*eta
+const y=157-h*sqrt(1-eta*eta)
+dash(81,157,559,157,faint,2)
+for(let i=0;i<48;i++){
+const start=pi*i/48
+const end=pi*(i+1)/48
+line(320+a*cos(start),157-h*sin(start),320+a*cos(end),157-h*sin(end),muted,2)
+}
+line(left,157,right,157,muted,2)
+ring(left,157,8,muted,2)
+ring(right,157,8,muted,2)
+dot(left,157,4,ink)
+dot(right,157,4,ink)
+line(left,157,x,y,aqua,3)
+line(right,157,x,y,blue,3)
+dot(x,y,8,gold)
+mark(x,y-24,"η",gold)
+mark(418,111,"ξ",ink)
+dash(x,y+12,x,220,muted,1)
+line(x-53,220,x+53,220,faint,2)
+dot(x,220,4,ink)
+arrow(x-12,220,x-12,175,aqua,4)
+arrow(x+12,220,x+12,265,blue,4)
+mark(x-43,185,"Λ",aqua)
+mark(x+48,252,"−Λ",blue)
+meter("和的刻度",xi,0,"无量纲",aqua)
+meter("差的刻度",eta,2,"无量纲",gold)

@@ -1,0 +1,33 @@
+化学势相等，分子还过界吗？
+推进交换
+金色分子向上穿过蓝色水面，青色分子同时向下穿过。每次各过一个，六次交换后，两边各有六个分子通过水面。两相化学势相等，分子依然来回穿过水面，平均净转移为零。
+===画面===
+const cycles=6*t
+const phase=t==1?1:cycles-floor(cycles)
+const crossed=floor(cycles+0.5)
+const upY=214-108*phase
+const downY=106+108*phase
+box(116,160,408,87,blue,0.20,6)
+line(113,48,113,237,muted,3)
+arc(127,237,14,pi/2,pi,muted,3)
+line(127,251,513,251,muted,3)
+arc(513,237,14,0,pi/2,muted,3)
+line(527,48,527,237,muted,3)
+line(116,160,524,160,blue,2.5)
+for(let i=0;i<12;i++){
+const px=137+33*i
+const py=(i%2==0?185:227)+5*sin(2*pi*t+i)
+dot(px,py,3.5,blue,0.45)
+}
+dot(172+14*sin(2*pi*t),87,4,blue,0.55)
+dot(444-16*sin(2*pi*t),102,4,blue,0.55)
+dash(258,106,258,214,gold,1.5,0.55)
+dash(382,106,382,214,aqua,1.5,0.55)
+arrow(235,187,235,133,gold,2)
+arrow(405,133,405,187,aqua,2)
+dot(258,upY,6,gold)
+dot(382,downY,6,aqua)
+mark(76,211,"μᵅ",blue)
+mark(565,108,"μᵝ",ink)
+meter("离开液相",crossed,0,"个",gold)
+meter("进入液相",crossed,0,"个",aqua)

@@ -1,0 +1,79 @@
+十四个球为何只算四份盐？
+边长0.564纳米
+边长增大1%
+认出晶胞|蓝球标出立方体的八角与六个面心，拖动时金色依次点亮边界上的位置。|8+6=14
+共享分账|沿金色圆弧看每格所得，角点只取八分之一，面心取一半，右侧累计到四。|N=8/8+6/2=4
+称重撑开|右侧金点先沿直线累计质量，再看体积框是否撑开，同样四份盐对应不同密度。|\rho=4M/(N_Aa^3)
+球与晶胞均为放大示意，假设纯净完整晶体，边长0.564纳米时密度约2.16克每立方厘米，撑开对照只改边长。
+晶胞共享位置
+计数与质量
+逐点分账再撑开
+===画面===
+const ink="#edf4ff",muted="#8498b7",faint="#243650",blue="#52a8ff",aqua="#54dfc5",gold="#ffc568",red="#ff7586",violet="#b398ff";
+const q=14*ease(t,0.04,0.67),e=k*ease(t,0.70,0.94),a=0.564*(1+0.01*e),s=1+0.01*e;
+const nc=min(q,8)/8+max(q-8,0)/2,m=nc*58.44/6.022e23,rho=4*58.44/6.022e23/pow(a*1e-7,3);
+const ox=78,oy=228,dx=126*s,dy=126*s,bx=57*s,by=-51*s;
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+box(35,247,243,20,faint,0.45,6);
+oval(166,248,105,10,faint,0.65);
+frame(ox+16,oy-dy-15,dx,dy,muted,1,0.16);
+for(let i=0;i<12;i++){
+const axis=floor(i/4),j=i%4,h=j%2,v=floor(j/2);
+const x=ox+(axis===0?0:h*dx)+(axis===2?0:v*bx),y=oy-(axis===1?0:(axis===2?v:h)*dy)+(axis===2?0:v*by);
+line(x,y,x+(axis===0?dx:axis===2?bx:0),y+(axis===1?-dy:axis===2?by:0),muted,2,0.8);
+}
+for(let i=0;i<14;i++){
+const corner=i<8,j=i-8;
+const xx=corner?i%2:j<2?j:0.5;
+const yy=corner?floor(i/2)%2:j<2?0.5:j<4?j-2:0.5;
+const zz=corner?floor(i/4):j<4?0.5:j-4;
+const px=ox+xx*dx+zz*bx,py=oy-yy*dy+zz*by,w=clip(q-i);
+dot(px,py,corner?9:11,blue,0.82);
+dot(px-2,py-3,corner?3:4,ink,0.45);
+ring(px,py,corner?12:14,muted,1,0.5);
+if(w>0){
+arc(px,py,corner?12:14,-pi/2,-pi/2+2*pi*(corner?0.125:0.5)*w,gold,4);
+}
+if(q>=i&&q<i+1){
+ring(px,py,18,gold,2,0.75);
+}
+}
+dash(ox,oy+15,ox+dx,oy+15,aqua,1,0.8);
+line(ox,oy+10,ox,oy+20,aqua,2);
+line(ox+dx,oy+10,ox+dx,oy+20,aqua,2);
+mark(ox+dx/2,oy+31,"a",aqua);
+if(e>0){
+arrow(ox+dx+bx+7,oy-dy+by+12,ox+dx+bx+17,oy-dy+by+2,gold,2,e);
+}
+const gx=383,gy=233,gw=194,gh=156,px=gx+gw*nc/4,py=gy-gh*nc/4;
+for(let i=1;i<5;i++){
+line(gx,gy-gh*i/4,gx+gw,gy-gh*i/4,faint,1,0.7);
+line(gx+gw*i/4,gy,gx+gw*i/4,gy-gh,faint,1,0.7);
+}
+arrow(gx,gy,gx+gw+16,gy,muted,2);
+arrow(gx,gy,gx,gy-gh-20,muted,2);
+mark(gx+gw+23,gy+1,"N",ink);
+mark(gx-1,gy-gh-33,"m",ink);
+line(gx,gy,gx+gw,gy-gh,blue,2,0.35);
+for(let i=0;i<40;i++){
+const z0=i/40,z1=min((i+1)/40,nc/4);
+if(z1>z0){
+line(gx+gw*z0,gy-gh*z0,gx+gw*z1,gy-gh*z1,aqua,3);
+}
+}
+dash(px,gy,px,py,gold,1,0.7);
+dash(gx,py,px,py,gold,1,0.7);
+dot(px,py,6,gold);
+ring(gx+gw,gy-gh,8,ink,1,0.6);
+const vb=29*pow(1+0.01*e,1),vx=540,vy=263;
+frame(vx-vb/2,vy-vb/2,vb,vb,muted,1,0.65);
+frame(vx-14.5,vy-14.5,29,29,blue,1,0.35);
+box(vx-vb/2+2,vy-vb/2+2,vb-4,vb-4,aqua,0.16);
+mark(499,vy,"V",muted);
+meter("归属数",nc,2,"",gold);
+if(t<0.7){
+meter("计入质量",m*1e22,2,"10⁻²²g",aqua);
+}else{
+meter("密度",rho,2,"g/cm³",aqua);
+}

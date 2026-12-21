@@ -1,0 +1,35 @@
+每小格的焓增量怎么加起来？
+升高温度
+沿用正文的假设数据，蓝色横线的高度是a，金色窄条的宽度是小步温差，每条面积就是这一步的焓增量。把右边界从298推到338，整块面积便是100×40，给H₀加上4000焦耳每摩尔。
+===画面===
+const T0=298;
+const T=298+40*t;
+const a=100;
+const x=85+12*(T-T0);
+dash(85,75,565,75,faint,1);
+dash(565,75,565,235,faint,1);
+arrow(65,235,590,235,muted,2);
+arrow(85,250,85,40,muted,2);
+for(let i=0;i<16;i++){
+const left=85+12*(T-T0)*i/16;
+const w=12*(T-T0)/16;
+box(left,75,w,160,gold,0.28);
+if(t>0.01){
+line(left,75,left,235,gold,1);
+}
+}
+line(85,75,565,75,blue,3);
+line(x,75,x,235,gold,3);
+dot(x,75,5,gold);
+mark(51,75,"a",blue);
+mark(85,275,"T₀",ink);
+mark(606,235,"T",muted);
+if(t>0.12){
+mark(x,275,"T",gold);
+}
+if(t>0.55){
+const mid=85+12*(T-T0)*8.5/16;
+mark(mid,207,"dT",ink);
+}
+meter("焓增量",a*(T-T0),0,"J/mol",gold);
+meter("反应焓",12000+a*(T-T0),0,"J/mol",blue);

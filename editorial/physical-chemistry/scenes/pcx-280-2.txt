@@ -1,0 +1,31 @@
+浓度为什么还要除一次？
+改变反应进度
+三个框都以c°为满格，色块面积示意各自的浓度比，杯的体积始终是10.00毫升。ξ从0.250增至0.750毫摩尔，金色面积增大，蓝绿面积缩小。把金色比例除以蓝绿比例的乘积，ξ为0.500时便得到20。
+===画面===
+const x = 0.00025+0.0005*t;
+const ca = (0.001-x)/0.01;
+const cb = ca;
+const cc = x/0.01;
+const ratio = cc/(ca*cb);
+const left = 65;
+const top = 65;
+const width = 140;
+const height = 160;
+frame(left,top,width,height,muted,2);
+frame(left+185,top,width,height,muted,2);
+frame(left+370,top,width,height,muted,2);
+box(left,top+height*(1-ca),width,height*ca,blue);
+box(left+185,top+height*(1-cb),width,height*cb,aqua);
+box(left+370,top+height*(1-cc),width,height*cc,gold);
+dash(left,top+height*0.9,left+width,top+height*0.9,faint,1);
+dash(left+185,top+height*0.9,left+185+width,top+height*0.9,faint,1);
+dash(left+370,top+height*0.9,left+370+width,top+height*0.9,faint,1);
+line(55,65,55,225,muted,1);
+line(50,65,60,65,muted,1);
+line(50,225,60,225,muted,1);
+mark(55,40,"c°",muted);
+mark(135,260,"c_A",blue);
+mark(320,260,"c_B",aqua);
+mark(505,260,"c_C",gold);
+meter("C浓度",cc,4,"摩尔每升",gold);
+meter("浓度比值",ratio,2,"",violet);

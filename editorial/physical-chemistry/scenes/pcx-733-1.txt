@@ -1,0 +1,34 @@
+圆门变矮，水为什么流得更快？
+压低液面
+蓝色圆门的周长是2πr，乘上门高h就是过水面积。补水量保持每秒一点五纳升，门高从二十微米减到十微米时，过水面积减半，金箭头沿同一径向伸长到原来的两倍。
+===画面===
+const h=20-10*t
+const ht=3.6*h
+const u=1.5e-12/(2*pi*0.8e-3*h*1e-6)*1e6
+const top=171-ht
+oval(320,171,255,87,faint,0.42)
+oval(320,171,255,87,aqua,0.10)
+oval(320,171,136,48,blue,0.07)
+oval(320,top,136,48,blue,0.10)
+for(let i=0;i<40;i++){
+const a=2*pi*i/40
+const b=2*pi*(i+1)/40
+line(320+136*cos(a),171+48*sin(a),320+136*cos(b),171+48*sin(b),blue,2,i<20?0.9:0.30)
+line(320+136*cos(a),top+48*sin(a),320+136*cos(b),top+48*sin(b),blue,2,i<20?0.95:0.45)
+if(i<20){
+line(320+136*cos(a),top+48*sin(a),320+136*cos(a),171+48*sin(a),blue,2,0.27)
+}
+}
+line(184,top,184,171,blue,3)
+line(456,top,456,171,blue,3)
+dash(320,top,456,top,muted,1,0.75)
+dot(320,top,3,ink)
+mark(379,top-19,"r",ink)
+dash(458,top,480,top,muted,1)
+dash(458,171,480,171,muted,1)
+line(477,top,477,171,muted,1)
+mark(499,(top+171)/2,"h",ink)
+arrow(423,187-ht/2,423+2.8*u,187-ht/2+2.8*u*16/103,gold,4)
+mark(447+2.8*u,206-ht/2+2.8*u*16/103,"u",ink)
+meter("门高",h,1,"μm",blue)
+meter("流速",u,1,"μm/s",gold)

@@ -1,0 +1,29 @@
+负号为什么指向蒸发？
+增加蒸发量
+温度保持在298.15开尔文，湿度保持在50%。金点向右表示蒸发，横向走到1摩尔时，红箭头显示自由能降低约1.72千焦。蒸发量减半，落差也减半，斜率保持不变。
+===画面===
+const amount=0.10+0.90*t
+const slope=8.314*298.15*log(0.50)/1000
+const change=slope*amount
+const x0=119
+const y0=85
+const x=x0+408*amount
+const y=y0-82*change
+dash(x0,155.5,565,155.5,faint,1.5)
+dash(x0,226,565,226,faint,1.5)
+dash(323,85,323,240,faint,1.5)
+dash(527,85,527,240,faint,1.5)
+arrow(90,y0,589,y0,muted,2)
+arrow(x0,248,x0,42,muted,2)
+line(x0,y0,550,y0-82*slope*(431/408),violet,2.5)
+dash(x0,y,x,y,muted,1.5)
+arrow(x0+5,y0,x,y0,gold,3)
+arrow(x,y0+2,x,y,red,3)
+dot(x0,y0,4,ink)
+dot(x,y,6,gold)
+mark(81,48,"G",muted)
+mark(596,112,"n",muted)
+mark((x0+x)/2,57,"Δn",gold)
+mark(x+36,y+12,"ΔG",red)
+meter("蒸发量",amount,2,"mol",gold)
+meter("自由能变化",change,2,"kJ",red)

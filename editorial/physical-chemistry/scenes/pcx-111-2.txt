@@ -1,0 +1,28 @@
+多一颗珠子，为啥摆法翻倍？
+逐颗添珠
+图里每个岔口都是给新珠分边，蓝线接左，青线接右。添第4颗时，上一列8份记录各接出两条，末列就有16份。末列已经包含左边从0颗到4颗的所有记录，按左边颗数分组再加，仍是这16份。
+===画面===
+const count = min(4,1+floor(4*t))
+const phase = min(1,4*t-count+1)
+const span = 200+32*t
+const fan = 0.6+0.4*ease(phase,0,1)
+dot(60,150,6,ink)
+for(let i=0;i<4;i++){
+if(i<count){
+const parents = pow(2,i)
+const x = 60+126*i
+for(let j=0;j<8;j++){
+if(j<parents){
+const y = 150+span*((j+0.5)/parents-0.5)
+const gap = span/(4*parents)*(i+1==count ? fan : 1)
+line(x,y,x+126,y-gap,blue,2,0.7)
+line(x,y,x+126,y+gap,aqua,2,0.8)
+dot(x+126,y-gap,4,blue)
+dot(x+126,y+gap,4,aqua)
+}
+}
+}
+}
+mark(60+126*count,26,"2ᴺ",ink)
+meter("珠子总数",count,0,"颗",blue)
+meter("总摆法",pow(2,count),0,"种",aqua)

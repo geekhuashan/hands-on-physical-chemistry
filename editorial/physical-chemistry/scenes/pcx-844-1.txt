@@ -1,0 +1,33 @@
+拉距翻倍，多存多少势能？
+增大初始拉距
+蓝线描出纸标附近的势能抛物线，刚度取每米四牛顿。左侧青绿点和右侧金点到谷底的横向距离相同，势能增量也相同。拉距从二点五毫米增至五毫米时，表示势能增量的金色竖段变为原来的四倍。
+===画面===
+const a=lerp(0.0025,0.005,t);
+const e=0.5*4*a*a;
+const px=320+32000*a;
+const nx=320-32000*a;
+const py=245-3000000*e;
+line(70,245,575,245,muted,2);
+arrow(575,245,590,245,muted,2);
+arrow(320,260,320,30,muted,2);
+mark(592,270,"x",ink);
+mark(280,32,"ΔV",ink);
+mark(300,267,"0",muted);
+dash(105,py,px,py,faint,1);
+dash(px,py,px,245,muted,1);
+dash(nx,py,nx,245,muted,1);
+for(let i=0;i<80;i++){
+const q=-0.0058+0.0116*i/80;
+const r=-0.0058+0.0116*(i+1)/80;
+line(320+32000*q,245-6000000*q*q,320+32000*r,245-6000000*r*r,blue,3);
+}
+line(320,245,px,245,gold,5);
+line(px,245,px,py,gold,5);
+line(nx,245,nx,py,aqua,4);
+line(303,245,337,245,ink,3);
+dot(px,py,6,gold);
+dot(nx,py,6,aqua);
+mark(px+28,(py+245)/2,"ΔV",ink);
+mark((320+px)/2,270,"x",ink);
+meter("拉距",a,4,"m",gold);
+meter("势能增量",e,6,"J",blue);

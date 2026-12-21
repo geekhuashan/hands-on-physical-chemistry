@@ -1,0 +1,32 @@
+扣掉各自的配对，还剩什么？
+移出原有配对
+两边都按同一顺序分成等宽的青色 c₁ 和蓝色 c₂。拖动时，两块同色配对分别向外移出。留下的两块金区分别是青配蓝和蓝配青，每块都是 c₁c₂，合计为 2c₁c₂。
+===画面===
+const dx=142*t
+frame(226,65,180,180,muted,2)
+line(316,65,316,245,muted,1)
+line(226,155,406,155,muted,1)
+box(316,65,90,90,gold,0.36)
+box(226,155,90,90,gold,0.36)
+for(let i=0;i<25;i++){
+const row=floor(i/5)
+const col=i-5*row
+const u=12+16*col
+const v=12+16*row
+line(316+u-4,65+v,316+u+4,65+v,gold,1)
+dot(316+u-4,65+v,2.4,aqua)
+dot(316+u+4,65+v,2.4,blue)
+line(226+u-4,155+v,226+u+4,155+v,gold,1)
+dot(226+u-4,155+v,2.4,blue)
+dot(226+u+4,155+v,2.4,aqua)
+}
+box(226-dx,65,90,90,aqua,0.35,2)
+frame(226-dx,65,90,90,aqua,2,2)
+box(316+dx,155,90,90,blue,0.30,2)
+frame(316+dx,155,90,90,blue,2,2)
+mark(271-dx,110,"c₁²",ink)
+mark(361+dx,200,"c₂²",ink)
+mark(271,39,"c₁",aqua)
+mark(361,39,"c₂",blue)
+meter("账上配对",4-2*t,2,"c₁c₂",gold)
+meter("扣除配对",2*t,2,"c₁c₂",blue)

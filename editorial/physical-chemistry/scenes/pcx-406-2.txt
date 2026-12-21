@@ -1,0 +1,29 @@
+对数怎样把组成换成化学势？
+移动对数输入
+把γₓx暂记作z，蓝线只演示L＝ln z这一步数学映射。金点从0.010移到0.040，L从约−4.605升到−3.219。竖向金箭头对应负的对数值，再乘νRT并加C，才得到μ。这里没有假设盐量与z成正比。
+===画面===
+const z=lerp(0.010,0.040,t);
+const L=log(z);
+const px=105+10000*z;
+const py=65-36*L;
+line(95,65,555,65,muted,2);
+line(105,255,105,40,muted,2);
+mark(575,65,"z",muted);
+mark(80,40,"L",muted);
+for(let i=0;i<80;i++){
+const u=0.005+i*0.0005;
+const v=u+0.0005;
+line(105+10000*u,65-36*log(u),105+10000*v,65-36*log(v),blue,3);
+}
+dash(px,65,px,py,faint,2);
+dash(105,py,px,py,muted,1);
+arrow(px,70,px,py-8,gold,3);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1,0.5);
+line(205,60,205,70,muted,1);
+line(505,60,505,70,muted,1);
+mark(205,90,".01",muted);
+mark(505,90,".04",muted);
+mark(75,py,"L",gold);
+meter("对数输入",z,3,"",gold);
+meter("自然对数",L,3,"",blue);

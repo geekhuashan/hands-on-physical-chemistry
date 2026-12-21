@@ -1,0 +1,77 @@
+升温时，瓶后的黑线会再露出来吗？
+升至35 ℃
+升至50 ℃
+隔瓶看线|拖动滑条给等摩尔样液升温，透过瓶身看黑线何时开始被散开的液滴遮住。|x=\frac12
+看曲线弯|沿右图追着金点看，温度改变混合代价，横轴下方的负曲率让微小配比偏差降低自由能。|C=4-2\chi(T)
+读出相态|把滑条拉到底，读金点所在的一侧，再看瓶后黑线是仍被液滴遮住，还是重新露出。|C=-\frac{(T-25)(45-T)}{100}
+假设样液等摩尔且混合代价只随温度变，液滴和遮光为示意，三十五摄氏度时无量纲中点曲率为负一。
+水浴里的样瓶
+中点曲率
+给水浴升温
+===画面===
+const endTemp=k===0?35:50, progress=ease(t,0,0.94), temp=lerp(20,endTemp,progress);
+const curvature=-(temp-25)*(45-temp)/100, haze=sqrt(max(0,-curvature));
+const gx=382, gy=151, xScale=7.45, yScale=81, pointX=gx+(temp-20)*xScale, pointY=gy-curvature*yScale;
+const lowerX=gx+5*xScale, upperX=gx+25*xScale, endX=gx+(endTemp-20)*xScale, endCurvature=-(endTemp-25)*(45-endTemp)/100;
+line(320,31,320,270,faint,1,0.55);
+box(37,137,241,130,blue,0.13,16);
+box(39,153,237,112,aqua,0.10,10);
+line(43,153,272,153,aqua,2,0.52);
+line(38,132,38,251,muted,2,0.8);
+line(277,132,277,251,muted,2,0.8);
+arc(54,251,16,pi/2,pi,muted,2,0.8);
+arc(261,251,16,0,pi/2,muted,2,0.8);
+line(54,267,261,267,muted,2,0.8);
+box(79,86,155,147,ink,0.74,10);
+box(147,87,16,145,faint,1,3);
+box(108,69,98,177,blue,0.13,19);
+box(109,115,96,129,aqua,0.15,15);
+box(110,116,94,126,ink,0.89*haze,14);
+oval(157,116,46,5,aqua,0.44);
+for(let i=0;i<40;i++){
+const dx=116+(i%8)*11.4+2.1*sin(i*2.4+progress*7), dy=129+floor(i/8)*23+3*cos(i*1.7+progress*6);
+dot(dx,dy,(1.5+1.5*(0.5+0.5*sin(i*3.1)))*haze+0.15,i%2===0?blue:aqua,0.69*haze);
+}
+frame(108,69,98,177,ink,2,0.83,19);
+line(116,91,116,111,ink,2,0.69);
+line(116,121,116,218,ink,2,0.47);
+box(127,56,60,17,muted,1,4);
+frame(127,56,60,17,ink,1.5,0.78,4);
+for(let i=0;i<7;i++){
+line(133+i*8,60,133+i*8,68,ink,1,0.43);
+}
+const bathY=233-3.25*(temp-20);
+line(253,130,253,237,muted,7,0.45);
+line(253,233,253,bathY,gold,4,0.95);
+dot(253,235,6,gold);
+for(let i=0;i<6;i++){
+line(259,233-i*19.5,265,233-i*19.5,muted,1,0.85);
+}
+box(lowerX,gy,upperX-lowerX,87,red,0.08);
+for(let i=0;i<5;i++){
+const gridY=gy+(i-2)*40.5;
+line(gx,gridY,606,gridY,faint,1,0.58);
+}
+dash(lowerX,52,lowerX,250,muted,1,0.64);
+dash(upperX,52,upperX,250,muted,1,0.64);
+arrow(gx,gy,613,gy,muted,2);
+arrow(gx,250,gx,33,muted,2);
+mark(365,38,"C",ink);
+mark(611,173,"T",ink);
+for(let i=0;i<60;i++){
+const a=20+i*0.5, b=a+0.5, c=min(b,max(a,temp)), ya=gy+(a-25)*(45-a)*yScale/100, yb=gy+(b-25)*(45-b)*yScale/100, yc=gy+(c-25)*(45-c)*yScale/100;
+line(gx+(a-20)*xScale,ya,gx+(b-20)*xScale,yb,blue,2,0.43);
+if(c>a){
+line(gx+(a-20)*xScale,ya,gx+(c-20)*xScale,yc,a>=25&&a<45?red:aqua,3,0.96);
+}
+}
+dot(lowerX,gy,3.5,ink,0.82);
+dot(upperX,gy,3.5,ink,0.82);
+ring(gx,gy-1.25*yScale,4,aqua,1.5,0.85);
+ring(endX,gy-endCurvature*yScale,6,muted,1.5,0.9);
+dash(pointX,gy,pointX,pointY,gold,1.5,0.8);
+dash(gx,pointY,pointX,pointY,gold,1,0.62);
+dot(pointX,pointY,9,gold,0.22);
+dot(pointX,pointY,4.5,gold);
+meter("浴温",temp,1,"°C",gold);
+meter("中点曲率",curvature,2,"",curvature<0?red:aqua);

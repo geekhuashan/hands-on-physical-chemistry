@@ -1,0 +1,28 @@
+线团多了，膜为何更受推？
+增加线团数密度
+这是稀溶液示意。蓝色线团被膜挡在左侧，青色小箭头表示能穿膜的水。温度T固定在300开尔文，nₚ加倍时，同样大的膜每秒受到的线团撞击平均也加倍，琥珀箭头所示的Πₚ便从20.7帕升到41.4帕。
+===画面===
+const n=0.5+0.5*t
+const pressure=41.4*n
+frame(85,56,470,188,muted,2,1,8)
+box(87,58,280,184,blue,0.06,6)
+box(375,58,178,184,aqua,0.07,6)
+for(let i=0;i<8;i++){
+box(367,58+23*i,8,17,muted,0.85,2)
+}
+for(let i=0;i<16;i++){
+const col=i-4*floor(i/4)
+const row=floor(i/4)
+const x=119+66*col+8*sin(9*t+i*2)
+const y=82+44*row+6*cos(11*t+i*2)
+const opacity=i<8?1:clip(8*t-(i-8))
+arc(x,y,9,0.4,5.6,blue,2,opacity)
+arc(x+2,y,5,2.3,7,blue,1.6,opacity)
+}
+arrow(350,101,391,101,aqua,2)
+arrow(391,193,350,193,aqua,2)
+arrow(380,145,380+110*n,145,gold,4)
+mark(138,34,"nₚ",ink)
+mark(504,145,"Πₚ",ink)
+meter("线团数密度",n,2,"10²² m⁻³",blue)
+meter("渗透压",pressure,1,"Pa",gold)

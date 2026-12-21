@@ -1,0 +1,36 @@
+反着走，熵产怎么还是正的？
+改变起始配比
+示意中，蓝道向右、青道向左，两路都在通行。拖到中点，两路一样快，净速率 ξ̇ 为零。再往右拖，左行占上风，ξ̇ 和亲和势 𝒜 都变负。式中两个负数相乘，除以正的 T，熵产率仍为正。
+===画面===
+const balance=1-2*t
+const affinity=600*balance
+const net=0.002*balance
+const forward=1+0.5*balance
+const reverse=1-0.5*balance
+const travel=0.5*t*(3-t)
+const back=0.5*t*(1+t)
+frame(98,91,444,130,muted,2,1,28)
+line(117,156,523,156,muted,3)
+arc(122,124,11,pi/2,3*pi/2,blue,2,0.55)
+arc(518,189,11,-pi/2,pi/2,aqua,2,0.55)
+arrow(115,77,115+147*forward,77,blue,3)
+arrow(525,235,525-147*reverse,235,aqua,3)
+for(let i=0;i<7;i++){
+const p=i/7+2*travel
+const q=i/7-2*back
+const u=p-floor(p)
+const v=q-floor(q)
+oval(120+400*u,124,10,7,blue,min(1,12*u,12*(1-u)))
+oval(120+400*v,189,10,7,aqua,min(1,12*v,12*(1-v)))
+}
+dash(208,49,432,49,muted,1)
+dot(320,49,3,muted)
+if(abs(balance)>0.035){
+arrow(320,49,320+110*balance,49,balance>0?gold:red,4)
+}
+mark(171,49,"𝒜",ink)
+mark(458,49,"ξ̇",ink)
+mark(67,124,"+",blue)
+mark(572,190,"−",aqua)
+meter("净进度速率",net,5,"mol/s",blue)
+meter("熵产率",affinity*net/300,6,"J/(K·s)",gold)

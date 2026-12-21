@@ -1,0 +1,36 @@
+为什么用B的量除以0.40？
+给焊珠多配B
+整颗焊珠共1摩尔，每满一包代表0.10摩尔剩液，金色两格合计0.04摩尔B。每包的B都占四成，未满的一包也按同一比例填色，所以把B的摩尔分数除以0.40，就得到剩液占整颗焊珠的摩尔份额。
+===画面===
+const z=0.28+0.04*t;
+const xE=0.40;
+const fL=z/xE;
+const start=48;
+const pitch=57;
+const packs=7+t;
+const last=ceil(packs)-1;
+const fillEnd=start+pitch*last+46*(packs-last);
+for(let i=0;i<10;i++){
+const x=start+pitch*i;
+const occupied=clip(packs-i);
+const w=46*occupied;
+frame(x,82,46,130,faint,2,4);
+if(occupied>0){
+box(x,82,w,52,gold,0.65,2);
+box(x,134,w,78,aqua,0.32,2);
+for(let j=1;j<5;j++){
+const y=82+26*j;
+line(x,y,x+w,y,muted,1,0.65);
+}
+}
+}
+line(start,62,fillEnd,62,gold,2);
+line(start,57,start,67,gold,2);
+line(fillEnd,57,fillEnd,67,gold,2);
+mark((start+fillEnd)/2,40,"z",ink);
+line(start,232,fillEnd,232,aqua,2);
+line(start,227,start,237,aqua,2);
+line(fillEnd,227,fillEnd,237,aqua,2);
+mark((start+fillEnd)/2,257,"fₗ",ink);
+meter("液中B",z,2,"mol",gold);
+meter("剩液量",fL,2,"mol",aqua);

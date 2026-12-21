@@ -1,0 +1,28 @@
+时间乘电流为何是电荷？
+延长放电
+蓝色顶边始终在 I＝0.10 安，表示每秒送过 0.10 库仑。金色竖边往右走，底下就多出一块电荷。整个长方形的面积是高度 I 乘宽度 t，拖到 3600 秒，长方形的面积就对应 360 库仑。
+===画面===
+const s=1800*(1+t)
+const current=0.10
+const x=92+450*s/3600
+const y=106
+const base=236
+box(92,y,x-92,base-y,aqua,0.22)
+dash(92,y,558,y,faint,2)
+dash(542,72,542,236,muted,1,0.65)
+for(let i=1;i<12;i++){
+const cut=92+37.5*i
+if(cut<x){
+line(cut,y,cut,base,aqua,1,0.55)
+}
+}
+arrow(92,236,590,236,muted,2)
+arrow(92,236,92,55,muted,2)
+line(92,y,x,y,blue,4)
+line(x,y,x,236,gold,4)
+dot(x,y,5,gold)
+mark(60,62,"I",ink)
+mark(599,260,"t",ink)
+mark((92+x)/2,170,"q",ink)
+meter("放电时间",s,0,"s",blue)
+meter("累计电荷",current*s,1,"C",gold)

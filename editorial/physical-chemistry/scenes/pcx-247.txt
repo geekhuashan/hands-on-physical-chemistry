@@ -1,0 +1,77 @@
+多加十克氯化钠会留在哪儿？
+氯化钠投料30克
+氯化钠投料40克
+杯底有盐|拖动滑条看紫边晶堆缩小，青边晶堆长高，清液组成随右侧金点一起移动。|m_A^s=m_A^0-m_A^L
+沿线换盐|假设氯化钠随时保持饱和，氯化钾继续溶入，金点沿青线向上靠近紫线。|\mu_A^L=\mu_A^s
+交点定住|金点抵达两线交点时两盐都饱和，氯化钠投料减去液中二十克就是青边余晶。|\mu_B^L=\mu_B^s,\quad m_A^s=m_A^0-20\,\mathrm{g}
+假设定温定压且一百克水无蒸发，两条饱和线为示意，终点右表读二十五克，表示此时溶在水里的氯化钾质量。
+低钠盐杯
+母液组成
+等待溶解平衡
+===画面===
+const u=ease(t,0,0.94), feedA=30+10*k, b=10+15*u, a=25-0.2*b, solidA=feedA-a, solidB=40-b;
+const gx=372, gy=252, sx=10, sy=5.25, px=gx+(a-12)*sx, py=gy-b*sy, ex=gx+8*sx, ey=gy-25*sy;
+const base=246, ha=2.5*solidA, hb=2.5*solidB, flow=sin(pi*u), settle=1-u;
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.55);
+oval(156,264,114,9,blue,0.12);
+box(47,48,218,210,blue,0.08,18);
+box(54,94,204,155,blue,0.19,12);
+box(55,105,202,141,blue,0.08,9);
+line(55,94,257,94,aqua,2,0.62);
+line(61,99,251,99,blue,1,0.35);
+frame(47,48,218,210,muted,2,0.83,18);
+box(42,39,228,15,muted,0.32,6);
+frame(42,39,228,15,ink,1,0.67,6);
+line(56,45,256,45,ink,1,0.36);
+line(59,63,59,236,ink,2,0.19);
+for(let i=0;i<7;i++){
+const ty=73+i*23, tw=i%2==0?13:7;
+line(251-tw,ty,251,ty,muted,1,0.64);
+}
+dash(70,base-17.5-25*k,147,base-17.5-25*k,aqua,1,0.45);
+dash(166,base-75,239,base-75,violet,1,0.45);
+for(let i=0;i<24;i++){
+const f=i/23, profile=0.65+0.35*sin(pi*f), ax=72+3.2*i, bx=166+3.1*i;
+line(ax,base,ax,base-ha*profile,aqua,3.3,0.22);
+line(bx,base,bx,base-hb*profile,violet,3.2,0.22);
+}
+for(let i=0;i<24;i++){
+const col=i%6, row=floor(i/6), ax=78+12*col+3*(row%2), bx=172+11*col+3*(row%2), af=(col+0.5)/6, bf=(col+0.5)/6;
+const ah=ha*(0.65+0.35*sin(pi*af)), bh=hb*(0.65+0.35*sin(pi*bf)), ao=clip((ah-4-15*row)/5), bo=clip((bh-4-15*row)/5);
+const ay=base-8-15*row, by=base-8-15*row;
+box(ax-5,ay-5,10,10,ink,0.83*ao,1);
+frame(ax-5,ay-5,10,10,aqua,1,ao,1);
+line(ax-4,ay+3,ax+3,ay-4,aqua,1,0.72*ao);
+box(bx-4,by-5,9,10,ink,0.82*bo,2);
+frame(bx-4,by-5,9,10,violet,1,bo,2);
+line(bx-3,by-2,bx+3,by+3,violet,1,0.72*bo);
+}
+arrow(108,base-ha-25,108,base-ha-7,aqua,2,0.85*settle);
+arrow(201,base-hb-7,201,base-hb-25,violet,2,0.85*settle);
+dot(201+10*sin(5*pi*u),base-hb-30-25*flow,3,violet,0.7*flow);
+dot(108-9*sin(5*pi*u),base-ha-30-20*flow,3,aqua,0.7*flow);
+for(let i=1;i<8;i++){
+const yy=gy-5*i*sy;
+line(gx,yy,602,yy,faint,1,0.46);
+}
+for(let i=1;i<6;i++){
+const xx=gx+40*i;
+line(xx,42,xx,gy,faint,1,0.46);
+}
+arrow(gx,gy,608,gy,muted,1.6);
+arrow(gx,gy,gx,32,muted,1.6);
+mark(605,274,"A",ink);
+mark(351,36,"B",ink);
+line(gx+(25-0.2*38-12)*sx,gy-38*sy,gx+13*sx,gy,aqua,2);
+line(gx,gy-27*sy,gx+23*sx,gy-21.25*sy,violet,2.4);
+dash(ex,ey,ex,gy,muted,1,0.42);
+dash(gx,ey,ex,ey,muted,1,0.42);
+dash(px,py,px,gy,gold,1.2,0.66);
+dash(gx,py,px,py,gold,1.2,0.66);
+line(gx+11*sx,gy-10*sy,px,py,gold,3,0.9);
+ring(gx+11*sx,gy-10*sy,5,aqua,1.7);
+ring(ex,ey,10,ink,1.6,0.58+0.42*u);
+dot(px,py,5,gold);
+meter("氯钠余晶",solidA,1,"g",aqua);
+meter("溶解氯钾",b,1,"g",violet);

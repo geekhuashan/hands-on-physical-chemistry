@@ -1,0 +1,34 @@
+出风那一项为什么要减？
+增大外壳散热
+蓝色进风带入的熵流率为1.0瓦每开尔文，金色出风带走1.3瓦每开尔文。红箭头向外，壳面散热携出的熵也要扣掉。壳面每多送出0.1瓦每开尔文，净流入便从−0.30降到−0.40瓦每开尔文。
+===画面===
+const inlet=1
+const outlet=1.3
+const boundaryTemperature=300
+const boundaryHeat=-30*t
+const heatEntropy=boundaryHeat/boundaryTemperature
+const net=heatEntropy+inlet-outlet
+frame(185,91,270,145,muted,2,10)
+box(194,100,252,126,faint,0.24,8)
+box(116,146,144,47,blue,0.12,5)
+box(374,146,171,47,gold,0.14,5)
+box(239,181,162,25,ink,0.14,3)
+line(247,205,393,205,ink,2)
+for(let i=0;i<8;i++){
+const x=251+i*19
+line(x,179,x,197,muted,3)
+}
+arrow(116,164,246,164,blue,4)
+arrow(377,164,546,164,gold,4)
+dash(185,126,185,208,muted,2)
+dash(455,126,455,208,muted,2)
+dash(276,91,349,91,muted,2)
+line(312,120,312,91,muted,2)
+if(t>0){
+arrow(312,91,312,91+800*heatEntropy,red,4,t)
+}
+mark(139,215,"sᵢ",blue)
+mark(506,215,"sₒ",gold)
+mark(354,60,"Q̇ᵦ",red)
+meter("壳面熵流",heatEntropy,2,"W/K",red)
+meter("净流入",net,2,"W/K",blue)

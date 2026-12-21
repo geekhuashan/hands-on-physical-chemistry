@@ -1,0 +1,30 @@
+活塞多挪一截，斜率怎么算？
+推进反应
+蓝虚线标出反应前的活塞位置，金色一截表示增加的体积。滑块到中点时，反应推进半摩尔，体积增加5立方厘米。把增加的体积折算到每摩尔反应，就得到定温定组成时反应自由能对压强的斜率ΔᵣV。
+===画面===
+const v = 10*t
+const start = 332
+const piston = start+15*v
+box(58,97,524,108,faint,0.32,10)
+box(67,106,start-67,90,blue,0.18)
+box(start,106,piston-start,90,gold,0.36)
+box(piston+12,143,569-piston-12,16,muted,0.35,4)
+frame(58,97,524,108,muted,2,10)
+line(67,106,67,196,ink,5)
+for(let i=0;i<17;i++){
+const x = 82+29*i
+line(x,97,x,105,muted,1.5)
+line(x,197,x,205,muted,1.5)
+}
+box(piston,105,12,92,ink,0.92,3)
+line(piston+3,112,piston+3,190,faint,2,0.85)
+dash(start,78,start,234,blue,2)
+dash(piston,207,piston,234,gold,2)
+if(piston>start){
+line(start,230,piston,230,gold,3)
+line(piston,224,piston,236,gold,2)
+}
+mark(214,66,"V₀",blue)
+mark((start+piston)/2,260,"ΔV",ink)
+meter("多占体积",v,1,"cm³",gold)
+meter("反应体积",10,0,"cm³/mol",blue)

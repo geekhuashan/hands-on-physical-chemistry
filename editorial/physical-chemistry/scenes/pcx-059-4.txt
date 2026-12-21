@@ -1,0 +1,41 @@
+怎么从斜坡读出热容？
+缩窄温度格
+蓝线和紫线分别画出单原子理想气体的内能和焓如何随温度增加。同一温度格内，两根竖边分别量出两种能量增量。格宽缩到十分之一，竖边也同样缩短，所以各自除以格宽仍得到原来的热容。
+===画面===
+const n=0.100
+const R=8.31
+const CV=1.5*n*R
+const Cp=CV+n*R
+const h=5-4.5*t
+const a=5-h
+const b=5+h
+const x1=88+43*a
+const x2=88+43*b
+const xh=x2+16
+const u1=247-9*CV*a
+const u2=247-9*CV*b
+const h1=247-9*Cp*a
+const h2=247-9*Cp*b
+arrow(88,247,598,247,muted,2)
+arrow(88,247,88,29,muted,2)
+mark(608,248,"T",muted)
+mark(51,52,"ΔE",muted)
+dash(x1,247,x1,h1,muted,1)
+dash(x2,247,x2,h2,muted,1)
+line(88,247,518,247-90*CV,blue,2)
+line(88,247,518,247-90*Cp,violet,2)
+line(x1,u1,x2,u2,blue,4)
+line(x1,h1,x2,h2,violet,4)
+dash(x1,u1,x2,u1,blue,2)
+dash(x1,h1,xh,h1,violet,2)
+dash(x2,h2,xh,h2,violet,2)
+line(x2,u1,x2,u2,blue,3)
+line(xh,h1,xh,h2,violet,3)
+dot(x2,u2,4,blue)
+dot(x2,h2,4,violet)
+line(x1,260,x2,260,gold,3)
+mark((x1+x2)/2,279,"ΔT",ink)
+mark(558,136,"Cᵥ",blue)
+mark(558,59,"Cₚ",violet)
+meter("温度格宽",2*h,1,"K",gold)
+meter("定压热容",Cp,2,"J/K",violet)

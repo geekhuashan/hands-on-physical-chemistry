@@ -1,0 +1,34 @@
+够用的波长最长到哪里？
+拉长光波
+蓝曲线给出各波长的单颗光子能量，紫虚线标出固定的能量门槛。金点向右移过约497纳米的交点后，单颗能量就低于门槛。横轴下方的蓝段标出满足能量条件的波长范围，交点也算在内。
+===画面===
+const lam=450+150*t;
+const energy=6.63e-34*3.00e8/(lam*1e-9)/1e-18;
+const cutoff=6.63e-34*3.00e8/4.00e-19/1e-9;
+const px=85+(lam-400)*2;
+const py=230-energy*360;
+const cx=85+(cutoff-400)*2;
+const ty=230-0.400*360;
+arrow(85,230,585,230,muted,2);
+arrow(85,230,85,33,muted,2);
+mark(603,230,"λ",muted);
+mark(56,34,"Eγ",muted);
+dash(85,ty,570,ty,violet,2);
+mark(605,ty,"ΔE",violet);
+dash(cx,ty,cx,230,muted,1);
+for(let i=0;i<80;i++){
+const a=400+240*i/80;
+const b=400+240*(i+1)/80;
+const ya=230-(6.63e-34*3.00e8/(a*1e-9)/1e-18)*360;
+const yb=230-(6.63e-34*3.00e8/(b*1e-9)/1e-18)*360;
+line(85+(a-400)*2,ya,85+(b-400)*2,yb,blue,3);
+}
+line(85,245,cx,245,blue,5);
+line(cx,238,cx,252,blue,2);
+dash(px,py,px,230,gold,1);
+line(px,py,px,ty,energy>=0.400?aqua:red,4);
+ring(cx,ty,6,violet,2);
+dot(px,py,6,gold);
+mark(cx,269,"λₘ",blue);
+meter("波长",lam,0,"nm",blue)
+meter("单颗能量",energy,3,"aJ",gold)

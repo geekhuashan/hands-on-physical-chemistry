@@ -1,0 +1,74 @@
+电流表到两安培要拧到几伏？
+内阻 0.30 Ω
+内阻 0.15 Ω
+拧动旋钮|顺时针拧动左侧旋钮，电解槽电流从零抬升。右图白色虚线标出可逆电压。|U_{\rm rev}=\varphi_{a,\rm eq}-\varphi_{c,\rm eq}
+拆开槽压|沿右图金点下方从白色虚线往上看，青段和紫段分别补偿两极的偏移，红段补上欧姆压降。|U=U_{\rm rev}+\eta_a-\eta_c+IR
+对齐电流|把金点推到最右侧的两安培刻线，再切换内阻，红段缩短，金点随端电压一起落低。|\Delta U=I\Delta R
+假设界面条件相同，过渡段的超电势用对数曲线示意，电流到两安培时，内阻减半让端电压从二点一零伏降到一点八零伏。
+电解槽与旋钮
+电流与槽压
+拧高电压
+===画面===
+const r=k===0?0.30:0.15, current=2*t, loss=log(1+current)/log(3);
+const voltage=1.2+0.3*loss+current*r, sweep=-2.45+2.55*(voltage-1.2)/0.9;
+const gx=382, gy=247, sx=101, sy=88, px=gx+sx*current, base=gy-sy*1.2;
+const ay=base-sy*0.20*loss, cy=ay-sy*0.10*loss, py=gy-sy*voltage;
+frame(37,32,239,236,faint,1.5,0.65,15);
+box(48,99,216,148,blue,0.08,12);
+box(51,136,210,108,blue,0.16,8);
+line(53,136,259,136,blue,2,0.72);
+frame(48,99,216,148,muted,2,0.84,12);
+line(53,104,259,104,ink,1.5,0.24);
+line(84,85,84,59,aqua,2,0.76);
+line(84,59,217,59,aqua,2,0.76);
+line(227,83,227,88,violet,2,0.8);
+line(227,88,226,88,violet,2,0.8);
+line(226,88,226,115,violet,2,0.8);
+box(75,84,18,137,aqua,0.88,5);
+box(217,112,18,109,violet,0.9,5);
+line(88,96,88,211,ink,1,0.45);
+line(222,123,222,211,ink,1,0.38);
+line(57,157,64,157,muted,1.5,0.7);
+line(57,179,64,179,muted,1.5,0.7);
+line(57,201,64,201,muted,1.5,0.7);
+line(57,223,64,223,muted,1.5,0.7);
+arc(241,59,28,-2.45,0.10,muted,2,0.65);
+arc(241,59,28,-2.45,sweep+0.001,gold,2,0.9);
+dot(241,59,22,blue,0.32);
+ring(241,59,22,ink,1.5,0.76);
+line(241,59,241+16*cos(sweep),59+16*sin(sweep),gold,3);
+dot(241,59,3,gold);
+for(let i=0;i<8;i++){
+const phase=(i+0.6)/4+0.95*t*t, fraction=phase-floor(phase), lane=i<4?0:1;
+const xx=lane===0?207-102*fraction:105+102*fraction, yy=158+lane*45+7*sin(i*2.4);
+ring(xx,yy,5,lane===0?aqua:violet,1.5,0.55+0.35*t);
+}
+arrow(170,174,170-40*t,174,aqua,2,t);
+arrow(140,220,140+40*t,220,violet,2,t);
+for(let i=0;i<5;i++){
+const y=gy-44*i;
+line(gx,y,595,y,faint,1,0.5);
+}
+dash(584,gy,584,48,muted,1,0.43);
+dash(gx,base,595,base,ink,1.4,0.65);
+arrow(gx,gy,606,gy,muted,1.8,0.9);
+arrow(gx,gy,gx,34,muted,1.8,0.9);
+mark(363,43,"U",muted);
+mark(609,266,"I",muted);
+for(let i=0;i<64;i++){
+const a=i/32, b=(i+1)/32, ya=gy-sy*(1.2+0.3*log(1+a)/log(3)+r*a), yb=gy-sy*(1.2+0.3*log(1+b)/log(3)+r*b);
+const end=min(b,max(a,current)), ye=gy-sy*(1.2+0.3*log(1+end)/log(3)+r*end);
+line(gx+sx*a,ya,gx+sx*b,yb,blue,2,0.44);
+if(current>a){
+line(gx+sx*a,ya,gx+sx*end,ye,gold,2.6,0.92);
+}
+}
+dash(px,gy,px,base,muted,1.2,0.66);
+dash(gx,py,px,py,muted,1.2,0.6);
+line(px,base,px,ay,aqua,5);
+line(px,ay,px,cy,violet,5);
+line(px,cy,px,py,red,5);
+ring(gx,base,4,ink,1.5,0.9);
+dot(px,py,4.5,gold);
+meter("电流",current,2,"A",blue);
+meter("端电压",voltage,2,"V",gold);

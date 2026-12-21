@@ -1,0 +1,35 @@
+贴着同一面，氧浓度为何不同？
+增加外侧氧浓度
+示意中，虚线是外侧气体和蓝膜的交界。温度固定且界面达到局部平衡时，绿框内的膜层与左侧等体积气体的浓度比就是K。c_o从4升到8，c_m(0)也从1升到2。右侧c_i始终为零，贴着它的膜层也为零。
+===画面===
+const co=4+4*t
+const K=0.25
+const cm=K*co
+frame(67,76,506,148,muted,2,1,18)
+box(69,78,176,144,aqua,0.07,15)
+box(395,78,176,144,aqua,0.07,15)
+box(245,77,150,146,blue,0.16)
+line(395,77,395,223,blue,2)
+dash(245,66,245,234,blue,2)
+frame(155,102,74,96,aqua,2,0.85,6)
+frame(260,102,74,96,aqua,2,0.85,6)
+for(let i=0;i<16;i++){
+const col=i-4*floor(i/4)
+const row=floor(i/4)
+const order=4*col+row
+dot(168+16*col,115+22*row,3.8,aqua,clip(2*co-order))
+}
+for(let i=0;i<4;i++){
+const col=i-2*floor(i/2)
+const row=floor(i/2)
+dot(279+35*col,126+46*row,3.8,aqua,clip(2*cm-i))
+}
+line(155,209,229,209,aqua,2)
+line(260,209,334,209,aqua,2)
+mark(191,55,"cₒ",ink)
+mark(297,55,"cₘ",blue)
+mark(478,55,"cᵢ",ink)
+mark(245,257,"0",ink)
+mark(395,257,"L",ink)
+meter("外气浓度",co,2,"mol/m³",aqua)
+meter("外端膜浓度",cm,2,"mol/m³",blue)

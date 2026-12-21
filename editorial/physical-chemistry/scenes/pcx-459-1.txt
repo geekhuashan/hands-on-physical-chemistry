@@ -1,0 +1,32 @@
+氢气为什么占两倍体积？
+推进反应
+示意中，左边水槽起初有两摩尔水。反应进行到一半，水少了一摩尔，蓝筒添一摩尔氢气，青筒添半摩尔氧气。同温同压下，每摩尔气体占的体积一样。两筒一样粗，式子里的两个系数就显成了两倍柱长。
+===画面===
+const water = 132*(1-t)
+const hydrogen = 274*t
+const oxygen = 137*t
+line(179,153,230,153,muted,12)
+line(230,153,230,93,muted,12)
+line(230,153,230,213,muted,12)
+line(230,93,274,93,muted,12)
+line(230,213,274,213,muted,12)
+arrow(192,153,219,153,ink,2)
+arrow(239,93,265,93,blue,2)
+arrow(239,213,265,213,aqua,2)
+box(62,220-water,111,water,violet,0.26)
+line(62,220-water,173,220-water,violet,2)
+frame(62,77,117,143,ink,2,6)
+dash(67,88,174,88,muted,1)
+frame(274,71,274,44,ink,2,5)
+frame(274,191,274,44,ink,2,5)
+box(274,73,hydrogen,40,blue,0.35)
+box(274,193,oxygen,40,aqua,0.4)
+line(274+hydrogen,73,274+hydrogen,113,blue,3)
+line(274+oxygen,193,274+oxygen,233,aqua,3)
+dash(411,65,411,122,muted,1)
+dash(411,185,411,242,muted,1)
+mark(120,51,"H₂O",violet)
+mark(411,43,"H₂",blue)
+mark(411,268,"O₂",aqua)
+meter("生成氢气",2*t,2,"mol",blue)
+meter("生成氧气",t,2,"mol",aqua)

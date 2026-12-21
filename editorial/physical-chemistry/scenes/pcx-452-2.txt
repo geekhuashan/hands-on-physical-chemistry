@@ -1,0 +1,31 @@
+取十的幂怎么找回活度？
+移动反查线
+上尺读出（K−E）除以 S，琥珀线把它接到下尺的十次幂读数。比如上尺对准 −5，下尺就是 10⁻⁵。蓝点是纯氟参照。沿线反查右杯的 E，下尺会读到两份贡献的和。
+===画面===
+const aB=lerp(0.0002,0.00005,t)
+const total=0.00001+0.05*aB
+const exponent=log10(total)
+const top=100+420*(exponent+5)/log10(2)
+const bottom=100+420*(total/0.00001-1)
+line(100,88,520,88,muted,2)
+line(100,211,520,211,muted,2)
+dash(100,88,100,211,blue,2)
+for(let i=0;i<5;i++){
+const multiple=1+i/4
+const upper=100+420*log10(multiple)/log10(2)
+const lower=100+105*i
+line(upper,81,upper,95,muted,2)
+line(lower,204,lower,218,muted,2)
+line(upper,96,lower,203,faint,2)
+}
+arrow(top,94,bottom,203,gold,4)
+dot(top,88,6,gold)
+dot(bottom,211,6,gold)
+dot(100,211,6,blue)
+mark(100,59,"−5",ink)
+mark(100,248,"10⁻⁵",ink)
+mark(520,248,"2×",ink)
+mark(566,88,"lg",ink)
+mark(566,211,"a",ink)
+meter("幂指数",exponent,3,"",gold)
+meter("表观氟活度",total,8,"",blue)

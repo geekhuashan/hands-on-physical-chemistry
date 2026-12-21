@@ -1,0 +1,33 @@
+约等号省掉了哪一截？
+加快第一步
+从蓝段末端截出去的金色小尾巴是 1/k₁，下方把它放大。k₁ 从每秒二升到每秒二十，尾巴从零点五秒缩到零点零五秒。蓝段 1/k₂ 始终是十秒，所以用它估算全程时，少算的正是这截尾巴。
+===画面===
+const rateFirst = 2*pow(10,t)
+const rateSecond = 0.1
+const first = 1/rateFirst
+const second = 1/rateSecond
+const start = 70
+const join = start+46*second
+const end = join+46*first
+const detailRight = 486
+const detailJoin = detailRight-12*(end-join)
+line(start,85,join,85,violet,2)
+line(start,79,start,91,violet,2)
+line(join,79,join,91,violet,2)
+box(start,102,join-start,31,blue,0.2)
+frame(start,102,join-start,31,blue,2)
+box(join,102,end-join,31,gold,0.48)
+line(end,98,end,137,gold,2)
+line(join,98,join,137,ink,2)
+dash(join,138,detailJoin,198,muted,1)
+dash(end,138,detailRight,198,muted,1)
+box(detailJoin-64,198,64,43,blue,0.2)
+box(detailJoin,198,detailRight-detailJoin,43,gold,0.4)
+line(detailJoin-64,198,detailRight,198,ink,2)
+line(detailJoin-64,241,detailRight,241,ink,2)
+line(detailJoin,198,detailJoin,245,ink,2)
+line(detailRight,198,detailRight,245,gold,2)
+mark(300,56,"t̄₂",violet)
+mark((detailJoin+detailRight)/2,268,"t̄₁",ink)
+meter("第一步速率",rateFirst,1,"s⁻¹",blue)
+meter("少算时间",first,2,"s",gold)

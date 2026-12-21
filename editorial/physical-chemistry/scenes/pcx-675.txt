@@ -1,0 +1,73 @@
+细条滑快一倍，豆浆膜多拽多少？
+终速5毫米/秒
+终速10毫米/秒
+错开液面|向右滑动上方细条，下方细条固定，青色泡点离滑条越近就被带得越远。|\dot{\gamma}_s=U/w
+沿边摊力|看青色速度箭头从定边向滑边逐级变长，速度差除以缝宽，再乘表面剪切黏度。|\tau_s=\eta_s\dot{\gamma}_s
+读出阻力|沿右图金点向左读总阻力，把每米边缘分到的力乘上实际受力边长。|F_s=L\tau_s=\eta_sLU/w
+示意中缝宽五毫米，受力边长五厘米，滑条达到每秒五毫米时，均匀流动的膜贡献一百微牛阻力。
+豆浆表面
+速度与阻力
+滑动细条
+===画面===
+const target=k===0?5:10, ramp=0.85, a=min(t,ramp), speed=target*a/ramp;
+const travel=target*(a*a/(2*ramp)+max(0,t-ramp)), shift=travel*10.8;
+const shear=speed/5, force=0.002*shear*0.05*1000000;
+const gx=380, gy=244, x=gx+20*speed, y=gy-0.9*force;
+oval(157,153,134,112,faint,0.65);
+oval(157,147,134,108,muted,0.75);
+oval(157,147,127,101,ink,0.84);
+oval(157,147,120,94,gold,0.59);
+oval(157,147,110,85,gold,0.22);
+box(51,114,213,59,blue,0.18,8);
+line(53,116,261,116,blue,1,0.65);
+line(53,170,261,170,blue,1,0.65);
+for(let i=0;i<7;i++){
+const bx=81+i*24, by=192+8*sin(i*0.8);
+ring(bx,by,2.5+1.4*cos(i),ink,1,0.62);
+}
+box(54,165,179,10,muted,1,4);
+line(59,168,228,168,ink,1,0.68);
+for(let i=0;i<8;i++){
+const tx=65+i*21;
+line(tx,169,tx,173,faint,1,0.8);
+}
+frame(55,108,168,10,muted,1,0.7,4);
+box(55+shift,108,168,10,blue,1,4);
+line(60+shift,111,217+shift,111,ink,1,0.76);
+for(let i=0;i<8;i++){
+const tx=66+i*21+shift;
+line(tx,113,tx,116,ink,1,0.65);
+}
+dash(105,117,105,166,ink,1,0.58);
+line(105,166,105+shift,116,aqua,2,0.85);
+for(let i=0;i<7;i++){
+const q=i/6, py=166-50*q, px=105+shift*q;
+dot(px,py,3.2,aqua);
+if(i>0&&speed>0.12){
+arrow(174+shift*q,py,174+shift*q+3.2*speed*q,py,aqua,1.2,0.9);
+}
+}
+if(speed>0.12){
+arrow(177+shift,95,177+shift+2.5*speed,95,blue,2,0.95);
+arrow(141+shift,95,141+shift-2.5*speed,95,gold,2,0.95);
+}
+for(let i=0;i<5;i++){
+const xx=gx+40*i, yy=gy-36*i;
+line(xx,60,xx,gy,faint,1,0.7);
+line(gx,yy,580,yy,faint,1,0.7);
+}
+arrow(gx,gy,604,gy,muted,1.5);
+arrow(gx,gy,gx,39,muted,1.5);
+mark(602,266,"U",ink);
+mark(353,43,"Fₛ",ink);
+dash(gx,gy,580,64,muted,1.5,0.8);
+ring(gx,gy,4,muted,1.5);
+ring(480,154,4,blue,1.5);
+ring(580,64,4,blue,1.5);
+line(gx,gy,x,y,aqua,3,0.96);
+dash(gx,y,x,y,gold,1,0.7);
+dash(x,y,x,gy,gold,1,0.7);
+ring(x,y,9,gold,1.4,0.65);
+dot(x,y,4.8,gold);
+meter("滑条速度",speed,2,"mm/s",blue);
+meter("膜阻力",force,1,"μN",gold);

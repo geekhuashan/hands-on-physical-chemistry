@@ -1,0 +1,31 @@
+多出的六点正好占几成？
+提高目标值
+横向每格代表一克活性物，青色底层表示全用低值组分时的起点。金色上层表示换入高值组分带来的增量，括线标出换入份额。目标值为十一时，金色占六格，对应十克里换六克。
+===画面===
+const target = 5 + 10*t
+const fill = 420*t
+const edge = 110 + fill
+box(110,188,420,48,aqua,0.73)
+box(110,92,420,96,faint,0.28)
+if(t>0){
+box(110,92,fill,96,gold,0.7)
+}
+for(let i=1;i<10;i++){
+line(110+i*42,92,110+i*42,236,muted,1,0.48)
+}
+frame(110,92,420,144,ink,2,0.78)
+line(110,188,530,188,ink,2,0.8)
+line(edge,87,edge,188,gold,3)
+dot(edge,79,4,gold)
+if(t>0){
+line(110,57,edge,57,muted,1.5)
+line(edge,51,edge,63,muted,1.5)
+}
+line(110,51,110,63,muted,1.5)
+mark(110+fill/2,35,"w₁",ink)
+dash(68,188,101,188,muted,1)
+dash(68,92,101,92,muted,1)
+mark(48,188,"H₂",ink)
+mark(48,92,"H₁",ink)
+meter("目标值",target,1,"",gold)
+meter("高值占比",100*t,0,"%",blue)

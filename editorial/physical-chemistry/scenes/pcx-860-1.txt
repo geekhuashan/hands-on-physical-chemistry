@@ -1,0 +1,29 @@
+两项换位后为什么变号？
+交换两栏
+用下文的算例示意。蓝卡上的a₁b₂表示χₐ(1)χᵦ(2)，紫卡是另一项。两张卡沿弧线换位，原来有值的蓝卡从加号下移到减号下，分子就从4变成−4。下方的√2保持原样，所以Ψ也跟着翻号。
+===画面===
+const xA = lerp(176,464,t)
+const xB = lerp(464,176,t)
+const yA = 137-59*sin(pi*t)
+const yB = 137+59*sin(pi*t)
+const d = t < 0.5 ? 4 : -4
+for(let i=0;i<20;i++){
+const u = i/20
+const v = (i+1)/20
+line(lerp(176,464,u),137-59*sin(pi*u),lerp(176,464,v),137-59*sin(pi*v),blue,1,0.24)
+line(lerp(464,176,u),137+59*sin(pi*u),lerp(464,176,v),137+59*sin(pi*v),violet,1,0.24)
+}
+mark(176,34,"+",ink)
+mark(464,34,"−",ink)
+box(xA-68,yA-25,136,50,blue,0.14,9)
+frame(xA-68,yA-25,136,50,blue,2,1,9)
+mark(xA-26,yA,"a₁",blue)
+mark(xA+26,yA,"b₂",blue)
+box(xB-68,yB-25,136,50,violet,0.14,9)
+frame(xB-68,yB-25,136,50,violet,2,1,9)
+mark(xB-26,yB,"b₁",violet)
+mark(xB+26,yB,"a₂",violet)
+line(95,235,545,235,ink,2)
+mark(320,265,"√2",ink)
+meter("分子",d,0,"m⁻³",gold)
+meter("总振幅",d/sqrt(2),2,"m⁻³",blue)

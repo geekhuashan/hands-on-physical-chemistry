@@ -1,0 +1,36 @@
+这一度的熵增怎么攒到1.423？
+扫过一度
+圆盘是示意，蓝半径对应当时的T。每升一小步，沿切线前进一小段，再用半径一除，得到转过的小角，对应dT/T。琥珀弧把小角一路加起来，对应ln(T/T₁)。乘上418，走满一度就得到约1.423焦耳每开尔文。
+===画面===
+const temp = 293.15+t
+const ratio = log(temp/293.15)
+const theta0 = pi
+const theta = theta0+340*ratio
+const r = 99*temp/293.15
+const px = 350+r*cos(theta)
+const py = 164+r*sin(theta)
+const tx = -sin(theta)
+const ty = cos(theta)
+oval(353,172,130,100,faint,0.65)
+oval(350,164,104,104,blue,0.10)
+ring(350,164,104,muted,2)
+ring(350,164,99,faint,1)
+for(let i=0;i<24;i++){
+const a = i*pi/12
+line(350+95*cos(a),164+95*sin(a),350+102*cos(a),164+102*sin(a),muted,1)
+}
+dash(350,164,211,164,muted,2)
+line(350,164,px,py,blue,4)
+if(t>0){
+arc(350,164,125,theta0,theta,gold,5)
+}
+dot(225,164,4,gold)
+dot(350,164,5,ink)
+dot(px,py,5,blue)
+arrow(px,py,px+35*tx,py+35*ty,aqua,3)
+mark(204,186,"T₁",ink)
+mark(350+53*cos(theta)+21*tx,164+53*sin(theta)+21*ty,"T",ink)
+mark(px+53*tx,py+53*ty,"dT",ink)
+mark(170,111,"ln",ink)
+meter("绝对温度",temp,2,"K",blue)
+meter("累计熵增",418*ratio,3,"J/K",gold)

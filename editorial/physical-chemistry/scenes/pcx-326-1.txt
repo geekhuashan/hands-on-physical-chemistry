@@ -1,0 +1,29 @@
+总权重Q是怎么拼出来的？
+调高温度
+把两态权重画成一条胶带。蓝段是低态，Eₛ为零，所以长为1。金段是高态，升温到330 K时从0.500伸到约0.533。两段首尾相接，括线下的总长就是Q，金段占全带的份额就是高态概率。
+===画面===
+const T=300+30*t
+const w=exp(-300*log(2)/T)
+const Q=1+w
+const left=70
+const scale=320
+const seam=left+scale
+const end=left+scale*Q
+box(left,101,scale,55,blue,0.22)
+box(seam,101,scale*w,55,gold,0.45)
+frame(left,101,scale*Q,55,ink,2)
+line(seam,101,seam,156,ink,2)
+for(let i=0;i<11;i++){
+const x=left+scale*i/10
+line(x,145,x,155,i==10?ink:blue,1.5)
+}
+line(left+scale*1.5,141,left+scale*1.5,154,gold,1.5)
+mark(left+scale/2,76,"1",blue)
+mark(seam+scale*w/2,76,"w",ink)
+dash(seam,165,seam,184,muted,1)
+line(left,191,left,202,muted,2)
+line(left,202,end,202,muted,2)
+line(end,191,end,202,muted,2)
+mark((left+end)/2,228,"Q",ink)
+meter("高态权重",w,3,"1",gold)
+meter("总权重",Q,3,"1",blue)

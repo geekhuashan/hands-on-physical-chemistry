@@ -1,0 +1,38 @@
+能量涨一成，速率也涨一成吗？
+加热氦气
+示意图用正方形的边长表示氦的均方根速率，面积就对应 v²。氦原子的质量固定，能量从 6.21 涨到约 6.83 zJ，面积也涨一成。看右边和上边添出的金色部分，两边一起伸长才多出这些面积，每条边只需长约百分之五。
+===画面===
+const T=300+30*t
+const m=6.64e-27
+const E=1.5*1.38e-23*T
+const v=sqrt(2*E/m)
+const base=174
+const side=base*sqrt(T/300)
+const x=206
+const y=234
+const top=y-side
+const right=x+side
+box(x,y-base,base,base,blue,0.19)
+if(side>base){
+box(x,top,side,side-base,gold,0.48)
+box(x+base,y-base,side-base,base,gold,0.48)
+}
+for(let i=1;i<6;i++){
+const d=base*i/6
+line(x+d,y-base,x+d,y,blue,1,0.27)
+line(x,y-d,x+base,y-d,blue,1,0.27)
+}
+frame(x,top,side,side,gold,2)
+dash(x,y-base,x+base,y-base,blue,2)
+dash(x+base,y-base,x+base,y,blue,2)
+line(x,249,right,249,muted,2)
+line(x,243,x,255,muted,2)
+line(right,243,right,255,muted,2)
+mark((x+right)/2,272,"vᵣₘₛ",ink)
+line(right+18,top,right+18,y,muted,2)
+line(right+12,top,right+24,top,muted,2)
+line(right+12,y,right+24,y,muted,2)
+mark(right+62,(top+y)/2,"vᵣₘₛ",ink)
+mark(x+base/2,y-base/2,"⟨v²⟩",ink)
+meter("平均平动能",E/1e-21,2,"zJ",gold)
+meter("氦均方根速率",v,0,"m/s",blue)

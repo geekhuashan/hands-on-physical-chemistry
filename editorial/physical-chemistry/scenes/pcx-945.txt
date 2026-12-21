@@ -1,0 +1,78 @@
+同样洗十轮，多添水能少剩多少？
+每轮添20毫升
+每轮添60毫升
+看刻线|清水沿蓝线注入量杯，液面升到本轮最高处，混匀后再降回同一条刻线。|q=\frac{V_{\text{留}}}{V_{\text{总}}}
+逐轮相乘|注水时琥珀点停在原处，抽水时才沿线下降，每轮结束都把上轮余量乘以留液比例。|m_{j+1}=qm_j
+十轮余量|沿虚线读琥珀点的高度，纵轴每降一格余量就缩到十分之一，末点由十次连乘得到。|m_{10}=8q^{10}\,\mathrm{mg}
+示意用虹吸排液，假设每轮混匀且杯壁不挂液也不释出溶质，添二十毫升时十轮后约剩零点零零七八毫克。
+透明量杯
+溶质余量
+反复加水排液
+===画面===
+const added=k===0?20:60,q=20/(20+added),s=10*clip(t/0.94),j=min(9,floor(s)),p=s-j;
+const fill=ease(p,0.02,0.33),drain=ease(p,0.49,0.96),v=20+added*(fill-drain);
+const before=8*pow(q,j),mass=before*(1-(1-q)*drain),conc=mass/v;
+const sy=245-2.15*v,low=202,high=245-2.15*(20+added);
+const inflow=ease(p,0,0.07)*(1-ease(p,0.28,0.34)),outflow=ease(p,0.48,0.56)*(1-ease(p,0.89,0.97));
+const depth=-log10(mass/8),step=-log10(q),n=j+depth/step-j;
+const gx=380,gy=47,dx=21,dy=30,baseline=241,px=gx+dx*n,py=gy+dy*depth;
+box(27,254,260,15,faint,0.65,7);
+box(68,49,144,199,blue,0.07,12);
+line(52,49,69,58,muted,3);
+dash(70,high,210,high,blue,1,0.55);
+box(71,sy,138,245-sy,aqua,0.13,2);
+box(71,sy,138,245-sy,gold,0.8*pow(clip(conc/0.4),0.52),2);
+line(72,sy,208,sy,aqua,2,0.9);
+line(77,sy+4,203,sy+4,ink,1,0.23);
+for(let i=0;i<9;i++){
+const yy=245-21.5*i;
+line(i-2*floor(i/2)===0?185:195,yy,208,yy,muted,1,0.75);
+}
+dash(73,low,184,low,gold,1.4,0.8);
+line(185,low,210,low,gold,2.4);
+line(69,58,69,232,muted,3);
+arc(82,232,13,pi/2,pi,muted,3);
+line(82,245,197,245,muted,3);
+arc(197,232,13,0,pi/2,muted,3);
+line(210,232,210,49,muted,3);
+line(204,49,218,49,muted,2);
+line(80,67,80,233,ink,1,0.16);
+box(91,25,44,8,muted,0.85,3);
+box(125,28,10,13,muted,1,3);
+line(130,42,130,sy-2,blue,4,inflow);
+for(let i=0;i<5;i++){
+const z=p*9+i/5,f=z-floor(z);
+dot(130,43+f*(sy-47),2.3,aqua,inflow);
+}
+line(166,220,166,49,muted,7,0.65);
+arc(204,49,38,pi,2*pi,muted,7,0.65);
+line(242,49,242,220,muted,7,0.65);
+line(166,220,166,49,aqua,3,outflow);
+arc(204,49,38,pi,2*pi,aqua,3,outflow);
+line(242,49,242,220,aqua,3,outflow);
+arrow(242,221,242,225,aqua,2,outflow);
+box(228,231,49,12,faint,0.8,4);
+line(231,231,274,231,muted,2);
+for(let i=0;i<7;i++){
+const yy=gy+dy*i;
+line(gx,yy,590,yy,faint,1,0.72);
+line(gx-4,yy,gx,yy,muted,1.2);
+}
+arrow(gx,baseline,gx,28,muted,1.7);
+arrow(gx,baseline,607,baseline,muted,1.7);
+mark(360,35,"m",ink);
+mark(608,259,"n",ink);
+line(gx,gy,590,gy+10*dy*step,blue,2,0.55);
+line(gx,gy,px,py,aqua,3,0.95);
+for(let i=0;i<11;i++){
+const xx=gx+dx*i,yy=gy+dy*step*i;
+line(xx,baseline-3,xx,baseline+4,muted,1);
+dot(xx,yy,2.8,i<=n?aqua:blue,i<=n?1:0.53);
+}
+dash(gx,py,px,py,gold,1,0.55);
+dash(px,py,px,baseline,gold,1,0.55);
+ring(gx,gy,5,aqua,1.2,0.85);
+ring(px,py,8,gold,1.2,0.65);
+dot(px,py,4.4,gold);
+meter("杯中体积",v,1,"mL",blue);
+meter("溶质余量",mass,mass>=0.001?4:10,"mg",gold);

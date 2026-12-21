@@ -1,0 +1,35 @@
+活塞走这段要做多少功？
+提高气体温度
+假设外压p恒为100千帕，图中放大了活塞行程。灰虚线是起点，青色是活塞扫出的ΔVₘ。升温10开尔文时，p乘这块新增体积，和R乘ΔT都给出约83.1焦耳每摩尔。
+===画面===
+const pressure=100000
+const gasR=8.314
+const rise=10*t
+const volume=gasR*rise/pressure
+const start=299
+const face=start+180*volume/(gasR*10/pressure)
+box(73,94,start-73,112,blue,0.11)
+if(face>start){
+box(start,94,face-start,112,aqua,0.37)
+}
+line(72,84,532,84,ink,3)
+line(72,94,532,94,muted,2)
+line(72,206,532,206,muted,2)
+line(72,216,532,216,ink,3)
+line(72,84,80,104,muted,2)
+line(80,104,72,121,muted,2)
+line(72,180,80,197,muted,2)
+line(80,197,72,216,muted,2)
+dash(start,74,start,237,muted,2)
+box(face+17,145,559-face-17,10,muted,1,2)
+box(face,96,17,108,gold,1,3)
+line(face,97,face,203,ink,2)
+line(face+9,105,face+9,195,ink,1,0.5)
+arrow(face+77,123,face+22,123,red,3)
+mark(face+50,104,"p",red)
+line(start,233,face,233,aqua,2)
+line(start,228,start,238,aqua,2)
+line(face,228,face,238,aqua,2)
+mark((start+face)/2,259,"ΔVₘ",aqua)
+meter("摩尔体积差",volume,6,"m³/mol",aqua)
+meter("摩尔膨胀功",pressure*volume,1,"J/mol",gold)

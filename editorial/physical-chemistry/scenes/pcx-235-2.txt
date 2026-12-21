@@ -1,0 +1,34 @@
+余液越少，为何这一步涨得越多？
+缩短余液槽
+金片表示固定的凝固小步。放大框按余液原浓度核算溶质，左半被新层带走，右半留在余液。括线量的是这一步开始前的余液份额，缩到四分之一时，按微分式估算的相对增幅由0.50％升至2.00％。
+===画面===
+const f = 0.75*t
+const step = 0.01
+const liquid = 1/sqrt(1-f)
+const front = 62+516*f
+const tip = front+516*step
+const cx = 291+100*t
+const half = 44*liquid
+const left = cx-half
+const right = cx+half
+box(62,176,516,66,aqua,0.16+0.10*(liquid-1),6)
+if (f>0) {
+box(62,176,516*f,66,blue,0.31)
+}
+box(front,176,516*step,66,gold)
+frame(62,176,516,66,ink,2,6)
+dash(front,171,left,106,muted,1)
+dash(tip,171,right,106,muted,1)
+box(left,66,half,38,gold,0.73)
+box(cx,66,half,38,aqua,0.62)
+frame(left,66,2*half,38,ink,1,3)
+line(cx,66,cx,104,ink,1)
+mark(cx-half/2,44,"k",gold)
+mark(cx+half/2,44,"1−k",aqua)
+arrow(right+8,111,543,167,aqua,3)
+line(front,253,578,253,muted,1)
+line(front,248,front,258,muted,1)
+line(578,248,578,258,muted,1)
+mark((front+578)/2,273,"余液",aqua)
+meter("余液份额",100*(1-f),1,"%",aqua)
+meter("相对增幅",100*0.50*step/(1-f),2,"%",blue)

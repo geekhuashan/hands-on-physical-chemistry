@@ -1,0 +1,34 @@
+顶板升高，两拱怎么分？
+拉高顶板
+金绳从底板到顶板正好有两拱，每拱占λz的一半。把箱高Lz从1纳米拉到2纳米，两段蓝色括线就各从0.5纳米变成1纳米，红色零点始终把两拱分在等高的两段里。
+===画面===
+const h=1+t
+const top=247-94*h
+const mid=(top+247)/2
+box(144,top,310,247-top,faint,0.24)
+line(144,top,144,247,muted,3)
+line(454,top,454,247,muted,3)
+box(132,top-5,334,10,ink,0.92,3)
+box(132,247,334,10,ink,0.92,3)
+dash(297,top+5,297,247,muted,1)
+dash(144,mid,454,mid,faint,2)
+for(let i=0;i<48;i++){
+const a=i/48
+const b=(i+1)/48
+line(297+70*sin(2*pi*a),247-(247-top)*a,297+70*sin(2*pi*b),247-(247-top)*b,gold,4)
+}
+dot(297,247,4,ink)
+dot(297,mid,5,red)
+dot(297,top,4,ink)
+line(112,top,112,247,ink,2)
+line(103,top,121,top,ink,2)
+line(103,247,121,247,ink,2)
+mark(77,mid,"Lz",ink)
+line(487,top,487,247,blue,2)
+line(478,top,496,top,blue,2)
+line(478,mid,496,mid,blue,2)
+line(478,247,496,247,blue,2)
+mark(540,(top+mid)/2,"λ/2",blue)
+mark(540,(mid+247)/2,"λ/2",blue)
+meter("箱高",h,2,"nm",ink)
+meter("每拱宽",h/2,2,"nm",blue)

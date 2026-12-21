@@ -1,0 +1,33 @@
+金点怎么从正五走到负二十？
+加大升压
+蓝框的高始终是ΔᵣV的大小，宽是Δp。框在零线下，红箭头就从初值30向下扣掉这块面积。升压从5到10兆帕，宽翻倍，扣掉的量从25变50，金点便从正5越过灰色零线，落到负20。
+===画面===
+const dp=5+5*t
+const right=109+27*dp
+const change=-5*dp
+const result=30+change
+const y=175-3*result
+line(109,105,379,105,muted,1.5)
+dash(right,86,right,220,muted,1)
+box(109,105,right-109,70,blue,0.2)
+frame(109,105,right-109,70,blue,2)
+line(109,191,right,191,blue,1.5)
+line(109,184,109,198,blue,1.5)
+line(right,184,right,198,blue,1.5)
+line(91,105,91,175,blue,1.5)
+line(85,105,97,105,blue,1.5)
+line(85,175,97,175,blue,1.5)
+line(471,66,471,246,muted,1.5)
+dash(424,175,571,175,muted,1.5)
+line(460,85,534,85,blue,2)
+line(471,y,534,y,gold,1.5)
+arrow(534,85,534,y,red,4)
+dot(471,85,4,blue)
+dot(471,y,6,gold)
+mark((109+right)/2,218,"Δp",ink)
+mark(51,140,"ΔᵣV",ink)
+mark(471,44,"ΔᵣG",ink)
+mark(590,175,"0",muted)
+mark(439,85,"30",blue)
+meter("升压",dp,1,"MPa",blue)
+meter("反应自由能",result,1,"J/mol",gold)

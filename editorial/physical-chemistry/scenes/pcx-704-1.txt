@@ -1,0 +1,28 @@
+两格都空，为什么要平方？
+增加占位比例
+把相邻两格的空位比例分别放到方框的两条边上。独立占位的示意里，两条青边都长1−θ，青色交叠区就代表两格都空的概率。θ到一半时，两条边都缩到一半，青色面积便只剩整个方框的四分之一。
+===画面===
+const theta = 0.5*t
+const v = 1-theta
+const s = 176
+const a = s*v
+const x = 206
+const y = 52
+box(x,y,s,s,faint,0.55)
+box(x,y,a,s,blue,0.12)
+box(x,y,s,a,aqua,0.17)
+box(x,y,a,a,aqua,0.62)
+frame(x,y,s,s,muted,1.5)
+line(x+a,y,x+a,y+s,blue,1.5,0.55)
+line(x,y+a,x+s,y+a,aqua,1.5,0.65)
+line(x,y+s+20,x+a,y+s+20,aqua,3)
+line(x,y+s+14,x,y+s+26,aqua,2)
+line(x+a,y+s+14,x+a,y+s+26,aqua,2)
+line(x-20,y,x-20,y+a,aqua,3)
+line(x-26,y,x-14,y,aqua,2)
+line(x-26,y+a,x-14,y+a,aqua,2)
+mark(x+a/2,275,"1−θ",ink)
+mark(145,y+a/2,"1−θ",ink)
+mark(x+a/2,y+a/2,"Pᵥᵥ",ink)
+meter("覆盖率",theta,2,"1",blue)
+meter("空位对概率",v*v,2,"1",aqua)

@@ -1,0 +1,31 @@
+399纳开尔文时，波长有多长？
+降温到门槛
+蓝点的横向间隔表示铷气体在每立方米10²⁰个原子时的特征间距d，约215纳米。降到临界温度约399纳开尔文时，青尺λ长约297纳米，波长与特征间距之比的立方约为2.612。
+===画面===
+const n=pow(10,20)
+const hbar=1.055*pow(10,-34)
+const m=1.44*pow(10,-25)
+const kB=1.381*pow(10,-23)
+const Tc=2*pi*hbar*hbar/(m*kB)*pow(n/2.612,2/3)
+const T=Tc*(4-3*t)
+const lambda=2*pi*hbar/sqrt(2*pi*m*kB*T)
+const d=pow(n,-1/3)
+const gap=137
+const tip=112+gap*lambda/d
+frame(67,84,507,116,blue,2)
+for(let i=0;i<8;i++){
+const row=floor(i/4)
+const col=i-4*row
+dot(112+gap*col,113+58*row,6,blue)
+}
+dash(112,113,112,56,muted,1)
+dash(249,113,249,56,muted,1)
+arrow(180.5,57,112,57,blue,2)
+arrow(180.5,57,249,57,blue,2)
+mark(180.5,31,"d",blue)
+dash(112,171,112,231,muted,1)
+line(tip,221,tip,239,aqua,2)
+arrow(112,230,tip,230,aqua,3)
+mark((112+tip)/2,260,"λ",aqua)
+meter("温度",T*pow(10,9),0,"nK",gold)
+meter("波长",lambda*pow(10,9),0,"nm",aqua)

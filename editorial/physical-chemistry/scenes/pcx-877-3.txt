@@ -1,0 +1,37 @@
+负振幅也能变成亮度吗？
+转过正反角
+箭头长度表示振幅大小，第一项变负时箭头变红并朝左。方片以振幅大小为边长，两片总面积对应双占据轨道的密度。从正转45度滑到反转45度，两项密度从49和1变为1和49。
+===画面===
+const a=pi*(1-2*t)/4
+const p=3*cos(a)+4*sin(a)
+const q=4*cos(a)-3*sin(a)
+const u=20*abs(p)
+const v=20*abs(q)
+const x=194
+const z=446
+const y=228
+line(91,y,549,y,muted,1)
+dash(x,30,x,y,faint,1)
+dash(z,30,z,y,faint,1)
+if(u>0.01){
+box(x-u/2,y-u,u,u,blue,0.25)
+box(x-u/2,y-2*u,u,u,blue,0.14)
+frame(x-u/2,y-u,u,u,blue,2)
+frame(x-u/2,y-2*u,u,u,blue,2)
+}
+box(z-v/2,y-v,v,v,violet,0.26)
+box(z-v/2,y-2*v,v,v,violet,0.14)
+frame(z-v/2,y-v,v,v,violet,2)
+frame(z-v/2,y-2*v,v,v,violet,2)
+line(x-103,253,x+103,253,faint,1)
+line(z-103,253,z+103,253,faint,1)
+dot(x,253,3,muted)
+dot(z,253,3,muted)
+if(u>1){
+arrow(x,253,x+20*p,253,p<0?red:blue,3)
+}
+arrow(z,253,z+20*q,253,violet,3)
+mark(77,253,"ψ₁",blue)
+mark(329,253,"ψ₂",violet)
+meter("第一项密度",2*p*p,1,"电子/nm³",blue)
+meter("第二项密度",2*q*q,1,"电子/nm³",violet)

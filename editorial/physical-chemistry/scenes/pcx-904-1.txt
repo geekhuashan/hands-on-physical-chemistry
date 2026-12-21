@@ -1,0 +1,35 @@
+为什么两颗珠子加速不同？
+增加拉长量
+把图中的弹簧当作示意，假设 κ 为500 N/m，氧和氢分别取16 u、1 u。拉长量从2增至8 pm，两端拉力都增至四倍。红箭头对应 aH，蓝箭头对应 aO，同样的力除以不同质量，氢的加速度就是氧的16倍。
+===画面===
+const x=2+6*t;
+const u=1.66054e-27;
+const f=500*x*1e-12;
+const ah=f/u;
+const ao=f/(16*u);
+const left=235-2*x/17;
+const right=395+32*x/17;
+line(65,205,575,205,muted,2);
+dash(235,85,235,225,faint,2);
+dash(395,85,395,225,faint,2);
+arrow(480,70,560,70,muted,2);
+mark(575,70,"+",muted);
+line(left,150,left+27,150,ink,2);
+for(let i=0;i<16;i++){
+const a=left+27+(right-left-42)*i/16;
+const b=left+27+(right-left-42)*(i+1)/16;
+line(a,150+(i%2==0?0:9),b,150+(i%2==0?9:0),muted,2);
+}
+line(right-15,150,right,150,ink,2);
+dot(left,150,27,blue);
+dot(right,150,12,gold);
+mark(left,104,"O",blue);
+mark(right,112,"H",ink);
+arrow(left,190,left+4*x,190,blue,3);
+arrow(right,190,right-4*x,190,red,3);
+arrow(left,242,left+1.5*x,242,blue,4);
+arrow(right,242,right-24*x,242,red,4);
+mark(left-40,242,"aO",blue);
+mark(right+35,242,"aH",red);
+meter("氢加速度",-ah/1e15,2,"10¹⁵ m/s²",red)
+meter("氧加速度",ao/1e15,2,"10¹⁵ m/s²",blue)

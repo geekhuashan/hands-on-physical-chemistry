@@ -1,0 +1,30 @@
+同样飞一米，谁飞得更快？
+延长飞行时间
+门到探测器的距离L固定为一米。蓝点表示分子出发后一毫秒的位置，蓝色标线Δx表示这段时间内飞过的距离。总飞行时间从2毫秒增至5毫秒时，速率从每秒500米降到200米，标线也随之缩短。
+===画面===
+const time = lerp(0.002,0.005,t)
+const speed = 1/time
+const start = 95
+const end = 545
+const x = start+(end-start)*0.001/time
+line(start,68,end,68,muted,1)
+line(start,61,start,76,muted,2)
+line(end,61,end,76,muted,2)
+mark(320,43,"L",ink)
+frame(start-13,105,13,43,ink,2,3)
+frame(start-13,192,13,43,ink,2,3)
+box(end,105,18,130,aqua,0.18,4)
+frame(end,105,18,130,aqua,2,4)
+line(end+6,113,end+6,227,aqua,2)
+line(end+12,113,end+12,227,aqua,2)
+dash(start,170,end,170,muted,1,0.65)
+line(start,170,x,170,blue,4)
+ring(x,170,12,blue,2,0.4)
+dot(x,170,7,blue)
+dash(x,187,x,236,blue,1,0.65)
+line(start,236,x,236,blue,2)
+line(start,230,start,242,blue,2)
+line(x,230,x,242,blue,2)
+mark((start+x)/2,262,"Δx",blue)
+meter("飞行时间",time*1000,2,"ms",gold)
+meter("速率",speed,0,"m/s",blue)

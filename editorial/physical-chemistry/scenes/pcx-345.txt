@@ -1,0 +1,75 @@
+水刚烧开，氧氢键能多存多少热？
+原频蒸气
+半频对照
+壶口白雾|壶嘴上方的白点示意冷凝液滴，左侧能级图追踪透明蒸气升温时的分子占据。|x=\theta_v/T
+逐级存能|青条按占据概率的平方根伸长，将各级能量按占据概率加权就得到右图曲线。|\frac{U_v}{Nk_B}=\frac{\theta_v}{e^x-1}
+斜率读数|沿蓝线升到三百七十三开尔文，琥珀切线按坐标标度还原后的斜率给出归一热容，半频值更大。|\frac{C_{V,v}}{Nk_B}=\frac{x^2e^x}{(e^x-1)^2}
+假设稀薄水蒸气定容、分子数固定且单模处于热平衡，两档纵轴各自缩放，原频在373开尔文的无量纲热容约为0.00014。
+水壶与能级
+振动储能
+给蒸气升温
+===画面===
+const u=ease(t,0,0.91), temp=300+73*u, theta=k===0?5280:2640, x=theta/temp, q=exp(-x), heat=x*x*q/((1-q)*(1-q));
+const gap=k===0?51:25.5, base=215, top=base-3*gap, a=theta/(exp(theta/temp)-1);
+const unit=165/(theta/(exp(theta/385)-1)), sx=2.55, px=376+(temp-300)*sx, py=245-a*unit;
+box(20,18,274,264,faint,0.09,16);
+box(348,18,272,264,faint,0.09,16);
+line(181,52,181,247,faint,1,0.5);
+arc(92,160,47,pi,2*pi,muted,6,1);
+arc(92,160,40,pi,2*pi,faint,1,0.8);
+box(37,151,109,89,blue,0.12,22);
+box(41,189,101,47,blue,0.31,15);
+line(43,189,140,189,aqua,2,0.8);
+frame(37,151,109,89,ink,2,0.85,22);
+oval(92,152,45,6,muted,0.55);
+oval(92,146,11,4,ink,0.9);
+line(146,174,158,158,ink,2);
+line(146,204,168,162,ink,2);
+line(158,158,160,146,ink,2);
+line(168,162,172,148,ink,2);
+line(159,146,172,148,aqua,3);
+line(48,245,135,245,muted,4,0.65);
+line(109,171,125,171,muted,1,0.7);
+line(114,181,125,181,muted,1,0.7);
+line(114,198,125,198,muted,1,0.7);
+line(109,211,125,211,muted,1,0.7);
+for(let i=0;i<9;i++){
+const h=(i+0.6*t)/9, fx=165-52*h+7*sin(8*h), fy=110-66*h, fr=3+5*h;
+oval(fx,fy,fr*1.6,fr,ink,0.52*(1-h)+0.11);
+oval(fx-5,fy-3,fr,fr*0.7,ink,0.23*(1-h));
+}
+arrow(165,140,165,126,aqua,1.5,0.72);
+line(195,top,195,base,muted,1,0.55);
+for(let i=0;i<4;i++){
+const ly=base-i*gap, probability=(1-q)*pow(q,i), extent=63*sqrt(probability);
+line(195,ly,278,ly,muted,1,0.62);
+line(195,ly-4,195+extent,ly-4,aqua,3,0.95);
+dot(195+extent,ly-4,1.6,aqua,0.95);
+}
+arrow(281,base-3,281,base-gap+3,gold,1.5,0.8);
+for(let i=0;i<5;i++){
+const gy=77+42*i;
+line(376,gy,600,gy,faint,1,0.6);
+}
+arrow(376,245,605,245,muted,1.5);
+arrow(376,245,376,49,muted,1.5);
+mark(375,35,"U_v/(Nk_B)",ink);
+mark(611,261,"T",ink);
+for(let i=0;i<60;i++){
+const left=300+85*i/60, right=left+85/60, end=min(right,max(temp,left));
+const xa=376+(left-300)*sx, xb=376+(right-300)*sx, xe=376+(end-300)*sx;
+const ya=245-unit*theta/(exp(theta/left)-1), yb=245-unit*theta/(exp(theta/right)-1), ye=245-unit*theta/(exp(theta/end)-1);
+line(xa,ya,xb,yb,blue,2,0.45);
+if(end>left){
+line(xa,ya,xe,ye,aqua,3,0.95);
+}
+}
+const y0=245-unit*theta/(exp(theta/300)-1), tangent=heat*unit, back=min(7,(245-py)/tangent), fade=ease(t,0.56,0.69);
+ring(376,y0,4,blue,1.5);
+dash(px,py,px,245,muted,1,0.75);
+dash(376,py,px,py,muted,1,0.65);
+line(px-back*sx,py+back*tangent,px+9*sx,py-9*tangent,gold,2,fade);
+ring(px,py,8,gold,1,0.4);
+dot(px,py,4.5,gold);
+meter("蒸气温度",temp,1,"K",blue);
+meter("归一热容",heat,7,"",gold);

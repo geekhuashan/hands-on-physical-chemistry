@@ -1,0 +1,37 @@
+袋子没变大，空气怎么少了？
+升高囊内温度
+灰色敞口容器代表已撑圆的球囊，青点表示囊内空气，金点示意空气从开口流出。压强p和体积V近似不变，绝对温度T从293升到373开尔文时，空气质量m随之减小，同一体积内的空气也就更稀了。
+===画面===
+const T=293+80*t;
+const V=1000;
+const m=101000*V*0.029/(8.314*T);
+const n=60*293/T;
+line(160,65,160,240,muted,3);
+line(160,240,480,240,muted,3);
+line(480,240,480,65,muted,3);
+line(160,65,280,65,muted,3);
+line(360,65,480,65,muted,3);
+dash(280,65,360,65,faint,2);
+mark(120,150,"V",ink);
+mark(510,150,"p",ink);
+mark(320,265,"T",ink);
+for(let i=0;i<60;i++){
+const col=i-10*floor(i/10);
+const row=floor(i/10);
+const x=181+30*col+5*sin(2*pi*t*(T/293)+i*2);
+const y=92+25*row+5*cos(2*pi*t*(T/293)+i*3);
+if(i<n){
+dot(x,y,4,aqua);
+}
+}
+for(let i=0;i<3;i++){
+const q=clip((60-n-5*i)/6);
+const x=294+17*i;
+const y=76-46*q;
+if(q>0){
+dot(x,y,4,gold,0.8*min(1,5*q,5*(1-q)));
+}
+}
+arrow(346,81,346,34,gold,3);
+meter("囊温",T,0,"K",gold);
+meter("空气质量",m,0,"kg",aqua);

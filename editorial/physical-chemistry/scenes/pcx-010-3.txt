@@ -1,0 +1,33 @@
+室外暖十度，哪一项变小？
+调暖室外空气
+囊温固定为373开尔文。室外升温十度时，括号里的1/Tₒ减小，金点沿蓝线下移。横轴所在高度对应2000牛顿。金点低于紫虚线时，可用升力小于囊布、吊篮和载荷的总重量。
+===画面===
+const To=293+10*t;
+const C=101000*0.029*9.8*1000/8.314;
+const F=C*(1/To-1/373);
+const x=100+440*t;
+const y=245-(F-2000)*0.30;
+const yw=245-(240*9.8-2000)*0.30;
+line(100,245,570,245,muted,2);
+line(100,245,100,40,muted,2);
+mark(580,245,"Tₒ",ink);
+mark(70,40,"F",ink);
+dash(100,yw,550,yw,violet,2);
+mark(580,yw,"mg",violet);
+dash(100,65,540,65,faint,1);
+dash(540,40,540,245,faint,1);
+for(let i=0;i<60;i++){
+const a=293+10*i/60;
+const b=293+10*(i+1)/60;
+const fa=C*(1/a-1/373);
+const fb=C*(1/b-1/373);
+line(100+440*i/60,245-(fa-2000)*0.30,100+440*(i+1)/60,245-(fb-2000)*0.30,blue,3);
+}
+dash(x,y,x,245,gold,2);
+dash(100,y,x,y,gold,2);
+line(x,y,x,yw,gold,4,0.55);
+ring(x,y,8,gold,2);
+dot(x,y,4,gold);
+dot(100,yw,3,violet);
+meter("室外温度",To,0,"K",blue);
+meter("可用升力",round(F/10)*10,0,"N",gold);

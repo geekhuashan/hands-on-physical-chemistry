@@ -1,0 +1,80 @@
+一大卡能让电水壶通电多久？
+恒定1千瓦
+恒定2千瓦
+换算大卡|左边饼干袋上的一大卡换成焦耳，右边青色虚线就是水壶要收到的能量目标。|1\,\mathrm{kcal}_{\mathrm{th}}=4184\,\mathrm{J}
+沿线送电|电线上的光点示意能量流入，右侧金点每向右走一秒，就升高一个功率对应的焦耳数。|E=P\tau
+读出用时|金点到达青色目标线时，沿竖虚线向下读用时，斜线越陡就越早达到同一高度。|\tau=\frac{4184\,\mathrm{J}}{P}
+假设输入功率恒定，拖动可选通电时长，一千瓦档终点的四点一八四秒表示水壶收到一大卡所需的时间。
+饼干与电水壶
+输入能量与时间
+推进通电时间
+===画面===
+const power=1000*(1+k), target=4184, duration=target/power, seconds=t*duration, energy=power*seconds;
+const x0=376, y0=246, sx=48, sy=170/target, xEnd=x0+sx*duration, xNow=x0+sx*seconds, yNow=y0-sy*energy, yGoal=y0-sy*target;
+const xWhole=x0+sx*floor(duration), yWhole=y0-sy*power*floor(duration);
+box(20,18,274,264,faint,0.08,18);
+box(348,18,272,264,faint,0.08,18);
+line(33,226,281,226,muted,1,0.48);
+oval(181,219,73,7,faint,0.28);
+box(29,122,61,98,gold,0.12,8);
+frame(29,122,61,98,gold,1.5,0.75,8);
+line(33,130,86,130,gold,1,0.65);
+line(33,212,86,212,gold,1,0.65);
+dot(59,154,15,gold,0.73);
+dot(54,150,2.1,muted);
+dot(63,147,1.8,muted);
+dot(64,158,2.3,muted);
+dot(54,160,1.7,muted);
+box(37,177,45,26,ink,0.86,3);
+for(let i=0;i<3;i++){
+line(43,183+i*6,75-i*5,183+i*6,muted,1.4,0.95);
+}
+arc(234,131,41,-1.54,1.49,muted,9,0.84);
+arc(234,131,36,-1.48,1.43,ink,1.5,0.48);
+line(118,114,99,81,muted,5);
+line(99,81,126,87,ink,2.5);
+line(126,87,144,108,muted,3);
+box(113,87,132,111,blue,0.13,19);
+box(119,137,120,55,aqua,0.20+0.21*t,12);
+line(121,138,237,138,aqua,2,0.85);
+frame(113,87,132,111,ink,2.4,0.9,19);
+box(127,78,105,11,muted,1,5);
+box(162,66,34,12,muted,1,5);
+line(215,109,215,175,muted,1.25,0.7);
+for(let i=0;i<5;i++){
+line(210,112+14*i,220,112+14*i,ink,1,0.6);
+}
+box(109,198,141,20,muted,0.83,7);
+line(127,187,230,187,gold,2+t*(1+k),0.25+0.7*t);
+dot(231,207,3.5,gold,0.45+0.55*t);
+line(176,218,176,251,muted,4);
+line(62,251,176,251,muted,4);
+box(48,244,16,14,ink,0.84,3);
+line(41,248,49,248,ink,2);
+line(41,254,49,254,ink,2);
+arrow(119,240,148,240,aqua,1.6,0.75);
+for(let i=0;i<4;i++){
+const cycle=(1+k)*t*3+i/4, phase=cycle-floor(cycle), path=138*phase;
+dot(71+min(105,path),251-max(0,path-105),2.4+k*0.6,gold,0.9*sin(pi*phase));
+}
+for(let i=0;i<4;i++){
+const gx=x0+sx*(i+1), gy=y0-sy*(i+1)*1000;
+line(gx,y0,gx,55,faint,1,0.33);
+line(x0,gy,601,gy,faint,1,0.33);
+}
+dash(x0,yGoal,601,yGoal,aqua,1.5,0.85);
+line(x0,y0,xEnd,yGoal,blue,2,0.57);
+line(xWhole,yWhole,xEnd,yGoal,aqua,3,0.8);
+dash(xWhole,yWhole,xWhole,y0,muted,1,0.62);
+arrow(x0,y0,606,y0,muted,1.7);
+arrow(x0,y0,x0,41,muted,1.7);
+mark(359,43,"E",ink);
+mark(608,264,"t",ink);
+dash(xNow,yNow,xNow,y0,gold,1.2,0.7);
+dash(x0,yNow,xNow,yNow,gold,1.2,0.57);
+line(x0,y0,xNow,yNow,gold,3,0.94);
+ring(x0,y0,4.5,ink,1.4,0.83);
+ring(xEnd,yGoal,6,aqua,1.6);
+dot(xNow,yNow,4,gold);
+meter("通电用时",seconds,3,"s",blue);
+meter("输入能量",energy/1000,3,"kJ",blue);

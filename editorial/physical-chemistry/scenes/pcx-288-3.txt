@@ -1,0 +1,29 @@
+拆旧膜为什么要变号？
+移动同温读数
+用后文的假设数据，金色起点代表零。先沿蓝箭头向右走，表示拆旧膜要把M的氧化账变号，再沿紫箭头向左走，表示N接氧。800 K时先加320再减340，红色终点落在零左边，差为负20。
+===画面===
+const temp=800+400*t
+const gm=-400+0.100*temp
+const gn=-500+0.200*temp
+const dg=gn-gm
+const zero=130
+const scale=1.22
+const turn=zero-scale*gm
+const end=zero+scale*dg
+const color=dg<0?red:gold
+line(75,225,565,225,muted,1,0.6)
+dash(zero,76,zero,245,muted,1,0.65)
+dash(turn,92,turn,159,muted,1,0.65)
+arrow(zero,92,turn,92,blue,4)
+arrow(turn,159,end,159,violet,4)
+dash(end,168,end,225,color,1,0.75)
+line(zero,225,end,225,color,5)
+dot(zero,92,5,gold)
+dot(end,159,5,color)
+dot(end,225,5,color)
+mark((zero+turn)/2,66,"−M",blue)
+mark((turn+end)/2,133,"N",violet)
+mark(zero,263,"0",muted)
+mark(205,224,"ΔG°",color)
+meter("温度",temp,0,"K",gold)
+meter("净变化",dg,1,"kJ/mol 反应",color)

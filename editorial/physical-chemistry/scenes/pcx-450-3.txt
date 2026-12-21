@@ -1,0 +1,37 @@
+五份电学功怎么只剩一份？
+配对抵消
+膜内低七十毫伏，每支满长箭头代表一份电学功。两对反向箭头等长缩短，正负读数之和始终等于金色箭头所示的净电学功，约为每摩尔循环六点八千焦。五份浓差功照付。
+===画面===
+const F=96485
+const dphi=0.070
+const elec=F*dphi/1000
+const span=194
+const remaining=span*(1-t)
+const head=min(12,remaining)
+const width=min(4,remaining)
+const seam=320
+line(seam,48,seam,247,muted,2)
+line(seam+7,48,seam+7,247,faint,2)
+mark(102,51,"in",ink)
+mark(540,51,"out",ink)
+for(let i=0;i<2;i++){
+const y=98+52*i
+dash(seam-span,y,seam+span,y,muted,1,0.55)
+ring(seam-span,y,5,blue,1,0.55)
+ring(seam+span,y,5,red,1,0.55)
+if(remaining>0){
+line(seam-remaining,y-9,seam+remaining,y-9,blue,width)
+line(seam+remaining-head,y-9-head/2,seam+remaining,y-9,blue,width)
+line(seam+remaining-head,y-9+head/2,seam+remaining,y-9,blue,width)
+line(seam+remaining,y+9,seam-remaining,y+9,red,width)
+line(seam-remaining+head,y+9-head/2,seam-remaining,y+9,red,width)
+line(seam-remaining+head,y+9+head/2,seam-remaining,y+9,red,width)
+}
+ring(seam+3,y,7+5*t,muted,1,t)
+}
+line(seam-span,220,seam+span,220,faint,1)
+arrow(seam-span,220,seam+span,220,gold,4)
+ring(seam-span,220,6,blue,2)
+mark(563,220,"+",gold)
+meter("未抵正功",(3-2*t)*elec,2,"kJ/mol",blue)
+meter("未抵负功",-2*(1-t)*elec,2,"kJ/mol",red)

@@ -1,0 +1,32 @@
+熵项为什么最后要往上加？
+增大转移熵变
+矩形宽代表固定温度，高代表熵变除以气体常数。红箭头−h表示焓变除以RT后取负，固定下降三格。熵项的两个负号抵消，青箭头s随熵变增大而向上伸长，金点lnK从−2.5升至−1.5。
+===画面===
+const temperature=298
+const gas=8.31
+const enthalpy=3*gas*temperature
+const entropy=gas*(0.5+t)
+const height=50*entropy/gas
+const width=160*temperature/298
+const top=214-height
+const edge=215+width
+const result=entropy/gas-enthalpy/(gas*temperature)
+dash(100,64,553,64,muted,2,0.65)
+arrow(155,64,155,214,red,4)
+line(155,214,215,214,muted,2)
+box(215,top,width,height,aqua,0.17)
+frame(215,top,width,height,aqua,2)
+line(215,233,edge,233,muted,1)
+line(215,226,215,240,muted,1)
+line(edge,226,edge,240,muted,1)
+arrow(edge,214,edge,top,aqua,4)
+dash(edge,top,517,top,aqua,2)
+dash(517,64,517,top,gold,2)
+dot(517,top,7,gold)
+mark(118,64,"0",muted)
+mark(109,133,"−h",red)
+mark(296,258,"T",muted)
+mark(409,213,"s",aqua)
+mark(560,top,"lnK",gold)
+meter("熵项",entropy/gas,2,"1",aqua)
+meter("平衡比对数",result,2,"1",gold)

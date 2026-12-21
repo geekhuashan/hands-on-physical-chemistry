@@ -1,0 +1,32 @@
+球往里走，电位为何升高？
+向内推球
+红箭头表示正试探球受到的电力，方向朝外。金箭头标出从缝内起点向内走过的位移Δx。沿路累加每一小段的电位升幅，就得到读数中的总升幅。向内走过零点零四纳米时，电位升高约零点零四五伏。
+===画面===
+const dx=0.01+0.07*t
+const start=200
+const x=start+3600*dx
+const rise=(0.010/8.85e-12)*dx*1e-9
+line(164,47,186,33,blue,2,0.65)
+line(186,33,186,205,blue,2,0.45)
+line(164,219,186,205,blue,2,0.65)
+line(164,47,164,219,blue,4)
+line(524,47,546,33,violet,2,0.65)
+line(546,33,546,205,violet,2,0.45)
+line(524,219,546,205,violet,2,0.65)
+line(524,47,524,219,violet,4)
+dash(start,96,start,230,muted,1,0.65)
+dash(x,151,x,230,muted,1,0.65)
+line(56,135,x-12,135,muted,10)
+line(56,132,x-12,132,faint,2)
+box(39,122,67,26,ink,1,7)
+line(52,127,52,143,faint,2,0.65)
+line(63,127,63,143,faint,2,0.65)
+dot(x,135,14,gold)
+line(x-5,135,x+5,135,ink,2)
+line(x,130,x,140,ink,2)
+arrow(x,83,x-58,83,red,4)
+mark(x-29,59,"Fₓ",red)
+arrow(start,230,x,230,gold,3)
+mark((start+x)/2,258,"Δx",ink)
+meter("向内位移",dx,3,"nm",gold)
+meter("电位升幅",rise,3,"V",blue)

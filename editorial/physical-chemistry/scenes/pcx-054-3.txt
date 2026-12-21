@@ -1,0 +1,34 @@
+减去入口后还剩什么？
+增加通过时长
+蓝箭头把入口焓带进加热段，金箭头把出口焓带走，红箭头补上两者的差。沿用正文第一路数值，稳态下取0.2至1秒，通过质量从0.2增至1克，净热从518.4增至2592焦，所以共同的ṁ能从两项中提出来。
+===画面===
+const duration=0.2+0.8*t;
+const mass=0.001*duration;
+const hi=84000;
+const ho=2676000;
+const heat=mass*(ho-hi);
+const front=115+390*duration;
+line(55,130,585,130,muted,4);
+line(55,210,585,210,muted,4);
+box(60,132,520,76,blue,0.06);
+frame(215,105,205,130,gold,3,0.9,18);
+dash(195,75,440,75,muted,2);
+dash(195,250,440,250,muted,2);
+dash(195,75,195,250,muted,2);
+dash(440,75,440,250,muted,2);
+for(let i=0;i<12;i++){
+const px=120+i*32;
+if(px<front){
+line(px,143,px,197,aqua,3,0.65);
+}
+}
+line(front,135,front,205,gold,4);
+arrow(70,170,180,170,blue,5);
+arrow(455,170,565,170,gold,9);
+arrow(320,37,320,119,red,7);
+mark(320,265,"Q̇",red);
+mark(119,104,"hᵢ",blue);
+mark(515,104,"hₒ",gold);
+mark(front,228,"Δm",aqua);
+meter("通过质量",mass*1000,1,"g",aqua);
+meter("累计净热",heat,1,"J",red);

@@ -1,0 +1,29 @@
+内能的平方从哪儿来？
+升高铜温
+把电子内能增量画成青色正方形，两个边长都随T变。铜从2升到4开尔文时，两边都加倍，面积就成了四倍。再升一小格主要添两条金边，红角随小格缩小得更快，所以每开尔文的增量随T增长。
+===画面===
+const temperature = lerp(2,4,t)
+const gamma = 0.70
+const step = 0.25
+const scale = 43
+const side = temperature*scale
+const rim = step*scale
+const left = 234
+const bottom = 243
+const right = left+side
+const top = bottom-side
+box(left,top,side,side,aqua,0.22)
+box(left,top-rim,side,rim,gold,0.65)
+box(right,top,rim,side,gold,0.65)
+box(right,top-rim,rim,rim,red,0.75)
+frame(left,top,side,side,aqua,2)
+frame(left,top-rim,side+rim,side+rim,gold,1.5)
+line(left,261,right,261,muted,1.5)
+line(left,256,left,266,muted,1.5)
+line(right,256,right,266,muted,1.5)
+mark((left+right)/2,281,"T",ink)
+mark(left+side/2,bottom-side/2,"ΔUₑ",ink)
+line(right+rim,top-rim/2,right+rim+36,top-rim/2-17,gold,1.5)
+mark(right+rim+66,top-rim/2-19,"ΔT",gold)
+meter("内能增量",gamma*temperature*temperature/2,2,"mJ/mol",aqua)
+meter("电子热容",gamma*temperature,2,"mJ/(mol·K)",gold)

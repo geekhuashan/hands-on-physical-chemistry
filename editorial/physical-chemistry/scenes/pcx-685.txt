@@ -1,0 +1,77 @@
+同一滴水在磨砂玻璃上会摊多宽？
+面积比1.5
+面积比1.2
+放低看|拖动时水珠向两侧铺开而顶端下降，沿右缘金色切线看水滴内侧的夹角。|r=A_{\rm real}/A_{\rm proj}
+算微移|水沿外移时青色水填进细槽，固体换界按真实面积算，水面按投影面积取余弦。|dG/dA=r(\gamma_{SL}-\gamma_{SV})+\gamma_{LV}\cos\theta^*
+读角度|平衡时两项抵消，以光面余弦零点五乘当前面积比，再取反余弦读左侧角度。|\theta^*=\arccos(r\cos60^\circ)
+示意把细槽放大显示，槽内水量忽略不计。玻璃水平、细槽完全充水、滴边可自由移动时，面积比从一增至一点二和一点五，底脚分别宽约百分之六和百分之十七，左侧角度从六十度降到约五十三点一度和四十一点四度。
+磨砂上的水滴
+面积比与余弦
+逐渐加深纹路
+===画面===
+const u=ease(t,0,0.92), target=k===0?1.5:1.2, rough=lerp(1,target,u), cosine=rough*0.5;
+const theta=acos(cosine), halfSlope=tan(theta/2), initialSlope=tan(pi/6);
+const a0=77, a=a0*pow(initialSlope*(3+initialSlope*initialSlope)/(halfSlope*(3+halfSlope*halfSlope)),1/3);
+const radius=a/sin(theta), centerX=153, baseY=184, centerY=baseY+radius*cosine, edge=centerX+a;
+const initialRadius=a0/sin(pi/3), initialCenterY=baseY+initialRadius*0.5;
+const glassX=31, glassW=244, pitch=12.2, depth=pitch*0.5*sqrt(rough*rough-1);
+const axisX=389, axisY=240, plotW=208, plotH=168, xSpan=0.56, ySpan=0.35, yMin=0.45;
+const startY=axisY-plotH*(0.5-yMin)/ySpan, pointX=axisX+plotW*(rough-1)/xSpan, pointY=axisY-plotH*(cosine-yMin)/ySpan;
+const endX=axisX+plotW*(target-1)/xSpan, endY=axisY-plotH*(target*0.5-yMin)/ySpan;
+box(0,0,640,300,faint);
+box(glassX,baseY+depth,glassW,43-depth,blue,0.21,4);
+frame(glassX,baseY+depth,glassW,43-depth,muted,1,0.44,4);
+line(39,218,267,218,ink,1,0.13);
+line(39,211,267,211,blue,1,0.22);
+for(let i=0;i<100;i++){
+const x=glassX+glassW*(i+0.5)/100, phase=(x-glassX)/pitch-floor((x-glassX)/pitch);
+const surfaceY=baseY+depth*(1-abs(2*phase-1)), dx=x-centerX;
+if(abs(dx)<a){
+const top=centerY-sqrt(radius*radius-dx*dx);
+line(x,top,x,surfaceY,aqua,2.5,0.32);
+}
+line(x,surfaceY,x,baseY+depth,blue,2.5,0.22);
+}
+for(let i=0;i<20;i++){
+const x=glassX+i*pitch;
+line(x,baseY,x+pitch/2,baseY+depth,muted,1.2,0.93);
+line(x+pitch/2,baseY+depth,x+pitch,baseY,muted,1.2,0.93);
+}
+for(let i=0;i<64;i++){
+const v0=i/64, v1=(i+1)/64, q0=lerp(-theta,theta,v0), q1=lerp(-theta,theta,v1);
+line(centerX+radius*sin(q0),centerY-radius*cos(q0),centerX+radius*sin(q1),centerY-radius*cos(q1),aqua,2.1);
+}
+for(let i=0;i<24;i++){
+const q0=lerp(-pi/3,pi/3,i/24), q1=lerp(-pi/3,pi/3,(i+0.61)/24);
+line(centerX+initialRadius*sin(q0),initialCenterY-initialRadius*cos(q0),centerX+initialRadius*sin(q1),initialCenterY-initialRadius*cos(q1),ink,1,0.35);
+}
+dash(glassX,baseY,275,baseY,muted,1,0.55);
+line(edge-33,baseY,edge,baseY,gold,1.5,0.9);
+line(edge,baseY,edge-41*cosine,baseY-41*sin(theta),gold,1.7);
+arc(edge,baseY,23,pi,pi+theta,gold,1.9);
+dot(edge,baseY,3.4,gold);
+if(a-a0>3){
+dash(centerX+a0,232,centerX+a0,254,muted,1,0.65);
+arrow(centerX+a0,247,edge,247,gold,1.4,0.85);
+}
+for(let i=0;i<7;i++){
+const y=axisY-i*plotH/7;
+line(axisX,y,axisX+plotW,y,faint,1,0.42);
+}
+for(let i=0;i<6;i++){
+const x=axisX+i*plotW/5.6;
+line(x,axisY-plotH,x,axisY,faint,1,0.42);
+}
+arrow(axisX,axisY,axisX+plotW+8,axisY,muted,1.5);
+arrow(axisX,axisY,axisX,axisY-plotH-11,muted,1.5);
+mark(607,262,"r",muted);
+mark(389,40,"cos",muted);
+line(axisX,startY,endX,endY,blue,2,0.45);
+ring(endX,endY,5.5,blue,1.6,0.8);
+dash(axisX,pointY,pointX,pointY,gold,1,0.55);
+dash(pointX,pointY,pointX,axisY,gold,1,0.55);
+line(axisX,startY,pointX,pointY,aqua,2.6);
+ring(axisX,startY,4.5,ink,1.4,0.76);
+dot(pointX,pointY,4,gold);
+meter("表观角",theta*180/pi,1,"°",gold);
+meter("角余弦",cosine,2,"",aqua);

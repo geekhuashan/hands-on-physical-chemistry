@@ -1,0 +1,27 @@
+为什么零级还有半格能量？
+逐级读能量
+灰虚线标出能量零点，紫括号量的是一整份ℏω。看最下面的金色能级，它比零点高出紫括号的一半，这半格就是公式里的½。往上选一级，整整多出一格ℏω，系数便从½变成了3/2。
+===画面===
+const v = min(2,floor(3*t))
+const y = 207 - 62*v
+const gap = 21.1
+arrow(123,238,123,39,muted,2)
+mark(92,54,"E",ink)
+dash(123,238,509,238,muted,1)
+mark(92,238,"0",muted)
+line(159,207,391,207,v==0?gold:ink,v==0?5:2)
+line(159,145,391,145,v==1?gold:ink,v==1?5:2)
+line(159,83,391,83,v==2?gold:ink,v==2?5:2)
+mark(417,207,"E₀",v==0?gold:ink)
+mark(417,145,"E₁",v==1?gold:ink)
+mark(417,83,"E₂",v==2?gold:ink)
+box(162,y,15,238-y,gold,0.24)
+line(169,y,169,238,gold,2)
+line(161,238,177,238,gold,2)
+dot(169,y,5,gold)
+line(485,83,485,145,violet,2)
+line(477,83,493,83,violet,2)
+line(477,145,493,145,violet,2)
+mark(525,114,"ℏω",violet)
+meter("振动量子数",v,0,"1",blue)
+meter("总能量",(v+0.5)*gap,2,"zJ",gold)

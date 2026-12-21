@@ -1,0 +1,30 @@
+两种压力翻倍，活度变吗？
+同比放大压力
+把每格面积当作等量的压力，蓝色三格是pᵢ，整个二十格是pᵢ⁎。沿用正文假设，甲杯从150帕升到300帕，纯液体读数从1000帕升到2000帕。两块面积一起翻倍，蓝色仍占0.15。
+===画面===
+const scale = 1+t
+const p = 150*scale
+const pStar = 1000*scale
+const side = 37*sqrt(scale)
+const left = 320-2.5*side
+const top = 152-2*side
+const right = left+5*side
+const bottom = top+4*side
+box(left,top,5*side,4*side,violet,0.12)
+box(left,top,3*side,side,blue,0.32)
+for(let i=1;i<5;i++){
+const x = left+i*side
+line(x,top,x,bottom,violet,1.4,0.55)
+}
+for(let i=1;i<4;i++){
+const y = top+i*side
+line(left,y,right,y,violet,1.4,0.55)
+}
+frame(left,top,5*side,4*side,violet,2.5)
+frame(left,top,3*side,side,blue,3)
+line(158,top+side/2,left-7,top+side/2,blue,2)
+mark(132,top+side/2,"pᵢ",ink)
+line(right+7,top+2*side,482,top+2*side,violet,2)
+mark(516,top+2*side,"pᵢ⁎",ink)
+meter("香气分压",p,0,"帕",blue)
+meter("饱和蒸气压",pStar,0,"帕",violet)

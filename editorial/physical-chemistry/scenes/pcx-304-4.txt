@@ -1,0 +1,28 @@
+熵降翻倍会扣掉多少功？
+增加右筒熵降
+圆盘代表固定的100千焦焓降，青绿扇区表示300开尔文水浴的可逆收热，其余金色面积表示最大输出功。A虚线标出9千焦，起点与B边界重合。熵降翻倍后水浴收18千焦，输出功剩82千焦。
+===画面===
+const s=30+30*t;
+const q=300*s/1000;
+const w=100-q;
+const a=-pi/2+2*pi*q/100;
+const aa=-pi/2+2*pi*9/100;
+const cx=315;
+const cy=151;
+const r=108;
+dot(cx,cy,r,gold,0.8);
+for(let i=0;i<100;i++){
+const rr=(i+0.5)*r/100;
+arc(cx,cy,rr,-pi/2,a,aqua,1.2);
+}
+ring(cx,cy,r,ink,2);
+line(cx,cy,cx,cy-r,ink,2);
+line(cx,cy,cx+r*cos(a),cy+r*sin(a),blue,4);
+dash(cx,cy,cx+r*cos(aa),cy+r*sin(aa),ink,2);
+dot(cx+r*cos(a),cy+r*sin(a),5,blue);
+mark(315+(r+31)*cos(aa),151+(r+31)*sin(aa),"A",ink);
+mark(315+(r+31)*cos(a)+25,151+(r+31)*sin(a)+20,"B",blue);
+mark(336,76,"Q",ink);
+mark(282,179,"W",ink);
+meter("水浴收热",q,1,"kJ",aqua);
+meter("最大输出功",w,1,"kJ",gold);

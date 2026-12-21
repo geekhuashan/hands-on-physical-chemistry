@@ -1,0 +1,75 @@
+同温把气体压到一半，内能会变吗？
+有分子吸引
+撤掉吸引项
+压小气室|向左推动金色活塞，蓝色粒子间距缩小，恒温套让两种状态沿相同体积路径压缩。|\ V_m:20\to10\,\mathrm{L\,mol^{-1}}
+看见斜率|青色连线提示分子吸引，右侧亮点随体积向左移动，其高度给出内能对体积的斜率。|\pi_T=T(\partial p/\partial T)_V-p=a/V_m^2
+积出能差|从初始点向左积出金色面积，压缩方向使内能差取负，撤掉吸引后曲线与面积都归零。|\Delta U_m=a(1/V_{m,1}-1/V_{m,2})
+假设一摩尔气体保持恒温单相，主例二十升压至十升时内能减少十八焦耳，十二颗粒子仅示意分布，吸引线刻意放大。
+恒温活塞气室
+内能斜率与积分
+缓缓推入活塞
+===画面===
+const u=ease(t,0,0.9), a=k===0?0.36:0, v=20-10*u, vm=v/1000, du=a*(50-1/vm);
+const piston=60+9*v, gx=380+22*(v-10), slope=a/(vm*vm), gy=250-slope/20;
+frame(30,48,254,214,blue,2,0.45,18);
+line(40,66,272,66,aqua,3,0.65);
+line(40,250,272,250,aqua,3,0.65);
+frame(52,78,208,160,ink,3,1,5);
+box(56,82,piston-56,152,blue,0.09,2);
+box(piston+5,82,255-piston,152,faint,0.35,2);
+line(60,90,60,226,muted,1,0.45);
+for(let i=0;i<9;i++){
+const sx=78+18*i;
+line(sx,229,sx,237,muted,1,0.8);
+}
+for(let i=0;i<3;i++){
+const py=112+42*i;
+line(78+(piston-92)*0.18,py,78+(piston-92)*0.48,py,aqua,2,k===0?0.55:0);
+}
+for(let i=0;i<12;i++){
+const col=i-4*floor(i/4), row=floor(i/4), px=72+(piston-90)*(col+0.5)/4+3*sin(16*pi*u+i*2), py=105+43*row+5*cos(16*pi*u+i*3);
+dot(px,py,6,blue,0.95);
+dot(px-1.5,py-1.5,1.5,ink,0.65);
+}
+box(piston-4,80,9,156,gold,1,2);
+line(piston+5,157,275,157,ink,5);
+box(272,139,8,36,gold,1,3);
+arrow(274,98,252,98,gold,3);
+mark(42,36,"T",aqua);
+line(38,270,279,270,muted,2);
+dot(60,270,3,muted);
+dot(240,270,4,blue);
+dot(piston,270,5,gold);
+line(380,250,607,250,muted,2);
+arrow(380,250,610,250,muted,2);
+arrow(380,250,380,43,muted,2);
+mark(608,273,"V_m",ink);
+mark(361,33,"π_T",ink);
+for(let i=0;i<4;i++){
+const yy=205-45*i;
+line(381,yy,600,yy,faint,1,0.5);
+}
+for(let i=0;i<5;i++){
+const xx=380+55*i;
+line(xx,65,xx,249,faint,1,0.5);
+}
+for(let i=0;i<40;i++){
+const vl=10+i/4, vr=vl+0.25, mid=(vl+vr)/2000, xx=380+22*(vl-10), hh=a/(mid*mid)/20;
+if(vr>v&&a>0){
+const start=max(vl,v), bx=380+22*(start-10);
+box(bx,250-hh,22*(vr-start),hh,gold,0.23);
+}
+const yl=250-a/pow(vl/1000,2)/20, yr=250-a/pow(vr/1000,2)/20;
+line(xx,yl,xx+5.5,yr,blue,3);
+}
+dash(gx,gy,gx,250,gold,1.5,0.8);
+dash(380,gy,gx,gy,gold,1.5,0.8);
+dot(600,250-a/0.0004/20,5,ink,0.8);
+if(a>0){
+line(gx,gy,min(600,gx+9),gy,gold,5,0.9);
+arrow(588,263,max(394,gx),263,gold,2);
+}
+ring(gx,gy,9,gold,2,0.45);
+dot(gx,gy,5,gold);
+meter("摩尔体积",v,1,"L/mol",blue);
+meter("内能差",du,1,"J/mol",gold);

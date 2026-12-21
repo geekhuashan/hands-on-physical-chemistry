@@ -1,0 +1,28 @@
+速率翻倍，动能怎么变四倍？
+拉长正方形边
+蓝色小正方形的边长代表每秒300米。拖到每秒600米，金色外框的边长翻倍，里面正好铺下四块一样大的小正方形。式里的 v² 就像拿边长乘边长，氮分子的质量 m 固定，动能 E 也就变成四倍。
+===画面===
+const m=4.65*pow(10,-26)
+const v=300+300*t
+const E=0.5*m*v*v
+const s=108*v/300
+const x=218
+const y=255
+box(x,y-s,s,s,gold,0.17)
+box(x,y-108,108,108,blue,0.23)
+if(s>108){
+box(x+108,y-108,s-108,108,gold,0.18)
+box(x,y-s,108,s-108,gold,0.18)
+box(x+108,y-s,s-108,s-108,gold,0.32)
+}
+dash(x+108,y-s,x+108,y,blue,1.5,0.65)
+dash(x,y-108,x+s,y-108,blue,1.5,0.65)
+frame(x,y-108,108,108,blue,2)
+frame(x,y-s,s,s,gold,3)
+line(x,270,x+s,270,muted,1.5)
+line(x,265,x,275,muted,1.5)
+line(x+s,265,x+s,275,muted,1.5)
+mark(x+s+25,270,"v",ink)
+mark(x-30,y-s/2,"v²",ink)
+meter("速率",v,0,"m/s",blue)
+meter("动能",E*pow(10,21),2,"zJ",gold)

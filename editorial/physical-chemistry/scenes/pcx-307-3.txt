@@ -1,0 +1,30 @@
+开平方怎么读回枚数？
+增加硬币总数
+公平时，每格面积是1/4枚²，N格拼成的蓝色正方形面积就是整碟方差。看金色边长，25格沿一边排5格，每格宽半枚，合起来是2.5枚。开平方就是从面积读回边长σₖ。
+===画面===
+const side = 5 + floor(5 * t)
+const n = side * side
+const cell = 21
+const size = cell * side
+const left = 308 - size / 2
+const top = 132 - size / 2
+const right = left + size
+const bottom = top + size
+box(left, top, size, size, blue, 0.23)
+for(let i=0;i<10;i++){
+if(i>0){
+if(i<side){
+const step = i * cell
+line(left + step, top, left + step, bottom, blue, 1, 0.55)
+line(left, top + step, right, top + step, blue, 1, 0.55)
+}
+}
+}
+frame(left, top, size, size, blue, 2)
+line(left, bottom, right, bottom, gold, 4)
+line(left, bottom + 12, right, bottom + 12, gold, 1)
+line(left, bottom + 7, left, bottom + 17, gold, 2)
+line(right, bottom + 7, right, bottom + 17, gold, 2)
+mark(308, bottom + 35, "σₖ", ink)
+meter("整碟方差",n / 4,2,"枚²",blue)
+meter("标准差",side / 2,1,"枚",gold)

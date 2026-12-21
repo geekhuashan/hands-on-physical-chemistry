@@ -1,0 +1,31 @@
+飞远一倍，速率密度会变吗？
+拉远探测器
+示意中，同一群粒子沿细线从蓝色时间窗换到青绿色速率窗。L从1米加到2米，蓝窗拉宽一倍，g从每秒100降到50。L/v²翻倍，两者相乘，500米每秒处的速率密度仍是0.0004每米每秒。
+===画面===
+const distance = lerp(1,2,t)
+const arrival = distance/500
+const left = 320+(distance/525-arrival)*1300000
+const right = 320+(distance/475-arrival)*1300000
+arrow(57,91,582,91,muted,2)
+arrow(582,211,57,211,muted,2)
+mark(608,91,"t",blue)
+mark(33,211,"v",aqua)
+dash(320,52,320,239,muted,1,0.55)
+box(left,79,right-left,24,blue,0.14,3)
+frame(left,79,right-left,24,blue,2,3)
+box(190,199,260,24,aqua,0.15,3)
+frame(190,199,260,24,aqua,2,3)
+line(left,103,190,199,blue,1,0.55)
+line(right,103,450,199,blue,1,0.55)
+for(let i=0;i<9;i++){
+const speed = 520-i*5
+const upper = 320+(distance/speed-arrival)*1300000
+const lower = 320+(500-speed)*5.2
+line(upper,103,lower,199,violet,1,0.45)
+dot(upper,91,3.5,blue)
+dot(lower,211,3.5,aqua)
+}
+mark(320,37,"L/v",ink)
+mark(320,258,"500",ink)
+meter("时间密度",100/distance,1,"s⁻¹",blue)
+meter("换算倍数",1000000*distance/(500*500),2,"µs/(m/s)",gold)

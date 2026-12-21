@@ -1,0 +1,80 @@
+同样加皂，哪杯先越过析出线？
+钙活度 1×10⁻⁴
+钙活度 4×10⁻⁴
+往水里加皂|拖动滑条把皂液滴进透明杯，青色皂根逐渐增多，紫色钙离子的活度由按钮设定。|\mathrm{Ca^{2+}}+2\mathrm{RCOO^-}\rightleftharpoons\mathrm{Ca(RCOO)_2(s)}
+找到饱和线|顺着琥珀点看乘积怎样随皂根活度加速上升，到水平虚线时就能反求饱和值。|Q=a_{\rm Ca}a_R^2,\quad a_{R,\rm sat}=\sqrt{K_{sp}/a_{\rm Ca}}
+读出越线|加到同一份皂根活度时，读琥珀点的高度，超过虚线的一杯已有析出倾向，仍可能清亮。|a_R=7\times10^{-5},\quad Q/K_{sp}=0.49\ \mathrm{or}\ 1.96
+示意采用定温稀溶液近似，假设溶度积为万亿分之一，终点高钙杯的无量纲离子乘积是它的1.96倍，读数按析出前计算。
+透明皂液杯
+乘积与饱和线
+逐渐滴加皂液
+===画面===
+const u=ease(t,0,0.94), aR=7e-5*u, aCa=k===0?1e-4:4e-4, sp=1e-12;
+const ratio=aCa*aR*aR/sp, endRatio=aCa*7e-5*7e-5/sp, sat=sqrt(sp/aCa);
+const gx=377, gy=250, gw=213, scale=87, px=gx+gw*u, py=gy-scale*ratio, sy=gy-scale;
+const above=ratio>1, pointColor=above?red:gold, waterY=146-17*u;
+box(0,0,640,300,faint,1);
+line(320,28,320,272,faint,1,0.55);
+box(57,259,202,8,faint,0.4,4);
+box(71,92,173,161,blue,0.05,18);
+box(78,waterY,159,244-waterY,blue,0.2,10);
+oval(157.5,waterY,79.5,7,blue,0.24);
+arc(157.5,waterY,1,0,pi,aqua,1,0.35);
+line(84,waterY,231,waterY,aqua,1,0.38);
+dash(81,146,234,146,muted,1,0.55);
+for(let i=0;i<6;i++){
+const yy=111+i*21;
+line(i%2===0?82:88,yy,98,yy,muted,1.5,0.68);
+}
+for(let i=0;i<12;i++){
+const xx=108+(i%4)*36+3*sin(6*u+i), yy=160+floor(i/4)*34+3*cos(5*u+i);
+const show=k===1?0.94:i%4===0?0.94:0;
+ring(xx,yy,4.8,violet,1.6,show);
+dot(xx,yy,1.6,violet,show);
+}
+for(let i=0;i<16;i++){
+const xx=104+(i%5)*29+4*cos(7*u+i*2), yy=151+floor(i/5)*25+4*sin(6*u+i);
+const appear=clip(16*u-i);
+dot(xx,yy,2.8,aqua,appear);
+line(xx+2,yy+1,xx+7,yy+5,aqua,1.4,appear);
+}
+frame(71,92,173,161,muted,2,18);
+line(82,108,82,229,ink,1,0.24);
+line(233,113,233,230,ink,1,0.18);
+oval(157.5,93,87,8,muted,0.19);
+line(80,93,235,93,ink,1.4,0.55);
+box(143,24,29,22,aqua,0.29,8);
+frame(143,24,29,38,muted,1.5,8);
+line(150,60,155,73,muted,1.5);
+line(165,60,160,73,muted,1.5);
+line(155,73,160,73,muted,1.5);
+const fall=t*12-floor(t*12), flow=ease(t,0,0.06)*(1-ease(t,0.87,0.94));
+oval(157.5,79+(waterY-83)*fall,3.1,4.5,aqua,flow);
+arrow(187,79,187,119,aqua,1.5,0.2+0.52*flow);
+for(let i=0;i<5;i++){
+const xx=gx+i*gw/4, yy=gy-i*scale/2;
+line(xx,52,xx,gy,faint,1,0.47);
+line(gx,yy,600,yy,faint,1,0.47);
+}
+arrow(gx,gy,604,gy,muted,1.7);
+arrow(gx,gy,gx,48,muted,1.7);
+dash(gx,sy,599,sy,aqua,1.6,0.8);
+for(let i=0;i<32;i++){
+const v0=i/32, v1=(i+1)/32, w0=min(v0,u), w1=min(v1,u);
+line(gx+gw*v0,gy-scale*endRatio*v0*v0,gx+gw*v1,gy-scale*endRatio*v1*v1,blue,2,0.4);
+line(gx+gw*w0,gy-scale*endRatio*w0*w0,gx+gw*w1,gy-scale*endRatio*w1*w1,gold,2.6,u>v0?1:0);
+}
+if(sat<=7e-5){
+const sx=gx+gw*sat/7e-5;
+dash(sx,sy,sx,gy,aqua,1,0.45);
+ring(sx,sy,5,aqua,1.5,0.95);
+}
+dash(px,py,px,gy,pointColor,1,0.68);
+dash(gx,py,px,py,pointColor,1,0.48);
+ring(gx,gy,4,muted,1.4,0.85);
+ring(px,py,9,pointColor,1.4,0.55);
+dot(px,py,4.4,pointColor);
+mark(377,32,"Q",ink);
+mark(604,269,"aᵣ",ink);
+meter("皂根活度",aR,1,"",aqua);
+meter("饱和比",ratio,2,"",pointColor);

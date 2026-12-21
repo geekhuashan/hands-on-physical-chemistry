@@ -1,0 +1,33 @@
+半和一个半是怎么来的？
+切换加减取法
+蓝箭头长L＝1，两根青箭头都长S＝½，从蓝箭头尖出发。向左退半格，金尺量到差的绝对值½。向右添半格，金尺量到和1½。线段只示意长度，J按量子规则每次加一，两个端点之间就没有别的取值。
+===画面===
+const upper=t>=0.5
+const j=upper?1.5:0.5
+const x=130+240*j
+const y=198+34*t
+line(130,118,490,118,faint,2)
+line(130,108,130,128,muted,2)
+line(250,110,250,126,muted,2)
+line(370,110,370,126,muted,2)
+line(490,110,490,126,muted,2)
+arrow(130,118,370,118,blue,5)
+arrow(370,107,250,107,aqua,4,upper?0.4:1)
+arrow(370,129,490,129,aqua,4,upper?1:0.4)
+line(370,101,370,136,muted,1)
+dot(130,118,4,ink)
+mark(191,84,"L",blue)
+mark(298,78,"S",aqua)
+mark(436,159,"S",aqua)
+dash(130,134,130,y-9,muted,1)
+dash(250,134,250,y-9,muted,1,upper?0.3:0.8)
+dash(490,140,490,y-9,muted,1,upper?0.8:0.3)
+line(130,y,x,y,gold,4)
+line(130,y-8,130,y+8,gold,3)
+line(x,y-8,x,y+8,gold,3)
+dot(x,y,4,gold)
+mark((130+x)/2,y+29,"J",ink)
+mark(250,49,"½",ink)
+mark(490,49,"3⁄2",ink)
+meter("总量子数",j,1,"1",gold)
+meter("端点之差",1,0,"1",aqua)

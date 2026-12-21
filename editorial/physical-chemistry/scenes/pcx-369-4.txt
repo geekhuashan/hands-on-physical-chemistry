@@ -1,0 +1,28 @@
+同一个0.100，怎么除出两种结果？
+换算到半份
+把假设的κ画成固定长的蓝带。琥珀段按相同尺度取全长的1/z，代表新口径下每10.0摩尔每立方米所对应的份额。c′从10.0到20.0时，这段减半，再除以10.0，便从0.0100变成0.00500。
+===画面===
+const z=1+t
+const c=10*z
+const kap=0.100
+const lm=kap/c
+const w=528
+const cut=56+w/z
+box(56,117,w,62,blue,0.19,5)
+for(let i=0;i<20;i++){
+const x=56+w*i/20
+line(x,169,x,178,blue,1,0.45)
+}
+box(56,117,cut-56,42,gold,0.57,4)
+frame(56,117,w,62,blue,2,0.85,5)
+line(cut,114,cut,182,gold,3)
+line(56,98,584,98,blue,2)
+line(56,98,56,108,blue,2)
+line(584,98,584,108,blue,2)
+mark(320,73,"κ",blue)
+line(56,197,cut,197,gold,2)
+line(56,187,56,197,gold,2)
+line(cut,187,cut,197,gold,2)
+mark((56+cut)/2,224,"κ/z",ink)
+meter("浓度",c,1,"mol/m³",blue)
+meter("摩尔电导率",lm,c===10?4:5,"S·m²/mol",gold)

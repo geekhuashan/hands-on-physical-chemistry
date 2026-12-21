@@ -1,0 +1,77 @@
+起始浓度翻倍，减半要等几天？
+初浓度2 mM
+初浓度4 mM
+守住液面|瓶中液面保持原位，青色颗粒逐渐淡去，右图虚线标出各自起始浓度的一半。|c_{\mathrm{half}}=c_0/2
+沿线计时|沿琥珀曲线向右走，同样长的时间里，浓度越低，曲线向下落得越少。|1/c-1/c_0=kt
+比较判级|切换起始浓度并比较两条曲线的终点，起点翻倍时减半用时从五十天缩到二十五天。|n=1-\frac{\ln(25/50)}{\ln(4/2)}=2
+图中用颗粒淡出示意恒温定容的假想样品，初浓度为2毫摩尔每升时，读到1毫摩尔每升就恰好过去50天。
+恒容反应瓶
+浓度随时间
+推进反应
+===画面===
+const initial=2+2*k, half=100/initial, elapsed=half*ease(t,0,0.93), current=initial/(1+initial*elapsed/100);
+const originX=376, originY=250, dx=4.28, dy=46;
+const pointX=originX+dx*elapsed, pointY=originY-dy*current, startY=originY-dy*initial, halfY=originY-dy*initial/2, endX=originX+dx*half;
+line(320,36,320,267,faint,1,0.55);
+box(48,247,220,19,blue,0.09,10);
+oval(157,251,103,10,blue,0.10);
+box(76,92,162,156,blue,0.15,23);
+box(82,118,150,124,blue,0.32,15);
+box(82,118,150,124,aqua,0.10+0.12*current,15);
+oval(157,119,74,8,aqua,0.22);
+line(83,119,231,119,aqua,2,0.83);
+box(128,60,58,32,blue,0.15,4);
+line(128,60,128,91,ink,2,0.64);
+line(186,60,186,91,ink,2,0.64);
+line(96,92,128,92,ink,2,0.64);
+line(186,92,218,92,ink,2,0.64);
+arc(96,112,20,pi,1.5*pi,ink,2,0.64);
+arc(218,112,20,1.5*pi,2*pi,ink,2,0.64);
+line(76,112,76,225,ink,2,0.64);
+line(238,112,238,225,ink,2,0.64);
+arc(98,225,22,0.5*pi,pi,ink,2,0.64);
+arc(216,225,22,0,0.5*pi,ink,2,0.64);
+line(98,247,216,247,ink,2,0.64);
+box(121,47,72,16,muted,0.9,4);
+line(125,50,189,50,ink,1,0.57);
+for(let j=0;j<8;j++){
+line(129+j*8,53,129+j*8,59,ink,1,0.33);
+}
+for(let j=0;j<5;j++){
+line(71-j%2*5,119+j*23,76,119+j*23,muted,1.5,0.86);
+}
+for(let i=0;i<48;i++){
+const row=floor(i/8), col=i-8*row, rank=13*i-48*floor(13*i/48);
+const px=96+col*17+(row%2)*3, py=139+row*17, weight=clip(current*12-rank);
+ring(px,py,3.3,aqua,1,0.18*clip(initial*12-rank));
+dot(px+1.5*sin(i+elapsed*0.20),py+1.4*cos(i+elapsed*0.18),2.7,aqua,0.92*weight);
+}
+for(let j=1;j<5;j++){
+line(originX,originY-j*dy,602,originY-j*dy,faint,1,0.44);
+}
+for(let j=1;j<6;j++){
+line(originX+j*10*dx,61,originX+j*10*dx,originY,faint,1,0.33);
+}
+arrow(originX,originY,607,originY,muted,1.6);
+arrow(originX,originY,originX,44,muted,1.6);
+mark(358,47,"c",ink);
+mark(606,270,"t",ink);
+const other=6-initial, otherHalf=100/other;
+for(let j=0;j<40;j++){
+const a=j/40, b=(j+1)/40;
+line(originX+dx*otherHalf*a,originY-dy*other/(1+a),originX+dx*otherHalf*b,originY-dy*other/(1+b),violet,1.8,0.65);
+line(originX+dx*half*a,originY-dy*initial/(1+a),originX+dx*half*b,originY-dy*initial/(1+b),blue,2,0.61);
+const passed=min(b,elapsed/half);
+if(passed>a){
+line(originX+dx*half*a,originY-dy*initial/(1+a),originX+dx*half*passed,originY-dy*initial/(1+passed),gold,3,0.95);
+}
+}
+dash(originX,halfY,endX,halfY,aqua,1.2,0.64); dash(originX,originY-dy*other/2,originX+dx*otherHalf,originY-dy*other/2,violet,1.2,0.64);
+dash(endX,halfY,endX,originY,aqua,1.2,0.64);
+dash(pointX,pointY,pointX,originY,gold,1,0.55);
+ring(originX,startY,4,blue,1.6);
+ring(originX+dx*otherHalf,originY-dy*other/2,4,violet,1.6);
+ring(endX,halfY,5,aqua,1.5);
+dot(pointX,pointY,3.5,gold);
+meter("当前浓度",current,2,"mM",aqua);
+meter("已过时间",elapsed,1,"d",gold);

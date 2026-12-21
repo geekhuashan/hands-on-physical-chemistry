@@ -1,0 +1,35 @@
+二十倍热能是怎么算出来的？
+推近两侧油面
+两侧链层的厚度和链段密度固定，金区越宽，重叠体积越大。滑条走到一半时，重叠体积是终点的六成，排斥自由能是热能标尺的十二倍。终点体积达到 10⁻²² 立方米，排斥升至二十倍。
+===画面===
+const s=0.2+0.8*t
+const w=120*s
+const a=320+w/2-150
+const b=320-w/2+150
+const lo=b-150
+const hi=a+150
+box(a-84,73,84,154,blue,0.16,12)
+box(b,73,84,154,aqua,0.18,12)
+box(a,73,150,154,blue,0.10)
+box(b-150,73,150,154,aqua,0.12)
+box(lo,73,w,154,gold,0.42)
+line(a,73,a,227,blue,4)
+line(b,73,b,227,aqua,4)
+dash(lo,73,lo,227,gold,2)
+dash(hi,73,hi,227,gold,2)
+for(let i=0;i<48;i++){
+const row=floor(i/8)
+const col=i-8*row
+const u=9+18*col+2*sin(i*4)
+const y=86+24*row+3*cos(i*5)
+dot(a+u,y,2.7,blue)
+dot(b-u,y+7,2.7,aqua)
+}
+arrow(a-67,150,a-20,150,blue,3)
+arrow(b+67,150,b+20,150,aqua,3)
+line(lo,234,lo,251,gold,2)
+line(hi,234,hi,251,gold,2)
+line(lo,244,hi,244,gold,2)
+mark(320,268,"Vₒᵥ",ink)
+meter("重叠体积",s,2,"10⁻²² m³",gold)
+meter("热能倍数",20*s,1,"倍",blue)

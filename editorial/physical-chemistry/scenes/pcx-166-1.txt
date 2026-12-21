@@ -1,0 +1,34 @@
+为什么体积一除就得到Z？
+切换气体
+滑块比较三百开尔文和一百千帕下的不同气体。灰虚线标出理想体积的边界，蓝色气柱表示实际体积。筒的截面处处相同，气柱长度之比就是体积之比。滑到最右端时，实际长度是理想长度的百分之九十八。
+===画面===
+const p = 100000
+const ideal = 8.314*300/p
+const z = lerp(0.8,0.98,t)
+const vm = z*ideal
+const x0 = 60
+const xi = 535
+const x = x0+(xi-x0)*z
+box(x0,107,x-x0,92,blue,0.14)
+frame(53,100,542,106,muted,2,1,5)
+box(53,104,7,98,ink,0.85,2)
+for(let i=0;i<36;i++){
+const cx = x0+(x-x0)*(i%12+0.55+0.17*sin(i*5))/12
+const cy = 120+29*floor(i/12)+7*cos(i*3)
+dot(cx,cy,2.5,blue,0.62)
+}
+box(x,145,594-x,15,muted,0.55,3)
+box(x,105,8,96,ink,1,2)
+dash(xi,89,xi,211,muted,2)
+line(x0,87,xi,87,muted,2)
+line(x0,81,x0,93,muted,2)
+line(xi,81,xi,93,muted,2)
+mark(297,30,"RT",ink)
+line(279,44,315,44,ink,1.5)
+mark(297,61,"p",ink)
+line(x0,223,x,223,blue,2)
+line(x0,216,x0,230,blue,2)
+line(x,216,x,230,blue,2)
+mark((x0+x)/2,252,"Vₘ",blue)
+meter("实际摩尔体积",vm,5,"m³/mol",blue)
+meter("压缩因子",z,3,"",blue)

@@ -1,0 +1,81 @@
+把金属勺从零开尔文暖起会攒多少熵？
+终温300 K
+终温310 K
+勺子升温|拖动滑条把一摩尔金属勺逐步加热，左侧温度计升高，每一小步的吸热量由热容决定。|\delta q_{\mathrm{rev},m}=C_{p,m}\,dT
+切出窄带|看右图金点切出一条窄带，把定压热容除以绝对温度得到带高，乘上温宽就是熵增。|dS_m=(C_{p,m}/T)\,dT
+累加读数|从零温起累加青色面积，到达终温时读出摩尔熵，切换终温可看曲线右端多积了多少。|S_m(T)=\int_0^T\frac{C_{p,m}}{T'}\,dT'
+假设一摩尔完整晶体恒压可逆升温且无相变，室温段曲线为示意，到三百开尔文时摩尔熵读作32.043焦每摩尔每开尔文。
+量热室里的勺
+热容除以温度
+逐步加热勺子
+===画面===
+const end = k === 0 ? 300 : 310;
+const T = 10 * ease(t,0,0.14) + (end-10)*ease(t,0.10,0.96);
+const gamma = 0.001, a = 0.0001, join = 10, span = 290;
+const low = gamma + a*join*join, high = 25/300;
+const bump = (32-span*(low+high)/2)*pi/(2*span);
+const z = clip((T-join)/span);
+const density = T <= join ? gamma+a*T*T : T <= 300 ? lerp(low,high,z)+bump*sin(pi*z) : 25/T;
+const base = gamma*join+a*join*join*join/3;
+const S = T <= join ? gamma*T+a*T*T*T/3 : base+span*(low*z+(high-low)*z*z/2+bump*(1-cos(pi*z))/pi)+25*log(max(300,T)/300);
+const warm = T/310, level = 216-148*warm;
+box(20,18,274,264,faint,0.16,20);
+box(348,18,272,264,faint,0.16,20);
+box(51,49,176,204,muted,0.12,24);
+frame(51,49,176,204,muted,2,24);
+frame(64,62,150,178,blue,2,18);
+box(70,68,138,166,blue,0.09,14);
+box(67,215,144,20,gold,0.08+0.18*warm,8);
+line(76,226,202,226,gold,2,0.4+0.6*warm);
+for(let i=0;i<3;i++){
+const x = 86+i*52;
+arrow(x,216,x,207-8*warm,gold,1,0.55*warm);
+}
+line(124,161,175,85,muted,20);
+line(125,159,175,85,ink,13,0.88);
+line(131,153,177,85,blue,3,0.64);
+oval(116,178,34,29,muted);
+oval(116,175,31,26,ink,0.94);
+oval(116,175,26,21,blue,0.60);
+oval(119,177,22,17,faint,0.67);
+oval(110,169,14,7,ink,0.26);
+oval(116,175,25,20,gold,0.32*warm);
+box(245,63,12,158,muted,0.15,6);
+frame(245,63,12,158,muted,1.5,6);
+line(251,216,251,level,gold,5);
+dot(251,221,9,muted);
+dot(251,221,6,gold);
+for(let i=0;i<9;i++){
+const y = 216-i*18.5;
+line(262,y,269+(i%2)*3,y,muted,1,0.7);
+}
+dot(251,level,3,gold);
+const ox = 383, oy = 238, sx = 0.68, sy = 1060;
+const xNow = ox+sx*T, yNow = oy-sy*density;
+for(let i=0;i<4;i++){
+const y = oy-(i+1)*42;
+line(ox,y,603,y,faint,1,0.55);
+}
+const roomX = ox+300*sx;
+dash(roomX,oy,roomX,72,muted,1,0.45);
+for(let i=0;i<96;i++){
+const l = i*310/96, r = (i+1)*310/96, m = (l+r)/2;
+const zl = clip((l-join)/span), zr = clip((r-join)/span), zm = clip((m-join)/span);
+const fl = l <= join ? gamma+a*l*l : l <= 300 ? lerp(low,high,zl)+bump*sin(pi*zl) : 25/l;
+const fr = r <= join ? gamma+a*r*r : r <= 300 ? lerp(low,high,zr)+bump*sin(pi*zr) : 25/r;
+const fm = m <= join ? gamma+a*m*m : m <= 300 ? lerp(low,high,zm)+bump*sin(pi*zm) : 25/m;
+if(T>l){
+box(ox+l*sx,oy-fm*sy,(min(T,r)-l)*sx,fm*sy,aqua,m<300 ? 0.32 : 0.68);
+}
+line(ox+l*sx,oy-fl*sy,ox+r*sx,oy-fr*sy,blue,2);
+}
+arrow(ox,oy,609,oy,muted,1.5);
+arrow(ox,oy,ox,57,muted,1.5);
+mark(376,40,"C/T",ink);
+mark(604,259,"T",ink);
+dash(ox,yNow,xNow,yNow,muted,1,0.6);
+line(xNow,oy,xNow,yNow,gold,2,0.85);
+ring(ox,oy-gamma*sy,3,ink,1,0.7);
+dot(xNow,yNow,4.5,gold);
+meter("温度",T,1,"K",gold);
+meter("摩尔熵",S,3,"J/(mol·K)",aqua);

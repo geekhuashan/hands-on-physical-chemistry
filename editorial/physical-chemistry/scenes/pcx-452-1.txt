@@ -1,0 +1,33 @@
+氟没变，电压为什么会降？
+降低干扰活度
+杯里的蓝点示意固定的氟活度 aₐ，紫点渐淡表示 aᵦ 降到原来的四分之一。k 固定，括号里的总量也随之变小。式中的减号让总量越大，E 越低，所以琥珀指针会从低于纯氟约 17.8 毫伏处回升。
+===画面===
+const aB=lerp(0.0002,0.00005,t)
+const ratio=aB/0.0002
+const delta=-59*log10(1+0.05*aB/0.00001)
+const y=78-7*delta
+box(78,117,264,119,aqua,0.11,8)
+line(78,117,342,117,aqua,2)
+line(78,84,78,228,muted,2)
+line(78,228,87,236,muted,2)
+line(87,236,333,236,muted,2)
+line(333,236,342,228,muted,2)
+line(342,228,342,84,muted,2)
+for(let i=0;i<8;i++){
+const px=104+67*(i-4*floor(i/4))
+const py=147+48*floor(i/4)+6*(i-2*floor(i/2))
+dot(px,py,5,blue)
+dot(px+22,py+17,5,violet,ratio)
+}
+line(190,83,190,38,ink,2)
+box(179,79,22,99,muted,0.75,9)
+box(179,156,22,22,ink,1,8)
+line(190,38,474,38,ink,2)
+line(474,38,474,58,ink,2)
+line(474,58,474,224,muted,2)
+dash(434,78,535,78,aqua,2)
+arrow(474,78,474,y,red,4)
+dot(474,y,7,gold)
+mark(524,y,"E",ink)
+meter("干扰活度",aB,6,"",violet)
+meter("电压差",delta,1,"mV",red)

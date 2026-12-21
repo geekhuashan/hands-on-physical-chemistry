@@ -1,0 +1,75 @@
+两盒空气互相穿过，熵会增加吗？
+同组成空气
+左氮气右氧气
+提起隔板|看盒外两张色签和盒内穿过中线的粒子，先比两格每摩尔气体分到的体积。|\frac{V_1}{n_1}=\frac{V_2}{n_2}=v
+沿线积分|右图沿蓝线累加等温膨胀的微小熵增，同组成空气按总摩尔数合账，金点留在原位。|\mathrm dS=nR\,\frac{\mathrm dV}{V}
+核对熵差|右侧金点的高度就是熵差。同组成空气的终初摩尔体积比为一，金点读零。氮气和氧气各自的终初体积比均为二，金点读到终值。|\Delta S=(n_1+n_2)R\ln(V_f/V_i)
+假设两格各装一摩尔理想气体，初温298开尔文，氮氧各从24.8升扩至49.6升，右图沿等温参照路径累计到11.5焦每开尔文。
+双格气盒
+体积比与熵
+向上提隔板
+===画面===
+const u=ease(t,0.40,0.96), lift=ease(t,0,0.55), gateY=122-112*lift, mix=u;
+const ratio=1+k*u, entropy=2*8.314*log(ratio), gx=386, gy=236, span=202, scale=13.7;
+const px=gx+span*(ratio-1), py=gy-scale*entropy, endY=gy-scale*2*8.314*log(2);
+box(29,115,260,145,blue,0.10,12);
+box(38,125,242,125,blue,0.06,7);
+box(38,244,242,6,muted,0.16,3);
+line(41,135,275,135,ink,1,0.14);
+line(44,225,273,225,faint,1,0.35);
+dash(159,126,159,249,muted,1,0.55);
+box(148,240,22,8,muted,0.28,3);
+for(let i=0;i<16;i++){
+const row=floor(i/4), col=i-4*row, phase=i*2.399, drift=5*sin(10*t+phase);
+const sy=148+25*row+6*sin(13*t+phase), sx=51+27*col+drift, ex=51+31*(i-8*floor(i/8))+drift;
+const rightX=318-sx, targetX=318-ex, ty=sy+5*cos(phase+8*t);
+const cross=0.54+0.31*sin(phase), travel=ease(mix,0,cross);
+const leftX=lerp(sx,i<8?ex:targetX,travel), newRight=lerp(rightX,i<8?targetX:ex,travel);
+dot(leftX,sy,5,k==0?aqua:blue,0.17);
+dot(newRight,ty,5,k==0?aqua:violet,0.17);
+dot(leftX,sy,2.9,k==0?aqua:blue,0.96);
+dot(newRight,ty,2.9,k==0?aqua:violet,0.96);
+}
+frame(29,115,260,145,muted,2,12);
+line(44,118,140,118,ink,2,0.54);
+line(178,118,274,118,ink,2,0.54);
+box(57,253,33,14,k==0?blue:muted,1,3);
+box(228,253,33,14,k==0?violet:muted,1,3);
+frame(57,253,33,14,ink,1,0.48,3);
+frame(228,253,33,14,ink,1,0.48,3);
+dash(151,122,151,246,muted,1,0.29);
+dash(167,122,167,246,muted,1,0.29);
+frame(153,122,12,122,muted,1,0.24,3);
+box(154,gateY,10,122,gold,0.92,3);
+line(156,gateY+10,156,gateY+116,ink,1,0.62);
+box(143,gateY-5,32,8,gold,1,4);
+arrow(187,101,187,42,gold,2,0.65);
+line(321,32,321,268,faint,1,0.62);
+for(let j=0;j<4;j++){
+const hy=gy-49*j, vx=gx+span*j/3;
+line(gx,hy,598,hy,faint,1,0.55);
+line(vx,65,vx,gy,faint,1,0.55);
+}
+for(let i=0;i<42;i++){
+const a=i/42, b=(i+1)/42, c=min(b,ratio-1);
+const ya=gy-scale*2*8.314*log(1+a), yb=gy-scale*2*8.314*log(1+b);
+line(gx+span*a,ya,gx+span*b,yb,blue,2,k==1?0.49:0.18);
+if(c>a){
+const yc=gy-scale*2*8.314*log(1+c);
+line(gx+span*a,ya,gx+span*c,yc,aqua,3,0.96);
+}
+}
+arrow(gx,gy,607,gy,muted,2,0.94);
+arrow(gx,gy,gx,48,muted,2,0.94);
+mark(367,57,"ΔS",ink);
+mark(522,263,"V/Vᵢ",ink);
+ring(588,endY,4,blue,1.5,k==1?0.95:0.25);
+ring(gx,gy,5,muted,1.5,0.9);
+if(k==1){
+dash(px,py,px,gy,gold,1,0.75);
+dash(gx,py,px,py,gold,1,0.75);
+}
+ring(px,py,9,gold,1,0.36);
+dot(px,py,4.5,gold,1);
+meter("开口",100*lift,0,"%",blue);
+meter("熵差",entropy,1,"J/K",blue);

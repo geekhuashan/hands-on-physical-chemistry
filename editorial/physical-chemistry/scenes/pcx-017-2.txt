@@ -1,0 +1,26 @@
+乘在一起的两项怎么拆？
+拨快速率
+取v₀为峰值速率，灰台是固定的C。取对数后，原来的相乘可以沿两支箭头接着走。到1.5v₀时，蓝箭把高度抬高约0.81，红箭把它拉低2.25，金点落在C下方约1.44处。
+===画面===
+const u=1.1+0.4*t
+const up=2*log(u)
+const down=u*u
+const base=139
+const top=base-61*up
+const end=top+61*down
+dash(69,base,562,base,muted,1,0.6)
+line(84,base,211,base,muted,3)
+dot(211,base,4,ink)
+arrow(211,base,211,top,blue,3)
+line(211,top,353,top,blue,2)
+dot(353,top,4,blue)
+arrow(353,top,353,end,red,3)
+line(353,end,535,end,gold,3)
+dot(535,end,6,gold)
+dash(535,base,535,end,muted,1,0.65)
+mark(97,base-22,"C",ink)
+mark(171,(base+top)/2,"+",blue)
+mark(395,(top+end)/2,"−",red)
+mark(535,end+23,"ln",ink)
+meter("球壳项",up,2,"",blue)
+meter("能量项",-down,2,"",red)

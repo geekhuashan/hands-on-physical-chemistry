@@ -1,0 +1,31 @@
+相减时，零点去了哪里？
+平移整条直线
+紫线整体上移时，两端电压增加相同的量。第二杯减第一杯的电压差始终为负177毫伏，横向仍相隔三个pH单位。相减消去共同的A，再用电压差除以三个pH单位就得到斜率B。
+===画面===
+const shift=30*t;
+const rise=shift*120/177;
+const y1=115-rise;
+const y2=235-rise;
+line(75,255,565,255,muted,2);
+line(75,255,75,38,muted,2);
+mark(584,253,"p",muted);
+mark(75,25,"E",muted);
+dash(75,y1,160,y1,faint,1);
+dash(75,y2,490,y2,faint,1);
+dash(160,y1,160,255,muted,1);
+dash(490,y2,490,255,muted,1);
+line(160,115,490,235,faint,3);
+line(160,y1,490,y2,violet,4);
+dot(160,y1,7,gold);
+dot(490,y2,7,gold);
+dash(160,y1,490,y1,blue,2);
+arrow(490,y1,490,y2,red,3);
+for(let i=0;i<4;i++){
+const x=160+110*i;
+line(x,y1-5,x,y1+5,blue,2);
+}
+arrow(160,275,490,275,blue,2);
+mark(325,232,"Δp",blue);
+mark(530,(y1+y2)/2,"ΔE",red);
+meter("第一杯电压",177+shift,0,"mV",violet);
+meter("电压差",-177,0,"mV",red);

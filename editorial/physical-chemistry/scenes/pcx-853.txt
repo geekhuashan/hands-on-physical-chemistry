@@ -1,0 +1,75 @@
+同一颗珠子转到哪儿概率归零？
+沿横轴轨道
+沿纵轴轨道
+球上取点|金色珠子沿赤道从右向上转，横轴投影逐渐缩短，先看方向怎样改变。|x/r=\cos\phi
+方向平方|左右两瓣颜色表示相位，右图把方向分量平方，金点随珠子同步移动。|q_x=\cos^2\phi,\ q_y=\sin^2\phi
+节点读数|珠子经过六十度再走到九十度，比较曲线高度与穿核虚线，读出零点换位。|q_x(60^\circ)=1/4,\ q_y(60^\circ)=3/4
+示意取单中心模型中径向函数非零的固定半径，赤道角用度显示，密度除以同半径峰值，六十度时横轴轨道读作0.25。
+赤道与节点
+相对密度
+沿赤道转动
+===画面===
+const u=ease(t,0,0.94);
+const deg=u<2/3?60*ease(u,0,2/3):60+30*ease(u,2/3,1);
+const a=deg*pi/180;
+const c=deg>=90?0:cos(a);
+const s=sin(a);
+const q=k===0?c*c:s*s;
+const cx=156,cy=150,rr=100;
+const px=cx+rr*c,py=cy-rr*s;
+const gx=370,gy=250,gw=230,gh=200;
+const hx=gx+gw*deg/90,hy=gy-gh*q;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+for(let i=0;i<5;i++){
+const z=i/4;
+line(gx,gy-gh*z,gx+gw,gy-gh*z,faint,1,0.5);
+}
+oval(cx,cy,100,100,blue,0.055);
+ring(cx,cy,100,muted,1.5,0.8);
+oval(cx,cy,100,23,faint,0.18);
+line(44,cy,269,cy,muted,1,0.6);
+line(cx,38,cx,263,muted,1,0.6);
+if(k===0){
+oval(112,150,44,44,blue,0.23);
+oval(200,150,44,44,violet,0.23);
+dash(cx,42,cx,258,red,2.5,0.9);
+}else{
+oval(156,106,44,44,violet,0.23);
+oval(156,194,44,44,blue,0.23);
+dash(48,cy,264,cy,red,2.5,0.9);
+}
+for(let i=0;i<96;i++){
+const b=2*pi*i/96,d=2*pi*(i+1)/96;
+const v=k===0?cos(b):sin(b),w=k===0?cos(d):sin(d);
+const rb=88*abs(v),rd=88*abs(w);
+line(cx+rb*cos(b),cy-rb*sin(b),cx+rd*cos(d),cy-rd*sin(d),v>=0?violet:blue,2,0.95);
+}
+arc(cx,cy,100,-a,0,gold,3,0.85);
+dash(px,py,px,cy,gold,1.5,0.7);
+line(cx,cy,px,py,gold,2);
+line(cx,cy,px,cy,aqua,4);
+dot(cx,cy,4,ink);
+ring(px,py,9,gold,2,0.45);
+dot(px,py,5,gold);
+mark(278,150,"x",ink);
+mark(156,29,"y",ink);
+arrow(gx,gy,gx+gw+8,gy,muted,2);
+arrow(gx,gy,gx,gy-gh-12,muted,2);
+mark(606,271,"φ",ink);
+mark(369,28,"q",ink);
+for(let i=0;i<90;i++){
+const b=i*pi/180,d=(i+1)*pi/180;
+const v=k===0?pow(cos(b),2):pow(sin(b),2),w=k===0?pow(cos(d),2):pow(sin(d),2);
+line(gx+gw*i/90,gy-gh*v,gx+gw*(i+1)/90,gy-gh*w,blue,2.5,0.9);
+if(deg>=i+1){
+line(gx+gw*i/90,gy-gh*v,gx+gw*(i+1)/90,gy-gh*w,gold,3,0.9);
+}
+}
+dash(gx+gw*2/3,gy,gx+gw*2/3,gy-gh*(k===0?0.25:0.75),muted,1.5,0.7);
+ring(gx+gw*2/3,gy-gh*(k===0?0.25:0.75),4,aqua,2);
+dash(hx,gy,hx,hy,gold,1.5,0.7);
+dash(gx,hy,hx,hy,gold,1.5,0.7);
+dot(hx,hy,6,gold);
+meter("赤道角",deg,1,"°",gold);
+meter("相对密度",q,2,"1",blue);

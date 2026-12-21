@@ -1,0 +1,37 @@
+升温到多少，灰线会放平？
+升高温度
+温度从240升到360开尔文，蓝盘表示固定的b，紫盘表示随温度降低而增大的吸引项α，也就是a除以RT。升到中点300开尔文时，两项相等，天平放平，低密度端的切线斜率B为零。
+===画面===
+const temperature=240+120*t
+const b=0.040
+const attraction=0.99768/(0.08314*temperature)
+const difference=b-attraction
+const angle=-32*difference
+const dx=186*cos(angle)
+const dy=186*sin(angle)
+const left=320-dx
+const right=320+dx
+const ly=139-dy
+const ry=139+dy
+const radius=23*sqrt(attraction/b)
+dash(103,139,537,139,muted,1,0.55)
+line(320,139,287,246,muted,4)
+line(320,139,353,246,muted,4)
+line(269,246,371,246,ink,4)
+line(left,ly,right,ry,ink,5)
+dot(320,139,8,gold)
+ring(320,139,8,ink,1.5)
+dot(left,ly,5,ink)
+dot(right,ry,5,ink)
+line(left,ly,left-37,ly+57,muted,1.5)
+line(left,ly,left+37,ly+57,muted,1.5)
+line(right,ry,right-37,ry+57,muted,1.5)
+line(right,ry,right+37,ry+57,muted,1.5)
+oval(left,ly+59,39,5,ink)
+oval(right,ry+59,39,5,ink)
+dot(left,ly+34,23,blue)
+dot(right,ry+57-radius,radius,violet)
+mark(left-61,ly+36,"b",blue)
+mark(right+63,ry+36,"α",violet)
+meter("温度",temperature,0,"开尔文",gold)
+meter("切线斜率",difference,4,"升/摩尔",violet)

@@ -1,0 +1,40 @@
+这一小段的斜率为何越量越准？
+缩窄位移片
+金点固定在x＝5纳米，蓝点往左靠近。蓝色竖边ΔA除以横边Δx，就是这小段的平均力。温度固定，片宽从3缩到0.6纳米，蓝色割线贴近金色切线，平均力也从0.81降到0.66皮牛顿。
+===画面===
+const width = 3-2.4*t
+const x = 5
+const next = x+width
+const thermal = 1.380649e-23*300
+const coefficient = 3*thermal*1e21/200
+const stepEnergy = coefficient*(next*next-x*x)
+const base = 242
+const ox = 96
+const sx = 55
+const sy = 49
+const px = ox+sx*x
+const py = base-sy*coefficient*x*x
+const qx = ox+sx*next
+const qy = base-sy*coefficient*next*next
+arrow(ox,base,609,base,muted,2)
+arrow(ox,base,ox,31,muted,2)
+dash(ox,py,px,py,faint,1.5)
+dash(px,base,px,py,muted,1)
+dash(qx,base,qx,py,muted,1)
+for(let i=0;i<72;i++){
+const u = 8.15*i/72
+const v = 8.15*(i+1)/72
+line(ox+sx*u,base-sy*coefficient*u*u,ox+sx*v,base-sy*coefficient*v*v,ink,2)
+}
+line(px-107,py+107*sy*2*coefficient*x/sx,px+104,py-104*sy*2*coefficient*x/sx,gold,3)
+line(px,py,qx,py,blue,2)
+line(qx,py,qx,qy,blue,2)
+line(px,py,qx,qy,blue,2.5)
+dot(px,py,5,gold)
+dot(qx,qy,4,blue)
+mark((px+qx)/2,262,"Δx",blue)
+mark(qx+31,(py+qy)/2,"ΔA",blue)
+mark(61,39,"A",ink)
+mark(598,266,"x",ink)
+meter("位移片宽",width,2,"nm",blue)
+meter("平均力",stepEnergy/width,2,"pN",blue)

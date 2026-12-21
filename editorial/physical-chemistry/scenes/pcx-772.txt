@@ -1,0 +1,78 @@
+排斥增强八倍，胶链会鼓大几成？
+v=0.125 nm³
+v=1 nm³
+杯中胶链|看杯中同样长的胶链向外鼓开，青色虚圈标出线团的代表尺度。|R_0\sim b\sqrt N
+两项相争|沿右图向右看，蓝线的伸展代价上升，紫线的拥挤代价下降，两项相加得到白线。|F_m/k_BT=R^2/(Nb^2)+vN^2/R^3
+谷底定尺寸|追着金点走到白线谷底，切线放平，令斜率为零就能解出线团尺寸。|R^5=\tfrac32vb^2N^3
+杯中折线为稀溶液单链示意，假设一万统计链段、段长一纳米，两项系数取一时弱排斥的谷底约为一百八十纳米。
+杯中线团
+自由能曲线
+撑开线团
+===画面===
+const n=10000,b=1,v=k===0?0.125:1;
+const rMin=140,rMax=310,rEq=pow(1.5*v*b*b*n*n*n,0.2);
+const u=ease(t,0,0.93),r=lerp(rMin,rEq,u);
+const stretch=r*r/(n*b*b),crowd=v*n*n/(r*r*r),energy=stretch+crowd;
+const rr=r*0.33,rr0=rMin*0.33,cx=156,cy=159;
+const gx=377,gy=249,gw=222,gh=204,cap=k===0?12:42;
+box(0,0,640,300,faint);
+box(53,70,206,192,blue,0.11,18);
+oval(156,70,103,10,blue,0.23);
+arc(156,70,103,0,0.001,blue,1,0);
+line(50,43,50,240,muted,2);
+line(262,43,262,240,muted,2);
+arc(70,240,20,pi*0.5,pi,muted,2);
+arc(242,240,20,0,pi*0.5,muted,2);
+line(70,260,242,260,muted,2);
+line(42,43,270,43,muted,2);
+line(58,73,254,73,blue,1,0.55);
+for(let i=0;i<7;i++){
+const yy=89+i*23;
+line(51,yy,59+(i%2)*7,yy,muted,1,0.65);
+}
+ring(cx,cy,rr0,muted,1,0.55);
+ring(cx,cy,rr,aqua,1.4,0.68);
+for(let i=0;i<24;i++){
+const a=i*0.66,d=(i+1)*0.66;
+const ra=rr*(0.12+0.82*i/24),rd=rr*(0.12+0.82*(i+1)/24);
+const xa=cx+ra*cos(a),ya=cy+ra*sin(a);
+const xd=cx+rd*cos(d),yd=cy+rd*sin(d);
+const chord=hypot(xd-xa,yd-ya),bend=sqrt(29*29-chord*chord/4);
+const side=i%2===0?1:-1;
+const xm=(xa+xd)/2-side*bend*(yd-ya)/chord,ym=(ya+yd)/2+side*bend*(xd-xa)/chord;
+line(xa,ya,xm,ym,blue,1.8,0.9);
+line(xm,ym,xd,yd,blue,1.8,0.9);
+dot(xm,ym,2,aqua,0.92);
+}
+const theta=-0.57;
+arrow(cx,cy,cx+rr*cos(theta),cy+rr*sin(theta),gold,2);
+dot(cx,cy,3,gold);
+for(let i=1;i<5;i++){
+const yy=gy-i*gh/5;
+line(gx,yy,gx+gw,yy,faint,1,0.38);
+}
+arrow(gx,gy,611,gy,muted,1.6);
+arrow(gx,gy,gx,31,muted,1.6);
+mark(609,270,"R",ink);
+mark(359,39,"F_m/(k_BT)",ink);
+for(let i=0;i<64;i++){
+const ra=rMin+(rMax-rMin)*i/64,rb=rMin+(rMax-rMin)*(i+1)/64;
+const xa=gx+gw*i/64,xb=gx+gw*(i+1)/64;
+const ea=ra*ra/(n*b*b),eb=rb*rb/(n*b*b);
+const va=v*n*n/(ra*ra*ra),vb=v*n*n/(rb*rb*rb);
+line(xa,gy-gh*ea/cap,xb,gy-gh*eb/cap,blue,1.5,0.8);
+line(xa,gy-gh*va/cap,xb,gy-gh*vb/cap,violet,1.5,0.85);
+line(xa,gy-gh*(ea+va)/cap,xb,gy-gh*(eb+vb)/cap,ink,2,0.83);
+}
+const xx=gx+gw*(r-rMin)/(rMax-rMin),yy=gy-gh*energy/cap;
+const xe=gx+gw*(rEq-rMin)/(rMax-rMin),ye=gy-gh*(rEq*rEq/(n*b*b)+v*n*n/pow(rEq,3))/cap;
+dash(xe,ye,xe,gy,muted,1,0.54);
+ring(xe,ye,6,aqua,1.5,0.85);
+dash(gx,yy,xx,yy,gold,1,0.4);
+dash(xx,yy,xx,gy,gold,1,0.63);
+const slope=2*r/(n*b*b)-3*v*n*n/pow(r,4),run=min(22,xx-gx);
+const rise=-gh*slope*(rMax-rMin)/(cap*gw);
+line(xx-run,yy-run*rise,xx+22,yy+22*rise,gold,1.8,ease(t,0.28,0.43));
+dot(xx,yy,4.5,gold);
+meter("线团尺度",r,0,"nm",gold);
+meter("约化自由能",energy,2,"",aqua);

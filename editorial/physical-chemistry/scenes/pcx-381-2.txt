@@ -1,0 +1,31 @@
+两种离子反向跑，电流也反向吗？
+增加离子浓度
+示意中电场固定，蓝色钙离子向左穿过灰色薄片，青绿色硫酸根向右穿过。后者带负电，所以两路的电流都朝左。浓度从2.0升到8.0时，两项c₊λ₊∞和c₋λ₋∞都增至四倍，相加就是扣除水背景后的近似值。
+===画面===
+const amount = 2 + 6*t
+const phase = 3*t-floor(3*t)
+box(107,86,426,147,aqua,0.07,9)
+frame(107,86,426,147,muted,1,0.45,9)
+box(89,85,18,149,muted,0.78,4)
+box(533,85,18,149,muted,0.78,4)
+box(316,88,8,143,muted,0.15)
+dash(320,89,320,231,muted,2)
+mark(98,57,"−",ink)
+mark(542,57,"+",ink)
+arrow(434,57,237,57,ink,2)
+mark(326,31,"E",ink)
+arrow(457,264,203,264,ink,3)
+mark(177,264,"j",ink)
+for(let i=0;i<8;i++){
+const shift = phase+i/8-floor(phase+i/8)
+const opacity = clip(amount-i)
+const bx = 454-269*shift
+const ax = 186+269*shift
+const row = i-2*floor(i/2)
+dot(bx,113+21*row,8,blue,opacity)
+arrow(bx-11,113+21*row,bx-35,113+21*row,blue,2,opacity)
+oval(ax,181+21*row,10,7,aqua,opacity)
+arrow(ax+13,181+21*row,ax+37,181+21*row,aqua,2,opacity)
+}
+meter("钙离子贡献",amount*0.0119,4,"S/m",blue)
+meter("硫酸根贡献",amount*0.0160,4,"S/m",aqua)

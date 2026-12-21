@@ -1,0 +1,33 @@
+每粒加一格，总共加几格？
+移动能量零点
+左右两框画的是同一个微观状态，蓝色粒子占低能级，紫色粒子占高能级。金线表示换基准后的能级，拖到每粒加一格时，两条能级线各升一格，两个粒子的总能量读数便增加两格。
+===画面===
+const a=4.14;
+const c=a*t;
+const shift=75*t;
+frame(95,45,175,205,muted,2);
+frame(370,45,175,205,muted,2);
+line(115,215,250,215,blue,3);
+line(115,140,250,140,blue,3);
+line(390,215-shift,525,215-shift,gold,3);
+line(390,140-shift,525,140-shift,gold,3);
+dot(155,215,8,blue);
+dot(210,140,8,violet);
+dot(430,215-shift,8,blue);
+dot(485,140-shift,8,violet);
+dash(275,215,365,215,faint,2);
+dash(275,140,365,140,faint,2);
+if(shift>=8){
+arrow(290,215,290,215-shift,gold,3);
+arrow(345,140,345,140-shift,gold,3);
+}
+line(65,140,65,215,ink,2);
+line(59,140,71,140,ink,2);
+line(59,215,71,215,ink,2);
+mark(42,177,"a",ink);
+mark(316,87,"C",gold);
+mark(180,27,"ε",blue);
+mark(455,27,"ε′",gold);
+mark(320,270,"N=2",ink);
+meter("每粒改变量",c,2,"10⁻²¹ J",gold);
+meter("总能改变量",2*c,2,"10⁻²¹ J",violet);

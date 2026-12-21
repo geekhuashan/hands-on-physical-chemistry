@@ -1,0 +1,38 @@
+自由能往下走，推力为何为正？
+缩短体积小段
+灰色横虚线从当前点延伸，蓝色横段是ΔV，红色竖段是向下的自由能变化。把横段从5.00缩到0.20立方厘米，金色割线贴近紫色切线。红段对应的能量变化为负，除以正的ΔV再加负号，混合压力就为正。
+===画面===
+const v=8
+const dv=5-4.8*t
+const w=v+dv
+const f=(v-1)*log(1-1/v)-0.5/v
+const g=(w-1)*log(1-1/w)-0.5/w
+const slope=log(1-1/v)+1/v+0.5/pow(v,2)
+const x=200
+const y=88+33000*(-f-0.996)
+const X=x+60*dv
+const Y=88+33000*(-g-0.996)
+arrow(78,241,570,241,muted,1.5)
+arrow(78,241,78,53,muted,1.5)
+dash(x,y,x,241,faint,1.5)
+dash(X,Y,X,241,faint,1.5)
+dash(78,y,x,y,muted,1,0.65)
+dash(x,y,X,y,faint,1.5)
+for(let i=0;i<48;i++){
+const a=6.7+i*0.15
+const b=a+0.15
+const fa=(a-1)*log(1-1/a)-0.5/a
+const fb=(b-1)*log(1-1/b)-0.5/b
+line(x+60*(a-v),88+33000*(-fa-0.996),x+60*(b-v),88+33000*(-fb-0.996),aqua,2.6)
+}
+dash(x-49,y+33000*slope*49/60,x+101,y-33000*slope*101/60,violet,2)
+line(x,y,X,Y,gold,2.5)
+line(x,229,X,229,blue,3)
+line(X,y,X,Y,red,2.5)
+dot(x,y,4,ink)
+dot(X,Y,3.5,gold)
+mark(51,61,"F",muted)
+mark(588,241,"V",muted)
+mark((x+X)/2,266,"ΔV",blue)
+meter("体积小段",dv,2,"cm³",blue)
+meter("割线负斜率",(f-g)/dv*8.314*298/(18e-6)/1000,1,"kPa",gold)

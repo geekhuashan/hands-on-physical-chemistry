@@ -1,0 +1,29 @@
+球变大，对准率会变吗？
+放大球面
+蓝色帽子圈住合格方向，灰色圆边围住整颗球。示意中半角固定在60°，把半径r放大到两倍，帽面积和总面积都变成四倍。两边各除以r²便得Ωᵣ和4π，所以它们的比值p始终是四分之一。
+===画面===
+const r=1+t
+const R=54*r
+const cx=320
+const cy=153
+const edgeY=cy-R/2
+const edgeX=sqrt(3)*R/2
+oval(cx,cy,R,R,faint,0.45)
+for(let i=0;i<40;i++){
+const h=R*(0.5+(i+0.5)/80)
+const w=sqrt(R*R-h*h)
+line(cx-w,cy-h,cx+w,cy-h,blue,max(1,R/75),0.55)
+}
+oval(cx,edgeY,edgeX,0.13*R,blue,0.16)
+ring(cx,cy,R,muted,2)
+line(cx-edgeX,edgeY,cx,cy,blue,2)
+line(cx+edgeX,edgeY,cx,cy,blue,2)
+dash(cx,cy-R-13,cx,cy+R+12,muted,1)
+arc(cx,cy,24,-pi/2,-pi/6,gold,2)
+arrow(cx,cy,cx+R,cy,ink,2)
+dot(cx,cy,3,ink)
+mark(cx+R/2,cy+21,"r",ink)
+mark(cx+31,cy-29,"α",gold)
+mark(cx-edgeX-42,edgeY-12,"Ωᵣ",blue)
+meter("帽面立角",pi,2,"sr",blue)
+meter("帽面面积",pi*r*r,2,"m²",blue)

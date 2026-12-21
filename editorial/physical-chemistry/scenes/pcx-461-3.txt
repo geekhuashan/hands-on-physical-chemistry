@@ -1,0 +1,32 @@
+除以电荷，怎么就得到伏？
+展开电荷小片
+十片卡合起来对应分解一摩尔水的焓增和所需电荷。上下括号分别标出已展开部分的焓增和电荷。拖动滑块，两项读数同比增加，比值始终约为每库仑1.481焦耳，也就是热中性电压。
+===画面===
+const fraction=lerp(0.2,1,t);
+const charge=192970*fraction;
+const energy=285800*fraction;
+const width=480*fraction;
+frame(80,78,480,144,faint,2,5);
+for(let i=0;i<10;i++){
+const left=80+48*i;
+const filled=min(48,max(0,width-48*i));
+if(filled>0){
+box(left,79,filled,70,gold,0.85);
+box(left,151,filled,70,blue,0.85);
+}
+line(left,78,left,222,muted,1);
+}
+line(560,78,560,222,muted,1);
+line(80,150,80+width,150,ink,2);
+frame(80,78,width,144,ink,2);
+line(80,62,80+width,62,gold,2);
+line(80,56,80,68,gold,2);
+line(80+width,56,80+width,68,gold,2);
+mark(80+width/2,35,"ΔᵣH",gold);
+line(80,239,80+width,239,blue,2);
+line(80,233,80,245,blue,2);
+line(80+width,233,80+width,245,blue,2);
+mark(80+width/2,272,"nF",blue);
+mark(602,150,"Uₜₙ",ink);
+meter("配对能量",energy,0,"J",gold);
+meter("通过电荷",charge,0,"C",blue);

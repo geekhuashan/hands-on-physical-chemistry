@@ -1,0 +1,28 @@
+氧多十倍，电势也多十倍吗？
+增加等效氧压
+假设温度为298开尔文，横轴x就是p_O除以p°，金点沿蓝线移动。氧压从十万增到一百万帕，φ_O−C只从零增到约14.8毫伏。弯下来的曲线把ln演出来了，氧压等量增加，电势增加得越来越少。
+===画面===
+const x=1+9*t;
+const a=8.314*298/(4*96485);
+const v=a*log(x);
+const gx=90+45*(x-1);
+const gy=245-11500*v;
+dash(90,75,540,75,faint,1);
+dash(495,65,495,245,faint,1);
+arrow(90,245,558,245,muted,2);
+arrow(90,245,90,48,muted,2);
+mark(579,245,"x",ink);
+mark(90,29,"φ−C",ink);
+mark(90,272,"1",muted);
+mark(495,272,"10",muted);
+for(let i=0;i<80;i++){
+const u=1+9*i/80;
+const w=1+9*(i+1)/80;
+line(90+45*(u-1),245-11500*a*log(u),90+45*(w-1),245-11500*a*log(w),blue,3);
+}
+dash(gx,245,gx,gy,gold,2);
+dash(90,gy,gx,gy,gold,2);
+dot(gx,gy,7,gold);
+ring(gx,gy,12,gold,2,0.4);
+meter("等效氧压",100000*x,0,"Pa",blue);
+meter("电势增量",1000*v,2,"mV",gold);

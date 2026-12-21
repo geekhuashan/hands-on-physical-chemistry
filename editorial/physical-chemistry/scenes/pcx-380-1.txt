@@ -1,0 +1,34 @@
+同一勺里有多少离子？
+加水稀释
+每枚双片筹码代表一份醋酸，蓝片和青绿片总是成对拆出。液面升高时，整槽拆出的离子对增多，但同样一勺里的离子变少。每种离子的浓度都是cα，完整醋酸的浓度是c乘以未拆开的比例。
+===画面===
+const volume=1+9*t
+const c=0.010/volume
+const q=0.0000175/c
+const alpha=2*q/(sqrt(q*q+4*q)+q)
+const height=19.5*volume
+const surface=247-height
+box(79,surface,488,height,blue,0.09)
+line(79,surface,567,surface,blue,2)
+line(79,42,79,247,ink,2)
+line(79,247,567,247,ink,2)
+line(567,247,567,42,ink,2)
+dash(60,227.5,111,227.5,muted,1)
+dash(60,52,111,52,muted,1)
+line(52,surface,52,247,muted,1)
+line(47,surface,57,surface,muted,1)
+line(47,247,57,247,muted,1)
+mark(30,150,"V",ink)
+for(let i=0;i<100;i++){
+const row=floor(i/25)
+const col=i-25*row
+const rank=37*i-100*floor(37*i/100)
+const split=clip(100*alpha-rank)
+const x=96+19*col
+const y=247-height*(row+0.5)/4
+oval(x,y,3.8,1.8,ink,1-split)
+dot(x-1.6-4.8*split,y,1.65+0.55*split,blue)
+dot(x+1.6+4.8*split,y,1.65+0.55*split,aqua)
+}
+meter("单种离子浓度",c*alpha,6,"mol/L",blue)
+meter("完整醋酸",c*(1-alpha),5,"mol/L",aqua)

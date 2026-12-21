@@ -1,0 +1,34 @@
+钠出门要爬哪两段坡？
+调低膜内电位
+把每摩尔的功画成台阶高度。蓝坡对应 RT ln 10，活度比固定，坡顶就不动。膜内从低70毫伏调到低90毫伏时，金坡对应的 FΔφ 随之增大。紫色虚线标出两段合起来的高度，也就是送出一摩尔钠所需的功。
+===画面===
+const R=8.314
+const T=310
+const F=96485
+const dphi=lerp(0.070,0.090,t)
+const chem=R*T*log(10)/1000
+const elec=F*dphi/1000
+const scale=11
+const base=238
+const join=base-scale*chem
+const top=join-scale*elec
+dash(68,base,570,base,muted,1)
+dash(300,join,570,join,muted,1)
+line(68,base,134,base,blue,3)
+line(134,base,278,join,blue,5)
+line(278,join,339,join,blue,3)
+line(339,join,480,top,gold,5)
+line(480,top,537,top,gold,3)
+arrow(170,base-34,235,join-18,blue,2)
+arrow(378,join-40,449,top-19,gold,2)
+dash(537,top,570,top,violet,1)
+dash(570,top,570,base,violet,2)
+line(564,top,576,top,violet,2)
+line(564,base,576,base,violet,2)
+ring(516,top-13,12,blue,2)
+mark(516,top-13,"+",blue)
+mark(84,base+25,"in",ink)
+mark(513,top+27,"out",ink)
+mark(380,base-29,"Δφ",gold)
+meter("电学功",elec,2,"kJ/mol",gold)
+meter("钠总功",chem+elec,2,"kJ/mol",blue)

@@ -1,0 +1,34 @@
+为什么越等越沉不动？
+延长等待时间
+把耳塞上沿的位移放大看，金段对应已发生的形变γ，蓝段对应离终值γ∞还差的形变。蓝段长度除以两段总长，才是读数里的剩余比例。每过2秒，蓝段只留下原来的约37%。
+===画面===
+const s=6*t
+const fraction=exp(-s/2)
+const y=240-166*fraction
+const depth=0.5*(1-fraction)
+line(92,266,396,266,ink,3)
+box(124,y,240,256-y,aqua,0.25,8)
+oval(244,254,120,10,aqua,0.55)
+for(let i=0;i<9;i++){
+const px=143+25*i
+const py=y+0.59*(250-y)+4*sin(2*i)
+oval(px,py,6,2+0.016*(250-y),aqua,0.67)
+}
+oval(244,y,120,11,aqua)
+oval(244,y-5,120,9,muted)
+line(124,y-5,124,y+2,ink,2)
+line(364,y-5,364,y+2,ink,2)
+dash(384,74,540,74,muted,1)
+dash(384,240,540,240,muted,1)
+line(365,y,540,y,muted,2)
+for(let i=1;i<4;i++){
+const tick=240-166*exp(-i)
+line(546,tick,558,tick,muted,2)
+}
+line(495,74,495,y,gold,5)
+line(495,y,495,240,blue,5)
+mark(460,50,"γ",gold)
+mark(568,94,"余量",blue)
+mark(574,261,"γ∞",muted)
+meter("已下沉",depth,2,"mm",gold)
+meter("剩余比例",100*fraction,0,"%",blue)

@@ -1,0 +1,31 @@
+同样十分钟，哪段掉得更多？
+平移十分钟窗
+青点是窗口起点，金点是终点。灰色横边Δt固定为10分钟，红箭头向下，表示终点减起点的Δc为负。按正文的假设，滑到末十分钟，红边对应的落差从约23.43缩到4.14毫克每升。落差取正再除以10，平均损失速率也变小。
+===画面===
+const start=50*t
+const end=start+10
+const first=80*pow(2,-start/20)
+const last=80*pow(2,-end/20)
+const x1=80+8*start
+const x2=80+8*end
+const y1=245-2.4*first
+const y2=245-2.4*last
+arrow(80,250,588,250,muted,1.5)
+arrow(80,250,80,32,muted,1.5)
+dash(80,53,560,53,faint,1)
+dash(x1,y1,x1,250,muted,1,0.65)
+dash(x2,y2,x2,250,muted,1,0.65)
+for(let i=0;i<60;i++){
+line(80+8*i,245-192*pow(2,-i/20),88+8*i,245-192*pow(2,-(i+1)/20),blue,2.5)
+}
+line(x1,y1,x2,y1,muted,2)
+line(x1,y1,x2,y2,ink,2)
+arrow(x2,y1,x2,y2,red,2)
+dot(x1,y1,5,aqua)
+dot(x2,y2,5,gold)
+mark(56,34,"c",ink)
+mark(603,266,"t",ink)
+mark((x1+x2)/2,y1-23,"Δt",muted)
+mark(x2+31,(y1+y2)/2,"Δc",red)
+meter("浓度落差",first-last,2,"mg/L",red)
+meter("平均损失",(first-last)/10,2,"mg/(L·min)",blue)

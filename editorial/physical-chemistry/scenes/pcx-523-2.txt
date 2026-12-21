@@ -1,0 +1,33 @@
+平均电压为什么要看条宽？
+扩大高压段
+示意把过程分成3伏和4伏两段，总宽固定为3600库仑。右边蓝色高台从占四分之一扩大到四分之三，等面积虚框的高度便从3.25升到3.75伏。宽的那段贡献更多面积，所以平均值要按Δqᵢ加权。
+===画面===
+const f=0.25+0.5*t;
+const q=3600;
+const u=3+f;
+const left=120;
+const base=240;
+const width=400;
+const cut=left+width*(1-f);
+const meanY=base-42*u;
+dash(80,72,555,72,faint,1);
+dash(520,45,520,240,faint,1);
+box(left,114,cut-left,126,aqua,0.25);
+box(cut,72,520-cut,168,blue,0.25);
+line(left,114,cut,114,aqua,3);
+line(cut,114,cut,72,blue,3);
+line(cut,72,520,72,blue,3);
+line(left,114,left,240,aqua,2);
+line(520,72,520,240,blue,2);
+dash(left,meanY,520,meanY,gold,3);
+dash(left,meanY,left,240,gold,2);
+dash(520,meanY,520,240,gold,2);
+arrow(80,240,565,240,muted,2);
+arrow(80,240,80,45,muted,2);
+line(cut,247,cut,257,blue,2);
+mark(577,240,"q",ink);
+mark(80,30,"U",ink);
+mark(555,meanY-18,"Ū",gold);
+mark((cut+520)/2,275,"Δqᵢ",blue);
+meter("高压段电荷",q*f,0,"C",blue);
+meter("平均电压",u,2,"V",gold);

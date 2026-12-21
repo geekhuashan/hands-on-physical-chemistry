@@ -1,0 +1,35 @@
+擦掉接缝，为什么还等于二？
+擦缝再收枝
+浅紫底标出外面。先擦蓝色斜缝，两块内面合成一块。再擦上边，内面并入外面。每擦完一条蓝边，边数和面数各减一。随后每收一根枝，边数和顶点数各减一。最后只剩一个点和右侧标记所指的外面。
+===画面===
+const step=5.5*t
+const by=lerp(48,252,clip(step-2))
+const cx=lerp(492,82,clip(step-3))
+const dy=lerp(252,48,clip(step-4))
+box(44,22,552,256,violet,0.08,14)
+if(step<2){
+box(82,48,410,204,blue,0.09)
+}
+if(step<1){
+line(82,48,492,252,blue,4,1-step)
+}
+if(step<2){
+line(82,48,492,48,blue,4,1-clip(step-1))
+}
+if(step<3){
+line(492,by,492,252,ink,3)
+dot(492,by,5,gold)
+}
+if(step<4){
+line(cx,252,82,252,ink,3)
+dot(cx,252,5,gold)
+}
+if(step<5){
+line(82,dy,82,48,ink,3)
+dot(82,dy,5,gold)
+}
+dot(82,48,6,ink)
+dot(558,150,24,violet,0.10)
+mark(558,150,"Fₒ",violet)
+meter("剩余边",5-min(5,floor(step)),0,"条",blue)
+meter("含外部面",3-min(2,floor(step)),0,"面",violet)

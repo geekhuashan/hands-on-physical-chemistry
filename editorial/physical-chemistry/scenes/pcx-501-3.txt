@@ -1,0 +1,32 @@
+平衡电势怎么把两笔账配平？
+挪动当前电势
+反应商固定，左盘蓝块表示产物对应的能量项。沿电势尺向右移动金点，右盘金块随电势增量成正比长高。两盘齐平时，两项能量恰好抵消，金点到达平衡电势。
+===画面===
+const f=6*96485
+const amt=8.314*298*log(1000)
+const span=1000*amt/f
+const h=46*t
+const dy=26*(1-t)
+const x=lerp(104,535,t)
+line(169,124+dy,471,124-dy,ink,4)
+line(169,124+dy,169,154+dy,muted,2)
+line(471,124-dy,471,154-dy,muted,2)
+line(320,124,291,193,ink,2)
+line(320,124,349,193,ink,2)
+line(291,193,349,193,ink,2)
+dot(320,124,6,ink)
+box(130,108+dy,78,46,blue,0.72,4)
+if(t>0){
+box(432,154-dy-h,78,h,gold,0.8,4)
+}
+line(119,154+dy,219,154+dy,ink,4)
+line(421,154-dy,521,154-dy,ink,4)
+line(104,244,535,244,muted,2)
+line(104,237,104,251,muted,2)
+line(535,234,535,252,blue,2)
+dot(x,244,7,gold)
+mark(104,273,"φ°",muted)
+mark(535,273,"φₑᵩ",blue)
+mark(x,219,"φ",ink)
+meter("电势增量",span*t,2,"mV",gold)
+meter("两项能量差",amt*(1-t)/1000,2,"kJ/mol",blue)

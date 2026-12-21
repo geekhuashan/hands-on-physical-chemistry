@@ -1,0 +1,31 @@
+原子换边，为什么不再省能？
+拨动微量原子
+左边熔体中的蓝粒子向右进入固体，另一颗沿下方反向移动，粒子只作示意。假设两侧μᵢ相等，单独拨入0.001摩尔时，固体增加与液体减少的自由能恰好抵消，所以一阶变化为零，等号便成立。
+===画面===
+const q=0.001*t;
+frame(65,55,510,195,muted,2,1,12);
+box(67,57,251,191,aqua,0.08);
+box(322,57,251,191,blue,0.06);
+line(320,55,320,112,muted,2);
+line(320,208,320,250,muted,2);
+for(let i=0;i<20;i++){
+const x=90+43*(i-floor(i/5)*5)+9*sin(i*2);
+const y=78+46*floor(i/5)+7*cos(i*3);
+dot(x,y,6,i-floor(i/3)*3==0?blue:gold,0.7);
+}
+for(let i=0;i<25;i++){
+const x=365+42*(i-floor(i/5)*5);
+const y=76+38*floor(i/5);
+dot(x,y,6,i-floor(i/3)*3==0?blue:gold,0.7);
+}
+arrow(225,132,415,132,blue,2,0.5);
+arrow(415,183,225,183,blue,2,0.5);
+dot(lerp(235,405,t),132,9,blue);
+ring(lerp(405,235,t),183,11,blue,2);
+dot(lerp(405,235,t),183,7,blue);
+mark(180,30,"L",ink);
+mark(455,30,"S",ink);
+mark(180,275,"μᵢ",blue);
+mark(455,275,"μᵢ",blue);
+meter("拨入量",q,4,"mol",blue);
+meter("一阶变化",0,0,"J",aqua);

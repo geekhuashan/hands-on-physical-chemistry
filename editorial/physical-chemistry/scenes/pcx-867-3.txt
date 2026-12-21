@@ -1,0 +1,39 @@
+两层导数各在比什么？
+收窄取样间隔
+示意固定η，取ψ＝ξ²。蓝线两端的高度差除以横向刻度差，就是内层斜率。各乘当地的ξ²−1，得到下方两支金箭头。两处ξ的间隔从0.8收至0.2时，再拿箭头高度差除以这个间隔，便更接近外层导数。
+===画面===
+const h=0.4-0.3*t
+const a=2-h
+const b=2+h
+const xa=92+230*(a-1)
+const xb=92+230*(b-1)
+const ya=207-17*a*a
+const yb=207-17*b*b
+const wA=2*a*(a*a-1)
+const wB=2*b*(b*b-1)
+arrow(92,187,573,187,muted,2)
+arrow(92,187,92,34,muted,2)
+mark(594,187,"ξ",muted)
+mark(69,39,"ψ",muted)
+dash(322,54,322,187,faint,1)
+for(let i=0;i<40;i++){
+const s=1.1+0.049*i
+const e=s+0.049
+line(92+230*(s-1),207-17*s*s,92+230*(e-1),207-17*e*e,ink,2)
+}
+for(let i=0;i<2;i++){
+const c=i==0?a:b
+const l=c-h/2
+const r=c+h/2
+line(92+230*(l-1),207-17*l*l,92+230*(r-1),207-17*r*r,blue,4)
+dot(92+230*(l-1),207-17*l*l,3,blue)
+dot(92+230*(r-1),207-17*r*r,3,blue)
+}
+dash(xa,ya,xa,259-2.6*wA,muted,1)
+dash(xb,yb,xb,259-2.6*wB,muted,1)
+line(132,259,532,259,faint,2)
+arrow(xa,259,xa,259-2.6*wA,gold,3)
+arrow(xb,259,xb,259-2.6*wB,gold,3)
+dash(xa,259-2.6*wA,xb,259-2.6*wB,gold,1)
+meter("两处刻度差",2*h,2,"无量纲",blue)
+meter("外层差商",(wB-wA)/(2*h),2,"无量纲",gold)

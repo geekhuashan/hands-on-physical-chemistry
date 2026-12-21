@@ -1,0 +1,32 @@
+这一格宽，怎么给出总面积？
+升高气体温度
+金色薄片只画出积分的一部分，蓝线还向右延伸。温度从三百开尔文升到六百开尔文，权重降至初值的1⁄e所需的横向距离L加倍。对称数为一时，整条曲线下的面积就是配分函数的近似值，也随之加倍。
+===画面===
+const T=300+300*t;
+const L=T/3;
+const u=0.72;
+const base=245;
+const height=175;
+arrow(65,base,610,base,muted,2);
+arrow(65,base,65,45,muted,2);
+mark(605,268,"x",ink);
+mark(65,29,"w",blue);
+dash(65,base-height/exp(1),585,base-height/exp(1),faint,1);
+dash(65+u*L,base,65+u*L,base-height/exp(1),muted,2);
+for(let i=0;i<100;i++){
+const x=720*(i+0.5)/100;
+const h=exp(-x/L);
+line(65+u*x,base,65+u*x,base-height*h,gold,4,0.4);
+}
+for(let i=0;i<90;i++){
+const a=8*i;
+const b=8*(i+1);
+line(65+u*a,base-height*exp(-a/L),65+u*b,base-height*exp(-b/L),blue,2);
+}
+dot(65+u*L,base-height/exp(1),5,gold);
+arrow(65,253,65+u*L,253,gold,2);
+mark(65+u*L/2,276,"L",gold);
+mark(34,base-height/exp(1),"1/e",muted);
+mark(37,base-height,"1",blue);
+meter("温度",T,0,"K",blue);
+meter("配分函数",L,1,"无量纲",gold);

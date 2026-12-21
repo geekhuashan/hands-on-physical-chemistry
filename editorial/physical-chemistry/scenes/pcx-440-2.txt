@@ -1,0 +1,32 @@
+哪两样能从总式里消去？
+推进两笔反应
+示意里，左边白层接电子后留下银，右边亮银耗掉同量的银并交还电子。上方两支箭头把这两笔收支对上。滑到一半，下方水中各新增约四微摩尔Ag⁺和Cl⁻，这两份才写进总式。
+===画面===
+const n=8*t
+oval(321,176,235,91,blue,0.1)
+box(89,96,150,58,muted,0.72,12)
+box(401,96,150,58,muted,0.72,12)
+box(111,106,100,42,faint,1,7)
+for(let i=0;i<8;i++){
+const x=124+24*(i%4)
+const y=116+21*floor(i/4)
+dot(x,y,6,i%2==0?muted:aqua,0.8)
+}
+arrow(421,52,220,52,gold,3)
+arrow(220,89,421,89,muted,3)
+dot(lerp(410,231,t),52,6,gold)
+dot(lerp(231,410,t),89,7,muted)
+mark(320,27,"e⁻",ink)
+mark(320,117,"Ag",ink)
+arrow(218,151,267,184,aqua,2)
+arrow(422,151,373,184,blue,2)
+for(let i=0;i<8;i++){
+const a=clip(n-i)
+const y=lerp(178,204+21*floor(i/4),a)
+dot(259+18*(i%4),y,6,aqua,a)
+dot(327+18*(i%4),y,6,blue,a)
+}
+mark(222,245,"Cl⁻",ink)
+mark(419,245,"Ag⁺",ink)
+meter("银离子增量",n,1,"μmol",blue)
+meter("氯离子增量",n,1,"μmol",aqua)

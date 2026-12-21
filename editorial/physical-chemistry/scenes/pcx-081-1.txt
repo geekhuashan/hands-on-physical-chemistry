@@ -1,0 +1,38 @@
+两步的焓变为什么能相加？
+沿热账走一遍
+金环沿两步路径移动。蓝箭头表示拆开晶格，红箭头表示离子水合。前一步生成的离子恰好被后一步用掉，每摩尔先增加780，再减少776.1，合计增加3.9千焦。
+===画面===
+const sep = 780
+const hyd = -776.1
+const released = clip(2*t-1)
+const entered = clip(2*t)
+const x = lerp(105,535,t)
+const y = 229-24*entered+24*released
+arrow(175,129,252,129,blue,3)
+arrow(388,129,465,129,red,3)
+mark(213,91,"sep",ink)
+mark(427,91,"hyd",ink)
+for(let i=0;i<16;i++){
+const row = floor(i/4)
+const col = i-4*row
+const parity = i+row
+dot(66+26*col,83+26*row,10,parity-2*floor(parity/2)==0?blue:violet)
+}
+dot(293,112,13,blue)
+dot(347,146,13,violet)
+dot(507,129,13,blue)
+dot(563,129,13,violet)
+for(let i=0;i<8;i++){
+const a = i*pi/2+pi/4
+const cx = i<4?507:563
+const r = 33
+oval(cx+r*cos(a),129+r*sin(a),8,5,aqua,0.58)
+}
+line(105,229,320,205,muted,1,0.45)
+line(320,205,535,229,muted,1,0.45)
+ring(x,y,15,gold,2)
+dot(x-5,y,4,blue)
+dot(x+5,y,4,violet)
+mark(535,263,"sol",ink)
+meter("累计分散",sep*entered,1,"kJ/mol",blue)
+meter("累计水合",hyd*released,1,"kJ/mol",red)

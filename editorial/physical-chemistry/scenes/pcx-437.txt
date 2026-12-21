@@ -1,0 +1,80 @@
+一价铜遇到配体还会析铜吗？
+无配体
+游离铜万分一
+杯中交接|看金色小珠从左边铜离子移向右边，左边升为二价，右边还原成铜并落向杯底铜片。|2\mathrm{Cu}^+\to\mathrm{Cu}^{2+}+\mathrm{Cu}
+电势算账|把两项还原电势相减，再乘每摩尔转移的电荷并取负号，得到曲线计算所用的标准自由能。|\Delta_rG^\circ=-F(E_1-E_2)
+读出平衡|沿曲线追踪亮点，组成修正逐渐抵消标准自由能，亮点到达零线时再读二价铜增量。|\Delta_rG=-F(0.37\,\mathrm V)+RT\ln Q
+假设两杯均为298 K且有纯铜片，初始一价铜为1 mmol/L，配体杯平衡时二价铜约增0.018 μmol/L。
+杯中铜的变化
+反应自由能
+推进歧化
+===画面===
+const temp=298, rt=8.314*temp, std=-96485*0.37, initial=0.001, free=k===0?1:0.0001;
+const kc=exp(-std/rt)*free*free, limit=2*kc*initial*initial/(1+4*kc*initial+sqrt(1+8*kc*initial));
+const start=0.0000000001, endLog=log(limit/start), progress=ease(t,0,0.94);
+const extent=start*exp(endLog*progress), remaining=initial-2*extent, dg=(std+rt*log(extent/(free*free*remaining*remaining)))/1000;
+const gx=379, gy=244, zy=53, span=212, logSpan=log(0.0005/start);
+const px=gx+span*log(extent/start)/logSpan, py=zy-dg*(gy-zy)/62;
+const pair=ease(t,0.07,0.59), settle=ease(t,0.55,0.94), cx=lerp(203,157,settle), cy=lerp(127,215,settle);
+const deposit=extent/0.0005, coat=12*deposit, tint=k===0?aqua:violet;
+oval(156,259,107,10,faint,0.65);
+box(55,85,202,165,blue,0.13,19);
+oval(156,85,101,9,blue,0.2);
+line(57,85,255,85,aqua,2,0.55);
+arc(156,39,104,0.075,0.33,muted,2,0.55);
+line(50,39,55,229,muted,2,0.85);
+line(262,39,257,229,muted,2,0.85);
+frame(44,30,224,16,muted,2,0.9,8);
+line(73,250,239,250,muted,2,0.85);
+arc(75,230,20,1.57,3.14,muted,2,0.85);
+arc(237,230,20,0,1.57,muted,2,0.85);
+for(let i=0;i<6;i++){
+const tickY=102+i*21;
+line(60,tickY,i===0||i===5?80:71,tickY,muted,1,0.7);
+}
+oval(157,231,59,12,gold,0.22);
+box(112,227,90,12,gold,0.83,4);
+box(117,227-coat,80,1+coat,gold,0.58,3);
+line(120,229,195,229,ink,1,0.65);
+dot(109,127,22,blue,0.23+0.24*deposit);
+ring(109,127,22,pair<0.9?gold:blue,2);
+dot(cx,cy,22-12*settle,gold,0.28+0.52*settle);
+ring(cx,cy,22-12*settle,gold,2,0.9);
+line(104,127,114,127,ink,1.5);
+line(109,122,109,132,ink,1.5);
+if(pair>=0.9){
+line(108,115,116,115,ink,1.3);
+line(112,111,112,119,ink,1.3);
+}else{
+line(198,127,208,127,ink,1.5);
+line(203,122,203,132,ink,1.5);
+}
+if(k===1){
+arc(109,127,29,0.45,5.25,violet,3,0.87-0.65*pair);
+arc(203,127,29,2,6.9,violet,3,0.87-0.65*pair);
+}
+dash(129,115,182,115,muted,1,0.72*(1-settle));
+arrow(135,100,174,100,gold,2,0.65*(1-settle));
+dot(lerp(129,182,pair),115,4,gold,1-settle);
+arrow(213,160,184,204,gold,2,0.8*settle);
+for(let j=0;j<4;j++){
+const row=zy+j*55;
+line(gx,row,603,row,faint,1,0.7);
+}
+arrow(gx,gy,gx,32,muted,2);
+arrow(gx,gy,609,gy,muted,2);
+mark(364,27,"ΔG",ink);
+mark(609,262,"ξ",ink);
+dash(gx,zy,603,zy,muted,1,0.8);
+for(let s=0;s<48;s++){
+const a=s/48, b=(s+1)/48, ea=start*exp(endLog*a), eb=start*exp(endLog*b);
+const ra=free*(initial-2*ea), rb=free*(initial-2*eb), da=(std+rt*log(ea/(ra*ra)))/1000, db=(std+rt*log(eb/(rb*rb)))/1000;
+const xa=gx+span*endLog*a/logSpan, xb=gx+span*endLog*b/logSpan;
+line(xa,zy-da*(gy-zy)/62,xb,zy-db*(gy-zy)/62,tint,2,b<=progress?0.98:0.28);
+}
+ring(gx+span*endLog/logSpan,zy,5,tint,1.5,0.85);
+dash(px,py,px,gy,gold,1,0.55);
+dash(gx,py,px,py,gold,1,0.55);
+dot(px,py,5,gold);
+meter("二价铜增量",extent*1000000,k===0?2:4,"μmol/L",blue);
+meter("反应自由能",abs(dg)<1e-10?0:dg,1,"kJ/mol",gold);

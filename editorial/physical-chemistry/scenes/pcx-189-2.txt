@@ -1,0 +1,28 @@
+平衡了，为何还在过界？
+推进油水交换
+红箭头指向油相，蓝箭头指向水相，箭头越长，彩点过界越频繁。油中的B从1增至4微摩尔，两相化学势差降到零。此时两支箭头等长，分子仍双向过界，两相中的量保持稳定。
+===画面===
+const oil = 1 + 3*t
+const waterC = (14-oil)/0.100
+const oilC = oil/0.010
+const gap = log(4*waterC/oilC)
+const up = 70*waterC/100
+const down = 70*oilC/400
+box(109,49,422,101,gold,0.15,10)
+box(109,150,422,101,blue,0.13,10)
+frame(109,49,422,202,muted,2,1,10)
+line(109,150,531,150,muted,2)
+mark(79,92,"β",ink)
+mark(79,208,"α",ink)
+arrow(253,150+up/2,253,150-up/2,red,4)
+arrow(387,150-down/2,387,150+down/2,blue,4)
+for(let i=0;i<3;i++){
+const a = 2*(1.3*t-0.15*t*t)+i/3
+const b = 0.35+2*(0.25*t+0.375*t*t)+i/3
+const u = a-floor(a)
+const v = b-floor(b)
+dot(229,205-110*u,4,red,sin(pi*u))
+dot(411,95+110*v,4,blue,sin(pi*v))
+}
+meter("油中含量",oil,1,"µmol",gold)
+meter("势差除以RT",gap,2,"",blue)

@@ -1,0 +1,75 @@
+门槛多抬五千焦，分子过得多慢？
+80千焦每摩尔
+85千焦每摩尔
+看见油桥|左侧瓶肩下两滴油之间的细桥标出合并的开端，旁边蓝线画出另取的一条分子重排路径。|\Delta G^\ddagger=G^\ddagger-G_A
+读门槛份额|随着蓝线峰顶抬高，右侧金点沿指数曲线向右下滑，横向虚线标出门槛的权重。|K^\ddagger=e^{-\Delta G^\ddagger/(RT)}
+换算速率|把右图读出的门槛权重乘上每秒穿越的频率因子，比较两个终点就能看出速率差多少。|k=\kappa(k_BT/h)K^\ddagger
+油桥是示意，另取单分子模型并假设室温为298开尔文且传输系数为一，门槛到80千焦每摩尔时速率约为每秒0.059。
+油桥与能垒
+门槛权重
+抬高分子门槛
+===画面===
+const u=ease(t,0,0.92), g=lerp(77,k===0?80:85,u), rt=8.314*298, weight=exp(-1000*g/rt), startWeight=exp(-77000/rt), rate=1.380649e-23*298/6.62607015e-34*weight;
+const peak=lerp(112,53,(g-77)/8), px=393+22*(g-77), py=248-190*weight/startWeight;
+line(320,28,320,272,faint,1,0.6);
+box(56,28,65,17,muted,0.36,4);
+frame(56,28,65,17,muted,1.5,4);
+line(62,34,115,34,ink,1,0.4);
+box(62,44,53,22,blue,0.13,5);
+frame(62,44,53,22,muted,1.5,5);
+box(31,57,115,202,blue,0.13,28);
+box(37,71,103,181,aqua,0.12,22);
+frame(31,57,115,202,muted,2,28);
+line(42,115,42,228,ink,2,0.25);
+line(44,239,133,239,ink,1,0.18);
+oval(89,81,39,8,gold,0.3);
+line(53,83,125,83,gold,1,0.55);
+for(let i=0;i<8;i++){
+const dx=53+((i*29)%71), dy=163+((i*37)%68), dr=2+i%3;
+dot(dx,dy,dr,gold,0.37);
+}
+oval(79,128,10,4,gold,0.85);
+dot(65,128,12,gold,0.94);
+dot(94,128,13,gold,0.94);
+dot(62,124,3,ink,0.42);
+dot(91,124,3,ink,0.42);
+line(79,139,79,153,aqua,1,0.8);
+dot(79,139,2,aqua);
+const leftX=160, span=128, baseY=222, productDrop=12;
+line(160,248,289,248,muted,1);
+arrow(268,248,289,248,muted,1.5);
+dash(224,peak,224,244,faint,1.2,0.85);
+dash(162,baseY,222,baseY,faint,1,0.8);
+dash(165,112,224,112,muted,1,0.48);
+ring(224,112,3,muted,1,0.55);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, ya=baseY-(baseY-peak)*pow(sin(pi*a),2)-productDrop*ease(a,0.5,1), yb=baseY-(baseY-peak)*pow(sin(pi*b),2)-productDrop*ease(b,0.5,1);
+line(leftX+span*a,ya,leftX+span*b,yb,blue,2.4);
+}
+arrow(173,baseY-3,173,peak+2,gold,1.6,0.86);
+line(168,peak,224,peak,gold,1,0.56);
+dot(224,peak,4.4,gold);
+dot(160,baseY,3.5,aqua);
+dot(288,baseY-productDrop,3.5,aqua);
+mark(255,267,"q",muted);
+for(let j=0;j<4;j++){
+const gy=58+j*47.5;
+line(393,gy,599,gy,faint,1,0.6);
+}
+arrow(393,248,393,35,muted,1.6);
+arrow(393,248,609,248,muted,1.6);
+for(let n=0;n<45;n++){
+const a=n/5, b=(n+1)/5, ya=248-190*exp(-1000*a/rt), yb=248-190*exp(-1000*b/rt);
+line(393+22*a,ya,393+22*b,yb,blue,2.3);
+}
+dash(393,py,px,py,gold,1,0.7);
+dash(px,py,px,248,gold,1,0.7);
+ring(393,58,4,blue,1.6);
+ring(459,248-190*exp(-3000/rt),4,aqua,1.5);
+ring(569,248-190*exp(-8000/rt),4,violet,1.5);
+dot(px,py,8,gold,0.19);
+dot(px,py,4,gold);
+mark(368,39,"K‡",muted);
+mark(591,270,"ΔG‡",muted);
+meter("门槛权重",weight,2,"",blue);
+meter("速率常数",rate,4,"s⁻¹",blue);

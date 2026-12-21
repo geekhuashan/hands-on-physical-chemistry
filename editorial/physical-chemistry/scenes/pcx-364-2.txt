@@ -1,0 +1,29 @@
+除以电场后，留下了什么？
+增强电场
+蓝箭头表示电场，正负一价离子的漂移方向相反。机械迁移率固定时，场强加倍，漂移速率和相同时间内的平均位移大小也加倍。用速率v除以场强E，得到的电迁移率u＝b|z|e保持不变。
+===画面===
+const E=50+50*t;
+const u=96485*1e-9/(8.314*298);
+const v=u*E;
+const shift=v*1e6*36;
+const speedLength=28*E/100;
+frame(55,98,530,157,muted,2,1,18);
+arrow(175,48,175+2*E,48,blue,4);
+mark(150,46,"E",blue);
+dash(320,110,320,241,muted,1);
+ring(320,141,15,faint,2);
+ring(320,212,15,faint,2);
+dash(320,141,320+shift,141,gold,2);
+dash(320,212,320-shift,212,violet,2);
+arrow(320,141,320+shift-20,141,gold,3);
+arrow(320,212,320-shift+20,212,violet,3);
+dot(320+shift,141,16,gold);
+dot(320-shift,212,16,violet);
+mark(320+shift,141,"+",ink);
+mark(320-shift,212,"−",ink);
+arrow(320+shift,173,320+shift+speedLength,173,gold,3);
+arrow(320-shift,180,320-shift-speedLength,180,violet,3);
+line(85,266,555,266,faint,1);
+mark(340+shift+speedLength,173,"v",gold);
+meter("电场强度",E,0,"V/m",blue);
+meter("漂移速率",v*1e6,2,"μm/s",gold);

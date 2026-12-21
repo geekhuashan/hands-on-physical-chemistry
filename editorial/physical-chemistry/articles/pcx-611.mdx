@@ -1,0 +1,77 @@
+---
+title: "等你按下录像反应已经过半了吗？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-611"
+summary: "录像键按下时，色水最先散开的纹路已经过去，开始记录之前也发生了一段过程。"
+tags: ["生活里的物理化学"]
+---
+
+同一只透明杯，两份录像在手机上并排暂停。左边第一帧还透着浓蓝，右边第一帧却浅了一截。手指往回拖，右边的进度条已经抵住左端。
+
+两份录像取自同一次混匀后的褪色，首读分别落在0.50秒和1.00秒。用纸片盖住右边那杯，猜猜只晚这半秒，第一笔读数会不会从还剩一半以上变成只剩一半不到？
+
+<Experiment name="pcx-611" revision="53231158a5eb981f" />
+
+把死时间从0.50秒切到1.00秒，用「推进到首读」滑杆把金点送到青灯亮起的地方。盯住起点高度和金点之间的红色竖段，它量的是首读之前已消耗的份额。蓝色深浅让你看见余量，红段则让你判断消耗有没有过半。
+
+## 青灯亮了才有第一笔
+
+按键有声，可靠读数却可能晚到。实际死时间从反应物接触并开始混合算到首读，记作$t_d$，单位是秒。动画假定混匀远快于反应，便把混匀时刻当作零点，略去这点时间差。杯底一缕蓝散开也会让原处变浅，光凭局部颜色不能给消耗算账。杯里混匀后，才用蓝色深浅示意待测物的余量。
+
+## 每一刀都从剩下的量里切
+
+温度和体积保持恒定，待测物按一级规律消耗。把时间轴切成薄片，同样短的一片里，杯中浓度越高，扣掉的浓度就越多。要知道某一刻扣得多快，就把一片上的浓度变化除以它的时长，再把片切得越来越薄。
+
+$$
+\frac{dc}{dt}=-kc
+$$
+
+<StepFigure name="pcx-611-1" revision="0fa8d3454039ca77" />
+
+$c$是浓度，单位是摩尔每升，$t$是从零点起算的秒数。割线逼近金点处的切线，左边就成了瞬时斜率，单位是摩尔每升每秒。$k$是速率常数，单位是每秒，负号表示浓度在降。浓度减半，斜率的绝对值也减半，切线就平缓些。
+
+等宽的薄片每次约扣去段首余量的同一比例。用余量乘一次保留比例，再拿乘出来的余量接着乘。总时长固定，薄片越切越细，这串连乘就趋近指数衰减。于是从起点浓度$c_0$出发，就能算到青灯亮起时杯里还有多少。
+
+$$
+c(t_d)=c_0e^{-kt_d}
+$$
+
+<small className="pc-formula-note">从起点到青灯亮起，把时间切成细片，每过一片都从手头的余量里按同一比例扣一点。</small>
+
+$e$是自然指数的底，指数里的每秒与秒相消，负号让保留比例随时间下降。首读浓度除以$c_0$是剩余份额，再用全部的1减去它，便得到红段所量的漏失份额$f_{\mathrm{miss}}$。
+
+$$
+f_{\mathrm{miss}}=1-e^{-kt_d}
+$$
+
+<StepFigure name="pcx-611-2" revision="556e0deb2407a90b" />
+
+## 晚半秒够不够跨过半程
+
+取$k$为每秒0.80，乘0.50秒得0.40，首读剩$e^{-0.40}\approx0.670$，约漏33%。只把死时间改成1.00秒，乘积变成0.80，剩$e^{-0.80}\approx0.449$，约漏55%。多等的半秒仍从当时的余量里扣，却足以让首读跨过半程。
+
+<figure className="pc-model not-prose"><fieldset><legend>仪器晚多少才读到第一点</legend><div className="pc-choices"><label><input name="pc-12-6" className="pc-choice-0" type="radio" value="0" defaultChecked />0 ms</label><label><input name="pc-12-6" className="pc-choice-1" type="radio" value="1" />1 ms</label><label><input name="pc-12-6" className="pc-choice-2" type="radio" value="2" />3 ms</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">初始信号还剩多少 <strong>100 %</strong></span><span className="pc-now pc-now-1">初始信号还剩多少 <strong>36.8 %</strong></span><span className="pc-now pc-now-2">初始信号还剩多少 <strong>4.98 %</strong></span></div><div className="pc-row pc-row-0"><span>0 ms</span><span><b style={{width:"100.000%"}} /></span><span>100 %</span></div><div className="pc-row pc-row-1"><span>1 ms</span><span><b style={{width:"36.800%"}} /></span><span>36.8 %</span></div><div className="pc-row pc-row-2"><span>3 ms</span><span><b style={{width:"4.980%"}} /></span><span>4.98 %</span></div><figcaption>取时间常数为 1 毫秒的单指数衰减。第一点晚了 3 毫秒，原始信号已经损失约 95%。</figcaption></figure>
+
+## 允许漏一成，反应能有多快
+
+若最多允许漏10%，就令$f_{\max}=0.10$，要求保留份额至少为$1-f_{\max}$。取自然对数$\ln$，它随输入增大而增大，所以得到$-kt_d\ge\ln(1-f_{\max})$。再除以负数$-t_d$，不等号翻向，就能由最低保留份额算出速率常数的上限。
+
+$$
+k\le-\frac{\ln(1-f_{\max})}{t_d}
+$$
+
+<StepFigure name="pcx-611-3" revision="9c6d56c116508879" />
+
+半秒首读时，$-\ln(0.90)\approx0.1054$，除以0.50秒，上限约为每秒0.211。若换成混匀前就明显反应的液体，杯底和杯口的浓度各有一段历史，用一条均匀浓度曲线就会算偏。研究这类快反应可用停流装置快速混合和读数，并校准实际死时间。
+
+揭开纸片，把两格首帧并排拖到屏幕中央。右边杯底那截蓝淡了，杯沿还在同一处。手指再往左推一次，进度条已经到底，反应却早已走过半程。
+
+<small>生活里的物理化学　·　611　·　[知识树 · 混合死时间与快速过程漏读](/topics/physical-chemistry#s-12.6)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§12.6「快速反应的几种测试手段」，第 262–266 页</summary>
+
+快速过程首先受混合和读数所需时间限制，教材据时间范围列出流动法、弛豫法等手段，再详细讨论弛豫与闪光光解。弛豫法先快速扰动平衡，以 Δx 表示偏离新平衡的浓度差，一级对峙反应给出 τ=1/(k₁+k₋₁)，再配合平衡常数分求两方向常数。闪光光解则先用短光脉冲生成中间体，随后跟踪光谱衰减，激发脉冲与检测响应均须短到足以分辨目标寿命。
+
+</details>

@@ -1,0 +1,32 @@
+混进去和带电怎么一起算？
+增大加料量
+以钾离子为例，蓝箭头向下表示每摩尔混入省能，金箭头向上表示每摩尔带电费能，红箭头给出合计。两块色面同宽，宽度对应加料量。把每摩尔的合计乘以加料量，才得到自由能变化。
+===画面===
+const n=0.5+0.5*t
+const chem=-4*n
+const elec=1.9297*n
+const x=147
+const w=320*n
+const y=105
+const bottom=y+29*4
+const end=bottom-29*1.9297
+dash(66,y,566,y,muted,2)
+box(x,y,w,bottom-y,blue,0.16)
+box(x,end,w,bottom-end,gold,0.31)
+line(x,y,x,bottom,blue,2)
+line(x,bottom,x+w,bottom,blue,2)
+line(x+w,y,x+w,bottom,gold,2)
+line(x,end,x+w,end,gold,2)
+arrow(x-21,y,x-21,bottom,blue,3)
+arrow(x+w+20,bottom,x+w+20,end,gold,3)
+arrow(x+w+69,y,x+w+69,end,red,3)
+line(x+w+20,end,x+w+67,end,muted,1)
+line(x,72,x+w,72,muted,2)
+line(x,67,x,78,muted,2)
+line(x+w,67,x+w,78,muted,2)
+mark(x+w/2,49,"dn",ink)
+mark(91,165,"μ",blue)
+mark(x+w+43,199,"Fφ",ink)
+mark(x+w+87,151,"μ̃",red)
+meter("加料量",n,2,"μmol",aqua)
+meter("自由能变",chem+elec,2,"mJ",blue)

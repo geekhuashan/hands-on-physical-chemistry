@@ -1,0 +1,34 @@
+薄层越薄，斜率怎么看？
+缩小增量
+示意取两个分子，从一立方米出发，保持温度和分子数不变。金点沿曲线靠近蓝点时，体积增量和对数增量一起缩小。用对数增量除以体积增量，得到的金色割线斜率逐渐趋近蓝点处青色切线的斜率N/V。
+===画面===
+const dv=0.80-0.78*t
+const base=142
+const bottom=225
+const sx=238
+const sy=68
+const end=base+sx*dv
+const rise=2*log(1+dv)
+const top=bottom-sy*rise
+const slope=rise/dv
+arrow(75,252,578,252,muted,2)
+arrow(75,252,75,37,muted,2)
+mark(604,252,"V",ink)
+mark(41,37,"lnQ",ink)
+dash(base,bottom,base,252,muted,1)
+dash(75,bottom,base,bottom,muted,1)
+for(let i=0;i<72;i++){
+const u=0.80+i*0.025
+const w=u+0.025
+line(base+sx*(u-1),bottom-sy*2*log(u),base+sx*(w-1),bottom-sy*2*log(w),blue,3)
+}
+line(base,bottom,base+sx*1.13,bottom-sy*2*1.13,aqua,3)
+line(base,bottom,base+sx*1.13,bottom-sy*slope*1.13,gold,2,0.75)
+dash(base,bottom,end,bottom,gold,2)
+dash(end,bottom,end,top,gold,2)
+dash(75,top,end,top,muted,1,0.45)
+mark((base+end)/2,273,"ΔV",ink)
+dot(base,bottom,5,blue)
+dot(end,top,4,gold)
+meter("体积增量",dv,2,"m³",gold)
+meter("金线斜率",slope,2,"m⁻³",gold)

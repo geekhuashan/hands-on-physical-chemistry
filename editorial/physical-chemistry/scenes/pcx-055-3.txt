@@ -1,0 +1,30 @@
+焓的增量怎么把两份加起来？
+加宽同一温升
+用末尾算例示意，蓝段的长度是dU，紧贴它的金段是固定外压下的p dV。共同温升从1开尔文增到2开尔文，两段都加倍。紫色括线从蓝段起点量到金段末端，量出的总长就是dH，也就是恒压吸进的热。
+===画面===
+const dT = 1 + t;
+const U = 20.775 * dT;
+const W = 8.31 * dT;
+const H = U + W;
+const x0 = 83;
+const x1 = x0 + 7.6 * U;
+const x2 = x0 + 7.6 * H;
+box(x0,129,x1-x0,40,blue,0.23);
+box(x1,129,x2-x1,40,gold,0.35);
+frame(x0,129,x2-x0,40,ink,2,2);
+line(x1,129,x1,169,ink,2);
+line(x0,109,x1,109,blue,2);
+line(x0,103,x0,115,blue,2);
+line(x1,103,x1,115,blue,2);
+line(x1,109,x2,109,gold,2);
+line(x2,103,x2,115,gold,2);
+mark((x0+x1)/2,78,"dU",blue);
+mark((x1+x2)/2,78,"pdV",ink);
+dash(x0,176,x0,205,muted,1);
+dash(x2,176,x2,205,muted,1);
+line(x0,212,x2,212,violet,2);
+line(x0,205,x0,219,violet,2);
+line(x2,205,x2,219,violet,2);
+mark((x0+x2)/2,241,"dH",violet);
+meter("内能增量",U,3,"J",blue);
+meter("焓增量",H,3,"J",violet);

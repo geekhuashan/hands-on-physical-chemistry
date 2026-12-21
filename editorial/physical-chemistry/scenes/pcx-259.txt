@@ -1,0 +1,75 @@
+碳差一样多，先析相为何差八倍？
+碳0.60%
+碳0.92%
+钢中先共析相|看左侧钢样剖面，金色先析相从边缘长出，低碳析铁素体，高碳析渗碳体。|w_0=fw_{\mathrm{pro}}+(1-f)w_\gamma
+碳的去向|沿右侧曲线看金点移动，低碳侧余相富碳，高碳侧余相贫碳，都趋向共析值。|f=\frac{w_0-w_\gamma}{w_{\mathrm{pro}}-w_\gamma}
+停下称量|金点到达虚线端点时，用碳差除以两相成分差，再乘百克，分别得二十一点七克与二点七克。|m_{\mathrm{pro}}=100\frac{w_0-0.76}{w_{\mathrm{pro}}-0.76}\,\mathrm{g}
+假设百克铁碳钢封闭缓冷至共析温度上方，金色面积示意质量份额，低碳端读作21.7克，右图纵轴随状态缩放，过程不代表冷却速率。
+钢样质量剖面
+余相与先析量
+缓慢冷却钢样
+===画面===
+const u=ease(t,0,0.9),w0=k===0?0.60:0.92,wp=k===0?0.022:6.67;
+const wg=lerp(w0,0.76,u),f=(w0-wg)/(wp-wg),fm=k===0?0.24:0.03;
+const sx=48,sy=65,sw=216,sh=164,bw=sw*f;
+const gx=372,gy=250,gw=222,gh=190;
+const px=gx+(wg-0.58)/0.36*gw,py=gy-f/fm*gh;
+const ex=gx+(0.76-0.58)/0.36*gw,ef=(w0-0.76)/(wp-0.76),ey=gy-ef/fm*gh;
+box(25,33,264,234,faint,0.35,15);
+box(36,49,240,196,muted,0.65,12);
+box(42,57,228,180,ink,0.65,7);
+box(sx,sy,sw,sh,blue,0.34,3);
+for(let i=0;i<6;i++){
+const xx=sx+36*i;
+line(xx,sy,xx+20,sy+54,blue,1,0.65);
+line(xx+20,sy+54,xx+5,sy+108,blue,1,0.65);
+line(xx+5,sy+108,xx+24,sy+sh,blue,1,0.65);
+}
+line(sx,119,sx+sw,119,blue,1,0.55);
+line(sx,173,sx+sw,173,blue,1,0.55);
+box(sx,sy,max(0.01,bw),sh,gold,f>0?0.9:0,1);
+line(sx+bw,sy,sx+bw,sy+sh,gold,2,f>0?1:0);
+frame(sx,sy,sw,sh,ink,2,0.9,3);
+for(let i=0;i<9;i++){
+const xx=sx+i*27;
+line(xx,239,xx,244,ink,1,0.6);
+}
+dash(sx,sy-9,sx,sy+sh+9,muted,1,0.8);
+const ax=sx+bw+12,ay=145,dr=k===0?1:-1;
+arrow(ax+(dr===1?0:32),ay,ax+(dr===1?32:0),ay,aqua,3,0.3+0.7*u);
+arrow(ax+(dr===1?0:32),ay+27,ax+(dr===1?32:0),ay+27,aqua,3,0.3+0.7*u);
+ring(251,42,4,gold,1.5);
+line(251,46,251,54,gold,1.5);
+line(64,256,248,256,muted,2);
+line(64,252,64,260,muted,2);
+line(248,252,248,260,muted,2);
+line(64,256,64+184*f,256,gold,5);
+for(let i=0;i<5;i++){
+const yy=gy-i*gh/4;
+line(gx,yy,gx+gw,yy,faint,1,0.65);
+}
+for(let i=0;i<5;i++){
+const xx=gx+i*gw/4;
+line(xx,gy,xx,gy-gh,faint,1,0.65);
+}
+arrow(gx,gy,gx+gw+9,gy,muted,2);
+arrow(gx,gy,gx,gy-gh-12,muted,2);
+mark(608,272,"wγ",ink);
+mark(359,39,"f",ink);
+dash(ex,gy,ex,ey,muted,1.5);
+dash(gx,ey,ex,ey,muted,1.5);
+for(let i=0;i<60;i++){
+const a=i/60,b=(i+1)/60,wa=lerp(w0,0.76,a),wb=lerp(w0,0.76,b);
+const fa=(w0-wa)/(wp-wa),fb=(w0-wb)/(wp-wb);
+line(gx+(wa-0.58)/0.36*gw,gy-fa/fm*gh,gx+(wb-0.58)/0.36*gw,gy-fb/fm*gh,blue,2.5,0.45);
+if(b<=u){
+line(gx+(wa-0.58)/0.36*gw,gy-fa/fm*gh,gx+(wb-0.58)/0.36*gw,gy-fb/fm*gh,aqua,3);
+}
+}
+ring(gx+(w0-0.58)/0.36*gw,gy,4,ink,2);
+ring(ex,ey,6,gold,2,0.6);
+dash(px,gy,px,py,gold,1,0.7);
+dash(gx,py,px,py,gold,1,0.7);
+dot(px,py,5,gold);
+meter("先析质量",100*f,1,"g",gold);
+meter("余相含碳",wg,3,"%",aqua);

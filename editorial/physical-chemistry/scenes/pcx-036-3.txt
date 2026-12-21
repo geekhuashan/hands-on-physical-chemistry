@@ -1,0 +1,36 @@
+谷底为什么在σ外面？
+移动胶层粒子
+紫线标出谷底。坡度为零时，六次幂等于浅紫色所占的二分之一，十二次幂等于深紫色所占的四分之一。四倍的两者之差给出−ε。金点从内侧移到外侧时，径向力由向外推变为向内拉。
+===画面===
+const r=lerp(0.28,0.44,t)
+const rs=pow(2,1/6)*0.30
+const q=pow(0.30/r,6)
+const f=24*q*(2*q-1)/r
+const x=76+1100*r
+const xs=76+1100*rs
+const xz=406
+const a=8*sqrt(abs(f))
+box(xs-44,25,88,44,violet,0.23)
+box(xs-44,25,44,44,violet,0.55)
+frame(xs-44,25,88,88,muted,1)
+line(xs,25,xs,113,muted,1)
+line(xs-44,69,xs+44,69,muted,1)
+mark(xs-74,46,"¼",violet)
+mark(xs+66,46,"½",violet)
+dash(xs,151,xs,233,violet,2)
+dash(xz,150,xz,233,muted,1)
+dash(76,192,590,192,muted,1)
+oval(76,192,31,27,blue,0.14)
+oval(x,192,25,22,gold,0.19)
+ring(76,192,18,blue,2)
+ring(x,192,14,gold,2)
+dot(76,192,5,blue)
+dot(x,192,5,gold)
+mark(xz-8,249,"σ",muted)
+mark(xs+10,249,"r*",violet)
+if(a>1){
+arrow(x,164,x+sign(f)*a,164,red,3)
+mark(x+sign(f)*(a/2),135,"Fᵣ",red)
+}
+meter("中心距",r,3,"nm",blue)
+meter("径向力",f,1,"pN",red)

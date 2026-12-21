@@ -1,0 +1,32 @@
+红角为什么先缩没了？
+缩小两边增量
+示意两边一起缩小。蓝色右条是 p dV，青色上条是 V dp。把 dV 和 dp 各缩到一半，两条面积也各剩一半。红角 dV dp 的宽和高都减半，面积只剩四分之一，所以微分只留下两条。
+===画面===
+const scale = lerp(1,0.15,t)
+const dv = 24*scale
+const dp = 24*scale
+const w = 3.05*dv
+const h = 1.65*dp
+box(128,79,305,165,faint,0.58,0)
+box(433,79,w,165,blue,0.36,0)
+box(128,79-h,305,h,aqua,0.42,0)
+box(433,79-h,w,h,red,0.60,0)
+frame(128,79-h,305+w,165+h,ink,1.5,0.76,0)
+line(128,79,433+w,79,muted,1.5)
+line(433,79-h,433,244,muted,1.5)
+line(95,79,95,244,muted,1.5)
+line(90,79,100,79,muted,1.5)
+line(90,244,100,244,muted,1.5)
+line(540,79-h,540,79,muted,1.5)
+line(535,79-h,545,79-h,muted,1.5)
+line(535,79,545,79,muted,1.5)
+line(128,258,433+w,258,muted,1.5)
+line(128,253,128,263,muted,1.5)
+line(433,253,433,263,muted,1.5)
+line(433+w,253,433+w,263,muted,1.5)
+mark(76,161,"p",ink)
+mark(280,276,"V",ink)
+mark(482,276,"dV",blue)
+mark(573,59,"dp",aqua)
+meter("右条面积",0.1*dv,2,"J",blue)
+meter("红角面积",0.001*dv*dp,3,"J",red)

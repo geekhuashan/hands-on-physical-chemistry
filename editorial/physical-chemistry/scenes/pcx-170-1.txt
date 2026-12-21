@@ -1,0 +1,33 @@
+稀释后，化学势降到哪里？
+稀释蓝液
+温度为298开尔文，横轴是蓝液摩尔分数，纵轴是化学势。灰线标出纯态，金点相对灰线的带符号纵坐标差为RT ln xᵢ。摩尔分数从1降到0.01时，势差从零降至约负11410焦耳每摩尔。
+===画面===
+const x = 1-0.99*t;
+const rt = 8.314*298;
+const dmu = rt*log(x);
+const px = 95+450*x;
+const py = 65-40*log(x);
+line(75,65,565,65,muted,2);
+arrow(75,263,75,30,muted,2);
+arrow(75,263,590,263,muted,2);
+dash(95,65,95,263,faint,1);
+dash(545,65,545,263,faint,1);
+for(let i=0;i<90;i++){
+const xa = 0.01+0.99*i/90;
+const xb = 0.01+0.99*(i+1)/90;
+line(95+450*xa,65-40*log(xa),95+450*xb,65-40*log(xb),blue,3);
+}
+dash(px,py,75,py,faint,1);
+dash(px,py,px,263,faint,1);
+if(py>65){
+arrow(px,65,px,py,red,3,clip(t*10));
+}
+ring(px,65,5,muted,2);
+dot(px,py,6,gold);
+mark(48,32,"μᵢ",ink);
+mark(607,243,"xᵢ",ink);
+mark(45,66,"μᵢ*",muted);
+mark(545,282,"1",muted);
+mark(95,282,"0",muted);
+meter("摩尔分数",x,2,"",blue);
+meter("化学势差",dmu,0,"J/mol",red);

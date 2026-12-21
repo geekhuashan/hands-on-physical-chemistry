@@ -1,0 +1,80 @@
+两粒可可刚碰上时能省多少能量？
+线团原浓度
+线团双倍浓度
+可可靠近|拖动滑条让两粒可可慢慢靠拢，蓝色禁入圈相交后，琥珀色透镜从零开始长大。|h=\max(0,\delta-s/2)
+逐片求和|把琥珀色透镜从中间分成两个球冠，每个球冠沿水平方向逐片累加，再把体积乘二。|V_{\rm ov}=2\pi h^2(R+\delta-h/3)
+能量下降|沿虚线看右图的点往下走，重叠体积乘上渗透压再取负，切换浓度可比较接触时的能量。|U_{\rm dep}/(k_BT)=-n_pV_{\rm ov}
+示意把可可颗粒当作半径一百纳米的硬球，假设禁入层厚十纳米，稀线团浓度加倍时，接触能从负零点六七降至负一点三四倍热能。
+可可液剖面
+耗尽吸引
+拉近两颗粒
+===画面===
+const s=44-30*ease(t,0,0.48)-14*ease(t,0.24,0.94),h=max(0,10-s/2),scale=0.49;
+const center=157,cy=155,r=100*scale,a=110*scale,offset=(100+s/2)*scale,left=center-offset,right=center+offset;
+const startOffset=122*scale,density=(1+k)*1e22,volume=2*pi*h*h*(110-h/3)*1e-27,energy=-density*volume;
+const ox=382,oy=68,span=209,ys=121,px=ox+span*h/10,py=oy-ys*energy;
+box(0,0,640,300,faint);
+box(33,66,248,187,blue,0.11,19);
+line(35,70,279,70,aqua,2,0.46);
+arc(48,236,13,pi/2,pi,muted,2,0.5);
+frame(33,44,248,209,muted,2,0.82,19);
+line(46,45,268,45,ink,2,0.5);
+for(let i=0;i<8;i++){
+const gy=82+21*i;
+line(34,gy,41+(i%2)*4,gy,muted,1,0.6);
+}
+dot(left,cy,a,blue,0.17);
+dot(right,cy,a,blue,0.17);
+for(let i=0;i<96;i++){
+const row=floor(i/12),col=i%12,gx=48+19*col+2*sin(i*2+t*4),gy=84+21*row+2*cos(i*3+t*5);
+const clearance=min(hypot(gx-left,gy-cy),hypot(gx-right,gy-cy))-a,visibility=clip((clearance-3)/7)*0.8;
+if(k==1||(col+row)%2==0){
+arc(gx,gy,3.7,i+t*3,i+t*3+4.5,aqua,1.35,visibility);
+dot(gx+0.5,gy,0.85,aqua,visibility);
+}
+}
+ring(center-startOffset,cy,a,muted,1,0.35);
+ring(center+startOffset,cy,a,muted,1,0.35);
+ring(left,cy,a,blue,2,0.9);
+ring(right,cy,a,blue,2,0.9);
+for(let i=0;i<2;i++){
+const cx=i==0?left:right;
+dot(cx,cy,r,red,0.69);
+ring(cx,cy,r,gold,1.5,0.77);
+oval(cx-12,cy-16,23,14,gold,0.13);
+arc(cx,cy,r-6,3.65,4.85,gold,3,0.38);
+dot(cx-18,cy+11,3,gold,0.32);
+dot(cx+10,cy-6,2.5,gold,0.35);
+dot(cx+17,cy+21,3,gold,0.26);
+}
+if(h>0){
+for(let i=0;i<31;i++){
+const dx=h*scale*(2*(i+0.5)/31-1),half=sqrt(max(0,a*a-pow(offset+abs(dx),2)));
+line(center+dx,cy-half,center+dx,cy+half,gold,2*h*scale/31+0.35,0.84);
+}
+dash(center,cy-30,center,cy+30,ink,1,0.45);
+}
+arrow(left-25,223,left-5,223,aqua,2,0.85);
+arrow(right+25,223,right+5,223,aqua,2,0.85);
+for(let i=0;i<4;i++){
+const gy=oy+40*(i+1),gx=ox+span*(i+1)/4;
+line(ox,gy,600,gy,faint,1,0.45);
+line(gx,oy,gx,234,faint,1,0.45);
+}
+arrow(ox,oy,608,oy,muted,1.6);
+arrow(ox,240,ox,48,muted,1.6);
+mark(611,49,"h",ink);
+mark(360,50,"U",ink);
+for(let i=0;i<48;i++){
+const x0=10*i/48,x1=10*(i+1)/48,v0=density*2*pi*x0*x0*(110-x0/3)*1e-27,v1=density*2*pi*x1*x1*(110-x1/3)*1e-27;
+line(ox+span*x0/10,oy+ys*v0,ox+span*x1/10,oy+ys*v1,blue,2,0.72);
+const z0=h*i/48,z1=h*(i+1)/48,w0=density*2*pi*z0*z0*(110-z0/3)*1e-27,w1=density*2*pi*z1*z1*(110-z1/3)*1e-27;
+line(ox+span*z0/10,oy+ys*w0,ox+span*z1/10,oy+ys*w1,aqua,3,0.95);
+}
+ring(ox+span,oy+ys*density*2*pi*100*(110-10/3)*1e-27,5,blue,1.5,0.85);
+dash(px,oy,px,py,gold,1,0.72);
+dash(ox,py,px,py,gold,1,0.72);
+ring(ox,oy,7,muted,1.2,0.85);
+dot(px,py,5,gold);
+meter("球面间距",s,1,"nm",blue);
+meter("吸引能",energy,2,"kBT",gold);

@@ -1,0 +1,27 @@
+两点靠近，斜率会变吗？
+拉近取样点
+紫色两点靠拢时，金色横边是速度差Δu，青绿竖边是高度差Δz。两点始终在同一条直线上，横边除以竖边恒为每秒500，等于速度梯度du/dz，也是按轴刻度计算的图中斜率的倒数。
+===画面===
+const h=0.00020;
+const U=0.10;
+const dz=h*lerp(0.80,0.10,t);
+const du=U*dz/h;
+const xL=100+380*(0.5-dz/(2*h));
+const xR=100+380*(0.5+dz/(2*h));
+const yB=242-184*(0.5-dz/(2*h));
+const yT=242-184*(0.5+dz/(2*h));
+arrow(100,242,551,242,muted,2);
+arrow(100,242,100,30,muted,2);
+dash(100,58,480,58,faint,2);
+dash(480,58,480,242,faint,2);
+line(100,242,480,58,blue,3);
+line(xL,yB,xR,yB,gold,4);
+line(xR,yB,xR,yT,aqua,4);
+dot(xL,yB,5,violet);
+dot(xR,yT,5,violet);
+mark(572,242,"u",ink);
+mark(77,39,"z",ink);
+mark((xL+xR)/2,yB+25,"Δu",gold);
+mark(xR+30,(yB+yT)/2,"Δz",aqua);
+meter("速度差",du,3,"m/s",gold);
+meter("高度差",dz*1000,3,"mm",aqua);

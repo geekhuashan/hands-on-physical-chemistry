@@ -1,0 +1,73 @@
+拿走多少ATP筹码会少四千焦每摩尔？
+ATP活度0.005
+ATP活度0.001
+摆好浅盘|拖动时只从上盘取走蓝筹码，下方两盘保持原样，模拟分别配出的溶液。|Q'=\frac{a_{\rm ADP}a_{\rm P_i}}{a_{\rm ATP}}
+沿线取值|上盘筹码越少，反应商越大。看右侧金点向左上方移动，每摩尔自由能变化变得较不负。|\Delta_rG'=\Delta_rG^{\circ\prime}+RT\ln Q'
+对照终点|先记下右侧金点停住时的读数，再切换另一档拖到终点，两档相差约四千焦每摩尔。|\Delta(\Delta_rG')=RT\ln 5
+假设温度为298 K、酸碱度和游离镁固定，水活度取一。筹码示意无量纲活度，主算例终点读作负49.3千焦每摩尔。
+活度筹码
+水解自由能
+取走ATP筹码
+===画面===
+const u=ease(t,0,0.94), endA=k==0?0.005:0.001, a=lerp(0.01,endA,u);
+const product=0.0005*0.005, rt=8.314*298/1000, g=-30.5+rt*log(product/a);
+const gx=391+(a-0.001)*220/0.009, gy=44+(-44-g)*26;
+const initialY=44+(-44+30.5-rt*log(product/0.01))*26;
+const endG=-30.5+rt*log(product/endA), endX=391+(endA-0.001)*220/0.009, endY=44+(-44-endG)*26;
+box(32,49,250,111,faint,0.28,21);
+box(38,55,238,95,blue,0.12,17);
+frame(32,49,250,111,muted,2,0.86,21);
+frame(39,56,236,93,blue,1,0.55,16);
+mark(55,34,"ATP",blue);
+box(29,192,119,77,faint,0.28,17);
+box(159,192,127,77,faint,0.28,17);
+box(35,198,107,63,violet,0.12,12);
+box(165,198,115,63,aqua,0.11,12);
+frame(29,192,119,77,muted,2,0.86,17);
+frame(159,192,127,77,muted,2,0.86,17);
+mark(56,177,"ADP",violet);
+mark(179,177,"Pᵢ",aqua);
+for(let i=0;i<40;i++){
+const x=58+22*(i%10), y=70+20*floor(i/10), fill=clip(a*4000-i);
+ring(x,y,5.6,blue,1,0.26);
+dot(x,y,5.5*sqrt(fill),blue,fill>0?0.95:0);
+}
+for(let i=0;i<2;i++){
+dot(48+20*i,249,6,violet);
+}
+for(let i=0;i<20;i++){
+const x=175+14*(i%7), y=249-17*floor(i/7);
+dot(x,y,5,aqua);
+}
+const next=min(39,floor(a*4000)), tokenX=58+22*(next%10), tokenY=70+20*floor(next/10), motion=sin(pi*u);
+ring(tokenX,tokenY,8.4,gold,1.6,0.9*motion);
+arrow(241,38,270,25,gold,2,0.85*motion);
+for(let i=0;i<5;i++){
+const y=44+52*i;
+line(385,y,614,y,faint,1,0.6);
+}
+arrow(385,252,385,24,muted,1.6);
+arrow(385,252,618,252,muted,1.6);
+mark(365,30,"ΔG′",ink);
+mark(609,272,"a",ink);
+dash(endX,endY,endX,251,blue,1,0.43);
+dash(386,endY,endX,endY,blue,1,0.32);
+dash(gx,gy,gx,251,gold,1,0.65);
+dash(386,gy,gx,gy,gold,1,0.65);
+for(let i=0;i<64;i++){
+const p=i/64, q=(i+1)/64, ap=lerp(0.001,0.01,p), aq=lerp(0.001,0.01,q);
+const yp=44+(-44+30.5-rt*log(product/ap))*26, yq=44+(-44+30.5-rt*log(product/aq))*26;
+line(391+220*p,yp,391+220*q,yq,blue,2,0.57);
+}
+for(let i=0;i<48;i++){
+const ap=lerp(0.01,a,i/48), aq=lerp(0.01,a,(i+1)/48);
+const xp=391+(ap-0.001)*220/0.009, xq=391+(aq-0.001)*220/0.009;
+const yp=44+(-44+30.5-rt*log(product/ap))*26, yq=44+(-44+30.5-rt*log(product/aq))*26;
+line(xp,yp,xq,yq,aqua,2.7,0.9);
+}
+ring(611,initialY,4.5,ink,1.5,0.85);
+ring(endX,endY,7,blue,1.5,0.9);
+ring(gx,gy,9,gold,1,0.4);
+dot(gx,gy,4.7,gold);
+meter("ATP活度",a*1000,2,"×10⁻³",blue);
+meter("水解自由能",g,1,"kJ/mol",gold);

@@ -1,0 +1,32 @@
+一个铜离子要领几个电子？
+推进铜离子
+蓝色铜离子向夹面靠近，两枚青色电子沿夹面内侧移向反应位置。铜离子抵达界面时接收两个电子，形成留在夹面上的中性铜原子。读数记录这一次反应已转移的电子数和已沉积的铜原子数。
+===画面===
+const p=ease(t,0,0.8)
+const ready=t>=0.8
+const cy=lerp(79,190,p)
+const ex=lerp(113,307,p)
+box(52,205,536,65,muted,0.14,12)
+frame(52,205,536,65,ink,2,0.8,12)
+line(63,205,577,205,ink,3)
+for(let i=0;i<15;i++){
+const x=85+33*i
+line(x-7,260,x+7,247,muted,1,0.35)
+}
+dash(320,117,320,167,blue,1,0.45)
+if(ready){
+dot(320,190,15,gold,0.8)
+ring(320,190,15,ink,2)
+mark(360,166,"Cu",ink)
+}else{
+dot(320,cy,15,blue,0.19)
+ring(320,cy,15,blue,2)
+mark(362,cy-20,"²⁺",blue)
+dash(113,227,301,227,aqua,1,0.4)
+dash(339,227,527,227,aqua,1,0.4)
+dot(ex,227,6,aqua)
+dot(640-ex,227,6,aqua)
+mark(84,227,"e⁻",aqua)
+}
+meter("已接收",ready?2:0,0,"个电子",blue)
+meter("已沉积",ready?1:0,0,"个铜原子",blue)

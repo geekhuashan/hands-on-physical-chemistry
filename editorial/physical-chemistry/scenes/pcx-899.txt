@@ -1,0 +1,77 @@
+氮气在转，为何少了一条吸收线？
+偶极3×10⁻³⁰
+偶极为零
+袋中转动|薯片袋里的短杆从竖直转向水平，青色竖线读出沿光电场方向的带符号偶极投影。|\hat\mu_z=\mu_e\cos\theta
+扫过球面|琥珀点随杆扫过所有倾角，赤道两侧的投影与末态同时变号，已扫面积因此同号累加。|M_{10}=\frac{\mu_e}{\sqrt3}
+谱线强弱|扫到另一极时把累加值平方，右侧读数给出整条谱线的偶极因子，零偶极时始终为零。|I_{01}\propto|M_{10}|^2=\frac{\mu_e^2}{3}
+短杆与投影为示意，固定能级间隔并扫遍球面，主例偶极因子末值为3.0×10⁻⁶⁰库仑平方乘米平方。
+薯片袋剖面
+球面积分
+扫过分子朝向
+===画面===
+const q=ease(t,0,0.9), theta=pi*q, c=cos(theta), s=sin(theta), mu=k===0?3:0;
+const cx=158, cy=137, dx=49*s, dy=-49*c, py=cy-38*c, gx=370, gy=238, gw=220, gh=134;
+const px=gx+gw*(1-c)/2, peak=mu/3, pyGraph=gy-gh*peak*c*c, partial=mu*(1-c*c*c)/(2*sqrt(3));
+box(0,0,640,300,faint);
+box(55,34,205,233,blue,0.12,24);
+frame(55,34,205,233,blue,2,0.8,24);
+box(55,38,205,23,blue,0.24,8);
+box(55,240,205,23,blue,0.24,8);
+line(65,61,250,61,blue,1,0.65);
+line(65,240,250,240,blue,1,0.65);
+for(let i=0;i<15;i++){
+const tx=69+12.6*i;
+line(tx,43,tx,55,muted,1,0.56);
+line(tx,246,tx,258,muted,1,0.56);
+}
+oval(103,218,27,10,gold,0.22);
+arc(103,212,23,0.20,2.91,gold,2,0.78);
+oval(203,216,30,11,gold,0.20);
+arc(203,209,25,0.23,2.88,gold,2,0.7);
+line(62,82,75,94,blue,1,0.62);
+line(253,182,241,195,blue,1,0.62);
+dot(158,137,66,blue,0.09);
+ring(158,137,66,blue,1,0.44);
+dash(158,88,158,186,ink,2,0.38);
+ring(158,88,7,ink,1,0.48);
+ring(158,186,7,ink,1,0.48);
+arrow(158,194,158,73,muted,1.5);
+mark(143,81,"z",muted);
+dash(96,137,221,137,faint,1,0.65);
+if(q>0){
+arc(cx,cy,32,-pi/2,theta-pi/2,gold,2,0.68);
+}
+line(cx-dx,cy-dy,cx+dx,cy+dy,ink,4,0.82);
+line(cx-dx,cy-dy,cx+dx,cy+dy,violet,3,0.46);
+dot(cx-dx,cy-dy,8,k===0?violet:blue);
+dot(cx+dx,cy+dy,8,k===0?gold:blue);
+if(mu>0){
+arrow(cx,cy,cx+38*s,py,gold,3);
+dash(cx+38*s,py,224,py,aqua,1,0.68);
+line(224,cy,224,py,aqua,3);
+dot(224,py,3,aqua);
+}
+line(218,cy,230,cy,muted,1,0.85);
+line(323,35,323,265,faint,1,0.45);
+for(let i=0;i<5;i++){
+const vx=gx+gw*i/4, hy=gy-gh*i/4;
+line(vx,gy,vx,gy-gh,faint,1,0.48);
+line(gx,hy,gx+gw,hy,faint,1,0.48);
+}
+for(let i=0;i<55;i++){
+const a=i/55, b=(i+1)/55, ca=1-2*a, cb=1-2*b, xm=gx+gw*(a+b)/2, cm=1-a-b;
+if(xm<px){
+line(xm,gy,xm,gy-gh*peak*cm*cm,aqua,4,0.26);
+}
+line(gx+gw*a,gy-gh*ca*ca,gx+gw*b,gy-gh*cb*cb,muted,1,0.34);
+line(gx+gw*a,gy-gh*peak*ca*ca,gx+gw*b,gy-gh*peak*cb*cb,blue,2,0.84);
+}
+arrow(365,gy,603,gy,muted,1.5);
+arrow(gx,246,gx,80,muted,1.5);
+mark(596,259,"c",muted);
+dash(px,gy,px,pyGraph,gold,1,0.72);
+dash(gx,pyGraph,px,pyGraph,gold,1,0.43);
+ring(gx,gy-gh*peak,5,ink,1,0.65);
+dot(px,pyGraph,5,gold);
+meter("偶极投影",mu*c*1e-30,2,"C·m",blue);
+meter("偶极因子",partial*partial*1e-60,2,"C²·m²",blue);

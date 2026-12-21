@@ -1,0 +1,33 @@
+尺上的长度怎么变成体积？
+增大管子截面
+蓝色液柱夹在起始刻线与上方色界之间。高度x保持10.0毫米，截面积A从1.00增至2.00平方毫米，扫过体积V便从10.0增至20.0立方毫米。每层的截面积都相同，所以V＝Ax。
+===画面===
+const a=1+t;
+const r=48*sqrt(a);
+const depth=18*sqrt(a);
+const cx=300;
+const top=78;
+const bottom=228;
+oval(cx,bottom,r,depth,blue,0.16);
+for(let i=0;i<40;i++){
+const y=top+(bottom-top)*i/40;
+line(cx-r,y,cx+r,y,blue,3,0.15);
+}
+line(cx-r,top,cx-r,bottom,ink,2);
+line(cx+r,top,cx+r,bottom,ink,2);
+oval(cx,top,r,depth,aqua,0.32);
+oval(cx,bottom,r,depth,blue,0.12);
+line(cx-r,bottom,cx+r,bottom,blue,2);
+line(cx-r,top,cx+r,top,aqua,3);
+dash(cx-r-18,bottom,cx+r+18,bottom,muted,1);
+dash(cx-r-18,top,cx+r+18,top,muted,1);
+arrow(433,bottom,433,top,ink,2);
+line(425,bottom,441,bottom,ink,2);
+line(425,top,441,top,ink,2);
+arrow(cx-20,top,cx-r+8,top,gold,2);
+arrow(cx+20,top,cx+r-8,top,gold,2);
+mark(cx,36,"A",ink);
+mark(459,153,"x",ink);
+mark(cx,160,"V",blue);
+meter("截面积",a,2,"mm²",aqua);
+meter("扫过体积",10*a,1,"mm³",blue);

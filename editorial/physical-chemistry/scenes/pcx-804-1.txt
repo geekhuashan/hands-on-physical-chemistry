@@ -1,0 +1,32 @@
+浓度往下掉，盐怎么往里走？
+缩短取样间距
+蓝线是切面下的浓度，横轴所在高度对应初始浓度。把金点向切面拉近，金色割线就趋近切线。红段表示负的浓度差，除以正的间距得到负斜率，再乘−D，得到沿蓝箭头向内的正通量。
+===画面===
+const h=lerp(0.90,0.05,t)
+const x=104+320*h
+const y=222-145*exp(-h/0.60)
+const slope=100*(exp(-h/0.60)-1)/(h/1000)
+const j=-0.000000001*slope
+dash(104,77,560,77,faint,1)
+dash(104,149.5,560,149.5,faint,1)
+arrow(104,222,563,222,muted,2)
+arrow(104,222,104,45,muted,2)
+for(let i=0;i<70;i++){
+const a=1.4*i/70
+const b=1.4*(i+1)/70
+line(104+320*a,222-145*exp(-a/0.60),104+320*b,222-145*exp(-b/0.60),blue,3)
+}
+dash(104,77,x,77,muted,1.5)
+dash(x,y,x,222,muted,1.5)
+line(104,77,x,y,gold,3)
+line(x,77,x,y,red,2)
+dot(104,77,4,blue)
+dot(x,y,5,gold)
+arrow(122,256,122+0.65*j*1000000,256,blue,3)
+mark(88,38,"c",ink)
+mark(581,221,"z",ink)
+mark(79,77,"cₛ",ink)
+mark(79,222,"c₀",ink)
+mark(101,256,"j",ink)
+meter("取样间距",h,2,"mm",gold)
+meter("通量估计",j*1000000,0,"μmol/(m²·s)",blue)

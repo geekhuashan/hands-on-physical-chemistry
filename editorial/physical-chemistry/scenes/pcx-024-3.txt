@@ -1,0 +1,34 @@
+清水里的负号指哪边？
+从清水调到盐水
+金色珠子始终完全浸没，排液体积V固定为1立方毫米。清水的ρ₀比ρₚ小50，乘同一个Vg，得约−0.49微牛，红箭朝下。盐水里密度差变成正50，箭头等长朝上。图中放大了合力。
+===画面===
+const rho = lerp(1000,1100,t);
+const rhoP = 1050;
+const drho = rho-rhoP;
+const force = drho*0.000000001*9.81*1000000;
+const y = 151;
+const tip = y-193*force;
+const c = force<0?red:blue;
+box(105,42,430,218,aqua,0.11,18);
+line(105,46,535,46,aqua,2);
+line(105,48,105,237,muted,2);
+arc(128,237,23,pi/2,pi,muted,2);
+line(128,260,512,260,muted,2);
+arc(512,237,23,0,pi/2,muted,2);
+line(535,48,535,237,muted,2);
+dash(135,y,485,y,muted,1);
+dot(267,y,55,gold,0.9);
+ring(267,y,55,ink,2);
+arc(260,145,42,1.06*pi,1.52*pi,ink,2,0.33);
+arc(272,156,42,0.04*pi,0.40*pi,ink,2,0.20);
+mark(267,y,"V",ink);
+dot(425,y,3,muted);
+if(abs(tip-y)>8){
+arrow(425,y,425,tip,c,4);
+}else{
+line(425,y,425,tip,c,4);
+dot(425,tip,3,c);
+}
+mark(468,(y+tip)/2-15,"F_z",ink);
+meter("液珠密度差",drho,0,"kg/m³",blue);
+meter("竖直合力",force,2,"µN",gold);

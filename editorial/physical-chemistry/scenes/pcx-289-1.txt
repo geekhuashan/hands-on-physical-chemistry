@@ -1,0 +1,27 @@
+气压升高，杯里能多留多少气？
+调高分压
+示意杯的蓝色水层保持等高。上方灰点变密，表示分压p从1升到1.5巴，下方蓝点也变密，浓度c从0.040升到0.060摩尔每升。两个标准值固定，分子和分母都变为原来的1.5倍，所以K不变。
+===画面===
+const p=1+0.5*t
+const c=0.040*p
+box(112,56,416,186,faint,0.24,14)
+box(114,147,412,93,aqua,0.14,10)
+frame(112,56,416,186,ink,2,1,14)
+line(114,147,526,147,blue,2)
+line(278,56,278,32,muted,3)
+line(278,32,362,32,muted,3)
+line(362,32,362,56,muted,3)
+for(let i=0;i<28;i++){
+const row=floor(i/7)
+const col=i-7*row
+const x=153+55*col+9*(row-2*floor(row/2))
+const a=clip((28*p/1.5-i)/2)
+dot(x,70+19*row,3,muted,a)
+dot(x+6,163+20*row,3.5,blue,a)
+}
+line(528,104,553,104,muted,1)
+line(528,195,553,195,blue,1)
+mark(575,104,"p",ink)
+mark(575,195,"c",blue)
+meter("气相分压",p,2,"bar",blue)
+meter("溶解浓度",c,3,"mol/L",blue)

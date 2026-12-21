@@ -1,0 +1,32 @@
+两股电流相减后剩多少？
+正推界面电位
+示意取两条塔费尔斜率都为0.120伏每十倍。沿铁面先走橙箭，再沿青箭折返，红段就是净电流密度j。正推12毫伏，两箭分别变成原长的约1.26倍和0.79倍，折返变短，留下的红段就更长。
+===画面===
+const eta=0.012*t
+const beta=0.120
+const jcorr=1000000*beta/(2*log(10)*2600)
+const ja=jcorr*pow(10,eta/beta)
+const jc=jcorr*pow(10,-eta/beta)
+const j=ja-jc
+const x0=145
+const xa=x0+24*ja
+const xj=x0+24*j
+box(82,158,476,79,muted,0.19,10)
+frame(82,158,476,79,muted,2,0.8,10)
+line(99,214,541,214,muted,1,0.48)
+for(let i=0;i<15;i++){
+const x=105+30*i
+line(x,217,x+7,229,muted,1,0.36)
+}
+dash(x0,94,x0,192,muted,1)
+dash(xa,94,xa,139,muted,1)
+dash(xj,140,xj,194,red,1,0.65)
+arrow(x0,94,xa,94,gold,5)
+arrow(xa,139,xj,139,aqua,5)
+mark(507,94,"jₐ",gold)
+mark(507,139,"j꜀",aqua)
+line(x0,194,xj,194,red,5)
+dot(xj,194,4,red)
+mark(107,192,"j",red)
+meter("电位偏移",eta*1000,1,"mV",blue)
+meter("净电流密度",j,1,"μA/cm²",red)

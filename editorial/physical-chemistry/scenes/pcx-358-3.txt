@@ -1,0 +1,32 @@
+电流不变，电荷怎么越积越多？
+拖长通电时间
+蓝线一直在0.00100安培的高度。拖到300秒，金色长方形的宽就是经过的时间t，高是每秒通过的电荷量I。宽乘高得到0.300库仑。到600秒，宽翻倍，累计电荷Q也翻倍。
+===画面===
+const seconds=600*t
+const current=0.001
+const charge=current*seconds
+const x0=107
+const y0=232
+const end=557
+const yI=90
+const x=x0+(end-x0)*t
+dash(x0,161,end,161,faint,1)
+dash(332,yI,332,y0,faint,1)
+dash(end,yI,end,y0,muted,1,0.65)
+dash(70,yI,x0,yI,muted,1,0.7)
+box(x0,yI,x-x0,y0-yI,gold,0.32)
+line(x0,yI,end,yI,blue,3)
+arrow(x0,y0,585,y0,muted,2)
+arrow(x0,y0,x0,43,muted,2)
+line(x,yI,x,y0,gold,3)
+dot(x,yI,5,gold)
+dot(x,y0,4,gold)
+mark(69,62,"I",ink)
+mark(595,252,"t",ink)
+if(t>=0.16){
+mark((x0+x)/2,153,"Q",ink)
+} else {
+mark(x+26,153,"Q",ink)
+}
+meter("通电时间",seconds,0,"s",blue)
+meter("累计电荷",charge,3,"C",gold)

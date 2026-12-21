@@ -1,0 +1,107 @@
+---
+title: "ATP怎么知道该把磷酸交给谁？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-302"
+summary: "一口面包中的葡萄糖进入代谢后，需要先接上磷酸基团，这一步能由ATP水解共同带动。"
+tags: ["生活里的物理化学"]
+---
+
+两只糖水杯贴着同样的刻度线，温度、酸碱度、游离镁和起始配比都相同。各滴入一滴酶液，左杯用活的己糖激酶，右杯用等量失活的酶。过一会儿取样，左杯检出葡萄糖六磷酸，右杯几乎测不出。
+
+两滴液体都散得无影无踪，读数却分开了。若保留活酶，固定两种糖的活度，只把ATP降到百分之一、ADP升到十倍，净转移自由能会越过零线吗？
+
+<Experiment name="pcx-302" revision="2e5c36fe6030264c" />
+
+拖动“调高产物比例”的滑杆，先看杯里供体和产物两簇粒子的亮度随配比改变，再看蓝色短线怎样给出标准起点。最后盯住斜线上的金点。两种糖的活度固定，ATP减少、ADP增加都把金点推高。零线两侧，正向转移的热力学判断刚好相反。
+
+## 同样的糖水，为什么只有一杯测得到？
+
+己糖激酶能把ATP和葡萄糖摆到便于交接的位置，加快磷酸转移。失活酶那杯给了我们一个时间尺度。即使转移有利，在同样的等待时间里也可能测不到产物。
+
+要把快慢撇开，就问杯中反应若向前走一小步，自由能往哪边变。固定温度、压力、pH和游离镁，把反应进度切成越来越薄的小片，每片的自由能变化除以反应进度变化，极限就是当前位置的切线斜率$\Delta_rG^\prime$，单位为千焦每摩尔。每种物质的摩尔贡献记作$\mu^\prime$，撇号表示已计入质子和镁的结合平衡，水另记作$\mu_w$。ATP水解生成ADP和无机磷酸$\mathrm{P_i}$，用产物贡献减去反应物贡献。
+
+$$
+\Delta_rG_{\mathrm{ATP,hyd}}^\prime=\mu_{\mathrm{ADP}}^\prime+\mu_{\mathrm{P_i}}^\prime-\mu_{\mathrm{ATP}}^\prime-\mu_w
+$$
+
+<StepFigure name="pcx-302-1" revision="c25756dfc78c13fa" />
+
+切线向下，$\Delta_rG^\prime$就为负，反应朝所写方向挪一小步会降低自由能。这笔变化来自所有反应物和产物，单看ATP断了一根键算不出来。
+
+## 葡萄糖接磷酸，为什么要减一笔？
+
+葡萄糖六磷酸$\mathrm{G6P}$遇水也能交出磷酸，变回葡萄糖$\mathrm{Glc}$。沿水解方向，仍用产物的贡献减去反应物的贡献。
+
+$$
+\Delta_rG_{\mathrm{G6P,hyd}}^\prime=\mu_{\mathrm{Glc}}^\prime+\mu_{\mathrm{P_i}}^\prime-\mu_{\mathrm{G6P}}^\prime-\mu_w
+$$
+
+<StepFigure name="pcx-302-2" revision="ee2e2f83548e088d" />
+
+要让葡萄糖接上磷酸，就把第二笔倒过来走。起点终点互换，自由能变号，和ATP水解加在一起就等于作差。
+
+$$
+\Delta_rG_{\mathrm{net}}^\prime=\Delta_rG_{\mathrm{ATP,hyd}}^\prime-\Delta_rG_{\mathrm{G6P,hyd}}^\prime
+$$
+
+<small className="pc-formula-note">把糖交出磷酸那一步倒着走，自由能变化换个符号，再加到供体水解那一笔上。</small>
+
+两笔采用相同条件和物质状态，水与游离磷酸逐项抵消。酶可以直接完成交接，杯里无需先放出游离磷酸。
+
+$$
+\mathrm{ATP}+\mathrm{Glc}\rightarrow\mathrm{ADP}+\mathrm{G6P}
+$$
+
+<StepFigure name="pcx-302-3" revision="2de641274c7b8984" />
+
+## 蓝线给出的负值，能管到哪一步？
+
+为了知道这笔差有多大，取同一套pH和镁条件下的近似变换标准水解值。ATP为负30.5，葡萄糖六磷酸为负13.8，单位都是千焦每摩尔。
+
+$$
+\begin{gathered}\Delta_rG_{\mathrm{net}}^{\circ\prime}=\bigl[-30.5-(-13.8)\bigr]\,\mathrm{kJ\,mol^{-1}}\\=-16.7\,\mathrm{kJ\,mol^{-1}}\end{gathered}
+$$
+
+<StepFigure name="pcx-302-4" revision="078be3ac696af28f" />
+
+蓝色短线标出标准值，负16.7表示在这套参照下，磷酸从ATP交给葡萄糖有利。换成水解更有利的磷酸烯醇式丙酮酸当供体，配上合适的酶，ADP也能接过磷酸生成ATP。
+
+## 两种糖没动，金点怎么过了零？
+
+想知道杯里的配比把金点推了多远，就把两种产物的活度相乘，再除以两种反应物的活度乘积。稀溶液近似理想时，活度$a$可用浓度除以标准浓度估算，所以反应商$Q$没有单位。
+
+$$
+Q=\frac{a_{\mathrm{ADP}}a_{\mathrm{G6P}}}{a_{\mathrm{ATP}}a_{\mathrm{Glc}}}
+$$
+
+<StepFigure name="pcx-302-5" revision="f42636e1def9d0d0" />
+
+配比的影响取自然对数$\ln Q$，再乘气体常数$R$和绝对温度$T$，就能用千焦每摩尔加回标准值。$Q$大于1时，这项修正为正。
+
+$$
+\Delta_rG_{\mathrm{net}}^\prime=\Delta_rG_{\mathrm{net}}^{\circ\prime}+RT\ln Q
+$$
+
+<small className="pc-formula-note">产物活度的乘积除以反应物活度的乘积，取自然对数后乘气体常数和绝对温度，再加到标准自由能变化上。</small>
+
+取298开尔文，$R$取0.008314千焦每摩尔每开尔文。“降ATP升ADP”一幕起初$Q=1$，对数为零。演示中两种糖的活度相等且固定，ATP降到百分之一把分母缩小100倍，ADP升到十倍又把分子放大10倍，于是$Q$升到1000。
+
+$$
+\begin{gathered}\Delta_rG_{\mathrm{net}}^\prime/(\mathrm{kJ\,mol^{-1}})\\=-16.7+0.008314\times298\times\ln1000\\\approx0.4\end{gathered}
+$$
+
+<StepFigure name="pcx-302-6" revision="dcecf82d34d3bd37" />
+
+金点读到约0.4千焦每摩尔，正向略显不利。若让一只封闭的杯子自行反应，ATP每少一份，葡萄糖也少一份，两种产物各多一份，滑杆上的独立调节便受物料守恒约束。若只提高游离磷酸活度，两笔水解都会同幅变得较不利，净转移的差值照旧。
+
+把两杯举到同一条刻度线上，糖水一样清亮。把取样读数贴在杯边，哪杯真的接上了磷酸，才有了看得见的区别。
+
+<small>生活里的物理化学　·　302　·　[知识树 · 磷酸转移的自由能差](/topics/physical-chemistry#s-6.10)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§6.10「生物能学简介」，第 380–385 页</summary>
+
+教材先用上标⊕标记 pH 为七的生化标准态，式（6.69）、（6.71）依据净生成或消耗 H⁺改变标准自由能。随参考态同步改写反应商，同一实际状态的 Δ<sub>r</sub>G<sub>m</sub> 保持一致。随后以 ATP 水解说明可用自由能与酶作用，再将耗能步骤和供能步骤耦联。糖酵解按前段投入二、后段产出四、净得二个 ATP 计账，食物完全氧化的总产额还须结合具体代谢路径与耦联条件。
+
+</details>

@@ -1,0 +1,26 @@
+两个圆点怎么接成一根键？
+让甲基靠拢
+两个甲基自由基各带三个灰氢，朝内的金点各代表一个未成对电子。拖到最后，两个金点同处紫色碳碳键的中段，表示共用电子对，六个氢全留在同一份乙烷里。
+===画面===
+const spacing=lerp(277,78,t)
+const leftX=320-spacing/2
+const rightX=320+spacing/2
+const electronOffset=lerp(27,32,t)
+const bondOpacity=ease(t,0.72,1)
+line(leftX+16,151,rightX-16,151,violet,9,bondOpacity)
+oval(leftX,151,23,23,blue,0.16)
+oval(rightX,151,23,23,blue,0.16)
+dot(leftX,151,17,blue)
+dot(rightX,151,17,blue)
+dot(leftX-35,111,10,muted)
+dot(leftX-47,151,10,muted)
+dot(leftX-35,191,10,muted)
+dot(rightX+35,111,10,muted)
+dot(rightX+47,151,10,muted)
+dot(rightX+35,191,10,muted)
+dot(leftX+electronOffset,151,5,gold)
+dot(rightX-electronOffset,151,5,gold)
+mark(leftX,232,"C",blue)
+mark(rightX,232,"C",blue)
+meter("碳距比例",100*spacing/277,0,"%",blue)
+meter("成键示意进度",100*bondOpacity,0,"%",blue)

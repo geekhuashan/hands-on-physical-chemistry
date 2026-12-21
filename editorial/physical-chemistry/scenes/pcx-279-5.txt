@@ -1,0 +1,26 @@
+为什么比误差时能约掉？
+调大平衡比
+示意把精确残余画成金块，把多算的量接成红块。两块共用1/(1+K)这段高度，面积相除时，高度就约掉了，只比宽度。K＝10时红块宽是金块的十分之一，所以相对高估10%。
+===画面===
+const K=2+8*t
+const exact=1/(1+K)
+const h=420*exact
+const w=330
+const excess=w/K
+const y=208-h
+box(60,y,w,h,gold,0.75)
+box(390,y,excess,h,red,0.72)
+frame(60,y,w+excess,h,ink,2)
+line(390,y,390,208,ink,2)
+line(43,y,43,208,muted,1.5)
+line(38,y,48,y,muted,1.5)
+line(38,208,48,208,muted,1.5)
+line(60,227,390,227,gold,2)
+line(60,222,60,232,gold,2)
+line(390,222,390,232,gold,2)
+line(390,227,390+excess,227,red,2)
+line(390+excess,222,390+excess,232,red,2)
+mark(225,254,"1",ink)
+mark(390+excess/2,254,"1/K",red)
+meter("绝对高估",exact/K,4,"无量纲",red)
+meter("相对高估",100/K,1,"%",red)

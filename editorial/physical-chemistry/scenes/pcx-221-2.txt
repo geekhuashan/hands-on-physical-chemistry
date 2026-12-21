@@ -1,0 +1,34 @@
+割线缩短后会指向哪里？
+缩短取点间距
+χ取2，纵轴F表示无量纲自由能g除以RT。金色割线的两端向x等于0.30的紫点靠拢，间距从0.40缩到0.02，割线斜率逐渐接近紫色切线的斜率−0.047。
+===画面===
+const x=0.3
+const d=lerp(0.2,0.01,t)
+const a=x-d
+const b=x+d
+const fa=a*log(a)+(1-a)*log(1-a)+2*a*(1-a)
+const fb=b*log(b)+(1-b)*log(1-b)+2*b*(1-b)
+const f=x*log(x)+(1-x)*log(1-x)+2*x*(1-x)
+const m=log(x/(1-x))+2*(1-2*x)
+line(83,252,593,252,muted,2)
+line(83,252,83,42,muted,2)
+mark(607,251,"x",ink)
+mark(67,38,"F",ink)
+dash(89,130,573,130,faint,1)
+dash(329,60,329,252,muted,1)
+for(let i=0;i<64;i++){
+const u=0.06+0.48*i/64
+const v=u+0.48/64
+const fu=u*log(u)+(1-u)*log(1-u)+2*u*(1-u)
+const fv=v*log(v)+(1-v)*log(1-v)+2*v*(1-v)
+line(89+800*u,86-740*fu,89+800*v,86-740*fv,blue,3)
+}
+line(169,86-740*(f-0.2*m),489,86-740*(f+0.2*m),violet,2)
+dash(89+800*a,86-740*fa,89+800*a,252,gold,1)
+dash(89+800*b,86-740*fb,89+800*b,252,gold,1)
+line(89+800*a,86-740*fa,89+800*b,86-740*fb,gold,3)
+dot(89+800*a,86-740*fa,3,gold)
+dot(89+800*b,86-740*fb,3,gold)
+dot(329,86-740*f,4,violet)
+meter("取点间距",2*d,2,"无量纲",gold)
+meter("割线斜率",(fb-fa)/(2*d),3,"无量纲",blue)

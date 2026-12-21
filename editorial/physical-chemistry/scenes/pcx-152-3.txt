@@ -1,0 +1,30 @@
+分母里的1是从哪来的？
+截取配方
+示意把两倍配方截到一半，蓝层的 m_A 从2千克减到1千克，金层的糖也从2摩尔减到1摩尔。以水的质量作一份，蓝层就是 m_A 除以自身的1，金层始终是水重的0.342倍，也就是 b_BM_B。
+===画面===
+const m=2-t
+const n=m
+const w=217*m
+const x=104+w
+const hs=34.2
+box(104,132,434,100,blue,0.11,3)
+box(104,132-hs,434,hs,gold,0.13,3)
+frame(104,132-hs,434,100+hs,muted,1.5,0.55,3)
+box(104,132,w,100,blue,0.35,3)
+box(104,132-hs,w,hs,gold,0.61,3)
+line(104,132,x,132,ink,2)
+line(104,232,x,232,blue,2)
+line(104,132-hs,x,132-hs,gold,2)
+dash(321,132-hs,321,232,ink,1,0.55)
+line(x,82,x,246,violet,2)
+line(x-8,82,x+8,82,violet,2)
+line(x-8,246,x+8,246,violet,2)
+line(76,132,76,232,blue,2)
+line(70,132,82,132,blue,2)
+line(70,232,82,232,blue,2)
+mark(48,182,"1",blue)
+line(76,98,76,132,gold,2)
+line(70,98,82,98,gold,2)
+mark(145,72,"bM",ink)
+meter("水的质量",m,3,"kg",blue)
+meter("糖的量",n,3,"mol",gold)

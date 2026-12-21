@@ -1,0 +1,29 @@
+最低电功付完，还缺哪一块？
+增加拆水量
+把能量示意成一张圆饼，蓝色是最低电功ΔᵣG，金色是还须吸收的TΔᵣS，两块合起来才够ΔᵣH。拆水量从0.2增到1摩尔，整饼和两块面积一起增大，每摩尔仍需补48,700焦耳的热。
+===画面===
+const amount=lerp(0.2,1,t);
+const g=237100;
+const h=285800;
+const heat=h-g;
+const radius=104*sqrt(amount);
+const fraction=g/h;
+const split=-pi/2+2*pi*fraction;
+ring(310,150,108,faint,2);
+for(let i=0;i<100;i++){
+const angle=-pi/2+2*pi*(i+0.5)/100;
+const color=(i+0.5)/100<fraction?blue:gold;
+line(310,150,310+radius*cos(angle),150+radius*sin(angle),color,7);
+}
+ring(310,150,radius,ink,2);
+line(310,150,310,150-radius,ink,2);
+line(310,150,310+radius*cos(split),150+radius*sin(split),ink,2);
+const gm=-pi/2+pi*fraction;
+const sm=split+pi*(1-fraction);
+line(310+radius*0.75*cos(gm),150+radius*0.75*sin(gm),475,181,blue,2);
+line(310+radius*0.75*cos(sm),150+radius*0.75*sin(sm),151,93,gold,2);
+mark(509,181,"ΔᵣG",blue);
+mark(100,93,"TΔS",gold);
+mark(310,25,"ΔᵣH",ink);
+meter("最低电功",amount*g,0,"J",blue);
+meter("吸收热量",amount*heat,0,"J",gold);

@@ -1,0 +1,32 @@
+虚部翻号，和为什么没变？
+转动相对相位
+沿用后文的合束器，两路等强。相位转到四分之一圈时，青箭头 z 朝上，紫箭头 z* 朝下，各长1毫米。沿青箭头走，再沿接在箭头尖上的紫箭头走，正好回到原点。一般位置也一样，上下两段抵消，左右两段相加。
+===画面===
+const phi=pi/6+pi*t/3
+const re=cos(phi)
+const im=sin(phi)
+const ox=204
+const oy=152
+const dx=105*re
+const dy=105*im
+const mx=ox+dx
+const my=oy-dy
+const sx=ox+2*dx
+line(108,oy,530,oy,muted,1)
+line(ox,37,ox,270,muted,1)
+dash(108,oy-105,510,oy-105,faint,1)
+dash(108,oy+105,510,oy+105,faint,1)
+dash(mx,my,mx,oy+dy,muted,1,0.5)
+dash(ox,oy+dy,sx,oy+dy,faint,1)
+mark(555,oy,"Re",muted)
+mark(ox-24,36,"Im",muted)
+arrow(ox,oy,mx,oy+dy,violet,2,0.45)
+arrow(ox,oy,mx,my,aqua,4)
+arrow(mx,my,sx,oy,violet,4)
+line(ox+19,oy,mx+19,my,aqua,1,0.25)
+line(ox,oy,sx,oy,gold,4)
+dot(sx,oy,6,gold)
+mark(mx-32,my+22,"z",aqua)
+mark(mx+35,(my+oy)/2-17,"z*",violet)
+meter("青项虚部",im,2,"毫米",aqua)
+meter("实际均值",2*re,2,"毫米",gold)

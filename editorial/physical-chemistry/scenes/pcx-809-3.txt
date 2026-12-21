@@ -1,0 +1,32 @@
+右边更湿时，热往哪走？
+对调干湿两端
+青色越浓，水汽份额y越大。右端份额比左端高0.002时，沿z的坡度为正。假设Lqc为正，式首的负号就让金箭头向左。拖过两端同湿的位置，坡度和热通量先归零，再一起变号。
+===画面===
+const delta=0.002*(1-2*t)
+const slope=delta/0.010
+const q=-8.314*0.00001*slope/(0.020*0.980)
+const tip=320+174*q/(8.314*0.00001*0.2/(0.020*0.980))
+frame(87,69,466,112,muted,2,1,9)
+for(let i=0;i<40;i++){
+const f=(i+0.5)/40
+const y=0.020+delta*(f-0.5)
+const opacity=0.16+0.64*(y-0.019)/0.002
+box(93+11.35*i,75,11.35,100,aqua,opacity)
+}
+frame(75,63,12,124,muted,2,1,3)
+frame(553,63,12,124,muted,2,1,3)
+line(315,76,315,174,ink,1,0.25)
+line(325,76,325,174,ink,1,0.25)
+mark(320,46,"y",aqua)
+line(87,213,553,213,faint,2)
+dot(320,213,4,gold)
+if(abs(tip-320)>9){
+arrow(320,213,tip,213,gold,5)
+}else{
+line(320,213,tip,213,gold,5)
+}
+mark(320,243,"q",ink)
+arrow(460,258,562,258,muted,2)
+mark(586,258,"z",muted)
+meter("组成坡度",slope,3,"m⁻¹",blue)
+meter("热通量",1000*q,2,"mW/m²",gold)

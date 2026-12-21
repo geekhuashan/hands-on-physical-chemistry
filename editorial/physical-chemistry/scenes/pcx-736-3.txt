@@ -1,0 +1,31 @@
+衰减率减半，半径为何翻倍？
+调低衰减率
+示意中，蓝色宽边是Γ，金色高边是aₕ。把aₕ乘到式子左边，矩形面积Γaₕ就等于固定的kᵦTq²÷(6πη)。把Γ从1750降到约873，宽边近乎减半，同一块面积便撑出约100纳米的高边。
+===画面===
+const gamma=1750+(873-1750)*t
+const heat=4.11/pow(10,21)
+const q=2.00*pow(10,7)
+const eta=1.00/1000
+const product=heat*q*q/(6*pi*eta)
+const ah=product/gamma
+const x=107
+const base=226
+const w=402*gamma/1750
+const h=91*1750/gamma
+const top=base-h
+box(x,top,w,h,aqua,0.18)
+frame(x,top,w,h,aqua,2)
+dash(x,base-91,x+402,base-91,muted,1)
+dash(x+402,base-91,x+402,base,muted,1)
+line(x,base,x+w,base,blue,4)
+line(x,top,x,base,gold,4)
+line(x,base+13,x+w,base+13,blue,1)
+line(x,base+8,x,base+18,blue,2)
+line(x+w,base+8,x+w,base+18,blue,2)
+line(x-16,top,x-16,base,gold,1)
+line(x-21,top,x-11,top,gold,2)
+line(x-21,base,x-11,base,gold,2)
+mark(x+w/2,266,"Γ",ink)
+mark(x-43,base-h/2,"aₕ",ink)
+meter("衰减率",gamma,0,"s⁻¹",blue)
+meter("球半径",ah*pow(10,9),1,"nm",gold)

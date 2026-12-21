@@ -1,0 +1,34 @@
+十小格的热怎么加起来？
+增加温降
+矩形的高度代表整块金属的定容热容C，等于物质的量乘以3R。金色区域的宽度代表温降，其面积就是放出的热量Q。一摩尔金属每降一开尔文放热约24.9焦耳，铺满十列共约249焦耳。
+===画面===
+const dt=10*t;
+const c=3*8.314;
+const left=145;
+const top=75;
+const width=380;
+const height=145;
+frame(left,top,width,height,blue,2);
+for(let i=0;i<10;i++){
+const fill=clip(dt-i);
+if(fill>0){
+box(left+38*i,top,38*fill,height,gold,0.65);
+}
+if(i>0){
+line(left+38*i,top,left+38*i,top+height,faint,1);
+}
+}
+line(left,top+height/2,left+width,top+height/2,faint,1);
+line(110,top,110,top+height,blue,2);
+line(104,top,116,top,blue,2);
+line(104,top+height,116,top+height,blue,2);
+mark(66,148,"C",blue);
+line(left,250,left+width,250,muted,2);
+line(left,244,left,256,muted,2);
+line(left+width,244,left+width,256,muted,2);
+mark(335,274,"10",muted);
+line(left+38*dt,top-12,left+38*dt,top+height+6,gold,3);
+mark(left+38*dt,43,"ΔT",gold);
+mark(560,148,"Q",ink);
+meter("温降",dt,1,"K",gold)
+meter("放热",c*dt,1,"J",blue)

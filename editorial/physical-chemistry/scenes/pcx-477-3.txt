@@ -1,0 +1,39 @@
+为什么每剩一成都走一样远？
+收走更多甲
+左侧方格的蓝色面积表示甲的剩余活度占初始值的比例。每次再剩十分之一，比例的自然对数就减少约2.303，右侧金点便沿位移轴向左走约29.6毫伏。
+===画面===
+const coef=8.314*298/(2*96485)
+const ratio=pow(10,0-2*t)
+const delta=coef*log(ratio)
+const step=1000*coef*log(10)
+const originX=571
+const middleX=originX-4.7*step
+const endX=middleX-4.7*step
+const currentX=originX+4700*delta
+for(let i=0;i<100;i++){
+const col=i-10*floor(i/10)
+const row=floor(i/10)
+const cellX=52+19*col
+const cellY=228-19*row
+const fill=clip(100*ratio-i)
+frame(cellX,cellY,16,16,faint,1,1,2)
+if(fill>0){
+box(cellX,cellY,16*sqrt(fill),16*sqrt(fill),blue,0.8,2)
+}
+}
+dash(originX,82,originX,182,muted,1)
+dash(middleX,82,middleX,182,muted,1)
+dash(endX,82,endX,182,muted,1)
+arrow(originX,100,middleX,100,blue,3)
+arrow(middleX,100,endX,100,blue,3)
+arrow(597,167,263,167,muted,2)
+dot(originX,167,4,muted)
+dot(middleX,167,4,muted)
+dot(endX,167,4,muted)
+line(currentX,167,currentX,200,gold,3)
+dot(currentX,167,7,gold)
+mark(currentX,225,"A",gold)
+mark(originX,59,"0",muted)
+mark(600,193,"Δφ",muted)
+meter("剩余活度比",100*ratio,1,"%",blue)
+meter("起点位移",1000*delta,1,"mV",gold)

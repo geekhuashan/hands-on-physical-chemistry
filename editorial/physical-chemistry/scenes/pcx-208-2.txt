@@ -1,0 +1,33 @@
+两个对数相减，怎么变成相除？
+降低水汽分压
+横尺按自然对数排，蓝箭头从标准压力指到103帕，紫箭头从同一起点指到实际分压。相减时共同的一段抵消。分压降到20帕时，红箭头向左，有符号位移为ln(20÷103)，约为−1.64。
+===画面===
+const pw=103-83*t
+const xs=550+55*log(103/100000)
+const xw=550+55*log(pw/100000)
+const dg=8.314*253.15*log(pw/103)
+arrow(48,218,587,218,muted,2)
+for(let i=0;i<4;i++){
+const x=550-55*log(10)*i
+line(x,212,x,224,muted,2)
+}
+dash(xs,82,xs,224,blue,1,0.55)
+dash(xw,127,xw,224,violet,1,0.55)
+dash(550,80,550,224,muted,1,0.63)
+arrow(550,82,xs,82,blue,3)
+arrow(550,127,xw,127,violet,3)
+line(xs,104,550,104,muted,1,0.58)
+line(xs,99,xs,109,muted,1,0.58)
+line(550,99,550,109,muted,1,0.58)
+if(xs-xw>7){
+arrow(xs,176,xw,176,red,3)
+}else{
+line(xs,176,xw,176,red,3)
+}
+dot(xw,176,3,red)
+mark(xs,53,"103",blue)
+mark(550,53,"p°",ink)
+mark(xw,255,"p_w",violet)
+mark(608,218,"p",muted)
+meter("水汽分压",pw,1,"Pa",violet)
+meter("自由能变",dg,0,"J/mol",red)

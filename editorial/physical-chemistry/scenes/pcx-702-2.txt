@@ -1,0 +1,32 @@
+进出一样快，豆子还动吗？
+增加占位
+分压固定为1帕。蓝箭指向空碟，红箭从有豆的碟子向上，箭越长表示速率越大。占位增多时蓝箭缩短、红箭伸长。两箭等长时，每秒进出各占全部位点的5%，总占位稳定，分子仍在交换。
+===画面===
+const p=1
+const theta=0.1+0.5*min(t,0.8)
+const ra=0.1*p*(1-theta)
+const rd=0.1*theta
+const a=32+760*ra
+const d=32+760*rd
+const phase=t*12-floor(t*12)
+box(42,168,556,76,muted,0.17,18)
+frame(42,162,556,76,ink,2,1,18)
+for(let i=0;i<10;i++){
+const x=77+54*i
+const fill=clip(10*theta-i)
+oval(x,198,22,12,faint)
+arc(x,195,19,0,pi,muted,2)
+if(fill>0){
+oval(x,190,11,8,violet,fill)
+oval(x-3,187,4,2,ink,0.24*fill)
+}
+}
+arrow(77,176,77,176-d,red,4)
+arrow(455,176-a,455,176,blue,4)
+dot(65,176-d*phase,6,red)
+dot(468,176-a*(1-phase),6,blue)
+mark(121,56,"r_d",red)
+mark(501,56,"rₐ",blue)
+mark(320,266,"θ",violet)
+meter("吸附速率",ra,3,"s⁻¹",blue)
+meter("解吸速率",rd,3,"s⁻¹",red)

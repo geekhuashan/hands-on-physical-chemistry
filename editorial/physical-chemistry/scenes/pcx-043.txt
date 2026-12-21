@@ -1,0 +1,75 @@
+把吸盘往下挪，外压会多多少？
+深度20厘米
+深度50厘米
+吸盘下移|沿缸壁下移的是吸盘，蓝色水面始终平直，竖虚线从水面量到吸盘中心。|h=-z
+薄层受力|看金框水层下方的蓝箭头，它比上方蓝箭头多出的推力恰好抵住金箭头所示的重量。|\frac{dp}{dz}=-\rho g
+外压读数|右图金点沿直线上升，把横轴深度乘以斜率得到水柱增压，再加水面气压就是吸盘外压。|p(h)=p(0)+\rho gh
+假设浴缸敞口且清水静止，水面气压取101千帕，深50厘米时外压为105.90千帕，箭头示意薄层受力。
+浴缸里的吸盘
+深度与水柱增压
+沿缸壁下移
+===画面===
+const endDepth=k===0?0.20:0.50, startDepth=k===0?0.075:0.20, progress=ease(t,0,0.94);
+const depth=lerp(startDepth,endDepth,progress), gradient=9800, surfacePressure=101000;
+const excess=gradient*depth, pressure=surfacePressure+excess;
+const surfaceY=69, waterScale=290, cupY=surfaceY+waterScale*depth, initialY=surfaceY+waterScale*startDepth;
+const layerTop=cupY-5, layerBottom=cupY+5, layerHeight=10/waterScale;
+const lowerPush=12+excess/1000+gradient*layerHeight/40, upperPush=12+excess/1000;
+const axisX=373, axisY=252, depthScale=398, pressureScale=0.032;
+const graphX=axisX+depth*depthScale, graphY=axisY-excess*pressureScale;
+const targetX=axisX+endDepth*depthScale, targetY=axisY-gradient*endDepth*pressureScale;
+const initialX=axisX+startDepth*depthScale, initialGraphY=axisY-gradient*startDepth*pressureScale;
+box(43,43,230,226,muted,0.13,25);
+box(50,69,215,180,blue,0.19,23);
+box(50,69,215,32,blue,0.19,1);
+for(let i=0;i<8;i++){
+const gridY=surfaceY+22*i;
+line(53,gridY,263,gridY,aqua,1,0.13);
+line(57,gridY,57+(i%2===0?10:6),gridY,muted,1.5,0.84);
+}
+line(41,47,41,220,muted,7,0.9);
+arc(70,220,29,pi/2,pi,muted,7,0.9);
+line(70,249,244,249,muted,7,0.9);
+arc(244,220,29,0,pi/2,muted,7,0.9);
+line(273,47,273,220,muted,7,0.9);
+line(30,46,54,46,ink,4,0.86);
+line(260,46,284,46,ink,4,0.86);
+box(59,255,18,15,muted,0.75,4);
+box(235,255,18,15,muted,0.75,4);
+line(51,surfaceY,265,surfaceY,aqua,2,0.95);
+line(68,surfaceY-5,120,surfaceY-5,aqua,1,0.35);
+dash(220,surfaceY,220,cupY,aqua,1.5,0.83);
+line(214,surfaceY,226,surfaceY,aqua,1.5,0.83);
+dash(170,cupY,263,cupY,gold,1,0.65);
+oval(251,initialY,13,12,violet,0.19);
+line(262,initialY-12,262,initialY+12,violet,2,0.49);
+box(103,layerTop,67,10,gold,0.18,2);
+frame(103,layerTop,67,10,gold,1.5,0.92,2);
+arrow(119,layerTop-upperPush,119,layerTop,blue,2.6,0.94);
+arrow(119,layerBottom+lowerPush,119,layerBottom,blue,2.6,0.94);
+arrow(153,cupY,153,cupY+gradient*layerHeight/40,gold,2.4,0.95);
+oval(250,cupY,15,12,violet,0.93);
+oval(251,cupY-4,9,2,ink,0.41);
+box(258,cupY-14,8,28,violet,1,3);
+line(265,cupY-12,265,cupY+12,ink,1.5,0.9);
+box(227,cupY-5,13,10,violet,1,3);
+dot(227,cupY,3,gold);
+for(let i=0;i<5;i++){
+const graphGridX=axisX+39.8*(i+1), graphGridY=axisY-31.36*(i+1);
+line(graphGridX,axisY,graphGridX,58,faint,1,0.58);
+line(axisX,graphGridY,594,graphGridY,faint,1,0.58);
+}
+arrow(axisX,axisY,602,axisY,muted,2,0.92);
+arrow(axisX,axisY,axisX,53,muted,2,0.92);
+mark(611,252,"h",ink);
+mark(373,35,"Δp",ink);
+dash(axisX,axisY,axisX+0.54*depthScale,axisY-0.54*gradient*pressureScale,blue,1.5,0.42);
+line(axisX,axisY,initialX,initialGraphY,aqua,2,0.52);
+line(initialX,initialGraphY,graphX,graphY,aqua,3,0.98);
+dash(graphX,axisY,graphX,graphY,gold,1.5,0.84);
+dash(axisX,graphY,graphX,graphY,gold,1.5,0.84);
+ring(targetX,targetY,8,blue,1.5,0.74);
+ring(initialX,initialGraphY,4,aqua,1.5,0.85);
+dot(graphX,graphY,6,gold);
+meter("深度",depth*100,1,"cm",blue);
+meter("外侧水压",pressure/1000,2,"kPa",blue);

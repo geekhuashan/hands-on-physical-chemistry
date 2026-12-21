@@ -1,0 +1,35 @@
+乘积四倍，为何各只变两倍？
+增加中性浓度
+左边青色和紫色的点表示成对生成的离子。忽略氢氧根后，两种离子浓度近似相等，可用同一边长表示。中性浓度增至四倍时，右边正方形的面积也增至四倍，两种离子浓度各增至两倍。
+===画面===
+const p=0.042+0.126*t;
+const c=0.33*p;
+const h=sqrt(4.45*pow(10,-7)*1000*c);
+const h0=sqrt(4.45*pow(10,-7)*1000*0.33*0.042);
+const s=85*h/h0;
+frame(45,65,180,190,muted,2,1,12)
+box(47,67,176,186,aqua,0.06)
+for(let i=0;i<8;i++){
+const y=85+i*21;
+const a=clip(4*h/h0-i);
+dot(95,y,7,aqua,a)
+dot(175,y,7,violet,a)
+line(91,y,99,y,ink,2,a)
+line(95,y-4,95,y+4,ink,2,a)
+line(171,y,179,y,ink,2,a)
+}
+mark(95,43,"+",aqua)
+mark(175,43,"−",violet)
+arrow(242,155,267,155,muted,2)
+box(340,245-s,s,s,gold,0.22)
+frame(340,245-s,s,s,gold,3)
+line(340+s/2,245-s,340+s/2,245,gold,2)
+line(340,245-s/2,340+s,245-s/2,gold,2)
+dash(340,160,425,160,muted,2)
+dash(425,160,425,245,muted,2)
+line(340,257,340+s,257,ink,2)
+line(320,245-s,320,245,ink,2)
+mark(340+s/2,278,"cH",ink)
+mark(293,245-s/2,"cH",ink)
+meter("中性浓度",c,4,"mol/m³",blue)
+meter("各离子浓度",h,5,"mol/m³",aqua)

@@ -1,0 +1,27 @@
+多放十千焦，门槛降多少？
+降低青杯反应焓
+灰色虚线标出两杯共用的截距 E₀。青点从蓝点向左移，反应焓 ΔᵣH 从 −40 到 −50。沿斜率 α＝0.25 的线横走十格就竖着降两格半，两点相减时，共用的起算高度正好抵消。
+===画面===
+const enthalpy = -40 - 10*t
+const change = 0.25*(enthalpy + 40)
+const x = 550 + 8*enthalpy
+const y = 64 - 2*enthalpy
+line(68,230,571,230,muted,2)
+line(550,230,550,48,muted,2)
+dash(82,64,550,64,faint,2)
+dash(230,64,230,230,blue,1,0.45)
+dash(x,64,x,230,aqua,1,0.55)
+line(94,178,550,64,muted,3)
+line(230,144,x,144,gold,4)
+line(x,144,x,y,red,4)
+dot(550,64,4,ink)
+ring(230,144,8,blue,3)
+dot(x,y,5,aqua)
+dot(230,230,3,blue)
+dot(x,230,3,aqua)
+mark(550,30,"Eₐ",ink)
+mark(581,66,"E₀",ink)
+mark(603,230,"ΔᵣH",ink)
+mark(357,88,"α",ink)
+meter("青杯反应焓",enthalpy,1,"kJ/mol",aqua)
+meter("活化能差",change,1,"kJ/mol",red)

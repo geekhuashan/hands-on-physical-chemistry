@@ -1,0 +1,34 @@
+两份半场为什么都朝外？
+移动探测点
+蓝色箭头指向负片，紫色箭头背离正片。缝外两份半场等大反向，彼此抵消。缝内两份半场都朝左，下方红箭头表示合场，长度是单支半场箭头的两倍。向内取正，探测点移动时ℰₓ始终为负且大小不变。
+===画面===
+const nm=0.025+0.050*t
+const x=192+256*nm/0.100
+const field=0.010/8.85e-12
+for(let i=0;i<2;i++){
+const p=192+256*i
+const c=i==0?blue:violet
+line(p,63,p+29,45,c,3)
+line(p+29,45,p+29,225,c,3,0.65)
+line(p,243,p+29,225,c,3)
+line(p,63,p,243,c,4)
+for(let j=0;j<8;j++){
+line(p,68+24*j,p+29,50+24*j,c,2,0.42)
+}
+}
+arrow(42,102,74,102,blue,3)
+arrow(74,139,42,139,violet,3)
+arrow(557,102,525,102,blue,3)
+arrow(525,139,557,139,violet,3)
+dash(x,95,x,261,muted,1,0.45)
+arrow(x,102,x-32,102,blue,3)
+arrow(x,139,x-32,139,violet,3)
+arrow(x,261,x-64,261,red,4)
+dot(x,166,6,gold)
+mark(174,37,"−σ",blue)
+mark(440,37,"σ",violet)
+mark(x-88,261,"ℰₓ",red)
+arrow(477,252,581,252,muted,2)
+mark(601,252,"x",ink)
+meter("探测位置",nm,3,"nm",gold)
+meter("合场分量",-field/1e9,2,"GV/m",red)

@@ -1,0 +1,35 @@
+升温后，298会变成多少？
+升高均匀温度
+灰虚线留下300开尔文时的分布，彩色曲线随温度升高铺宽，金点始终停在vₓ＝σ处。用正文的氮分子质量代入，σ从约298增到345米每秒。根号使温度增加三分之一时，速度尺只长约15.5%，左右仍对称，平均分量仍是零。
+===画面===
+line(50,250,585,250,muted,2)
+line(320,250,320,45,muted,2)
+const temp=lerp(300,400,t)
+const m=4.65*pow(10,-26)
+const kb=1.38*pow(10,-23)
+const sigma=sqrt(kb*temp/m)
+const sigma0=sqrt(kb*300/m)
+const scale=130000
+for(let i=0;i<80;i++){
+const v1=-1000+i*25
+const v2=v1+25
+const x1=320+v1*0.25
+const x2=320+v2*0.25
+const h1=scale*exp(-v1*v1/(2*sigma*sigma))/(sqrt(2*pi)*sigma)
+const h2=scale*exp(-v2*v2/(2*sigma*sigma))/(sqrt(2*pi)*sigma)
+const g1=scale*exp(-v1*v1/(2*sigma0*sigma0))/(sqrt(2*pi)*sigma0)
+const g2=scale*exp(-v2*v2/(2*sigma0*sigma0))/(sqrt(2*pi)*sigma0)
+dash(x1,250-g1,x2,250-g2,muted,1,0.7)
+line(x1,250-h1,x2,250-h2,v1<0?blue:aqua,3)
+}
+const gx=320+sigma*0.25
+const gy=250-scale*exp(-0.5)/(sqrt(2*pi)*sigma)
+dash(gx,250,gx,gy,gold,2)
+dash(65,gy,gx,gy,faint,1)
+dot(gx,gy,6,gold)
+mark(582,276,"vₓ",ink)
+mark(320,29,"fₓ",ink)
+mark(320,275,"0",muted)
+mark(gx+25,gy-15,"σ",gold)
+meter("温度",temp,0,"K",gold)
+meter("均方根",sigma,0,"m/s",blue)

@@ -1,0 +1,28 @@
+三万除以一百，怎么得到温度？
+铺入温度份
+这里用假设值铺一张能量方格纸，每列代表十开尔文，金色每铺一列就补上一千焦每摩尔。蓝框圈住三十列，代表放热的三万焦每摩尔。铺到三百开尔文时两者恰好齐边，这就是三万除以一百得到的抵消温度。
+===画面===
+const T=290+20*t;
+const left=80;
+const top=85;
+const w=15*T/10;
+box(left,top,w,130,gold,0.28);
+frame(left,top,450,130,blue,3);
+for(let i=0;i<31;i++){
+const x=left+15*i;
+line(x,top,x,top+130,faint,1);
+}
+for(let i=0;i<6;i++){
+const y=top+26*i;
+line(left,y,left+465,y,faint,1);
+}
+line(left+w,top-12,left+w,top+142,gold,4);
+dash(530,55,530,245,blue,1.5);
+arrow(80,250,530,250,blue,2);
+line(80,243,80,257,blue,2);
+line(530,243,530,257,blue,2);
+mark(305,275,"T*",blue);
+mark(left+w,43,"T",gold);
+mark(55,150,"H",blue);
+meter("温度",T,1,"K",gold);
+meter("熵项代价",100*T,0,"J mol⁻¹",blue);

@@ -1,0 +1,31 @@
+减掉的那一截怎么变短？
+升高水温
+左边整段是A，紫段是要减掉的B除以T＋C。升温时B固定，分母变大，紫段缩短，剩下的蓝段就变长。把蓝段的长度按对数式换回压力，右侧示意液柱随之升高，八十度时读数约为47.3千帕。
+===画面===
+const T=353.15+20*t
+const A=7.1962
+const q=1730.63/(T-39.724)
+const L=A-q
+const p=exp(log(10)*L)
+const top=48
+const split=top+25*q
+const base=top+25*A
+const level=246-1.72*p
+box(124,top,47,split-top,violet,0.24,3)
+box(124,split,47,base-split,blue,0.32,3)
+line(124,split,171,split,blue,2)
+line(105,top,94,top,muted,2)
+line(94,top,94,base,muted,2)
+line(94,base,105,base,muted,2)
+mark(68,138,"A",ink)
+mark(209,(top+split)/2,"B/(T+C)",violet)
+mark(148,252,"lg",blue)
+arrow(259,211,361,211,blue,2)
+frame(420,48,62,205,muted,2,12)
+box(425,level,52,246-level,blue,0.32,4)
+oval(451,level,26,4,blue,0.75)
+line(427,246,475,246,blue,2)
+dash(485,level,540,level,blue,2)
+mark(565,level,"pₛ",blue)
+meter("温度",T,1,"K",gold)
+meter("饱和蒸气压",p,1,"kPa",blue)

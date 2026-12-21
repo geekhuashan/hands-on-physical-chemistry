@@ -1,0 +1,32 @@
+整罐的金点怎么拼出来？
+增加投盐量
+从原点走到金点Z，先走青绿的盐水段，再走蓝色的油段，最后走紫色的固盐段。每段只走相坐标乘以份额f那么远。盐从2.8加到4.8摩尔，金点横坐标从0.28到0.40，三段位移相加就是z。
+===画面===
+const n = 10 + 2 * t
+const fa = (7 / 3 + 2 * t) / n
+const fb = 3 / n
+const fg = (14 / 3) / n
+const zx = fa + 0.10 * fg
+const zy = fb
+const ox = 70
+const oy = 246
+const sx = 490
+const sy = 195
+const gx = ox + sx * 0.10 * fg
+const bx = ox + sx * zx
+const by = oy - sy * zy
+dash(ox,by,bx,by,muted,1,0.65)
+dash(bx,by,bx,oy,muted,1,0.65)
+line(ox,oy - sy,ox + sx,oy,faint,2)
+line(ox,oy - sy,ox + 0.10 * sx,oy,faint,2)
+arrow(ox,oy,587,oy,muted,2)
+arrow(ox,oy,ox,31,muted,2)
+arrow(ox,oy,gx,oy,aqua,5)
+arrow(gx,oy,gx,by,blue,5)
+arrow(gx,by,bx,by,violet,5)
+dot(bx,by,6,gold)
+mark(bx + 18,by - 19,"Z",gold)
+mark(601,oy,"xₛ",muted)
+mark(45,40,"xₒ",muted)
+meter("盐摩尔分数",zx,3,"无量纲",violet)
+meter("油摩尔分数",zy,3,"无量纲",blue)

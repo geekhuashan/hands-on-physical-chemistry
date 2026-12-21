@@ -1,0 +1,33 @@
+两份相等的能量怎样抬起金线？
+增加折合质量
+蓝色底线是E(Rₑ)，上方两段等长箭头分别是动能与平均势能，两段相加就是零点能。按正文的谐振近似，把μ从质子组增至两倍，两段一起缩为原来的1/√2，金色E₀线下降，却始终高过蓝色底线。
+===画面===
+const mu=8.36e-28*(1+t);
+const h=1.055e-34;
+const z=h*sqrt(100/mu)/2;
+const half=z/2;
+const ev=1.602e-19;
+const height=z/ev*1250;
+const mid=240-height/2;
+const top=240-height;
+line(85,240,555,240,blue,4);
+line(85,top,555,top,gold,4);
+dash(110,mid,530,mid,faint,2);
+arrow(190,240,190,mid,aqua,4);
+arrow(190,mid,190,top,red,4);
+line(180,mid,200,mid,ink,2);
+arrow(490,240,490,top,violet,4);
+mark(72,262,"Eₑ",blue);
+mark(575,top,"E₀",gold);
+mark(153,(240+mid)/2,"V",aqua);
+mark(153,(mid+top)/2,"T",red);
+mark(526,(240+top)/2,"ε₀",violet);
+for(let i=0;i<12;i++){
+const xx=285+i*12;
+line(xx,240,xx,240-height/2,aqua,2,0.35);
+line(xx,240-height/2,xx,top,red,2,0.35);
+}
+dot(300,240,4,blue);
+dot(300,top,5,gold);
+meter("折合质量",mu/1e-28,2,"10⁻²⁸ kg",blue);
+meter("零点能",z/ev,3,"eV",gold);

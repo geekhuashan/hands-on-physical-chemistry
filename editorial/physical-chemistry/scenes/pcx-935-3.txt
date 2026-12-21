@@ -1,0 +1,40 @@
+下坡那一片去了哪？
+沿路线前进
+假设四段各长 200 米。金色窄片的宽是 ds，高是坡度与零中较大的值。第一段坡度是 0.6，铺满后贡献 120 米。下坡的红带在零线下，取较大值得零，金色面积便停住。两段上坡合计 200 米。
+===画面===
+const s=800*t
+const x=78+520*t
+const up1=min(s,200)*0.6
+const up2=max(0,min(s-400,200))*0.4
+arrow(78,237,78,51,muted,1.5)
+arrow(67,145,609,145,muted,1.5)
+dash(78,79,598,79,muted,1)
+dash(78,211,598,211,muted,1)
+box(78,79,130,66,blue,0.09)
+box(338,101,130,44,blue,0.09)
+box(208,145,130,66,red,0.13)
+box(468,145,130,44,red,0.13)
+for(let i=0;i<40;i++){
+const left=78+13*i
+const width=max(0,min(13,x-left))
+const height=i<10?66:i<20?0:i<30?44:0
+if(width>0){
+if(height>0){
+box(left,145-height,width,height,gold,0.57)
+line(left,145-height,left,145,gold,1)
+}else{
+line(left,145,left+width,145,gold,4)
+}
+}
+}
+line(78,79,208,79,blue,2)
+line(208,211,338,211,red,2)
+line(338,101,468,101,blue,2)
+line(468,189,598,189,red,2)
+dash(x,64,x,231,ink,1.5)
+const top=s<200?79:s<400?145:s<600?101:145
+dot(x,top,5,gold)
+mark(45,53,"h′",ink)
+mark(607,171,"s",ink)
+meter("已骑路程",s,0,"米",blue)
+meter("累计爬升",up1+up2,1,"米",gold)

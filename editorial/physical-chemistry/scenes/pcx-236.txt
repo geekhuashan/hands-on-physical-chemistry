@@ -1,0 +1,79 @@
+车架冷到几度才会析出颗粒？
+冷至 521 K
+冷至 438 K
+看管壁|沿车架管壁的焊缝看向放大的晶格，降温时左图始终保持固态，青色表示乙原子所占比例。|x_0=0.15
+找切点|右图蓝线表示均匀混合的自由能，青色水平线同时托住两个低点，左端可用零斜率求出。|\ln\frac{x_\alpha}{1-x_\alpha}=\frac{\Omega}{RT}(2x_\alpha-1)
+算析出|看金色总组成线是否进入两切点之间，若进入，用它离左端的距离除以整段长，得到富乙相比例。|f_\beta=\frac{\max(0,x_0-x_\alpha)}{1-2x_\alpha}
+假设合金含乙百分之十五，冷至约438开尔文时平衡富乙相约占百分之六点二五，颗粒放大示意，滑条表示降温路径。
+焊缝旁的晶格
+自由能与组成
+冷却管壁
+===画面===
+const richEnd=k===1?0.10:0.20, u=ease(t,0,0.9), xa=lerp(0.46,richEnd,u), xb=1-xa, gap=xb-xa, total=0.15;
+const rt=10000*(2*xa-1)/log(xa/xb), temp=rt/8.314, fraction=max(0,total-xa)/gap, matrix=min(total,xa);
+const lx=54, ly=136, lw=218, lh=126, cx=196, cy=194, pr=sqrt(fraction*lw*lh/pi);
+const ox=374, span=230, gy=49, scale=0.20, ax=ox+span*xa, bx=ox+span*xb, tx=ox+span*total;
+const minimum=rt*(xa*log(xa)+xb*log(xb))+10000*xa*xb, uniform=rt*(total*log(total)+(1-total)*log(1-total))+10000*total*(1-total);
+const tieY=gy-scale*minimum, uniformY=gy-scale*uniform;
+box(0,0,640,300,faint);
+box(20,18,274,264,faint,0.09,15);
+box(348,18,272,264,faint,0.09,15);
+frame(20,18,274,264,faint,1,0.33,15);
+frame(348,18,272,264,faint,1,0.33,15);
+box(37,39,222,64,blue,0.25,17);
+box(41,49,218,43,faint,1,12);
+box(43,40,213,10,ink,0.25,4);
+box(43,91,213,11,blue,0.45,4);
+frame(37,39,222,64,muted,1.8,0.9,17);
+oval(254,71,18,31,blue,0.55);
+oval(255,71,13,23,faint);
+arc(255,71,14,-1.56,1.56,ink,1.4,0.55);
+for(let i=0;i<8;i++){
+const yy=42+i*8.1, xx=86+2*sin(i*0.7);
+oval(xx,yy,8,5.2,muted,0.83);
+arc(xx,yy,4.6,2.55,5.70,ink,1.1,0.55);
+}
+frame(103,88,39,15,gold,1.4,0.8,3);
+line(103,103,lx,ly,gold,1.2,0.48);
+line(142,103,lx+lw,ly,gold,1.2,0.48);
+box(lx,ly,lw,lh,blue,0.17,7);
+box(lx,ly,lw,lh,aqua,0.10+matrix*0.65,7);
+if(pr>0){
+dot(cx,cy,pr,aqua,0.45);
+}
+for(let i=0;i<98;i++){
+const col=i-14*floor(i/14), row=floor(i/14), px=lx+10+col*15.1, py=ly+12+row*17, dist=hypot(px-cx,py-cy), local=lerp(matrix,xb,clip((pr-dist)/6)*clip(pr/5));
+dot(px,py,2.3,ink,0.46);
+dot(px,py,1.7,aqua,local);
+}
+if(pr>0){
+ring(cx,cy,pr,aqua,1.5,clip(pr/6));
+}
+frame(lx,ly,lw,lh,blue,1.6,0.75,7);
+for(let i=0;i<5;i++){
+const sy=55+i*47;
+line(ox,sy,ox+span,sy,faint,1,0.32);
+}
+arrow(ox,246,610,246,muted,1.5);
+arrow(ox,246,ox,36,muted,1.5);
+mark(360,37,"g",ink);
+mark(606,263,"x",ink);
+for(let i=0;i<80;i++){
+const x1=i/80, x2=(i+1)/80, a=max(0.000001,x1), b=max(0.000001,1-x1), c=max(0.000001,x2), d=max(0.000001,1-x2);
+const g1=rt*(x1*log(a)+(1-x1)*log(b))+10000*x1*(1-x1), g2=rt*(x2*log(c)+(1-x2)*log(d))+10000*x2*(1-x2);
+line(ox+span*x1,gy-scale*g1,ox+span*x2,gy-scale*g2,blue,2.3,0.96);
+}
+dash(ax,tieY,ax,246,aqua,1,0.6);
+dash(bx,tieY,bx,246,aqua,1,0.6);
+line(ax,tieY,bx,tieY,aqua,2,0.88);
+dot(ax,tieY,3.3,aqua);
+dot(bx,tieY,3.3,aqua);
+dash(tx,uniformY,tx,246,gold,1.2,0.7);
+if(fraction>0){
+line(tx,uniformY,tx,tieY,violet,3);
+line(ax,tieY,tx,tieY,gold,2.8);
+dot(tx,tieY,3.1,gold);
+}
+dot(tx,uniformY,4.3,gold);
+meter("温度",temp,0,"K",blue);
+meter("间隙宽",100*gap,1,"百分点",aqua);

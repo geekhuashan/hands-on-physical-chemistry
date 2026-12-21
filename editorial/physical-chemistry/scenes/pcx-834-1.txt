@@ -1,0 +1,30 @@
+横着振和竖着振，能量一样吗？
+调高频率
+示意图里，蓝色的φ₁沿水平方向振动，青色的φ₂沿竖直方向振动。把频率从4升到6，等长的灰线内，两列波都从两周期变成三周期。频率始终相同，所以Ĥ作用在任一态上，乘的都是右侧同一个E。
+===画面===
+const frequency=4+2*t
+const energy=0.6626*frequency
+const cycles=frequency/2
+dash(83,105,494,105,muted,1)
+dash(83,218,494,218,muted,1)
+line(83,105,125,79,muted,1)
+line(83,218,83,177,muted,1)
+arrow(83,105,112,87,blue,2)
+arrow(83,218,83,186,aqua,2)
+for(let i=0;i<96;i++){
+const u=i/96
+const v=(i+1)/96
+const a=sin(2*pi*cycles*u)
+const b=sin(2*pi*cycles*v)
+line(83+411*u+23*a,105-15*a,83+411*v+23*b,105-15*b,blue,3)
+line(83+411*u,218-30*a,83+411*v,218-30*b,aqua,3)
+}
+line(503,105,528,105,muted,2)
+line(503,218,528,218,muted,2)
+line(528,105,528,218,muted,2)
+line(528,161.5,553,161.5,muted,2)
+mark(49,105,"φ₁",blue)
+mark(49,218,"φ₂",aqua)
+mark(578,161.5,"E",gold)
+meter("共同频率",frequency,2,"10¹⁴ Hz",blue)
+meter("单光子能量",energy,2,"10⁻¹⁹ J",gold)

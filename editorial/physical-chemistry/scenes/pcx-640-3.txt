@@ -1,0 +1,35 @@
+蓝面变多，斜率为什么上升？
+增加产物占比
+沿用下文298开尔文、K为3的稀溶液近似作图。琥珀点右移，aₚ/aₐ增大，RT乘上的对数也增大，斜率就往上抬。产物占一半时切线向右下倾，占四分之三时活度比为3，切线刚好放平。
+===画面===
+const x=0.25+0.625*t
+const ratio=x/(1-x)
+const s=log(ratio/3)
+const g=x*log(x)+(1-x)*log(1-x)-x*log(3)
+const px=79+560*(x-0.1)
+const py=59-130*g
+const eqx=79+560*0.65
+const eqy=59+130*log(4)
+const dx=38
+const dy=130*s*dx/560
+arrow(70,255,604,255,muted,2)
+arrow(70,255,70,28,muted,2)
+dash(70,eqy,eqx,eqy,muted,1)
+dash(eqx,eqy,eqx,255,muted,1)
+dash(px,py,px,255,gold,1)
+for(let i=0;i<60;i++){
+const u=0.1+0.85*i/60
+const v=0.1+0.85*(i+1)/60
+const gu=u*log(u)+(1-u)*log(1-u)-u*log(3)
+const gv=v*log(v)+(1-v)*log(1-v)-v*log(3)
+line(79+560*(u-0.1),59-130*gu,79+560*(v-0.1),59-130*gv,blue,3)
+}
+ring(eqx,eqy,7,blue,2)
+line(px-dx,py+dy,px+dx,py-dy,s<0?red:aqua,3)
+dash(px,py,px+dx,py,gold,2)
+line(px+dx,py,px+dx,py-dy,s<0?red:aqua,2)
+dot(px,py,5,gold)
+mark(48,40,"G",muted)
+mark(603,274,"x",muted)
+meter("活度比",ratio,2,"",blue)
+meter("反应自由能",8.314*298*s,0,"J/mol",gold)

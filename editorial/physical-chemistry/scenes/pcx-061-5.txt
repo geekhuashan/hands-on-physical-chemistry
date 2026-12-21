@@ -1,0 +1,34 @@
+薄片越窄，功为什么算得越准？
+缩窄体积片
+示意中从右往左压缩，琥珀片的宽度是体积减量 −dV，高度按左端气压 p 估算。把这片从12.5毫升缩到2.0毫升，连片内的压强变化也变小，矩形多算的红角就缩小，贴着曲线的面积才是空气得到的功。
+===画面===
+const v1 = 50
+const p1 = 0.002 * 8.314 * 298 / (v1 / 1000000)
+const h = lerp(0.25,0.04,t)
+const vl = 1-h
+const xl = 98+880*(vl-0.5)
+const top = 236-62*pow(vl,-1.4)
+const estimate = p1*pow(vl,-1.4)*v1*h/1000000
+const work = p1*v1/1000000*(pow(vl,-0.4)-1)/0.4
+dash(98,174,538,174,muted,1)
+dash(538,174,538,236,muted,1)
+box(xl,top,538-xl,236-top,gold,0.25)
+for(let i=0;i<56;i++){
+const v = vl + h*(i+0.5)/56
+const x = 98+880*(v-0.5)
+line(x,top,x,236-62*pow(v,-1.4),red,880*h/56+0.15,0.65)
+}
+frame(xl,top,538-xl,236-top,gold,2)
+for(let i=0;i<64;i++){
+const a = 0.5+i/128
+const b = a+1/128
+line(98+880*(a-0.5),236-62*pow(a,-1.4),98+880*(b-0.5),236-62*pow(b,-1.4),blue,3)
+}
+arrow(98,236,583,236,muted,2)
+arrow(98,236,98,46,muted,2)
+arrow(538,255,xl,255,gold,2)
+mark(78,44,"p",muted)
+mark(602,236,"V",muted)
+mark(0.5*(xl+538),279,"−dV",gold)
+meter("薄片体积",v1*h,1,"mL",gold)
+meter("矩形多算",estimate-work,3,"J",red)

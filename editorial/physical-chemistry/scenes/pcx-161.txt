@@ -1,0 +1,77 @@
+同温的水遇到干湿空气会怎样？
+湿度50%
+湿度110%
+看水面|杯与空气已同温，拖动后看蓝色液面和金色箭头，干空气接走水，过湿空气送回水。|\mathrm dn^\beta=-\mathrm dn^\alpha
+比高低|右侧横轴向右表示蒸发，曲线斜率由湿度决定，金点沿降低自由能的方向移动。|\Delta\mu=RT\ln(p_w/p_w^*)
+算代价|将斜率乘上横向转移量，得到金点的自由能变化，蒸发或凝结都沿曲线向下走。|\Delta G=\Delta\mu\,\Delta n
+假设同温298.15 K、恒压且湿度由大空气空间维持，平坦纯水在湿度50%时差值约为−1.72 kJ/mol，液面变化示意放大。
+同温水杯
+转移与自由能
+推进分子转移
+===画面===
+const u=ease(t,0,0.9), s=k===0?1:-1, h=k===0?0.5:1.1;
+const dm=8.314*298.15*log(h), n=s*u, dg=dm*n;
+const level=211+s*18*u, px=480+108*n, py=91-dg*0.075;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(53,82,208,179,faint,0.18,14);
+box(61,level,192,254-level,blue,0.52,4);
+oval(157,level,96,7,aqua,0.55);
+line(53,83,53,246,ink,4);
+line(261,83,261,246,ink,4);
+arc(68,246,15,pi/2,pi,ink,4);
+arc(246,246,15,0,pi/2,ink,4);
+line(68,261,246,261,ink,4);
+oval(157,83,104,12,muted,0.18);
+for(let j=0;j<24;j++){
+const a=pi+(2*pi-(pi))*j/24,b=pi+(2*pi-(pi))*(j+1)/24;
+line(157+104*cos(a),83+12*sin(a),157+104*cos(b),83+12*sin(b),muted,2,1);
+}
+line(264,110,275,110,muted,2);
+line(264,145,275,145,muted,2);
+line(264,180,275,180,muted,2);
+line(264,215,275,215,muted,2);
+dash(63,211,251,211,ink,1,0.45);
+line(72,46,240,46,muted,5);
+line(72,51,240,51,ink,2);
+box(133,32,48,11,muted,0.8,5);
+for(let i=0;i<8;i++){
+const ax=82+i*22, ay=115+19*sin(i*2.4);
+dot(ax,ay,3,blue,0.65);
+}
+for(let i=0;i<6;i++){
+const ax=86+i*28, ay=239+5*sin(i*2);
+dot(ax,ay,3,aqua,0.75);
+}
+const phase=6*u-floor(6*u), upY=lerp(level-8,135,phase), downY=lerp(135,level-4,phase);
+dash(112,132,112,207,aqua,1,0.35);
+dash(204,132,204,207,aqua,1,0.35);
+arrow(112,196,112,147,k===0?gold:aqua,k===0?4:2,0.9);
+arrow(204,147,204,196,k===1?gold:aqua,k===1?4:2,0.9);
+dot(112,upY,k===0?6:4,k===0?gold:aqua);
+dot(204,downY,k===1?6:4,k===1?gold:aqua);
+ring(157,level,9,gold,2,0.8);
+for(let i=0;i<5;i++){
+const gy=54+i*45;
+line(371,gy,605,gy,faint,1,0.5);
+}
+arrow(370,91,606,91,muted,2);
+arrow(480,263,480,35,muted,2);
+mark(605,113,"n",ink);
+mark(459,40,"G",ink);
+const slope=dm*0.001;
+for(let i=0;i<60;i++){
+const a=-1+2*i/60, b=-1+2*(i+1)/60;
+const ya=91-slope*a*75, yb=91-slope*b*75;
+if(ya>=40&&ya<=258&&yb>=40&&yb<=258){
+line(480+108*a,ya,480+108*b,yb,blue,2,0.7);
+}
+const c=s*u*i/60, d=s*u*(i+1)/60;
+line(480+108*c,91-slope*c*75,480+108*d,91-slope*d*75,gold,4);
+}
+dash(px,91,px,py,aqua,2,0.8);
+dash(480,py,px,py,aqua,1,0.65);
+ring(480,91,5,ink,2);
+dot(px,py,6,gold);
+meter("气相增量",n,2,"mmol",aqua);
+meter("自由能变",dg,0,"mJ",gold);

@@ -1,0 +1,40 @@
+算油里占几成，为何乘体积？
+降低水相pH
+每格代表二十毫升，上面一格是油，下面四格是水。各格的总酸量用圆点表示，半透明点按不透明度折算。油层蓝点的折算数除以两层的折算总数，就是油中份额Fₒ。
+===画面===
+const pH = 5.8 - 2 * t
+const Vo = 20
+const Vw = 80
+const D = 8 / (1 + pow(10, pH - 4.8))
+const Fo = D * Vo / (D * Vo + Vw)
+const oil = 50 * Fo
+const water = 50 * (1 - Fo) / 4
+box(94,33,452,46,gold,0.18,8)
+box(94,79,452,184,aqua,0.12,8)
+frame(94,33,452,230,ink,2,0.85,10)
+line(95,79,545,79,ink,2)
+mark(60,55,"Vₒ",gold)
+mark(60,172,"Vw",aqua)
+line(560,80,560,262,muted,2)
+line(551,80,560,80,muted,2)
+line(551,262,560,262,muted,2)
+for(let j=0;j<4;j++){
+const top = 79 + 46 * j
+if(j>0){
+dash(96,top,544,top,muted,1,0.55)
+}
+for(let i=0;i<20;i++){
+const slot = 7 * i - 20 * floor(7 * i / 20)
+const x = 108 + 22 * i + 5 * (j - 2 * floor(j / 2))
+const y = top + 15 + 14 * (slot - 2 * floor(slot / 2))
+dot(x,y,4,aqua,clip(water-slot))
+}
+}
+for(let i=0;i<40;i++){
+const col = floor(i / 2)
+const row = i - 2 * col
+const slot = 17 * i - 40 * floor(17 * i / 40)
+dot(108+22*col+8*row,48+15*row,4,blue,clip(oil-slot))
+}
+meter("水相酸度",pH,1,"pH",gold)
+meter("油中份额",100*Fo,1,"%",blue)

@@ -1,0 +1,33 @@
+箱背为什么放出更多热？
+增加冷端吸热
+示意中，每个循环输入的电功W固定为120焦。左边蓝带Qc从120焦加宽到240焦，下方金带W宽度不变。两带在箱背并到一起，放热Qh便从240焦增到360焦。
+===画面===
+const qc=120+120*t
+const work=120
+const qh=qc+work
+const cold=qc/4
+const electric=work/4
+const hot=qh/4
+const mid=112
+frame(252,42,134,205,muted,2,0.65,10)
+line(267,54,267,229,faint,2)
+line(372,54,372,229,faint,2)
+box(73,mid-cold,179,cold,blue,0.23)
+box(252,mid-cold,134,cold,blue,0.23)
+box(386,mid-cold,181,hot,blue,0.11)
+box(386,mid-cold,181,cold,blue,0.17)
+box(305,mid,262,electric,gold,0.32)
+box(305,142,30,84,gold,0.32)
+dash(386,mid,567,mid,muted,1,0.7)
+arrow(91,mid-cold/2,239,mid-cold/2,blue,3)
+arrow(265,mid-cold/2,369,mid-cold/2,blue,3)
+arrow(320,215,320,151,gold,3)
+arrow(335,127,369,127,gold,3)
+arrow(398,mid-cold/2,554,mid-cold/2,blue,3)
+arrow(398,127,554,127,gold,3)
+frame(386,mid-cold,181,hot,ink,1,0.55)
+mark(146,159,"Qc",blue)
+mark(320,267,"W",gold)
+mark(506,174,"Qh",ink)
+meter("冷端吸热",qc,0,"J",blue)
+meter("热端放热",qh,0,"J",gold)

@@ -1,0 +1,33 @@
+两段坡怎么加成总落差？
+降低B的势
+用原设定作示意。蓝坡是第一步，紫坡是第二步，青色接点随B的化学势降低而下移。接点每降1千焦每摩尔，蓝段和紫段的有符号高度就一减一加，起终点的总落差仍是减4千焦每摩尔。
+===画面===
+const drop=4*t
+const g1=5-drop
+const g2=-9+drop
+const gnet=g1+g2
+const start=151
+const middle=start-17*g1
+const end=start-17*gnet
+line(57,start,121,start,blue,5)
+line(121,start,303,middle,blue,5)
+line(303,middle,467,end,violet,5)
+line(467,end,527,end,violet,5)
+line(121,start+11,303,middle+11,blue,2,0.35)
+line(303,middle+11,467,end+11,violet,2,0.35)
+line(121,start+11,121,244,muted,2,0.45)
+line(303,middle+11,303,244,muted,2,0.45)
+line(467,end+11,467,244,muted,2,0.45)
+line(102,244,487,244,muted,2,0.45)
+dash(126,start,582,start,muted,1)
+dash(527,end,582,end,muted,1)
+arrow(582,start,582,end,red,3)
+dot(121,start,5,blue)
+dot(303,middle,8,aqua)
+dot(467,end,5,violet)
+mark(303,middle-24,"B",ink)
+mark(188,(start+middle)/2-24,"ΔG₁",blue)
+mark(422,(end+middle)/2-24,"ΔG₂",violet)
+mark(548,185,"net",red)
+meter("第一步",g1,1,"kJ/mol",blue)
+meter("第二步",g2,1,"kJ/mol",violet)

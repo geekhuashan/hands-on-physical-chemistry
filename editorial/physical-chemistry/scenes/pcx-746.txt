@@ -1,0 +1,77 @@
+停搅后，杯中团簇多久减半？
+每毫升十亿粒
+每毫升二十亿粒
+碰上就黏|看杯中两个亮点怎样靠到边缘相接，球心相距两倍半径时，这一对就黏成一团。|\beta=4\pi(2D)(2a)
+两团并一|杯里的亮点两两合并，每次少数一团，算相遇次数时，同一对从两边各数了一次。|\frac{dn}{dt}=-\frac{\beta n^2}{2}
+读出减半|沿右图金点往右走，曲线随团簇变稀逐渐放平，与半高虚线相交的时刻就是减半时间。|t_{1/2}=\frac{2}{\beta n_0}
+杯中颗粒和间距均为放大示意，假设停搅后只靠布朗运动相遇且碰上就黏，相遇核恒定时每毫升十亿粒约一百八十秒减半。
+停搅后的杯子
+剩余比例
+等待絮团合并
+===画面===
+const diffusivity=2.2e-12, radius=1e-7, beta=16*pi*diffusivity*radius, initial=1e15*(1+k);
+const elapsed=2/(beta*1e15)*ease(t,0,0.93), scaled=beta*1e15*elapsed/2, fraction=1/(1+(1+k)*scaled);
+const groups=4*(1+k), lost=4*groups*(1-fraction), plotX=382, plotW=218, plotY=65, plotH=182;
+const px=plotX+plotW*scaled, py=plotY+plotH*(1-fraction), halfX=plotX+plotW/(1+k), halfY=plotY+plotH/2;
+box(0,0,640,300,faint);
+line(321,30,321,270,faint,1,0.55);
+box(46,48,222,214,blue,0.08,23);
+box(51,73,212,186,blue,0.19,17);
+oval(157,73,106,13,blue,0.22);
+arc(157,73,104,0,0,blue,1,0);
+for(let i=0;i<32;i++){
+const x1=157+106*cos(pi*i/32), y1=73+13*sin(pi*i/32), x2=157+106*cos(pi*(i+1)/32), y2=73+13*sin(pi*(i+1)/32);
+line(x1,y1,x2,y2,aqua,1.3,0.31);
+}
+frame(46,48,222,214,muted,2,23);
+oval(157,49,111,13,ink,0.08);
+for(let i=0;i<48;i++){
+const a1=2*pi*i/48, a2=2*pi*(i+1)/48;
+line(157+111*cos(a1),49+13*sin(a1),157+111*cos(a2),49+13*sin(a2),muted,1.8,0.88);
+}
+line(59,94,59,233,ink,2,0.18);
+for(let i=0;i<8;i++){
+const tickY=92+21*i;
+line(248-6*(i%2),tickY,255,tickY,muted,1,0.55);
+}
+for(let i=0;i<8;i++){
+if(i<groups){
+const col=i%2, row=floor(i/2), cx=101+109*col+3*sin(7*scaled+i), cy=(k===0?115+103*row:100+44*row)+3*sin(9*scaled+2*i);
+const pairA=clip(lost-2*i), pairB=clip(lost-2*i-1), join=clip(lost-2*groups-i);
+const wideA=lerp(15,3.5,ease(pairA,0,1)), wideB=lerp(15,3.5,ease(pairB,0,1)), gap=lerp(11,3.5,ease(join,0,1));
+const focus=max(sin(pi*pairA),sin(pi*pairB),sin(pi*join));
+ring(cx,cy,24,gold,1,0.48*focus);
+oval(cx,cy-gap,9,5,aqua,0.25*pairA);
+oval(cx,cy+gap,9,5,aqua,0.25*pairB);
+oval(cx,cy,10,9,aqua,0.39*join);
+dot(cx-wideA,cy-gap,3.5,aqua);
+dot(cx+wideA,cy-gap,3.5,blue);
+dot(cx-wideB,cy+gap,3.5,blue);
+dot(cx+wideB,cy+gap,3.5,aqua);
+}
+}
+for(let i=0;i<5;i++){
+const gridY=plotY+i*plotH/4, gridX=plotX+i*plotW/4;
+line(plotX,gridY,plotX+plotW,gridY,faint,1,0.58);
+line(gridX,plotY,gridX,plotY+plotH,faint,1,0.58);
+}
+arrow(plotX,plotY+plotH,609,plotY+plotH,muted,1.6);
+arrow(plotX,plotY+plotH,plotX,46,muted,1.6);
+mark(366,50,"f",ink);
+mark(610,267,"t",ink);
+dash(plotX,halfY,halfX,halfY,aqua,1.2,0.62);
+dash(halfX,halfY,halfX,plotY+plotH,aqua,1.2,0.62);
+for(let i=0;i<64;i++){
+const s1=i/64, s2=(i+1)/64, end=min(s2,scaled);
+const y1=plotY+plotH*(1-1/(1+(1+k)*s1)), y2=plotY+plotH*(1-1/(1+(1+k)*s2));
+line(plotX+plotW*s1,y1,plotX+plotW*s2,y2,blue,2,0.41);
+if(s1<scaled){
+line(plotX+plotW*s1,y1,plotX+plotW*end,plotY+plotH*(1-1/(1+(1+k)*end)),aqua,3);
+}
+}
+ring(halfX,halfY,5,aqua,1.5,0.85);
+dash(px,py,px,plotY+plotH,gold,1.2,0.65);
+dot(px,py,9,gold,0.22);
+dot(px,py,4.7,gold);
+meter("团簇浓度",initial*fraction/1e14,1,"亿/mL",blue);
+meter("停搅时间",elapsed,1,"s",gold);

@@ -1,0 +1,33 @@
+酸强一格，能量少多少？
+调低酸度值
+把金色托板的高度当作标准解离自由能的示意。左尺的pKₐ每降一格，Kₐ就乘十，右尺便降一整格。式中的RT ln(10)给出右尺的格距，在298开尔文约是5.71千焦每摩尔。
+===画面===
+const p = 5-2*t
+const step = 8.314*298*log(10)/1000
+const energy = step*p
+const y = 241-35*p
+box(190,45,260,196,faint,0.32,10)
+line(190,45,190,241,muted,3)
+line(450,45,450,241,muted,3)
+line(190,241,450,241,ink,3)
+line(320,46,320,241,muted,2,0.45)
+for(let i=0;i<6;i++){
+const yy = 241-35*i
+line(136,yy,156,yy,blue,2)
+line(484,yy,504,yy,aqua,2)
+dash(191,yy,449,yy,faint,1)
+}
+line(146,66,146,241,blue,2)
+line(494,66,494,241,aqua,2)
+dash(157,y,483,y,muted,1)
+box(211,y,218,12,gold,1,3)
+frame(211,y,218,12,ink,1,0.65,3)
+dot(146,y,5,blue)
+dot(494,y,5,aqua)
+arrow(525,241,525,y,aqua,2)
+mark(145,37,"pKₐ",blue)
+mark(495,37,"ΔG°",aqua)
+mark(145,263,"0",muted)
+mark(495,263,"0",muted)
+meter("酸度值",p,1,"",blue)
+meter("解离自由能",energy,2,"kJ/mol",aqua)

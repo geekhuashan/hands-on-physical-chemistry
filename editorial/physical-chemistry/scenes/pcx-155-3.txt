@@ -1,0 +1,30 @@
+加料减半，哪一项缩得更快？
+缩短加料边长
+蓝带长度和红方片边长都随乙醇加料量缩短。加料减半时，一次项从0.540降到0.270毫升，红方片恰好占虚线划出的一格，平方项只剩四分之一，两项之和略少于原来的一半。
+===画面===
+const dn=0.010-0.005*t
+const f=dn/0.010
+const s=180*f
+const linear=54*dn
+const quadratic=10*dn*dn
+frame(275,45,180,180,muted,2)
+box(275,225-s,s,s,red,0.24)
+line(275,225-s,275+s,225-s,red,3)
+line(275+s,225-s,275+s,225,red,3)
+dash(365,45,365,225,muted,1)
+dash(275,135,455,135,muted,1)
+line(275,225,455,225,muted,2)
+line(275,225,275+s,225,blue,9)
+dash(275+s,233,275+s,255,muted,1)
+line(275,252,275+s,252,blue,2)
+line(275,246,275,258,blue,2)
+line(275+s,246,275+s,258,blue,2)
+line(249,225-s,249,225,red,2)
+line(243,225-s,255,225-s,red,2)
+line(243,225,255,225,red,2)
+mark(211,225-s/2,"ΔnB",red)
+mark(275+s/2,276,"ΔnB",blue)
+mark(326+s,191-s/2,"²",red)
+line(309+s,198-s/2,279+s,211-s/2,red,1)
+meter("一次项",linear,3,"mL",blue)
+meter("平方项",quadratic,5,"mL",red)

@@ -1,0 +1,84 @@
+五十二张牌的顺序能多到哪去？
+全副52张
+半副26张
+逐格选牌|看金色牌从牌堆移向空位，青色牌依次落定，每填一格，可选张数便少一张。|N!=N(N-1)\cdots1
+连乘变面积|右侧每块矩形宽一，高为对应整数的自然对数，青色面积随落牌累加成对数和。|\ln(N!)=\sum_{j=1}^{N}\ln j
+曲线补差|蓝线下的面积随金点向右累积，末端比较对数和与积分的读数，差值表示积分少算的量。|N!\approx\sqrt{2\pi N}(N/e)^N
+假设每张牌都可区分，图中面积无量纲，五十二张时对数和约156.361，积分约154.465，牌面符号仅作身份示意。
+逐格落牌
+对数与面积
+逐张填入空位
+===画面===
+const N=k===0?52:26,u=ease(t,0,0.9),q=1+(N-1)*u,n=floor(q),v=q-n;
+const L=n===1?0:(n+0.5)*log(n)-n+0.5*log(2*pi)+1/(12*n)-1/(360*pow(n,3))+1/(1260*pow(n,5))-1/(1680*pow(n,7));
+const A=q*log(q)-q+1,sx=242/(N-1),sy=190/log(N),px=362+(q-1)*sx,py=258-log(q)*sy;
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+frame(28,94,258,178,faint,1,1,10);
+for(let i=0;i<4;i++){
+line(33,101+i*42,281,101+i*42,faint,1,0.45);
+}
+for(let i=0;i<5;i++){
+box(42+i*2,30+i*2,36,48,muted,0.8,4);
+}
+box(52,40,36,48,ink,1,4);
+frame(52,40,36,48,blue,2,1,4);
+dot(70,64,5,red);
+line(99,63,269,63,faint,2);
+arrow(102,63,143,63,muted,2);
+for(let i=0;i<52;i++){
+if(i<N){
+const cx=35+(i%13)*19,cy=108+floor(i/13)*42;
+frame(cx,cy,16,33,faint,1,0.9,2);
+if(i<n){
+box(cx,cy,16,33,ink,1,2);
+frame(cx,cy,16,33,i===n-1?gold:aqua,1.5);
+for(let j=0;j<6;j++){
+const bit=floor((i+1)/pow(2,j))%2;
+if(bit===1){
+dot(cx+5+(j%2)*6,cy+8+floor(j/2)*8,1.5,i%2===0?red:blue);
+}
+}
+}
+}
+}
+if(n<N){
+const tx=35+(n%13)*19,ty=108+floor(n/13)*42,w=ease(v,0,0.85),mx=lerp(52,tx,w),my=lerp(40,ty,w);
+dash(70,88,tx+8,ty+16,gold,1,0.35);
+box(mx,my,16,33,ink,1,2);
+frame(mx,my,16,33,gold,2);
+dot(mx+8,my+16,3,n%2===0?red:blue);
+}
+for(let i=0;i<4;i++){
+const gy=258-i*60;
+line(362,gy,604,gy,faint,1,0.6);
+}
+for(let i=0;i<51;i++){
+if(i<N-1){
+const j=i+2,xx=362+i*sx,hh=log(j)*sy;
+frame(xx,258-hh,sx,hh,faint,0.6,0.6);
+if(j<=n){
+box(xx,258-hh,sx,hh,aqua,0.26);
+line(xx,258-hh,xx+sx,258-hh,aqua,1,0.85);
+}
+}
+}
+for(let i=0;i<80;i++){
+const xa=1+(N-1)*i/80,xb=1+(N-1)*(i+1)/80,ya=258-log(xa)*sy,yb=258-log(xb)*sy;
+if(xa<q){
+const xe=min(xb,q),ye=258-log(xe)*sy;
+box(362+(xa-1)*sx,ye,max(0.01,(xe-xa)*sx),258-ye,blue,0.18);
+}
+line(362+(xa-1)*sx,ya,362+(xb-1)*sx,yb,blue,2);
+}
+arrow(362,258,610,258,muted,2);
+arrow(362,258,362,43,muted,2);
+mark(606,277,"x",ink);
+mark(362,29,"ln",ink);
+dash(px,py,px,258,gold,1.5,0.9);
+dash(362,py,px,py,gold,1,0.5);
+line(px,py,px+min(sx,604-px),py,gold,4);
+dot(px,py,5,gold);
+ring(px,py,9,gold,1,0.45);
+meter("对数和",L,3,"",aqua);
+meter("积分",A,3,"",blue);

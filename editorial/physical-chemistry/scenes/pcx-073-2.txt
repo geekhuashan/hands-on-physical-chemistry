@@ -1,0 +1,29 @@
+耗掉铁，进度为何是正的？
+累加进度
+中线是净变化为零的位置，铁和氧气的箭头向左，产物向右。示意中，ξ从0.25走到0.50摩尔，铁的箭头伸到原来的两倍长，Δn从−0.50变成−1.00摩尔。把这个负变化除以铁的ν，也就是−2，就读回正的ξ。
+===画面===
+const extent=0.25+0.25*t
+const scale=194
+dash(320,44,320,260,muted,2,0.72)
+mark(320,27,"0",muted)
+line(113,79,527,79,faint,2)
+line(113,151,527,151,faint,2)
+line(113,223,527,223,faint,2)
+mark(75,79,"Fe",ink)
+mark(75,151,"O₂",ink)
+mark(566,223,"产物",ink)
+for(let i=0;i<10;i++){
+const left=320-19.4*(i+1)
+const right=320+19.4*i
+box(left+2,58,15.4,12,red,0.16+0.62*clip(20*extent-i),2)
+box(left+2,130,15.4,12,blue,0.16+0.62*clip(15*extent-i),2)
+box(right+2,202,15.4,12,gold,0.16+0.62*clip(10*extent-i),2)
+}
+arrow(320,79,320-2*scale*extent,79,red,3)
+arrow(320,151,320-1.5*scale*extent,151,blue,3)
+arrow(320,223,320+scale*extent,223,gold,3)
+mark(378,79,"−2",red)
+mark(390,151,"−1.5",blue)
+mark(271,223,"+1",gold)
+meter("反应进度",extent,2,"mol",blue)
+meter("铁净变化",-2*extent,2,"mol",blue)

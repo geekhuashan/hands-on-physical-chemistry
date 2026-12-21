@@ -1,0 +1,33 @@
+拆的多，还是补的多？
+推进剪切时间
+把灰线间的红色酱层看成示意剖面，金箭头表示邻层速度不同。沿用后文参数，λ从0.80降向0.20，青色补网速率随空缺增加，红色拆网速率随已有结构减少，两者相减就是dλ/dt。
+===画面===
+const s=8*t;
+const L=0.2+0.6*exp(-0.5*s);
+const b=0.10*(1-L);
+const d=0.40*L;
+box(65,65,510,170,red,0.08,12)
+for(let i=0;i<5;i++){
+const y=85+32*i;
+const v=16+11*i;
+line(80,y,560,y,muted,1,0.35)
+arrow(100,y,100+v,y,gold,3)
+for(let j=0;j<7;j++){
+const x=225+44*j+v*t;
+oval(x,y,9,4,red,0.65)
+}
+}
+for(let i=0;i<4;i++){
+for(let j=0;j<6;j++){
+const x=237+44*j;
+const y=85+32*i;
+line(x,y,x+11,y+32,aqua,3,L)
+}
+}
+arrow(185,260,185+700*b,260,aqua,5)
+arrow(455,260,455-700*d,260,red,5)
+mark(130,260,"+",aqua)
+mark(505,260,"−",red)
+mark(320,39,"λ",ink)
+meter("重建速率",b,3,"s⁻¹",aqua)
+meter("拆散速率",d,3,"s⁻¹",red)

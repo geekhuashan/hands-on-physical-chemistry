@@ -1,0 +1,34 @@
+加量翻倍，哪儿翻倍？
+把盐水加倍
+从蓝色 P 端量到金点是 PZ，从金点量到紫色 Q 端是 ZQ。加五十克时，蓝段是紫段的一半。加到一百克，两段等长。两段共用同一把尺，相除时全长约掉，剩下的比跟盐水质量与糖水质量之比一样。
+===画面===
+const added = 50 + 50 * t
+const fraction = added / (100 + added)
+const left = 75
+const right = 565
+const split = lerp(left,right,fraction)
+box(left-15,119,right-left+30,44,ink,0.06,8)
+frame(left-15,119,right-left+30,44,muted,1,0.62,8)
+for(let i=0;i<21;i++){
+const x = lerp(left,right,i/20)
+const length = i%5==0 ? 12 : 6
+line(x,160,x,160-length,muted,1)
+}
+line(left,138,split,138,blue,5)
+line(split,138,right,138,violet,5)
+dot(left,138,5,blue)
+dot(right,138,5,violet)
+dot(split,138,8,gold)
+mark(left,88,"P",blue)
+mark(right,88,"Q",violet)
+mark(split,88,"Z",ink)
+dash(split,151,split,228,gold,1)
+line(left,218,split,218,blue,2)
+line(split,218,right,218,violet,2)
+line(left,209,left,227,blue,2)
+line(split,209,split,227,gold,2)
+line(right,209,right,227,violet,2)
+mark((left+split)/2,247,"PZ",blue)
+mark((split+right)/2,247,"ZQ",violet)
+meter("盐水质量",added,0,"g",violet)
+meter("两段长度比",added/100,2,"无量纲",blue)

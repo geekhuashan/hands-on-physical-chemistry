@@ -1,0 +1,32 @@
+总读数里哪块算空白？
+增加样品贡献
+这里用色块面积示意同单位的三项读数。蓝格合起来是空白κᵦ，右边金色一片是样品κₛ。金片从0.10长到0.20时，蓝格原样保留，外框圈住的总值κₘ就从0.70增到0.80。
+===画面===
+const blank=0.60
+const sample=0.10+0.10*t
+const total=blank+sample
+const x=104
+const y=98
+const h=120
+const scale=540
+const cut=x+scale*blank
+const end=x+scale*total
+for(let i=0;i<12;i++){
+const col=i-6*floor(i/6)
+const row=floor(i/6)
+box(x+54*col,y+60*row,54,60,blue,0.18)
+frame(x+54*col,y+60*row,54,60,blue,1,0.48)
+}
+box(cut,y,end-cut,h,gold,0.45)
+line(cut,y,cut,y+h,blue,2)
+frame(x,y,end-x,h,ink,2)
+line(x,73,x,81,muted,2)
+line(end,73,end,81,muted,2)
+line(x,73,end,73,muted,2)
+mark((x+end)/2,49,"κₘ",ink)
+line(x,237,cut,237,blue,2)
+line(cut,237,end,237,gold,2)
+mark((x+cut)/2,261,"κᵦ",blue)
+mark((cut+end)/2,261,"κₛ",ink)
+meter("样品净值",sample,2,"µS/cm",gold)
+meter("总读数",total,2,"µS/cm",blue)

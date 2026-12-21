@@ -1,0 +1,31 @@
+浓度减半，速率也减半吗？
+把浓度降到一半
+蓝边的长度和紫方块的边长都跟着c缩短。浓度从0.010降到0.005摩尔每升，蓝边剩一半，对应一级的c。紫方块横竖都收成一半，面积就只剩四分之一，对应二级把c乘两遍。
+===画面===
+const c0=0.010
+const c=c0*(1-0.5*t)
+const f=c/c0
+const s=188*f
+const x=260
+const y=55
+box(x,y,188,188,violet,0.05)
+box(x,y,s,s,violet,0.34)
+for(let i=0;i<9;i++){
+const p=18.8*(i+1)
+line(x+p,y,x+p,y+188,violet,1,0.19)
+line(x,y+p,x+188,y+p,violet,1,0.19)
+}
+frame(x,y,188,188,violet,1,0.46)
+frame(x,y,s,s,violet,2)
+line(x,46,x+188,46,blue,4,0.16)
+line(x,46,x+s,46,blue,5)
+line(x,40,x,52,blue,2)
+line(x+s,40,x+s,52,blue,2)
+line(x-11,y,x-11,y+s,violet,3)
+line(x-16,y,x-6,y,violet,2)
+line(x-16,y+s,x-6,y+s,violet,2)
+mark(x+s/2,26,"c",blue)
+mark(x-30,y+s/2,"c",violet)
+mark(x+s/2,y+s/2,"c²",ink)
+meter("一级剩余",100*(0.10*c)/(0.10*c0),1,"%",blue)
+meter("二级剩余",100*(0.20*c*c)/(0.20*c0*c0),1,"%",violet)

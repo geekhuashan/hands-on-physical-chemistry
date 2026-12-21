@@ -1,0 +1,81 @@
+大线团多进些孔会晚到几秒？
+大线团原态
+大线团收缩
+同柱进样|两团从柱顶一起下行，珠间蓝色通道直通出口，两团共享同一份珠间液。|V_0=10\,\mathrm{mL}
+孔液存量|看琥珀和青绿孔点各亮几处，珠间浓度相同时，亮点越多，平衡时孔液容纳的线团就越多。|n=c(V_0+K_dV_i)
+量杯计时|斜线上的白点随收液上移，碰到彩色交点时，对应线团的峰中心抵达出口。|V_e=Qt_R=V_0+K_dV_i
+假设稀溶液无吸附且孔液交换充分，孔点示意可进入比例，原态大线团到十四毫升时洗脱，对应二十八秒。
+凝胶柱与量杯
+收液量与时间
+推进收液
+===画面===
+const u=ease(t,0,0.96), seconds=52*u, collected=0.5*seconds, kd=k===0?0.2:0.4;
+const largeV=10+20*kd, smallV=10+20*0.7, largeTime=largeV/0.5, smallTime=smallV/0.5;
+const largeY=40+178*clip(seconds/largeTime), smallY=40+178*clip(seconds/smallTime);
+const coilR=k===0?9:6, liquidHeight=34*collected/26;
+const axisX=381, axisY=249, xScale=4.15, yScale=6.9;
+const nowX=axisX+xScale*seconds, nowY=axisY-yScale*collected;
+const largeX=axisX+xScale*largeTime, smallX=axisX+xScale*smallTime;
+const largeLevel=axisY-yScale*largeV, smallLevel=axisY-yScale*smallV;
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1,0.55);
+box(54,37,206,168,blue,0.095,16);
+box(133,38,48,166,blue,0.15,15);
+line(148,22,148,37,muted,2);
+line(166,22,166,37,muted,2);
+frame(54,37,206,168,muted,2,16);
+for(let i=0;i<10;i++){
+const row=floor(i/2), side=i-2*row, bx=side===0?101:213, by=57+32*row;
+const largeOpen=row<(k===0?1:2), smallOpen=i<7;
+oval(bx,by,35,14,blue,0.23);
+arc(bx,by,12,0.18,2.96,muted,1,0.8);
+arc(bx,by,12,3.32,6.11,muted,1,0.8);
+line(bx-33,by,bx+33,by,blue,2,0.5);
+dot(bx-8,by,3,gold,largeOpen?1:0.13);
+dot(bx+8,by,3,aqua,smallOpen?1:0.13);
+}
+arrow(157,88,157,112,blue,2,0.6);
+arrow(157,151,157,175,blue,2,0.6);
+box(146,204,22,14,blue,0.16,3);
+line(146,205,146,218,muted,2);
+line(168,205,168,218,muted,2);
+line(157,220,157,234,blue,2,0.45);
+dot(157,221+10*(seconds*0.6-floor(seconds*0.6)),2.6,blue,0.85);
+box(107,276-liquidHeight,100,liquidHeight,blue,0.27,3);
+line(104,237,104,277,muted,2);
+line(210,237,210,277,muted,2);
+line(104,277,210,277,muted,2);
+for(let i=0;i<4;i++){
+line(193,244+8*i,209,244+8*i,muted,1,0.65);
+}
+ring(143,40,coilR,gold,1,0.35);
+ring(171,40,4,aqua,1,0.35);
+const lg=ease(seconds,largeTime,largeTime+3), sm=ease(seconds,smallTime,smallTime+3);
+const gx=143+14*clip(seconds/largeTime)-23*lg, gy=largeY+45*lg, sx=171-14*clip(seconds/smallTime)+23*sm, sy=smallY+47*sm;
+oval(gx,gy,coilR+2,coilR+1,gold,0.23);
+arc(gx,gy,coilR,0.4,5.8,gold,2);
+arc(gx+1,gy,coilR*0.5,1.2,6.6,gold,1.5);
+dot(sx,sy,4,aqua);
+arc(sx,sy,6,0.6,5.7,aqua,1.3);
+for(let i=0;i<5;i++){
+line(axisX,axisY-34.5*(i+1),599,axisY-34.5*(i+1),faint,1,0.55);
+line(axisX+41.5*(i+1),76,axisX+41.5*(i+1),axisY,faint,1,0.42);
+}
+arrow(axisX,axisY,607,axisY,muted,1.5);
+arrow(axisX,axisY,axisX,59,muted,1.5);
+mark(607,269,"t",ink);
+mark(360,59,"V",ink);
+dash(axisX,axisY-10*yScale,599,axisY-10*yScale,blue,1.5,0.75);
+line(axisX,axisY,axisX+52*xScale,axisY-26*yScale,muted,2,0.6);
+dash(axisX,largeLevel,largeX,largeLevel,gold,1,0.62);
+dash(largeX,largeLevel,largeX,axisY,gold,1.5,0.7);
+dash(axisX,smallLevel,smallX,smallLevel,aqua,1,0.62);
+dash(smallX,smallLevel,smallX,axisY,aqua,1.5,0.7);
+line(axisX,axisY,nowX,nowY,blue,3);
+ring(largeX,largeLevel,5,gold,2);
+ring(smallX,smallLevel,5,aqua,2);
+dot(largeX,largeLevel,2.8,gold,seconds>=largeTime?1:0.22);
+dot(smallX,smallLevel,2.8,aqua,seconds>=smallTime?1:0.22);
+dot(nowX,nowY,3.5,ink);
+meter("流经时间",seconds,1,"s",blue);
+meter("已收液量",collected,1,"mL",blue);

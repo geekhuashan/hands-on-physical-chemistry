@@ -1,0 +1,46 @@
+为什么可以取两端的平均？
+移平斜顶
+虚线标出原来的斜顶和两端的平均高度。把平均线右上方的琥珀色三角形逐层移到左侧缺口，面积保持不变。填平后，矩形的高为315开尔文，宽为20焦耳每开尔文，相乘得6300焦耳。
+===画面===
+const left=106
+const right=534
+const mid=320
+const half=214
+const base=245
+const scale=0.62
+const y1=base-300*scale
+const y2=base-330*scale
+const mean=base-315*scale
+const h=15*scale
+for(let i=0;i<90;i++){
+const f=(i+0.5)/90
+const x=left+428*f
+const y=max(mean,base-(300+30*f)*scale)
+line(x,y,x,base,aqua,4.8,0.33)
+}
+for(let i=0;i<30;i++){
+const f=(i+0.5)/30
+if(t<1){
+const u=f*(1-t)
+const y=mean-h*u
+line(mid+half*u,y,right,y,gold,h*(1-t)/30,0.86)
+}
+if(t>0){
+const u=1-t+f*t
+const y=mean+h*u
+line(left,y,mid-half*u,y,gold,h*t/30,0.86)
+}
+}
+dash(left,mean,right,mean,muted,1)
+dash(left,y1,right,y2,blue,1)
+line(left,mean+h*(1-t),left,base,ink,2)
+line(right,mean-h*(1-t),right,base,ink,2)
+line(91,base,91,26,muted,2)
+line(91,base,566,base,muted,2)
+mark(65,36,"T",ink)
+mark(589,245,"S",ink)
+mark(mid,27,"T̄",ink)
+mark(left,272,"S₁",ink)
+mark(right,272,"S₂",ink)
+meter("已移面积",75*t*t,1,"J",gold)
+meter("总可逆热",6300,0,"J",aqua)

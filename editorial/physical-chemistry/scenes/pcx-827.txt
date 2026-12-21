@@ -1,0 +1,74 @@
+灰斑框多宽能收进约七成落点？
+σ＝2 nm
+σ＝1 nm
+框住灰斑|每个墨点都来自重新制备后的单次测位，拉开青框，看中央这格怎样收进更多落点。|\Delta P\approx|\psi(x)|^2\Delta x
+定下峰高|沿右侧蓝线看钟形峰，窄峰抬高以保持总面积为一，青框内的细格各贡献一小块面积。|1=A^2\sigma\sqrt{2\pi}
+合计面积|青框继续向两侧等距张开，逐格加总峰下的青色面积，直到两端各离中心一个宽度参数。|P(|x|<\sigma)=\operatorname{erf}(1/\sqrt2)
+点图为重复测位示意，假设位置服从一维高斯，宽度参数取两纳米时，青框从负二到正二纳米圈住约百分之六十八点二七的概率。
+测位点图
+概率密度
+拉宽中央窗口
+===画面===
+const sigma=k===0?2:1, start=0.18, progress=ease(t,0,0.94), fraction=lerp(start,1,progress);
+const half=sigma*fraction, peak=1/(sigma*sqrt(2*pi)), z=fraction/sqrt(2), a=1/(1+0.3275911*z);
+const probability=100*(1-(((((1.061405429*a-1.453152027)*a)+1.421413741)*a-0.284496736)*a+0.254829592)*a*exp(-z*z));
+const paperX=157, paperScale=14, plotX=484, plotScale=15.5, base=242, densityScale=412;
+const paperHalf=paperScale*half, plotHalf=plotScale*half, paperStart=paperScale*sigma*start, plotStart=plotScale*sigma*start;
+const bands=ease(t,0.27,0.49), total=ease(t,0.57,0.83);
+box(0,0,640,300,faint);
+line(321,30,321,270,faint,1,0.42);
+box(24,44,266,207,blue,0.10,10);
+frame(24,44,266,207,muted,2,0.7,10);
+box(33,53,248,187,ink,0.055,6);
+frame(33,53,248,187,ink,1,0.19,6);
+line(44,61,270,61,blue,1,0.45);
+line(44,215,270,215,faint,1,0.45);
+box(paperX-paperHalf,72,2*paperHalf,141,aqua,0.14+0.10*total,2);
+dash(paperX-paperStart,72,paperX-paperStart,213,ink,1,0.36);
+dash(paperX+paperStart,72,paperX+paperStart,213,ink,1,0.36);
+for(let i=0;i<100;i++){
+const uniform=(i+0.5)/100, phase=(i+1)*0.61803398875, row=(i+1)*0.41421356237;
+const sample=sigma*sqrt(-2*log(uniform))*cos(2*pi*phase), px=paperX+paperScale*sample, py=79+126*(row-floor(row));
+const inside=abs(sample)<=half;
+dot(px,py,inside?2.45:1.9,inside?aqua:ink,inside?0.92:0.39);
+}
+frame(paperX-paperHalf,72,2*paperHalf,141,aqua,1.4,0.88,2);
+dot(paperX-paperHalf,72,2.7,gold);
+dot(paperX+paperHalf,72,2.7,gold);
+line(45,229,269,229,muted,1.4);
+for(let i=0;i<17;i++){
+const tick=45+i*14, height=i%2===0?7:4;
+line(tick,229-height,tick,229+height,muted,1,0.8);
+}
+line(paperX-paperHalf,229,paperX+paperHalf,229,gold,2.3);
+mark(267,264,"x",ink);
+for(let i=0;i<4;i++){
+const gy=base-42*(i+1);
+line(360,gy,608,gy,faint,1,0.43);
+}
+line(plotX,base,plotX,45,muted,1,0.55);
+dash(plotX-plotStart,base,plotX-plotStart,base-densityScale*peak*exp(-start*start/2),ink,1,0.36);
+dash(plotX+plotStart,base,plotX+plotStart,base-densityScale*peak*exp(-start*start/2),ink,1,0.36);
+for(let i=0;i<40;i++){
+const step=2*plotHalf/40, px=plotX-plotHalf+i*step;
+const scaled=(px+step/2-plotX)/(plotScale*sigma), height=densityScale*peak*exp(-scaled*scaled/2);
+box(px,base-height,step, height,aqua,0.22+0.31*total);
+line(px,base,px,base-height,ink,0.6,0.37*bands*(1-0.68*total));
+}
+for(let i=0;i<80;i++){
+const x0=-8+i*0.2, x1=x0+0.2;
+const y0=base-densityScale*peak*exp(-x0*x0/(2*sigma*sigma)), y1=base-densityScale*peak*exp(-x1*x1/(2*sigma*sigma));
+line(plotX+plotScale*x0,y0,plotX+plotScale*x1,y1,blue,2.6);
+}
+const edge=base-densityScale*peak*exp(-fraction*fraction/2);
+arrow(360,base,609,base,muted,1.5);
+arrow(360,base,360,49,muted,1.5);
+line(plotX-plotHalf,edge,plotX-plotHalf,base,gold,1.25);
+line(plotX+plotHalf,edge,plotX+plotHalf,base,gold,1.25);
+line(plotX-plotHalf,base,plotX+plotHalf,base,gold,2);
+dot(plotX-plotHalf,edge,3.3,gold);
+dot(plotX+plotHalf,edge,3.3,gold);
+mark(361,33,"ρ",ink);
+mark(607,261,"x",ink);
+meter("窗口宽",2*half,2,"nm",blue);
+meter("格内概率",probability,2,"%",blue);

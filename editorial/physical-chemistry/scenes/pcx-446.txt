@@ -1,0 +1,73 @@
+同一滴酸，锈屑会变小还是变大？
+铁活度10⁻⁶
+铁活度10⁻³
+瓷碟锈屑|看液滴边的红褐锈屑和紫色铁离子，箭头从固体指向水中表示溶解，反向表示析出。|\mathrm{Fe_2O_3}+6\mathrm{H^+}\rightleftharpoons2\mathrm{Fe^{3+}}+3\mathrm{H_2O}
+酸度入式|游离三价铁活度固定，把氢离子活度换成酸度后取对数，看左侧反应商逐渐靠近一。|\lg Q=2\lg a_{\mathrm{Fe^{3+}}}+6\mathrm{pH}
+竖线定点|看金点从酸度一点五移到青线，反应商等于一时，沿青线换个电势高度仍读出同一酸度。|\mathrm{pH}_{eq}=\frac{\lg K-2\lg a_{\mathrm{Fe^{3+}}}}{6}
+假设定温且平衡常数为一，游离三价铁活度十的负六次方时边界在酸度二，锈屑变化仅示意反应方向。
+瓷碟里的锈
+电势与酸度
+调节酸度和电势
+===画面===
+const u=ease(t,0,0.60), logFe=k===0?-6:-3, edge=-2*logFe/6, ph=lerp(1.5,edge,u), q=pow(10,2*logFe+6*ph);
+const bx=375+94*edge, px=375+94*ph, x0=375+94*1.5, py=lerp(214,69,ease(t,0.60,0.92)), direction=k===0?1:-1;
+const rust=1-direction*0.28*u, cue=1-u;
+oval(155,215,131,49,faint,0.65);
+oval(155,201,131,49,muted,0.85);
+oval(155,194,128,44,ink,0.94);
+oval(155,191,114,34,muted,0.52);
+oval(155,188,111,31,ink,0.90);
+oval(163,172,89,31,blue,0.28);
+oval(166,166,85,27,blue,0.42);
+oval(168,156,70,14,aqua,0.16);
+arc(164,166,29,3.84,5.1,ink,2,0.85);
+oval(212,157,18,4,ink,0.62);
+oval(221,162,9,2,ink,0.49);
+dot(52,194,3,red,0.72);
+dot(61,200,2,red,0.70);
+dot(72,193,4,red,0.65);
+oval(104,175,29,12,red,0.21);
+for(let i=0;i<17;i++){
+const angle=i*2.4, spread=sqrt(i/17), sx=104+26*rust*spread*cos(angle), sy=169+15*rust*spread*sin(angle);
+dot(sx,sy,(5+i%4)*rust,red,0.86);
+oval(sx-1,sy-2,2.6*rust,1.4*rust,gold,0.58);
+}
+for(let i=0;i<7;i++){
+const ix=161+11*i, iy=173+7*sin(i*1.85);
+ring(ix,iy,3.3,violet,1.6,k===0?0.43:0.88);
+}
+arrow(k===0?122:168,134,k===0?168:122,134,gold,2.3,cue);
+for(let i=0;i<2;i++){
+const drift=lerp(k===0?127:160,k===0?160:127,u);
+ring(drift+9*i,150-5*i,4,violet,1.8,cue);
+}
+for(let i=0;i<5;i++){
+const gx=375+47*i;
+line(gx,37,gx,245,faint,1,0.55);
+line(gx,242,gx,249,muted,1.3);
+}
+for(let i=0;i<5;i++){
+const gy=45+50*i;
+line(375,gy,604,gy,faint,1,0.55);
+line(372,gy,378,gy,muted,1.3);
+}
+arrow(375,245,605,245,muted,1.7);
+arrow(375,245,375,30,muted,1.7);
+mark(354,42,"E",ink);
+mark(597,268,"pH",ink);
+line(bx,41,bx,245,aqua,7,0.19);
+line(bx,41,bx,245,aqua,2.5);
+for(let i=0;i<4;i++){
+ring(bx,50+60*i,3.4,aqua,1.3);
+}
+dash(x0,214,x0,245,muted,1,0.65);
+line(x0,214,px,py,gold,2,0.66);
+ring(x0,214,5,ink,1.5,0.85);
+dash(375,py,px,py,muted,1.2,0.76);
+dash(px,py,px,245,gold,1.2,0.65);
+dot(bx,py,3.7,aqua);
+dot(px,245,3.2,gold);
+dot(px,py,6,gold);
+ring(px,py,10,gold,1.5,0.48);
+meter("反应商",q,q<0.01?4:3,"",blue);
+meter("酸度",ph,2,"pH",gold);

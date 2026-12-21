@@ -1,0 +1,46 @@
+窄条切细后少了什么？
+切细温度条
+蓝线的高度是 C/T，每格的宽是 dT。拿左端的高度铺矩形，顶上就多出一点红角。第一格从宽30开尔文缩到2开尔文，红角随切细而缩小，矩形的总面积便从10逼近积分给出的9.53。
+===画面===
+const step=30/(1+14*t)
+const base=233
+const scale=480
+const exact=100*log(330/300)
+dash(73,73,560,73,faint,1)
+dash(550,87.55,550,233,muted,1)
+arrow(73,233,580,233,muted,2)
+arrow(73,233,73,46,muted,2)
+for(let i=0;i<15;i++){
+const a=min(330,300+i*step)
+const b=min(330,300+(i+1)*step)
+const x=73+477*(a-300)/30
+const w=477*(b-a)/30
+const h=scale*100/a
+if(b>a){
+box(x,base-h,w,h,aqua,0.21)
+line(x,base-h,x+w,base-h,red,1.5)
+line(x,base-h,x,base,aqua,1)
+}
+}
+for(let i=0;i<96;i++){
+const a=300+30*i/96
+const b=300+30*(i+1)/96
+const u=300+30*(i+0.5)/96
+const left=300+floor((u-300)/step)*step
+const x=73+477*(u-300)/30
+line(x,base-scale*100/left,x,base-scale*100/u,red,2,0.68)
+line(73+477*(a-300)/30,base-scale*100/a,73+477*(b-300)/30,base-scale*100/b,blue,2)
+}
+const count=floor(30/step)
+const tail=30-count*step
+const total=100*(step*(count>0?1/300:0)+step*(count>1?1/(300+step):0)+step*(count>2?1/(300+2*step):0)+step*(count>3?1/(300+3*step):0)+step*(count>4?1/(300+4*step):0)+step*(count>5?1/(300+5*step):0)+step*(count>6?1/(300+6*step):0)+step*(count>7?1/(300+7*step):0)+step*(count>8?1/(300+8*step):0)+step*(count>9?1/(300+9*step):0)+step*(count>10?1/(300+10*step):0)+step*(count>11?1/(300+11*step):0)+step*(count>12?1/(300+12*step):0)+step*(count>13?1/(300+13*step):0)+step*(count>14?1/(300+14*step):0)+tail/(300+count*step))
+const edge=73+477*step/30
+line(edge,73,edge,233,gold,1.5)
+line(73,258,edge,258,gold,2)
+line(73,252,73,264,gold,2)
+line(edge,252,edge,264,gold,2)
+mark(42,54,"C/T",blue)
+mark(593,239,"T",muted)
+mark((73+edge)/2,278,"dT",gold)
+meter("矩形面积和",total,2,"J/K",blue)
+meter("多出的面积",total-exact,2,"J/K",red)

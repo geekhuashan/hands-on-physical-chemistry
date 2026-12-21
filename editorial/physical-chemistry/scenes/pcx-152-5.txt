@@ -1,0 +1,31 @@
+同样取一升，糖为什么少了？
+移动取样框
+紫框始终取一升。每个金点代表等量的糖，亮度随对应小格被框覆盖的比例变化。整瓶仍有1.000摩尔糖，溶液体积增大后，每升糖量便从约0.820降到0.805摩尔。
+===画面===
+const rho=1.100-0.020*t
+const v=1.342/rho
+const c=1/v
+const w=400*v
+const left=70
+const sx=left+12+64*t
+const cell=w/18
+box(left,98,w,112,aqua,0.19,8)
+frame(left,98,w,112,ink,2,1,8)
+line(left+8,106,left+w-8,106,blue,1,0.46)
+for(let i=0;i<72;i++){
+const r=floor(i/18)
+const j=i-18*r
+const x0=left+j*cell
+const px=x0+0.5*cell
+const py=115+25*r+3*sin(2*i)
+const fraction=clip((min(x0+cell,sx+400)-max(x0,sx))/cell)
+dot(px,py,3.2,gold,0.34+0.66*fraction)
+}
+frame(sx,85,400,138,violet,2.5,1,4)
+line(sx,238,sx+400,238,violet,1.5)
+line(sx,231,sx,244,violet,1.5)
+line(sx+400,231,sx+400,244,violet,1.5)
+mark(sx+200,261,"1",violet)
+mark(left+w/2,59,"n_B",ink)
+meter("密度",rho,3,"kg/L",blue)
+meter("每升糖量",c,3,"mol/L",gold)

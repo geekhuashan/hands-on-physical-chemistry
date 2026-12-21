@@ -1,0 +1,28 @@
+为什么拉力乘位移就是面积账？
+拉宽水面
+蓝色边长L不变，金杆向右移动dx，扫出青色窄带。示意取γ恒为0.072焦耳每平方米，位移从1毫米增到5毫米，窄带面积和输入功一起增至五倍，因为dA就是L乘dx。
+===画面===
+const L=0.1;
+const dx=0.001+0.004*t;
+const gamma=0.072;
+const x=300+dx*40000;
+const A=L*dx;
+frame(100,65,440,170,muted,2);
+box(105,70,195,160,blue,0.12);
+box(300,70,x-300,160,aqua,0.35);
+line(300,70,300,230,blue,4);
+line(x,65,x,235,gold,7);
+line(110,105,275,105,faint,2);
+line(110,145,275,145,faint,2);
+line(110,185,275,185,faint,2);
+dash(300,45,300,65,muted,1);
+dash(x,45,x,65,muted,1);
+arrow(300,45,x,45,gold,2);
+arrow(65,75,65,225,blue,2);
+arrow(x+8,150,x+38,150,gold,3);
+mark(42,150,"L",blue);
+mark((300+x)/2,27,"dx",ink);
+mark((300+x)/2,155,"dA",ink);
+mark(x+25,120,"F",gold);
+meter("新增面积",A,4,"m²",aqua);
+meter("输入功",gamma*A*1000,4,"mJ",blue);

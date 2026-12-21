@@ -1,0 +1,72 @@
+透明杯里有多少压力属于水？
+水温25 ℃
+水温40 ℃
+对齐水线|看倒扣杯内外的青色水线齐平，金色取样框向下展开，总压便可按外界大气压计算。|p=p_a=100.0\,\mathrm{kPa}
+分出水汽|蓝点与青点混在同一空间，青点代表水蒸气；按所选水温扣去饱和分压，余下归给干空气。|p_{\rm dry}=p_a-p_w^*
+沿线换算|金点随取样体积沿蓝线右移，读出干空气毫摩尔数；红线把全部压力算给空气，终点明显偏高。|n_{\rm dry}=\frac{(p_a-p_w^*)V}{RT}
+示意取样框只用于计算，杯内保持饱和平衡与水线齐平；25℃取满0.250升时干空气为9.77毫摩尔，粒子符号不按个数计量。
+倒扣湿玻璃杯
+体积换算气体量
+向下展开取样框
+===画面===
+const u=ease(t,0,0.9), temp=k===0?298.15:313.15, pw=k===0?3.17:7.38;
+const vol=0.025+0.225*u, pd=100-pw, nd=pd*vol/(8.314*temp)*1000, na=100*vol/(8.314*temp)*1000;
+const sy=69+136*vol/0.250, gx=374+222*vol/0.250, gy=254-18*nd, ey=254-18*na;
+box(24,207,266,65,blue,0.12,8);
+line(24,205,290,205,aqua,3);
+frame(27,151,260,123,muted,3,1,9);
+box(76,55,150,150,blue,0.06,12);
+box(82,69,138,sy-69,gold,0.12,3);
+line(76,239,76,66,ink,4);
+line(226,239,226,66,ink,4);
+line(76,66,85,55,ink,4);
+line(85,55,217,55,ink,4);
+line(217,55,226,66,ink,4);
+line(82,205,220,205,aqua,3);
+line(81,69,81,sy,gold,2);
+line(221,69,221,sy,gold,2);
+dash(82,sy,220,sy,gold,2);
+line(82,69,220,69,gold,2);
+for(let i=0;i<9;i++){
+const yy=69+17*i;
+line(227,yy,233+(i===0||i===8?5:0),yy,muted,1);
+}
+for(let i=0;i<36;i++){
+const col=i-6*floor(i/6), row=floor(i/6), xx=94+23*col+3*sin(13*t+i*2), yy=83+21*row+3*cos(12*t+i*3);
+const wet=i===5||i===23||(k===1&&(i===12||i===31)), cc=wet?aqua:blue;
+dot(xx,yy,wet?4.5:3.5,cc,yy<=sy?1:0.32);
+}
+oval(84,111,3,5,aqua,0.8);
+oval(218,151,3,6,aqua,0.8);
+oval(84,178,3,4,aqua,0.8);
+arrow(253,181,253,201,aqua,2);
+arrow(248,229,248,209,aqua,2);
+line(239,205,264,205,gold,2);
+for(let i=0;i<5;i++){
+const xx=374+55.5*i;
+line(xx,44,xx,254,faint,1,0.55);
+}
+for(let i=0;i<5;i++){
+const yy=254-45*i;
+line(374,yy,600,yy,faint,1,0.55);
+}
+arrow(374,254,610,254,muted,2);
+arrow(374,254,374,33,muted,2);
+mark(610,277,"V",ink);
+mark(357,34,"n",ink);
+for(let i=0;i<40;i++){
+const va=0.250*i/40, vb=0.250*(i+1)/40, xa=374+222*i/40, xb=374+222*(i+1)/40;
+line(xa,254-18*pd*va/(8.314*temp)*1000,xb,254-18*pd*vb/(8.314*temp)*1000,blue,3,0.4);
+line(xa,254-18*100*va/(8.314*temp)*1000,xb,254-18*100*vb/(8.314*temp)*1000,red,2,0.5);
+if(vb<=vol){
+line(xa,254-18*pd*va/(8.314*temp)*1000,xb,254-18*pd*vb/(8.314*temp)*1000,blue,4);
+}
+}
+dash(gx,254,gx,gy,gold,1.5);
+dash(374,gy,gx,gy,gold,1.5);
+line(gx,ey,gx,gy,red,4);
+dot(gx,ey,4,red);
+dot(gx,gy,6,gold);
+ring(gx,gy,10,gold,1.5,0.6);
+meter("取样体积",vol,3,"L",gold);
+meter("干空气",nd,2,"mmol",blue);

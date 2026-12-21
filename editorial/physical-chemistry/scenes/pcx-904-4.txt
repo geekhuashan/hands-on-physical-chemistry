@@ -1,0 +1,32 @@
+质量变大，为什么频率开方降？
+增加约化质量
+用示意弹簧托住同一形状的振子，假设 κ 固定，约化质量从原来的1倍增至2倍。紫色振子变厚，金色圆弧标出一周期所需时间。质量翻倍时，周期只增至约1.41倍，频率降至约0.71倍，正好读出式子里的倒数与平方根。
+===画面===
+const q=1+t;
+const period=sqrt(q);
+const ratio=1/period;
+const phase=2*pi*1.5*t/period;
+const cy=173+24*cos(phase);
+const h=22*q;
+line(170,47,365,47,ink,4);
+line(185,38,175,47,muted,2);
+line(225,38,215,47,muted,2);
+line(265,38,255,47,muted,2);
+line(305,38,295,47,muted,2);
+line(345,38,335,47,muted,2);
+line(265,47,265,63,muted,2);
+for(let i=0;i<16;i++){
+const ya=63+(cy-h/2-63)*i/16;
+const yb=63+(cy-h/2-63)*(i+1)/16;
+line(265+(i==0?0:(i%2==0?-13:13)),ya,265+(i==15?0:(i%2==0?13:-13)),yb,blue,2);
+}
+box(220,cy-h/2,90,h,violet,0.8,8);
+mark(265,cy,"μ",ink);
+dash(180,173,345,173,faint,2);
+ring(445,150,65,faint,2);
+arc(445,150,65,-pi/2,-pi/2+pi*period,gold,5);
+line(445,150,445+52*sin(pi*period),150-52*cos(pi*period),gold,3);
+dot(445,150,4,ink);
+mark(445,245,"T",ink);
+meter("质量倍数",q,2,"",violet)
+meter("频率比",ratio,2,"",gold)

@@ -1,0 +1,30 @@
+浓度为什么要先相除？
+提高糖浓度
+蓝框圈住同样大小的一份糖水，青点疏密示意c_B。用它除以同单位的c°，单位约掉，留下从0.0100增到0.100的纯数。这个数仍小于1，ln仍为负，但越来越接近零，μ_B也就升高。
+===画面===
+const concentration=0.0100*pow(10,t)
+const standard=1
+const ratio=concentration/standard
+const shift=8.314*298.15*log(ratio)/1000
+const count=500*concentration
+box(106,73,428,152,blue,0.09,18)
+frame(106,73,428,152,blue,2,18)
+dash(121,113,519,113,faint,1)
+dash(121,149,519,149,faint,1)
+dash(121,185,519,185,faint,1)
+for(let i=0;i<50;i++){
+const slot=(i*17)%50
+const col=slot%10
+const row=floor(slot/10)
+const x=133+41*col+4*sin(slot*2)
+const y=92+28*row+4*cos(slot*3)
+dot(x,y,6,aqua,clip(count-i))
+}
+line(106,240,106,249,muted,1.5)
+line(106,249,289,249,muted,1.5)
+line(351,249,534,249,muted,1.5)
+line(534,249,534,240,muted,1.5)
+mark(320,48,"c_B",blue)
+mark(320,249,"V",muted)
+meter("浓度比值",ratio,4,"",blue)
+meter("较标准态",shift,2,"kJ/mol",violet)

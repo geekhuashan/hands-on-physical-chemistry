@@ -1,0 +1,41 @@
+浓度在涨，色素怎么还在少？
+推移杯中水线
+左杯液面从虚线处下降。右侧蓝箭头向右表示浓度上升，红箭头向左扣去缩水带来的浓度增幅。金点始终在零线左侧，表示整杯色素在减少，读数是按当前体积折算的每升净变化率。
+===画面===
+const elapsed = 10*t
+const volume = 0.100-0.002*elapsed
+const amount = 0.100-0.001*elapsed
+const concentration = amount/volume
+const slope = 0.0001/(volume*volume)
+const correction = -0.002*concentration/volume
+const net = -0.001/volume
+const surface = 217-119*volume/0.100
+const origin = 411
+const positive = origin+8800*slope
+const result = origin+8800*net
+box(54,surface,155,217-surface,blue,0.24+0.35*(concentration-1.00))
+oval(131.5,surface,77.5,7,blue,0.37)
+line(54,73,54,217,ink,2)
+line(209,73,209,217,ink,2)
+line(54,217,209,217,ink,2)
+dash(58,98,205,98,blue,1)
+if (surface>98) {
+  const head = min(6,(surface-98)/2)
+  line(231,98,231,surface,red,2)
+  line(231-head/2,surface-head,231,surface,red,2)
+  line(231+head/2,surface-head,231,surface,red,2)
+}
+mark(131,245,"V",ink)
+arrow(267,221,591,221,muted,1)
+dash(origin,87,origin,226,muted,1)
+mark(origin,246,"0",muted)
+mark(583,246,"率",muted)
+arrow(origin,113,positive,113,blue,4)
+dash(positive,118,positive,155,muted,1)
+arrow(positive,156,positive+8800*correction,156,red,4)
+dash(result,163,result,218,muted,1)
+dot(result,221,6,gold)
+mark(positive,86,"+",blue)
+mark((positive+result)/2,187,"−",red)
+meter("浓度斜率",slope,4,"mmol/L/min",blue)
+meter("每升净变",net,4,"mmol/L/min",gold)

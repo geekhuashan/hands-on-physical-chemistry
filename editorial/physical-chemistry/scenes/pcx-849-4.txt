@@ -1,0 +1,28 @@
+衰减长度翻倍，能量减多少？
+拉长衰减长度
+金色正方形的边长示意κ，面积对应κ²，右侧向下的箭头表示负能量。衰减长度从一倍拉到两倍，边长减半，面积只剩四分之一，能量由负13.60变为负3.40电子伏。两端对应前两层，中间仅示意试探衰减参数。
+===画面===
+const length=1+t;
+const ratio=1/length;
+const side=176*ratio;
+const energy=-13.60*ratio*ratio;
+const depth=176*ratio*ratio;
+frame(92,62,176,176,faint,2);
+box(92,238-side,side,side,gold,0.28);
+frame(92,238-side,side,side,gold,3);
+line(92,238-side/2,92+side,238-side/2,gold,1);
+line(92+side/2,238-side,92+side/2,238,gold,1);
+line(92,254,92+side,254,gold,2);
+line(92,248,92,260,gold,2);
+line(92+side,248,92+side,260,gold,2);
+mark(92+side/2,279,"κ",ink);
+mark(92+side/2,238-side/2,"κ²",ink);
+dash(350,62,571,62,muted,1);
+mark(589,62,"0",ink);
+arrow(449,62,449,62+depth,red,4);
+line(414,62+depth,485,62+depth,blue,3);
+mark(514,62+depth,"E",ink);
+line(284,150,331,150,muted,2);
+arrow(331,150,361,150,muted,2);
+meter("衰减长度",length,2,"a₀",gold);
+meter("能量",energy,2,"eV",blue);

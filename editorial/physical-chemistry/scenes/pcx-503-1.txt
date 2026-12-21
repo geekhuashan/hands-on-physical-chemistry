@@ -1,0 +1,36 @@
+四十瓦时怎么变成三十？
+改变取出比例
+示意中，电芯内整条色带对应 wₐmₐ，长度代表四十瓦时。蓝段占整条的比例就是 u，并沿蓝线接到右侧插口。拖到 u 为 0.75，蓝段恰占四分之三，所以 Wₒᵤₜ 是三十瓦时，红段是未从插口取出的份额。
+===画面===
+const u=lerp(0.50,0.75,t)
+const theory=400*0.100
+const output=u*theory
+const start=115
+const span=300
+const split=start+span*u
+frame(78,89,376,128,muted,2,1,16)
+box(454,130,14,43,muted,0.24,4)
+frame(454,130,14,43,muted,2,1,4)
+line(95,103,95,202,faint,3)
+line(437,103,437,202,faint,3)
+box(start,130,split-start,48,blue,0.23)
+box(split,130,start+span-split,48,red,0.17)
+frame(start,130,span,48,ink,1.5)
+for(let i=1;i<4;i++){
+dash(start+75*i,133,start+75*i,175,muted,1,0.7)
+}
+line(split,125,split,183,blue,3)
+line(start,113,start+span,113,muted,1.5)
+mark(265,64,"wₐmₐ",ink)
+line(start,193,split,193,blue,2)
+line((start+split)/2,193,(start+split)/2,232,blue,2)
+arrow((start+split)/2,232,545,232,blue,2.5)
+line(545,232,545,173,blue,2.5)
+frame(514,130,62,43,ink,2,1,7)
+box(523,139,44,25,muted,0.18,4)
+line(529,147,561,147,ink,3)
+line(529,156,561,156,ink,3)
+mark(545,103,"Wₒᵤₜ",ink)
+mark((start+split)/2,260,"u",blue)
+meter("取出比例",u,2,"",blue)
+meter("插口输出",output,1,"Wh",blue)

@@ -1,0 +1,34 @@
+0.406怎么变成一倍半？
+升温并压缩
+示意把理想气体装进定量供气筒，筒内粒子数固定，金色活塞随升温压入，使压力达到守住原留量所需的p₂。293到303开尔文时，对数差从0升到0.406，取指数得到约1.50，压力便从0.10升到0.15帕。
+===画面===
+const T=293+10*t;
+const d=30000/8.314*(1/293-1/T);
+const ratio=exp(d);
+const p=0.10*ratio;
+const length=410*(T/293)/ratio;
+const piston=100+length;
+line(100,65,550,65,ink,3);
+line(100,235,550,235,ink,3);
+line(100,65,100,235,ink,3);
+line(100,69,piston,69,aqua,5,0.4);
+line(100,231,piston,231,aqua,5,0.4);
+dash(510,45,510,255,muted,2);
+line(piston,70,piston,230,gold,9);
+line(piston+5,150,580,150,ink,5);
+line(580,125,580,175,ink,5);
+for(let i=0;i<24;i++){
+const col=i-6*floor(i/6);
+const row=floor(i/6);
+const phase=2*pi*t+i*1.7;
+const px=100+length*(0.09+col*0.16)+5*sin(phase);
+const py=92+row*38+5*cos(phase);
+dot(px,py,4,aqua);
+}
+arrow(565,102,piston+17,102,gold,3);
+arrow(110,254,piston,254,blue,2);
+mark(82,150,"V",blue);
+mark(piston-20,46,"p₂",gold);
+mark(546,46,"p₁",muted);
+meter("压力倍数",ratio,2,"",gold);
+meter("所需分压",p,3,"Pa",blue);

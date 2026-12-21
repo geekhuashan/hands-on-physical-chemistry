@@ -1,0 +1,33 @@
+两笔账为什么能约掉片长？
+拉长计时窗
+示意取同一升混合液，浓度在每片内近似不变。把金框的片长从1秒拉到3秒，上方转移量从1增到3微摩尔，下方增长量从1000增到3000微摩尔。两笔账都乘了同一个片长，体积也相同，所以相除后只剩速率之比。
+===画面===
+const dt=lerp(1,3,t)
+const x0=226
+const w=110*dt
+const x1=x0+w
+line(70,101,134,101,blue,4)
+dot(73,101,8,blue)
+dot(99,101,8,blue)
+dot(126,101,8,blue)
+ring(126,101,13,muted,3)
+arrow(146,101,174,101,violet,2)
+dot(190,101,7,violet)
+ring(190,101,13,gold,3)
+line(70,196,155,196,blue,4)
+dot(73,196,8,blue)
+dot(99,196,8,blue)
+dot(126,196,8,blue)
+dot(155,196,8,aqua)
+ring(155,196,13,gold,3)
+box(x0,67,w,161,gold,0.09,8)
+line(x0,101,x1,101,violet,5)
+line(x0,196,x1,196,aqua,5)
+frame(x0,67,w,161,gold,2,1,8)
+dash(x0+110,73,x0+110,222,muted,1,0.65)
+line(x0,246,x1,246,gold,2)
+line(x0,239,x0,253,gold,2)
+line(x1,239,x1,253,gold,2)
+mark(x0+w/2,268,"Δt",ink)
+meter("转移量",dt,2,"μmol",violet)
+meter("增长量",1000*dt,0,"μmol",aqua)

@@ -1,0 +1,33 @@
+加盐水后，糖去哪了？
+增加盐水质量
+上排是两份原液，下排是合杯，条宽按相同的比例表示质量。蓝格占糖水条的十分之一，代表十克糖。盐水从五十克增到一百克，合杯条变长，蓝格宽度始终不变。
+===画面===
+const saltwater = 50 + 50 * t
+const scale = 2.5
+const original = 100 * scale
+const added = saltwater * scale
+const sugar = 10 * scale
+const x = (640 - original - added) / 2
+const seam = x + original
+const gap = 18
+const topX = x - gap / 2
+const topQ = seam + gap / 2
+box(topX,72,original,42,aqua,0.22)
+box(topX,72,sugar,42,blue,0.82)
+frame(topX,72,original,42,ink,2)
+line(topX+sugar,72,topX+sugar,114,blue,2)
+box(topQ,72,added,42,violet,0.22)
+frame(topQ,72,added,42,violet,2)
+mark(topX+original/2,47,"P",ink)
+mark(topQ+added/2,47,"Q",violet)
+arrow(topX+sugar/2,124,x+sugar/2,185,blue,2)
+arrow(topQ+added/2,124,seam+added/2,185,violet,2)
+box(x,197,original,42,aqua,0.22)
+box(seam,197,added,42,violet,0.22)
+box(x,197,sugar,42,blue,0.82)
+frame(x,197,original+added,42,ink,2)
+dash(seam,198,seam,238,muted,1)
+line(x+sugar,197,x+sugar,239,blue,2)
+mark(x+(original+added)/2,264,"Z",ink)
+meter("合杯质量",100+saltwater,0,"g",violet)
+meter("糖质量",10,0,"g",blue)

@@ -1,0 +1,40 @@
+三十二态怎么换成熵？
+给右盘接槽
+左盘始终四格。右盘八格时，金针在 Ω＝32 的刻度上，读出约 4.785×10⁻²³ 焦耳每开尔文。尺子按 kB lnΩ 排刻度。右盘每次同添八格，金针先走 ln2 对应的一段，再走较短的 ln1.5 那段。
+===画面===
+const b=8+min(16,floor(17*t))
+const omega=4*b
+const kb=1.380649
+const r0=90
+const r1=r0+450*log(2)/log(3)
+const r2=540
+const p=r0+450*log(omega/32)/log(3)
+const cols=ceil(b/2)
+frame(53,68,86,88,muted,2,1,10)
+frame(161,68,36*cols,88,muted,2,1,10)
+line(150,65,150,159,muted,3)
+for(let i=0;i<4;i++){
+ring(76+40*floor(i/2),91+40*(i-2*floor(i/2)),12,blue,2)
+}
+for(let i=0;i<24;i++){
+if(i<b){
+const col=floor(i/2)
+const row=i-2*col
+ring(179+36*col,91+40*row,11,i<8?blue:i<16?aqua:violet,2)
+}
+}
+oval(76,91,9,8,gold)
+oval(179,91,8,7,gold)
+line(r0,225,r1,225,aqua,6)
+line(r1,225,r2,225,violet,6)
+for(let i=0;i<3;i++){
+const q=i==0?r0:i==1?r1:r2
+line(q,214,q,236,muted,2)
+}
+arrow(p,184,p,223,gold,4)
+mark(r0,259,"32",ink)
+mark(r1,259,"64",ink)
+mark(r2,259,"96",ink)
+mark(52,225,"S",ink)
+meter("整体态数",omega,0,"态",blue)
+meter("整体熵",kb*log(omega),3,"10⁻²³ J/K",gold)

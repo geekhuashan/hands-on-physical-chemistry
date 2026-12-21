@@ -1,0 +1,30 @@
+长短拉开了，平均怎么没变？
+挪动等长链段
+上面五根蓝串各缩短多少，下面五根青串就各伸长多少。灰虚线标出平分后每根串的末端。两组根数各占一半，即使短串和长串的摩尔质量分别变为五万和十五万，数均仍是十万。
+===画面===
+const d=50000*t
+const short=100000-d
+const long=100000+d
+const x=72
+const s=0.003
+dash(372,36,372,265,muted,2)
+mark(372,24,"Mₙ",ink)
+for(let i=0;i<10;i++){
+const y=50+22*i
+const upper=i<5
+const end=x+s*(upper?short:long)
+line(x,y,end,y,upper?blue:aqua,9)
+dot(x,y,4.5,upper?blue:aqua)
+dot(end,y,4.5,upper?blue:aqua)
+if(upper){
+dash(end,y,372,y,gold,2,0.85)
+}else{
+line(372,y,end,y,gold,7)
+}
+}
+line(49,46,49,142,blue,2)
+line(49,156,49,252,aqua,2)
+mark(x+s*short/2,24,"M₁",blue)
+mark(72+s*long,276,"M₂",aqua)
+meter("短串摩尔质量",short,0,"克每摩尔",blue)
+meter("长串摩尔质量",long,0,"克每摩尔",aqua)

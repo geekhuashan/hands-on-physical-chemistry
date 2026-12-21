@@ -1,0 +1,40 @@
+少掉一半，为何总升一样多？
+再次减半分压
+蓝线以八十千帕时的电压为零点。紫箭显示八十降到四十千帕的升幅，金箭显示金点从四十千帕出发后的升幅。金点到二十千帕时，两箭等长，因为两轮的末态分压都是初态的一半。
+===画面===
+const p=40000-20000*t;
+const s=8.314*298.15/96485*1000;
+const e=-s*log(p/80000);
+const de=-s*log(p/40000);
+const x=85+p/80000*450;
+const y=245-e*5;
+line(85,245,575,245,muted,2);
+line(85,245,85,40,muted,2);
+arrow(555,245,580,245,muted,2);
+arrow(85,60,85,35,muted,2);
+for(let i=0;i<60;i++){
+const p1=20000+i*1000;
+const p2=20000+(i+1)*1000;
+line(85+p1/80000*450,245+s*log(p1/80000)*5,85+p2/80000*450,245+s*log(p2/80000)*5,blue,3);
+}
+const half=-s*log(0.5);
+const mid=245-half*5;
+dash(85,mid,553,mid,violet,1,0.65);
+dash(310,mid,310,245,violet,1,0.65);
+dash(x,y,x,245,muted,1);
+dash(85,y,x,y,muted,1);
+ring(535,245,6,violet,2);
+ring(310,mid,10,violet,2);
+arrow(553,245,553,mid,violet,3);
+if(de*5>=12){
+arrow(x-24,mid,x-24,y,gold,3);
+}else{
+line(x-24,mid,x-24,y,gold,3);
+}
+dot(x,y,7,gold);
+mark(601,245,"p",muted);
+mark(58,35,"ΔE",muted);
+mark(535,273,"80",violet);
+mark(310,273,"40",violet);
+meter("当前分压",p,0,"Pa",blue);
+meter("本轮升幅",de,1,"mV",gold);

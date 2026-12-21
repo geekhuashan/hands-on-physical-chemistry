@@ -1,0 +1,29 @@
+补上哪个碳才刚好抵消？
+补记二氧化碳
+每个圆片代表一个碳原子，每个框对应一种物种。左边扣去碳酸氢根的1个碳和乙酸的2个碳，右边计入乙酸根的2个碳，水贡献0。青色圆片完全进入二氧化碳框时记入1个碳，该步净增减由−1变为0。
+===画面===
+const move = ease(t,0,0.9);
+const cx = lerp(540,540,move);
+const cy = lerp(66,178,move);
+const credited = cy-14>=143 ? 1 : 0;
+frame(42,143,65,70,red,2,0.8,10)
+frame(121,143,101,70,red,2,0.8,10)
+frame(315,143,99,70,aqua,2,0.8,10)
+frame(429,143,57,70,muted,2,0.7,10)
+frame(501,143,78,70,aqua,2,0.8,10)
+arrow(245,178,291,178,muted,3)
+dot(74,178,14,red)
+dot(151,178,14,red)
+dot(191,178,14,red)
+dot(345,178,14,aqua)
+dot(384,178,14,aqua)
+ring(540,178,17,aqua,1,0.35)
+dash(540,88,540,137,muted,1)
+dot(cx,cy,14,aqua)
+mark(74,241,"−1",red)
+mark(171,241,"−2",red)
+mark(365,241,"+2",aqua)
+mark(457,241,"0",muted)
+mark(540,241,credited==1 ? "+1" : "0",aqua)
+meter("已记生成碳",2+credited,0,"个碳",aqua)
+meter("每步净增减",-1+credited,0,"个碳",red)

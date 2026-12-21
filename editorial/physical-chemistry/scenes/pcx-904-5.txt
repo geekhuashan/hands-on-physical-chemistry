@@ -1,0 +1,31 @@
+氧氢回到顶，氧氘在哪儿？
+推进共同时间
+蓝点代表氧氢，紫点代表氧氘，两点同时从圆顶出发，绕圈显示各自的振动相位。氧氘的频率约为氧氢的百分之七十三。蓝点转满一圈时，紫点已过圆底，正在上升，到约一点三七个氧氢周期时才回到圆顶。
+===画面===
+const ratio=sqrt(9/17);
+const tau=t/ratio;
+const ph=2*pi*tau;
+const pd=2*pi*ratio*tau;
+const hx=320+98*sin(ph);
+const hy=150-98*cos(ph);
+const dx=320+66*sin(pd);
+const dy=150-66*cos(pd);
+ring(320,150,98,blue,2,0.45);
+ring(320,150,66,violet,2,0.45);
+dash(320,36,320,264,faint,2);
+dash(206,150,434,150,faint,2);
+dot(320,52,4,blue,0.5);
+dot(320,84,4,violet,0.5);
+arc(320,150,98,ph-pi/2-0.45,ph-pi/2,blue,5);
+arc(320,150,66,pd-pi/2-0.45,pd-pi/2,violet,5);
+dot(hx,hy,10,blue);
+dot(dx,dy,10,violet);
+line(193,52,220,52,blue,3);
+mark(163,52,"OH",blue);
+line(420,84,447,84,violet,3);
+mark(478,84,"OD",violet);
+line(320,150,hx,hy,blue,1,0.4);
+line(320,150,dx,dy,violet,1,0.4);
+dot(320,150,3,ink);
+meter("氧氢周期数",tau,2,"圈",blue);
+meter("氧氘周期数",ratio*tau,2,"圈",violet);

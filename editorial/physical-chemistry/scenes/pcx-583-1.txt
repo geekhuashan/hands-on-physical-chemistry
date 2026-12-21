@@ -1,0 +1,32 @@
+时间窗缩窄，斜率会怎样？
+缩窄时间窗
+蓝线是原料浓度曲线。把右端往左拖，灰色横边Δt和红色竖边Δc一起缩短。时间窗从1分钟缩到0.05分钟，Δc除以Δt所得的斜率就更接近金色切线的−q c_A。红边向下，表示浓度在减少。
+===画面===
+const q = 0.10
+const dt = lerp(1,0.05,t)
+const c = exp(-q)
+const end = exp(-q*(1+dt))
+const x = 320+255*dt
+const y = 48+1000*(1-c)
+const ye = 48+1000*(1-end)
+const slope = -q*c
+arrow(65,250,610,250,muted,2)
+arrow(65,250,65,28,muted,2)
+dash(65,y,320,y,faint,2)
+dash(320,y,320,250,muted,1)
+dash(x,ye,x,250,muted,1)
+mark(31,46,"c_A",ink)
+mark(603,273,"t",ink)
+for(let i=0;i<42;i++){
+const a = i*0.05
+const b = a+0.05
+line(65+255*a,48+1000*(1-exp(-q*a)),65+255*b,48+1000*(1-exp(-q*b)),blue,3)
+}
+line(166,y-1000*slope*(0.396-1),599,y-1000*slope*(534/255-1),gold,2)
+line(320,y,x,ye,ink,3)
+line(320,y,x,y,muted,2)
+line(x,y,x,ye,red,3)
+dot(320,y,5,gold)
+ring(x,ye,4,ink,2)
+meter("时间窗",dt,2,"min",blue)
+meter("割线斜率",(end-c)/dt,4,"mmol/(L·min)",blue)

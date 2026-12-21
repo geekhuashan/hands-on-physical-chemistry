@@ -1,0 +1,30 @@
+基频为什么要扣两份？
+调大每份扣量
+示意方格把平方画成面积。左边蓝格对应0.5的平方，从右边1.5的平方里减去同样一格，余下八格，每格算四分之一，合计两份ωₑxₑ。当它是20逆厘米，就从ωₑ的2000里扣40，得到1960。
+===画面===
+const correction=lerp(20,40,t)
+const side=43*sqrt(correction/20)
+const top=146-1.5*side
+const bottom=146+1.5*side
+const left=414-1.5*side
+box(128-side/2,bottom-side,side,side,blue,0.34)
+frame(128-side/2,bottom-side,side,side,blue,2)
+mark(128,bottom+28,"0.5",ink)
+arrow(198,146,270,146,muted,2)
+for(let i=0;i<9;i++){
+const row=floor(i/3)
+const col=i-3*row
+const x=left+col*side
+const y=top+row*side
+const fill=i==6?blue:red
+const opacity=i==6?0.34:0.24
+box(x,y,side,side,fill,opacity)
+frame(x,y,side,side,fill,1.5)
+}
+line(left,bottom+10,left+3*side,bottom+10,ink,1.5)
+line(left,bottom+6,left,bottom+14,ink,1.5)
+line(left+3*side,bottom+6,left+3*side,bottom+14,ink,1.5)
+mark(414,bottom+29,"1.5",ink)
+mark(555,146,"−2",red)
+meter("扣掉波数",2*correction,0,"cm⁻¹",red)
+meter("基频波数",2000-2*correction,0,"cm⁻¹",blue)

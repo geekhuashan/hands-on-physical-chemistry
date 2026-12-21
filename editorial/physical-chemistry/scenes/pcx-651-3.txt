@@ -1,0 +1,33 @@
+速度式里的分数是哪一块？
+增加底物
+整圆是总酶，青扇区才产生产物。自由抑制剂固定在每升2毫摩尔时，紫区始终是灰区的两倍。底物加到每升3毫摩尔，青区占3÷(1＋2＋3)，正好半圆，初速也就是平台的一半。
+===画面===
+const s=1+4*t
+const total=3+s
+const angle=2*pi*s/total
+const empty=2*pi/total
+const start=-pi/2
+const aS=start+angle/2
+const aE=start+angle+empty/2
+const aI=start+angle+empty+(2*pi-angle-empty)/2
+for(let i=0;i<100;i++){
+const f=(i+0.5)/100
+const qS=start+f*angle
+const qE=start+angle+f*empty
+const qI=start+angle+empty+f*(2*pi-angle-empty)
+line(320,150,320+87*cos(qS),150+87*sin(qS),aqua,6)
+line(320,150,320+87*cos(qE),150+87*sin(qE),muted,6)
+line(320,150,320+87*cos(qI),150+87*sin(qI),violet,6)
+}
+line(320,150,320,62,ink,2)
+line(320,150,320+88*cos(start+angle),150+88*sin(start+angle),ink,2)
+line(320,150,320+88*cos(start+angle+empty),150+88*sin(start+angle+empty),ink,2)
+ring(320,150,90,ink,2)
+line(320+93*cos(aS),150+93*sin(aS),320+103*cos(aS),150+103*sin(aS),aqua,2)
+line(320+93*cos(aE),150+93*sin(aE),320+103*cos(aE),150+103*sin(aE),muted,2)
+line(320+93*cos(aI),150+93*sin(aI),320+103*cos(aI),150+103*sin(aI),violet,2)
+mark(320+116*cos(aS),150+116*sin(aS),"ES",ink)
+mark(320+116*cos(aE),150+116*sin(aE),"E",ink)
+mark(320+116*cos(aI),150+116*sin(aI),"EI",ink)
+meter("自由底物",s,2,"mmol/L",aqua)
+meter("初速",0.010*s/total,5,"mmol/(L·min)",gold)

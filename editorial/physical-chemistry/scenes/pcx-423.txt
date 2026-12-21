@@ -1,0 +1,70 @@
+升温时电压上扬，放电会吸热吗？
+−0.20 mV/K
+＋0.20 mV/K
+开路测量|沿左侧温度计升温，电池只接电压表，比较同一荷电状态下的平衡电压。|\Delta E=E-E_0
+斜率换熵|右图从空心起点沿虚线先向右再竖看，用电压差除以温差，再乘每摩尔转移的电荷。|\Delta_r S=nF\frac{\Delta E}{\Delta T}=nFs
+乘温判热|把右图斜率换出的熵变乘以当前绝对温度，右侧热量读数正值表示吸热，负值表示放热。|q_{\mathrm{rev},m}=T\Delta_r S=nFTs
+示意中定压定荷电，假设单电子反应的斜率恒定，末点在二百九十八开尔文，正斜率对应每摩尔约吸热五点七五千焦。
+开路电池
+电动势斜坡
+缓慢升温
+===画面===
+const u=ease(t,0,0.9), temp=290+8*u, s=(k===0?-1:1)*0.00020, emf=1.5+s*(temp-290), heat=96485*temp*s/1000;
+const gx=389, gy=144, px=gx+200*u, py=gy-68*u*(k===0?-1:1), mercury=221-85*u;
+box(20,18,274,264,faint,0.16,18);
+box(348,18,272,264,faint,0.16,18);
+line(127,73,73,73,muted,2);
+line(73,73,73,128,muted,2);
+line(190,73,225,73,muted,2);
+line(225,73,225,128,muted,2);
+box(116,42,85,62,blue,0.21,9);
+frame(116,42,85,62,muted,2,1,9);
+arc(158,84,26,3.87,5.55,ink,2,0.7);
+for(let i=0;i<5;i++){
+const a=3.87+i*0.42;
+line(158+22*cos(a),84+22*sin(a),158+26*cos(a),84+26*sin(a),ink,1.5,0.75);
+}
+const needle=4.71+(emf-1.5)*350;
+line(158,84,158+20*cos(needle),84+20*sin(needle),gold,2);
+dot(158,84,3,gold);
+dot(116,73,3,aqua);
+dot(201,73,3,aqua);
+box(61,124,186,44,blue,0.22,20);
+frame(61,124,186,44,ink,2,0.88,20);
+box(230,136,12,20,ink,0.45,3);
+box(247,138,8,16,ink,0.78,3);
+box(72,132,155,28,aqua,0.19,12);
+box(84,136,117,20,blue,0.62,8);
+line(78,146,218,146,aqua,2,0.7);
+line(69,132,69,159,muted,2);
+dot(73,125,3,ink);
+dot(225,125,3,ink);
+line(45,126,45,234,muted,12,0.48);
+line(45,126,45,234,ink,7,0.14);
+line(45,mercury,45,236,gold,5);
+dot(45,237,10,gold);
+ring(45,237,12,muted,2);
+for(let i=0;i<5;i++){
+const tickY=221-i*21.25;
+line(54,tickY,59,tickY,muted,1.5);
+}
+for(let i=0;i<4;i++){
+const gridX=389+i*66.67, gridY=76+i*45.33;
+line(gridX,62,gridX,237,faint,1,0.52);
+line(376,gridY,601,gridY,faint,1,0.52);
+}
+arrow(376,237,601,237,muted,1.6);
+arrow(376,237,376,54,muted,1.6);
+mark(371,39,"E",ink);
+mark(603,257,"T",ink);
+dash(gx,gy,589,gy,aqua,1.4,0.55);
+dash(px,gy,px,py,aqua,1.6,0.8);
+dash(px,237,px,max(gy,py),muted,1.4,0.72);
+dash(376,py,px,py,muted,1.4,0.55);
+line(gx,gy,589,gy-68*(k===0?-1:1),blue,2,0.45);
+line(gx,gy,px,py,blue,3);
+ring(gx,gy,5,ink,1.5);
+dot(px,py,5,gold);
+ring(px,py,9,gold,1.6,0.58);
+meter("温度",temp,1,"K",blue);
+meter(t<2/3?"电动势":"可逆热",t<2/3?emf:heat,t<2/3?5:2,t<2/3?"V":"kJ/mol",blue);

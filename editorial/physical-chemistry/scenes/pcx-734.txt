@@ -1,0 +1,75 @@
+颗粒变大一倍，侧光亮几倍？
+体积分数固定
+终点含量减半
+照进杯中|手电横照水杯，青色箭头指向侧面，球越大，单颗粒向侧面送出的光越强。|I_1\propto a^6
+数清颗粒|拖动时蓝点变大也变少，每球占用的体积随半径立方增长，稀释还会减少颗粒。|n=\frac{3\phi}{4\pi a^3}
+合成亮带|把单球贡献乘以受光区的平均颗粒数，沿金点读出侧光总强度相对初态的倍数。|R=\frac{\phi}{\phi_0}(\frac{a}{a_0})^3
+假设小球稀疏且液中波长固定为六百纳米，颗粒示意放大，半径到十纳米时两档各为初态的八倍和四倍。
+手电与水杯
+侧光强度比
+逐渐增大球径
+===画面===
+const u=ease(t,0,0.94), s=1+u, a=5*s, p=k===0?1:1/s, R=p*pow(s,3), count=64*p/pow(s,3);
+const x0=380, x1=601, y0=250, dx=202, dy=24, gx=x0+dx*u, gy=y0-dy*R;
+box(0,0,640,300,faint);
+line(320,34,320,266,faint,1,0.55);
+oval(186,256,100,11,blue,0.10);
+box(96,61,184,187,ink,0.045,20);
+box(101,101,174,142,blue,0.13,14);
+oval(188,103,87,12,blue,0.17);
+arc(188,102,1,0,pi,aqua,1,0.2);
+line(105,103,271,103,aqua,1,0.47);
+box(98,136,180,51,gold,0.06+0.025*R,8);
+box(98,145,180,33,ink,0.025+0.026*R,6);
+line(95,161,287,161,gold,1,0.24);
+for(let i=0;i<64;i++){
+const j=i*37-64*floor(i*37/64), row=floor(j/16), col=j-16*row;
+const px=108+col*10.45+1.7*sin(i*2.4), py=143+row*12+1.4*cos(i*1.8), vis=clip(count-i);
+dot(px,py,2.15*s+2,aqua,vis*(0.035+0.0028*pow(s,6)));
+dot(px,py,2.15*s,blue,vis*0.86);
+dot(px-0.6*s,py-0.6*s,0.65*s,ink,vis*0.65);
+}
+for(let i=0;i<3;i++){
+const px=131+i*49, reach=17+4.7*R;
+arrow(px,188,px+11,188+reach,aqua,1.5,0.28+0.075*R);
+}
+frame(96,61,184,187,muted,2,0.75,20);
+oval(188,66,91,10,muted,0.22);
+oval(188,64,88,6,blue,0.23);
+line(109,78,109,120,ink,2,0.28);
+line(108,200,108,227,ink,2,0.20);
+for(let i=0;i<5;i++){
+line(261,112+i*23,271,112+i*23,muted,1,0.4);
+}
+box(24,146,49,30,muted,0.84,8);
+box(26,150,42,21,blue,0.39,5);
+box(36,142,14,6,aqua,0.7,2);
+box(65,140,29,42,muted,0.92,6);
+box(87,143,9,36,gold,0.91,3);
+line(31,154,60,154,ink,1,0.46);
+line(31,169,60,169,ink,1,0.30);
+for(let i=0;i<5;i++){
+const yy=y0-i*48;
+line(x0,yy,x1,yy,faint,1,0.53);
+}
+arrow(x0,y0,x1+5,y0,muted,1.5);
+arrow(x0,y0,x0,41,muted,1.5);
+mark(363,43,"R",ink);
+mark(605,270,"a",ink);
+for(let i=0;i<40;i++){
+const ul=i/40, ur=(i+1)/40, xl=x0+dx*ul, xr=x0+dx*ur;
+const al=1+ul, ar=1+ur;
+line(xl,y0-dy*pow(al,3),xr,y0-dy*pow(ar,3),blue,k===0?2.5:1.5,k===0?0.8:0.35);
+line(xl,y0-dy*pow(al,2),xr,y0-dy*pow(ar,2),violet,k===1?2.5:1.5,k===1?0.85:0.45);
+const tl=u*ul, tr=u*ur, exponent=k===0?3:2;
+line(x0+dx*tl,y0-dy*pow(1+tl,exponent),x0+dx*tr,y0-dy*pow(1+tr,exponent),gold,2.5,0.9);
+}
+dash(x0,gy,gx,gy,gold,1,0.45);
+dash(gx,gy,gx,y0,gold,1,0.45);
+ring(x0,y0-dy,4,ink,1.5,0.8);
+ring(x0+dx,y0-8*dy,4,blue,1.6,0.8);
+ring(x0+dx,y0-4*dy,4,violet,1.6,0.8);
+dot(gx,gy,10,gold,0.16);
+dot(gx,gy,5,gold);
+meter("球半径",a,2,"nm",blue);
+meter("侧光比",R,2,"倍",gold);

@@ -1,0 +1,77 @@
+电荷表走到同一格要多少甲烷？
+利用率80%
+利用率50%
+气进电池|沿蓝色进气管看甲烷进入电池，净反应配平后，八个正电荷恰好由八个电子抵消。|\mathrm{CH_4}+2\mathrm{H_2O}\to\mathrm{CO_2}+8\mathrm{H^+}+8e^-
+沿线记账|外线上的电荷表随进气累加，入口甲烷摩尔数乘八和法拉第常数，再乘利用率得到读数。|q=8F\eta n
+同格停表|沿金点的横向虚线看停表高度，再向下读进气量，利用率越低，走到这格所需的甲烷越多。|n=\frac{q}{8F\eta}
+以电池进气口为计量边界，假设各档利用率恒定，电荷表到77188库仑时，八成档累计送入0.125摩尔甲烷。
+燃料电池
+进气与电荷
+逐渐送入甲烷
+===画面===
+const u=ease(t,0,0.94), efficiency=k===0?0.8:0.5, faraday=96485;
+const charge=77188*u, methane=charge/(8*faraday*efficiency);
+const graphX=380, graphY=241, xScale=1010, yScale=176/77188;
+const pointX=graphX+xScale*methane, pointY=graphY-yScale*charge, targetY=65;
+const gasX=35+68*u, needle=-2.55+1.96*u;
+line(320,34,320,266,faint,1,0.55);
+box(22,167,79,22,blue,0.2,8);
+line(25,167,103,167,blue,2,0.8);
+line(25,189,103,189,blue,2,0.8);
+arrow(31,178,93,178,blue,1.5,0.5);
+dot(gasX,178,5,aqua,0.9);
+line(128,125,128,53,muted,4);
+line(128,53,246,53,muted,4);
+line(246,53,246,125,muted,4);
+arrow(246,70,246,102,aqua,2,0.9);
+const wireDistance=262*u, wireX=wireDistance<72?128:wireDistance<190?128+wireDistance-72:246, wireY=wireDistance<72?125-wireDistance:wireDistance<190?53:53+wireDistance-190;
+dot(wireX,wireY,4,aqua);
+box(99,124,175,107,blue,0.14,12);
+frame(99,124,175,107,blue,2,0.88,12);
+box(107,139,159,78,faint,0.25,8);
+frame(108,139,157,78,muted,1,0.45,8);
+line(110,178,263,178,faint,1,0.65);
+dot(128,125,5,blue);
+dot(246,125,5,aqua);
+dot(187,53,32,muted);
+dot(187,53,29,faint);
+ring(187,53,27,ink,1,0.64);
+for(let i=0;i<9;i++){
+const tick=-2.55+1.96*i/8;
+line(187+20*cos(tick),59+20*sin(tick),187+24*cos(tick),59+24*sin(tick),ink,1,0.76);
+}
+line(187,59,187+18*cos(needle),59+18*sin(needle),gold,2.5);
+dot(187,59,3,gold);
+for(let i=0;i<8;i++){
+const tokenX=119+19*i, tokenAlpha=0.32+0.68*ease(t,0.08+0.028*i,0.25+0.036*i);
+ring(tokenX,159,6,red,1.2,tokenAlpha);
+line(tokenX-3,159,tokenX+3,159,red,1.4,tokenAlpha);
+line(tokenX,156,tokenX,162,red,1.4,tokenAlpha);
+ring(tokenX,197,6,aqua,1.2,tokenAlpha);
+line(tokenX-3,197,tokenX+3,197,aqua,1.4,tokenAlpha);
+}
+line(115,238,259,238,faint,3,0.65);
+line(115,238,115+144*methane/0.2,238,blue,3,0.95);
+dot(115+144*methane/0.2,238,4,blue);
+for(let i=0;i<5;i++){
+const gridX=graphX+50.5*i, gridY=graphY-44*i;
+line(gridX,graphY,gridX,49,faint,1,0.5);
+line(graphX,gridY,596,gridY,faint,1,0.5);
+}
+arrow(graphX,graphY,610,graphY,muted,1.8);
+arrow(graphX,graphY,graphX,40,muted,1.8);
+mark(600,263,"n",ink);
+mark(357,47,"q",ink);
+const endX=graphX+xScale*77188/(8*faraday*efficiency), otherX=graphX+xScale*77188/(8*faraday*(1.3-efficiency));
+dash(graphX,targetY,max(endX,otherX),targetY,muted,1,0.65);
+dash(graphX,graphY,otherX,targetY,violet,1.8,0.65);
+ring(otherX,targetY,4,violet,1.4,0.8);
+line(graphX,graphY,endX,targetY,blue,2,0.45);
+ring(endX,targetY,5,blue,1.6);
+dot(graphX,graphY,3,ink,0.8);
+line(graphX,graphY,pointX,pointY,aqua,3,0.95);
+dash(graphX,pointY,pointX,pointY,gold,1,0.78);
+dash(pointX,pointY,pointX,graphY,gold,1,0.78);
+dot(pointX,pointY,5,gold);
+meter("入口甲烷",methane,3,"mol",blue);
+meter("累计电荷",charge,0,"C",gold);

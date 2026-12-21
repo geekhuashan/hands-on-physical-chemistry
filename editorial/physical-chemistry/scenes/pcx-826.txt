@@ -1,0 +1,70 @@
+电子的位置收窄一半要多付多少动能？
+宽度1纳米
+宽度0.5纳米
+位置收窄|看芯片示意框里的蓝色钟形分布逐渐收窄，金色双箭头每一半量出位置标准差。|\Delta x
+动量撑开|位置分布继续向中间收拢，右侧金点沿曲线上升，动量宽度下限随之增大。|\Delta p\geq\frac{\hbar}{2\Delta x}
+能量抬升|沿右侧金点的虚线读动能下限，宽度减半时长度平方变为四分之一，下限升至四倍。|T_{\min}=\frac{\hbar^2}{8m(\Delta x)^2}
+假设采用自由电子质量与非相对论模型，钟形分布为示意，宽度指标准差，收至1纳米时动能下限约为0.00953电子伏特。
+芯片内位置分布
+宽度与动能下限
+收窄位置分布
+===画面===
+const u=ease(t,0,0.9), target=k===0?1:0.5;
+const w=lerp(2,target,u), energy=0.00953/(w*w), sigma=28*w;
+const gx=374+(w-0.5)*144, gy=252-energy/0.03812*192;
+const initialX=590, initialY=240;
+box(28,44,258,212,faint,0.3,16);
+box(44,60,226,180,muted,0.16,10);
+frame(44,60,226,180,muted,2,0.8,10);
+for(let i=0;i<8;i++){
+const py=74+i*22;
+line(29,py,43,py,muted,3);
+line(271,py,285,py,muted,3);
+}
+for(let i=0;i<8;i++){
+const px=62+i*27;
+line(px,46,px,59,muted,3);
+line(px,241,px,254,muted,3);
+}
+line(64,205,250,205,muted,2);
+dash(156,83,156,219,faint,1);
+for(let i=0;i<60;i++){
+const xa=66+i*3, xb=xa+3;
+const za=(xa-156)/sigma, zb=(xb-156)/sigma;
+const ya=205-36/w*exp(-za*za/2), yb=205-36/w*exp(-zb*zb/2);
+const olda=205-18*exp(-pow((xa-156)/56,2)/2);
+const oldb=205-18*exp(-pow((xb-156)/56,2)/2);
+line(xa,olda,xb,oldb,muted,1,0.65);
+line(xa,205,xa,ya,blue,3,0.15);
+line(xa,ya,xb,yb,blue,2.5);
+}
+dash(156-sigma,212,156-sigma,226,gold,1);
+dash(156+sigma,212,156+sigma,226,gold,1);
+arrow(156,220,156-sigma,220,gold,2);
+arrow(156,220,156+sigma,220,gold,2);
+mark(246,221,"x",ink);
+mark(157,91,"ρ",blue);
+line(374,252,608,252,muted,2);
+arrow(374,252,374,37,muted,2);
+mark(605,273,"Δx",ink);
+mark(358,32,"T",ink);
+for(let i=0;i<4;i++){
+const yy=252-i*48;
+line(375,yy,599,yy,faint,1,0.6);
+}
+for(let i=0;i<60;i++){
+const a=0.5+i*1.5/60, b=0.5+(i+1)*1.5/60;
+const ax=374+(a-0.5)*144, bx=374+(b-0.5)*144;
+const ay=252-48/(a*a), by=252-48/(b*b);
+line(ax,ay,bx,by,blue,2.5,0.7);
+if(a>=w){
+line(ax,ay,bx,by,aqua,3);
+}
+}
+ring(initialX,initialY,5,muted,2);
+dash(gx,gy,gx,252,gold,1.5);
+dash(374,gy,gx,gy,gold,1.5);
+dot(gx,gy,6,gold);
+ring(gx,gy,10,gold,1,0.4);
+meter("位置宽",w,2,"nm",blue);
+meter("动能下限",energy,5,"eV",gold);

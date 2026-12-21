@@ -1,0 +1,32 @@
+负电场怎么加出正电势差？
+拉大层间距
+灰色横轴是零电场，蓝线在它下方，因为ℰₓ为负。琥珀色每小条的宽是dx，高是−ℰₓ，把各条面积加起来就是Δφ。电荷固定时，各条一样高。d从半纳米拉到一纳米，整块宽度翻倍，电势升幅也从零点零五伏变为零点一伏。
+===画面===
+const sigma=0.02
+const epsilon=2.0*pow(10,-10)
+const field=-sigma/epsilon
+const d=0.5+0.5*t
+const voltage=-field*d*pow(10,-9)
+const left=122
+const top=79
+const bottom=top+128*abs(field)/pow(10,8)
+const right=left+410*d
+const dx=(right-left)/8
+box(left,top,right-left,bottom-top,gold,0.27)
+dash(81,bottom,564,bottom,muted,1,0.6)
+for(let i=0;i<7;i++){
+const x=left+(i+1)*dx
+line(x,top,x,bottom,gold,1.4,0.8)
+}
+line(left,bottom,right,bottom,blue,4)
+dash(right,top,right,250,muted,1.5,0.8)
+arrow(left,250,left,49,muted,2)
+arrow(left,top,579,top,muted,2)
+dot(left,top,3,ink)
+mark(76,48,"ℰₓ",ink)
+mark(600,79,"x",ink)
+mark(102,103,"0",ink)
+mark(right,264,"d",ink)
+mark(left+dx/2,235,"dx",ink)
+meter("层间距",d,2,"nm",blue)
+meter("电势升幅",voltage,3,"V",gold)

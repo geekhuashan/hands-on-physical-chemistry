@@ -1,0 +1,28 @@
+5.28%在整块里有多大？
+能差加到八
+整张方格纸代表全部权重。金色方块的边长占整张边长的比例是右系数的大小，横竖各乘一次，面积占比便是w。耦合固定为1电子伏特，能差从4增到8时，金块从约5.28%缩到约1.49%。
+===画面===
+const d = 4+4*t
+const s = sqrt(d*d+4)
+const w = (1-d/s)/2
+const edge = 220*sqrt(w)
+const top = 255-edge
+frame(210,35,220,220,muted,2)
+for(let i=1;i<10;i++){
+const p = 22*i
+line(210+p,35,210+p,255,faint,1)
+line(210,35+p,430,35+p,faint,1)
+}
+box(210,top,edge,edge,gold,0.38)
+frame(210,top,edge,edge,gold,2)
+line(210,268,210+edge,268,gold,1.5)
+line(210,264,210,272,gold,1.5)
+line(210+edge,264,210+edge,272,gold,1.5)
+line(191,top,191,255,gold,1.5)
+line(186,top,196,top,gold,1.5)
+line(186,255,196,255,gold,1.5)
+line(131,175,210+edge/2,top+edge/2,gold,1.5)
+mark(112,165,"w",ink)
+mark(463,50,"1",muted)
+meter("能差",d,2,"eV",blue)
+meter("右侧权重",100*w,2,"%",gold)

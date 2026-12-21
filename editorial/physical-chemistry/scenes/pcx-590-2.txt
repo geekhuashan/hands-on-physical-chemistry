@@ -1,0 +1,31 @@
+坡往下，力为什么往前？
+缩短取样间距
+蓝点固定在q＝2毫米。把金点向蓝点移近，两点的间距从2毫米缩到0.1毫米，金线就贴近蓝点处的切线。势能随q增大而降低，斜率为负，式中斜率前的负号让红箭头沿q正向。
+===画面===
+const h=2-1.9*t
+const q=2+h
+const px=326
+const py=99
+const ex=182+72*q
+const ey=77+5.5*q*q
+arrow(38,77,609,77,muted,1.5)
+arrow(182,253,182,34,muted,1.5)
+dash(px,77,px,253,faint,1.5)
+mark(207,41,"U",muted)
+mark(604,52,"q",muted)
+for(let i=0;i<60;i++){
+const u=-2+i*0.125
+const v=u+0.125
+line(182+72*u,77+5.5*u*u,182+72*v,77+5.5*v*v,blue,2.5)
+}
+const slope=5.5*(4+h)/72
+dash(px-55,py-55*22/72,px+96,py+96*22/72,violet,2)
+line(px-42,py-42*slope,ex+23,ey+23*slope,gold,2.5)
+line(px,py,ex,py,gold,1.5,0.55)
+line(ex,py,ex,ey,gold,1.5,0.55)
+ring(ex,ey,4,gold,2)
+dot(px,py,4,blue)
+arrow(px,py+69,px+64,py+69,red,3)
+mark(px+32,py+95,"Fq",red)
+meter("取样间距",h,1,"mm",gold)
+meter("两点斜率",-0.08*(2+h/2),3,"mN",gold)

@@ -1,0 +1,27 @@
+多出的熵从哪一小段来？
+缩小温升片
+蓝线和紫线示意等压、等容的熵变化，斜率只作假设。把温升从1缩到0.2开尔文，右侧金色竖段也缩为五分之一。它除以横向温升，就是括号里的斜率差，再乘T才成为热容差。
+===画面===
+const h=1-0.8*t;
+const x=160+340*h;
+const yp=230-150*h;
+const yv=230-90*h;
+line(80,250,580,250,muted,2);
+line(100,265,100,40,muted,2);
+mark(588,250,"T",ink);
+mark(100,26,"S",ink);
+dash(160,230,160,250,faint,2);
+dash(x,yp,x,250,faint,2);
+line(160,230,500,80,blue,3);
+line(160,230,500,140,violet,3);
+line(160,230,x,230,aqua,3);
+line(x,230,x,yv,aqua,3);
+line(x,yv,x,yp,gold,6);
+dot(160,230,5,ink);
+dot(x,yp,5,blue);
+dot(x,yv,5,violet);
+mark(528,76,"p",blue);
+mark(528,146,"V",violet);
+mark((160+x)/2,273,"dT",aqua);
+meter("温升",h,2,"K",aqua);
+meter("熵增差",0.2*h,2,"J/K",gold);

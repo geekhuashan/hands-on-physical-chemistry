@@ -1,0 +1,30 @@
+分母大一成，波长少多少？
+增大间隔一成
+把λ＝hc／Δ改看成Δλ＝hc，蓝色矩形的面积便保持不变。示意中底边Δ伸长一成，竖边λ就缩成原来的1／1.10。沿用正文已取整的552纳米作起点，末端约502纳米，吸收位置朝蓝端移动。
+===画面===
+const ratio=lerp(1,1.10,t);
+const w=330*ratio;
+const hgt=170/ratio;
+const left=125;
+const bottom=237;
+const top=bottom-hgt;
+const right=left+w;
+box(left,top,w,hgt,blue,0.10);
+frame(left,top,w,hgt,blue,3);
+dash(left,67,455,67,muted,1);
+dash(455,67,455,bottom,muted,1);
+for(let i=0;i<9;i++){
+const x=left+(i+1)*w/10;
+line(x,top,x,bottom,blue,1,0.22);
+}
+for(let i=0;i<4;i++){
+const y=top+(i+1)*hgt/5;
+line(left,y,right,y,blue,1,0.22);
+}
+arrow(left,263,right,263,gold,3);
+arrow(92,bottom,92,top,aqua,3);
+mark((left+right)/2,282,"Δ",gold);
+mark(65,(top+bottom)/2,"λ",aqua);
+mark((left+right)/2,(top+bottom)/2,"hc",ink);
+meter("能级间隔",3.60*ratio,2,"10⁻¹⁹ J",gold);
+meter("近似波长",552/ratio,0,"nm",aqua);

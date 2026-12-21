@@ -1,0 +1,75 @@
+揭开一平方厘米水膜要做多少功？
+接触角 60°
+接触角 90°
+揭开水膜|看玻璃下的青色接触线向右缩短，左边露出的玻璃和水面各恢复一片。|\Delta G=G_i-G_f
+算清每面|新增两张迎着空气的面要加，原来湿玻璃那张面要减，右图斜率就是每平方米的净分离功。|W_A=\Delta G/A=\gamma_{LV}(1+\cos\theta)
+累加做功|沿右图金线读出当前做功，到右端时，已揭开的面积恰好累计到一平方厘米。|W=W_A A
+假设恒温可逆，忽略边缘，以推进的边界示意逐片分离，接触角六十度时揭完一平方厘米需十点八微焦耳。
+玻璃下的水膜
+分离功随面积
+推进分离边界
+===画面===
+const u=ease(t,0,0.92), settle=ease(t,0.92,1), theta=k===0?pi/3:pi/2, surface=0.072, adhesion=surface*(1+cos(theta)), work=adhesion*u*100;
+const left=42, right=272, glassY=103, bottom=176, front=lerp(left,right,u), gap=34;
+const axisX=385, axisY=251, endX=592, scaleY=16, tipX=lerp(axisX,endX,u), tipY=axisY-scaleY*work, endY=axisY-scaleY*adhesion*100;
+line(321,36,321,268,faint,1,0.65);
+box(left-9,67,right-left+18,glassY-67,blue,0.14,5);
+frame(left-9,67,right-left+18,glassY-67,muted,1.4,5);
+line(left-2,74,right+2,74,ink,1,0.27);
+line(left-8,glassY,right+8,glassY,muted,1.6);
+for(let i=0;i<11;i++){
+const x=lerp(left,right,i/10), tick=i===0||i===5||i===10?9:5;
+line(x,glassY-tick,x,glassY-2,muted,1,0.8);
+}
+box(left,glassY,right-left,bottom-glassY,blue,0.25,0);
+if(u>0){
+box(left,glassY,front-left,gap,faint,1,0);
+line(left,glassY,front,glassY,gold,2,0.9);
+}
+for(let i=0;i<46;i++){
+const x=left+5*i, mid=x+2.5, q=ease(front-mid,0,21), level=glassY+gap*max(q,settle);
+box(x,level,5,bottom-level,blue,0.29,0);
+}
+if(u<1){
+line(front,glassY,right,glassY,aqua,3,0.95);
+}
+for(let i=0;i<46;i++){
+const x=left+5*i, next=x+5, y=glassY+gap*max(ease(front-x,0,21),settle), ny=glassY+gap*max(ease(front-next,0,21),settle);
+if(x<front){
+line(x,y,min(next,front),lerp(y,ny,clip((front-x)/5)),blue,2.3,1);
+}
+}
+line(left,bottom,right,bottom,blue,1.5,0.55);
+line(left,glassY+gap*max(ease(front-left,0,21),settle),left,bottom,blue,1.5,0.65);
+line(right,glassY+gap*settle,right,bottom,blue,1.5,0.65);
+if(u<1){
+arrow(front,44,front,62,gold,2,0.9);
+dot(front,glassY,3.7,gold);
+}
+const dropX=157, base=258, r=40, centerY=base+r*cos(theta), edgeX=dropX+r*sin(theta);
+line(91,base,223,base,muted,1.6);
+for(let i=0;i<32;i++){
+const x=lerp(2*dropX-edgeX,edgeX,(i+0.5)/32), y=centerY-sqrt(r*r-pow(x-dropX,2));
+line(x,y,x,base,blue,2.6,0.24);
+}
+arc(dropX,centerY,r,-pi/2-theta,-pi/2+theta,aqua,2.5);
+line(edgeX,base,edgeX-29*cos(theta),base-29*sin(theta),gold,1.5);
+arc(edgeX,base,15,pi,pi+theta,gold,1.5);
+for(let i=0;i<6;i++){
+const x=lerp(axisX,endX,i/5), y=axisY-36*i;
+line(axisX,y,endX+8,y,faint,1,0.65);
+line(x,axisY,x,59,faint,1,0.65);
+}
+arrow(axisX,axisY,axisX,43,muted,1.6);
+arrow(axisX,axisY,610,axisY,muted,1.6);
+mark(364,43,"W",ink);
+mark(609,273,"A",ink);
+dash(axisX,axisY,endX,endY,blue,2,0.75);
+ring(endX,endY,4,blue,1.5,0.9);
+dash(axisX,tipY,tipX,tipY,gold,1,0.52);
+dash(tipX,tipY,tipX,axisY,gold,1,0.52);
+line(axisX,axisY,tipX,tipY,gold,3,1);
+dot(axisX,axisY,2.8,ink,0.85);
+dot(tipX,tipY,4.8,gold);
+meter("已揭面积",u,2,"cm²",blue);
+meter("分离功",work,1,"μJ",gold);

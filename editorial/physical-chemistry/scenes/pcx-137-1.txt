@@ -1,0 +1,31 @@
+磁场能量够几份热能？
+增大磁场
+示意中温度固定，右边灰尺的一格是kBT。左边蓝能级到灰色零线的距离是μB，紫能级离零线也一样远。蓝色距离从半格拉到一格半，除以灰尺这一格，x就从0.5涨到1.5。
+===画面===
+const B = lerp(0.5,1.5,t)
+const x = B
+const y0 = 145
+const scale = 62
+const low = y0+scale*x
+const high = y0-scale*x
+box(110,32,290,224,faint,0.36,16)
+frame(110,32,290,224,faint,2,1,16)
+dash(125,y0,470,y0,muted,1.5)
+line(145,high,365,high,violet,5)
+line(145,low,365,low,blue,5)
+arrow(248,high-8,218,high-8,violet,2)
+arrow(218,low+8,248,low+8,blue,2)
+line(380,y0,380,low,blue,2)
+line(374,low,386,low,blue,2)
+line(374,y0,386,y0,blue,2)
+dash(401,y0-scale,464,y0-scale,faint,1.5)
+box(464,y0-scale,35,scale,faint,0.8,3)
+line(482,y0-scale,482,y0,muted,2)
+line(470,y0-scale,494,y0-scale,muted,2)
+line(470,y0,494,y0,muted,2)
+mark(76,high,"+μB",violet)
+mark(76,low,"−μB",blue)
+mark(418,y0+17,"0",muted)
+mark(539,y0-scale/2,"kBT",ink)
+meter("磁场",B,2,"T",blue)
+meter("能量比",x,2,"",blue)

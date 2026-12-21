@@ -1,0 +1,36 @@
+势坡加倍，通量也会加倍吗？
+改变扩散条件
+两截面间的浓度坡固定，红箭头标出向上取浓度差的方向，上端浓度较低，所以浓度差为负。青箭头表示向上的通量。Γ先从一增至二，通量翻倍。随后迁移系数降至初值的四分之一，通量回落到初值的一半。
+===画面===
+const gamma = 1+min(1,2*t)
+const d = 1-0.75*max(0,2*t-1)
+const j = 2*gamma*d
+const tip = 191-30*j
+box(144,61,352,172,aqua,0.09,12)
+line(144,72,144,228,muted,3)
+line(496,72,496,228,muted,3)
+oval(320,72,176,17,blue,0.11)
+oval(320,219,176,17,blue,0.22)
+frame(144,61,352,172,muted,1,12)
+dash(156,72,477,72,blue,1)
+dash(156,219,477,219,blue,1)
+for(let i=0;i<20;i++){
+const x = 177+31*(i-10*floor(i/10))+12*floor(i/10)
+const y = 213+9*floor(i/10)
+oval(x,y,5,3,blue,0.76)
+}
+for(let i=0;i<10;i++){
+oval(182+31*i,71,5,3,blue,0.63)
+}
+oval(320,160,174,14,aqua,0.22)
+line(150,160,490,160,aqua,2)
+dash(351,191,351,131,muted,2)
+line(344,131,358,131,muted,2)
+arrow(320,191,320,tip,aqua,7)
+mark(286,(191+tip)/2,"j",aqua)
+arrow(532,218,532,73,red,3)
+mark(572,145,"Δc",red)
+mark(102,72,"c₂",blue)
+mark(102,219,"c₁",blue)
+meter("迁移系数",d,2,"10⁻¹⁰ m²/s",blue)
+meter("向上通量",j,1,"μmol/m²/s",aqua)

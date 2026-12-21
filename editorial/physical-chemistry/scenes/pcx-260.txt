@@ -1,0 +1,79 @@
+最后的铁水能织出多少硬相？
+含碳4.30%
+含碳3.50%
+截面寻液|看锅壁放大框，蓝色枝晶若先长出，枝间留下的液体就会富碳，直到共晶成分。|m_{L,0}=100\frac{w_0-w_\gamma}{w_E-w_\gamma}
+缝中共生|青色液缝沿金色前沿凝固成蓝色奥氏体和紫色渗碳体，按碳守恒算出硬相份额。|f_\theta=\frac{w_E-w_\gamma}{w_\theta-w_\gamma}
+沿线称重|沿右图斜线追踪金点，每凝固一克共晶液就新增约零点四八克渗碳体，直到液体耗尽。|m_\theta=f_\theta(m_{L,0}-m_L)
+假设每份试样一百克且沿亚稳相图凝固，约一千一百四十七摄氏度时，含碳百分之三点五的试样还剩约六十三点五克液体，网宽为示意。
+锅壁放大剖面
+凝固质量轨迹
+缓慢冷却铁水
+===画面===
+const bulkCarbon=k===0?4.30:3.50, gammaCarbon=2.11, eutecticCarbon=4.30, cementiteCarbon=6.67;
+const eutecticLiquid=100*(bulkCarbon-gammaCarbon)/(eutecticCarbon-gammaCarbon), cementiteShare=(eutecticCarbon-gammaCarbon)/(cementiteCarbon-gammaCarbon);
+const primaryProgress=ease(t,0,1/3), eutecticProgress=ease(t,1/3,0.95), primaryGrowth=(100-eutecticLiquid)*primaryProgress/100;
+const liquidBeforeEutectic=100*(1-primaryGrowth), liquidMass=liquidBeforeEutectic-eutecticLiquid*eutecticProgress, cementiteMass=cementiteShare*eutecticLiquid*eutecticProgress;
+const frontY=95+171*eutecticProgress, graphX=393+2.02*liquidMass, graphY=244-3.76*cementiteMass;
+const cornerX=393+2.02*eutecticLiquid, endY=244-3.76*cementiteShare*eutecticLiquid;
+arc(128,21,89,0.21,2.93,muted,5);
+arc(128,21,80,0.23,2.91,ink,2);
+line(215,40,272,30,muted,7);
+line(216,38,271,28,ink,2);
+frame(103,95,50,16,gold,1.5,0.85,3);
+dash(103,110,38,125,muted,1,0.65);
+dash(153,110,276,125,muted,1,0.65);
+box(38,125,238,141,aqua,0.23,10);
+for(let i=0;i<3;i++){
+const stemX=75+82*i, stemTop=195-59*primaryProgress, stemBottom=195+58*primaryProgress;
+if(k===1){
+line(stemX,stemTop,stemX,stemBottom,blue,4+10*primaryProgress,0.25+0.7*primaryProgress);
+for(let j=0;j<4;j++){
+const branchY=143+29*j, rootY=lerp(195,branchY,primaryProgress);
+line(stemX,rootY,stemX-25*primaryProgress,rootY-12*primaryProgress,blue,5+4*primaryProgress,0.2+0.75*primaryProgress);
+line(stemX,rootY+5*primaryProgress,stemX+25*primaryProgress,rootY-7*primaryProgress,blue,5+4*primaryProgress,0.2+0.75*primaryProgress);
+}
+}
+}
+const solidHeight=max(0,min(140,frontY-126));
+if(solidHeight>0){
+box(39,126,236,solidHeight,blue,k===0?0.78:0.42,8);
+for(let i=0;i<3;i++){
+for(let j=0;j<10;j++){
+const strandX=61+82*i+(k===1?55:0), y0=127+13.8*j, fraction=clip((frontY-y0)/13.8);
+const x0=strandX+8*cos(j*pi/2+i), x1=strandX+8*cos((j+1)*pi/2+i);
+if(fraction>0){
+line(x0,y0,lerp(x0,x1,fraction),y0+13.8*fraction,violet,k===0?5:4);
+}
+if(i<2){
+const linkY=154+45*i, linkProgress=clip((frontY-linkY)/26);
+if(j===i+2&&linkProgress>0){
+line(strandX,linkY,strandX+82*linkProgress,linkY+26*linkProgress,violet,4);
+}
+}
+}
+}
+}
+frame(38,125,238,141,muted,2,1,10);
+if(frontY>126&&eutecticProgress<1){
+line(43,frontY,271,frontY,gold,2,0.9);
+}
+for(let i=0;i<5;i++){
+line(393,56+47*i,595,56+47*i,faint,1,0.45);
+line(393+50.5*i,56,393+50.5*i,244,faint,1,0.45);
+}
+arrow(391,244,615,244,muted,1.5);
+arrow(393,246,393,42,muted,1.5);
+mark(604,266,"mL",muted);
+mark(369,47,"mθ",muted);
+dash(393,endY,cornerX,244,muted,1.5,0.78);
+dash(393,endY,415,endY,muted,1,0.65);
+line(595,244,cornerX,244,aqua,2,0.55);
+line(595,244,393+2.02*liquidBeforeEutectic,244,aqua,4);
+line(cornerX,244,graphX,graphY,violet,4,eutecticProgress>0?1:0);
+dash(graphX,graphY,graphX,244,gold,1,0.5);
+dash(393,graphY,graphX,graphY,gold,1,cementiteMass>0?0.55:0);
+ring(595,244,5,ink,1.5);
+ring(393,endY,5,violet,2);
+dot(graphX,graphY,5,gold);
+meter("剩余液体",abs(liquidMass)<1e-10?0:liquidMass,1,"g",aqua);
+meter("渗碳体",cementiteMass,1,"g",violet);

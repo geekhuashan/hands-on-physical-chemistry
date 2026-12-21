@@ -1,0 +1,81 @@
+香精分子挤到零位能时还会互推吗？
+阱深4.14 zJ
+阱深8.28 zJ
+滴中取样|看滴管下方的液滴，再把视线移到放大圈内，拉近一对示意粒子，右侧亮点沿位能曲线移动。|u=4\epsilon[(\sigma/r)^{12}-(\sigma/r)^6]
+沿坡找谷|观察亮点处的短切线，斜率到谷底变为零，左侧成对箭头随之消失，标出两粒子的平衡间距。|F=-du/dr,\quad r_e=2^{1/6}\sigma
+压到过零|继续压到水平零线，亮点处切线仍向右下倾，左侧箭头向外推，加倍阱深时同一间距的力也加倍。|u(\sigma)=0,\quad F(\sigma)=24\epsilon/\sigma
+假设液滴中只有一对有效粒子参与计算，粒子与间距放大示意，压到0.350纳米时主算例的斥力约284皮牛。
+香精滴与粒子
+间距与位能
+拉近粒子
+===画面===
+const progress=ease(t,0,0.97), sigma=0.35, depth=4.14*(1+k), equilibrium=sigma*pow(2,1/6);
+const r=0.68-(0.68-sigma)*progress, q=pow(sigma/r,6), energy=4*depth*(q*q-q), force=24*depth/r*(2*q*q-q);
+const center=155, gap=64+260*(r-sigma), left=center-gap/2, right=center+gap/2, row=218;
+const axisX=365, zeroY=74, xScale=680, yScale=20, endX=603;
+const px=axisX+(r-sigma)*xScale, py=zeroY-energy*yScale, eqX=axisX+(equilibrium-sigma)*xScale, eqY=zeroY+depth*yScale;
+line(320,28,320,272,faint,1);
+oval(155,132,108,11,blue,0.10);
+arc(155,116,108,0.04,pi-0.04,muted,1,0.35);
+oval(155,118,112,20,muted,0.14);
+oval(155,115,112,18,ink,0.08);
+line(43,117,50,128,muted,2);
+line(267,117,260,128,muted,2);
+oval(155,131,105,14,muted,0.19);
+arc(155,120,105,0.05,pi-0.05,ink,1,0.2);
+oval(155,117,66,12,aqua,0.27);
+oval(155,114,60,9,aqua,0.36);
+oval(143,111,31,2,ink,0.48);
+box(141,23,28,48,blue,0.16,8);
+frame(141,23,28,48,muted,2,8);
+box(148,41,14,28,aqua,0.38,3);
+line(146,28,146,64,ink,1,0.62);
+for(let i=0;i<4;i++){
+line(160,32+i*8,166,32+i*8,muted,1);
+}
+line(142,65,152,81,muted,2);
+line(168,65,158,81,muted,2);
+line(152,81,158,81,aqua,2);
+oval(155,96,6,9,aqua,0.85);
+oval(153,94,1.4,3,ink,0.65);
+ring(155,115,6,aqua,1,0.9);
+line(151,120,53,164,aqua,1,0.29);
+line(159,120,257,164,aqua,1,0.29);
+box(43,157,224,120,blue,0.10,35);
+frame(43,157,224,120,aqua,1,0.47,35);
+ring(70.1,row,15,muted,1,0.44);
+ring(239.9,row,15,muted,1,0.44);
+dash(59,row,251,row,faint,1,0.8);
+dot(left,row,21,blue,0.18);
+dot(right,row,21,violet,0.18);
+dot(left,row,14,blue,0.95);
+dot(right,row,14,violet,0.95);
+dot(left-4,row-5,3,ink,0.55);
+dot(right-4,row-5,3,ink,0.55);
+line(left,244,right,244,gold,1,0.72);
+line(left,240,left,249,gold,1);
+line(right,240,right,249,gold,1);
+mark(155,260,"r",gold);
+const reach=28*(1-exp(-abs(force)/26)), dir=sign(force), forceColor=force>0?red:aqua;
+if(reach>0.8){
+arrow(left,row-29,left-dir*reach,row-29,forceColor,2);
+arrow(right,row-29,right+dir*reach,row-29,forceColor,2);
+}
+arrow(axisX,260,axisX,38,muted,1);
+arrow(axisX,zeroY,endX+4,zeroY,muted,1);
+mark(358,30,"u",ink);
+mark(611,61,"r",ink);
+dash(eqX,zeroY,eqX,eqY,aqua,1,0.55);
+dash(axisX,eqY,eqX,eqY,aqua,1,0.55);
+for(let i=0;i<60;i++){
+const a=sigma+(0.70-sigma)*i/60, b=sigma+(0.70-sigma)*(i+1)/60, qa=pow(sigma/a,6), qb=pow(sigma/b,6);
+line(axisX+(a-sigma)*xScale,zeroY-4*depth*(qa*qa-qa)*yScale,axisX+(b-sigma)*xScale,zeroY-4*depth*(qb*qb-qb)*yScale,b>=r?aqua:blue,b>=r?3:2,b>=r?0.9:0.63);
+}
+ring(eqX,eqY,5,aqua,1.5);
+ring(axisX+(0.68-sigma)*xScale,zeroY-4*depth*(pow(sigma/0.68,12)-pow(sigma/0.68,6))*yScale,4,muted,1.5);
+dash(px,zeroY,px,py,gold,1,0.57);
+const slope=force*yScale/xScale, dx=16/sqrt(1+slope*slope), dy=slope*dx;
+line(px-dx,py-dy,px+dx,py+dy,gold,2);
+dot(px,py,5,gold);
+meter("粒子间距",r,3,"nm",blue);
+meter("径向力",force,1,"pN",forceColor);

@@ -1,0 +1,33 @@
+每粒分子的三个长度去哪了？
+放大位置立方体
+两种颜色的立方体各表示一粒分子可取的三维位置。短尺长Λ，边长从Λ增至2Λ时，单粒体积与Λ³之比从1增至8。无相互作用且内部因子取1时，两粒的体积比相乘再除以2!，Q从0.5增至32。
+===画面===
+const s=48+48*t;
+const d=0.32*s;
+const v=pow(1+t,3);
+for(let i=0;i<2;i++){
+const x=145+285*i;
+const y=207;
+const c=i==0?blue:aqua;
+line(x,y,x+s,y,c,3);
+line(x+s,y,x+s,y-s,c,3);
+line(x+s,y-s,x,y-s,c,3);
+line(x,y-s,x,y,c,3);
+line(x,y-s,x+d,y-s-d,c,2);
+line(x+d,y-s-d,x+s+d,y-s-d,c,2);
+line(x+s+d,y-s-d,x+s,y-s,c,2);
+line(x+s+d,y-s-d,x+s+d,y-d,c,2);
+line(x+s+d,y-d,x+s,y,c,2);
+dash(x,y,x+d,y-d,muted,1);
+dash(x+d,y-d,x+s+d,y-d,muted,1);
+dash(x+d,y-d,x+d,y-s-d,muted,1);
+line(x,y+22,x+48,y+22,ink,2);
+line(x,y+17,x,y+27,ink,2);
+line(x+48,y+17,x+48,y+27,ink,2);
+mark(x+24,y+49,"Λ",ink);
+}
+arrow(267,74,408,74,muted,2);
+arrow(408,91,267,91,muted,2);
+mark(337,48,"2!",ink);
+meter("单粒体积比",v,2,"",blue);
+meter("配分函数",v*v/2,2,"",aqua);

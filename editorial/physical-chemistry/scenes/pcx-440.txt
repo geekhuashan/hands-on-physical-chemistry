@@ -1,0 +1,72 @@
+白色盐层溶进水滴多少才停？
+电势差0.5773伏
+电势差0.6365伏
+白层入水|看银丝下沿的白边缩短，水滴里蓝绿离子成对增加，每少一份白盐就各添一份。|\mathrm{AgCl(s)}\rightleftharpoons\mathrm{Ag^+}+\mathrm{Cl^-}
+电势入账|亮银氧化与白层还原的两笔能量相加，电势差乘每摩尔电子的电荷，得到标准自由能。|\Delta_rG^\circ=F(\varphi_1^\circ-\varphi_2^\circ)
+曲线归零|沿曲线追踪金点，离子越多，继续溶解的自由能越高，零线交点处的活度乘积就是平衡值。|K_{\mathrm{sp}}=e^{-\Delta_rG^\circ/(RT)}
+在298.15 K下，假设白层有剩余且活度系数为一，主算例每种离子约13.2微摩尔每升，白边退缩作放大示意。
+银丝上的水滴
+溶解自由能曲线
+推进溶解
+===画面===
+const rt=8.314*298.15, dv=k===0?0.5773:0.6365, dg0=96485*dv, base=exp(-96485*0.5773/(2*rt)), eq=exp(-dg0/(2*rt));
+const u=ease(t,0,0.94), progress=(1-exp(-2*u))/(1-exp(-2)), start=0.04*base, c=lerp(start,eq,progress), fraction=c/base, q=c*c, g=(dg0+rt*log(q))/1000;
+const x0=380, xScale=202, yZero=112, yScale=8.1, xNow=x0+xScale*fraction, yNow=yZero-yScale*g, xEq=x0+xScale*eq/base;
+const edge=143-8*(fraction-0.04), dropLeft=72, dropRight=247;
+oval(160,253,126,15,muted,0.16);
+arc(160,132,119,0.45,2.69,muted,2,0.35);
+oval(160,250,122,12,ink,0.1);
+line(48,250,272,250,muted,1,0.42);
+oval(160,170,88,78,blue,0.19);
+oval(160,175,83,70,blue,0.12);
+line(dropLeft,169,dropRight,169,blue,1,0.22);
+arc(160,170,88,0.32,2.81,blue,2,0.72);
+arc(160,170,88,3.54,5.62,blue,2,0.72);
+arc(160,170,80,3.38,4.33,aqua,2,0.54);
+oval(113,112,17,5,ink,0.16);
+box(31,129,248,25,muted,1,12);
+frame(31,129,248,25,ink,1,0.58,12);
+box(40,132,229,6,ink,0.32,3);
+line(45,137,94,137,ink,2,0.84);
+line(51,150,107,150,ink,1,0.42);
+frame(107,144,124,25,ink,1,0.25,5);
+box(107,144,124,edge-127,ink,0.94,5);
+line(115,149,223,149,ink,2,0.9);
+for(let i=0;i<12;i++){
+const sx=115+i*9.5, sy=144+(edge-127)*(0.45+0.15*sin(i*2.7));
+dot(sx,sy,1.15,muted,0.8);
+}
+dash(114,168,224,168,ink,1,0.5);
+arrow(235,170,235,155,gold,1.5,0.8);
+for(let i=0;i<12;i++){
+const pair=clip(12*fraction-i), row=floor(i/4), col=i-4*row, drift=clip(0.2+14*fraction-i);
+const px=111+col*29+5*sin(i*3.7), py=169+drift*(14+row*19)+2*sin(i*2.8+t*5), spread=4+5*drift;
+dot(px-spread,py,3.4,blue,pair);
+dot(px+spread,py+5,3.4,aqua,pair);
+}
+for(let j=0;j<5;j++){
+const gy=58+j*44;
+line(380,gy,602,gy,faint,1,0.4);
+}
+arrow(380,254,607,254,muted,1.4,0.9);
+arrow(380,254,380,38,muted,1.4,0.9);
+mark(610,271,"c",ink);
+mark(362,37,"ΔG",ink);
+line(380,yZero,602,yZero,muted,1.2,0.7);
+dash(xEq,yZero,xEq,254,aqua,1.3,0.48);
+for(let i=0;i<60;i++){
+const a=lerp(0.04,1.08,i/60), b=lerp(0.04,1.08,(i+1)/60), h=min(b,fraction);
+const ya=yZero-yScale*(dg0+2*rt*log(base*a))/1000, yb=yZero-yScale*(dg0+2*rt*log(base*b))/1000;
+line(x0+xScale*a,ya,x0+xScale*b,yb,blue,2,0.7);
+if(h>a){
+const yh=yZero-yScale*(dg0+2*rt*log(base*h))/1000;
+line(x0+xScale*a,ya,x0+xScale*h,yh,aqua,3,0.95);
+}
+}
+ring(x0+xScale*0.04,yZero-yScale*(dg0+2*rt*log(start))/1000,4,muted,1.4,0.9);
+ring(xEq,yZero,6,aqua,1.5,0.9);
+dash(xNow,yNow,xNow,254,gold,1.2,0.56);
+dash(x0,yNow,xNow,yNow,gold,1.2,0.56);
+dot(xNow,yNow,4.6,gold);
+meter("单种浓度",c*1000000,2,"μmol/L",blue);
+meter("活度积（×10⁻¹⁰）",q*1e10,3,"",aqua);

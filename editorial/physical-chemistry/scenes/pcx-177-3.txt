@@ -1,0 +1,29 @@
+水的量怎么换成体积？
+增加水的量
+蓝色圆柱示意水所占的体积，每层都对应相同份额的水。假设V̄ₐ恒为18毫升每摩尔，水从1摩尔加到3摩尔，体积便从18增至54毫升。忽略溶质占的体积，圆柱的总体积就近似是溶液体积V。
+===画面===
+const n=1+2*t;
+const v=18*n;
+const h=60*n;
+const top=245-h;
+oval(320,245,116,18,blue,0.18);
+box(204,top,232,h,blue,0.13);
+for(let i=0;i<6;i++){
+const y=top+h*i/6;
+oval(320,y,116,18,aqua,0.06);
+arc(320,y,116,0,pi,aqua,1,0);
+line(204,y,436,y,aqua,1,0.45);
+}
+line(204,top,204,245,blue,3);
+line(436,top,436,245,blue,3);
+oval(320,top,116,18,aqua,0.25);
+line(204,top,436,top,aqua,2,0.65);
+oval(320,245,116,18,blue,0.12);
+line(175,top,175,245,gold,2);
+line(165,top,185,top,gold,2);
+line(165,245,185,245,gold,2);
+arrow(470,245,470,top,gold,3);
+mark(145,(top+245)/2,"nₐ",blue);
+mark(500,(top+245)/2,"V",gold);
+meter("水的量",n,2,"摩尔",blue);
+meter("溶液体积",v,1,"毫升",gold);

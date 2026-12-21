@@ -1,0 +1,35 @@
+浓度往下坡，水为何往里走？
+收拢取样两端
+蓝线示意某一时刻膜内弯曲的浓度分布，取D为10⁻⁶平方米每秒。金色两端靠拢，红色下降量除以水平间距，逼近dc/dz。读数中的负坡度再乘−D，就给出朝z正向的青色净通量。
+===画面===
+const a=0.35;
+const b=0.9-0.53*t;
+const ca=0.3-0.16*a-0.04*a*a;
+const cb=0.3-0.16*b-0.04*b*b;
+const xa=100+440*a;
+const xb=100+440*b;
+const ya=240-560*ca;
+const yb=240-560*cb;
+const g=(-0.16-0.04*(a+b))/0.001;
+dash(100,72,540,72,faint,1);
+dash(540,72,540,240,faint,1);
+arrow(80,240,555,240,muted,2);
+arrow(100,250,100,40,muted,2);
+for(let i=0;i<40;i++){
+const u=i/40;
+const v=(i+1)/40;
+line(100+440*u,240-560*(0.3-0.16*u-0.04*u*u),100+440*v,240-560*(0.3-0.16*v-0.04*v*v),blue,3);
+}
+line(170,ya+(170-xa)*(-560*g*0.001/440),500,ya+(500-xa)*(-560*g*0.001/440),gold,2);
+dash(xa,ya,xb,ya,muted,2);
+arrow(xb,ya,xb,yb,red,2);
+dot(xa,ya,5,gold);
+dot(xb,yb,5,gold);
+arrow(375,210,375+100*(-g/200),210,aqua,4);
+mark(571,240,"z",muted);
+mark(76,40,"c",muted);
+mark((xa+xb)/2,ya-23,"Δz",ink);
+mark(xb+30,(ya+yb)/2,"Δc",red);
+mark(352,210,"j",aqua);
+meter("割线坡度",g,1,"mol/m⁴",red);
+meter("对应通量",-0.000001*g,7,"mol/(m²·s)",aqua);

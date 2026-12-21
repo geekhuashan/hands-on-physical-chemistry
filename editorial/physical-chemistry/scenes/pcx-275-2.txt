@@ -1,0 +1,32 @@
+两个产物系数怎么合成Γ？
+调高产物系数
+示意中，青色矩形的宽和高分别代表γᴇ与γᴡ，相乘就是产物系数积。紫色框的两边代表固定为1的γᴀ与γʟ。青色两边都从1拉到2，面积就变为紫框的四倍，所以两块面积相除得到Γ＝4。
+===画面===
+const productGamma = lerp(1, 2, t)
+const reactantGamma = 1
+const ratio = productGamma * productGamma / (reactantGamma * reactantGamma)
+const scale = 83
+const productSide = scale * productGamma
+const reactantSide = scale * reactantGamma
+const base = 221
+const productLeft = 128
+const reactantLeft = 421
+box(productLeft,base-productSide,productSide,productSide,aqua,0.24)
+frame(productLeft,base-productSide,productSide,productSide,aqua,2)
+if(productGamma>1.04){
+line(productLeft+scale,base-productSide,productLeft+scale,base,aqua,1,0.8)
+line(productLeft,base-scale,productLeft+productSide,base-scale,aqua,1,0.8)
+}
+box(reactantLeft,base-reactantSide,reactantSide,reactantSide,violet,0.2)
+frame(reactantLeft,base-reactantSide,reactantSide,reactantSide,violet,2)
+line(productLeft,234,productLeft+productSide,234,aqua,2)
+line(reactantLeft,234,reactantLeft+reactantSide,234,violet,2)
+line(115,base-productSide,115,base,aqua,2)
+line(408,base-reactantSide,408,base,violet,2)
+mark(productLeft+productSide/2,260,"γᴇ",ink)
+mark(reactantLeft+reactantSide/2,260,"γᴀ",ink)
+mark(84,base-productSide/2,"γᴡ",ink)
+mark(378,base-reactantSide/2,"γʟ",ink)
+mark(346,177,"÷",ink)
+meter("产物系数",productGamma,2,"无量纲",aqua)
+meter("系数比",ratio,2,"无量纲",gold)

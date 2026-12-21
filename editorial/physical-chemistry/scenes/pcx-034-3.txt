@@ -1,0 +1,35 @@
+实际体积怎样换成临界刻度？
+展开体积
+取正文乙的临界摩尔体积约0.312升每摩尔作一格，蓝色立体容器的高度保持不动，只沿长度展开。金色截面从第一格移到第二格，Vₘ便从约0.312增到0.624升每摩尔，除以同一V_c，v_r正好从1变成2。
+===画面===
+const v=1+t;
+const x=130+160*v;
+const dx=38;
+const dy=-34;
+dash(85,262,560,262,faint,1);
+box(130,105,x-130,110,blue,0.09);
+line(130,105,x,105,blue,3);
+line(130,215,x,215,blue,3);
+line(130,105,130,215,blue,3);
+line(130,105,168,71,blue,2);
+line(130,215,168,181,blue,2);
+line(168,71,168,181,blue,2);
+line(168,71,x+dx,71,blue,2);
+line(168,181,x+dx,181,blue,2);
+line(x,105,x+dx,71,gold,3);
+line(x,215,x+dx,181,gold,3);
+line(x,105,x,215,gold,4);
+line(x+dx,71,x+dx,181,gold,3);
+dash(290,105,290,215,muted,2);
+dash(290,105,328,71,muted,2);
+line(130,242,450,242,muted,2);
+for(let i=0;i<3;i++){
+line(130+160*i,235,130+160*i,249,muted,2);
+}
+arrow(130,269,x,269,gold,2);
+mark(130,225,"0",muted);
+mark(290,225,"V_c",blue);
+mark(450,225,"2V_c",blue);
+mark(x+dx+34,128,"Vₘ",gold);
+meter("摩尔体积",0.312*v,3,"L/mol",gold)
+meter("约化体积",v,2,"",blue)

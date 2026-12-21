@@ -1,0 +1,72 @@
+液面不动，混合自由能也一样吗？
+理想混合
+混合熵低两成
+量筒升温|两种液体各取一摩尔混合，拖动滑条看温度计上升，量筒虚线标着同温同压下的相加液面。|\Delta V=0
+看两条线|右图横向跟随温度计，纵向读混合自由能除以温度，琥珀点沿水平线移动，斜率始终为零。|\Delta H=-T^2\frac{d(\Delta G/T)}{dT}
+比较高度|切换后看琥珀点和蓝色理想线的高度差，两条线的斜率都为零，混合焓仍为零，自由能却有差别。|\frac{\Delta G}{T}=-\Delta S
+固定压力与配比，理想线读负十一点五二六焦耳每开尔文，对照假设混合熵低两成且与温压无关，液面为示意。
+量筒与温度计
+混合自由能除以温度
+缓缓升温
+===画面===
+const temp=300+10*t,idealRatio=2*8.314*log(0.5),ratio=idealRatio*(k===0?1:0.8);
+const xStart=404,xEnd=590,xNow=lerp(xStart,xEnd,t),yIdeal=74+(-8-idealRatio)*37,yNow=74+(-8-ratio)*37;
+const mercury=lerp(192,72,t);
+const liquidY=108;
+box(65,liquidY,119,137,blue,0.21,9);
+oval(124.5,liquidY,59.5,8,aqua,0.34);
+line(48,liquidY,194,liquidY,muted,1,0.7);
+dash(48,liquidY,194,liquidY,ink,1,0.65);
+line(62,63,62,230,ink,2,0.85);
+line(187,63,187,230,ink,2,0.85);
+arc(79,230,17,pi/2,pi,ink,2,0.85);
+arc(170,230,17,0,pi/2,ink,2,0.85);
+line(79,247,170,247,ink,2,0.85);
+line(55,63,76,63,ink,2,0.85);
+line(173,63,194,63,ink,2,0.85);
+box(95,248,59,9,muted,0.38,3);
+box(69,257,111,10,muted,0.65,4);
+for(let i=0;i<10;i++){
+const tickY=78+15*i,tickLength=i%2===0?13:7;
+line(186-tickLength,tickY,186,tickY,muted,1,0.7);
+}
+for(let i=0;i<20;i++){
+const row=floor(i/4),col=i%4,beadX=81+23*col+4*sin(2.3*i+2*t),beadY=126+23*row+3*cos(1.9*i+2*t);
+dot(beadX,beadY,4,i%2===row%2?aqua:violet,0.88);
+}
+box(221,49,30,181,faint,0.3,15);
+frame(221,49,30,181,muted,1.5,0.9,15);
+dot(236,229,21,faint,0.65);
+ring(236,229,21,muted,1.5,0.9);
+line(236,62,236,229,muted,7,0.42);
+line(236,192,236,229,gold,6,0.35);
+dash(218,192,254,192,muted,1,0.7);
+line(236,mercury,236,229,gold,6,0.95);
+dot(236,229,12,gold);
+dot(236,mercury,4,gold);
+for(let i=0;i<6;i++){
+const tickY=72+24*i;
+line(254,tickY,264,tickY,muted,1.5,0.8);
+}
+for(let i=0;i<5;i++){
+const gridY=74+37*i,gridX=404+46.5*i;
+line(382,gridY,601,gridY,faint,1,0.55);
+line(gridX,65,gridX,243,faint,1,0.55);
+}
+arrow(382,244,605,244,muted,1.6);
+arrow(382,244,382,55,muted,1.6);
+mark(380,35,"ΔG/T",ink);
+mark(607,268,"T",ink);
+line(xStart,yIdeal,xEnd,yIdeal,blue,2.5,0.86);
+if(k===1){
+line(xStart,yNow,xEnd,yNow,violet,2,0.73);
+dash(xNow,yNow,xNow,yIdeal,red,1.5,0.75);
+dot(xNow,yIdeal,4,blue);
+}
+dash(382,yNow,xNow,yNow,muted,1,0.6);
+dash(xNow,max(yIdeal,yNow),xNow,244,muted,1,0.75);
+line(xStart,yNow,xNow,yNow,gold,3,0.85);
+ring(xStart,yNow,5,ink,1.4,0.7);
+dot(xNow,yNow,6,gold);
+meter("温度",temp,1,"K",blue);
+meter("混合自由能",temp*ratio/1000,3,"kJ",blue);

@@ -1,0 +1,82 @@
+加多少配体会让铜片电势降低？
+配体活度0.010
+配体活度0.110
+两杯铜|两杯蓝点数相同，向右杯逐渐加配体，看青圈怎样套住蓝点，杯里的铜总量保持不变。|a_{M,T}\simeq a_M+a_{ML_p}
+算游离|青圈越多，游离铜所占的份额越小，把总铜除以一加络合态与游离态的比值。|a_M\simeq\frac{a_{M,T}}{1+\beta a_L}
+读电势|沿右图从无配体的零点追踪金点，取分母的自然对数再乘负系数，读出电势比左杯低多少。|\Delta\varphi=-\frac{RT}{2F}\ln(1+\beta a_L)
+假设活度系数近一且无净电流，粒子仅作示意，二百九十八开尔文时配体活度零点零一令平衡电势降低约二十九点六毫伏。
+双杯镀液
+平衡电势差
+向右杯加配体
+===画面===
+const u=ease(t,0,0.92), limit=k===0?0.010:0.110, ligand=limit*u;
+const beta=900, ratio=1+beta*ligand, free=1/ratio;
+const scale=1000*8.314*298/(2*96485), shift=-scale*log(ratio);
+const gx=375, gy=55, gw=222, gh=190, depth=65;
+const px=gx+gw*u, py=gy-gh*shift/depth;
+box(0,0,640,300,faint);
+line(320,27,320,273,faint,1,0.65);
+for(let i=0;i<2;i++){
+const x=30+i*135, cx=x+55;
+oval(cx,254,57,12,faint,0.55);
+box(x+4,103,110,145,blue,0.17,12);
+oval(cx+4,104,55,8,blue,0.31);
+arc(cx+4,104,53,0.12,pi-0.12,blue,1,0.12);
+line(x+4,105,x+114,105,blue,1,0.65);
+box(x+2,79,6,158,ink,0.07,3);
+line(x,77,x+3,231,muted,2);
+line(x+118,77,x+115,231,muted,2);
+line(x+15,249,x+103,249,muted,2);
+arc(x+20,231,17,pi/2,pi,muted,2);
+arc(x+98,231,17,0,pi/2,muted,2);
+line(x,77,x+118,77,ink,2,0.8);
+for(let j=0;j<6;j++){
+const yy=122+j*20;
+line(x+103-(j%2)*4,yy,x+113,yy,muted,1,0.55);
+}
+box(x+12,67,17,142,"#ba795b",1,3);
+box(x+13,107,4,99,"#f2b08b",0.85,2);
+box(x+8,62,25,25,muted,1,5);
+box(x+11,65,19,8,ink,0.72,3);
+line(x+20,62,x+20,44,muted,2);
+line(x+20,44,x+39,44,muted,2);
+for(let j=0;j<20;j++){
+const xx=x+40+(j%4)*17+2*sin(j*3+u*5), yy=123+floor(j/4)*25+3*cos(j*2+u*6);
+const bound=i===0?0:1-clip(20*free-j);
+ring(xx,yy,6.5,aqua,1.8,bound);
+dot(xx,yy,2.9,blue);
+}
+}
+box(235,30,42,16,muted,0.2,5);
+frame(235,30,42,16,muted,1,0.85,5);
+box(241,37,30,5,aqua,0.25+0.65*u,2);
+line(248,46,248,56,muted,2);
+line(264,46,264,56,muted,2);
+line(248,56,256,66,muted,2);
+line(264,56,256,66,muted,2);
+oval(256,73+24*u,3.5,5,aqua,0.35+0.65*u);
+for(let i=0;i<5;i++){
+const yy=gy+i*gh/4, xx=gx+i*gw/4;
+line(gx,yy,gx+gw,yy,faint,1,0.65);
+line(xx,gy,xx,gy+gh,faint,1,0.65);
+}
+arrow(gx,gy+gh+3,gx,gy-18,muted,1.5);
+arrow(gx,gy,gx+gw+13,gy,muted,1.5);
+mark(353,126,"Δφ",ink);
+mark(591,31,"aL",ink);
+for(let i=0;i<64;i++){
+const a=i/64, b=(i+1)/64, c=min(b,u);
+const y0=gy+gh*scale*log(1+beta*limit*a)/depth;
+const y1=gy+gh*scale*log(1+beta*limit*b)/depth;
+const yc=gy+gh*scale*log(1+beta*limit*c)/depth;
+line(gx+gw*a,y0,gx+gw*b,y1,blue,2,0.44);
+if(u>a){
+line(gx+gw*a,y0,gx+gw*c,yc,aqua,3);
+}
+}
+dash(px,gy,px,py,muted,1.4,0.8);
+dash(gx,py,px,py,gold,1.4,0.75);
+ring(gx,gy,4,ink,1.4);
+dot(px,py,5,gold);
+meter("游离铜",100*free,1,"%",blue);
+meter("电势差",shift,1,"mV",gold);

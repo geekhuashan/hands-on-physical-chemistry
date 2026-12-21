@@ -1,0 +1,34 @@
+为什么负半次方要取倒数？
+提高快档板速
+青绿矩形是面积固定为1的示意，灰虚线框是起点。n取0.5，快慢速率比拉到4时，横边取它的平方根，变成2。面积要保持1，竖边就得取倒数，变成一半，正好是黏度比。
+===画面===
+const ratio = 1+3*t
+const root = sqrt(ratio)
+const etaRatio = 1/root
+const x = 168
+const bottom = 229
+const side = 152
+const w = side*root
+const h = side*etaRatio
+const top = bottom-h
+const right = x+w
+box(x,top,w,h,aqua,0.24)
+dash(x,bottom-side,x+side,bottom-side,muted,2,0.72)
+dash(x+side,bottom-side,x+side,bottom,muted,2,0.72)
+line(x,top,right,top,aqua,3)
+line(right,top,right,bottom,aqua,3)
+line(x,top,x,bottom,aqua,3)
+line(x,bottom,right,bottom,aqua,3)
+line(x,235,x,258,muted,1)
+line(right,235,right,258,muted,1)
+line(x,251,right,251,gold,3)
+line(x,245,x,257,gold,2)
+line(right,245,right,257,gold,2)
+line(x-34,top,x-7,top,muted,1)
+line(x-34,bottom,x-7,bottom,muted,1)
+line(x-27,top,x-27,bottom,violet,3)
+line(x-33,top,x-21,top,violet,2)
+line(x-33,bottom,x-21,bottom,violet,2)
+mark(x+w/2,top+h/2,"1",ink)
+meter("速率比",ratio,2,"倍",gold)
+meter("黏度比",etaRatio,2,"倍",violet)

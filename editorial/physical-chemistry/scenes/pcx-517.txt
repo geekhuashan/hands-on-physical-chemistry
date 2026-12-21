@@ -1,0 +1,72 @@
+电流翻倍，阴极要多吃多少二氧化碳？
+终点10安
+终点20安
+气从哪进|沿右侧青绿进气管看二氧化碳进入阴极，与氧气一起接收导线送来的电子。|\frac12\mathrm{O_2}+\mathrm{CO}_{2,c}+2e^-\to\mathrm{CO_3^{2-}}
+穿过夹层|青绿碳酸根穿过蓝色夹层向左走，到阳极和氢气反应，放出二氧化碳和两个电子。|\mathrm{H_2}+\mathrm{CO_3^{2-}}\to\mathrm{H_2O}+\mathrm{CO}_{2,a}+2e^-
+电流算碳|沿右图虚线从电流读到搬运速率，每摩尔二氧化碳对应两摩尔电子所带的电荷。|\dot n_{\mathrm{CO_2}}=\frac{I}{2F}
+假设供气充足，各读数对应稳态，十安时每小时搬运约零点一八七摩尔二氧化碳，粒子疏密仅作示意。
+熔融碳酸盐电池
+电流与搬运速率
+逐步调大电流
+===画面===
+const endI=k===0?10:20, amps=endI*lerp(0.2,1,t), rate=3600*amps/192970;
+const travel=(endI/10)*(1.2*t+2.4*t*t), glow=amps/20;
+box(54,99,206,153,muted,0.14,14);
+box(64,108,48,135,gold,0.1,8);
+box(207,108,43,135,aqua,0.11,8);
+box(116,102,87,147,blue,0.21,4);
+frame(54,99,206,153,muted,2,1,14);
+for(let i=0;i<8;i++){
+const yy=113+17*i;
+line(121,yy,198,yy,faint,1,0.48);
+dot(111,yy,2.3,gold,0.65);
+dot(207,yy,2.3,aqua,0.65);
+}
+box(107,103,9,145,gold,0.62,3);
+box(203,103,9,145,aqua,0.65,3);
+line(111,101,111,50,muted,3);
+line(111,50,207,50,muted,3);
+line(207,50,207,101,muted,3);
+dot(159,50,21,gold,0.06+0.22*glow);
+ring(159,50,14,gold,2);
+line(151,57,166,43,gold,1.4);
+line(151,43,166,57,gold,1.4);
+line(25,122,62,122,blue,9,0.29);
+arrow(25,122,77,122,blue,2);
+line(246,122,289,122,aqua,9,0.27);
+arrow(289,122,234,122,aqua,2);
+line(25,226,62,226,aqua,9,0.27);
+arrow(77,226,25,226,aqua,2);
+arrow(224,158,224,177,aqua,2,0.65);
+arrow(190,182,130,182,aqua,2,0.58);
+arrow(86,190,86,216,aqua,2,0.65);
+for(let i=0;i<6;i++){
+const z=travel+i/6, p=z-floor(z), lane=176+12*(i-2.5)/2.5;
+const cx=p<0.19?lerp(286,226,p/0.19):p<0.37?226:p<0.68?lerp(226,90,(p-0.37)/0.31):p<0.84?90:lerp(90,28,(p-0.84)/0.16);
+const cy=p<0.19?122:p<0.37?lerp(122,lane,(p-0.19)/0.18):p<0.68?lane:p<0.84?lerp(lane,226,(p-0.68)/0.16):226;
+dot(cx,cy,p>=0.37&&p<0.68?4.5:3.2,aqua,0.96);
+}
+for(let i=0;i<4;i++){
+const z=travel+i/4, s=194*(z-floor(z));
+const ex=s<49?111:s<145?62+s:207, ey=s<49?99-s:s<145?50:s-95;
+dot(ex,ey,3.2,gold);
+}
+const ox=376, oy=251, sx=10.6, sy=510, x=ox+sx*amps, y=oy-sy*rate;
+const refY=oy-sy*3600*20/192970, startX=ox+sx*endI*0.2, startY=oy-sy*3600*endI*0.2/192970;
+for(let i=1;i<5;i++){
+line(ox,oy-45*i,600,oy-45*i,faint,1,0.55);
+line(ox+53*i,57,ox+53*i,oy,faint,1,0.55);
+}
+arrow(ox,oy,606,oy,muted,2);
+arrow(ox,oy,ox,49,muted,2);
+mark(604,269,"I",ink);
+mark(353,53,"ṅ",ink);
+line(ox,oy,ox+212,refY,blue,3,0.66);
+line(startX,startY,x,y,aqua,4);
+ring(startX,startY,5,muted,1.6);
+dash(x,oy,x,y,gold,1.5,0.8);
+dash(ox,y,x,y,gold,1.5,0.8);
+ring(x,y,9,gold,1.4,0.65);
+dot(x,y,5,gold);
+meter("电流",amps,1,"A",gold);
+meter("搬运速率",rate,3,"mol/h",aqua);

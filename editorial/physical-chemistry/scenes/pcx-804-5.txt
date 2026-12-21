@@ -1,0 +1,39 @@
+等四倍久，进盐慢多少？
+延长浸泡时间
+金线标出盐迹的特征深度ℓ，蓝色越深表示浓度升幅越大。浸泡时间从100秒增到400秒，金线随时间的平方根加倍，表示切面通量的蓝箭头缩到一半，仍指向组织内部。
+===画面===
+const seconds=lerp(100,400,t)
+const length=2*sqrt(0.000000001*seconds)*1000
+const j=100*sqrt(0.000000001/(pi*seconds))
+const speed=j*1000000
+const cut=161
+const reach=cut+235*length
+box(cut,82,410,123,aqua,0.17,34)
+for(let i=0;i<100;i++){
+const x=4.1*i
+const eta=(x+2.05)/(235*length)
+const p=1/(1+0.3275911*eta)
+const u=p*(0.254829592+p*(-0.284496736+p*(1.421413741+p*(-1.453152027+p*1.061405429))))*exp(-eta*eta)
+const end=max(0,x+4.1-376)
+const inset=max(1,34-sqrt(max(0,34*34-end*end)))
+box(cut+x,82+inset,4.1,123-2*inset,blue,0.38*u)
+}
+line(cut,82,537,82,aqua,3)
+line(cut,205,537,205,aqua,3)
+arc(537,116,34,4.712389,6.283185,aqua,3)
+line(571,116,571,171,aqua,3)
+arc(537,171,34,0,1.570796,aqua,3)
+oval(cut,143.5,21,61.5,aqua,0.45)
+line(cut,82,cut,205,blue,2)
+for(let i=0;i<3;i++){
+const y=114+29*i
+arrow(cut-0.67*speed,y,cut,y,blue,3)
+}
+dash(reach,87,reach,220,gold,2)
+line(cut,228,reach,228,gold,3)
+line(cut,222,cut,234,gold,2)
+line(reach,222,reach,234,gold,2)
+mark(105,66,"j",blue)
+mark((cut+reach)/2,254,"ℓ",gold)
+meter("浸泡时间",seconds,0,"s",gold)
+meter("切面通量",speed,speed>=100?0:1,"μmol/(m²·s)",blue)

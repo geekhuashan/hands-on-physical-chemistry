@@ -1,0 +1,38 @@
+多用的围栏怎么折成面积？
+放长横边
+每多用一米围栏扣掉两平方米。灰虚线标出原横边的终点。两道蓝边各放长一米，就多用两米围栏，新添五平方米地，其中红色四平方米抵扣围栏用量，金色一平方米是ℒ的净增量。
+===画面===
+const h=2*t
+const x=7+h
+const y=5
+const P=24
+const cost=2
+const extra=2*x+2*y-P
+const s=36
+const left=126
+const top=57
+const base=top+s*y
+const old=left+7*s
+const right=left+s*x
+const split=top+2*cost*s
+box(left,top,old-left,base-top,aqua,0.17,0)
+box(old,top,right-old,split-top,red,0.28,0)
+box(old,split,right-old,base-split,gold,0.58,0)
+line(left,top,right,top,blue,4,1)
+line(left,base,right,base,blue,4,1)
+line(left,top,left,base,ink,3,1)
+line(right,top,right,base,ink,3,1)
+line(old,split,right,split,red,2,0.8)
+dash(old,top-8,old,base+8,muted,2,1)
+dot(left,top,5,ink)
+dot(left,base,5,ink)
+dot(right,top,5,blue)
+dot(right,base,5,blue)
+line(right+17,top,right+17,split,red,2,1)
+line(right+12,top,right+22,top,red,2,1)
+line(right+12,split,right+22,split,red,2,1)
+mark(right+49,(top+split)/2,"2λ",red)
+mark((left+right)/2,262,"x",blue)
+mark(100,(top+base)/2,"y",aqua)
+meter("多用围栏",extra,2,"米",blue)
+meter("扣后面积",x*y-cost*extra,2,"平方米",gold)

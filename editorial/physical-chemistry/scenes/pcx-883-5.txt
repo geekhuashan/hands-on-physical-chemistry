@@ -1,0 +1,29 @@
+三十度怎么正好取一半？
+降低势垒
+左侧示意扇片扫过90°，是30°的三倍，紫色半径在横向的投影为零，所以括号里的1加0仍是1。右侧整块的高度是V₃，紫色下半块就是V。拖动时角度固定，整块从12降到6，下半块便从6降到3。
+===画面===
+const v3=12-6*t
+const v=v3/2
+const y=230-14*v3
+const mid=230-14*v
+line(72,230,568,230,muted,2)
+line(82,159,274,159,muted,2)
+line(173,85,173,216,muted,2)
+arc(173,159,62,-pi/2,0,blue,2)
+arc(173,159,35,-pi/2,0,violet,3)
+arrow(173,159,173,97,violet,4)
+dot(173,159,5,violet)
+dash(173,165,173,225,violet,1)
+mark(198,111,"3φ",violet)
+mark(173,249,"0",muted)
+box(339,y,169,14*v3,blue,0.16)
+box(339,mid,169,14*v,violet,0.38)
+frame(339,y,169,14*v3,blue,2)
+line(339,mid,508,mid,violet,3)
+line(524,y,524,230,blue,2)
+line(517,y,531,y,blue,2)
+line(517,230,531,230,blue,2)
+mark(556,(y+230)/2,"V₃",blue)
+mark(424,(mid+230)/2,"V",ink)
+meter("势垒",v3,1,"kJ/mol",blue)
+meter("摩尔势能",v,1,"kJ/mol",violet)

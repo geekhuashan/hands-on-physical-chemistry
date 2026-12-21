@@ -1,0 +1,76 @@
+同样压差下，粗管一分钟能多流多少油？
+半径0.25毫米
+半径0.50毫米
+推油入管|看左侧压力箭头逐渐拉长，同轴液芯的半径决定受推端面的面积，端面推力由侧面拖力平衡。|\Delta p\,\pi r^2=\tau(r)\,2\pi rL
+分层滑动|看细管中央的亮点跑得最快，越靠壁面越慢，用壁面速度为零把剪切关系积分成速度剖面。|u(r)=\frac{\Delta p(R^2-r^2)}{4\eta L}
+薄环求和|右图每条窄带的面积乘上二倍圆周率就是一圈薄环的流量，全部相加得到杯口瞬时流量。|Q=2\pi\int_0^R ur\,dr=\frac{\pi R^4\Delta p}{8\eta L}
+假设牛顿油在十厘米长管内随压差缓升保持充分发展层流，杯中液位示意放大，细管在千帕时每分钟约流出零点零零九二毫升。
+长管接油
+薄环流量
+缓慢升压
+===画面===
+const ramp=min(t/0.94,1), radius=(k===0?0.25:0.50), ratio=radius/0.50, pressure=1000*ramp, radiusM=radius/1000;
+const rate=pi*pow(radiusM,4)*pressure/(8*0.10*0.10)*60000000;
+const halfWidth=36*ratio, midY=132, tubeStart=88, tubeEnd=224;
+const accumulatedRamp=ramp*(t-0.47*ramp)/0.53, collected=pow(ratio,4)*accumulatedRamp, fluidY=259-56*collected;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(33,80,56,97,blue,0.24,9);
+box(35,105,53,69,aqua,0.21,6);
+line(36,105,88,105,aqua,2,0.75);
+frame(33,80,56,97,muted,2,9);
+line(61,58,61,80,muted,4);
+dot(61,57,10,blue,0.35);
+ring(61,57,10,muted,2);
+line(61,57,61+6*sin(2*ramp-1),57-6*cos(2*ramp-1),gold,2);
+box(87,midY-halfWidth,137,2*halfWidth,aqua,0.22,2);
+line(88,midY,223,midY,faint,1,0.75);
+dash(97,midY-halfWidth+3,97,midY+halfWidth-3,muted,1,0.75);
+for(let i=0;i<9;i++){
+const layer=(i-4)/4, layerY=midY+(halfWidth-3)*layer;
+const travel=226*ratio*ratio*(1-layer*layer)*accumulatedRamp;
+for(let j=0;j<3;j++){
+const phase=(11+41*j+travel)/126, beadX=92+126*(phase-floor(phase));
+dot(beadX,layerY,i===4?3:2,i===4?gold:aqua,0.9);
+}
+}
+line(87,midY-halfWidth,224,midY-halfWidth,ink,3,0.9);
+line(87,midY+halfWidth,224,midY+halfWidth,ink,3,0.9);
+oval(224,midY,4,halfWidth,blue,0.42);
+line(224,midY-halfWidth,224,midY+halfWidth,aqua,2,0.8);
+if(ramp>0){
+arrow(102,midY-halfWidth-14,102+91*ramp,midY-halfWidth-14,gold,2);
+line(227,midY+4,232,188,aqua,1+4*ratio*ratio*ramp,0.8*ramp);
+line(232,188,236,fluidY,aqua,1+4*ratio*ratio*ramp,0.8*ramp);
+box(205,fluidY,76,259-fluidY,aqua,0.43,3);
+line(207,fluidY,279,fluidY,aqua,2,0.8);
+}
+line(203,191,203,261,muted,2);
+line(203,261,283,261,muted,2);
+line(283,261,283,191,muted,2);
+for(let i=0;i<5;i++){
+line(272,208+10*i,282,208+10*i,muted,1,0.75);
+}
+const axisX=385, axisY=236, plotW=201, edgeX=axisX+plotW*ratio, peakX=axisX+plotW*ratio/sqrt(3), peakY=axisY-157*pow(ratio,3)*ramp;
+for(let i=0;i<5;i++){
+line(axisX,76+40*i,596,76+40*i,faint,1,0.6);
+line(axisX+50*i,76,axisX+50*i,axisY,faint,1,0.6);
+}
+for(let i=0;i<48;i++){
+const s=i/48, next=(i+1)/48, x=axisX+plotW*ratio*s, nextX=axisX+plotW*ratio*next;
+const amplitude=157*pow(ratio,3)*ramp*3*sqrt(3)/2;
+const y=axisY-amplitude*s*(1-s*s), nextY=axisY-amplitude*next*(1-next*next);
+line((x+nextX)/2,axisY,(x+nextX)/2,(y+nextY)/2,aqua,plotW*ratio/48,0.28);
+line(x,y,nextX,nextY,aqua,2.5,1);
+}
+arrow(axisX,axisY,601,axisY,muted,2);
+arrow(axisX,axisY,axisX,62,muted,2);
+dash(peakX,peakY,peakX,axisY,gold,1,0.72);
+dash(axisX,peakY,peakX,peakY,gold,1,0.72);
+dot(peakX,peakY,4,gold);
+dot(edgeX,axisY,3,aqua);
+mark(366,57,"ur",ink);
+mark(601,258,"r",ink);
+mark(edgeX,258,"R",aqua);
+meter("压差",pressure,0,"Pa",gold);
+meter("流量",rate,4,"mL/min",aqua);

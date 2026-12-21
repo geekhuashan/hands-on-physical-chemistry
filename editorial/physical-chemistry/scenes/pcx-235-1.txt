@@ -1,0 +1,27 @@
+新长的薄层带走多少溶质？
+推进凝固
+蓝色是旧固体，金色薄片的宽度代表新长的一小份质量 dfₛ。薄片每100克含 kcₗ 克溶质，再乘 dfₛ，就得到它从全锅带走的溶质份额。红箭头从余液指向薄片，负号记的是余液少了这笔溶质。
+===画面===
+const f = 0.75*t
+const step = 0.01
+const liquid = 1/sqrt(1-f)
+const solid = 0.50*liquid
+const front = 56+528*f
+const slice = 528*step
+const tip = front+slice
+box(56,106,528,100,aqua,0.14+0.10*(liquid-1),7)
+if (f>0) {
+box(56,106,528*f,100,blue,0.32)
+}
+box(front,106,slice,100,gold)
+frame(56,106,528,100,ink,2,7)
+line(front,106,front,206,blue,1,0.75)
+line(tip,106,tip,206,gold,2)
+arrow(tip+28+33*liquid,156,tip+7,156,red,3)
+mark(tip+30+16*liquid,130,"−",red)
+dash(front,212,front,232,muted,1)
+dash(tip,212,tip+17,232,muted,1)
+mark(tip+20,253,"dfₛ",gold)
+mark(550,77,"cₗ",aqua)
+meter("新层浓度",solid,2,"质量%",gold)
+meter("余液少掉",1000*solid*step,1,"毫克/100克合金",red)

@@ -1,0 +1,74 @@
+拉出新水面，手的功够付账吗？
+斜率一倍
+斜率两倍
+拉开水面|左侧金色活动边向右移动，青色带是新增的单个水面，蓝箭头表示外力沿位移做功。|\mathrm dW=\gamma L\,\mathrm dx=\gamma\,\mathrm dA
+环境补热|上方青色箭头随拉开持续送热，右侧青色区域随面积累积，负斜率越陡吸热越多。|q=-T(\partial\gamma/\partial T)_p\Delta A
+合并账本|右图金点沿总能量线爬升，下方蓝区累计机械功，上方青区累计吸热，两者相加得到表面焓。|\Delta H^\sigma=W+q
+示意将单个水面展开放大，假设恒温300 K且可逆，新增0.010平方米时功为0.72毫焦，扣除润湿等贡献。
+单个水面
+能量随面积
+慢慢拉开活动边
+===画面===
+const u=ease(t,0,0.9), slope=k===0?0.00015:0.00030;
+const area=0.010*u, work=0.072*area*1000, heat=300*slope*area*1000;
+const edge=104+152*u, px=380+220*u, wy=246-110*work, hy=246-110*(work+heat);
+box(20,18,274,264,ink,0.025,14);
+box(348,18,272,264,ink,0.025,14);
+box(42,86,232,146,muted,0.12,10);
+frame(42,86,232,146,muted,2,0.6,10);
+box(58,104,46,106,blue,0.26,3);
+box(104,104,max(0.01,edge-104),106,aqua,0.19);
+for(let i=0;i<7;i++){
+const yy=112+i*15;
+line(61,yy,edge-5,yy,blue,1,0.25);
+}
+for(let i=0;i<10;i++){
+const xx=66+i*20;
+line(xx,218,xx,224,muted,1,0.8);
+}
+line(56,100,265,100,ink,3,0.8);
+line(56,214,265,214,ink,3,0.8);
+line(57,100,57,214,ink,4,0.9);
+dash(104,96,104,218,muted,1,0.7);
+box(edge-4,96,8,122,gold,1,3);
+ring(edge,157,8,gold,2);
+arrow(edge+12,157,min(286,edge+32),157,blue,3);
+arrow(73,65,73,91,aqua,2,0.7);
+arrow(139,59,139,91,aqua,2,0.35+0.55*u);
+arrow(205,65,205,91,aqua,2,0.35+0.55*u);
+for(let i=0;i<5;i++){
+const f=clip(u*5-i), xx=114+i*29;
+if(edge>xx+6){
+arrow(xx,119+12*f,xx,144+12*f,aqua,2,0.65);
+}
+}
+line(104,251,edge,251,gold,2);
+line(104,246,104,256,gold,2);
+line(edge,246,edge,256,gold,2);
+for(let i=0;i<4;i++){
+const yy=246-i*55;
+line(380,yy,600,yy,faint,1,0.6);
+}
+for(let i=0;i<50;i++){
+const a=i/50, b=(i+1)/50, x1=380+220*a, x2=380+220*b;
+const w1=0.72*a, w2=0.72*b, h1=(0.72+300*slope*10)*a, h2=(0.72+300*slope*10)*b;
+if(a<u){
+const c=min(b,u), xc=380+220*(a+c)/2, wc=0.72*(a+c)/2, hc=(0.72+300*slope*10)*(a+c)/2;
+line(xc,246,xc,246-110*wc,blue,220*(c-a),0.4);
+line(xc,246-110*wc,xc,246-110*hc,aqua,220*(c-a),0.4);
+}
+line(x1,246-110*w1,x2,246-110*w2,blue,2,0.8);
+line(x1,246-110*h1,x2,246-110*h2,aqua,2,0.8);
+}
+arrow(380,246,610,246,muted,2);
+arrow(380,246,380,42,muted,2);
+mark(609,267,"A",ink);
+mark(365,38,"E",ink);
+dash(px,246,px,hy,gold,1,0.7);
+dash(381,hy,px,hy,gold,1,0.5);
+line(px,wy,px,hy,gold,4,0.9);
+dot(px,wy,4,blue);
+dot(px,hy,6,gold);
+ring(380,246,4,ink,1,0.8);
+meter("机械功",work,2,"mJ",blue);
+meter("吸热",heat,2,"mJ",aqua);

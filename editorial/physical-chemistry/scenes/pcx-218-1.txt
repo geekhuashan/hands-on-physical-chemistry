@@ -1,0 +1,29 @@
+为什么各一半就取中点？
+改变液相配比
+横轴往右，A的份额变大，蓝色分压从0升到8千帕，青色分压从2降到0千帕。金点的高度始终是两份分压相加。滑到正中时，两项各取纯液值的一半，4加1就是5千帕。
+===画面===
+const xA=t
+const pA=8*xA
+const pB=2*(1-xA)
+const pId=pA+pB
+const x=110+420*xA
+const yA=240-23*pA
+const yB=240-23*pB
+const yId=240-23*pId
+dash(92,125,543,125,faint,2)
+dash(320,45,320,240,faint,2)
+arrow(92,240,565,240,muted,2)
+arrow(92,240,92,39,muted,2)
+line(110,240,110,246,muted,2)
+line(530,240,530,246,muted,2)
+mark(62,52,"p",muted)
+mark(580,260,"x_A",muted)
+line(110,240,530,56,blue,2)
+line(110,194,530,240,aqua,2)
+line(110,194,530,56,ink,3)
+dash(x,240,x,yId,muted,1)
+dot(x,yA,5,blue)
+dot(x,yB,5,aqua)
+ring(x,yId,9,gold,3)
+meter("A的份额",xA,2,"无量纲",blue)
+meter("理想总压",pId,2,"千帕",gold)

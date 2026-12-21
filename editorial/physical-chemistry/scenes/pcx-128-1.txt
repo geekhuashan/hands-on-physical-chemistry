@@ -1,0 +1,37 @@
+为什么温度一升要扣两块？
+缩小温差
+蓝框的宽是原温度T，高是原来的G/T。把旧高度延伸到新宽后，顶部红带分成两块，左块是G减少的面积，右块是延伸时多算的面积。扣除两块后，金框的高度就是新的G/T。
+===画面===
+const temp = 293
+const step = lerp(20,3,t)
+const energy = 6000
+const change = -10*step
+const left = 82
+const base = 232
+const edge = left+1.35*temp
+const next = left+1.35*(temp+step)
+const oldTop = base-7.2*energy/temp
+const newTop = base-7.2*(energy+change)/(temp+step)
+const extra = energy*step/temp
+const cut = left+(next-left)*(-change)/(extra-change)
+box(left,newTop,next-left,base-newTop,blue,0.23)
+box(left,oldTop,cut-left,newTop-oldTop,red,0.78)
+box(cut,oldTop,next-cut,newTop-oldTop,red,0.38)
+frame(left,oldTop,edge-left,base-oldTop,blue,2,0.65)
+frame(left,newTop,next-left,base-newTop,gold,2)
+dash(next,newTop,550,newTop,muted,1)
+line(550,newTop,550,base,ink,1)
+line(544,newTop,556,newTop,ink,1)
+line(544,base,556,base,ink,1)
+line(left,245,edge,245,muted,1)
+line(edge,245,edge,253,muted,1)
+line(edge,253,next,253,red,2)
+line(next,247,next,259,red,1)
+line(150,58,(left+cut)/2,oldTop,red,1)
+mark(150,43,"ΔG",red)
+mark(270,165,"G",blue)
+mark(279,268,"T",ink)
+mark(492,273,"ΔT",red)
+mark(586,166,"G/T",ink)
+meter("分子项",change/(temp+step),2,"J/K",red)
+meter("分母项",-extra/(temp+step),2,"J/K",red)

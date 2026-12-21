@@ -1,0 +1,33 @@
+钾还在穿膜，怎么就平衡了？
+增大电力回拉
+温度取310开尔文，外内活度比固定为0.10。蓝箭头向外，红箭头向内，粗细表示相对通量。向外的电位能代价升至每摩尔约5.93千焦时，两侧电化学势相等，双向通量相等。
+===画面===
+const drive = 8.314*310*log(10)/1000
+const cost = drive*t
+const returnRate = exp((t-1)*log(10))
+frame(63,66,514,181,ink,2,12)
+box(65,91,510,154,aqua,0.11,9)
+line(66,91,574,91,aqua,2,0.5)
+line(320,67,320,126,muted,7)
+line(320,159,320,177,muted,7)
+line(320,210,320,246,muted,7)
+for(let i=0;i<10;i++){
+const x = 93+35*(i%5)
+const y = 110+118*floor(i/5)+5*(i%2)
+dot(x,y,5,blue,0.72)
+}
+dot(539,112,5,blue,0.72)
+for(let i=0;i<3;i++){
+dot(306,104+61*i,4,red,0.8*t)
+dot(334,104+61*i,4,blue,0.8*t)
+}
+arrow(200,143,440,143,blue,3)
+arrow(440,194,200,194,red,3*returnRate)
+const outward = 4*t-floor(4*t)
+const returnPhase = 4*(returnRate-0.1)/log(10)
+const inward = returnPhase-floor(returnPhase)
+dot(203+231*outward,143,7,blue)
+dot(436-231*inward,194,7,red)
+mark(320,40,"K⁺",ink)
+meter("扩散驱力",drive,2,"kJ/mol",aqua)
+meter("电力代价",cost,2,"kJ/mol",blue)

@@ -1,0 +1,34 @@
+油量翻倍，半径要长多少？
+试调新滴半径
+左边两颗油滴的蓝线各长 r。右边试画的球从同样大开始，半径拖到约 12.6 微米，体积才和左边两颗加起来一样。球体积都有同一个系数，约掉它，只需让 R³ 等于 2r³。
+===画面===
+const rM=0.00001
+const ratio=lerp(1,pow(2,1/3),t)
+const radius=54*ratio
+const oneVolume=4*pi*pow(rM,3)/3
+oval(171,225,132,7,faint)
+oval(479,225,87,7,faint)
+dot(106,150,54,gold,0.26)
+dot(236,150,54,gold,0.26)
+dot(479,150,radius,gold,0.34)
+ring(106,150,54,blue,2)
+ring(236,150,54,blue,2)
+ring(479,150,radius,blue,2)
+oval(106,150,54,14,blue,0.12)
+oval(236,150,54,14,blue,0.12)
+oval(479,150,radius,radius*0.26,blue,0.12)
+arc(106,150,43,3.7,4.6,ink,1,0.35)
+arc(236,150,43,3.7,4.6,ink,1,0.35)
+arc(479,150,radius*0.8,3.7,4.6,ink,1,0.35)
+dot(106,150,3,ink)
+dot(236,150,3,ink)
+dot(479,150,3,ink)
+arrow(106,150,159,150,blue,2)
+arrow(236,150,289,150,blue,2)
+arrow(479,150,479+radius-1,150,blue,2)
+arrow(324,150,374,150,muted,2)
+mark(134,72,"r",ink)
+mark(264,72,"r",ink)
+mark(514,59,"R",ink)
+meter("新滴半径",rM*ratio*1000000,2,"μm",blue)
+meter("试球体积",oneVolume*pow(ratio,3)*pow(10,15),2,"×10⁻¹⁵ m³",blue)

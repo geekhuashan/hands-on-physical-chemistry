@@ -1,0 +1,36 @@
+箱长减半后蓝拱怎么变？
+缩短电子箱长
+蓝拱表示基态概率密度ρ，窄片面积近似给出电子落在相应区间的概率。箱长从1纳米减到0.5纳米，蓝拱变窄，峰值翻倍，曲线下总面积仍为一，基态能量则升到原来的四倍。
+===画面===
+const length=1-0.5*t;
+const width=440*length;
+const left=105;
+const right=left+width;
+const base=240;
+const energy=6.626e-34*6.626e-34/(8*9.11e-31*length*length*1e-18);
+line(70,base,575,base,muted,2);
+arrow(575,base,595,base,muted,2);
+arrow(75,260,75,35,muted,2);
+dash(105,150,550,150,faint,1);
+dash(545,55,545,base,muted,1);
+for(let i=0;i<44;i++){
+const u=(i+0.5)/44;
+const density=2/length*pow(sin(pi*u),2);
+const h=45*density;
+const opacity=i==2*floor(i/2)?0.24:0.34;
+box(left+width*i/44,base-h,width/44,h,blue,opacity);
+}
+for(let i=0;i<70;i++){
+const u=i/70;
+const v=(i+1)/70;
+line(left+width*u,base-90/length*pow(sin(pi*u),2),left+width*v,base-90/length*pow(sin(pi*v),2),blue,3);
+}
+line(left,50,left,base,ink,4);
+line(right,50,right,base,gold,4);
+arrow(right+35,65,right+6,65,gold,3);
+mark(53,32,"ρ",ink);
+mark(594,270,"x",ink);
+mark(left,273,"0",ink);
+mark(right,273,"L",ink);
+meter("箱长",length,3,"nm",gold);
+meter("基态能量",energy/1e-20,2,"10⁻²⁰ J",blue);

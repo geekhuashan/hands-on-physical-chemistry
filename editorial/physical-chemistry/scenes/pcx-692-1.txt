@@ -1,0 +1,36 @@
+升温一小格，对数会涨多少？
+拉宽升温小格
+把纵轴的 ℓ 当作 ln(S/S₀)。从293 K起，金色横边 dT 从0.5拉到2 K，竖边 dℓ 也变成四倍。小格里用斜边的坡度近似曲线，乘上横边就得到竖边。溶解焓为正，斜边朝右上方走。
+===画面===
+const A=60000/(2*8.314)
+const T0=293
+const dT=0.5+1.5*t
+const dL=A*dT/(T0*T0)
+const x0=137
+const y0=216
+const sx=147
+const sy=1210
+const x=x0+sx*dT
+const y=y0-sy*dL
+arrow(64,245,586,245,muted,2)
+arrow(64,245,64,29,muted,2)
+dash(64,y0,545,y0,faint,1)
+dash(x0,y0,x0,245,muted,1)
+for(let i=0;i<36;i++){
+const u=-0.37+3.2*i/36
+const v=-0.37+3.2*(i+1)/36
+line(x0+sx*u,y0-sy*A*(1/T0-1/(T0+u)),x0+sx*v,y0-sy*A*(1/T0-1/(T0+v)),blue,4)
+}
+dash(x,y,64,y,muted,1,0.55)
+dash(x,y0,x,245,muted,1,0.55)
+line(x0,y0,x,y,gold,2)
+arrow(x0,y0,x,y0,gold,3)
+arrow(x,y0,x,y,gold,3)
+dot(x0,y0,5,blue)
+dot(x,y,5,gold)
+mark(38,41,"ℓ",ink)
+mark(598,245,"T",ink)
+mark((x0+x)/2,232,"dT",ink)
+mark(x+30,(y0+y)/2-7,"dℓ",ink)
+meter("升温小格",dT,2,"K",gold)
+meter("对数增量",dL,3,"1",blue)

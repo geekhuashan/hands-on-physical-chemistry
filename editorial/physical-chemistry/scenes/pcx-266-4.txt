@@ -1,0 +1,31 @@
+为什么往两边拨都抬高？
+拉开等距点
+蓝虚线标出槽底的自由能Gₑ。两颗金珠原本分居槽底两侧，滑动时等距向外移。偏移为±0.20摩尔时，两边都升高4焦耳。图中的升高量δG等于曲率的一半乘以偏移的平方。
+===画面===
+const u=0.09+0.23*t
+const dx=650*u
+const dy=1050*u*u
+const xL=320-dx
+const xR=320+dx
+const y=222-dy
+for(let i=0;i<72;i++){
+const a=(i-36)*0.011
+const b=a+0.011
+line(320+650*a,229-1050*a*a,320+650*b,229-1050*b*b,blue,7,0.18)
+line(320+650*a,222-1050*a*a,320+650*b,222-1050*b*b,ink,3)
+}
+dash(54,222,586,222,blue,1,0.65)
+line(xL,y,xL,222,gold,3)
+line(xR,y,xR,222,gold,3)
+dot(xL,y,7,gold)
+dot(xR,y,7,gold)
+ring(320,222,8,blue,2)
+dash(xL,227,xL,250,muted,1)
+dash(xR,227,xR,250,muted,1)
+arrow(313,243,xL,243,muted,2)
+arrow(327,243,xR,243,muted,2)
+mark(61,245,"Gₑ",blue)
+mark(xR+26,(y+222)/2-12,"δG",gold)
+mark(320,269,"δξ",ink)
+meter("偏移大小",u,2,"mol",gold)
+meter("两侧升高",100*u*u,1,"J",blue)

@@ -1,0 +1,35 @@
+换成千焦，为什么要除以千？
+补齐末尾小块
+把每摩尔的能量画成示意体积。左边每个蓝方块代表1000焦耳每摩尔，换个单位就是1千焦每摩尔。右边金块补足255焦耳每摩尔，只占完整块的0.255，合起来就约是26.3千焦每摩尔。
+===画面===
+const tail = 255 * t
+const width = 112 * tail/1000
+for(let i=0;i<26;i++){
+const row = floor(i/7)
+const col = i - 7 * row
+const x = 48 + 43 * col
+const y = 55 + 47 * row
+box(x,y,30,30,blue,0.18,2)
+frame(x,y,30,30,blue,1.5,1,2)
+line(x,y,x+6,y-6,blue,1)
+line(x+6,y-6,x+36,y-6,blue,1)
+line(x+30,y,x+36,y-6,blue,1)
+line(x+36,y-6,x+36,y+24,blue,1)
+line(x+30,y+30,x+36,y+24,blue,1)
+}
+frame(431,94,112,112,muted,2)
+line(431,94,453,72,muted,1.5)
+line(453,72,565,72,muted,1.5)
+line(543,94,565,72,muted,1.5)
+line(565,72,565,184,muted,1.5)
+line(543,206,565,184,muted,1.5)
+if (t > 0) {
+box(431,94,width,112,gold,0.45)
+frame(431,94,width,112,gold,2)
+line(431+width,94,453+width,72,gold,2)
+line(453,72,453+width,72,gold,2)
+}
+mark(185,255,"26",ink)
+mark(487,255,"Δ",ink)
+meter("每摩尔能量",26000+tail,0,"J·mol⁻¹",blue)
+meter("每摩尔能量",26+tail/1000,3,"kJ·mol⁻¹",gold)

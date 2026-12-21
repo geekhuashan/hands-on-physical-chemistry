@@ -1,0 +1,34 @@
+横走一粒，斜率怎么看？
+缩短添粒步长
+固定温度和体积，蓝线用斯特林近似把自由能随粒子数的变化画成连续曲线。金色横步从十六粒缩到一粒，红色竖步向下表示自由能减少。割线斜率逐渐接近紫色切线斜率μ。
+===画面===
+const d=16-15*t;
+const n=140;
+const f=n*(log(n/1000)-1);
+const f0=80*(log(80/1000)-1);
+const f1=(n+d)*(log((n+d)/1000)-1);
+const x=55+2.8*(n-80);
+const y=61-0.5*(f-f0);
+const x1=x+2.8*d;
+const y1=61-0.5*(f1-f0);
+arrow(45,270,592,270,muted,2);
+arrow(45,270,45,36,muted,2);
+mark(608,270,"N",ink);
+mark(45,23,"A",ink);
+for(let i=0;i<60;i++){
+const a=80+160*i/60;
+const b=80+160*(i+1)/60;
+line(55+2.8*(a-80),61-0.5*(a*(log(a/1000)-1)-f0),55+2.8*(b-80),61-0.5*(b*(log(b/1000)-1)-f0),blue,3);
+}
+dash(x,270,x,y,faint,2);
+dash(45,y,x,y,faint,2);
+line(x-80,y+80*log(n/1000)/5.6,x+135,y-135*log(n/1000)/5.6,violet,2);
+line(x,y,x1,y1,gold,4);
+arrow(x,y,x1,y,gold,3);
+arrow(x1,y,x1,y1,red,3);
+dot(x,y,5,blue);
+dot(x1,y1,5,gold);
+mark(x+25,y-27,"ΔN",gold);
+mark(x+140,y+78,"μ",violet);
+meter("添入粒数",d,1,"",gold);
+meter("自由能差",4.141947*(f1-f),2,"zJ",red);

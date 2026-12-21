@@ -1,0 +1,32 @@
+多报的这截占真值几成？
+缩短多报段
+上方整块是表观活度，从接缝扣去蓝色的 aₐ，就只剩红色的 kaᵦ。下方把红片移到蓝尺起点，直接比长度。蓝尺固定，红片从刚好铺满缩到只铺一格，除以 aₐ 得到的比例就从百分之百降到百分之二十五。
+===画面===
+const aA=0.00001
+const aB=lerp(0.0002,0.00005,t)
+const excess=0.05*aB
+const fraction=excess/aA
+const width=220*fraction
+const end=305+width
+box(85,70,220,52,blue,0.27,3)
+box(305,70,width,52,red,0.37,3)
+frame(85,70,220+width,52,ink,2,3)
+line(305,70,305,122,ink,2)
+mark(195,46,"aₐ",ink)
+mark(305+width/2,46,"kaᵦ",red)
+dash(305,127,85,189,muted,1)
+dash(end,127,85+width,189,muted,1)
+box(85,189,220,38,blue,0.13,3)
+box(85,189,width,38,red,0.48,3)
+frame(85,189,220,38,blue,2,3)
+line(85+width,189,85+width,227,red,2)
+for(let i=0;i<3;i++){
+const x=140+55*i
+line(x,215,x,227,blue,2)
+}
+line(85,249,305,249,blue,2)
+line(85,242,85,256,blue,2)
+line(305,242,305,256,blue,2)
+mark(195,273,"aₐ",ink)
+meter("多报活度",excess,8,"",red)
+meter("高估比例",100*fraction,1,"%",blue)

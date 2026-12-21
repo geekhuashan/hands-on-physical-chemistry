@@ -1,0 +1,35 @@
+斜率为零，分子还在换吗？
+调低标准项
+青蓝小点沿两条相反的路径移动，示意平衡时两向仍在转化，平均速率相等。标准项从−½RT降到−RT，左盘的负项绝对值加倍，右盘的RT ln K也必须加倍。两盘等臂，等大的两项符号相反，相加仍为零。
+===画面===
+const rt=8.314*298
+const s=0.5+0.5*t
+const h=35*s
+const u=t*3-floor(t*3)
+arrow(168,57,472,57,blue,2,0.55)
+arrow(472,89,168,89,aqua,2,0.55)
+for(let i=0;i<3;i++){
+const phase=u+i/3-floor(u+i/3)
+dot(170+296*phase,57,6,blue)
+dot(470-296*phase,89,6,aqua)
+}
+mark(125,73,"α",blue)
+mark(515,73,"β",aqua)
+line(152,138,488,138,ink,4)
+ring(320,138,7,ink,2)
+line(320,145,295,248,muted,3)
+line(320,145,345,248,muted,3)
+line(280,248,360,248,ink,3)
+line(152,138,101,213,muted,2)
+line(152,138,203,213,muted,2)
+line(488,138,437,213,muted,2)
+line(488,138,539,213,muted,2)
+box(118,213-h,68,h,violet,0.72,3)
+box(454,213-h,68,h,gold,0.76,3)
+arc(152,213,51,0,pi,violet,3)
+arc(488,213,51,0,pi,gold,3)
+mark(152,239,"−",violet)
+mark(488,239,"+",gold)
+mark(320,271,"0",ink)
+meter("标准项",-rt*s/1000,2,"kJ/mol",violet)
+meter("对数项",rt*s/1000,2,"kJ/mol",gold)

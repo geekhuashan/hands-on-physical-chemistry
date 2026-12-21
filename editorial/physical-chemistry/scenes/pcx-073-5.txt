@@ -1,0 +1,29 @@
+宽减半，为什么高要翻倍？
+放大计量数
+灰虚线框是原账，金框是同一批铁的新账。k从1增到2时，每块青色小格都宽减半、高加倍，合起来的面积照旧。原来的宽ξ除以k，高就要乘k才能补回来。红箭头仍朝下，表示每摩尔进度的焓变仍为负。
+===画面===
+const factor=1+t
+const width=368/factor
+const height=88*factor
+const left=114
+const base=234
+const top=base-height
+for(let i=0;i<8;i++){
+const col=i-4*floor(i/4)
+const row=floor(i/4)
+const x=left+col*width/4
+const y=top+row*height/2
+box(x,y,width/4,height/2,aqua,0.24+0.12*(i-2*floor(i/2)))
+frame(x,y,width/4,height/2,aqua,1,0.8)
+}
+dash(left,146,482,146,muted,2,0.86)
+dash(482,146,482,base,muted,2,0.86)
+frame(left,top,width,height,gold,3)
+line(left,254,left+width,254,violet,2)
+line(left,248,left,260,violet,2)
+line(left+width,248,left+width,260,violet,2)
+arrow(526,top,526,base,red,3)
+mark(555,(top+base)/2,"h′",red)
+mark(left+width/2,274,"ξ′",violet)
+meter("新进度",0.05/factor,4,"mol",blue)
+meter("每摩尔焓变",-824.2*factor,1,"kJ/mol",blue)

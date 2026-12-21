@@ -1,0 +1,35 @@
+两路怎么共用同一份余量？
+缩短取样间隔
+蓝色是取样后的余量，青色和紫色是两路从同一份初始余量中消耗的量。取样间隔从二十天缩到一天，两块损失一起变薄，总损失除以间隔所得的平均消耗速率逐渐接近初始瞬时速率。
+===画面===
+const dt=20-19*t;
+const c0=1;
+const k1=0.010;
+const k2=0.002;
+const loss=c0*(1-exp(-(k1+k2)*dt));
+const left=85;
+const right=555;
+const cut=right-470*loss;
+const split=cut+470*loss*k1/(k1+k2);
+dash(left,70,right,70,faint,1);
+frame(left,105,470,110,muted,2,1,5);
+box(left,105,cut-left,110,blue,0.20);
+box(cut,105,split-cut,110,aqua,0.75);
+box(split,105,right-split,110,violet,0.85);
+line(cut,95,cut,225,ink,2);
+line(split,105,split,215,ink,1);
+for(let i=0;i<12;i++){
+const x=103+i*33;
+if(x<cut-2){
+line(x,121,x,199,blue,1,0.25);
+}
+}
+arrow(130,245,cut-15,245,blue,2);
+line((cut+split)/2,105,470,75,aqua,2);
+line((split+right)/2,105,580,75,violet,1);
+mark(320,48,"c₀",ink);
+mark(155,267,"c",ink);
+mark(470,55,"k₁",aqua);
+mark(585,52,"k₂",violet);
+meter("时间片",dt,1,"天",blue);
+meter("平均消耗",loss/dt,4,"摩尔/千克/天",gold);

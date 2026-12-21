@@ -1,0 +1,40 @@
+为什么第八把只够打平？
+推入上层椅
+用天平示意两层的总热权重。右盘每把椅子的青线只有左盘的一半，八截刚好抵四截。把右盘每截按两倍长度折算，左盘也得同乘正数二才保留原来的胜负，所以 g₂ 除以 g₁ 必须大于二才算赢。
+===画面===
+const g = 6 + floor(6 * t)
+const ratio = g / 8
+const a = (ratio - 1) * 0.38
+const span = 212 * cos(a)
+const drop = 212 * sin(a)
+const xl = 320 - span
+const xr = 320 + span
+const yl = 120 - drop
+const yr = 120 + drop
+dash(71,120,569,120,muted,1,0.55)
+line(283,242,320,120,ink,3)
+line(320,120,357,242,ink,3)
+line(270,242,370,242,ink,3)
+line(xl,yl,xr,yr,ink,5)
+ring(320,120,7,ink,2)
+for(let i=0;i<2;i++){
+const x = i == 0 ? xl : xr
+const y = i == 0 ? yl : yr
+line(x,y,x-73,y+70,muted,1)
+line(x,y,x+73,y+70,muted,1)
+line(x-73,y+70,x+73,y+70,i == 0 ? blue : gold,4)
+}
+for(let i=0;i<16;i++){
+const right = i >= 4
+const x = right ? xr-65+11*(i-4) : xl-57+29*i
+const y = (right ? yr : yl)+70
+if(i < 4+g){
+line(x,y-24,x,y-2,ink,2)
+line(x,y-7,x+(right ? 8 : 16),y-7,ink,2)
+line(x+1,y-21,x+(right ? 5 : 9),y-21,aqua,3)
+}
+}
+mark(xl,yl+96,"g₁",blue)
+mark(xr,yr+96,"g₂",gold)
+meter("座数之比",g/4,2,"倍",blue)
+meter("占据之比",ratio,3,"倍",gold)

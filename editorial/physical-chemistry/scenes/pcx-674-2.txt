@@ -1,0 +1,31 @@
+两层的电场哪里相加？
+改变层距
+红箭头表示正层的电场，蓝箭头表示负层的电场。夹层里两者都向下，各贡献−σ／(2ε)，合成向下的紫箭头。上下两侧的箭头都等长反向，合场为零。层距减半时，场强保持不变。
+===画面===
+const d=144*cos(t*pi/3)
+const top=150-d/2
+const bottom=150+d/2
+const upper=(25+top)/2
+const lower=(bottom+275)/2
+arrow(67,255,67,49,muted,2)
+mark(67,31,"z",muted)
+line(110,top,530,top,red,2,0.6)
+line(110,bottom,530,bottom,blue,2,0.6)
+for(let i=0;i<12;i++){
+const x=120+36*i
+dot(x,top,4,red)
+dot(x,bottom,4,blue)
+}
+mark(553,top,"+",red)
+mark(553,bottom,"−",blue)
+arrow(192,upper+13,192,upper-13,red,3)
+arrow(319,upper-13,319,upper+13,blue,3)
+arrow(192,137,192,163,red,3)
+arrow(319,137,319,163,blue,3)
+arrow(192,lower-13,192,lower+13,red,3)
+arrow(319,lower+13,319,lower-13,blue,3)
+mark(458,upper,"0",muted)
+arrow(458,124,458,176,violet,4)
+mark(458,lower,"0",muted)
+meter("竖直层距",d/144,2,"ℓ",blue)
+meter("夹层电场",-1,0,"σ/ε",blue)

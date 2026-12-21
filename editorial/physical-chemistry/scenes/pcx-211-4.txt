@@ -1,0 +1,32 @@
+两边划掉什么就剩下三份？
+转动剩余拼片
+每横排表示一个 V꜀，由灰色的 b 和蓝色的可用体积组成。两横排与三块可用体积等大。两边各划掉两块可用体积后，金色拼片转过直角，恰好盖住两个灰格，因此可用体积等于 2b。
+===画面===
+const q=ease(t,0.23,1)
+const theta=q*pi/2
+const x=326-96*q
+const cy=226-100*q
+const ux=cos(theta)
+const uy=sin(theta)
+const vx=-uy
+const vy=ux
+box(198,62,64,128,muted,0.22)
+frame(198,62,64,128,muted,2)
+line(198,126,262,126,muted,2)
+box(262,62,128,128,blue,0.22-0.15*ease(t,0,0.23))
+frame(262,62,128,128,blue,2)
+line(262,126,390,126,blue,2)
+dash(326,62,326,190,faint,1.5)
+line(268,69,384,119,muted,2,ease(t,0,0.23))
+line(268,133,384,183,muted,2,ease(t,0,0.23))
+dash(262,226,390,226,faint,1)
+line(x-64*ux-32*vx,cy-64*uy-32*vy,x+64*ux-32*vx,cy+64*uy-32*vy,gold,3)
+line(x+64*ux-32*vx,cy+64*uy-32*vy,x+64*ux+32*vx,cy+64*uy+32*vy,gold,3)
+line(x+64*ux+32*vx,cy+64*uy+32*vy,x-64*ux+32*vx,cy-64*uy+32*vy,gold,3)
+line(x-64*ux+32*vx,cy-64*uy+32*vy,x-64*ux-32*vx,cy-64*uy-32*vy,gold,3)
+line(x-32*vx,cy-32*vy,x+32*vx,cy+32*vy,gold,2)
+mark(169,94,"b",muted)
+mark(294,38,"V꜀",ink)
+mark(433,95,"可用",blue)
+meter("拼片转角",90*q,0,"°",gold)
+meter("拼片体积",2,0,"b",blue)

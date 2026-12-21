@@ -1,0 +1,74 @@
+把出口加快，香味会提前多久到顶？
+出口 0.40/分
+出口 0.80/分
+瓶中转化|蓝槽逐渐变空，金槽起初是空的，左箭头送入的分子先让香味浓度升高。|\frac{dc_B}{dt}=k_1c_A-k_2c_B
+算出存量|每一小段送入的分子都按剩余比例计入金槽，右图亮线逐点画出累计留存的浓度。|c_B=\frac{k_1c_{A,0}}{k_2-k_1}(e^{-k_1t}-e^{-k_2t})
+找到峰顶|沿虚线找到金点经过的峰顶，切线此刻水平，两支箭头等长，进出仍在同时发生。|t_{\max}=\frac{\ln(k_2/k_1)}{k_2-k_1}
+假设密封瓶恒温定容且只发生两步单向一级反应，三槽液位是浓度示意，慢出口约在三点四七分钟达到每升二十五微摩尔。
+瓶内三槽
+香味浓度
+推进反应
+===画面===
+const inlet=0.20,outlet=k===0?0.40:0.80,initial=100,span=8;
+const progress=clip(t/0.94),minutes=span*pow(progress,3);
+const a=initial*exp(-inlet*minutes),scale=inlet*initial/(outlet-inlet);
+const b=scale*(exp(-inlet*minutes)-exp(-outlet*minutes)),c=max(0,initial-a-b);
+const enter=inlet*a,leave=outlet*b,peakTime=log(outlet/inlet)/(outlet-inlet);
+const peak=initial*inlet*exp(-inlet*peakTime)/outlet;
+const gx=389,gy=247,gW=211,gH=184,yScale=gH/30;
+const xNow=gx+gW*minutes/span,yNow=gy-yScale*b;
+const xPeak=gx+gW*peakTime/span,yPeak=gy-yScale*peak;
+box(26,49,262,207,blue,0.07,22);
+frame(26,49,262,207,muted,1.6,1,22);
+box(123,34,68,19,muted,0.32,5);
+frame(123,34,68,19,muted,1.4,1,5);
+line(135,41,179,41,ink,1.3,0.45);
+line(36,75,36,217,ink,2,0.17);
+line(44,233,270,233,muted,1,0.25);
+for(let i=0;i<3;i++){
+const sx=50+77*i,amount=i===0?a:i===1?b:c,hue=i===0?blue:i===1?gold:aqua;
+const fill=1.21*amount,top=211-fill;
+box(sx,84,56,128,hue,0.08,5);
+if(fill>0.2){
+box(sx+2,top,52,fill,hue,0.52,2);
+line(sx+4,top,sx+52,top,hue,2);
+}
+for(let j=0;j<5;j++){
+const tick=211-30.25*j;
+line(sx+45,tick,sx+52,tick,ink,1,0.36);
+}
+frame(sx,84,56,128,muted,1.4,0.85,5);
+mark(sx+28,234,i===0?"A":i===1?"B":"C",hue);
+}
+arrow(107,104,107+19*enter/20,104,blue,2.5);
+if(leave>0.2){
+arrow(184,104,184+19*leave/20,104,aqua,2.5);
+}
+line(359,53,359,251,faint,1,0.34);
+for(let i=0;i<6;i++){
+const yy=gy-(i+1)*gH/6;
+line(gx,yy,600,yy,faint,1,0.55);
+}
+arrow(gx,gy,613,gy,muted,1.5);
+arrow(gx,gy,gx,42,muted,1.5);
+mark(371,50,"c_B",ink);
+mark(610,269,"t",ink);
+dash(xPeak,yPeak,xPeak,gy,gold,1,0.54);
+dash(gx,yPeak,xPeak,yPeak,gold,1,0.54);
+for(let i=0;i<80;i++){
+const m0=span*i/80,m1=span*(i+1)/80;
+const y0=gy-yScale*scale*(exp(-inlet*m0)-exp(-outlet*m0)),y1=gy-yScale*scale*(exp(-inlet*m1)-exp(-outlet*m1));
+const xx=gx+gW*i/80,xx1=gx+gW*(i+1)/80;
+line(xx,y0,xx1,y1,blue,2.5,0.57);
+if(minutes>m0){
+const part=clip((minutes-m0)/(m1-m0));
+line(xx,y0,lerp(xx,xx1,part),lerp(y0,y1,part),gold,2.8);
+}
+}
+const slope=-(enter-leave)*yScale*span/gW;
+const back=min(21,xNow-gx),ahead=min(21,615-xNow);
+line(xNow-back,yNow-slope*back,xNow+ahead,yNow+slope*ahead,aqua,1.8,0.92);
+ring(xPeak,yPeak,5,gold,1.5);
+dot(xNow,yNow,4.2,gold);
+meter("反应时间",minutes,2,"min",blue);
+meter("香味浓度",b,2,"μmol/L",gold);

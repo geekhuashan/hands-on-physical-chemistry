@@ -1,0 +1,29 @@
+分压四倍，水里为何也四倍？
+增加二氧化碳分压
+蓝点示意中性二氧化碳，上方是气体，下方是水。每一帧都假设已达平衡，进出水面的箭头等长。分压从0.042升到0.168千帕，下方蓝点密度也增至四倍，这就是c_CO₂*＝Hp_CO₂中固定H的意思。
+===画面===
+const p=0.042+0.126*t;
+const c=0.33*p;
+const n=8+24*t;
+frame(75,40,490,225,muted,2,1,12)
+box(77,150,486,113,aqua,0.09)
+line(77,150,563,150,aqua,3)
+for(let i=0;i<32;i++){
+const col=i%8;
+const row=floor(i/8);
+const x=105+col*60;
+const a=clip(n-i);
+dot(x,61+row*20,4,blue,a)
+dot(x,177+row*22,4,blue,a)
+}
+const d=20+25*t;
+arrow(280,150-d,280,150+d,blue,3)
+arrow(350,150+d,350,150-d,aqua,3)
+mark(205,133,"p",ink)
+mark(436,244,"c",ink)
+mark(315,91,"H",ink)
+line(285,104,345,104,muted,2)
+line(285,100,285,108,muted,2)
+line(345,100,345,108,muted,2)
+meter("二氧化碳分压",p,3,"kPa",blue)
+meter("中性浓度",c,4,"mol/m³",aqua)

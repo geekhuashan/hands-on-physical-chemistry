@@ -1,0 +1,30 @@
+温差减半，切线会平多少？
+沿曲线往后
+金点是当时的温差，红箭头量的是沿金色切线向右走一分钟会落下多少。蓝线往下走，所以 θ̇ 带负号。温差从六十降到三十开尔文时，同样宽的三角形只剩一半高，θ̇ 就从每分钟负六变成负三开尔文。
+===画面===
+const minutes = log(2)*t/0.10
+const gap = 60*exp(-0.10*minutes)
+const rate = -0.10*gap
+const x = 76 + 62*minutes
+const y = 245 - 3.2*gap
+const drop = -3.2*rate
+dash(76,149,577,149,faint,2)
+arrow(76,245,593,245,muted,2)
+arrow(76,245,76,33,muted,2)
+mark(48,37,"θ",ink)
+mark(605,247,"t",ink)
+for(let i=0;i<80;i++){
+const a = i/10
+const b = (i+1)/10
+line(76+62*a,245-192*exp(-0.10*a),76+62*b,245-192*exp(-0.10*b),blue,3)
+}
+dash(x,245,x,y,muted,1)
+dash(x+62,245,x+62,y+drop,muted,1)
+line(x,y,x+62,y,muted,2)
+line(x,y,x+62,y+drop,gold,3)
+arrow(x+62,y,x+62,y+drop,red,2)
+dot(x,y,5,gold)
+mark(x+86,y+drop/2,"θ̇",red)
+mark(x+31,y-20,"Δt",muted)
+meter("温差",gap,1,"K",blue)
+meter("温差变化率",rate,2,"K/min",red)

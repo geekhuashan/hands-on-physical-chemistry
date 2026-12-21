@@ -1,0 +1,74 @@
+水添到两倍，每升和整盆谁更慢？
+加水至两倍
+加水至三倍
+添水混匀|看左盆水面升高，蓝绿两类粒子各自保持原数，虚线留下初始水位供你比较。|\frac{c_i'}{c_i}=\frac1q
+浓度相乘|沿右图蓝线看当前点下降，两种浓度各除以体积倍数，相乘便得到每升速率比。|\frac{r'}r=\frac1{q^2}
+乘回体积|再看两线起初重合，添水后青线位于蓝线上方，每升速率乘回增大的体积，得到整盆每秒反应量。|\frac{R'}R=q\frac{r'}r=\frac1q
+假设恒温混匀且消耗可忽略，沿用正文二级模型，两倍稀释时每升速率为25微摩尔每升每秒，粒子仅作示意。
+只添水的盆
+两种速率比
+缓缓添水
+===画面===
+const u=ease(t,0,0.9),q=1+(k===0?1:2)*u,h=60*q,wy=250-h;
+const px=390+100*(q-1),yr=250-180/(q*q),yR=250-180/q;
+line(45,48,45,250,muted,4);
+line(45,250,275,250,muted,4);
+line(275,250,275,48,muted,4);
+arc(45,135,17,pi/2,3*pi/2,muted,3);
+arc(275,135,17,-pi/2,pi/2,muted,3);
+box(48,wy,224,h-3,aqua,0.13,3);
+line(48,wy,272,wy,aqua,3);
+oval(160,wy,111,5,aqua,0.12);
+dash(50,190,270,190,muted,1,0.7);
+for(let i=0;i<3;i++){
+const sy=190-60*i;
+line(260,sy,273,sy,muted,2);
+}
+for(let i=0;i<8;i++){
+const fx=(i*0.61803398875)-floor(i*0.61803398875),fy=(i+0.5)/8;
+const ax=66+181*fx+3*sin(2*pi*u+i),ay=243-(h-16)*fy;
+dot(ax,ay,5,blue,0.95);
+ring(ax,ay,8,blue,1,0.2);
+}
+for(let i=0;i<8;i++){
+const fx=(i*0.754877666+0.31)-floor(i*0.754877666+0.31),fy=(i+0.8)/8.6;
+const bx=67+180*fx+3*cos(2*pi*u+i),by=243-(h-16)*fy;
+dot(bx,by,5,aqua,0.95);
+ring(bx,by,8,aqua,1,0.2);
+}
+arrow(159,29,159,wy-12,blue,3,1-u);
+for(let i=0;i<4;i++){
+const dy=35+((u*4+i/4)-floor(u*4+i/4))*max(5,wy-55);
+oval(159+5*sin(i*2),dy,2,4,blue,(1-u)*0.8);
+}
+line(380,250,610,250,muted,2);
+line(390,260,390,35,muted,2);
+mark(611,273,"q",muted);
+mark(368,40,"ρ",muted);
+for(let i=0;i<3;i++){
+const gx=390+100*i;
+dash(gx,60,gx,250,faint,1,0.7);
+line(gx,250,gx,256,muted,2);
+}
+dash(390,70,598,70,faint,1,0.7);
+for(let i=0;i<60;i++){
+const qa=1+2*i/60,qb=1+2*(i+1)/60;
+const xa=390+100*(qa-1),xb=390+100*(qb-1);
+line(xa,250-180/(qa*qa),xb,250-180/(qb*qb),blue,2,0.35);
+line(xa,250-180/qa,xb,250-180/qb,aqua,2,0.35);
+const ca=1+(q-1)*i/60,cb=1+(q-1)*(i+1)/60;
+line(390+100*(ca-1),250-180/(ca*ca),390+100*(cb-1),250-180/(cb*cb),blue,3);
+line(390+100*(ca-1),250-180/ca,390+100*(cb-1),250-180/cb,aqua,3);
+}
+dash(px,250,px,min(yr,yR),gold,1,0.8);
+dash(390,yr,px,yr,blue,1,0.6);
+dash(390,yR,px,yR,aqua,1,0.6);
+ring(390,70,6,ink,2);
+dot(px,yr,5,blue);
+ring(px,yr,9,gold,2);
+dot(px,yR,5,aqua);
+ring(px,yR,9,gold,2);
+mark(610,234,"r",blue);
+mark(610,183,"R",aqua);
+meter("每升速率",100/(q*q),1,"μmol/L/s",blue);
+meter("整盆速率",100/q,1,"μmol/s",aqua);

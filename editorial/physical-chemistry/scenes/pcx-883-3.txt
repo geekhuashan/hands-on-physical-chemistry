@@ -1,0 +1,33 @@
+拨一下怎么分清峰和谷？
+加大拨动角
+势垒取12。把峰顶和谷底各往两边拨15°，红点比峰顶低约1.8，青点比谷底高约1.8。两边等角拨动，曲线对称，短横线就把两侧新高度连起来。峰顶的二阶导数为负，谷底为正，正好对应两种弯法。
+===画面===
+const d=pi*(3+24*t)/180
+const change=6*(1-cos(3*d))
+const offset=384*d/pi
+const dy=15*change
+arrow(57,240,594,240,muted,2)
+arrow(57,240,57,31,muted,2)
+dash(57,54,542,54,faint,1)
+dash(57,234,542,234,faint,1)
+for(let i=0;i<84;i++){
+const a=-pi/3+4*pi*i/252
+const b=-pi/3+4*pi*(i+1)/252
+line(190+384*a/pi,234-90*(1+cos(3*a)),190+384*b/pi,234-90*(1+cos(3*b)),blue,3)
+}
+line(190-offset,54+dy,190+offset,54+dy,red,2)
+line(318-offset,234-dy,318+offset,234-dy,aqua,2)
+arrow(190,54,190,54+dy,red,2)
+arrow(318,234,318,234-dy,aqua,2)
+dot(190,54,4,ink)
+dot(318,234,4,ink)
+dot(190-offset,54+dy,5,red)
+dot(190+offset,54+dy,5,red)
+dot(318-offset,234-dy,5,aqua)
+dot(318+offset,234-dy,5,aqua)
+mark(35,34,"V",muted)
+mark(602,263,"φ",muted)
+mark(190,263,"0",muted)
+mark(318,263,"π/3",muted)
+meter("峰顶能量差",-change,1,"kJ/mol",red)
+meter("谷底能量差",change,1,"kJ/mol",aqua)

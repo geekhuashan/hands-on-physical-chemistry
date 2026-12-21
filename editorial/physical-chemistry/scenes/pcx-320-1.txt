@@ -1,0 +1,30 @@
+温度翻倍，蓝纹会短一半吗？
+升高氦气温度
+青点的间距固定，蓝纹的相邻两个波峰之间，金线量出的就是λ。温度T从300升到600开尔文，分母要先开方，只变为原来的√2倍，所以波长从约50皮米缩到36皮米。
+===画面===
+const temp=300+300*t
+const wave=50.4*sqrt(300/temp)
+const span=216*wave/50.4
+const start=104
+const end=start+span
+dash(76,144,565,144,muted,1,0.55)
+for(let i=0;i<4;i++){
+const x=104+144*i
+ring(x,229,10,aqua,1,0.28)
+dot(x,229,4,aqua)
+}
+line(104,229,536,229,aqua,1,0.32)
+for(let i=0;i<96;i++){
+const x=76+489*i/96
+const next=76+489*(i+1)/96
+line(x,144-35*cos(2*pi*(x-start)/span),next,144-35*cos(2*pi*(next-start)/span),blue,3)
+}
+dash(start,77,start,105,gold,1)
+dash(end,77,end,105,gold,1)
+arrow((start+end)/2,77,start,77,gold,2)
+arrow((start+end)/2,77,end,77,gold,2)
+dot(start,109,4,gold)
+dot(end,109,4,gold)
+mark((start+end)/2,48,"λ",ink)
+meter("温度",temp,0,"K",blue)
+meter("热波长",wave,1,"pm",blue)

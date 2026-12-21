@@ -1,0 +1,29 @@
+纸上亮一点，瓶里就少收一点吗？
+调低吸收系数
+左边蓝光的P₀固定为1毫瓦。吸收系数从50降到25每米时，右边同样大的光斑变亮，Pₜ从约0.37升到0.61毫瓦。瓶内金箭头代表的Pₐ恰好少了同样多，两份加起来始终是1毫瓦。
+===画面===
+const alpha = lerp(50,25,t)
+const length = 0.02
+const input = 1
+const transmitted = input*exp(-alpha*length)
+const absorbed = input-transmitted
+const tip = 176+50*absorbed
+box(208,86,228,124,gold,0.10,5)
+frame(208,64,228,146,muted,2,0.85,5)
+line(209,86,435,86,gold,2,0.65)
+box(78,128,130,28,blue,0.72,3)
+for(let i=0;i<24;i++){
+const fraction = i/24
+const power = input*exp(-alpha*length*fraction)
+box(208+9.5*i,128,9.6,28,blue,0.72*power)
+}
+box(436,128,107,28,blue,0.72*transmitted)
+frame(540,83,27,119,muted,2,0.8,3)
+oval(553,142,11,17,blue,0.95*transmitted)
+line(322,156,322,169,gold,3)
+arrow(322,169,322,tip,gold,8)
+mark(130,105,"P₀",ink)
+mark(485,105,"Pₜ",ink)
+mark(355,237,"Pₐ",ink)
+meter("透射功率",transmitted,2,"mW",blue)
+meter("吸收功率",absorbed,2,"mW",gold)

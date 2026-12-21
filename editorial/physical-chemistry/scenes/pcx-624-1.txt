@@ -1,0 +1,36 @@
+氧多了，分子怎么退得更快？
+增加膜内氧
+示意图里，左边染料激发后，蓝路发光，紫路无光退激，两路分别对应 k_f 和 k_nr。拖到膜氧为 100 微摩尔每升，右下方的氧碰撞额外贡献每秒一万次的退激速率。三条退路的速率相加，就是 τ⁻¹。
+===画面===
+const c=100*t
+const q=0.1*c
+const total=1000/60+q
+const p=2*pi*t
+oval(319,151,282,106,faint,0.42)
+oval(168,145,48,34,blue,0.16)
+ring(168,145,27,aqua,3)
+oval(168,145,16,10,aqua,0.65)
+mark(103,145,"*",ink)
+arrow(196,131,305,77,blue,3)
+arrow(197,154,316,154,violet,3)
+arrow(194,168,305,221,gold,2+3*t,0.18+0.82*t)
+mark(247,77,"k_f",blue)
+mark(263,130,"kₙᵣ",violet)
+mark(248,223,"kqc",ink)
+for(let i=0;i<24;i++){
+const x=327+10*i
+const y1=76+7*sin(i*0.65-p)
+const y2=76+7*sin((i+1)*0.65-p)
+line(x,y1,x+10,y2,blue,2)
+}
+for(let i=0;i<5;i++){
+arc(326,154,16+19*i,-0.36,0.36,violet,2,0.76-0.1*i)
+}
+oval(327,220,17,11,aqua,0.25)
+ring(327,220,17,aqua,2)
+dot(492-144*t,232-12*t,10,gold,t)
+for(let i=0;i<5;i++){
+dot(403+35*i,252-9*(i%2),5,gold,clip(5*t-i))
+}
+meter("膜内氧",c,1,"μmol/L",gold)
+meter("总退激速率",total,2,"10³ s⁻¹",blue)

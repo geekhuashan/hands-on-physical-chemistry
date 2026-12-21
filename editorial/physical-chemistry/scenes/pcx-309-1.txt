@@ -1,0 +1,37 @@
+相互作用能为什么只算一次？
+增加作用能
+蓝段和青绿段表示两块磁铁各自的能量，紫段表示相互作用能。相互作用能从2焦耳增到4焦耳时，分界线两侧各从1焦耳增到2焦耳。把E₁和E₂相加得到总能量E，紫段恰好计入一次。
+===画面===
+const interaction = 2 + 2 * t
+const unit = 56
+const first = 2 * unit
+const second = 3 * unit
+const half = interaction * unit / 2
+const left = (640 - first - second - 2 * half) / 2
+const joint = left + first + half
+const right = joint + half + second
+box(left + 14,62,first - 28,42,blue,0.85,5)
+box(right - second + 14,62,second - 28,42,aqua,0.85,5)
+box(left + first - 30,62,16,42,ink,0.18,2)
+box(right - second + 14,62,16,42,ink,0.18,2)
+const arcWidth = half + 7
+const arcHeight = min(arcWidth,60)
+for(let i=0;i<20;i++){
+const a = lerp(3.35,6.08,i / 20)
+const b = lerp(3.35,6.08,(i + 1) / 20)
+line(joint + arcWidth * cos(a),88 + arcHeight * sin(a),joint + arcWidth * cos(b),88 + arcHeight * sin(b),violet,2,0.65)
+}
+line(left + first / 2,110,left + first / 2,138,blue,2,0.6)
+line(right - second / 2,110,right - second / 2,138,aqua,2,0.6)
+box(left,144,first,40,blue,0.8)
+box(left + first,144,2 * half,40,violet,0.72)
+box(joint + half,144,second,40,aqua,0.8)
+line(joint,137,joint,194,ink,2)
+mark((left + joint) / 2,209,"E₁",blue)
+mark((joint + right) / 2,209,"E₂",aqua)
+line(left,233,right,233,ink,2)
+line(left,225,left,233,ink,2)
+line(right,225,right,233,ink,2)
+mark(320,256,"E",ink)
+meter("相互作用能",interaction,1,"J",violet)
+meter("总能量",5 + interaction,1,"J",blue)

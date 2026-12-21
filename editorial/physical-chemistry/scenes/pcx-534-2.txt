@@ -1,0 +1,36 @@
+时间窗缩短，斜线往哪转？
+缩短时间窗
+两条红割线的斜率给出同一时间窗内的平均变化率。窗宽从五秒缩到半秒，割线逐渐接近第五秒处的切线方向。醋酸斜率除以 −2，始终等于产气斜率除以 +1，窗宽趋零时也是如此。
+===画面===
+const h=5-4.5*t
+const s=5+h
+const x=68+50*s
+const xi=0.0003*s-0.00001*s*s
+const rate=0.00020-0.00001*h
+const yGas=126-27000*xi
+const yAcid=126+54000*xi
+arrow(68,126,592,126,muted,1.5)
+arrow(68,254,68,35,muted,1.5)
+mark(607,126,"t",muted)
+mark(36,35,"Δn",muted)
+dash(318,58,318,246,gold,1.5,0.8)
+dash(x,58,x,246,gold,1.5,0.8)
+for(let i=0;i<50;i++){
+const a=i/5
+const b=(i+1)/5
+const pa=0.0003*a-0.00001*a*a
+const pb=0.0003*b-0.00001*b*b
+line(68+50*a,126-27000*pa,68+50*b,126-27000*pb,aqua,2.5)
+line(68+50*a,126+54000*pa,68+50*b,126+54000*pb,blue,2.5)
+}
+line(318,92.25,x,yGas,red,2)
+line(318,193.5,x,yAcid,red,2)
+dot(318,92.25,4,gold)
+dot(318,193.5,4,gold)
+ring(x,yGas,5,red,2)
+ring(x,yAcid,5,red,2)
+line(318,246,x,246,gold,2)
+mark((318+x)/2,267,"Δt",gold)
+mark(590,43,"CO₂",aqua)
+meter("时间窗",h,1,"s",gold)
+meter("醋酸斜率",-2*rate,5,"mol/s",blue)

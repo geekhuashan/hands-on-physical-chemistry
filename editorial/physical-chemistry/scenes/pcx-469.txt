@@ -1,0 +1,74 @@
+参比探头移远，电压会多多少？
+液路电阻10欧
+液路电阻20欧
+扫过零点|从平衡点逐步加大阳极电流，参比探头取样位置到钥匙圈之间的液路出现压降。|U_m=U_w+IR_u
+扣回液路|右图金点是仪表电压，沿红色竖段扣掉液路压降，就回到青绿色的界面曲线。|U_w=U_m-IR_u
+减去平衡|扫到十毫安时，两档金点高度不同，青点都比平衡线高五十毫伏，这就是超电势。|\eta=U_w-0.300\,\mathrm{V}
+假设界面响应相同且液路电阻恒定，探头距离仅作示意，十欧档扫到十毫安时仪表读零点四五零伏。
+浸液钥匙圈
+电流与电压
+增大阳极电流
+===画面===
+const sweep=ease(t,0,0.9), ru=10+10*k, amps=0.010*sweep;
+const eta=0.05*(0.6*sweep+0.4*sweep*sweep), drop=amps*ru, voltage=0.300+eta+drop;
+const probe=165+49*k, axisX=380, axisY=249, span=211, scale=744;
+const nowX=axisX+span*sweep, wallY=axisY-scale*eta, readY=wallY-scale*drop;
+box(27,105,260,162,blue,0.10,19);
+box(33,127,248,133,blue,0.15,12);
+line(33,127,281,127,aqua,2,0.54);
+line(27,99,27,251,muted,3);
+line(287,99,287,251,muted,3);
+arc(43,251,16,pi/2,pi,muted,3);
+arc(271,251,16,0,pi/2,muted,3);
+line(43,267,271,267,muted,3);
+for(let i=0;i<7;i++){
+line(274-5*(i%2),139+16*i,281,139+16*i,muted,1,0.58);
+}
+line(52,35,88,35,ink,2,0.77);
+line(88,35,88,141,ink,2,0.77);
+dot(52,35,4,ink);
+ring(88,183,42,muted,10);
+ring(88,183,42,ink,2,0.87);
+arc(88,183,46,3.58,5.24,ink,2,0.77);
+arc(88,183,38,0.8,2.58,blue,2,0.8);
+arc(88,183,47,-0.67,0.67,aqua,2,0.18+0.82*sweep);
+line(probe,35,probe,83,muted,2);
+dot(probe,35,4,violet);
+box(probe-7,81,14,78,violet,0.76,6);
+frame(probe-7,81,14,78,ink,1,0.62,6);
+line(probe,159,probe,182,violet,4);
+dot(probe,182,3,ink);
+line(257,35,257,113,muted,2);
+dot(257,35,4,muted);
+box(250,113,14,117,muted,0.84,4);
+line(253,119,253,223,ink,1,0.62);
+dash(136,182,probe-5,182,red,2,0.23+0.77*sweep);
+for(let i=0;i<3;i++){
+const flowX=143+33*i+7*sin(3*pi*sweep);
+arrow(flowX,216,flowX+17,216,blue,2,0.16+0.84*sweep);
+}
+for(let i=0;i<6;i++){
+line(axisX,axisY-37*i,605,axisY-37*i,faint,1,0.55);
+}
+for(let i=0;i<5;i++){
+line(axisX+span*i/4,53,axisX+span*i/4,axisY,faint,1,0.42);
+}
+arrow(axisX,axisY,610,axisY,muted,2);
+arrow(axisX,axisY,axisX,38,muted,2);
+mark(609,270,"I",ink);
+mark(359,41,"U",ink);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, ea=0.05*(0.6*a+0.4*a*a), eb=0.05*(0.6*b+0.4*b*b);
+line(axisX+span*a,axisY-scale*ea,axisX+span*b,axisY-scale*eb,aqua,2,0.83);
+line(axisX+span*a,axisY-scale*(ea+0.010*ru*a),axisX+span*b,axisY-scale*(eb+0.010*ru*b),blue,2,0.36);
+const p=a*sweep, q=b*sweep, ep=0.05*(0.6*p+0.4*p*p), eq=0.05*(0.6*q+0.4*q*q);
+line(axisX+span*p,axisY-scale*(ep+0.010*ru*p),axisX+span*q,axisY-scale*(eq+0.010*ru*q),blue,3,0.94);
+}
+dash(axisX,readY,nowX,readY,muted,1,0.56*sweep);
+dash(nowX,wallY,nowX,axisY,muted,1,0.65*sweep);
+line(nowX,readY,nowX,wallY,red,3,0.94*sweep);
+ring(axisX,axisY,5,ink,1,0.76);
+dot(nowX,wallY,4,aqua);
+dot(nowX,readY,5,gold);
+meter("阳极电流",1000*amps,2,"mA",blue);
+meter("仪表电压",voltage,3,"V",gold);

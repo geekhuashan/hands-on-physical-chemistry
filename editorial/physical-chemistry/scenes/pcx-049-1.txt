@@ -1,0 +1,32 @@
+中途涨过，为什么加完是零？
+移动分段点
+示意把一圈分成两段，蓝箭头从起点的10焦耳量到金点，红箭头从金点量回终点的10焦耳。拖到峰顶，两段分别是加8和减8焦耳。金点的读数一加一减，抵消了，切得再细，∮dU也只剩首尾之差。
+===画面===
+const f=lerp(0.08,0.92,t)
+const x=145+350*f
+const d=8*pow(sin(pi*f),2)
+const y=217-16*d
+arrow(112,246,525,246,muted,2)
+arrow(112,246,112,49,muted,2)
+mark(546,246,"s",ink)
+mark(112,32,"U",ink)
+dash(113,217,567,217,faint,2)
+dash(77,y,567,y,muted,1)
+dash(x,y+6,x,245,muted,1)
+for(let i=0;i<64;i++){
+const a=i/64
+const b=(i+1)/64
+const ya=217-128*pow(sin(pi*a),2)
+const yb=217-128*pow(sin(pi*b),2)
+line(145+350*a,ya,145+350*b,yb,a<f?blue:red,3)
+}
+arrow(78,217,78,y,blue,3)
+arrow(566,y,566,217,red,3)
+mark(49,(217+y)/2,"+",blue)
+mark(594,(217+y)/2,"−",red)
+dot(145,217,5,blue)
+dot(495,217,5,red)
+ring(x,y,8,gold,2)
+dot(x,y,4,gold)
+meter("前段变化",d,1,"J",blue)
+meter("后段变化",-d,1,"J",red)

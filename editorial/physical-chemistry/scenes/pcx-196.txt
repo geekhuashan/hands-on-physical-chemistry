@@ -1,0 +1,72 @@
+同一撮糖换杯液体，吸热还是放热？
+χ＝−2 kJ/mol
+χ＝＋2 kJ/mol
+沿杯添糖|看金色液滴从杯口落下，杯中金点向四周散开，下方糖量逐步增加。|x_B=\frac{n_B}{n_A+n_B}
+换近邻|看杯中金点散进蓝色溶剂，糖周围多了异类接触，右图斜率随溶剂切换变号。|\omega=\epsilon_{AB}-\frac{\epsilon_{AA}+\epsilon_{BB}}{2}
+读整杯热|跟着金点沿直线走，横向虚线把累计焓变投到纵轴，末端读出整杯吸放热。|\Delta H_{\mathrm{mix}}\simeq n_B\chi
+假设恒压且混合体积变化可忽略，一摩尔溶剂中加入一毫摩尔假想纯液态糖，整杯吸热或放热皆为二焦耳。
+沿杯添糖
+混合焓变
+慢慢添入糖液
+===画面===
+const u=ease(t,0,0.92), direction=k===0?-1:1, solvent=k===0?blue:aqua;
+const amount=u, heat=direction*2*u, surface=132-2*u;
+const originX=389, originY=150, endX=591, endY=originY-direction*91;
+const pointX=lerp(originX,endX,u), pointY=lerp(originY,endY,u);
+oval(153,268,106,10,faint,0.3);
+box(59,85,188,174,muted,0.12,21);
+box(67,surface,172,250-surface,solvent,0.23,15);
+oval(153,surface,85,9,solvent,0.31);
+line(72,surface,234,surface,solvent,1.5,0.6);
+frame(59,85,188,174,muted,2.5,21);
+oval(153,86,94,10,muted,0.13);
+arc(153,86,10,0,pi,muted,1,0.24);
+line(66,86,240,86,ink,1,0.28);
+line(70,101,70,223,ink,2,0.19);
+line(236,102,236,227,ink,2,0.13);
+for(let i=0;i<6;i++){
+const tickY=148+i*15;
+line(222,tickY,i%2===0?234:230,tickY,muted,1.2,0.63);
+}
+for(let i=0;i<30;i++){
+const waterX=79+(i%8)*19+4*sin(i*3.1+u*7), waterY=148+floor(i/8)*26+6*cos(i*2.3-u*8);
+dot(waterX,waterY,2.5,solvent,0.61);
+}
+const tipX=102, tipY=73;
+line(53,35,tipX,tipY,muted,13,0.65);
+line(54,35,tipX,tipY,ink,7,0.78);
+line(62,42,tipX,tipY,gold,3,0.85);
+oval(54,35,9,11,muted,0.85);
+dot(103,75,3,gold,0.9);
+for(let i=0;i<4;i++){
+const fall=(u*8+i/4)%1, flow=ease(t,0,0.045)*(1-ease(t,0.85,0.92)), dropY=80+fall*(surface-80);
+oval(104+2*fall,dropY,2.2,3.2,gold,flow*sin(pi*fall));
+}
+for(let i=0;i<10;i++){
+const spread=ease(u,i/10,min(1,i/10+0.29)), sugarX=lerp(106,83+(i%5)*30+7*sin(i*2),spread), sugarY=lerp(surface,163+floor(i/5)*57+11*cos(i*3),spread);
+for(let j=0;j<6;j++){
+const angle=j*pi/3+i*0.52, neighborX=sugarX+9*cos(angle), neighborY=sugarY+9*sin(angle);
+line(sugarX,sugarY,neighborX,neighborY,solvent,0.8,0.55*spread);
+dot(neighborX,neighborY,1.8,solvent,0.95*spread);
+}
+dot(sugarX,sugarY,3.6,gold,spread);
+}
+for(let i=0;i<5;i++){
+const gridY=originY+(i-2)*45.5, gridX=originX+i*50.5;
+line(originX,gridY,endX,gridY,faint,1,0.5);
+line(gridX,59,gridX,241,faint,1,0.5);
+}
+arrow(originX,originY,607,originY,muted,1.5,0.9);
+arrow(originX,252,originX,39,muted,1.5,0.9);
+mark(389,26,"ΔH",ink);
+mark(605,171,"n_B",ink);
+dash(originX,originY,endX,endY,solvent,1.5,0.55);
+ring(endX,endY,5,solvent,1.5,0.8);
+line(originX,originY,pointX,pointY,solvent,3);
+dash(originX,pointY,pointX,pointY,gold,1,0.26+0.6*u);
+dash(pointX,originY,pointX,pointY,gold,1,0.26+0.6*u);
+dot(originX,originY,3,ink,0.85);
+dot(pointX,pointY,10,gold,0.16);
+dot(pointX,pointY,4.6,gold);
+meter("已加糖量",amount,2,"mmol",gold);
+meter("混合焓变",heat,2,"J",solvent);

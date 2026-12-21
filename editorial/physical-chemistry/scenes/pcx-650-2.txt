@@ -1,0 +1,34 @@
+两杯的互转去哪了？
+抬高左杯液面
+示意取a＝1、b＝2、y＝2。灰虚线圈住两杯，青、金两路各自在圈内一扣一加，合计时抵消。左杯x从0.5升到1，穿过虚线的蓝箭头a保持不变，红箭头x追上它，合计变化率a−x便从0.5降到0。
+===画面===
+const a=1
+const b=2
+const y=2
+const x=lerp(0.5,1,t)
+const forward=b*x
+const back=x*x*y
+const total=a-x
+const leftLevel=236-42*x
+const rightLevel=236-42*y
+dash(132,59,560,59,muted,1.5)
+dash(560,59,560,258,muted,1.5)
+dash(560,258,132,258,muted,1.5)
+dash(132,258,132,59,muted,1.5)
+box(181,leftLevel,127,236-leftLevel,blue,0.23,5)
+box(389,rightLevel,127,236-rightLevel,violet,0.23,5)
+frame(181,138,127,98,ink,2,8)
+frame(389,138,127,98,ink,2,8)
+line(184,leftLevel,305,leftLevel,blue,3)
+line(392,rightLevel,513,rightLevel,violet,3)
+arrow(44,154,179,154,blue,6)
+arrow(179,216,44,216,red,2+4*x)
+arrow(246,108,452,108,aqua,2+2*forward)
+arrow(452,81,246,81,gold,2+2*back)
+line(246,132,246,111,aqua,2,0.65)
+line(452,111,452,132,aqua,2,0.65)
+mark(75,130,"a",blue)
+mark(75,241,"x",red)
+mark(322,38,"ẋ+ẏ",ink)
+meter("左杯",x,2,"无量纲",blue)
+meter("合计变化",total,2,"无量纲",gold)

@@ -1,0 +1,99 @@
+---
+title: "同一杯水能测出两种电阻吗？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-367"
+summary: "同一杯水换个探头，电阻读数可能跟着变。水没有换，难道它的导电本领也会随两片金属的摆法一起变化？"
+tags: ["生活里的物理化学"]
+---
+
+两片金属片平行夹在杯里，水线齐齐切过片上的刻痕。手指拨动支架，把间距从1厘米拉到2厘米。还是这杯水，温度和浸湿的面积都没变，电阻表却往上跳。
+
+给两片金属片加的电压也一样。两条刻痕连一毫米都没离开水面，你猜电阻会恰好翻倍，还是只涨一点？
+
+<Experiment name="pcx-367" revision="de5f6f72b3949586" />
+
+拖动滑条，两片电极向两边滑，杯里的金色箭头缩短，右图金点却沿直线向右上走。切到1厘米和2厘米，看看电阻能否从5千欧走到10千欧。两片电极各浸湿1平方厘米，水温固定，模型略去边缘处的电场弯曲。箭头和金点一降一升，正好把电场变弱和电阻变大接起来。
+
+## 同一份电压摊得更薄
+
+容易漏算的是每米水路分到多少电压。把两片之间的均匀水层想成一叠等厚薄片，略去电极表面反应的干扰，每片分到同样的电压降。要知道每米分到多少，就用整段电压除以整段厚度。
+
+$$
+\mathcal E=\frac{U}{l}
+$$
+
+<StepFigure name="pcx-367-1" revision="e89146f133785d2a" />
+
+$U$是两片之间的电压，单位为伏特，$l$是用米量的间距，$\mathcal E$是电场强度，单位为伏特每米。间距加倍，每米分到的电压就减半。
+
+接下来只盯水路中横着截出的一小块，问每平方米流过多少电流。在电流随电场成正比的范围内，这要看水里的离子有多能传递电流。
+
+$$
+j=\kappa\mathcal E
+$$
+
+<small className="pc-formula-note">在水路上横截一平方米，用每米的电压降乘上水的导电本领，就得穿过这块截面的电流。</small>
+
+$j$是电流密度，单位为安培每平方米。比例系数$\kappa$是电导率，单位为西门子每米，由水温和组成决定。盐溶进水后，可移动离子的种类和数量都会影响它。这里按大小记账，电压降、电场强度和电流密度均取正值。
+
+## 接长水路和拓宽水路
+
+把水路接长，各段依次分掉一部分电压。把等长的水路并排铺开，每条却都跨着完整的电压。要从每平方米的电流算到表上，就得把并排的截面都算进去。
+
+$$
+I=jA=\frac{\kappa AU}{l}
+$$
+
+<StepFigure name="pcx-367-2" revision="d7cc415a7d4b420c" />
+
+$A$是单片电极的有效面积，用平方米计。用$j$乘$A$得到总电流$I$，单位为安培。再把前两式给出的电流密度代进去，就能看出距离和面积各管哪一头。
+
+表上的电阻问的是，每流过一安培，需要多少伏特。把刚算出的电流代进去，上下的电压因子正好约掉。
+
+$$
+R=\frac{U}{I}=\frac{l}{\kappa A}
+$$
+
+<small className="pc-formula-note">用整段电压除以总电流，划掉上下各有的一份整段电压，上面就剩两片之间的距离。</small>
+
+$R$用欧姆计。固定电压时，距离翻倍，电流减半，电阻翻倍。面积翻倍则让电流翻倍，电阻减半。要直接比较同一电压能带动多少电流，可以把读数倒过来。
+
+$$
+G=\frac1R=\frac{\kappa A}{l}
+$$
+
+<StepFigure name="pcx-367-3" revision="6382bca3d0de2d03" />
+
+这个倒数叫电导$G$，单位为西门子。把电阻式的分子分母交换，面积就到了上面，间距到了下面。电导随探头尺寸变，电导率还带着每米这个单位。
+
+## 两个读数怎样还原成同一个
+
+设水的电导率为0.02西门子每米，单片面积为1平方厘米，也就是$10^{-4}$平方米。用0.01米除以电导率与面积的乘积，得5000欧姆。分母的量纲是西门子乘米，米约掉后留下西门子的倒数。取倒数得0.2毫西门子。只把间距改成0.02米，就得到10000欧姆和0.1毫西门子。
+
+直接拿电阻给水样排序，会把支架的尺寸也算到水头上。要从电导找回水的性质，就乘上刚才被几何形状带进去的面积与间距之比的倒数。
+
+$$
+\kappa=K_{\mathrm{cell}}G,\qquad K_{\mathrm{cell}}=\frac lA
+$$
+
+<StepFigure name="pcx-367-4" revision="d0142fb6ad5e6c64" />
+
+$K_{\mathrm{cell}}$叫电导池常数，理想情况下用米除以平方米，单位为每米。两档分别是100和200每米，乘上各自的电导，都得到0.02西门子每米。
+
+<figure className="pc-model not-prose"><fieldset><legend>探头两片平行电极相隔多远</legend><div className="pc-choices"><label><input name="pc-8-3" className="pc-choice-0" type="radio" value="0" defaultChecked />1 mm</label><label><input name="pc-8-3" className="pc-choice-1" type="radio" value="1" />2 mm</label><label><input name="pc-8-3" className="pc-choice-2" type="radio" value="2" />4 mm</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">测得的电阻 <strong>100 Ω</strong></span><span className="pc-now pc-now-1">测得的电阻 <strong>200 Ω</strong></span><span className="pc-now pc-now-2">测得的电阻 <strong>400 Ω</strong></span></div><div className="pc-row pc-row-0"><span>1 mm</span><span><b style={{width:"25.000%"}} /></span><span>100 Ω</span></div><div className="pc-row pc-row-1"><span>2 mm</span><span><b style={{width:"50.000%"}} /></span><span>200 Ω</span></div><div className="pc-row pc-row-2"><span>4 mm</span><span><b style={{width:"100.000%"}} /></span><span>400 Ω</span></div><figcaption>电极面积 1 平方厘米，溶液电导率每米 0.1 西门子。忽略边缘效应，间距加倍电阻也加倍，液体本身的电导率不变。</figcaption></figure>
+
+## 水线齐平也可能差一块
+
+若一颗气泡贴住金属片，刻痕还齐着，实际接触水的面积却小了。真实探头的边缘电场会弯，保护罩和电极表面也会改变电流路径。池常数通常用已知电导率的标准液校准，测量常用交流减轻电极极化。比较时要保持水温一致，按规定深度浸入并排掉气泡。电导率能反映离子的总体贡献，要辨出是哪种离子还得靠其他信息。
+
+把支架拨回1厘米，金点沿原路滑回5千欧。两道刻痕还贴着同一条水线，只有它们之间那段水路缩短了。
+
+<small>生活里的物理化学　·　367　·　[知识树 · 电导与测量几何](/topics/physical-chemistry#s-8.3)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§8.3「电解质溶液的电导」，第 14–29 页</summary>
+
+把两片电极插在同一杯盐水里，挪开一点，电阻 R 就变了。取电阻的倒数得到电导 G，乘上电极间距、再除以有效面积，得到电导率 κ。这样就把探头的形状扣除了。再按式（8.14）除以浓度 c，才能比较每摩尔电解质的贡献。读到离子独立移动定律时，记得回头检查浓度是按哪一种基本单元算的，是否已经取到无限稀释的极限。
+
+</details>

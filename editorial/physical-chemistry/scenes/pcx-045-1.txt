@@ -1,0 +1,33 @@
+两种变化怎么加到一起？
+增加微小变化
+青绿和红色薄层分别表示降温和加压造成的缩量，厚度按同一比例放大。滑块拉到底时，降温贡献约−0.0128毫升，加压贡献约−0.00023毫升，金色括线表示两项合计的缩量。
+===画面===
+const dT=-0.1*t;
+const dp=1000*t;
+const a=500*0.000256*(-dT);
+const b=500*0.00000000046*dp;
+const hT=3300*a;
+const hp=3300*b;
+const top=95+hT+hp;
+dash(110,95,480,95,faint,2);
+frame(170,55,250,200,muted,3,1,10);
+box(175,top,240,250-top,blue,0.22);
+oval(295,250,120,6,blue,0.25);
+line(175,95,415,95,muted,2);
+box(180,top-7,230,7,ink,0.18);
+line(180,top-7,410,top-7,ink,2);
+line(295,top-7,295,53,ink,4);
+box(175,95,240,hT,aqua,0.42);
+box(175,95+hT,240,hp,red);
+arrow(295,30,295,49,red,3);
+arrow(162,182,113,182,aqua,3);
+arrow(162,211,113,211,aqua,3);
+line(450,95,463,95,gold,3);
+line(463,95,463,top,gold,3);
+line(450,top,463,top,gold,3);
+mark(501,95+(hT+hp)/2,"dV",gold);
+mark(93,158,"dT",aqua);
+mark(338,35,"dp",red);
+mark(295,220,"V",blue);
+meter("温度贡献",-a,5,"mL",aqua);
+meter("压力贡献",-b,5,"mL",red);

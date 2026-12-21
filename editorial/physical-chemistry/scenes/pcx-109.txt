@@ -1,0 +1,75 @@
+水凉掉一半，小热机还能取出多少功？
+起温313 K
+起温303 K
+温水降温|看桶里的水色逐渐变冷，水位保持原高，每降一度便向小热机交出等量的热。|\delta Q=-C\,dT
+逐份取功|金点沿效率曲线向左下滑，同样宽的降温小段越来越矮，每份热能转成的功也越少。|dW_{\max}=(1-T_0/T)(-C\,dT)
+面积求和|青色面积从各自的起温向左累积，乘总热容就是轴累计取得的最大功，金点到室温时读总量。|W_{\max}=C\!\int_{T_0}^{T_1}(1-T_0/T)\,dT
+假设一千克水充分搅匀，室温恒为293开尔文，理想热机让313开尔文的水降至室温时累计取功约2.74千焦。
+温水桶与热机
+降温取功面积
+让温水逐渐降温
+===画面===
+const room=293, capacity=4.2, initialGap=k===0?20:10, fraction=ease(t,0,0.93);
+const start=room+initialGap, gap=initialGap*(1-fraction), temp=room+gap;
+const efficiency=gap/temp, work=capacity*(start-temp-room*log(start/temp));
+const graphLeft=373, graphBase=248, xScale=10.8, yScale=2690;
+const pointX=graphLeft+xScale*gap, pointY=graphBase-yScale*efficiency;
+const startX=graphLeft+xScale*initialGap, startY=graphBase-yScale*initialGap/start;
+const warmth=gap/20, flow=1-ease(t,0.88,0.93), rotation=work*3*pi;
+box(20,18,274,264,faint,0.09,16);
+box(348,18,272,264,faint,0.09,16);
+for(let i=1;i<5;i++){
+const gx=graphLeft+54*i, gy=graphBase-43*i;
+line(gx,63,gx,graphBase,faint,1,0.45);
+line(graphLeft,gy,589,gy,faint,1,0.45);
+}
+box(46,88,124,157,muted,0.23,13);
+box(53,98,110,139,blue,0.11,8);
+box(53,135,110,102,blue,0.58,7);
+box(53,135,110,102,gold,0.73*warmth,7);
+oval(108,136,55,9,aqua,0.43+0.3*warmth);
+frame(46,88,124,157,muted,2,0.94,13);
+box(43,77,130,15,muted,0.9,6);
+box(92,65,34,12,ink,0.77,5);
+for(let i=0;i<6;i++){
+const tickY=113+19*i;
+line(58,tickY,66+5*(i%2),tickY,ink,1,0.55);
+}
+line(126,149,126,203,ink,3,0.75);
+dot(126,204,5,gold,0.45+0.55*warmth);
+line(126,151,126,200-47*warmth,muted,2,0.85);
+line(126,200-47*warmth,126,204,gold,3);
+line(170,157,203,157,muted,11,0.52);
+arrow(174,157,200,157,gold,2,0.85*flow);
+box(202,128,59,70,muted,0.28,9);
+frame(202,128,59,70,muted,2,0.9,9);
+line(232,198,232,228,muted,9,0.55);
+arrow(232,202,232,240,blue,2,0.9*flow);
+line(251,157,283,157,muted,5,0.82);
+ring(235,157,17,ink,2,0.82);
+for(let i=0;i<3;i++){
+const angle=rotation+2*pi*i/3;
+line(235,157,235+14*cos(angle),157+14*sin(angle),aqua,2);
+}
+dot(235,157,4,gold);
+for(let i=0;i<60;i++){
+const leftGap=20*i/60, rightGap=20*(i+1)/60;
+const leftY=graphBase-yScale*leftGap/(room+leftGap), rightY=graphBase-yScale*rightGap/(room+rightGap);
+line(graphLeft+xScale*leftGap,leftY,graphLeft+xScale*rightGap,rightY,blue,2,leftGap<initialGap?0.95:0.27);
+const a=max(gap,leftGap), b=min(initialGap,rightGap);
+if(b>a){
+const middle=(a+b)/2, height=yScale*middle/(room+middle);
+box(graphLeft+xScale*a,graphBase-height,xScale*(b-a),height,aqua,0.39);
+}
+}
+arrow(graphLeft-2,graphBase,603,graphBase,muted,1.5);
+arrow(graphLeft,graphBase+2,graphLeft,51,muted,1.5);
+mark(604,268,"T",ink);
+mark(359,43,"η",ink);
+dash(startX,startY,startX,graphBase,muted,1,0.85);
+ring(startX,startY,5,blue,2);
+dash(graphLeft,pointY,pointX,pointY,muted,1,0.64);
+line(pointX,pointY,pointX,graphBase,gold,2,0.88);
+dot(pointX,pointY,4.5,gold);
+meter("水温",temp,1,"K",blue);
+meter("累计功",work,2,"kJ",blue);

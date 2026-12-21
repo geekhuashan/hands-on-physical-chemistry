@@ -1,0 +1,36 @@
+方块变大，电阻怎么没变？
+拉大正方形
+蓝箭头是电流走过的边长 a，右侧青色端面是截面 ah。示意中，a 从 1 厘米变成 2 厘米，膜厚 h 固定，路程和截面一起翻倍，所以分子分母里的 a 可以约掉，Rₛ 保持 1 欧姆。
+===画面===
+const a=1+t
+const h=0.1
+const s=130*a
+const d=s*0.34
+const q=s*0.27
+const x=320-(s+d)/2
+const y=174+q/2
+const r=x+s
+const b=12
+box(x,y,s,b,blue,0.24)
+for(let i=0;i<36;i++){
+const u=(i+0.5)/36
+line(x+d*u,y-q*u,r+d*u,y-q*u,blue,4,0.24)
+}
+for(let i=0;i<12;i++){
+const u=(i+0.5)/12
+line(r+d*u,y-q*u,r+d*u,y-q*u+b,aqua,4,0.85)
+}
+line(x,y,x+d,y-q,ink,1.5)
+line(x+d,y-q,r+d,y-q,ink,1.5)
+line(x,y,r,y,ink,1.5)
+line(r,y,r+d,y-q,ink,1.5)
+line(r,y+b,r+d,y-q+b,ink,1.5)
+line(r+d,y-q,r+d,y-q+b,ink,1.5)
+line(x,y+b,r,y+b,ink,1.5)
+line(x,y,x,y+b,ink,1.5)
+arrow(x,y+39,r,y+39,blue,2.5)
+mark(x+s/2,y+65,"a",blue)
+line(r+d+9,y-q,r+d+9,y-q+b,aqua,2)
+mark(r+d+28,y-q+b/2,"h",aqua)
+meter("边长",a,2,"cm",blue)
+meter("截面积",a*10000*h,0,"μm²",aqua)

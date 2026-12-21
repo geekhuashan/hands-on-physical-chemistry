@@ -1,0 +1,28 @@
+金点升高，蓝线会变陡吗？
+加快上板
+沿金点的竖虚线读剪切速率 γ̇，沿横虚线读应力 τ。三角形的底从每秒2增到4，高从20帕增到40帕。按两轴刻度读出的高除以底始终是10帕秒，蓝线的斜率 η 保持不变。
+===画面===
+const rate = 2 + 2 * t
+const stress = 10 * rate
+const x = 120 + 90 * rate
+const y = 248 - 4 * stress
+for(let i=1;i<6;i++){
+dash(120,248-40*i,570,248-40*i,faint,1)
+}
+for(let i=1;i<6;i++){
+dash(120+90*i,248,120+90*i,42,faint,1)
+}
+arrow(120,248,592,248,muted,2)
+arrow(120,248,120,33,muted,2)
+line(120,248,570,48,blue,3)
+dot(300,168,5,blue)
+dash(120,y,x,y,muted,2)
+line(120,248,x,248,aqua,4)
+dash(x,248,x,y,aqua,4)
+ring(x,y,11,gold,2,0.45)
+dot(x,y,7,gold)
+mark(94,42,"τ",ink)
+mark(585,272,"γ̇",ink)
+mark(524,53,"η",blue)
+meter("剪切速率",rate,2,"s⁻¹",blue)
+meter("剪切应力",stress,1,"Pa",gold)

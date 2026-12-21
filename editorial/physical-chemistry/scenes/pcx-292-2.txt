@@ -1,0 +1,34 @@
+水和醇各怎么算留下的活度？
+减少水的保留
+示意中，两扇窗各以自己的原活度为整宽。上窗蓝色留段从六成缩到四成，所以aW′等于原活度乘β。下窗紫色一直占八成，所以aL′等于原活度乘0.80。把两段代回去，分子乘β，分母乘λ。
+===画面===
+const beta = lerp(0.60,0.40,t)
+const lambda = 0.80
+const x = 94
+const w = 460
+const water = w * beta
+const alcohol = w * lambda
+frame(70,44,508,204,muted,2,1,13)
+box(x,77,w,46,blue,0.06,4)
+box(x,168,w,46,violet,0.06,4)
+box(x,77,water,46,blue,0.28,4)
+box(x,168,alcohol,46,violet,0.27,4)
+for(let i=1;i<10;i++){
+const gx = x + w * i / 10
+line(gx,115,gx,123,muted,1,0.65)
+line(gx,206,gx,214,muted,1,0.65)
+}
+frame(x,77,w,46,blue,2,0.64,4)
+frame(x,168,w,46,violet,2,0.64,4)
+line(x+water,77,x+water,123,blue,3)
+line(x+alcohol,168,x+alcohol,214,violet,3)
+line(x,100,x+water,100,blue,2)
+line(x,191,x+alcohol,191,violet,2)
+mark(x+water/2,62,"β",blue)
+mark(x+alcohol/2,151,"λ",violet)
+mark(42,100,"aW′",blue)
+mark(42,191,"aL′",violet)
+mark(552,62,"aW",blue)
+mark(552,151,"aL",violet)
+meter("水保留",beta*100,0,"%",blue)
+meter("醇保留",lambda*100,0,"%",violet)

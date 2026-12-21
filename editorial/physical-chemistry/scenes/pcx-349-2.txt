@@ -1,0 +1,29 @@
+无限多项怎么加得完？
+提高温度
+最左蓝片的宽恒为１，后一片总是前一片的r倍。升温时r增大，后续小片变宽。右缘红线标出未逐块画出的所有高层权重所在的尾片，整条的宽就是无限项之和q。
+===画面===
+const T=600+600*t;
+const r=exp(-1200/T);
+const q=1/(1-r);
+const scale=250;
+const left=90;
+const right=left+scale*q;
+for(let i=0;i<8;i++){
+const start=left+scale*(1-pow(r,i))/(1-r);
+const width=scale*pow(r,i);
+box(start,115,width,90,i===0?blue:aqua,0.72);
+line(start,115,start,205,ink,1,0.55);
+}
+const tail=scale*pow(r,8)/(1-r);
+box(right-tail,115,tail,90,red,0.9);
+frame(left,115,scale*q,90,ink,2);
+line(right,115,right,205,red,2);
+dash(left,95,right,95,faint,1);
+line(left,87,left,103,muted,2);
+line(right,87,right,103,muted,2);
+mark((left+right)/2,65,"q",ink);
+mark(left+125,235,"1",ink);
+const second=left+scale+scale*r/2;
+mark(second,235,"r",aqua);
+meter("温度",T,0,"K",gold);
+meter("总权重",q,3,"",blue);

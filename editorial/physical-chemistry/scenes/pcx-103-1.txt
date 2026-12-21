@@ -1,0 +1,27 @@
+升温怎么变成内能增加？
+升高温度
+蓝框圈住同一份空气。示意中，青箭头越长，粒子的代表速率越大。温度T从300升到330开尔文，温差是30开尔文。把这30乘整份气体的Cᵥ，每开尔文20.8焦耳，就得到624焦耳的内能增量。
+===画面===
+const T = 300 + 30*t
+const v = 24*sqrt(T/300)
+box(71,52,498,198,blue,0.08,24)
+frame(71,52,498,198,blue,3,1,24)
+line(93,59,547,59,blue,1,0.35)
+line(93,243,547,243,blue,1,0.35)
+for(let i=0;i<15;i++){
+const col = i-5*floor(i/5)
+const row = floor(i/5)
+const a = 2.39*i+5*t
+const x = 120+96*col+10*sin(a)
+const y = 92+58*row+7*cos(a)
+const dx = v*cos(a)
+const dy = v*sin(a)
+line(x-0.42*dx,y-0.42*dy,x,y,aqua,2,0.28)
+arrow(x,y,x+dx,y+dy,aqua,2)
+dot(x,y,5,ink)
+dot(x-1.4,y-1.4,1.5,aqua)
+}
+mark(39,150,"T",ink)
+mark(603,150,"ΔU",ink)
+meter("温度",T,0,"K",blue)
+meter("内能增量",20.8*(T-300),0,"J",gold)

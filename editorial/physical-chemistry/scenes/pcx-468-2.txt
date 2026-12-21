@@ -1,0 +1,32 @@
+峰低一点，倍率为什么涨得快？
+继续降低峰高
+当前还原电流密度除以平衡时的还原电流密度，得到无量纲倍率。横轴上的x是峰高降幅除以RT。从金点沿虚线向左读倍率，横向走过两个等宽区间时，倍率先从1升到约3.15，再升到约10。
+===画面===
+const eta=-0.118*t
+const x=-0.50*96485*eta/(8.314*298)
+const xmax=0.50*96485*0.118/(8.314*298)
+const px=93+452*t
+const py=238-19*exp(x)
+arrow(93,238,581,238,muted,2)
+arrow(93,238,93,37,muted,2)
+dash(93,219,545,219,muted,1,0.55)
+dash(93,238-19*exp(xmax/2),319,238-19*exp(xmax/2),muted,1,0.65)
+dash(319,238,319,238-19*exp(xmax/2),muted,1,0.65)
+dash(93,238-19*exp(xmax),545,238-19*exp(xmax),muted,1,0.55)
+dash(545,238,545,238-19*exp(xmax),muted,1,0.55)
+for(let i=0;i<60;i++){
+const a=i/60
+const b=(i+1)/60
+line(93+452*a,238-19*exp(xmax*a),93+452*b,238-19*exp(xmax*b),blue,3)
+}
+dash(px,238,px,py,gold,2)
+dash(93,py,px,py,gold,2)
+dot(319,238-19*exp(xmax/2),4,blue)
+dot(545,238-19*exp(xmax),4,blue)
+dot(px,py,6,gold)
+mark(54,219,"1",ink)
+mark(54,238-19*exp(xmax),"10",ink)
+mark(125,26,"eˣ",ink)
+mark(579,265,"x",ink)
+meter("过电位",eta*1000,0,"mV",blue)
+meter("电流倍率",exp(x),2,"倍",blue)

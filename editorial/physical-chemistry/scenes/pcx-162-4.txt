@@ -1,0 +1,37 @@
+两项加起来，水往哪边走？
+提高膜两侧压差
+以产水的化学势为参考，蓝箭头表示组成使进水化学势降低，金色竖箭头表示加压使它升高。膜边两支箭头表示双向交换，下方金箭头指向化学势较低的一侧，两侧相等时消失。
+===画面===
+const dp=0.5+0.3*t;
+const composition=8.314*298.15*log(0.996);
+const pressure=18*dp;
+const difference=composition+pressure;
+const base=145;
+const low=base-7*composition;
+const current=base-7*difference;
+const direction=sign(difference);
+const opacity=clip(abs(difference));
+box(70,73,220,175,blue,0.08,8);
+box(310,73,220,175,aqua,0.08,8);
+frame(70,73,460,175,muted,2,8);
+line(300,73,300,248,violet,5);
+for(let i=0;i<8;i++){
+const y=84+21*i;
+line(294,y,306,y,violet,2);
+}
+dash(87,base,510,base,muted,1);
+arrow(112,base,112,low,blue,3);
+arrow(155,low,155,current,gold,4);
+line(174,current,268,current,gold,4);
+line(346,base,493,base,aqua,4);
+arrow(264,94,335,94,blue,2);
+arrow(335,112,264,112,aqua,2);
+if(difference!=0){
+arrow(300-35*direction,233,300+35*direction,233,gold,4,opacity);
+}
+mark(112,55,"f",blue);
+mark(482,55,"p",aqua);
+mark(221,current-23,"μf",gold);
+mark(451,base+23,"μp",aqua);
+meter("膜处压差",dp,2,"MPa",gold);
+meter("化学势差",difference,2,"J/mol",blue);

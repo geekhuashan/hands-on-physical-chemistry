@@ -1,0 +1,36 @@
+为什么要给斜率加负号？
+缩小横向间隔
+示意从x等于1的蓝点出发。把右点往左拖，横向间隔Δx从0.80缩到0.05，红箭头也缩短。金线越来越贴近蓝点的切线。往右走时，ln𝒵ν往下掉，斜率为负，取反就得到正的平均光子数。
+===画面===
+const dx = 0.8 - 0.75 * t
+const a = 1
+const b = a + dx
+const fa = -log(1-exp(-a))
+const fb = -log(1-exp(-b))
+const xa = 105 + 270 * (a-0.6)
+const xb = xa + 270 * dx
+const ya = 241 - 215 * fa
+const yb = 241 - 215 * fb
+const slope = 1 / (exp(a)-1)
+arrow(105,241,565,241,muted,1.5)
+arrow(105,241,105,42,muted,1.5)
+mark(584,241,"x",muted)
+mark(60,53,"ln𝒵",muted)
+dash(105,ya,xa,ya,muted,1)
+dash(xa,ya,xa,241,muted,1)
+dash(xb,yb,xb,241,muted,1)
+for(let i=0;i<64;i++){
+const p = 0.6 + 1.6*i/64
+const r = p + 1.6/64
+line(105+270*(p-0.6),241+215*log(1-exp(-p)),105+270*(r-0.6),241+215*log(1-exp(-r)),blue,2.5)
+}
+dash(xa-63,ya-215*slope*63/270,xa+160,ya+215*slope*160/270,violet,2)
+line(xa,ya,xb,yb,gold,3)
+line(xa,ya,xb,ya,muted,1.5)
+arrow(xb,ya,xb,yb,red,2)
+dot(xa,ya,4.5,blue)
+dot(xb,yb,4,gold)
+line(xa,254,xb,254,gold,2)
+mark((xa+xb)/2,273,"Δx",ink)
+meter("横向间隔",dx,2,"",gold)
+meter("割线斜率取反",(fa-fb)/dx,3,"",blue)

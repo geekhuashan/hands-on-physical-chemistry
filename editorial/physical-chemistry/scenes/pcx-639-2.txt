@@ -1,0 +1,35 @@
+出口更快，为何存量反而少？
+增加碰撞失活
+透明流道里的青点表示稳态上态分子，淡点表示平均个数中的小数部分。碰撞常数从20升到60时，存量从20降到12，三个出口仍合计每秒带走1200个。因此式子用固定的J除以更大的常数和，得到更低的Nᵤ,ₛ。粒子排布为示意。
+===画面===
+const q=20+40*t;
+const total=40+q;
+const n=1200/total;
+const light=30*n;
+const loss=q*n;
+const flow=10*n;
+line(40,150,155,150,aqua,13);
+arrow(70,150,145,150,aqua,4);
+frame(155,65,280,170,muted,2,1,18);
+line(165,78,425,78,faint,2);
+line(165,222,425,222,faint,2);
+line(435,105,555,65,blue,light/60);
+line(435,150,570,150,red,loss/60);
+line(435,195,555,235,violet,flow/60);
+arrow(510,80,555,65,blue,3);
+arrow(515,150,570,150,red,3);
+arrow(510,220,555,235,violet,3);
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5);
+const row=floor(i/5);
+const fraction=clip(n-i);
+ring(190+50*col,105+30*row,7,faint,1);
+dot(190+50*col,105+30*row,5,aqua,fraction);
+}
+mark(84,117,"J",ink);
+mark(295,42,"Nᵤ,ₛ",ink);
+mark(575,44,"kₛ",ink);
+mark(590,119,"kq",ink);
+mark(575,265,"kf",ink);
+meter("稳态存量",n,1,"个",aqua)
+meter("总流出",light+loss+flow,0,"个/s",blue)

@@ -1,0 +1,34 @@
+负10格是从哪儿量的？
+量出能量落差
+从灰色零线往下，左边蓝柱按8、4、4格叠到负16，右边紫柱按14、6、6格叠到负26。金箭头从反应物柱底量到产物柱底，向下共10格，所以产物减反应物得负10格。
+===画面===
+const zero = 52
+const scale = 7.5
+const reactant = -8-4-4
+const product = -14-6-6
+const change = (product-reactant)*t
+const current = reactant+change
+const yReactant = zero-reactant*scale
+const yProduct = zero-product*scale
+const yCurrent = zero-current*scale
+dash(51,zero,588,zero,muted,1.5)
+mark(606,zero,"0",muted)
+box(103,zero,145,8*scale,blue,0.82)
+box(103,zero+8*scale,145,4*scale,blue,0.60)
+box(103,zero+12*scale,145,4*scale,blue,0.38)
+box(392,zero,145,14*scale,violet,0.82)
+box(392,zero+14*scale,145,6*scale,violet,0.60)
+box(392,zero+20*scale,145,6*scale,violet,0.38)
+line(103,yReactant,248,yReactant,blue,3)
+line(392,yProduct,537,yProduct,violet,3)
+dash(248,yReactant,376,yReactant,muted,1)
+dash(248,yProduct,392,yProduct,muted,1)
+if (yCurrent-yReactant>8) {
+arrow(319,yReactant,319,yCurrent,gold,4)
+}
+dot(319,yCurrent,5,gold)
+mark(175,yReactant+22,"−16",blue)
+mark(465,yProduct+20,"−26",violet)
+mark(355,218,"Δ",gold)
+meter("当前能量",current,1,"10⁻¹⁹ J",blue)
+meter("已量能差",change,1,"10⁻¹⁹ J",gold)

@@ -1,0 +1,39 @@
+两颗电子在总式里去哪了？
+推进一回反应
+左边锌片放出两颗青绿电子，同时生成一个锌离子。电子沿导线到右边铜面，两颗紫色氢离子各接一颗，合成一个向上移的氢分子。两步反应放出和接收的电子数相同，写总式时正好抵消。
+===画面===
+const released=t>=0.12
+const done=t>=0.72
+const ion=ease(t,0.12,0.65)
+const up=ease(t,0.12,0.25)
+const across=ease(t,0.25,0.52)
+const down=ease(t,0.52,0.69)
+const surface=ease(t,0.69,0.72)
+const approach=ease(t,0.18,0.72)
+const pair=ease(t,0.72,0.80)
+const rise=ease(t,0.80,1)
+const ex=145+352*across-9*surface
+const hx=356+124*approach-60*rise
+const hy=175-73*rise
+box(89,125,457,122,aqua,0.10,16)
+line(145,145,145,58,ink,2)
+line(145,58,497,58,ink,2)
+line(497,58,497,145,ink,2)
+arrow(236,58,405,58,aqua,2,0.75)
+box(124,130,42,99,blue,0.72,4)
+box(489,130,34,99,gold,0.74,4)
+mark(107,101,"Zn",ink)
+mark(547,101,"Cu",ink)
+if(released){
+dot(175+74*ion,173+35*ion,8,blue)
+mark(175+74*ion,262,"Zn²⁺",ink)
+}
+if(released && !done){
+dot(ex-13*across*(1-down),140-82*up+102*down,4,aqua)
+dot(ex,154-96*up+132*down,4,aqua)
+}
+dot(hx-7*pair,hy-15*(1-pair),6,violet)
+dot(hx+7*pair,hy+15*(1-pair),6,violet)
+mark(hx-38,hy,done?"H₂":"H⁺",violet)
+meter("接收电子数",done?2:0,0,"个",aqua)
+meter("生成氢分子",done?1:0,0,"个",violet)

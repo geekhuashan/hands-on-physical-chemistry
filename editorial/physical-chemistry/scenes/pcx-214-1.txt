@@ -1,0 +1,35 @@
+冰少下来的量去哪儿了？
+增加整杯糖分
+把蓝冰和青绿糖水排进同一个有刻度的槽里，每一格代表一摩尔。整杯糖分从1%升到2%时，蓝区从7.5摩尔缩到5摩尔，青绿区正好补上2.5摩尔。两段合起来始终占满十格，所以n＝nα＋nβ。
+===画面===
+const z = 0.01 + 0.01*t
+const nBeta = 10*z/0.04
+const nAlpha = 10-nBeta
+const split = 70+50*nAlpha
+dash(70,82,570,82,muted,1)
+line(70,75,70,89,muted,2)
+line(570,75,570,89,muted,2)
+mark(320,56,"n",ink)
+box(70,116,split-70,96,blue,0.22)
+box(split,116,570-split,96,aqua,0.38)
+for(let i=0;i<10;i++){
+const x = 83+50*i
+if(x+23<split){
+line(x,169,x+10,139,blue,2)
+line(x+10,139,x+23,155,blue,2)
+line(x+23,155,x+17,184,blue,2)
+line(x+17,184,x,169,blue,2)
+line(x+10,139,x+17,184,blue,1,0.55)
+}
+if(x>split){
+line(x,178,x+19,178,aqua,2)
+line(x+7,184,x+25,184,aqua,1,0.75)
+}
+line(70+50*i,200,70+50*i,212,muted,1)
+}
+frame(70,116,500,96,ink,2)
+line(split,117,split,211,gold,3)
+mark((70+split)/2,246,"nα",blue)
+mark((split+570)/2,246,"nβ",aqua)
+meter("冰相",nAlpha,2,"mol",blue)
+meter("液相",nBeta,2,"mol",aqua)

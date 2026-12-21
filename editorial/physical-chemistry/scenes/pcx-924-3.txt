@@ -1,0 +1,31 @@
+青片薄到四分之一要多大能差？
+增大能差
+温度固定在300 K，拖动时只改变横轴上的ΔE。金点沿曲线下降，碰到四分之一虚线时，说明e的负指数次方要等于四分之一，所以指数正好是−ln 4，能差读作约5.74×10⁻²¹ J。
+===画面===
+const scale=1.38e-23*300
+const exponent=log(2)+t*log(4)
+const gap=scale*exponent
+const ratio=exp(-exponent)
+const x=94+510*exponent/2.4
+const y=242-176*ratio
+const targetX=94+510*log(4)/2.4
+const targetY=198
+dash(94,targetY,604,targetY,muted,1.5)
+dash(targetX,targetY,targetX,242,muted,1.5)
+dash(94,154,604,154,faint,1)
+dash(94,66,604,66,faint,1)
+arrow(94,242,611,242,muted,2)
+arrow(94,242,94,42,muted,2)
+for(let i=0;i<60;i++){
+const u=2.4*i/60
+const v=2.4*(i+1)/60
+line(94+510*u/2.4,242-176*exp(-u),94+510*v/2.4,242-176*exp(-v),aqua,3)
+}
+dash(x,y,x,242,gold,1.5)
+ring(targetX,targetY,7,muted,1.5)
+dot(x,y,5.5,gold)
+mark(94,26,"r",ink)
+mark(60,targetY,"¼",ink)
+mark(596,267,"ΔE",ink)
+meter("能差",gap/1e-21,2,"×10⁻²¹ J",gold)
+meter("相对厚度",100*ratio,1,"%",aqua)

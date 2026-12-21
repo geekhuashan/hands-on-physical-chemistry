@@ -1,0 +1,43 @@
+少八份气体，活塞落多少？
+燃烧硬脂酸
+蓝色面积表示氧气量，青绿色圆点表示二氧化碳量，顶排蓝点逐渐缩小。金色活塞随气体总量减少而下降，虚线标出起点。反应进度到0.0100摩尔时，气体少了0.080摩尔，定压热比定容热低约198焦耳。
+===画面===
+const xi=0.0100*t
+const gas=0.260-8*xi
+const q=-8*xi*8.314*298
+const bottom=235
+const h=156*gas/0.260
+const y=bottom-h
+box(163,y,312,h,blue,0.10)
+box(163,79,312,y-79,gold,0.14)
+line(162,66,162,238,ink,3)
+line(476,66,476,238,ink,3)
+line(162,238,476,238,ink,3)
+for(let i=0;i<26;i++){
+const row=floor(i/9)
+const x=187+33*(i%9)
+const cy=row<2?207-43*row:y+19
+if(i<18){
+dot(x,cy,8,blue)
+if(t>0){
+dot(x,cy,8*sqrt(t),aqua)
+}
+}else{
+if(t<1){
+dot(x,cy,8*sqrt(1-t),blue)
+}
+}
+}
+dash(139,79,537,79,muted,1.5)
+line(320,y-44,320,y-6,muted,6)
+box(163,y-5,312,10,gold,1,3)
+dash(477,y,537,y,muted,1.5)
+if(t>0.08){
+arrow(521,80,521,y,red,2)
+}
+oval(292,229,13*sqrt(t),4*sqrt(t),aqua)
+oval(342,229,9*sqrt(t),4*sqrt(t),aqua)
+mark(570,127,"ΔV",red)
+mark(111,169,"nᵍ",blue)
+meter("气体总量",gas,3,"mol",blue)
+meter("两热之差",q,0,"J",gold)

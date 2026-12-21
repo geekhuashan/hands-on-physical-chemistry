@@ -1,0 +1,33 @@
+平台上，分子还在进出吗？
+改变单体浓度
+右侧胶束的亲水头朝外，疏水尾朝内。金点入束频率随单体浓度升高，红点出束频率固定。两读数都为一时，单体与胶束态的化学势相等，分子仍以相同速率进出。
+===画面===
+const ratio=0.5+1.5*t;
+const inCycles=8*t*(0.5+0.75*t);
+const outCycles=8*t;
+const inPhase=inCycles-floor(inCycles);
+const outPhase=outCycles-floor(outCycles);
+ring(445,150,65,aqua,2,0.35);
+for(let i=0;i<12;i++){
+const a=2*pi*i/12;
+line(445+57*cos(a),150+57*sin(a),445+34*cos(a),150+34*sin(a),ink,3);
+dot(445+61*cos(a),150+61*sin(a),7,blue);
+}
+for(let i=0;i<6;i++){
+const sx=85+62*(i%3);
+const sy=80+110*floor(i/3);
+line(sx,sy,sx+16,sy+11,ink,3);
+dot(sx,sy,7,blue);
+}
+arrow(260,108,365,108,gold,2+3*ratio);
+arrow(365,195,260,195,red,5);
+const xin=260+105*inPhase;
+const xout=365-105*outPhase;
+line(xin,108,xin-15,97,ink,2);
+dot(xin,108,7,gold);
+line(xout,195,xout+15,206,ink,2);
+dot(xout,195,7,red);
+mark(175,38,"μ₁",ink);
+mark(465,38,"μₘ°",ink);
+meter("入束速率",ratio,2,"相对值",gold);
+meter("出束速率",1,2,"相对值",red);

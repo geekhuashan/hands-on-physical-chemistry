@@ -1,0 +1,74 @@
+给钠离子加五十，盐水会多吸热吗？
+常用参考
+参考加50
+盐粒入水|拖动滑条让杯底盐晶缩小，青色钠离子与紫色氯离子成对散开，两种离子的物质的量同步增加。|n_{\mathrm{Na}^+}=n_{\mathrm{Cl}^-}=n
+换参考|切换按钮看右图两段下落此消彼长，钠和氯的计量数相同，按相反电荷加上的两项恰好抵消。|h_i'=h_i+z_i a,\quad a(1-1)=0
+合计热量|右图先加上移除固体盐对应的项，再加上两项负的离子贡献，末端金点高于零线，吸热量随溶解量增加。|q_p=n\Delta_r H\approx4n\,\mathrm{kJ/mol}
+假设二十五摄氏度下恒压溶解，仅有体积功，以稀溶液近似水溶标准态，圆点示意成对离子，溶完一毫摩尔约吸热四焦耳。
+杯中盐水
+焓变逐项相加
+逐渐溶解盐粒
+===画面===
+const u=ease(t,0,0.9), sodium=k===0?-240:-190, chloride=k===0?-167:-217;
+const solidTerm=411*u, sodiumTerm=sodium*u, chlorideTerm=chloride*u, heat=solidTerm+sodiumTerm+chlorideTerm;
+const zeroY=248, scale=0.48, solidY=zeroY-scale*solidTerm, sodiumY=zeroY-scale*(solidTerm+sodiumTerm), heatY=zeroY-scale*heat;
+const crystalScale=sqrt(1-u);
+dash(320,30,320,272,faint,1,0.65);
+box(55,89,210,156,blue,0.13,16);
+box(61,106,198,144,blue,0.20,13);
+oval(160,106,99,10,blue,0.26);
+line(62,106,258,106,aqua,2,0.62);
+line(52,57,66,233,muted,3);
+line(268,57,254,233,muted,3);
+arc(85,233,19,pi/2,pi,muted,3);
+arc(235,233,19,0,pi/2,muted,3);
+line(85,252,235,252,muted,3);
+line(91,258,229,258,blue,2,0.45);
+oval(160,57,108,11,muted,0.22);
+line(52,57,268,57,ink,2,0.68);
+for(let i=0;i<5;i++){
+const tickY=85+i*25, tickX=268-(tickY-57)*14/176;
+line(tickX-12,tickY,tickX,tickY,muted,1.5,0.85);
+}
+oval(43,116,4,7,aqua,0.46);
+oval(47,140,3,5,aqua,0.27);
+dash(132,239,188,239,faint,1,0.85);
+if(crystalScale>0){
+box(160-25*crystalScale,241-16*crystalScale,23*crystalScale,16*crystalScale,ink,0.70,2*crystalScale);
+box(160-1*crystalScale,241-19*crystalScale,23*crystalScale,19*crystalScale,muted,0.90,2*crystalScale);
+box(160-12*crystalScale,241-34*crystalScale,22*crystalScale,17*crystalScale,ink,0.88,2*crystalScale);
+}
+for(let i=0;i<10;i++){
+const row=floor(i/5), col=i-5*row, offset=col*32+row*8, release=ease(u,i/10,(i+1)/10), drift=ease(u,i/10,min(1,(i+3)/10));
+const xNa=lerp(151,83+offset,drift), xCl=lerp(169,99+offset,drift);
+const yNa=lerp(224,197-61*row+8*sin(i*2),drift), yCl=lerp(224,179-54*row+7*cos(i*2),drift);
+dot(xNa,yNa,7,aqua,release);
+dot(xCl,yCl,7,violet,release);
+line(xNa-3,yNa,xNa+3,yNa,ink,1.4,release);
+line(xNa,yNa-3,xNa,yNa+3,ink,1.4,release);
+line(xCl-3,yCl,xCl+3,yCl,ink,1.4,release);
+}
+for(let i=0;i<4;i++){
+const gridY=zeroY-(i+1)*48;
+line(379,gridY,608,gridY,faint,1,0.58);
+line(375,gridY,382,gridY,muted,1,0.75);
+}
+arrow(379,255,379,34,muted,1.5);
+line(379,zeroY,608,zeroY,muted,1.5,0.86);
+mark(357,41,"H",ink);
+dash(399,zeroY,435,zeroY,blue,1,0.70);
+dash(435,solidY,507,solidY,blue,1.4,0.80);
+dash(507,sodiumY,579,sodiumY,aqua,1.4,0.80);
+dash(579,heatY,608,heatY,gold,1.3,0.85);
+if(u>0.035){
+arrow(435,zeroY,435,solidY,blue,3);
+arrow(507,solidY,507,sodiumY,aqua,3);
+arrow(579,sodiumY,579,heatY,violet,3);
+}
+ring(435,zeroY,5,muted,1.5,0.90);
+dot(435,solidY,4,blue);
+dot(507,sodiumY,4,aqua);
+ring(601,zeroY,8,muted,1,0.65);
+dot(601,heatY,4.5,gold);
+meter("已溶盐量",u,3,"mmol",blue);
+meter("累计吸热",heat,2,"J",gold);

@@ -1,0 +1,78 @@
+气压表指到同一格，吸热也一样吗？
+氩气升温
+氮气升温
+看表针|拖动滑条给密闭气筒升温，筒壁固定，换一种气体再看表针是否走过同一段。|p=nRT/V
+看储能|左边氮分子的双点还会转动，右边较陡的紫线表示氮气每升高一度增加更多内能。|\Delta U=nC_V\Delta T
+比吸热|筒壁固定，气体没有推动容器做功，沿同一温度的竖线比较两种气体吸收的热量。|Q_V=\Delta U
+假设十升刚性气筒内有一摩尔理想气体且能量只由传热进入，升至三百三十开尔文时两者绝对压强均约二百七十四千帕，粒子运动为示意。
+刚性气筒
+升温与吸热
+给气筒升温
+===画面===
+const temp=300+30*t, gasR=8.314, pressure=gasR*temp/10;
+const cvAr=1.5*gasR, cvN=2.5*gasR, cv=k===0?cvAr:cvN, heat=cv*(temp-300);
+const gasColor=k===0?aqua:violet, warmth=0.18+0.72*t, motion=t*(1+0.045*t);
+const gx=238, gy=61, ang=lerp(2.48,0.66,(pressure-249.42)/24.942);
+const x0=379, y0=248, xEnd=588, heatScale=0.30;
+const xNow=lerp(x0,xEnd,t), yAr=y0-heatScale*cvAr*(temp-300), yN=y0-heatScale*cvN*(temp-300);
+const yNow=k===0?yAr:yN, yOther=k===0?yN:yAr;
+line(320,30,320,270,faint,1,0.65);
+box(33,120,236,120,blue,0.19,23);
+box(43,130,216,100,gasColor,0.10+0.10*t,17);
+box(52,232,198,12,gold,0.22+0.52*t,6);
+box(69,244,164,10,muted,0.27,4);
+line(238,91,238,120,muted,10);
+line(238,91,238,118,blue,4);
+frame(33,120,236,120,muted,3,23);
+frame(43,130,216,100,blue,1,0.82,17);
+line(61,121,233,121,ink,1,0.54);
+line(66,240,235,240,gold,2,warmth);
+for(let i=0;i<5;i++){
+const hx=72+39*i, rise=4*sin(7*t+i);
+arrow(hx,218+rise,hx,205+rise,gold,1,warmth);
+}
+for(let i=0;i<12;i++){
+const phase=i*2.39, px=68+54*(i%4)+(8+7*t)*sin(phase+motion*(5.5+0.3*i)), py=148+23*floor(i/4)+(4+3*t)*cos(phase+motion*(6.4+0.17*i));
+const spin=phase+motion*(11+0.4*i), dx=4.5*cos(spin), dy=4.5*sin(spin);
+if(k===0){
+dot(px,py,4.6,aqua);
+dot(px-1,py-1,1.45,ink,0.75);
+}else{
+line(px-dx,py-dy,px+dx,py+dy,violet,2);
+dot(px-dx,py-dy,3.1,violet);
+dot(px+dx,py+dy,3.1,violet);
+}
+}
+dot(gx,gy,35,blue,0.23);
+ring(gx,gy,35,muted,2);
+arc(gx,gy,26,pi+0.52,2*pi-0.52,blue,2,0.85);
+for(let i=0;i<7;i++){
+const tick=pi+0.52+i*(pi-1.04)/6;
+line(gx+21*cos(tick),gy+21*sin(tick),gx+26*cos(tick),gy+26*sin(tick),muted,1.4);
+}
+dash(gx,gy,gx+22*cos(2.48),gy-22*sin(2.48),ink,1,0.65);
+line(gx,gy,gx+23*cos(ang),gy-23*sin(ang),gold,2.5);
+dot(gx,gy,3.5,gold);
+mark(gx,gy+18,"p",ink);
+for(let i=0;i<4;i++){
+const gridY=y0-47*(i+1), gridX=x0+52*(i+1);
+line(x0,gridY,595,gridY,faint,1,0.63);
+line(gridX,55,gridX,y0,faint,1,0.63);
+}
+arrow(x0,y0,606,y0,muted,1.6);
+arrow(x0,y0,x0,42,muted,1.6);
+mark(609,266,"T",muted);
+mark(358,44,"Q",muted);
+line(x0,y0,xEnd,y0-30*heatScale*cvAr,aqua,2,0.46);
+line(x0,y0,xEnd,y0-30*heatScale*cvN,violet,2,0.58);
+line(x0,y0,xNow,yAr,aqua,k===0?3.5:2,0.9);
+line(x0,y0,xNow,yN,violet,k===1?3.5:2,0.92);
+dash(xNow,y0,xNow,yAr,muted,1,0.84);
+dash(x0,yNow,xNow,yNow,gasColor,1,0.58);
+line(xNow,yAr,xNow,yN,gold,1.8,0.28+0.65*t);
+ring(x0,y0,4,ink,1,0.8);
+ring(xNow,yOther,4,k===0?violet:aqua,1.8,0.95);
+ring(xNow,yNow,7,gasColor,1.4);
+dot(xNow,yNow,4,gold);
+meter("绝对压强",pressure,1,"kPa",blue);
+meter("吸热量",heat,1,"J",gasColor);

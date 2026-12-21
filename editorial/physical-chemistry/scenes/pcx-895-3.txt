@@ -1,0 +1,35 @@
+两点靠近，速度怎么读？
+缩短两点间距
+金色割线的斜率除以ℏ给出速度估计，从约73.3万先微升至73.4万，再降至终点的66.9万米每秒。若让两点继续靠近，割线趋于红色切线，速度估计趋于65.8万米每秒。
+===画面===
+const a=2.50*pow(10,-10);
+const hb=6.58*pow(10,-16);
+const u=pi/3;
+const du=lerp(0.9,0.06,t);
+const e1=-2*cos(u);
+const e2=-2*cos(u+du);
+const x1=105+135*u;
+const x2=105+135*(u+du);
+const y1=150-47*e1;
+const y2=150-47*e2;
+const slope=(e2-e1)/du;
+line(65,255,575,255,muted,1);
+line(80,265,80,35,muted,1);
+dash(80,150,565,150,faint,1);
+for(let i=0;i<60;i++){
+const p=i*pi/60;
+const z=(i+1)*pi/60;
+line(105+135*p,150+94*cos(p),105+135*z,150+94*cos(z),blue,3);
+}
+dash(x1,y1,x2,y1,muted,1);
+dash(x2,y1,x2,y2,muted,1);
+line(x1-65,y1+47*2*sin(u)*65/135,x1+105,y1-47*2*sin(u)*105/135,red,3,0.7);
+line(x1-32,y1+47*slope*32/135,x2+35,y2-47*slope*35/135,gold,3);
+dot(x1,y1,5,blue);
+dot(x2,y2,6,gold);
+mark(593,255,"k",muted);
+mark(55,35,"E",muted);
+mark((x1+x2)/2,232,"Δk",ink);
+mark(x2+40,(y1+y2)/2,"ΔE",ink);
+meter("波矢间距",du/a/pow(10,9),2,"10⁹ m⁻¹",gold);
+meter("割线速度",a*slope/hb/1000,1,"km/s",blue);

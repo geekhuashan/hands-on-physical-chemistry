@@ -1,0 +1,72 @@
+橙光加倍，单颗光子够能量吗？
+600 nm加倍
+450 nm恒流
+照布|看手电前的波峰间距和布边的入射光点，间距越短，光在一秒内经过的波峰越多。|\nu=\frac{c}{\lambda}
+算单颗|把频率乘以普朗克常数，右图金线每向右走一颗所升高的能量，就是单颗光子的能量。|E_\gamma=h\nu=\frac{hc}{\lambda}
+比门槛|把金线和紫线的斜率相比，金线不低于紫线才表示单颗能量达到门槛，有机会进入指定染料状态。|\lambda\le\frac{hc}{\Delta E}\approx497\,\mathrm{nm}
+假设布样同温且照射面积相同，波形慢放，紫线每颗升高零点四阿焦，累计入射能量用来读斜率，染料逐颗判定。
+手电与布样
+入射能量图
+推进照射
+===画面===
+const orange=k===0, wavelength=orange?600:450, photonEnergy=198.9/wavelength, threshold=0.4;
+const photons=108*t*(orange?2:1), total=photons*photonEnergy;
+const beam=orange?gold:blue, brightness=orange?0.3:0.15;
+const waveSpan=120, wavePeriod=wavelength*0.064, phase=t*12*600/wavelength;
+const ox=389, oy=248, sx=207/324, sy=184/145, endX=ox+324*sx, px=ox+photons*sx, py=oy-total*sy, ty=oy-photons*threshold*sy;
+box(25,24,264,252,faint,0.12,16);
+box(353,24,262,252,faint,0.12,16);
+box(77,105,133,88,beam,brightness,11);
+line(197,67,279,67,muted,4);
+dot(197,67,4,muted);
+dot(279,67,4,muted);
+for(let i=0;i<6;i++){
+const xx=202+i*12, dy=i%2===0?5:0;
+ring(xx+5,71,3,muted,1.5);
+box(xx,75,15,154+dy,i%2===0?violet:blue,0.76,5);
+box(xx+2,80,4,143+dy,ink,0.13,2);
+line(xx+10,82,xx+10,224+dy,violet,2,0.8);
+}
+box(202,105,75,88,beam,brightness,6);
+dash(207,218,273,218,ink,1,0.5);
+box(31,132,40,29,muted,1,5);
+box(60,126,20,41,blue,1,4);
+box(76,130,5,33,beam,1,2);
+box(41,128,13,5,aqua,1,2);
+line(35,138,59,138,ink,1,0.6);
+line(82,128,202,128,muted,1,0.5);
+for(let i=0;i<60;i++){
+const a=i*waveSpan/60, b=(i+1)*waveSpan/60;
+line(82+a,128-10*cos(2*pi*(a/wavePeriod-phase)),82+b,128-10*cos(2*pi*(b/wavePeriod-phase)),beam,2,0.95);
+}
+const crest=wavePeriod*(1+phase-floor(phase));
+line(82+crest,108,82+crest+wavePeriod,108,beam,1.5);
+line(82+crest,105,82+crest,112,beam,1.5);
+line(82+crest+wavePeriod,105,82+crest+wavePeriod,112,beam,1.5);
+for(let i=0;i<8;i++){
+const pulse=27*t+i/8, pos=pulse-floor(pulse), xx=83+115*pos;
+if(i<4 || orange){
+dot(xx,166,3,beam,0.9);
+}
+}
+arrow(86,186,196,186,muted,1.5,0.8);
+for(let i=0;i<5;i++){
+const gx=ox+(i+1)*207/5, gy=oy-(i+1)*184/5;
+line(gx,oy,gx,64,faint,1,0.5);
+line(ox,gy,endX,gy,faint,1,0.5);
+}
+arrow(ox,oy,603,oy,muted,1.5);
+arrow(ox,oy,ox,54,muted,1.5);
+mark(595,265,"N",ink);
+mark(373,64,"EΣ",ink);
+line(ox,oy,endX,oy-324*photonEnergy*sy,beam,2,0.4);
+dash(ox,oy,endX,oy-324*threshold*sy,violet,2.5,0.95);
+dash(px,oy,px,py,muted,1,0.8);
+dash(ox,py,px,py,muted,1,0.6);
+line(ox,oy,px,py,gold,3);
+line(px,py,px,ty,orange?red:aqua,3,0.9);
+ring(ox,oy,4,muted,1.5);
+dot(px,ty,3,violet);
+dot(px,py,5,gold);
+meter("入射光子",photons,1,"颗",blue);
+meter("累计能量",total,2,"aJ",gold);

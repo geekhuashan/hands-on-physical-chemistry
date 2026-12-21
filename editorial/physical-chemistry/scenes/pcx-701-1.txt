@@ -1,0 +1,28 @@
+0.0100摩尔有几片？
+增加单层容量
+同样大小的青色圆片沿着孔壁排开。示意图里，一整列代表0.00100摩尔。铺到第十列时，nₘ达到0.0100摩尔。每列都用同一个Nₐ换算，十列合起来就是6.022×10²¹个分子。
+===画面===
+const n=0.001+0.009*t
+const columns=n/0.001
+const end=92+46*columns
+box(66,63,508,48,ink,0.12,12)
+box(66,187,508,48,ink,0.12,12)
+line(78,111,562,111,ink,3)
+line(78,187,562,187,ink,3)
+line(92,111,end,111,aqua,4)
+line(92,187,end,187,aqua,4)
+for(let i=0;i<10;i++){
+const fill=clip(columns-i)
+const x=92+46*i+23
+line(92+46*i,76,92+46*i,100,muted,1)
+line(92+46*i,198,92+46*i,222,muted,1)
+oval(x,121,9,6,aqua,fill)
+oval(x,177,9,6,aqua,fill)
+}
+line(552,76,552,100,muted,1)
+line(552,198,552,222,muted,1)
+dash(end,134,end,165,gold,2)
+arrow(92,149,end,149,gold,2)
+mark(550,150,"Nₐ",ink)
+meter("单层容量",n,5,"mol",blue)
+meter("分子数",n*602.2,3,"×10²¹ 个",aqua)

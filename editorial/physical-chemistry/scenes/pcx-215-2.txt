@@ -1,0 +1,33 @@
+倍数究竟乘在哪个比上？
+增加金珠配额
+两相都用99颗蓝珠作标尺，液相配1颗金珠，蒸气配5到10颗。不足一颗的量用相应比例的圆面积表示。蓝珠数相同，金珠量的倍数就是α。金蓝比只用蓝珠量作分母。
+===画面===
+dash(55,230,585,230,faint,1)
+const a=5+5*t;
+const n=a;
+mark(167,35,"液相",ink)
+mark(473,35,"气相",ink)
+arrow(285,150,355,150,aqua,3)
+line(72,229,262,229,muted,2)
+line(378,229,568,229,muted,2)
+for(let i=0;i<99;i++){
+const col=i%11;
+const row=floor(i/11);
+const dx=16*col;
+const cy=91+15*row;
+dot(87+dx,cy,5,blue)
+dot(393+dx,cy,5,blue)
+}
+dot(167,60,6,gold)
+for(let i=0;i<10;i++){
+const f=clip(n-i);
+if(f>0){
+dot(398+16*i,60,6*sqrt(f),gold)
+}
+}
+dash(87,249,247,249,blue,2)
+dash(393,249,553,249,blue,2)
+mark(167,271,"99",blue)
+mark(473,271,"99",blue)
+meter("金蓝比",n/99,4,"无单位",gold)
+meter("相对挥发度",a,1,"无单位",aqua)

@@ -1,0 +1,70 @@
+同样汽化一摩尔，熵增会差多少？
+正己烷342 K
+水373.15 K
+推起活塞|看青色液面下降、灰色活塞上升，金色热箭头持续送入能量，推动同一摩尔逐渐汽化。|Q=n\Delta H_{\mathrm{vap}}
+两相平衡|恒压沸腾时温度保持不变，右侧亮线随汽化量向上延伸，斜率由汽化焓除以沸点决定。|\Delta S_{\mathrm{vap}}=\Delta H_{\mathrm{vap}}/T_b
+比较熵增|亮点走到一摩尔时读出总熵增，灰虚线指向八十八的经验值，切换液体观察终点偏离。|\Delta S=n\Delta H_{\mathrm{vap}}/T_b
+假设纯液体在一标准大气压下准静态汽化，正己烷一摩尔吸热约28.9千焦，熵增约84.5焦耳每开尔文，筒内体积示意放大。
+恒压汽化筒
+汽化量与熵增
+继续供热汽化
+===画面===
+const u=ease(t,0,0.9), T=k===0?342:373.15, H=k===0?28.9:40.7, S=1000*H/T;
+const py=115-65*u, ly=222+36*u, gx=380+214*u, gy=253-1.8*S*u;
+box(20,18,274,264,ink,0.025,16);
+box(348,18,272,264,ink,0.025,16);
+line(380,253,603,253,muted,2);
+line(380,253,380,38,muted,2);
+arrow(593,253,607,253,muted,2);
+arrow(380,48,380,33,muted,2);
+mark(609,274,"n",ink);
+mark(362,34,"S",ink);
+for(let i=1;i<5;i++){
+line(380,253-45*i,599,253-45*i,faint,1,0.65);
+line(380+42.8*i,47,380+42.8*i,253,faint,1,0.65);
+}
+dash(380,253,594,94.6,muted,2,0.8);
+ring(594,94.6,4,muted,1.5); mark(548,88,"88 J/K",muted);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40;
+line(380+214*a,253-1.8*S*a,380+214*b,253-1.8*S*b,blue,2,0.25);
+const c=min(a,u), d=min(b,u);
+line(380+214*c,253-1.8*S*c,380+214*d,253-1.8*S*d,aqua,3);
+}
+const lo=max(0,u-0.055), hi=min(1,u+0.055);
+line(380+214*lo,253-1.8*S*lo,380+214*hi,253-1.8*S*hi,gold,6);
+dash(gx,gy,gx,253,gold,1,0.7);
+dash(380,gy,gx,gy,gold,1,0.7);
+dot(gx,gy,5,gold);
+ring(594,253-1.8*S,5,blue,2,0.7);
+line(594,94.6,594,253-1.8*S,red,3,u);
+line(72,46,72,260,muted,4);
+line(244,46,244,260,muted,4);
+line(72,260,244,260,muted,4);
+box(76,py+8,164,252-py,blue,0.045);
+box(76,ly,164,258-ly,aqua,0.25);
+line(77,ly,239,ly,aqua,3);
+dash(78,222,238,222,muted,1,0.4);
+dash(78,115,238,115,muted,1,0.4);
+for(let i=0;i<7;i++){
+line(245,74+27*i,253,74+27*i,muted,1);
+}
+box(77,py,162,8,ink,0.85,2);
+frame(77,py,162,8,muted,1);
+box(151,py-24,14,24,muted,1,2);
+box(130,py-36,56,12,ink,0.8,3);
+line(158,24,158,py-37,muted,2);
+arrow(263,144,263,144-52*u,gold,3,0.85);
+for(let i=0;i<20;i++){
+const f=ease(u,i/20,(i+1)/20), col=i%5, row=floor(i/5);
+const lx=94+31*col, lyy=ly+(258-ly)*(0.2+0.15*(3-row));
+const vx=91+32*((i*3)%5), vy=py+22+floor(i/5)*(ly-py-40)/4;
+const px=lerp(lx,vx,f), yy=lerp(lyy,vy,f);
+dot(px,yy,3.7,f>0.99?blue:aqua,0.95);
+}
+for(let i=0;i<3;i++){
+const xx=112+46*i;
+arrow(xx,281,xx,267,gold,3,0.55+0.35*sin(pi*u));
+}
+meter("吸热",H*u,1,"kJ",gold);
+meter("熵增",S*u,1,"J/K",aqua);

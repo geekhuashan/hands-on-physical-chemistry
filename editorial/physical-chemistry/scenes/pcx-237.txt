@@ -1,0 +1,73 @@
+钢齿轮冷得快，富碳薄层能长多少？
+缓冷充分转变
+快冷转变受限
+齿根长层|齿轮外形保持不变，放大的齿根截面里，层纹向右推进，右侧横轴同步记录已转变质量。|m_\gamma=m_0-m_{\rm tr}
+层间分碳|青色贫碳层与紫色富碳层成对长出，已转变部分原有的碳全分给这两种新相。|m_{\rm tr}x_\gamma=m_\alpha x_\alpha+m_\beta x_\beta
+斜率算量|从原碳分数扣掉贫碳相的份额，再除以两相的碳分数差，得到右侧直线的斜率。|\frac{m_\beta}{m_{\rm tr}}=\frac{x_\gamma-x_\alpha}{x_\beta-x_\alpha}
+取一百克共析钢作定压封闭示意，缓冷完全转变得十一点一克富碳相，快冷假设只转变五十五克，层宽仅作示意。
+齿根放大截面
+富碳相质量
+推进冷却
+===画面===
+const u=ease(t,0,0.94), converted=(k===0?100:55)*u, fraction=(0.0076-0.00022)/(0.0667-0.00022), rich=converted*fraction;
+const front=70+164*converted/100, gx=386, gy=248, px=gx+2.04*converted, py=gy-15.6*rich, endY=gy-1560*fraction;
+box(0,0,640,300,faint);
+line(320,29,320,271,faint,1,0.65);
+for(let i=0;i<16;i++){
+const a=i*pi/8, c=cos(a), s=sin(a);
+line(152+88*c,150+88*s,152+106*c,150+106*s,muted,22,0.9);
+line(152+99*c,150+99*s,152+104*c,150+104*s,ink,12,0.22);
+}
+dot(152,150,98,muted);
+dot(152,150,94,"#233955");
+ring(152,150,86,ink,1,0.3);
+ring(152,150,78,blue,1,0.4);
+dot(152,150,29,faint);
+ring(152,150,29,muted,3);
+dot(89,210,5,gold);
+ring(89,210,11,gold,1,0.85);
+line(89,199,104,179,gold,1,0.8);
+line(99,213,132,179,gold,1,0.8);
+box(66,96,172,85,faint,1,5);
+box(70,100,164,77,blue,0.17);
+for(let i=0;i<72;i++){
+const row=floor(i/12), col=i-12*row, sx=77+13*col+3*(row-2*floor(row/2)), sy=107+12.6*row;
+if(sx>front+2){
+dot(sx,sy,1.5,blue,0.58);
+}
+}
+if(front>70){
+box(70,100,front-70,77,aqua,0.36);
+for(let i=0;i<6;i++){
+const sy=103+12.5*i;
+box(70,sy,front-70,3.4,violet,0.96);
+line(70,sy+5,front,sy+5,aqua,1,0.72);
+}
+}
+frame(66,96,172,85,ink,2,0.85,5);
+line(front,101,front,176,gold,2);
+dot(front,101,3,gold);
+if(front<219){
+arrow(front+3,190,min(front+27,235),190,gold,1.7,0.9);
+}
+for(let i=0;i<5;i++){
+const ix=gx+51*i, iy=gy-42*i;
+line(ix,66,ix,gy,faint,1,0.65);
+line(gx,iy,590,iy,faint,1,0.65);
+}
+arrow(gx,gy,608,gy,muted,2);
+arrow(gx,gy,gx,57,muted,2);
+mark(594,271,"mₜ",ink);
+mark(365,60,"mᵦ",ink);
+dash(gx,gy,590,endY,blue,2,0.8);
+ring(590,endY,5,blue,2);
+if(converted>0){
+dash(px,py,px,gy,gold,1,0.65);
+dash(gx,py,px,py,gold,1,0.65);
+line(gx,gy,px,py,aqua,3);
+}
+dot(gx,gy,3,aqua);
+ring(px,py,8,gold,1,0.65);
+dot(px,py,4,gold);
+meter("已转变",converted,1,"g",blue);
+meter("富碳相",rich,1,"g",violet);

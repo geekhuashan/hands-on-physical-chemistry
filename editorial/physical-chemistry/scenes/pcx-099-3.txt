@@ -1,0 +1,35 @@
+两个乘积相减剩下哪一块？
+拉大初温差
+外框一边由T₁和T₂接成，所以总面积要平方。四块蓝砖各是T₁乘T₂，扣掉后只剩金色方孔。孔边正好是长边减短边，从20 K拉到40 K，方孔变成四倍大，比值也一直大于一。
+===画面===
+const d=10+10*t
+const hot=303+d
+const cool=303-d
+const s=220/606
+const a=hot*s
+const b=cool*s
+const g=a-b
+const x=210
+const y=51
+box(x,y,a,b,blue,0.3)
+box(x+a,y,b,a,blue,0.43)
+box(x+b,y+a,a,b,blue,0.3)
+box(x,y+b,b,a,blue,0.43)
+frame(x,y,220,220,ink,2)
+line(x+a,y,x+a,y+a,ink,1)
+line(x,y+b,x+a,y+b,ink,1)
+line(x+b,y+b,x+b,y+220,ink,1)
+line(x+b,y+a,x+220,y+a,ink,1)
+box(x+b,y+b,g,g,gold)
+line(x,38,x+a,38,muted,1)
+line(x+a,38,x+220,38,muted,1)
+line(x+a,33,x+a,43,muted,2)
+mark(x+a/2,24,"T₁",ink)
+mark(x+a+b/2,24,"T₂",ink)
+dash(x+a,y+b,484,113,gold,1)
+dash(x+a,y+a,484,113+5*g,gold,1)
+box(484,113,5*g,5*g,gold,0.65)
+frame(484,113,5*g,5*g,gold,2)
+mark(572,136,"ΔT",ink)
+meter("孔边",2*d,1,"K",gold)
+meter("面积差",4*d*d,0,"K²",gold)

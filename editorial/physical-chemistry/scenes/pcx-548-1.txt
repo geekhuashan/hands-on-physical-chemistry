@@ -1,0 +1,30 @@
+水活度为什么要平方？
+调高水活度
+示意中固定蔗糖浓度 c_A 和 k，假设 β＝2。两条青边都代表 a_w，从 0.80 拉到 1.00，蓝色面积就从整框的 64% 铺到 100%。这个面积比例就是乘进速率 r 的 a_w²。
+===画面===
+const aw = lerp(0.8,1,t)
+const beta = 2
+const c = 0.0200
+const rateConstant = 0.0100
+const factor = pow(aw,beta)
+const side = 170
+const edge = side*aw
+const top = 224-edge
+const right = 226+edge
+frame(226,54,170,170,muted,2)
+box(226,top,edge,edge,blue,0.22)
+for(let i=1;i<5;i++){
+const d = i*edge/5
+line(226+d,top,226+d,224,blue,1,0.28)
+line(226,224-d,right,224-d,blue,1,0.28)
+}
+line(226,224,right,224,aqua,4)
+line(226,top,226,224,aqua,4)
+dot(right,top,4,gold)
+dash(right,top,right,244,muted,1)
+dash(200,top,226,top,muted,1)
+mark(193,224-edge/2,"a_w",aqua)
+mark(226+edge/2,252,"a_w",aqua)
+mark(226+edge/2,224-edge/2,"a_w²",blue)
+meter("水活度",aw,2,"",aqua)
+meter("消耗速率",rateConstant*c*factor,6,"mol·L⁻¹·min⁻¹",blue)

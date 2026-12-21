@@ -1,0 +1,73 @@
+电子落点收紧后动量会怎样？
+宽度10纳米
+宽度5纳米
+落点收拢|看左侧屏幕上的青色落点逐渐向中线聚拢，金色横尺随制备改变而缩短。|\Delta x=\sqrt{\langle(x-\langle x\rangle)^2\rangle}
+宽度牵制|沿右侧蓝色曲线追踪金点，横向位置宽度越小，纵向动量宽度的下限越高。|\Delta x\,\Delta p\ge\hbar/2
+高斯取等|两侧金色标记同步停稳，把位置宽度代入分母，核对画外动量读数与曲线高度。|\Delta p=\frac{1.05\times10^{-34}}{2\Delta x}
+假设高斯波包始终取等号，宽度从目标两倍收至目标值，十纳米对应动量宽度约五点二五乘十的负二十七次方千克米每秒，六十点仅作示意。
+电子落点屏
+宽度的下限
+逐渐收紧制备
+===画面===
+const u=ease(t,0,0.9);
+const target=k===0?10:5;
+const sx=target*(2-u),sp=52.5/sx;
+const gx=366+10.5*sx,gy=258-18*sp;
+box(0,0,640,300,faint);
+box(32,30,250,222,muted,0.18,14);
+box(41,39,232,204,faint,0.12,8);
+frame(32,30,250,222,muted,3,1,14);
+frame(41,39,232,204,blue,1,0.45,8);
+line(114,253,108,271,muted,5);
+line(200,253,206,271,muted,5);
+line(90,273,224,273,muted,5);
+dash(157,48,157,232,muted,1,0.6);
+for(let i=0;i<9;i++){
+const xx=57+25*i;
+line(xx,232,xx,238,muted,1,0.8);
+}
+for(let i=0;i<60;i++){
+const rr=sqrt(-2*log((i+0.5)/60));
+const zz=rr*cos(i*2.39996323);
+const xx=157+1.65*sx*zz;
+const yy=61+152*((i*0.618033989)-floor(i*0.618033989));
+dot(xx,yy,4,aqua,0.08);
+dot(xx,yy,1.9,aqua,0.88);
+}
+oval(157,144,1.65*sx,77,blue,0.05);
+line(157-1.65*sx,216,157+1.65*sx,216,gold,3);
+line(157-1.65*sx,210,157-1.65*sx,222,gold,2);
+line(157+1.65*sx,210,157+1.65*sx,222,gold,2);
+arrow(66,53,91+u*16,53,blue,2,0.85);
+arrow(248,53,223-u*16,53,blue,2,0.85);
+for(let i=0;i<5;i++){
+const xx=408+42*i;
+line(xx,42,xx,258,faint,1,0.35);
+}
+for(let i=0;i<5;i++){
+const yy=78+36*i;
+line(366,yy,603,yy,faint,1,0.35);
+}
+box(366,gy,gx-366,258-gy,aqua,0.1);
+frame(366,gy,gx-366,258-gy,aqua,1,0.4);
+arrow(366,258,609,258,muted,2);
+arrow(366,258,366,32,muted,2);
+mark(606,279,"Δx",ink);
+mark(366,19,"Δp",ink);
+for(let i=0;i<64;i++){
+const aa=4.5+17.5*i/64,bb=4.5+17.5*(i+1)/64;
+line(366+10.5*aa,258-18*52.5/aa,366+10.5*bb,258-18*52.5/bb,blue,3,0.85);
+}
+for(let i=0;i<40;i++){
+const aa=2*target-target*u*i/40,bb=2*target-target*u*(i+1)/40;
+line(366+10.5*aa,258-18*52.5/aa,366+10.5*bb,258-18*52.5/bb,gold,4);
+}
+ring(366+21*target,258-18*52.5/(2*target),5,muted,2);
+dash(gx,gy,gx,258,gold,1.5,0.8);
+dash(366,gy,gx,gy,gold,1.5,0.8);
+dot(gx,gy,9,gold,0.14);
+dot(gx,gy,4.5,gold);
+dot(gx,258,3,gold);
+dot(366,gy,3,gold);
+meter("位置宽度",sx,2,"nm",blue);
+meter("动量宽度",sp*1e-27,3,"kg·m/s",gold);

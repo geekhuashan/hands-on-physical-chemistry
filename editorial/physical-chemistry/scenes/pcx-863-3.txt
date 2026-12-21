@@ -1,0 +1,35 @@
+坐标互换，哪两格配成一对？
+移动取样格
+两电子沿同一直线取样，蓝格与紫格关于交换坐标的斜虚线对称。两格投影到横轴后的间距就是电子间距，交换前后排斥能相同。整张网格逐格互换，两直接项相等，两交叉项也相等。
+===画面===
+const r=1+2*t
+const d=23*r
+const left=320-d
+const right=320+d
+const top=145-d
+const bottom=145+d
+for(let i=0;i<11;i++){
+const p=20*i
+line(220+p,45,220+p,245,faint,1)
+line(220,45+p,420,45+p,faint,1)
+}
+arrow(220,245,442,245,muted,2)
+arrow(220,245,220,32,muted,2)
+dash(220,245,420,45,muted,2)
+dash(left,245,left,top,blue,1,0.6)
+dash(220,top,left,top,blue,1,0.6)
+dash(right,245,right,bottom,violet,1,0.6)
+dash(220,bottom,right,bottom,violet,1,0.6)
+line(left,top,right,bottom,gold,2)
+line(left,245,right,245,gold,3)
+line(left,240,left,250,gold,2)
+line(right,240,right,250,gold,2)
+box(left-8,top-8,16,16,blue,0.32,2)
+frame(left-8,top-8,16,16,blue,2,2)
+box(right-8,bottom-8,16,16,violet,0.32,2)
+frame(right-8,bottom-8,16,16,violet,2,2)
+mark(466,245,"x₁",muted)
+mark(194,35,"x₂",muted)
+mark(320,273,"r₁₂",ink)
+meter("电子间距",r,2,"10⁻¹⁰ m",blue)
+meter("格点排斥",2.3071/r,2,"10⁻¹⁸ J",gold)

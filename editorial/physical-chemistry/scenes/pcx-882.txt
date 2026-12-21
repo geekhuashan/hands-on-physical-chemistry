@@ -1,0 +1,75 @@
+多添六边形，五边形会变多吗？
+足球式纸壳
+正十二面体
+转动球壳|跟着金色圈逐块数五边形，切换后六边形消失，封闭球壳仍在缓缓转动。|\;F=f_5+f_6
+共用接缝|蓝色接缝在每个岔口三路相遇，沿面数边会重复两次，把两种计数代入欧拉关系。|3V=2E=5f_5+6f_6
+留下十二|右侧金点随圈出的五边形向右上移，每块留下六分之一，十二块恰好累积到二。|\frac{f_5}{6}=2\Rightarrow f_5=12
+示意中接缝可弯曲，两种壳均封闭且每个顶点接三条边，足球式纸壳有六十个顶点、九十条边，计数不随转动改变。
+转动的拼片壳
+五边形的贡献
+转球并逐块圈出
+===画面===
+const u=ease(t,0,0.9), n=min(12,floor(12*u)), g=(1+sqrt(5))/2, rz=0.32+1.1*u;
+const ca=cos(rz), sa=sin(rz), tilt=0.28, ct=cos(tilt), st=sin(tilt), R=105, face=k===0?(2+1/sqrt(5))/sqrt(5+4/sqrt(5)):sqrt((1+2/sqrt(5))/3);
+oval(156,268,92,9,faint,0.45);
+dot(156,145,108,blue,0.08);
+ring(156,145,108,muted,1.5,0.65);
+for(let i=0;i<12;i++){
+const az=i<2?0:2*pi*((i-2)%5)/5+(i<7?0:pi/5), zz=i===0?1:i===1?-1:i<7?1/sqrt(5):-1/sqrt(5), rr=i<2?0:2/sqrt(5);
+const ax=rr*cos(az), ay=rr*sin(az), aa=ax*ca-ay*sa, ab=ax*sa+ay*ca, ac=ab*st+zz*ct, ad=ab*ct-zz*st;
+for(let j=0;j<5;j++){
+const m=i<7?i-2:i-7, next=(j+1)%5, prev=(j+4)%5;
+const nb=i===0?2+j:i===1?7+j:i<7?(j===0?0:j===1?2+(m+1)%5:j===2?7+m:j===3?7+(m+4)%5:2+(m+4)%5):(j===0?1:j===1?7+(m+1)%5:j===2?2+(m+1)%5:j===3?2+m:7+(m+4)%5);
+const nh=i===0?2+next:i===1?7+next:i<7?(next===0?0:next===1?2+(m+1)%5:next===2?7+m:next===3?7+(m+4)%5:2+(m+4)%5):(next===0?1:next===1?7+(m+1)%5:next===2?2+(m+1)%5:next===3?2+m:7+(m+4)%5);
+const np=i===0?2+prev:i===1?7+prev:i<7?(prev===0?0:prev===1?2+(m+1)%5:prev===2?7+m:prev===3?7+(m+4)%5:2+(m+4)%5):(prev===0?1:prev===1?7+(m+1)%5:prev===2?2+(m+1)%5:prev===3?2+m:7+(m+4)%5);
+const bz=nb<2?0:2*pi*((nb-2)%5)/5+(nb<7?0:pi/5), zb=nb===0?1:nb===1?-1:nb<7?1/sqrt(5):-1/sqrt(5), rb=nb<2?0:2/sqrt(5);
+const bx=rb*cos(bz), by=rb*sin(bz);
+const hz=nh<2?0:2*pi*((nh-2)%5)/5+(nh<7?0:pi/5), zh=nh===0?1:nh===1?-1:nh<7?1/sqrt(5):-1/sqrt(5), rh=nh<2?0:2/sqrt(5);
+const hx=rh*cos(hz), hy=rh*sin(hz);
+const vz=np<2?0:2*pi*((np-2)%5)/5+(np<7?0:pi/5), zv=np===0?1:np===1?-1:np<7?1/sqrt(5):-1/sqrt(5), rv=np<2?0:2/sqrt(5);
+const vx=rv*cos(vz), vy=rv*sin(vz);
+const tx=2*ax+bx, ty=2*ay+by, tz=2*zz+zb;
+const sx=k===0?tx:ax+bx+hx, sy=k===0?ty:ay+by+hy, sz=k===0?tz:zz+zb+zh;
+const ex=k===0?2*ax+hx:ax+bx+vx, ey=k===0?2*ay+hy:ay+by+vy, ez=k===0?2*zz+zh:zz+zb+zv;
+const sn=sqrt(sx*sx+sy*sy+sz*sz), en=sqrt(ex*ex+ey*ey+ez*ez);
+const sr=(sx*ca-sy*sa)/sn, ss=((sx*sa+sy*ca)*ct-sz*st)/sn, sd=((sx*sa+sy*ca)*st+sz*ct)/sn;
+const er=(ex*ca-ey*sa)/en, es=((ex*sa+ey*ca)*ct-ez*st)/en, ed=((ex*sa+ey*ca)*st+ez*ct)/en;
+if(k===0||i<nb){
+line(156+R*sr,145-R*ss,156+R*er,145-R*es,blue,1.8,sd+ed>0?0.95:0.15);
+}
+if(k===0&&i<nb){
+const tn=sqrt(tx*tx+ty*ty+tz*tz);
+const qx=ax+2*bx, qy=ay+2*by, qz=zz+2*zb, qn=sqrt(qx*qx+qy*qy+qz*qz);
+const prx=(tx*ca-ty*sa)/tn, pry=((tx*sa+ty*ca)*ct-tz*st)/tn, prz=((tx*sa+ty*ca)*st+tz*ct)/tn;
+const qrx=(qx*ca-qy*sa)/qn, qry=((qx*sa+qy*ca)*ct-qz*st)/qn, qrz=((qx*sa+qy*ca)*st+qz*ct)/qn;
+line(156+R*prx,145-R*pry,156+R*qrx,145-R*qry,blue,1.8,prz+qrz>0?0.95:0.15);
+}
+}
+ring(156+R*face*aa,145-R*face*ad,k===0?13:19,gold,2.4,i<n?(ac>0?0.95:0.25):0);
+dot(156+R*face*aa,145-R*face*ad,2.5,gold,i<n?(ac>0?1:0.3):0);
+}
+arc(156,145,116,0.3,1.05,muted,1.5,0.7);
+arrow(213,245,198,254,muted,2,0.8);
+for(let i=0;i<5;i++){
+const yy=246-45*i;
+line(374,yy,602,yy,faint,1,0.65);
+}
+for(let i=0;i<7;i++){
+const xx=380+36*i;
+line(xx,62,xx,246,faint,1,0.55);
+}
+arrow(374,246,610,246,muted,2);
+arrow(380,252,380,48,muted,2);
+mark(600,270,"f₅",ink);
+mark(365,37,"χ",ink);
+line(380,246,596,66,blue,2.5,0.6);
+line(380,246,380+18*n,246-15*n,gold,4);
+for(let i=0;i<13;i++){
+dot(380+18*i,246-15*i,2.5,i<=n?gold:muted,0.9);
+}
+dash(380+18*n,246-15*n,380+18*n,246,muted,1.3);
+dash(380,246-15*n,380+18*n,246-15*n,muted,1.3);
+ring(380+18*n,246-15*n,7,gold,2);
+dot(380+18*n,246-15*n,3.5,ink);
+meter("已圈五边",n,0,"块",gold);
+meter("累计贡献",n/6,2,"",gold);

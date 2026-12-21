@@ -1,0 +1,35 @@
+净通量为零，怎么还有dy？
+移动薄片右面
+示意中，两支等长反向的箭头在同一截面抵消。右面移向热端，ln T升高，放大显示的蓝色溶质份额y却下降。片越薄，两面份额之差越贴近式里的dy，负号就对应这一升一降。
+===画面===
+const Tl = 300
+const Tr = lerp(300.5,310,t)
+const rc = 0.01/0.99
+const rl = rc*pow(293/Tl,2)
+const rr = rc*pow(293/Tr,2)
+const yl = rl/(1+rl)
+const yr = rr/(1+rr)
+const right = 54+26.6*(Tr-293)
+box(54,92,532,118,aqua,0.18)
+for(let i=0;i<100;i++){
+const T = 293+20*(i+0.5)/100
+const r = rc*pow(293/T,2)
+const y = r/(1+r)
+const h = 18+40000*(y-0.0087)
+box(54+5.32*i,210-h,5.45,h,blue,0.56)
+}
+frame(54,92,532,118,ink,2,0.85,5)
+box(240.2,93,right-240.2,116,gold,0.18)
+line(240.2,86,240.2,215,ink,2)
+line(right,86,right,215,gold,3)
+arrow(240.2,115,328.2,115,blue,3)
+arrow(240.2,143,152.2,143,red,3)
+mark(109,187,"y",blue)
+mark(109,115,"1−y",ink)
+mark(right,63,"T₂",gold)
+line(240.2,221,240.2,241,muted,1)
+line(right,221,right,241,muted,1)
+line(240.2,235,right,235,muted,2)
+mark((240.2+right)/2,261,"dz",ink)
+meter("份额差",100*(yr-yl),3,"百分点",blue)
+meter("对数差",log(Tr/Tl),4,"1",gold)

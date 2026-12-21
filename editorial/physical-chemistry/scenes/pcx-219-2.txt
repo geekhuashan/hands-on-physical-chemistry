@@ -1,0 +1,34 @@
+比值等于一，两相为何同配比？
+调低相对挥发度
+示意中左格是液相，蓝色乙醇和青色水各占一半。右格气相的蓝色起初占约三分之二，说明yₐ/xₐ比水的对应比值大。拖到αₐᵦ等于一，两种分子的气液份额只能一起乘同一个数。两格都要填满，这个数只能是一。
+===画面===
+const alpha=lerp(2,1,t)
+const x=0.5
+const y=alpha*x/(1-x+alpha*x)
+const top=88
+const w=176
+const h=164
+const base=top+h
+const l=76
+const r=388
+const ly=base-h*x
+const ry=base-h*y
+box(l,top,w,h,aqua,0.18,12)
+box(r,top,w,h,aqua,0.18,12)
+box(l,ly,w,base-ly,blue,0.25,9)
+box(r,ry,w,base-ry,blue,0.25,9)
+frame(l,top,w,h,ink,2,12)
+frame(r,top,w,h,ink,2,12)
+line(l,ly,l+w,ly,blue,3)
+line(r,ry,r+w,ry,blue,3)
+dash(l+w,ly,r,ly,muted,2)
+line(l+w,ly,r,ry,gold,3)
+arrow(l+w+20,top+24,r-20,top+24,aqua,2)
+arrow(l+w+20,base-25,r-20,base-25,blue,2)
+mark(l+w/2,60,"x",ink)
+mark(r+w/2,60,"y",ink)
+mark(l+w/2,base-39,"A",blue)
+mark(r+w/2,top+21,"B",aqua)
+mark(320,225,"α",gold)
+meter("乙醇气相",100*y,1,"%",blue)
+meter("相对挥发度",alpha,2,"1",gold)

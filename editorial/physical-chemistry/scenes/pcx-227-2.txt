@@ -1,0 +1,36 @@
+同样重，分子一样多吗？
+增加等质量
+两盘分别表示等质量的水和蔗糖。每盘所取质量从18克增至36克，圆点面积随物质的量翻倍。水盘的圆点总面积始终是糖盘的19倍，对应等质量的水和蔗糖各自除以摩尔质量后所得的摩尔数之比。
+===画面===
+const mass=18+18*t;
+const nA=mass/18;
+const nB=mass/342;
+const r=5.6*sqrt(mass/18);
+line(320,126,320,250,muted,4);
+line(282,254,358,254,ink,4);
+line(104,126,536,126,ink,4);
+ring(320,126,7,gold,2);
+line(104,126,104,210,muted,2);
+line(216,126,216,210,muted,2);
+line(424,126,424,210,muted,2);
+line(536,126,536,210,muted,2);
+arc(160,210,56,0,pi,ink,3);
+arc(480,210,56,0,pi,ink,3);
+line(104,210,216,210,ink,2);
+line(424,210,536,210,ink,2);
+for(let i=0;i<19;i++){
+const row=floor(i/5);
+const col=i-row*5;
+const x=122+col*19+(row==3?9.5:0);
+const y=153+row*16;
+dot(x,y,r,blue,0.78);
+}
+dot(480,184,r,gold,0.9);
+mark(160,83,"A",blue);
+mark(480,83,"B",gold);
+mark(320,40,"mᵢ",ink);
+dash(160,102,480,102,faint,1);
+line(154,98,154,106,muted,2);
+line(486,98,486,106,muted,2);
+meter("水的物质的量",nA,2,"mol",blue);
+meter("糖的物质的量",nB,4,"mol",gold);

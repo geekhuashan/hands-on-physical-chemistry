@@ -1,0 +1,38 @@
+为什么右段越长冰越多？
+把琥珀点右移
+沿灰虚线把上方的左右段投到下方，右段恰好盖住蓝冰，左段盖住青绿糖水。括号里的浓度差相除，就是右段除以左段。起初0.03除以0.01等于3，每1摩尔糖水配3摩尔冰。
+===画面===
+const z = 0.01+0.01*t
+const left = z
+const right = 0.04-z
+const split = 70+500*z/0.04
+dash(70,105,70,164,muted,1)
+dash(split,105,split,164,muted,1)
+dash(570,105,570,164,muted,1)
+line(57,104,585,104,muted,1)
+line(70,104,split,104,aqua,6)
+line(split,104,570,104,blue,6)
+line(70,96,70,112,muted,2)
+line(570,96,570,112,muted,2)
+dot(split,104,6,gold)
+mark(70,71,"xα",ink)
+mark(split,71,"z",gold)
+mark(570,71,"xβ",ink)
+box(70,164,split-70,62,aqua,0.36)
+box(split,164,570-split,62,blue,0.22)
+for(let i=0;i<10;i++){
+const x = 84+50*i
+if(x>split){
+line(x,211,x+18,179,blue,2,0.65)
+}
+if(x+19<split){
+line(x,196,x+19,196,aqua,2,0.75)
+}
+line(70+50*i,218,70+50*i,226,muted,1)
+}
+frame(70,164,500,62,ink,2)
+line(split,165,split,225,gold,2)
+mark((70+split)/2,255,"nβ",aqua)
+mark((split+570)/2,255,"nα",blue)
+meter("冰液摩尔比",right/left,2,"无量纲",blue)
+meter("冰相",10*right/0.04,2,"mol",blue)

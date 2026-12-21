@@ -1,0 +1,32 @@
+半秒能走到十微米吗？
+延长扩散时间
+从左侧蓝线出发，金箭头的长度是√(2Dt)，右侧紫线标出目标距离ℓ。半秒时，金箭头只有一微米，够到目标的十分之一。时间拉到一百倍，开平方后长度只变成十倍，五十秒才碰线。
+===画面===
+const seconds = lerp(0.5,50,t)
+const distance = sqrt(2*seconds)
+const start = 110
+const target = 530
+const tip = start+42*distance
+box(65,95,512,107,blue,0.07,9)
+frame(65,95,512,107,muted,2,1,9)
+for(let i=0;i<23;i++){
+const x = 78+22*i
+oval(x,113,5,3,muted,0.35)
+oval(x+8,132,5,3,muted,0.35)
+oval(x,166,5,3,muted,0.35)
+oval(x+8,185,5,3,muted,0.35)
+}
+line(start,95,start,202,blue,4)
+line(target,95,target,202,violet,4)
+dash(start,202,start,233,blue,1)
+dash(target,202,target,233,violet,1)
+line(start,233,target,233,violet,2)
+line(start,226,start,240,violet,2)
+line(target,226,target,240,violet,2)
+arrow(start,149,tip,149,gold,5)
+dot(tip,149,5,gold)
+line(tip,139,tip,76,gold,2)
+mark(tip,57,"√",gold)
+mark(320,257,"ℓ",violet)
+meter("扩散时间",seconds,2,"s",blue)
+meter("典型距离",distance,1,"µm",gold)

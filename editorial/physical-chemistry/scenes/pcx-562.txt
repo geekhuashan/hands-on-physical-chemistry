@@ -1,0 +1,74 @@
+果汁褪到八成，降温能多撑几天？
+冷藏4 ℃
+冷藏6 ℃
+同瓶起跑|两瓶果汁从同一色深开始，随天数推进逐渐变暗，右图从同一点向下追踪剩余色素。|C/C_0=e^{-kt}
+冷得更慢|青线对应降温后的果汁，同一天它比灰线高，先把摄氏度换成开尔文再算速率比。|\ln(k_2/k_1)=\frac{E_a}{R}(1/T_1-1/T_2)
+八成到线|沿八成横线比较两条曲线的交点，用五天除以速率比，就得到青线交点的天数。|t_2=5/(k_2/k_1)
+假设果汁恒温且色素按一级模型损失，八摄氏度五天剩八成，四摄氏度约六点八天到线，瓶色变化加深示意。
+果汁对照瓶
+色素剩余曲线
+推进冷藏时间
+===画面===
+const targetC=k===0?4:6, warmT=281.15, coldT=273.15+targetC;
+const rateRatio=exp(50000/8.314*(1/warmT-1/coldT)), warmRate=-log(0.8)/5, coldRate=warmRate*rateRatio;
+const endDay=5/rateRatio, day=endDay*ease(t,0,0.94), warmF=exp(-warmRate*day), coldF=exp(-coldRate*day);
+const x0=375, xScale=31, y0=52, yScale=690, thresholdY=y0+0.2*yScale, axisY=251;
+const currentX=x0+xScale*day, warmY=y0+yScale*(1-warmF), coldY=y0+yScale*(1-coldF);
+const warmEndX=x0+5*xScale, coldEndX=x0+endDay*xScale;
+box(20,24,274,242,faint,0.12,19);
+box(30,35,254,211,blue,0.08,15);
+frame(30,35,254,211,muted,1.5,0.55,15);
+box(44,53,224,180,ink,0.14,8);
+box(44,230,224,7,muted,0.68,3);
+line(48,231,264,231,ink,1,0.65);
+for(let i=0;i<2;i++){
+const bx=63+116*i, fraction=i===0?warmF:coldF, cap=i===0?muted:aqua;
+const darkness=clip((1-fraction)*2.9);
+oval(bx+35,227,43,6,faint,0.65);
+box(bx,103,70,122,ink,0.13,13);
+box(bx+19,78,32,32,ink,0.16,5);
+frame(bx+19,78,32,32,ink,1.5,0.72,5);
+box(bx+4,128,62,93,gold,0.92,9);
+box(bx+4,128,62,93,"#552438",darkness,9);
+oval(bx+35,130,30,5,gold,0.73-darkness*0.65);
+frame(bx,103,70,122,ink,2,0.77,13);
+box(bx+15,70,40,16,cap,1,4);
+line(bx+20,74,bx+50,74,ink,1,0.72);
+line(bx+11,144,bx+11,194,ink,3,0.55);
+line(bx+17,155,bx+17,182,ink,1,0.44);
+for(let j=0;j<4;j++){
+line(bx+53,149+15*j,bx+61,149+15*j,ink,1,0.62);
+}
+line(bx+10,242,bx+60,242,cap,3,0.84);
+}
+for(let i=0;i<4;i++){
+const gy=y0+i*0.06*yScale;
+line(x0,gy,600,gy,faint,1,0.38);
+}
+arrow(x0,axisY,611,axisY,muted,1.5);
+arrow(x0,axisY,x0,29,muted,1.5);
+mark(356,36,"f",ink);
+mark(610,273,"t",ink);
+dash(x0,thresholdY,601,thresholdY,gold,1.5,0.7);
+dash(warmEndX,thresholdY,warmEndX,axisY,muted,1,0.58);
+dash(coldEndX,thresholdY,coldEndX,axisY,aqua,1,0.62);
+for(let i=0;i<48;i++){
+const a=i*7.2/48, b=(i+1)*7.2/48;
+const wa=y0+yScale*(1-exp(-warmRate*a)), wb=y0+yScale*(1-exp(-warmRate*b));
+const ca=y0+yScale*(1-exp(-coldRate*a)), cb=y0+yScale*(1-exp(-coldRate*b));
+line(x0+xScale*a,wa,x0+xScale*b,wb,muted,2,0.52);
+line(x0+xScale*a,ca,x0+xScale*b,cb,aqua,2,0.27);
+if(day>a){
+const stop=min(day,b), stopX=x0+xScale*stop;
+line(x0+xScale*a,wa,stopX,y0+yScale*(1-exp(-warmRate*stop)),muted,3,0.92);
+line(x0+xScale*a,ca,stopX,y0+yScale*(1-exp(-coldRate*stop)),aqua,3);
+}
+}
+dot(x0,y0,3,ink);
+ring(warmEndX,thresholdY,5,muted,2);
+ring(coldEndX,thresholdY,5,aqua,2);
+dash(currentX,coldY,currentX,axisY,gold,1,0.64);
+dot(currentX,warmY,4,muted);
+dot(currentX,coldY,4,gold);
+meter("冷瓶色素",100*coldF,1,"%",aqua);
+meter("冷藏天数",day,2,"d",gold);

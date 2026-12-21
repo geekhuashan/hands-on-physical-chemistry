@@ -1,0 +1,79 @@
+松开软管，哪只泡会先瘪？
+小泡半径1厘米
+小泡半径半厘米
+松开软管|捏开的管口出现青色气流，沿箭头看向右杯，再对照虚线看左泡怎样缩小。|p_{\text{小}}>p_{\text{大}}
+弯膜增压|同样往外挪一小步，弯得紧的泡面每扫过一份体积就要多铺面积，双层膜把压差加倍。|\Delta p=2\gamma\frac{dA}{dV}=\frac{4\gamma}{r}
+两泡相减|沿虚线向左读出两个泡各自比外界高多少，两条短刻线之间的金色线段就是两泡压差。|\delta p=4\gamma(\frac1{r_s}-\frac1{r_b})
+假设双面张力各为每米零点零三牛顿且气体总体积近似不变，主算例刚接通时相差六帕，动画速度为示意。
+杯口双泡
+半径与超压
+松管让气流过
+===画面===
+const u=ease(t,0.035,0.95), s0=k===0?1:0.5, s=s0*(1-0.45*u), b=pow(8+s0*s0*s0-s*s*s,1/3), ps=12/s, pb=12/b;
+const xs=83, xb=218, rim=171, scale=30, rs=scale*s, rb=scale*b, rs0=scale*s0, rb0=60;
+const pinch=9*(1-ease(t,0,0.16)), flow=ease(t,0.025,0.19);
+box(0,0,640,300,faint);
+line(321,26,321,274,faint,1,0.65);
+line(32,270,279,270,faint,1,0.7);
+line(xs,218,xs,246,muted,12,0.55);
+line(xb,218,xb,246,muted,12,0.55);
+line(xs,246,xb,246,muted,12,0.55);
+line(xs,218,xs,246,blue,6,0.38);
+line(xb,218,xb,246,blue,6,0.38);
+line(xs,246,xb,246,blue,6,0.38);
+box(140,236,21,20,faint,1,3);
+line(139,240,151,240+pinch/2,muted,3);
+line(151,240+pinch/2,162,240,muted,3);
+line(139,252,151,252-pinch/2,muted,3);
+line(151,252-pinch/2,162,252,muted,3);
+if(t>0.035){
+for(let i=0;i<5;i++){
+const q=i/5+2.7*t, cx=xs+9+(xb-xs-18)*(q-floor(q));
+dot(cx,246,2,aqua,0.86*flow);
+}
+arrow(168,260,199,260,aqua,2,0.85*flow);
+}
+for(let j=0;j<2;j++){
+const x=j===0?xs:xb, r=j===0?rs:rb, r0=j===0?rs0:rb0, y=rim-r, c=j===0?gold:aqua;
+box(x-24,rim,48,59,blue,0.09,6);
+box(x-22,210,44,18,aqua,0.15,4);
+line(x-21,210,x+21,210,aqua,1,0.48);
+frame(x-24,rim,48,59,muted,1.7,6);
+line(x-17,180,x-17,219,ink,1,0.25);
+for(let n=0;n<4;n++){
+line(x+14,181+8*n,x+20,181+8*n,muted,1,0.65);
+}
+box(x-11,rim-4,22,9,blue,0.54,3);
+dot(x,y,r,c,0.12);
+ring(x,y,r,c,2.1,0.93);
+ring(x,y,r-2.7,c,0.9,0.55);
+arc(x,y,r-4,3.75,4.55,ink,1.7,0.75);
+dash(x-r0-4,rim-2*r0,x+r0+4,rim-2*r0,muted,1.2,0.72);
+line(x-5,y-r,x+5,y-r,c,1.5);
+}
+const ox=392, oy=250, xr=606, ys=4.05, xscale=90, xS=ox+xscale*s, xB=ox+xscale*b, yS=oy-ys*ps, yB=oy-ys*pb;
+const xS0=ox+xscale*s0, xB0=ox+2*xscale, yS0=oy-ys*12/s0, yB0=oy-ys*6;
+for(let n=1;n<6;n++){
+line(ox,oy-38*n,xr,oy-38*n,faint,1,0.55);
+}
+arrow(ox,oy,xr,oy,muted,1.7);
+arrow(ox,oy,ox,38,muted,1.7);
+mark(366,38,"Δp",ink);
+mark(605,270,"r",ink);
+for(let i=0;i<72;i++){
+const a=0.24+i*0.029, d=a+0.029;
+line(ox+xscale*a,oy-ys*12/a,ox+xscale*d,oy-ys*12/d,blue,1.9,0.86);
+}
+ring(xS0,yS0,5,muted,1.4,0.8);
+ring(xB0,yB0,5,muted,1.4,0.8);
+dash(ox,yS,xS,yS,gold,1,0.62);
+dash(ox,yB,xB,yB,aqua,1,0.62);
+dash(xS,yS,xS,oy,gold,1,0.5);
+dash(xB,yB,xB,oy,aqua,1,0.5);
+line(380,yS,380,yB,gold,2,0.95);
+line(376,yS,385,yS,gold,2);
+line(376,yB,385,yB,aqua,2);
+dot(xS,yS,4.3,gold);
+dot(xB,yB,4.3,aqua);
+meter("小泡半径",s,2,"cm",gold);
+meter("两泡压差",ps-pb,1,"Pa",gold);

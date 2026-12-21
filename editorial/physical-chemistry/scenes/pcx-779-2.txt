@@ -1,0 +1,36 @@
+余量的倒数为什么还要平方？
+缩小相对余量
+假设φ固定在48%。左边灰槽全长代表1，青段是φ/φⱼ，右端金色一截是余量。它从0.20缩到1/9，右边正方形的边就按倒数从5长到9。两条边都这样放大，面积便从25变到81。
+===画面===
+const j=lerp(0.60,0.54,t)
+const filled=0.48/j
+const r=1-filled
+const s=1/r
+const side=20*s
+const left=402
+const bottom=250
+const top=bottom-side
+const edge=64+230*filled
+box(64,142,230,36,faint,1,5)
+box(64,142,230*filled,36,aqua,0.38)
+box(edge,142,230*r,36,gold,0.55)
+frame(64,142,230,36,muted,2,5)
+line(edge,143,edge,177,gold,3)
+mark(150,112,"φ/φⱼ",aqua)
+line(edge,188,edge,196,gold,2)
+line(294,188,294,196,gold,2)
+line(edge,195,294,195,gold,3)
+arrow(318,160,378,160,muted,2)
+box(left,top,side,side,blue,0.12)
+for(let i=1;i<10;i++){
+const d=20*i
+if(d<side){
+line(left+d,top,left+d,bottom,blue,1,0.45)
+line(left,bottom-d,left+side,bottom-d,blue,1,0.45)
+}
+}
+frame(left,top,side,side,blue,3)
+line(left,top-7,left+side,top-7,gold,3)
+mark(left+side/2,top-27,"⁻¹",ink)
+meter("相对余量",r,3,"1",gold)
+meter("黏度因子",s*s,2,"×",blue)

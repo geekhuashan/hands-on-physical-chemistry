@@ -1,0 +1,32 @@
+一起挪，配对还在吗？
+平移六个座位
+把周期首尾接成圆环作示意，实心点表示六席全满。同色点隔着三席，旁边箭头按v画出真实速度，始终等长反向。qa从0移到π/12，每对仍相消，所以满带速度和一直为零，越过圆环接缝也一样。
+===画面===
+const qa=t*pi/12;
+const vmax=2*2.50*pow(10,-10)/(6.58*pow(10,-16))/1000;
+const cx=320;
+const cy=150;
+const r=96;
+ring(cx,cy,r,faint,14);
+ring(cx,cy,r,muted,1);
+dash(cx-r-20,cy,cx+r+20,cy,faint,1);
+dash(cx,cy-r-15,cx,cy+r+15,faint,1);
+line(cx+r-9,cy-11,cx+r+9,cy+11,muted,2);
+arc(cx,cy,116,0,qa,gold,3);
+for(let i=0;i<6;i++){
+const p=i*pi/3+qa;
+const x=cx+r*cos(p);
+const y=cy+r*sin(p);
+const v=vmax*sin(p);
+const c=i==0||i==3?blue:i==1||i==4?aqua:violet;
+dot(x,y,9,c);
+ring(x,y,12,c,1,0.4);
+arrow(x,y-19,x+56*v/vmax,y-19,c,3);
+}
+mark(475,150,"0",muted);
+mark(320,278,"π/2",muted);
+mark(164,150,"π",muted);
+mark(320,25,"−π/2",muted);
+mark(320,150,"q",gold);
+meter("共同偏移",qa,3,"rad",gold);
+meter("满带速度和",0,0,"km/s",blue);

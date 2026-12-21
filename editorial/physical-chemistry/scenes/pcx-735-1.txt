@@ -1,0 +1,32 @@
+取样盒变大，n会变吗？
+拓宽取样盒
+金框的高度和取样厚度固定，只改变宽度。每个实色蓝点代表预期计入二十五颗，边缘蓝点的不透明度表示计入比例。取样体积从半立方毫米增到一立方毫米，预期颗粒数也翻倍，数密度不变。
+===画面===
+const x = 60
+const w = 240 + 240*t
+const r = x + w
+line(x,88,x+30,61,muted,2)
+line(x+30,61,r+30,61,muted,2)
+line(r+30,61,r+30,198,muted,2)
+line(r,88,r+30,61,gold,2)
+line(r,225,r+30,198,gold,2)
+box(x,88,w,137,aqua,0.09)
+frame(x,88,w,137,gold,2)
+dash(300,90,300,223,muted,1,0.55)
+for(let i=0;i<40;i++){
+const col = floor(i/5)
+const row = i-5*col
+const px = min(x+30+60*col+4*sin(2*i),r-6)
+const py = 103+26*row+3*cos(i)
+const f = clip(w/60-col)
+if(f>0){
+dot(px,py,4,blue,f)
+}
+}
+line(x,244,r,244,gold,2)
+line(x,238,x,250,gold,2)
+line(r,238,r,250,gold,2)
+mark(x+w/2,269,"V",ink)
+mark(39,156,"N",ink)
+meter("取样体积",w/480,2,"mm³",blue)
+meter("预期计数",1000*w/480,0,"颗",blue)

@@ -1,0 +1,33 @@
+温差翻倍，要送多少热？
+增大升温步幅
+勺子从300 K起步，这一小段的摩尔定压热容视为恒定。蓝色括线从0.2 K拉到1.0 K，每摩尔供热从5增到25焦耳。步幅到0.4 K时，金色热带的长度和供热量都恰好翻倍。
+===画面===
+const step=0.2+0.8*t
+const heat=25*step
+const span=360*step
+const tip=128+span
+oval(207,110,81,47,muted,0.32)
+oval(204,105,78,44,ink,0.82)
+oval(200,101,69,36,muted,0.85)
+oval(188,93,51,22,faint,0.6)
+oval(200,103,66,34,gold,0.18+0.42*t)
+box(260,94,224,25,ink,0.84,12)
+box(268,97,211,16,muted,0.9,8)
+line(291,101,462,101,faint,2,0.8)
+box(128,164,span,16,gold,0.85,8)
+for(let i=1;i<10;i++){
+const tick=128+36*i
+if(tick<tip-2){
+line(tick,166,tick,178,ink,1,0.25)
+}
+}
+arrow(153,160,170,133,gold,3)
+mark(526,171,"δq",gold)
+dash(128,184,128,229,muted,1)
+dash(tip,184,tip,229,muted,1)
+line(128,228,tip,228,blue,3)
+line(128,221,128,235,blue,2)
+line(tip,221,tip,235,blue,2)
+mark((128+tip)/2,255,"dT",blue)
+meter("升温步幅",step,2,"K",blue)
+meter("供入摩尔热",heat,1,"J/mol",gold)

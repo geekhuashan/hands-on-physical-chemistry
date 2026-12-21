@@ -1,0 +1,33 @@
+夹口缩小，算出的坡度会变吗？
+收窄取样段
+青线采用正文算例，膜厚4纳米，膜内浓度从0.01直线降到零。金色夹口从3纳米收至0.5纳米，竖向降幅也按比例缩小。两段相除始终是2.5×10⁶摩尔每四次方米，所以整膜的浓度差除以δ，也能给出局部下降率。
+===画面===
+const h=3-2.5*t;
+const a=(4-h)/2;
+const b=(4+h)/2;
+const ca=0.01*(1-a/4);
+const cb=0.01*(1-b/4);
+const xa=90+110*a;
+const xb=90+110*b;
+const ya=235-170*ca/0.01;
+const yb=235-170*cb/0.01;
+box(90,65,440,170,aqua,0.04);
+dash(90,65,530,65,faint,1);
+dash(530,65,530,235,muted,1);
+arrow(70,235,564,235,muted,2);
+arrow(90,251,90,43,muted,2);
+mark(575,235,"x",muted);
+mark(61,41,"cₘ",muted);
+line(90,65,530,235,aqua,4);
+line(xa,ya,xb,yb,gold,6);
+dash(xa,ya,xa,235,muted,1);
+dash(xb,yb,xb,235,muted,1);
+line(xa,yb,xb,yb,gold,2);
+line(xa,ya,xa,yb,gold,2);
+dot(xa,ya,5,gold);
+dot(xb,yb,5,gold);
+mark((xa+xb)/2,yb+27,"Δx",ink);
+mark(xa-30,(ya+yb)/2,"Δc",ink);
+mark(530,269,"δ",ink);
+meter("段长",h,2,"nm",gold);
+meter("浓度降幅",ca-cb,5,"mol/m³",aqua);

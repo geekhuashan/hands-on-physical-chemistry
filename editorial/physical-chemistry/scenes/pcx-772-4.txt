@@ -1,0 +1,35 @@
+八倍排斥，直径也翻八倍？
+调强链段排斥
+灰色虚圈保留弱排斥线团，青圈和蓝色链线是当前线团示意。取N=10000、b=1纳米并保留3/2，v从0.125增到1立方纳米，R约从180增到272纳米。金色直径随R同比变长，最终约为原来的1.52倍。
+===画面===
+const v=0.125+0.875*t;
+const R1=pow(1.5*0.125*1e12,0.2);
+const R=pow(1.5*v*1e12,0.2);
+const q=R/R1;
+const s=74*q;
+oval(320,140,s,s,aqua,0.06)
+for(let i=0;i<32;i++){
+const a=2*pi*i/32;
+const b=a+pi/32;
+line(320+74*cos(a),140+74*sin(a),320+74*cos(b),140+74*sin(b),muted,1.5,0.7)
+}
+ring(320,140,s,aqua,2)
+for(let i=0;i<48;i++){
+const u=i/48;
+const w=(i+1)/48;
+const x=320+0.76*s*sin(8*pi*u)*cos(2*pi*u);
+const y=140+0.76*s*cos(10*pi*u);
+const xx=320+0.76*s*sin(8*pi*w)*cos(2*pi*w);
+const yy=140+0.76*s*cos(10*pi*w);
+line(x,y,xx,yy,blue,2.3,0.85)
+}
+dash(320-s,140,320-s,270,faint,1)
+dash(320+s,140,320+s,270,faint,1)
+line(320-s,270,320+s,270,gold,2.5)
+arrow(320-s+17,270,320-s,270,gold,2.5)
+arrow(320+s-17,270,320+s,270,gold,2.5)
+mark(320,270,"2R",ink)
+arrow(320,140,320+s,140,gold,2)
+mark(320+s/2,119,"R",ink)
+meter("排除体积",v,3,"nm³",violet)
+meter("直径倍数",q,2,"倍",gold)

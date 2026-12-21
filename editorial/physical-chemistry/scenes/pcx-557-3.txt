@@ -1,0 +1,30 @@
+出口越快，几分钟到顶？
+调快第二步
+蓝箭头进，红箭头出。拖动时画面始终停在各自的峰顶，两支箭头一样长。k₂从0.40增到0.80，ln里的k₂/k₁从2变4，分母k₂−k₁从0.20变0.60，算出的到顶时间从3.47分钟缩到2.31分钟。
+===画面===
+const second=0.40+0.40*t
+const difference=second-0.20
+const peak=log(second/0.20)/difference
+const feed=20*exp(-0.20*peak)
+const b=feed/second
+const length=4.8*feed
+const surface=195-3*b
+line(211,36,211,100,muted,2)
+line(249,36,249,100,muted,2)
+line(391,196,391,265,muted,2)
+line(429,196,429,265,muted,2)
+box(150,surface,340,195-surface,gold,0.46,3)
+line(154,surface,486,surface,gold,2)
+frame(149,100,342,96,ink,2,0.9,6)
+box(212,98,36,5,blue,0.28)
+box(392,193,36,5,gold,0.55)
+arrow(230,37,230,37+length,blue,4)
+arrow(410,208,410,208+length,red,4)
+line(129,surface,129,195,gold,2)
+line(123,surface,135,surface,gold,2)
+line(123,195,135,195,gold,2)
+mark(91,(surface+195)/2,"c_B",ink)
+mark(182,61,"k₁",ink)
+mark(459,238,"k₂",ink)
+meter("到顶时间",peak,2,"min",gold)
+meter("峰值浓度",b,2,"μmol/L",gold)

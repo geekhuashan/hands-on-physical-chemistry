@@ -1,0 +1,31 @@
+负修正把能级推向哪里？
+增大耦合强度
+灰虚线是共同基准，蓝台阶在下，紫台阶在上。这里假设ζ从0.50增至1.43毫电子伏，演示公式怎样缩放。代入两个j后，下移量为ζ，上移量为ζ/2，两段接起来，间隔自然就是3ζ/2。
+===画面===
+const z=0.50+0.93*t;
+const low=-z;
+const high=z/2;
+const y0=135;
+const yl=y0-65*low;
+const yh=y0-65*high;
+dash(80,y0,560,y0,muted,2);
+line(135,yl,305,yl,blue,5);
+line(305,yl,335,yl,blue,3);
+line(335,yl,335,yh,ink,3);
+line(335,yh,505,yh,violet,5);
+line(135,yl,135,yl+13,blue,2);
+line(505,yh,505,yh+13,violet,2);
+arrow(205,y0,205,yl,blue,3);
+arrow(445,y0,445,yh,violet,3);
+line(535,yh,547,yh,ink,2);
+line(541,yh,541,yl,ink,2);
+line(535,yl,547,yl,ink,2);
+dot(335,yl,4,blue);
+dot(335,yh,4,violet);
+mark(112,yl-22,"½",blue);
+mark(490,yh-25,"³⁄₂",violet);
+mark(385,158,"ζ",blue);
+mark(453,110,"ζ/2",violet);
+mark(565,135,"0",muted);
+meter("下层修正",low,2,"meV",blue);
+meter("上层修正",high,3,"meV",violet);

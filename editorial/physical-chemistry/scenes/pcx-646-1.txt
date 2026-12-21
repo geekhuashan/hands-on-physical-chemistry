@@ -1,0 +1,30 @@
+进了夹口，糖怎么出来？
+拖动反应进程
+青色椭圆代表蔗糖，先沿蓝箭头进入夹口，形成ES。滑条过半后，上下两路分别演示这次结合的两种可能结局。上路原样释放蔗糖，下路转化后释放产物，两条路都使酶恢复空闲。
+===画面===
+const bind = clip(2*t)
+const exit = clip(2*t-1)
+const sx = lerp(112,300,bind)
+const rx = lerp(300,540,exit)
+const ry = lerp(150,76,exit)
+const py = lerp(150,224,exit)
+arrow(145,150,249,150,blue,3)
+arrow(347,135,482,94,red,3)
+arrow(347,165,482,206,gold,3)
+arc(291,150,40,0.95,2.19,blue,10)
+arc(291,150,40,4.09,5.33,blue,10)
+arc(291,150,48,0.95,2.19,blue,2,0.35)
+arc(291,150,48,4.09,5.33,blue,2,0.35)
+mark(193,123,"k₁",ink)
+mark(405,81,"k₋₁",red)
+mark(405,219,"k₂",ink)
+mark(583,76,"S",ink)
+mark(583,224,"P",ink)
+if(t<=0.5){
+oval(sx,150,13,8,aqua)
+}else{
+oval(rx,ry,13,8,aqua)
+oval(rx,py,13-5*exit,8,gold,ease(exit,0,0.12))
+}
+meter("结合进程",100*bind,0,"%",blue)
+meter("离口进程",100*exit,0,"%",gold)

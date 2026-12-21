@@ -1,0 +1,36 @@
+液体和蒸气各占多少空间？
+增大气相份额
+假设 Vₗ 和 Vg 分别为 2 和 8 升每摩尔。把总量看作一摩尔，x 从四分之一拖到四分之三，青段缩到 0.5 升，蓝段长到 6 升。两段首尾相接，加起来就是一摩尔混合物占的体积。
+===画面===
+const x=0.25+0.5*t
+const liquid=(1-x)*2
+const vapor=x*8
+const start=75
+const join=start+70*liquid
+const end=join+70*vapor
+frame(65,105,505,98,muted,2,1,10)
+box(start,113,join-start,82,aqua,0.26)
+box(join,113,end-join,82,blue,0.10)
+line(join,113,join,195,aqua,3)
+for(let i=0;i<24;i++){
+const col=i%3
+const row=floor(i/3)
+const px=start+(col+0.5)*(join-start)/3
+const py=121+9*row
+dot(px,py,2.3,aqua)
+}
+for(let i=0;i<15;i++){
+const px=join+(i%5+0.5)*(end-join)/5
+const py=128+23*floor(i/5)+4*sin(2*pi*t+i)
+dot(px,py,2.7,blue,0.85)
+}
+box(end,108,12,92,gold,1,3)
+line(end+12,154,end+29,154,ink,3)
+mark((start+join)/2,81,"1−x",aqua)
+mark((join+end)/2,81,"x",blue)
+line(start,225,end,225,ink,2)
+line(start,217,start,233,ink,2)
+line(end,217,end,233,ink,2)
+mark((start+end)/2,252,"Vₘ",ink)
+meter("液相贡献",liquid,2,"L/mol",aqua)
+meter("气相贡献",vapor,2,"L/mol",blue)

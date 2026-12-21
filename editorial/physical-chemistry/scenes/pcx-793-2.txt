@@ -1,0 +1,39 @@
+路变长，为什么扩散变慢？
+拉长绕行路
+把绕行路摊直，蓝线的高度表示浓度，两端浓度差Δc固定。路拉长时，蓝线变平，金框两侧的浓度差随之减小。总路长从两个膜厚增到三个膜厚时，有效扩散系数从原膜的一半降到三分之一。
+===画面===
+const tau=2+t
+const x=100
+const L=150
+const length=tau*L
+const end=x+length
+const mid=x+length/2
+const probe=L/2
+const left=mid-probe/2
+const right=mid+probe/2
+const yLeft=149-36*probe/length
+const yRight=149+36*probe/length
+box(42,108,58,82,blue,0.18,8)
+box(end,108,48,82,aqua,0.12,8)
+box(x,108,length,82,aqua,0.13,5)
+line(79,185,79,99,muted,2)
+arrow(79,185,end+8,185,muted,2)
+arrow(79,185,79,99,muted,2)
+dash(79,113,x,113,muted,1)
+dash(79,185,end,185,muted,1)
+line(x,113,end,185,blue,3)
+frame(left,118,probe,62,gold,2)
+dash(left,yLeft,right,yLeft,muted,1)
+dot(left,yLeft,4,gold)
+dot(right,yRight,4,gold)
+dot(x,113,4,blue)
+dot(end,185,4,blue)
+dash(x,213,end,213,muted,2)
+line(x,206,x,220,muted,2)
+line(end,206,end,220,muted,2)
+mark(58,91,"c",ink)
+mark(end+23,203,"s",ink)
+mark(mid,94,"Δc",ink)
+mark(mid,238,"𝒯L",ink)
+meter("曲折度",tau,2,"倍",gold)
+meter("扩散比例",100/tau,1,"%",blue)

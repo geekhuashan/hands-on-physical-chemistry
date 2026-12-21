@@ -1,0 +1,81 @@
+把两根棒拨开多少，轨道才正交？
+四根棒
+三根棒
+拨开短棒|盯住泥团上金蓝两根棒的空间夹角，拖动滑条看它怎样从直角逐渐张开。|\theta_0=90^\circ
+抵消重叠|右侧金点沿曲线下滑，夹角越过直角后，负的方向项逐渐抵消正的球形项。|\langle h_i\mid h_j\rangle=f+(1-f)\cos\theta
+读出键角|金点落在零线上时，两项恰好抵消，泥团上任意两根棒也都张开到同一个角度。|\theta=\arccos[-1/(N-1)]
+示意中假设各轨道等分球形轨道的成分，四棒模式下每根分得四分之一，终点角度表读出约109.47度。
+泥团短棒
+夹角与内积
+拨开短棒
+===画面===
+const progress=ease(t,0,0.94), four=k===0, count=four?4:3, fraction=1/count;
+const lift=four?progress/sqrt(3):0, spread=sqrt(1-lift*lift), opening=progress*pi/6;
+const cosine=four?-lift*lift:cos(pi/2+opening), angle=acos(cosine), overlap=fraction+(1-fraction)*cosine;
+const cx=153, cy=140, length=99, yaw=0.38, tilt=0.39, vertical=sqrt(1-tilt*tilt);
+const ax=cx+length*spread*cos(yaw), ay=cy+length*(tilt*spread*sin(yaw)-vertical*lift);
+const bx=cx+length*spread*cos(yaw+pi/2+opening*(four?0:1)), by=cy+length*(tilt*spread*sin(yaw+pi/2+opening*(four?0:1))+vertical*lift);
+const gx=378, zeroY=165, gxScale=220/(35*pi/180), gyScale=288;
+const pointX=gx+gxScale*(angle-pi/2), pointY=zeroY-gyScale*overlap;
+const targetAngle=acos(-1/(count-1)), targetX=gx+gxScale*(targetAngle-pi/2);
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1,0.44);
+oval(cx,218,126,42,faint,0.48);
+oval(cx,215,124,40,blue,0.075);
+line(47,214,259,214,faint,1,0.7);
+line(153,181,153,252,faint,1,0.7);
+for(let i=0;i<4;i++){
+if(i<count){
+const initialAz=yaw+i*pi/2;
+const az=initialAz+(four?0:i*opening), height=i%2===0?lift:-lift;
+const px=cx+length*spread*cos(az), py=cy+length*(tilt*spread*sin(az)-vertical*height);
+const initialX=cx+length*cos(initialAz), initialY=cy+length*tilt*sin(initialAz);
+const edgeAz=yaw+((i+1)%count)*pi/2+(four?0:((i+1)%count)*opening);
+const edgeHeight=i%2===0?-lift:lift;
+const edgeX=cx+length*spread*cos(edgeAz), edgeY=cy+length*(tilt*spread*sin(edgeAz)-vertical*edgeHeight);
+oval(px,215+length*tilt*spread*sin(az),11,3,blue,0.18);
+dash(cx,cy,initialX,initialY,muted,1,0.44);
+ring(initialX,initialY,5,muted,1,0.53);
+line(px,py,edgeX,edgeY,aqua,1,0.57*ease(t,0.63,0.94));
+if(four&&i<2){
+const oppositeX=cx-length*spread*cos(az), oppositeY=cy+length*(-tilt*spread*sin(az)-vertical*height);
+line(px,py,oppositeX,oppositeY,aqua,1,0.57*ease(t,0.63,0.94));
+}
+if(i>1){
+line(cx,cy,px,py,muted,9,0.34);
+line(cx,cy,px,py,muted,4,0.91);
+dot(px,py,8,muted);
+}
+}
+}
+line(cx,cy,ax,ay,gold,10,0.3);
+line(cx,cy,bx,by,blue,10,0.3);
+line(cx,cy,ax,ay,gold,5);
+line(cx,cy,bx,by,blue,5);
+dot(ax,ay,9,gold);
+dot(bx,by,9,blue);
+dot(ax-2,ay-2,2,ink,0.8);
+dot(bx-2,by-2,2,ink,0.8);
+dot(cx,cy,25,"#584151");
+oval(cx-3,cy-4,21,19,"#a06a67");
+oval(cx-8,cy-10,11,6,"#e5a28a",0.63);
+ring(cx,cy,25,"#d89581",1,0.75);
+arrow(gx,241,gx,45,muted,1.5);
+arrow(gx,zeroY,606,zeroY,muted,1.5);
+mark(356,53,"S",ink);
+mark(607,188,"θ",ink);
+dash(gx,zeroY-gyScale*fraction,598,zeroY-gyScale*fraction,violet,1,0.52);
+dash(targetX,zeroY,targetX,239,aqua,1,0.55);
+ring(targetX,zeroY,6,aqua,1.5);
+for(let j=0;j<48;j++){
+const a0=pi/2+j*35*pi/8640, a1=pi/2+(j+1)*35*pi/8640, stop=min(a1,angle);
+line(gx+gxScale*(a0-pi/2),zeroY-gyScale*(fraction+(1-fraction)*cos(a0)),gx+gxScale*(a1-pi/2),zeroY-gyScale*(fraction+(1-fraction)*cos(a1)),blue,2,0.42);
+if(stop>a0){
+line(gx+gxScale*(a0-pi/2),zeroY-gyScale*(fraction+(1-fraction)*cos(a0)),gx+gxScale*(stop-pi/2),zeroY-gyScale*(fraction+(1-fraction)*cos(stop)),aqua,2.5);
+}
+}
+ring(gx,zeroY-gyScale*fraction,4,violet,1.5);
+dash(pointX,pointY,pointX,zeroY,gold,1,0.55);
+dot(pointX,pointY,7,gold);
+meter("棒间角",angle*180/pi,2,"°",gold);
+meter("内积",abs(overlap)<1e-12?0:overlap,3,"",aqua);

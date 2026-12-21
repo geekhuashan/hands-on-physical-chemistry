@@ -1,0 +1,38 @@
+割线贴近后能读出什么？
+缩小两点温差
+假设ΔH‡、ΔS‡和κ在图示温区恒定。金点向298开尔文靠近，虚线围出的高度差除以温差，趋近蓝线在该点的斜率。把斜率乘以RT²，焓项给出60.0千焦每摩尔，频率项另给约2.48。
+===画面===
+const gas = 8.314
+const temperature = 298
+const gap = 36 - 35*t
+const scaleX = 5.8
+const scaleY = 22
+const baseX = 318
+const baseY = 140
+const heat = 60000/gas
+const rise = log((temperature + gap)/temperature) + heat*(1/temperature - 1/(temperature + gap))
+const slope = 1/temperature + heat/(temperature*temperature)
+const pointX = baseX + scaleX*gap
+const pointY = baseY - scaleY*rise
+arrow(63,246,585,246,muted,2)
+arrow(63,246,63,35,muted,2)
+dash(63,baseY,baseX,baseY,faint,2)
+dash(baseX,baseY,baseX,246,faint,2)
+for(let i=0;i<40;i++){
+const a = 260 + 2*i
+const b = a + 2
+const ya = baseY - scaleY*(log(a/temperature) + heat*(1/temperature - 1/a))
+const yb = baseY - scaleY*(log(b/temperature) + heat*(1/temperature - 1/b))
+line(baseX + scaleX*(a-temperature),ya,baseX + scaleX*(b-temperature),yb,ink,3)
+}
+line(baseX-104,baseY+104*scaleY*slope/scaleX,baseX+104,baseY-104*scaleY*slope/scaleX,blue,2)
+dash(baseX,baseY,pointX,baseY,muted,2)
+dash(pointX,baseY,pointX,pointY,muted,2)
+line(baseX,baseY,pointX,pointY,gold,3)
+ring(pointX,pointY,6,gold,2)
+dot(baseX,baseY,3,blue)
+mark(107,47,"lnk",ink)
+mark(588,269,"T",ink)
+mark(baseX,268,"298",muted)
+meter("两点温差",gap,1,"K",gold)
+meter("割线换算",gas*temperature*temperature*rise/gap/1000,1,"kJ/mol",blue)

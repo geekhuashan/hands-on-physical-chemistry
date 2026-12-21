@@ -1,0 +1,78 @@
+糖不带电，电流从哪里来？
+每秒0.10纳摩尔
+每秒0.20纳摩尔
+液滴入缝|红色液滴沿试纸窄缝铺开，金色糖粒靠近紫色酶层，先把糖的转化记成产物的一比一交接。|\Delta n_p=\Delta n_g
+电子接力|青色产物抵达右侧电极，每次交出两个蓝色电子，沿导线流动的电荷随转化量一起累积。|\Delta Q=2F\Delta n_g
+读出电流|右侧金点沿电流曲线升起并进入平台，切换转化速率后平台翻倍，阴影记录累计电荷。|I=2Fr_g
+示意把粒子放大，假设供氧充足、产物完全收集且无杂电流，启动段人为缓升，平台每秒转化0.10纳摩尔对应19.3微安。
+试纸反应窄缝
+电流与时间
+推进反应时间
+===画面===
+const R=k===0?0.10:0.20, u=clip(t/0.35), r=R*u, I=192.97*r, n=18*R*(t<0.35?t*t/0.7:t-0.175), phase=n*5;
+const wet=ease(t,0,0.16), gx=375+225*t, gy=249-I*4.8;
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+box(60,66,219,171,muted,0.22,12);
+frame(60,66,219,171,muted,2,1,12);
+box(65,84,209,121,faint,1,4);
+box(65,84,209*wet,121,red,0.16,4);
+line(66,80,274,80,ink,3);
+line(66,210,274,210,ink,3);
+oval(47,145,23*(1-0.55*wet),31*(1-0.3*wet),red,0.9);
+line(25,145,66,145,red,7,0.8);
+box(142,87,34,115,violet,0.22,5);
+frame(142,87,34,115,violet,2,1,5);
+box(245,89,12,111,gold,0.85,2);
+line(251,201,251,252,gold,3);
+line(251,252,104,252,blue,3);
+line(104,252,104,216,blue,3);
+arrow(218,252,182,252,blue,2);
+for(let i=0;i<6;i++){
+line(73+i*30,70,73+i*30,77,muted,1);
+}
+for(let i=0;i<3;i++){
+const yy=109+i*35;
+ring(159,yy,10,violet,2);
+arc(159,yy,6,0.3,5.1,aqua,2,0.8);
+}
+for(let i=0;i<6;i++){
+const p=(phase+i/6)-floor(phase+i/6), xx=80+158*p, yy=110+(i%3)*34, active=clip(wet*4-i*0.18);
+if(p<0.49){
+dot(xx,yy,6,gold,active);
+ring(xx,yy,9,gold,1,active*0.4);
+}else{
+dot(xx-3,yy,4,aqua,active);
+dot(xx+4,yy,4,aqua,active);
+}
+}
+for(let i=0;i<4;i++){
+const ep=(phase*2+i/4)-floor(phase*2+i/4), ex=246-136*ep;
+dot(ex,252,3,blue,u);
+}
+arrow(111,143,133,143,gold,2,wet);
+arrow(191,178,229,178,aqua,2,wet);
+for(let i=0;i<4;i++){
+line(375,249-i*48,600,249-i*48,faint,1,0.55);
+}
+for(let i=0;i<4;i++){
+line(375+i*75,249,375+i*75,48,faint,1,0.55);
+}
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, ia=192.97*R*clip(a/0.35), ib=192.97*R*clip(b/0.35), visible=clip((t-a)*60);
+box(375+225*a,249-ia*4.8,3.75,max(0.01,ia*4.8),aqua,0.18*visible);
+line(375+225*a,249-ia*4.8,375+225*b,249-ib*4.8,blue,2,0.4);
+if(t>a){
+line(375+225*a,249-ia*4.8,375+225*(a+(b-a)*visible),249-(ia+(ib-ia)*visible)*4.8,gold,3);
+}
+}
+arrow(375,249,609,249,muted,2);
+arrow(375,249,375,35,muted,2);
+dash(375,gy,gx,gy,gold,1,0.7);
+dash(gx,gy,gx,249,gold,1,0.7);
+dot(gx,gy,5,gold);
+mark(608,270,"t",ink);
+mark(361,36,"I",ink);
+mark(465,228,"Q",aqua);
+meter("已转化",n,2,"nmol",gold);
+meter("电流",I,1,"μA",blue);

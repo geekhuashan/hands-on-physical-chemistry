@@ -1,0 +1,35 @@
+暖端占两份，平衡点偏向哪？
+把支点移向暖端
+示意杠杆上，暖端两块砝码代表 2K₂，冷端一块代表 K₂。支点往暖端移，蓝侧力矩减小，青侧力矩增大。暖侧离支点两格、冷侧四格时，两边都是四份，梁放平，支点就在加权平均值 y*。
+===画面===
+const q=3-t
+const p=100+73*q
+const angle=-0.15*(1-t)
+const xl=p-73*q*cos(angle)
+const xr=p+73*(6-q)*cos(angle)
+const yl=148-73*q*sin(angle)
+const yr=148+73*(6-q)*sin(angle)
+line(xl,yl,xr,yr,ink,8)
+line(xl,yl,xl,yl+16,blue,2)
+line(xr,yr,xr,yr+16,aqua,2)
+box(xl-17,yl+16,34,15,blue,0.82,2)
+box(xl-17,yl+33,34,15,blue,0.82,2)
+box(xr-17,yr+16,34,15,aqua,0.82,2)
+dot(p,148,6,gold)
+line(p,155,p-21,210,gold,3)
+line(p,155,p+21,210,gold,3)
+line(p-21,210,p+21,210,gold,3)
+dash(246,214,246,246,muted,1.5)
+line(100,238,538,238,muted,2)
+for(let i=0;i<7;i++){
+const x=100+73*i
+line(x,232,x,244,muted,1.5)
+}
+dot(p,238,6,gold)
+mark(100,266,"yₕ",ink)
+mark(246,266,"y*",ink)
+mark(538,266,"y꜀",ink)
+mark(100,98,"K₁",blue)
+mark(538,98,"K₂",aqua)
+meter("暖侧乘积",2*q,1,"W",blue)
+meter("冷侧乘积",6-q,1,"W",aqua)

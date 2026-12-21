@@ -1,0 +1,38 @@
+为什么每次都分给发光三分之一？
+累积退出量
+用第二道笔迹作示意。蓝道放光，青道无辐射，流带宽度按k_f与k_nr的比例画。到10纳秒，两条流带走过同样长的一截，共退出约78个，其中约26个放光。用蓝带面积除以两带总面积，共同的长度约掉了。
+===画面===
+const time = 20*t
+const left = exp(-0.15*time)
+const gone = 1-left
+const reach = 220*gone
+frame(42,102,143,96,muted,2,1,12)
+for(let i=0;i<28;i++){
+const x = 57+18*(i-7*floor(i/7))
+const y = 121+19*floor(i/7)
+dot(x,y,4,blue,0.15+0.85*left)
+}
+line(185,150,213,150,muted,2)
+line(213,150,278,94,blue,2)
+line(213,150,278,204,aqua,2)
+frame(278,82,220,24,blue,2)
+frame(278,180,220,48,aqua,2)
+if(reach>0){
+box(278,82,reach,24,blue,0.55)
+box(278,180,reach,48,aqua,0.55)
+}
+dash(278+reach,110,278+reach,176,muted,1.5)
+arrow(512,94,543,94,blue,2)
+arrow(512,204,543,204,aqua,2)
+for(let i=0;i<12;i++){
+line(551+4*i,94+6*sin(i*pi/3),555+4*i,94+6*sin((i+1)*pi/3),blue,2)
+}
+arc(566,204,9,-1.1,1.1,aqua,2)
+arc(566,204,17,-1.1,1.1,aqua,2)
+arc(566,204,9,2.04,4.24,aqua,2)
+arc(566,204,17,2.04,4.24,aqua,2)
+mark(112,73,"c∗",ink)
+mark(384,55,"k_f",blue)
+mark(384,255,"kₙᵣ",aqua)
+meter("平均总退出",100*gone,0,"个",aqua)
+meter("平均放光",100*gone/3,0,"个",blue)

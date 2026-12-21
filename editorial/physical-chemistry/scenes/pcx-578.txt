@@ -1,0 +1,73 @@
+用完同样多珠子，能多出几串？
+0.004 M
+0.008 M
+珠串接长|沿左边的亮环看珠子逐颗接入，亮环跳到下一排时，上一串便停止增长。式中$N_{\mathrm A}$为阿伏伽德罗常数，$\tau$为实际反应时长，$V$为反应体积。|N=N_{\mathrm A}\int_0^\tau R_pV\,\mathrm{d}\tau'
+活性转手|右图青线是基准链数，金线是总链数，两线在同一单元数处的竖向差就是转移贡献。|\frac{R_{\rm tr}}{R_p}=C\frac{c_S}{c_M}
+数均链长|到最右端时，用一千个单元除以金点对应的总链数，珠子用量相同，串越多就越短。|X_n=(0.001+Cc_S/c_M)^{-1}
+假设恒温、浓度比恒定，珠串仅作示意，低浓度组接入一千个单元时平均得到两条链。
+活性珠串
+累计链数
+逐步接入珠子
+===画面===
+const u = min(t / 0.95, 1), units = 1000 * u, cS = 0.004 * (1 + k);
+const baseline = 0.001, transfer = 0.50 * cS / 2.00, chains = units * (baseline + transfer);
+const perRow = k == 0 ? 12 : 8, rows = 2 + k, beadProgress = 24 * u;
+const leftX = 59, spacing = 17.5, firstY = k == 0 ? 104 : 78, rowGap = k == 0 ? 90 : 72;
+const lastX = leftX + spacing * (perRow - 1);
+box(27, 31, 260, 238, faint, 0.15, 19);
+frame(27, 31, 260, 238, muted, 1.5, 0.55, 19);
+line(43, 49, 270, 49, faint, 1, 0.55);
+line(43, 251, 270, 251, faint, 1, 0.55);
+for(let j=0;j<3;j++){
+const yy = firstY + rowGap * j;
+if(j < rows){
+box(44, yy - 16, lastX - leftX + 30, 32, faint, 0.26, 16);
+line(leftX, yy, lastX, yy, muted, 1, 0.40);
+}
+}
+for(let i=0;i<24;i++){
+const row = floor(i / perRow), col = i - row * perRow;
+const xx = leftX + col * spacing, yy = firstY + row * rowGap, fill = clip(beadProgress - i);
+ring(xx, yy, 4.4, muted, 1, 0.55);
+if(col > 0 && fill > 0){
+line(xx - spacing, yy, xx - spacing + spacing * fill, yy, blue, 2.3, 0.9);
+}
+if(fill > 0){
+dot(xx, yy, 5.5 * sqrt(fill), blue, 0.95);
+}
+if(col == perRow - 1 && beadProgress >= i + 1){
+ring(xx, yy, 9, row < rows - 1 ? violet : aqua, 1.7);
+}
+}
+const active = min(23, floor(beadProgress)), activeRow = floor(active / perRow);
+const activeX = leftX + (active - activeRow * perRow) * spacing, activeY = firstY + activeRow * rowGap;
+if(u < 1){
+ring(activeX, activeY, 10, gold, 2);
+arrow(activeX, activeY - 26, activeX, activeY - 13, gold, 1.6);
+}
+const ox = 377, oy = 246, span = 218, scale = 61;
+const px = ox + span * u, py = oy - scale * chains, by = oy - scale * units * baseline;
+for(let g=1;g<4;g++){
+const gy = oy - scale * g;
+line(ox, gy, ox + span, gy, faint, 1, 0.62);
+}
+dash(ox + span, oy, ox + span, oy - 3 * scale, faint, 1.2, 0.7);
+arrow(ox, oy, 609, oy, muted, 1.6);
+arrow(ox, oy, ox, 44, muted, 1.6);
+mark(603, 267, "N", ink);
+mark(359, 42, "n", ink);
+dash(ox, oy, ox + span, oy - scale * 1000 * (baseline + transfer), gold, 1.4, 0.38);
+dash(ox, oy, ox + span, oy - scale, aqua, 1.2, 0.36);
+dot(ox, oy, 3, muted);
+if(u > 0){
+dash(ox, py, px, py, muted, 1, 0.55);
+dash(px, by, px, oy, muted, 1, 0.6);
+line(ox, oy, px, by, aqua, 2.8);
+line(ox, oy, px, py, gold, 2.8);
+line(px, by, px, py, violet, 2.4);
+dot(px, by, 3.8, aqua);
+}
+ring(px, py, 7, gold, 1.5, 0.75);
+dot(px, py, 3.8, gold);
+meter("接入单元", units, 0, "个", blue);
+meter("平均链数", chains, 2, "条", gold);

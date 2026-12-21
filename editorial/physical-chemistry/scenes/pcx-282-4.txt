@@ -1,0 +1,35 @@
+空间翻倍，要分解多少石头？
+扩大气体容积
+右壁向右移动，气体容积从10升增至20升，蓝色碳酸钙层随之变薄。四克组在1050开尔文下始终维持10千帕的平衡压力，容积翻倍，气体量也翻倍，所需分解质量从约1.15克增至2.29克。
+===画面===
+const V=10+10*t;
+const n=10*V/(8.314*1050);
+const m=100*n;
+const right=320+240*t;
+const hs=18*(4-m);
+const ho=12+10*m;
+frame(80,55,480,195,faint,2);
+box(80,55,right-80,195,aqua,0.06);
+line(80,55,80,250,muted,3);
+line(80,55,right,55,muted,2);
+line(80,250,right,250,muted,3);
+line(right,55,right,250,ink,5);
+line(right,145,min(590,right+25),145,ink,4);
+box(90,248-hs,145,hs,blue,0.85);
+box(250,248-ho,55,ho,violet,0.85);
+dash(320,45,320,260,muted,1);
+arrow(335,275,545,275,gold,3);
+for(let i=0;i<40;i++){
+const c=i%8;
+const r=floor(i/8);
+const x=110+56*c+3*sin(2*pi*t+i);
+const y=76+27*r+4*cos(2*pi*t+i);
+const a=clip((right-x-6)/12);
+dot(x,y,4,aqua,a);
+}
+mark(170,275,"s",blue);
+mark(310,275,"V",gold);
+mark(320,30,"10",muted);
+mark(560,30,"20",muted);
+meter("气体量",n,4,"mol",aqua);
+meter("分解质量",m,2,"g",blue);

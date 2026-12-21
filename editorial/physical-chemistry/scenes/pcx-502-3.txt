@@ -1,0 +1,33 @@
+为什么要除以3600？
+延长通电时间
+水柱是累计电荷q的示意。假设电流恒为1安培，每秒流过1库仑，水面到金色刻线时刚好过了一小时，累积3600库仑，也就是1安时。所以总共4824.25库仑除以3600，约得1.34安时。
+===画面===
+const F = 96485
+const n = 0.050
+const q = F*n*t
+const C = q/3600
+const bottom = 245
+const scale = 150/(F*n)
+const y = bottom-scale*q
+const ref = bottom-scale*3600
+box(69,56,200,20,muted,0.2,4)
+frame(69,56,200,20,muted,2,1,4)
+box(249,56,20,40,muted,0.35,3)
+line(249,76,249,96,muted,2)
+line(269,76,269,96,muted,2)
+line(252,96,252,min(y,245),blue,4,0.65)
+line(260,96,260,min(y,245),blue,2,0.4)
+box(202,y,310,bottom-y,blue,0.28)
+line(202,y,512,y,blue,3)
+line(200,93,200,247,ink,2)
+line(514,93,514,247,ink,2)
+line(200,247,514,247,ink,2)
+dash(286,ref,513,ref,gold,2)
+line(514,ref,534,ref,gold,3)
+line(514,95,534,95,muted,2)
+line(514,245,534,245,muted,2)
+mark(158,37,"I",ink)
+mark(559,ref,"1",gold)
+mark(559,95,"Cₜₕ",ink)
+meter("累计电荷",q,2,"C",blue)
+meter("累计容量",C,2,"Ah",gold)

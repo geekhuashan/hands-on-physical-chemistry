@@ -1,0 +1,33 @@
+负电荷为什么让箭头反向？
+拉远负电小格
+蓝箭头从碳原点指向金色小格，对应 r。示意沿用后文的 −0.30e，并假设它全在这一格内，即 ρd³r。距离从0.058增至0.116纳米，红箭头反向且变长，贡献从 −0.0174变成 −0.0348 e·nm。
+===画面===
+const r=lerp(0.058,0.116,t);
+const x=290+220*r/0.116;
+const u=220*r/0.116;
+line(65,215,565,215,faint,1);
+for(let i=0;i<9;i++){
+const gx=320+i*25;
+line(gx,95,gx,195,faint,1);
+}
+for(let i=0;i<5;i++){
+const gy=95+i*25;
+line(320,gy,520,gy,faint,1);
+}
+frame(x-14,131,28,28,gold,3);
+line(x-14,131,x-6,123,gold,2);
+line(x+14,131,x+22,123,gold,2);
+line(x-6,123,x+22,123,gold,2);
+line(x+22,123,x+22,151,gold,2);
+line(x+14,159,x+22,151,gold,2);
+dot(x,145,5,blue);
+mark(x,100,"−",blue);
+dot(290,145,7,ink);
+arrow(290,145,x-20,145,blue,3);
+arrow(290,215,290-u,215,red,4);
+dash(x,165,x,215,muted,1);
+mark(290,110,"C",ink);
+mark((290+x)/2,117,"r",blue);
+mark(290-u/2,250,"q r",red);
+meter("距离",r,3,"nm",blue);
+meter("小格贡献",-0.30*r,4,"e·nm",red);

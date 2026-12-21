@@ -1,0 +1,32 @@
+成分比例为什么要开平方？
+增大s成分
+蓝方块的面积是s成分f，青绿方块的面积是p成分1−f，两块面积加起来始终是1。把f从四分之一拖到三分之一，蓝方块边长从0.50增到约0.58。面积是边长乘自己，反过来求式子里的系数就要开平方。
+===画面===
+const f=lerp(1/4,1/3,t)
+const a=sqrt(f)
+const b=sqrt(1-f)
+const u=212*a
+const v=212*b
+const x=187-u/2
+const z=436-v/2
+const y=229
+box(x,y-u,u,u,blue,0.16)
+box(z,y-v,v,v,aqua,0.17)
+for(let i=1;i<8;i++){
+line(x+i*u/8,y-u,x+i*u/8,y,blue,1,0.24)
+line(x,y-i*u/8,x+u,y-i*u/8,blue,1,0.24)
+line(z+i*v/8,y-v,z+i*v/8,y,aqua,1,0.26)
+line(z,y-i*v/8,z+v,y-i*v/8,aqua,1,0.26)
+}
+frame(x,y-u,u,u,blue,2)
+frame(z,y-v,v,v,aqua,2)
+line(x,y-u-14,x+u,y-u-14,blue,2)
+line(x,y-u-19,x,y-u-9,blue,2)
+line(x+u,y-u-19,x+u,y-u-9,blue,2)
+line(z,y-v-14,z+v,y-v-14,aqua,2)
+line(z,y-v-19,z,y-v-9,aqua,2)
+line(z+v,y-v-19,z+v,y-v-9,aqua,2)
+mark(187,256,"f",blue)
+mark(436,256,"1−f",aqua)
+meter("球形系数",a,2,"无量纲",blue)
+meter("方向系数",b,2,"无量纲",aqua)

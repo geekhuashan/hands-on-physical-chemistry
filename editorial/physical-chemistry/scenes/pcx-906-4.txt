@@ -1,0 +1,31 @@
+升一档为何只多两列？
+缩小每格份额
+用J＝2排砖。上态有三行四列，左边两列蓝砖恰好等于下态的三行两列，减掉后只剩右边两列金砖。行数J＋1相同，所以多出的量是2B乘这三行。B从2减到1，六块金砖的总份额从12降到6。
+===画面===
+const B=2-t
+const w=38*B
+const left=320-2*w
+const split=320
+const right=320+2*w
+for(let i=0;i<3;i++){
+for(let j=0;j<4;j++){
+const x=left+j*w
+const y=91+i*46
+const color=j<2?blue:gold
+box(x+3,y,w-6,40,color,0.83,4)
+}
+}
+line(left,73,right,73,violet,2)
+line(left,73,left,82,violet,2)
+line(right,73,right,82,violet,2)
+mark(320,49,"J′",violet)
+line(left,234,split-3,234,blue,2)
+line(left,225,left,234,blue,2)
+line(split+3,234,right,234,gold,2)
+line(right,225,right,234,gold,2)
+mark((left+split)/2,260,"J",blue)
+mark((split+right)/2,260,"2B",ink)
+line(left-14,91,left-14,223,muted,2)
+mark(left-58,157,"J+1",ink)
+meter("转动差额",6*B,1,"cm⁻¹",gold)
+meter("右线波数",2100+6*B,1,"cm⁻¹",violet)

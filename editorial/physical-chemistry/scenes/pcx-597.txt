@@ -1,0 +1,77 @@
+同样能量的分子能多等多久？
+百万态每电子伏
+两百万态每电子伏
+抬高预算|拖动滑条抬高平板里的金色能量线，在蓝色门槛上方，看它够到几条横档。|\epsilon=E-E_0
+数出走法|每够到一条横档就多一种过渡态走法，右图随之跳高一级，每种走法贡献相同通量。|F(E)=N^\ddagger/h
+算出寿命|末端四条横档都亮起，切换后左侧原料态加倍，右侧速率减半，平均等待翻倍。|\tau=h\rho(E)/N^\ddagger
+平板示意假设能量快速重分配，门槛为0.50电子伏，拨到0.60电子伏时四个态可用，寿命约为1.03或2.07纳秒。
+平板能态图
+离开速率
+抬高内部能量
+===画面===
+const u=ease(t,0,0.94), surplus=lerp(0.02,0.10,u), energy=0.50+surplus, density=(1+k)*1000000;
+const e1=0.015, e2=0.038, e3=0.062, e4=0.084;
+const count=(surplus>=e1?1:0)+(surplus>=e2?1:0)+(surplus>=e3?1:0)+(surplus>=e4?1:0);
+const h=4.136e-15, lifetime=1e9*h*density/count, energyY=205-1000*surplus;
+box(27,43,263,214,muted,0.24,20);
+frame(27,43,263,214,muted,2,0.88,20);
+box(42,61,233,174,blue,0.07,10);
+frame(42,61,233,174,faint,1,0.9,10);
+dot(158,52,2.5,muted,0.9);
+line(142,246,174,246,muted,2,0.72);
+line(151,79,151,218,faint,1,0.85);
+box(54,81,85,137,violet,0.08,8);
+frame(54,81,85,137,violet,1,0.35,8);
+for(let i=0;i<24;i++){
+const row=floor(i/4), column=i-4*row, px=65+21*column+(row-2*floor(row/2))*3, py=96+21*row;
+if(i<12||k===1){
+ring(px,py,4.6,violet,1,0.78);
+dot(px,py,1.7,ink,0.82);
+}
+}
+box(180,energyY,74,205-energyY,aqua,0.13,4);
+line(180,205,180,91,muted,1.5,0.68);
+line(254,205,254,91,muted,1.5,0.68);
+line(169,205,265,205,blue,3,0.96);
+for(let i=0;i<5;i++){
+const tickY=205-25*i;
+line(254,tickY,260,tickY,muted,1,0.8);
+}
+for(let i=0;i<4;i++){
+const level=i===0?e1:i===1?e2:i===2?e3:e4, rungY=205-1000*level, open=surplus>=level;
+line(187,rungY,247,rungY,open?aqua:muted,open?3:1.5,open?0.95:0.45);
+dot(187,rungY,open?3:2,open?aqua:muted,open?1:0.5);
+}
+dash(166,185,266,185,muted,1,0.55);
+line(167,energyY,266,energyY,gold,2,0.98);
+dot(266,energyY,3.5,gold);
+const ox=384, oy=241, scaleX=2110, jump=42/(1+k), cx=ox+scaleX*surplus, cy=oy-jump*count;
+for(let i=0;i<4;i++){
+const gridY=oy-42*(i+1);
+line(ox,gridY,602,gridY,faint,1,0.68);
+}
+arrow(ox,oy,608,oy,muted,1.6,0.9);
+arrow(ox,oy,ox,46,muted,1.6,0.9);
+mark(365,50,"k",ink);
+mark(607,262,"ε",ink);
+for(let i=0;i<5;i++){
+const start=i===0?0:i===1?e1:i===2?e2:i===3?e3:e4;
+const end=i===0?e1:i===1?e2:i===2?e3:i===3?e4:0.10;
+const x1=ox+scaleX*start, x2=ox+scaleX*end, yy=oy-jump*i;
+line(x1,yy,x2,yy,blue,2,0.55);
+if(i>0){
+dash(x1,yy,x1,yy+jump,blue,1.5,0.62);
+}
+if(surplus>=start){
+line(x1,yy,ox+scaleX*min(end,surplus),yy,aqua,3,0.94);
+}
+}
+const initialX=ox+scaleX*0.02, initialY=oy-jump;
+dash(initialX,initialY,initialX,oy,muted,1,0.55);
+dash(cx,cy,cx,oy,gold,1,0.68);
+dash(ox,cy,cx,cy,gold,1,0.45);
+ring(initialX,initialY,6,ink,1.5,0.64);
+ring(cx,cy,9,gold,1,0.55);
+dot(cx,cy,4.5,gold);
+meter("内部能量",energy,3,"eV",blue);
+meter("平均寿命",lifetime,2,"ns",gold);

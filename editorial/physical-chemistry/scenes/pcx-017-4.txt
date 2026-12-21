@@ -1,0 +1,26 @@
+开根号是在找哪条边？
+拉伸正方形
+把2kᴮT/m画成固定的蓝色正方形面积，金框的边长表示试取的v。示意中，边长从vₚ的一半拉到vₚ时，面积从蓝图的四分之一增到刚好铺满。开平方就是从这块面积找回它的正边长vₚ。
+===画面===
+const u=0.5+t
+const side=130*u
+const edge=152
+const floorY=244
+box(edge,floorY-130,130,130,blue,0.12)
+frame(edge,floorY-130,130,130,blue,2)
+dash(edge+65,floorY-130,edge+65,floorY,blue,1,0.45)
+dash(edge,floorY-65,edge+130,floorY-65,blue,1,0.45)
+box(edge,floorY-side,side,side,gold,0.14)
+frame(edge,floorY-side,side,side,gold,3)
+line(edge,floorY+11,edge+130,floorY+11,blue,2)
+line(edge+130,floorY+6,edge+130,floorY+16,blue,2)
+mark(edge+65,276,"vₚ",blue)
+line(edge+side,floorY-side,edge+side+12,floorY-side,gold,1)
+line(edge+side+12,floorY-side,edge+side+12,floorY,gold,2)
+line(edge+side,floorY,edge+side+12,floorY,gold,1)
+mark(edge+side+31,floorY-side/2,"v",ink)
+dash(edge+130,floorY-130,407,floorY-130,blue,1,0.65)
+line(407,floorY-130,433,95,blue,1)
+mark(455,86,"vₚ²",blue)
+meter("边长比",u,2,"",gold)
+meter("面积比",u*u,2,"",blue)

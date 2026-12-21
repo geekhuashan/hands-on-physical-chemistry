@@ -1,0 +1,33 @@
+白层接过电子后留下什么？
+推进白层还原
+金色电子先沿银丝移到白层边缘。随后白层消耗电子，生成的银留在固体上，青绿的Cl⁻从边缘进入水中。每还原一微摩尔氯化银，就消耗一微摩尔电子并释放一微摩尔氯离子。
+===画面===
+const ex=lerp(125,296,min(1,2*t))
+const p=clip(2*t-1)
+const cx=lerp(342,495,p)
+const cy=lerp(146,206,p)
+oval(392,164,211,98,blue,0.11)
+box(52,114,269,64,muted,0.78,12)
+line(69,125,296,125,ink,2,0.35)
+box(184,113,124,66,faint,1,8)
+for(let i=0;i<12;i++){
+const x=195+19*(i%6)
+const y=133+26*floor(i/6)
+dot(x,y,7,i%2==0?muted:aqua,0.82)
+}
+dash(107,146,294,146,gold,2,0.75)
+dash(350,150,489,203,aqua,2,0.7)
+dot(318,146,12,muted,p)
+ring(318,146,12,ink,2,p)
+dot(cx,cy,12,aqua,p)
+ring(cx,cy,12,ink,2,0.65*p)
+dot(ex,146,6,gold,1-p)
+if(p<1){
+mark(ex,88,"e⁻",gold)
+}
+if(p>0){
+mark(316,210,"Ag",ink)
+mark(cx+32,cy+43,"Cl⁻",ink)
+}
+meter("电子收量",p,2,"μmol",gold)
+meter("氯离子量",p,2,"μmol",aqua)

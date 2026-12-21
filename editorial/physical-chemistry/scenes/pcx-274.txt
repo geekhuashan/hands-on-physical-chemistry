@@ -1,0 +1,73 @@
+把醋酸蒸气压紧，会多出几对？
+750帕
+2000帕
+压进小筒|拖动滑条让活塞下移，筒里圆片总数不变，每靠拢成一对就少一个独立运动的粒子。|n=n_0(1-\alpha/2)
+分压入式|将单体和成对粒子的份额各乘总压得到分压，再代入平衡式，右图金点沿曲线上升。|K=\frac{p_{A_2}/p^\circ}{(p_A/p^\circ)^2}
+读出几对|沿金点的横虚线读成对比例，乘十二再除以二，就得到终点圆片搭成的对子数。|\alpha=1-\frac{1}{\sqrt{1+4Kp/p^\circ}}
+假设纯醋酸蒸气等温达到理想气体平衡且不凝结，平衡常数取100，750帕时成对单元占50%，筒内圆片为示意。
+醋酸活塞筒
+压强与成对
+压下活塞
+===画面===
+const u=ease(t,0,0.94), pEnd=k===0?750:2000, p=lerp(750,pEnd,u);
+const alpha=1-1/sqrt(1+0.004*p), aStart=1-1/sqrt(4);
+const h=160*(750/p)*(1-alpha/2)/(1-aStart/2), top=253-h;
+const x0=376, y0=248, xSpan=220, yScale=259;
+const px=x0+xSpan*p/2000, py=y0-yScale*alpha;
+const sx=x0+xSpan*750/2000, sy=y0-yScale*aStart;
+const rx=x0+xSpan*750/2000, ry=y0-yScale/2;
+box(0,0,640,300,faint);
+line(320,30,320,270,faint,1,0.55);
+box(79,61,151,199,blue,0.12,9);
+box(87,top,135,h,blue,0.19,4);
+line(88,top+4,221,top+4,aqua,1,0.55);
+box(74,250,161,11,muted,0.38,4);
+frame(79,61,151,199,muted,2,9);
+line(87,67,87,248,ink,1,0.34);
+line(222,67,222,248,ink,1,0.34);
+for(let i=0;i<10;i++){
+const gy=72+18*i, len=i===0?12:7;
+line(231,gy,231+len,gy,muted,1,0.7);
+}
+dash(86,93,223,93,ink,1,0.38);
+box(149,top-38,12,34,muted,0.66,3);
+box(124,top-44,62,7,ink,0.78,3);
+box(85,top-6,139,8,gold,0.93,3);
+arrow(59,top-26,59,top+11,gold,2,0.88);
+for(let i=0;i<6;i++){
+const col=i-3*floor(i/3), row=floor(i/3), paired=clip(6*alpha-i);
+const cx=111+44*col+5*sin(4*pi*u+i*1.3), cy=top+h*(0.27+0.46*row)+6.5*sin(4*pi*u+i);
+const d=lerp(13,6,paired);
+line(cx-d,cy,cx+d,cy,aqua,2,paired);
+dot(cx-d,cy,4.7,blue);
+dot(cx+d,cy,4.7,blue);
+dot(cx-d,cy,4.7,aqua,paired);
+dot(cx+d,cy,4.7,aqua,paired);
+}
+for(let i=0;i<4;i++){
+const gy=y0-yScale*(i+1)/6, gx=x0+xSpan*(i+1)/4;
+line(x0,gy,602,gy,faint,1,0.54);
+line(gx,65,gx,y0,faint,1,0.54);
+}
+arrow(x0,y0,611,y0,muted,1.5);
+arrow(x0,y0,x0,48,muted,1.5);
+mark(607,267,"p",ink);
+mark(356,50,"α",ink);
+for(let i=0;i<64;i++){
+const left=2000*i/64, right=2000*(i+1)/64;
+const ya=y0-yScale*(1-1/sqrt(1+0.004*left)), yb=y0-yScale*(1-1/sqrt(1+0.004*right));
+line(x0+xSpan*left/2000,ya,x0+xSpan*right/2000,yb,blue,2,0.68);
+const lo=max(750,left), hi=min(p,right);
+if(hi>lo){
+line(x0+xSpan*lo/2000,y0-yScale*(1-1/sqrt(1+0.004*lo)),x0+xSpan*hi/2000,y0-yScale*(1-1/sqrt(1+0.004*hi)),aqua,3,0.95);
+}
+}
+dash(rx,ry,rx,y0,violet,1,0.63);
+ring(rx,ry,4,violet,1.5);
+ring(sx,sy,4,ink,1.5,0.74);
+dash(x0,py,px,py,gold,1,0.75);
+dash(px,py,px,y0,gold,1,0.75);
+dot(px,py,9,gold,0.19);
+dot(px,py,4.5,gold);
+meter("压强",p,0,"Pa",blue);
+meter("成对比例",100*alpha,1,"%",blue);

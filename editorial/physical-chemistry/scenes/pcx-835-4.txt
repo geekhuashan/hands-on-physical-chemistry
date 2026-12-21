@@ -1,0 +1,36 @@
+波数翻倍为什么能量翻四倍？
+放大波数倍数
+蓝方块的面积代表初始能量。金框的横边和竖边都按波数倍数r伸长，框内面积便按r的平方增大。当波数增到两倍，框内恰好能铺下四个初始方块，表示动能增到初始值的四倍。
+===画面===
+const r=1+t;
+const side=100*r;
+const left=220;
+const bottom=250;
+frame(left,bottom-200,200,200,faint,1);
+box(left,bottom-side,side,side,gold,0.16);
+box(left,bottom-100,100,100,blue,0.22);
+frame(left,bottom-100,100,100,blue,3);
+dash(left+100,bottom-200,left+100,bottom,muted,1);
+dash(left,bottom-100,left+200,bottom-100,muted,1);
+if(t==0){
+dash(left,bottom-side,left+side,bottom-side,gold,2);
+dash(left+side,bottom-side,left+side,bottom,gold,2);
+}
+else{
+line(left,bottom-side,left+side,bottom-side,gold,4);
+line(left+side,bottom-side,left+side,bottom,gold,4);
+}
+line(left,bottom,left+side,bottom,ink,2);
+line(left,bottom,left,bottom-side,ink,2);
+arrow(left,274,left+side,274,gold,3);
+line(left,267,left,281,gold,2);
+line(left+side,267,left+side,281,gold,2);
+arrow(190,bottom,190,bottom-side,gold,3);
+line(183,bottom,197,bottom,gold,2);
+line(183,bottom-side,197,bottom-side,gold,2);
+mark(320,32,"r",ink);
+mark(154,150,"r",ink);
+mark(270,201,"E₀",blue);
+mark(left+side+24,bottom-side+28,"E",ink);
+meter("波数倍数",r,2,"倍",blue);
+meter("能量倍数",r*r,2,"倍",gold);

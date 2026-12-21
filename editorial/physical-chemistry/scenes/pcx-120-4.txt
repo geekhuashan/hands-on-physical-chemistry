@@ -1,0 +1,28 @@
+过了零，为什么就掉头？
+提高氧分压
+金线表示当前状态下吉布斯能随反应进度变化的局部斜率。只提高氧分压，两倍时反应商与平衡常数之比降到一，金线变平。继续提高氧分压，斜率转负，沿蓝箭头正向反应会降低吉布斯能。
+===画面===
+const f=1+3*t
+const ratio=2/f
+const dg=8.314*log(ratio)
+const slope=-12*dg
+const color=dg>0?red:blue
+dash(88,142,560,142,muted,1)
+dash(320,53,320,244,faint,1)
+dash(166,142-slope*154/175,166,244,faint,1)
+dash(474,142+slope*154/175,474,244,faint,1)
+arrow(88,244,585,244,muted,2)
+arrow(88,244,88,36,muted,2)
+line(145,142-slope,495,142+slope,gold,4)
+ring(320,142,7,gold,3)
+if(dg>0){
+arrow(282,129-slope*38/175,182,129-slope*138/175,color,3,clip(abs(dg)))
+}else{
+if(dg<0){
+arrow(358,129+slope*38/175,458,129+slope*138/175,color,3,clip(abs(dg)))
+}
+}
+mark(52,48,"G",ink)
+mark(580,272,"ξ",ink)
+meter("反应商比",ratio,2,"无量纲",gold)
+meter("反应吉布斯能",dg,2,"kJ/mol（反应）",blue)

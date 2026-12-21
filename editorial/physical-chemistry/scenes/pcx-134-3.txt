@@ -1,0 +1,33 @@
+每摩尔的3.37怎么来的？
+滑向有序状态
+示意中，矩形的宽固定为R，高是计数倍率q的自然对数。冻结端q为1.5，高约0.4055，金色面积约为3.37焦耳每摩尔每开尔文。滑到唯一有序排法时，q为1，高和面积一起归零。
+===画面===
+const q = 1.5-0.5*t
+const R = 8.314
+const h = log(q)*350
+const w = R*46
+const x = 137
+const base = 228
+const top = base-h
+const limit = base-350*log(1.5)
+frame(x,limit,w,base-limit,faint,2)
+for(let i=1;i<9;i++){
+dash(x+w*i/9,limit,x+w*i/9,base,faint,1)
+}
+if(h>0){
+box(x,top,w,h,gold,0.35)
+}
+dash(x,limit-9,x,base+30,muted,1)
+dash(x+w,limit-9,x+w,base+30,muted,1)
+line(x,top,x+w,top,gold,3)
+line(x,base,x+w,base,muted,2)
+line(x,253,x+w,253,blue,2)
+line(x,247,x,259,blue,2)
+line(x+w,247,x+w,259,blue,2)
+dash(107,top,x-7,top,gold,1)
+line(107,top,107,base,gold,2)
+dot(107,top,4,gold)
+mark(69,top,"lnq",ink)
+mark(x+w/2,277,"R",blue)
+meter("计数倍率",q,3,"倍",blue)
+meter("摩尔残余熵",R*log(q),2,"J/(mol·K)",blue)

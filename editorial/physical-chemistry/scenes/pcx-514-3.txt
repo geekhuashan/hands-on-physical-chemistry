@@ -1,0 +1,36 @@
+一个氧分子要几个电子？
+增加孔内水量
+蓝色氧分子和四个紫色电子成组抵达金色反应面，表示每个氧分子消耗四个电子。水从两成增到六成，氧通量J从0.032降到0.016，每摩尔氧对应的电荷量固定，极限电流密度也减半。
+===画面===
+const s=lerp(0.2,0.6,t)
+const gas=0.5*(1-s)
+const flux=0.00002*gas*8/(2*0.001)
+const current=4*96485*flux/10000
+const cycles=8*t-2*t*t
+box(320,68,235,164,muted,0.12,7)
+frame(320,68,235,164,muted,2,0.7,7)
+box(310,65,10,170,gold,0.9,3)
+arrow(104,150,301,150,blue,2,0.45)
+for(let i=0;i<4;i++){
+const y=91+39*i
+arrow(548,y,329,y,violet,2,0.5)
+}
+for(let i=0;i<3;i++){
+const cycle=cycles+i/3
+const p=cycle-floor(cycle)
+const travel=min(1,p/0.88)
+const a=min(1,8*p,(1-p)/0.12)
+const x=lerp(105,302,travel)
+const xe=lerp(542,324,travel)
+oval(x,150,8,5,blue,a)
+ring(x,150,9,blue,1,0.4*a)
+for(let j=0;j<4;j++){
+const y=lerp(91+39*j,135+10*j,travel)
+dot(xe,y,4,violet,a)
+}
+}
+mark(177,108,"O₂",blue)
+mark(478,42,"e⁻",violet)
+mark(315,266,"n=4",ink)
+meter("氧通量",flux,3,"mol/(m²·s)",blue)
+meter("极限电流密度",current,2,"A/cm²",gold)

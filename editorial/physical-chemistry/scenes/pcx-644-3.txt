@@ -1,0 +1,27 @@
+对数升一格，为何快十倍？
+把酸调强
+用圆片面积示意kₕₐ的大小，蓝圈固定在起点的0.20。α取0.50，pKₐ从5.0降到3.0时，负号让常用对数升一格。每升一格就乘十，所以金片的面积变成蓝圈的十倍，kₕₐ升到2.0。
+===画面===
+const p = 5-2*t
+const lg = log10(0.20)+0.50*(5-p)
+const rate = pow(10,lg)
+const r0 = 32
+const r = r0*sqrt(rate/0.20)
+const cx = 337
+const cy = 147
+oval(cx,cy,r,r,gold,0.26)
+ring(cx,cy,r,gold,3)
+for(let i=0;i<10;i++){
+const a = -pi/2+(2*pi*i)/10
+line(cx,cy,cx+r*cos(a),cy+r*sin(a),gold,1,0.72)
+}
+ring(cx,cy,r0,blue,3)
+dot(cx,cy,3,ink)
+line(cx-r0,cy,221,cy,blue,2)
+line(221,cy,182,173,blue,2)
+mark(152,176,"k₁",blue)
+line(cx+r,cy,472,cy,gold,2)
+line(472,cy,511,119,gold,2)
+mark(540,116,"kₕₐ",ink)
+meter("常用对数",lg,2,"",blue)
+meter("催化常数",rate,2,"L/(mol·s)",gold)

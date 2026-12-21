@@ -1,0 +1,35 @@
+力翻倍，做的功为何相同？
+同步拉两根杆
+横轴x是行程，纵轴F是手力。蓝框高2毫牛，宽始终是青框的两倍。青框高4毫牛，终点行程为1厘米，蓝框为2厘米。两框面积始终相等，终点两次做功都是40微焦。
+===画面===
+const shortRun = lerp(0.5,2,t)
+const longRun = shortRun/2
+const x0 = 100
+const y0 = 235
+const xWide = x0+230*shortRun
+const xNarrow = x0+230*longRun
+const yTwo = y0-76
+const yFour = y0-152
+dash(x0,yTwo,574,yTwo,muted,1,0.55)
+dash(x0,yFour,574,yFour,muted,1,0.55)
+box(x0,yTwo,xWide-x0,76,blue,0.23)
+box(x0,yFour,xNarrow-x0,152,aqua,0.24)
+frame(x0,yTwo,xWide-x0,76,blue,3)
+frame(x0,yFour,xNarrow-x0,152,aqua,3)
+dash(xNarrow,yFour,xNarrow,y0,muted,1,0.7)
+arrow(x0,y0,600,y0,muted,2)
+arrow(x0,y0,x0,45,muted,2)
+line(94,yTwo,100,yTwo,muted,2)
+line(94,yFour,100,yFour,muted,2)
+line(330,y0,330,y0+6,muted,2)
+line(560,y0,560,y0+6,muted,2)
+dot(xWide,yTwo,6,blue)
+dot(xNarrow,yFour,6,aqua)
+mark(70,49,"F",ink)
+mark(70,yTwo,"2",ink)
+mark(70,yFour,"4",ink)
+mark(330,259,"1",ink)
+mark(560,259,"2",ink)
+mark(607,235,"x",ink)
+meter("四厘米杆功",20*shortRun,1,"μJ",blue)
+meter("八厘米杆功",40*longRun,1,"μJ",aqua)

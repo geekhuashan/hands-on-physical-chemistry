@@ -1,0 +1,46 @@
+条切细，红角为什么会缩小？
+切细温度条
+蓝条取左端的Cₚ/T为高，红角表示多算的面积。凉杯升温一开尔文，热容视为常量。条宽从0.50缩到0.05开尔文，首条两端的高度差也随之缩小。纵轴截去零点附近，放大了高度差。
+===画面===
+const width = 1/(2+18*t)
+const x0 = 100
+const span = 463
+const base = 1.418
+const scale = 25000
+const top = 418/293.15
+const bottom = 418/(293.15+width)
+dash(100,67,563,67,faint,1)
+dash(100,131,563,131,faint,1)
+dash(100,195,563,195,faint,1)
+for(let i=0;i<20;i++){
+const left = i*width
+const right = min(1,left+width)
+if(left<1){
+const x = x0+span*left
+const w = span*(right-left)
+const y = 235-scale*(418/(293.15+left)-base)
+box(x,y,w,235-y,blue,0.20)
+line(x,y,x,235,blue,1,0.55)
+for(let j=0;j<5;j++){
+const u = left+(right-left)*(j+0.5)/5
+const yc = 235-scale*(418/(293.15+u)-base)
+box(x+w*j/5,y,w/5,yc-y,red,0.70)
+}
+}
+}
+for(let i=0;i<40;i++){
+const u = i/40
+const v = (i+1)/40
+line(x0+span*u,235-scale*(418/(293.15+u)-base),x0+span*v,235-scale*(418/(293.15+v)-base),ink,2)
+}
+arrow(92,235,584,235,muted,2)
+arrow(100,235,100,28,muted,2)
+line(95,220,105,212,ink,2)
+line(95,227,105,219,ink,2)
+dash(563,235,563,67,muted,1)
+mark(563,258,"T₂",ink)
+mark(100,258,"T₁",ink)
+mark(595,237,"T",ink)
+mark(50,48,"Cₚ/T",ink)
+meter("条宽",width,2,"K",blue)
+meter("首条高差",1000*(top-bottom),2,"mJ/K²",red)

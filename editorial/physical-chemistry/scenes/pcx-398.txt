@@ -1,0 +1,70 @@
+稀释四倍，为何修正只减半？
+原盐水
+四倍稀释
+杯中离子|看杯中金色正离子渐渐带电，青色负离子氛随之显现，稀释后虚线圈半径加倍。|\kappa_D^2\propto I_b,\quad\kappa_D\propto\sqrt{I_b}
+缓慢充电|沿右图蓝线给中心离子继续充电，金色窄片向右移动，蓝线与横轴之间的三角形累计充电功。|\mu^{\mathrm{ex}}=\int_0^q-\frac{q'\kappa_D}{4\pi\varepsilon}\,\mathrm dq'
+读出修正|看负功读数停稳，三角形给出二分之一，原盐水与稀释液的因子分别为零点九六四和零点九八二。|\gamma_\pm=10^{-0.509\sqrt{I_b/b^\circ}}
+假设二十五摄氏度极稀氯化钠水溶液，原液离子强度为0.00100 mol/kg，虚圈示意屏蔽长度，珠子仅示意电荷偏多。
+盐水中的离子
+充电功的面积
+给中心离子充电
+===画面===
+const u=ease(t,0.04,0.90), ib=k===0?0.001:0.00025, kap=k===0?1:0.5;
+const cloud=k===0?32:64, slope=145*kap, work=-log(10)*0.509*sqrt(ib)*u*u;
+const px=384+210*u, py=70+slope*u;
+box(0,0,640,300,faint);
+box(44,84,232,177,blue,0.08,8);
+line(44,84,276,84,aqua,2,0.65);
+line(40,44,44,253,ink,3,0.85);
+line(280,44,276,253,ink,3,0.85);
+arc(262,253,14,0,pi/2,ink,3,0.85);
+arc(58,253,14,pi/2,pi,ink,3,0.85);
+line(58,267,262,267,ink,3,0.85);
+line(35,44,48,44,ink,3);
+line(272,44,285,44,ink,3);
+for(let i=0;i<5;i++){
+line(260,104+30*i,273,104+30*i,muted,1,0.7);
+}
+for(let i=0;i<24;i++){ arc(160,174,cloud,i*pi/12,i*pi/12+pi/18,muted,1.5,0.8); }
+ring(160,174,cloud*0.65,aqua,1,0.12+0.2*u);
+dot(160,174,cloud,aqua,0.025+0.055*u);
+for(let i=0;i<12;i++){
+const angle=i*2*pi/12+0.12*sin(2*pi*t+i), radial=83+7*sin(i*2.3+4*pi*t);
+const bx=160+radial*cos(angle), by=174+0.82*radial*sin(angle);
+dot(bx,by,4,i<6?blue:aqua,0.55);
+line(bx-2,by,bx+2,by,ink,1,0.7);
+if(i<6){
+line(bx,by-2,bx,by+2,ink,1,0.7);
+}
+}
+for(let i=0;i<6;i++){
+const angle=i*pi/3+0.15*sin(4*pi*t+i), radial=cloud*(0.61+0.11*sin(i*2+3*pi*t));
+const nx=160+radial*cos(angle), ny=174+radial*sin(angle);
+dot(nx,ny,5,aqua,0.08+0.82*u);
+line(nx-2.5,ny,nx+2.5,ny,ink,1.5,0.08+0.82*u);
+}
+dot(160,174,12+5*u,gold,0.35+0.65*u);
+line(153,174,167,174,ink,2);
+line(160,167,160,181,ink,2,0.15+0.85*u);
+arrow(103,111,142,154,gold,2,0.2+0.7*u);
+dash(160,174,160+cloud,174,muted,1,0.6);
+dot(160+cloud,174,3,aqua,0.8);
+for(let i=0;i<4;i++){
+line(384,106+36*i,602,106+36*i,faint,1,0.4);
+}
+arrow(376,70,610,70,muted,2);
+arrow(384,253,384,48,muted,2);
+mark(609,48,"q",ink);
+mark(363,249,"ψ",ink);
+line(384,70,594,70+slope,blue,2,0.3);
+dash(594,70,594,70+slope,muted,1,0.65);
+for(let i=0;i<60;i++){
+const a=u*i/60, b=u*(i+1)/60;
+line(384+210*a,70,384+210*a,70+slope*a,aqua,3,0.2);
+line(384+210*a,70+slope*a,384+210*b,70+slope*b,blue,3);
+}
+box(max(384,px-4),70,max(0.2,min(4,px-384)),max(0.2,slope*u),gold,0.65);
+dash(px,py,384,py,gold,1,0.65);
+dot(px,py,5,gold);
+meter("中心电荷",u,2,"e",gold);
+meter("充电功",work,4,"kBT",aqua);

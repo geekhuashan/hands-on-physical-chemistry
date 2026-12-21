@@ -1,0 +1,28 @@
+取对数后，指数藏在哪？
+移动浓度倍数
+横轴u是A初浓度比的自然对数，纵轴v是初速比的自然对数。金点随浓度比沿蓝线移动，浓度比到2时，u和v约为0.693和1.386，纵段读数除以横段读数得斜率α＝2。
+===画面===
+const q=1.1+0.9*t;
+const u=log(q);
+const v=2*u;
+const ox=110;
+const oy=245;
+const px=ox+580*u;
+const py=oy-140*v;
+line(ox,oy,560,oy,muted,2);
+line(ox,oy,ox,48,muted,2);
+mark(580,245,"u",ink);
+mark(110,28,"v",ink);
+for(let i=0;i<20;i++){
+const u1=log(2)*i/20;
+const u2=log(2)*(i+1)/20;
+line(ox+580*u1,oy-280*u1,ox+580*u2,oy-280*u2,blue,3);
+}
+dash(px,oy,px,py,muted,1);
+dash(ox,py,px,py,muted,1);
+arrow(ox,oy,px,oy,gold,3);
+arrow(px,oy,px,py,aqua,3);
+dot(px,py,6,gold);
+mark(px+24,py-17,"α",blue);
+meter("浓度比对数",u,3,"",gold);
+meter("初速比对数",v,3,"",aqua);

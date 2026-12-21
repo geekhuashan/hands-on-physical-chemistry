@@ -1,0 +1,37 @@
+圆片切薄后为什么更准？
+切细透镜圆片
+透镜沿切片方向拉宽显示。蓝线是切片中点处的半径，平方乘π得面积，再乘片厚得近似体积。片厚从5纳米降至0.50纳米，红框更贴近曲面。两冠相同，左冠的估算值乘二即得透镜体积的估算值。
+===画面===
+const n=2+floor(18*t)
+const dx=10/n
+const volume=(2*pi*100*(100+20/3)+pi*1000/(6*n*n))/10000
+const j=floor(n/2)
+const selected=(j+0.5)*dx
+const sx=160+16*selected
+const sy=2.35*sqrt(220*selected-selected*selected)
+dash(140,150,500,150,muted,1)
+for(let i=0;i<40;i++){
+const x0=10*i/40
+const x1=10*(i+1)/40
+const y0=2.35*sqrt(220*x0-x0*x0)
+const y1=2.35*sqrt(220*x1-x1*x1)
+line(160+16*x0,150-y0,160+16*x1,150-y1,ink,2)
+line(160+16*x0,150+y0,160+16*x1,150+y1,ink,2)
+line(480-16*x0,150-y0,480-16*x1,150-y1,ink,2)
+line(480-16*x0,150+y0,480-16*x1,150+y1,ink,2)
+}
+for(let i=0;i<20;i++){
+if(i<n){
+const x0=160+16*i*dx
+const r=2.35*sqrt(220*(i+0.5)*dx-pow((i+0.5)*dx,2))
+frame(x0,150-r,16*dx,2*r,red,1,0.8)
+}
+}
+box(sx-8*dx,150-sy,16*dx,2*sy,gold,0.36)
+line(sx,150,sx,150-sy,blue,3)
+line(320,42,320,258,muted,1,0.7)
+line(sx-8*dx,257,sx+8*dx,257,gold,2)
+mark(sx,274,"Δx",ink)
+mark(139,174,"x",ink)
+meter("切片厚度",dx,2,"nm",gold)
+meter("切片估算",volume,3,"10⁻²³ m³",blue)

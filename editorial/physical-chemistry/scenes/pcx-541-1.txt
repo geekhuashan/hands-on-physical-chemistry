@@ -1,0 +1,31 @@
+时间窗缩短，斜率会怎样？
+缩短时间窗
+灰色横虚线表示Δt，红色箭头表示浓度变化Δc。时间窗从8分钟缩到0.1分钟时，蓝色割线逐渐贴近金色切线。浓度随时间下降，切线斜率为负，取其相反数就得到正的瞬时消耗速率。
+===画面===
+const dt=lerp(8,0.1,t)
+const c0=0.010
+const dc=c0*(exp(-0.10*dt)-1)
+const x=105+57*dt
+const y=60-35500*dc
+arrow(105,275,105,33,muted,2)
+arrow(105,275,586,275,muted,2)
+mark(75,42,"c",ink)
+mark(608,275,"t",ink)
+dash(105,60,568,60,faint,1)
+dash(x,y,x,275,muted,1)
+for(let i=0;i<56;i++){
+const a=8*i/56
+const b=8*(i+1)/56
+line(105+57*a,60+355*(1-exp(-0.10*a)),105+57*b,60+355*(1-exp(-0.10*b)),ink,3)
+}
+line(105,60,390,237.5,gold,3)
+line(105,60,x,y,blue,3)
+dash(105,39,x,39,muted,2)
+dash(x,39,x,60,muted,1)
+arrow(x,60,x,y,red,2)
+dot(105,60,4,ink)
+dot(x,y,4,blue)
+mark(max(155,(105+x)/2),25,"Δt",muted)
+mark(x+30,max(88,(60+y)/2),"Δc",red)
+meter("时间窗",dt,2,"min",blue)
+meter("割线斜率",dc/dt,6,"mol/L/min",blue)

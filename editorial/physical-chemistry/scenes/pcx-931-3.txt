@@ -1,0 +1,37 @@
+为什么要再算一次力？
+拉长首格步长
+步长到0.50皮秒时，右端加速度从左端的−1变为−0.875纳米每皮秒平方。沿用旧力就会多算下方的红角。把两端连直，蓝色梯形的平均高度就是两端加速度之和除以2，再乘Δt得到速度增量。
+===画面===
+const h = lerp(0.25,0.5,t)
+const a0 = -1
+const a1 = -1+0.5*h*h
+const x0 = 105
+const y0 = 45
+const w = 820*h
+const x1 = x0+w
+const yL = y0-184*a0
+const yR = y0-184*a1
+const yMid = (yL+yR)/2
+arrow(74,y0,578,y0,muted,1.5)
+arrow(x0,250,x0,26,muted,1.5)
+for(let i=0;i<80;i++){
+const f = (i+0.5)/80
+const xx = x0+w*f
+const yy = lerp(yL,yR,f)
+line(xx,y0,xx,yy,blue,w/80+0.25,0.23)
+line(xx,yy,xx,yL,red,w/80+0.25,0.38)
+}
+dash(x0,yL,x1+12,yL,muted,1.5)
+line(x0,y0,x0,yL,blue,2)
+line(x1,y0,x1,yR,gold,2)
+line(x0,yL,x1,yR,blue,3)
+dot(x0+w/2,yMid,4,blue)
+dot(x0,yL,5,blue)
+dot(x1,yR,6,gold)
+mark(81,27,"a",ink)
+mark(598,y0,"τ",ink)
+mark(73,yL,"a₀",blue)
+mark(x1+30,yR-8,"a₁",ink)
+mark(x0+w/2,267,"Δt",ink)
+meter("末端加速度",a1,3,"nm/ps²",gold)
+meter("速度增量",0.5*(a0+a1)*h,5,"nm/ps",blue)

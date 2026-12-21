@@ -1,0 +1,41 @@
+长度比为什么就是电压比？
+增加待测长度
+同一根线的每格压降相同，紫夹固定在标准零点0.50米，金夹表示待测电池的零点。示意中换用电动势逐渐增大的样品，金夹从0.75米移到0.80米，长度比由1.5变为1.6，乘标准值1.000伏就得到待测值。
+===画面===
+const ls=0.50;
+const lx=0.75+0.05*t;
+const Es=1.000;
+const Ex=Es*lx/ls;
+const xs=70+500*ls;
+const xx=70+500*lx;
+line(70,112,570,112,faint,10);
+for(let i=0;i<50;i++){
+const q=70+10*i;
+line(q,112,q+2.5,102,muted,2);
+line(q+2.5,102,q+7.5,122,muted,2);
+line(q+7.5,122,q+10,112,muted,2);
+}
+for(let i=0;i<21;i++){
+const q=70+25*i;
+line(q,133,q,140,muted,1);
+}
+line(70,140,570,140,muted,1);
+dot(70,112,5,ink);
+arrow(xs,60,xs,106,violet,4);
+arrow(xx,60,xx,106,gold,4);
+ring(xs,112,7,violet,3);
+ring(xx,112,7,gold,3);
+mark(xs,35,"Eₛ",violet);
+mark(xx,35,"Eₓ",gold);
+line(70,165,xs,165,violet,3);
+line(70,157,70,173,violet,2);
+line(xs,157,xs,173,violet,2);
+mark((70+xs)/2,190,"lₛ",violet);
+line(70,225,xx,225,aqua,3);
+line(70,217,70,233,aqua,2);
+line(xx,217,xx,233,aqua,2);
+mark((70+xx)/2,253,"lₓ",aqua);
+dash(xs,144,xs,233,violet,1);
+dash(xx,144,xx,233,gold,1);
+meter("待测长度",lx,2,"m",aqua);
+meter("待测电动势",Ex,2,"V",gold);

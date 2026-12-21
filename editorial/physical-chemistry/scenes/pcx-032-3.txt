@@ -1,0 +1,34 @@
+液面降了，表针怎么没动？
+上拉活塞
+示意中总量固定，温度 T 不变。活塞拉高后，青色液层变薄，x 从 25% 升到 75%。每次停稳，液面上方的两支箭头表示蒸发和凝结一样快。液体还有剩，表针就一直指着 p*。
+===画面===
+const x=0.25+0.5*t
+const vm=2+6*x
+const top=245-27*vm
+const surface=245-54*(1-x)
+frame(79,61,232,184,ink,2,1,10)
+box(81,top,228,surface-top,blue,0.08)
+box(81,surface,228,245-surface,aqua,0.28)
+line(81,surface,309,surface,aqua,3)
+box(83,top-5,224,10,gold,1,3)
+line(195,40,195,top-5,ink,4)
+line(171,40,219,40,ink,5)
+for(let i=0;i<14;i++){
+const px=94+(i%7)*33+5*sin(2*pi*t+i)
+const py=top+(surface-top)*(0.2+0.26*floor(i/7)+0.08*cos(2*pi*t+i))
+dot(px,py,2.8,blue,0.85)
+}
+arrow(163,surface+5,163,surface-23,aqua,2.5)
+arrow(227,surface-23,227,surface+5,blue,2.5)
+line(311,184,370,184,ink,2)
+line(370,184,370,204,ink,2)
+line(370,204,470,204,ink,2)
+ring(470,137,67,ink,2)
+arc(470,137,3.5*pi/4,8.5*pi/4,52,muted,2)
+line(470,87,470,96,gold,4)
+arrow(470,137,470,100,gold,3)
+dot(470,137,4,ink)
+mark(470,55,"p*",gold)
+mark(470,164,"p",ink)
+meter("气相份额",100*x,0,"%",blue)
+meter("压强比",100,0,"%",gold)

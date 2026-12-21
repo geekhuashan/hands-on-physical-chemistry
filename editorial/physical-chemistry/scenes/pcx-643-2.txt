@@ -1,0 +1,24 @@
+金色只占一半，怎么还变多？
+增加缓冲总量
+固定酸度使h＝Kₐ，整片面积代表缓冲总浓度，金色半片面积代表能直接递质子的HA浓度。滑动时方片变大，虚线始终把它平分。总浓度增至三倍时，金色面积和HA浓度也都增至三倍。
+===画面===
+const total = lerp(0.020, 0.060, t);
+const fraction = 0.5;
+const side = 116 * sqrt(total / 0.020);
+const left = 320 - side / 2;
+const right = 320 + side / 2;
+const top = 144 - side / 2;
+const bottom = 144 + side / 2;
+const cut = top + side * fraction;
+box(left,top,side,side*fraction,gold,0.78)
+box(left,cut,side,side*(1-fraction),aqua,0.67)
+frame(left,top,side,side,ink,2)
+dash(left,cut,right,cut,ink,2)
+mark(320,(top+cut)/2,"HA",ink)
+mark(320,(cut+bottom)/2,"A−",ink)
+arrow(left-43,bottom-20,left,bottom,muted,2)
+mark(left-68,bottom-20,"Cᵦ",ink)
+arrow(right+38,(top+cut)/2,right-16,(top+cut)/2,gold,2)
+mark(right+70,(top+cut)/2,"cₕₐ",ink)
+meter("缓冲总浓度",total,3,"mol/L",blue)
+meter("弱酸浓度",fraction*total,3,"mol/L",gold)

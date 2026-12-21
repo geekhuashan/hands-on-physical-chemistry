@@ -1,0 +1,32 @@
+同一焦耳过去，熵账能抵平吗？
+拉近两片玻璃
+蓝色暖片向青色冷片送出同一份热量，箭头旁的Q示意1焦耳。假设两片温度随间距线性变化，从302和298开尔文靠向300，暖片扣除Q/Tₕ，冷片添入Q/T꜀，下方净账始终为正，却随两片靠近而缩小。
+===画面===
+const h=1-0.9*t;
+const Th=300+2*h;
+const Tc=300-2*h;
+const xl=260-100*h;
+const xr=380+100*h;
+const loss=1/Th;
+const gain=1/Tc;
+dash(160,65,160,245,faint,2);
+dash(480,65,480,245,faint,2);
+frame(xl-42,85,84,150,blue,3,1,5);
+frame(xr-42,85,84,150,aqua,3,1,5);
+line(xl-30,100,xl-30,220,blue,5,0.3);
+line(xr+30,100,xr+30,220,aqua,5,0.3);
+for(let i=0;i<6;i++){
+const y=105+21*i;
+line(xl-19,y,xl+26,y+9,blue,1,0.3);
+line(xr-26,y+9,xr+19,y,aqua,1,0.3);
+}
+arrow(xl+45,160,xr-45,160,gold,6);
+line(xl-42,245,xr+42,245,muted,1);
+line(xl,239,xl,251,muted,2);
+line(xr,239,xr,251,muted,2);
+mark(xl,55,"Tₕ",blue);
+mark(xr,55,"T꜀",aqua);
+mark(320,130,"Q",gold);
+mark(320,272,"ΔS",ink);
+meter("暖片扣熵",loss,6,"J/K",blue);
+meter("净熵增",gain-loss,7,"J/K",gold);

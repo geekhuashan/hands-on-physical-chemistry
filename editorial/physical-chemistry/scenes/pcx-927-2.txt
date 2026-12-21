@@ -1,0 +1,38 @@
+坡往右下，力为什么向外？
+缩短取样间隔
+金点固定在r等于σ处。青色横边是增加的距离，红色竖边是随之减少的位能。红边对应的变化为负，除以正的距离增量，斜率仍为负。缩短横边，割线贴近切线，F取斜率的反号，两支力箭头朝外。
+===画面===
+const h=lerp(0.077,0.009,t)
+const q=pow(1/(1+h),6)
+const v=4*(q*q-q)
+const x=112
+const y=104
+const z=x+840*h
+const w=y-84*v
+const slope=4.14*v/(0.350*h)
+const force=24*4.14/0.350
+arrow(79,201,79,40,muted,2)
+arrow(79,201,563,201,muted,2)
+dash(79,y,550,y,muted,1)
+mark(52,46,"u",ink)
+mark(585,198,"r",ink)
+for(let i=0;i<64;i++){
+const a=0.975+0.54*i/64
+const b=a+0.54/64
+const p=pow(1/a,6)
+const j=pow(1/b,6)
+line(x+840*(a-1),y-336*(p*p-p),x+840*(b-1),y-336*(j*j-j),blue,2)
+}
+line(x-14,y-33.6,x+32,y+76.8,muted,1.5)
+line(x,y,z,y,aqua,3)
+line(z,y,z,w,red,3)
+line(x,y,z,w,gold,2)
+dot(z,w,4,red)
+dot(x,y,5,gold)
+oval(370,248,23,17,blue,0.25)
+oval(438,248,23,17,aqua,0.25)
+arrow(341,248,292,248,red,3)
+arrow(467,248,516,248,red,3)
+mark(552,248,"F",red)
+meter("割线斜率",slope,0,"pN",blue)
+meter("向外的力",force,0,"pN",red)

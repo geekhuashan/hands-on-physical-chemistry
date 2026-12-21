@@ -1,0 +1,36 @@
+平方差怎么变成温度和乘差？
+拉长外方边
+示意图按绝对温度画边长。大方形T₂²扣掉灰色小方形T₁²，剩下蓝青两条。它们都厚ΔT，长度分别是T₁和T₂，接起来就是温度和乘温度差。温差从30 K到60 K，两条也一起变厚。
+===画面===
+const T1=293.15
+const dT=lerp(30,60,t)
+const T2=T1+dT
+const s1=0.59*T1
+const s2=0.59*T2
+const w=s2-s1
+const x=208
+const y=25
+const split=x+s1
+const edge=x+s2
+const seam=y+s1
+const base=y+s2
+box(x,y,s1,s1,faint,0.75)
+box(split,y,w,s1,blue,0.43)
+box(x,seam,s2,w,aqua,0.47)
+frame(x,y,s2,s2,ink,2)
+line(split,y,split,seam,blue,2)
+line(x,seam,edge,seam,ink,2)
+dash(split,base,split,base+13,muted,1)
+dash(edge,base,edge,base+13,muted,1)
+line(split,base+13,edge,base+13,gold,2)
+line(x-15,y,x-15,seam,blue,2)
+line(x-20,y,x-10,y,blue,2)
+line(x-20,seam,x-10,seam,blue,2)
+line(x,base+38,edge,base+38,aqua,2)
+line(x,base+33,x,base+43,aqua,2)
+line(edge,base+33,edge,base+43,aqua,2)
+mark(x-45,(y+seam)/2,"T₁",ink)
+mark(x+s2/2,base+22,"T₂",ink)
+mark(edge+36,base+13,"ΔT",ink)
+meter("温差",dT,1,"K",gold)
+meter("平方差",(T1+T2)*dT,0,"K²",blue)

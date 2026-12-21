@@ -1,0 +1,80 @@
+勺柄多压半毫米会多存多少能量？
+压下0.5毫米
+压下1毫米
+勺柄下弯|勺颈固定后缓缓压低柄端，从虚线量到金色端点的竖直距离就是位移。|x=y_{\rm tip}-y_0
+原子复位|放大窗里，上排原子间距拉长，下排压短，两排箭头都指向各自的平衡间距。|F\simeq-k(R-R_0)
+面积储能|沿蓝色斜线读出维持位移所需的力，金点下方累积的三角面积就是储存的弹性能。|U=\frac12 x(Kx)
+假设勺柄在小形变下的刚度为每米一千牛顿，压下半毫米储能一百二十五微焦，左图弯曲和原子间距变化均放大示意。
+固定的钢勺
+力与位移
+缓缓压低勺柄
+===画面===
+const p=ease(t,0,0.94), d=(k===0?0.5:1)*p, bend=55*d, force=d, energy=500*d*d;
+const tipX=266, baseY=95, tipY=baseY+bend, zoom=ease(t,0.14,0.38);
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1,0.6);
+box(348,19,272,262,blue,0.045,16);
+for(let i=0;i<5;i++){
+const gx=391+49*i, gy=246-47*i;
+line(gx,58,gx,246,faint,1,0.52);
+line(391,gy,587,gy,faint,1,0.52);
+}
+arrow(391,246,609,246,muted,1.5);
+arrow(391,246,391,37,muted,1.5);
+mark(607,267,"x",ink);
+mark(367,49,"F",ink);
+const px=391+196*d, py=246-188*force;
+for(let i=0;i<40;i++){
+const g=(i+0.5)/40;
+line(391+(px-391)*g,246,391+(px-391)*g,246+(py-246)*g,gold,2.5,0.35);
+}
+line(391,246,587,58,blue,2.5,0.7);
+line(391,246,px,py,gold,3);
+dash(px,py,px,246,gold,1.4,0.85);
+dash(391,py,px,py,gold,1.4,0.85);
+ring(391,246,4,ink,1.4,0.7);
+dot(px,py,5,gold);
+dot(px,py,2,ink);
+dash(112,baseY,284,baseY,muted,1.5,0.65);
+ring(tipX,baseY,5,muted,1.4,0.85);
+oval(59,95,32,21,muted);
+oval(59,93,29,17,blue,0.7);
+oval(58,91,23,12,ink,0.16);
+arc(55,95,15,2.95,4.9,ink,1.7,0.65);
+box(79,90,29,10,muted,1,4);
+for(let i=0;i<36;i++){
+const a=i/36, b=(i+1)/36, x1=105+161*a, x2=105+161*b, y1=baseY+bend*a*a*(3-a)/2, y2=baseY+bend*b*b*(3-b)/2;
+line(x1,y1,x2,y2,muted,12);
+line(x1,y1-3,x2,y2-3,ink,2,0.8);
+line(x1,y1+3,x2,y2+3,aqua,1.6,0.8);
+}
+box(94,57,19,31,faint,1,3);
+box(94,102,19,35,faint,1,3);
+line(94,87,113,87,ink,2,0.7);
+line(94,103,113,103,ink,2,0.7);
+box(254,tipY-53,24,31,muted,0.8,10);
+arrow(tipX,tipY-22,tipX,tipY-8,gold,2.5);
+arrow(tipX,tipY+15+18*d,tipX,tipY+9,aqua,2.5,d);
+dot(tipX,tipY,4,gold);
+const sampleY=baseY+bend*0.3125;
+ring(185.5,sampleY,10,aqua,1.5,0.4+0.6*zoom);
+dash(185.5,sampleY+11,154,186,aqua,1,0.3+0.5*zoom);
+box(39,186,228,89,blue,0.1,12);
+frame(39,186,228,89,muted,1,0.65,12);
+dash(53,230,253,230,muted,1,0.55);
+const strain=-3.2*d;
+line(153-3*(23-strain),208,153+3*(23-strain),208,violet,2,0.6);
+line(153-3*(23+strain),253,153+3*(23+strain),253,aqua,2,0.6);
+for(let i=0;i<7;i++){
+const j=i-3, ex=153+j*23, xu=153+j*(23-strain), xl=153+j*(23+strain);
+ring(ex,208,5,muted,1,0.55);
+ring(ex,253,5,muted,1,0.55);
+dot(xu,208,3.5,violet);
+dot(xl,253,3.5,aqua);
+}
+arrow(96,220,96+21*d,220,violet,2,p);
+arrow(210,220,210-21*d,220,violet,2,p);
+arrow(78,266,78-21*d,266,aqua,2,p);
+arrow(228,266,228+21*d,266,aqua,2,p);
+meter("柄端位移",d,3,"mm",blue);
+meter("弹性能",energy,1,"μJ",gold);

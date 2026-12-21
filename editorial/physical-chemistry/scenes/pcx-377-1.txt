@@ -1,0 +1,29 @@
+为什么两个浓度能写成平方？
+改变成对浓度
+蓝边和紫边分别表示两种离子浓度除以标准浓度，两边总等长。边长减半，代表离子活度积Q𝑤的面积就变为四分之一。在稀溶液近似下，二十五摄氏度时，滑块最右端对应平衡，Q𝑤等于K𝑤。
+===画面===
+const c=0.5+0.5*t
+const side=180*c
+const left=230
+const bottom=231
+const top=bottom-side
+const right=left+side
+frame(left,51,180,180,faint,1.5)
+dash(left,141,410,141,faint,1)
+dash(320,51,320,231,faint,1)
+box(left,top,side,side,aqua,0.22)
+for(let i=1;i<6;i++){
+const offset=side*i/6
+line(left+offset,top,left+offset,bottom,aqua,1,0.55)
+line(left,top+offset,right,top+offset,aqua,1,0.55)
+}
+line(left,top,right,top,aqua,2)
+line(right,top,right,bottom,aqua,2)
+line(left,bottom,right,bottom,blue,4)
+line(left,top,left,bottom,violet,4)
+dot(right,top,5,gold)
+mark(left+side/2,258,"cH",blue)
+mark(195,top+side/2,"cOH",violet)
+mark(right+33,top+side/2,"Q𝑤",ink)
+meter("各离子浓度",c,2,"10⁻⁷ mol/L",blue)
+meter("离子活度积",c*c,2,"10⁻¹⁴",aqua)

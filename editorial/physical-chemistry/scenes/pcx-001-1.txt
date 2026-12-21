@@ -1,0 +1,29 @@
+两个读数的乘积怎么看？
+改变气体体积
+蓝框的宽代表V，高代表p，框内面积就代表pV。体积从20增到40毫升时，压强从100降到50千帕，框变宽也变矮，面积始终对应2.0焦耳。这里固定了T和N，金色角点便沿着乘积不变的位置移动。
+===画面===
+const V=20+20*t
+const p=2000/V
+const w=10*V
+const h=1.6*p
+const x=100+w
+const y=240-h
+box(100,y,w,h,blue,0.14)
+frame(100,y,w,h,blue,2)
+line(100,240,555,240,muted,2)
+line(100,240,100,40,muted,2)
+dash(x,y,x,240,gold,1.5)
+dash(100,y,x,y,gold,1.5)
+for(let i=0;i<40;i++){
+const a=20+i*0.5
+const b=a+0.5
+line(100+10*a,240-3200/a,100+10*b,240-3200/b,blue,2)
+}
+dot(x,y,6,gold)
+mark(575,240,"V",ink)
+mark(100,25,"p",ink)
+mark(100+w/2,y+h/2,"pV",blue)
+mark(x,265,"V",gold)
+mark(72,y,"p",gold)
+meter("体积",V,1,"mL",blue)
+meter("绝对压强",p,1,"kPa",gold)

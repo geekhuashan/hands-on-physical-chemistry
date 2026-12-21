@@ -1,0 +1,28 @@
+为什么移一份就跨两档？
+增加正档概率
+下方纸带把整份概率分成青绿的1−p和蓝色的p。把四分之一从负档拨给正档，这一份就从−ℏ/2跨到ℏ/2，走了整整一个ℏ，所以金色均值线从零右移ℏ/4。
+===画面===
+const p=0.5+0.5*t
+const x0=92
+const span=456
+const x1=x0+span
+const mid=x0+span/2
+const mean=x0+span*p
+const split=x0+span*(1-p)
+arrow(x0,86,x1,86,muted,2)
+mark(mid,59,"ℏ",ink)
+line(x0,143,x1,143,muted,2)
+dash(mid,106,mid,188,muted,1)
+line(x0,131,x0,155,ink,2)
+line(x1,131,x1,155,ink,2)
+line(mean,120,mean,171,gold,4)
+mark(x0,180,"−½",ink)
+mark(x1,180,"+½",ink)
+mark(mid,180,"0",muted)
+box(x0,215,split-x0,33,aqua,0.75)
+box(split,215,x1-split,33,blue,0.75)
+frame(x0,215,span,33,muted,1)
+mark(64,231,"1−p",ink)
+mark(575,231,"p",ink)
+meter("正档概率",100*p,1,"%",blue)
+meter("均值",p-0.5,3,"ℏ",gold)

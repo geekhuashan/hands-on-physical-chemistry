@@ -1,0 +1,31 @@
+自由能往下走，熵为何为正？
+拉近割线两点
+金线连着两个温度点，温差从2 K缩到0.25 K，它就更贴近蓝色虚线。示意中，沿灰虚线向右走，红箭头所示的ΔG向下，割线斜率为负。式子里的负号把切线的负斜率变成正的S。
+===画面===
+const d=lerp(2,0.25,t)
+const s0=0.08+8*log(298/300)
+const x=100+215*d
+const g=-s0*d-8*((298+d)*log((298+d)/298)-d)
+const y=65-1350*g
+arrow(67,252,594,252,muted,2)
+arrow(67,252,67,33,muted,2)
+mark(608,252,"T",muted)
+mark(67,21,"G",muted)
+dash(100,65,530,65+1350*s0*2,blue,2)
+for(let i=0;i<40;i++){
+const a=i/20
+const b=(i+1)/20
+const ga=-s0*a-8*((298+a)*log((298+a)/298)-a)
+const gb=-s0*b-8*((298+b)*log((298+b)/298)-b)
+line(100+215*a,65-1350*ga,100+215*b,65-1350*gb,ink,3)
+}
+dash(100,65,x,65,muted,2)
+dash(x,y,x,252,faint,2)
+line(100,65,x,y,gold,3)
+arrow(x+13,65,x+13,y,red,2)
+dot(100,65,5,blue)
+dot(x,y,5,gold)
+mark(x+42,(65+y)/2,"ΔG",red)
+mark((100+x)/2,43,"ΔT",muted)
+meter("两点温差",d,2,"K",gold)
+meter("割线反号",-g/d,3,"J/K",blue)

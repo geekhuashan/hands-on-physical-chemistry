@@ -1,0 +1,30 @@
+同温时，轻粒子的峰有多快？
+调轻粒子质量
+300 K下，金框面积固定为2kᴮT，高度代表m，宽度代表vₚ²。氮分子的质量给出约422米每秒。向氦的质量滑动时，中间是示意质量，框越矮就越宽，开方后的蓝箭伸到约1117米每秒。
+===画面===
+const kb=1.38*pow(10,-23)
+const thermal=2*kb*300
+const nitrogen=4.65*pow(10,-26)
+const helium=6.64*pow(10,-27)
+const mass=nitrogen*pow(helium/nitrogen,t)
+const square=thermal/mass
+const vp=sqrt(square)
+const x=104
+const y=198
+const w=430*square/(thermal/helium)
+const h=145*mass/nitrogen
+const arrowEnd=x+430*vp/sqrt(thermal/helium)
+line(x-11,y,x+450,y,muted,1)
+box(x,y-h,w,h,gold,0.24)
+frame(x,y-h,w,h,gold,2)
+line(x-12,y-h,x-12,y,ink,1)
+line(x-18,y-h,x-6,y-h,ink,1)
+line(x-18,y,x-6,y,ink,1)
+mark(x-34,y-h/2,"m",ink)
+dash(x+w,y,x+w,219,muted,1)
+mark(x+w/2,220,"vₚ²",ink)
+line(x,253,x+430,253,faint,1)
+arrow(x,253,arrowEnd,253,blue,3)
+mark((x+arrowEnd)/2,276,"vₚ",blue)
+meter("粒子质量",mass/pow(10,-26),3,"×10⁻²⁶ kg",gold)
+meter("峰值速率",vp,0,"m/s",blue)

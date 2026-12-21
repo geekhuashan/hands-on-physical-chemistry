@@ -1,0 +1,38 @@
+减掉的ΔE是哪一片？
+拉宽温度小步
+横轴是温度，纵轴是电动势斜率。红片累加升温途中的斜率，面积等于ΔE。把扣除红片后剩下的青绿面积除以温度步长，再乘nF，就是焓变差商。步长趋近零时，尖角对差商的贡献也趋近零。
+===画面===
+const h=10+10*t
+const ax=68
+const ay=238
+const oldWidth=1.62*290
+const oldHeight=1.48*80
+const dx=1.62*h
+const dy=1.48*2*h
+const edge=ax+oldWidth
+const top=ay-oldHeight-dy
+box(ax,ay-oldHeight,oldWidth,oldHeight,blue,0.17)
+box(ax,top,oldWidth,dy,aqua,0.42)
+for(let i=0;i<80;i++){
+const left=edge+i*dx/80
+const high=oldHeight+dy*(i+0.5)/80
+const split=ay-high
+box(left,top,dx/80,split-top,aqua,0.42)
+box(left,split,dx/80,high,red,0.48)
+}
+frame(ax,top,oldWidth+dx,oldHeight+dy,ink,2)
+dash(ax,ay-oldHeight,edge,ay-oldHeight,blue,1)
+dash(edge,top,edge,ay,muted,1)
+line(edge,ay-oldHeight,edge+dx,top,red,2)
+arrow(ax,ay,581,ay,muted,2)
+arrow(ax,ay,ax,38,muted,2)
+line(ax,252,edge,252,muted,1)
+line(ax,247,ax,257,muted,1)
+line(edge,247,edge,257,muted,1)
+mark((ax+edge)/2,269,"T₀",ink)
+mark(40,43,"Eₜ",muted)
+mark(600,238,"T",muted)
+mark(598,176,"ΔE",red)
+mark(302,top-23,"ΔEₜ",aqua)
+meter("温度步长",h,1,"K",blue)
+meter("焓变差商",2*96485*0.000001*(580+h),1,"J/(mol·K)",aqua)

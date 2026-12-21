@@ -1,0 +1,35 @@
+探头往外挪，哪段压降变大？
+移远参比探头
+蓝色箭头表示穿过电解液的工作电流，探头尖端只取样。红色括线圈出算进读数的那段液路。假设电流 I 固定在 10 毫安，探头外移使 Rᵤ 从 10 欧变到 20 欧，IRᵤ 就从 100 毫伏增到 200 毫伏。
+===画面===
+const r = 10 + 10*t
+const current = 0.010
+const px = 296 + 164*t
+box(58,102,524,127,aqua,0.12,10)
+line(58,102,582,102,aqua,2)
+line(58,102,58,229,muted,2)
+line(58,229,582,229,muted,2)
+line(582,102,582,229,muted,2)
+line(160,53,160,125,ink,6)
+oval(160,159,40,49,muted,0.8)
+oval(160,159,27,36,aqua,0.17)
+arc(160,159,34,0,2*pi,ink,8)
+box(525,74,15,132,muted,0.85,3)
+for(let i=0;i<3;i++){
+const y = 135 + 25*i
+arrow(207,y,517,y,blue,2,0.66)
+}
+line(px,69,px,117,ink,14)
+line(px,117,px,135,gold,5)
+dot(px,135,4,gold)
+dash(200,174,200,252,muted,1)
+dash(px,142,px,252,muted,1)
+line(200,248,px,248,red,3)
+line(200,242,200,254,red,2)
+line(px,242,px,254,red,2)
+mark(112,75,"φw",ink)
+mark(px,46,"参比",ink)
+mark(502,60,"I",blue)
+mark((200+px)/2,272,"IRᵤ",red)
+meter("液路电阻",r,1,"Ω",blue)
+meter("液路压降",current*r*1000,0,"mV",red)

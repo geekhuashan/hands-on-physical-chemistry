@@ -1,0 +1,37 @@
+弯曲为何要乘两份？
+升高气温
+两轴表示两个弯曲方向的独立级数，金圈标出总级数为一的两个状态。方块面积表示两方向权重的乘积。图中只画低阶，所有级数的权重和才是一份振动因子的平方。升温时，漏乘的因子随之增大。
+===画面===
+const T=300+300*t
+const r=exp(-960/T)
+const qv=1/(1-r)
+const x=228
+const y=230
+const d=62
+arrow(x,y,x+222,y,muted,1.5)
+arrow(x,y,x,y-205,muted,1.5)
+mark(x+250,y,"nₓ",ink)
+mark(x-30,y-201,"nᵧ",ink)
+for(let i=0;i<4;i++){
+const gx=x+i*d
+const gy=y-i*d
+if(i>0){
+dash(gx,y,gx,y-195,faint,1)
+dash(x,gy,x+207,gy,faint,1)
+}
+}
+for(let i=0;i<16;i++){
+const j=floor(i/4)
+const n=i-j*4
+const gx=x+n*d
+const gy=y-j*d
+const w=36*sqrt(pow(r,n+j))
+ring(gx,gy,2,muted,1,0.38)
+box(gx-w/2,gy-w/2,w,w,j==0?blue:aqua,0.95,0)
+if(n+j==1){
+ring(gx,gy,17,gold,1.8)
+}
+}
+mark(x-29,y+27,"0",ink)
+meter("气温",T,0,"K",blue)
+meter("漏乘因子",qv,4,"",aqua)

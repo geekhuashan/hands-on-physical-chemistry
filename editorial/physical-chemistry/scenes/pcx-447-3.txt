@@ -1,0 +1,32 @@
+截得再短，斜率也一样吗？
+缩短截取段
+蓝线以pH为横轴，以φ为纵轴。青绿横段是pH步长，红色箭头标出φ的下降。25摄氏度时，步长一格降约0.177伏，缩到半格就降约0.089伏。两段按同一比例缩短，相除后每格的落差仍相同。
+===画面===
+const temp=298.15
+const slope=-3*8.314*temp*log(10)/96485
+const step=1-0.88*t
+const drop=slope*step
+const x0=119
+const y0=78
+const width=410
+const scale=770
+const x=x0+width*step
+const y=y0-scale*drop
+const end=y0-scale*slope
+arrow(77,248,590,248,muted,2)
+arrow(77,248,77,33,muted,2)
+dash(77,y0,567,y0,faint,2)
+dash(x,y,x,248,muted,1,0.6)
+dash(77,y,x,y,muted,1,0.6)
+line(x0,y0,529,end,blue,4)
+line(x0,y0,x,y,gold,3)
+line(x0,y0,x,y0,aqua,4)
+arrow(x,y0,x,y,red,3)
+dot(x0,y0,5,blue)
+dot(x,y,5,gold)
+mark(51,40,"φ",muted)
+mark(592,273,"pH",muted)
+mark(119,273,"3",muted)
+mark(529,273,"4",muted)
+meter("横向步长",step,2,"pH",aqua)
+meter("电势变化",drop,3,"V",red)

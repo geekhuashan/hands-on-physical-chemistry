@@ -1,0 +1,81 @@
+盐水裹住灰银丝，电势往哪走？
+活度到0.010
+活度到0.002
+银丝入水|沿着红线找到裹着灰层的银丝，拖动滑条看盐水里的蓝点随氯离子活度增多。|Q=a_{\mathrm{Cl^-}}
+界面交换|灰层旁的双向箭头表示氯离子可进可出，活度上升使还原放出氯离子的能量代价升高。|\Delta\mu=RT\ln(a_2/a_1)
+电势下移|右图金点从白点出发，随活度升高向右下移动，把竖向落差读成带负号的电势差。|\Delta\varphi=-\Delta\mu/F
+假设两种固体共存且同为二十五摄氏度，经液接电势校正，活度从无量纲的0.001升到0.010时，平衡电势降低约59.2毫伏。
+盐水中的银丝
+活度与电势差
+调高氯离子活度
+===画面===
+const u=ease(t,0,0.94), aStart=0.001, aEnd=k===0?0.010:0.002, activity=lerp(aStart,aEnd,u);
+const thermal=1000*8.314*298.15/96485, voltage=-thermal*log(activity/aStart);
+const xStart=396, yStart=62, xScale=211/0.009, yScale=2.82, pointX=xStart+(activity-aStart)*xScale, pointY=yStart-voltage*yScale;
+box(20,19,274,262,faint,0.12,16);
+box(348,19,272,262,faint,0.12,16);
+box(52,140,214,109,blue,0.12,12);
+box(52,146,214,99,aqua,0.06,8);
+line(53,141,265,141,aqua,2,0.7);
+line(54,134,264,134,faint,1,0.45);
+line(48,119,52,242,muted,2,0.85);
+arc(63,241,11,pi/2,pi,muted,2,0.85);
+line(63,252,255,252,muted,2,0.85);
+arc(255,241,11,0,pi/2,muted,2,0.85);
+line(266,242,270,119,muted,2,0.85);
+line(43,119,57,119,muted,2,0.85);
+line(261,119,275,119,muted,2,0.85);
+for(let i=0;i<5;i++){
+line(253-5*(i%2),155+17*i,263,155+17*i,muted,1,0.62);
+}
+for(let i=0;i<48;i++){
+const px=66+23*((i*5)%8)+3*sin(8*t+i), py=154+16*floor(i/8)+2*cos(7*t+i);
+dot(px,py,2.6,blue,0.82*clip(4.8*activity/aStart-i));
+}
+frame(122,32,74,43,muted,2,8);
+box(128,38,62,30,blue,0.14,5);
+arc(159,64,16,3.63,5.79,muted,1,0.85);
+const needle=4.71+voltage/88;
+line(159,64,159+14*cos(needle),64+14*sin(needle),gold,2);
+dot(159,64,2.4,gold);
+line(137,75,137,89,red,2);
+line(105,89,137,89,red,2);
+line(105,89,105,111,red,2);
+line(181,75,181,89,violet,2);
+line(181,89,224,89,violet,2);
+line(224,89,224,107,violet,2);
+box(93,119,24,110,muted,1,10);
+box(100,106,10,113,ink,1,5);
+box(101,113,2,97,blue,0.36,1);
+frame(93,119,24,110,ink,1,10);
+box(214,104,20,113,violet,0.34,8);
+box(218,139,12,74,violet,0.25,5);
+frame(214,104,20,113,violet,2,8);
+line(219,210,229,210,ink,2,0.7);
+arrow(121,174,154,174,aqua,1.6,0.8);
+arrow(154,199,121,199,aqua,1.6,0.8);
+const phase=0.5+0.45*sin(9*t);
+dot(lerp(123,151,phase),168,3,aqua);
+dot(lerp(151,123,phase),205,3,aqua);
+for(let i=0;i<5;i++){
+line(379,62+44*i,608,62+44*i,faint,1,0.42);
+}
+line(379,244,608,244,muted,1.5);
+line(379,244,379,49,muted,1.5);
+mark(367,39,"Δφ",muted);
+mark(606,263,"a",muted);
+for(let i=0;i<56;i++){
+const da=(aEnd-aStart)/56, aLeft=aStart+i*da, aRight=aLeft+da;
+line(xStart+(aLeft-aStart)*xScale,yStart+thermal*yScale*log(aLeft/aStart),xStart+(aRight-aStart)*xScale,yStart+thermal*yScale*log(aRight/aStart),blue,2,0.38);
+const aSeen=min(aRight,activity);
+if(aSeen>aLeft){
+line(xStart+(aLeft-aStart)*xScale,yStart+thermal*yScale*log(aLeft/aStart),xStart+(aSeen-aStart)*xScale,yStart+thermal*yScale*log(aSeen/aStart),aqua,3);
+}
+}
+dash(379,pointY,pointX,pointY,gold,1,0.55);
+dash(pointX,pointY,pointX,244,gold,1,0.55);
+dot(xStart,yStart,3,ink);
+ring(pointX,pointY,7,gold,1,0.75);
+dot(pointX,pointY,4,gold);
+meter("氯活度",activity,5,"",blue);
+meter("电势差",voltage,1,"mV",gold);

@@ -1,0 +1,82 @@
+多两毫摩尔硼会先熔清吗？
+B占三分之一
+B占40%
+看配比|两份薄料都含三十毫摩尔原子，蓝色晶体每三个原子里有一个是乙组分。|x_B^C=\frac{1}{2+1}
+追晶边|晶体边缘每退掉一组就交出两个甲原子和一个乙原子，右图实线标出固液平衡。|\mu_C^s=2\mu_A^L+\mu_B^L
+找熔清|左窗蓝色晶体退尽时看右边金点，偏配比在峰肩熔清，正配比要等到峰顶。|N_s=30\frac{x_B^L-x_B}{x_B^L-x_B^C}\;(x_B>x_B^C)
+恒压近似平衡，液相线用抛物线示意，温度按共晶至峰顶归一化，富乙样从共晶刚熔完的十八毫摩尔晶体原子起步。
+观察炉剖面
+液相线
+缓慢加热
+===画面===
+const c=1/3, bulk=k===0?c:.4, span=.5-c;
+const heat=clip(t/.78), melt=ease(t,.78,.96);
+const xStart=k===0?c:.5, xLiquid=k===0?c:max(bulk,c+span*sqrt(1-heat));
+const solid=k===0?30*(1-melt):30*(xLiquid-bulk)/(xLiquid-c);
+const widthSolid=190*solid/30, edge=62+widthSolid, initialEdge=k===0?252:176;
+const gx=380, gy=239, gw=213, gh=173, xmin=.15, xrange=.39;
+const px=gx+gw*(xLiquid-xmin)/xrange, py=gy-gh*heat;
+const pc=gx+gw*(c-xmin)/xrange, pb=gx+gw*(bulk-xmin)/xrange;
+const pStart=gx+gw*(xStart-xmin)/xrange;
+const finishHeat=1-pow((bulk-c)/span,2), finishY=gy-gh*finishHeat;
+box(24,28,266,244,faint,.36,24);
+frame(24,28,266,244,muted,2,.8,24);
+box(39,47,236,190,faint,.72,16);
+frame(39,47,236,190,muted,1,.6,16);
+for(let i=0;i<5;i++){
+const hx=58+i*40;
+arc(hx+16,211,16,0,pi,gold,2,.2+.65*heat);
+}
+line(57,211,258,211,gold,2,.24+.56*heat);
+box(54,132,206,64,muted,.28,9);
+line(54,132,54,182,ink,2,.75);
+arc(68,182,14,pi/2,pi,ink,2,.75);
+line(68,196,246,196,ink,2,.75);
+arc(246,182,14,0,pi/2,ink,2,.75);
+line(260,182,260,132,ink,2,.75);
+box(62,147,190,40,aqua,.7,4);
+line(64,147,250,147,aqua,2);
+dash(initialEdge,111,initialEdge,190,ink,1,.44);
+if(widthSolid>0){
+box(62,147,widthSolid,40,blue,.99,2);
+line(62,147,edge,147,ink,1,.75);
+line(edge,148,edge,185,ink,1,.8);
+}
+for(let i=0;i<30;i++){
+const col=i-10*floor(i/10), row=floor(i/10), ax=71+19*col, ay=155+12*row;
+if(ax+3<edge){
+dot(ax,ay,2.6,(col+row)-3*floor((col+row)/3)===0?violet:ink,.89);
+}
+}
+if(initialEdge-edge>20&&widthSolid>0){
+arrow(initialEdge-3,119,edge+4,119,blue,2,.9);
+}
+for(let i=0;i<5;i++){
+const level=gy-i*gh/4;
+line(gx,level,593,level,faint,1,.56);
+}
+arrow(380,248,380,53,muted,2);
+arrow(373,239,605,239,muted,2);
+dash(pc,66,pc,239,muted,1,.54);
+dash(pb,finishY,pb,239,gold,1,.55);
+for(let i=0;i<64;i++){
+const a=c-span+2*span*i/64, b=c-span+2*span*(i+1)/64, mid=(a+b)/2;
+const x1=gx+gw*(a-xmin)/xrange, x2=gx+gw*(b-xmin)/xrange;
+const y1=gy-gh*(1-pow((a-c)/span,2)), y2=gy-gh*(1-pow((b-c)/span,2));
+line(x1,y1,x2,y2,k===1&&mid>=bulk&&mid>=xLiquid?aqua:blue,3,.95);
+}
+dash(gx,py,px,py,gold,1,.65);
+dash(px,py,px,239,gold,1,.42);
+if(k===0&&py<gy){
+line(pc,gy,pc,py,aqua,2,.72);
+}
+if(k===1&&py<finishY){
+line(pb,finishY,pb,py,aqua,2,.72);
+}
+ring(pStart,gy,5,ink,1,.74);
+ring(pb,finishY,6,ink,1,.88);
+dot(px,py,4,gold);
+mark(379,39,"T",ink);
+mark(608,258,"x",ink);
+meter("晶体原子",solid,1,"mmol",blue);
+meter("相对温度",100*heat,1,"%",gold);

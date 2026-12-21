@@ -1,0 +1,33 @@
+一万格的平均怎样摊出来？
+增加格子总数
+每个小块代表总格数N的百分之一，青色占九成，紫色占一成，表示两种颜色的期望份额。总格数从一千增到一万，两色的期望总信息各增至原来的十倍。合计后除以总格数，平均仍约为每格0.469比特。
+===画面===
+const n=round(1000+9000*t);
+const scale=sqrt(n/10000);
+const w=500*scale;
+const h=190*scale;
+const x=320-w/2;
+const y=150-h/2;
+const iw=-log(0.9)/log(2);
+const ib=-log(0.1)/log(2);
+const total=n*(0.9*iw+0.1*ib);
+for(let i=0;i<100;i++){
+const row=floor(i/10);
+const col=i-10*row;
+const xx=x+col*w/10;
+const yy=y+row*h/10;
+if(col<9){
+box(xx+scale,yy+scale,w/10-2*scale,h/10-2*scale,aqua,0.3);
+}else{
+box(xx+scale,yy+scale,w/10-2*scale,h/10-2*scale,violet,0.65);
+}
+}
+frame(x,y,w,h,ink,2);
+line(x+0.9*w,y,x+0.9*w,y+h,violet,2);
+arrow(x,y+h+12,x+0.9*w,y+h+12,aqua,2);
+arrow(x+0.9*w,y+h+12,x+w,y+h+12,violet,2);
+mark(x+0.45*w,y+h+31,"0.9",aqua);
+mark(x+0.95*w,y+h+31,"0.1",violet);
+mark(320,y-20,"N",ink);
+meter("总格数",n,0,"格",aqua);
+meter("总信息",total,1,"比特",violet);

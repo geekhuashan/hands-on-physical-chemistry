@@ -1,0 +1,31 @@
+氧气量怎么换成电量？
+增加氧气产量
+左侧四个紫点表示每生成一个O₂要交出四个电子。右侧蓝圆面积正比于氧气量。氧气量从1.50增至2.25毫摩尔，乘4再乘F，折合电量从579增至868.5库仑。下方金点显示它占总电量q的比例。
+===画面===
+const n=lerp(0.00150,0.00225,t);
+const charge=4*96500*n;
+const radius=58*sqrt(n/0.00150);
+dash(175,150,425,150,faint,2);
+frame(50,62,128,176,muted,2,14);
+line(68,80,68,220,violet,5);
+for(let i=0;i<4;i++){
+const y=92+38*i;
+dot(112,y,7,violet);
+line(128,y,205,150,violet,2,0.65);
+}
+ring(253,150,35,blue,3);
+mark(253,150,"O₂",ink);
+arrow(296,150,374,150,blue,3);
+ring(476,150,82,faint,2);
+oval(476,150,radius,radius,blue,0.22);
+ring(476,150,radius,blue,3);
+mark(476,40,"nₐ",ink);
+mark(112,40,"e⁻",violet);
+mark(253,211,"zₐ",violet);
+mark(573,250,"q",muted);
+line(404,250,548,250,muted,2);
+line(404,245,404,255,muted,2);
+line(548,245,548,255,muted,2);
+dot(404+144*charge/965,250,5,gold);
+meter("氧气量",n*1000,2,"mmol",blue)
+meter("折合电量",charge,1,"C",gold)

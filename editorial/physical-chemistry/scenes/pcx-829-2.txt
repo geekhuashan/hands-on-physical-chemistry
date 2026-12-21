@@ -1,0 +1,33 @@
+竖直那截为什么没算进去？
+改变两轴投影
+沿灰色 H 轴从原点往右量，青色一截走了 cosθ。紫色一截的两端落在灰轴的同一点，沿 H 的位移为零。转到六十度，青色刻度停在单位长度的一半，所以点积 cH 读出 0.5。
+===画面===
+const a=t*pi/2
+const h=t==1?0:cos(a)
+const v=sin(a)
+const x=107
+const y=208
+const r=156
+const px=x+r*h
+const py=y-r*v
+arrow(71,y,566,y,muted,2)
+dash(x,249,x+r,249,muted,2)
+line(x,239,x,259,muted,2)
+line(x+r,239,x+r,259,muted,2)
+for(let i=0;i<5;i++){
+const q=x+i*r/4
+line(q,y-7,q,y+7,muted,2)
+}
+if(h>0){
+arrow(x,y,px,y,aqua,5)
+}
+if(v>0){
+arrow(px,y,px,py,violet,5)
+}
+dot(x,y,4,ink)
+dot(px,y,5,aqua)
+mark(px,181,"cH",aqua)
+mark(563,184,"H",muted)
+mark(x+r+21,249,"1",muted)
+meter("夹角",90*t,1,"°",gold)
+meter("透光振幅",h,3,"1",aqua)

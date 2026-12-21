@@ -1,0 +1,37 @@
+一格膜要用掉几个氢？
+推进还原
+六个金色氢离子两两靠向三个红色氧，形成三个水分子。两个紫色电子各移向一个蓝色铁，两个铁随后以二价铁离子入水。耗氢和耗电子的读数随各自的移动进度累积，按一毫摩尔氧化铁完全还原来换算。
+===画面===
+const h=ease(t,0,0.65)
+const e=ease(t,0,0.38)
+const f=ease(t,0.38,1)
+const o=ease(t,0.45,1)
+oval(345,150,235,113,aqua,0.12)
+oval(349,149,232,108,blue,0.05)
+box(44,83,97,145,muted,0.24,9)
+box(129,83,123,145,gold,0.18*(1-t),8)
+line(53,119,124,119,muted,2)
+line(53,157,124,157,muted,2)
+line(53,195,124,195,muted,2)
+for(let i=0;i<3;i++){
+const x=lerp(218,346+77*i,o)
+const y=lerp(108+43*i,172,o)
+const hx=lerp(339+78*i,x+19,h)
+const hy=lerp(73,y-16,h)
+dot(x,y,11,red)
+dot(hx-9,hy-5,5,gold)
+dot(hx+9,hy+5,5,gold)
+}
+for(let i=0;i<2;i++){
+const x=lerp(169,376+119*i,f)
+const y=lerp(128+51*i,220,f)
+dot(x,y,12,blue)
+ring(x,y,17,blue,1.5,f)
+dot(lerp(183+42*i,169,e),lerp(239,128+51*i,e),5,violet,1-e)
+}
+mark(144,65,"Fe",blue)
+mark(221,65,"O",red)
+mark(518,52,"H⁺",gold)
+mark(180,272,"e⁻",violet)
+meter("耗氢",6*h,1,"mmol",gold)
+meter("耗电子",2*e,1,"mmol",violet)

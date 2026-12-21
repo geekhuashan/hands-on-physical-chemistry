@@ -1,0 +1,36 @@
+为什么两张记录只算一种？
+盖住勺号
+两排都在第一格和第三格放蓝莓，只有金色勺柄上的1和2互换。盖住勺号后，两排逐渐靠拢，排距归零时，每颗蓝莓都对上了。固定一对格有2×1种分派，也就是2!，所以12张记录每两张合成一种占位，共6种。
+===画面===
+const merge=ease(t,0.42,0.88)
+const cover=ease(t,0,0.42)
+const gap=140*(1-merge)
+for(let j=0;j<2;j++){
+if(j==0||gap>0){
+const y=150+(j-0.5)*gap
+box(76,y-43,488,86,muted,0.15,16)
+frame(76,y-43,488,86,muted,2,0.9,16)
+for(let i=0;i<4;i++){
+const x=140+120*i
+box(x-49,y-34,98,68,aqua,0.13,12)
+frame(x-49,y-34,98,68,muted,1,0.8,12)
+arc(x,y,26,0.25,2.89,aqua,2,0.38)
+if(i==0||i==2){
+line(x+8,y-3,x+30,y-18,gold,7)
+oval(x-1,y+5,20,13,gold,0.88)
+dot(x-2,y+2,12,blue)
+arc(x-4,y-1,5,3.3,5.8,ink,2,0.7)
+if(t<0.42){
+if(i==2*j){
+mark(x+31,y-21,"1",ink)
+}else{
+mark(x+31,y-21,"2",ink)
+}
+}
+box(x+17,y-33,28,27,muted,cover,6)
+}
+}
+}
+}
+meter("分派记录",2,0,"种",gold)
+meter("两排间距",gap,1,"px",blue)

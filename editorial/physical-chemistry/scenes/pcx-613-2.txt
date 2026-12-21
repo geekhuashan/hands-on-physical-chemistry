@@ -1,0 +1,32 @@
+曲线往下，速率为何是正的？
+缩短取样间隔
+示意取右池开头一小段。红箭头指向浓度的下降方向，沿它从起点走到金点，Δcₓ是负的。把间隔从10毫秒缩到1毫秒，金色割线更贴近起点的蓝色切线。式子前的负号把负斜率翻成正的消耗速率。
+===画面===
+const h = 0.010-0.009*t
+const c = 20/(1+200*h)
+const x = 96+462*h/0.010
+const y = 232-8.4*c
+const change = c-20
+arrow(96,232,585,232,muted,2)
+arrow(96,232,96,38,muted,2)
+mark(594,234,"t",muted)
+mark(59,38,"cₓ",muted)
+dash(96,64,566,64,faint,2)
+dash(96,148,566,148,faint,2)
+for(let i=0;i<40;i++){
+const s1 = 0.010*i/40
+const s2 = 0.010*(i+1)/40
+const y1 = 232-168/(1+200*s1)
+const y2 = 232-168/(1+200*s2)
+line(96+462*i/40,y1,96+462*(i+1)/40,y2,ink,2)
+}
+line(96,64,281,198.4,blue,2,0.78)
+line(96,64,x,y,gold,3)
+dash(x,64,x,232,muted,1,0.65)
+arrow(x,64,x,y,red,2)
+dot(96,64,4,ink)
+dot(x,y,5,gold)
+mark(x+24,(64+y)/2,"Δcₓ",red)
+mark((96+x)/2,258,"Δt",muted)
+meter("时间间隔",1000*h,1,"ms",gold)
+meter("平均消耗率",-change/h,0,"μmol/(L·s)",red)

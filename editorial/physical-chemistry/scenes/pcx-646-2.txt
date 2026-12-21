@@ -1,0 +1,28 @@
+空夹口为什么用减法算？
+增加占位浓度
+整排蓝夹口的长度代表固定的总酶浓度cₑ,ₜ，金色铺到哪儿，cₑₛ就占到哪儿。按算例把占位从0.00050拉到约0.00095，右侧蓝段就从0.00050缩到约0.00005。总长减去金段，剩下的就是cₑ。
+===画面===
+const sugar = 10+190*t
+const total = 0.001
+const fraction = sugar/(10+sugar)
+const occupied = total*fraction
+const edge = 75+490*fraction
+line(75,103,565,103,muted,2)
+line(75,95,75,111,muted,2)
+line(565,95,565,111,muted,2)
+mark(320,70,"E,T",ink)
+box(75,137,490,65,blue,0.12,8)
+box(75,137,edge-75,65,gold,0.36,8)
+for(let i=0;i<10;i++){
+const x = 99.5+49*i
+arc(x,170,15,0.76,5.52,blue,4)
+}
+line(75,213,edge,213,gold,5)
+line(edge,213,565,213,blue,5)
+dash(edge,133,edge,225,muted,2)
+line(75,135,565,135,blue,2)
+line(75,204,565,204,blue,2)
+mark((75+edge)/2,251,"ES",ink)
+mark((edge+565)/2,251,"E",ink)
+meter("占位浓度",occupied,5,"mmol/L",gold)
+meter("空夹浓度",total-occupied,5,"mmol/L",blue)

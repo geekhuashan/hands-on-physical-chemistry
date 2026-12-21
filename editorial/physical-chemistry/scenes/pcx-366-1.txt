@@ -1,0 +1,28 @@
+负离子左穿，电流朝哪？
+增强向右电场
+紫点从右侧虚圈沿红箭头向左穿窗。向右的电场加倍时，负离子通量的绝对值加倍。右边少了负电，净电荷增加，负通量乘以负价数和法拉第常数，得到蓝箭头所示的向右电流密度。
+===画面===
+const field = 5 + 5*t
+const flux = -5e-8*field
+const current = -96485*flux
+const travel = 16*field
+const x = 386-travel
+frame(101,83,438,147,muted,2,0.65,12)
+line(102,105,538,105,aqua,2,0.5)
+frame(320,72,18,165,muted,2,0.8,3)
+line(320,72,320,237,ink,2)
+mark(359,61,"ℰ",ink)
+arrow(390,61,485,61,ink,2)
+for(let i=0;i<3;i++){
+const y = 130+34*i
+ring(386,y,10,violet,1,0.45)
+dash(x+11,y,375,y,violet,1,0.42)
+dot(x,y,10,violet)
+line(x-4,y,x+4,y,ink,2)
+}
+arrow(386,218,x,218,red,3)
+mark(x+travel/2,254,"J₋",red)
+arrow(412,254,412+19*field,254,blue,4)
+mark(442,278,"j₋",blue)
+meter("负离子通量",1e6*flux,2,"μmol/(m²·s)",violet)
+meter("负离子电流",current,4,"A/m²",blue)

@@ -1,0 +1,33 @@
+格子变宽，柱子为什么变矮？
+扫向更快速率
+蓝柱和青柱装着同一速率小格里的分子，面积相等。用窄格近似，蓝柱脚下的 dv 固定为每秒10米，速率从每秒300米扫到600米，青柱脚下的 dE 加倍。同一撮分子的概率摊在更宽的格里，青柱的 fₑ 就只剩同一时刻加宽前柱高的一半。
+===画面===
+const m=4.65*pow(10,-26)
+const thermal=4.14*pow(10,-21)
+const v=300+300*t
+const dv=10
+const dE=m*v*dv
+const scale=sqrt(2*thermal/m)
+const fv=4/sqrt(pi)*v*v/(scale*scale*scale)*exp(-v*v/(scale*scale))
+const ratio=v/300
+const w=110*ratio
+const h=56000*fv
+const j=h/ratio
+const a=175
+const b=361-w/2
+dash(a,137,b,264-j,muted,1.5,0.65)
+dash(a+110,137,b+w,264-j,muted,1.5,0.65)
+box(a,137-h,110,h,blue,0.22)
+box(b,264-j,w,j,aqua,0.25)
+frame(a,137-h,110,h,blue,2)
+frame(b,264-j,w,j,aqua,2)
+for(let i=1;i<5;i++){
+line(a+22*i,137-h,a+22*i,137,blue,1,0.45)
+line(b+w*i/5,264-j,b+w*i/5,264,aqua,1,0.55)
+}
+mark(a-29,137-h/2,"fᵥ",blue)
+mark(b+w+29,264-j/2,"fₑ",aqua)
+mark(a+55,153,"dv",ink)
+mark(b+w/2,280,"dE",ink)
+meter("动能格宽",dE*pow(10,21),2,"zJ",aqua)
+meter("动能柱高",fv/(m*v)*pow(10,-21),2,"zJ⁻¹",aqua)

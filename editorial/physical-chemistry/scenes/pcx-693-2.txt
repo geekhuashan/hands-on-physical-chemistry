@@ -1,0 +1,36 @@
+接触项的负号从哪来？
+拉大组成差
+以边长φ的方形为基准，左边加宽δ，右边缩窄δ。新增面积减去削去的面积，两块红角抵消，每对青绿长条相差δ²，共余2δ²。接触项的平方系数为−χ，线性项抵消，所以二差为−2χδ²。
+===画面===
+const p = 0.20
+const chi = 0.75
+const delta = lerp(0.025,0.120,t)
+const scale = 460
+const side = p*scale
+const d = delta*scale
+const y = 237
+const a = 99
+const b = 364
+const cut = side-d
+box(a,y-side,side,side,blue,0.22)
+box(a,y-side-d,side,d,aqua,0.55)
+box(a+side,y-side,d,side,aqua,0.55)
+box(a+side,y-side-d,d,d,red,0.76)
+frame(a,y-side-d,side+d,side+d,ink,1.5)
+frame(a,y-side,side,side,blue,1.5)
+box(b,y-cut,cut,cut,blue,0.22)
+box(b,y-side,cut,d,aqua,0.55)
+box(b+cut,y-cut,d,cut,aqua,0.55)
+box(b+cut,y-side,d,d,red,0.76)
+frame(b,y-cut,cut,cut,blue,1.5)
+dash(b,y-side,b+side,y-side,muted,1.5)
+dash(b+side,y-side,b+side,y,muted,1.5)
+line(b,y-side,b,y,muted,1)
+line(b,y,b+side,y,muted,1)
+mark(a+side/2,263,"φ",ink)
+mark(a+side+d/2,y-side-d-19,"δ",red)
+mark(b+cut+d/2,y-side-19,"δ",red)
+mark(a-27,204,"+",ink)
+mark(b-28,204,"−",ink)
+meter("组成改变量",delta,3,"无量纲",blue)
+meter("接触项二差",-2*chi*delta*delta,4,"无量纲",blue)

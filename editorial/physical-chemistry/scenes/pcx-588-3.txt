@@ -1,0 +1,31 @@
+门槛没变，读数怎么还涨？
+升高气温
+每个整格代表1千焦每摩尔。蓝色40格是固定的E₀，右侧金色拼片是碰撞变勤留下的RT/2。温度从300升到360开尔文，金色拼片从约1.25格长到约1.50格。两色面积相加就是Eₐ，所以门槛不动，读数也会涨。
+===画面===
+const temp=300+60*t
+const extra=8.314*temp/2000
+const tile=39
+const partial=tile*(extra-1)
+box(134,48,8*tile,5*tile,blue,0.19)
+for(let i=0;i<9;i++){
+line(134+i*tile,48,134+i*tile,243,blue,1.2,0.68)
+}
+for(let i=0;i<6;i++){
+line(134,48+i*tile,446,48+i*tile,blue,1.2,0.68)
+}
+box(446,204,tile,tile,gold,0.67)
+box(446,204-partial,tile,partial,gold,0.67)
+line(446,204,485,204,gold,2)
+line(446,204-partial,485,204-partial,gold,2)
+line(485,204-partial,485,243,gold,2)
+line(446,243,485,243,gold,2)
+line(134,254,134,262,ink,1.5)
+line(134,262,485,262,ink,1.5)
+line(485,254,485,262,ink,1.5)
+line(116,141,129,141,blue,1.5)
+line(492,204-partial/2,508,188,gold,1.5)
+mark(88,141,"E₀",blue)
+mark(538,177,"½RT",gold)
+mark(309,283,"Eₐ",ink)
+meter("碰撞差额",extra,2,"千焦每摩尔",gold)
+meter("活化能",40+extra,2,"千焦每摩尔",blue)

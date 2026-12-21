@@ -1,0 +1,34 @@
+点向右走，盐比为何变小？
+增加析晶量
+盘底每多出零点一摩尔甲盐，母液就少掉等量的甲盐，乙盐量保持不变，所以盐比减少三分之一。金点沿青绿饱和线右移，原点到金点的连线逐渐变平，红箭头标出金点相对原灰线向下的偏离。
+===画面===
+const added=0.20*t
+const w=0.60-added
+const ratio=w/0.30
+const x0=92
+const y0=237
+const sx=594
+const sy=127
+const startX=x0+0.50*sx
+const x=x0+sx*0.30/w
+const y=y0-sy
+const oldY=y0-2*sy*0.30/w
+arrow(x0,y0,582,y0,muted,2)
+arrow(x0,y0,x0,29,muted,2)
+dash(x0,y,startX,y,muted,1,0.72)
+dash(startX,y,startX,y0,muted,1,0.65)
+dash(x,y,x,y0,muted,1,0.65)
+dash(x0,y0,x0+0.78*sx,y0-1.56*sy,muted,2,0.86)
+line(startX,y,566,y,aqua,4)
+line(x0,y0,x,y,gold,3)
+ring(startX,y,8,aqua,2)
+if(y-oldY>24){
+arrow(x,oldY+3,x,y-9,red,2,clip((y-oldY-24)/12))
+}
+dot(x,y,6,gold)
+mark(53,44,"A/w",muted)
+mark(570,266,"B/w",muted)
+mark(61,110,"1",muted)
+mark(startX,264,"0.5",muted)
+meter("新增固相",added,2,"mol",gold)
+meter("盐比变化",ratio-2,2,"无量纲",red)

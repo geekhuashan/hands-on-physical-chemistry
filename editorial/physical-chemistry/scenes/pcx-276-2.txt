@@ -1,0 +1,35 @@
+三种读法怎么落在同一格？
+压缩定组成气体
+固定温度和两类分子的数量，单球占一半。活塞把体积压到一半时，单球浓度 cᵢ 翻倍，乘 RT 得一巴。灰箭头表示总压 p，此时为两巴，乘单球份额也得一巴。两种结果各除以标准压，所得分压比都是一。
+===画面===
+const p = 1+t
+const v = 400/p
+const piston = 105+v
+const partial = p/2
+const c = partial/25
+frame(105,69,413,128,muted,2,4)
+box(105,71,v,124,aqua,0.09)
+box(piston,70,13,126,ink,0.8,2)
+line(piston+13,133,min(piston+83,588),133,ink,6)
+line(min(piston+83,588),111,min(piston+83,588),155,ink,5)
+for(let i=0;i<8;i++){
+const col = i%4
+const x = 105+v*(0.15+0.21*col)+5*sin(7*t+2*i)
+const yy = 99+63*floor(i/4)+6*cos(8*t+2*i)
+const single = (col+floor(i/4))%2
+oval(x,yy,single<1?7:12,8,single<1?blue:violet,0.16)
+dot(x-(single<1?0:4),yy,5,single<1?blue:violet)
+if (single>0){
+dot(x+4,yy+1,5,violet)
+}
+}
+line(105,49,piston,49,aqua,2)
+line(105,44,105,54,aqua,2)
+line(piston,44,piston,54,aqua,2)
+mark((105+piston)/2,34,"V",aqua)
+arrow(piston,223,piston-70*p,223,muted,3)
+arrow(piston,255,piston-70*partial,255,blue,3)
+mark(piston+25,223,"p",muted)
+mark(piston+25,255,"pᵢ",blue)
+meter("单球浓度",c,3,"mol/L",blue)
+meter("单球分压",partial,2,"bar",blue)

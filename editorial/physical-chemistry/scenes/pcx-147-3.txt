@@ -1,0 +1,35 @@
+升温一倍为何多取一倍功？
+升高热库温度
+示意采用连续温档。灰线留在 300 开尔文，蓝线随 T 升高。到 600 开尔文，同一 v 处的 p 都翻倍。金色面积的左右边界仍是半盒和整盒，所以总功 Wₒ 也翻倍，从约 2.87 到 5.74 仄焦。
+===画面===
+const temperature=300*(1+t)
+const ratio=temperature/300
+const left=105
+const span=430
+const base=246
+const height=46
+arrow(82,base,561,base,muted,2)
+arrow(82,base,82,46,muted,2)
+dash(left,base-height*ratio/0.5,left,base,muted,1)
+dash(left+span,base-height*ratio,left+span,base,muted,1)
+for(let i=0;i<100;i++){
+const x=left+span*i/100
+const a=0.5+i/200
+const b=a+1/200
+const m=(a+b)/2
+box(x,base-height*ratio/m,span/100,height*ratio/m,gold,0.32)
+line(x,base-height*ratio/a,x+span/100,base-height*ratio/b,blue,2)
+line(x,base-height/a,x+span/100,base-height/b,muted,1.5)
+}
+const current=base-height*ratio/0.75
+const reference=base-height/0.75
+dash(320,current,320,base,muted,1)
+dot(320,reference,4,muted)
+dot(320,current,4,blue)
+mark(410,212,"Wₒ",ink)
+mark(61,48,"p",muted)
+mark(576,246,"v",muted)
+mark(105,270,"V/2",ink)
+mark(535,270,"V",ink)
+meter("热库温度",temperature,0,"K",blue)
+meter("整趟取功",0.01380649*temperature*log(2),2,"zJ",gold)

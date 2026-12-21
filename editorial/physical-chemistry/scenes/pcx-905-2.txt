@@ -1,0 +1,35 @@
+左边的负贡献怎么翻正？
+外移成对薄片
+两片距中心的距离从零点二八增至一点五个长度单位。紫色波形乘积左负右正，等宽薄片的贡献相互抵消。各自乘上当地的位移后，左片翻正，右片仍为正，青色两片都对位移矩阵元作正贡献。
+===画面===
+const u = 0.28+1.22*t
+const p = u*exp(-u*u)
+const q = u*p
+const left = 320-135*u
+const right = 320+135*u
+dash(320,34,320,260,muted,1)
+arrow(69,83,571,83,muted,1)
+arrow(69,234,571,234,muted,1)
+for(let i=0;i<88;i++){
+const a = (i-44)/20
+const b = a+0.05
+const xa = 320+135*a
+const xb = 320+135*b
+line(xa,83-112*a*exp(-a*a),xb,83-112*b*exp(-b*b),violet,2)
+line(xa,234-112*a*a*exp(-a*a),xb,234-112*b*b*exp(-b*b),aqua,2)
+}
+box(left-5,83,10,112*p,violet,0.64)
+box(right-5,83-112*p,10,112*p,violet,0.64)
+box(left-5,234-112*q,10,112*q,aqua,0.72)
+box(right-5,234-112*q,10,112*q,aqua,0.72)
+dash(left,85+112*p,left,136,muted,1)
+dash(right,86,right,136,muted,1)
+dash(left,170,left,230-112*q,muted,1)
+dash(right,170,right,230-112*q,muted,1)
+mark(left,153,"−x",ink)
+mark(right,153,"+x",ink)
+mark(65,51,"ψ₁ψ₀",violet)
+mark(65,191,"xψ₁ψ₀",aqua)
+mark(591,257,"x",ink)
+meter("右片乘积",p,2,"1",violet)
+meter("乘位移后",q,2,"1",aqua)

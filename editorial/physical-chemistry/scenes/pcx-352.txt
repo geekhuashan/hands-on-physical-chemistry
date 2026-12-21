@@ -1,0 +1,77 @@
+苏打水里的二氧化碳弯曲要数几份？
+300 K
+600 K
+看气泡|沿着瓶颈上升的气泡看向放大的分子，碳接头可沿两条横向示意轴偏移，小幅弯曲的能级等间隔。|\Delta E=h\nu
+数同层|右图底边只数一个方向，开放另一方向后沿斜线找到编号之和相同的格点，每格权重相同。|w_{ij}=e^{-(i+j)\theta_2/T}
+加权重|琥珀斜线逐层扫过格点，底边的权重加成一份因子，整片三角形的累计值趋近这份因子的平方。|q_b=(1-e^{-\theta_2/T})^{-2}
+假设稀薄气相中小幅弯曲的振动温度为960 K，分子偏移放大示意，300 K时双向权重总和约为1.0868。
+瓶颈与分子
+弯曲状态格
+向上逐层计数
+===画面===
+const temp=k===0?300:600, r=exp(-960/temp), sweep=9*ease(t,0,0.96), level=floor(sweep), part=sweep-level;
+const next=pow(r,level+1), den=1-r, one=(1-next)/den+part*next;
+const two=(1-(level+2)*next+(level+1)*next*r)/(den*den)+part*(level+2)*next;
+const originX=390, originY=242, step=20, reach=step*sweep;
+const phase=5*pi*t, amp=13*sqrt((1+r)/(1-r)), bendX=amp*sin(phase), bendY=amp*cos(phase*0.8);
+const cx=212+0.56*bendX, cy=154-bendY+0.45*bendX;
+line(320,24,320,276,faint,1,0.55);
+box(35,174,83,98,blue,0.13,17);
+box(57,92,39,91,blue,0.13,8);
+box(42,185,69,81,aqua,0.21,11);
+box(62,134,29,61,aqua,0.21,5);
+line(62,134,91,134,aqua,2,0.9);
+line(35,254,35,185,muted,3);
+line(118,254,118,185,muted,3);
+arc(53,254,18,pi/2,pi,muted,3);
+arc(100,254,18,0,pi/2,muted,3);
+line(53,272,100,272,muted,3);
+line(35,185,57,159,muted,3);
+line(118,185,96,159,muted,3);
+line(57,159,57,92,muted,3);
+line(96,159,96,92,muted,3);
+oval(76.5,91,23,5,blue,0.33);
+line(54,91,99,91,muted,2);
+line(55,98,98,98,muted,1,0.75);
+for(let i=0;i<7;i++){
+const bx=76+8*sin(i*2.1+5*t), by=239-17*i-32*t;
+ring(bx,by,3+0.45*i,aqua,1.4,0.8*clip((by-87)/27));
+}
+ring(79,121-18*t,10,aqua,1.2,0.65);
+dash(89,121-18*t,141,105,muted,1,0.65);
+dash(89,121-18*t,141,203,muted,1,0.65);
+frame(137,96,153,116,faint,1.3,0.85,17);
+dash(155,154,273,154,blue,1.2,0.6);
+arrow(212,154,212,108,aqua,1.5,0.7);
+arrow(212,154,245,181,violet,1.5,0.72);
+const px=212+0.56*bendX, py=154+0.45*bendX;
+dash(212,154,px,py,violet,1.8,0.85);
+dash(px,py,cx,cy,aqua,1.8,0.85);
+line(158,154,cx,cy,ink,4,0.78);
+line(cx,cy,269,154,ink,4,0.78);
+dot(158,154,10,red);
+dot(269,154,10,red);
+dot(cx,cy,8,gold);
+ring(212,154,3,ink,1,0.75);
+for(let i=0;i<10;i++){
+const g=i*step;
+line(originX+g,originY,originX+g,originY-180,faint,1,0.35);
+line(originX,originY-g,originX+180,originY-g,faint,1,0.35);
+}
+arrow(374,originY,596,originY,muted,1.5);
+arrow(originX,257,originX,44,muted,1.5);
+mark(608,244,"i",ink);
+mark(390,31,"j",ink);
+dash(originX,originY-reach,originX+reach,originY,gold,1.6,0.8);
+for(let i=0;i<10;i++){
+for(let j=0;j<10;j++){
+const n=i+j, x=originX+step*i, y=originY-step*j, weight=pow(r,n), seen=clip(sweep-n+1);
+if(n<=9){
+ring(x,y,2.5,j===0?aqua:blue,1,0.35);
+dot(x,y,2+5*pow(weight,0.25),j===0?aqua:blue,seen*(0.25+0.75*pow(weight,0.18)));
+ring(x,y,5+3*pow(weight,0.25),gold,1.2,0.88*clip(1-abs(sweep-n)));
+}
+}
+}
+meter("单向累计",one,4,"",aqua);
+meter("双向累计",two,4,"",blue);

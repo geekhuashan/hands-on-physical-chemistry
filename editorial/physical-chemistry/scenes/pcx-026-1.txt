@@ -1,0 +1,30 @@
+圆截面怎么扫出体积？
+拉长时间片
+青色端面就是σ，金色箭头的长度是平均相对速率乘Δt。沿用后文的数值，Δt从1皮秒拉到5皮秒时，端面一样大，扫过的长度变成5倍。沿途每一截都一样粗，所以端面面积乘长度就是ΔV。
+===画面===
+const dt = 1 + 4*t
+const length = 0.6*dt
+const volume = 0.4*length
+const x0 = 112
+const x1 = x0 + 130*length
+const y = 145
+const ry = 46
+const rx = 18
+dash(76,y,551,y,faint,1)
+oval(x0,y,rx,ry,aqua,0.20)
+box(x0,y-ry,x1-x0,2*ry,aqua,0.20)
+oval(x1,y,rx,ry,aqua,0.34)
+line(x0,y-ry,x1,y-ry,blue,2)
+line(x0,y+ry,x1,y+ry,blue,2)
+line(x0,y-ry,x0,y+ry,aqua,1,0.55)
+line(x1,y-ry,x1,y+ry,aqua,2)
+dot(x1,y,3,ink)
+dash(x0,194,x0,235,muted,1)
+dash(x1,194,x1,235,muted,1)
+arrow(x0,229,x1,229,gold,3)
+line(x1+10,92,x1+4,108,aqua,1)
+mark(x1+17,75,"σ",ink)
+mark((x0+x1)/2,123,"ΔV",ink)
+mark((x0+x1)/2,257,"ℓ",ink)
+meter("时间片",dt,2,"ps",gold)
+meter("扫掠体积",volume,2,"nm³",blue)

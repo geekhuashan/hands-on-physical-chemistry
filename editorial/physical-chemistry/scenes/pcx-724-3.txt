@@ -1,0 +1,37 @@
+越往左，为什么小片越高？
+延长脱盐时间
+从右侧 c₀ 往左读，每片的宽是降掉的一小段浓度，高是当时的 1/c。浓度越低，同样宽的一片就越高。沿箭头向左累加，要给这些面积加负号。到 10000 秒，c 约为 7.4，带符号的总和就是 ln(c/c₀)，等于 −1。
+===画面===
+const seconds=2500+7500*t
+const p=0.000001
+const a=0.010
+const v=0.00010
+const c0=20
+const c=c0*exp(-p*a*seconds/v)
+const x=80+22*c
+const x0=80+22*c0
+const w=(c0-c)/24
+dash(224,45,224,220,faint,1.5)
+dash(224,120,552,120,faint,1.5)
+arrow(224,220,576,220,muted,2)
+arrow(224,220,224,39,muted,2)
+for(let i=0;i<24;i++){
+const s=c+i*w
+const h=1000/(s+w/2)
+box(80+22*s,220-h,22*w, h,gold,0.25)
+line(80+22*s,220-h,80+22*s,220,gold,1,0.65)
+}
+for(let i=0;i<60;i++){
+const s=6.55+0.25*i
+line(80+22*s,220-1000/s,80+22*(s+0.25),220-1000/(s+0.25),blue,2.5)
+}
+dash(x0,170,x0,220,muted,1.5)
+line(x,220-1000/c,x,220,gold,2.5)
+dot(x,220-1000/c,4.5,gold)
+arrow(x0-5,195,x+6,195,red,2.5)
+mark(193,51,"1/c",ink)
+mark(600,220,"c",ink)
+mark(x0,249,"c₀",ink)
+mark(x,249,"cₜ",ink)
+meter("经过时间",seconds,0,"s",muted)
+meter("对数比值",log(c/c0),2,"",red)

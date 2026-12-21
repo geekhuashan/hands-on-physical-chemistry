@@ -1,0 +1,32 @@
+活度翻倍，化学势加多少？
+改变活度
+横轴上的 aᵢ 到一时，金点正落在蓝色 μ° 虚线上，因为 ln 1 等于零。把 aᵢ 从一推到二，紫色竖段就从零长到 RT ln 2。往左拖到半，竖段等长，却落到标准线下方。
+===画面===
+const a=0.25+1.75*t
+const x=91+240*a
+const y=109-79*log(a)
+arrow(91,245,596,245,muted,2)
+arrow(91,245,91,35,muted,2)
+dash(91,109,589,109,blue,2,0.65)
+dash(331,109,331,245,faint,2)
+for(let i=0;i<56;i++){
+const u=0.25+1.75*i/56
+const v=0.25+1.75*(i+1)/56
+line(91+240*u,109-79*log(u),91+240*v,109-79*log(v),ink,3)
+}
+dash(x,y,x,245,muted,1,0.65)
+line(x,109,x,y,violet,4)
+line(x-7,109,x+7,109,violet,2)
+ring(331,109,6,blue,2)
+dot(x,y,6,gold)
+line(211,241,211,249,muted,2)
+line(331,241,331,249,muted,2)
+line(571,241,571,249,muted,2)
+mark(211,270,"½",muted)
+mark(331,270,"1",muted)
+mark(571,270,"2",muted)
+mark(607,109,"μ°",blue)
+mark(62,44,"μᵢ",muted)
+mark(608,249,"aᵢ",muted)
+meter("相对活度",a,2,"1",blue)
+meter("化学势偏差",8.314*298.15*log(a)/1000,2,"kJ/mol",violet)

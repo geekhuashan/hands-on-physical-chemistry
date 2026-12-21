@@ -1,0 +1,36 @@
+热容越大，为什么降温越少？
+增大总热容
+假设溶解仍吸收0.195千焦，只改变总热容。金框面积始终表示这笔热量，蓝边越宽，红边就越短。把C从2.1加倍到4.2千焦每开尔文，降温幅度也减半。红箭头向下，表示ΔT取负。
+===画面===
+const n = 0.05
+const sol = 3.9
+const q = n*sol
+const C = 2.1*(1+t)
+const dT = -q/C
+const w = C*100
+const h = -dT*1500
+const left = 320-w/2
+const right = 320+w/2
+const top = 81
+const bottom = top+h
+box(left,top,w,h,gold,0.21)
+frame(left,top,w,h,gold,2)
+for(let i=0;i<8;i++){
+const x = left+w*i/8
+line(x,top,x,bottom,gold,1,0.36)
+}
+for(let i=0;i<4;i++){
+const y = top+h*i/4
+line(left,y,right,y,gold,1,0.36)
+}
+line(left,top,right,top,blue,4)
+line(left,top-7,left,top+7,blue,2)
+line(right,top-7,right,top+7,blue,2)
+dash(right+6,top,right+32,top,muted,1)
+dash(right+6,bottom,right+32,bottom,muted,1)
+arrow(right+21,top,right+21,bottom,red,3)
+mark(320,44,"C",blue)
+mark(right+53,top+h/2,"ΔT",red)
+mark(320,top+h/2,"q",ink)
+meter("总热容",C,2,"kJ/K",blue)
+meter("温差",dT,3,"K",red)

@@ -1,0 +1,41 @@
+录像份额怎样靠近照片概率？
+拉长单球录像
+上方用十二台等间隔相位的手机示意，始终四颗球在左房，对应p₁＝1/3。下方每行录像长120秒，蓝段记左房停留。总时长从20秒拉到600秒，τ₁/τ从1降到1/3，中途会起伏，因为末尾尚未凑满一轮。
+===画面===
+const duration=20+580*t;
+const cycles=floor(duration/60);
+const remainder=duration-60*cycles;
+const left=20*cycles+min(20,remainder);
+for(let i=0;i<12;i++){
+const col=i-6*floor(i/6);
+const row=floor(i/6);
+const x=58+88*col;
+const y=30+65*row;
+const phase=5*i+2.5+duration;
+const local=phase-60*floor(phase/60);
+frame(x,y,64,48,ink,1.5,1,5);
+line(x+32,y+3,x+32,y+16,muted,1);
+line(x+32,y+32,x+32,y+45,muted,1);
+line(x+7,y+39,x+25,y+39,blue,2);
+line(x+39,y+39,x+57,y+39,aqua,2);
+dot(x+(local<20?16:48),y+23,5,local<20?blue:aqua);
+}
+mark(320,165,"p₁",violet);
+for(let i=0;i<10;i++){
+const row=floor(i/2);
+const col=i-2*row;
+const x=80+240*col;
+const y=188+18*row;
+const a=min(20,max(0,duration-60*i));
+const b=min(40,max(0,duration-60*i-20));
+frame(x,y,240,12,faint,1);
+if(a>0){
+box(x,y,a*4,12,blue,0.75);
+}
+if(b>0){
+box(x+80,y,b*4,12,aqua,0.65);
+}
+}
+mark(45,230,"τ₁",blue);
+meter("左房占时",left/duration,3,"",blue);
+meter("左房概率",1/3,3,"",violet);

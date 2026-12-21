@@ -1,0 +1,35 @@
+水少了，比值怎么还升了？
+改变析晶量
+用8.00摩尔水那杯作几何示意。青色底边是余水，蓝色面积代表余盐，所以高度R等于面积除以底边。析出0.200摩尔后，底边只剩原来的四分之三，面积还剩五分之四，蓝框就比灰虚线高。
+===画面===
+const xi=0.200*t
+const salt=1.00-xi
+const water=8.00-10*xi
+const ratio=salt/water
+const left=112
+const base=216
+const right=left+50*water
+const top=base-1000*ratio
+const initialTop=base-125
+box(left,top,right-left,base-top,blue,0.16)
+for(let i=0;i<7;i++){
+const x=left+50*(i+1)
+if(x<right){
+line(x,top,x,base,blue,1,0.25)
+}
+}
+dash(left,initialTop,512,initialTop,muted,2,0.75)
+dash(512,initialTop,512,base,muted,2,0.75)
+line(left,top,right,top,blue,3)
+line(right,top,right,base,blue,3)
+line(left,top,left,base,blue,3)
+line(left,base,right,base,aqua,4)
+dash(82,top,left-4,top,muted,1)
+dash(82,base,left-4,base,muted,1)
+arrow(80,(top+base)/2,80,top,violet,2)
+arrow(80,(top+base)/2,80,base,violet,2)
+mark(52,(top+base)/2,"R",violet)
+mark((left+right)/2,top-23,"nAᴸ",blue)
+mark((left+right)/2,base+29,"nWᴸ",aqua)
+meter("余水",water,2,"mol",aqua)
+meter("盐水比",ratio,3,"mol/mol",blue)

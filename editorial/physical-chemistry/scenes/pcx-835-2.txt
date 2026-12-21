@@ -1,0 +1,38 @@
+蓝线为什么总朝零线弯？
+移动观察位置
+波数q取π每米，振幅取一。蓝点从正拱移到负拱，两侧金色切线的斜率之差随之变号。红箭头示意弯曲方向，ψ从1变到−1时，ψ″从−π²变到π²，经过零点时曲率也为零。
+===画面===
+const x=0.5+t;
+const p=sin(pi*x);
+const c=-pi*pi*p;
+const px=100+220*x;
+const py=150-75*p;
+line(75,150,570,150,muted,2);
+arrow(570,150,590,150,muted,2);
+arrow(85,250,85,45,muted,2);
+dash(100,65,100,245,faint,1);
+dash(540,65,540,245,faint,1);
+dash(px,py,px,150,muted,1);
+for(let i=0;i<80;i++){
+const a=2*i/80;
+const b=2*(i+1)/80;
+line(100+220*a,150-75*sin(pi*a),100+220*b,150-75*sin(pi*b),blue,3);
+}
+for(let i=0;i<2;i++){
+const z=x+(2*i-1)*0.09;
+const zx=100+220*z;
+const zy=150-75*sin(pi*z);
+const slope=-75*pi*cos(pi*z)/220;
+line(zx-34,zy-34*slope,zx+34,zy+34*slope,gold,3);
+dot(zx,zy,4,gold);
+}
+dot(px,py,5,blue);
+if(abs(c)>0.001){
+arrow(px,py,px,py-4*c,red,3);
+}
+mark(57,45,"ψ",ink);
+mark(590,179,"x",ink);
+mark(100,273,"0",ink);
+mark(540,273,"2",ink);
+meter("波函数",p,2,"示意单位",blue);
+meter("二阶导数",c,2,"示意单位/m²",red);

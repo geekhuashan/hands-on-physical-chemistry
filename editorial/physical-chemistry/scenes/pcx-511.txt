@@ -1,0 +1,78 @@
+同样一百安，入口氢为何更多？
+利用率80%
+利用率50%
+看入口|沿蓝管看氢进入单电池，金色标记在外电路上，电流固定便锁定耗氢速率。|\dot n_c=\frac{100}{2F}
+分两路|看青色消耗线与蓝色入口线同时延长，两线之间的紫色区域对应尚未反应的氢。|\dot n_{\rm in}=\dot n_c/U_f
+算总量|拖到十秒看两条线的端点，消耗都约五点一八毫摩尔，入口总量随所选利用率改变。|n_{\rm in}=\frac{100t}{2FU_f}
+假设单电池稳定输出100安且无副耗，十秒消耗约5.18毫摩尔；粒子仅示意流向，入口累计量包含可能回流的氢。
+单电池氢通路
+十秒累计氢量
+持续通入氢气
+===画面===
+const u=ease(t,0,0.9), sec=10*u, uf=k===0?0.8:0.5, rate=100/192970*1000, consumed=rate*sec, incoming=consumed/uf;
+const gx=378, gy=252, gw=218, scale=18, px=gx+gw*u, cy=gy-scale*consumed, iy=gy-scale*incoming;
+box(20,18,274,264,faint,0.13,16);
+box(348,18,272,264,faint,0.09,16);
+box(112,66,106,158,blue,0.08,12);
+frame(112,66,106,158,muted,2,1,12);
+box(133,82,12,126,muted,0.65,3);
+box(179,82,12,126,muted,0.65,3);
+box(154,82,15,126,aqua,0.18,2);
+line(161,83,161,207,aqua,3);
+line(32,117,133,117,blue,13,0.18);
+line(32,117,133,117,blue,2);
+line(32,173,133,173,blue,13,0.18);
+line(32,173,133,173,blue,2);
+arrow(40,117,67,117,blue,3);
+arrow(67,173,32,173,blue,3);
+line(139,82,139,40,muted,3);
+line(139,40,238,40,muted,3);
+line(238,40,238,204,muted,3);
+line(238,204,185,204,muted,3);
+ring(194,40,12,gold,2);
+line(188,40,200,40,gold,2);
+line(194,34,194,46,gold,2);
+arrow(170,145,170,182,aqua,3);
+line(161,184,161,242,aqua,3);
+arrow(161,232,161,258,aqua,3);
+ring(33,117,7,blue,2,0.35);
+ring(161,258,7,aqua,2,0.35);
+for(let i=0;i<16;i++){
+const active=i<(k===0?10:16), p=(u*3+i/16)-floor(u*3+i/16), xx=34+94*p, yy=117+7*sin(i*pi/2), tail=128-94*p;
+if(active){
+dot(xx,yy,2.8,blue,0.85);
+if(i<8){
+dot(128+7*p,117+7*sin(i*pi/2),2.6,aqua,0.85);
+}else{
+dot(tail,yy+56,2.8,blue,0.85);
+}
+}
+}
+for(let i=0;i<4;i++){
+const q=(u*4+i/4)-floor(u*4+i/4);
+dot(145+80*q,40,2.4,gold,0.9);
+}
+arrow(gx,gy,607,gy,muted,2);
+arrow(gx,gy,gx,35,muted,2);
+mark(608,272,"t",ink);
+mark(363,35,"n",ink);
+for(let i=1;i<5;i++){
+line(gx,gy-i*45,596,gy-i*45,faint,1,0.55);
+}
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, xa=gx+gw*a, xb=gx+gw*b, ca=gy-scale*rate*10*a, cb=gy-scale*rate*10*b, ia=gy-scale*rate*10*a/uf, ib=gy-scale*rate*10*b/uf;
+line(xa,ca,xb,cb,aqua,2,0.22);
+line(xa,ia,xb,ib,blue,2,0.22);
+if(b<=u){
+line((xa+xb)/2,(ca+cb)/2,(xa+xb)/2,(ia+ib)/2,violet,5,0.23);
+line(xa,ca,xb,cb,aqua,3);
+line(xa,ia,xb,ib,blue,3);
+}
+}
+dash(px,gy,px,iy,muted,1,0.7);
+dash(gx,iy,px,iy,blue,1,0.6);
+dot(gx,gy,4,ink,0.65);
+dot(px,cy,5,aqua);
+dot(px,iy,6,gold);
+meter("已消耗",consumed,2,"mmol",aqua);
+meter("入口累计",incoming,2,"mmol",blue);

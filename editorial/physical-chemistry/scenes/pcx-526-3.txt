@@ -1,0 +1,36 @@
+先乘份额，为什么还除二？
+调低偶联份额
+上排八格合计四毫摩尔，蓝色填充比例就是偶联份额。每对蓝格的填充量折成一个金格，表示两份换一份。份额从百分之百降到百分之七十五时，乙烷量从二降到一点五毫摩尔。
+===画面===
+const fraction=1-t/4
+const input=4
+const coupled=fraction*input
+const ethane=coupled/2
+line(64,65,576,65,muted,1)
+line(64,65,64,73,muted,1)
+line(576,65,576,73,muted,1)
+mark(320,43,"n₀",ink)
+for(let i=0;i<4;i++){
+const x=64+128*i
+const fill=clip(coupled-i)
+frame(x,91,60,40,muted,1,4)
+frame(x+64,91,60,40,muted,1,4)
+if(fill>0){
+box(x+2,93,56*fill,36,blue,0.85,3)
+box(x+66,93,56*fill,36,blue,0.85,3)
+box(x+36,201,56*fill,36,gold,0.95,3)
+}
+if(fill<1){
+box(x+2+56*fill,93,56*(1-fill),36,red,0.32,3)
+box(x+66+56*fill,93,56*(1-fill),36,red,0.32,3)
+}
+line(x+30,139,x+30,151,muted,1)
+line(x+94,139,x+94,151,muted,1)
+line(x+30,151,x+94,151,muted,1)
+arrow(x+64,151,x+64,190,muted,2)
+frame(x+34,199,60,40,muted,1,4)
+}
+mark(36,110,"f",blue)
+mark(36,171,"÷2",ink)
+meter("走通量",coupled,2,"mmol",blue)
+meter("乙烷量",ethane,2,"mmol",gold)

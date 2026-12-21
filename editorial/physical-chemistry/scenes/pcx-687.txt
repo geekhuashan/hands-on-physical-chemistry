@@ -1,0 +1,78 @@
+给混合液加水，多少离子对会散开？
+每升1毫摩尔
+每升0.1毫摩尔
+滴水稀释|往透明杯里补水，液面随之抬升，蓝色负头和青色正头的总浓度同步降低。|c_0=n_0/V
+正负配对|两色头基靠拢时组成离子对，每配成一对就各少一个游离头基，继续加水可见部分离子对分开。|[A^-]=[B^+]=(1-\alpha)c_0
+沿线读数|把浓度乘以结合常数，在横轴找到金点的位置，再沿虚线向左读出每种组分的结合比例。|\frac{\alpha}{(1-\alpha)^2}=K_c c_0
+杯中液位和粒子为示意，假设恒温且两组分等量，只形成一对一离子对，每升一毫摩尔时约有百分之三十八结合。
+加水的混合液
+浓度与结合比例
+慢慢加水
+===画面===
+const progress=ease(t,0,0.94), target=k===0?1:0.1, q=2*exp(log(target/2)*progress);
+const fraction=2*q/(1+2*q+sqrt(1+4*q)), level=157-64*log(2/q)/log(20);
+const plotLeft=386, plotBottom=248, plotWidth=215, plotHeight=186;
+const startX=plotLeft+plotWidth, startY=plotBottom-plotHeight, pointX=plotLeft+plotWidth*q/2, pointY=plotBottom-2*plotHeight*fraction;
+box(20,18,274,264,faint,0.13,16);
+box(348,18,272,264,faint,0.13,16);
+oval(157,265,114,9,blue,0.15);
+box(53,level,208,251-level,blue,0.17,8);
+line(57,level,257,level,aqua,2,0.84);
+dash(57,157,257,157,muted,1,0.62);
+line(49,81,55,246,ink,2,0.85);
+line(265,81,259,246,ink,2,0.85);
+arc(63,245,8,pi/2,pi,ink,2,0.85);
+arc(251,245,8,0,pi/2,ink,2,0.85);
+line(63,253,251,253,ink,2,0.85);
+line(43,81,58,81,ink,2,0.85);
+line(256,81,271,81,ink,2,0.85);
+for(let i=0;i<8;i++){
+const tickY=96+17*i;
+line(246+(i%2)*5,tickY,257,tickY,muted,1,0.65);
+}
+box(146,24,22,27,blue,0.30,5);
+frame(146,24,22,27,ink,1.5,0.8,5);
+line(150,42,164,42,aqua,2,0.8);
+line(151,51,155,59,ink,1.6,0.8);
+line(163,51,159,59,ink,1.6,0.8);
+const fall=progress*14-floor(progress*14), dropY=64+(level-69)*fall;
+oval(157,dropY,2.8,4.4,aqua,t>0 && t<0.94?0.92:0.18);
+oval(157,level+2,9+10*fall,2.5,aqua,t>0 && t<0.94?0.28:0);
+for(let i=0;i<10;i++){
+const row=floor(i/5), col=i-5*row, cx=74+39*col, cy=level+(251-level)*(0.30+0.43*row);
+const closeness=clip(10*fraction-i), gap=lerp(11,5,closeness), leftHead=cx-gap, rightHead=cx+gap;
+line(leftHead,cy,rightHead,cy,gold,2,closeness);
+line(leftHead-2,cy+3,leftHead-5,cy+8,blue,1.5);
+line(leftHead-5,cy+8,leftHead-2,cy+12,blue,1.5);
+line(rightHead+2,cy+3,rightHead+5,cy+8,aqua,1.5);
+line(rightHead+5,cy+8,rightHead+2,cy+12,aqua,1.5);
+dot(leftHead,cy,4.4,blue);
+dot(rightHead,cy,4.4,aqua);
+line(leftHead-2,cy,leftHead+2,cy,ink,1);
+line(rightHead-2,cy,rightHead+2,cy,ink,1);
+line(rightHead,cy-2,rightHead,cy+2,ink,1);
+}
+for(let i=0;i<5;i++){
+const gridX=plotLeft+plotWidth*i/4, gridY=plotBottom-plotHeight*i/4;
+line(gridX,plotBottom,gridX,plotBottom-plotHeight,faint,1,0.45);
+line(plotLeft,gridY,plotLeft+plotWidth,gridY,faint,1,0.45);
+}
+arrow(plotLeft,plotBottom,612,plotBottom,muted,1.5);
+arrow(plotLeft,plotBottom,plotLeft,49,muted,1.5);
+mark(595,268,"K_c·c₀",ink);
+mark(365,60,"α",ink);
+for(let i=0;i<48;i++){
+const a=2*i/48, b=2*(i+1)/48, h=max(a,min(b,q));
+const ya=plotBottom-4*plotHeight*a/(1+2*a+sqrt(1+4*a)), yb=plotBottom-4*plotHeight*b/(1+2*b+sqrt(1+4*b)), yh=plotBottom-4*plotHeight*h/(1+2*h+sqrt(1+4*h));
+line(plotLeft+plotWidth*a/2,ya,plotLeft+plotWidth*b/2,yb,blue,2,0.68);
+if(b>q){
+line(plotLeft+plotWidth*h/2,yh,plotLeft+plotWidth*b/2,yb,aqua,3,0.95);
+}
+}
+dash(pointX,pointY,pointX,plotBottom,gold,1,0.72);
+dash(plotLeft,pointY,pointX,pointY,gold,1,0.72);
+ring(startX,startY,4.5,muted,1.5,0.95);
+ring(pointX,pointY,8,gold,1,0.4);
+dot(pointX,pointY,4.5,gold);
+meter("各组分总浓",q,2,"mmol/L",blue);
+meter("结合比例",100*fraction,1,"%",gold);

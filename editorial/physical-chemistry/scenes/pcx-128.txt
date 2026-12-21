@@ -1,0 +1,83 @@
+同一节电池升温十度会少做多少电功？
+升至303 K
+降至283 K
+电池换温|手电筒保持关灯，沿左侧温度计的虚线找到起始液面，再看彩色液柱随电池换温升降。|T_1=293\,\mathrm K
+沿线累加|右图从灰点出发，沿蓝线逐小格累加斜率乘温差，金点与灰点的高度差就是自由能除以温度的改变量。|\frac{d(\Delta_rG_m^\circ/T)}{dT}=-\frac{\Delta_rH_m^\circ}{T^2}
+换回电功|读出金点对应的自由能除以温度，将它乘回左侧温度再取反，就得到每摩尔反应的最大电功。|W_{\max}=-\Delta_rG_m^\circ(T)
+假设标准摩尔反应焓恒为负一百二十千焦每摩尔，温度计液柱为示意，升至303 K时最大电功为88.98千焦每摩尔。
+手电筒剖面
+自由能除以温度
+调节电池温度
+===画面===
+const u=ease(t,0,0.94), temp=293+(k===0?10:-10)*u, thermal=k===0?gold:aqua;
+const g=-120+30*temp/293, q=g*1000/temp, q0=-90000/293;
+const x0=490, y0=145, x=x0+9.5*(temp-293), y=y0-5.4*(q-q0), level=205-3.25*(temp-293);
+const tangent=120000/(temp*temp)*5.4/9.5;
+box(16,15,608,270,faint,1,16);
+line(321,35,321,266,faint,1,0.6);
+box(39,79,170,62,muted,0.24,14);
+frame(39,79,170,62,muted,2,1,14);
+box(51,88,149,44,faint,0.23,8);
+box(36,88,15,44,muted,0.8,4);
+for(let i=0;i<4;i++){
+line(39,94+i*10,47,94+i*10,ink,1,0.45);
+}
+line(194,80,221,61,muted,3);
+line(194,140,221,159,muted,3);
+box(221,60,33,100,muted,0.26,8);
+frame(221,60,33,100,muted,2,1,8);
+line(252,69,252,151,blue,3,0.75);
+line(221,67,200,109,ink,2,0.48);
+line(200,111,221,153,ink,2,0.48);
+dot(204,110,5,muted);
+box(158,70,26,9,muted,0.9,3);
+box(65,92,108,36,blue,0.36+0.23*u,7);
+frame(65,92,108,36,blue,2,1,7);
+box(173,104,8,12,ink,0.75,2);
+box(70,96,98,28,thermal,0.08+0.38*u,5);
+line(78,110,88,110,ink,2,0.8);
+line(149,110,159,110,ink,2,0.8);
+line(154,105,154,115,ink,2,0.8);
+for(let i=0;i<3;i++){
+const hx=84+26*i;
+arrow(hx,k===0?54-7*u:88,hx,k===0?88:54-7*u,thermal,2,0.2+0.65*u);
+}
+line(119,129,119,157,muted,1,0.76);
+box(111,154,16,97,faint,0.56,8);
+frame(111,154,16,97,muted,1,0.85,8);
+box(115,level,8,252-level,thermal,1,4);
+dot(119,252,11,thermal);
+ring(119,252,11,ink,1,0.56);
+for(let i=0;i<9;i++){
+const ty=172.5+i*8.125;
+line(130,ty,i===4?144:139,ty,muted,1,0.75);
+}
+dash(98,205,149,205,ink,1,0.58);
+line(127,level,155,level,thermal,2);
+dot(155,level,3,thermal);
+for(let i=0;i<5;i++){
+const gx=395+i*47.5, gy=65+i*40;
+line(gx,49,gx,247,faint,1,0.53);
+line(375,gy,601,gy,faint,1,0.53);
+}
+arrow(375,247,607,247,muted,2);
+arrow(375,247,375,43,muted,2);
+mark(609,265,"T",ink);
+mark(375,28,"g/T",ink);
+for(let i=0;i<40;i++){
+const a=283+i*0.5, b=a+0.5;
+const ya=y0-5.4*(-120000/a+30000/293-q0), yb=y0-5.4*(-120000/b+30000/293-q0);
+line(x0+9.5*(a-293),ya,x0+9.5*(b-293),yb,blue,2,0.65);
+const p=lerp(293,temp,i/40), r=lerp(293,temp,(i+1)/40);
+line(x0+9.5*(p-293),y0-5.4*(-120000/p+30000/293-q0),x0+9.5*(r-293),y0-5.4*(-120000/r+30000/293-q0),thermal,3);
+}
+dash(x0,y0,x0,247,muted,1,0.64);
+dash(375,y0,x0,y0,muted,1,0.64);
+dash(x,y,x,247,thermal,1,0.7);
+dash(375,y,x,y,thermal,1,0.7);
+line(x-14,y+14*tangent,x+14,y-14*tangent,ink,1.5,0.85);
+dot(x0,y0,4,muted);
+ring(x,y,8,thermal,1,0.68);
+dot(x,y,4,thermal);
+meter("温度",temp,1,"K",blue);
+meter("最大电功",-g,2,"kJ/mol",blue);

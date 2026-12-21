@@ -1,0 +1,32 @@
+约掉后，蓝片占多少？
+增加游离配体
+圆盘示意同一批金属的组成，灰、蓝、紫分别对应空扣、单扣和双扣，面积按三项份数分配。取正文两常数时，游离浓度到1.00毫摩尔每升，三色各占三分之一。分子分母都含c_M，约去后，蓝色份额不变。
+===画面===
+const u=pow(10,-1+2*t);
+const d=1+u+u*u;
+const a=1/d;
+const b=u/d;
+const c=u*u/d;
+const cx=318;
+const cy=151;
+const rr=105;
+ring(cx,cy,rr+3,faint,2);
+for(let i=0;i<100;i++){
+const q=(i+0.5)/100;
+const angle=-pi/2+2*pi*q;
+const color=q<a?muted:(q<a+b?blue:violet);
+line(cx,cy,cx+rr*cos(angle),cy+rr*sin(angle),color,7);
+}
+ring(cx,cy,rr,ink,2);
+line(cx,cy,cx+rr*cos(-pi/2+2*pi*a),cy+rr*sin(-pi/2+2*pi*a),ink,2);
+line(cx,cy,cx+rr*cos(-pi/2+2*pi*(a+b)),cy+rr*sin(-pi/2+2*pi*(a+b)),ink,2);
+line(cx,cy,cx,cy-rr,ink,2);
+line(110,103,193,103,muted,2);
+line(443,103,529,103,blue,2);
+line(443,202,529,202,violet,2);
+mark(91,103,"M",muted);
+mark(558,103,"ML",blue);
+mark(558,202,"ML₂",violet);
+mark(318,277,"fML",blue);
+meter("游离配体",u,2,"毫摩尔/升",aqua);
+meter("活性份额",100*b,2,"%",blue);

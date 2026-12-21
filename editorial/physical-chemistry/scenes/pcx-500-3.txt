@@ -1,0 +1,34 @@
+浓度越大，pH为什么越低？
+增加金属浓度
+横轴把根号里的量取常用对数，金点沿斜线向右下方移动。开平方让对数变化减半，负号再把变化方向反过来，所以横轴读数从−11增到−9时，pH下降1，从5.5降到4.5。
+===画面===
+const concentration=0.001*pow(100,t)
+const lgValue=log10(0.00000001*concentration)
+const ph=-0.5*lgValue
+const px=167+162*(lgValue+11)
+const py=60+162*(5.5-ph)
+arrow(114,250,574,250,muted,2)
+arrow(114,250,114,30,muted,2)
+for(let i=0;i<3;i++){
+const gx=167+162*i
+const gy=60+81*i
+dash(gx,43,gx,250,faint,1)
+dash(114,gy,540,gy,faint,1)
+line(gx,246,gx,254,muted,1)
+line(110,gy,118,gy,muted,1)
+}
+line(167,60,491,222,blue,3)
+ring(167,60,5,blue,2)
+ring(491,222,5,blue,2)
+dash(114,py,px,py,muted,1)
+dash(px,py,px,250,muted,1)
+arrow(167,60,491,60,aqua,2)
+arrow(491,60,491,222,red,2)
+dot(px,py,7,gold)
+mark(72,33,"pH",ink)
+mark(598,250,"lg",ink)
+mark(167,273,"−11",ink)
+mark(491,273,"−9",ink)
+mark(81,222,"4.5",ink)
+meter("金属总浓度",concentration,3,"mol/L",blue)
+meter("酸度",ph,2,"pH",gold)

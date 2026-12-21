@@ -1,0 +1,32 @@
+负极有余量，为什么还得停？
+推进配对放电
+这组假设里，蓝色负极每送出一份电子，青绿正极就接收同一份。走到0.050摩尔时，正极的额度槽全空，负极还留0.010摩尔。min取正极的额度，乘F便得到最多能通过的电荷。
+===画面===
+const pos = 0.050
+const neg = 0.060
+const used = pos*t
+const leftPos = max(0,pos-used)
+const leftNeg = max(0,neg-used)
+frame(58,106,133,140,blue,2,1,8)
+frame(449,106,133,140,aqua,2,1,8)
+line(124,106,124,66,muted,3)
+arrow(124,66,516,66,muted,3)
+line(516,66,516,106,muted,3)
+dot(124+392*t,66,7,gold,1-0.65*ease(t,0.94,1))
+for(let i=0;i<6;i++){
+const y = 117+20*i
+const a = clip(100*leftNeg-i)
+const b = clip(100*leftPos-i)
+frame(77,y,95,12,blue,1,0.45,3)
+box(77,y,95*a,12,blue,0.85,3)
+if(i<5){
+frame(468,y,95,12,aqua,1,0.45,3)
+box(468,y,95*b,12,aqua,0.85,3)
+}
+}
+dash(191,221,449,221,muted,1,0.5)
+mark(124,269,"−",blue)
+mark(516,269,"+",aqua)
+mark(320,35,"e⁻",ink)
+meter("正极余量",leftPos,3,"mol",aqua)
+meter("负极余量",leftNeg,3,"mol",blue)

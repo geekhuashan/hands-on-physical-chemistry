@@ -1,0 +1,33 @@
+少掉的焦耳怎么换成降温？
+增大右室容积
+把少掉的能量对在横放的温度计上。Cᵥ是20.8焦耳每开尔文，所以每小格0.1开尔文对应2.08焦耳。红箭头从T₁向左量出十四焦耳时，液柱端点T₂退了约0.67开尔文。
+===画面===
+const v = 0.010+0.010*t
+const energyChange = 0.14*(1/v-200)
+const deltaT = energyChange/20.8
+const initialX = 550
+const scale = 390
+const endX = initialX+scale*deltaT
+const y = 170
+frame(107,140,465,60,muted,2,23)
+box(111,150,456,40,faint,0.6,17)
+oval(101,y,46,34,faint)
+ring(101,y,34,muted,2)
+box(100,y-7,457,14,muted,0.22,7)
+box(100,y-5,endX-100,10,gold,1,5)
+oval(100,y,22,22,gold)
+for(let i=0;i<12;i++){
+const x = initialX-39*i
+const tick = i==0 ? 18 : (i==5 ? 18 : (i==10 ? 18 : 9))
+line(x,192,x,192+tick,muted,2)
+}
+dash(initialX,101,initialX,162,muted,2)
+dash(endX,101,endX,162,muted,2)
+arrow(initialX,101,endX,101,red,4)
+dot(endX,y,5,gold)
+mark(initialX,75,"T₁",ink)
+mark(endX,75,"T₂",gold)
+mark((initialX+endX)/2,75,"ΔT",red)
+mark(330,233,"Cᵥ",muted)
+meter("温度项差",energyChange,1,"J",red)
+meter("温差",deltaT,2,"K",gold)

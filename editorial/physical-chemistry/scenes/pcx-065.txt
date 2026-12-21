@@ -1,0 +1,81 @@
+电表走一度，屋里能收几度热？
+热泵 一度电
+电阻 一度电
+暖风入屋|沿底部金线看电能怎样送进设备，再跟着右侧暖风看房间在哪里收热。|W=Pt
+追踪来路|看左侧室外机的蓝色热流是否接入，再看右图竖线怎样把总热量分成两段。|Q_h=W+Q_c
+同电比热|拖到耗完一度电，沿虚线找到终点，把纵轴的累计供热量除以横轴的累计用电量。|\varepsilon_H=\frac{Q_h}{W}
+假设设备稳定运行到各耗一千瓦时，热泵示意送热三点五千瓦时，电阻的电能若全留在室内则送热一千瓦时。
+两种暖房设备
+累计用电与热
+延长供暖时间
+===画面===
+const pump=k===0, ratio=pump?3.5:1, energy=t, heat=ratio*energy, outside=heat-energy;
+const gx=386, gy=253, dx=194, dy=56, px=gx+dx*energy, py=gy-dy*heat, wy=gy-dy*energy;
+const unitColor=pump?aqua:gold, glow=0.25+0.55*energy;
+box(20,22,274,252,faint,0.13,16);
+box(156,33,130,229,gold,0.055,9);
+line(150,39,150,260,muted,4,0.65);
+line(156,261,283,261,muted,2,0.65);
+box(31,77,83,72,blue,pump?0.16:0.05,8);
+frame(31,77,83,72,pump?blue:muted,2,pump?0.95:0.3,8);
+ring(70,111,24,pump?blue:muted,2,pump?0.68:0.28);
+for(let i=0;i<3;i++){
+const angle=i*2*pi/3+(pump?8*pi*t:0);
+line(70+5*cos(angle),111+5*sin(angle),70+19*cos(angle+0.43),111+19*sin(angle+0.43),pump?blue:muted,7,pump?0.9:0.27);
+}
+dot(70,111,5,pump?aqua:muted,pump?1:0.35);
+line(42,150,42,157,muted,3,0.55);
+line(103,150,103,157,muted,3,0.55);
+if(pump){
+line(114,100,173,100,blue,4,0.7);
+line(114,120,173,120,aqua,4,0.75);
+arrow(120,100,144,100,blue,2,0.8);
+arrow(145,120,120,120,aqua,2,0.8);
+for(let i=0;i<3;i++){
+const phase=t*3+i/3-floor(t*3+i/3);
+dot(lerp(115,172,phase),100,3,blue,0.25+0.65*sin(pi*phase));
+dot(lerp(172,115,phase),120,2,aqua,0.25+0.65*sin(pi*phase));
+}
+box(173,83,101,47,unitColor,0.16,9);
+frame(173,83,101,47,unitColor,2,0.9,9);
+line(184,115,262,115,ink,2,0.65);
+line(187,122,259,122,unitColor,3,0.83);
+}else{
+box(182,107,85,73,gold,0.13,8);
+frame(182,107,85,73,gold,2,0.85,8);
+for(let i=0;i<6;i++){
+line(193+i*12,121,205+i*12,151-30*(i-2*floor(i/2)),gold,2,0.22);
+line(193+i*12,121+30*(i-2*floor(i/2)),205+i*12,151-30*(i-2*floor(i/2)),gold,3,0.82);
+}
+line(191,181,191,190,muted,3);
+line(258,181,258,190,muted,3);
+}
+const sy=pump?136:102, dir=pump?1:-1;
+for(let i=0;i<4;i++){
+const bx=191+i*21, sway=5*sin(10*pi*t+i), reach=(pump?68:35)*(0.55+0.45*t);
+arrow(bx,sy,bx+sway,sy+dir*reach,gold,pump?3:2,glow);
+}
+const ex=pump?94:222, ey=pump?151:181;
+line(77,229,ex,229,gold,3,0.66);
+arrow(ex,229,ex,ey+3,gold,2,0.9);
+box(37,211,40,36,muted,0.23,5);
+frame(37,211,40,36,muted,2,0.9,5);
+arc(57,232,11,pi,2*pi,ink,2,0.75);
+line(57,232,57+9*cos(pi+pi*energy),232+9*sin(pi+pi*energy),gold,2);
+for(let i=1;i<5;i++){
+line(gx,gy-i*dy,gx+213,gy-i*dy,faint,1,0.45);
+}
+arrow(gx,gy,607,gy,muted,2);
+arrow(gx,gy,gx,22,muted,2);
+mark(608,273,"W",ink);
+mark(362,39,"Qₕ",ink);
+dash(gx,gy,gx+dx,gy-dy,muted,1,0.6);
+dash(gx,gy,gx+dx,gy-3.5*dy,blue,1,0.45);
+dash(gx,py,px,py,muted,1,0.7);
+line(gx,gy,px,py,gold,3,0.92);
+line(px,gy,px,wy,gold,4,0.85);
+if(pump){line(px,wy,px,py,aqua,4,0.92);}
+ring(gx,gy,4,muted,1);
+dot(px,py,5,gold);
+meter("累计用电",energy,2,"kWh",gold);
+meter("累计供热",heat,2,"kWh",gold);

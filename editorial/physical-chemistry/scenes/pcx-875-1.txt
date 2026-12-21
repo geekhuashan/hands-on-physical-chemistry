@@ -1,0 +1,30 @@
+交换编号后，哪一项变号？
+交换坐标
+用圆弧作示意，把两端的轨道取值设成一与零。蓝点是坐标1，紫圈是坐标2。交换两点，两个乘积的读数就从一与零换成零与一。相加的结果照旧，相减的结果反号，同除以√2也保留了这个关系。
+===画面===
+const angle = pi*t/2
+const other = pi/2-angle
+const x1 = 147+164*cos(angle)
+const y1 = 226-164*sin(angle)
+const x2 = 147+164*cos(other)
+const y2 = 226-164*sin(other)
+const first = cos(angle)*sin(other)
+const second = sin(angle)*cos(other)
+arc(147,226,164,-pi/2,0,faint,8)
+dash(147,62,147,226,muted,1,0.55)
+dash(147,226,311,226,muted,1,0.55)
+line(147,226,x1,y1,blue,2,0.65)
+line(147,226,x2,y2,violet,2,0.65)
+dot(147,226,4,muted)
+dot(147,62,4,ink)
+dot(311,226,4,ink)
+dot(x1,y1,8,blue)
+ring(x2,y2,13,violet,3)
+line(x1+8,y1-4,374,55,blue,1,0.55)
+line(x2+11,y2+7,441,240,violet,1,0.55)
+mark(393,53,"1",blue)
+mark(459,242,"2",violet)
+mark(120,60,"b",ink)
+mark(327,252,"a",ink)
+meter("首项乘积",first,2,"无量纲",blue)
+meter("次项乘积",second,2,"无量纲",violet)

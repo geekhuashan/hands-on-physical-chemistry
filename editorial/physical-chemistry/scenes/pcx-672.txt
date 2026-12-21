@@ -1,0 +1,78 @@
+退开挡板，怎样称出蛋白的分量？
+单分子膜
+稳定成对膜
+摊开水面|把蓝色挡板向右退，同样多的蛋白摊到更大的水面上，左侧面积读数随之增大。|c=\frac{m}{A}
+换算读数|湿纸片测得的拉力差换成表面压，再除以浓度，右图金点随膜变稀沿直线向左下走。|\frac{\pi}{c}\approx\frac{RT}{M}+B_s c
+外推称重|沿紫色虚线读纵轴截距，用气体常数乘温度再除以它，稳定成对时算出的摩尔质量翻倍。|M=\frac{RT}{\lim_{c\to0}(\pi/c)}
+假设两膜均为三百开尔文且各留一微克，斜率取相同，点数示意，单分子膜外推到每千克一百焦耳。
+浅槽与湿纸
+表面压外推
+向右退挡板
+===画面===
+const u=ease(t,0,0.94), h=ease(t,0.68,0.96);
+const q=3-2*u, area=100/q, intercept=k===0?100:50, ratio=intercept+10*q;
+const left=46, span=215, gate=left+span/q, initial=left+span/3;
+const x0=386, y0=246, dx=65, dy=1.46;
+const px=x0+dx*q, py=y0-dy*ratio, iy=y0-dy*intercept;
+const startX=x0+3*dx, startY=y0-dy*(intercept+30);
+box(20,18,274,264,faint,0.12,17);
+box(348,18,272,264,faint,0.12,17);
+box(36,94,242,149,muted,0.18,12);
+box(46,104,222,129,blue,0.13,7);
+box(left,104,gate-left,129,aqua,0.21,3);
+frame(36,94,242,149,muted,2,0.8,12);
+frame(46,104,222,129,blue,1,0.55,7);
+line(49,124,265,124,faint,1,0.30);
+line(49,215,265,215,faint,1,0.30);
+for(let i=0;i<11;i++){
+const tickX=46+i*21.5;
+line(tickX,234,tickX,239,muted,1,0.65);
+}
+dash(initial,106,initial,231,ink,1,0.53);
+for(let i=0;i<6;i++){
+const col=i%3, row=floor(i/3);
+const gx=left+(gate-left)*(0.22+0.28*col)+1.6*sin(8*u+2*i);
+const gy=151+49*row+2*cos(7*u+i), sep=k===0?10:3.3;
+if(k===1){
+line(gx,gy-sep,gx,gy+sep,violet,3,0.9);
+}
+dot(gx,gy-sep,2.7,aqua);
+dot(gx,gy+sep,2.7,k===0?aqua:violet);
+}
+box(gate-3,99,6,141,blue,1,2);
+line(gate+2,107,gate+2,229,ink,1,0.7);
+arrow(125,260,254,260,muted,1.5,0.72);
+dot(lerp(125,254,(gate-initial)/(left+span-initial)),260,3.4,gold);
+box(58,31,38,39,muted,0.30,6);
+frame(58,31,38,39,muted,1.4,0.85,6);
+line(65,57,89,57,faint,1,0.75);
+const pressure=q*ratio, needle=0.85-1.7*pressure/390;
+line(77,57,77+10*sin(needle),57-10*cos(needle),gold,1.8);
+dot(77,57,2,ink);
+line(77,70,77,94,ink,1.5,0.9);
+box(70,89,14,31,ink,0.95,2);
+arc(77,111,11,0.32,pi-0.32,aqua,1.4,0.8);
+for(let i=1;i<5;i++){
+const gy=y0-i*40;
+line(x0,gy,600,gy,faint,1,0.26);
+}
+arrow(x0,y0,604,y0,muted,1.5);
+arrow(x0,y0,x0,38,muted,1.5);
+mark(365,52,"π/c",ink);
+mark(603,265,"c",ink);
+line(x0+dx,iy-10*dy,startX,startY,blue,2,0.62);
+line(px,py,startX,startY,aqua,2.5,0.95);
+for(let i=1;i<4;i++){
+const sx=x0+i*dx, sy=iy-10*i*dy;
+line(sx,y0-3,sx,y0+3,muted,1.2);
+ring(sx,sy,3.7,aqua,1.3,0.85);
+}
+if(h>0){
+dash(x0+dx*(1-h),iy-10*dy*(1-h),x0+dx,iy-10*dy,violet,2.7);
+ring(x0,iy,5.3,violet,2,h);
+}
+dash(px,py,px,y0,gold,1,0.63);
+dash(x0,py,px,py,gold,1,0.48);
+dot(px,py,4.9,gold);
+meter("膜面积",area,1,"cm²",blue);
+meter("压浓比",ratio,1,"J/kg",gold);

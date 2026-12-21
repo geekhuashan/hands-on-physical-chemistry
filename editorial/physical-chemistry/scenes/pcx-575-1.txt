@@ -1,0 +1,36 @@
+为什么要除以q再加负号？
+缩短取样时间
+示意中，两条红带合起来是这小片时间新引发的自由基浓度。q＝2，每两份自由基耗掉一份抑制剂，所以青带只有合计的一半。时间片从1小时缩到0.5小时，消耗也减半，余量变化始终带负号。
+===画面===
+const dt = 1 - 0.75*t
+const Ri = 2
+const q = 2
+const radicals = Ri*dt
+const used = radicals/q
+const w = 190*used
+const x = 246-w
+frame(54,67,192,30,muted,1,0.45,7)
+frame(54,116,192,30,muted,1,0.45,7)
+box(x,68,w,28,red,0.19,6)
+box(x,117,w,28,red,0.19,6)
+line(x+6,82,240,82,red,5)
+line(x+6,131,240,131,red,5)
+line(246,82,291,82,red,2)
+line(246,131,291,131,red,2)
+line(291,82,291,131,red,2)
+arrow(291,106,352,106,red,2)
+ring(377,106,21,aqua,3)
+mark(377,155,"q",ink)
+arrow(400,106,419,106,aqua,2)
+frame(420,91,192,30,muted,1,0.45,7)
+box(420,92,w,28,aqua,0.24,6)
+line(426,106,414+w,106,aqua,5)
+dash(x,102,x,217,muted,1)
+dash(246,151,246,217,muted,1)
+line(x,211,246,211,gold,3)
+mark((x+246)/2,240,"Δt",ink)
+mark(151,43,"Rᵢ",ink)
+arrow(420+w,135,420+w,193,red,2)
+mark(420+w,218,"−Δ",ink)
+meter("时间片",dt,2,"小时",gold)
+meter("余量变化",-used,2,"微摩尔每升",blue)

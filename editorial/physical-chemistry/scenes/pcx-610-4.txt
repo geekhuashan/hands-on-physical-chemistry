@@ -1,0 +1,30 @@
+扩散快十倍，整体快多少？
+提高扩散能力
+灰虚线是转化常数给出的上限。扩散常数从十亿增到一百亿升每摩尔每秒，琥珀点所示的总体常数只从约九百九十万升到九百九十九万，增幅约百分之零点九。红线表示距上限还差多少。
+===画面===
+const diffusion=1e9*(1+9*t)
+const reaction=1e7
+const overall=diffusion*reaction/(diffusion+reaction)
+const x=110+450*t
+const top=67
+const scale=150/1e5
+const y=top+(reaction-overall)*scale
+arrow(85,240,594,240,muted,2)
+arrow(85,240,85,34,muted,2)
+dash(85,top,572,top,muted,2)
+dash(x,y,x,240,muted,1)
+dash(85,y,x,y,faint,1)
+mark(591,266,"kᴅ",ink)
+mark(50,40,"kₒ",ink)
+mark(598,top,"kʀ",muted)
+for(let i=0;i<72;i++){
+const d0=1e9*(1+9*i/72)
+const d1=1e9*(1+9*(i+1)/72)
+const y0=top+reaction*reaction/(d0+reaction)*scale
+const y1=top+reaction*reaction/(d1+reaction)*scale
+line(110+450*i/72,y0,110+450*(i+1)/72,y1,blue,3)
+}
+line(x,top,x,y,red,2)
+dot(x,y,6,gold)
+meter("扩散常数",diffusion/1e9,2,"GL/mol/s",blue)
+meter("总体常数",overall/1e6,3,"ML/mol/s",gold)

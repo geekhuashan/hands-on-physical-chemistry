@@ -1,0 +1,36 @@
+为什么乙醇那项要乘二？
+推进乙醇氧化
+假设两份各一摩尔的液态乙醇同时氧化。底槽左端的蓝块是发酵已放出的 69.1 千焦，两个金块各接一份乙醇放出的热。全氧化时，每份约放出 1366.8 千焦，所以负焓变要乘二，再加上发酵的负焓变。
+===画面===
+const each = 1366.8*t
+const total = 69.1+2*each
+const xStart = 54
+const scale = 532/2802.7
+const first = 69.1*scale
+const half = 1366.8*scale
+const fill = 69*(1-t)
+const left = xStart+first
+const right = left+half
+frame(xStart,225,532,30,muted,2,3)
+box(xStart,225,first,30,blue,0.85)
+line(right,225,right,255,muted,1,0.7)
+mark(31,240,"Q",ink)
+mark(320,92,"×2",ink)
+for(let i=0;i<2;i++){
+const x = 133+i*268
+const slot = left+i*half
+const cx = x+53
+box(x+2,134-fill,102,fill,aqua,0.5,2)
+line(x+2,65,x+104,65,aqua,1,0.35)
+frame(x,53,106,82,ink,2,8)
+line(x+12,47,x+94,47,muted,2)
+line(x+12,47,x+12,53,muted,2)
+line(x+94,47,x+94,53,muted,2)
+dash(cx,141,cx,215,muted,1,0.4)
+if(t>0){
+arrow(cx,141,cx,149+67*t,red,3,0.3+0.7*t)
+}
+box(slot,227,half*t,26,gold,0.8)
+}
+meter("每份氧化焓",-each,1,"kJ",aqua)
+meter("累计放热",total,1,"kJ",gold)

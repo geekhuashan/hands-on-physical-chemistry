@@ -1,0 +1,25 @@
+活度为什么要乘两次？
+缩小活度边长
+用正方形示意a_H²，青色方片的横边和竖边都代表a_H。左杯取一，方片铺满外框，Q就是1。把边长拖到0.5，面积只剩外框的四分之一，分子仍是1，所以Q变成4。
+===画面===
+const a=1-0.9*t
+const side=180*a
+const q=1/(a*a)
+box(230,57,180,180,faint,0.46)
+box(230,237-side,side,side,aqua,0.53)
+for(let i=0;i<9;i++){
+line(248+18*i,57,248+18*i,237,muted,1,0.30)
+line(230,75+18*i,410,75+18*i,muted,1,0.30)
+}
+frame(230,57,180,180,muted,2)
+frame(230,237-side,side,side,aqua,3)
+dash(230+side,237-side,230+side,257,blue,1,0.45)
+dash(202,237-side,230+side,237-side,blue,1,0.45)
+line(230,252,230+side,252,blue,3)
+line(214,237,214,237-side,blue,3)
+dot(230+side,237-side,4,gold)
+mark(174,147,"a_H",blue)
+mark(320,270,"a_H",blue)
+mark(443,147,"1",muted)
+meter("氢离子活度",a,3,"",blue)
+meter("反应商",q,2,"",aqua)

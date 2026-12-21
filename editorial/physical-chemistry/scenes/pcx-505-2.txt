@@ -1,0 +1,30 @@
+为什么是两个 F？
+增加耗锌量
+示意图把蓝色锌样片对应的电子分成两包。两包金色圆片各含 nZn 摩尔电子，每包电荷都是 FnZn，合起来就是 2FnZn。拖到末端，蓝片面积加倍，两包也各加倍，总电荷由 360 库仑增到 720 库仑。
+===画面===
+const f=96485
+const n=(360/(2*f))*(1+t)
+const r=33*sqrt(1+t)
+oval(150,149,r,0.68*r,blue,0.25)
+oval(150,143,r,0.68*r,blue,0.75)
+line(150-r,143,150-r,149,blue,2)
+line(150+r,143,150+r,149,blue,2)
+mark(150,218,"nZn",blue)
+line(205,146,281,146,muted,2)
+line(281,146,326,89,muted,2)
+line(281,146,326,204,muted,2)
+arrow(326,89,348,89,muted,2)
+arrow(326,204,348,204,muted,2)
+oval(420,89,r,0.68*r,gold,0.25)
+oval(420,84,r,0.68*r,gold,0.75)
+oval(420,204,r,0.68*r,gold,0.25)
+oval(420,199,r,0.68*r,gold,0.75)
+mark(420,84,"e⁻",ink)
+mark(420,199,"e⁻",ink)
+line(485,89,513,89,muted,2)
+line(513,89,513,204,muted,2)
+line(485,204,513,204,muted,2)
+arrow(513,146,551,146,muted,2)
+mark(575,146,"q",ink)
+meter("耗锌量",n,6,"mol",blue)
+meter("总电荷",2*f*n,0,"C",gold)

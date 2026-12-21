@@ -1,0 +1,113 @@
+---
+title: "氩没有永久偶极，怎么也会吸引？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-886"
+summary: "中空玻璃的说明写着充氩，氩原子没有永久偶极矩，两个原子靠近时却仍能相互吸引。"
+tags: ["生活里的物理化学"]
+---
+
+指腹抹过一块中空玻璃，油印被拖成一道亮弧，里面的氩却连轮廓都看不见。屏幕上，同一对氩原子各走一遍，一次停在1.20纳米，一次停在0.60纳米。两次的平均偶极都为零，能量读数却拉开了。
+
+把两档终点放在一起猜一猜，中心距减半，降能的绝对值会变成几倍？
+
+<Experiment name="pcx-886" revision="662159da64d74f2c" />
+
+滑杆改变的是两团圆云的中心距。切换两档终点，沿金点的虚线读能量，再看青色轮廓怎样沿轴向同向位移拉长。轮廓把两团云的位移相关放大给你看，金点则显示这种相关能让共同的基态降多少能量。
+
+## 两团圆云能一起偏吗
+
+电子云画的是位置概率。氩的正负电荷中心平均重合，沿任一方向的偶极取平均都是零。把同一间距下的电耦合想象成可以开关，关掉时两个基态各自独立，打开后，两边的偶极涨落就能相关。把共同偏移理解成一个电子先动、另一个随后跟上，会凭空添出两条确定的轨迹。
+
+沿两颗原子的连线画一根$z$轴，再画两根横轴。要比较朝不同方向的偏移怎样改变能量，就得给三个方向分别记账。
+
+$$
+V_{dd}=\frac{p_{1x}p_{2x}+p_{1y}p_{2y}-2p_{1z}p_{2z}}{4\pi\varepsilon_0r^3}
+$$
+
+<StepFigure name="pcx-886-1" revision="bd287cc6dd34b60d" />
+
+$r$是以米计的中心距，$p$是以库仑米计的偶极矩，下标指出哪颗原子和哪个方向。$\varepsilon_0$是真空介电常数，$V_{dd}$以焦耳计。同向偏移时，两项横向乘积抬高能量，轴向乘积却带着负号，权重还是两倍。
+
+## 一阶算出零，账还没算完
+
+未耦合时，两边独立，乘积的平均等于两个平均值相乘，所以一阶修正为零。打开耦合后，联合基态能掺入少量激发态。要算这种调整带来的能量变化，就得同时看耦合有多强、激发有多贵。
+
+$$
+\Delta E^{(2)}=-\sum_{n>0}\frac{|\langle n|V_{dd}|0\rangle|^2}{E_n-E_0}
+$$
+
+<StepFigure name="pcx-886-2" revision="12cc4c400065cbad" />
+
+$|0\rangle$和$|n\rangle$分别是未耦合的联合基态和激发态，$E$是以焦耳计的能量。分子把两态间以焦耳计的耦合强度取模平方，分母是正的激发能。平方除以能量仍是焦耳，前面的负号让修正向下。
+
+耦合随距离按三次方的倒数减弱，平方就变成六次方的倒数。把与距离无关的因子收进一个系数，就能读出整条曲线。
+
+$$
+U(r)\simeq-\frac{C_6}{r^6}
+$$
+
+<small className="pc-formula-note">把两份随距离拉远而减弱的耦合强度相乘，距离的三次方就在分母里出现两遍。</small>
+
+无限远处取零，$U$为负，$C_6$为正，单位是焦耳乘米的六次方。想看力，就在金点旁截一小段曲线，把两端的能量差除以间距差。两点贴得越近，割线越接近切线。切线斜率为正，径向力取负斜率，指向间距变小的一侧。
+
+## 用弹簧给曲线定个刻度
+
+把每颗氩的电子响应近似成三个方向相同的量子振子。有效电荷$q$以库仑计，质量$m$以千克计，角频率$\omega$以弧度每秒计。电场$E$用$qE$拉动小球，弹簧用$m\omega^2x$拉回。两力平衡，再用$p=qx=\alpha E$，就能把容易测的极化率和零场下的位移方差连起来。
+
+$$
+\alpha=\frac{q^2}{m\omega^2},\qquad \langle x^2\rangle=\frac{\hbar}{2m\omega}=\frac{I\alpha}{2q^2}
+$$
+
+<StepFigure name="pcx-886-3" revision="c1bef37a37a09492" />
+
+$x$以米计，$\alpha$以库仑米平方每伏计。约化普朗克常数$\hbar$以焦耳秒计，乘上$\omega$得到单振子的激发能$I$，因此方差也能用$I$和$\alpha$来写。
+
+每个方向的耦合同时拨动两个振子，激发要付$2I$。把两个偶极各写成$qx$再平方，三个方向的权重平方加起来是$1+1+4=6$。
+
+$$
+U(r)\simeq-\frac{6q^4\langle x^2\rangle^2}{2I(4\pi\varepsilon_0)^2r^6}
+$$
+
+<small className="pc-formula-note">沿连线的耦合强度是单个横向的两倍，平方后抵四份，再添两条横向各一份。</small>
+
+两份位移方差相乘，代入后分母里的$q^4$与分子约掉，两份$I$也约掉一份。取出六次方距离前的正系数，就得到伦敦模型的估计。
+
+$$
+C_6\simeq\frac{3I\alpha^2}{4(4\pi\varepsilon_0)^2}
+$$
+
+<StepFigure name="pcx-886-4" revision="75a3e1a2cba7b500" />
+
+<figure className="pc-model not-prose"><fieldset><legend>两粒子间距增至原来的几倍</legend><div className="pc-choices"><label><input name="pc-H10-14" className="pc-choice-0" type="radio" value="0" defaultChecked />1 倍</label><label><input name="pc-H10-14" className="pc-choice-1" type="radio" value="1" />1.5 倍</label><label><input name="pc-H10-14" className="pc-choice-2" type="radio" value="2" />2 倍</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">色散吸引能的绝对值 <strong>100 %</strong></span><span className="pc-now pc-now-1">色散吸引能的绝对值 <strong>8.78 %</strong></span><span className="pc-now pc-now-2">色散吸引能的绝对值 <strong>1.56 %</strong></span></div><div className="pc-row pc-row-0"><span>1 倍</span><span><b style={{width:"100.000%"}} /></span><span>100 %</span></div><div className="pc-row pc-row-1"><span>1.5 倍</span><span><b style={{width:"8.780%"}} /></span><span>8.78 %</span></div><div className="pc-row pc-row-2"><span>2 倍</span><span><b style={{width:"1.560%"}} /></span><span>1.56 %</span></div><figcaption>在适用负六次方项的距离范围内，仅比较色散吸引项。初值取 100%，间距翻倍时只剩六十四分之一。</figcaption></figure>
+
+## 半格距离，差了多少
+
+氩的极化率体积$\alpha/(4\pi\varepsilon_0)$取$1.64\times10^{-30}$立方米。真实氩有多种激发能，这里用约15.8电子伏的电离能尺度代表$I$。每电子伏约合$1.602\times10^{-19}$焦耳，乘上体积的平方就得到所需量纲。
+
+$$
+\begin{gathered}C_6\simeq\frac34(15.8\times1.602\times10^{-19})(1.64\times10^{-30})^2\\\simeq5.1\times10^{-78}\,\mathrm{J\,m^6}\end{gathered}
+$$
+
+<StepFigure name="pcx-886-5" revision="d76a13d330580a7e" />
+
+把0.60纳米换成$6.0\times10^{-10}$米，用它的六次方去除系数，米的六次方约掉，留下焦耳。
+
+$$
+U(0.60\,\mathrm{nm})\simeq-1.1\times10^{-22}\,\mathrm{J}
+$$
+
+<small className="pc-formula-note">在零点六纳米处往能量曲线上找点，从零能量线往下量，就是这段间距上的降能。</small>
+
+把距离加倍到1.20纳米，降能的绝对值只剩六十四分之一，约$1.7\times10^{-24}$焦耳。六十四倍比的是能量。再往近处挤，电子云显著重叠时，强排斥会盖过这条曲线。拉得足够远，电磁传播延迟也会改写距离规律。
+
+再擦一下玻璃，亮弧断成两截。夹层里的氩仍有微弱的色散吸引，窗户保温还得算气体怎样传热。手指沿着剩下的半道亮弧划过去，想想刚才那半截间距，金点一下沉了多深。
+
+<small>生活里的物理化学　·　886　·　[知识树 · 色散作用的量子相关来源](/topics/physical-chemistry#s-H10.11)</small>
+
+<details>
+<summary>对照课本　·　胡英《物理化学》第六版下册，§H10.11「分子间力」，第 428–437 页</summary>
+
+先将电荷分布展开为电荷、偶极和更高多极矩，再按热取向平均得到温度相关的静电作用。式（10-88）的 μ<sub>in</sub>d=αF 引出诱导极化，电子涨落相关则给出色散吸引。将远程负六次方吸引与短程排斥合并，式（10-96）以 ε、σ 构造伦纳德－琼斯势，另与硬球、方阱等模型比较。之后讨论氢键方向性与网络、憎水转移中的焓熵贡献，最后以原子力显微镜说明作用力如何联系到实验可测信号。 近距离的排斥与吸引怎样抵消，见上册气体一章的位能曲线算例。
+
+</details>

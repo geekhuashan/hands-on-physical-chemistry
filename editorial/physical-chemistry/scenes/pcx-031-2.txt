@@ -1,0 +1,33 @@
+二次项把曲线抬高多少？
+增大摩尔密度
+示意用后文的系数。灰虚线是只算一次项的1+Bc，金点还加上了Cc²。沿金点所在的竖线看，紫色一截就是二次项。c从0.20增到0.30，变为原来的1.5倍，这截就从0.0008增到0.0018，变为2.25倍。
+===画面===
+const B=-0.100
+const C=0.0200
+const c=0.20+0.10*t
+const x=87+1580*c
+const base=46-6400*B*c
+const z=1+B*c+C*c*c
+const y=46+6400*(1-z)
+arrow(87,251,87,27,muted,2)
+arrow(87,251,587,251,muted,2)
+dash(87,46,561,46,muted,1)
+dash(87,46,561,238,muted,2)
+mark(56,35,"Z",ink)
+mark(68,59,"1",muted)
+mark(605,251,"c",ink)
+for(let i=0;i<60;i++){
+const a=0.005*i
+const b=a+0.005
+line(87+1580*a,46-6400*(B*a+C*a*a),87+1580*b,46-6400*(B*b+C*b*b),blue,3)
+}
+dash(x,base,x,250,muted,1)
+line(x,base,x,y,violet,5)
+line(x-12,base,x,base,violet,2)
+dot(x,y,4,gold)
+line(x+5,(base+y)/2,x+17,y-15,violet,1.5)
+line(x+17,y-15,x+17,y-30,violet,1.5)
+mark(x+17,y-48,"Cc²",violet)
+dot(87,46,4,blue)
+meter("摩尔密度",c,3,"mol/L",blue)
+meter("二次项",C*c*c,5,"",violet)

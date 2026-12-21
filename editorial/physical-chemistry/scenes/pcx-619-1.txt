@@ -1,0 +1,26 @@
+第三格为什么要乘两次p？
+调高续传率
+示意纸带上，第一格全满。到第三格得连过两次续传关，p为0.75时，蓝色填满0.75×0.75，也就是56.25%。下方把每列的蓝色份额接起来，前八格合起来约有3.60步。
+===画面===
+const p=lerp(0.75,0.90,t);
+const total=(1-pow(p,8))/(1-p);
+const h=96;
+const base=159;
+frame(76,55,488,113,muted,1,0.65,5);
+for(let i=0;i<8;i++){
+const x=85+60*i;
+const f=pow(p,i);
+const s=(1-f)/(1-p);
+const left=86+68*s;
+box(x,base-h*f,50,h*f,blue,0.72,2);
+frame(x,base-h,50,h,muted,1,0.55,2);
+box(left,226,68*f,20,blue,0.72,2);
+line(left,226,left,246,ink,1,0.55);
+}
+frame(85,225,68*total+2,22,muted,1,0.7,2);
+line(86+68*total,222,86+68*total,251,gold,2);
+mark(110,37,"1",ink);
+mark(170,37,"p",ink);
+mark(230,37,"p²",ink);
+meter("续传率",100*p,1,"% ",blue);
+meter("前八格",total,2,"步",blue);

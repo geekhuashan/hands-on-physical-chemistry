@@ -1,0 +1,31 @@
+每摩尔降得狠，整槽也更多？
+减少蓝液占比
+蓝扇形表示蓝液的摩尔分数。298开尔文下，总量为1摩尔，蓝液从一半减到百分之一。蓝液的每摩尔势差更负，但它的用量更少，两种组分合计的混合自由能变化由约负1.72升至负0.139千焦，箭头缩短。
+===画面===
+const x = 0.5-0.49*t;
+const rt = 8.314*298;
+const dg = rt*(x*log(x)+(1-x)*log(1-x));
+const radius = 98;
+const length = -dg/1717.368*180;
+oval(205,160,radius,radius,aqua,0.16);
+for(let i=0;i<100;i++){
+const aa = -pi/2+2*pi*x*i/100;
+const ab = -pi/2+2*pi*x*(i+1)/100;
+line(205,160,205+radius*cos(aa),160+radius*sin(aa),blue,3);
+line(205,160,205+radius*cos(ab),160+radius*sin(ab),blue,3);
+}
+ring(205,160,radius,ink,2);
+line(205,160,205,62,ink,2);
+line(205,160,205+radius*cos(-pi/2+2*pi*x),160+radius*sin(-pi/2+2*pi*x),ink,2);
+arc(205,160,113,-pi/2,-pi/2+2*pi*x,blue,3);
+mark(205+132*cos(-pi/2+pi*x),160+132*sin(-pi/2+pi*x),"xᵢ",blue);
+mark(80,160,"xⱼ",aqua);
+line(397,52,568,52,muted,2);
+dash(450,52,450,250,faint,1);
+arrow(450,52,450,52+length,gold,5);
+dot(450,52+length,6,gold);
+line(438,52+length,462,52+length,gold,2);
+mark(588,52,"0",muted);
+mark(503,52+length,"ΔG",gold);
+meter("蓝液占比",x,2,"",blue);
+meter("混合自由能",dg/1000,3,"kJ",gold);

@@ -1,0 +1,77 @@
+抬高盒顶，哪种站法掉能量最快？
+抬到2纳米
+抬到1.5纳米
+抬高盒顶|拖动顶板，底边长度保持不变，金色竖波的两拱随盒高拉宽，中间的波节仍在正中。|L_i=n_i\lambda_i/2
+分向记账|把三个方向的动能相加，右图青线对应竖排两拱，紫线叠着横向两种排法。|E=\frac{h^2}{8m}\sum_i\frac{n_i^2}{L_i^2}
+读出能差|沿金色竖线读两档之间的能差，两条曲线都向下，竖排两拱的降幅是另一档的四倍。|\Delta E=3A(L^{-2}-L_z^{-2})
+假设电子处在无限深势箱中，底边各一纳米，曲线示意总能量，盒高两纳米时能差约为一点三五乘十的负十九次方焦耳。
+积木盒与驻波
+三态能量
+抬高顶板
+===画面===
+const u=ease(t,0,0.92), height=1+(k===0?1:0.5)*u, rise=72*height, lid=247-rise;
+const unit=pow(6.626,-0+2)/(8*9.11), gap=3*unit*(1-1/(height*height));
+const gx=382, gy=252, span=213, scale=47, xNow=gx+span*(height-1);
+const eLow=2+4/(height*height), eHigh=5+1/(height*height), yLow=gy-scale*(eLow-2.5), yHigh=gy-scale*(eHigh-2.5);
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+line(321,43,321,257,faint,1,0.55);
+box(64,lid,152,rise,blue,0.07,0);
+line(64,247,112,223,muted,1,0.48);
+line(112,223,264,223,muted,1,0.48);
+line(112,223,112,lid-24,muted,1,0.42);
+line(264,223,264,lid-24,blue,2,0.7);
+line(64,247,64,lid,blue,2,0.8);
+line(216,247,216,lid,blue,2,0.8);
+line(64,247,216,247,blue,3,0.95);
+line(216,247,264,223,blue,3,0.95);
+dash(64,175,216,175,muted,1,0.62);
+dash(216,175,264,151,muted,1,0.62);
+line(64,lid,112,lid-24,blue,3,0.95);
+line(112,lid-24,264,lid-24,blue,3,0.95);
+line(264,lid-24,216,lid,blue,3,0.95);
+line(216,lid,64,lid,blue,3,0.95);
+for(let i=0;i<7;i++){
+const tickY=247-24*i;
+line(55,tickY,61,tickY,muted,1,0.65);
+}
+dash(147,231,147,231-rise,muted,1,0.65);
+for(let i=0;i<48;i++){
+const a=i/48,b=(i+1)/48;
+line(147+21*sin(2*pi*a),231-rise*a,147+21*sin(2*pi*b),231-rise*b,gold,2.8);
+line(64+152*a,247-13*sin(pi*a),64+152*b,247-13*sin(pi*b),aqua,2.5);
+line(216+48*a,247-24*a+13*sin(pi*a),216+48*b,247-24*b+13*sin(pi*b),violet,2.5);
+}
+dot(147,231,3,ink);
+dot(147,231-rise/2,3.6,ink);
+dot(147,231-rise,3,ink);
+arrow(274,lid-10,274,lid-34,gold,2,0.76);
+for(let i=0;i<4;i++){
+const yy=gy-scale*(i+0.5);
+line(gx,yy,595,yy,faint,1,0.55);
+}
+for(let i=0;i<4;i++){
+const xx=gx+span*(i+1)/4;
+line(xx,gy,xx,72,faint,1,0.55);
+}
+arrow(gx,gy,603,gy,muted,1.5);
+arrow(gx,gy,gx,62,muted,1.5);
+mark(373,46,"E",ink);
+mark(602,269,"Lz",ink);
+for(let i=0;i<64;i++){
+const a=i/64,b=(i+1)/64, qa=1/pow(1+a,2), qb=1/pow(1+b,2);
+const ca=min(a,height-1), cb=min(b,height-1), ra=1/pow(1+ca,2), rb=1/pow(1+cb,2);
+line(gx+span*a,gy-scale*(4*qa-0.5),gx+span*b,gy-scale*(4*qb-0.5),aqua,2,0.3);
+line(gx+span*a,gy-scale*(2.5+qa),gx+span*b,gy-scale*(2.5+qb),violet,2,0.3);
+if(ca<cb){
+line(gx+span*ca,gy-scale*(4*ra-0.5),gx+span*cb,gy-scale*(4*rb-0.5),aqua,3);
+line(gx+span*ca,gy-scale*(2.5+ra),gx+span*cb,gy-scale*(2.5+rb),violet,3);
+}
+}
+ring(gx,gy-3.5*scale,5.5,ink,1.5,0.85);
+dash(xNow,gy,xNow,yLow,muted,1,0.8);
+line(xNow,yHigh,xNow,yLow,gold,2,0.95);
+dot(xNow,yHigh,4.8,violet);
+dot(xNow,yLow,4.3,aqua);
+meter("盒高",height,2,"nm",blue);
+meter("两档能差",gap,2,"10⁻¹⁹ J",gold);

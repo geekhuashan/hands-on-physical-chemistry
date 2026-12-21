@@ -1,0 +1,82 @@
+同样滴碱，两杯读数往哪走？
+醋酸杯
+盐酸杯
+滴碱入杯|拖动滑条让滴管继续加碱，两个杯子的液面都会随加入的体积抬高。|x=c_bv
+看清离子|看探头间金色钠离子逐渐增多，青色阴离子与紫色氢离子的变化取决于选了哪杯。|\kappa V\simeq\sum_i\lambda_i n_i
+读出升降|沿右图曲线看金点，用离子贡献之和除以抬高后的总体积，就能读出电导率的升降。|\kappa\simeq\frac{\sum_i\lambda_i n_i}{V_0+v}
+假设二十五摄氏度且体积可相加，液面升幅放大示意，醋酸杯加碱六毫升时约为零点五一五毫西门子每厘米。
+滴管与探头
+电导率曲线
+继续滴加碱液
+===画面===
+const u=ease(t,0,0.91), v=4+2*u, x=0.1*v, volume=100+v;
+const sodium=50.1*x, hydrogen=349.6*(1-x), chloride=76.3, acetate=40.9*x;
+const conductivity=(k===0?sodium+acetate:sodium+hydrogen+chloride)/volume;
+const surface=153-18*u, graphX=389+201*u, floorValue=k===0?0.28:2.10, scaleY=k===0?585:190, graphY=245-scaleY*(conductivity-floorValue);
+const startY=245-scaleY*((k===0?36.4:306.10)/104-floorValue);
+box(52,117,213,143,blue,0.06,16);
+box(53,surface,211,259-surface,blue,0.21,13);
+box(61,surface+7,195,250-surface,aqua,0.045,10);
+line(58,surface,259,surface,aqua,2.5,0.9);
+dash(58,153,258,153,ink,1,0.28);
+frame(52,117,213,143,muted,2,0.75,16);
+oval(158,117,106,10,blue,0.14);
+line(55,117,262,117,muted,2,0.62);
+for(let i=0;i<6;i++){
+const tickY=139+17*i;
+line(247,tickY,261,tickY,muted,1,0.55);
+}
+box(108,23,31,25,muted,0.85,11);
+box(113,42,21,43,blue,0.42,6);
+frame(113,42,21,43,ink,1.4,0.78,6);
+line(118,58,129,58,aqua,2,0.8);
+box(121,81,5,15,muted,0.95,2);
+const phase=9*u-floor(9*u), dropY=101+(surface-103)*phase*phase, dropOpacity=1-ease(t,0.86,0.91);
+oval(123,dropY,3.4,5.2,aqua,dropOpacity);
+oval(123,surface+1,5+17*phase,2+2*phase,aqua,0.33*(1-phase)*dropOpacity);
+box(168,81,54,24,muted,0.87,6);
+box(175,87,40,10,blue,0.42,3);
+line(179,103,179,238,muted,5,0.9);
+line(211,103,211,238,muted,5,0.9);
+line(179,162,179,238,ink,3,0.89);
+line(211,162,211,238,ink,3,0.89);
+mark(195,66,"κ",ink);
+for(let i=0;i<10;i++){
+const col=i-5*floor(i/5), row=floor(i/5), weight=clip(10*x-i);
+const particleX=183+4*col;
+const sway=2*sin(9*u+1.8*i);
+dot(particleX+sway,183+42*row,3.5,gold,weight);
+dot(particleX-sway+6,195+42*row,3.3,aqua,k===0?weight:1);
+dot(particleX+sway,183+42*row,3.3,k===0?muted:violet,(1-weight)*(k===0?0.55:0.94));
+}
+arrow(184,179,190+9*x,179,gold,2,0.85);
+arrow(206,201,194,201,aqua,2,0.83);
+if(k===1){
+arrow(184,222,205,222,violet,2,0.85);
+}
+for(let i=0;i<6;i++){
+const gridX=389+40.2*i, gridY=48+39.4*i;
+line(gridX,48,gridX,245,faint,1,0.48);
+line(382,gridY,595,gridY,faint,1,0.48);
+}
+arrow(382,245,608,245,muted,1.7,0.9);
+arrow(382,245,382,36,muted,1.7,0.9);
+mark(363,44,"κ",ink);
+mark(606,265,"v",ink);
+for(let i=0;i<50;i++){
+const a=i/50, b=(i+1)/50, reached=min(b,u);
+const va=4+2*a, vb=4+2*b, vr=4+2*reached;
+const ya=245-scaleY*((k===0?9.1*va:425.9-29.95*va)/(100+va)-floorValue);
+const yb=245-scaleY*((k===0?9.1*vb:425.9-29.95*vb)/(100+vb)-floorValue);
+const yr=245-scaleY*((k===0?9.1*vr:425.9-29.95*vr)/(100+vr)-floorValue);
+line(389+201*a,ya,389+201*b,yb,blue,2,0.42);
+if(u>a){
+line(389+201*a,ya,389+201*reached,yr,aqua,3,0.95);
+}
+}
+dash(graphX,graphY,graphX,245,gold,1.3,0.7);
+dash(382,graphY,graphX,graphY,gold,1.3,0.7);
+ring(389,startY,5,ink,1.4,0.8);
+dot(graphX,graphY,5,gold);
+meter("加碱量",v,2,"mL",blue);
+meter("电导率",conductivity,3,"mS/cm",blue);

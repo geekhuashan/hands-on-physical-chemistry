@@ -1,0 +1,81 @@
+同样多的干燥剂遇水差多少热？
+氧化钙
+氧化镁
+遇水合并|看杯里蓝色氧化物与青色水粒逐组靠拢，每消耗一份氧化物就生成一份氢氧化物。|n_{\text{产}}=\xi
+同源相消|每组彩点的种类和数目都没变，两边所需的参考单质等量，故在焓差中抵消。|\sum_i\nu_i a_{ei}=0
+读出放热|沿斜线滑到终点，金点比起始虚线低了多少，右侧读数就累计放出了多少热。|Q_{\rm out}=-\xi\sum_i\nu_i\Delta_f H_{m,i}^\circ
+假设在二十五摄氏度和一百千帕下仅做体积功，各取零点一摩尔纯氧化物与液态水完全反应，氧化钙放热六点五二千焦。
+干燥剂遇水
+反应焓轨迹
+推进水合
+===画面===
+const u=ease(t,0,0.95), extent=0.100*u, oxide=k===0?635.1:601.6, product=k===0?986.1:924.7;
+const initial=0.100*(oxide+285.8), released=extent*(product-oxide-285.8), grain=k===0?blue:violet;
+const y0=42+14*(initial-88), y1=42+14*(0.100*product-88), px=393+159*u, py=lerp(y0,y1,u);
+box(0,0,640,300,faint);
+line(320,27,320,273,faint,1,0.6);
+box(74,31,166,72,muted,0.17,12);
+frame(74,31,166,72,muted,2,1,12);
+box(76,42,162,50,grain,0.16,6);
+line(79,42,235,42,muted,1);
+line(79,92,235,92,muted,1);
+for(let i=0;i<15;i++){
+const sx=85+10*i;
+line(sx,34,sx,40,muted,1,0.7);
+line(sx,94,sx,100,muted,1,0.7);
+}
+for(let i=0;i<3;i++){
+const sx=136+21*i;
+dot(sx,67,6,grain);
+dot(sx+5,70,3,ink,0.8);
+}
+box(54,150,206,113,aqua,0.07,12);
+box(55,169,204,94,aqua,0.09,10);
+line(56,169,258,169,aqua,1,0.55);
+line(52,146,55,253,muted,3);
+arc(65,253,10,pi/2,pi,muted,3);
+line(65,263,249,263,muted,3);
+arc(249,253,10,0,pi/2,muted,3);
+line(259,253,262,146,muted,3);
+line(45,146,59,146,muted,2);
+line(255,146,269,146,muted,2);
+for(let i=0;i<3;i++){
+line(239,182+23*i,253,182+23*i,muted,1,0.7);
+const sx=106+51*i, sy=139-13*u;
+arrow(sx,sy,sx,sy-14,gold,2,0.85*sin(pi*u));
+}
+for(let i=0;i<10;i++){
+const cx=77+36*(i-5*floor(i/5)), cy=194+42*floor(i/5), f=clip(10*u-i);
+const mx=cx-7+7*f, wx=cx+9-5*f;
+oval(cx,cy,13,15,gold,0.18*f);
+line(mx,cy,mx-5,cy+7,grain,2);
+line(mx,cy,wx,cy-4,gold,2,f);
+line(wx,cy-4,wx-5,cy-10,aqua,1.5);
+line(wx,cy-4,wx+6,cy-9,aqua,1.5);
+dot(mx,cy,4.6,grain);
+dot(mx-5,cy+7,3.1,aqua);
+dot(wx,cy-4,3.1,aqua);
+dot(wx-5,cy-10,2,ink);
+dot(wx+6,cy-9,2,ink);
+}
+for(let i=0;i<5;i++){
+const gy=50+40*i;
+line(380,gy,574,gy,faint,1,0.65);
+}
+arrow(380,232,380,28,muted,2);
+arrow(380,232,594,232,muted,2);
+mark(359,38,"H",ink);
+mark(605,233,"ξ",ink);
+dash(380,y0,568,y0,muted,1,0.7);
+dash(393,y0,552,y1,grain,2,0.55);
+line(393,y0,px,py,grain,3);
+ring(552,y1,5,grain,1.5);
+dot(393,y0,3.5,ink,0.85);
+dash(px,py,px,232,gold,1,0.55);
+dash(px,py,568,py,gold,1,0.65);
+if(py-y0>7){
+arrow(568,y0,568,py,gold,2);
+}
+dot(px,py,5,gold);
+meter("反应进度",extent,3,"mol",blue);
+meter("累计放热",released,2,"kJ",blue);

@@ -1,0 +1,43 @@
+条切细了，功为何更准？
+切细体积格
+每条蓝柱用左端较高的p乘格宽，曲线上方的红角就是多算的功。把50到60毫升切得更细，红角变薄，窄条总和往1.09焦耳靠拢。曲线按体积的倒数下降，整片面积由ln(60/50)算出。
+===画面===
+const span=log(60/50)
+const count=2+22*t
+const ratio=exp(span/count)
+const full=floor(count)
+const upper=6*(full*(ratio-1)+60/(50*pow(ratio,full))-1)
+const exact=6*span
+dash(87,80,566,80,muted,1,0.53)
+dash(110,238,110,49,muted,1,0.38)
+dash(565,238,565,80,muted,1,0.48)
+for(let i=0;i<24;i++){
+const left=50*pow(ratio,i)
+const right=min(60,left*ratio)
+if(right>left){
+const x=110+45.5*(left-50)
+const width=45.5*(right-left)
+const y=235-9300/left
+box(x,y,width,235-y,blue,0.22)
+line(x,y,x,235,blue,1,0.64)
+line(x,y,x+width,y,blue,1.5,0.8)
+for(let j=0;j<12;j++){
+const v=left+(right-left)*(j+0.5)/12
+const edge=235-9300/v
+box(x+width*j/12,y,width/12,edge-y,red,0.59)
+}
+}
+}
+for(let i=0;i<100;i++){
+const v=50+i/10
+line(110+4.55*i,235-9300/v,110+4.55*(i+1),235-9300/(v+0.1),ink,2)
+}
+arrow(87,235,594,235,muted,2)
+arrow(87,235,87,34,muted,2)
+mark(62,49,"p",muted)
+mark(601,265,"V",muted)
+mark(110,263,"50",ink)
+mark(565,263,"60",ink)
+mark(58,80,"100",muted)
+meter("窄条总功",upper,3,"J",blue)
+meter("多算的功",1000*(upper-exact),1,"mJ",red)

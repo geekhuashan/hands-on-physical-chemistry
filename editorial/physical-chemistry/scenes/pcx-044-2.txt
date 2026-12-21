@@ -1,0 +1,36 @@
+换个顺序，多出的能量呢？
+缩小矩形
+示意中，蓝边沿 x 升温，青边沿 y 压进。两条路都到同一个金点，红竖段就是两种走法各自多出的能量。两条边都缩成一半，红段只剩四分之一。用同一红段除以两个边长之积，就得到式子两侧对应的斜率变化率。
+===画面===
+const s=lerp(2.4,1.2,t)
+const dx=s
+const dy=0.01*s
+const extra=100*dx*dy
+const bx=270+93*s
+const by=223-15*s
+const cx=270-63*s
+const cy=223-34*s
+const ex=bx-63*s
+const ey=223-49*s
+const top=ey-11*extra
+line(270,245,bx,245,muted,2)
+line(bx,245,ex,245-19*s,faint,2)
+line(ex,245-19*s,cx,245-19*s,faint,2)
+line(cx,245-19*s,270,245,muted,2)
+dash(270,245,270,223,muted,1)
+dash(bx,245,bx,by,muted,1)
+dash(cx,245-19*s,cx,cy,muted,1)
+dash(ex,245-19*s,ex,ey,muted,1)
+arrow(270,223,bx,by,blue,3)
+arrow(270,223,cx,cy,aqua,3)
+arrow(bx,by,ex,top,aqua,3)
+arrow(cx,cy,ex,top,blue,3)
+dash(bx,by,ex,ey,aqua,2,0.6)
+dash(cx,cy,ex,ey,blue,2,0.6)
+arrow(ex,ey,ex,top,red,3)
+dot(270,223,5,ink)
+dot(ex,top,6,gold)
+mark((270+bx)/2,268,"dx",blue)
+mark((270+cx)/2-13,254,"dy",aqua)
+meter("升温幅度",dx,1,"K",blue)
+meter("多出能量",extra,2,"J",red)

@@ -1,0 +1,31 @@
+目标贴近零，轮数为何还涨？
+降低目标温度
+蓝线每向右一轮，高度就减半。青线从70 K降到约0.27 K，金点在横轴上的投影从2移到10。横轴位置表示轮数下界，每把正的目标温度再减半，交点便再往右一轮。
+===画面===
+const lower=2+8*t
+const target=280*pow(0.5,lower)
+const left=82
+const base=245
+const step=43
+const scale=0.70
+const gx=left+step*lower
+const gy=base-scale*target
+dash(left,base-35*scale,left+10*step,base-35*scale,faint,1)
+dash(left+3*step,base-35*scale,left+3*step,base,muted,1)
+arrow(left,base,left+11*step,base,muted,2)
+arrow(left,base,left,39,muted,2)
+for(let i=0;i<80;i++){
+const a=i/8
+const b=(i+1)/8
+line(left+step*a,base-scale*280*pow(0.5,a),left+step*b,base-scale*280*pow(0.5,b),blue,2.5)
+}
+line(left,gy,gx,gy,aqua,2)
+dash(gx,gy,gx,base+12,gold,2)
+ring(gx,gy,5,gold,2.5)
+dot(gx,base+12,3,gold)
+mark(53,55,"T",ink)
+mark(575,245,"n",ink)
+mark(63,274,"0",ink)
+mark(53,max(82,gy-8),"T*",aqua)
+meter("目标温度",target,2,"K",aqua)
+meter("轮数下界",lower,2,"轮",gold)

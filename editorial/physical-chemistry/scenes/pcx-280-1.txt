@@ -1,0 +1,32 @@
+生成一份C，要扣掉多少料？
+推进反应进度
+蓝、绿圆片分别代表A、B，金色圆片代表C，每片示意0.100毫摩尔。拖到ξ为0.500毫摩尔，蓝绿各少五片，金色多五片。两边同步扣除，正是a−ξ和b−ξ，不能拿蓝色的余量替绿色付款。
+===画面===
+const x = 0.001*t;
+const q = x/0.0001;
+line(85,100,555,100,faint,2);
+line(85,200,555,200,faint,2);
+arrow(255,150,365,150,muted,3);
+mark(135,40,"A",blue);
+mark(255,40,"B",aqua);
+mark(465,40,"C",gold);
+for(let i=0;i<10;i++){
+const col = i-5*floor(i/5);
+const row = floor(i/5);
+const remain = clip(i+1-q);
+const made = clip(q-i);
+ring(85+col*24,125+row*48,9,faint,1);
+ring(205+col*24,125+row*48,9,faint,1);
+dot(85+col*24,125+row*48,8*sqrt(remain),blue);
+dot(205+col*24,125+row*48,8*sqrt(remain),aqua);
+ring(405+col*26,125+row*48,10,faint,1);
+dot(405+col*26,125+row*48,9*sqrt(made),gold);
+}
+line(65,225,320,225,muted,2);
+line(65,215,65,225,muted,2);
+line(320,215,320,225,muted,2);
+line(380,225,535,225,muted,2);
+mark(190,260,"a−ξ",blue);
+mark(460,260,"ξ",gold);
+meter("反应进度",x*1000,3,"毫摩尔",gold);
+meter("B余量",(0.001-x)*1000,3,"毫摩尔",aqua);

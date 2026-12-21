@@ -1,0 +1,32 @@
+最高线什么时候换级？
+拉大平衡位移
+蓝线高度表示各级权重，紫圈标出最高线。第1级是第0级的S倍，第2级是第1级的S/2倍。S等于1时第0级和第1级并列，S等于2时第1级和第2级并列，继续增大到2.4时第2级独占最高。
+===画面===
+const s = 0.6*(1+t)*(1+t)
+const f0 = exp(-s)
+const peak = s<=1?0:s<=2?1:2
+const fp = f0*pow(s,peak)/(peak==2?2:1)
+const y = 236
+const sy = 305
+dash(72,y-0.25*sy,594,y-0.25*sy,faint,1)
+dash(72,y-0.50*sy,594,y-0.50*sy,faint,1)
+arrow(72,y,609,y,muted,1)
+arrow(72,y,72,44,muted,1)
+mark(48,50,"F₀ᵥ",muted)
+mark(602,260,"v",muted)
+for(let i=0;i<8;i++){
+const fac = i<2?1:i==2?2:i==3?6:i==4?24:i==5?120:i==6?720:5040
+const f = f0*pow(s,i)/fac
+const x = 103+66*i
+line(x,y,x,y-sy*f,blue,4)
+dot(x,y-sy*f,3,blue)
+line(x,y,x,y+5,muted,1)
+if(i==peak||abs(f-fp)<0.000000000001){
+ring(x,y-sy*f,10,violet,2)
+}
+}
+mark(103,261,"0",muted)
+mark(169,261,"1",muted)
+mark(235,261,"2",muted)
+meter("相邻首比",s,2,"1",blue)
+meter("最高权重",100*fp,1,"%",violet)

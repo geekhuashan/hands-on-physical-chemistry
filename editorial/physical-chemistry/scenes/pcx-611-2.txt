@@ -1,0 +1,29 @@
+漏掉的份额，为什么用一减？
+推迟首读
+圆盘面积示意初始总量，蓝色是剩余份额，红色是已消耗份额，两者合起来始终为1。k取每秒0.80，首读从0.50秒推迟到1.00秒，蓝色由约67%缩到45%，所以用1减去蓝色，便得到漏失份额。
+===画面===
+const td=lerp(0.5,1,t);
+const keep=exp(-0.8*td);
+const miss=1-keep;
+const angle=-pi/2+2*pi*miss;
+oval(320,150,108,108,blue,0.9);
+for(let i=0;i<54;i++){
+const r=1+2*i;
+arc(320,150,r,-pi/2,angle,red,3);
+}
+ring(320,150,109,ink,2);
+line(320,150,320,42,ink,2);
+line(320,150,320+108*cos(angle),150+108*sin(angle),gold,4);
+dot(320,150,4,ink);
+const ra=-pi/2+pi*miss;
+const ba=angle+pi*keep;
+const rx=320+139*cos(ra);
+const ry=150+139*sin(ra);
+const bx=320+139*cos(ba);
+const by=150+139*sin(ba);
+line(320+114*cos(ra),150+114*sin(ra),rx,ry,red,2);
+line(320+114*cos(ba),150+114*sin(ba),bx,by,blue,2);
+mark(rx+22,ry,"f",red);
+mark(bx-22,by,"c/c₀",blue);
+meter("死时间",td,2,"秒",gold);
+meter("漏失份额",100*miss,1,"%",red);

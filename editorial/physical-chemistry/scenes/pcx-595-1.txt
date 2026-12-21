@@ -1,0 +1,39 @@
+金点一直进出，怎么没变多？
+增加伙伴浓度
+假设 cA＝1。左边蓝箭头是活化入口，右边红、青箭头分别是失活和分解。伙伴浓度加倍，入口从0.100升到0.200，两条出口合起来也升到0.200，所以一加一减，金点浓度的净变化仍约为零。
+===画面===
+const m=0.1+0.1*t
+const active=m/(10*m+10)
+const entry=m
+const back=10*m*active
+const product=10*active
+frame(252,96,124,108,gold,2,0.9,24)
+box(252,96,124,108,gold,0.08,24)
+dash(63,150,244,150,muted,1,0.5)
+line(377,150,410,150,gold,3)
+line(410,150,442,76,red,2)
+line(410,150,442,224,aqua,2)
+dash(442,76,600,76,muted,1,0.5)
+dash(442,224,600,224,muted,1,0.5)
+arrow(244-750*entry,150,244,150,blue,5)
+arrow(442,76,442+750*back,76,red,5)
+arrow(442,224,442+750*product,224,aqua,5)
+dot(42,150,9,aqua)
+dot(62,125,6,muted)
+dot(442+750*back+15,76,7,aqua)
+ring(442+750*product+15,224,8,aqua,3)
+for(let i=0;i<7;i++){
+const x=274+13*i
+const y=149+17*sin(0.9*i+5*t)
+dot(x,y,5+190*active,gold,0.86)
+}
+mark(42,183,"A",ink)
+mark(62,94,"M",ink)
+mark(315,68,"A*",ink)
+mark(180,112,"+",blue)
+mark(422,63,"−",red)
+mark(422,243,"−",aqua)
+mark(590,43,"A",ink)
+mark(590,257,"P",ink)
+meter("活化入口",entry,3,"mol/(m³·s)",blue)
+meter("出口合计",back+product,3,"mol/(m³·s)",gold)

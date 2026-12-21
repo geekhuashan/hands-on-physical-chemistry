@@ -1,0 +1,27 @@
+湿度多一样，为什么比值涨得不同？
+增加水汽份额
+示意中每格代表同样多的分子。青格占y，灰格占1−y。同温同压时，青灰两组的格数比就是分压比。青格从十格加到二十格，比值约从0.11升到0.25，再加十格却升到0.43。式中的ln就取这个比值。
+===画面===
+const y=0.10+0.20*t
+const ratio=y/(1-y)
+const count=100*y
+frame(106,56,428,184,muted,2,1,12)
+for(let i=0;i<100;i++){
+const col=floor(i/5)
+const row=i-5*col
+const x=131+20*col
+const cy=85+31*row
+const fill=clip(count-i)
+box(x-7,cy-9,14,18,muted,0.24,3)
+box(x-7,cy-9,max(0.01,14*fill),18,aqua,fill>0?1:0,3)
+}
+const split=121+4*count
+line(121,222,split,222,aqua,3)
+line(split,222,521,222,muted,3)
+line(split,214,split,230,ink,2)
+line(121,217,121,227,aqua,2)
+line(521,217,521,227,muted,2)
+mark((121+split)/2,261,"y",aqua)
+mark((split+521)/2,261,"1−y",ink)
+meter("水汽份额",y,3,"1",aqua)
+meter("分压比",ratio,2,"1",blue)

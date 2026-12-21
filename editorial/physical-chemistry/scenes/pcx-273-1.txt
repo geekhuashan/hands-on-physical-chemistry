@@ -1,0 +1,33 @@
+为什么要先乘再除？
+加入更多酯
+沿用理想液体的假设，两块的边长分别对应式中两项活度，格内面积就是乘积。加入6毫摩尔酯，右侧变宽，两块也因总量增加而变矮。上下各除过两次总量，相除时正好抵消，Q就从2升到5。
+===画面===
+const nE=4+6*t
+const n=6+nE
+const a=2/n
+const e=nE/n
+const s=440
+const h=s*a
+const w=s*e
+const xA=104
+const xE=267
+const y=219
+box(xA,y-h,h,h,blue,0.17)
+box(xE,y-h,w,h,aqua,0.23)
+for(let i=1;i<10;i++){
+const d=i*s/n
+if(d<w){
+line(xE+d,y-h,xE+d,y,aqua,1,0.7)
+}
+}
+line(xA+h/2,y-h,xA+h/2,y,blue,1,0.65)
+line(xA,y-h/2,xA+h,y-h/2,blue,1,0.65)
+line(xE,y-h/2,xE+w,y-h/2,aqua,1,0.65)
+frame(xA,y-h,h,h,blue,2)
+frame(xE,y-h,w,h,aqua,2)
+mark(xA+h/2,y+27,"A",ink)
+mark(xA-24,y-h/2,"B",ink)
+mark(xE+w/2,y+27,"E",ink)
+mark(xE-24,y-h/2,"W",ink)
+meter("酯的量",nE,1,"mmol",aqua)
+meter("反应商",nE/2,2,"无量纲",blue)

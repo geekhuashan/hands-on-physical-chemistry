@@ -1,0 +1,71 @@
+调低书签电势，哪股电流变大？
+正25.69毫伏
+负25.69毫伏
+书签入槽|沿槽里的金属书签看向液面下，青箭头离开表面表示氧化，蓝箭头朝向表面表示还原。|\mathrm O+e^-\rightleftharpoons\mathrm R
+两路变速|按下正档或负档，右图标记从平衡点移开，势垒降低的一支沿曲线上升，势垒升高的一支沿曲线下降。|x=\frac{F\eta}{RT},\quad j_a=j_0e^{x/2},\ j_c=j_0e^{-x/2}
+相减读数|同一条竖线上先读青蓝两点的高度差，再看琥珀点落在零线哪侧，便知净电流的正负。|j=j_a-j_c
+假设单电子反应在二十五摄氏度下供料充足且表面活度固定，取传递系数零点五、交换电流密度每平方米一安培。扣除欧姆降后，超电势为正二十五点六九毫伏时，净电流密度约为每平方米正一点零四安培。
+镀槽与书签
+支路与净电流
+调节书签电势
+===画面===
+const u=ease(t,0,0.91), x=(k===0?1:-1)*u, ja=exp(x/2), jc=exp(-x/2), j=ja-jc;
+const gx=481, gy=174, sx=103, sy=65, px=gx+sx*x, ya=gy-sy*ja, yc=gy-sy*jc, yn=gy-sy*j;
+box(32,118,250,142,blue,0.12,14);
+box(39,137,236,115,blue,0.18,9);
+line(40,137,274,137,blue,2,0.8);
+line(32,118,32,246,muted,3);
+arc(46,246,14,pi/2,pi,muted,3);
+line(46,260,268,260,muted,3);
+arc(268,246,14,0,pi/2,muted,3);
+line(282,118,282,246,muted,3);
+line(24,118,40,118,ink,3);
+line(274,118,290,118,ink,3);
+for(let i=0;i<5;i++){
+line(259,153+19*i,271,153+19*i,muted,1,0.6);
+}
+box(96,25,122,39,faint,0.65,9);
+frame(96,25,122,39,muted,2,1,9);
+line(110,44,204,44,muted,2);
+line(157,37,157,51,ink,1);
+dot(157+40*x,44,5,gold);
+line(116,64,116,84,muted,2);
+line(116,84,63,84,muted,2);
+line(63,84,63,111,muted,2);
+line(197,64,197,101,ink,2);
+box(53,111,20,120,muted,0.9,4);
+line(58,142,58,222,ink,1,0.45);
+box(174,99,46,141,muted,1,8);
+box(179,104,36,130,ink,0.79,5);
+box(178,139,38,96,blue,0.26,4);
+ring(197,114,4,faint,2);
+line(209,129,209,225,ink,2,0.63);
+line(175,144,175,231,gold,3,0.8);
+dash(85,173,168,173,muted,1,0.25);
+dash(85,207,168,207,muted,1,0.25);
+arrow(166,173,166-45*ja,173,aqua,4);
+arrow(166-45*jc,207,166,207,blue,4);
+line(321,35,321,265,faint,1,0.65);
+line(365,109,600,109,faint,1,0.8);
+line(365,239,600,239,faint,1,0.8);
+arrow(365,gy,606,gy,muted,1.5);
+arrow(gx,255,gx,40,muted,1.5);
+mark(611,191,"η",ink);
+mark(466,37,"j",ink);
+for(let i=0;i<64;i++){
+const a=-1.1+2.2*i/64, b=-1.1+2.2*(i+1)/64;
+const aa=exp(a/2), ac=exp(-a/2), ba=exp(b/2), bc=exp(-b/2);
+const xa=gx+sx*a, xb=gx+sx*b, passed=(a+b)*x>=0&&abs((a+b)/2)<=abs(x);
+line(xa,gy-sy*aa,xb,gy-sy*ba,aqua,passed?3:1.5,passed?1:0.4);
+line(xa,gy-sy*ac,xb,gy-sy*bc,blue,passed?3:1.5,passed?1:0.45);
+line(xa,gy-sy*(aa-ac),xb,gy-sy*(ba-bc),gold,passed?3:1.5,passed?1:0.4);
+}
+ring(gx,gy-sy,8,ink,1.3,0.75);
+ring(gx,gy,8,ink,1.3,0.75);
+dash(px,min(ya,yc),px,max(gy,yn),muted,1,0.75);
+line(px,ya,px,yc,ink,1.5,0.75);
+ring(px,ya,5.5,aqua,2);
+dot(px,yc,3.5,blue);
+dot(px,yn,4.5,gold);
+meter("超电势",25.69*x,2,"mV",blue);
+meter("净电流密度",j,3,"A/m²",gold);

@@ -1,0 +1,33 @@
+为什么多一片也除得同一个数？
+推进运行时间
+金色电能尺和青色耗氢尺从同一左端出发，各自的一格都对应一片运行一秒。蓝线圈出一片的份额，第二片再添同样一份。到18秒，两把尺都恰好加倍，所以电能除以耗氢量时，倍数一起约掉，每摩尔仍约得135千焦。
+===画面===
+const s = 1+17*t
+const F = 96485
+const U = 0.70
+const I = 2.00
+const E = 2*U*I*s
+const n = 2*I*s/(2*F)
+const w = 420*s/18
+const x = 108
+const mid = x+w/2
+const end = x+w
+frame(x,80,420,46,faint,1,1,4)
+frame(x,174,420,46,faint,1,1,4)
+box(x,80,w,46,gold,0.8,4)
+box(x,174,w,46,aqua,0.8,4)
+for(let i=1;i<36;i++){
+const g = x+420*i/36
+if (g < end) {
+line(g,114,g,126,ink,1,0.45)
+line(g,208,g,220,ink,1,0.45)
+}
+}
+frame(x,76,w/2,54,blue,2,1,4)
+frame(x,170,w/2,54,blue,2,1,4)
+dash(mid,132,mid,168,blue,2)
+dash(end,132,end,168,muted,2)
+mark(76,103,"E",ink)
+mark(76,197,"n",ink)
+meter("累计电能",E,2,"J",gold)
+meter("累计耗氢",n*1000000,1,"µmol",aqua)

@@ -1,0 +1,33 @@
+只看半层，剪切速率会减半吗？
+加快推板
+蓝箭头的长度表示各层速度。上板每秒走20毫米时，青绿虚线处只走10毫米。跨到半高，速度差和厚度h都减半，相除仍是每秒40次，和用整层的v除以h一样。
+===画面===
+const v = 5+15*t
+const h = 0.5
+const top = 67
+const bottom = 234
+const mid = (top+bottom)/2
+const start = 252
+const reach = 9*v
+box(176,top,389,bottom-top,aqua,0.10)
+box(162,top-15,417,15,blue,0.20,3)
+box(162,bottom,417,15,muted,0.25,3)
+line(166,top,575,top,ink,2)
+line(166,bottom,575,bottom,ink,2)
+dash(176,mid,565,mid,aqua,2,0.65)
+dash(start,top,start,bottom,muted,1,0.55)
+line(start+reach,top,start,bottom,blue,2,0.40)
+for(let i=0;i<6;i++){
+const f = (i+1)/6
+const y = bottom-f*(bottom-top)
+arrow(start,y,start+reach*f,y,blue,3)
+}
+dot(start,bottom,4,blue)
+line(116,top,116,bottom,ink,2)
+line(106,top,126,top,ink,2)
+line(106,bottom,126,bottom,ink,2)
+line(108,mid,124,mid,aqua,2)
+mark(83,mid,"h",ink)
+mark(start+reach+25,top-16,"v",blue)
+meter("板速",v,1,"mm/s",blue)
+meter("剪切速率",v/h,1,"s⁻¹",aqua)

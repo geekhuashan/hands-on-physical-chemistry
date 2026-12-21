@@ -1,0 +1,34 @@
+两个负号怎么变成正斜率？
+缩小升温幅度
+从金点向右升温，1/T 会变小，式子前的负号却把这个减少翻成蓝色竖段的上升。把灰色横段从四开尔文缩到零点一，连线贴近切线。两段的比值趋近 Eₐ/RT²，斜率仍是正的。
+===画面===
+const factor=50000/8.314
+const low=277.15
+const step=lerp(4,0.1,t)
+const temp=low+step
+const rise=factor*(1/low-1/temp)
+const x=120+108*step
+const y=214-465*rise
+const tangent=465*factor/(low*low)/108
+arrow(88,248,596,248,muted,2)
+arrow(88,248,88,38,muted,2)
+dash(120,214,120,248,faint,2)
+dash(88,214,575,214,faint,2)
+for(let i=0;i<48;i++){
+const a=i/12
+const b=(i+1)/12
+const ya=214-465*factor*(1/low-1/(low+a))
+const yb=214-465*factor*(1/low-1/(low+b))
+line(120+108*a,ya,120+108*b,yb,blue,3)
+}
+dash(102,214+18*tangent,573,214-453*tangent,muted,2)
+line(120,214,x,214,muted,3)
+arrow(x,214,x,y,blue,3)
+line(120,214,x,y,gold,3)
+dot(120,214,6,gold)
+dot(x,y,4,blue)
+mark(46,36,"lnk",ink)
+mark(598,266,"T",ink)
+mark(120,268,"T₀",muted)
+meter("升温幅度",step,2,"K",blue)
+meter("升温斜率",rise/step,4,"K⁻¹",gold)

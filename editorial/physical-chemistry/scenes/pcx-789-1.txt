@@ -1,0 +1,29 @@
+外层更大，怎么送同样多？
+向外选球壳
+蓝圈是半径为 r 的球壳，青箭头朝晶体送糖。按文末算例取球面半径100纳米，r 增至两倍时，壳面积 4πr² 变为四倍，浓度斜率 dc/dr 降为四分之一。D 固定，三项相乘，每秒穿过整层的糖量就相同。
+===画面===
+const r = 100 + 100*t
+const shell = 0.56*r
+const area = 4*pi*r*r
+const slope = 0.01*100*1000000000/(r*r)
+oval(300,150,122,122,faint,0.55)
+ring(300,150,112,muted,1,0.4)
+oval(300,150,shell,shell,blue,0.11)
+ring(300,150,shell,blue,2.5)
+oval(300,150,56,56,ink,0.10)
+ring(300,150,56,ink,2)
+oval(300,150,shell,0.27*shell,blue,0.09)
+ring(300,150,38,ink,1,0.17)
+for(let i=0;i<9;i++){
+const angle = (i+0.46)*2*pi/9
+const dx = cos(angle)
+const dy = sin(angle)
+arrow(300+(shell+17)*dx,150+(shell+17)*dy,300+(shell-8)*dx,150+(shell-8)*dy,aqua,2.5)
+}
+dash(300+shell,150,461,150,muted,1)
+line(300,150,300+shell,150,gold,3)
+dot(300,150,3,ink)
+dot(300+shell,150,4,gold)
+mark(480,150,"r",ink)
+meter("壳面积",area,0,"nm²",blue)
+meter("浓度斜率",slope,0,"mol/m⁴",aqua)

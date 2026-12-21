@@ -1,0 +1,46 @@
+明明涂出面积，为什么要取负？
+降低氧分压
+红色细楔是矩形多算的面积。固定积分区间时，细分能减小总误差。从右侧参考压力沿红箭头走到当前分压时，压力递减，曲线下的面积要取负。当前分压越低，化学势差越负。
+===画面===
+const rt=8.314*298
+const p=63-33*t
+const n=5+floor(20*t)
+const step=(100-p)/n
+const left=85+6.9*(p-30)
+const ref=568
+const base=224
+const scale=175
+dash(85,137,568,137,faint,1.5)
+dash(ref,51,ref,224,muted,1.5)
+for(let i=0;i<25;i++){
+if(i<n){
+const a=p+i*step
+const b=a+step
+const xa=85+6.9*(a-30)
+const ya=base-scale*30/a
+const yb=base-scale*30/b
+box(xa,ya,6.9*step,base-ya,aqua,0.26)
+frame(xa,ya,6.9*step,base-ya,aqua,1,0.85)
+for(let j=0;j<8;j++){
+const q=a+step*(j+0.5)/8
+const xq=85+6.9*(q-30)
+line(xq,ya,xq,base-scale*30/q,red,6.9*step/8,0.62)
+}
+}
+}
+for(let i=0;i<90;i++){
+const a=30+70*i/90
+const b=30+70*(i+1)/90
+line(85+6.9*(a-30),base-scale*30/a,85+6.9*(b-30),base-scale*30/b,blue,2.5)
+}
+arrow(85,224,590,224,muted,2)
+arrow(85,224,85,37,muted,2)
+dot(left,base-scale*30/p,4,gold)
+dash(left,228,left,243,gold,1.5)
+arrow(ref,245,left,245,red,2.5)
+mark(left,269,"pᵢ",ink)
+mark(ref,269,"p°",ink)
+mark(606,224,"p",ink)
+mark(48,41,"Vₘᵢ",ink)
+meter("当前分压",p,1,"kPa",blue)
+meter("化学势差",rt*log(p/100),0,"J/mol",red)

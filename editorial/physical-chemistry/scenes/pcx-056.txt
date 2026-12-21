@@ -1,0 +1,75 @@
+水温升两倍，吸热也翻倍吗？
+加热到50 ℃
+加热到80 ℃
+壶中升温|从二十摄氏度开始加热，跟着壶里温度计的琥珀色液柱，看同一份水升了多少度。|\Delta T=T-T_1
+切成薄片|右图把起点摩尔热容$C_1=C_{p,m}(T_1)$扣掉，蓝色窄片越向右越高，每片的宽乘高就是每摩尔多吸的热量。|\delta Q_p/n-C_1\,\delta T\approx[C_{p,m}(T)-C_1]\,\delta T
+合计热量|蓝色三角形的面积乘水的摩尔数，再加上按起点热容算的热量，就得到右侧总读数。|Q_p=n(C_1\Delta T+b\Delta T^2/2)
+示意假设一摩尔液态水在大气压下均匀升温，右图放大热容增量，升到50 ℃时水共吸热2263.5 J。
+壶中水温
+热容增量
+给水加热
+===画面===
+const u=ease(t,0,0.94), span=k===0?30:60, rise=span*u, temp=20+rise, added=0.010*rise, heat=(75.3+added/2)*rise;
+const x0=382, y0=241, scaleX=3.35, scaleY=231, x=x0+scaleX*rise, y=y0-scaleY*added, endX=x0+scaleX*span, endY=y0-scaleY*0.010*span;
+const stemX=153, bulbY=219, coldY=191, hotY=coldY-1.73*rise, liquidY=156;
+line(320,28,320,271,faint,1,0.45);
+box(52,250,209,15,muted,0.35,7);
+box(65,244,174,10,blue,0.45,4);
+frame(204,113,72,106,muted,8,0.9,29);
+frame(212,123,54,86,faint,2,0.75,22);
+line(79,142,62,117,muted,4);
+line(62,117,36,112,muted,4);
+line(36,112,34,123,muted,4);
+line(34,123,61,154,muted,4);
+line(61,154,78,180,muted,4);
+box(76,100,152,144,blue,0.16,26);
+box(81,liquidY,142,83,aqua,0.26,19);
+box(81,liquidY,142,28,aqua,0.19,4);
+line(84,liquidY,220,liquidY,aqua,2,0.73);
+frame(76,100,152,144,muted,3,1,26);
+box(75,93,155,13,muted,0.85,6);
+box(129,83,49,10,muted,0.9,4);
+line(89,115,89,147,ink,2,0.24);
+line(91,232,215,232,blue,3,0.55);
+dot(226,257,3,gold,0.45+0.55*u);
+for(let i=0;i<3;i++){
+const flowX=103+49*i, flowY=218-29*((2.5*u+i*0.33)%1);
+arrow(flowX,flowY,flowX,flowY-12,aqua,1.8,0.16+0.46*u);
+}
+box(stemX-8,69,16,150,muted,0.55,8);
+box(stemX-5,73,10,148,faint,1,5);
+dot(stemX,bulbY,12,muted);
+box(stemX-3,hotY,6,bulbY-hotY,gold,1,3);
+dot(stemX,bulbY,8,gold);
+for(let i=0;i<7;i++){
+const tickY=coldY-17.3*i;
+line(165,tickY,i%3===0?181:173,tickY,i===0?ink:muted,1.4,0.74);
+}
+dash(123,coldY,145,coldY,ink,1,0.65);
+dot(184,coldY-1.73*span,3,violet);
+line(138,hotY,146,hotY,gold,2);
+for(let i=0;i<4;i++){
+const gridY=y0-46.2*i;
+line(x0,gridY,594,gridY,faint,1,0.45);
+}
+arrow(x0,y0,609,y0,muted,1.7);
+arrow(x0,y0,x0,74,muted,1.7);
+mark(608,260,"T",ink);
+mark(379,51,"ΔC",ink);
+dash(x0,y0,endX,endY,blue,2,0.72);
+dash(endX,endY,endX,y0,violet,1,0.68);
+const count=t<0.34?8:t<0.53?16:48, step=(x-x0)/count;
+for(let i=0;i<48;i++){
+if(i<count && i>0 && step>0.01){
+const left=x0+i*step, h=i*step*scaleY*0.010/scaleX;
+box(left,y0-h,step*0.95,h,blue,0.42);
+}
+}
+line(x0,y0,x,y,aqua,2.5,0.95);
+dash(x0,y,x,y,gold,1,0.45);
+line(x,y,x,y0,gold,1.4,0.73);
+ring(endX,endY,6,violet,1.5);
+dot(x0,y0,3,ink);
+dot(x,y,4.5,gold);
+meter("水温",temp,1,"℃",gold);
+meter("吸热",heat,1,"J",blue);

@@ -1,0 +1,45 @@
+下层少了，反转多了多少？
+缩短下层寿命
+全部圆点代表固定的上层稳态密度。青色表示等量抵给下层的份额，金色表示两层的密度差，双色圆点表示不足一格的分界。补给率不变时，下层寿命从二十微秒缩到五微秒，金色份额就从八成增至九成半。
+===画面===
+const lifetime = lerp(20,5,t)
+const boundary = 60+5.2*lifetime
+frame(60,80,520,120,muted,1.5,1,9)
+box(61,81,boundary-61,118,aqua,0.12)
+box(boundary,81,579-boundary,118,gold,0.12)
+for(let i=0;i<100;i++){
+const row = i-5*floor(i/5)
+const x = 62.6+5.2*i
+const y = 92+24*row
+const share = clip(lifetime-i)
+if (share==1) {
+dot(x,y,2.5,aqua)
+} else {
+if (share==0) {
+dot(x,y,2.5,gold)
+} else {
+dot(x,y,2.5,gold)
+for(let j=0;j<20;j++){
+const left = x-2.5+0.25*j
+const right = min(left+0.25,boundary)
+if (right>left) {
+const center = (left+right)/2
+const halfHeight = sqrt(max(0,6.25-(center-x)*(center-x)))
+box(left,y-halfHeight,right-left,2*halfHeight,aqua)
+}
+}
+}
+}
+}
+dash(boundary,75,boundary,204,muted,1.5,0.85)
+line(60,64,580,64,blue,2)
+line(60,64,60,72,blue,2)
+line(580,64,580,72,blue,2)
+line(boundary,220,580,220,gold,2)
+line(boundary,212,boundary,220,gold,2)
+line(580,212,580,220,gold,2)
+mark(320,40,"Nᵤₛ",blue)
+mark((60+boundary)/2,248,"Nₗₛ",aqua)
+mark((580+boundary)/2,248,"ΔN",gold)
+meter("下层寿命",lifetime,1,"μs",aqua)
+meter("反转密度",(100-lifetime)/10,2,"10¹³ m⁻³",gold)

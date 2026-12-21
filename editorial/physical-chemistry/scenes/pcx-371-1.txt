@@ -1,0 +1,29 @@
+电容那一项为什么朝下？
+调高频率
+虚数单位i的倒数是−i，电容阻抗−iX便沿负虚轴朝下，X是金箭头的长度，等于1÷（ωC）。金箭头接在蓝箭头R末端，青箭头从原点指向总阻抗Z。频率升到十倍，金箭头缩到十分之一。
+===画面===
+const f=100+900*t
+const r=1000
+const c=0.000001
+const w=2*pi*f
+const q=1/(w*c)
+const ox=226
+const oy=66
+const s=0.119
+const bx=ox+s*r
+const by=oy+s*q
+arrow(65,oy,544,oy,muted,1.5)
+arrow(ox,265,ox,32,muted,1.5)
+dash(ox,by,bx,by,muted,1,0.55)
+line(ox,oy,ox,by,gold,3,0.32)
+arrow(ox,oy,bx,oy,blue,4)
+arrow(bx,oy,bx,by,gold,4)
+arrow(ox,oy,bx,by,aqua,3)
+dot(ox,oy,3,ink)
+mark(566,oy,"Re",muted)
+mark(194,35,"Im",muted)
+mark(286,39,"R",blue)
+mark(381,(oy+by)/2,"−iX",gold)
+mark((ox+bx)/2-8,(oy+by)/2+27,"Z",aqua)
+meter("频率",f,0,"Hz",blue)
+meter("竖边长度",q,0,"Ω",gold)

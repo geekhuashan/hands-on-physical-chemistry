@@ -1,0 +1,39 @@
+水里一样多，整瓶为啥偏向B？
+增大滴边面积
+蓝块代表两种分子共用的百毫升水相。青线和紫线各计入整块蓝块，再分别加上各自的吸附折算体积。游离浓度相等，滴边面积增至四平方米时，紫线与青线的长度比就是整瓶的量之比，为1.50。
+===画面===
+const s=1+3*t
+const wa=1.9*5*s
+const wb=1.9*20*s
+const left=220-wa
+const right=410+wb
+box(220,110,190,92,blue,0.19)
+box(left,110,wa,92,aqua,0.30)
+box(410,110,wb,92,violet,0.26)
+line(left,110,220,110,aqua,2)
+line(410,110,right,110,violet,2)
+line(left,110,left,202,aqua,2)
+line(right,110,right,202,violet,2)
+line(left,202,220,202,aqua,2)
+line(410,202,right,202,violet,2)
+frame(220,110,190,92,blue,2)
+line(left,110,left+17,90,aqua,2)
+line(220,110,237,90,blue,2)
+line(410,110,427,90,blue,2)
+line(right,110,right+17,90,violet,2)
+line(left+17,90,237,90,aqua,2)
+line(237,90,427,90,blue,2)
+line(427,90,right+17,90,violet,2)
+line(right+17,90,right+17,182,violet,2)
+line(right+17,182,right,202,violet,2)
+line(left,217,410,217,aqua,2)
+line(220,249,right,249,violet,2)
+line(left,212,left,222,aqua,2)
+line(410,212,410,222,aqua,2)
+line(220,244,220,254,violet,2)
+line(right,244,right,254,violet,2)
+mark(315,155,"V",blue)
+mark((left+410)/2,233,"A",aqua)
+mark((220+right)/2,266,"B",violet)
+meter("总界面",s,2,"m²",gold)
+meter("整瓶比",(100+20*s)/(100+5*s),2,"倍",violet)

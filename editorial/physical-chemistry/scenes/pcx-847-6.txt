@@ -1,0 +1,28 @@
+升一级后，两份能量各有多少？
+切换振动态
+每列上下两片合计半个能级间隔。基态只有左边一列，升到第一激发态时添上右边两列，紫色括号标出增加的一个能级间隔。此时总能量为31.65仄焦，两份平均能量各为15.825仄焦。
+===画面===
+const v = t<0.5?0:1
+const n = 1+2*v
+const end = 213+74*n
+const E = (v+0.5)*21.1
+for(let i=0;i<3;i++){
+const x = 213+74*i
+box(x,79,74,74,blue,i<n?0.34:0.05)
+box(x,153,74,74,aqua,i<n?0.34:0.05)
+frame(x,79,74,74,i<n?blue:faint,2)
+frame(x,153,74,74,i<n?aqua:faint,2)
+}
+frame(213,79,74,148,ink,2)
+mark(164,116,"⟨T⟩",blue)
+mark(164,190,"⟨V⟩",aqua)
+line(213,250,end,250,gold,3)
+line(213,242,213,250,gold,2)
+line(end,242,end,250,gold,2)
+mark((213+end)/2,273,v==0?"E₀":"E₁",gold)
+line(287,60,435,60,violet,2)
+line(287,60,287,69,violet,2)
+line(435,60,435,69,violet,2)
+mark(361,36,"ℏω",violet)
+meter("总能量",E,2,"zJ",gold)
+meter("每份均能",E/2,3,"zJ",blue)

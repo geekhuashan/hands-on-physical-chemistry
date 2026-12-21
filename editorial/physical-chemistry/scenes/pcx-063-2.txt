@@ -1,0 +1,32 @@
+冷热两程的倍数为何相同？
+增大膨胀倍数
+左列是热端的a、b，右列是冷端的d、c，等截面气缸的气柱长度代表体积。按箭头从热端换算到冷端，两排都乘以同一个绝热体积因子，所以两列各自用下排除以上排，所得倍数始终相同。
+===画面===
+const r=lerp(1.2,2,t);
+const th=313.15;
+const tc=293.15;
+const s=pow(th/tc,1/0.4);
+const base=85;
+for(let i=0;i<2;i++){
+const y=90+i*115;
+const ratio=i===0?1:r;
+const lh=base*ratio;
+const lc=base*ratio*s;
+box(65,y,lh,60,blue,0.15);
+box(365,y,lc,60,aqua,0.18);
+line(65,y,245,y,ink,2);
+line(65,y+60,245,y+60,ink,2);
+line(65,y,65,y+60,ink,3);
+line(365,y,575,y,ink,2);
+line(365,y+60,575,y+60,ink,2);
+line(365,y,365,y+60,ink,3);
+box(65+lh-3,y+1,6,58,blue);
+box(365+lc-3,y+1,6,58,aqua);
+arrow(65+lh+9,y+30,365-15,y+30,violet,2);
+}
+mark(105,65,"a",blue);
+mark(105,180,"b",blue);
+mark(405,65,"d",aqua);
+mark(405,180,"c",aqua);
+meter("热端体积比",r,2,"倍",blue);
+meter("冷端体积比",(s*r)/s,2,"倍",aqua);

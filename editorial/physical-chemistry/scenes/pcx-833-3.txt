@@ -1,0 +1,36 @@
+能差翻倍，一圈要等多久？
+转过一整圈
+以蓝针为参照，青针顺时针绕回起点就是一轮。转过同样的角度时，右侧青点走过的距离是蓝点的一半。走满2π弧度，能差为1微电子伏时约需4.14纳秒，能差加倍后约需2.07纳秒。
+===画面===
+const a = 2*pi*t
+const x = 172
+const y = 150
+const r = 92
+const p = x+r*cos(a)
+const q = y+r*sin(a)
+const sx = 330
+const w = 256
+const elapsed = 1e9*6.626e-34/1.602e-25*t
+ring(x,y,r,faint,3)
+if(t>0){
+arc(x,y,r,0,a,gold,5)
+}
+arrow(x,y,x+r,y,blue,7)
+arrow(x,y,p,q,aqua,4)
+dot(x,y,5,ink)
+dot(p,q,6,aqua)
+mark(172,267,"2π",ink)
+line(sx,150,sx+w,150,muted,2)
+for(let i=0;i<5;i++){
+const tick = sx+w*i/4
+line(tick,144,tick,156,muted,1)
+}
+const longX = sx+w*t
+const shortX = sx+w*t/2
+dash(longX,124,longX,150,blue,1)
+dash(shortX,150,shortX,176,aqua,1)
+dot(longX,124,7,blue)
+dot(shortX,176,7,aqua)
+mark(608,150,"t",ink)
+meter("低能差耗时",elapsed,2,"ns",blue)
+meter("高能差耗时",elapsed/2,2,"ns",aqua)

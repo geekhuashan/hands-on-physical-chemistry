@@ -1,0 +1,36 @@
+核重一倍，会慢多少？
+加重两颗核
+蓝圈把振动的一周摊成一圈。固定在氢刚走完一圈的时刻，把核质量从1拖到2 u，μ也翻倍，开平方后 f 就降到原来的约七成。金点只走了约七成圈，右边两颗核已掉头往外，离外侧刻线还有一段。
+===画面===
+const m=1+t
+const mu=m*8.30e-28
+const f=sqrt(500/mu)/(2*pi)
+const n=1/sqrt(m)
+const a=2*pi*n
+const x=8*cos(a)
+const px=143+72*x/8
+const py=142+72*sin(a)
+const l=400-5*x
+const r=506+5*x
+ring(143,142,72,blue,2,0.38)
+dash(61,142,225,142,muted,1)
+arc(143,142,72,0,a,blue,4)
+line(143,142,px,py,gold,2)
+dash(px,py,px,142,muted,1)
+dot(143,142,3,muted)
+ring(215,142,9,blue,2)
+dot(px,py,6,gold)
+mark(143,47,"f",blue)
+oval(453,142,(r-l)/2+27,35,blue,0.12)
+oval(453,142,(r-l)/2+12,21,aqua,0.13)
+line(343,142,563,142,muted,1,0.5)
+dash(360,96,360,186,blue,2,0.65)
+dash(546,96,546,186,blue,2,0.65)
+dash(400,115,400,186,muted,1)
+dash(506,115,506,186,muted,1)
+line(l,142,r,142,ink,2,0.6)
+dot(l,142,10,gold)
+dot(r,142,10,gold)
+mark(453,95,"μ",ink)
+meter("单核质量",m,2,"u",gold)
+meter("振动频率",f/1e12,0,"THz",blue)

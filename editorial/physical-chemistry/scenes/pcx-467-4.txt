@@ -1,0 +1,31 @@
+金点靠近零点时斜率怎样？
+把金点拉近原点
+示意取α为0.5，蓝线按原来的指数式画。横边是j，竖边是η。金点从16向0.10安每平方米靠近，金线的竖高除以横距越来越接近紫色切线的斜率RT除以Fj₀。
+===画面===
+const scale = 8.314*298/96485
+const jval = 16-15.9*t
+const s = jval/20
+const eta = 2*scale*log(s+sqrt(1+s*s))
+const px = 91+28*jval
+const py = 247-5100*eta
+dash(91,147,559,147,faint,1)
+dash(315,247,315,40,faint,1)
+arrow(72,247,576,247,muted,2)
+arrow(91,257,91,28,muted,2)
+mark(596,245,"j",ink)
+mark(66,41,"η",ink)
+mark(72,269,"0",ink)
+dash(91,247,539,247-5100*scale*1.6,violet,2)
+for(let i=0;i<64;i++){
+const a = 16.7*i/64
+const b = 16.7*(i+1)/64
+const u = a/20
+const v = b/20
+line(91+28*a,247-10200*scale*log(u+sqrt(1+u*u)),91+28*b,247-10200*scale*log(v+sqrt(1+v*v)),blue,3)
+}
+dash(px,247,px,py,muted,1)
+dash(91,py,px,py,muted,1)
+line(91,247,px,py,gold,2)
+dot(px,py,5,gold)
+meter("净电流密度",jval,2,"A/m²",blue)
+meter("竖高除横距",eta/jval,5,"Ω·m²",gold)

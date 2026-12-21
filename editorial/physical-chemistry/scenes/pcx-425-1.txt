@@ -1,0 +1,32 @@
+温差缩小，短弦会贴近谁？
+缩小温差
+灰虚线标出金点的温度300开尔文。把蓝点从310拉到302开尔文，蓝弦每开尔文的升幅就从110降到102微伏。两点越近，蓝弦越贴近紫色切线，切线的斜率100微伏每开尔文就是Eₜ。
+===画面===
+const h=10-8*t
+const ax=94
+const ay=236
+const gx=ax+22*10
+const gy=ay-0.09*900
+const bx=gx+22*h
+const by=gy-0.09*(100*h+h*h)
+arrow(ax,ay,570,ay,muted,2)
+arrow(ax,ay,ax,37,muted,2)
+dash(gx,gy,gx,ay,muted,1)
+dash(ax,gy,gx,gy,muted,1)
+dash(bx,by,bx,ay,blue,1,0.55)
+mark(592,236,"T",muted)
+mark(67,42,"E",muted)
+mark(gx,262,"T₀",ink)
+mark(bx,262,"T₁",blue)
+for(let i=0;i<40;i++){
+const u=i/2
+const v=u+0.5
+line(ax+22*u,ay-0.09*(80*u+u*u),ax+22*v,ay-0.09*(80*v+v*v),ink,2)
+}
+line(gx-100,gy+900/22,gx+220,gy-90,violet,2)
+line(gx,gy,bx,by,blue,3)
+dot(gx,gy,6,gold)
+dot(bx,by,5,blue)
+mark(486,112,"Eₜ",violet)
+meter("温差",h,1,"K",blue)
+meter("弦斜率",100+h,1,"µV/K",blue)

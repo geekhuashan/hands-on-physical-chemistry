@@ -1,0 +1,35 @@
+同样宽，赤道附近为何更大？
+滑向赤道
+金色球带从靠北的位置滑到赤道附近，角宽始终是0.16弧度。蓝线从轴伸到纬圈边，长度就是sinθ。这一截越长，绕轴一圈的2πsinθ就越大，乘同样的窄宽dθ，圈住的立体角也越大。
+===画面===
+const theta=lerp(0.25,pi/2-0.08,t)
+const w=0.16
+const r=111
+const cx=302
+const cy=150
+const a=r*sin(theta)
+const y=cy-0.89*r*cos(theta)
+const al=r*sin(theta-w/2)
+const au=r*sin(theta+w/2)
+const yl=cy-0.89*r*cos(theta-w/2)
+const yu=cy-0.89*r*cos(theta+w/2)
+ring(cx,cy,r,faint,2)
+dash(cx,36,cx,262,muted,1)
+oval(cx,cy,r,0.46*r,faint,0.45)
+for(let i=0;i<64;i++){
+const p=2*pi*i/64
+const q=2*pi*(i+1)/64
+const c=sin(p)>=0?gold:muted
+const op=sin(p)>=0?0.86:0.28
+line(cx+al*cos(p),yl+0.46*al*sin(p),cx+au*cos(p),yu+0.46*au*sin(p),c,3,op)
+line(cx+a*cos(p),y+0.46*a*sin(p),cx+a*cos(q),y+0.46*a*sin(q),c,2,op)
+}
+line(cx,y,cx+a,y,blue,3)
+dot(cx,y,3,ink)
+dot(cx+a,y,4,blue)
+line(cx+al,yl,cx+au,yu,violet,3)
+line(cx+(al+au)/2,(yl+yu)/2,454,(yl+yu)/2,violet,1)
+mark(477,(yl+yu)/2,"dθ",violet)
+mark(302,276,"θ",muted)
+meter("纬圈半径",sin(theta),2,"",blue)
+meter("球带立体角",4*pi*sin(theta)*sin(w/2),2,"sr",gold)

@@ -1,0 +1,30 @@
+为什么效率最高也只到k₁？
+调低转化常数
+示意把k₁画成整张圆盘，青扇区按k₂除以两个出口常数之和来切。松手速率保持每秒9，k₂从每秒1降到0.1，青角就从36度缩到约4度。成功份额最多占满一圈，效率也就最多等于k₁。
+===画面===
+const cat = 1-0.9*t
+const p = cat/(9+cat)
+const start = -pi/2
+const end = start+2*pi*p
+const middle = (start+end)/2
+const xEnd = 314+100*cos(end)
+const yEnd = 151+100*sin(end)
+dot(314,151,100,red,0.14)
+for(let i=0;i<60;i++){
+const angle = start+(end-start)*(i+0.5)/60
+line(314,151,314+99*cos(angle),151+99*sin(angle),aqua,2,0.85)
+}
+ring(314,151,100,ink,2)
+line(314,151,314,51,ink,1.5)
+line(314,151,xEnd,yEnd,aqua,2)
+arc(314,151,108,start,end,aqua,4)
+dot(314,151,3,ink)
+line(314+111*cos(middle),151+111*sin(middle),445,47,aqua,1.5)
+line(445,47,477,47,aqua,1.5)
+line(218,179,158,205,red,1.5)
+line(158,205,136,205,red,1.5)
+mark(512,47,"k₂",aqua)
+mark(99,205,"k₋₁",red)
+mark(314,273,"k₁",ink)
+meter("转化常数",cat,2,"s⁻¹",gold)
+meter("效率",1000000*p,0,"L mol⁻¹ s⁻¹",aqua)

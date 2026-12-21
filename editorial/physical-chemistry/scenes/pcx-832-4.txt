@@ -1,0 +1,35 @@
+两个相位角怎么抵消？
+转开共轭角
+示意中固定一处，取φ为正，模为0.8。ψ顺时针转1弧度时，带星号的ψ*逆时针转1弧度。相乘时角度相加得零，长度相乘就是右边正方形的面积，0.8乘0.8得0.64每纳米。
+===画面===
+const angle = 1.35*t
+const cx = 184
+const cy = 150
+const scale = 114
+const mag = 0.8
+const r = scale*mag
+const dx = r*cos(angle)
+const dy = r*sin(angle)
+const density = mag*mag
+dash(66,cy,337,cy,muted,1)
+dash(cx,40,cx,263,muted,1)
+ring(cx,cy,r,faint,2)
+if (angle > 0) {
+arc(cx,cy,57,-angle,0,violet,2)
+arc(cx,cy,69,0,angle,gold,2)
+}
+arrow(cx,cy,cx+dx,cy-dy,violet,5)
+arrow(cx,cy,cx+dx,cy+dy,gold,3)
+dot(cx,cy,4,ink)
+dash(cx+r,cy,397,cy,muted,1)
+box(397,cy-r/2,r,r,blue,0.16)
+frame(397,cy-r/2,r,r,blue,2)
+line(397,cy+r/2,397+r,cy+r/2,gold,4)
+line(397,cy-r/2,397,cy+r/2,violet,4)
+mark(103,75,"ψ*",violet)
+mark(103,224,"ψ",gold)
+mark(355,150,"Re",muted)
+mark(184,27,"Im",muted)
+mark(397+r/2,cy,"ρ",blue)
+meter("顺时针角",angle,2,"rad",gold)
+meter("概率密度",density,2,"nm⁻¹",blue)

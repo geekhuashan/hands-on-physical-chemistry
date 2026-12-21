@@ -1,0 +1,72 @@
+一个光子怎样接力生出多个分子？
+续传率75%
+续传率90%
+光子入杯|光束进入杯中，一百个圆点代表一百次吸收，青色四十点标出成功启动的链。|\eta=40/100=0.40
+逐步接力|拖动时青色链周围的光晕逐渐长大，右侧金点沿曲线上移，每一步贡献按续传率递减。|S_n=1+p+\cdots+p^{n-1}
+算出放大|当前平均步数乘以零点四，得到截至当前步数、每次吸收对应的平均产物数。虚线标出平均链长的极限，乘以零点四便得到极限量子产率。|\Phi_P=\eta\ell=\frac{0.40}{1-p}
+假设每步续传率恒定且一步生成一个分子，光晕大小仅作示意。主例终点约为每次吸收一点六个产物，八十步已接近无限链期望。
+吸光反应杯
+平均链长
+推进传播步数
+===画面===
+const u=ease(t,0,0.9), p=k===0?0.75:0.90, eta=0.40;
+const steps=1+79*u, whole=floor(steps), part=steps-whole;
+const mean=(1-pow(p,whole))/(1-p)+part*pow(p,whole), limit=1/(1-p), yieldP=eta*mean;
+const graphX=374, graphY=254, graphW=224, graphH=210, scaleY=graphH/11;
+const pointX=graphX+graphW*steps/80, pointY=graphY-scaleY*mean;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.08,18);
+box(69,76,209,181,blue,0.08,12);
+box(75,113,197,138,blue,0.12,8);
+line(69,67,69,247,muted,3);
+line(278,67,278,247,muted,3);
+arc(81,247,12,pi/2,pi,muted,3);
+arc(266,247,12,0,pi/2,muted,3);
+line(81,259,266,259,muted,3);
+line(75,113,272,113,aqua,2,0.55);
+line(63,67,78,67,ink,3);
+line(269,67,284,67,ink,3);
+for(let i=0;i<5;i++){
+const yy=135+24*i;
+line(270,yy,277,yy,muted,1);
+}
+arrow(27,91,111,91,gold,3,0.65);
+for(let i=0;i<5;i++){
+const xx=30+15*i, yy=91+5*sin(2*pi*(i/4-u*3));
+dot(xx,yy,2,gold,0.8);
+}
+for(let i=0;i<100;i++){
+const col=i-10*floor(i/10), row=floor(i/10), cx=87+19*col, cy=129+12*row;
+const success=i<40, halo=2+3.2*sqrt(mean/10), pulse=0.65+0.25*sin(2*pi*(u*4-i/40));
+if(success){
+ring(cx,cy,halo,aqua,1.2,0.25+0.35*u);
+dot(cx,cy,2.2,aqua,0.95);
+dot(cx+halo*cos(2*pi*u),cy+halo*sin(2*pi*u),1,gold,pulse);
+}else{
+dot(cx,cy,1.8,muted,0.48);
+}
+}
+for(let i=0;i<4;i++){
+const yy=graphY-scaleY*(i+1)*2.5;
+line(graphX,yy,598,yy,faint,1,0.65);
+}
+arrow(graphX,graphY,607,graphY,muted,2);
+arrow(graphX,graphY,graphX,30,muted,2);
+mark(606,273,"n",ink);
+mark(361,29,"S",ink);
+dash(graphX,graphY-scaleY*limit,598,graphY-scaleY*limit,violet,1.5,0.8);
+for(let i=0;i<80;i++){
+const a=i, b=i+1, va=(1-pow(p,a))/(1-p), vb=(1-pow(p,b))/(1-p);
+line(graphX+graphW*a/80,graphY-scaleY*va,graphX+graphW*b/80,graphY-scaleY*vb,blue,2,0.42);
+const reached=clip(steps-i), endValue=va+reached*pow(p,i);
+if(reached>0){
+line(graphX+graphW*a/80,graphY-scaleY*va,graphX+graphW*(a+reached)/80,graphY-scaleY*endValue,aqua,3);
+}
+}
+dash(pointX,pointY,pointX,graphY,muted,1,0.7);
+dash(graphX,pointY,pointX,pointY,gold,1,0.55);
+dot(graphX+graphW/80,graphY-scaleY,3,ink,0.8);
+ring(pointX,pointY,7,gold,1.5,0.45);
+dot(pointX,pointY,4,gold);
+meter("平均链长",mean,2,"步",aqua);
+meter("量子产率",yieldP,1,"分子/光子",gold);

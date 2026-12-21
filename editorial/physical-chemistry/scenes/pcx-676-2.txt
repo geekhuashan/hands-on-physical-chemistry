@@ -1,0 +1,36 @@
+为什么每多一趟就多一层体积？
+增加沉积趟数
+假设每趟少掉的膜都叠在玻璃同一区域。琥珀色膜的顶面对应每趟减少的面积ΔA，右侧短线标出放大显示的单层厚度d₀。每趟增加的膜体积都是ΔA×d₀，沉积十趟的膜体积就是一趟的十倍。
+===画面===
+const n=1+round(9*t)
+const top=214-11*n
+for(let i=0;i<35;i++){
+line(105+2*i,214-i,475+2*i,214-i,blue,2,0.19)
+}
+box(105,214,370,20,blue,0.24)
+frame(105,214,370,20,blue,2)
+line(475,234,543,200,blue,2)
+line(475,214,543,180,blue,2)
+line(543,180,543,200,blue,2)
+for(let i=0;i<10;i++){
+if(i<n){
+const y=203-11*i
+const color=i==n-1?gold:aqua
+box(124,y,296,11,color,0.85)
+line(124,y,420,y,ink,1,0.62)
+line(420,y,488,y-34,color,10,0.76)
+line(420,y,488,y-34,ink,1,0.6)
+}
+}
+for(let i=0;i<35;i++){
+line(124+2*i,top-i,420+2*i,top-i,gold,2,0.75)
+}
+line(124,top,192,top-34,ink,1)
+line(192,top-34,488,top-34,ink,1)
+mark(305,top-55,"ΔA",ink)
+line(509,top-34,509,top-23,gold,2)
+line(502,top-34,516,top-34,gold,2)
+line(502,top-23,516,top-23,gold,2)
+mark(539,top-28,"d₀",ink)
+meter("沉积趟数",n,0,"趟",blue)
+meter("总膜体积",1.6*n,1,"10⁻⁶ cm³",gold)

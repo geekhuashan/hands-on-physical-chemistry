@@ -1,0 +1,32 @@
+为什么要除以添完的体积？
+加入半升水
+直壁锅的横截面积不变，金色水层的高度代表添水量ΔV，右侧括线的高度代表添完的总体积V＋ΔV。汤已拌匀。加半升水时，新增体积占一升半的三分之一，因此浓度的相对变化Δc/c为负三分之一。
+===画面===
+const V=1
+const dV=0.5*t
+const top=233-104*(V+dV)
+const old=233-104*V
+box(179,old,270,104,blue,0.16)
+if(dV>0){
+box(179,top,270,old-top,gold,0.36)
+}
+line(179,top,449,top,blue,3)
+dash(179,old,449,old,muted,2)
+line(175,60,175,230,ink,4)
+arc(191,230,16,pi/2,pi,ink,4)
+line(191,246,437,246,ink,4)
+arc(437,230,16,0,pi/2,ink,4)
+line(453,60,453,230,ink,4)
+line(124,64,175,64,ink,4)
+line(453,64,487,64,ink,4)
+line(512,top,512,233,blue,2)
+line(503,top,521,top,blue,2)
+line(503,233,521,233,blue,2)
+line(155,top,155,old,gold,2)
+line(148,top,162,top,gold,2)
+line(148,old,162,old,gold,2)
+mark(101,(top+old)/2,"ΔV",ink)
+mark(569,(top+233)/2,"V+ΔV",blue)
+mark(314,187,"V",ink)
+meter("添后体积",V+dV,2,"升",blue)
+meter("实际变化",-100*dV/(V+dV),2,"%",red)

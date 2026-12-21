@@ -1,0 +1,34 @@
+每一小片怎么变成熵增？
+增加吸热量
+浅金色和深金色合起来是累计熵增，深金色标出最近填入的一片。每格宽约27.8焦耳，片高始终是熔点的倒数。每吸收一焦耳，熵约增加0.00366焦耳每开尔文。
+===画面===
+const qMax=6010/18.0
+const q=qMax*t
+const h=1/273.15
+const y=224-112*273.15*h
+const x=130+420*t
+const current=max(0,ceil(12*t)-1)
+const start=130+35*current
+dash(130,y,550,y,muted,1,0.8)
+dash(550,y,550,224,muted,1,0.6)
+for(let i=0;i<12;i++){
+const left=130+35*i
+const w=35*clip(12*t-i)
+frame(left,y,35,224-y,faint,1)
+if(w>0){
+box(left,y,w,224-y,gold,i==current?0.76:0.34)
+line(left,y,left+w,y,gold,2)
+}
+}
+if(t>0){
+line(x,y,x,224,gold,2)
+line(start,237,x,237,gold,2)
+mark((start+x)/2,264,"δQ",ink)
+}
+arrow(130,224,584,224,muted,2)
+arrow(130,224,130,69,muted,2)
+mark(131,45,"T⁻¹",ink)
+mark(78,y,"1/Tₘ",ink)
+mark(604,224,"Q",ink)
+meter("可逆吸热",q,1,"J",gold)
+meter("累计熵变",q*h,3,"J/K",blue)

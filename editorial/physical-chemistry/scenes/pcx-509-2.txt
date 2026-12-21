@@ -1,0 +1,31 @@
+锌的用量怎么换成电荷？
+推进电子过线
+每个紫色圆片代表一微摩尔锌，一对蓝点代表它交出的两微摩尔电子。蓝点完全越过金色计数线时，两项读数同步增加。电子的物质的量乘以法拉第常数，每对蓝点对应约０．１９３库仑。
+===画面===
+const crossing=0.28+0.72*(451-112)/(466-112)
+const batches=floor(4*t+1-crossing)
+const q=2*96485*batches/1000000
+frame(65,115,510,132,muted,3,24)
+frame(126,199,134,66,violet,2,0.65,12)
+box(382,220,126,54,aqua,0.16,10)
+frame(382,220,126,54,aqua,2,0.75,10)
+arrow(274,115,354,115,blue,2,0.65)
+dash(440,83,440,149,gold,3)
+mark(440,58,"q",gold)
+mark(193,173,"Zn",violet)
+mark(318,78,"e⁻",blue)
+for(let i=0;i<4;i++){
+const x=145+32*i
+const p=clip(4*t-i)
+const remaining=i<batches?0.18:1
+dot(x,231,10,violet,remaining)
+oval(x-3,228,3,2,faint,0.7*remaining)
+const bx=p<0.28?lerp(x,112,p/0.28):lerp(112,466,(p-0.28)/0.72)
+const by=p<0.28?lerp(227,115,p/0.28):115
+if(p>0&&p<1){
+dot(bx-6,by-8,5,blue)
+dot(bx-6,by+8,5,blue)
+}
+}
+meter("已耗锌",batches,0,"微摩尔",violet)
+meter("累计电荷",q,3,"库仑",blue)

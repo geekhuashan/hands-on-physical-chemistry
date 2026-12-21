@@ -1,0 +1,33 @@
+两颗珠子拉开后，哪项能量会降？
+拉开两珠
+示意图放大了伸长。让J固定在10，把蓝珠从灰色端点拉开。下方金线标出r，超出灰虚线的两段合起来就是r−rₑ。弹簧储能随这段差的平方增加，转动能却因分母里的r²变大而下降。
+===画面===
+const re=100
+const x=1.47*t
+const r=re+x
+const a=1.054571817e-34
+const mu=1.66e-27
+const q=110
+const s=102+64*t
+const l=320-s
+const u=320+s
+dash(218,74,218,224,muted,1)
+dash(422,74,422,224,muted,1)
+line(124,138,516,138,faint,1)
+line(218,82,422,82,muted,2)
+line(218,76,218,88,muted,2)
+line(422,76,422,88,muted,2)
+mark(320,55,"rₑ",muted)
+for(let i=0;i<20;i++){
+const p=l+12+(2*s-24)*i/20
+const v=l+12+(2*s-24)*(i+1)/20
+line(p,138+12*sin(pi*i/2),v,138+12*sin(pi*(i+1)/2),ink,2)
+}
+dot(l,138,14,blue)
+dot(u,138,14,blue)
+line(l,203,u,203,gold,3)
+line(l,196,l,210,gold,2)
+line(u,196,u,210,gold,2)
+mark(320,234,"r",ink)
+meter("弹簧储能",0.5*500*x*x*0.001,2,"zJ",gold)
+meter("转动能",a*a*q/(2*mu*pow(r*1e-12,2))*1e21,2,"zJ",blue)

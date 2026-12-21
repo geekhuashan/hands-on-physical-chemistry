@@ -1,0 +1,76 @@
+公交尾气散开后分子还常相撞吗？
+基准密度
+双倍密度
+烟羽散开|看公交车后的蓝色烟羽逐渐铺开，青点间距随之增大，局部每立方米里的粒子变少。|n_B=N_Ac_B
+扫管计数|下方亮管示意同样短的时间内扫过的体积，右图金点向左移，青点越稀，每颗分子遇见得越少。|z_A=n_B\sigma\bar v_{\mathrm{rel}}
+相遇筛选|沿金点的水平虚线读出每秒相遇次数，再乘假设的百万分之一，才得到每秒成功机会。|z_{\mathrm{rxn}}=10^{-6}z_A
+烟羽和扫管均为放大示意，假设三百开尔文下仅改变密度，基准终点约每秒相遇一万八千四百次。
+公交与烟羽
+密度与碰撞
+让烟羽扩散
+===画面===
+const u=ease(t,0,0.96), factor=1+k, density=factor*lerp(1.65,1,u);
+const speed=sqrt(8*1.380649e-23*300/(pi*15*1.6605390666e-27)), rate=density*1e20*pi*pow(0.30e-9,2)*speed;
+const busX=lerp(165,180,u), plumeX=lerp(111,102,u), spread=sqrt(1.65/(density/factor)), plumeW=45*spread, plumeH=26*spread;
+const gx=380, gy=248, sx=61, sy=30, slope=1e16*pi*pow(0.30e-9,2)*speed, px=gx+sx*density, py=gy-sy*slope*density, ix=gx+sx*1.65*factor, iy=gy-sy*slope*1.65*factor;
+box(0,0,640,300,faint);
+line(320,27,320,273,faint,1);
+line(25,157,288,157,muted,2,0.65);
+dash(28,171,286,171,muted,1,0.4);
+oval(plumeX,106,plumeW,plumeH,blue,0.13);
+oval(plumeX+11,111,plumeW*0.76,plumeH*0.75,blue,0.15);
+for(let i=0;i<32;i++){
+const arm=i-16*floor(i/16), angle=arm*2.399963+(i<16?0:0.51), rr=sqrt((arm+0.55)/16);
+const bx=plumeX+plumeW*rr*cos(angle), by=106+plumeH*rr*sin(angle);
+if(i<16||k===1){dot(bx,by,2.2,aqua,0.86);}
+}
+box(busX,65,106,75,blue,0.88,13);
+box(busX+4,106,100,15,aqua,0.32,3);
+box(busX+8,74,21,25,faint,1,3);
+box(busX+33,74,21,25,faint,1,3);
+box(busX+58,74,18,25,faint,1,3);
+box(busX+80,74,22,29,faint,1,4);
+line(busX+84,93,busX+97,80,ink,1,0.45);
+box(busX+3,117,5,9,red,1,2);
+box(busX+97,113,8,6,gold,1,2);
+line(busX-5,132,busX+9,132,muted,4);
+dot(busX+21,139,14,faint);
+dot(busX+83,139,14,faint);
+ring(busX+21,139,6,muted,2);
+ring(busX+83,139,6,muted,2);
+dash(plumeX,106,61,192,blue,1,0.42);
+dash(plumeX+15,119,153,192,blue,1,0.42);
+frame(31,192,252,80,faint,1,10);
+const tubeX=70+54*u, tubeY=232, tubeL=108, tubeR=15;
+box(tubeX,tubeY-tubeR,tubeL,2*tubeR,blue,0.16);
+line(tubeX,tubeY-tubeR,tubeX+tubeL,tubeY-tubeR,blue,1,0.75);
+line(tubeX,tubeY+tubeR,tubeX+tubeL,tubeY+tubeR,blue,1,0.75);
+oval(tubeX,tubeY,6,tubeR,blue,0.35);
+oval(tubeX+tubeL,tubeY,6,tubeR,blue,0.53);
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5), row=floor(i/5), xx=48+(col+(row%2)*0.48)*43*spread, yy=232+(row-1.5)*12*spread;
+if(xx<273&&(row%2===0||k===1)){dot(xx,yy,2.4,aqua,0.72);}
+}
+dash(tubeX,tubeY,tubeX+tubeL,tubeY,ink,1,0.38);
+dot(tubeX+tubeL,tubeY,7,gold);
+arrow(tubeX+tubeL+10,tubeY,tubeX+tubeL+34,tubeY,gold,2);
+mark(tubeX+tubeL,205,"A",gold);
+for(let i=1;i<5;i++){
+line(gx,gy-44*i,603,gy-44*i,faint,1);
+}
+for(let i=1;i<4;i++){
+line(gx+sx*i,43,gx+sx*i,gy,faint,1);
+}
+arrow(gx,gy,611,gy,muted,2);
+arrow(gx,gy,gx,36,muted,2);
+mark(599,271,"nᵦ",ink);
+mark(354,48,"zₐ",ink);
+line(gx,gy,gx+sx*3.57,gy-sy*slope*3.57,blue,2,0.7);
+line(ix,iy,px,py,aqua,4,0.82);
+dash(ix,iy,ix,gy,muted,1,0.65);
+ring(ix,iy,5,aqua,2);
+dash(gx,py,px,py,gold,1,0.7);
+dash(px,py,px,gy,gold,1,0.7);
+dot(px,py,6,gold);
+meter("乙粒密度",density,2,"10²⁰/m³",aqua);
+meter("相遇频率",rate/10000,2,"10⁴/s",gold);

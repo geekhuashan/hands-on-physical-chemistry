@@ -1,0 +1,28 @@
+为什么越往上，档间越宽？
+提高转动档位
+蓝线表示允许的能级，金线标出当前档位，最低一档的能量为零。转动常数取每厘米十，档位从一升到二，能量从约3.97升到11.92，读数以10⁻²²焦耳为单位。越往上，相邻能级的间距越大。
+===画面===
+const J=round(4*t);
+const q=J*(J+1);
+const y=250-9*q;
+line(100,250,100,45,muted,2);
+arrow(100,65,100,35,muted,2);
+mark(70,40,"E",ink);
+dash(105,250,570,250,faint,1);
+for(let i=0;i<5;i++){
+const v=i*(i+1);
+const yy=250-9*v;
+line(170,yy,520,yy,blue,3,0.65);
+line(100,yy,160,yy,faint,1);
+}
+mark(550,250,"0",muted);
+mark(550,196,"2",muted);
+mark(550,70,"4",muted);
+line(170,y,520,y,gold,6);
+dot(345,y,7,gold);
+if(J>0){
+arrow(135,247,135,y,gold,3);
+}
+mark(550,275,"J",ink);
+meter("档位",J,0,"",gold);
+meter("能量",1.98644586*q,2,"10⁻²² J",blue);

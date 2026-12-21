@@ -1,0 +1,35 @@
+没添乙醇，它也会变吗？
+加入微量水
+假设底液中水和乙醇各有1摩尔。只添0.010摩尔水时，左侧液面一阶升高对应0.16毫升。右侧分界右移，青面增、紫面减，面积等量转移，示意两个nᵢdV̄ᵢ分别为正负0.020毫升，相加为零。
+===画面===
+const dn = 0.002 + 0.008*t
+const rise = 16*dn
+const shift = 2*dn
+const liquid = 184 - 330*rise
+const seam = 458 + 2700*shift
+const piston = 106 + 5300*dn
+frame(72,47,136,27,ink,2,3)
+box(piston,51,204-piston,19,aqua,0.4)
+line(47,60,piston,60,muted,3)
+line(47,50,47,70,ink,3)
+line(piston,49,piston,72,ink,4)
+line(208,60,230,60,aqua,3)
+arrow(230,60,230,100,aqua,3)
+box(123,liquid,138,243-liquid,blue,0.25)
+line(122,99,122,243,ink)
+line(262,99,262,243,ink)
+line(122,243,262,243,ink)
+line(123,liquid,261,liquid,blue,3)
+dash(122,184,280,184,muted,1)
+mark(82,157,"dV",ink)
+box(352,112,seam-352,91,aqua,0.35)
+box(seam,112,582-seam,91,violet,0.32)
+frame(352,112,230,91,ink,2)
+line(seam,112,seam,203,ink,2)
+dash(458,99,458,216,muted,2)
+box(458,114,seam-458,87,aqua,0.53)
+arrow(458,227,seam,227,red,2)
+mark(386,78,"+",aqua)
+mark(551,78,"−",red)
+meter("水斜率项",shift,3,"mL",aqua)
+meter("醇斜率项",-shift,3,"mL",red)

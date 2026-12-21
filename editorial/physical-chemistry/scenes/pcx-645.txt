@@ -1,0 +1,79 @@
+清亮小瓶里，助剂加到哪一刻反而拖慢反应？
+K₂原值
+K₂四倍
+滴入助剂|拖动滑条往清亮小瓶里加配体，圆片上的青色扣子显示每枚金属结合了几个配体。|c_{L,T}=c_L+c_{ML}+2c_{ML_2}
+数出活性|只扣一个配体的蓝色圆片能催化，右侧金点的高度就是活性份额乘以单位金属的产物生成频率和金属总浓度。|r=kc_{M,T}\frac{K_1c_L}{1+K_1c_L+K_1K_2c_L^2}
+越过峰顶|沿虚线找到峰顶，那里切线水平，再往右看，双扣圆片占得更多，金线开始向下倾斜。|c_{L,\max}=\frac{1}{\sqrt{K_1K_2}}
+假设络合平衡快、底物充足且体积恒定，圆片抽样示意，横轴为自由配体的对数刻度，原条件峰值为每升每秒3.33微摩尔。
+清亮配方瓶
+产物生成速率
+继续滴加配体
+===画面===
+const b=k===0?1:4, u=min(t/0.94,1), c=0.1*pow(100,u), d=1+c+b*c*c, f0=1/d, f1=c/d, rate=10*f1;
+const peak=1/sqrt(b), peakU=log10(10*peak)/2, peakX=380+218*peakU, peakY=244-30*10*peak/(2+peak);
+const x=380+218*u, y=244-30*rate, slope=-300*c*(1-b*c*c)*log(100)/(218*d*d);
+const dropTime=10*u, phase=dropTime-floor(dropTime), mixer=sin(phase*pi), dropAlpha=mixer*(1-ease(t,0.91,0.94));
+box(104,20,104,17,muted,0.35,8);
+frame(104,20,104,17,muted,1.5,0.9,8);
+box(142,35,28,22,muted,0.24,5);
+line(143,38,143,53,ink,1.5,0.6);
+line(169,38,169,53,muted,1.5);
+line(143,53,153,65,muted,2);
+line(169,53,159,65,muted,2);
+line(153,65,159,65,aqua,2);
+box(124,87,64,39,blue,0.09,8);
+line(124,91,124,119,muted,2);
+line(188,91,188,119,muted,2);
+box(115,81,82,12,blue,0.17,5);
+frame(115,81,82,12,muted,2,1,5);
+box(47,119,218,149,blue,0.08,23);
+box(53,145,206,116,blue,0.15,17);
+line(62,145,250,145,aqua,1.5,0.67);
+frame(47,119,218,149,muted,2,1,23);
+line(59,157,59,229,ink,2,0.25);
+line(75,260,237,260,muted,1,0.45);
+oval(156,70+62*phase,3.5,5.5,aqua,dropAlpha);
+oval(156,144,10+18*phase,2,aqua,0.55*dropAlpha);
+arrow(218,55,218,76,aqua,1.5,0.55+0.35*dropAlpha);
+for(let j=0;j<6;j++){
+line(244-j%2*4,156+17*j,252,156+17*j,muted,1.3,0.58);
+}
+for(let i=0;i<48;i++){
+const col=i%12, row=floor(i/12), q=((i*19)%48+0.5)/48;
+const px=72+14.7*col+1.25*sin(i*2+u*14), py=161+25*row+1.35*cos(i*3+u*11);
+const one=clip((q-f0)*48+0.5), two=clip((q-f0-f1)*48+0.5);
+dot(px,py,4.35,muted,0.68);
+dot(px,py,4.35,blue,one*(1-two));
+dot(px,py,4.35,violet,two);
+line(px-5,py-2,px-8,py-5,aqua,1.35,one);
+dot(px-8,py-5,1.8,aqua,one);
+line(px+5,py+2,px+8,py+5,aqua,1.35,two);
+dot(px+8,py+5,1.8,aqua,two);
+}
+for(let j=0;j<7;j++){
+line(380,244-30*j,598,244-30*j,faint,1,0.42);
+}
+dash(489,64,489,244,faint,1,0.45);
+arrow(380,244,610,244,muted,1.5);
+arrow(380,244,380,47,muted,1.5);
+mark(360,51,"r",ink);
+mark(598,269,"c_L",ink);
+dash(peakX,peakY,peakX,244,aqua,1.3,0.75);
+for(let j=0;j<80;j++){
+const a=j/80, z=(j+1)/80, ac=0.1*pow(100,a), zc=0.1*pow(100,z);
+const ay=244-300*ac/(1+ac+b*ac*ac), zy=244-300*zc/(1+zc+b*zc*zc);
+line(380+218*a,ay,380+218*z,zy,blue,2,0.42);
+const end=min(z,u), ec=0.1*pow(100,end), ey=244-300*ec/(1+ec+b*ec*ec);
+if(u>a){
+line(380+218*a,ay,380+218*end,ey,blue,2.8);
+}
+}
+ring(peakX,peakY,6,aqua,1.7);
+ring(380,244-30/(1.1+0.01*b),4,blue,1.5);
+dash(380,y,x,y,gold,1,0.58);
+dash(x,y,x,244,gold,1,0.58);
+const tl=min(22,x-361), tr=min(22,616-x), fade=ease(t,0.29,0.49);
+line(x-tl,y-slope*tl,x+tr,y+slope*tr,gold,2,fade);
+dot(x,y,4.6,gold);
+meter("配体总量",c+0.1*(c+2*b*c*c)/d,2,"mM",aqua);
+meter("生成速率",rate,3,"μM/s",gold);

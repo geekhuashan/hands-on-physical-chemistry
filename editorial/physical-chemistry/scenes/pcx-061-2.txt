@@ -1,0 +1,32 @@
+哪些能量留在边界里？
+推进压缩过程
+虚线把空气、活塞和筒体圈在一起。示意中推到末端，琥珀箭头送进4.0焦，紫箭头带出0.8焦。跨出虚线的热要从输入里扣掉，剩下3.2焦由蓝色空气和青色固体一起存下。
+===画面===
+const progress = 0.25 + 0.75 * t
+const y = 99 + 55 * progress
+const input = 4 * progress
+const loss = 0.8 * progress
+frame(137,44,357,222,faint,2,19)
+dash(154,44,477,44,muted,2)
+dash(154,266,477,266,muted,2)
+dash(137,62,137,249,muted,2)
+dash(494,62,494,249,muted,2)
+box(218,y+8,165,230-y,blue,0.21,4)
+box(203,95,15,151,aqua,0.7,4)
+box(383,95,15,151,aqua,0.7,4)
+box(203,237,195,12,aqua,0.7,4)
+box(294,65,13,y-58,ink,0.7,3)
+box(218,y,165,12,aqua,0.95,3)
+for(let i=0;i<12;i++){
+const x = 234 + 43 * (i-4*floor(i/4))
+const py = y + 24 + floor(i/4) * (214-y-24) / 2
+oval(x,py,4,3,blue,0.65+0.3*progress)
+}
+arrow(300,24,300,61,gold,2+5*progress)
+arrow(402,207,516+70*progress,207,violet,2+4*progress)
+mark(350,71,"Wᵢₙ",gold)
+mark(550,173,"Qₒ",violet)
+mark(162,223,"ΔUᵦ",aqua)
+mark(301,225,"ΔUɡ",blue)
+meter("系统留能",input-loss,1,"J",blue)
+meter("流出热量",loss,1,"J",violet)

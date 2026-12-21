@@ -1,0 +1,34 @@
+分母里加的一份是哪一份？
+把温度降下来
+紫区是空位，指数给出它与青色已占区的比。分母加一，相当于把青色这一份也算进总面积，取倒数就读出青色比例 fᵢ。固定两侧能量差，300 K 降到150 K，右盘从约27%缩到12%。
+===画面===
+const temp = lerp(300,150,t)
+const low = 1/(1+exp(-0.0259/(8.617e-5*temp)))
+const high = 1/(1+exp(0.0259/(8.617e-5*temp)))
+frame(43,64,554,171,muted,2,1,12)
+line(320,65,320,234,muted,2)
+mark(181,42,"−",ink)
+mark(459,42,"+",ink)
+mark(320,263,"μ",ink)
+dash(306,253,306,242,muted,1)
+dash(334,253,334,242,muted,1)
+for(let i=0;i<40;i++){
+const row = floor(i/10)
+const col = i-10*row
+const x = 62+24*col
+const y = 85+34*row
+const leftWidth = 20*clip(10*low-col)
+const rightWidth = 20*clip(10*high-col)
+box(x,y,20,28,violet,0.2,3)
+box(x+278,y,20,28,violet,0.2,3)
+if(leftWidth>0){
+box(x,y,leftWidth,28,aqua)
+}
+if(rightWidth>0){
+box(x+278,y,rightWidth,28,aqua)
+}
+frame(x,y,20,28,muted,1,0.55,3)
+frame(x+278,y,20,28,muted,1,0.55,3)
+}
+meter("低能占据",100*low,1,"%",aqua)
+meter("高能占据",100*high,1,"%",aqua)

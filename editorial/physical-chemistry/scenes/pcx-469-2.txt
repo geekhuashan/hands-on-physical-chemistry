@@ -1,0 +1,33 @@
+减去负压降，为什么往上移？
+加大阴极电流
+示意中以参比为零，金点就是 Uₘ。阴极电流到负 0.010 安时，右侧红箭头向下，表示 IRᵤ 等于负 0.100 伏。从金点扣掉这一截，沿左侧蓝箭头向上回到青点 φw，正好校正 0.100 伏。
+===画面===
+const current = -0.010*t
+const r = 10
+const ref = 0
+const w = 0.300 + 5*current
+const u = w - ref + current*r
+const yw = 75 + (0.300-w)*900
+const yu = 75 + (0.300-u)*900
+const cx = 326
+line(cx,48,cx,237,muted,2)
+dash(108,75,532,75,muted,1)
+line(cx-8,75,cx+8,75,muted,2)
+line(cx-8,120,cx+8,120,muted,2)
+line(cx-8,165,cx+8,165,muted,2)
+line(cx-8,210,cx+8,210,muted,2)
+dash(145,yw,504,yw,aqua,1)
+dash(145,yu,504,yu,gold,1)
+dot(300,yw,7,aqua)
+dot(352,yu,7,gold)
+if (yu-yw>8){
+arrow(204,yu,204,yw,blue,3)
+arrow(453,yw,453,yu,red,3)
+}
+arc(300,yw,10,0,2*pi,aqua,1)
+arc(352,yu,10,0,2*pi,gold,1)
+mark(267,yw-25,"φw",ink)
+mark(382,yu+26,"Uₘ",ink)
+mark(500,(yw+yu)/2+23,"IRᵤ",red)
+meter("仪表读数",u,3,"V",gold)
+meter("向上校正",-current*r,3,"V",blue)

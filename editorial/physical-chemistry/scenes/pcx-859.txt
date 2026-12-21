@@ -1,0 +1,71 @@
+把氦电子云捏小，能量为何反弹？
+调至最优
+调至ζ=1.5
+捏电子云|看左侧蓝云向双电荷核聚拢，金色尺随之缩短，同步观察右侧亮点向曲线谷底移动。|\ell=a_0/\zeta
+算三笔账|继续收紧时核吸引与排斥都按参数增长，动能按平方增长，右侧亮点越过谷底后抬头。|E/E_h=\zeta^2-4\zeta+5\zeta/8
+回到谷底|回拖后比较金点与青色谷底，最优态停在谷底，对照态仍偏高；变分原理保证两者不低于基态。|E/E_h=(\zeta-27/16)^2-729/256\ge E_0/E_h
+示意采用固定核非相对论模型，两电子共用归一化指数轨道，蓝云无硬边界；最优读数约为−2.84766哈特里，仍是基态能上界。
+氦原子概率云
+参数与能量
+收紧再放松
+===画面===
+const u=ease(t,0,0.94), zEnd=k===0?27/16:1.5;
+const z=u<0.68?lerp(0.8,2.25,ease(u,0,0.68)):lerp(2.25,zEnd,ease(u,0.68,1));
+const en=z*z-27*z/8, zStar=27/16, eStar=-729/256;
+const cx=157, cy=148, cloud=39/z, initial=39/0.8;
+const px=380+(z-0.5)*105, py=252-90*(en+3.05);
+const sx=380+(zStar-0.5)*105, sy=252-90*(eStar+3.05);
+frame(25,23,264,254,faint,1,0.65,18);
+line(42,244,272,244,muted,1,0.6);
+for(let i=0;i<9;i++){
+const tx=49+i*27;
+line(tx,240,tx,248,muted,1,0.7);
+}
+dash(cx-initial*2,cy,cx+initial*2,cy,muted,1,0.35);
+ring(cx,cy,initial*1.85,muted,1,0.45);
+for(let i=0;i<48;i++){
+const radius=(48-i)*2.32/z;
+dot(cx,cy,radius,blue,0.012+0.018*i/48);
+}
+for(let i=0;i<32;i++){
+const angle=i*2.399963, rr=cloud*sqrt((i+0.5)/32)*1.8;
+dot(cx+rr*cos(angle),cy+rr*sin(angle),1.7,aqua,0.24);
+}
+line(cx,cy+55,cx+cloud,cy+55,gold,3);
+line(cx,cy+49,cx,cy+61,gold,2);
+line(cx+cloud,cy+49,cx+cloud,cy+61,gold,2);
+mark(cx+cloud/2,cy+77,"ℓ",gold);
+arrow(55,cy,82,cy,blue,2,0.65);
+arrow(259,cy,232,cy,blue,2,0.65);
+dot(cx,cy,12,gold);
+dot(cx-4,cy-3,3,ink,0.6);
+line(cx-5,cy,cx+5,cy,ink,2);
+line(cx,cy-5,cx,cy+5,ink,2);
+mark(cx,38,"He",ink);
+line(380,262,614,262,muted,2);
+line(380,262,380,35,muted,2);
+arrow(603,262,615,262,muted,2);
+arrow(380,47,380,34,muted,2);
+mark(603,280,"ζ",ink);
+mark(364,39,"E",ink);
+for(let i=0;i<4;i++){
+const yy=72+i*54;
+line(386,yy,608,yy,faint,1,0.55);
+}
+dash(386,sy,609,sy,aqua,1,0.45);
+for(let i=0;i<72;i++){
+const za=0.5+2.1*i/72, zb=0.5+2.1*(i+1)/72;
+const ea=za*za-27*za/8, eb=zb*zb-27*zb/8;
+line(380+(za-0.5)*105,252-90*(ea+3.05),380+(zb-0.5)*105,252-90*(eb+3.05),blue,3,0.8);
+}
+dash(px,py,px,262,gold,1,0.7);
+dash(380,py,px,py,gold,1,0.5);
+const slope=2*z-27/8, dx=18;
+line(px-dx,py+90*slope*dx/105,px+dx,py-90*slope*dx/105,gold,2,0.8);
+ring(sx,sy,6,aqua,2);
+dot(380+0.3*105,252-90*((0.8*0.8-27*0.8/8)+3.05),4,muted,0.8);
+line(px+10,sy,px+10,max(sy+0.8,py),red,3,0.7);
+dot(px,py,6,gold);
+dot(px,py,2,ink);
+meter("云尺度",0.0529/z,4,"nm",blue);
+meter("总能量",en,5,"Eh",gold);

@@ -1,0 +1,35 @@
+一个方向会带出另一向热流吗？
+抬起降温方向
+示意剖面中，蓝箭头沿片面，紫箭头穿过上表面，各自对应 qₓ、qᵧ。固定 g 为每米100开尔文，两项热导率取200和5。金箭头从水平转到45度，紫箭头才从零长出，矩阵里的零说明横向降温不贡献竖直热流。
+===画面===
+const theta=t*pi/4;
+const g=100;
+const qx=200*g*cos(theta);
+const qy=5*g*sin(theta);
+const sx=qx/100;
+const sy=qy/10;
+line(90,214,505,214,faint,2);
+line(90,246,505,246,muted,2);
+line(90,214,90,246,muted,2);
+line(505,214,505,246,muted,2);
+line(90,214,125,192,muted,2);
+line(125,192,540,192,muted,2);
+line(540,192,505,214,muted,2);
+line(540,192,540,224,muted,2);
+line(540,224,505,246,muted,2);
+for(let i=0;i<12;i++){
+line(110+32*i,220,120+32*i,240,faint,1);
+}
+arrow(280,230,280+sx,230,blue,4);
+dot(280,230,4,blue);
+mark(280+sx+29,230,"qₓ",blue);
+arrow(280,203,280,203-sy,violet,4);
+dot(280,203,4,violet);
+mark(248,181-sy,"qᵧ",violet);
+arrow(280,166,280+125*cos(theta),166-125*sin(theta),gold,4);
+mark(280+145*cos(theta),143-125*sin(theta),"g",gold);
+dash(280,166,445,166,muted,1);
+arc(280,166,43,-theta,0,gold,2);
+mark(339,151,"θ",ink);
+meter("水平通量",qx,0,"W/m²",blue)
+meter("竖直通量",qy,0,"W/m²",violet)

@@ -1,0 +1,32 @@
+十倍活度差怎么读成电压？
+调高三价铁活度
+二价铁活度固定，横轴的 1/Q 就随三价铁活度从 0.1 升到 1。蓝点是前杯，金点是后杯。同温下两杯的 φ° 相减抵消，终点两点的竖直差只剩 RT/F 乘以 ln 10，约 59.2 毫伏。
+===画面===
+const coefficient = 8.314 * 298.15 / 96485
+const activityThree = lerp(0.0001, 0.001, t)
+const ratio = activityThree / 0.001
+const delta = coefficient * log(ratio / 0.1)
+const endDelta = coefficient * log(10)
+const currentX = 130 + 414 * (ratio - 0.1) / 0.9
+const currentY = 228 - 156 * delta / endDelta
+arrow(87, 228, 582, 228, muted, 2)
+arrow(87, 228, 87, 47, muted, 2)
+dash(87, 72, 544, 72, muted, 1)
+dash(544, 72, 544, 228, muted, 1)
+for(let i=0;i<45;i++){
+const first = 0.1 + 0.9 * i / 45
+const next = 0.1 + 0.9 * (i + 1) / 45
+const firstY = 228 - 156 * coefficient * log(first / 0.1) / endDelta
+const nextY = 228 - 156 * coefficient * log(next / 0.1) / endDelta
+line(130 + 414 * i / 45, firstY, 130 + 414 * (i + 1) / 45, nextY, blue, 3)
+}
+dash(87, currentY, currentX, currentY, gold, 1, 0.85)
+dash(currentX, currentY, currentX, 228, gold, 1, 0.85)
+dot(130, 228, 6, blue)
+ring(currentX, currentY, 10, gold, 3)
+mark(51, 46, "Δφ", ink)
+mark(587, 253, "1/Q", ink)
+mark(130, 257, "0.1", ink)
+mark(544, 257, "1", ink)
+meter("三价铁活度", activityThree, 5, "1", blue)
+meter("两杯电势差", 1000 * delta, 1, "mV", gold)

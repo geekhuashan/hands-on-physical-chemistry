@@ -1,0 +1,28 @@
+浓度往下掉，速率为何是正的？
+缩短取样间隔
+两颗金点是蓝色浓度线上的取样点，蓝色横段表示时间间隔，红箭头表示浓度下降。间隔从10分钟缩到2分钟，浓度降幅也从2缩到0.4，割线斜率始终是−0.20，取其相反数就得到正的消耗速率k₀。
+===画面===
+const dt = 10 - 8 * t
+const dc = 0.20 * dt
+const left = 331 - 22 * dt
+const right = 331 + 22 * dt
+const high = 140 - 12 * dc
+const low = 140 + 12 * dc
+arrow(78,244,601,244,muted,2)
+arrow(78,244,78,34,muted,2)
+dash(78,140,331,140,faint,2)
+dash(331,140,331,244,faint,2)
+line(111,116,551,164,blue,3)
+dash(left,high,left,244,muted,1,0.65)
+dash(right,low,right,244,muted,1,0.65)
+line(left,high,right,high,blue,3)
+arrow(right,high,right,low,red,3)
+dot(left,high,5,gold)
+dot(right,low,5,gold)
+dot(331,140,4,ink)
+mark(53,38,"c",ink)
+mark(604,269,"t",ink)
+mark(331,high-21,"Δt",blue)
+mark(right+30,(high+low)/2,"Δc",red)
+meter("取样间隔",dt,1,"分钟",blue)
+meter("消耗速率",0.20,2,"毫摩尔每升每分钟",red)

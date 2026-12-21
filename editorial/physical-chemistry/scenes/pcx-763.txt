@@ -1,0 +1,77 @@
+细颗粒的巧克力会更难推吗？
+半径20微米
+半径10微米
+水进粒缝|沿青绿水滴扫过的方向看，水藏进巧克力的颗粒缝里，把原先分散的颗粒牵在一起。|F_c\approx2\pi a\gamma\cos\theta
+液桥成网|青绿液桥一路连成网，用每颗粒的有效连接数乘颗粒数密度，估出单位体积的桥数。|n_c\sim z\phi/a^3
+推过门槛|取厚约一个颗粒半径的薄层，把其中每平方米的桥数乘单桥拉力，沿金点读出应力门槛。|\sigma_y\sim n_cF_ca\propto z/a
+示意中润湿条件和固相体积分数固定，假设总系数为一，半径二十微米且平均每粒有四个有效连接时，估得二点四千帕。
+碗底颗粒
+屈服门槛
+让水形成液桥
+===画面===
+const u=ease(t,0,0.93), a=k===0?20:10, z=4*u, stress=12*z/a;
+const pitch=k===0?25:12.5, radius=0.465*pitch, columns=k===0?8:16, rows=k===0?4:8;
+const front=58+200*u, tip=85+10*u, bottom=236;
+const gx=388, gy=243, gw=204, gh=181, topStress=5.2;
+const px=gx+gw*u, py=gy-gh*stress/topStress, endY=gy-gh*(48/a)/topStress;
+box(20,105,274,146,faint,0.36,22);
+box(31,115,252,125,gold,0.16,18);
+line(28,108,286,108,muted,3);
+line(31,119,283,119,gold,1,0.46);
+frame(20,105,274,146,muted,2,0.90,22);
+line(57,257,257,257,muted,2,0.40);
+dash(58,120,58,bottom,muted,1,0.53);
+if(u>0.001){
+box(58,121,200*u,113,aqua,0.08,2);
+}
+for(let j=0;j<8;j++){
+if(j<rows){
+for(let i=0;i<16;i++){
+if(i<columns){
+const x=58+(i+0.5)*pitch, y=126+(j+0.5)*pitch;
+const h=clip((front-x-pitch*0.5)/pitch+0.5), v=clip((front-x)/pitch+0.5);
+if(i+1<columns){
+box(x+radius*0.75,y-pitch*0.14,pitch-radius*1.5,pitch*0.28,aqua,h,2);
+}
+if(j+1<rows){
+box(x-pitch*0.14,y+radius*0.75,pitch*0.28,pitch-radius*1.5,aqua,v,2);
+}
+}
+}
+}
+}
+for(let j=0;j<8;j++){
+if(j<rows){
+for(let i=0;i<16;i++){
+if(i<columns){
+const x=58+(i+0.5)*pitch, y=126+(j+0.5)*pitch;
+dot(x,y,radius,gold,0.42);
+ring(x,y,radius,gold,1,0.65);
+arc(x,y,radius*0.72,3.65,5.18,gold,1,0.66);
+}
+}
+}
+}
+dash(front,105,front,231,aqua,1,0.58);
+oval(front,tip,6,8,aqua,0.94);
+dot(front-2,tip-3,1.4,ink,0.8);
+arrow(front,tip+11,front,111,aqua,1.5,0.8);
+for(let i=1;i<5;i++){
+const yy=gy-i*gh/5, xx=gx+i*gw/5;
+line(gx,yy,gx+gw,yy,faint,1,0.76);
+line(xx,gy,xx,gy-gh,faint,1,0.76);
+}
+arrow(gx,gy,608,gy,muted,1.6);
+arrow(gx,gy,gx,49,muted,1.6);
+mark(374,49,"σᵧ",ink);
+mark(611,259,"z",ink);
+line(gx,gy,gx+gw,endY,blue,2,0.52);
+ring(gx+gw,endY,4,blue,1.5,0.85);
+line(gx,gy,px,py,aqua,3);
+dash(px,py,px,gy,gold,1,0.70);
+dash(gx,py,px,py,gold,1,0.70);
+dot(gx,gy,3,ink,0.72);
+dot(px,py,5,gold);
+ring(px,py,8,gold,1,0.42);
+meter("平均桥数",z,2,"",blue);
+meter("屈服应力",stress,2,"kPa",blue);

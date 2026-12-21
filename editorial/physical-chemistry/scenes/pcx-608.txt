@@ -1,0 +1,73 @@
+再添一点盐，哪对离子反应会变慢？
+同号单价
+异号单价
+杯中加盐|拖动滑条，杯里的青紫盐离子成对增多，总离子强度按各离子的电荷平方加权。|I=\frac12\sum_i(c_i/c^\circ)z_i^2
+合看电荷|杯中两枚反应物圆片之间的箭头随加盐缩短，把两枚电荷相加再平方，得到过渡态的权重。|\log_{10}\gamma_\ddagger=-A(z_A+z_B)^2\sqrt I
+读出快慢|用过渡态的电荷平方减去两枚离子各自的平方，化简后看金点向右上升还是向右下降。|\log_{10}(k_I/k_0)=2Az_Az_B\sqrt I
+假设二十五摄氏度的稀水溶液中反应物浓度固定，同号终点的无量纲速率比约为一点一六，杯内箭头长度为示意。
+加盐小杯
+速率比曲线
+逐渐加盐
+===画面===
+const u=ease(t,0,0.94), strength=lerp(0.001,0.004,u), root=sqrt(strength);
+const charge=k===0?1:-1, coefficient=2*0.509*charge, ratio=pow(10,coefficient*root);
+const axisX=379, axisY=248, baseline=139, xScale=3400, yScale=565;
+const startRoot=sqrt(0.001), endRoot=sqrt(0.004), pointX=axisX+xScale*root, pointY=baseline-yScale*(ratio-1);
+const initialY=baseline-yScale*(pow(10,coefficient*startRoot)-1), initialX=axisX+xScale*startRoot;
+const forceLength=26*exp(-17*(root-startRoot)), forceLeftStart=k===0?128:128-forceLength, forceLeftEnd=k===0?128-forceLength:128;
+const forceRightStart=k===0?192:192+forceLength, forceRightEnd=k===0?192+forceLength:192;
+const fallingY=42+25*(1-cos(8*pi*u));
+line(321,24,321,276,faint,1,0.6);
+box(52,88,216,176,blue,0.12,17);
+box(58,112,204,145,blue,0.18,12);
+line(59,112,261,112,aqua,2,0.67);
+line(52,91,52,243,ink,2,0.78);
+line(268,91,268,243,ink,2,0.78);
+arc(73,243,21,pi/2,pi,ink,2,0.78);
+arc(247,243,21,0,pi/2,ink,2,0.78);
+line(73,264,247,264,ink,2,0.78);
+line(44,88,276,88,ink,3,0.85);
+for(let i=0;i<5;i++){
+const tickY=125+i*25, tickLength=i===0||i===4?14:8;
+line(260-tickLength,tickY,260,tickY,muted,1,0.7);
+}
+box(155,fallingY,8,8,ink,0.8*(1-u),1);
+box(172,fallingY-13,6,6,ink,0.55*(1-u),1);
+arrow(134,43,134,77,muted,1.5,0.65*(1-u));
+for(let i=0;i<8;i++){
+const column=i%4, row=floor(i/4), saltX=75+column*43+row*7, saltY=204+row*32;
+const presence=i<2?0.82:0.82*clip(6*u-(i-2)), drift=3*sin(6*pi*u+i);
+dot(saltX,saltY+drift,4,aqua,presence);
+dot(saltX+15,saltY-drift,4,violet,presence);
+}
+ring(89,158,20,blue,2,0.75);
+ring(231,158,20,k===0?blue:violet,2,0.75);
+dot(89,158,16,blue,0.87);
+dot(231,158,16,k===0?blue:violet,0.87);
+line(83,158,95,158,ink,2.4);
+line(89,152,89,164,ink,2.4);
+line(225,158,237,158,ink,2.4);
+if(k===0){
+line(231,152,231,164,ink,2.4);
+}
+arrow(forceLeftStart,158,forceLeftEnd,158,forceLeftEnd<forceLeftStart?gold:aqua,2);
+arrow(forceRightStart,158,forceRightEnd,158,forceRightEnd>forceRightStart?gold:aqua,2);
+line(axisX,baseline,604,baseline,faint,1.5,0.8);
+arrow(axisX,axisY,611,axisY,muted,1.5);
+arrow(axisX,axisY,axisX,28,muted,1.5);
+mark(359,41,"R",ink);
+mark(601,269,"√I",ink);
+dash(initialX,initialY,initialX,axisY,muted,1,0.55);
+dash(axisX,pointY,pointX,pointY,gold,1,0.43);
+dash(pointX,pointY,pointX,axisY,gold,1,0.53);
+for(let i=0;i<32;i++){
+const r1=endRoot*i/32, r2=endRoot*(i+1)/32, traced1=lerp(startRoot,root,i/32), traced2=lerp(startRoot,root,(i+1)/32);
+line(axisX+xScale*r1,baseline-yScale*(pow(10,coefficient*r1)-1),axisX+xScale*r2,baseline-yScale*(pow(10,coefficient*r2)-1),blue,2,0.5);
+line(axisX+xScale*traced1,baseline-yScale*(pow(10,coefficient*traced1)-1),axisX+xScale*traced2,baseline-yScale*(pow(10,coefficient*traced2)-1),aqua,3,0.94);
+}
+dot(axisX,baseline,3,muted);
+ring(initialX,initialY,5,ink,1.5,0.86);
+ring(pointX,pointY,10,gold,1,0.45);
+dot(pointX,pointY,5,gold);
+meter("离子强度",strength,5,"",blue);
+meter("速率比",ratio,3,"",gold);

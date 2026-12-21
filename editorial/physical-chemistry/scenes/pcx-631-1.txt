@@ -1,0 +1,34 @@
+两端的连线怎么贴到切线上？
+缩短取样时间
+以低档为例，蓝线表示剩余分子数。金点向左靠近固定的蓝点，灰色时间间隔和红色存量落差一起缩小。带负号的存量变化除以时间间隔，得到金色连线的斜率，逐渐接近蓝点处紫色切线的斜率。
+===画面===
+const dt = lerp(2,0.1,t)
+const n = 1000000*exp(-0.4*2)
+const m = n*exp(-0.4*dt)
+const x = 230
+const y = 250-200*n/1000000
+const u = x+85*dt
+const v = 250-200*m/1000000
+arrow(60,250,594,250,muted,2)
+arrow(60,250,60,31,muted,2)
+dash(60,50,570,50,faint,1)
+dash(60,y,570,y,faint,1)
+dash(x,y,x,250,muted,1)
+for(let i=0;i<60;i++){
+const a = i/10
+const b = (i+1)/10
+line(60+85*a,250-200*exp(-0.4*a),60+85*b,250-200*exp(-0.4*b),blue,3)
+}
+dash(x-85,y-80*n/1000000,x+212.5,y+200*n/1000000,violet,2)
+line(x,y,u,y,muted,2)
+line(u,y,u,v,red,3)
+line(x,y,u,v,gold,3)
+dot(x,y,5,blue)
+dot(u,v,4,gold)
+mark(36,44,"N",ink)
+mark(610,250,"t",ink)
+mark((x+u)/2,y-25,"Δt",muted)
+mark(446,190,"ΔN",red)
+dash(u,v,422,185,red,1)
+meter("取样时长",dt,1,"纳秒",blue)
+meter("连线斜率",(m-n)*10/dt,1,"亿个/秒",gold)

@@ -1,0 +1,28 @@
+为什么摩尔数要乘化学势？
+增减整杯用量
+示意中，整杯保持三份水配一份甘油。蓝、紫两块的宽是各自的n，高是各自的μ。用量翻倍时，两块都只变宽，面积nμ也各翻倍。把面积相加，就是整杯的G。
+===画面===
+const n = 1+t
+const wA = 168*n
+const wB = 56*n
+const xB = 88+wA
+const end = xB+wB
+const base = 229
+box(88,139,wA,90,blue,0.25)
+box(xB,94,wB,135,violet,0.27)
+frame(88,139,wA,90,blue,2)
+frame(xB,94,wB,135,violet,2)
+dash(88,139,55,139,muted,1)
+dash(xB,94,558,94,muted,1)
+line(88,base,end,base,ink,2)
+line(88,242,xB,242,blue,2)
+line(xB,242,end,242,violet,2)
+line(88,237,88,247,blue,2)
+line(xB,237,xB,247,muted,2)
+line(end,237,end,247,violet,2)
+mark(88+wA/2,268,"nₐ",blue)
+mark(xB+wB/2,268,"nᵦ",violet)
+mark(44,182,"μₐ",blue)
+mark(88+wA+wB/2,70,"μᵦ",violet)
+meter("总摩尔数",n,2,"mol",blue)
+meter("总自由能",1125*n,0,"J",violet)

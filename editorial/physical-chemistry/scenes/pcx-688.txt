@@ -1,0 +1,72 @@
+洁面调低一格pH有多少头基摘帽？
+pH 6→5
+pH 8→7
+泵出洁面|左边泵嘴下是取出的一滴洁面，拖动滑条降低样品酸碱度，观察下方放大的头基。|\mathrm{pH}=-\log_{10}([\mathrm{H^+}]/c^\circ)
+头基换帽|带紫帽的头基接回了质子，青色无帽头基随之减少，两者的浓度比缩为原来的十分之一。|\frac{[\mathrm{A^-}]}{[\mathrm{HA}]}=10^{\mathrm{pH}-\mathrm{p}K_a}
+换算占比|把两种头基都计入总数，沿右图金点的虚线向左读出摘帽百分比，再与白色起点比较。|\alpha=\frac{1}{1+10^{\mathrm{p}K_a-\mathrm{pH}}}
+假设恒温稀水溶液中头基只解离一步，酸解离指数为五，酸碱度降到五时摘帽占百分之五十，小球为放大示意。
+洁面与头基
+摘帽比例
+降低酸碱度
+===画面===
+const progress=ease(t,0,0.93), startPH=k===0?6:8, currentPH=startPH-progress;
+const fraction=1/(1+pow(10,5-currentPH)), initialFraction=1/(1+pow(10,5-startPH));
+const axisLeft=375, axisBottom=252, xScale=54, yScale=208;
+const currentX=axisLeft+(currentPH-4)*xScale, currentY=axisBottom-fraction*yScale;
+const initialX=axisLeft+(startPH-4)*xScale, initialY=axisBottom-initialFraction*yScale;
+box(0,0,640,300,faint);
+line(321,27,321,273,faint,1,0.65);
+oval(89,231,62,8,faint,0.45);
+box(31,85,114,144,blue,0.20,22);
+box(38,121,100,101,aqua,0.24,16);
+line(45,121,131,121,aqua,1.5,0.75);
+frame(31,85,114,144,muted,2,1,22);
+box(48,140,80,54,blue,0.22,8);
+frame(48,140,80,54,blue,1,0.68,8);
+line(62,154,114,154,aqua,2,0.65);
+line(62,167,102,167,aqua,2,0.43);
+line(62,180,108,180,aqua,2,0.43);
+line(88,88,88,209,ink,2,0.28);
+box(66,69,44,17,muted,0.77,4);
+box(81,47,14,24,ink,0.78,3);
+box(64,33,123,15,ink,0.88,6);
+box(174,39,13,20,ink,0.88,4);
+oval(181,72,4,6,aqua,0.62);
+oval(200,101,45,9,blue,0.17);
+oval(193,95,25,9,aqua,0.77);
+oval(183,91,10,10,aqua,0.77);
+line(162,105,236,105,muted,2,0.85);
+ring(185,93,15,ink,1,0.54);
+dash(178,107,164,127,muted,1,0.55);
+dash(197,104,279,127,muted,1,0.55);
+box(153,127,139,139,blue,0.09,12);
+frame(153,127,139,139,blue,1,0.58,12);
+for(let i=0;i<100;i++){
+const headX=164+13*(i-10*floor(i/10)), headY=139+13*floor(i/10), bare=clip(fraction*100-i);
+dot(headX,headY,3.1,violet);
+dot(headX,headY,3.1,aqua,bare);
+dot(headX,headY-3.5,1.65,ink,1-bare);
+line(headX-1.4,headY,headX+1.4,headY,faint,0.85,bare);
+}
+for(let i=0;i<5;i++){
+line(axisLeft+i*xScale,44,axisLeft+i*xScale,axisBottom,faint,1,0.45);
+line(axisLeft,44+i*52,602,44+i*52,faint,1,0.45);
+}
+arrow(axisLeft,axisBottom,605,axisBottom,muted,1.5);
+arrow(axisLeft,axisBottom,axisLeft,28,muted,1.5);
+mark(604,272,"pH",ink);
+mark(353,39,"α",ink);
+for(let i=0;i<84;i++){
+const lowPH=4+i*0.05, highPH=lowPH+0.05;
+const lowFraction=1/(1+pow(10,5-lowPH)), highFraction=1/(1+pow(10,5-highPH));
+const active=lowPH>=currentPH && highPH<=startPH;
+line(axisLeft+(lowPH-4)*xScale,axisBottom-lowFraction*yScale,axisLeft+(highPH-4)*xScale,axisBottom-highFraction*yScale,active?aqua:blue,active?3:2,active?1:0.74);
+}
+dash(initialX,initialY,initialX,axisBottom,ink,1,0.31);
+dash(axisLeft,initialY,initialX,initialY,ink,1,0.31);
+dash(currentX,currentY,currentX,axisBottom,gold,1.4,0.78);
+dash(axisLeft,currentY,currentX,currentY,gold,1.4,0.78);
+ring(initialX,initialY,7,ink,1.4,0.91);
+dot(currentX,currentY,4.4,gold);
+meter("酸碱度",currentPH,2,"pH",blue);
+meter("摘帽占比",100*fraction,2,"%",gold);

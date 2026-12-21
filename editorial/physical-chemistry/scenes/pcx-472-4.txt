@@ -1,0 +1,39 @@
+多出来的6毫安从哪来？
+拉开展平薄膜
+示意图把贴过褶壁的薄膜摊平，灰框里的 A_g 始终是1平方厘米。青绿三格各有1平方厘米，各贡献2毫安，表针先指在6。拉出金色三格后，每格仍贡献2毫安，真实面积翻倍，所以 I 从6走到12毫安。
+===画面===
+const f=3+3*t
+const current=2*f
+const cx=495
+const cy=181
+const angle=pi+pi*current/12
+frame(75,124,49,49,muted,2)
+mark(100,194,"A_g",ink)
+line(75,112,75,184,blue,4)
+line(124,112,124,184,blue,4)
+for(let i=0;i<6;i++){
+const portion=clip(f-i)
+const x=124+43*i
+const shade=i<3?aqua:gold
+if(portion>0){
+box(x,125,43*portion,47,shade,0.53)
+frame(x,125,43*portion,47,shade,2)
+}
+}
+line(124+43*f,119,124+43*f,178,blue,3)
+line(100,221,cx,221,blue,2)
+line(100,206,100,221,blue,2)
+line(cx,201,cx,221,blue,2)
+arc(cx,cy,76,pi,2*pi,muted,3)
+for(let i=0;i<7;i++){
+const tick=pi+pi*i/6
+const inner=i-3*floor(i/3)<1?64:69
+line(cx+inner*cos(tick),cy+inner*sin(tick),cx+76*cos(tick),cy+76*sin(tick),muted,2)
+}
+arrow(cx,cy,cx+64*cos(angle),cy+64*sin(angle),gold,4)
+dot(cx,cy,5,blue)
+mark(cx,83,"6",ink)
+mark(594,181,"12",ink)
+mark(cx,249,"I",ink)
+meter("真实面积",f,2,"cm²",aqua)
+meter("总电流",current,2,"mA",blue)

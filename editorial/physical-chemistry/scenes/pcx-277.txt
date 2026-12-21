@@ -1,0 +1,74 @@
+把反应式乘二，瓶里的蓝会加深吗？
+原式系数为一
+各系数乘二
+瓶中显蓝|从无色溶液开始，瓶里逐渐显蓝，蓝点亮起的份额表示生成的溶质比例。|f_B=\frac{n_B}{n_A+n_B}
+按份取幂|沿右图蓝线追踪金点，横向读反应进度，纵向读浓度比按卡片系数取幂后的反应商。|Q_m=\left(\frac{f_B}{1-f_B}\right)^m
+读出平衡|金点抵达青色平衡线时，将反应商按系数开方，再把浓度比换成瓶里显蓝的份额。|f_{B,\mathrm{eq}}=\frac{K_m^{1/m}}{1+K_m^{1/m}}=\frac34
+示意恒温恒压下的一升理想稀溶液，初有一毫摩尔无色溶质，平衡时两张卡都对应零点七五毫摩尔蓝色溶质。
+显蓝小瓶
+反应商曲线
+推进反应
+===画面===
+const m=k===0?1:2, u=ease(t,0,0.91), f=0.75*u;
+const eq=pow(3,m), q=pow(f/(1-f),m), xi=f/m;
+const x0=385, y0=249, sx=278, sy=20, px=x0+sx*xi, py=y0-sy*q;
+const ex=x0+sx*0.75/m, ey=y0-sy*eq;
+box(0,0,640,300,faint);
+line(320,30,320,270,faint,1,0.45);
+box(48,45,218,221,ink,0.09,19);
+frame(48,45,218,221,ink,1,0.18,19);
+oval(157,248,91,9,ink,0.12);
+box(128,58,58,55,muted,0.24,8);
+frame(128,58,58,55,ink,2,0.65,8);
+box(82,92,150,153,ink,0.07,29);
+box(88,139,138,100,aqua,0.09,20);
+box(88,139,138,100,blue,0.60*f,20);
+oval(157,144,68,10,blue,0.38*f);
+line(92,144,222,144,ink,1.5,0.57);
+for(let i=0;i<16;i++){
+const col=i%4, row=floor(i/4), rank=4*col+(row+col)%4;
+const dx=109+32*col, dy=166+19*row;
+const lit=clip(16*f-rank);
+ring(dx,dy,4.4,ink,1.1,0.36*(1-lit));
+dot(dx,dy,4.4,blue,0.95*lit);
+dot(dx-1.3,dy-1.3,1.3,aqua,0.80*lit);
+}
+frame(82,92,150,153,ink,2,0.78,29);
+line(92,114,92,130,ink,2,0.55);
+line(221,162,221,219,ink,2,0.28);
+box(119,53,76,34,muted,1,7);
+frame(119,53,76,34,ink,1.5,0.68,7);
+for(let i=0;i<8;i++){
+const cx=127+8.5*i;
+line(cx,60,cx,79,faint,1.5,0.85);
+}
+for(let i=1;i<10;i++){
+const gy=y0-sy*i;
+line(x0,gy,603,gy,faint,1,0.35);
+}
+for(let i=1;i<9;i++){
+const gx=x0+24*i;
+line(gx,59,gx,y0,faint,1,0.26);
+}
+arrow(x0,y0,607,y0,muted,1.8);
+arrow(x0,y0,x0,42,muted,1.8);
+mark(362,58,"Q",ink);
+mark(600,270,"ξ",ink);
+dash(x0,ey,ex,ey,aqua,1.5,0.75);
+dash(ex,ey,ex,y0,aqua,1.5,0.63);
+for(let i=0;i<40;i++){
+const a=0.75*i/40, b=0.75*(i+1)/40, c=min(b,max(a,f));
+const xa=x0+sx*a/m, xb=x0+sx*b/m, xc=x0+sx*c/m;
+const ya=y0-sy*pow(a/(1-a),m), yb=y0-sy*pow(b/(1-b),m), yc=y0-sy*pow(c/(1-c),m);
+line(xa,ya,xb,yb,blue,2,0.33);
+if(c>a){
+line(xa,ya,xc,yc,blue,3.4,0.98);
+}
+}
+dash(px,py,px,y0,gold,1.2,0.78);
+dash(x0,py,px,py,gold,1.2,0.64);
+ring(x0,y0,4,ink,1.3,0.75);
+ring(ex,ey,8,aqua,2,0.92);
+dot(px,py,4.8,gold);
+meter("蓝色溶质",f,3,"mmol",blue);
+meter("反应商",q,3,"",gold);

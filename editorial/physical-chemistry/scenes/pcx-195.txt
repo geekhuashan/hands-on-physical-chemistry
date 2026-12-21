@@ -1,0 +1,80 @@
+糖占百分之一时有多常挨着？
+糖占1%
+糖占2%
+杯中加糖|沿滑条提高糖的格点占比，杯旁放大的方格只取中央糖片的四个共边邻位。|z=4
+四邻抽签|蓝片示意四邻全是水，把四个抽中水的概率相乘，再用一减去乘积就得到青线。|P_{\ge1}=1-(1-x_B)^4
+读图数对|看金点是否越过百分之五虚线，整板的平均相邻糖对数在两个终点分别是两对和八对。|N_{BB}=2Nx_B^2
+示意采用一万格独立抽签的四近邻模型，糖占百分之一时，任挑一颗糖有糖邻居的瞬时概率约为百分之三点九四。
+糖水与四邻
+有糖邻概率
+提高糖的占比
+===画面===
+const u=ease(t,0,0.92), end=k===0?0.01:0.02, x=lerp(0.005,end,u), p=1-pow(1-x,4);
+const gx=380, gy=248, gw=208, gh=204, xmax=0.022, pmax=0.09;
+const px=gx+gw*x/xmax, py=gy-gh*p/pmax, cut=gy-gh*0.05/pmax;
+const startX=gx+gw*0.005/xmax, startY=gy-gh*(1-pow(0.995,4))/pmax;
+const spoonX=116+13*sin(2*pi*u), wave=4*sin(2*pi*u);
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1,0.65);
+box(44,128,113,117,blue,0.22+0.24*(x-0.005)/0.015,15);
+oval(100.5,130,56.5,8,blue,0.62);
+line(45,130,156,130,aqua,1.5,0.65);
+line(39,88,39,229,ink,2.5,0.85);
+line(162,88,162,229,ink,2.5,0.85);
+arc(58,229,19,pi/2,pi,ink,2.5,0.85);
+arc(143,229,19,0,pi/2,ink,2.5,0.85);
+line(58,248,143,248,ink,2.5,0.85);
+oval(100.5,88,61.5,9,muted,0.22);
+arc(100.5,88,61.5,0,0.001,muted,1,0);
+for(let i=0;i<5;i++){
+const yy=111+22*i;
+line(46,yy,46+(i%2===0?13:8),yy,ink,1,0.52);
+}
+line(spoonX+26,44,spoonX-16,185+wave,muted,7);
+line(spoonX+25,44,spoonX-17,181+wave,ink,2,0.78);
+oval(spoonX-19,187+wave,13,20,muted,0.86);
+oval(spoonX-20,184+wave,8,14,blue,0.57);
+oval(99,219,34,4,aqua,0.25);
+oval(104,224,24,3,aqua,0.17);
+ring(119,161,15,aqua,2,0.83);
+line(133,155,190,126,aqua,1.5,0.68);
+line(133,167,190,216,aqua,1.5,0.68);
+box(190,126,90,90,faint,1,8);
+frame(190,126,90,90,aqua,1.5,0.78,8);
+for(let i=0;i<2;i++){
+const offset=30+30*i;
+line(190+offset,127,190+offset,215,faint,1);
+line(191,126+offset,279,126+offset,faint,1);
+}
+for(let i=0;i<4;i++){
+const angle=pi*i/2, nx=235+30*cos(angle), ny=171+30*sin(angle);
+line(235+11*cos(angle),171+11*sin(angle),nx-9*cos(angle),ny-9*sin(angle),aqua,1.5,0.85);
+dot(nx,ny,8,blue,0.86);
+dot(nx-2,ny-2,2,ink,0.54);
+}
+ring(235,171,12,gold,2);
+dot(235,171,8,ink);
+for(let i=0;i<4;i++){
+const yy=gy-gh*0.02*(i+1)/pmax;
+line(gx,yy,gx+gw,yy,faint,1,0.65);
+}
+arrow(gx,gy,gx+gw+8,gy,muted,1.5);
+arrow(gx,gy,gx,36,muted,1.5);
+mark(361,47,"P",ink);
+mark(603,268,"xB",ink);
+dash(gx,cut,gx+gw,cut,gold,1,0.63);
+dash(gx,gy,gx+gw,gy-gh*4*xmax/pmax,violet,1.5,0.68);
+for(let i=0;i<44;i++){
+const a=i/44, b=(i+1)/44, pa=1-pow(1-xmax*a,4), pb=1-pow(1-xmax*b,4);
+line(gx+gw*a,gy-gh*pa/pmax,gx+gw*b,gy-gh*pb/pmax,aqua,2,0.55);
+}
+for(let i=0;i<30;i++){
+const a=lerp(0.005,x,i/30), b=lerp(0.005,x,(i+1)/30);
+line(gx+gw*a/xmax,gy-gh*(1-pow(1-a,4))/pmax,gx+gw*b/xmax,gy-gh*(1-pow(1-b,4))/pmax,aqua,4,0.95);
+}
+dash(px,gy,px,py,muted,1,0.72);
+dash(gx,py,px,py,muted,1,0.72);
+ring(startX,startY,5,ink,1.6,0.8);
+dot(px,py,5,gold);
+meter("平均糖对",20000*x*x,2,"对",blue);
+meter("有邻概率",100*p,2,"%",aqua);

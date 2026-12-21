@@ -1,0 +1,29 @@
+为什么再等也不拉开差距？
+延长共同生长
+第6分钟，青色晚核刚出生，蓝色早核已多长了4分钟，金段 Δa 正好是0.40微米。从第6分钟等到第12分钟，两道圆边又各往外走了0.60微米。大半径减小半径时，这段共同的增长抵消，金段仍一样长。
+===画面===
+const time=6+6*t
+const early=0.20+0.10*(time-2)
+const late=0.20+0.10*(time-6)
+const gap=0.10*(6-2)
+const cx=279
+const cy=150
+const outer=95*early
+const inner=95*late
+oval(cx,cy,outer,outer,blue,0.13)
+oval(cx,cy,inner,inner,aqua,0.21)
+ring(cx,cy,outer,blue,3)
+ring(cx,cy,inner,aqua,3)
+line(cx,cy,cx+outer,cy,muted,2,0.75)
+line(cx+inner,cy,cx+outer,cy,gold,6)
+dot(cx,cy,4,ink)
+dot(cx+inner,cy,5,aqua)
+dot(cx+outer,cy,5,blue)
+dash(cx+inner,cy-7,cx+inner,82,muted,1)
+dash(cx+outer,cy-7,cx+outer,82,muted,1)
+line(cx+inner,82,cx+outer,82,gold,3)
+line(cx+inner,77,cx+inner,87,gold,2)
+line(cx+outer,77,cx+outer,87,gold,2)
+mark(cx+(inner+outer)/2,59,"Δa",ink)
+meter("早核半径",early,2,"微米",blue)
+meter("半径差",gap,2,"微米",gold)

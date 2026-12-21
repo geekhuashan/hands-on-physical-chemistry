@@ -1,0 +1,39 @@
+筹码没换层，平均能量怎么涨？
+抬高能级
+示意中，每枚筹码代表十分之一。三只托盘各有五、三、两枚，对应各层的概率 pᵢ。托盘每升高一毫焦，底部三段 pᵢEᵢ 就分别长出零点五、零点三和零点二毫焦，接起来正好让 U 增加一毫焦。
+===画面===
+const rise = 2*t
+const e1 = rise
+const e2 = 2+rise
+const e3 = 4+rise
+const y1 = 174-20*e1
+const y2 = 174-20*e2
+const y3 = 174-20*e3
+const a = 0.5*e1
+const b = 0.3*e2
+const c = 0.2*e3
+dash(104,49,104,176,muted,1)
+arrow(104,174,104,48,muted,2)
+line(128,y1,512,y1,blue,5)
+line(128,y2,512,y2,aqua,5)
+line(128,y3,512,y3,violet,5)
+for(let i=0;i<5;i++){
+const x = 208+42*i
+oval(x,y1-9,13,6,blue)
+if(i<3){
+oval(x+42,y2-9,13,6,aqua)
+}
+if(i<2){
+oval(x+63,y3-9,13,6,violet)
+}
+}
+mark(551,y1,"E₁",ink)
+mark(551,y2,"E₂",ink)
+mark(551,y3,"E₃",ink)
+frame(138,228,374,18,muted,1)
+box(138,228,110*a,18,blue,0.85)
+box(138+110*a,228,110*b,18,aqua,0.85)
+box(138+110*(a+b),228,110*c,18,violet,0.85)
+mark(108,238,"U",ink)
+meter("能级升幅",rise,2,"mJ",gold)
+meter("平均能量",a+b+c,2,"mJ",blue)

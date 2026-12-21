@@ -1,0 +1,29 @@
+离中点远一倍为何变四倍？
+拉长离中点距离
+青色正方形用边长表示近似波函数的大小，面积表示ρ，这是比例示意。y从0.05增至0.10纳米，两条边都翻倍，便能铺进四块原大的方片。负高度自乘也为正，所以左右同样远就同样密。
+===画面===
+const L=10;
+const y=0.05+0.05*t;
+const a=sqrt(2/L)*2*pi*y/L;
+const rho=a*a;
+const side=85*y/0.05;
+const left=320-side/2;
+const top=150-side/2;
+const right=320+side/2;
+const bottom=150+side/2;
+box(left,top,side,side,aqua,0.20);
+frame(left,top,side,side,aqua,3);
+frame(left,bottom-85,85,85,muted,2);
+dash(left+85,top,left+85,bottom,muted,1);
+dash(left, bottom-85,right,bottom-85,muted,1);
+line(left,bottom+18,right,bottom+18,gold,3);
+line(left-18,top,left-18,bottom,gold,3);
+line(left,bottom+13,left,bottom+23,gold,2);
+line(right,bottom+13,right,bottom+23,gold,2);
+line(left-23,top,left-13,top,gold,2);
+line(left-23,bottom,left-13,bottom,gold,2);
+mark(320,bottom+40,"|ψ₂|",gold);
+mark(left-52,150,"|ψ₂|",gold);
+mark(320,top-25,"ρ",aqua);
+meter("离中点",y,2,"nm",gold);
+meter("近似密度",rho,6,"nm⁻¹",aqua);

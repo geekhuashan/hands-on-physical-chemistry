@@ -1,0 +1,34 @@
+离子氛落后，怎么扣掉响应？
+增加盐的浓度
+金色钠离子向右走，青色离子氛落在左边，红箭头表示回拉方向，位置和箭长仅作示意。浓度由0.25增至1毫摩尔每升，被抵消的外场比例b√(c/c°)翻倍，再乘Λₘ∞，就得到翻倍的弛豫扣减。
+===画面===
+const c=0.00025+0.00075*t;
+const q=sqrt(c);
+const f=0.229*q;
+const loss=-126.45*f;
+const lag=30+30*t;
+const cx=350-lag;
+oval(cx,155,115,75,aqua,0.10);
+oval(cx,155,82,54,aqua,0.13);
+for(let i=0;i<12;i++){
+const ang=2*pi*i/12;
+const px=cx+94*cos(ang);
+const py=155+62*sin(ang);
+dot(px,py,7,aqua);
+line(px-3,py,px+3,py,ink,1.5);
+}
+dash(cx,70,cx,245,aqua,1.5);
+dash(350,95,350,245,gold,1.5);
+line(cx,235,350,235,muted,2);
+line(cx,230,cx,240,muted,2);
+line(350,230,350,240,muted,2);
+dot(350,155,19,gold);
+line(342,155,358,155,ink,2);
+line(350,147,350,163,ink,2);
+arrow(375,155,480,155,gold,4);
+arrow(328,155,328-lag,155,red,4);
+arrow(230,45,440,45,ink,3);
+mark(465,45,"E",ink);
+mark(400,193,"Na⁺",gold);
+meter("外场抵消",100*f,3,"%",aqua);
+meter("弛豫改变量",loss,3,"S·cm²/mol",red);

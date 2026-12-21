@@ -1,0 +1,31 @@
+电荷为什么要除以2F？
+增加沉积电荷
+每格是一个示意小份，铜色区若填满就代表1毫摩尔铜。上方两道紫槽各要填入96.485库仑，铜色区才会全满。两道合计192.97库仑，所以累计电荷每增加这么多，阴极就多沉积1毫摩尔铜，半格也照同一比例算。
+===画面===
+const q=1800+1800*t
+const F=96485
+const n=1000*q/(2*F)
+mark(113,41,"q",violet)
+mark(321,41,"2F",ink)
+mark(527,41,"n",gold)
+arrow(142,41,280,41,muted,1.5)
+arrow(362,41,498,41,muted,1.5)
+line(57,64,584,64,faint,1)
+for(let i=0;i<20;i++){
+const x=56+54*(i%10)
+const y=83+92*floor(i/10)
+const fill=clip(n-i)
+frame(x,y,43,74,muted,1,6)
+line(x+5,y+9,x+38,y+9,faint,5)
+line(x+5,y+21,x+38,y+21,faint,5)
+box(x+5,y+28,33,40,gold,0.1,4)
+if(fill>0){
+box(x+5,y+6,33*fill,6,violet,0.83,2)
+box(x+5,y+18,33*fill,6,violet,0.83,2)
+box(x+5,y+68-40*fill,33,40*fill,gold,0.75,3)
+}
+line(x+8,y+63,x+35,y+63,ink,1,0.22)
+}
+line(56,262,584,262,faint,1)
+meter("沉积电荷",q,0,"C",violet)
+meter("阴极铜量",n,2,"mmol",gold)

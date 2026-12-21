@@ -1,0 +1,26 @@
+墙高四倍，κ也变四倍吗？
+抬高势垒
+金色双箭头量的是紫色墙顶V₀到灰色能量线E的高差。电子质量固定，高差从0.25增到1.00电子伏，曲率式右边的系数变成四倍。它对应的是κ²，所以取正根后，κ只从2.56增到5.12每纳米。
+===画面===
+const gap=lerp(0.25,1.00,t)
+const decay=5.12*sqrt(gap)
+const energy=214
+const top=energy-156*gap
+box(157,top,338,254-top,violet,0.13)
+line(157,top,157,254,violet,3)
+line(495,top,495,254,violet,3)
+line(157,top,495,top,violet,4)
+line(78,254,571,254,muted,2)
+line(78,254,78,54,muted,2)
+dash(79,energy,568,energy,muted,2)
+dash(79,top,153,top,faint,1)
+line(310,top,342,top,gold,2)
+line(310,energy,342,energy,gold,2)
+arrow(326,(top+energy)/2,326,top,gold,3)
+arrow(326,(top+energy)/2,326,energy,gold,3)
+mark(78,32,"V",ink)
+mark(532,top,"V₀",violet)
+mark(591,energy,"E",ink)
+mark(591,254,"x",ink)
+meter("势垒高差",gap,2,"eV",gold)
+meter("衰减系数",decay,2,"nm⁻¹",violet)

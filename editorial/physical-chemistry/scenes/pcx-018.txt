@@ -1,0 +1,76 @@
+保鲜袋里的分子，哪种算法算得最快？
+300 K 氦气
+300 K 氩气
+袋中快照|袋里亮起的是速率低于金线的分子示意点，右图每条等宽窄带的面积近似给出该速率段的占比。|P(v\le V)=\int_0^V f(v)\,dv
+寻找峰顶|金线扫过曲线，球壳能容纳的状态随速率平方增多，热权重却下降，两者相乘的峰顶给出最概然速率。|f(v)\propto v^2e^{-av^2},\quad v_p=1/\sqrt a
+三种速率|沿横轴从左到右读三枚标记，峰顶之后是按占比加权的平均速率，再后是先平均平方再开根的速率。|v_p:\bar v:v_{\rm rms}=1:2/\sqrt\pi:\sqrt{3/2}
+假设袋中纯气体稀薄静稳且为三百开尔文，粒子运动已放慢示意，氦的曲线在约一千一百一十七米每秒处最高。
+保鲜袋剖面
+速率分布
+扫过速率范围
+===画面===
+const mass=k===0?6.64e-27:6.64e-26, a=mass/(2*1.38e-23*300), peak=1/sqrt(a);
+const mean=2*peak/sqrt(pi), rms=sqrt(1.5)*peak, sweep=lerp(0.08,2.42,ease(t,0,0.93)), speed=peak*sweep;
+const density=4000*sqrt(a/pi)*sweep*sweep*exp(-sweep*sweep), gas=k===0?aqua:violet;
+const ox=372, oy=218, sx=228/2800, sy=66, cursor=ox+sx*speed, level=oy-sy*density;
+line(321,32,321,268,faint,1,0.7);
+box(39,55,236,204,blue,0.10,26);
+frame(39,55,236,204,blue,2,0.8,26);
+box(44,58,226,29,blue,0.17,12);
+line(45,79,269,79,blue,4,0.9);
+line(45,86,269,86,ink,1,0.48);
+box(250,70,19,23,aqua,0.85,4);
+line(256,75,256,87,ink,1,0.7);
+line(262,75,262,87,ink,1,0.7);
+line(53,101,49,119,blue,1,0.55);
+line(261,101,266,119,blue,1,0.55);
+line(49,234,62,247,blue,1,0.55);
+line(266,234,253,247,blue,1,0.55);
+line(68,249,247,249,blue,1,0.36);
+for(let i=0;i<24;i++){
+const q=(i+0.5)/24, rank=q<0.5?0.50+1.08*q:1.04+0.76*(q-0.5)+1.04*pow(2*q-1,4), particleSpeed=peak*rank;
+const angle=i*2.399963, phaseX=i*0.618034+t*particleSpeed*cos(angle)/780, phaseY=i*0.414214+t*particleSpeed*sin(angle)/570;
+const localX=phaseX-floor(phaseX), localY=phaseY-floor(phaseY);
+const px=59+196*(1-abs(2*localX-1)), py=105+126*(1-abs(2*localY-1));
+const active=rank<=sweep, vx=cos(angle)*(localX<0.5?1:-1), vy=sin(angle)*(localY<0.5?1:-1);
+line(px-vx*min(9,particleSpeed/155),py-vy*min(9,particleSpeed/155),px,py,gas,1.5,active?0.72:0.19);
+dot(px,py,active?3.4:2.6,active?gas:muted,active?0.95:0.46);
+}
+for(let i=1;i<5;i++){
+const gx=ox+45.6*i;
+line(gx,43,gx,oy,faint,1,0.42);
+}
+for(let i=1;i<6;i++){
+const gy=oy-29*i;
+line(ox,gy,600,gy,faint,1,0.42);
+}
+for(let i=0;i<76;i++){
+const v0=2800*i/76, v1=2800*(i+1)/76, x0=ox+v0*sx, x1=ox+v1*sx;
+const z0=v0/peak, z1=v1/peak, b=4000*sqrt(a/pi);
+const y0=oy-sy*b*z0*z0*exp(-z0*z0), y1=oy-sy*b*z1*z1*exp(-z1*z1);
+const part=clip((speed-v0)/(v1-v0)), endX=lerp(x0,x1,part), endY=lerp(y0,y1,part);
+if(part>0){
+line((x0+endX)/2,oy,(x0+endX)/2,(y0+endY)/2,gas,(endX-x0)*0.86,0.28);
+}
+line(x0,y0,x1,y1,blue,2,0.66);
+if(part>0){
+line(x0,y0,endX,endY,gas,2.4,0.98);
+}
+}
+arrow(ox,oy,607,oy,muted,1.5,0.95);
+arrow(ox,oy,ox,41,muted,1.5,0.95);
+mark(362,30,"f",muted);
+mark(609,235,"v",muted);
+const xp=ox+sx*peak, xm=ox+sx*mean, xr=ox+sx*rms, yp=oy-sy*4000*sqrt(a/pi)*exp(-1);
+const peakFade=0.45+0.55*ease(t,0.28,0.52), resultFade=0.32+0.68*ease(t,0.61,0.82);
+dash(xp,yp,xp,235,aqua,1,0.67*peakFade);
+ring(xp,yp,4,aqua,1.4,peakFade);
+line(xm,oy+2,xm,250,ink,1,0.57*resultFade);
+line(xr,oy+2,xr,265,violet,1,0.82*resultFade);
+dot(xp,235,3.6,aqua,peakFade);
+ring(xm,250,3.6,ink,1.6,resultFade);
+dot(xr,265,3.6,violet,resultFade);
+dash(cursor,level,cursor,oy,gold,1.5,0.93);
+dot(cursor,level,4,gold,1);
+meter("扫至速率",speed,0,"m/s",gold);
+meter("速率密度",density,3,"s/km",gas);

@@ -1,0 +1,31 @@
+宽度几乎相同，面积呢？
+展开进出面积
+按正文均压作恒高示意，让蓝青两片从左端一起展开。青片宽度始终是蓝片的99％，高度却只有3.6对4.0。展开到末端，蓝片为14400焦耳、青片为12830.4焦耳，两个乘法中的宽和高都影响结果。
+===画面===
+const s=0.2+0.8*t;
+const wi=400*s;
+const wo=396*s;
+const hi=160;
+const ho=144;
+dash(90,80,550,80,faint,1);
+dash(520,55,520,240,faint,1);
+box(120,80,wi,hi,blue,0.32);
+box(120,96,wo,ho,aqua,0.75);
+frame(120,80,wi,hi,blue,3);
+frame(120,96,wo,ho,aqua,2);
+for(let i=0;i<8;i++){
+const dx=i*50;
+if(dx<wo){
+line(120+dx,104,120+dx,232,aqua,1,0.4);
+}
+}
+arrow(80,240,565,240,muted,2);
+arrow(80,240,80,45,muted,2);
+line(120+wo,247,120+wo,256,aqua,2);
+line(120+wi,260,120+wi,269,blue,2);
+mark(578,240,"q",ink);
+mark(80,30,"U",ink);
+mark(120+wi/2,57,"Wᵢ",blue);
+mark(120+wo/2,170,"Wₒ",ink);
+meter("累计输入",14400*s,1,"J",blue);
+meter("累计输出",12830.4*s,1,"J",aqua);

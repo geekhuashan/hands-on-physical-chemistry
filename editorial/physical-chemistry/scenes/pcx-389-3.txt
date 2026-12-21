@@ -1,0 +1,32 @@
+四份加两份，取半剩几份？
+增加氯化钙
+把加权浓度画成面积账的示意圆，六个等大扇区中，蓝色四份对应钙的4b，青色两份对应氯的2b。虚线上半留下两蓝一青，正好是3b。b增到0.010时，全圆记0.060，取半得0.030摩尔每千克。
+===画面===
+const b=0.005+0.005*t;
+const r=105*sqrt(b/0.010);
+const cx=320;
+const cy=150;
+for(let i=0;i<90;i++){
+const a=2*pi*(i+0.5)/90;
+const c=cos(a);
+const s=sin(a);
+const shade=s<0?0.88:0.22;
+if(c>0.5){
+line(cx,cy,cx+r*c,cy+r*s,aqua,8,shade);
+}else{
+line(cx,cy,cx+r*c,cy+r*s,blue,8,shade);
+}
+}
+ring(cx,cy,r,ink,2);
+for(let i=0;i<6;i++){
+const a=i*pi/3;
+line(cx,cy,cx+r*cos(a),cy+r*sin(a),ink,1,0.65);
+}
+dash(cx-r-20,cy,cx+r+20,cy,red,2);
+line(180,112,cx-r*0.78,cy-r*0.24,blue,2);
+line(460,112,cx+r*0.78,cy-r*0.24,aqua,2);
+mark(150,100,"4b",blue);
+mark(490,100,"2b",aqua);
+mark(320,28,"3b",ink);
+meter("加盐量",b,3,"mol/kg",gold);
+meter("离子强度",3*b,3,"mol/kg",blue);

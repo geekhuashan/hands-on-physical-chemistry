@@ -1,0 +1,29 @@
+加在指数里，为何能拆成乘法？
+逐项打折
+把整张票的面积当作 1。蓝挡板先留一半宽，青绿挡板再留一半高，紫挡板最后只留剩余宽度的五分之一。每项负指数折扣都作用在上一步留下的票面上，所以面积是三个因子相乘，最后剩 0.05。
+===画面===
+const a=1-0.5*ease(t,0,0.30)
+const b=1-0.5*ease(t,0.33,0.63)
+const c=1-0.8*ease(t,0.67,1)
+const x=130
+const y=64
+const w=380
+const h=172
+const xa=x+w*a
+const xc=x+w*a*c
+const yb=y+h*b
+box(x,y,w,h,faint,0.30,6)
+box(x,y,w*a,h,blue,0.17)
+box(x,y,w*a,h*b,aqua,0.30)
+box(x,y,w*a*c,h*b,gold,0.78)
+frame(x,y,w,h,muted,1,6)
+dash(x+w/2,y,x+w/2,y+h,muted,1,0.6)
+dash(x,y+h/2,x+w,y+h/2,muted,1,0.6)
+line(xa,y+5,xa,y+h-5,blue,3)
+line(x+3,yb,xa-3,yb,aqua,3)
+line(xc,y+8,xc,yb-5,violet,3)
+mark(xa,39,"a",blue)
+mark(105,yb,"b",aqua)
+mark(xc,261,"c",violet)
+meter("剩余宽度",a*c,2,"原宽",blue)
+meter("票面权重",a*b*c,2,"无量纲",gold)

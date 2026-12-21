@@ -1,0 +1,29 @@
+为什么相遇数要再乘二？
+增加引发通量
+蓝色方形两边都代表稳态自由基浓度，面积与终止事件速率成正比。终止速率常数固定时，引发通量增至四倍，边长翻倍，面积增至四倍。右侧两个红夹子一起离场，每次终止要扣掉两个自由基。
+===画面===
+const q=1+3*t;
+const c=10*sqrt(q);
+const s=105*sqrt(q);
+const x=95;
+const y=240-s;
+frame(x,y,s,s,blue,2);
+box(x,y,s,s,blue,0.09);
+for(let i=1;i<4;i++){
+line(x+s*i/4,y,x+s*i/4,240,faint,1);
+line(x,y+s*i/4,x+s,y+s*i/4,faint,1);
+}
+arrow(x,253,x+s,253,muted,2);
+arrow(70,240,70,y,muted,2);
+mark(x+s/2,275,"cₓ",blue);
+mark(43,y+s/2,"cₓ",blue);
+arrow(x+s+12,y+s/2,405,y+s/2,aqua,3);
+const h=y+s/2;
+arc(449,h,14,0.3,5.8,red,4);
+line(454,h-10,454,h+9,red,3);
+arc(487,h,14,0.3,5.8,red,4);
+line(492,h-10,492,h+9,red,3);
+arrow(516,h,582,h,red,3);
+mark(468,h-39,"2",red);
+meter("引发通量",20*q,1,"nmol/(L·s)",blue);
+meter("自由基浓度",c,1,"nmol/L",aqua);

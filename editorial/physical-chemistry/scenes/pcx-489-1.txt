@@ -1,0 +1,30 @@
+铁和铜的电势为何往反方向走？
+缩短湿纸桥
+左边灰虚线是开路电势。电流从0.25增到0.50毫安，蓝点Uₐ沿铁侧切线上移，升幅IRₐ从20变成40毫伏。紫点U𝚌沿铜侧切线下移，降幅IR𝚌从30变成60毫伏，所以上移用加号，下移用减号。
+===画面===
+const Rs=600-400*t
+const I=0.20/(80+120+Rs)
+const x=90+760000*I
+const ya=224-760*I*80
+const yc=72+760*I*120
+arrow(90,253,90,28,muted,2)
+arrow(90,253,590,253,muted,2)
+mark(59,36,"E",ink)
+mark(603,254,"I",ink)
+dash(90,224,557,224,muted,1)
+dash(90,72,557,72,muted,1)
+dash(x,yc,x,251,muted,1)
+line(90,224,508,190.56,blue,3)
+line(90,72,508,122.16,violet,3)
+dot(90,224,4,blue)
+dot(90,72,4,violet)
+line(x-9,224,x+9,224,blue,2)
+arrow(x,222,x,ya+7,blue,2)
+line(x-9,72,x+9,72,violet,2)
+arrow(x,74,x,yc-7,violet,2)
+dot(x,ya,6,blue)
+dot(x,yc,6,violet)
+mark(x+32,ya-16,"Uₐ",blue)
+mark(x+32,yc+16,"U𝚌",violet)
+meter("铁侧升幅",1000*I*80,0,"mV",blue)
+meter("铜侧降幅",1000*I*120,0,"mV",violet)

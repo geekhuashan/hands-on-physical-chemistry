@@ -1,0 +1,37 @@
+偏差为什么要画成正方形？
+拉远长链
+青色点是M_w，红色与金色分别指向它两侧的偏差。拿偏差的长度当边长，方向虽相反，平方后的面积都为正。右边青绿小方块取金色大方块面积的1％，正好是长链对方差的贡献。
+===画面===
+const shortM = 100000
+const longM = 1000000+1000000*t
+const mw = 0.99*shortM+0.01*longM
+const shortD = shortM-mw
+const longD = longM-mw
+const variance = 0.99*shortD*shortD+0.01*longD*longD
+const scale = 0.0001
+const side = longD*scale
+const smallSide = -shortD*scale
+const x = 263
+const y = 224
+const end = x+side
+const top = y-side
+box(x,top,side,side,gold,0.17)
+frame(x,top,side,side,gold,2)
+for(let i=1;i<10;i++){
+line(x+i*side/10,top,x+i*side/10,y,gold,1,0.25)
+line(x,top+i*side/10,end,top+i*side/10,gold,1,0.25)
+}
+box(end-side/10,y-side/10,side/10,side/10,aqua,0.85)
+line(x,y,end,y,gold,3)
+box(x-smallSide,y-smallSide,smallSide,smallSide,red)
+dot(x-smallSide,y,1,red)
+ring(x,y,4,aqua,2)
+dot(end,y,4,gold)
+line(161,174,x-smallSide,y-2,red,1)
+mark(139,165,"M₁",red)
+mark(x,254,"M_w",aqua)
+mark(end,254,"M₂",ink)
+line(end+5,y-side/20,end+42,y-36,aqua,1)
+mark(end+67,y-41,"w₂",aqua)
+meter("长链偏差",longD,0,"g/mol",gold)
+meter("方差",variance,0,"(g/mol)²",aqua)

@@ -1,0 +1,35 @@
+水更咸，冰为什么露得更多？
+调高水密度
+示意中，整块冰的Vᵢ固定为100立方厘米。水的密度从1.000升到1.050时，托住冰仍需排开91.7克水。于是蓝色的Vₛᵤᵦ从91.7缩到约87.3立方厘米，金色露出部分就从8.3增到约12.7立方厘米。
+===画面===
+const rho=1.000+0.050*t
+const vi=100
+const vsub=0.917*vi/rho
+const fraction=vsub/vi
+const height=180
+const depth=height*fraction
+const surface=174-0.55*depth
+const top=surface-height+depth
+const bottom=surface+depth
+box(100,surface,440,268-surface,blue,0.19)
+box(199,top,242,height,aqua,0.22)
+box(199,surface,242,depth,blue,0.29)
+box(199,top,242,surface-top,gold,0.55)
+frame(199,top,242,height,ink,2)
+line(100,35,100,268,muted,3)
+line(540,35,540,268,muted,3)
+line(100,268,540,268,muted,3)
+line(100,surface,540,surface,blue,3)
+line(230,top+0.55*height,255,top+0.65*height,aqua,2)
+line(255,top+0.65*height,246,top+0.80*height,aqua,2)
+line(389,top+0.45*height,415,top+0.55*height,aqua,2)
+line(170,top,184,top,ink,2)
+line(177,top,177,bottom,ink,2)
+line(170,bottom,184,bottom,ink,2)
+mark(139,(top+bottom)/2,"Vᵢ",ink)
+line(457,surface,471,surface,blue,2)
+line(464,surface,464,bottom,blue,2)
+line(457,bottom,471,bottom,blue,2)
+mark(574,(surface+bottom)/2,"Vₛᵤᵦ",blue)
+meter("浸没体积",vsub,1,"cm³",blue)
+meter("露出体积",vi-vsub,1,"cm³",gold)

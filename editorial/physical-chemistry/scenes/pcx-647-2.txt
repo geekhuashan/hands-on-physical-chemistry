@@ -1,0 +1,31 @@
+接到的活有多少能做成？
+降低松手速率
+示意把同一批新结合排成左边50格。松手速率从每秒9降到1，流向右上方的青色份额从5格增到25格。k₁管有多容易接到活，再乘上青色份额pₛᵤcc，才算出做成活的kₑff。
+===画面===
+const off = 9-8*t
+const p = 1/(off+1)
+const rate = 1000000*p
+frame(75,99,166,102,blue,2,0.8,12)
+frame(399,44,166,102,aqua,2,0.8,12)
+frame(399,161,166,102,red,2,0.65,12)
+line(241,150,293,150,blue,4)
+line(293,150,326,95,aqua,3)
+arrow(326,95,389,95,aqua,3)
+line(293,150,326,212,red,3)
+arrow(326,212,389,212,red,3)
+ring(293,150,7,blue,3)
+for(let i=0;i<50;i++){
+const x = 91+15*(i-10*floor(i/10))
+const y = 116+17*floor(i/10)
+const pass = clip(50*p-i)
+oval(x,y,5,4,gold)
+oval(x+324,y-55,5,4,faint)
+oval(x+324,y-55,5,4,aqua,pass)
+oval(x+324,y+62,5,4,faint)
+oval(x+324,y+62,5,4,red,1-pass)
+}
+mark(158,68,"k₁",blue)
+mark(353,61,"p",aqua)
+mark(353,244,"1−p",red)
+meter("成功率",100*p,1,"%",aqua)
+meter("有效常数",rate,0,"L mol⁻¹ s⁻¹",blue)

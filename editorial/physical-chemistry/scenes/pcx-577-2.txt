@@ -1,0 +1,34 @@
+加压时三笔账怎么变？
+提高罐内压力
+用正文a取3、b和d取1的数值示意。压力从1到2千帕，蓝色分叉所示的ap翻倍，红色三粒相遇所示的bp²变为四倍，右壁的d/p减半。箭头长度按各项大小变化，两笔损失都要从分支项里扣掉。
+===画面===
+const p=lerp(0.5,3,t)
+const branch=3*p
+const triple=p*p
+const wall=1/p
+const spread=16+4*triple
+frame(45,66,550,167,muted,3,16)
+box(584,79,9,141,muted,0.3,3)
+for(let i=0;i<48;i++){
+const row=floor(i/16)
+const col=i-16*row
+dot(64+33*col+7*row,90+58*row+5*sin(2*i),2,blue,clip(16*p-i))
+}
+arrow(77,151,117,151,blue,3)
+dot(120,151,6,gold)
+arrow(126,148,150+6*branch,136-4*branch,blue,3)
+arrow(126,154,150+6*branch,166+4*branch,blue,3)
+dot(324-spread,151,4,red)
+dot(324+0.6*spread,151-0.8*spread,4,red)
+dot(324+0.6*spread,151+0.8*spread,4,red)
+arrow(329-spread,151,319,151,red,2)
+arrow(321+0.6*spread,155-0.8*spread,327,146,red,2)
+arrow(321+0.6*spread,147+0.8*spread,327,156,red,2)
+ring(324,151,5,red,2)
+dot(564-42*wall,151,5,violet)
+arrow(570-42*wall,151,585,151,violet,3)
+mark(140,258,"ap",blue)
+mark(324,258,"bp²",red)
+mark(535,258,"d/p",violet)
+meter("压力",p,2,"kPa",blue)
+meter("净增长率",branch-triple-wall,2,"s⁻¹",gold)

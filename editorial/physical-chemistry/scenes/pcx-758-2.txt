@@ -1,0 +1,29 @@
+膜越薄，倒平方怎么还匀速涨？
+沿直线取一段
+两金点始终相隔1.875秒，青色竖箭头标出的倒平方增量恒为5×10¹¹每平方米。膜越薄，同样的厚度下降带来的倒平方增量越大，恰好抵消变薄速率随膜厚减小而下降的效应。
+===画面===
+const time = 1.875 + 9.375*t
+const q = 1 + 4*time/15
+const x = 76 + 43.2*time
+const y = 238 - 63*(q-1)
+const prevX = x - 81
+const prevY = y + 31.5
+arrow(76,246,76,34,muted,2)
+arrow(70,238,590,238,muted,2)
+dash(76,175,562,175,faint,1)
+dash(76,112,562,112,faint,1)
+dash(76,49,562,49,faint,1)
+dash(562,49,562,238,muted,1,0.45)
+line(76,238,562,49,blue,3)
+dash(prevX,prevY,prevX,238,muted,1,0.65)
+dash(x,y,x,238,muted,1,0.65)
+line(prevX,prevY,x,prevY,gold,3)
+arrow(x,prevY,x,y,aqua,3)
+line(prevX,prevY,x,y,gold,5)
+dot(prevX,prevY,4,gold)
+dot(x,y,5,gold)
+mark(111,30,"h⁻²",ink)
+mark(601,253,"t",ink)
+mark(x-40.5,prevY+24,"Δt",gold)
+meter("末点时刻",time,3,"s",gold)
+meter("倒平方",q,2,"10¹² m⁻²",blue)

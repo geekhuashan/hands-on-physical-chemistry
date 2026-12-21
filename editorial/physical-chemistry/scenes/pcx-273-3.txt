@@ -1,0 +1,29 @@
+标准项为何带负号？
+滑向平衡
+沿用298 K的示意，蓝箭头从零向下，表示标准项。青箭头从蓝色终点向上，表示RT ln Q。Q从5降到4时，青箭头刚好回到零。此时Q等于K，两段等长、方向相反，所以标准项是−RT ln K。
+===画面===
+const q=5-t
+const rt=8.314*298
+const standard=-rt*log(4)
+const correction=rt*log(q)
+const total=standard+correction
+const scale=0.038
+const zero=91
+const bottom=zero-scale*standard
+const tip=zero-scale*total
+dash(109,zero,550,zero,muted,1.5)
+line(213,zero,213,bottom,faint,1)
+line(400,54,400,bottom,faint,1)
+dash(213,bottom,400,bottom,muted,1.5)
+arrow(213,zero,213,bottom,blue,6)
+arrow(400,bottom,400,tip,aqua,6)
+dot(213,zero,4,muted)
+dot(213,bottom,5,blue)
+dot(400,bottom,4,blue)
+dash(408,tip,498,tip,gold,1.5)
+dot(400,tip,7,gold)
+mark(84,zero,"0",ink)
+mark(178,(zero+bottom)/2,"Δ°",ink)
+mark(437,(bottom+tip)/2,"ln",ink)
+meter("反应商",q,2,"无量纲",aqua)
+meter("实际斜率",total,0,"J/mol",gold)

@@ -1,0 +1,28 @@
+协方差归零时少了哪一份？
+调到远距
+示意中每栏偏差只取±1焦耳。蓝块是同号配对，红块是异号配对，面积代表概率。拉到远档，两色各占一半，正负乘积恰好抵消。协方差从0.5降到0平方焦耳，总方差从3降到2平方焦耳。
+===画面===
+const covariance = 0.5 * (1 - t)
+const left = 96
+const width = 448
+const right = left + width
+const same = width * (1 + covariance) / 2
+const upper = left + same
+const lower = right - same
+box(left,68,same,80,blue,0.60)
+box(upper,68,width - same,80,red,0.50)
+box(left,148,width - same,80,red,0.50)
+box(lower,148,same,80,blue,0.60)
+frame(left,68,width,160,ink,2)
+line(left,148,right,148,ink,2)
+line(upper,68,upper,148,ink,2)
+line(lower,148,lower,228,ink,2)
+dash(320,45,320,67,muted,2)
+dash(320,229,320,252,muted,2)
+mark(58,148,"ΔE₁",ink)
+mark((left + upper) / 2,108,"++",ink)
+mark((upper + right) / 2,108,"+−",ink)
+mark((left + lower) / 2,188,"−+",ink)
+mark((lower + right) / 2,188,"−−",ink)
+meter("协方差",covariance,2,"J²",violet)
+meter("总方差",2 + 2 * covariance,2,"J²",blue)

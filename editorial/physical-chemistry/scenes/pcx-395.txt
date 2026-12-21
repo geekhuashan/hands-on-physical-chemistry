@@ -1,0 +1,76 @@
+离杯壁九点六纳米还剩多少电势？
+盐浓度1毫摩尔/升
+盐浓度4毫摩尔/升
+贴壁取样|沿玻璃杯的内壁往水里拖动亮片，青色正离子在负电壁旁更密，右侧亮点同步移向零线。|\psi''=-\rho/\varepsilon
+连起弯曲|弱电势下，正负离子的体相电荷相消，剩下的净正电荷随电势幅度减小，金色切线越走越平。|\rho\simeq-\varepsilon\kappa_D^2\psi
+同距读数|沿蓝色指数曲线走到同一条竖虚线，比较两档亮点到零线的距离，盐多的一档剩得更少。|\psi/\psi_0=e^{-x/\lambda_D}
+假设平面杯壁固定在负二点五七毫伏，离壁九点六纳米处低盐档剩约百分之三十七，杯壁旁的纳米尺度已放大示意。
+盐水杯剖面
+电势衰减
+向水中移取样片
+===画面===
+const lambda=k===0?9.6:4.8, x=9.6*ease(t,0,0.94), fraction=exp(-x/lambda), psi=-2.57*fraction;
+const wall=85, sample=wall+12.5*x, gx=380, gy=62, sx=15, sy=174, px=gx+sx*x, py=gy+sy*fraction;
+box(48,40,220,224,muted,0.16,23);
+frame(48,40,220,224,muted,2,0.74,23);
+box(56,76,204,180,blue,0.09,17);
+box(85,98,167,147,blue,0.19,9);
+oval(168,98,83,9,blue,0.28);
+arc(168,98,83,0,0.17,blue,1,0);
+line(85,98,252,98,aqua,1.5,0.65);
+line(56,77,56,221,ink,1.5,0.25);
+oval(158,40,109,15,muted,0.16);
+line(69,43,247,43,ink,1,0.35);
+box(72,98,13,147,muted,0.35,3);
+line(wall,98,wall,245,ink,2,0.8);
+line(wall,245,249,245,muted,2,0.58);
+line(252,98,252,238,muted,1,0.55);
+box(wall,103,21,135,aqua,0.07,4);
+box(sample-4,102,8,139,gold,0.17,4);
+for(let i=0;i<8;i++){
+const iy=111+17*i;
+line(75,iy,81,iy,violet,1.8);
+}
+for(let j=0;j<7;j++){
+const depth=0.68+1.71*j, ix=wall+12.5*depth, bias=exp(-depth/lambda);
+for(let i=0;i<5;i++){
+const iy=118+25*i+4*sin(j*2.1+i*1.9), rx=ix+2*cos(i*2+j), ry=iy+9;
+dot(rx,iy,3.1,aqua,0.52+0.42*bias);
+dot(rx+7,ry,2.5,violet,0.57-0.29*bias);
+dot(rx+3,ry+6,2,aqua,0.65*bias);
+}
+}
+dash(wall,103,wall,240,ink,1,0.46);
+line(sample,102,sample,242,gold,1.5,0.92);
+dot(sample,102,3.5,gold);
+line(wall,250,wall,259,muted,1);
+line(wall+120,250,wall+120,259,muted,1);
+line(wall,255,wall+120,255,muted,1,0.55);
+dot(sample,255,3,gold);
+arrow(105,75,148,75,muted,1.5,0.85);
+mark(164,75,"x",ink);
+for(let i=0;i<4;i++){
+const yy=gy+sy*(i+1)/4;
+line(gx,yy,589,yy,faint,1,0.45);
+}
+dash(gx+144,gy,gx+144,247,muted,1,0.56);
+arrow(gx,247,gx,40,muted,1.6);
+arrow(gx,gy,602,gy,muted,1.6);
+mark(359,43,"ψ",ink);
+mark(609,83,"x",ink);
+for(let i=0;i<60;i++){
+const a=14*i/60, b=14*(i+1)/60, c=min(b,x);
+line(gx+sx*a,gy+sy*exp(-a/lambda),gx+sx*b,gy+sy*exp(-b/lambda),blue,2,0.38);
+if(x>a){
+line(gx+sx*a,gy+sy*exp(-a/lambda),gx+sx*c,gy+sy*exp(-c/lambda),blue,3,1);
+}
+}
+dash(gx,py,px,py,gold,1,0.55);
+dash(px,gy,px,py,gold,1,0.65);
+const ta=max(0,x-0.85), tb=x+1.1;
+line(gx+sx*ta,py-sy*fraction*(ta-x)/lambda,gx+sx*tb,py-sy*fraction*(tb-x)/lambda,gold,1.6,0.85);
+ring(gx,gy+sy,4,ink,1.4,0.75);
+dot(px,py,7,gold,0.22);
+dot(px,py,4,gold);
+meter("离壁距离",x,1,"nm",gold);
+meter("当地电势",psi,2,"mV",blue);

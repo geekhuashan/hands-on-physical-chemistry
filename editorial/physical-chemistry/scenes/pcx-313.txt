@@ -1,0 +1,73 @@
+同样的总高度，顶层放多少枚最常见？
+总高度480格
+总高度990格
+配对挪动|看中层两枚圆片沿箭头分开，一枚降到底层，一枚升到顶层，片数与总高度都守恒。|N_1+2N_2=U/\Delta
+数摆法|顶层两色同高，每枚到顶的圆片多一次选色机会，右图用曲线追踪摆法数的对数。|\ln W\simeq N\ln N-\sum_iN_i\ln(N_i/g_i)
+找最高点|金点走到峰顶时，沿守恒方向再挪一点的一阶变化为零，左侧顶层片数就是峰值对应的读数。|\frac{d\ln W}{dN_2}=\ln\frac{2N_1^2}{N_0N_2}=0
+假设编号圆片的摆法等可能，色柱示意连续片数，高度每格代表一级能量差，峰顶读数随总高度由四百八十格增至九百九十格而从120枚升到330枚。
+三层圆片
+摆法曲线
+成对升降圆片
+===画面===
+const total=1320, heightBudget=k===0?480:990, peak=k===0?120:330, limit=heightBudget/2, progress=ease(t,0,0.94);
+const topCount=peak*progress, midCount=heightBudget-2*topCount, lowCount=total-heightBudget+topCount;
+const entropy=total*log(total)-lowCount*log(lowCount)-midCount*log(midCount)-topCount*log(max(0.000001,topCount)/2);
+const xOrigin=372, yOrigin=244, xScale=224/495, yScale=157/total;
+const currentX=xOrigin+xScale*topCount, currentY=yOrigin-yScale*entropy;
+const lowBar=lowCount*0.073, midBar=midCount*0.073, topBar=topCount*0.073/2;
+box(0,0,640,300,faint);
+line(321,28,321,269,faint,1,0.55);
+box(29,229,80,30,blue,0.13,3);
+box(109,173,81,86,blue,0.13,3);
+box(190,117,96,142,blue,0.13,3);
+line(29,229,109,229,muted,2);
+line(109,229,109,173,muted,2);
+line(109,173,190,173,muted,2);
+line(190,173,190,117,muted,2);
+line(190,117,286,117,muted,2);
+line(29,259,286,259,muted,1,0.7);
+box(47,229-lowBar,45,lowBar,blue,0.8,3);
+box(127,173-midBar,45,midBar,blue,0.8,3);
+box(200,98,30,19,aqua,0.14,3);
+box(249,98,30,19,violet,0.14,3);
+if(topBar>0){
+box(200,117-topBar,30,topBar,aqua,0.88,3);
+box(249,117-topBar,30,topBar,violet,0.88,3);
+}
+for(let i=1;i<9;i++){
+const tier=i*120*0.073;
+if(tier<lowBar){line(48,229-tier,91,229-tier,ink,1,0.42);}
+if(tier<midBar){line(128,173-tier,171,173-tier,ink,1,0.42);}
+if(tier<topBar){line(201,117-tier,229,117-tier,ink,1,0.42);}
+if(tier<topBar){line(250,117-tier,278,117-tier,ink,1,0.42);}
+}
+const transfer=progress*3-floor(progress*3), transferOpacity=0.85*sin(pi*transfer);
+arrow(128,114,90,150,muted,1.5,0.65);
+arrow(172,107,218,76,muted,1.5,0.65);
+oval(lerp(128,90,transfer),lerp(114,150,transfer),7,3.6,gold,transferOpacity);
+oval(lerp(172,218,transfer),lerp(107,76,transfer),7,3.6,gold,transferOpacity);
+for(let i=1;i<5;i++){
+line(xOrigin,yOrigin-44*i,600,yOrigin-44*i,faint,1,0.4);
+}
+arrow(xOrigin,yOrigin,604,yOrigin,muted,1.5);
+arrow(xOrigin,yOrigin,xOrigin,43,muted,1.5);
+mark(369,29,"lnW",ink);
+mark(598,266,"N₂",ink);
+for(let i=0;i<80;i++){
+const a=i*limit/80, b=(i+1)*limit/80;
+const ma=heightBudget-2*a, mb=heightBudget-2*b, la=total-heightBudget+a, lb=total-heightBudget+b;
+const wa=total*log(total)-la*log(la)-ma*log(max(0.000001,ma))-a*log(max(0.000001,a)/2);
+const wb=total*log(total)-lb*log(lb)-mb*log(max(0.000001,mb))-b*log(max(0.000001,b)/2);
+line(xOrigin+a*xScale,yOrigin-wa*yScale,xOrigin+b*xScale,yOrigin-wb*yScale,b<=topCount?gold:blue,b<=topCount?3:2,0.88);
+}
+const startLow=total-heightBudget, startY=yOrigin-yScale*(total*log(total)-startLow*log(startLow)-heightBudget*log(heightBudget));
+ring(xOrigin,startY,4,blue,1.5);
+dash(currentX,currentY,currentX,yOrigin,gold,1,0.48);
+dash(xOrigin,currentY,currentX,currentY,gold,1,0.48);
+const tangent=topCount>0?log(2*midCount*midCount/(lowCount*topCount)):0;
+const tangentSpan=min(12,(currentX-xOrigin)*0.7);
+line(currentX-tangentSpan,currentY+tangentSpan*tangent*yScale/xScale,currentX+tangentSpan,currentY-tangentSpan*tangent*yScale/xScale,ink,1.3,0.8);
+ring(currentX,currentY,8,gold,1,0.45);
+dot(currentX,currentY,4,gold);
+meter("顶层片数",topCount,1,"枚",blue);
+meter("摆法对数",entropy,1,"",gold);

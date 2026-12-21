@@ -1,0 +1,35 @@
+弯曲的抗力怎么换成平均值？
+改变脱离距离
+蓝色曲线下的面积是结合能Uᵦ，青色矩形与它等宽、等面积，矩形高度就是平均抗力Fᵦ。结合能固定为2.0×10⁻¹⁵焦耳，脱离距离δ为100纳米时，平均抗力为20纳牛。
+===画面===
+const delta=50+100*t;
+const fb=2000/delta;
+const w=1.5*delta;
+const scale=2.8;
+line(55,245,295,245,muted,2);
+arrow(55,245,55,45,muted,2);
+mark(29,38,"F",ink);
+mark(305,245,"x",ink);
+box(350,245-scale*fb,w,scale*fb,aqua,0.17);
+line(350,245,350+w,245,muted,2);
+line(350,245-scale*fb,350+w,245-scale*fb,aqua,3);
+line(350+w,245-scale*fb,350+w,245,aqua,2);
+dash(340,245-scale*fb,590,245-scale*fb,muted,1);
+mark(610,245-scale*fb,"Fᵦ",ink);
+for(let i=0;i<40;i++){
+const s=i/40;
+const u=(i+1)/40;
+const mid=(i+0.5)/40;
+const f=6*fb*mid*(1-mid);
+box(55+w*s,245-scale*f,w/40,scale*f,blue,0.12);
+line(55+w*s,245,55+w*s,245-scale*f,blue,1,0.3);
+line(55+w*s,245-scale*6*fb*s*(1-s),55+w*u,245-scale*6*fb*u*(1-u),blue,2);
+}
+dash(55+w,245,55+w,259,muted,1);
+line(55,259,55+w,259,gold,2);
+line(350,259,350+w,259,gold,2);
+mark(55+w/2,279,"δ",ink);
+mark(350+w/2,221-scale*fb,"Uᵦ",ink);
+arrow(297,157,331,157,gold,3);
+meter("脱离距离",delta,0,"nm",gold);
+meter("平均抗力",fb,1,"nN",aqua);

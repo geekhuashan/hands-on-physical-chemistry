@@ -1,0 +1,34 @@
+两点靠近，斜率会变成什么？
+缩小取点温差
+灰色横段是温差，金色竖段是电导率增量。金点向青色参考点靠近时，竖段除以横段得到的割线斜率趋近紫色切线的斜率。用参考点的切线斜率除以该点的电导率 κ₀，就得到 αₜ。
+===画面===
+const delta=5-4.8*t
+const x0=143
+const y0=223
+const dx=78
+const dy=1.08
+const rise=20*delta+2*delta*delta
+const x=x0+dx*delta
+const y=y0-dy*rise
+arrow(70,251,599,251,muted,1.5)
+arrow(70,251,70,28,muted,1.5)
+mark(611,251,"T",muted)
+mark(70,17,"κ",muted)
+dash(70,y0,x0,y0,muted,1)
+dash(x0,y0,x0,251,muted,1)
+dash(x,y,x,251,muted,1,0.6)
+line(92,y0+dy*20*(x0-92)/dx,562,y0-dy*20*(562-x0)/dx,violet,2.5,0.8)
+for(let i=0;i<40;i++){
+const a=-0.65+i*0.15
+const b=a+0.15
+line(x0+dx*a,y0-dy*(20*a+2*a*a),x0+dx*b,y0-dy*(20*b+2*b*b),blue,2.5)
+}
+line(x0,y0,x,y,gold,2.5)
+line(x0,y0,x,y0,muted,1.5)
+line(x,y0,x,y,gold,2)
+dot(x0,y0,4.5,aqua)
+ring(x,y,3.5,gold,2)
+mark(43,y0,"κ₀",aqua)
+mark(x0,275,"T₀",aqua)
+meter("取点温差",delta,1,"K",blue)
+meter("割线斜率",rise/delta,1,"µS/(cm·K)",blue)

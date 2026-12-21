@@ -1,0 +1,76 @@
+只换孔壁，水会往哪边走？
+负壁负20毫伏
+正壁正20毫伏
+平放通电|沿卡片上方向右的电场箭头看，带状示踪物从中央刻线出发，孔壁换号时移动方向反转。|E=\Delta V/L
+从壁到心|沿右图横轴从壁边走向孔心，琥珀点随局部水速升降，电势梯度的绝对值越小，速度曲线越平。|\eta u'=\varepsilon E\psi'
+读出位移|曲线末端的平台给出孔心速度，乘以通电后稳定流动的时间，就得到示踪带中段的有向位移。|\Delta x=-\varepsilon\zeta E\tau/\eta
+假设双电层薄、压差可忽略且流动已稳定，壁边层厚在图中放大示意，负壁时一分钟向右走零点八四毫米。
+检测卡剖面
+壁到孔心
+推进通电时间
+===画面===
+const p=ease(t,0,0.92), dir=k===0?1:-1, zeta=-dir*0.020, field=10/0.010, bulk=-7.0e-10*zeta*field/1.0e-3*1.0e6;
+const secs=60*p, travel=bulk*secs/1000, sample=p, decay=exp(-8), norm=1+decay*decay-2*decay;
+const profile=(1+decay*decay-exp(-8*sample)-exp(-16+8*sample))/norm;
+const speed=bulk*profile, wall=k===0?blue:violet, ion=k===0?aqua:violet;
+const x0=380, x1=601, y0=151, scale=6.2, px=lerp(x0,x1,sample), py=y0-speed*scale;
+box(24,65,266,166,blue,0.12,21);
+frame(24,65,266,166,muted,1.5,21);
+arrow(90,91,224,91,aqua,2,0.85);
+mark(157,50,"E",ink);
+box(40,110,234,81,blue,0.24,14);
+frame(40,110,234,81,muted,1,0.75,14);
+box(54,119,206,63,blue,0.22,5);
+box(54,119,206,11,ion,0.13);
+box(54,171,206,11,ion,0.13);
+line(54,119,260,119,wall,3);
+line(54,182,260,182,wall,3);
+line(54,150.5,260,150.5,faint,1,0.42);
+dash(157,114,157,187,ink,1,0.45);
+for(let i=0;i<9;i++){
+const xx=61+24*i, tick=i===4?11:6;
+line(xx,209,xx,209-tick,muted,1.2,0.85);
+line(xx-3,119,xx+3,119,ink,1.1,0.85);
+line(xx-3,182,xx+3,182,ink,1.1,0.85);
+if(k===1){
+line(xx,116,xx,122,ink,1.1,0.85);
+line(xx,179,xx,185,ink,1.1,0.85);
+}
+}
+for(let i=0;i<10;i++){
+const xx=62+20*i+dir*7*p, dy=4+3*(i-3*floor(i/3));
+ring(xx,119+dy,2.5,ion,1,0.9);
+ring(xx,182-dy,2.5,ion,1,0.9);
+}
+for(let i=0;i<26;i++){
+const a=i/26, b=(i+1)/26, sa=1-abs(2*a-1), sb=1-abs(2*b-1);
+const fa=(1+decay*decay-exp(-8*sa)-exp(-16+8*sa))/norm, fb=(1+decay*decay-exp(-8*sb)-exp(-16+8*sb))/norm;
+line(157+93*travel*fa,119+63*a,157+93*travel*fb,119+63*b,gold,3.5,0.95);
+}
+const probeY=119+31.5*sample, probeX=157+93*travel*profile;
+dash(56,probeY,probeX,probeY,gold,1,0.55);
+dot(probeX,probeY,4,gold);
+box(x0,43,55,216,ion,0.08);
+for(let i=0;i<5;i++){
+const gx=x0+(x1-x0)*i/4;
+line(gx,43,gx,259,faint,1,0.30);
+}
+dash(x0,y0-bulk*scale,x1,y0-bulk*scale,blue,1,0.58);
+arrow(363,y0,611,y0,muted,1.5);
+arrow(x0,260,x0,36,muted,1.5);
+mark(360,47,"u",ink);
+mark(610,173,"y",ink);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48;
+const fa=(1+decay*decay-exp(-8*a)-exp(-16+8*a))/norm, fb=(1+decay*decay-exp(-8*b)-exp(-16+8*b))/norm;
+line(lerp(x0,x1,a),y0-bulk*scale*fa,lerp(x0,x1,b),y0-bulk*scale*fb,blue,2.5,0.72);
+const c=max(a,min(b,sample)), fc=(1+decay*decay-exp(-8*c)-exp(-16+8*c))/norm;
+if(c>a){
+line(lerp(x0,x1,a),y0-bulk*scale*fa,lerp(x0,x1,c),y0-bulk*scale*fc,aqua,3);
+}
+}
+dash(px,y0,px,py,gold,1,0.65);
+dash(x0,py,px,py,gold,1,0.48);
+dot(px,py,5,gold);
+meter("孔心位移",travel,2,"mm",blue);
+meter("局部流速",abs(speed)<1e-10?0:speed,1,"μm/s",blue);

@@ -1,0 +1,76 @@
+红柱碰到同一刻线就算一样热吗？
+两杯35 ℃
+右杯37 ℃
+先测左杯|玻璃泡浸入左杯后，红柱从凉水留下的刻线升起，等它停稳再记下柱高。|h_A=22\,\mathrm{mm}
+回凉再测|先把玻璃泡放回凉水，等红柱回落，再移入右杯，沿蓝线看升温如何换成柱高。|h=10+0.8(T-20)
+比停稳处|右杯红柱停稳后，用金点对照左杯的青点，两点重合时，两杯水的平衡温度相同。|\Delta h=0.8(T_B-T_A)
+假设两杯水温在各自测量中恒定，动画示意红柱逐渐停稳，左杯三十五摄氏度对应二十二毫米。
+三杯与温度计
+温度与柱高
+移动温度计
+===画面===
+const rightTemp=35+2*k, leftEnd=35-15*exp(-8), resetEnd=20+(leftEnd-20)*exp(-8);
+const moveOut=ease(t,0.28,0.36), moveIn=ease(t,0.49,0.57);
+const probeX=66+91*moveOut+91*moveIn;
+const lift=66*(ease(t,0.25,0.28)-ease(t,0.36,0.39)+ease(t,0.46,0.49)-ease(t,0.57,0.60));
+const probeTemp=t<0.39?35-15*exp(-8*clip(t/0.25)):t<0.60?20+(leftEnd-20)*exp(-8*clip((t-0.39)/0.07)):rightTemp+(resetEnd-rightTemp)*exp(-8*clip((t-0.60)/0.34));
+const height=10+0.8*(probeTemp-20), bulbY=210-lift, zeroY=bulbY-11, topY=zeroY-4.1*height;
+const graphX=380+12*(probeTemp-20), graphY=245-13.5*(height-10);
+const leftX=560, leftY=83, rightX=380+12*(rightTemp-20), rightY=245-10.8*(rightTemp-20);
+const bathX=t<0.25?66:t<0.46?157:248, bathTemp=t<0.25?35:t<0.46?20:rightTemp;
+const flow=abs(bathTemp-probeTemp), flowAlpha=clip(flow/5)*(1-clip(lift/18));
+line(320,30,320,270,faint,1,0.8);
+for(let i=0;i<3;i++){
+const cupX=66+91*i, water=i===1?blue:i===2&&k===1?violet:aqua;
+oval(cupX,255,35,5,muted,0.16);
+box(cupX-34,153,68,94,muted,0.10,10);
+box(cupX-30,174,60,69,water,0.23,7);
+oval(cupX,174,30,4,water,0.43);
+frame(cupX-34,153,68,94,muted,1.7,10);
+oval(cupX,153,34,4,ink,0.16);
+line(cupX-29,174,cupX+29,174,water,1.4,0.85);
+line(cupX-27,163,cupX-27,228,ink,1,0.26);
+line(cupX+25,189,cupX+31,189,muted,1,0.7);
+line(cupX+25,205,cupX+31,205,muted,1,0.7);
+line(cupX+25,221,cupX+31,221,muted,1,0.7);
+}
+if(bathTemp>=probeTemp){
+arrow(bathX-24,210,probeX-8,210,gold,1.6,flowAlpha);
+arrow(bathX+22,205,probeX+8,205,gold,1.6,flowAlpha);
+}else{
+arrow(probeX-8,210,bathX-24,210,blue,1.6,flowAlpha);
+arrow(probeX+8,205,bathX+22,205,blue,1.6,flowAlpha);
+}
+box(probeX-7,89-lift,14,124,faint,1,7);
+frame(probeX-7,89-lift,14,124,ink,1.3,0.85,7);
+for(let i=0;i<13;i++){
+const tickY=zeroY-8.2*i;
+line(probeX+2,tickY,probeX+(i%5===0?10:6),tickY,muted,1,0.9);
+}
+line(probeX,96-lift,probeX,bulbY,muted,3,0.36);
+line(probeX,topY,probeX,bulbY,red,3.6,1);
+dot(probeX,topY,1.8,red);
+dot(probeX,bulbY,7,ink,0.85);
+dot(probeX,bulbY,5.7,red);
+for(let i=0;i<5;i++){
+const gridY=245-43.2*i;
+line(364,gridY,610,gridY,faint,1,0.7);
+}
+arrow(364,260,614,260,muted,1.5);
+arrow(364,260,364,28,muted,1.5);
+mark(611,278,"T",ink);
+mark(350,42,"h",ink);
+line(380,245,608,39.8,blue,2,0.48);
+line(380,245,graphX,graphY,blue,3,0.95);
+dot(380,245,3,muted);
+dash(380,245,graphX,245,blue,1.2,0.75);
+dash(graphX,245,graphX,graphY,blue,1.2,0.75);
+dash(364,leftY,leftX,leftY,aqua,1.2,0.68*ease(t,0.18,0.25));
+dash(leftX,leftY,leftX,260,aqua,1.2,0.55*ease(t,0.18,0.25));
+ring(leftX,leftY,6.5,aqua,2,ease(t,0.18,0.25));
+dash(364,rightY,rightX,rightY,violet,1.2,k*ease(t,0.60,0.92));
+dash(rightX,rightY,rightX,260,violet,1.2,k*ease(t,0.60,0.92));
+ring(rightX,rightY,6.5,violet,2,k*ease(t,0.60,0.92));
+dot(graphX,graphY,4,gold);
+meter("当前柱高",height,1,"mm",gold);
+meter("泡内温度",probeTemp,1,"°C",blue);

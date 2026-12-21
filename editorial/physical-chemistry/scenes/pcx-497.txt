@@ -1,0 +1,72 @@
+汤匙的膜会长厚，还是变薄？
+初厚1纳米
+初厚5纳米
+看匙背|沿汤匙亮边放大到下方剖面，蓝膜随时间升降，虚线标出共同趋近的厚度。|h_0=1,\ 5\,\mathrm{nm}
+算收支|看金色生成箭头与青色消退箭头，后者随膜厚改变，两笔相减决定曲线斜率。|\frac{\mathrm dh}{\mathrm dt}=0.60-0.20h
+趋稳态|右侧亮点沿曲线走到五分钟，把初始偏差乘指数再加三，两种起点都靠近虚线。|h(5)=3+(h_0-3)e^{-1}
+示意把均匀膜厚放大，假设介质、温度和电势固定，生成率为0.60纳米每分钟，初厚1纳米时五分钟后约2.26纳米。
+汤匙局部剖面
+膜厚随时间
+观察五分钟
+===画面===
+const u=ease(t,0,0.9), tm=5*u, h0=k===0?1:5, hs=3, h=hs+(h0-hs)*exp(-0.2*tm), v=0.60-0.20*h;
+const surface=244-15*h, initial=244-15*h0, steady=244-15*hs, gx=380+220*u, gy=246-26*h;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(132,51,140,18,muted,1,9);
+box(139,54,126,5,ink,0.45,3);
+oval(91,60,54,31,muted);
+oval(88,56,46,23,ink,0.65);
+oval(87,54,37,16,blue,0.22);
+arc(91,60,51,0.22,2.85,blue,3);
+ring(95,78,8,gold,2);
+dash(90,87,58,128,muted,1);
+dash(102,83,259,128,muted,1);
+frame(40,130,230,128,muted,2,1,8);
+box(43,133,224,109,blue,0.05,4);
+box(43,surface,224,244-surface,blue,0.75);
+box(43,244,224,11,muted,1,2);
+line(44,248,266,248,ink,1,0.35);
+for(let i=0;i<12;i++){
+line(48+i*18,253,55+i*18,246,faint,1);
+}
+dash(44,initial,266,initial,ink,1,0.45);
+dash(44,steady,266,steady,gold,1,0.7);
+line(44,surface,266,surface,blue,3);
+line(281,156,281,244,muted,1);
+for(let i=0;i<6;i++){
+line(276,244-15*i,285,244-15*i,muted,1);
+}
+arrow(99,241,99,211,gold,3);
+arrow(212,surface-5,212,surface-5-50*0.20*h,aqua,3);
+for(let i=0;i<6;i++){
+const phase=u*3+i/6, f=phase-floor(phase);
+dot(89+4*sin(i*2),241-f*28,2,gold,0.3+0.7*sin(pi*f));
+dot(211+5*cos(i*2),surface-7-f*50*0.20*h,2,aqua,0.3+0.7*sin(pi*f));
+}
+for(let i=0;i<4;i++){
+line(380,246-26*i,600,246-26*i,faint,1,0.5);
+}
+line(380,90,380,246,muted,2);
+arrow(380,246,608,246,muted,2);
+mark(366,91,"h",ink);
+mark(606,266,"t",ink);
+dash(381,168,601,168,gold,1,0.8);
+for(let i=0;i<60;i++){
+const a=5*i/60, b=5*(i+1)/60, ya=246-26*(3+(h0-3)*exp(-0.2*a)), yb=246-26*(3+(h0-3)*exp(-0.2*b));
+line(380+44*a,ya,380+44*b,yb,blue,2,0.25);
+const end=min(b,tm), ye=246-26*(3+(h0-3)*exp(-0.2*end));
+if(a<tm){
+line(380+44*a,ya,380+44*end,ye,blue,3);
+}
+}
+ring(380,246-26*h0,5,ink,2);
+dash(gx,gy,gx,246,muted,1,0.7);
+dash(380,gy,gx,gy,muted,1,0.7);
+line(gx,gy,gx,168,red,3,0.65);
+const dx=min(19,max(0,(600-gx))), back=min(19,gx-380), slope=-26*v/44;
+line(gx-back,gy-slope*back,gx+dx,gy+slope*dx,gold,2);
+dot(gx,gy,6,gold);
+ring(gx,gy,10,gold,1,0.35);
+meter("膜厚",h,2,"nm",blue);
+meter("净变化",v,2,"nm/min",gold);

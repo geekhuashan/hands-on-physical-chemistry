@@ -1,0 +1,68 @@
+每个轨道各住一个，能量还会差多少？
+K=0.10 eV
+K=0.15 eV
+两云分占|蓝色与紫色云各占一个电子，金色竖线对准两电子取同一位置的截面。|\Phi_\pm=(A\pm B)/\sqrt{2}
+权重偏移|滑动时两组混合态分别偏向三重态和单重态，左侧金点随三重态权重增加而下沉。|E_\pm(\lambda)=E_0\pm\lambda K
+拉开能隙|右侧两点从共同能量出发，竖直间隔随偏置增大，到末端就是两纯态的能量差。|\Delta E(1)=2K
+假设轨道固定且各占一电子，左图示意同位概率密度相对初值的变化，主算例末端能隙为0.20电子伏特。
+双轨道电子云
+两组平均能量
+增大自旋偏置
+===画面===
+const u=ease(t,0,0.9), exchange=k===0?0.10:0.15, gap=2*u*exchange;
+const xLeft=37, xRight=276, sample=xLeft+(xRight-xLeft)*0.7, baseY=254, scale=33;
+const startX=387, endX=594, midY=145, energyScale=610, currentX=lerp(startX,endX,u), offset=energyScale*exchange*u;
+box(20,27,274,116,faint,0.23,17);
+frame(20,27,274,116,muted,1,0.5,17);
+line(35,91,280,91,muted,1,0.32);
+for(let i=0;i<6;i++){
+const size=i/5;
+oval(151,91,90-51*size,39-23*size,blue,0.09);
+oval(102,91,46-21*size,27-13*size,violet,0.10);
+oval(200,91,46-21*size,27-13*size,violet,0.10);
+}
+mark(45,48,"a",blue);
+mark(270,48,"b",violet);
+dash(sample,57,sample,254,gold,1,0.52);
+ring(sample,91,8,gold,1.5,0.8);
+dot(sample,91,3,gold);
+box(20,157,274,119,faint,0.23,17);
+frame(20,157,274,119,muted,1,0.5,17);
+line(xLeft,baseY,xRight,baseY,muted,1,0.65);
+for(let i=0;i<48;i++){
+const f=i/48, g=(i+1)/48, q=lerp(-2.5,2.5,f), r=lerp(-2.5,2.5,g);
+const x0=lerp(xLeft,xRight,f), x1=lerp(xLeft,xRight,g);
+const p0=exp(-q*q)*(1+q*q), p1=exp(-r*r)*(1+r*r);
+const m0=(1-u)*p0, m1=(1-u)*p1;
+line(x0,baseY-scale*p0,x1,baseY-scale*p1,muted,1.5,0.64);
+line(x0,baseY-scale*m0,x1,baseY-scale*m1,aqua,2.5);
+}
+const sampleY=baseY-scale*2*exp(-1)*(1-u);
+ring(sample,baseY-scale*2*exp(-1),4.5,muted,1.4);
+dot(sample,sampleY,4,gold);
+mark(281,260,"x",ink);
+for(let i=0;i<7;i++){
+const gridY=55+i*30;
+line(startX,gridY,endX,gridY,faint,1,0.55);
+}
+line(379,250,607,250,muted,1.4);
+line(379,250,379,39,muted,1.4);
+mark(365,39,"E",ink);
+mark(609,268,"λ",ink);
+dash(startX,midY,endX,midY,muted,1,0.65);
+const fullOffset=energyScale*exchange;
+line(startX,midY,endX,midY-fullOffset,violet,1.5,0.35);
+line(startX,midY,endX,midY+fullOffset,aqua,1.5,0.35);
+line(startX,midY,currentX,midY-offset,violet,3);
+line(startX,midY,currentX,midY+offset,aqua,3);
+dash(currentX,midY+offset,currentX,250,muted,1,0.75);
+if(offset>4){
+line(currentX,midY-offset,currentX,midY+offset,gold,1.8,0.85);
+line(currentX-4,midY-offset,currentX+4,midY-offset,gold,1.8);
+line(currentX-4,midY+offset,currentX+4,midY+offset,gold,1.8);
+}
+ring(startX,midY,5,muted,1.5);
+dot(currentX,midY-offset,4.2,gold);
+dot(currentX,midY+offset,4.2,gold);
+meter("同位密度",100*(1-u),1,"%",aqua);
+meter("能隙",gap,2,"eV",gold);

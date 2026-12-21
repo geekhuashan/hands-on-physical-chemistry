@@ -1,0 +1,38 @@
+水和糖的贡献怎么加起来？
+缩小同配方一口
+灰线标出一整份，青段和紫段按同一刻度表示水和糖的体积贡献。步长缩到0.1时，两段分别是90毫升和约21毫升。两段相加再除以共同的步长，所得始终等于一整份的体积。
+===画面===
+const step=lerp(0.25,0.10,t)
+const water=50*18
+const sugar=1242/1.12-water
+const start=244
+const scale=(start-55)/(water+sugar)
+const joint=start+scale*step*water
+const end=joint+scale*step*sugar
+box(55,98,end-55,95,blue,0.16)
+for(let i=0;i<29;i++){
+const x=67+i*18
+if(x+5<end){
+const y=122+8*sin(i*1.6)
+line(x-4,y,x+4,y,aqua,2,0.62)
+line(x-3,y+25,x+4,y+25,blue,2,0.56)
+line(x-4,y+44,x+2,y+44,aqua,2,0.62)
+}
+}
+line(55,98,587,98,ink,2)
+line(55,193,587,193,ink,2)
+line(55,98,55,193,ink,3)
+dash(start,83,start,216,muted,2)
+line(end,93,end,198,gold,5)
+arrow(start,68,end,68,gold,2)
+mark((start+end)/2,43,"Δλ",gold)
+line(start,223,joint,223,aqua,5)
+line(joint,223,end,223,violet,5)
+line(start,216,start,230,aqua,2)
+line(joint,215,joint,231,ink,1)
+line(end,216,end,230,violet,1)
+line((joint+end)/2,229,end+16,240,violet,1)
+mark((start+joint)/2,253,"ΔV₁",aqua)
+mark(end+34,253,"ΔV₂",violet)
+meter("倍数步长",step,2,"",gold)
+meter("合计增量",step*(water+sugar),0,"mL",blue)

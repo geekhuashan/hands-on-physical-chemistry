@@ -1,0 +1,31 @@
+甲在两层含量不同，为何能平衡？
+减小转移偏向
+蓝点是甲，灰点是乙。上层甲降到五成，下层升到两成。本例下层同一占比对应的活度是上层的二点五倍。两层甲的活度同为零点五时，红箭头消失，青箭头仍表示双向交换。
+===画面===
+const upperCount=12-2*t
+const lowerCount=2+2*t
+const net=1-t
+frame(83,38,474,224,ink,2,1,16)
+box(85,40,470,109,aqua,0.13,13)
+box(85,150,470,110,blue,0.12,13)
+line(84,150,556,150,muted,2)
+for(let i=0;i<20;i++){
+const x=111+37*(i-10*floor(i/10))
+const y=74+39*floor(i/10)
+dot(x,y,6,muted,0.48)
+dot(x,y,6,blue,clip(upperCount-i))
+dot(x,y+112,6,muted,0.48)
+dot(x,y+112,6,blue,clip(lowerCount-i))
+}
+arrow(481,126,481,174,aqua,2)
+arrow(509,174,509,126,aqua,2)
+dot(481,127+44*(4*t-floor(4*t)),4,blue)
+dot(509,173-44*(4*t-floor(4*t)),4,blue)
+if(t<1){
+arrow(537,150-max(9,36*net),537,150+max(9,36*net),red,3,net)
+}
+mark(51,89,"l₁",ink)
+mark(51,210,"l₂",ink)
+mark(590,91,"A",blue)
+meter("上层甲活度",upperCount/20,2,"无量纲",aqua)
+meter("下层甲活度",2.5*lowerCount/20,2,"无量纲",blue)

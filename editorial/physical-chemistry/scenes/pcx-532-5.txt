@@ -1,0 +1,29 @@
+两边都加速，五分钟能多走多少？
+同倍加快两向
+每次都从全蓝起步，隔板右侧表示五分钟后青绿所占的份额，灰虚线标出平衡位置。加速倍数从1增至10，两箭头随各自的速率常数变粗，常数之比仍为3，青绿份额从约13.6%升至64.8%。
+===画面===
+const q=1+9*t
+const kf=0.03*q
+const kr=0.01*q
+const fraction=0.75*(1-exp(-5*(kf+kr)))
+const edge=552-464*fraction
+box(88,124,edge-88,92,blue,0.18,7)
+box(edge,124,552-edge,92,aqua,0.25,7)
+frame(88,124,464,92,muted,2,1,8)
+for(let i=0;i<23;i++){
+const x=98+20*i
+const color=x<edge?blue:aqua
+dot(x,150,4,color,0.75)
+dot(x,190,4,color,0.75)
+}
+dash(204,113,204,230,muted,2)
+line(edge,124,edge,216,gold,3)
+line(edge-7,216,edge+7,216,gold,3)
+arrow(160,63,477,63,blue,2+0.9*q)
+arrow(477,90,160,90,aqua,1.5+0.3*q)
+mark(117,62,"kf′",blue)
+mark(522,91,"kr′",aqua)
+mark(204,251,"bₑ",muted)
+mark((edge+552)/2,251,"b",aqua)
+meter("正向速率常数",kf,3,"min⁻¹",blue)
+meter("逆向速率常数",kr,3,"min⁻¹",aqua)

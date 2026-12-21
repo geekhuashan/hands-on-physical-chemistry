@@ -1,0 +1,82 @@
+门把手的枝晶哪一圈更浓？
+分凝 k=0.50
+分凝 k=1
+截面长厚|沿把手的引线看圆窗，蓝色枝条从中心向外长厚，每次只把新生薄层带走的溶质从余液账上扣掉。|\mathrm d[(1-f_S)c_L]=-kc_L\,\mathrm df_S
+余液记账|枝缝里的液体随凝固减少，右图的点同步右移，余液浓度每一步的相对增量由下式给出。|\frac{\mathrm dc_L}{c_L}=(1-k)\frac{\mathrm df_S}{1-f_S}
+逐层读数|从初始浓度累加余液的相对变化，再乘分凝系数，沿右图的轨迹就能读出当时新长一层的含量。|c_S=kc_0(1-f_S)^{k-1}
+截面示意假设余液始终混匀、固体无回扩散，初始含量为质量百分数一点零零，主算例凝固四分之三时新层恰好回到这个含量。
+把手截面
+新层成分
+推进凝固
+===画面===
+const partition=k===0?0.5:1, progress=ease(t,0,0.92), solid=0.75*progress, liquid=pow(1-solid,partition-1), fresh=partition*liquid;
+const centerX=156, centerY=182, scale=sqrt(solid), tip=77*scale;
+box(30,29,47,77,muted,0.35,17);
+frame(30,29,47,77,muted,1.5,17);
+ring(53,41,3,ink,1,0.65);
+ring(53,94,3,ink,1,0.65);
+box(45,50,39,29,muted,1,10);
+box(63,45,197,34,muted,1,16);
+box(66,46,191,22,ink,0.23,11);
+line(77,52,243,52,ink,2,0.65);
+line(82,73,243,73,faint,2,0.8);
+oval(185,62,12,9,blue,0.35);
+ring(185,62,9,gold,1.4,0.9);
+dash(185,72,172,91,gold,1,0.75);
+dot(centerX,centerY,89,violet,0.20);
+ring(centerX,centerY,89,muted,2,0.85);
+for(let row=0;row<9;row++){
+for(let col=0;col<9;col++){
+const dx=(col-4)*18+(row%2)*5, dy=(row-4)*18;
+if(dx*dx+dy*dy<76*76){
+dot(centerX+dx,centerY+dy,1.7,violet,0.23+0.21*liquid);
+}
+}
+}
+ring(centerX,centerY,4,muted,1,0.75);
+if(solid>0){
+for(let layer=0;layer<20;layer++){
+const fraction=pow((20-layer)/20,2), layerSolid=solid*fraction, radius=tip*sqrt(fraction), weight=radius*0.25;
+const composition=partition*pow(1-layerSolid,partition-1), tint=clip((composition-0.5)*2);
+for(let spoke=0;spoke<6;spoke++){
+const angle=spoke*pi/3-pi/2, ux=cos(angle), uy=sin(angle);
+const bx=centerX+0.55*radius*ux, by=centerY+0.55*radius*uy;
+const ex=centerX+radius*ux, ey=centerY+radius*uy;
+const ax=radius*cos(angle+0.45)*0.38, ay=radius*sin(angle+0.45)*0.38;
+const cx=radius*cos(angle-0.45)*0.38, cy=radius*sin(angle-0.45)*0.38;
+line(centerX,centerY,ex,ey,blue,weight);
+line(bx,by,bx+ax,by+ay,blue,weight*0.56);
+line(bx,by,bx+cx,by+cy,blue,weight*0.56);
+line(centerX,centerY,ex,ey,aqua,weight,tint*0.82);
+line(bx,by,bx+ax,by+ay,aqua,weight*0.56,tint*0.82);
+line(bx,by,bx+cx,by+cy,aqua,weight*0.56,tint*0.82);
+}
+}
+}
+dot(centerX,centerY-tip,3.1,gold);
+const x0=387, y0=248, span=205, gain=157, ceiling=1.2;
+const currentX=x0+span*progress, currentY=y0-gain*fresh/ceiling;
+for(let grid=1;grid<5;grid++){
+const gridY=y0-gain*grid/4, gridX=x0+span*grid/4;
+line(x0,gridY,x0+span,gridY,faint,1,0.48);
+line(gridX,y0-gain,gridX,y0,faint,1,0.48);
+}
+arrow(x0,y0,609,y0,muted,1.7);
+arrow(x0,y0,x0,61,muted,1.7);
+mark(607,269,"fₛ",ink);
+mark(369,52,"cₛ",ink);
+for(let step=0;step<64;step++){
+const a=step/64, b=(step+1)/64, end=clip(min(progress,b));
+const ya=y0-gain*partition*pow(1-0.75*a,partition-1)/ceiling, yb=y0-gain*partition*pow(1-0.75*b,partition-1)/ceiling;
+line(x0+span*a,ya,x0+span*b,yb,blue,2,0.36);
+if(end>a){
+const ye=y0-gain*partition*pow(1-0.75*end,partition-1)/ceiling;
+line(x0+span*a,ya,x0+span*end,ye,aqua,3);
+}
+}
+dash(currentX,y0,currentX,currentY,gold,1,0.64);
+dash(x0,currentY,currentX,currentY,gold,1,0.64);
+ring(x0,y0-gain*partition/ceiling,5,blue,2);
+dot(currentX,currentY,4,gold);
+meter("余液含量",liquid,2,"wt%",violet);
+meter("新层含量",fresh,2,"wt%",gold);

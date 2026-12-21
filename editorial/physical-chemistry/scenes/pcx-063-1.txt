@@ -1,0 +1,33 @@
+活塞挪一点，体积怎么变？
+缩短活塞行程
+金色薄片表示活塞右移新增的体积dV，等于气缸截面积乘位移dx。气体等温膨胀时，行程越短，沿程压强变化越小，用中点压强乘体积增量来估算气体做功就越准确。
+===画面===
+const dv=lerp(0.00005,0.00001,t);
+const v0=0.0001;
+const nrT=0.001*8.314*313.15;
+const p=nrT/(v0+dv/2);
+const dx=250*dv/v0;
+const xp=330+dx;
+box(80,85,250,130,blue,0.12);
+box(330,85,dx,130,gold,0.35);
+line(80,85,500,85,ink,3);
+line(80,215,500,215,ink,3);
+line(80,85,80,215,ink,3);
+dash(330,73,330,229,muted,2);
+box(xp-4,86,8,128,muted);
+line(xp+4,150,565,150,ink,6);
+frame(548,133,25,34,ink,2);
+arrow(xp-65,150,xp-13,150,blue,3);
+line(330,245,xp,245,gold,2);
+line(330,239,330,251,gold,2);
+line(xp,239,xp,251,gold,2);
+mark(330+dx/2,269,"dx",ink);
+mark(330+dx/2,53,"dV",ink);
+mark(303,119,"p",blue);
+for(let i=0;i<18;i++){
+const x=105+(i%6)*35;
+const y=109+floor(i/6)*39;
+line(x,y,x+9,y-4,blue,2,0.55);
+}
+meter("体积增量",dv,6,"m³",gold);
+meter("近似功",p*dv,3,"J",blue);

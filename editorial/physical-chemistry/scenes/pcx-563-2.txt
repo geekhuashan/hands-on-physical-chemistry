@@ -1,0 +1,33 @@
+小比例怎么加成对数？
+缩小浓度步幅
+蓝曲线表示浓度比的自然对数。沿金色横段向左走，浓度和对数值都降低。红线标出切线估计与曲线实际值的差。浓度步幅越小，两种降幅越接近，沿途的微小变化相加就得到总对数变化。
+===画面===
+const h=30-28*t;
+const cx=353;
+const cy=65-125*log(0.6);
+const ex=cx-4.8*h;
+const ey=65-125*log((60-h)/100);
+const ty=cy+125*h/60;
+arrow(85,65,582,65,muted,2);
+arrow(85,274,85,51,muted,2);
+mark(594,65,"c",muted);
+mark(85,27,"ln",muted);
+dash(85,cy,402,cy,faint,1);
+dash(cx,65,cx,cy,faint,1);
+dash(ex,65,ex,ey,faint,1);
+dash(ex,ey,402,ey,faint,1);
+for(let i=0;i<80;i++){
+const a=20+i;
+const b=a+1;
+line(65+4.8*a,65-125*log(a/100),65+4.8*b,65-125*log(b/100),blue,3);
+}
+line(cx,cy,ex,ty,gold,3);
+line(ex,ty,ex,ey,red,5);
+line(cx,65,ex,65,gold,3);
+line(402,cy,402,ey,blue,2);
+dot(cx,cy,4,blue);
+dot(ex,ey,4,blue);
+mark((cx+ex)/2,40,"dc",gold);
+mark(545,40,"c₀",muted);
+meter("曲线降幅",log(60/(60-h)),3,"",blue);
+meter("切线降幅",h/60,3,"",gold);

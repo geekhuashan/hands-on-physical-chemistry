@@ -1,0 +1,34 @@
+台阶加高，占比怎么还变小？
+增大原方阵
+示意里，蓝方阵有n²格。升一级时，右边和下边各添n个金格，角上再补一个红格，正好是2n+1。把n从4增到8，新增格从9变成17，蓝格却从16变成64，所以新增占比从9/16降到17/64。
+===画面===
+const n=4+floor(4*t+0.000000001)
+const cell=23
+const side=n*cell
+const total=side+cell
+const x=320-total/2
+const y=145-total/2
+for(let i=0;i<9;i++){
+for(let j=0;j<9;j++){
+if(i<=n){
+if(j<=n){
+const color=i<n?j<n?blue:gold:j<n?gold:red
+box(x+i*cell+1,y+j*cell+1,cell-2,cell-2,color,0.65,2)
+}
+}
+}
+}
+frame(x,y,side,side,blue,2)
+line(x,y+total+11,x+side,y+total+11,gold,2)
+line(x,y+total+7,x,y+total+15,gold,2)
+line(x+side,y+total+7,x+side,y+total+15,gold,2)
+mark(x+side/2,y+total+30,"n",ink)
+line(x+total+11,y,x+total+11,y+side,gold,2)
+line(x+total+7,y,x+total+15,y,gold,2)
+line(x+total+7,y+side,x+total+15,y+side,gold,2)
+mark(x+total+34,y+side/2,"n",ink)
+line(x+total+4,y+side+cell/2,x+total+20,y+side+cell/2,red,2)
+mark(x+total+36,y+side+cell/2,"1",red)
+mark(x-30,y+side/2,"n²",blue)
+meter("级差占比",100*(2*n+1)/(n*n),1,"%",blue)
+meter("近似占比",200/n,1,"%",gold)

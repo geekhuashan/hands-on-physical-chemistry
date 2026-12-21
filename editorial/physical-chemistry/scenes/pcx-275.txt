@@ -1,0 +1,79 @@
+同样的起料能多算多少酯？
+理想液体 Γ=1
+修正模型 Γ=4
+瓶中配料|拖动滑条，瓶中酸和醇的筹码成对换成酯和水，总物质的量始终是两摩尔。|\ x_i=\frac{n_i}{2\,\mathrm{mol}}
+对准平衡|把四种活度系数合成一个修正因子，金点沿组成商曲线上爬，碰到横线才到平衡。|Q_x=\left(\frac{f}{1-f}\right)^2,\quad Q_{x,\mathrm{eq}}=\frac{K}{\Gamma}
+读出酯量|到交点后沿金色竖虚线向下看，开平方解出反应比例，左侧表就读出生成的酯量。|f=\frac{\sqrt{K/\Gamma}}{1+\sqrt{K/\Gamma}}
+两瓶示意同温单相，酸和醇各从一摩尔起步，假设平衡常数为四，修正模型到平衡时读得约零点五摩尔酯。
+透明配方瓶
+组成商曲线
+推进酯化反应
+===画面===
+const u=ease(t,0,0.94),g=k===0?1:4,target=4/g,root=sqrt(target),end=root/(1+root),f=end*u,q=pow(f/(1-f),2);
+const x0=382,y0=242,sx=315,sy=43,px=x0+sx*f,py=y0-sy*q,ty=y0-sy*target,alt=y0-sy*(k===0?1:4);
+const reveal=ease(t,0.27,0.55),finish=ease(t,0.8,0.94);
+line(320,32,320,267,faint,1,0.55);
+box(115,24,80,26,muted,0.42,6);
+frame(115,24,80,26,muted,2,0.95,6);
+for(let i=0;i<9;i++){
+line(122+8*i,29,122+8*i,43,ink,1,0.34);
+}
+box(123,49,64,37,blue,0.10,6);
+box(52,75,206,190,blue,0.10,25);
+box(57,111,196,147,aqua,0.11,19);
+oval(155,114,96,8,aqua,0.14);
+line(64,114,246,114,aqua,2,0.69);
+line(123,50,123,75,muted,2);
+line(187,50,187,75,muted,2);
+line(123,75,77,75,muted,2);
+line(187,75,233,75,muted,2);
+arc(77,100,25,pi,1.5*pi,muted,2);
+arc(233,100,25,1.5*pi,2*pi,muted,2);
+line(52,100,52,240,muted,2);
+line(258,100,258,240,muted,2);
+arc(77,240,25,0.5*pi,pi,muted,2);
+arc(233,240,25,0,0.5*pi,muted,2);
+line(77,265,233,265,muted,2);
+line(61,128,61,232,ink,2,0.24);
+line(83,257,226,257,ink,1,0.23);
+for(let i=0;i<5;i++){
+line(237-(i-2*floor(i/2))*5,133+22*i,248,133+22*i,ink,1,0.42);
+}
+for(let i=0;i<12;i++){
+const col=i-3*floor(i/3),row=floor(i/3),rank=5*i-12*floor(5*i/12),p=clip(12*f-rank);
+const bx=84+52*col,by=139+31*row,dx=3*sin(2*pi*u+i*1.7),dy=2*cos(2*pi*u+i*2);
+const ax=bx+dx+4*sin(pi*p),lx=bx+20+dx-4*sin(pi*p),ay=by+dy,ly=by-dy;
+line(ax,ay,lx,ly,gold,2,0.85*sin(pi*p));
+dot(ax,ay,7,blue,0.91*(1-p));
+dot(lx,ly,7,violet,0.91*(1-p));
+dot(ax,ay,7,gold,0.95*p);
+dot(lx,ly,7,aqua,0.95*p);
+dot(ax-2,ay-2,1.6,ink,0.54);
+ring(lx,ly,3,ink,1,0.50);
+}
+for(let i=1;i<5;i++){
+line(x0,y0-sy*i,603,y0-sy*i,faint,1,0.40);
+line(x0+45*i,60,x0+45*i,y0,faint,1,0.34);
+}
+arrow(x0,y0,609,y0,muted,2);
+arrow(x0,y0,x0,49,muted,2);
+mark(359,60,"Qₓ",ink);
+mark(606,263,"f",ink);
+dash(x0,alt,603,alt,muted,1,0.35*reveal);
+line(x0,ty,603,ty,aqua,2,0.28+0.60*reveal);
+ring(x0+sx*end,ty,8,aqua,1.5,0.20+0.65*reveal);
+for(let i=0;i<60;i++){
+const a=0.699*i/60,b=0.699*(i+1)/60,c=min(f,b);
+const qa=pow(a/(1-a),2),qb=pow(b/(1-b),2);
+line(x0+sx*a,y0-sy*qa,x0+sx*b,y0-sy*qb,blue,2,0.45);
+if(c>a){
+line(x0+sx*a,y0-sy*qa,x0+sx*c,y0-sy*pow(c/(1-c),2),blue,3,0.97);
+}
+}
+dash(px,py,px,y0,gold,1.5,0.36+0.60*finish);
+dash(x0,py,px,py,gold,1.5,0.38*(1-finish));
+dot(px,y0,3,gold,0.45+0.50*finish);
+ring(x0,y0,4,ink,1,0.68);
+dot(px,py,5,gold);
+meter("生成酯",f,3,"mol",gold);
+meter("组成商",q,3,"",blue);

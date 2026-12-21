@@ -1,0 +1,36 @@
+两根斜线怎么读出偏摩尔体积？
+缩窄压力段
+示意中添入0.1摩尔组分i。蓝、青两根斜线跨同一段Δp，各用升高量除以Δp。压差缩小时，两条线更贴近切线，斜率仍相差0.5立方厘米。再除以添入量得5，添量也趋零时就读到V̄ᵢ。
+===画面===
+const h=4-3.5*t
+const x=112+92*h
+const g=2*h-0.05*h*h
+const added=2.5*h-0.05*h*h
+const y=224-8*g
+const ya=168-8*added
+line(91,244,588,244,muted,1.5)
+arrow(91,244,91,29,muted,1.5)
+arrow(570,244,594,244,muted,1.5)
+dash(112,224,112,247,muted,1)
+dash(x,ya,x,247,muted,1)
+for(let i=0;i<40;i++){
+const a=i*0.125
+const b=a+0.125
+line(112+92*a,224-8*(2*a-0.05*a*a),112+92*b,224-8*(2*b-0.05*b*b),blue,2)
+line(112+92*a,168-8*(2.5*a-0.05*a*a),112+92*b,168-8*(2.5*b-0.05*b*b),aqua,2)
+}
+line(112,224,x,224,blue,2,0.55)
+line(x,224,x,y,blue,3)
+line(112,168,x,168,aqua,2,0.55)
+line(x,168,x,ya,aqua,3)
+line(112,224,x,y,blue,3.5)
+line(112,168,x,ya,aqua,3.5)
+dot(112,224,4,blue)
+dot(112,168,4,aqua)
+dot(x,y,5,gold)
+dot(x,ya,5,gold)
+mark(60,44,"G",ink)
+mark(602,265,"p",ink)
+mark((112+x)/2,269,"Δp",ink)
+meter("压力段",h,1,"MPa",blue)
+meter("斜率差",0.5,1,"cm³",aqua)

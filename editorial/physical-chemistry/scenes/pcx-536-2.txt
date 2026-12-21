@@ -1,0 +1,38 @@
+为什么窄了就能丢掉角料？
+缩短时间片
+青色底块的宽和高代表起点的体积与浓度。蓝色顶带添面积，金色右带减面积，放大的红角还要从顶带扣除。时间片缩到十分之一，红角面积除以片长也约缩到十分之一。
+===画面===
+const step = lerp(1,0.10,t)
+const volume = 0.100-0.002*step
+const concentration = (0.100-0.001*step)/volume
+const x = 107
+const y = 112
+const width = 400
+const height = 114
+const stripWidth = width*(0.100-volume)/0.100
+const stripHeight = height*(concentration-1.00)
+const right = x+width
+const zoomX = 551-10*stripWidth
+const zoomY = 85-10*stripHeight
+box(x,y,width,height,aqua,0.25)
+box(right-stripWidth,y,stripWidth,height,gold,0.80)
+box(x,y-stripHeight,width,stripHeight,blue)
+box(right-stripWidth,y-stripHeight,stripWidth,stripHeight,red)
+frame(x,y,width,height,muted,1)
+line(x,y-stripHeight,right-stripWidth,y-stripHeight,blue,2)
+line(right-stripWidth,y-stripHeight,right-stripWidth,y+height,ink,2)
+line(x,240,right,240,muted,1)
+line(x,235,x,245,muted,1)
+line(right,235,right,245,muted,1)
+mark(307,261,"V",ink)
+line(83,y,83,y+height,muted,1)
+line(78,y,88,y,muted,1)
+line(78,y+height,88,y+height,muted,1)
+mark(59,171,"c",ink)
+dash(right,y-stripHeight/2,551,85,muted,1)
+box(zoomX,zoomY,10*stripWidth,10*stripHeight,red,0.80)
+line(zoomX,85,zoomX,91,red,1)
+line(551,85,551,91,red,1)
+mark(581,65,"×10",red)
+meter("时间片长",step,2,"min",gold)
+meter("角料除片长",(0.100-volume)*(concentration-1.00)/step,6,"mmol/min",red)

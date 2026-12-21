@@ -1,0 +1,70 @@
+键旁的云变亮，电子密度也变了吗？
+正转45度
+反转45度
+锁定键旁|弯折的水分子保持原位，琥珀十字锁定取样点，蓝云显示第一张轨道平方后乘二的贡献。|\rho_i=2|\psi_i|^2
+转动权重|沿滑条转动混合角，蓝云随振幅的加权和重新分布，右侧蓝紫两点显示两张图各自的贡献。|\psi_1=\phi_1\cos\theta+\phi_2\sin\theta
+核对总和|向右拖到终点，两条曲线的高低随转向互换，顶端青线始终标出两项相加的结果。|\rho_1+\rho_2=2(3^2+4^2)=50
+云图是示意，假设只混合两个双占据轨道，正转四十五度时两项密度为每立方纳米四十九和一电子，其余三项照旧。
+水分子切片
+密度贡献
+转动混合角
+===画面===
+const u=ease(t,0,0.94), direction=k===0?1:-1, limit=direction*pi/4, angle=limit*u;
+const a=3*cos(angle)+4*sin(angle), b=4*cos(angle)-3*sin(angle), d1=2*a*a, d2=2*b*b;
+const ox=157, oy=132, px=165, py=148, sx=56*sqrt(2), sy=56;
+const scale=7/sqrt(2)*exp((pow((px-ox)/sx,2)+pow((py-oy)/sy,2))/2);
+const left=381, right=603, top=54, base=244, height=174, unit=height/50;
+const currentX=lerp(left,right,u), y1=base-unit*d1, y2=base-unit*d2;
+line(320,29,320,271,faint,1,0.65);
+for(let i=0;i<19;i++){
+for(let j=0;j<15;j++){
+const x=49+12*i, y=48+12*j, dx=(x-ox)/sx, dy=(y-oy)/sy;
+const envelope=scale*exp(-(dx*dx+dy*dy)/2), odd=sqrt(2)*dx;
+const initial=envelope*(1-odd)/sqrt(2), mixed=envelope*((cos(angle)+sin(angle))+(sin(angle)-cos(angle))*odd)/sqrt(2);
+oval(x,y,9,9,blue,0.68*clip(mixed*mixed/26));
+if(abs(dx*dx+dy*dy-1)<0.16){
+dot(x,y,1.1,muted,0.23+0.22*clip(initial*initial/26));
+}
+}
+}
+line(89,185,157,132,muted,8,0.42);
+line(157,132,225,185,muted,8,0.42);
+line(89,185,157,132,ink,1,0.55);
+line(157,132,225,185,ink,1,0.55);
+dot(89,185,13,muted);
+dot(225,185,13,muted);
+dot(89,185,10,ink);
+dot(225,185,10,ink);
+dot(157,132,18,red);
+ring(157,132,18,ink,1,0.62);
+dot(152,127,4,ink,0.38);
+ring(px,py,8,gold,1.4);
+line(px-12,py,px+12,py,gold,1.2);
+line(px,py-12,px,py+12,gold,1.2);
+for(let i=0;i<4;i++){
+const gy=base-i*height/4;
+line(left,gy,right,gy,faint,1,0.72);
+}
+arrow(left,base,left,top,muted,1.5);
+arrow(left,base,613,base,muted,1.5);
+line(left,base-height,right,base-height,aqua,2,0.8);
+mark(360,53,"ρ",muted);
+mark(611,263,"θ",muted);
+for(let i=0;i<48;i++){
+const f0=i/48, f1=(i+1)/48, h0=limit*f0, h1=limit*f1;
+const x0=lerp(left,right,f0), x1=lerp(left,right,f1);
+const p0=2*pow(3*cos(h0)+4*sin(h0),2), p1=2*pow(3*cos(h1)+4*sin(h1),2);
+const intensity=f1<=u?1:0.30;
+line(x0,base-unit*p0,x1,base-unit*p1,blue,2.6,intensity);
+line(x0,base-unit*(50-p0),x1,base-unit*(50-p1),violet,2.6,intensity);
+}
+dash(currentX,base,currentX,base-height,gold,1,0.56);
+ring(left,base-18*unit,4,blue,1.5);
+ring(left,base-32*unit,4,violet,1.5);
+dot(currentX,base-height,4,aqua);
+dot(currentX,y1,5,blue);
+ring(currentX,y1,6,gold,1.4);
+dot(currentX,y2,3,violet);
+ring(currentX,y2,3.5,ink,1);
+meter("第一项",d1,2,"e/nm³",blue);
+meter("第二项",d2,2,"e/nm³",violet);

@@ -1,0 +1,36 @@
+白片刚化完就到了交点吗？
+升温追上门槛
+蓝线是饱和浓度 S，紫线是每升3.00毫摩尔的投料。金点先碰紫线，白片这时刚好化完。再往右，蓝线才追上每升4.00毫摩尔的青绿门槛。两线等高的位置就是 Tₖ。
+===画面===
+const A=60000/(2*8.314)
+const TK=1/(1/293-log(2)/A)
+const TD=1/(1/293-log(1.5)/A)
+const T=283+(TK-283)*t
+const S=2*exp(A*(1/293-1/T))
+const x=83+477*t
+const y=246-43*S
+const xd=83+477*(TD-283)/(TK-283)
+arrow(83,246,587,246,muted,2)
+arrow(83,246,83,32,muted,2)
+dash(xd,117,xd,246,muted,1,0.65)
+dash(560,74,560,246,muted,1,0.65)
+line(83,117,565,117,violet,2)
+line(83,74,565,74,aqua,3)
+for(let i=0;i<60;i++){
+const a=283+(TK-283)*i/60
+const b=283+(TK-283)*(i+1)/60
+line(83+477*i/60,246-86*exp(A*(1/293-1/a)),83+477*(i+1)/60,246-86*exp(A*(1/293-1/b)),blue,4)
+}
+if(S<3){
+line(x,y,x,117,violet,4,0.7)
+}
+ring(xd,117,5,violet,2)
+ring(560,74,7,aqua,2)
+dot(x,y,5,gold)
+mark(599,247,"T",ink)
+mark(560,270,"Tₖ",ink)
+mark(83,270,"283",ink)
+mark(55,74,"CMC",aqua)
+mark(55,117,"cₜ",violet)
+meter("温度",T,1,"K",gold)
+meter("饱和浓度",S,2,"mmol/L",blue)

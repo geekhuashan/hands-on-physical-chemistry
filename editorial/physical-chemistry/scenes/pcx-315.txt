@@ -1,0 +1,73 @@
+抽掉隔板，熵会多出多少？
+每侧十颗同种
+每侧十颗异种
+抽开隔板|隔板升出槽口，圆点开始越过中央虚线，每个编号可选的格子翻倍，二十份选择相乘。|\frac{W_f}{W_i}=2^{20}
+重数状态|看圆点的颜色，交换同种粒子的完整状态会重复计数，异种粒子仍须按各自的种类去重。|W_c=W_{\rm lab}/\prod_i N_i!
+读出熵差|沿右图读到终点，同种只查左右是否各十颗，异种还查两侧是否各自保持原来的成分。|\Delta S_c/k_{\rm B}=-\ln P
+假设两罐等温等容，各有十颗理想气体粒子，越界概率的渐变是示意，同种终点的负对数约为一点七四。
+双罐与隔板
+初态约束概率
+向上抽隔板
+===画面===
+const lift=ease(t,0,0.28), u=ease(t,0.23,0.92), q=0.5*u, gateY=132-112*lift, other=k===0?aqua:violet;
+box(24,20,268,260,blue,0.045,18);
+box(348,20,272,260,blue,0.055,18);
+box(39,132,238,112,blue,0.12,12);
+frame(39,132,238,112,muted,3,0.9,12);
+line(49,137,146,137,ink,1,0.36);
+line(171,137,267,137,ink,1,0.36);
+line(50,239,266,239,blue,2,0.45);
+for(let i=0;i<8;i++){
+const tickY=145+i*12;
+line(42,tickY,49,tickY,muted,1,0.48);
+line(267,tickY,274,tickY,muted,1,0.48);
+}
+dash(158,136,158,239,muted,1,0.6);
+line(149,125,149,94,muted,2,0.65);
+line(167,125,167,94,muted,2,0.65);
+if(lift<0.96){
+arrow(183,114,183,82,gold,2,0.78);
+}
+for(let i=0;i<20;i++){
+const slot=i%10, side=i<10?-1:1, row=floor(slot/2), moving=slot%2===0, start=0.06+row*0.12+(side===1?0.07:0), cross=moving?ease(u,start,start+0.34):0;
+const reach=moving?31+row*5:76+4*sin(row*1.7), px=158+side*reach*(1-2*cross)+5*sin(15*t+1.8*i), py=150+row*18+(side===1?6:0)+3*sin(19*t+i);
+const dye=side===-1?aqua:other;
+if(cross>0 && cross<1){
+line(px+side*12,py,px+side*4,py,dye,2,0.34);
+}
+dot(px,py,6,dye,0.14);
+dot(px,py,3.7,dye,0.96);
+dot(px-1,py-1,1.1,ink,0.65);
+}
+box(152,gateY,12,112,muted,1,3);
+line(155,gateY+7,155,gateY+106,ink,2,0.72);
+box(143,gateY,30,8,gold,1,3);
+line(48,252,268,252,muted,2,0.32);
+box(49,253,25,5,muted,0.55,2);
+box(242,253,25,5,muted,0.55,2);
+for(let i=0;i<5;i++){
+const gx=380+i*52, gy=236-i*45;
+line(gx,55,gx,236,faint,1,0.33);
+line(380,gy,588,gy,faint,1,0.33);
+}
+arrow(380,236,608,236,muted,2,0.9);
+arrow(380,236,380,38,muted,2,0.9);
+mark(363,45,"P",ink);
+mark(607,255,"q",ink);
+for(let i=0;i<80;i++){
+const a=i/160, b=(i+1)/160;
+const m=pow(a,2), n=pow(1-a,2), h=pow(b,2), j=pow(1-b,2);
+const pa=k===0?pow(n,10)+100*m*pow(n,9)+2025*pow(m,2)*pow(n,8)+14400*pow(m,3)*pow(n,7)+44100*pow(m,4)*pow(n,6)+63504*pow(m*n,5)+44100*pow(m,6)*pow(n,4)+14400*pow(m,7)*pow(n,3)+2025*pow(m,8)*pow(n,2)+100*pow(m,9)*n+pow(m,10):pow(n,10);
+const pb=k===0?pow(j,10)+100*h*pow(j,9)+2025*pow(h,2)*pow(j,8)+14400*pow(h,3)*pow(j,7)+44100*pow(h,4)*pow(j,6)+63504*pow(h*j,5)+44100*pow(h,6)*pow(j,4)+14400*pow(h,7)*pow(j,3)+2025*pow(h,8)*pow(j,2)+100*pow(h,9)*j+pow(h,10):pow(j,10);
+line(380+416*a,236-180*pa,380+416*b,236-180*pb,k===0?aqua:violet,2.6,b<=q?1:0.27);
+}
+const xq=380+416*q, c=pow(q,2), d=pow(1-q,2);
+const p=k===0?pow(d,10)+100*c*pow(d,9)+2025*pow(c,2)*pow(d,8)+14400*pow(c,3)*pow(d,7)+44100*pow(c,4)*pow(d,6)+63504*pow(c*d,5)+44100*pow(c,6)*pow(d,4)+14400*pow(c,7)*pow(d,3)+2025*pow(c,8)*pow(d,2)+100*pow(c,9)*d+pow(c,10):pow(d,10);
+const yp=236-180*p;
+dash(xq,yp,xq,236,gold,1,0.68);
+dash(380,yp,xq,yp,gold,1,0.68);
+ring(380,56,5,ink,1.5,0.75);
+dot(xq,yp,8,gold,0.2);
+dot(xq,yp,4.5,gold);
+meter("越界概率",100*q,1,"%",blue);
+meter("负对数",-log(p),2,"",blue);

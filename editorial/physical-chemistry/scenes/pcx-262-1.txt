@@ -1,0 +1,30 @@
+峰顶的碳为什么变少？
+缩窄钢片
+紫线夹住峰顶处的一片钢。左端蓝切线向右上升，右端向右下降。右端斜率减去左端斜率，再除以片宽，结果为负。钢片越薄，这个比值越接近峰顶的二阶导数，乘上正的扩散系数就是峰顶浓度的变化率。
+===画面===
+const h = lerp(1.8,0.2,t)
+const w = 70*h
+const y = 64+15*(0.8*h*h-0.025*h*h*h*h)
+const m = 15*(1.6*h-0.1*h*h*h)/70
+box(330-w,64,2*w,166,violet,0.11)
+arrow(82,230,601,230,muted,2)
+arrow(330,230,330,37,muted,2)
+dash(330-w,y,330-w,230,violet,2)
+dash(330+w,y,330+w,230,violet,2)
+for(let i=0;i<48;i++){
+const a = -3.4+6.8*i/48
+const b = a+6.8/48
+line(330+70*a,64+15*(0.8*a*a-0.025*a*a*a*a),330+70*b,64+15*(0.8*b*b-0.025*b*b*b*b),ink,3)
+}
+line(330-w-46,y+46*m,330-w+7,y-7*m,blue,3)
+line(330+w-7,y-7*m,330+w+46,y+46*m,blue,3)
+dot(330-w,y,4,gold)
+dot(330+w,y,4,gold)
+line(330-w,210,330+w,210,violet,2)
+line(330-w,204,330-w,216,violet,2)
+line(330+w,204,330+w,216,violet,2)
+mark(330,257,"Δx",violet)
+mark(599,257,"x",muted)
+mark(304,40,"c",muted)
+meter("片宽",2*h,2,"µm",violet)
+meter("斜率差除片宽",-1.6+0.2*h*h,2,"mol/(m³·µm²)",blue)

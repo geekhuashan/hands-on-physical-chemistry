@@ -1,0 +1,79 @@
+同样三十瓦时，壳加厚会少摊多少？
+附加100克
+附加150克
+插口取电|蓝色电芯剖面里保留同一份活性材料，理论四十瓦时乘以取出比例，插口实际交出三十瓦时。|W_{\mathrm{out}}=u\,w_a m_a
+秤盘加重|灰蓝封装和青绿电路逐步计入秤盘，右边金点向右滑，表示活性材料占总质量的比例变小。|m_{\mathrm{tot}}=m_a+m_{\mathrm{add}}
+看清降幅|沿金点的横向虚线看纵轴，拿同样的三十瓦时除以当前总质量，点越低表示每千克分到的电能越少。|w_{\mathrm{cell}}=\frac{30}{m_{\mathrm{tot}}}
+示意假设放电条件与插口输出相同，逐步计入附加质量，秤读到二百克时，三十瓦时摊成每千克一百五十瓦时。
+充电宝与秤
+质量与比能量
+逐步加上部件
+===画面===
+const p=ease(t,0,0.92), added=k==0?100:150, mass=100+added*p, energy=0.75*400*0.100, specific=energy/(mass/1000);
+const shell=(k==0?6:13)*p, lidY=lerp(63,109,p), parts=ease(p,0,0.55), cover=ease(p,0,0.48);
+const plotLeft=366, plotBottom=252, x=plotLeft+(mass-100)*1.52, y=plotBottom-(specific-100)*0.98;
+box(20,18,274,264,faint,0.10,14);
+box(348,18,272,264,faint,0.10,14);
+line(321,31,321,270,faint,1,0.48);
+box(40,203,234,12,muted,0.95,4);
+box(50,215,214,49,muted,0.26,11);
+frame(50,215,214,49,muted,2,0.85,11);
+box(64,264,30,7,muted,0.65,2);
+box(220,264,30,7,muted,0.65,2);
+box(119,226,76,24,faint,0.36,5);
+frame(119,226,76,24,muted,1,0.8,5);
+for(let j=0;j<12;j++){
+const active=j<1+floor(11*p);
+box(126+5.2*j,233,3,10,active?gold:muted,active?0.9:0.23,1);
+}
+box(49,119,211,84,muted,0.13*cover,10);
+frame(49,119,211,84,muted,2,0.8*cover,10);
+box(69,141,141,48,blue,0.23,6);
+frame(69,141,141,48,blue,2,0.95,6);
+for(let i=0;i<5;i++){
+box(78,147+7.5*i,123,4,i%2==0?blue:aqua,0.85,1);
+}
+frame(64,136,151,58,muted,2,parts*0.88,8);
+box(70,149,4,32,ink,0.62);
+box(205,149,4,32,ink,0.62);
+line(210,164,225,164,gold,2,parts);
+box(223,144,26,44,aqua,0.28*parts,3);
+frame(223,144,26,44,aqua,2,parts,3);
+box(228,150,10,9,ink,0.67*parts,2);
+line(230,175,244,175,aqua,1,parts);
+line(237,158,237,175,aqua,1,parts);
+box(247,158,16,12,muted,parts,3);
+box(253,161,8,6,ink,0.75*parts,2);
+box(50,120,3+shell,82,muted,0.74*cover,4);
+box(256-shell,121,4+shell,34,muted,0.74*cover,3);
+box(256-shell,173,4+shell,29,muted,0.74*cover,3);
+box(50,200-shell,210,3+shell,muted,0.86*cover,4);
+dash(55,118,255,118,muted,1,0.30*(1-p));
+box(49,lidY,211,5+shell,muted,0.9,5);
+line(58,lidY+2,251,lidY+2,ink,1,0.58);
+if(p<0.94){
+arrow(155,lidY+8+shell,155,119,gold,2,0.8*(1-p));
+}
+for(let g=0;g<4;g++){
+line(plotLeft,56+49*g,601,56+49*g,faint,1,0.42);
+}
+arrow(plotLeft,plotBottom,611,plotBottom,muted,2,0.95);
+arrow(plotLeft,plotBottom,plotLeft,36,muted,2,0.95);
+mark(610,269,"m",ink);
+mark(386,36,"w",ink);
+for(let s=0;s<45;s++){
+const a=100+150*s/45, b=100+150*(s+1)/45, xa=plotLeft+(a-100)*1.52, xb=plotLeft+(b-100)*1.52;
+const ya=plotBottom-(energy*1000/a-100)*0.98, yb=plotBottom-(energy*1000/b-100)*0.98;
+const endX=min(xb,x), endY=lerp(ya,yb,clip((endX-xa)/(xb-xa)));
+line(xa,ya,xb,yb,blue,2,0.37);
+if(x>xa){
+line(xa,ya,endX,endY,aqua,3,0.96);
+}
+}
+dash(plotLeft,y,x,y,gold,1,0.72);
+dash(x,y,x,plotBottom,gold,1,0.72);
+ring(plotLeft,56,5,blue,2,0.9);
+ring(x,y,8,gold,1,0.48);
+dot(x,y,4.5,gold,1);
+meter("秤上质量",mass,1,"g",blue);
+meter("实际比能量",specific,1,"Wh/kg",blue);

@@ -1,0 +1,35 @@
+升一小格压，怎么数出增量？
+缩窄压力格
+蓝线给出300开尔文下理想气体的Vₘ。金片宽是dp，高取右边缘的Vₘ，两者相乘就估出这一格的dμ。把宽从0.40缩到0.05兆帕，金片顶上漏算的红角也跟着缩小。
+===画面===
+const rt=8.314*300
+const p=0.8
+const dp=lerp(0.40,0.05,t)
+const low=p-dp
+const left=105+1000*(low-0.4)
+const right=505
+const base=246
+const top=base-29*rt/(p*1000)
+arrow(82,base,608,base,muted,2)
+arrow(82,base,82,29,muted,2)
+dash(82,top,right,top,muted,1,0.6)
+box(left,top,right-left,base-top,gold,0.32)
+frame(left,top,right-left,base-top,gold,2)
+for(let i=0;i<64;i++){
+const a=0.4+0.49*i/64
+const b=0.4+0.49*(i+1)/64
+const x=105+1000*(a-0.4)
+const next=105+1000*(b-0.4)
+const y=base-29*rt/(a*1000)
+const end=base-29*rt/(b*1000)
+if(a>=low && a<p){
+line(x,y,x,top,red,3,0.45)
+}
+line(x,y,next,end,blue,3)
+}
+dot(right,top,4,gold)
+mark(51,44,"Vₘ",ink)
+mark(608,265,"p",ink)
+mark((left+right)/2,273,"dp",ink)
+meter("压力格宽",dp,2,"MPa",gold)
+meter("金片增量",rt*dp/p,1,"J/mol",gold)

@@ -1,0 +1,69 @@
+油圈再多盖一平方厘米会怎样？
+油水张力25
+油水张力42
+油圈外移|沿虚线看油斑原来的边缘，拖动滑条让油圈向外试探，金色短线标出新盖住的汤面。|A=\pi r^2
+三笔界面|亮蓝上弧接触空气，青绿下弧贴着汤水，两片新界面都要计入，再扣掉被盖住的水气界面。|S=\gamma_{wa}-(\gamma_{oa}+\gamma_{ow})
+能量升降|右图金点随新增面积向右走，用末端读数看自由能升降，下降时油圈起初更容易向外铺。|\Delta G=-S\Delta A
+示意同温下远离碗壁的平坦汤面，假设张力在试推中恒定，油水张力为25毫牛每米时多盖一平方厘米会降1.3微焦耳。
+碗中油斑剖面
+面积与自由能
+试推油圈外扩
+===画面===
+const u=ease(t,0,0.92), waterOil=k===0?25:42, spread=70-32-waterOil, energy=-spread*u/10;
+const cx=157, surface=155, initialArea=k===0?0.52:0.30, radiusScale=76, r0=radiusScale*sqrt(initialArea), r=radiusScale*sqrt(initialArea+u), h=12*radiusScale*radiusScale/(r*r);
+const gx=390, gy=109, gw=205, scale=92, px=gx+gw*u, py=gy-scale*energy, endY=gy+scale*spread/10;
+const rise=k===0?blue:red;
+for(let i=0;i<40;i++){
+const a=pi*i/40, b=pi*(i+1)/40;
+line(cx+125*cos(a),143+111*sin(a),cx+125*cos(b),143+111*sin(b),muted,6,0.83);
+}
+for(let i=0;i<40;i++){
+const a=pi*i/40, b=pi*(i+1)/40;
+line(cx+117*cos(a),146+100*sin(a),cx+117*cos(b),146+100*sin(b),faint,2,0.9);
+}
+for(let i=0;i<32;i++){
+const y=surface+i*2.7, half=116*sqrt(1-pow((y-146)/100,2));
+line(cx-half,y,cx+half,y,blue,3.1,0.19);
+}
+line(28,144,44,144,ink,3,0.78);
+line(270,144,286,144,ink,3,0.78);
+line(42,surface,cx-r,surface,aqua,2,0.78);
+line(cx+r,surface,272,surface,aqua,2,0.78);
+oval(cx,surface,r,h,blue,0.28);
+for(let i=0;i<36;i++){
+const a=pi*i/36, b=pi*(i+1)/36;
+line(cx+r*cos(a),surface-h*sin(a),cx+r*cos(b),surface-h*sin(b),blue,2.4,0.98);
+line(cx+r*cos(a),surface+h*sin(a),cx+r*cos(b),surface+h*sin(b),aqua,2,0.92);
+}
+dash(cx-r0,116,cx-r0,190,muted,1,0.68);
+dash(cx+r0,116,cx+r0,190,muted,1,0.68);
+line(cx-r,surface,cx-r0,surface,gold,3,0.95);
+line(cx+r0,surface,cx+r,surface,gold,3,0.95);
+dot(cx-r,surface,3.5,gold,1);
+dot(cx+r,surface,3.5,gold,1);
+if(u>0.02){
+arrow(cx-r0,111,cx-r,111,gold,2,u);
+arrow(cx+r0,111,cx+r,111,gold,2,u);
+}
+for(let i=0;i<4;i++){
+const x=gx+gw*(i+1)/4;
+line(x,46,x,251,faint,1,0.55);
+}
+for(let i=0;i<6;i++){
+const y=gy+23*(i-2);
+line(gx,y,602,y,faint,1,0.52);
+}
+arrow(gx,251,gx,44,muted,1.5,0.95);
+arrow(gx,gy,606,gy,muted,1.5,0.95);
+mark(370,48,"ΔG",ink);
+mark(604,130,"ΔA",ink);
+line(gx,gy,gx+gw,endY,rise,2,0.32);
+ring(gx+gw,endY,4,rise,1.4,0.65);
+dash(px,gy,px,py,muted,1.4,0.85);
+dash(gx,py,px,py,muted,1.4,0.85);
+line(gx,gy,px,py,rise,3,1);
+dot(gx,gy,3,ink,0.9);
+ring(px,py,8,gold,1.2,0.42);
+dot(px,py,4.5,gold,1);
+meter("新增面积",u,2,"cm²",blue);
+meter("自由能变",energy,2,"μJ",blue);

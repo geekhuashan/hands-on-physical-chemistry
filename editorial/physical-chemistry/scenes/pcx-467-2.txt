@@ -1,0 +1,32 @@
+指数怎么就能用直线算？
+缩小横向偏移
+从原点向右量x，蓝线给出eˣ，金色切线从高度1出发，横走多少就升多少，所以高度是1＋x。把x从0.60缩到0.10，红线标出的高度差从约0.222缩到0.005，直线估得更准了。
+===画面===
+const x = 0.60-0.50*t
+const exact = exp(x)
+const approx = 1+x
+const px = 282+365*x
+const ye = 253-108*exact
+const ya = 253-108*approx
+dash(66,145,556,145,faint,1)
+arrow(66,253,571,253,muted,2)
+arrow(282,261,282,27,muted,2)
+mark(592,251,"x",ink)
+mark(258,36,"y",ink)
+mark(263,148,"1",ink)
+mark(261,271,"0",ink)
+line(70,253-108*(1-212/365),526,253-108*(1+244/365),gold,2)
+for(let i=0;i<64;i++){
+const a = -0.58+1.24*i/64
+const b = -0.58+1.24*(i+1)/64
+line(282+365*a,253-108*exp(a),282+365*b,253-108*exp(b),blue,3)
+}
+dot(282,145,4,ink)
+dash(px,253,px,ya,muted,1)
+line(px,ya,px,ye,red,4)
+if(ya-ye>8){
+dot(px,ya,3,gold)
+dot(px,ye,3,blue)
+}
+meter("横向偏移",x,2,"",muted)
+meter("高度误差",exact-approx,3,"",red)

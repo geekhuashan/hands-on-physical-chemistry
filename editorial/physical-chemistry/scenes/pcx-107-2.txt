@@ -1,0 +1,41 @@
+窄一点，为何就算得更准？
+收窄体积切片
+一摩尔气体从24.8升等温膨胀到49.6升。蓝线表示每单位体积增量对应的熵增。金色首片以左端高度估算熵增，红色面积是多算的部分。首片越窄，多算的面积越小。
+===画面===
+const w=6.2/(1+2*t)
+const scale=430/24.8
+const y0=242
+const h=166
+const edge=110+w*scale
+dash(110,76,545,76,muted,1,0.6)
+dash(110,159,545,159,muted,1,0.6)
+dash(540,76,540,242,muted,1,0.6)
+for(let i=0;i<12;i++){
+const a=i*w
+const b=min(24.8,a+w)
+if(a<24.8){
+const hi=h*24.8/(24.8+a)
+box(110+a*scale,y0-hi,(b-a)*scale,hi,i==0?gold:aqua,0.2)
+frame(110+a*scale,y0-hi,(b-a)*scale,hi,i==0?gold:aqua,1,0.8)
+}
+}
+for(let i=0;i<48;i++){
+const a=24.8*i/48
+const b=24.8*(i+1)/48
+line(110+a*scale,y0-h*24.8/(24.8+a),110+b*scale,y0-h*24.8/(24.8+b),blue,2.5)
+}
+for(let i=0;i<24;i++){
+const a=w*(i+0.5)/24
+line(110+a*scale,76,110+a*scale,y0-h*24.8/(24.8+a),red,1.4,0.78)
+}
+arrow(109,242,579,242,muted,2)
+arrow(110,242,110,51,muted,2)
+line(110,251,edge,251,gold,2)
+line(edge,247,edge,255,gold,2)
+mark((110+edge)/2,270,"dV",gold)
+mark(591,243,"V",ink)
+mark(72,34,"dS",ink)
+mark(72,66,"dV",ink)
+line(53,50,91,50,ink,1)
+meter("首片宽度",w,1,"L",gold)
+meter("首片多算",8.314*(w/24.8-log(1+w/24.8)),2,"J/K",red)

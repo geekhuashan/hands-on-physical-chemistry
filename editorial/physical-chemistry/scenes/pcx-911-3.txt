@@ -1,0 +1,28 @@
+速率翻倍，寿命变多长？
+加快非辐射退场
+用演示假设，把发光速率固定，只增大非辐射速率。表盘上的金针标出寿命τ。总速率从每秒2亿增到4亿，金针从5纳秒退到2.5纳秒。把总速率乘这段时间，两次都等于1，所以τ是总速率的倒数。
+===画面===
+const total = 200000000+200000000*t
+const lifetime = 1000000000/total
+const angle = pi+pi*lifetime/5
+const cx = 320
+const cy = 221
+const radius = 188
+arc(cx,cy,radius,pi,2*pi,muted,2)
+arc(cx,cy,radius-13,pi,angle,gold,10,0.65)
+for(let i=0;i<11;i++){
+const a = pi+i*pi/10
+const inner = i==0 ? 168 : i==5 ? 168 : i==10 ? 168 : 180
+line(cx+inner*cos(a),cy+inner*sin(a),cx+radius*cos(a),cy+radius*sin(a),muted,2)
+}
+dash(cx,cy,cx,65,muted,1)
+line(132,cy,508,cy,muted,1,0.6)
+arrow(cx,cy,cx+153*cos(angle),cy+153*sin(angle),gold,4)
+dot(cx,cy,8,ink)
+ring(cx,cy,15,muted,1)
+mark(cx+110*cos(angle)-20*sin(angle),cy+110*sin(angle)+20*cos(angle),"τ",ink)
+mark(132,249,"0",muted)
+mark(320,254,"2.5",muted)
+mark(508,249,"5",muted)
+meter("总速率",total/100000000,1,"10⁸ s⁻¹",blue)
+meter("寿命",lifetime,2,"ns",gold)

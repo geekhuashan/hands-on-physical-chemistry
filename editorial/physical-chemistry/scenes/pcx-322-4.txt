@@ -1,0 +1,28 @@
+八倍密度为何只升四倍？
+增加盒中原子
+蓝盒的体积固定，青点逐渐亮起，示意盒里的原子变多。拖到底，n变成八倍，ζ和公式前面的系数都固定。八倍先开立方得到二倍，再平方得到四倍，所以琥珀色T꜀读数从约399升到约1600纳开尔文。
+===画面===
+const ratio=1+7*t
+const n=pow(10,20)*ratio
+const hbar=1.055*pow(10,-34)
+const m=1.44*pow(10,-25)
+const kB=1.381*pow(10,-23)
+const Tc=2*pi*hbar*hbar/(m*kB)*pow(n/2.612,2/3)
+frame(121,92,350,150,blue,2)
+line(121,92,160,63,blue,2)
+line(471,92,510,63,blue,2)
+line(160,63,510,63,blue,2)
+line(510,63,510,213,blue,2)
+line(510,213,471,242,blue,2)
+for(let i=0;i<64;i++){
+const layer=floor(i/8)
+const site=i-8*layer
+const col=site-4*floor(site/4)
+const row=floor(site/4)
+const dx=(layer-4*floor(layer/4))*15
+const dy=floor(layer/4)*19+(layer-4*floor(layer/4))*6
+dot(151+col*81+dx,111+row*69+dy,3.5,aqua,clip(8*ratio-i))
+}
+mark(550,145,"n",aqua)
+meter("总密度",n/pow(10,20),2,"×10²⁰ m⁻³",blue)
+meter("临界温度",Tc*pow(10,9),0,"nK",gold)

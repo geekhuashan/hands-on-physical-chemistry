@@ -1,0 +1,31 @@
+反应那一项的方向从哪来？
+增加反应推动
+蓝箭头 L𝐗 固定，紫箭头沿假想的 𝐚 从蓝箭头末端向上伸长。𝒜/T 从零增大时，金箭头 𝐉 从与蓝箭头重合逐渐转向右上方，通量大小由 3 增至 5。紫箭头的方向由 𝐚 给出。
+===画面===
+const affinity = 4*t
+const horizontal = 3
+const vertical = affinity
+const scale = 45
+const x = 215
+const y = 238
+const bx = x+scale*horizontal
+const by = y-scale*vertical
+const total = hypot(horizontal,vertical)
+box(50,28,540,244,aqua,0.07,35)
+frame(50,28,540,244,muted,2,0.65,35)
+line(78,55,130,55,aqua,2,0.45)
+line(509,247,562,247,aqua,2,0.45)
+dash(bx,by,458,by,faint,2,0.8)
+arrow(457,217,457,162,violet,2,0.75)
+mark(485,184,"𝐚",violet)
+arrow(x,y,bx,y,blue,7)
+if (vertical > 0) {
+arrow(bx,y,bx,by,violet,4)
+}
+arrow(x,y,bx,by,gold,3)
+dot(x,y,5,ink)
+dot(bx,by,4,gold)
+mark(155,252,"L𝐗",blue)
+mark((x+bx)/2-22,(y+by)/2-20,"𝐉",gold)
+meter("亲和势除温",affinity,1,"J/(mol·K)",violet)
+meter("通量大小",total,1,"μmol/(m²·s)",gold)

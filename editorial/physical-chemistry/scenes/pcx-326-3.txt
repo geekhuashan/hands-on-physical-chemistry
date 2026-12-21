@@ -1,0 +1,36 @@
+为什么概率乘能隙就是内能？
+调高温度
+把整条底边当作概率1，蓝段是能量为零的低态，金段是高态概率p。升到330 K，金段从约0.333变宽到0.347，矩形的高度ε始终固定。只有金色面积贡献给平均值U，约从0.957升到0.998 zJ。
+===画面===
+const T=300+30*t
+const epsilon=1.380649e-2*300*log(2)
+const w=exp(-300*log(2)/T)
+const p=w/(1+w)
+const U=p*epsilon
+const left=70
+const width=470
+const right=left+width
+const seam=right-width*p
+const base=213
+const height=46*epsilon
+const top=base-height
+box(seam,top,width*p,height,gold,0.34)
+frame(seam,top,width*p,height,gold,2)
+for(let i=0;i<5;i++){
+const y=top+height*(i+1)/6
+line(seam,y,right,y,gold,1,0.35)
+}
+line(left,base,seam,base,blue,5)
+line(seam,base,right,base,gold,5)
+line(left,base-8,left,base+8,ink,2)
+line(seam,base-8,seam,base+8,ink,2)
+line(right,base-8,right,base+8,ink,2)
+dash(right+6,top,right+31,top,muted,1)
+dash(right+6,base,right+31,base,muted,1)
+line(right+25,top,right+25,base,muted,2)
+mark(right+48,(base+top)/2,"ε",ink)
+mark((seam+right)/2,(base+top)/2,"U",ink)
+mark((seam+right)/2,245,"p",ink)
+mark((left+seam)/2,245,"1−p",blue)
+meter("高态概率",p,3,"1",gold)
+meter("内能",U,3,"zJ",blue)

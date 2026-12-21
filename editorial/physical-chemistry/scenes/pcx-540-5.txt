@@ -1,0 +1,34 @@
+每升变慢，整盆慢多少？
+增加整盆体积
+青绿色液层的高度表示体积 V，金色带的宽度表示每升初始速率 r′，面积表示整盆初始速率 R′。从一升加到两升时，高度翻倍，宽度只剩四分之一，整盆速率从每秒一百微摩尔降到五十微摩尔。
+===画面===
+const q=1+2*t
+const r=100/(q*q)
+const total=r*q
+const h=61*q
+const y=243-h
+const w=215*r/100
+box(119,y,378,h,aqua,0.15)
+box(119,y,w,h,gold,0.61)
+line(119+w,y,119+w,243,gold,2)
+line(117,48,117,244,ink,3)
+line(117,244,499,244,ink,3)
+line(499,244,499,48,ink,3)
+line(119,y,497,y,aqua,2)
+for(let i=1;i<4;i++){
+const gy=243-61*i
+dash(119,gy,497,gy,muted,1,0.56)
+line(499,gy,510,gy,ink,1.5)
+}
+line(527,y,527,243,blue,2)
+line(521,y,533,y,blue,2)
+line(521,243,533,243,blue,2)
+line(119,257,119+w,257,gold,2)
+line(119,252,119,262,gold,2)
+line(119+w,252,119+w,262,gold,2)
+mark(119+w/2,277,"r′",ink)
+mark(560,(y+243)/2,"V",blue)
+mark(81,(y+243)/2,"R′",ink)
+line(98,(y+243)/2,114,(y+243)/2,gold,1.5)
+meter("每升速率",r,1,"μmol/(L·s)",blue)
+meter("整盆速率",total,1,"μmol/s",gold)

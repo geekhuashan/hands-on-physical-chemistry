@@ -1,0 +1,39 @@
+扣掉取电后厨房多了多少热？
+从六十调到百
+背板每轮排出300焦耳 Qh。把取电从60调到100焦耳，红纹盖住的 Q_K 跟着变宽，插座补的功从40降到0。全额取电时，扣掉的100焦耳恰等于冰箱收到的 W，剩下的金色部分就等于蓝色冷端交出的200焦耳。
+===画面===
+const work = 60 + 40 * t
+const plug = 100 - work
+const hot = 300
+const cold = 200
+const net = hot - work
+const cut = 132 + 1.4 * net
+const rightEdge = 132 + 1.4 * hot
+box(104,48,478,105,gold,0.10,9)
+frame(104,48,478,105,muted,1.5,0.8,9)
+box(132,80,1.4*hot,39,gold,0.48,3)
+box(cut,80,1.4*work,39,red,0.15)
+for(let i=0;i<15;i++){
+const x = rightEdge - 8 - 9 * i
+if(x>cut){
+line(x,115,min(x+13,rightEdge),84,red,2,0.8)
+}
+}
+line(cut,78,cut,122,red,2)
+dash(412,122,412,249,muted,1.5)
+arrow(rightEdge,119,rightEdge,190,red,3)
+frame(465,190,110,58,ink,2,1,7)
+ring(520,215,15,aqua,2.5)
+arc(520,215,10,0.5,5.7,aqua,2)
+line(465,229,420,229,aqua,4)
+arrow(465,222,420,222,aqua,3)
+box(132,184,280,76,blue,0.10,8)
+frame(132,184,280,76,ink,2,1,8)
+box(132,213,1.4*cold,36,blue,0.42,3)
+line(132,213,412,213,blue,2)
+mark(224,64,"Qhᵣ",ink)
+mark(523,64,"Qₖ",ink)
+mark(261,231,"Qcᵣ",ink)
+mark(445,252,"W",ink)
+meter("厨房净得热",net,0,"J",gold)
+meter("插座补功",plug,0,"J",violet)

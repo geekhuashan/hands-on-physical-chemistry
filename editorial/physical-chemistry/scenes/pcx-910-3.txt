@@ -1,0 +1,29 @@
+换个零点怎么就剩下Δq？
+移动新弧底
+除去同一点的波形值后，旧坐标项与斜率项等长反向，正好抵消。金箭头从新弧底指向旧弧底，向左为负，重合时为零，向右为正。这个有向位移除以√2ℓ，就是式中乘在cᵥ上的系数。
+===画面===
+const d = lerp(-0.6,1.4,t)
+const g = 280
+const p = 436
+const e = g-130*d
+line(68,153,571,153,muted,2)
+dash(g,100,g,240,faint,1)
+dash(p,100,p,240,faint,1)
+dash(e,123,e,239,violet,1,0.55)
+dot(g,153,6,blue)
+dot(p,153,6,ink)
+ring(e,153,9,violet,2)
+mark(g,99,"qg",blue)
+mark(p,99,"q",ink)
+mark(e,257,"qe",violet)
+arrow(g,131,p,131,blue,3)
+arrow(p,179,g,179,red,3)
+if(abs(d)>0.03){
+arrow(e,215,g,215,gold,3)
+}else{
+line(e,215,g,215,gold,3)
+}
+dot(g,215,3,gold)
+mark(410,215,"Δq",gold)
+meter("相对位移",d,2,"1",gold)
+meter("带符系数",d/sqrt(2),2,"1",violet)

@@ -1,0 +1,41 @@
+两个电子接进来，留下什么？
+推进一批反应
+示意图里，灰色的两个 Ag 落到银片上，两个红氧各带一个蓝氢进入溶液。紫色的两个 e⁻ 被接收后，每个放出的氢氧根带一份负电。数一数，反应式两边的银、氧、氢各有两个，总电荷也对得上。
+===画面===
+const p=ease(t,0.18,0.88)
+const q=ease(t,0,0.45)
+const h=ease(t,0.1,0.7)
+const x1=lerp(233,160,p)
+const y1=lerp(153,107,p)
+const x2=lerp(418,464,p)
+const y2=lerp(137,102,p)
+const sx1=lerp(217,218,p)
+const sx2=lerp(249,258,p)
+const sy=lerp(178,218,p)
+const hy=lerp(155,107,h)
+box(75,77,490,164,aqua,0.10,8)
+line(76,77,564,77,aqua,2)
+line(75,61,75,261,muted,2)
+line(565,61,565,261,muted,2)
+line(75,261,565,261,muted,2)
+box(112,230,256,22,muted,0.64,4)
+line(116,232,364,232,ink,2)
+for(let i=0;i<15;i++){
+line(120+i*16,247,129+i*16,237,ink,1,0.45)
+}
+dot(sx1,sy,12,muted)
+dot(sx2,sy,12,muted)
+dot(lerp(407,x1-14,h),lerp(155,hy,h),7,blue)
+dot(lerp(430,x2+14,h),lerp(155,y2,h),7,blue)
+dot(x1,y1,10,red)
+dot(x2,y2,10,red)
+dot(lerp(279,242,q),lerp(52,168,q),5,violet,1-p)
+dot(lerp(316,261,q),lerp(52,167,q),5,violet,1-p)
+mark(343,43,"e⁻",violet)
+mark(310,211,"Ag",ink)
+if(t>=0.88){
+mark(151,136,"OH⁻",ink)
+mark(470,133,"OH⁻",ink)
+}
+meter("反应进度",100*t,0,"%",gold)
+meter("配平电子数",2,0,"e⁻",violet)

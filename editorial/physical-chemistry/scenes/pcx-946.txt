@@ -1,0 +1,77 @@
+漏看一个毫，落球会慢多少？
+10毫帕秒
+误填10帕秒
+看球下沉|蓝球沿杯中刻线向下走，空心圈保留起点，切换输入时真实小球仍走同一段路。|10\,\mathrm{mPa\,s}=0.010\,\mathrm{Pa\,s}
+受力配平|球旁向下的琥珀箭头表示重力减浮力，向上的青绿阻力等长，据此解出匀速速度。|6\pi\eta rv=\frac43\pi r^3\Delta\rho g
+核对预测|右图横轴时间与左杯同步，金点给出累计预测路程，误填时红圈几乎留在杯口。|s=vt=\frac{2\Delta\rho gr^2t}{9\eta}
+假设球半径0.1毫米、密度差100千克每立方米，忽略起步并放大球形示意，真实走10毫米约46秒，误填预测需12.8小时。
+真实落球
+输入后的预测
+推进沉降时间
+===画面===
+const u=ease(t,0,0.9), eta=k===0?0.010:10, v=2*100*9.8*pow(0.0001,2)/(9*eta), vr=2*100*9.8*pow(0.0001,2)/(9*0.010);
+const duration=0.010/vr, elapsed=duration*u, actual=vr*elapsed*1000, predicted=v*elapsed*1000;
+const sy=64+actual*17, py=64+predicted*17, gx=374+222*u, gy=252-predicted*19, ay=252-actual*19;
+box(20,18,274,264,faint,0.12,14);
+box(348,18,272,264,faint,0.12,14);
+box(57,48,190,207,blue,0.08,8);
+box(62,58,180,190,aqua,0.09,5);
+line(57,35,57,249,ink,3,0.8);
+line(247,35,247,249,ink,3,0.8);
+arc(69,249,12,pi/2,pi,ink,3,0.8);
+arc(235,249,12,0,pi/2,ink,3,0.8);
+line(69,261,235,261,ink,3,0.8);
+line(61,58,243,58,aqua,2,0.8);
+oval(152,58,90,5,aqua,0.12);
+for(let i=0;i<11;i++){
+const yy=64+i*17;
+line(222,yy,242,yy,muted,i===0||i===10?2:1,0.8);
+}
+dash(76,64,213,64,muted,1,0.5);
+dash(152,76,152,239,faint,1,0.7);
+ring(152,64,10,muted,2,0.8);
+for(let i=0;i<8;i++){
+const q=i/8, yy=64+actual*17*q;
+dot(152,yy,2,blue,0.12+0.35*q);
+}
+if(k===1){
+ring(191,py,10,red,2,0.95);
+dash(191,64,191,234,red,1,0.25);
+line(181,py,174,py,red,2,0.7);
+}
+dot(152,sy,11,blue);
+dot(148,sy-4,3,ink,0.7);
+arrow(132,sy+2,132,sy+24,gold,3);
+arrow(173,sy-2,173,sy-24,aqua,3);
+for(let i=0;i<4;i++){
+const xx=92+i*39;
+line(xx,272,xx+18,272,muted,2,0.45);
+}
+for(let i=0;i<5;i++){
+const xx=374+i*55.5, yy=252-i*47.5;
+line(xx,45,xx,252,faint,1,0.55);
+line(374,yy,596,yy,faint,1,0.55);
+}
+arrow(374,252,609,252,muted,2);
+arrow(374,252,374,34,muted,2);
+mark(606,273,"t",ink);
+mark(359,34,"s",ink);
+dash(374,252,596,62,blue,2,0.55);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, end=min(b,u);
+if(a<u){
+line(374+222*a,252-190*a*0.010/eta,374+222*end,252-190*end*0.010/eta,gold,3);
+}
+}
+dash(gx,gy,gx,252,gold,1,0.65);
+dash(374,gy,gx,gy,gold,1,0.65);
+ring(374,252,4,muted,1,0.8);
+dot(gx,ay,4,blue,0.85);
+dot(gx,gy,6,gold);
+if(k===1){
+line(gx+9,ay,gx+9,gy,red,2,0.7);
+line(gx+5,ay,gx+13,ay,red,2,0.7);
+line(gx+5,gy,gx+13,gy,red,2,0.7);
+}
+meter("真实路程",actual,2,"mm",blue);
+meter("预测路程",predicted,k===0?2:4,"mm",gold);

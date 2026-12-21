@@ -1,0 +1,75 @@
+电场加倍，正离子会把负电云甩开多远？
+电场100伏每米
+电场200伏每米
+盐水起跑|静水里的金色正离子向右漂移，青色负电云逐渐偏在后方，青箭头指向它受到的牵引方向。|v=u\mathcal E
+云要多久|从起点向外扩张的虚线圈标出扩散尺度，半径随时间的平方根增长，铺开十纳米约需零点一微秒。|\ell=\sqrt{Ds},\quad\tau\sim\lambda_D^2/D
+走了多远|右图金点沿直线上升，走完一段重建时间就读出滞后尺度，两种电场的终点高度相差一倍。|x\sim v\tau
+假设稀盐水处在线性响应范围，百伏每米时终点滞后约零点五皮米，杯中漂移位移放大示意，青点表示平均负电荷分布。
+盐水中的离子
+漂移距离
+推进漂移时间
+===画面===
+const field=k===0?100:200, diffusion=1e-9, screening=1e-8, mobility=5e-8;
+const tau=screening*screening/diffusion, elapsed=t*tau, speed=mobility*field, distance=speed*elapsed;
+const spread=48*sqrt(diffusion*elapsed)/screening, offset=distance/1e-12*62;
+const startX=141, ionX=startX+offset, ionY=158, cloudX=ionX-offset*0.55;
+const plotX=378, plotY=242, plotW=216, plotH=156, pointX=plotX+plotW*t;
+const pointY=plotY-plotH*distance/1e-12;
+box(42,89,228,158,blue,0.10,16);
+box(54,96,204,142,blue,0.08,13);
+oval(156,89,114,12,blue,0.16);
+line(43,60,43,229,muted,3);
+line(269,60,269,229,muted,3);
+oval(156,60,113,12,faint,0.72);
+arc(60,229,17,pi/2,pi,muted,3);
+arc(252,229,17,0,pi/2,muted,3);
+line(60,246,252,246,muted,3);
+line(55,100,257,100,blue,1,0.28);
+for(let i=0;i<6;i++){
+const tickY=111+i*19;
+line(250-i%2*5,tickY,263,tickY,muted,1,0.54);
+}
+for(let i=0;i<4;i++){
+const halo=48-i*9;
+oval(cloudX,ionY,halo,halo*0.86,aqua,0.045+i*0.012);
+}
+for(let i=0;i<24;i++){
+const phase=i*2.39996+t*0.72, radius=14+31*sqrt((i+0.5)/24);
+const px=cloudX+radius*cos(phase), py=ionY+0.86*radius*sin(phase);
+dot(px,py,2.5,aqua,0.39+0.35*(1-radius/46));
+line(px-1.4,py,px+1.4,py,ink,1,0.58);
+}
+ring(startX,ionY,48,faint,1,0.45);
+if(spread>1){
+arc(startX,ionY,spread,0,pi*2,blue,1.5,0.92);
+}
+dash(startX,ionY+21,startX,221,muted,1,0.55);
+ring(startX,ionY,10,muted,1,0.54);
+line(startX,221,ionX,221,gold,2,0.78);
+dot(ionX,221,2.5,gold);
+arrow(86,42,k===0?130:174,42,blue,2,0.85);
+if(offset>5){
+arrow(ionX-14,ionY,ionX-14-offset*0.57,ionY,aqua,2,0.9);
+}
+dot(ionX,ionY,12,gold);
+line(ionX-4,ionY,ionX+4,ionY,faint,2);
+line(ionX,ionY-4,ionX,ionY+4,faint,2);
+for(let i=1;i<5;i++){
+const gridX=plotX+plotW*i/4, gridY=plotY-plotH*i/4;
+line(gridX,70,gridX,plotY,faint,1,0.55);
+line(plotX,gridY,594,gridY,faint,1,0.55);
+}
+arrow(plotX,plotY,plotX,63,muted,2);
+arrow(plotX,plotY,611,plotY,muted,2);
+mark(354,76,"x",ink);
+mark(606,265,"s",ink);
+mark(594,265,"τ",muted);
+line(plotX,plotY,594,plotY-plotH*(k===0?1:0.5),violet,1.5,0.48);
+line(plotX,plotY,594,plotY-plotH*(k===0?0.5:1),blue,2,0.72);
+dash(pointX,pointY,pointX,plotY,muted,1,0.82);
+dash(plotX,pointY,pointX,pointY,muted,1,0.82);
+line(plotX,plotY,pointX,pointY,gold,3);
+ring(pointX,pointY,8,gold,1,0.54);
+dot(pointX,pointY,4,gold);
+meter("经过时间",elapsed*1e6,3,"μs",blue);
+meter("漂移距离",distance*1e12,2,"pm",blue);

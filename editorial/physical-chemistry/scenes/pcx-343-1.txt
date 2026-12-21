@@ -1,0 +1,30 @@
+惯量变大，能量为何反而小？
+拉开离轴珠子
+灰杆和两颗蓝珠组成示意转子，金箭头沿轴指示角动量Lᵢ的方向。保持角动量不变，把两颗珠子的离轴距离各加倍，转动惯量Iᵢ就变为四倍，转动能Eᵢ降为原来的四分之一。
+===画面===
+const r=40+40*t;
+const a=2*pi*t;
+const x=r*cos(a);
+const y=0.45*r*sin(a);
+const inertia=pow(r/40,2);
+const energy=5/inertia;
+dash(105,150,535,150,faint,1);
+oval(320,150,r,0.45*r,faint,0.4);
+line(320,48,320,252,muted,3);
+arrow(320,94,320,48,gold,3);
+line(320-x,150-y,320+x,150+y,ink,5);
+ring(320,150,7,ink,2);
+dot(320-x,150-y,13,blue);
+dot(320+x,150+y,13,blue);
+line(320,150,320+x,150+y,aqua,3);
+arrow(320+x,150+y,320+x-18*sin(a),150+y+8*cos(a),blue,2);
+arrow(320-x,150-y,320-x+18*sin(a),150-y-8*cos(a),blue,2);
+line(105,238,535,238,faint,1);
+line(320-r,230,320-r,246,aqua,2);
+line(320+r,230,320+r,246,aqua,2);
+line(320-r,238,320+r,238,aqua,2);
+mark(360,58,"Lᵢ",gold);
+mark(320,272,"Iᵢ",aqua);
+mark(466,112,"Eᵢ",blue);
+meter("转动惯量",inertia,2,"10⁻⁴⁶ kg·m²",aqua);
+meter("转动能",energy,2,"10⁻²³ J",blue);

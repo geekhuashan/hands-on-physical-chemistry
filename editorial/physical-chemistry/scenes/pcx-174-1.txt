@@ -1,0 +1,28 @@
+两个对数相等，里面也相等吗？
+改变水的份额
+蓝线示意自然对数怎样对应份额，金点从0.60移到0.95时，两边共用同一高度。除掉相同的RT后，一个高度只对应一个横坐标，所以x_A与p_A/p_A*相等，再乘p_A*就得到分压。
+===画面===
+const r=0.60+0.35*t;
+const px=90+440*r;
+const py=65-190*log(r);
+line(65,255,565,255,muted,2);
+line(90,270,90,35,muted,2);
+dash(90,65,530,65,faint,1);
+dash(530,65,530,255,faint,1);
+for(let i=0;i<80;i++){
+const a=0.40+0.60*i/80;
+const b=0.40+0.60*(i+1)/80;
+line(90+440*a,65-190*log(a),90+440*b,65-190*log(b),blue,3);
+}
+dash(90,py,px,py,gold,2);
+dash(px,py,px,255,gold,2);
+arrow(110,py,px-15,py,aqua,3);
+ring(px,py,10,aqua,3);
+dot(px,py,5,gold);
+line(px,255,px,263,gold,3);
+mark(575,255,"r",ink);
+mark(90,22,"lnr",ink);
+mark(64,65,"0",muted);
+mark(530,278,"1",muted);
+meter("水摩尔份额",r,2,"",blue);
+meter("分压比",r,2,"",aqua);

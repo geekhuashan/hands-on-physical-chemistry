@@ -1,0 +1,37 @@
+窄条怎么数出光子？
+切细光子速率图
+演示假设从100次激发开始。蓝线是光子速率k_fN*，乘上每条的时间宽度，面积才是光子数。用左端高度会把红带里蓝线上方也算进去。切细后这部分缩小，累加再除以100就得到产率。
+===画面===
+const count = 10+floor(70*t)
+const dt = 50/count
+const width = 470/count
+const base = 235
+const height = 174
+const decay = exp(-dt/5)
+const estimate = 5*dt*(1-exp(-10))/(1-decay)
+arrow(78,base,574,base,muted,2)
+arrow(78,base,78,35,muted,2)
+dash(78,base-height,548,base-height,muted,1)
+dash(125,base,125,base-height,muted,1)
+for(let i=0;i<80;i++){
+if(i<count){
+const x = 78+i*width
+const high = height*exp(-i*dt/5)
+const low = high*decay
+box(x,base-low,width,low,aqua,0.32)
+box(x,base-high,width,high-low,red,0.25)
+line(x,base-high,x+width,base-high,gold,1)
+line(x,base-high,x,base,muted,1,0.36)
+}
+}
+for(let i=0;i<100;i++){
+const a = i/100
+const b = (i+1)/100
+line(78+470*a,base-height*exp(-10*a),78+470*b,base-height*exp(-10*b),blue,2)
+}
+mark(47,48,"I",blue)
+mark(588,235,"t",ink)
+mark(125,260,"5",muted)
+mark(548,260,"50",muted)
+meter("条宽",dt,2,"ns",blue)
+meter("光子估计",estimate,1,"个",gold)

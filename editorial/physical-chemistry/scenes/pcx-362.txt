@@ -1,0 +1,75 @@
+液面不动，阴极这格会少多少盐？
+阳离子份额40%
+阳离子份额70%
+电极取走|沿导线看向左端阴极，贴着电极的沉积逐渐增厚，取走的阳离子量随累计电量增加。|n_e=\frac{q}{F}
+隔片补给|青色阳离子向左穿过隔片，紫色阴离子向右离开，补进的阳离子抵消一部分电极消耗。|\Delta n_{+,c}=(t_+-1)n_e
+读出盐损|右图金点沿净损失线爬升，红线同时记录电极总消耗，用金点的盐损除以总消耗便得阴离子份额。|t_-=\frac{-F\Delta n_{+,c}}{q}
+假设一价盐的迁移份额恒定且忽略跨界扩散和串流，粒子与沉积厚度为示意，通入96.485库仑时阴极区少0.60或0.30毫摩尔。
+分隔电解槽
+阴极物料账
+逐步通电
+===画面===
+const u=ease(t,0,0.96), plus=k===0?0.40:0.70, loss=(1-plus)*u;
+const x0=380, y0=250, run=211, rise=177, px=x0+run*u, grossY=y0-rise*u, netY=y0-rise*loss;
+box(0,0,640,300,faint);
+line(321,30,321,270,faint,1,0.55);
+box(31,112,257,110,blue,0.14,9);
+box(35,114,87,104,aqua,0.10,5);
+line(36,113,283,113,blue,2,0.8);
+line(31,88,31,216,muted,3);
+line(31,216,40,224,muted,3);
+line(40,224,279,224,muted,3);
+line(279,224,288,216,muted,3);
+line(288,216,288,88,muted,3);
+box(121,91,8,130,muted,0.25,3);
+box(202,91,8,130,muted,0.25,3);
+for(let i=0;i<9;i++){
+dot(125,101+13*i,1.2,ink,0.52);
+dot(206,101+13*i,1.2,ink,0.52);
+}
+line(51,95,51,54,muted,2);
+line(51,54,145,54,muted,2);
+line(175,54,268,54,muted,2);
+line(268,54,268,95,muted,2);
+ring(160,54,15,muted,2);
+line(151,54,157,54,ink,1.5);
+line(164,54,170,54,ink,1.5);
+line(167,51,167,57,ink,1.5);
+arrow(104,54,68,54,gold,2,0.42+0.58*u);
+box(45,87,12,119,muted,0.96,3);
+box(262,87,12,119,muted,0.96,3);
+line(49,94,49,199,ink,1,0.54);
+line(270,94,270,199,ink,1,0.54);
+box(57,128,1+10*u,70,gold,u,3);
+for(let i=0;i<10;i++){
+const col=i-5*floor(i/5), row=floor(i/5), left=75+col*8, top=180+row*20, shade=clip(10-i-2*loss);
+dot(left,top,2.7,aqua,shade);
+dot(left,top+7,2.7,violet,shade);
+}
+arrow(190,134,79,134,aqua,1.4+3*plus,0.55);
+arrow(84,158,193,158,violet,1.4+3*(1-plus),0.55);
+for(let i=0;i<4;i++){
+const phase=3*u+i/4-floor(3*u+i/4);
+dot(lerp(187,83,phase),134,3.4,aqua,4*phase*(1-phase)*(0.55+0.4*plus));
+dot(lerp(88,189,phase),158,3.4,violet,4*phase*(1-phase)*(0.95-0.4*plus));
+}
+for(let i=0;i<4;i++){
+line(x0,73+44*i,599,73+44*i,faint,1,0.52);
+line(433+53*i,68,433+53*i,y0,faint,1,0.43);
+}
+arrow(x0,y0,610,y0,muted,2);
+arrow(x0,y0,x0,48,muted,2);
+mark(601,271,"q",ink);
+mark(361,54,"n",ink);
+dash(x0,y0,591,73,red,1.5,0.44);
+dash(x0,y0,591,y0-rise*(1-plus),gold,1.5,0.48);
+line(x0,y0,px,grossY,red,3,0.90);
+line(x0,y0,px,netY,gold,3.5);
+dash(x0,netY,px,netY,gold,1,0.48*u);
+dash(px,netY,px,y0,muted,1,0.72*u);
+line(px,grossY,px,netY,aqua,2.5);
+dot(px,grossY,4.3,red,u);
+ring(x0,y0,4,muted,1.5);
+dot(px,netY,5,gold);
+meter("余盐",5-loss,2,"mmol",blue);
+meter("盐损",loss,2,"mmol",gold);

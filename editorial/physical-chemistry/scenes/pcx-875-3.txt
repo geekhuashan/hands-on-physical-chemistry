@@ -1,0 +1,31 @@
+为什么能量差里有两份K？
+从低端量起
+沿横尺从青绿的E_T量到紫色的E_S。金点先从4.60走到灰线的5.00，量过一份K，再走到5.40，又量过一份。用上端减下端时，共同的E_c抵消，减去下端的−K就添上了左边那一段。
+===画面===
+const exchange = 0.40
+const common = 5.00
+const triplet = common-exchange
+const singlet = common+exchange
+const gap = singlet-triplet
+const distance = gap*t
+const left = 108
+const right = 532
+const center = 320
+const current = lerp(left,right,t)
+arrow(53,189,580,189,muted,2)
+dash(center,70,center,218,muted,2,0.7)
+line(left,175,left,202,aqua,4)
+line(right,175,right,202,violet,4)
+line(left,138,center,138,aqua,5,0.38)
+line(center,138,right,138,violet,5,0.38)
+line(left,138,current,138,gold,6)
+dash(current,145,current,187,gold,1,0.8)
+dot(current,138,8,gold)
+mark(left,228,"Eₜ",aqua)
+mark(center,241,"E꜀",ink)
+mark(right,228,"Eₛ",violet)
+mark(598,189,"E",muted)
+mark(214,104,"K",aqua)
+mark(426,104,"K",violet)
+meter("已量能量差",distance,2,"电子伏",gold)
+meter("总能量差",gap,2,"电子伏",ink)

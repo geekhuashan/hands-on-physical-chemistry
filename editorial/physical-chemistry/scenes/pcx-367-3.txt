@@ -1,0 +1,30 @@
+电阻翻倍，电导为何减半？
+拉开电极间距
+蓝色电极间仍是同样截面的水，示意中固定加1伏电压。间距从1拉到2厘米，金色电流箭头缩短一半，R便从5升到10千欧。G表示每伏带来的电流，所以同时从0.2降到0.1毫西门子，正好是R的倒数。
+===画面===
+const len=180+180*t;
+const left=320-len/2;
+const right=320+len/2;
+const resistance=5000*(1+t);
+const conductance=1/resistance;
+box(left,105,len,100,aqua,0.15,4)
+box(left-12,85,12,140,blue,0.8,3)
+box(right,85,12,140,blue,0.8,3)
+line(left-6,85,left-6,57,ink,2)
+line(left-6,57,right+6,57,ink,2)
+line(right+6,57,right+6,85,ink,2)
+dot(320,57,19,faint)
+mark(320,57,"U",ink)
+for(let i=0;i<4;i++){
+const y=120+20*i;
+arrow(280,y,280+80/(1+t),y,gold,4)
+}
+mark(396,155,"I",gold)
+line(left,249,right,249,muted,2)
+line(left,242,left,256,muted,2)
+line(right,242,right,256,muted,2)
+mark(320,273,"l",ink)
+dash(left,98,right,98,muted,1,0.6)
+dash(left,212,right,212,muted,1,0.6)
+meter("电阻",resistance/1000,2,"kΩ",blue)
+meter("电导",conductance*1000,3,"mS",gold)

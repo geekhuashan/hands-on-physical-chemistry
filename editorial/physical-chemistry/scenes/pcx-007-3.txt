@@ -1,0 +1,32 @@
+盒子没变，为什么压强会升高？
+加热密封盒
+灰框围住的体积 V 和粒子数 N 固定，蓝点示意粒子运动，右墙外的金箭头表示平均压强 p。温度 T 从 300 升到 330 开尔文，箭头长一成。因为 NkᴮT 随温度涨一成，同一个 pV 也得涨一成。
+===画面===
+const T=300+30*t
+const V=0.001
+const N=1e20
+const pV=N*1.38e-23*T
+const p=pV/V
+const travel=20*(pow(1+0.1*t,1.5)-1)
+frame(140,86,292,146,muted,2,1,4)
+box(432,86,10,146,muted,0.25,2)
+line(432,86,432,232,ink,3)
+mark(117,77,"V",ink)
+mark(282,57,"N",ink)
+mark(529,80,"p",ink)
+for(let i=0;i<12;i++){
+const h=0.197+0.713*i+travel*(0.48+0.07*(i%5))
+const j=0.475+0.371*i+travel*(0.28+0.05*(i%4))
+const u=h-2*floor(h/2)
+const v=j-2*floor(j/2)
+const x=148+276*(1-abs(1-u))
+const y=94+130*(1-abs(1-v))
+line(x-12*(u<1?1:-1),y-8*(v<1?1:-1),x,y,aqua,2,0.65)
+dot(x,y,4.5,blue)
+}
+for(let i=0;i<3;i++){
+const y=115+44*i
+arrow(448,y,448+112*p/414,y,gold,3)
+}
+meter("温度",T,0,"K",blue)
+meter("压强乘体积",pV,3,"J",gold)

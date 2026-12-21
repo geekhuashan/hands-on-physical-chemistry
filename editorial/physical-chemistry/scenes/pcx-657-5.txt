@@ -1,0 +1,31 @@
+十厘米见方要付多少功？
+拉大正方形
+青色正方形表示单个新增水面，两条相邻边同步从2厘米长到10厘米。边长变成五倍，面积就变成二十五倍。表面张力为0.072焦耳每平方米，最终新增0.010平方米，需输入0.72毫焦的功。
+===画面===
+const s=0.02+0.08*t;
+const a=s*s;
+const p=s*1500;
+const left=320-p/2;
+const top=150-p/2;
+box(left,top,p,p,aqua,0.22);
+frame(left,top,p,p,blue,3);
+for(let i=0;i<10;i++){
+const x=left+p*i/10;
+const y=top+p*i/10;
+line(x,top,x,top+p,aqua,1,0.6);
+line(left,y,left+p,y,aqua,1,0.6);
+}
+line(left+p,top,left+p,top+p,gold,6);
+dash(left,top+p+12,left,top+p+35,muted,1);
+dash(left+p,top+p+12,left+p,top+p+35,muted,1);
+arrow(left,top+p+27,left+p,top+p+27,blue,2);
+dash(left-12,top,left-35,top,muted,1);
+dash(left-12,top+p,left-35,top+p,muted,1);
+arrow(left-27,top,left-27,top+p,blue,2);
+arrow(left+p+12,150,left+p+48,150,gold,3);
+mark(320,top-24,"A",ink);
+mark(320,top+p+48,"s",blue);
+mark(left-49,150,"s",blue);
+mark(left+p+40,121,"F",gold);
+meter("单面面积",a,4,"m²",aqua);
+meter("输入功",0.072*a*1000,3,"mJ",blue);

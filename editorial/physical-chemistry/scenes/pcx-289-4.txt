@@ -1,0 +1,33 @@
+倒数差怎么变成留气比例？
+调高暖端温度
+上方倒数尺放大了两端的间距。暖端T₂从288升到298开尔文时，金点左移，减去冷端倒数就更负。乘上正的−ΔᵣH°/R后再取指数，同分压下蓝色宽度所示的留气比例从75.2％降到57.6％。
+===画面===
+const t1=278
+const t2=288+10*t
+const delta=1/t2-1/t1
+const lnRatio=19000/8.314*delta
+const ratio=exp(lnRatio)
+const x1=532
+const x2=x1+delta*1750000
+const edge=108+424*ratio
+arrow(92,83,563,83,muted,1.5)
+mark(590,83,"1/T",muted)
+mark(x1,48,"T₁",muted)
+mark(x2,48,"T₂",gold)
+dot(x1,83,4.5,ink)
+dot(x2,83,6,gold)
+line(x1,89,x1,118,muted,1)
+line(x2,89,x2,118,gold,1)
+arrow(x1,111,x2,111,red,2)
+box(108,152,424,91,faint,0.40,8)
+box(108,152,edge-108,91,aqua,0.20,8)
+frame(108,152,424,91,muted,1.5,1,8)
+line(edge,154,edge,241,blue,2)
+for(let i=0;i<54;i++){
+const row=floor(i/18)
+const col=i-18*row
+const x=123+22.8*col+5*row
+dot(x,171+26*row,3,blue,clip((edge-x)/7))
+}
+meter("对数差",lnRatio,3,"",blue)
+meter("留气比例",100*ratio,1,"%",blue)

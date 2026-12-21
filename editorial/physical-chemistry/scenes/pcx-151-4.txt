@@ -1,0 +1,38 @@
+每升的克数怎么换成摩尔？
+增加每升糖重
+整盘代表一摩尔蔗糖的质量m₁，约342.3克。金色代表一升糖液中的蔗糖质量mᴮ。金色铺到339克时，约占整盘的0.990，这一升就含约0.990摩尔蔗糖。
+===画面===
+const molarMass = 342.3
+const concentration = 200 + 139 * t
+const amount = concentration / molarMass
+const left = 98
+const top = 103
+const tileWidth = 44
+const tileHeight = 23
+const edge = left + 10 * tileWidth * amount
+oval(320,235,248,13,muted,0.13)
+box(80,88,478,141,blue,0.12,14)
+frame(80,88,478,141,ink,2,0.85,14)
+box(58,145,21,23,muted,0.45,5)
+box(559,145,21,23,muted,0.45,5)
+for(let i=0;i<50;i++){
+const column = floor(i / 5)
+const row = i - 5 * column
+const x = left + column * tileWidth
+const y = top + row * tileHeight
+const fillWidth = tileWidth * clip(10 * amount - column)
+box(x,y,tileWidth,tileHeight,faint,0.72)
+if(fillWidth > 0){
+box(x,y,fillWidth,tileHeight,gold,0.72)
+}
+frame(x,y,tileWidth,tileHeight,ink,1,0.24)
+}
+line(left,75,538,75,blue,2)
+line(left,75,left,88,blue,2)
+line(538,75,538,88,blue,2)
+mark(318,51,"m₁",ink)
+line(left,249,edge,249,gold,2)
+line(edge,219,edge,249,gold,2)
+mark((left + edge) / 2,271,"mᴮ",ink)
+meter("质量浓度",concentration,1,"g/L",gold)
+meter("物质的量浓度",amount,3,"mol/L",blue)

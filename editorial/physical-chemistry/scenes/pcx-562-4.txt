@@ -1,0 +1,43 @@
+温区切细后，红角去哪了？
+细分温区
+从右往左降温，每条的 ΔT 都带负号。放大的条顶用左端斜率当整条的高度，于是多算了红角。把四开尔文从一条分到十六条，红角越来越小，带负号的面积和就贴近 ln k₂ 减 ln k₁。
+===画面===
+const factor=50000/8.314
+const low=277.15
+const high=281.15
+const count=1+floor(15*t)
+const step=4/count
+const offset=0.075
+const zoom=58000
+const base=206
+const top=base-zoom*(factor/(low*low)-offset)
+arrow(79,240,597,240,muted,2)
+arrow(79,240,79,32,muted,2)
+line(72,214,86,205,muted,2)
+line(72,221,86,212,muted,2)
+dash(97,base,569,base,faint,2)
+for(let i=0;i<16;i++){
+if(i<count){
+const x=97+472*i/count
+const y=base-zoom*(factor/pow(low+i*step,2)-offset)
+box(x,y,472/count,base-y,red,0.32)
+line(x,y,x+472/count,y,red,2)
+line(x,y,x,base,muted,1)
+}
+}
+for(let i=0;i<96;i++){
+const a=4*i/96
+const b=4*(i+1)/96
+const ya=base-zoom*(factor/pow(low+a,2)-offset)
+const yb=base-zoom*(factor/pow(low+b,2)-offset)
+box(97+118*a,(ya+yb)/2,472/96,base-(ya+yb)/2,aqua,0.66)
+line(97+118*a,ya,97+118*b,yb,blue,2)
+}
+arrow(568,224,98,224,violet,2)
+mark(44,41,"u′",ink)
+mark(597,262,"T",ink)
+mark(97,263,"T₂",ink)
+mark(566,263,"T₁",ink)
+const sum=-step*factor*(1/pow(low,2)+(count>1?1/pow(low+step,2):0)+(count>2?1/pow(low+2*step,2):0)+(count>3?1/pow(low+3*step,2):0)+(count>4?1/pow(low+4*step,2):0)+(count>5?1/pow(low+5*step,2):0)+(count>6?1/pow(low+6*step,2):0)+(count>7?1/pow(low+7*step,2):0)+(count>8?1/pow(low+8*step,2):0)+(count>9?1/pow(low+9*step,2):0)+(count>10?1/pow(low+10*step,2):0)+(count>11?1/pow(low+11*step,2):0)+(count>12?1/pow(low+12*step,2):0)+(count>13?1/pow(low+13*step,2):0)+(count>14?1/pow(low+14*step,2):0)+(count>15?1/pow(low+15*step,2):0))
+meter("每条温差",-step,2,"K",blue)
+meter("带向面积",sum,4,"1",violet)

@@ -1,0 +1,31 @@
+等得久，温度线为何往下？
+拉长等待
+示意矩形里，青绿色宽边是对数值，蓝色高边是Tg离T₀的温差，两边相乘始终是B。等10000秒时，宽边增到约36.84，高边就缩到约86.9开尔文。从底边的500开尔文往上加这段，便读到约586.9开尔文。
+===画面===
+const obs = pow(10,2+2*t)
+const L = log(obs/1e-12)
+const gap = 3200/L
+const Tg = 500+gap
+const w = 10.6*L
+const h = 1.65*gap
+const right = 104+w
+const top = 226-h
+box(104,top,w,h,aqua,0.13)
+frame(104,top,w,h,muted,1.5)
+line(104,226,right,226,aqua,5)
+line(104,226,104,top,blue,5)
+line(104,top,right,top,gold,3)
+line(104,top,116,top,blue,2)
+line(104,226,116,226,blue,2)
+dash(right,top,558,top,muted,1.5)
+dash(right,226,558,226,muted,1.5)
+line(558,top-10,558,237,muted,2)
+line(551,226,565,226,blue,2)
+dot(558,top,5,gold)
+mark(585,226,"T₀",ink)
+mark(586,top,"Tg",ink)
+mark(72,(top+226)/2,"ΔT",blue)
+mark(104+w/2,(top+226)/2,"B",ink)
+mark(104+w/2,254,"ln",aqua)
+meter("观察时长",obs,0,"s",aqua)
+meter("门槛温度",Tg,1,"K",gold)

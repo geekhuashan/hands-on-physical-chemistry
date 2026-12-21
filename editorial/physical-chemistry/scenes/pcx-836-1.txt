@@ -1,0 +1,32 @@
+右边的负高度怎么算概率？
+沿盒移动取样点
+蓝线是盒中波函数，金色竖线量出当前位置的ψ₂。取样点从左瓣走到右瓣，高度由正变负，但下方密度读数始终非负。式中的模平方就是把这段高度自乘，不能让两瓣互相抵消。
+===画面===
+const L=10;
+const x=1.25+7.5*t;
+const p=sqrt(2/L)*sin(2*pi*x/L);
+const r=p*p;
+const X=60+52*x;
+const Y=150-210*p;
+dash(60,56,580,56,faint,1);
+dash(60,244,580,244,faint,1);
+line(60,150,580,150,muted,2);
+line(60,255,60,42,muted,2);
+line(60,65,60,238,ink,4);
+line(580,65,580,238,ink,4);
+dash(320,65,320,238,muted,1);
+for(let i=0;i<80;i++){
+const a=L*i/80;
+const b=L*(i+1)/80;
+line(60+52*a,150-210*sqrt(2/L)*sin(2*pi*a/L),60+52*b,150-210*sqrt(2/L)*sin(2*pi*b/L),blue,3);
+}
+line(X,150,X,Y,gold,5);
+dot(X,Y,6,gold);
+ring(X,150,5,ink,2);
+mark(37,37,"ψ₂",ink);
+mark(600,150,"x",ink);
+mark(60,277,"0",muted);
+mark(320,277,"L/2",muted);
+mark(580,277,"L",muted);
+meter("波函数",p,3,"nm⁻¹ᐟ²",blue);
+meter("概率密度",r,3,"nm⁻¹",aqua);

@@ -1,0 +1,33 @@
+减去负数后剩下哪一截？
+对消共同落差
+蓝色上盘的−2241千焦拆成共同的−2238千焦和红色的−3千焦。滑到头，青色下盘对应的2238千焦刚好抵掉整段蓝色，只剩红色那截。图中把红端放大，让这3千焦看得见。
+===画面===
+const x=100
+const end=482
+const cover=x+(end-x)*t
+const canceled=2238*t
+box(84,77,476,146,faint,0.36,12)
+frame(84,77,476,146,muted,2,0.65,12)
+box(x,105,382,38,blue,0.3,0)
+box(end,105,57,38,red,0.72,0)
+box(x,156,382,38,aqua,0.3,0)
+line(x,143,end,143,blue,2)
+line(x,156,end,156,aqua,2)
+line(end,98,end,201,ink,2)
+line(539,100,539,145,red,2)
+for(let i=0;i<13;i++){
+const tick=109+30*i
+line(tick,135,tick,164,muted,1,0.55)
+}
+box(x,105,cover-x,89,muted,0.56,0)
+if(t>0){
+line(cover,101,cover,198,gold,4)
+}
+line(494,103,503,145,ink,2)
+line(501,103,510,145,ink,2)
+mark(57,124,"R",blue)
+mark(57,175,"P",aqua)
+mark(527,244,"−3",red)
+dash(525,148,525,226,red,1)
+meter("已抵掉",canceled,0,"kJ",aqua)
+meter("上盘剩余",-2241+canceled,0,"kJ",red)

@@ -1,0 +1,35 @@
+两边都加快，终点会变吗？
+同时加快速率
+环上四个蓝点代表A，八个青点代表B，示意平衡时B的浓度是A的两倍。两向速率常数同时增至原来的十倍，两向转化速率也都增至十倍，仍彼此抵消，平衡浓度比K始终为2。
+===画面===
+const scale=1+9*t;
+const kp=0.02*scale;
+const km=0.01*scale;
+const flux=kp*1;
+const steps=12*t;
+const whole=floor(steps);
+const fraction=steps-whole;
+arc(320,150,95,-pi/2,pi/6,blue,5,0.45)
+arc(320,150,95,pi/6,3*pi/2,aqua,5,0.45)
+arc(320,150,110,-pi/2,pi/6,blue,1,0.25)
+arc(320,150,110,pi/6,3*pi/2,aqua,1,0.25)
+for(let i=0;i<12;i++){
+const index=i+whole;
+const slot=index-12*floor(index/12);
+const angle=-pi/2+2*pi*(slot+fraction)/12;
+const px=320+95*cos(angle);
+const py=150+95*sin(angle);
+dot(px,py,8,slot<4?blue:aqua)
+}
+arrow(429,127,429,164,blue,2+20*flux)
+arrow(211,174,211,137,aqua,2+20*flux)
+line(60,115,165,115,blue,2)
+line(475,185,580,185,aqua,2)
+dot(151,115,6,blue)
+dot(489,185,6,aqua)
+mark(105,85,"A",blue)
+mark(535,215,"B",aqua)
+mark(320,143,"K",ink)
+mark(320,176,"2",ink)
+meter("正向转化",flux,3,"mmol·L⁻¹·s⁻¹",blue)
+meter("逆向转化",km*2,3,"mmol·L⁻¹·s⁻¹",aqua)

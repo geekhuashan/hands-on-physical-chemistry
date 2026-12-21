@@ -1,0 +1,30 @@
+分压减半，每摩尔差多少？
+降低平衡分压
+沿横轴把罩内的pᵦ从2帕拖到1帕。示意取T为298.15开尔文，用p°的十万帕作分母。金点沿对数曲线下降约1720焦耳每摩尔。竖轴量的是相对μ°的差，液相在平衡时也跟着降同样多。
+===画面===
+const p=2-t
+const rt=8.314*298.15
+const pref=100000
+const offset=rt*log(p/pref)/1000
+const x=104+(p-0.5)*208
+const y=68+(-offset-26)*29
+const yStart=68+(-rt*log(2/pref)/1000-26)*29
+arrow(83,247,557,247,muted,2)
+arrow(83,247,83,42,muted,2)
+mark(52,65,"Δμ",ink)
+mark(584,248,"pᵦ",ink)
+dash(84,yStart,416,yStart,faint,1)
+dash(416,yStart,416,247,faint,1)
+for(let i=0;i<50;i++){
+const a=0.5+i*0.04
+const b=a+0.04
+const ya=68+(-rt*log(a/pref)/1000-26)*29
+const yb=68+(-rt*log(b/pref)/1000-26)*29
+line(104+(a-0.5)*208,ya,104+(b-0.5)*208,yb,blue,3)
+}
+dash(84,y,x,y,muted,1)
+dash(x,y,x,247,muted,1)
+dot(416,yStart,5,blue)
+dot(x,y,6,gold)
+meter("平衡分压",p,2,"Pa",blue)
+meter("相对标准差",offset,2,"kJ/mol",gold)

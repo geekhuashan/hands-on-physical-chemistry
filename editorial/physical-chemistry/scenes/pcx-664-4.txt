@@ -1,0 +1,35 @@
+半径减半，峰高剩多少？
+压小临界水滴
+金线是临界水滴的半径r*，右边蓝方块就拿它作边长。凝结收益加倍时，金线从14.4缩到7.2纳米，方块只盖住虚线大方框的四分之一。峰高等于r*²乘固定的4πγ/3，也只剩四分之一。
+===画面===
+const gamma=0.072
+const g=10000000*(1+t)
+const r=2*gamma/g
+const R=6*r*1000000000
+const A=86.4
+const G=4*pi*gamma*r*r/3
+oval(178,150,R,R,aqua,0.17)
+ring(178,150,R,blue,2.4)
+for(let i=0;i<32;i++){
+const a=2*pi*i/32
+const b=2*pi*(i+1)/32
+line(178+R*cos(a),150+0.3*R*sin(a),178+R*cos(b),150+0.3*R*sin(b),blue,1.4,0.65)
+}
+dash(178,150+R,178,213+R*0,muted,1,0)
+dash(178+R+7,150,378,150,muted,1.2)
+dash(378,150-A,378+A,150-A,muted,1.4)
+dash(378+A,150-A,378+A,150,muted,1.4)
+dash(378,150,378,150-A,muted,1.4)
+dash(378,150,378+A,150,muted,1.4)
+box(378,150-R,R,R,blue,0.25)
+frame(378,150-R,R,R,blue,2)
+dash(378+A/2,150-A,378+A/2,150,muted,1,0.65)
+dash(378,150-A/2,378+A,150-A/2,muted,1,0.65)
+arrow(178,150,178+R,150,gold,3.2)
+arrow(378,150,378+R,150,gold,3.2)
+dot(178,150,3,ink)
+mark(178+R/2,177,"r*",ink)
+mark(378+R/2,177,"r*",ink)
+mark(515,107,"r²",blue)
+meter("临界半径",r*1000000000,1,"nm",gold)
+meter("峰高",G*100000000000000000,2,"10⁻¹⁷ J",blue)

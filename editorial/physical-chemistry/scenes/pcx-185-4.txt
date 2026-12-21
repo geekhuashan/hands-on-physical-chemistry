@@ -1,0 +1,41 @@
+1.25倍从哪儿量出来？
+拉开对数卡尺
+用卡尺量第一杯的两段对数。左爪卡在零，蓝刻线距零约0.0202，对应ln xＡ的绝对值。右爪越过蓝线，到金线时跨度约0.0253。两次量的是同一把尺上的长度，相除约得1.25。
+===画面===
+const moleFraction=0.98
+const activity=0.975
+const ideal=-log(moleFraction)
+const actual=-log(activity)
+const length=lerp(ideal,actual,t)
+const start=103
+const scale=16000
+const idealX=start+scale*ideal
+const actualX=start+scale*actual
+const jaw=start+scale*length
+box(84,141,471,53,muted,0.15,6)
+frame(84,141,471,53,muted,1,6)
+line(start,181,actualX,181,muted,1)
+for(let i=0;i<27;i++){
+const px=start+16*i
+const tick=i-5*floor(i/5)==0?16:8
+line(px,181-tick,px,181,muted,1)
+}
+line(start,145,start,185,ink,2)
+line(idealX,143,idealX,187,blue,3)
+line(actualX,143,actualX,187,gold,3)
+dash(idealX,194,idealX,219,blue,1)
+dash(actualX,194,actualX,219,gold,1)
+mark(start,224,"0",ink)
+mark(idealX,237,"xＡ",blue)
+mark(actualX,237,"aＡ",gold)
+box(92,96,449,15,muted,0.4,5)
+line(start,98,start,139,ink,5)
+line(start,139,start+10,139,ink,3)
+box(jaw-13,86,26,37,gold,0.85,5)
+line(jaw,121,jaw,139,gold,5)
+line(jaw-10,139,jaw,139,gold,3)
+line(start,65,jaw,65,gold,2)
+line(start,59,start,71,ink,2)
+line(jaw,59,jaw,71,gold,2)
+meter("当前跨度",length,4,"",gold)
+meter("跨度倍数",length/ideal,2,"",blue)

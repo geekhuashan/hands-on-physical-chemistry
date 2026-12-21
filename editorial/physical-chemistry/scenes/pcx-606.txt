@@ -1,0 +1,68 @@
+刚分开的片段有几成能逃走？
+逃逸率200万
+逃逸率100万
+近邻未散|看左侧蓝青片段仍被溶剂围住，拖动后部分向外分离，部分向下靠拢复合。|c_G(0)=c_{G,0}
+两个出口|蓝色近邻逐渐变淡，右侧通量沿曲线下降，两种出口的速率相加决定下降快慢。|J_e=k_ec_{G,0}e^{-(k_e+k_r)t}
+累计逃逸|金色面积随时间向右铺开，累计逃逸读数趋于平台，除以初浓度就是最终逃逸份额。|f_e=\frac{k_e}{k_e+k_r}
+示意用明暗表示配对比例，假设初浓度1 μmol/L且仅有恒速两出口，复合率固定300万每秒，主例最终逃出0.40。
+溶剂中的近邻
+逃逸通量面积
+等待片段去向
+===画面===
+const u=ease(t,0,0.9), tau=2*u, ke=k===0?2:1, kr=3, rate=ke+kr;
+const remain=exp(-rate*tau), escaped=ke/rate*(1-remain), joined=kr/rate*(1-remain), travel=1-remain;
+const gx=366, gy=252, gw=236, gh=196, px=gx+gw*tau/2, py=gy-gh*ke*remain/2;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.08,18);
+oval(148,124,77,77,blue,0.055);
+for(let i=0;i<20;i++){
+const angle=2*pi*i/20, radius=69+5*sin(i*2.3+tau*5), sx=148+radius*cos(angle), sy=124+radius*sin(angle);
+dot(sx,sy,7,muted,0.42);
+ring(sx,sy,9,faint,1,0.6);
+}
+dash(129,124,169,124,ink,1,0.25*remain);
+dot(129,124,12,blue,remain);
+dot(169,124,12,aqua,remain);
+ring(129,124,17,blue,1,0.3*remain);
+ring(169,124,17,aqua,1,0.3*remain);
+arrow(185,104,242,67,muted,2,0.65);
+arrow(148,155,148,204,muted,2,0.65);
+dash(211,40,211,186,faint,1,0.7);
+const ex=169+90*travel, ey=124-65*travel, fx=129+128*travel, fy=124+40*travel;
+dot(ex,ey,11,aqua,escaped);
+dot(fx,fy,11,blue,escaped);
+arrow(ex-18,ey+10,ex-4,ey+2,aqua,2,escaped);
+arrow(fx-18,fy-7,fx-4,fy-2,blue,2,escaped);
+const jx1=129+10*travel, jx2=169-12*travel, jy=124+108*travel;
+line(jx1,jy,jx2,jy,gold,5,joined);
+dot(jx1,jy,12,blue,joined);
+dot(jx2,jy,12,aqua,joined);
+ring(148,232,28,gold,1,joined*0.5);
+for(let i=0;i<4;i++){
+const yy=gy-gh*i/3;
+line(gx,yy,gx+gw,yy,faint,1,0.45);
+}
+for(let i=0;i<5;i++){
+const xx=gx+gw*i/4;
+line(xx,gy,xx,48,faint,1,0.4);
+}
+for(let i=0;i<60;i++){
+const a=2*i/60, b=2*(i+1)/60, ya=gy-gh*ke*exp(-rate*a)/2, yb=gy-gh*ke*exp(-rate*b)/2;
+line(gx+gw*a/2,ya,gx+gw*b/2,yb,blue,2,0.75);
+const end=min(b,tau), start=min(a,tau), mid=(start+end)/2, height=gh*ke*exp(-rate*mid)/2;
+if(end>start){
+box(gx+gw*start/2,gy-height,gw*(end-start)/2,height,gold,0.28);
+}
+}
+arrow(gx,gy,gx,37,muted,2);
+arrow(gx,gy,610,gy,muted,2);
+mark(365,26,"J",ink);
+mark(610,273,"t",ink);
+dash(px,gy,px,py,gold,1,0.8);
+dash(gx,py,px,py,muted,1,0.65);
+const slope=gh*ke*rate*remain/gw, half=min(18,(px-gx)/2+2);
+line(max(gx,px-half),py-slope*(px-max(gx,px-half)),min(604,px+half),py+slope*(min(604,px+half)-px),aqua,2,0.8);
+dot(px,py,5,gold);
+ring(px,py,9,gold,1,0.5);
+meter("笼内浓度",remain,3,"μmol/L",blue);
+meter("累计逃逸",escaped,3,"μmol/L",gold);

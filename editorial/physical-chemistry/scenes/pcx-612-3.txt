@@ -1,0 +1,30 @@
+为什么减半会剩四分之一？
+把偏差减半
+这是第一杯正向乘积的放大角落示意。蓝边和青边各裁去宽 x 的一条，金角就被减了两次，得加回 x²，再乘 k_f。x 从 0.002 减到 0.001 摩尔每升，金角的两条边都减半，面积只剩四分之一。
+===画面===
+const x=0.002-0.001*t
+const d=80*x/0.002
+const right=500-d
+const bottom=241-d
+box(122,49,right-122,bottom-49,muted,0.08)
+box(122,bottom,right-122,d,blue,0.21)
+box(right,49,d,bottom-49,aqua,0.24)
+box(right,bottom,d,d,gold,0.46)
+line(122,49,500,49,muted,2)
+line(500,49,500,241,muted,2)
+line(122,241,500,241,muted,2)
+dash(122,49,122,241,muted,1.5)
+line(122,bottom,right,bottom,blue,2)
+line(right,49,right,bottom,aqua,2)
+frame(right,bottom,d,d,gold,2)
+line(right,254,500,254,gold,2)
+line(right,249,right,259,gold,2)
+line(500,249,500,259,gold,2)
+line(515,bottom,515,241,gold,2)
+line(510,bottom,520,bottom,gold,2)
+line(510,241,520,241,gold,2)
+mark(500-d/2,275,"x",gold)
+mark(539,241-d/2,"x",gold)
+mark(500-d/2,241-d/2,"x²",ink)
+meter("产物偏差",x,4,"mol/L",blue)
+meter("平方项",2*x*x*1000000,1,"µmol/(L·s)",gold)

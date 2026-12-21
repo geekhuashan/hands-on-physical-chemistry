@@ -1,0 +1,30 @@
+一份金属为什么交出两个电子？
+推进负极反应
+示意中，两枚青色 OH⁻ 向蓝色 M 靠拢，两枚琥珀色 e⁻ 沿导线离开。拖到一半，已有 0.001 摩尔金属转成二价氢氧化物，同时交出 0.002 摩尔电子。每份 M 交出两份 e⁻，所以电子前面写 2。
+===画面===
+const extent=0.002*t
+const ionX=lerp(117,268,t)
+const ionGap=lerp(42,17,t)
+const electronX=lerp(363,535,t)
+const solid=lerp(0.15,0.82,t)
+box(258,106,113,88,faint,0.65,16)
+frame(258,106,113,88,muted,2,1,16)
+dot(315,150,30,blue,1-0.65*t)
+ring(315,150,31,blue,2)
+oval(300,150,11,22,aqua,solid)
+oval(330,150,11,22,aqua,solid)
+dash(102,108,277,135,aqua,2,0.38)
+dash(102,192,277,165,aqua,2,0.38)
+dot(ionX,150-ionGap,10,aqua)
+dot(ionX,150+ionGap,10,aqua)
+line(367,131,558,131,muted,2)
+line(367,169,558,169,muted,2)
+arrow(558,131,578,131,muted,2)
+arrow(558,169,578,169,muted,2)
+dot(electronX,131,7,gold)
+dot(electronX,169,7,gold)
+mark(111,66,"OH⁻",aqua)
+mark(315,225,"M",blue)
+mark(508,88,"e⁻",ink)
+meter("转化金属",extent,4,"mol",blue)
+meter("交出电子",2*extent,4,"mol",gold)

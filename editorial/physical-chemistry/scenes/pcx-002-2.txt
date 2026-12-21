@@ -1,0 +1,25 @@
+数完氧原子还要除以二？
+增加供氧份量
+以C₂H₄为例，蓝框里的四份氧原子供给二氧化碳，金框里的两份供给水。每个青绿圈把两份氧原子合为一份氧气，所以氧原子从三摩尔增到六摩尔时，所需氧气从一点五摩尔增到三摩尔。
+===画面===
+const q=0.5+0.5*t;
+const r=12*sqrt(q);
+const spread=lerp(34,18,t);
+frame(60,48,326,195,blue,2,18);
+frame(406,48,174,195,gold,2,18);
+mark(223,74,"CO₂",blue);
+mark(493,74,"H₂O",gold);
+for(let i=0;i<3;i++){
+const cx=143+175*i;
+oval(cx,156,62,59,aqua,0.07);
+ring(cx,156,52,aqua,2);
+dot(cx-spread,156,r,aqua);
+dot(cx+spread,156,r,aqua);
+arrow(cx-43,211,cx-22,185,muted,2);
+arrow(cx+43,211,cx+22,185,muted,2);
+}
+mark(143,265,"O₂",aqua);
+mark(318,265,"O₂",aqua);
+mark(493,265,"O₂",aqua);
+meter("氧原子",6*q,2,"mol",aqua);
+meter("氧气",3*q,2,"mol",aqua);

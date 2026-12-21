@@ -1,0 +1,32 @@
+位置越挤，动量至少要散多开？
+收窄位置分布
+上排青点是位置读数，下排蓝点是另一批的动量读数。两排箭头各跨两个标准差。位置标准差从二十四缩到八皮米，位置方差降到九分之一，动量方差的下限便升到九倍。蓝点按下限绘制。
+===画面===
+const x = 24 - 16*t
+const p = 52.75/x
+const sx = 4*x
+const sp = 17*p
+dash(320,42,320,260,muted,1)
+line(58,94,582,94,faint,1)
+line(58,203,582,203,faint,1)
+mark(78,64,"x",aqua)
+mark(78,174,"p",blue)
+for(let i=0;i<80;i++){
+const u = (i+0.5)/80
+const z = sqrt(2)*cos(pi*u)
+const j = 19*sin(i*2.39996)
+dot(320+sx*z,94+j,2.6,aqua,0.65)
+dot(320+sp*z,203-j,2.6,blue,0.65)
+}
+dash(320-sx,112,320-sx,133,aqua,1)
+dash(320+sx,112,320+sx,133,aqua,1)
+arrow(320,133,320-sx,133,aqua,2)
+arrow(320,133,320+sx,133,aqua,2)
+dash(320-sp,221,320-sp,244,blue,1)
+dash(320+sp,221,320+sp,244,blue,1)
+arrow(320,244,320-sp,244,blue,2)
+arrow(320,244,320+sp,244,blue,2)
+mark(529,133,"2Δx",aqua)
+mark(529,244,"2Δp",blue)
+meter("位置方差",x*x,0,"pm²",aqua)
+meter("方差下限",p*p,1,"(yN·s)²",blue)

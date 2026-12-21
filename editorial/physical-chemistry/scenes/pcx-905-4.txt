@@ -1,0 +1,29 @@
+斜率翻倍为何变四倍？
+增大偶极斜率
+取v＝0，位移矩阵元固定在约8.12皮米。金色正方形的边长代表跃迁矩的大小，紫色小方块标出起点。斜率从一倍拖到两倍，两条边各变成两倍，刚好铺下四块起点那么大的面积，所以模平方是四倍。
+===画面===
+const slope = (1+t)*1e-19
+const length = sqrt(1.055e-34/(2*1.60e-27*5e14))
+const magnitude = slope*length
+const strength = magnitude*magnitude
+const base = 90
+const side = base*slope/1e-19
+const left = 320-side/2
+const bottom = 234
+const top = bottom-side
+box(left,top,side,side,gold,0.25)
+box(left,bottom-base,base,base,violet,0.32)
+frame(left,top,side,side,gold,3)
+line(left,bottom-base,left+side,bottom-base,violet,1.5)
+line(left+base,top,left+base,bottom,violet,1.5)
+dash(left,bottom+4,left,264,muted,1)
+dash(left+side,bottom+4,left+side,264,muted,1)
+arrow(left,259,left+side,259,gold,2)
+dash(left-56,top,left-5,top,muted,1)
+dash(left-56,bottom,left-5,bottom,muted,1)
+arrow(left-49,bottom,left-49,top,gold,2)
+mark(320,281,"|M|",ink)
+mark(left-85,(top+bottom)/2,"|M|",ink)
+mark(left+side+59,(top+bottom)/2,"|M|²",ink)
+meter("偶极斜率",slope/1e-19,2,"10⁻¹⁹ C",blue)
+meter("强度因子",strength/1e-61,2,"10⁻⁶¹ C² m²",gold)

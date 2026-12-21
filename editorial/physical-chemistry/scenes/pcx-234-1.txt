@@ -1,0 +1,28 @@
+粒子换边还会省能吗？
+移动试探粒子
+左侧是固相，右侧是液相。滑块推到底时，蓝色A向液相试挪一微摩尔，青色B独立向固相试挪同样的量。平衡时每种组分在两相的化学势相等，各自转移的一阶吉布斯能变化为零。粒子位置仅作示意。
+===画面===
+const shift=136*t
+box(83,56,196,188,blue,0.09,10)
+box(365,56,196,188,aqua,0.09,10)
+frame(83,56,196,188,blue,2,1,10)
+frame(365,56,196,188,aqua,2,1,10)
+dash(322,57,322,245,muted,2)
+for(let i=0;i<12;i++){
+const x=108+48*(i%4)
+const y=78+69*floor(i/4)
+dot(x,y,6,i%3<1?aqua:blue,0.55)
+const q=391+47*(i%4)+6*sin(2*i)
+const r=79+68*floor(i/4)+7*cos(3*i+t*6)
+dot(q,r,6,i%3<1?blue:aqua,0.55)
+}
+arrow(254,113,390,113,blue,2,0.55)
+arrow(390,183,254,183,aqua,2,0.65)
+dot(254+shift,113,10,blue)
+dot(390-shift,183,10,aqua)
+mark(181,32,"S",ink)
+mark(463,32,"L",ink)
+mark(322,86,"A",blue)
+mark(322,212,"B",aqua)
+meter("试挪量",t,2,"μmol",blue)
+meter("一阶能变",0,0,"J",aqua)

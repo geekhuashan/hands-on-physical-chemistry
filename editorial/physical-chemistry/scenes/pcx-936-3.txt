@@ -1,0 +1,35 @@
+多吸的热花在哪儿？
+升高气体温度
+青色筒段是金色活塞从虚线初位扫过的 ΔV，位移已放大。升到 310 K 时，100 kPa 乘约 3.33 毫升得到约 0.33 焦耳的对外功。再加上留在气体里的 0.50 焦耳，吸热约 0.83 焦耳。
+===画面===
+const temperature = 300+10*t
+const dv = 100*(temperature/300-1)
+const work = 0.1*dv
+const du = 15*(temperature/300-1)
+const front = 401+32*dv
+oval(102,143,24,64,blue,0.16)
+box(102,79,299,128,blue,0.13,0)
+box(401,79,front-401,128,aqua,0.40,0)
+arc(102,143,64,0,0,ink,1,0)
+for(let i=0;i<16;i++){
+const a = 2*pi*i/16
+const b = 2*pi*(i+1)/16
+line(102+24*cos(a),143+64*sin(a),102+24*cos(b),143+64*sin(b),muted,1.5)
+}
+for(let i=0;i<9;i++){
+const y = 91+13*i
+line(401,y,front,y,aqua,1.5,0.65)
+}
+line(102,79,front,79,ink,2)
+line(102,207,front,207,ink,2)
+dash(401,76,401,218,muted,2)
+oval(front,143,22,64,gold,0.91)
+oval(front+3,143,15,54,gold,0.38)
+line(front+2,143,front+40,143,ink,5)
+oval(front+40,143,6,10,muted,1)
+line(401,230,front,230,aqua,2)
+line(401,223,401,237,aqua,2)
+line(front,223,front,237,aqua,2)
+mark((401+front)/2,261,"ΔV",aqua)
+meter("对外功",work,2,"J",aqua)
+meter("吸热",du+work,2,"J",gold)

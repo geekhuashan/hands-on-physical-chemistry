@@ -1,0 +1,33 @@
+扣掉第一步，还剩多少酸？
+推高电量
+金箭头标记的Q是电量除以2F得到的折算量。斜纹盖板遮住固定的1.00毫摩尔，对应全部产物共同走过的第一步。折算量从1.20升到1.50毫摩尔时，露出的青段代表的酸量从0.20升到0.50毫摩尔。
+===画面===
+const acid=0.20+0.30*t
+const steps=1+acid
+const start=68
+const edge=388
+const tip=start+320*steps
+box(54,112,520,68,faint,1,10)
+box(start,124,tip-start,44,gold,0.48,4)
+box(edge,124,tip-edge,44,aqua,0.82)
+box(start,114,320,64,muted,0.20,4)
+for(let i=0;i<10;i++){
+const x=76+31*i
+line(x,170,x+22,122,muted,2,0.52)
+}
+frame(start,114,320,64,muted,2,4)
+line(edge,103,edge,190,ink,2)
+line(tip,116,tip,176,gold,3)
+dash(start,79,start,106,muted,1)
+dash(tip,79,tip,110,muted,1)
+arrow(start,77,tip,77,gold,3)
+mark((start+tip)/2,47,"Q",ink)
+line(start,215,edge,215,muted,2)
+line(start,208,start,222,muted,2)
+line(edge,208,edge,222,muted,2)
+line(edge+4,215,tip,215,aqua,2)
+line(tip,208,tip,222,aqua,2)
+mark((start+edge)/2,248,"−",ink)
+mark((edge+tip)/2,248,"nC",aqua)
+meter("电量折算",steps,2,"mmol",gold)
+meter("酸",acid,2,"mmol",aqua)

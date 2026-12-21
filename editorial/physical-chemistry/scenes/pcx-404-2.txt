@@ -1,0 +1,36 @@
+移到左边为什么会变号？
+增大游离比例
+用第一杯的数值，蓝段 cα² 和青段 Kdα 向右接起来。右边的 Kd(1−α) 展开后，原先扣掉的 Kdα 移过来变成加，原先加的 Kd 移过来就沿红箭头往左扣。α 到 0.50 时，金点恰好回到零。
+===画面===
+const a=0.2+0.45*t
+const c=0.10
+const kd=0.050
+const square=c*a*a
+const linear=kd*a
+const sum=square+linear
+const residual=sum-kd
+const origin=250
+const scale=4250
+const join=origin+scale*square
+const end=origin+scale*sum
+const tip=origin+scale*residual
+dash(44,215,590,215,muted,1.5,0.6)
+dash(origin,92,origin,230,muted,1.5,0.75)
+box(origin,103,join-origin,28,blue,0.23)
+box(join,103,end-join,28,aqua,0.30)
+frame(origin,103,join-origin,28,blue,2)
+frame(join,103,end-join,28,aqua,2)
+dot(end,117,4,ink)
+line(end,132,end,183,muted,1.5)
+arrow(end,183,tip,183,red,3)
+line(tip,188,tip,215,muted,1.5)
+dot(tip,215,6,gold)
+dot(origin,215,3.5,ink)
+mark(origin,253,"0",ink)
+line((origin+join)/2,102,(origin+join)/2,78,blue,1)
+line((join+end)/2,102,(join+end)/2,58,aqua,1)
+mark((origin+join)/2-20,66,"cα²",blue)
+mark((join+end)/2+35,44,"Kdα",aqua)
+mark((end+tip)/2,160,"−Kd",red)
+meter("正项之和",sum,3,"mol/L",blue)
+meter("左式差值",residual,3,"mol/L",gold)

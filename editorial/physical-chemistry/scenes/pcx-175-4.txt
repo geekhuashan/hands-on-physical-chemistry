@@ -1,0 +1,37 @@
+分母怎么就能变成平方？
+增加温升
+蓝色正方形的两条边都是T_b，所以面积是T_b²。右侧金色窄片添上ΔT_b，整个长方形才是T_bT，窄片宽度作了放大示意。浓度从0.20增到1.00摩尔每千克，温升约从0.10增到0.51开尔文，窄片仍只占很小比例，分母便可近似。
+===画面===
+const Tb=373.15;
+const R=8.314;
+const M=0.0180;
+const H=40700;
+const K=R*Tb*Tb*M/H;
+const b=0.2+0.8*t;
+const dT=K*b;
+const T=Tb+dT;
+const side=170;
+const extra=120*100*dT/Tb;
+box(185,70,side,side,blue,0.13);
+frame(185,70,side,side,blue,3);
+box(355,70,extra,side,gold,0.35);
+frame(355,70,extra,side,gold,2);
+for(let i=0;i<5;i++){
+const p=185+34*i;
+line(p,70,p,240,blue,1,0.25);
+}
+for(let i=0;i<5;i++){
+const p=70+34*i;
+line(185,p,355,p,blue,1,0.25);
+}
+line(185,46,355+extra,46,ink,2);
+line(185,40,185,52,ink,2);
+line(355+extra,40,355+extra,52,ink,2);
+mark(270+extra/2,28,"T",ink);
+mark(151,155,"T_b",blue);
+mark(270,269,"T_b",blue);
+line(355+extra,154,460,154,gold,2);
+mark(502,154,"ΔT_b",gold);
+mark(270,154,"T_b²",blue);
+meter("质量摩尔浓度",b,2,"mol/kg",blue);
+meter("沸点升高",dT,3,"K",gold);

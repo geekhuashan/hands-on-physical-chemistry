@@ -1,0 +1,83 @@
+同一杯饱和糖水升温，平衡常数会变多少？
+热容差100
+热容差为零
+杯底留晶|沿左杯旁的温标升温，杯底始终留着糖晶，反应焓从室温值起按热容差累加。|H=H_0+a(T-T_0)
+逐度折算|温标每升一小格，先把这一步的焓增量除以当时的开尔文温度，再累加到反应熵。|S=S_0+a\ln(T/T_0)
+读出平衡|右图金点给出当前自由能，蓝虚线是零热容差对照，把金点对应的自由能换算成平衡常数。|K=\exp[-(H-TS)/(RT)]
+杯中余晶为示意，假设恒压、无相变且热容差恒定，主算例升到338开尔文时，无单位的平衡常数约为0.565。
+饱和糖水
+自由能曲线
+缓慢加热糖水
+===画面===
+const u=ease(t,0,0.93), refTemp=298, temp=refTemp+40*u, cpGap=k===0?100:0;
+const enthalpy=12000+cpGap*(temp-refTemp), entropy=30+cpGap*log(temp/refTemp), energy=enthalpy-temp*entropy;
+const equilibrium=exp(-energy/(8.314*temp)), stem=212-140*u;
+const xStart=390, xEnd=590, yStart=61, scale=0.108, xNow=lerp(xStart,xEnd,u);
+const yNow=yStart+(3060-energy)*scale, yRef=yStart+1200*u*scale;
+box(0,0,640,300,faint);
+line(321,29,321,271,faint,1,0.72);
+box(48,234,198,30,muted,0.25,8);
+frame(48,234,198,30,muted,1.5,8);
+line(64,242,230,242,gold,2,0.27+0.65*u);
+dot(226,253,3,gold,0.30+0.70*u);
+box(62,52,170,181,blue,0.07,14);
+box(67,112,160,116,aqua,0.18,11);
+oval(147,112,80,8,aqua,0.25);
+line(69,112,225,112,aqua,2,0.82);
+frame(62,52,170,181,ink,2,14);
+oval(147,52,85,10,blue,0.2);
+line(64,52,230,52,ink,1,0.62);
+line(71,73,71,214,ink,1,0.38);
+line(223,73,223,214,ink,1,0.28);
+for(let i=0;i<6;i++){
+const tickY=76+23*i;
+line(207,tickY,i%2===0?220:215,tickY,ink,1,0.50);
+}
+box(118,192,57,32,ink,0.86,4);
+line(118,192,131,180,ink,2);
+line(131,180,185,180,ink,2);
+line(185,180,175,192,ink,2);
+line(185,180,185,213,ink,2);
+line(185,213,175,224,ink,2);
+line(122,194,173,194,blue,1,0.62);
+line(132,204,148,217,muted,1,0.55);
+line(148,217,159,204,muted,1,0.55);
+for(let i=0;i<3;i++){
+const heatX=86+12*i, heatY=220-19*u-6*sin(4*pi*u+i);
+arrow(heatX,heatY,heatX-2,heatY-20,gold,1.5,0.20+0.45*u);
+}
+frame(257,65,12,161,muted,1.5,6);
+for(let i=0;i<5;i++){
+const gaugeY=72+35*i;
+line(272,gaugeY,i%2===0?283:278,gaugeY,muted,1,0.85);
+}
+line(263,212,263,stem,gold,5,0.94);
+dot(263,223,8,gold);
+dot(263,stem,2.6,gold);
+for(let i=0;i<5;i++){
+const gridX=xStart+50*i, gridY=yStart+40*i;
+line(gridX,42,gridX,246,faint,1,0.48);
+line(377,gridY,601,gridY,faint,1,0.48);
+}
+arrow(377,246,604,246,muted,1.5);
+arrow(377,246,377,36,muted,1.5);
+mark(365,31,"G",ink);
+mark(609,264,"T",ink);
+dash(xStart,yStart,xEnd,yStart+1200*scale,blue,2,0.72);
+for(let i=0;i<40;i++){
+const q0=i/40, q1=(i+1)/40, tempA=refTemp+40*q0, tempB=refTemp+40*q1;
+const gA=12000+cpGap*(tempA-refTemp)-tempA*(30+cpGap*log(tempA/refTemp)), gB=12000+cpGap*(tempB-refTemp)-tempB*(30+cpGap*log(tempB/refTemp));
+if(k===0){
+line(lerp(xStart,xEnd,q0),yStart+(3060-gA)*scale,lerp(xStart,xEnd,q1),yStart+(3060-gB)*scale,aqua,2,q1<=u?0.98:0.30);
+}
+}
+dash(xNow,yNow,xNow,246,muted,1,0.73);
+dash(377,yNow,xNow,yNow,muted,1,0.65);
+if(k===0){
+line(xNow,yRef,xNow,yNow,red,2,0.88);
+ring(xNow,yRef,3.5,blue,1.5);
+}
+ring(xStart,yStart,6,ink,1.4,0.78);
+dot(xNow,yNow,4.5,gold);
+meter("水温",temp,1,"K",gold);
+meter("平衡常数",equilibrium,3,"",aqua);

@@ -1,0 +1,29 @@
+波长变长，为什么反而出不来？
+拉长空间波纹
+蓝波纹示意同一时刻的空间形状，金色括线圈出一个λ。把λ从220拉到400纳米，频率便从1.36降到0.75，单位是10¹⁵赫兹。灰括线标着约295纳米的λ₀，超过它就低于阈频，因为λν始终等于c。
+===画面===
+const wavelength=220+180*t;
+const nu=3e8/(wavelength*1e-9);
+const lambda0=6.626e-34*3e8/(4.2*1.602e-19)*1e9;
+const scale=0.86;
+const span=wavelength*scale;
+line(70,155,570,155,faint,1);
+for(let i=0;i<100;i++){
+const x1=70+5*i;
+const x2=x1+5;
+line(x1,155-38*cos(2*pi*(x1-110)/span),x2,155-38*cos(2*pi*(x2-110)/span),blue,3);
+}
+line(110,65,110+span,65,gold,2);
+line(110,57,110,75,gold,2);
+line(110+span,57,110+span,75,gold,2);
+dash(110,77,110,117,muted,1);
+dash(110+span,77,110+span,117,muted,1);
+mark(110+span/2,40,"λ",gold);
+line(110,237,110+lambda0*scale,237,muted,2);
+line(110,228,110,245,muted,2);
+line(110+lambda0*scale,228,110+lambda0*scale,245,muted,2);
+mark(110+lambda0*scale/2,267,"λ₀",muted);
+arrow(470,214,550,214,aqua,3);
+mark(510,242,"c",aqua);
+meter("波长",wavelength,0,"nm",gold);
+meter("频率",nu/1e15,2,"10¹⁵ Hz",blue);

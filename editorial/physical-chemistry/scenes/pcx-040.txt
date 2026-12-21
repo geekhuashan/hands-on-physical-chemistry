@@ -1,0 +1,70 @@
+冷探针从一勺汤里拿走多少热？
+热容2 J/K
+热容0.5 J/K
+探入汤中|灰色探针浸入橙色热汤，保留的空心轮廓标出初态，两者从六十度与二十度开始换热。|C_s=10\times4.2=42\ \mathrm{J/K}
+热量对账|金色箭头沿汤指向探针，右侧两点随传热量向右走，汤温下降与探针升温共用一笔热。|Q=C_s[60-T_s(t)]=C_p[T_p(t)-20]
+温度相遇|右侧两条温度轨迹在金色圆点相遇，将初温按热容加权，便得到左侧读数的共同终点。|T_f=\frac{42\times60+20C_p}{42+C_p}
+假设十克汤均温且热容恒定，忽略勺与空气换热，主例终温58.18°C；探针热容为有效值，进度示意传热过程。
+一勺汤与探针
+温度随传热量
+逐渐交换热量
+===画面===
+const u=ease(t,0,0.9), cp=k===0?2:0.5, tf=(42*60+cp*20)/(42+cp);
+const qf=42*(60-tf), q=qf*u, ts=60-q/42, tp=20+q/cp;
+const px=390+q/80*204, xe=390+qf/80*204, ys=248-(ts-20)*4.8, yp=248-(tp-20)*4.8, ye=248-(tf-20)*4.8;
+const hot=clip((ts-20)/40), warm=clip((tp-20)/40), pw=k===0?16:9;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+line(319,30,319,270,faint,1);
+box(23,185,77,16,muted,1,8);
+line(28,190,95,190,ink,2,0.45);
+oval(180,195,101,64,muted);
+oval(180,191,96,58,ink,0.8);
+oval(180,191,91,53,blue,0.5);
+oval(180,191,91,53,gold,0.72*hot);
+arc(180,191,94,0,pi,ink,3,0.7);
+oval(180,176,83,35,gold,0.35);
+dash(111,163,252,163,ink,1,0.45);
+frame(211,40,32,49,muted,2,0.65,9);
+box(211,40,32,49,muted,1,9);
+box(216,46,22,19,faint,1,3);
+dot(227,76,3,aqua);
+frame(227-pw/2,88,pw,120,ink,2,0.65,4);
+box(228-pw/2,88,pw-2,118,blue,1,3);
+box(228-pw/2,88,pw-2,118,gold,warm,3);
+oval(227,206,pw/2,5,ink,0.7);
+for(let i=0;i<5;i++){
+line(228-pw/2,111+i*15,232-pw/2,111+i*15,ink,1,0.65);
+}
+ring(227,204,13,blue,1,0.45*(1-u));
+arrow(163,197,204,197,gold,3,0.3+0.7*sin(pi*u));
+for(let i=0;i<3;i++){
+const a=clip(u*3-i), hx=164+40*a;
+dot(hx,197,3,gold,0.7*sin(pi*a));
+}
+line(390,248,603,248,muted,2);
+line(390,248,390,39,muted,2);
+arrow(590,248,605,248,muted,2);
+arrow(390,52,390,36,muted,2);
+mark(607,269,"Q",ink);
+mark(369,39,"T",ink);
+for(let i=0;i<4;i++){
+const gy=56+i*48;
+line(391,gy,598,gy,faint,1,0.65);
+}
+dash(390,56,xe,ye,red,2,0.35);
+dash(390,248,xe,ye,blue,2,0.35);
+ring(390,56,5,red,2,0.8);
+ring(390,248,5,blue,2,0.8);
+dash(xe,ye,xe,248,muted,1,0.5);
+ring(xe,ye,7,gold,2,0.5);
+line(390,56,px,ys,red,3);
+line(390,248,px,yp,aqua,3);
+dash(390,ys,px,ys,red,1,0.5);
+dash(px,yp,px,248,gold,1,0.6);
+dot(px,ys,5,red);
+dot(px,yp,5,aqua);
+ring(px,(ys+yp)/2,7+abs(ys-yp)/2,gold,1,0.12*u);
+dot(xe,ye,6,gold,ease(t,0.86,0.9));
+meter("汤温",ts,2,"°C",gold);
+meter("探针温",tp,2,"°C",aqua);

@@ -1,0 +1,35 @@
+密度八怎么变成概率？
+放大取样块
+蓝、紫两块各圈住一栏可取的位置。示意取等大的立方块，边长从2厘米增到6厘米，各自的体积就变成27倍。若块内振幅近似恒定，ρ仍为8。用ρ乘两块以立方米计的体积，概率就约变成729倍。
+===画面===
+const edge = lerp(0.02,0.06,t)
+const volume = edge*edge*edge
+const side = 2100*edge
+const depth = side*0.42
+const rise = side*0.27
+const top = 156-(side-rise)/2
+const bottom = top+side
+const joint = 156+(side-rise)/2
+dash(176,joint,464,joint,muted,1,0.55)
+mark(320,joint-22,"ρ",gold)
+for(let i=0;i<2;i++){
+const cx = 176+288*i
+const x = cx-(side+depth)/2
+const color = i == 0 ? blue : violet
+box(x,top,side,side,color,0.12)
+line(x,top,x+side,top,color,2)
+line(x+side,top,x+side,bottom,color,2)
+line(x+side,bottom,x,bottom,color,2)
+line(x,bottom,x,top,color,2)
+line(x,top,x+depth,top-rise,color,2)
+line(x+depth,top-rise,x+side+depth,top-rise,color,2)
+line(x+side+depth,top-rise,x+side,top,color,2)
+line(x+side+depth,top-rise,x+side+depth,bottom-rise,color,2)
+line(x+side+depth,bottom-rise,x+side,bottom,color,2)
+dash(x,bottom,x+depth,bottom-rise,color,1,0.45)
+dash(x+depth,bottom-rise,x+side+depth,bottom-rise,color,1,0.45)
+dash(x+depth,bottom-rise,x+depth,top-rise,color,1,0.45)
+mark(cx,bottom+25,i == 0 ? "1" : "2",ink)
+}
+meter("每块体积",volume,6,"m³",blue)
+meter("联合概率",8*volume*volume*1000000,4,"×10⁻⁶",gold)

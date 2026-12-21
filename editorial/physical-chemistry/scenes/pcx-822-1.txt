@@ -1,0 +1,26 @@
+波峰挨近了，单颗能量怎么变？
+缩短波长
+金色尺量出相邻波峰之间的λ。波形是放大示意，光速c保持不变。波长从650纳米缩到450纳米，同一秒内就有更多波峰经过。ν增大，乘上固定的h，单颗能量Eγ也跟着增大。
+===画面===
+const wavelength = lerp(650,450,t)
+const energy = 6.63*3.00/wavelength*100
+const spacing = wavelength*0.32
+const peak = 66+spacing
+dash(29,151,611,151,muted,1)
+for(let i=0;i<96;i++){
+const x0 = 29+582*i/96
+const x1 = 29+582*(i+1)/96
+const y0 = 151-48*cos(2*pi*(x0-66)/spacing)
+const y1 = 151-48*cos(2*pi*(x1-66)/spacing)
+line(x0,y0,x1,y1,blue,3)
+}
+dash(66,67,66,103,muted,1)
+dash(peak,67,peak,103,muted,1)
+line(66,67,peak,67,gold,3)
+line(66,61,66,73,gold,2)
+line(peak,61,peak,73,gold,2)
+dot(66,103,4,gold)
+dot(peak,103,4,gold)
+mark((66+peak)/2,40,"λ",ink)
+meter("波长",wavelength,0,"nm",blue)
+meter("单颗能量",energy,2,"10⁻¹⁹ J",gold)

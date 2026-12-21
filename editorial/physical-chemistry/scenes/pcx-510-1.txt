@@ -1,0 +1,29 @@
+两个氢分子能交出几个电子？
+移动氢分子
+两个氢分子依次到达灰色阳极。每个氢分子在阳极交出两个蓝色电子，留下两个青色质子。蓝点与青点分开后读数增加，最后上排有四个电子，下排有四个质子。
+===画面===
+const x1=lerp(186,490,ease(t,0.04,0.64))
+const x2=lerp(88,370,ease(t,0.18,0.92))
+const n=(x1>=285?1:0)+(x2>=285?1:0)
+box(258,67,24,171,muted,0.32,5)
+line(270,70,270,235,muted,2)
+line(46,170,256,170,faint,2)
+line(284,93,582,93,faint,3)
+line(284,218,582,218,faint,3)
+mark(85,117,"H₂",ink)
+mark(604,93,"e⁻",blue)
+mark(604,218,"H⁺",aqua)
+for(let i=0;i<2;i++){
+const x=i==0?x1:x2
+const spread=clip((x-270)/83)
+const gap=10+10*spread
+const py=170+48*spread
+const ey=170-77*spread
+oval(x,170,25,19,aqua,0.14*(1-spread))
+dot(x-gap,py,11,aqua)
+dot(x+gap,py,11,aqua)
+dot(x-gap,ey,4.5,blue)
+dot(x+gap,ey,4.5,blue)
+}
+meter("交出电子",2*n,0,"个",blue)
+meter("生成质子",2*n,0,"个",aqua)

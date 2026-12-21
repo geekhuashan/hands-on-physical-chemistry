@@ -1,0 +1,76 @@
+加水后盐没少，图上的点为何后退？
+加水100克
+均分成两杯
+看水线|盯住左杯的水线和秤读数，加水让液面升高，均分则把原来的一杯分到两杯。|m_{\rm tot}=m_A+m_B+m_C
+折算盐量|用一百克除以左杯的水量，再把两种盐各乘这个倍数，沿虚线读出两根轴上的盐量。|(u,v)=\frac{100}{m_A}(m_B,m_C)
+落点比较|看琥珀点和蓝色初态圈，加水后两轴读数都减半，均分时水和盐同比减少，点留在原处。|\frac{u}{10}=\frac{v}{5}
+假设两种盐始终溶清且没有洒漏或蒸发，液面高度为示意，加足一百克水时左杯秤读二百一十五克。
+杯中盐水
+每百克水配盐
+推进加水或分杯
+===画面===
+const p=ease(t,0,0.9), share=1-p/2;
+const water=k===0?100+100*p:100*share, saltB=k===0?10:10*share, saltC=k===0?5:5*share;
+const total=water+saltB+saltC, scale=100/water, saltU=scale*saltB, saltV=scale*saltC;
+const surface=250-0.72*total, otherHeight=1.34*(115-total), flow=ease(t,0,0.07)*(1-ease(t,0.82,0.9));
+const originX=382, originY=250, sx=18, sy=28, startX=originX+10*sx, startY=originY-5*sy;
+const pointX=originX+sx*saltU, pointY=originY-sy*saltV, massX=originX+sx*saltB, massY=originY-sy*saltC;
+box(20,18,600,264,faint,1,18)
+line(320,38,320,264,faint,1,0.4)
+frame(53,69,129,186,muted,2,9)
+box(56,surface,123,250-surface,blue,0.28,3)
+line(57,surface,178,surface,aqua,2.5)
+dash(57,167.2,178,167.2,ink,1,0.46)
+line(62,77,62,244,ink,1,0.25)
+line(174,78,174,244,ink,1,0.18)
+line(51,70,184,70,ink,2,0.85)
+for(let i=0;i<8;i++){
+const tickY=91+i*20, tickWidth=i%2===0?10:6;
+line(181-tickWidth,tickY,181,tickY,muted,1.4,0.8)
+}
+box(42,256,151,7,muted,0.9,3)
+box(48,264,139,13,blue,0.34,4)
+box(99,268,36,4,aqua,0.7,2)
+if(k===0){
+line(77,38,116,38,muted,12)
+line(116,38,116,58,muted,12)
+line(77,35,113,35,ink,2,0.55)
+line(109,59,123,59,ink,2,0.8)
+line(116,62,116,surface,blue,8,0.55*flow)
+for(let j=0;j<5;j++){
+const dropletY=63+(surface-63)*((p*14+j/5)-floor(p*14+j/5));
+oval(116,dropletY,2.6,4.4,aqua,flow)
+}
+arrow(145,113,145,88,aqua,2,0.65*flow)
+}else{
+frame(204,177,77,98,muted,2,7)
+line(203,178,282,178,ink,2,0.85)
+if(otherHeight>0){
+box(207,270-otherHeight,71,otherHeight,blue,0.28,3)
+line(208,270-otherHeight,277,270-otherHeight,aqua,2)
+}
+line(148,237,148,51,muted,6)
+line(148,51,235,51,muted,6)
+line(235,51,235,231,muted,6)
+line(148,237,148,51,aqua,2,0.8*flow)
+arrow(149,51,234,51,aqua,2,0.8*flow)
+line(235,51,235,231,aqua,2,0.8*flow)
+}
+for(let n=0;n<5;n++){
+const gridX=originX+36*(n+1), gridY=originY-28*(n+1);
+line(gridX,76,gridX,originY,faint,1,0.34)
+line(originX,gridY,590,gridY,faint,1,0.34)
+}
+arrow(originX,originY,599,originY,muted,2)
+arrow(originX,originY,originX,66,muted,2)
+mark(607,268,"u",ink)
+mark(366,58,"v",ink)
+line(originX,originY,590,originY-(590-originX)*sy/(2*sx),blue,2,0.48)
+line(startX,startY,pointX,pointY,aqua,4,0.82)
+dash(pointX,pointY,pointX,originY,gold,1.5,0.8)
+dash(originX,pointY,pointX,pointY,gold,1.5,0.8)
+ring(startX,startY,10,blue,2.5)
+ring(massX,massY,6,violet,2,0.9)
+dot(pointX,pointY,4.5,gold)
+meter("左杯总重",total,1,"g",blue)
+meter("折算倍数",scale,2,"×",blue)

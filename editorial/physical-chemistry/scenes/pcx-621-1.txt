@@ -1,0 +1,26 @@
+波峰过得多快，怎么算成能量？
+推进观察时刻
+紫色波峰依次越过灰色虚线。把观察时刻从零拖到约1.22飞秒，波列正好走过一个峰距。每秒通过的峰数就是νₐ，乘上以电子伏秒计的h，秒约掉，就得到单个光子的能量。
+===画面===
+const cNm=299.792458
+const waveLength=365
+const period=waveLength/cNm
+const elapsed=4*t
+const cycles=elapsed/period
+const pitch=146
+dash(243,65,243,219,muted,2)
+line(52,145,588,145,faint,1)
+arrow(465,210,567,210,muted,2)
+for(let i=0;i<96;i++){
+const x1=52+i*5.5
+const x2=x1+5.5
+const y1=145-46*cos(2*pi*((x1-243)/pitch-cycles))
+const y2=145-46*cos(2*pi*((x2-243)/pitch-cycles))
+line(x1,y1,x2,y2,violet,3)
+}
+const gateY=145-46*cos(2*pi*cycles)
+ring(243,gateY,9,gold,2)
+dot(243,gateY,4,gold)
+mark(243,42,"νₐ",ink)
+meter("经过时间",elapsed,2,"fs",blue)
+meter("光子能量",1240/waveLength,3,"eV",violet)

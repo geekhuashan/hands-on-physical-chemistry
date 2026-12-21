@@ -1,0 +1,28 @@
+醛变成酸，总份数会变吗？
+增加通电量
+外框托住全部产物，总量固定为1.00毫摩尔。通电量增加时，蓝色醛从0.80毫摩尔减到0.50毫摩尔，右侧青色酸正好增加0.30毫摩尔。Σ表示把两种产物的量相加，每份只数一次。
+===画面===
+const acid=0.20+0.30*t
+const aldehyde=1-acid
+const left=80
+const span=480
+const split=left+span*aldehyde
+box(69,104,502,94,faint,1,14)
+box(left,116,span*aldehyde,70,blue,0.68)
+box(split,116,span*acid,70,aqua,0.76)
+for(let i=0;i<9;i++){
+const x=left+48*(i+1)
+line(x,116,x,186,ink,1,0.23)
+}
+frame(left,116,span,70,ink,2,4)
+line(split,113,split,189,ink,2)
+mark((left+split)/2,65,"nB",blue)
+mark((split+560)/2,65,"nC",aqua)
+line((left+split)/2,83,(left+split)/2,103,blue,2)
+line((split+560)/2,83,(split+560)/2,103,aqua,2)
+line(left,215,left,227,muted,2)
+line(560,215,560,227,muted,2)
+line(left,221,560,221,muted,2)
+mark(320,252,"Σ",ink)
+meter("剩余醛",aldehyde,2,"mmol",blue)
+meter("酸",acid,2,"mmol",aqua)

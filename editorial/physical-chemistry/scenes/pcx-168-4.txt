@@ -1,0 +1,27 @@
+两个对数为何相等？
+增大氮气占比
+两个直角三角形的斜边在同一直线上，所以短底边占长底边的比例，等于金色竖边占蓝色竖边的比例。前者是氮气占比，后者是混合气中的氮气逸度与纯氮逸度之比，因此两个对数相等。
+===画面===
+const y=0.4+0.4*t
+const fs=9.6
+const f=y*fs
+const x=74+474*y
+const h=175*f/fs
+const tip=227-h
+line(74,227,548,227,muted,2)
+line(74,227,548,52,ink,2.5)
+line(548,227,548,52,blue,5)
+dash(x,tip,548,tip,muted,1,0.55)
+line(74,227,x,227,aqua,5)
+line(x,227,x,tip,gold,5)
+line(x-11,227,x-11,216,aqua,1.5)
+line(x-11,216,x,216,aqua,1.5)
+dot(74,227,4,ink)
+dot(x,tip,5,gold)
+dot(548,52,5,blue)
+mark((74+x)/2,251,"yᵢ",aqua)
+mark(548,251,"1",muted)
+mark(x+23,(227+tip)/2,"fᵢ",gold)
+mark(582,139,"fᵢ*",blue)
+meter("逸度比对数",log(f/fs),2,"",gold)
+meter("占比对数",log(y),2,"",aqua)

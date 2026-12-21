@@ -1,0 +1,36 @@
+为什么余量越少掉得越慢？
+推后观察时刻
+蓝层和金层的总高度代表当前浓度。再过100纳秒，剩余浓度约为当前的61%，由蓝层表示。金层表示这段时间损失的约39%。当前浓度越低，同样比例对应的损失越少，金层也越薄。
+===画面===
+const u=0.4*t
+const c=exp(-5*u)
+const next=c*exp(-0.5)
+const y=239-186*c
+const z=239-186*next
+box(154,z,332,239-z,blue,0.19)
+box(154,y,332,z-y,gold,0.32)
+dash(154,53,530,53,muted,1.5)
+line(154,y,486,y,blue,2.5)
+line(154,z,486,z,gold,2.5)
+line(154,53,154,239,ink,2.5)
+line(486,53,486,239,ink,2.5)
+line(154,239,486,239,ink,2.5)
+for(let i=0;i<72;i++){
+const row=floor(i/12)
+const px=169+27*(i-12*row)+4*sin(i*2.4)
+const py=222-29*row+5*cos(i*1.7)
+if(py>z+5){
+dot(px,py,2.8,blue,0.57)
+}
+if(py>y+5){
+if(py<z-5){
+dot(px,py,2.8,gold,0.85)
+}
+}
+}
+dash(114,y,150,y,blue,1.5)
+arrow(506,y,506,z,gold,2)
+mark(92,y,"cɢ",blue)
+mark(560,53,"cɢ₀",muted)
+meter("经过时间",1000*u,0,"ns",blue)
+meter("剩余浓度",c,2,"μmol/L",blue)

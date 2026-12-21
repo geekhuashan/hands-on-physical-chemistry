@@ -1,0 +1,38 @@
+压力升高，两份液体怎么变？
+压缩蒸气
+示意圆盘的一整圈代表份额 1。甲乙的 yᵢ 都固定为 0.5。推到 32 千帕时，各自分到 16 千帕，蓝扇区用 16 除以 80 得 0.2，青扇区用 16 除以 20 得 0.8。共同的 p 越大，两块就一起扩张，直到填满圆盘。
+===画面===
+const p = 16+16*t
+const xA = 0.5*p/80
+const xB = 0.5*p/20
+const total = xA+xB
+const piston = 235-2400/p
+box(70,piston,190,235-piston,blue,0.08)
+line(68,56,68,235,muted,3)
+line(262,56,262,235,muted,3)
+line(68,235,262,235,muted,3)
+box(69,piston-8,192,10,muted,0.8,2)
+line(165,46,165,piston-8,ink,5)
+line(142,46,188,46,ink,4)
+arrow(288,piston-18,288,piston+24,gold,3)
+mark(315,piston+3,"p",ink)
+for(let i=0;i<12;i++){
+const px = 90+47*(i-4*floor(i/4))
+const py = piston+(235-piston)*(floor(i/4)+1)/4
+dot(px,py,4,i<6?blue:aqua,0.82)
+}
+arrow(328,173,368,173,muted,2)
+oval(480,152,88,88,faint,0.65)
+for(let i=0;i<96;i++){
+const f = (i+0.5)/96
+const a = -pi/2+2*pi*f
+line(480,152,480+87*cos(a),152+87*sin(a),f<xA?blue:f<total?aqua:faint,6)
+}
+ring(480,152,88,muted,2)
+line(480,152,480,64,ink,2)
+const edge = -pi/2+2*pi*xA
+line(480,152,480+88*cos(edge),152+88*sin(edge),ink,2)
+mark(522,49,"x甲",blue)
+mark(453,260,"x乙",ink)
+meter("总压",p,1,"千帕",gold)
+meter("份额之和",total,3,"",blue)

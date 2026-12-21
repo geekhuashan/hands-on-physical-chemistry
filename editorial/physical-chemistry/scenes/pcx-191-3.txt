@@ -1,0 +1,41 @@
+分母里的1是哪一格？
+降低水相pH
+示意把水中HA浓度当作一整格，右边第一格就是分母的1，青绿面积是A⁻对应的格数。pH从5.8降到4.8，青绿从10格缩成1格，分母从11变成2。左边油中HA仍是8格，D就升到4。
+===画面===
+const pH = 5.8 - 2 * t
+const r = pow(10, pH - 4.8)
+const D = 8 / (1 + r)
+box(49,67,224,171,gold,0.12,16)
+box(367,67,224,171,aqua,0.12,16)
+frame(49,67,224,171,muted,2,0.8,16)
+frame(367,67,224,171,muted,2,0.8,16)
+line(273,151,367,151,muted,2)
+ring(320,151,25,muted,2)
+box(297,128,46,46,ink,0.08,23)
+mark(320,151,"÷",ink)
+mark(161,43,"o",gold)
+mark(479,43,"w",aqua)
+mark(400,265,"1",blue)
+mark(507,265,"A⁻",aqua)
+line(400,239,400,250,blue,2)
+line(507,239,507,250,aqua,2)
+for(let i=0;i<12;i++){
+const row = floor(i / 4)
+const col = i - 4 * row
+const x = 73 + 46 * col
+const y = 87 + 46 * row
+frame(x,y,40,40,muted,1,0.55,3)
+frame(x+318,y,40,40,muted,1,0.55,3)
+if(i<8){
+box(x,y,40,40,blue,0.78,3)
+}
+if(i==0){
+box(x+318,y,40,40,blue,0.78,3)
+} else {
+if(r>i-1){
+box(x+318,y,40*clip(r-i+1),40,aqua,0.9,2)
+}
+}
+}
+meter("分母",1+r,2,"1",aqua)
+meter("表观分配比",D,3,"1",blue)

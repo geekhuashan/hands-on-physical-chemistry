@@ -1,0 +1,29 @@
+两种固体的碳怎样加起来？
+扩大取样质量
+蓝色γ和紫色渗碳体都带着碳，框内组织仅作示意，宽度不表示质量。假设取样成分均匀，样品从50克增至100克，两相含碳量都翻倍。到100克时，约1.10克加3.20克，恰好接上左边w_E对应的4.30克碳。
+===画面===
+const m=lerp(50,100,t);
+const s=sqrt(m/100);
+const w=460*s;
+const h=140*s;
+const left=320-w/2;
+const top=153-h/2;
+box(left,top,w,h,blue,0.42);
+for(let i=0;i<8;i++){
+const u=(i+0.55)/8;
+const xx=left+w*u;
+line(xx,top+2,xx,top+h-2,violet,8*s);
+line(xx,top+h*0.38,xx+w*0.035,top+h*0.51,violet,5*s);
+}
+frame(left,top,w,h,ink,2);
+line(left,top-12,left,top-23,muted,2);
+line(left+w,top-12,left+w,top-23,muted,2);
+line(left,top-18,left+w,top-18,muted,2);
+mark(320,43,"w_E",ink);
+mark(190,259,"γ",blue);
+mark(450,259,"θ",violet);
+line(190,239,230,top+h*0.7,blue,2);
+line(450,239,left+w*0.819,top+h*0.75,violet,2);
+const ft=(4.30-2.11)/(6.67-2.11);
+meter("奥氏体碳",m*(1-ft)*0.0211,2,"g",blue);
+meter("渗碳体碳",m*ft*0.0667,2,"g",violet);

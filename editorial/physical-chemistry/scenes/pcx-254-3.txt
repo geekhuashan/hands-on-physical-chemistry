@@ -1,0 +1,35 @@
+熵接上了，热容怎么还会变？
+拉宽两侧温格
+示意中，蓝、金两格从300 K向两侧量出同样的1 K，蓝色竖边的ΔS约为金色的1.6倍。缩窄温格，竖边除以横边就越来越接近各侧斜率。再乘接头处的300 K，热容分别趋近8和5 J/K。
+===画面===
+const d=lerp(0.25,1,t)
+const dl=-8*log((300-d)/300)
+const dh=5*log((300+d)/300)
+const xl=320-220*d
+const xh=320+220*d
+const yl=145+3400*dl
+const yh=145-3400*dh
+arrow(67,258,586,258,muted,2)
+arrow(67,258,67,33,muted,2)
+mark(606,258,"T",muted)
+mark(67,21,"S",muted)
+dash(67,145,566,145,faint,2)
+dash(320,151,320,258,muted,2)
+mark(320,279,"Tｃ",muted)
+for(let i=0;i<40;i++){
+const a=(i-20)/20
+const b=(i-19)/20
+const c=i<20?8:5
+line(320+220*a,145-3400*c*log((300+a)/300),320+220*b,145-3400*c*log((300+b)/300),ink,3)
+}
+line(xl,145,320,145,blue,3)
+line(320,145,xh,145,gold,3)
+arrow(xl,yl,xl,145,blue,3)
+arrow(xh,145,xh,yh,gold,3)
+dot(xl,yl,5,blue)
+dot(xh,yh,5,gold)
+dot(320,145,5,ink)
+mark(xl-29,(yl+145)/2,"ΔS",blue)
+mark(xh+29,(yh+145)/2,"ΔS",gold)
+meter("低温格熵增",dl,3,"J/K",blue)
+meter("高温格熵增",dh,3,"J/K",gold)

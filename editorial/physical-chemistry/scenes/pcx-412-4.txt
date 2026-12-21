@@ -1,0 +1,33 @@
+拨到十倍还会降多少？
+增加活度比
+表盘以左杯为零，左杯活度固定在 0.001。琥珀指针显示右杯减左杯的 Δφ，红弧从两倍档算起。右杯从 0.002 调到 0.010，ln 里的比值从 2 变成 10，读数从约 −17.8 降到 −59.2 毫伏。
+===画面===
+const ratio=lerp(2,10,t)
+const c=1000*8.314*298.15/96485
+const v=-c*log(ratio)
+const cx=320
+const cy=247
+const rad=192
+const zero=2*pi-0.24
+const step=(pi-0.48)/60
+const ang=zero+v*step
+const start=zero-c*log(2)*step
+arc(cx,cy,rad,pi+0.24,zero,faint,5)
+if(ang<start){
+arc(cx,cy,rad,ang,start,red,5)
+}
+for(let i=0;i<13;i++){
+const d=zero-i*5*step
+const len=i==0?18:9
+line(cx+(rad-len)*cos(d),cy+(rad-len)*sin(d),cx+rad*cos(d),cy+rad*sin(d),muted,i==0?3:1)
+}
+dash(cx,cy,cx+(rad-19)*cos(start),cy+(rad-19)*sin(start),muted,2)
+dash(cx,cy,cx+(rad-19)*cos(zero),cy+(rad-19)*sin(zero),muted,1)
+dot(cx+rad*cos(start),cy+rad*sin(start),4,red)
+arrow(cx,cy,cx+(rad-11)*cos(ang),cy+(rad-11)*sin(ang),gold,5)
+dot(cx,cy,9,ink)
+line(176,264,464,264,muted,2)
+mark(534,194,"0",ink)
+mark(320,39,"Δφ",ink)
+meter("右左活度比",ratio,2,"1",blue)
+meter("右减左电势",v,1,"mV",gold)

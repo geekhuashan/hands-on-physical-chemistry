@@ -1,0 +1,36 @@
+重珠为何同转却走得短？
+缩短两帧间隔
+质心静止，两珠以每秒5弧度同转，蓝珠和青珠离质心分别为0.04米和0.16米。同扫过一个角度，青珠的弧更长。缩短帧间隔，金色弦趋近切线方向，青珠的弦长除以帧间隔趋近0.80米每秒。
+===画面===
+const dt=0.20-0.18*t;
+const angle=5*dt;
+const scale=760;
+const a=0.04;
+const b=0.16;
+const x1=320+scale*a;
+const x2=320-scale*b;
+const u1=320+scale*a*cos(angle);
+const v1=150+scale*a*sin(angle);
+const u2=320-scale*b*cos(angle);
+const v2=150-scale*b*sin(angle);
+ring(320,150,scale*a,blue,1,0.35);
+ring(320,150,scale*b,aqua,1,0.35);
+line(x2,150,x1,150,muted,4);
+line(u2,v2,u1,v1,muted,2,0.4);
+arc(320,150,scale*a,0,angle,blue,4);
+arc(320,150,scale*b,pi,pi+angle,aqua,4);
+arrow(x1,150,x1,150+500*a,blue,2);
+arrow(x2,150,x2,150-500*b,aqua,2);
+line(x1,150,u1,v1,gold,3);
+line(x2,150,u2,v2,gold,3);
+dot(u1,v1,12,blue,0.45);
+dot(u2,v2,8,aqua,0.45);
+dot(x1,150,12,blue);
+dot(x2,150,8,aqua);
+line(312,150,328,150,gold,3);
+line(320,142,320,158,gold,3);
+mark(308,104,"R",gold);
+mark(380,176,"v₁",blue);
+mark(168,69,"v₂",aqua);
+meter("帧间隔",dt,3,"秒",gold);
+meter("轻珠弦速",2*b*sin(angle/2)/dt,3,"米每秒",aqua);

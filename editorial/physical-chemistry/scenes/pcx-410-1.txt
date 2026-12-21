@@ -1,0 +1,37 @@
+一个氢分子要接几个电子？
+推进还原反应
+两颗蓝色H⁺从溶液移向铂片右表面，各接收一个由铂片送来的紫色e⁻。生成的两个氢原子在表面靠拢，成对后以一个H₂分子离开。每生成一个氢分子，就消耗两个氢离子和两个电子。
+===画面===
+const approach=ease(t,0,0.45)
+const pair=ease(t,0.45,0.75)
+const depart=ease(t,0.75,1)
+const reacted=t<0.75?0:1
+const ionX=lerp(520,329,approach)
+const spread=lerp(46,12,pair)
+const productX=329+181*depart
+const electronX=lerp(319,329,approach)
+box(329,54,247,192,aqua,0.10,18)
+box(309,65,20,170,muted,0.35,5)
+line(329,65,329,235,muted,2)
+dash(329,104,520,104,blue,1,0.45)
+dash(329,196,520,196,blue,1,0.45)
+dash(329,150,549,150,gold,1,0.65)
+arrow(550,150,570,150,gold,2)
+mark(520,72,"H⁺",blue)
+mark(319,39,"e⁻",violet)
+mark(540,222,"H₂",ink)
+mark(319,268,"Pt",ink)
+if(t<0.45){
+dot(electronX,lerp(77,104,approach),6,violet)
+dot(electronX,lerp(223,196,approach),6,violet)
+dot(ionX,104,10,blue)
+dot(ionX,196,10,blue)
+}else{
+if(t>=0.75){
+line(productX,150-spread,productX,150+spread,aqua,3)
+}
+dot(productX,150-spread,10,aqua)
+dot(productX,150+spread,10,aqua)
+}
+meter("接收电子",t<0.45?0:2,0,"个",violet)
+meter("生成氢气",reacted,0,"个",aqua)

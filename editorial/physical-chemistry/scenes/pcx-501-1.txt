@@ -1,0 +1,29 @@
+六个电子是从哪儿来的？
+推进电子转移
+看示意图左边两个紫色铬位点，三对蓝色电子依次移向右边的电极。每到一对，两个铬就各交出一个电子。等三对全到齐，每个铬都从三价升到六价，所以产物侧要写上2×3＝6个e⁻。
+===画面===
+const n=min(3,floor(3*t))
+box(65,58,122,170,violet,0.10,19)
+frame(65,58,122,170,violet,2,0.8,19)
+box(473,51,93,185,ink,0.11,13)
+frame(473,51,93,185,ink,2,0.85,13)
+mark(113,254,"Cr",violet)
+mark(522,254,"e⁻",blue)
+for(let i=0;i<2;i++){
+const y=101+82*i
+dash(177,y,490,y,muted,1,0.6)
+dot(111,y,18,violet,0.9)
+ring(111,y,24,violet,1,0.4)
+arrow(251,y+17,420,y+17,blue,2,0.58)
+for(let j=0;j<3;j++){
+const p=clip(3*t-j)
+const sx=143+12*j
+const sy=y+(j-1)*14
+const ex=494+23*j
+const x=lerp(sx,ex,p)
+const yy=lerp(sy,y,p)-14*sin(pi*p)
+dot(x,yy,5,blue)
+}
+}
+meter("每铬交出",n,0,"个",violet)
+meter("电极收到",2*n,0,"个",blue)

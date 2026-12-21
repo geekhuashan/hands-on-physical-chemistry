@@ -1,0 +1,36 @@
+两点靠近会看出什么？
+缩短时间间隔
+金点固定在第2分钟，蓝点沿曲线向它靠近。红线标出浓度下降量，取负后除以两点的时间差，就是紫色割线的斜率。时间差越小，割线越贴近青色切线，斜率越接近金点处的−kc。
+===画面===
+const rate=log(4)/4
+const dt=1.6-1.5*t
+const c=exp(-rate*2)
+const next=exp(-rate*(2+dt))
+const x=348
+const y=232-168*c
+const xx=x+130*dt
+const yy=232-168*next
+const tangent=168*rate*c/130
+const secant=(yy-y)/(xx-x)
+arrow(88,232,615,232,muted,2)
+arrow(88,232,88,35,muted,2)
+mark(611,258,"t",ink)
+mark(57,49,"c",ink)
+dash(88,y,x,y,muted,1,0.65)
+dash(x,y,x,232,muted,1,0.65)
+dash(xx,yy,xx,232,muted,1,0.65)
+for(let i=0;i<60;i++){
+const a=i*4/60
+const b=(i+1)*4/60
+line(88+130*a,232-168*exp(-rate*a),88+130*b,232-168*exp(-rate*b),blue,3)
+}
+line(x-88,y-88*tangent,x+231,y+231*tangent,aqua,2)
+line(x-70,y-70*secant,x+239,y+239*secant,violet,2)
+line(x,y,xx,y,gold,2)
+dash(xx,y,xx+16,y,muted,1,0.65)
+dash(xx,yy,xx+16,yy,muted,1,0.65)
+line(xx+16,y,xx+16,yy,red,3)
+dot(xx,yy,5,blue)
+dot(x,y,6,gold)
+meter("时间差",dt,2,"分钟",gold)
+meter("连线斜率",(next-c)/dt,3,"毫克/(升·分钟)",violet)

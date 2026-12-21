@@ -1,0 +1,66 @@
+把哪种气体加倍，净化速率才翻倍？
+只加倍B
+只加倍A
+来气加压|左侧滤盒孔壁留住青色的A，金色B从气相落下，拖动时只提高按钮所选气体的分压。|p_A\ \text{或}\ p_B:2.0\to4.0\,\mathrm{kPa}
+数占位|沿孔壁看青色占位，增加A会填补空位，增加B只让来客更密，再由分压算出占位比例。|\theta_A=\frac{0.50p_A}{1+0.50p_A}
+看速率|将占位比例乘以B分压和反应系数，右侧亮点沿曲线前进，直线翻倍而弯线逐渐变缓。|r=kp_B\theta_A
+假设温度固定、吸附交换远快于反应，十二个位点示意平均占位，初始速率为2.0微摩尔每平方米每秒，粒子与孔壁均放大。
+滤盒孔壁
+分压与速率
+逐渐提高分压
+===画面===
+const u=ease(t,0,0.90), p=2+2*u, pa=k===0?2:p, pb=k===0?p:2;
+const theta=0.50*pa/(1+0.50*pa), rate=2*pb*theta, gx=390+47*p, gy=245-44*rate;
+const slope=k===0?1:2/pow(1+0.50*p,2);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+frame(30,32,254,234,muted,3,1,12);
+box(39,42,236,202,faint,0.22,5);
+box(42,218,230,36,muted,0.65,4);
+line(43,218,271,218,ink,3);
+frame(47,47,220,160,faint,1,0.6,4);
+for(let i=0;i<5;i++){
+line(52+51*i,48,52+51*i,66,muted,2,0.7);
+}
+arrow(57,86,57,126,blue,2,0.6);
+arrow(258,86,258,126,blue,2,0.6);
+for(let i=0;i<12;i++){
+const sx=54+19*i, occ=clip(12*theta-i), initial=i<6?1:0;
+ring(sx,218,7,muted,2);
+ring(sx,218,10,aqua,1,initial*0.35);
+dot(sx,211,6,aqua,occ);
+line(sx-4,231,sx+4,231,faint,2);
+}
+for(let i=0;i<12;i++){
+const phase=12*u+i*0.173, q=phase-floor(phase), site=i+floor(phase), j=site-12*floor(site/12), bx=54+19*j, by=65+140*q, visible=clip(6*pb/2-i), hit=clip(12*theta-j), pulse=clip((q-0.80)/0.20)*hit*visible;
+line(bx,by-11,bx,by-4,gold,2,visible*0.65);
+dot(bx,by,4,gold,visible);
+ring(bx,211,7+8*pulse,gold,2,pulse);
+line(bx+4,207,bx+10+10*pulse,195-12*pulse,aqua,2,pulse);
+dot(bx+10+10*pulse,195-12*pulse,3,aqua,pulse);
+}
+line(375,245,608,245,muted,2);
+line(390,259,390,35,muted,2);
+arrow(598,245,609,245,muted,2);
+arrow(390,46,390,34,muted,2);
+mark(608,265,"p",ink);
+mark(370,35,"r",ink);
+for(let i=0;i<4;i++){
+const yy=201-44*i;
+line(391,yy,601,yy,faint,1,0.55);
+}
+for(let i=0;i<60;i++){
+const a=4.4*i/60, b=4.4*(i+1)/60, ya=k===0?a:2*a/(1+0.50*a), yb=k===0?b:2*b/(1+0.50*b);
+line(390+47*a,245-44*ya,390+47*b,245-44*yb,blue,2,0.38);
+const ca=2+2*u*i/60, cb=2+2*u*(i+1)/60, ra=k===0?ca:2*ca/(1+0.50*ca), rb=k===0?cb:2*cb/(1+0.50*cb);
+line(390+47*ca,245-44*ra,390+47*cb,245-44*rb,aqua,3);
+}
+dash(484,245,484,157,muted,1,0.65);
+dash(390,157,484,157,muted,1,0.65);
+ring(484,157,6,ink,2,0.8);
+dash(gx,245,gx,gy,gold,1,0.8);
+dash(390,gy,gx,gy,gold,1,0.8);
+line(gx-12,gy+44*slope*12/47,gx+12,gy-44*slope*12/47,gold,2);
+dot(gx,gy,5,gold);
+meter("占位",100*theta,1,"%",aqua);
+meter("速率",rate,1,"μmol/m²/s",gold);

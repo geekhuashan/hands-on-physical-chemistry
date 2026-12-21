@@ -1,0 +1,38 @@
+细到多少，外圈就不剪切了？
+收窄管口
+盯住截面上青绿的外圈。管长L为20毫米，压差固定在3000帕。R从2毫米减到1毫米，式子分母减半，临界压差就从2000升到4000帕。缩到约1.33毫米时，壁面刚碰到τᵧ，外圈也随之消失。
+===画面===
+const radius=2-t
+const length=20
+const yieldStress=100
+const pressure=3000
+const start=2*length*yieldStress/radius
+const wall=pressure*radius/(2*length)
+const core=min(radius,2*length*yieldStress/pressure)
+const scale=49
+const r=radius*scale
+const c=core*scale
+const x=315
+const y=150
+ring(x,y,r+5,muted,10,0.23)
+oval(x,y,r,r,aqua,0.58)
+oval(x,y,c,c,blue,1)
+oval(x,y,c,c,faint,0.72)
+for(let i=0;i<9;i++){
+const a=i*pi/10+pi/10
+line(x-c*sin(a)*0.91,y+c*cos(a),x+c*sin(a)*0.91,y+c*cos(a),blue,1,0.2)
+}
+ring(x,y,r,ink,2)
+dot(x,y,3,ink)
+line(x,y,x+r,y,gold,2)
+dot(x+r,y,4,gold)
+dash(x+r+7,y,472,y,muted,1)
+mark(499,y,"τw",ink)
+mark(456,121,"R",gold)
+if(wall>yieldStress){
+dot(x-c,y,4,violet)
+dash(173,y,x-c-6,y,violet,1.5)
+mark(150,y,"τᵧ",violet)
+}
+meter("临界压差",start,0,"Pa",violet)
+meter("壁面应力",wall,1,"Pa",gold)

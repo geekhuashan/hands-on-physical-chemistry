@@ -1,0 +1,35 @@
+为什么能划掉电子，却要留下水？
+推进放电
+放电时，两个琥珀色电子沿外电路从左侧负极移到右侧正极，两份青色氢氧根由正极生成并在负极消耗。电子和氢氧根在总反应中各自抵消，正极消耗的两份蓝色水仍留在总式左边。
+===画面===
+const electronPath=421*t
+const electronLead=electronPath+10
+const electronTrail=electronPath-10
+const ionX=lerp(468,168,t)
+const waterY=lerp(245,185,t)
+const extent=0.002*t
+box(91,98,466,119,faint,0.5,15)
+frame(91,98,466,119,muted,2,1,15)
+line(150,123,150,56,muted,3)
+line(150,56,483,56,muted,3)
+line(483,56,483,123,muted,3)
+arrow(310,56,356,56,gold,2)
+box(126,110,50,90,blue,0.8,7)
+box(460,110,50,90,aqua,0.8,7)
+frame(126,110,50,90,blue,2,1,7)
+frame(460,110,50,90,aqua,2,1,7)
+dot(150+min(333,max(0,electronLead-44)),56+max(0,44-electronLead,electronLead-377),6,gold,clip((411-electronLead)/12))
+dot(150+min(333,max(0,electronTrail-44)),56+max(0,44-electronTrail,electronTrail-377),6,gold,clip((411-electronTrail)/12))
+arrow(444,140,192,140,aqua,2)
+arrow(444,167,192,167,aqua,2)
+dot(ionX,140,8,aqua,clip((1-t)*20))
+dot(ionX,167,8,aqua,clip((1-t)*20))
+arrow(473,234,473,205,blue,2,0.55)
+arrow(497,234,497,205,blue,2,0.55)
+oval(473,waterY,8,10,blue,clip((1-t)*3))
+oval(497,waterY,8,10,blue,clip((1-t)*3))
+mark(265,28,"e⁻",ink)
+mark(318,198,"OH⁻",aqua)
+mark(552,246,"H₂O",blue)
+meter("传递电子",2*extent,4,"mol",gold)
+meter("净耗水",2*extent,4,"mol",blue)

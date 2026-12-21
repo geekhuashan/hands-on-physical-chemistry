@@ -1,0 +1,76 @@
+把长边收回两米，菜地会变大吗？
+围栏24米
+围栏48米
+挪动角桩|拖动滑条，横边收短多少，竖边就放长多少，灰色虚线保留原来的围栏位置。|2x+2y=P
+比较得失|红色退地和青色添地共用一角的两块菜地作比较，右图金点的切线随两边接近等长而放平。|\frac{dA}{dx}=y-x=0
+读出峰值|金点到达曲线顶端时，两条边一样长，读出面积，再切换围栏长度比较峰值。|A_{\max}=\frac{P^2}{16}
+假设围栏全用上、四边拉直且四角为直角，忽略接头和障碍，二十四米围成六米见方时读数为三十六平方米。
+菜地俯视
+面积曲线
+收短横边
+===画面===
+const s=k===0?1:2,p=24*s,u=ease(t,0,0.93),x=(8-2*u)*s,y=p/2-x,a=x*y;
+const L=44,T=55,q=12,R=L+q*x,B=T+q*y,R0=L+96*s,B0=T+48*s;
+const O=372,H=247,dx=9.3,dy=1.4,C=O+dx*x,D=H-dy*a;
+const X0=O+dx*8*s,Y0=H-dy*32*s*s,XP=O+dx*6*s,YP=H-dy*36*s*s;
+box(28,32,244,221,muted,0.10,17);
+frame(28,32,244,221,faint,1,0.65,17);
+box(L,T,R-L,B-T,blue,0.24,2);
+if(u>0){
+box(R,T,R0-R,B0-T,red,0.28);
+box(L,B0,R-L,B-B0,aqua,0.32);
+}
+for(let j=0;j<12;j++){
+const row=T+6+q*j;
+if(row<B-2){
+line(L+5,row,R-5,row,row>B0?aqua:blue,2,0.65);
+}
+}
+for(let j=0;j<16;j++){
+const col=L+q*j;
+if(col<R-1){
+line(col,T,col,T-5,muted,1.2,0.8);
+}
+}
+for(let j=0;j<12;j++){
+const row=T+q*j;
+if(row<B-1){
+line(L-5,row,L,row,muted,1.2,0.8);
+}
+}
+dash(L,T,R0,T,muted,1.5,0.8);
+dash(R0,T,R0,B0,muted,1.5,0.8);
+dash(L,B0,R0,B0,muted,1.5,0.8);
+frame(L,T,R-L,B-T,aqua,2.5,1,2);
+dot(L,T,4,ink);
+dot(R,T,4,ink);
+dot(L,B,4,ink);
+dot(R,B,5,gold);
+ring(R,B,9,gold,1,0.55);
+arrow(R+23,T+17,R+7,T+17,gold,2,1-0.55*u);
+arrow(L+17,B+7,L+17,B+23,gold,2,1-0.55*u);
+for(let j=1;j<5;j++){
+const gy=H-42*j,gx=O+46.5*j;
+line(O,gy,602,gy,faint,1,0.42);
+line(gx,43,gx,H,faint,1,0.42);
+}
+arrow(O,H,607,H,muted,1.5);
+arrow(O,H,O,35,muted,1.5);
+mark(611,267,"x",ink);
+mark(352,37,"A",ink);
+dash(XP,H,XP,YP,muted,1,0.55);
+ring(XP,YP,5,aqua,1.6,0.8);
+for(let j=0;j<48;j++){
+const n=j*s/4,m=(j+1)*s/4;
+line(O+dx*n,H-dy*n*(p/2-n),O+dx*m,H-dy*m*(p/2-m),blue,2,0.8);
+const v=lerp(8*s,x,j/48),w=lerp(8*s,x,(j+1)/48);
+line(O+dx*v,H-dy*v*(p/2-v),O+dx*w,H-dy*w*(p/2-w),gold,3);
+}
+dash(C,H,C,D,gold,1,0.65);
+dash(O,D,C,D,gold,1,0.65);
+ring(X0,Y0,4,ink,1.2,0.7);
+const slope=-dy*(y-x)/dx,span=17+8*ease(t,0.25,0.55);
+line(C-span,D-span*slope,C+span,D+span*slope,aqua,1.8,0.9);
+dot(C,D,4.5,gold);
+meter("横边",x,2,"m",blue);
+meter("面积",a,2,"m²",blue);

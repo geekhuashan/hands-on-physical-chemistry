@@ -1,0 +1,29 @@
+转一圈为什么有三座坡？
+转动二面角
+圆图里，金点转过的角度是φ，金点超出灰圆的那一截是势能V。势垒取12。从0°转到60°，3φ走过半圈，余弦从1变到−1，蓝色外沿就从峰顶收回灰圆。再转120°，同样的起伏又来一遍。
+===画面===
+const phi=2*pi*t
+const v3=12
+const v=v3*(1+cos(3*phi))/2
+const r=53+5*v
+const x=320+r*cos(phi)
+const y=150-r*sin(phi)
+ring(320,150,53,muted,2)
+ring(320,150,113,faint,2)
+dash(320,150,458,150,muted,1)
+for(let i=0;i<90;i++){
+const a=2*pi*i/90
+const b=2*pi*(i+1)/90
+const ra=53+5*v3*(1+cos(3*a))/2
+const rb=53+5*v3*(1+cos(3*b))/2
+line(320+ra*cos(a),150-ra*sin(a),320+rb*cos(b),150-rb*sin(b),blue,3)
+}
+line(320,150,320+53*cos(phi),150-53*sin(phi),muted,2)
+line(320+53*cos(phi),150-53*sin(phi),x,y,gold,5)
+arc(320,150,32,-phi,0,violet,2)
+dot(320,150,4,ink)
+dot(x,y,6,gold)
+mark(320,102,"φ",violet)
+mark(478,150,"0",muted)
+meter("二面角",360*t,0,"°",violet)
+meter("摩尔势能",v,1,"kJ/mol",blue)

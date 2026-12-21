@@ -1,0 +1,41 @@
+左边一格怎么补进路程？
+切窄配对小格
+示意取D为1、Δt为1秒。两个金框离零点同为1.2微米，等宽的格子因曲线对称而有相同概率。右格用P(x)乘格宽dx近似，切窄时红色高估角缩小。再乘离零距离x，得到右格的路程贡献，乘2就把左格也算进来。
+===画面===
+const w=0.64-0.56*t;
+const x=1.2;
+const s=56;
+const h=148;
+const p=exp(-x*x/4)/sqrt(4*pi);
+const right=320+s*x;
+const left=320-s*x;
+const span=s*w;
+line(52,220,588,220,muted,1);
+line(320,220,320,39,muted,1);
+dash(left,220-h*p,right+span,220-h*p,faint,1);
+box(right,220-h*p,span,h*p,gold,0.23);
+box(left-span,220-h*p,span,h*p,gold,0.23);
+for(let i=0;i<20;i++){
+const a=x+w*(i+0.5)/20;
+const y=220-h*exp(-a*a/4)/sqrt(4*pi);
+box(320+s*a-span/40,220-h*p,span/20,y-(220-h*p),red,0.75);
+box(320-s*a-span/40,220-h*p,span/20,y-(220-h*p),red,0.75);
+}
+frame(right,220-h*p,span,h*p,gold,1);
+frame(left-span,220-h*p,span,h*p,gold,1);
+for(let i=0;i<92;i++){
+const a=-4.6+9.2*i/92;
+const b=a+0.1;
+line(320+s*a,220-h*exp(-a*a/4)/sqrt(4*pi),320+s*b,220-h*exp(-b*b/4)/sqrt(4*pi),blue,2);
+}
+arrow(320,245,right,245,aqua,2);
+arrow(320,245,left,245,aqua,2);
+line(right,224,right+span,224,gold,2);
+line(right+span,224,450,260,gold,1);
+mark(354,265,"x",aqua);
+mark(469,265,"dx",gold);
+mark(320,265,"0",muted);
+mark(595,220,"x",muted);
+mark(320,24,"P",muted);
+meter("格宽",w,2,"µm",gold);
+meter("两格贡献",2*x*p*w,3,"µm",aqua);

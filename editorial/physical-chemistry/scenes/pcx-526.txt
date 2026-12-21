@@ -1,0 +1,69 @@
+四粒米接成乙烷，哪两粒去了盘边？
+全走偶联
+四分之三偶联
+认出两端|看盘中成对的蓝点和紫点，每组各有一个甲基碳和一个羧基碳，先认准紫点。|\mathrm{CH_3COO^-}\rightarrow\mathrm{CH_3^\bullet}+\mathrm{CO_2}+e^-
+先分后合|紫点带着两个氧移向盘边，两个蓝点留在中央靠拢，共用一对电子接成乙烷。|2\mathrm{CH_3^\bullet}\rightarrow\mathrm{C_2H_6}
+算出产量|沿右图的金点读乙烷增量，把已耗量乘走通比例，再按两份乙酸根得一份乙烷除以二。|n_{\mathrm{C_2H_6}}=\frac{fn_0}{2}
+左盘每组粒子代表半毫摩尔乙酸根，运动为示意，假设四毫摩尔全耗尽，走通比例为四分之三时得一点五毫摩尔乙烷。
+碳粒记账盘
+消耗与产量
+推进反应
+===画面===
+const u=ease(t,0,0.94),f=k===0?1:0.75,d=ease(u,0.06,0.62),c=ease(u,0.47,1);
+const x0=377,y0=250,w=216,h=182,px=x0+w*u,py=y0-h*f*u;
+oval(156,150,132,125,faint,0.28);
+oval(156,147,123,115,blue,0.09);
+arc(156,150,123,0,pi*2,muted,1,0.43);
+arc(156,150,130,0,pi*2,muted,2,0.67);
+line(57,122,255,122,faint,1,0.46);
+line(36,173,276,173,faint,1,0.46);
+line(57,224,255,224,faint,1,0.46);
+for(let i=0;i<4;i++){
+const yy=72+i*51,active=k===0||i<3,dd=active?d:0,cc=active?c:0,alpha=active?1:1-0.82*u;
+line(120+30*cc,yy,192-30*cc,yy,aqua,2.6,cc);
+for(let j=0;j<2;j++){
+const s=2*j-1,mx=156+s*(36-30*cc),cx=156+s*(53+35*dd),oy=yy+5*dd;
+ring(156+s*36,yy,5.8,blue,1,0.32);
+ring(156+s*53,yy,5.8,violet,1,0.36);
+line(mx,yy,cx,oy,muted,1.7,(1-dd)*alpha);
+line(cx,oy,cx+s*(12-3*dd),oy-7-3*dd,aqua,1.4,alpha);
+line(cx,oy,cx+s*(12-3*dd),oy+7+3*dd,aqua,1.4,alpha);
+dot(cx+s*(12-3*dd),oy-7-3*dd,3.3,aqua,alpha);
+dot(cx+s*(12-3*dd),oy+7+3*dd,3.3,aqua,alpha);
+dot(cx,oy,5.8,violet,alpha);
+dot(mx,yy,5.8,blue,alpha);
+for(let a=0;a<3;a++){
+const angle=(a-1)*0.92, hx=mx+s*10*cos(angle),hy=yy+10*sin(angle);
+line(mx,yy,hx,hy,muted,1,alpha);
+dot(hx,hy,2,ink,0.78*alpha);
+}
+dot(mx-s*(10-9*cc),yy-2,1.7,gold,dd*(1-cc));
+}
+if(active){
+dot(156,yy-2.3,1.35,gold,cc);
+dot(156,yy+2.3,1.35,gold,cc);
+}else{
+line(101,yy+16,211,yy+16,violet,1,0.72*u);
+}
+}
+for(let i=0;i<5;i++){
+const gx=x0+w*i/4,gy=y0-h*i/4;
+line(gx,61,gx,y0,faint,1,0.62);
+line(x0,gy,600,gy,faint,1,0.62);
+}
+arrow(x0,y0,609,y0,muted,1.6);
+arrow(x0,y0,x0,46,muted,1.6);
+mark(609,271,"x",ink);
+mark(359,47,"y",ink);
+dash(x0,y0,x0+w,y0-h,faint,1.5,0.8);
+dash(x0,y0,x0+w,y0-0.75*h,violet,1.4,0.55);
+line(x0,y0,x0+w,y0-h*f,aqua,1.4,0.38);
+ring(x0+w,y0-h*f,5,aqua,1.6,0.84);
+dash(px,py,px,y0,gold,1,0.57);
+dash(x0,py,px,py,gold,1,0.57);
+line(x0,y0,px,py,aqua,3.5);
+dot(x0,y0,3.4,muted);
+ring(px,py,9,gold,1,0.45);
+dot(px,py,4.7,gold);
+meter("已耗乙酸根",4*u,2,"mmol",blue);
+meter("乙烷",2*f*u,2,"mmol",aqua);

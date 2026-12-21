@@ -1,0 +1,76 @@
+降到一开尔文，转动还能储热吗？
+降至2 K
+降至1 K
+气体降温|沿蓝色容器向下看温标，双原子气体持续降温，右侧金点同步移向更冷处。|T\downarrow
+能级占据|看容器旁上层三个圆圈逐渐变暗，三份指数权重相加，再除以总权重得到占据概率。|p_1=\frac{3e^{-2\theta_r/T}}{1+3e^{-2\theta_r/T}}
+储热退场|右侧金点沿热容曲线下滑，将平均转动能对温度求导，读出指数压低后的储热能力。|C_{V,r}\simeq12Nk_{\mathrm B}(\theta_r/T)^2e^{-2\theta_r/T}
+假设稀薄刚性转子特征温度为10 K，固定体积与分子数，2 K时归一化热容约0.0136，圆圈亮度仅作示意。
+稀薄转子气体
+热容随温度
+缓缓降温
+===画面===
+const u=ease(t,0,0.9), T=lerp(3,k===0?2:1,u), w=exp(-20/T), p=3*w/(1+3*w), c=1200/(T*T)*w;
+const gx=368+(T-0.8)*100, gy=253-(log(c)+17)*11, bright=clip((log(p)+19)/14);
+box(20,18,274,264,faint,0.12,15);
+box(348,18,272,264,faint,0.12,15);
+frame(36,39,122,213,blue,3,0.9,15);
+box(40,43,114,205,blue,0.035,11);
+line(53,33,141,33,muted,3);
+line(66,27,128,27,muted,3);
+line(65,252,58,261,muted,3);
+line(129,252,136,261,muted,3);
+for(let i=0;i<6;i++){
+const px=65+(i%2)*64+6*sin(t*5+i), py=76+floor(i/2)*65+7*cos(t*4+i*2), a=0.5*sin(t*4+i);
+line(px-10*cos(a),py-10*sin(a),px+10*cos(a),py+10*sin(a),ink,3,0.8);
+dot(px-10*cos(a),py-10*sin(a),7,blue);
+dot(px+10*cos(a),py+10*sin(a),9,aqua);
+}
+frame(166,55,9,180,muted,1,0.8,4);
+box(168,57+(3-T)*57,5,176-(3-T)*57,blue,0.8,2);
+dot(170.5,241,8,blue);
+for(let i=0;i<5;i++){
+line(177,62+i*40,183,62+i*40,muted,1);
+}
+arrow(171,30,171,47,aqua,2);
+line(194,220,279,220,aqua,3);
+line(194,102,279,102,violet,3);
+dash(200,109,200,211,muted,1,0.6);
+arrow(200,208,200,116,gold,2,0.2+0.8*bright);
+ring(237,207,10,aqua,2);
+dot(237,207,6,aqua,0.95);
+for(let i=0;i<3;i++){
+const sx=211+i*27;
+ring(sx,89,9,violet,2,0.5);
+dot(sx,89,6,gold,bright);
+line(sx,111,sx,132,gold,2,bright*0.8);
+}
+mark(238,242,"0",muted);
+mark(238,61,"1",violet);
+line(368,253,608,253,muted,2);
+line(368,253,368,34,muted,2);
+arrow(600,253,612,253,muted,2);
+arrow(368,45,368,29,muted,2);
+mark(601,273,"T",ink);
+mark(428,35,"ln(Cᵥ,ᵣ/Nkʙ)",ink);
+for(let i=0;i<4;i++){
+const xx=388+i*60;
+dash(xx,55,xx,253,faint,1);
+}
+for(let i=0;i<4;i++){
+const yy=70+i*52;
+dash(369,yy,603,yy,faint,1);
+}
+for(let i=0;i<80;i++){
+const ta=0.8+2.2*i/80, tb=0.8+2.2*(i+1)/80, ya=253-(log(1200/(ta*ta))-20/ta+17)*11, yb=253-(log(1200/(tb*tb))-20/tb+17)*11;
+line(368+(ta-0.8)*100,ya,368+(tb-0.8)*100,yb,blue,2,0.7);
+if(ta>=T){
+line(368+(ta-0.8)*100,ya,368+(tb-0.8)*100,yb,aqua,3);
+}
+}
+dash(gx,gy,gx,253,gold,1,0.7);
+dash(368,gy,gx,gy,gold,1,0.7);
+ring(588,253-(log(1200/9)-20/3+17)*11,5,muted,2);
+ring(gx,gy,10,gold,1,0.5);
+dot(gx,gy,5,gold);
+meter("温度",T,2,"K",blue);
+meter("转动热容",c,4,"NkB",gold);

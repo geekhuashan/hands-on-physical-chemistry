@@ -1,0 +1,34 @@
+多出的分压花在哪里？
+增加目标覆盖
+以半满时的分压为基准，纵轴Ｌ是分压倍数的自然对数。金点沿蓝线移动，紫段计吸附变弱，红段计空位变少。覆盖率到六成时，两段分别约为２和０．４１，分压约为基准的１１．１倍。
+===画面===
+const th=lerp(0.51,0.60,t);
+const energy=20*(th-0.50);
+const vacant=log(th/(1-th));
+const total=energy+vacant;
+const x=100+4400*(th-0.50);
+const ye=246-78*energy;
+const ya=246-78*total;
+line(78,246,585,246,muted,2);
+line(100,260,100,35,muted,2);
+dash(100,90,550,90,faint,1);
+dash(540,246,540,48,faint,1);
+for(let i=0;i<40;i++){
+const a=0.50+0.10*i/40;
+const c=0.50+0.10*(i+1)/40;
+const xa=100+4400*(a-0.50);
+const xc=100+4400*(c-0.50);
+line(xa,246-78*(20*(a-0.50)+log(a/(1-a))),xc,246-78*(20*(c-0.50)+log(c/(1-c))),blue,3);
+}
+line(100,246,540,90,violet,3);
+dash(100,ya,x,ya,muted,1);
+line(x,246,x,ye,violet,6);
+line(x,ye,x,ya,red,6);
+dot(x,ye,5,violet);
+dot(x,ya,7,gold);
+mark(585,275,"θ",ink);
+mark(77,35,"L",ink);
+mark(100,275,"0.5",muted);
+mark(540,275,"0.6",muted);
+meter("对数增量",total,2,"",gold);
+meter("分压倍数",exp(total),1,"",blue);

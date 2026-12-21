@@ -1,0 +1,35 @@
+薄层里的钠怎样算成通量？
+调强左向电场
+图中放大了薄层厚度。场强为每米十伏时，钠在一秒内向左漂移零点五微米。门面积乘以薄层厚度，再乘浓度c，得到这段时间内因漂移过门的钠量。除以门面积和计时长度，就得到迁移通量的大小。
+===画面===
+const e=5+10*t
+const d=5.0e-8*e*1e6
+const w=400*d
+box(57,77,518,151,aqua,0.08,10)
+frame(57,77,518,151,muted,2,0.8,10)
+line(57,77,99,49,muted,2)
+line(99,49,617,49,muted,2)
+line(575,77,617,49,muted,2)
+line(617,49,617,200,muted,2)
+line(575,228,617,200,muted,2)
+box(214,77,w,151,gold,0.23)
+line(214,77,256,49,blue,3)
+line(256,49,256+w,49,gold,3)
+line(214+w,77,256+w,49,gold,3)
+line(214+w,77,214+w,228,gold,3)
+line(214,228,214+w,228,gold,3)
+line(214,77,214,228,blue,5)
+for(let i=0;i<12;i++){
+const x=239+50*(i-4*floor(i/4))
+const y=104+37*floor(i/4)
+dot(x,y,5,x<214+w?gold:aqua)
+}
+arrow(209+w,61,220,61,violet,3)
+line(214,236,214,256,muted,1)
+line(214+w,236,214+w,256,muted,1)
+line(214,248,214+w,248,gold,2)
+mark(214+w/2,269,"d",gold)
+mark(184,152,"A",blue)
+mark(546,151,"c",ink)
+meter("场强",e,1,"V/m",violet)
+meter("漂移厚度",d,2,"μm",blue)

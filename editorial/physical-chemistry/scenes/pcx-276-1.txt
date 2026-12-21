@@ -1,0 +1,36 @@
+单球的分压为什么要平方？
+沿平衡加压
+一颗紫色双球拆成两颗蓝色单球，所以单球的计量数是＋2。把同一个分压比放在蓝色方块的两条边上，面积就从0.25增到约0.30再继续长大。紫尺代表双球的分压比，计量数是−1，所以用面积除以紫尺读数。
+===画面===
+const p = 1+t
+const y = 1/(0.5+sqrt(0.25+2*p))
+const a = p*y
+const b = p*(1-y)
+const s = 160*a
+const d = 160*b
+oval(271,47,13,9,violet,0.22)
+dot(266,47,6,violet)
+dot(276,47,6,violet)
+arrow(292,47,332,47,muted,2)
+dot(351-9*t,47,6,blue)
+dot(367+9*t,47,6,blue)
+frame(118,85,160,160,faint,1)
+box(118,245-s,s,s,blue,0.16)
+frame(118,245-s,s,s,blue,2)
+line(108,245-s,108,245,blue,2)
+line(103,245-s,113,245-s,blue,2)
+line(103,245,113,245,blue,2)
+line(118,256,118+s,256,blue,2)
+line(118,251,118,261,blue,2)
+line(118+s,251,118+s,261,blue,2)
+mark(78,245-s/2,"A",blue)
+mark(118+s/2,277,"A",blue)
+dash(348,217,553,217,faint,1)
+line(348,205,348+d,205,violet,4)
+line(348,197,348,213,violet,2)
+line(348+d,197,348+d,213,violet,2)
+dash(508,193,508,234,muted,1)
+mark(348+d/2,175,"A₂",violet)
+mark(508,255,"p°",muted)
+meter("单球平方",a*a,3,"",blue)
+meter("双球分压比",b,3,"",violet)

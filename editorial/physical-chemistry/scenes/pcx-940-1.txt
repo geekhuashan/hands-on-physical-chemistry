@@ -1,0 +1,32 @@
+横边收短，怎么反倒多出地？
+收短横边
+上下两道蓝栏各收一米，左右两道青栏就各放一米，所以2x＋2y一直是24米。看蓝色横边x和青色竖边y，格子随围栏变成7列、每列5格。每格是一平方米，所以A＝xy，从32增到35平方米。
+===画面===
+const x=8-t
+const y=4+t
+const left=147
+const base=239
+const s=39
+const w=s*x
+const h=s*y
+const top=base-h
+const right=left+w
+box(left,top,w,h,aqua,0.18,0)
+for(let i=1;i<8;i++){
+line(left+i*s,top,left+i*s,base,muted,1,0.42)
+}
+for(let i=1;i<5;i++){
+line(left,base-i*s,right,base-i*s,muted,1,0.42)
+}
+line(left,top,right,top,blue,5,1)
+line(left,base,right,base,blue,5,1)
+line(left,top,left,base,aqua,5,1)
+line(right,top,right,base,aqua,5,1)
+dot(left,top,6,ink)
+dot(right,top,6,ink)
+dot(left,base,6,ink)
+dot(right,base,6,ink)
+mark(left+w/2,263,"x",blue)
+mark(119,top+h/2,"y",aqua)
+meter("横边",x,2,"米",blue)
+meter("面积",x*y,2,"平方米",aqua)

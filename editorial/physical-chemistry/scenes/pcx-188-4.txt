@@ -1,0 +1,37 @@
+高度变了，为什么比值没变？
+加宽温度片
+把T画成宽，把恒定的B画成高，铺满的面积就代表Gᴱ。蓝片对应300开尔文，右端琥珀新片铺满时再添30开尔文，面积从600增到660焦耳每摩尔。拿面积除以总宽，读回的始终是同一片高B。
+===画面===
+const T=300+30*t
+const B=2
+const G=T*B
+const x0=68
+const s=1.5
+const x1=x0+300*s
+const x=x0+T*s
+const y=104
+const h=48*B
+const z=y+h
+box(x0,y,300*s,h,blue,0.24)
+frame(x0,y,300*s,h,blue,2)
+for(let i=0;i<9;i++){
+const u=x0+(i+1)*30*s
+line(u,y,u,z,blue,1,0.36)
+}
+if(t>0){
+box(x1,y,x-x1,h,gold,0.43)
+}
+line(x1,y,x,y,gold,2)
+line(x1,z,x,z,gold,2)
+line(x,y-9,x,z+9,gold,3)
+line(48,y,48,z,muted,1.5)
+line(43,y,53,y,muted,1.5)
+line(43,z,53,z,muted,1.5)
+mark(33,(y+z)/2,"B",ink)
+line(x0,233,x,233,muted,1.5)
+line(x0,227,x0,239,muted,1.5)
+line(x,227,x,239,muted,1.5)
+mark((x0+x)/2,261,"T",ink)
+mark((x0+x)/2,69,"Gᴱ",ink)
+meter("水浴温度",T,1,"K",blue)
+meter("超额自由能",G,1,"J/mol",gold)

@@ -1,0 +1,30 @@
+外圈的胶到底慢了多少？
+向外选取薄环
+蓝圈是棒面，金圈是选中的胶环，箭头沿圆周指着胶的运动方向。按正文算例取a为1厘米、Ω为2弧度每秒，金圈的r从a增到2a时，vθ从0.020降到0.010米每秒，正好减半。
+===画面===
+ring(310,150,112,faint,1)
+const a=0.01;
+const omega=2;
+const q=1+t;
+const r=a*q;
+const v=omega*a*a/r;
+const radius=50*q;
+const theta=omega*a*a/r/r*0.5;
+const x=310+radius*cos(theta);
+const y=150-radius*sin(theta);
+const length=2400*v;
+oval(310,150,50,50,blue,0.16)
+ring(310,150,50,blue,3)
+ring(310,150,radius,gold,3)
+dash(310,150,x,y,muted,1)
+line(310,150,360,150,blue,2)
+dot(310,150,3,ink)
+dot(x,y,5,gold)
+arrow(x,y,x-length*sin(theta),y-length*cos(theta),gold,4)
+arc(310,150,24,-theta,0,aqua,2)
+mark(335,174,"a",blue)
+mark(310+0.63*radius*cos(theta),132-0.63*radius*sin(theta),"r",ink)
+mark(x+30,y+18,"vθ",gold)
+mark(310,276,"Ω",aqua)
+meter("离轴距离",r*100,2,"厘米",gold)
+meter("圆周速度",v,3,"米每秒",blue)

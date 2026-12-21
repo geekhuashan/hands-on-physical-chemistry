@@ -1,0 +1,82 @@
+同一摩尔甲烷升温后少放多少热？
+升至318 K
+升至308 K
+同温起算|左边两个气室分别装反应物和产物，拖动滑条，让它们从同一温度一起升温。|T=298\,\mathrm{K}+\Delta T
+比较热容|看两室底部从同一基线长出的焓增量，产物一侧长得更快，两边热容相减得到右图平线的高度。|\Delta_r C_{p,m}=104.3-94.5=9.8
+累计面积|金点向右走过的温宽乘以平线高度，青色面积就是增加的反应焓，也等于热值的减少量。|-\Delta Q\approx9.8\,\Delta T
+假设定压、理想气体且热容恒定，产物中的水按蒸气计，每摩尔甲烷的两端同升二十开尔文，热值少一百九十六焦耳。
+反应物与产物
+热容差与面积
+同步升温
+===画面===
+const span=k===0?20:10, u=ease(t,0,0.92), dT=span*u, cpR=94.5, cpP=104.3, cpD=cpP-cpR, loss=cpD*dT;
+const base=248, hR=112*cpR*dT/(cpP*20), hP=112*dT/20;
+const x0=380, y0=246, xEnd=600, xNow=x0+10*dT, xTarget=x0+10*span, yCp=y0-14*cpD;
+box(28,46,122,222,blue,0.09,14);
+box(162,46,122,222,aqua,0.09,14);
+frame(28,46,122,222,muted,1.5,14);
+frame(162,46,122,222,muted,1.5,14);
+mark(89,29,"R",blue);
+mark(223,29,"P",aqua);
+line(39,123,139,123,muted,1,0.55);
+line(173,123,273,123,muted,1,0.55);
+box(76,133,26,116,faint,0.35,4);
+box(210,133,26,116,faint,0.35,4);
+for(let i=0;i<6;i++){
+const tick=base-22*i;
+line(62,tick,70,tick,muted,1,0.65);
+line(196,tick,204,tick,muted,1,0.65);
+}
+if(dT>0){
+box(76,base-hR,26,hR,blue,0.56,3);
+box(210,base-hP,26,hP,aqua,0.56,3);
+}
+dash(103,base-hR,244,base-hR,blue,1,0.65);
+dash(236,base-hP,266,base-hP,aqua,1,0.8);
+line(58,base,118,base,muted,1.5);
+line(192,base,252,base,muted,1.5);
+dot(89,base-hR,3,gold);
+dot(223,base-hP,3,gold);
+for(let i=0;i<3;i++){
+const phase=30*t+0.75*dT+i*2.1, ax=55+34*i+4*sin(phase), ay=82+8*cos(phase*0.8), bx=189+34*i+4*cos(phase), by=82+8*sin(phase*0.8);
+oval(ax,ay,14,14,blue,0.12);
+oval(bx,by,14,14,aqua,0.12);
+if(i===0){
+dot(ax,ay,5,blue);
+dot(ax-7,ay-6,2.6,ink);
+dot(ax+7,ay-6,2.6,ink);
+dot(ax-7,ay+6,2.6,ink);
+dot(ax+7,ay+6,2.6,ink);
+dot(bx,by,4.5,blue);
+dot(bx-8,by,3.8,violet);
+dot(bx+8,by,3.8,violet);
+}else{
+dot(ax-4,ay,4.2,violet);
+dot(ax+4,ay,4.2,violet);
+dot(bx,by-2,4.5,violet);
+dot(bx-6,by+5,2.7,ink);
+dot(bx+6,by+5,2.7,ink);
+}
+}
+for(let i=1;i<5;i++){
+line(x0,y0-42*i,xEnd,y0-42*i,faint,1,0.45);
+line(x0+50*i,52,x0+50*i,y0,faint,1,0.45);
+}
+arrow(x0,y0,610,y0,muted,1.5);
+arrow(x0,y0,x0,48,muted,1.5);
+mark(367,37,"ΔCp",muted);
+mark(599,269,"T",muted);
+dash(xTarget,y0,xTarget,yCp,muted,1.5,0.8);
+dash(xTarget,yCp,xEnd,yCp,aqua,1.5,0.35);
+line(x0,yCp,xTarget,yCp,aqua,2,0.62);
+if(dT>0){
+box(x0,yCp,xNow-x0,y0-yCp,aqua,0.24);
+line(x0,yCp,xNow,yCp,aqua,2.5);
+}
+dash(xNow,yCp,xNow,y0,gold,1.5,0.9);
+ring(xTarget,yCp,6,aqua,1.5,0.85);
+dot(x0,yCp,3,aqua);
+dot(xNow,yCp,4.5,gold);
+dot(xNow,y0,3,gold);
+meter("共同温度",298+dT,1,"K",blue);
+meter("热值减少",loss,1,"J/mol",aqua);

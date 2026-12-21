@@ -1,0 +1,30 @@
+管子变粗，为何反倒升得低？
+增大管半径
+管壁完全润湿，蓝柱始终处于平衡。半径由五十微米增至一百微米，整圈上拉力翻倍，截面积变为四倍，平衡高度因此减半。金箭头代表整圈上拉力，红箭头代表水柱重量，两者始终等大反向。
+===画面===
+const r=0.000050+0.000050*t;
+const scale=r/0.000050;
+const h=2*0.072/(1000*9.8*r);
+const height=175/scale;
+const rx=43*scale;
+const top=245-height;
+const arrowLength=18*scale;
+const rim=top-15*scale;
+dash(150,245,485,245,muted,1.5)
+box(310-rx,top,2*rx,height,blue,0.18)
+oval(310,245,rx,15*scale,blue,0.22)
+oval(310,top,rx,15*scale,aqua,0.45)
+line(310-rx,top-16,310-rx,251,muted,2)
+line(310+rx,top-16,310+rx,251,muted,2)
+arrow(310,rim,310,rim-arrowLength,gold,4)
+arrow(310,top+height/2,310,top+height/2+arrowLength,red,4)
+line(310,245,310+rx,245,ink,2)
+mark(310+rx/2,219,"r",ink)
+line(465,top,465,245,aqua,2)
+line(456,top,474,top,aqua,2)
+line(456,245,474,245,aqua,2)
+mark(493,(top+245)/2,"h",aqua)
+mark(192,rim-arrowLength/2,"Fγ",gold)
+mark(192,top+height/2+arrowLength/2,"mg",red)
+meter("半径",r*1000000,0,"μm",blue)
+meter("平衡高度",h,3,"m",aqua)

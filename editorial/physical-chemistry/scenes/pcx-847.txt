@@ -1,0 +1,74 @@
+把两颗球拉开，能看出动能占几成吗？
+基态 v=0
+第一激发态 v=1
+拉开粒子|左边两颗粒子从平衡位置对称拉开，右边金点沿势能曲线上升，位移翻倍时势能变成四倍。|V=\frac12 kx^2
+顺坡回拉|左边青箭头指回平衡位置，右边金点处的切线越陡，回拉越强，位移乘斜率恰为势能的两倍。|2\langle T\rangle=\langle xV'\rangle=2\langle V\rangle
+读出均分|金点滑到均方根位移处，右侧读数就是平均势能，再用总能量减去这一份便得到同样多的平均动能。|\langle T\rangle=\langle V\rangle=\frac{E_v}{2}
+假设角频率为2.00×10¹⁴弧度每秒，拉开仅作示意，基态终点读到5.275仄焦，每仄焦等于10⁻²¹焦耳。
+双粒子示意
+位移与势能
+缓缓拉开
+===画面===
+const u=ease(t,0,0.94), rms=sqrt(k+0.5), q=u*rms, quantum=21.1, potential=0.5*quantum*q*q;
+const left=156-38*q, right=156+38*q, cx=483, cy=240, sx=60, sy=5.35;
+const px=cx+sx*q, py=cy-sy*potential, endX=cx+sx*rms, endY=cy-sy*0.5*quantum*rms*rms;
+box(24,25,266,247,faint,0.17,18);
+frame(24,25,266,247,faint,1,0.65,18);
+line(43,126,271,126,faint,1);
+dash(156,45,156,160,muted,1,0.55);
+ring(109,98,16,muted,1,0.65);
+ring(203,98,16,muted,1,0.65);
+line(109,98,203,98,muted,1,0.35);
+const a=left-47, b=right+47;
+for(let i=0;i<12;i++){
+const f=i/12, g=(i+1)/12, y0=i===0?98:98+8*cos(pi*i), y1=i===11?98:98+8*cos(pi*(i+1));
+line(lerp(a,b,f),y0,lerp(a,b,g),y1,blue,2);
+}
+dot(a,98,16,blue);
+dot(b,98,16,blue);
+dot(a-5,93,4,ink,0.35);
+dot(b-5,93,4,ink,0.35);
+if(q>0.06){
+arrow(a-9-15*q,63,a-9,63,aqua,2);
+arrow(b+9+15*q,63,b+9,63,aqua,2);
+}
+line(203,126,203+38*q,126,gold,2);
+dot(203+38*q,126,3,gold);
+line(45,240,267,240,muted,1);
+dash(156,168,156,240,muted,1,0.55);
+for(let i=0;i<48;i++){
+const z=-2.35+4.7*i/48, w=-2.35+4.7*(i+1)/48;
+const p=exp(-z*z)*(k===0?1:2*z*z), r=exp(-w*w)*(k===0?1:2*w*w);
+line(156+46*z,240,156+46*z,240-52*p,violet,3,0.26);
+line(156+46*z,240-52*p,156+46*w,240-52*r,violet,2);
+}
+dash(156+46*q,171,156+46*q,240,gold,1,0.65);
+dot(156+46*q,240,4,gold);
+mark(271,253,"x",muted);
+mark(39,181,"ρ",violet);
+for(let i=0;i<4;i++){
+const gy=cy-48*(i+1);
+line(365,gy,604,gy,faint,1,0.55);
+}
+arrow(358,cy,610,cy,muted,1.5);
+arrow(cx,260,cx,29,muted,1.5);
+mark(600,260,"x",muted);
+mark(464,34,"V",muted);
+dash(cx,endY,endX,endY,violet,1,0.65);
+dash(endX,endY,endX,cy,violet,1,0.65);
+for(let i=0;i<64;i++){
+const z=-1.8+3.6*i/64, w=z+3.6/64;
+const za=min(q,z), wa=min(q,w);
+line(cx+sx*z,cy-sy*0.5*quantum*z*z,cx+sx*w,cy-sy*0.5*quantum*w*w,blue,2,0.86);
+if(z>=0&&z<q){
+line(cx+sx*za,cy-sy*0.5*quantum*za*za,cx+sx*wa,cy-sy*0.5*quantum*wa*wa,gold,3);
+}
+}
+ring(endX,endY,6,violet,1.5);
+dash(px,py,px,cy,gold,1,0.64);
+dash(cx,py,px,py,gold,1,0.64);
+const half=min(17,33/(1+q)), tilt=sy*quantum*q/sx;
+line(px-half,py+half*tilt,px+half,py-half*tilt,aqua,2,ease(t,0.24,0.42));
+dot(px,py,4.5,gold);
+meter("示意位移",q,3,"ℓ",blue);
+meter("势能",potential,k===0?3:4,"zJ",gold);

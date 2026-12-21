@@ -1,0 +1,27 @@
+链少一半，成环有多慢？
+拉大溶液体积
+示意中蓝色短链的总数没变，槽宽加倍时，同样大的虚线框里从六条变成三条，浓度 c 就减半。青色小环示意一条链就能闭合。每条链成环的速率 k₁ 固定，所以每升的成环事件率 k₁c 也减半。
+===画面===
+const v=1+t
+const c=1/v
+const w=240*v
+box(75,70,w,151,blue,0.08,12)
+frame(75,70,w,151,blue,2,0.65,12)
+for(let i=0;i<6;i++){
+const x=95+(24+36*i)*v
+const y=123+44*(i-2*floor(i/2))
+arc(x,y,11,0.24*pi,1.76*pi,blue,3)
+dot(x+8,y-8,3,blue)
+dot(x+8,y+8,3,blue)
+}
+dash(84,84,315,84,muted,1.5)
+dash(315,84,315,207,muted,1.5)
+dash(315,207,84,207,muted,1.5)
+dash(84,207,84,84,muted,1.5)
+arrow(555,145,573,145,aqua,2)
+ring(593,145,12,aqua,3)
+dot(605,145,3,aqua)
+mark(200,53,"c",ink)
+mark(585,189,"k₁",ink)
+meter("原料浓度",c,2,"mmol/L",blue)
+meter("成环事件率",20*c,1,"μmol/(L·s)",aqua)

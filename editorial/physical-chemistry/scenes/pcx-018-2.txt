@@ -1,0 +1,35 @@
+球壳大了，密度怎么还会降？
+增大速率
+左边是等厚球壳的示意，箭头长度是v。半径翻倍时，球壳表面能排下四倍的速度状态。青色随e⁻ᵃᵛ²变淡，每个状态的权重在降。右边金点把两项乘起来看，过峰顶后，权重降得比壳面长得快。
+===画面===
+const a=6.64e-27/(2*1.38e-23*300)
+const c=4*pi*pow(a/pi,1.5)
+const v=lerp(300,2500,t)
+const r=0.041*v
+const w=exp(-a*v*v)
+const f=c*v*v*w
+const xp=321+270/(2800*sqrt(a))
+dash(xp,245,xp,70,faint,1)
+line(321,245,600,245,muted,1)
+line(321,245,321,46,muted,1)
+ring(155,150,r+5,aqua,9,0.10+0.8*w)
+ring(155,150,r+9,aqua,1,0.55)
+ring(155,150,r,aqua,1,0.65)
+oval(155,150,r,0.30*r,aqua,0.10+0.32*w)
+line(155-r,150,155+r,150,aqua,1,0.45)
+arrow(155,150,155+0.8*r,150-0.6*r,gold,3)
+dot(155,150,3,ink)
+mark(165+0.8*r,126-0.6*r,"v",gold)
+for(let i=0;i<80;i++){
+const u=35*i
+const q=u+35
+line(321+270*i/80,245-195000*c*u*u*exp(-a*u*u),321+270*(i+1)/80,245-195000*c*q*q*exp(-a*q*q),blue,2)
+}
+const x=321+270*v/2800
+const y=245-195000*f
+dash(x,245,x,y,gold,1)
+dot(x,y,5,gold)
+mark(295,49,"f(v)",ink)
+mark(605,269,"v",ink)
+meter("速率",v,0,"m/s",gold)
+meter("速率密度",1000*f,2,"s/km",blue)

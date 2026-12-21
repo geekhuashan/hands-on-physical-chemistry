@@ -1,0 +1,31 @@
+减去的那一项怎样抵消吸热？
+增加汽化量
+正己烷在正常沸点汽化，金箭头表示焓增。紫箭头中的T是沸点，S表示累计熵增，负号表示扣除。每汽化一摩尔，吸热约28.9千焦，熵增约84.5焦每开尔文。两箭头始终等长反向，合计为零。
+===画面===
+const n=0.1+0.9*t;
+const q=28900*n;
+const s=q/342;
+const h=180*n;
+const top=245-h;
+frame(100,45,440,210,faint,1);
+line(145,245,495,245,muted,2);
+dash(145,top,495,top,muted,1);
+for(let i=0;i<10;i++){
+const part=clip(10*n-i);
+const by=245-18*i;
+if(part>0){
+frame(245,by-18*part,150,18*part,gold,1,0.8);
+line(246,by-9*part,394,by-9*part,gold,8,0.18);
+}
+}
+arrow(195,245,195,top,gold,4);
+arrow(445,top,445,245,violet,4);
+line(198,top,242,top,gold,2);
+line(398,top,442,top,violet,2);
+line(198,245,242,245,gold,2);
+line(398,245,442,245,violet,2);
+mark(155,top-19,"ΔH",gold);
+mark(475,top-19,"−TS",violet);
+mark(320,270,"0",ink);
+meter("吸热",q/1000,1,"kJ",gold)
+meter("熵增",s,1,"J/K",violet)

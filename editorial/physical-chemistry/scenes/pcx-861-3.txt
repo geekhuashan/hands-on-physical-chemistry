@@ -1,0 +1,33 @@
+贴住青线后还差多少？
+继续补全基组
+金钉沿竖尺下降，位置按能量同比例绘制，连续运动只作示意。从−2.85000到−2.86100 Ha降了0.01100 Ha，距青线还约0.00068 Ha。青线到紫线仍有约0.04204 Ha，向下的紫箭头让相关能的负号有了方向。
+===画面===
+const hf=-2.86168;
+const exact=-2.90372;
+const residual=0.01168*exp(-2*log(0.01168/0.00068)*t);
+const energy=hf+residual;
+const y=55+(-2.85-energy)*3600;
+const yh=55+(-2.85-hf)*3600;
+const ye=55+(-2.85-exact)*3600;
+line(173,42,173,265,muted,2);
+for(let i=0;i<6;i++){
+const yy=55+36*i;
+line(166,yy,180,yy,muted,2);
+}
+mark(143,43,"E",ink);
+line(190,yh,514,yh,aqua,3);
+line(190,ye,514,ye,violet,3);
+mark(550,yh,"HF",aqua);
+mark(550,ye,"ex",violet);
+dash(190,55,400,55,faint,2);
+dash(190,y,400,y,gold,1);
+line(277,yh,277,y,gold,5,0.7);
+dot(277,y,8,gold);
+line(277,y,316,y,gold,3);
+mark(339,y-3,"Eₘ",gold);
+arrow(440,yh+6,440,ye-7,violet,4);
+line(428,yh,452,yh,violet,2);
+line(428,ye,452,ye,violet,2);
+mark(480,(yh+ye)/2,"ΔE",violet);
+meter("当前能量",energy,5,"Ha",gold);
+meter("距青线",residual,5,"Ha",aqua);

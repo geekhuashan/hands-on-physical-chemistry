@@ -1,0 +1,28 @@
+多等一秒怎么变成四倍？
+拉长经过时间
+把正文的平方项画成示意正方形，每条边都代表t除以1秒。金框从边长1扩到2，便能装下四块原来的蓝色小方形，面积由1变4。再乘式前的0.01，c_C就从约0.01变成0.04毫摩尔每升，仍是短时近似。
+===画面===
+const s=1+t;
+const side=94*s;
+const x=320-side/2;
+const y=150-side/2;
+const c=0.01*s*s;
+dash(205,56,435,56,faint,1);
+dash(205,244,435,244,faint,1);
+box(x,y,side,side,gold,0.16);
+box(x,y,94,94,blue,0.23);
+frame(x,y,94,94,blue,2);
+line(x+94,y,x+94,y+side,blue,2,0.65);
+line(x,y+94,x+side,y+94,blue,2,0.65);
+frame(x,y,side,side,gold,3);
+line(x,257,x+side,257,muted,1);
+line(x,252,x,262,muted,1);
+line(x+side,252,x+side,262,muted,1);
+line(x-20,y,x-20,y+side,muted,1);
+line(x-25,y,x-15,y,muted,1);
+line(x-25,y+side,x-15,y+side,muted,1);
+mark(320,278,"t/1s",gold);
+mark(x-49,150,"t/1s",gold);
+mark(x+47,y+47,"1",blue);
+meter("经过时间",s,2,"s",gold);
+meter("近似成品",c,4,"mmol L⁻¹",gold);

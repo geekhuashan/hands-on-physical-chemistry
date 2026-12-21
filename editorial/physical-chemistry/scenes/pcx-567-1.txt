@@ -1,0 +1,29 @@
+升温怎么把两个因子都放大？
+调高温度
+蓝色宽度对应温度幂 Tᵐ，青绿标尺的高度对应指数因子，矩形面积与速率常数成正比。取 m＝2，温度从293升到313开尔文，两个因子都增大，面积约为起点的3.26倍。
+===画面===
+const temperature=293+20*t
+const powerRatio=pow(temperature/293,2)
+const exponentialRatio=exp(40000/8.314*(1/293-1/temperature))
+const width=340*powerRatio
+const height=68*exponentialRatio
+const left=126
+const bottom=244
+const top=bottom-height
+box(left,top,width,height,aqua,0.16)
+box(left,top,width,height-68,aqua,0.21)
+box(left+340,top,width-340,height,blue,0.17)
+frame(left,top,width,height,blue,2)
+dash(left,bottom-68,left+340,bottom-68,muted,2)
+dash(left+340,bottom-68,left+340,bottom,muted,2)
+line(left,bottom+12,left+width,bottom+12,blue,2)
+line(left,bottom+7,left,bottom+17,blue,2)
+line(left+width,bottom+7,left+width,bottom+17,blue,2)
+line(left-16,top,left-16,bottom,aqua,2)
+line(left-21,top,left-11,top,aqua,2)
+line(left-21,bottom,left-11,bottom,aqua,2)
+mark(left-48,(top+bottom)/2,"exp",aqua)
+mark(left+width/2,278,"Tᵐ",blue)
+mark(left+width/2,top+height*0.32,"k",ink)
+meter("温度",temperature,1,"K",blue)
+meter("速率倍数",powerRatio*exponentialRatio,2,"倍",aqua)

@@ -1,0 +1,80 @@
+擦边飞的水分子能撞上袋壁吗？
+原文密度
+两倍密度
+圈住袋壁|顺着金箭头看水分子飞向袋壁，方向越贴着壁面，同样时间内能赶到的气层就越薄。|v_z^+=\max(v\cos\theta,0)
+逐圈累加|沿横轴从直冲扫到擦边，把各方向窄带的份额乘上法向比例，金点就沿累计曲线上升。|R(\theta)=nA\bar v\sin^2\theta/4
+算出撞数|把累计的法向速度乘上数密度和方格面积，扫完整个朝壁半球就得到每秒总撞数。|R=nA\bar v/4
+假设近壁水汽约五摄氏度且方向均匀，左图以平均速率和零点一纳秒放大示意，直冲时能赶到的气层厚约五十七纳米。
+起雾保鲜袋
+累计撞击率
+扫向贴壁方向
+===画面===
+const angle=pi/2*ease(t,0,0.94), normal=cos(angle), sideways=sin(angle), density=1+k;
+const total=1.43*density, partial=total*sideways*sideways, depth=126*normal, rise=64*sideways;
+const wall=247, start=wall-depth, edge=122, axisX=374, axisY=247, span=220, scale=62;
+const pointX=axisX+span*angle/(pi/2), pointY=axisY-scale*partial;
+box(30,36,238,231,blue,0.10,26);
+frame(30,36,238,231,blue,2,0.73,26);
+line(46,54,248,54,muted,3,0.75);
+line(46,61,248,61,blue,2,0.62);
+line(50,248,234,250,blue,1,0.5);
+line(236,63,246,99,blue,1,0.55);
+line(235,247,246,224,blue,1,0.55);
+box(247,75,12,157,blue,0.26,6);
+for(let i=0;i<12;i++){
+const dropY=83+12*i, dropX=244-3*cos(i*2.4);
+oval(dropX,dropY,2+i%3,3+i%2,aqua,0.62);
+dot(dropX,dropY-1,1,ink,0.65);
+}
+frame(240,116,18,72,aqua,1,0.85,3);
+line(wall,edge,wall,182,aqua,3);
+dash(108,edge,wall,edge,blue,1,0.45);
+dash(108,182,wall,182,blue,1,0.45);
+dash(121,edge,121,182,blue,1,0.45);
+for(let i=0;i<20;i++){
+const fraction=i/19, sliceX=wall-depth*fraction, sliceY=edge+rise*fraction;
+line(sliceX,sliceY,sliceX,sliceY+60,aqua,1,0.20);
+}
+line(wall,edge,start,edge+rise,aqua,1,0.74);
+line(wall,182,start,182+rise,aqua,1,0.74);
+line(start,edge+rise,start,182+rise,aqua,2,0.8);
+for(let i=0;i<24;i++){
+const lane=(i%6+0.5)/6, phase=(floor(i/6)+0.34+0.12*sin(i*4)+1.35*t), fraction=1-(phase-floor(phase));
+const particleX=wall-depth*fraction, particleY=edge+60*lane+rise*fraction;
+if(i<12*density){
+dot(particleX,particleY,2.3,ink,0.54);
+}
+}
+dash(111,152,wall,152,muted,1,0.64);
+arrow(start,152+rise,wall,152,gold,2,0.95);
+dot(wall,152,3.5,gold);
+if(depth>9){
+line(start,106,start,114,gold,1);
+line(start,110,wall,110,gold,1);
+line(wall,106,wall,114,gold,1);
+}
+arrow(62,91,104,91,muted,1.5,0.8);
+mark(53,91,"z",muted);
+for(let i=0;i<5;i++){
+const gridX=axisX+span*i/4, gridY=axisY-scale*0.72*i;
+line(gridX,58,gridX,axisY,faint,1,0.4);
+line(axisX,gridY,594,gridY,faint,1,0.4);
+}
+arrow(axisX,axisY,axisX,45,muted,1.5);
+arrow(axisX,axisY,606,axisY,muted,1.5);
+mark(358,49,"R",muted);
+mark(608,266,"θ",muted);
+for(let i=0;i<72;i++){
+const a=i/72, b=(i+1)/72, sa=sin(a*pi/2), sb=sin(b*pi/2);
+const current=min(b,angle/(pi/2)), sc=sin(current*pi/2);
+line(axisX+span*a,axisY-scale*total*sa*sa,axisX+span*b,axisY-scale*total*sb*sb,blue,2,0.55);
+if(current>a){
+line(axisX+span*a,axisY-scale*total*sa*sa,axisX+span*current,axisY-scale*total*sc*sc,aqua,3);
+}
+}
+dash(pointX,pointY,pointX,axisY,gold,1,0.65);
+dash(axisX,pointY,pointX,pointY,gold,1,0.65);
+ring(594,axisY-scale*total,4,blue,1.5);
+dot(pointX,pointY,4.5,gold);
+meter("气层厚度",abs(57.2*normal)<1e-10?0:57.2*normal,1,"nm",blue);
+meter("累计撞率",partial*1e21,2,"次/s",blue);

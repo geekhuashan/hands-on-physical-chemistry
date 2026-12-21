@@ -1,0 +1,41 @@
+两相的碳怎么加回原数？
+逐段称碳
+上面青段和紫段按钢的质量分长短，分别对应fα和fβ。金线每扫过一截，就按该相的x算出碳量，添进下方同色的碳账。紫段虽只有约11.1克，却贡献了约0.74克碳，两段合起来正好是0.76克。
+===画面===
+const rich = (0.76 - 0.022) / (6.67 - 0.022)
+const lean = 1 - rich
+const split = 52 + 536 * lean
+const scan = 52 + 536 * t
+const leanCarbon = min(t,lean) * 0.022
+const richCarbon = max(0,t-lean) * 6.67
+const leanWidth = 536 * lean * 0.022 / 0.76
+const carbonEnd = 52 + 536 * (leanCarbon + richCarbon) / 0.76
+box(52,86,536*lean,72,aqua,0.27)
+box(split,86,536*rich,72,violet,0.33)
+for(let i=0;i<26;i++){
+const x = 63 + 19 * i
+if(x<split-8){
+line(x,150,x+7,94,aqua,1,0.48)
+}
+}
+for(let i=0;i<5;i++){
+const x = split + 8 + 9 * i
+line(x,150,x+5,94,violet,2,0.63)
+}
+frame(52,86,536,72,ink,2)
+line(split,86,split,158,ink,2)
+mark((52+split)/2,58,"α",ink)
+mark((split+588)/2,58,"β",ink)
+dash(52+leanWidth,217,52+leanWidth,251,muted,1,0.65)
+if(t>0){
+box(52,217,536*leanCarbon/0.76,34,aqua,0.8)
+}
+if(t>lean){
+box(52+leanWidth,217,536*richCarbon/0.76,34,violet,0.8)
+}
+frame(52,217,536,34,muted,2,0.85)
+line(scan,77,scan,169,gold,3)
+arrow(scan,172,carbonEnd,211,gold,2,0.85)
+mark(33,234,"C",ink)
+meter("扫过的钢",100*t,1,"g",gold)
+meter("累计碳量",leanCarbon+richCarbon,3,"g",blue)

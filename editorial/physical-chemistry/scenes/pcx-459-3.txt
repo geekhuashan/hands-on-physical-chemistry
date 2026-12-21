@@ -1,0 +1,32 @@
+为什么要除以四个F？
+改变自由能
+示意取同一摩尔反应的不同自由能增量。四格的总宽固定为4F，蓝色面积代表ΔᵣG，高度就是Uᵣ。把面积增到482425焦耳，宽仍是385940库仑，所以高度是1.25伏。
+===画面===
+const charge = 4*96485
+const voltage = 1+0.5*t
+const energy = charge*voltage
+const bottom = 224
+const top = bottom-96*voltage
+box(100,top,424,bottom-top,blue,0.22)
+frame(100,top,424,bottom-top,blue,2)
+for(let i=0;i<3;i++){
+const x = 206+106*i
+line(x,top,x,bottom,blue,2)
+}
+dash(100,128,524,128,muted,1)
+line(100,236,206,236,muted,1)
+line(100,231,100,241,muted,1)
+line(206,231,206,241,muted,1)
+mark(153,254,"F",ink)
+line(100,266,524,266,muted,1)
+line(100,260,100,272,muted,1)
+line(524,260,524,272,muted,1)
+box(286,253,52,25,faint,1,4)
+mark(312,266,"4F",ink)
+line(548,top,548,bottom,gold,2)
+line(541,top,555,top,gold,2)
+line(541,bottom,555,bottom,gold,2)
+mark(581,(top+bottom)/2,"Uᵣ",ink)
+mark(312,top-22,"ΔᵣG",blue)
+meter("自由能增量",energy,0,"J/mol",blue)
+meter("可逆电压",voltage,3,"V",gold)

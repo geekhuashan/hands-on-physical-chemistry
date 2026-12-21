@@ -1,0 +1,68 @@
+谁加倍会让初速变成四倍？
+只加倍A
+只加倍B
+配好两杯|左杯保留基准配方，右杯随滑条换用新配方，只增加一种反应物的初浓度。|r_0=ka^\alpha b^\beta
+相除取对数|用右杯初速除以左杯初速，固定的因子约掉。x 是所调反应物的初浓度与其基准值之比，n 是该反应物的分级数。右图金点沿取对数后的直线移动。|R=r_0/r_{0,1}=x^n
+斜率定级数|到末端时横向都走了同样远，纵向走得越远级数越大，切换可读出二级和一级。|n=\ln R/\ln x\quad(x\ne 1)
+假设各杯混匀且恒温，亮点示意配制量，第一组初速为每升每秒一微摩尔，滑动比较各配方的反应起点。
+基准杯与对照杯
+对数斜率
+调高初始浓度
+===画面===
+const u=ease(t,0,0.94), ratio=1+u, n=k===0?2:1, rate=pow(ratio,n);
+const aValue=k===0?ratio:1, bValue=k===0?5:5*ratio;
+const aDots=4*aValue, bDots=0.8*bValue;
+const ox=389, oy=247, span=96, lx=log(ratio)/log(2), px=ox+span*lx, py=oy-span*n*lx;
+const ey=oy-span*n;
+line(321,32,321,269,faint,1,0.65);
+for(let j=0;j<2;j++){
+const cx=104+128*j;
+const countA=j===0?4:aDots, countB=j===0?4:bDots;
+box(cx-41,55,86,183,faint,0.14,14);
+box(cx-38,100,76,132,blue,0.19,8);
+oval(cx,101,38,5,blue,0.31);
+line(cx-37,101,cx+37,101,aqua,1,0.58);
+frame(cx-43,55,86,183,muted,2,0.87,12);
+frame(cx-47,51,94,14,ink,2,0.77,6);
+line(cx-36,74,cx-36,217,ink,2,0.24);
+line(cx-27,228,cx+27,228,blue,2,0.55);
+for(let q=0;q<5;q++){
+const yy=82+26*q;
+line(cx+29,yy,cx+38,yy,muted,1,0.68);
+}
+dash(cx-30,159,cx+25,159,muted,1,0.34);
+for(let i=0;i<8;i++){
+const dx=cx-23+14*(i%4), dy=13*floor(i/4);
+const oa=clip(countA-i), ob=clip(countB-i);
+ring(dx,125+dy,4.4,gold,1,0.19);
+ring(dx,180+dy,4.4,aqua,1,0.19);
+dot(dx,125+dy,4,gold,oa);
+dot(dx,180+dy,4,aqua,ob);
+}
+line(cx-32,251,cx+32,251,j===0?muted:gold,2,0.8);
+}
+mark(37,132,"A",gold);
+mark(37,187,"B",aqua);
+arrow(155,90,182,90,muted,1.5,0.85);
+for(let g=1;g<9;g++){
+const d=24*g;
+line(ox+d,42,ox+d,oy,faint,1,0.43);
+line(ox,oy-d,602,oy-d,faint,1,0.43);
+}
+arrow(ox,oy,602,oy,muted,1.8);
+arrow(ox,oy,ox,33,muted,1.8);
+mark(591,269,"lnx",muted);
+mark(419,31,"lnR",muted);
+dash(ox,oy,ox+span,ey,blue,2,0.68);
+ring(ox+span,ey,6,blue,2,0.82);
+if(lx>0.001){
+line(ox,oy,px,oy,aqua,3,0.83);
+line(px,oy,px,py,violet,3,0.86);
+dash(ox,py,px,py,muted,1,0.8);
+line(ox,oy,px,py,gold,3,0.95);
+}
+dot(ox,oy,4,ink,0.95);
+ring(px,py,9,gold,1,0.56);
+dot(px,py,5.5,gold);
+meter(k===0?"A初浓度":"B初浓度",k===0?aValue:bValue,2,"mM",blue);
+meter("初速",rate,2,"μM/s",gold);

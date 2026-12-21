@@ -1,0 +1,29 @@
+两种离子为什么写成平方？
+切换假设样品
+用正方形示意乘法。两条蓝边都长γ±b/b°，这是两种离子活度的几何平均。b固定为0.1000，边长从约0.0800增到0.0881，青色面积就把这个共同因子乘了两次。
+===画面===
+const scale=0.05138
+const E=0.3522-0.005*t
+const a=exp((0.2224-E)/scale)
+const s=2020*a
+const x=242
+const y=241
+const top=y-s
+const right=x+s
+box(x,top,s,s,aqua,0.15,0)
+for(let i=1;i<10;i++){
+const d=s*i/10
+line(x+d,top,x+d,y,aqua,1,0.25)
+line(x,top+d,right,top+d,aqua,1,0.25)
+}
+frame(x,top,s,s,aqua,2,0.8,0)
+line(x,y,right,y,blue,4)
+line(x,top,x,y,blue,4)
+line(x,y-15,x+15,y-15,ink,1.5)
+line(x+15,y-15,x+15,y,ink,1.5)
+mark(196,y-s/2,"a±",blue)
+mark(x+s/2,268,"a±",blue)
+mark(x+s/2,y-s/2,"a±²",ink)
+dash(right,top,480,top,muted,1,0.6)
+meter("平均活度",a,4,"1",blue)
+meter("活度乘积",a*a,5,"1",aqua)

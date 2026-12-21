@@ -1,0 +1,29 @@
+电势升高，电子能量怎么反降？
+跨过铜铝接缝
+金点代表电子，从蓝色铜块移向青色铝块。电势只在示意的接缝带内线性升高，到中点时为五毫伏。紫箭头表示化学势增加，红箭头表示电能项等量降低，两项相加仍保持不变。
+===画面===
+const x=lerp(235,405,t);
+const s=clip((x-300)/40);
+const p=0.010*s;
+const u=965*s;
+frame(65,90,235,135,blue,3,1,8)
+frame(340,90,235,135,aqua,3,1,8)
+box(300,90,40,135,faint,0.6)
+for(let i=0;i<8;i++){
+const xRing=95+55*floor(i/2);
+const yRing=120+75*(i-2*floor(i/2));
+ring(xRing,yRing,8,blue,2,0.45)
+ring(xRing+270,yRing,8,aqua,2,0.45)
+}
+dash(205,158,435,158,muted,2)
+dot(x,158,10,gold)
+if(s>0){
+arrow(320,76,320,76-34*s,violet,3)
+arrow(320,238,320,238+34*s,red,3)
+}
+mark(120,60,"A",blue)
+mark(520,60,"B",aqua)
+mark(385,47,"μₑ",violet)
+mark(415,268,"−Fφ",red)
+meter("电势",p,3,"V",blue)
+meter("电能项",-u,1,"J/mol",red)

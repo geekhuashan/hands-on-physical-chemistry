@@ -1,0 +1,42 @@
+为什么要把角度切细？
+把角度切细
+从0到π/2按步长Δθ切分，末段不足一步就按剩余角度截短。蓝框高度取各段中点处的曲线值，红色标出框内多算的部分。步长越小，各框面积之和越接近积分值0.5。
+===画面===
+const end=pi/2
+const step=end/(4+16*t)
+const left=74
+const base=238
+const sx=482/end
+const sy=328
+dash(left,74,556,74,muted,1,0.55)
+dash(556,74,556,base,muted,1,0.55)
+arrow(left,base,592,base,muted,1.5)
+arrow(left,base,left,44,muted,1.5)
+for(let i=0;i<20;i++){
+const a=i*step
+const b=min(end,a+step)
+if(b-a>0.000001){
+const mid=(a+b)/2
+const height=sy*cos(mid)*sin(mid)
+box(left+sx*a,base-height,sx*(b-a),height,blue,0.13)
+frame(left+sx*a,base-height,sx*(b-a),height,blue,1,0.52)
+}
+}
+for(let i=0;i<96;i++){
+const a=end*i/96
+const b=end*(i+1)/96
+const q=(a+b)/2
+const start=floor(q/step)*step
+const mid=(start+min(end,start+step))/2
+const top=sy*cos(mid)*sin(mid)
+const curve=sy*cos(q)*sin(q)
+if(top>curve){
+line(left+sx*q,base-top,left+sx*q,base-curve,red,4,0.45)
+}
+line(left+sx*a,base-sy*cos(a)*sin(a),left+sx*b,base-sy*cos(b)*sin(b),blue,2.5)
+}
+mark(610,238,"θ",ink)
+mark(557,266,"π/2",ink)
+mark(51,51,"f",ink)
+meter("角度步长",step,3,"弧度",blue)
+meter("积分值",0.5,1,"无量纲",blue)

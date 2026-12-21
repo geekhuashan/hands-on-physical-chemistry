@@ -1,0 +1,76 @@
+游离氟加到十倍电压会降多少？
+活度增至十倍
+活度增至两倍
+双探头|两支探头浸在标准液里，青点逐渐增多，左侧读数跟着显示游离氟活度上升。|r=a_F/a_0
+负号定向|氟离子带一个单位的负电荷，右图金点随活度比向右走，电压差随之向下。|z=-1,\quad E=K-\frac{RT}{F}\ln a_F
+相减读差|将当前电压减去起点电压，固定项抵消，沿金色虚线向左看电压降了多少。|\Delta E=-\frac{RT}{F}\ln r
+假设标准液在二十五摄氏度且背景相同，活度无量纲，青点为示意，活度翻倍时电压约低十七点八一毫伏。
+杯中双探头
+活度与电压差
+逐步提高活度
+===画面===
+const u=ease(t,0,0.92), limit=k===0?10:2, ratio=1+(limit-1)*u;
+const thermal=1000*8.314462618*298.15/96485.33212, delta=-thermal*log(ratio);
+const x0=377, y0=63, span=222, scale=2.85, px=x0+span*u, py=y0-scale*delta;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(57,155,198,101,blue,0.17,12);
+box(57,153,198,12,blue,0.13,5);
+line(59,155,253,155,blue,2,0.78);
+line(51,119,55,244,muted,2.5);
+line(261,119,257,244,muted,2.5);
+arc(68,244,13,pi/2,pi,muted,2.5);
+arc(244,244,13,0,pi/2,muted,2.5);
+line(68,257,244,257,muted,2.5);
+line(45,119,70,119,ink,2,0.65);
+line(242,119,267,119,ink,2,0.65);
+for(let i=0;i<5;i++){
+const tickY=137+i*22;
+line(235-i%2*6,tickY,249,tickY,muted,1.4,0.65);
+}
+line(118,54,104,54,muted,2);
+line(104,54,98,91,muted,2);
+line(194,54,207,54,muted,2);
+line(207,54,202,91,muted,2);
+box(118,34,76,39,muted,0.25,8);
+frame(118,34,76,39,muted,1.5,1,8);
+box(127,43,58,19,faint,1,4);
+line(134,52,177,52,faint,1.5);
+dot(135+41*(-delta/60),52,3,gold);
+box(87,88,22,105,blue,0.9,6);
+box(91,100,5,78,ink,0.24,2);
+box(87,182,22,11,aqua,1,3);
+box(192,88,20,105,muted,0.85,6);
+box(196,100,4,78,ink,0.27,2);
+box(196,185,12,6,ink,0.8,2);
+for(let i=0;i<20;i++){
+const cx=72+(i*7%10)*17+2*sin(2*pi*t+i), cy=211+(i%2)*23+2*cos(2*pi*t+i);
+const alpha=clip(2*ratio-i);
+dot(cx,cy,3.6,aqua,alpha*0.85);
+}
+ring(98,187,17+3*sin(pi*u),aqua,1.3,0.2+0.55*u);
+for(let i=1;i<5;i++){
+const gy=y0+i*42.75;
+line(x0,gy,599,gy,faint,1,0.62);
+}
+arrow(x0,244,x0,41,muted,1.5);
+arrow(x0,244,603,244,muted,1.5);
+mark(372,31,"ΔE",ink);
+mark(604,263,"r",ink);
+dot(x0,y0,3.5,aqua);
+for(let i=0;i<60;i++){
+const s=i/60, next=(i+1)/60, end=min(next,u);
+const xa=x0+span*s, xb=x0+span*next;
+const ya=y0+scale*thermal*log(1+(limit-1)*s), yb=y0+scale*thermal*log(1+(limit-1)*next);
+line(xa,ya,xb,yb,blue,2,0.36);
+if(u>s){
+line(xa,ya,x0+span*end,y0+scale*thermal*log(1+(limit-1)*end),aqua,3);
+}
+}
+dash(x0,y0,px,y0,aqua,1,0.42);
+dash(px,py,px,244,gold,1,0.55);
+dash(x0,py,px,py,gold,1,0.65);
+ring(px,py,8,gold,1.4,0.52);
+dot(px,py,4.5,gold);
+meter("氟活度",ratio,2,"×10⁻⁴",aqua);
+meter("电压差",delta,2,"mV",gold);

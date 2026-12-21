@@ -1,0 +1,31 @@
+同一格膜，盐越浓送得越快吗？
+调节袋内浓度
+蓝点表示袋内的溶解盐，青框圈出同一小格膜。外水盐浓度近乎为零，膜的通透系数 P 固定。袋内浓度 c 加倍时，金箭头的长度也加倍，表示每平方米膜每秒净送出的盐量 J 加倍。
+===画面===
+const c=10+10*t
+const p=0.000001
+const j=p*c
+const reach=10+5*c
+box(93,76,235,154,blue,0.10,15)
+box(342,76,216,154,aqua,0.09,15)
+line(107,76,328,76,muted,2)
+line(107,230,328,230,muted,2)
+box(328,76,14,154,muted,0.26,4)
+frame(324,109,22,88,aqua,3,4)
+for(let i=0;i<11;i++){
+const y=84+14*i
+line(331,y,339,y,ink,1,0.55)
+}
+for(let i=0;i<24;i++){
+const x=118+30*(i-6*floor(i/6))+7*floor(i/6)
+const y=101+34*floor(i/6)+4*sin(i)
+dot(x,y,3.4,blue,i<12?0.86:0.86*clip(12*t-(i-12)))
+}
+arrow(347,130,337+reach,130,gold,3)
+arrow(347,153,337+reach,153,gold,4)
+arrow(347,176,337+reach,176,gold,3)
+mark(192,49,"c",ink)
+mark(335,49,"P",ink)
+mark(486,153,"J",ink)
+meter("袋内浓度",c,1,"mol/m³",blue)
+meter("向外通量",j*1000000,1,"μmol/(m²·s)",gold)

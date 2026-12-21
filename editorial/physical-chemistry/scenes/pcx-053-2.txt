@@ -1,0 +1,33 @@
+减号减掉了哪份能量？
+继续供热
+从汽化半克到一克，恒压下活塞上升，液层逐渐消失。蓝箭头表示吸收的热Qₚ，红箭头表示对外做的功pΔV。半克时吸热约1129焦，做功约84.5焦，两者之差就是筒内热力学能的增量ΔU。
+===画面===
+const f=0.5+0.5*t
+const q=2257*f
+const w=101.3*1.669*f
+const y=206-91*f
+const h=58*(1-f)
+const surface=247-h
+box(247,y,146,247-y,aqua,0.08)
+if(h>0){
+box(247,surface,146,h,aqua,0.42)
+line(248,surface,392,surface,aqua,2)
+}
+line(246,84,246,247,ink,3)
+line(394,84,394,247,ink,3)
+line(246,247,394,247,ink,3)
+for(let i=0;i<12;i++){
+const x=261+23*(i%6)+4*sin(9*t+i)
+const cy=lerp(y+12,surface-8,0.25+0.5*floor(i/6))+4*cos(8*t+i)
+dot(x,cy,2.5,aqua,0.68)
+}
+box(247,y-11,146,11,muted,0.95,2)
+box(300,y-25,40,14,muted,0.7,2)
+arrow(243-0.078*q,222,242,222,blue,5)
+mark(127,194,"Qₚ",blue)
+mark(320,270,"ΔU",ink)
+line(395,y-6,420,y-6,muted,1)
+arrow(420,y-6,420,y-6-0.26*w,red,4)
+mark(479,y-20,"pΔV",red)
+meter("吸热",q,0,"J",blue)
+meter("对外做功",w,1,"J",red)

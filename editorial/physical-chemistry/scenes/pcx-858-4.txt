@@ -1,0 +1,36 @@
+两端都取平均怎么算？
+拉开两组小格
+每团云取两个等概率小格，金弧标出四种配对，每对的权重都是四分之一。拉远右云时，各对小格中心的直线距离增大。把四个距离的倒数按权重相加，就得到一对电子的平均排斥能的近似值。
+===画面===
+const R=3+2*t;
+const left=155;
+const right=155+65*R;
+const J=(2/R+1/(R-1)+1/(R+1))/4;
+const x1=left-32.5;
+const x2=left+32.5;
+const x3=right-32.5;
+const x4=right+32.5;
+oval(left,150,65,62,blue,0.07);
+oval(right,150,65,62,violet,0.07);
+for(let i=0;i<32;i++){
+const u=i/32;
+const v=(i+1)/32;
+const p=4*u*(1-u);
+const q=4*v*(1-v);
+line(lerp(x1,x4,u),150-76*p,lerp(x1,x4,v),150-76*q,gold,2);
+line(lerp(x1,x3,u),150-37*p,lerp(x1,x3,v),150-37*q,gold,2);
+line(lerp(x2,x4,u),150+76*p,lerp(x2,x4,v),150+76*q,gold,2);
+line(lerp(x2,x3,u),150+34*p,lerp(x2,x3,v),150+34*q,gold,2);
+}
+frame(x1-12,138,24,24,blue,2,1,4);
+frame(x2-12,138,24,24,blue,2,1,4);
+frame(x3-12,138,24,24,violet,2,1,4);
+frame(x4-12,138,24,24,violet,2,1,4);
+dot(x1,150,4,blue);
+dot(x2,150,4,blue);
+dot(x3,150,4,violet);
+dot(x4,150,4,violet);
+mark(left,55,"i",blue);
+mark(right,55,"j",violet);
+meter("一对排斥",J,3,"哈特里",gold);
+meter("重复计入",2*J,3,"哈特里",red);

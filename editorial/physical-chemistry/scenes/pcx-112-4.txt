@@ -1,0 +1,37 @@
+条切窄了，哪块会变小？
+把窄条切细
+示意画一态到三态，把 C 当作一份。每条用左边较高的 C/t 作高度，再乘这一条的宽。红色帽沿露在曲线上方，是多算的面积。第一条从一态缩到八分之一态，红沿随分条变小，面积和就贴近 C ln3。
+===画面===
+const n=2+min(14,floor(15*t))
+const w=2/n
+const origin=97
+const scale=241
+const base=243
+const height=188
+arrow(63,base,614,base,muted,2)
+arrow(63,base,63,34,muted,2)
+dash(63,base-height,origin,base-height,muted,1)
+dash(origin+2*scale,base-height/3,origin+2*scale,base,muted,1)
+for(let i=0;i<16;i++){
+if(i<n){
+const q=1+i*w
+const left=origin+scale*i*w
+box(left,base-height/q,scale*w,height/q,aqua,0.42)
+for(let j=0;j<32;j++){
+const r=q+w*j/32
+const top=base-height/q
+line(left+scale*w*(j+0.5)/32,top,left+scale*w*(j+0.5)/32,base-height/r,red,scale*w/32+0.25,0.74)
+}
+line(left,base-height/q,left,base,blue,1,0.55)
+}
+}
+for(let i=0;i<64;i++){
+const q=1+i/32
+line(origin+scale*i/32,base-height/q,origin+scale*(i+1)/32,base-height/(q+1/32),blue,2)
+}
+mark(95,31,"C/t",blue)
+mark(origin,268,"1",ink)
+mark(origin+2*scale,268,"3",ink)
+mark(610,268,"t",ink)
+meter("每条宽",w,3,"",blue)
+meter("首条多算",w-log(1+w),4,"C",red)

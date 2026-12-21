@@ -1,0 +1,28 @@
+四个电子都记到哪里了？
+推进反应记账
+左侧蓝圈代表O₂，上方四个紫圈代表H⁺，下方四个移动金点代表e⁻，右侧两个青圈代表水。滑块推进时，每反应一摩尔O₂就转移四摩尔电子，两项读数始终按一比四增加。
+===画面===
+const q=t;
+line(55,150,575,150,faint,2);
+ring(115,150,33,blue,3);
+mark(115,94,"O₂",blue);
+arrow(165,150,452,150,ink,3);
+for(let i=0;i<4;i++){
+const x=220+48*i;
+ring(x,65,12,violet,2);
+arrow(x,84,x,119,violet,2,0.6);
+arrow(x,248,x,229,gold,2,0.6);
+const y=lerp(217,183,q);
+dot(x,y,5,gold);
+}
+mark(292,29,"H⁺",violet);
+mark(292,274,"e⁻",gold);
+oval(507,132,26,19,aqua,0.2);
+ring(507,132,23,aqua,2);
+oval(554,168,26,19,aqua,0.2);
+ring(554,168,23,aqua,2);
+mark(542,219,"H₂O",aqua);
+const px=lerp(177,438,q);
+line(px,137,px,163,gold,4);
+meter("氧气反应量",q,2,"mol",blue);
+meter("电子转移量",4*q,2,"mol",gold);

@@ -1,0 +1,31 @@
+活度变大，化学势往哪走？
+改变活度因子
+左边蓝框的宽固定为xᵢ＝0.50，高随γᵢ变动，青色面积示意乘出的aᵢ。因子从0.80升到1.20，面积从0.40涨到0.60，右边金针越过理想虚线，却仍低于纯液参考线，因为这一路的ln aᵢ都小于零。
+===画面===
+const gamma=0.8+0.4*t
+const a=gamma*0.5
+const h=110*gamma
+const top=224-h
+const ref=65
+const ideal=ref-120*log(0.5)
+const y=ref-120*log(a)
+box(109,top,136,h,aqua,0.25)
+frame(109,top,136,h,blue,2)
+dash(90,114,264,114,muted,1)
+line(109,233,245,233,blue,2)
+line(109,229,109,238,blue,2)
+line(245,229,245,238,blue,2)
+line(99,top,99,224,blue,2)
+line(95,top,103,top,blue,2)
+line(95,224,103,224,blue,2)
+mark(177,255,"xᵢ",blue)
+mark(66,170,"γᵢ",blue)
+mark(177,185,"aᵢ",ink)
+line(367,ref,545,ref,muted,2)
+dash(367,ideal,545,ideal,muted,2)
+arrow(405,ref,405,y,red,3)
+line(426,y,545,y,gold,3)
+dot(545,y,5,gold)
+mark(567,201,"μᵢˡ",ink)
+meter("活度因子",gamma,2,"无量纲",blue)
+meter("活度",a,2,"无量纲",aqua)

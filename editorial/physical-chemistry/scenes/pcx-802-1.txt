@@ -1,0 +1,31 @@
+金箭头怎么拆成两个方向？
+转动降温方向
+金箭头表示最快降温方向，长度固定为每米100开尔文。沿灰虚线投影，蓝色横边和紫色竖边分别表示沿片和垂直片面的降温速率。夹角从20度增到70度，横边缩短，竖边增长。
+===画面===
+const theta=(20+50*t)*pi/180;
+const g=100;
+const gx=g*cos(theta);
+const gy=g*sin(theta);
+const ox=210;
+const oy=245;
+const s=1.85;
+line(70,262,570,262,faint,2);
+arrow(110,oy,550,oy,muted,2);
+arrow(ox,270,ox,42,muted,2);
+mark(565,245,"x",muted);
+mark(210,25,"y",muted);
+dash(ox+s*gx,oy-s*gy,ox+s*gx,oy,muted,1.5);
+dash(ox+s*gx,oy-s*gy,ox,oy-s*gy,muted,1.5);
+line(ox,oy,ox+s*gx,oy-s*gy,gold,7,0.18);
+arrow(ox,oy,ox+s*gx,oy-s*gy,gold,4);
+arrow(ox,oy,ox+s*gx,oy,blue,4);
+arrow(ox+s*gx,oy,ox+s*gx,oy-s*gy,violet,4);
+arc(ox,oy,47,-theta,0,gold,2);
+mark(ox+96*cos(theta/2),oy-96*sin(theta/2),"θ",ink);
+mark(ox+0.7*s*gx-24,oy-0.7*s*gy-22,"g",gold);
+line(ox+s*gx-10,oy,ox+s*gx-10,oy-10,muted,1);
+line(ox+s*gx-10,oy-10,ox+s*gx,oy-10,muted,1);
+dot(ox,oy,4,ink);
+dot(ox+s*gx,oy-s*gy,4,gold);
+meter("沿片降温",gx,1,"K/m",blue);
+meter("垂直降温",gy,1,"K/m",violet);

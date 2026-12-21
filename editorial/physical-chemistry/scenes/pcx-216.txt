@@ -1,0 +1,87 @@
+多接一勺能让含量过半吗？
+取样六级
+取样五级
+认清一滴|看左侧蓝绿两色微粒共处一瓶，青绿代表易挥发成分，先把十分之一换成摩尔比。|\displaystyle r_0=\frac{0.10}{0.90}=\frac19
+接力冷凝|沿箭头看少量蒸气进入冷凝管，全部收进右侧小杯，每完成一级就把摩尔比乘一点五。|\displaystyle r_{j+1}=1.5r_j
+跨过一半|看右图金点逐级靠近虚线，五级含量约百分之四十五点八，六级才越过一半。|\displaystyle N_*=\left\lceil\frac{\ln9}{\ln1.5}\right\rceil=6
+假设相对挥发度恒为1.5，每级仅取微量平衡蒸气并全部冷凝，六级含量约55.9%，瓶杯及粒子均为放大示意，不表示产量。
+汽化与冷凝
+级数与摩尔比
+逐级接取蒸气
+===画面===
+const u=ease(t,0,0.9), total=k===0?6:5, s=total*u, j=min(total-1,floor(s)), p=clip(s-j), n=min(total,floor(s+0.000001));
+const r0=1/9, rs=r0*pow(1.5,j), rd=1.5*rs, rn=r0*pow(1.5,n), xs=rs/(1+rs), xd=rd/(1+rd);
+const travel=ease(p,0.12,0.8), fill=ease(p,0.7,0.96), gx=370+36*n, gy=252-148*rn;
+box(0,0,640,300,faint);
+line(320,24,320,278,faint,1);
+box(49,248,139,15,muted,1,5);
+box(67,232,103,12,faint,1,4);
+for(let i=0;i<5;i++){
+const hx=78+20*i;
+arc(hx,228,6,pi,2*pi,gold,2,0.5+0.4*sin(pi*p));
+}
+box(101,52,36,53,blue,0.08,5);
+oval(119,171,63,61,blue,0.08);
+oval(119,193,57,33,blue,0.28);
+box(62,174,114,18,blue,0.28);
+oval(119,174,57,13,blue,0.22);
+arc(119,171,63,-0.99,4.13,ink,2);
+line(84,119,101,95,ink,2);
+line(154,119,137,95,ink,2);
+line(101,95,101,52,ink,2);
+line(137,95,137,52,ink,2);
+line(101,52,137,52,ink,2);
+for(let i=0;i<24;i++){
+const angle=i*2.39996, rad=11+29*sqrt((i+0.5)/24), px=119+rad*cos(angle), py=190+0.58*rad*sin(angle), color=(i+0.5)/24<xs?aqua:blue;
+dot(px,py,3.4,color,0.95);
+}
+dash(66,174,173,174,muted,1,0.6);
+line(137,64,158,64,ink,2);
+line(158,64,238,104,ink,2);
+line(137,76,155,76,ink,2);
+line(155,76,230,115,ink,2);
+line(230,115,230,150,ink,2);
+line(238,104,238,150,ink,2);
+line(165,58,234,92,aqua,5,0.3);
+line(158,87,222,120,aqua,5,0.3);
+arrow(220,78,185,61,aqua,2,0.7);
+arrow(119,139,119,91,gold,2,0.8);
+const dx=travel<0.72?lerp(147,234,travel/0.72):234, dy=travel<0.72?lerp(70,110,travel/0.72):lerp(110,201,(travel-0.72)/0.28);
+dot(dx,dy,5,aqua,0.9);
+dot(dx+8,dy-5,3,blue,0.65);
+frame(204,166,67,76,ink,2,1,7);
+box(208,216-24*fill,59,22+24*fill,blue,0.25,3);
+oval(237.5,216-24*fill,29.5,5,blue,0.35);
+for(let i=0;i<12;i++){
+const px=215+(i%4)*15, py=227-floor(i/4)*11*fill, color=(i+0.5)/12<xd?aqua:blue;
+dot(px,py,3,color,0.2+0.8*fill);
+}
+line(210,180,217,180,muted,1);
+line(210,192,217,192,muted,1);
+line(210,204,217,204,muted,1);
+arrow(204,262,153,262,gold,2,fill);
+arrow(153,262,153,243,gold,2,fill);
+for(let i=0;i<7;i++){
+const xx=370+36*i;
+line(xx,37,xx,252,faint,1,0.5);
+line(xx,252,xx,257,muted,1);
+}
+dash(370,104,603,104,gold,1.5,0.65);
+arrow(365,252,609,252,muted,2);
+arrow(370,259,370,30,muted,2);
+mark(608,274,"j",muted);
+mark(355,32,"r",muted);
+for(let i=0;i<60;i++){
+const a=i/10, b=(i+1)/10, ya=252-148*r0*pow(1.5,a), yb=252-148*r0*pow(1.5,b);
+line(370+36*a,ya,370+36*b,yb,blue,2,0.45);
+}
+for(let i=0;i<7;i++){
+const xx=370+36*i, yy=252-148*r0*pow(1.5,i);
+ring(xx,yy,4,i<=n?aqua:muted,2,i<=total?1:0.25);
+}
+dash(gx,gy,gx,252,gold,1.5,0.8);
+dash(370,gy,gx,gy,gold,1.5,0.8);
+ring(370,252-148*r0,7,ink,1,0.7);
+dot(gx,gy,6,gold);
+meter("已接级数",n,0,"级",gold);
+meter("A含量",100*rn/(1+rn),1,"%",aqua);

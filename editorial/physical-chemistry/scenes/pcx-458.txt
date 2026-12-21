@@ -1,0 +1,76 @@
+红表笔读正值，哪边电子势更低？
+单节开路
+两节同向串联
+接上表笔|黑笔接左端，红笔碰右侧凸点，随着假设的开路电压升高，表针向右摆动。|E=\phi_R-\phi_L
+相减留负|两根同材同温且化学状态相同的引线里，化学项相减抵消，金点随电压增大向右下走。|\Delta\widetilde\mu_e=-FE
+读出势差|沿金点的虚线向左读势差，每伏对应约负九十六点五千焦每摩尔，可用表上电压直接换算。|F\approx96.485\,\mathrm{kC/mol}
+示意中假设每节的开路电压从零点三零升到一点五零伏，高阻表取流可忽略，单节终点右减左约为负一百四十五千焦每摩尔。
+电池与电压表
+电压与势差
+调高开路电压
+===画面===
+const n=1+k, u=ease(t,0,0.93), voltage=n*lerp(0.30,1.50,u), energy=-96.485*voltage;
+const left=156-49*n, right=156+49*n, cy=222, needle=lerp(-2.73,-0.41,voltage/3);
+const gx=388, gy=46, gw=205, gh=190, px=gx+gw*voltage/3, py=gy-gh*energy/289.455;
+const sx=gx+gw*n*0.30/3, sy=gy+gh*n*0.30/3, ex=gx+gw*n/2, ey=gy+gh*n/2;
+line(320,29,320,271,faint,1,0.55);
+line(left-12,cy,left-20,cy,muted,3);
+line(left-20,cy,left-20,153,muted,3);
+line(left-20,153,112,153,muted,3);
+line(112,153,112,137,muted,3);
+line(right+12,cy,right+20,cy,red,3);
+line(right+20,cy,right+20,153,red,3);
+line(right+20,153,200,153,red,3);
+line(200,153,200,137,red,3);
+box(82,32,148,108,muted,0.15,13);
+frame(82,32,148,108,muted,2,13);
+box(93,43,126,84,faint,0.27,8);
+frame(93,43,126,84,faint,1,8);
+arc(156,112,48,-2.73,-0.41,muted,2);
+for(let i=0;i<13;i++){
+const a=lerp(-2.73,-0.41,i/12), r=i%3==0?39:43;
+line(156+r*cos(a),112+r*sin(a),156+48*cos(a),112+48*sin(a),ink,1,0.65);
+}
+arc(156,112,48,-2.73,needle,gold,2);
+line(156,112,156+41*cos(needle),112+41*sin(needle),gold,3);
+dot(156,112,4,gold);
+dot(112,137,5,muted);
+dot(200,137,5,red);
+box(left-16,185,right-left+32,73,faint,0.25,12);
+frame(left-16,185,right-left+32,73,muted,1,12);
+for(let i=0;i<2;i++){
+if(i<n){
+const x=left+i*98;
+box(x-2,203,7,38,muted,1,2);
+box(x+88,210,13,24,muted,1,3);
+box(x+3,196,88,52,blue,0.33,8);
+box(x+7,201,80,9,blue,0.38,4);
+box(x+65,197,19,50,aqua,0.30,4);
+frame(x+3,196,88,52,blue,2,8);
+line(x+15,222,x+25,222,ink,2);
+line(x+69,222,x+79,222,ink,2);
+line(x+74,217,x+74,227,ink,2);
+}
+}
+line(left-12,cy,left,cy,ink,3);
+line(right+12,cy,right+3,cy,red,3);
+dot(left,cy,3,ink);
+dot(right+3,cy,3,red);
+for(let i=1;i<5;i++){
+line(gx+i*gw/4,gy,gx+i*gw/4,gy+gh,faint,1,0.46);
+line(gx,gy+i*gh/4,gx+gw,gy+i*gh/4,faint,1,0.46);
+}
+arrow(gx,gy,604,gy,muted,2);
+arrow(gx,247,gx,30,muted,2);
+mark(610,67,"E",ink);
+mark(365,32,"Δμ̃",ink);
+line(gx,gy,ex,ey,blue,2,0.62);
+line(sx,sy,px,py,aqua,4);
+dash(px,gy,px,py,gold,1,0.72);
+dash(gx,py,px,py,gold,1,0.72);
+ring(ex,ey,5,blue,2);
+ring(sx,sy,4,aqua,2);
+ring(px,py,10,gold,1,0.48);
+dot(px,py,5,gold);
+meter("端电压",voltage,2,"V",blue);
+meter("电子势差",energy,1,"kJ/mol",gold);

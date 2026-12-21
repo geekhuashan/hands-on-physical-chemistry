@@ -1,0 +1,33 @@
+上面那格为什么更窄？
+调大非谐常数
+灰虚线按同一把尺标出ωₑ线性项的三个等距位置，红箭头指向扣减后的蓝色能级。非谐常数从20调到40逆厘米时，最上一级因2.5的平方多降了125逆厘米，中间一级只多降45逆厘米，所以上面那格又窄了80逆厘米。
+===画面===
+const correction=lerp(20,40,t)
+const g0=1000-0.25*correction
+const g1=3000-2.25*correction
+const g2=5000-6.25*correction
+const base=263
+const scale=0.043
+const y0=base-scale*g0
+const y1=base-scale*g1
+const y2=base-scale*g2
+mark(91,28,"G",ink)
+for(let i=0;i<3;i++){
+const ideal=base-scale*2000*(i+0.5)
+const actual=ideal+scale*correction*pow(i+0.5,2)
+dash(137,ideal,456,ideal,muted,1.5)
+line(165,actual,431,actual,blue,3)
+if(i>0){
+arrow(218+61*i,ideal,218+61*i,actual,red,1.8)
+}
+}
+mark(111,y0,"0",ink)
+mark(111,y1,"1",ink)
+mark(111,y2,"2",ink)
+line(477,y0,520,y0,aqua,2)
+line(477,y1,568,y1,muted,2)
+line(525,y2,568,y2,gold,2)
+line(509,y1,509,y0,aqua,3)
+line(557,y2,557,y1,gold,3)
+meter("下面一格",g1-g0,0,"cm⁻¹",aqua)
+meter("上面一格",g2-g1,0,"cm⁻¹",gold)

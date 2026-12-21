@@ -1,0 +1,31 @@
+杯底挪了，占比会变吗？
+下移杯底
+假设杯里只有两态，金色上态比蓝色基态高kᴮT。杯底下移时，右侧两块面积都乘上相同的杯底因子，金色始终占约26.9%。算占比时，这个因子在分子和分母里约掉，剩下的总权重就是qᵢ*。
+===画面===
+const upper = exp(-1)
+const relative = 1+upper
+const factor = exp(t)
+const lowerWidth = 70*factor
+const upperWidth = 70*upper*factor
+const totalWidth = lowerWidth+upperWidth
+const bottom = 168+56*t
+const level = bottom-56
+box(94,bottom-102,160,102,aqua,0.08,9)
+oval(174,bottom-100,80,10,aqua,0.18)
+line(94,bottom-100,104,bottom,blue,2)
+line(254,bottom-100,244,bottom,blue,2)
+dash(45,168,84,168,muted,1)
+mark(61,146,"0",muted)
+line(104,bottom,244,bottom,blue,4)
+line(104,level,244,level,gold,4)
+arrow(266,bottom,266,level,violet,2)
+mark(294,level+28,"ε*",violet)
+box(314,113,lowerWidth,54,blue,0.75)
+box(314+lowerWidth,113,upperWidth,54,gold,0.90)
+frame(314,113,totalWidth,54,ink,1.5)
+line(314,185,314+totalWidth,185,muted,1.5)
+line(314,179,314,191,muted,1.5)
+line(314+totalWidth,179,314+totalWidth,191,muted,1.5)
+mark(314+totalWidth/2,210,"qᵢ",ink)
+meter("共同因子",factor,2,"1",violet)
+meter("上态占比",100*upper/relative,1,"%",gold)

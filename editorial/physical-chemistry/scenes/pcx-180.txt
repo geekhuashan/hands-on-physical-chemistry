@@ -1,0 +1,79 @@
+加一点水，水蒸气会升多少？
+酒精斜率−2
+酒精斜率−3
+移向邻瓶|沿着水占比更高的一排密闭瓶移动，瓶中青色长条表示平衡液体里水的摩尔分数。|x_A=1-x_B
+斜率联动|同温下沿金色竖线对照，蓝线向下时青线向上，两条切线的斜率按液相配比加权后抵消。|x_A\mathrm d\ln p_A+x_B\mathrm d\ln p_B=0
+读出升幅|配比从零点八零走到零点八一，比较两档末端读数，酒精降得越快，水的相对升幅越大。|\Delta p_B/p_B\approx-\frac{x_A}{x_B}\frac{\mathrm d\ln p_A}{\mathrm dx_B}\Delta x_B
+假设各瓶同温且气相近似理想，瓶内分子为示意，水的初始斜率为零点五时，这一小步使水分压约升百分之零点五。
+密闭酒水瓶
+对数分压变化
+移向水更多的瓶
+===画面===
+const u=ease(t,0,0.93), step=0.01*u, xb=0.8+step, slope=2+k;
+const logA=-slope*step, logB=slope*(log(1+step/0.8)-step);
+const gx=391, gy=100, span=211, scale=4340, px=gx+span*u, ya=gy-scale*logA, yb=gy-scale*logB;
+box(0,0,640,300,faint);
+line(321,32,321,268,faint,1,0.65);
+oval(157,264,105,11,faint,0.45);
+box(61,75,192,172,blue,0.09,26);
+box(107,45,100,46,blue,0.10,8);
+box(108,153,98,1,aqua,0.20);
+box(65,161,184,82,aqua,0.22,18);
+box(65,161,184,34,aqua,0.18);
+oval(157,161,92,8,aqua,0.29);
+arc(157,161,1,0,pi,aqua,1,0.2);
+line(70,161,244,161,aqua,1.5,0.8);
+frame(61,75,192,172,muted,2,0.95,26);
+line(108,73,108,47,muted,2);
+line(206,73,206,47,muted,2);
+box(99,29,116,26,muted,0.85,7);
+line(106,52,208,52,ink,1,0.5);
+for(let i=0;i<12;i++){
+const notch=108+9*i;
+line(notch,34,notch,47,ink,1,0.32);
+}
+line(73,99,73,141,ink,2,0.31);
+line(241,175,241,221,ink,1,0.24);
+for(let i=0;i<4;i++){
+const tickY=180+i*11;
+line(229,tickY,239,tickY,muted,1,0.55);
+}
+for(let i=0;i<12;i++){
+const col=i%6, row=floor(i/6), phase=2*pi*t+i*2.4;
+const mx=88+col*27+4*sin(phase), my=101+row*27+4*cos(phase);
+dot(mx,my,i%3==0?3.6:2.7,i%3==0?blue:aqua,0.68);
+}
+const shuttle=sin(6*pi*t);
+arrow(120,177,120,145,aqua,1.5,0.75);
+arrow(188,145,188,177,blue,1.5,0.75);
+dot(120,161-18*shuttle,4,aqua);
+dot(188,161+18*shuttle,4,blue);
+box(79,205,156,13,blue,0.82,3);
+box(79,205,156*xb,13,aqua,0.94,3);
+dash(79+156*0.8,200,79+156*0.8,223,ink,1,0.65);
+line(79+156*xb,205,79+156*xb,218,gold,1.5);
+for(let i=0;i<5;i++){
+const gridY=56+44*i, gridX=gx+span*i/4;
+line(gx,gridY,604,gridY,faint,1,0.54);
+line(gridX,43,gridX,251,faint,1,0.48);
+}
+arrow(391,251,612,251,muted,1.5);
+arrow(391,251,391,38,muted,1.5);
+mark(366,48,"Δℓ",ink);
+mark(600,270,"xᵦ",ink);
+for(let i=0;i<50;i++){
+const s0=i/50, s1=(i+1)/50, d0=0.01*s0, d1=0.01*s1;
+const c0=gy-scale*slope*(log(1+d0/0.8)-d0), c1=gy-scale*slope*(log(1+d1/0.8)-d1);
+line(gx+span*s0,c0,gx+span*s1,c1,aqua,2,s1<=u?1:0.25);
+line(gx+span*s0,gy+scale*slope*d0,gx+span*s1,gy+scale*slope*d1,blue,2,s1<=u?1:0.25);
+}
+dash(px,min(yb,gy),px,251,gold,1,0.52);
+dash(gx,ya,px,ya,blue,1,0.4);
+dash(gx,yb,px,yb,aqua,1,0.4);
+ring(gx,gy,5,ink,1.5,0.7);
+dot(px,ya,4.5,blue);
+dot(px,yb,4.5,aqua);
+ring(px,ya,6.5,gold,1.3);
+ring(px,yb,6.5,gold,1.3);
+meter("酒精分压差",100*(exp(logA)-1),2,"%",blue);
+meter("水分压差",100*(exp(logB)-1),2,"%",aqua);

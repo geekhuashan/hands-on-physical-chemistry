@@ -1,0 +1,32 @@
+两边换得一样快，为何不各半？
+增大逆向常数
+假设k_f+k_r固定为0.10，整条贴片代表总浓度10。蓝区占整条的份额就是k_r除以这个和。把k_r拨到0.06，蓝区便占六成，c_A,e等于6。此时蓝区虽宽，两支等长箭头仍表示等量交换。
+===画面===
+const kr = 0.04 + 0.04 * t
+const kf = 0.10 - kr
+const share = kr / (kf + kr)
+const equilibrium = 10 * share
+const widthA = 520 * share
+const boundary = 60 + widthA
+const exchange = kf * equilibrium
+const reach = 250 * exchange
+box(60,82,widthA,102,blue,0.24)
+box(boundary,82,520-widthA,102,aqua,0.25)
+for(let i=0;i<10;i++){
+const x = 86 + 52 * i
+line(x-26,184,x-26,193,muted,1,0.7)
+for(let j=0;j<4;j++){
+const y = 98 + 21 * j
+dot(x,y,4,x<boundary?blue:aqua,0.72)
+}
+}
+line(580,184,580,193,muted,1,0.7)
+frame(60,82,520,102,muted,2)
+line(boundary,73,boundary,191,gold,3)
+dash(boundary,195,boundary,267,muted,1,0.65)
+arrow(boundary-reach,218,boundary+reach,218,blue,4)
+arrow(boundary+reach,251,boundary-reach,251,aqua,4)
+mark(60+widthA/2,53,"A",blue)
+mark((boundary+580)/2,53,"B",aqua)
+meter("逆向常数",kr,3,"s⁻¹",aqua)
+meter("终态浓度",equilibrium,2,"mmol/L",blue)

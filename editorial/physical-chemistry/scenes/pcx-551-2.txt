@@ -1,0 +1,33 @@
+同一小格，为何浓度落差翻倍？
+加宽所取小格
+蓝尺从2减到1，紫尺从4减到2。把两把尺的半程拉齐，琥珀色小格同占du。滑到四分之一格，蓝尺跨0.5，紫尺跨1毫摩尔每升。换回浓度要乘c₀，速率里的cⁿ则带出c₀ⁿ，相除就剩c₀¹⁻ⁿ。
+===画面===
+const du = 0.05+0.20*t
+const edge = 132+792*du
+box(132,95,396,30,blue,0.13,4)
+box(132,198,396,30,violet,0.13,4)
+box(132,95,edge-132,30,gold,0.65)
+box(132,198,edge-132,30,gold,0.65)
+frame(132,95,396,30,blue,2,4)
+frame(132,198,396,30,violet,2,4)
+for(let i=1;i<10;i++){
+const px = 132+39.6*i
+line(px,116,px,125,blue,1)
+line(px,219,px,228,violet,1)
+}
+dash(132,126,132,197,muted,1)
+dash(edge,126,edge,197,gold,2)
+dash(528,126,528,197,muted,1)
+line(132,146,edge,146,gold,2)
+line(132,140,132,152,gold,2)
+line(edge,140,edge,152,gold,2)
+mark((132+edge)/2,169,"du",ink)
+mark(102,110,"1",blue)
+mark(557,110,"2",blue)
+mark(102,213,"2",violet)
+mark(557,213,"4",violet)
+mark(132,57,"½",muted)
+mark(528,57,"1",muted)
+mark(583,57,"u",muted)
+meter("蓝尺落差",2*du,2,"mmol·L⁻¹",blue)
+meter("紫尺落差",4*du,2,"mmol·L⁻¹",violet)

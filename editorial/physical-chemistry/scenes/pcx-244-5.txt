@@ -1,0 +1,39 @@
+两点靠近，怎样认出谷底？
+缩短割线间距
+蓝色曲线的左谷底位于u＝¼。拖动让金点向左谷底靠近，金色割线逐渐贴向青色水平公切线，斜率趋近零。左谷底处的−ln3与χ除以二恰好抵消，右侧u＝¾也由同一条水平线托住。这两个接触点给出两层组成。
+===画面===
+const chi=2*log(3);
+const a=0.25;
+const b=0.25+0.15-0.149*t;
+const fa=a*log(a)+(1-a)*log(1-a)+chi*a*(1-a);
+const fb=b*log(b)+(1-b)*log(1-b)+chi*b*(1-b);
+const slope=(fb-fa)/(b-a);
+const xa=70+500*a;
+const xb=70+500*b;
+const ya=250-1300*(fa+0.17);
+const yb=250-1300*(fb+0.17);
+arrow(60,253,584,253,muted,2)
+arrow(70,260,70,35,muted,2)
+mark(600,253,"u",muted)
+mark(47,36,"f",muted)
+dash(xa,ya,xa,253,muted,1)
+dash(445,ya,445,253,muted,1)
+mark(xa,274,"¼",ink)
+mark(445,274,"¾",ink)
+for(let i=0;i<90;i++){
+const p=0.06+0.88*i/90;
+const q=0.06+0.88*(i+1)/90;
+const fp=p*log(p)+(1-p)*log(1-p)+chi*p*(1-p);
+const fq=q*log(q)+(1-q)*log(1-q)+chi*q*(1-q);
+line(70+500*p,250-1300*(fp+0.17),70+500*q,250-1300*(fq+0.17),blue,3)
+}
+line(110,ya,530,ya,aqua,3)
+line(xa-25,ya+65*slope,xb+65,yb-169*slope,gold,3)
+if(xb-xa>=13){
+dot(xa,ya,6,aqua)
+}
+dot(445,ya,6,aqua)
+dot(xb,yb,7,gold)
+arrow(xb+35,yb-30,xb+8,yb-8,gold,2)
+meter("两点间距",b-a,3,"1",gold)
+meter("割线斜率",slope,4,"1",gold)

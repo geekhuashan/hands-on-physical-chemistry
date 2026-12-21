@@ -1,0 +1,33 @@
+空气没盖住水，怎么也会挡路？
+增大气侧阻力
+水面上方的蓝点示意水汽，颜色越浅表示浓度越低。保持浓度差Δc不变，把气侧阻力加到原来的两倍，向上箭头的长度与裸水蒸发通量J₀一起减半。
+===画面===
+const Rg=300+300*t;
+const J0=10/Rg;
+const travel=180*300/Rg;
+dash(115,65,525,65,muted,1);
+box(115,220,410,48,blue,0.16,8);
+line(115,220,525,220,blue,3);
+line(115,65,115,268,muted,2);
+line(525,65,525,268,muted,2);
+for(let i=0;i<48;i++){
+const row=floor(i/8);
+const col=i-8*row;
+const phase=(t*travel+col*13+row*23)/145;
+const rise=145*(phase-floor(phase));
+const x=140+col*48+8*sin(row+col);
+const y=210-rise;
+const density=(220-y)/155;
+dot(x,y,3,blue,0.85-0.65*density);
+}
+arrow(215,204,215,204-travel,aqua,4);
+arrow(320,204,320,204-travel,aqua,4);
+arrow(425,204,425,204-travel,aqua,4);
+line(555,77,555,210,gold,2);
+line(548,77,562,77,gold,2);
+line(548,210,562,210,gold,2);
+mark(578,144,"Δc",ink);
+mark(365,40,"J₀",ink);
+mark(75,145,"Rg",ink);
+meter("气侧阻力",Rg,0,"秒每米",blue);
+meter("裸水通量",J0,4,"克每平方米每秒",aqua);

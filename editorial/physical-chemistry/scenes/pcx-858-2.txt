@@ -1,0 +1,31 @@
+密度怎样变成一格概率？
+放大所取小格
+蓝色立方体是边长为二的均匀概率云，总概率为一。金色小格的边长从零点四增到一，所含概率随体积增大。图中ρ是公式里的模平方概率密度，ΔV是小格体积，两者相乘才得到格内概率。
+===画面===
+const a=0.4+0.6*t;
+const s=72*a;
+const ox=220;
+const oy=223;
+const z=0.35*s;
+box(220,79,144,144,blue,0.07);
+for(let i=1;i<6;i++){
+line(220+24*i,79,220+24*i,223,blue,1,0.23);
+line(220,79+24*i,364,79+24*i,blue,1,0.23);
+}
+frame(220,79,144,144,blue,2);
+line(220,79,270.4,28.6,blue,2);
+line(364,79,414.4,28.6,blue,2);
+line(270.4,28.6,414.4,28.6,blue,2);
+line(364,223,414.4,172.6,blue,2);
+line(414.4,172.6,414.4,28.6,blue,2);
+box(ox,oy-s,s,s,gold,0.38);
+frame(ox,oy-s,s,s,gold,3);
+line(ox,oy-s,ox+z,oy-s-z,gold,2);
+line(ox+s,oy-s,ox+s+z,oy-s-z,gold,2);
+line(ox+s,oy,ox+s+z,oy-z,gold,2);
+line(ox+z,oy-s-z,ox+s+z,oy-s-z,gold,2);
+line(ox+s+z,oy-s-z,ox+s+z,oy-z,gold,2);
+mark(183,144,"ρ",blue);
+mark(255,260,"ΔV",gold);
+meter("小格概率",a*a*a/8,3,"",gold);
+meter("整云概率",1,0,"",blue);

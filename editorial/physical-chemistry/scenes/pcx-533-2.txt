@@ -1,0 +1,31 @@
+浓度落差怎么换成天数？
+缩小浓度落差
+从浓度9往下截一段。蓝箭头量出浓度落差，除以起点损失速度便得到青箭头所示的估算耗时。降到8时估算为5.56天，实际为5.89天。缩小落差，红色缺口随之缩短。
+===画面===
+const drop = lerp(1,0.18,t)
+const actual = log(9/(9-drop))/0.02
+const estimate = drop/0.18
+const left = 148
+const top = 68
+const base = top+132*drop
+const hit = left+67*actual
+const guess = left+67*estimate
+arrow(66,246,66,32,muted,2)
+arrow(66,246,589,246,muted,2)
+dash(hit,base,hit,246,muted,1)
+for(let i=0;i<32;i++){
+const a = actual*i/32
+const b = actual*(i+1)/32
+line(left+67*a,top+1188*(1-exp(-0.02*a)),left+67*b,top+1188*(1-exp(-0.02*b)),blue,3)
+}
+line(left,top,guess,base,ink,1.7)
+arrow(left,top,left,base,blue,2.5)
+arrow(left,base,guess,base,aqua,2.8)
+line(guess,base,hit,base,red,3)
+dot(left,top,5,gold)
+mark(43,41,"c",ink)
+mark(590,272,"t",ink)
+mark(107,(top+base)/2,"−Δc",blue)
+mark((left+guess)/2,base+21,"Δtₑ",aqua)
+meter("实际耗时",actual,2,"天",blue)
+meter("起点估算",estimate,2,"天",aqua)

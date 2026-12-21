@@ -1,0 +1,29 @@
+水边往外走，能量为何降？
+向外推水边
+俯视示意里，虚线圆是原来的水边，金环越宽，新增面积dA就越大。每平方米净省8毫焦耳时，铺满2平方厘米可省1.6微焦耳。红箭头从原能量往下指，式中−号就把正的节省量记成负的dG。
+===画面===
+const area = lerp(0.4,2,t)
+const initial = 0.8
+const scale = 94
+const radius = scale*sqrt(initial*initial+area/pi)
+const change = -8*area/10
+const level = 91-92*change
+oval(228,150,radius,radius,gold,0.45)
+oval(228,150,scale*initial,scale*initial,blue,0.23)
+ring(228,150,radius,blue,2)
+for(let i=0;i<32;i++){
+const angle = 2*pi*i/32
+arc(228,150,scale*initial,angle,angle+pi/32,muted,2)
+}
+arc(228,150,43,3.65,4.63,blue,2,0.55)
+arc(228,150,51,3.78,4.47,blue,2,0.35)
+line(228+scale*initial,150,228+radius,150,gold,4)
+line(228+radius,150,357,150,gold,1)
+mark(381,150,"dA",ink)
+dash(443,91,579,91,muted,1)
+dot(502,91,4,muted)
+arrow(502,96,502,level,red,3)
+line(486,level,518,level,red,2)
+mark(556,level,"dG",red)
+meter("新盖面积",area,2,"cm²",gold)
+meter("自由能变化",change,2,"µJ",blue)

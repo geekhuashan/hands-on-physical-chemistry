@@ -1,0 +1,32 @@
+第十条谱线扣掉了多少？
+扫过上能级
+灰虚线表示零扣减，红点离零线越高，谱线波数扣得越多。红曲线按三次关系连接整数谱线。第十条的扣减量是第五条的八倍，从刚性预测的338扣去9.2，得到328.8每厘米。
+===画面===
+const n=1+9*t
+const b=16.9
+const d=0.0023
+const loss=4*d*n*n*n
+const px=103+49*(n-1)
+const py=222-16*loss
+dash(78,222,563,222,muted,1)
+arrow(563,222,586,222,muted,2)
+arrow(78,248,78,45,muted,2)
+dash(299,222,299,203.6,faint,1)
+dash(544,222,544,74.8,faint,1)
+for(let i=0;i<48;i++){
+const u=1+9*i/48
+const v=1+9*(i+1)/48
+line(103+49*(u-1),222-16*4*d*u*u*u,103+49*(v-1),222-16*4*d*v*v*v,red,3)
+}
+dot(103,222-16*4*d,4,red)
+dot(299,203.6,4,red)
+dot(544,74.8,4,red)
+line(px,222,px,py,gold,2)
+dot(px,py,7,gold)
+mark(48,45,"扣减",muted)
+mark(586,252,"n",muted)
+mark(103,252,"1",muted)
+mark(299,252,"5",muted)
+mark(544,252,"10",muted)
+meter("谱线波数",2*b*n-loss,1,"cm⁻¹",gold)
+meter("扣减波数",loss,1,"cm⁻¹",red)

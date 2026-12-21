@@ -1,0 +1,36 @@
+两项怎么挖出两个谷？
+向右拖动取点
+温度固定在316开尔文。红段从灰虚线向下，表示平方项降低的能量密度，蓝段从同一高度向上，表示四次项的贡献。金点给出两项相加后的高度，起点的蓝段极短，末端金点升到基准线上方。
+===画面===
+const m = 0.05 + 0.25*t
+const q = -8*m*m
+const p = 100*m*m*m*m
+const x = 320 + 760*m
+const y = 175 - 120*(q+p)
+const low = 175 - 120*q
+const redX = x - 16
+const blueX = x + 16
+const redHead = min(6,(low-175)/3)
+const blueHead = min(6,(low-y)/3)
+dash(55,175,585,175,muted,1)
+arrow(320,265,320,43,muted,2)
+arrow(585,175,603,175,muted,2)
+for(let i=0;i<80;i++){
+const u = -0.34 + 0.68*i/80
+const v = u + 0.68/80
+line(320+760*u,175-120*(-8*u*u+100*u*u*u*u),320+760*v,175-120*(-8*v*v+100*v*v*v*v),ink,3)
+}
+line(redX,low,blueX,low,muted,1)
+line(x,y,blueX,y,blue,1)
+line(redX,175,redX,low,red,2)
+line(redX-redHead*0.6,low-redHead,redX,low,red,2)
+line(redX+redHead*0.6,low-redHead,redX,low,red,2)
+line(blueX,low,blueX,y,blue,2)
+line(blueX-blueHead*0.6,y+blueHead,blueX,y,blue,2)
+line(blueX+blueHead*0.6,y+blueHead,blueX,y,blue,2)
+dot(x,y,5,gold)
+mark(297,42,"g",ink)
+mark(608,149,"m",ink)
+mark(39,151,"g₀",muted)
+meter("平方项",q,3,"J/m³",red)
+meter("四次项",p,3,"J/m³",blue)

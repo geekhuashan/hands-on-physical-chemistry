@@ -1,0 +1,37 @@
+时刻的倍数为啥要平方？
+拨大间距
+蓝框圈出两块正方形共有的4格。p拨到1时，右边每条边都是左边的2倍，面积就有16格。两块面积各用同一个D∗换成小时，面积比也就是时刻比，所以16除以4等于4。
+===画面===
+const p=0.5+0.5*t
+const ratio=1+p
+const x=2
+const next=ratio*x
+const d=1
+const s=41
+const y=230
+const a=110
+const b=326
+const small=s*x
+const large=s*next
+const time=next*next/d
+line(76,y,552,y,muted,1)
+box(a,y-small,small,small,blue,0.2)
+box(b,y-large,large,large,gold,0.24)
+box(b,y-small,small,small,blue,0.24)
+for(let i=1;i<4;i++){
+if(i<next){
+line(b+i*s,y-large,b+i*s,y,gold,1,0.9)
+line(b,y-i*s,b+large,y-i*s,gold,1,0.9)
+}
+}
+line(a+s,y-small,a+s,y,blue,1)
+line(a,y-s,a+small,y-s,blue,1)
+frame(a,y-small,small,small,blue,2)
+frame(b,y-large,large,large,gold,2)
+frame(b,y-small,small,small,blue,2)
+arrow(a+small+14,y-40,b-15,y-40,blue,2)
+mark(a+small/2,254,"tₙ",blue)
+mark(b+large/2,254,"tₙ₊₁",ink)
+mark(b+large/2,y-large-20,"1+p",ink)
+meter("下道时刻",time,2,"h",gold)
+meter("时刻倍数",ratio*ratio,2,"倍",blue)

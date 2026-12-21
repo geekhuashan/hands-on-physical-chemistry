@@ -1,0 +1,30 @@
+每对都抵消，总和会剩什么？
+转动配对小格
+两格各带−0.30e，距碳均为0.116纳米。上方红箭头表示各格的偶极贡献，下方用红蓝箭头把这两份贡献首尾相接。整对转过5°，箭头仍等长反向，合量始终为零。
+===画面===
+const angle=5*t;
+const b=angle*pi/180;
+const dx=205*cos(b);
+const dy=205*sin(b);
+const ux=95*cos(b);
+const uy=95*sin(b);
+dash(320-dx,150+dy,320+dx,150-dy,muted,1);
+frame(320-dx-12,138+dy,24,24,violet,3);
+frame(320+dx-12,138-dy,24,24,gold,3);
+arrow(320,150,320+dx-20*cos(b),150-dy+20*sin(b),gold,2);
+arrow(320,150,320-dx+20*cos(b),150+dy-20*sin(b),violet,2);
+arrow(320-dx,150+dy,320-dx+ux,150+dy-uy,red,4);
+arrow(320+dx,150-dy,320+dx-ux,150-dy+uy,red,4);
+dot(320-dx,150+dy,5,blue);
+dot(320+dx,150-dy,5,blue);
+dot(320,150,7,ink);
+dash(320-dx,169+dy,320-dx,218,muted,1);
+arrow(320-dx,230,320-dx+ux,230-uy,red,4);
+arrow(320-dx+ux,230-uy,320-dx,230,blue,2);
+ring(320-dx,230,6,gold,2);
+mark(320,112,"C",ink);
+mark(320+dx,106-dy,"r",gold);
+mark(320-dx,106+dy,"−r",violet);
+mark(320,265,"μ=0",ink);
+meter("转角",angle,1,"°",gold);
+meter("总偶极",0,2,"e·nm",blue);

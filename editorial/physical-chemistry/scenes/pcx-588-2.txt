@@ -1,0 +1,33 @@
+乘起来的两项怎么变成相加？
+拉开参考温差
+灰色竖虚线标出260开尔文的参考温度，此时k＝k＊。从横轴到紫线的高度是够格概率之比的对数，金色短段是碰撞频率之比的对数。到360开尔文，两项约为5.14和0.16，相加得到速率比的对数。
+===画面===
+const temp=260+100*t
+const energy=(40000/8.314)*(1/260-1/temp)
+const collision=0.5*log(temp/260)
+const x=96+4.56*(temp-260)
+const base=246-39*energy
+const total=base-39*collision
+arrow(66,246,605,246,muted,2)
+arrow(66,246,66,31,muted,2)
+dash(96,57,96,246,faint,1)
+dash(66,90,552,90,faint,1)
+dash(66,168,552,168,faint,1)
+for(let i=0;i<64;i++){
+const a=260+100*i/64
+const b=260+100*(i+1)/64
+const ya=246-39*(40000/8.314)*(1/260-1/a)
+const yb=246-39*(40000/8.314)*(1/260-1/b)
+line(96+4.56*(a-260),ya,96+4.56*(b-260),yb,violet,2)
+line(96+4.56*(a-260),ya-19.5*log(a/260),96+4.56*(b-260),yb-19.5*log(b/260),aqua,1.5)
+}
+line(x,246,x,base,violet,3,0.75)
+line(x,base,x,total,gold,4)
+line(x,base,x+13,base,violet,1)
+line(x,total,x+13,total,gold,1)
+dot(x,total,4,gold)
+mark(41,39,"ℓ",ink)
+mark(595,270,"T",ink)
+mark(96,272,"T＊",muted)
+meter("能量对数项",energy,3,"无量纲",violet)
+meter("碰撞对数项",collision,3,"无量纲",gold)

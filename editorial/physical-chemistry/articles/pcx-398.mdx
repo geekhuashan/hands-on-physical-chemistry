@@ -1,0 +1,137 @@
+---
+title: "盐的活度为什么带一个平方根？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-398"
+summary: "几瓶很淡的盐水排在一起，活度因子的变化却常用浓度尺度的平方根表示。一个简单根号，怎样从离子周围那团看不见的云里出现？"
+tags: ["生活里的物理化学"]
+---
+
+两只透明杯并排，左杯留作原样，右杯取等量盐水，加水到杯中水的质量恰好翻两番。两杯都清得见底，屏幕上的读数却说，盐的质量摩尔浓度降到原来的四分之一，活度的对数修正只减了一半。
+
+两杯都用二十五摄氏度的极稀氯化钠溶液，原液离子强度为0.00100摩尔每千克。右杯的屏蔽虚圈会变小，还是变大？
+
+<Experiment name="pcx-398" revision="04952fe7204abe05" />
+
+切换原盐水和四倍稀释，再拖动滑杆，慢慢给金色正离子加电。青珠只表示负电荷偏多，虚圈标的是屏蔽长度。稀释后半径加倍，蓝线与横轴之间的金色窄片累起来，带符号的面积给出充电功。圈有多大，关系到最后能省多少功
+
+## 一圈负电，怎么反倒铺得更远
+
+钠离子附近，氯离子平均偏多，钠离子偏少。热运动不停换人，静电维持着这个偏差。极稀时，把离子当点电荷，把水当介电常数为$\varepsilon$的连续介质。若局部电能远小于热能$k_{\mathrm B}T$，电荷密度的偏差就近似与电势成反比号的线性关系。代入泊松方程，中心之外有
+
+$$
+\nabla^2\psi=\kappa_D^2\psi
+$$
+
+<StepFigure name="pcx-398-1" revision="b74546c3b5c0b52c" />
+
+$\psi$以伏特计，左边量电势在空间的弯曲，相当于电势除以长度平方，所以$\kappa_D$以每米计。要看影响能传多远，就沿半径解它
+
+$$
+\psi(r)=\frac{q_i}{4\pi\varepsilon r}e^{-\kappa_Dr}
+$$
+
+<small className="pc-formula-note">从中心沿半径往外走，每到一处，先读裸电势，再按走了多远给它打折。</small>
+
+离中心$r$米处，电荷$q_i$库仑的裸电势乘上一个指数衰减因子。$r$走到$1/\kappa_D$，因子就降到$1/e$，这里的$e$是自然对数的底。
+
+## 四倍的水，为什么只换来两倍的圈
+
+数离子要给价数加权。电势先按带符号的价数改变离子数，再乘一次价数才得到电荷偏差，于是
+
+$$
+I_b=\frac12\sum_j b_jz_j^2
+$$
+
+<StepFigure name="pcx-398-2" revision="c1f58f51dd63ea7a" />
+
+$b_j$是每千克溶剂中第$j$种离子的摩尔数，$z_j$是带符号的价数。平方后正负都加，二价的权重是四。要把杯里的配比接到空间尺度上，用纯水密度$\rho_w$把每千克溶剂换算到每立方米
+
+$$
+\kappa_D^2=\frac{2e^2N_{\mathrm A}\rho_w I_b}{\varepsilon k_{\mathrm B}T}
+$$
+
+<small className="pc-formula-note">把按电荷数平方加权的离子量从每千克水换算到每立方米，再乘上基本电荷的平方，除以介电常数和热能。</small>
+
+此处$e$是元电荷，$N_{\mathrm A}$把摩尔数换成粒子数，$k_{\mathrm B}T$是每粒子的热能，$T$用开尔文计。右边以每平方米计。温度和溶剂固定时，四分之一落在$\kappa_D^2$上，开方才得到减半的$\kappa_D$，取倒数，圈就大一倍。
+
+## 最后一刻的电势，不能拿来算全程
+
+要算邻居给中心的电势，先扣除中心自己的裸电势，再把观察点推向中心
+
+$$
+\psi_{\mathrm{atm},i}=\lim_{r\to0}\left[\psi(r)-\frac{q_i}{4\pi\varepsilon r}\right]=-\frac{q_i\kappa_D}{4\pi\varepsilon}
+$$
+
+<StepFigure name="pcx-398-3" revision="4ad6cb25929c24a9" />
+
+靠近零点时，指数曲线几乎贴着切线$1-\kappa_Dr$走。常数项抵掉裸电势，斜坡里的$r$约掉分母的$r$，留下有限的负电势，稳定正离子。
+
+若全程都按终点电势收费，就会多算一倍。让背景的$\kappa_D$固定，中心电荷从零缓慢充到$q_i$，每一步都等离子氛重新平衡
+
+$$
+\mu_i^{\mathrm{ex}}=\int_0^{q_i}-\frac{q'\kappa_D}{4\pi\varepsilon}\,\mathrm dq'=-\frac{q_i^2\kappa_D}{8\pi\varepsilon}
+$$
+
+<small className="pc-formula-note">沿充电方向把带符号的细条面积拼起来，斜边正好切出终点矩形的一半。</small>
+
+横轴上的$q'$是已充电荷。再添一薄片$\mathrm dq'$，乘当时的电势就是这一片的功。切片越窄，越贴合蓝线，累起来是带负号的三角形面积，只有终点矩形的一半。电势乘电荷得焦耳，给负离子充电也得到负功。
+
+要把这笔单粒子的能量账换成无量纲修正，就用热能作尺
+
+$$
+\ln\gamma_i=\frac{\mu_i^{\mathrm{ex}}}{k_{\mathrm B}T}=-\frac{z_i^2e^2\kappa_D}{8\pi\varepsilon k_{\mathrm B}T}
+$$
+
+<StepFigure name="pcx-398-4" revision="0d165c85e7137ecb" />
+
+换入$q_i=z_ie$便出现价数平方。左边是活度因子的自然对数，负值意味着因子小于一。
+
+<figure className="pc-model not-prose"><fieldset><legend>单价盐水的离子强度</legend><div className="pc-choices"><label><input name="pc-8-5" className="pc-choice-0" type="radio" value="0" defaultChecked />1 mmol/L</label><label><input name="pc-8-5" className="pc-choice-1" type="radio" value="1" />4 mmol/L</label><label><input name="pc-8-5" className="pc-choice-2" type="radio" value="2" />9 mmol/L</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">屏蔽长度 <strong>9.6 nm</strong></span><span className="pc-now pc-now-1">屏蔽长度 <strong>4.8 nm</strong></span><span className="pc-now pc-now-2">屏蔽长度 <strong>3.2 nm</strong></span></div><div className="pc-row pc-row-0"><span>1 mmol/L</span><span><b style={{width:"100.000%"}} /></span><span>9.6 nm</span></div><div className="pc-row pc-row-1"><span>4 mmol/L</span><span><b style={{width:"50.000%"}} /></span><span>4.8 nm</span></div><div className="pc-row pc-row-2"><span>9 mmol/L</span><span><b style={{width:"33.333%"}} /></span><span>3.2 nm</span></div><figcaption>室温稀水溶液中用 0.304 除以离子强度数值的平方根，离子强度以摩尔每升计。离子强度增至四倍，作用范围约缩短一半。</figcaption></figure>
+
+## 减半的读数究竟是哪一个
+
+一份盐含多少正负离子，就给各自的对数多少权重
+
+$$
+\ln\gamma_\pm=\frac{\nu_+\ln\gamma_++\nu_-\ln\gamma_-}{\nu_++\nu_-}
+$$
+
+<StepFigure name="pcx-398-5" revision="0ed643e020b4b14e" />
+
+$\nu_+$和$\nu_-$是化学式里的计量数。用电中性$\nu_+z_++\nu_-z_-=0$约简，价数平方的加权平均成了$|z_+z_-|$。为了直接读出十的几次方，再把自然对数除以$\ln 10$
+
+$$
+\lg\gamma_\pm=-A|z_+z_-|\sqrt{I_b/b^\circ}
+$$
+
+<small className="pc-formula-note">离子强度除以标准质量摩尔浓度后开平方，再乘两种离子价数的绝对值和正系数，最后加上负号。</small>
+
+标准质量摩尔浓度$b^\circ$是1摩尔每千克，根号里没有单位。二十五摄氏度的水中，$A$约为0.509。氯化钠的价数是正负一，原杯的$I_b$为0.00100摩尔每千克，除以标准值后代入
+
+$$
+\lg\gamma_\pm=-0.509\sqrt{0.00100}=-0.0161,\qquad\gamma_\pm\approx0.964
+$$
+
+<StepFigure name="pcx-398-6" revision="2dcf223e86138f83" />
+
+右杯的$I_b$是0.000250摩尔每千克，再代一次
+
+$$
+\lg\gamma_\pm=-0.00805,\qquad\gamma_\pm\approx0.982
+$$
+
+<small className="pc-formula-note">从零往负方向挪半个原来的步长，再用十的这个次方读出更靠近一的因子。</small>
+
+减半的是对数的绝对值。因子从0.964升到0.982，盐的活度仍随稀释下降。若换成含其他盐的水，得把那些离子也计入，四倍加水的对照才有据可算。盐水若明显变浓，离子尺寸和短程作用也会让极限公式偏离实测。
+
+手指沿右杯水线划一下。水添到四倍，屏幕上的圈只长到两倍，盐水给离子省下的充电功也只减了一半。
+
+<small>生活里的物理化学　·　398　·　[知识树 · 德拜—休克尔极限公式推导](/topics/physical-chemistry#s-8.5)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§8.5「强电解质溶液理论简介」，第 35–52 页</summary>
+
+本节先用离子氛解释静电关联，再分别由弛豫效应和电泳效应解释摩尔电导率降低，并讨论离子对与理论限制。选学推导从玻尔兹曼分布及泊松方程出发，在弱电势下线性化，求屏蔽电势。教材令各电荷同步增加，先得电自由能，再对粒子数求导，得到式（8.77）、（8.78）的极限活度公式。末尾以式（8.79）转换摩尔分数与质量摩尔浓度标度。全过程约束于稀溶液、连续介质等近似。
+
+</details>

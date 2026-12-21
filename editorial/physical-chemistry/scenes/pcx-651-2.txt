@@ -1,0 +1,31 @@
+每份空夹对应几份青夹？
+增加底物
+示意取Kₘ为每升1毫摩尔，两条回路各分一半流量。上方青箭头表示结合，下方两支表示解离和催化后腾空。底物加到每升3毫摩尔时，每份空夹对应3份青夹，流入恰好抵住两路流出。
+===画面===
+const s=1+4*t
+const es=s/(3+s)
+const flow=4+16*es
+const topX=237+163*t
+const backX=402-155*t
+line(150,87,150,215,faint,2)
+line(490,87,490,215,faint,2)
+arrow(169,87,471,87,aqua,flow)
+arrow(471,148,169,148,aqua,flow/2)
+arrow(471,215,169,215,gold,flow/2)
+oval(topX,66,11,8,aqua)
+oval(backX,127,11,8,aqua)
+line(backX-10,191,backX,184,gold,3)
+line(backX,184,backX+10,191,gold,3)
+line(backX+10,191,backX,198,gold,3)
+line(backX,198,backX-10,191,gold,3)
+line(78,134,83,155,ink,5)
+arc(103,155,20,0,pi,ink,5)
+line(123,155,128,134,ink,5)
+line(512,134,517,155,ink,5)
+arc(537,155,20,0,pi,ink,5)
+line(557,155,562,134,ink,5)
+oval(537,151,11,9,aqua)
+mark(103,231,"E",ink)
+mark(537,231,"ES",aqua)
+meter("自由底物",s,2,"mmol/L",aqua)
+meter("青夹空夹比",s,2,"倍",ink)

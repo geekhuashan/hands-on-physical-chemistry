@@ -1,0 +1,35 @@
+平方的斜率里为何有个2？
+缩小左杯推量
+示意取a＝1、b＝2，固定右杯y为2。左杯多推h，蓝方块添出两条金边和一个红角。新增面积乘y再除以h，每条金边各给x*y*，红角只剩hy。h从0.5缩到0.05，回程斜率从5靠近4。
+===画面===
+const a=1
+const b=2
+const y=b/a
+const h=lerp(0.5,0.05,t)
+const slope=y*(2*a+h)
+const scale=126
+const side=a*scale
+const extra=h*scale
+const left=219
+const base=244
+const right=left+side
+const top=base-side
+box(left,top,side,side,blue,0.24)
+box(left,top-extra,side,extra,gold,0.68)
+box(right,top,extra,side,gold,0.68)
+box(right,top-extra,extra,extra,red,0.82)
+frame(left,top-extra,side+extra,side+extra,ink,2)
+line(left,top,right+extra,top,ink,1.4)
+line(right,top-extra,right,base,ink,1.4)
+line(left,258,right,258,blue,2)
+line(left,253,left,263,blue,2)
+line(right,253,right,263,blue,2)
+mark(282,280,"x*",blue)
+line(198,top-extra,198,top,muted,2)
+line(192,top-extra,204,top-extra,muted,2)
+line(192,top,204,top,muted,2)
+mark(174,top-extra/2,"h",ink)
+line(right+extra/2,top-extra/2,461,70,red,1.4)
+mark(490,70,"h²",red)
+meter("左杯推量",h,2,"无量纲",blue)
+meter("回程割线",slope,2,"无量纲",gold)

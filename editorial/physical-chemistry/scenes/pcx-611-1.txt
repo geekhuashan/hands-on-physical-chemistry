@@ -1,0 +1,33 @@
+时间片变薄，怎么看出快慢？
+缩短时间片
+蓝线假设c₀为1摩尔每升，k取每秒0.80。拖动后，右侧蓝点向金点靠近，红色下降段和灰色时间段一起缩短。两段相除就是割线斜率，逐渐靠近金色切线的−kc，负号对应向下走。
+===画面===
+const h=lerp(1,0.04,t);
+const s=0.5;
+const c=exp(-0.8*s);
+const q=exp(-0.8*(s+h));
+const x=90+190*s;
+const y=250-190*c;
+const z=90+190*(s+h);
+const w=250-190*q;
+line(65,250,575,250,muted,2);
+line(90,265,90,35,muted,2);
+mark(575,275,"t",ink);
+mark(65,35,"c",ink);
+dash(90,y,x,y,faint,2);
+dash(x,y,x,250,faint,2);
+for(let i=0;i<80;i++){
+const a=2.4*i/80;
+const b=2.4*(i+1)/80;
+line(90+190*a,250-190*exp(-0.8*a),90+190*b,250-190*exp(-0.8*b),blue,3);
+}
+line(x-55,y-55*(w-y)/(z-x),z+30,w+30*(w-y)/(z-x),violet,2);
+line(x-65,y-65*0.8*c,x+100,y+100*0.8*c,gold,4);
+dash(x,y,z,y,muted,2);
+arrow(z,y,z,w,red,3);
+dot(z,w,5,blue);
+dot(x,y,6,gold);
+mark((x+z)/2,y-22,"Δt",muted);
+mark(z+30,(y+w)/2,"Δc",red);
+meter("时间片",h,2,"秒",muted);
+meter("平均斜率",(q-c)/h,3,"摩尔每升每秒",violet);

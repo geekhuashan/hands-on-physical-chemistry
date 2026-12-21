@@ -1,0 +1,74 @@
+吸盘只回弹一点，能压多紧？
+回弹至2毫升
+回弹至1.25毫升
+封边回弹|左侧软盘向右鼓起，青色封边仍贴住瓷砖，封严时留下的同一份空气占据更多空间。|V_1=1\,\mathrm{mL}
+空气摊开|金点沿右侧蓝色曲线向右下移动，容积增加使盘内压强降低，竖直金线标出内外压差。|p=p_aV_1/V
+压差成力|把金线对应的压差乘以密封圈内投影面积，左侧朝墙箭头随之增长，读出当前压紧力。|F_\perp=(p_a-p)A
+假设密封不漏气且各帧温度相同，外压十万帕、投影面积十平方厘米，主例两毫升对应五十牛顿，空隙厚度为放大示意。
+贴墙吸盘剖面
+容积与压强
+慢慢松开吸盘
+===画面===
+const u=ease(t,0,0.9),Vend=k===0?2:1.25,V=1+(Vend-1)*u,p=100/V,F=(100-p),d=42*V;
+const gx=380,gy=250,sx=192,sy=1.9,px=gx+(V-1)*sx,py=gy-p*sy;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(40,34,29,232,faint,0.65,3);
+for(let i=0;i<8;i++){
+line(42,44+i*29,66,32+i*29,muted,1,0.5);
+}
+line(71,35,71,265,ink,3);
+line(75,60,75,240,aqua,5);
+for(let i=0;i<40;i++){
+const a=i*pi/40,b=(i+1)*pi/40,ya=60+180*i/40,yb=60+180*(i+1)/40,xa=79+d*sin(a),xb=79+d*sin(b);
+line(79,ya,xa,ya,blue,4.6,0.17);
+line(xa,ya,xb,yb,blue,5);
+line(79+42*sin(a),ya,79+42*sin(b),yb,muted,1,0.55);
+}
+dot(79,60,6,aqua);
+dot(79,240,6,aqua);
+line(79+d,140,97+d,140,ink,5);
+line(97+d,140,97+d,175,ink,5);
+arc(107+d,175,10,0,pi,ink,5);
+for(let i=0;i<12;i++){
+const row=floor(i/3),col=i-3*row,yy=87+row*42,span=d*sin(pi*(yy-60)/180),xx=82+span*(0.2+col*0.29),jig=2*sin(12*pi*t+i*2);
+dot(xx,yy+jig,2.6,aqua,0.9);
+}
+for(let i=0;i<3;i++){
+const yy=97+i*53,xx=79+d*sin(pi*(yy-60)/180);
+arrow(xx+40,yy,xx+12,yy,muted,2,0.85);
+arrow(xx-8,yy,xx-8+28*p/100,yy,aqua,2,0.9);
+}
+arrow(253,253,253-1.9*F,253,gold,5,0.25+0.75*u);
+line(87,270,87+d,270,muted,1);
+line(87,266,87,274,muted,1);
+line(87+d,266,87+d,274,muted,1);
+for(let i=0;i<5;i++){
+const yy=60+i*47.5;
+line(380,yy,596,yy,faint,1,0.6);
+}
+for(let i=0;i<5;i++){
+const xx=380+i*48;
+line(xx,51,xx,250,faint,1,0.6);
+}
+arrow(375,250,606,250,muted,2);
+arrow(380,256,380,40,muted,2);
+mark(608,271,"V",ink);
+mark(362,37,"p",ink);
+dash(380,60,596,60,muted,1.5,0.9);
+for(let i=0;i<64;i++){
+const va=1+i/64*1.1,vb=1+(i+1)/64*1.1,xa=gx+(va-1)*sx,xb=gx+(vb-1)*sx,ya=gy-100/va*sy,yb=gy-100/vb*sy;
+line(xa,ya,xb,yb,blue,2.5,0.7);
+if(vb<=V){
+line(xa,ya,xb,yb,aqua,4);
+}
+}
+dash(px,py,px,250,gold,1.2,0.65);
+dash(380,py,px,py,gold,1.2,0.65);
+line(px,60,px,py,gold,4,0.85);
+line(px-6,60,px+6,60,gold,2);
+line(px-6,py,px+6,py,gold,2);
+ring(380,60,5,ink,2,0.9);
+dot(px,py,6,gold);
+meter("盘底容积",V,2,"mL",blue);
+meter("压紧力",F,1,"N",gold);

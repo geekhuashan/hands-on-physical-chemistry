@@ -1,0 +1,36 @@
+刹车踩下就会变浅吗？
+增加眼下浓度
+固定x为1，蓝线就是正文的0.8−0.8y，金点表示眼下的y。把y从0.2拖到1.2，净增速率由0.64降到−0.16。看金点经过y等于1的虚线，才穿过零线，说明压低斜率可以先让加深变慢，越过零以后才开始变浅。
+===画面===
+const yy=lerp(0.2,1.2,t);
+const rate=0.8-0.8*yy;
+const px=100+350*yy;
+const py=205-170*rate;
+line(75,205,570,205,muted,2);
+line(100,260,100,45,muted,2);
+arrow(550,205,575,205,muted,2);
+arrow(100,65,100,40,muted,2);
+mark(591,205,"y",ink);
+mark(72,41,"ẋ",ink);
+mark(79,228,"0",muted);
+mark(450,234,"1",muted);
+dash(450,65,450,252,muted,1);
+dash(105,69,555,69,faint,1);
+for(let i=0;i<40;i++){
+const ya=1.3*i/40;
+const yb=1.3*(i+1)/40;
+const ra=0.8-0.8*ya;
+const rb=0.8-0.8*yb;
+line(100+350*ya,205-170*ra,100+350*yb,205-170*rb,blue,3);
+}
+dash(px,py,px,205,gold,2);
+dash(100,py,px,py,gold,1);
+ring(450,205,6,blue,2);
+dot(px,py,7,gold);
+if(rate>=0){
+arrow(px+18,205,px+18,py,blue,3);
+}else{
+arrow(px+18,205,px+18,py,red,3);
+}
+meter("抑制浓度",yy,2,"毫摩尔每升",aqua);
+meter("净增速率",rate,2,"毫摩尔每升每秒",gold);

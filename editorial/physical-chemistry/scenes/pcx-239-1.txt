@@ -1,0 +1,28 @@
+升温一点，为什么能少等？
+升高温度
+沿灰色虚线从金点往下读是温度T，往左读是等待时间τ。用文中的假设参数，从约586.9开尔文升到593开尔文，T与T₀的差变大，3200除以这个差就变小，取指数后，等待从10000秒缩到约880秒。
+===画面===
+const low = 500 + 3200 / log(1e16)
+const high = 500 + 3200 / log(1e14)
+const T = lerp(low,high,t)
+const tau = 1e-12 * exp(3200 / (T-500))
+const x = lerp(115,565,t)
+const y = 239 - 184 * tau / 10000
+arrow(84,239,606,239,muted,2)
+arrow(84,239,84,32,muted,2)
+dash(85,55,565,55,faint,1)
+dash(85,147,565,147,faint,1)
+for(let i=0;i<60;i++){
+const a = lerp(low,high,i/60)
+const b = lerp(low,high,(i+1)/60)
+const ya = 239 - 184 * 1e-12 * exp(3200/(a-500)) / 10000
+const yb = 239 - 184 * 1e-12 * exp(3200/(b-500)) / 10000
+line(115+450*i/60,ya,115+450*(i+1)/60,yb,blue,3)
+}
+dash(86,y,x,y,muted,1.5)
+dash(x,y,x,239,muted,1.5)
+dot(x,y,6,gold)
+mark(54,40,"τ",ink)
+mark(599,266,"T",ink)
+meter("温度",T,1,"K",gold)
+meter("特征时间",tau,0,"s",blue)

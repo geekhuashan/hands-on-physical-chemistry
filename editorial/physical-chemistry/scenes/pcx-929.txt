@@ -1,0 +1,71 @@
+把数分子的球壳缩小会少算几个邻居？
+半径1.10纳米
+半径0.80纳米
+从油里看|把油膜内部放大到分子尺度，蓝色圆点是质心，金色薄壳从中心向外扫过不同距离。|\rho(r)=\rho g(r)
+按体积数|右图横轴取半径的立方，金线每扫过同样宽的一段，对应的球壳体积就相同。|dN=\frac{4\pi\rho}{3}g(r)\,d(r^3)
+累加邻居|把青色面积乘上固定系数，就得到壳内的平均邻居数，金线停得越靠外，累加值越大。|N(R)=4\pi\rho\int_0^R g(r)r^2\,dr
+假设油内部均匀且平均数密度为每立方纳米一点一五个，扫到一点一零纳米时平均有六点五三个邻居，左图圆点为示意。
+油中分子
+密度比与累加
+向外扫球壳
+===画面===
+const scan = ease(t,0,0.9), start = 0.46, target = k === 0 ? 1.10 : 0.80, radius = lerp(start,target,scan);
+const q = radius*radius*radius, stop = target*target*target, a = 0.125, b = 0.729, c = 1.331, end = 1.56;
+const rising = max(0,min(q,b)-a), falling = max(0,q-b);
+const neighbors = 4*pi*1.15/3*(rising*rising/(b-a)+2*falling-0.75*falling*falling/(c-b));
+const g = q < a ? 0 : q < b ? 2*(q-a)/(b-a) : 2-1.5*(q-b)/(c-b);
+const cx = 156, cy = 157, scale = 87, shell = scale*radius, initial = scale*start, limit = scale*target;
+const gx = 374, gy = 239, sx = 146, sy = 82, dotX = gx+sx*q, dotY = gy-sy*g;
+box(24,32,264,244,faint,0.14,23);
+frame(24,32,264,244,muted,1,24);
+oval(60,55,21,8,blue,0.32);
+oval(55,53,9,2,ink,0.42);
+line(38,65,81,65,muted,1,0.65);
+dot(cx,cy,shell,aqua,0.08);
+ring(cx,cy,initial,muted,1,0.65);
+ring(cx,cy,limit,blue,1.4,0.7);
+oval(cx,cy,shell,shell*0.31,blue,0.11);
+for(let i=0;i<44;i++){
+const angle = i*2.399963, px = cx+123*sqrt((i+0.5)/44)*cos(angle), py = cy+105*sqrt((i+0.5)/44)*sin(angle);
+const distance = hypot(px-cx,py-cy);
+if(distance>scale*0.50){
+dot(px,py,5,blue,0.19);
+dot(px,py,2.8,distance<=shell ? aqua : blue,0.88);
+}
+}
+arc(cx,cy,shell,0,pi*2,gold,2,0.9);
+arc(cx,cy,shell+3,-1.1,0.43,gold,1,0.46);
+const tipX = cx+shell*cos(-0.68), tipY = cy+shell*sin(-0.68);
+arrow(cx,cy,tipX,tipY,gold,1.5,0.86);
+ring(cx,cy,8,aqua,1.4,0.8);
+dot(cx,cy,4,ink);
+dot(tipX,tipY,3.4,gold);
+line(319,47,319,257,faint,1,0.66);
+for(let i=0;i<4;i++){
+const gridY = gy-(i+1)*sy/2;
+line(gx,gridY,604,gridY,faint,1,0.55);
+}
+for(let i=0;i<92;i++){
+const strip = end/92, left = i*strip, right = min(q,left+strip), mid = (left+right)/2;
+if(right>left && mid>a){
+const height = sy*(mid<b ? 2*(mid-a)/(b-a) : 2-1.5*(mid-b)/(c-b));
+box(gx+sx*left,gy-height,sx*(right-left),height,aqua,0.29);
+}
+}
+dash(gx+sx*b,gy,gx+sx*b,gy-2*sy,muted,1,0.5);
+dash(gx+sx*c,gy,gx+sx*c,gy-0.5*sy,muted,1,0.5);
+dash(gx+sx*stop,gy,gx+sx*stop,53,blue,1,0.52);
+arrow(gx,gy,607,gy,muted,1.5,0.85);
+arrow(gx,gy,gx,48,muted,1.5,0.85);
+line(gx,gy,gx+sx*a,gy,blue,2);
+line(gx+sx*a,gy,gx+sx*b,gy-2*sy,blue,2);
+line(gx+sx*b,gy-2*sy,gx+sx*c,gy-0.5*sy,blue,2);
+line(gx+sx*c,gy-0.5*sy,gx+sx*end,gy-0.82*sy,blue,2);
+ring(gx+sx*b,gy-2*sy,3.6,blue,1.4);
+ring(gx+sx*c,gy-0.5*sy,3.6,blue,1.4);
+line(dotX,gy,dotX,dotY,gold,2,0.95);
+dot(dotX,dotY,5,gold);
+mark(358,51,"g",ink);
+mark(600,265,"r³",ink);
+meter("计数半径",radius,2,"nm",gold);
+meter("平均邻居",neighbors,2,"个",aqua);

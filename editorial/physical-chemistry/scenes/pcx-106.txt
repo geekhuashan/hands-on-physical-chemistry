@@ -1,0 +1,70 @@
+抽掉隔板，熵究竟从哪里增加？
+氮氧各半
+氮二氧八
+抽出隔板|看蓝色氮气与青色氧气越过抽出的隔板，同温同压时原先宽度就是各自摩尔分数。|V_i=x_iV
+积出面积|右侧两点沿倒数曲线向右滑动，两色阴影累积等温可逆扩展的积分，再分别乘以各自的物质的量和气体常数。|\Delta S_i=n_iR\int_{V_i}^{V}\frac{\mathrm{d}V'}{V'}
+合并读数|两色粒子铺满整盒时，把两份加权面积相加，等量混合得五点七六，二八混合得四点一六。|\Delta S_{\mathrm{mix}}=-nR\sum_i x_i\ln x_i
+假设理想气体共1.00摩尔、298开尔文，盒容24.78升；二十粒仅作示意，右侧与熵读数沿等效可逆路径计算。
+抽板后的气体
+可逆扩展面积
+慢慢抽出隔板
+===画面===
+const u=ease(t,0.08,0.9), lift=ease(t,0,0.18), x=k===0?0.5:0.2, count=k===0?10:4;
+const wn=x+(1-x)*u, wo=1-x+x*u, entropy=8.314*(x*log(wn/x)+(1-x)*log(wo/(1-x)));
+const wall=38+238*x, xn=370+230*wn, xo=370+230*wo;
+box(0,0,640,300,faint);
+box(32,57,250,196,blue,0.035,12);
+frame(32,57,250,196,muted,3,1,12);
+line(38,65,276,65,ink,1,0.25);
+line(38,245,276,245,ink,1,0.25);
+dash(wall,64,wall,246,faint,1,0.8);
+box(wall-4,61-38*lift,8,184*(1-lift),muted,0.9,3);
+frame(wall-8,22,16,12,ink,2,0.8,3);
+line(wall,34,wall,61-38*lift,muted,3);
+if(lift<0.98){
+arrow(wall+16,67,wall+16,39,gold,2,1-lift);
+}
+for(let i=0;i<20;i++){
+const nitrogen=i<count, j=nitrogen?i:i-count, cols=nitrogen?(k===0?2:1):(k===0?2:4), rows=k===0?5:4;
+const col=j-cols*floor(j/cols), row=floor(j/cols), start=nitrogen?38:wall+6, span=nitrogen?238*x-6:238*(1-x)-6;
+const ax=start+span*(col+0.5)/cols, ay=75+157*(row+0.5)/rows;
+const perm=i*7-20*floor(i*7/20), bx=52+51*(perm-5*floor(perm/5)), by=88+43*floor(perm/5);
+const px=lerp(ax,bx,u), py=lerp(ay,by,u), color=nitrogen?blue:aqua;
+line(px-4,py+2,px+4,py-2,color,3);
+dot(px-4,py+2,4.5,color);
+dot(px+4,py-2,4.5,color);
+}
+if(u>0.05){
+arrow(92,268,132,268,blue,2,0.8);
+arrow(221,268,181,268,aqua,2,0.8);
+}
+for(let i=0;i<5;i++){
+const gx=370+46*i;
+line(gx,52,gx,250,faint,1,0.55);
+const gy=250-36*(i+1);
+line(370,gy,600,gy,faint,1,0.55);
+}
+if(u>0){for(let i=0;i<60;i++){
+const z=x+(wn-x)*(i+0.5)/60, zz=1-x+(wo-(1-x))*(i+0.5)/60;
+line(370+230*z,249,370+230*z,250-36/z,blue,max(0.5,230*(wn-x)/60),0.22);
+line(370+230*zz,249,370+230*zz,250-36/zz,aqua,max(0.5,230*(wo-(1-x))/60),0.22);
+}}
+arrow(365,250,615,250,muted,2);
+arrow(370,255,370,43,muted,2);
+mark(609,273,"w",ink);
+mark(352,30,"1/w",ink);
+for(let i=0;i<80;i++){
+const a=0.2+0.8*i/80, b=0.2+0.8*(i+1)/80;
+line(370+230*a,250-36/a,370+230*b,250-36/b,ink,2,0.85);
+}
+ring(370+230*x,250-36/x,5,blue,2);
+ring(370+230*(1-x),250-36/(1-x),8,aqua,2);
+dash(xn,250,xn,250-36/wn,blue,1.5,0.8);
+dash(xo,250,xo,250-36/wo,aqua,1.5,0.8);
+const dz=min(0.025,1-wn), strip=230*dz;
+box(xn,250-36/wn,strip,36/wn,gold,0.45);
+dot(xn,250-36/wn,5,blue);
+ring(xo,250-36/wo,8,aqua,3);
+ring(600,214,11,gold,2,ease(t,0.84,0.94));
+meter("氮可占容",24.77572*wn,2,"L",blue);
+meter("等效熵增",entropy,2,"J/K",gold);

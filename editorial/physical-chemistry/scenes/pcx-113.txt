@@ -1,0 +1,79 @@
+同样拉长，橡皮筋热了更拽手吗？
+温度300 K
+温度330 K
+慢拉停住|看左侧夹子沿尺向右慢移，橡胶带逐渐变细，两种温度都拉到相同的终点位置。|\Omega(L)\propto e^{-3L^2/(2Nb^2)}
+绕法变少|带内折线随夹子展开，绕法减少使熵下降，右侧自由能曲线因此向右上方升起。|F-F_0=\frac{3k_B T L^2}{2Nb^2}
+斜率读力|金点沿曲线上行，金色切线越来越陡，将当前长度代入便得到画布外的单链张力。|f=\frac{3k_B T}{Nb^2}L
+假设单链千节、每节一纳米，等温慢拉至二十纳米时，三百开尔文读约零点二四八皮牛，带形与折线均为放大示意。
+夹住的橡胶带
+自由能与斜率
+缓缓拉开夹子
+===画面===
+const u=ease(t,0,0.9), temp=k===0?300:330;
+const len=5+15*u, force=0.0000414*temp*len;
+const end=120+140*u, half=26*sqrt(44/(end-76));
+const tone=k===0?blue:violet, energy=0.0000207*temp*len*len;
+const px=378+11*len, py=250-65*energy, slope=65*force/11;
+box(28,30,258,236,faint,0.15,16);
+line(42,218,277,218,muted,2);
+for(let i=0;i<16;i++){
+const xx=76+i*184/15;
+line(xx,214,xx,i%5===0?228:223,muted,1);
+}
+dash(76,150,274,150,faint,1);
+box(76,150-half,end-76,2*half,tone,0.24,half);
+line(76,150-half,end,150-half,tone,3);
+line(76,150+half,end,150+half,tone,3);
+frame(76,150-half,end-76,2*half,tone,2,0.8,half);
+dash(120,92,120,204,muted,1,0.5);
+frame(112,132,16,36,muted,1,0.35,3);
+for(let i=0;i<12;i++){
+const xa=76+(end-76)*i/12, xb=76+(end-76)*(i+1)/12;
+const amp=half*0.55, ya=i===0?150:150+(i%2===0?-amp:amp);
+const yb=i===11?150:150+((i+1)%2===0?-amp:amp);
+line(xa,ya,xb,yb,aqua,2,0.95);
+dot(xa,ya,2.3,aqua);
+}
+dot(end,150,2.3,aqua);
+box(60,113,16,74,muted,1,4);
+box(64,123,8,54,ink,0.7,2);
+box(end,113,16,74,muted,1,4);
+box(end+4,123,8,54,ink,0.7,2);
+line(47,150,60,150,ink,3);
+line(47,105,47,195,muted,4);
+line(end+16,150,278,150,ink,2);
+arrow(end-3,93,end-3-14-18*u,93,aqua,3);
+arrow(end+5,77,end+5+10+14*u,77,gold,3);
+line(76,244,end,244,gold,2);
+line(76,238,76,250,gold,2);
+line(end,238,end,250,gold,2);
+mark((76+end)/2,263,"L",ink);
+for(let i=0;i<4;i++){
+const xx=92+i*(end-100)/4, yy=150-half-12;
+arrow(xx,yy,xx+5,yy-6-5*k,violet,1.5,0.35+0.35*k);
+}
+line(378,250,609,250,muted,2);
+arrow(378,250,378,31,muted,2);
+mark(608,272,"L",ink);
+mark(359,36,"F",ink);
+for(let i=0;i<4;i++){
+line(378,250-i*65,600,250-i*65,faint,1,0.5);
+}
+for(let i=0;i<40;i++){
+const a=i/2, b=(i+1)/2;
+line(378+11*a,250-65*0.00621*a*a,378+11*b,250-65*0.00621*b*b,blue,k===0?3:1.5,k===0?0.85:0.3);
+line(378+11*a,250-65*0.006831*a*a,378+11*b,250-65*0.006831*b*b,violet,k===1?3:1.5,k===1?0.85:0.3);
+const c=5+15*i/40, d=min(len,5+15*(i+1)/40);
+if(c<len){
+line(378+11*c,250-65*0.0000207*temp*c*c,378+11*d,250-65*0.0000207*temp*d*d,gold,4);
+}
+}
+dash(px,py,px,250,gold,1,0.65);
+dash(378,py,px,py,gold,1,0.45);
+line(px-25,py+25*slope,px+12,py-12*slope,gold,2);
+line(px-25,py+25*slope,px+12,py+25*slope,aqua,1.5);
+arrow(px+12,py+25*slope,px+12,py-12*slope,aqua,2);
+dot(px,py,5,gold);
+ring(433,250-65*0.0000207*temp*25,4,muted,1.5);
+meter("链端距",len,1,"nm",tone);
+meter("单链张力",force,3,"pN",gold);

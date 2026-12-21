@@ -1,0 +1,68 @@
+换成蓝白邻居要花多少能量？
+蓝白 −6
+蓝白 −8
+换邻居|杯中蓝白珠逐渐交错，下方两对珠子交换搭档，把旧接触的平均能量从新接触能量中扣掉。|\omega=\epsilon_{AB}-(\epsilon_{AA}+\epsilon_{BB})/2
+数接触|从每颗蓝珠的六个邻位数白珠，每对只记一次，右图横向走完时达到随机混匀的对数。|n_{AB}=6Nx_Ax_B
+算内能|把当前蓝白对数乘上交换代价，右图金点的高度读出内能差，终点落在零线或零线下方。|\Delta U_{\rm mix}=n_{AB}\omega
+杯中珠子仅作示意，假设一摩尔粒子各半且每颗有六个邻居，随机混匀时有一点五摩尔对蓝白接触，蓝白接触能按千焦每摩尔对计。
+蓝白粒子杯
+混合内能差
+逐步搅匀
+===画面===
+const p=ease(t,0,0.94), pairs=1.5*p, omega=-2*k, energy=pairs*omega;
+const x0=380, y0=89, span=211, scale=46, px=x0+span*p, py=y0-scale*energy, endY=y0-scale*1.5*omega;
+line(321,28,321,272,faint,1,0.55);
+box(58,70,201,132,blue,0.12,16);
+box(62,72,193,125,aqua,0.10,13);
+box(62,72,96,125,blue,0.19*(1-p),10);
+line(65,72,252,72,aqua,2,0.65);
+dash(159,76,159,193,muted,1,0.68*(1-p));
+line(52,43,59,182,muted,3);
+line(265,43,258,182,muted,3);
+arc(73,182,14,pi/2,pi,muted,3);
+arc(244,182,14,0,pi/2,muted,3);
+line(73,196,244,196,muted,3);
+oval(158,44,107,8,muted,0.22);
+line(53,44,264,44,muted,1,0.75);
+for(let i=0;i<5;i++){
+const yy=84+21*i;
+line(237,yy,i%2===0?252:246,yy,muted,1,0.75);
+}
+for(let i=0;i<12;i++){
+const r=floor(i/3), c=i%3, a=78+24*c, b=184+24*((c+r)%3), yy=92+28*r;
+const swap=(i%5===0||i%5===2)?0:1, f=swap*ease(p,0.06*(i%6),0.55+0.07*(i%6)), bend=10*sin(pi*f);
+dot(lerp(a,b,f),yy-bend,6.2,blue);
+dot(lerp(b,a,f),yy+bend,6.2,ink,0.94);
+}
+line(71,217,247,217,faint,1,0.75);
+const q=ease(t,0.08,0.56), upper=237, lower=265, mid=lerp(upper,lower,q), other=lerp(lower,upper,q), bend2=9*sin(pi*q), newColor=k===0?aqua:gold;
+dash(109,upper,193,upper,blue,2,0.65*(1-q));
+dash(109,lower,193,lower,ink,2,0.65*(1-q));
+line(105,upper,198,other,newColor,2+k,q);
+line(105,lower,198,mid,newColor,2+k,q);
+dot(105,upper,8,blue);
+dot(105,lower,8,ink);
+dot(198-bend2,mid,8,blue);
+dot(198+bend2,other,8,ink);
+for(let i=0;i<4;i++){
+const yy=y0+46*i;
+line(x0,yy,601,yy,faint,1,0.75);
+}
+for(let i=1;i<4;i++){
+const xx=x0+span*i/3;
+line(xx,53,xx,251,faint,1,0.65);
+}
+arrow(x0,253,x0,46,muted,1.5);
+arrow(x0,253,606,253,muted,1.5);
+mark(365,32,"ΔU",muted);
+mark(600,274,"n",muted);
+dash(x0,y0,600,y0,muted,1,0.7);
+dash(x0,y0,x0+span,endY,blue,2,0.63);
+ring(x0+span,endY,5,blue,1.5);
+dash(px,py,px,253,gold,1,0.65);
+dash(x0,py,px,py,gold,1,0.45);
+line(x0,y0,px,py,newColor,3);
+ring(x0,y0,5,ink,1.5);
+dot(px,py,5.5,gold);
+meter("蓝白对数",pairs,2,"mol对",blue);
+meter("内能差",energy,2,"kJ",gold);

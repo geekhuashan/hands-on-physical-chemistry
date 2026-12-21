@@ -1,0 +1,31 @@
+前面的负号把什么翻过来？
+调低信号比
+固定θ为60°。信号比降到0.25时，λₑ ln(I/I₀)约为−4.16纳米，画成朝膜内的红箭头。前面的负号把它翻成朝外的金色路径L，再乘cos θ取青绿的竖直厚度d，约2.08纳米。
+===画面===
+const ratio=lerp(0.50,0.25,t)
+const theta=pi/3
+const lambda=3
+const L=-lambda*log(ratio)
+const d=L*cos(theta)
+const scale=115/(3*log(2))
+const x1=420
+const y1=76
+const y0=y1+d*scale
+const x0=x1-L*sin(theta)*scale
+box(65,y1,510,y0-y1,blue,0.13)
+box(65,y0,510,40,muted,0.24,3)
+line(65,y1,575,y1,blue,2)
+line(65,y0,575,y0,muted,2)
+arrow(x1-44,y1,x0-44,y0,red,4)
+arrow(x0,y0,x1,y1,gold,4)
+dash(x0,y0,x0-44,y0,muted,2)
+dash(x1,y1,518,y1,aqua,2)
+dash(x0,y0,518,y0,aqua,2,0.65)
+arrow(518,y0,518,y1,aqua,3)
+dot(x0,y0,5,ink)
+dot(x1,y1,5,gold)
+mark((x0+x1)/2-65,(y0+y1)/2-13,"−L",red)
+mark((x0+x1)/2+28,(y0+y1)/2+19,"L",gold)
+mark(547,(y0+y1)/2,"d",aqua)
+meter("信号比",100*ratio,1,"%",blue)
+meter("反推厚度",d,2,"纳米",aqua)

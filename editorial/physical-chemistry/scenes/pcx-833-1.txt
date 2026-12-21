@@ -1,0 +1,33 @@
+两根针都没变长，合起来呢？
+延长等待
+示意中，两根原针一样长，青针顺着负相位方向转得更快。青针从蓝针尖接着走，灰虚线连到最后的针尖，就是分子。金色ψ只取这段的1/√2。两针转到相反方向时，首尾绕回起点，金针便缩成一点。
+===画面===
+const a = -2*pi*t
+const b = -4*pi*t
+const r = 72
+const x = 320
+const y = 150
+const ax = r*cos(a)
+const ay = -r*sin(a)
+const bx = r*cos(b)
+const by = -r*sin(b)
+const sx = ax+bx
+const sy = ay+by
+const q = sqrt(2)
+ring(x,y,r,faint,2)
+dash(120,y,520,y,muted,1,0.45)
+dash(x,40,x,260,muted,1,0.45)
+line(x,y,x+bx,y+by,aqua,2,0.35)
+dash(x+bx,y+by,x+sx,y+sy,blue,1,0.5)
+dash(x,y,x+sx,y+sy,muted,2)
+arrow(x,y,x+ax,y+ay,blue,5)
+arrow(x+ax,y+ay,x+sx,y+sy,aqua,5)
+if(hypot(sx,sy)>2){
+arrow(x,y,x+sx/q,y+sy/q,gold,5)
+}
+dot(x,y,4,ink)
+dot(x+sx/q,y+sy/q,5,gold)
+mark(551,107,"ψ",gold)
+line(522,107,533,107,gold,4)
+meter("相对转角",360*t,0,"°",aqua)
+meter("金针长度",sqrt(3000000)*abs(cos(pi*t)),0,"m⁻¹ᐟ²",gold)

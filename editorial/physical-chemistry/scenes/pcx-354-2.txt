@@ -1,0 +1,37 @@
+乘回T后该往哪边加？
+加回温度项
+沿用上一图末端的示意差额，TΦ是负10千焦每摩尔，假设零温焓是负20千焦每摩尔。先沿灰线从零走到H°，再沿蓝箭头向下走完整段TΦ，两段带符号的高度相加，箭头就落在G°的负30处。
+===画面===
+const H = -20
+const T = 500
+const phi = -20
+const term = T*phi/1000
+const current = H + t*term
+const top = 45
+const scale = 6
+const base = top - scale*H
+const end = top - scale*(H+term)
+const y = top - scale*current
+line(84,top,547,top,muted,2)
+line(84,top,84,end,muted,2)
+dash(84,base,547,base,muted,1)
+dash(84,end,547,end,muted,1)
+box(204,top,128,base-top,muted,0.13)
+line(204,top,204,base,muted,2)
+line(332,top,332,base,muted,2)
+line(204,base,332,base,muted,2)
+frame(204,base,128,end-base,blue,1,0.35)
+line(350,base,519,base,muted,2)
+line(350,end,519,end,blue,2,0.5)
+if(y>base){
+box(204,base,128,y-base,blue,0.23)
+arrow(268,base,268,y,blue,3)
+}
+line(204,y,332,y,gold,3)
+dot(332,y,5,gold)
+mark(57,top,"0",muted)
+mark(552,base,"H°",ink)
+mark(552,end,"G°",blue)
+mark(398,(base+end)/2,"TΦ",blue)
+meter("当前能量",current,1,"kJ/mol",gold)
+meter("已加差额",t*term,1,"kJ/mol",blue)

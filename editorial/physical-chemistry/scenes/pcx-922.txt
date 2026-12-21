@@ -1,0 +1,70 @@
+两格同时有分子，吸引多帮了多少？
+吸引 ln3
+吸引 ln9
+四张照片|瓶内四框保留空空、单占与双占照片，青色水位表示各状态的概率，随吸引增强，双占框水位升高，其余三框水位下降。|E_{ab}=\epsilon(a+b)-Jab
+吸引优惠|看右下双占框的金色连线，吸引越强权重越大，四种权重相加后再归一化。|P_{11}=\frac{e^{J/(kT)}}{3+e^{J/(kT)}}
+消去代价|沿右侧指数曲线追踪金点，横向吸引增大时交叉比上升，两种单占概率在分母相乘。|R=\frac{P_{11}P_{00}}{P_{10}P_{01}}=e^{J/(kT)}
+假设恒温且有效代价为零，每格最多一分子，瓶内四框是状态示意，主算例终点双占概率为百分之五十，交叉比为三。
+瓶中四种状态
+吸引与交叉比
+逐渐增强吸引
+===画面===
+const u=ease(t,0,0.9), jmax=k===0?log(3):log(9), j=jmax*u, w=exp(j), q=3+w, p=1/q, pp=w/q;
+const gx=374, gy=256, sx=96, sy=24, px=gx+sx*j, py=gy-sy*w;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+frame(113,32,86,50,muted,3,1,9);
+line(120,41,192,41,ink,3);
+line(120,49,192,49,muted,2);
+line(113,68,53,87,muted,3);
+line(199,68,259,87,muted,3);
+frame(33,85,246,187,muted,3,1,18);
+box(38,91,236,175,blue,0.035,14);
+dash(105,64,67,101,faint,1);
+dash(207,64,247,101,faint,1);
+for(let i=0;i<4;i++){
+const cx=48+(i%2)*112, cy=103+floor(i/2)*79, prob=i===3?pp:p;
+box(cx,cy,94,65,faint,1,8);
+box(cx+3,cy+62-59*prob,88,59*prob,aqua,0.3,5);
+frame(cx,cy,94,65,i===3?gold:muted,1.5,1,8);
+ring(cx+28,cy+25,12,muted,1.5,0.8);
+ring(cx+66,cy+25,12,muted,1.5,0.8);
+if(i===1||i===3){
+dot(cx+28,cy+25,8,blue);
+}
+if(i===2||i===3){
+dot(cx+66,cy+25,8,aqua);
+}
+if(i===3){
+line(cx+38,cy+25,cx+56,cy+25,gold,2+2*u,0.3+0.7*u);
+arrow(cx+13-5*u,cy+47,cx+30,cy+47,gold,2,0.3+0.7*u);
+arrow(cx+81+5*u,cy+47,cx+64,cy+47,gold,2,0.3+0.7*u);
+}
+line(cx+5,cy+62-59*prob,cx+89,cy+62-59*prob,aqua,2);
+}
+for(let i=0;i<5;i++){
+const yy=gy-sy*(1+i*2);
+line(gx,yy,600,yy,faint,1,0.6);
+}
+line(gx,gy,604,gy,muted,2);
+arrow(gx,gy,gx,29,muted,2);
+arrow(592,gy,607,gy,muted,2);
+mark(598,277,"J/kT",ink);
+mark(363,30,"R",ink);
+for(let i=0;i<60;i++){
+const a=log(9)*i/60, b=log(9)*(i+1)/60;
+line(gx+sx*a,gy-sy*exp(a),gx+sx*b,gy-sy*exp(b),blue,2.5,0.4);
+const c=j*i/60, d=j*(i+1)/60;
+line(gx+sx*c,gy-sy*exp(c),gx+sx*d,gy-sy*exp(d),aqua,3);
+}
+ring(gx,gy-sy,5,ink,2);
+dash(px,gy,px,py,gold,1.5,0.8);
+dash(gx,py,px,py,gold,1.5,0.8);
+const h=0.09, lo=max(0,j-h), hi=min(log(9),j+h);
+line(gx+sx*lo,gy-sy*exp(lo),gx+sx*hi,gy-sy*exp(hi),gold,6);
+dot(px,py,6,gold);
+ring(px,py,11,gold,1,0.4);
+dot(px,gy,3,gold);
+dot(gx,py,3,gold);
+meter("双占概率",100*pp,1,"%",aqua);
+meter("交叉比",w,2,"",gold);

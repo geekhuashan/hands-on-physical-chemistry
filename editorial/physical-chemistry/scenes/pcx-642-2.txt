@@ -1,0 +1,41 @@
+分母怎么就变成平方了？
+缩窄浓度间隔
+拖动让右点靠近固定的左点。横向间隔持续缩小，红色高度差先归零，再反向增大，最后缩小。碱项的差商为两点浓度乘积的负倒数，浓度乘积趋近左点浓度的平方，连线也趋近紫色切线。
+===画面===
+const a=0.7;
+const d=1.5-1.47*t;
+const b=a+d;
+const fa=a+1/a+1;
+const fb=b+1/b+1;
+const xa=80+150*a;
+const xb=80+150*b;
+const ya=250-65*(fa-2.5);
+const yb=250-65*(fb-2.5);
+const s=1-1/(a*b);
+const r=min(5,0.4*(xb-xa));
+line(65,250,585,250,muted,2)
+line(80,265,80,40,muted,2)
+mark(600,250,"h",muted)
+mark(65,27,"k",muted)
+dash(xa,ya,xa,250,muted,1)
+dash(xb,yb,xb,250,muted,1)
+for(let i=0;i<60;i++){
+const u=0.45+2.8*i/60;
+const v=0.45+2.8*(i+1)/60;
+line(80+150*u,250-65*(u+1/u-1.5),80+150*v,250-65*(v+1/v-1.5),ink,3)
+}
+line(140,ya-65*(1-1/(a*a))*(0.4-a),305,ya-65*(1-1/(a*a))*(1.5-a),violet,2,0.6)
+line(xa,ya,xb,yb,gold,3)
+line(xa,ya,xb,ya,gold,3)
+if(abs(yb-ya)>12){
+arrow(xb,ya,xb,yb,red,2)
+}else{
+if(abs(yb-ya)>0){
+line(xb,ya,xb,yb,red,2)
+}
+}
+dot(xa,ya,r,blue)
+dot(xb,yb,r,gold)
+mark((xa+xb)/2,278,"Δh",gold)
+meter("浓度间隔",d,2,"μmol/L",gold)
+meter("连线斜率",s,3,"L/(mol·s)",violet)

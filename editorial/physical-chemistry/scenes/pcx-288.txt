@@ -1,0 +1,74 @@
+升温能让氧换个去处吗？
+降到800 K
+升到1200 K
+两片金属|看两片金属相向的表面，两颗青点代表同一份氧，沿缝隙示意转移方向。|2N+2MO\rightleftharpoons2NO+2M
+同温相减|沿右图竖虚线在同一温度读蓝紫两点，用紫点减蓝点，竖箭头把这个差画出来。|\Delta_rG^\circ=g_N-g_M
+穿过交点|从交点向两侧拖动，右侧读数随温度改变，负值时氧趋向右片，正值时趋向左片。|\Delta_rG^\circ=-100+0.100T
+图线采用无相变的假设数据，八百开尔文时正向夺氧每摩尔反应的标准自由能变为负二十千焦，青点位移是方向示意。
+金属表面剖面
+氧化自由能
+调节温度
+===画面===
+const progress=ease(t,0,0.9), direction=k===0?1:-1, temperature=1000-direction*200*progress;
+const gM=-400+0.100*temperature, gN=-500+0.200*temperature, delta=gN-gM;
+const leftSite=109, rightSite=205, donor=k===0?leftSite:rightSite, receiver=k===0?rightSite:leftSite;
+const oxygenX=lerp(donor,receiver,progress), arrowOpacity=0.9*ease(t,0,0.2);
+const x0=391, y0=247, scaleX=0.44, scaleY=1.64;
+const currentX=x0+(temperature-760)*scaleX, yM=y0-(gM+355)*scaleY, yN=y0-(gN+355)*scaleY;
+const crossX=x0+240*scaleX, crossY=y0-55*scaleY;
+frame(24,49,266,197,faint,1,0.65,15);
+box(33,69,70,141,blue,0.20,8);
+box(211,69,70,141,violet,0.20,8);
+frame(33,69,70,141,blue,1.5,0.78,8);
+frame(211,69,70,141,violet,1.5,0.78,8);
+line(44,77,91,77,ink,2,0.55);
+line(223,77,270,77,ink,2,0.55);
+for(let i=0;i<6;i++){
+const hatchY=93+i*19;
+line(44,hatchY+9,56,hatchY,blue,1,0.55);
+line(258,hatchY+9,270,hatchY,violet,1,0.55);
+}
+line(99,88,99,192,blue,4,0.75);
+line(215,88,215,192,violet,4,0.75);
+for(let i=0;i<2;i++){
+const rowY=111+i*57;
+dash(leftSite+8,rowY,rightSite-8,rowY,faint,1,0.8);
+ring(leftSite,rowY,8,blue,1.5,0.85);
+ring(rightSite,rowY,8,violet,1.5,0.85);
+ring(donor,rowY,11,aqua,1,0.45);
+line(donor,rowY,oxygenX,rowY,aqua,2,0.65);
+dot(oxygenX,rowY,6,aqua);
+dot(oxygenX-1.5,rowY-1.5,1.5,ink,0.85);
+}
+arrow(157-direction*29,226,157+direction*29,226,aqua,2,arrowOpacity);
+mark(67,39,"M",blue);
+mark(247,39,"N",violet);
+for(let i=0;i<5;i++){
+const gridY=y0-(12+i*25)*scaleY;
+line(x0,gridY,603,gridY,faint,1,0.6);
+line(x0-4,gridY,x0,gridY,muted,1,0.8);
+}
+arrow(x0,y0,614,y0,muted,1.5);
+arrow(x0,y0,x0,33,muted,1.5);
+mark(371,37,"g",ink);
+mark(607,268,"T",ink);
+line(x0,y0-31*scaleY,x0+480*scaleX,y0-79*scaleY,blue,2.5);
+line(x0,y0-7*scaleY,x0+480*scaleX,y0-103*scaleY,violet,2.5);
+dash(crossX,crossY,crossX,y0,muted,1,0.5);
+ring(crossX,crossY,6,ink,1.5,0.85);
+line(crossX,crossY,currentX,yM,blue,4,0.9);
+line(crossX,crossY,currentX,yN,violet,4,0.9);
+dash(currentX,min(yM,yN),currentX,y0,gold,1,0.72);
+const gapX=currentX-direction*13;
+line(currentX,yM,gapX,yM,blue,1,0.65);
+line(currentX,yN,gapX,yN,violet,1,0.65);
+if(abs(delta)>4){
+arrow(gapX,yM,gapX,yN,gold,2,0.95);
+}
+dot(currentX,yM,4,blue);
+dot(currentX,yN,4,violet);
+ring(currentX,yM,5,gold,1,0.9);
+ring(currentX,yN,5,gold,1,0.9);
+dot(currentX,y0,3,gold);
+meter("温度",temperature,0,"K",gold);
+meter("夺氧能变",delta,1,"kJ/mol",gold);

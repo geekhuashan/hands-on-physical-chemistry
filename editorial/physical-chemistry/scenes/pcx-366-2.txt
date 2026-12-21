@@ -1,0 +1,39 @@
+哪些离子赶得上过窗？
+加厚过窗水层
+两层水贴着同一扇窗，外缘的离子在计时结束时刚好到窗。浓度和计时长度固定，电场加倍时，两层厚度和过窗摩尔数都加倍，渐显的点表示增加的摩尔数。两种离子通量大小相等，符号相反。
+===画面===
+const field = 5+5*t
+const speed = 5e-8*field
+const thickness = 11*field
+const left = 320-thickness
+const right = 320+thickness
+box(left,95,thickness,120,blue,0.16)
+box(320,95,thickness,120,violet,0.16)
+line(left,95,left+28,74,blue,2)
+line(left+28,74,348,74,blue,2)
+line(348,74,right+28,74,violet,2)
+line(right+28,74,right,95,violet,2)
+line(right+28,74,right+28,194,violet,2)
+line(right+28,194,right,215,violet,2)
+frame(left,95,thickness,120,blue,2)
+frame(320,95,thickness,120,violet,2)
+line(320,95,348,74,ink,3)
+line(348,74,348,194,ink,2,0.55)
+line(348,194,320,215,ink,2,0.55)
+line(320,95,320,215,ink,3)
+for(let i=0;i<12;i++){
+const column = floor(i/3)
+const offset = 13+21*column
+const y = 116+38*(i-3*column)
+const opacity = clip(2+2*t-column)
+if(opacity>0){
+dot(320-offset,y,4,blue,opacity)
+dot(320+offset,y,4,violet,opacity)
+}
+}
+arrow(left,240,310,240,blue,3)
+arrow(right,240,330,240,violet,3)
+mark((left+310)/2,267,"J₊",blue)
+mark((right+330)/2,267,"J₋",violet)
+meter("正离子通量",1e6*speed,2,"μmol/(m²·s)",blue)
+meter("负离子通量",-1e6*speed,2,"μmol/(m²·s)",violet)

@@ -1,0 +1,77 @@
+苏打水逸出的气体为何有两道峰？
+耦合至24
+耦合至48
+瓶口逸气|瓶颈冒出的气泡带出二氧化碳，旁边两组三珠显示伸缩和弯曲的动法。|\delta=(1340-1320)/2=10
+两态混合|蓝色虚线标出原能级，沿横轴增大耦合时，两条曲线从原能级向上下分开。|(E_s-E)(E_b-E)=V^2
+读出峰距|沿琥珀竖线量两点的高度差，上下各离中线半个峰距，把半距加倍就得到双峰间隔。|\Delta=2\sqrt{\delta^2+V^2}
+图中假设原能级固定，三珠位移放大示意，耦合滑到每厘米二十四时，双峰相隔每厘米五十二。
+苏打瓶与振动
+耦合与峰位
+增大模型耦合
+===画面===
+const progress=ease(t,0,0.94), coupling=(k===0?24:48)*progress, halfGap=sqrt(100+coupling*coupling), bendWeight=(1-10/halfGap)/2;
+const phase=sin(2*pi*8*progress), stretch=13*sqrt(1-bendWeight)*phase, bend=18*sqrt(bendWeight)*phase;
+const originX=391, midY=143, scaleX=4.18, scaleY=2.01, currentX=originX+scaleX*coupling, upperY=midY-scaleY*halfGap, lowerY=midY+scaleY*halfGap;
+box(20,18,274,264,faint,0.09,16);
+box(348,18,272,264,faint,0.09,16);
+box(39,132,85,122,blue,0.16,19);
+box(44,158,75,90,blue,0.34,14);
+oval(81.5,158,37.5,5,aqua,0.54);
+box(61,94,41,48,blue,0.16,7);
+line(61,101,61,122,muted,2);
+line(102,101,102,122,muted,2);
+line(61,122,45,138,muted,2);
+line(102,122,118,138,muted,2);
+line(45,138,39,150,muted,2);
+line(118,138,124,150,muted,2);
+line(39,150,39,235,muted,2);
+line(124,150,124,235,muted,2);
+arc(58,235,19,pi/2,pi,muted,2);
+arc(105,235,19,0,pi/2,muted,2);
+line(58,254,105,254,muted,2);
+frame(58,91,47,10,ink,2,3);
+box(60,68,43,10,blue,0.72,3);
+line(64,73,99,73,ink,1,0.64);
+line(49,172,49,226,ink,2,0.24);
+for(let i=0;i<7;i++){
+const rise=i/7+progress*3, height=rise-floor(rise), bubbleX=81+sin(i*2.4+height*6)*11;
+ring(bubbleX,230-145*height,2+i*0.36,aqua,1.35,0.55+height*0.35);
+}
+dash(135,92,153,92,muted,1,0.7);
+arrow(153,92,172,92,muted,1.5,0.8);
+const leftAtom=183-stretch, rightAtom=261+stretch, endY=192+bend, centerY=192-2.66*bend;
+line(169,111,275,111,faint,1);
+line(leftAtom,111,rightAtom,111,blue,4,0.85);
+dot(leftAtom,111,9,blue);
+dot(rightAtom,111,9,blue);
+dot(222,111,7,ink);
+dash(169,192,275,192,muted,1,0.55);
+line(183,endY,222,centerY,violet,4,0.86);
+line(222,centerY,261,endY,violet,4,0.86);
+dot(183,endY,9,violet);
+dot(261,endY,9,violet);
+dot(222,centerY,7,ink);
+line(leftAtom-4,107,leftAtom-1,106,ink,1.4,0.72);
+line(rightAtom-4,107,rightAtom-1,106,ink,1.4,0.72);
+arrow(originX,251,originX,33,muted,1.7);
+arrow(originX,251,606,251,muted,1.7);
+mark(368,43,"ν",ink);
+mark(603,267,"V",ink);
+dash(originX,midY,601,midY,faint,1.2,0.62);
+dash(originX,midY-10*scaleY,601,midY-10*scaleY,blue,1,0.6);
+dash(originX,midY+10*scaleY,601,midY+10*scaleY,blue,1,0.6);
+for(let i=0;i<48;i++){
+const v0=i, v1=i+1, x0=originX+scaleX*v0, x1=originX+scaleX*v1, h0=scaleY*sqrt(100+v0*v0), h1=scaleY*sqrt(100+v1*v1);
+line(x0,midY-h0,x1,midY-h1,aqua,2.4,v1<=coupling?0.95:0.24);
+line(x0,midY+h0,x1,midY+h1,violet,2.4,v1<=coupling?0.95:0.24);
+}
+dot(originX,midY-10*scaleY,3,blue);
+dot(originX,midY+10*scaleY,3,blue);
+dash(currentX,lowerY,currentX,251,muted,1.2,0.66);
+line(currentX,upperY,currentX,lowerY,gold,1.8,0.85);
+dash(originX,upperY,currentX,upperY,gold,1,0.34);
+dash(originX,lowerY,currentX,lowerY,gold,1,0.34);
+dot(currentX,upperY,4.5,gold);
+dot(currentX,lowerY,4.5,gold);
+meter("弯曲占比",100*bendWeight,1,"%",violet);
+meter("双峰间距",2*halfGap,1,"cm⁻¹",gold);

@@ -1,0 +1,27 @@
+为什么只有交点才同时打平？
+沿青线找交点
+两条饱和线都是示意。金点沿青线走，A始终打平。红虚线量的是同一横坐标下，金点离B打平的紫线还有多远。拖到中点，两条线在每百克水含A二十克、B二十五克的位置相交，两种盐才同时打平。
+===画面===
+const a = 22-4*t
+const b = 15+20*t
+const x = 82+12*a
+const y = 245-5*b
+const yB = 245-5*(25-0.3*(a-20))
+dash(82,120,322,120,muted,1,0.45)
+dash(322,120,322,245,muted,1,0.45)
+dash(82,70,534,70,faint,1)
+dash(82,195,534,195,faint,1)
+arrow(82,245,551,245,muted,2)
+arrow(82,245,82,36,muted,2)
+line(286,45,370,220,aqua,5,0.9)
+line(130,96,538,147,violet,5,0.88)
+ring(322,120,12,ink,1,0.55)
+dash(x,y,x,yB,red,3,0.85)
+dot(x,yB,4,violet)
+dot(x,y,7,gold)
+mark(555,265,"mA",ink)
+mark(51,41,"mB",ink)
+mark(383,224,"A",aqua)
+mark(563,148,"B",violet)
+meter("溶解氯化钠",a,1,"g/100 g水",blue)
+meter("溶解氯化钾",b,1,"g/100 g水",violet)

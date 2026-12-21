@@ -1,0 +1,36 @@
+为什么投影短一半要平方？
+转动透光轴
+蓝箭头长当作1。金边是投影cosθ，青色正方形的两条边都取这个长度，铺出的面积就是T。转到60°，金边剩半个单位，面积只剩四分之一。频率ν固定，每个通过的光子仍带同样的E。
+===画面===
+const angle=(30+30*t)*pi/180
+const projection=cos(angle)
+const probability=projection*projection
+const radius=162
+const ox=294
+const oy=239
+const ux=cos(angle)
+const uy=-sin(angle)
+const vx=-sin(angle)
+const vy=-cos(angle)
+const side=radius*projection
+const px=ox+side*ux
+const py=oy+side*uy
+const qx=ox+side*vx
+const qy=oy+side*vy
+for(let i=0;i<50;i++){
+const fraction=(i+0.5)/50
+line(ox+side*vx*fraction,oy+side*vy*fraction,px+side*vx*fraction,py+side*vy*fraction,aqua,2.9,0.35)
+}
+line(ox,oy,qx,qy,aqua,2)
+line(qx,qy,qx+side*ux,qy+side*uy,aqua,2)
+line(qx+side*ux,qy+side*uy,px,py,aqua,2)
+dash(px,py,ox+radius,oy,muted,2)
+line(ox-37*ux,oy-37*uy,ox+214*ux,oy+214*uy,aqua,2)
+arrow(ox,oy,ox+radius,oy,blue,4)
+arrow(ox,oy,px,py,gold,5)
+arc(ox,oy,47,-angle,0,ink,1.5)
+mark(ox+68*cos(angle/2),oy-68*sin(angle/2),"θ",ink)
+mark(ox+side*(ux+vx)/2,oy+side*(uy+vy)/2,"T",ink)
+mark(476,239,"1",blue)
+meter("通过概率",probability,3,"1",aqua)
+meter("单光子能量",3.313,2,"10⁻¹⁹ J",gold)

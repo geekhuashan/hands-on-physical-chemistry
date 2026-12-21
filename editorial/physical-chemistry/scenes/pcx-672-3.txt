@@ -1,0 +1,38 @@
+截距减半，摩尔质量怎么变？
+把截距拖小
+蓝框是乘法示意，整块面积代表固定的 RT，横宽代表外推截距，竖高代表 M。把横宽从100拖到50焦耳每千克，蓝框就得长到两倍高才能保住原面积，所以 M 从约24.9增到49.9千克每摩尔。
+===画面===
+const temperature = 300
+const gasConstant = 8.314
+const intercept = lerp(100,50,t)
+const molarMass = gasConstant * temperature / intercept
+const width = 3.6 * intercept
+const height = 2.8 * molarMass
+const left = 140
+const bottom = 216
+const top = bottom - height
+const right = left + width
+const startTop = bottom - 2.8 * gasConstant * temperature / 100
+box(left,top,width,height,blue,0.14)
+for(let i=0;i<9;i++){
+const x = left + width * i / 9
+line(x,top,x,bottom,blue,1,0.24)
+}
+for(let i=0;i<4;i++){
+const y = top + height * i / 4
+line(left,y,right,y,blue,1,0.24)
+}
+dash(left,startTop,500,startTop,muted,1,0.65)
+dash(500,startTop,500,bottom,muted,1,0.65)
+frame(left,top,width,height,blue,2)
+mark(left + width / 2,top + height / 2,"RT",ink)
+line(115,top,115,bottom,violet,2)
+line(109,top,121,top,violet,2)
+line(109,bottom,121,bottom,violet,2)
+mark(85,top + height / 2,"M",ink)
+line(left,243,right,243,gold,2)
+line(left,237,left,249,gold,2)
+line(right,237,right,249,gold,2)
+mark(left + width / 2,269,"RT/M",ink)
+meter("外推截距",intercept,1,"J/kg",gold)
+meter("摩尔质量",molarMass,1,"kg/mol",violet)

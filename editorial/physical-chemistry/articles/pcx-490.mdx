@@ -1,0 +1,111 @@
+---
+title: "一颗小铁钉为什么比大片铁更危险？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-490"
+summary: "一大片铜板上只露出一颗小铁铆钉，铁承担的腐蚀可能格外集中。若周围大面积都帮助接收电子，这颗小铆钉每平方厘米要承担多少溶解电流？"
+tags: ["生活里的物理化学"]
+---
+
+雨停后，指尖抹过铜片上的铁钉，钉帽边缘留着一圈细锈，一层亮水还搭在两种金属之间。要是把露出的铁面缩小，那里会少掉一些铁，还是会更快薄下去？
+
+让同样大的一片湿铜分别接上露铁一平方厘米和十平方厘米的铁件，供氧和水膜条件照旧。到一天末，你猜哪边的铁面退得更深，会差几倍？
+
+<Experiment name="pcx-490" revision="40a4c52e3e85eaa2" />
+
+切换裸铁面积，再拖动湿润时间。两档铜面送出的总电流大小相同，盯住剖面里铁面退到哪里，再看右图金点的高度。剖面的退缩经过放大，金点给出平均减薄量。同一笔失铁质量摊在多宽的面上，决定了铁面退多深。
+
+## 水膜搭上了哪两头
+
+铁和铜接触，又被含氧水膜连通，就可能组成腐蚀电池。铁通常是阳极，铁原子交出电子，以离子进入水中。电子沿金属从铁流向铜，铜面上的溶解氧还原消耗电子，水膜中迁移的离子补全回路。铜片再宽，干着或没被电解液连通的部分也算不进有效阴极面积。只摆两块大小不同的铁，凭尺寸判不出谁先薄。
+
+## 缩小铁面，哪笔账会变
+
+先算整片湿铜每秒消耗多少电荷。有效铜面和铁面分别记作$A_c$和$A_a$，都用平方米。把铜面平均阴极电流密度的大小$j_c$乘上有效铜面，安培每平方米乘平方米，就得到以安培计的总电流大小$I$。
+
+$$
+I=j_cA_c
+$$
+
+<StepFigure name="pcx-490-1" revision="fbf87e5418730d16" />
+
+稳定时电荷不会持续堆积，铁交出的电子得补足铜面用掉的。把同一个$I$除以露铁面积，就得到平均阳极电流密度$j_a$，单位仍是安培每平方米。换入刚算出的$I$，湿铜和裸铁便以面积比出现在同一笔账上。
+
+$$
+j_a=\frac{I}{A_a}=j_c\frac{A_c}{A_a}
+$$
+
+<small className="pc-formula-note">把湿铜表面的电流密度乘以湿铜面积，再除以裸铁面积，就得到裸铁的平均电流密度。</small>
+
+两档若有相同的$j_c$和$A_c$，露铁少十倍，每平方厘米承担的电流就多十倍。总电流仍是原来那笔。
+
+## 铁面怎样一层层退
+
+要把电流换成少掉的铁，先截取电流近似不变的短短$\Delta t$秒。电流乘秒数得到库仑，除以法拉第常数$F$，约96485库仑每摩尔，就得到电子的摩尔数。铁以二价离子溶出，每个铁原子交出两个电子，所以再除以$z=2$，乘铁的摩尔质量$M$，单位为千克每摩尔。
+
+$$
+\Delta m=\frac{MI\Delta t}{zF}
+$$
+
+<StepFigure name="pcx-490-2" revision="4d150724de2b9e8c" />
+
+所得$\Delta m$是损失的千克数。若电流全用来溶铁，且这段内面积不变，质量除以密度$\rho$得到立方米，再除以$A_a$，就像把失去的铁摊成一张等厚薄片。片厚$\Delta h$除以这段的秒数，就能比较退缩快慢。
+
+$$
+\frac{\Delta h}{\Delta t}=\frac{MI}{zF\rho A_a}
+$$
+
+<small className="pc-formula-note">把这小段时间溶掉的铁摊成盖满裸铁的薄片，再把片厚平分到每一秒。</small>
+
+在减薄量曲线上把两个时刻越捏越近，割线就趋近切线。用铜面供电的关系替换$I$，便得到此刻的切线斜率。
+
+$$
+\frac{\mathrm dh}{\mathrm dt}=\frac{Mj_c}{zF\rho}\frac{A_c}{A_a}
+$$
+
+<StepFigure name="pcx-490-3" revision="63703d99281b8bcb" />
+
+$h$累计的是损失厚度，所以斜率为正，单位是米每秒。把各小段退去的薄片厚度加起来，就是一天的损失。锈可以鼓出表面，量锈的高度会量错对象。
+
+<figure className="pc-model not-prose"><fieldset><legend>相同腐蚀电流集中到多大面积</legend><div className="pc-choices"><label><input name="pc-10-4" className="pc-choice-0" type="radio" value="0" defaultChecked />10 cm²</label><label><input name="pc-10-4" className="pc-choice-1" type="radio" value="1" />2 cm²</label><label><input name="pc-10-4" className="pc-choice-2" type="radio" value="2" />1 cm²</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">局部阳极电流密度 <strong>1 μA/cm²</strong></span><span className="pc-now pc-now-1">局部阳极电流密度 <strong>5 μA/cm²</strong></span><span className="pc-now pc-now-2">局部阳极电流密度 <strong>10 μA/cm²</strong></span></div><div className="pc-row pc-row-0"><span>10 cm²</span><span><b style={{width:"10.000%"}} /></span><span>1 μA/cm²</span></div><div className="pc-row pc-row-1"><span>2 cm²</span><span><b style={{width:"50.000%"}} /></span><span>5 μA/cm²</span></div><div className="pc-row pc-row-2"><span>1 cm²</span><span><b style={{width:"100.000%"}} /></span><span>10 μA/cm²</span></div><figcaption>假定阳极总电流为 10 微安。把相同的金属溶解电流集中在一小块裸露处，单位面积上的损失就大得多。</figcaption></figure>
+
+## 一天能退到哪里
+
+设有效湿铜100平方厘米，也就是0.01平方米，供氧和$j_c$全天恒定，$j_c$取0.01安培每平方米。先用1平方厘米裸铁，也就是0.0001平方米。两项铜面读数相乘，算出总电流。
+
+$$
+I=0.01\times0.01=0.0001\ \mathrm A
+$$
+
+<StepFigure name="pcx-490-4" revision="194a6f7b31d32d9d" />
+
+把这笔电流摊到裸铁上，算每平方米承担多少。
+
+$$
+j_a=\frac{0.0001}{0.0001}=1\ \mathrm{A\,m^{-2}}
+$$
+
+<small className="pc-formula-note">把这笔电流换算到一平方米裸铁上，相当于把一平方厘米分到的份额放大一万倍。</small>
+
+取$M$为0.05585千克每摩尔，$\rho$为7870千克每立方米，代入厚度速率。
+
+$$
+\frac{\mathrm dh}{\mathrm dt}\approx3.68\times10^{-11}\ \mathrm{m\,s^{-1}}
+$$
+
+<StepFigure name="pcx-490-5" revision="8477382a3754c0ee" />
+
+乘一天的86400秒，约退3.18微米。仅把露铁改为10平方厘米，总电流和一天失铁质量照旧，摊开的面积变成十倍，平均只退0.318微米。
+
+真到雨后，氧若补不上，铜面消耗电子的速率就可能下降。改变面积也可能改变极化，也就是电极电位偏移后，反应速率跟着调整。水膜电阻和锈层也会限流，最深的坑还可能超过平均减薄量。这两个读数算的是给定条件下的一天，离推算钉子寿命还差实际的湿润和腐蚀记录。
+
+再把铜片斜过来，顺着那圈细锈看水光延伸到哪儿。宽宽一片亮水收在窄窄的钉沿，那里正是同一笔失铁最容易摊深的地方。
+
+<small>生活里的物理化学　·　490　·　[知识树 · 阴阳极面积比的腐蚀集中](/topics/physical-chemistry#s-10.4)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§10.4「金属的电化学腐蚀、防腐与金属的钝化」，第 134–139 页</summary>
+
+教材从相接金属、杂质微区及氧浓差形成的微电池解释腐蚀，阳极金属溶解须与阴极析氢或吸氧反应耦合。防腐方法依次沿隔绝介质的保护层、牺牲阳极及外加电流保护、缓蚀剂抑制反应展开，镀层破损后的作用取决于镀层与基体的电极关系。最后用阳极极化曲线串起活化、临界钝化、低电流钝化区及过钝化区，并以成相膜和氧吸附两类解释讨论钝态形成，阳极保护须把电势维持在适用窗口。
+
+</details>

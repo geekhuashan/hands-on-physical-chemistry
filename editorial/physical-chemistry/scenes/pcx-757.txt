@@ -1,0 +1,76 @@
+蛋清冲淡一半，泡面要多等多久？
+浓度1千克每立方米
+浓度减半
+新泡吸附|钢丝旁的新泡刚出现，青色蛋白便向泡底补来，缺蛋白的区域逐渐向下扩展。|J=c\sqrt{D/(\pi t)}
+面积记账|沿右图的青线看，新增蛋白逐段累加，金点越往右，同样长的时间添得越少。|\Gamma=\int_0^t J(s)\,ds=2c\sqrt{Dt/\pi}
+等到足量|把目标覆盖量代入累计式再平方，金点碰到横虚线，浓度减半时横向距离变为四倍。|t_*=\pi\Gamma_*^2/(4Dc^2)
+示意放大了缺蛋白层，假设静止蛋清接触平面界面即吸附，原浓度约八毫秒达到每平方米一毫克。
+钢丝旁的新泡
+覆盖量曲线
+延长吸附时间
+===画面===
+const c=k===0?1:0.5, diffusivity=1e-10, target=1e-6;
+const finish=pi*target*target/(4*diffusivity*c*c), progress=ease(t,0,0.96), seconds=finish*progress;
+const coverage=2*c*sqrt(diffusivity*seconds/pi)*1e6, depth=52*sqrt(seconds/(pi/100));
+const gx=373, gy=246, span=222, rise=164, gxNow=gx+span*seconds/(pi/100), gyNow=gy-rise*coverage;
+box(26,124,263,147,blue,0.09,30);
+box(29,145,257,121,blue,0.13,25);
+line(32,145,282,145,blue,1.5,0.47);
+arc(70,222,47,1.57,3.14,muted,2,0.8);
+line(23,137,23,222,muted,2,0.8);
+line(70,269,245,269,muted,2,0.8);
+arc(245,225,44,0,1.57,muted,2,0.8);
+line(289,137,289,225,muted,2,0.8);
+line(40,26,86,118,muted,6,0.85);
+line(49,26,95,115,ink,2,0.62);
+oval(93,127,25,9,muted,0.72);
+oval(93,127,20,5,blue,0.85);
+dot(179,117,56,blue,0.23);
+ring(179,117,56,blue,2.5,0.93);
+arc(179,117,49,3.7,4.6,ink,2,0.68);
+ring(248,133,14,blue,1.7,0.67);
+ring(117,106,10,blue,1.7,0.55);
+dash(151,172,207,172,muted,1,0.5);
+for(let i=0;i<16;i++){
+const fraction=(i+0.5)/16, band=depth*fraction, width=32+band*0.22;
+line(179-width,174+band,179+width,174+band,blue,3.3,0.4*(1-fraction)*sqrt(progress));
+}
+for(let i=0;i<32;i++){
+const column=i-8*floor(i/8), row=floor(i/8), px=115+column*18+3*sin(i*7), py=185+row*18+3*cos(i*4);
+const relative=(py-174)/max(1,depth), visibility=c*(1-exp(-relative*relative));
+dot(px,py,2.3,aqua,visibility*0.94);
+}
+for(let i=0;i<23;i++){
+const angle=0.99+i*0.053, amount=clip(coverage*23-i);
+dot(179+56*cos(angle),117+56*sin(angle),2.05,gold,amount);
+}
+if(depth>13){
+arrow(231,174+depth,231,179,aqua,2,0.8);
+}
+for(let i=0;i<5;i++){
+const gridX=gx+span*i/4, gridY=gy-rise*i/4;
+line(gridX,gy,gridX,66,faint,1,0.58);
+line(gx,gridY,595,gridY,faint,1,0.58);
+}
+arrow(gx,gy,612,gy,muted,1.8);
+arrow(gx,gy,gx,56,muted,1.8);
+mark(608,268,"t",ink);
+mark(369,40,"Γ",ink);
+dash(gx,gy-rise,595,gy-rise,gold,1.3,0.76);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48;
+const end=min(b,sqrt(seconds/(pi/100))), guide=2*c;
+line(gx+span*a*a,gy-rise*a,gx+span*b*b,gy-rise*b,k===0?violet:blue,1.5,0.39);
+if(b<=1/guide){
+line(gx+span*a*a,gy-rise*guide*a,gx+span*b*b,gy-rise*guide*b,aqua,1.5,0.38);
+}
+if(a<end){
+line(gx+span*a*a,gy-rise*guide*a,gx+span*end*end,gy-rise*guide*end,aqua,3,0.96);
+}
+}
+dash(gxNow,gy,gxNow,gyNow,gold,1.3,0.74);
+dash(gx,gyNow,gxNow,gyNow,gold,1.3,0.58);
+ring(gx,gy,4,muted,1.3,0.9);
+dot(gxNow,gyNow,4.7,gold,1);
+meter("等待时间",seconds*1000,2,"ms",blue);
+meter("覆盖量",coverage,3,"mg/m²",blue);

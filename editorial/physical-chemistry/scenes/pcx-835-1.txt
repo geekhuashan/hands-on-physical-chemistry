@@ -1,0 +1,33 @@
+水平线为什么接不上墙脚？
+压低水平分量
+蓝拱和红色水平分量合成金线，这是振幅采用任意单位的示意。把红线从0.6压到零，金线在两面墙上的端点也一起落零。式中的ψ(0)和ψ(L)正是这两个墙脚的值，因此非零水平分量不能留下。
+===画面===
+const b=0.6*(1-t);
+const left=105;
+const right=535;
+const base=215;
+line(65,base,580,base,muted,2);
+arrow(580,base,596,base,muted,2);
+arrow(75,240,75,45,muted,2);
+dash(left,55,left,240,muted,1);
+dash(right,55,right,240,muted,1);
+line(left,65,left,base,ink,4);
+line(right,65,right,base,ink,4);
+dash(left,base-100*b,right,base-100*b,red,2);
+for(let i=0;i<60;i++){
+const u=i/60;
+const v=(i+1)/60;
+line(left+430*u,base-100*sin(pi*u),left+430*v,base-100*sin(pi*v),blue,3);
+line(left+430*u,base-100*(sin(pi*u)+b),left+430*v,base-100*(sin(pi*v)+b),gold,3);
+}
+dot(left,base-100*b,5,gold);
+dot(right,base-100*b,5,gold);
+ring(left,base,7,blue,2);
+ring(right,base,7,blue,2);
+arrow(555,base-100*b,555,base,red,2);
+mark(48,48,"ψ",ink);
+mark(594,245,"x",ink);
+mark(left,263,"0",ink);
+mark(right,263,"L",ink);
+meter("水平分量",b,2,"示意单位",red)
+meter("右端值",b,2,"示意单位",gold)

@@ -1,0 +1,30 @@
+谷底比ζ等于2省多少？
+移向最优值
+金色方块的边长代表ζ离27/16有多远，面积就是能量式里多出的平方项。从ζ＝2拖到谷底，灰框里原有的金色面积缩到零，能量也从−2.75降到约−2.84766哈特里。
+===画面===
+const optimum=27/16
+const d=(2-optimum)*(1-t)
+const z=optimum+d
+const extra=d*d
+const low=-729/256
+const side=480*d
+const x=232
+const y=225
+const full=150
+dash(x,y-full,x+full,y-full,muted,1)
+dash(x+full,y-full,x+full,y,muted,1)
+line(x,y-full,x,y,muted,1)
+line(x-35,y,x+full+52,y,muted,1)
+if(side>0){
+box(x,y-side,side,side,gold,0.24)
+frame(x,y-side,side,side,gold,2)
+}
+line(x,y+10,x+side,y+10,gold,2)
+line(x,y+5,x,y+15,gold,2)
+line(x+side,y+5,x+side,y+15,gold,2)
+dot(x,y,4,violet)
+mark(x+full+29,y-full-15,"2",muted)
+mark(x-27,y-7,"ζ*",violet)
+mark(x+side/2,y+40,"Δζ",ink)
+meter("当前参数",z,4,"",gold)
+meter("高出谷底",extra,5,"Eₕ",gold)

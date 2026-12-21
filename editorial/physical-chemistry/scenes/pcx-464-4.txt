@@ -1,0 +1,42 @@
+用掉一半，还剩多少铜？
+增加电流占比
+以50微米液层为例。右侧蓝线的全长代表cᵦ，红色虚线占去的比例就是j꜀除以极限电流密度。滑到一半时，电流密度约19.3安培每平方米，金点下方还剩半截，表面浓度便是5摩尔每立方米。
+===画面===
+const cs=10*(1-t)
+const current=38.594*t
+const level=63+169*t
+box(73,63,42,169,muted,0.2,6)
+line(115,63,115,232,ink,3)
+box(116,63,325,169,aqua,0.11,5)
+for(let i=0;i<9;i++){
+line(79,78+17*i,107,69+17*i,muted,1,0.5)
+}
+for(let i=0;i<66;i++){
+const column=i%11
+const row=floor(i/11)
+const fraction=column/10
+const concentration=cs+(10-cs)*fraction
+const x=130+30*column+4*sin(2*i)
+const y=80+25*row+4*cos(3*i)
+dot(x,y,4,blue,clip((concentration-1.5*row)/2))
+}
+dash(441,63,524,63,faint,2)
+dash(441,232,524,232,faint,2)
+line(546,63,546,232,blue,2)
+line(539,63,553,63,blue,2)
+line(539,232,553,232,blue,2)
+mark(577,146,"cᵦ",blue)
+if(t>0){
+dash(503,63,503,level,red,3)
+}
+if(t<1){
+line(503,level,503,232,gold,5)
+}
+dot(503,level,6,gold)
+mark(471,level,"cₛ",gold)
+line(115,254,431,254,muted,2)
+line(115,248,115,260,muted,2)
+line(431,248,431,260,muted,2)
+mark(273,273,"δ",muted)
+meter("电流密度",current,1,"A/m²",red)
+meter("表面浓度",cs,1,"mol/m³",gold)

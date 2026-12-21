@@ -1,0 +1,29 @@
+总量增加了，占比怎么算？
+加入可溶物
+示意中，蓝色是固定的8 mol水，金色是可溶物的量nᵢ。金段从2 mol长到8 mol，整条n也从10 mol长到16 mol。用金段除以整条，xᵢ就从20%升到50%。两段刚好拼满，所以两种占比相加等于1。
+===画面===
+const solute=2+6*t
+const total=8+solute
+const start=78
+const scale=29
+const joint=start+8*scale
+const end=start+total*scale
+box(start,107,8*scale,72,blue,0.22)
+box(joint,107,solute*scale,72,gold,0.62)
+for(let i=1;i<16;i++){
+if(i<total){
+line(start+i*scale,107,start+i*scale,179,ink,1,0.25)
+}
+}
+frame(start,107,total*scale,72,ink,2)
+line(joint,107,joint,179,ink,2)
+line(joint,85,end,85,gold,2)
+line(joint,85,joint,95,gold,2)
+line(end,85,end,95,gold,2)
+mark((joint+end)/2,62,"nᵢ",ink)
+line(start,205,end,205,ink,2)
+line(start,195,start,205,ink,2)
+line(end,195,end,205,ink,2)
+mark((start+end)/2,235,"n",ink)
+meter("总量",total,1,"mol",blue)
+meter("溶质占比",100*solute/total,1,"%",gold)

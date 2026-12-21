@@ -1,0 +1,38 @@
+电池做了功，G 为何减少？
+加大转移电荷
+示意图里，左侧红箭头量出系统 G 的降幅，右侧金箭头量出砝码获得的功。电动势固定为 1.1 伏，转移电荷翻倍，两段也一起翻倍。转移 192.97 库仑时，输出约 212.3 焦耳，dG 约为负 212.3 焦耳。
+===画面===
+const q=192.97*(0.5+0.5*t)
+const energy=1.1*q
+const h=108*energy/(1.1*192.97)
+const left=104+h
+const right=228-h
+dash(91,104,262,104,muted,1)
+dash(376,228,550,228,muted,1)
+line(163,53,163,left-10,ink,3)
+line(163,53,477,53,ink,3)
+line(477,53,477,right-18,ink,3)
+line(143,76,497,76,faint,2)
+oval(163,66,13,13,muted)
+oval(477,66,13,13,muted)
+dot(163,66,4,ink)
+dot(477,66,4,ink)
+line(163,left-10,125,left,ink,2)
+line(163,left-10,201,left,ink,2)
+box(109,left,108,30,blue,0.25,5)
+frame(109,left,108,30,blue,2,1,5)
+mark(163,left+15,"G",ink)
+arc(477,right-10,8,pi,2*pi,ink,2)
+line(469,right-10,469,right-4,ink,2)
+line(485,right-10,485,right-4,ink,2)
+line(454,right-4,500,right-4,gold,8)
+box(443,right,68,27,gold,0.75,4)
+frame(443,right,68,27,ink,2,0.75,4)
+arrow(245,104,245,left,red,4)
+line(217,left,254,left,red,1)
+arrow(531,228,531,right,gold,4)
+line(511,right,541,right,gold,1)
+mark(285,(104+left)/2,"dG",red)
+mark(571,(228+right)/2,"δW",ink)
+meter("输出电功",energy,1,"J",blue)
+meter("自由能变化",-energy,1,"J",blue)

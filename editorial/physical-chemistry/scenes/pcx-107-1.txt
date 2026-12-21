@@ -1,0 +1,31 @@
+两格大小不同，每摩尔一样吗？
+移动分界板
+假设分界两侧始终同温同压。蓝格从24.8升缩到12.4升时，分给它的气体也从1.00摩尔减到0.50摩尔。看蓝格的长度和下方的n₁刻度一起减半，V₁除以n₁仍是每摩尔24.8升，青格也一样。
+===画面===
+const n1=1-0.5*t
+const n2=2-n1
+const x=70+250*n1
+box(70,72,x-70,102,blue,0.12,4)
+box(x,72,570-x,102,aqua,0.15,4)
+for(let i=0;i<24;i++){
+const px=81+20.8*i
+const py=95+44*(i-3*floor(i/3))/2
+dot(px,py,3,px<x?blue:aqua,0.78)
+dot(px+8,157-16*(i-2*floor(i/2)),2.5,px+8<x?blue:aqua,0.7)
+}
+frame(70,72,500,102,ink,2,5)
+line(x,65,x,180,ink,4)
+mark((70+x)/2,48,"V₁",blue)
+mark((x+570)/2,48,"V₂",aqua)
+dash(x,186,x,224,muted,1)
+line(70,226,x,226,blue,3)
+line(x,226,570,226,aqua,3)
+for(let i=0;i<5;i++){
+const px=70+125*i
+line(px,220,px,233,muted,1.5)
+}
+dot(x,226,4,gold)
+mark((70+x)/2,253,"n₁",blue)
+mark((x+570)/2,253,"n₂",aqua)
+meter("蓝格体积",24.8*n1,1,"L",blue)
+meter("蓝格物质的量",n1,2,"mol",blue)

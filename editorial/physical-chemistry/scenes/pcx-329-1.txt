@@ -1,0 +1,32 @@
+两点靠近，怎么读出压力？
+拉近两个体积
+蓝线表示固定编号的一态，能量与体积的平方成反比。金点从两立方米向一立方米处的蓝点靠近，灰色体积差和红色能量差随之缩短。割线斜率为负，取其相反数可估算该态的向外压力。
+===画面===
+const v=2-0.92*t;
+const e=1/(v*v);
+const x=100+400*(v-1);
+const y=250-180*e;
+const pressure=(1-e)/(v-1);
+line(70,260,565,260,muted,2);
+line(70,260,70,40,muted,2);
+dash(100,70,100,260,faint,1);
+dash(x,y,x,260,muted,1);
+dash(70,70,100,70,faint,1);
+for(let i=0;i<80;i++){
+const a=1+i/80;
+const b=1+(i+1)/80;
+line(100+400*(a-1),250-180/(a*a),100+400*(b-1),250-180/(b*b),blue,3);
+}
+line(100,70,x,y,gold,3);
+line(100,70,x,70,muted,2);
+arrow(x,70,x,y,red,3);
+const slope=(y-70)/(x-100);
+line(85,70-15*slope,x+20,y+20*slope,gold,2,0.6);
+dot(100,70,5,blue);
+dot(x,y,6,gold);
+mark(45,43,"Eₛ",ink);
+mark(581,260,"V",ink);
+mark((100+x)/2,47,"ΔV",muted);
+mark(x+41,(70+y)/2,"ΔE",red);
+meter("体积间隔",v-1,2,"m³",muted)
+meter("割线压力",pressure,3,"Pa",gold)

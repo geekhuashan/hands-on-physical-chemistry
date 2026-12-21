@@ -1,0 +1,37 @@
+式里的负号怎么变成了加号？
+拉长正方形边
+紫色和金色正方形都以x为边，边从1拉到5纳米，面积就放大25倍。紫色面积记作ln(Q/C)时带负号，再乘上负的kᵦT，就得到右边金色的正增量ΔA，叠加到A₀上。
+===画面===
+const x = 1+4*t
+const logRatio = -3*x*x/200
+const thermal = 1.380649e-23*300
+const energy = -thermal*logRatio
+const side = 34*x
+const left = 136-side/2
+const right = 494-side/2
+const base = 221
+const top = base-side
+box(left,top,side,side,violet,0.18)
+box(right,top,side,side,gold,0.21)
+for(let i=1;i<5;i++){
+const offset = side*i/5
+line(left+offset,top,left+offset,base,violet,1,0.38)
+line(left,top+offset,left+side,top+offset,violet,1,0.38)
+line(right+offset,top,right+offset,base,gold,1,0.48)
+line(right,top+offset,right+side,top+offset,gold,1,0.48)
+}
+frame(left,top,side,side,violet,2)
+frame(right,top,side,side,gold,2)
+arrow(253,151,385,151,ink,2.5)
+mark(319,121,"−",red)
+mark(31,base-side/2,"−",red)
+mark(601,base-side/2,"+",gold)
+line(393,base,594,base,ink,2)
+mark(563,251,"A₀",ink)
+mark(494,31,"ΔA",ink)
+line(left,242,left+side,242,violet,1.5)
+line(left,237,left,247,violet,1.5)
+line(left+side,237,left+side,247,violet,1.5)
+mark(136,265,"x",ink)
+meter("相对权重",exp(logRatio),2,"1",blue)
+meter("自由能增量",energy*1e21,2,"zJ",gold)

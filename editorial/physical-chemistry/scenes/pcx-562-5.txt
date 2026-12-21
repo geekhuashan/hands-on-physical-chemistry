@@ -1,0 +1,35 @@
+降温后括号里为何是负的？
+拖低第二个温度
+上尺是 T，下尺是 1/T。金点从八度往左降到四度，蓝点却向右走，因为分母越小，倒数越大。红箭头从 1/T₂ 指回 1/T₁，沿下尺向左，所以括号为负，乘上 Eₐ/R 后约为 −0.309。
+===画面===
+const first=281.15
+const second=first-4*t
+const span=1/277.15-1/first
+const fraction=(1/second-1/first)/span
+const x=530-420*t
+const q=110+420*fraction
+const difference=50000/8.314*(1/first-1/second)
+arrow(76,83,577,83,muted,2)
+arrow(76,199,577,199,muted,2)
+for(let i=0;i<5;i++){
+const p=110+105*i
+line(p,77,p,89,muted,2)
+line(p,193,p,205,muted,2)
+}
+dash(530,89,110,193,faint,2)
+line(x,89,q,193,violet,3,0.7)
+ring(530,83,8,muted,2)
+ring(110,199,8,muted,2)
+dot(x,83,5,gold)
+dot(q,199,5,blue)
+dash(q,208,q,244,faint,2)
+dash(110,208,110,244,faint,2)
+if(q-110>8){
+arrow(q,244,110,244,red,3)
+}
+mark(580,54,"T",ink)
+mark(579,170,"1/T",ink)
+mark(530,49,"T₁",muted)
+mark(x,115,"T₂",gold)
+meter("绝对温度",second,2,"K",gold)
+meter("对数速率比",difference,3,"1",blue)

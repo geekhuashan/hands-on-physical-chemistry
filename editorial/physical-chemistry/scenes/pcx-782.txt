@@ -1,0 +1,85 @@
+硬片卡住后，胶还拽得多紧？
+黏度五千帕秒
+黏度一万帕秒
+卡住硬片|上片沿下片横移后卡在挡块旁，对照虚线看位移，胶边贴住硬片，层厚和错位都保持固定。|\gamma=x/h=0.01
+分担变形|右下方弹簧逐渐缩短，活塞向左移动补上同样的长度，总应变固定，应力随弹簧回缩而下降。|\dot\sigma=-\sigma/\tau_M,\ \tau_M=\eta/G
+读出余力|沿右侧曲线追踪金点，起步同为十帕，五秒时看左侧拉力读数，黏度越大剩下的拉力越多。|\sigma=\sigma_0e^{-t/\tau_M}
+假设胶层厚两毫米、接触面积十平方厘米，图中横移放大示意，黏度五千帕秒时第五秒的拉力约三点六八毫牛。
+夹胶硬片
+应力与时间
+保持硬片错位
+===画面===
+const tau=k===0?5:10, elapsed=5*ease(t,0,0.92), fraction=exp(-elapsed/tau), stress=10*fraction, area=0.001;
+const gx=376, gy=199, gw=224, gh=146, px=gx+gw*elapsed/5, py=gy-gh*fraction;
+const piston=479+13*fraction, needle=3.65+2.12*fraction;
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.65);
+dash(64,44,64,80,muted,1.5,0.8);
+dash(236,44,236,80,muted,1.5,0.8);
+box(248,49,21,32,muted,0.6,3);
+line(254,53,263,62,ink,1,0.55);
+line(254,63,263,72,ink,1,0.55);
+for(let i=0;i<25;i++){
+const depth=i/25;
+box(64+12*(1-depth),80+3* i,172,3.5,blue,0.24);
+}
+line(76,80,64,155,aqua,2);
+line(248,80,236,155,aqua,2);
+for(let i=0;i<7;i++){
+const strand=77+23*i;
+line(strand+12,81,strand,154,aqua,1.5,0.78);
+dot(strand+6,117.5,2.4,aqua,0.9);
+}
+box(76,66,172,15,blue,0.87,4);
+box(64,154,172,15,blue,0.87,4);
+line(83,70,242,70,ink,1.4,0.7);
+line(71,164,229,164,ink,1.4,0.7);
+dash(76,45,76,64,muted,1,0.8);
+line(64,48,76,48,aqua,2.5);
+arrow(212,53,212-63*fraction,53,gold,2.8);
+dot(212,53,2.5,gold);
+dot(150,222,47,blue,0.13);
+ring(150,222,47,muted,2);
+arc(150,222,34,3.65,5.77,gold,2,0.6);
+for(let i=0;i<9;i++){
+const angle=3.65+2.12*i/8, inner=i%4===0?34:37;
+line(150+inner*cos(angle),222+inner*sin(angle),150+41*cos(angle),222+41*sin(angle),muted,i%4===0?2:1);
+}
+dash(150,222,150+34*cos(5.77),222+34*sin(5.77),muted,1,0.8);
+line(150,222,150+35*cos(needle),222+35*sin(needle),gold,2.5);
+dot(150,222,4.5,gold);
+line(gx,gy,609,gy,muted,1.5);
+line(gx,gy,gx,37,muted,1.5);
+mark(358,45,"σ",ink);
+mark(611,212,"t",ink);
+dash(gx,53,600,53,faint,1);
+dash(600,53,600,gy,faint,1);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48, c=max(a,min(b,elapsed/5));
+line(gx+gw*a,gy-gh*exp(-5*a/tau),gx+gw*b,gy-gh*exp(-5*b/tau),blue,2,0.7);
+if(c>a){
+line(gx+gw*a,gy-gh*exp(-5*a/tau),gx+gw*c,gy-gh*exp(-5*c/tau),aqua,3);
+}
+}
+dash(px,py,px,gy,muted,1,0.85);
+dash(gx,py,px,py,muted,1,0.85);
+ring(gx,53,4,ink,1.5);
+dot(px,py,5,gold);
+line(376,236,600,236,faint,1);
+line(376,247,376,271,muted,2);
+line(600,247,600,271,muted,2);
+box(505,248,66,22,blue,0.22,3);
+line(505,248,571,248,blue,2);
+line(505,270,571,270,blue,2);
+line(571,248,571,270,blue,2);
+line(571,259,600,259,muted,2);
+dash(518,250,518,268,muted,1,0.65);
+line(376,259,388,259,muted,2);
+for(let i=0;i<16;i++){
+const a=i/16, b=(i+1)/16;
+line(388+(piston-388)*a,259+7*sin(pi*i/2),388+(piston-388)*b,259+7*sin(pi*(i+1)/2),aqua,2);
+}
+line(piston,259,piston+26,259,gold,2);
+line(piston+26,251,piston+26,267,gold,3);
+meter("拉力",stress*area*1000,2,"mN",blue);
+meter("保持时间",elapsed,2,"s",blue);

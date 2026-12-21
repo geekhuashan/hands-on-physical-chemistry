@@ -1,0 +1,32 @@
+指数还原后，究竟乘多少？
+增加盐浓度
+蓝色宽度是基准活度因子γ₀，接上金边后的总宽是修正值γ±。滑块到末端时，对数差为0.010，取10的这个次方得到乘数约1.023，乘以当时的γ₀就得到约0.772。
+===画面===
+const strength = lerp(0.01,0.1,t)
+const root = sqrt(strength)
+const base = pow(10,-0.509*root/(1+root))
+const factor = pow(10,0.10*strength)
+const corrected = base*factor
+const left = 54
+const baseWidth = 570*base
+const totalWidth = 570*corrected
+const baseEnd = left+baseWidth
+const end = left+totalWidth
+box(left,101,baseWidth,93,blue,0.18)
+box(baseEnd,101,totalWidth-baseWidth,93,gold,0.85)
+for(let i=1;i<10;i++){
+const x = left+baseWidth*i/10
+line(x,102,x,193,blue,1,0.23)
+}
+frame(left,101,totalWidth,93,ink,1.5)
+line(baseEnd,101,baseEnd,194,blue,1.5)
+line(left,79,baseEnd,79,blue,2)
+line(left,74,left,84,blue,2)
+line(baseEnd,74,baseEnd,84,blue,2)
+mark(left+baseWidth/2,56,"γ₀",blue)
+line(left,218,end,218,ink,2)
+line(left,213,left,223,ink,2)
+line(end,213,end,223,ink,2)
+mark(left+totalWidth/2,246,"γ±",ink)
+meter("修正乘数",factor,4,"1",gold)
+meter("修正活度因子",corrected,3,"1",ink)

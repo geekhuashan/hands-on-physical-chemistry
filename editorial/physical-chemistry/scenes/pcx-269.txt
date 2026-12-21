@@ -1,0 +1,75 @@
+只从第三列拨料，平衡会变吗？
+C加2毫摩尔
+C加4毫摩尔
+拨料记账|沿青绿箭头把第三列的料拨到中间列，第三列液面下降，第一列保持原高。|\mathrm dn_B=-\mathrm dn_C
+两路斜率|沿竖虚线同时看两条曲线，蓝点随中间列升高而上移，金点向下走。|\Delta_rG_r=\sum_i\nu_{ir}\mu_i
+读出方向|金点在零线上方时倒拨会降自由能，在下方时倒拨会升自由能，零线处斜率为零。|\Delta_rG_2=RT\ln(c_C/c_B)
+假设两杯体积相同，溶液在298开尔文下理想稀释且标准化学势相同，四毫摩尔杯起点的第二路正向斜率约为每摩尔1.72千焦。
+溶质记账杯
+两路斜率
+从第三列倒拨
+===画面===
+const u=ease(t,0,0.91), moved=u, amountA=2, amountB=2+moved, amountC=2+2*k-moved;
+const rt=8.314*298/1000, slopeOne=rt*log(amountB/amountA), slopeTwo=rt*log(amountC/amountB);
+const base=236, scale=32, topA=base-scale*amountA, topB=base-scale*amountB, topC=base-scale*amountC;
+const x0=390, span=202, y0=124, ys=43, nowX=x0+span*u, nowOne=y0-ys*slopeOne, nowTwo=y0-ys*slopeTwo;
+box(0,0,640,300,faint);
+box(23,38,268,230,faint,0.18,17);
+box(36,232,242,12,muted,0.26,4);
+box(45,88,56,150,ink,0.045,8);
+box(129,88,56,150,ink,0.045,8);
+box(213,88,56,150,ink,0.045,8);
+box(47,topA,52,base-topA,blue,0.37,4);
+box(131,topB,52,base-topB,violet,0.48,4);
+box(215,topC,52,base-topC,aqua,0.38,4);
+frame(45,88,56,150,muted,2,0.9,8);
+frame(129,88,56,150,muted,2,0.9,8);
+frame(213,88,56,150,muted,2,0.9,8);
+for(let i=0;i<4;i++){
+const tick=base-scale*(i+1);
+line(47,tick,54,tick,ink,1,0.44);
+line(131,tick,138,tick,ink,1,0.44);
+line(215,tick,222,tick,ink,1,0.44);
+}
+dash(133,base-64,181,base-64,ink,1,0.55);
+dash(217,base-scale*(2+2*k),265,base-scale*(2+2*k),ink,1,0.55);
+line(49,topA,97,topA,blue,2.5);
+line(133,topB,181,topB,violet,2.5);
+line(217,topC,265,topC,aqua,2.5);
+mark(73,256,"A",ink);
+mark(157,256,"B",ink);
+mark(241,256,"C",ink);
+line(241,87,241,55,aqua,2,0.75);
+line(241,55,157,55,aqua,2,0.75);
+arrow(157,55,157,83,aqua,2,0.9);
+const beadX=241-84*u;
+ring(beadX,55,8,gold,1,0.42);
+dot(beadX,55,4.5,gold);
+for(let i=0;i<6;i++){
+const gridY=y0+(i-2)*ys;
+line(x0,gridY,600,gridY,faint,1,0.47);
+}
+arrow(x0,263,x0,30,muted,1.5);
+arrow(x0,y0,609,y0,muted,1.5);
+mark(364,43,"ΔG",ink);
+mark(610,145,"s",ink);
+dash(nowX,36,nowX,257,muted,1,0.65);
+dash(x0,nowTwo,nowX,nowTwo,gold,1,0.47);
+for(let i=0;i<40;i++){
+const s0=i/40, s1=(i+1)/40, shown=min(s1,max(s0,u));
+const px=x0+span*s0, qx=x0+span*s1, hx=x0+span*shown;
+const a0=y0-ys*rt*log((2+s0)/2), a1=y0-ys*rt*log((2+s1)/2), ah=y0-ys*rt*log((2+shown)/2);
+const b0=y0-ys*rt*log((2+2*k-s0)/(2+s0)), b1=y0-ys*rt*log((2+2*k-s1)/(2+s1)), bh=y0-ys*rt*log((2+2*k-shown)/(2+shown));
+line(px,a0,qx,a1,blue,1.6,0.37);
+line(px,b0,qx,b1,gold,1.6,0.37);
+if(u>s0){
+line(px,a0,hx,ah,blue,3);
+line(px,b0,hx,bh,gold,3);
+}
+}
+ring(x0,y0,4,blue,1.5);
+ring(x0,y0-ys*rt*log(1+k),7,gold,1.4,0.8);
+dot(nowOne==nowTwo?nowX:nowX,nowOne,4,blue);
+ring(nowX,nowTwo,6,gold,2);
+meter("倒拨量",moved,2,"mmol",aqua);
+meter("第二路斜率",slopeTwo,2,"kJ/mol",gold);

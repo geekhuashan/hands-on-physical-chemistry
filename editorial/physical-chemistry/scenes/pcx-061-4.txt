@@ -1,0 +1,32 @@
+扣了两笔还剩多少焦？
+调大外散热量
+琥珀箭头送进的功固定为4.0焦，青箭头分给筒壁的储能也固定在1.2焦。紫箭头从0.8焦增到1.2焦，多带走的0.4焦全从蓝箭头那份扣，空气就从得到2.0焦变成只得到1.6焦。
+===画面===
+const input = 4
+const loss = 0.8 + 0.4 * t
+const solid = 1.2
+const gas = input - loss - solid
+box(300,142,238,83,blue,0.12,6)
+box(284,125,271,16,aqua,0.68,5)
+box(284,225,271,16,aqua,0.68,5)
+box(538,136,17,94,aqua,0.68,4)
+box(284,137,16,94,ink,0.9,4)
+box(232,177,52,12,ink,0.75,3)
+for(let i=0;i<10;i++){
+const x = 367 + 34 * (i-5*floor(i/5))
+const y = 163 + 44 * floor(i/5)
+oval(x,y,5,3,blue,0.55)
+}
+arrow(61,183,200,183,gold,3*input)
+dot(207,183,7,ink)
+line(207,183,207,70,violet,3*loss)
+arrow(207,70,384+95*t,70,violet,3*loss)
+line(207,183,207,233,aqua,3*solid)
+arrow(207,233,282,233,aqua,3*solid)
+arrow(300,183,322+20*gas,183,blue,3*gas)
+mark(112,151,"Wᵢₙ",gold)
+mark(460+68*t,44,"Qₒ",violet)
+mark(357,263,"ΔUᵦ",aqua)
+mark(479,191,"ΔUɡ",blue)
+meter("对外散热",loss,1,"J",violet)
+meter("空气增能",gas,1,"J",blue)

@@ -1,0 +1,30 @@
+氢换成钠，总贡献为什么变小？
+加入等浓度碱液
+三块拼起来的长度就是κV。紫色氯项一直是λCl乘n₀。加到0.050毫摩尔时，金色氢项少了一半，蓝色钠项只补进短短一截，因为同样多的离子乘上较小的λNa，所得贡献也较小。红线标出少掉的长度。
+===画面===
+const x=0.100*t
+const c=0.763
+const sodium=5.01*x
+const hydrogen=34.98*(0.100-x)
+const total=c+sodium+hydrogen
+const scale=112
+const a=65+c*scale
+const b=a+sodium*scale
+const end=b+hydrogen*scale
+const initial=65+4.261*scale
+box(65,110,a-65,50,violet,0.72)
+box(a,110,b-a,50,blue,0.78)
+box(b,110,end-b,50,gold,0.82)
+frame(65,110,initial-65,50,muted,1,0.65)
+dash(end,160,end,208,muted,1)
+dash(initial,160,initial,208,muted,1)
+line(end,208,initial,208,red,3,0.8)
+line((65+a)/2,109,(65+a)/2,85,violet,1.5)
+mark((65+a)/2,62,"Cl⁻",violet)
+line((a+b)/2,160,(a+b)/2,177,blue,1.5)
+line((a+b)/2,177,195,243,blue,1.5)
+mark(195,264,"Na⁺",blue)
+line((b+end)/2,109,(b+end)/2,85,gold,1.5)
+mark((b+end)/2,62,"H⁺",gold)
+meter("已加碱量",x,3,"mmol",blue)
+meter("导电贡献",total,3,"µS·m",gold)

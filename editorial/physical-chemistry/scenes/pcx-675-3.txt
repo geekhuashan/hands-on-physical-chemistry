@@ -1,0 +1,34 @@
+五小段的阻力怎么加起来？
+加快滑条速度
+金色受力边长五厘米，等分为五段。每段受到大小相等的阻力，方向与滑条运动相反。底部红箭头表示五段阻力之和。滑条速度加倍时，每段阻力从二十增到四十微牛，总阻力也加倍。
+===画面===
+const U = 5+5*t
+const w = 5
+const eta = 0.002
+const L = 0.05
+const tau = eta*U/w
+const total = L*tau
+const part = total/5
+const scale = 1.7
+box(103,55,425,67,blue,0.15,8)
+frame(103,55,425,67,blue,2,0.75,8)
+box(115,122,400,71,aqua,0.10,3)
+line(115,122,515,122,gold,4)
+arrow(220,85,220+17*U,85,blue,3)
+mark(424,85,"U",blue)
+for(let i=0;i<5;i++){
+const x = 115+80*i
+line(x,114,x,132,gold,2)
+dash(x,135,x,181,muted,1,0.55)
+dot(x+74,151,3,red,0.8)
+arrow(x+74,151,x+74-scale*part*1000000,151,red,2.5)
+}
+line(515,114,515,132,gold,2)
+line(115,193,515,193,gold,1.5)
+line(115,185,115,200,gold,1.5)
+line(515,185,515,200,gold,1.5)
+mark(315,211,"L",gold)
+arrow(515,254,515-scale*total*1000000,254,red,4)
+mark(554,254,"Fₛ",red)
+meter("每段阻力",part*1000000,0,"μN",red)
+meter("总阻力",total*1000000,0,"μN",red)

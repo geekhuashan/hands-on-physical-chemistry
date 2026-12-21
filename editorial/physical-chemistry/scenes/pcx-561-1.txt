@@ -1,0 +1,30 @@
+终点低了，差值为何是负？
+降低终点价签
+示意把价签高度画成台阶，假设A固定在6000焦耳每摩尔。拖动时，右侧B降到2000，金色箭头从A的高度向下指到B。式中的G°B−G°A就是这段有方向的落差，读作2000减6000，得到负4000。
+===画面===
+const ga=6000;
+const gb=6000-4000*t;
+const ya=80;
+const yb=80+(ga-gb)/30;
+line(75,255,560,255,faint,2);
+line(105,ya,105,255,muted,2);
+line(245,ya,245,255,muted,2);
+line(105,ya,245,ya,blue,5);
+line(395,yb,395,255,muted,2);
+line(535,yb,535,255,muted,2);
+line(395,yb,535,yb,aqua,5);
+line(120,ya+12,230,ya+12,faint,2);
+line(410,yb+12,520,yb+12,faint,2);
+frame(145,ya-32,60,25,blue,2,1,4);
+frame(435,yb-32,60,25,aqua,2,1,4);
+dash(255,ya,365,ya,muted,2);
+dash(345,yb,385,yb,muted,2);
+if(t>0.01){
+arrow(355,ya,355,yb,gold,4);
+}
+ring(355,ya,4,gold,2);
+mark(175,42,"G°A",ink);
+mark(465,yb-53,"G°B",ink);
+mark(303,(ya+yb)/2+25,"ΔG°",gold);
+meter("终点价签",gb,0,"J/mol",aqua)
+meter("标准差值",gb-ga,0,"J/mol",gold)

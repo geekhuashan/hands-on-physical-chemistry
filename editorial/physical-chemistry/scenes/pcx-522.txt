@@ -1,0 +1,75 @@
+多放一段电，锂会被用掉吗？
+放电至δ=0.05
+放电至δ=0.10
+手机供电|看手机剖面中青色占位从左侧石墨减少，右侧氧化物增加，起点两边都保留灰圈。|\ x_0=0.80,\quad y_0=0.50
+分路搬运|青色圆环穿过中央隔膜，紫色电子沿上方导线绕行，两路箭头都指向右侧。|\Delta n_{\mathrm{Li}^+}=\Delta n_{e^-}=N\delta
+两边合账|右图金点向左上方移动，横向少掉多少，纵向就增加多少，对照两侧读数核算。|n_G+n_O=N(0.80+0.50)=1.30\,\mathrm{mmol}
+设两侧宿主式量单位的物质的量均为 N=1.00 毫摩尔，n_G 和 n_O 分别表示石墨和氧化物中的锂的物质的量。放电至 δ=0.05 时，石墨含锂 0.75 毫摩尔。圆点明暗与迁移路径均为示意
+手机电池剖面
+两侧含锂量
+继续放电
+===画面===
+const u=ease(t,0,0.9), limit=k===0?0.05:0.10, delta=limit*u, ng=0.80-delta, no=0.50+delta;
+const px=380+(ng-0.68)*1571.428571, py=240-(no-0.48)*1285.714286, sx=568.571429, sy=214.285714;
+box(0,0,640,300,faint);
+frame(28,28,258,244,muted,3,1,22);
+box(38,69,238,192,faint,0.3,12);
+frame(48,82,88,164,blue,2,0.8,8);
+frame(178,82,88,164,aqua,2,0.8,8);
+box(147,80,20,168,muted,0.18,3);
+for(let i=0;i<9;i++){
+line(150,85+i*18,164,93+i*18,faint,2);
+}
+for(let i=0;i<5;i++){
+line(54,94+i*32,130,94+i*32,blue,4,0.85);
+line(184,94+i*32,260,94+i*32,aqua,4,0.75);
+}
+line(91,82,91,48,muted,3);
+line(91,48,215,48,muted,3);
+line(215,48,215,82,muted,3);
+box(140,37,29,22,gold,0.18,4);
+frame(140,37,29,22,gold,2,1,4);
+line(146,54,151,43,gold,2);
+line(151,43,157,53,gold,2);
+line(157,53,163,43,gold,2);
+arrow(110,48,132,48,violet,2);
+arrow(180,48,201,48,violet,2);
+arrow(139,164,175,164,aqua,2,0.7);
+for(let i=0;i<20;i++){
+const cx=62+(i%4)*19, cy=110+floor(i/4)*32, occ=i<14?1:i<16?clip(1-(delta/0.05-(15-i))):0;
+ring(cx,cy,5,muted,1,0.55);
+dot(cx,cy,4,aqua,occ);
+}
+for(let i=0;i<20;i++){
+const cx=192+(i%4)*19, cy=110+floor(i/4)*32, occ=i<10?1:i<12?clip(delta/0.05-(i-10)):0;
+ring(cx,cy,5,muted,1,0.55);
+dot(cx,cy,4,aqua,occ);
+}
+const phase=delta/0.05-floor(delta/0.05), pulse=sin(pi*phase), travel=clip(phase);
+ring(134+44*travel,164,5,aqua,2,pulse);
+dot(99+108*travel,48,3,violet,pulse);
+mark(157,191,"Li⁺",aqua);
+mark(121,30,"e⁻",violet);
+for(let i=0;i<5;i++){
+line(380+i*55,60,380+i*55,240,faint,1,0.6);
+line(380,60+i*45,600,60+i*45,faint,1,0.6);
+}
+arrow(374,240,611,240,muted,2);
+arrow(380,247,380,48,muted,2);
+mark(595,265,"nG",ink);
+mark(361,49,"nO",ink);
+line(sx,sy,411.428571,85.714286,blue,2,0.45);
+box(px,py,max(0.01,sx-px),max(0.01,sy-py),gold,0.09);
+dash(px,py,px,240,gold,1,0.65);
+dash(380,py,px,py,gold,1,0.65);
+dash(px,sy,sx,sy,muted,1,0.7);
+dash(sx,py,sx,sy,muted,1,0.7);
+line(sx,sy,px,py,aqua,4);
+ring(sx,sy,6,ink,2,0.8);
+dot(px,py,6,gold);
+if(delta>0.008){
+arrow(sx,sy+15,px,sy+15,gold,2);
+arrow(sx+15,sy,sx+15,py,gold,2);
+}
+meter("石墨含锂",ng,2,"mmol",blue);
+meter("氧化物锂",no,2,"mmol",aqua);

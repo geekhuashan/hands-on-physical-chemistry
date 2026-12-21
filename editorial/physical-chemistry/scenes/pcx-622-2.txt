@@ -1,0 +1,29 @@
+剩下三成七要等多久？
+推进关灯计时
+圆片面积表示激发态浓度，相邻圆片的时间间隔相等。按第一道笔迹的速率，关灯后经过五纳秒时，每隔一段保留约百分之七十八。四段的保留比例相乘，末片就剩初片的约百分之三十七。
+===画面===
+const time = 5*t
+const q = exp(-0.2*time/4)
+const end = pow(q,4)
+dash(76,145,564,145,faint,1.5)
+for(let i=0;i<5;i++){
+const x = 76+122*i
+const r = 44*sqrt(pow(q,i))
+ring(x,145,44,faint,1.5)
+dot(x,145,r,aqua,0.34)
+ring(x,145,r,i==4?gold:blue,2.5)
+if(i<4){
+arrow(x+49,145,x+73,145,muted,1.5)
+}
+}
+mark(137,186,"×q",violet)
+line(76,224,564,224,muted,1.5)
+for(let i=0;i<5;i++){
+const x = 76+122*i
+line(x,218,x,230,muted,1.5)
+}
+mark(76,75,"c₀",ink)
+mark(564,75,"c∗",ink)
+mark(320,250,"t",ink)
+meter("关灯后",time,1,"ns",gold)
+meter("剩余比例",100*end,1,"%",aqua)

@@ -1,0 +1,34 @@
+温差缩小后，斜率怎么读？
+缩小温差
+固定压力和用量，蓝曲线是示意，左端定在300开尔文。右点从相隔20开尔文移到只隔1开尔文，琥珀割线逐渐贴近灰切线。自由能随升温下降，切线的负斜率就是−ΔₘᵢₓS。
+===画面===
+const entropy = 2 * 8.314 * log(2)
+const h = 20 - 19 * t
+const left = 106
+const top = 89
+const width = 22
+const scale = 0.53
+const dx = width * h
+const dy = scale * (entropy * h + 0.06 * h * h)
+arrow(83,237,593,237,muted,1.6)
+arrow(83,237,83,38,muted,1.6)
+mark(605,238,"T",muted)
+mark(83,24,"G",muted)
+dash(83,top,left,top,muted,1,0.6)
+dash(left,top,left,237,muted,1,0.55)
+dash(left + dx,top + dy,left + dx,237,muted,1,0.55)
+dash(left,top,left + 440,top + scale * entropy * 20,muted,2)
+for(let i=0;i<24;i++){
+const a = 20 * i / 24
+const b = 20 * (i + 1) / 24
+const ya = top + scale * (entropy * a + 0.06 * a * a)
+const yb = top + scale * (entropy * b + 0.06 * b * b)
+line(left + width * a,ya,left + width * b,yb,blue,3)
+}
+line(left,top,left + dx,top + dy,gold,2.5)
+dot(left,top,5,blue)
+dot(left + dx,top + dy,5,gold)
+line(left,253,left + dx,253,gold,2)
+mark(left + dx / 2,276,"ΔT",ink)
+meter("温差",h,1,"K",gold)
+meter("割线斜率",-entropy - 0.06 * h,1,"J/K",blue)

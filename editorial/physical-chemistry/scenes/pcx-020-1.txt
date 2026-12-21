@@ -1,0 +1,39 @@
+框外的珠子怎么算？
+逐颗查珠
+左边是百格落珠的示意。每查一颗，右边就多一条记录。查到第4颗时，它落在金框里，右边添一颗金珠，表示 Iᵢ＝1，X 从0变成1。灰空圈表示 Iᵢ＝0，加进去也不改变框内总数。
+===画面===
+const n = min(12,floor(12*t))
+const x = (n>=4?1:0)+(n>=10?1:0)
+box(147,129,21,21,gold,0.22)
+for(let i=0;i<11;i++){
+line(42+21*i,45,42+21*i,255,muted,1,0.55)
+line(42,45+21*i,252,45+21*i,muted,1,0.55)
+}
+frame(147,129,21,21,gold,2)
+arrow(276,150,331,150,muted,2)
+frame(352,61,230,182,muted,1.5,0.75,12)
+for(let i=0;i<12;i++){
+const j = 7*i+11
+const row = floor(j/10)
+const hit = i==3?1:i==9?1:0
+const bx = hit==1?(i==3?152:163):52.5+21*(j-10*row)
+const by = hit==1?(i==3?135:144):55.5+21*row
+const r = floor(i/4)
+const sx = 391+51*(i-4*r)
+const sy = 91+60*r
+dot(bx,by,4,hit==1?gold:blue,i<n?1:0.65)
+ring(sx,sy,15,faint,1.5)
+if(i<n){
+if(hit==1){
+dot(sx,sy,8,gold)
+}else{
+ring(sx,sy,8,muted,2)
+}
+}
+if(i==min(n,11)){
+ring(bx,by,6.5,ink,1.2)
+}
+}
+mark(467,34,"Iᵢ",ink)
+meter("已查珠数",n,0,"颗",blue)
+meter("框内计数",x,0,"颗",gold)

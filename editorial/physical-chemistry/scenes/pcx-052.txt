@@ -1,0 +1,75 @@
+同样鼓回一升，分次卸重多得多少功？
+一次卸完
+分两次卸
+托盘升起|蓝色气体推动活塞上升，观察金色载荷何时卸下，两种操作都从一升走到两升。|\Delta V=A\Delta x
+面积记功|右侧金点跟随外压移动，青色面积随体积向右累积，每条窄带都按外压乘体积增量计功。|W_o=\int p_e\,dV
+对照极限|蓝色等温曲线给出慢卸极限，观察阴影上方的空隙，终点两种操作分别少得约三十九和二十二焦耳。|W_{\rm rev}=200\ln2\approx139\,\mathrm{J}
+假设理想气体初态为一升、二百千帕，水浴三百开尔文；活塞运动仅示意体积进程，两次卸载终点输出约一百一十七焦耳。
+密封活塞
+外压与功
+逐渐卸下砝码
+===画面===
+const u=ease(t,0,0.9), V=1+u, pe=k===0?100:(V<4/3?150:100), W=k===0?100*(V-1):(V<4/3?150*(V-1):50+100*(V-4/3)), gap=200*log(V)-W;
+const py=220-100*u, gx=382+210*u, gy=258-0.94*pe, load=(pe-50)/50;
+box(20,18,274,264,faint,0.18,16);
+box(348,18,272,264,faint,0.12,16);
+box(43,61,226,201,blue,0.08,15);
+line(48,59,48,262,muted,3);
+line(264,59,264,262,muted,3);
+line(48,262,264,262,muted,3);
+box(76,py+9,160,247-py,blue,0.19,3);
+line(72,54,72,258,ink,3);
+line(240,54,240,258,ink,3);
+line(72,258,240,258,ink,3);
+for(let i=0;i<6;i++){
+const yy=250-i*25;
+line(241,yy,250,yy,muted,1.5);
+}
+dash(76,220,235,220,muted,1.5,0.7);
+box(74,py,164,10,muted,1,3);
+line(78,py+2,234,py+2,ink,2);
+box(151,py-31,10,31,muted,1,2);
+box(111,py-36,90,6,ink,1,2);
+for(let i=0;i<3;i++){
+const active=i<load, yy=py-43-i*7, xx=active?125:253;
+box(xx,active?yy:205-i*13,active?62:26,active?5:9,active?gold:muted,active?1:0.65,2);
+}
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5), row=floor(i/5), xx=91+col*32+4*sin(2*pi*u+i), yy=py+27+row*(220-py)/4+4*cos(2*pi*u+i*2);
+dot(xx,yy,3,aqua,0.9);
+}
+arrow(58,230,58,py+13,aqua,2);
+arrow(214,py-67,214,py-42,gold,2);
+mark(58,37,"V",ink);
+line(366,258,608,258,muted,2);
+line(382,270,382,44,muted,2);
+arrow(599,258,613,258,muted,2);
+arrow(382,53,382,36,muted,2);
+mark(606,278,"V",ink);
+mark(365,38,"p",ink);
+for(let i=0;i<4;i++){
+const yy=258-47*(i+1);
+dash(383,yy,599,yy,faint,1);
+}
+for(let i=0;i<60;i++){
+const va=1+i/60, vb=1+(i+1)/60, vm=(va+vb)/2, ep=k===0?100:(vm<4/3?150:100), xa=382+210*(va-1), xb=382+210*(min(vb,V)-1), hh=0.94*ep;
+if(va<V){
+box(xa,258-hh,max(0.1,xb-xa),hh,aqua,0.25);
+box(xa,258-188/vm,max(0.1,xb-xa),188/vm-hh,red,0.13);
+}
+line(xa,258-188/va,382+210*(vb-1),258-188/vb,blue,2.5);
+}
+line(382,164,592,164,k===0?gold:muted,2,k===0?0.75:0.35);
+if(k===1){
+line(382,117,452,117,gold,2);
+dash(452,117,452,164,gold,2);
+line(452,164,592,164,gold,2);
+}
+dash(gx,gy,gx,258,gold,1.5);
+dash(382,gy,gx,gy,gold,1,0.5);
+line(gx,gy,gx,258-188/V,red,3);
+ring(382,70,4,blue,2);
+dot(gx,258-188/V,5,blue);
+dot(gx,gy,5,gold);
+meter("输出功",W,1,"J",aqua);
+meter("距极限",gap,1,"J",red);

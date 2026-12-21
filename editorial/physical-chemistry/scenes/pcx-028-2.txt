@@ -1,0 +1,33 @@
+质量变大，平均速率怎么变？
+增加摩尔质量
+蓝线按麦克斯韦分布画出各种速率的权重，金线标着加权后的平均速率v̄。保持300开尔文，把M从0.004增至0.028千克每摩尔，曲线向左收拢，v̄从约1260降到476米每秒，正对应根号里除以M。
+===画面===
+const M=lerp(0.004,0.028,t);
+const R=8.314;
+const T=300;
+const vm=sqrt(8*R*T/(pi*M));
+const b=M/(2*R*T);
+const c=4*pi*pow(M/(2*pi*R*T),1.5);
+line(65,250,585,250,muted,2);
+arrow(585,250,602,250,muted,2);
+line(65,250,65,38,muted,2);
+arrow(65,38,65,27,muted,2);
+dash(65,150,575,150,faint,1);
+dash(225,250,225,45,faint,1);
+dash(385,250,385,45,faint,1);
+dash(545,250,545,45,faint,1);
+for(let i=0;i<80;i++){
+const u=i*40;
+const w=(i+1)*40;
+const f=c*u*u*exp(-b*u*u);
+const g=c*w*w*exp(-b*w*w);
+line(65+0.16*u,250-110000*f,65+0.16*w,250-110000*g,blue,3);
+}
+const fm=c*vm*vm*exp(-b*vm*vm);
+dash(65+0.16*vm,250,65+0.16*vm,250-110000*fm,gold,2);
+dot(65+0.16*vm,250-110000*fm,5,gold);
+mark(65+0.16*vm,273,"v̄",gold);
+mark(607,273,"v",muted);
+mark(39,32,"f",muted);
+meter("摩尔质量",M,3,"kg/mol",blue);
+meter("平均速率",vm,0,"m/s",gold);

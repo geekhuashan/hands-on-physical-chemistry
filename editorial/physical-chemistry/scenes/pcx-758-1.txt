@@ -1,0 +1,34 @@
+膜薄一半，为什么慢八倍？
+让奶液外流
+蓝边间距是膜厚。青箭头表示各层向两侧外流的速度，中央最快。相同压差下，膜厚减半，平均流速降到四分之一，出口高度也减半，变薄速率便降到八分之一。红箭头表示两面靠拢。
+===画面===
+const h = 1 / sqrt(1 + 3 * t)
+const halfGap = 42 * h
+const top = 150 - halfGap
+const bottom = 150 + halfGap
+const speed = 96 * h * h
+box(115,top,410,2*halfGap,aqua,0.16)
+oval(103,150,25,55,aqua,0.22)
+oval(537,150,25,55,aqua,0.22)
+line(103,95,115,top,blue,2)
+line(103,205,115,bottom,blue,2)
+line(525,top,537,95,blue,2)
+line(525,bottom,537,205,blue,2)
+line(115,top,525,top,blue,3)
+line(115,bottom,525,bottom,blue,3)
+dash(126,150,514,150,muted,1,0.55)
+for(let i=0;i<5;i++){
+const z = (i-2)/3
+const y = 150+z*halfGap
+const len = speed*(1-z*z)
+arrow(235,y,235-len,y,aqua,2)
+arrow(405,y,405+len,y,aqua,2)
+}
+arrow(320,top-26,320,top-5,red,3)
+arrow(320,bottom+26,320,bottom+5,red,3)
+line(575,top,575,bottom,ink,1)
+line(569,top,581,top,ink,1)
+line(569,bottom,581,bottom,ink,1)
+mark(599,150,"h",ink)
+meter("膜厚",h,2,"µm",blue)
+meter("变薄速率",2*h*h*h/15,3,"µm/s",red)

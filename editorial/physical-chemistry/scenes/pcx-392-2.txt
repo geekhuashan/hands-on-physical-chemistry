@@ -1,0 +1,41 @@
+等能时，珠心隔多远？
+跨过等能点
+下方的天平是示意，蓝侧放吸引能的大小 |U|，青侧放固定的热能 kᴮT。拖远珠心，只有蓝侧变轻。金尺读到约 0.71 纳米时，两侧一样重。这时的珠心间距就是 lᴮ，能量比恰好为一。
+===画面===
+const eps=78.4*8.85*pow(10,-12)
+const e=1.60*pow(10,-19)
+const thermal=1.38*pow(10,-23)*298
+const lb=e*e/(4*pi*eps*thermal)*pow(10,9)
+const r=lb*lerp(0.7,1.3,t)
+const ratio=lb/r
+const x=120+425*r
+const eq=120+425*lb
+const a=atan2(47*(ratio-1),104)
+const dx=104*cos(a)
+const dy=104*sin(a)
+const left=320-dx
+const right=320+dx
+const yl=190+dy
+const yr=190-dy
+dash(eq,28,eq,119,aqua,2,0.72)
+line(120,103,x,103,gold,3)
+line(120,96,120,110,gold,2)
+line(x,96,x,110,gold,2)
+ring(120,63,20,blue,2)
+ring(x,63,20,violet,2)
+mark(120,63,"+",blue)
+mark(x,63,"−",violet)
+mark(eq,131,"lᴮ",aqua)
+line(295,267,320,190,muted,2)
+line(320,190,345,267,muted,2)
+line(286,267,354,267,muted,3)
+line(left,yl,right,yr,ink,3)
+dot(320,190,5,gold)
+line(left,yl,left,yl+27,muted,1)
+line(right,yr,right,yr+27,muted,1)
+arc(left,yl+27,32,0,pi,blue,2)
+arc(right,yr+27,32,0,pi,aqua,2)
+mark(left,yl+34,"|U|",blue)
+mark(right,yr+34,"kᴮT",aqua)
+meter("珠心间距",r,2,"nm",gold)
+meter("能量比",ratio,3,"倍",blue)

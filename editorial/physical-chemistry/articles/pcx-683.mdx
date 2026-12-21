@@ -1,0 +1,69 @@
+---
+title: "雨衣上的水珠为什么这么圆？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-683"
+summary: "雨衣袖口上的水珠鼓成小球，擦过干净玻璃后却容易摊扁。同一滴水，边缘怎样找到落脚角度？"
+tags: ["生活里的物理化学"]
+---
+
+两块平片并排搁在桌上，滴管各放下一滴等体积的水。侧着看，雨衣片上的水珠顶得高，对照片上的水珠却贴着片面伏低。同样多的水，怎么连珠脚的宽窄都变了？
+
+两片都水平、光滑，只换表面化学。把视线压到片面，想象把雨衣片上已经停稳的珠脚往外推一丝。松手后，那一圈会接着往外走，还是往回收？
+
+<Experiment name="pcx-683" revision="d703f49a7278364d" />
+
+拖动“向外推珠脚”滑杆，两片上的水量各自保持不变，珠脚扫过窄带，珠顶随之降低。左图从水里读金色切线与片面的夹角，右图盯金点在零线哪一侧。零线下方，外移会降低自由能。滑杆能把珠脚推到平衡位置，金点也能告诉你松手后它倾向往哪边走。
+
+## 角大，脚边就更陡吗
+
+水、空气和片面碰头的那一圈叫接触线。沿水面在珠脚画切线，取朝珠顶的方向，再沿片面指向湿区，从水里量这两个方向的夹角，记作$\theta$，通常用度表示。60度时，水面从珠脚朝湿区上方斜起。120度时，水面刚离开珠脚还会向外鼓，量外侧就会把这两个角读反。
+
+## 珠脚外移，水面也会变大吗
+
+从接触线上截一小段，长$l$米，沿片面垂直于这段线向外挪$dx$米。窄带越薄，扫过的面积就越接近$l\,dx$平方米。湿面添一条，干面少一条。$\gamma_{SL}$、$\gamma_{SV}$、$\gamma_{LV}$依次是固液、固气、水气界面张力，单位是牛顿每米，也就是焦耳每平方米。乘上面积，就能算各界面增减的自由能。
+
+水面那一笔得沿切线算。把外移的箭头投到沿切线背离珠顶的方向，得到$dx\cos\theta$，再乘$l$就得到水气面积的一阶变化。钝角的余弦为负，外移反会缩掉一点水面。温度、压力和水量固定，小珠忽略重力变形，平衡水面其余部分的微调没有额外的一阶贡献。三笔合起来，得到以焦耳计的自由能变化$dG$。
+
+$$
+dG=l(\gamma_{SL}-\gamma_{SV}+\gamma_{LV}\cos\theta)\,dx
+$$
+
+<StepFigure name="pcx-683-1" revision="fd95f5226fe02447" />
+
+## 零线两边，珠脚往哪走
+
+把自由能变化除以位移，再把这一步缩到趋近于零，曲线上两点间的割线就贴近当前位置的切线。斜率为负，往外走能降自由能。斜率为正，缩回去才有收益。理想片面上，有清楚珠脚的水珠停稳时，两边微挪都没有一阶收益。$G$是自由能，$x$是以米计的珠脚外移位置，下标表示温度$T$和压力$p$固定，水量也始终固定。
+
+$$
+\left(\frac{\partial G}{\partial x}\right)_{T,p}=0
+$$
+
+<StepFigure name="pcx-683-2" revision="029dca23955dedb6" />
+
+要从零斜率读出角度，就用第一式除去位移，再约掉非零的$l$。把固体界面两项移到另一边，最后除以水面张力。相同的单位抵消，杨氏关系给出无量纲的余弦。
+
+$$
+\cos\theta=\frac{\gamma_{SV}-\gamma_{SL}}{\gamma_{LV}}
+$$
+
+<StepFigure name="pcx-683-3" revision="7592d30679edf89b" />
+
+<figure className="pc-model not-prose"><fieldset><legend>把水滴的接触角换成多少</legend><div className="pc-choices"><label><input name="pc-13-6" className="pc-choice-0" type="radio" value="0" defaultChecked />60°</label><label><input name="pc-13-6" className="pc-choice-1" type="radio" value="1" />90°</label><label><input name="pc-13-6" className="pc-choice-2" type="radio" value="2" />120°</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">单位面积可逆黏附功 <strong>108 mJ/m²</strong></span><span className="pc-now pc-now-1">单位面积可逆黏附功 <strong>72 mJ/m²</strong></span><span className="pc-now pc-now-2">单位面积可逆黏附功 <strong>36 mJ/m²</strong></span></div><div className="pc-row pc-row-0"><span>60°</span><span><b style={{width:"100.000%"}} /></span><span>108 mJ/m²</span></div><div className="pc-row pc-row-1"><span>90°</span><span><b style={{width:"66.667%"}} /></span><span>72 mJ/m²</span></div><div className="pc-row pc-row-2"><span>120°</span><span><b style={{width:"33.333%"}} /></span><span>36 mJ/m²</span></div><figcaption>用理想平滑表面上的平衡接触角，按 Young–Dupré 关系用 72 乘以一加角度的余弦。小角度对应较大的黏附功。</figcaption></figure>
+
+## 扁一点，分开要多花多少功
+
+室温水的表面张力约为72毫牛每米。假设雨衣片的固气减固液张力是−36毫牛每米，除以72毫牛每米得−0.5，对应120度。对照片改为+36毫牛每米，同样相除得+0.5，对应60度。等体积的对照片水珠底更宽，顶更低。
+
+分开一平方米固液界面，要添固气和水气界面各一平方米，同时去掉原来的固液界面。用杨氏关系把固气与固液的张力差换成$\gamma_{LV}\cos\theta$，每平方米的理想黏附功就是$\gamma_{LV}(1+\cos\theta)$。两片分别是36和108毫焦每平方米。
+
+真雨衣有织纹，纹间也可能藏空气。给同一滴水慢慢加水再抽回原量，侧影可能变了。珠脚卡住时，加水使角变大，抽水使角变小，开始前进和后退的角可以不同，这叫接触角滞后。把雨衣片一角轻轻抬起，看那颗高珠的顶朝低处探，后脚还扣着一根细纹。
+
+<small>生活里的物理化学　·　683　·　[知识树 · 接触角的界面平衡](/topics/physical-chemistry#s-13.6)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版下册，§13.6「液-固界面——润湿作用」，第 340–344 页</summary>
+
+按界面怎样被替换，依次计算黏湿、浸湿和铺展过程的自由能变化，再由接触线受力平衡得到 Young 润湿关系。θ 从液体内量，式（13.45）把 cosθ 与固气、固液和液气界面张力联系起来。式（13.46）的 Wa 记黏湿过程自由能，故为负 γ 乘一加 cosθ。博客采用正的可逆分离功 WA，与书中 Wa 符号相反。接触角关系以平整均匀且达平衡的表面为前提。
+
+</details>

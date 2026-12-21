@@ -1,0 +1,42 @@
+高频光为什么更弱？
+升高温度
+上排青光从占据较少的N₁接走一份振动能量，下排紫光交出同样一份。升温使上级相对占据增多，青线随功率比增大而变粗，振幅相对300 K时按功率比增倍的平方根增大。散射频率的四次方因子约为1.53，300开尔文时功率比约为1.26%。
+===画面===
+const T=300+30*t
+const s=0.0532
+const F=pow((1+s)/(1-s),4)
+const R=F*exp(-1439/T)
+const R0=F*exp(-1439/300)
+const A=19*sqrt(R/R0)
+const w=220*R
+line(270,65,370,65,gold,3)
+line(270,115,370,115,blue,3)
+arrow(320,70,320,109,aqua,3)
+line(270,185,370,185,gold,3)
+line(270,235,370,235,blue,3)
+arrow(320,229,320,191,violet,3)
+mark(241,65,"N₁",ink)
+mark(241,235,"N₀",ink)
+mark(123,148,"ν₀",ink)
+mark(505,46,"ν₊",aqua)
+mark(505,252,"ν₋",violet)
+arrow(202,90,253,90,muted,2)
+arrow(202,210,253,210,muted,2)
+arrow(374,90,400,90,aqua,2)
+arrow(374,210,400,210,violet,2)
+arrow(415,120,415,65,muted,1)
+arrow(415,121,594,121,muted,1)
+dash(419,90,575,90,faint,1)
+dash(419,210,575,210,faint,1)
+mark(415,46,"E",muted)
+mark(609,121,"x",muted)
+for(let i=0;i<48;i++){
+const a=2*pi*4*i/48
+const b=2*pi*4*(i+1)/48
+line(42+3.2*i,90+10*sin(a),42+3.2*(i+1),90+10*sin(b),muted,2)
+line(42+3.2*i,210+10*sin(a),42+3.2*(i+1),210+10*sin(b),muted,2)
+line(419+3.2*i,90+A*sin(a*(1+s)),419+3.2*(i+1),90+A*sin(b*(1+s)),aqua,w)
+line(419+3.2*i,210+10*sin(a*(1-s)),419+3.2*(i+1),210+10*sin(b*(1-s)),violet,3)
+}
+meter("温度",T,0,"K",gold)
+meter("功率比",100*R,2,"%",aqua)

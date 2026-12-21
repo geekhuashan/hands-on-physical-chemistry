@@ -1,0 +1,78 @@
+同样留八成醇，多移水能差多少？
+水活度留六成
+水活度留四成
+釜中分离|沿着釜顶的管路看蓝色水和紫色醇进入集液瓶，切换条件可比较水活度的降幅。|a_W'=\beta a_W,\ a_L'=\lambda a_L
+代回反应商|水的保留比例乘在分子，醇的保留比例乘在分母，金点从平衡位置向左移动。|Q'/K=\beta/\lambda
+读起步坡度|沿金点的水平虚线读自由能变化率，两种条件都落到零线下方，移水更多时落得更低。|\Delta_r G'=RT\ln(Q'/K)
+示意取298 K，假设分离快于反应且酸和酯活度暂定，水和醇活度分别留六成和八成时，起步读数约为−0.713 kJ/mol。
+反应釜与集液瓶
+反应商与驱动力
+逐步引出水和醇
+===画面===
+const u=ease(t,0,0.94), beta=1-(k===0?0.4:0.6)*u, lambda=1-0.2*u;
+const q=beta/lambda, rt=8.314*298/1000, dg=rt*log(q);
+const gx=380+(q-0.48)*400, gy=61-dg*105;
+const wet=48+(1-beta)*175, shine=0.24+0.64*u;
+box(20,18,274,264,faint,0.13,18);
+box(348,18,272,264,faint,0.13,18);
+line(38,257,277,257,muted,1,0.44);
+box(44,86,122,161,blue,0.08,25);
+box(49,152,112,90,aqua,0.19,20);
+oval(105,154,55,8,aqua,0.31);
+arc(105,154,55,0.17,0.38,aqua,1,0.36);
+frame(44,86,122,161,muted,2,1,25);
+box(52,77,106,16,muted,0.9,7);
+line(62,82,147,82,ink,1,0.55);
+box(94,65,22,14,muted,0.85,4);
+line(105,66,105,46,muted,14);
+line(105,46,231,46,muted,14);
+line(231,46,231,150,muted,14);
+line(105,65,105,46,faint,9);
+line(105,46,231,46,faint,9);
+line(231,46,231,150,faint,9);
+line(109,46,227,46,blue,3,shine);
+line(109,50,227,50,violet,2,shine*0.63);
+arrow(147,46,181,46,blue,2,shine);
+arrow(231,102,231,128,blue,2,shine);
+for(let i=0;i<4;i++){
+const px=64+i*24, py=177+6*sin(i*2+u*4);
+dot(px,py,4,aqua,0.75);
+ring(px,py+38,4,gold,1.4,0.8);
+line(49,113+i*10,58+(i%2)*4,113+i*10,muted,1,0.65);
+}
+box(197,149,68,98,blue,0.09,15);
+box(202,172,58,63,faint,0.24,10);
+box(203,224,wet*0.36,8,blue,0.86,4);
+box(203,211,21*u,5,violet,0.9,2);
+frame(197,149,68,98,muted,2,1,15);
+box(191,144,80,12,muted,0.83,4);
+box(204,230,52,11,blue,0.28,5);
+box(202,224,56,13,blue,0.11,5);
+box(202,224,56,16,blue,0.09,5);
+for(let i=0;i<3;i++){
+const yp=160+i*14, pulse=ease(u,0.04+i*0.07,0.36+i*0.08);
+dot(231,yp+4*sin(pi*u),3.1,blue,pulse*0.85);
+dot(241,yp+3*sin(pi*u),2,violet,pulse*0.46);
+}
+for(let i=0;i<4;i++){
+const yy=61+i*55;
+line(380,yy,594,yy,faint,1,0.6);
+}
+arrow(380,254,380,34,muted,1.6);
+arrow(380,61,601,61,muted,1.6);
+mark(369,34,"ΔᵣG",ink);
+mark(587,36,"Q/K",ink);
+for(let i=0;i<48;i++){
+const a=0.5+i/96, b=0.5+(i+1)/96, c=max(a,q);
+line(380+(a-0.48)*400,61-rt*log(a)*105,380+(b-0.48)*400,61-rt*log(b)*105,blue,2,0.46);
+if(c<b){
+line(380+(c-0.48)*400,61-rt*log(c)*105,380+(b-0.48)*400,61-rt*log(b)*105,aqua,3,0.95);
+}
+}
+dash(380,gy,gx,gy,gold,1,0.61);
+dash(gx,61,gx,gy,gold,1,0.61);
+ring(588,61,5,ink,1.5,0.82);
+ring(gx,gy,10,gold,1,0.35);
+dot(gx,gy,4.5,gold);
+meter("水活度比",100*beta,1,"%",blue);
+meter("驱动力",dg,3,"kJ/mol",gold);

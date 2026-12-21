@@ -1,0 +1,35 @@
+减去的那一截会变短吗？
+压缩气柱
+右边活塞向左推，摩尔体积从每摩尔1.00升缩到0.50升。紫段始终表示同一个体积修正量b，缩短的长度全从蓝段扣除，蓝段标出的剩余活动体积V余也减少每摩尔0.50升。
+===画面===
+const vm=0.001-0.0005*t
+const b=0.0000387
+const free=vm-b
+const start=92
+const split=start+446*b/0.001
+const end=start+446*vm/0.001
+box(start,87,end-start,111,blue,0.10)
+box(start,87,split-start,111,violet,0.30)
+frame(86,82,477,121,muted,2,0.65,5)
+line(start,84,start,201,ink,4)
+line(end+11,143,581,143,ink,7)
+box(end,83,13,119,ink,1,3)
+box(578,120,11,46,ink,1,3)
+for(let i=0;i<18;i++){
+const x=split+9+(end-split-19)*((i%6+0.46+0.17*sin(i*5+t*8))/6)
+const y=104+floor(i/6)*35+7*cos(i*4+t*8)
+dot(x,y,3.5,blue,0.66)
+}
+line(start,59,end,59,muted,2)
+line(start,52,start,67,muted,2)
+line(end,52,end,67,muted,2)
+mark((start+end)/2,40,"Vₘ",ink)
+line(start,222,split,222,violet,3)
+line(split,222,end,222,blue,3)
+line(start,215,start,230,violet,2)
+line(split,215,split,230,violet,2)
+line(end,215,end,230,blue,2)
+mark((start+split)/2-12,253,"b",violet)
+mark((split+end)/2,253,"V余",blue)
+meter("摩尔体积",vm*1000,2,"L/mol",ink)
+meter("活动体积",free*1000,2,"L/mol",blue)

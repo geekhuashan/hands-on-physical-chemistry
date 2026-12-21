@@ -1,0 +1,30 @@
+压力快到零，谁拉低金点？
+降低正压力
+压力从0.5降到0.1千帕时，紫色壁损失贡献从每秒−2降到−10，金点所示的净增长率从每秒−0.75降到约−9.71。压力继续趋近零，分支与三体损失都趋近零，壁损失却越来越大。
+===画面===
+const p=0.5*pow(0.2,t)
+const wall=-1/p
+const rate=3*p-p*p+wall
+const x=79+920*p
+const rateY=53-10*rate
+const wallY=53-10*wall
+arrow(79,270,79,29,muted,2)
+arrow(79,270,594,270,muted,2)
+dash(79,53,585,53,muted,1.5)
+dash(79,153,585,153,faint,1)
+dash(79,253,585,253,faint,1)
+for(let i=0;i<100;i++){
+const q=0.05+0.005*i
+const r=q+0.005
+line(79+920*q,53+10/q,79+920*r,53+10/r,violet,2)
+line(79+920*q,53-10*(3*q-q*q-1/q),79+920*r,53-10*(3*r-r*r-1/r),blue,3)
+}
+dash(x,wallY,x,270,muted,1.5)
+line(x,rateY,x,wallY,gold,2)
+ring(x,wallY,7,violet,2)
+dot(x,rateY,4,gold)
+mark(48,33,"λ",ink)
+mark(52,56,"0",muted)
+mark(608,270,"p",ink)
+meter("压力",p,3,"kPa",blue)
+meter("净增长率",rate,2,"s⁻¹",gold)

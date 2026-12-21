@@ -1,0 +1,33 @@
+混合的两笔账怎么相加？
+增加乙比例
+在521开尔文，乙比例从0.10增至0.50，左边青点增多。右边从零线沿青箭头向下，表示混合熵降低自由能，再沿金箭头向上加上混合焓h。蓝点的高度给出两项之和g。
+===画面===
+const x=lerp(0.10,0.50,t)
+const s=8.314*521*(x*log(x)+(1-x)*log(1-x))
+const h=10000*x*(1-x)
+const g=s+h
+const y0=91
+const ys=y0-0.055*s
+const yg=y0-0.055*g
+frame(34,87,247,144,muted,2,0.8,10)
+for(let i=0;i<50;i++){
+const col=i%10
+const row=floor(i/10)
+const fill=clip(50*x-((i*17)%50))
+dot(51+col*23+row%2*6,110+row*24,6,blue,0.28)
+dot(51+col*23+row%2*6,110+row*24,6,aqua,fill)
+}
+line(41,249,265,249,faint,5)
+line(41,249,41+224*x,249,aqua,5)
+mark(41+224*x,273,"x",ink)
+dash(317,y0,598,y0,muted,1)
+mark(589,69,"0",muted)
+arrow(346,y0,346,ys,aqua,4)
+line(346,ys,454,ys,muted,1)
+arrow(454,ys,454,yg,gold,4)
+dash(454,yg,557,yg,blue,1)
+dot(557,yg,6,blue)
+mark(582,yg+4,"g",blue)
+mark(477,(ys+yg)/2,"h",ink)
+meter("乙比例",x,2,"无量纲",aqua)
+meter("自由能",g,0,"J/mol",blue)

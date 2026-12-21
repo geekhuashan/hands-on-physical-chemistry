@@ -1,0 +1,28 @@
+膨胀加倍怎么会差四倍？
+增大膨胀系数
+金色正方形用边长示意α，面积对应式子中的α²，蓝框保留原值。把α从原值调到两倍，两边都翻倍，恰好铺出四个原方块。按正文起点近似，压升从8.33变为16.67兆帕，热容差从0.25变为1.00焦每开尔文。
+===画面===
+const r=1+t;
+const side=100*r;
+const left=320-side/2;
+const top=150-side/2;
+const right=320+side/2;
+const bottom=150+side/2;
+const cp=0.25*r*r;
+const dp=25*r/3;
+box(left,top,side,side,gold,0.22);
+frame(left,top,side,side,gold,3);
+frame(left,top,100,100,blue,3);
+line(left+100,top,left+100,bottom,blue,2,0.7);
+line(left,top+100,right,top+100,blue,2,0.7);
+dash(left,bottom+16,right,bottom+16,muted,2);
+line(left,bottom+10,left,bottom+22,muted,2);
+line(right,bottom+10,right,bottom+22,muted,2);
+dash(right+18,top,right+18,bottom,muted,2);
+line(right+12,top,right+24,top,muted,2);
+line(right+12,bottom,right+24,bottom,muted,2);
+mark(320,bottom+35,"α",gold);
+mark(right+43,150,"α",gold);
+mark(left+50,top+50,"α₀²",blue);
+meter("所需压升",dp,2,"MPa",blue);
+meter("热容差",cp,2,"J/K",gold);

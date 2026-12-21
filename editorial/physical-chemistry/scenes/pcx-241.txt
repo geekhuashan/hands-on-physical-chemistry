@@ -1,0 +1,81 @@
+倒进多少盐水，配方点才走到中点？
+加50克盐水
+加100克盐水
+秤上加量|青色盐水流入糖水杯，左侧读数只计入杯的盐水克数，杯里原有的十克糖保持不变。|mz_i=m_Pp_i+m_Qq_i
+按份取点|把各配料的克数除以合杯总质量，盐水占总量的几成，金点就沿两端连线走几成。|z_i=p_i+\frac{m_Q}{m}(q_i-p_i)
+读出糖分|金点停在放大线段的三分之一处或中点，用十克糖除以合杯总质量便得右侧糖占比。|z_{\text{糖}}=\frac{10}{100+m_Q}
+假设混合时无反应、洒漏或蒸发，液面仅作示意，倒入五十克盐水时杯中共一百五十克，糖约占百分之六点六七。
+秤上的混合杯
+三角配方图
+倒入淡盐水
+===画面===
+const u=ease(t,0,0.95), q=(k===0?50:100)*u, w=q/(100+q), sugar=1000/(100+q);
+const level=205-0.64*q, reservoir=61+0.21*q, flow=ease(t,0,0.05)*(1-ease(t,0.91,0.95));
+const wx=553, wy=36, sx=424, sy=132, nx=553, ny=132;
+const px=lerp(wx,sx,0.10), py=lerp(wy,sy,0.10), qx=wx, qy=lerp(wy,ny,0.01);
+const ax=380, ay=244, bx=ax+14*(qx-px), by=ay+8*(qy-py);
+const zx=lerp(ax,bx,w), zy=lerp(ay,by,w), ex=lerp(wx,sx,0.10*(1-w)), ey=lerp(py,qy,w);
+line(321,30,321,270,faint,1,0.65);
+box(63,244,183,30,muted,0.24,8);
+frame(63,244,183,30,muted,1.5,0.85,8);
+box(86,239,137,7,muted,0.75,3);
+box(124,252,61,13,blue,0.20,4);
+line(133,258,176,258,aqua,2,0.8);
+box(175,33,77,74,blue,0.09,7);
+box(179,reservoir,69,102-reservoir,aqua,0.24,3);
+line(180,reservoir,247,reservoir,aqua,2,0.85);
+line(176,37,176,99,muted,3,1);
+line(176,99,184,107,muted,3,1);
+line(184,107,243,107,muted,3,1);
+line(243,107,251,99,muted,3,1);
+line(251,99,251,37,muted,3,1);
+line(177,65,162,90,muted,3,1);
+line(162,90,151,94,muted,3,1);
+line(176,89,160,101,muted,3,1);
+line(160,101,151,101,muted,3,1);
+arc(254,66,17,-pi/2,pi/2,muted,3,0.85);
+box(95,113,119,126,blue,0.08,8);
+box(98,level,113,235-level,blue,0.43,4);
+dash(99,205,210,205,ink,1,0.42);
+oval(154.5,level,56.5,4.5,aqua,0.40);
+line(99,level,210,level,aqua,2,0.95);
+for(let i=0;i<7;i++){
+const tickY=133+i*14;
+line(197,tickY,210,tickY,ink,1,0.42);
+}
+line(94,113,94,229,muted,3,1);
+arc(104,229,10,pi/2,pi,muted,3,1);
+line(104,239,204,239,muted,3,1);
+arc(204,229,10,0,pi/2,muted,3,1);
+line(214,229,214,113,muted,3,1);
+oval(154,113,60,5,muted,0.24);
+line(153,101,153,level,aqua,3,0.60*flow);
+for(let i=0;i<4;i++){
+const phase=t*13+i/4-floor(t*13+i/4);
+dot(153,lerp(103,level,phase),2.8,aqua,flow);
+}
+for(let i=1;i<5;i++){
+const f=i/5;
+line(lerp(wx,sx,f),lerp(wy,sy,f),lerp(wx,nx,f),lerp(wy,ny,f),faint,1,0.72);
+line(lerp(sx,wx,f),lerp(sy,wy,f),lerp(sx,nx,f),lerp(sy,ny,f),faint,1,0.72);
+line(lerp(nx,wx,f),lerp(ny,wy,f),lerp(nx,sx,f),lerp(ny,sy,f),faint,1,0.72);
+}
+line(wx,wy,sx,sy,muted,1.5);
+line(sx,sy,nx,ny,muted,1.5);
+line(nx,ny,wx,wy,muted,1.5);
+mark(553,22,"W",ink);
+mark(409,136,"S",blue);
+mark(570,136,"N",aqua);
+ring(545,43,15,muted,1,0.75);
+line(px,py,qx,qy,aqua,2);
+dot(ex,ey,3.5,gold);
+dash(537,58,472,157,muted,1,0.55);
+dash(555,55,599,157,muted,1,0.55);
+frame(354,157,254,111,faint,1,0.95,9);
+line(ax,ay,bx,by,aqua,3,0.85);
+line(ax,ay,zx,zy,gold,4);
+ring(ax,ay,5,blue,2);
+ring(bx,by,5,aqua,2);
+dot(zx,zy,5,gold);
+meter("入杯盐水",q,1,"g",aqua);
+meter("糖占比",sugar,2,"%",gold);

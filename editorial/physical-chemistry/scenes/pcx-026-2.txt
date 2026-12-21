@@ -1,0 +1,33 @@
+为什么碰一次要除以二？
+推进一次碰撞
+蓝球和金球相碰时，接触处闪一次，两只计数器各加一。两球分开后，闪光消失，累计读数保留。按单位体积、单位时间统计，计数器跳动频率nz₁是碰撞频率Z的两倍。
+===画面===
+const hit = t >= 0.55
+const gap = t < 0.55 ? 150*(1-t/0.55) : 82*(t-0.55)/0.45
+const xl = 286-gap
+const xr = 354+gap
+const y = 168
+const flash = 1-clip((t-0.55)/0.18)
+frame(58,36,524,224,muted,2,22)
+dash(82,y,558,y,faint,1)
+dot(xl,y,34,blue,0.86)
+dot(xr,y,34,gold,0.87)
+oval(xl-10,y-12,9,5,blue)
+oval(xr-10,y-12,9,5,gold)
+ring(xl,y,34,blue,2)
+ring(xr,y,34,gold,2)
+dash(xl,98,xl,130,blue,1)
+dash(xr,98,xr,130,gold,1)
+if (hit) {
+ring(320,y,9+12*(1-flash),gold,2,flash)
+dot(320,y,4,gold,flash)
+mark(xl,77,"+1",blue)
+mark(xr,77,"+1",ink)
+} else {
+arrow(xl-66,y,xl-40,y,blue,2)
+arrow(xr+66,y,xr+40,y,gold,2)
+mark(xl,77,"0",blue)
+mark(xr,77,"0",ink)
+}
+meter("计数器跳动",hit ? 2 : 0,0,"次",blue)
+meter("碰撞",hit ? 1 : 0,0,"次",gold)

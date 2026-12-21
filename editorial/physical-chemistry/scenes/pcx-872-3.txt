@@ -1,0 +1,31 @@
+这两个乘积为何相等？
+拉宽矩形
+蓝框的高A是εₐ减E，宽B是εᵦ减E，紫色正方形边长是耦合t。沿低能解拉宽蓝框，宽增至约3.30电子伏特时，高缩至约0.30，两块面积始终相等，相减得零。
+===画面===
+const d = 3*t
+const hi = (sqrt(d*d+4)+d)/2
+const lo = 1/hi
+const w = 80*hi
+const h = 80*lo
+const x = 230-w/2
+const y = 189-h
+box(x,y,w,h,blue,0.17)
+frame(x,y,w,h,blue,2)
+for(let i=1;i<8;i++){
+line(x+w*i/8,y,x+w*i/8,189,blue,1,0.32)
+line(472+10*i,109,472+10*i,189,violet,1,0.32)
+}
+box(472,109,80,80,violet,0.17)
+frame(472,109,80,80,violet,2)
+line(x,207,x+w,207,blue,1.5)
+line(x,201,x,213,blue,1.5)
+line(x+w,201,x+w,213,blue,1.5)
+line(x-25,y,x-25,189,blue,1.5)
+line(x-30,y,x-20,y,blue,1.5)
+line(x-30,189,x-20,189,blue,1.5)
+mark(x-49,(y+189)/2,"A",blue)
+mark(230,235,"B",blue)
+mark(512,221,"t",violet)
+mark(421,149,"=",ink)
+meter("矩形宽",hi,2,"eV",blue)
+meter("矩形高",lo,2,"eV",blue)

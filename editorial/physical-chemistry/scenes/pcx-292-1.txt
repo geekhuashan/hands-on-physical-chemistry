@@ -1,0 +1,37 @@
+为什么水和酯要相乘？
+增大水活度
+示意中，蓝块的宽是aE，高是aW，乘起来就是分子对应的面积。水活度从0.40升到0.80时，蓝块宽度照旧，高度翻倍。下方紫块的面积是aA乘aL，始终一样大，所以面积之比Q也翻倍。
+===画面===
+const aE = 0.8
+const aW = lerp(0.4,0.8,t)
+const aA = 0.8
+const aL = 0.8
+const w = 440 * aE
+const h = 100 * aW
+const wd = 440 * aA
+const hd = 100 * aL
+const x = 144
+box(x,126-h,w,h,blue,0.18)
+box(x,166,wd,hd,violet,0.17)
+for(let i=1;i<4;i++){
+const gx = x + 88 * i
+line(gx,126-h,gx,126,blue,1,0.32)
+line(gx,166,gx,246,violet,1,0.32)
+}
+for(let i=1;i<4;i++){
+const d = 20 * i
+if(d<h){
+line(x,126-d,x+w,126-d,blue,1,0.32)
+}
+line(x,246-d,x+wd,246-d,violet,1,0.32)
+}
+frame(x,126-h,w,h,blue,2)
+frame(x,166,wd,hd,violet,2)
+line(112,146,528,146,ink,2)
+mark(75,146,"Q",ink)
+mark(320,25,"aE",blue)
+mark(535,126-h/2,"aW",blue)
+mark(320,271,"aA",violet)
+mark(535,206,"aL",violet)
+meter("水活度",aW,2,"1",blue)
+meter("反应商",aE*aW/(aA*aL),2,"1",gold)

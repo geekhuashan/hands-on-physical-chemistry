@@ -1,0 +1,32 @@
+两份极化率为什么要相乘？
+放大极化率
+把I固定，示意用正方形的两条边各代表一份α。α从参考值的一半增至一点五倍，面积便从四分之一增至二点二五倍。八格中涂亮六格，对应6除以8得到3/4，留下的系数正比于Iα²。
+===画面===
+const s=0.5+t;
+const l=128*s;
+const left=320-l/2;
+const top=148-l/2;
+frame(left,top,l,l,muted,2);
+for(let i=0;i<8;i++){
+const col=i%4;
+const row=floor(i/4);
+const px=left+col*l/4;
+const py=top+row*l/2;
+if(i<6){
+box(px,py,l/4,l/2,aqua,0.35);
+}
+frame(px,py,l/4,l/2,ink,1,0.6);
+}
+line(left,top+l+22,left+l,top+l+22,blue,3);
+line(left,top+l+16,left,top+l+28,blue,2);
+line(left+l,top+l+16,left+l,top+l+28,blue,2);
+line(left-24,top,left-24,top+l,blue,3);
+line(left-30,top,left-18,top,blue,2);
+line(left-30,top+l,left-18,top+l,blue,2);
+mark(320,top+l+43,"α",blue);
+mark(left-48,148,"α",blue);
+mark(510,111,"6/8",aqua);
+line(left+l+10,148,469,148,muted,2);
+mark(510,166,"3/4",aqua);
+meter("极化率比",s,2,"倍参考值",blue);
+meter("系数比",s*s,2,"倍参考值",aqua);

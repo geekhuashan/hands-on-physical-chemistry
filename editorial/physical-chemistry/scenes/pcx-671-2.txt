@@ -1,0 +1,33 @@
+膜和空气各分走多少浓度差？
+增大膜阻
+金色薄带示意放大的膜，蓝线高度表示等效蒸气浓度。膜阻从300增到900时，膜分走的落差从5增到7.5，空气分走的从5减到2.5。两段始终接着同一股J，故各自落差是JRm、JRg，相加仍为10。
+===画面===
+const Rm=300+600*t;
+const Rg=300;
+const J=10/(Rm+Rg);
+const dm=J*Rm;
+const dg=J*Rg;
+const ym=245-18*dg;
+box(160,65,60,180,gold,0.15);
+dash(100,65,545,65,faint,1);
+dash(100,ym,545,ym,faint,1);
+dash(100,245,545,245,faint,1);
+arrow(100,245,570,245,muted,2);
+arrow(100,245,100,40,muted,2);
+line(125,65,160,65,blue,3);
+line(160,65,220,ym,blue,3);
+line(220,ym,535,245,blue,3);
+dot(160,65,4,gold);
+dot(220,ym,4,gold);
+line(265,65,265,ym,gold,2);
+line(258,65,272,65,gold,2);
+line(258,ym,272,ym,gold,2);
+line(480,ym,480,245,aqua,2);
+line(473,ym,487,ym,aqua,2);
+line(473,245,487,245,aqua,2);
+mark(70,42,"c",ink);
+mark(583,245,"z",ink);
+mark(305,(65+ym)/2,"JRm",ink);
+mark(525,(ym+245)/2,"JRg",ink);
+meter("膜侧落差",dm,2,"克每立方米",gold);
+meter("气侧落差",dg,2,"克每立方米",aqua);

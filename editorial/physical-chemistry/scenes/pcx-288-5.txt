@@ -1,0 +1,31 @@
+同升100 K，谁升得多？
+拉长升温区间
+从800 K起，蓝紫两枚直角三角形共用一段横向升温量。拖到1000 K，同样升了200 K，蓝竖边长出20，紫竖边长出40。紫线起初低20，多长出的20刚好补齐原来的差。
+===画面===
+const temp=800+400*t
+const x=115+(temp-800)*1.075
+const gm=-400+0.100*temp
+const gn=-500+0.200*temp
+const ym=142-(gm+300)*1.65
+const yn=142-(gn+300)*1.65
+const mb=175
+const nb=208
+arrow(80,247,574,247,muted,2)
+arrow(80,247,80,37,muted,2)
+mark(595,247,"T",muted)
+mark(53,43,"g",muted)
+dash(80,142,551,142,muted,1,0.35)
+dash(330,245,330,142,muted,1,0.4)
+line(115,mb,545,109,blue,3)
+line(115,nb,545,76,violet,3)
+dash(115,mb,x,mb,blue,2,0.7)
+dash(115,nb,x,nb,violet,2,0.7)
+line(x,mb,x,ym,blue,3,0.65)
+line(x,nb,x,yn,violet,3,0.45)
+dash(x,max(mb,nb)+8,x,245,gold,1,0.8)
+dot(x,ym,6,blue)
+ring(x,yn,8,violet,2)
+mark(572,111,"gM",blue)
+mark(572,70,"gN",violet)
+meter("升温",temp-800,0,"K",gold)
+meter("紫减蓝",gn-gm,1,"kJ/mol O₂",violet)

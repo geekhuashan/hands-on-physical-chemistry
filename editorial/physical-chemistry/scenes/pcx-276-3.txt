@@ -1,0 +1,35 @@
+为什么最后只乘一次总压？
+加压看倍率
+分子有两个总压比，分母有一个，约去一对就剩一次。金框高度 Π 是总压与标准压之比，青色底边是 Kₓ，面积表示 Kₚ。恒温压到两巴时，框高翻倍，底边从 0.50 缩到 0.25，面积仍为 0.50。
+===画面===
+const p = 1+t
+const kp = 0.5
+const kx = kp/p
+const w = 640*kx
+const h = 80*p
+const x = 320-w/2
+const top = 233-h
+dash(147,153,493,153,muted,1)
+box(x,top,w,h,gold,0.22)
+if (t>0){
+box(x,top,w,h-80,gold,0.2)
+}
+for(let i=0;i<9;i++){
+const xx = x+w*i/8
+line(xx,top,xx,233,gold,1,0.35)
+}
+frame(x,top,w,h,gold,3)
+line(x,153,x+w,153,muted,1,0.65)
+line(x,233,x+w,233,aqua,4)
+line(x,228,x,246,aqua,2)
+line(x+w,228,x+w,246,aqua,2)
+line(507,top,507,233,gold,2)
+line(500,top,514,top,gold,2)
+line(500,233,514,233,gold,2)
+dash(x+w+4,top,500,top,gold,1)
+mark(552,(top+233)/2,"Π",gold)
+mark(320,top-24,"Kₚ",ink)
+mark(320,268,"Kₓ",aqua)
+mark(119,153,"1",muted)
+meter("总压",p,2,"bar",gold)
+meter("比例乘积",kx,3,"",aqua)

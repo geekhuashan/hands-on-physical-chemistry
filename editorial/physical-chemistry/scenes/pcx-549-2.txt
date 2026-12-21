@@ -1,0 +1,29 @@
+相同的因子为什么能约掉？
+改变浓度倍数
+左右两块棱柱的体积代表两组初速。假设α＝2，蓝色和金色方框的边长分别代表两组A的初浓度，紫色厚度都代表相同的kbᵝ。右边长加倍时体积比升到4，共同厚度在相除时抵消。
+===画面===
+const q=1+t;
+const s=70*q;
+const x=365;
+const y=230-s;
+dash(55,275,585,275,faint,1);
+frame(95,160,70,70,blue,3);
+line(95,160,119,136,violet,3);
+line(165,160,189,136,violet,3);
+line(165,230,189,206,violet,3);
+line(119,136,189,136,violet,3);
+line(189,136,189,206,violet,3);
+frame(x,y,s,s,gold,3);
+line(x,y,x+24,y-24,violet,3);
+line(x+s,y,x+s+24,y-24,violet,3);
+line(x+s,230,x+s+24,206,violet,3);
+line(x+24,y-24,x+s+24,y-24,violet,3);
+line(x+s+24,y-24,x+s+24,206,violet,3);
+dash(189,136,189,110,muted,1);
+dash(x+s+24,y-24,x+s+24,y-45,muted,1);
+mark(130,251,"a₁",blue);
+mark(x+s/2,251,"a₂",gold);
+mark(204,96,"kbᵝ",violet);
+mark(x+s+24,y-58,"kbᵝ",violet);
+meter("浓度比",q,2,"",blue);
+meter("初速比",q*q,2,"",gold);

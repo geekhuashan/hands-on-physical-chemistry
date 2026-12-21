@@ -1,0 +1,34 @@
+和镜像相乘为何得到平方？
+翻看共轭
+示意仍取两路等长。金箭头ψ和紫色镜像ψ*一样长，转到实轴上方60度时，镜像就在下方60度。复数相乘会把转角相加，两角恰好抵消，留下两根箭长相乘，正好铺成右边的正方形面积ρ。
+===画面===
+const theta=pi*t/3
+const length=0.20*cos(theta)
+const side=660*length
+const ox=119
+const oy=150
+const px=ox+side*cos(theta)
+const rise=side*sin(theta)
+const top=oy-rise
+const bottom=oy+rise
+const sx=365
+const sy=218
+line(48,oy,302,oy,muted,1)
+line(ox,252,ox,50,muted,1)
+dash(px,top,px,bottom,faint,2)
+dash(ox,top,px,top,faint,1)
+dash(ox,bottom,px,bottom,faint,1)
+arrow(ox,oy,px,bottom,violet,8,0.55)
+arrow(ox,oy,px,top,gold,3)
+dot(ox,oy,4,ink)
+mark(322,oy,"Re",muted)
+mark(ox,34,"Im",muted)
+mark(px+15,top-24,"ψ",gold)
+mark(px+15,bottom+24,"ψ*",violet)
+box(sx,sy-side,side,side,gold,0.17)
+frame(sx,sy-side,side,side,muted,1)
+line(sx,sy,sx+side,sy,gold,4)
+line(sx,sy,sx,sy-side,violet,4)
+mark(sx+side/2,sy-side/2,"ρ",ink)
+meter("合振幅",length,3,"mm⁻¹",gold)
+meter("概率密度",length*length,3,"mm⁻²",blue)

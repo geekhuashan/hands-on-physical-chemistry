@@ -1,0 +1,30 @@
+为什么整笔权重都能减半？
+转回配对姿势
+蓝色哑铃固定，金色搭档起初与它反向，滑到末端时转完半圈。每对反向标记对应同一条轴，两份权重相等。这里四对各留一份，带标签的总权重由八减为四。
+===画面===
+const a=pi*(1-t);
+const r=35;
+for(let i=0;i<4;i++){
+const x=95+150*i;
+const y=145;
+const b=pi*i/4;
+const dx=r*cos(b);
+const dy=r*sin(b);
+const ex=r*cos(b+a);
+const ey=r*sin(b+a);
+arc(x,y,51,b,b+a,gold,2,0.55);
+line(x-dx,y-dy,x+dx,y+dy,blue,9,0.3);
+ring(x-dx,y-dy,13,blue,3,0.65);
+ring(x+dx,y+dy,13,blue,3,0.65);
+line(x-ex,y-ey,x+ex,y+ey,gold,7);
+dot(x-ex,y-ey,11,gold);
+dot(x+ex,y+ey,11,gold);
+ring(x-ex,y-ey,11,ink,1,0.5);
+ring(x+ex,y+ey,11,ink,1,0.5);
+line(x-24,218,x+24,218,blue,2);
+line(x,212,x,224,blue,2);
+}
+mark(320,47,"σ=2",ink);
+mark(320,259,"qᵣ",blue);
+meter("转过角度",180*t,0,"°",gold);
+meter("修正权重",4,0,"",blue);

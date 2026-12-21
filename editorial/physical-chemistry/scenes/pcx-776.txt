@@ -1,0 +1,78 @@
+盐越加越多，吸水的推力为何变小？
+盐100 mM
+盐200 mM
+看胶内|左边蓝色胶网先固定体积，金色正离子补偿网上负电，外盐随滑条增加。|c_+-c_-=C_f
+数离子|青色负离子也能进入胶网，把两种离子相加，再减去外液的双份盐浓度。|\Delta c=\sqrt{C_f^2+4c_s^2}-2c_s
+看推力|右边金点沿曲线向右下滑，将浓度差乘以温度和气体常数，得到离子压差。|\Delta\Pi_{\rm ion}=RT\Delta c
+假设298 K下固定胶体积及固定电荷浓度10 mol/m³，圆点仅示意离子，外盐100 mM时离子压差约619 Pa。
+固定体积的胶
+盐浓度与压差
+逐渐增加外盐
+===画面===
+const ink="#edf5ff",muted="#8296b5",faint="#243650",blue="#53a6ff",aqua="#50dfc2",gold="#ffc369",red="#ff6e80",violet="#b495ff";
+const u=ease(t,0,0.90),cs=lerp(10,k===0?100:200,u),cf=10,rt=8.314*298;
+const total=sqrt(cf*cf+4*cs*cs),pressure=rt*cf*cf/(total+2*cs),px=378+cs*1.1,py=258-pressure*0.035;
+box(0,0,640,300,faint);
+box(29,48,256,219,blue,0.045,18);
+box(36,153,242,105,blue,0.11,9);
+frame(29,48,256,219,muted,2,1,18);
+line(36,153,278,153,aqua,1.5,0.6);
+box(76,80,153,158,blue,0.12,22);
+frame(76,80,153,158,blue,2.5,1,22);
+for(let i=0;i<4;i++){
+const yy=101+i*37;
+line(87,yy,218,yy,blue,1.5,0.65);
+}
+for(let i=0;i<4;i++){
+const xx=96+i*37;
+line(xx,90,xx,228,blue,1.5,0.65);
+}
+for(let i=0;i<8;i++){
+const xx=96+(i%4)*37,yy=115+floor(i/4)*74;
+dot(xx,yy,6,violet);
+line(xx-3,yy,xx+3,yy,ink,1.5);
+}
+for(let i=0;i<12;i++){
+const angle=i*2.399+u*0.7,rr=25+7*(i%4),xx=153+rr*cos(angle),yy=159+rr*sin(angle);
+dot(xx,yy,4.5,gold,0.95);
+line(xx-2.5,yy,xx+2.5,yy,ink,1);
+line(xx,yy-2.5,xx,yy+2.5,ink,1);
+}
+for(let i=0;i<6;i++){
+const angle=i*pi/3-u*0.9,xx=153+53*cos(angle),yy=159+57*sin(angle);
+dot(xx,yy,4,aqua,0.4+0.6*u);
+line(xx-2,yy,xx+2,yy,ink,1);
+}
+for(let i=0;i<16;i++){
+const xx=i<8?48:258,yy=77+(i%8)*23,positive=i%2===0;
+dot(xx+4*sin(i+u*3),yy,4,positive?gold:aqua,0.22+0.78*cs/200);
+line(xx+4*sin(i+u*3)-2,yy,xx+4*sin(i+u*3)+2,yy,ink,1,0.7);
+if(positive){
+line(xx+4*sin(i+u*3),yy-2,xx+4*sin(i+u*3),yy+2,ink,1,0.7);
+}
+}
+const push=10+29*pressure/5850;
+arrow(77-push,246,77,246,aqua,2.5);
+arrow(229+push,246,229,246,aqua,2.5);
+line(318,28,318,272,faint,1);
+for(let i=0;i<4;i++){
+const yy=48+i*70;
+line(378,yy,603,yy,faint,1);
+}
+arrow(378,258,610,258,muted,1.5);
+arrow(378,258,378,27,muted,1.5);
+mark(601,279,"c_s",muted);
+mark(365,30,"Π",muted);
+for(let i=0;i<90;i++){
+const a=10+190*i/90,b=10+190*(i+1)/90,pa=rt*100/(sqrt(100+4*a*a)+2*a),pb=rt*100/(sqrt(100+4*b*b)+2*b);
+line(378+1.1*a,258-0.035*pa,378+1.1*b,258-0.035*pb,blue,2.5,0.65);
+if(b<=cs){
+line(378+1.1*a,258-0.035*pa,378+1.1*b,258-0.035*pb,aqua,3);
+}
+}
+ring(389,258-0.035*rt*100/(sqrt(500)+20),5,muted,1.5);
+dash(px,py,px,258,gold,1,0.65);
+dash(378,py,px,py,gold,1,0.65);
+dot(px,py,5,gold);
+meter("外盐",cs,1,"mM",blue);
+meter("离子压差",pressure,0,"Pa",gold);

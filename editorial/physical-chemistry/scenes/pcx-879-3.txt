@@ -1,0 +1,30 @@
+光的起伏怎么对应能量？
+提高光子频率
+蓝色波形表示入射光，波峰越密，频率ν越高。右侧金箭头同时加长，表示一次跃迁所需的Δ增大。这里沿用单电子示意，ν从5.43增至5.98×10¹⁴每秒，乘同一个h，恰好补足对应间隔。
+===画面===
+const d=lerp(3.60,3.96,t);
+const nu=d*1e15/6.626;
+const wavelength=6.626e-34*2.998e8/(d*1e-19)*1e9;
+const period=wavelength*0.31;
+const low=225;
+const high=low-d*36;
+line(65,150,365,150,faint,1);
+for(let i=0;i<80;i++){
+const x1=65+i*3.75;
+const x2=x1+3.75;
+const y1=150-27*sin(2*pi*(x1-65)/period);
+const y2=150-27*sin(2*pi*(x2-65)/period);
+line(x1,y1,x2,y2,blue,3);
+}
+arrow(315,205,365,205,blue,2);
+line(430,low,555,low,aqua,4);
+line(430,high,555,high,violet,4);
+dot(450,low,7,ink);
+ring(450,low,13,aqua,2);
+arrow(510,low-8,510,high+8,gold,4);
+mark(573,(low+high)/2,"Δ",gold);
+mark(205,93,"ν",blue);
+mark(410,low+25,"εₜ",aqua);
+mark(410,high-24,"εₑ",violet);
+meter("光频率",nu/1e14,2,"10¹⁴ s⁻¹",blue);
+meter("跃迁间隔",d,2,"10⁻¹⁹ J",gold);

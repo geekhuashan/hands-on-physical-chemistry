@@ -1,0 +1,72 @@
+同样倒十克糖，哪杯糖分子更多？
+蔗糖 10克
+葡萄糖 10克
+糖落入杯|沿着金色细流看糖落进杯中，水始终是九十克，糖加到十克时占整杯质量的一成。|w_B=\frac{m_B}{90\,\mathrm{g}+m_B}
+克换摩尔|用同一份糖的克数除以所选糖的摩尔质量，每摩尔越重，换出的摩尔数就越少。|n_B=\frac{m_B}{M_B}
+看金点|横虚线标出金点的高度。把糖的摩尔数除以它与五摩尔水的总和，再乘一百，就是读数栏里的百分数。|x_B=\frac{n_B}{5\,\mathrm{mol}+n_B}
+假设九十克纯水中加入的纯糖随即溶解且无洒漏或蒸发，液位与金色细点为示意，十克蔗糖对应约百分之零点五八的摩尔分数。
+玻璃杯加糖
+两种分数
+往水里倒糖
+===画面===
+const u=ease(t,0,0.91), m=10*u, M=k===0?342:180, n=m/M, w=m/(90+m), x=n/(5+n);
+const sy=142-12*u, flow=ease(t,0,0.08)*(1-ease(t,0.84,0.91)), tilt=19+20*flow;
+const c=k===0?aqua:violet, other=k===0?violet:aqua;
+box(0,0,640,300,faint);
+line(320,24,320,276,faint,1,0.6);
+oval(153,267,116,10,blue,0.12);
+box(42,244,224,19,muted,0.22,7);
+line(53,245,254,245,muted,2,0.75);
+box(68,104,172,136,blue,0.07,15);
+box(70,sy,168,239-sy,blue,0.27,12);
+oval(154,sy,84,8,blue,0.42);
+oval(154,sy-2,81,6,c,0.16+0.18*u);
+dash(73,142,235,142,muted,1,0.65);
+frame(67,101,174,140,muted,2,15);
+oval(154,102,87,8,muted,0.18);
+line(67,102,241,102,ink,2,0.64);
+line(78,113,78,222,ink,2,0.25);
+for(let i=0;i<9;i++){
+const yy=121+i*12;
+line(238-(i%2===0?16:9),yy,238,yy,ink,1,0.52);
+}
+for(let i=0;i<20;i++){
+const px=92+(i*37)%124+5*sin(6*u+i), py=155+(i*23)%66+4*cos(8*u+i);
+dot(px,py,k===0?2.7:2.1,c,0.64*ease(u,i/22,(i+2)/22));
+}
+line(43,36,135,36+0.52*tilt,muted,7,0.9);
+oval(147,37+0.52*tilt,30,12,muted,0.9);
+oval(147,34+0.52*tilt,26,8,ink,0.58);
+oval(148,33+0.52*tilt,23,7,c,0.85*(1-u));
+for(let i=0;i<13;i++){
+const q=(i/13+3*u)%1, fy=54+0.52*tilt, fx=161+13*q+3*sin(i*7);
+dot(fx,lerp(fy,sy,q),k===0?2.9:2.2,gold,flow*(0.86-0.35*q));
+}
+arrow(195,75,195,111,gold,2,0.8*flow);
+const gx=377, gy=243, gw=211, gh=199, ymax=0.012, px=gx+gw*w/0.1, py=gy-gh*x/ymax;
+for(let i=1;i<6;i++){
+const yy=gy-gh*i/6, xx=gx+gw*i/5;
+line(gx,yy,599,yy,faint,1,0.45);
+line(xx,gy,xx,44,faint,1,0.45);
+}
+arrow(gx,gy,605,gy,muted,2);
+arrow(gx,gy,gx,32,muted,2);
+mark(365,29,"x_B",ink);
+mark(605,267,"w_B",ink);
+for(let i=0;i<40;i++){
+const a=i/400, b=(i+1)/400, ma=18*a, mb=18*b, xa=gx+gw*a/0.1, xb=gx+gw*b/0.1, Mo=k===0?180:342;
+line(xa,gy-gh/ymax*ma/(Mo*(1-a)+ma),xb,gy-gh/ymax*mb/(Mo*(1-b)+mb),other,2,0.52);
+line(xa,gy-gh/ymax*ma/(M*(1-a)+ma),xb,gy-gh/ymax*mb/(M*(1-b)+mb),c,2,0.44);
+const sa=a*w/0.1, sb=b*w/0.1, va=18*sa, vb=18*sb;
+line(gx+gw*sa/0.1,gy-gh/ymax*va/(M*(1-sa)+va),gx+gw*sb/0.1,gy-gh/ymax*vb/(M*(1-sb)+vb),c,3,0.92);
+}
+dash(px,py,px,gy,gold,1,0.65*u);
+dash(gx,py,px,py,gold,1,0.65*u);
+ring(gx,gy,5,muted,1.5);
+const endY=gy-gh/ymax*1.8/(0.9*M+1.8), otherY=gy-gh/ymax*1.8/(0.9*(k===0?180:342)+1.8);
+ring(588,endY,5,c,1.5);
+ring(588,otherY,5,other,1.5,0.65);
+ring(px,py,9,gold,1.5,0.43);
+dot(px,py,4.8,gold);
+meter("质量分数",100*w,2,"%",blue);
+meter("摩尔分数",100*x,2,"%",gold);

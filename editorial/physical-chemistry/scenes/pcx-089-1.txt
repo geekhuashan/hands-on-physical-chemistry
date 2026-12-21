@@ -1,0 +1,32 @@
+能量不动，平均值怎么涨？
+挪动概率筹码
+圆盘示意总量为一的概率，蓝色扇区分给高态，其余青色分给低态。假设两态能量固定为0和ε，蓝色份额从0.20增至0.40，右侧U就从0.20ε升至0.40ε。求和中的pᵢ改变，Eᵢ不用移动。
+===画面===
+const p=0.20+0.20*t;
+const epsilon=4.14e-21;
+const cx=215;
+const cy=150;
+const r=100;
+line(380,250,570,250,faint,1);
+dot(cx,cy,r,aqua);
+for(let i=0;i<100;i++){
+const a=-pi/2+2*pi*p*i/100;
+const b=-pi/2+2*pi*p*(i+1)/100;
+line(cx,cy,cx+r*cos(a),cy+r*sin(a),blue,3);
+line(cx+r*cos(a),cy+r*sin(a),cx+r*cos(b),cy+r*sin(b),blue,3);
+}
+ring(cx,cy,r,ink,2);
+line(cx,cy,cx,cy-r,ink,2);
+line(cx,cy,cx+r*cos(-pi/2+2*pi*p),cy+r*sin(-pi/2+2*pi*p),ink,2);
+mark(215,28,"pᵢ",ink);
+line(430,60,430,240,muted,2);
+line(418,60,442,60,ink,2);
+line(418,240,442,240,ink,2);
+dash(445,240-180*p,550,240-180*p,faint,2);
+arrow(475,240,475,240-180*p,gold,5);
+dot(430,240-180*p,6,gold);
+mark(395,60,"ε",ink);
+mark(395,240,"0",ink);
+mark(525,225-180*p,"U",ink);
+meter("高态概率",p,3,"",blue);
+meter("平均能量",p*epsilon/1e-21,3,"仄焦",gold);

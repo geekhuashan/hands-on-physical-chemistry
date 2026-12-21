@@ -1,0 +1,35 @@
+收紧线团，杯里为什么多四毫升？
+收紧大线团
+杯中画的是峰中心到达时的收液量示意，蓝色底层对应共同的V₀，青色上层对应K_dVᵢ。把K_d从0.2拖到0.4，上层由4变8毫升，总量便从14升到18毫升。灰虚线保留原来的14毫升位置。
+===画面===
+const kd=0.2+0.2*t;
+const vp=20*kd;
+const ve=10+vp;
+const top=250-6*ve;
+const radius=23-7*t;
+line(224,55,224,250,muted,3);
+line(224,250,416,250,muted,3);
+line(416,250,416,55,muted,3);
+box(227,190,186,58,blue,0.24);
+box(227,top,186,190-top,aqua,0.35);
+line(228,top,412,top,aqua,3);
+line(228,190,412,190,blue,2);
+dash(204,166,435,166,muted,2);
+for(let i=0;i<7;i++){
+const volume=5*i;
+const y=250-6*volume;
+line(416,y,426,y,muted,1);
+}
+line(450,166,450,top,gold,3);
+line(443,166,457,166,gold,2);
+line(443,top,457,top,gold,2);
+arc(126,122,radius,0.1*pi,1.85*pi,violet,3);
+arc(129,123,radius*0.65,0.4*pi,2.1*pi,violet,3);
+arc(126,121,radius*0.3,0,1.7*pi,violet,3);
+arrow(159,123,202,123,violet,2);
+mark(126,72,"K_d",violet);
+mark(320,274,"V₀",blue);
+mark(505,145,"Vₑ",aqua);
+mark(174,172,"14",muted);
+meter("开放比例",kd,2,"",violet);
+meter("洗脱体积",ve,1,"mL",aqua);

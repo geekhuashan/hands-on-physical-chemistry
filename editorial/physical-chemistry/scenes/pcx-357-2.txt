@@ -1,0 +1,31 @@
+电荷多走一小步，要多少电能？
+增加电荷
+示意中取 U 为1.5伏。蓝框的宽是 dq，竖着量的高度是 U，这个高度一直固定。蓝框铺到2库仑宽时，两格各有1.5焦耳，加起来就是3焦耳。整块面积对应 dW，正好是高度乘宽度。
+===画面===
+const charge=1+3*t
+const voltage=1.5
+const left=121
+const base=215
+const cell=100
+const height=90*voltage
+const top=base-height
+const right=left+cell*charge
+box(left,top,4*cell,height,faint,0.58,3)
+box(left,top,right-left,height,blue,0.22,3)
+for(let i=1;i<4;i++){
+const px=left+i*cell
+dash(px,top,px,base,muted,1,0.65)
+}
+frame(left,top,right-left,height,blue,2,3)
+line(right,top,right,base,gold,4)
+line(94,top,94,base,violet,2)
+line(88,top,100,top,violet,2)
+line(88,base,100,base,violet,2)
+line(left,237,right,237,blue,2)
+line(left,231,left,243,blue,2)
+line(right,231,right,243,blue,2)
+mark(64,(top+base)/2,"U",violet)
+mark((left+right)/2,265,"dq",blue)
+mark((left+right)/2,52,"dW",ink)
+meter("通过电荷",charge,1,"C",blue)
+meter("交换电能",voltage*charge,2,"J",gold)

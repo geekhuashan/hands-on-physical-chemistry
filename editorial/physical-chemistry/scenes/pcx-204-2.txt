@@ -1,0 +1,39 @@
+降压后倒数为什么变大？
+降低外压
+沿蓝线从右往左走，金色台阶每次抬高一点。把竖段接起来，就是两端虚线间的高度差1/T₂−1/T₁。降到80.0千帕时，这个差约为0.0000482每开尔文，乘上式中的负系数就得到负的压力比对数。
+===画面===
+const p=80-10*t
+const logratio=log(p/101.3)
+const u1=1/373.15
+const du=-8.314/40700*logratio
+const T2=1/(u1+du)
+const x2=550-40*(373.15-T2)
+const y2=220-2100000*du
+arrow(87,241,584,241,muted,2)
+arrow(87,241,87,40,muted,2)
+mark(607,242,"T",muted)
+mark(53,49,"1/T",muted)
+dash(88,220,550,220,muted,1)
+dash(88,y2,x2,y2,muted,1)
+dash(x2,y2,x2,241,muted,1)
+dash(550,220,550,241,muted,1)
+for(let i=0;i<64;i++){
+const a=362+i*11.15/64
+const b=362+(i+1)*11.15/64
+line(550-40*(373.15-a),220-2100000*(1/a-u1),550-40*(373.15-b),220-2100000*(1/b-u1),blue,3)
+}
+for(let i=0;i<8;i++){
+const a=373.15+(T2-373.15)*i/8
+const b=373.15+(T2-373.15)*(i+1)/8
+const xa=550-40*(373.15-a)
+const xb=550-40*(373.15-b)
+const ya=220-2100000*(1/a-u1)
+const yb=220-2100000*(1/b-u1)
+line(xa,ya,xb,ya,gold,2)
+line(xb,ya,xb,yb,gold,3)
+}
+arrow(102,220,102,y2,red,2)
+dot(x2,y2,5,gold)
+dot(550,220,4,blue)
+meter("压力比对数",logratio,3,"1",blue)
+meter("倒数增量",du,7,"K⁻¹",gold)

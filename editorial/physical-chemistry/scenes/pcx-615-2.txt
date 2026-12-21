@@ -1,0 +1,36 @@
+每颗能量为什么随频率涨？
+缩短入射波长
+右侧矩形是乘法面积示意，宽代表固定的h，高代表ν，整片金色面积就是Eγ。波长从600纳米缩到450纳米，频率增至原来的四分之三的倒数，面积也增至约1.33倍，每颗能量从约0.332升到0.442阿焦。
+===画面===
+const lam=600-150*t;
+const nu=3.00e8/(lam*1e-9);
+const energy=6.63e-34*nu;
+const height=120*nu/5e14;
+const gap=lam*0.14;
+line(45,145,245,145,faint,1);
+for(let i=0;i<40;i++){
+const x=45+200*i/40;
+const xx=45+200*(i+1)/40;
+const y=145-26*cos(2*pi*(x-45)/gap);
+const yy=145-26*cos(2*pi*(xx-45)/gap);
+line(x,y,xx,yy,blue,3);
+}
+line(62,207,62+gap,207,blue,2);
+line(62,201,62,213,blue,2);
+line(62+gap,201,62+gap,213,blue,2);
+mark(62+gap/2,240,"λ",blue);
+arrow(262,145,315,145,muted,2);
+box(365,235-height,165,height,gold,0.42);
+frame(365,235-height,165,height,gold,2);
+dash(355,115,540,115,muted,1);
+line(365,255,530,255,ink,2);
+line(365,249,365,261,ink,2);
+line(530,249,530,261,ink,2);
+mark(447,278,"h",ink);
+line(552,235-height,552,235,blue,2);
+line(546,235-height,558,235-height,blue,2);
+line(546,235,558,235,blue,2);
+mark(582,235-height/2,"ν",blue);
+mark(447,235-height/2,"Eγ",ink);
+meter("波长",lam,0,"nm",blue)
+meter("单颗能量",energy/1e-18,3,"aJ",gold)

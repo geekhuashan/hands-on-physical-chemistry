@@ -1,0 +1,32 @@
+同升十个百分点，哪段跨得远？
+移动湿度区间
+在恒温298开尔文的算例里，蓝线是μ相对μ°的高度。金线在横轴上总跨十个百分点，红箭头标出RT乘ln后得到的高度差。从40%起步约升553焦耳每摩尔，从70%起步约升331，因为同样加十个百分点，起点越低，湿度的倍数越大。
+===画面===
+const x = 0.4 + 0.3*t
+const end = x + 0.1
+const left = 92 + 485*(x-0.4)/0.6
+const right = 92 + 485*(end-0.4)/0.6
+const low = 60 - 165*log(x)
+const high = 60 - 165*log(end)
+dash(92,60,577,60,muted,1.5)
+arrow(92,242,600,242,muted,2)
+arrow(92,242,92,33,muted,2)
+for(let i=0;i<48;i++){
+const a = 0.4 + 0.6*i/48
+const b = 0.4 + 0.6*(i+1)/48
+line(92+485*i/48,60-165*log(a),92+485*(i+1)/48,60-165*log(b),blue,3)
+}
+dash(left,low,left,241,muted,1.5)
+dash(right,high,right,241,muted,1.5)
+dash(left,low,right+28,low,muted,1.5)
+dash(right,high,right+28,high,muted,1.5)
+line(left,242,right,242,gold,5)
+arrow(right+28,low,right+28,high,red,3)
+dot(left,low,5,gold)
+dot(right,high,5,gold)
+mark(64,39,"μ",ink)
+mark(57,65,"μ°",muted)
+mark(607,265,"x",ink)
+mark(right+60,(low+high)/2,"Δμ",red)
+meter("起点湿度",100*x,1,"%",gold)
+meter("势差",8.314*298*log(end/x),0,"J/mol",red)

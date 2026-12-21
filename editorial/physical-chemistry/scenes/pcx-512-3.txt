@@ -1,0 +1,35 @@
+减掉的那一份到底在哪？
+逐步扣除热量
+整片代表每摩尔氢的放热基准。滑条只演示扣减过程，红片逐渐划出必须排出的热，蓝片表示账面余量。扣完时，红片约占整片的百分之十七，蓝片表示最大电功，约占百分之八十三。
+===画面===
+const h=285.83;
+const q=298.15*163.3/1000;
+const d=q*t;
+const f=d/h;
+const x=85;
+const y=76;
+const w=470;
+const ht=142;
+const rw=w*f;
+const cut=x+w-rw;
+const redCenter=x+w-rw/2;
+box(x,y,w-rw,ht,blue,0.65)
+if(t>0){
+box(cut,y,rw,ht,red,0.6)
+line(cut,y,cut,y+ht,ink,2)
+}
+frame(x,y,w,ht,gold,3)
+line(x,y+ht,x+12,y+ht+15,muted,2)
+line(x+12,y+ht+15,x+w+12,y+ht+15,muted,2)
+line(x+w,y+ht,x+w+12,y+ht+15,muted,2)
+line(x+w+12,y+ht+15,x+w+12,y+15,muted,2)
+line(x+w,y,x+w+12,y+15,muted,2)
+mark(320,45,"1",gold)
+mark(270,153,"η",ink)
+mark(redCenter,45,"−TΔS",red)
+line(redCenter,61,redCenter,74,red,2,t)
+dash(x,259,x+w,259,muted,1)
+line(x,250,x,267,muted,2)
+line(x+w,250,x+w,267,muted,2)
+meter("已扣热量",d,2,"kJ/mol",red)
+meter("账面余量",h-d,2,"kJ/mol",blue)

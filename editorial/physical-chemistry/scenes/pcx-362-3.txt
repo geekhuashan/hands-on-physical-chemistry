@@ -1,0 +1,31 @@
+盐损占总电量几成？
+提高阳离子份额
+示意图中，红箭头向左表示 Δn 为负。翻转方向，再乘 F，金色段就和整段 q 一样用库仑来量。总电量固定为 96.485 库仑，阳离子份额从四成升到七成，金段占比就从 0.60 降到 0.30。
+===画面===
+const q=96.485
+const F=96485
+const share=lerp(0.40,0.70,t)
+const delta=(share-1)*q/F
+const loss=-F*delta
+const fraction=loss/q
+const cut=90+460*fraction
+box(90,116,460,68,aqua,0.17,3)
+box(90,116,cut-90,68,gold,0.63)
+for(let i=0;i<9;i++){
+const x=90+46*(i+1)
+line(x,117,x,183,ink,1,0.22)
+}
+frame(90,116,460,68,muted,2,0.8,3)
+line(cut,112,cut,188,gold,3)
+dash(90,77,90,115,muted,1)
+dash(cut,77,cut,115,muted,1)
+arrow(cut,72,90,72,red,3)
+mark((90+cut)/2,46,"Δn",red)
+arrow(90,150,cut-5,150,ink,2)
+dash(90,186,90,222,muted,1)
+dash(550,186,550,222,muted,1)
+arrow(90,225,550,225,blue,3)
+mark(320,254,"q",blue)
+mark((90+cut)/2,202,"t₋",ink)
+meter("盐损折电量",loss,2,"C",gold)
+meter("阴离子份额",fraction,2,"1",violet)

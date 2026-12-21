@@ -1,0 +1,79 @@
+撤掉紫光后蓝光还能撑多久？
+寿命5ns
+寿命2.5ns
+撤去紫光|看左杯紫光撤去后蓝色逐渐变淡，右侧亮点同步下滑，追踪同一批激发分子退场。|\frac{N^*}{N_0^*}=e^{-t/\tau}
+两路退场|杯中亮粒经青色发光或红色散热两路退场，两路速率相加，决定右侧曲线下降多快。|\tau=\frac{1}{k_f+k_{nr}}
+累计光子|沿右侧曲线累积青色面积，读出每百次初始激发已发出的光子数，最终趋近量子产率的百倍。|\Phi_f=k_f\tau
+假设稀溶液两通道速率恒定且忽略再吸收，拖动可查看撤光后五十纳秒内的余光，主例五纳秒时剩约百分之三十七。
+观察窗内的杯
+光子速率与面积
+推移撤光时间
+===画面===
+const u=ease(t,0.04,0.92), ns=50*u, tau=k===0?5:2.5, survival=exp(-ns/tau), yieldf=0.05*tau, photons=100*yieldf*(1-survival);
+const gx=365, gy=258, gw=240, gh=174, px=gx+gw*u, py=gy-gh*survival;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+frame(29,28,256,244,muted,2,1,14);
+frame(39,38,236,224,faint,1,1,10);
+box(60,51,63,22,muted,1,5);
+box(69,57,45,9,violet,t<0.04?1:0,3);
+line(123,62,148,62,muted,3);
+line(148,62,148,43,muted,3);
+dot(148,43,4,ink);
+dash(148,43,161,34,ink,2);
+for(let i=0;i<5;i++){
+const lx=73+i*9;
+line(lx,78,lx+26,131,violet,3,t<0.04?0.4:0);
+}
+oval(160,234,83,17,faint,0.5);
+box(88,126,144,102,blue,0.32*survival,8);
+oval(160,126,72,12,blue,0.40*survival);
+oval(160,228,72,12,blue,0.30*survival);
+line(83,108,88,228,ink,2,0.8);
+line(237,108,232,228,ink,2,0.8);
+arc(160,228,72,0,pi,ink,2,0.75);
+oval(160,108,77,13,faint,0.8);
+line(96,139,99,211,ink,2,0.23);
+for(let i=0;i<4;i++){
+const yy=146+i*19;
+line(219,yy,229,yy,muted,1);
+}
+for(let i=0;i<20;i++){
+const cx=107+(i%5)*26, cy=149+floor(i/5)*22, drift=2*sin(2*pi*u+i);
+dot(cx,cy+drift,4,muted,0.45);
+dot(cx,cy+drift,8,blue,0.14*survival);
+dot(cx,cy+drift,4,aqua,survival);
+}
+ring(208,132,4,ink,1,0.5);
+arrow(171,171,203,151,aqua,3,survival*0.75);
+arrow(171,180,204,203,red,k===0?3:5,survival*0.8);
+for(let i=0;i<3;i++){
+const ex=210+i*7, ey=147-i*5;
+line(ex,ey,ex+4,ey-7,aqua,2,survival);
+}
+line(366,84,605,84,faint,1);
+line(366,171,605,171,faint,1);
+line(389,79,389,258,faint,1);
+line(413,79,413,258,faint,1);
+arrow(gx,gy,610,gy,muted,2);
+arrow(gx,gy,gx,65,muted,2);
+mark(602,277,"t",ink);
+mark(365,45,"J（个/百次/ns，起点5）",ink);
+for(let i=0;i<80;i++){
+const a=i/80, b=(i+1)/80, xa=gx+gw*a, xb=gx+gw*b, ya=gy-gh*exp(-50*a/tau), yb=gy-gh*exp(-50*b/tau);
+const end=min(b,u), mid=(a+end)/2, fillh=gh*exp(-50*mid/tau);
+if(a<u){
+box(xa,gy-fillh,max(0.2,gw*(end-a)),fillh,aqua,0.24);
+}
+line(xa,ya,xb,yb,blue,2.5);
+}
+const slice=max(0,min(0.8,ns)), sx=gx+gw*(ns-slice)/50, sh=gh*exp(-(ns-slice/2)/tau);
+if(ns>0){
+box(sx,gy-sh,max(0.2,gw*slice/50),sh,gold,0.6);
+}
+dash(px,py,px,gy,gold,1,0.8);
+dash(gx,py,px,py,gold,1,0.5);
+ring(gx,gy-gh,4,ink,1.5);
+dot(px,py,5,gold);
+meter("撤光后",ns,1,"ns",blue);
+meter("累计光子",photons,2,"个/百次",aqua);

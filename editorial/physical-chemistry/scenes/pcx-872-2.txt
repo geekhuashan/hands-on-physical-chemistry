@@ -1,0 +1,33 @@
+这两项怎么刚好抵消？
+拉开能差
+假设耦合固定为1电子伏特。蓝箭头是εₐ减E后乘cₐ，紫箭头是耦合乘带负号的cᵦ。能差从0拉到4时，两箭头一起缩到原来约三分之一，仍然等长反向，在中线处正好抵消。
+===画面===
+const d = 4*t
+const s = sqrt(d*d+4)
+const ca = sqrt((1+d/s)/2)
+const cb = -sqrt((1-d/s)/2)
+const gap = 2/(s+d)
+const own = gap*ca
+const other = cb
+const left = 320 - 240*own
+const right = 320 - 240*other
+dash(320,112,320,228,muted,1.5)
+for(let i=0;i<40;i++){
+const x = i/40
+const next = (i+1)/40
+line(100+160*x,93-42*ca*sin(2*pi*x),100+160*next,93-42*ca*sin(2*pi*next),blue,2)
+line(380+160*x,93-42*cb*sin(2*pi*x),380+160*next,93-42*cb*sin(2*pi*next),violet,2)
+}
+dash(100,93,260,93,faint,1)
+dash(380,93,540,93,faint,1)
+mark(79,93,"a",blue)
+mark(561,93,"b",violet)
+line(180,127,left,174,blue,1.5,0.45)
+line(460,127,right,174,violet,1.5,0.45)
+arrow(left,186,317,186,blue,4)
+arrow(right,186,323,186,violet,4)
+mark((left+320)/2,219,"+",blue)
+mark((right+320)/2,219,"−",violet)
+mark(320,251,"0",ink)
+meter("自身项",own,3,"eV",blue)
+meter("耦合项",other,3,"eV",violet)

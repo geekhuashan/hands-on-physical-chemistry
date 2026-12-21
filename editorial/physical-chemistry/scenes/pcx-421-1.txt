@@ -1,0 +1,30 @@
+活度低于一，化学势往哪边走？
+调节活度
+恒温下，灰虚线是标准化学势，金色托板是当前化学势。把活度从零点一调到一，蓝箭头所示的负修正逐渐趋零，托板从标准线下方升到与它齐平。
+===画面===
+const a = exp(log(10)*(t-1))
+const correction = 8.314*298.15*log(a)/1000
+const y = 150-15*correction
+line(112,50,112,250,muted,2)
+line(532,50,532,250,muted,2)
+line(92,250,144,250,ink,3)
+line(506,250,552,250,ink,3)
+dash(122,150,521,150,muted,2)
+for(let i=0;i<9;i++){
+const tickY = 54+24*i
+line(106,tickY,118,tickY,faint,2)
+line(526,tickY,538,tickY,faint,2)
+}
+mark(71,150,"μᵢ°",muted)
+if(abs(y-150)>8){
+arrow(218,150,218,y,blue,3)
+}
+dot(218,150,3,blue)
+line(122,y,521,y,gold,5)
+box(310,y-14,96,14,gold,0.25,3)
+frame(310,y-14,96,14,gold,2,3)
+dot(112,y,5,gold)
+dot(532,y,5,gold)
+mark(567,y,"μᵢ",ink)
+meter("离子活度",a,2,"",blue)
+meter("化学势修正",correction,2,"kJ/mol",blue)

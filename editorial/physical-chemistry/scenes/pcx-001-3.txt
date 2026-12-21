@@ -1,0 +1,33 @@
+三分之一从哪里来？
+增大速度尺度
+蓝、青、紫方块的面积分别代表三个方向上速度分量的平方平均值。平衡时各方向无偏好，三块始终等大。增大速度尺度时，每块面积和总面积一起增大，任一方向仍占总面积的三分之一。
+===画面===
+const u=200+100*t
+const s=u/2
+const x=320-1.5*s
+const y=155-s/2
+const a=u*u
+box(x,y,s,s,blue,0.16)
+box(x+s,y,s,s,aqua,0.16)
+box(x+2*s,y,s,s,violet,0.16)
+for(let i=1;i<5;i++){
+const d=i*s/5
+line(x+d,y,x+d,y+s,blue,1,0.35)
+line(x,y+d,x+s,y+d,blue,1,0.35)
+line(x+s+d,y,x+s+d,y+s,aqua,1,0.35)
+line(x+s,y+d,x+2*s,y+d,aqua,1,0.35)
+line(x+2*s+d,y,x+2*s+d,y+s,violet,1,0.35)
+line(x+2*s,y+d,x+3*s,y+d,violet,1,0.35)
+}
+frame(x,y,3*s,s,ink,2)
+line(x+s,y,x+s,y+s,ink,2)
+line(x+2*s,y,x+2*s,y+s,ink,2)
+mark(x+s/2,y-22,"⟨vₓ²⟩",blue)
+mark(x+1.5*s,y-22,"⟨vᵧ²⟩",aqua)
+mark(x+2.5*s,y-22,"⟨v𝓏²⟩",violet)
+line(x,y+s+18,x+3*s,y+s+18,gold,2)
+line(x,y+s+10,x,y+s+18,gold,2)
+line(x+3*s,y+s+10,x+3*s,y+s+18,gold,2)
+mark(320,y+s+40,"⟨v²⟩",gold)
+meter("方向均方速",a,0,"m²/s²",blue)
+meter("总均方速",3*a,0,"m²/s²",gold)

@@ -1,0 +1,34 @@
+两边的氧气怎么约掉？
+合并两条反应
+上排分解旧膜，生成金属M和一摩尔氧气。下排氧化金属N，恰好消耗一摩尔氧气。拖动时，两对青圆移到中央重合，表示相加时约去同量的氧气，净结果是氧从MO转给N。
+===画面===
+const p=ease(t,0,1)
+const upper=82+68*p
+const lower=218-68*p
+const fade=1-0.64*ease(t,0.8,1)
+box(62,55,100,54,blue,0.19,8)
+box(478,55,100,54,blue,0.09,8)
+box(62,191,100,54,violet,0.09,8)
+box(478,191,100,54,violet,0.19,8)
+line(64,150,576,150,faint,1)
+mark(112,82,"2MO",blue)
+mark(528,82,"2M",blue)
+mark(112,218,"2N",violet)
+mark(528,218,"2NO",violet)
+arrow(177,82,282,82,muted,2)
+line(404,82,420,82,muted,2)
+line(412,74,412,90,muted,2)
+line(222,218,238,218,muted,2)
+line(230,210,230,226,muted,2)
+arrow(358,218,462,218,muted,2)
+dash(320,108,320,192,muted,1,0.55)
+ring(320,upper,25,aqua,2,fade)
+ring(320,lower,25,aqua,2,fade)
+for(let i=0;i<2;i++){
+const x=311+18*i
+dot(x,upper,6,aqua,fade)
+dot(x,lower,6,aqua,fade)
+}
+mark(380,150,"O₂",aqua)
+meter("放出氧气",1,0,"mol",blue)
+meter("抵消氧气",p,2,"mol",aqua)

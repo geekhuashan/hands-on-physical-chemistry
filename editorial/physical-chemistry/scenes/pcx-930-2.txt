@@ -1,0 +1,36 @@
+下坡时为什么全放行？
+抬高右侧能级
+蓝台和紫台分别表示X和Y的能量，竖标从蓝台基准量到紫台。右台低约一个kT时，指数值约2.72，接受率取它和1中的较小值。等高时也全放行，右台高约一个kT时只放行约37%。
+===画面===
+const delta = 4.14 * (2*t-1)
+const scaled = delta * 1e-21 / (1.38e-23 * 300)
+const ratio = exp(-scaled)
+const acceptance = min(1,ratio)
+const yx = 151
+const yy = yx - 66 * scaled
+const direction = scaled < 0 ? red : gold
+dash(221,yx,462,yx,muted,1,0.65)
+line(205,yx-12,438,yy-12,muted,2,0.6)
+box(70,yx,155,13,blue,0.2,4)
+line(70,yx,225,yx,blue,3)
+box(415,yy,155,13,violet,0.2,4)
+line(415,yy,570,yy,violet,3)
+mark(107,yx+37,"Eₓ",blue)
+mark(534,yy+37,"Eᵧ",violet)
+oval(167,yx-12,15,11,gold)
+oval(162,yx-16,5,3,gold,0.5)
+ring(468,yy-12,11,gold,2)
+arrow(241,lerp(yx,yy,36/233)-12,395,lerp(yx,yy,190/233)-12,gold,3)
+line(383,yy,415,yy,violet,1)
+if(abs(yy-yx)>8){
+arrow(383,yx,383,yy,direction,2)
+} else {
+if(yy!=yx){
+line(383,yx,383,yy,direction,2)
+} else {
+dot(383,yy,3,direction)
+}
+}
+mark(350,(yx+yy)/2+27,"ΔE",ink)
+meter("能差",delta,2,"×10⁻²¹ J",gold)
+meter("接受率",acceptance*100,0,"%",blue)

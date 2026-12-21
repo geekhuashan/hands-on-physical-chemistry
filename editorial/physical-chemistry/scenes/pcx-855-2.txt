@@ -1,0 +1,27 @@
+转个方向，零点会挪吗？
+绕核转尺
+金色尺尖绕着黑色的核转，始终压在蓝色圆周上。尺上两段各长一个 a₀，两格加起来就是 2a₀，约0.1058纳米。尺尖朝遍空间各方向会扫出球面，过核的切片只留下这条圆周。
+===画面===
+const a=-pi/3+2*pi*t
+const c=cos(a)
+const s=sin(a)
+const x=320+104*c
+const y=149+104*s
+const mx=320+52*c
+const my=149+52*s
+ring(320,149,104,blue,3)
+oval(320,149,101,101,blue,0.045)
+line(216,149,424,149,faint,1)
+line(320,45,320,253,faint,1)
+line(320,149,x,y,gold,14,0.22)
+line(320,149,x,y,gold,3)
+line(mx+8*s,my-8*c,mx-8*s,my+8*c,ink,2)
+line(x+8*s,y-8*c,x-8*s,y+8*c,gold,2)
+dot(320,149,6,ink)
+dot(x,y,6,gold)
+mark(320+26*c-24*s,149+26*s+24*c,"a₀",ink)
+mark(320+78*c-24*s,149+78*s+24*c,"a₀",ink)
+mark(533,149,"r",ink)
+line(429,149,505,149,muted,1)
+meter("尺尖方位",360*t-60,0,"°",gold)
+meter("节点半径",2*0.0529,4,"nm",blue)

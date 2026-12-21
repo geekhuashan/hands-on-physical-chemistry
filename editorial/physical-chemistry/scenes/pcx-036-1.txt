@@ -1,0 +1,36 @@
+为什么到了σ，势能刚好为零？
+拉开粒子
+示意中，青绿方块的边长q代表(σ/r)⁶，铺满的面积就是十二次项q²。拖到两粒中心距r等于σ时，青绿方块恰好填满灰框，q和q²都等于1，相减后U便过零。
+===画面===
+const r=lerp(0.29,0.48,t)
+const q=pow(0.30/r,6)
+const u=4*(q*q-q)
+const x=90+620*r
+const s=110*q
+const g=0.5*s
+oval(84,145,36,30,blue,0.12)
+oval(x,145,36,30,gold,0.18)
+dash(48,145,x+36,145,muted,1)
+ring(84,145,25,blue,2)
+ring(x,145,25,gold,2)
+dot(84,145,6,blue)
+dot(x,145,6,gold)
+dash(84,176,84,222,muted,1)
+dash(x,176,x,222,muted,1)
+line(84,222,x,222,muted,2)
+line(84,216,84,228,muted,2)
+line(x,216,x,228,muted,2)
+mark((84+x)/2,248,"r",ink)
+box(451,210-s,s,s,aqua,0.25)
+frame(451,210-s,s,s,aqua,2)
+line(451+g,210-s,451+g,210,aqua,1)
+line(451,210-g,451+s,210-g,aqua,1)
+dash(451,100,561,100,muted,1)
+dash(561,100,561,210,muted,1)
+dash(561,210,451,210,muted,1)
+dash(451,210,451,100,muted,1)
+line(451,229,451+s,229,aqua,2)
+mark(max(462,451+g),251,"q",ink)
+mark(422,210-g,"q²",ink)
+meter("中心距",r,3,"nm",blue)
+meter("势能",u,2,"×10⁻²¹ J",aqua)

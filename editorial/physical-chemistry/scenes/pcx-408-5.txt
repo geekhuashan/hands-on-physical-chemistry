@@ -1,0 +1,40 @@
+两次涨十倍，表针各走多远？
+拉高右杯活度
+左杯活度固定在0.0010，金点随右杯活度移动。青色台阶跨到0.010，紫色台阶跨到0.10。第二阶横跨的距离是第一阶的十倍，两阶的活度比却相同，电势各升约29.6毫伏。
+===画面===
+const a1=0.001
+const a2=a1*exp(t*log(100))
+const c=1000*8.314*298.15/(2*96485)
+const v=c*log(a2/a1)
+const x0=92
+const y0=238
+const x10=x0+465*0.009/0.099
+const y10=y0-2.65*c*log(10)
+const y100=y0-2.65*c*log(100)
+const x=x0+465*(a2-a1)/0.099
+const y=y0-2.65*v
+const labelX=max(148,x)
+arrow(73,y0,588,y0,muted,2)
+arrow(73,y0,73,42,muted,2)
+dash(73,y10,557,y10,muted,1,0.65)
+dash(73,y100,557,y100,muted,1,0.65)
+line(x0,y0+2,x10,y0+2,aqua,3)
+arrow(x10,y0,x10,y10,aqua,3)
+line(x10,y10,557,y10,violet,3,0.70)
+arrow(557,y10,557,y100,violet,3)
+for(let i=0;i<60;i++){
+const b=a1*exp(log(100)*i/60)
+const d=a1*exp(log(100)*(i+1)/60)
+line(x0+465*(b-a1)/0.099,y0-2.65*c*log(b/a1),x0+465*(d-a1)/0.099,y0-2.65*c*log(d/a1),blue,3)
+}
+if(y+8<y0){
+dash(x,y+8,x,y0,gold,1,0.85)
+}
+line(x,y0+9,labelX,254,gold,1,0.85)
+dot(x,y,7,gold)
+mark(36,86,"Δφ",muted)
+mark(599,261,"a",muted)
+mark(x0,270,"a₁",blue)
+mark(labelX,270,"a₂",gold)
+meter("右杯活度",a2,a2<0.01?4:3,"",gold)
+meter("两杯电势差",v,1,"mV",blue)

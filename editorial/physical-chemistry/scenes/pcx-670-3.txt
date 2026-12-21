@@ -1,0 +1,31 @@
+除以分子数，分的是哪块？
+放松分子排列
+青色形状是分子的俯视示意，金框把周围空隙也分给它，这一格就是a。假设0.10微克油酸仍全在均匀单层里，只让排列变松，N不变。总面积从4.52增到9.05平方厘米，每格占地也从约0.21增到0.42平方纳米。
+===画面===
+const N=1e-7/282*6.022e23;
+const A=pi*1.20*1.20*(1+t);
+const a=A/N*1e14;
+const d=58*sqrt(1+t);
+const left=320-2.5*d;
+const top=158-d;
+frame(left,top,5*d,2*d,muted,2);
+for(let i=0;i<4;i++){
+const x=left+(i+1)*d;
+line(x,top,x,top+2*d,muted,1.5);
+}
+line(left,158,left+5*d,158,muted,1.5);
+for(let i=0;i<10;i++){
+const col=i-floor(i/5)*5;
+const row=floor(i/5);
+const x=left+(col+0.5)*d;
+const y=top+(row+0.5)*d;
+oval(x,y,13,19,aqua,0.85);
+oval(x-3,y-5,5,9,blue,0.45);
+}
+frame(left+2*d,top,d,d,gold,4);
+line(320,top-7,320,top-25,gold,2);
+mark(320,top-44,"a",ink);
+arrow(left+5*d+12,158,left+5*d+31,158,gold,3);
+arrow(left-12,158,left-31,158,gold,3);
+meter("总面积",A,2,"平方厘米",blue);
+meter("每分子占地",a,2,"平方纳米",gold);

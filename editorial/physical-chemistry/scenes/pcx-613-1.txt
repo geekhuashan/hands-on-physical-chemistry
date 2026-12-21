@@ -1,0 +1,32 @@
+浓度减半，吸光差怎么变？
+推进闪光后时间
+图中蓝点示意左池剩下的自由基X，底下蓝色括线标出光程l。闪光后十毫秒，cₓ从10降到5微摩尔每升。光程和波长都固定，εl是同一个乘数，所以ΔA也减半，从0.100降到0.050，右侧透出的探测光随之变亮。
+===画面===
+const c = 10/(1+t)
+const absorbance = 0.01*c
+const transmission = exp(-log(10)*absorbance)
+box(180,84,280,132,aqua,0.12,9)
+box(180,108,280,105,blue,0.12,6)
+line(182,108,458,108,aqua,2)
+box(76,141,104,22,gold,0.42,4)
+box(180,141,280,22,gold,0.19+0.15*transmission,0)
+box(460,141,100,22,gold,0.42*transmission,4)
+arrow(76,152,180,152,gold,3)
+arrow(460,152,560,152,gold,3,transmission)
+frame(180,84,280,132,ink,2,9)
+for(let i=0;i<20;i++){
+const col = i%5
+const row = floor(i/5)
+const rank = (i*7)%20
+const x = 211+col*53+8*sin(i*2.3)
+const y = 120+row*25+4*cos(i*1.7)
+dot(x,y,4,blue,clip(2*c-rank))
+}
+line(180,229,180,252,blue,2)
+line(460,229,460,252,blue,2)
+line(180,241,306,241,blue,2)
+line(334,241,460,241,blue,2)
+mark(320,242,"l",ink)
+mark(320,59,"cₓ",blue)
+meter("浓度",c,1,"μmol/L",blue)
+meter("差吸光度",absorbance,3,"1",gold)

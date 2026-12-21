@@ -1,0 +1,80 @@
+只换核的质量，振动会慢多少？
+氢核 1 u
+氘核 2 u
+逐点定核|演示先拉开两颗核珠，每处间距都可先把核固定，再求这一处的电子基态能量。|\hat H_e(R)\psi_e=E_e(R)\psi_e
+合成势能|把同一间距的核间排斥能加回去，金点便落在势能曲线上，谷底附近可画成抛物线。|U=E_e+V_{NN}\approx U_0+\kappa x^2/2
+松手计频|松手后看核珠何时回到外侧刻线，两核各走一半位移，代入半个核质量就能算出频率。|f=\frac{1}{2\pi}\sqrt{\frac{\kappa}{m/2}}
+示意把核间距拉长8皮米，假设谷底曲率为500牛顿每米，氢分子每秒约振动124万亿次，氘分子约87.3万亿次。
+双核弹簧
+谷底势能
+拉开再松手
+===画面===
+const massRatio = k == 0 ? 1 : 2, kc = 500, mu = massRatio * 8.30e-28;
+const f = sqrt(kc / mu) / (2 * pi), fH = sqrt(kc / 8.30e-28) / (2 * pi);
+const release = 0.48, run = clip((t - release) / (0.95 - release)), phase = 4 * pi * run * f / fH;
+const q = t < release ? ease(t, 0, release) : cos(phase), x = 8 * q;
+const energy = 0.5 * kc * pow(x * 1e-12, 2) / 1.602e-22;
+const nx = 157, ny = 145, sep = 134 + 64 * q, left = nx - sep / 2, right = nx + sep / 2;
+const bead = k == 0 ? blue : violet, gx = 485, gy = 230, sx = 94, sy = 141;
+const px = gx + sx * q, py = gy - sy * q * q;
+box(20, 19, 274, 262, blue, 0.055, 18);
+box(348, 19, 272, 262, blue, 0.055, 18);
+box(30, 116, 254, 58, faint, 0.32, 28);
+frame(30, 116, 254, 58, muted, 1, 0.52, 28);
+line(39, ny, 275, ny, muted, 1, 0.45);
+line(48, 215, 266, 215, muted, 1.5);
+for(let i=0;i<19;i++){
+const tx = 49 + 12 * i, tick = i % 3 == 0 ? 9 : 5;
+line(tx, 215 - tick, tx, 215 + tick, muted, 1, 0.68);
+}
+dash(90, 119, 90, 205, ink, 1, 0.28);
+dash(224, 119, 224, 205, ink, 1, 0.28);
+dash(58, 121, 58, 210, gold, 1, 0.48);
+dash(256, 121, 256, 210, gold, 1, 0.48);
+ring(90, ny, 17, ink, 1, 0.36);
+ring(224, ny, 17, ink, 1, 0.36);
+for(let i=0;i<6;i++){
+const ew = sep / 2 + 21 - i * 3, eh = 36 - i * 4;
+oval(nx, ny, ew, eh, aqua, 0.04);
+}
+const start = left + 12, end = right - 12;
+for(let i=0;i<32;i++){
+const a = i / 32, b = (i + 1) / 32;
+line(lerp(start, end, a), ny + 9 * sin(16 * pi * a), lerp(start, end, b), ny + 9 * sin(16 * pi * b), aqua, 2.2);
+}
+dot(left, ny, 16, bead);
+dot(right, ny, 16, bead);
+ring(left, ny, 16, ink, 1.4, 0.8);
+ring(right, ny, 16, ink, 1.4, 0.8);
+dot(left - 4, ny - 5, 4, ink, 0.55);
+dot(right - 4, ny - 5, 4, ink, 0.55);
+line(left, 184, right, 184, gold, 1.5, 0.85);
+line(left, 179, left, 189, gold, 1.5);
+line(right, 179, right, 189, gold, 1.5);
+if(t >= release && abs(q) > 0.08){
+arrow(left, 92, left + 28 * q, 92, aqua, 2);
+arrow(right, 92, right - 28 * q, 92, aqua, 2);
+}
+for(let i=0;i<5;i++){
+const dy = gy - i * sy / 4, dx = gx - sx + i * sx / 2;
+line(376, dy, 594, dy, faint, 1, 0.61);
+line(dx, 63, dx, gy, faint, 1, 0.61);
+}
+arrow(376, gy, 603, gy, muted, 1.7);
+arrow(376, gy, 376, 47, muted, 1.7);
+mark(603, 250, "x", ink);
+mark(398, 48, "U", ink);
+for(let i=0;i<54;i++){
+const a = -1.08 + 2.16 * i / 54, b = a + 2.16 / 54;
+const traced = t < release ? a >= 0 && b <= q : b <= 1 && a >= -min(1, 1 - cos(min(pi, phase)) - 1);
+line(gx + sx * a, gy - sy * a * a, gx + sx * b, gy - sy * b * b, traced ? aqua : blue, traced ? 3 : 2, traced ? 0.96 : 0.56);
+}
+dash(gx + sx, gy - sy, gx + sx, gy, gold, 1, 0.35);
+dash(376, py, px, py, gold, 1, 0.55);
+dash(px, py, px, gy, gold, 1.4, 0.8);
+ring(gx, gy, 5, ink, 1.5, 0.8);
+ring(gx + sx, gy - sy, 5, gold, 1.4, 0.65);
+dot(px, py, 9, gold, 0.19);
+dot(px, py, 5, gold);
+meter("间距偏移",x,2,"pm",blue);
+meter("势能增量",energy,2,"meV",gold);

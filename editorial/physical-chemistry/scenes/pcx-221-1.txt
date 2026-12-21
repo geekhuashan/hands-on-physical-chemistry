@@ -1,0 +1,30 @@
+混合后哪一项把自由能拉低？
+改变液体配比
+假设χ固定为2。上方蓝色面积占比就是x。把x从0.10拖到0.50，下面蓝箭头向下约0.69，金箭头向上补回0.50，紫点仍比灰色零线低约0.19。这两步相加就得到g/(RT)。
+===画面===
+const x=lerp(0.1,0.5,t)
+const q=1-x
+const s=x*log(x)+q*log(q)
+const h=2*x*q
+const g=s+h
+const edge=68+504*x
+const top=139
+const bottom=top-130*s
+const end=top-130*g
+box(68,62,504*x,35,blue,0.24)
+box(edge,62,504*q,35,aqua,0.26)
+frame(68,62,504,35,muted,2)
+line(edge,62,edge,97,muted,2)
+mark((68+edge)/2,43,"x",blue)
+mark((edge+572)/2,43,"1−x",ink)
+dash(68,top,572,top,muted,1)
+mark(52,top,"0",muted)
+dot(169,top,4,blue)
+arrow(169,top,169,bottom,blue,4)
+line(169,bottom,329,bottom,blue,2,0.5)
+arrow(329,bottom,329,end,gold,4)
+line(329,end,486,end,gold,2,0.6)
+dash(486,top,486,end,violet,2)
+dot(486,end,6,violet)
+meter("熵项",s,2,"无量纲",blue)
+meter("自由能比",g,2,"无量纲",violet)

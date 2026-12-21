@@ -1,0 +1,36 @@
+一对搭档要用掉几个头？
+让两头靠近
+蓝头是A⁻，紫头是B⁺，这里用四组粒子示意一对一结合，接触表示成为AB，不画化学键。拖到末端，四对都合上，游离负头从四个减到零。反向拖动就拆对，式中的双向箭头允许这两个方向。
+===画面===
+const n=floor(4*t);
+line(45,55,45,265,muted,2);
+line(45,265,595,265,muted,2);
+line(595,265,595,55,muted,2);
+arrow(292,141,348,141,aqua,3);
+arrow(348,161,292,161,red,3);
+for(let i=0;i<4;i++){
+const col=i-2*floor(i/2);
+const cx=180+280*col;
+const cy=105+110*floor(i/2);
+const s=clip(4*t-i);
+const d=lerp(78,22,s);
+const ax=cx-d/2;
+const bx=cx+d/2;
+line(ax-10,cy,ax-25,cy+8,blue,3);
+line(ax-25,cy+8,ax-38,cy+3,blue,3);
+line(bx+10,cy,bx+25,cy-8,violet,3);
+line(bx+25,cy-8,bx+38,cy-3,violet,3);
+dot(ax,cy,11,blue);
+dot(bx,cy,11,violet);
+if(i==0){
+mark(ax-18,cy-35,"A⁻",blue);
+mark(bx+18,cy-35,"B⁺",violet);
+}
+if(i==3){
+if(s>=1){
+mark(cx,cy+36,"AB",ink);
+}
+}
+}
+meter("配对数",n,0,"对",aqua);
+meter("游离负头",4-n,0,"个",blue);

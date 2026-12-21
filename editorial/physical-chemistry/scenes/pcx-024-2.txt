@@ -1,0 +1,33 @@
+哪股力决定珠子先往哪走？
+调节液体密度
+蓝箭是ρ₀Vg，红箭是mg。把红箭的尾接到蓝箭尖上，看它最后落在灰色虚线哪边。拖到液体密度1050千克每立方米时，红箭尖恰好回到虚线。V和g都固定，密度差一变号，合力F_z就换向。
+===画面===
+const rho = lerp(1000,1100,t);
+const rhoP = 1050;
+const vg = 9.81*0.000000001;
+const fb = rho*vg*1000000;
+const weight = rhoP*vg*1000000;
+const net = (rho-rhoP)*vg*1000000;
+const base = 225;
+const tip = base-14*fb;
+const end = tip+14*weight;
+box(111,46,418,211,aqua,0.11,18);
+line(111,49,529,49,aqua,2);
+line(111,50,111,234,muted,2);
+arc(133,234,22,pi/2,pi,muted,2);
+line(133,256,507,256,muted,2);
+arc(507,234,22,0,pi/2,muted,2);
+line(529,50,529,234,muted,2);
+dash(180,base,482,base,muted,1);
+dot(205,base,21,gold,0.88);
+ring(205,base,21,ink,1);
+arc(202,base-4,13,pi,1.6*pi,ink,1,0.35);
+arrow(325,base,325,tip,blue,4);
+line(325,tip,395,tip,muted,1);
+arrow(395,tip,395,end,red,4);
+dot(395,end,4,red);
+line(400,end,456,end,red,1);
+mark(284,(base+tip)/2,"F_b",blue);
+mark(436,(tip+end)/2,"mg",red);
+meter("液体密度",rho,0,"kg/m³",blue);
+meter("竖直合力",net,2,"µN",gold);

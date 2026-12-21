@@ -1,0 +1,34 @@
+省下的够付两面吗？
+调高油水张力
+灰框宽度代表省下的水气张力，蓝块和紫块的宽度分别代表油气和油水张力。紫块随油水张力从25增至42而加宽。下方青线表示正结余，红线表示超支，S从13降至−4。
+===画面===
+const waterAir=70
+const oilAir=32
+const oilWater=25+17*t
+const balance=waterAir-oilAir-oilWater
+const left=61
+const scale=7
+const split=left+scale*oilAir
+const limit=left+scale*waterAir
+const end=left+scale*(oilAir+oilWater)
+box(left,113,limit-left,72,faint,0.30,4)
+box(left,113,split-left,72,blue,0.33)
+box(split,113,end-split,72,violet,0.34)
+if(balance>0){
+box(end,113,limit-end,72,aqua,0.51)
+}
+frame(left,113,limit-left,72,muted,2,3)
+line(split,113,split,185,blue,2,0.65)
+line(end,112,end,186,balance>=0?aqua:red,2)
+line(left,83,limit,83,muted,2)
+line(left,77,left,90,muted,2)
+line(limit,77,limit,90,muted,2)
+dash(limit,188,limit,229,muted,1)
+dash(end,188,end,229,balance>=0?aqua:red,1)
+line(min(end,limit),225,max(end,limit),225,balance>=0?aqua:red,3)
+mark((left+limit)/2,56,"γwa",ink)
+mark((left+split)/2,210,"γoa",blue)
+mark((split+end)/2,210,"γow",violet)
+mark((end+limit)/2,253,"S",balance>=0?aqua:red)
+meter("油水张力",oilWater,1,"mN/m",violet)
+meter("铺展系数",balance,1,"mN/m",balance>=0?aqua:red)

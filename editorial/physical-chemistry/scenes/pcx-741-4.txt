@@ -1,0 +1,38 @@
+盐多四倍，距离缩到几成？
+增加盐浓度
+方格面积示意I。氯化钠的两种离子价数平方都为1，两份等浓度相加再除以2。I从每升1毫摩尔升到4毫摩尔，方格边长√I只翻倍，取倒数后，金色λᴅ由9.6纳米缩到4.8纳米。
+===画面===
+const strength = 1 + 3 * t
+const root = sqrt(strength)
+const side = 70 * root
+const length = 9.6 / root
+const wall = 112
+const top = 54
+const end = wall + 46 * length
+box(74,45,38,215,blue,0.19,4)
+line(wall,45,wall,260,blue,4)
+for(let i=0;i<7;i++){
+line(82,62+29*i,97,62+29*i,blue,2)
+}
+box(wall,top,side,side,aqua,0.18)
+frame(wall,top,side,side,aqua,2)
+line(wall+70,top,wall+70,top+side,aqua,1,0.75)
+line(wall,top+70,wall+side,top+70,aqua,1,0.75)
+for(let i=0;i<4;i++){
+const col = i - 2 * floor(i / 2)
+const row = floor(i / 2)
+const w = min(70,side-70*col)
+const h = min(70,side-70*row)
+const cx = wall+70*col+w/2
+const cy = top+70*row+h/2
+const r = min(6,min(w,h)/6)
+dot(cx-w/6,cy,r,aqua)
+dot(cx+w/6,cy,r,violet)
+}
+mark(wall+side+27,top+side/2,"I",ink)
+dash(wall,230,574,230,faint,2)
+arrow(wall,230,end,230,gold,4)
+line(end,218,end,242,gold,2)
+mark((wall+end)/2,259,"λᴅ",ink)
+meter("离子强度",strength,1,"mmol/L",aqua)
+meter("屏蔽长度",length,1,"nm",gold)

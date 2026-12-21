@@ -1,0 +1,34 @@
+换个顺序，怎么就多出一项？
+沿量子态取点
+钟形态ψ的峰值取一。纵轴A表示作用结果除以iℏ。蓝线xp先求斜率再乘位置，紫线px先乘位置再求斜率，多出负ψ。中心蓝线为零，紫线为负一。青绿箭头表示蓝减紫，乘回iℏ就得到对易子作用于ψ的结果。
+===画面===
+const center=320
+const zero=124
+const xs=112
+const ys=92
+const u=lerp(-2.4,2.4,t)
+const psi=exp(-u*u/2)
+const top=u*u*psi
+const bottom=top-psi
+const cursor=center+xs*u
+dash(center+xs,44,center+xs,244,faint,1)
+dash(48,zero+ys,590,zero+ys,faint,1)
+arrow(42,zero,599,zero,muted,2)
+arrow(center,262,center,41,muted,2)
+for(let j=0;j<96;j++){
+const a=-2.4+4.8*j/96
+const b=a+4.8/96
+const pa=exp(-a*a/2)
+const pb=exp(-b*b/2)
+line(center+xs*a,zero-ys*a*a*pa,center+xs*b,zero-ys*b*b*pb,blue,2.5)
+line(center+xs*a,zero-ys*(a*a-1)*pa,center+xs*b,zero-ys*(b*b-1)*pb,violet,2.5)
+}
+arrow(cursor,zero-ys*bottom,cursor,zero-ys*top,aqua,3)
+dot(cursor,zero-ys*top,2,blue)
+dot(cursor,zero-ys*bottom,2,violet)
+mark(608,146,"x",ink)
+mark(346,38,"A",ink)
+mark(162,30,"xp",blue)
+mark(279,239,"px",violet)
+meter("先动再乘",top,2,"1",blue)
+meter("两序之差",psi,2,"1",aqua)

@@ -1,0 +1,34 @@
+为什么要用同一小格来比？
+扩大取样体积
+示意把4颗氧分子和16颗氮分子封在同一小格，等温扩大体积。蓝点与青点各自散开，体积变成8倍，两种νᵢ都降到八分之一。相除时共同的体积约掉，q仍为4除以16，也就是0.25。
+===画面===
+const s=lerp(1,2,t);
+const v=1000*s*s*s;
+const w=160*s/2;
+const left=320-w/2;
+const top=158-w/2;
+const depth=28*s;
+frame(left+depth,top-depth,w,w,muted,2,0.55);
+line(left,top,left+depth,top-depth,muted,2);
+line(left+w,top,left+w+depth,top-depth,muted,2);
+line(left,top+w,left+depth,top+w-depth,muted,2);
+line(left+w,top+w,left+w+depth,top+w-depth,muted,2);
+box(left,top,w,w,aqua,0.05);
+frame(left,top,w,w,ink,2);
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5);
+const row=floor(i/5);
+const px=left+w*(0.12+0.19*col)+w*0.025*sin(2*pi*t+i);
+const py=top+w*(0.14+0.23*row)+w*0.025*cos(2*pi*t+i);
+dot(px,py,4,i<4?blue:aqua,0.9);
+}
+arrow(left-22,158,left-42-12*t,158,muted,2);
+arrow(left+w+depth+18,158,left+w+depth+38+12*t,158,muted,2);
+line(left,top+w+24,left+w,top+w+24,muted,1);
+line(left,top+w+19,left,top+w+29,muted,1);
+line(left+w,top+w+19,left+w,top+w+29,muted,1);
+mark(320,top+w+46,"V",ink);
+mark(210,62,"O₂",blue);
+mark(430,62,"N₂",aqua);
+meter("氧数密度",4/v,4,"个每立方纳米",blue);
+meter("氮数密度",16/v,4,"个每立方纳米",aqua);

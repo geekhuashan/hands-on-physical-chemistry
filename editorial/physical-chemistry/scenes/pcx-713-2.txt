@@ -1,0 +1,29 @@
+两颗金点靠拢会怎样？
+缩小这一口
+左金点固定在2毫摩尔。青绿横边是Δn，竖边是ΔQ，竖边对应的热量除以横边对应的水量就是金色割线的斜率。缩小Δn，割线趋近紫色切线，斜率从19.5趋近20千焦每摩尔。
+===画面===
+const d=0.1-0.095*t
+const X=105+3900*d
+const rise=(20-5*d)*d
+const Y=242-88*rise
+arrow(59,242,592,242,muted,1.5)
+arrow(105,263,105,34,muted,1.5)
+dash(105,Y,X,Y,faint,1.5)
+line(105,242,534,48.4,violet,2.5)
+for(let i=0;i<44;i++){
+const a=i*0.0025
+const b=(i+1)*0.0025
+line(105+3900*a,242-88*(20-5*a)*a,105+3900*b,242-88*(20-5*b)*b,ink,1.5,0.65)
+}
+line(105,242,X,242,aqua,3)
+line(X,242,X,Y,aqua,3)
+line(105,242,X,Y,gold,3)
+dot(105,242,5,gold)
+dot(X,Y,4.5,gold)
+mark(78,37,"Q",ink)
+mark(593,266,"n",ink)
+mark(82,267,"2",muted)
+mark(max(153,(105+X)/2),268,"Δn",aqua)
+mark(X+50,min(226,(242+Y)/2),"ΔQ",aqua)
+meter("新增水量",d,3,"mmol",aqua)
+meter("这口斜率",20-5*d,3,"kJ/mol",gold)

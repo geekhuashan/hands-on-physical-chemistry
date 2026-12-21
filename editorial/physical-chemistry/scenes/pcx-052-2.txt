@@ -1,0 +1,37 @@
+砝码变薄，哪块空隙会缩小？
+细分卸重
+蓝线是回温后的平衡内压p，金色台阶每一段都取右端的p作外压pₑ。第一步从跨半升缩到百分之五升时，左端压差就从约67千帕缩到约10千帕。红色空隙随之收窄，台阶便贴近nRT除以V的曲线。
+===画面===
+const h=1/(2+18*t)
+const gap=200-200/(1+h)
+line(92,251,92,39,muted,2)
+line(92,251,557,251,muted,2)
+dash(92,61,524,61,faint,1.5)
+dash(92,156,524,156,faint,1.5)
+dash(524,156,524,251,muted,1,0.6)
+for(let i=0;i<20;i++){
+const a=1+i*h
+if(a<2){
+const b=min(2,a+h)
+const x=92+432*(a-1)
+const w=432*(b-a)
+const y=251-190/b
+box(x,y,w,251-y,aqua,0.19)
+line(x,251-190/a,x,y,red,2,0.75)
+line(x,y,x+w,y,gold,2.5)
+}
+}
+for(let i=0;i<100;i++){
+const a=1+i/100
+const b=a+0.01
+const right=min(2,1+(floor((a-1)/h)+1)*h)
+const x=92+432*(a-1)
+line(x,251-190/a,x,251-190/right,red,3,0.19)
+line(x,251-190/a,92+432*(b-1),251-190/b,blue,2.5)
+}
+mark(68,43,"p",ink)
+mark(568,254,"V",ink)
+mark(92,274,"V₁",ink)
+mark(524,274,"V₂",ink)
+meter("首步增量",h,2,"L",blue)
+meter("首步压差",gap,1,"kPa",blue)

@@ -1,0 +1,78 @@
+冰箱门敞开半小时，厨房会暖几度？
+通电 120 W
+断电 0 W
+门边凉气|看两种状态开门后都有蓝色凉气贴地散开，整屋的热账还得算上箱背。|\Delta U_{\mathrm{cycle}}=0
+冷热相抵|通电时蓝箭头指向箱内冷端，橙箭头从箱背指向屋内，两笔相减就剩电功。|Q_h-Q_c=W
+整屋温升|沿右图时间轴拖到半小时，把累计电功除以热容，金点就给出整屋估算温升。|\Delta T=Pt/C
+假设厨房隔热且无换气，有效热容每摄氏度三百千焦，通电半小时的整屋估算温升为零点七二摄氏度。
+敞门冰箱
+整屋温升
+推进开门时间
+===画面===
+const u=min(1,t/0.94), seconds=1800*u, power=k===0?120:0, work=power*seconds/1000, rise=work/300;
+const spill=ease(u,0,0.12)*(1-ease(u,0.12,0.38)), active=k===0?1:0;
+const gx=380, gy=241, span=224, climb=168, rx=gx+span*u, ry=gy-climb*rise/0.72;
+box(22,24,270,250,faint,0.12,16);
+frame(22,24,270,250,muted,1,0.38,16);
+line(30,242,284,242,muted,1,0.5);
+oval(150,240,110,9,faint,0.34);
+box(131,229,13,13,muted,0.75,2);
+box(212,229,13,13,muted,0.75,2);
+box(120,44,114,187,muted,0.28,11);
+frame(120,44,114,187,ink,1.5,0.72,11);
+box(124,52,86,170,blue,0.15,7);
+frame(124,52,86,170,blue,2,0.76,7);
+box(131,61,72,151,blue,0.13,4);
+line(218,53,218,221,muted,1,0.55);
+line(133,116,201,116,ink,2,0.62);
+line(133,158,201,158,ink,2,0.62);
+box(143,94,22,20,aqua,0.61,4);
+box(171,87,14,27,blue,0.72,3);
+oval(180,151,14,6,aqua,0.65);
+oval(153,151,10,6,gold,0.7);
+box(137,176,60,30,blue,0.24,4);
+frame(137,176,60,30,muted,1,0.58,4);
+line(158,183,176,183,ink,2,0.65);
+line(121,54,73,72,ink,2,0.84);
+line(121,221,73,237,ink,2,0.84);
+box(43,71,31,167,muted,0.37,6);
+frame(43,71,31,167,ink,1.5,0.82,6);
+frame(48,77,21,154,muted,1,0.62,3);
+line(48,122,68,122,muted,2,0.8);
+line(48,174,68,174,muted,2,0.8);
+box(35,124,5,43,ink,0.73,2);
+line(122,63,122,212,ink,2,0.65);
+for(let i=0;i<7;i++){
+const yy=85+i*16;
+line(231,yy,246,yy,muted,2,0.7);
+if(i<6){
+line(i%2===0?246:231,yy,i%2===0?246:231,yy+16,muted,2,0.7);
+}
+}
+for(let i=0;i<9;i++){
+const phase=u*6+i/9, f=phase-floor(phase), px=128-46*f, py=213+26*f+3*sin(i*2);
+oval(px,py,4+6*f,2+f,blue,spill*(1-f)*0.67);
+}
+const pulse=0.58+0.32*sin(2*pi*u*5);
+arrow(77,140,123,140,blue,3,active*pulse);
+arrow(245,138,281,123,gold,3,active*pulse);
+line(232,217,253,217,muted,2,0.75);
+box(253,209,15,16,muted,0.42,3);
+dot(261,217,3,active===1?gold:muted,active===1?pulse:0.5);
+for(let i=1;i<5;i++){
+line(gx+i*span/4,56,gx+i*span/4,gy,faint,1,0.45);
+line(gx,gy-i*climb/4,gx+span,gy-i*climb/4,faint,1,0.45);
+}
+arrow(gx,gy,616,gy,muted,1.5,0.82);
+arrow(gx,gy,gx,53,muted,1.5,0.82);
+dash(gx,gy,gx+span,gy-climb,blue,1.6,0.38);
+dash(rx,gy,rx,ry,muted,1,0.74);
+dash(gx,ry,rx,ry,muted,1,0.58);
+line(gx,gy,rx,ry,gold,3,0.9);
+ring(gx,gy,4,muted,1.5,0.9);
+ring(rx,ry,9,gold,1.5,0.45);
+dot(rx,ry,4.5,gold);
+mark(359,54,"ΔT",ink);
+mark(612,262,"t",ink);
+meter("累计电功",work,1,"kJ",blue);
+meter("整屋温升",rise,2,"°C",gold);

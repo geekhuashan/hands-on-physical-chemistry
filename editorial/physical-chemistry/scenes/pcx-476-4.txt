@@ -1,0 +1,33 @@
+两条负刻线隔多远？
+下调电势探针
+金色探针向下扫过两道固定门槛。到−0.95伏时，锌已达标，氢尚未达标。右侧括尺量出锌的−0.88伏减去氢的−1.01伏，所得正差为0.13伏，也是淡金窗口的宽度。
+===画面===
+const p=-0.84-0.22*t;
+const y=50+(-p-0.80)*700;
+const ym=106;
+const yh=197;
+line(185,47,185,255,muted,2);
+for(let i=0;i<10;i++){
+const yy=50+i*22;
+line(178,yy,192,yy,faint,2);
+}
+for(let i=0;i<20;i++){
+const xx=215+i*10;
+line(xx,ym,xx,yh,gold,9,0.14);
+}
+dash(185,ym,205,ym,muted,2);
+dash(185,yh,205,yh,muted,2);
+line(205,ym,425,ym,blue,3);
+line(205,yh,425,yh,violet,3);
+line(465,ym,465,yh,ink,2);
+line(452,ym,478,ym,ink,2);
+line(452,yh,478,yh,ink,2);
+arrow(85,y,163,y,gold,4);
+dot(185,y,7,gold);
+ring(185,y,12,gold,2);
+mark(185,28,"φ",muted);
+mark(325,ym-23,"M",blue);
+mark(325,yh+25,"H",violet);
+mark(515,(ym+yh)/2,"Δφ",ink);
+meter("探针电势",p,2,"V",gold);
+meter("窗口宽度",0.13,2,"V",blue);

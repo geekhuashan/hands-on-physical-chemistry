@@ -1,0 +1,30 @@
+斜着飞，能赶来的气层多厚？
+转动飞行方向
+蓝色斜层圈出沿箭头飞行、能在一毫秒内到达孔口的粒子起点。速率固定为每秒一米，方向从垂直孔面偏转到六十度，沿孔面法线量出的层厚就从一毫米减到半毫米。
+===画面===
+const theta=t*pi/3;
+const d=120*cos(theta);
+const h=120*sin(theta);
+line(400,35,400,90,ink,7);
+line(400,145,400,265,ink,7);
+line(400,90,419,90,ink,3);
+line(400,145,419,145,ink,3);
+for(let i=0;i<20;i++){
+const q=(i+0.5)/20;
+line(400-d*q,90+h*q,400-d*q,145+h*q,blue,5,0.18);
+}
+line(400-d,90+h,400,90,blue,2);
+line(400-d,145+h,400,145,blue,2);
+line(400-d,90+h,400-d,145+h,blue,3);
+dash(400-d,72,400-d,90+h,muted,1);
+dash(400,72,400,90,muted,1);
+arrow(400-d,72,400,72,gold,3);
+arrow(400-d,105+h,400,105,aqua,3);
+arrow(400-d,131+h,400,131,aqua,3);
+arrow(400,118,400+d/2,118-h/2,aqua,3);
+arc(400,118,43,pi-theta,pi,gold,2);
+mark(400-d/2,45,"d",gold);
+mark(447,160,"A",ink);
+mark(316-d/2,177+h/2,"v",aqua);
+meter("方向角",theta*180/pi,0,"°",gold);
+meter("气层厚度",cos(theta),2,"mm",blue);

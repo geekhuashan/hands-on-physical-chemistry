@@ -1,0 +1,35 @@
+薄薄的铜能增重多少？
+增加恒流时间
+称重示意中，灰虚线标出镀前秤盘的位置，金色位移对应算出的增重m。0.100安通电600秒得到60.0库仑，乘63.55再除以2×96485，铜约重0.0198克。比较前要把夹子洗净、晾干。
+===画面===
+const seconds=600*t
+const q=0.100*seconds
+const m=63.55*q/(2*96485)
+const shift=60*t
+const y=155+shift
+line(119,265,521,265,ink,3)
+box(215,248,210,17,muted,0.25,4)
+frame(215,248,210,17,ink,2,0.8,4)
+frame(289,113,62,135,muted,2,0.6,9)
+for(let i=0;i<9;i++){
+const sy=245-(245-y)*i/9
+const syNext=245-(245-y)*(i+1)/9
+line(320,sy,307,lerp(sy,syNext,0.25),blue,2)
+line(307,lerp(sy,syNext,0.25),333,lerp(sy,syNext,0.75),blue,2)
+line(333,lerp(sy,syNext,0.75),320,syNext,blue,2)
+}
+dash(110,155,529,155,muted,1.5)
+box(139,y-4,362,9,ink,1,4)
+line(191,y-11,432,y-11,ink,7)
+arc(432,y-26,15,-pi/2,pi/2,ink,7)
+line(220,y-39,432,y-41,ink,7)
+line(218,y-39,191,y-31,ink,7)
+if(t>0){
+line(197,y-15,430,y-15,gold,2.5,0.8)
+arc(432,y-26,18,-pi/2,pi/2,gold,2.5,0.8)
+}
+line(526,155,526,y,gold,2)
+line(520,y,532,y,gold,2)
+mark(555,179,"mₘ",ink)
+meter("通过电荷",q,1,"C",blue)
+meter("铜的增重",m,4,"g",blue)

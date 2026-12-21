@@ -1,0 +1,30 @@
+升温时哪条线降得更多？
+缩短取样温差
+图中用直线示意熔点附近的斜率。沿灰轴向右升温，蓝色μₗ比青色μₛ降得更多，右边的金线就更短。把取样温差从2 K缩到0.5 K，金线缩短量也从约44降到11 J/mol。用带负号的间距变化除以正的温差，就得到负的斜率差。
+===画面===
+const dt = lerp(2,0.5,t)
+const x = 108 + 110*dt
+const yl = 60 + 38.5*dt
+const ys = 108.4 + 26.4*dt
+arrow(69,237,584,237,muted,2)
+arrow(69,237,69,33,muted,2)
+dash(548,215,548,237,muted,1)
+dash(108,108.4,108,237,muted,1)
+dash(x,ys,x,237,muted,1)
+line(108,60,548,214,blue,3)
+line(108,108.4,548,214,aqua,3)
+line(108,60,108,108.4,gold,4)
+line(x,yl,x,ys,gold,5)
+dot(x,yl,4,blue)
+dot(x,ys,4,aqua)
+dot(548,214,4,ink)
+line(108,217,x,217,muted,2)
+line(108,212,108,222,muted,2)
+line(x,212,x,222,muted,2)
+mark((108+x)/2,192,"ΔT",ink)
+mark(47,43,"μ",ink)
+mark(596,256,"T",ink)
+mark(548,261,"T_f",ink)
+mark(359,128,"μₗ",blue)
+meter("取样温差",dt,2,"K",blue)
+meter("间距变化",-22*dt,1,"J/mol",gold)

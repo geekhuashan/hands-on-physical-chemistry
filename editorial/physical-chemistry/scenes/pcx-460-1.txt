@@ -1,0 +1,33 @@
+换个零点，电压会变吗？
+移动参考零点
+蓝夹和青夹分别标出阳极和阴极的平衡电势。把灰色零点从最左拖到最右，两极读数各减少0.30伏。阳极读数减去阴极读数，得到金色一截所示的可逆电压，始终是1.20伏。
+===画面===
+const z=100+60*t
+const c=280
+const a=520
+const pc=(c-z)/200
+const pa=(a-z)/200
+box(68,116,504,53,faint,1,6)
+line(76,143,564,143,muted,2)
+for(let i=0;i<25;i++){
+const x=80+20*i
+line(x,143,x,143+(i%5==0?16:8),muted,1)
+}
+dash(z,97,z,220,muted,2)
+mark(z,78,"0",muted)
+box(c-12,110,24,34,aqua,1,4)
+box(a-12,110,24,34,blue,1,4)
+line(c,132,c,151,aqua,3)
+line(a,132,a,151,blue,3)
+mark(c,79,"c",aqua)
+mark(a,79,"a",blue)
+arrow(z,185,c,185,aqua,2)
+arrow(z,214,a,214,blue,2)
+dash(c,167,c,258,aqua,1)
+dash(a,167,a,258,blue,1)
+line(c,250,a,250,gold,4)
+line(c,242,c,258,gold,2)
+line(a,242,a,258,gold,2)
+mark((c+a)/2,271,"Uᵣ",ink)
+meter("阳极平衡",pa,2,"V",blue)
+meter("阴极平衡",pc,2,"V",aqua)

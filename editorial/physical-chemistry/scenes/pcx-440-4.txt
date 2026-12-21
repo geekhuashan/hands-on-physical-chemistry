@@ -1,0 +1,35 @@
+零线怎么找出活度积？
+推进少量溶解
+假设两种离子等量，活度系数取一，活度积就是把各自的活度相乘。金点右移时，乘积变大，RT ln 项的负值缩小。约到13.2微摩尔每升时，这一项恰好抵消ΔᵣG°，此时的乘积就是Kₛₚ。
+===画面===
+const rt=8.314*298.15
+const g0=96485*0.5773
+const ce=1000000*exp(-g0/(2*rt))
+const lo=0.25*ce
+const hi=1.45*ce
+const c=lerp(lo,hi,t)
+const q=pow(c/1000000,2)
+const g=g0+rt*log(q)
+const x=lerp(94,564,t)
+const y=103-g/65
+const xe=94+470*(ce-lo)/(hi-lo)
+dash(69,103,583,103,muted,1.5)
+dash(xe,103,xe,248,muted,1.5)
+arrow(69,248,69,44,muted,2)
+arrow(69,248,593,248,muted,2)
+for(let i=0;i<60;i++){
+const a=lerp(lo,hi,i/60)
+const b=lerp(lo,hi,(i+1)/60)
+const ya=103-(g0+rt*log(pow(a/1000000,2)))/65
+const yb=103-(g0+rt*log(pow(b/1000000,2)))/65
+line(94+470*i/60,ya,94+470*(i+1)/60,yb,blue,3)
+}
+dash(x,y,x,248,gold,1.5,0.7)
+ring(xe,103,6,ink,2)
+dot(x,y,7,gold)
+ring(x,y,7,ink,1.5)
+mark(44,46,"ΔᵣG",ink)
+mark(49,103,"0",muted)
+mark(595,270,"c",ink)
+meter("各离子浓度",c,1,"μmol/L",blue)
+meter("反应自由能",g/1000,2,"kJ/mol",gold)

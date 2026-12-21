@@ -1,0 +1,34 @@
+乙更暖，电流就一定朝甲吗？
+调强正向电场
+示意中乙比甲暖，红箭头代表式中带减号的温差项，始终朝甲。蓝箭头代表随E增大的电场项。蓝箭头长到和红箭头一样时，两项大小相等、方向相反，下方的Jₑ就归零。
+===画面===
+const electric = 2*t
+const thermal = -1
+const net = electric+thermal
+const x = 320
+const end = x+116*net
+box(96,78,448,122,blue,0.07,8)
+frame(96,78,448,122,muted,2,0.75,8)
+box(72,68,25,142,blue,0.24,4)
+box(543,68,25,142,gold,0.32,4)
+line(84,78,84,200,blue,2,0.65)
+line(555,78,555,200,gold,2,0.75)
+mark(61,139,"甲",ink)
+mark(579,139,"乙",ink)
+dash(x,88,x,262,muted,1,0.55)
+arrow(x,153,x-116,153,red,4)
+mark(185,153,"−",red)
+dot(x,113,4,blue)
+if(electric>0.04){
+arrow(x,113,x+116*electric,113,blue,4)
+}
+mark(292,113,"E",blue)
+mark(135,237,"Jₑ",ink)
+line(172,237,468,237,faint,2)
+dot(x,237,4,ink)
+if(abs(net)>0.04){
+arrow(x,237,end,237,ink,4)
+}
+dot(end,237,4,gold)
+meter("电场项",electric,2,"A/m²",blue)
+meter("净电流密度",net,2,"A/m²",gold)

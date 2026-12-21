@@ -1,0 +1,30 @@
+一份金色配多少紫色？
+调高第二步常数
+蓝格作一份，四个金格说明 K₁ 等于 4。把四个金格合起来看成一整组，紫色从占这一组的四分之一长到占满，所以 K₂ 从 0.25 变到 1。格子示意的是相邻两色的比值。
+===画面===
+const second = 0.25+0.75*t
+const tile = 58
+const purpleHeight = 2*tile*second
+frame(47,149,tile,tile,blue,2,1,4)
+box(50,152,52,52,blue,0.62,2)
+mark(76,116,"A",ink)
+arrow(124,158,220,158,muted,2)
+mark(172,127,"K₁",ink)
+for(let i=0;i<4;i++){
+const column = i-2*floor(i/2)
+const row = floor(i/2)
+box(240+tile*column,94+tile*row,56,56,gold,0.75,3)
+}
+mark(297,66,"B",ink)
+arrow(373,158,467,158,muted,2)
+mark(420,127,"K₂",ink)
+box(485,210-purpleHeight,116,purpleHeight,violet,0.68)
+frame(485,94,116,116,violet,2)
+dash(543,95,543,209,muted,1,0.65)
+dash(486,152,600,152,muted,1,0.65)
+mark(543,66,"C",ink)
+dash(241,226,601,226,muted,1,0.55)
+line(357,215,357,226,muted,1)
+line(601,215,601,226,muted,1)
+meter("第一步常数",4,0,"",gold)
+meter("第二步常数",second,2,"",violet)

@@ -1,0 +1,32 @@
+折点的电势怎么消掉了？
+抬高外层电容
+台阶高度表示电势，横向长度仅用于示意。蓝色竖箭头始终下降五毫伏，青色箭头随外层电容增大而缩短。把两段落差相加时，折点电势在前一段被减去，在后一段被加回。
+===画面===
+const cd=0.20+0.20*t;
+const vd=1000*0.001/cd;
+const total=5+vd;
+const ym=245-14*vd;
+const yt=ym-70;
+line(110,yt,270,yt,blue,4);
+line(270,yt,270,ym,blue,4);
+line(270,ym,450,ym,violet,4);
+line(450,ym,450,245,aqua,4);
+line(450,245,555,245,aqua,4);
+dash(80,yt,110,yt,muted,1);
+dash(80,245,450,245,muted,1);
+dash(270,ym,550,ym,violet,1,0.5);
+arrow(65,yt,65,245,gold,3);
+arrow(315,yt+4,315,ym-4,blue,3);
+arrow(510,ym+4,510,241,aqua,3);
+dot(110,yt,5,blue);
+dot(270,ym,6,violet);
+dot(555,245,5,aqua);
+arrow(410,ym-29,410,ym-9,violet,2);
+arrow(410,ym+27,410,ym+9,violet,2);
+mark(145,yt-24,"φ₀",blue);
+mark(270,ym+29,"φδ",violet);
+mark(555,271,"0",ink);
+mark(355,(yt+ym)/2,"Δψₛ",blue);
+mark(583,(ym+245)/2,"Δψd",aqua);
+meter("外层压降",vd,2,"mV",aqua);
+meter("总压降",total,2,"mV",gold);

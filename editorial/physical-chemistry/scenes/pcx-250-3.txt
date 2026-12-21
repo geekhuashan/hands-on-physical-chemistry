@@ -1,0 +1,35 @@
+小格缩窄，斜率怎么看？
+缩窄析晶小格
+用20.0摩尔水那杯看斜率。金点固定在ξ等于0.100摩尔处，红色落差除以青色横距，就是这小格的平均斜率。把横距从0.100缩到0.010摩尔，连线朝切线靠近。公式分子是10减20，剩水的平方为正，所以切线向下。
+===画面===
+const originX=94
+const originY=238
+const anchor=0.100
+const step=0.100-0.090*t
+const end=anchor+step
+const startRatio=(1-anchor)/(20-10*anchor)
+const endRatio=(1-end)/(20-10*end)
+const startX=originX+2320*anchor
+const endX=originX+2320*end
+const startY=originY-28000*(startRatio-0.044)
+const endY=originY-28000*(endRatio-0.044)
+arrow(originX,originY,583,originY,muted,2)
+arrow(originX,originY,originX,40,muted,2)
+dash(originX,startY,startX,startY,muted,1,0.6)
+dash(startX,startY,startX,originY,muted,1,0.6)
+for(let i=0;i<40;i++){
+const a=0.005*i
+const b=a+0.005
+line(originX+2320*a,originY-28000*((1-a)/(20-10*a)-0.044),originX+2320*b,originY-28000*((1-b)/(20-10*b)-0.044),blue,3)
+}
+const slope=-10/(19*19)
+dash(startX-104,startY+28000*slope*104/2320,startX+161,startY-28000*slope*161/2320,violet,2,0.75)
+line(startX,startY,endX,startY,aqua,3)
+line(endX,startY,endX,endY,red,3)
+line(startX,startY,endX,endY,gold,2)
+dot(startX,startY,5,gold)
+dot(endX,endY,4,red)
+mark(70,43,"R",muted)
+mark(601,238,"ξ",muted)
+meter("小格宽",step,3,"mol",aqua)
+meter("平均斜率",(endRatio-startRatio)/step,4,"mol⁻¹",violet)

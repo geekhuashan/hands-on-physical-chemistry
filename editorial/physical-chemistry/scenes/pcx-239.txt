@@ -1,0 +1,74 @@
+同一根玻璃条，等多久才算软？
+观察100秒
+观察10000秒
+夹住玻璃|把玻璃细条压弯一点并夹住，弯曲轮廓保持原样，金色表针却随等待向左转。|F/F_0=e^{-t/\tau}
+对上时间|看右图金点对应的温度读数，等待越久，能在这段时间内明显松弛的温度就越低。|\tau_0 e^{B/(T_g-T_0)}=t_{\rm obs}
+读出门槛|计时到站时看金点停在哪条横线上，切换到更长的观察时长，终点会更低。|T_g=T_0+\frac{B}{\ln(t_{\rm obs}/\tau_0)}
+左图假设细条在593开尔文下定弯并按单指数松弛，右图用文中假设参数算门槛，等100秒时读到599.3开尔文。
+恒温夹具
+玻璃化温度
+延长观察
+===画面===
+const u=ease(t,0,0.94), end=k===0?100:10000, past=exp(log(end)*u), tau=1e-12*exp(3200/93), force=exp(-past/tau);
+const tg=500+3200/log(past/1e-12), px=389+211*log10(past)/4, py=244-4.5*(tg-580), ref=244-4.5*13;
+const angle=lerp(-2.51,-0.63,force);
+box(20,18,274,264,faint,0.22,19);
+frame(32,32,250,236,muted,2,0.68,15);
+frame(39,39,236,222,blue,1,0.42,11);
+box(48,48,9,202,muted,0.17,4);
+box(257,48,9,202,muted,0.17,4);
+line(64,229,250,229,muted,6);
+line(75,183,63,226,muted,4);
+line(75,183,89,226,muted,4);
+line(239,183,225,226,muted,4);
+line(239,183,251,226,muted,4);
+oval(75,182,11,4,ink,0.86);
+oval(239,182,11,4,ink,0.86);
+line(157,121,157,198,muted,7);
+line(157,125,157,192,ink,2,0.65);
+box(145,190,24,18,muted,1,4);
+dash(68,177,246,177,muted,1,0.61);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, x1=68+178*a, x2=68+178*b;
+const y1=177+27*4*a*(1-a), y2=177+27*4*b*(1-b);
+line(x1,y1,x2,y2,blue,7);
+line(x1,y1-2,x2,y2-2,aqua,2,0.9);
+}
+oval(157,199,10,4,ink,0.84);
+dot(157,89,35,faint);
+ring(157,89,35,muted,2);
+arc(157,89,28,-2.51,-0.63,aqua,2,0.75);
+for(let i=0;i<7;i++){
+const a=-2.51+1.88*i/6;
+line(157+23*cos(a),89+23*sin(a),157+28*cos(a),89+28*sin(a),ink,1,0.76);
+}
+dash(157,89,157+24*cos(-0.63),89+24*sin(-0.63),ink,1,0.67);
+line(157,89,157+25*cos(angle),89+25*sin(angle),gold,3);
+dot(157,89,4,gold);
+box(348,18,272,264,faint,0.22,19);
+for(let i=0;i<5;i++){
+const x=389+211*i/4, y=244-45*i;
+line(x,58,x,244,faint,1,0.76);
+line(389,y,600,y,faint,1,0.76);
+}
+arrow(389,244,610,244,muted,2);
+arrow(389,244,389,51,muted,2);
+mark(370,54,"Tg",ink);
+mark(601,265,"t",ink);
+dash(389,ref,600,ref,aqua,1,0.6);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, xa=389+211*a, xb=389+211*b;
+const ya=244-4.5*(500+3200/((12+4*a)*log(10))-580), yb=244-4.5*(500+3200/((12+4*b)*log(10))-580);
+line(xa,ya,xb,yb,blue,2,0.55);
+const f=clip((px-xa)/(xb-xa));
+if(f>0){
+line(xa,ya,lerp(xa,xb,f),lerp(ya,yb,f),aqua,3);
+}
+}
+ring(389,244-4.5*(500+3200/log(1e12)-580),4,ink,1,0.78);
+dash(px,py,px,244,gold,1,0.84);
+dash(389,py,px,py,gold,1,0.84);
+ring(px,py,9,gold,1,0.6);
+dot(px,py,5,gold);
+meter("维持力",100*force,2,"%初值",gold);
+meter("玻璃化温度",tg,1,"K",gold);

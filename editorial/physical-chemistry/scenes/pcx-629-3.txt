@@ -1,0 +1,30 @@
+纸厚一倍，透过的光怎么变？
+加厚纸层
+蓝带宽度表示剩余光强。纸层从50微米加厚到200微米，透过份额从约71％降到25％。途中厚度为100微米时透过一半，再增加同样的厚度，剩下的光又减半。
+===画面===
+const thickness=lerp(50,200,t)
+const alpha=log(2)/0.0001
+const pass=exp(-alpha*thickness*0.000001)
+const left=181
+const width=1.65*thickness
+const right=left+width
+const center=143
+const half=48
+box(left,63,width,159,violet,0.15,3)
+box(39,center-half,left-39,2*half,blue,0.27)
+box(right,center-half*pass,600-right,2*half*pass,blue,0.27)
+for(let i=0;i<40;i++){
+const fraction=exp(-alpha*thickness*0.000001*(i+0.5)/40)
+box(left+i*width/40,center-half*fraction,width/40,2*half*fraction,blue,0.27)
+}
+frame(left,63,width,159,violet,2,0.9,3)
+arrow(62,143,147,143,blue,3)
+arrow(right+13,143,587,143,blue,3)
+dash(left,224,left,254,muted,1)
+dash(right,224,right,254,muted,1)
+line(left,251,right,251,violet,2)
+line(left,245,left,257,violet,2)
+line(right,245,right,257,violet,2)
+mark((left+right)/2,274,"l",ink)
+meter("透过份额",100*pass,1,"%",blue)
+meter("吸收份额",100*(1-pass),1,"%",violet)

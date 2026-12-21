@@ -1,0 +1,32 @@
+除以温度，为什么得到同一份？
+展开熵薄片
+把随热转移的熵示意成横向宽度S，整块高度为Tₕ，青色部分高度为T꜀，面积分别表示Qₕ与Q꜀。宽度从0.25增至1焦耳每开尔文，两块面积一起增大。各自除以高度，留下同一宽度，所以两个比值相等。
+===画面===
+const S=0.25+0.75*t;
+const w=440*S;
+const Th=320;
+const Tc=300;
+const Qh=Th*S;
+const Qc=Tc*S;
+box(105,58,w,192,blue,0.12);
+box(105,70,w,180,aqua,0.55);
+box(105,58,w,12,gold,0.9);
+frame(105,58,w,192,blue,2);
+line(105,70,105+w,70,aqua,3);
+for(let i=1;i<16;i++){
+const x=105+w*i/16;
+line(x,58,x,250,faint,1);
+}
+line(85,250,85,58,muted,2);
+line(78,58,92,58,muted,2);
+line(78,250,92,250,muted,2);
+line(105,268,105+w,268,muted,2);
+line(105,262,105,274,muted,2);
+line(105+w,262,105+w,274,muted,2);
+dash(105+w,58,566,58,blue,1);
+line(105+w,70,566,101,aqua,1);
+mark(590,58,"Tₕ",blue);
+mark(590,108,"T꜀",aqua);
+mark(105+w/2,283,"S",ink);
+meter("热端吸热",Qh,0,"J",blue);
+meter("冷端排热",Qc,0,"J",aqua);

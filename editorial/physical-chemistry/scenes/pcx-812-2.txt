@@ -1,0 +1,33 @@
+为什么交叉贡献要算两次？
+拉宽温度份额
+用后文算例示意。左块宽a、高j₁，右块宽b、高j₂，面积正是熵账的两笔乘积。紫色各占一片，面积都等于5ab。把左块拉到和右块一样宽时，a和b都为1，两片紫色各贡献5，所以展开后要合成10。
+===画面===
+const a=0.25+0.75*t
+const j1=4*a+5
+const j2=5*a+9
+const s=j1*a+j2
+const split=320
+const left=split-184*a
+const right=504
+const base=230
+const scale=11
+const y1=base-scale*j1
+const y2=base-scale*j2
+const cut1=base-scale*5
+const cut2=base-scale*5*a
+box(left,cut1,split-left,base-cut1,violet,0.42)
+box(left,y1,split-left,cut1-y1,blue,0.36)
+box(split,cut2,right-split,base-cut2,violet,0.42)
+box(split,y2,right-split,cut2-y2,aqua,0.38)
+frame(left,y1,split-left,base-y1,blue,2)
+frame(split,y2,right-split,base-y2,aqua,2)
+line(left,cut1,split,cut1,violet,2)
+line(split,cut2,right,cut2,violet,2)
+line(left,243,split-3,243,blue,2)
+line(split+3,243,right,243,aqua,2)
+mark((left+split)/2,267,"a",blue)
+mark((split+right)/2,267,"b",aqua)
+mark(left-26,(y1+base)/2,"j₁",blue)
+mark(right+28,(y2+base)/2,"j₂",aqua)
+meter("温度推动",a,2,"1",blue)
+meter("熵产生",s,2,"1",gold)

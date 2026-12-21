@@ -1,0 +1,26 @@
+活塞左移，功怎么是正的？
+加大左移量
+把左移的一小步放大示意。灰轴向右为正，红箭头向左，表示 dx 为负。外力大小 Fₑ 保持30牛顿，左移从0.2毫米增到1毫米时，式首的负号把负位移翻成正的输入功，读数从6增到30毫焦。
+===画面===
+const step = lerp(0.2,1,t)
+const start = 390
+const end = start-105*step
+box(82,99,end-82,92,aqua,0.16)
+box(end,99,start-end,92,gold,0.18)
+line(82,98,506,98,ink,3)
+line(82,192,506,192,ink,3)
+line(82,98,82,192,ink,3)
+dash(start,86,start,204,muted,2)
+box(end+12,138,501-end,14,muted,0.45,3)
+box(end,101,15,88,blue,1,3)
+line(end+4,110,end+4,181,aqua,2)
+arrow(end+113,65,end+17,65,blue,3)
+mark(end+65,40,"Fₑ",ink)
+dash(end,195,end,228,muted,1)
+dash(start,205,start,228,muted,1)
+arrow(start,225,end,225,red,3)
+mark((start+end)/2,203,"dx",red)
+arrow(82,258,550,258,muted,2)
+mark(574,258,"x",muted)
+meter("位移",-step,2,"mm",red)
+meter("输入功",30*step,1,"mJ",blue)

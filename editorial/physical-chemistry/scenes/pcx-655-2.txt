@@ -1,0 +1,26 @@
+杆多走一段要多花多少功？
+向右挪滑杆
+灰色虚线标出旧杆位置，金色双端箭头量出向右的位移。手力F恒为2毫牛，与位移同向。位移dx从0.5厘米增到2厘米，输入功为正，从10微焦增到40微焦。
+===画面===
+const dx = lerp(0.5,2,t)
+const old = 280
+const x = old+105*dx
+box(84,83,old-84,116,blue,0.14)
+box(old,83,x-old,116,aqua,0.24)
+line(84,83,575,83,muted,4)
+line(84,199,575,199,muted,4)
+line(84,83,84,199,ink,6)
+line(91,93,x-6,93,blue,1,0.5)
+line(91,189,x-6,189,blue,1,0.5)
+dash(old,76,old,239,muted,2)
+line(x,83,x,199,ink,8)
+dot(x,83,6,ink)
+dot(x,199,6,ink)
+arrow(x+7,141,x+79,141,gold,4)
+mark(x+98,141,"F",ink)
+dash(x,208,x,239,muted,1)
+arrow(old+3,233,x-3,233,gold,2)
+arrow(x-3,233,old+3,233,gold,2)
+mark((old+x)/2,260,"dx",ink)
+meter("向右位移",dx,2,"cm",gold)
+meter("输入功",20*dx,1,"μJ",blue)

@@ -1,0 +1,35 @@
+每千克为何还要加上pv？
+加长这段汽柱
+蓝色粒子所在的汽柱越长，内能和推流功就一起增加。示意假设u为2000千焦每千克、p为100千帕、v为1.7立方米每千克，质量从1增至2克，总焓从2170增至4340焦，除以质量仍得h＝u＋pv。
+===画面===
+const m=0.001+0.001*t;
+const u=2000000;
+const p=100000;
+const v=1.7;
+const h=u+p*v;
+const length=150*m/0.001;
+const end=145+length;
+line(65,100,575,100,muted,4);
+line(65,220,575,220,muted,4);
+box(145,101,length,118,blue,0.08);
+oval(145,160,12,59,blue,0.12);
+oval(end,160,12,59,gold,0.22);
+line(145,100,145,220,blue,3);
+line(end,100,end,220,gold,3);
+for(let i=0;i<30;i++){
+const px=153+i*10;
+if(px<end-6){
+const py=133+22*sin(i*2.4);
+dot(px,py,3,blue);
+arrow(px,py+28,px+6,py+22,aqua,1.5);
+}
+}
+arrow(80,160,132,160,gold,5);
+arrow(end+12,160,end+64,160,gold,5);
+dash(130,82,end+20,82,muted,1);
+dash(130,238,end+20,238,muted,1);
+mark((145+end)/2,61,"h",ink);
+mark((145+end)/2,194,"u",blue);
+mark(end+42,125,"pv",gold);
+meter("汽柱质量",m*1000,1,"g",blue);
+meter("总焓",m*h,0,"J",gold);

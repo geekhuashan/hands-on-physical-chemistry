@@ -1,0 +1,38 @@
+六毫升缩在了哪儿？
+调匀甲乙份额
+量筒局部示意里，灰虚线是分开量的总高度，青色弯月面底是混匀后的高度。x_B从0.25移到0.5时，x_B与1−x_B的乘积变大，式中扣去的8x_B(1−x_B)也变大，四摩尔的红色间隙就从6涨到8毫升。
+===画面===
+const xB = 0.25 + 0.25 * t
+const pure = 4 * (18 + 40 * xB)
+const gap = 4 * 8 * xB * (1 - xB)
+const V = pure - gap
+const refY = 237 - 3 * (pure - 90)
+const liquidY = 237 - 3 * (V - 90)
+box(118,32,384,215,blue,0.06)
+box(127,liquidY,366,247-liquidY,aqua,0.26)
+box(127,refY,366,liquidY-refY,red,0.19)
+for(let i=0;i<32;i++){
+const a = i / 32
+const b = (i + 1) / 32
+const ya = liquidY - 5 * pow(2 * a - 1, 6)
+const yb = liquidY - 5 * pow(2 * b - 1, 6)
+line(127+366*a,ya,127+366*b,yb,aqua,3)
+}
+line(118,32,118,247,ink,2)
+line(502,32,502,247,ink,2)
+oval(310,32,192,6,ink,0.12)
+for(let i=0;i<7;i++){
+const tickY = 48 + 30 * i
+line(119,tickY,138,tickY,muted,1)
+}
+dash(127,refY,530,refY,muted,2)
+line(502,liquidY,530,liquidY,aqua,2)
+line(530,refY,530,liquidY,red,2)
+line(530,refY,540,refY,red,2)
+line(530,liquidY,540,liquidY,red,2)
+mark(82,refY-11,"V₀",muted)
+mark(82,liquidY+11,"V",aqua)
+mark(568,(refY+liquidY)/2,"ΔV",red)
+dash(118,247,502,247,muted,1,0.65)
+meter("分开量体积",pure,1,"mL",muted)
+meter("缩掉的体积",gap,1,"mL",red)

@@ -1,0 +1,28 @@
+乘回去的体积包括滴液吗？
+增加初始水量
+杯中示意保留等量点的钾和硝酸根，总量不变。把初始水量从100加到150毫升，算上10.0毫升滴液，V便从110变成160立方厘米。粒子摊开，κ随之降低，但κV始终为0.1450，乘回的正是整杯体积。
+===画面===
+const V=110+50*t;
+const w=2.5*V;
+const left=320-w/2;
+const kap=0.1450/V;
+box(left,85,w,135,aqua,0.07,5)
+line(left,55,left,235,ink,3)
+line(left,235,left+w,235,ink,3)
+line(left+w,235,left+w,55,ink,3)
+line(left,85,left+w,85,aqua,2)
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5);
+const row=floor(i/5);
+const px=left+w*(0.12+0.19*col);
+const py=110+30*row;
+dot(px,py,6,i<10?gold:aqua)
+}
+dash(left,255,left+w,255,muted,1)
+line(left,248,left,262,muted,2)
+line(left+w,248,left+w,262,muted,2)
+mark(320,277,"V",ink)
+mark(260,35,"K⁺",gold)
+mark(385,35,"NO₃",aqua)
+meter("总体积",V,0,"cm³",blue)
+meter("电导率",1000*kap,3,"mS/cm",aqua)

@@ -1,0 +1,78 @@
+窗滴冻到一半，总熵变了多少？
+过冷5.00 K
+过冷2.50 K
+窗滴结冰|青白冰纹从水滴中央向外生长，金色箭头沿玻璃向右，追踪冷环境接走的热量。|Q_e=n[L-\Delta C_p(T_m-T_s)]
+绕路算熵|要算冰纹已经覆盖的那部分水，可想象它先升到熔点、等温结冰，再降回原温。|\Delta S_w=n\Delta C_p\ln(T_m/T_s)-nL/T_m
+合计熵变|沿右图横轴拖到完全冻结，金点升到终点，显示环境熵增抵过水滴熵减后的余量。|\Delta S_{\rm tot}=\Delta S_w+Q_e/T_s
+假设恒压下零点一八零克水等温冻结，进度为示意，过冷五开尔文时冷环境最终接热五十八点二二焦。
+窗玻璃上的水滴
+累计总熵变
+推进冰纹
+===画面===
+const u=ease(t,0,0.92), n=0.0100, tm=273.15, latent=6010, cp=37.6;
+const delta=k===0?5:2.5, other=k===0?2.5:5, ts=tm-delta, altTs=tm-other;
+const heat=n*(latent-cp*delta), altHeat=n*(latent-cp*other);
+const water=n*cp*log(tm/ts)-n*latent/tm, altWater=n*cp*log(tm/altTs)-n*latent/tm;
+const total=water+heat/ts, altTotal=altWater+altHeat/altTs;
+const cx=126, cy=153, rx=87, ry=76, front=sqrt(u), flow=4*u*(1-u);
+const gx=385, gy=244, gw=208, scale=41000, px=gx+gw*u, py=gy-scale*total*u;
+box(0,0,640,300,faint);
+line(321,30,321,270,faint,1,0.45);
+box(213,31,18,237,blue,0.18,5);
+frame(213,31,18,237,muted,1.5,0.85,5);
+line(219,39,219,260,ink,1,0.23);
+box(234,42,56,215,blue,k===0?0.13:0.06,8);
+for(let i=0;i<7;i++){
+const y=57+31*i;
+line(240,y,283,y,faint,1,0.38);
+}
+oval(cx,cy,rx,ry,blue,0.28);
+if(u>0){
+oval(cx,cy,rx*front,ry*front,aqua,0.24);
+for(let i=0;i<6;i++){
+const a=pi*i/3, ex=rx*front*cos(a), ey=ry*front*sin(a);
+line(cx,cy,cx+ex,cy+ey,aqua,2.1,0.9);
+for(let j=0;j<3;j++){
+const q=0.34+0.21*j, bx=cx+q*ex, by=cy+q*ey, b=(0.12-0.02*j)*front;
+line(bx,by,bx+rx*b*cos(a+1.05),by+ry*b*sin(a+1.05),ink,1.35,0.76);
+line(bx,by,bx+rx*b*cos(a-1.05),by+ry*b*sin(a-1.05),ink,1.35,0.76);
+}
+}
+dot(cx,cy,3.1,ink,0.9);
+}
+for(let i=0;i<32;i++){
+const a=i*2.399963, r=sqrt((i+0.5)/32)*0.94;
+const x=cx+rx*r*cos(a), y=cy+ry*r*sin(a);
+if(r>front){
+dot(x+2*sin(11*u+i),y+2*cos(9*u+i),2.1,blue,0.72);
+}
+}
+arc(cx,cy,87,3.67,4.06,ink,1.7,0.52);
+for(let i=0;i<52;i++){
+const a=2*pi*i/52, b=2*pi*(i+1)/52;
+line(cx+rx*cos(a),cy+ry*sin(a),cx+rx*cos(b),cy+ry*sin(b),blue,1.8,0.86);
+}
+for(let i=0;i<3;i++){
+const y=119+34*i, x=244+8*sin(11*u-i);
+arrow(198-9*flow,y,x+24*flow,y,gold,2,flow*0.94);
+}
+for(let i=0;i<5;i++){
+const x=gx+gw*i/4, y=gy-40*i;
+line(x,44,x,gy,faint,1,0.48);
+line(gx,y,600,y,faint,1,0.48);
+}
+arrow(gx,gy,610,gy,muted,1.5);
+arrow(gx,gy,gx,39,muted,1.5);
+mark(608,264,"f",ink);
+mark(365,42,"ΔS",ink);
+dash(gx,gy,gx+gw,gy-scale*altTotal,violet,1.7,0.77);
+line(gx,gy,gx+gw,gy-scale*total,blue,1.6,0.51);
+ring(gx+gw,gy-scale*total,4.7,blue,1.5,0.92);
+line(gx,gy,px,py,aqua,3.3);
+dash(px,py,px,gy,gold,1,0.56);
+dash(gx,py,px,py,gold,1,0.56);
+dot(gx,gy,3.2,ink,0.83);
+ring(px,py,9,gold,1.4,0.49);
+dot(px,py,4.8,gold);
+meter("环境接热",heat*u,2,"J",blue);
+meter("总熵增",total*u*1000,2,"mJ/K",gold);

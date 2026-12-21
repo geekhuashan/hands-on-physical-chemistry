@@ -1,0 +1,80 @@
+同样膨胀一升，摩擦吃掉多少功？
+无摩擦
+摩擦耗30焦
+推开活塞|看青色气体推着活塞向右走，体积从一升增大，水浴沿途把热送进筒内。|p=\frac{nRT}{V}
+累加小功|右侧亮点沿降压曲线向右移动，青色面积逐格累加，摩擦时红带截走部分功。|\mathrm dW_o=p\,\mathrm dV-\mathrm dE_f
+读出上限|活塞到达两升刻度后停住，对照外功读数，摩擦使输出减少，自由能上限相同。|W_o=nRT\ln(V/V_1)-E_f
+假设零点一零零摩尔理想气体始终处于三百开尔文水浴中，膨胀至两升时无摩擦外功约一百七十三焦，粒子与热流均为示意。
+水浴中的活塞
+曲线下面的功
+缓缓推开活塞
+===画面===
+const u=ease(t,0,0.9), V=1+u, C=0.100*8.314*300, P=C/V, E=30*k*u, W=C*log(V)-E;
+const xp=140+90*u, gx=390+208*u, gy=250-0.65*P, ly=gy+19.5*k;
+box(22,32,270,238,faint,0.28,18);
+frame(22,32,270,238,blue,2,0.6,18);
+line(30,62,284,62,blue,2,0.55);
+for(let i=0;i<8;i++){
+const wx=34+32*i;
+arc(wx,62,8,0,pi,blue,1,0.6);
+}
+box(42,98,224,120,ink,0.07,6);
+box(50,108,xp-50,100,aqua,0.12,3);
+line(48,104,268,104,ink,3);
+line(48,212,268,212,ink,3);
+line(48,104,48,212,ink,3);
+line(268,104,268,126,ink,3);
+line(268,190,268,212,ink,3);
+for(let i=0;i<11;i++){
+const sx=140+9*i;
+line(sx,89,sx,i%5===0?100:95,muted,1.5);
+}
+dash(140,104,140,212,muted,1,0.55);
+dash(230,104,230,212,gold,1,0.45);
+for(let i=0;i<20;i++){
+const col=i%5, row=floor(i/5), phase=2*pi*(2*u+i/20);
+const px=60+(xp-70)*(col+0.5+0.13*sin(phase))/5, py=119+23*row+4*cos(phase);
+dot(px,py,3,aqua,0.9);
+}
+box(xp,106,9,104,muted,1,2);
+line(xp+9,158,xp+30,158,ink,6);
+frame(xp+30,141,24,34,gold,2,1,4);
+arrow(xp+33,134,min(283,xp+52),134,gold,2);
+if(k===1){
+box(xp-3,101,15,8,red,1,2);
+box(xp-3,207,15,8,red,1,2);
+arrow(xp+2,225,xp-17,225,red,2);
+}
+for(let i=0;i<3;i++){
+const hx=71+24*i, hy=259-32*((3*u+i/3)-floor(3*u+i/3));
+arrow(hx,hy,hx,hy-13,gold,2,0.7);
+}
+line(378,250,610,250,muted,2);
+line(390,260,390,60,muted,2);
+mark(610,271,"V",ink);
+mark(368,66,"p",ink);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, mid=(a+b)/2, top=250-0.65*C/(1+mid), used=clip((u-a)*60);
+if(used>0){
+box(390+208*a,top+19.5*k,208*used/60+0.2,250-top-19.5*k,aqua,0.3);
+if(k===1){
+box(390+208*a,top,208*used/60+0.2,19.5,red,0.4);
+}
+}
+line(390+208*a,250-0.65*C/(1+a),390+208*b,250-0.65*C/(1+b),blue,2.5);
+if(k===1){
+line(390+208*a,269.5-0.65*C/(1+a),390+208*b,269.5-0.65*C/(1+b),red,1.5,0.8);
+}
+}
+const dv=0.025, stripx=max(390,gx-208*dv), stripw=max(0.1,gx-stripx);
+box(stripx,ly,stripw,250-ly,gold,0.5);
+dash(gx,gy,gx,250,gold,1,0.8);
+dash(390,gy,gx,gy,muted,1,0.6);
+dot(390,250-0.65*C,4,ink);
+ring(598,250-0.65*C/2,5,muted,1.5);
+dot(gx,gy,5,gold);
+if(k===1){
+dot(gx,ly,4,red);
+}
+meter("体积",V,2,"L",aqua);
+meter("外功",W,0,"J",gold);

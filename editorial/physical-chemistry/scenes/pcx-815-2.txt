@@ -1,0 +1,36 @@
+薄垫的接触热阻占多少？
+换厚硅胶垫
+按算例把三段热阻画成相接的带子。换成更厚的整垫，中间蓝带 L/λ 加长，两条各代表 R꜀ 的金带原样保留。三段温降都除以同一个 q，就能把这三段热阻直接相加。垫厚 2 毫米时，两条金带合起来正好占 Rₐ 的一半。
+===画面===
+const L=0.002+0.002*t
+const rc=0.005
+const mat=L/0.20
+const ra=mat+2*rc
+const x=100
+const a=x+10000*rc
+const b=a+10000*mat
+const c=b+10000*rc
+box(x-35,112,35,76,muted,0.64,4)
+box(c,112,35,76,muted,0.64,4)
+box(x,121,a-x,58,gold,0.49)
+box(a,121,b-a,58,blue,0.24)
+box(b,121,c-b,58,gold,0.49)
+frame(x,121,c-x,58,ink,1,0.55)
+line(a,121,a,179,blue,2)
+line(b,121,b,179,blue,2)
+for(let i=0;i<5;i++){
+const y=127+10*i
+line(x-28,y,x-9,y+6,ink,1,0.3)
+line(c+8,y,c+27,y+6,ink,1,0.3)
+line(x+5,y+4,a-5,y+4,gold,1,0.7)
+line(b+5,y+4,c-5,y+4,gold,1,0.7)
+}
+mark((x+a)/2,96,"R꜀",ink)
+mark((a+b)/2,96,"L/λ",blue)
+mark((b+c)/2,96,"R꜀",ink)
+line(x,210,c,210,ink,2)
+line(x,201,x,219,ink,2)
+line(c,201,c,219,ink,2)
+mark((x+c)/2,239,"Rₐ",ink)
+meter("材料热阻",mat,3,"m²·K/W",blue)
+meter("总热阻",ra,3,"m²·K/W",blue)

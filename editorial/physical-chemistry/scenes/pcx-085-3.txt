@@ -1,0 +1,36 @@
+四笔热量怎么合成总量？
+累加四笔热
+四块方片用同一面积比例表示热量，着色部分是已计入的量。紫色汽化方片填满时添了45.14千焦，把前三笔的15.46千焦加到60.60千焦。从0℃液水出发只省去左边两块，紫块的面积一样大。
+===画面===
+const a=0.42
+const b=6.68
+const c=8.36
+const d=45.14
+const scale=29
+const w1=scale*sqrt(a)
+const w2=scale*sqrt(b)
+const w3=scale*sqrt(c)
+const w4=scale*sqrt(d)
+const f1=clip(4*t)
+const f2=clip(4*t-1)
+const f3=clip(4*t-2)
+const f4=clip(4*t-3)
+const base=237
+line(38,base,598,base,muted,1.5)
+box(55,base-w1*f1,w1,w1*f1,blue,0.55)
+box(115,base-w2*f2,w2,w2*f2,aqua,0.55)
+box(228,base-w3*f3,w3,w3*f3,gold,0.55)
+box(350,base-w4*f4,w4,w4*f4,violet,0.55)
+frame(55,base-w1,w1,w1,blue,2)
+frame(115,base-w2,w2,w2,aqua,2)
+frame(228,base-w3,w3,w3,gold,2)
+frame(350,base-w4,w4,w4,violet,2)
+mark(64,196,"Q₁",ink)
+mark(152,142,"Q₂",ink)
+mark(270,133,"Q₃",ink)
+mark(408,68,"Q₄",ink)
+mark(94,256,"+",muted)
+mark(209,256,"+",muted)
+mark(331,256,"+",muted)
+meter("累计供热",a*f1+b*f2+c*f3+d*f4,2,"kJ",gold)
+meter("汽化供热",d*f4,2,"kJ",violet)

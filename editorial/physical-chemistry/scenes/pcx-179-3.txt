@@ -1,0 +1,35 @@
+能量差怎么换成压力？
+调节进料压差
+示意图用同一个V̄w当矩形的高。紫框面积表示盐造成的每摩尔能量降幅，除以这个高，紫框的宽就是约0.248兆帕。压到0.50兆帕时，金色多出的一块让水向右过膜的自由能变化约为负4.54焦耳每摩尔。
+===画面===
+const volume=18.0*pow(10,-6)
+const loss=-8.314*298*log(0.9982)
+const threshold=loss/volume/1000000
+const pressure=0.20+0.30*t
+const energy=loss-volume*pressure*1000000
+const start=71
+const target=start+1000*threshold
+const edge=start+1000*pressure
+const top=91
+const bottom=211
+box(start,top,min(edge,target)-start,120,blue,0.20)
+if(edge<target){
+box(edge,top,target-edge,120,red,0.24)
+}
+if(edge>target){
+box(target,top,edge-target,120,gold,0.29)
+}
+frame(start,top,target-start,120,violet,2)
+line(edge,top,edge,bottom,gold,4)
+line(49,top,49,bottom,muted,2)
+line(44,top,55,top,muted,2)
+line(44,bottom,55,bottom,muted,2)
+mark(41,65,"V̄w",ink)
+arrow(start,bottom,600,bottom,muted,2)
+dash(target,top,target,63,violet,2)
+mark(target,48,"Π",violet)
+dash(edge,bottom,edge,243,gold,2)
+dot(edge,bottom,5,gold)
+mark(edge,261,"Δp",ink)
+meter("进料压差",pressure,3,"MPa",gold)
+meter("向右能变",energy,2,"J/mol",blue)

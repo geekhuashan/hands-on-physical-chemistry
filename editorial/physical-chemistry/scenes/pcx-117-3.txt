@@ -1,0 +1,28 @@
+为什么两毫摩尔贵四倍？
+增大转移量
+按假设曲率K，把δξ画成琥珀正方形的边，半个K乘上平方就对应整块面积。蓝框圈出1毫摩尔时的0.10焦耳。拖到2毫摩尔，沿两边都能排下两格，四个同样大的方格合计0.40焦耳。
+===画面===
+const d=1+t
+const s=80*d
+const x=240
+const y=228-s
+box(x,y,s,s,gold,0.24)
+box(x,148,80,80,blue,0.15)
+frame(x,y,s,s,gold,2.5)
+line(x+80,y,x+80,228,blue,1.5)
+line(x,148,x+s,148,blue,1.5)
+frame(x,148,80,80,blue,2)
+dash(x,233,x,251,muted,1)
+dash(x+s,233,x+s,251,muted,1)
+line(x,247,x+s,247,gold,2)
+line(x,242,x,252,gold,2)
+line(x+s,242,x+s,252,gold,2)
+dash(216,y,235,y,muted,1)
+dash(216,228,235,228,muted,1)
+line(220,y,220,228,gold,2)
+line(215,y,225,y,gold,2)
+line(215,228,225,228,gold,2)
+mark(189,(y+228)/2,"δξ",ink)
+mark(x+s/2,273,"δξ",ink)
+meter("转移量",d,2,"mmol",blue)
+meter("自由能代价",0.5*200000*(d/1000)*(d/1000),2,"J",gold)

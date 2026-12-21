@@ -1,0 +1,30 @@
+配方变了，算出的k还相同吗？
+改变A初浓度
+蓝色方框的两边都代表A的初浓度a，紫色厚度代表固定的B初浓度b，棱柱体积示意a²b。a加倍时，体积和金箭所示的初速都变为四倍，初速除以a²b所得的k始终为200。
+===画面===
+const q=1+t;
+const s=95*q;
+const x=310-s/2;
+const y=240-s;
+const f=pow(0.001*q,2)*0.005;
+const r=200*f;
+frame(x,y,s,s,blue,3);
+line(x,y,x+60,y-25,violet,3);
+line(x+s,y,x+s+60,y-25,violet,3);
+line(x+s,240,x+s+60,215,violet,3);
+line(x+60,y-25,x+s+60,y-25,violet,3);
+line(x+s+60,y-25,x+s+60,215,violet,3);
+for(let i=0;i<5;i++){
+const xx=x+s*i/5;
+line(xx,y,xx,240,blue,1,0.4);
+line(x,y+s*i/5,x+s,y+s*i/5,blue,1,0.4);
+}
+arrow(x,253,x+s,253,gold,3);
+arrow(x-18,240,x-18,y,gold,3);
+mark(310,275,"a",blue);
+mark(x-38,(y+240)/2,"a",blue);
+mark(x+s+83,y-13,"b",violet);
+mark(570,142,"r₀",gold);
+arrow(535,240,535,240-35*q*q,gold,4);
+meter("初速",r*1000000,2,"μmol/(L·s)",gold);
+meter("速率常数",r/f,0,"L²·mol⁻²·s⁻¹",violet);

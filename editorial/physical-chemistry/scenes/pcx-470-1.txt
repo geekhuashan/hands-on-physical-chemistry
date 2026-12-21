@@ -1,0 +1,39 @@
+氢离子接到电子后占哪儿？
+让氢靠近阴极
+蓝色H⁺从酸液进入凹位，紫色e⁻从金属内部抵达槽底。电子在界面转移后，槽底位点被青绿的H*占据，空位从一个减为零，氢仍吸附在金属表面。
+===画面===
+const approach = min(1,t/0.72)
+const joined = t>=0.72
+const hx = lerp(148,320,approach)
+const hy = lerp(87,181,approach)
+const ex = lerp(498,320,approach)
+const ey = lerp(232,196,approach)
+box(94,175,201,77,muted,0.22,3)
+box(345,175,201,77,muted,0.22,3)
+box(295,196,50,56,muted,0.22)
+line(94,175,295,175,ink,3)
+line(345,175,546,175,ink,3)
+line(295,175,295,196,ink,3)
+line(345,175,345,196,ink,3)
+line(295,196,345,196,ink,3)
+for(let i=0;i<15;i++){
+const x = 110+30*i
+line(x,224,x+12,212,muted,1,0.48)
+line(x,245,x+12,233,muted,1,0.48)
+}
+if (joined){
+dot(320,181,15,aqua)
+mark(320,137,"H*",aqua)
+}else{
+dash(148,87,320,181,blue,1,0.36)
+dash(498,232,320,196,violet,1,0.45)
+dot(hx,hy,11,blue)
+dot(ex,ey,6,violet)
+mark(hx,hy-28,"H⁺",blue)
+mark(ex+25,ey+28,"e⁻",violet)
+if (hx<292){
+mark(320,181,"*",ink)
+}
+}
+meter("表面空位",joined?0:1,0,"个",blue)
+meter("吸附氢",joined?1:0,0,"个",aqua)

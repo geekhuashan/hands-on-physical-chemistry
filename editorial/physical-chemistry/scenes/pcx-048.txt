@@ -1,0 +1,76 @@
+同样通电一分钟，哪口锅升温更多？
+普通外壳
+加厚保温层
+合盖通电|沿蓝色电线看到锅底加热盘，两种外壳下它都以相同功率把电能送进锅内。|W=P\tau
+扣掉散热|红箭头从锅盖和侧壁指向室内，右图蓝线与青线之间的距离就是累计散热。|\Delta U=P\tau-Q_o
+换算温升|沿青线读出留下的能量，再除以整锅热容，左边温度计就能读出升温几度。|\Delta T=\frac{\Delta U}{C}
+合盖且无物质进出，假设散热功率随时间线性增加，整锅热容为四千焦每开，普通外壳通电一分钟升温七度。
+电饭煲剖面
+锅的能量收支
+延长通电时间
+===画面===
+const u=min(1,t/0.94), seconds=60*u, input=600*seconds, lossMax=k===0?8000:4000;
+const stored=input-lossMax*u*u, rise=stored/4000, flow=(k===0?1:0.5)*u;
+const gx=370, gy=251, span=226, scale=0.005, px=gx+span*u, yIn=gy-scale*input, yNet=gy-scale*stored;
+box(61,101,189,145,muted,0.28,32);
+frame(61,101,189,145,muted,2,0.85,32);
+box(78,104,155,118,violet,k===0?0.1:0.48,20);
+frame(78,104,155,118,violet,k===0?2:8,k===0?0.38:0.85,20);
+box(91,108,129,98,blue,0.23,15);
+frame(91,108,129,98,blue,2,0.95,15);
+box(97,145,117,54,aqua,0.23+0.37*rise/8,11);
+line(98,145,213,145,aqua,2,0.85);
+for(let i=0;i<20;i++){
+const rx=108+23*(i%5)+3*(floor(i/5)%2), ry=157+11*floor(i/5);
+oval(rx,ry,4,1.7,ink,0.75);
+}
+box(100,210,111,10,gold,0.26+0.65*u,5);
+line(100,215,211,215,gold,2,0.7);
+line(101,215,50,215,blue,3,0.8);
+line(50,215,50,257,blue,3,0.8);
+arrow(50+30*u,215,70+30*u,215,blue,2,0.35+0.65*u);
+box(83,92,145,20,muted,0.95,9);
+line(91,109,220,109,ink,1,0.65);
+box(134,81,43,11,muted,0.92,4);
+dash(86,116,86,224,aqua,1,0.65);
+dash(225,116,225,224,aqua,1,0.65);
+dash(86,224,225,224,aqua,1,0.65);
+if(u>0){
+arrow(111,88,111-9*flow,87-34*flow,red,2,0.25+0.75*flow);
+arrow(196,88,196+9*flow,87-34*flow,red,2,0.25+0.75*flow);
+arrow(251,155,252+32*flow,155,red,2,0.25+0.75*flow);
+}
+box(264,174,10,60,muted,0.3,5);
+frame(264,174,10,60,muted,1,0.8,5);
+line(269,231,269,231-6*rise,gold,4,0.95);
+ring(269,231,3,aqua,1,0.9);
+dot(269,236,7,gold,0.95);
+for(let i=0;i<8;i++){
+const ty=225-6*i;
+line(277,ty,282,ty,muted,1,0.75);
+}
+for(let i=0;i<4;i++){
+const gridY=gy-45*(i+1);
+line(gx,gridY,600,gridY,faint,1,0.55);
+}
+arrow(gx,gy,607,gy,muted,1.5,0.9);
+arrow(gx,gy,gx,43,muted,1.5,0.9);
+mark(353,50,"E",ink);
+mark(606,270,"τ",ink);
+dot(gx,gy,3,aqua);
+line(gx,gy,596,71,blue,1.5,0.45);
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40, q=a*u, r=b*u;
+line(gx+span*a,gy-scale*(36000*a-lossMax*a*a),gx+span*b,gy-scale*(36000*b-lossMax*b*b),aqua,1.5,0.35);
+line(gx+span*q,gy-scale*(36000*q-lossMax*q*q),gx+span*r,gy-scale*(36000*r-lossMax*r*r),aqua,3,0.96);
+}
+if(u>0){
+line(gx,gy,px,yIn,blue,2.5,0.95);
+dash(px,yNet,px,gy,muted,1,0.65);
+dash(gx,yNet,px,yNet,muted,1,0.52);
+line(px,yIn,px,yNet,red,3,0.92);
+dot(px,yIn,3,blue);
+}
+dot(px,yNet,4,gold);
+meter("温升",rise,2,"K",gold);
+meter("净储能",stored/1000,2,"kJ",aqua);

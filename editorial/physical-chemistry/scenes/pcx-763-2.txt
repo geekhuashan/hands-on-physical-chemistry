@@ -1,0 +1,38 @@
+半径减半，桥怎么多出八倍？
+缩小取样体积
+金线表示颗粒半径a。缩小颗粒时，取样盒的长宽高也同比缩小，固体体积分数、颗粒数和连接数都保持不变。半径减半，体积V变为八分之一，同样多的桥对应八倍的体积桥密度。
+===画面===
+const a=20-10*t;
+const s=a/20;
+const w=270*s;
+const h=150*s;
+const d=70*s;
+const x=320-w/2-d/2;
+const y=165-h/2+d/2;
+const nc=2/pow(a*0.000001,3)/100000000000000;
+line(x,y,x+d,y-d,faint,2);
+line(x+w,y,x+w+d,y-d,faint,2);
+line(x,y+h,x+d,y+h-d,faint,2);
+frame(x+d,y-d,w,h,muted,2);
+for(let i=0;i<27;i++){
+const ix=i%3;
+const iy=floor(i/3)%3;
+const iz=floor(i/9);
+const px=x+(ix+0.5)*w/3+(iz+0.5)*d/3;
+const py=y+(iy+0.5)*h/3-(iz+0.5)*d/3;
+if(ix<2){
+line(px,py,px+w/3,py,aqua,2,0.6);
+}
+if(iy<2){
+line(px,py,px,py+h/3,aqua,2,0.6);
+}
+dot(px,py,11*s,gold,0.75);
+}
+frame(x,y,w,h,ink,2);
+line(x+w,y+h,x+w+d,y+h-d,ink,2);
+mark(320,30,"V",ink);
+const ax=x+w+d+26;
+line(ax,165,ax+11*s,165,gold,3);
+mark(ax+5.5*s,191,"a",gold);
+meter("颗粒半径",a,1,"μm",gold);
+meter("桥数尺度",nc,2,"10¹⁴ m⁻³",aqua);

@@ -1,0 +1,72 @@
+差一度拉直，为什么多一种振动？
+夹角180°
+夹角179°
+数坐标|看左侧三颗珠心，每颗都有三个位置坐标，整串开始绕水平轴转，先记下九个自由度。|f=3a=9
+辨转动|盯住金色端珠与灰色初态，右侧沿轴看轨迹，扫出圆弧才算这个轴上的整体转动。|f_v=9-3-f_r
+算余数|下方九格依次扣去青色平动和紫色转动，蓝格留下振动，直线四格而浅弯三格。|f_{v,\mathrm{lin}}=4,\quad f_{v,\mathrm{bent}}=3
+假设自由三原子在平衡构型附近小振动，179°端珠离轴约为轴向半长的0.873%，画中横向位移放大示意，转动不改变珠距。
+三珠绕轴
+沿轴看端珠
+绕轴转动
+===画面===
+const u=ease(t,0,0.9), p=1.5*pi*u, h=k*35, q=k*sin(pi/360), r=k*66;
+const sx=14*k*sin(p), sy=h*cos(p), ex=240+sx, ey=145+sy, bx=70+sx, by=145+sy;
+const dx=2*q*sin(p/2)*100, px=484+r*sin(p), py=118+r*cos(p);
+const reveal=ease(t,0.64,0.88), turn=2+k;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(30,239,284,239,faint,1);
+line(45,249,269,249,faint,1);
+line(58,230,44,260,faint,1);
+line(155,230,155,260,faint,1);
+line(252,230,266,260,faint,1);
+dash(37,145,275,145,muted,1.5);
+arrow(258,145,280,145,muted,2);
+mark(277,126,"x",muted);
+for(let i=0;i<48;i++){
+const a=2*pi*i/48, b=2*pi*(i+1)/48;
+line(70+14*k*sin(a),145+h*cos(a),70+14*k*sin(b),145+h*cos(b),faint,1);
+line(240+14*k*sin(a),145+h*cos(a),240+14*k*sin(b),145+h*cos(b),faint,1);
+}
+line(70,145+h,155,145,muted,5,0.35);
+line(155,145,240,145+h,muted,5,0.35);
+ring(70,145+h,13,muted,1.5,0.6);
+ring(240,145+h,13,muted,1.5,0.6);
+for(let i=0;i<48;i++){
+const a=p*i/48, b=p*(i+1)/48;
+line(240+14*k*sin(a),145+h*cos(a),240+14*k*sin(b),145+h*cos(b),gold,3,0.7);
+}
+line(bx,by,155,145,blue,7);
+line(155,145,ex,ey,blue,7);
+dot(bx,by,15,aqua);
+ring(bx,by,15,ink,1.5,0.75);
+dot(155,145,18,blue);
+ring(155,145,18,ink,1.5,0.75);
+dot(ex,ey,15,gold);
+ring(ex,ey,15,ink,1.5,0.85);
+arc(155,78,23,-0.7,3.9,muted,2);
+arrow(137,61,132,72,muted,2);
+line(392,118,576,118,muted,1.5);
+arrow(484,210,484,28,muted,1.5);
+mark(586,118,"z",muted);
+mark(484,25,"y",muted);
+ring(484,118,66,faint,1);
+for(let i=0;i<60;i++){
+const a=p*i/60, b=p*(i+1)/60;
+line(484+r*sin(a),118+r*cos(a),484+r*sin(b),118+r*cos(b),gold,3);
+}
+line(484,118,484,118+r,muted,2,0.7);
+line(484,118,px,py,blue,2);
+dash(px,py,484,py,muted,1);
+dash(px,py,px,118,muted,1);
+line(484,118+r,px,py,aqua,3);
+ring(484,118+r,6,muted,2);
+dot(484,118,4,ink);
+dot(px,py,7,gold);
+for(let i=0;i<9;i++){
+const c=i<3?aqua:i<3+turn?violet:blue;
+frame(374+25*i,246,18,19,muted,1,0.65,3);
+box(376+25*i,248,14,15,c,0.25+0.75*reveal,2);
+}
+meter("转角",p*180/pi,0,"°",gold);
+meter("端珠位移",dx,3,"%",aqua);

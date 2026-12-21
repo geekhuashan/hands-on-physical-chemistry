@@ -1,0 +1,35 @@
+为什么两格都有珠才减J？
+增强两格吸引
+示意取ε＝kT。两枚蓝珠各对应一支向上的金箭头，合起来是2ε。两格都占时，s₁s₂才等于1，底下的红箭头才代表减去J。拖到末端，红箭头抵掉一次占据代价，E₁₁就从2kT降到kT。
+===画面===
+const j=t
+const tip=147+56*j
+frame(79,59,242,116,muted,2,1,14)
+line(200,60,200,174,muted,2)
+line(91,157,188,157,muted,3)
+line(212,157,309,157,muted,3)
+oval(140,157,24,6,ink,0.12)
+oval(260,157,24,6,ink,0.12)
+dot(140,133,22,blue)
+dot(260,133,22,blue)
+oval(133,125,7,5,faint,0.85)
+oval(253,125,7,5,faint,0.85)
+line(163,133,237,133,gold,2+4*j,0.25+0.75*j)
+mark(140,87,"s₁",ink)
+mark(260,87,"s₂",ink)
+dash(338,147,594,147,muted)
+dash(338,259,594,259,muted)
+arrow(365,259,408,203,gold,3)
+arrow(408,203,451,147,gold,3)
+mark(380,220,"ε",ink)
+mark(420,164,"ε",ink)
+line(451,147,485,147,muted,2)
+if(j>0.015){
+arrow(485,147,485,tip,red,3)
+}
+mark(485,114,"J",red)
+line(485,tip,549,tip,blue,3)
+dot(549,tip,5,blue)
+mark(579,tip,"E₁₁",ink)
+meter("吸引强度",j,2,"kT",red)
+meter("双占能量",2-j,2,"kT",blue)

@@ -1,0 +1,37 @@
+割线为什么会贴近切线？
+缩窄取样段
+在 330 K 的蓝线上，两个金点对称地靠近中点。横向虚线对应 ΔVₘ，竖向红箭头对应压缩时升高的 Δp。间距从每摩尔 64 毫升缩到约 5 毫升，两点间的平均斜率就越来越接近中点的切线斜率。
+===画面===
+const b=0.00004
+const a=0.36
+const rt=8.31*330
+const c=4.4*b
+const h=b*lerp(0.8,0.06,t)
+const vl=c-h
+const vr=c+h
+const pl=(rt/(vl-b)-a/(vl*vl))/1000000
+const pr=(rt/(vr-b)-a/(vr*vr))/1000000
+const xl=92+(vl/b-3.2)*190
+const xr=92+(vr/b-3.2)*190
+const yl=223-(pl-7.7)*110
+const yr=223-(pr-7.7)*110
+arrow(80,240,590,240,muted,1.5)
+arrow(80,240,80,32,muted,1.5)
+for(let i=0;i<48;i++){
+const u=3.2+i*0.05
+const w=u+0.05
+const p0=(rt/(b*(u-1))-a/(b*b*u*u))/1000000
+const p1=(rt/(b*(w-1))-a/(b*b*w*w))/1000000
+line(92+i*9.5,223-(p0-7.7)*110,92+(i+1)*9.5,223-(p1-7.7)*110,blue,2.5)
+}
+dash(xl,yl,xl,240,faint,1.5)
+dash(xr,yr,xr,240,faint,1.5)
+dash(xl,yr,xr,yr,muted,1.5)
+arrow(xl,yr,xl,yl,red,2)
+line(xl,yl,xr,yr,gold,2.5)
+dot(xl,yl,4,gold)
+dot(xr,yr,4,gold)
+mark(52,41,"p",muted)
+mark(580,265,"Vₘ",muted)
+meter("体积间距",2*h*1000000,1,"mL/mol",gold)
+meter("割线斜率",(pr-pl)/((vr-vl)*1000),1,"MPa/(L/mol)",blue)

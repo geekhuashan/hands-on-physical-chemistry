@@ -1,0 +1,31 @@
+浅色少了，热正向有多慢？
+改变深浅比例
+把蓝色浅分子和金色深分子看作示意。浅色浓度c_A从1.0降到0.6，蓝箭头也缩到原来的六成，因为k_f固定，j_f跟着乘同一个数。深色分子增多，逆向的金箭头就伸长。
+===画面===
+const cA=1-0.4*t
+const cB=3-cA
+const jf=0.020*cA
+const jr=0.010*cB
+const xf=360+170*jf/0.024
+const xr=548-170*jr/0.024
+frame(72,69,237,165,ink,2,1,22)
+box(137,58,107,15,faint,1,4)
+frame(137,58,107,15,ink,2,1,4)
+line(85,103,296,103,aqua,2)
+for(let i=0;i<30;i++){
+const x=103+35*(i-6*floor(i/6))
+const y=122+23*floor(i/6)
+const a=clip(10*cA-i)
+oval(x,y,8,5,gold,1-a)
+oval(x,y,6,7,blue,a)
+}
+dash(360,107,548,107,muted,1)
+dash(360,188,548,188,muted,1)
+arrow(360,107,xf,107,blue,5)
+arrow(548,188,xr,188,gold,5)
+mark(331,107,"A",ink)
+mark(575,188,"B",ink)
+mark(453,78,"j_f",blue)
+mark(453,222,"j_r",gold)
+meter("热正向",jf,3,"毫摩尔/升/秒",blue)
+meter("热逆向",jr,3,"毫摩尔/升/秒",gold)

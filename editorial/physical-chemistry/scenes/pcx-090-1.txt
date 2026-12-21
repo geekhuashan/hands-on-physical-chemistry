@@ -1,0 +1,33 @@
+原子停下时，能量去哪了？
+移动振动相位
+蓝点示意一个方向的谐振动，虚线是平衡位置。右侧两块正方形的面积分别代表½mvₓ²和½κx²。拖到折返点，速度箭头消失，位移方块最大。回到中央则反过来，两块面积之和始终相同。
+===画面===
+const p=2*pi*t;
+const q=cos(p);
+const s=sin(p);
+const x=180+95*q;
+const a=100*abs(s);
+const b=100*abs(q);
+dash(180,52,180,245,muted,1);
+line(60,161,300,161,muted,2);
+line(85,153,85,169,muted,2);
+line(275,153,275,169,muted,2);
+ring(180,161,17,faint,2);
+arrow(180,211,x,211,gold,3);
+dot(x,161,15,blue);
+if(abs(s)>0.015){
+arrow(x,132,x-68*s,132,aqua,4);
+}
+line(x,180,x,218,gold,1);
+mark(180,244,"x",gold);
+mark(180,91,"vₓ",aqua);
+frame(345,85,100,100,faint,1);
+frame(490,85,100,100,faint,1);
+box(345,185-a,a,a,aqua,0.65);
+box(490,185-b,b,b,gold,0.65);
+mark(395,220,"vₓ²",aqua);
+mark(540,220,"x²",gold);
+line(345,185,445,185,muted,1);
+line(490,185,590,185,muted,1);
+meter("动能占比",s*s*100,1,"%",aqua)
+meter("势能占比",q*q*100,1,"%",gold)

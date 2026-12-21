@@ -1,0 +1,36 @@
+添气后为什么还要扣一个B？
+添入二氧化碳
+示意从1摩尔开始，只添二氧化碳，左方金色横竖两条对应分子里新增的两份配对。右框用总量n作宽，蓝色旧配对摊到更宽，添到1.4摩尔时高度只剩原来的约七成。这份反向变化在求导时就是减B。
+===画面===
+const added = 0.40*t
+const n = 1+added
+const ni = 0.20+added
+const scale = 134
+const old = scale
+const extra = scale*added
+const side = scale*n
+const base = 235
+const sum = -100*ni*ni-50*ni*0.80
+const oldHeight = 36/n
+const totalHeight = -3*sum/n
+const newHeight = totalHeight-oldHeight
+box(66,52,old,old,blue,0.24)
+frame(66,52,old,old,blue,2)
+if (extra>0) {
+box(66+old,52,extra,old,gold,0.48)
+box(66,52+old,old,extra,gold,0.48)
+box(66+old,52+old,extra,extra,gold,0.78)
+}
+frame(66,52,side,side,ink,2)
+mark(133,32,"Σ",blue)
+arrow(274,142,326,142,muted,2)
+box(357,base-oldHeight,side,oldHeight,blue,0.4)
+if (newHeight>0) {
+box(357,base-totalHeight,side,newHeight,gold,0.48)
+}
+frame(357,base-totalHeight,side,totalHeight,ink,2)
+dash(345,base-36,357+side,base-36,muted,1)
+line(357,base+10,357+side,base+10,muted,2)
+mark(357+side/2,263,"n",ink)
+meter("总摩尔数",n,2,"mol",blue)
+meter("总体积修正",sum/n,1,"cm³",ink)

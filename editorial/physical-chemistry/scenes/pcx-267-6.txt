@@ -1,0 +1,33 @@
+为什么减完会剩负385.2？
+调高水温
+把两项焦耳数想成等臂秤上的载荷。左边金盘代表ΔH，始终是2000焦耳。升到298.15开尔文，右边蓝盘的TΔS增至2385.2焦耳，压低右端。左减右得到负385.2焦耳，就是这里的ΔG。
+===画面===
+const T=288.15+10*t
+const H=2000
+const TS=T*8
+const G=H-TS
+const a=-G/1350
+const dx=178*cos(a)
+const dy=178*sin(a)
+const xL=320-dx
+const xR=320+dx
+const yL=116-dy
+const yR=116+dy
+const rL=30
+const rR=30*sqrt(TS/H)
+dash(119,116,521,116,muted,1)
+line(320,116,280,249,ink,3)
+line(320,116,360,249,ink,3)
+line(261,249,379,249,ink,3)
+line(xL,yL,xR,yR,ink,5)
+dot(320,116,7,ink)
+line(xL,yL,xL,yL+30,muted,2)
+line(xR,yR,xR,yR+30,muted,2)
+oval(xL,yL+30+rL,rL,rL,gold,0.72)
+oval(xR,yR+30+rR,rR,rR,blue,0.64)
+mark(xL,yL+30+rL,"ΔH",ink)
+mark(xR,yR+30+rR,"TΔS",ink)
+arrow(xR+57,yR+5,xR+57,yR+5-G*0.12,red,3)
+mark(xR+57,yR-16,"ΔG",red)
+meter("温度乘熵变",TS,1,"J",blue)
+meter("自由能变",G,1,"J",red)

@@ -1,0 +1,36 @@
+共有的K，怎么收进P里？
+提高内水浓度
+膜厚固定为4纳米，K为0.01。两端膜相浓度都由相邻水相浓度乘K，因此可把K与扩散系数和膜厚合并为固定的P。外水浓度保持为零，内水浓度翻倍时，净通量和箭长也翻倍。
+===画面===
+const c=0.5+0.5*t;
+const p=0.0000001;
+const j=p*c;
+const travel=170*j/0.0000001;
+box(45,67,198,172,blue,0.05);
+box(397,67,198,172,aqua,0.04);
+box(250,83,140,140,gold,0.07);
+for(let i=0;i<10;i++){
+const y=81+16*i;
+dot(250,y,6,gold);
+dot(390,y,6,gold);
+line(257,y-2,310,y-4,gold,1.5);
+line(257,y+2,310,y+4,gold,1.5);
+line(383,y-2,330,y-4,gold,1.5);
+line(383,y+2,330,y+4,gold,1.5);
+}
+for(let i=0;i<24;i++){
+const col=i-4*floor(i/4);
+const row=floor(i/4);
+const x=80+36*col/sqrt(c);
+const y=95+24*row;
+dot(x,y,3,blue,0.75);
+}
+const phase=4*t-floor(4*t);
+dot(258+124*phase,153,4,aqua);
+arrow(402,153,402+travel,153,aqua,4);
+mark(140,40,"c₁",blue);
+mark(496,40,"c₂",aqua);
+mark(320,40,"P",ink);
+mark(402+travel/2,123,"J",aqua);
+meter("水相浓差",c,2,"mol/m³",blue);
+meter("净通量",j*1000000000,0,"nmol/(m²·s)",aqua);

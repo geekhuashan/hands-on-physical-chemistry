@@ -1,0 +1,73 @@
+灌进同量氮气，哪边的平衡会动？
+锁住活塞
+恒压活塞
+看活塞|紫色氮气从管口进入气筒，先看活塞有没有让出空间，再看压力表指针如何转动。|P=\sum_i p_i
+算分压|蓝色单体和青色二聚体暂时各保持原数，用各自的初始分压除以当前的容积倍数。|p_i'=p_i/\lambda
+判平衡|沿金点读反应商与平衡常数之比，分母的稀释因子要平方，读数超过一就预示二聚体解离。|Q'/K=\lambda
+假设三百开尔文下各气体理想，画面只示意充气稀释，充入零点二零零摩尔氮气后，恒压时反应商与平衡常数之比为二。
+充氮气筒
+反应商轨迹
+缓缓充入氮气
+===画面===
+const u=ease(t,0,0.94), dose=0.200*u, lambda=1+k*u, pressure=2*(1+u)/lambda;
+const piston=44+105*lambda, initial=149, dial=pi*(1.16+0.34*(pressure-2));
+box(44,118,piston-44,116,blue,0.13,3);
+box(44,118,piston-44,116,violet,0.10*u,3);
+line(44,116,284,116,muted,4);
+line(44,236,284,236,muted,4);
+line(44,116,44,236,muted,5);
+for(let i=0;i<11;i++){
+const tick=44+21*i, tickLength=2+i-5*floor(i/5)===2?9:5;
+line(tick,239,tick,239+tickLength,muted,1,0.65);
+}
+line(116,92,116,115,muted,5);
+ring(116,64,27,muted,2);
+arc(116,64,21,1.16*pi,1.84*pi,blue,2,0.8);
+for(let i=0;i<5;i++){
+const angle=pi*(1.16+0.17*i);
+line(116+17*cos(angle),64+17*sin(angle),116+22*cos(angle),64+22*sin(angle),muted,1);
+}
+line(116,64,116+19*cos(dial),64+19*sin(dial),gold,2);
+dot(116,64,3,gold);
+line(64,78,64,140,muted,8);
+line(64,78,64,140,violet,3,0.4);
+arrow(64,83,64,110,violet,2,0.9);
+dash(initial,122,initial,231,ink,1,0.4);
+for(let i=0;i<20;i++){
+const cell=i*7-20*floor(i*7/20), row=floor(cell/5), col=cell-5*row;
+const px=44+(piston-44)*(0.11+0.195*col+0.024*sin(38*t+i*2)), py=137+26*row+4*cos(32*t+i*3);
+const visibility=i<10?1:clip(10*u-(i-10));
+if(i<5){
+dot(px,py,4.5,blue);
+}else if(i<10){
+oval(px-2.5,py,4,3.5,aqua);
+oval(px+2.5,py,4,3.5,aqua);
+}else{
+dot(px,py,3.5,violet,visibility);
+}
+}
+box(piston,120,7,112,muted,1,2);
+line(piston+7,176,piston+27,176,muted,4);
+if(k===0){
+frame(172,167,12,18,gold,2,2);
+}else{
+arrow(piston-33,101,piston+5,101,gold,2,0.45+0.55*u);
+}
+const gx=382, gy=232, baseline=189, span=211, rise=107, currentX=gx+span*u, currentY=baseline-rise*(lambda-1);
+arrow(gx,gy,606,gy,muted,1.5);
+arrow(gx,gy,gx,48,muted,1.5);
+mark(604,254,"n",ink);
+mark(407,42,"Q'/K",ink);
+dash(gx,baseline,gx+span,baseline,faint,1,0.8);
+dash(gx,baseline-rise,gx+span,baseline-rise,faint,1,0.55);
+line(gx,baseline,gx+span,baseline-rise*k,blue,2,0.48);
+line(gx,baseline,currentX,currentY,aqua,3);
+dash(currentX,gy,currentX,currentY,muted,1,0.8);
+if(k===1){
+dash(gx,currentY,currentX,currentY,gold,1,0.55);
+}
+ring(gx,baseline,5,ink,1.5,0.8);
+dot(currentX,currentY,5,gold);
+ring(currentX,currentY,9,gold,1,0.45);
+meter("总压",pressure,2,"bar",blue);
+meter("反应商比",lambda,2,"",gold);

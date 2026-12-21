@@ -1,0 +1,35 @@
+游离比例为什么要平方？
+加水降低浓度
+假设K_c保持每摩尔1000升，虚线方框的边长示意1。蓝方块两边都取游离比例1−α，面积就是分母的平方。加水使c₀从每升1降到0.1毫摩尔，α约从0.382降到0.084，蓝面积变大，左边比值便随右边一起降低。
+===画面===
+const c=lerp(1,0.1,t);
+const q=c;
+const a=2*q/(1+2*q+sqrt(1+4*q));
+const u=1-a;
+const x=205;
+const y=48;
+const side=200;
+const w=side*u;
+const top=y+side-w;
+dash(x,y,x+side,y,faint,2);
+dash(x+side,y,x+side,y+side,faint,2);
+dash(x,y,x,y+side,faint,2);
+dash(x,y+side,x+side,y+side,faint,2);
+box(x,top,w,w,blue,0.16);
+frame(x,top,w,w,blue,2);
+for(let i=1;i<5;i++){
+const f=i/5;
+line(x+w*f,top,x+w*f,y+side,blue,1,0.25);
+line(x,top+w*f,x+w,top+w*f,blue,1,0.25);
+}
+line(x,270,x+w,270,blue,2);
+line(x,265,x,275,blue,2);
+line(x+w,265,x+w,275,blue,2);
+mark(x+w/2,289,"1−α",blue);
+line(435,y,435,top,gold,3);
+line(430,y,440,y,gold,2);
+line(430,top,440,top,gold,2);
+mark(469,(y+top)/2,"α",gold);
+mark(305,28,"1",muted);
+meter("总浓度",c,2,"mmol/L",blue);
+meter("左边比值",a/(u*u),2,"",gold);

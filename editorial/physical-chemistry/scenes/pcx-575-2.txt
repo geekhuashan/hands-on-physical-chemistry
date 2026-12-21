@@ -1,0 +1,35 @@
+一小片的消耗怎么累起来？
+推进放置时间
+示意托盘里，每格代表1微摩尔每升的抑制剂。每过1小时，就有一格从青色变成琥珀色，表示用掉了1格。到第6小时，用掉的6格就是速率乘时间，从初量12格里减去它们，剩下的青格就是cᵢ。
+===画面===
+const elapsed = 12*t
+const initial = 12
+const rate = 1
+const used = rate*elapsed
+const remaining = initial-used
+oval(320,169,276,85,faint,0.85)
+oval(320,159,276,85,blue,0.14)
+oval(320,154,260,68,aqua,0.14)
+arc(320,300,0,0,0,faint,1,0)
+frame(64,103,512,104,blue,2,0.54,22)
+line(85,122,555,122,blue,1,0.42)
+line(85,187,555,187,blue,1,0.42)
+for(let i=0;i<12;i++){
+const x = 81+40*i
+const f = clip(used-i)
+box(x,133,38,43,aqua,0.78,4)
+if(f>0){
+box(x,133,38*f,43,gold,1,2)
+}
+frame(x,133,38,43,ink,1,0.36,4)
+}
+const cursor = 81+40*used
+dash(cursor,120,cursor,193,ink,2,0.8)
+arrow(cursor,231,cursor,196,gold,3)
+line(81,73,559,73,muted,1)
+line(81,73,81,92,muted,1)
+line(559,73,559,92,muted,1)
+mark(320,49,"cᵢ₀",ink)
+mark(cursor,251,"t",ink)
+meter("放置时间",elapsed,1,"小时",gold)
+meter("剩余浓度",remaining,1,"微摩尔每升",blue)

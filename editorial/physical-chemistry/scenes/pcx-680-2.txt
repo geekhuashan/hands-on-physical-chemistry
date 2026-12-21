@@ -1,0 +1,35 @@
+减掉的是哪张面？
+扩大对照片
+左边红线圈出分离前的 SL，右边蓝线和青绿线圈出分离后新增的两张面。取 60° 的玻璃，面积从半平方厘米加倍，总功从 5.4 增到 10.8 微焦耳。三笔都乘同一个 A，除以 A 就只剩每平方米的差额。
+===画面===
+const a = 0.5 + 0.5*t
+const w = 180*a
+const x = 58
+const y = 389
+box(44,100,217,43,blue,0.17,4)
+frame(44,100,217,43,blue,2,0.65,4)
+box(44,143,217,53,aqua,0.22,4)
+line(44,143,261,143,muted,2)
+box(375,64,217,39,blue,0.17,4)
+frame(375,64,217,39,blue,2,0.65,4)
+box(375,183,217,53,aqua,0.22,4)
+line(375,183,592,183,aqua,2,0.55)
+line(x,143,x+w,143,red,6)
+line(y,103,y+w,103,blue,6)
+line(y,183,y+w,183,aqua,6)
+dash(x+w,151,x+w,221,muted,1)
+dash(y+w,111,y+w,175,muted,1)
+dash(x,153,x,221,muted,1)
+dash(y,111,y,175,muted,1)
+line(x,221,x+w,221,gold,2)
+line(y,143,y+w,143,gold,2)
+mark(x+w/2,250,"A",gold)
+mark(y+w/2,143,"A",gold)
+mark(153,73,"SL",red)
+mark(484,39,"SV",blue)
+mark(484,262,"LV",aqua)
+mark(305,190,"−",red)
+mark(333,190,"+",ink)
+arrow(280,143,355,143,ink,2)
+meter("取样面积",a,2,"cm²",gold)
+meter("分离功",10.8*a,1,"μJ",blue)

@@ -1,0 +1,27 @@
+升温后，为什么等得更短？
+升高绝对温度
+示意中，紫箭头是固定的能垒 E，金箭头是 RT。假设温度从250升到400开尔文，金箭头变长，−E/(RT) 就更接近零，跃迁速率 k 变大，平均等待时间 τ≈1/k 就变短。
+===画面===
+const T=250+150*t
+const E=5000
+const RT=8.314*T
+const rate=10*exp(-E/RT)
+const thermal=132*RT/E
+dash(102,216,542,216,faint,1)
+dash(111,84,322,84,muted,1)
+for(let i=0;i<60;i++){
+const a=i/60
+const b=(i+1)/60
+const ya=216-132*pow(sin(pi*a),2)
+const yb=216-132*pow(sin(pi*b),2)
+line(102+440*a,ya,102+440*b,yb,ink,3)
+}
+arrow(136,216,136,84,violet,3)
+arrow(502,216,502,216-thermal,gold,4)
+dash(502,216-thermal,551,216-thermal,gold,1)
+dot(102,216,7,blue)
+ring(322,84,6,violet,2)
+mark(109,150,"E",violet)
+mark(565,216-thermal,"RT",gold)
+meter("跃迁速率",rate,2,"s⁻¹",blue)
+meter("平均等待",1/rate,2,"s",violet)

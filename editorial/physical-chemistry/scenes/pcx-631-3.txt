@@ -1,0 +1,44 @@
+竖条切细，为什么数得更准？
+把竖条切细
+低档先看闪光后十纳秒，青线的高度Ｊ表示内转变通量。每条用左端通量乘时间宽度估算人数，红角是多算的部分。切细时红角合计缩小，青色面积给出这段人数。再计入后续面积并除以初始人数，就得到内转变份额。
+===画面===
+const count = 5+floor(35*t)
+const width = 10/count
+const flux = 300000000000000
+const exact = 750000*(1-exp(-4))
+const upper = flux*width/1000000000*(1-exp(-4))/(1-exp(-0.4*width))
+arrow(65,250,598,250,muted,2)
+arrow(65,250,65,27,muted,2)
+dash(65,50,585,50,faint,1)
+dash(585,50,585,250,muted,1)
+for(let i=0;i<40;i++){
+if(i<count){
+const left = i*width
+const top = 250-200*exp(-0.4*left)
+const step = width/64
+for(let j=0;j<64;j++){
+const a = left+j*step
+const midpoint = a+step/2
+const y = 250-200*exp(-0.4*midpoint)
+box(65+52*a,top,52*step,y-top,red,0.44)
+box(65+52*a,y,52*step,250-y,aqua,0.6)
+}
+}
+}
+for(let i=0;i<40;i++){
+if(i<count){
+const left = i*width
+line(65+52*left,250-200*exp(-0.4*left),65+52*left,250,muted,1,0.5)
+}
+}
+for(let i=0;i<100;i++){
+const x = 65+5.2*i
+const y = 250-200*exp(-0.04*i)
+const next = 250-200*exp(-0.04*(i+1))
+line(x,y,x+5.2,next,aqua,2)
+}
+mark(39,33,"J",ink)
+mark(611,250,"t",ink)
+mark(585,275,"10",muted)
+meter("竖条合计",upper,0,"个",muted)
+meter("多算人数",upper-exact,0,"个",red)

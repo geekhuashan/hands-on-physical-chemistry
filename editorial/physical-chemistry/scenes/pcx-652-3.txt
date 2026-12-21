@@ -1,0 +1,36 @@
+两项为什么恰好抵消？
+增大纵向偏离
+示意取三个系数的数值均为1，固定 x=2，让 y 从1.2增到2.2。矩形宽表示 bx−c，高表示 by−a，两项都乘出这整块面积。蓝箭头取正，红箭头取负，读数从正负0.2一起增至正负1.2，相加始终为零。
+===画面===
+const x=2;
+const y=1.2+t;
+const w=x-1;
+const h=y-1;
+const p=w*h;
+const xl=205;
+const xr=435;
+const bottom=240;
+const top=bottom-135*h;
+box(xl,top,xr-xl,bottom-top,violet,0.12)
+frame(xl,top,xr-xl,bottom-top,violet,2)
+for(let i=0;i<12;i++){
+const f=(i+0.5)/12;
+line(xl+(xr-xl)*f,top,xl+(xr-xl)*f,bottom,violet,1,0.2)
+}
+dash(xl,260,xr,260,muted,1)
+line(xl,254,xl,266,muted,2)
+line(xr,254,xr,266,muted,2)
+dash(465,top,465,bottom,muted,1)
+line(459,top,471,top,muted,2)
+line(459,bottom,471,bottom,muted,2)
+arrow(230,top-15,410,top-15,blue,4)
+arrow(410,bottom-15,230,bottom-15,red,4)
+const moving=lerp(230,410,t);
+dot(moving,top-15,5,blue)
+dot(640-moving,bottom-15,5,red)
+mark(320,282,"x−1",ink)
+mark(505,(top+bottom)/2,"y−1",ink)
+mark(178,top-15,"+",blue)
+mark(178,bottom-15,"−",red)
+meter("正项",p,3,"min⁻²",blue)
+meter("负项",-p,3,"min⁻²",red)

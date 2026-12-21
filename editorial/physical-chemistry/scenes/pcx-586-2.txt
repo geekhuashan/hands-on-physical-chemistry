@@ -1,0 +1,30 @@
+两颗的质量怎样合成？
+增加B的质量
+A保持30原子质量单位，B从30增到60，紫点C是质心。两箭从质心指向两球，距离与各自质量成反比。两球在质心系中的动能可合写成相对运动的动能，式中的约化质量μ由15增至20原子质量单位。
+===画面===
+line(90,248,550,248,faint,1)
+const ma=30;
+const mb=30+30*t;
+const mu=ma*mb/(ma+mb);
+const cx=(190*ma+450*mb)/(ma+mb);
+const rb=24*pow(mb/30,1/3);
+dash(190,151,450,151,muted,2)
+line(190,208,450,208,muted,2)
+line(190,201,190,215,muted,2)
+line(450,201,450,215,muted,2)
+line(cx,80,cx,224,violet,2)
+dot(190,151,24,blue)
+arc(184,145,14,3.4,5.2,aqua,3)
+dot(450,151,rb,aqua)
+arc(443,144,rb-10,3.4,5.2,blue,3)
+dot(cx,151,5,violet)
+arrow(cx,104,190,104,blue,3)
+arrow(cx,104,450,104,aqua,3)
+line(cx,200,cx,216,violet,3)
+mark(153,155,"A",ink)
+mark(505,155,"B",ink)
+mark(cx,55,"C",violet)
+mark(190,238,"m_A",ink)
+mark(450,238,"m_B",ink)
+meter("B的质量",mb,1,"u",aqua)
+meter("约化质量",mu,1,"u",violet)

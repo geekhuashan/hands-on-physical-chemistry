@@ -1,0 +1,33 @@
+同样翻倍，哪边多处理？
+同步提高分压
+同一块板的两排格示意两种起点。蓝色是原先的平均占位，金色是加压后补上的部分。格子亮起的长度表示占位比例。分压从1帕和100帕各翻一倍，金色占整排的比例各乘满板速率20，就得到下方两笔增量。
+===画面===
+const p1=1+t
+const p2=100*(1+t)
+const x1=0.10*p1
+const x2=0.10*p2
+const theta1=x1/(1+x1)
+const theta2=x2/(1+x2)
+const start1=0.1/1.1
+const start2=10/11
+box(86,54,502,192,faint,1,16)
+frame(86,54,502,192,muted,2,1,16)
+line(101,150,572,150,muted,1)
+for(let i=0;i<20;i++){
+const x=102+23.5*i
+for(let j=0;j<2;j++){
+const y=78+96*j
+const start=j==0?start1:start2
+const theta=j==0?theta1:theta2
+const before=17*clip(20*start-i)
+const after=17*clip(20*theta-i)
+box(x,y,17,43,muted,0.19,4)
+box(x,y,before,43,blue,0.90,3)
+box(x+before,y,after-before,43,gold,1,2)
+arc(x+8.5,y+32,7,0,pi,muted,1,0.52)
+}
+}
+mark(54,99,"p₁",ink)
+mark(54,195,"p₂",ink)
+meter("低压增量",20*(theta1-start1),2,"μmol·m⁻²·s⁻¹",gold)
+meter("高压增量",20*(theta2-start2),2,"μmol·m⁻²·s⁻¹",gold)

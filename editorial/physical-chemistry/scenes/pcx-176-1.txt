@@ -1,0 +1,38 @@
+降温后，为什么要更小的水活度？
+降低共存温度
+示意中，冰面两支青箭头一样长，水分子进出抵消。共存温度从纯水冰点降到低0.93开尔文时，蓝色倒数差向右伸长。乘上正系数再带负号，红箭头就向左，水活度的对数降到约−0.009。
+===画面===
+const Tf=273.15
+const dT=0.93*t
+const T=Tf-dT
+const gap=dT/(T*Tf)
+const endGap=0.93/(272.22*Tf)
+const lnA=-6010/8.314*gap
+const dx=226*gap/endGap
+box(68,50,504,103,blue,0.10,12)
+box(68,50,242,103,blue,0.14,12)
+frame(68,50,504,103,muted,1.5,0.75,12)
+line(310,52,310,151,blue,3)
+for(let i=0;i<24;i++){
+const x=90+28*(i%8)
+const y=66+30*floor(i/8)
+dot(x,y,3.5,blue,0.32)
+dot(398+(x-90)*0.77+5*sin(i+8*t),y+5*cos(i+8*t),3.5,blue,0.45)
+}
+arrow(255,79,365,79,aqua,3)
+arrow(365,123,255,123,aqua,3)
+dot(255+110*((4*t)%1),79,5,aqua)
+dot(365-110*((4*t+0.5)%1),123,5,aqua)
+dash(91,212,549,212,muted,1,0.55)
+dash(91,246,549,246,muted,1,0.55)
+line(320,191,320,260,muted,1.5)
+dot(320,212,3,blue)
+dot(320,246,3,red)
+if(dx>1){
+arrow(320,212,320+dx,212,blue,3)
+arrow(320,246,320-dx,246,red,3)
+}
+mark(528,185,"Δβ",blue)
+mark(108,274,"ln a",red)
+meter("降温量",dT,2,"K",blue)
+meter("活度对数",lnA,4,"",red)

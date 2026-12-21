@@ -1,0 +1,34 @@
+五分钟后，还差几格？
+推进五分钟
+两块蓝膜的上沿从3纳米虚线两侧靠近，箭头指向虚线，长度就是偏差的大小。五分钟后，起初的−2和＋2纳米都乘上约0.368，得到约−0.74和＋0.74纳米，再加回3纳米，便读到2.26和3.74纳米。
+===画面===
+const minutes=5*t
+const factor=exp(-0.20*minutes)
+const low=3-2*factor
+const high=3+2*factor
+const base=243
+const scale=32
+const steady=base-scale*3
+const yLow=base-scale*low
+const yHigh=base-scale*high
+box(61,243,221,25,muted,0.22,5)
+box(358,243,221,25,muted,0.22,5)
+box(61,yLow,221,base-yLow,blue,0.23)
+box(358,yHigh,221,base-yHigh,blue,0.23)
+line(61,base,282,base,ink,2)
+line(358,base,579,base,ink,2)
+line(61,yLow,282,yLow,blue,3)
+line(358,yHigh,579,yHigh,blue,3)
+dash(61,base-scale,282,base-scale,blue,1,0.45)
+dash(358,base-5*scale,579,base-5*scale,blue,1,0.45)
+dash(42,steady,294,steady,muted,1.5)
+dash(346,steady,598,steady,muted,1.5)
+arrow(172,yLow,172,steady,red,3)
+arrow(468,yHigh,468,steady,red,3)
+dot(172,yLow,4,blue)
+dot(468,yHigh,4,blue)
+mark(320,steady,"h∗",muted)
+mark(172,50,"−",red)
+mark(468,50,"＋",red)
+meter("薄膜厚度",low,2,"纳米",blue)
+meter("厚膜厚度",high,2,"纳米",blue)

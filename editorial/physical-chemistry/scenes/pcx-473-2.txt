@@ -1,0 +1,35 @@
+窄条多出的角会去哪？
+细分时间窄条
+一秒内总电流直线下降，紫色是恒定的反应电流，青色是充电贡献。用每条左端的电流作高度，就会多算红角。窄条由四条增至二十条，多算的电荷由五降到一微库仑，精确积分是五十微库仑。
+===画面===
+const n=4+floor(16*t);
+const w=480/n;
+const excess=20/n;
+dash(80,87,560,87,faint,1);
+dash(560,87,560,241,faint,1);
+arrow(80,241,582,241,muted,2);
+arrow(80,241,80,48,muted,2);
+for(let i=0;i<20;i++){
+if(i<n){
+const x=80+i*w;
+const current=70-40*i/n;
+const top=241-2.2*current;
+box(x,175,w,66,violet,0.48);
+box(x,top,w,175-top,aqua,0.48);
+for(let j=0;j<20;j++){
+const fraction=(j+1)/20;
+box(x+fraction*w,top,w/20,88*fraction/n,red,0.65);
+}
+line(x,top,x,241,faint,1);
+}
+}
+line(80,87,560,175,blue,3);
+line(80,175,560,175,violet,2);
+line(560,175,560,241,faint,1);
+mark(52,49,"I",ink);
+mark(587,262,"t",ink);
+mark(45,175,"I_F",violet);
+mark(80,263,"0",muted);
+mark(560,263,"1",muted);
+meter("窄条总电荷",50+excess,1,"μC",blue)
+meter("多算电荷",excess,1,"μC",red)

@@ -1,0 +1,36 @@
+斜率为负，往右会怎样？
+减少水的保留
+自由能曲线是示意，金点处的红色切线斜率按298开尔文计算。醇留八成，水从六成减到四成，β除以λ从0.75降到0.50。沿灰虚线向右走同一小步，红箭头落得更低，说明多生成一点酯时自由能降得更多。
+===画面===
+const beta = lerp(0.60,0.40,t)
+const lambda = 0.80
+const ratio = beta / lambda
+const slope = 8.314 * 298 * log(ratio)
+const cx = 320
+const cy = 144
+const sx = 2000
+const sy = 0.48
+const step = 0.065
+const px = cx + sx * step
+const py = cy - sy * slope * step
+arrow(60,cy,574,cy,muted,1.5)
+arrow(cx,258,cx,33,muted,1.5)
+dash(px,cy,px,255,faint,1)
+dash(cx,py,px,py,muted,1,0.65)
+for(let i=0;i<48;i++){
+const u = -0.10 + 0.20*i/48
+const v = -0.10 + 0.20*(i+1)/48
+const gu = slope*u + 5000*u*u
+const gv = slope*v + 5000*v*v
+line(cx+sx*u,cy-sy*gu,cx+sx*v,cy-sy*gv,blue,3)
+}
+line(cx-sx*0.082,cy+sy*slope*0.082,cx+sx*0.088,cy-sy*slope*0.088,red,2)
+dash(cx+8,cy,px,cy,muted,2)
+arrow(px,cy+4,px,py,red,2.5)
+dot(px,py,3,red)
+dot(cx,cy,6,gold)
+mark(296,38,"G",muted)
+mark(598,144,"ξ",muted)
+mark(px,271,"Δξ",muted)
+meter("活度比",ratio,3,"1",gold)
+meter("切线斜率",slope/1000,3,"kJ/mol",red)

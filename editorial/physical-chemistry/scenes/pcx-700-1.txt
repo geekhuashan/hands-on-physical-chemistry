@@ -1,0 +1,38 @@
+多一粒屑，水会多托多少？
+添大第二粒屑
+蓝色水模和左边的泡屑组合占据同样大的空间。圆泡的体积 Vᵦ 固定为 2 立方毫米，第二粒长大后，两粒屑的总体积 Vₚ 从 1 增到 2 立方毫米。排开的水多了 1 毫克，向上的浮力 Fᵦ 就多了约 9.8 微牛顿。
+===画面===
+const r=54*pow(0.5,1/3)
+const s=r*pow(t,1/3)
+const v=3+t
+const f=9.8*v
+const x=164
+const u=476
+const y=115
+const a=0.6*(54+r)
+const b=y+0.8*(54+r)
+const c=0.6*(54+s)
+const d=y+0.8*(54+s)
+oval(x,y,54,54,aqua,0.22)
+ring(x,y,54,aqua,3)
+arc(x,y,44,3.65,4.8,aqua,3)
+oval(x-a,b,r,r,gold,0.72)
+arc(x-a,b,r*0.76,3.55,4.33,ink,2,0.4)
+if(t>0){
+oval(x+c,d,s,s,gold,0.72)
+}
+oval(u,y,54,54,blue,0.28)
+ring(u,y,54,blue,3)
+oval(u-a,b,r,r,blue,0.28)
+ring(u-a,b,r,blue,2)
+if(t>0){
+oval(u+c,d,s,s,blue,0.28)
+ring(u+c,d,s,blue,2)
+}
+arrow(268,147,370,147,muted,2)
+arrow(602,212,602,212-f*3,blue,4)
+mark(602,239,"Fᵦ",blue)
+mark(79,108,"Vᵦ",ink)
+mark(49,245,"Vₚ",ink)
+meter("排水质量",v,2,"mg",blue)
+meter("浮力",f,1,"µN",blue)

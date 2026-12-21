@@ -1,0 +1,33 @@
+为什么代价升，电势降？
+提高终点活度
+假设温度为298.15开尔文。从灰虚线看，金箭头向上是氯离子新增的代价，红箭头向下是FΔφ。活度从0.001升到0.010，两箭头等长，因为新增代价要由电子补足，右边的负号就对应电势降低59.2毫伏。
+===画面===
+const initial = 0.001
+const activity = initial+0.009*t
+const energy = 8.314*298.15*log(activity/initial)
+const voltage = -1000*energy/96485
+const lift = energy*76/5708
+const top = 150-lift
+const bottom = 150+lift
+dash(85,150,557,150,muted,2)
+line(184,57,184,244,faint,2)
+line(454,57,454,244,faint,2)
+line(126,top,242,top,gold,5)
+line(396,bottom,512,bottom,red,5)
+ring(184,top-15,10,blue,2)
+line(180,top-15,188,top-15,blue,2)
+ring(454,bottom+15,9,violet,2)
+line(450,bottom+15,458,bottom+15,violet,2)
+dash(242,top,281,top,gold,1)
+dash(356,bottom,396,bottom,red,1)
+if(lift>1){
+arrow(281,150,281,top,gold,3)
+arrow(356,150,356,bottom,red,3)
+}
+mark(112,top-19,"Cl⁻",blue)
+mark(527,bottom+19,"e⁻",violet)
+mark(277,51,"Δμ",gold)
+mark(357,252,"FΔφ",red)
+mark(73,152,"0",muted)
+meter("新增代价",energy/1000,2,"kJ/mol",gold)
+meter("电势差",voltage,1,"mV",red)

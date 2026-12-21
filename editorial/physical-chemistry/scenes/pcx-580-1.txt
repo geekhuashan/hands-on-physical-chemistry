@@ -1,0 +1,25 @@
+一颗珠子为什么要记两个端头？
+增加珠子
+用六颗珠子做示意。蓝色珠身计入 N₀，每颗左右各有一枚金扣，两枚都计入 F₀。桌上从一颗添到三颗时，金扣就从两枚增到六枚。每多一颗总会多两个端头，所以 F₀ 等于 2N₀。
+===画面===
+const count = 1 + floor(5*t)
+const first = 320 - 45*(count-1)
+for(let i=0;i<6;i++){
+if(i<count){
+const x = first + 90*i
+line(x-26,150,x+26,150,ink,4)
+oval(x,153,18,20,muted,0.16)
+oval(x,148,18,19,blue)
+oval(x-5,141,7,4,aqua,0.8)
+arc(x,148,15,0.25,1.9,ink,1,0.5)
+ring(x-26,150,5,gold,3)
+ring(x+26,150,5,gold,3)
+}
+}
+mark(first,95,"N₀",ink)
+line(first,110,first,122,muted,1)
+mark(first+52,208,"F₀",ink)
+line(first+45,191,first+30,160,muted,1)
+line(first+26,160,first+26,157,muted,1)
+meter("珠数",count,0,"颗",blue)
+meter("端头数",2*count,0,"个",gold)

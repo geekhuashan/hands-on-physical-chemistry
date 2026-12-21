@@ -1,0 +1,75 @@
+水面九成满后，张力还会降多少？
+0.090毫摩尔/升
+0.190毫摩尔/升
+水面占位|看液面上方的二十格，青色位点随单体浓度升高而填满，越往后新增的占位越少。|\Gamma/\Gamma_\infty=Kc/(1+Kc)
+斜率变缓|看右图琥珀点的短切线，分母随浓度增大，线段逐渐变平却始终向右下倾斜。|d\gamma=-RT\Gamma_\infty\frac{K\,dc}{1+Kc}
+累加降幅|沿亮蓝轨迹累加每一小段下降，把终点浓度代进对数，再从清水张力扣掉总降幅。|\gamma=\gamma_0-RT\Gamma_\infty\ln(1+Kc)
+假设温度为298开尔文且两档均未形成胶束，左图用二十格示意占位比例，九成满时张力约为54.9毫牛每米。
+水槽液面
+张力曲线
+逐步提高浓度
+===画面===
+const qEnd=k==0?9:19, u=ease(t,0,0.94), q=exp(log(1+qEnd)*u)-1;
+const occupied=q/(1+q), scale=8.314*298*3.0/1000, tension=72-scale*log(1+q);
+const xStart=386, yTop=44, yBottom=242, stepX=10.9, stepY=7.45;
+const xNow=xStart+stepX*q, yNow=yTop+stepY*(72-tension);
+box(20,18,274,264,faint,0.08,16);
+box(348,18,272,264,faint,0.08,16);
+box(45,131,224,92,blue,0.23,8);
+box(46,131,222,24,blue,0.15,4);
+box(46,74,222,43,faint,0.15,7);
+frame(46,74,222,43,muted,1,0.55,7);
+line(39,119,45,221,muted,5);
+line(275,119,269,221,muted,5);
+line(45,223,269,223,muted,5);
+line(40,131,274,131,blue,2.5);
+line(55,229,259,229,faint,1,0.6);
+box(53,226,35,7,muted,0.6,2);
+box(226,226,35,7,muted,0.6,2);
+dash(52,117,63,131,muted,1,0.58);
+dash(262,117,251,131,muted,1,0.58);
+line(63,131,251,131,aqua,2,0.44);
+line(63,128,63,137,aqua,1.4,0.75);
+line(251,128,251,137,aqua,1.4,0.75);
+for(let i=0;i<20;i++){
+const sx=57+10.5*i, fill=clip(20*occupied-i);
+ring(sx,95,3.9,muted,1,0.78);
+dot(sx,95,3.15,aqua,fill);
+}
+for(let i=0;i<6;i++){
+const yy=147+12*i, tick=i==0?11:6;
+line(260-tick,yy,260,yy,muted,1,0.68);
+}
+for(let i=0;i<5;i++){
+const ax=78+37*i, ay=177+5*sin(5*t+1.2*i);
+arrow(ax,ay+8,ax,ay-12,aqua,1.3,0.65*q/(1+q));
+}
+for(let i=0;i<5;i++){
+const gx=xStart+stepX*4*i, gy=yTop+stepY*6*i;
+line(gx,yTop,gx,yBottom,faint,1,0.45);
+line(xStart,gy,599,gy,faint,1,0.45);
+}
+arrow(xStart,yBottom,606,yBottom,muted,1.6);
+arrow(xStart,yBottom,xStart,28,muted,1.6);
+mark(366,37,"γ",ink);
+mark(596,261,"Kc",ink);
+const xNine=xStart+stepX*9, yNine=yTop+stepY*scale*log(10);
+dash(xNine,yNine,xNine,yBottom,muted,1,0.48);
+for(let i=0;i<48;i++){
+const qa=19*i/48, qb=19*(i+1)/48;
+line(xStart+stepX*qa,yTop+stepY*scale*log(1+qa),xStart+stepX*qb,yTop+stepY*scale*log(1+qb),muted,2,0.67);
+}
+for(let i=0;i<48;i++){
+const qa=q*i/48, qb=q*(i+1)/48;
+line(xStart+stepX*qa,yTop+stepY*scale*log(1+qa),xStart+stepX*qb,yTop+stepY*scale*log(1+qb),blue,3.2);
+}
+dash(xStart,yNow,xNow,yNow,gold,1,0.48);
+dash(xNow,yNow,xNow,yBottom,gold,1.2,0.66);
+ring(xNine,yNine,4,ink,1.1,0.72);
+ring(xStart,yTop,4.4,ink,1.3);
+const leftSpan=min(q,1.65), rightSpan=min(20-q,1.65), slope=stepY*scale/(1+q);
+line(xNow-stepX*leftSpan,yNow-slope*leftSpan,xNow+stepX*rightSpan,yNow+slope*rightSpan,gold,1.8,ease(t,0.28,0.40));
+dot(xNow,yNow,8,gold,0.19);
+dot(xNow,yNow,4.5,gold);
+meter("占位比例",100*occupied,1,"%",aqua);
+meter("表面张力",tension,1,"mN/m",gold);

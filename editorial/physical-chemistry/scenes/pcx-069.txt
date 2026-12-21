@@ -1,0 +1,74 @@
+空气涌进真空后会降温多少？
+右室 5 升
+右室 15 升
+空腔连通|蓝点从左室摊向右室，沿滑条比较不同大小的空腔，气体铺匀后占满两室。|V_2=V_1+V_{\rm vac}
+吸引能抬高|看左室青框里蓝点逐渐稀疏，总体积越大，带负号的吸引能就越接近零。|U_{\rm att}=-an^2/V
+温度下移|沿金点向下看降温，吸引能增加几焦耳，温度项就减去同样多，再除以总热容。|\Delta T=-\Delta U_{\rm att}/C_V
+每帧示意不同空腔对应的平衡态，假设盒壁刚性隔热，五升空腔让一摩尔空气从三百开尔文降约零点六七开尔文。
+隔热硬盒
+平衡温度曲线
+增大真空右室
+===画面===
+const u=ease(t,0,0.94), cavity=(5+10*k)*u, volume=5+cavity, energy=28-140/volume, drop=energy/20.8;
+const left=42, top=80, mid=98, span=56*volume/5, edge=left+span, bottom=214, slot=ease(u,0,0.06);
+const x0=378, y0=65, scaleX=14.8, scaleY=142, px=x0+(volume-5)*scaleX, py=y0+drop*scaleY;
+box(left-8,top-8,span+16,150,muted,0.35,12);
+box(left,top,span,134,blue,0.11,5);
+frame(left-8,top-8,span+16,150,muted,2,1,12);
+frame(left,top,span,134,ink,1.5,0.72,5);
+for(let i=0;i<6;i++){
+const sy=91+i*21;
+line(35,sy,41,sy,ink,1,0.48);
+line(edge+1,sy,edge+7,sy,ink,1,0.48);
+}
+box(51,105,31,84,aqua,0.09,3);
+for(let i=0;i<60;i++){
+const col=i%12, row=floor(i/12), phase=sin(col*1.7+row*2.1);
+const dx=left+5+(col+0.5+0.25*sin(row*2.4+col*0.8))*(span-10)/12;
+const dy=94+row*26+4*phase;
+dot(dx,dy,1.8,blue,0.94);
+}
+frame(51,105,31,84,aqua,1.4,0.85,3);
+line(mid,top,mid,147-16*slot,muted,2,0.75);
+line(mid,147+16*slot,mid,bottom,muted,2,0.75);
+dot(mid,147-16*slot,2.4,aqua,0.9);
+dot(mid,147+16*slot,2.4,aqua,0.9);
+line(left,228,left,249,muted,1.2,0.85);
+line(mid,228,mid,249,muted,1.2,0.85);
+line(left,241,mid,241,blue,2,0.8);
+if(cavity>0.7){
+line(edge,228,edge,249,muted,1.2,0.85);
+arrow(mid+1,241,edge,241,gold,2,0.9);
+}
+for(let i=0;i<4;i++){
+const gx=x0+i*74;
+line(gx,53,gx,235,faint,1,0.5);
+}
+for(let i=0;i<5;i++){
+const gy=y0+i*35.5;
+line(x0,gy,606,gy,faint,1,0.5);
+}
+arrow(x0,235,x0,40,muted,1.6,0.95);
+arrow(x0,235,613,235,muted,1.6,0.95);
+mark(362,43,"T",ink);
+mark(609,256,"V",ink);
+for(let i=0;i<45;i++){
+const va=5+i/3, vb=va+1/3;
+line(x0+(va-5)*scaleX,y0+(28-140/va)*scaleY/20.8,x0+(vb-5)*scaleX,y0+(28-140/vb)*scaleY/20.8,blue,1.5,0.3);
+}
+for(let i=0;i<45;i++){
+const va=5+cavity*i/45, vb=5+cavity*(i+1)/45;
+line(x0+(va-5)*scaleX,y0+(28-140/va)*scaleY/20.8,x0+(vb-5)*scaleX,y0+(28-140/vb)*scaleY/20.8,aqua,2.5,0.94);
+}
+dash(px,py,px,235,gold,1.3,0.55);
+if(cavity>0.15){
+dash(x0,py,px,py,gold,1.3,0.55);
+dash(x0,y0,px,y0,muted,1.2,0.65);
+}
+if(py-y0>13){
+arrow(px,y0+3,px,py-5,gold,2,0.8);
+}
+ring(x0,y0,4.5,aqua,1.5,1);
+dot(px,py,4.5,gold,1);
+meter("占据体积",volume,2,"L",blue);
+meter("降温幅度",drop,2,"K",gold);

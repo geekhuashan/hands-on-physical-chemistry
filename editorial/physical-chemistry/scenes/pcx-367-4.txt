@@ -1,0 +1,30 @@
+怎样把探头尺寸扣掉？
+增加水柱长度
+青色水柱示意两片电极夹住的水，截面A固定为1平方厘米。l从0.01增到0.02米，池常数Kcell从100升到200每米，G则从0.2降到0.1毫西门子。把两者相乘，长度带来的增减恰好抵消，κ始终为0.02西门子每米。
+===画面===
+const height=90+90*t;
+const top=150-height/2;
+const bottom=150+height/2;
+const cell=100*(1+t);
+const conductance=0.0002/(1+t);
+box(245,top,150,height,aqua,0.16)
+oval(320,bottom,75,15,aqua,0.25)
+line(245,top,245,bottom,blue,2)
+line(395,top,395,bottom,blue,2)
+oval(320,top,75,15,blue,0.5)
+oval(320,bottom,75,15,blue,0.5)
+for(let i=0;i<5;i++){
+const x=266+27*i;
+arrow(x,132,x,132+38/(1+t),gold,3)
+}
+line(205,top,205,bottom,muted,2)
+line(197,top,213,top,muted,2)
+line(197,bottom,213,bottom,muted,2)
+mark(178,150,"l",ink)
+line(320,top-6,398,top-28,muted,1)
+mark(421,top-31,"A",blue)
+mark(320,150-height/2-40,"κ",aqua)
+mark(438,150,"G",gold)
+dash(245,150,395,150,muted,1,0.35)
+meter("池常数",cell,0,"m⁻¹",blue)
+meter("电导",conductance*1000,3,"mS",gold)

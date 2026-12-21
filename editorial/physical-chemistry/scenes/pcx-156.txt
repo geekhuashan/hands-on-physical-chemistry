@@ -1,0 +1,73 @@
+混匀后少掉的三毫升算给谁？
+各加至1摩尔
+各加至2摩尔
+对准液面|两种液体等摩尔添入量筒，看青绿液面与红色纯液加和线怎样一起升高。|V_{\rm pure}=18n_A+58n_B
+拆开升幅|以水和乙醇各一摩尔为基准，沿斜线按原配比添液，右边金点下的青绿段和紫段分别对应水与乙醇的体积份额。|dV/d\lambda=n_A\bar V_A+n_B\bar V_B
+合上两账|把青绿段和紫段对应的毫升数相加就到金点，红线高出的那截就是少掉的体积。|V=n_A\bar V_A+n_B\bar V_B
+示意假设液体在同温同压下混匀，水和乙醇等摩尔，各一摩尔时读七十三毫升，比纯液体积之和少三毫升。
+混合液量筒
+体积随用量变
+等摩尔添液
+===画面===
+const u=ease(t,0,0.92), start=k===0?0.65:1, amount=lerp(start,k===0?1:2,u), volume=73*amount, pure=76*amount, water=17*amount, motion=sin(pi*u);
+const bottom=253, level=bottom-0.93*volume, reference=bottom-0.93*pure, initial=bottom-0.93*73*start;
+const gx=385, gy=249, sx=103, sy=1.28, px=gx+sx*amount, py=gy-sy*volume, ry=gy-sy*pure, split=gy-sy*water;
+box(27,23,259,253,faint,0.12,16);
+box(350,23,267,253,faint,0.12,16);
+line(321,38,321,263,faint,1,0.55);
+box(84,262,154,9,muted,0.62,4);
+box(96,83,130,180,blue,0.09,13);
+box(105,level,112,bottom-level,aqua,0.34,5);
+oval(161,level,55,4,aqua,0.48);
+arc(161,level-287,292,1.39,1.75,aqua,0,0);
+line(107,level,215,level,aqua,2);
+line(107,bottom,215,bottom,blue,2,0.5);
+for(let i=0;i<17;i++){
+const yy=bottom-i*9.3;
+line(222,yy,222-(i%5===0?20:10),yy,ink,1,i%5===0?0.66:0.3);
+}
+frame(96,83,130,180,muted,2,13);
+oval(161,84,65,8,blue,0.2);
+line(102,87,220,87,muted,2,0.65);
+dash(108,initial,213,initial,ink,1,0.42);
+dash(106,reference,222,reference,red,1.5,0.9);
+line(229,reference,241,reference,red,1);
+line(229,level,241,level,red,1);
+line(238,reference,238,level,red,1.5);
+box(117,32,27,30,aqua,0.18,5);
+box(178,32,27,30,violet,0.18,5);
+frame(117,32,27,30,aqua,1.5,5);
+frame(178,32,27,30,violet,1.5,5);
+line(122,50,139,50,aqua,2);
+line(183,50,200,50,violet,2);
+line(130,62,130,68,aqua,2);
+line(192,62,192,68,violet,2);
+const dropY=70+13*((t*10)-floor(t*10));
+dot(130,dropY,2.5,aqua,motion);
+dot(192,dropY,2.5,violet,motion);
+if(level<initial-15){
+arrow(77,initial-3,77,level+3,gold,2,0.75);
+}
+for(let i=0;i<5;i++){
+const yy=gy-i*48;
+line(gx,yy,600,yy,faint,1,0.45);
+line(gx+i*51.5,44,gx+i*51.5,gy,faint,1,0.42);
+}
+arrow(gx,gy,604,gy,muted,1.6);
+arrow(gx,gy,gx,40,muted,1.6);
+mark(367,43,"V",ink);
+mark(602,266,"λ",ink);
+line(gx,gy,gx+2*sx,gy-146*sy,blue,2,0.38);
+dash(gx,gy,gx+2*sx,gy-152*sy,red,1.5,0.74);
+line(gx,gy,px,py,blue,3,0.95);
+dash(gx,py,px,py,gold,1,0.54);
+dash(gx,split,px,split,aqua,1,0.47);
+line(px,gy,px,split,aqua,5,0.88);
+line(px,split,px,py,violet,5,0.88);
+line(px,py,px,ry,red,2);
+line(px-5,ry,px+5,ry,red,2);
+ring(gx+start*sx,gy-start*73*sy,4,ink,1.4,0.72);
+dot(px,split,2.5,ink,0.82);
+dot(px,py,4.4,gold);
+meter("混合体积",volume,1,"mL",blue);
+meter("体积少量",pure-volume,1,"mL",blue);

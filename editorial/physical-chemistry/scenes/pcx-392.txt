@@ -1,0 +1,77 @@
+盐溶了，离子隔多远才算弱相吸？
+水 εᵣ 78.4
+假想 εᵣ 39.2
+盐水拉尺|盐粒溶开后，放大杯中一对异号离子，沿金色尺线拉开两颗珠子的中心间距。|U(r)=-\frac{e^2}{4\pi\varepsilon r}
+热能刻度|右图金点沿蓝线向右下滑，落到青色横线时，两种能量一样大，竖线标出对应间距。|l_B=\frac{e^2}{4\pi\varepsilon k_BT}
+过线以后|把金点拖到灰色虚线所标的一纳米，右侧读数就是吸引势能的绝对值相当于几倍热能。|\frac{|U|}{k_BT}=\frac{l_B}{r}
+假设离子是均匀介质中的点电荷，杯中间距为放大示意，温度取298开尔文时，水中相隔1.00纳米的能量比约为0.71。
+盐水中的离子
+能量比随间距
+拉开离子
+===画面===
+const ep=k===0?78.4:39.2, lb=1e9*pow(1.60e-19,2)/(4*pi*8.85e-12*ep*1.38e-23*298);
+const u=ease(t,0,0.93), r=lerp(0.45,2.6,u), ratio=lb/r;
+const center=157, half=36*r, initial=36*0.45, rulerY=222, ionY=149;
+const x0=378, y0=243, xs=84, ys=58, x=x0+xs*r, y=y0-ys*ratio, equalX=x0+xs*lb, equalY=y0-ys;
+const medium=k===0?aqua:violet, dissolve=ease(t,0,0.32);
+box(46,50,222,205,faint,0.08,20);
+box(49,84,216,167,medium,0.13,18);
+oval(157,84,108,13,medium,0.18);
+line(52,85,262,85,medium,1.4,0.72);
+arc(157,50,110,0,pi,muted,1,0.45);
+line(46,50,46,233,muted,2,0.85);
+line(268,50,268,233,muted,2,0.85);
+arc(66,233,20,pi/2,pi,muted,2,0.85);
+arc(248,233,20,0,pi/2,muted,2,0.85);
+line(66,253,248,253,muted,2,0.85);
+line(41,50,273,50,ink,2,0.85);
+for(let i=0;i<5;i++){
+const yy=96+i*25;
+line(49,yy,59+i%2*5,yy,muted,1.2,0.62);
+}
+for(let i=0;i<6;i++){
+const sx=103+i*21, sy=240-4*(i%3);
+box(sx,sy,5,4,ink,0.85*(1-dissolve),1);
+}
+for(let i=0;i<9;i++){
+const sx=74+i*20, sy=103+7*sin(8*t+i*2);
+dot(sx,sy,2,medium,0.34);
+}
+line(61,rulerY,253,rulerY,muted,1,0.55);
+for(let i=0;i<11;i++){
+const xx=67+i*18;
+line(xx,rulerY-3,xx,rulerY+3,muted,1,0.65);
+}
+ring(center-initial,ionY,11,muted,1,0.5);
+ring(center+initial,ionY,11,muted,1,0.5);
+dash(center-half,ionY+12,center-half,rulerY,muted,1,0.65);
+dash(center+half,ionY+12,center+half,rulerY,muted,1,0.65);
+line(center-half,rulerY,center+half,rulerY,gold,2,0.95);
+line(center-half,rulerY-5,center-half,rulerY+5,gold,2);
+line(center+half,rulerY-5,center+half,rulerY+5,gold,2);
+line(center-36*lb,rulerY+9,center+36*lb,rulerY+9,aqua,2,0.9);
+dot(center-half,ionY,11,blue);
+dot(center+half,ionY,11,red);
+mark(center-half,ionY,"+",ink);
+mark(center+half,ionY,"−",ink);
+arrow(x0,y0,612,y0,muted,1.6);
+arrow(x0,y0,x0,46,muted,1.6);
+mark(608,264,"r",ink);
+mark(378,30,"η",ink);
+dash(x0+xs,63,x0+xs,y0,muted,1,0.65);
+dash(x0,equalY,601,equalY,aqua,1,0.73);
+dash(equalX,equalY,equalX,y0,aqua,1,0.73);
+for(let i=0;i<32;i++){
+const a=lerp(0.45,2.6,i/32), b=lerp(0.45,2.6,(i+1)/32), c=min(b,r);
+line(x0+xs*a,y0-ys*lb/a,x0+xs*b,y0-ys*lb/b,blue,2,0.64);
+if(c>a){
+line(x0+xs*a,y0-ys*lb/a,x0+xs*c,y0-ys*lb/c,blue,3,1);
+}
+}
+dot(x0+xs*0.45,y0-ys*lb/0.45,3,muted);
+ring(equalX,equalY,5,aqua,1.4);
+dash(x0,y,x,y,gold,1,0.55);
+dash(x,y,x,y0,gold,1,0.7);
+dot(x,y,5,gold);
+meter("珠心间距",r,2,"nm",blue);
+meter("能量比",ratio,2,"倍",gold);

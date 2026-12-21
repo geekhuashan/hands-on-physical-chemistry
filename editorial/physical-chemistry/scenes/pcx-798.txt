@@ -1,0 +1,72 @@
+同样的糖浓度坡，糖往上跑得一样快吗？
+活度系数恒定
+活度系数正比浓度
+杯中探针|沿杯壁刻度把金色探针向上移，一毫米内糖浓度从一千零二十降到一千。|dc/dz=-2\times10^4\,\mathrm{mol\,m^{-4}}
+势差展开|同一高度看右图金点落下多远，活度系数随浓度成正比时，化学势降幅翻倍。|\Gamma=1+\frac{d\ln\gamma}{d\ln c}
+通量算出|把浓度坡度乘上迁移系数和热力学因子，青色箭头向上，通量为二或四微摩尔每平方米每秒。|j=-D_0\Gamma\frac{dc}{dz}
+假设等温无整体流动，杯中一毫米窗竖向放大，热力学因子为一时走完整窗，化学势降低约四十九焦每摩尔。
+杯中糖水
+化学势剖面
+向上移探针
+===画面===
+const u=ease(t,0,0.92), factor=1+k, c=1020-20*u, drop=8.314*298*factor*log(1020/c);
+const py=220-120*u, gx=382+204*u, gy=77+drop*1.48;
+box(0,0,640,300,faint);
+line(320,29,320,271,faint,1,0.55);
+box(64,72,174,181,blue,0.10,17);
+oval(151,73,87,10,blue,0.17);
+for(let i=0;i<30;i++){
+const y=75+5.8*i, shade=0.07+0.20*i/29;
+box(67,y,168,6,blue,shade);
+}
+for(let i=0;i<12;i++){
+const y=145+8*i, x=94+3*i;
+line(x,y,208-2*i,y-3,aqua,1,0.11+i*0.018);
+}
+oval(151,247,81,9,blue,0.27);
+line(61,60,61,238,muted,2);
+line(241,60,241,238,muted,2);
+arc(78,238,17,pi/2,pi,muted,2);
+arc(224,238,17,0,pi/2,muted,2);
+line(78,255,224,255,muted,2);
+oval(151,59,90,10,muted,0.18);
+line(74,77,228,77,aqua,1,0.47);
+line(75,85,75,228,ink,2,0.24);
+line(104,100,104,220,muted,1,0.75);
+for(let i=0;i<11;i++){
+const y=100+12*i, w=i==0||i==10?12:6;
+line(104-w,y,104,y,muted,1,0.85);
+}
+dash(110,100,220,100,faint,1,0.85);
+dash(110,220,220,220,ink,1,0.29);
+ring(152,220,5,ink,1,0.43);
+line(152,220,152,py,gold,2,0.40);
+arrow(203,198,203,198-29*factor,aqua,3,0.95);
+line(113,py,182,py,gold,1,0.85);
+ring(152,py,10,gold,1,0.56);
+dot(152,py,5,gold);
+mark(44,94,"z",muted);
+for(let i=0;i<5;i++){
+const x=382+51*i, y=77+37*i;
+line(x,60,x,243,faint,1,0.52);
+line(382,y,594,y,faint,1,0.52);
+}
+arrow(382,246,382,51,muted,1.5);
+arrow(382,246,599,246,muted,1.5);
+mark(363,54,"μ",ink);
+mark(605,262,"z",ink);
+for(let i=0;i<48;i++){
+const a=i/48, b=(i+1)/48, ya=1.48*8.314*298*log(1020/(1020-20*a)), yb=1.48*8.314*298*log(1020/(1020-20*b));
+line(382+204*a,77+ya*(2-k),382+204*b,77+yb*(2-k),violet,1.5,0.56);
+line(382+204*a,77+ya*factor,382+204*b,77+yb*factor,blue,2,0.78);
+const p=min(u,a), q=min(u,b);
+line(382+204*p,77+1.48*8.314*298*factor*log(1020/(1020-20*p)),382+204*q,77+1.48*8.314*298*factor*log(1020/(1020-20*q)),gold,2.5,u>a?0.94:0);
+}
+dash(gx,gy,gx,246,gold,1,0.48);
+dash(382,gy,gx,gy,gold,1,0.48);
+line(gx,77,gx,gy,aqua,1,0.55);
+dot(382,77,4,ink,0.82);
+ring(gx,gy,9,gold,1,0.59);
+dot(gx,gy,5,gold);
+meter("局部浓度",c,1,"mol/m³",blue);
+meter("化学势降",drop,1,"J/mol",blue);

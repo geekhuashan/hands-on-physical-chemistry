@@ -1,0 +1,81 @@
+---
+title: "酯已经很多了，反应还会继续往前吗？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-273"
+summary: "香氛里已经有很多酯，仍要看酸、醇、水和酯共同构成的反应商，才能判断下一步方向。"
+tags: ["生活里的物理化学"]
+---
+
+两只透明小瓶并排，液面下各有一份同样的果香混合液。滴管只给右瓶添酯。刚混匀，两瓶仍一样清亮，右瓶的液面却高了一截。
+
+左瓶原有4毫摩尔酯，右瓶多加6毫摩尔。把瓶盖拧紧，温度和压力都保持一样。右瓶的酯在接下来的反应中会继续增加，还是从刚混匀的读数往下掉？
+
+<Experiment name="pcx-273" revision="a808d0f3885e6c1c" />
+
+动画里可以切换原液和加酯条件，也可以拖动滑杆，让圆点沿自由能曲线向平衡推进。四根柱从左到右是酸、醇、酯、水，后两根的读数相乘，再除以前两根的乘积。盯住圆点上的琥珀色切线。同样是往谷底走，两瓶的起步方向却相反。
+
+## 最高的那根柱说了算吗
+
+酸$A$和醇$B$各用掉一份，就各生成一份酯$E$和水$W$。水解时四项的增减全倒过来。要把四样东西对方向的影响放进同一个读数，就把生成物的活度相乘，再除以反应物的活度乘积。
+
+$$
+Q=\frac{a_Ea_W}{a_Aa_B}
+$$
+
+<StepFigure name="pcx-273-1" revision="5a4b71f4b2e84931" />
+
+$a_i$是组分$i$相对于自身标准态的有效浓度，没有单位，所以反应商$Q$也没有单位。分子间的相互作用会让同样浓度对应不同活度。在同一温度下，用同一套标准态计算平衡配比，得到的$Q$就是无量纲的平衡常数$K$。
+
+## 圆点还在高处，该往哪边走
+
+把横轴记作反应进度$\xi$，单位是摩尔，向右代表酯化。向右切出极窄的一段，酸和醇各减少这段进度对应的摩尔数，酯和水各增加同样多。恒温恒压下，用吉布斯自由能$G$的改变量除以这段进度，切片越窄，所得斜率越接近脚下的切线斜率$\Delta_rG$。它乘以一小段带正负号的进度，就近似给出以焦耳计的自由能变化。要从瓶里现有的配比读出坡度，可以从标准态的斜率算起。
+
+$$
+\Delta_rG=\Delta_rG^\circ+RT\ln Q
+$$
+
+<StepFigure name="pcx-273-2" revision="f5058bca1cd680cb" />
+
+$\Delta_rG^\circ$是同温下的标准反应吉布斯自由能，和$\Delta_rG$一样以焦耳每摩尔计。$R$以焦耳每摩尔每开尔文计，$T$用开尔文，$\ln$是自然对数。四项活度都是一时，$Q$等于一，对数项为零。实际配比给斜率添上的修正可正可负。
+
+## 谷底的读数为什么能定方向
+
+四种成分都还在时，平衡点两侧都允许挪一小步，切线在谷底放平。把上一式的斜率设为零，用$K$替换$Q$，再把对数项移到另一边，标准项就带上了负号。
+
+$$
+\Delta_rG^\circ=-RT\ln K
+$$
+
+<StepFigure name="pcx-273-3" revision="378e696f5f08c7e5" />
+
+把标准项代回，提出共有的$RT$。两个自然对数相减，可以先用$Q$除以$K$再取对数，于是只需比较瓶中读数和平衡读数。
+
+$$
+\Delta_rG=RT\ln\frac{Q}{K}
+$$
+
+<small className="pc-formula-note">把瓶里的读数除以谷底的读数，商低于一就向右下坡，高于一就向左下坡。</small>
+
+$Q/K$小于一，斜率为负，向右酯化会降低$G$。比值大于一，斜率为正，向左水解才会降低$G$。比值等于一时，正逆反应速率相等，各组分的量没有净变化。
+
+<figure className="pc-model not-prose"><fieldset><legend>把反应商和标准平衡常数相比</legend><div className="pc-choices"><label><input name="pc-6-3" className="pc-choice-0" type="radio" value="0" defaultChecked />Q/K = 0.1</label><label><input name="pc-6-3" className="pc-choice-1" type="radio" value="1" />Q/K = 1</label><label><input name="pc-6-3" className="pc-choice-2" type="radio" value="2" />Q/K = 10</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">反应吉布斯自由能 <strong>−5.71 kJ/mol</strong></span><span className="pc-now pc-now-1">反应吉布斯自由能 <strong>0 kJ/mol</strong></span><span className="pc-now pc-now-2">反应吉布斯自由能 <strong>5.71 kJ/mol</strong></span></div><div className="pc-row pc-row-0"><span>Q/K = 0.1</span><span><b style={{width:"100.000%"}} /></span><span>−5.71 kJ/mol</span></div><div className="pc-row pc-row-1"><span>Q/K = 1</span><span><b style={{width:"0.000%"}} /></span><span>0 kJ/mol</span></div><div className="pc-row pc-row-2"><span>Q/K = 10</span><span><b style={{width:"100.000%"}} /></span><span>5.71 kJ/mol</span></div><figcaption>298.15 开尔文下用 RT 乘比值的自然对数。看数值的正负判断反应方向，条长表示离零有多远。</figcaption></figure>
+
+## 多加六毫摩尔，酯往哪边变
+
+假定瓶内是理想单相液体，以同温同压下各自的纯液体为标准态，活度就等于摩尔分数。每个摩尔分数都除过一次总摩尔数，上下各有两个这样的分母，刚好约掉。动画因此能直接拿柱子的物质的量算账。
+
+设$K$为4。原液的酸、醇、酯、水依次是2、2、4、2毫摩尔，$4\times2/(2\times2)=2$，上下的平方毫摩尔相消。酯已经最多，净反应仍向右。只给右瓶加6毫摩尔酯，刚混匀且反应尚未明显推进时，酯是10毫摩尔，其余读数照旧，$10\times2/(2\times2)=5$。右瓶向左走，酯和水一起减少，酸和醇一起增加，$Q$从5降到4。左瓶的$Q$则从2升到4。
+
+如果真实香精多了一种会改变分子间作用的溶剂，摩尔数相乘就未必能给出正确的活度比。若出现分层，还得考虑各相的组成。自由能斜率告诉你净反应的方向，多久看得出变化要看反应速率。
+
+在右瓶刚混匀的液面处贴一小截胶带。那条线记下了添进去的量。等取样测组成，右瓶的酯会比贴胶带那一刻少。
+
+<small>生活里的物理化学　·　273　·　[知识树 · 反应商与反应方向](/topics/physical-chemistry#s-6.2)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§6.2「化学反应的平衡常数和等温方程式」，第 347–352 页</summary>
+
+将各组分化学势拆成标准项与对数逸度项，按计量数相加后，得到含逸度商 Q<sub>f</sub> 的反应等温式。平衡时 Δ<sub>r</sub>G<sub>m</sub> 为零，式（6.20）定义无量纲 K<sub>f</sub><sup>⊖</sup>，式（6.21）给出 Δ<sub>r</sub>G<sub>m</sub><sup>⊖</sup>=−RTlnK<sub>f</sub><sup>⊖</sup>。代回式（6.22）即可由 Q<sub>f</sub> 与 K<sub>f</sub><sup>⊖</sup> 比较当前方向。液相部分再按所选参考态改用活度，纯液体与稀溶质须分别处理标准项和压力修正。
+
+</details>

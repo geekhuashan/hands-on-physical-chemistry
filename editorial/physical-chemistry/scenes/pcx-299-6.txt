@@ -1,0 +1,35 @@
+自由能转正，K怎么变小？
+升高平衡温度
+把甲乙两种反应物的活度都固定为一，产物的平衡活度就等于K。右室粒子数固定，活塞右移表示产物被稀释。沿假设温区升温，标准自由能由负转正，K从约一点五一降到零点六八，过零时恰为一。
+===画面===
+const T=290+20*t;
+const G=-30000+100*T;
+const K=exp(-G/(8.314*T));
+const length=160/K;
+const piston=285+length;
+frame(65,90,145,140,muted,2,12);
+frame(285,90,265,140,muted,2,8);
+box(285,92,length,136,aqua,0.12);
+line(piston,90,piston,230,gold,6);
+line(piston,160,piston+35,160,gold,4);
+line(piston+35,145,piston+35,175,gold,4);
+arrow(220,160,270,160,violet,3);
+for(let i=0;i<6;i++){
+const x=92+43*(i-2*floor(i/2));
+const y=115+44*floor(i/2);
+ring(x,y,7,blue,2);
+dot(x+28,y,7,violet);
+}
+for(let i=0;i<12;i++){
+const col=i-4*floor(i/4);
+const row=floor(i/4);
+const x=285+length*(col+0.5)/4;
+const y=115+45*row;
+dot(x,y,7,aqua);
+}
+mark(95,60,"A",blue);
+mark(165,60,"B",violet);
+mark(410,60,"C",aqua);
+mark(410,262,"K",aqua);
+meter("温度",T,1,"K",gold);
+meter("平衡常数",K,2,"",aqua);

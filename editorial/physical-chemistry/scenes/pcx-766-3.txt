@@ -1,0 +1,33 @@
+为什么长链每段只分到一成？
+提高稀释倍数
+两块等大的色片示意同样稀释时每条链得到的熵，金色小片是分给一段的量。稀释十倍时，两整块都约为 2.303kᴮ，按 m 切成十份或一百份，下方每段分到的面积就只有上方的十分之一。
+===画面===
+const R = 2 + 8 * t
+const phi = 1 / R
+const gain = -log(phi)
+const h = 68 * gain / log(10)
+const x = 125
+const w = 450
+const upper = 124
+const lower = 239
+box(x,upper-h,w,h,blue,0.28)
+box(x,lower-h,w,h,blue,0.28)
+box(x,upper-h,w/10,h,gold,0.86)
+box(x,lower-h,w/100,h,gold,0.96)
+for(let i=1;i<10;i++){
+line(x+i*w/10,upper-h,x+i*w/10,upper,blue,1.5,0.82)
+}
+for(let i=1;i<100;i++){
+line(x+i*w/100,lower-h,x+i*w/100,lower,blue,1,i-10*floor(i/10)==0 ? 0.78 : 0.36)
+}
+frame(x,upper-h,w,h,blue,1.5)
+frame(x,lower-h,w,h,blue,1.5)
+dash(x,upper+7,x,lower-h-7,muted,1)
+dash(x+w,upper+7,x+w,lower-h-7,muted,1)
+line(x,upper+13,x+w/10,upper+13,gold,3)
+line(x,lower+13,x+w/100,lower+13,gold,3)
+mark(74,39,"m",ink)
+mark(74,upper-h/2,"10",ink)
+mark(74,lower-h/2,"100",ink)
+meter("短链每段",gain/10,4,"k_B",gold)
+meter("长链每段",gain/100,5,"k_B",gold)

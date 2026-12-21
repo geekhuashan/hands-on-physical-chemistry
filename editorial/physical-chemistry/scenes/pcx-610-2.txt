@@ -1,0 +1,30 @@
+一颗的供给量怎么换成一杯的？
+压小取样体积
+示意中，活塞把取样体积从四升压到两升，蓝圈代表的A总量没变，青箭头表示的单颗供给量Q也固定。相同的总供给现在摊到一半体积上，c_A和r都翻倍。式里的k_D已收进把每摩尔A换成颗数的N_A。
+===画面===
+const volume=4-2*t
+const width=120*volume
+const left=320-width/2
+const right=320+width/2
+const cA=4/volume
+const rate=2*cA
+box(left,69,width,160,aqua,0.07,4)
+line(left,69,right,69,muted,3)
+line(left,229,right,229,muted,3)
+line(left,69,left,229,muted,3)
+box(right-6,73,12,152,violet,0.24,3)
+line(right,72,right,226,violet,3)
+line(right+6,149,right+34,149,violet,4)
+line(right+34,133,right+34,165,violet,4)
+mark(320,47,"V",violet)
+for(let i=0;i<4;i++){
+const x=left+width*(i+0.5)/4
+const y=150+24*cos(pi*i)
+ring(x,y,15,blue,2)
+dot(x,y,6,ink)
+arrow(x,y-38,x,y-17,aqua,2)
+arrow(x,y+38,x,y+17,aqua,2)
+}
+mark(left-28,150,"Q",aqua)
+meter("A的浓度",cA,2,"nmol/L",blue)
+meter("单位体积速率",rate,2,"nmol/(L·s)",aqua)

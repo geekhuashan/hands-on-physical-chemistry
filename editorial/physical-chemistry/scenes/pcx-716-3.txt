@@ -1,0 +1,35 @@
+同样加倍，哪条线先变缓？
+同步扫分压
+金线只提高p_B，分母不动，r从2.0直升到4.0。青线只提高p_A，分子里这项翻倍，分母1＋K_Ap_A却也从2涨到3。除以更大的数抵掉一部分增幅，所以r只到约2.7，曲线越走越平。
+===画面===
+const pressure=2+2*t
+const rateB=pressure
+const rateA=2*pressure/(1+0.5*pressure)
+const x=105+430*t
+const yB=240-42*rateB
+const yA=240-42*rateA
+arrow(78,240,574,240,muted,2)
+arrow(78,240,78,49,muted,2)
+dash(78,156,535,156,muted,1,0.55)
+dash(535,72,535,240,muted,1,0.5)
+dash(x,yB,x,240,muted,1,0.75)
+line(105,236,105,244,muted,2)
+line(535,236,535,244,muted,2)
+line(105,156,535,72,gold,3)
+for(let i=0;i<30;i++){
+const u=i/30
+const v=(i+1)/30
+const p=2+2*u
+const q=2+2*v
+const a=240-42*(2*p/(1+0.5*p))
+const b=240-42*(2*q/(1+0.5*q))
+line(105+430*u,a,105+430*v,b,aqua,3)
+}
+ring(x,yB,8,gold,2)
+dot(x,yA,4,aqua)
+mark(51,55,"r",muted)
+mark(587,239,"p",muted)
+mark(560,72,"B",gold)
+mark(560,128,"A",aqua)
+meter("只加B速率",rateB,1,"μmol·m⁻²·s⁻¹",gold)
+meter("只加A速率",rateA,1,"μmol·m⁻²·s⁻¹",aqua)

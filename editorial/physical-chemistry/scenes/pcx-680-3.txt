@@ -1,0 +1,39 @@
+余弦量的是哪一截？
+增大接触角
+示意中，紫箭头沿水面切线，金色横段是它沿玻璃的投影。θ 从水内量，60° 时投影是箭头长度的一半。转到 90°，箭头竖直，投影归零，表示 γLV 沿玻璃的分量与干湿玻璃界面能之差都为零。
+===画面===
+const angle = 60 + 30*t
+const th = angle*pi/180
+const c = t<1 ? cos(th) : 0
+const s = sin(th)
+const r = 126
+const x = 433
+const y = 223
+const cx = x-r*s
+const cy = y+r*c
+const ex = x-124*c
+const ey = y-124*s
+const left = cx-r*s
+box(53,223,534,26,blue,0.15,3)
+line(53,223,587,223,muted,2)
+for(let i=0;i<64;i++){
+const px = left+(x-left)*(i+0.5)/64
+const py = cy-sqrt(max(0,r*r-(px-cx)*(px-cx)))
+box(px-(x-left)/128,py,(x-left)/64+0.2,y-py,aqua,0.19)
+}
+arc(cx,cy,r,1.5*pi-th,1.5*pi+th,aqua,3)
+line(left,y,x,y,aqua,3)
+line(x,y,587,y,blue,3)
+dash(ex,ey,ex,63,muted,1)
+dash(x,y-8,x,63,muted,1)
+arrow(x,y,ex,ey,violet,3)
+line(ex,63,x,63,gold,4)
+dot(ex,63,3,gold)
+dot(x,63,3,gold)
+arc(x,y,41,pi,pi+th,gold,2)
+mark(374,192,"θ",gold)
+mark(ex+50,ey,"γLV",violet)
+mark(285,266,"SL",aqua)
+mark(513,266,"SV",blue)
+meter("接触角",angle,0,"°",gold)
+meter("界面能差",0.072*c,3,"J/m²",violet)

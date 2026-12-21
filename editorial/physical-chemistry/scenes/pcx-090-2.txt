@@ -1,0 +1,31 @@
+半份能量，在哪儿看出来？
+提高平衡温度
+蓝点和青箭头分别表示同一模式在十六个等间隔相位的位移和速度。示意中取模式总能量为kᵦT，温度由300升到600开尔文时，两种振幅都增至√2倍，动能和势能的相位平均各为总能量的一半。
+===画面===
+const T=300+300*t;
+const kB=1.380649e-23;
+const A=25*sqrt(T/300);
+const B=19*sqrt(T/300);
+const E=kB*T;
+for(let i=0;i<16;i++){
+const col=i-4*floor(i/4);
+const row=floor(i/4);
+const cx=102+145*col;
+const cy=65+55*row;
+const phase=2*pi*i/16;
+const dx=A*cos(phase);
+const vv=-B*sin(phase);
+line(cx-42,cy,cx+42,cy,faint,2);
+dash(cx,cy-14,cx,cy+14,muted,1);
+ring(cx,cy,5,muted,1);
+line(cx,cy+13,cx+dx,cy+13,gold,2);
+dot(cx+dx,cy,7,blue);
+if(abs(vv)>0.1){
+arrow(cx+dx,cy-13,cx+dx+vv,cy-13,aqua,2);
+}
+}
+mark(102,31,"x",gold);
+mark(247,31,"vₓ",aqua);
+mark(392,270,"½kT",ink);
+meter("动能平均",E/2*1e21,3,"10⁻²¹ J",aqua)
+meter("势能平均",E/2*1e21,3,"10⁻²¹ J",gold)

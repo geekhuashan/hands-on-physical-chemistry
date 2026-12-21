@@ -1,0 +1,36 @@
+乘上概率，怎样称出能量？
+提高晶体温度
+青色小片的宽代表该级概率，高代表该级激发能，面积相加得到单个振子的平均激发能。图中画出基态及第一至第八激发级，基态的高度为零。两项读数都计入全部能级。
+===画面===
+const T=600+600*t;
+const theta=1200;
+const r=exp(-theta/T);
+const mean=r/(1-r);
+const U=3*8.314*theta*mean;
+const left=65;
+const scale=510;
+const base=255;
+line(left,base,585,base,muted,2);
+line(left,base,left,35,muted,2);
+arrow(65,55,65,32,muted,2);
+mark(37,42,"nε",ink);
+mark(583,278,"pₙ",ink);
+const ground=scale*(1-r);
+line(left,base,left+ground,base,blue,5);
+mark(left+ground/2,278,"0",blue);
+for(let i=1;i<9;i++){
+const start=left+scale*(1-pow(r,i));
+const width=scale*(1-r)*pow(r,i);
+const height=25*i;
+box(start,base-height,width,height,aqua,0.65);
+frame(start,base-height,width,height,blue,1);
+for(let j=1;j<9;j++){
+if(j<i){
+line(start,base-25*j,start+width,base-25*j,faint,1);
+}
+}
+}
+dash(left,230,585,230,faint,1);
+mark(37,230,"ε",muted);
+meter("平均激发能",mean,3,"ε",aqua);
+meter("摩尔激发能",U,0,"J/mol",blue);

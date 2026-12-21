@@ -1,0 +1,35 @@
+同样一度，熵增会变吗？
+抬高终温
+热容固定为25.0，金点却随终温右移而下降，因为带高是25.0/T。每向右走一度，青色就多铺一条同宽却略矮的带。从300 K铺到310 K，把这些带的面积加起来，就是对数式给出的约0.820。
+===画面===
+const end=300+10*t
+const tip=96+464*t
+const height=204*300/end
+dash(96,144,560,144,muted,1,0.45)
+dash(328,42,328,246,muted,1,0.4)
+dash(560,42,560,246,muted,1,0.4)
+for(let i=0;i<80;i++){
+const left=i/80
+const fraction=clip(80*t-i)
+const sample=left+fraction/160
+const w=464*fraction/80
+const h=204*300/(300+10*sample)
+if(fraction>0){
+box(96+464*left,246-h,w,h,aqua,0.31)
+}
+}
+arrow(96,246,590,246,muted,2)
+arrow(96,246,96,28,muted,2)
+for(let i=0;i<80;i++){
+const u=i/80
+const v=(i+1)/80
+line(96+464*u,246-204*300/(300+10*u),96+464*v,246-204*300/(300+10*v),blue,2)
+}
+line(tip,246,tip,246-height,gold,2)
+dot(tip,246-height,5,gold)
+mark(50,47,"C/T",blue)
+mark(599,246,"T",ink)
+mark(96,269,"300",ink)
+mark(560,269,"310",ink)
+meter("终温",end,1,"K",gold)
+meter("新增摩尔熵",25*log(end/300),3,"J/(mol·K)",aqua)

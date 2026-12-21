@@ -1,0 +1,70 @@
+罐外水汽多一倍，罐里有水的机会多大？
+原水汽分压
+双倍水汽分压
+敞口玻璃罐|沿罐口看青色水分子的往返路径，敞口让空罐与含一个水分子的状态都可以出现。|N_s\in\{0,1\}
+分得权重|装水要多付能量，先把权重减半，再乘随水汽分压上升的因子，看金点向右上移动。|r=\frac{P_1}{P_0}=\frac{e^{\beta\mu}}{2}
+读出概率|把空罐的一份与装水的份额相加，再用装水份额除以总份额，沿金点横线读出概率。|P_1=\frac{r}{1+r}
+示意假设温度为298开尔文，水汽理想且未饱和，两格微型罐在原分压下的平衡装水概率为20%。
+敞口玻璃罐
+装水概率
+调高水汽分压
+===画面===
+const progress=ease(t,0,0.92), target=k===0?1:2, pressure=lerp(0.5,target,progress);
+const ratio=pressure/4, probability=ratio/(1+ratio);
+const left=380, bottom=250, dx=105, dy=530;
+const pointX=left+dx*pressure, pointY=bottom-dy*probability;
+const refX=left+dx, refY=bottom-dy/5;
+const phase=2*pi*2*t, travelY=112-68*cos(phase), travelX=155+16*sin(phase);
+box(57,111,198,150,blue,0.12,29);
+box(105,85,102,55,blue,0.12,9);
+line(104,88,104,110,muted,5);
+line(208,88,208,110,muted,5);
+line(104,110,83,121,muted,5);
+line(208,110,229,121,muted,5);
+arc(84,144,23,pi,1.5*pi,muted,4);
+arc(228,144,23,1.5*pi,2*pi,muted,4);
+line(61,144,61,233,muted,5);
+line(251,144,251,233,muted,5);
+arc(84,233,23,0.5*pi,pi,muted,5);
+arc(228,233,23,0,0.5*pi,muted,5);
+line(84,256,228,256,muted,5);
+line(103,83,126,83,ink,3);
+line(185,83,209,83,ink,3);
+dash(128,83,183,83,aqua,1,0.45);
+line(71,153,71,219,blue,2,0.8);
+line(91,245,219,245,blue,2,0.55);
+for(let i=0;i<5;i++){
+line(233,154+i*16,242-i%2*4,154+i*16,muted,1,0.65);
+}
+for(let i=0;i<12;i++){
+const vaporX=78+i%6*31+3*sin(phase+i), vaporY=35+floor(i/6)*22+3*cos(phase+i);
+dot(vaporX,vaporY,3,aqua,clip(pressure*0.58-i*0.045));
+}
+arrow(138,60,138,112,aqua,2,0.5);
+arrow(176,113,176,61,aqua,2,0.5);
+dot(travelX,travelY,7,aqua,0.16);
+dot(travelX,travelY,4,aqua);
+for(let i=0;i<4;i++){
+line(left,250-i*53,599,250-i*53,faint,1,0.5);
+}
+arrow(left,bottom,604,bottom,muted,2);
+arrow(left,bottom,left,45,muted,2);
+mark(365,47,"P₁",ink);
+mark(601,270,"p",ink);
+for(let i=0;i<40;i++){
+const pA=i/20,pB=(i+1)/20;
+line(left+dx*pA,bottom-dy*pA/(4+pA),left+dx*pB,bottom-dy*pB/(4+pB),blue,2,0.65);
+}
+for(let i=0;i<40;i++){
+const pA=lerp(0.5,pressure,i/40),pB=lerp(0.5,pressure,(i+1)/40);
+line(left+dx*pA,bottom-dy*pA/(4+pA),left+dx*pB,bottom-dy*pB/(4+pB),aqua,3);
+}
+dash(refX,refY,refX,bottom,muted,1,0.45);
+ring(refX,refY,5,muted,1.5);
+ring(left+dx*0.5,bottom-dy/9,5,aqua,1.5);
+dash(pointX,pointY,pointX,bottom,gold,1,0.7);
+dash(left,pointY,pointX,pointY,gold,1,0.7);
+dot(pointX,pointY,10,gold,0.18);
+dot(pointX,pointY,5,gold);
+meter("相对分压",pressure,2,"×",aqua);
+meter("装水概率",100*probability,1,"%",gold);

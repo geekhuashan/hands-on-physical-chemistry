@@ -1,0 +1,36 @@
+同一个分子能算两次吗？
+推进吸收
+左边每个蓝点代表一粒能量相同的光子。蓝点到达分子中心并被吸收时，分子亮起，底部添一道金痕。分子回到原态后还能再吸收，累计吸收能量Eγ的份数就是激发次数。
+===画面===
+const photonEnergy = 6.626e-34 * 2.998e8 / 450e-9
+const progress = 5 * t
+const completed = 1 + floor(progress)
+const phase = progress - floor(progress)
+const glow = 1 - clip(phase / 0.32)
+const photonX = 113 + 230 * ease(phase,0.32,1)
+box(63,106,257,78,blue,0.07,34)
+dash(78,145,295,145,blue,1,0.38)
+box(316,78,246,147,faint,0.65,14)
+frame(316,78,246,147,muted,1,0.65,14)
+oval(343,152,46+12*glow,34+10*glow,aqua,0.18)
+oval(343,152,36,25,aqua,0.68)
+oval(343,145,26,12,aqua,0.7)
+ring(343,152,42+12*glow,gold,2,glow)
+arc(343,152,61+15*phase,-0.78,0.78,gold,2,glow)
+if(completed<6){
+arrow(photonX-26,lerp(145,152,ease(phase,0.32,1)),photonX-9,lerp(145,152,ease(phase,0.32,1)),blue,2)
+dot(photonX,lerp(145,152,ease(phase,0.32,1)),6,blue)
+}
+line(365,181,386,216,muted,1.5)
+line(386,216,386,226,muted,1.5)
+for(let i=0;i<6;i++){
+const x = 386 + 27 * i
+line(x,198,x,216,muted,1,0.5)
+if(i<completed){
+line(x,198,x,216,gold,5)
+}
+}
+mark(173,77,"Eγ",blue)
+mark(459,255,"Ea",gold)
+meter("吸收能量",completed*photonEnergy*1e18,2,"aJ",blue)
+meter("激发次数",completed,0,"次",gold)

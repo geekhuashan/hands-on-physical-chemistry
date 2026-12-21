@@ -1,0 +1,32 @@
+倒着走为何要爬100？
+从B抬到峰顶
+能量高度示意中，金色托盘从右侧的B抬升。先升40才到左侧A的虚线，再升60才到峰顶。红箭头的−40量的是从A降到B的落差，倒着量同一截就是加40，所以60−(−40)等于100。
+===画面===
+const y=226-168*t
+const base=158.8
+box(77,base,146,69,faint,0.8,3)
+box(416,226,148,21,faint,0.8,3)
+box(250,58,110,189,faint,0.55,3)
+line(77,base,223,base,blue,4)
+line(250,58,360,58,ink,4)
+line(416,226,564,226,violet,4)
+dash(223,base,548,base,muted,1)
+dash(360,58,548,58,muted,1)
+line(442,58,442,226,muted,2,0.45)
+line(495,58,495,226,muted,2,0.45)
+arrow(190,base,190,226,red,3)
+line(178,226,202,226,red,2)
+arrow(292,base,292,58,blue,3)
+line(281,base,303,base,blue,2)
+arrow(541,226,541,58,violet,3)
+line(530,226,552,226,violet,2)
+box(431,y-5,75,10,gold,1,3)
+frame(453,y-27,31,22,gold,2,1,3)
+line(457,y-23,480,y-23,gold,1)
+mark(115,135,"A",blue)
+mark(468,263,"B",violet)
+mark(333,111,"Eₐf",blue)
+mark(147,199,"ΔH°",red)
+mark(580,139,"Eₐr",violet)
+meter("已升能量",100*t,1,"kJ/mol",gold)
+meter("距峰顶",100*(1-t),1,"kJ/mol",violet)

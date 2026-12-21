@@ -1,0 +1,33 @@
+指数变成1，右边占多少？
+调高指数
+假设理想稀溶液里，同高的蓝区和青区面积分别代表两型份额，青除以蓝就是K。指数从0升到1，取指数就从e⁰变为e¹，面积比从1变到约2.72。隔板左移，青区变宽，总面积固定，所以青区约占73%。
+===画面===
+const s=t
+const ratio=exp(s)
+const left=72
+const width=496
+const split=left+width/(1+ratio)
+box(left,99,split-left,101,blue,0.35)
+box(split,99,left+width-split,101,aqua,0.43)
+frame(left,99,width,101,ink,2)
+for(let i=1;i<10;i++){
+const x=left+width*i/10
+line(x,100,x,199,muted,1,0.35)
+}
+line(left,133,left+width,133,muted,1,0.35)
+line(left,167,left+width,167,muted,1,0.35)
+dash(320,91,320,209,muted,1,0.75)
+line(split,88,split,213,gold,4)
+dot(split,88,5,gold)
+mark((left+split)/2,68,"α",blue)
+mark((split+left+width)/2,68,"β",aqua)
+arrow(split-4,227,left+4,227,blue,2)
+arrow(left+4,227,split-4,227,blue,2)
+arrow(split+4,227,left+width-4,227,aqua,2)
+arrow(left+width-4,227,split+4,227,aqua,2)
+line(left,220,left,236,muted,1)
+line(left+width,220,left+width,236,muted,1)
+line(split,219,split,236,gold,2)
+mark(split,256,"K",ink)
+meter("指数",s,2,"1",gold)
+meter("平衡常数",ratio,2,"1",aqua)

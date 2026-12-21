@@ -1,0 +1,36 @@
+为什么还要除以吸收份额？
+提高吸收份额
+上方整排光子里，紫段是吸收的 f，金段是同一批产物。斜线把紫段展开到整排宽，金段也按同一倍率展开。f 为零点一时，金段占整排的零点零二五，换成只跟紫段比，就要除以零点一，得到零点二五。
+===画面===
+const f=lerp(0.1,0.2,t)
+const phi=0.25
+const app=phi*f
+const left=112
+const w=480
+const a=left+w*f
+const p=left+w*app
+const q=left+w*phi
+box(left,63,w,24,blue,0.15,4)
+frame(left,63,w,24,blue,1.5,0.7,4)
+box(left,63,w*f,24,violet,0.73,3)
+box(left,103,w*app,13,gold,0.9,3)
+line(left,119,left,186,muted,1.5,0.64)
+line(a,88,left+w,186,violet,2,0.68)
+dash(p,117,q,226,gold,2,0.86)
+box(left,187,w,27,violet,0.19,4)
+frame(left,187,w,27,violet,1.5,0.8,4)
+box(left,229,w*phi,14,gold,0.9,3)
+for(let i=0;i<20;i++){
+const x=left+12+24*i
+const s=(i+0.5)/20
+dot(x,75,3,s<=f?violet:blue,s<=f?1:0.55)
+dot(x,201,3,violet,0.85)
+}
+line(q,217,q,224,muted,1.5)
+mark(355,36,"Nᵢₙ",ink)
+mark(a+20,107,"f",violet)
+mark(75,109,"Φᵢₙ",gold)
+mark(64,201,"Nₐᵦₛ",violet)
+mark(q+23,238,"Φ",ink)
+meter("表观产率",app,3,"—",blue)
+meter("量子产率",app/f,2,"—",violet)

@@ -1,0 +1,38 @@
+慢杯的式子为何多乘t？
+推迟掀盖
+每格宽度代表一段出生时长，紫色面积代表这段生成且掀盖时仍剩下的中间体比例，淡蓝面积代表已消耗的比例。慢杯同一时刻各格紫块等高，总比例就是共同高度乘以掀盖前的总时长。
+===画面===
+const seconds = lerp(2,6.93,t)
+const step = seconds/12
+const width = 68*step
+const end = 100+68*seconds
+const slow = exp(-0.10*seconds)
+const fast = exp(-0.20*seconds)
+const scale = 450/step
+dash(100,30,100,264,faint,1)
+dash(end,30,end,264,muted,1)
+line(100,126,590,126,muted,1)
+line(100,241,590,241,muted,1)
+mark(58,44,"密度",muted)
+mark(58,104,"(1)",ink)
+mark(58,219,"(2)",ink)
+for(let i=0;i<12;i++){
+const a = step*i
+const b = a+step
+const x = 100+68*a
+const bornSlow = exp(-0.10*a)-exp(-0.10*b)
+const bornFast = exp(-0.20*a)-exp(-0.20*b)
+const keptSlow = 0.10*step*slow
+const keptFast = 2*slow*(exp(-0.10*a)-exp(-0.10*b))
+box(x,126-scale*bornSlow,width,scale*(bornSlow-keptSlow),blue,0.20)
+box(x,126-scale*keptSlow,width,scale*keptSlow,violet,0.87)
+box(x,241-scale*bornFast,width,scale*(bornFast-keptFast),blue,0.20)
+box(x,241-scale*keptFast,width,scale*keptFast,violet,0.87)
+line(x,126-scale*bornSlow,x,126,faint,1)
+line(x,241-scale*bornFast,x,241,faint,1)
+}
+dash(100,126-45*slow,end,126-45*slow,violet,1)
+arrow(100,264,end,264,gold,2)
+mark(end+18,266,"t",ink)
+meter("慢杯比例",0.10*seconds*slow,3,"1",violet)
+meter("快杯比例",2*(slow-fast),3,"1",violet)

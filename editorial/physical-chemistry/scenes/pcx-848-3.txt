@@ -1,0 +1,33 @@
+有效势高于能量，波怎样弯？
+向内移动薄壳
+壳心向内移，蓝线画出把局部有效势视为常量时的一小段波形，金线是壳心的切线。每帧都把壳心的u固定为1，随着有效势与总能量的差从约0.22升到12.36电子伏，壳心的u″也随之增大。
+===画面===
+const r=lerp(0.20,0.10,t);
+const V=-1/r+0.2286/(r*r);
+const E=0.50;
+const gap=V-E;
+const q=sqrt(gap/0.0381);
+const cx=320;
+const base=226;
+const scale=1500;
+dash(90,base,550,base,faint,1);
+dash(cx,45,cx,base,faint,1);
+arrow(75,254,565,254,muted,2);
+arrow(85,263,85,40,muted,2);
+mark(578,254,"r",muted);
+mark(85,27,"u",muted);
+line(cx-95,base,cx+95,base,gold,3);
+for(let i=0;i<64;i++){
+const x=-0.02+0.04*i/64;
+const z=-0.02+0.04*(i+1)/64;
+const u=(exp(q*x)+exp(-q*x))/2;
+const w=(exp(q*z)+exp(-q*z))/2;
+line(cx+10000*x,base-scale*(u-1),cx+10000*z,base-scale*(w-1),blue,3);
+}
+const edge=(exp(q*0.02)+exp(-q*0.02))/2;
+line(cx-200,base,cx-200,base-scale*(edge-1),red,2);
+line(cx+200,base,cx+200,base-scale*(edge-1),red,2);
+dot(cx,base,5,gold);
+mark(cx,base-30,"u″",blue);
+meter("势能差",gap,2,"eV",gold)
+meter("弯曲比",gap/0.0381,2,"nm⁻²",blue)

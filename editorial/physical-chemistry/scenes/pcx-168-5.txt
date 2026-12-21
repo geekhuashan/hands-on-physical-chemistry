@@ -1,0 +1,35 @@
+占比翻倍，逸度也翻倍吗？
+推高氮气占比
+整个蓝框的面积代表纯氮逸度九点六巴。青色铺面与蓝框等高，铺面的宽度占全宽几成，面积也就占几成。氮气占比从四成增到八成时，铺面面积翻倍，氮气逸度也从三点八四巴增到七点六八巴。
+===画面===
+const y=0.4+0.4*t
+const fs=0.96*10
+const f=y*fs
+const left=105
+const top=66
+const w=460
+const h=146
+const edge=left+w*y
+box(left,top,w,h,blue,0.07)
+box(left,top,w*y,h,aqua,0.29)
+for(let i=1;i<10;i++){
+const x=left+w*i/10
+line(x,top,x,top+h,blue,1,0.25)
+}
+for(let i=1;i<4;i++){
+const z=top+h*i/4
+line(left,z,left+w,z,blue,1,0.25)
+}
+frame(left,top,w,h,blue,2)
+line(edge,top,edge,top+h,gold,4)
+line(left,238,edge,238,aqua,2)
+line(left,231,left,245,aqua,2)
+line(edge,231,edge,245,aqua,2)
+line(left,34,left+w,34,blue,2)
+line(left,27,left,41,blue,2)
+line(left+w,27,left+w,41,blue,2)
+mark(67,34,"fᵢ*",blue)
+mark((left+edge)/2,137,"fᵢ",ink)
+mark((left+edge)/2,266,"yᵢ",aqua)
+meter("氮气占比",100*y,1,"%",aqua)
+meter("氮气逸度",f,2,"bar",blue)

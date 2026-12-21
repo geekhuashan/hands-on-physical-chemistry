@@ -1,0 +1,36 @@
+盐和水分别少了多少？
+推动析晶
+金点代表进入晶体的盐量ξ，十个青点示意随盐进入晶格的水量νξ。每析出一摩尔盐就带走十摩尔水，两个读数分别显示扣除这两笔用量后液相中剩余的盐和水。
+===画面===
+const xi=0.200*t
+const water=20.0-10*xi
+const surface=78+8*(20.0-water)
+const growth=sqrt(t)
+const shoulder=240-37*growth
+const tip=240-64*growth
+box(66,surface,508,242-surface,aqua,0.20)
+dash(66,78,574,78,muted,1,0.65)
+line(66,surface,574,surface,aqua,3)
+line(66,54,66,241,ink,3)
+line(66,242,574,242,ink,3)
+line(574,241,574,54,ink,3)
+line(54,54,78,54,ink,2)
+line(562,54,586,54,ink,2)
+line(386-77*growth,240,386-68*growth,shoulder,blue,3)
+line(386-68*growth,shoulder,386,tip,blue,3)
+line(386,tip,386+68*growth,shoulder,blue,3)
+line(386+68*growth,shoulder,386+77*growth,240,blue,3)
+line(386-68*growth,shoulder,386+68*growth,shoulder,blue,2)
+line(386,tip,386+15*growth,240,blue,2,0.55)
+dash(212,145,351,217,muted,1,0.55)
+arrow(246,162,276,178,muted,2)
+dot(lerp(183,370,t),lerp(130,193,t),7,gold)
+for(let i=0;i<10;i++){
+const row=floor(i/5)
+const col=i-5*row
+dot(lerp(146+18*col,338+24*col,t),lerp(150+20*row,213+14*row,t),4,aqua)
+}
+mark(131,128,"ξ",gold)
+mark(115,166,"νξ",aqua)
+meter("余盐",1.00-xi,3,"mol",blue)
+meter("余水",water,2,"mol",aqua)

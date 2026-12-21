@@ -1,0 +1,70 @@
+蓝珠少放九颗，半程晚多久？
+起始10颗蓝珠
+起始1颗蓝珠
+一白换一蓝|看透明盒里的白珠逐颗变蓝，每添一份产物就少一份原料，盒里珠子总数始终不变。|A+B\to2B,\quad c_A=C-x
+蓝白配对|蓝珠越多越容易让白珠找到蓝搭档，白珠变少又让配对变难，右图切线在蓝白各半时最陡。|\frac{dx}{dt}=kx(C-x)
+读出半程|把起始白蓝之比取自然对数，再除以速率常数与总浓度的乘积，读右图半高交点下方的时刻。|t_{1/2}=\frac{\ln[(C-x_0)/x_0]}{kC}
+假设盒内恒容且混合均匀，每颗珠示意每升零点零一摩尔，十颗蓝珠起步时约二点二零小时到半程。
+蓝白珠盒
+产物增长曲线
+让反应继续
+===画面===
+const x0=k==0?0.10:0.01, odds=(1-x0)/x0, half=log(odds);
+const hrs=8*clip(t/0.92), x=1/(1+odds*exp(-hrs)), count=100*x;
+const gx=382, gy=248, gw=218, gh=200, px=gx+gw*hrs/8, py=gy-gh*x;
+const hx=gx+gw*half/8, hy=gy-gh/2;
+box(0,0,640,300,faint);
+line(321,28,321,272,faint,1,0.5);
+box(32,39,250,222,blue,0.09,20);
+frame(32,39,250,222,muted,2,0.85,20);
+frame(44,50,226,200,blue,1,0.5,15);
+line(59,44,255,44,ink,1,0.36);
+box(32,122,9,56,muted,0.28,4);
+box(273,122,9,56,muted,0.28,4);
+for(let i=0;i<100;i++){
+const col=i-10*floor(i/10), row=floor(i/10), order=37*i-100*floor(37*i/100);
+const bx=62+21*col, by=69+18*row, fill=clip(count-order);
+dot(bx,by+1.7,6.7,faint,0.7);
+dot(bx,by,6.2,ink,0.9);
+if(fill>0){
+dot(bx,by,6.2,blue,fill);
+}
+dot(bx-1.7,by-1.9,1.4,ink,0.58);
+if(order==floor(count)){
+ring(bx,by,8,gold,1.3,0.8);
+}
+}
+for(let j=1;j<8;j++){
+const tx=gx+gw*j/8;
+line(tx,48,tx,gy,faint,1,0.28);
+line(tx,gy,tx,gy+4,muted,1,0.7);
+}
+for(let j=1;j<5;j++){
+const yy=gy-gh*j/4;
+line(gx,yy,gx+gw,yy,faint,1,0.4);
+line(gx-4,yy,gx,yy,muted,1,0.7);
+}
+arrow(gx,gy,gx+gw+9,gy,muted,1.5,0.9);
+arrow(gx,gy,gx,37,muted,1.5,0.9);
+mark(362,43,"x",ink);
+mark(606,269,"t",ink);
+dash(gx,hy,hx,hy,aqua,1.2,0.6);
+dash(hx,hy,hx,gy,aqua,1.2,0.65);
+for(let i=0;i<80;i++){
+const a=i/10, b=(i+1)/10, xa=gx+gw*a/8, xb=gx+gw*b/8;
+const ya=gy-gh/(1+odds*exp(-a)), yb=gy-gh/(1+odds*exp(-b));
+line(xa,ya,xb,yb,blue,1.7,0.36);
+if(a<hrs){
+const end=min(b,hrs), f=(end-a)/(b-a);
+line(xa,ya,lerp(xa,xb,f),lerp(ya,yb,f),blue,3,1);
+}
+}
+dash(px,py,px,gy,gold,1,0.53);
+const slope=gh*x*(1-x), lo=max(0,hrs-0.62), hi=min(8,hrs+0.62);
+line(gx+gw*lo/8,py-slope*(lo-hrs),gx+gw*hi/8,py-slope*(hi-hrs),gold,1.7,0.86);
+ring(gx,gy-gh*x0,4,blue,1.5,1);
+ring(hx,hy,5,aqua,2,1);
+dot(hx,gy,3,aqua,0.9);
+dot(px,py,4.2,gold,1);
+meter("产物浓度",x,3,"mol/L",blue);
+meter("经过时间",hrs,2,"h",gold);

@@ -1,0 +1,33 @@
+pV变大，哪两块在长？
+撑大矩形
+示意中整块矩形的宽是V，高是p，面积pV以焦耳计。浅蓝底块原来是2.00焦耳。右边蓝条是板动添的p乘dV，上边金条是加压添的V乘dp。红角两个方向都窄，步子缩小时比两条缩得更快。
+===画面===
+const volume=20+4*t
+const pressure=100+20*t
+const x=103
+const y=225
+const width=320
+const height=132
+const dw=width*(volume/20-1)
+const dh=height*(pressure/100-1)
+box(x,y-height,width,height,blue,0.14)
+box(x+width,y-height,dw,height,blue,0.58)
+box(x,y-height-dh,width,dh,gold,0.64)
+box(x+width,y-height-dh,dw,dh,red,0.68)
+frame(x,y-height-dh,width+dw,height+dh,ink,2)
+line(x,y-height,x+width+dw,y-height,ink,1.4)
+line(x+width,y-height-dh,x+width,y,ink,1.4)
+line(79,y,79,y-height,muted,1.5)
+line(74,y,84,y,muted,1.5)
+line(74,y-height,84,y-height,muted,1.5)
+line(x,244,x+width,244,muted,1.5)
+line(x,239,x,249,muted,1.5)
+line(x+width,239,x+width,249,muted,1.5)
+line(x+width,244,x+width+dw,244,blue,2)
+line(79,y-height,79,y-height-dh,gold,2)
+mark(54,159,"p",ink)
+mark(54,69,"dp",gold)
+mark(263,270,"V",ink)
+mark(531,244,"dV",blue)
+meter("气囊体积",volume,1,"mL",blue)
+meter("矩形能量",pressure*volume/1000,2,"J",gold)

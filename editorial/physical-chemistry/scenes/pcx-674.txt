@@ -1,0 +1,76 @@
+油膜里的分子一倾斜，电势差变多少？
+直立 0°
+倾斜 60°
+看油膜|碟里的亮线标出油膜的位置，放大后看红蓝两端的竖直间距怎样随分子转动而改变。|d=\ell\cos\theta
+积电场|红蓝两层之间的箭头朝下，沿法线向上走时电势升高，右图矩形的宽度就是层间距。|\Delta\phi=\frac{\sigma d}{\varepsilon}
+算电势|分子数密度和介电常数固定，盯住右侧读数，矩形变宽时电势差增大，变窄时减小。|\Delta\phi=\frac{n_s\mu_\perp}{\varepsilon}
+假设膜足够宽且介质均匀，图中层距为放大示意，每平方纳米一个分子时，按正文参数算得直立状态的电势差为0.10伏。
+碟中油膜
+电场积分
+转动分子
+===画面===
+const progress=ease(t,0,0.94), startAngle=40, endAngle=k===0?0:60;
+const angle=lerp(startAngle,endAngle,progress), radians=angle*pi/180;
+const ratio=cos(radians), initialRatio=cos(startAngle*pi/180);
+const halfHeight=48*ratio, halfShift=48*sin(radians), topLayer=103-halfHeight, bottomLayer=103+halfHeight;
+const voltage=100*ratio, xZero=406, xEnd=xZero+168*ratio, xInitial=xZero+168*initialRatio;
+const baseline=226, fieldY=103, fieldHeight=baseline-fieldY;
+box(0,0,640,300,faint);
+line(320,27,320,273,faint,1,0.55);
+box(37,30,240,145,blue,0.075,13);
+frame(37,30,240,145,muted,1,0.55,13);
+dash(58,175,111,216,muted,1,0.55);
+dash(256,175,201,216,muted,1,0.55);
+oval(157,263,119,11,blue,0.13);
+oval(157,234,122,30,ink,0.93);
+oval(157,227,120,26,ink);
+oval(157,228,110,20,muted,0.85);
+oval(157,227,104,17,blue,0.55);
+arc(157,226,0,0,0,aqua,1,0);
+oval(157,221,58,8,gold,0.74);
+oval(153,218,42,3,ink,0.75);
+arc(157,226,0,0,0,aqua,1,0);
+line(119,235,181,235,aqua,1,0.65);
+line(148,240,207,240,aqua,1,0.45);
+dash(50,103-48*initialRatio,263,103-48*initialRatio,muted,1,0.43);
+dash(50,103+48*initialRatio,263,103+48*initialRatio,muted,1,0.43);
+box(50,topLayer,213,2*halfHeight,aqua,0.085);
+line(50,topLayer,263,topLayer,red,1,0.69);
+line(50,bottomLayer,263,bottomLayer,blue,1,0.85);
+for(let i=0;i<5;i++){
+const center=79+39*i;
+line(center-halfShift,bottomLayer,center+halfShift,topLayer,ink,2,0.83);
+dot(center-halfShift,bottomLayer,6,blue);
+dot(center+halfShift,topLayer,6,red);
+line(center-halfShift-2.5,bottomLayer,center-halfShift+2.5,bottomLayer,ink,1);
+line(center+halfShift-2.5,topLayer,center+halfShift+2.5,topLayer,ink,1);
+line(center+halfShift,topLayer-2.5,center+halfShift,topLayer+2.5,ink,1);
+}
+arrow(253,topLayer+8,253,bottomLayer-8,aqua,2,0.95);
+arrow(66,bottomLayer-10,66,topLayer+10,muted,1,0.75);
+for(let i=0;i<5;i++){
+const gy=62+41*i;
+line(382,gy,602,gy,faint,1,0.55);
+}
+box(xZero,fieldY,xEnd-xZero,fieldHeight,aqua,0.24);
+box(xEnd-5,fieldY,5,fieldHeight,gold,0.32);
+arrow(375,baseline,604,baseline,muted,1.5);
+arrow(382,243,382,52,muted,1.5);
+mark(605,247,"z",ink);
+mark(384,36,"−E",ink);
+dash(382,fieldY,xZero,fieldY,muted,1,0.75);
+dash(xZero,fieldY,xInitial,fieldY,muted,1,0.7);
+dash(xInitial,fieldY,xInitial,baseline,muted,1,0.65);
+line(383,baseline,xZero,baseline,aqua,2);
+line(xEnd,baseline,593,baseline,aqua,2);
+line(xZero,fieldY,xEnd,fieldY,aqua,3);
+dash(xZero,fieldY,xZero,baseline,aqua,1,0.8);
+dash(xEnd,fieldY,xEnd,baseline,gold,1.5,0.9);
+ring(xInitial,fieldY,5,muted,1.5,0.84);
+dot(xEnd,fieldY,5,gold);
+line(xZero,247,xEnd,247,gold,1,0.85);
+line(xZero,242,xZero,252,gold,1,0.85);
+line(xEnd,242,xEnd,252,gold,1,0.85);
+mark((xZero+xEnd)/2,266,"d",gold);
+meter("倾角",angle,1,"°",blue);
+meter("电势差",voltage,1,"mV",gold);

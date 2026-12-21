@@ -1,0 +1,32 @@
+粒子那一项为什么要减？
+增加粒子输入
+这是固定T和μ的示意，μ取正。金箭头送入的du固定，紫色粒子带来的μdc从0.4增到1.2焦耳每立方米。紫路分走这一份，余下的才是青路对应的Tds，所以求ds时要先减再除以T。
+===画面===
+const T = 300
+const du = 2
+const dc = (1+2*t)*1e20
+const mu = 4e-21
+const particle = mu*dc
+const rest = du-particle
+const upper = 24+34*particle
+const lower = 24+34*rest
+frame(207,108,100,84,ink,2,1,11)
+dot(257,150,13,gold,0.25)
+arrow(75,150,240,150,gold,8)
+mark(125,120,"du",gold)
+line(273,146,333,89,violet,3+5*particle)
+arrow(333,89,333+upper,89,violet,3+5*particle)
+line(273,154,333,211,aqua,3+5*rest)
+arrow(333,211,333+lower,211,aqua,3+5*rest)
+mark(357,53,"μdc",violet)
+mark(373,252,"Tds",aqua)
+frame(462,59,119,60,violet,2,0.8,9)
+frame(462,181,119,60,aqua,2,0.8,9)
+for(let i=0;i<12;i++){
+const x = 477+18*(i%6)
+const y = 80+18*floor(i/6)
+dot(x,y,4,violet,clip(6*particle/0.6-i))
+}
+box(476,198,88*rest/du,25,aqua,0.25,4)
+meter("粒子项",particle,2,"J/m³",violet)
+meter("熵密度增",1000*rest/T,2,"mJ/(K·m³)",aqua)

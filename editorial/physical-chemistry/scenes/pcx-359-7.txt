@@ -1,0 +1,31 @@
+末段读数多算了多少？
+向前套用末段
+青色左块是0.050安乘300秒的15库仑，右块是45库仑，两块相加才是q。把右块的高度往左套满前300秒，红色就补出了实际没流过的30库仑，算出来的电荷便从60变成90库仑。
+===画面===
+const seconds=300*t
+const left=325-240*t
+const excess=(0.150-0.050)*seconds
+dash(85,85,565,85,faint,1)
+dash(85,185,565,185,faint,1)
+dash(325,85,325,235,muted,1)
+dash(565,85,565,235,muted,1)
+box(85,185,240,50,aqua,0.44)
+box(325,85,240,150,aqua,0.44)
+if(t>0){
+box(left,85,325-left,100,red,0.23)
+line(left,85,325,85,red,2)
+dash(left,85,left,185,red,1.5)
+}
+line(85,185,325,185,blue,3)
+line(325,185,325,85,blue,2)
+line(325,85,565,85,blue,3)
+arrow(85,235,601,235,muted,2)
+arrow(85,235,85,50,muted,2)
+line(325,231,325,243,muted,2)
+line(565,231,565,243,muted,2)
+mark(59,56,"I",muted)
+mark(600,262,"τ",muted)
+mark(325,264,"300",ink)
+mark(565,264,"600",ink)
+meter("合计电荷",60+excess,1,"C",blue)
+meter("多算电荷",excess,1,"C",blue)

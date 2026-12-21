@@ -1,0 +1,33 @@
+向上的力哪一截托住重量？
+加宽薄层
+薄层厚度固定为0.10米。两根蓝箭头都扣除了水面气压对各自表面的推力，长度差仍代表上下压力的合力。面积翻倍时，这个向上的合力和金箭头所示的重量都从19.6牛增至39.2牛。
+===画面===
+const A=lerp(0.02,0.04,t)
+const dz=0.10
+const w=lerp(150,300,t)
+const x=305-w/2
+const weight=9800*A*dz
+const upper=9800*0.10*A
+const lower=upper+weight
+const s=1.12
+box(x,123,w,60,aqua,0.16)
+frame(x,123,w,60,blue,2,0.85)
+line(x,123,x+23,105,blue,2)
+line(x+23,105,x+w+23,105,blue,2)
+line(x+w,123,x+w+23,105,blue,2)
+line(x+w+23,105,x+w+23,165,blue,2)
+line(x+w+23,165,x+w,183,blue,2)
+arrow(260,123-upper*s,260,121,blue,5)
+arrow(260,183+lower*s,260,185,blue,5)
+dash(260,183+upper*s,299,183+upper*s,muted,1)
+line(292,183+upper*s,292,183+lower*s,gold,3)
+line(284,183+lower*s,299,183+lower*s,gold,2)
+arrow(347,129,347,129+weight*s,gold,4)
+line(x-22,123,x-22,183,muted,1)
+line(x-27,123,x-17,123,muted,1)
+line(x-27,183,x-17,183,muted,1)
+mark(x-49,153,"dz",ink)
+mark(390,82,"A",ink)
+line(380,93,365,109,muted,1)
+meter("上下力差",lower-upper,1,"N",blue)
+meter("薄层重量",weight,1,"N",gold)

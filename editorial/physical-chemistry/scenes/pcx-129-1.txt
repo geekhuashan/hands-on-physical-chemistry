@@ -1,0 +1,29 @@
+压力少一小格，G会掉多少？
+降低筒内气压
+用正文的一摩尔空气作理想气体近似。灰色虚线横边始终跨十千帕，红色竖边是沿金色切线估算的G降幅。压力从一百降到五十千帕，体积V翻倍，切线斜率也翻倍，所以红边变成两倍长。
+===画面===
+const pressure = 100 - 75*t
+const volume = 8.314*298/pressure
+const x = 78 + 5*pressure
+const y = 65 - 67*log(pressure/100)
+const drop = 670/pressure
+arrow(78,249,610,249,muted,1.5)
+arrow(78,249,78,31,muted,1.5)
+dash(328,65,328,249,faint,1.5)
+for(let i=0;i<85;i++){
+const left = 15 + i
+const right = left + 1
+line(78+5*left,65-67*log(left/100),78+5*right,65-67*log(right/100),blue,3)
+}
+dash(x,y+5,x,249,muted,1)
+dash(x-50,y,x,y,muted,1.5)
+line(x-75,y+1.5*drop,x+25,y-0.5*drop,gold,3)
+arrow(x-50,y,x-50,y+drop,red,2)
+dot(x-50,y+drop,3,red)
+dot(x,y,5,gold)
+mark(52,37,"G",ink)
+mark(610,271,"p",ink)
+mark(x-14,y-29,"V",ink)
+mark(x-25,y+19,"Δp",muted)
+meter("绝对压力",pressure,1,"kPa",gold)
+meter("气体体积",volume,1,"L",blue)

@@ -1,0 +1,30 @@
+温差减半，热流也减半吗？
+减小温差
+示意取 C 为每开尔文一百焦耳，G 固定。红箭头指向杯外，表示热量流出，所以 Gθ 前有负号。温差从六十减到三十开尔文，外流功率从每分钟六百降到三百焦耳，同一杯茶每分钟降的度数也减半。
+===画面===
+const gap = 60 - 30*t
+const capacity = 100
+const conductance = 0.10*capacity
+const heatRate = conductance*gap
+const reach = heatRate/5
+const tint = gap/90
+line(104,245,536,245,muted,2)
+box(212,115,216,109,gold,tint,12)
+line(213,115,427,115,gold,3)
+line(199,86,199,211,ink,3)
+line(441,86,441,211,ink,3)
+arc(221,211,22,pi/2,pi,ink,3)
+arc(419,211,22,0,pi/2,ink,3)
+line(221,233,419,233,ink,3)
+line(190,86,450,86,ink,4)
+line(308,76,332,76,ink,3)
+line(320,76,320,86,ink,3)
+for(let i=0;i<3;i++){
+const y = 127 + 36*i
+arrow(195,y,195-reach,y,red,3)
+arrow(445,y,445+reach,y,red,3)
+}
+mark(320,172,"C",ink)
+mark(445+reach/2,97,"Gθ",red)
+meter("温差",gap,1,"K",gold)
+meter("外流功率",heatRate,0,"J/min",red)

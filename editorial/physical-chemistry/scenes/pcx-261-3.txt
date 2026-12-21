@@ -1,0 +1,30 @@
+少掉的碳怎么换算成枝条？
+换入低碳枝条
+每格代表等质量的料。每用一克枝条替换铁水，就少0.0044克碳。每克料需少0.0036克碳，两数相除得到金线标出的目标枝条质量份额。推到金线时，蓝色约占总质量的81.8%。
+===画面===
+const wL=0.0053
+const wD=0.0009
+const wG=0.0017
+const gap=wL-wD
+const target=(wL-wG)/gap
+const fraction=target*t
+const marker=52+536*target
+const cursor=52+536*fraction
+frame(46,117,548,85,muted,2,9)
+for(let i=0;i<20;i++){
+const x=52+26.8*i
+const filled=clip(20*fraction-i)
+box(x,126,23.8,67,violet,0.65,2)
+box(x,126,23.8*filled,67,blue,1,2)
+line(x,206,x,212,muted,1)
+}
+dash(marker,85,marker,218,gold,2)
+line(52,235,cursor,235,blue,3)
+line(52,228,52,242,blue,2)
+line(cursor,228,cursor,242,blue,2)
+mark(320,259,"fδ",blue)
+mark(marker,62,"fδ*",gold)
+mark(70,92,"δ",blue)
+mark(568,92,"L",violet)
+meter("枝条质量份额",100*fraction,1,"%",blue)
+meter("碳分数降幅",100*fraction*gap,2,"百分点",gold)

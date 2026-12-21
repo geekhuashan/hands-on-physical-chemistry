@@ -1,0 +1,35 @@
+为什么接一份要两个电子？
+拉近两截珠链
+金圈分别标出两截珠链朝内的双键末端，深色端留在外侧。下方每组各有一个H⁺和一个e⁻。两份原料各净补一个氢，两个质子的正电荷与两个电子的负电荷抵消，产物的净电荷为零。
+===画面===
+const g=4*(1-t)
+const a=299-12*g
+const b=341+12*g
+const opacity=0.35+0.65*t
+oval(a-82,151,103,9,faint)
+oval(b+82,151,103,9,faint)
+frame(a-139,99,157,42,muted,1,21)
+frame(b-18,99,157,42,muted,1,21)
+ring(a,120,19,gold,2,opacity)
+ring(b,120,19,gold,2,opacity)
+dot(a-116,120,12,ink)
+dot(a-89,120,12,violet)
+dot(a-48,120,17,blue)
+dot(a,120,17,aqua)
+dot(b,120,17,aqua)
+dot(b+48,120,17,blue)
+dot(b+89,120,12,violet)
+dot(b+116,120,12,ink)
+dash(159,179,481,179,muted,1)
+frame(165,202,128,54,muted,1,15)
+frame(347,202,128,54,muted,1,15)
+dot(197,229,20,gold,0.18)
+dot(261,229,20,blue,0.16)
+dot(379,229,20,gold,0.18)
+dot(443,229,20,blue,0.16)
+mark(197,229,"H⁺",ink)
+mark(261,229,"e⁻",blue)
+mark(379,229,"H⁺",ink)
+mark(443,229,"e⁻",blue)
+meter("示意间距",b-a,1,"px",gold)
+meter("净耗电子",2,0,"个",blue)

@@ -1,0 +1,29 @@
+下降的斜率怎么变成正速率？
+沿曲线移动切点
+蓝线从初始浓度100出发，琥珀线是当前切线。沿灰色横步向右，红箭头向下，表示浓度变化为负。到60分钟时，浓度降到50，切线变平，正的消耗速率−dc/dt也减半。
+===画面===
+const k1=log(2)/60;
+const tm=120*t;
+const c=100*exp(-k1*tm);
+const px=85+3.8*tm;
+const py=240-1.7*c;
+line(85,240,590,240,muted,2);
+line(85,240,85,40,muted,2);
+mark(613,250,"t",ink);
+mark(85,25,"c",ink);
+dash(85,155,550,155,faint,1);
+dash(313,45,313,240,faint,1);
+for(let i=0;i<60;i++){
+const a=2*i;
+const b=2*(i+1);
+line(85+3.8*a,240-170*exp(-k1*a),85+3.8*b,240-170*exp(-k1*b),blue,3);
+}
+dash(px,py,px,240,muted,1);
+line(px-32,py-32*1.7*k1*c/3.8,px+32,py+32*1.7*k1*c/3.8,gold,4);
+dot(px,py,5,gold);
+line(px,py,px+30,py,muted,2);
+arrow(px+30,py,px+30,py+30*1.7*k1*c/3.8,red,3);
+mark(px+47,py+28,"dc",red);
+mark(px+19,py-22,"dt",muted);
+meter("当前浓度",c,1,"毫克每升",blue);
+meter("消耗速率",k1*c,3,"毫克每升每分钟",gold);

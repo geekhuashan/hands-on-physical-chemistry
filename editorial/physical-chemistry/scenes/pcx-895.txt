@@ -1,0 +1,68 @@
+同推一把，坐满六席还会有电流吗？
+满占六态
+半占三态
+六原子环|蓝色原子首尾相接，每个轨道与左右邻居耦合，右图六个座位落在同一条能带上。|E(k)=\alpha+2\beta\cos(ka)
+沿坡读速|拖动时各座位一起右移，亮点代表有电子，短线向右上扬就是正速度，越陡速度越大。|v(k)=-\frac{2\beta a}{\hbar}\sin(ka)
+合计速度|把亮点的正负速度相加，隔半周期的两席若都坐满便抵消，再看左环有没有电流箭头。|\sum v\in\{0,\,2v_0\sin(qa)\}
+六原子环示意弱场短时平移，按一种自旋计数，终点偏移为π/12弧度，半占时速度和约为393千米每秒。
+六原子环
+能带与占据
+延长加场时间
+===画面===
+const u=ease(t,0,0.92), shift=pi*u/12, v0=2*0.25e-9/6.58e-16, net=k===0?0:2*v0*sin(shift);
+const cx=157, cy=149, rr=82, phaseSum=net/(2*v0*sin(pi/12));
+const bx=380, by=147, sx=33, sy=65, left=bx-pi*sx+109, mid=bx+109, right=mid+pi*sx;
+ring(cx,cy,rr+31,faint,1,0.55);
+ring(cx,cy,rr-27,faint,1,0.55);
+ring(cx,cy,rr,blue,18,0.13);
+ring(cx,cy,rr,blue,3,0.78);
+ring(cx,cy,rr+7,blue,1,0.35);
+ring(cx,cy,rr-7,blue,1,0.35);
+dot(cx,cy,8+25*u,blue,0.12);
+ring(cx,cy,8+25*u,blue,1.5,0.36);
+ring(cx,cy,7,blue,1.5,0.52);
+dot(cx,cy,2.7,blue,0.8);
+for(let i=0;i<6;i++){
+const a=i*pi/3-pi/2, ax=cx+rr*cos(a), ay=cy+rr*sin(a);
+dot(ax,ay,18,blue,0.17);
+dot(ax,ay,12,blue);
+ring(ax,ay,12,ink,1,0.53);
+dot(ax-3,ay-3,3,ink,0.7);
+}
+for(let i=0;i<3;i++){
+const a=-pi/3+i*2*pi/3, b=a+0.26, r=112;
+arc(cx,cy,r,a-0.26,b,gold,3,phaseSum);
+arrow(cx+r*cos(b-0.10),cy+r*sin(b-0.10),cx+r*cos(b),cy+r*sin(b),gold,3,phaseSum);
+}
+for(let i=0;i<3;i++){
+const yy=by+sy*(i-1);
+line(left,yy,right,yy,faint,1,0.55);
+}
+dash(right,by-sy-10,right,by+sy+10,faint,1,0.75);
+arrow(left,by+sy+18,left,43,muted,1.4);
+arrow(left,by+sy+18,right+11,by+sy+18,muted,1.4);
+mark(365,31,"E",muted);
+mark(595,254,"ka",muted);
+for(let i=0;i<64;i++){
+const a=-pi+i*pi/32, b=a+pi/32;
+line(mid+sx*a,by+sy*cos(a),mid+sx*b,by+sy*cos(b),mid+sx*b>=left?blue:faint,2,0.82);
+}
+for(let i=0;i<6;i++){
+const a=(i-3)*pi/3, b=a+shift, x0=mid+sx*a, y0=by+sy*cos(a), x=mid+sx*b, y=by+sy*cos(b), occupied=k===0||abs(i-3)<=1;
+const shade=i%3===0?aqua:i%3===1?gold:violet, half=i===0?0:8, dx=8, dy=dx*sy*sin(b)/sx;
+line(x,by+sy+15,x,by+sy+20,muted,1,0.65);
+ring(x0,y0,3.6,muted,1,0.56);
+for(let j=0;j<8;j++){
+const h=a+shift*j/8, m=h+shift/8;
+line(mid+sx*h,by+sy*cos(h),mid+sx*m,by+sy*cos(m),shade,3.4,occupied?0.72:0.14);
+}
+if(occupied){
+dash(x,y+6,x,by+sy+14,shade,1,0.28);
+line(x-half,y+dy*half/dx,x+dx,y-dy,shade,2,0.9);
+dot(x,y,4.4,shade);
+}else{
+ring(x,y,4.4,muted,1.4);
+}
+}
+meter("相位偏移",shift,3,"rad",blue);
+meter("速度和",net/1000,1,"km/s",gold);

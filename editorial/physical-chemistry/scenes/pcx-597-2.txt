@@ -1,0 +1,35 @@
+轨道变长，为何通量没变？
+拉长直轨
+假设滑块都以同样的v向右走，小格表示同一窄动量带dp里的态。把蓝轨的L从1拉到2纳米，格数从10增到20。金箭头的长度始终一样，同一小段时间走过的轨道比例减半，两项相乘就约掉了L。
+===画面===
+const length=1+t
+const states=10*length
+const left=100
+const cell=22
+const end=left+cell*states
+const distance=110
+box(left-11,153,end-left+22,67,muted,0.14,9)
+box(left,164,end-left,44,blue,0.12,3)
+line(left-11,218,end+11,218,muted,3)
+for(let i=0;i<20;i++){
+const x=left+cell*i
+const w=clip(states-i)*cell
+if(w>0){
+box(x,167,w,38,aqua,0.25)
+line(x,164,x,208,aqua,1.4)
+}
+}
+line(left,164,end,164,blue,2)
+line(left,208,end,208,blue,2)
+dash(end,111,end,235,blue,2)
+box(end-41,174,26,22,ink,1,4)
+line(end-37,179,end-20,179,muted,2)
+arrow(end-distance,133,end,133,gold,3)
+line(left,244,end,244,muted,1.5)
+line(left,236,left,252,muted,1.5)
+line(end,236,end,252,muted,1.5)
+mark((left+end)/2,270,"L",ink)
+mark(end-distance/2,100,"v",gold)
+mark(left-39,185,"dp",ink)
+meter("轨道长度",length,2,"nm",blue)
+meter("态数估计",states,1,"无量纲",aqua)

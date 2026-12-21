@@ -1,0 +1,28 @@
+Q变大，能量多出多少？
+增大反应商
+灰虚线标出标准反应吉布斯能，琥珀点相对虚线的竖直偏移就是能量修正。温度固定在二百九十八点一五开尔文，反应商小于一时点在虚线下，等于一时齐平，增至二时高出约一点七二千焦每摩尔。
+===画面===
+const Q = 0.5+1.5*t
+const correction = 8.314*298.15*log(Q)
+const x = 105+300*(Q-0.5)
+const y = 148-115*log(Q)
+arrow(93,241,584,241,muted,2)
+arrow(93,241,93,43,muted,2)
+dash(93,148,565,148,muted,1)
+dash(255,148,255,241,faint,2)
+for(let i=0;i<60;i++){
+const a = 0.5+i*0.025
+const b = a+0.025
+line(105+300*(a-0.5),148-115*log(a),105+300*(b-0.5),148-115*log(b),blue,3)
+}
+dash(x,max(y,148),x,241,muted,1)
+line(x+12,148,x+12,y,gold,4)
+line(x+7,148,x+17,148,gold,2)
+line(x+7,y,x+17,y,gold,2)
+dot(x,y,6,gold)
+mark(53,49,"ΔG",ink)
+mark(54,148,"ΔG°",muted)
+mark(580,266,"Q",ink)
+mark(255,265,"1",muted)
+meter("反应商",Q,2,"1",blue)
+meter("能量修正",correction/1000,2,"kJ/mol",gold)

@@ -1,0 +1,30 @@
+六克活性物为何要称十二克？
+从十一调到十二
+蓝色和青色分别对应 Hₜ−H₂ 与 H₁−Hₜ 所分到的活性质量。目标为十一时，两份是六克和四克。左盘每克活性物还配一克灰色载体，除以 s₁＝0.5 得十二克，右盘除以 s₂＝1 仍是四克。
+===画面===
+const target = 11 + t
+const leftMass = target - 5
+const rightMass = 15 - target
+const leftWidth = leftMass * 24
+const rightWidth = rightMass * 24
+const leftX = 180-leftWidth/2
+const rightX = 460-rightWidth/2
+box(leftX,91,leftWidth,48,muted,0.29,4)
+box(leftX,139,leftWidth,48,blue,0.82,4)
+box(rightX,139,rightWidth,48,aqua,0.82,4)
+frame(leftX,91,leftWidth,96,ink,1.5,0.76,4)
+frame(rightX,139,rightWidth,48,ink,1.5,0.76,4)
+line(leftX,139,leftX+leftWidth,139,ink,1.5,0.68)
+arc(180,126,111,0.68,2.46,ink,3)
+arc(460,126,111,0.68,2.46,ink,3)
+line(180,237,180,254,muted,3)
+line(460,237,460,254,muted,3)
+line(128,254,232,254,ink,3)
+line(408,254,512,254,ink,3)
+line(232,254,408,254,muted,2)
+mark(180,65,"s₁",ink)
+mark(460,113,"s₂",ink)
+mark(180,275,"m₁",blue)
+mark(460,275,"m₂",aqua)
+meter("左杯称量",leftMass/0.5,1,"g",blue)
+meter("右杯称量",rightMass/1,1,"g",aqua)

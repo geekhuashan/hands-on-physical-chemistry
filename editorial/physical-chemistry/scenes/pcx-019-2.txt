@@ -1,0 +1,31 @@
+贴条裁窄后，宽度比趋近多少？
+裁窄速率贴条
+蓝色横边是速率窗宽，红色竖边是速率增加时缩短的等待时间。把速率窗从100裁到5米每秒，两边宽度相除，读数就从3.33靠近4微秒每米每秒。红边只量长度，所以反向变化也取正值。
+===画面===
+const width = lerp(100,5,t)
+const x0 = 141
+const y0 = 87
+const x1 = x0+width*4
+const y1 = y0+(0.002-1/(500+width))*350000
+arrow(69,239,593,239,muted,2)
+arrow(69,239,69,39,muted,2)
+mark(613,239,"v",ink)
+mark(69,25,"t",ink)
+dash(69,y0,x0,y0,muted,1,0.65)
+dash(x0,y0,x0,239,muted,1,0.65)
+dash(x1,y1,x1,239,muted,1,0.65)
+dash(69,y1,x1,y1,muted,1,0.4)
+for(let i=0;i<48;i++){
+const va = 482+i*2.65
+const vb = va+2.65
+line(x0+(va-500)*4,y0+(0.002-1/va)*350000,x0+(vb-500)*4,y0+(0.002-1/vb)*350000,ink,2)
+}
+dash(x0-42,y0-14.7,x0+400,y0+140,violet,2,0.65)
+line(x0,y0,x1,y1,gold,3)
+line(x0,y0,x1,y0,blue,3)
+line(x1,y0,x1,y1,red,3)
+dot(x0,y0,4,blue)
+dot(x1,y1,4,gold)
+mark(x0,263,"500",ink)
+meter("速率窗宽",width,0,"m/s",blue)
+meter("宽度比",1000000/(500*(500+width)),2,"µs/(m/s)",red)

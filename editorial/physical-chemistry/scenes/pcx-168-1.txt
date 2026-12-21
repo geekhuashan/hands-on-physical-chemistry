@@ -1,0 +1,40 @@
+紫色气体没添，为何也要算？
+添入氮气
+紫色气体固定为一摩尔，青色氮气增多时，活塞外移以维持总压。氮气占比从四成升到八成，紫色气体占比就从六成降到两成。它的占比对数变得更负，所以紫色箭头向下伸长，表示它的混合自由能贡献降低。
+===画面===
+const y=0.4+0.4*t
+const nj=1
+const n=nj/(1-y)
+const ni=n-nj
+const rt=8.314*300
+const gi=rt*ni*log(y)
+const gj=rt*nj*log(1-y)
+const w=101*n
+const wall=62+w
+const count=30*ni
+const spacing=(wall-198)/(count/5+0.8)
+frame(62,45,520,111,muted,2,1,9)
+box(64,47,w-2,107,aqua,0.08,6)
+dash(wall,48,wall,153,muted,1,0.5)
+box(wall,47,9,107,ink,0.85,3)
+line(wall+9,100,579,100,muted,3)
+for(let i=0;i<30;i++){
+const x=80+20*floor(i/5)
+const z=59+20*(i-5*floor(i/5))
+dot(x,z,4,violet,0.85)
+}
+for(let i=0;i<24;i++){
+const x=190+spacing*(i+0.5)
+for(let j=0;j<5;j++){
+const z=59+20*j
+const a=clip(count-5*i-j)
+dot(x,z,4,aqua,0.85*a)
+}
+}
+line(92,178,549,178,muted,1)
+arrow(228,180,228,180-gi/43,aqua,4)
+arrow(407,180,407,180-gj/43,violet,4)
+mark(201,196,"i",aqua)
+mark(380,196,"j",violet)
+meter("氮气混合项",gi,0,"J",aqua)
+meter("紫气混合项",gj,0,"J",violet)

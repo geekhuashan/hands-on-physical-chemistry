@@ -1,0 +1,28 @@
+负号为什么让曲线往上走？
+沿棒移动液段
+灰虚线是平衡浓度移到零之后的位置。紫箭头从零往下量u，红切线却朝右上，因为负的u乘上−k/l就成了正斜率。走到10厘米，u约为−6.07，紫箭头比起步短，红切线也更平了。
+===画面===
+const x=20*t
+const u=-10*exp(-0.05*x)
+const slope=-0.05*u
+const px=105+22.5*x
+const py=75-15*u
+arrow(67,252,67,33,muted,2)
+arrow(67,252,610,252,muted,2)
+dash(67,75,590,75,muted,1.5,0.8)
+mark(45,43,"u",ink)
+mark(608,274,"x",ink)
+mark(45,75,"0",muted)
+for(let i=0;i<50;i++){
+const a=0.4*i
+const b=a+0.4
+const ua=-10*exp(-0.05*a)
+const ub=-10*exp(-0.05*b)
+line(105+22.5*a,75-15*ua,105+22.5*b,75-15*ub,blue,3)
+}
+dash(px,py,px,252,muted,1.5,0.7)
+arrow(px,76,px,py-6,violet,3)
+arrow(px-33.75,py+22.5*slope,px+33.75,py-22.5*slope,red,3)
+dot(px,py,4,gold)
+meter("有符号偏差",u,2,"μg/cm³",violet)
+meter("瞬时斜率",slope,2,"μg/cm⁴",red)

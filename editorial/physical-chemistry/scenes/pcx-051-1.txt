@@ -1,0 +1,31 @@
+往左滑，耗散怎么还是正的？
+改变有向位移
+灰色虚线是这一小段的起点，蓝箭头是带方向的 dx，红箭头是摩擦力。示意中，滑块向左走 0.04 米时，dx 是 −0.04 米。金线取两端的距离，1 牛乘这段正长度，耗散就是 0.04 焦耳。
+===画面===
+const dx=0.04*(2*t-1)
+const x=320+4000*dx
+const d=sign(dx)
+const w=abs(dx)
+box(62,156,516,17,faint,1,5)
+line(62,159,578,159,muted,2)
+for(let i=0;i<17;i++){
+const u=80+30*i
+line(u,173,u-7,182,muted,1,0.55)
+}
+dash(320,92,320,231,muted,2)
+box(x-33,111,66,46,blue,0.2,6)
+frame(x-33,111,66,46,ink,2,6)
+line(x-22,120,x+22,120,blue,2)
+ring(x-21,143,3,blue,1)
+ring(x+21,143,3,blue,1)
+if(w>0){
+arrow(x,82,x-65*d,82,red,3)
+mark(x-86*d,82,"Ff",red)
+arrow(320,205,x,205,blue,3)
+}
+mark(320,243,"dx",blue)
+line(min(320,x),226,max(320,x),226,gold,4)
+dot(320,226,3,gold)
+dot(x,226,3,gold)
+meter("位移",dx,3,"m",blue)
+meter("耗散",1*w,3,"J",gold)

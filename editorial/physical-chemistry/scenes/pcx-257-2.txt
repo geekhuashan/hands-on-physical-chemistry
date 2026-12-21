@@ -1,0 +1,31 @@
+拆掉的那份，为什么要减？
+替换原有物料
+用正文的假设值，把自由能示意成同宽积木的高度。灰块代表尚未拆掉的渗碳体，蓝色三层是添出的铁，青层是石墨。拖到一半，撤去10千焦，添回9千焦，顶面便低了1千焦，这就是式中减去原来那份的意思。
+===画面===
+const q = t;
+const base = 250;
+const oldh = 160*(1-q);
+const feh = 40*q;
+const ch = 24*q;
+const top = base-oldh-3*feh-ch;
+dash(165,90,505,90,muted,2)
+frame(205,90,230,160,faint,2,1,3)
+box(205,base-oldh,230,oldh,muted,0.3,3)
+for(let i=0;i<3;i++){
+const bottom = base-oldh-i*feh;
+box(205,bottom-feh,230,feh,blue,0.8,2)
+line(205,bottom-feh,435,bottom-feh,blue,2)
+}
+box(205,top,230,ch,aqua,0.9,2)
+line(205,top,435,top,ink,3)
+line(185,250,455,250,ink,3)
+arrow(145,105,145,105+110*q,red,3)
+arrow(495,235,495,235-99*q,aqua,3)
+line(435,top,465,top,gold,2)
+dot(465,top,5,gold)
+mark(145,70,"−",red)
+mark(495,70,"+",aqua)
+mark(320,275,"G",ink)
+mark(320,55,"3μ",blue)
+meter("撤去能量",20*q,1,"kJ",red)
+meter("添回能量",18*q,1,"kJ",aqua)

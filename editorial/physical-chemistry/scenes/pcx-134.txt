@@ -1,0 +1,72 @@
+看得见纸纹的冰还能剩多少熵？
+取向冻结
+充分重排
+透冰看格|透过方冰还能看见纸纹，蓝色氧格点始终固定，逐渐显出的金色氢珠可以靠向键的两端。|\Omega_{\rm raw}=2^{2N}
+筛出冰规|沿亮框数四条键，每个氧恰好留下两颗近氢，十六种局部排法中有六种合规。|\Omega\approx4^N(6/16)^N
+对数得熵|看右图高度怎样随计数倍率下降，冻结支停在一点五，有序支继续降到一，取对数就得摩尔熵。|S_m=R\ln(\Omega^{1/N})
+方格示意四配位，曲线展示计数推演，假设合规取向等可能并冻结时，末端约为每摩尔每开尔文三点三七焦耳。
+纸纹上的方冰
+计数到摩尔熵
+推进取向筛选
+===画面===
+const reveal=ease(t,0,0.72), order=ease(t,0.67,0.91), u=min(t,0.91);
+const screen=ease(u,0.20,0.65), ratio=4*pow(0.375,screen)*pow(2/3,k*order), entropy=8.314*log(ratio);
+const gx=377, gy=247, gw=217, gh=188, sy=gh/log(4);
+const px=gx+gw*u, py=gy-sy*log(ratio), fy=gy-sy*log(1.5);
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.5);
+box(26,64,263,205,muted,0.20,16);
+frame(26,64,263,205,muted,1,0.38,16);
+for(let i=0;i<8;i++){
+const yy=88+21*i;
+line(37,yy,278,yy,faint,1,0.55);
+}
+box(44,39,221,209,blue,0.15,20);
+frame(44,39,221,209,blue,2,0.72,20);
+box(57,53,220,205,blue,0.13,20);
+frame(57,53,220,205,aqua,2,0.75,20);
+line(59,47,78,55,ink,2,0.55);
+line(254,47,269,58,ink,2,0.55);
+line(47,230,61,246,blue,2,0.6);
+line(82,64,230,64,ink,2,0.5);
+ring(133,131,11,gold,1,0.65*reveal);
+for(let i=0;i<16;i++){
+const col=i-4*floor(i/4), row=floor(i/4), x=87+46*col, y=85+46*row;
+const hd=row-2*floor(row/2)==0?1:-1, vd=col-2*floor(col/2)==0?-1:1;
+if(col<3){
+const flipped=col==0&&row<2?1:0, hx=x+23-10*hd*(1-2*flipped*(1-k*order));
+line(x,y,x+46,y,aqua,2,0.52);
+dot(hx,y,4,gold,reveal);
+}
+if(row<3){
+const flipped=row==0&&col<2?1:0, hy=y+23-10*vd*(1-2*flipped*(1-k*order));
+line(x,y,x,y+46,aqua,2,0.52);
+dot(x,hy,4,gold,reveal);
+}
+}
+for(let i=0;i<16;i++){
+const x=87+46*(i-4*floor(i/4)), y=85+46*floor(i/4);
+dot(x,y,6,blue);
+dot(x-1,y-2,2,ink,0.76);
+}
+dash(gx,fy,gx+gw,fy,aqua,1,0.44);
+arrow(gx,gy,608,gy,muted,1.5);
+arrow(gx,gy,gx,39,muted,1.5);
+mark(356,48,"Sₘ",ink);
+mark(610,269,"u",ink);
+for(let i=0;i<72;i++){
+const a=i/72, b=(i+1)/72, ax=gx+gw*a, bx=gx+gw*b;
+const ya=gy-sy*(log(4)+log(0.375)*ease(a,0.20,0.65)+k*log(2/3)*ease(a,0.67,0.91));
+const yb=gy-sy*(log(4)+log(0.375)*ease(b,0.20,0.65)+k*log(2/3)*ease(b,0.67,0.91));
+line(ax,ya,bx,yb,blue,2,0.42);
+if(a<u){
+line(ax,ya,min(bx,px),lerp(ya,yb,clip((u-a)*72)),aqua,3,0.92);
+}
+}
+dash(px,py,px,gy,muted,1,0.65);
+dash(gx,py,px,py,gold,1,0.65);
+ring(gx,gy-gh,5,ink,1.5,0.8);
+dot(px,py,5,gold);
+ring(px,py,9,gold,1,0.58);
+meter("计数倍率",ratio,2,"",blue);
+meter("摩尔熵",entropy,2,"J/(mol·K)",gold);

@@ -1,0 +1,36 @@
+水还在转，乘积怎么为零？
+改变回流速度
+蓝箭头表示增长项εA，红箭头−C表示三次削弱项。当速度大小为每秒2毫米时，两项等长反向，速度变化率为零，回流可持续。速度为零时，两项都为零，回流也停止。
+===画面===
+const a=5*t-2.5
+const growth=0.020*a
+const loss=-0.005*a*a*a
+const flow=abs(a)
+frame(37,42,566,216,muted,2,1,13)
+line(52,249,588,249,gold,4,0.65)
+line(52,51,588,51,blue,3,0.45)
+for(let i=0;i<60;i++){
+const p=2*pi*i/60
+const q=2*pi*(i+1)/60
+line(280+157*cos(p),150+68*sin(p),280+157*cos(q),150+68*sin(q),aqua,2,0.35)
+}
+for(let i=0;i<12;i++){
+const p=2*pi*i/12-2*a
+oval(280+157*cos(p),150+68*sin(p),4,3,aqua,0.8)
+}
+if(flow>0.02){
+arrow(123,150-12*a,123,150+12*a,aqua,3,min(1,flow))
+arrow(437,150+12*a,437,150-12*a,aqua,3,min(1,flow))
+}
+dot(437,150,5,gold)
+dash(449,150,575,150,faint,2)
+if(abs(growth)>0){
+arrow(485,150,485,150-1050*growth,blue,4)
+}
+if(abs(loss)>0){
+arrow(549,150,549,150-1050*loss,red,4)
+}
+mark(485,26,"εA",blue)
+mark(549,26,"−C",red)
+meter("回流速度",a,2,"mm/s",blue)
+meter("速度变化率",growth+loss,3,"mm/s²",gold)

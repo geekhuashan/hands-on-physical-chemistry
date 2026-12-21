@@ -1,0 +1,70 @@
+两杯水各升一度，哪杯熵增大？
+从20 ℃升温
+从40 ℃升温
+探针上移|杯中水缓慢吸热，探针旁的琥珀线向上走，两种起温都走过同样宽的一格。|\delta q_{\rm rev}=C_p\,dT
+切成窄条|右图的亮竖线跟着探针右移，每小步把吸热量除以当时的绝对温度，得到窄条面积。|dS=\frac{C_p}{T}\,dT
+合计熵增|阴影铺满一度时读出总熵增，切到较暖的杯子，阴影上沿更低，累计读数也更小。|\Delta S=(418\,\mathrm{J/K})\ln\frac{T}{T_1}
+假设敞口杯中一百克水受热均匀、无蒸发且热容恒定，探针刻度放大示意，从二十摄氏度升一度时熵增约一点四二三焦耳每开尔文。
+杯中水与探针
+热容除以温度
+缓慢加热
+===画面===
+const u=ease(t,0,0.92),start=293.15+20*k,temp=start+u,cp=418,entropy=cp*log(temp/start);
+const liquid=k===0?blue:aqua,baseY=205-26*k,tipY=baseY-64*u;
+const leftX=382,rightX=592,floorY=241,span=rightX-leftX,scale=113,headX=leftX+span*u;
+const initialY=floorY-scale*cp/start,headY=floorY-scale*cp/temp,endY=floorY-scale*cp/(start+1);
+line(320,29,320,270,faint,1,0.55);
+oval(151,254,100,12,muted,0.16);
+frame(218,127,66,69,muted,4,21);
+frame(225,135,51,53,faint,2,16);
+box(64,96,167,152,blue,0.10,22);
+box(73,140,149,99,liquid,0.28,15);
+oval(147.5,141,74.5,12,liquid,0.45);
+arc(147.5,141,12,0.1,2.9,liquid,1,0.45);
+line(78,141,216,141,liquid,1,0.45);
+frame(64,96,167,152,muted,3,22);
+line(58,97,236,97,ink,3,0.75);
+line(78,108,78,129,ink,2,0.38);
+line(80,226,91,236,ink,2,0.24);
+for(let i=0;i<3;i++){
+const heatX=111+37*i,heatY=219-24*(0.5-0.5*cos(2*pi*(3*u+0.17*i)));
+arrow(heatX,heatY+11,heatX,heatY-7,gold,2,0.32+0.44*u);
+}
+box(140,39,29,132,ink,0.11,13);
+frame(140,39,29,132,ink,2,13);
+line(154.5,169,154.5,209,ink,4,0.85);
+dot(154.5,209,4,ink);
+line(154.5,55,154.5,152,muted,2,0.85);
+line(189,104,189,211,muted,1,0.7);
+for(let i=0;i<6;i++){
+const tickY=baseY-64*i/5;
+line(189,tickY, i===0?206:197,tickY,i===0?ink:muted,1,0.8);
+}
+dash(171,baseY,209,baseY,ink,1,0.55);
+box(186,tipY,6,max(0.1,baseY-tipY),gold,0.55,2);
+line(175,tipY,212,tipY,gold,2);
+dot(189,tipY,4,gold);
+for(let i=1;i<5;i++){
+const gridY=floorY-38*i;
+line(leftX,gridY,rightX,gridY,faint,1,0.44);
+}
+dash(rightX,endY,rightX,floorY,faint,1,0.8);
+for(let i=0;i<56;i++){
+const x0=leftX+span*i/56,x1=leftX+span*(i+1)/56,y0=floorY-scale*cp/(start+i/56),y1=floorY-scale*cp/(start+(i+1)/56);
+const filled=max(0,min(headX,x1)-x0);
+if(filled>0){
+box(x0,y0,filled,floorY-y0,liquid,0.26);
+line(x0,y0,x0,floorY,liquid,1,0.32);
+}
+line(x0,y0,x1,y1,liquid,2,0.95);
+}
+dash(leftX,headY,headX,headY,gold,1,0.35);
+arrow(leftX,floorY,610,floorY,muted,2);
+arrow(leftX,floorY,leftX,47,muted,2);
+line(headX,floorY,headX,headY,gold,2,0.9);
+ring(leftX,initialY,6,ink,1,0.65);
+dot(headX,headY,4,gold);
+mark(404,40,"Cₚ/T",ink);
+mark(597,266,"ΔT",ink);
+meter("水温",temp-273.15,2,"℃",liquid);
+meter("熵增",entropy,3,"J/K",gold);

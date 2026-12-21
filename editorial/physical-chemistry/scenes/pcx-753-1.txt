@@ -1,0 +1,31 @@
+两层靠近，速度差怎么变？
+缩小层间距
+在线性流动示意中，蓝箭头从同一竖线出发，底部蓝括线量出两箭头尖端的横向距离 Δv。右侧金括线 Δy 缩到原来的三分之一时，Δv 也缩到三分之一，两者相除仍是每秒1000。
+===画面===
+const gap = lerp(120,40,t)
+const dv = 1000*gap/1000000
+const halfGap = gap*0.75
+const reach = gap*0.95
+const top = 145-halfGap
+const bottom = 145+halfGap
+const left = 315-reach
+const right = 315+reach
+dash(315,43,315,245,muted,1,0.65)
+line(112,top,465,top,aqua,2,0.55)
+line(112,bottom,465,bottom,aqua,2,0.55)
+dash(left,top,left,247,muted,1,0.55)
+dash(right,bottom,right,247,muted,1,0.55)
+line(left,247,right,247,blue,2)
+line(left,242,left,252,blue,2)
+line(right,242,right,252,blue,2)
+oval(315,145,27,21,gold,0.24)
+oval(307,139,10,4,gold,0.38)
+arrow(315,top,left,top,blue,3)
+arrow(315,bottom,right,bottom,blue,3)
+line(480,top,480,bottom,gold,2)
+line(473,top,487,top,gold,2)
+line(473,bottom,487,bottom,gold,2)
+mark(515,145,"Δy",ink)
+mark(315,273,"Δv",blue)
+meter("层间距",gap,0,"μm",gold)
+meter("速度差",dv,3,"m/s",blue)

@@ -1,0 +1,28 @@
+放热为什么让切线往下？
+沿曲线升温
+以278开尔文的ln K为零线，金点沿蓝线移到298开尔文。假设焓变恒为负19 000焦耳每摩尔，RT²始终为正。紫色横边表示升温，红边表示沿切线向下的变化，两条边一除就是负斜率。
+===画面===
+const temp=278+20*t
+const a=19000/8.314
+const y=68-238*a*(1/temp-1/278)
+const x=118+18*20*t
+const slope=-a/(temp*temp)
+const dx=90
+const dy=-238*slope*5
+arrow(80,241,603,241,muted,1.5)
+arrow(80,241,80,39,muted,1.5)
+mark(609,265,"T",muted)
+mark(43,42,"lnK",blue)
+dash(81,68,581,68,faint,1.5)
+for(let i=0;i<50;i++){
+const u=278+0.5*i
+const v=u+0.5
+line(118+18*(u-278),68-238*a*(1/u-1/278),118+18*(v-278),68-238*a*(1/v-1/278),blue,3)
+}
+dash(x,y,x,241,muted,1,0.55)
+line(x-23,y-dy*23/dx,x+dx+13,y+dy*(1+13/dx),gold,2)
+arrow(x,y,x+dx,y,violet,2,0.8)
+arrow(x+dx,y,x+dx,y+dy,red,2.5)
+dot(x,y,6,gold)
+meter("当前温度",temp,1,"K",blue)
+meter("切线斜率",slope,4,"K⁻¹",blue)

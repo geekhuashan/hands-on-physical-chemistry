@@ -1,0 +1,32 @@
+数出排法后，熵怎么读？
+增加排法数
+从金点往下看读出排法数 Ω，往左看读出熵 S。起点只有一种排法，自然对数为零，所以熵也为零。拖到 720 种时，自然对数乘以玻尔兹曼常数，得到约 9.08 × 10⁻²³ 焦耳每开尔文。
+===画面===
+const n=1+floor(719*t)
+const kb=1.380649
+const s=kb*log(n)
+const top=kb*log(720)
+const x=93+490*(n-1)/719
+const y=246-190*s/top
+dash(93,56,583,56,faint,1.5)
+dash(583,56,583,246,faint,1.5)
+dash(93,151,583,151,faint,1.5)
+arrow(93,246,607,246,muted,2)
+arrow(93,246,93,30,muted,2)
+mark(63,35,"S",ink)
+mark(600,272,"Ω",ink)
+for(let i=0;i<96;i++){
+const na=exp(log(720)*i/96)
+const nb=exp(log(720)*(i+1)/96)
+const xa=93+490*(na-1)/719
+const xb=93+490*(nb-1)/719
+line(xa,246-190*kb*log(na)/top,xb,246-190*kb*log(nb)/top,blue,2.6)
+}
+dash(x,y,x,246,gold,1.7)
+dash(93,y,x,y,gold,1.7)
+dot(93,246,3,blue)
+dot(583,56,3,blue)
+dot(x,y,6,gold)
+ring(x,y,9,gold,1.4)
+meter("排法数",n,0,"种",blue)
+meter("熵",s,2,"× 10⁻²³ J/K",gold)

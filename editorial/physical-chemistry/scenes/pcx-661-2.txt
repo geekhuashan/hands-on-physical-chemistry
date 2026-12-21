@@ -1,0 +1,32 @@
+两边拉长，面积怎么加？
+减小外移步长
+蓝块是展平示意的原面积，两方向曲率半径分别为10和20毫米。两条青带各表示一边伸长带来的一阶增量，红角是两边伸长量的乘积。步长从1减到0.5毫米，红角占原面积的比例降到四分之一。
+===画面===
+const dh=0.001-0.0005*t;
+const R1=0.010;
+const R2=0.020;
+const width=240;
+const height=150;
+const dx=width*dh/R1;
+const dy=height*dh/R2;
+const x=185;
+const y=78;
+box(x,y,width,height,blue,0.13);
+box(x+width,y,dx,height,aqua,0.5);
+box(x,y-dy,width,dy,aqua,0.5);
+box(x+width,y-dy,dx,dy,red,0.9);
+frame(x,y,width,height,blue,2);
+frame(x,y-dy,width+dx,height+dy,ink,1);
+dash(x+width,y-dy,x+width,y+height,muted,1);
+dash(x,y,x+width+dx,y,muted,1);
+line(x,253,x+width,253,blue,2);
+line(x+width,253,x+width+dx,253,aqua,3);
+line(153,y+height,153,y,blue,2);
+line(153,y,153,y-dy,aqua,3);
+line(x+width+dx,y-dy/2,490,49,red,1);
+mark(305,153,"A",blue);
+mark(305,275,"ℓ₁",ink);
+mark(112,153,"ℓ₂",ink);
+mark(521,47,"二阶",red);
+meter("外移步长",dh*1000,2,"mm",aqua);
+meter("红角占比",100*dh*dh/(R1*R2),3,"%",red);

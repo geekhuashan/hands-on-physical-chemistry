@@ -1,0 +1,35 @@
+四个Q怎么约掉？
+拉出共同分母
+示意取ε＝0。横线上方是双占乘空空，下方是左占乘右占。拖出灰色的Q，每排都有两枚，同样都是除以Q²，所以相除时一起消掉。剩下的指数里，上排两笔能量相加，再减去下排两笔。
+===画面===
+const w=exp(t*log(3))
+const q=3+w
+const slide=75*t
+line(76,150,565,150,ink,2)
+for(let i=0;i<4;i++){
+const col=i%2
+const row=floor(i/2)
+const x=106+224*col
+const y=58+112*row
+const left=i==0||i==2
+const right=i==0||i==3
+frame(x,y,88,70,muted,1.5,1,8)
+line(x+44,y+1,x+44,y+69,muted,1)
+ring(x+22,y+35,12,muted,1)
+ring(x+66,y+35,12,muted,1)
+if(left){
+dot(x+22,y+35,12,blue)
+}
+if(right){
+dot(x+66,y+35,12,blue)
+}
+const tab=x+30+slide
+dash(x+72,y+59,tab+16,y+58,muted,1)
+box(tab,y+41,34,34,faint,1,5)
+mark(tab+17,y+58,"Q",muted)
+if(t>0.78){
+line(tab+5,y+70,tab+29,y+46,red,2,ease(t,0.78,0.95))
+}
+}
+meter("上排概率积",100*w/(q*q),2,"%",blue)
+meter("下排概率积",100/(q*q),2,"%",violet)

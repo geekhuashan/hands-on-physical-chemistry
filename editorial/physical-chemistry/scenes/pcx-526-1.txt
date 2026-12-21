@@ -1,0 +1,31 @@
+紫碳离开时带走了谁？
+拉开脱羧片段
+拖动滑条，红色电子移到阳极，带走乙酸根原有的一单位负电荷。到终点，紫碳和两颗青氧排成一份CO₂，蓝碳仍带着三个灰氢，留下甲基自由基CH₃•。
+===画面===
+const methylX=lerp(279,158,t)
+const carboxylX=lerp(340,467,t)
+const oxygenSpread=lerp(21,40,t)
+const oxygenRise=lerp(29,0,t)
+const electronX=lerp(306,322,t)
+const electronY=lerp(133,49,t)
+box(242,31,160,17,muted,0.28,5)
+line(242,49,402,49,muted,2)
+dash(322,72,322,114,muted,1,0.45)
+dot(methylX,174,17,blue)
+dot(methylX-28,150,9,muted)
+dot(methylX-32,194,9,muted)
+dot(methylX+4,211,9,muted)
+dot(carboxylX,174,16,violet)
+dot(carboxylX-oxygenSpread,174-oxygenRise,12,aqua)
+dot(carboxylX+oxygenSpread,174+oxygenRise,12,aqua)
+dot(electronX,electronY,5,red)
+mark(electronX+27,max(76,electronY-26),"e⁻",red)
+if(t<0.7){
+mark(methylX,253,"CH₃",blue)
+mark(carboxylX,253,"COO⁻",violet)
+}else{
+mark(methylX,253,"CH₃•",blue)
+mark(carboxylX,253,"CO₂",violet)
+}
+meter("示意进度",100*t,0,"%",blue)
+meter("甲基氢数",3,0,"个",blue)

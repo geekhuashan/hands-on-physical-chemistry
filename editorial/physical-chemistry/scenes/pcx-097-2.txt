@@ -1,0 +1,50 @@
+公共边上的热去哪了？
+移动绝热分界
+示意图中，金色等温边由相邻两圈共用。蓝箭头向右膨胀吸热，红箭头向左压缩放热，两次的 T 相同。把交点拖到最右时，两笔热温比约为正负0.63，相加仍是零。灰色绝热边上的热量始终为零。
+===画面===
+const split=0.60+0.15*t
+const left=(0.50-0.25)/0.4
+const right=(split-0.25)/0.4
+const xLeft=45+113*(exp(left)-1)
+const xRight=45+113*(exp(right)-1)
+const yLeft=260-175*exp(0.25-left)
+const yRight=260-175*exp(0.25-right)
+arrow(70,243,593,243,muted,2)
+arrow(70,243,70,42,muted,2)
+dash(70,yRight,xRight,yRight,faint,1)
+dash(xRight,yRight,xRight,243,faint,1)
+for(let i=0;i<24;i++){
+const a=i/24
+const b=(i+1)/24
+const v0=lerp(0.18,0.32,a)
+const v1=lerp(0.18,0.32,b)
+const u0=(0.50-v0)/0.4
+const u1=(0.50-v1)/0.4
+const u2=(split-v0)/0.4
+const u3=(split-v1)/0.4
+const u4=(0.85-v0)/0.4
+const u5=(0.85-v1)/0.4
+line(45+113*(exp(u0)-1),260-175*exp(v0-u0),45+113*(exp(u1)-1),260-175*exp(v1-u1),muted,2)
+line(45+113*(exp(u2)-1),260-175*exp(v0-u2),45+113*(exp(u3)-1),260-175*exp(v1-u3),muted,2)
+line(45+113*(exp(u4)-1),260-175*exp(v0-u4),45+113*(exp(u5)-1),260-175*exp(v1-u5),muted,2)
+const w0=lerp(0.80,1.675,a)
+const w1=lerp(0.80,1.675,b)
+const z0=lerp(0.45,1.325,a)
+const z1=lerp(0.45,1.325,b)
+const m0=lerp(0.625,1.50,a)
+const m1=lerp(0.625,1.50,b)
+const g0=lerp(left,right,a)
+const g1=lerp(left,right,b)
+line(45+113*(exp(w0)-1),260-175*exp(0.18-w0),45+113*(exp(w1)-1),260-175*exp(0.18-w1),violet,2)
+line(45+113*(exp(z0)-1),260-175*exp(0.32-z0),45+113*(exp(z1)-1),260-175*exp(0.32-z1),violet,2)
+line(45+113*(exp(m0)-1),260-175*exp(0.25-m0),45+113*(exp(m1)-1),260-175*exp(0.25-m1),violet,2)
+line(45+113*(exp(g0)-1),260-175*exp(0.25-g0),45+113*(exp(g1)-1),260-175*exp(0.25-g1),gold,4)
+}
+arrow(xLeft+4,yLeft-12,xRight-4,yRight-12,blue,2)
+arrow(xRight-4,yRight+12,xLeft+4,yLeft+12,red,2)
+dot(xRight,yRight,4,gold)
+mark(45,48,"p",muted)
+mark(600,265,"V",muted)
+mark(402,161,"T",violet)
+meter("吸热温比",right-left,2,"J/K",blue)
+meter("放热温比",left-right,2,"J/K",red)

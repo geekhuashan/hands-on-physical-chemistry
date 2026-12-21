@@ -1,0 +1,33 @@
+两边的原子怎样一一抵消？
+对齐两侧原子
+上排是取负的反应物，下排是取正的产物。每个圆点代表一摩尔原子，蓝色是钙，青色是氧，紫色是氢。滑动时同种原子逐对连线，两对氧的带符号计数为−2＋2＝0，钙和氢也各自归零。
+===画面===
+mark(50,42,"−",red)
+mark(137,42,"CaO",ink)
+mark(451,42,"H₂O",ink)
+mark(104,222,"+",violet)
+mark(321,222,"产物",ink)
+line(69,68,225,68,blue,2)
+line(289,68,570,68,aqua,2)
+line(132,239,575,239,violet,2)
+const matched=min(5,floor(5*t))
+for(let i=0;i<5;i++){
+const x=97+110*i
+const c=i==0?blue:i<3?aqua:violet
+const p=ease(t,i/5,(i+1)/5)
+const yTop=lerp(100,139,p)
+const yBottom=lerp(207,174,p)
+const xBottom=lerp(x+(i%2==0?46:-38),x,p)
+dot(x,yTop,10,c,0.27)
+ring(x,yTop,10,c,2)
+line(x-4,yTop,x+4,yTop,ink,2)
+dot(xBottom,yBottom,10,c,0.27)
+ring(xBottom,yBottom,10,c,2)
+line(xBottom-4,yBottom,xBottom+4,yBottom,ink,2)
+line(xBottom,yBottom-4,xBottom,yBottom+4,ink,2)
+if(matched>i){
+line(x,150,x,163,c,2)
+}
+}
+meter("上排未配",5-matched,0,"mol",blue)
+meter("下排未配",5-matched,0,"mol",violet)

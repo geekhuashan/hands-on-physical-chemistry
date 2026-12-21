@@ -1,0 +1,32 @@
+为什么越外一圈越要多算？
+向外扩圈
+示意范围内液层每秒薄两微米，蒸发只带走一微米厚的水，余量向外流。等宽薄环的半径s越大，面积就越大。金圈半径r加倍时，圈内面积与金箭头表示的rhu都变为四倍。
+===画面===
+const r=0.2+0.6*t
+const radius=150*r
+const cx=263
+const cy=150
+const s=radius*0.72
+oval(cx,cy,125,125,faint,0.36)
+ring(cx,cy,125,muted,1,0.34)
+oval(cx,cy,radius,radius,blue,0.10)
+for(let i=1;i<13;i++){
+const rr=10*i
+if(rr<radius-2){
+ring(cx,cy,rr,blue,1,0.43)
+}
+}
+ring(cx,cy,s,blue,5,0.83)
+ring(cx,cy,radius,gold,3)
+dot(cx,cy,3,ink)
+line(cx,cy,cx-0.8*s,cy+0.6*s,blue,2)
+dot(cx-0.8*s,cy+0.6*s,3,blue)
+dash(115,cy+0.6*s,cx-0.8*s-6,cy+0.6*s,muted,1)
+mark(101,cy+0.6*s,"s",ink)
+dash(cx,cy,cx+radius,cy,muted,1)
+dot(cx+radius,cy,4,gold)
+mark(cx+radius+14,cy-27,"r",ink)
+arrow(cx+radius+8,cy,cx+radius+8+200*r*r,cy,gold,4)
+mark(cx+radius+43+200*r*r,cy+23,"rhu",ink)
+meter("外边界半径",r,2,"mm",blue)
+meter("径向输运",0.5*r*r,3,"10⁻¹² m³/s",gold)

@@ -1,0 +1,32 @@
+距离翻倍，时刻为啥变四倍？
+拉远带心
+紫色带心离左端多远，下方蓝色正方形的边就有多长。把xₙ从2毫米拉到4毫米，横竖各翻一倍，格子从4格铺到16格。取D∗为1平方毫米每小时，面积读数除以它，成带时刻就从4小时变成16小时。
+===画面===
+const x=2+2*t
+const area=x*x
+const d=1
+const s=38
+const a=230
+const b=a+s*x
+box(205,44,347,38,aqua,0.13,15)
+frame(205,44,347,38,muted,2,0.75,15)
+line(419,55,535,55,aqua,2,0.3)
+line(a,45,a,81,ink,2)
+box(b-5,46,10,34,violet,0.7,4)
+line(b,49,b,77,violet,2)
+dash(a,84,a,112,muted,1)
+dash(b,84,b,112,muted,1)
+arrow(b,104,a,104,blue,2)
+arrow(a,104,b,104,blue,2)
+mark((a+b)/2,88,"xₙ",ink)
+box(a,120,s*x,s*x,blue,0.15)
+for(let i=1;i<4;i++){
+if(i<x){
+line(a+s*i,120,a+s*i,120+s*x,blue,1,0.55)
+line(a,120+s*i,b,120+s*i,blue,1,0.55)
+}
+}
+frame(a,120,s*x,s*x,blue,2)
+mark(b+45,145,"xₙ²",blue)
+meter("距离平方",area,2,"mm²",blue)
+meter("成带时刻",area/d,2,"h",violet)

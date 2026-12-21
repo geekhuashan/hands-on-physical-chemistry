@@ -1,0 +1,107 @@
+---
+title: "气球鼓一点，分子的选项就多一点？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-336"
+summary: "一只气球稍微鼓大，里面每粒分子可选的位置就更多。连动量也算进去，状态总量怎样变化？"
+tags: ["生活里的物理化学"]
+---
+
+手把透明盒的活塞拉到两升刻线，盒里仍只画着一个氮分子。温度计稳在300开尔文，旁边的总账却翻了一倍。没有添气，也没有升温，多出来的数从哪里来？
+
+把终点切回一升，再沿滑杆向右拉。留意动量图的钟形轮廓，猜猜它会不会跟着盒子一起变宽。
+
+<Experiment name="pcx-336" revision="10d802042848118c" />
+
+动画里能亲手改变的是活塞位置，也能切换一升、两升终点。值得同时盯住蓝色空间和青色体积加权曲线。空间加长，曲线整体抬高，钟形宽度却不变。这个错开的变化，能把位置和运动各自贡献的选项分清。
+
+## 盒子空出来，也能记一笔账
+
+容易猜错的是，把“选项更多”理解成分子更多。这里始终只有一个分子。平动配分函数$q_t$记的是它所有平动状态的权重总和，没有单位。
+
+状态要同时交代位置和动量。盒壁只围住空间，忽略吸附、外场和相互作用，同一动量在各处的能量相同。用质量$m$和三方向动量$p_x,p_y,p_z$计算动能，才知道每项该记多少。
+
+$$
+\varepsilon=\frac{p_x^2+p_y^2+p_z^2}{2m}
+$$
+
+<StepFigure name="pcx-336-1" revision="3cd384c5205b1e5b" />
+
+质量用千克，动量用千克米每秒，算出的$\varepsilon$用焦耳。平方让正负方向具有相同动能。状态权重为$e^{-\varepsilon/(k_{\mathrm B}T)}$，$T$用开尔文，$k_{\mathrm B}$用焦耳每开尔文，指数无量纲。负号使高能状态权重更低，权重还不是归一化后的概率。
+
+## 无限多个位置，怎么没有无限大
+
+若每个数学点都记一票，总账当然发散。宏观盒中平动能级很密，可以用积分近似求和，但必须带上量子计数尺度。
+
+$$
+q_t=\frac{V}{h^3}\int_{\mathbb R^3}e^{-(p_x^2+p_y^2+p_z^2)/(2mk_{\mathrm B}T)}\,dp_x\,dp_y\,dp_z
+$$
+
+<StepFigure name="pcx-336-2" revision="7416d2031603b54e" />
+
+位置与动量合成相空间。每处的动量账相同，位置切成小体积再累加，就得到立方米计的$V$。$h$是普朗克常数，单位焦耳秒。体积乘三份动量的单位恰与$h^3$相同，相除后才得到无量纲总账。
+
+## 钟形山为什么要绕圈算
+
+三个动量平方相加，让指数拆成三个因子。各轴又独立遍历全部动量，三维积分便能拆成三个相同的一维积分相乘。先记其中一个为$I$。
+
+$$
+I=\int_{-\infty}^{\infty}e^{-p_x^2/(2mk_{\mathrm B}T)}\,dp_x
+$$
+
+<StepFigure name="pcx-336-3" revision="bc4665ac6cf54377" />
+
+把动量轴切成窄条，条宽乘权重，再让条宽趋近零，积累的就是钟形面积。它的单位是动量，并非概率。左右两翼分别代表正负动量，远离中心都降权。
+
+直接求面积不顺手，先把两份$I$相乘。两条轴铺成平面，等权重点围成圆，就能按薄圆环累加。
+
+$$
+I^2=2\pi\int_0^\infty r e^{-r^2/(2mk_{\mathrm B}T)}\,dr=2\pi mk_{\mathrm B}T
+$$
+
+<small className="pc-formula-note">把每圈的周长乘上薄薄的厚度，再乘这一圈的权重，从圆心往外一圈圈加。</small>
+
+$r$是离原点的距离，也用动量单位。薄环面积趋近于周长$2\pi r$乘厚度$dr$。令$u=r^2/(2mk_{\mathrm B}T)$，便有$r\,dr=mk_{\mathrm B}T\,du$。剩下$e^{-u}$从零到无穷的面积为一，于是得到右端。面积为正，开方取正根。
+
+$$
+I=\sqrt{2\pi mk_{\mathrm B}T}
+$$
+
+<StepFigure name="pcx-336-4" revision="3baba74a33c31c2d" />
+
+三方向各乘一次，再乘位置体积、除以计数尺度，就合成整本账。
+
+$$
+q_t=\frac{V I^3}{h^3}=\frac{V(2\pi mk_{\mathrm B}T)^{3/2}}{h^3}
+$$
+
+<small className="pc-formula-note">把三个动量方向的钟形曲线下面积相乘，再乘容器体积，最后除以一个相空间格子的体积。</small>
+
+体积只贡献一次。温度却进入三个方向，所以升温和扩容不会按同一种比例改账。
+
+<figure className="pc-model not-prose"><fieldset><legend>把气体温度提高到初始值的几倍</legend><div className="pc-choices"><label><input name="pc-7-5" className="pc-choice-0" type="radio" value="0" defaultChecked />1 倍</label><label><input name="pc-7-5" className="pc-choice-1" type="radio" value="1" />2 倍</label><label><input name="pc-7-5" className="pc-choice-2" type="radio" value="2" />4 倍</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">单分子平动配分函数比 <strong>1 倍</strong></span><span className="pc-now pc-now-1">单分子平动配分函数比 <strong>2.83 倍</strong></span><span className="pc-now pc-now-2">单分子平动配分函数比 <strong>8 倍</strong></span></div><div className="pc-row pc-row-0"><span>1 倍</span><span><b style={{width:"12.500%"}} /></span><span>1 倍</span></div><div className="pc-row pc-row-1"><span>2 倍</span><span><b style={{width:"35.375%"}} /></span><span>2.83 倍</span></div><div className="pc-row pc-row-2"><span>4 倍</span><span><b style={{width:"100.000%"}} /></span><span>8 倍</span></div><figcaption>大盒子体积不动，单分子的质量不变。三个方向各贡献温度比的平方根，乘起来就是温度比的 1.5 次方。</figcaption></figure>
+
+## 两升的读数，能带回气球吗
+
+取连续近似下的氮分子，温度300开尔文，质量$4.65\times10^{-26}\,\mathrm{kg}$，用$k_{\mathrm B}=1.380649\times10^{-23}\,\mathrm{J/K}$及$h=6.62607015\times10^{-34}\,\mathrm{J\,s}$。一升为$10^{-3}\,\mathrm{m^3}$，其中$2\pi mk_{\mathrm B}T$约为$1.21\times10^{-45}$，单位为动量的平方。
+
+$$
+q_t\approx\frac{10^{-3}\times(1.21\times10^{-45})^{3/2}}{(6.626\times10^{-34})^3}\approx1.45\times10^{29}
+$$
+
+<StepFigure name="pcx-336-5" revision="add7dbfeb7580142" />
+
+两升时便得$2.90\times10^{29}$。固定体积升至600开尔文，则乘$2^{3/2}$，约得$4.09\times10^{29}$，钟形两翼也会展开。
+
+若快速拉动真实活塞，气体可能降温，翻倍结论就失去前提。吹气球还同时改变气量、压力和膜张力。强相互作用、吸附或极低温也可能使近似失效。
+
+把动画活塞停在两升刻线，钟形宽度仍与原来相同。记住手边这条刻线，多出的一升给了同一个分子更多落脚处。
+
+<small>生活里的物理化学　·　336　·　[知识树 · 平动配分函数的积分](/topics/physical-chemistry#s-7.5)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§7.5「各配分函数的求法及其对热力学函数的贡献」，第 419–431 页</summary>
+
+各运动的配分先分别求出，再通过 A 的可加性计算贡献。核与电子通常只保留基态简并度，低电子能隙时须恢复激发项。平动由方盒量子数求和，在能级密集时改为积分，得到式（7.82），继而导出平动熵及单原子气体性质。转动以 J、I 求和，高温近似须检查 Θ<sub>r</sub> 并除以对称数 σ。振动以 v、ν 形成等比级数，式（7.104）与（7.105）区别零点能约定，多原子情形再按3n−5或3n−6数振动模。
+
+</details>

@@ -1,0 +1,80 @@
+给旧应急灯充电，哪一极先翻完？
+负极五枚
+负极两枚
+插电回充|灯珠熄着，琥珀色指示灯亮起，下方两排棋子由灰转亮，表示电极材料逐步恢复。|\mathrm{M(OH)_2}+2e^-\to\mathrm M+2\mathrm{OH}^-
+两极配对|盯住同时亮起的一组棋子，蓝色负极恢复一枚时，青色正极恰好恢复两枚。|n_{e^-}=2\xi,\quad Q=Fn_{e^-}
+先到上限|右图金点沿斜线爬升，任一排可翻的棋子用完就到顶，此时电量读数就是理论容量。|Q_{\max}=F\min(2n_{\mathrm M},n_{\mathrm{NiOOH}})
+假设每枚棋子代表零点零零二摩尔材料，忽略副反应，五枚负极这盘受正极限制，理想回充读数约为一千五百四十四库仑。
+应急灯剖面
+回充电量
+缓慢充电
+===画面===
+const metal=k===0?5:2, nickel=8, limit=min(metal,nickel/2), u=ease(t,0,0.98), steps=limit*u, charge=96485*0.004*steps;
+const ox=378, oy=245, dx=43, dy=36, gx=ox+dx*steps, gy=oy-dy*steps, stopX=ox+dx*limit, stopY=oy-dy*limit;
+line(312,36,312,264,faint,1,0.6);
+box(28,64,258,191,muted,0.16,20);
+frame(28,64,258,191,muted,2,20);
+box(41,77,232,52,faint,0.48,10);
+frame(41,77,232,52,muted,1.5,10);
+line(51,117,190,117,muted,2,0.8);
+for(let i=0;i<6;i++){
+const bx=61+23*i;
+oval(bx,101,8,11,muted,0.22);
+arc(bx,102,8,pi,2*pi,muted,1.4,0.8);
+line(bx-5,111,bx+5,111,muted,1.2);
+}
+box(205,88,56,30,ink,0.08,7);
+frame(205,88,56,30,muted,1.3,7);
+dot(220,103,8,gold,0.18);
+dot(220,103,4,gold);
+line(236,100,251,100,muted,2);
+line(236,106,246,106,muted,2);
+line(220,88,220,43,muted,2.4);
+line(220,43,239,43,muted,2.4);
+box(239,34,27,18,muted,0.65,4);
+line(266,39,279,39,ink,2);
+line(266,47,279,47,ink,2);
+box(43,143,228,97,blue,0.10,11);
+frame(43,143,228,97,muted,1.7,11);
+line(53,191,261,191,muted,1,0.38);
+line(55,155,258,155,blue,2,0.55);
+line(55,229,258,229,aqua,2,0.55);
+mark(66,174,"−",blue);
+mark(66,210,"+",aqua);
+for(let i=0;i<5;i++){
+const bx=98+34*i, active=clip(steps-i), residual=0, restored=max(active,residual);
+if(i<metal){
+dot(bx,174,10,muted,0.25);
+ring(bx,174,10,blue,1.4,0.75);
+oval(bx,174,9,2+7*abs(2*restored-1),restored<0.5?muted:blue,0.95);
+ring(bx,174,12,gold,1.4,4*active*(1-active));
+}else{
+ring(bx,174,10,faint,1.3,0.45);
+}
+}
+for(let i=0;i<8;i++){
+const bx=93+22*i, j=floor(i/2), active=clip(steps-j), residual=0, restored=max(active,residual);
+dot(bx,210,8,muted,0.24);
+ring(bx,210,8,aqua,1.3,0.75);
+oval(bx,210,7,1.5+5.5*abs(2*restored-1),restored<0.5?muted:aqua,0.95);
+ring(bx,210,10,gold,1.2,4*active*(1-active));
+}
+for(let i=0;i<5;i++){
+const xx=ox+dx*(i+1), yy=oy-dy*(i+1);
+line(xx,oy,xx,65,faint,1,0.48);
+line(ox,yy,593,yy,faint,1,0.48);
+}
+arrow(ox,oy,610,oy,muted,1.8);
+arrow(ox,oy,ox,46,muted,1.8);
+mark(362,55,"Q",ink);
+mark(604,264,"ξ",ink);
+dash(stopX,stopY,stopX,oy,k===0?aqua:blue,1.5,0.7);
+dash(ox,stopY,stopX,stopY,k===0?aqua:blue,1.5,0.7);
+line(ox,oy,stopX,stopY,muted,2.4,0.65);
+line(ox,oy,gx,gy,gold,3.4);
+dash(gx,gy,gx,oy,gold,1,0.6);
+dot(ox,oy,3,muted);
+ring(stopX,stopY,6,k===0?aqua:blue,2);
+dot(gx,gy,4.5,gold);
+meter("恢复金属",2*steps,2,"mmol",blue);
+meter("回充电量",charge,0,"C",gold);

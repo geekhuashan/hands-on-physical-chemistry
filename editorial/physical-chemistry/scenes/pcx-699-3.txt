@@ -1,0 +1,30 @@
+根号怎么把四倍变成一半？
+增加自由钙
+假设Ksp为10⁻¹²，蓝色方块的面积示意Ksp除以aCa，边长就是饱和皂根活度。钙从10⁻⁴增至4×10⁻⁴，面积缩到灰色原框的四分之一，边长只剩一半，门槛便从10⁻⁴降至5×10⁻⁵。
+===画面===
+const ca=0.0001*(1+3*t);
+const area=0.000000000001/ca;
+const sat=sqrt(area);
+const side=200*sat/0.0001;
+dash(220,50,420,50,muted,2)
+dash(420,50,420,250,muted,2)
+dash(220,50,220,250,muted,2)
+dash(220,250,420,250,muted,2)
+box(220,250-side,side,side,blue,0.16)
+frame(220,250-side,side,side,blue,2)
+for(let i=0;i<9;i++){
+const u=(i+1)/10;
+line(220+side*u,250-side,220+side*u,250,faint,1)
+line(220,250-side*u,220+side,250-side*u,faint,1)
+}
+dash(320,50,320,150,muted,1,0.6)
+dash(320,150,420,150,muted,1,0.6)
+line(220,270,220+side,270,gold,3)
+line(220,264,220,276,gold,2)
+line(220+side,264,220+side,276,gold,2)
+mark(220+side/2,286,"aR",ink)
+mark(220+side/2,250-side/2,"√",blue)
+arrow(465,80,465,210,gold,3)
+mark(510,145,"aCa",ink)
+meter("钙活度",ca*10000,2,"×10⁻⁴",blue)
+meter("饱和皂根",sat*100000,2,"×10⁻⁵",gold)

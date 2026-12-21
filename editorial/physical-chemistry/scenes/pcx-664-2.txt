@@ -1,0 +1,31 @@
+薄壳越薄，斜率怎么算准？
+削薄外壳
+蓝圈内的半径r固定为9纳米。金壳从4纳米削到0.2纳米，越薄就越像把原球面向外平推一小步。新增体积除以壳厚便趋近原球面积4πr²，乘上Δgᵥ就是斜率里每长一米要扣掉的收益。
+===画面===
+const r=9
+const h=4-3.8*t
+const R=8*r
+const Q=8*(r+h)
+const m=r*0.000000001
+const d=h*0.000000001
+const gamma=0.072
+const g=10000000
+const slope=4*pi*(2*m+d)*gamma-4*pi*(m*m+m*d+d*d/3)*g
+oval(292,150,Q,Q,gold,0.32)
+oval(292,150,R,R,aqua,0.36)
+arc(292,150,R,0,2*pi,blue,2.5)
+ring(292,150,Q,gold,2.2)
+arc(292,150,R*0.75,0.65,2.45,blue,1,0.45)
+arc(292,150,R*0.54,0.7,2.4,blue,1,0.35)
+dot(292,150,3,ink)
+arrow(292,150,292-R*0.8,150-R*0.6,blue,2.6)
+mark(240,96,"r",ink)
+dash(292+R,150,292+R,62,muted,1)
+dash(292+Q,150,292+Q,62,muted,1)
+line(292+R,62,292+Q,62,gold,2.5)
+dot(292+R,62,2.2,blue)
+dot(292+Q,62,2.2,gold)
+line(292+Q,62,438,62,gold,1.4)
+mark(468,62,"δr",ink)
+meter("壳厚",h,1,"nm",gold)
+meter("割线斜率",slope*1000000000,2,"10⁻⁹ J/m",blue)

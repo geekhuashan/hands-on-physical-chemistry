@@ -1,0 +1,32 @@
+半径翻倍，两笔账各涨多少？
+拉大球滴
+蓝色网线贴着球面，青色小点铺在剖面里。顺着金色的r把半径从5拉到10纳米，球面沿两个方向各放大一倍，r²让表面代价变成4倍。球内还有第三个方向，r³让要扣掉的凝结收益变成8倍。小点只示意球内范围。
+===画面===
+const r=5+5*t
+const R=10*r
+const m=r*0.000000001
+const gamma=0.072
+const g=10000000
+const S=4*pi*m*m*gamma
+const B=4*pi*m*m*m*g/3
+oval(320,150,R,R,aqua,0.13)
+dash(320-R-14,150,320+R+14,150,muted,1,0.6)
+for(let i=0;i<61;i++){
+const u=i/60
+const a=i*2.399963
+const d=R*0.91*sqrt(u)
+dot(320+d*cos(a),150+d*sin(a),1.7,aqua,0.75)
+}
+oval(320,150,R,0.34*R,blue,0.12)
+for(let i=0;i<32;i++){
+const a=2*pi*i/32
+const b=2*pi*(i+1)/32
+line(320+R*cos(a),150+0.34*R*sin(a),320+R*cos(b),150+0.34*R*sin(b),blue,1.7,0.65)
+line(320+0.46*R*cos(a),150+R*sin(a),320+0.46*R*cos(b),150+R*sin(b),blue,1.4,0.55)
+}
+ring(320,150,R,blue,2.6)
+dot(320,150,3,ink)
+arrow(320,150,320+0.8*R,150-0.6*R,gold,3)
+mark(331+0.8*R,128-0.6*R,"r",ink)
+meter("表面代价",S*100000000000000000,2,"10⁻¹⁷ J",blue)
+meter("凝结收益",B*100000000000000000,2,"10⁻¹⁷ J",aqua)

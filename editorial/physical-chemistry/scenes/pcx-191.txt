@@ -1,0 +1,76 @@
+油醋汁变酸后多少香味成分进油？
+pH 3.8
+pH 5.8
+水中换形|拨动滑条改变水相酸度，观察瓶底青绿带电粒和亮蓝中性粒的数量怎样此消彼长。|[\mathrm A^-]_w/[\mathrm{HA}]_w\simeq10^{pH-pK_a}
+两层分配|油层只接纳中性粒，水层的两种粒都计入水相总浓度，据此算出表观分配比。|D\simeq P/(1+10^{pH-pK_a})
+油中份额|把表观分配比乘上油相体积，再与水相体积相加作分母，沿右图金点读出油中份额。|F_o=DV_o/(DV_o+V_w)
+假设定温、稀溶液且水相有缓冲，油水各二十和八十毫升，粒点示意同一弱酸总量，酸度到 pH 3.8 时约有百分之六十四点五在油中。
+分层油醋瓶
+油中份额曲线
+调节水相酸度
+===画面===
+const u=ease(t,0,0.94), acidity=4.8+(k===0?-1:1)*u, ratio=pow(10,acidity-4.8);
+const partition=8/(1+ratio), oil=partition*20/(partition*20+80), neutral=(1-oil)/(1+ratio), charged=(1-oil)-neutral;
+const plotX=378+113*(acidity-3.8), plotY=244-250*oil, startX=491, startY=119;
+box(104,24,106,18,muted,0.32,5);
+frame(104,24,106,18,muted,2,1,5);
+for(let i=0;i<9;i++){
+line(113+11*i,28,113+11*i,37,muted,1,0.7);
+}
+box(76,100,162,153,blue,0.09,8);
+box(77,83,160,34,gold,0.19,2);
+box(77,117,160,136,blue,0.17,3);
+line(77,83,237,83,gold,1.5,0.55);
+line(77,117,237,117,aqua,2,0.78);
+line(108,43,108,56,muted,2);
+line(206,43,206,56,muted,2);
+line(108,56,75,74,muted,2);
+line(206,56,239,74,muted,2);
+line(75,74,75,246,muted,2);
+line(239,74,239,246,muted,2);
+arc(84,246,9,pi/2,pi,muted,2);
+arc(230,246,9,0,pi/2,muted,2);
+line(84,255,230,255,muted,2);
+line(82,130,82,236,ink,2,0.19);
+for(let i=0;i<9;i++){
+line(241,117+17*i,248+(i%2===0?5:0),117+17*i,muted,1,0.6);
+}
+for(let i=0;i<24;i++){
+const col=i%12, row=floor(i/12), oilX=97+col*11, oilY=93+row*13;
+const waterX=105+floor(i/4)*21, waterY=140+(i%4)*29;
+const oilAlpha=clip(24*oil-i), neutralAlpha=clip(24*neutral-i), chargedAlpha=clip(24*(neutral+charged)-i)-neutralAlpha;
+dot(oilX,oilY,3.6,blue,oilAlpha);
+dot(waterX-1,waterY,4.4,blue,neutralAlpha);
+ring(waterX+1,waterY,4.4,aqua,1.7,chargedAlpha);
+line(waterX-1,waterY,waterX+3,waterY,aqua,1.1,chargedAlpha);
+}
+const transfer=abs(oil-0.5);
+line(57,146,57,91,muted,1,0.45);
+arrow(57,k===0?138:99,57,k===0?98:139,gold,2,clip(transfer*9));
+for(let i=0;i<4;i++){
+line(378,244-50*i,604,244-50*i,faint,1,0.44);
+}
+for(let i=0;i<5;i++){
+line(378+56.5*i,61,378+56.5*i,244,faint,1,0.44);
+}
+arrow(378,244,614,244,muted,1.5);
+arrow(378,244,378,47,muted,1.5);
+mark(373,32,"Fₒ",ink);
+mark(601,268,"pH",ink);
+for(let i=0;i<64;i++){
+const p0=3.8+i/32, p1=p0+1/32, f0=8/(12+4*pow(10,p0-4.8)), f1=8/(12+4*pow(10,p1-4.8));
+const x0=378+113*(p0-3.8), x1=378+113*(p1-3.8);
+line(x0,244-250*f0,x1,244-250*f1,blue,2.5,0.72);
+const edge=min(max(p0,min(4.8,acidity)),p1), tip=max(min(p1,max(4.8,acidity)),p0);
+if(tip>edge){
+line(378+113*(edge-3.8),244-2000/(12+4*pow(10,edge-4.8)),378+113*(tip-3.8),244-2000/(12+4*pow(10,tip-4.8)),gold,3);
+}
+}
+dash(plotX,plotY,plotX,244,muted,1,0.8);
+dash(378,plotY,plotX,plotY,muted,1,0.8);
+ring(startX,startY,6,ink,1.5,0.64);
+dot(plotX,244,3,gold);
+dot(378,plotY,3,gold);
+dot(plotX,plotY,5,gold);
+meter("水相酸度",acidity,2,"pH",blue);
+meter("油中份额",100*oil,1,"%",blue);

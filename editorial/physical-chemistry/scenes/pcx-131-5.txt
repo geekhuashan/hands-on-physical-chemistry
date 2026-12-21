@@ -1,0 +1,30 @@
+两开尔文还剩多少熵？
+降低温度
+按正文假设，能隙为k_B乘10 K。蓝线画S/k_B，金点随温度从10 K降至2 K移动。激发态概率从0.269降至0.00669，熵读数从0.582降至0.0402，曲线上的金点仍高于零线，说明冷到这里还没归零。
+===画面===
+const temp=10-8*t;
+const x=10/temp;
+const p=1/(1+exp(x));
+const s=log(1+exp(-x))+x*p;
+line(75,250,560,250,muted,2);
+line(75,250,75,40,muted,2);
+mark(585,250,"T",muted);
+mark(75,25,"S/k",muted);
+for(let i=0;i<80;i++){
+const ta=2+8*i/80;
+const tb=2+8*(i+1)/80;
+const xa=10/ta;
+const xb=10/tb;
+const sa=log(1+exp(-xa))+xa/(1+exp(xa));
+const sb=log(1+exp(-xb))+xb/(1+exp(xb));
+line(75+45*ta,250-320*sa,75+45*tb,250-320*sb,blue,3);
+}
+dash(75+45*temp,250,75+45*temp,250-320*s,gold,2);
+dash(75,250-320*s,75+45*temp,250-320*s,faint,1);
+dot(75+45*temp,250-320*s,6,gold);
+line(165,246,165,254,muted,2);
+line(525,246,525,254,muted,2);
+mark(165,277,"2",muted);
+mark(525,277,"10",muted);
+meter("激发态概率",p,5,"",blue);
+meter("熵除以kB",s,4,"",gold);

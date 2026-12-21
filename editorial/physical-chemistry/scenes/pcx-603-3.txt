@@ -1,0 +1,34 @@
+为什么两条线的h能约掉？
+调低第二跃迁率
+示意中，蓝、青两级落差各是ν₁、ν₂乘同一个h，金色括线把这一步连起来。各用功率除以Aᵢ和落差来数分子，再相除，分子分母各有一个h，正好约掉。功率和频率固定时，A₂从100降到50每秒，N₂/N₁便从1升到2。
+===画面===
+const rate=100-50*t
+const ratio=50*2/rate
+const second=10*ratio
+const left=166
+const right=466
+line(left,59,right,59,gold,2)
+line(left,59,left,79,gold,2)
+line(right,59,right,79,gold,2)
+mark(316,38,"h",ink)
+line(100,96,223,96,blue,3)
+line(403,113,523,113,aqua,3)
+line(100,181,223,181,ink,2)
+line(403,181,523,181,ink,2)
+arrow(left,101,left,176,blue,3)
+arrow(right,118,right,176,aqua,3)
+mark(70,137,"E₁",ink)
+mark(555,145,"E₂",ink)
+frame(97,204,132,51,muted,1.5,9)
+frame(400,204,132,51,muted,1.5,9)
+mark(68,229,"N₁",ink)
+mark(560,229,"N₂",ink)
+for(let i=0;i<20;i++){
+const row=floor(i/10)
+const x=110+11.8*(i-10*row)
+const y=220+18*row
+dot(x,y,3.7,blue,clip(10-i))
+dot(x+303,y,3.7,aqua,clip(second-i))
+}
+meter("第二跃迁率",rate,1,"s⁻¹",aqua)
+meter("上态人数比",ratio,2,"倍",gold)

@@ -1,0 +1,31 @@
+换了号码，气体真变了吗？
+交换两张号码
+蓝色圆环标出固定位置，旁边的箭头表示各自的动量。两张金色号码沿灰色椭圆交换，两个完整状态始终保持原样。同种粒子的两种贴法只算一种，所以状态数除以二，取自然对数后便减去 ln 2。
+===画面===
+const a=pi*t;
+const x=320-140*cos(a);
+const y=114-65*sin(a);
+const u=320+140*cos(a);
+const z=114+65*sin(a);
+frame(85,25,470,250,muted,2,1,22);
+dash(180,135,180,196,faint,1);
+dash(460,135,460,196,faint,1);
+for(let i=0;i<40;i++){
+const b=2*pi*i/40;
+const c=2*pi*(i+1)/40;
+line(320+140*cos(b),114+65*sin(b),320+140*cos(c),114+65*sin(c),faint,2);
+}
+ring(180,218,22,blue,3);
+ring(460,218,22,blue,3);
+dot(180,218,8,blue);
+dot(460,218,8,blue);
+arrow(207,218,253,192,blue,3);
+arrow(433,218,387,244,blue,3);
+mark(180,257,"p₁",blue);
+mark(460,257,"p₂",blue);
+oval(x,y,19,16,gold,0.18);
+oval(u,z,19,16,gold,0.18);
+mark(x,y,"1",ink);
+mark(u,z,"2",ink);
+meter("交换进度",180*t,0,"°",gold);
+meter("重复贴法",2,0,"",blue);

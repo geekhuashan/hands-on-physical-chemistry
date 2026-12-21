@@ -1,0 +1,28 @@
+右边到底高出多少？
+升高右能级
+左边蓝线标着εₐ，右边金线标着εᵦ。沿蓝线的灰色虚线横着走，向上的紫色箭头量出两线的高度差Δ。每格是2电子伏特，两线齐平时紫点表示差为零，高出四格时差为8电子伏特。
+===画面===
+const d = 8*t
+const y = 215 - 16*d
+line(88,74,88,232,muted,1.5)
+arrow(88,83,88,62,muted,1.5)
+mark(60,69,"ε",ink)
+for(let i=0;i<5;i++){
+const gy = 215 - 32*i
+line(82,gy,94,gy,muted,1)
+dash(97,gy,514,gy,i==0?muted:faint,1)
+}
+line(132,215,278,215,blue,4)
+line(348,y,508,y,gold,4)
+mark(203,245,"εₐ",blue)
+mark(426,y-27,"εᵦ",ink)
+line(514,y,546,y,gold,1.5)
+line(514,215,546,215,muted,1.5)
+if(d>0){
+arrow(537,215,537,y,violet,2)
+} else {
+dot(537,215,3,violet)
+}
+mark(568,(215+y)/2,"Δ",violet)
+meter("右边高出",d,2,"eV",gold)
+meter("左边改变量",0,0,"eV",blue)

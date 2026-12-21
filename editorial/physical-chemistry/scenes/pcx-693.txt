@@ -1,0 +1,72 @@
+升温时杯后的黑线会糊吗？
+体积分数20%
+体积分数10%
+隔水升温|温水隔着杯壁加热，盯住杯后黑线，再看右图两小块怎样等量交换活性剂。|\phi_\pm=\phi\pm\delta
+看曲率|右图扣去中央切线，青色两点一左一右，取它们连线的中点与中央金点比高低。|\frac{f''}{k_BT}=\frac1{N\phi}+\frac1{1-\phi}-2\chi
+越过界限|继续升温，右侧曲率读数变负时微小波动有了长大的驱动力，左杯示意富集滴怎样遮糊黑线。|\chi>\chi_s\Rightarrow f''<0
+假设链长为二十格，二成配方在相互作用参数达到无量纲的0.75时曲率归零，杯中发白仅作示意。
+温水中的清洁液
+扣去切线的能量
+缓缓加热
+===画面===
+const u=ease(t,0,0.94), p=k===0?0.20:0.10, chi=0.70+0.10*u, curv=1/(20*p)+1/(1-p)-2*chi;
+const cloud=k===0?ease(u,0.51,0.96):0, warmth=0.20+0.45*u;
+box(29,83,256,173,blue,0.05,18);
+box(31,149,252,105,blue,0.19,15);
+line(32,149,282,149,blue,2,0.65);
+frame(29,83,256,173,muted,2,0.8,18);
+for(let i=0;i<3;i++){
+const xx=51+103*i, yy=238-23*u;
+arrow(xx,yy,xx,yy-24,red,2,warmth);
+}
+box(81,54,152,169,ink,0.09,12);
+box(84,101,146,119,aqua,k===0?0.17:0.09,10);
+box(151,65,13,150,faint,0.5,3);
+box(153,65,9,150,faint,0.95,2);
+box(84,102,146,117,"#ffffff",0.80*cloud,9);
+for(let i=0;i<30;i++){
+const col=i%6, row=floor(i/6), xx=96+24*col+3*sin(i*8+u*4), yy=114+21*row+3*cos(i*6-u*4);
+const rr=cloud*(3+4*(0.5+0.5*sin(i*9)));
+dot(xx,yy,0.1+rr*1.7,ink,0.20*cloud);
+dot(xx,yy,0.1+rr,aqua,0.62*cloud);
+ring(xx,yy,0.1+rr,ink,1,0.38*cloud);
+}
+frame(81,54,152,169,ink,2,0.83,12);
+oval(157,55,75,9,muted,0.2);
+line(85,55,229,55,ink,2,0.75);
+line(85,102,229,102,aqua,2,0.8);
+for(let i=0;i<5;i++){
+const yy=115+20*i;
+line(220-i%2*5,yy,230,yy,ink,1,0.45);
+}
+const mid=489, base=151, sx=1880, sy=210000;
+const f0=p/20*log(p)+(1-p)*log(1-p), slope=(log(p)+1)/20-log(1-p)-1;
+for(let i=0;i<5;i++){
+const yy=47+i*48;
+line(371,yy,607,yy,faint,1,0.55);
+}
+arrow(371,253,608,253,muted,1.5,0.85);
+arrow(371,253,371,32,muted,1.5,0.85);
+mark(354,35,"g",ink);
+mark(601,274,"Δφ",ink);
+dash(381,base,602,base,muted,1.4,0.8);
+dash(mid,base,mid,253,muted,1,0.55);
+for(let i=0;i<60;i++){
+const a=(i-30)/600, b=(i-29)/600, pa=p+a, pb=p+b;
+const ga=pa/20*log(pa)+(1-pa)*log(1-pa)-f0-slope*a, gb=pb/20*log(pb)+(1-pb)*log(1-pb)-f0-slope*b;
+line(mid+sx*a,base-sy*(ga-0.70*a*a),mid+sx*b,base-sy*(gb-0.70*b*b),muted,1.5,0.48);
+line(mid+sx*a,base-sy*(ga-chi*a*a),mid+sx*b,base-sy*(gb-chi*b*b),blue,2.7,0.96);
+}
+const d=0.019+0.004*sin(pi*u), pm=p-d, pp=p+d;
+const gm=pm/20*log(pm)+(1-pm)*log(1-pm)-f0+slope*d-chi*d*d;
+const gp=pp/20*log(pp)+(1-pp)*log(1-pp)-f0-slope*d-chi*d*d;
+const xm=mid-sx*d, xp=mid+sx*d, ym=base-sy*gm, yp=base-sy*gp, yc=(ym+yp)/2;
+dash(xm,ym,xm,253,muted,1,0.55);
+dash(xp,yp,xp,253,muted,1,0.55);
+line(xm,ym,xp,yp,aqua,1.7,0.88);
+dot(xm,ym,4,aqua);
+dot(xp,yp,4,aqua);
+dot(mid,base,3.5,gold);
+ring(mid,yc,6,curv<0?red:aqua,1.5);
+meter("作用参数",chi,3,"",blue);
+meter("归一曲率",curv,3,"",curv<0?red:aqua);

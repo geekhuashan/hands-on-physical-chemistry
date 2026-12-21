@@ -1,0 +1,75 @@
+热水里的酶能领先多久？
+水温40 ℃
+水温60 ℃
+浸入布角|布角浸在恒温洗涤液里，蓝色圆点代表活性酶，先把单份本领乘以起始浓度。|v(0)=k_cE_0
+活性流失|拖动时间看蓝点逐渐变暗，右侧金点沿曲线下落，用指数衰减算出还在工作的酶。|E=E_0e^{-k_dt}
+快慢反转|金点沿所选水温的曲线走到三分钟，比较两条曲线高度，热水的起步优势已消失。|v=k_cE_0e^{-k_dt}
+假设恒温且底物充足，初始酶浓度为1微摩尔每升，蓝点明暗仅作活性示意，60℃三分钟速率约为0.143微摩尔每升每秒。
+浸泡中的布角
+瞬时反应速率
+继续浸泡
+===画面===
+const u=ease(t,0,0.92), seconds=180*u;
+const kd=k===0?0.001:0.01595, kc=k===0?1:2.517;
+const active=exp(-kd*seconds), rate=kc*active;
+const gx=368, gy=258, gw=232, gh=208, vmax=2.7;
+const px=gx+gw*u, py=gy-gh*rate/vmax;
+box(20,18,274,264,faint,0.13,16);
+box(348,18,272,264,faint,0.13,16);
+box(48,95,218,164,blue,0.13,12);
+box(48,95,218,164,k===0?blue:red,0.06,12);
+line(44,54,44,254,muted,4);
+line(270,54,270,254,muted,4);
+arc(58,254,14,pi/2,pi,muted,4);
+line(58,268,256,268,muted,4);
+arc(256,254,14,0,pi/2,muted,4);
+oval(157,95,109,8,aqua,0.16);
+line(49,95,265,95,aqua,2,0.8);
+for(let i=0;i<5;i++){
+const yy=119+i*29;
+line(48,yy,57,yy,muted,1,0.7);
+}
+box(101,58,106,167,ink,0.91,5);
+box(108,66,92,151,muted,0.18,3);
+for(let i=0;i<9;i++){
+const xx=111+i*10;
+line(xx,69,xx,215,muted,1,0.25);
+}
+for(let i=0;i<12;i++){
+const yy=74+i*12;
+line(109,yy,199,yy,muted,1,0.25);
+}
+oval(154,152,32,43,gold,0.34);
+oval(144,137,19,23,gold,0.28);
+oval(169,173,18,24,gold,0.25);
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5), row=floor(i/5);
+const xx=70+col*43+4*sin(2*pi*(u*(k===0?3:5)+i/7));
+const yy=119+row*36+4*cos(2*pi*(u*(k===0?3:5)+i/9));
+dot(xx,yy,5,muted,0.65);
+dot(xx,yy,5,blue,active);
+ring(xx,yy,7,aqua,1,0.35*active);
+}
+arrow(77,74,77,91,k===0?blue:red,2,0.8);
+arrow(237,74,237,91,k===0?blue:red,2,0.8);
+for(let i=0;i<4;i++){
+const yy=gy-i*gh/3;
+line(gx,yy,600,yy,faint,1,0.6);
+}
+arrow(gx,gy,609,gy,muted,2);
+arrow(gx,gy,gx,29,muted,2);
+mark(610,278,"t",ink);
+mark(357,28,"v",ink);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60;
+const ya=gy-gh*exp(-0.001*180*a)/vmax, yb=gy-gh*exp(-0.001*180*b)/vmax;
+const za=gy-gh*2.517*exp(-0.01595*180*a)/vmax, zb=gy-gh*2.517*exp(-0.01595*180*b)/vmax;
+line(gx+gw*a,ya,gx+gw*b,yb,blue,k===0?3:2,k===0?1:0.5);
+line(gx+gw*a,za,gx+gw*b,zb,red,k===1?3:2,k===1?1:0.5);
+}
+dash(px,gy,px,py,gold,1,0.7);
+dash(gx,py,px,py,gold,1,0.7);
+dot(px,py,5,gold);
+ring(gx,gy-gh*kc/vmax,4,ink,1,0.8);
+meter("活性酶",active,3,"μmol/L",blue);
+meter("瞬时速率",rate,3,"μmol/L/s",gold);

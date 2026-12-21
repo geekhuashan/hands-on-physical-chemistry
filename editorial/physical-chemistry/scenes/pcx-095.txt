@@ -1,0 +1,79 @@
+一轮制冷要向插座借多少电？
+取电 100 J
+取电 60 J
+背板排热|沿着蓝箭头看冰箱从冷藏室吸热，再顺着橙箭头看背板把吸来的热和收到的功一并排出。|Q_{h,R}=Q_{c,R}+W
+两路供电|沿青线看取电装置送来的功，沿紫线看插座补上的功，两路加起来就是这一轮的用功。|W=W_K+W_s
+插座补差|沿右图的横轴追踪冷藏室累计移出的热，再从金点向左读出插座累计补了多少功。|W_s=\frac{1}{2}Q_{c,R}-W_K
+假设两端温度恒定，每轮末两机复原，图示按比例累积收支。取电一百焦耳时插座读零，厨房仍净得两百焦耳。
+冰箱与供电
+移热与插座功
+推进制冷一轮
+===画面===
+const u=ease(t,0,0.9), cold=200*u, source=k===0?100:60, socket=(100-source)*u;
+const gx=392, gy=246, span=181, rise=156, endRise=(100-source)*rise/40;
+const px=gx+span*u, py=gy-endRise*u, flow=0.18+0.82*u;
+box(35,59,119,192,blue,0.16,13);
+frame(35,59,119,192,muted,2.5,13);
+box(45,76,98,129,blue,0.18,7);
+frame(45,76,98,129,blue,1.5,0.85,7);
+line(46,168,141,168,muted,2,0.65);
+line(46,211,142,211,muted,1.5,0.6);
+line(53,85,53,103,ink,3,0.75);
+line(48,252,48,258,muted,4);
+line(140,252,140,258,muted,4);
+box(71,110,24,53,ink,0.15,6);
+frame(71,110,24,53,ink,1.5,0.75,6);
+box(76,103,14,8,muted,1,2);
+box(75,131,16,28,blue,0.82,4);
+oval(83,131,8,2.5,aqua,0.9);
+box(105,221,33,19,muted,0.24,7);
+frame(105,221,33,19,muted,1.5,0.85,7);
+arrow(102,138,140,138,blue,3,flow);
+dot(105+30*u,138,3.6,blue,flow);
+line(141,138,163,138,blue,2,flow);
+line(163,138,163,228,blue,2,flow);
+line(163,228,139,228,blue,2,flow);
+line(174,215,174,91,gold,2,flow);
+for(let i=0;i<4;i++){
+const coilY=94+i*16;
+line(174,coilY,186,coilY,gold,3,flow);
+}
+arrow(188,101,263,76,gold,3,flow);
+dot(193+62*u,99-21*u,4,gold,flow);
+box(224,155,51,37,aqua,0.16,8);
+frame(224,155,51,37,aqua,2,1,8);
+line(243,164,237,175,aqua,2);
+line(237,175,251,175,aqua,2);
+line(251,175,245,184,aqua,2);
+if(source>0){
+arrow(271,109,252,151,gold,3,flow);
+dot(269-15*u,113+33*u,3.5,gold,flow);
+}
+line(224,175,206,175,aqua,2,flow);
+line(206,175,206,216,aqua,2,flow);
+arrow(206,216,141,226,aqua,2+source*u/45,flow);
+frame(241,226,32,35,muted,2,0.9,6);
+line(251,237,251,244,ink,2,0.8);
+line(262,237,262,244,ink,2,0.8);
+if(k===1){
+arrow(239,244,141,233,violet,2+socket/18,flow);
+dot(233-83*u,243-9*u,3.5,violet,flow);
+}
+for(let i=0;i<5;i++){
+const gridX=gx+span*i/4, gridY=gy-rise*i/4;
+line(gridX,gy,gridX,70,faint,1,0.55);
+line(gx,gridY,592,gridY,faint,1,0.55);
+}
+arrow(gx,gy,603,gy,muted,1.7);
+arrow(gx,gy,gx,59,muted,1.7);
+mark(604,266,"Q_c",muted);
+mark(390,39,"W_s",muted);
+dash(gx,gy,gx+span,gy-endRise,violet,2,0.55);
+ring(gx+span,gy-endRise,5,violet,1.6,0.75);
+dash(px,gy,px,py,muted,1,0.8);
+dash(gx,py,px,py,muted,1,0.8);
+line(gx,gy,px,py,gold,3);
+ring(gx,gy,4,ink,1.5,0.75);
+dot(px,py,5,gold);
+meter("冷端移热",cold,1,"J",blue);
+meter("插座供功",socket,1,"J",violet);

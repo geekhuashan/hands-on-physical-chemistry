@@ -1,0 +1,30 @@
+斜着走，高度怎么算？
+拉长斜步
+用平面做示意。蓝边每走1米升2焦耳，青边每走1米升3焦耳。把金色斜步的两个分量dx、dy都拉到半米，两段分别升1和1.5焦耳。它们首尾相接，相加就到同一个终点。
+===画面===
+const s=0.15+0.35*t
+const a=220*s
+const b=120*s
+const c=70*s
+const hX=70*s
+const hY=105*s
+const x=155+a+b
+const y=242-c-hX-hY
+line(155,242,469,242,faint,2)
+line(155,242,335,137,faint,2)
+line(155,242,155,105,faint,2)
+line(155,242,155+a,242,blue,4)
+line(155+a,242,x,242-c,aqua,4)
+dash(155+a,242,155+a,242-hX,muted,1)
+dash(x,242-c,x,y,muted,1)
+line(155,242,155+a,242-hX,blue,4)
+line(155+a,242-hX,x,y,aqua,4)
+arrow(155,242,x,y,gold,3)
+dot(155,242,4,ink)
+dot(155+a,242-hX,4,blue)
+dot(x,y,5,gold)
+mark(155+a/2,268,"dx",blue)
+mark(155+a+b+24,238,"dy",aqua)
+mark(129,113,"Φ",ink)
+meter("蓝段升高",2*s,2,"J",blue)
+meter("青段升高",3*s,2,"J",aqua)

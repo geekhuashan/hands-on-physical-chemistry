@@ -1,0 +1,35 @@
+冰和水之间有净驱动力吗？
+挪动少量冰水
+滑块从头移到尾，青色冰减少零点二摩尔，蓝色水增加同样多。两支灰箭头表示粒子可双向交换。冰和水的化学势μᵅ与μᵝ相等，因此转移一小点物质时，两相自由能的一阶变化恰好抵消。
+===画面===
+const dn=0.2*(t-0.5)
+const na=0.5-dn
+const nb=0.5+dn
+const ha=12*19.6*na
+const hb=12*18*nb
+const ya=240-ha
+const yb=240-hb
+frame(53,76,186,165,muted,2,1,5)
+frame(401,76,186,165,muted,2,1,5)
+box(55,ya,182,ha,aqua,0.19)
+box(403,yb,182,hb,blue,0.16)
+for(let i=0;i<36;i++){
+const row=floor(i/6)
+const col=i-6*row
+dot(69+28*col+9*(row-2*floor(row/2)),240-(row+0.5)*ha/6,3,aqua,0.78)
+dot(414+28*col+5*sin(2*i+t),240-(row+0.5)*hb/6+3*cos(3*i+t),3,blue,0.75)
+}
+box(54,ya-8,184,8,ink,0.85,2)
+box(402,yb-8,184,8,ink,0.85,2)
+line(146,87,146,ya-8,muted,4)
+line(494,87,494,yb-8,muted,4)
+line(239,228,401,228,muted,2)
+arrow(257,197,384,197,muted,2)
+arrow(384,224,257,224,muted,2)
+dot(266+108*t,197,4,gold)
+dot(374-108*t,224,4,blue)
+mark(146,47,"μᵅ",aqua)
+mark(494,47,"μᵝ",blue)
+mark(320,149,"=",ink)
+meter("冰的量",na,2,"mol",aqua)
+meter("水的量",nb,2,"mol",blue)

@@ -1,0 +1,34 @@
+两个分配系数怎么比？
+增大相对挥发度
+液相中金色A固定占百分之一，两框分别以本相总量为分母。拖动滑块，α从5升到10，气相金色份额增大，蓝色份额减小。将A的分配系数除以水的分配系数，就得到α。
+===画面===
+dash(320,45,320,255,faint,1)
+const a=5+5*t;
+const x=0.01;
+const y=a*x/(1+(a-1)*x);
+frame(92,65,170,185,blue,2,1,14)
+frame(378,65,170,185,muted,2,1,14)
+line(93,235,261,235,blue,2)
+arc(463,165,116,pi+asin(100/116),2*pi-asin(100/116),muted,2)
+mark(177,29,"x_A",ink)
+mark(463,29,"y_A",ink)
+arrow(280,153,360,153,aqua,3)
+for(let i=0;i<100;i++){
+const col=i%10;
+const row=floor(i/10);
+const lx=109+15*col;
+const gx=395+15*col;
+const cy=83+15*row;
+dot(lx,cy,5,blue)
+dot(gx,cy,5,blue)
+const lf=clip(100*x-i);
+const gf=clip(100*y-i);
+if(lf>0){
+dot(lx,cy,5*sqrt(lf),gold)
+}
+if(gf>0){
+dot(gx,cy,5*sqrt(gf),gold)
+}
+}
+meter("A分配",y/x,2,"无单位",gold)
+meter("水分配",(1-y)/(1-x),3,"无单位",blue)

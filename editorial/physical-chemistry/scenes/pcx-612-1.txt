@@ -1,0 +1,27 @@
+C多出来的量从哪儿来？
+增加产物偏差
+用第一杯做示意，三个槽都只放大平衡刻线附近。金色 x 从零增到 0.002 摩尔每升时，右槽 C 高出一截，左边 A、B 各低下同样长的一截。每多生成一份 C，就各用掉一份 A 和 B，所以 c 加 x，a、b 各减 x。
+===画面===
+const x=0.002*t
+const h=52*x/0.002
+const y=156
+for(let i=0;i<3;i++){
+const left=66+180*i
+const top=i==2?y-h:y+h
+box(left+2,top,144,244-top,i==2?aqua:blue,0.2,3)
+line(left+2,top,left+146,top,i==2?aqua:blue,3)
+line(left,91,left,247,ink,2)
+line(left,247,left+148,247,ink,2)
+line(left+148,247,left+148,91,ink,2)
+mark(left+74,61,i==0?"a":i==1?"b":"c",ink)
+}
+dash(45,y,600,y,muted,1.5)
+mark(32,y,"e",muted)
+if(h>1){
+arrow(140,y,140,y+h,gold,3)
+arrow(320,y,320,y+h,gold,3)
+arrow(500,y,500,y-h,gold,3)
+}
+mark(551,84,"x",gold)
+meter("产物偏差",x,4,"mol/L",gold)
+meter("反应物浓度",0.25-x,4,"mol/L",blue)

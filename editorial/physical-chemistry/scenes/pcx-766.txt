@@ -1,0 +1,76 @@
+同样多的珠子接成长串，混合熵差多少？
+每链10段
+每链100段
+看胶数链|玻璃下的蓝格透过胶滴依然可见，下方金点标出链头，把总段数除以每链段数就得链数。|N_p=\frac{N_{\rm seg}}{m}
+数起点|加溶剂时胶滴铺开，右侧金点向右走，横坐标$R$取自然对数就是每条链以$k_B$计的熵收益。|R=1/\phi_p,\ \Delta S_p/k_B=N_p\ln R
+摊到每段|把每条链的收益除以它的段数，稀释后同一倍数下，十段链曲线的高度是百段链的十倍。|\frac{\Delta S_p}{k_B N_{\rm seg}}=\frac{\ln R}{m}
+假设等大格点中一千个链段随溶剂均匀混合，左下示意其中一百段，体积分数降到百分之十时每条链约获得二点三倍玻尔兹曼常数的混合熵。
+玻璃上的胶滴
+每段混合熵
+逐渐加入溶剂
+===画面===
+const u=ease(t,0,0.9), ratio=1+9*u, segments=k===0?10:100;
+const entropy=log(ratio)/segments, spread=sqrt(ratio/10), active=k===0?blue:violet;
+box(20,18,274,264,faint,0.1,16);
+box(348,18,272,264,faint,0.1,16);
+box(31,32,252,103,blue,0.13,12);
+for(let i=0;i<11;i++){
+const gx=47+22*i;
+line(gx,38,gx,129,blue,1,0.54);
+}
+for(let i=0;i<5;i++){
+const gy=42+20*i;
+line(38,gy,276,gy,blue,1,0.54);
+}
+frame(31,32,252,103,muted,1.4,0.75,12);
+oval(157,83,103*spread,41*spread,aqua,0.19);
+oval(157,83,103*spread,41*spread,ink,0.06);
+for(let i=0;i<48;i++){
+const a=2*pi*i/48, b=2*pi*(i+1)/48;
+line(157+103*spread*cos(a),83+41*spread*sin(a),157+103*spread*cos(b),83+41*spread*sin(b),aqua,1.5,0.86);
+}
+oval(157,83,103/sqrt(10),41/sqrt(10),ink,0.07);
+line(52,146,262,146,muted,1,0.25);
+box(60,155,194,118,blue,0.09,10);
+frame(60,155,194,118,muted,1,0.42,10);
+for(let i=0;i<100;i++){
+const row=floor(i/10), col=i-10*row, flip=row-2*floor(row/2), x=85+16*(flip===0?col:9-col), y=169+10*row;
+const nextX=col===9?x:x+(flip===0?16:-16), nextY=col===9?y+10:y;
+if(i<99&&(k===1||col<9)){
+line(x,y,nextX,nextY,active,2,0.86);
+}
+}
+for(let i=0;i<100;i++){
+const row=floor(i/10), col=i-10*row, flip=row-2*floor(row/2), x=85+16*(flip===0?col:9-col), y=169+10*row;
+const head=col===0&&(k===0||row===0);
+dot(x,y,head?3.6:2.45,head?gold:active);
+}
+const gx0=385, gy0=239, gw=199, gh=174, scale=gh/0.25;
+for(let i=1;i<6;i++){
+const gx=gx0+gw*i/5, gy=gy0-gh*i/5;
+line(gx,gy0,gx,gy0-gh,faint,1,0.42);
+line(gx0,gy,gx0+gw,gy,faint,1,0.42);
+}
+arrow(gx0,gy0,595,gy0,muted,1.5);
+arrow(gx0,gy0,gx0,55,muted,1.5);
+mark(380,39,"ΔS_p/(k_B N_seg)",ink);
+mark(601,258,"R",ink);
+for(let i=0;i<60;i++){
+const a=i/60, b=(i+1)/60, xa=gx0+gw*a, xb=gx0+gw*b, sa=log(1+9*a), sb=log(1+9*b);
+line(xa,gy0-scale*sa/10,xb,gy0-scale*sb/10,blue,1.5,k===0?0.72:0.29);
+line(xa,gy0-scale*sa/100,xb,gy0-scale*sb/100,violet,1.5,k===1?0.72:0.35);
+if(a<u){
+const end=min(b,u);
+line(xa,gy0-scale*sa/segments,gx0+gw*end,gy0-scale*log(1+9*end)/segments,active,3);
+}
+}
+const px=gx0+gw*u, py=gy0-scale*entropy, otherY=gy0-scale*log(ratio)/(k===0?100:10);
+if(u>0){
+dash(px,gy0,px,min(py,otherY),muted,1,0.72);
+dash(gx0,py,px,py,gold,1,0.56);
+ring(px,otherY,3.6,k===0?violet:blue,1.5,0.85);
+}
+ring(gx0,gy0,4.2,ink,1,0.72);
+dot(px,py,4.6,gold);
+meter("体积分数",100/ratio,1,"%",aqua);
+meter("每段熵增",entropy,4,"kB",active);

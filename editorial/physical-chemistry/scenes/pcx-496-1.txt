@@ -1,0 +1,29 @@
+药变浓了，来去还一样快吗？
+提高水膜浓度
+浓度从1升到3毫摩尔每升，青色已占区从一半增至四分之三，青灰宽度之比θ除以1−θ也从1升到3。青点下落、紫点上升，配对示意每个浓度下吸附与脱附速率相等。
+===画面===
+const c = 1 + 2*t
+const theta = c/(1+c)
+const edge = 90 + 460*theta
+const phase = 3*t - floor(3*t)
+box(90,105,460,85,blue,0.12,6)
+line(90,105,550,105,blue,2)
+box(90,190,460,55,muted,0.13,5)
+box(90,179,460,12,muted,0.38,2)
+box(90,179,460*theta,12,aqua,0.8,2)
+line(90,191,550,191,ink,2)
+for(let i=0;i<23;i++){
+const x = 100 + 20*i
+line(x,215,x+11,205,muted,1,0.5)
+}
+arrow(184,120,184,168,aqua,2)
+arrow(263,168,263,120,violet,2)
+dot(184,122+43*phase,5,aqua)
+dot(263,165-43*phase,5,violet)
+dash(edge,173,edge,254,muted,1)
+line(90,254,edge,254,aqua,2)
+line(edge,254,550,254,muted,2)
+mark((90+edge)/2,271,"θ",aqua)
+mark((edge+550)/2,271,"1−θ",muted)
+meter("占空比",c,2,"",aqua)
+meter("覆盖率",100*theta,1,"%",blue)

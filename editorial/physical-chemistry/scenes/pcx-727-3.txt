@@ -1,0 +1,40 @@
+两份体积加完，怎么读半径？
+延长储存时间
+蓝层始终装着起点的ā₀³，金层装着后来添的Kt。拖到第19天，8000加19000立方微米正好填满方盒。三条边一样长，所以对27000开立方，就读出盒边长，也就是平均半径30微米。
+===画面===
+const days=38*t
+const gain=1000*days
+const volume=8000+gain
+const a=pow(volume,1/3)
+const S=4.5*a
+const H=S*8000/volume
+const x=217
+const y=221
+const dx=0.68*S
+const dy=0.34*S
+for(let i=0;i<86;i++){
+const p=S*i/85
+const c=p<=H ? blue : gold
+line(x,y-p,x+S,y-p,c,2.4,0.64)
+line(x+S,y-p,x+S+dx,y-dy-p,c,2.4,0.40)
+line(x+dx*i/85,y-S-dy*i/85,x+S+dx*i/85,y-S-dy*i/85,gain>0 ? gold : blue,2.4,0.46)
+}
+line(x,y,x+S,y,ink,2)
+line(x,y,x,y-S,ink,2)
+line(x,y-S,x+S,y-S,ink,2)
+line(x+S,y-S,x+S,y,ink,2)
+line(x+S,y,x+S+dx,y-dy,ink,2)
+line(x+S+dx,y-dy,x+S+dx,y-S-dy,ink,2)
+line(x+S+dx,y-S-dy,x+S,y-S,ink,2)
+line(x,y-S,x+dx,y-S-dy,ink,2)
+line(x+dx,y-S-dy,x+S+dx,y-S-dy,ink,2)
+dash(x,y-H,x+S,y-H,ink,1,0.6)
+dash(x+S,y-H,x+S+dx,y-H-dy,ink,1,0.6)
+line(156,y-H/2,209,y-H/2,blue,2)
+line(x+S+dx+7,y-dy-(H+S)/2,521,y-dy-(H+S)/2,gold,2)
+dash(x,242,x+S,242,muted,1)
+mark(130,y-H/2,"ā₀³",blue)
+mark(548,y-dy-(H+S)/2,"Kt",gold)
+mark(x+S/2,264,"ā",ink)
+meter("新增体积",gain,0,"立方微米",gold)
+meter("平均半径",a,1,"微米",blue)

@@ -1,0 +1,37 @@
+水补回来了，液体怎么还轻了？
+延长放电时间
+青箭头指向沉积硫酸铅的极板，蓝箭头指向留在液里的水。耗掉的硫酸和补回的水摩尔数相同。放电两小时约耗掉7.32克硫酸，只补回1.34克水，秤针随液体变轻向左转。
+===画面===
+const hours=1+t
+const n=3600*hours/96485
+const acid=98.08*n
+const water=18.02*n
+const mass=100-acid+water
+const angle=1.5*pi-(100-mass)*0.22
+const deposit=5+7*t
+const flow=12*t
+frame(51,58,305,150,muted,3,1,11)
+box(54,94,299,111,aqua,0.13,8)
+line(55,94,351,94,aqua,2,0.55)
+box(91,65,26,130,muted,1,4)
+box(290,65,26,130,muted,1,4)
+box(117,101,deposit,91,violet,0.8,3)
+box(290-deposit,101,deposit,91,violet,0.8,3)
+arrow(192+flow,121,134+flow,121,aqua,3)
+arrow(213-flow,121,274-flow,121,aqua,3)
+arrow(273-flow,174,225-flow,174,blue,3)
+mark(202,75,"酸",ink)
+mark(185,174,"H₂O",blue)
+box(41,211,325,11,muted,0.9,4)
+line(203,222,203,239,muted,4)
+line(203,239,391,239,muted,4)
+frame(390,93,197,153,muted,2,0.85,14)
+arc(490,201,69,pi,2*pi,muted,2)
+for(let i=0;i<7;i++){
+const tick=pi+i*pi/6
+line(490+61*cos(tick),201+61*sin(tick),490+69*cos(tick),201+69*sin(tick),muted,2)
+}
+arrow(490,201,490+58*cos(angle),201+58*sin(angle),gold,4)
+dot(490,201,6,ink)
+meter("耗酸质量",acid,2,"g",aqua)
+meter("液体质量",mass,2,"g",gold)

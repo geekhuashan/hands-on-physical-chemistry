@@ -1,0 +1,31 @@
+穿过碳能找到同样的小格吗？
+移动配对小格
+蓝色云团以碳为反演中心。拖动滑块，金框和紫框沿横轴向两侧移开，到碳的距离始终相同。两格的蓝色随距离一起变淡，两个负密度读数始终相等，对应ρ（−r）＝ρ（r）。
+===画面===
+const a=0.116;
+const r=lerp(0.030,a,t);
+const d=200*r/a;
+const f=exp(-pow(r/a,2));
+for(let i=0;i<20;i++){
+const s=(20-i)/20;
+oval(320,150,220*s,92*s,blue,0.035);
+}
+line(75,150,565,150,muted,1);
+line(320,45,320,225,muted,1);
+frame(320+d-12,138,24,24,gold,3);
+frame(320-d-12,138,24,24,violet,3);
+box(320+d-9,141,18,18,blue,f);
+box(320-d-9,141,18,18,blue,f);
+arrow(320,150,320+d-18,150,gold,3);
+arrow(320,150,320-d+18,150,violet,3);
+dot(320,150,6,ink);
+dash(320-d,170,320-d,225,muted,1);
+dash(320+d,170,320+d,225,muted,1);
+line(320-d,225,320+d,225,muted,1);
+mark(320,115,"C",ink);
+mark(320+d,115,"r",gold);
+mark(320-d,115,"−r",violet);
+mark(585,150,"x",muted);
+mark(340,47,"y",muted);
+meter("右侧密度",-f,3,"ρ₀",gold);
+meter("左侧密度",-f,3,"ρ₀",violet);

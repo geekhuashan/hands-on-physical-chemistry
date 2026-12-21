@@ -1,0 +1,33 @@
+两点挨近，斜率会变吗？
+缩小取温间隔
+蓝线表示一摩尔原子的定容内能。金点间的温差从10缩到0.2开尔文，红色竖步表示的增能从249.4缩到约4.99焦耳。两步同比缩小，相除始终得到每开尔文24.94焦耳的定容热容。
+===画面===
+const C=24.94;
+const dT=10-9.8*t;
+const dU=C*dT;
+const x0=115;
+const y0=241;
+const x1=x0+39*dT;
+const y1=y0-0.7*dU;
+const slope=0.7*C/39;
+const radius=min(6,(y0-y1)/3);
+line(75,260,580,260,muted,2);
+arrow(75,260,590,260,muted,2);
+arrow(75,260,75,35,muted,2);
+mark(604,260,"T",muted);
+mark(75,26,"U",muted);
+dash(115,241,115,260,faint,1);
+dash(505,66.42,505,260,faint,1);
+dash(75,241,115,241,faint,1);
+dash(75,66.42,505,66.42,faint,1);
+line(95,y0+20*slope,556,y0-441*slope,faint,7);
+line(95,y0+20*slope,556,y0-441*slope,blue,3);
+line(x0,y0,x1,y0,gold,4);
+line(x1,y0,x1,y1,red,4);
+dash(x1,y1,75,y1,muted,1);
+dot(x0,y0,radius,gold);
+dot(x1,y1,radius,gold);
+mark(115,280,"300",muted);
+mark(505,280,"310",muted);
+meter("温差",dT,2,"K",gold)
+meter("增能",dU,2,"J",red)

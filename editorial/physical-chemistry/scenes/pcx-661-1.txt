@@ -1,0 +1,36 @@
+多铺的膜，谁来付功？
+增加外移距离
+蓝弧是一层界面，金弧是外移后的位置，位移已放大。内外压力方向相反，净推力向外。若压差恒为6帕，扫过的体积增至五倍，净推力做的功也增至五倍，用来铺开新界面。
+===画面===
+const h=0.00001+0.00004*t;
+const A=0.000001;
+const dp=6;
+const dv=A*h;
+const work=dp*dv;
+const shift=10+35*t;
+const cx=320;
+const cy=325;
+const radius=190;
+const outer=radius+shift;
+arc(cx,cy,radius,-2.15,-0.99,blue,4);
+arc(cx,cy,outer,-2.15,-0.99,gold,4);
+for(let i=0;i<25;i++){
+const angle=-2.15+1.16*i/24;
+line(cx+radius*cos(angle),cy+radius*sin(angle),cx+outer*cos(angle),cy+outer*sin(angle),aqua,3,0.25);
+}
+line(cx+radius*cos(-2.15),cy+radius*sin(-2.15),cx+outer*cos(-2.15),cy+outer*sin(-2.15),muted,2);
+line(cx+radius*cos(-0.99),cy+radius*sin(-0.99),cx+outer*cos(-0.99),cy+outer*sin(-0.99),muted,2);
+arrow(260,206,247,164,blue,3);
+arrow(320,202,320,158,blue,3);
+arrow(380,206,393,164,blue,3);
+arrow(278,50,286,80,red,3);
+arrow(362,50,354,80,red,3);
+line(465,135,465,135-shift,ink,2);
+line(459,135,471,135,ink,2);
+line(459,135-shift,471,135-shift,ink,2);
+mark(500,115,"dh",ink);
+mark(320,235,"Δp",blue);
+mark(420,79,"dA",gold);
+mark(173,119,"dV",aqua);
+meter("扫过体积",dv*1000000000,3,"mm³",aqua);
+meter("所做功",work*1000000000,2,"nJ",gold);

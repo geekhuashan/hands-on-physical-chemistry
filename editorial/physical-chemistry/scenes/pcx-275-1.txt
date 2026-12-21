@@ -1,0 +1,32 @@
+份额乘上γ，图里哪儿变了？
+调高活度系数
+示意中，上方二十格有五格蓝色，所以份额xᵢ一直是0.25。把这五格的宽度投到下方，青色块的高度按γᵢ伸缩。γᵢ从0.8升到1.6，高度翻倍，面积所代表的活度aᵢ也从0.20升到0.40。
+===画面===
+const fraction = 5 / 20
+const gamma = lerp(0.8, 1.6, t)
+const activity = gamma * fraction
+const cell = 26
+const left = 175
+const width = 5 * cell
+const base = 260
+const unitHeight = 52
+const height = unitHeight * gamma
+for(let i=0;i<20;i++){
+const row = floor(i / 5)
+const column = i - 5 * row
+box(left+column*cell,33+row*cell,23,23,row==0?blue:faint,row==0?0.84:1,3)
+}
+mark(140,45,"xᵢ",blue)
+dash(left,59,left,base,muted,1,0.5)
+dash(left+width,59,left+width,base,muted,1,0.5)
+box(left,base-height,width,height,aqua,0.28)
+frame(left,base-height,width,height,aqua,2)
+line(left-12,base,left+width+17,base,ink,1)
+dash(left+width+8,base-unitHeight,475,base-unitHeight,muted,1)
+mark(492,base-unitHeight,"1",muted)
+arrow(377,base,377,base-height,gold,2)
+dash(left+width+8,base-height,365,base-height,gold,1,0.85)
+mark(410,base-height/2,"γᵢ",ink)
+mark(240,base-height/2,"aᵢ",ink)
+meter("活度系数",gamma,2,"无量纲",gold)
+meter("活度",activity,2,"无量纲",aqua)

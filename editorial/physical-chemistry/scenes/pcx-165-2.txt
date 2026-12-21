@@ -1,0 +1,36 @@
+压强乘同一个数，增量也相同？
+拉大压力比
+从p°出发，金带的右边是下一段的起点。两段都把压强乘同一个数。若各翻一倍，青带宽是金带的两倍，对应处的RT/p却只有一半，所以两段面积相等。RT ln记录的就是这种随压力比累加的量。
+===画面===
+const rt=8.314*300
+const ratio=lerp(1.5,3,t)
+const start=0.10
+const middle=start*ratio
+const end=middle*ratio
+const base=246
+const x0=107
+const x1=x0+542*(middle-start)
+const x2=x0+542*(end-start)
+arrow(81,base,608,base,muted,2)
+arrow(81,base,81,28,muted,2)
+for(let i=0;i<80;i++){
+const a=start+(end-start)*i/80
+const b=start+(end-start)*(i+1)/80
+const x=x0+542*(a-start)
+const next=x0+542*(b-start)
+const y=base-0.0078*rt/a
+const newY=base-0.0078*rt/b
+const width=max(0,min(next,x1)-x)
+const from=max(x,x1)
+box(x,y,width,base-y,gold,0.43)
+box(from,y,max(0,next-from),base-y,aqua,0.39)
+line(x,y,next,newY,blue,3)
+}
+dash(x0,base-0.0078*rt/start,x0,base,muted,1)
+dash(x1,base-0.0078*rt/middle,x1,base,muted,1)
+dash(x2,base-0.0078*rt/end,x2,base,muted,1)
+mark(50,42,"Vₘ",ink)
+mark(x0,273,"p°",ink)
+mark(607,266,"p",ink)
+meter("每段压力比",ratio,2,"1",blue)
+meter("每段增量",rt*log(ratio),0,"J/mol",blue)

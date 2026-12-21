@@ -1,0 +1,74 @@
+把小瓶里的量子点缩小，光会变多蓝？
+半径 3.0 nm
+半径 2.0 nm
+瓶中发光|拖动滑条缩小瓶中量子点的放大剖面，看球心到球壁之间的半波跟着挤紧。|k_1=\frac{\pi}{a}
+半波挤紧|沿球内的亮线从球心看到球壁，半波缩短使波数增大，电子和空穴的限域能量随波数平方增加。|\frac{\Delta E}{\mathrm{eV}}\approx\frac{2.82}{(a/\mathrm{nm})^2}
+短波移动|把限域能量加到带隙上，再用光速乘普朗克常数除以总能量，看右侧亮点滑向短波。|\lambda\approx\frac{hc}{E_{g,\mathrm{bulk}}+\Delta E}
+假设球壁无限高并略去电子和空穴的吸引，球体尺寸为放大示意，半径到二纳米时发光峰约为四百九十五纳米。
+发光小瓶
+峰值波长
+缩小量子点
+===画面===
+const u=ease(t,0,0.94), target=k===0?3:2, a=lerp(3.5,target,u), wavelength=1240/(1.8+2.82/(a*a)), mix=clip((587-wavelength)/92);
+const cx=204, cy=150, radius=21*a, startX=606, startY=242-(1240/(1.8+2.82/(3.5*3.5))-480)*1.18, px=398+(a-2)*208/1.5, py=242-(wavelength-480)*1.18;
+box(39,87,79,147,blue,0.09,17);
+box(42,137,73,94,blue,0.22,13);
+oval(78.5,137,36.5,7,blue,0.32);
+box(49,36,59,27,muted,0.36,5);
+frame(49,36,59,27,muted,2,1,5);
+for(let i=0;i<7;i++){
+line(55+8*i,43,55+8*i,55,ink,1,0.27);
+}
+line(56,63,56,84,muted,2);
+line(101,63,101,84,muted,2);
+line(56,84,46,91,muted,2);
+line(101,84,111,91,muted,2);
+frame(39,87,79,147,muted,2,1,17);
+line(47,108,47,128,ink,2,0.42);
+line(47,153,47,207,ink,2,0.24);
+for(let i=0;i<6;i++){
+const sx=57+(i-2*floor(i/2))*28+5*sin(i*2), sy=153+i*12;
+dot(sx,sy,7,gold,0.18*(1-mix));
+dot(sx,sy,7,aqua,0.18*mix);
+dot(sx,sy,2.7,gold,1-mix);
+dot(sx,sy,2.7,aqua,mix);
+}
+ring(79,176,13,ink,1,0.55);
+dash(91,171,cx-radius,cy-7,muted,1,0.65);
+dash(91,181,cx-radius,cy+7,muted,1,0.65);
+ring(cx,cy,73.5,muted,1,0.42);
+dot(cx,cy,radius,blue,0.19);
+ring(cx,cy,radius,blue,2);
+dash(cx-radius+5,cy,cx,cy,muted,1,0.65);
+line(cx,cy,cx+radius,cy,muted,1.4,0.85);
+for(let i=0;i<32;i++){
+const f=i/32, g=(i+1)/32;
+line(cx+radius*f,cy-0.47*radius*sin(pi*f),cx+radius*g,cy-0.47*radius*sin(pi*g),aqua,2.7);
+}
+dot(cx,cy,3,ink);
+dot(cx+radius,cy,3,gold);
+line(cx,cy+10,cx,cy+18,muted,1);
+line(cx+radius,cy+10,cx+radius,cy+18,muted,1);
+arrow(cx,cy+14,cx+radius-2,cy+14,gold,1.4);
+mark(cx+radius/2,cy+32,"a",gold);
+for(let i=0;i<4;i++){
+line(375,66+44*i,606,66+44*i,faint,1,0.5);
+}
+arrow(375,242,375,48,muted,1.6);
+arrow(375,242,615,242,muted,1.6);
+mark(359,49,"λ",muted);
+mark(611,261,"a",muted);
+dash(startX,startY,startX,242,muted,1,0.45);
+for(let i=0;i<48;i++){
+const f=i/48, g=(i+1)/48, af=lerp(2,3.5,f), ag=lerp(2,3.5,g), yf=242-(1240/(1.8+2.82/(af*af))-480)*1.18, yg=242-(1240/(1.8+2.82/(ag*ag))-480)*1.18;
+line(398+208*f,yf,398+208*g,yg,blue,2,0.62);
+const q=lerp(a,3.5,f), r=lerp(a,3.5,g), yq=242-(1240/(1.8+2.82/(q*q))-480)*1.18, yr=242-(1240/(1.8+2.82/(r*r))-480)*1.18;
+line(lerp(px,startX,f),yq,lerp(px,startX,g),yr,aqua,2.6,u>0?0.82:0);
+}
+ring(startX,startY,5,muted,1.5);
+dash(375,py,px,py,gold,1,0.52);
+dash(px,py,px,242,gold,1,0.52);
+dot(px,py,10,gold,0.17);
+dot(px,py,5,gold);
+meter("半径",a,2,"nm",blue);
+meter("峰波长",wavelength,0,"nm",blue);

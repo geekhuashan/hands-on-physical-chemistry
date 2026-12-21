@@ -1,0 +1,68 @@
+同样加一小格，哪杯越荡越大？
+供料参数1.9
+供料参数2.1
+双杯起步|左杯加一小格，右杯从自己的定点起步，灰色虚线标出两杯受扰前的液面。|\dot x+\dot y=a-x
+双向反馈|蓝箭头把左杯存量转向右杯，青箭头送回左杯，左杯越高越能加快回程。|r_{\to}=bx,\quad r_{\gets}=x^2y
+绕点看幅|沿金点留下的轨迹看下一圈离定点更近还是更远，包络倍率由迹的一半算出。|A/A_0=e^{(b-2)\tau/2}
+假设供料固定且左杯只加零点一格，液面和轨迹按无量纲线性模型示意，走十个模型时间单位后低供料的包络约为起步的零点六一倍。
+双量杯液面
+液面相图
+推进模型时间
+===画面===
+const b=k===0?1.9:2.1, a=1, alpha=(b-2)/2, omega=sqrt(1-alpha*alpha), u=ease(t,0,0.9), tau=10*u, d=0.1;
+const amp=exp(alpha*tau), dx=d*amp*(cos(omega*tau)+(b-1-alpha)/omega*sin(omega*tau)), dy=-d*amp*b/omega*sin(omega*tau);
+const x=a+dx, y=b+dy, out=254-80*x, back=254-80*y, baseX=254-80*a, baseY=254-80*b;
+const outward=b*x, inward=x*x*y, cx=477, cy=151, sx=390, sy=315, px=cx+sx*dx, py=cy-sy*dy;
+box(0,0,640,300,faint);
+line(321,29,321,271,faint,1,0.55);
+box(29,253,252,15,faint,0.85,7);
+box(40,47,86,204,blue,0.07,8);
+box(184,47,86,204,aqua,0.07,8);
+box(42,out,82,251-out,blue,0.53+0.33*(x-1),3);
+box(186,back,82,251-back,aqua,0.42+0.18*(y-b),3);
+oval(83,out,41,4,blue,0.85);
+oval(227,back,41,4,aqua,0.85);
+frame(39,45,88,209,muted,2,8,7);
+frame(183,45,88,209,muted,2,8,7);
+oval(83,45,44,5,faint,1);
+oval(227,45,44,5,faint,1);
+line(45,50,45,244,ink,1,0.28);
+line(189,50,189,244,ink,1,0.28);
+for(let j=0;j<10;j++){
+const h=254-(j+1)*20, len=j%2===0?6:11;
+line(47,h,47+len,h,ink,1,0.46);
+line(191,h,191+len,h,ink,1,0.46);
+}
+dash(61,baseX,118,baseX,ink,1,0.56);
+dash(205,baseY,262,baseY,ink,1,0.56);
+line(62,out,117,out,gold,2,0.9);
+line(206,back,261,back,gold,2,0.9);
+arrow(83,21,83,39,blue,3,0.85);
+arrow(83,254,83,278,blue,1.6+x,0.85);
+arrow(131,135,179,135,blue,1.3+outward,0.85);
+arrow(179,162,131,162,aqua,1.3+inward,0.85);
+dot(136+37*(tau*outward*0+u*4-floor(u*4)),135,2.2,ink,0.9);
+dot(174-37*(u*4-floor(u*4)),162,2.2,ink,0.9);
+for(let j=0;j<7;j++){
+const gx=cx+(j-3)*32, gy=cy+(j-3)*34;
+line(gx,37,gx,264,faint,1,0.55);
+line(369,gy,587,gy,faint,1,0.55);
+}
+arrow(363,cy,591,cy,muted,1.5,0.85);
+arrow(cx,266,cx,31,muted,1.5,0.85);
+mark(607,cy,"x",ink);
+mark(cx,21,"y",ink);
+dash(px,py,px,cy,gold,1,0.55);
+dash(px,py,cx,py,gold,1,0.55);
+for(let j=0;j<80;j++){
+const s=tau*j/80, q=tau*(j+1)/80, f=omega*s, g=omega*q, es=d*exp(alpha*s), eq=d*exp(alpha*q);
+const xa=cx+sx*es*(cos(f)+(b-1-alpha)/omega*sin(f)), xb=cx+sx*eq*(cos(g)+(b-1-alpha)/omega*sin(g));
+const ya=cy+sy*es*b/omega*sin(f), yb=cy+sy*eq*b/omega*sin(g);
+line(xa,ya,xb,yb,k===0?aqua:violet,2,0.35+0.64*j/79);
+}
+dot(cx,cy,3,ink,0.85);
+ring(cx+sx*d,cy,5,ink,1.3,0.85);
+ring(px,py,8,gold,1,0.55);
+dot(px,py,4,gold);
+meter("左杯液位",x,3,"",blue);
+meter("包络倍率",amp,2,"倍",gold);

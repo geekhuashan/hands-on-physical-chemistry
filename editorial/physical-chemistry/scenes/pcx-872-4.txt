@@ -1,0 +1,27 @@
+一个角怎么给出两个系数？
+转小夹角
+金色半径长为一，轴下方的金弧量出它与水平轴的夹角θ。蓝色投影向右给出cosθ，紫色投影向下给出−sinθ。角度变小时蓝边变长、紫边变短，两个系数的平方和始终为一。
+===画面===
+const d = 4*t
+const theta = atan2(2,d)/2
+const a = cos(theta)
+const b = sin(theta)
+const px = 300+100*a
+const py = 135+100*b
+ring(300,135,100,faint,2)
+dash(188,135,448,135,muted,1.5)
+dash(300,28,300,246,muted,1.5)
+line(300,135,px,135,blue,4)
+line(px,135,px,py,violet,4)
+dash(300,py,px,py,faint,1)
+line(300,135,px,py,gold,3)
+arc(300,135,42,0,theta,gold,2)
+line(px-10,135,px-10,145,muted,1)
+line(px-10,145,px,145,muted,1)
+dot(300,135,4,ink)
+dot(px,py,5,gold)
+mark(337,109,"θ",gold)
+mark(474,135,"cₐ",blue)
+mark(300,266,"cᵦ",violet)
+meter("左系数",a,3,"无量纲",blue)
+meter("右系数",-b,3,"无量纲",violet)

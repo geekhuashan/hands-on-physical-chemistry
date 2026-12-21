@@ -1,0 +1,30 @@
+除以负数，电压为什么降？
+增大反应商
+灰虚线斜坡表示标准参照，蓝坡落差是反应自由能降幅。反应商从一增到十，红色的Δ表示组成修正 RT ln Q，它抬高终点。每摩尔反应转移的电荷量固定，降幅越小，电动势越低。
+===画面===
+const q = exp(t*log(10))
+const charge = 2*96485
+const standard = -charge*1.100
+const correction = 8.314*298.15*log(q)
+const energy = standard+correction
+const voltage = -energy/charge
+const standardY = 243
+const endY = 60+183*energy/standard
+dash(105,60,449,60,muted,1.5)
+dash(105,60,449,standardY,muted,3)
+line(105,60,449,endY,blue,4)
+line(449,endY,514,endY,blue,2)
+dash(449,standardY,514,standardY,muted,1.5)
+dot(105,60,6,ink)
+ring(449,standardY,6,muted,2)
+dot(449,endY,4,gold)
+arrow(113,73,113,endY-6,blue,2)
+line(113,endY,192,endY,blue,1)
+mark(68,(60+endY)/2,"ΔᵣG",ink)
+if(standardY-endY>2){
+arrow(514,standardY,514,endY,red,2)
+}
+dot(514,standardY,3,red)
+mark(554,228,"Δ",red)
+meter("自由能斜率",energy/1000,1,"kJ/mol",blue)
+meter("电动势",voltage,3,"V",blue)

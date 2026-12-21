@@ -1,0 +1,28 @@
+斜线下的三角形怎么算温降？
+增大配比驱动
+横轴走的是u，红线的高度读作dTₘ/du。每根细柱的宽乘上它中点的斜率，就是这一小步的温变。推到每摩尔500焦耳，高的绝对值是0.005，底乘高再除以二得到1.25开尔文，轴下的面积记负。
+===画面===
+const u=500*t
+const x=98+445*t
+const y=83+151*t
+const width=445*t/30
+dash(98,234,543,234,faint,2)
+dash(543,83,543,234,muted,1,0.55)
+line(98,83,543,234,muted,2,0.55)
+for(let i=0;i<30;i++){
+const h=151*t*(i+0.5)/30
+if(width>0){
+box(98+i*width,83,width,h,red,i==20?0.49:0.17)
+line(98+i*width,83,98+i*width,83+h,red,1,0.46)
+}
+}
+arrow(98,83,588,83,muted,2)
+arrow(98,250,98,41,muted,2)
+dash(x,83,x,y,gold,2)
+line(98,83,x,y,red,3)
+dot(x,y,6,gold)
+mark(47,50,"Tₘ′",ink)
+mark(591,55,"u",ink)
+mark(76,106,"0",muted)
+meter("差值增量",u,0,"J/mol",gold)
+meter("累计温变",-u*u/200000,2,"K",red)

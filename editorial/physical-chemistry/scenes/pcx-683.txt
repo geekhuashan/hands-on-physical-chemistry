@@ -1,0 +1,68 @@
+同量的水换块表面会伏低多少？
+雨衣片120°
+对照片60°
+珠脚外移|两片上的水量一样，拖动时看珠脚向外扫过窄带，珠顶随之降低。|dA_{SL}\simeq l\,dx
+读出斜率|从水里看金色切线与片面夹角，右图金点在零线下方时外移会降低自由能。|\frac{dG}{l\,dx}=\gamma_{SL}-\gamma_{SV}+\gamma_{LV}\cos\theta
+停在零线|金点到达零线时珠脚停下，将固气与固液张力之差除以水面张力便求得平衡角。|\cos\theta=\frac{\gamma_{SV}-\gamma_{SL}}{\gamma_{LV}}
+示意假设温压和水量固定，忽略小水珠的重力变形，雨衣片用负三十六除以七十二得到负二分之一，对应一百二十度。
+片上的水珠
+自由能斜率
+向外推珠脚
+===画面===
+const eq=k===0?120:60, delta=k===0?-36:36, u=ease(t,0,0.92), deg=lerp(150,eq,u), th=deg*pi/180, c=cos(th), s=sin(th);
+const rad=76*pow(2/((1-c)*(1-c)*(2+c)),1/3), foot=rad*s, cx=150, base=207, cy=base+rad*c, top=cy-rad;
+const init=150*pi/180, ci=cos(init), ri=76*pow(2/((1-ci)*(1-ci)*(2+ci)),1/3), ai=ri*sin(init);
+const gx=407, zx=377, zy=144, sx=1.67, sy=1.04, px=gx+(foot-ai)*sx, slope=72*c-delta, py=zy-slope*sy, rx=cx+foot;
+const sheet=k===0?blue:violet;
+box(22,207,263,35,sheet,0.24,7);
+frame(22,207,263,35,sheet,1,0.55,7);
+for(let i=0;i<16;i++){
+const hx=32+i*15;
+line(hx,235,hx+8,223,sheet,1,0.46);
+}
+line(23,base,284,base,ink,2,0.77);
+for(let i=0;i<48;i++){
+const yy=lerp(top,base,(i+0.5)/48), half=sqrt(max(0,rad*rad-(yy-cy)*(yy-cy)));
+line(cx-half,yy,cx+half,yy,blue,3,0.62);
+}
+arc(cx,base+ri*ci,ri,-pi/2-init,-pi/2+init,muted,1.4,0.67);
+arc(cx,cy,rad,-pi/2-th,-pi/2+th,aqua,2.6,1);
+line(cx-foot,base,cx+foot,base,aqua,2,0.8);
+line(cx+ai,base,rx,base,gold,3.8,0.9);
+dash(cx,top+6,cx,base-4,aqua,1,0.38);
+dash(cx+ai,base+5,cx+ai,263,muted,1,0.76);
+dash(rx,base+5,rx,263,gold,1,0.76);
+if(foot-ai>7){
+arrow(cx+ai,258,rx,258,gold,2,0.85);
+}
+line(rx,base,rx-46,base,gold,1.5,0.85);
+arrow(rx,base,rx-43*c,base-43*s,gold,2,1);
+arc(rx,base,24,pi,pi+th,gold,1.6,0.94);
+dot(cx-foot,base,3.2,aqua,1);
+dot(rx,base,4,gold,1);
+for(let i=0;i<5;i++){
+const gy=zy+(i-2)*41;
+line(zx,gy,602,gy,faint,1,0.56);
+}
+arrow(zx,246,zx,28,muted,1.5,0.92);
+arrow(zx,zy,608,zy,muted,1.6,0.96);
+mark(354,35,"G′",ink);
+mark(608,163,"x",ink);
+for(let i=0;i<60;i++){
+const d0=lerp(150,50,i/60), d1=lerp(150,50,(i+1)/60), q0=d0*pi/180, q1=max(d1,deg)*pi/180;
+const c0=cos(q0), c1=cos(d1*pi/180), a0=76*sin(q0)*pow(2/((1-c0)*(1-c0)*(2+c0)),1/3), a1=76*sin(d1*pi/180)*pow(2/((1-c1)*(1-c1)*(2+c1)),1/3);
+const xx0=gx+(a0-ai)*sx, xx1=gx+(a1-ai)*sx, yy0=zy-(72*c0-delta)*sy, yy1=zy-(72*c1-delta)*sy;
+line(xx0,yy0,xx1,yy1,sheet,2,0.48);
+if(d0>deg){
+const cp=cos(q1), ap=76*sin(q1)*pow(2/((1-cp)*(1-cp)*(2+cp)),1/3);
+line(xx0,yy0,gx+(ap-ai)*sx,zy-(72*cp-delta)*sy,aqua,2.8,1);
+}
+}
+const initialY=zy-(72*ci-delta)*sy;
+ring(gx,initialY,4,muted,1.5,1);
+dash(px,zy,px,py,gold,1.2,0.84);
+dash(zx,py,px,py,gold,1.2,0.58);
+ring(px,py,9,gold,1.4,0.66);
+dot(px,py,4.5,gold,1);
+meter("接触角",deg,1,"°",gold);
+meter("单位线斜率",abs(slope)<0.000001?0:slope,1,"mN/m",gold);

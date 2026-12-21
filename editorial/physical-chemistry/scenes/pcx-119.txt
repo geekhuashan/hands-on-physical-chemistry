@@ -1,0 +1,71 @@
+银戒指长出一圈黑纹要扣多少熵账？
+298 K
+308 K
+凹槽变黑|拖动滑条看银戒指凹槽里的黑纹沿弧线延长，反应进度按四份银配一份来记。|n_{\mathrm{Ag,used}}=4\xi
+热熵合算|沿蓝线向下读放热的焓变，再看青色箭头向上抬了多少，箭头的高度来自负熵变。|\Delta_rG_m^\circ=\Delta_rH_m^\circ-T\Delta_rS_m^\circ
+读曲线|顺着金点读到一摩尔反应的终点，再看上方小图，升温让标准自由能升高但仍为负。|\Delta G^\circ=\xi\Delta_rG_m^\circ
+黑纹长度示意反应进度，假设各物质处于标准态且十度内焓熵变恒定，二九八开尔文时一摩尔反应的自由能降低约四百八十八点六千焦。
+银戒指凹槽
+热熵合算图
+推进变色反应
+===画面===
+const u=ease(t,0,0.94), temp=298+10*k, h=-595.6, s=-0.3592, g=h-temp*s;
+const cx=155, cy=156, rx=91, ry=61, a0=0.16*pi, span=0.68*pi, a=a0+span*u;
+const px=382, py=152, dx=214, scale=0.169, x=px+dx*u, hy=py-h*u*scale, gy=py-g*u*scale;
+const insetX=431+145*k, insetY=90-44*k;
+oval(157,238,109,14,faint,0.38);
+for(let i=0;i<96;i++){
+const b0=2*pi*i/96, b1=2*pi*(i+1)/96;
+const x0=cx+rx*cos(b0), x1=cx+rx*cos(b1), y0=cy+ry*sin(b0), y1=cy+ry*sin(b1);
+line(x0,y0+13,x1,y1+13,muted,29);
+}
+for(let i=0;i<96;i++){
+const b0=2*pi*i/96, b1=2*pi*(i+1)/96;
+const x0=cx+rx*cos(b0), x1=cx+rx*cos(b1), y0=cy+ry*sin(b0), y1=cy+ry*sin(b1);
+line(x0,y0,x1,y1,ink,28);
+line(cx+103*cos(b0),cy+69*sin(b0),cx+103*cos(b1),cy+69*sin(b1),muted,2,0.7);
+line(cx+79*cos(b0),cy+53*sin(b0),cx+79*cos(b1),cy+53*sin(b1),blue,2,0.56);
+}
+for(let i=0;i<48;i++){
+const b0=a0+span*i/48, b1=a0+span*(i+1)/48, b2=a0+span*min(u,(i+1)/48);
+line(cx+rx*cos(b0),cy+ry*sin(b0),cx+rx*cos(b1),cy+ry*sin(b1),muted,8);
+if(u>i/48){
+line(cx+rx*cos(b0),cy+ry*sin(b0),cx+rx*cos(b2),cy+ry*sin(b2),faint,9);
+}
+}
+const fx=cx+rx*cos(a), fy=cy+ry*sin(a);
+dash(fx,fy+7,fx,fy+23,gold,1,0.75);
+dot(fx,fy,4,gold);
+frame(387,23,218,98,faint,1,0.9,10);
+arrow(411,101,591,101,muted,1.3);
+arrow(411,101,411,35,muted,1.3);
+mark(596,110,"T",muted);
+mark(397,42,"G°",muted);
+line(431,90,576,46,violet,2.5);
+ring(431,90,4,violet,1.5);
+ring(576,46,4,violet,1.5);
+dash(insetX,insetY,insetX,101,gold,1,0.75);
+dot(insetX,insetY,5,gold);
+for(let i=0;i<4;i++){
+const gridY=py+25*i;
+line(px,gridY,599,gridY,faint,1,0.7);
+}
+arrow(371,py,608,py,muted,1.5);
+arrow(px,266,px,135,muted,1.5);
+mark(609,170,"ξ",muted);
+mark(360,140,"E",muted);
+dash(px+dx,py+3,px+dx,260,muted,1,0.52);
+line(px,py,px+dx,py-h*scale,blue,2,0.34);
+line(px,py,px+dx,py-g*scale,gold,2,0.35);
+line(px,py,x,hy,blue,3);
+line(px,py,x,gy,gold,3);
+if(u>0.02){
+dash(px,gy,x,gy,gold,1,0.33);
+dot(x,hy,3,blue);
+}
+if(hy-gy>8){
+arrow(x,hy,x,gy,aqua,2.5);
+}
+dot(x,gy,4.5,gold);
+meter("反应进度",u,3,"mol",blue);
+meter("自由能变",g*u,1,"kJ",gold);

@@ -1,0 +1,35 @@
+温升缩小，斜率靠近谁？
+缩小温升
+蓝线表示饱和蒸气压比值的自然对数。金色横段表示从八十摄氏度起算的温升，蓝色竖段表示对数增量。温升从20开尔文缩到1开尔文时，两段的长度之比取竖段除以横段，灰色割线的斜率逐渐接近紫色切线的斜率m。
+===画面===
+const T=353.15
+const B=1730.63*log(10)
+const D=T-39.724
+const h=20-19*t
+const m=B/(D*D)
+const s=B/(D*(D+h))
+const x0=109
+const y0=236
+const x=x0+20*h
+const y=y0-191*s*h
+arrow(83,256,572,256,muted,2)
+arrow(83,256,83,32,muted,2)
+mark(594,256,"T",muted)
+mark(60,43,"ℓ",muted)
+dash(83,y0,552,y0,faint,2)
+dash(x0,y0,x0,256,muted,1)
+line(x0,y0,549,y0-191*m*22,violet,2)
+line(x0,y0,549,y0-191*s*22,muted,2)
+for(let i=0;i<44;i++){
+const a=i/2
+const b=(i+1)/2
+line(x0+20*a,y0-191*B*a/(D*(D+a)),x0+20*b,y0-191*B*b/(D*(D+b)),blue,3)
+}
+line(x0,y0,x,y0,gold,4)
+line(x,y0,x,y,blue,3)
+dot(x0,y0,5,ink)
+dot(x,y,5,gold)
+mark(562,48,"m",violet)
+mark((x0+x)/2,274,"ΔT",gold)
+meter("温升",h,1,"K",gold)
+meter("灰线斜率",s,4,"K⁻¹",muted)

@@ -1,0 +1,71 @@
+拆开氢分子离子要从碗底算吗？
+两颗质子
+两颗氘核
+找准阱底|左图两核围绕平均位置分布，右图蓝线最低点给出平衡核距，虚线标出解离极限。|D_e=E_\infty-E(R_e)
+收拢核距|青色分布逐渐收窄，平均势能下降而动能上升，金线在两项相等时降到最低。|\varepsilon(s)=\frac{\hbar^2}{8\mu s^2}+\frac{ks^2}{2}
+从基态算|沿金色箭头从基态量到解离虚线，换成较重的核，起点更低，需要补的能量更多。|D_0=D_e-\frac{\hbar}{2}\sqrt{k/\mu}
+势阱曲线为示意，假设两种离子阱深均为2.79电子伏特，质子组在谐振近似下每个离子还需约2.68电子伏特。
+两核与电子
+核距与能量
+收窄核距分布
+===画面===
+const mass=8.36e-28*(1+k), spring=100, hb=1.055e-34, ev=1.602e-19, depth=2.79;
+const ground=hb*sqrt(spring/mass)/(2*ev), sigma=sqrt(hb/(2*sqrt(mass*spring)))*1e12;
+const progress=ease(t,0,0.91), ratio=lerp(2.5,1,progress), spread=sigma*ratio;
+const energy=ground*(ratio*ratio+1/(ratio*ratio))/2, start=ground*(6.25+1/6.25)/2;
+const left=94, right=220, cy=147, half=0.59*spread, initial=0.59*2.5*sigma, nucleus=10+3*k;
+oval(157,cy,112,62,violet,0.07);
+oval(157,cy,97,48,violet,0.10);
+oval(157,cy,78,34,violet,0.11);
+oval(157,cy,54,22,violet,0.08);
+dash(38,cy,276,cy,muted,1,0.44);
+for(let i=0;i<61;i++){
+const z=(i-30)/12, height=41*exp(-z*z/2), offset=half*z;
+line(left+offset,cy-height,left+offset,cy+height,aqua,2,0.13);
+line(right+offset,cy-height,right+offset,cy+height,aqua,2,0.13);
+}
+ring(left,cy,nucleus+5,aqua,1,0.56);
+ring(right,cy,nucleus+5,aqua,1,0.56);
+dot(left,cy,nucleus,blue);
+dot(right,cy,nucleus,blue);
+dot(left-3,cy-3,3,ink,0.82);
+dot(right-3,cy-3,3,ink,0.82);
+dash(left,77,right,77,muted,1,0.65);
+line(left,71,left,83,muted,1.5);
+line(right,71,right,83,muted,1.5);
+dash(left-initial,226,right+initial,226,muted,1,0.7);
+line(left-initial,220,left-initial,232,muted,1.5);
+line(right+initial,220,right+initial,232,muted,1.5);
+line(left-half,226,right+half,226,aqua,2);
+line(left-half,219,left-half,233,aqua,2);
+line(right+half,219,right+half,233,aqua,2);
+line(left-half,cy+29,left-half,216,aqua,1,0.38);
+line(right+half,cy+29,right+half,216,aqua,1,0.38);
+const top=44, bottom=246, scale=(bottom-top)/depth, xEq=421, xEnd=559, xMin=xEq-(xEnd-xEq)*56/385;
+const yNow=bottom-scale*energy, yStart=bottom-scale*start, a=sqrt(spring/(2*depth*ev))*1e-12;
+const reveal=ease(t,0.61,0.79);
+arrow(367,257,607,257,muted,1.6);
+arrow(367,257,367,30,muted,1.6);
+mark(357,35,"E",ink);
+mark(607,271,"R",ink);
+dash(371,top,605,top,muted,1.4,0.86);
+dash(xEq,bottom,584,bottom,blue,1,0.65);
+dash(xEq,bottom,xEq,255,muted,1,0.75);
+for(let i=0;i<80;i++){
+const p=i/80, q=(i+1)/80, dr1=lerp(-56,385,p), dr2=lerp(-56,385,q);
+const x1=dr1<0?lerp(xMin,xEq,(dr1+56)/56):lerp(xEq,xEnd,dr1/385);
+const x2=dr2<0?lerp(xMin,xEq,(dr2+56)/56):lerp(xEq,xEnd,dr2/385);
+const m1=1-exp(-a*dr1), m2=1-exp(-a*dr2);
+line(x1,bottom-scale*depth*m1*m1,x2,bottom-scale*depth*m2*m2,blue,2.5);
+}
+dot(xEq,bottom,3.4,blue);
+dash(xEq-19,yStart,605,yStart,muted,1,0.57);
+const turn=sqrt(energy/depth), inner=-log(1+turn)/a, outer=-log(1-turn)/a;
+const xInner=xEq+(xEq-xMin)*inner/56, xOuter=xEq+(xEnd-xEq)*outer/385;
+dash(xOuter,yNow,604,yNow,gold,1,0.59);
+line(xInner,yNow,xOuter,yNow,gold,2.6);
+dot(xEq,yNow,3.2,gold);
+arrow(579,bottom-2,579,top+3,blue,2,reveal);
+arrow(599,yNow-2,599,top+3,gold,2.6,reveal);
+meter("核距展宽",spread,1,"pm",aqua);
+meter("距极限",depth-energy,3,"eV",gold);

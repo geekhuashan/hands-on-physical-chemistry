@@ -1,0 +1,73 @@
+写着0.20的那瓶一定褪得更快吗？
+用 mol/L
+用 mmol/L
+并排起跑|两瓶从同样深红开始，拖动后左瓶明显变浅，右侧两条曲线从同一浓度起跑。|c_0=0.010\,\mathrm{mol/L}=10\,\mathrm{mmol/L}
+读懂斜率|蓝线与紫线分别沿一级和二级规律下降，金色切线越陡，对应瓶内消耗越快。|r=kc^n,\quad[k]=\mathsf C^{1-n}\mathsf T^{-1}
+统一比较|先看起点左瓶速率是右瓶五十倍，再看读数随时间变化，切换单位后两瓶褪色节奏相同。|r_{A,0}/r_{B,0}=50
+假设两瓶仅一种成分显色且校准相同，可调整二十分钟内的观察时刻，起始浓度均为0.010摩尔每升，液面固定，颜色深浅表示浓度。
+两瓶褪色
+浓度与时间
+推进褪色时间
+===画面===
+const u=ease(t,0,0.9), tau=20*u, ca=0.010*exp(-0.10*tau), cb=0.010/(1+0.002*tau);
+const fa=ca/0.010, fb=cb/0.010, ra=0.10*ca, rb=0.20*cb*cb, scale=k===0?1:1000;
+const px=376+10*tau, ya=240-180*fa, yb=240-180*fb;
+box(20,18,274,264,ink,0.035,16);
+box(348,18,272,264,ink,0.025,16);
+box(30,48,254,216,ink,0.09,8);
+line(38,258,278,258,muted,2);
+box(61,119,74,128,red,0.08+0.72*fa,5);
+box(195,119,74,128,red,0.08+0.72*fb,5);
+oval(98,119,37,5,red,0.15+0.65*fa);
+oval(232,119,37,5,red,0.15+0.65*fb);
+frame(58,99,80,151,ink,2,0.85,12);
+frame(192,99,80,151,ink,2,0.85,12);
+box(78,69,40,34,ink,0.06,4);
+box(212,69,40,34,ink,0.06,4);
+line(78,73,78,100,ink,2);
+line(118,73,118,100,ink,2);
+line(212,73,212,100,ink,2);
+line(252,73,252,100,ink,2);
+frame(75,62,46,13,blue,2,1,3);
+frame(209,62,46,13,violet,2,1,3);
+line(65,131,65,231,ink,2,0.3);
+line(199,131,199,231,ink,2,0.3);
+for(let i=0;i<5;i++){
+const yy=140+i*21;
+line(127,yy,135,yy,ink,1,0.45);
+line(261,yy,269,yy,ink,1,0.45);
+}
+mark(98,42,"A",blue);
+mark(232,42,"B",violet);
+box(81,266,34,5,blue,0.4+0.6*fa,2);
+box(215,266,34,5,violet,0.4+0.6*fb,2);
+for(let i=0;i<5;i++){
+const gx=376+i*50, gy=60+i*45;
+line(gx,53,gx,240,faint,1,0.5);
+line(376,gy,587,gy,faint,1,0.5);
+}
+arrow(376,240,595,240,muted,2);
+arrow(376,240,376,39,muted,2);
+mark(606,242,"t",muted);
+mark(366,29,"c",muted); mark(423,36,k===0?"0.01":"10",blue);
+for(let i=0;i<60;i++){
+const s0=i/3, s1=(i+1)/3, x0=376+10*s0, x1=376+10*s1;
+line(x0,240-180*exp(-0.1*s0),x1,240-180*exp(-0.1*s1),blue,2,0.22);
+line(x0,240-180/(1+0.002*s0),x1,240-180/(1+0.002*s1),violet,2,0.22);
+const h0=tau*i/60, h1=tau*(i+1)/60;
+line(376+10*h0,240-180*exp(-0.1*h0),376+10*h1,240-180*exp(-0.1*h1),blue,3);
+line(376+10*h0,240-180/(1+0.002*h0),376+10*h1,240-180/(1+0.002*h1),violet,3);
+}
+dash(px,60,px,240,muted,1,0.6);
+dash(376,ya,px,ya,blue,1,0.5);
+dash(376,yb,px,yb,violet,1,0.5);
+ring(376,60,5,ink,2,0.8);
+const left=max(0,tau-1.5), right=min(20,tau+1.5);
+line(376+10*left,ya+18*fa*(left-tau),376+10*right,ya+18*fa*(right-tau),gold,3);
+line(376+10*left,yb+0.36*fb*fb*(left-tau),376+10*right,yb+0.36*fb*fb*(right-tau),gold,3);
+dot(px,ya,5,blue);
+dot(px,yb,5,violet);
+ring(px,ya,8,gold,1.5);
+ring(px,yb,8,gold,1.5);
+meter("甲速率",ra*scale,k===0?6:3,k===0?"mol/L/min":"mmol/L/min",blue);
+meter("乙速率",rb*scale,k===0?6:3,k===0?"mol/L/min":"mmol/L/min",violet);

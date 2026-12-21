@@ -1,0 +1,33 @@
+为什么自由能降，常数反而涨？
+降低标准自由能
+沿红箭头向左，标准解离自由能差从零降至每摩尔负5700焦耳。取反后除以298开尔文下的RT，所得约2.30是平衡常数比的自然对数，取指数可见金点所示的K₂升至K₁的约十倍。
+===画面===
+const rt = 8.314*298
+const delta = -5700*t
+const ratio = exp(-delta/rt)
+const k2 = 0.001*ratio
+const x = 553-415*t
+const y = 233-17100*k2
+const reference = 233-17100*0.001
+arrow(102,233,584,233,muted,2)
+arrow(102,233,102,37,muted,2)
+line(553,233,553,240,muted,2)
+dash(102,reference,553,reference,violet,1.5,0.7)
+for(let i=0;i<48;i++){
+const u = i/48
+const v = (i+1)/48
+const y1 = 233-17.1*exp(5700*u/rt)
+const y2 = 233-17.1*exp(5700*v/rt)
+line(553-415*u,y1,553-415*v,y2,blue,3)
+}
+dash(x,y,x,233,gold,1.5)
+dash(102,y,x,y,gold,1.5,0.75)
+arrow(528,256,138,256,red,2)
+ring(x,y,9,gold,2,0.55)
+dot(x,y,5,gold)
+mark(67,48,"K₂",muted)
+mark(65,reference,"K₁",violet)
+mark(553,258,"0",muted)
+mark(345,280,"ΔΔG",muted)
+meter("标准自由能差",delta,0,"J/mol",red)
+meter("平衡常数比",ratio,2,"无量纲",gold)

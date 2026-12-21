@@ -1,0 +1,32 @@
+提出负的1/T，哪一截留下？
+调高水温
+整个矩形的宽是袋内熵增，高是绝对温度。红线左侧的面积等于焓变，水温升高时面积固定，宽度缩小。右侧金块的面积是温度乘袋内熵增再减去焓变，除以共同的高度，剩下的宽度就是总熵增。
+===画面===
+const T=288.15+10*t
+const h=T*0.45
+const x=93
+const bottom=220
+const top=bottom-h
+const w=448
+const cut=x+56*2000/T
+box(x,top,w,h,blue,0.14)
+box(cut,top,x+w-cut,h,gold,0.53)
+frame(x,top,w,h,blue,2)
+line(cut,top,cut,bottom,red,3)
+dash(x,top,70,top,muted,1)
+dash(x,bottom,70,bottom,muted,1)
+line(70,top,70,bottom,muted,2)
+line(70,top,76,top+8,muted,2)
+line(70,bottom,76,bottom-8,muted,2)
+line(x,248,x+w,248,blue,2)
+line(x,241,x,255,blue,2)
+line(x+w,241,x+w,255,blue,2)
+line(cut,70,x+w,70,gold,2)
+line(cut,64,cut,76,gold,2)
+line(x+w,64,x+w,76,gold,2)
+mark(46,151,"T",ink)
+mark(317,272,"ΔS",blue)
+mark(264,151,"ΔH",red)
+mark((cut+x+w)/2,47,"ΔSₜ",ink)
+meter("水浴温度",T,2,"K",blue)
+meter("总熵增",8-2000/T,2,"J/K",gold)

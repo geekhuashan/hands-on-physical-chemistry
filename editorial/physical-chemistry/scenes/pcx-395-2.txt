@@ -1,0 +1,32 @@
+少了负离子，为什么也会偏正？
+调低电势
+示意窗里蓝点带正电，紫点带负电，灰虚线左侧的满格是各自的体相密度nᵢ⁰。电势降到约负25.7毫伏时，指数让蓝点增到约2.72倍，紫点只剩约0.37倍。乘上带符号的qᵢ后，紫点减少也会抬高净电荷ρ。
+===画面===
+const psi=-25.7*t
+const u=1.60e-19*psi*0.001/4.11e-21
+const p=exp(-u)
+const n=exp(u)
+box(91,52,494,197,aqua,0.08,13)
+frame(91,52,494,197,muted,2,0.65,13)
+line(92,150,584,150,muted,1,0.65)
+box(99,61,181,179,blue,0.06,6)
+dash(280,58,280,243,muted,1.5)
+for(let i=0;i<56;i++){
+const j=floor(i/4)
+const r=i-4*j
+const x=127+34*j
+const y=75+19*r
+const fp=clip(20*p-i)
+const fn=clip(20*n-i)
+if(i<20){
+ring(x,y,5,faint,1.5)
+ring(x,y+101,5,faint,1.5)
+}
+dot(x,y,5,blue,fp)
+dot(x,y+101,5,violet,fn)
+}
+mark(60,104,"+",blue)
+mark(60,204,"−",violet)
+mark(280,32,"nᵢ⁰",ink)
+meter("正离子密度",p,2,"倍",blue)
+meter("负离子密度",n,2,"倍",violet)

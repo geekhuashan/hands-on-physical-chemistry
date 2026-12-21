@@ -1,0 +1,44 @@
+撞上表面的都能落脚吗？
+升高分压
+四条来路各占四分之一，只有青色来路对准一对空位。覆盖率固定为一半，独立占位时两格都空着的概率是四分之一。分压从一帕升到四帕，撞来的和能落下的都增至四倍，能落下的份额不变。
+===画面===
+const p = 1+3*t
+const theta = 0.5
+const ka = 0.04
+const ra = ka*p*(1-theta)*(1-theta)
+const count = 3*p
+box(64,49,356,188,blue,0.06,10)
+box(64,143,356,47,aqua,0.15)
+box(420,49,154,188,faint,0.7,12)
+frame(420,49,154,188,muted,2,12)
+for(let i=0;i<4;i++){
+const y = 72.5+47*i
+const open = i==2
+const leftOccupied = i==1 || i==3
+const rightOccupied = i==0 || i==3
+line(75,y,414,y,open?aqua:faint,1.5)
+ring(453,y,14,open?aqua:muted,2)
+ring(505,y,14,open?aqua:muted,2)
+if(leftOccupied){
+dot(453,y,10,ink,0.75)
+}
+if(rightOccupied){
+dot(505,y,10,ink,0.75)
+}
+for(let j=0;j<12;j++){
+const opacity = clip(count-j)
+if(opacity>0){
+const x = 82+(j+0.5)*300/max(count,j+1)+6*sin(2*pi*t)
+dot(x,y,5,blue,0.9*opacity)
+}
+}
+if(open){
+arrow(413,y,436,y,aqua,3)
+}else{
+line(412,y-8,412,y+8,red,2)
+}
+}
+mark(89,29,"p",blue)
+mark(477,268,"rₐ",aqua)
+meter("分压",p,2,"Pa",blue)
+meter("吸附速率",ra,3,"s⁻¹",aqua)

@@ -1,0 +1,77 @@
+同样过一小时，厚一倍的袋面透进多少氧？
+膜厚50微米
+膜厚100微米
+氧进袋面|看蓝色完整袋壁两侧的氧，红点从袋外进入膜中，贴着膜的气体浓度决定膜面浓度。|c_m(0)=Kc_o
+沿膜下降|沿右图斜线向袋里移动金点，看虚线三角形每向右一小段就下降多少，斜率处处相同。|j=-D_m\frac{dc_m}{dz}
+一小时量|用两端浓度差除以膜厚求斜率，再乘扩散系数取正值，乘膜面积和经过时间就得到累计透氧量。|n=\frac{AD_mK(c_o-c_i)\tau}{L}
+假设内侧氧浓度为零，两侧浓度恒定，膜厚放大示意，五十微米的膜取一百平方厘米，稳态一小时透过约二点九微摩尔。
+坚果袋剖面
+膜内氧浓度
+推进计时
+===画面===
+const u=ease(t,0,0.94), thickness=k===0?50:100, film=thickness*0.56, inner=93+film;
+const flux=2e-12*0.25*8/(thickness*1e-6), hours=u, amount=flux*0.01*hours*3600*1e6;
+const zx=389, base=246, top=75, span=thickness*1.7, end=zx+span;
+const q=0.04+0.76*u, px=zx+span*q, py=top+(base-top)*q, step=10, dy=(base-top)*step/thickness, dx=step*1.7;
+box(21,19,272,262,faint,0.17,18);
+box(349,19,270,262,faint,0.17,18);
+box(93,41,179,218,blue,0.10,18);
+frame(93,41,179,218,blue,2,0.85,18);
+box(94,56,film-1,188,blue,0.26,4);
+line(93,56,93,244,blue,3);
+line(inner,56,inner,244,aqua,2);
+box(99,43,167,14,blue,0.36,5);
+box(99,243,167,14,blue,0.36,5);
+for(let i=0;i<17;i++){
+const sx=105+9.5*i;
+line(sx,47,sx,53,ink,1,0.35);
+line(sx,247,sx,253,ink,1,0.35);
+}
+for(let i=0;i<8;i++){
+const yy=68+i*23;
+line(99,yy,inner-5,yy+8,blue,1,0.45);
+}
+oval(215,220,37,11,faint,0.62);
+oval(193,210,19,9,gold,0.9);
+oval(226,209,16,11,gold,0.92);
+oval(241,222,14,8,gold,0.74);
+oval(209,225,18,10,gold,0.95);
+oval(214,192,14,8,gold,0.82);
+arc(193,206,10,0.2,2.75,ink,1,0.42);
+arc(225,205,9,0.3,2.7,ink,1,0.42);
+arc(208,221,10,0.2,2.8,ink,1,0.42);
+for(let i=0;i<12;i++){
+const ax=36+16*(i-3*floor(i/3)), ay=76+46*floor(i/3)+6*sin(i*2.4+u*8);
+dot(ax,ay,2.6,red,0.7);
+}
+for(let i=0;i<6;i++){
+const travel=u*4*50/thickness+i/6, phase=travel-floor(travel), yy=80+19*i;
+const ox=81+(film+53)*phase, oy=yy+4*sin(phase*12+i);
+dot(ox,oy,3.3,red,min(1,phase*13,(1-phase)*13));
+}
+dash(93+film*0.04,66,93+film*0.04,177,muted,1,0.5);
+line(93+film*q,66,93+film*q,177,gold,2,0.8);
+arrow(67,179,inner+38,179,aqua,2,0.85);
+for(let i=0;i<5;i++){
+const gx=zx+i*42.5, gy=base-i*(base-top)/4;
+line(gx,58,gx,base,faint,1,0.65);
+line(zx,gy,585,gy,faint,1,0.65);
+}
+arrow(zx,base,596,base,muted,2);
+arrow(zx,base,zx,48,muted,2);
+mark(603,246,"z",ink);
+mark(372,47,"cₘ",ink);
+dash(zx,top,end,top,muted,1,0.45);
+dash(zx+span*0.04,top+(base-top)*0.04,zx+span*0.04,base,muted,1,0.55);
+line(zx,top,end,base,blue,3);
+line(zx,top,px,py,aqua,4,0.9);
+dash(px,py,px,base,gold,1,0.55);
+dash(zx,py,px,py,gold,1,0.55);
+dash(px,py,px+dx,py,gold,2,0.86);
+dash(px+dx,py,px+dx,py+dy,gold,2,0.86);
+dot(zx,top,4,blue);
+dot(end,base,4,blue);
+ring(px,py,8,gold,1,0.55);
+dot(px,py,4.5,gold);
+meter("经过时间",hours,2,"h",aqua);
+meter("透过氧量",amount,2,"μmol",gold);

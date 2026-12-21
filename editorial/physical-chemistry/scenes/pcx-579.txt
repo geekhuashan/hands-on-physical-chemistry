@@ -1,0 +1,76 @@
+拨走四个羟基会少回几颗氢？
+分流0个
+分流4个
+拆开氧气|看上排十颗白珠逐个扣到氧珠上，每拆开一对氧珠就留下一个单独的氧原子。|\mathrm H+\mathrm{O_2}\to\mathrm O+\mathrm{OH}
+氧接一手|看单独的氧珠各从氢气上取走一颗白珠，组成新羟基，同时放出一颗单独的氢。|\mathrm O+\mathrm{H_2}\to\mathrm H+\mathrm{OH}
+清点回收|每个走产水路径的羟基再交回一颗氢，把这批加到先回的十颗上，红圈标出分流。|N_{\mathrm H}=10+(20-q)
+示意从十颗氢起步，假设选定路径都走完且返回的氢留在碟中，分流四个时读到二十六个。
+反应纸片盘
+返回氢轨迹
+逐张推进反应
+===画面===
+const q=k===1?4:0, a=clip(3*t), b=clip(3*t-1), c=clip(3*t-2);
+const p=10*a+10*b+20*c, nA=floor(10*a), nB=floor(10*b), nC=floor(20*c);
+const returned=nB+min(nC,20-q), hydroxyl=nA+nB-min(nC,20-q);
+const nav=faint;
+box(0,0,640,300,nav);
+box(24,24,266,48,blue,0.10,13);
+frame(24,24,266,48,muted,1,0.55,13);
+box(24,88,266,100,blue,0.10,13);
+frame(24,88,266,100,muted,1,0.55,13);
+oval(157,237,131,38,blue,0.12);
+ring(157,200,3,aqua,1,0.7);
+oval(157,233,124,32,aqua,0.08);
+arc(157,200,3,0,2*pi,aqua,1,0.65);
+arrow(157,74,157,85,muted,1.4);
+arrow(157,190,157,208,muted,1.4);
+for(let i=0;i<10;i++){
+const x=43+25*i, f=clip(10*a-i), g=clip(10*b-i);
+dot(x-8,53,2.8,ink,0.22+0.78*(1-f));
+line(x,53,x+7,53,muted,1.5,1-f);
+dot(x,53,3.4,aqua,0.18+0.82*(1-f));
+dot(x+7,53,3.4,aqua,0.16+0.84*(1-max(0,f+g-1)));
+dot(x-8+8*f,53-15*sin(pi*f),2.8,gold,sin(pi*f));
+}
+for(let i=0;i<20;i++){
+const col=i-5*floor(i/5), x=53+52*col, y=103+23*floor(i/5);
+const supply=i<10?clip(10*a-i):clip(10*b-i+10), use=clip(20*c-i);
+const diverted=i>=20-q, px=x+(diverted?12*use:0), py=y-5*sin(pi*use);
+ring(x,y,8,faint,1,0.7);
+line(px,py,px+7,py-3,muted,1.5,supply);
+dot(px,py,4.3,aqua,supply);
+dot(px+7,py-3,2.8,ink,supply);
+line(px,py,px-6,py-4,muted,1.5,diverted?0:use);
+dot(px-6,py-4,2.8,ink,diverted?0:use);
+ring(px+2,py-1,11,red,1.7,diverted?use:0);
+}
+for(let i=0;i<30;i++){
+const x=58+22*(i-10*floor(i/10)), y=222+13*floor(i/10);
+const f=i<10?clip(10*b-i):clip(20*c-i+10), active=i<30-q;
+dot(x,y,2,faint,0.65);
+dot(x,y-8*(1-f),3.5,gold,active?f:0);
+}
+const gx=379, gy=242, dx=5.7, dy=6.2, cx=gx+dx*p, cy=gy-dy*returned;
+for(let i=0;i<4;i++){
+line(gx,gy-i*10*dy,607,gy-i*10*dy,faint,1,0.55);
+}
+dash(gx+10*dx,56,gx+10*dx,gy,faint,1,0.65);
+dash(gx+20*dx,56,gx+20*dx,gy,faint,1,0.65);
+arrow(gx,gy,615,gy,muted,1.5);
+arrow(gx,gy,gx,40,muted,1.5);
+mark(364,39,"N",ink);
+mark(613,263,"s",ink);
+dash(gx,cy,cx,cy,gold,1,0.5);
+dash(cx,cy,cx,gy,gold,1,0.5);
+for(let i=0;i<40;i++){
+const x=gx+i*dx, y=gy-dy*max(0,min(i-10,30-q)), step=i>=10&&i<40-q?dy:0;
+const color=i>=40-q?red:aqua;
+line(x,y,x+dx,y,color,2,0.22);
+line(x+dx,y,x+dx,y-step,color,2,0.22);
+line(x,y,x+dx*clip(p-i),y,color,2.5,p>i?1:0);
+line(x+dx,y,x+dx,y-step,color,2.5,p>=i+1?1:0);
+}
+ring(cx,cy,8,gold,1,0.46);
+dot(cx,cy,4.1,gold);
+meter("盘中羟基",hydroxyl,0,"个",aqua);
+meter("返回氢",returned,0,"个",gold);

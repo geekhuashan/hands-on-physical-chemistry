@@ -1,0 +1,37 @@
+两串相减剩哪两截？
+减小权重倍率
+示意取M为2。下排乘r后，从上排第二项起对齐，青段便一一抵消。左边剩金色的1，右边要扣掉红色的r³。把r从0.50拖到0.25，红尾缩短，金段与红尾的长度差就是分子1−r³。
+===画面===
+const r=pow(0.5,1+t)
+const scale=279
+const start=64
+const second=start+scale
+const third=second+scale*r
+const end=third+scale*r*r
+const tail=scale*r*r*r
+const reduced=second-tail
+box(start,83,scale,30,gold,0.63)
+box(second,83,end-second,30,aqua,0.58)
+box(second,166,end-second,30,aqua,0.58)
+box(end,166,tail,30,red,0.86)
+frame(start,83,end-start,30,ink,1.5)
+frame(second,166,end+tail-second,30,ink,1.5)
+line(third,83,third,113,ink,1.5)
+line(third,166,third,196,ink,1.5)
+line(end,166,end,196,ink,1.5)
+dash(second,115,second,164,muted,1.5)
+dash(third,115,third,164,muted,1.5)
+dash(end,115,end,164,muted,1.5)
+line(start,245,second,245,muted,1.5)
+line(start,245,reduced,245,gold,4)
+line(reduced,245,second,245,red,4)
+line(start,239,start,251,ink,1.5)
+line(reduced,239,reduced,251,red,1.5)
+line(second,239,second,251,ink,1.5)
+mark((start+second)/2,58,"1",gold)
+mark((second+third)/2,58,"r",aqua)
+mark((third+end)/2,58,"r²",aqua)
+line(end+tail/2,199,end+tail/2,217,red,1.5)
+mark(end+tail/2,237,"r³",red)
+meter("权重倍率",r,2,"1",aqua)
+meter("相减余量",1-r*r*r,3,"1",gold)

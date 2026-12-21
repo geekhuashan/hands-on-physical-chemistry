@@ -1,0 +1,33 @@
+峰顶没斜坡，怎么还会掉？
+夹窄峰顶薄片
+蓝线的相邻峰顶相距两毫米，金色薄片以峰顶为中心。两侧红箭头都朝外，左侧向右通量为负，右侧为正。薄片夹窄时，两侧的通量差缩小，左侧通量减去右侧通量再除以片厚，仍得到负的片均变化率。
+===画面===
+const h=0.0008-0.0007*t
+const q=2*pi/0.002
+const half=255*h/0.004
+const edge=130-71*cos(q*h/2)
+const reach=70*sin(q*h/2)
+const rate=-2*2.3e-9*0.1*q*sin(q*h/2)/h
+arrow(58,231,594,231,muted,2)
+arrow(64,236,64,34,muted,2)
+dash(65,130,578,130,muted,1,0.55)
+box(320-half,edge,2*half,230-edge,gold,0.24)
+for(let i=0;i<64;i++){
+const dx=-255+i*510/64
+const next=dx+510/64
+line(320+dx,130-71*cos(2*pi*dx/255),320+next,130-71*cos(2*pi*next/255),blue,3)
+}
+line(320-half,edge,320-half,230,gold,2)
+line(320+half,edge,320+half,230,gold,2)
+arrow(320-half,179,320-half-reach,179,red,3)
+arrow(320+half,179,320+half+reach,179,red,3)
+line(300,59,340,59,blue,2)
+dot(320,59,4,blue)
+line(320-half,247,320+half,247,gold,2)
+line(320-half,241,320-half,253,gold,2)
+line(320+half,241,320+half,253,gold,2)
+mark(320,270,"Δz",gold)
+mark(589,254,"z",muted)
+mark(43,39,"x",muted)
+meter("片厚",h*1000,2,"mm",gold)
+meter("片均变化率",rate*100,3,"百分点/s",blue)

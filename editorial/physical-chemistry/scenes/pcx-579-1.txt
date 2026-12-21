@@ -1,0 +1,28 @@
+单独的氢去了哪儿？
+拖动白珠
+左边一颗白珠代表氢原子，右边相接的两颗蓝珠代表氧气分子。白珠与其中一颗蓝珠相接，读数就把这颗氢计入羟基。随后另一颗蓝珠退开，成为单独的氧原子。
+===画面===
+const p=ease(t,0.04,0.55)
+const s=ease(t,0.55,0.94)
+const hx=lerp(130,290-sqrt(43*43-26*26),p)
+const hy=lerp(137,111,p)
+const ax=lerp(323,290,p)
+const bx=ax+46+159*s
+const n=t<0.55?1:0
+oval(130,163,25,5,faint)
+oval(346,163,51,5,faint)
+dash(155,130,235,111,muted,1,0.55)
+dash(392,137,470,137,muted,1,0.55)
+dot(hx,hy,20,ink)
+dot(hx,hy,17,faint)
+dot(hx-5,hy-6,4,muted,0.25)
+dot(ax,137,23,blue)
+dot(ax-6,131,5,aqua,0.7)
+dot(bx,137,23,blue)
+dot(bx-6,131,5,aqua,0.7)
+mark(130,213,"H",muted)
+mark(347,213,"O₂",muted)
+mark(256,63,"OH",ink)
+mark(495,213,"O",ink)
+meter("单独氢",n,0,"个",blue)
+meter("羟基",1-n,0,"个",aqua)

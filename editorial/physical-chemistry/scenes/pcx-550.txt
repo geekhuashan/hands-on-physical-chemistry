@@ -1,0 +1,72 @@
+蓝色再淡一点，直尺还贴得住吗？
+观察10分钟
+观察2分钟
+两瓶蓝|左瓶保留起始蓝色，右瓶随时间褪色，透出的卡纸纹路越来越清楚。|-\frac{dc}{dt}=kc^2
+看切线|沿青线移动金点，看短切线随褪色变平，再与穿过首尾两次早期读数的灰直线比较。|\frac{d\ln(c/c_0)}{dt}=-kc
+比余量|把图上两条线各自换回浓度，右侧读数显示同一时刻二级余量减去一级预测的差值。|\Delta c=\frac{10}{1+0.1t}-10(5/6)^{t/2}
+假设染料混合均匀且温度和体积恒定，瓶色深浅为示意，第十分钟二级模型剩五毫摩尔每升，比一级预测多约零点九八。
+两瓶蓝染料
+对数浓度图
+让染料继续褪色
+===画面===
+const duration=k===0?10:2, minutes=duration*t, slope=log(5/6)/2;
+const concentration=10/(1+0.1*minutes), prediction=10*exp(slope*minutes);
+const x0=378, y0=42, span=218, depth=194, scale=depth/(-slope*duration);
+const px=x0+span*t, py=y0+scale*log(1+0.1*minutes), ry=y0-scale*slope*minutes;
+box(0,0,640,300,faint);
+line(320,26,320,274,faint,1,0.65);
+for(let i=0;i<2;i++){
+const bx=48+122*i, ratio=i===0?1:concentration/10;
+box(bx-11,101,105,144,muted,0.22,8);
+box(bx-14,96,105,144,ink,0.88,8);
+for(let j=0;j<9;j++){
+const fy=106+14*j;
+line(bx-7,fy,bx+83,fy+7,muted,1.3,0.72);
+line(bx+17,fy+6,bx+55,fy+9,muted,0.8,0.52);
+}
+box(bx+22,57,38,29,blue,0.22,4);
+frame(bx+22,57,38,29,muted,1.5,4);
+box(bx+17,43,48,18,muted,1,4);
+for(let j=0;j<7;j++){
+line(bx+23+6*j,47,bx+23+6*j,57,faint,1);
+}
+box(bx,78,82,172,ink,0.12,16);
+box(bx+4,124,74,122,faint,0.35+0.61*pow(ratio,3),12);
+oval(bx+41,126,36,5,blue,0.35+0.38*ratio);
+frame(bx,78,82,172,ink,1.7,16);
+line(bx+9,139,bx+9,228,ink,2,0.52);
+line(bx+21,241,bx+61,241,ink,1.3,0.48);
+}
+line(73,263,104,263,blue,3,0.9);
+line(195,263,226,263,gold,3,0.95);
+for(let i=0;i<5;i++){
+const gy=y0+depth*i/4, gx=x0+span*i/4;
+line(x0,gy,x0+span,gy,faint,1,0.54);
+line(gx,y0,gx,250,faint,1,0.54);
+}
+arrow(x0,252,x0,25,muted,1.6);
+arrow(x0,252,611,252,muted,1.6);
+mark(355,36,"ℓ",ink);
+mark(607,272,"t",ink);
+const fitX=x0+span*2/duration, fitY=y0-scale*slope*2;
+dash(x0,y0,x0+span,y0+depth,muted,1.8,0.8);
+dash(fitX,fitY,fitX,250,muted,1,0.48);
+ring(fitX,fitY,4,ink,1.4,0.88);
+for(let i=0;i<56;i++){
+const a=i/56, b=(i+1)/56, stop=max(a,min(t,b));
+line(x0+span*a,y0+scale*log(1+0.1*duration*a),x0+span*b,y0+scale*log(1+0.1*duration*b),aqua,1.5,0.25);
+if(stop>a){
+line(x0+span*a,y0+scale*log(1+0.1*duration*a),x0+span*stop,y0+scale*log(1+0.1*duration*stop),aqua,3);
+}
+}
+const tangent=scale*0.1*duration/(span*(1+0.1*minutes));
+const left=max(x0,px-29), right=min(x0+span,px+29);
+dash(px,ry,px,250,gold,1.1,0.55);
+line(left,py+tangent*(left-px),right,py+tangent*(right-px),gold,1.8,0.8);
+line(px,py,px,ry,red,2.6,0.95);
+ring(x0,y0,4,ink,1.4,0.9);
+dot(px,ry,2.4,muted);
+ring(px,py,5.4,gold,1.5);
+dot(px,py,2.8,gold);
+meter("瓶中浓度",concentration,2,"mmol/L",blue);
+meter("浓度差",concentration-prediction,2,"mmol/L",red);

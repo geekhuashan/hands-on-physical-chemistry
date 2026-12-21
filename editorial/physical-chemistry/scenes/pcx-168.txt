@@ -1,0 +1,72 @@
+袋里氮气占比翻倍，逸度也翻倍吗？
+纯气系数0.96
+纯气系数1.00
+袋角添氮|青点从袋角代表的入口加入，紫点数保持不变，袋身随添气鼓起，氮气占比向上升。|y_i=n_i/n
+算添气代价|沿添氮路径对混合自由能求斜率，两项各带的一个一抵消，留下由青点占比决定的对数项。|\mu_i-\mu_i^*=RT\ln y_i
+读出逸度|用同温同总压的纯气逸度乘当前占比，沿琥珀点的横向引线读出氮气逸度，比较两条直线。|f_i=y_i f_i^*
+假设三百开尔文、总压十巴下理想混合，袋形仅作示意，主算例中氮气占比从百分之四十升到八十时，逸度由3.84巴升到7.68巴。
+充气薯片袋
+占比与逸度
+缓缓添氮
+===画面===
+const u=ease(t,0,0.94), nN=4+20*u, yN=nN/(nN+6), phi=k===0?0.96:1, pure=10*phi, value=pure*yN;
+const bx=48, by=54, bw=146+75*u, bh=190, mid=bx+bw/2;
+const gx=388, gy=245, gw=204, gh=196, px=gx+gw*yN, py=gy-gh*value/10;
+const startX=gx+gw*0.4, startY=gy-gh*pure*0.04, pureX=gx+gw, pureY=gy-gh*phi;
+box(20,18,274,264,faint,0.15,21);
+box(348,18,272,264,faint,0.15,21);
+line(321,43,321,258,faint,1,0.68);
+box(bx+4,by+7,bw,bh,blue,0.12,26);
+box(bx,by,bw,bh,blue,0.14,26);
+frame(bx,by,bw,bh,blue,2,0.92,26);
+box(bx+12,by+4,bw-24,15,blue,0.25,5);
+box(bx+12,by+bh-19,bw-24,15,blue,0.25,5);
+line(bx+15,by+20,bx+bw-15,by+20,blue,1,0.69);
+line(bx+15,by+bh-20,bx+bw-15,by+bh-20,blue,1,0.69);
+for(let i=0;i<16;i++){
+const s=bx+20+(bw-40)*i/15;
+line(s,by+7,s,by+15,muted,1,0.54);
+line(s,by+bh-15,s,by+bh-7,muted,1,0.54);
+}
+line(bx+8,by+38,bx+8,by+bh-38,blue,1,0.46);
+line(bx+bw-8,by+38,bx+bw-8,by+bh-38,blue,1,0.46);
+oval(mid,by+bh+15,bw*0.40,4,muted,0.17);
+oval(mid-10,by+bh-49,21,13,gold,0.23);
+oval(mid+12,by+bh-42,22,12,gold,0.19);
+arc(mid-10,by+bh-49,12,3.5,5.8,gold,1,0.52);
+arc(mid+12,by+bh-43,10,3.6,5.9,gold,1,0.47);
+for(let i=0;i<30;i++){
+const j=i%6, r=floor(i/6), sx=bx+21+(bw-42)*(j+(r%2)*0.26)/5.26, sy=by+39+20*r;
+const oxygen=(i*7)%5===2, rank=i-floor((i+3)/5), visible=oxygen?1:clip(nN-rank);
+const travel=oxygen?1:clip(nN-rank), cx=bx+25.5+travel*(sx+3*sin(13*u+1.7*i)-bx-25.5), cy=by-10+travel*(sy+3*cos(11*u+2.2*i)-by+10);
+dot(cx,cy,5,oxygen?violet:aqua,0.14*visible);
+dot(cx,cy,3.2,oxygen?violet:aqua,0.94*visible);
+}
+box(bx+19,by-10,13,18,blue,0.43,3);
+frame(bx+19,by-10,13,18,blue,1.4,0.9,3);
+arrow(bx+25.5,by-28,bx+25.5,by+31,aqua,1.8,0.40+0.5*sin(pi*u));
+dash(bx+146,by+32,bx+146,by+bh-32,muted,1,0.16);
+for(let i=1;i<6;i++){
+const xx=gx+gw*i/5;
+line(xx,gy-gh,xx,gy,faint,1,0.58);
+}
+for(let i=1;i<6;i++){
+const yy=gy-gh*i/5;
+line(gx,yy,gx+gw,yy,faint,1,0.58);
+}
+arrow(gx,gy,gx+gw+12,gy,muted,1.5,0.84);
+arrow(gx,gy,gx,gy-gh-12,muted,1.5,0.84);
+mark(605,263,"y",ink);
+mark(369,43,"f",ink);
+line(gx,gy,pureX,pureY,blue,2,0.76);
+dash(gx,gy,pureX,gy-gh*(k===0?1:0.96),muted,1.5,0.62);
+ring(pureX,pureY,3,blue,1.4,0.92);
+dash(startX,startY,startX,gy,muted,1,0.52);
+dash(px,py,px,gy,gold,1.3,0.73);
+dash(gx,py,px,py,gold,1.3,0.73);
+line(startX,startY,px,py,aqua,3,0.93);
+ring(startX,startY,5,aqua,1.5,0.9);
+dot(px,py,8,gold,0.18);
+dot(px,py,4.4,gold);
+meter("氮气占比",100*yN,1,"%",blue);
+meter("氮气逸度",value,2,"bar",blue);

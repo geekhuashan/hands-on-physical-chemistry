@@ -1,0 +1,39 @@
+门槛低半格，氧化快多少？
+降低氧化势垒
+左边灰虚线标出原峰顶，青峰示意氧化势垒。取α＝0.5、j₀＝1安培每平方米。x滑到1时，门槛低了半个RT。势垒降幅除以RT就得到正指数0.5，右边金点的jₐ升到约1.65安培每平方米。
+===画面===
+const x = 2*t
+const rate = exp(0.5*x)
+const base = 238
+const peak = 106
+const ya = peak-48*t
+line(45,base,269,base,muted,2)
+dash(68,peak,246,peak,muted,1)
+for(let i=0;i<40;i++){
+const u = i/40
+const v = (i+1)/40
+line(45+224*u,base-(base-ya)*pow(sin(pi*u),2),45+224*v,base-(base-ya)*pow(sin(pi*v),2),aqua,3)
+}
+dot(157,ya,5,aqua)
+mark(157,ya-23,"a",ink)
+if(t>0.14){
+arrow(196,peak,196,ya,red,2)
+}
+arrow(331,238,610,238,muted,2)
+arrow(331,238,331,37,muted,2)
+dash(332,170,595,170,muted,1)
+dash(457,238,457,45,faint,1)
+for(let i=0;i<48;i++){
+const u = i/48
+const v = (i+1)/48
+line(331+252*u,238-68*exp(u),331+252*v,238-68*exp(v),aqua,3)
+}
+dash(331+126*x,238,331+126*x,238-68*rate,gold,1)
+dot(331+126*x,238-68*rate,6,gold)
+mark(307,54,"jₐ",ink)
+mark(306,170,"j₀",ink)
+mark(331,262,"0",muted)
+mark(457,262,"1",muted)
+mark(602,263,"x",ink)
+meter("无量纲电势",x,2,"1",muted)
+meter("氧化电流密度",rate,3,"A/m²",aqua)

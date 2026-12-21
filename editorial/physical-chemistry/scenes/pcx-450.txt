@@ -1,0 +1,76 @@
+三钠出去两钾回来要花多少功？
+内低70mV
+内低90mV
+搬盐过膜|看蓝色三颗钠向膜外上移，青色两颗钾向膜内下移，虚圈保留出发位置。|3\mathrm{Na}^{+}_{in}\to out,\quad2\mathrm{K}^{+}_{out}\to in
+两笔能账|右侧蓝线累计浓差功，紫线累计电学功，三出两进使电学账只剩一份正项。|W=q[RT(3\ln10+2\ln30)+F\Delta\phi]
+读出总功|金点沿总功线向右上移动，到终点将浓差功与电学功相加，切换电位再比较。|W(1)=35.3+96.485\Delta\phi
+假设温度310 K、活度比10和30及电位恒定，70 mV时终点约42.1 kJ/mol；五颗粒子示意搬运，进度代表一摩尔循环的完成比例。
+膜内外搬盐
+累计最低功
+推进泵的搬运
+===画面===
+const u=ease(t,0,0.9), dv=k===0?0.070:0.090;
+const chem=8.314*310*(3*log(10)+2*log(30))/1000, elec=96.485*dv, total=chem+elec;
+const gx=378+218*u, gy=254-4.6*total*u;
+box(22,20,270,112,blue,0.055,16);
+box(22,168,270,112,aqua,0.055,16);
+box(24,134,266,32,muted,0.16,5);
+line(24,134,290,134,muted,2);
+line(24,166,290,166,muted,2);
+for(let i=0;i<18;i++){
+const px=30+14.8*i;
+dot(px,139,3,blue,0.5);
+dot(px,161,3,aqua,0.5);
+line(px,143,px+3,150,faint,1);
+line(px,157,px+3,150,faint,1);
+}
+box(92,119,126,62,ink,0.10,18);
+frame(92,119,126,62,muted,2,1,18);
+box(104,127,48,46,blue,0.13,12);
+box(164,127,42,46,aqua,0.13,12);
+arrow(127,175,127,123,blue,3,0.45);
+arrow(185,125,185,177,aqua,3,0.45);
+mark(57,72,"Na",blue);
+mark(251,230,"K",aqua);
+for(let i=0;i<3;i++){
+const px=104+22*i, py=225-151*u, bend=8*sin(pi*u);
+ring(px,225,8,blue,1,0.4);
+dash(px,216,px,83,blue,1,0.2);
+dot(px+bend,py,8,blue);
+line(px+bend-3,py,px+bend+3,py,ink,1.5);
+line(px+bend,py-3,px+bend,py+3,ink,1.5);
+}
+for(let i=0;i<2;i++){
+const px=173+24*i, py=74+151*u, bend=6*sin(pi*u);
+ring(px,74,8,aqua,1,0.4);
+dash(px,83,px,216,aqua,1,0.2);
+dot(px-bend,py,8,aqua);
+line(px-bend-3,py,px-bend+3,py,ink,1.5);
+line(px-bend,py-3,px-bend,py+3,ink,1.5);
+}
+for(let i=0;i<5;i++){
+const yy=254-46*i;
+line(378,yy,602,yy,faint,1,0.5);
+}
+arrow(378,254,610,254,muted,2);
+arrow(378,254,378,28,muted,2);
+mark(610,275,"q",ink);
+mark(359,34,"W",ink);
+for(let i=0;i<50;i++){
+const a=i/50, b=(i+1)/50, c=min(b,u);
+line(378+218*a,254-4.6*total*a,378+218*b,254-4.6*total*b,muted,1,0.35);
+if(a<u){
+line(378+218*a,254-4.6*chem*a,378+218*c,254-4.6*chem*c,blue,2.5);
+line(378+218*a,254-4.6*elec*a,378+218*c,254-4.6*elec*c,violet,2.5);
+line(378+218*a,254-4.6*total*a,378+218*c,254-4.6*total*c,gold,3);
+}
+}
+dash(gx,254,gx,gy,muted,1,0.7);
+dash(378,gy,gx,gy,muted,1,0.7);
+line(gx,254-4.6*chem*u,gx,gy,violet,5,0.7);
+dot(gx,254-4.6*chem*u,4,blue);
+dot(gx,254-4.6*elec*u,4,violet);
+dot(gx,gy,6,gold);
+ring(596,254-4.6*total,7,gold,1,0.5);
+meter("搬运进度",100*u,0,"%",blue);
+meter("累计功",total*u,1,"kJ/mol",gold);

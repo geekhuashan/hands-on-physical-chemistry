@@ -1,0 +1,30 @@
+负自由能怎么变成正对数？
+滑看两个端点
+上轴金点从水蒸气端向左滑到液态水端，换算式里的负号让下轴蓝点向右移。液态水端的平衡常数十进对数高约2.98，平衡常数约为水蒸气端的950倍。中间位置只示意换算。
+===画面===
+const denominator = 0.008314*298.15*log(10)
+const g = -800.8-17*t
+const x = 524-408*t
+const u = 116+408*t
+arrow(87,87,558,87,muted,2)
+arrow(87,213,558,213,muted,2)
+dash(116,70,116,230,faint,2)
+dash(320,70,320,230,faint,2)
+dash(524,70,524,230,faint,2)
+dash(116,87,524,213,aqua,2,0.65)
+dash(524,87,116,213,violet,2,0.65)
+line(116,77,116,97,aqua,3)
+line(524,77,524,97,violet,3)
+line(116,203,116,223,violet,3)
+line(524,203,524,223,aqua,3)
+arrow(x,99,u,201,red,3)
+ring(x,87,13,gold,2)
+ring(u,213,13,blue,2)
+dot(x,87,7,gold)
+dot(u,213,7,blue)
+mark(51,87,"ΔG",ink)
+mark(51,213,"lgK",ink)
+mark(116,53,"l",aqua)
+mark(524,53,"g",violet)
+meter("标准反应值",g,1,"kJ/mol",gold)
+meter("平衡常数对数",-g/denominator,1,"1",blue)

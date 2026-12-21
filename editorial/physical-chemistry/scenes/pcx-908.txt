@@ -1,0 +1,76 @@
+换盏灯，钻石的峰会移到哪里？
+激发633 nm
+激发532 nm
+固定钻石|上方光束照住同一刻面，收集光进入下方光谱仪，金色窄窗从入射位置向长波侧扫描。|\nu_s=\nu_0-\Delta E/h
+换把尺子|金窗继续右移，右图金点同步沿谱线前进，把当前波长取倒数再与入射波数相减。|\Delta\tilde\nu=10^7(1/\lambda_0-1/\lambda_s)
+找到峰顶|金窗停在彩色峰带上，右图金点抵达同一峰顶，切换光源可见波长变而位移相同。|\lambda_s=\frac{10^7}{10^7/\lambda_0-1332}
+假设室温钻石无明显升温，仅看斯托克斯峰，633纳米激发对应约691.3纳米，光路与峰宽为示意。
+钻石与光谱仪
+波数位移谱
+扫描散射波长
+===画面===
+const u=ease(t,0,0.9), excitation=k===0?633:532, initial=10000000/excitation, shift=1332*u, wavelength=10000000/(initial-shift), peak=10000000/(initial-1332);
+const source=k===0?red:aqua, windowX=48+(wavelength-520)*222/190, peakX=48+(peak-520)*222/190, incidentX=48+(excitation-520)*222/190;
+const graphX=375+shift*225/1600, intensity=exp(-pow((shift-1332)/105,2)/2), graphY=248-169*intensity;
+box(20,18,274,264,faint,0.15,14);
+box(348,18,272,264,faint,0.12,14);
+frame(31,29,252,142,muted,2,0.8,10);
+box(45,42,47,28,source,0.2,5);
+frame(45,42,47,28,source,2,1,5);
+line(52,49,78,49,ink,2,0.65);
+arrow(92,57,145,91,source,4,0.85);
+ring(151,134,25,gold,5,0.95);
+ring(151,134,17,muted,2,0.9);
+box(124,114,54,10,muted,1,3);
+line(130,83,169,83,ink,2);
+line(130,83,118,96,ink,2);
+line(169,83,182,96,ink,2);
+line(118,96,151,123,ink,2);
+line(182,96,151,123,ink,2);
+line(118,96,182,96,blue,2);
+line(130,83,139,96,blue,2);
+line(169,83,163,96,blue,2);
+line(139,96,151,123,blue,2);
+line(163,96,151,123,blue,2);
+arrow(176,100,228,100,source,3,0.85);
+oval(231,100,5,20,blue,0.3);
+line(231,81,231,119,ink,2);
+line(236,100,258,100,muted,3);
+line(258,100,258,177,muted,3);
+arrow(258,137,258,174,aqua,3);
+frame(34,177,246,91,muted,2,1,8);
+box(44,193,230,44,faint,0.5,4);
+for(let i=0;i<74;i++){
+const spectralWavelength=520+i*190/73, spectralX=48+i*222/73, strength=0.06+0.88*exp(-pow((spectralWavelength-peak)/2.4,2)/2);
+line(spectralX,197,spectralX,233,k===0?red:gold,3,strength);
+}
+dash(incidentX,189,incidentX,244,muted,1,0.8);
+frame(windowX-4,190,8,50,gold,2,1,2);
+arrow(incidentX,254,max(incidentX+1,windowX),254,gold,2,0.8);
+for(let i=0;i<6;i++){
+const tickX=48+i*222/5;
+line(tickX,239,tickX,244,muted,1);
+}
+mark(265,254,"λ",ink);
+line(375,248,607,248,muted,2);
+arrow(375,248,375,48,muted,2);
+mark(603,270,"Δν̃",ink);
+mark(365,37,"I",ink);
+for(let i=0;i<5;i++){
+const gridX=375+i*225/4;
+line(gridX,61,gridX,248,faint,1,0.65);
+}
+dash(375+1332*225/1600,69,375+1332*225/1600,248,muted,1,0.8);
+for(let i=0;i<80;i++){
+const a=i*1600/80, b=(i+1)*1600/80, ya=248-169*exp(-pow((a-1332)/105,2)/2), yb=248-169*exp(-pow((b-1332)/105,2)/2);
+line(375+a*225/1600,ya,375+b*225/1600,yb,blue,2,0.4);
+if(b<=shift){
+line(375+a*225/1600,ya,375+b*225/1600,yb,aqua,3,1);
+}
+}
+dash(graphX,graphY,graphX,248,gold,1,0.9);
+dash(375,graphY,graphX,graphY,gold,1,0.45);
+dot(graphX,graphY,5,gold);
+ring(375+1332*225/1600,79,9,aqua,2,0.35+0.65*ease(t,0.7,0.9));
+meter("扫描波长",wavelength,1,"nm",source);
+meter("波数位移",shift,0,"cm⁻¹",aqua);

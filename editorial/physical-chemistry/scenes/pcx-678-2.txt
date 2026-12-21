@@ -1,0 +1,31 @@
+面积怎样换成单层容量？
+扩大孔壁面积
+示意将孔壁分成每格5平方米的小片，每个青绿圆片代表该格可容纳的4微摩尔，圆片之间仍留着缝。蓝色选区从20增至100平方米，容量便从16增至80微摩尔，这就是σ乘A，平方米约掉后留下微摩尔。
+===画面===
+const a=20+80*t;
+const n=0.80*a;
+const edge=95+4.5*a;
+box(95,65,450,180,faint,0.45,5)
+box(95,65,4.5*a,180,blue,0.12,5)
+for(let i=0;i<20;i++){
+const col=i%5;
+const row=floor(i/5);
+const x=95+90*col;
+const y=65+45*row;
+const f=clip((edge-x)/90);
+frame(x,y,90,45,muted,1,0.6)
+ring(x+45,y+22.5,10,muted,1,0.5)
+if(f>0){
+const cx=x+45*f;
+const rx=10*sqrt(f);
+oval(cx,y+22.5,rx,10*sqrt(f),aqua)
+}
+}
+frame(95,65,450,180,blue,2,1,5)
+line(edge,57,edge,253,gold,3)
+dash(95,263,545,263,muted,1)
+arrow(95,263,edge,263,blue,2)
+mark(320,38,"σ",aqua)
+mark(320,283,"A",blue)
+meter("选取面积",a,0,"平方米",blue)
+meter("单层容量",n,1,"微摩尔",aqua)

@@ -1,0 +1,35 @@
+两颗一价铜交接几颗电子？
+推进电子交接
+金点从左侧一价铜移向右侧一价铜。交接完成时，左侧成为二价铜，右侧成为金属铜，随后沉积到铜片上。读数按一摩尔反应计，每消耗两摩尔一价铜，只转移一摩尔电子。
+===画面===
+const move = ease(t,0.08,0.62)
+const settle = ease(t,0.62,1)
+const receiverY = lerp(124,216,settle)
+const donorY = lerp(124,104,move)
+const electronX = lerp(202,416,move)
+const electronY = lerp(114,124,move)-35*sin(pi*move)
+line(94,67,94,231,muted,2)
+arc(112,231,18,pi/2,pi,muted,2)
+line(112,249,528,249,muted,2)
+arc(528,231,18,0,pi/2,muted,2)
+line(546,67,546,231,muted,2)
+line(95,77,545,77,aqua,2,0.45)
+box(323,221,174,22,gold,0.24,5)
+frame(323,221,174,22,gold,2,1,5)
+for(let i=0;i<9;i++){
+line(333+19*i,225,333+19*i,239,gold,1,0.45)
+}
+dash(219,128,401,128,muted,1,0.45)
+dash(432,153,432,203,muted,1,0.45)
+dot(184,donorY,25,blue,0.18)
+ring(184,donorY,25,blue,2)
+dot(432,receiverY,25-9*settle,aqua,0.22)
+ring(432,receiverY,25-9*settle,aqua,2)
+if(t<0.62){
+dot(electronX,electronY,6,gold)
+mark(315,51,"e⁻",gold)
+}
+mark(145,donorY-29,t<0.62?"+":"2+",blue)
+mark(479,receiverY-18,t<0.62?"+":"Cu",ink)
+meter("一价铜余量",2*(1-move),2,"mol",blue)
+meter("已转电子",move,2,"mol",gold)

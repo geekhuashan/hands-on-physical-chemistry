@@ -1,0 +1,34 @@
+两片扣上后算几件？
+推近两片
+示意中，两片蓝色圆片各代表一个A。拖到它们边缘相接，金色托框就带着两片一起走。式子左边的2数的是两片单体，右边的下标2数的是一件A₂里有几片，所以独立运动的粒子从两个变成一个。
+===画面===
+const approach = ease(t,0,0.65)
+const joined = t>=0.65
+const shift = 68*ease(t,0.65,1)
+const d = 105-72*approach
+const x = 284+shift
+const left = x-d
+const right = x+d
+dash(142,193,501,193,faint,2)
+if (joined) {
+box(left-40,93,2*d+80,85,gold,0.22,34)
+frame(left-40,93,2*d+80,85,gold,2,1,34)
+arrow(x-28,214,x+36,214,gold,3)
+} else {
+arrow(left-14,207,left+31,207,blue,3)
+arrow(right+14,207,right-31,207,blue,3)
+}
+dot(left,134,33,blue,0.22)
+ring(left,134,33,blue,2)
+dot(right,134,33,blue,0.22)
+ring(right,134,33,blue,2)
+arc(left,134,25,3.65,5.1,blue,2,0.65)
+arc(right,134,25,3.65,5.1,blue,2,0.65)
+if (joined) {
+mark(x,58,"A₂",ink)
+} else {
+mark(left,78,"A",ink)
+mark(right,78,"A",ink)
+}
+meter("边距比",(2*d-66)/144,2,"无量纲",blue)
+meter("独立粒子",joined?1:2,0,"个",gold)

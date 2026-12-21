@@ -1,0 +1,31 @@
+冰和水汽平衡时还在交换吗？
+推进观察时间
+蓝点从冰面飞出，青点同时落回冰面。示意中每过一轮，两边各过四个水分子，冰里的水量就没变。此时μ_s等于气相化学势，把平衡时的水汽分压p_sub代进气相那一项，就能写出μ_s。
+===画面===
+const cycle=0.10+2.85*t
+const phase=cycle-floor(cycle)
+const count=4*floor(cycle)
+box(54,198,532,61,blue,0.13,8)
+line(54,198,586,198,blue,3)
+for(let i=0;i<28;i++){
+const x=72+18*i
+dot(x,220,4,blue,0.48)
+dot(x+7,240,4,blue,0.35)
+}
+for(let i=0;i<4;i++){
+const x=100+125*i
+const up=194-108*phase
+const down=86+108*phase
+dash(x,193,x,84,blue,1,0.42)
+dash(x+60,84,x+60,193,aqua,1,0.48)
+arrow(x-22,158,x-22,111,blue,2)
+arrow(x+82,111,x+82,158,aqua,2)
+ring(x,up,8,blue,2)
+dot(x,up,4,blue)
+ring(x+60,down,8,aqua,2)
+dot(x+60,down,4,aqua)
+}
+mark(320,49,"μ_g",ink)
+mark(320,280,"μ_s",ink)
+meter("累计飞出",count,0,"个",blue)
+meter("累计落回",count,0,"个",aqua)

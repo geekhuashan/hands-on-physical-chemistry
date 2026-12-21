@@ -1,0 +1,81 @@
+镀铜时发夹边的铜离子够吗？
+补给弱
+补给强
+槽中发夹|沉积电流逐渐加大，发夹边的蓝点变稀，远处槽液的蓝点仍保持原来的密度。|c_b=10\,\mathrm{mol/m^3}
+表面缺料|沿箭头从槽液看向发夹，取贴着镀层的浓度，再除以远处保持恒定的体相浓度。|\frac{a_s}{a_b}\approx\frac{c_s}{c_b}
+电势下移|右图金点随浓度比减小沿对数曲线左下移，纵向虚线量出平衡电势的负向偏移。|\eta\approx\frac{RT}{2F}\ln\frac{c_s}{c_b}
+假设二十五摄氏度下两处活度因子相同，扩散层放大示意，弱补给末态浓度比为零点一，电势约下移二十九点六毫伏。
+镀铜槽剖面
+浓差电势曲线
+调大沉积电流
+===画面===
+const u=ease(t,0,0.92), loss=k==0?0.9:0.5, cs=10*(1-loss*u), q=cs/10, eta=12.85*log(q);
+const edge=170, span=k==0?99:55, gx=381, gy=73, sx=217, sy=5.65;
+const px=gx+sx*q, py=gy-sy*eta, x0=gx+sx, coat=1.8*u;
+box(0,0,640,300,faint);
+box(24,99,266,160,muted,0.16,20);
+box(31,113,252,138,blue,0.15,13);
+box(32,120,250,128,blue,0.1,11);
+line(34,113,280,113,aqua,2,0.62);
+frame(24,99,266,160,muted,2,0.8,20);
+box(24,96,24,8,muted,0.85,4);
+box(266,96,24,8,muted,0.85,4);
+for(let i=0;i<9;i++){
+const yy=121+i*14;
+line(31,yy,31+(i%2==0?10:5),yy,muted,1,0.58);
+}
+for(let i=0;i<15;i++){
+const xx=173+i*7, f=clip((xx-edge)/span), density=1-loss*u*(1-f);
+box(xx-3,116,7,124,aqua,0.12*density,0);
+for(let j=0;j<8;j++){
+const rank=((j*5+i*3)%8+0.5)/8, yy=124+j*15+2*sin(i*2+j);
+dot(xx,yy,2.1,blue,0.82*clip((density-rank)*8));
+}
+}
+for(let i=0;i<6;i++){
+const xx=51+i*11;
+for(let j=0;j<8;j++){
+dot(xx,124+j*15+3*sin(i*2+j),1.9,blue,0.64);
+}
+}
+line(102,32,147,32,ink,2,0.65);
+line(147,32,147,57,ink,2,0.65);
+box(119,53,56,19,muted,0.9,6);
+line(131,71,131,202,ink,7,0.78);
+line(163,71,163,202,ink,7,0.78);
+arc(147,202,16,0,pi,ink,7,0.78);
+line(131,115,131,202,gold,3+coat,0.9);
+line(163,115,163,202,gold,3+coat,0.9);
+arc(147,202,16,0,pi,gold,3+coat,0.9);
+dash(edge+span,118,edge+span,241,aqua,1,0.5);
+line(edge,235,edge+span,235,aqua,1,0.53);
+line(edge,231,edge,239,aqua,1,0.7);
+line(edge+span,231,edge+span,239,aqua,1,0.7);
+const head=edge+5+30*(1-u);
+arrow(head+25,177,head,177,gold,2,0.12+0.8*u);
+line(321,32,321,266,faint,1,0.36);
+for(let i=0;i<5;i++){
+const xx=gx+sx*i/4;
+line(xx,gy,xx,251,faint,1,0.28);
+}
+for(let i=0;i<4;i++){
+const yy=gy+i*56.5;
+line(gx,yy,609,yy,faint,1,0.28);
+}
+arrow(gx,gy,611,gy,muted,1.5,0.9);
+arrow(gx,251,gx,43,muted,1.5,0.9);
+mark(611,49,"q",ink);
+mark(365,35,"η",ink);
+for(let i=0;i<44;i++){
+const a=lerp(1,0.09,i/44), b=lerp(1,0.09,(i+1)/44), c=max(q,min(a,b));
+line(gx+sx*a,gy-sy*12.85*log(a),gx+sx*b,gy-sy*12.85*log(b),blue,2,0.48);
+if(a>q){
+line(gx+sx*a,gy-sy*12.85*log(a),gx+sx*c,gy-sy*12.85*log(c),aqua,3,0.94);
+}
+}
+dash(px,gy,px,py,gold,1.5,0.78);
+dash(gx,py,px,py,gold,1.4,0.48);
+ring(x0,gy,6,ink,1.5,0.75);
+dot(px,py,5,gold,1);
+meter("表面浓度",cs,1,"mol/m³",blue);
+meter("浓差电势",eta,1,"mV",gold);

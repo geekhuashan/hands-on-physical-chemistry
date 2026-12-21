@@ -1,0 +1,38 @@
+多出的50帕怎么算进去？
+从甲调到乙
+左端输入香气分压，右端输入理想分压100帕，灰虚线标出等压液位。甲杯的左侧液面较低，红括线对应50帕压差，γᵢ为1.5。调到乙杯时两侧液面齐平，γᵢ回到1。
+===画面===
+const x = 0.10
+const pStar = 1000
+const ideal = x*pStar
+const p = 150-50*t
+const halfGap = 0.55*(p-ideal)
+const yLeft = 176+halfGap
+const yRight = 176-halfGap
+frame(51,51,209,165,muted,3,1,16)
+box(56,145,199,66,aqua,0.15,11)
+line(56,145,255,145,aqua,2)
+for(let i=0;i<10;i++){
+const cx = 79+37*(i-5*floor(i/5))
+const cy = 168+25*floor(i/5)
+dot(cx,cy,5,i==0?blue:aqua)
+}
+line(355,92,355,233,muted,23)
+line(475,92,475,233,muted,23)
+line(355,233,475,233,muted,23)
+line(355,92,355,233,faint,17)
+line(475,92,475,233,faint,17)
+line(355,233,475,233,faint,17)
+line(355,yLeft,355,233,blue,13)
+line(475,yRight,475,233,blue,13)
+line(355,233,475,233,blue,13)
+dash(320,176,512,176,muted,1.5,0.85)
+if(t<1){
+line(482,yRight,524,yRight,red,1.5)
+line(363,yLeft,524,yLeft,red,1.5)
+line(524,yRight,524,yLeft,red,2)
+}
+mark(355,60,"pᵢ",ink)
+mark(475,60,"p理",ink)
+meter("香气分压",p,0,"帕",blue)
+meter("活度因子",p/ideal,2,"无量纲",gold)

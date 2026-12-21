@@ -1,0 +1,34 @@
+两步为什么同速？
+调高氯气浓度
+蓝点示意第一步留下的H，沿中间通道交给第二步用掉。每交接一个H，上下两步就各生成一份氯化氢。氢原子浓度近似恒定，通道里便没有净积累，所以左边乘积每升每秒等于0.002摩尔时，右边也一样。
+===画面===
+const cCl2 = lerp(0.010,0.040,t)
+const cCl = sqrt(0.01*cCl2/100)
+const rate = 100*cCl*0.020
+const progress = rate/0.002-1
+const carrierY = lerp(119,183,progress)
+frame(105,52,126,77,ink,2,1,12)
+frame(409,171,126,77,ink,2,1,12)
+line(233,90,302,90,blue,3)
+line(302,90,302,210,blue,3)
+line(338,90,338,210,blue,3)
+line(338,210,407,210,blue,3)
+arrow(320,103,320,198,blue,2,0.42)
+dot(320,carrierY,10,blue)
+arrow(50,90,101,90,aqua,3)
+arrow(590,210,539,210,aqua,3)
+arrow(156,131,96,188,gold,3)
+arrow(484,169,544,112,gold,3)
+oval(72,207,29,10,muted,0.18)
+oval(568,93,29,10,muted,0.18)
+oval(72,200,10,6,gold)
+oval(568,86,10,6,gold)
+dot(145,90,7,aqua)
+dot(169,90,7,blue)
+dot(471,210,7,blue)
+dot(495,210,7,aqua)
+mark(168,30,"k₂",ink)
+mark(472,270,"k₃",ink)
+mark(370,150,"H",blue)
+meter("第一步速率",rate,4,"mol/(L·s)",blue)
+meter("第二步速率",rate,4,"mol/(L·s)",gold)

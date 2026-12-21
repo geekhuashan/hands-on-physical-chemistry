@@ -1,0 +1,30 @@
+反应常数没变，产物为何变少？
+调快失活
+槽内蓝点表示激发态平台浓度。吸光生成速率J固定，失活加快使总速率常数翻倍，平台浓度减半。反应常数保持不变，青绿箭头所示的产物速率也减半，紫箭头所示的失活速率则增大。
+===画面===
+const kd=8000+10000*t
+const total=2000+kd
+const concentration=10000/total
+const product=2*concentration
+const loss=10-product
+frame(91,86,164,128,blue,2,0.85,15)
+arrow(29,150,82,150,blue,3)
+mark(54,121,"J",blue)
+mark(173,62,"c*",blue)
+for(let i=0;i<20;i++){
+const row=floor(i/5)
+const col=i-5*row
+const pair=floor(i/2)
+const rank=i-2*pair==0?pair:10+pair
+dot(111+31*col,105+30*row,6,blue,clip(20*concentration-rank))
+}
+line(255,150,300,150,blue,3)
+line(300,150,332,104,aqua,3)
+line(300,150,332,196,violet,3)
+dot(300,150,4,blue)
+arrow(332,104,332+31*product,104,aqua,4)
+arrow(332,196,332+31*loss,196,violet,4)
+mark(375,72,"rₚ",aqua)
+mark(375,227,"r_d",violet)
+meter("平台浓度",concentration,2,"nmol/L",blue)
+meter("产物速率",product,2,"μmol/(L·s)",aqua)

@@ -1,0 +1,36 @@
+少半纳米为何多约167倍？
+削薄绝缘层
+灰轮廓固定在3.0纳米，右端红色区域是薄层少走的Δd。削到2.5纳米时，分子比分母少乘一段衰减，共同因子约去，只留下正指数2κΔd。比值约167，乘回原先约4.6×10⁻¹⁴的指数因子，仍很小。
+===画面===
+const removed=0.50*t
+const d=3.0-removed
+const decay=5.12
+const start=88
+const full=538
+const edge=start+150*d
+box(start,108,450,106,faint,0.6)
+box(start,108,edge-start,106,aqua,0.23)
+for(let i=0;i<30;i++){
+const x=start+15*i+7.5
+if(x<edge){
+line(x,111,x,211,aqua,1,0.44)
+}else{
+line(x,111,x,211,red,1,0.55)
+}
+}
+box(edge,108,full-edge,106,red,0.14)
+frame(start,108,450,106,muted,2)
+line(start,108,start,214,aqua,3)
+line(edge,108,edge,214,gold,4)
+dash(edge,75,edge,107,gold,1)
+dash(full,75,full,107,muted,1)
+if(full-edge>12){
+arrow(full,75,edge,75,red,2)
+}
+mark((edge+full)/2,48,"Δd",red)
+line(start,239,edge,239,muted,1)
+line(start,232,start,246,muted,1)
+line(edge,232,edge,246,gold,2)
+mark((start+edge)/2,265,"d",ink)
+meter("薄层厚度",d,2,"nm",gold)
+meter("薄厚透射比",exp(2*decay*removed),0,"倍",red)

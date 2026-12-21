@@ -1,0 +1,39 @@
+两段绳怎样读成两把尺？
+挪动绳结
+上方两段绳在金点相接，下方以灰色的核距R作尺。把绳首尾相接，总长始终为6，除以2得ξ为3。再把两绳左端对齐，金色段是青绳比蓝绳多出的长度，除以2得η，终点为0.5。
+===画面===
+const rA=3+0.5*t
+const rB=3-0.5*t
+const c=31
+const left=320-c
+const right=320+c
+const x=320+1.5*c*t
+const y=125-c*sqrt(8-2*t*t)
+const join=110+70*rA
+const shortEnd=110+70*rB
+dash(180,125,460,125,faint,2)
+line(left,125,right,125,muted,3)
+line(left,125,x,y,aqua,5)
+line(right,125,x,y,blue,5)
+dot(left,125,6,ink)
+dot(right,125,6,ink)
+dot(x,y,7,gold)
+mark((left+x)/2-28,(125+y)/2-7,"rA",aqua)
+mark((right+x)/2+28,(125+y)/2-7,"rB",blue)
+line(110,161,250,161,muted,3)
+line(110,154,110,168,muted,2)
+line(250,154,250,168,muted,2)
+mark(180,141,"R",muted)
+line(110,199,join,199,aqua,6)
+line(join,199,530,199,blue,6)
+dot(join,199,4,ink)
+mark(567,199,"ξ",ink)
+line(110,235,join,235,aqua,5)
+line(110,252,shortEnd,252,blue,5)
+dash(shortEnd,252,shortEnd,235,muted,1)
+if(t>0){
+line(shortEnd,252,join,252,gold,5)
+}
+mark(567,244,"η",ink)
+meter("和除核距",(rA+rB)/2,2,"无量纲",aqua)
+meter("差除核距",(rA-rB)/2,2,"无量纲",gold)

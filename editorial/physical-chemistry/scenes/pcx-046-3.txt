@@ -1,0 +1,30 @@
+两笔功相减，图上剩哪块？
+展开体积差
+两笔功对应的面积扫过同一段体积。蓝色的共同部分相减后抵消，只余紫色长方形。它的高是pₕ减pₗ，宽到终点是0.20升。20千帕乘这段宽得4焦耳，晚卸多向外做功，空气账上的差就是−4焦耳。
+===画面===
+const dv=0.02+0.18*t
+const x=164+390*dv/0.20
+box(164,89,x-164,30,violet,0.55)
+box(164,119,x-164,150,blue,0.20)
+arrow(116,269,116,37,muted,2)
+arrow(116,269,599,269,muted,2)
+dash(116,89,554,89,muted,1)
+dash(116,119,554,119,muted,1)
+dash(164,89,164,269,muted,1)
+dash(554,89,554,269,muted,1)
+line(164,89,x,89,violet,3)
+line(164,119,x,119,blue,2)
+line(x,89,x,119,violet,3)
+line(x,119,x,269,blue,2,0.55)
+dot(x,89,4,gold)
+dot(x,119,4,gold)
+line(164,65,164,79,muted,1)
+line(x,65,x,79,muted,1)
+line(164,70,x,70,violet,2)
+mark((164+x)/2,46,"ΔV",violet)
+mark(78,43,"p",muted)
+mark(82,86,"pₕ",violet)
+mark(82,127,"pₗ",blue)
+mark(599,239,"V",muted)
+meter("扫过体积",dv,2,"L",blue)
+meter("两趟功差",-20*dv,1,"J",violet)

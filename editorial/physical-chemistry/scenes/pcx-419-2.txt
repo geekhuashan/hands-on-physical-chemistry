@@ -1,0 +1,34 @@
+两摩尔电子怎么换成库仑？
+送入电子
+示意图里，每条槽填满就记一摩尔电子，蓝色填充表示已转移的量。第一条满时累计96500库仑，两条满时累计193000库仑。n数一摩尔反应有几摩尔电子，F给出每摩尔电子的电量，两者相乘就是qₘ。
+===画面===
+const fraction=lerp(0.15,1,t)
+const moles=2*fraction
+const first=min(1,moles)
+const second=max(0,moles-1)
+const left=117
+const span=380
+frame(108,69,398,150,ink,2,14)
+line(109,144,505,144,muted,2)
+box(left,83,span,46,faint,0.65,6)
+box(left,159,span,46,faint,0.65,6)
+box(left,83,span*first,46,blue,0.24,6)
+box(left,159,span*second,46,blue,0.24,6)
+for(let i=0;i<20;i++){
+const x=left+(i+0.5)*span/20
+const fill1=clip(20*first-i)
+const fill2=clip(20*second-i)
+ring(x,106,5,muted,1,0.55)
+ring(x,182,5,muted,1,0.55)
+dot(x,106,4.5,blue,fill1)
+dot(x,182,4.5,blue,fill2)
+}
+arrow(52,106,98,106,blue,2)
+mark(67,74,"e⁻",blue)
+line(527,83,527,129,muted,2)
+line(520,83,534,83,muted,2)
+line(520,129,534,129,muted,2)
+mark(554,106,"F",ink)
+mark(303,248,"qₘ",blue)
+meter("已转移电子",moles,2,"mol",blue)
+meter("累计电量",96500*moles,0,"C",blue)

@@ -1,0 +1,81 @@
+车灯亮两小时，电池酸会淡多少？
+1安放1小时
+1安放2小时
+车灯取电|沿着外线追踪金色电子，从左极板经过车灯到右极板，再用电流乘时间算通过的电荷。|Q=I\Delta t
+极板反应|青色标记向两块极板靠拢，紫色沉积逐渐增多，每通过一摩尔电子就耗一摩尔酸并补一摩尔水。|n_{\rm acid}=n_{\rm water}=Q/F
+酸液变淡|顺着右图金点往下看，先从酸里扣掉耗量，再从液体总量扣掉耗酸并加回生成的水，最后相除。|w=\frac{35-98.08n}{100-80.06n}
+假设单格起初有一百克均匀酸液，恒温且一安培电流全用于放电反应，一小时末读到酸质量分数约32.3%，粒子和沉积均为示意。
+车灯与单格
+酸质量分数
+延长放电时间
+===画面===
+const u=ease(t,0,0.94), charge=3600*(1+k)*u, mol=charge/96485;
+const fraction=100*(35-98.08*mol)/(100-80.06*mol), px=375+219*charge/7200, py=58+30*(35-fraction);
+box(0,0,640,300,faint);
+line(320,25,320,275,faint,1,0.55);
+box(43,107,228,153,muted,0.15,13);
+box(51,148,212,103,blue,0.13,6);
+line(53,148,261,148,blue,2,0.68);
+for(let j=0;j<6;j++){
+line(253,160+15*j,263,160+15*j,muted,1,0.55);
+}
+frame(43,107,228,153,muted,2,0.9,13);
+box(70,116,24,123,muted,0.86,4);
+box(222,116,24,123,blue,0.68,4);
+for(let j=0;j<8;j++){
+line(74,127+14*j,89,127+14*j,ink,1,0.28);
+line(227,127+14*j,242,127+14*j,ink,1,0.28);
+}
+line(82,118,82,63,muted,3);
+line(234,118,234,63,muted,3);
+line(82,63,137,63,muted,3);
+line(179,63,234,63,muted,3);
+arrow(93,63,125,63,gold,2,0.8);
+arrow(191,63,223,63,gold,2,0.8);
+oval(158,62,34,34,gold,0.09);
+ring(158,62,21,gold,2,0.95);
+line(137,63,150,63,gold,2);
+line(150,63,155,56,gold,2);
+line(155,56,161,69,gold,2);
+line(161,69,167,63,gold,2);
+line(167,63,179,63,gold,2);
+line(158,32,158,25,gold,2,0.78);
+line(137,38,132,32,gold,2,0.78);
+line(179,38,184,32,gold,2,0.78);
+for(let j=0;j<2;j++){
+const travel=u*1040*(1+k)+j*13, s=travel-262*floor(travel/262);
+const ex=s<55?82:s<207?82+s-55:234, ey=s<55?118-s:s<207?63:63+s-207;
+dot(ex,ey,3.2,gold);
+}
+for(let j=0;j<6;j++){
+const p=clip(charge/1200-j), yy=164+j*14, incoming=clip(p/0.78), deposit=ease(p,0.75,1), offset=5*(j-2*floor(j/2));
+dot(136+offset-(39+offset)*incoming,yy,3.6,aqua,1-deposit);
+dot(182-offset+(37+offset)*incoming,yy,3.6,aqua,1-deposit);
+oval(94+5*deposit,yy,1+6*deposit,4,violet,deposit);
+oval(222-5*deposit,yy,1+6*deposit,4,violet,deposit);
+ring(211-16*deposit,yy-3,2.6,blue,1.4,deposit);
+ring(215-12*deposit,yy+3,2.6,blue,1.4,deposit);
+}
+for(let j=0;j<5;j++){
+line(375,58+45*j,601,58+45*j,faint,1,0.52);
+}
+arrow(375,250,602,250,muted,1.6);
+arrow(375,250,375,35,muted,1.6);
+mark(360,40,"w",ink);
+mark(605,269,"Q",ink);
+for(let j=0;j<48;j++){
+const q0=150*j, q1=q0+150, n0=q0/96485, n1=q1/96485;
+const y0=58+30*(35-100*(35-98.08*n0)/(100-80.06*n0)), y1=58+30*(35-100*(35-98.08*n1)/(100-80.06*n1));
+line(375+219*q0/7200,y0,375+219*q1/7200,y1,blue,2,0.38);
+}
+for(let j=0;j<48;j++){
+const q0=charge*j/48, q1=charge*(j+1)/48, n0=q0/96485, n1=q1/96485;
+const y0=58+30*(35-100*(35-98.08*n0)/(100-80.06*n0)), y1=58+30*(35-100*(35-98.08*n1)/(100-80.06*n1));
+line(375+219*q0/7200,y0,375+219*q1/7200,y1,aqua,2.6);
+}
+dash(px,py,px,250,gold,1,0.65);
+dash(375,py,px,py,gold,1,0.65);
+ring(375,58,5,ink,1.4,0.85);
+dot(px,py,4.4,gold);
+meter("通过电荷",charge/1000,3,"kC",blue);
+meter("酸质量分数",fraction,1,"%",gold);

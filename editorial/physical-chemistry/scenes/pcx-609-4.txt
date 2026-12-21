@@ -1,0 +1,27 @@
+甲快一倍，遇见速度快多少？
+加快甲扩散
+蓝圈表示半径固定为0.50纳米的接触球面。金箭头越长，表示单位面积上流入越快。甲的扩散系数翻倍，乙保持原值，两者的扩散系数之和增至原来的1.5倍，所以相遇速率常数也增加一半。
+===画面===
+const radius = 0.50e-9
+const diffusion = (2+t)*1e-9
+const avogadro = 6.022e23
+const rate = 4*pi*avogadro*radius*diffusion
+const reach = 36*diffusion/2e-9
+dot(320,150,65,blue,0.1)
+oval(320,150,65,23,blue,0.13)
+ring(320,150,65,blue,2)
+line(320,150,369,150,blue,2)
+arrow(369,150,385,150,blue,2)
+dot(320,150,9,ink)
+mark(354,177,"R",blue)
+for(let i=0;i<10;i++){
+const a = (i+0.5)*pi/5
+const ux = cos(a)
+const uy = sin(a)
+const start = 68+reach
+arrow(320+start*ux,150+start*uy,320+68*ux,150+68*uy,gold,3)
+}
+dash(462,150,516,150,muted,1)
+mark(548,150,"k_D",gold)
+meter("扩散系数和",diffusion/1e-9,2,"10⁻⁹ m²/s",blue)
+meter("相遇常数",rate/1e9,4,"km³/mol/s",gold)

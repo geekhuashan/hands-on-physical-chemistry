@@ -1,0 +1,83 @@
+单键转一圈要翻过几道坡？
+势垒 12 kJ/mol
+势垒 6 kJ/mol
+沿键看|从耳机线的弯曲处放大到乙烷模型，转动青色后三叶，观察它们怎样从重合转入空隙。|\varphi=0^\circ\to360^\circ
+三次起伏|后三叶每转过三分之一圈就回到同样的排布，右侧金点随之走过一段相同的起伏。|V(\varphi)=\frac{V_3}{2}(1+\cos3\varphi)
+同角比能|沿右图左侧的紫色竖线看三十度，切低势垒后紫点降到一半，三个谷底的位置不变。|V(30^\circ)=\frac{V_3}{2}
+线弯为示意，乙烷型模型假设只改变二面角，势垒取十二千焦每摩尔时，转到三十度读得六千焦每摩尔。
+耳机线与键轴
+转角与势能
+转动后三叶
+===画面===
+const u=ease(t,0,0.94), phi=2*pi*u, barrier=k===0?12:6;
+const energy=barrier*(1+cos(3*phi))/2, cx=153, cy=186;
+const gx=372, gy=237, span=231, scale=13, px=gx+span*u, py=gy-scale*energy;
+const refX=gx+span/12, refY=gy-scale*barrier/2;
+box(0,0,640,300,faint);
+line(321,28,321,272,faint,1,0.55);
+for(let i=0;i<36;i++){
+const a=i/36,b=(i+1)/36, xa=48+182*a, xb=48+182*b, ya=49+37*sin(pi*a)*sin(pi*a), yb=49+37*sin(pi*b)*sin(pi*b);
+line(xa,ya,xb,yb,muted,10);
+line(xa,ya-1,xb,yb-1,blue,5,0.78);
+}
+box(30,42,21,14,muted,1,3);
+box(21,45,12,8,gold,1,2);
+line(27,45,27,53,muted,1);
+box(228,39,30,20,muted,1,7);
+box(250,43,19,12,blue,0.85,5);
+line(234,45,244,45,ink,1,0.64);
+line(234,49,244,49,ink,1,0.64);
+line(234,53,244,53,ink,1,0.64);
+ring(139,85,12,violet,2,0.9);
+dash(130,93,77,139,violet,1,0.48);
+dash(148,93,225,139,violet,1,0.48);
+ring(cx,cy,88,faint,1,0.75);
+ring(cx,cy,32,aqua,2,0.84);
+for(let i=0;i<3;i++){
+const a=-pi/2+i*2*pi/3, b=a+phi;
+const sx=cx+81*cos(a), sy=cy+81*sin(a);
+dash(cx+33*cos(a),cy+33*sin(a),sx,sy,aqua,1,0.35);
+ring(sx,sy,5,aqua,1,0.55);
+line(cx+32*cos(b),cy+32*sin(b),cx+81*cos(b),cy+81*sin(b),aqua,4);
+dot(cx+81*cos(b),cy+81*sin(b),5,aqua);
+}
+for(let i=0;i<3;i++){
+const a=-pi/2+i*2*pi/3, x=cx+60*cos(a), y=cy+60*sin(a);
+line(cx,cy,x,y,blue,4);
+dot(x,y,6,blue);
+dot(x,y,2,ink,0.8);
+}
+dot(cx,cy,9,blue);
+dot(cx,cy,3,ink);
+arc(cx,cy,72,-pi/2,-pi/2+phi,gold,2,0.68);
+dot(cx+72*sin(phi),cy-72*cos(phi),4,gold);
+for(let i=0;i<3;i++){
+const x=gx+span*(2*i+1)/6;
+dash(x,62,x,gy,faint,1,0.85);
+dot(x,gy,3,aqua,0.78);
+}
+for(let i=0;i<3;i++){
+const y=gy-6*scale*i;
+line(gx,y,603,y,faint,1,0.74);
+}
+arrow(gx,gy,gx,59,muted,2);
+arrow(gx,gy,615,gy,muted,2);
+mark(358,56,"V",ink);
+mark(610,260,"φ",ink);
+dash(refX,gy,refX,refY,violet,1,0.9);
+dash(gx,py,px,py,gold,1,0.42);
+dash(px,gy,px,py,gold,1,0.62);
+for(let i=0;i<96;i++){
+const a=i/96,b=(i+1)/96,c=max(a,min(b,u));
+const ya=gy-scale*barrier*(1+cos(6*pi*a))/2,yb=gy-scale*barrier*(1+cos(6*pi*b))/2,yc=gy-scale*barrier*(1+cos(6*pi*c))/2;
+line(gx+span*a,ya,gx+span*b,yb,blue,2,0.7);
+if(c>a){
+line(gx+span*a,ya,gx+span*c,yc,aqua,3);
+}
+}
+dot(refX,refY,4,violet);
+dot(gx,gy-scale*barrier,3,ink,0.8);
+dot(px,py,7,gold,0.25);
+dot(px,py,4,gold);
+meter("转角",360*u,1,"°",blue);
+meter("摩尔势能",energy,2,"kJ/mol",blue);

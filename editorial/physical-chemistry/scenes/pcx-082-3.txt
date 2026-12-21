@@ -1,0 +1,38 @@
+为什么添糖还要扣一笔？
+缩小添糖薄片
+按文末假设，加 0.010 摩尔糖时，右侧金片按新 L 记 34 焦，左边红边是旧糖重算后扣掉的 4 焦。把两块面积各除以添糖量，再让金片收窄，金片那项趋向眼下的 L，红边那项带负号，趋向 −rL′。
+===画面===
+const sugar=0.020
+const added=0.010-0.008*t
+const ratio=1.00/sugar
+const nextRatio=1.00/(sugar+added)
+const average=4.00-20.0/ratio
+const nextAverage=4.00-20.0/nextRatio
+const gain=1000*added*nextAverage
+const loss=1000*sugar*(nextAverage-average)
+const left=107
+const middle=385
+const right=middle+(middle-left)*added/sugar
+const bottom=226
+const oldTop=bottom-47*average
+const newTop=bottom-47*nextAverage
+box(left,newTop,middle-left,bottom-newTop,blue,0.22)
+box(left,oldTop,middle-left,newTop-oldTop,red,0.58)
+box(middle,newTop,right-middle,bottom-newTop,gold,0.62)
+frame(left,newTop,middle-left,bottom-newTop,blue,2)
+frame(middle,newTop,right-middle,bottom-newTop,gold,2)
+dash(left,oldTop,middle,oldTop,red,1)
+arrow(247,34,247,(oldTop+newTop)/2,red,2)
+line(83,oldTop,83,bottom,muted,2)
+line(77,oldTop,89,oldTop,muted,2)
+line(77,bottom,89,bottom,muted,2)
+mark(55,(oldTop+bottom)/2,"L",ink)
+line(left,246,middle,246,muted,2)
+line(middle,246,right,246,gold,2)
+line(left,240,left,252,muted,2)
+line(middle,240,middle,252,muted,2)
+line(right,240,right,252,gold,2)
+mark((left+middle)/2,270,"nₛ",ink)
+mark((middle+right)/2,270,"Δnₛ",ink)
+meter("新糖记账",gain,1,"J",gold)
+meter("旧糖改账",loss,1,"J",red)

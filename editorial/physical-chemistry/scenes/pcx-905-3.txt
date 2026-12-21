@@ -1,0 +1,34 @@
+降下去的波形为何不算？
+调高角频率
+示意取v＝1。x把初态分成两支，蓝色降到第零级，和目标波形的重叠为零。紫色升到第二级，与目标完全重合，留下√2。角频率加倍时，紫色波形的横向尺度和位移矩阵元都缩到原来的约七成。
+===画面===
+const omega = 5e14*(1+t)
+const length = sqrt(1.055e-34/(2*1.60e-27*omega))*1e12
+const element = sqrt(2)*length
+const scale = 5*length
+line(57,150,212,150,muted,1)
+line(334,88,562,88,muted,1)
+line(334,232,562,232,muted,1)
+arrow(207,143,328,88,violet,3)
+arrow(207,157,328,229,blue,3)
+mark(261,94,"a†",violet)
+mark(261,216,"a",blue)
+mark(69,116,"v",ink)
+mark(589,88,"v+1",ink)
+mark(589,232,"v−1",ink)
+for(let i=0;i<64;i++){
+const z = (i-32)/15
+const w = z+1/15
+const a = exp(-z*z/2)
+const b = exp(-w*w/2)
+line(133+32*z,150-33*z*a,133+32*w,150-33*w*b,gold,2)
+line(449+scale*z,88-18*(2*z*z-1)*a,449+scale*w,88-18*(2*w*w-1)*b,violet,5)
+line(449+scale*z,88-18*(2*z*z-1)*a,449+scale*w,88-18*(2*w*w-1)*b,gold,1.5)
+line(449+scale*z,232-24*a,449+scale*w,232-24*b,blue,2)
+}
+dash(449,122,449,158,muted,1)
+dash(449+5*element,122,449+5*element,158,muted,1)
+arrow(449,149,449+5*element,149,violet,2)
+mark(416,149,"√2",ink)
+meter("角频率",omega/1e14,1,"10¹⁴ rad/s",blue)
+meter("位移矩阵元",element,2,"pm",violet)

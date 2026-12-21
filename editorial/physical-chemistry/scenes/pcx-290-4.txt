@@ -1,0 +1,24 @@
+负号怎么指向正反应？
+改变压缩程度
+各压缩状态的金点对齐以便比较斜率。横轴ξ向右表示正向反应。比值Q′／K从一降到一半时，恒温恒压下的局部斜率ΔᵣG′由零变负，短线向右下倾，表示正向迈一小步会使G降低。
+===画面===
+const ratio=1-0.5*t
+const slope=8.314*298*log(ratio)/1000
+const tilt=-36*slope
+const sy=157-tilt
+const ey=157+tilt
+arrow(127,245,552,245,muted,2)
+arrow(127,245,127,36,muted,2)
+mark(580,246,"ξ",ink)
+mark(103,40,"G",ink)
+dash(128,157,531,157,muted,1)
+dash(320,160,320,244,muted,1)
+line(198,sy,442,ey,blue,4)
+arrow(320,157,420,157+tilt*100/122,gold,3)
+dot(320,157,6,gold)
+if(t>0){
+dash(442,157,442,ey,muted,1)
+line(433,ey,451,ey,red,2)
+}
+meter("商常数比",ratio,2,"1",blue)
+meter("反应自由能",slope,2,"kJ/mol",gold)

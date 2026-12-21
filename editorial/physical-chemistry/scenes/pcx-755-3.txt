@@ -1,0 +1,37 @@
+七成线上能留几格水？
+拖到七成线
+紫线是示意的七成阈值 φc。线下十个等体积格里，金色占七格，水就占三格，所以四十毫升乘以三除以七，约剩十七点一毫升。青色液面碰到紫线时，右侧括号从起始水位量到当前水位，正好读出约四十二点九毫升。
+===画面===
+const out = 30 + 15 * t
+const oil = 40
+const water = 60 - out
+const phi = 0.70
+const cell = 2.1 * oil / 7
+const bottom = 258
+const join = bottom - 2.1 * oil
+const initial = join - 2.1 * 60
+const surface = join - 2.1 * water
+const threshold = bottom - 2.1 * oil / phi
+box(185,join,232,bottom-join,gold,0.48)
+box(185,surface,232,join-surface,aqua,0.32)
+line(185,initial-6,185,bottom,ink,3)
+line(417,initial-6,417,bottom,ink,3)
+line(185,bottom,417,bottom,ink,3)
+for(let i=1;i<10;i++){
+const y = bottom - i * cell
+line(185,y,417,y,i<7?gold:muted,1,i<7?0.75:0.55)
+}
+line(185,join,417,join,gold,2)
+dash(185,initial,491,initial,muted,1)
+line(185,surface,417,surface,aqua,3)
+dash(417,surface,491,surface,aqua,1)
+dash(139,threshold,435,threshold,violet,2)
+line(491,initial,491,surface,blue,2)
+line(484,initial,498,initial,blue,2)
+line(484,surface,498,surface,blue,2)
+mark(109,threshold,"φc",violet)
+mark(305,72,"w₀",muted)
+mark(305,216,"Vₒ",ink)
+mark(534,(initial+surface)/2,"out",blue)
+meter("剩余水相",water,1,"mL",aqua)
+meter("累计排液",out,1,"mL",blue)

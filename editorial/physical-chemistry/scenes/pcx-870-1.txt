@@ -1,0 +1,33 @@
+小段缩短，怎么读出变化率？
+缩短圆周小段
+示意取固定ρ、z处的ψ＝cosφ。蓝线上金点固定在π/3，另一点逐渐靠近，金色割线便贴近紫色切线。小段从0.8缩到0.02弧度，差商趋近−0.866，这就是∂ψ/∂φ。算符再乘−iℏ，才换成角动量的量纲。
+===画面===
+const a=pi/3;
+const d=lerp(0.8,0.02,t);
+const b=a+d;
+const q=(cos(b)-cos(a))/d;
+const xa=80+140*a;
+const ya=160-95*cos(a);
+const xb=80+140*b;
+const yb=160-95*cos(b);
+line(65,160,565,160,muted,1.5);
+line(80,265,80,35,muted,1.5);
+dash(xa,ya,xa,160,faint,1.5);
+dash(xb,yb,xb,160,faint,1.5);
+for(let i=0;i<80;i++){
+const u=pi*i/80;
+const v=pi*(i+1)/80;
+line(80+140*u,160-95*cos(u),80+140*v,160-95*cos(v),blue,3);
+}
+line(xa-95,ya-95*sin(a)*95/140,xa+175,ya+175*sin(a)*95/140,violet,2);
+line(xa-95,ya+95*q*95/140,xb+65,yb-65*q*95/140,gold,3);
+line(xa,ya,xb,ya,aqua,2);
+line(xb,ya,xb,yb,red,2);
+dot(xa,ya,5,gold);
+dot(xb,yb,5,gold);
+mark(580,160,"φ",ink);
+mark(80,25,"ψ",ink);
+mark((xa+xb)/2,ya-23,"Δφ",aqua);
+mark(xb+28,(ya+yb)/2,"Δψ",red);
+meter("角度小段",d,3,"rad",aqua);
+meter("差商",q,3,"",gold);

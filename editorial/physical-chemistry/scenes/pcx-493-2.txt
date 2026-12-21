@@ -1,0 +1,34 @@
+一份氧为什么要数四份电子？
+调大来氧通量
+左侧两处铁各交出两个金色电子，四条路径都指向右侧的氧分子。来氧通量加倍，电子通量也加倍。把氧通量乘四再乘法拉第常数，就得到腐蚀电流密度。
+===画面===
+const flux = 2e-9/(2-t)
+const current = 4*96485*flux
+const travel = -log(1-t/2)/log(2)
+const distance = 36+160*flux/2e-9
+box(55,47,153,206,ink,0.10,10)
+frame(55,47,153,206,ink,2,10)
+ring(143,96,23,red,3)
+ring(143,204,23,red,3)
+line(166,96,199,96,red,2)
+line(166,204,199,204,red,2)
+line(199,75,199,117,red,2)
+line(199,183,199,225,red,2)
+oval(532,150,66,82,aqua,0.13)
+ring(532,134,15,aqua,3)
+ring(532,166,15,aqua,3)
+for(let i=0;i<4;i++){
+const startY = 75+42*i+24*floor(i/2)
+const endY = 108+28*i
+const reach = distance/267
+const phase = travel+i/4-floor(travel+i/4)
+dash(199,startY,466,endY,muted,2)
+arrow(199,startY,199+distance,startY+(endY-startY)*reach,gold,3)
+dot(199+distance*phase,startY+(endY-startY)*reach*phase,5,gold)
+arrow(466,endY,510,136+9*i,aqua,2)
+}
+mark(89,150,"Fe",ink)
+mark(314,36,"e⁻",ink)
+mark(532,255,"O₂",ink)
+meter("氧通量",flux*1e9,2,"nmol/(m²·s)",aqua)
+meter("腐蚀电流密度",current*1e3,3,"mA/m²",gold)

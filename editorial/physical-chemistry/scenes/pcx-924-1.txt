@@ -1,0 +1,32 @@
+为什么单张权重要除以Q？
+升高温度
+示意把Eₐ取作能量零点，蓝片权重就是1。下方括线的全长Q包含两张蓝片和八张青片。升到600 K时，金框圈住的一张青片宽半格，全长有六格，所以这张的Pⱼ是十二分之一。
+===画面===
+const temperature=300+300*t
+const ratio=exp(-300*log(4)/temperature)
+const weight=2+8*ratio
+const unit=86
+const left=(640-unit*weight)/2
+const right=left+unit*weight
+const tile=unit*ratio
+const selected=left+5*tile+2*unit
+box(left,103,unit*weight,74,faint,0.36,5)
+for(let i=0;i<2;i++){
+const x=left+i*unit
+box(x+2,108,unit-4,64,blue,0.24,4)
+frame(x+2,108,unit-4,64,blue,2,0.85,4)
+}
+for(let i=0;i<8;i++){
+const x=left+2*unit+i*tile
+box(x+2,108,tile-4,64,aqua,0.32,3)
+frame(x+2,108,tile-4,64,aqua,2,0.85,3)
+}
+frame(selected+1,106,tile-2,68,gold,3,1,4)
+line(selected+tile/2,88,selected+tile/2,101,gold,2)
+mark(selected+tile/2,68,"Pⱼ",ink)
+line(left,204,right,204,muted,2)
+line(left,196,left,213,muted,2)
+line(right,196,right,213,muted,2)
+mark((left+right)/2,232,"Q",ink)
+meter("总权重",weight,2,"1",blue)
+meter("单态概率",100*ratio/weight,2,"%",gold)

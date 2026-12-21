@@ -1,0 +1,83 @@
+半瓶水，甲换成乙会混匀吗？
+χ＝2.197
+χ＝1.8
+逐瓶换配方|每瓶的水都占总摩尔数的一半，滑动时把甲逐步换成乙，右下金点横穿整排配方。|u=x_A+x_B=\frac12
+扣去斜坡|看右上曲线，换甲乙只会给自由能加上随基底总份额线性变化的一项，扣去它就能比较弯曲。|f''(u)=\frac1u+\frac1{1-u}-2\chi
+看线判分层|有青色公切线时，两端读出两层的基底份额，下图色带贯通全宽；曲线处处上弯时只有一层。|f'(\tfrac14)=f'(\tfrac34)=0\quad(\chi=2\ln3)
+示意中假设两层摩尔体积相等，主算例的富水层含水百分之七十五，恰占瓶中液体高度的一半。
+平衡后的小瓶
+自由能与相区
+把甲换成乙
+===画面===
+const q=ease(t,0,0.94), r=1-q, chi=k===0?2*log(3):1.8;
+const fMid=-log(2)+chi/4, fEdge=0.25*log(0.25)+0.75*log(0.75)+chi*0.1875;
+const mix=(r>0?r*log(r):0)+(q>0?q*log(q):0);
+const xL=378, xR=599, span=xR-xL, plotY=43, scale=402;
+const currentX=xL+span*r, guide=ease(t,0.34,0.65);
+box(81,81,156,178,blue,0.16,23);
+box(91,103,136,146,aqua,0.11,14);
+if(k===0){
+box(91,103,136,73,violet,0.15,9);
+box(91,176,136,73,blue,0.27,9);
+line(92,176,226,176,ink,2,0.86);
+}
+frame(81,81,156,178,ink,2,0.87,23);
+line(92,103,226,103,aqua,2,0.86);
+line(96,119,96,232,ink,2,0.18);
+box(117,49,84,36,muted,0.33,7);
+frame(117,49,84,36,muted,2,0.92,7);
+for(let i=0;i<7;i++){
+const capX=126+11*i;
+line(capX,55,capX,72,ink,1,0.35);
+}
+for(let i=0;i<8;i++){
+const tickY=111+18*i, tickW=i%2===0?13:7;
+line(239,tickY,239+tickW,tickY,muted,1,0.75);
+}
+for(let i=0;i<64;i++){
+const row=floor(i/8), col=i%8, slot=(col+3*row)%8;
+const water=slot<(k===0?(row<4?2:6):4);
+const px=108+14.5*col, py=113+18*row;
+dot(px,py,3.4,water?blue:violet,water?0.85:0.9);
+if(!water){
+dot(px,py,3.4,aqua,q);
+}
+}
+line(64,266,254,266,muted,1,0.48);
+arrow(366,151,610,151,muted,1.5);
+arrow(366,151,366,28,muted,1.5);
+mark(351,40,"f",muted);
+mark(607,164,"u",muted);
+for(let i=0;i<80;i++){
+const a=0.02+0.96*i/80, b=0.02+0.96*(i+1)/80;
+const fa=a*log(a)+(1-a)*log(1-a)+chi*a*(1-a);
+const fb=b*log(b)+(1-b)*log(1-b)+chi*b*(1-b);
+line(xL+span*a,plotY-scale*fa,xL+span*b,plotY-scale*fb,blue,2.4);
+}
+const midX=xL+span/2, midY=plotY-scale*fMid, edgeY=plotY-scale*fEdge;
+dash(midX,midY,midX,151,muted,1,0.67);
+if(k===0){
+const aX=xL+span/4, bX=xL+3*span/4;
+line(382,edgeY,595,edgeY,aqua,1.6,0.55+0.45*guide);
+dash(aX,edgeY,aX,151,muted,1,0.7);
+dash(bX,edgeY,bX,151,muted,1,0.7);
+dot(aX,edgeY,3.5,aqua);
+dot(bX,edgeY,3.5,aqua);
+}
+dot(midX,midY,3.5,gold);
+const topY=187, bottomY=258, mapMid=(topY+bottomY)/2;
+frame(xL,topY,span,bottomY-topY,faint,1,0.65);
+if(k===0){
+const bandY=topY+(bottomY-topY)/4, bandH=(bottomY-topY)/2;
+box(xL,bandY,span,bandH,aqua,0.2);
+line(xL,bandY,xR,bandY,aqua,1,0.75);
+line(xL,bandY+bandH,xR,bandY+bandH,aqua,1,0.75);
+}
+dash(xL,mapMid,xR,mapMid,muted,1,0.64);
+line(xR,mapMid,currentX,mapMid,gold,2,0.65);
+ring(xR,mapMid,5,ink,1,0.81);
+dot(currentX,mapMid,4.2,gold);
+mark(355,193,"u",muted);
+mark(588,274,"r",muted);
+meter("基底中甲",100*r,1,"%",violet);
+meter("自由能比",fMid+0.5*mix,4,"",blue);

@@ -1,0 +1,30 @@
+电场加倍，电流也加倍吗？
+增强电场
+上方金箭头是平均电场强度 E，槽里的蓝箭头用长度表示平均电流密度 J。示意中，油滴占 10%，水相电导率取 1.00 西门子每米。E 从 1 拖到 2，J 也加倍，所以 J÷E 始终约为 0.857 西门子每米。
+===画面===
+const field=1+t
+const fraction=0.10
+const conductivity=2*(1-fraction)/(2+fraction)
+const current=conductivity*field
+const fieldLength=145*field
+const currentLength=145*current
+box(82,94,476,145,aqua,0.13,12)
+frame(82,94,476,145,muted,2,0.8,12)
+box(82,104,12,125,ink,0.82,3)
+box(546,104,12,125,ink,0.82,3)
+for(let i=0;i<3;i++){
+const x=230+90*i
+dot(x,166,25,gold,0.52)
+ring(x,166,25,gold,2,0.95)
+arc(x,166,20,3.65,5.25,ink,1,0.25)
+}
+dash(126,59,516,59,faint,2)
+arrow(126,59,126+fieldLength,59,gold,4)
+dash(126,125,516,125,faint,2)
+dash(126,207,516,207,faint,2)
+arrow(126,125,126+currentLength,125,blue,4)
+arrow(126,207,126+currentLength,207,blue,4)
+mark(105,59,"E",ink)
+mark(105,207,"J",ink)
+meter("平均电场",field,2,"V/m",gold)
+meter("电流密度",current,3,"A/m²",blue)

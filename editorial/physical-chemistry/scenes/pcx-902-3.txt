@@ -1,0 +1,33 @@
+直链为什么能多弯一项？
+沿两方向弯
+灰圈是直链的平衡位置。示意中，两端相对中点先沿蓝色y方向偏0.2厘米，再沿青色z方向偏0.2厘米，前一项读数照旧。两种弯曲可独立改变，加上两项伸缩，直链便有3N−5＝4项振动自由度。
+===画面===
+const dy=0.2*ease(t,0,0.5)
+const dz=0.2*ease(t,0.5,1)
+const r=sqrt(4-dy*dy-dz*dz)*94
+const x=310
+const y=154
+const ux=94*dy*0.8
+const uy=94*dy*0.6
+const uz=94*dz
+dash(74,y,546,y,muted,2)
+arrow(x,y,x+64,y+48,blue,2)
+arrow(x,y,x,y-76,aqua,2)
+mark(x+84,y+59,"y",blue)
+mark(x,y-96,"z",aqua)
+ring(x,y,12,muted,2)
+dot(x,y,8,ink)
+for(let i=0;i<2;i++){
+const s=2*i-1
+const base=x+s*188
+const px=x+s*r
+ring(base,y,11,muted,2)
+dash(base,y,px,y,muted,1)
+line(px,y,px+ux,y+uy,blue,3)
+line(px+ux,y+uy,px+ux,y+uy-uz,aqua,3)
+dash(px,y-uz,px+ux,y+uy-uz,faint,2)
+dash(px,y,px,y-uz,faint,2)
+dot(px+ux,y+uy-uz,7,gold)
+}
+meter("沿向偏移",dy,2,"cm",blue)
+meter("向上偏移",dz,2,"cm",aqua)

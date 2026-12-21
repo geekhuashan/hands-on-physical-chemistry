@@ -1,0 +1,29 @@
+活塞升起来，内能为何要扣？
+抬高活塞
+示意中，隔热气缸里的蓝色气体把金色重物往上托。重物越高，气体交出去的功 W 越多。交出 1.04 焦耳时，没有热量 Q 补进来，所以 ΔU 就是负 1.04 焦耳。
+===画面===
+const rise=76*t
+const piston=188-rise
+const work=2.08*t
+frame(162,48,269,211,faint,5,8)
+box(175,piston+14,243,231-piston,blue,0.13,3)
+line(175,51,175,245,ink,4)
+line(418,51,418,245,ink,4)
+line(175,245,418,245,ink,4)
+dash(424,188,540,188,muted,1)
+dash(424,piston,540,piston,gold,1)
+box(176,piston,241,14,ink,1,2)
+box(257,piston-37,80,37,gold,0.75,4)
+line(266,piston-28,328,piston-28,ink,2,0.5)
+for(let i=0;i<24;i++){
+const x=193+29*(i%8)
+const y=piston+21+(floor(i/8)+0.5)*(222-piston)/3
+dot(x,y,3,blue,0.78)
+}
+arrow(103,230,103,201,muted,2)
+line(88,199,118,199,muted,3)
+mark(103,171,"Q",muted)
+arrow(478,224,478,152-rise,red,3)
+mark(478,124-rise,"W",red)
+meter("对外功",work,2,"J",red)
+meter("内能变化",-work,2,"J",blue)

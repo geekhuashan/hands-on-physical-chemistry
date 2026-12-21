@@ -1,0 +1,35 @@
+为什么三会变成九？
+增加浓度比
+在这个理想稀溶液示例中，金色正方形的边长是原卡的反应商 Q，细网格每格边长为 1。反应式乘二后，新卡的反应商等于正方形面积 Q²。拖到平衡时，原卡读数为 3，新卡读数为 9。
+===画面===
+const f=lerp(0.5,0.75,t)
+const q=f/(1-f)
+const size=60*q
+const x=230
+const y=225
+const right=x+size
+const top=y-size
+frame(x,y-180,180,180,faint,2)
+box(x,top,size,size,gold,0.26)
+for(let i=0;i<2;i++){
+const d=60*(i+1)
+line(x+d,y-180,x+d,y,faint,1.5)
+line(x,y-d,x+180,y-d,faint,1.5)
+if(d<size){
+line(x+d,top,x+d,y,gold,2)
+line(x,y-d,right,y-d,gold,2)
+}
+}
+frame(x,top,size,size,gold,3)
+dot(right,top,4,gold)
+line(x,243,right,243,blue,2)
+line(x,237,x,249,blue,2)
+line(right,237,right,249,blue,2)
+line(208,top,208,y,blue,2)
+line(202,top,214,top,blue,2)
+line(202,y,214,y,blue,2)
+mark(x+size/2,266,"Q",blue)
+mark(184,y-size/2,"Q",blue)
+mark(451,148,"Q²",ink)
+meter("原卡反应商",q,2,"无量纲",blue)
+meter("新卡反应商",q*q,2,"无量纲",gold)

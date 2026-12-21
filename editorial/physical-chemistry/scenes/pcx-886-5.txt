@@ -1,0 +1,32 @@
+算出的系数怎样变成能量？
+增大原子间距
+固定正文给出的C₆，滑动时金点从0.60移到1.20纳米。金点始终在零线下方，竖直金色虚线的长度表示能量绝对值。间距加倍，分母中的r⁶增至六十四倍，能量绝对值缩为原来的六十四分之一。
+===画面===
+const r=0.6+0.6*t;
+const u=-5.1e-78/pow(r*1e-9,6);
+const px=100+(r-0.6)*700;
+const py=72-u/1e-22*145;
+arrow(75,72,558,72,muted,2);
+arrow(88,265,88,45,muted,2);
+dash(100,230,520,230,faint,1);
+dash(100,151,520,151,faint,1);
+for(let i=0;i<70;i++){
+const r1=0.6+0.6*i/70;
+const r2=0.6+0.6*(i+1)/70;
+const u1=-5.1e-78/pow(r1*1e-9,6);
+const u2=-5.1e-78/pow(r2*1e-9,6);
+line(100+(r1-0.6)*700,72-u1/1e-22*145,100+(r2-0.6)*700,72-u2/1e-22*145,blue,3);
+}
+dash(px,72,px,py,gold,2);
+dash(88,py,px,py,gold,2);
+dot(px,py,7,gold);
+ring(px,py,12,gold,2,0.5);
+dot(100,72,3,muted);
+dot(520,72,3,muted);
+mark(578,72,"r",muted);
+mark(61,43,"U",muted);
+mark(64,91,"0",muted);
+mark(100,32,"0.6",muted);
+mark(520,32,"1.2",muted);
+meter("中心距",r,2,"nm",blue);
+meter("相互作用能",u/1e-22,3,"×10⁻²² J",gold);

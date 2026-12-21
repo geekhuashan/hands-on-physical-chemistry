@@ -1,0 +1,77 @@
+较暗的谱线也能来自更多分子吗？
+二线0.8nW
+二线1.6nW
+拆开红外|反应室发出的红外光经光栅分开，下方青线波长较长，每个光子携带的能量较低。|E_i=h\nu_i
+算出功率|蓝线上态的单分子跃迁率较高，把跃迁率乘以光子能量和上态人数便得功率。|I_i=A_i h\nu_i N_i
+反推人数|沿右图斜线拖动金点，横向读二线功率，纵向读校正后的人数比，越过灰线便超过一比一。|\frac{N_2}{N_1}=\frac{I_2}{I_1}\frac{100}{50}\frac54
+假设样品光学薄、谱线分开且收光已校正，每帧比较同一观测时刻的不同样品，二线为零点八纳瓦时人数比恰为二。
+反应室与光栅
+功率与人数比
+增加二线上态人数
+===画面===
+const u=ease(t,0,0.93), target=k===0?0.8:1.6, p=lerp(0.2,target,u), ratio=2.5*p;
+const x0=385, y0=249, sx=124, sy=49, px=x0+sx*p, py=y0-sy*ratio;
+const oldX=x0+sx*0.2, oldY=y0-sy*0.5, refX=x0+sx, refY=y0-sy;
+const phase=8*u-floor(8*u), beam=0.25+0.7*p/1.6;
+box(0,0,640,300,faint);
+box(24,68,148,160,faint,0.17,22);
+box(32,76,132,144,blue,0.09,17);
+frame(24,68,148,160,muted,2,22);
+frame(32,76,132,144,faint,1,17);
+box(61,48,52,20,muted,0.27,5);
+frame(61,48,52,20,muted,1.5,5);
+box(61,228,52,19,muted,0.22,5);
+frame(61,228,52,19,muted,1.5,5);
+line(43,148,149,148,faint,1,0.75);
+line(48,111,126,111,blue,2,0.75);
+line(48,132,126,132,blue,2,0.4);
+line(48,165,126,165,aqua,2,0.75);
+line(48,191,126,191,aqua,2,0.4);
+arrow(118,114,118,129,blue,1.7);
+arrow(118,168,118,188,aqua,1.7,beam);
+for(let i=0;i<4;i++){
+const mx=56+13*i, wig=1.3*sin(32*u+i);
+line(mx-3-wig,103,mx+3+wig,103,blue,1.3);
+dot(mx-3-wig,103,2.4,blue);
+dot(mx+3+wig,103,2.4,blue);
+}
+for(let i=0;i<17;i++){
+const mx=49+5.6*i, fill=clip(4*ratio-i);
+dot(mx,157,2.05,faint,0.55);
+dot(mx,157,2.05,aqua,fill);
+}
+box(157,137,16,22,muted,0.62,4);
+box(161,142,11,12,ink,0.75,3);
+line(126,132,163,148,blue,2,0.58);
+line(126,191,163,148,aqua,2,beam);
+line(172,148,211,148,ink,2,0.65);
+box(208,124,10,48,violet,0.25,3);
+frame(208,124,10,48,violet,1.5,3);
+for(let i=0;i<7;i++){
+const gy=130+6*i;
+line(210,gy,216,gy,violet,1,0.8);
+}
+line(218,148,275,113,blue,3,0.77);
+line(218,148,275,171,aqua,3,beam);
+dot(lerp(218,275,phase),lerp(148,113,phase),2.6,blue);
+dot(lerp(218,275,phase),lerp(148,171,phase),2.6,aqua,beam);
+box(273,87,16,112,muted,0.24,5);
+frame(273,87,16,112,muted,1.5,5);
+line(277,113,285,113,blue,4);
+line(277,171,285,171,aqua,1+2.7*p,beam);
+arrow(x0,y0,608,y0,muted,1.6);
+arrow(x0,y0,x0,34,muted,1.6);
+mark(608,270,"I₂",ink);
+mark(360,34,"R",ink);
+dash(x0,refY,598,refY,muted,1,0.52);
+dash(refX,y0,refX,43,muted,1,0.36);
+line(x0,y0,x0+sx*1.68,y0-sy*2.5*1.68,aqua,2,0.28);
+line(oldX,oldY,px,py,aqua,3,0.9);
+ring(oldX,oldY,3.8,aqua,1.5,0.85);
+dash(px,y0,px,py,gold,1.2,0.6);
+dash(x0,py,px,py,gold,1.2,0.6);
+dot(refX,refY,2.4,muted);
+ring(px,py,9,gold,1,0.44);
+dot(px,py,4.7,gold);
+meter("二线功率",p,2,"nW",aqua);
+meter("人数比",ratio,2,"",gold);

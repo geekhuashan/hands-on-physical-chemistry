@@ -1,0 +1,35 @@
+糖加倍为何还等一样久？
+增加起始浓度
+假设 k′ 固定为 0.0100。整块面积代表初浓度 a，金色是已反应的 x，蓝色是剩下的 a−x。把 a 从 0.0200 拉到 0.0400，两半一起变宽。每次都要消耗起点的一半，所以用 ln 2 除以同一个 k′，仍是 69.3 分钟。
+===画面===
+const kp = 0.0100
+const a = lerp(0.0200,0.0400,t)
+const halfTime = log(2)/kp
+const remaining = a*exp(-kp*halfTime)
+const x = a-remaining
+const width = 10500*a
+const height = 138
+const left = 320-width/2
+const right = left+width
+const split = 10500*x
+box(left,94,split,height,gold,0.34)
+box(left+split,94,width-split,height,blue,0.24)
+for(let i=1;i<20;i++){
+const offset = 21*i
+if(offset<width){
+line(left+offset,94,left+offset,232,muted,1,0.30)
+}
+}
+for(let i=1;i<6;i++){
+line(left,94+23*i,right,94+23*i,muted,1,0.30)
+}
+frame(left,94,width,height,ink,2)
+line(left+split,94,left+split,232,ink,2)
+line(left,68,right,68,muted,2)
+line(left,60,left,76,muted,2)
+line(right,60,right,76,muted,2)
+mark(320,43,"a",ink)
+mark(left+split/2,259,"x",gold)
+mark(left+split+(width-split)/2,259,"a−x",blue)
+meter("剩余浓度",remaining,4,"mol·L⁻¹",blue)
+meter("减半时间",halfTime,1,"min",gold)

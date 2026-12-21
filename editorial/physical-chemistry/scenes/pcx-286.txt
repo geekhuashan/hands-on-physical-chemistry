@@ -1,0 +1,71 @@
+再添半块糖，清液还能更甜吗？
+糖量0.65 mol
+糖量0.90 mol
+糖芯缩小|拖动时看杯底白色糖芯缩小，蓝色清液逐渐变深，多放的糖留出更厚白芯。|\Delta_rG=\mu_B^{\mathrm{sol}}-\mu_B^{s,*}
+两相追平|右侧金点沿对数曲线上移，接近灰色零线时净溶解减弱，双向交换仍继续。|\Delta_rG=RT\ln a_B-3430
+余晶定局|金点停在零线时活度约为四，百克水溶入约半摩尔，多加部分留在杯底。|a_{\mathrm{sat}}\approx4,\quad n_{\mathrm{sol}}\approx0.50\,\mathrm{mol}
+示意取正文的298 K和100克水，假设活度因子全程为0.80，终点约溶入0.50摩尔，糖芯面积按余晶量缩放。
+杯底的糖晶
+活度与溶解趋势
+推动糖晶溶解
+===画面===
+const u=ease(t,0,0.82), R=8.314, T=298, sat=exp(3430/(R*T));
+const a=lerp(0.4,sat,u), n=0.1*a/0.8, total=k===0?0.65:0.90, solid=total-n;
+const dg=(R*T*log(a)-3430)/1000, side=112*sqrt(solid/0.85), cx=154, base=252;
+const px=375+40*a, py=92-25*dg, pulse=0.5+0.5*sin(18*pi*t);
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+box(53,81,203,173,blue,0.12+0.2*u,9);
+oval(154.5,81,101.5,10,aqua,0.16);
+line(49,48,49,253,ink,3);
+line(260,48,260,253,ink,3);
+arc(63,253,14,pi/2,pi,ink,3);
+line(63,267,246,267,ink,3);
+arc(246,253,14,0,pi/2,ink,3);
+line(45,48,56,48,ink,3);
+line(253,48,264,48,ink,3);
+line(54,81,255,81,aqua,2);
+for(let i=0;i<5;i++){
+const yy=103+29*i;
+line(239,yy,253,yy,muted,1.5);
+}
+dash(cx-56,base-112,cx+56,base-112,muted,1,0.45);
+dash(cx-56,base-112,cx-56,base,muted,1,0.45);
+dash(cx+56,base-112,cx+56,base,muted,1,0.45);
+box(cx-side/2,base-side,side,side,ink,0.94,5);
+frame(cx-side/2,base-side,side,side,aqua,1.5,0.8,5);
+for(let i=0;i<5;i++){
+const q=(i+1)/6;
+line(cx-side/2+side*q,base-side+5,cx-side/2+side*q,base-5,muted,1,0.42);
+line(cx-side/2+5,base-side+side*q,cx+side/2-5,base-side+side*q,muted,1,0.42);
+}
+for(let i=0;i<20;i++){
+const xx=69+(i%5)*39+5*sin(8*t+i), yy=103+floor(i/5)*17+4*cos(9*t+i*2);
+dot(xx,yy,3,aqua,0.16+0.68*u);
+}
+arrow(130,base-side-5,119,base-side-33,gold,2.5,0.55+0.4*pulse);
+arrow(179,base-side-34,168,base-side-6,violet,2.5,0.25+0.65*u);
+line(375,257,375,45,muted,1.5);
+line(375,257,605,257,muted,1.5);
+line(375,92,605,92,muted,1.5,0.8);
+mark(609,275,"a",ink);
+mark(361,34,"ΔG",ink);
+mark(361,92,"0",muted);
+for(let i=0;i<70;i++){
+const aa=0.4+4.9*i/70, ab=0.4+4.9*(i+1)/70;
+const ya=92-25*(R*T*log(aa)-3430)/1000, yb=92-25*(R*T*log(ab)-3430)/1000;
+line(375+40*aa,ya,375+40*ab,yb,blue,2,0.45);
+}
+for(let i=0;i<60;i++){
+const aa=lerp(0.4,a,i/60), ab=lerp(0.4,a,(i+1)/60);
+const ya=92-25*(R*T*log(aa)-3430)/1000, yb=92-25*(R*T*log(ab)-3430)/1000;
+line(375+40*aa,ya,375+40*ab,yb,gold,3);
+}
+dash(px,py,px,257,gold,1.3,0.65);
+dash(375,py,px,py,gold,1.3,0.65);
+ring(375+40*sat,92,7,aqua,2,0.8);
+dot(391,92-25*(R*T*log(0.4)-3430)/1000,4,muted);
+dot(px,py,5,gold);
+arrow(px+12,py,px+12,92,aqua,2,0.65*(1-u));
+meter("余晶",solid,2,"mol",ink);
+meter("溶解自由能",dg,2,"kJ/mol",gold);

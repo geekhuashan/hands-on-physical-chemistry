@@ -1,0 +1,33 @@
+体积翻倍，温度为何没降？
+增大真空室
+示意中，右侧灰虚线是原先隔开真空的位置。每次都等空气静下来再读数，蓝点占据的总体积从 2.00 升增至 4.00 升，金色液柱却仍指着 300 开尔文，因为零焦耳除以 2.08 焦耳每开尔文仍是零。
+===画面===
+const volume=2+2*t
+const left=58
+const seam=258
+const right=left+100*volume
+frame(left-7,71,right-left+14,161,faint,5,10)
+box(left,78,right-left,147,blue,0.12,5)
+frame(left,78,right-left,147,ink,3,5)
+dash(seam,87,seam,215,muted,2)
+for(let i=0;i<24;i++){
+const row=floor(i/8)
+const x=left+(right-left)*(i%8+0.5+0.17*sin(i*2.4))/8
+const y=102+row*47+8*sin(i*1.9)
+dot(x,y,4,blue,0.82)
+}
+line(left,246,right,246,muted,2)
+line(left,237,left,254,muted,2)
+line(right,237,right,254,muted,2)
+mark((left+right)/2,270,"V",blue)
+frame(526,53,24,148,ink,2,12)
+box(534,113,8,88,gold,1,4)
+dot(538,208,16,gold)
+ring(538,208,17,ink,2)
+for(let i=0;i<7;i++){
+const y=66+16*i
+line(551,y,i==3?575:562,y,i==3?gold:muted,2)
+}
+mark(589,114,"T",gold)
+meter("平衡体积",volume,2,"L",blue)
+meter("温差",0,0,"K",gold)

@@ -1,0 +1,76 @@
+同样大的凝胶片能吸水到多厚？
+链密度48.36
+链密度96.72
+凝胶变厚|碗里还有水，胶片沿着淡色初态轮廓向外鼓起，体积越大，聚合物占比越低。|\phi=\frac{V_p}{V}
+两压相抵|沿右图向右看，青线是混合推力，紫线是回缩压力的大小，两线的竖直差就是净压力。|\Pi=\Pi_{\rm mix}+\Pi_{\rm el}
+算出体积|金点在两条压力曲线交会处停下，先找出该处的聚合物占比，再用干片体积除以它。|V_{\rm eq}=\frac{V_p}{\phi_{\rm eq}}
+假设凝胶不带电、纯水足量且恒温无外载，从均匀预湿状态示意溶胀，干片一立方厘米时低链密度组停在约十立方厘米。
+水中凝胶片
+溶胀压力
+让凝胶吸水
+===画面===
+const navy=faint, density=k===0?48.36:96.72, rt=8.314*298, a=rt/0.018, b=density*rt/1000;
+const p0=k===0?0.100:0.128, f0=-a*(log(1-p0)+p0+0.5*p0*p0)-b*(pow(p0,1/3)-p0/2);
+const d0=a*p0*p0/(1-p0)-b*(pow(p0,-2/3)/3-0.5), p1=p0-f0/d0;
+const f1=-a*(log(1-p1)+p1+0.5*p1*p1)-b*(pow(p1,1/3)-p1/2), d1=a*p1*p1/(1-p1)-b*(pow(p1,-2/3)/3-0.5);
+const pe=p1-f1/d1, u=ease(t,0,0.94), volume=lerp(6,1/pe,u), phi=1/volume, scale=pow(volume/6,1/3);
+const mix=-a*(log(1-phi)+phi+0.5*phi*phi), pull=b*(pow(phi,1/3)-phi/2);
+const cx=157, cy=202, hw=69*scale, hh=30*scale, gx=377, gy=243, gw=219, gh=188;
+const px=gx+gw*(volume-6)/4.3, my=gy-gh*mix/250, ey=gy-gh*pull/250;
+box(0,0,640,300,navy);
+line(320,25,320,275,faint,1,0.42);
+box(32,99,250,161,blue,0.12,42);
+box(45,120,224,131,blue,0.15,36);
+oval(157,225,106,24,aqua,0.08);
+line(49,119,265,119,aqua,2,0.53);
+oval(157,98,125,13,muted,0.13);
+arc(157,98,13,pi,2*pi,aqua,1,0.32);
+frame(32,95,250,165,muted,2,0.77,42);
+line(70,247,244,247,muted,1,0.36);
+for(let i=0;i<6;i++){
+const yy=130+i*17;
+line(43,yy,50+(i%2)*5,yy,muted,1,0.62);
+}
+box(cx-hw,cy-hh,2*hw,2*hh,blue,0.32,16);
+frame(cx-hw,cy-hh,2*hw,2*hh,aqua,2,0.94,16);
+frame(cx-69,cy-30,138,60,ink,1,0.34,16);
+for(let i=0;i<15;i++){
+const col=i%5, row=floor(i/5), nx=cx+(col-2)*26*scale, ny=cy+(row-1)*18*scale;
+if(col<4){
+line(nx,ny,nx+26*scale,ny,violet,2,0.75);
+}
+if(row<2){
+line(nx,ny,nx,ny+18*scale,violet,2,0.75);
+}
+if(k===1&&row<2&&col<4){
+line(nx,ny,nx+26*scale,ny+18*scale,violet,1.5,0.68);
+}
+dot(nx,ny,2.6,ink,0.89);
+}
+for(let i=0;i<8;i++){
+const q=clip(u*1.55-i*0.075), wx=cx+(i-3.5)*15, wy=lerp(133+(i%2)*13,cy+((i%2)*2-1)*9*scale,q);
+dot(wx,wy,2.1,aqua,0.8);
+}
+arrow(157,158,157,125,aqua,2,0.76*(1-u));
+arrow(195,133,195,157,violet,2,0.84);
+for(let i=0;i<5;i++){
+line(gx,gy-i*gh/4,596,gy-i*gh/4,faint,1,0.45);
+}
+arrow(gx,gy,607,gy,muted,1.5);
+arrow(gx,gy,gx,40,muted,1.5);
+mark(364,42,"P",ink);
+mark(607,263,"V",ink);
+for(let i=0;i<64;i++){
+const va=6+4.3*i/64, vb=6+4.3*(i+1)/64, pa=1/va, pb=1/vb;
+const ma=-a*(log(1-pa)+pa+0.5*pa*pa), mb=-a*(log(1-pb)+pb+0.5*pb*pb);
+const ea=b*(pow(pa,1/3)-pa/2), eb=b*(pow(pb,1/3)-pb/2), xa=gx+gw*i/64, xb=gx+gw*(i+1)/64;
+line(xa,gy-gh*ma/250,xb,gy-gh*mb/250,aqua,2.6,va<=volume?1:0.44);
+line(xa,gy-gh*ea/250,xb,gy-gh*eb/250,violet,2.6,va<=volume?1:0.44);
+}
+dash(px,ey,px,gy,muted,1,0.72);
+line(px,my,px,ey,gold,3,0.85);
+dot(px,ey,3.5,violet);
+dot(px,my,4.2,gold);
+ring(px,my,7,gold,1,0.58);
+meter("凝胶体积",volume,1,"cm³",blue);
+meter("净压力",abs(max(0,mix-pull))<1e-10?0:max(0,mix-pull),1,"kPa",gold);

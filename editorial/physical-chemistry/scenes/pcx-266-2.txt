@@ -1,0 +1,29 @@
+两点的斜率怎么贴成切线？
+缩小进度格
+金色横段是有限步长Δξ，竖段是这一步的自由能增量。步长从0.20缩到0.02摩尔时，金色割线的斜率从60降到42焦耳每摩尔，趋近起点蓝色切线的斜率40焦耳每摩尔。
+===画面===
+const h=0.20-0.18*t
+const x0=236
+const y0=204
+const x=x0+1200*h
+const y=224-500*pow(0.2+h,2)
+arrow(74,246,574,246,muted,2)
+arrow(74,246,74,42,muted,2)
+dash(76,y0,566,y0,faint,1)
+for(let i=0;i<48;i++){
+const a=0.08+i*0.008
+const b=a+0.008
+line(x0+1200*(a-0.2),224-500*a*a,x0+1200*(b-0.2),224-500*b*b,ink,3)
+}
+line(126,y0+110/6,548,y0-312/6,blue,2)
+line(168,y0+(x0-168)*(0.4+h)*5/12,548,y0-(548-x0)*(0.4+h)*5/12,gold,2)
+line(x0,y0,x,y0,gold,3)
+line(x,y0,x,y,gold,3)
+dash(x0,y0+6,x0,246,muted,1)
+dot(x0,y0,5,blue)
+dot(x,y,5,gold)
+mark(62,38,"G",muted)
+mark(590,246,"ξ",muted)
+mark((x0+x)/2,225,"Δξ",gold)
+meter("进度格宽",h,2,"mol",gold)
+meter("割线斜率",100*(0.4+h),0,"J/mol",gold)

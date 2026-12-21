@@ -1,0 +1,83 @@
+同送两焦耳，哪支筒的活塞升得高？
+氦 0.0100 mol
+干空气 0.0100 mol
+活塞上移|拖动滑条给筒内气体送热，看活塞从虚线起点上升，筒内气体在恒压下随升温而膨胀。|p\Delta V=nR\Delta T
+热量分账|在右图沿金点竖直往下看，青线以下是推活塞的功，上方的差额留在气体内，空气还能靠分子转动储能。|Q_p=\Delta U+p\Delta V
+读出温升|到终点沿金点虚线向下读温升，用送入的热量除以总热容，氦的总热容较小，横向走得更远。|\Delta T=\frac{Q_p}{nC_{p,m}}
+两筒均从三百开尔文起步，假设恒压一百千帕且无漏热与器壁吸热，氦收到二点零八焦耳时扫过八点三二毫升，位移示意放大。
+透明活塞筒
+热量与温升
+缓慢送热
+===画面===
+const progress=ease(t,0,0.92), heat=2.08*progress, nR=0.0100*8.314;
+const capacity=(k===0?2.5:3.5)*nR, rise=heat/capacity, work=nR*rise;
+const swept=10*work, lift=6.3*swept, piston=119-lift;
+const gx=381, gy=245, sx=19, sy=78, px=gx+sx*rise, py=gy-sy*heat, wy=gy-sy*work;
+const gasColor=k===0?blue:violet;
+box(81,39,144,212,ink,0.035,10);
+box(88,piston+10,130,239-piston,gasColor,0.20,3);
+if(lift>0.1){
+box(88,piston+10,130,lift,aqua,0.12,2);
+}
+for(let i=0;i<12;i++){
+const baseX=103+31*(i%4), row=floor(i/4), phase=2.4*i+58*t*(1+0.025*rise);
+const cx=baseX+6*sin(phase), cy=piston+10+(239-piston)*(0.23+0.26*row)+5*cos(phase);
+const angle=i*2+46*t;
+const dx=3.7*cos(angle), dy=3.7*sin(angle);
+if(k===0){
+dot(cx,cy,3.1,blue,0.92);
+}else{
+line(cx-dx,cy-dy,cx+dx,cy+dy,violet,2,0.85);
+dot(cx-dx,cy-dy,2.7,violet,0.95);
+dot(cx+dx,cy+dy,2.7,ink,0.8);
+}
+}
+line(81,40,81,240,muted,4);
+line(225,40,225,240,muted,4);
+box(79,239,148,13,muted,0.93,4);
+box(86,240,134,3,ink,0.55,1);
+dash(88,124,218,124,muted,1.4,0.8);
+for(let i=0;i<11;i++){
+const tickY=59+8*i, tickW=i%5===0?11:6;
+line(225,tickY,225+tickW,tickY,muted,1.2,0.75);
+}
+box(148,piston-31,10,33,muted,1,3);
+box(133,piston-35,40,8,ink,0.92,3);
+box(87,piston,132,10,ink,0.95,3);
+line(92,piston+8,213,piston+8,blue,1.7,0.85);
+if(lift>3){
+arrow(64,124,64,piston+5,aqua,2,0.9);
+}
+box(253,139,12,87,ink,0.08,6);
+frame(253,139,12,87,muted,1.5,6);
+line(259,222,259,207-5.4*rise,gold,4);
+dot(259,226,9,muted);
+dot(259,226,6,gold);
+for(let i=0;i<3;i++){
+const hx=128+25*i, flicker=0.55+0.25*sin(34*t+1.8*i);
+arrow(hx,275,hx,255,gold,2,0.2+0.8*flicker);
+}
+for(let i=0;i<5;i++){
+const gxTick=gx+38*(i+1), gyTick=gy-39*(i+1);
+line(gxTick,55,gxTick,gy,faint,1,0.52);
+line(gx,gyTick,591,gyTick,faint,1,0.52);
+}
+arrow(gx,gy,gx,48,muted,1.6);
+arrow(gx,gy,602,gy,muted,1.6);
+mark(364,52,"Q",muted);
+mark(600,267,"ΔT",muted);
+line(gx,gy,gx+sx*10.65,gy-sy*nR*10.65,aqua,2,0.72);
+const endRise=2.08/capacity, ex=gx+sx*endRise, ey=gy-sy*2.08;
+line(gx,gy,ex,ey,gasColor,2.6,0.62);
+ring(ex,ey,4.5,gasColor,1.5,0.85);
+line(gx,gy,px,py,gold,2.8,0.92);
+if(progress>0.015){
+dash(px,py,px,gy,muted,1.3,0.72);
+line(px,wy,px,gy,aqua,2.6,0.92);
+line(px,py,px,wy,gasColor,2.6,0.95);
+dot(px,wy,3.6,aqua);
+}
+dot(gx,gy,2.8,ink,0.85);
+dot(px,py,5,gold);
+meter("扫过体积",swept,2,"mL",aqua);
+meter("温升",rise,k===0?1:2,"K",gold);

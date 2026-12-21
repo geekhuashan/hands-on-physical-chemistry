@@ -1,0 +1,33 @@
+加压时，混合体积怎么看？
+增大活塞压力
+假设液体不可压缩，温度和各组分用量固定。红箭头拉长表示压力升高，液面始终贴着两份纯液总体积的虚线。理想混合自由能随压力保持恒定，沿压力方向的斜率为零，混合体积也为零。
+===画面===
+const p = 100000 + 100000 * t
+const surface = 137
+const bottom = 236
+const load = 46 * p / 100000
+const g = 2 * 8.314 * 300 * log(0.5)
+box(156,surface,328,bottom - surface,aqua,0.25)
+line(156,91,156,bottom,ink,3)
+line(484,91,484,bottom,ink,3)
+line(156,bottom,484,bottom,ink,3)
+box(157,surface - 11,326,11,muted,0.85,2)
+line(157,surface,483,surface,aqua,2.5)
+dash(101,surface,541,surface,blue,1.5,0.85)
+for(let i=0;i<9;i++){
+const x = 177 + 35 * i
+line(x,153,x + 17,170,aqua,1,0.32)
+line(x,177,x + 17,194,aqua,1,0.25)
+line(x,201,x + 17,218,aqua,1,0.20)
+}
+box(196,116-load,248,8,red,0.72,3)
+arrow(232,124 - load,232,124,red,3)
+arrow(320,124 - load,320,124,red,3)
+arrow(408,124 - load,408,124,red,3)
+mark(449,48,"p",ink)
+mark(562,surface,"ΣV",ink)
+line(506,surface,506,bottom,muted,1.5)
+line(500,bottom,512,bottom,muted,1.5)
+mark(530,190,"V",ink)
+meter("压力",p,0,"Pa",red)
+meter("混合自由能",g,0,"J",blue)

@@ -1,0 +1,37 @@
+峰顶的斜率为什么是零？
+缩短右移步长
+示意中，紫色虚线标出 h*，蓝线和红线在这里一正一负，离零线同样远。往右挪的步长缩到参考水隙的一成时，蓝线降下的量和红线升起的量更接近。步长趋零时，两条割线的斜率相抵，金色总能量的切线就水平了。
+===画面===
+const step = 0.75 - 0.65 * t
+const end = 1 + step
+const endX = 250 + 350 * step
+const repulsion = exp(-step)
+const attraction = 1 / end
+const total = repulsion - attraction
+arrow(80,148,590,148,muted,2)
+arrow(92,266,92,33,muted,2)
+dash(250,39,250,263,violet,1)
+dash(endX,43,endX,258,muted,1,0.55)
+for(let i=0;i<52;i++){
+const leftGap = 0.55 + i * 0.025
+const rightGap = leftGap + 0.025
+const leftX = 250 + 350 * (leftGap - 1)
+const rightX = 250 + 350 * (rightGap - 1)
+const leftRepulsion = exp(1 - leftGap)
+const rightRepulsion = exp(1 - rightGap)
+line(leftX,148-60*leftRepulsion,rightX,148-60*rightRepulsion,blue,2)
+line(leftX,148+60/leftGap,rightX,148+60/rightGap,red,2)
+line(leftX,148-60*(leftRepulsion-1/leftGap),rightX,148-60*(rightRepulsion-1/rightGap),gold,3)
+}
+line(250,88,endX,148-60*repulsion,blue,2,0.55)
+line(250,208,endX,148+60*attraction,red,2,0.55)
+line(250,148,endX,148-60*total,gold,2)
+dot(endX,148-60*repulsion,4,blue)
+dot(endX,148+60*attraction,4,red)
+dot(endX,148-60*total,4,gold)
+dot(250,148,5,gold)
+mark(250,278,"h*",violet)
+mark(607,148,"h",muted)
+mark(61,48,"U/a",muted)
+meter("相对步长",step,2,"倍",violet)
+meter("相对总斜率",total/step,3,"倍",gold)

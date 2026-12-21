@@ -1,0 +1,33 @@
+为什么这瓶要多走九分钟？
+推进各自计时
+两线的浓度平方倒数每分钟都增加一格。蓝线从一升到四，紫线从四升到十六。金点到达各自的半浓度终点后，沿竖虚线读出三分钟和十二分钟，相差九分钟。
+===画面===
+const shortTime=3*t;
+const longTime=12*t;
+const x1=95+37*shortTime;
+const x2=95+37*longTime;
+const y1=252-13*(1+shortTime);
+const y2=252-13*(4+longTime);
+for(let i=1;i<17;i++){
+const y=252-13*i;
+dash(95,y,550,y,faint,1);
+}
+dash(95,200,550,200,muted,1);
+dash(95,44,550,44,muted,1);
+arrow(95,252,585,252,muted,2);
+arrow(95,252,95,28,muted,2);
+mark(145,28,"1/c²",ink);
+mark(603,252,"t",ink);
+mark(62,44,"16",violet);
+line(95,239,206,200,blue,2,0.45);
+line(95,200,539,44,violet,2,0.45);
+dash(206,200,206,252,blue,1);
+dash(539,44,539,252,violet,1);
+line(95,239,x1,y1,blue,4);
+line(95,200,x2,y2,violet,4);
+dot(x1,y1,6,gold);
+dot(x2,y2,6,gold);
+mark(206,273,"3",blue);
+mark(539,273,"12",violet);
+meter("左瓶计时",shortTime,1,"min",blue);
+meter("右瓶计时",longTime,1,"min",violet);

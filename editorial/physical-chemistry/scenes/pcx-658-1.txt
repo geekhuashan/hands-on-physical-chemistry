@@ -1,0 +1,31 @@
+亮边一挪，多出哪块水面？
+拉开亮边
+灰虚线是亮边原来的位置，金边是它挪到的位置。示意中，蓝色新水面始终和亮边一样宽，L固定为0.40米。两边的间距Δx从0.05米增到0.15米，铺出的ΔA也从0.020增到0.060平方米。
+===画面===
+const length = 0.40
+const shift = 0.05 + 0.10*t
+const left = 130
+const right = 490
+const origin = 128
+const edge = origin + 780*shift
+box(left,62,right-left,origin-62,aqua,0.15,4)
+for(let i=0;i<5;i++){
+const ripple = 72 + 11*i
+line(left+17,ripple,right-17,ripple,aqua,1,0.28)
+}
+box(left,origin,right-left,edge-origin,blue,0.19)
+line(left,origin,left,edge,blue,2)
+line(right,origin,right,edge,blue,2)
+dash(left,origin,right,origin,muted,2)
+line(left,edge,right,edge,gold,6)
+line(left,43,right,43,ink,1.5)
+line(left,36,left,50,ink,1.5)
+line(right,36,right,50,ink,1.5)
+mark(310,27,"L",ink)
+dash(right+8,origin,549,origin,muted,1)
+dash(right+8,edge,549,edge,muted,1)
+arrow(543,origin,543,edge,blue,2)
+mark(577,(origin+edge)/2,"Δx",blue)
+mark(310,edge+23,"ΔA",blue)
+meter("位移",shift,2,"m",blue)
+meter("新增面积",length*shift,3,"m²",blue)

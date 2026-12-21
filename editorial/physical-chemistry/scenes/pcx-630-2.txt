@@ -1,0 +1,32 @@
+除以半为什么会翻倍？
+增加产物量
+左边紫格是标定得到的 nₚ。沿青绿分叉往右看，两块蓝格窗都按同一刻度复制紫格的量。这样示意除以 Φ＝0.50，也就是取两份。读到 0.30 微摩尔产物时，两窗合计 0.60 微摩尔光子。
+===画面===
+const fraction=0.5+0.5*t
+const product=0.40*fraction
+const photons=product/0.50
+box(66,105,208,96,violet,0.09,9)
+frame(66,105,208,96,ink,2,0.85,9)
+box(364,45,200,210,blue,0.07,10)
+frame(364,45,200,210,ink,2,0.85,10)
+line(380,150,548,150,muted,1,0.6)
+line(274,153,314,153,aqua,3)
+line(314,93,314,207,aqua,3)
+arrow(314,93,359,93,aqua,3)
+arrow(314,207,359,207,aqua,3)
+mark(171,78,"nₚ",violet)
+mark(315,68,"÷Φ",ink)
+mark(596,150,"nγ",blue)
+for(let i=0;i<10;i++){
+const x=88+34*(i-5*floor(i/5))
+const y=122+34*floor(i/5)
+const fill=clip(10*fraction-i)
+frame(x,y,28,27,violet,1,0.55,3)
+box(x+1,y+1,26,25,violet,0.82*fill,2)
+frame(x+294,y-60,28,27,blue,1,0.55,3)
+box(x+295,y-59,26,25,blue,0.82*fill,2)
+frame(x+294,y+54,28,27,blue,1,0.55,3)
+box(x+295,y+55,26,25,blue,0.82*fill,2)
+}
+meter("净产物",product,2,"μmol",violet)
+meter("吸收光子",photons,2,"μmol",blue)

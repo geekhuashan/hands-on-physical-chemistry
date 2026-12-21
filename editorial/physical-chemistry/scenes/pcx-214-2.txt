@@ -1,0 +1,36 @@
+冰碗少领的糖有多少？
+提高整杯糖分
+按整杯浓度领糖时，蓝框宽z−xα，是冰每摩尔少领的糖，高nα是冰的摩尔数。宽乘高就是少领的总量。起初7.5乘0.01得0.075摩尔，青绿框里液相多领的糖也恰好是这么多。
+===画面===
+const z = 0.01+0.01*t
+const nBeta = 10*z/0.04
+const nAlpha = 10-nBeta
+const split = 88+464*z/0.04
+const iceTop = 219-18*nAlpha
+const liquidTop = 219-18*nBeta
+box(88,iceTop,split-88,219-iceTop,blue,0.19)
+box(split,liquidTop,552-split,219-liquidTop,aqua,0.23)
+frame(88,iceTop,split-88,219-iceTop,blue,2)
+frame(split,liquidTop,552-split,219-liquidTop,aqua,2)
+for(let i=1;i<8;i++){
+const y = 219-18*i
+if(y>iceTop){
+line(88,y,split,y,blue,1,0.28)
+}
+if(y>liquidTop){
+line(split,y,552,y,aqua,1,0.32)
+}
+}
+dash(88,iceTop,552,iceTop,faint,1)
+dash(split,liquidTop,580,liquidTop,faint,1)
+line(68,219,580,219,muted,2)
+line(88,213,88,226,muted,2)
+line(552,213,552,226,muted,2)
+dot(split,219,5,gold)
+mark(52,(iceTop+219)/2,"nα",blue)
+mark(590,(liquidTop+219)/2,"nβ",aqua)
+mark(88,251,"xα",ink)
+mark(split,251,"z",gold)
+mark(552,251,"xβ",ink)
+meter("冰少领糖",nAlpha*z,3,"mol",blue)
+meter("液多领糖",nBeta*(0.04-z),3,"mol",aqua)

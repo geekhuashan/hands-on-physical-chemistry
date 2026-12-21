@@ -1,0 +1,32 @@
+为什么要把两条边各自平方？
+缩短金边
+直角三角形的每条边都能作一个正方形，面积就是边长的平方。金边长X等于1÷（ωC）。按勾股定理，蓝方块和金方块的面积之和等于青方块的面积。频率升到十倍，金方块面积缩到百分之一。
+===画面===
+const f=100+900*t
+const r=1000
+const c=0.000001
+const q=1/(2*pi*f*c)
+const a=0.064*r
+const b=0.064*q
+const x=294
+const y=106
+box(x,y-a,a,a,blue,0.15)
+box(x+a,y,b,b,gold,0.18)
+frame(x,y-a,a,a,blue,1.5)
+frame(x+a,y,b,b,gold,1.5)
+for(let i=0;i<24;i++){
+const p=(i+0.5)/24
+line(x-p*b,y+p*a,x+a-p*b,y+b+p*a,aqua,4.5,0.19)
+}
+line(x,y,x-b,y+a,aqua,2)
+line(x-b,y+a,x+a-b,y+a+b,aqua,2)
+line(x+a-b,y+a+b,x+a,y+b,aqua,2)
+line(x,y,x+a,y,blue,4)
+line(x+a,y,x+a,y+b,gold,4)
+line(x,y,x+a,y+b,aqua,4)
+dot(x+a,y,3,ink)
+mark(x+a/2,72,"R²",blue)
+mark(x+a+b+36,y+b/2,"X²",gold)
+mark(x+(a-b)/2-79,y+(a+b)/2,"|Z|²",aqua)
+meter("金方面积",q*q,0,"Ω²",gold)
+meter("青方面积",r*r+q*q,0,"Ω²",aqua)

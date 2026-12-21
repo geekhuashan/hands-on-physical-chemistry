@@ -1,0 +1,33 @@
+两支箭怎么合出S＝1？
+转动观察角度
+示意图里，每排的两个深色核之间都有一道空隙，对应π＊的反键节点。转动视角时，蓝色x和青色y的叶瓣一宽一窄，两支金箭仍朝同一方向。每个轨道各有一颗电子，两个自旋各为1/2，平行耦合给出S＝1。
+===画面===
+const deg=20+45*t
+const angle=deg*pi/180
+const hX=45*cos(angle)
+const hY=45*sin(angle)
+dash(104,96,465,96,muted,1)
+dash(104,206,465,206,muted,1)
+oval(238,96-hX,36,hX-4,blue,0.48)
+oval(238,96+hX,36,hX-4,blue,0.48)
+oval(330,96-hX,36,hX-4,blue,0.48)
+oval(330,96+hX,36,hX-4,blue,0.48)
+oval(238,206-hY,36,hY-4,aqua,0.55)
+oval(238,206+hY,36,hY-4,aqua,0.55)
+oval(330,206-hY,36,hY-4,aqua,0.55)
+oval(330,206+hY,36,hY-4,aqua,0.55)
+dot(238,96,8,ink)
+dot(330,96,8,ink)
+dot(238,206,8,ink)
+dot(330,206,8,ink)
+mark(75,96,"x",blue)
+mark(75,206,"y",aqua)
+arrow(440,118,440,70,gold,4)
+arrow(440,228,440,180,gold,4)
+line(493,96,510,96,muted,2)
+line(510,96,510,206,muted,2)
+line(493,206,510,206,muted,2)
+line(510,151,533,151,muted,2)
+mark(574,151,"S",ink)
+meter("观察角度",deg,0,"°",blue)
+meter("总自旋",1,0,"",gold)

@@ -1,0 +1,74 @@
+橡皮筋拉到同一长度，升温会更费力吗？
+300 K
+330 K
+撑开指距|右手向外移动，下方单链示意的末端也右移，等宽窗口越远，能落入其中的排法越少。|Q=Ce^{-3x^2/(2Nb^2)}
+曲线变陡|对相对权重$Q/C$取负对数再乘$k_{\mathrm B}T$得到自由能增量，随金点右移，沿切线走同样的横距，竖向升幅越来越大。|A-A_0=-k_{\mathrm B}T\ln(Q/C)
+读出拉力|切线斜率就是维持伸长的外力，左图箭头朝内表示回拉，夹距相同时升温再比较读数。|f=\frac{3k_{\mathrm B}Tx}{Nb^2}
+假设单链有一百段且每段长一纳米，缓慢等温拉伸，位移作放大示意，三百开尔文时拉到五纳米需零点六二一皮牛顿。
+指间橡皮筋
+自由能曲线
+慢慢撑开
+===画面===
+const u=ease(t,0,0.92), T=k===0?300:330, x=1+4*u, kb=1.380649e-23, Nb2=1e-16;
+const force=3*kb*T*(x*1e-9)/Nb2*1e12, g=3*kb*T/Nb2*1e3;
+const right=136+25*x, end=67+36*x, pull=9+29*force, hue=k===0?blue:violet;
+const ox=391, oy=247, sx=36, sy=88, gy=oy-sy*g*x*x/2, gx=ox+sx*x;
+box(0,0,640,300,faint);
+line(320,32,320,267,faint,1,0.6);
+dash(161,48,161,168,muted,1,0.55);
+box(68,77,right-68,70,aqua,0.09,28);
+frame(66,75,right-64,74,aqua,7,1,33);
+frame(67,76,right-65,72,ink,1,0.36,32);
+box(38,54,48,105,muted,1,23);
+box(right-21,54,48,105,muted,1,23);
+box(46,61,32,74,ink,0.13,16);
+box(right-13,61,32,74,ink,0.13,16);
+arc(62,80,11,pi,2*pi,ink,1,0.45);
+arc(right+3,80,11,pi,2*pi,ink,1,0.45);
+line(67,77,right,77,aqua,5);
+line(67,147,right,147,aqua,5);
+arrow(76,112,76+pull,112,gold,2);
+arrow(right-10,112,right-10-pull,112,gold,2);
+line(36,182,278,182,faint,1);
+line(52,232,275,232,muted,1,0.45);
+box(98,199,10,66,blue,0.17,3);
+box(end-5,199,10,66,gold,0.20,3);
+dash(103,198,103,267,blue,1,0.72);
+dash(end,198,end,267,gold,1,0.9);
+const amplitude=21-8*u;
+for(let i=0;i<40;i++){
+const a=i/40, b=(i+1)/40;
+const ya=232+amplitude*sin(pi*a)*sin(8*pi*a+1.2*u), yb=232+amplitude*sin(pi*b)*sin(8*pi*b+1.2*u);
+line(lerp(67,end,a),ya,lerp(67,end,b),yb,aqua,2.2);
+}
+dot(67,232,5,ink);
+dot(end,232,4,gold);
+for(let i=1;i<6;i++){
+const gridX=ox+sx*i;
+line(gridX,61,gridX,oy,faint,1,0.65);
+}
+for(let i=1;i<5;i++){
+const gridY=oy-39*i;
+line(ox,gridY,600,gridY,faint,1,0.65);
+}
+arrow(ox,oy,607,oy,muted,1.5);
+arrow(ox,oy,ox,33,muted,1.5);
+mark(367,45,"ΔA",ink);
+mark(609,267,"x",ink);
+const other=3*kb*(k===0?330:300)/Nb2*1e3;
+for(let i=0;i<60;i++){
+const a=5.65*i/60, b=5.65*(i+1)/60, c=min(a,x), d=min(b,x);
+line(ox+sx*a,oy-sy*other*a*a/2,ox+sx*b,oy-sy*other*b*b/2,k===0?violet:blue,1.4,0.48);
+line(ox+sx*a,oy-sy*g*a*a/2,ox+sx*b,oy-sy*g*b*b/2,hue,1.8,0.5);
+line(ox+sx*c,oy-sy*g*c*c/2,ox+sx*d,oy-sy*g*d*d/2,hue,3);
+}
+dash(gx,gy,gx,oy,muted,1,0.8);
+dash(ox,gy,gx,gy,muted,1,0.65);
+ring(ox+sx,oy-sy*g/2,4,hue,1.5);
+const dx=0.66, tx=gx-sx*dx, ty=gy+sy*g*x*dx;
+line(tx,ty,gx,ty,gold,1,0.55);
+line(gx,ty,gx,gy,gold,1.5,0.75);
+line(tx,ty,gx+sx*0.55,gy-sy*g*x*0.55,gold,2);
+dot(gx,gy,5,gold);
+meter("链端位移",x,2,"nm",aqua);
+meter("维持力",force,3,"pN",gold);

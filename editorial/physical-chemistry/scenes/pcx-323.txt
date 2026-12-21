@@ -1,0 +1,79 @@
+拔掉插头后，电子能全停吗？
+铜的电子密度
+八倍电子密度
+拔插头|插头向右退出，小灯熄灭。看铜芯放大框，零动量的位置只容得下两个电子。|N_0\le 2
+数格点|右侧蓝色截面向外扩，格点间距保持固定。按整颗球的体积数格点，再给每点两个名额。|n=k_{\mathrm F}^3/(3\pi^2)
+读能量|看金点离球心有多远，用这个波数的平方算费米能。两侧动量成对，净电流仍为零。|E_{\mathrm F}=\hbar^2k_{\mathrm F}^2/(2m)
+灯灭后示意固定体积的近零温自由电子盒，铜的电子密度对应约七电子伏，再把密度增至八倍作对照。
+铜线与小灯
+费米球截面
+拔插头再填态
+===画面===
+const pull=ease(t,0.015,0.22), u=ease(t,0.22,0.93), density=8.5e28*lerp(1,k===0?1:8,u);
+const wave=pow(3*pi*pi*density,1/3), energy=pow(1.054571817e-34*wave,2)/(2*9.1093837e-31*1.602176634e-19), radius=wave*3.5e-9, startRadius=pow(3*pi*pi*8.5e28,1/3)*3.5e-9;
+const plug=224+37*pull, glow=1-ease(pull,9/37,12/37), cx=481, cy=148, pitch=12;
+box(0,0,640,300,faint);
+line(321,31,321,270,faint,1,0.8);
+box(27,35,259,142,faint,0.28,15);
+line(180,94,197,94,gold,5);
+line(125,139,143,119,gold,5);
+arc(171,119,28,0,pi,gold,5);
+line(199,119,217,139,gold,5);
+line(217,139,224,139,gold,5);
+line(125,94,125,139,gold,5);
+line(125,94,160,94,gold,5);
+line(257,94,272,94,gold,5);
+line(272,94,272,139,gold,5);
+line(plug,139,272,139,gold,5);
+box(197,70,56,47,blue,0.38,7);
+frame(197,70,56,47,muted,2,7);
+box(252,85,7,18,muted,1,3);
+line(207,94,218,94,ink,2);
+line(232,94,243,94,ink,2);
+line(237.5,88.5,237.5,99.5,ink,2);
+box(217,129,11,20,muted,1,3);
+box(plug-5,134,12,10,ink,0.9,2);
+box(plug,129,15,20,blue,1,4);
+dot(170,74,36,gold,0.12*glow);
+dot(170,74,28,gold,0.18*glow);
+oval(170,72,23,25,blue,0.30);
+dot(170,72,22,gold,0.65*glow);
+ring(170,72,23,ink,2,0.85);
+box(157,89,26,12,muted,1,4);
+line(160,94,165,69,ink,2);
+line(165,69,175,69,ink,2);
+line(175,69,180,94,ink,2);
+dash(166,92,83,208,muted,1,0.6);
+dash(180,94,247,208,muted,1,0.6);
+box(39,204,235,65,blue,0.16,29);
+frame(39,204,235,65,gold,2,29);
+line(56,236,257,236,faint,1);
+const span=radius*0.83;
+arrow(146,222,146-span,222,aqua,2);
+arrow(166,251,166+span,251,aqua,2);
+dot(151,236,4,violet);
+dot(162,236,4,violet);
+dot(cx,cy,radius,blue,0.20);
+arrow(359,cy,600,cy,muted,1.5);
+arrow(cx,265,cx,31,muted,1.5);
+mark(608,cy,"kₓ",ink);
+mark(cx+17,30,"kᵧ",ink);
+for(let i=0;i<17;i++){
+const dx=(i-8)*pitch;
+for(let j=0;j<17;j++){
+const dy=(j-8)*pitch, inside=dx*dx+dy*dy<=radius*radius;
+dot(cx+dx,cy+dy,inside?2.1:1.3,inside?aqua:muted,inside?0.87:0.42);
+}
+}
+ring(cx,cy,startRadius,muted,1.3,0.85);
+ring(cx,cy,radius,blue,2.3);
+const rx=radius*0.8, ry=radius*0.6;
+dash(cx+rx,cy-ry,cx+rx,cy,muted,1,0.85);
+dash(cx,cy-ry,cx+rx,cy-ry,muted,1,0.85);
+arrow(cx,cy,cx-rx,cy+ry,gold,2);
+arrow(cx,cy,cx+rx,cy-ry,gold,2);
+dot(cx-rx,cy+ry,4.2,gold);
+dot(cx+rx,cy-ry,4.2,gold);
+dot(cx,cy,3.4,violet);
+meter("电子密度",density/1e28,1,"10²⁸ m⁻³",blue);
+meter("费米能",energy,1,"eV",gold);

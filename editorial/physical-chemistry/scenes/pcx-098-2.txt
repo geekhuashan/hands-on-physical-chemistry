@@ -1,0 +1,27 @@
+净输入为什么带负号？
+增加输入电功
+从灰色的零线出发，沿青箭头向右加上 Qc/Tc，再沿红箭头向左减去 Qh/Th。输入100焦耳时，红箭头退过零线约0.222焦耳每开尔文。紫色一截的长度是 Sᵢ，终点落在零线左边，所以净输入是 −Sᵢ。
+===画面===
+const W = 60+40*t
+const sc = 300/270
+const sh = (300+W)/300
+const si = sh-sc
+const x0 = 158
+const scale = 360
+const xc = x0+scale*sc
+const xe = x0-scale*si
+box(xe,185,x0-xe,35,violet,0.13,4)
+dash(x0,55,x0,233,muted,2)
+dash(xc,103,xc,165,muted,1)
+dash(xe,165,xe,220,muted,1)
+arrow(x0,98,xc,98,aqua,6)
+arrow(xc,165,xe,165,red,6)
+line(xe,207,x0,207,violet,3)
+line(xe,199,xe,215,violet,2)
+line(x0,199,x0,215,violet,2)
+mark(x0,40,"0",muted)
+mark(357,65,"+",aqua)
+mark(357,134,"−",red)
+mark((xe+x0)/2,249,"−Sᵢ",violet)
+meter("净输入熵",-si,3,"J/K",violet)
+meter("流出熵",sh,3,"J/K",red)

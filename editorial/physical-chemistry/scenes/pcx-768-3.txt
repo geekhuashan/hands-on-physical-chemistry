@@ -1,0 +1,38 @@
+方差怎么变成两点的距离？
+拉长长链
+紫色矩形的横边表示重均，面积表示质量加权方差。面积除以横边，得到的高度就是金点与青点的间距。长链的摩尔质量升到两百万克每摩尔时，间距约为三十万克每摩尔。
+===画面===
+const longM = 1000000+1000000*t
+const mw = 0.99*100000+0.01*longM
+const variance = 0.99*0.01*(longM-100000)*(longM-100000)
+const gap = variance/mw
+const mz = mw+gap
+const x = 139
+const base = 264
+const width = mw*0.00265
+const right = x+width
+const middle = base-mw*0.00055
+const top = base-mz*0.00055
+box(x,middle,width,base-middle,aqua,0.17)
+frame(x,middle,width,base-middle,aqua,1)
+box(x,top,width,middle-top,violet,0.20)
+frame(x,top,width,middle-top,violet,1.5)
+line(x,top,right,top,gold,2)
+line(x,middle,right,middle,aqua,2)
+mark(x+width/2,(top+middle)/2,"Var",violet)
+line(x,239,x+width/2-36,239,aqua,1)
+line(x+width/2+36,239,right,239,aqua,1)
+line(x,234,x,244,aqua,1)
+line(right,234,right,244,aqua,1)
+mark(x+width/2,239,"M_w",ink)
+dash(right,top,495,top,muted,1)
+dash(right,middle,495,middle,muted,1)
+dot(495,top,5,gold)
+dot(495,middle,5,aqua)
+mark(555,top,"M_z",ink)
+mark(555,middle,"M_w",aqua)
+line(479,top,479,middle,violet,2)
+line(473,top,485,top,violet,2)
+line(473,middle,485,middle,violet,2)
+meter("方差",variance,0,"(g/mol)²",violet)
+meter("两点间距",gap,0,"g/mol",gold)

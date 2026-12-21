@@ -1,0 +1,32 @@
+速度翻倍，推力为何变四倍？
+增大垂直速度
+黑点沿两墙间的直线往返，蓝、青路线分开画出一趟来回，路程为2L。右墙处红箭头表示反弹后的速度，金箭头表示墙收到的冲量。垂直速度翻倍时，单次冲量翻倍，返回间隔减半，平均推力变为四倍。
+===画面===
+const v=200+200*t
+const J=2*1e-26*v
+const dt=2/v
+const phase=t+t*t
+const q=phase-floor(phase)
+const px=q<0.5?130+660*q:790-660*q
+const a=45*v/200
+box(105,65,380,165,blue,0.05)
+frame(105,65,380,165,muted,2)
+line(130,85,130,210,ink,4)
+line(460,85,460,210,gold,6)
+dash(130,150,460,150,faint,1.5)
+arrow(145,125,425,125,blue,3)
+arrow(425,175,145,175,aqua,3)
+arc(425,150,25,-pi/2,pi/2,aqua,3)
+line(130,250,460,250,muted,1.5)
+line(130,244,130,256,muted,1.5)
+line(460,244,460,256,muted,1.5)
+dot(px,150,8,ink)
+arrow(455-a,90,455,90,blue,3)
+arrow(455,205,455-a,205,red,3)
+arrow(485,150,485+35*v/200,150,gold,4)
+mark(295,272,"L",ink)
+mark(295,99,"vₓ",blue)
+mark(295,202,"−vₓ",red)
+mark(555,125,"J",gold)
+meter("单次冲量",J/1e-24,1,"×10⁻²⁴ N·s",gold)
+meter("返回间隔",dt*1000,1,"ms",aqua)

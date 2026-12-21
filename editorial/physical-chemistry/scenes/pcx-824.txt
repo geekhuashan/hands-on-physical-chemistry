@@ -1,0 +1,78 @@
+两路电子都能到，屏上哪一刻最暗？
+同幅 0.10
+次路 0.08
+锁定落点|左侧两条蓝线示意通向探测屏同一小块的路径，青色相位片只改变第二路的相位。|\psi=\psi_1+e^{i\phi}\psi_2
+首尾相接|右侧蓝箭头固定，青箭头绕蓝箭头末端转动，从原点连到青箭头尖端就得到金色合箭头。|\rho=|\psi|^2
+转到反相|青箭头转到朝左时，金箭头缩到最短，末端离原点的距离平方给出屏上最低的密度。|\rho_\pi=(a-b)^2
+假设两路相干且没有路径记录，屏上只取固定一点，同幅时同相密度为每平方毫米零点零四，屏上亮度为示意。
+双路探测屏
+振幅复平面
+转动第二路相位
+===画面===
+const u=ease(t,0,0.91), phi=pi*u, a=0.10, b=k==0?0.10:0.08;
+const re=a+b*cos(phi), im=b*sin(phi), rho=re*re+im*im, glow=rho/0.04;
+const ox=407, oy=157, scale=850, ax=ox+scale*a, rad=scale*b;
+const px=ox+scale*re, py=oy-scale*im, zx=ax+rad;
+frame(24,45,268,217,muted,1,0.38,15);
+line(33,237,282,237,muted,1,0.42);
+line(49,225,49,237,muted,3,0.6);
+line(258,225,258,237,muted,3,0.6);
+box(34,136,48,42,muted,0.18,8);
+frame(34,136,48,42,muted,2,0.8,8);
+line(43,147,43,167,blue,2,0.72);
+line(50,150,50,164,blue,2,0.48);
+dot(66,157,4,blue);
+line(71,157,103,157,blue,2,0.72);
+box(101,74,15,166,muted,0.18,4);
+line(109,76,109,96,muted,3,0.78);
+line(109,119,109,193,muted,3,0.78);
+line(109,215,109,235,muted,3,0.78);
+line(103,157,135,107,blue,2,0.57);
+line(103,157,135,204,blue,2,0.57);
+line(135,107,251,157,blue,2,0.76);
+line(135,204,251,157,blue,2,0.76);
+dot(135,107,4,blue);
+dot(135,204,4,blue);
+box(162,177,27,30,aqua,0.12,5);
+frame(162,177,27,30,aqua,1,0.78,5);
+ring(175.5,192,8,aqua,1,0.55);
+line(175.5,192,175.5+7*cos(phi),192-7*sin(phi),aqua,2,0.92);
+box(239,66,41,160,muted,0.16,7);
+frame(239,66,41,160,muted,2,0.85,7);
+line(271,70,271,222,muted,1,0.66);
+for(let i=0;i<14;i++){
+const sy=81+10*i;
+line(261,sy,268,sy,muted,1,0.45);
+}
+oval(251,157,10,17,gold,0.30*glow);
+oval(251,157,6,10,gold,0.83*glow);
+frame(242,147,18,20,ink,1,0.68,3);
+for(let i=0;i<8;i++){
+const gx=373+28*i;
+line(gx,47,gx,248,faint,1,0.4);
+}
+for(let i=0;i<7;i++){
+const gy=61+28*i;
+line(357,gy,607,gy,faint,1,0.4);
+}
+arrow(357,oy,608,oy,muted,1.5,0.8);
+arrow(ox,249,ox,35,muted,1.5,0.8);
+mark(610,177,"Re",ink);
+mark(383,36,"Im",ink);
+arc(ax,oy,rad,pi,2*pi,aqua,1,0.24);
+for(let i=0;i<32;i++){
+const s=phi*i/32, e=phi*(i+1)/32;
+line(ax+rad*cos(s),oy-rad*sin(s),ax+rad*cos(e),oy-rad*sin(e),aqua,2,0.58);
+}
+ring(zx,oy,5,ink,1,0.63);
+dash(px,py,px,oy,muted,1,0.72);
+dash(ox,py,px,py,muted,1,0.52);
+arrow(ox,oy,ax,oy,blue,2.5,0.9);
+arrow(ax,oy,px,py,aqua,3,0.95);
+if(hypot(px-ox,py-oy)>0.5){
+line(ox,oy,px,py,gold,2,0.92);
+}
+dot(ax,oy,3,blue);
+dot(px,py,4,gold);
+meter("相位",phi,2,"rad",blue);
+meter("概率密度",abs(rho)<1e-10?0:rho,4,"mm⁻²",gold);

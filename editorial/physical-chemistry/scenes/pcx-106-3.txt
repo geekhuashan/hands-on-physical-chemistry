@@ -1,0 +1,37 @@
+窄条为什么能算准面积？
+切细面积窄条
+蓝条的宽是每小段dw，高取左端的1/w。曲线向右降低，蓝条上沿总会多罩住一点红色。把从0.20到1的区间切得更细，红角就缩小，蓝条合计的面积越来越接近ln5。
+===画面===
+const left = 83
+const base = 245
+const sx = 470
+const sy = 39
+const h = 0.8/(4+20*t)
+dash(left,base-sy,left+sx,base-sy,faint,1)
+dash(left,base-5*sy,left+sx*0.2,base-5*sy,faint,1)
+arrow(left,base,586,base,muted,2)
+arrow(left,base,left,34,muted,2)
+mark(602,245,"w",muted)
+mark(43,39,"1/w",muted)
+for(let i=0;i<24;i++){
+const a = 0.2+i*h
+const b = min(1,a+h)
+if(a<1){
+box(left+sx*a,base-sy/a,sx*(b-a),sy/a,blue,0.18)
+line(left+sx*a,base-sy/a,left+sx*b,base-sy/a,blue,1)
+line(left+sx*a,base-sy/a,left+sx*a,base,blue,1,0.55)
+for(let j=0;j<6;j++){
+const w = a+(b-a)*(j+0.5)/6
+box(left+sx*(a+(b-a)*j/6),base-sy/a,sx*(b-a)/6,sy/a-sy/w,red,0.46)
+}
+}
+}
+for(let i=0;i<80;i++){
+const a = 0.2+0.01*i
+const b = a+0.01
+line(left+sx*a,base-sy/a,left+sx*b,base-sy/b,ink,2)
+}
+mark(left+sx*0.2,267,"xᵢ",blue)
+mark(left+sx,267,"1",ink)
+meter("最宽一格",h,3,"无量纲",blue)
+meter("曲线下面积",log(5),3,"无量纲",ink)

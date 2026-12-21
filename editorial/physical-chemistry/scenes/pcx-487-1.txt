@@ -1,0 +1,37 @@
+铁走了，两个电子留在哪？
+拖动铁原子
+蓝色圆片起初占据铁面上的一个晶格位置。它越过铁面时成为带两个正电荷的亚铁离子，同时有两个电子留在金属中。读数分别记下一个离子和两个电子，它们的电荷相加仍为零。
+===画面===
+const lift=clip(t/0.3);
+const released=t>=0.3;
+const travel=clip((t-0.3)/0.7);
+const ix=303+115*travel;
+const iy=220-15*lift-110*travel;
+oval(320,139,263,87,aqua,0.12)
+frame(62,205,516,66,ink,2,1,5)
+for(let i=0;i<15;i++){
+const x=82+34*i;
+dot(x,252,11,muted,0.55)
+}
+for(let i=0;i<14;i++){
+const x=99+34*i;
+if(i!=6){
+dot(x,220,11,muted,0.75)
+}
+}
+if(released){
+ring(303,220,12,faint,2)
+dot(ix,iy,17,blue)
+ring(ix,iy,23,blue,2,0.4)
+mark(ix+40,iy-10,"2+",blue)
+const ex=296-65*travel;
+const fx=340+65*travel;
+dot(ex,235,5,violet)
+dot(fx,235,5,violet)
+mark(320,283,"e⁻",violet)
+}else{
+dot(ix,iy,15,blue)
+mark(ix,iy-42,"Fe",ink)
+}
+meter("溶出铁",released?1:0,0,"个",blue)
+meter("留下电子",released?2:0,0,"个",violet)

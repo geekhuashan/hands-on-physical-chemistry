@@ -1,0 +1,27 @@
+开方和负号各画在哪？
+增大离子强度
+蓝色正方形用面积表示 I，金边的长度就对应 √I。I 从 0.001 增到 0.004，面积变四倍，边长只翻倍。对一价离子，把这条边按 A 缩短，再沿右侧红箭头从零向下量，就是 lgγ。
+===画面===
+const I=lerp(0.001,0.004,t)
+const root=sqrt(I)
+const L=2200*root
+const g=-0.509*root
+const D=-2200*g
+line(120,221,580,221,faint,2)
+frame(135,221-2200*sqrt(0.004),2200*sqrt(0.004),2200*sqrt(0.004),faint,2)
+box(135,221-L,L,L,blue,0.24)
+frame(135,221-L,L,L,blue,2)
+line(135,221-L,135+L,221-L,gold,5)
+line(135,216-L,135,226-L,gold,2)
+line(135+L,216-L,135+L,226-L,gold,2)
+mark(135+L/2,197-L,"√I",gold)
+mark(135+L/2,221-L/2,"I",blue)
+line(449,75,449,221,muted,2)
+line(435,119,463,119,muted,2)
+dash(283,119,432,119,faint,2)
+arrow(449,119,449,119+D,red,4)
+dot(449,119+D,5,red)
+mark(480,119,"0",muted)
+mark(518,119+D,"lgγ",red)
+meter("离子强度",I,3,"1",blue)
+meter("系数对数",g,4,"1",red)

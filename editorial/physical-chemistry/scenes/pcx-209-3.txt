@@ -1,0 +1,33 @@
+结冰的自由能为何带负号？
+增加结冰量
+在零下两度，蓝色区域的大小表示结冰量。每摩尔水结冰时，末态自由能比初态低约44焦耳。结冰量从半摩尔增至一摩尔，向下的红箭头长度翻倍，自由能变化从约−22焦耳变为−44焦耳。
+===画面===
+const n = lerp(0.5,1,t)
+const height = 132*n
+const top = 224-height
+const end = 92+height
+frame(126,70,205,162,muted,2,8)
+box(146,top,165,height,blue,0.18,4)
+frame(146,top,165,height,blue,2,4)
+oval(228.5,top+5,74,4,aqua,0.35)
+for(let i=0;i<7;i++){
+const y = 212-18*i
+if(y>top+8){
+line(154,y,303,y,blue,1,0.24)
+for(let j=0;j<6;j++){
+const x = 163+24*j+6*(i-2*floor(i/2))
+dot(x,y,2.7,blue,0.65)
+}
+}
+}
+mark(228,256,"n",ink)
+dash(336,92,503,92,muted,1,0.55)
+dash(336,224,503,224,muted,1,0.55)
+line(408,92,503,92,blue,3)
+line(408,end,503,end,aqua,3)
+arrow(455,92+7*n,455,end-7*n,red,4)
+mark(539,92,"Gₗ",blue)
+mark(539,end,"Gₛ",aqua)
+mark(397,(92+end)/2,"ΔG",red)
+meter("结冰量",n,2,"mol",blue)
+meter("自由能变化",-44*n,1,"J",red)

@@ -1,0 +1,24 @@
+表为什么只分到一部分E？
+调大输入电阻
+底边青段是表的输入电阻，红段是电池内阻。两段流过同一电流，斜线的高度表示从左端起累计的压降。青色竖线给出表的端电压，右端高度是电动势，两者的高度差就是内阻上的压降。
+===画面===
+const Rv=100+150*t
+const q=Rv/(10+Rv)
+const U=1.5*q
+const x=62+488*q
+const y=234-187*q
+line(62,234,x,234,aqua,5)
+line(x,234,550,234,red,5)
+line(62,234,x,y,aqua,3)
+line(x,y,550,47,red,3)
+line(x,234,x,y,aqua,3)
+line(550,234,550,47,muted,2)
+dash(x,y,550,y,muted,1)
+dot(x,y,4,gold)
+dot(550,47,4,ink)
+mark(295,262,"Rᵥ",aqua)
+mark(538,262,"r",red)
+mark(x-23,147,"U",aqua)
+mark(582,141,"E",ink)
+meter("输入电阻",Rv,1,"kΩ",blue)
+meter("端电压",U,4,"V",aqua)

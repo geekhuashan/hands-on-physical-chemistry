@@ -1,0 +1,31 @@
+降到三分之一要等多久？
+增加隔热程度
+左侧探针停在目标40℃，比室温高20度，正好是初始温差60度的三分之一。右侧钟盘每圈示意60分钟，金针按t＝τln3转动。K减半时，τ翻倍，等到这一温度的时间也从约22分钟翻到44分钟。
+===画面===
+const K=0.70-0.35*t;
+const tau=840/K;
+const wait=tau*log(3)/60;
+const a=-pi/2+2*pi*wait/60;
+line(100,263,545,263,faint,2);
+frame(119,65,22,160,muted,2,11);
+line(130,214,130,165,red,7);
+dot(130,226,14,red);
+dash(151,165,225,165,muted,1);
+line(166,215,166,65,muted,1);
+line(160,215,173,215,aqua,2);
+line(160,165,173,165,gold,2);
+line(160,65,173,65,blue,2);
+mark(204,215,"Tₐ",aqua);
+mark(204,145,"T",gold);
+mark(204,48,"T₀",blue);
+ring(420,150,96,ink,2);
+for(let i=0;i<12;i++){
+const b=-pi/2+2*pi*i/12;
+line(420+87*cos(b),150+87*sin(b),420+96*cos(b),150+96*sin(b),muted,2);
+}
+arc(420,150,75,-pi/2,a,gold,5);
+arrow(420,150,420+67*cos(a),150+67*sin(a),gold,4);
+dot(420,150,5,ink);
+mark(420,32,"t",gold);
+meter("时间常数",tau/60,1,"min",blue);
+meter("等待时间",wait,1,"min",gold);

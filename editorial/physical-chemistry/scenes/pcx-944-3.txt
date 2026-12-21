@@ -1,0 +1,36 @@
+两块三角形，怎么拼出除以二？
+转动拼合三角
+青色三角形是原来的水量，金色复制件与它始终等大。先转过180度，再平移靠拢，两块恰好拼满底τ、高Q₀的长方形。整张为1000毫升，两块平分，原来一块便是500毫升。
+===画面===
+const angle = pi*ease(t,0,0.60)
+const c = cos(angle)
+const s = sin(angle)
+const center = 490-240*ease(t,0.60,1)
+frame(140,95,220,110,muted,1.2,0.65)
+for(let i=0;i<60;i++){
+const u = (i+0.5)/60
+const y = 95+110*u
+line(140,y,140+220*u,y,aqua,110/60+0.10,0.48)
+}
+line(140,95,140,205,blue,2.2)
+line(140,205,360,205,blue,2.2)
+line(140,95,360,205,blue,2.2)
+for(let i=0;i<60;i++){
+const u = (i+0.5)/60
+const y = -55+110*u
+const x = -110+220*u
+line(center-110*c-y*s,150-110*s+y*c,center+x*c-y*s,150+x*s+y*c,gold,110/60+0.10,0.44)
+}
+line(center-110*c+55*s,150-110*s-55*c,center-110*c-55*s,150-110*s+55*c,gold,2.2)
+line(center-110*c-55*s,150-110*s+55*c,center+110*c-55*s,150+110*s+55*c,gold,2.2)
+line(center+110*c-55*s,150+110*s+55*c,center-110*c+55*s,150-110*s-55*c,gold,2.2)
+line(140,228,360,228,muted,1.5)
+line(140,223,140,233,muted,1.5)
+line(360,223,360,233,muted,1.5)
+line(115,95,115,205,muted,1.5)
+line(110,95,120,95,muted,1.5)
+line(110,205,120,205,muted,1.5)
+mark(250,253,"τ",ink)
+mark(77,150,"Q₀",ink)
+meter("转过角度",angle*180/pi,0,"°",gold)
+meter("原块水量",100*10/2,0,"mL",aqua)

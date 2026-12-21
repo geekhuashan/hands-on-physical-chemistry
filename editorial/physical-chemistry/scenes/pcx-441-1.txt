@@ -1,0 +1,28 @@
+每摩尔的能量怎么变成电压？
+调高外液活度
+用矩形作示意。蓝边的宽代表每摩尔电荷 F，青绿面积代表 RT ln aₕ 的大小。面积除以宽就剩高度，单位也变成伏。金箭头朝下表示 φₘ−C 为负，活度增至十倍时，箭头缩短，电势升高。
+===画面===
+const p = 4-t
+const energy = -8.314*298.15*log(10)*p
+const voltage = energy/96485
+const left = 115
+const right = 460
+const top = 70
+const height = -650*voltage
+const bottom = top+height
+box(left,top,right-left,height,aqua,0.20)
+for(let i=1;i<6;i++){
+const x = left+(right-left)*i/6
+line(x,top,x,bottom,aqua,1,0.42)
+}
+frame(left,top,right-left,height,aqua,2)
+line(left,top,right,top,blue,4)
+line(left,top-7,left,top+7,blue,2)
+line(right,top-7,right,top+7,blue,2)
+mark(288,42,"F",blue)
+dash(right,top,529,top,muted,1)
+dash(right,bottom,529,bottom,muted,1)
+arrow(520,top,520,bottom,gold,3)
+mark(577,top+height/2,"φ−C",ink)
+meter("活度能量",energy/1000,1,"kJ/mol",aqua)
+meter("扣除常数",1000*voltage,1,"mV",gold)

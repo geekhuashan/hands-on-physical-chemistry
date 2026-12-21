@@ -1,0 +1,37 @@
+过冷减半，熵增也减半吗？
+改变过冷度
+金色底边表示过冷度δ，蓝色切线和竖直虚线围出直角三角形。过冷度减半时，三角形高度恰好减半。金点表示总熵增的精确值，与切线高度的差来自二阶及更高阶项。
+===画面===
+const n=0.0100
+const m=273.15
+const d=2.5+2.5*t
+const s=m-d
+const a=n*6010/(m*m)
+const v=a*d
+const e=n*6010*(1/s-1/m)+n*37.6*(log(m/s)-d/s)
+const x=92+84*d
+const y=235-42000*e
+const yv=235-42000*v
+line(92,235,92,43,muted,2)
+line(92,235,562,235,muted,2)
+dash(92,235-42000*a*2.5,512,235-42000*a*2.5,faint,1)
+dash(92,235-42000*a*5,512,235-42000*a*5,faint,1)
+for(let i=0;i<32;i++){
+const u=i*5/32
+const w=(i+1)*5/32
+const su=m-u
+const sw=m-w
+const eu=n*6010*(1/su-1/m)+n*37.6*(log(m/su)-u/su)
+const ew=n*6010*(1/sw-1/m)+n*37.6*(log(m/sw)-w/sw)
+line(92+84*u,235-42000*eu,92+84*w,235-42000*ew,ink,1,0.7)
+}
+line(92,235,512,235-42000*a*5,blue,3,0.75)
+dash(x,235,x,yv,muted,2)
+dash(92,yv,x,yv,muted,1,0.65)
+line(92,235,x,235,gold,4)
+dot(x,y,6,gold)
+mark(62,47,"ΔS",ink)
+mark(558,258,"δ",ink)
+mark(75,253,"0",muted)
+meter("过冷度",d,2,"K",blue)
+meter("总熵增",e,5,"J/K",blue)

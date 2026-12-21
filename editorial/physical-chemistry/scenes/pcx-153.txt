@@ -1,0 +1,73 @@
+添一杯水，糖浓度一定减半吗？
+终体积200 mL
+终体积198 mL
+锁住糖|看左杯液面随加水升高，十二颗金点始终留在杯中，每颗代表同样多的糖。|\ n_{B,2}=n_{B,1}=0.0600\,\mathrm{mol}
+摊开算|蓝色液体继续升高，右侧金点沿反比曲线向右下移动，矩形面积保持不变。|c_BV=n_B
+读终值|沿金色虚线核对实际体积，再用守恒糖量除以升数，末端金点给出对应浓度。|c_{B,2}=\frac{0.0600\,\mathrm{mol}}{V_2}
+假设同温且糖无损失，终体积取正文两种读数，中间体积按进度示意插值。十二点各代表0.005摩尔糖，200.0毫升对应0.300摩尔每升。
+兑水的量杯
+浓度与体积
+缓缓添水
+===画面===
+const u=ease(t,0,0.9),vol=100+(100-2*k)*u,conc=60/vol;
+const surface=260-0.85*vol,px=360+1.1*vol,py=260-330*conc;
+const flow=sin(pi*u),refx=580,refy=161;
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+line(48,263,280,263,muted,2);
+box(73,surface,174,260-surface,blue,0.22+0.22*(conc/0.6),4);
+oval(160,surface,87,5,aqua,0.4);
+dash(73,175,247,175,muted,1,0.7);
+line(70,44,70,253,ink,3);
+line(70,253,75,260,ink,3);
+line(75,260,245,260,ink,3);
+line(245,260,250,253,ink,3);
+line(250,253,250,44,ink,3);
+line(70,44,93,44,ink,3);
+line(227,44,250,44,ink,3);
+arc(250,158,24,-pi/2,pi/2,muted,3);
+for(let i=0;i<6;i++){
+const sy=260-i*34;
+line(230,sy,247,sy,muted,1.5);
+}
+frame(117,22,70,22,muted,2,0.9,5);
+box(124,25,56,12,aqua,0.55,3);
+line(142,44,142,54,aqua,3,0.5);
+line(164,44,164,54,aqua,3,0.5);
+for(let i=0;i<8;i++){
+const phase=(u*7+i/8)-floor(u*7+i/8),dy=54+phase*max(1,surface-60);
+oval(153+5*sin(i*2),dy,2.4,4.5,aqua,flow*0.85);
+}
+for(let i=0;i<12;i++){
+const col=i-4*floor(i/4),row=floor(i/4),xx=98+40*col+7*sin(u*2*pi+i),yy=surface+16+(row+0.5)*(244-surface-16)/3;
+dot(xx,yy,5,gold,1);
+ring(xx,yy,8,gold,1,0.18);
+}
+arrow(49,175,49,surface,aqua,2,0.25+0.75*u);
+line(360,260,609,260,muted,2);
+line(360,260,360,34,muted,2);
+mark(605,278,"V",ink);
+mark(360,23,"c",ink);
+for(let i=0;i<4;i++){
+const gy=62+i*49.5;
+line(361,gy,600,gy,faint,1,0.5);
+}
+box(360,py,px-360,260-py,aqua,0.09);
+frame(360,py,px-360,260-py,aqua,1.5,0.65);
+dash(470,62,470,260,muted,1,0.5);
+ring(470,62,5,ink,2,0.85);
+for(let i=0;i<60;i++){
+const va=100+115*i/60,vb=100+115*(i+1)/60;
+line(360+1.1*va,260-19800/va,360+1.1*vb,260-19800/vb,blue,3,0.55);
+if(va<vol){
+const ve=min(vb,vol);
+line(360+1.1*va,260-19800/va,360+1.1*ve,260-19800/ve,gold,3,1);
+}
+}
+dash(px,py,px,260,gold,1.5,0.8);
+dash(360,py,px,py,gold,1.5,0.8);
+ring(refx,refy,6,muted,1.5,0.7);
+dot(px,py,5,gold);
+ring(px,py,10,gold,1.5,0.5);
+meter("实际体积",vol,1,"mL",blue);
+meter("糖浓度",conc,3,"mol/L",gold);

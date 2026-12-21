@@ -1,0 +1,68 @@
+同样鼓起一升，为何少二十焦耳？
+外压100千帕
+外压80千帕
+床面抬升|蓝色平盖离开初始虚线，新增空间随抬升变厚，同样底面积下，抬升距离直接决定新增体积。|\Delta V=A\Delta x
+推开空气|红箭头向下表示外界空气施力，平盖抬升时向外推空气，受力大小乘位移得到这部分功。|W=pA\Delta x=p\Delta V
+读出做功|恒压线下的青色矩形随新增体积变宽，外压降低时面积更小，一千帕乘一升恰好是一焦耳。|1\,\mathrm{kPa\,L}=1\,\mathrm{J}
+假设外界绝对压强恒定，床面用平盖示意，外压一百千帕时新增一升，右侧功表读一百焦耳。
+气垫床剖面
+外压与体积
+缓缓充气
+===画面===
+const p=k===0?100:80, u=ease(t,0,0.93), volume=u, work=p*volume;
+const left=42, right=258, base=239, initial=168, top=initial-76*u;
+const gx=373, gy=242, span=204, py=gy-1.56*p, px=gx+span*volume;
+box(30,244,246,6,faint,0.68,3);
+oval(150,242,119,9,faint,0.24);
+box(left,top,right-left,base-top,blue,0.16,16);
+box(left+4,top+8,right-left-8,max(0.01,initial-top),aqua,0.23,4);
+box(left+4,initial+8,right-left-8,base-initial-12,blue,0.12,9);
+for(let i=0;i<5;i++){
+const rib=62+44*i;
+line(rib,top+15,rib,base-13,blue,1,0.32);
+oval(rib,base-13,9,3,blue,0.22);
+}
+frame(left,top,right-left,base-top,blue,2.5,0.9,16);
+line(55,base-7,245,base-7,blue,1,0.67);
+dash(49,initial+8,251,initial+8,muted,1.5,0.85);
+box(left,top,right-left,11,blue,1,5);
+line(54,top+3,246,top+3,ink,1.3,0.62);
+box(29,208,14,13,muted,0.86,3);
+box(22,210,9,9,blue,1,2);
+line(30,211,30,218,ink,1,0.7);
+for(let i=0;i<4;i++){
+const ax=68+54*i, tip=top-11;
+arrow(ax,tip-0.4*p,ax,tip,red,2,0.82);
+}
+line(277,initial+8,277,top+8,muted,1,0.85);
+line(269,initial+8,284,initial+8,muted,1,0.85);
+line(263,top+8,283,top+8,gold,1.5,0.95);
+if(u>0.1){
+arrow(277,initial+7,277,top+9,gold,1.5,0.95);
+}
+for(let i=0;i<5;i++){
+const xx=gx+51*i, yy=gy-39*i;
+line(xx,55,xx,gy,faint,1,0.55);
+line(gx,yy,gx+span,yy,faint,1,0.55);
+}
+box(gx,py,max(0.01,px-gx),gy-py,aqua,0.21);
+for(let i=0;i<16;i++){
+const xx=gx+span*(i+0.5)/16;
+if(xx<px){
+line(xx,py+1,xx,gy-1,aqua,1,0.24);
+}
+}
+arrow(gx,gy,601,gy,muted,1.7,0.92);
+arrow(gx,gy,gx,47,muted,1.7,0.92);
+dash(gx,py,gx+span,py,blue,2,0.76);
+line(gx,py,px,py,aqua,2.8,1);
+dash(px,py,px,gy,gold,1.4,0.8);
+dot(gx,py,3,blue,0.95);
+dot(px,gy,3,gold,0.9);
+dot(px,py,9,gold,0.17);
+ring(px,py,5,gold,2,1);
+dot(px,py,2.6,gold,1);
+mark(373,29,"p",ink);
+mark(587,266,"ΔV",ink);
+meter("新增体积",volume,3,"L",blue);
+meter("对外做功",work,2,"J",blue);

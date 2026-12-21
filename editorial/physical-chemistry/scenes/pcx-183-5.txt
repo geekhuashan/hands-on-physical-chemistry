@@ -1,0 +1,30 @@
+一条往上，另一条为何往下？
+移动取斜率点
+用k＝0.8示意，蓝、红短箭头分别沿水和甘油的曲线在同一x处的切线。x为0.25时，水的斜率是0.4，甘油是−1.2。份额比把斜率幅度放大到三倍，负号把方向翻过来。
+===画面===
+const x = 0.25+0.5*t
+const sA = 1.6*x
+const sB = -1.6*(1-x)
+const px = 92+467*x
+const yA = 246-208*x*x
+const yB = 246-208*(1-x)*(1-x)
+dash(92,142,559,142,faint,2)
+dash(px,55,px,246,gold,2)
+arrow(92,246,578,246,muted,2)
+arrow(92,246,92,31,muted,2)
+for(let i=0;i<48;i++){
+const u = i/48
+const v = (i+1)/48
+line(92+467*u,246-208*u*u,92+467*v,246-208*v*v,blue,2)
+line(92+467*u,246-208*(1-u)*(1-u),92+467*v,246-208*(1-v)*(1-v),violet,2)
+}
+arrow(px-44,yA+44*208/467*2*x,px+44,yA-44*208/467*2*x,blue,3)
+arrow(px-44,yB+44*208/467*2*(x-1),px+44,yB-44*208/467*2*(x-1),red,3)
+dot(px,yA,5,gold)
+dot(px,yB,5,gold)
+mark(57,63,"lnγ",muted)
+mark(584,268,"x",muted)
+mark(577,46,"A",blue)
+mark(114,39,"B",violet)
+meter("水对数斜率",sA,2,"1",blue)
+meter("甘油对数斜率",sB,2,"1",violet)

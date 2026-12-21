@@ -1,0 +1,41 @@
+浓度翻倍，为什么不用等更久？
+提高溶液浓度
+柱内可用液体体积为18毫升。拖动使浓度加倍，新增卷线随增加的量变大、变深，箭头随流出速率增大而伸长。柱内存量与右侧十秒流出量同比增加，存量除以每秒流出量始终是36秒。
+===画面===
+const c=1+t;
+const n=18*c;
+const flux=0.5*c;
+const r=8;
+const addedR=r*sqrt(t);
+const addedOpacity=0.3+0.7*t;
+frame(50,65,300,170,muted,2,1,12);
+box(53,68,294,164,blue,0.06,10);
+line(350,135,385,135,muted,2);
+line(350,165,385,165,muted,2);
+arrow(353,150,353+20*c,150,blue,3);
+frame(397,100,194,100,aqua,2,1,10);
+dash(397,215,591,215,muted,1);
+line(397,210,397,220,muted,1);
+line(591,210,591,220,muted,1);
+for(let i=0;i<18;i++){
+const col=i-6*floor(i/6);
+const row=floor(i/6);
+const x=72+47*col;
+const y=91+55*row;
+arc(x,y,r,0,1.7*pi,blue,2);
+if(t>0){
+arc(x+17,y+12,addedR,0,1.7*pi,blue,2,addedOpacity);
+}
+}
+for(let i=0;i<5;i++){
+const x=426+34*i;
+arc(x,130,r,0,1.7*pi,aqua,2);
+if(t>0){
+arc(x,170,addedR,0,1.7*pi,aqua,2,addedOpacity);
+}
+}
+mark(200,35,"n",blue);
+mark(494,73,"Qc",aqua);
+mark(494,245,"10s",muted);
+meter("柱内存量",n,1,"nmol",blue);
+meter("流出速率",flux,2,"nmol/s",aqua);

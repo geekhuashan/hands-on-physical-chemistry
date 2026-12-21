@@ -1,0 +1,77 @@
+读数晚半秒会错过反应半程吗？
+死时间0.50秒
+死时间1.00秒
+杯中起跑|从杯中液体混匀的起点计时，镜头旁亮起青灯时才拿到第一笔可靠读数。|t_d=t_{\rm read}-t_0
+沿线扣减|顺着金点看切线由陡变缓，每一小段都按当下浓度扣去近似相同的比例。|\frac{dc}{dt}=-kc\;\Rightarrow\;c/c_0=e^{-kt}
+首读算账|到首读竖线时，从起点高度减去金点高度，红色竖段就是读数前漏掉的份额。|f_{\rm miss}=1-e^{-kt_d}
+假设混匀远快于反应且温度和体积恒定，杯中蓝色深浅示意余量，速率常数为0.80每秒时，半秒首读已漏约33%。
+反应液与镜头
+余量随时间变化
+推进到首读
+===画面===
+const td=k===0?0.50:1.00, rate=0.80, u=ease(t,0,0.94), elapsed=td*u, remain=exp(-rate*elapsed), ready=t>=0.94;
+const ax=377, ay=243, w=217, h=172, span=1.15, topY=ay-h, halfY=ay-h/2;
+const headX=ax+w*elapsed/span, headY=ay-h*remain, gateX=ax+w*td/span, gateY=ay-h*exp(-rate*td);
+oval(127,260,87,9,faint,0.60);
+box(49,67,156,175,faint,0.26,22);
+box(58,104,138,129,blue,0.77*remain,14);
+oval(127,104,69,11,blue,0.85*remain);
+arc(127,104,69,0,pi,aqua,1,0.0);
+for(let i=0;i<24;i++){
+const a=pi*i/24, b=pi*(i+1)/24;
+line(127+69*cos(a),104+11*sin(a),127+69*cos(b),104+11*sin(b),aqua,1.4,0.55);
+}
+line(52,66,62,226,ink,2,0.82);
+line(202,66,192,226,ink,2,0.82);
+line(62,226,72,241,ink,2,0.82);
+line(192,226,182,241,ink,2,0.82);
+line(72,241,182,241,ink,2,0.82);
+oval(127,64,77,13,muted,0.20);
+for(let i=0;i<32;i++){
+const a=2*pi*i/32, b=2*pi*(i+1)/32;
+line(127+77*cos(a),64+13*sin(a),127+77*cos(b),64+13*sin(b),ink,1.5,0.78);
+}
+for(let i=0;i<6;i++){
+const yy=115+17*i;
+line(69,yy,69+(i%2===0?13:7),yy,ink,1.2,0.55);
+}
+line(183,122,178,210,aqua,2,0.40);
+dash(209,157,232,135,ready?aqua:muted,1,0.64);
+dash(209,176,232,142,ready?aqua:muted,1,0.64);
+box(233,113,53,49,faint,0.64,8);
+frame(233,113,53,49,muted,2,8);
+dot(250,137,10,blue,0.38);
+ring(250,137,10,ink,1.5);
+dot(273,125,3.5,ready?aqua:red);
+line(259,162,259,180,muted,2);
+line(246,181,272,181,muted,2);
+dash(ax,topY,594,topY,faint,1.4,0.80);
+dash(ax,halfY,594,halfY,muted,1.3,0.70);
+arrow(ax,ay,607,ay,muted,1.7);
+arrow(ax,ay,ax,45,muted,1.7);
+mark(389,37,"c/c₀",ink);
+mark(610,264,"t",ink);
+mark(gateX,264,"t_d",k===0?aqua:violet);
+dash(gateX,topY,gateX,ay,k===0?aqua:violet,1.5,0.65);
+for(let i=0;i<48;i++){
+const a=span*i/48, b=span*(i+1)/48;
+line(ax+w*a/span,ay-h*exp(-rate*a),ax+w*b/span,ay-h*exp(-rate*b),blue,2,0.58);
+const p=elapsed*i/48, q=elapsed*(i+1)/48;
+line(ax+w*p/span,ay-h*exp(-rate*p),ax+w*q/span,ay-h*exp(-rate*q),red,2.8,0.86);
+}
+const tangent=ease(t,0.25,0.39)*(1-ease(t,0.57,0.70)), dt=min(0.17,elapsed), dx=w*dt/span, dy=h*rate*remain*dt;
+line(headX-dx,headY-dy,headX+dx,headY+dy,gold,1.6,tangent);
+line(headX,headY,headX+dx,headY,muted,1.3,tangent);
+line(headX+dx,headY,headX+dx,headY+dy,gold,1.3,tangent);
+const bracket=ease(t,0.66,0.84), bx=gateX+17;
+dash(ax,headY,headX,headY,gold,1.2,0.48);
+dash(headX,headY,headX,ay,gold,1.2,0.45*(1-bracket));
+dash(headX,headY,bx,headY,red,1.2,bracket);
+line(bx,topY,bx,headY,red,2.4,bracket);
+line(bx-4,topY,bx+4,topY,red,2,bracket);
+line(bx-4,headY,bx+4,headY,red,2,bracket);
+dot(ax,topY,3.7,ink);
+ring(gateX,gateY,6,k===0?aqua:violet,1.8);
+dot(headX,headY,4.4,gold);
+meter("经过时间",elapsed,2,"s",blue);
+meter("已消耗",100*(1-remain),1,"%",red);

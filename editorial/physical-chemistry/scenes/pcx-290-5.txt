@@ -1,0 +1,32 @@
+负1.72会一直维持吗？
+推进正反应
+从半体积那一刻开始，筒长固定。蓝色A逐渐减少，青绿B逐渐增加，点阵亮度示意各自的分压。Q从0.125升回K的0.250，RT ln(Q/K)就从约负1.72千焦每摩尔回到零。
+===画面===
+const change=(5-sqrt(17))*t/2
+const pa=4-2*change
+const pb=2+change
+const q=pb/(pa*pa)
+const g=8.314*298*log(q/0.25)/1000
+frame(97,74,446,149,ink,3,1,16)
+line(97,93,97,205,ink,5)
+line(543,93,543,205,ink,5)
+for(let i=0;i<16;i++){
+const col=i%8
+const row=floor(i/8)
+const amount=clip(4*pa-i)
+dot(139+49*col+7*sin(3*i),99+65*row+7*cos(4*i),5,blue,0.88*amount)
+}
+for(let i=0;i<10;i++){
+const col=i%5
+const row=floor(i/5)
+const amount=clip(4*pb-i)
+dot(170+72*col+8*cos(4*i),130+63*row+7*sin(5*i),5,aqua,0.88*amount)
+}
+mark(72,107,"A",blue)
+mark(568,192,"B",aqua)
+line(97,238,97,252,muted,1)
+line(543,238,543,252,muted,1)
+line(97,246,543,246,muted,1)
+mark(320,270,"V′",muted)
+meter("反应商",q,3,"1",aqua)
+meter("反应自由能",g,2,"kJ/mol",gold)

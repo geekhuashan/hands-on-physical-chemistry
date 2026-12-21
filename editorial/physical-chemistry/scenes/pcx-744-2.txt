@@ -1,0 +1,33 @@
+切线放平，怎么认出峰顶？
+缩短取点间隔
+金点固定在h*=5纳米，青点从右侧靠近，金色割线逐渐放平，读数是两点能量差除以水隙差。灰虚线标出峰顶高度，左右曲线都低于它，所以这里是峰。斜率趋近零，正对应式中一负一正两项抵消。
+===画面===
+const d=3-2.95*t;
+const h=5+d;
+const u=20*exp(0.5)*exp(-0.1*h)-50/h;
+const slope=(u-10)/d;
+const xp=75+34*5;
+const yp=240-15*10;
+const xq=75+34*h;
+const yq=240-15*u;
+line(65,240,570,240,muted,2);
+arrow(65,240,65,48,muted,2);
+mark(588,240,"h",muted);
+mark(65,30,"U",muted);
+dash(65,yp,550,yp,faint,1);
+dash(xp,yp,xp,240,faint,1);
+for(let i=0;i<80;i++){
+const ha=2.5+10.5*i/80;
+const hb=2.5+10.5*(i+1)/80;
+const ya=240-15*(20*exp(0.5)*exp(-0.1*ha)-50/ha);
+const yb=240-15*(20*exp(0.5)*exp(-0.1*hb)-50/hb);
+line(75+34*ha,ya,75+34*hb,yb,blue,3);
+}
+line(xp-55,yp+55*15*slope/34,xq+65,yq-65*15*slope/34,gold,3);
+dash(xp,yp,xq,yp,aqua,2);
+dash(xq,yp,xq,yq,aqua,2);
+dot(xp,yp,6,gold);
+dot(xq,yq,5,aqua);
+mark(xp-15,yp-30,"h*",ink);
+meter("水隙差",d,2,"nm",aqua)
+meter("割线斜率",slope*4.11,3,"10⁻¹² J/m",gold)

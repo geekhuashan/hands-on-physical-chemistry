@@ -1,0 +1,71 @@
+把勺子电势调高，保护膜会怎样？
+原氢离子活度
+氢离子活度十倍
+勺背薄膜|沿着勺背的青色弧线看含铬薄膜，两种水中都把电势从原边界往上调。|\varphi=\varphi_0+\Delta\varphi
+边界移动|切到十倍氢离子活度，反应商增至原来的一百亿倍，右图零点随之右移。|\Delta\varphi_{\rm eq}=\frac{RT}{6F}\ln\frac{Q_2}{Q_1}
+读出倾向|右图金点随电势右移，读出它在零线的哪一侧，落到下方才有氧化溶解倾向。|\Delta_rG=-6F(\varphi-\varphi_{\rm eq})
+假设温度为二百九十八开尔文，各状态内活度固定，原条件升高40毫伏时约为−23.2千焦每摩尔，离子逸出仅示意反应倾向。
+浸水的勺背
+氧化自由能
+调高电势
+===画面===
+const u=ease(t,0,0.9), potential=40*u, faraday=96485, boundary=k*1000*8.314*298*10*log(10)/(6*faraday);
+const excess=potential-boundary, energy=-6*faraday*excess/1000000, release=k===0?u:0;
+const xNow=378+2.05*potential, xEq=378+2.05*boundary, yNow=179-1.3*energy, slope=1.3*6*faraday/1000000;
+box(0,0,640,300,faint);
+box(22,37,270,224,blue,0.09,18);
+frame(22,37,270,224,muted,1,0.42,18);
+line(36,78,278,78,blue,1,0.35);
+line(36,80,278,80,aqua,1,0.16);
+line(321,34,321,266,faint,1,0.55);
+for(let i=0;i<10;i++){
+const px=41+24*i, py=93+12*(i-3*floor(i/3));
+ring(px,py,2.5,violet,1,k===0?0.12:0.56);
+}
+box(39,186,120,24,muted,0.87,12);
+box(44,188,108,6,ink,0.34,3);
+box(44,203,106,4,blue,0.4,2);
+oval(195,197,82,40,muted,0.93);
+oval(195,193,78,34,blue,0.37);
+oval(195,204,68,22,ink,0.12);
+oval(196,215,48,8,ink,0.09);
+line(129,189,149,183,ink,2,0.44);
+for(let i=0;i<36;i++){
+const a=pi+pi*i/36, b=pi+pi*(i+1)/36, lost=i>17-12*release&&i<18+12*release;
+const px=195+82*cos(a), py=197+40*sin(a), qx=195+82*cos(b), qy=197+40*sin(b);
+line(px,py,qx,qy,aqua,1,0.35);
+if(lost&&release>0.02){
+line(px,py,qx,qy,gold,2,0.42);
+}else{
+line(px,py,qx,qy,aqua,4,0.95);
+}
+}
+for(let i=0;i<5;i++){
+const a=1.5*pi+(i-2)*0.19, lift=clip(1.55*release-0.12*abs(i-2)), px=195+82*cos(a), py=197+40*sin(a);
+const dx=(i-2)*5*lift, dy=52*lift;
+if(lift>0.025){
+dash(px,py-4,px+dx,py-dy,gold,1,0.32);
+ring(px+dx,py-dy,4,gold,1.5,0.9);
+dot(px+dx,py-dy,1.5,gold);
+}
+}
+for(let i=0;i<5;i++){
+line(365,58+48*i,605,58+48*i,faint,1,0.35);
+}
+arrow(365,179,609,179,muted,1.5);
+arrow(365,256,365,39,muted,1.5);
+mark(365,26,"ΔᵣG",ink);
+mark(605,199,"φ",ink);
+dash(378,179,378,yNow,muted,1,0.4);
+dash(xEq,179,xEq,244,aqua,1,0.48);
+const other=boundary===0?1000*8.314*298*10*log(10)/(6*faraday):0;
+dash(378,179-slope*other,603,179+slope*(225/2.05-other),muted,1.5,0.45);
+line(378,179-slope*boundary,603,179+slope*(225/2.05-boundary),blue,2.5,0.9);
+line(378,179-slope*boundary,xNow, yNow,gold,3,0.8);
+dash(xNow,179,xNow,yNow,gold,1,0.62);
+dash(365,yNow,xNow,yNow,gold,1,0.42);
+ring(378,179-slope*boundary,4,ink,1.3,0.75);
+ring(xEq,179,5,aqua,2,0.95);
+dot(xNow,yNow,5,gold);
+meter("升高电势",potential,1,"mV",blue);
+meter("反应自由能",energy,1,"kJ/mol",blue);

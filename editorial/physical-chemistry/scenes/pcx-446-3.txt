@@ -1,0 +1,27 @@
+pH多一格，活度少多少？
+调高酸度读数
+把蓝色液层的长度当作氢离子活度，右端虚线留着起点。pH 从 1 升到 2，aₕ 从 0.1 降到 0.01，蓝层只占原来十格中的一格。活度除以十，lg aₕ 就少 1，前面的负号把这一步变成 pH 加 1。
+===画面===
+const ph=1+t
+const a=pow(10,-ph)
+const w=440*a/0.1
+const x=100
+const y=121
+oval(320,204,248,19,muted,0.08)
+box(x,y,440,66,aqua,0.09,10)
+box(x,y,w,66,blue,0.28,0)
+frame(x,y,440,66,muted,2,0.8,10)
+for(let i=0;i<9;i++){
+const xx=x+44*(i+1)
+line(xx,y+4,xx,y+62,muted,1,0.52)
+}
+line(x+w,y+2,x+w,y+64,blue,3)
+dash(540,100,540,207,muted,1)
+dash(144,187,144,212,muted,1)
+line(x,212,144,212,blue,2)
+line(x+9,y+12,max(x+9,x+w-9),y+12,aqua,2)
+mark(73,153,"aₕ",blue)
+mark(561,98,"0.1",muted)
+mark(145,238,"⅒",blue)
+meter("酸度读数",ph,2,"无量纲",gold)
+meter("氢离子活度",a,4,"无量纲",blue)

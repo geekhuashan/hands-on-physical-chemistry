@@ -1,0 +1,28 @@
+温度降到四分之一，波长多长？
+降低温度
+蓝色波纹示意热德布罗意波长，青色双向箭头量出相邻波峰之间的距离λ。铷原子质量固定，温度从800纳开尔文降到200纳开尔文，温度的平方根减半，波长便增至原来的两倍。
+===画面===
+const T=800-600*t
+const m=1.44*pow(10,-25)
+const kB=1.381*pow(10,-23)
+const h=2*pi*1.055*pow(10,-34)
+const lambda=h/sqrt(2*pi*m*kB*T*pow(10,-9))
+const period=155*sqrt(800/T)
+const peak=65+period
+dash(42,153,598,153,faint,2)
+dash(65,111,65,226,muted,1)
+dash(peak,111,peak,226,muted,1)
+for(let i=0;i<84;i++){
+const x1=42+556*i/84
+const x2=42+556*(i+1)/84
+const y1=153-42*cos(2*pi*(x1-65)/period)
+const y2=153-42*cos(2*pi*(x2-65)/period)
+line(x1,y1,x2,y2,blue,3)
+}
+dot(65,111,5,blue)
+dot(peak,111,5,blue)
+arrow((65+peak)/2,218,65,218,aqua,3)
+arrow((65+peak)/2,218,peak,218,aqua,3)
+mark((65+peak)/2,250,"λ",aqua)
+meter("温度",T,0,"nK",blue)
+meter("波长",lambda*pow(10,9),0,"nm",aqua)

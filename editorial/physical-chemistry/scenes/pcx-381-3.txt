@@ -1,0 +1,33 @@
+怎样从金点的高度找回s？
+调高电导率差
+按正文假设，蓝段和青绿段都随横向的s变长，两段叠起来就是金点的高度Δκ。每增加1摩尔每立方米，金点就升高0.0279西门子每米，所以读到0.2232时，用它除以0.0279，沿虚线就能找回s约为8.0。
+===画面===
+const amount = 2 + 6*t
+const calcium = amount*0.0119
+const sulfate = amount*0.0160
+const difference = calcium+sulfate
+const yScale = 181/0.2232
+const x = 105+53*amount
+const middle = 239-calcium*yScale
+const top = 239-difference*yScale
+arrow(105,239,588,239,muted,2)
+arrow(105,239,105,42,muted,2)
+mark(64,40,"Δκ",ink)
+mark(599,251,"s",ink)
+dash(105,58,529,58,faint,2)
+dash(529,58,529,239,faint,2)
+line(105,239,529,58,muted,2,0.65)
+dash(105,top,x-7,top,muted,2,0.75)
+dash(x,top,x,239,muted,1,0.55)
+line(105,247,x,247,violet,3)
+line(x,239,x,254,violet,2)
+line(x,239,x,middle,blue,8)
+line(x,middle,x,top,aqua,8)
+line(x-5,middle,x+5,middle,ink,1)
+mark(x+24,(239+middle)/2,"+",blue)
+mark(x+24,(middle+top)/2,"−",aqua)
+dot(x,top,13,gold,0.22)
+dot(x,top,7,gold)
+ring(x,top,7,ink,1)
+meter("电导率差",difference,4,"S/m",gold)
+meter("石膏浓度",amount,1,"mol/m³",violet)

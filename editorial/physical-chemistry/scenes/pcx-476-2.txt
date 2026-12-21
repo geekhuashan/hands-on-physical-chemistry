@@ -1,0 +1,29 @@
+起点靠前就一定先到吗？
+沿偏移前行
+蓝色与紫色起点分别代表金属和氢的平衡位置，沿两条折线路径往下量各自的η。这里用正文假设数值示意，横向绕行不计电势。走到末端时，M在−0.88伏，H却到−1.01伏，起点较高仍可能更晚达标。
+===画面===
+const m=-0.80-0.08*t;
+const h=-0.41-0.60*t;
+const ym=45+(-m-0.35)*290;
+const yh=45+(-h-0.35)*290;
+const me=45+0.45*290;
+const he=45+0.06*290;
+line(115,me,235,me,blue,3);
+line(235,me,235,me+0.08*290,blue,4);
+line(525,he,405,he,violet,3);
+line(405,he,405,he+0.60*290,violet,4);
+dash(235,me+0.08*290,405,me+0.08*290,muted,1);
+dash(235,he+0.60*290,405,he+0.60*290,muted,1);
+arrow(280,me,280,me+0.08*290,blue,3);
+arrow(360,he,360,he+0.60*290,violet,3);
+dot(115,me,6,blue);
+dot(525,he,6,violet);
+ring(235,ym,10,gold,3);
+ring(405,yh,10,gold,3);
+dot(235,ym,4,gold);
+dot(405,yh,4,gold);
+mark(85,me,"M",blue);
+mark(555,he,"H",violet);
+mark(315,145,"η",ink);
+meter("金属位置",m,2,"V",blue);
+meter("氢位置",h,2,"V",violet);

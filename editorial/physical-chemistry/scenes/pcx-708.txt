@@ -1,0 +1,72 @@
+炭包遇到更浓的气味，哪排位点先占满？
+300 K
+400 K
+气味入孔|滑动增大气味分压，炭孔上下两排圆点逐渐亮起，亮得越多表示平衡占位越多。|Q=\frac{\theta}{(1-\theta)(p/p^\circ)}
+算出占位|放热降低标准自由能，熵损失抬高它，算得的平衡常数决定右图曲线升起的位置。|\Delta G^\circ=\Delta H^\circ-T\Delta S^\circ
+优势翻转|沿竖虚线比较同一分压下的两颗亮点，切换温度后，居上的曲线换了颜色。|\frac{K_2}{K_1}=\exp\!\left[-\frac{\Delta G_2^\circ-\Delta G_1^\circ}{RT}\right]
+假设两排位点各自独立，每格容纳一个分子，滑动逐点读取平衡占位，三百开尔文时紫排的已占与空位之比是青排的约三点三倍。
+炭粒孔隙剖面
+平衡占位曲线
+增大气味分压
+===画面===
+const u=ease(t,0,0.94), temperature=k===0?300:400, rt=8.314*temperature;
+const g1=-30000+60*temperature, g2=-45000+100*temperature;
+const c1=exp(-g1/rt), c2=exp(-g2/rt), pressure=pow(10,-5+4*u);
+const odds1=c1*pressure, odds2=c2*pressure, theta1=odds1/(1+odds1), theta2=odds2/(1+odds2);
+const gx=379, gy=244, gw=221, gh=188, cursor=gx+gw*u;
+box(20,18,274,264,faint,0.12,22);
+box(348,18,272,264,faint,0.12,22);
+box(33,36,248,78,muted,0.24,19);
+box(33,186,248,78,muted,0.24,19);
+frame(33,36,248,78,faint,1,0.63,19);
+frame(33,186,248,78,faint,1,0.63,19);
+for(let i=0;i<18;i++){
+const px=53+12.2*i, upper=64+11*sin(i*2.3), lower=237+10*cos(i*2.1), grain=4+1.8*cos(i*1.7);
+oval(px,upper,grain+2,grain,muted,0.27);
+oval(px,lower,grain+2,grain,muted,0.27);
+}
+line(48,114,266,114,muted,1.5,0.65);
+line(48,186,266,186,muted,1.5,0.65);
+for(let i=0;i<8;i++){
+const sx=59+28*i, fill1=clip(8*theta1-i), fill2=clip(8*theta2-i);
+line(sx,114,sx,125,aqua,1,0.46);
+line(sx,175,sx,186,violet,1,0.46);
+ring(sx,132,7,aqua,1.3,0.56);
+ring(sx,168,7,violet,1.3,0.56);
+dot(sx,132,5.2*sqrt(fill1)+0.01,aqua,0.96);
+dot(sx,168,5.2*sqrt(fill2)+0.01,violet,0.96);
+}
+arrow(48,150,87+48*u,150,gold,2,0.82);
+dash(153,150,263,150,faint,1,0.43);
+for(let i=0;i<4;i++){
+const hy=gy-gh*(i+1)/4, vx=gx+gw*(i+1)/4;
+line(gx,hy,gx+gw,hy,faint,1,0.25);
+line(vx,gy-gh,vx,gy,faint,1,0.25);
+line(vx,gy,vx,gy+4,muted,1,0.7);
+}
+arrow(gx,gy,606,gy,muted,1.4);
+arrow(gx,gy,gx,46,muted,1.4);
+mark(366,47,"θ",ink);
+mark(591,264,"p",ink);
+for(let i=0;i<72;i++){
+const a=i/72, b=(i+1)/72, end=min(b,max(a,u));
+const pa=pow(10,-5+4*a), pb=pow(10,-5+4*b), pe=pow(10,-5+4*end);
+const xa=gx+gw*a, xb=gx+gw*b, xe=gx+gw*end;
+const ya1=gy-gh*c1*pa/(1+c1*pa), yb1=gy-gh*c1*pb/(1+c1*pb), ye1=gy-gh*c1*pe/(1+c1*pe);
+const ya2=gy-gh*c2*pa/(1+c2*pa), yb2=gy-gh*c2*pb/(1+c2*pb), ye2=gy-gh*c2*pe/(1+c2*pe);
+line(xa,ya1,xb,yb1,aqua,1.5,0.36);
+line(xa,ya2,xb,yb2,violet,1.5,0.36);
+if(a<u){
+line(xa,ya1,xe,ye1,aqua,2.7);
+line(xa,ya2,xe,ye2,violet,2.7);
+}
+}
+const now1=gy-gh*theta1, now2=gy-gh*theta2;
+dash(cursor,gy,cursor,56,gold,1.2,0.65);
+dash(gx,now1,cursor,now1,aqua,1,0.47);
+dash(gx,now2,cursor,now2,violet,1,0.47);
+ring(gx,gy,4,muted,1,0.86);
+dot(cursor,now1,4.4,aqua);
+ring(cursor,now2,5.9,violet,2);
+meter("青排占位",100*theta1,3,"%",aqua);
+meter("紫排占位",100*theta2,3,"%",violet);

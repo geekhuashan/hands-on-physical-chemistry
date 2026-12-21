@@ -1,0 +1,69 @@
+温压锁定后，管里的分界线还会动吗？
+乙占40%
+乙占25%
+看液层|沿滑条改变整管乙的质量分数，观察两层交界移动，并用虚线对照初始位置。|m_u+m_l=M
+锁温压|温度和压力各用掉一个自由度，右侧两端的乙含量固定，金点随总配比移动。|f_{T,p}=2-2=0
+算层量|把金点离左端的距离除以两端间距，就得到下层质量占比，再乘总质量读出克数。|\frac{m_l}{M}=\frac{z-x_u}{x_l-x_u}
+假设温压恒定且每帧均已平衡，上下层密度比示意取五比六，整管一百克且乙占四成时，下层五十克。
+两相观察管
+组成与层量
+调节乙的配比
+===画面===
+const u=ease(t,0,0.94), xu=0.10, xl=0.70, z0=0.30, z=lerp(z0,k===0?0.40:0.25,u), q=(z-xu)/(xl-xu), q0=(z0-xu)/(xl-xu);
+const total=100, lower=total*q, base=248, scale=1.84, split=base-scale*lower/1.2, surface=split-scale*(total-lower), split0=base-scale*total*q0/1.2;
+const gx=375, span=215, gy=247, rise=135, px=gx+span*q, py=gy-rise*q, px0=gx+span*q0, py0=gy-rise*q0, leverY=64;
+box(72,28,170,246,faint,0.10,22);
+frame(72,28,170,246,muted,1,0.31,22);
+box(109,43,96,217,faint,0.36,13);
+box(117,surface,80,base-surface,blue,0.49);
+box(117,split,80,base-split,aqua,0.47);
+oval(157,surface,40,5,blue,0.92);
+line(117,surface,197,surface,blue,2);
+line(117,split,197,split,aqua,2);
+line(117,base,197,base,aqua,2,0.61);
+line(121,surface+8,121,split-5,ink,2,0.16);
+line(121,split+6,121,base-5,ink,2,0.22);
+line(192,surface+7,192,base-5,ink,2,0.12);
+frame(109,43,96,217,muted,2,0.93,13);
+box(105,37,104,14,muted,0.95,5);
+line(113,42,201,42,ink,1,0.43);
+for(let i=0;i<13;i++){
+const tickY=68+i*14;
+line(i%3===0?207:213,tickY,221,tickY,muted,1,i%3===0?0.90:0.50);
+}
+dash(88,split0,205,split0,ink,1,0.55);
+line(94,split,111,split,gold,2);
+dot(94,split,3,gold);
+if(abs(split-split0)>8){
+arrow(87,split0,87,split,gold,2,0.9);
+}
+for(let i=0;i<4;i++){
+const gridY=gy-i*rise/3;
+line(gx,gridY,gx+span,gridY,faint,1,0.50);
+}
+dash(gx,leverY+8,gx,gy,faint,1,0.75);
+dash(gx+span,leverY+8,gx+span,gy,faint,1,0.75);
+line(gx,leverY,gx+span,leverY,muted,2);
+line(gx,leverY,px,leverY,aqua,5,0.94);
+line(px,leverY,gx+span,leverY,blue,5,0.94);
+dot(gx,leverY,5,blue);
+dot(gx+span,leverY,5,aqua);
+ring(px0,leverY,8,ink,1,0.56);
+dot(px,leverY,5,gold);
+dash(px,leverY+10,px,py-8,gold,1,0.42);
+mark(gx,42,"xᵤ",blue);
+mark(gx+span,42,"xₗ",aqua);
+arrow(gx,gy,607,gy,muted,2);
+arrow(gx,gy,gx,96,muted,2);
+mark(609,267,"z",ink);
+mark(359,105,"q",ink);
+line(gx,gy,gx+span,gy-rise,blue,2,0.79);
+dash(gx,py,px,py,aqua,1,0.79);
+dash(px,py,px,gy,gold,1,0.76);
+line(px0,py0,px,py,gold,3,0.91);
+dot(gx,gy,3,blue);
+dot(gx+span,gy-rise,4,aqua);
+ring(px0,py0,7,ink,1,0.64);
+dot(px,py,5,gold);
+meter("乙占比",100*z,1,"%",gold);
+meter("下层质量",lower,1,"g",aqua);

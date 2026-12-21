@@ -1,0 +1,37 @@
+每升的账怎么算到整根棒？
+加长液柱
+示意中管径固定，蓝色液柱从5毫升加到10毫升，每升形成激发态的速率r＊不变，乘V后整管每秒形成的量就翻倍。上支的光占一半，下支把能量交给周围分子，光的那一半再用Nₐ从摩尔换成颗数。
+===画面===
+const volume=lerp(0.005,0.010,t)
+const rate=0.20*1.0e-5
+const photons=6.02e23*volume*0.50*rate
+const left=340-250*volume/0.010
+frame(67,115,282,64,ink,2,1,23)
+box(left,122,340-left,50,blue,0.23,10)
+oval(left+5,147,6,23,blue,0.55)
+for(let i=0;i<20;i++){
+const x=96+12*i
+if(x>left+12){
+line(x-3,135,x+3,135,blue,2,0.78)
+line(x-3,159,x+3,159,blue,2,0.78)
+}
+}
+line(left,190,left,209,muted,1)
+line(340,190,340,209,muted,1)
+line(left,205,340,205,muted,1)
+mark((left+340)/2,231,"V",ink)
+line(349,147,375,147,blue,5*volume/0.010)
+arrow(375,147,442,82,gold,5*volume/0.010)
+arrow(375,147,442,212,violet,5*volume/0.010)
+for(let i=0;i<36;i++){
+const x=452+3*i
+const y=82+8*sin(i*pi/6)
+line(x,y,x+3,82+8*sin((i+1)*pi/6),gold,2,volume/0.010)
+}
+oval(498,210,14,9,violet,0.4)
+oval(538,222,14,9,violet,0.4)
+arrow(491,205,472,189,violet,2)
+arrow(544,226,565,241,violet,2)
+mark(587,82,"qγ",ink)
+meter("液体体积",volume,3,"L",blue)
+meter("光子生成率",photons/1.0e15,1,"×10¹⁵ 个/s",gold)

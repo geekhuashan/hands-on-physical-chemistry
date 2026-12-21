@@ -1,0 +1,33 @@
+搬到中点为何多了负号？
+增大离中点距离
+把正弦角画成圆上的转角，这是几何示意。蓝半径转过小角θ，紫半径再多转半圈π，两端离水平直径一样远，却一上一下。金色竖段随y增大而伸长，紫端的高度正是−sinθ。
+===画面===
+const L=10;
+const y=0.1+0.4*t;
+const theta=2*pi*y/L;
+const p=-sqrt(2/L)*sin(theta);
+const cx=320;
+const cy=150;
+const R=105;
+const dx=R*cos(theta);
+const dy=R*sin(theta);
+dash(90,cy,550,cy,muted,1);
+dash(cx,30,cx,270,faint,1);
+ring(cx,cy,R,muted,2);
+arc(cx,cy,39,-theta,0,gold,3);
+arc(cx,cy,59,pi-theta,2*pi-theta,violet,2);
+line(cx,cy,cx+dx,cy-dy,blue,4);
+line(cx,cy,cx-dx,cy+dy,violet,4);
+dash(cx+dx,cy-dy,495,cy-dy,blue,1);
+dash(cx-dx,cy+dy,145,cy+dy,violet,1);
+line(495,cy,495,cy-dy,gold,5);
+line(145,cy,145,cy+dy,gold,5);
+dot(cx+dx,cy-dy,6,blue);
+dot(cx-dx,cy+dy,6,violet);
+dot(cx,cy,4,ink);
+mark(463,cy-dy-23,"sinθ",blue);
+mark(164,cy+dy+27,"−sinθ",violet);
+mark(374,128,"θ",gold);
+mark(320,62,"π",violet);
+meter("离中点",y,2,"nm",gold);
+meter("波函数",p,4,"nm⁻¹ᐟ²",violet);

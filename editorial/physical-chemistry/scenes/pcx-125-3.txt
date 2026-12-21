@@ -1,0 +1,32 @@
+压力表为什么读不出πₜ？
+增大摩尔体积
+每条蓝线对应一个固定摩尔体积，斜率记为χ。在300开尔文处，金箭头表示Tχ，蓝箭头表示压强p。两者之差是内压力πₜ，等于蓝线外推到零温时纵截距的相反数，对应紫色短线。
+===画面===
+const vm=0.010+0.010*t;
+const h=0.36/(vm*vm);
+const slope=8.314/(vm-0.001);
+const pressure=300*slope-h;
+const sy=0.0005;
+const yzero=238;
+const xp=510;
+dash(100,yzero,558,yzero,muted,1);
+arrow(100,257,100,40,muted,2);
+arrow(85,yzero,565,yzero,muted,2);
+for(let i=0;i<30;i++){
+const ta=i*10;
+const tb=(i+1)*10;
+line(100+ta*1.2,yzero-(slope*ta-h)*sy,100+tb*1.2,yzero-(slope*tb-h)*sy,blue,3);
+}
+dash(460,yzero-pressure*sy,540,yzero-pressure*sy,muted,1);
+dash(460,yzero,460,yzero-pressure*sy,muted,1);
+arrow(xp,yzero+h*sy,xp,yzero-pressure*sy,gold,3);
+arrow(540,yzero,540,yzero-pressure*sy,blue,3);
+line(100,yzero,100,yzero+h*sy,violet,4);
+dot(460,yzero-pressure*sy,5,blue);
+mark(100,25,"p",muted);
+mark(581,238,"T",muted);
+mark(510,270,"Tχ",gold);
+mark(550,270,"p",blue);
+mark(100,276,"πₜ",violet);
+meter("摩尔体积",vm*1000,1,"L/mol",gold);
+meter("内压力",h,0,"Pa",violet);

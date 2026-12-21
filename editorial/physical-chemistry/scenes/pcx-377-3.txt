@@ -1,0 +1,28 @@
+怎么从电导率找回浓度？
+调整代入值
+蓝线按548.1算出共同浓度c对应的κ。示意中，把0.0548画成纵轴上的金点，横找蓝线再往下，就读回约1.0×10⁻⁷摩尔每升。这等于把κ乘1000再除以548.1。把c除以c°后平方，就得到K𝑤。
+===画面===
+const c=0.5+t
+const conductivity=0.05481*c
+const x0=109
+const y0=232
+const dx=272
+const dy=103
+const x=x0+dx*c
+const y=y0-dy*c
+arrow(x0,y0,570,y0,muted,2)
+arrow(x0,y0,x0,39,muted,2)
+mark(589,232,"c",muted)
+mark(84,44,"κ",muted)
+dash(x0,y0-dy,x0+dx,y0-dy,faint,1.5)
+dash(x0+dx,y0-dy,x0+dx,y0,faint,1.5)
+line(x0,y0,x0+1.65*dx,y0-1.65*dy,blue,3)
+dash(x0,y,x,y,gold,2)
+dash(x,y,x,y0,gold,2)
+dot(x0,y,5,gold)
+dot(x,y0,5,gold)
+dot(x,y,6,gold)
+mark(84,y,"κ𝑤",gold)
+mark(x,259,"c",gold)
+meter("代入电导率",conductivity,4,"μS/cm",gold)
+meter("各离子浓度",c,2,"10⁻⁷ mol/L",blue)

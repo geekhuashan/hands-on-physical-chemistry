@@ -1,0 +1,33 @@
+一秒能经过几个波峰？
+拉长观察段
+灰色竖线框住光走过的一段路，青绿括线标出两峰之间的λ，始终是450纳米。把观察段从3个周期拉到6个，所用时间也翻倍。每秒经过的周期数ν便是c/λ，再乘h就得到一粒光的能量。
+===画面===
+const wavelength = 450e-9
+const speed = 2.998e8
+const periods = 3 + 3 * t
+const start = 68
+const spacing = 83
+const end = start + spacing * periods
+box(start,84,end-start,133,blue,0.07)
+dash(start,151,566,151,muted,1,0.55)
+dash(start,80,start,223,muted,1.5)
+dash(end,80,end,223,muted,1.5)
+for(let i=0;i<72;i++){
+const a = i / 12
+const b = (i + 1) / 12
+line(start+spacing*a,151-39*cos(2*pi*a),start+spacing*b,151-39*cos(2*pi*b),faint,2)
+const u = min(a,periods)
+const v = min(b,periods)
+if(v>u){
+line(start+spacing*u,151-39*cos(2*pi*u),start+spacing*v,151-39*cos(2*pi*v),blue,3)
+}
+}
+dot(end,151-39*cos(2*pi*periods),5,gold)
+line(start,96,start+spacing,96,aqua,2)
+line(start,90,start,102,aqua,2)
+line(start+spacing,90,start+spacing,102,aqua,2)
+mark(start+spacing/2,66,"λ",aqua)
+arrow(start,239,end,239,ink,2)
+mark((start+end)/2,264,"cΔt",ink)
+meter("经过周期",periods,2,"周期",blue)
+meter("经过用时",periods*wavelength/speed*1e15,2,"fs",gold)

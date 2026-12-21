@@ -1,0 +1,81 @@
+---
+title: "只有一个电子，能量怎么还分层？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-849"
+summary: "电子阅读器上的氢原子图只画出若干允许状态。连续的空间坐标，怎样产生一层层离散能量？"
+tags: ["生活里的物理化学"]
+---
+
+手指按住光谱镜的狭缝调节环，眼前一根红线紧挨着一截黑。把光源从氢灯换成白炽灯，狭缝和镜筒都不动，那截黑却被连续的色带填上了。
+
+氢灯里有许多原子，每个只带一个电子。亮线记下的是电子换层时交给光子的能量差。沿着电子波往外找，把基态切到第二层，蓝线会在半路穿过零轴吗？
+
+<Experiment name="pcx-849" revision="d9e08720b730b7df" />
+
+镜筒里的亮线先让能量差露了面，光子频率$f$乘普朗克常数$h$就是这笔能量。切换层数，再拖动滑杆，让金点沿蓝色径向振幅曲线向外走，距离以玻尔半径计。第一层一路不穿零轴，第二层穿过一次，两层最终都贴近零轴。青虚线只画指数因子，核旁圆环示意局部概率密度。尾巴都能收住，半路为什么会差一个零点？
+
+## 远处的尾巴得收住
+
+把电子和核相隔无限远、相对动能为零时的能量记作零。束缚能量$E$为负，以焦耳计。远处库仑吸引趋近于零，径向振幅有指数增长和衰减两种走法。要量出衰减那支$e^{-\kappa r}$缩得多快，得把能量换成一个倒长度。
+
+$$
+\kappa=\frac{\sqrt{-2\mu E}}{\hbar},\qquad E<0
+$$
+
+<StepFigure name="pcx-849-1" revision="785460ae3ace8736" />
+
+$r$以米计，$\mu$是以千克计的约化质量，把核也会动算进去。$\hbar$是约化普朗克常数，单位是焦耳秒。负能量前再加负号，根号里才为正。每多走$1/\kappa$米，指数因子就乘约0.37。想象把空间切成一层层薄球壳，把壳内振幅的模平方乘上壳体积，再把所有壳的贡献加起来。壳越切越薄，和就趋向全空间积分。增长的尾巴会把这个和推向无穷，振幅就没法统一缩放到总概率为一。
+
+## 青虚线压得住蓝线吗
+
+光把衰减因子提出去还不够。为让解在核边正则，再提出$r^l$，其中$l$是从零起数的角动量量子数。余下部分按无量纲距离$x=2\kappa r$逐次幂展开。代回非相对论库仑方程，同次幂各自抵消，于是第$j$项系数$a_j$决定下一项，$j$从零数起。递推里把含能量的组合记作$\beta$。
+
+$$
+a_{j+1}=\frac{j+l+1-\beta}{(j+1)(j+2l+2)}a_j
+$$
+
+<StepFigure name="pcx-849-2" revision="a9c9eadfaca6a788" />
+
+$$
+\beta=\frac{\mu Ze^2}{4\pi\varepsilon_0\hbar^2\kappa}
+$$
+
+<small className="pc-formula-note">用衰减长度作单位后，描述库仑吸引的系数随约化质量、质子数和衰减长度增大而增大。</small>
+
+$\beta$无量纲，$Z$数质子，$e$是以库仑计的元电荷，$\varepsilon_0$是真空介电常数，单位是法拉每米。分母始终为正。若递推不停，后面的系数最终同号，相邻系数之比约为$1/j$，整串相加会冒出类似$e^x$的增长，$e^{-x/2}$压不住。要保住尾巴，就让分子在$j=n_r$时归零。下一项断掉，后面也都为零，只剩指数压得住的有限多项式。
+
+$$
+\frac{\mu Ze^2}{4\pi\varepsilon_0\hbar^2\kappa}=n_r+l+1=n
+$$
+
+<StepFigure name="pcx-849-3" revision="e52360adbd414127" />
+
+$n_r$是非负整数，主量子数$n$从一数起。动画固定$l=0$，第一层余下常数，第二层余下一次式，在离核两个玻尔半径处过零。过了那里振幅变号，概率密度仍由模平方给出。
+
+## 层数翻倍，能量往哪走
+
+固定核和电子，上一式解出$\kappa$与$Z/n$成正比。第一式两边平方，再把能量单独留下，得到$E=-\hbar^2\kappa^2/(2\mu)$。代入后，层数的平方落到分母，负号把束缚态留在零能量以下。
+
+$$
+E_n=-\frac{\mu Z^2e^4}{2(4\pi\varepsilon_0)^2\hbar^2n^2}
+$$
+
+<StepFigure name="pcx-849-4" revision="ed0dc0ad77eeba85" />
+
+普通氢取$Z=1$，用质子与电子的约化质量，点核模型给第一层约负13.60电子伏。1电子伏约为$1.602\times10^{-19}$焦耳。仍取$l=0$，第二层用负13.60电子伏除以4，得负3.40电子伏。$\kappa$减半，指数的衰减长度加倍，整团概率怎么铺开还要算上多项式和球壳体积。
+
+<figure className="pc-model not-prose"><fieldset><legend>氢原子的电子在第几层</legend><div className="pc-choices"><label><input name="pc-H9-13" className="pc-choice-0" type="radio" value="0" defaultChecked />n = 1</label><label><input name="pc-H9-13" className="pc-choice-1" type="radio" value="1" />n = 2</label><label><input name="pc-H9-13" className="pc-choice-2" type="radio" value="2" />n = 3</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">从该能级电离所需能量 <strong>13.6 eV</strong></span><span className="pc-now pc-now-1">从该能级电离所需能量 <strong>3.4 eV</strong></span><span className="pc-now pc-now-2">从该能级电离所需能量 <strong>1.51 eV</strong></span></div><div className="pc-row pc-row-0"><span>n = 1</span><span><b style={{width:"100.000%"}} /></span><span>13.6 eV</span></div><div className="pc-row pc-row-1"><span>n = 2</span><span><b style={{width:"25.000%"}} /></span><span>3.4 eV</span></div><div className="pc-row pc-row-2"><span>n = 3</span><span><b style={{width:"11.103%"}} /></span><span>1.51 eV</span></div><figcaption>按孤立氢原子的非相对论模型，用 13.6 电子伏除以主量子数的平方。离连续态越来越近，需要补上的能量就越来越小。</figcaption></figure>
+
+## 那根红线是哪一跳
+
+头两层相差10.20电子伏，对应紫外光。可见红线主要来自第三层落到第二层，能量差约1.89电子伏。氢灯里可同时发生多种跃迁，精细结构还会把谱线分得更细。若把光源换成有两个电子的氦原子，电子间的排斥就会破坏这里的单电子库仑模型。手指仍按着调节环，把光源换回氢灯，看红线旁那一截黑重新露出来。
+
+<small>生活里的物理化学　·　849　·　[知识树 · 库仑束缚态的主量子数](/topics/physical-chemistry#s-H9.9)</small>
+
+<details>
+<summary>对照课本　·　胡英《物理化学》第六版下册，§H9.9「氢原子和类氢离子」，第 382–385 页</summary>
+
+对象限定为一个原子核和一个电子，以折合质量 μ 及核电荷数 Z 写出库仑场薛定谔方程。球坐标分离将波函数拆为径向函数 R 与球谐函数 Y，边界条件给出 n、l、m 的允许值。式（9-70）的能量按−μZ²/n²缩放，轨道角动量由 l 决定，轴向分量由 m 决定。教材再说明 s、p、d 等名称及实轨道的构造，p<sub>x</sub>、p<sub>y</sub> 可由简并复轨道组合获得，组合后不必仍是同一轴向角动量的本征函数。
+
+</details>

@@ -1,0 +1,33 @@
+越往左，曲线为什么贴上直线？
+向左减小浓度
+蓝曲线是示意，灰虚线的斜率是 Bₛ。金点向左滑，c 减到原来一半时，沿切线的升高 Bₛc 也减半，红色竖段所示的二次修正却只剩四分之一。贴到纵轴时，两段升高都趋近于零。
+===画面===
+const u = lerp(3,0.15,t)
+const c = u * 1e-7
+const slope = 1e8
+const intercept = 100
+const tangent = intercept + slope * c
+const correction = 2 * u * u
+const ratio = tangent + correction
+const x = 111 + 139 * u
+const y = 225 - 3.3 * (ratio - intercept)
+const tangentY = 225 - 3.3 * (tangent - intercept)
+dash(111,126,552,126,faint,1)
+dash(111,225,552,225,faint,1)
+arrow(111,251,111,35,muted,2)
+arrow(111,251,569,251,muted,2)
+mark(65,54,"π/c",ink)
+mark(592,251,"c",ink)
+dash(111,225,542,225,muted,1,0.6)
+dash(111,225,542,225 - 3.3 * 31,muted,2)
+for(let i=0;i<60;i++){
+const a = 3.1 * i / 60
+const b = 3.1 * (i + 1) / 60
+line(111 + 139 * a,225 - 3.3 * (10 * a + 2 * a * a),111 + 139 * b,225 - 3.3 * (10 * b + 2 * b * b),blue,3)
+}
+ring(111,225,5,violet,2)
+dash(x,y,x,251,muted,1,0.55)
+line(x,tangentY,x,y,red,4)
+dot(x,y,4,gold)
+meter("质量面浓度",c * 1e7,2,"×10⁻⁷ kg/m²",blue)
+meter("二次修正",correction,2,"J/kg",red)

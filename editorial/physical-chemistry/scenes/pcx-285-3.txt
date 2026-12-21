@@ -1,0 +1,44 @@
+固相份额减半，杯里怎么变？
+调低固相份额
+取平衡常数为4，理想固相的活度等于蓝色格位所占份额。份额从1降到八分之一，杯中平衡活度比从4降到0.5，经过四分之一时恰为1。稀溶液中可用紫色P与青色R的粒子数之比近似核对。
+===画面===
+const x=lerp(1,0.125,t)
+const ratio=4*x
+const count=40*ratio/(1+ratio)
+box(70,118,500,121,aqua,0.08,14)
+line(70,118,570,118,aqua,2,0.55)
+line(70,96,70,222,muted,3)
+arc(87,222,17,pi/2,pi,muted,3)
+line(87,239,553,239,muted,3)
+arc(553,222,17,0,pi/2,muted,3)
+line(570,96,570,222,muted,3)
+line(188,132,280,44,muted,14)
+line(188,130,278,44,faint,5)
+oval(147,169,58,37,muted,0.35)
+oval(145,166,54,33,faint)
+for(let i=0;i<8;i++){
+const row=floor(i/4)
+const col=i-4*row
+const fill=clip(8*x-i)
+const left=105+21*col
+const top=147+20*row
+box(left,top,17,16,muted,0.36,2)
+if(fill>0){
+box(left,top,17*fill,16,blue,0.85,2)
+}
+}
+for(let i=0;i<40;i++){
+const row=floor(i/8)
+const col=i-8*row
+const j=17*i-40*floor(17*i/40)
+const part=clip(count-j)
+const px=255+39*col+5*(row-2*floor(row/2))
+const py=130+21*row+3*cos(i*2)
+dot(px,py,5,aqua)
+dot(px,py,5,violet,part)
+}
+mark(145,264,"aₐˢ",blue)
+mark(389,264,"P",violet)
+mark(430,264,"R",aqua)
+meter("固相活度",x,3,"1",blue)
+meter("液相活度比",ratio,2,"1",violet)

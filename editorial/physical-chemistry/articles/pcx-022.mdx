@@ -1,0 +1,103 @@
+---
+title: "坐电梯上楼，手机凭什么知道你爬了几层？"
+date: "2026-12-17"
+draft: false
+slug: "pcx-022"
+summary: "从大堂到高层，手机里的气压计会跳动。隔着一扇电梯门，它究竟量到了什么？"
+tags: ["生活里的物理化学"]
+---
+
+电梯门合上，手机上的气压读数开始往下走，楼层数字却往上跳。假如在大堂与楼上等读数稳定后，分别得到101.30和100.95千帕，少掉的350帕能换成多高的一段楼？
+
+先考虑一柱静止、各处均为293开尔文的空气。它上下相连，高处的空气也有重量。要从两个读数算高度，得先说明下面那一片空气，为什么要比上面多承受一点压强。
+
+<Experiment name="pcx-022" revision="1233cc9279662e48" />
+
+轿厢上移，右侧金点就对应更高的位置和更低的气压。两档分别升高约三十米和十五米。这段高度内曲线几乎是直线，极小的弯曲无法凭图辨认。下面的推演仍保留密度随高度变化，借两处压强的比值计算高差，避免先假定每米永远少同样多的帕数。
+
+## 两面都受压，哪一面多出一点
+
+在轿厢旁截一片空气，面积$A$用平方米计。高度$h$向上为正，薄片厚度$dh$用米计。底面压强是$p$，顶面是$p+dp$，都用帕计。要称出这片空气有多重，就用底面向上的力减掉顶面向下的力。
+
+$$
+pA-(p+dp)A=\rho gA\,dh
+$$
+
+<StepFigure name="pcx-022-1" revision="b2efb53fdb7efb1a" />
+
+压强乘面积就是牛顿。右边的$\rho$是密度，单位为千克每立方米，乘体积$A\,dh$得到质量，再乘$g$，取9.81米每二次方秒。左右约掉面积，底面与顶面共有的$p$也抵消，就剩下压强的改变量。
+
+$$
+dp=-\rho g\,dh
+$$
+
+<small className="pc-formula-note">每往上走一小段，就少扛一薄层空气。负号记下的正是气压下降的方向。</small>
+
+上移时$dh$为正，$dp$为负。把薄片越切越薄，片内密度趋近所在高度的密度，曲线在那一点的切线斜率就是$-\rho g$。
+
+## 每上一米，气压都扣同一笔吗
+
+同一只气球若能在低压处自由鼓大，里面同样多的空气就占了更大的体积。井道里温度和组成近似固定时，要知道上面那片空气轻了多少，可以用当地压强算密度。
+
+$$
+\rho=\frac{Mp}{RT}
+$$
+
+<StepFigure name="pcx-022-2" revision="05c10964e772e066" />
+
+$M$是摩尔质量，用千克每摩尔计。$T$用开尔文计，$R$是摩尔气体常数。把密度换成这个表达式，再两边除以$p$，就能比较每片扣掉的比例。
+
+$$
+\frac{dp}{p}=-\frac{Mg}{RT}\,dh
+$$
+
+<small className="pc-formula-note">每上一小段，就拿少掉的那点气压，跟这一层原有的气压比。</small>
+
+沿井道把切片切得越来越薄，逐片累加。左边累积的是以各片自身压强为基准的微小相对变化，积分给出首尾压强比的自然对数。右边的系数恒定，薄片厚度加起来就是两处高度之差。
+
+$$
+\ln\frac{p_2}{p_1}=-\frac{Mg}{RT}(h_2-h_1)
+$$
+
+<StepFigure name="pcx-022-3" revision="3ce9d5be1e8ebd5d" />
+
+下标1指大堂，下标2指当前位置。上楼时$p_2\le p_1$，对数小于或等于零。要求向上的高度差$\Delta h$，就把压强比倒过来吸收负号，再乘以单位为米的高度尺度。这是等温气压公式（1.52）的换高形式。
+
+$$
+\Delta h=\frac{RT}{Mg}\ln\frac{p_1}{p_2}
+$$
+
+<small className="pc-formula-note">把气压较高的大堂放在分子上，对数就变成正数。乘上高度尺度，得到上升的米数。</small>
+
+两次绝对压强要用同一单位。经停一层时，两段压强比相乘，中间读数约掉，所以两段对数和高度差都能相加。
+
+## 350帕够不够十层
+
+取$M$为0.029千克每摩尔，$R$为8.314焦耳每摩尔每开尔文。把两次千帕读数相除，单位约掉，前面的系数留下米。
+
+$$
+\Delta h=\frac{8.314\times293}{0.029\times9.81}\ln\frac{101.30}{100.95}\approx29.6\,\mathrm m
+$$
+
+<StepFigure name="pcx-022-4" revision="34777f9963e06fa9" />
+
+每层按3米算，29.6米约十层。换一幢楼，得用它的层高。大堂空气密度约1.21千克每立方米，乘$g$得每米约11.8帕，和短程的对数计算吻合。若开门带起气流，使读数额外跳50帕，照算就会偏约4米。出发和抵达都等读数站稳，才更接近模型里的静止空气。
+
+<Calculus name="layer" />
+
+<figure className="pc-model not-prose"><fieldset><legend>爬高以后，气压会降到多少？</legend><div className="pc-choices"><label><input name="pc-1-7" className="pc-choice-0" type="radio" value="0" defaultChecked />地面</label><label><input name="pc-1-7" className="pc-choice-1" type="radio" value="1" />1 km</label><label><input name="pc-1-7" className="pc-choice-2" type="radio" value="2" />2 km</label></div></fieldset><div className="pc-value" aria-live="polite"><span className="pc-now pc-now-0">大气压力 <strong>101.3 kPa</strong></span><span className="pc-now pc-now-1">大气压力 <strong>90.1 kPa</strong></span><span className="pc-now pc-now-2">大气压力 <strong>80.2 kPa</strong></span></div><div className="pc-row pc-row-0"><span>地面</span><span><b style={{width:"100.000%"}} /></span><span>101.3 kPa</span></div><div className="pc-row pc-row-1"><span>1 km</span><span><b style={{width:"88.944%"}} /></span><span>90.1 kPa</span></div><div className="pc-row pc-row-2"><span>2 km</span><span><b style={{width:"79.171%"}} /></span><span>80.2 kPa</span></div><figcaption>用等温大气估算，空气摩尔质量 29 克每摩尔，温度 293 开尔文。由 p/p₀ = exp(−Mgh/RT)，这三处气压相对地面依次为 1、0.89、0.79。</figcaption></figure>
+
+## 同一层楼，读数也会变吗
+
+手机量到的是所在位置的气压，还需要模型把它换成高度。天气造成的整体气压变化、门口气流和楼内通风压差，都会进入同一份读数。将相隔很久的两次气压直接相减，可能把时间里的变化误记成上楼。短时间内在相近气象条件下比较，并避开明显气流，才能更接近刚才那柱静止空气。若温度沿高度明显变化，积分中的温度也须随位置调整。
+
+电梯门重新打开，把手机留在门边，等末位读数稳定。楼上与大堂的砖面看着一样平，两个气压数之间却留下了约三十米的高差。每平方米少承受的那350牛顿，来自这段空气原本的重量。
+
+<small>生活里的物理化学　·　022　·　[知识树 · 重力场中的压强分布](/topics/physical-chemistry#s-1.6)</small>
+
+<details>
+<summary>对照课本　·　傅献彩等《物理化学》第五版上册，§1.6「气体分子在重力场中的分布」，第 34–35 页</summary>
+
+在空气里截一层薄片，两面的压力差托住了这一层的重量。把密度写成压力的函数，等温积分得到式（1.52），再把压力换成粒子数密度，得到式（1.53）。第 35 页紧接着把粒子放进液体里，质量要扣掉排开的液体质量。这个看似顺手的改动，正好通到下册的沉降平衡。
+
+</details>

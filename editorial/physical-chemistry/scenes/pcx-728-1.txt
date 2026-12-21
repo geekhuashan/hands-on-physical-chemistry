@@ -1,0 +1,32 @@
+球拖得一样快，阻力怎么变？
+增大液体黏度
+沿用正文的球粒半径，假设蓝球一直以每秒1微米向右匀速运动。蓝线标出半径 a，金箭头表示 v，红箭头是反向的阻力。黏度 η 从1加到2毫帕秒时，6πηa 算出的 f 翻倍，fv 也就翻倍。
+===画面===
+const eta = 1 + t
+const a = 0.25
+const v = 1
+const f = 6 * pi * eta * 0.001 * a * 0.000001
+const drag = f * v * 0.000001
+const back = 105 * drag / 4.71238898038469e-15
+for(let i=0;i<7;i++){
+const y = 52 + 32 * i
+line(37,y,603,y,faint,1)
+}
+for(let i=0;i<9;i++){
+const y = 54 + 24 * i
+const x = 69 + 12 * sin(i * 1.7)
+line(x,y,x+32,y,aqua,2,0.5)
+line(x+442,y,x+474,y,aqua,2,0.5)
+}
+oval(320,150,53,53,blue,0.19)
+ring(320,150,53,blue,2)
+oval(302,131,17,11,blue,0.16)
+dot(320,150,3,blue)
+line(320,150,352,108,blue,3)
+arrow(377,150,462,150,gold,4)
+arrow(263,150,263-back,150,red,4)
+mark(320,86,"a",blue)
+mark(427,119,"v",ink)
+mark(214-back/2,117,"F",red)
+meter("黏度",eta,2,"mPa·s",blue)
+meter("阻力",drag*1e15,2,"fN",red)

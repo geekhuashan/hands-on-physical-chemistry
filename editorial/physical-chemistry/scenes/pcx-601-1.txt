@@ -1,0 +1,31 @@
+减去负四十，怎么多了四十？
+提高碰撞能量
+把右下蓝台当作零点，ΔE₀从左台向下量，是负40。算Eav时，金箭头从蓝台反向向上，先补回40，再接上碰撞带来的6，读到46。滑条示意只改变Erel，反应物始终处在最低内部能级。
+===画面===
+const erel=6+6*t
+const delta=-40
+const eav=erel-delta
+const base=247
+const scale=3.45
+const reactant=base+scale*delta
+const total=base-scale*eav
+arrow(62,254,62,34,muted,2)
+mark(43,47,"E",muted)
+dash(64,base,592,base,faint,2)
+dash(64,reactant,576,reactant,faint,2)
+dash(64,total,545,total,muted,1,0.55)
+box(135,reactant,126,13,violet,0.16,3)
+line(135,reactant,261,reactant,violet,4)
+box(352,base,138,13,blue,0.15,3)
+line(352,base,490,base,blue,4)
+arrow(300,reactant,300,base,red,3)
+mark(250,177,"ΔE₀",red)
+arrow(384,base,384,reactant,gold,4)
+arrow(384,reactant,384,total,aqua,4)
+dot(384,reactant,3,ink)
+line(367,total,401,total,aqua,2)
+arrow(545,base,545,total,gold,4)
+mark(580,159,"Eav",ink)
+mark(322,base,"0",muted)
+meter("碰撞动能",erel,1,"kJ/mol",aqua)
+meter("可用能量",eav,1,"kJ/mol",gold)

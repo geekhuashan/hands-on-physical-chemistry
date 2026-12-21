@@ -1,0 +1,31 @@
+汽化时多出的空间在哪？
+增加汽化量
+一摩尔水在373.15开尔文和101.3千帕下逐渐汽化。蓝虚线标出全为液态时的板位，液层按同一比例画得很薄。金线量出活塞多让出的空间，全部汽化时约为30.6升。
+===画面===
+const n=0.2+0.8*t
+const vg=8.314*373.15/101300
+const vl=0.000018
+const volume=n*(vg-vl)
+const scale=345/(vg-vl)
+const wall=183-scale*vl
+const x=183+345*n
+const liquid=wall+scale*(1-n)*vl
+box(liquid,91,x-liquid,118,aqua,0.13)
+box(wall,91,liquid-wall,118,blue,0.78)
+line(wall,89,549,89,ink,3)
+line(wall,211,549,211,ink,3)
+line(wall,89,wall,211,ink,4)
+for(let i=0;i<24;i++){
+const px=liquid+14+(x-liquid-28)*((i%8+0.5)/8)
+const py=109+38*floor(i/8)+7*sin(6*t+2*i)
+dot(px,py,2.8,aqua,0.8)
+}
+box(x,88,12,124,gold,1,2)
+box(x+12,145,553-x-12,10,muted,1,2)
+dash(183,65,183,85,blue,2)
+dash(183,216,183,245,blue,2)
+line(x,216,x,245,gold,2)
+line(183,239,x,239,gold,3)
+mark((183+x)/2,264,"ΔV",gold)
+meter("汽化吸热",40700*n/1000,1,"kJ",blue)
+meter("新增体积",volume*1000,1,"L",gold)

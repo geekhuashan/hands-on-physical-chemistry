@@ -1,0 +1,35 @@
+小块怎么加成积分？
+把小块切细
+示意中，横向用一段等宽构型带代表τ，每条的宽对应dτ，蓝线高度代表ψf*μ̂ψi。先用每条右端的高度算贡献，红色尖角就是多算的部分。两条切成四条，红角总面积减半，条形和就更接近积分。
+===画面===
+const n=2+floor(10*t)
+const w=470/n
+const sum=0.5+0.5/n
+line(85,238,578,238,muted,2)
+line(85,238,85,47,muted,2)
+dash(85,68,555,68,faint,1)
+dash(555,68,555,238,faint,1)
+for(let i=0;i<12;i++){
+if(i<n){
+const x=85+i*w
+const y=238-170*(i+1)/n
+box(x,y,w,238-y,blue,0.17)
+line(x,y,x+w,y,blue,1,0.65)
+line(x,y,x,238,blue,1,0.5)
+}
+}
+for(let i=0;i<96;i++){
+const u=(i+0.5)/96
+const top=(floor(u*n)+1)/n
+line(85+470*u,238-170*top,85+470*u,238-170*u,red,4.9,0.55)
+}
+line(85,238,555,68,blue,3)
+line(555,68,555,238,blue,1,0.5)
+mark(58,54,"f",ink)
+mark(585,253,"τ",ink)
+line(85,252,85+w,252,ink,1.5)
+line(85,247,85,257,ink,1.5)
+line(85+w,247,85+w,257,ink,1.5)
+mark(85+w/2,274,"dτ",ink)
+meter("小块数",n,0,"块",blue)
+meter("条形和",sum,2,"",gold)

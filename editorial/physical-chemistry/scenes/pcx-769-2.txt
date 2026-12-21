@@ -1,0 +1,37 @@
+转探头时，哪一项在变？
+转向零角
+蓝链上两点的散射振幅相等，红段表示下方散射光多走的路。探头从40°转到0°时，路程差缩到零，两束光同相叠加，形状因子Pθ回到1。浓度固定，浓度修正项始终为4微摩尔每克。
+===画面===
+const theta=(1-t)*40*pi/180
+const dx=cos(theta)
+const dy=-sin(theta)
+const extra=64*sin(theta)
+const phase=1.5*sin(theta)
+const p=pow(cos(phase/2),2)
+const distance=210
+const px=254+distance*dx
+const py=195+distance*dy
+frame(177,150,142,92,muted,2,1,8)
+box(179,152,138,88,aqua,0.08,7)
+dash(254,195,510,195,muted,1)
+arrow(46,195,171,195,blue,3)
+for(let i=0;i<32;i++){
+const u=i/32
+const v=(i+1)/32
+line(254+27*sin(4*pi*u),163+64*u,254+27*sin(4*pi*v),163+64*v,blue,3)
+}
+dot(254,163,5,blue)
+dot(254,227,5,blue)
+line(254,163,254+(distance-extra/2)*dx,163+(distance-extra/2)*dy,aqua,2)
+line(254,227,254+(distance+extra/2)*dx,227+(distance+extra/2)*dy,aqua,2)
+line(254,163,254+extra*dx,227+extra*dy,muted,1)
+if (extra>0){
+line(254,227,254+extra*dx,227+extra*dy,red,4)
+}
+line(px-37*dy,py+37*dx,px+37*dy,py-37*dx,gold,7)
+if (theta>0){
+arc(254,195,104,-theta,0,muted,2)
+}
+mark(380,217,"θ",ink)
+meter("探头角度",theta*180/pi,1,"°",blue)
+meter("归一化倒数",10/p+4,1,"μmol/g",blue)

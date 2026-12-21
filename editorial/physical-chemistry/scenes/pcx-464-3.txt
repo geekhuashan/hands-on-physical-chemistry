@@ -1,0 +1,32 @@
+一份铜要收走几份电荷？
+加快铜离子来料
+蓝色铜离子从溶液侧移向界面，金属侧每次有两个紫色电子与它一同到达。每摩尔铜离子沉积消耗两摩尔电子，所转移的电荷量为２Ｆ，所以来料通量翻倍时，阴极电流密度也翻倍。
+===画面===
+const flux=25+75*t
+const current=2*96485*flux/1000000
+const phase=0.35+1.2*t+1.8*t*t
+box(76,70,244,156,muted,0.13,11)
+box(320,70,244,156,aqua,0.09,11)
+for(let i=0;i<13;i++){
+line(81+18*i,222,96+18*i,207,muted,1,0.36)
+}
+line(320,68,320,228,ink,3)
+for(let i=0;i<3;i++){
+const y=100+48*i
+const s=phase+i/3-floor(phase+i/3)
+const span=16+179*(1-s)
+const alpha=min(1,0.28+3*s,0.28+3*(1-s))
+line(109,y-7,319,y-7,violet,1,0.23)
+line(109,y+7,319,y+7,violet,1,0.23)
+line(321,y,531,y,blue,1,0.3)
+dot(320-span,y-7,4,violet,alpha)
+dot(320-span,y+7,4,violet,alpha)
+dot(320+span,y,7,blue,alpha)
+dot(313,y,3+3*s,gold)
+}
+arrow(170,251,280,251,violet,3)
+arrow(470,251,360,251,blue,3)
+mark(143,251,"2e⁻",violet)
+mark(505,251,"Cu²⁺",blue)
+meter("来料通量",flux,0,"μmol/(m²·s)",blue)
+meter("电流密度",current,1,"A/m²",violet)

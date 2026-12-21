@@ -1,0 +1,81 @@
+炭包再吸一口会放多少热？
+已吸 2 mmol
+已吸 1 mmol
+炭包吸水|青色水珠落进炭包，左侧读数记下实际吸附量，右侧金点沿累计放热曲线前进。|Q=(40-5x)x
+两条斜率|蓝线从原点连到本口起点，斜率是全程平均，紫色切线的斜率是起点的微分吸附热。|q_{\rm diff}=q_{\rm int}+n\frac{dq_{\rm int}}{dn}
+结算一口|跟着金点走完同样宽的一小段，用终点总热减去起点总热，读出这一口实际释放的热。|\Delta Q=Q(x+0.1)-Q(x)
+假设炭包恒温且气相参考状态相同，水珠仅示意吸附过程，从两毫摩尔起再吸零点一毫摩尔放热一点九五焦耳。
+密封罐里的炭包
+累计放热曲线
+让炭包继续吸水
+===画面===
+const start=2-k, u=ease(t,0,0.92), added=0.1*u, x=start+added, q0=(40-5*start)*start, q=(40-5*x)*x, dq=added*(40-10*start-5*added);
+const gx=378, gy=247, sx=94, sy=2.8, ax=gx+sx*start, ay=gy-sy*q0, px=gx+sx*x, py=gy-sy*q, slope=40-10*start;
+box(0,0,640,300,faint);
+line(320,29,320,271,faint,1,0.55);
+box(48,53,213,211,blue,0.07,23);
+frame(48,53,213,211,muted,2,0.9,23);
+frame(54,60,201,197,blue,1,0.35,18);
+box(62,33,185,28,muted,0.25,7);
+frame(62,33,185,28,muted,2,1,7);
+line(53,63,255,63,muted,2);
+for(let i=0;i<17;i++){
+const rib=72+i*10;
+line(rib,39,rib,51,muted,1,0.65);
+}
+line(60,89,60,220,ink,2,0.24);
+line(249,89,249,220,blue,2,0.28);
+for(let i=0;i<12;i++){
+const hx=77+(i%6)*28, hy=83+floor(i/6)*28+5*sin(i*2.4);
+ring(hx,hy,2.5,aqua,1,0.33);
+}
+oval(154,247,89,8,muted,0.22);
+box(75,232,158,13,muted,0.34,5);
+frame(75,232,158,13,muted,1,0.8,5);
+box(90,141,129,93,faint,0.45,17);
+box(100,148,109,78,faint,1,12);
+const wetHeight=24*x;
+box(101,224-wetHeight,107,wetHeight,aqua,0.18,8);
+for(let i=0;i<40;i++){
+const col=i%8, row=floor(i/8), cx=109+col*13+2*sin(i*2.4), cy=156+row*14+2*cos(i*1.7), wet=clip((cy-224+wetHeight+7)/14), r=4+1.3*sin(i*4.2);
+dot(cx,cy,r,muted,0.58);
+dot(cx,cy,r,aqua,wet*0.85);
+}
+frame(90,141,129,93,muted,2,1,17);
+line(100,150,209,150,muted,1,0.65);
+line(101,224,208,224,muted,1,0.65);
+const motion=4*u*(1-u);
+arrow(155,99,155,135,aqua,2,0.18+0.57*motion);
+for(let i=0;i<5;i++){
+const phase=u*2+i*0.2-floor(u*2+i*0.2), dx=109+i*22+3*sin(phase*pi), dy=95+phase*56;
+dot(dx,dy,3.4,aqua,motion*sin(pi*phase));
+}
+for(let i=0;i<4;i++){
+const hy=167+i*15, pulse=0.30+0.55*motion*(0.6+0.4*sin(12*u-i));
+arrow(223,hy,241,hy-6,gold,1.4,pulse*slope/30);
+}
+for(let i=0;i<5;i++){
+const gridY=gy-i*42;
+line(gx,gridY,602,gridY,faint,1,0.58);
+}
+arrow(gx,gy,609,gy,muted,1.5);
+arrow(gx,gy,gx,42,muted,1.5);
+mark(361,44,"Q",ink);
+mark(613,268,"x",ink);
+for(let i=0;i<48;i++){
+const a=2.35*i/48, b=2.35*(i+1)/48, c=x*i/48, d=x*(i+1)/48;
+line(gx+sx*a,gy-sy*(40-5*a)*a,gx+sx*b,gy-sy*(40-5*b)*b,blue,2,0.32);
+line(gx+sx*c,gy-sy*(40-5*c)*c,gx+sx*d,gy-sy*(40-5*d)*d,blue,2.6,0.94);
+}
+dash(gx,ay,ax,ay,muted,1,0.44);
+dash(ax,ay,ax,gy,muted,1,0.48);
+dash(gx,gy,ax,ay,blue,1.6,0.76);
+const tangent=ease(t,0.24,0.52);
+line(ax-0.32*sx,ay+0.32*sy*slope,ax+0.25*sx,ay-0.25*sy*slope,violet,2,tangent);
+dash(px,py,px,gy,gold,1,0.65*u);
+line(ax,ay,px,ay,gold,1.8,0.92*u);
+line(px,ay,px,py,gold,1.8,0.92*u);
+ring(ax,ay,5,aqua,1.5);
+dot(px,py,3.5,gold);
+meter("吸附量",x,3,"mmol",blue);
+meter("本口放热",dq,2,"J",gold);

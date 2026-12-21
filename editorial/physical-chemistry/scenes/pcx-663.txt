@@ -1,0 +1,70 @@
+同样湿度下哪颗水珠会长大？
+初始100 nm
+初始50 nm
+球珠受力|看青色箭头把上半球向上推，紫色箭头沿切口边缘向下拉，两股力平衡便得到压差。|\Delta p=2\gamma/r
+两相平衡|压差乘摩尔体积就是液态水的化学势增量，右图沿曲线移动时，蒸气须补足同样的增量。|RT\ln(p_r/p_\infty)=V_m\Delta p
+门槛高低|等式两边除以$RT$再取指数，便得到门槛，金点低于青线时水珠长大，高于青线时水珠缩小。|p_r/p_\infty=e^{2\gamma V_m/(rRT)}
+假设纯水球珠处于恒温气体中，温度为293 K，青线标出平液面饱和分压的101.50%，珠径放大，变化快慢仅作示意。
+球形水珠
+平衡分压
+观察水珠涨缩
+===画面===
+const initial=k===0?100:50, direction=k===0?1:-1, phase=ease(t,0,0.94), radius=initial+(k===0?24:-15)*phase;
+const threshold=100*exp(1.08/radius), ambient=101.50, cx=154, cy=146, scale=0.76, bead=scale*radius, ghost=scale*initial;
+const gx=375, gy=244, span=222, dx=span/100, dy=56, x0=gx+(initial-32)*dx, y0=gy-(100*exp(1.08/initial)-100)*dy;
+const x=gx+(radius-32)*dx, y=gy-(threshold-100)*dy, humidity=gy-(ambient-100)*dy, cut=ease(t,0.05,0.34);
+box(0,0,640,300,faint);
+line(320,28,320,272,faint,1,0.5);
+for(let i=0;i<5;i++){
+const tick=gy-i*45;
+line(gx,tick,597,tick,faint,1,0.65);
+}
+for(let i=0;i<6;i++){
+const tick=gx+i*span/5;
+line(tick,64,tick,gy,faint,1,0.55);
+}
+dot(cx,cy,bead+5,blue,0.12);
+dot(cx,cy,bead,blue,0.24);
+dot(cx,cy,bead*0.87,blue,0.13);
+oval(cx-bead*0.31,cy-bead*0.46,bead*0.23,bead*0.095,ink,0.22);
+ring(cx,cy,ghost,muted,1,0.69);
+ring(cx,cy,bead,blue,2.5,0.95);
+arc(cx,cy,bead,pi*1.08,pi*1.62,ink,2,0.73);
+oval(cx,cy,bead,bead*0.18,blue,0.2*cut);
+line(cx-bead,cy,cx+bead,cy,ink,1,0.65*cut);
+for(let i=0;i<3;i++){
+const fx=cx+(i-1)*bead*0.39;
+arrow(fx,cy-3,fx,cy-bead*0.56,aqua,2,cut);
+}
+for(let i=0;i<2;i++){
+const fx=cx+(2*i-1)*bead*0.89;
+arrow(fx,cy+2,fx,cy+bead*0.39,violet,2.5,cut);
+}
+for(let i=0;i<9;i++){
+const angle=2*pi*i/9+0.13, travel=phase*2.3+i*0.31, sweep=travel-floor(travel), offset=10+19*(direction===1?1-sweep:sweep);
+const px=cos(angle), py=sin(angle), opacity=0.61*sin(pi*sweep);
+dot(cx+(bead+offset)*px,cy+(bead+offset)*py,2.5,aqua,opacity);
+}
+arrow(cx,cy,cx+0.8*bead,cy+0.6*bead,gold,1.8,0.95);
+mark(cx+0.36*bead,cy+0.63*bead,"r",gold);
+arrow(gx,gy,607,gy,muted,1.5);
+arrow(gx,gy,gx,44,muted,1.5);
+mark(358,50,"p",ink);
+mark(608,263,"r",ink);
+dash(gx,humidity,597,humidity,aqua,1.6,0.9);
+for(let i=0;i<48;i++){
+const a=32+i*100/48, b=32+(i+1)*100/48;
+line(gx+(a-32)*dx,gy-100*(exp(1.08/a)-1)*dy,gx+(b-32)*dx,gy-100*(exp(1.08/b)-1)*dy,blue,2.5,0.9);
+}
+for(let i=0;i<30;i++){
+const a=lerp(initial,radius,i/30), b=lerp(initial,radius,(i+1)/30);
+line(gx+(a-32)*dx,gy-100*(exp(1.08/a)-1)*dy,gx+(b-32)*dx,gy-100*(exp(1.08/b)-1)*dy,gold,3,0.75);
+}
+dash(x,gy,x,max(y,humidity),muted,1,0.8);
+dash(gx,y,x,y,muted,1,0.75);
+line(x,humidity,x,y,k===0?aqua:red,2.5,0.94);
+ring(x0,y0,6,ink,1.2,0.75);
+dot(x,humidity,3,aqua,0.95);
+dot(x,y,4.5,gold);
+meter("曲率半径",radius,1,"nm",blue);
+meter("平衡门槛",threshold,2,"%",gold);

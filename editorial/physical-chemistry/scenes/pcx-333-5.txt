@@ -1,0 +1,35 @@
+为什么第二套票刚好减半？
+扫入第二套票
+左边四块的宽按转动权重取 1 和 0.5，高按振动权重取 1 和 0.2，面积加成 1.8。右边对应的票保留同样的高，宽各减半，表示都乘了第二平动态的 0.5。琥珀扫线收完右边，添上 0.9，总重就是 2.7。
+===画面===
+const w=180
+const h=122
+const x=65
+const y=82
+const right=411
+const scan=135*t
+for(let i=0;i<4;i++){
+const col=i%2
+const row=floor(i/2)
+const offset=col*w
+const width=col==0?w:w*0.5
+const top=y+row*h
+const height=row==0?h:h*0.2
+const color=col==0?blue:aqua
+const filled=clip((scan-offset*0.5)/(width*0.5))*width*0.5
+box(x+offset,top,width,height,color,0.58)
+frame(x+offset,top,width,height,ink,1)
+box(right+offset*0.5,top,width*0.5,height,color,0.13)
+if(filled>0){
+box(right+offset*0.5,top,filled,height,color,0.58)
+}
+frame(right+offset*0.5,top,width*0.5,height,ink,1)
+}
+dash(x,y+h,right+135,y+h,muted,1,0.55)
+arrow(350,143,390,143,aqua,2)
+mark(372,113,"×½",aqua)
+line(right+scan,y-7,right+scan,y+1.2*h+7,gold,3)
+mark(x+w*0.75,257,"a₁",blue)
+mark(right+67.5,257,"a₂",blue)
+meter("第二套已计",scan/150,3,"无量纲",gold)
+meter("累计票重",1.8+scan/150,3,"无量纲",blue)

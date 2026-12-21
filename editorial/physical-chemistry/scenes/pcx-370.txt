@@ -1,0 +1,80 @@
+指针归零时，水里还有电流吗？
+杯中水样
+双倍标准电阻
+杯沿接线|先看两片电极接到右上桥臂的位置，再拧旋钮改变右下桥臂的电阻。|I_R=\frac{U}{R_x+R_3}
+两处分压|青色横线是左中点电压，沿蓝色曲线走的金点标出右中点分到的电压。|U_R=I_RR_3
+归零读数|金点碰到青线时表针回到中线，用此刻的旋钮刻度乘二求出右上电阻。|R_x=\frac{R_1R_3}{R_2}
+示意假设四段都是纯电阻，零位表近似不取电流，电源有效值为0.30伏，归零时两个中点都读到0.10伏。
+电桥与水样
+旋钮与分压
+拧动旋钮
+===画面===
+const rx=k===0?1500:3000, start=k===0?1500:750, end=rx/2, u=ease(t,0,0.94), r3=lerp(start,end,u);
+const voltage=0.30*r3/(rx+r3), initial=0.30*start/(rx+start), delta=voltage-0.10, needle=delta*21;
+const x=382+(r3-650)*0.232, x0=382+(start-650)*0.232, y=246-voltage*1420, y0=246-initial*1420, balance=104;
+box(20,18,274,264,faint,0.13,18);
+box(348,18,272,264,faint,0.13,18);
+line(34,38,230,38,muted,2);
+line(34,255,230,255,muted,2);
+line(34,38,34,130,muted,2);
+line(34,154,34,255,muted,2);
+ring(34,142,12,ink,1.4);
+arc(31,142,3,pi,2*pi,aqua,1.4);
+arc(37,142,3,0,pi,aqua,1.4);
+line(87,38,87,68,muted,2);
+frame(77,68,20,39,blue,2,3);
+line(87,107,87,176,muted,2);
+frame(77,176,20,39,blue,2,3);
+line(87,215,87,255,muted,2);
+if(k===0){
+box(183,72,97,51,blue,0.24,9);
+line(187,72,276,72,aqua,2);
+frame(183,58,97,65,ink,1.5,9);
+line(230,38,230,49,muted,2);
+line(198,49,230,49,muted,2);
+line(198,49,198,90,muted,2);
+box(194,59,8,39,gold,1,2);
+box(259,59,8,39,gold,1,2);
+line(263,92,263,131,muted,2);
+line(263,131,230,131,muted,2);
+for(let i=0;i<4;i++){
+line(206,80+i*5,255,80+i*5,aqua,1,0.17+0.52*abs(sin(10*pi*t)));
+}
+}else{
+line(230,38,230,66,muted,2);
+frame(218,66,24,46,violet,2,4);
+line(230,112,230,131,muted,2);
+}
+line(230,131,230,184,muted,2);
+line(230,225,230,255,muted,2);
+line(87,147,132,147,muted,2);
+line(188,147,230,147,muted,2);
+dot(87,147,4,aqua);
+dot(230,147,4,gold);
+frame(132,123,56,41,ink,1.5,8);
+arc(160,156,19,-2.55,-0.59,muted,1.4);
+line(160,133,160,139,aqua,1.5);
+line(160,156,160+19*sin(needle),156-19*cos(needle),gold,2);
+dot(160,156,2.5,ink);
+ring(230,204,21,muted,1.5);
+dot(230,204,16,blue,0.45);
+const angle=-2.25+(r3-750)*0.006;
+line(230,204,230+13*sin(angle),204-13*cos(angle),gold,2.5);
+arrow(374,246,607,246,muted,1.5);
+arrow(374,246,374,43,muted,1.5);
+mark(602,265,"R₃",ink);
+mark(374,30,"U",ink);
+dash(375,balance,604,balance,aqua,1.4);
+dash(x0,y0,x0,246,muted,1,0.55);
+for(let i=0;i<40;i++){
+const a=650+i*23, b=a+23, xa=382+(a-650)*0.232, xb=382+(b-650)*0.232;
+line(xa,246-426*a/(rx+a),xb,246-426*b/(rx+b),blue,2);
+const c=lerp(start,r3,i/40), d=lerp(start,r3,(i+1)/40);
+line(382+(c-650)*0.232,246-426*c/(rx+c),382+(d-650)*0.232,246-426*d/(rx+d),gold,2.4,0.8);
+}
+ring(x0,y0,5,ink,1.4,0.65);
+dash(x,y,x,246,gold,1,0.75);
+line(x,y,x,balance,red,2,0.85);
+dot(x,y,5,gold);
+meter("旋钮电阻",r3,0,"Ω",blue);
+meter("右中点",voltage,3,"V",blue);

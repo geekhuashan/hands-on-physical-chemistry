@@ -1,0 +1,35 @@
+两个负数怎么求出正斜率？
+拉远第二点
+蓝点固定在c等于0.10处，金点沿假设模型的直线右移。从蓝点向右走0.10，再向上走0.0020，就到金点起初的位置。纵差Δy是用较高的负数减较低的负数，得到正数。用紫色升幅除以蓝色横距，C就是0.0200。
+===画面===
+const B=-0.100
+const C=0.0200
+const c1=0.10
+const c2=0.20+0.10*t
+const dc=c2-c1
+const dy=C*dc
+const y1=B+C*c1
+const y2=B+C*c2
+const x1=89+1540*c1
+const x2=89+1540*c2
+const h1=226-27000*(y1-B)
+const h2=226-27000*(y2-B)
+arrow(89,250,89,30,muted,2)
+arrow(89,250,585,250,muted,2)
+mark(64,39,"y",ink)
+mark(604,250,"c",ink)
+dash(89,h1,x1,h1,muted,1)
+dash(89,h2,x2,h2,muted,1)
+dash(x1,h1,x1,250,muted,1)
+dash(x2,h1,x2,250,muted,1)
+line(89,226,565,226-27000*C*476/1540,blue,3)
+arrow(x1,h1,x2,h1,blue,3)
+arrow(x2,h1,x2,h2,violet,3)
+dot(x1,h1,5,blue)
+dot(x2,h2,6,gold)
+ring(89,226,4,blue,2)
+mark(64,226,"B",blue)
+mark((x1+x2)/2,h1+23,"Δc",blue)
+mark(x2+31,(h1+h2)/2,"Δy",violet)
+meter("横向密度差",dc,3,"mol/L",blue)
+meter("纵向增量",dy,5,"L/mol",violet)

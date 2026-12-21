@@ -1,0 +1,30 @@
+水层切薄，斜率会变吗？
+切薄水层
+从蓝点沿灰虚线向右走dz，再沿红线向下读Δp。水层厚0.300米时，压力下降2940帕。切薄后，两截按同一比例缩短，因为恒密度静水的压力图本来就是直线，斜率始终为−9800帕每米。
+===画面===
+const dz=lerp(0.300,0.025,t)
+const dp=-9800*dz
+const x0=130
+const y0=75
+const x1=x0+760*dz
+const y1=y0+320*dz
+arrow(78,251,574,251,muted,2)
+arrow(78,251,78,36,muted,2)
+dash(78,y0,x0,y0,muted,1)
+dash(x0,y0,x0,251,muted,1)
+dash(510,235,510,251,muted,1)
+dash(78,235,510,235,faint,1)
+line(x0,y0,510,235,blue,3)
+dash(x0,y0,x1,y0,muted,2)
+arrow(x1,y0,x1,y1,red,2)
+dot(x0,y0,5,blue)
+dot(x1,y1,5,gold)
+line(x0,57,x0,64,muted,1)
+line(x1,57,x1,64,muted,1)
+line(x0,60,x1,60,muted,1)
+mark((x0+x1)/2,39,"dz",ink)
+mark(x1+32,(y0+y1)/2,"Δp",red)
+mark(48,45,"p",ink)
+mark(586,253,"z",ink)
+meter("水层厚度",dz,3,"m",blue)
+meter("压力斜率",dp/dz,0,"Pa/m",violet)

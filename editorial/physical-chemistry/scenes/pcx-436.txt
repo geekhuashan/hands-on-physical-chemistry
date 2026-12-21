@@ -1,0 +1,73 @@
+三枚电子圆片怎样算出铁的总电势？
+首步0.77伏
+首步0.83伏
+推圆片|先把一枚金色圆片推到铁卡下方让三价变二价，再把两枚紫色圆片一起推上去得到金属铁。|n_1=1,\ n_2=2
+记能量|右图金线随第一枚圆片入位而下降，紫线随第二步的两枚圆片入位而上升，两段高度变化相加。|\Delta G^\circ=-F(E_1+2E_2)
+换回伏|末点在零线上方，读出正的自由能变化，再除以负的三倍法拉第常数得到微弱的负电势。|E_{\rm tot}=\frac{E_1+2E_2}{3}
+以二十五摄氏度标准态为主算例，每摩尔铁的终点约为正十点六千焦，对照仅假设首步升到零点八三伏，滑动中的小数表示记账进度。
+铁卡与圆片
+自由能账本
+推入电子圆片
+===画面===
+const e1=k===0?0.77:0.83,e2=-0.44,f=96.485;
+const a=ease(t,0.02,0.43),b=ease(t,0.43,0.93);
+const n=a+2*b,g=-f*(e1*a+2*e2*b);
+const g1=-f*e1,g3=-f*(e1+2*e2);
+const zeroY=124,sy=1.45,x0=385,dx=70,x1=x0+dx,x3=x0+3*dx;
+const y1=zeroY-sy*g1,y3=zeroY-sy*g3,px=x0+dx*n,py=zeroY-sy*g;
+const stage=b>=1?2:a>=1?1:0;
+box(33,27,246,247,faint,0.25,19);
+frame(33,27,246,247,muted,1,0.55,19);
+box(76,43,160,92,blue,0.17,12);
+frame(76,43,160,92,stage===2?aqua:blue,2,0.85,12);
+line(91,119,221,119,muted,1,0.45);
+if(stage<2){
+ring(148,83,25,blue,2,0.9);
+ring(148,83,30,blue,1,0.35);
+mark(148,83,"Fe",ink);
+mark(198,70,stage===0?"3+":"2+",aqua);
+}else{
+for(let j=0;j<9;j++){
+const col=j%3,row=floor(j/3);
+dot(111+col*11+row*3,72+row*11,3.4,aqua,0.88);
+}
+mark(171,83,"Fe",ink);
+}
+for(let i=0;i<3;i++){
+const cx=94+62*i,p=i===0?a:b,cy=240-75*p,c=i===0?gold:violet;
+ring(cx,240,15,muted,1,0.55);
+ring(cx,165,17,c,1.5,0.6);
+dash(cx,219,cx,187,muted,1,0.5);
+arrow(cx,208,cx,187,c,1.5,0.48);
+dot(cx,cy,12,c,0.98);
+ring(cx,cy,9,ink,1,0.48);
+line(cx-4,cy,cx+4,cy,ink,2,0.95);
+}
+line(319,31,319,270,faint,1,0.62);
+for(let j=0;j<5;j++){
+const gy=66+44*j;
+line(x0,gy,606,gy,faint,1,0.48);
+}
+for(let j=1;j<4;j++){
+const gx=x0+j*dx;
+line(gx,51,gx,249,faint,1,0.52);
+}
+arrow(x0,251,x0,48,muted,1.6,0.9);
+arrow(x0,zeroY,613,zeroY,muted,1.6,0.9);
+mark(378,30,"ΔG",ink);
+mark(612,149,"n",ink);
+line(x0,zeroY,x1,y1,gold,2,0.3);
+line(x1,y1,x3,y3,violet,2,0.32);
+dash(x1,zeroY,x1,y1,muted,1,0.65);
+dash(x3,y3,x3,zeroY,aqua,1.5,0.8);
+line(x0,zeroY,x0+dx*a,zeroY-sy*g1*a,gold,3.5,0.95);
+line(x1,y1,x1+2*dx*b,y1+(y3-y1)*b,violet,3.5,0.95);
+dash(px,py,px,zeroY,muted,1,0.76);
+dash(x0,py,px,py,muted,1,0.6);
+ring(x1,y1,4.5,gold,1.5,0.85);
+ring(x3,y3,5,aqua,1.5,0.85);
+ring(x0,zeroY,5,ink,1.5,0.76);
+dot(px,py,5.5,gold,1);
+ring(px,py,8,ink,1,0.65);
+meter("电子量",n,2,"mol/mol",blue);
+meter("自由能变",g,1,"kJ/mol",blue);

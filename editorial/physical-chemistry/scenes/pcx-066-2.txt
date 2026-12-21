@@ -1,0 +1,33 @@
+搬走的热在哪儿抵消？
+增加搬热量
+示意中，屋里的蓝带Qc表示加回的热，红带表示冷端取走的热。蓝带从120焦增到240焦时，红带也增到240焦。沿虚线对齐，两段等长，Qh减去Qc就只剩金色的120焦，也就是W。
+===画面===
+const qc=120+120*t
+const work=120
+const width=qc
+const end=178+width
+const right=end+work
+frame(44,35,552,230,muted,2,0.8,8)
+line(44,224,596,224,faint,2)
+line(74,224,60,255,faint,2)
+line(543,224,564,255,faint,2)
+frame(69,78,68,146,ink,2,0.85,7)
+line(70,128,136,128,muted,2)
+line(118,98,118,117,muted,2)
+line(118,144,118,169,muted,2)
+line(137,101,178,101,blue,3)
+line(137,186,178,186,red,3)
+box(178,85,width,32,blue,0.26)
+box(end,85,work,32,gold,0.37)
+frame(178,85,width+work,32,ink,1,0.5)
+box(178,170,width,32,red,0.2)
+arrow(188,101,end-8,101,blue,3)
+arrow(end+10,101,right-10,101,gold,3)
+arrow(end-8,186,145,186,red,3)
+dash(178,120,178,166,muted,1)
+dash(end,120,end,166,muted,1)
+mark(155,64,"Qh",ink)
+mark(178+width/2,148,"Qc",red)
+mark(end+60,148,"W",gold)
+meter("冷端取热",qc,0,"J",red)
+meter("厨房净得热",work,0,"J",gold)

@@ -1,0 +1,32 @@
+体积项怎么换成温度？
+升高气体温度
+竖筒下段省略，金色只标出活塞从300 K起扫过的空间。气体量n和外压p固定，由pV＝nRT可知，温度升到310 K时，气体体积也变为原来的310／300倍。两边相等，焓里的pV就能直接写成nRT。
+===画面===
+const n=0.100
+const R=8.31
+const p=100000
+const T=300+10*t
+const V=n*R*T/p
+const V0=n*R*300/p
+const y=195-132*(V-V0)/(n*R*10/p)
+box(111,y,397,245-y,blue,0.12)
+box(111,y,397,195-y,gold,0.32)
+line(110,42,110,247,ink,3)
+line(509,42,509,247,ink,3)
+line(110,247,120,258,ink,2)
+line(509,247,499,258,ink,2)
+dash(112,195,507,195,muted,2)
+box(114,y-8,391,16,aqua,0.78,3)
+frame(114,y-8,391,16,ink,2,1,3)
+arrow(309,y-38,309,y-12,red,3)
+mark(345,y-28,"p",red)
+mark(309,227,"V",blue)
+line(547,63,547,195,muted,2)
+for(let i=0;i<11;i++){
+const yi=195-13.2*i
+line(547,yi,557,yi,muted,1)
+}
+line(545,y,568,y,gold,3)
+mark(587,129,"T",ink)
+meter("气体温度",T,1,"K",gold)
+meter("气体体积",V*1000000,1,"mL",blue)

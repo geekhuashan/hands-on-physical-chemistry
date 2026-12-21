@@ -1,0 +1,31 @@
+负的势差怎么换成正电压？
+增大势差幅度
+示意中，方格总宽固定为 F，铺开的面积是势差的大小。面积除以宽度就读出高度。红箭头向下记负，除以 −F 后沿蓝箭头向上读，约 −145 千焦每摩尔就换成 +1.50 伏。
+===画面===
+const voltage=lerp(0.30,1.50,t)
+const faraday=96485
+const difference=-faraday*voltage
+const base=79
+const height=104*voltage
+const bottom=base+height
+const left=140
+const span=360
+const right=left+span
+box(left,base,span,height,gold,0.2)
+for(let i=1;i<12;i++){
+const x=left+i*span/12
+line(x,base,x,bottom,gold,1,0.45)
+}
+frame(left,base,span,height,gold,2)
+dash(84,base,555,base,muted,1)
+dash(84,bottom,555,bottom,muted,1)
+arrow(97,base,97,bottom,red,3)
+arrow(543,bottom,543,base,blue,3)
+line(left,52,right,52,muted,2)
+line(left,46,left,58,muted,2)
+line(right,46,right,58,muted,2)
+mark(320,29,"F",ink)
+mark(60,(base+bottom)/2,"Δμ̃ₑ",red)
+mark(575,(base+bottom)/2,"E",blue)
+meter("总势差",difference/1000,0,"kJ/mol",red)
+meter("电压",voltage,2,"V",blue)

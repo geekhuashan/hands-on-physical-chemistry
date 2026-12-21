@@ -1,0 +1,33 @@
+为什么最后要取正平方根？
+改变正方形边长
+沿用后文假设，淡紫方块面积代表k_OH K_w/k_H，金色方块面积代表h²，边长就是h。把h从0.5调到1.5微摩尔每升，两块在1时完全重合，便读出正根。此时酸项和碱项也都为每秒百万分之一。
+===画面===
+const q=0.5+t;
+const h=q*1e-6;
+const side=120*q;
+const base=120;
+const x=205;
+const y=235;
+frame(x,y-base,base,base,violet,2)
+box(x,y-base,base,base,violet,0.13)
+box(x,y-side,side,side,gold,0.25)
+frame(x,y-side,side,side,gold,3)
+dash(x+base,70,x+base,250,violet,1,0.65)
+dash(185,y-base,415,y-base,violet,1,0.65)
+line(x,y+20,x+side,y+20,gold,2)
+line(x,y+14,x,y+26,gold,2)
+line(x+side,y+14,x+side,y+26,gold,2)
+mark(x+side/2,y+43,"h",gold)
+mark(x+side/2,y-side/2,"h²",ink)
+line(x-20,y,x-20,y-base,violet,2)
+line(x-26,y,x-14,y,violet,2)
+line(x-26,y-base,x-14,y-base,violet,2)
+mark(x-55,y-base/2,"hₘᵢₙ",violet)
+if(q<1){
+frame(x+side,y-base,base-side,base,red,1,0.45)
+}
+if(q>1){
+frame(x+base,y-side,side-base,side,red,1,0.45)
+}
+meter("氢离子",h*1e6,2,"μmol/L",gold)
+meter("面积比",q*q,2,"",violet)

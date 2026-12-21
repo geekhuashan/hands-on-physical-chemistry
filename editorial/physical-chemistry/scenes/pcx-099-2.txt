@@ -1,0 +1,39 @@
+为什么要把温区切成窄条？
+切细温区
+沿金箭头从313 K降到303 K，温度步长为负。蓝线下每条窄带用右端的C/T作矩形高度，红缝是漏算的部分。滑块把首格从10 K缩到0.5 K，矩形累加值更接近积分。
+===画面===
+const w=10-9.5*t
+const base=238
+const bottom=1/320
+const scale=1020000
+for(let i=0;i<20;i++){
+const hi=313-i*w
+if(hi>303){
+const lo=max(303,hi-w)
+const x=95+40*(lo-303)
+const y=base-scale*(1/hi-bottom)
+box(x,y,40*(hi-lo),base-y,blue,0.17)
+frame(x,y,40*(hi-lo),base-y,blue,1,0.55)
+for(let j=0;j<8;j++){
+const temp=lerp(lo,hi,(j+0.5)/8)
+const px=95+40*(temp-303)
+line(px,y,px,base-scale*(1/temp-bottom),red,40*(hi-lo)/8,0.72)
+}
+}
+}
+dash(73,104,521,104,faint,1)
+line(73,238,539,238,muted,2)
+line(73,238,73,42,muted,2)
+line(67,226,79,220,muted,2)
+for(let i=0;i<40;i++){
+const a=303+i/4
+const b=a+0.25
+line(95+10*i,base-scale*(1/a-bottom),105+10*i,base-scale*(1/b-bottom),blue,2)
+}
+arrow(495,43,95,43,gold,3)
+mark(42,65,"C/T",ink)
+mark(558,238,"T",ink)
+mark(95,264,"T_f",ink)
+mark(495,264,"T₁",ink)
+meter("首格宽",w,2,"K",blue)
+meter("首格熵变近似",-1000*w/313,2,"J/K",red)

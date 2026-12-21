@@ -1,0 +1,33 @@
+为什么斜率是负的？
+缩小试铺面积
+从深色的当前点到金点，横向多盖 ΔA，竖向的 ΔG 却朝下。沿用文中张力恒定的假设，把试铺面积从 1 缩到 0.2 平方厘米，降幅也缩成五分之一。两点间的斜率始终是 −S，两点再靠近，切线也沿这个方向。
+===画面===
+const area=1-0.8*t
+const energy=-1.3*area
+const currentX=148
+const currentY=83
+const stepX=350*area
+const stepY=-120*energy/1.3
+const pointX=currentX+stepX
+const pointY=currentY+stepY
+arrow(75,253,590,253,muted,2)
+arrow(75,253,75,35,muted,2)
+dash(78,currentY,currentX-8,currentY,faint,1)
+dash(currentX,currentY+9,currentX,250,faint,1)
+dash(pointX,pointY+8,pointX,250,faint,1)
+dash(78,pointY,currentX-8,pointY,faint,1)
+line(91,63.46,555,222.54,blue,3,0.68)
+line(currentX,currentY,pointX,pointY,gold,4)
+arrow(currentX+7,currentY,pointX,currentY,blue,2)
+arrow(pointX,currentY+3,pointX,pointY-4,red,2)
+line(pointX-7,currentY,pointX-7,currentY+7,muted,1)
+line(pointX-7,currentY+7,pointX,currentY+7,muted,1)
+dot(currentX,currentY,5,ink)
+ring(pointX,pointY,8,gold,2,0.60)
+dot(pointX,pointY,5,gold)
+mark(608,253,"A",muted)
+mark(52,42,"G",muted)
+mark(currentX+stepX/2,currentY-23,"ΔA",blue)
+mark(pointX+35,currentY+stepY/2,"ΔG",red)
+meter("试铺面积",area,2,"cm²",blue)
+meter("自由能变化",energy,2,"μJ",red)

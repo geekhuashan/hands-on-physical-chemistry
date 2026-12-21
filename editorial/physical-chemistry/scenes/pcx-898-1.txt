@@ -1,0 +1,33 @@
+珠子移远，惯量为何变四倍？
+拉长轻杆
+灰点是质心，蓝、青方块的边长各等于一颗珠子到轴的距离。轻杆拉到两倍，每个方块就能铺下四个原来的方块。珠子的质量没变，两项惯量都变成四倍，合起来就是 I＝μr²。
+===画面===
+const mu = 12*16/(12+16)*1.661e-27
+const r0 = sqrt(6.626e-34/(4*pi*pi*2.998e8*mu*386))
+const r = r0*(1+t)
+const span = 112*r/r0
+const a = span*16/28
+const b = span*12/28
+const x = 320
+const y = 175
+box(x-a,y-a,a,a,blue,0.13)
+box(x,y-b,b,b,aqua,0.17)
+frame(x-a,y-a,a,a,blue,2)
+frame(x,y-b,b,b,aqua,2)
+line(x-a/2,y-a,x-a/2,y,blue,1,0.55)
+line(x-a,y-a/2,x,y-a/2,blue,1,0.55)
+line(x+b/2,y-b,x+b/2,y,aqua,1,0.6)
+line(x,y-b/2,x+b,y-b/2,aqua,1,0.6)
+line(x-a,y,x+b,y,ink,5)
+dot(x-a,y,14,blue)
+dot(x+b,y,17,aqua)
+dot(x,y,6,muted)
+mark(x-a-38,y,"m₁",blue)
+mark(x+b+39,y,"m₂",aqua)
+dash(x-a,y+20,x-a,231,muted,1)
+dash(x+b,y+22,x+b,231,muted,1)
+arrow(x,225,x-a,225,gold,2)
+arrow(x,225,x+b,225,gold,2)
+mark(x,255,"r",ink)
+meter("键长",r*1e9,3,"nm",blue)
+meter("惯量",mu*r*r*1e46,2,"×10⁻⁴⁶ kg·m²",blue)

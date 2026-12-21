@@ -1,0 +1,30 @@
+减号究竟扣掉了什么？
+移出糖的质量
+外框表示一升糖水的总质量，色块面积表示质量。假设密度随浓度线性增加，终点每升总质量为1.100千克，移出0.280千克糖后，剩下的0.820千克水就是换算式的分母。
+===画面===
+const c=lerp(0.0007306,0.820,t);
+const rho=lerp(1.000,1.100,t);
+const sugar=c*0.342;
+const water=rho-sugar;
+const scale=360;
+const left=95;
+const bottom=225;
+const height=65;
+const waterWidth=scale*water;
+const sugarWidth=scale*sugar;
+const lift=70*t;
+dash(left,247,left+scale*rho,247,muted,1);
+line(left,242,left,252,muted,2);
+line(left+scale*rho,242,left+scale*rho,252,muted,2);
+frame(left,bottom-height,scale*rho,height,faint,2);
+box(left,bottom-height,waterWidth,height,blue,0.22);
+frame(left,bottom-height,waterWidth,height,blue,2);
+box(left+waterWidth,bottom-height-lift,sugarWidth,height,gold,0.65);
+frame(left+waterWidth,bottom-height-lift,sugarWidth,height,gold,2);
+line(left,bottom+5,left+scale*rho,bottom+5,ink,2);
+arrow(left+waterWidth+sugarWidth/2,bottom-height-lift-5,left+waterWidth+sugarWidth/2,bottom-height-lift-25,red,3);
+mark(left+scale*rho/2,271,"ρ",ink);
+mark(60,bottom-height/2,"mₐ",blue);
+mark(527,bottom-height/2-lift,"mᵦ",gold);
+meter("每升糖质量",sugar,3,"kg",gold);
+meter("每升水质量",water,3,"kg",blue);

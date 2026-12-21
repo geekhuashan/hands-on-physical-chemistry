@@ -1,0 +1,35 @@
+同一块面积为什么乘两次？
+加宽取样片
+蓝色玻璃底面和青绿色水面隔着空气，金线在两面圈出正对的区域。把取样面积 A 从半平方厘米增到一平方厘米，两张面的面积都翻倍。各用 A 乘自己的 γ，再把两笔相加，就得到 Gᵢ。
+===画面===
+const x = 120
+const w = 155 + 155*t
+const d = 78
+const a = 0.5 + 0.5*t
+box(90,74,390,34,blue,0.16,4)
+frame(90,74,390,34,blue,2,0.72,4)
+box(90,209,390,43,aqua,0.20,4)
+line(90,209,480,209,aqua,3)
+line(90,108,480,108,blue,3)
+line(x,108,x+d,139,blue,2)
+line(480,108,480+d,139,blue,2)
+line(x+d,139,480+d,139,blue,2)
+line(x,209,x+d,240,aqua,2)
+line(480,209,480+d,240,aqua,2)
+line(x+d,240,480+d,240,aqua,2)
+for(let i=0;i<8;i++){
+const p = x+w*i/7
+line(p,108,p+d,139,gold,2,0.64)
+line(p,209,p+d,240,gold,2,0.64)
+}
+line(x,108,x+w,108,gold,4)
+line(x+d,139,x+w+d,139,gold,4)
+line(x,209,x+w,209,gold,4)
+line(x+d,240,x+w+d,240,gold,4)
+dash(x+d,146,x+d,201,muted,1)
+dash(x+w+d,146,x+w+d,201,muted,1)
+mark(x+d+w/2,173,"A",gold)
+mark(47,105,"SV",blue)
+mark(47,208,"LV",aqua)
+meter("玻璃面积",a,2,"cm²",blue)
+meter("水面面积",a,2,"cm²",aqua)

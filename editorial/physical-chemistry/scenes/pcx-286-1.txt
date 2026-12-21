@@ -1,0 +1,36 @@
+为什么要用去处减来处？
+增加溶液活度
+青绿箭头表示蔗糖离开晶面，紫箭头表示蔗糖返回。每摩尔净溶解使溶液多一摩尔、晶体少一摩尔，因此ΔᵣG等于溶液端的化学势减去晶体端的化学势。活度达到约四时，差值为零，双向交换仍在继续。
+===画面===
+const rt=8.314*298
+const sat=exp(3430/rt)
+const a=lerp(1.5,sat,t)
+const dg=rt*log(a)-3430
+const reach=222+16*a/sat
+const phase=4*t-floor(4*t)
+box(279,58,276,184,blue,0.10+0.10*a/sat,12)
+box(85,58,194,184,faint,0.48,12)
+frame(85,58,470,184,muted,2,1,12)
+dash(279,61,279,239,muted,1,0.65)
+for(let i=0;i<24;i++){
+const col=i%6
+const row=floor(i/6)
+const x=103+29*col
+const y=76+43*row
+box(x,y,23,24,violet,0.20,4)
+line(x+4,y+5,x+17,y+5,violet,1,0.40)
+}
+arrow(264,111,492,111,aqua,4)
+arrow(492,190,492-reach,190,violet,4)
+dot(271+208*phase,111,7,aqua)
+dot(485-(reach-15)*phase,190,7,violet)
+for(let i=0;i<8;i++){
+const x=313+31*i
+const y=145+11*sin(i*2)
+oval(x,y,7,4,blue,0.30+0.25*a/sat)
+}
+mark(177,33,"s,*",violet)
+mark(421,33,"sol",blue)
+mark(310,268,"ΔᵣG",ink)
+meter("活度",a,2,"1",blue)
+meter("自由能差",dg/1000,2,"kJ/mol",red)

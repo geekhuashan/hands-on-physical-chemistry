@@ -1,0 +1,35 @@
+第四步为什么要扣两份？
+加宽时间薄片
+蓝色池面表示x，左边两股流入对应v₁、v₃，右边两股流出对应v₂、v₄，第四步特意成对带走蓝点。沿用正文初值，把速率暂时固定作薄片近似，片宽从0.1增至0.5秒，净添量从0.064增至0.320，正是0.64乘片宽。
+===画面===
+const dt=lerp(0.1,0.5,t);
+const dx=0.64*dt;
+const surface=190-100*dx;
+frame(220,65,200,175,muted,2,1,12);
+box(223,surface,194,237-surface,blue,0.16,6);
+line(225,surface,415,surface,blue,3);
+dash(225,190,415,190,muted,1);
+arrow(80,100,215,115,aqua,3);
+arrow(80,205,215,175,blue,5);
+arrow(425,105,555,85,red,3);
+arrow(425,185,555,215,red,4);
+mark(112,65,"v₁",ink);
+mark(112,245,"v₃",ink);
+mark(543,49,"v₂",ink);
+mark(553,255,"v₄",ink);
+mark(320,91,"x",blue);
+const p=0.15+0.7*t;
+dot(80+135*p,100+15*p,5,aqua);
+dot(80+135*p,205-30*p,7,blue);
+dot(425+130*p,105-20*p,6,red);
+dot(425+130*p,179+30*p,6,red);
+dot(425+130*p,193+30*p,6,red);
+for(let i=0;i<6;i++){
+const px=250+28*i;
+dot(px,216,5,blue,0.65);
+}
+line(201,surface,201,190,gold,3);
+line(194,surface,208,surface,gold,2);
+line(194,190,208,190,gold,2);
+meter("片宽",dt,2,"秒",gold);
+meter("净添浓度",dx,3,"毫摩尔每升",blue);

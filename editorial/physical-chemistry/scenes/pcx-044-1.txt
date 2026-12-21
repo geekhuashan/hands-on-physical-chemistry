@@ -1,0 +1,40 @@
+斜着走一步，能量怎么加？
+拉长斜步
+示意中，灰色底面上的蓝边是升温步长 dx，青边是压进步长 dy。把这两步搬到切平面上，右侧蓝、青两截竖高便是 M dx 和 N dy。升温 1 K 时蓝段对应 240 J，再加青段的 80 J，金点共升高 320 J。
+===画面===
+const dx=lerp(1,2.5,t)
+const dy=0.001*dx
+const mx=240*dx
+const ny=80000*dy
+const bx=225+115*dx
+const by=220
+const cx=225-32*dx
+const cy=220-12*dx
+const ex=bx-32*dx
+const ey=by-12*dx
+const bh=by-0.2*mx
+const ch=cy-0.2*ny
+const mid=ey-0.2*mx
+const top=mid-0.2*ny
+line(225,220,bx,by,muted,2)
+line(225,220,cx,cy,muted,2)
+line(cx,cy,ex,ey,faint,2)
+line(bx,by,ex,ey,faint,2)
+arrow(225,220,bx,by,blue,3)
+arrow(bx,by,ex,ey,aqua,3)
+dash(bx,by,bx,bh,muted,1)
+dash(cx,cy,cx,ch,muted,1)
+line(225,220,cx,ch,aqua,2,0.5)
+line(cx,ch,ex,top,blue,2,0.5)
+arrow(225,220,bx,bh,blue,3)
+arrow(bx,bh,ex,top,aqua,3)
+dash(225,220,ex,top,gold,2)
+line(ex,ey,ex,mid,blue,4)
+line(ex,mid,ex,top,aqua,4)
+dot(ex,top,6,gold)
+mark((225+bx)/2,247,"dx",blue)
+mark(bx+16,by+18,"dy",aqua)
+mark(ex+43,(ey+mid)/2,"Mdx",blue)
+mark(ex+43,(mid+top)/2-5,"Ndy",aqua)
+meter("压进位移",dy,4,"m",aqua)
+meter("能量增量",mx+ny,0,"J",gold)

@@ -1,0 +1,75 @@
+一百毫克乳化物能护住多少油？
+半径5微米
+半径2.5微米
+油入碗|沿碗边落下的金色油线不断添油，拖动时看左侧油滴样本逐渐显现。|V_o=m_o/\rho_o
+界面展开|右侧金点随加油向右上移动，同样油量下，小油滴对应更大的界面需求。|A=3m_o/(\rho_o r)
+覆盖预算|青色横线标出可用总量，金点越线后油滴保护弧出现缺口，交点给出容量。|m_e^{\rm req}=\Gamma A
+假设密度为900千克每立方米、覆盖需1毫克每平方米，可用100毫克。五微米时百克油需66.7毫克，滴群放大抽样示意，仅算静态覆盖。
+搅打中的油滴
+加油与覆盖需求
+沿碗边慢慢加油
+===画面===
+const u=ease(t,0,0.9), r=k===0?5:2.5, m=100*u, need=3*m/(0.9*r), cover=need>0?min(1,100/need):1;
+const gx=370, gy=258, sx=1.44, sy=1.08, px=gx+sx*m, py=gy-sy*need, cap=30*r;
+box(20,18,274,264,faint,0.12,18);
+box(348,18,272,264,faint,0.12,18);
+oval(155,236,112,27,blue,0.12);
+box(45,121,220,100,blue,0.16,8);
+oval(155,218,110,43,blue,0.16);
+oval(155,122,110,17,aqua,0.16);
+arc(155,151,112,0,pi,ink,3);
+line(43,112,43,151,ink,3);
+line(267,112,267,151,ink,3);
+oval(155,112,112,19,muted,0.18);
+arc(155,112,112,pi,2*pi,muted,2);
+arc(155,112,112,0,pi,ink,2);
+line(52,145,64,145,muted,2);
+line(52,167,64,167,muted,2);
+line(59,189,70,189,muted,2);
+const flow=clip((1-u)*12), wobble=sin(18*pi*u);
+frame(224,29,39,30,ink,2,0.9,6);
+box(229,35,29,17,gold,0.7,3);
+line(224,52,213,62,ink,2);
+line(213,62,221,66,ink,2);
+line(221,66,229,58,ink,2);
+line(217,65,248,125,gold,4,flow);
+dot(234+5*sin(24*pi*u),99+12*sin(24*pi*u),3,gold,flow);
+line(111+8*wobble,35,143+8*wobble,123,ink,6);
+oval(149+8*wobble,146,15,34,muted,0.2);
+arc(145+8*wobble,144,13,0,2*pi,ink,2,0.8);
+oval(149+8*wobble,146,7,33,ink,0.35);
+arrow(91,131,110,124,aqua,2,0.65);
+arrow(199,134,216,146,aqua,2,0.65);
+for(let i=0;i<12;i++){
+const col=i-4*floor(i/4), row=floor(i/4), dx=86+46*col+4*sin(12*pi*u+i), dy=166+27*row+3*cos(12*pi*u+i), dr=k===0?10:7, op=clip(12*u-i);
+dot(dx,dy,dr,gold,0.8*op);
+ring(dx,dy,dr+3,red,2,op*(1-cover));
+arc(dx,dy,dr+3,-pi/2,-pi/2+2*pi*cover,aqua,2.5,op);
+}
+for(let i=0;i<4;i++){
+const xx=gx+72*i;
+line(xx,gy-216,xx,gy,faint,1,0.6);
+}
+for(let i=0;i<5;i++){
+const yy=gy-54*i;
+line(gx,yy,586,yy,faint,1,0.6);
+}
+arrow(gx,gy,602,gy,muted,2);
+arrow(gx,gy,gx,29,muted,2);
+mark(608,277,"m",ink);
+mark(362,24,"M",ink);
+line(gx,gy-108,586,gy-108,aqua,2);
+for(let i=0;i<60;i++){
+const ma=150*i/60, mb=150*(i+1)/60, ya=gy-sy*3*ma/(0.9*r), yb=gy-sy*3*mb/(0.9*r);
+line(gx+sx*ma,ya,gx+sx*mb,yb,blue,2,0.25);
+const aa=min(ma,m), bb=min(mb,m);
+line(gx+sx*aa,gy-sy*3*aa/(0.9*r),gx+sx*bb,gy-sy*3*bb/(0.9*r),ma<cap?aqua:red,3);
+}
+dash(gx+sx*cap,gy-108,gx+sx*cap,gy,aqua,1,0.65);
+ring(gx+sx*cap,gy-108,6,aqua,2);
+dash(px,py,px,gy,gold,1,0.65);
+dash(gx,py,px,py,gold,1,0.65);
+dot(gx,gy,4,ink,0.65);
+dot(px,py,6,gold);
+meter("已加油",m,1,"g",gold);
+meter("覆盖需求",need,1,"mg",need>100?red:aqua);

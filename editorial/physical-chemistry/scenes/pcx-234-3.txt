@@ -1,0 +1,30 @@
+两相同配比时为何走平？
+合拢两相点
+金色横虚线连接同温的固相点和液相点。沿富B侧接近会合点时，两相配比差从0.05缩到零。熔化熵非零且D对两条边界各自的组成斜率有限时，两条切线都趋于水平。
+===画面===
+const v=1-t
+const y=71+140*v*v
+const sx=320+118*v
+const lx=320+236*v
+dash(78,71,581,71,faint,2)
+dash(320,71,320,247,muted,1,0.55)
+arrow(78,247,590,247,muted,2)
+arrow(78,247,78,38,muted,2)
+for(let i=0;i<60;i++){
+const a=(i-30)/30
+const b=(i-29)/30
+line(320+118*a,71+140*a*a,320+118*b,71+140*b*b,blue,3)
+line(320+236*a,71+140*a*a,320+236*b,71+140*b*b,aqua,3)
+}
+dash(79,y,sx,y,muted,1,0.55)
+dash(sx,y,lx,y,gold,3)
+line(sx-14,y-280*v*14/118,sx+14,y+280*v*14/118,blue,2)
+line(lx-22,y-280*v*22/236,lx+22,y+280*v*22/236,aqua,2)
+ring(sx,y,8,blue,3)
+dot(lx,y,4,aqua)
+mark(44,46,"Tₘ",ink)
+mark(593,270,"x_B",ink)
+mark(390,221,"S",blue)
+mark(535,105,"L",aqua)
+meter("配比差",0.05*v,3,"1",gold)
+meter("共存温度",1000-1.25*v*v,2,"K",blue)

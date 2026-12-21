@@ -1,0 +1,36 @@
+为什么越接近40度越慢？
+推进冷却时间
+金色液面到灰色平衡线的距离表示温度偏差。起初偏热一度，净失热半瓦，液面降得最快。四万秒后，偏差约剩零点三七度，净失热也缩小到原来的约百分之三十七，液面随之降得更慢。
+===画面===
+const seconds = 40000*t
+const offset = exp(-0.5*seconds/20000)
+const level = 226-164*offset
+const midpoint = (226+level)/2
+box(75,125,296,123,gold,0.14,12)
+frame(75,125,296,123,ink,3,12)
+line(76,139,370,139,muted,2)
+for(let i=0;i<22;i++){
+const x = 93+(i-11*floor(i/11))*26
+const y = 204+22*floor(i/11)+7*sin(i*3)
+oval(x,y,11,4,gold,0.75)
+oval(x+4,y+5,8,3,muted,0.38)
+}
+line(236,99,236,218,ink,4)
+oval(236,218,6,12,ink)
+line(236,99,236,87,muted,2)
+line(236,87,408,87,muted,2)
+line(408,87,408,244,muted,2)
+line(408,244,462,244,muted,2)
+frame(467,43,27,199,ink,2,12)
+box(474,level,13,242-level,gold,1,6)
+dot(480.5,244,17,gold)
+ring(480.5,244,18,ink,2)
+dash(450,226,563,226,muted,2)
+line(487,level,538,level,gold,2)
+line(533,level,533,226,gold,2)
+line(528,226,538,226,gold,2)
+mark(570,level,"T",ink)
+mark(572,246,"T*",muted)
+mark(574,midpoint,"δT",gold)
+meter("经过时间",seconds,0,"s",blue)
+meter("温度偏差",offset,2,"K",gold)

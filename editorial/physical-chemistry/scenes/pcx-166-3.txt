@@ -1,0 +1,39 @@
+窄条切细后少算错什么？
+推进并细分
+金线标出积分终点，横轴是零高线。青色窄条按右端取高，红色标示多算的面积。同一终点切得越细，误差越小。到一百千帕时，两模型终点等高，平方模型的三角形面积恰为线性模型矩形的一半。读数为精确积分。
+===画面===
+const p = lerp(25,100,t)
+const n = 2+floor(22*t)
+const w = 4.7*p/n
+const x0 = 95
+const y0 = 103
+const h = 126
+const x = x0+4.7*p
+box(x0,y0,x-x0,h,blue,0.16)
+for(let i=0;i<24;i++){
+if(i<n){
+const a = x0+i*w
+const b = a+w
+const ha = h*(a-x0)/470
+const hb = h*(b-x0)/470
+box(a,y0,w,hb,aqua,0.32)
+for(let j=0;j<4;j++){
+const u = (j+0.5)/4
+line(a+u*w,y0+ha+u*(hb-ha),a+u*w,y0+hb,red,min(2,w/4),0.85)
+}
+line(a,y0,a,y0+hb,aqua,1,0.78)
+line(a,y0+hb,b,y0+hb,aqua,1,0.78)
+}
+}
+dash(565,103,565,229,muted,1.5)
+line(x0,y0+h,565,y0+h,blue,2)
+line(x0,y0,565,y0+h,aqua,2.5)
+arrow(x0,252,x0,43,muted,2)
+arrow(x0,y0,584,y0,muted,2)
+line(x,y0,x,y0+h,gold,2)
+dot(x,y0+h*(x-x0)/470,4,aqua)
+mark(69,46,"h",ink)
+mark(606,y0,"p′",ink)
+mark(69,y0,"0",muted)
+meter("线性lnφ",-0.0002*p,4,"",blue)
+meter("平方lnφ",-0.01*pow(p/100,2),4,"",aqua)

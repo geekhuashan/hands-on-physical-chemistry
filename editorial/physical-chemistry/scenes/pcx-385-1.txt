@@ -1,0 +1,33 @@
+两种盐的贡献怎么加起来？
+增加两盐浓度
+蓝色水道的宽度代表Λ₁x，青色水道的宽度代表Λ₂y，两段在汇合处并排铺满，合宽就是κ。这个示意里，滑条从头拖到尾，蓝段贡献从25.28升到101.12，青段也变宽，所以总电导率一起升高。
+===画面===
+const x=0.20+0.60*t
+const y=0.15+0.20*t
+const a=0.01264*x
+const b=0.01450*y
+const w1=21000*a
+const w2=21000*b
+const left=92
+const seam=left+w1
+const right=seam+w2
+box(left,48,w1,126,blue,0.15,0)
+box(seam,94,w2,80,aqua,0.19,0)
+box(left,174,w1,48,blue,0.36,0)
+box(seam,174,w2,48,aqua,0.40,0)
+line(left,48,left,222,blue,2)
+line(seam,48,seam,222,blue,2)
+line(right,94,right,222,aqua,2)
+line(left,222,right,222,ink,2)
+line(seam,94,right,94,aqua,2)
+line(left,48,seam,48,blue,2)
+arrow(left+w1/2,64,left+w1/2,156,blue,3)
+arrow(seam+w2/2,108,seam+w2/2,156,aqua,3)
+mark(left+w1/2,28,"Λ₁x",blue)
+mark(seam+w2/2,72,"Λ₂y",aqua)
+dash(left,226,left,253,muted,1)
+dash(right,226,right,253,muted,1)
+line(left,253,right,253,ink,2)
+mark((left+right)/2,273,"κ",ink)
+meter("蓝盐贡献",a*10000,2,"μS/cm",blue)
+meter("总电导率",(a+b)*10000,2,"μS/cm",gold)

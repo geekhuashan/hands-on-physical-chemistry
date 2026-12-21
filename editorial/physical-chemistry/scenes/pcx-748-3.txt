@@ -1,0 +1,35 @@
+为什么半覆盖最好搭桥？
+增加覆盖率
+上方青箭头表示多一格带来的供链收益，红箭头表示少一格空位的损失。θ到一半时，两箭头等长，斜率为零，架桥概率最高。再往上加，红箭头更长，概率下降。到θ等于1，右粒灰边消失，链也没处落脚。
+===画面===
+const theta = 0.25+0.75*t
+const free = 1-theta
+const p = 0.40*theta*free
+dash(320,40,320,93,faint,1.5)
+dot(320,67,3,muted)
+if(free>0){
+arrow(320,67,320+155*free,67,aqua,3,clip(20*free))
+}
+arrow(320,67,320-155*theta,67,red,3)
+mark(140,67,"−",red)
+mark(470,67,"+",aqua)
+oval(183,185,73,70,faint)
+oval(457,185,73,70,faint)
+ring(183,185,65,muted,5)
+ring(457,185,65,muted,5)
+arc(183,185,65,-pi*theta,pi*theta,blue,5)
+arc(457,185,65,-pi*theta,pi*theta,blue,5)
+for(let i=0;i<19;i++){
+const a = i*2.4
+const r = 11+9*(i-5*floor(i/5))
+dot(183+r*cos(a),185+0.93*r*sin(a),1.6,muted,0.55)
+dot(457+r*cos(a),185+0.93*r*sin(a),1.6,muted,0.55)
+}
+for(let i=0;i<24;i++){
+const a = i/24
+const b = (i+1)/24
+line(248+144*a,185+12*sin(6*pi*a)*sin(pi*a),248+144*b,185+12*sin(6*pi*b)*sin(pi*b),aqua,3,10*p)
+}
+dot(392,185,4,muted,10*p)
+meter("覆盖率",theta,2,"无量纲",blue)
+meter("架桥概率",p,3,"无量纲",aqua)

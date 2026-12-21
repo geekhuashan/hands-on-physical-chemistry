@@ -1,0 +1,29 @@
+密度翻倍，为什么要乘两次？
+压缩链段小格
+示意中，蓝点总数不变，金色底板向左推到原来的一半宽，小格体积也减半。式中的两个 c，一个数每立方米有多少段在找伙伴，一个数每段附近有多少伙伴。两边都翻倍，c² 就变成原来的四倍。
+===画面===
+const w=400-200*t
+const right=120+w
+const c=400/w
+box(120,72,w,146,blue,0.08,5)
+line(120,72,520,72,muted,2)
+line(120,218,520,218,muted,2)
+line(120,72,120,218,ink,3)
+dash(320,76,320,214,muted,1,0.7)
+dash(520,80,520,210,muted,1)
+for(let i=0;i<48;i++){
+const row=floor(i/12)
+const col=i-12*row
+const x=120+w*(col+0.5+0.12*sin(i*3))/12
+const y=94+row*34+4*cos(i*5)
+dot(x,y,4,blue)
+}
+box(right,66,9,158,gold,1,3)
+line(right+9,145,right+34,145,ink,3)
+arrow(right+69,145,right+37,145,gold,3)
+line(120,239,120,257,muted,1)
+line(right,239,right,257,muted,1)
+line(120,248,right,248,muted,1)
+mark(92,145,"c",blue)
+meter("密度比",c,2,"倍",blue)
+meter("能密度比",c*c,2,"倍",gold)

@@ -1,0 +1,38 @@
+整圈拉力有多少朝上？
+增大接触角
+蓝圈是半径一百微米的接触线，γ取每米0.072牛顿。金箭头沿液面切线，青绿箭头是竖直分量，红虚线沿水平方向辅助投影。θ从零度增至六十度，竖直分量占比从一降到一半，整圈上拉力也减半。
+===画面===
+const theta=t*pi/3;
+const r=0.000100;
+const gamma=0.072;
+const force=2*pi*r*gamma*cos(theta);
+oval(320,179,155,49,aqua,0.12)
+oval(320,179,155,49,blue,0.15)
+for(let i=0;i<64;i++){
+const a=2*pi*i/64;
+const b=2*pi*(i+1)/64;
+line(320+155*cos(a),179+49*sin(a),320+155*cos(b),179+49*sin(b),blue,3)
+}
+line(475,179,475,89,muted,1)
+for(let i=0;i<8;i++){
+const a=2*pi*i/8;
+const x=320+155*cos(a);
+const y=179+49*sin(a);
+const dx=68*sin(theta)*cos(a);
+const dy=-68*cos(theta);
+arrow(x,y,x,y+dy,aqua,2)
+if(abs(dx)>1){
+arrow(x,y,x+dx,y+dy,gold,3)
+dash(x+dx,y+dy,x,y+dy,red,1.5,0.8)
+}
+}
+line(320,179,475,179,ink,2)
+dot(320,179,3,ink)
+mark(388,200,"r",ink)
+if(theta>0){
+arc(475,179,32,-pi/2,-pi/2+theta,red,2)
+}
+mark(562,137,"θ",red)
+mark(320,39,"Fγ",aqua)
+meter("接触角",theta*180/pi,0,"°",gold)
+meter("上拉力",force*1000000,1,"μN",aqua)

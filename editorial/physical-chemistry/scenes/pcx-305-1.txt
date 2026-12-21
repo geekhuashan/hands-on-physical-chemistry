@@ -1,0 +1,29 @@
+把时间窗缩短，斜率会怎样？
+缩短时间窗
+示意中，消耗维持每秒10微摩尔，生成从同一速率逐渐加快。蓝线是存量，金线把起点和窗口末端连起来。窗口从5秒缩到1秒，每秒平均净增从2.5降到0.5微摩尔，金线就更贴近起点的水平切线。
+===画面===
+const h=5-4*t
+const x=116+88*h
+const y=218-6*h*h
+const rise=0.5*h*h
+arrow(72,240,588,240,muted,2)
+arrow(82,249,82,45,muted,2)
+mark(606,240,"t",muted)
+mark(82,30,"n",muted)
+dash(82,218,578,218,muted,1)
+dash(82,y,x,y,faint,1)
+dash(x,y,x,240,muted,1)
+for(let i=0;i<40;i++){
+const a=i/8
+const b=(i+1)/8
+line(116+88*a,218-6*a*a,116+88*b,218-6*b*b,blue,3)
+}
+line(116,218,x,y,gold,3)
+line(116,254,x,254,gold,2)
+line(116,249,116,259,gold,2)
+line(x,249,x,259,gold,2)
+mark((116+x)/2,276,"Δt",gold)
+dot(116,218,4,ink)
+dot(x,y,5,gold)
+meter("时间窗",h,1,"s",gold)
+meter("平均净增",rise/h,2,"μmol/s",blue)

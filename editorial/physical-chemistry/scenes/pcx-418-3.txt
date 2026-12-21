@@ -1,0 +1,31 @@
+倒写后为什么升得一样高？
+累加同量电荷
+随同量电荷累加，蓝点从灰色零线向下，表示原方向的自由能变化，红点向上，表示倒写后的值。倒写使电动势反号，因此两点始终离零线一样远，到 nF 时分别约为每摩尔负 289 和正 289 千焦。
+===画面===
+const qMax = 2*96485
+const q = qMax*t
+const em = 1.50
+const change = q*em/1000
+const dy = 92*change/(qMax*em/1000)
+const upper = 150-dy
+const lower = 150+dy
+box(100,58,440,184,aqua,0.08,15)
+frame(100,58,440,184,muted,1,0.5,15)
+dash(112,58,528,58,muted,1,0.7)
+dash(112,242,528,242,muted,1,0.7)
+dash(72,150,568,150,muted,2)
+line(320,58,320,242,faint,2)
+line(201,upper,439,upper,red,2,0.55)
+line(201,lower,439,lower,blue,2,0.55)
+if(dy>8){
+arrow(320,150,320,upper,red,4)
+arrow(320,150,320,lower,blue,4)
+}
+dot(320,upper,5,red)
+dot(320,lower,5,blue)
+dot(320,150,5,ink)
+mark(477,upper-15,"ΔᵣG′",red)
+mark(160,lower+15,"ΔᵣG",blue)
+mark(583,150,"0",muted)
+meter("原向自由能",-change,1,"kJ/mol",blue)
+meter("倒写自由能",change,1,"kJ/mol",red)

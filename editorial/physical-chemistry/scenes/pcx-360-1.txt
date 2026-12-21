@@ -1,0 +1,31 @@
+板距减半，钠离子受力多大？
+缩小板距
+两板电压固定为1伏，板距从20毫米缩到10毫米时，蓝箭头所示的电场强度从50增至100伏每米。钠离子的电荷不变，金箭头所示的电场力随之加倍，方向与电场相同。
+===画面===
+const d=20-10*t
+const field=1000/d
+const force=0.16*field
+const left=320-10*d
+const right=320+10*d
+const fieldLength=0.55*field
+const forceLength=0.60*field
+dash(left,226,left,257,muted,1)
+dash(right,226,right,257,muted,1)
+arrow(320,250,left,250,muted,1.5)
+arrow(320,250,right,250,muted,1.5)
+box(left-12,53,12,172,ink,0.92,3)
+box(right,53,12,172,ink,0.92,3)
+mark(left-33,138,"+",ink)
+mark(right+33,138,"−",ink)
+for(let i=0;i<3;i++){
+const x=320+(i-1)*6*d
+arrow(x-fieldLength/2,87,x+fieldLength/2,87,blue,2.5)
+}
+mark(320,43,"ℰ",blue)
+dot(320,162,23,aqua,0.18)
+ring(320,162,23,aqua,2.5)
+mark(320,211,"Na⁺",ink)
+arrow(346,162,346+forceLength,162,gold,4)
+mark(346+forceLength/2,195,"fₑ",gold)
+meter("电场强度",field,0,"V/m",blue)
+meter("电场力",force,1,"aN",gold)

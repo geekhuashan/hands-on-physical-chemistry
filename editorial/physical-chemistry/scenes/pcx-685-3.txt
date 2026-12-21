@@ -1,0 +1,39 @@
+槽越深，滴脚为什么越平？
+加深细槽
+假设光面是60°，cosθY为0.50。青色槽越深，r从1.2增到1.5，乘出的余弦就从0.60升到0.75。看右脚金线和玻璃夹出的角，水量固定时，它从约53.1°降到41.4°。
+===画面===
+const r=1.2+0.3*t
+const c=r*0.5
+const theta=acos(c)
+const R=255*pow(0.416/((1-c)*(1-c)*(2+c)),1/3)
+const a=R*sin(theta)
+const x=310+a
+const y=208
+const cy=y+R*c
+const depth=7*sqrt(r*r-1)
+dash(45,y,600,y,muted,1.5)
+for(let i=0;i<76;i++){
+const px=310-a+2*a*(i+0.5)/76
+const py=cy-sqrt(R*R-(px-310)*(px-310))
+line(px,py,px,y,aqua,6.2,0.18)
+}
+arc(310,cy,R,3*pi/2-theta,3*pi/2+theta,aqua,3)
+for(let i=0;i<78;i++){
+const u=51+7*i
+const odd=i-2*floor(i/2)
+const v=y+odd*depth
+const w=y+(1-odd)*depth
+const left=max(u,310-a)
+const right=min(u+7,x)
+line(u,v,u+7,w,muted,1.2)
+if(right>left){
+line(left,lerp(v,w,(left-u)/7),right,lerp(v,w,(right-u)/7),aqua,2.5)
+}
+}
+line(x-68*c,y-68*sin(theta),x+39*c,y+39*sin(theta),gold,3)
+arc(x,y,36,pi,pi+theta,gold,2)
+dot(x,y,4,ink)
+mark(x-74,y-20,"θ*",ink)
+mark(310,247,"r",aqua)
+meter("面积比",r,2,"",aqua)
+meter("表观角",theta*180/pi,1,"°",gold)

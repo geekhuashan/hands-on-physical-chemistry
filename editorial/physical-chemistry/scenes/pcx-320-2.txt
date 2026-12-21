@@ -1,0 +1,38 @@
+波长缩到七成，占据为何降得更多？
+缩短热波长
+灰框代表固定的每原子体积，蓝块的三条边都随热波长缩短。波长降到原来的约七成，蓝块体积就只剩约三分之一。蓝块为便于观察而放大，氦四零能态的近似占据量看下方读数。
+===画面===
+const wave=50.4*sqrt(1/(1+t))
+const vol=pow(wave,3)
+const side=142*wave/50.4
+const height=176*side/204
+const depth=108*side/204
+const rise=32*side/204
+const x=174
+const y=242
+frame(x,66,204,176,muted,1,0.6)
+line(x,66,282,34,muted,1,0.6)
+line(378,66,486,34,muted,1,0.6)
+line(282,34,486,34,muted,1,0.6)
+line(486,34,486,210,muted,1,0.6)
+line(378,242,486,210,muted,1,0.6)
+dash(x,242,282,210,muted,1,0.35)
+dash(282,210,486,210,muted,1,0.35)
+dash(282,34,282,210,muted,1,0.35)
+for(let i=0;i<32;i++){
+const offset=(i+0.5)/32
+line(x+depth*offset,y-height-rise*offset,x+side+depth*offset,y-height-rise*offset,aqua,2.5,0.55)
+line(x+side+depth*offset,y-rise*offset,x+side+depth*offset,y-height-rise*offset,blue,3.2,0.48)
+}
+box(x,y-height,side,height,blue,0.24)
+frame(x,y-height,side,height,blue,2)
+line(x,y-height,x+depth,y-height-rise,blue,2)
+line(x+depth,y-height-rise,x+side+depth,y-height-rise,blue,2)
+line(x+side,y-height,x+side+depth,y-height-rise,blue,2)
+line(x+side+depth,y-height-rise,x+side+depth,y-rise,blue,2)
+line(x+side,y,x+side+depth,y-rise,blue,2)
+line(x,y,x,y-height,gold,3)
+mark(144,y-height/2,"λ",ink)
+mark(463,249,"1/n",ink)
+meter("热波长",wave,1,"pm",blue)
+meter("零态占据",vol*0.00001,2,"×10⁻⁶",blue)

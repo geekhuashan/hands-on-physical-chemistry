@@ -1,0 +1,35 @@
+两帧靠近，斜率怎么读？
+缩短两帧间隔
+按文中的假设，蓝线是从每秒0.45毫米起步的速度A。金点固定在前一帧，蓝点向它靠近。横虚线量Δt，竖虚线量ΔA。间隔从40秒缩到6秒，连线越贴近金点处的切线，ΔA除以Δt就越接近那一刻的dA/dt。
+===画面===
+const gap=40-34*t
+const s=65
+const q=4/(0.45*0.45)-1
+const a=2/sqrt(1+q*exp(-0.04*s))
+const b=2/sqrt(1+q*exp(-0.04*(s+gap)))
+const x=74+2.82*s
+const u=x+2.82*gap
+const y=241-87*a
+const v=241-87*b
+arrow(74,241,602,241,muted,2)
+arrow(74,241,74,44,muted,2)
+dash(74,67,582,67,faint,2)
+dash(x,y,x,241,faint,2)
+for(let i=0;i<60;i++){
+const h=3*i
+const j=h+3
+const p=2/sqrt(1+q*exp(-0.04*h))
+const r=2/sqrt(1+q*exp(-0.04*j))
+line(74+2.82*h,241-87*p,74+2.82*j,241-87*r,blue,3)
+}
+dash(x,y,u,y,muted,2)
+dash(u,y,u,v,muted,2)
+line(x,y,u,v,gold,3)
+dot(x,y,5,gold)
+dot(u,v,4,blue)
+mark(48,45,"A",ink)
+mark(610,247,"t",ink)
+mark((x+u)/2,y+25,"Δt",ink)
+mark(u+27,(y+v)/2,"ΔA",ink)
+meter("帧间隔",gap,1,"s",blue)
+meter("连线斜率",(b-a)/gap,4,"mm/s²",gold)

@@ -1,0 +1,69 @@
+气压翻四倍，表面能多留多少原子？
+低压1至4帕
+高压1万至4万
+分子拆开|拖动时蓝色双原子分子向表面靠近并拆开，落到相邻两处圆形位点上。|\theta=N_{\mathrm{occ}}/N
+成对落脚|观察相邻空位之间的青色连线，空位越少越难成对，平衡时吸附与脱附速率相等。|Kp(1-\theta)^2=\theta^2
+沿线读数|金点随分压沿曲线上行，将根号内的乘积代入公式，比较起点与当前覆盖率。|\theta=\frac{\sqrt{Kp}}{1+\sqrt{Kp}}
+假设定温且占位独立，K取0.0001每帕，1帕时覆盖率约0.99%；圆盘面积示意占位概率，滑条逐点读取平衡态。
+表面解离吸附
+平衡覆盖曲线
+逐渐提高分压
+===画面===
+const u=ease(t,0,0.9), p0=k===0?1:10000, pm=4*p0, p=p0*(1+3*u), q=sqrt(0.0001*p), th=q/(1+q), q0=sqrt(0.0001*p0), th0=q0/(1+q0), ym=k===0?0.025:0.8;
+const gx=368+232*p/pm, gy=259-220*th/ym, gy0=259-220*th0/ym, phase=u, fall=ease(phase,0,0.72), split=ease(phase,0.48,0.88);
+box(20,18,274,264,faint,0.12,16);
+box(348,18,272,264,faint,0.12,16);
+box(32,127,250,146,faint,0.35,10);
+frame(32,127,250,146,muted,2,0.7,10);
+line(33,136,281,136,ink,2,0.65);
+for(let i=0;i<4;i++){
+const yy=259-55*i;
+line(368,yy,600,yy,faint,1,0.6);
+}
+for(let i=0;i<4;i++){
+const xx=368+58*i;
+line(xx,39,xx,259,faint,1,0.6);
+}
+arrow(368,259,610,259,muted,2);
+arrow(368,259,368,28,muted,2);
+mark(608,278,"p",ink);
+mark(356,30,"θ",ink);
+for(let i=0;i<12;i++){
+const col=i-4*floor(i/4), row=floor(i/4), cx=58+65*col, cy=158+43*row;
+ring(cx,cy,15,muted,1.5,0.8);
+dot(cx,cy,13*sqrt(th),gold,0.95);
+ring(cx,cy,13*sqrt(th0),blue,1,0.55);
+}
+for(let i=0;i<3;i++){
+const yy=158+43*i;
+line(75,yy,106,yy,aqua,5,pow(1-th,2));
+line(205,yy,236,yy,aqua,5,pow(1-th,2));
+}
+const mx=155, my=48+110*fall, sep=8+24.5*split;
+dash(122.5,39,122.5,128,muted,1,0.35);
+dash(187.5,39,187.5,128,muted,1,0.35);
+arrow(155,76,155,113,blue,2,0.65*(1-split));
+line(mx-sep,my,mx+sep,my,blue,3,1-split);
+dot(mx-sep,my,7,blue);
+dot(mx+sep,my,7,blue);
+ring(123,158,19,aqua,2,split);
+ring(188,158,19,aqua,2,split);
+arrow(87,101,80,67,violet,2,0.65);
+line(72,60,86,60,violet,2,0.65);
+dot(72,60,5,violet,0.75);
+dot(86,60,5,violet,0.75);
+for(let i=0;i<80;i++){
+const a=i/80, b=(i+1)/80, qa=sqrt(0.0001*pm*a), qb=sqrt(0.0001*pm*b), ya=259-220*(qa/(1+qa))/ym, yb=259-220*(qb/(1+qb))/ym;
+line(368+232*a,ya,368+232*b,yb,blue,2,0.8);
+}
+for(let i=0;i<60;i++){
+const a=0.25+0.75*u*i/60, b=0.25+0.75*u*(i+1)/60, qa=sqrt(0.0001*pm*a), qb=sqrt(0.0001*pm*b);
+line(368+232*a,259-220*qa/(1+qa)/ym,368+232*b,259-220*qb/(1+qb)/ym,gold,3);
+}
+dash(gx,gy,gx,259,gold,1,0.65);
+dash(368,gy,gx,gy,gold,1,0.65);
+ring(426,gy0,5,ink,2,0.8);
+dot(gx,gy,5,gold);
+ring(gx,gy,10,gold,1,0.4);
+meter("分压",p,k===0?2:0,"Pa",blue);
+meter("覆盖率",100*th,2,"%",gold);

@@ -1,0 +1,76 @@
+同一层膜斜着测还剩几成信号？
+沿法线0°
+距法线60°
+穿过薄膜|蓝膜从金属片上逐渐加厚，沿灰色法线量膜厚，沿琥珀色箭头量穿膜路程。|L=d/\cos\theta
+沿途扣减|沿蓝色曲线向右看，开头降得更陡，同样短的一段路扣掉的信号随剩余量变小。|\frac{dI}{ds}=-\frac{I}{\lambda_e}
+反推膜厚|把沿途的相对扣减累积起来，从琥珀点读出信号比，取自然对数即可反推膜厚。|d=-\lambda_e\cos\theta\ln(I/I_0)
+假设膜平整均匀，衰减长度为3.00纳米，图中厚度经示意放大，垂直探测终点的信号为裸区的50.0%。
+覆膜金属片
+信号衰减曲线
+逐渐加厚膜
+===画面===
+const u=ease(t,0,0.94), cosine=k===0?1:0.5, slope=k===0?0:sqrt(3);
+const thickness=3*log(2)*u, path=thickness/cosine, fraction=exp(-path/3);
+const baseY=186, height=60*u, surfaceY=baseY-height, sourceX=86, exitX=sourceX+height*slope;
+const detectorY=84, detectorX=sourceX+(baseY-detectorY)*slope;
+const axisX=379, axisY=239, xScale=47, yScale=171, pointX=axisX+xScale*path, pointY=axisY-yScale*fraction;
+box(23,30,270,241,faint,0.13,17);
+box(348,30,270,241,faint,0.13,17);
+box(37,baseY,242,42,muted,0.35,7);
+for(let i=0;i<10;i++){
+const grainX=47+i*24;
+line(grainX,219,grainX+9,210,muted,1,0.5);
+line(grainX,205,grainX+9,196,muted,1,0.5);
+}
+if(height>0){
+box(68,surfaceY,211,height,blue,0.28);
+line(68,surfaceY,279,surfaceY,aqua,2);
+line(68,surfaceY,68,baseY,blue,1);
+line(279,surfaceY,279,baseY,blue,1);
+}
+line(37,baseY,279,baseY,ink,1,0.65);
+line(37,228,279,228,muted,2,0.7);
+line(36,baseY,36,220,muted,2,0.7);
+line(279,baseY,279,220,muted,2,0.7);
+dash(sourceX,baseY,sourceX,94,muted,1,0.75);
+if(k===1){
+arc(sourceX,baseY,26,-pi/2,-pi/6,muted,1.5,0.9);
+}
+dash(exitX,surfaceY,detectorX,detectorY,ink,1,0.5);
+if(height>0){
+line(sourceX,baseY,exitX,surfaceY,gold,3,0.9);
+line(263,surfaceY,263,baseY,aqua,1,0.85);
+line(259,surfaceY,267,surfaceY,aqua,1,0.85);
+line(259,baseY,267,baseY,aqua,1,0.85);
+}
+dot(sourceX,baseY,4,gold);
+dot(exitX,surfaceY,4,gold,0.55+0.45*fraction);
+box(detectorX-17,detectorY-24,34,19,muted,0.45,5);
+frame(detectorX-17,detectorY-24,34,19,muted,1.5,1,5);
+oval(detectorX,detectorY-4,11,3,aqua,0.25+0.65*fraction);
+dot(detectorX,detectorY-15,3,gold,0.25+0.75*fraction);
+for(let i=0;i<4;i++){
+const gridY=axisY-yScale*i/4;
+line(axisX,gridY,595,gridY,faint,1,0.7);
+}
+arrow(axisX,axisY,axisX,52,muted,1.5);
+arrow(axisX,axisY,602,axisY,muted,1.5);
+mark(370,43,"I/I₀",ink);
+mark(605,254,"s",ink);
+for(let i=0;i<40;i++){
+const s0=4.5*i/40, s1=4.5*(i+1)/40;
+line(axisX+xScale*s0,axisY-yScale*exp(-s0/3),axisX+xScale*s1,axisY-yScale*exp(-s1/3),blue,2,0.55);
+}
+for(let i=0;i<32;i++){
+const s0=path*i/32, s1=path*(i+1)/32;
+line(axisX+xScale*s0,axisY-yScale*exp(-s0/3),axisX+xScale*s1,axisY-yScale*exp(-s1/3),aqua,2.5);
+}
+dash(axisX,pointY,pointX,pointY,muted,1,0.8);
+dash(pointX,pointY,pointX,axisY,muted,1,0.8);
+const step=0.28, stepX=pointX+xScale*step, stepY=axisY-yScale*exp(-(path+step)/3), detail=ease(t,0.32,0.48);
+line(pointX,pointY,stepX,pointY,violet,2,detail);
+line(stepX,pointY,stepX,stepY,red,2,detail);
+ring(axisX,axisY-yScale,5,aqua,1.5);
+dot(pointX,pointY,4.5,gold);
+meter("膜厚",thickness,2,"nm",blue);
+meter("信号比",100*fraction,1,"%",blue);

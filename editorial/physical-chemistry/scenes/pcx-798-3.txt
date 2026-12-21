@@ -1,0 +1,35 @@
+Γ里的二是怎么凑出来的？
+调活度响应
+示意中往右走同一段Δlnc，蓝段先贡献等高的一份，青段再加上Δlnγ。青段从零长到和蓝段一样高时，两段合高就等于横距的两倍。金线的坡度Γ也就从1变成2。
+===画面===
+const p = t
+const x0 = 190
+const y0 = 245
+const w = 96
+const x1 = x0+w
+const yc = y0-w
+const ya = yc-w*p
+const yg = y0-w*p
+arrow(178,y0,564,y0,muted,2)
+arrow(x0,256,x0,33,muted,2)
+mark(574,269,"lnc",muted)
+mark(135,38,"Δln",muted)
+dash(x0,ya,x1,ya,faint,1)
+dash(x0,yc,x1,yc,faint,1)
+dash(x0,yg,x1,yg,faint,1)
+dash(x1,y0,x1,yc,muted,1)
+line(x0,y0,x1,yc,blue,3)
+line(x0,y0,x1,yg,aqua,2,0.7)
+line(x0,y0,x1,ya,gold,3)
+line(x1+24,y0,x1+24,yc,blue,6)
+line(x1+24,yc,x1+24,ya,aqua,6)
+line(x1+18,yc,x1+30,yc,ink,2)
+line(x0,263,x1,263,blue,2)
+line(x0,258,x0,268,blue,2)
+line(x1,258,x1,268,blue,2)
+dot(x1,ya,5,gold)
+mark(232,ya-14,"Γ",gold)
+mark(356,197,"lnc",blue)
+mark(356,yc-20-45*p,"lnγ",aqua)
+meter("相对变化比",p,2,"",aqua)
+meter("热力学因子",1+p,2,"",gold)

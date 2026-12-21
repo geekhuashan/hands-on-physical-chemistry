@@ -1,0 +1,72 @@
+壳料加倍，粉粒的墙会厚多少？
+沉积一份
+沉积两份
+粉粒长壳|左侧蓝色球芯占住将来的空腔，青色壳沿球面向外长，内边界始终停在原处。|\delta=r-R
+球壳称重|实心外球扣掉蓝色球芯才是壳的体积，乘密度得到壳质量，对应右图的横坐标。|m=\frac{4\pi\rho}{3}(r^3-R^3)
+读出墙厚|沿横轴找到当前壳质量，沿虚线上读金点的厚度，红线显示薄壳近似多估了多少。|\delta=\sqrt[3]{R^3+\frac{3m}{4\pi\rho}}-R
+示意假设模板半径为100纳米，致密壳密度为2克每立方厘米，移芯后壳不收缩也不塌陷，一份壳厚为10纳米。
+粉粒剖面
+质量与壳厚
+逐步沉积壳料
+===画面===
+const u=ease(t,0,0.86), removal=ease(t,0.86,0.95), R=100, rho=2;
+const q=(1+k)*u, gain=pow(1.1,3)-1, mass=4*pi*rho*gain*q/3;
+const thick=R*(pow(1+gain*q,1/3)-1), thin=R*gain*q/3;
+const cx=151, cy=149, ri=94, ro=ri*(1+thick/R);
+const x0=377, y0=250, sx=109, sy=8.35;
+const px=x0+sx*q, py=y0-sy*thick, ty=y0-sy*thin;
+box(0,0,640,300,faint);
+line(321,36,321,264,faint,1,0.32);
+for(let i=0;i<6;i++){
+const yy=y0-4*sy*i;
+line(x0,yy,605,yy,faint,1,0.38);
+}
+for(let i=0;i<5;i++){
+const xx=x0+sx*i/2;
+line(xx,50,xx,y0,faint,1,0.38);
+}
+oval(cx,274,77,5,blue,0.15);
+dot(cx,cy,ro,aqua,0.38);
+ring(cx,cy,ro,aqua,2.4,0.95);
+for(let i=0;i<48;i++){
+const a=2*pi*i/48, c=cos(a), s=sin(a);
+line(cx+ri*c,cy+ri*s,cx+ro*c,cy+ro*s,aqua,1,0.48*u);
+}
+dot(cx,cy,ri,faint);
+dot(cx,cy,ri,blue,0.28*(1-removal));
+oval(cx-27,cy-35,43,25,blue,0.12*(1-removal));
+ring(cx,cy,ri,blue,1.6,0.75*(1-removal));
+ring(cx,cy,ri,aqua,1.2,0.68*removal);
+line(cx-7,cy,cx+7,cy,muted,1,0.7);
+line(cx,cy-7,cx,cy+7,muted,1,0.7);
+const a=-0.51, c=cos(a), s=sin(a);
+const ix=cx+ri*c, iy=cy+ri*s, ox=cx+ro*c, oy=cy+ro*s;
+dash(cx,cy,ix,iy,blue,1.4,0.88);
+line(ix,iy,ox,oy,gold,3.5);
+line(ix+5*s,iy-5*c,ix-5*s,iy+5*c,ink,1.2,0.76);
+line(ox+6*s,oy-6*c,ox-6*s,oy+6*c,gold,1.6);
+mark(190,113,"R",ink);
+mark(272,74,"δ",gold);
+line(263,83,ox+5,oy-5,gold,1,0.58);
+arrow(x0,y0,608,y0,muted,1.5);
+arrow(x0,y0,x0,42,muted,1.5);
+mark(358,47,"δ",ink);
+mark(609,270,"m",ink);
+dash(x0,y0,x0+2*sx,y0-sy*R*gain*2/3,violet,1.6,0.83);
+for(let i=0;i<64;i++){
+const qa=i/32, qb=(i+1)/32;
+const da=R*(pow(1+gain*qa,1/3)-1), db=R*(pow(1+gain*qb,1/3)-1);
+line(x0+sx*qa,y0-sy*da,x0+sx*qb,y0-sy*db,blue,1.6,0.55);
+const a1=min(q,qa), b1=min(q,qb);
+if(b1>a1){
+line(x0+sx*a1,y0-sy*R*(pow(1+gain*a1,1/3)-1),x0+sx*b1,y0-sy*R*(pow(1+gain*b1,1/3)-1),aqua,2.7);
+}
+}
+dash(x0,py,px,py,gold,1,0.65*u);
+dash(px,y0,px,py,gold,1,0.65*u);
+line(px,py,px,ty,red,2.5,0.95*u);
+dot(x0,y0,3.1,muted);
+ring(px,ty,3.3,violet,1.4,u);
+dot(px,py,4.1,gold);
+meter("壳质量",mass,2,"fg",blue);
+meter("壳厚",thick,1,"nm",blue);

@@ -1,0 +1,32 @@
+切线尺为什么在峰顶放平？
+沿曲线移动尺
+括号外的因子始终为正，金尺向哪边斜就看括号里的 ½−E/(kᵦT)。在300开尔文时，拖到青色虚线标出的2.07仄焦耳，E/(kᵦT) 正好是½，斜率归零。越过这里，括号变负，金尺就向右下倾。
+===画面===
+const thermal=4.14
+const q=0.15+1.35*t
+const E=thermal*q
+const x=65+265*q
+const y=246-324*sqrt(q)*exp(-q)
+const bracket=0.5-q
+const slope=exp(-q)/sqrt(q)*bracket
+const tilt=-324/265*slope
+const dx=43/sqrt(1+tilt*tilt)
+const dy=tilt*dx
+const peakX=65+265*0.5
+const peakY=246-324*sqrt(0.5)*exp(-0.5)
+arrow(65,246,609,246,muted,1.5)
+arrow(65,246,65,37,muted,1.5)
+dash(peakX,246,peakX,peakY,aqua,1.5)
+dash(65,peakY,peakX,peakY,muted,1,0.55)
+for(let i=0;i<80;i++){
+const a=i/40
+const b=(i+1)/40
+line(65+265*a,246-324*sqrt(a)*exp(-a),65+265*b,246-324*sqrt(b)*exp(-b),aqua,2.5)
+}
+dot(peakX,peakY,4,aqua)
+line(x-dx,y-dy,x+dx,y+dy,gold,4)
+dot(x,y,5,gold)
+mark(605,271,"E",ink)
+mark(35,42,"fₑ",ink)
+meter("动能",E,2,"zJ",gold)
+meter("斜率",2/sqrt(pi)*slope/(thermal*thermal),3,"zJ⁻²",gold)

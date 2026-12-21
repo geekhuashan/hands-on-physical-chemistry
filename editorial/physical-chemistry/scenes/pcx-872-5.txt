@@ -1,0 +1,30 @@
+减掉的那一份有多长？
+拉长三角底边
+蓝色底边Δ除以金色斜边，得到Δ／√（Δ²＋4t²）。灰色圆弧把斜边的全长转到底边方向，紫段占这个全长的份额再除以二，就是右侧权重。蓝边从零拉长时，权重从一半逐渐下降。
+===画面===
+const d = 4*t
+const s = sqrt(d*d+4)
+const ratio = d/s
+const w = (1-ratio)/2
+const x = 154+76*d
+const end = 154+76*s
+const angle = atan2(2,d)
+line(154,220,x,220,blue,4)
+line(x,220,x,68,aqua,3)
+line(154,220,x,68,gold,4)
+dash(x,220,end,220,violet,3)
+arc(154,220,76*s,0-angle,0,muted,1.5,0.65)
+if(d>0.2){
+line(x-10,220,x-10,210,muted,1)
+line(x-10,210,x,210,muted,1)
+}
+dot(154,220,4,blue)
+dot(end,220,4,violet)
+mark((154+x)/2,269,"Δ",blue)
+mark(x+28,94,"2t",aqua)
+mark((154+x)/2-25,116,"√",ink)
+line(x,238,x,246,violet,1)
+line(end,238,end,246,violet,1)
+line(x,242,end,242,violet,1.5)
+meter("邻斜边比",ratio,3,"无量纲",blue)
+meter("右侧权重",100*w,2,"%",violet)

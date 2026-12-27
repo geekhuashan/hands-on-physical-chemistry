@@ -60,6 +60,41 @@ class TimelineTests(unittest.TestCase):
             text = (directory / f"scenes/{name}.txt").read_text(encoding="utf-8")
             self.assertEqual(hashlib.sha256(text.encode()).hexdigest()[:16], revision)
 
+    def test_article_numbers_by_chapter(self):
+        source = ROOT.parents[1] / "editorial/physical-chemistry/articles/pcx-001.mdx"
+        if not source.exists():
+            self.skipTest("The stand-alone studio archive has no editorial tree")
+        sections = re.split(r"^## .+\n", source.read_text(encoding="utf-8"), flags=re.M)[1:]
+        self.assertIn("敞口", sections[0])  # beat 04, before the history of combustion
+        syringe = sections[3]
+        self.assertIn("20 mL 压到 10 mL", syringe)
+        self.assertIn("100 kPa 升到约 200 kPa", syringe)
+        self.assertIn(r"p_1V_1=p_2V_2=2.0\ \mathrm{J}", syringe)
+        self.assertIn("1927 年", syringe)
+        self.assertIn("1887 年", sections[4])  # the film then rewinds to the journal
+
+        # Reconstruct the article's mass table from one mmol of C25H52.
+        mass, pressure = sections[7:9]
+        carbon, hydrogen = 25, 52
+        water = hydrogen // 2
+        oxygen = carbon + water // 2
+        amounts = [1, oxygen, carbon, water]
+        weights = [12 * carbon + hydrogen, 32, 44, 18]
+        grams = [a * w / 1000 for a, w in zip(amounts, weights)]
+        rows = re.findall(r"\| ([0-9.]+) mmol \| ([0-9.]+) g \|", mass)
+        self.assertEqual([(float(a), float(g)) for a, g in rows], list(zip(amounts, grams)))
+        self.assertAlmostEqual(sum(grams[:2]), sum(grams[2:]))
+        self.assertIn(f"{sum(grams[:2]):.3f} 克是参与反应的质量", mass)
+        self.assertIn(r"\Delta m=0", mass)
+
+        # Equal saturated water vapour at the two endpoints cancels in the gas balance.
+        self.assertIn("10.0 L", mass)
+        self.assertIn("298 K，水蒸气都达到饱和", pressure)
+        change = carbon - oxygen
+        self.assertIn(f"={change:.1f}" + r"\ \mathrm{mmol}", pressure)
+        dp = change / 1000 * 8.314 * 298 / 10.0
+        self.assertIn(r"\approx" + f"{dp:.2f}" + r"\ \mathrm{kPa}", pressure)
+
     def test_caption_formats(self):
         srt = captions(self.rows, "srt")
         vtt = captions(self.rows, "vtt")

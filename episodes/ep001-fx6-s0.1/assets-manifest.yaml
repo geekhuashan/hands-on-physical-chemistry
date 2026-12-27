@@ -1,0 +1,50 @@
+episode: ep001-fx6-s0.1
+purpose: source-and-reproduction
+sources:
+  - path: ../../editorial/physical-chemistry/articles/pcx-001.mdx
+    author: 花衫
+    version: pcx-001
+    retrieval: repository
+    sha256: 4303a34be121d4f1b265585163c06c90e1fcef8a35f76515dbff544f6aed9430
+    license: see LICENSES.md, public terms pending
+  - path: ../../editorial/physical-chemistry/storyboards/pcx-001.md
+    author: 花衫
+    version: pcx-001
+    retrieval: repository
+    sha256: 5c374aed9d4ad1c097ae09d5fa1a16d94a67ff4a2d896a8cc7a7a4d270297c50
+    license: see LICENSES.md, public terms pending
+  - path: studio/script.tsv
+    version: 1
+    retrieval: adapted from the article, storyboard and review/production-draft.md
+    sha256: 843c97544e9a5b6b669f3724f23fe56e98f94e3077254b1e96f15c8095bafedf
+    license: project terms pending
+  - path: studio/art.py
+    version: 1
+    retrieval: original vector illustrations rendered with Pycairo
+    sha256: e47ba3a15c8ce9964a1d6867e6480907ab9c4ef03e0e28d6255091bbb4fa91c8
+    license: project terms pending
+  - path: ../style.json
+    version: 1
+    retrieval: extracted from the first cut
+    sha256: 14b662420ae03ad7b4ebcd04831d24204b9b5814afd3e50d51b21aa269c7fc75
+    license: project terms pending
+  - path: timeline/beats.json
+    version: 1
+    retrieval: reference cut at 30 fps
+    sha256: 7de60418381e8f96fa3beac0e448c07c3b7c8dbf57041dd00ef057ea47723349
+    license: project terms pending
+  - name: authorized Chinese narration
+    version: gemini-3.8-flash-tts
+    retrieval: Google Gemini API v1beta interactions.create
+    engine: google-genai 3.12.0
+    license: personal voice authorized by the speaker for this episode only
+    type: replicated
+    checksums: renders/audio-sha256.txt (private backup only)
+reference_outputs:
+  storage: private
+  episode: ep001-fx6-s0.1
+  sha256:
+    ep01.mp4: 686539684aa5466e64e1626f8a92c5d398fffac1283bd05dd0cfa2086f88a2ad
+    cover.png: e37118b28c00e3c791dfc149ca4478d901ea92f0b152371a55dacfe96ad2861b
+    ep01.srt: 4d3d511903c0f29a26ccb5646fe733e6d35b9d159f7068a8c521d70cad0a3e80
+    ep01.vtt: daa075002f00879c0a70a48218547a96825dae02737eb8435efdd1bb5fa245d1

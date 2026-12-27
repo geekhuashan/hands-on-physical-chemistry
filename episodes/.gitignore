@@ -1,0 +1,8 @@
+# Keep private audio, builds and local credentials out of episode sources.
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.wav
+*.mp4
+*.zip

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "series": "动手学物理化学",
+  "narration": {
+    "direction": "像在实验桌旁和一位朋友聊天。发声清晰扎实，少一点气声，句尾轻松说完整。保持日常音高和口音，用平时聊天的语速。先让对方猜，再动手验证。讲到数字、单位和条件时放慢一点。",
+    "opening_lead_seconds": 0.38,
+    "lead_seconds": 0.24,
+    "tail_seconds": 0.53,
+    "trim_pause_above_seconds": 0.78,
+    "trim_pause_to_seconds": 0.53,
+    "sample_rate": 48000,
+    "integrated_lufs": -16,
+    "true_peak_dbtp": -1.5,
+    "loudness_range_lu": 8
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "crf": 17,
+    "preset": "veryfast"
+  },
+  "palette": {
+    "board": ["0a2134", "0b3246", "06192c"],
+    "paper": ["fffaf0", "efe5cf"],
+    "cover": ["071929", "113749", "071b2c"],
+    "navy": "092338",
+    "ice": "e7f5f5",
+    "mint": "49ddc9",
+    "gold": "ffc45e",
+    "red": "ff8061",
+    "blue": "63b9fd",
+    "gray": "98b7c7",
+    "paper_ink": "132e3c",
+    "paper_note": "546b71",
+    "paper_accent": "ab482e",
+    "caption_band": "051624",
+    "progress_track": "183e51"
+  },
+  "fonts": {
+    "title": "Noto Serif CJK SC",
+    "body": "Noto Sans CJK SC",
+    "formula": "DejaVu Sans"
+  },
+  "layout": {
+    "header_size": 34,
+    "cover_title_size": 117,
+    "caption_top": 766,
+    "caption_center": 826,
+    "caption_size": 41,
+    "caption_max_width": 1460,
+    "progress_height": 9
+  }
+}

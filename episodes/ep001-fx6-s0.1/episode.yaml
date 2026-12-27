@@ -3,9 +3,24 @@ article: editorial/physical-chemistry/articles/pcx-001.mdx
 storyboard: editorial/physical-chemistry/storyboards/pcx-001.md
 textbook: 傅献彩、侯文华《物理化学（第六版）》上册绪论 0.1
 timeline:
-  status: storyboard-only
+  status: rendered
   beat_source: editorial/physical-chemistry/storyboards/pcx-001.md
-  timecodes: pending-first-render
+  timecodes: timeline/beats.json
+  frame_rate: 30
+  frames: 13968
+  beats: 39
+  captions: 163
+  chapters: 9
 assets:
-  status: source-review-pending
+  status: private-media
   policy: record-source-license-sha256-before-publication
+studio:
+  style: ../style.json
+  guide: ../STYLE.md
+  narration: studio/script.tsv
+  visuals: studio/art.py
+  build: studio/README.md
+  audio: authorized-replicated-zh
+  manifest: assets-manifest.yaml
+  subtitles: renders/master/ep01.srt
+  video: renders/master/ep01.mp4

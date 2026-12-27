@@ -10,6 +10,8 @@
 | `editorial/physical-chemistry/storyboards/` | 花衫编写的分镜，公开许可待确认 |
 | `editorial/physical-chemistry/scenes/` | 系列互动场景源，公开许可待确认 |
 | `editorial/physical-chemistry/whiteboard/` | 系列白板数据，公开许可待确认 |
+| `episodes/` 中的制作脚本、风格指南、时间线和旁白稿 | 系列原创工程，见[第一集来源清单](episodes/ep001-fx6-s0.1/assets-manifest.yaml)，公开许可待确认 |
+| 个人旁白与原始分轨 | 不随仓库分发，使用个人音色需获得本人授权 |
 | 教材章节、页码和术语 | 只作引用和教学定位，不上传教材原件 |
 | 第三方图片、音乐、音效和视频 | 逐项记录来源和再分发条件 |
 

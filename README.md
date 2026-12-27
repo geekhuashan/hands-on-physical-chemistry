@@ -41,7 +41,7 @@
 - 947 份配套分镜
 - 4,315 个互动场景文件
 - 6 份白板数据文件
-- 第一集视频工程入口和可继续拆分的 `beat` 结构
+- [第一集的 39 段动画、旁白稿、字幕时间线和制作脚本](episodes/ep001-fx6-s0.1/README.md)
 
 这些内容会按照 [COURSE_OUTLINE.md](COURSE_OUTLINE.md) 逐章整理。路线图中的知识点先建立稳定的名称和位置，再逐个补文章、互动演示和视频。一个知识点可以拆成多集，也可以和相邻知识点合并成一集，具体由解释难度和动手过程决定。
 
@@ -73,6 +73,8 @@ editorial/physical-chemistry/
 
 episodes/
 ├── README.md       单集制作约定
+├── STYLE.md        系列讲解与画面风格
+├── style.json      封面、动画和声音的共享参数
 ├── _template/      新单集模板
 └── ep001-fx6-s0.1/ 第一集工程入口
 ```
@@ -85,7 +87,8 @@ episodes/
 
 - [章节与知识点路线图](COURSE_OUTLINE.md)
 - [共创说明](CONTRIBUTING.md)
-- [单集视频制作约定](episodes/README.md)
+- [视频风格指南](episodes/STYLE.md) · [共享渲染参数](episodes/style.json)
+- [单集视频制作约定](episodes/README.md) · [第一集制作与复核](episodes/ep001-fx6-s0.1/studio/README.md)
 - [许可与来源记录](LICENSES.md)
 - [物理化学文章目录](editorial/physical-chemistry/README.md)
 

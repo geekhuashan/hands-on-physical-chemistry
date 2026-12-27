@@ -1,6 +1,7 @@
 """Draw the 39 scenes with Cairo. Coordinates refer to a 1600 by 900 design canvas."""
 
 import argparse
+import re
 import subprocess
 from functools import lru_cache
 from math import atan2, cos, log10, pi, sin, sqrt
@@ -105,25 +106,71 @@ def arr(x, y, X, Y, q, w=4):
     )
 
 
+@lru_cache(maxsize=12)
+def scaled_font(family, weight):
+    ctx = cairo.Context(cairo.ImageSurface(cairo.FORMAT_RGB24, 1, 1))
+    ctx.select_font_face(family, 0, weight)
+    return ctx.get_scaled_font()
+
+
+@lru_cache(maxsize=2048)
+def font_runs(text, primary, weight):
+    """Use a whole formula when possible. Keep chemical symbols with their subscripts."""
+
+    def supports(family, fragment):
+        glyphs = scaled_font(family, weight).text_to_glyphs(0, 0, fragment, False)
+        return all(glyph.index for glyph in glyphs)
+
+    candidates = tuple(dict.fromkeys([primary, fonts["formula"], fonts["body"]]))
+    for family in candidates:
+        if supports(family, text):
+            return ((text, family),)
+
+    # Cairo's single-face text API has no fallback for mixed Chinese and math.
+    runs = []
+    for token in re.findall(r"[A-Za-z0-9₀-₉]+|.", text):
+        family = next((f for f in candidates if supports(f, token)), None)
+        if family is None:
+            raise ValueError(
+                f"当前字体不能显示 {token!r}，请检查 style.json 和系统字体"
+            )
+        if runs and runs[-1][1] == family:
+            token = runs.pop()[0] + token
+        runs.append((token, family))
+    return tuple(runs)
+
+
 def txt(x, y, s, z=32, q=None, align=0, b=0, a=1, maxw=1450, serif=False):
     if not s:
         return
     c.save()
     c.translate(x, y)
-    c.select_font_face(
-        (fonts["title"] if serif else fonts["body"])
-        if any(ord(i) > 10000 for i in s)
-        else fonts["formula"],
-        0,
-        b,
+    primary = (
+        fonts["title" if serif else "body"]
+        if re.search(r"[\u3400-\u9fff\uf900-\ufaff]", s)
+        else fonts["formula"]
     )
+    runs = font_runs(s, primary, b)
     c.set_font_size(z)
-    ex = c.text_extents(s)
-    sc = min(1, maxw / max(1, ex.width))
+    cursor = 0
+    segments = []
+    for fragment, family in runs:
+        c.select_font_face(family, 0, b)
+        ex = c.text_extents(fragment)
+        segments.append((cursor, fragment, family, ex))
+        cursor += ex.x_advance
+    left = min(x0 + e.x_bearing for x0, _, _, e in segments)
+    right = max(x0 + e.x_bearing + e.width for x0, _, _, e in segments)
+    top = min(e.y_bearing for _, _, _, e in segments)
+    bottom = max(e.y_bearing + e.height for _, _, _, e in segments)
+    width = right - left
+    sc = min(1, maxw / max(1, width))
     c.scale(sc, sc)
-    c.move_to(-ex.x_bearing - ex.width * (align + 1) / 2, -ex.y_bearing - ex.height / 2)
     col(q or ink, a)
-    c.show_text(s)
+    for x0, fragment, family, _ in segments:
+        c.select_font_face(family, 0, b)
+        c.move_to(x0 - left - width * (align + 1) / 2, -(top + bottom) / 2)
+        c.show_text(fragment)
     c.restore()
 
 
@@ -1092,6 +1139,9 @@ def main():
         dest = OUT / "previews"
         dest.mkdir(exist_ok=True)
         for row in rows:
+            # Some short cues fall between the two still frames.
+            for _, _, caption in row["cues"]:
+                font_runs(caption, fonts["body"], 1)
             for pct in [25, 85]:
                 t = row["frames"] / FPS * pct / 100
                 frame(row, t).write_to_png(str(dest / f"beat-{row['id']:02}-{pct}.png"))

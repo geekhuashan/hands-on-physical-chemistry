@@ -19,9 +19,9 @@ sources:
     sha256: 843c97544e9a5b6b669f3724f23fe56e98f94e3077254b1e96f15c8095bafedf
     license: project terms pending
   - path: studio/art.py
-    version: 1
+    version: 2
     retrieval: original vector illustrations rendered with Pycairo
-    sha256: e47ba3a15c8ce9964a1d6867e6480907ab9c4ef03e0e28d6255091bbb4fa91c8
+    sha256: cd10f1af60b889875f7d125e1a86f845ddf37338be86687020f8a1688fc121b0
     license: project terms pending
   - path: ../style.json
     version: 1
@@ -44,7 +44,7 @@ reference_outputs:
   storage: private
   episode: ep001-fx6-s0.1
   sha256:
-    ep01.mp4: 686539684aa5466e64e1626f8a92c5d398fffac1283bd05dd0cfa2086f88a2ad
+    ep01.mp4: 6cab26196b217ea072c8e54226cbaf607857dfbe6daaeffb71a4c0c8fb4c8035
     cover.png: e37118b28c00e3c791dfc149ca4478d901ea92f0b152371a55dacfe96ad2861b
     ep01.srt: 4d3d511903c0f29a26ccb5646fe733e6d35b9d159f7068a8c521d70cad0a3e80
     ep01.vtt: daa075002f00879c0a70a48218547a96825dae02737eb8435efdd1bb5fa245d1

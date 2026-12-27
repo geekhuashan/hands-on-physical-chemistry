@@ -24,7 +24,7 @@ python3 studio/art.py check
 python3 studio/art.py 16
 ```
 
-封面位于 `renders/master/cover.png`。`check` 在每镜 25% 和 85% 位置各取一帧，生成 78 张预览图，放在 `renders/master/previews/`。第三条绘图命令生成带字幕的无声片段 `renders/master/16.mp4`。第一次运行可直接读取公开时间线。有本地新配音时，绘图脚本优先读取 `renders/master/timeline.json`。
+封面位于 `renders/master/cover.png`。`check` 在每镜 25% 和 85% 位置各取一帧，生成 78 张预览图，放在 `renders/master/previews/`。检查时也会扫描各条字幕的字体覆盖范围。第三条绘图命令生成带字幕的无声片段 `renders/master/16.mp4`。第一次运行可直接读取公开时间线。有本地新配音时，绘图脚本优先读取 `renders/master/timeline.json`。
 
 ## 离线重建有声版
 

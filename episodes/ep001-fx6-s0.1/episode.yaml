@@ -12,8 +12,10 @@ timeline:
   captions: 163
   chapters: 9
 assets:
-  status: private-media
-  policy: record-source-license-sha256-before-publication
+  status: public-web-cut
+  page: https://www.geekhuashan.com/blog/pcx-001
+  chapter_map: editorial/physical-chemistry/videos/pcx-001.json
+  private: [master, voice, individual-takes, studio-backup]
 studio:
   style: ../style.json
   guide: ../STYLE.md

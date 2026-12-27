@@ -7,7 +7,7 @@
 - 编号 `ep001-fx6-s0.1`，对应傅献彩、侯文华《物理化学（第六版）》上册绪论 0.1，印刷页 P001–P004。
 - 第一版成片长 7 分 45.600 秒，1920 × 1080，30 fps。共 39 镜、9 章、163 条字幕。旁白采用作者授权的 AI 复刻音色。
 - 仓库保存[逐镜旁白和画面提示](studio/script.tsv)、[动画](studio/art.py)、[封面](studio/cover.py)、[实际时间线](timeline/beats.json)和[音频处理](studio/voice.py)。[试读稿](review/production-draft.md)只供回顾创作过程。
-- 成片与个人录音在项目的私有存储中。公开仓库可直接预览画面、导出字幕，完整有声重建需要另备有权使用的 WAV。
+- [播放本集、阅读正文和操作模型](https://www.geekhuashan.com/blog/pcx-001) · [本集公开文件](https://github.com/geekhuashan/hands-on-physical-chemistry/releases/tag/ep001-v1.0.0) · [文章小节与章节起点](../../editorial/physical-chemistry/videos/pcx-001.json)。公开文件限于完整成片、封面和两种字幕。母版、独立旁白、逐镜音频和制作备份单独保管。
 
 ## 根据时间找镜头
 
@@ -18,8 +18,8 @@
 | 00:00.000 | [01–04](studio/script.tsv#L1-L4) | 蜡烛和针筒分别改变了什么？ |
 | 00:42.533 | [05–11](studio/script.tsv#L5-L11) | 称量时把哪些东西算进来？ |
 | 01:56.067 | [12–15](studio/script.tsv#L12-L15) | 反应有多快，能走多远？ |
-| 02:42.667 | [16](studio/script.tsv#L16) | 等温压缩时，碰撞和压强如何变化？ |
-| 03:23.333 | [17–19](studio/script.tsv#L17-L19) | 不同问题怎样汇成一门学科？ |
+| 02:42.667 | [16–17](studio/script.tsv#L16-L17) | 从碰撞看压强，再从量子力学看氢分子。 |
+| 03:23.333 | [18–19](studio/script.tsv#L18-L19) | 不同问题怎样汇成一门学科？ |
 | 03:44.733 | [20–28](studio/script.tsv#L20-L28) | 一颗催化剂可以从哪六个角度观察？ |
 | 05:07.233 | [29–33](studio/script.tsv#L29-L33) | 缩小颗粒怎样改变表面积？ |
 | 05:56.500 | [34–35](studio/script.tsv#L34-L35) | 质量账的两边能否配平？ |

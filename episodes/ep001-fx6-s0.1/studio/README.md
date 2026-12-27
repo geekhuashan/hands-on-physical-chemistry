@@ -74,3 +74,15 @@ python3 studio/gemini_tts.py --generate --only 08
 第一条 Python 脚本命令只检查本地配置。带 `--generate` 的命令才会向 Google 发送指定镜头的正文，并可能产生费用。模型为 `gemini-3.8-flash-tts`，接口为 v1beta 的 `interactions.create`。输出到 `renders/synthesized/`，跳过已存在的 WAV。试听合格后再选用这些音轨。批量合成需明确指定 `--generate --all`。改稿后先把旧的试听件另存，避免复用旧文案。
 
 配音指导写在系列风格中，合成请求只传旁白正文。更换音色或自行录音时，记得在 `art.py` 的片尾和来源清单中同步更新署名。
+
+## 博客播放版
+
+在有权使用本集母版及其整轨旁白的环境里，先核对本地成片与实际时间线，再导出到新的空路径。
+
+~~~sh
+python3 studio/web.py renders/web-v1
+~~~
+
+播放版保持原画幅、帧率、镜头、九个章节和全部字幕。视频采用 H.264 两遍编码，音频由原始 WAV 按母版响度目标编码为单声道 AAC。检查 25 MiB 上限、时间线、音画时长和完整解码。输出仅有 ep01.mp4、cover.png、ep01.srt、ep01.vtt，脚本不联网。发布前按本集授权范围核对这四个文件和校验值。
+
+[章节表](../../../editorial/physical-chemistry/videos/pcx-001.json)关联成片的镜头起点、章名和正文标题。调整镜头、字幕或文章结构后，运行上面的离线测试，复核分镜与场景版本，再更新来源清单和博客。发布时只同步已核对的文章目录和播放版文件，保留原始 WAV、逐镜音轨和工程的私有权限。

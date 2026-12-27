@@ -2,6 +2,8 @@
 
 把物理化学放回真实的物体、可观察的变化和可以复算的数字里，一边学习，一边做成文章、互动演示和视频。
 
+[第一集 · 蜡烛烧短了，针筒压顶了](https://www.geekhuashan.com/blog/pcx-001)　·　[镜头与文章对照](episodes/ep001-fx6-s0.1/README.md)　·　[成片、封面与字幕](https://github.com/geekhuashan/hands-on-physical-chemistry/releases/tag/ep001-v1.0.0)
+
 ## 为什么做这个项目
 
 很多公开共创项目来自计算机科学。代码有清楚的文件、接口、测试和提交记录，别人可以从一个小问题开始参与，逐步把项目做完整。传统学科的学习内容也可以拥有类似的协作方式。
@@ -69,7 +71,8 @@ editorial/physical-chemistry/
 ├── articles/       文章源稿
 ├── scenes/         互动演示源
 ├── storyboards/    视频分镜
-└── whiteboard/     白板动画数据
+├── whiteboard/     白板动画数据
+└── videos/         已发布单集的章节起点与文章小节
 
 episodes/
 ├── README.md       单集制作约定

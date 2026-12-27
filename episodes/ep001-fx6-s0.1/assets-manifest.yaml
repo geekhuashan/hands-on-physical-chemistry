@@ -3,15 +3,45 @@ purpose: source-and-reproduction
 sources:
   - path: ../../editorial/physical-chemistry/articles/pcx-001.mdx
     author: 花衫
-    version: pcx-001
+    version: pcx-001-2026-12-27
     retrieval: repository
-    sha256: 4303a34be121d4f1b265585163c06c90e1fcef8a35f76515dbff544f6aed9430
+    sha256: ee534ceccca7471699c62a2e1b71e797870bd5eedcc675f6b549cf1654465f74
     license: see LICENSES.md, public terms pending
   - path: ../../editorial/physical-chemistry/storyboards/pcx-001.md
     author: 花衫
-    version: pcx-001
+    version: pcx-001-2026-12-27
     retrieval: repository
-    sha256: 5c374aed9d4ad1c097ae09d5fa1a16d94a67ff4a2d896a8cc7a7a4d270297c50
+    sha256: d57b1d77cd91a663addf4e739b0148d5c3a1fa9268c921ebf6ba4a447ebfa087
+    license: see LICENSES.md, public terms pending
+  - path: ../../editorial/physical-chemistry/videos/pcx-001.json
+    version: 2026-12-27-v1
+    retrieval: repository
+    sha256: 944fa28e8c1b4182adde23863235d637a1db1ce18451219a99d79086fc87c8dd
+    license: see LICENSES.md, public terms pending
+  - path: ../../editorial/physical-chemistry/scenes/pcx-001.txt
+    version: 2026-12-27-v1
+    retrieval: repository
+    sha256: 50dab60425570f56c3769d5643546584002c686a0dbd5743eaaa7c3d1c303f0e
+    license: see LICENSES.md, public terms pending
+  - path: ../../editorial/physical-chemistry/scenes/pcx-001-1.txt
+    version: 2026-12-27-v1
+    retrieval: repository
+    sha256: 2cafadcdd7fb0102d3032a7c4a26517bedf350edbbc52f49027a284a3d6cc06b
+    license: see LICENSES.md, public terms pending
+  - path: ../../editorial/physical-chemistry/scenes/pcx-001-2.txt
+    version: 2026-12-27-v1
+    retrieval: repository
+    sha256: edf91c665914008404584955ad581149a0e3f60b272de4b28c95293639af1c1b
+    license: see LICENSES.md, public terms pending
+  - path: ../../editorial/physical-chemistry/scenes/pcx-001-3.txt
+    version: 2026-12-27-v1
+    retrieval: repository
+    sha256: 884ddfc90e21451b8af0534fda8b538d216e3c6a83b0d0252ab729ed7b219293
+    license: see LICENSES.md, public terms pending
+  - path: studio/web.py
+    version: 2026-12-27-v1
+    retrieval: repository
+    sha256: 0077387fe1eb54bca05b5e9a6b18c1a934b6ccaa09804a903b04392a5c0859e1
     license: see LICENSES.md, public terms pending
   - path: studio/script.tsv
     version: 1
@@ -48,3 +78,17 @@ reference_outputs:
     cover.png: e37118b28c00e3c791dfc149ca4478d901ea92f0b152371a55dacfe96ad2861b
     ep01.srt: 4d3d511903c0f29a26ccb5646fe733e6d35b9d159f7068a8c521d70cad0a3e80
     ep01.vtt: daa075002f00879c0a70a48218547a96825dae02737eb8435efdd1bb5fa245d1
+web_release:
+  version: ep001-v1.0.0
+  published_at: '2026-12-27T07:48:36Z'
+  page: https://www.geekhuashan.com/blog/pcx-001
+  release: https://github.com/geekhuashan/hands-on-physical-chemistry/releases/tag/ep001-v1.0.0
+  retrieval: https://raw.githubusercontent.com/geekhuashan/hands-on-physical-chemistry/e7d5f702006289e26659c097fcb33cb0a515c127/
+  source: reference_outputs
+  encoder: studio/web.py
+  license: authorized public playback of this episode only, see LICENSES.md
+  sha256:
+    ep01.mp4: 1c30920301e959cd4c3535c52b90b3e82643cca755801da7654c93e85d03a0c4
+    cover.png: e37118b28c00e3c791dfc149ca4478d901ea92f0b152371a55dacfe96ad2861b
+    ep01.vtt: daa075002f00879c0a70a48218547a96825dae02737eb8435efdd1bb5fa245d1
+    ep01.srt: 4d3d511903c0f29a26ccb5646fe733e6d35b9d159f7068a8c521d70cad0a3e80

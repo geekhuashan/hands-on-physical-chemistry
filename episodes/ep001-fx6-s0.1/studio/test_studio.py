@@ -1,8 +1,11 @@
 """Offline checks. These need neither recordings, Google credentials nor the SDK."""
 
 import base64
+import hashlib
 import importlib.util
 import io
+import json
+import re
 import os
 import unittest
 import wave
@@ -11,7 +14,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import gemini_tts
-from settings import CHAPTERS, COUNT, FPS, REFERENCE, STYLE, read_script
+from settings import CHAPTERS, COUNT, FPS, REFERENCE, ROOT, STYLE, read_script
 from timeline import captions, load, stamp, validate
 
 
@@ -30,6 +33,32 @@ class TimelineTests(unittest.TestCase):
                 for x in (c if isinstance(c, list) else [c])
             )
         )
+
+    def test_published_chapters_and_interactions(self):
+        directory = ROOT.parents[1] / "editorial" / "physical-chemistry"
+        if not directory.exists():
+            self.skipTest("The stand-alone studio archive has no editorial tree")
+        lesson = json.loads((directory / "videos/pcx-001.json").read_text(encoding="utf-8"))
+        article = (directory / "articles/pcx-001.mdx").read_text(encoding="utf-8")
+        board = (directory / "storyboards/pcx-001.md").read_text(encoding="utf-8")
+        self.assertEqual(lesson["episode"], ROOT.name)
+        self.assertEqual(lesson["slug"], "pcx-001")
+        self.assertEqual(lesson["durationMs"], round(1000 * validate(self.rows) / FPS))
+        headings = re.findall(r"^## (.+)$", article, flags=re.M)
+        self.assertEqual(headings, re.findall(r"^\*\*正文\*\*　(.+)$", board, flags=re.M))
+        self.assertEqual(len(headings), len(CHAPTERS))
+        self.assertEqual(len(lesson["chapters"]), len(CHAPTERS))
+        for j, ((beat, title), section) in enumerate(zip(CHAPTERS, lesson["chapters"])):
+            seconds = self.rows[beat - 1]["start"]
+            self.assertEqual(section, dict(beat=beat, title=title, heading=headings[j],
+                                           startMs=round(1000 * seconds)))
+            last = CHAPTERS[j + 1][0] - 1 if j + 1 < len(CHAPTERS) else COUNT
+            self.assertIn(f"## {stamp(seconds)[3:]}　{title}　beat-{beat:02}–{last:02}", board)
+        scenes = re.findall(r'<(?:Experiment|StepFigure) name="([^"]+)" revision="([a-f0-9]+)"', article)
+        self.assertEqual(len(scenes), 4)
+        for name, revision in scenes:
+            text = (directory / f"scenes/{name}.txt").read_text(encoding="utf-8")
+            self.assertEqual(hashlib.sha256(text.encode()).hexdigest()[:16], revision)
 
     def test_caption_formats(self):
         srt = captions(self.rows, "srt")

@@ -17,7 +17,7 @@
 
 ## 独立课程与视频制作
 
-本系列的文章、互动演示、分镜、旁白和工程共用内容 ID。先看 [单集约定](episodes/README.md)、[系列风格](episodes/STYLE.md) 和 [制作与复核](episodes/ep001-fx6-s0.1/studio/README.md)。可公开的脚本、时间线、模板与风格参数随本仓 `episodes/<单集 ID>/` 维护。先查[主线进度](episodes/STATUS.md)。每集对应一篇主稿，补充稿单列。按 beat ID 联动修订。
+本系列的文章、互动演示、分镜、旁白和工程共用内容 ID。先看 [视频方向准则](episodes/DIRECTION.md)，它定内容取舍和评审顺序。再看 [单集约定](episodes/README.md)、[系列风格](episodes/STYLE.md) 和 [制作与复核](episodes/ep001-fx6-s0.1/studio/README.md)。可公开的脚本、时间线、模板与风格参数随本仓 `episodes/<单集 ID>/` 维护。先查[主线进度](episodes/STATUS.md)。每集对应一篇主稿，补充稿单列。按 beat ID 联动修订。
 
 - 先执行 `node tools/validate-series.mjs`，再运行 `python3 -B episodes/ep001-fx6-s0.1/studio/test_studio.py`。其他集按对应 studio 入口验证。检查计算条件、公式单位、字幕时间轴及章节，交付前完整解码并核对音画同步。
 - 授权制作时从本仓的专属附件夹进入「视频成片与工程 / 单集 ID」。成片、封面、SRT 和 VTT 归同一集。独立 WAV 和含人声的工程包归该集「制作备份（含个人旁白）」。私有目录 ID、声纹、录音、凭证和受限素材留在原权限范围。核对回读结果后把可打开的链接写回私有交接。

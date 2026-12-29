@@ -1,6 +1,6 @@
 # 第十三集　两百个大气压压不出液态空气，空调凭什么？
 
-改版 v2，19 镜，无声片约 4 分 04 秒。2026-12-29 经 eric 看过并认可，是后续各集的[模板](../DIRECTION.md)。**待录制新版旁白、审听，成片未发布。** v1.0.0 仍保存在私有归档。
+改版 v2，19 镜，无声片约 4 分 04 秒。2026-12-29 经 eric 看过并认可，是后续各集的[模板](../DIRECTION.md)。**配音审听版 v2.0.0 为 3 分 48 秒，待 eric 审听，未公开。** v1.0.0 仍保存在私有归档。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -11,8 +11,14 @@
 | [beats-silent.json](timeline/beats-silent.json) | 无声片时间线，按字数估算 |
 | [release.py](studio/release.py) | 检查已审分句、生成实测时间线、渲染、合成与复核 |
 | [check_overlay.py](studio/check_overlay.py) | 按同一时刻对比无声标记与片尾授权区域以外的画面 |
+| [beats.json](timeline/beats.json)、[chapters.json](timeline/chapters.json) | 实录 19 镜、100 条字幕与 6 章的时间线 |
+| [edit_voice.py](studio/edit_voice.py) | 依据私有剪辑单重建选句和停顿，原录音不动 |
 | [backup.py](studio/backup.py) | 私有打包、逐句无损分轨、空目录重建 |
 | [practice.json](studio/practice.json) | 110 K 共存平台的体积分数练习，定位到第 6 镜 |
+
+## 2026-12-29 配音审听版
+
+已按授权录制并保留 8 个原始录次。与无声版逐句核对，旁白、分句顺序和动画内容未改。实录版共 6,847 帧，30 帧/秒，1920 × 1080，48 kHz。完整解码后响度为 −16.1 LUFS，真峰值为 −2.0 dBTP。19 段旁白全部对齐，SRT、VTT 和 6 个章节与时间线一致。按同一时刻对照 138 对未压缩帧，变化限于校读标记及片尾授权区。
 
 ## §1.9 课本子标题去哪儿了
 
@@ -42,10 +48,11 @@ python3 -B studio/cut.py shot 8 12        # 只渲染第 8、12 镜，无声
 
 ## 私有配音与复测
 
-先在本目录运行下列离线检查。前两个命令只用标准库，画面对比还需要本页所列的绘图库。准备步骤对照已审稿、100 句字幕和动画触发次序，保留已存在的剪辑参数。运行测试无需访问账号。
+先在本目录运行下列离线检查。画面对比还需要本页所列的绘图库。准备步骤对照已审稿、100 句字幕和动画触发次序，保留已存在的剪辑参数。运行测试无需访问账号。
 
 ~~~sh
 python3 -B studio/test_studio.py
+python3 -B studio/test_edit_voice.py
 python3 -B studio/release.py prepare
 python3 -B studio/check_overlay.py --silent
 ~~~
@@ -59,6 +66,8 @@ python3 -B tools/gas_listen.py 13 --model "$SENSE_MODEL" --second-model "$PARA_M
 python3 -B tools/gas_mix.py 13 --save
 ~~~
 
+如需从原录次重建本次剪辑，在本集私有恢复目录中运行 `python3 -B studio/edit_voice.py`，再从根目录重跑对齐、复听与混音。剪辑单、选段、缓存和保留的录次只归私有工程，不入库。
+
 回到本集目录。确认分句和停顿后将实测时间写入 timeline。已有时间线不一致时停止，复制工程另存版本再修订。技术核验通过仍需 eric 审听。
 
 ~~~sh
@@ -70,9 +79,9 @@ python3 -B studio/check_overlay.py
 python3 -B studio/backup.py
 ~~~
 
-改画面时可仅重画指定镜头，例如 `python3 -B studio/release.py render --shots 6`。再合成、复核整片与备份。改声音要先按新录次更新分句时间、字幕和章节，重画时间发生变化的镜头。归档包含原录次、19 镜独立 WAV、100 个可连续拼回原轨的逐句 WAV、镜头片段和离线重建脚本。归档中在 `episodes/ep013-fx6-s1.9` 运行 `python3 -B ../pipeline/voice.py`、`python3 -B studio/release.py mux` 和 `python3 -B studio/release.py audit` 即可恢复并检查。
+改画面时可仅重画指定镜头，例如 `python3 -B studio/release.py render --shots 6`。再合成、复核整片与备份。改声音要先按新录次更新分句时间、字幕和章节，重画时间发生变化的镜头。归档包含原录次、19 镜独立 WAV、100 个可连续拼回原轨的逐句 WAV、镜头片段和离线重建脚本。原版音轨在 Python 3.12.14、NumPy 2.5.5、FFmpeg 7.1.5 下生成。直接恢复时保留归档中的 `voice.wav` 和 `mix.json`，在 `episodes/ep013-fx6-s1.9` 运行 `python3 -B studio/release.py mux` 即可。要从分镜录音按字节复现原片，请用同一套音频依赖。不同版本的浮点舍入可能改变个别采样，进而改变 AAC 和整片校验值。归档中在 `episodes/ep013-fx6-s1.9` 运行 `python3 -B ../pipeline/voice.py`、`python3 -B studio/release.py mux` 和 `python3 -B studio/release.py audit` 即可恢复并检查。
 
-## 文章要同步的内容
+## 文章同步范围（私有审读稿）
 
 更新 pcx-033：开头改用气瓶和空调；互动图加温度滑块，让读者把平台调到消失；补法拉第、安德鲁斯和卡耶泰的历史与一张插画；临界点推导、等面积计算和液相占比算例留在文章；加一道由临界常数求 a、b 的考题。
 

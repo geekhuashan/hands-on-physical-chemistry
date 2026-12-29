@@ -15,6 +15,8 @@ try:
     import cut
     import model as m
     import proof
+    import release
+    import verify
 finally:
     os.chdir(previous)
 
@@ -122,6 +124,48 @@ class Timeline(unittest.TestCase):
                 self.assertLessEqual(len(text), 28)
                 for t in (a, b):
                     self.assertAlmostEqual(round(t * cut.FPS), t * cut.FPS)
+
+    def test_both_cuts(self):
+        _, script, silent, phrases, tails = release.read_source()
+        rows = release.load(release.TIMES / "beats.json")
+        self.assertEqual(release.check(rows), release.load(release.TIMES / "chapters.json"))
+        self.assertEqual(sum(row["frames"] for row in rows), 6894)
+        self.assertEqual(sum(row["frames"] for row in silent), 7462)
+        self.assertEqual(release.load(release.OVERRIDES)["phrases"], phrases)
+        self.assertEqual(release.load(release.OVERRIDES)["tail_seconds"], tails)
+        self.assertEqual(["".join(p) for p in phrases.values()], [r[1] for r in script])
+        self.assertEqual(len(set(map(str, phrases.values()))), 20)
+        self.assertLess(rows[1]["start"] + rows[1]["cues"][1][1], 15)
+        self.assertAlmostEqual(rows[1]["frames"] / cut.FPS - rows[1]["cues"][-1][1], 1.7)
+        self.assertEqual(release.choose(rows, [19, 10]), [rows[9], rows[18]])
+        for bad in ([], [2, 2], [0], [21]):
+            with self.assertRaises(ValueError):
+                release.choose(rows, bad)
+        broken = deepcopy(rows)
+        broken[1]["cues"][-1][1] += 0.2
+        with self.assertRaisesRegex(ValueError, "停顿"):
+            release.check(broken)
+        # Preserve displayed text while attempting to join the first two cues.
+        broken = deepcopy(rows)
+        first, second = broken[0]["cues"][:2]
+        broken[0]["cues"][:2] = [[first[0], second[1], first[2] + second[2]]]
+        with self.assertRaisesRegex(ValueError, "分句"):
+            release.check(broken)
+
+    def test_subframe_onsets_and_edition_labels(self):
+        rows = release.load(release.TIMES / "beats.json")
+        for row in rows + cut.estimated():
+            for a, b, _ in row["cues"]:
+                for t in (a, b):
+                    k = verify.first_visible(t)
+                    self.assertLess((k - 1) / cut.FPS, t)
+                    self.assertGreaterEqual(k / cut.FPS, t)
+        pages = [proof.page_html(0, [], {}, voiced=v) for v in (True, False)]
+        self.assertIn("配音审听版", pages[0])
+        self.assertNotIn("待录", pages[0])
+        self.assertNotIn("-rc.", pages[0])
+        self.assertIn("无声校读版", pages[1])
+        self.assertIn("v2.0.0-rc.1", pages[1])
 
     def test_retiming(self):
         rows = cut.estimated()

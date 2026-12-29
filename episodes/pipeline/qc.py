@@ -10,7 +10,6 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path.cwd() / "studio"))
-import art
 from finish import check_master
 from settings import AUDIO, FPS, OUT, RATE, SAMPLES_PER_FRAME, STEM, VIDEO
 from timeline import load
@@ -59,7 +58,9 @@ def selection(indices):
     return f"({selection(indices[:middle])}+{selection(indices[middle:])})"
 
 
-def check_frames(movie, rows):
+def check_frames(movie, rows, draw_frame=None):
+    if draw_frame is None:
+        from art import frame as draw_frame
     samples = {}
     for row in rows:
         base = round(row["start"]*FPS)
@@ -80,7 +81,7 @@ def check_frames(movie, rows):
                 raise ValueError(f"解码提前结束，缺少帧 {n}")
             image = np.frombuffer(raw, np.uint8).reshape((h,w,3))
             row, seconds = samples[n]
-            surface = art.frame(row, seconds)
+            surface = draw_frame(row, seconds)
             reference = Image.frombytes("RGB", shape, bytes(surface.get_data()), "raw", "BGRX")
             smaller = reference.resize((w,h), Image.Resampling.BOX)
             diff = np.abs(image.astype(np.float32) - np.asarray(smaller))
@@ -94,14 +95,14 @@ def check_frames(movie, rows):
     print(f"检查了每镜首尾和每条字幕中点，共 {len(samples)} 帧")
 
 
-def main():
+def main(draw_frame=None):
     rows = load(OUT / "timeline.json")
     movie = OUT / f"{STEM}.mp4"
     check_master(movie, rows)
     if rows != json.loads((Path.cwd() / "timeline/beats.json").read_text(encoding="utf-8")):
         raise ValueError("实际时间线与核准版本不同")
     check_audio(movie, rows)
-    check_frames(movie, rows)
+    check_frames(movie, rows, draw_frame)
 
 
 if __name__ == "__main__":

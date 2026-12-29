@@ -412,7 +412,10 @@ def frame(n,t):
     title,paper,_,_=SHOTS16[n-1]
     def draw():
         FN[n-1]()
-        if not os.environ.get('EP13_FINAL'): txt(1150,65,'无声校读版',22,g.sub,1,1)
+        if os.environ.get('EP13_FINAL') != '1':
+            txt(1150,65,'无声校读版',22,g.sub,1,1)
+        elif n == 19:
+            txt(800,706,'旁白采用花衫本人授权的 AI 复刻音色',26,g.sub,b=1,a=cue(3),maxw=1100)
     return g.compose(R[n-1],t,title,draw,paper=bool(paper),burn=True)
 if __name__=='__main__':
     import os; os.makedirs(OUTD,exist_ok=True)

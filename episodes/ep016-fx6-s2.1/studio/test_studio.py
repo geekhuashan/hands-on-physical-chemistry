@@ -5,6 +5,7 @@ import json
 import math
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 HERE = Path(__file__).resolve().parent
@@ -13,6 +14,7 @@ try:
     os.chdir(HERE.parent)
     import cut
     import model as m
+    import proof
 finally:
     os.chdir(previous)
 
@@ -62,6 +64,44 @@ class Water(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 f(*args)
+
+
+class Proof(unittest.TestCase):
+    def test_shot_list(self):
+        rows = cut.estimated()
+        self.assertEqual(len(rows), len(proof.SAMPLE))
+        self.assertEqual(len(rows), len(proof.TIPS) * 4)
+        self.assertEqual(proof.clock(59.9999), "01:00.000")
+        self.assertEqual(proof.clock(rows[8]["start"]), "01:27.000")
+        self.assertEqual(proof.clock(rows[17]["start"]), "03:28.000")
+        for row in rows:
+            delta = (proof.sample_time(row) - row["start"]) * cut.FPS
+            self.assertTrue(0 <= delta < row["frames"])
+            self.assertAlmostEqual(delta, round(delta))
+        panels = [f"<span>镜{n:02}</span>" for n in range(1, 21)]
+        pages = "".join(proof.page_html(j, panels, {}) for j in range(5))
+        self.assertNotIn("href", pages)
+        for panel in panels:
+            self.assertEqual(pages.count(panel), 1)
+
+    def test_private_links_are_optional_and_distinct(self):
+        self.assertEqual(proof.get_links(None), {})
+        good = {k: "https://example.org/" + k for k in ("film", "pdf", "html")}
+        with TemporaryDirectory() as tmp:
+            f = Path(tmp) / "links.json"
+            f.write_text(json.dumps(good), encoding="utf8")
+            self.assertEqual(proof.get_links(f), good)
+            for bad in (
+                {},
+                good | {"extra": "unused"},
+                good | {"pdf": good["film"]},
+                good | {"pdf": "file:///example.pdf"},
+                good | {"html": good["html"] + "?signature=example"},
+                good | {"html": 'https://example.org/"'},
+            ):
+                f.write_text(json.dumps(bad), encoding="utf8")
+                with self.assertRaises(ValueError):
+                    proof.get_links(f)
 
 
 class Timeline(unittest.TestCase):

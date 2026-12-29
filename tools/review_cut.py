@@ -1,6 +1,6 @@
 """Read one delivered film end to end. Numerical flags are prompts for viewing, not verdicts.
 
-Usage: python3 -B tools/review_cut.py <episode directory> <movie> [--srt PATH --vtt PATH]
+Usage: python3 -B tools/review_cut.py <episode directory> <movie> [--srt PATH --vtt PATH] [--close-card]
 Dependencies: FFmpeg, ffprobe and NumPy. The JSON report contains no media or file paths.
 """
 import argparse
@@ -120,7 +120,36 @@ def sound_pass(movie, frames):
                 quiet=ranges(quiet, 100, 1.4))
 
 
-def inspect(episode, movie, srt=None, vtt=None):
+def gold_dot_spans(data, first, frames):
+    """Find the stationary round cap before gasboard.close_card draws its underline.
+
+    At 1920 x 1080 the gold underline starts at (127.2, 630). Confirm gold
+    there but not immediately to its right. Allow five frames for a moving
+    stroke, and treat any persistent dot as a prompt for visual inspection.
+    """
+    if first < 0 or first >= frames or len(data) != (frames-first)*76*24*3:
+        raise ValueError("片尾裁切的帧数与时间线不一致")
+    pixels = np.frombuffer(data, np.uint8).reshape(-1, 24, 76, 3)
+    r, g, b = pixels.astype(np.int16).transpose(3, 0, 1, 2)
+    gold = (r > 175) & (g > 130) & (r-b > 55) & (g-b > 18)
+    cap = gold[:, 8:16, 11:20].sum((1, 2)) > 14
+    bar = gold[:, 8:16, 23:34].sum((1, 2)) >= 6
+    # Return absolute half-open intervals in seconds, including a cap that
+    # survives to the last frame. Add the offset before rounding.
+    return [[round((first+a)/FPS, 3), round((first+b)/FPS, 3)]
+            for a, b in ranges(cap & ~bar, 1, 6)]
+
+
+def close_card_pass(movie, first, frames, size):
+    if tuple(size) != (1920, 1080):
+        raise ValueError("仅支持 1920 × 1080 的片尾下划线检查")
+    cmd = BASE + ["-loglevel", "error", "-ss", f"{first/FPS:.8f}", "-i", movie,
+                  "-map", "0:v:0", "-an", "-vf", "crop=76:24:112:618,format=rgb24",
+                  "-fps_mode", "passthrough", "-f", "rawvideo", "-"]
+    return gold_dot_spans(subprocess.check_output(cmd), first, frames)
+
+
+def inspect(episode, movie, srt=None, vtt=None, close_card=False):
     plan = load(episode/"studio/production.json")
     rows = load(episode/"timeline/beats.json")
     if episode.name != plan["episode"]:
@@ -148,11 +177,15 @@ def inspect(episode, movie, srt=None, vtt=None):
         subs[ext] = None if path is None else (
             path.read_text(encoding="utf-8-sig").strip() == caption_text(rows, ext=="vtt").strip()
         )
-    return dict(episode=plan["episode"], version=plan.get("version"), shots=len(rows), cues=count,
+    result = dict(episode=plan["episode"], version=plan.get("version"), shots=len(rows), cues=count,
                 sha256=sha256(movie.read_bytes()).hexdigest(), duration=round(frames/FPS, 3),
                 resolution=[video["width"], video["height"]], sampleRate=int(audio["sample_rate"]),
                 fps=FPS, chapters=len(chapters), chaptersMatch=match, captions=subs,
                 video=image_pass(movie, frames), audio=sound_pass(movie, frames))
+    if close_card:
+        result["video"]["closeCardDot"] = close_card_pass(
+            movie, frames-rows[-1]["frames"], frames, result["resolution"])
+    return result
 
 
 if __name__ == "__main__":
@@ -161,5 +194,7 @@ if __name__ == "__main__":
     parser.add_argument("movie", type=Path)
     parser.add_argument("--srt", type=Path)
     parser.add_argument("--vtt", type=Path)
+    parser.add_argument("--close-card", action="store_true",
+                        help="检查末镜左侧下划线起点是否滞留黄点（1080p）")
     args = parser.parse_args()
     print(json.dumps(inspect(**vars(args)), ensure_ascii=False, indent=2))

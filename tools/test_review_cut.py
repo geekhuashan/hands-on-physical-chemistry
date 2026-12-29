@@ -37,6 +37,24 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(result["black"], [[0, .033]])
         self.assertEqual(result["still"], [[.067, 4.7]])
 
+    def test_gold_cap_distinguishes_real_stroke_and_transient(self):
+        crop = np.zeros((36, 24, 76, 3), dtype=np.uint8)
+        crop[:5, 9:15, 12:18] = [255, 196, 94]    # Short transition
+        crop[6:12, 9:15, 12:18] = [255, 196, 94]  # Six frames
+        crop[12:20, 9:15, 12:] = [255, 196, 94]   # Actual underline
+        crop[20:25, 9:15, 12:18] = [206, 210, 250]
+        crop[25:, 9:15, 12:18] = [255, 196, 94]
+        self.assertEqual(cut.gold_dot_spans(crop.tobytes(), 90, 126),
+                         [[3.2, 3.4], [3.833, 4.2]])
+        crop[:] = [9, 35, 58]
+        self.assertEqual(cut.gold_dot_spans(crop.tobytes(), 90, 126), [])
+
+    def test_gold_cap_rejects_bad_geometry_or_incomplete_data(self):
+        with self.assertRaises(ValueError):
+            cut.close_card_pass(None, 0, 1, [1280, 720])
+        with self.assertRaises(ValueError):
+            cut.gold_dot_spans(bytes(76*24*3-1), 90, 91)
+
     def test_slow_changes_do_not_count_as_a_hold(self):
         pixels = cut.WIDTH*cut.HEIGHT
         data = b"".join(bytes([50+j])*pixels for j in range(150))

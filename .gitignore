@@ -4,3 +4,11 @@ node_modules/
 renders/
 tmp/
 *.log
+__pycache__/
+*.py[cod]
+.env
+.env.*
+episodes/**/*.wav
+episodes/**/*.mp4
+episodes/**/*.zip
+episodes/**/*-review.html

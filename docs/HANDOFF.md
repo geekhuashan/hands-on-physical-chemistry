@@ -6,6 +6,14 @@
 
 交付时更新原任务卡，记录基线提交、输入版本、测试结果、未验项和下一步。私人附件链接与原件 ID 仅写入已授权的私有交接。
 
+## 2026-12-29　绪论、气体和热力学第一定律
+
+先查[主线表](../episodes/STATUS.md)。文章号、节号和集号互相独立。运行 `python3 -B tools/series_status.py pcx-002` 可查到第一集的补充阅读，`python3 -B tools/series_status.py EP002` 可查到第二集的溶糖实验。
+
+基线 `9d28b80`。第一集已公开，第 2–15 集已有私有审读成片。第一章 11 集按单集和整章保存版本。第二章 18 集已有文章、互动、分镜、练习和封面，配音成片另行验收。请按集号到项目专属附件夹的「视频成片与工程」查找对应目录。恢复历史版本时优先使用该章归档中的 Git 备份和校验清单。
+
+[制作说明](../episodes/PRODUCTION.md)列出了校验和局部修订步骤。公开仓库提供脚本、风格和状态。审读版的正文需在确认公开后与对应播放版同步更新，保留原文章网址。下一步按集核对声音、字幕和章节定位，验收后更新同一份主线表。
+
 ## 2026-12-27　第一集视频与正文同步
 
 基线 `cf4c71e`。[文章与播放器](https://www.geekhuashan.com/blog/pcx-001) · [播放版 ep001-v1.0.0](https://github.com/geekhuashan/hands-on-physical-chemistry/releases/tag/ep001-v1.0.0) · [章节定位](../editorial/physical-chemistry/videos/pcx-001.json) · [来源与摘要](../episodes/ep001-fx6-s0.1/assets-manifest.yaml)。

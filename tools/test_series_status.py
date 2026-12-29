@@ -3,6 +3,8 @@ import json
 import re
 import sys
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import series_status as series
 
@@ -48,6 +50,48 @@ class LedgerTest(unittest.TestCase):
                 row["version"] = version
             with self.subTest(stage=stage, version=version), self.assertRaises(ValueError):
                 series.validate(self.data)
+
+    def test_reviewed_cuts_and_ledger(self):
+        for row in self.data["episodes"]:
+            if row["stage"] != "production":
+                with self.subTest(episode=row["episode"]):
+                    series.check_studio(row, self.data["fps"])
+
+    def test_missing_studio_and_mismatched_counts(self):
+        row = self.data["episodes"][4]
+        fps = self.data["fps"]
+        with TemporaryDirectory() as blank:
+            with self.assertRaisesRegex(ValueError, "art.py"):
+                series.check_studio(row, fps, Path(blank))
+        for field in ("frames", "shots", "captions", "chapters"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "与主线不符"):
+                series.check_studio(row | {field: row[field] + 1}, fps)
+        with self.assertRaisesRegex(ValueError, "版本"):
+            series.check_studio(row | {"version": "v999.0.0"}, fps)
+
+    def test_silent_and_voiced_timing_are_distinct(self):
+        row = self.data["episodes"][15]
+        fps = self.data["fps"]
+        ep = series.ROOT / "episodes/ep016-fx6-s2.1"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            copy = root / "episodes" / ep.name
+            for key in ("studio/production.json", "studio/script.tsv", "studio/art.py", "studio/test_studio.py",
+                        "timeline/beats-silent.json", "timeline/chapters-silent.json"):
+                (copy / key).parent.mkdir(parents=True, exist_ok=True)
+                (copy / key).write_bytes((ep / key).read_bytes())
+            plan = copy / "studio/production.json"
+            data = json.loads(plan.read_text(encoding="utf8"))
+            data["version"] = "v2.0.0-rc.1"
+            plan.write_text(json.dumps(data), encoding="utf8")
+            silent = row | dict(stage="silent", version=data["version"], frames=7462)
+            series.check_studio(silent, fps, root)
+            with self.assertRaises(FileNotFoundError):
+                series.check_studio(silent | {"stage": "review"}, fps, root)
+            script = copy / "studio/script.tsv"
+            script.write_text("1\t漏了画面\n", encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "画面"):
+                series.check_studio(silent, fps, root)
 
     def test_published_cut(self):
         ep = series.ROOT / "episodes/ep001-fx6-s0.1"

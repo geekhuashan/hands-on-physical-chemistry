@@ -8,6 +8,9 @@ import sys
 
 from course_chapters import UNITS, chapter
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "episodes"))
+from pipeline.contract import chapter_map
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "episodes/series.json"
 TABLE = DATA.with_name("STATUS.md")
@@ -121,15 +124,63 @@ def query(data, q):
     raise ValueError("未列入当前主线或补充稿")
 
 
+def check_studio(row, fps, root=ROOT):
+    """Validate the public sources for a cut without opening a private rendering directory."""
+    def read(path):
+        return json.loads(path.read_text(encoding="utf8"))
+
+    code, slug = row["episode"], row["article"]
+    ep = root / "episodes" / f"{code.lower()}-fx6-s{row['section']}"
+    studio = ep / "studio"
+    for script_name in ("art.py", "test_studio.py"):
+        if not (studio / script_name).is_file():
+            raise ValueError(f"缺少 studio/{script_name}")
+    plan = read(studio / "production.json")
+    for key, value in (("episode", ep.name), ("slug", slug), ("title", row["title"]),
+                       ("section", row["section"])):
+        if plan[key] != value:
+            raise ValueError(f"镜头表和主线的 {key} 不符")
+    if "version" in plan and plan["version"] != row.get("version"):
+        raise ValueError("镜头表和主线的版本不符")
+    script = [s.split("\t") for s in (studio / "script.tsv").read_text(encoding="utf8").splitlines()]
+    if any(len(line) != 3 or not all(cell.strip() for cell in line) for line in script):
+        raise ValueError("逐镜稿缺时长、口播或画面")
+    suffix = "-silent" if row["stage"] == "silent" else ""
+    beats = read(ep / "timeline" / f"beats{suffix}.json")
+    if row["stage"] == "released":
+        editorial = root / "editorial/physical-chemistry"
+        stored = read(editorial / "videos" / (slug + ".json"))
+        article = (editorial / "articles" / (slug + ".mdx")).read_text(encoding="utf8")
+        headings = re.findall(r"^## (.+)$", article, re.M)
+    else:
+        stored = read(ep / "timeline" / f"chapters{suffix}.json")
+        # The public article may belong to an earlier edition. Only compare the reviewed cut.
+        headings = plan.get("headings") or [c["heading"] for c in stored["chapters"]]
+    if chapter_map(plan, headings, beats, script, fps) != stored:
+        raise ValueError("章节起点或标题与时间线不符")
+    sizes = dict(frames=sum(b["frames"] for b in beats), shots=len(beats),
+                 captions=sum(len(b["cues"]) for b in beats), chapters=len(headings))
+    if any(row[k] != v for k, v in sizes.items()):
+        raise ValueError("帧数、镜数、字幕数或章数与主线不符")
+
+
 def check():
     try:
         data = json.loads(DATA.read_text(encoding="utf8"))
         validate(data)
         if TABLE.read_text(encoding="utf8") != markdown(data):
             return ["主线表与数据不符，请运行 python3 -B tools/series_status.py --write"]
+        problems = []
+        for row in data["episodes"]:
+            if row["stage"] == "production":
+                continue
+            try:
+                check_studio(row, data["fps"])
+            except (ValueError, KeyError, IndexError, TypeError, AttributeError, OSError) as exc:
+                problems.append(f"{row['episode']} 工程检查失败 {exc}")
+        return problems
     except (ValueError, KeyError, IndexError, TypeError, AttributeError, OSError) as exc:
         return [f"主线表检查失败 {exc}"]
-    return []
 
 
 def main():

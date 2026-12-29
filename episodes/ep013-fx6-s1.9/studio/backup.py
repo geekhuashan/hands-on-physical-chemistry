@@ -60,7 +60,7 @@ def inputs(rows):
     for name in ("contract", "finish", "gasboard", "graphics", "qc", "settings", "timeline", "voice"):
         yield EP.parent / "pipeline" / (name+".py")
     for name in ("art.py", "model.py", "script.tsv", "cut.py", "production.json", "overrides.json",
-                 "release.py", "test_studio.py", "check_overlay.py", "backup.py", "practice.json"):
+                 "release.py", "test_studio.py", "check_overlay.py", "edit_voice.py", "test_edit_voice.py", "backup.py", "practice.json"):
         yield EP / "studio" / name
     for name in ("beats-silent.json", "beats.json", "chapters.json"):
         yield EP / "timeline" / name
@@ -72,7 +72,7 @@ def inputs(rows):
         key = f"{row['id']:02}"
         yield RENDERS / "voice" / (key+".wav")
         yield MASTER / (key+".mp4")
-    for name in ("selected.json", "manual.json", "levels.json", "cue-checks/inspection.json"):
+    for name in ("selected.json", "selection.json", "splices.json", "manual.json", "levels.json", "cue-checks/inspection.json"):
         path = RENDERS / "editing" / name
         if path.is_file():
             yield path
@@ -138,11 +138,14 @@ def restore_test(path, hashes, rows):
                             "逐句音轨规格不符")
                     require(part.readframes(count) == voice.readframes(count), "逐句 PCM 不一致")
             require(voice.tell() == voice.getnframes(), "逐句音轨遗漏尾部")
-        for args in [["studio/test_studio.py"], ["../pipeline/voice.py"], ["studio/release.py", "mux"]]:
+        tests = [["studio/test_studio.py"], ["studio/test_edit_voice.py"]]
+        if (home/"renders/editing/splices.json").is_file():
+            tests.append(["studio/edit_voice.py"])
+        for args in tests + [["../pipeline/voice.py"], ["studio/release.py", "mux"]]:
             subprocess.run([sys.executable, "-B", *args], cwd=home, check=True)
-        for name in ("ep13.mp4", "ep13.srt", "ep13.vtt", "voice.wav", "timeline.json", "mix.json", "lines.tsv"):
+        for name in ("voice.wav", "mix.json", "timeline.json", "lines.tsv", "ep13.srt", "ep13.vtt", "ep13.mp4"):
             require(digest((MASTER/name).read_bytes()) == digest((dst/name).read_bytes()),
-                    "重建后不一致 "+name)
+                    "重建后不一致 "+name+"，请核对录次与 README 中的音频依赖版本")
 
 
 def main():

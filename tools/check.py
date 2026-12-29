@@ -3,6 +3,8 @@ from pathlib import Path
 import re
 import sys
 
+from series_status import check as check_series
+
 
 ROOT = Path(__file__).resolve().parents[1]
 HANDOFF = 'docs/HANDOFF.md'
@@ -37,7 +39,7 @@ def check(root):
 
 
 if __name__ == "__main__":
-    problems = check(ROOT)
+    problems = check(ROOT) + check_series()
     if problems:
         print("\n".join(problems), file=sys.stderr)
         sys.exit(1)

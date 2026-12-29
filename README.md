@@ -4,6 +4,12 @@
 
 [第一集 · 蜡烛烧短了，针筒压顶了](https://www.geekhuashan.com/blog/pcx-001)　·　[镜头与文章对照](episodes/ep001-fx6-s0.1/README.md)　·　[成片、封面与字幕](https://github.com/geekhuashan/hands-on-physical-chemistry/releases/tag/ep001-v1.0.0)
 
+## 现在做到哪一集了
+
+[逐集进度与文章号](episodes/STATUS.md)　·　[制作和局部修订](episodes/PRODUCTION.md)　·　[风格与旁白](episodes/STYLE.md)　·　[制作脚本](episodes/pipeline)
+
+绪论共 4 集。第一章《气体》是第 5–15 集，第二章《热力学第一定律》是第 16–33 集。第二集讲咖啡里溶糖，文章号是 `pcx-003`。`pcx-002` 讲少掉的蜡，保留为第一集补充阅读。各集的制作、审读和公开状态分别记录在进度表里。
+
 ## 为什么做这个项目
 
 很多公开共创项目来自计算机科学。代码有清楚的文件、接口、测试和提交记录，别人可以从一个小问题开始参与，逐步把项目做完整。传统学科的学习内容也可以拥有类似的协作方式。

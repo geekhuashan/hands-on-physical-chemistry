@@ -54,3 +54,13 @@ python3 -B studio/verify.py
 输出在 `renders/silent/`，保留 01–20 分镜以便局部替换。例如只改冷盆外观，用 `python3 -B studio/cut.py shot 14 15`，再运行 `join` 和 `verify.py`。改旁白或停顿先另存版本，运行 `cut.py plan` 更新[分句表](timeline/beats-silent.json)及章节，再逐项核对受影响的画面、字幕、章节与正文。改共用绘图函数时重画所有引用镜头。
 
 已全片解码，核对 6 章、124 条 SRT/VTT、6,950 个有字幕的画面帧及其起止。私有配套稿的 6 个小标题与章节逐一对应，另验 5 张互动图的 6,006 组读数、128 组练习参数、离线播放器和可填写练习。浏览器按手机宽度检查，未做手机实机验收。等作者看过这版后再配音，按实录调整时间，保留分句文字和顺序。公开发布另行确认。
+
+### 逐镜校读表
+
+[校读表脚本](studio/proof.py)从实际无声片取帧，按 4 镜一页排印 20 镜。每行给出镜号、起点、时长和待录原话，方便用镜号提修改意见。使用 Python 的 Playwright、PyMuPDF 与 Chromium，在生成无声片后运行。此步骤不需要音色、配音或联网。
+
+```sh
+python3 -B studio/proof.py --chromium /usr/bin/chromium
+```
+
+输出为 `renders/silent/ep16-script.pdf`。默认没有外链。内部校读可加 `--links renders/links.json`。仅在本地填写 `film`、`pdf`、`html` 三个不同的 HTTPS 原件地址，依次对应校读片、图文稿和离线批注页。链接文件和 PDF 保留在私有目录。脚本离线排版，回读每页的截图数、原话、时间码及链接。任何检查失败均保留上一份 PDF。

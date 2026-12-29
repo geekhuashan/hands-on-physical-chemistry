@@ -11,7 +11,7 @@ from course_chapters import UNITS, chapter
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "episodes/series.json"
 TABLE = DATA.with_name("STATUS.md")
-STAGES = {"released": "已公开", "review": "私有审读", "production": "制作中"}
+STAGES = {"released": "已公开", "review": "私有审读", "silent": "无声校读", "production": "制作中"}
 INTRO = ("pcx-001", "pcx-003", "pcx-004", "pcx-005")
 BASE = {"episode", "section", "article", "title", "stage"}
 COUNTS = {"frames", "shots", "captions", "chapters"}
@@ -43,8 +43,11 @@ def validate(data):
                 raise ValueError(f"{code} 缺成片数据")
             if not row["chapters"] <= row["shots"] <= row["captions"] <= row["frames"]:
                 raise ValueError(f"{code} 检查章节、镜数、字幕数与帧数")
-            if "version" in row or row["stage"] == "released":
-                if not re.fullmatch(r"v\d+\.\d+\.\d+", row.get("version", "")):
+            if "version" in row or row["stage"] in ("released", "silent"):
+                version = r"v\d+\.\d+\.\d+"
+                if row["stage"] == "silent":
+                    version += r"-rc\.[1-9]\d*"
+                if not re.fullmatch(version, row.get("version", "")):
                     raise ValueError(f"{code} 缺少版本号")
                 expected |= {"version"}
         if set(row) != expected:
@@ -75,6 +78,7 @@ def markdown(data):
            "用 EP 编号找视频，用 pcx 编号找文章。正文在博客上已有旧稿时，仍按这里的同步制作状态判断进度。", "",
            "- **已公开**　新版文章和视频均已上线，可点文章号和播放版。",
            "- **私有审读**　同步正文、成片、封面和字幕已归档。原件按集号保存在项目附件夹，公开文章可能仍是旧稿。",
+           "- **无声校读**　有字幕和章节的无声片，待作者校读。通过后才配音，表中时长为校读片时长。",
            "- **制作中**　已有选题与制作材料，尚未完成配音成片验收。", "",
            "成片数据依次列出分秒、镜头数和字幕条数。时长按实际帧数换算，精确到 0.1 秒。", ""]
     for unit, name in [(0, "绪论")] + [(u.number, u.heading) for u in UNITS.values()]:

@@ -31,6 +31,24 @@ class LedgerTest(unittest.TestCase):
                 series.validate(self.data | {"episodes": [self.data["episodes"][0], row | change,
                                                          *self.data["episodes"][2:]]})
 
+    def test_silent_proof_is_not_a_release(self):
+        row = self.data["episodes"][1]
+        row.update(stage="silent", version="v2.0.0-rc.1")
+        series.validate(self.data)
+        self.assertIn("无声校读", series.query(self.data, "EP002"))
+        line = next(s for s in series.markdown(self.data).splitlines() if s.startswith("| EP002 "))
+        self.assertIn("无声校读 v2.0.0-rc.1", line)
+        self.assertNotIn("https://", line)
+        for stage, version in (("released", "v2.0.0-rc.1"), ("review", "v2.0.0-rc.1"),
+                               ("silent", "v2.0.0"), ("silent", "v2.0.0-rc.0"), ("silent", None)):
+            row["stage"] = stage
+            if version is None:
+                row.pop("version")
+            else:
+                row["version"] = version
+            with self.subTest(stage=stage, version=version), self.assertRaises(ValueError):
+                series.validate(self.data)
+
     def test_published_cut(self):
         ep = series.ROOT / "episodes/ep001-fx6-s0.1"
         editorial = series.ROOT / "editorial/physical-chemistry"

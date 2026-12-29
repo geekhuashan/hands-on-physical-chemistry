@@ -13,7 +13,7 @@
 7. 回读目标文件，逐项核对数量、大小、SHA-256 和实际可用性。在线文档按原 ID 回读关键内容。临时链接仅供预览，缺权限时保留成果并标明待写回的目标、文件和原因。
 8. 更新原交接或任务卡，注明输入版本、提交、成果链接、验收和下一步。付款、权限变更、删除、发布与外发按已有授权处理。
 
-开工先看 [docs/HANDOFF.md](docs/HANDOFF.md)。使用 Python 3.10+ 运行 `python3 -B tools/check.py` 核对接手入口。再执行上述项目自测，提交后按本次提交 ID 核对 CI。
+开工先看 [docs/HANDOFF.md](docs/HANDOFF.md)。做视频、文章或分镜时，再读[单集制作技能](.agents/skills/physical-chemistry-dual-space-video/SKILL.md)。使用 Python 3.10+ 运行 `python3 -B tools/check.py` 核对接手入口。再执行上述项目自测，提交后按本次提交 ID 核对 CI。
 
 ## 独立课程与视频制作
 

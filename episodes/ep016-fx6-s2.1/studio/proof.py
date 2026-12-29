@@ -1,4 +1,4 @@
-"""Make the 5-page shot list from the checked silent film. No hosted services needed."""
+"""Make the 5-page shot list from the checked silent or voiced film. No hosted services needed."""
 
 import argparse
 import base64
@@ -166,18 +166,25 @@ def panel(row, text, image):
        <p class='copy'>{escape(text)}</p></div></div>"""
 
 
-def page_html(j, panels, links):
-    nav = "".join(f'<a href="{escape(links[k])}">{title}</a>' for k, title in NAV.items() if k in links)
+def page_html(j, panels, links, *, voiced=False):
+    label = "逐镜审听" if voiced else "逐镜校读"
+    version = cut.PLAN["version"] if voiced else "v2.0.0-rc.1"
+    stage = "配音审听版" if voiced else "无声校读版"
+    script = "实录旁白" if voiced else "待录的原稿"
+    buttons = {**NAV, "film": "配音片"} if voiced else NAV
+    nav = "".join(
+        f'<a href="{escape(links[k])}">{title}</a>' for k, title in buttons.items() if k in links
+    )
     track = "".join('<i class="on"></i>' if i // 4 == j else "<i></i>" for i in range(len(panels)))
     frames = "".join(panels[4 * j : 4 * j + 4])
     return f"""<section class="sheet">
     <div class="head"><b>动手学物理化学　/　花衫</b>
     <span>第二章　热力学第一定律　 ·　§2.1　/　EP. 016　/　文章 037</span></div>
-    <div class="mast"><b>逐镜校读　/　{j * 4 + 1:02}–{j * 4 + 4:02}</b><nav>{nav}</nav></div>
+    <div class="mast"><b>{label}　/　{j * 4 + 1:02}–{j * 4 + 4:02}</b><nav>{nav}</nav></div>
     <h1>{HEADINGS[j]}</h1><p class="gaze">{TIPS[j]}</p><div class="track">{track}</div>
     {frames}
-    <p class='tipline'><b>修改时</b>　写下镜号、原话和希望调整的地方。左侧为片中截图，右侧为待录的原稿。</p>
-    <div class="tail"><span>无声校读版　·　私有　·　{escape(cut.PLAN["version"])}　/　镜头起点以分、秒标记</span><b>{j + 1:02}　/　05</b></div>
+    <p class='tipline'><b>修改时</b>　写下镜号、原话和希望调整的地方。左侧为片中截图，右侧为{script}。</p>
+    <div class="tail"><span>{stage}　·　私有　·　{escape(version)}　/　镜头起点以分、秒标记</span><b>{j + 1:02}　/　05</b></div>
     </section>"""
 
 
@@ -216,7 +223,7 @@ def compact(s):
     return re.sub(r"\s", "", s)
 
 
-def save_checked(raw, rows, lines, links, target):
+def save_checked(raw, rows, lines, links, target, *, voiced=False):
     import pymupdf as pdf
 
     # Leave a previously reviewed PDF intact on any failure.
@@ -225,7 +232,8 @@ def save_checked(raw, rows, lines, links, target):
         with pdf.open(stream=raw, filetype="pdf") as doc:
             if len(doc) != len(HEADINGS):
                 raise ValueError("分页不符")
-            doc.set_metadata({"title": "第 16 集 · 逐镜校读 · 热力学概论", "author": "花衫"})
+            label = "逐镜审听" if voiced else "逐镜校读"
+            doc.set_metadata({"title": f"第 16 集 · {label} · 热力学概论", "author": "花衫"})
             doc.set_toc(
                 [[1, f"镜 {j * 4 + 1:02}–{j * 4 + 4:02}　{t}", j + 1] for j, t in enumerate(HEADINGS)]
             )
@@ -247,20 +255,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chromium", help="本机 Chromium 路径，默认使用 Playwright 的浏览器")
     parser.add_argument("--links", type=Path, help="私有链接 JSON，省略则仅排印镜头与文稿")
+    parser.add_argument("--voiced", action="store_true", help="从配音成片取帧，使用实录时间")
     args = parser.parse_args()
     links = get_links(args.links)
     import verify
 
-    rows = cut.estimated()
+    if args.voiced:
+        import release
+
+        rows = release.final_rows()
+        folder = release.MASTER
+    else:
+        rows = cut.estimated()
+        folder = cut.OUT
     if len(rows) != len(SAMPLE) or len(rows) != 4 * len(HEADINGS) or len(HEADINGS) != len(TIPS):
         raise ValueError("镜数变化，请先检查每页提示和截图位置")
-    verify.check(cut.OUT)
+    verify.check(folder, voiced=args.voiced)
     lines = [r[1] for r in cut.read_script()]
-    src = cut.OUT / "ep16-silent.mp4"
+    src = folder / ("ep16.mp4" if args.voiced else "ep16-silent.mp4")
     panels = [panel(r, text, still(src, r)) for r, text in zip(rows, lines, strict=True)]
-    html = "".join(page_html(j, panels, links) for j in range(len(HEADINGS)))
-    target = cut.OUT / "ep16-script.pdf"
-    save_checked(print_pages(args.chromium, html, lines), rows, lines, links, target)
+    html = "".join(page_html(j, panels, links, voiced=args.voiced) for j in range(len(HEADINGS)))
+    target = folder / "ep16-script.pdf"
+    save_checked(print_pages(args.chromium, html, lines), rows, lines, links, target, voiced=args.voiced)
     print(f"{target.name}　{len(HEADINGS)} 页，核对 {len(rows)} 镜截图、原话、时码与链接")
 
 

@@ -1,9 +1,9 @@
 """Read the actual MP4 and sidecars. Fail on a missing frame, burned caption or chapter."""
 
+import argparse
 import json
 from pathlib import Path
 import subprocess
-import sys
 
 import cut
 from timeline import captions
@@ -14,17 +14,36 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def check(folder):
-    rows = cut.estimated()
-    mapping = cut.checked(rows)
+def first_visible(t):
+    """The compositor compares the exact frame time k/FPS to a <= t < b."""
+    f = round(t * cut.FPS)
+    return f + int(f / cut.FPS < t)
+
+
+def check(folder, *, voiced=False):
+    if voiced:
+        import release
+
+        rows = release.final_rows()
+        mapping = release.check(rows)
+    else:
+        rows = cut.estimated()
+        mapping = cut.checked(rows)
     total = sum(r["frames"] for r in rows)
-    file = folder / "ep16-silent.mp4"
+    file = folder / ("ep16.mp4" if voiced else "ep16-silent.mp4")
     meta = json.loads(
         subprocess.check_output(
             ["ffprobe", "-v", "error", "-of", "json", "-show_streams", "-show_chapters", str(file)]
         )
     )
-    require(not any(s["codec_type"] == "audio" for s in meta["streams"]), "校读片不能有音轨")
+    audio = [s for s in meta["streams"] if s["codec_type"] == "audio"]
+    if voiced:
+        from finish import check_master
+
+        require(len(audio) == 1, "审听片须有一条音轨")
+        check_master(file, rows)
+    else:
+        require(not audio, "校读片不能有音轨")
     (v,) = [s for s in meta["streams"] if s["codec_type"] == "video"]
     require(
         (v["codec_name"], v["pix_fmt"], v["width"], v["height"], v["r_frame_rate"])
@@ -74,7 +93,7 @@ def check(folder):
     for row in rows:
         start = round(row["start"] * cut.FPS)
         for a, b, text in row["cues"]:
-            first, last = [start + round(x * cut.FPS) for x in (a, b)]
+            first, last = [start + first_visible(x) for x in (a, b)]
             visible[first:last] = bytes([1]) * (last - first)
     # Decode every frame at full input resolution before scaling for a brightness test.
     cmd = [
@@ -106,8 +125,14 @@ def check(folder):
         finally:
             stream.stdout.close()
         require(stream.wait() == 0, "解码失败")
-    print(f"{total} frames, {sum(visible)} caption frames, {len(meta['chapters'])} chapters, no audio")
+    print(
+        f"{total} frames, {sum(visible)} caption frames, {len(meta['chapters'])} chapters, {len(audio)} audio"
+    )
 
 
 if __name__ == "__main__":
-    check(Path(sys.argv[1]) if len(sys.argv) > 1 else cut.OUT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--voiced", action="store_true", help="检查配音成片")
+    parser.add_argument("folder", type=Path, nargs="?")
+    args = parser.parse_args()
+    check(args.folder or (cut.PRIVATE / "master" if args.voiced else cut.OUT), voiced=args.voiced)

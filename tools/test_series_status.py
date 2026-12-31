@@ -45,6 +45,28 @@ class LedgerTest(unittest.TestCase):
                 series.validate(self.data | {"episodes": [self.data["episodes"][0], row | change,
                                                          *self.data["episodes"][2:]]})
 
+    def test_sixth_edition(self):
+        self.assertEqual(len(self.data["episodes"]), 149)
+        for n, section, slug in ((34, "3.1", "pcx-093"), (66, "5.1", "pcx-264"),
+                                 (74, "6.1", "pcx-198"), (90, "8.1", "pcx-357"),
+                                 (149, "14.13", "pcx-787")):
+            result = series.query(self.data, str(n))
+            self.assertEqual(result, series.query(self.data, "§" + section))
+            self.assertEqual(result, series.query(self.data, section))
+            self.assertEqual(result, series.query(self.data, slug))
+        with self.assertRaises(ValueError):
+            series.query(self.data, "14.14")
+
+    def test_planning_never_counts_a_cut(self):
+        rows = self.data["episodes"]
+        plan = {k: rows[-1][k] for k in series.BASE} | {"stage": "planned"}
+        data = self.data | {"episodes": rows[:-1] + [plan]}
+        series.validate(data)
+        self.assertIn("已登记 · —", series.query(data, "149"))
+        for extra in ({"frames": 510}, {"version": "v1.0.0"}, {"releasedVersion": "v1.0.0"}):
+            with self.assertRaises(ValueError):
+                series.validate(data | {"episodes": rows[:-1] + [plan | extra]})
+
     def test_silent_proof_is_not_a_release(self):
         row = self.data["episodes"][1]
         row.update(stage="silent", version="v2.0.0-rc.1")
@@ -65,7 +87,7 @@ class LedgerTest(unittest.TestCase):
 
     def test_reviewed_cuts_and_ledger(self):
         for row in self.data["episodes"]:
-            if row["stage"] != "production":
+            if row["stage"] not in series.UNCUT:
                 with self.subTest(episode=row["episode"]):
                     series.check_studio(row, self.data["fps"])
 

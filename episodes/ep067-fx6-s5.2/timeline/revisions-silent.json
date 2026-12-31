@@ -1,0 +1,494 @@
+{
+  "schema": 1,
+  "silent": true,
+  "episode": "ep067-fx6-s5.2",
+  "version": "v1.0.0-rc.4",
+  "order": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21"
+  ],
+  "retired": [],
+  "shots": {
+    "1": {
+      "spoken": "ea93192245d50ded872f48585eb19adde6be84e08d3bc1c941289480f2e9778b",
+      "picture": "c346267f6387182912f65ef69fa887866fe795208279e4e6b411f7b4963fd5a9",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "7460a695cf368eaebf195ec2e915e2714ee7b289c246d6d2d2052cfe1a3e49c8",
+      "timing": "b8ae4722fe9326f8a57b4612a882aa6a9d6d06b3ef7ce6f4fdae7e470da71f1b",
+      "segment": "1613a28a559f3dd8b3720a2853e35fcafd16d56009a94b80b55c724da9c3fead",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.2",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        1,
+        21
+      ]
+    },
+    "2": {
+      "spoken": "89119dc14cb764cb26403d9dbf566494dcc18ea34d364b0c38c5b7756b9d5e48",
+      "picture": "8c1594a86bbbc5509232cabd61579fda9d71e8c885945639e116edecfe6001d5",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "b38f81efd24c59e9c46692bf0d272d3f235bdd2227ace3f40a710d2c532fd601",
+      "timing": "76a6374e48b76be7ca28cff39f7e96696520ab5178cb18d14e242db0b97ae306",
+      "segment": "db28a2030737b6dda08e0b829144b6ec7d49a6af423ffdf1e7173bcf3f10d9c4",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.3",
+        "picture": "v1.0.0-rc.2",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.3",
+        "timing": "v1.0.0-rc.3",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        2,
+        21
+      ]
+    },
+    "3": {
+      "spoken": "2a1e36948f680f8d3b360060db930b61ceb94c15cf34f21841416ef80edff352",
+      "picture": "6935435f4958181d4c48a996557629e16d232c57cbb5067a17b179fc2c66e6f0",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "6fa907ea4defa4286321e8af12a5c8a7acaad1740309612e593ad813b94c5ace",
+      "timing": "3d4e451365890385bf1eb13b6f1640ff3f8a6939e84d203ee9c5510aa44d3cc3",
+      "segment": "83ed98d81fae16c1060e9c250d4f99ebb1ed90f7f0519dd8b77854354c9371e4",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.2",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        3,
+        21
+      ]
+    },
+    "4": {
+      "spoken": "7de18820476cd0398b9a743f6e7882c19e7aee6fa761208d50958e7b9d2afb50",
+      "picture": "0df65993e8be3d8a9ea39fbffba66365b276e4923abbe0fce43b379542730a1a",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "0477452fdd4f0007ce086b976ca16a00a0e98190e17198ea3ac73de0d7a09fee",
+      "timing": "c209f6dbb6fcd08388f4a9df4b1267c350e813e9d467efa9c1d6088189e04347",
+      "segment": "bff14d1dc980389c5430c8dbaf76c354414fa58ad97dcdff3f0c94b80a7f75c1",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        4,
+        21
+      ]
+    },
+    "5": {
+      "spoken": "cf7d895a450a75b8268b0c89dc044194dbf84a0f73aac2188aa6fe7ea9870250",
+      "picture": "337f355382df0417fc2d38f3dd1c798fc11137bd819fdb50f9ff04f23eb38782",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "a5d1e3e41b94edeca2d9ac239b220038add8a329cf4a0067a9c0b2d5dd432f5c",
+      "timing": "e13498c5b410ab07069ef94a95312d9cbcf23489570a6c9127a230b696ae4a82",
+      "segment": "319200982d02d015387d663c8454549d3a24c387d5b23381759dc92a618671fb",
+      "shared": "4525859e6dc82a956c814e7ce86c0078cb8da9562b44a13b23b4e18e34a6bf92",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.4",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.4",
+        "shared": "v1.0.0-rc.4"
+      },
+      "display": [
+        5,
+        21
+      ]
+    },
+    "6": {
+      "spoken": "3e1fb90c36a61f5931e7eeb54f3f7c659aa897c83bd80f62c989cbe9884c3782",
+      "picture": "58cb614f607c3021dc94ff148e0795d2a5a6dd3bb4bd692b3b316f2bd196e05d",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "1209859518884f3c0b2884b3826d83d8121c3c3d07b31c5773cc73fdba2cc313",
+      "timing": "d52c2ea978f815cadf2cece34a7ca26950663d30393013e54732cb72942b72a9",
+      "segment": "d2bbd69ddd9c236753f5d3e57b64d3f8c60e390558eacba6f9417bb89367cb9b",
+      "shared": "4525859e6dc82a956c814e7ce86c0078cb8da9562b44a13b23b4e18e34a6bf92",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.4",
+        "shared": "v1.0.0-rc.4"
+      },
+      "display": [
+        6,
+        21
+      ]
+    },
+    "7": {
+      "spoken": "11c935d25b5a9fd3db4ed5f9ca05d371ea259de24eae3bfba8df3b541f2958b6",
+      "picture": "9077766d88633c91bec698fa53d6b87489ae1ec33210656f70645613b5f6283f",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "6f15613922c7789a0eefceaa72708adaefef60519b913dd8a7d92c87d7e0f820",
+      "timing": "3d42e53902e7f4f4df5061b30b8cbf6158d38aab1a06bc4d5fd02cf62f9c4ed0",
+      "segment": "358079ee8c543644711a0ae4886075e176744a2f1ab6607796a595de85596cc3",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.3",
+        "picture": "v1.0.0-rc.2",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.3",
+        "timing": "v1.0.0-rc.3",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        7,
+        21
+      ]
+    },
+    "8": {
+      "spoken": "adc9d80dffe3bee7cbc2e92fcb68ced46e80f42a5c970f5bca739bc5f2e3ab48",
+      "picture": "578635e82502b06b0800c53bb015d84e0a3b6300ecfc66fe8dc97b9a93aaf2d9",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "703674fc02d883cccafd7d6c4fc0bd72a269845aed8eda2a20bdf14c14a77be5",
+      "timing": "84fe112e43424044466a2f662b4ac7e41993aa1e626c3308c50dad86c10f1742",
+      "segment": "a52e4851570f8b2c83dc278abbb48ff0689c60616909618a175f6fc24f07f435",
+      "shared": "1a3a98fa4b772fb0b35522c34c8d4db76bc8f15f2f5193a0cdc57ac66180a8ed",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.2",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.2",
+        "shared": "v1.0.0-rc.2"
+      },
+      "display": [
+        8,
+        21
+      ]
+    },
+    "9": {
+      "spoken": "96657112cb1830b7e98d5ec7e12016a61bfb518f25acaa388d9274a7456a161b",
+      "picture": "5b942602358c00fe5a5fc0f7c8da5aaf40bcc4306d6bbd4e546f535aa7bd02eb",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "c508c59c7e74ea880fca87e8e37dd3c8a1935f12402479093335a416f6977cd0",
+      "timing": "43390f3460d8c01eaa15ca898cb2e98aa7dc3303d1d3eec2f2caf681be2b84e2",
+      "segment": "cd3c4a75ebe42f68fa4fd3bc27c8402f35ec5b52f02aebd33e5a0199bb6f7c10",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        9,
+        21
+      ]
+    },
+    "10": {
+      "spoken": "f8617df67643a56a5a4cfd1853be44c2326cb45cabdee7ba6d4730c8bc8779db",
+      "picture": "904405b14e276386f4b2d12e2acaa26aaa08964ffdd89b9c77fb2f1522fdded6",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "fa79f2bab34513cb3d701ce352a799d0a0ac108784d74e95c4e42ccd7af4714b",
+      "timing": "de73980b37969ed13ae15719c083ae3bbf85c0fde95d6b0917d62c1dd0e91a0b",
+      "segment": "08e0d85f60b1d783a439a06cd46b926cdeb38ff2988f8c9389eadd25d0797765",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.3",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.3",
+        "timing": "v1.0.0-rc.3",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        10,
+        21
+      ]
+    },
+    "11": {
+      "spoken": "7e37f490c2e43252183f724e85db98a044a2840652f24a324b9749fd69fae254",
+      "picture": "3b49c9d5aad1d3fa532dcccfd8e2a4ab0cb605dffd9bcda6a59b4e567b2e7917",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "2d619a78f9569e2b49b326d0d858029911d053bd5a38c2449ae43961b52c7e1d",
+      "timing": "2a524e1ba642ae0d64a46ded277d9fbe24f2209c0cb3fd7e0fc9f1844b5dfe94",
+      "segment": "09620c6b1623c1046f7159cd9402f2434f470682561215abf03cf5093ca22cd9",
+      "shared": "1a3a98fa4b772fb0b35522c34c8d4db76bc8f15f2f5193a0cdc57ac66180a8ed",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.2",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.2",
+        "shared": "v1.0.0-rc.2"
+      },
+      "display": [
+        11,
+        21
+      ]
+    },
+    "12": {
+      "spoken": "9d6bb89c975dddecd838c150d8e267c1cc92c39e12eb3181e956028c1e1edcaa",
+      "picture": "7a44884083713e4d5ae7d81f9a37e4a75f6a8a1937cfb615ce4d6a21bf5a625a",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "629c379bc95b293b4251904243404508f32b3b53e9cfdaec61dcf057f370dc0b",
+      "timing": "98921640dbb1cb7b27562965bb39e9d26dd2344395aac96fb9fdedbccaad24c8",
+      "segment": "f3bc57a3c58742753adfdcae7acbfb2f8adb631898e76cb3fa78ffb5cc5290e3",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        12,
+        21
+      ]
+    },
+    "13": {
+      "spoken": "35f18f28fcf29709ca45a3a0a8b80b1764390ceaacc17d44d2ae05e259f2932c",
+      "picture": "58c37ab1078fc880feea3d672af68806d4a151777ba303b368d8560b5cf74db1",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "cff13fe7656960ab4e28df2e0f310e4db0601dbfacb1e32314966d6c1f54e18e",
+      "timing": "83f1fe05b837cc1b767a61b756b5f066be5ba291659a3e4692f0d590161dacfb",
+      "segment": "f9d04e29b49a0e02eaffdda8df5e140ce3ef43e0eb5f3b5b66f73d06878ee311",
+      "shared": "1a3a98fa4b772fb0b35522c34c8d4db76bc8f15f2f5193a0cdc57ac66180a8ed",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.2",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.2",
+        "shared": "v1.0.0-rc.2"
+      },
+      "display": [
+        13,
+        21
+      ]
+    },
+    "14": {
+      "spoken": "22706ce979b5297b8abadaf19a03fd0835b4981edc47aae4cd139322863fa35b",
+      "picture": "6e2e528783c3b2e15d3bf25dafa84a1f24d2a6be8ee51b5c0fb9e097185acf72",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "81c74124d5271659cd5489d5f0bb2152b45eb1faf635a7b917ab894d97506216",
+      "timing": "71f9ca76889982e4b58789b2bb9dda356ff90074c2b27f71177055120cadf29c",
+      "segment": "2365e2d497f56adeb6b607833f0142585df7a9bcd37dbf692ee8d86c8231cc0c",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.3",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.3",
+        "timing": "v1.0.0-rc.3",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        14,
+        21
+      ]
+    },
+    "15": {
+      "spoken": "bfacae1a9c22757c7bf29cbd996ade744d618955b02841a3ae6f1ac058adb216",
+      "picture": "89748fac2c227fce51e7474f78c4152e52881f443fd218e9b1b8c342df1790ef",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "344edf722eb79a27b18878dd0db806d39a7bf53fce385eb2196e16c978cf6657",
+      "timing": "871e3c73995b257f6d83e80edfeeeb3cde3e04da220bb9dc59d9134f3daf4915",
+      "segment": "4e90ce711ce2e53f3aee72046b3a82cae8ce6b8b80dcbad260dc022b3672c559",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        15,
+        21
+      ]
+    },
+    "16": {
+      "spoken": "f897d400ed4feb25fccf2da801829cfb050b543bfd03a98a9519d4834d1fa757",
+      "picture": "6116353025068097eb8a21096311e442f864a373be6d602be53305d348403700",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "54ce58af8db6387a71ceffb2a42ad6dd5cefdcdfcb39c49899d4e68cc53f2620",
+      "timing": "21ff174e14e8a856fbe2ed94f8755e40681906e52644feb87e6469c2b73e1587",
+      "segment": "7e50e5564b32c29af8c45fa7fe8c0f89036e8e99af1d11f3924b08811b401f81",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.3",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.3",
+        "timing": "v1.0.0-rc.3",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        16,
+        21
+      ]
+    },
+    "17": {
+      "spoken": "49114264aad72f82a2845754fe01a4e1cb1ecfbd28974480ea9951b2dbdc8e0c",
+      "picture": "b29cd6c973a0a20907f4a67e255c6f46c81e232bcbba941ab81532427fc80797",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "a4462a942889caa2eccf5096c4a0a6902c488b9e8175cf32e379633b048e2dd3",
+      "timing": "d805416d5f603a1e50fb6ddbcb5665ec5771ca2fc40e28b582bea27a13ea0678",
+      "segment": "24acaa6c695deff9c6dff1776a8bf9c2f6307a6396dd533fb2ff8611ac7be37b",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        17,
+        21
+      ]
+    },
+    "18": {
+      "spoken": "9cc3c0e886a021732f11f1dd75c40dec1e2e8ab41e7dc3a5e7fa00dd5d12ca72",
+      "picture": "7df95fd8cecda887c27ea96e5cd3e27f274fa475052899fdcb86ca89d3b9e070",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "10800a514dc85edadf8bfa72420145466168cbd208da36f36af98c859f4ebf6e",
+      "timing": "14597cfc0ebb105d6aa59d26e318e7aa2e7ba58350b260190f34c195febf1355",
+      "segment": "ed2da153e376245e2b96f2d796f9fd4c6c2e35a30f12938812a6b89c73be68bc",
+      "shared": "1a3a98fa4b772fb0b35522c34c8d4db76bc8f15f2f5193a0cdc57ac66180a8ed",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.2",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.2",
+        "shared": "v1.0.0-rc.2"
+      },
+      "display": [
+        18,
+        21
+      ]
+    },
+    "19": {
+      "spoken": "88554438452f274814c971cc2af2066dc3d7a0e25cbb7eab67b9e763faf1ff09",
+      "picture": "3bf29511381f5bc781ff17ff5e47c7130895940a3c0b92e29e2a6b6aef30308a",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "7a2782e94cd5b287efd6a525c3cd7b621d4403ed3cdb942723010c4f1671408c",
+      "timing": "fce21055927f47f8e66d4b7cdbaa06a1eca1e01883e1425c5298ace0134ade44",
+      "segment": "cbd5c13a590df50e6718943c34a236cb31322e175850fe0c50cd46922bdf6b99",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.3",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.3",
+        "timing": "v1.0.0-rc.3",
+        "segment": "v1.0.0-rc.3",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        19,
+        21
+      ]
+    },
+    "20": {
+      "spoken": "6a34a2e83d1150701a23fb9c02c783be2cfd3b819f520e7b92e2328a946c30c5",
+      "picture": "d6822a206df6fc46eee4c0989eec29929d6dd2baf6c71a9b78396c4deff73252",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "6d357b99f53b6aa3190a102da6c8bae810f8a38c357edb963dc36cad09ad97ba",
+      "timing": "fed017781f1085ed4e64e72e1a60ba5ef4ea9853dca0099c0546427ee9898bc4",
+      "segment": "bf9f1346b9b7dd3dc9313c1f978b03e2eabd394d2f7ac11c73de74d9424e4327",
+      "shared": "4525859e6dc82a956c814e7ce86c0078cb8da9562b44a13b23b4e18e34a6bf92",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.2",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.4",
+        "shared": "v1.0.0-rc.4"
+      },
+      "display": [
+        20,
+        21
+      ]
+    },
+    "21": {
+      "spoken": "1ff95f7214372b0a6fe44f3b719931ebd3a818c042e73b8d62e0a8cf41b29809",
+      "picture": "60d45c8b5ae9ff920a44c4fc60d302928bbac5a84b3bd9a7f657e83a717b5c3a",
+      "numbers": "487cefe33f14da70288052017ca84ca38acc2623223c9019e7f8301128e9e462",
+      "captions": "4ff2e0ba6906c0bcc4262b5823e6573b381ad6f8c6f0db5d7abcb6b8359ad33e",
+      "timing": "2c6d0a5364a715959237e3d5f4e0e707087ae9c9f8d72cddfe4f1c96d7d21ad9",
+      "segment": "ff25b1396bc002cf5e8bfb3f0c7f5795d72ecd540e14a9fe68dd736865124d9e",
+      "shared": "ca141c4d7f960ee83d29caeef4a9e85b229e1c68f657c668051bd8d9174a067e",
+      "from": {
+        "spoken": "v1.0.0-rc.2",
+        "picture": "v1.0.0-rc.3",
+        "numbers": "v1.0.0-rc.2",
+        "captions": "v1.0.0-rc.2",
+        "timing": "v1.0.0-rc.2",
+        "segment": "v1.0.0-rc.2",
+        "shared": "v1.0.0-rc.3"
+      },
+      "display": [
+        21,
+        21
+      ]
+    }
+  }
+}

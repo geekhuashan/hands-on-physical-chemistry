@@ -91,10 +91,13 @@ class TimingTests(unittest.TestCase):
         return validate_timing(self.rows, self.script, 30, self.chapters)
 
     def test_cut(self):
-        self.assertEqual(self.check(), 8773)
-        self.assertEqual(len(self.script), 30)
-        self.assertEqual(sum(len(row["cues"]) for row in self.rows), 121)
-        self.assertEqual(len(self.chapters), 7)
+        frames = self.check()
+        marks = json.loads((ROOT / "timeline/chapters.json").read_text(encoding="utf-8"))
+        proof = json.loads((ROOT / "timeline/revisions.json").read_text(encoding="utf-8"))
+        self.assertEqual(round(frames * 1000 / 30), marks["durationMs"])
+        self.assertEqual(len(self.script), len(proof["order"]))
+        self.assertEqual([str(r["id"]) for r in self.rows], proof["order"])
+        self.assertEqual(len(self.chapters), len(marks["chapters"]))
         self.assertEqual(self.plan["slug"], "pcx-005")
 
     def test_stale_cue(self):

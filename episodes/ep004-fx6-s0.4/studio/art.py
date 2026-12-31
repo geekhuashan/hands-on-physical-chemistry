@@ -291,9 +291,11 @@ def opening():
     elif n==2:
         p=cue(2,1.14)
         flask(1173,694,1.13,.86,1,25,p)
-        lead(117,211,"上一集",gray)
-        txt(117,305,"茶怎样变凉？",60,ice,-1,1,serif=True)
-        box(118,362,562,5,gray,2,a=.26)
+        box(90,145,817,88,PAPER,10)
+        txt(498,189,"§0.4  物理化学课程的学习方法 · 第 7–8 页",39,INK,b=1)
+        lead(117,272,"上一集",gray)
+        txt(117,333,"茶怎样变凉？",50,ice,-1,1,serif=True)
+        box(118,384,562,5,gray,2,a=.26)
         lead(117,440,"这一次",mint,cue(2))
         txt(117,528,"先算杯子吸的热",55,mint,-1,1,a=cue(3),serif=True)
         for sign in (-1,1):
@@ -303,29 +305,63 @@ def opening():
             path([(1077,405),(982,405),(936,449),(850,449)],GLASS,3,p)
             point(1077,405,GLASS,r=7)
             txt(828,448,"内胆",36,GLASS,1,1,a=p)
-        txt(117,639,"茶   →   内胆",36,gold,-1,1,a=cue(3,.8))
+        txt(117,639,"茶   →   内胆",41,gold,-1,1,a=cue(3,.8))
     else:
         line(800,180,800,696,gray,2,.3)
         for j,(f,tag,x,color) in enumerate([(COLD,"甲",326,mint),(WARM,"乙",1026,gold)]):
             p=cue(2 if j==0 else 3) if n==3 else 1
             b=cue(2 if j==0 else 4) if n==3 else 1
             r=(cue(1,1.24) if j==0 else cue(2,1.16,-.47)) if n==4 else 0
-            extra=cue(3,.76)*(1-cue(4,.7,.16)) if j and n==3 else 0
-            flask(x,654,.91,r*.84+.74*extra,1-extra if n==3 else cue(3,.62,-.04),
-                  25+(f.liner-25)*p,tag=tag,water=n==3)
+            if j and n==3:
+                warm=cue(5,.68)
+                # The pour is timed to the spoken verb. The last frame has no water.
+                at=next(a for a,b,s in g.playing if "全倒掉" in s)
+                pour=ease((g.T-at)/1.7)
+                angle=1.68*sin(pi*pour)**2
+                c=g.c
+                c.save()
+                c.translate(x,476)
+                c.rotate(-angle)
+                flask(0,178,.91,0,0,25+30*warm,water=True)
+                c.restore()
+                # Keep the surface horizontal. It meets the low rim, then
+                # follows that rim down until even the last corner drains.
+                co,sn=cos(angle),sin(angle)
+                corners=[(x+u*co+v*sn,476-u*sn+v*co)
+                         for u,v in [(-72,-166),(72,-166),(72,121),(-72,121)]]
+                x0,y0=corners[0]
+                if 0<warm and pour<.5 and co>0:
+                    top=max(y0,476+(121-196*warm)*co)
+                    c.save()
+                    c.move_to(*corners[0])
+                    for pt in corners[1:]:
+                        c.line_to(*pt)
+                    c.close_path()
+                    c.clip()
+                    box(x-220,top,440,370,grad(x,top,x,top+140,"85eced","2589ae"))
+                    line(x-220,top,x+220,top,GLASS,5)
+                    c.restore()
+                    if top==y0:
+                        path([(x0,y0),(x0-12,y0+22),(x0-21,655)],GLASS,8)
+                if .18<pour<.78:
+                    line(807,659,947,659,GLASS,5)
+                b=ease((pour-.72)/.23)
+            else:
+                flask(x,654,.91,r*.84,0 if n==3 else cue(3,.62,-.04),
+                      25+(f.liner-25)*p,tag=tag,water=n==3)
             if n==4:
                 if j==1:
                     move=cue(2,.65,.18)
                     spout(326+700*move-48*cue(3),208-15*sin(pi*move),.43,1-cue(3,.52))
                 flow(x,196,654-.91*(62+r*252),.95,r)
-            a=x+170
+            a=x+(235 if j and n==3 else 170)
             label(a+70,262,tag+" 杯",color,w=140)
             txt(a,326,"内胆初温",31,g.sub,-1,1)
             txt(a,408,f"{f.liner:g} ℃",56,color,-1,1,a=b)
             if n==3:
-                txt(a,537,("回到室温" if j==0 else "温水预热"),34,ice,-1,1,a=p)
+                txt(a,537,("回到室温" if j==0 else "温水预热"),39,ice,-1,1,a=warm if j else p)
                 if j:
-                    txt(a,601,"再倒干净",33,GLASS,-1,1,a=cue(4,.7))
+                    txt(a,601,"预热水已倒空" if pour>.74 else "倒掉预热水",39,GLASS,-1,1,a=cue(6,.22))
             else:
                 txt(a,519,"茶  70 ℃",33,ice,-1,1,a=cue(1))
                 txt(a,590,"200 g",48,ice,-1,1,a=cue(2))
@@ -401,7 +437,7 @@ def walls():
         txt(892,608,"茶   →   内胆",55,gold,-1,1,a=r)
         return
     if n==7:
-        p=cue(2,3.52,.4)
+        p=.09+.91*cue(2,3.52,.4)
         stop=cue(3,.75)
         dash(1198,192,1198,631,mint,3,stop)
         label(1270,191,"先停在这里",mint,257,30,stop)
@@ -427,12 +463,12 @@ def walls():
         if cue(4)>.001:
             for k in (-1,1):
                 box(1214+k*17-9,430,18,62,mint,5,a=cue(4))
-        note("只看刚倒入后的一小段   ·   曲线示意",705,gray,29)
+        note("只看刚倒入后的一小段   ·   曲线示意",705,ice,41)
         return
     p=cue(2)
     q=cue(3)
     r=cue(4)
-    lead(122,202,"短时间内，先算杯内",TEAL)
+    lead(122,202,"短时间内，先算杯内",TEAL,z=41)
     c=g.c
     c.set_dash([12,10])
     box(119,296,739,245,TEAL,40,3)
@@ -443,14 +479,14 @@ def walls():
         txt(k,418,name,49,color,b=1,serif=True)
     heat_path(376,418,595,418,RUST,r)
     txt(488,359,"传热",28,RUST,b=1,a=r)
-    txt(480,602,"各自温度均匀   ·   没有额外加热",30,g.sub,b=1)
+    txt(480,602,"各自温度均匀   ·   没有额外加热",41,g.sub,b=1)
     line(928,189,928,626,g.sub,2,.3)
     lead(1008,202,"这几项暂略",RUST,p)
     for j,msg in enumerate(["杯盖吸收的热","蒸发带走的热","传向外界的热"]):
         y=304+j*116
         a=cue(2,.42,-.64*j)
-        txt(1012,y,msg,38,g.ink,-1,1,a=a*(1-.39*q))
-        txt(1416,y,"≈ 0",35,TEAL,b=1,a=q)
+        txt(985,y,msg,41,g.ink,-1,1,a=.45+.55*a)
+        txt(1416,y,"≈ 0",41,TEAL,b=1,a=q)
     line(130,649,1470,649,g.sub,1,.5)
     note("茶放出的热量   =   内胆吸收的热量",701,RUST,39,r)
 
@@ -499,11 +535,11 @@ def heat():
         line(159,612,1441,612,g.sub,2,.3)
         note("温度变化一样，需要的热量却可能不同",681,TEAL,41,m)
     elif n==10:
-        p=cue(2)
+        p=1
         q=cue(3)
         m=cue(4,1.25)
         r=cue(5)
-        label(245,201,"把茶当水算",RUST,250,30)
+        label(248,201,"把茶当水算",RUST,285,41)
         txt(1469,202,"每升高 1 K",30,g.sub,1,1)
         # One amber square per gram. Two hundred form a rectangular array.
         for j in range(200):
@@ -522,6 +558,7 @@ def heat():
         txt(879,640,"= 840 J/K",62,RUST,-1,1,a=r)
     elif n==11:
         lead(109,187,"升高 1 K，要给多少热？",TEAL)
+        txt(1475,187,"茶的热容   840 J/K",43,RUST,1,1)
         p,q,r=cue(2),cue(3),cue(4)
         for j,(name,color,count,Q,a) in enumerate([("茶",RUST,14,840,1),("内胆",COBALT,1,60,q)]):
             y=323+178*j
@@ -570,7 +607,8 @@ def track(f,p,step,caption,second=None):
     q=red if hot else blue
     pos=scale(203,1397,433,start,end)
     x,X=pos(st.liner),pos(st.tea)
-    terr=abs(st.tea-st.liner)
+    # The difference must equal the two displayed readings, even mid-step.
+    terr=abs(round(st.tea,1)-round(st.liner,1)) if g.i in (14,24) else abs(st.tea-st.liner)
     for i in range(start,end+1,5):
         txt(pos(i),488,str(i),28,gray,b=1)
     txt(1520,433,"℃",30,gray,1,1)
@@ -623,7 +661,7 @@ def meet():
         if n==14:
             p=cue(1,2.78)/3
             title="第 1 份    ·    840 J"
-            if cue(2)>.3: title="茶 −1 K     内胆 +14 K"
+            if cue(2)>.3: title="这一步共    茶 −1 K     内胆 +14 K"
             if cue(4)>.25: title="温差少了  1 + 14 = 15 K"
         else:
             p=(1+cue(1,1.48)+cue(2,1.50))/3
@@ -640,18 +678,25 @@ def meet():
         txt(674,681,"每份 840 J   ·   每份用时未必相同",31,gray,-1,1)
         return
     if n==16:
-        lead(122,195,"甲杯   ·   共同温度",TEAL)
-        txt(1480,201,f"{COLD.common:g} ℃",59,TEAL,1,1,a=cue(1))
+        txt(119,200,"甲杯 · 共同温度",39,TEAL,-1,1)
+        pos=scale(500,1160,213,25,70,3)
+        for temp,q in [(25,COBALT),(70,RUST)]:
+            point(pos(temp),213,q,r=10)
+            txt(pos(temp),166,f"{temp}",32,q,b=1)
+        v=pos(COLD.common)
+        line(v,183,v,242,TEAL,5)
+        point(v,213,TEAL,r=12)
+        txt(1480,201,f"{COLD.common:g} ℃",59,TEAL,1,1)
         line(129,269,1478,269,g.sub,2,.4)
         for j,(q,title,expr) in enumerate([(RUST,"茶放热","840 × (70 − 67)"),
                                             (COBALT,"内胆吸热","60 × (67 − 25)")]):
             y=354+149*j
-            txt(125,y,title,43,q,-1,1,a=cue(2))
-            txt(507,y,expr,47,g.ink,-1,1,a=cue(3,.6,-.91*j))
-            txt(1479,y,f"= {COLD.heat:.0f} J",50,q,1,1,a=cue(4))
+            txt(125,y,title,43,q,-1,1)
+            txt(507,y,expr,47,g.ink,-1,1,a=cue(2,.35,.18-.56*j))
+            txt(1479,y,f"= {COLD.heat:.0f} J",50,q,1,1,a=cue(4,.26,.22))
         line(129,587,1478,587,g.sub,2,.4)
         txt(126,659,"两边传递的热量相等，温度变化相差 14 倍。",38,TEAL,-1,1,a=cue(4,.78,-.55))
-        txt(1476,718,"热容用 J/K，温差用 K",25,g.sub,1)
+        txt(1476,708,"热容用 J/K，温差用 K",41,g.sub,1)
         return
     p=cue(2)
     q=cue(3)
@@ -721,10 +766,13 @@ def compare():
         lead(129,416,"合计热容   (840 + 60) J/K",TEAL,q)
         txt(130,505,"1800 J ÷ (900 J/K)",46,g.ink,-1,1,a=q)
         txt(1480,502,f"高  {GAIN:g} K",56,TEAL,1,1,a=r)
+        # Keep the 60 J unit introduced in shots 11–12. One row per kelvin.
         for j in range(15):
-            block(165+j*55,605,47,42,RUST if j<14 else COBALT,ease(16*r-j))
-        txt(1003,606,"茶多 1680 J",33,RUST,-1,1,a=r)
-        txt(1486,606,"内胆多 120 J",32,COBALT,1,1,a=r)
+            for row in range(2):
+                block(152+j*47,580+43*row,40,36,RUST if j<14 else COBALT,ease(16*r-j))
+        txt(920,578,"每格 60 J     两排共 1800 J",40,TEAL,-1,1,a=r)
+        txt(920,632,"茶多 1680 J",38,RUST,-1,1,a=r)
+        txt(1486,632,"内胆多 120 J",38,COBALT,1,1,a=r)
         note("这份额外的能量来自预热用的水。",704,TEAL,38,w)
 
 
@@ -735,11 +783,11 @@ def reverse():
         q=cue(3)
         r=cue(4)
         txt(800,208,"茶的初温固定",35,gray,b=1)
-        txt(800,308,"70 ℃",83,gold,b=1,a=p)
+        txt(800,308,"70 ℃",83,gold,b=1)
         pos=scale(232,1368,473,55,85)
         for k,c,word in [(55,blue,"更低？"),(70,mint,"一样热"),(85,red,"更高？")]:
             x=pos(k)
-            a=r if k!=70 else q
+            a=.6+.4*(r if k!=70 else q)
             dot(x,473,13,c,0,a)
             txt(x,410,f"{k} ℃",35,c,b=1,a=a)
             txt(x,560,word,40,c,b=1,a=a)
@@ -753,7 +801,7 @@ def reverse():
         r=cue(4)
         tb=55+30*p
         x=116+687*p
-        label(308,184,"只做推演   ·   不动手",RUST,381,29)
+        label(308,184,"只做推演   ·   不动手",RUST,422,41)
         txt(121,299,"内胆初温",34,g.sub,-1,1)
         txt(814,299,f"{reading(tb)} ℃",61,RUST,1,1)
         pos=scale(116,803,420,55,85)
@@ -777,7 +825,7 @@ def reverse():
             lead(113,693,"看箭头",RUST,q)
     elif n==24:
         p=cue(1,2.81)
-        track(HOT,p,1,"内胆 −14 K      茶 +1 K" if p>.75 else "内胆给茶 840 J")
+        track(HOT,p,1,"这一步共    内胆 −14 K      茶 +1 K" if p>.75 else "内胆给茶 840 J")
         txt(800,692,"70 ℃  <  71 ℃  <  85 ℃",39,gold,b=1,a=cue(3))
     elif n==25:
         for x,title in [(213,"内胆初温"),(577,"传热方向"),(990,"共同温度"),(1367,"茶的变化")]:
@@ -786,7 +834,7 @@ def reverse():
         for i,f in enumerate(CASES):
             y=307+98*i
             q=RUST if i==3 else TEAL if i==2 else COBALT
-            a=cue(1,.52,-i*.78) if i<3 else cue(2,.75,-.35)
+            a=1 if i==0 else cue(1,.52,-i*.78) if i<3 else cue(2,.75,-.35)
             if i==3:
                 box(97,y-42,1401,85,RUST,12,a=.09*a)
             txt(213,y,f"{f.liner:g} ℃",42,q,b=1,a=a)
@@ -795,8 +843,8 @@ def reverse():
             txt(1367,y,("−3 K","−1 K","0 K","+1 K")[i],42,q,b=1,a=a if i!=3 else cue(3))
         note("茶从 70 ℃ 开始。要暖它，内胆得更热。",708,RUST,36,cue(3))
     else:
-        p=cue(4,2.07)
-        r=cue(5,1.25)
+        p=cue(2,3.1)
+        r=cue(5,1.1,.25)
         cb=60-54*p
         lead(114,191,"再看甲杯   ·   内胆仍从 25 ℃ 开始",TEAL)
         txt(114,310,"内胆热容",32,g.sub,-1,1)
@@ -813,7 +861,7 @@ def reverse():
         ellipse(x,y-251,130,11,"f9cf75")
         txt(x,y-132,"200 g",43,INK,b=1)
         line(101,636,1496,636,g.sub,2,.45)
-        note("继续取极限    内胆热容 → 0    共同温度 → 70 ℃",701,TEAL,38,r)
+        note("继续取极限    内胆热容 → 0    共同温度 → 70 ℃",701,TEAL,42,r)
 
 
 def basketball(x,y,r,cut):

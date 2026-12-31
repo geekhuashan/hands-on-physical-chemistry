@@ -25,6 +25,18 @@ class LedgerTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             series.query(self.data, "pcx-000")
 
+    def test_released_and_review_editions_stay_separate(self):
+        row = self.data["episodes"][0]
+        self.assertEqual(row["releasedVersion"], "v1.0.0")
+        line = next(s for s in series.markdown(self.data).splitlines() if s.startswith("| EP001 |"))
+        self.assertIn("/releases/tag/ep001-v1.0.0)", line)
+        self.assertIn("私有审读 " + row["version"], line)
+        self.assertNotIn("/releases/tag/ep001-" + row["version"], line)
+        for bad in (row["version"], "v1.0.0?x", "unlisted"):
+            with self.assertRaises(ValueError):
+                series.validate(self.data | {"episodes": [row | {"releasedVersion": bad},
+                                                         *self.data["episodes"][1:]]})
+
     def test_prevent_wrong_links_and_leaks(self):
         row = self.data["episodes"][1]
         for change in (dict(article="pcx-002"), dict(stage="production"), dict(episode="EP003"),

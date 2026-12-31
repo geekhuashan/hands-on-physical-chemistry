@@ -101,6 +101,35 @@ def replacement(i, line, render, lead, hold, args, manual):
     )
 
 
+def quiet_gaps(pcm, intervals):
+    """Attenuate selected pauses only, without changing the length or the original take."""
+    from array import array
+    import sys
+
+    samples = array("h", pcm)
+    if sys.byteorder == "big":
+        samples.byteswap()
+    prev = 0
+    if not isinstance(intervals, list) or not intervals:
+        raise ValueError("请列出要清理的停顿")
+    for gap in intervals:
+        if not isinstance(gap, list) or len(gap) != 2 or not all(
+            type(s) in (int, float) and math.isfinite(s) for s in gap
+        ):
+            raise ValueError("停顿应是相对本镜开头的起止秒数")
+        a, b = [round(s * RATE) for s in gap]
+        if not prev <= a < b <= len(samples) or b - a < 0.025 * RATE or b - a > RATE:
+            raise ValueError("停顿时间发生重叠、超界或长度不合适")
+        fade = min(round(RATE * 0.022), (b - a) // 3)
+        for k in range(a, b):
+            q = min(1.0, min(k - a, b - 1 - k) / fade)
+            samples[k] = round(samples[k] * (0.01 + 0.99 * math.cos(q * math.pi / 2) ** 2))
+        prev = b
+    if sys.byteorder == "big":
+        samples.byteswap()
+    return samples.tobytes()
+
+
 def gain_for(pcm):
     p = subprocess.run(
         [
@@ -144,7 +173,22 @@ def assemble(base, out, lock, oldrows, order, script, plan, rows, actions, args)
         dst.setparams((1, 2, RATE, 0, "NONE", "NONE"))
         for j, i in enumerate(order):
             key = stem(i) + ".wav"
-            if "voice" in actions.get(i, set()):
+            edit = manual.get(i, {})
+            if "quiet_gaps" in edit:
+                if (
+                    set(edit) != {"quiet_gaps"}
+                    or i in args.takes
+                    or i not in oldpcm
+                    or rows[j]["cues"] != previous[i]["cues"]
+                    or rows[j]["frames"] != previous[i]["frames"]
+                    or fp(script[j][1]) != lock["shots"][i]["spoken"]
+                ):
+                    raise ValueError("停顿清理只能沿用同一镜的原文、时长与原录音")
+                copyfile(base / "voice" / key, out / "voice" / key)
+                pcm = quiet_gaps(oldpcm[i], edit["quiet_gaps"])
+                gains[i] = lock["shots"][i]["gain"]
+                edits[i] = edit
+            elif "voice" in actions.get(i, set()):
                 hold = plan["holds"][j] if "holds" in plan else 0.48
                 rows[j], pcm, edits[i] = replacement(
                     i, script[j], out, 0.24 if j else 0.38, hold, args, manual.get(i, {})

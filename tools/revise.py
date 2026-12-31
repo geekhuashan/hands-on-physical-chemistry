@@ -59,7 +59,7 @@ def parse(argv=None):
         "--record", action="store_true", help="仅经本人授权，在核过无声片后合成所选镜头，可能计费"
     )
     p.add_argument("--cache", type=Path)
-    p.add_argument("--edit", type=Path, help="JSON，每镜可提供 tempo、phrases、cuts_seconds、gain_db")
+    p.add_argument("--edit", type=Path, help="JSON，每镜可提供 tempo、phrases、cuts_seconds、gain_db 或 quiet_gaps")
     p.add_argument("--model", type=Path, help="本地 SenseVoice 文件夹")
     p.add_argument("--second-model", type=Path)
     p.add_argument("--threads", type=int, default=1)
@@ -259,10 +259,13 @@ def run(args):
         write(out / "timeline/beats.json", rows)
         write(out / "timeline/chapters.json", mapping)
         targets = {}
+        repairs = load(args.edit) if args.edit and not args.silent else {}
         for i in order:
             name = stem(i) + ".mp4"
             path = out / "master" / name
-            if i in todo:
+            # A repaired pause keeps the original frames, captions and display index.
+            audio_only = "quiet_gaps" in repairs.get(i, {}) and todo.get(i) == {"voice"}
+            if i in todo and not audio_only:
                 targets[i] = str(path)
             else:
                 copyfile(base / "master" / name, path)
@@ -286,7 +289,7 @@ def run(args):
                 },
             )
         else:
-            new = seal(ep, plan, script, rows, out, gains, lock, todo, [args.delete] if args.delete else [])
+            new = seal(ep, plan, script, rows, out, gains, lock, targets, [args.delete] if args.delete else [])
             stats = compare(lock, new, oldrows, rows, todo, args.master_gain is not None)
             write(out / "timeline/revisions.json", new)
             write(out / "changes.json", stats)

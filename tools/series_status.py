@@ -53,6 +53,12 @@ def validate(data):
                 if not re.fullmatch(version, row.get("version", "")):
                     raise ValueError(f"{code} 缺少版本号")
                 expected |= {"version"}
+        if "releasedVersion" in row:
+            if (row["stage"] != "review" or "version" not in row or
+                    not re.fullmatch(r"v\d+\.\d+\.\d+", row["releasedVersion"]) or
+                    row["releasedVersion"] == row["version"]):
+                raise ValueError(f"{code} 请区分既有播放版与待审版")
+            expected |= {"releasedVersion"}
         if set(row) != expected:
             raise ValueError(f"{code} 请核对公开字段")
     supplements = data["supplements"]
@@ -76,11 +82,12 @@ def describe(row, fps):
 def markdown(data):
     rows = data["episodes"]
     counts = Counter(r["stage"] for r in rows)
+    counts["released"] += sum("releasedVersion" in r for r in rows)
     out = ["# 主线视频与文章对照", "",
            "　·　".join(f"**{label} {counts[k]} 集**" for k, label in STAGES.items()), "",
            "单镜修订已接入，见[修订命令和三次演练](PRODUCTION.md#单镜另存新版)。影片的发布状态与修订状态分开记录。", "",
            "用 EP 编号找视频，用 pcx 编号找文章。正文在博客上已有旧稿时，仍按这里的同步制作状态判断进度。", "",
-           "- **已公开**　新版文章和视频均已上线，可点文章号和播放版。",
+           "- **已公开**　可点文章号和播放版。已有播放版又有私有修订的集数，两栏各计一次。表中成片数据属于私有修订。",
            "- **私有审读**　同步正文、成片、封面和字幕已归档。原件按集号保存在项目附件夹，公开文章可能仍是旧稿。",
            "- **无声校读**　有字幕和章节的无声片，制作方自查通过后才配音。表中时长为校读片时长。",
            "- **制作中**　已有选题与制作材料，尚未完成配音成片验收。", "",
@@ -93,10 +100,12 @@ def markdown(data):
                 continue
             code, slug = r["episode"], r["article"]
             status = STAGES[r["stage"]]
-            if r["stage"] == "released":
+            if r["stage"] == "released" or "releasedVersion" in r:
                 slug = f"[{slug}](https://www.geekhuashan.com/blog/{slug})"
-                tag = code.lower() + "-" + r["version"]
+                tag = code.lower() + "-" + r.get("releasedVersion", r["version"])
                 status = f"[播放版](https://github.com/geekhuashan/hands-on-physical-chemistry/releases/tag/{tag})"
+                if "releasedVersion" in r:
+                    status += " " + r["releasedVersion"] + " · 私有审读 " + r["version"]
             elif "version" in r:
                 status += " " + r["version"]
             out.append(f"| {code} | §{r['section']} | {slug} | {r['title']} | {status} | {describe(r, data['fps'])} |")
@@ -120,6 +129,8 @@ def query(data, q):
     for row in data["episodes"]:
         if row["episode"] == code or row["article"] == slug:
             prefix = f"{slug} 是 {code} 的补充稿。主线为 " if slug in data["supplements"] else ""
+            if "releasedVersion" in row:
+                prefix += f"已公开 {row['releasedVersion']}，私有审读 {row['version']}。"
             return prefix + " · ".join((row["episode"], "§"+row["section"], row["article"],
                                          row["title"], STAGES[row["stage"]], describe(row, data["fps"])))
     raise ValueError("未列入当前主线或补充稿")

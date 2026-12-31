@@ -10,7 +10,7 @@ sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pi
 from gasboard import *
 import model as m
 
-PAPER_SHOTS = {2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18}
+PAPER_SHOTS = {5, 7, 8, 9, 11, 15, 16, 18}
 
 
 def orange(x,y,r):
@@ -86,21 +86,51 @@ def home(n):
         if n==21:
             box(1258,317,146,134,b,12,4)
             tag(1166,256,'察觉门槛',b,238,cue(3))
-        foot(2 if n==1 else 1,-1)
+        if n==1:
+            tag(479,662,'假如直飞  ·  450 m/s',mint,691,1,41)
+            tag(940,662,'2.2 ms',gold,328,1,54)
+            tag(1312,662,'能闻到吗？',ice,447,cue(2),42)
+            tag(805,734,'空气分子的练习速率',gray,700,1,35)
+        else:foot(1,-1)
     elif n==2:
+        bracket(170,280,814,280,b)
+        tag(492,215,'1 m',b,z=45)
+        line(170,400,814,400,g.sub,3)
         u=during(1,3)
-        bracket(173,258,815,258,b)
-        tag(492,201,'1 m',b,z=33)
-        line(173,400,815,400,g.sub,2)
-        point(173+642*u,400,o,18)
-        tag(469,563,'假如中途一次都不碰',o,664,cue(3),33)
-        side('取平均速率 450 m/s',3,4)
+        for j in range(8):
+            x=170+644*j/7
+            if j/7<u:dot(x,400,7,b,a=.45)
+        g.ball(170+644*u,400,23,o)
+        tag(492,544,'假设空气分子一路直飞',g.ink,720,1,42)
+        tag(492,633,'速率 450 m/s',b,604,1,49)
+        tag(1190,242,'直飞 1 m',b,600,1,43)
+        tag(1190,356,'约 2.2 ms',o,600,1,80)
+        tag(1190,451,'1 ÷ 450 ≈ 0.0022 s',g.ink,640,1,39)
+        line(904,515,1484,515,b,2,.7)
+        tag(497,339,f'{u:.2f} m',ice,425,1,37)
+        tag(1190,598,'闻到橙香也只用这么久？',g.ink,635,1,43)
+        tag(1190,683,'中间会碰到谁？',o,573,cue(-1),41)
     elif n==3:
-        orange(270,439,139)
-        for j in range(3):
-            for k in range(4):g.ball(518+j*105,253+k*112,27,b)
-        tag(612,686,'空气硬球模型',b,401,cue(3))
-        side('先把两种粒子分清',3,4)
+        if g.T<4.93:
+            orange(288,432,148)
+            tag(303,663,'气味分子',gold,z=44)
+            tag(610,438,'≠',ice,z=69)
+            for j in range(3):
+                for k in range(3):g.ball(823+j*119,302+k*119,35,b)
+            tag(975,663,'空气分子',b,z=44)
+            tag(1327,391,'大小不同',ice,365,cue(2),43)
+            tag(1327,494,'质量不同',ice,365,cue(2,1.8),43)
+        else:
+            box(119,172,749,538,PAPER,18)
+            box(149,196,9,485,TEAL,3)
+            txt(225,260,'上册  ·  第 39–44 页',41,TEAL,-1,1)
+            txt(225,370,'§1.7　分子的碰撞频率',48,navy,-1,1)
+            txt(225,454,'与平均自由程',48,navy,-1,1)
+            for i in range(3):line(225,542+i*41,774-98*(i==2),542+i*41,navy,7,.16)
+            for j in range(3):
+                for k in range(3):g.ball(1037+j*166+16*cos(g.T+2*j+k),271+k*125+9*sin(k-3*j+g.T),29,b)
+            tag(1210,632,'同种硬球模型',b,620,1,45)
+            tag(1210,699,'平均能直走多远？',gold,643,cue(-1),43)
 
 def paths(n):
     a,b,o,d=colors()
@@ -121,8 +151,42 @@ def paths(n):
         return
     P=[(173,337),(251,243),(381,295),(431,426),(576,357),(603,239),(753,331),
        (681,508),(516,566),(377,527),(288,422)]
-    if n==6:P=[(x,235+(y-235)*.68) for x,y in P]
+    if n==6:
+        P=[(175+(x-173)*.84,246+(y-239)*.84) for x,y in P]
+        # Rotate the links as rigid rods, preserving arc length at every instant.
+        L=sum(hypot(X-x,Y-y) for (x,y),(X,Y) in zip(P,P[1:]))
+        f=cue(1,3.15)
+        h=cue(1,.85)
+        A=173
+        now=0
+        path(P,b,5)
+        for x,y in P:point(x,y,b,8)
+        for j,((x,y),(X,Y)) in enumerate(zip(P,P[1:])):
+            seg=hypot(X-x,Y-y)
+            C=mix((x+X)/2,A+now+seg/2,f)
+            D=mix((y+Y)/2,601,f)
+            theta=atan2(Y-y,X-x)*(1-f)
+            dx,dy=seg*cos(theta)/2,seg*sin(theta)/2
+            line(C-dx,D-dy,C+dx,D+dy,a if j%2 else b,9,.88*h)
+            now+=seg
+        g.ball(*P[-1],14,gold)
+        arr(*P[0],*P[-1],o,6)
+        direct=hypot(P[0][0]-P[-1][0],P[0][1]-P[-1][1])
+        tag(1125,232,'同一把尺  ·  原长展开',g.ink,725,1,43)
+        tag(1125,353,'路程  ≈  位移大小的',b,703,cue(2),46)
+        tag(1125,445,f'{L/direct:.1f} 倍',o,538,cue(3),67)
+        if cue(4)>.02:
+            for k,(x,y) in enumerate(P[1:-1]):
+                w=clamp(10*during(4,5)-k)
+                if w:dot(x,y,18,gold,3,w)
+            tag(1125,531,'转弯处发生了什么？',g.ink,616,cue(4),38)
+        if f>.996:bracket(A,666,A+direct,666,o,5)
+        tag(822,704,'青蓝   各段总长       金色   两端直线距离',g.ink,1198,1,40)
+        return
     length=sum(hypot(X-x,Y-y) for (x,y),(X,Y) in zip(P,P[1:]))
+    if n==5:
+        for (x,y),(X,Y) in zip(P,P[1:]):dash(x,y,X,Y,b,2,.37)
+        g.ball(*P[0],13,gold)
     u=during(1,2) if n==5 else 1
     position=u*length
     start=0
@@ -135,16 +199,20 @@ def paths(n):
             point(x,y,b,6)
             if show>=1:point(X,Y,b,6)
             if show<1 or j==len(P)-2:g.ball(*end,13,gold)
-        if n==6 and cue(1)>.01:
-            f=cue(1,2.16)
-            line(mix(x,138+666*start/length,f),mix(y,604,f),
-                 mix(X,138+666*(start+s)/length,f),mix(Y,604,f),a if j%2 else b,8,.85)
         if n==14:
-            dot(x,y,14,o,3,clamp(during(3,4)*11-j))
+            dot(X,Y,14,o,3,clamp(during(2,4)*11-j))
         start+=s
-    if n==5 and cue(3)>.1 or n==6:arr(*P[0],*P[-1],o,5)
+    if n==5 and cue(3)>.1:arr(*P[0],*P[-1],o,5)
     tag(465,673,{5:'青色折线　·　橙色位移',6:'把每一段排在一起',14:'数清总路程和碰撞数'}[n],g.ink,674,cue(2))
-    side('跟着金点走',2,-1)
+    if n==14:
+        tag(1171,222,'邻居也在动',g.ink,678,1,45)
+        tag(1171,319,'每秒平均路程    v均 × 1 s',b,655,cue(2),41)
+        tag(1171,412,'z = √2 z₀ = √2 nσv均',o,713,cue(3,.35),51)
+        line(887,479,1466,479,g.sub,3,cue(3))
+        tag(1171,565,'λ = v均 / z',b,640,cue(4),61)
+        tag(1171,685,'平均自由程',g.ink,600,cue(-1),42)
+    else:
+        side('跟着金点走',2,-1)
 
 def target(n):
     a,b,o,d=colors()
@@ -177,6 +245,24 @@ def target(n):
         tag(433,688,'碰撞截面的半径为 d',b,608)
         side('沿飞行方向看过去',3,-1)
     else:
+        if n==10 and cue(-1)>.06:
+            pts=[(149,339),(412,542),(455,264),(668,509),(773,234)]
+            for j,((x,y),(X,Y)) in enumerate(zip(pts,pts[1:])):
+                angle=atan2(Y-y,X-x)
+                local(x,y)
+                g.c.rotate(angle)
+                length=hypot(X-x,Y-y)
+                box(0,-39,length,78,b,a=.22)
+                for sign in (-1,1):line(0,39*sign,length,39*sign,b,3)
+                ellipse(0,0,13,39,a,3)
+                ellipse(length,0,13,39,b,3)
+                line(0,0,length,0,g.ink,2,.65)
+                g.c.restore()
+            tag(480,666,'忽略拐角的重叠',b,763,1,42)
+            tag(1180,273,'分段相加',g.ink,629,1,44)
+            tag(1180,391,'扫过体积 ≈ σ × 路程',o,637,1,48)
+            tag(1180,536,'平均目标数 ≈ nσL',g.ink,637,1,42)
+            return
         width=538*(during(1,2) if n==10 else during(1,3))
         x,y=191,397
         box(x,y-126,width,252,b,a=.18)
@@ -189,43 +275,88 @@ def target(n):
         ellipse(x+width,y,47,126,b,a=.28)
         ellipse(x+width,y,47,126,b,4)
         bracket(x,605,x+width,605,o)
-        tag(449,676,'路长' if n==10 else '1 秒的平均路程',o,494)
-        side('画出目标区',2,4)
+        if n==10:
+            tag(449,676,'路长  L',o,494,1,43)
+            tag(1170,246,'圆面面积  σ',g.ink,619,1,43)
+            tag(1170,367,'扫过体积   σL',o,660,cue(2),58)
+            tag(1170,489,'数密度 n   每立方米的球数',g.ink,692,cue(2),42)
+            tag(1170,606,'平均目标数   nσL',b,686,cue(3),50)
+        else:
+            tag(449,676,'1 秒的平均路程',o,494)
+            side('画出目标区',2,4)
 
 def other_balls(n):
     a,b,o,d=colors()
     if n==12:
-        for j in range(2):
-            t=during(1,2) if not j else during(3,3)
-            y=245+223*j
-            tag(221,y,'同向' if j==0 else '迎面',g.ink,183,z=37)
-            x=399+363*t
-            X=721+363*t if not j else 1172-363*t
-            line(308,y,1369,y,g.sub,2)
-            for xx,q,direction in ((x,b,1),(X,o,1 if not j else -1)):
-                if abs(X-x)>187 or not j:arr(xx,y,xx+92*direction,y,q,5)
-                point(xx,y,q,21)
-            bracket(x,y+74,X,y+74,g.sub)
-        foot(2,3)
+        tag(800,178,'两支等长的速度箭头   ·   速率都是 v',g.ink,1327,1,44)
+        for j,x in enumerate((334,805,1276)):
+            if j:line(x-242,236,x-242,676,g.sub,2,.32)
+            q=('同向','迎面','垂直')[j]
+            hit=(2,4,6)[j]
+            tag(x,280,q,b,421,1,43)
+            if g.playing[hit-1][0]<=g.T<g.playing[(4,6,0)[j]-1][0] or j==2 and cue(hit)>.05:
+                line(x-65,324,x+65,324,o,5,cue(hit,.6))
+            if j<2:
+                y=451
+                if j==0:
+                    for Y,c in ((407,b),(501,o)):arr(x-86,Y,x+88,Y,c,7)
+                    line(x+88,411,x+88,496,g.sub,2,.68)
+                else:
+                    arr(x,y,x+174,y,b,7)
+                    arr(x,y,x-174,y,o,7)
+                    bracket(x-174,y+61,x+174,y+61,g.ink)
+            else:
+                y=533
+                line(x-48,y-35,x-48,y,g.sub,3)
+                line(x-84,y-35,x-48,y-35,g.sub,3)
+                arr(x-84,y,x-84,y-174,b,7)
+                arr(x-84,y,x+90,y,o,7)
+                if cue(-3)>.015:
+                    f=cue(-3,1.2)
+                    arr(x+90,y,x+90-174*f,y-174*f,g.ink,6)
+            tag(x,647,['0','2v','√2 v'][j],o,384,cue((2,4,-1)[j],.5),60)
+        tag(800,726,'相对速率   ·   观察速度矢量之差',g.ink,1380,1,38)
     else:
-        xy=graph(134,602,697,377,[(-3,'−3'),(0,'0'),(3,'3')],[],'速度分量（归一化）','概率密度',-4,4,0,.44)
-        for j,q in enumerate([b,o]):
-            sd=sqrt(1+j)
-            f=lambda v:exp(-.5*(v/sd)**2)/(sqrt(2*pi)*sd)
-            curve(xy,f,-4,4 if not j else -4+8*cue(2,1.6),q,5)
-            tag(704,243+66*j,['单颗','两颗之差'][j],q,221,cue(1+j))
-        side('两颗硬球都在动',3,-1)
+        def pr(u,s):
+            return exp(-.5*(u/s)**2)/(sqrt(2*pi)*s)
+        xy=graph(126,582,623,320,[(-3,'−3'),(0,'0'),(3,'3')],[],'','',-4,4,0,.455,fs=33)
+        tag(125+132,201,'概率密度',g.sub,398,1,40)
+        tag(448,677,'速度分量 / 单颗标准差',g.ink,731,1,38)
+        curve(xy,lambda v:pr(v,1),-4,4,b,6)
+        p=cue(5,1.7)
+        if p>.03:curve(xy,lambda v:pr(v,sqrt(2)),-4,4,o,6,p)
+        tag(646,280,'单颗',b,249,1,37)
+        tag(656,355,'两颗之差',o,260,p,37)
+        if p>.02:
+            k=mix(1,sqrt(2),p)
+            bracket(*xy(-k,.093),*xy(k,.093),o)
+        tag(1132,204,'同种稀薄气体  ·  热平衡',g.ink,696,1,42)
+        tag(1132,293,'独立的高斯分量相减',b,680,cue(4),41)
+        u=during(1,4)
+        xx,yy=xy(-2.6+4.9*u,pr(-2.6+4.9*u,1))
+        line(xx,yy,xx,582,b,3,.54*(1-p))
+        dot(xx,yy,10,b,a=1-p)
+        tag(1132,383,'方差 ×2    标准差 ×√2',o,719,cue(6),48)
+        for j,c in enumerate((b,a,d)):
+            x=866+196*j
+            tag(x,465,'xyz'[j],c,80,1,39)
+            L=103*mix(1,sqrt(2),cue(-2,1.4))
+            line(x-51,530,x-51+L,530,c,10)
+            line(x+52,500,x+52,557,g.ink,3)
+        tag(1142,609,'三轴同比例放大',g.ink,687,cue(-2),42)
+        tag(1142,693,'平均相对速率 = √2 × 平均速率',o,715,cue(-1),48)
 
 def measure(n):
     a,b,o,d=colors()
     if n==15:
-        tag(436,303,'v均',b,372,cue(1),52)
-        tag(436,484,'√2 nπd² v均',b,565,cue(1),52)
+        tag(436,303,'v均',b,372,1,52)
+        tag(436,484,'√2 nπd² v均',b,565,1,52)
         line(137,392,757,392,g.sub,3)
         for X,Y in ((432,303),(549,484)):
             line(X-44,Y+37,X+57,Y-36,o,6,cue(2))
         tag(447,638,'z = √2 nσv均',o,563,cue(3),38)
         side('路程除以碰撞次数',2,-1)
+        if cue(3)>.01:line(1293,445,1388,445,b,5,cue(3))
     elif n==16:
         for j in range(4):
             for i in range(5):
@@ -234,8 +365,11 @@ def measure(n):
                 dot(x,y,34,b if (i,j)!=(2,1) else o,a=.54)
         bracket(183,185,251,185,b)
         tag(315,185,'d',b)
-        tag(473,696,'相同大小　·　示意',g.sub)
-        side('室温附近的练习数',2,4)
+        tag(473,696,'同种硬球  ·  示意',g.ink,700,1,41)
+        tag(1187,231,'室温附近的练习数',g.ink,658,1,44)
+        tag(1187,370,'d = 0.37 nm',o,660,cue(2),59)
+        tag(1187,506,'n = 2.5 × 10²⁵ m⁻³',b,711,cue(3),49)
+        tag(1187,628,'平均速率 450 m/s',g.ink,672,cue(5),43)
     elif n==17:
         lengths=[46,104,32,18,155,72,34,67]
         h=m.path_length()*1e9
@@ -243,30 +377,50 @@ def measure(n):
         dash(X,197,X,611,o,3)
         for j,v in enumerate(lengths):
             y=227+52*j
-            line(191,y,191+3.74*v*cue(1+j//2,.88),y,b,6)
-            point(191,y,b,7)
-        tag(465,675,'示意样本　·　长短不一',g.sub,556)
-        tag(X,170,'均值',o)
-        side('理论平均自由程',1,2,extra=f'保留两位小数约 {h:.2f} nm')
+            f=1 if j==0 else cue(1+j//2,.88)
+            if f>.025:
+                line(191,y,191+3.74*v*f,y,b,6)
+                point(191,y,b,7)
+        tag(477,697,'8 段示例  ·  长度 / nm',g.ink,740,1,41)
+        tag(X,165,'样本均值 66 nm',o,584,1,42)
+        tag(1186,219,'同种硬球模型',g.ink,690,1,44)
+        tag(1186,341,f'理论值  {h:.2f} nm',o,707,cue(1),52)
+        tag(1186,450,'1 nm = 10⁻⁹ m',b,706,cue(2),45)
+        tag(1186,571,'均值描述整组',ice,720,cue(3),42)
+        tag(1186,646,'单段可长可短',ice,720,cue(4),45)
+        for k in (0,50,100,150):
+            xx=191+3.74*k
+            line(xx,619,xx,632,g.sub,2)
+            tag(xx,655,str(k),g.sub,93,1,32)
+        line(191,619,782,619,g.sub,3)
     elif n==18:
         tag(447,262,'450 m/s',a,592,1,56)
         line(131,369,761,369,g.sub,3)
         tag(450,453,'65.76 × 10⁻⁹ m',b,628,cue(2),45)
-        num=round(m.frequency()/1e8*during(2,4))
-        number(447,623,num,'亿次 / 秒',o,55,614,cue(3))
-        side('看每颗球的平均值',3,4)
+        tag(1183,213,'同种硬球模型  ·  单颗平均',g.ink,736,1,42)
+        tag(1183,355,'z = v均 / λ',o,697,cue(2),56)
+        tag(1183,484,'约 6.8 × 10⁹ s⁻¹',b,707,cue(3),57)
+        tag(1183,610,f'约 {m.frequency()/1e8:.0f} 亿次 / 秒',o,708,cue(4,.24,.23),60)
+        if cue(5)>.01:
+            bracket(155,612,732,612,g.sub)
+            tag(451,683,'直走 1 m？',g.ink,662,cue(5),44)
     else:
         for j,q in enumerate((a,b)):
             X=166+700*j
             box(X,198,586,269,q,8,4)
-            f=1/(1+j*cue(1,1.3))
+            f=1/(1+j*(cue(1,1.3) if n==19 else 1))
             gas(X+8,212,570,247,round(28*f),r=7,scale=.64)
-            tag(X+286,550,'n' if not j else 'n / 2',q,555,cue(1),37)
-            if n==20:
-                l=218*(1+j*cue(3,1.11))
+            den='n' if not j else ('减半中' if n==19 and cue(1,1.3)<.99 else 'n / 2')
+            tag(X+(286 if n==19 else 414),554,den,q,310,1,43)
+            if n==20 and cue(3)>.01:
+                l=218*(1+j)
                 bracket(X+15,498,X+15+l,498,o)
-                tag(X+93,553,f'{round(m.path_length(m.N/(j+1))*1e9)} nm',o,166,cue(3))
-        foot(1 if n==19 else 3,-1)
+                tag(X+139,554,f'{round(m.path_length(m.N/(j+1))*1e9)} nm',o,210,cue(3,.35),42)
+        if n==19:
+            tag(800,155,'同体积  ·  同温  ·  同种硬球',g.ink,1250,1,41)
+            tag(800,674,'数密度减半，平均能走多远？',o,1373,cue(4),47)
+        else:
+            tag(800,675,'单颗球的碰撞频率减半，平均自由程翻倍',g.ink,1393,cue(2),46)
 
 def scene(n):
     if n<=3 or n>=21:home(n)
@@ -276,9 +430,9 @@ def scene(n):
     else:measure(n)
 
 def closing():
-    f=1-.47*during(3,5)
+    f=1-.5*during(3,5)
     piston(1064,559,302,294,f,24)
-    tag(1222,605,'空间越来越小',gold,552,cue(3))
+    tag(1222,605,'气体量、温度不变',gold,600,cue(3),41)
 
 def poster():
     for j in range(3):
@@ -293,6 +447,27 @@ def poster():
 
 
 def frame(row,t,burn=True):
+    if row["id"]==23:
+        def revisit():
+            if cue(3)<.08:
+                orange(225,404,112)
+                line(115,516,1456,516,g.sub,7)
+                line(1369,288,1369,510,mint,6)
+                poly([(1369,288),(1434,311),(1369,342)],mint)
+                dash(348,396,1369,396,gray)
+                P=[(354,396),(503,305),(756,414),(670,224),(912,343),(805,472),(516,408),(693,314),(442,362)]
+                path(P,mint,5)
+                g.ball(*P[-1],14,gold)
+                tag(910,180,'一直向前  ·  1 m 约需 2.2 ms',ice,1312,1,44)
+                tag(795,610,'频繁碰撞，走得远也可能还在原处',gold,1414,1,50)
+                tag(795,704,'闻到还需局部浓度达到门槛',ice,1240,1,42)
+            else:
+                tag(467,253,'下一集    §1.8    实际气体',mint,783,1,42)
+                tag(460,393,'体积减半',ice,730,1,68)
+                tag(464,506,'压强会翻倍吗？',gold,788,1,58)
+                closing()
+                endline()
+        return g.compose(row,t,TITLES[-1],revisit,paper=False,burn=burn)
     return compose(row,t,scene,PAPER_SHOTS,closing,burn)
 
 if __name__=='__main__':

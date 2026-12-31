@@ -174,6 +174,8 @@ def finish(out, plan, lock, rows, jobs, silent=False):
 
 def compare(before, after, oldrows, rows, actions, remixed=False):
     metrics = {"segment": [], "recording": [], "pcm": [], "gain": [], "timing": []}
+    if after.get("silent"):
+        metrics = {"segment": [], "timing": []}
     shifts = {}
     old = dict(zip(before["order"], oldrows, strict=True))
     for i, r in zip(after["order"], rows, strict=True):
@@ -249,9 +251,17 @@ def report(out, base, before, after, oldrows, rows, actions, stats, points):
         f"<h1>{title}</h1>",
     ]
     group = stats["identical"]
-    content.append(
-        f"<strong>逐镜相同　画面 {len(group['segment'])}　原录音 {len(group['recording'])}　混音前 PCM {len(group['pcm'])}　固定增益 {len(group['gain'])}</strong>"
-    )
+    if after.get("silent"):
+        content.append(
+            f"<strong>无声校读　相同画面 {len(group['segment'])}　相同时长及句点 {len(group['timing'])}</strong>"
+        )
+        labels["voice"] = "重排口播时长"
+    else:
+        content.append(
+            f"<strong>逐镜相同　画面 {len(group['segment'])}　原录音 {len(group['recording'])}　混音前 PCM {len(group['pcm'])}　固定增益 {len(group['gain'])}</strong>"
+        )
+
+
     content.append(
         "<p>画面按源片段的 SHA-256 核对。增删镜头后，播放副本另行更新角标和进度条。时码随前镜长度平移。</p>"
     )

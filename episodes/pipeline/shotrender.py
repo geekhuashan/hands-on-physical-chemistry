@@ -66,6 +66,7 @@ def render_one(task):
 
         art.W, art.H = width, height
     g.W, g.H = width, height
+    g.voiced_cut = not plan.get("_silent", proof)
     g.COUNT = len(plan.get("shotIds", plan.get("shots", []))) or cfg.COUNT
     g.base_key = None
     if number == 1:

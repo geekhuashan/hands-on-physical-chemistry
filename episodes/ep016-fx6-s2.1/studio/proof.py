@@ -1,4 +1,4 @@
-"""Make the 5-page shot list from the checked silent or voiced film. No hosted services needed."""
+"""Make a paginated shot list from the checked silent or voiced film. No hosted services needed."""
 
 import argparse
 import base64
@@ -31,6 +31,7 @@ SAMPLE = [
     0.86,
     0.95,
     0.71,
+    0.95,
     0.92,
     0.93,
 ]
@@ -38,16 +39,33 @@ HEADINGS = [
     "同样三千克水，兑完怎么差了八度多？",
     "从一滴水，退回到秤和温度计",
     "把两份热水分开，一格一格算",
-    "换一只厚盆，再试一次",
+    "在温标上读出八度多，再换一只厚盆",
     "知道最后几度，还缺哪一步？",
+    "从盆里的水到瓶里的反应",
 ]
 TIPS = [
     "两支温度计亮出读数后，先留一拍。等书页翻过去，再揭开秤上的数字。",
     "看清圈内的两份水，再听条件。温标上的一格，对应一千克水升高一度所需的能量。",
     "留意镜 09 落下的两格。换成两份冷水后，温度升降的比例跟着反过来。",
-    "镜 15 加出的 0.20 kg 代表盆的热容，水量没变。镜 16 的反向箭头是一种假设。",
-    "镜 18 用同一配方比较搅动和静置。镜 19 换回开场两种配方，镜 20 再把盆换成汤勺。",
+    "同一总质量下，读出两点间的温差。镜 15 加出的 0.20 kg 是盆的水当量。",
+    "镜 16 换成两边各 1.5 kg。反向箭头是一种假设。搅动和静置用同一配方。",
+    "镜 18a 只勾两条。镜 19 换回开场两种配方，镜 20 把盆换成汤勺。",
 ]
+IDS = cut.PLAN["shotIds"]
+# Start a page at a change of experiment. Extra pictures continue on the next page.
+ANCHORS = ["1", "5", "9", "12", "16", "18a"]
+PAGES = []
+for index, key in enumerate(IDS):
+    if not PAGES or key in ANCHORS or len(PAGES[-1]) == 4:
+        PAGES.append([])
+    PAGES[-1].append(index)
+
+
+def span(j):
+    first, last = PAGES[j][0], PAGES[j][-1]
+    return IDS[first].zfill(2) + "–" + IDS[last].zfill(2)
+
+
 CSS = """
 @page{size:A4;margin:0}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -161,30 +179,30 @@ def panel(row, text, image):
     alt = escape(cut.PLAN["shots"][n - 1][0])
     return f"""<div class='panel'>
        <img alt='{alt}' src='{image}'>
-       <div class='info'><div class="clock"><b>镜 {n:02}</b>{clock(row["start"])}
+       <div class='info'><div class="clock"><b>镜 {IDS[n - 1].zfill(2)}</b>{clock(row["start"])}
        <span>{row["frames"] / cut.FPS:.1f} 秒</span></div>
        <p class='copy'>{escape(text)}</p></div></div>"""
 
 
 def page_html(j, panels, links, *, voiced=False):
     label = "逐镜审听" if voiced else "逐镜校读"
-    version = cut.PLAN["version"] if voiced else "v2.0.0-rc.1"
+    version = cut.PLAN["version"] + ("" if voiced else "-rc.1")
     stage = "配音审听版" if voiced else "无声校读版"
     script = "实录旁白" if voiced else "待录的原稿"
     buttons = {**NAV, "film": "配音片"} if voiced else NAV
     nav = "".join(
         f'<a href="{escape(links[k])}">{title}</a>' for k, title in buttons.items() if k in links
     )
-    track = "".join('<i class="on"></i>' if i // 4 == j else "<i></i>" for i in range(len(panels)))
-    frames = "".join(panels[4 * j : 4 * j + 4])
+    track = "".join('<i class="on"></i>' if i in PAGES[j] else "<i></i>" for i in range(len(panels)))
+    frames = "".join(panels[i] for i in PAGES[j] if i < len(panels))
     return f"""<section class="sheet">
     <div class="head"><b>动手学物理化学　/　花衫</b>
     <span>第二章　热力学第一定律　 ·　§2.1　/　EP. 016　/　文章 037</span></div>
-    <div class="mast"><b>{label}　/　{j * 4 + 1:02}–{j * 4 + 4:02}</b><nav>{nav}</nav></div>
+    <div class="mast"><b>{label}　/　{span(j)}</b><nav>{nav}</nav></div>
     <h1>{HEADINGS[j]}</h1><p class="gaze">{TIPS[j]}</p><div class="track">{track}</div>
     {frames}
     <p class='tipline'><b>修改时</b>　写下镜号、原话和希望调整的地方。左侧为片中截图，右侧为{script}。</p>
-    <div class="tail"><span>{stage}　·　私有　·　{escape(version)}　/　镜头起点以分、秒标记</span><b>{j + 1:02}　/　05</b></div>
+    <div class="tail"><span>{stage}　·　私有　·　{escape(version)}　/　镜头起点以分、秒标记</span><b>{j + 1:02}　/　{len(PAGES):02}</b></div>
     </section>"""
 
 
@@ -235,17 +253,17 @@ def save_checked(raw, rows, lines, links, target, *, voiced=False):
             label = "逐镜审听" if voiced else "逐镜校读"
             doc.set_metadata({"title": f"第 16 集 · {label} · 热力学概论", "author": "花衫"})
             doc.set_toc(
-                [[1, f"镜 {j * 4 + 1:02}–{j * 4 + 4:02}　{t}", j + 1] for j, t in enumerate(HEADINGS)]
+                [[1, f"镜 {span(j)}　{t}", j + 1] for j, t in enumerate(HEADINGS)]
             )
             doc.save(draft, garbage=4, deflate=True)
         with pdf.open(draft) as doc:
             for i, page in enumerate(doc):
-                if len(page.get_images()) != 4 or sorted(
+                if len(page.get_images()) != len(PAGES[i]) or sorted(
                     x.get("uri", "") for x in page.get_links()
                 ) != sorted(links.values()):
                     raise ValueError(f"第 {i + 1} 页图片数或链接不符")
                 text = compact(page.get_text())
-                for j in range(i * 4, i * 4 + 4):
+                for j in PAGES[i]:
                     if compact(lines[j]) not in text or clock(rows[j]["start"]) not in text:
                         raise ValueError(f"镜 {j + 1} 口播或起点不符")
         draft.replace(target)
@@ -268,7 +286,7 @@ def main():
     else:
         rows = cut.estimated()
         folder = cut.OUT
-    if len(rows) != len(SAMPLE) or len(rows) != 4 * len(HEADINGS) or len(HEADINGS) != len(TIPS):
+    if len(rows) != len(SAMPLE) or len(PAGES) != len(HEADINGS) or len(HEADINGS) != len(TIPS):
         raise ValueError("镜数变化，请先检查每页提示和截图位置")
     verify.check(folder, voiced=args.voiced)
     lines = [r[1] for r in cut.read_script()]

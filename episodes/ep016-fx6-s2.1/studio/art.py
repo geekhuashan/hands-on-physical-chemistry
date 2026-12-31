@@ -40,7 +40,7 @@ def label(x, y, s, q=ice, a=1, z=37, w=700, align=0, *, serif=False):
 
 
 def foot(s=BASE, a=1):
-    label(800, 719, s, gray, a, 29, 1450)
+    label(800, 715, s, ice, a, 42, 1490)
 
 
 def temp(v):
@@ -229,13 +229,15 @@ def pair(kind):
         if span > 0.005:
             line(717, 504, 717 + 166 * span, 504, gold, 6)
     elif kind == "answer":
-        label(800, 420, f"≈ {m.A - m.B:.2f} °C", gold, cue(6), 36, 198)
+        label(767, 188, "按未舍入值算", ice, cue(5), 42, 316)
+        label(800, 366, "25 °C ÷ 3", ice, cue(6), 36, 194)
+        label(800, 425, f"≈ {m.A - m.B:.2f} °C", gold, cue(6), 37, 202)
         a = cue(2)
         b = cue(3)
-        label(372, 713, "绝热混合模型", mint, 1, 32)
-        label(950, 713, "同一比热容，忽略盆、探针、蒸发与搅动功", gray, b, 30, 870)
+        label(302, 713, "绝热混合模型", mint, 1, 44, 415)
+        label(986, 713, "等比热，忽略盆和探针吸热、蒸发与搅动功", ice, b, 42, 1020)
         if a > 0.01:
-            line(266, 743, 266 + 212 * a, 743, mint, 3)
+            line(174, 745, 174 + 256 * a, 745, mint, 3)
         return
     foot()
 
@@ -362,7 +364,7 @@ def follow():
     line(400, 408, 918, 616, GLASS, 2, 0.5 * a)
     dot(400, 408, 16, ice, 4, 0.8 * a)
     lens(1046 - 200 * (1 - a), 414, 158 + 86 * a, cue(3) * (1 - cue(5)), g.T)
-    label(1046, 719, "分子运动示意", gray, 1, 28)
+    label(1046, 715, "分子运动示意", ice, 1, 42)
     label(362, 666, "追踪一个分子？", gold, a * (1 - cue(5)), 40)
 
 
@@ -384,7 +386,7 @@ def macro():
             line(857, 398, 857 + 460 * b, 398, gray, 3, 0.56)
         label(1087, 474, "整份水的性质", gold, cue(5), 51, 670, serif=True)
         label(1087, 584, "宏观量", mint, cue(6), 62)
-        foot("从宏观量出发，用实验规律推断结果", cue(7))
+        foot("从宏观量出发，用实验规律推断结果", cue(6))
 
 
 def boundary():
@@ -403,7 +405,7 @@ def boundary():
         if k > 0.01:
             line(1082, y - 2, 1093, y + 10, mint, 5, k)
             line(1093, y + 10, 1117, y - 18, mint, 5, k)
-        label(1144, y, s, ice, k, 40, 395, -1)
+        label(1144, y, s, ice, k, 42, 405, -1)
     p = during(6, 7)
     if p > 0.025:
         arr(465, 449, 465 + 207 * p, 449, gold, 7)
@@ -481,7 +483,14 @@ def units():
     with layer():
         g.c.rectangle(0, 124, 1600 * shift, 639)
         g.c.clip()
-        columns(2, [m.HOT, m.HOT, m.COLD], True)
+        label(542, 160, "格子表示比 20 °C 多出的能量", gold, 1, 43, 899)
+        with layer(x=50, y=65, scale=0.91):
+            columns(2, [m.HOT, m.HOT, m.COLD], True)
+            x = CENTRES[2]
+            box(x - 85, 299, 170, 218, navy, 10)
+            label(x, 349, "水还在", COOL, 1, 44, 169)
+            label(x, 414, "多出的", ice, 1, 41, 168)
+            label(x, 472, "能量是 0", ice, 1, 41, 169)
         label(1262, 230, "1 kg 水", ice, 1, 53, 450)
         label(1262, 330, "升高 1 °C", gold, cue(4), 46)
         a = cue(5)
@@ -490,7 +499,7 @@ def units():
         k = cue(6)
         if k > 0.005:
             box(1172, 560, WIDTH, DY, gold, 2, a=k)
-            box(CENTRES[2] - WIDTH / 2, BOTTOM - DY, WIDTH, DY, gold, 2, a=k)
+            # The key lives outside the graph. The 20 °C column must still show zero.
         label(1262, 626, "一小格", gold, k, 39)
         foot("等比热模型  ·  以 20 °C 为起点，每列代表 1 kg 水")
 
@@ -542,21 +551,25 @@ def meet():
     p = during(2, 4)
     end = cue(5)
     convergence(2, p, end)
-    label(1260, 222, "相差 25 °C", ice, 1, 48, 483)
-    label(1260, 337, "热水降一份", HOT, cue(2), 44)
-    label(1260, 421, "冷水升两份", COOL, cue(3), 44)
+    label(1260, 222, "初温差 25 °C", ice, 1, 48, 483)
+    label(1260, 337, "热水降一段", HOT, cue(2), 44)
+    label(1260, 421, "冷水升两段", COOL, cue(3), 44)
     label(1260, 566, "≈ " + temp(m.A), gold, cue(7), 61, 486)
-    foot("左盆  ·  绝热混合模型  ·  等比热，色块表示相对 20 °C 的能量差")
+    foot("左盆 · 绝热、等比热 · 每列表示比 20 °C 多出的能量")
 
 
 def swap():
-    p = 0.12 * during(4, 5) + 0.88 * during(6, 6)
+    # 2 K is 12% of the full 50/3 K fall. Hold the integer readings until cue 6.
+    p = 0.12 * during(4, 4) + 0.88 * during(6, 6)
     convergence(1, p, cue(7))
-    label(1260, 221, "一份分给两份", ice, cue(1), 44, 491)
-    label(1260, 337, "热水降两份", HOT, cue(4), 44)
-    label(1260, 421, "冷水升一份", COOL, cue(5), 44)
+    label(1260, 221, "一份热水、两份冷水", ice, cue(1), 44, 517)
+    landed = cue(7, 0.28, -0.35)
+    label(1260, 337, "热水每降 2 °C", HOT, cue(4) * (1 - ease(landed * 2)), 48)
+    label(1260, 421, "冷水各升 1 °C", COOL, cue(5) * (1 - ease(landed * 2)), 48)
+    label(1260, 337, "热水降两段", HOT, ease(landed * 2 - 1), 48)
+    label(1260, 421, "冷水各升一段", COOL, ease(landed * 2 - 1), 48)
     label(1260, 566, "≈ " + temp(m.B), gold, cue(7), 61, 486)
-    foot("右盆  ·  绝热混合模型  ·  等比热，色块表示相对 20 °C 的能量差")
+    foot("右盆 · 绝热、等比热 · 每列表示比 20 °C 多出的能量")
 
 
 def graph(hot, both=0, middle=0):
@@ -620,7 +633,7 @@ def diagram():
     label(1281, 430, f"热水 {hot:.1f} kg", HOT, cue(2), 40, 426)
     label(1281, 511, "替换了三分之一", gold, cue(6), 36, 439)
     label(1281, 598, "25 °C ÷ 3", ice, cue(7), 49, 428)
-    foot("绝热混合模型  ·  45 °C 热水替换 20 °C 冷水，比热容取相同常数")
+    foot("绝热、等比热 · 用 45 °C 热水替换 20 °C 冷水")
 
 
 def average():
@@ -632,7 +645,7 @@ def average():
     label(1280, 428, "45 °C × ½", HOT, cue(3), 43)
     label(1280, 504, "＋ 20 °C × ½", COOL, cue(4), 43)
     label(1278, 605, "按质量加权平均", gold, cue(6), 40, 452)
-    foot("绝热混合模型  ·  两份水的比热容相同，终温取决于各自的质量份额")
+    foot("绝热、等比热 · 终温由冷热水的质量占比决定")
 
 
 def cold_rim():
@@ -676,10 +689,10 @@ def weigh_rim():
     box(913, 388, 451, 70, COOL, 7)
     if k > 0.001:
         box(1368, 388, 88 * k, 70, gold, 7)
-    label(1138, 423, "1 kg", navy, 1, 38)
+    label(1138, 423, "冷水 1 kg", navy, 1, 43)
     label(1185, 522, "冷侧合计相当于 1.20 kg 水", ice, cue(3), 35, 665)
     label(1185, 622, f"{temp(m.A)}    →    {temp(m.HEAVY)}", gold, cue(6), 50, 650)
-    foot("绝热混合模型  ·  盆与冷水同温，水的比热容取相同常数")
+    foot("绝热、等比热 · 盆的初温与冷水相同")
 
 
 def contact(mode):
@@ -704,10 +717,10 @@ def contact(mode):
             line(300 * a, -93, 300 * a, 128, GLASS, 7, 0.88)
             line(-300, 131, 300, 131, GLASS, 7, 0.88)
             if normal:
-                label(0, -162, "原" + tag + " 1.5 kg", q, 1, 34)
+                label(0, -162, "原" + tag + " 1.5 kg", q, 1, 42)
                 label(0, 33, temp((v, w)[j]), ice, 1, 53)
             else:
-                label(0, -162, tag + " 1.5 kg", q, 1, 38)
+                label(0, -162, tag + " 1.5 kg", q, 1, 42)
                 label(0, 30, ("放热", "吸热")[j], ice, 1 - rev, 47)
                 label(0, 30, ("更热", "更冷")[j], ice, cue(6 - j), 47)
     chrome(790, 339, 20, 240, 5)
@@ -717,7 +730,9 @@ def contact(mode):
         with layer(k):
             arr(648, 307, 953, 307, gold, 8)
         label(800, 193, "自发传热", gold, 1 - cue(3), 44)
-        label(800, 193, "达到平衡，净传热为零", mint, ramp(g.playing[2][1] - 0.15, 0.45), 45)
+        done_text = cue(6, 0.44, -0.45)
+        label(800, 193, "达到平衡，净传热为零", mint, ramp(g.playing[2][1] - 0.15, 0.45) * (1 - ease(done_text * 2)), 45)
+        label(800, 193, "第二定律  ·  方向与限度", gold, ease(done_text * 2 - 1), 49)
         foot("绝热、等比热模型  ·  隔板热容忽略，没有其他驱动")
     else:
         with layer(1 - rev):
@@ -725,9 +740,13 @@ def contact(mode):
         with layer(rev):
             dash(939, 307, 661, 307, gold, 7, 1)
             poly([(648, 307), (679, 292), (679, 322)], gold)
+        change = 1 - ramp(1.25, 0.3)
+        with layer(change):
+            box(412, 145, 776, 94, gold, 19)
+            label(800, 191, "换成两边各 1.5 kg", SINK, 1, 56, 740)
         label(800, 196, "第一定律  ·  能量守恒", ice, cue(2) * (1 - ease(rev * 2)), 43)
         label(800, 196, "假设反过来传热", gold, ease(rev * 2 - 1), 43)
-        foot("两边一增一减，能量仍守恒  ·  能自发发生吗？", cue(7))
+        foot("两边一增一减，能量仍守恒  ·  能自发发生吗？", cue(6))
 
 
 def reverse():
@@ -736,9 +755,8 @@ def reverse():
 
 def direction():
     contact("forward")
-    label(800, 671, "第二定律  ·  方向与限度", gold, cue(6), 39)
-    label(463, 634, "方向   高温 → 低温", ice, cue(4), 33, 410)
-    label(1137, 634, "限度   温差归零", ice, cue(5), 33, 410)
+    label(447, 632, "方向   高温 → 低温", ice, cue(4), 41, 429)
+    label(1150, 632, "限度   温差归零", ice, cue(5), 41, 429)
 
 
 def layers_of_water(f, swirl):
@@ -787,7 +805,7 @@ def stir():
                     ]
                     path(pts, ice, 4, 0.62)
         label(x, 620, ("轻轻搅动", "静置")[j], ice, cue(2 + j), 46)
-    label(800, 181, "两盆配方相同  ·  热水 2 kg，冷水 1 kg", ice, 1, 36, 1200)
+    label(800, 181, "两盆配方相同  ·  热水 2 kg，冷水 1 kg", ice, 1, 42, 1200)
     a = cue(7)
     with layer(a):
         dot(800, 405, 90, navy)
@@ -796,7 +814,7 @@ def stir():
             ax, ay = sin(j * pi / 6), -cos(j * pi / 6)
             line(800 + 73 * ax, 405 + 73 * ay, 800 + 79 * ax, 405 + 79 * ay, gray, 3)
         label(800, 405, "?", gold, 1, 79)
-    foot("混合过程示意  ·  搅动功忽略，颜色表示冷热分布，不代表实测时长")
+    foot("过程示意 · 忽略搅动功，颜色表示冷热分布，时间未定标")
 
 
 def answer():

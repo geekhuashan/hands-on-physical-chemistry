@@ -82,9 +82,12 @@ class LedgerTest(unittest.TestCase):
                 (copy / key).write_bytes((ep / key).read_bytes())
             plan = copy / "studio/production.json"
             data = json.loads(plan.read_text(encoding="utf8"))
-            data["version"] = "v2.0.0-rc.1"
+            data["version"] = row["version"] + "-rc.1"
             plan.write_text(json.dumps(data), encoding="utf8")
-            silent = row | dict(stage="silent", version=data["version"], frames=7462)
+            beats = json.loads((copy / "timeline/beats-silent.json").read_text(encoding="utf8"))
+            frames = sum(beat["frames"] for beat in beats)
+            self.assertNotEqual(frames, row["frames"])
+            silent = row | dict(stage="silent", version=data["version"], frames=frames)
             series.check_studio(silent, fps, root)
             with self.assertRaises(FileNotFoundError):
                 series.check_studio(silent | {"stage": "review"}, fps, root)

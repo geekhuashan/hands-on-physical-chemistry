@@ -10,7 +10,7 @@ sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pi
 from gasboard import *
 import model as m
 
-PAPER_SHOTS = {4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18}
+PAPER_SHOTS = set()
 
 
 def roll(x,y,s):
@@ -38,7 +38,7 @@ def side_section(x,y,w,h=65,speck=True,peel=0,light_up=0):
         line(292,-h*.53,323,-h*.58,'ffe8b6',4)
     def gap(z):
         k=exp(-((z-313)/87)**2)
-        return -10-h*k*(1 if speck else 0)-min(192,peel*max(0,z-592+peel*207))
+        return -10-h*k*(1 if speck else 0)-min(192,max(0,z-600+peel*190))
     pts=[(i*6,gap(i*6)) for i in range(101)]
     if light_up>.01:
         poly(pts+[(600,0),(0,0)],ice,a=light_up*.22)
@@ -46,36 +46,96 @@ def side_section(x,y,w,h=65,speck=True,peel=0,light_up=0):
     path([(x,y-7) for x,y in pts],ice,3,.89)
     g.c.restore()
 
-def tape(n):
+def question(n):
     a,b,o,d=colors()
-    if n==1:
-        box(111,261,725,353,'325872',23,a=.83)
-        box(111,261,725,353,'b3dadf',23,3)
+    if n==3:
+        box(103,177,637,494,'faefd8',14)
+        tag(417,267,'§1.11　分子间的相互作用力',navy,579,z=42)
+        tag(417,366,'第 61 页　·　图 1.22',navy,573,z=44)
+        xy=graph(201,593,422,163,[],[],'','',.285,.59,-1.3,1.3,grid=False)
+        line(*xy(.285,0),*xy(.59,0),'776f5d',3)
+        curve(xy,lambda x:m.pair(x)[0],.29,.58,TEAL,5)
+        v=.56-(.56-m.EQ)*during(1,-2)-.037*cue(-1,1.42)
+        point(*xy(v,m.pair(v)[0]),BRICK,9)
+        x=1021+756*v
+        for X,q in ((1021,b),(x,o)):g.ball(X,405,46,q)
+        bracket(1021,300,x,300,ice)
+        tag((1021+x)/2,249,'中心距 r',ice,379,z=44)
+        tag(1177,583,'右边这颗会往哪儿走？',mint,677,z=43)
+        return
+    if n==1 or cue(2)<.04:
+        box(114,211,658,397,'325872',23,a=.88)
+        box(114,211,658,397,'b3dadf',23,3)
         for j in range(2):
-            y=312+j*161
+            y=288+j*165
             if j:
-                dot(475,y+38,17,gold,a=cue(3))
-                ellipse(475,y+38,63,37,ice,3,.79*cue(4))
-            u=cue(4,1.25) if j else cue(1,1.53)
-            box(168,y,572*u,76,'bfe7e6',9,a=.51)
-            if u>.02:
-                line(168,y+8,168+572*u,y+8,ice,3,.73)
-            if 0<u<1 or j and u==1:
-                X=168+572*u
-                box(X-15,y-46,30,166,grad(X-15,0,X+15,0,'12344a','dde6c8','294559'),8)
-        tag(455,674,'平整玻璃　·　先用纸屑试试',b,700,cue(3))
-        side('在桌面上',1,-1)
-    elif n==2:
-        box(123,219,673,153,'1f4c63',17)
-        ellipse(470,296,133,62,'ecffff',a=.43)
+                dot(451,y+41,16,gold)
+                ellipse(451,y+41,113,47,ice,4,.8)
+            box(172,y,536,82,'bfe7e6',9,a=.48)
+            line(172,y+9,708,y+9,ice,3,.76)
+        tag(451,681,'同一块玻璃　·　只垫一粒纸屑',b,744,z=39)
+    else:
+        box(123,219,645,152,'1f4c63',17)
+        ellipse(470,296,133,62,'ecffff',a=.53)
         ellipse(433,287,125,55,'1f4c63')
         dot(474,293,17,gold)
-        box(126,219,664,149,'a9e0df',14,a=.24)
-        if cue(3)>.1:ellipse(474,291,177,101,gold,3,cue(3))
-        side_section(131,597,665,84,light_up=cue(4))
-        dash(470,393,470,488,g.sub)
-        tag(478,692,'改看侧面的剖面',b,443,cue(4))
-        side('看纸屑周围',2,5)
+        box(126,219,640,149,'a9e0df',14,a=.24)
+        side_section(131,595,640,84,light_up=cue(3))
+        dash(470,380,470,488,g.sub)
+        tag(455,695,'侧面　·　胶层被纸屑顶起',b,723,cue(3),40)
+    if n==2 and cue(-2)>.02:
+        tag(1193,275,'白边宽度',ice,645,z=52)
+        tag(1193,388,'≠',gold,255,z=63)
+        tag(1193,507,'粒子中心距',ice,631,z=51)
+        tag(1193,636,'数值取自一对粒子的模型',mint,665,cue(-1),39)
+        return
+    tag(1185,176,'单对粒子模型　·　同尺',ice,703,z=41)
+    for j,r in enumerate((.60,1.20)):
+        x=962
+        y=287+141*j
+        X=x+365*r
+        for p,q in ((x,mint),(X,gold)):g.ball(p,y,27,q)
+        bracket(x,y-39,X,y-39,gray,3)
+        tag(1176,y+58,f'{r:.2f} nm',ice,406,z=39)
+    tag(1186,572,'拉力还剩多少？',gold,658,z=46)
+    tag(1187,676,'一半　　还是　　不到 1%？',mint,749,z=46)
+    if n==1:
+        y=287+141*during(4,5)
+        arr(794,y,901,y,ice,5)
+
+
+def attraction():
+    for i,name in enumerate(('取向　·　永久偶极','诱导　·　邻居极化','色散　·　瞬时相关')):
+        y=228+164*i
+        tag(322,y,name,ice,493,z=41)
+        u=cue((4,6,8)[i],1.14)
+        for j in range(2):
+            x=747+260*j
+            ellipse(x,y,112,62,'76cdd8',a=.17)
+            angle=pi*(1-u)*.44 if not i and j else 0
+            amount=1 if not i or i==1 and not j else u if i==1 else u*cos(1.82*(g.T-g.playing[7][0]))
+            if abs(amount)<.52:
+                dot(x,y,11,ice)
+                continue
+            for k in (-1,1):
+                X=x+53*amount*k*cos(angle)
+                Y=y+35*amount*k*sin(angle)
+                dot(X,Y,24,gold if k>0 else mint)
+                tag(X,Y,'+' if k>0 else '−',navy,52,z=35)
+        if u>.81 and abs(amount)>=.52:
+            arr(1181,y,1262,y,mint,5)
+            arr(1467,y,1386,y,gold,5)
+            tag(1323,y,'吸引',ice,122,z=34)
+    tag(788,696,'示意正负电荷中心　·　实际还存在短程排斥',gray,1354,z=38)
+
+
+def tape(n):
+    a,b,o,d=colors()
+    if n in (1,2,3):question(n)
+    elif n==19 and cue(-2)<.05:
+        attraction()
+
+
     elif n==19:
         side_section(113,493,705,134,light_up=cue(1))
         for j in range(3):
@@ -95,44 +155,109 @@ def tape(n):
             tag(X+272,563,'同样的材料和剥离角',g.sub,472,cue(2))
         foot(2,-1)
 
+def dual(n):
+    a,b,o,d=colors()
+    tag(811,156,'图 1.22　·　Lennard–Jones 12–6　·　两图共用中心距 r',ice,1471,z=40)
+    left,right=.287,.50
+    U=graph(178,409,708,202,[],[(e,e)for e in (-1,0,1)],
+            '','',left,right,-1.3,1.6,fs=30)
+    F=graph(178,657,708,207,[(v,f'{v:.2f}')for v in (.30,.35,.40,.45,.50)],
+            [(e,e)for e in (-10,0,20)],'','',left,right,-17,28,fs=27)
+    tag(74,262,'U / ε',ice,115,z=30)
+    tag(70,483,'F / pN',ice,125,z=29)
+    tag(605,733,'中心距 r / nm',ice,606,z=33)
+    u=cue(-4,1.82) if n==9 else 1-cue(1,.94)
+    off=.46*u
+    def pot(x):return m.pair(x)[0]+off
+    def force(x):return m.pair(x)[1]
+    # In pN: 24 ε/r times the two terms; curves clipped at the frame limits.
+    def rep(x):return 48*(m.SIGMA/x)**12/x
+    def pull(x):return -24*(m.SIGMA/x)**6/x
+    for xy in (U,F):line(*xy(left,0),*xy(right,0),ice,2,.75)
+    g.c.save()
+    g.c.rectangle(178,207,708,202)
+    g.c.clip()
+    if off>.01:curve(U,lambda x:m.pair(x)[0],left,right,g.sub,3,.71,251,True)
+    curve(U,pot,left,right,mint,5,steps=249)
+    if n==9:
+        v=m.SIGMA
+    else:
+        v=m.SIGMA+(m.EQ-m.SIGMA)*during(2,2)-.011*cue(-4,.58)+.031*cue(-2,.69)
+    f=force(v)
+    span=min(.031,.74/max(.01,abs(f)))
+    curve(U,lambda x:pot(v)-f*(x-v),v-span,v+span,gold,6)
+    g.c.restore()
+    g.c.save()
+    g.c.rectangle(178,450,708,207)
+    g.c.clip()
+    curve(F,rep,left,right,blue,3.2,.85,184,True)
+    curve(F,pull,left,right,GRAPE,3.2,.92,184,True)
+    curve(F,force,left,right,gold,5,steps=227)
+    g.c.restore()
+    dash(*U(v,1.46),*F(v,-16),ice,3)
+    point(*U(v,pot(v)),gold,10)
+    if off>.0001:
+        # Both finite roots of 4(q² − q) + offset = 0, on top of the tangent.
+        for sign in (-1,1):
+            z=m.SIGMA/((1+sign*sqrt(1-off))/2)**(1/6)
+            if left<=z<=right:
+                point(*U(z,0),GRAPE,9)
+    if f<=28:point(*F(v,f),gold,10)
+    else:arr(*F(v,14),*F(v,27),gold,5)
+    tag(1220,235,'势能 U　·　绿线',mint,618,z=41)
+    if n==9:tag(1220,296,'井深 ε = 10⁻²¹ J',ice,619,z=39)
+    if n==9:
+        tag(1220,358,'r = σ = 0.300 nm',ice,642,z=44)
+        tag(1220,419,'U = 0' if off<.001 else f'上移 {off:.2f} ε　·　紫点过零',GRAPE if off>.001 else mint,680,z=38)
+        tag(1220,492,'力超出图框上限　↑',gray,600,cue(5,.25,.21),36)
+        tag(1220,574,'F = +80 pN　向外',gold,668,cue(5,.25,.21),46)
+        tag(1220,673,'斜率没变　·　力也没变',ice,668,cue(-2),40)
+    else:
+        tag(1220,321,'排斥分力',blue,605,z=36)
+        tag(1220,384,'吸引分力',GRAPE,605,z=36)
+        tag(1220,459,'合力　F = −dU / dr',gold,660,z=44)
+        tag(1220,563,'谷底　r₀ ≈ 0.337 nm',ice,667,cue(3),44)
+        label='F = 0　平衡' if abs(f)<1.e-6 else ('向外推　→' if f>0 else '←　向内拉')
+        tag(1220,665,label,gold,627,z=50)
+
+
 def potential(n):
+    if n in (9,10):
+        return dual(n)
     a,b,o,d=colors()
     xy=graph(216,582,628,369,[(r,r) for r in (.3,.4,.5,.6)],[(u,u) for u in (-1,0,1)],
              '中心距 r / nm','势能 U / ε',.26,.65,-1.31,1.49)
-    offset=.64*cue(1,1.93) if n==9 else 0
+    offset=0
     F=lambda r:m.pair(r)[0]+offset
     dash(*xy(.26,0),*xy(.65,0),g.sub,2.7)
     if n==6:
         for sign,power,q in ((1,12,a),(-1,6,d)):
             x_min=.3*(4/(1.45 if sign==1 else 1.25))**(1/power)
             curve(xy,lambda x:4*sign*(.3/x)**power,x_min,.65,q,3.5,.8,130,True)
-        tag(654,246,'十二次项',a,318,cue(3))
-        tag(665,531,'负六次项',d,316,cue(4))
-    if n==9:curve(xy,lambda x:m.pair(x)[0],.288,.65,g.sub,2,.53,206,True)
+        tag(654,246,'十二次项',a,318,cue(3),37)
+        tag(665,531,'减去六次项',d,316,cue(4),36)
     curve(xy,F,.288+.004*offset/.64,.65,b,5,steps=264)
     if n==4:v=.641-.198*during(2,5)
     elif n==5:v=.443-(.443-m.EQ)*during(1,2)-(m.EQ-.289)*cue(3,1.43)
     elif n in (6,7):v=.3
-    elif n==8:v=.308+.081*cue(4,1.32)
-    elif n==9:v=.37
-    else:v=m.EQ+(.391-m.EQ)*(1-cue(1,1.26))-.019*cue(3,1.13)+.041*cue(4,1.24)-.022*cue(5,1.23)
+    elif n==8:v=.308+.081*cue(4,.66,.63)
     U,force=m.pair(v)
-    if n in (7,8,9,10):
+    if n in (7,8):
         span=min(.052,.865/max(.001,abs(force)))
         curve(xy,lambda x:F(v)-(x-v)*force,v-span,v+span,o,5)
     guides(xy,v,F(v),o,.26,-1.31)
-    if n in (4,5,7,8,9,10):
-        X=338+((v-.25)/.4)*313
+    if n in (4,5,7,8):
+        X=281+590*v
         dot(281,713,17,b)
         dot(X,713,17,o)
         tag(175,712,'r',g.ink,87)
+        line(301,713,X-20,713,gray,2,.57)
+        if n==4:tag(1208,633,'画面放大到亚纳米范围',gray,641,cue(3),39)
         if n>=8 and abs(force)>.3:
             direction=1 if force>0 else -1
             arr(X+21*direction,713,X+(42+min(71,abs(force)*2.9))*direction,713,o,4)
             tag(772,712,'力向右' if force>0 else '力向左',o,201)
-        elif n==10:tag(773,710,'合力为零',o,235)
-    side({4:'给势能选个零点',5:'从右往左走',6:'两个幂次的差',7:'球站在斜坡上',8:'看右侧粒子受力',
-          9:'把零点换个位置',10:'回到谷底'}[n],2 if n not in (4,9) else 1,-1)
+    side({4:'给势能选个零点',5:'从右往左走',6:'Lennard–Jones 12–6',7:'球站在斜坡上',8:'看右侧粒子受力'}[n],2 if n!=4 else 1,-1)
 
 def valley(n):
     a,b,o,d=colors()
@@ -149,10 +274,10 @@ def valley(n):
         xy=graph(223,580,610,352,[(v,v) for v in (0,.5,1)],[(0,'0'),(-.25,'−0.25')],
                  'q','q² − q',0,1.1,-.33,.15)
         curve(xy,lambda q:q*q-q,0,1.1,b,5)
-        t=1-.5*during(1,4)
+        t=1-.5*during(1,3)
         dash(*xy(0,-.25),*xy(1.1,-.25),g.sub)
         guides(xy,t,t*t-t,o,0,-.33)
-        tag(464,698,'U 最小值为 −ε',o,599,cue(4),34)
+        tag(464,698,'U 最小值为 −ε',o,599,cue(4,.22,.18),34)
         side('平方项总是非负',2,4)
     else:
         X=lambda r:178+(r-.28)*5410
@@ -170,6 +295,8 @@ def valley(n):
 
 def strength(n):
     a,b,o,d=colors()
+    if 16<=n<=18:
+        tag(1211,164,'12–6　·　σ = 0.30 nm　·　ε = 1 zJ',mint,690,z=35)
     if n in (3,14,16,17):
         v=.6+.6*(cue(3 if n==3 else 1,1.68) if n in (3,17) else 0)
         X,x=177,177+494*v
@@ -186,7 +313,8 @@ def strength(n):
         tag(452,245,'U = 4ε (q² − q)',b,682,cue(1),49)
         tag(452,418,'dq / dr = −6q / r',a,758,cue(2),48)
         tag(452,582,'F = −4ε (2q − 1) dq/dr',b,716,cue(3),41)
-        side('势能斜率添一个负号',2,4)
+        side('势能斜率添一个负号',2,3)
+        tag(1212,658,'r = 0.60 nm',mint,616,cue(1),41)
     else:
         ratio=m.pair(1.2)[1]/m.pair(.6)[1]
         for j,z in enumerate((1,ratio)):
@@ -230,28 +358,34 @@ def return_desk(n):
         for j,(s,label) in enumerate((('表压','绝对压强'),('路程','位移'),('势能','力'))):
             x=331+477*j
             tag(x,206,s,b,330,cue(1+j),38)
-            tag(x,548,label,o,331,cue(2 if j<2 else 3),39)
+            tag(x,551,label,o,331,cue(2 if j<2 else 3),39)
             if j==0:
                 for k in range(2):
-                    X=x-184+103*k
+                    X=x-146+63*(1-k)
                     y=323+k*112
                     line(X,y,x+169,y,g.sub,3)
-                    for i in range(5-k):
-                        line(X+i*62,y,X+i*62,y-15,g.ink,3)
-                    point(X,y,[o,b][k])
+                    for i in range(5+k):
+                        X1=x+169-i*63
+                        line(X1,y,X1,y-16,g.ink,3)
+                    point(X,y,[b,o][k])
+                dash(x+169,293,x+169,471,gray,2)
+                tag(x-96,490,'相差一个当地大气压',ice,383,z=29)
             elif j==1:
                 P=[(x-172,428),(x-66,302),(x+63,411),(x+132,287),(x+168,439)]
                 path(P,b,5)
                 arr(*P[0],*P[-1],o,5)
             else:
                 path([(x-166+i*4,366-74*cos(i/13)) for i in range(85)],b,5)
-                line(x-121,289,x+6,472,o,4)
-                point(x-87,366,b)
+                X=x-166+26*pi
+                # dy/dx = (74/52) sin((x−left)/52) in screen coordinates.
+                slope=74/52
+                line(X-61,366-61*slope,X+61,366+61*slope,o,5)
+                point(X,366,b)
         foot(1,-1)
 
 def scene(n):
-    if n in (1,2,19,20):tape(n)
-    elif n==3 or 14<=n<=18:strength(n)
+    if n in (1,2,3,19,20):tape(n)
+    elif 14<=n<=18:strength(n)
     elif n<=10:potential(n)
     elif n<=13:valley(n)
     else:return_desk(n)
@@ -259,7 +393,7 @@ def scene(n):
 def closing():
     # A constant cross-section cup pivots about its lip. The free surface stays
     # horizontal. Once it reaches the lip the remaining area is a trapezoid or triangle.
-    t=g.T-g.playing[1][0]
+    t=g.T-g.playing[-3][0]
     w,h,initial=118,103,72
     start=atan2(2*(h-initial),w)
     turn=.46
@@ -294,7 +428,7 @@ def closing():
     line(1345,302+66*poured,1345,502,red,9)
     for j in range(10):
         line(1367,260+j*21,1367+(22 if j%3==0 else 10),260+j*21,gray,3)
-    tag(1172,509,'多少度？',ice,313,cue(2),36)
+    tag(1172,509,'多少度？',ice,313,cue(-2),36)
     sx,sy=1198,276
     local(sx,sy)
     g.c.rotate(theta)
@@ -324,6 +458,22 @@ def poster():
 
 
 def frame(row,t,burn=True):
+    if row['id']==23:
+        def last():
+            tag(483,228,'Lennard–Jones 模型　·　一对粒子',ice,812,z=41)
+            ratio=m.pair(1.2)[1]/m.pair(.6)[1]
+            for i,(r,val) in enumerate(((.6,1),(1.2,ratio))):
+                y=331+116*i
+                tag(210,y,f'{r:.2f} nm',ice,273,z=42)
+                bar(360,y-19,442,38,val,mint if not i else gold)
+            tag(479,555,'拉力只剩约 0.81%',gold,704,cue(2),49)
+            if cue(-5)>.01:
+                closing()
+            else:
+                side_section(942,484,545,109,light_up=.85)
+                tag(1206,596,'白边只提示接触改变',ice,600,z=38)
+            endline()
+        return g.compose(row,t,TITLES[-1],last,paper=False,burn=burn)
     return compose(row,t,scene,PAPER_SHOTS,closing,burn)
 
 if __name__=='__main__':

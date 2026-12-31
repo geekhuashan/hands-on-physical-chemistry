@@ -341,8 +341,7 @@ def intro():
         if q>.94: ch.mark(10,44,"",red,1,opacity=ans,known=False)
         txt(1276,242,"每段都减 18 ℃ ？",31,ice,b=1)
         txt(1276,342,"80 − 18 = 62",36,mint,b=1,a=p)
-        txt(1276,424,"62 − 18 = ?",36,red,b=1,a=r*(1-ans))
-        txt(1276,424,"62 − 18 = 44",36,red,b=1,a=ans)
+        txt(1276,424,"62 − 18 = 44" if ans>.25 else "62 − 18 = ?",36,red,b=1,a=r)
         line(1099,486,1453,486,gray,2,.5)
         txt(1276,558,"44 ℃",70,red,b=1,a=ans)
         note("十分钟的第一份预测",a=ans)
@@ -358,7 +357,12 @@ def intro():
         if p==1: ch.mark(20,8,"",red,1,known=False)
         x,y=ch.xy(0,20)
         txt(x+18,y-29,"室温 20 ℃",25,mint,-1,1,a=cue(3))
-        clock(1283,274,80,10+10*p,20)
+        if cue(4)>.01:
+            box(1064,166,461,184,"fff3d8",14)
+            txt(1294,227,'§0.3　第 5–7 页',35,navy,b=1)
+            txt(1294,295,'物理化学的研究方法',38,navy,b=1)
+        else:
+            clock(1283,274,80,10+10*p,20)
         txt(1283,415,"20 分钟",32,gray,b=1,a=q)
         txt(1283,505,"8 ℃",77,red,b=1,a=q)
         txt(1283,603,"比室温低 12 ℃ ？",32,ice,b=1,a=cue(4))
@@ -447,12 +451,12 @@ def difference():
         note("相差 1 ℃，也就是相差 1 K",z=30)
         return
     if n==7:
-        p,q=cue(1),cue(2)
+        p,q=1,cue(2)
         for j,(t,f,c) in enumerate([("起点",1,COBALT),("5 分钟",.7,TEAL)]):
             y=273+139*j
             txt(255,y,t,29,g.sub,1,1)
             box(301,y-29,570,58,g.sub,9,a=.09)
-            box(301,y-29,570*f*cue(1,.72+j*.16),58,c,9)
+            box(301,y-29,570*f,58,c,9)
             for k in range(1,10):
                 line(301+k*57,y-28,301+k*57,y+28,PAPER,2,.8)
             txt(338,y,f"{int(60*f)} K",31,ice,-1,1,a=p)
@@ -479,11 +483,11 @@ def difference():
         txt(1128,574,"49 格 / 100 格",33,TEAL,-1,1,a=ans)
         txt(777,670,"这还是温差",27,g.sub,-1,a=ans)
         return
-    p,q,r,s=cue(1,1),cue(2,.82),cue(3),cue(4)
+    p,q,r,s=cue(3,.74,.15),1,cue(4,.24,.18),cue(5,.24,.18)
     # The quantity at right is deliberately not shown on the probe.
     x,y,w=159,559,63
     box(x,y-20*6*q,w,120*q,mint,7)
-    box(x,y-20*6*q-29.4*6*p,w,29.4*6*p,gold,7)
+    box(x,y-20*6*q-29.4*6,w,29.4*6,gold,7,a=p)
     line(x-20,y,x+430,y,gray,2,.65)
     txt(x+100,y-20*6*q-88,"温差  29.4 K",32,gold,-1,1,a=p)
     txt(x+100,y-58,"室温  20 ℃",32,mint,-1,1,a=q)
@@ -494,7 +498,7 @@ def difference():
         y=373+135*j
         txt(808,y,lab,34,ice,-1,1,a=op)
         txt(1480,y,val,58,tint,1,1,a=op)
-    txt(1135,654,"第三格还没打开",29,gray,a=cue(5))
+    txt(1135,654,"第三格还没打开",29,gray,a=cue(6))
 
 
 
@@ -503,8 +507,7 @@ def law():
     if j==10:
         label(800,193,"同款带盖杯  ·  相同茶量  ·  室温 20 ℃",gray,w=567)
         for i,(x,temp) in enumerate(((385,80),(1125,30))):
-            p=cue(2+i,.85)
-            if p==0: continue
+            p=1
             g.c.push_group()
             cup(x,485+35*(1-p),.77,temp,mixflow=.8,flux=(temp-20)/60 if cue(4)>.04 else 0)
             txt(x+25,694,f"温差  {temp-20} K",39,gold if i==0 else mint,b=1)
@@ -525,75 +528,76 @@ def law():
         txt(888,690,"H 为有效散热系数",26,gray,-1,a=e)
         return
     if j==12:
-        a,b,d=cue(2),cue(3,.8),cue(4,.76)
-        lead(161,212,"整杯茶降温 1 K",RUST,z=34)
-        txt(178,349,"C",90,RUST,-1,1,a=a)
-        txt(276,346,"热容",49,g.ink,-1,1,a=a)
-        txt(180,440,"单位  J / K",30,g.sub,-1,a=a)
-        line(733,192,733,456,g.sub,2,.26)
-        lead(849,212,"每分钟向外放热",TEAL,z=34,a=b)
-        txt(864,349,"H θ",76,TEAL,-1,1,a=b)
-        txt(1055,346,"散热功率",47,g.ink,-1,1,a=b)
-        txt(866,440,"H 的单位  J / (min · K)",30,g.sub,-1,a=b)
-        line(153,508,1444,508,g.sub,2,.34)
-        txt(165,613,"热量收支",32,g.ink,-1,1,a=b)
-        txt(414,613,"C",48,RUST,b=1,a=b)
-        fraction(502,613,"dT","dt",83,g.ink,36,b)
-        txt(686,613,"= − H θ",47,TEAL,b=1,a=b)
-        if d>.1:
-            arr(861,613,937,613,g.sub)
-        fraction(1035,613,"dT","dt",83,g.ink,36,d)
-        txt(1157,613,"= −",47,g.ink,b=1,a=d)
-        fraction(1270,613,"H θ","C",89,TEAL,35,d)
-        note("负号表示茶在降温",719,RUST,27,d)
+        a,b,d=cue(2),cue(3,.47),cue(4,.48)
+        # Power and heat capacity both belong to this cup, not to a unit mass.
+        t=5*clamp(g.T/max(1,g.playing[-1][1]))
+        cup(398,468,.91,A.tea(t),mixflow=.8,flux=(A.tea(t)-A.room)/60)
+        txt(419,713,'示意　·　室温 20 ℃',35,ice,b=1)
+        lead(851,194,'整杯茶降温 1 K，放热多少？',gold,z=36)
+        txt(1169,303,'热容 C　·　J / K',41,ice,b=1,a=a)
+        txt(1172,388,'散热功率 H θ　·　J / min',40,mint,b=1,a=b)
+        txt(1172,458,'H 的单位　J / (min · K)',34,gray,b=1,a=b)
+        line(859,511,1484,511,gray,2,.54*b)
+        txt(1172,582,'dT / dt = −H θ / C',58,gold,b=1,a=b)
+        txt(1172,692,'负号表示正在降温',38,ice,b=1,a=d)
         return
     if j==13:
-        # Equal time spans, different slopes. A tangent approximates only a local change.
-        a,b,d=cue(2),cue(3,1.65),cue(4,.8)
-        chart=Chart(168,244,846,357,15,0,60)
+        chart=Chart(169,252,868,354,15,0,60)
         chart.axes((0,5,10,15),(0,15,30,45,60),"温差 θ / K",False)
         f=lambda t:A.tea(t)-A.room
-        chart.plot(f,0,15,TEAL,3,.25)
         th=log(2)/A.rate
-        chart.plot(f,0,mix(th*b,15,cue(5,1.31)),TEAL,6,travel=True)
-        lead(1130,237,"室温不变",TEAL,a=a)
-        txt(1126,303,"茶温降 1 ℃",32,g.ink,-1,1,a=a)
-        txt(1126,360,"温差就少 1 K",32,g.ink,-1,1,a=a)
-        for k,(t,q,p) in enumerate(((0,RUST,a),(th,COBALT,d))):
-            if p<=0:continue
-            # Both tangent segments cover precisely four minutes.
-            X,Y=chart.xy(t,f(t)); slope=A.slope(t)
-            xe,ye=chart.xy(t+4*p,f(t)+4*p*slope)
-            line(X,Y,xe,ye,q,5,p)
-            line(X,Y,xe,Y,q,2,p*.7)
-            line(xe,Y,xe,ye,q,4,p*.85)
-            chart.mark(t,f(t),"",q)
-            txt(X+(143 if k==0 else 28),Y-34,f"{f(t):.0f} K",27,q,-1,1,a=p)
-            txt(1134,487+k*85,f"{slope:.2f} K/min".replace("-","−"),37,q,-1,1,a=p)
-        note("同一条曲线上，切线斜率表示这一刻的变化率",712,TEAL,29,a)
+        chart.plot(f,0,15,mint,4,.42)
+        t=th*cue(2,1.55)+(15-th)*cue(5,1.75)
+        chart.plot(f,0,max(t,.02),mint,6)
+        for sec,ink,start in ((0,gold,1),(th,blue,3)):
+            p=cue(start,.23,.12)
+            if p<=0: continue
+            X,Y=chart.xy(sec,f(sec))
+            m=A.slope(sec)
+            xe,ye=chart.xy(sec+4,f(sec)+4*m)
+            line(X,Y,xe,Y,ink,2,.6*p)
+            line(xe,Y,xe,ye,ink,4,.86*p)
+            line(X,Y,xe,ye,ink,6,p)
+            point(X,Y,ink)
+            txt(X+(251 if not sec else 150),Y-37,f'{f(sec):.0f} K',35,ink,b=1,a=p)
+        X,Y=chart.xy(t,f(t))
+        x1,y1=chart.xy(t+min(2.8,15-t),f(t)+min(2.8,15-t)*A.slope(t))
+        x2,y2=chart.xy(t-min(1.9,t),f(t)-min(1.9,t)*A.slope(t))
+        if t>.12 and abs(t-th)>.07:line(x1,y1,x2,y2,ice,4,.89)
+        point(X,Y,ice)
+        txt(1300,186,'牛顿冷却模型',39,ice,b=1)
+        txt(1300,251,'室温、H、C 不变',35,gray,b=1)
+        txt(1300,327,'温差减半',40,mint,b=1,a=cue(3))
+        for k,(sec,ink) in enumerate(((0,gold),(th,blue))):
+            txt(1300,438+99*k,f'{A.slope(sec):.2f} K/min'.replace('-','−'),43,ink,b=1,a=cue(1+3*k))
+        txt(1300,640,'瞬时降温速率减半',38,ice,b=1,a=cue(4))
+        note('两条切线各取同样的 4 分钟宽度，比较斜率',722,gray,35)
         return
     if j==14:
-        a,b,d,e=cue(2),cue(3),cue(4,1.2),cue(5,1.15)
-        lead(121,226,"当 H 和 C 都不变",TEAL,z=31)
-        fraction(178,354,"dθ","dt",91,g.ink,40)
-        txt(259,354,"= − k θ",51,g.ink,-1,1)
-        txt(126,471,"k = H / C",40,g.sub,-1,1)
-        line(122,549,633,549,g.sub,2,.32*a)
-        txt(123,637,"θ(t) = θ₀ exp(−kt)",47,TEAL,-1,1,a=b)
-        chart=Chart(821,242,573,324,10,0,60)
+        chart=Chart(169,258,810,353,10,0,60)
         chart.axes((0,5,10),(0,30,60),"温差 θ / K",False)
         f=lambda t:A.tea(t)-A.room
-        chart.plot(f,0,10*b,TEAL,5)
-        for k,p in enumerate((d,e)):
-            X,Y=chart.xy(5*k,0); W=chart.w*.5
-            box(X,chart.y,W*p,chart.h,COBALT if k==0 else TEAL,a=.09)
-            if p>0:
-                point(*chart.xy(5*k,f(5*k)),TEAL)
-                point(*chart.xy(5*(k+p),f(5*(k+p))),TEAL)
-                line(X+7,661,X+7+(W-14)*p,661,COBALT,3)
-                txt(X+W/2,692,"温差  × q",27,COBALT,b=1,a=p)
-        txt(1113,190,"q = exp(−5k)",35,COBALT,b=1,a=e)
+        chart.plot(f,0,10,mint,4,.45)
+        t=10*cue(2,2.87)
+        chart.plot(f,0,max(t,.01),mint,6,travel=t<10)
+        for k in range(3):
+            sec=5*k
+            x,y=chart.xy(sec,f(sec))
+            if t+.001>=sec:
+                point(x,y,gold)
+                txt(x+(-57 if k==2 else 244 if k==0 else 97),y-38,f'{f(sec):g} K',39,ice,b=1)
+            if k<2:
+                u=cue(4+k,.56)
+                line(x+9,682,x+chart.w*.5-9,682,gold,4,u)
+                txt(x+chart.w*.25,727,'温差 × 0.70',34,gold,b=1,a=u)
+        txt(1301,215,'H、C 不变',45,ice,b=1)
+        txt(1301,331,'指数衰减',47,mint,b=1,a=cue(3))
+        txt(1301,457,'42 ÷ 60 = 0.70',43,gold,b=1,a=cue(4))
+        txt(1301,556,'29.4 ÷ 42 = 0.70',43,gold,b=1,a=cue(5))
+        txt(1301,666,'同一杯茶　·　同一只盖',34,ice,b=1)
         return
+
+
     b,d,e=cue(2),cue(3),cue(4,.92)
     cup(366,462,.9,62,alt=e>.52,lid=abs(1-2*e),show=e<.3)
     txt(390,704,"杯盖不同，散热也可能不同",28,gray,a=e)
@@ -630,10 +634,10 @@ def reveal():
         return
     if j in (17,18):
         # A check is kept separate, including on the page and on the record sheet.
-        fold=cue(1,.71,-1.33) if j==18 else 0
+        fold=1 if j==18 else 0
         txt(811,197,"教学练习  ·  假设读数，非实测" if j==18 else "先用两格来估计，再留一格来检验",32,gold if j==18 else gray,b=1)
         for k,(time,reading,s) in enumerate([("0 分钟","80 ℃","已用"),("5 分钟","62 ℃","已用"),
-                                      ("10 分钟",f"{EXAMPLE:.1f} ℃" if j==18 else "","留作核对")]):
+                                      ("10 分钟",f"{EXAMPLE:.1f} ℃" if j==18 else "","练习值" if j==18 else "留作核对")]):
             x=364+436*k
             tag(x,394,time,mint if k<2 else gold,reading,1 if k<2 or j==17 else fold,s)
         sealed(1236,398,fold,w=220,h=103)
@@ -641,8 +645,8 @@ def reveal():
             op=cue(3)
             line(145,541,1455,541,gray,2,.3*op)
             txt(209,636,"两份预测",34,ice,-1,1,a=op)
-            txt(689,636,"直线   44 ℃",45,red,b=1,a=op)
-            txt(1217,636,"温差   49.4 ℃",45,gold,b=1,a=op)
+            txt(689,636,"直线预测 44 ℃",45,red,b=1,a=op)
+            txt(1217,636,"曲线预测 49.4 ℃",45,gold,b=1,a=op)
         else:
             p=cue(3,.5)
             line(145,541,1455,541,gray,2,.3*p)
@@ -674,9 +678,9 @@ def reveal():
             point(x(v),y,q,False)
             X=x(v); Y=y+off
             line(X,Y,X,y+(-12 if k==0 else 67),q,2,p*.62)
-            line(X,Y,mix(X,x(EXAMPLE),p),Y,q,6,p)
+            line(X,Y,x(EXAMPLE),Y,q,6,p)
             dot(X,Y,6,q,a=p)
-            dot(mix(X,x(EXAMPLE),p),Y,6,q,a=p)
+            dot(x(EXAMPLE),Y,6,q,a=p)
             msg=f"50.0 − {v:g} = +{EXAMPLE-v:g} ℃"
             txt(800 if k==0 else X-44,Y-47 if k==0 else Y,msg,38,q,0 if k==0 else 1,1,a=p)
         note("这一次，49.4 ℃ 更接近核对值",q=TEAL,z=33,a=cue(4))
@@ -735,21 +739,21 @@ def covers():
         txt(795,529,f"{p*5:.1f} min",27,ice,b=1)
         return
     if j==22:
-        a,b,d,e=cue(2),cue(3),cue(4,.93),cue(5)
+        a,b,d,e=cue(1,.25,.2),cue(3),cue(4,.28,.16),cue(5)
         lead(133,208,"从头就用新盖",COBALT,z=34)
         txt(1442,209,"室温 20 ℃",30,g.sub,1,1)
         line(140,506,1450,506,g.sub,2,.6)
         for k,(v,p,q) in enumerate(((60,1,g.sub),(36,a,COBALT),(21.6,d,TEAL))):
             x=283+509*k
-            box(x-96,506-v*3.05*p,192,v*3.05*p,q,9,a=.87)
-            txt(x,465-v*3.05*p,f"{v:g} K",41,q,b=1,a=p)
+            box(x-96,506-v*3.05,192,v*3.05,q,9,a=.87*p)
+            txt(x,465-v*3.05,f"{v:g} K",41,q,b=1,a=p)
             txt(x,555,("起点","5 分钟","10 分钟 · 预测")[k],27,g.ink,b=1,a=p)
             t=b if k==0 else d
             if k<2 and t>0:
                 y=391+k*67
                 line(x+140,y,x+140+t*221,y,TEAL,3)
                 txt(x+251,y-39,"× 0.60",32,TEAL,b=1,a=t)
-        txt(142,664,"(56 − 20) / 60 = 0.60",34,COBALT,-1,1,a=b)
+        txt(142,664,"56 − 20 = 36 K" if b<.3 else "(56 − 20) / 60 = 0.60",34,COBALT,-1,1,a=a)
         txt(1448,664,"20 + 21.6 = 41.6 ℃",47,TEAL,1,1,a=e)
         return
     if j==23:
@@ -791,7 +795,7 @@ def covers():
         return
     a,b,d,e=cue(1,1.22),cue(2),cue(3),cue(4)
     cup(454,494,.9,lid=1-a,show=False)
-    tea_lid(454-252*a,368-a*64,.9,True,alpha=a)
+    tea_lid(454-252*a,368-a*64,.9,False,alpha=a)
     breeze(88,377,.72,b)
     txt(478,716,"揭盖和通风都可能影响散热",28,gray,a=b)
     lead(883,225,"条件变了吗？",gold,z=42)
@@ -842,27 +846,17 @@ def flask(x,y,s,warm,show):
 
 def method():
     if g.i==26:
-        p,q,r,s=cue(1,.87),cue(2),cue(3),cue(4)
-        for k,(label1,label2,ink,a) in enumerate([
-            ("多次观察","温差怎样变？",ice,p),("提出假设","等时留下同一比例",mint,cue(1,.66,-1.57)),
-            ("写下预测","十分钟  49.4 ℃",gold,q),("独立核对","练习值  50.0 ℃",ice,r)]):
-            x=251+k*365
-            txt(x,384,label1,43,ink,b=1,a=a)
-            txt(x,460,label2,29,gray,a=a)
-            if k>0 and a>.12:
-                arr(x-256,387,x-119,387,ink,4)
-                txt(x-183,296,("归纳","演绎","检验")[k-1],32,ink,b=1,a=a)
-        if s>0:
-            g.c.new_path()
-            g.c.move_to(1344,517)
-            g.c.curve_to(1344,657,1206,641,1070,641)
-            g.c.line_to(505,641)
-            g.c.curve_to(392,641,251,656,251,517)
-            finish(mint,4,s)
-            arr(251,555,251,517,mint)
-            txt(800,585,"检查条件，修正假设，再测一次",32,mint,b=1,a=s)
-        lead(137,202,"从一杯茶到研究方法",gold,z=31)
+        lead(123,164,'前两次能作预测，准不准还得量第三次',mint,z=39)
+        for i,(minute,val) in enumerate(((0,'80 ℃'),(5,'62 ℃'),(10,'50.0 ℃'))):
+            x=298+i*489
+            tag(x,345,f'{minute} 分钟',mint if i<2 else gold,val if i<2 or cue(3)>.08 else '？')
+        txt(515,568,'归纳　·　等时温差比相同？',38,ice,b=1,a=cue(1))
+        txt(518,669,'演绎　·　预测 49.4 ℃',44,gold,b=1,a=cue(2))
+        txt(1237,568,'独立练习值　·　差 0.6 ℃',38,mint,b=1,a=cue(3))
+        txt(1237,669,'核对条件，再测一次',39,ice,b=1,a=cue(4))
         return
+
+
     if g.i==27:
         p,q,r=cue(2),cue(3),cue(4)
         # A diagram rather than a number on the probe keeps the user's reading blank.
@@ -895,7 +889,7 @@ def method():
 def frame(row,t):
     n=row["id"]
     draw=(intro,difference,law,reveal,covers,method)[sum(n>=j for j in (5,10,16,21,26))]
-    return g.compose(row,t,TITLES[n-1],draw,paper=n in (6,7,8,12,13,14,19,22,24,27))
+    return g.compose(row,t,TITLES[n-1],draw,paper=n in (6,7,8,19,22,24,27))
 
 
 if __name__=="__main__":

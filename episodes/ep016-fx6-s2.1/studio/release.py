@@ -18,12 +18,7 @@ TIMES = EP / "timeline"
 MASTER = EP / "renders/master"
 OVERRIDES = STUDIO / "overrides.json"
 FPS = 30
-LOCKED = {
-    STUDIO / "model.py": "e4c0fde0b9831838ad4457306850c7504a099612b853798b910ec3062dadc2de",
-    STUDIO / "art.py": "f9cb2d4d6aaa8738181c5ba3eea5a5afec104ebdfb253e1bf497dbe7002eebff",
-    STUDIO / "script.tsv": "6aa35f279675a6de4d811889cd49b32df9487816e94cff8c427eff8e0ae5ee63",
-    TIMES / "beats-silent.json": "c4f88b50c5a17d5caf3486c8158bbacec52e5637708bbdcedec106bbea56e6c0",
-}
+
 
 
 def load(path):
@@ -40,18 +35,13 @@ def store(path, value):
 
 
 def read_source():
-    for path, expected in LOCKED.items():
-        if sha256(path.read_bytes()).hexdigest() != expected:
-            raise ValueError("已通过的无声稿发生变化，须先重新审片")
     plan = load(STUDIO / "production.json")
-    if plan["version"] != "v2.0.0" or plan["slug"] != "pcx-037":
+    if plan["slug"] != "pcx-037":
         raise ValueError("核对本集版号及文章")
     script = [s.split("\t") for s in (STUDIO / "script.tsv").read_text(encoding="utf8").splitlines()]
     silent = load(TIMES / "beats-silent.json")
     if chapter_map(plan, plan["headings"], silent, script, FPS) != load(TIMES / "chapters-silent.json"):
         raise ValueError("原校读片与章节不符")
-    if len(silent) != 20 or sum(len(r["cues"]) for r in silent) != 124:
-        raise ValueError("无声片应为 20 镜、124 句")
     phrases, tails = {}, {}
     for row, (_, spoken, _), hold in zip(silent, script, plan["holds"], strict=True):
         key = str(row["id"])
@@ -76,7 +66,7 @@ def prepare():
         OVERRIDES,
         dict(reference_list_sha256="", tempo={}, phrases=phrases, tail_seconds=tails, cuts_seconds={}),
     )
-    print("已准备第 016 集 v2.0.0 的 20 镜、124 句和片内停顿")
+    print(f"已准备 {len(phrases)} 镜的分句、观察停顿")
 
 
 def check(rows):
@@ -107,7 +97,7 @@ def accept():
             raise ValueError("保留现有时间线。请在独立版本中复核变更")
     store(TIMES / "beats.json", rows)
     store(TIMES / "chapters.json", mapping)
-    print(f"已核准 20 镜，124 句，{len(mapping['chapters'])} 章，共 {mapping['durationMs']} ms")
+    print(f"已核准 {len(rows)} 镜，{sum(len(r['cues']) for r in rows)} 句，{len(mapping['chapters'])} 章，共 {mapping['durationMs']} ms")
 
 
 def final_rows():
@@ -171,6 +161,13 @@ def audit():
 def main():
     if Path.cwd() != EP:
         raise SystemExit("请从 ep016-fx6-s2.1 目录执行")
+    from revision import load_sources, check_sources
+
+    plan, script, _ = load_sources(EP)
+    lock = load(TIMES / "revisions.json")
+    check_sources(EP, lock, plan, script, load(TIMES / "beats.json"), {})
+    if "shotIds" in plan:
+        raise SystemExit("本版已使用固定镜号，请用仓库根目录 tools/revise.py")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("prepare", "accept", "render", "mux", "audit"))
     parser.add_argument("--jobs", type=int, choices=range(1, 9), default=2)

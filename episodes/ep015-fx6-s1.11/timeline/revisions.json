@@ -1,367 +1,677 @@
 {
+  "schema": 1,
   "episode": "ep015-fx6-s1.11",
   "version": "v1.0.0",
-  "article": "pcx-036",
-  "sections": [
-    {
-      "heading": "一小粒纸屑，怎么撑出这么大一圈白边？",
-      "sha256": "a88db66cbe9cc3819c39653f1178a41d5c2a7ea8fd40f6f79cf1bc066847c640"
-    },
-    {
-      "heading": "离得越近，就一定拉得越紧吗？",
-      "sha256": "20a4685e54be83fd6ffae4633cba9445f3bae807c54b4a23895e6ad347c12517"
-    },
-    {
-      "heading": "看海拔，还是看脚底下的坡？",
-      "sha256": "80d20747a35963606ba362968d0126ed5aae9beeb72f90fc1714263906d850f3"
-    },
-    {
-      "heading": "谷底与过零点，究竟隔了多远？",
-      "sha256": "a41cd9c040a70285eb040d0c72edd8aa3a308b0e27c9d83a6c747d2222fd5744"
-    },
-    {
-      "heading": "零点六纳米到一点二纳米，力还剩多少？",
-      "sha256": "70a8e89ce3f182b77d31041ab066f1d79671e9b32efe1d4a0a194b86209193bf"
-    },
-    {
-      "heading": "白色月牙能当成测力计吗？",
-      "sha256": "2f10e6ad5f894b8e2d2f9c173cd5258b3723f44a43ed3e58c485b18d98fd894a"
-    },
-    {
-      "heading": "从一只篮球到一小粒灰，学会了什么？",
-      "sha256": "e8faa2fff83607257b97cf587d637d60619b73e05caabb4727ca2d72e78f1535"
-    }
+  "order": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
   ],
-  "shots": [
-    {
-      "shot": 1,
-      "title": "贴两条一样的胶带",
-      "firstCaption": 1,
-      "lastCaption": 4,
-      "start": "00:00.000",
-      "frames": 364,
-      "heading": "一小粒纸屑，怎么撑出这么大一圈白边？",
+  "retired": [],
+  "shots": {
+    "1": {
       "spoken": "56e621eb5ddf7d5235c5e30c6b9d627bfbc3c053759e5041afc799f2cee71d3b",
-      "take": "a3e501d9ff90f836f3e0b2d53b2c34b722ab5261a7216a15c65b5bb2b4d1f495",
-      "captions": "7229f82663aa1f2a6ad5bd3001d2ab678ad58c4279091fdea00ea0bae4fbfd04",
-      "screen": "f2bdc727d14e35c9447e5eeca8a7e3fbb51f4c4a81ccd7a0ae5f382d38f5b40b",
-      "cut": "d59fa9ecad6f4d06a4a34e3016e5c9d89a688b8381a435f821cbbd27f83098d6"
+      "picture": "ed728a46320d538bf4987b44dd7ec1da076f502d3308723b4996c0fd9c3741b3",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "7c27b8c309a292b27af7ad3abecd3cc606c5ecbeb107246ddba867c7de4bb5d8",
+      "timing": "099572856348f5f576ce545c7faf54ad622400d872b1b9a1844655ade9bac85d",
+      "recording": "9946b65913e00f90605a4b8b66c03fa8d54bf0366bf3f42c5f806316f6b5f518",
+      "pcm": "d95c56f017b16ea364948a4f92e146c2bbb87000ae6c5007ef5167c53b8a618f",
+      "segment": "8b5d9c087560b69961635f10aa88d88316648931aa07e84b84ef49090d0925c7",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        1,
+        23
+      ]
     },
-    {
-      "shot": 2,
-      "title": "斜过来看一眼",
-      "firstCaption": 5,
-      "lastCaption": 9,
-      "start": "00:12.133",
-      "frames": 364,
-      "heading": "一小粒纸屑，怎么撑出这么大一圈白边？",
+    "2": {
       "spoken": "2abccec2349314905eba9d48ba653e0c722502c8c679363b0f489e4d2bedb81a",
-      "take": "ae15bd9debbb377c56ee9edc266f8564cf68b2cb50aa547ce753f16bfd77139b",
-      "captions": "a42232399b40184b67b8ed1d2b3c1f4afc5420eefcd938ad1c059a72999fbfcd",
-      "screen": "0b43ee4059a144b4e1c9766302270dcc8d04a5a1cfa1ccc8e9f68ddc6df44a4f",
-      "cut": "0ebd69881d7cf8005ba3ee9238c84f29c1ee7d3c57d3a6e5de3e400246902815"
+      "picture": "e33a552c5ee00b8253d3e5ec394270ff16135d6bcbb284f562cb11cda1c8f295",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "000f1bbfc268f6fa03b8339ed0cd4f0c3735c44fc427da7d0b4828e023e2f25e",
+      "timing": "3409c79b1d3cef7d77297e59e7ec5b1ff87b2e7105da785d38e8591cb0339f0f",
+      "recording": "695c87560a30e6795d38ecd62994baf6b134ab0933c7ac05b637b94b1f61256e",
+      "pcm": "2297111174af08a38274a471a5c644afab9a97160bbdc1ac1967225a033710c1",
+      "segment": "f07882bc12c585b481ca6801e9446f5d572c616936d2ab7e74cb8c58dffc81ea",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        2,
+        23
+      ]
     },
-    {
-      "shot": 3,
-      "title": "借来两颗粒子",
-      "firstCaption": 10,
-      "lastCaption": 14,
-      "start": "00:24.267",
-      "frames": 449,
-      "heading": "一小粒纸屑，怎么撑出这么大一圈白边？",
+    "3": {
       "spoken": "1bc22a653b879dad8193f3b276c0a8b109a311d2e7187d6d0f9c053436d082a5",
-      "take": "bd115b0c4cd8d9f5e9b8018815c1b3260919b83568ff4c34ecd3253b81a96c3d",
-      "captions": "51cb1c52ba7eca7a6924992001822011b39362aa21d17716cd96593a22eb4c9b",
-      "screen": "a5795d4e3de0746a71f6054d1a067f386e7657c4d09e2215ebecd5989e27411e",
-      "cut": "064406c6363f962ad515ac20bd2d31b09b43da122350e7b247a6e2741e54b580"
+      "picture": "fc485b273240d448e33c17337b72cea8654fe0f2d215669dc1de7ba7e8b11b7b",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "38596764c904df011a3f4cb56f6ce1349d1f34a7d4325a7e68738a1bd3ba4afc",
+      "timing": "24cfbc875c6e1d23346782391e598e5b00046a544db554d0135803c1b481c8a9",
+      "recording": "44d6ea75764860d78245d23cf06fafe87c34bd89e012db7132cfdb51331599fb",
+      "pcm": "caddd49940c75c7954ad9825c0720a4ae932fbd4492d5dd1de00a960b1de8fd5",
+      "segment": "2f310175413177f696eb7f9c4b0878faa4e56dfa87ff7ff99491679b94d237e6",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        3,
+        23
+      ]
     },
-    {
-      "shot": 4,
-      "title": "从很远的地方走过来",
-      "firstCaption": 15,
-      "lastCaption": 19,
-      "start": "00:39.233",
-      "frames": 354,
-      "heading": "离得越近，就一定拉得越紧吗？",
+    "4": {
       "spoken": "a97313be5dac9d671f3efebb33ee72e5213948f6148c0aefe0c77d91ad7809c7",
-      "take": "6b005f3b0f48a3fb604a4a90ce501d396d910edfa239131852452b9cda61664b",
-      "captions": "2134bf686c51d05769490b7d555fc9dd7bc2a36239ec2cbab3313834914d2e3c",
-      "screen": "8037c178ac883031ecfe35e5b4634ac93735a9df4930b7cb741b2eed7cfabd6f",
-      "cut": "216be6b48592aea886c7719f1497c67f0a12f419323d364f507744afefb6e8e7"
+      "picture": "acd4f5e81778fc88c6538f0f44e368693613fe3a9243772e3e06f991360d6d74",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "6c26ddec1f87ca450ec5e56b7d954473a80521542f4b0a05e70bdd4d1183494d",
+      "timing": "9b4d6911c0fb6b043c0b3cc5c3df5768779b7f84cdfbc75030198a8acce511d6",
+      "recording": "652145a2e3f908fc97e7589083e639fd44bdd7a99ec45916c23ff1dd69a9bcce",
+      "pcm": "33d7c10100daca34eab4d73b4e6932bd51a658a7a669fcdc79a72e9901d647e4",
+      "segment": "8a2812fc3f3aafbe428bc207bd3db3d365fc7e82121609e81a999264febde584",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        4,
+        23
+      ]
     },
-    {
-      "shot": 5,
-      "title": "别让两颗粒子挤到一起",
-      "firstCaption": 20,
-      "lastCaption": 24,
-      "start": "00:51.033",
-      "frames": 370,
-      "heading": "离得越近，就一定拉得越紧吗？",
+    "5": {
       "spoken": "52f7d2b2c0fdc61de8426ec6eea50b01ab96d4706132d208558ee39928a1a737",
-      "take": "1ad5662b5cb6ccc801ec5b784082253e10d1e3b15afb21025dc00508563c7199",
-      "captions": "f33cbe5c8434f7e053b8fbd6ab481501fe47d7563cd01a5d3b6edb5d2a00798b",
-      "screen": "c31d0d3161837a71afb13f75f8bf34ff18f82c1028a50f2649e3faba35c34224",
-      "cut": "e346941617339697099b38b1a738b01b4af7f4d6d8f8bec932288196d439d3f9"
+      "picture": "71ff514bdfacc6d8b02b85d4071cdc446d6f0a10ba8c7edd48e36c581aae3546",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "7c60ea6e1b4a642563d090b28800d37b2c62ffb9c1bb51df3b0b06612f67ba3a",
+      "timing": "fb67bb60a0bc0693f2077ebdee07ab6d1c3cbca8b904e0450151681b852b72f4",
+      "recording": "f2052fa902b3290acf828952ca2b3034ab2ee4845a2b45019c788ce33540b4d3",
+      "pcm": "d0f5dbab7c1e147fdb2bc18228efe1f46f2c6f4a5d91f24b5be6fbc02e400a2e",
+      "segment": "97212a3e4e63c201309407a886045a8c6324032461cbd2c209e7f291c5263bcf",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        5,
+        23
+      ]
     },
-    {
-      "shot": 6,
-      "title": "用六次方和十二次方画出来",
-      "firstCaption": 25,
-      "lastCaption": 29,
-      "start": "01:03.367",
-      "frames": 442,
-      "heading": "离得越近，就一定拉得越紧吗？",
+    "6": {
       "spoken": "2d5a993b463e7229d89c58bd4ceb4fc57d24cc7968f7eb622e55872702b1bc6d",
-      "take": "fc98d11e7693cae480d7e982d1321a13f139d4bd5cb9329e3145ea46f6d34c5f",
-      "captions": "4d449d5f1cecdfb0e6ef4766601231e3376fb96b3d7193506f473bc2c72ba51b",
-      "screen": "4fb46796da9fe58da9704de2ff8bc982ef805080c2aaa9254ddd8f811a7d1a62",
-      "cut": "dc3366423ad3acf31551fd514bf0d120897c43db7cc9f1e45ea6922660213a63"
+      "picture": "d1f7fd27fc76041ea63c2d2445a330f56fb4725e7fc76ce712085146cb8e1c7f",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "c34f0c9027913cfeee29c3a182a024688d0ba9085c860c4be6782f008050ae45",
+      "timing": "f978f50a16fe1bbe31ed28b66623538edde714dcea654818466b18428e039921",
+      "recording": "000d45ca26de61226cd43b0b6787f7183148a2927149f86458a5f0d5836b6881",
+      "pcm": "54c4868e21ac5eb765f4341c46200aeca06d76d5655156cb0d52e5de8149883b",
+      "segment": "660f9b9d5349d5b33dde5cd9cc8bc3b119ccc6379c84a0cfdbce97b4b66ecaa9",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        6,
+        23
+      ]
     },
-    {
-      "shot": 7,
-      "title": "山坡上有一个零",
-      "firstCaption": 30,
-      "lastCaption": 34,
-      "start": "01:18.100",
-      "frames": 393,
-      "heading": "看海拔，还是看脚底下的坡？",
+    "7": {
       "spoken": "39d4ad333c92843cb4fa6a64fa4ad85456940fad0810aa6b712a3847b4d9ba4e",
-      "take": "66929bfa75fd3cce33f913af0d39c9802067f208758c3c5bacf308a131a5649d",
-      "captions": "9ec9f61bb5ec98a3157bdaf9d7f1f73da651b6625ef8b7d0d1c1e7d22dac75a4",
-      "screen": "e873517b4f724e4f2db79bb5f1a71cde7ed3b13f6685935f7fa2dc3f34f4302a",
-      "cut": "6c53975d7b967c5763a0043e81145fac56ddba84e251e77df889f6147ae78c13"
+      "picture": "1212a3e571ca241a7997c3d5545adedd2afeb22539a3294f5ddddf25ac6c2611",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "b580e064fe4736d260fa206a26c896d0162285aeec79fb98a02ddd8f012f7810",
+      "timing": "6c799ee45d48ac3ea2e0498a3a7ba1b933259cd4327da9322adbfaf42d45d5ea",
+      "recording": "4738c55e430ea277996b972039f6519ea7adec016250f3c3ff0ca736617012ff",
+      "pcm": "0af18085bf17f647bb7ea8f43852196ef12b6f72445cf61b4ecd267eee5fac34",
+      "segment": "d7db6e45d1bff23db7a37557646c201382ebad0da9a59cc0791475511ae49de4",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        7,
+        23
+      ]
     },
-    {
-      "shot": 8,
-      "title": "沿着下坡找方向",
-      "firstCaption": 35,
-      "lastCaption": 39,
-      "start": "01:31.200",
-      "frames": 423,
-      "heading": "看海拔，还是看脚底下的坡？",
+    "8": {
       "spoken": "fd10d0535694f0ad2ab59d1e12810b8cb67ea8742ef50c0b7151b40cad0c1984",
-      "take": "77468f349d429a230c3f33f18278c1cea79cb5048029fb1e2e8e4a382134f4c0",
-      "captions": "50fa9eb3b260e679a6ba9ad35bb0a0723c0477fee3cf3aa7cb1cff2f3a2dd46b",
-      "screen": "f18e864e7a08d93f8ebf9da7ed7645651847c6a6342c3a98062cb8c7d1d5939a",
-      "cut": "4afa507ef75ec33ae7efe7b3fca6736c8f3fa84bacd8a8a10b6361c97c071ac0"
+      "picture": "d448b84704d977ae725cac36c9f64a35539b3846f2699d52a206f760c5f4cbea",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "933f8f9ec2259e2ad73179bab28cdc66427569a7a3a610e6e939794acc7cb26b",
+      "timing": "6d7be484db0dc35551045925c9c2ba5a12ac16a22c3dbe7f6bf901a0a370e81b",
+      "recording": "a6f81f43267636aefcca3ceb49fc69244fc05999b3b7533d6741fcba3ca16d49",
+      "pcm": "1ce52667e9fe019f2cb770a7f2ea503ab4223575b70458d077baf41b59961764",
+      "segment": "65b161f0b522a549fafe6c41fe717a0e483e679123e6955bd57e9b384c891633",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        8,
+        23
+      ]
     },
-    {
-      "shot": 9,
-      "title": "把海拔一起抬高",
-      "firstCaption": 40,
-      "lastCaption": 44,
-      "start": "01:45.300",
-      "frames": 382,
-      "heading": "看海拔，还是看脚底下的坡？",
+    "9": {
       "spoken": "6a0fd33d3e51dc74055a3dcc3c5283160b72c1d5c4a97f588370860450a194a4",
-      "take": "e467a1d2a129c39e3122b8eb86ce35bf54f765aa40573becc035216137eff605",
-      "captions": "17c0f3d557421be51cc0e0aa5904ab18faf6cd1aba9c5ce0cf1ad8e5c036776c",
-      "screen": "77ff0ed4eeb3967a3eb5dd782cdfce7a6f330af367af24b226d7b3b380a901eb",
-      "cut": "b9257922940014284703cd491a9a5379911689cbc815d001c621de3de5fa986e"
+      "picture": "1ce7a927759beca028612caa7d351b0f194248d673857cc0e9e29098fd15e85b",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "27d93f1b9ec431916274f4cb7ce313decbc2dab45168accf688e24506f1ec1ee",
+      "timing": "ae0a483ecb9c1ff3a6ccb352364bd1e55e38c75e02bf48aae55779c2fe522613",
+      "recording": "7b4d93d17f37a3ed07e5a41eac838fc502a8506bdbbca5e2264b9adb00963ff8",
+      "pcm": "82d4de7c63837151057232fdb1afb4f738568ab715e7e9d3ea5ef91896c68b2f",
+      "segment": "69017f1573e93eb8a232108fd785e3e0ab1d50a267486d0d443604fecf5ee822",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        9,
+        23
+      ]
     },
-    {
-      "shot": 10,
-      "title": "谷底的零是另一个零",
-      "firstCaption": 45,
-      "lastCaption": 49,
-      "start": "01:58.033",
-      "frames": 377,
-      "heading": "看海拔，还是看脚底下的坡？",
+    "10": {
       "spoken": "836640f77c3b9918bae10c0cef5070ddbd6209df1e13a6ed3e1a61b4e512cfa6",
-      "take": "b30b6ebe62a1e240fb0ff2883706d19c6a05396831f53a05f1da7f5ff72873b4",
-      "captions": "a59e51960323fe0fb414b244e7a4a93916283b84bc3502020ab0ce7c00afab0a",
-      "screen": "1f31ac10a11e7ff7fc7ecfd0a8fcceb5382190097aa3f54257fc2b0e223d0729",
-      "cut": "f955ebd3c7e6470b0835e1e24085fa49db2b0c317c17d1d82119470c1f4a94bf"
+      "picture": "1ceba2adb195d1d68b503dc67e2a3d2c4cf6b234186c8bfed3ad8a484ab5d3a0",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "4d8521fc31932cf248a84a6cd996c7f8ee28bd0541f0da8b834f3b22f17c2329",
+      "timing": "a4207ce7ec7da9309628c55c4ab70a90cae9c663161487f07a001ba052cf94f3",
+      "recording": "932e11de1ccbb7dd8d40dc87288ab561266838a928a725f8d7d1d60928ec7075",
+      "pcm": "9a86617cd62a45e1a53fc00453c1b4b5982b43bcda3e2dd835bd239113a5dbcd",
+      "segment": "3fb61b3b6d0889ad50601b9464338c15cce7762def346031e7859037f5d0ad72",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        10,
+        23
+      ]
     },
-    {
-      "shot": 11,
-      "title": "把一长串缩成一颗字母",
-      "firstCaption": 50,
-      "lastCaption": 54,
-      "start": "02:10.600",
-      "frames": 429,
-      "heading": "谷底与过零点，究竟隔了多远？",
+    "11": {
       "spoken": "f575601a84d5f7e674cc09e4007b7824dd1cda0e3db88b2110d3e7c28116300f",
-      "take": "12bb4bc7c2245c34b2b3de60412c818f93ce317321096514e7a41983f26044f5",
-      "captions": "86ec9252d200d8d7e8050c15860bcb727826487e782f8439736d1fc4cf7eca5b",
-      "screen": "3b70ce3ac95741a17b07a31c50b6076fd89753cde59dbacb5a66e35f60b40f69",
-      "cut": "f654fd64efbc03e4ad4bc602cb3a9681955a563a5ce1f8e0158e75ee3ee6a282"
+      "picture": "99ab42d310d44ac3cfc0e1264b7cbdb6eeafa7cad359bb1004d7602ec6f3fdcd",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "2e317c4767c16d433d28be2dcc8a890f64d499b910d56a1ceec0ac8d79e89ce3",
+      "timing": "3b36dee8009ae0146b4cae6d6b018028ec94e49b64ef96da7d535dcb840d4dc8",
+      "recording": "71ff44226611966e4d37efc407daa3bf4ce1f7031e0732b3fc6ff118c026dfe6",
+      "pcm": "37a86dbd00f92c934ee8675de760c99169ac6b49270aac9fee7f390e863111f2",
+      "segment": "073984f5d1c865e31fe9dbc2abcaa41f6b8c95a8bbfeb4b166c934ed4a76c144",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        11,
+        23
+      ]
     },
-    {
-      "shot": 12,
-      "title": "不用求导也能找谷底",
-      "firstCaption": 55,
-      "lastCaption": 59,
-      "start": "02:24.900",
-      "frames": 369,
-      "heading": "谷底与过零点，究竟隔了多远？",
+    "12": {
       "spoken": "945900670dfbb1eba28ee8de7f44b34639755406fa812bd03006cbe6955be1f3",
-      "take": "ddd508ebc5d91a0e1801b250a33d480d9efccab44d862d63caa45ce547a53b71",
-      "captions": "7a94069fd424cbf391f3ca376ce43583fade09ab571203afb8853d9cee755a26",
-      "screen": "34e49b018c0b4e5f734474096b8fa73c869ee8a02e063fbbf7dabaf6c364e4a5",
-      "cut": "afc008947c09c3f733bc9246151f511edb8e1b322830637d7595ce686ebdf503"
+      "picture": "f50c0484f6c678689a96cdbb3a5605060c1534ed201a118d5853dac223bfc549",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "605d8e5c9a0afbad07fd8f97db0f20cbd9a8ffb6033f3b6d970af42ce9e8ae37",
+      "timing": "69a834696629b67531b69561190b4d8da428a6455d2150f7cc913d7355e5cb0a",
+      "recording": "728fc9000dfb72d8b42d1673a31291dfad213a723e30871bf8d15113e1b5c088",
+      "pcm": "d56eaa69e16aaaca446b6eb333f8350699c9972f47e8677b940c419b4df0e0bf",
+      "segment": "d54384191eb3222d86adcacc886fd2ab953a1a1bf8d42b1ab6dcfa3c4770f2b2",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        12,
+        23
+      ]
     },
-    {
-      "shot": 13,
-      "title": "在尺上放两根针",
-      "firstCaption": 60,
-      "lastCaption": 64,
-      "start": "02:37.200",
-      "frames": 444,
-      "heading": "谷底与过零点，究竟隔了多远？",
+    "13": {
       "spoken": "e7e793dc782ccb6f4ae637fcad15ffb3b9cacdbf6dd9f515f57ae0c83c48db16",
-      "take": "c3e6f63adf3146a720432280352ed7053102cde48b42b10b6a709c2eb4f8a55e",
-      "captions": "f0a62fbd9dd56ec0144f4bd924c6439ae9249a379394668f5ce1a2ceb32dd708",
-      "screen": "e0fb41d4121e619e8992fe07f715cacdbad457b6f3e6feec67dd80a7a7392748",
-      "cut": "e94e84c7934ded1cac486c5148977f65017b5000b60a808d3df88e0e6d012496"
+      "picture": "b66c11dc104ae64b32477c71797c38bd8a526edefba05fb66c834cf179d63cc2",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "e1b6f33a0226683d7b884ba077d42fb8206473edd08df25f5755d9f74a6f0d86",
+      "timing": "c3da02d3203dc130da3a9c57869c1d09b67e7112b954442f82272dcda9e84f12",
+      "recording": "8b23b2c49dc11a14b8c8f3d322cc637386bbbbe6edb0b8e3105c873f341cad9f",
+      "pcm": "66edada2cb5106844acd42ee5f7f9e0ea904d97016a2fa7bc050ec1e609a50ba",
+      "segment": "a1c3ec51424171b70d453957e6f169bb719edaa2d24fe7629ae045aaa548815b",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        13,
+        23
+      ]
     },
-    {
-      "shot": 14,
-      "title": "回到开始那道题",
-      "firstCaption": 65,
-      "lastCaption": 69,
-      "start": "02:52.000",
-      "frames": 362,
-      "heading": "零点六纳米到一点二纳米，力还剩多少？",
+    "14": {
       "spoken": "c9547269f26ef7baae7b66a701770ba750a5d2f5f4b44fb9b48d575fb2a3fa5e",
-      "take": "468fc48760c3c1dcbb34c4b85a4c139410309f6a32df8dad7e7452810c1c318d",
-      "captions": "b4e1166e1e7d7a6e4c2da87d626e0df166fbac021f06657a8ef0455482c8c85c",
-      "screen": "7925bc397dc13833eb985da276d34e797da93a450bbec38df51bfe7526351087",
-      "cut": "07d5f6120a1945f790ad30e7e89a7c1421736b515ecc1cbf9fbb5d5e50cfee02"
+      "picture": "75f8daa454fd5550f06b433226b1c93580a692c13845f7eaf8a22f38d0e17b3b",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "7d4075f30018137b1b8afd81115a72b44521b7e528f8f932e6380ca6248ae0cd",
+      "timing": "a2766e50097071bf2ce62628cb093f7e826a82cfcbe11418c630238b581273a1",
+      "recording": "65363de29fcadf860b585136739f6b7ca6973be19957cf92bcf74c754ba83c3c",
+      "pcm": "35d23c6e99bfb6ff32a5baed875081a187f435f424fff5b7fccf824e7a3bcc8c",
+      "segment": "b7aeb2bdac21e8bf0326981d145ba7b54f57ced219f392d95ae0c54a57fe39ac",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        14,
+        23
+      ]
     },
-    {
-      "shot": 15,
-      "title": "先还原那股力",
-      "firstCaption": 70,
-      "lastCaption": 73,
-      "start": "03:04.067",
-      "frames": 343,
-      "heading": "零点六纳米到一点二纳米，力还剩多少？",
+    "15": {
       "spoken": "79c8f7933e81c4faa517074b744026211d73a1768d26563418840b0f7204aebb",
-      "take": "46996fb1b6634313edfeae25191e4ad34119beb0e6e30cd53fdb2927b1ae1e09",
-      "captions": "31d027303bdc932e236df1dbaad5fb84b127c62dd80e64e6dcebd42742a07f4e",
-      "screen": "71d1c39545d72b63bb2d31a02bfac1cce3a4456eee160705f70410b108cf324d",
-      "cut": "dd96c27cd4ba2264fb61df51ac6087e3ae19ebccc607e34f9913dcc77e00dcbb"
+      "picture": "7190af0dbea14af46fdd919017337166d52f6ee546f8a93bf08ee3bb5cc53335",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "3424bc3ceea3dbab533f6c01c8e14521f22a64cc777901e008d1a90e3833491c",
+      "timing": "1eb90b6ceeeb2b58a77b10e05f2e16be545331b2a05b9a8aaac39b61bcd51db4",
+      "recording": "54592b57f9ad6e4ee5a4c2897ef85229fcc6146595ec09d7ce42831ce6ec855e",
+      "pcm": "f24777e842a287124c77d2f95da2b929a869d9b8d45e4126a3c1e22c1331a260",
+      "segment": "5869c1eae40742060a44dc635c5dc22d03a639bbda25c4280b7396fa5f2517d0",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        15,
+        23
+      ]
     },
-    {
-      "shot": 16,
-      "title": "换个小单位看读数",
-      "firstCaption": 74,
-      "lastCaption": 77,
-      "start": "03:15.500",
-      "frames": 367,
-      "heading": "零点六纳米到一点二纳米，力还剩多少？",
+    "16": {
       "spoken": "097b3340795f3fede7c5944a97c0de319fa03cc0e667f9306dceab90efa1ca10",
-      "take": "c3030b39046b2be562822248a39fc774d59024fc5093f858c74cc6b987e9ea41",
-      "captions": "5977855a93206834d24adef520e718c00162135107eb37292bd6698d68dc886b",
-      "screen": "ed233676aca9d891dea1b2b4f631f2a668106d9f21e2f5d56c9a2e0de86ee67e",
-      "cut": "862e976abdb12d409bb99c057bde0163f817c91a2e6ae0801a21e5386f652e0c"
+      "picture": "0ba0bface4d7067c9259daefaf4f0c78b35d6b5a986f8f8c15ec7630b14597f7",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "a10cc65c6f9534c7f49bc427f22b0224656d4c809e8b398cc5a85ff2b4f85e7e",
+      "timing": "89820592cb39a7471111a64aea9c41cd896a2ece79ccbe61f652b41a122a88c0",
+      "recording": "d164d36953143fdd337ce7b5401f63597b953774411d8de10e801335238603d9",
+      "pcm": "9b3f2be5dce297103a7d5489549d84b19859b54a889fe2b42e53381e008da845",
+      "segment": "80f7fb14d6047741acabc9801e9280676d5c1a02684c4d4cb0055efb1e776238",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        16,
+        23
+      ]
     },
-    {
-      "shot": 17,
-      "title": "把距离放大到一点二",
-      "firstCaption": 78,
-      "lastCaption": 82,
-      "start": "03:27.733",
-      "frames": 427,
-      "heading": "零点六纳米到一点二纳米，力还剩多少？",
+    "17": {
       "spoken": "c319c52e4b78d06eeb3d8b51576226e8cb20a778b20c72f1d75a886e3521ec3b",
-      "take": "b186701d16a5e80e4c75673c23b88514a9289cfcb14d8af9afc1054e1ff2597a",
-      "captions": "3bf91b963449b004cd13316a4570098f4ffd333cdaa1db307250e2681d1d64c1",
-      "screen": "3373fb20489b8b387018183b45db1be64b1a771355fbe697ba99178451d5fe10",
-      "cut": "2d9a2269fe756e2d9e59cbcd570a87e25b997c7054ac4c5b96233a738b7fe216"
+      "picture": "b6be8344b9520a039f18650fa5e523391ced7e8ef792185f7bf272074c22f395",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "51420b7cf0c8e7bc3ff7240e3901cc151b3a04c0e7d3dccfb3904da6efa83b3a",
+      "timing": "37fee678a505cf5fcd859e8e54522e45f2408fd483a4109d82113d25ada9d82e",
+      "recording": "064d286da3ca01e687ad155d08c01434759a752bc47e1600a2970d5e61b21b1c",
+      "pcm": "0b08aa5e3ba05cfcfe937cd29ef5a12a50cfb95f95586e1a1c8da01ce80a2eb4",
+      "segment": "639525be34c2863504a0a1a979705764e361491308c5dbc77654403e0c8c2048",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        17,
+        23
+      ]
     },
-    {
-      "shot": 18,
-      "title": "一百格里，连一格都不到",
-      "firstCaption": 83,
-      "lastCaption": 87,
-      "start": "03:41.967",
-      "frames": 389,
-      "heading": "零点六纳米到一点二纳米，力还剩多少？",
+    "18": {
       "spoken": "ae0c7d86e40d3e4e6a18b0caba3dd9fdcfd2eb84a701999651186491e916b500",
-      "take": "e0ad45f07a18208a60d7aad081ab45c7efc6943d7fa46f0942fbb22e4f59c2f0",
-      "captions": "19a24e1999d9acefc8ab178acbf1701075846856a16369f1c2d50b298ac5cfde",
-      "screen": "4b1f0b5429d928e7208a30358a758993235fe33046829321435dcc75449f0dcf",
-      "cut": "7f0f22f52477d286d9260d23499a95ee4c422d3358378274bbe4b0cd30592336"
+      "picture": "d521d30acba05917c85731b02d0f5b20046cd9cf32ef1df3d11a41bc5ff9be7e",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "b69b626290bec66583addd4295cda8cb77abe73e999c9ca1d087cc5e723adb3d",
+      "timing": "a9265d3cf546436d1f35e1a05c1eaddb460a27647d5139f48d40de81ef8137bd",
+      "recording": "d8e6c81d6a28a1aeaaafbeefd85052a73b4a8de148591a3230c8815fa989d1f1",
+      "pcm": "2ea88c7673e0a859a75116e4ccd4845bfa64bced35468d7a0a764708e37f5038",
+      "segment": "0f5a89487c9f908b3e5fa4951aa9dd225946b46ec120980e21d013ad4fb825f3",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        18,
+        23
+      ]
     },
-    {
-      "shot": 19,
-      "title": "别把白边当成力的刻度",
-      "firstCaption": 88,
-      "lastCaption": 92,
-      "start": "03:54.933",
-      "frames": 355,
-      "heading": "白色月牙能当成测力计吗？",
+    "19": {
       "spoken": "6952ecf026bfd0e22910f9fe98b3b0e2a727fc7fcaa71b327a93d13f291317ef",
-      "take": "3b895d1cc032297b22e3da8246021a9cfc7f30bda0d391153ff96cdf70215801",
-      "captions": "d2416e404bd62a051343efe1d53b924163b66ce35fb56e082366c6772f00aa46",
-      "screen": "9c223171be1358722f09a279d615e4339e62a77e4445ac308afb7717dadac6fe",
-      "cut": "c034f8c8f819b8980ffa269fda1869fbbe7caa23b6283b171fa587adebff51db"
+      "picture": "d6dc1583ddb84df7f30c5f0c61512db20d52b1633f7f1eab32b3b702fecbb45d",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "e7f870063a7c58813da116d67510c7c020812567033259ad34c25751d5e66e2a",
+      "timing": "73bf03b0351315bbead053f28567e360e6dacc941e24dfa0849718ce207b5318",
+      "recording": "d903b56a6a61bdc361a70733e837dc2b991fa0d77ced9419a90e54766839d6d1",
+      "pcm": "810802c39a4d03a7f96ce78924f9f505f4a5059bd7d08e87bd3f6f5dc7384a44",
+      "segment": "4e1aa2e17c09cc084014dec98bd3c44624763821c374082dc9e853992e5fdc47",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        19,
+        23
+      ]
     },
-    {
-      "shot": 20,
-      "title": "手上还多了一个时间",
-      "firstCaption": 93,
-      "lastCaption": 97,
-      "start": "04:06.767",
-      "frames": 430,
-      "heading": "白色月牙能当成测力计吗？",
+    "20": {
       "spoken": "f9c6371c18217de134097fe62c46d450923d9bc43811f563f679fbb89beda255",
-      "take": "f5ea286df3d078bd862abb41629a140fc5fc2a420fd1c1d179a20c69c67fbc3f",
-      "captions": "818025e25f3cace9e5404a53bb165d8b0fc250501b1524590ff74d516626bcc2",
-      "screen": "6d81521b81fde34d509855b02deede19e97ba9dcbb82167d92c9ceca9a9fdda4",
-      "cut": "dfb96fb104d7563f5a2564d81c7b515485e1d64fc5ce5696b4b7698921a6545e"
+      "picture": "f41cab34f18a70700796d67d3f6dfc24156cd099d98f1d140c616bc5b5f1d60c",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "ab7b348211033925f31330202b7d3ca51ea4f14596e34e0e4fb21659e9a403e9",
+      "timing": "098826efbab289ebda3444f0edc236e3390a06f04fa5eeb3b3ff906096737934",
+      "recording": "e2fe9104a49855eedd0b2c3189af83c01f539a868e75cdaed2339ca9c80792cd",
+      "pcm": "7077ab55f7002afffed4edb1a5abe7c202818947288ac90b70fd8f03cfbe4b01",
+      "segment": "30a06528b4a0e69706b9cd120e22793042584bf26bc8155ec332e9540d9fcca4",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        20,
+        23
+      ]
     },
-    {
-      "shot": 21,
-      "title": "把桌上的东西再摆回来",
-      "firstCaption": 98,
-      "lastCaption": 102,
-      "start": "04:21.100",
-      "frames": 353,
-      "heading": "从一只篮球到一小粒灰，学会了什么？",
+    "21": {
       "spoken": "f29968add697658425c5db69539d416c418aba16049feffe312a016fd5b6dc09",
-      "take": "897909f17584d42410077aa39b487938905995fc942de9c4b97cca57bac6f6b8",
-      "captions": "36b8a76a2081fd170fe40e695815b1611acaec7322ec9f2c8b927d7c95558bb2",
-      "screen": "06025ba8ffa1361a03a4d531706a00eb78281c77073dc1ea75e9847c073380d7",
-      "cut": "f10f45408954d279256e5afff0ea5a02a1899cfe74f0ab8f45d23632ffd8e23e"
+      "picture": "84810475d7884ac68bd85b66fc53037b28ff3e26c404dc3539a658b9e19d66a0",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "7f33f91efa1088b0a85cc193b22044ee47d6734e7a811938b51273fcefa9d06f",
+      "timing": "98d968114c0f3226d0486c5b9b344f4c43be230cc4be6b67721a0fe742286c50",
+      "recording": "9abe9ad12aa9daa69b3a33c08fef8e66450c86b5e9bb6cfcf375b2abbc3c34bf",
+      "pcm": "409a457c01a7809d8c0b1f3be85ff7e339666e8c5377572175890559bb47f4d8",
+      "segment": "bfd8e22664ea7a585c0299484a9ecffe54b2682a3f8cb4cd2af790ddb34b87e5",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        21,
+        23
+      ]
     },
-    {
-      "shot": 22,
-      "title": "读数，得连着条件一起念",
-      "firstCaption": 103,
-      "lastCaption": 107,
-      "start": "04:32.867",
-      "frames": 403,
-      "heading": "从一只篮球到一小粒灰，学会了什么？",
+    "22": {
       "spoken": "47d5175abf1b860a0bd6c0e4f2a9f39a43d1ade9fc740252a689dbee0b9597fe",
-      "take": "41a27d9ce14d8e711d51bd399b74546a949c8c9fb96661fb11e4674753093675",
-      "captions": "7564ef8ce8558234f6736fed84e3bd3d45ed0f846ec4f2696cad0ab5dd4a9eef",
-      "screen": "e5477d3eef432b3bcd51f7519727487716f7f0f05d691d18a2817d6cf1e03964",
-      "cut": "a22a2cf6fd3ff7875422de82cebd450cf5dcf8f5932fcd8d90166291adb4cca2"
+      "picture": "3c93ac1c990743e8b06846b9f82b3b0cfa9181161a1c306559c62e1f3caf5f55",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "67e8e24c8514db911ec867031a6648e8dab7ea3dded21433a2c96a7ce4fe18b0",
+      "timing": "fd5800bc817021b886ca69250e80c0fc221f0c80531f7bb9479646af12ea5c8e",
+      "recording": "ad878d979ebd4baab1ba8e627879a40c36d157ec7b95b7293236081e2f850d69",
+      "pcm": "7089f037570d3549f995e6d6d6841dbecde915c9f2817416cddf5e79ed1cfad1",
+      "segment": "963a9ef47a7e8ca7b069954338597e55f5cd28884e922489c250a8b6ec842b82",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        22,
+        23
+      ]
     },
-    {
-      "shot": 23,
-      "title": "下一张桌子，换一盆水",
-      "firstCaption": 108,
-      "lastCaption": 112,
-      "start": "04:46.300",
-      "frames": 381,
-      "heading": "从一只篮球到一小粒灰，学会了什么？",
+    "23": {
       "spoken": "ea30f5e0223b6994e3e0b4b154e789bff55949c029296b4212dad730194c1698",
-      "take": "29b60e4ffd9ca44d5a9de5a3296eadd550726459536e6fd7affdbd8768246253",
-      "captions": "40d1379ff7429fce8a33498e7a3cec0a17ceddd6c2a9a600911ffd1ac8ba4234",
-      "screen": "37328eaf356cd96e2debfc37b070d641bbad982cb8c5ad33acc034a52fb32700",
-      "cut": "2101ecc3f7b937543890c5973c1357d71bde13fd53048e71a54fc71f329dad4a"
+      "picture": "d4458c08c0d0d9ee65487c3d5634708184f7e0a90799b1d8ef4d6bfa1de3973d",
+      "numbers": "8e18991eaed73b42f60ec14ee5483c7252168520d968139fa2f4e12a5fcbee5d",
+      "captions": "b41f4f06edf5b6e8b03658dfd999a569f3efb7646b23fbffeb11dbad5a820c59",
+      "timing": "767abcb0443679b30071f67b40e2a20462b08bcde3aeea6f51c9622fafbe2819",
+      "recording": "a17b9eb9d827341bdc782a3d3fab7741d8fb2fceabb4125b353daf8619546445",
+      "pcm": "51aaf9b6ee6dbe9ec176a508a7afddb68eddd6f4c75d430a597783a5647801af",
+      "segment": "29e1ffd486efc6dc52d9108b19417a080f0b77f76667c928cecdcf9e736cd125",
+      "gain": 8.1,
+      "shared": "1deba59c40a9805a34f4989d37ad67f95fe3aed0b7f92e97048a40e08393f372",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        23,
+        23
+      ]
     }
-  ],
-  "opening": "b66903e3f5e55f5311e46163d74cd70ffdec1f5137e2527c13e75f45101af764",
-  "chapters": "41c88ead0a8a8c2e0d2c812c3d691d1661081ab3c8ea8c7cb783f236afbf59ec",
-  "cover": "67944d242eb107351e37cf3b21d42f8af53d336e6e23ae80348e110ba8cac222",
-  "practice": "c64e760d69a909368ed2b71072cdccbd6a33dd8c332e8251d238408fbf65ba5c",
-  "model": "abc4ea8b725d37543045c5707b1578c638cc6e87da45d38d2200f9614191f092",
-  "drawing": "b7086749e15e65f1577543e9dac9b900760b3d2931a6c2563c26a43e16d55557",
-  "whiteboard": "609559497cc91471b7f6132655ab25683a45ade70c10b6c639a1739866900c92",
-  "gain": 8.1
+  }
 }

@@ -179,6 +179,9 @@ def build(auto=False):
     opts = json.loads((STUDIO / "overrides.json").read_text(encoding="utf-8"))
     manifest = audio_manifest()
     matched = set() if auto else matching_takes(manifest, opts["reference_list_sha256"])
+    ledger=STUDIO.parent/"timeline/revisions.json"
+    if ledger.is_file() and json.loads(ledger.read_text(encoding="utf8")).get("schema")==1 and len(matched)!=COUNT:
+        raise ValueError("请用 tools/revise.py --shot 镜号 --voice，避免改动已锁定的其他音轨")
     print(f"复用原录音切点和语速的镜头数 {len(matched)}/{COUNT}")
     pos = 0
     tracks, rows, lines = [], [], []

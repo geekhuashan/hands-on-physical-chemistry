@@ -1,367 +1,677 @@
 {
+  "schema": 1,
   "episode": "ep014-fx6-s1.10",
   "version": "v1.0.0",
-  "article": "pcx-035",
-  "sections": [
-    {
-      "heading": "表上一个一百，一个两百，气量就差一倍吗？",
-      "sha256": "f256c6d4049a34a8359d15f88955f05363c5ceefc6994e2acbf7b0210300daf8"
-    },
-    {
-      "heading": "把空气当成理想气体，能装多少？",
-      "sha256": "fcd7282ccdfef0af45283aba6011e85ea727015f2351566036cf6a06f54b4409"
-    },
-    {
-      "heading": "压缩因子到底是两个什么量的比？",
-      "sha256": "fe598201fa0a1dbd70780af78ab602f8f2ffdf0719faabad42d6880737a4d573"
-    },
-    {
-      "heading": "同样是两倍压强，储量会少多少？",
-      "sha256": "5aa6fb1556a959c3749d4e548c405fafadf03e9cfcef9deeea09fb7e38e3d502"
-    },
-    {
-      "heading": "什么时候恰好是两倍？",
-      "sha256": "b639d3bb22421070665ee228dcbf80219ef4070b0469224463b3acd907ef6805"
-    },
-    {
-      "heading": "真气体的压缩因子能随手挑吗？",
-      "sha256": "4b159619e523ce4a282dd42010a6b2757b69cfc8d18422476573444c9e2900ac"
-    },
-    {
-      "heading": "能装多少，和能用多久一样吗？",
-      "sha256": "7fe8fc0d376629cb5b9343d0db867609cfe178ccb99bba5c1b821032bb3d8b99"
-    }
+  "order": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
   ],
-  "shots": [
-    {
-      "shot": 1,
-      "title": "给两只瓶子贴标签",
-      "firstCaption": 1,
-      "lastCaption": 5,
-      "start": "00:00.000",
-      "frames": 370,
-      "heading": "表上一个一百，一个两百，气量就差一倍吗？",
+  "retired": [],
+  "shots": {
+    "1": {
       "spoken": "aa105e4754e3796fbbc75b1dec62cd5174c6d97af7efc46a16df0b75ed60754b",
-      "take": "49f7e809fff8002748f8744e11159810623cf658b3d008f9c9b759f064e02196",
-      "captions": "5fadd68a7523a14282f2acf4dba63c128780c01d55c4aaf418f7c121c71a6d99",
-      "screen": "0261e5758e271f1df9c1d917c8b7334fd0e4e1898d92868fa3e01b5814eccadc",
-      "cut": "dc8e54f0f3881500a2cabccf758250d8f25fabb5fb08678af4a59ea52125b3ef"
+      "picture": "bb4eedb7b5677fef566fc7233beed23b4ec4162df85e6fcb07d88cf0c4eb6c6e",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "9b883c472b974a395098dc105a8e0a3e93eab7940f5f3ebc07ad9e08e515cfa3",
+      "timing": "26440414809f0d9e0838001b814923a49acc225078fb0bc3383361c2b2bff50b",
+      "recording": "0b98280bd1c4d70dd06c1b2eaf81b76acde1d75c862efa261b73cab630188d32",
+      "pcm": "66a84ba0c664bf9da116ca0981f50c0d3ef64dcf82a67c892989fcd588791caa",
+      "segment": "7871ca09882e04d0755bed923e284fc4f150ed3ab9af5bf72d451897940112bc",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        1,
+        23
+      ]
     },
-    {
-      "shot": 2,
-      "title": "刚充好，先别比",
-      "firstCaption": 6,
-      "lastCaption": 10,
-      "start": "00:12.333",
-      "frames": 354,
-      "heading": "表上一个一百，一个两百，气量就差一倍吗？",
+    "2": {
       "spoken": "d0023711b910e06a62ea12d63c58d1e7fec45fdb762927baed5f162075fd8987",
-      "take": "81ceb417a3fd7d08fc2202c2ab11eb9806d17ae26b5ecdd5ba207a32ccdd5b45",
-      "captions": "eb475cd011927b6cb0ff69a46ec7b4dfe1951cf0910bd37a9415538760ba8ae5",
-      "screen": "995af84c89694414d72d6fe7f1f89457bc7086d5f4a0241326af61d323f4423d",
-      "cut": "1025e8af426c198990d02b487363a1f81e02101be5e01792e8abea6b97a0fb83"
+      "picture": "9899faad16bf662fb10201424e8f00440a7452ad4655306f5b83bbc60a5c5d52",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "95981b24342dc8728cfdd2e6799e63d49612766f2e3689729b13ffb6f089e01c",
+      "timing": "a307c07b554f707e5b07fed0966680f728e095ae09b6444af3cf38d58838cba6",
+      "recording": "8244e7918aa2648c14468be5db7b433cdeb5f151dc3af2746609fcbc6671cb3a",
+      "pcm": "df981234870577986ef5f9de7413a00937810f893b8ad17898f6c4313ea9ad52",
+      "segment": "e8ed55831d3b4265296cf6b053ef57f454892fe87ed8194d052f433e00c2c903",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        2,
+        23
+      ]
     },
-    {
-      "shot": 3,
-      "title": "先把条件排齐",
-      "firstCaption": 11,
-      "lastCaption": 14,
-      "start": "00:24.133",
-      "frames": 378,
-      "heading": "表上一个一百，一个两百，气量就差一倍吗？",
+    "3": {
       "spoken": "fbce7ebb05d4c0e4fbfbad35007867dd98a9588ce075e891c7c416d1c7506090",
-      "take": "5ca41502ca9679062e3bc229cd75468fced7e30ba7cd7827e369f5df78923ff1",
-      "captions": "9b28fb8dcd9895337b7c901d08aa79b8ad8927135a9491a7b39a1d8895877fb3",
-      "screen": "2bbfc7502bc21112b339636d8899cb7db7f7031371954cac28ae1539cce729b6",
-      "cut": "2fc010983d4816f9b3d4e454aed2dd27152e1e0689837f8307b9e842f4a052bc"
+      "picture": "0cad8c660f93b3f5bb4214efbb5d74c53b7a455b3c2e28513c556b55f2b92537",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "389b99f7711f90e91b3f11f340ffd8aa9834c9589dca9a591a1cd1b34a36b4a0",
+      "timing": "4b6abfdc4e02538dd140f05ff5a08f79b79dfa425ae0da7431fef7bdf2c97475",
+      "recording": "2a99d15ce7a3eade4a911243c00646e23fb1ea1d38d64d03077bcb6a52cdce3f",
+      "pcm": "ae0afe9821855eda6825939a51020171488dc5d9548a5194ce9368f422770000",
+      "segment": "f85ec8fb9d287d0354120e3ddcb3b9e7cc846fb10d0aafcd6886aee4fac32082",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        3,
+        23
+      ]
     },
-    {
-      "shot": 4,
-      "title": "先认清哪一个零",
-      "firstCaption": 15,
-      "lastCaption": 19,
-      "start": "00:36.733",
-      "frames": 366,
-      "heading": "表上一个一百，一个两百，气量就差一倍吗？",
+    "4": {
       "spoken": "2c04984a9caf8f1ec12f89deed8d06dfe8f590f405808564fbcbf75f31c86461",
-      "take": "8e913815d3b46eff600975f636d80cf6c3ba6ce00feab358421eb52e275deafe",
-      "captions": "b1ffab839ef55c0b0d92ac0313e8695f8e9382391213e305e99bb0830128b344",
-      "screen": "1c4211791aba616830e7547e6d1ee6663dd28a803c94c77df411b06140b0f2e1",
-      "cut": "485c1c39e8d9666403e582fe6ddf77a9bc212e614147291bcd38e54b934bde28"
+      "picture": "22058036f609fdd109db6c6b402861ea6fb57d445603026fee15012008a8e5c7",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "a2e269187deb8940dca33d8c09c6a35b6cd47d6a8bfd5112f6bc1898ae80b506",
+      "timing": "bc9ed4309dc6603ff75add940cd74336277fa8b9534a700c7e2dae8576becc88",
+      "recording": "386d641fc39822d1dbd4f9860be2aa9555ba7d886ef84eaa81451e8e2afc3091",
+      "pcm": "4b61efecd2c816f61f0f411d28f5c5d4fe980984582e1b84154f5d3fc3b26555",
+      "segment": "9c25ad9ef34f8c799b2179c63293919956efed2a5ccd7e62a5d7cd768e586abb",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        4,
+        23
+      ]
     },
-    {
-      "shot": 5,
-      "title": "先算甲瓶",
-      "firstCaption": 20,
-      "lastCaption": 23,
-      "start": "00:48.933",
-      "frames": 319,
-      "heading": "把空气当成理想气体，能装多少？",
+    "5": {
       "spoken": "7aa623d5ce05fadddaddbaabf158612b26a5fb3145329831630f6f3b6ee28091",
-      "take": "b1d579f81f9ddaa409267a36e8b72d550cdfe9a5e8386876efc5f2c12700bed3",
-      "captions": "43d2999fccce725a69a49acc78e92d50c11a4377b0f9b93b55b4f940da182851",
-      "screen": "d6c98bcc58ef8f8e36054873f3bc3e887398c4ef847b8d6bd18e5f3569522327",
-      "cut": "e814a733440a2a3ec44fd308c4916e7cebb882592aa0a4e997e6482a81a01405"
+      "picture": "f361636f6593e87edc893eb403e9c3efb8041232aa2af12ef169a3eae15ca7eb",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "b8d5505ac21539c88c3f2f6cafadcb2880702dba4d22d4164dc5c3ef928fed4f",
+      "timing": "e83b82e21e05ed1e4efc42ed7eaf3dc3a198e160111d749e74b01fe09355a91c",
+      "recording": "3007e47594422d6084142b0fdd10faef4188bf5614f562fa2f8d24100baf7f96",
+      "pcm": "a8775cffd278a9033452b473cbf1bee65d1aee4ff989f7c008be1138c3150b97",
+      "segment": "0f3ae4aa8b51ca4bcf673680049f2c7f9b94ae1d5c165f8ef0550af5e2647638",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        5,
+        23
+      ]
     },
-    {
-      "shot": 6,
-      "title": "乙瓶的那条虚线",
-      "firstCaption": 24,
-      "lastCaption": 28,
-      "start": "00:59.567",
-      "frames": 397,
-      "heading": "把空气当成理想气体，能装多少？",
+    "6": {
       "spoken": "45eff8a508564fda66e95256fa763e1f66e99972a4e2a2de3c51e25c23dca3cc",
-      "take": "fdc6202eb0f63c84c9f9739f8686cd4f0bcd364f4c7e2ee33015a4ccbd9dfc6c",
-      "captions": "2ef02f3c21d131282988c636dba522609c141567d6fd914fef1c35a40fcad8f1",
-      "screen": "ef1a9da72a1aceb319b7027c744d20ca2be63bdafe6f2a5d89c1765b0c9e4dcb",
-      "cut": "42adc439f8a035b68f282b8543791679be6fb91d0be86db6f6821423a2b56816"
+      "picture": "835a29538ce53f863d7bbeaf5ca8653dada50324e35246eb8fe07f1f6916f2a9",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "70a1ef4d578c11f592339b1aa89322e9f4198f056fd6d3ebf43916795a35f4a2",
+      "timing": "0fcd72cd74d5de1ae065f52e6ea54197c9c97995f04e410fd4b3178d1f539597",
+      "recording": "47bce3d64a615ee4f968b3bd32968bec6f73229db6049da113d9ec61edf4b4e3",
+      "pcm": "3b8d480c9fb2682fd203555f0ca5bb680230078208b0989e8e24ab2c5c8d0b51",
+      "segment": "ccf4c288da8713458eea245bc97a2ed4741f4ca235446a4f99c50480d9d42c61",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        6,
+        23
+      ]
     },
-    {
-      "shot": 7,
-      "title": "上回忘不掉的两件事",
-      "firstCaption": 29,
-      "lastCaption": 33,
-      "start": "01:12.800",
-      "frames": 358,
-      "heading": "把空气当成理想气体，能装多少？",
+    "7": {
       "spoken": "b7e0ec1d4864bb175aeb98d10980ff8368c7aa804a09d432554b68c9f39c30f0",
-      "take": "4659d7d44bf1e0192567a6a28245fdd8594120d5a719c94f1e914a786f6b7583",
-      "captions": "419492196f68c401a7fdb10e193eb928f4fc3938585ef64229708726d4f39bdd",
-      "screen": "cfa642a56ed259b16ca7a2f4ff7bec31fa5fc2cd2cc4330a25d5719a63237845",
-      "cut": "afdb2ced3ceb66dca59d78c0395878561ebf58b41f3554db41ca8c796eacf251"
+      "picture": "f1329f2e782a9c95a688d0f8b298e624fbd5b5b273b035f5ca435aac7eea3f6c",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "87b5bceb0deab1a415dddd0d6baf41d8714390eb798f870bcf06aa93496fd8b0",
+      "timing": "f9cfb6ad9c48de7dd882f7f7a2c0f353733db2b3ffa506db57d5b660796d8f5c",
+      "recording": "5680c9b0bd31d8c907aeef99a9184deb34bcc6eabc9d16b8e963dd7581cc4694",
+      "pcm": "6b18853510cd220130d7dae9b12a4bb29e6c518d29c1ee0101f724c2fa155695",
+      "segment": "40532d7498d4c4341792750f8d83d78294e853a6f20e8f0ec3efc157c5308796",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        7,
+        23
+      ]
     },
-    {
-      "shot": 8,
-      "title": "先换一个可以动的筒",
-      "firstCaption": 34,
-      "lastCaption": 38,
-      "start": "01:24.733",
-      "frames": 403,
-      "heading": "压缩因子到底是两个什么量的比？",
+    "8": {
       "spoken": "268b487064b50585b186d17895bf4750a009af4e395a8b7a6ac305a327c6f1c0",
-      "take": "4b1a4a5b318ea1ee8e02eaa7482b103660ec25099feb90b7df7bf9a95ca4b2c1",
-      "captions": "afc2873f2c7c06546cd4a40e2ca68e87221072f548ff141c1cfd13c035e4dd7a",
-      "screen": "c44a6ddf7bb7376603f76056bace7bb248af26752ad76645d5cb246da41eaef4",
-      "cut": "ab3bf7d02c1b15bb0f631bb0186c17fd3ad2a1bfff805109d4c2c652769f7ea6"
+      "picture": "0ca1a00e2d609f48a8a8589f8fa710468248e73235b70db21f3741e7328983ad",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "d70635c6b77eddb29848ab524075c642227f954316a7c73386b87dabaef8cf8f",
+      "timing": "9facd060f0765e74d3004a6c42d3de51033c6b80200a8022f7e2dda5dea514b9",
+      "recording": "5c8ed75395b0179fb8dde575ac2c789d945c8cd4134e7a98c122aca57f96d19e",
+      "pcm": "820a47dd33cebb0610da7b9dacc018bc6536a1c2251211d045a9c019df5f7e04",
+      "segment": "3b5afc75e214f516843cad36bee9e344b9be317a5d3afa9e372dceae7b224966",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        8,
+        23
+      ]
     },
-    {
-      "shot": 9,
-      "title": "两根柱子比高度",
-      "firstCaption": 39,
-      "lastCaption": 43,
-      "start": "01:38.167",
-      "frames": 333,
-      "heading": "压缩因子到底是两个什么量的比？",
+    "9": {
       "spoken": "7e2416a7170d0c18e28eea3f5637e8d70113b569698eabb1ffb0771106d696fc",
-      "take": "c5334c0fa3b8907a2af92232feffc41354a3ce2f5558194e697443c84c71e880",
-      "captions": "bd2068439259725b0d5dff95efaa9a25b32d330c05ae803f9b8df0642f399848",
-      "screen": "5c5ffec469a737b654a53c7976d6da3590a9ca255ccbc6a572e93418373a9cb5",
-      "cut": "b45e18fc14857ac3821f4f227ccc2011e3f7f6435b425f08d938654500d3e568"
+      "picture": "952bc7877861f8f9573e33bd2758a3e0b17b64c975202a843ac681902f8f2fc7",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "651335f9d204208d76983f2edceafb1c5889e130930372166651396bc3a242a7",
+      "timing": "8f5e65082a069c89a7cfc668e5ce43a7919bd4c11196e569a3ddaa5eca1ceaff",
+      "recording": "ed1d4825039337647ec3ea4422b2fe7a0de5c0e120e7c797e81a5a745a10bb34",
+      "pcm": "bc00ee1141227f4ebca84f3dfe3ed26c9f27b9c261acd7b88ea768dc191a6dc8",
+      "segment": "f9d8818321d42c6a68d7d3445e4dd3e6a07579811eefe1b7b7e3c91a85346e6a",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        9,
+        23
+      ]
     },
-    {
-      "shot": 10,
-      "title": "一的两边",
-      "firstCaption": 44,
-      "lastCaption": 48,
-      "start": "01:49.267",
-      "frames": 405,
-      "heading": "压缩因子到底是两个什么量的比？",
+    "10": {
       "spoken": "e26cf5a8c7c23ac28130f7a9e952aa19ad32d464da4f6276e532260048dd8e98",
-      "take": "54a4f82b234710c226cd4941d4b072c728dd6b11e1c13a504904e15b83f8c0a5",
-      "captions": "897527016697dc2f1b5124b69dca3b0331a28719070bbaed823033a874c40e88",
-      "screen": "cda1df23fd05bb539b60c736ca4560879821a7dc5374d1f33dd1b84648e7415b",
-      "cut": "e935f933051016c8214c5498fd4db06cbf73a616bb314f5880d7cf27fc35d745"
+      "picture": "bb41c66c5743d1eddab5389764d9a84d13dbb30b0157c7cb13f853c29be5a53e",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "8c9f54d609c230835527b0ff5687f8cee4bf55e94f01b15dc53764fc93dc9af4",
+      "timing": "feda42967389c1d11f119b969db46c9ebf097b0e20c745b41ea75e3839a8e593",
+      "recording": "6c97d021e07af1dac39b73cc208bce82dc7d8ce3f126bffa7731fc875d8de7db",
+      "pcm": "ce11eaa1321bd89809081a791eda315723c4de778bce88a2ade5f3bc022d3512",
+      "segment": "35f1894536971d9d6d4a4b2af6ead24aa8f40f7e94345a554bdcf4ad14fa1a55",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        10,
+        23
+      ]
     },
-    {
-      "shot": 11,
-      "title": "放回固定的十升瓶",
-      "firstCaption": 49,
-      "lastCaption": 52,
-      "start": "02:02.767",
-      "frames": 386,
-      "heading": "压缩因子到底是两个什么量的比？",
+    "11": {
       "spoken": "859858c3a4a5366732b00434d5f4c6df8b33c5af38dc69055ffca5e400ffd5ad",
-      "take": "f826e85b993741d1580a152e3eb980c963c692877a9a00aa9961966a986ceea8",
-      "captions": "17c5b4be3a0ed05544bbecf18d92f7d38f45a68e022d77bc2a1921d44da497a9",
-      "screen": "2a9bb0cc20bd859339c20dcf9a2e7c4a628ac6de1455040fb6198638a3bfc8fd",
-      "cut": "13fe9167e40c06ffceafe01f9d81a52c48cbe132b1ab54098c84c9061201e7af"
+      "picture": "b953ad3987f36035e7ea35f9768ef4e27993a94b2b408ee3948d616c7e557e98",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "d667be75be7fa8b4824551e7ec1e935fe2271aa087ce233569f6781298188686",
+      "timing": "1cf2bbc7203466d54b47ea2fd3acd8f4cd1e258673672ce119a4eda6c74fbb29",
+      "recording": "80fe4586400cb7117bd605ead2391ca01e61e6a02e8590a98df57fd0454dc357",
+      "pcm": "d0cb90412dab9848a6dae3463b9883a20603affd6ef6f15ae73dfa5ca0bc4e7a",
+      "segment": "4a7639f54709781d05e365c209738cfc4d0f30211f9afd67f7bf5fccd0b8c37f",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        11,
+        23
+      ]
     },
-    {
-      "shot": 12,
-      "title": "甲瓶，分母稍小一点",
-      "firstCaption": 53,
-      "lastCaption": 56,
-      "start": "02:15.633",
-      "frames": 340,
-      "heading": "同样是两倍压强，储量会少多少？",
+    "12": {
       "spoken": "f9ae4de79ed69ebc6a3e9848e8166429ba7556da361fd28822abdba82fbd55c8",
-      "take": "c00d40dabdfca0ffd3a6c8ac7b3feecb0901be6ab5a67d63fc2b74a86d9e5b32",
-      "captions": "8df48ea84f2e283dddbb0cf7ccf8b732d9e2d042a51344dd806bd0e2324e1fd5",
-      "screen": "c49f0adc8e80680748be2a420dd9e3fdb59b0195f5a6aab436c2e52ccba5b3e3",
-      "cut": "fa1a3d45b7d2dd6935d11329386bc1702c5363ee16979383ea5ba329417997b7"
+      "picture": "559a01ef1508eb61dcc8a4979c3c0330a9f026f9f8d7c99d1049839dd6f7d5c2",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "de5c53a9c74854542c56b84bfbe4f65f5a1206248e26c79ec20a47291af32bbd",
+      "timing": "ac90d7b1ea9223511d2c7544a7811d497914fa9d790c107d799e9f524943a420",
+      "recording": "089b79b93bbec2bfd66881a4ea20e10df10d3e5c1ba9eba0600b67620f8a044f",
+      "pcm": "66f978285eab90375f3650a98230f152a337445d423502d8ab579759aa67dbd8",
+      "segment": "1d34ec4020b0cbaec4007c0d1907bc161780391fdb2bc290385ed2cdd129332a",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        12,
+        23
+      ]
     },
-    {
-      "shot": 13,
-      "title": "乙瓶，分母稍大一点",
-      "firstCaption": 57,
-      "lastCaption": 60,
-      "start": "02:26.967",
-      "frames": 294,
-      "heading": "同样是两倍压强，储量会少多少？",
+    "13": {
       "spoken": "f27a2528deb76981ab5834d00fb843941174dc4b4c4c31bd9b48057426939601",
-      "take": "8b7fa43e61fd192a3475453d3762e1cfaaa9aab31e1f19e16efdfbc664e8eda3",
-      "captions": "0eb77cdf7adb5be65078457bfa54391bf4af5a0b2a66f822b171d22d99d3c773",
-      "screen": "60e071b9b1ac6593ed45b75f1ac6325bb0dfe228cc57eaa0c180ee2af23613ba",
-      "cut": "6e5b8eca551c8fcf7e21fc01b177ce1557942b6cf712a0bd29f1429ec7f49358"
+      "picture": "0a21f2803b49e4fa41fd2cda2cb0c314835e445f4812f1d133e187d419b271b4",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "d60fa0ec2470f7b052d1f9f5eb49eeec799f2f05f9c244a027d2e7a39658e904",
+      "timing": "a47949afef37fc2645b0f9199ab940eaa631849e534f81ecef97ef34c7d7b3fe",
+      "recording": "22c2240de4af1944877388bdc8b2f6094b3a19647d0718f0052d027a8294dbf5",
+      "pcm": "a8d84f552baa48aab0086de9d462bb99845da1a9be31eb955f8398649046b80a",
+      "segment": "d16bc478526f44045b32f5e4d0ea81bf326d0a8b99ca8159453a7a4e9ec95665",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        13,
+        23
+      ]
     },
-    {
-      "shot": 14,
-      "title": "如果真能装两份甲瓶",
-      "firstCaption": 61,
-      "lastCaption": 65,
-      "start": "02:36.767",
-      "frames": 372,
-      "heading": "同样是两倍压强，储量会少多少？",
+    "14": {
       "spoken": "9d90afe66810be5bf8bb5c2ce99af42905e5b70e479d3b58e268ce498e9b6f41",
-      "take": "3494e998bce6d5c0f2a2938160fd63b803cc6e5292208ceee57b34d4b81b2461",
-      "captions": "4f183b4f471c60ffe477f3a041f8369ae3e075b8ced8ea5d6d7e035a2ac248f3",
-      "screen": "f7176637fd052148a782dd3c06449315ae8ded6cc00ac1feeaa7e3601459c422",
-      "cut": "5888284833ffae2bd5ca7c125d35f56679dc293803f14c8b440e8d893c9ef6b6"
+      "picture": "d4387fda01c3cbc18c2e4eeafe9427818ac51fc9ca9d18bf9a96a391b6be35b5",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "6e99c8af9676252d3d7595921e5a6b9e8c73be61e2fa1c0d9dc9941c6a022e0f",
+      "timing": "2ff904532290998944ac078b8ca52c46f5337a413ccc4c7611b96f4bf0ecf191",
+      "recording": "10e8a80127ad9a1bb1b505d512c09df2ed2cfeb48b52a07bce9bd7af715230d9",
+      "pcm": "e905b394d8aec1a4def22c1de3ecb23d35ff9050c16432bb11bbbd568acb8e1a",
+      "segment": "d4b2816f45d46bb8b16a831f1279b57da177856e1bf90fac9d00a6f654e21870",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        14,
+        23
+      ]
     },
-    {
-      "shot": 15,
-      "title": "把相同的量约掉",
-      "firstCaption": 66,
-      "lastCaption": 70,
-      "start": "02:49.167",
-      "frames": 392,
-      "heading": "同样是两倍压强，储量会少多少？",
+    "15": {
       "spoken": "8861298f990ee8014e218974aac638299e557cce420111ca82ef31613234c110",
-      "take": "f531095ffd84b96f5950bcb9b50a2238296150ea371360adba23d9958b540927",
-      "captions": "682f4a3f7a102a736b3abeb8bedb378dc46bd3697a8751df65fad025606e7f38",
-      "screen": "dfbba4b39b53a2d498969da886fe750503ebcbeac4f90b7c5fa00dbdfcaf762d",
-      "cut": "03a12dd8fa37097258e8a2a375b4c2c53385dea8098b990a9857f1efb40344ce"
+      "picture": "14a1394a700b68ad8ab172c11ec278241cd28d67310596cd77e7adcd5f08f8e3",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "af35ee081c5582948cdd0fcd177c6c794d637adecd215c16db490b86c7434d4b",
+      "timing": "01eeb0ed6a88d32f10f758a7f6be6004b95d4858b9a3cbb29a7022124be86919",
+      "recording": "bde04988154a0e1ee1ed490d3d53fabe4446fa3d4477e6d27f96cb965d065446",
+      "pcm": "e2af64ebf98124c9fdf3d67e8228fa1a6aff6ff6b0650de31a33c51a8778d19b",
+      "segment": "637040f6f48341d406abe132894929754e57443eac2c41e86503380eab4bab79",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        15,
+        23
+      ]
     },
-    {
-      "shot": 16,
-      "title": "接近两倍，究竟多几成？",
-      "firstCaption": 71,
-      "lastCaption": 75,
-      "start": "03:02.233",
-      "frames": 350,
-      "heading": "同样是两倍压强，储量会少多少？",
+    "16": {
       "spoken": "bb83f38633a11b9dca4259f2a2aca5bf1b0d3a5adcc57dc3bb82942042df5442",
-      "take": "a9f37877aad59bc33d74e7c2fbd597300c662aa9f629fdf8ff4945ee6861f4b1",
-      "captions": "c314ec1c8127c847fbe1c2a5ad9da9d97b44b369631fbb5a5a7c117b19560b19",
-      "screen": "24ce99fd26d7d3b775594eea0e33b10a9c4baa4e5bbd4aca0f2e5fd3daa31068",
-      "cut": "ddb22870a22d53e8636bcf3dd8b62d9a3b61bba3fe4e84f9214476699282e463"
+      "picture": "39d23e71dc29238508349bb96f338c08b318f4d454bdb46173f5c6221c03130f",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "87d35aab7e56cf2af0a02f808861f2421dbc9ebfd465345708b5f049f9b04863",
+      "timing": "1228cd2565ca38035a9e617c0ee6bb95d30ef0fa1aac49077c8d655b9b60217d",
+      "recording": "78eb9a72457a644859bd6bcbfb502a43d5407a2749dbb909aeb6bdcd3fb36097",
+      "pcm": "a661de2c3b5ea1c741fd38c67348880ab45b65b3dd7c68a9899391bf1c3cc514",
+      "segment": "ecdd8240674386a55ec5eeaf13944da563591f9f21214a9f346383176515d0b8",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        16,
+        23
+      ]
     },
-    {
-      "shot": 17,
-      "title": "只换乙瓶的条件数",
-      "firstCaption": 76,
-      "lastCaption": 79,
-      "start": "03:13.900",
-      "frames": 376,
-      "heading": "什么时候恰好是两倍？",
+    "17": {
       "spoken": "be0e2ff314e24c819e4836d84a3b22a87e22c9bf12076809f040e6a623de743a",
-      "take": "d01dea00cd0905aeb6edcbaf55aaa92aedc85ca246165163b457592a78bc7654",
-      "captions": "604c17ef6c225f1386ddb7ac64b74bc6fe1cbdb04a9a812c6455af8910d4f4c5",
-      "screen": "6f88c0368d410913710ca101e7d3c8622b1a6b50134bc75eff50d570986785c0",
-      "cut": "b376eccd0ba067bf437f0d311c71c728836f602497348dd9b916dc9224c9adf7"
+      "picture": "4e8d8f128a665d2aff657eef1c73e1f9c37c32eded089b1f463bda62330272d1",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "4f7827e3180abdc3d08349a9b9ec8ad8011ffdab2c77fa49813e1b061738eb49",
+      "timing": "78bc3d36e5482d048a5ae00f061571e50cb5fe02860ee85a9da6bbdf21d4d181",
+      "recording": "510d85b6f92ef0ae1e577c28a16f06b07d80e8a05bacb516202f521009013073",
+      "pcm": "8fb1e6cc64d8eb5212c51e27283f6d87139698841b30ab22ae405f4d8b8e8f50",
+      "segment": "91c4227b03ab0cf3c77a43dc74209a512f93c5bb429ca9da50975fe6ffefd358",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        17,
+        23
+      ]
     },
-    {
-      "shot": 18,
-      "title": "它俩都没等于一",
-      "firstCaption": 80,
-      "lastCaption": 84,
-      "start": "03:26.433",
-      "frames": 354,
-      "heading": "什么时候恰好是两倍？",
+    "18": {
       "spoken": "58eeb5235329a7846a52cf3b09189a722cc238f64fa9f0c4b110dfab12c2e55b",
-      "take": "b1fd773ae5a5b546aacd9dfae341b8905cae7c136ffd19073801e50eae7a8514",
-      "captions": "6853b8c461baee2d2fb58d0444402cc442bda3add9b4d3fbc3f9b34942822583",
-      "screen": "87a9d00ce309e04938e9763da587a49640b86ee5ee091108c3595c3f7c7440bf",
-      "cut": "7de2e010987f2c897a44661d4ee5c34e3d22b3d7303d0eeb12a5f2138b9ff40d"
+      "picture": "a34ebbfbcfd1f612b8172315b4fae925bc7e2e4f8f7f8210d3791530e3409c01",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "0475511c6518e27419945c51a4aefcaf6b8c6f94a543629794654be7cbfbb1b3",
+      "timing": "de996bf7a04fae77b67bab647a1f0978d573159b41bb27c3bbf07772974b0f8c",
+      "recording": "6c9e8abd8ac1c891065ff15bd08d13f6eab85daeb92309e7c5869ddc7a0fbb69",
+      "pcm": "e1ef129275175237835bcfdafcf574585cd8cc4ba32e962002ac37330a2cb253",
+      "segment": "b219210d80cb361c6a167d16043594482a7705abfdd86c0c77fe10fc789a0bee",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        18,
+        23
+      ]
     },
-    {
-      "shot": 19,
-      "title": "换一把没有单位的尺子",
-      "firstCaption": 85,
-      "lastCaption": 89,
-      "start": "03:38.233",
-      "frames": 393,
-      "heading": "真气体的压缩因子能随手挑吗？",
+    "19": {
       "spoken": "e9b57a9c9a4f68d8c998ad318ce9341afbe6ec2f03e9902e33fb424261107418",
-      "take": "c4e93d45643c06cf222edf67dcc1693fb13573aac4e84d62cad9b93b36a5bdc6",
-      "captions": "ef3e35994401bf96e094ce75ec4e5101d1956dad785954b8452f88d7c6409ecc",
-      "screen": "52eeca221ce9c9bae5d32d32458fa754e0148eaff7bf961de5c64793c1cbcde2",
-      "cut": "dbd4ff30c9113f6370689386a19135e9637c2665c39653c35a644e3e4b9eabf3"
+      "picture": "7ba5c4dec7c4227af8053b8d7e53cdbe7c698a1988b3a08b40dd0c13531ecb2a",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "c00d09bbf182fe8e7aefbf1b2092a14fdb667cf3b3c1f41fe6ae8e98be402cc7",
+      "timing": "f912b9f9009fad93a156c93d0bbcf012a700f9bfd94d1b44f8680ad04e512d81",
+      "recording": "8802409085fd2c7feb9c609e7a13a3ac245bb17f6412455d6111b0a99f5e8a1e",
+      "pcm": "c63ed7f23901704c3912186b5fdb96eaeb622d3790f9ca3a7b127702d5c6b072",
+      "segment": "d536ae1ee90a066a855cd3c102ce6012ef8ac78345b910e4f4862f34f972c2c3",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        19,
+        23
+      ]
     },
-    {
-      "shot": 20,
-      "title": "读图也有适用范围",
-      "firstCaption": 90,
-      "lastCaption": 94,
-      "start": "03:51.333",
-      "frames": 425,
-      "heading": "真气体的压缩因子能随手挑吗？",
+    "20": {
       "spoken": "dce015e55c33b9813c210e9d54ca9c5bacb48504be87bcef6905fb0c801c9bc7",
-      "take": "0afeea58e2ebecbfc97dbfe928b630482b58b1b58f16a72f72cfdb3b9422aa1c",
-      "captions": "b94f2c6651b52a902e70ccf2c3a176bb3d07afba803b59df8263e44039a83453",
-      "screen": "4fb46c14b33dd4e95c84347b33dd6d5720481589e745e537589e3ed6f167bb21",
-      "cut": "8980e9b71a9ce71b2d2e53bfacd7f48e9b1237d86d1412cd581e5872152f24de"
+      "picture": "2a21737dad62c08b9a4eea2c6a0a33612fb1c9dc3ae47275cc564872da5e0d5b",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "b0a6c8ea947ea4ad28b873ed075f5e0061477d77f400339f804a84d64f20df6e",
+      "timing": "5acf5150c5edbbbf2a30a5ee2a49feaad21417fb9cf540a6333b4179e1d06480",
+      "recording": "d7cc33919ab59cad0996956c59351bb6295f2137b73641fc6ec832f62384af6b",
+      "pcm": "9be7ad25a54ea62a50d9cdefeaed8b099d2ffe60d25909e8558806180ecb9fee",
+      "segment": "006d4bdf3b2d10ebdac1d1f42bf9c2009568e5571f2b81b834fdeaf6a9093ed0",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        20,
+        23
+      ]
     },
-    {
-      "shot": 21,
-      "title": "一只压力表还少说了什么？",
-      "firstCaption": 95,
-      "lastCaption": 99,
-      "start": "04:05.500",
-      "frames": 392,
-      "heading": "能装多少，和能用多久一样吗？",
+    "21": {
       "spoken": "338a56423addec2e5301aa425055956bd1c62b84a493a78fbbfabc82f1e4866b",
-      "take": "6516d113c0e2996f69bbd2c26ea442a23a070a7181b74d5ac8223ee25400aff6",
-      "captions": "72152683d5018df84bb12110341655fef308b348a0c55b2dfc279ff826def2a5",
-      "screen": "62713bf1ffa21444c6aa8c52c096dc636e1f0495563af8d49e228c670a873f98",
-      "cut": "c0ffa6fc6ca99569b5e06da0038eb4dc68cd387d5db58ab4669b40f0c5e190ab"
+      "picture": "131912c64d987bc444e81560c1cf6a39598ca3ee77882258b7d9be81f2736f4e",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "b69bbb3e642943be3d86063418948d0eb9079343819b4f23076028e6db7fcc94",
+      "timing": "e131812c1b54bc3a4a0e7ac684ecf0a4478dcf3ab859246f26cfd828cab33409",
+      "recording": "54c7d11b3ee76e3757ccf9a9f0bd2e2bbfb05d2063dc7eacce04e60de7b5c8f6",
+      "pcm": "8e4435a5e7280708f69a3a4e72dd6df3ed4cc67f3339ea2fa333655750f69e85",
+      "segment": "e8292afa6875fc5e02ebfa01754f319e041ae4eed728bddc736d252ea3cd62fe",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        21,
+        23
+      ]
     },
-    {
-      "shot": 22,
-      "title": "回到两只瓶子",
-      "firstCaption": 100,
-      "lastCaption": 103,
-      "start": "04:18.567",
-      "frames": 367,
-      "heading": "能装多少，和能用多久一样吗？",
+    "22": {
       "spoken": "44c3a19546f134817c4542c360f0fdc648f0cde8ff9aed2d327d5e76323cb9f7",
-      "take": "9fa5ea7c0e69a368d640b1b93726dce8b4d02b281ae8944482cd26c299f300d3",
-      "captions": "b03bf160d03953700e37dd6ed6af8d479142bbc89d8f29c32e1c0f03b6b01484",
-      "screen": "412b6a007aba5bd3d336fa948e59500dbe0ed4612f66f7c38bcd52ec8ecb2aba",
-      "cut": "ae937a129765dfb4b3e79744ee483bf4096ee208196cb00495aa341caeb2d784"
+      "picture": "c94ca56ebb7217a9b7f7d0c47480a8e06aa56c8a1ff5ca56fb6be0880c0cdbea",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "d5e6410744fd931c5b6c278d335c8613aedae98ae1e2f2722b5a4c34a56647b6",
+      "timing": "a07630bab27474b7bffa3e4b8bd0546475cbbf3bdb0143415c191e8b54e497d6",
+      "recording": "296e1628363b5a59ddff7b27727258f23759a4afb4e754774d9ba39cf0d20ab1",
+      "pcm": "c74ef5ee4261fa74358d94dfd5fd49bd590708157c909d56e7c6ca4d4c776f09",
+      "segment": "cb529a319c7d8e59f9ec8e629d2055a6257f82ff235fbba62f513b4f69c3fb89",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        22,
+        23
+      ]
     },
-    {
-      "shot": 23,
-      "title": "给分子之间留一条缝",
-      "firstCaption": 104,
-      "lastCaption": 107,
-      "start": "04:30.800",
-      "frames": 377,
-      "heading": "能装多少，和能用多久一样吗？",
+    "23": {
       "spoken": "4e315d86cd6c5b96960ccd31f934eaa0d1070f53195ac5c3f99610b3a580a5dc",
-      "take": "3ce9def6e39721f6e1937da7c9d69930f08f8b58d07ff96a9178ef6a034f41a8",
-      "captions": "99afae8e8f23f031d7ae37055265fcc270e758c4f599f80dbacdaffb1e5ddc5c",
-      "screen": "60c3fcaa4379c8b9c3a6c3f4a17b98637ff8c18271148f451fb9ebdb6a52f535",
-      "cut": "0f43d1b781c669dcdf364c2e8b18585494377a5343d5108f70f315e2e1fb4896"
+      "picture": "6313784734d6cb452bc4c36c4e98f6b01e5a703c0a99205eaeea47552fa4b135",
+      "numbers": "b52134614ce332e582f7df0f3f93ffd95dad57c71428ea97c11ba93be328c137",
+      "captions": "3073880cdf1556b57d54e226a586802ff23e8c66547e5d8e7606ba4035bf3331",
+      "timing": "c17849050fc78330908d7979f55681579c16aa920c00dbf85347d1e60b60edb1",
+      "recording": "d065f7940aa363ea9f45510b2e82be289583cab9adbb784f6900a2bbccc3dad9",
+      "pcm": "554bbe62be297788875f3bf3f2d23881a7f9298d146d8edaa7e40f0ced7dde2e",
+      "segment": "007707376ada6c40ac2ed5f62ca0242ea5984f292f70c4ed03fe74b2dbe7fe52",
+      "gain": 8.1,
+      "shared": "f12376e9c195c6ab0024a3809b236d2ea04070f68f20406a5a2c4fcee29cd49d",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        23,
+        23
+      ]
     }
-  ],
-  "opening": "b7bbb99014bb6cc3c4da3a0ca01ef8caf46f7f0c0ca7276362cd3809ac9d276f",
-  "chapters": "47a8126faf31a567b81823764a96e2fb056631b179ef9b9af4d617066b97a0d2",
-  "cover": "12d300b19ab7e49c16bf0419d33f1da9cf45453e45bdddf0cec4b7e0fbabdcee",
-  "practice": "d65b3dd12c01781b2a871d8d1d930057ea7c7691f89d10ba5d127aa1511e0005",
-  "model": "10bc61a873adbc0e0b753e581e5174d5432d2041edeafc989542adb8a94f8797",
-  "drawing": "e1d4492f2125648d0fb67bed3c7f7ca10cc5125de5fa610d5cc52b6d8a01d45e",
-  "whiteboard": "aff9829b9de0c868a57d13bd37ffa54e63d8b8c62ebbb13a9290925ac4fbcef9",
-  "gain": 8.1
+  }
 }

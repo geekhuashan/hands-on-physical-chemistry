@@ -1,363 +1,677 @@
 {
+  "schema": 1,
   "episode": "ep011-fx6-s1.7",
   "version": "v1.0.0",
-  "article": "pcx-025",
-  "sections": [
-    {
-      "heading": "一米外的橙子香，怎么还得等？",
-      "sha256": "461f133641e34e0bc9cb7b3cb3f49dee83427492b42c8b42fdda3c4d1e59d29e"
-    },
-    {
-      "heading": "一秒走了四百五十米，为什么可能还在附近？",
-      "sha256": "9fb1de01a0ce5bedef243c4c12ee204e9e3f4263f703a0cd36d06dfebeeafa91"
-    },
-    {
-      "heading": "碰撞截面为什么要用直径当半径？",
-      "sha256": "f3ee51502bbeb8485c34a782f7795a268018417f2bbff880b129d5a4149ef0bd"
-    },
-    {
-      "heading": "把邻居放开，碰撞会更多吗？",
-      "sha256": "4c97c60ac545bf75828e6d1206dbde0465c4bd6b621460a053db01e29b4687cd"
-    },
-    {
-      "heading": "每秒几百米，一截直路能有多长？",
-      "sha256": "7109733072a596c16691d9c3b378d3a1683c51e29840946d2ecdb5deee1ec3d4"
-    },
-    {
-      "heading": "密度减半，等待时间也能减半吗？",
-      "sha256": "b83770f20a436a806d51c826244680f08ad04f92278c90e900fc9d3b744d1ec4"
-    }
+  "order": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
   ],
-  "shots": [
-    {
-      "shot": 1,
-      "title": "桌子两头",
-      "firstCaption": 1,
-      "lastCaption": 4,
-      "start": "00:00.000",
-      "frames": 327,
-      "heading": "一米外的橙子香，怎么还得等？",
+  "retired": [],
+  "shots": {
+    "1": {
       "spoken": "2a7e5fe9c0a4630aa8f2bf5b2373430a4f73d3aca4ba47fc77f4f45751d43b5c",
-      "take": "96a275d07b8b6596c702f61e46a75adeb60c63d4a41aaac2fa48ba8cd2bddcb9",
-      "captions": "f35c88d9833ec004868a4c14d5d43aa5262c7b4ab7d6e9cc3acb3f809687278f",
-      "screen": "30c11aa1fa034bcd28fc83c1cf3a726ff983f77806899c52e7704ee2d1ef132d",
-      "cut": "fa141577f6d67f314317e4bb95151f321b427c8fb32459f6b0eb5679cfd0ffba"
+      "picture": "966f68e0506c7b0841fdfbe65bb11293c0ce7f0b87a1773cb34ef2824eab99b9",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "d3dd93e81f9448f587740f81fea1b643d386a5125977f656f61f0a1976972c5b",
+      "timing": "37ff57c0ca185f36cfc349fc8d1b88c3b636f3755cdccc657a76ea3917a16414",
+      "recording": "0cd2cc40cf6f6022be957bc875fc69297382852758d54ca82997222789ed8e59",
+      "pcm": "a23333e3a735179a7cf1b74c8cd2c67a48c676cc29da8084fcfe80f75bca0652",
+      "segment": "ffc0a4237771ec0a2efb940eee79eaba9cb8b15f948283eb6cde4c424e773673",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        1,
+        23
+      ]
     },
-    {
-      "shot": 2,
-      "title": "两毫秒就够了？",
-      "firstCaption": 5,
-      "lastCaption": 8,
-      "start": "00:10.900",
-      "frames": 352,
-      "heading": "一米外的橙子香，怎么还得等？",
+    "2": {
       "spoken": "3ed30531af0c3777438c8f922ec3334116f3520c38443ec933bef98d7bf0c055",
-      "take": "945161748fd2dd973892492bf23c8ceb46ba5d50168a767305d1ab30311c3136",
-      "captions": "451c54c6e3e0fb66621f1ffcde6b4f3a824383d96429d36b24f4abb54681c840",
-      "screen": "f457438e063bde9919452874aafe0b6f653ddd027adc82169e9344a69bf2a70d",
-      "cut": "c45cd9ba8391828054eb765786d8290c42af7120c5ab32219226d92601d4b278"
+      "picture": "c4e6a2b7363c38b43e3e359d39d19420eac218b35b7d6a622b3b4bca7c90f78e",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "81990984fb3464371ae74d366846da22ef1fee7d3c7a45ef0fa74317db30b4f3",
+      "timing": "126912638fff3a42c5218759955cc852cd42ee22f0d0e7b9135295ab8870f11c",
+      "recording": "f56f3877b37e7d71aa1aca3b710983db510945347b6c00d055559a9d7f1c9938",
+      "pcm": "706a55e14ca5b912a66db589ea80246ef7ac2b9baf90b54940e89e3bc2cd9104",
+      "segment": "ef58a2ccc870c35cca42c3201ec464f4168ef14b6ba025a314019e5c37a852ec",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        2,
+        23
+      ]
     },
-    {
-      "shot": 3,
-      "title": "先把橙子放一边",
-      "firstCaption": 9,
-      "lastCaption": 13,
-      "start": "00:22.633",
-      "frames": 385,
-      "heading": "一米外的橙子香，怎么还得等？",
+    "3": {
       "spoken": "e1f92c691b13d4a12eecd01165cce5f2e15c88b7ebc038920663adf095376e0e",
-      "take": "3d0eed15dfa8fd9aebcf052940064d4cb14b3ce2ea42b9da290c3529d4732b01",
-      "captions": "1829b63486ffeec6d07355f0ba7aca5c44e3310d761c3838b8e297ecf87549bb",
-      "screen": "2b63543b6b3c3dcca192171158e5cd8715df4e58f7964143b78519429e223408",
-      "cut": "5f7fe7c7dba95bdd1f6dd0e7d5681079796e19ab95c15d2ef757d013ae6787c8"
+      "picture": "342a88f4f3ef587cbf2dc80f5564068fd9d2f2846d32d947fb7db1bfee479d57",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "71f834812e15250bac4dbd266b6fdabc21d89fc2d88011416ad3690cadec4acb",
+      "timing": "44a0763bc27d0d82dda0eeec5b530df14e745deda4093eda6232f658970dc62f",
+      "recording": "9cc3a53c3fb7d4252ef0926555d685ed5597eed4bcd61c69b12a8970eabda4c5",
+      "pcm": "dfff30196eca95ba0d1bfcfa5b233af8cc48d6904f64eb3068061488f49c403e",
+      "segment": "dc7b7725e3eef027cddc9ff4a3453269bcfb51b3241e6707e8353f686dd02386",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        3,
+        23
+      ]
     },
-    {
-      "shot": 4,
-      "title": "给它留一道脚印",
-      "firstCaption": 14,
-      "lastCaption": 18,
-      "start": "00:35.467",
-      "frames": 335,
-      "heading": "一秒走了四百五十米，为什么可能还在附近？",
+    "4": {
       "spoken": "aa3fd5c8ed9720e8da01285c51b6fb16cdae8cf648768e0bac6a989e75d63de2",
-      "take": "0485a7aa282c9d156761797043c3d7fc6c940f9b8ebe185926229db87fe1c7ef",
-      "captions": "9f53507ede24b14ef8420b435c80036067debf1a18a7cd4ba8d9dde6e26dbd54",
-      "screen": "4015ac98888bbb55d352784417e29dff29884142bd6709fdbeb28becb97d8d03",
-      "cut": "64ab1165a22a4b61aa35f97c0bd04d149b6db5a6320b02caa801bd75dcfbfd30"
+      "picture": "832548a906b4306611af965be2187c135f2e1b8f0c14c9bbaa4f63d974dbf745",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "8b4985d26aec5eb9308c3c886ec7bc7058221a1d7ce30a5e8b9c5820e9f41149",
+      "timing": "ddbcef2f2839cf72a54996663491fdf2330e8eb3d4213b2287fcd427240c7cf5",
+      "recording": "8457b375692364e7c221bee949d824aed8e681bbbcfb2176472bea91813a7064",
+      "pcm": "9498f752177bf50ece454ad7c6fc7c946adb6dd4ffc4ef447151f7fc9cc01f3b",
+      "segment": "a790732238844a537412b9e548560f7a41d856eade1296ff875fb8db0291f92c",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        4,
+        23
+      ]
     },
-    {
-      "shot": 5,
-      "title": "折线和弦",
-      "firstCaption": 19,
-      "lastCaption": 22,
-      "start": "00:46.633",
-      "frames": 347,
-      "heading": "一秒走了四百五十米，为什么可能还在附近？",
+    "5": {
       "spoken": "85b3e7f263a10b7db08699276df33afdb2b7f1cbfa0f0882026b592578895cbd",
-      "take": "31968f97a05cc290c138cf48bbc57e4c963b7900c988fa54a7321a8b15ed3579",
-      "captions": "434319bc4c08ee33842c90e18ab26714c8fdcd4fb5bd78f15021f591dfd797d0",
-      "screen": "1676e4e05016d988e3cad7a9530cd3688f1f1d6e7614a4bc197cfd24031437e5",
-      "cut": "d7c733249bdefd1ffc8d051beb305acfc5719c70c43b5a62fbb3c3345e63674c"
+      "picture": "9f9d1ea1ce40ca363946812390e7dfab9c4b87665eb35684207d243417552c4b",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "cc9a77f73824823af26775b87d39ed9b823c3ef8f75853c880fdf1a275d02825",
+      "timing": "73d832e9b516d4423b4668c4865dd8b0c0d0a7ff4b4e845fd5b154108d574d53",
+      "recording": "a9159ee4de86871843d1b420fbe62ebf927ed0d8c520af35443accc2d0ee88a2",
+      "pcm": "a566d8de9f89a7aa06434643e73a37c17e3091cd02cfeaf14352d76050ebe762",
+      "segment": "ee016d39928f6444357f13e537f16cf5555c1625fd555dca05321c12f072a32b",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        5,
+        23
+      ]
     },
-    {
-      "shot": 6,
-      "title": "把折线拉直看一眼",
-      "firstCaption": 23,
-      "lastCaption": 27,
-      "start": "00:58.200",
-      "frames": 389,
-      "heading": "一秒走了四百五十米，为什么可能还在附近？",
+    "6": {
       "spoken": "f77f3d9376a60b2729699b19363d9192f4a51b63b75a7ca5c57bcca3681d5759",
-      "take": "5c3b610adb34aacb03f0dd27bb085837423ea9937798173a1fa50524598419f5",
-      "captions": "661d2787409f3dd0c048279f279bdc856459128798455f1c14b5fe8ee4f378c7",
-      "screen": "120e5c1f26270fe5244d7b65d4a97f82911f7a9961272f027c38919c32184438",
-      "cut": "14cd1b525ed5f0001e871135bb786e55f83f2ac7f2e5325518ce347905f61095"
+      "picture": "e6eb06fb967727d58e13eb3542a87551b001ce5ef4f1171ac3bcd2ed3eb29dfb",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "7d8cca87d06b5842d6c46f51312efd7740409c918edac7380a3bf9bde3e87777",
+      "timing": "0840f9cfd09a08971f09be92252fa1ef064c49ae291ed94e1d652e44d4987001",
+      "recording": "1840ba777cf455f374427505108cb1d9cb3d46caae404a6469ff7604d8cc8d29",
+      "pcm": "85f70f0b85413f7199bb67c322504d45cfbc17d0bdd12b060a88c5b6f27088bf",
+      "segment": "422100a81d52ef90216f46ae9d954ec832a29db8c539224961692e228e02d02d",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        6,
+        23
+      ]
     },
-    {
-      "shot": 7,
-      "title": "让旁边的球都停住",
-      "firstCaption": 28,
-      "lastCaption": 32,
-      "start": "01:11.167",
-      "frames": 360,
-      "heading": "碰撞截面为什么要用直径当半径？",
+    "7": {
       "spoken": "1ecfff81fe834ec5fd396a8e1fc0a0eadf8c83b7a0088c1536a8ecee8f7ce71c",
-      "take": "9f18d67d85414a0e2830552086b102201dc625dc08c329c747510b8879ec0d1e",
-      "captions": "0270832a59564cf5abc0be3175c9ff974e7b0d28f010bb71cba179b505ef848c",
-      "screen": "11eec6bf98adf62c626e7a544790afdd82ef5c8a01b02356f00ad276847acec7",
-      "cut": "84df155b1325f578c564b7f40eae985e0e064e55d0741ecac2ad2d54b15545aa"
+      "picture": "bc6409c5665b311d6807e8a9983cd069e8edad1c61caba4df931b6320e5381a7",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "7db250dc16e1718ef887bcaa9eb9333ff45560092dc2665924b8cf54cb3d91b3",
+      "timing": "4de52ab2eb2ad65d8f6d8d7f3daefea7d5acfe38b89a1534387ace1353019c6b",
+      "recording": "67c16def8bcb43d331e1cb40842486705ba59f8cf063fcf4433c2cf7138de452",
+      "pcm": "a3d3a49b2877b8dd3e1bd556d50c4cdfd20590eb3971652fc13e3fb5fa221709",
+      "segment": "eb6ef145f3d15c7bafcf56c3b73e62e87190571ed4ebe191fcd1b52af3e6aac7",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        7,
+        23
+      ]
     },
-    {
-      "shot": 8,
-      "title": "这一段有两个半径",
-      "firstCaption": 33,
-      "lastCaption": 36,
-      "start": "01:23.167",
-      "frames": 297,
-      "heading": "碰撞截面为什么要用直径当半径？",
+    "8": {
       "spoken": "436e14fc8f0fb0c724b79b7e9fc83512c375a049f0ec5e497e387c2851a9b990",
-      "take": "776b0e761b2b6ffd412cc231e8310411fd03bf166250ac1aab84044c63cadc9a",
-      "captions": "7c6ef5fbced08542a7cfb3724d23a6aef93d6f478fa339daf39b44cbc004ea27",
-      "screen": "5cc8a2e6cc810f953b83732a50e8b75a51c059ceeebf717bfb5a462f25846a8e",
-      "cut": "758bb34cfd7cac41cf3a6cca46c4022e6102d29866a7b33afa842a8b8ee8133a"
+      "picture": "97c1bf0b224494ba82e6292b78f92f0d84969f664df7f56992c0da67086aad90",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "396d177eb85dad1a34143f9aab713b3fa39f17b40a77cfc2e99e1e66b99ed295",
+      "timing": "3cafcd714d2a11f1b86aacf2377cfec828a42fdeb3fc18a0d39da2e2385e2cbb",
+      "recording": "c5f5838bbc2173b0e1fea0db6f4dff884c914944a13adbd0ff6186656421a323",
+      "pcm": "100d5f0c4e910eb3ac9301cdf51789f3fffd19c8b8668181be4791c8e9af7a08",
+      "segment": "e2f84459e73bfd4e8de9a5db46152171bfe97270d0e98069236f407ec740112e",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        8,
+        23
+      ]
     },
-    {
-      "shot": 9,
-      "title": "沿着来球方向看",
-      "firstCaption": 37,
-      "lastCaption": 40,
-      "start": "01:33.067",
-      "frames": 372,
-      "heading": "碰撞截面为什么要用直径当半径？",
+    "9": {
       "spoken": "d80775c2a5a5b91131f2dcda691d24b9a6515ae6372536c5e505c1a93e57bf38",
-      "take": "df12e0024c44e2aab47a6993ed514186b487a14d8b9708ff5b81ea67c9a57982",
-      "captions": "1b437643f74ec4b8cf530c04feb391ee8be59963782e27b4431d05561f12a01b",
-      "screen": "b8ec7915239cc9665b7f679e0f5927e6d8ec8503f1d81279a8794e53e2346941",
-      "cut": "97c31f4a084b17fabecfabbe9c29dad1cfbe29bd493b86a02a561dd4c5344214"
+      "picture": "eaca12b18d47be09a3768541021208b5ad7dc3f6575a08511f9f28c8947296f2",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "8151708f557ed7dd30e0658322c883b0499846d36140abcfaa5acbfab1f3e9f5",
+      "timing": "1961c95acedb6bc7404070b4a2cf71cafe347e90fa0f8859d66bb1a07e4671b1",
+      "recording": "d207948ce1b91859eeddb24825759f839e75912d44548d16f97d9b8212f91dd4",
+      "pcm": "4bb5a5987de4a8432efc49514285f5ff60ae56c9f474a5139a3562acfff53943",
+      "segment": "570b58ec166098ce1b5f727ab4929bccd4ae1023ff5600d08787037c190d85f1",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        9,
+        23
+      ]
     },
-    {
-      "shot": 10,
-      "title": "把圆面往前推",
-      "firstCaption": 41,
-      "lastCaption": 44,
-      "start": "01:45.467",
-      "frames": 348,
-      "heading": "碰撞截面为什么要用直径当半径？",
+    "10": {
       "spoken": "49bd1f1c5edd908ab88085c888336fefa63c70d850f91ba80da925897241bb46",
-      "take": "14e6e45522c437e956c7192d650766ca2b6da05e9b9449b5c00d82bcd4db8b38",
-      "captions": "d3f11b014f96cf6b6fecb0c007b3a82f2ffb2bf3bb85c45884d179b4c869c948",
-      "screen": "f0c8879e826f674bf2d442f82da11d76e8e4f720ef35013fe98e1dc1b2119c0c",
-      "cut": "1b758b31d8bec03911587d98bf91579f28a8c5fd1dd663cab9ed26ac4b99f2ed"
+      "picture": "9ae73a7ef0eb14ef1fbd529f42346007ea6343dc9dde5611a1c2e1dcdde8802d",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "a755373ca4a63cb96018166c4a27476e734f2045bbf27b8e3fb98c7bd57da49c",
+      "timing": "17dde0bedbd29895c7582466641c155be6ba509def5c98e1919aa12521fd149e",
+      "recording": "8607f3b89e39fdd4940a0e74721882f43efbcd3ff3a33b67f3749f3815fff180",
+      "pcm": "12fcc6b893fd76d7ecc58e9fff3ea106d8062b7218f801621ad16faf20003e11",
+      "segment": "a1de9307e5d564d788945d5b7b576f847e02cbbc051949653536919274531428",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        10,
+        23
+      ]
     },
-    {
-      "shot": 11,
-      "title": "每秒能遇上几次？",
-      "firstCaption": 45,
-      "lastCaption": 49,
-      "start": "01:57.067",
-      "frames": 327,
-      "heading": "把邻居放开，碰撞会更多吗？",
+    "11": {
       "spoken": "7a98d6e30eb54bbfbc0c952507aeb12c31a17af788d68e77a3cc9036d864d0bc",
-      "take": "ecfdc85942e01271d50f62e6f71de5d2e8eebf1fa528342c14f3f984719e82e6",
-      "captions": "20efec868587aa354f5a259b8f16221d99939f9c2d2c2edce9208868e898910f",
-      "screen": "c245331d5e13b00ada694891e48128af33f145984e66665da4e5ef2df2479bae",
-      "cut": "2c538a9b12467f50eb7e800ef5678a82552c332bfa0d9cd3653cefafe904be14"
+      "picture": "911e105ee7628cc4f643751c095b0d68957b047942fbabf04995efae91b88ee0",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "59d56d1d425231380dc40f41f42fba8a306ace5146fa67a52e3b1ff1db3f36e8",
+      "timing": "358889368182f06d14e1200b79a3f650772cd2d35cb6f43685b605ab7a5853e2",
+      "recording": "af7678438d0a64b8e4345b7783c18d1b358cde1848bcee67c77f4e54d9728b72",
+      "pcm": "c9d39c1bf08a7403f3c2a6b7702406b7532207f65870c1e71ee1f91922050445",
+      "segment": "a38df9c2fb88db1ac9901c490251e7b8326f645f76df08f6b952d44d0b106a98",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        11,
+        23
+      ]
     },
-    {
-      "shot": 12,
-      "title": "迎面跑，还是追着跑？",
-      "firstCaption": 50,
-      "lastCaption": 53,
-      "start": "02:07.967",
-      "frames": 351,
-      "heading": "把邻居放开，碰撞会更多吗？",
+    "12": {
       "spoken": "74270c5ef8f5e1826d0161c32d291619bf5f703cd5bcdb1b9099fe77940e4263",
-      "take": "f3991d188351a10a9256eee8298cf9f209d109be499e0ae90aef888b49688b82",
-      "captions": "2d8af47d93d5feeea3fb60355d0bf8d953f194072f283023e064438cd0f8043d",
-      "screen": "035cc71616295563983b7b5946bfdc6961c1adc27d974bc572b98f5673151b01",
-      "cut": "f43c9f593376680994f46375ab002f56dd8ea147affa99f8da43648dea689447"
+      "picture": "eec0433ab317f48d01a222d2d955a9d4980b15ac4beb801615a6be6f6436685c",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "e6df9c1f57d18a4ccfd5a77caa3d456eac36bdcacf38fe1c08f60f88d2380ae5",
+      "timing": "5fafa5f3cc3eb1041840ca8ebfe11ad8f6407b75523407d65174f450dacf5452",
+      "recording": "570dabcb8c3c7d8165d45210133e1353b2fce0374042f9a658c04d6b272118bd",
+      "pcm": "df62efd746bd7c0fb939579fd8e90cd838b13a95c1c4ceb1cb73d38af93df0f4",
+      "segment": "9bd96a1008f1f5f7160880a399de7065742434f7ec424e229231bcb33184e9fd",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        12,
+        23
+      ]
     },
-    {
-      "shot": 13,
-      "title": "平均一下，为什么有个根号二？",
-      "firstCaption": 54,
-      "lastCaption": 57,
-      "start": "02:19.667",
-      "frames": 418,
-      "heading": "把邻居放开，碰撞会更多吗？",
+    "13": {
       "spoken": "6062a91b3e83a081ab4acdb5735b1f4ee7dcc0e538cd1304e25250e5286744cf",
-      "take": "bee079748a49f0f9dd45f6c85481ce6daa5f59c872b635f9220c829e8b3bbccf",
-      "captions": "05ab5c1f6ccbaf5ac4b62d153714541b81da00c843c082457e2ce81ca93fe623",
-      "screen": "d00c6a23ca6156f06890f60cd9b8358deeea0f01a2c389e68330a815cbc30fb8",
-      "cut": "91c16ab1e1bf5db1be61feeb1fd7f700e74e798bc4596a79c087df49552ad444"
+      "picture": "c95064ae7a3e60b5938e5f396ff7a5fc8a6b7f7803079e672add0d20559759b0",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "2829f6660de3de8f16d8bf6460070a77fd8051c6b4c495278cbe364a147262ab",
+      "timing": "38ec13734957e94329d46aeac27b38d935fad5b5fcc5ebb822f4ccb51558c1d7",
+      "recording": "8fc693fe32d3e5403d538ef7579a9ece245f33643d2f8c7b5a1114c4845d8b98",
+      "pcm": "f11d820c4232e72dab1a75790c83dbc25b4bde69c1dd9ed5ff7f1486ce9a3d29",
+      "segment": "2b0caff690e5c8166a235f41361a1d324c31c94b612924100bfea3fc05b3a285",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        13,
+        23
+      ]
     },
-    {
-      "shot": 14,
-      "title": "把路长除以次数",
-      "firstCaption": 58,
-      "lastCaption": 63,
-      "start": "02:33.600",
-      "frames": 379,
-      "heading": "把邻居放开，碰撞会更多吗？",
+    "14": {
       "spoken": "950d4beff32511ef58ecb885f0874a77d4611fd4f5234b1203a4bba64fa9e1ae",
-      "take": "8e0f499aadc250251236dc176c0feed58503ba036a851dcab49214d7d460099b",
-      "captions": "3df809cecac6314f7bff6713e6d5548a70f631b1f31e34b631e87948a59eb5f5",
-      "screen": "5e50d43dadd062c3b727b30289d2e56a116426394512f304df54df12683d1097",
-      "cut": "ded61c56b2a61b3447fa0f6eb1780f3f8661d9db43ada4b8d2d6e3c620ee8d29"
+      "picture": "95f3cbd1e7855e6649bf06e46fd5249d831f0dfaeda820bfd28dc8d0eea50c9f",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "3855612d1f92a80da584ca730f0363e79b08fa71ece18bce5ece2ebf7437ede9",
+      "timing": "7bd0b9ec6ad1a1b2f67bd3f834cc28c8b0a7b431d7699314d9450fb3d3b17cb9",
+      "recording": "812d98e2cf2fd06416317ba334a3180607522657e6805c4d90070a33c95f3edc",
+      "pcm": "8e484aacaf5b23c802b02b5556aeab7385ec4220065a1d9055dda088503fdc0e",
+      "segment": "c9a1c6c34637cf617c4dbf6bec563759eaf3d0fccb58414bbd4bd3ca5c19d622",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        14,
+        23
+      ]
     },
-    {
-      "shot": 15,
-      "title": "跑得快，碰得也勤",
-      "firstCaption": 64,
-      "lastCaption": 68,
-      "start": "02:46.233",
-      "frames": 353,
-      "heading": "每秒几百米，一截直路能有多长？",
+    "15": {
       "spoken": "b251b346112b6823df55d04ed6edc6516d3857d3a55ff10da37285410e319ed3",
-      "take": "d4d03d6c2a7a8189b808d8d5754623cbd264128326a58cad27a8f4c290db983b",
-      "captions": "b92f8709d7713af6e9161c34f2a8f8228237c9fe8e9c0c5d317756aea59937b6",
-      "screen": "c62ef0471c86a7210e213403f19d00bc431766d24a6642c8a187e3ef71a75ca2",
-      "cut": "050fce1292df5a798398d23b970cde2d74006cf8d97c68dbf59af961a4d3ff88"
+      "picture": "875eb4611c9a12a550c6c476b81e07ab5797bbe0ee776c9693e68026add6e320",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "5297ed94b6eec12679b2c7913a268baab06dc9dd72454135095421198d7272cb",
+      "timing": "86e244c134e928dcd96c462643e0432c27c082daf90344670ade0809bbf788e8",
+      "recording": "85e6182f8c8f95e95a188e8f4d76083c7e7fba166e8d4f33cb571973bf7c334d",
+      "pcm": "ca05d668dd4a7cb687fc32d9c8802b54b222613222f29645513929916b01f26a",
+      "segment": "6cdaf9d98b342a171b2ebc0f0cbcc5ead6906124e0b64aae8d4f222726bfd426",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        15,
+        23
+      ]
     },
-    {
-      "shot": 16,
-      "title": "把空气缩到纳米尺上",
-      "firstCaption": 69,
-      "lastCaption": 73,
-      "start": "02:58.000",
-      "frames": 366,
-      "heading": "每秒几百米，一截直路能有多长？",
+    "16": {
       "spoken": "9eee258fad163eef4dadfa478bfaa8c8801af2e9002e636af0106184f6bf6e05",
-      "take": "69d460d6af706d071ba49f45db9211573aa6c0f363ba9fd0a92ab9a06dc92ad4",
-      "captions": "c1aba9d13cbd49f7f56b50ad843c2376eff8665848692941820ef700361e95ad",
-      "screen": "a6e8eddb169e403f917ec9d5c312f345ad19facedcb3350e5a89abcf6ec46ab8",
-      "cut": "18af69daef8cf8a0b64710ec630e2a383937bffbfbf1aa1a620c5c5a8dceec34"
+      "picture": "9d6cfcfc590e0f7b0049e21c40ea17d8cb2f75d061e214051cbcfef0930c2076",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "78efb6d2c3ed1e04cfea20924354f80b98301b6bd3b03600a1e0b962f0fdb53e",
+      "timing": "2bd6b1aa9d70717da68bae215203c253e6ad73b028d285ffca858de7afd62767",
+      "recording": "5763c1730d5ace4f0c6a194bf3fc4a52d3fbae73636de0e278cd9b8fec2b8dc0",
+      "pcm": "540011378ec7327915f21d1991c68f7c0641fb523ce80967714de9508f760984",
+      "segment": "5eccf6a992a0f56a6448494382f26ca677d1f00be9b64c1ab263ee2ead654686",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        16,
+        23
+      ]
     },
-    {
-      "shot": 17,
-      "title": "不是整齐排好的路段",
-      "firstCaption": 74,
-      "lastCaption": 78,
-      "start": "03:10.200",
-      "frames": 349,
-      "heading": "每秒几百米，一截直路能有多长？",
+    "17": {
       "spoken": "1c6ac9bd0c2f66bb100b462a31b43966c8a4ffeaaab4c92dabc185c55e3b3662",
-      "take": "815f2317d5e563810b994cec7cb64c9c984df2ac07db13fe834d5b1c3073848e",
-      "captions": "42decd08690e8ee3f5f3a83fe35fbde6c000e4dc63c19646e00713def8508ccb",
-      "screen": "2eae6318da64cd97d5b962c1e14981e5cb2e3cfa4e01b05af6dd14d2f2fa04ca",
-      "cut": "4d2a55cbc0ed5db69cb6ce63e1bc5c8a0781fca4aea9e40dc88d7d28a33d34be"
+      "picture": "79d338c668d2f309a63ea7f61190462beacda8f8ce37ad897d111c89bc3f1e61",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "8aed0a4fe633af451227f0bf87bdf9dec88adb2f52851b9c54b7369c53aa45b0",
+      "timing": "19333f9a1c96e6ba86f2f27ec204dccc10b91941ce02298270f07edd594875fe",
+      "recording": "85bb5b7d140d4e4e9612c07ee90dab7c087f4415f2ca9c68ed18e15a6f23fb1f",
+      "pcm": "2149fc6ac184ed766a1ac9b9aabf57105aaf66671b2271087ecec69e2ce4b2e0",
+      "segment": "9a8c8c289815a5617b0bd92354de2ad237bdf4d8a0e5693d6e6ec145e7995d14",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        17,
+        23
+      ]
     },
-    {
-      "shot": 18,
-      "title": "每秒要撞几十亿回",
-      "firstCaption": 79,
-      "lastCaption": 83,
-      "start": "03:21.833",
-      "frames": 363,
-      "heading": "每秒几百米，一截直路能有多长？",
+    "18": {
       "spoken": "9ff9393e0639813a45260e3aaa877e82a9af1f704a4392c7affbc3d57529dbaf",
-      "take": "0a173a76b8ca3f36b34c00a8cee9c3ab408d0508a51fbae5e8f615faa54a1894",
-      "captions": "d5c4cbb12e6a21697191f074a0449e54013d745075647cda2c3e92033cdf4fc1",
-      "screen": "99f2237e6cf59be652ce2d83f0d2bc13b749f7012ce3f9952a56346a2ee1d71e",
-      "cut": "4e75dbc0120b5e12bb301034a5b95267c89ce4fe4b2d7edb9d5cc854a4c94048"
+      "picture": "afaef5c51d3ac2722160e2c6fa4ad87f5f9e556e4b0339a46315fe77ca8c9568",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "82def662d5620c89ec97696b904c10ccb3f3da820df7d69a30563d10b6b7bb16",
+      "timing": "adc971e130645b84fa8ebb65f97999da5cf4fcec9c9d30a406769116ec281b86",
+      "recording": "0b8314fb5931554976438eb61e7a8dc55130afd464c58a5fbcf23444f41e5a13",
+      "pcm": "5262f9eb05c96a55d3726f4e42707410ce45d68cdc0fce4d8c98e6d47029abb3",
+      "segment": "980ce9b111ff96b38928563b3ac4fda793157e464da3f177562809d701f80551",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        18,
+        23
+      ]
     },
-    {
-      "shot": 19,
-      "title": "换一只宽松点的盒子",
-      "firstCaption": 84,
-      "lastCaption": 88,
-      "start": "03:33.933",
-      "frames": 391,
-      "heading": "密度减半，等待时间也能减半吗？",
+    "19": {
       "spoken": "3d58aac79d7d1918026c1c8f246c3c9d415d75b879fbfaeea1fb3d0984f4f2df",
-      "take": "8a84e47421d7c90333bc2cf475c67e37a83446ddf4863658cc9a3a16d6116aa6",
-      "captions": "a1f1e03b627912447a7b423196e1b057f1dc18aec77b4be49e6f2525ab6cec36",
-      "screen": "6ba078982698c7b11902b158a915be59eb2a728bb7c007b3f24dfcceeaf00585",
-      "cut": "0fb38ae9c288785d962059464fdc9a6307705d0d68406aefcd900004fb3e800a"
+      "picture": "11e80dd8fc47c549957aba91c20d7f9b6b37c65600185255e32b6ddcb6a33275",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "ea904303d7b1c7eeb99aa22a33eb0a0f1ff90d48b5a1833468ed011355bf4541",
+      "timing": "0e86c8df8e1b01130d093ec89d784a8256cd253de16d42d5a52fc0ddeda430b4",
+      "recording": "96dca6c6dbb6b508a1fea6c3ae70209660ec1564d7c2a44fc710f24f51af413f",
+      "pcm": "feeb0ae08c1563cc158103ee36a5898df6aea427014b3bd83cf11c5bc62ea6e1",
+      "segment": "81477fa1c6468189e6bf1406e074e3c59a2029184f759e873b6270e049bd6ca1",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        19,
+        23
+      ]
     },
-    {
-      "shot": 20,
-      "title": "两条路，一把尺",
-      "firstCaption": 89,
-      "lastCaption": 92,
-      "start": "03:46.967",
-      "frames": 374,
-      "heading": "密度减半，等待时间也能减半吗？",
+    "20": {
       "spoken": "600855cd9c187498809e389a05761529959971fb5bf7cf44b04e5903453adea0",
-      "take": "da692acf8623b8e7befecbf3dfc9976e06c1f19ddbf31b04d9f19f0bf11b5b11",
-      "captions": "e42a61064410fe2ed60f626ca82d7968a97748fbe88ca8173102d382efb1d085",
-      "screen": "f0c3cf9506651f771d35776644fc278259c29f1ff2d5c9c20e8fdbd5011c0cc9",
-      "cut": "ec17ce551df5e976b364281a7527ea3f97c5485ebe65a05c2cbef94427e4cc4e"
+      "picture": "ff03eea0dcbabc33690c672f692163ac9ecfb48dba3984e33659d771b82f71ee",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "175996e0135305cfed74b09e64b34c578c11bfc8f58a11e50d472b202cb6bcad",
+      "timing": "025509997a3dec0406a75a44691fd9b62388cbc91b116d44a43c0bc84b42ddf7",
+      "recording": "f561c542bfb235e7bc9412d1b7ea4c2cfba6e8b58a92ea6c1ebf4d797e9fab38",
+      "pcm": "31d669b7cf181e3a4f90fffcd54c52fc4419e02f8eae2a572ced581d75a990d7",
+      "segment": "419f37c02a43bdb723bdc3e812c5ba0b08c34a2f13e9105bc5394a7ab04a2cc4",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        20,
+        23
+      ]
     },
-    {
-      "shot": 21,
-      "title": "闻得到，还差一道门槛",
-      "firstCaption": 93,
-      "lastCaption": 97,
-      "start": "03:59.433",
-      "frames": 418,
-      "heading": "密度减半，等待时间也能减半吗？",
+    "21": {
       "spoken": "9238a4c8b0fa7c7b557eae9cac84583cf31bccb9af5f0264a3fced48cace5bd7",
-      "take": "de94ef396f06df7759dca8a2d75229c5a822461637f61ea9f35d84defc19f126",
-      "captions": "5dfba0a1742bdd98391fd6ac1cf2ae93126e47d8905039b102efbf3bf1109a91",
-      "screen": "52e1107750076f5ee7efeb47037d9f8035ba039094f7bddab4c3043ad442b887",
-      "cut": "46c32361dc16860323cc1a98ab36c48962a947fd4d65a075d7101069b680f3d7"
+      "picture": "ae4eba67ccc2b90837f38b7b47dc93c854f2b4e2c594097d599b9fa1c8e4db66",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "0e63045293f5a6fafb0df99a3c18bb1e2a7ca50b800af2c7367c51579fc01a3b",
+      "timing": "05ecbdee8f8b85789d24b2a18f74fa29b4833e4b124928fded4b5ea6b8101f57",
+      "recording": "9902c7f2cc45b359c87e5e906cbb29bcfe8e8dc08386dccb3877d77b1d3027b0",
+      "pcm": "13f292cc370256598863bd02780f78be92a080fa4352cb628666dda8bf9ccf29",
+      "segment": "7ed462cd14335c8c8557e900ceb7ab7d967de14d113516baad05654968f568e6",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        21,
+        23
+      ]
     },
-    {
-      "shot": 22,
-      "title": "看一眼旁边的纸条",
-      "firstCaption": 98,
-      "lastCaption": 101,
-      "start": "04:13.367",
-      "frames": 383,
-      "heading": "密度减半，等待时间也能减半吗？",
+    "22": {
       "spoken": "29cf12f24e65153596e6d739d4b72880b25ac4e2f5b28276f81207a7475910d7",
-      "take": "54317a8171d8da6fa30db620b787d812c2e44e7726541d665555b5bd82b24685",
-      "captions": "32f98cd3130822a94633f09367a943f621646c39bd856dd0a40b6a1c966281fb",
-      "screen": "6e6ebbb8ad098a88c060cd7b41192d9bdf87392b39d92b6bc9fe3ee096a16498",
-      "cut": "d1b604007ace72e7984fa8acb79bdf8a512a62e9aa307f794a493e30591b923b"
+      "picture": "1e3e004ed2044a25f67b4433acb909b2006057b77293538bf779e95e44da68e6",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "0f61f6643b2a11c9903caa5b09c69dcd8a2cde1088f636bbc797d18f8ead6b58",
+      "timing": "4cda65585f417a6d44bf560ef6c58efc7f166cdb6ca27cb6c6cb1354c74ae3d9",
+      "recording": "75e0ab80acab33ba2cc0d3be20e74166e8b8e9ef250d179abe2eefe1726814f4",
+      "pcm": "7e9f62153ae94518754d418ff6d1c9f5b1390eb448f92834c8fc8601501f94aa",
+      "segment": "7907b90c48b58d382d3f9cf190ec563732383d3657c300b0a9d990da8e3de60f",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        22,
+        23
+      ]
     },
-    {
-      "shot": 23,
-      "title": "往盒里多塞一些呢？",
-      "firstCaption": 102,
-      "lastCaption": 106,
-      "start": "04:26.133",
-      "frames": 366,
-      "heading": "密度减半，等待时间也能减半吗？",
+    "23": {
       "spoken": "b3034416e4e969942a7702bf141633a1ab8a3cc6008b31b2b3b102207885988a",
-      "take": "729dcdf82bbed5679b58b1686df954f55e848ccbd41f616d9be74cdf83b4b84c",
-      "captions": "5ce6f5a385957b866b5a3b22de5596d72eb3eeb9bbff7b888d3528c61ad1d769",
-      "screen": "2808508bf3c0de3735a006051706061c65aafff05f360e6d276f0b08d22ed76d",
-      "cut": "ec1e48614b50f81f8488196af13b9ac67216806776a720fc5658048887d4df65"
+      "picture": "157a274659f8d1afb2278f2d2b7b5964c1a6f332609ee1082529e6b814b927c3",
+      "numbers": "00ec1b1c10a9fd5064ac7ffe1af9345724a089fd5b3218151fc3536da1799941",
+      "captions": "3355b06c305bb370f9fdc778d07e02826936f8c9c68c7b3c8e42579996988894",
+      "timing": "948e048b601eac93c478d95d2b2cec23ecbb21304b6a119f7ec0dadc2505d371",
+      "recording": "3fbe8632f0decf38f20dceac7b3ce196c2e37916ded06d1d0dec72cc208477f5",
+      "pcm": "75d1bf36e0bd78b4128e3bd07748f3706d8740f1357ba6c0250bbc51ea584698",
+      "segment": "82777cc21735722813cc2b9da264ab84f3bcea2eee20f08adf7b8dbfea05b80e",
+      "gain": 8.1,
+      "shared": "1813d359bdf17e9a7581042110b974effdc8f08e249d46565d9ae956cf843fbc",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        23,
+        23
+      ]
     }
-  ],
-  "opening": "e5ce232fdd67ebb6fd27cf41fe8cb1348bbe865985704cd26164a97bed85a0be",
-  "chapters": "76608c6cf4912dd168324536049a55fb7d859b519a16d8b02380f73ea1acd735",
-  "cover": "3985aa0d6ea4801c385d9ecc32dfa8d333b1cac8533af5d67104c503b9e6ecea",
-  "practice": "154102786f461db34c5caf8d21714f6a37ce91c525a3d0bef85bdf212d15e8b5",
-  "model": "06681546cd18dc424b057757dc7743053043bc94b239d00b407b74e68d8f3cee",
-  "drawing": "fa8da96de91df52b2584b734234e20fa85dc2d748606686f8dfe2cabe931afaa",
-  "whiteboard": "ea73d41f7cfe2832b4587920078b3faf91cb17cf5941e94ea266c5a1bc043b04",
-  "gain": 8.1
+  }
 }

@@ -125,7 +125,8 @@ def rig(v,t=110.,vmax=12,pmax=4,trace=True,temp='氮气　110 K（−163 °C）'
     big(295,672,temp,mint,1,32,560)
     if arrow>.02:
         with fade(arrow): arr(512,290+6*sin(5*g.T),512,400+6*sin(5*g.T),gold,6)
-    gauge(790,400,142,min(p,pmax),0,pmax,'MPa',4 if pmax==4 else 6)
+    gauge(790,400,142,min(p,pmax),0,pmax,'',4 if pmax==4 else 6)
+    big(790,194,f'{p:.1f} MPa' + (' · 量程改为 30 MPa' if pmax==30 else ' · 量程 4 MPa'),ice,1,37,561)
     xy=graph(1080,560,420,300,[(z,'') for z in (2,4,6,8,10,12)],[(pmax*z/4,'') for z in range(5)],'体积','压强',1,12,0,pmax)
     if trace:
         curve(xy,lambda q:min(pmax,m.state(q,t)[0]),v,vstart,blue,5,steps=300)
@@ -136,7 +137,9 @@ def rig(v,t=110.,vmax=12,pmax=4,trace=True,temp='氮气　110 K（−163 °C）'
 def s4():
     a=cue(2,.8)
     v=11.6-(11.6-A0)*during(4,6)
-    with fade(a): rig(v,arrow=cue(4)*(1-ramp(end(6)-.1,.3)))
+    with fade(a):
+        rig(v,arrow=cue(4)*(1-ramp(end(6)-.1,.3)),model=False)
+        big(1145,693,'读数来自范德华模型',ice,1,42,762)
     if a<.98:
         with fade(1-a):
             for k,(s,q,f) in enumerate((('氮气',blue,.78),('氧气',mint,.21),('其他',gray,.01))):
@@ -229,12 +232,16 @@ def dome(ts,crit=0,al=1,live=None):
         point(*xy(3,m.PC),gold,13*crit); X,Y=xy(3,m.PC); big(X+150,Y-26,'临界点',gold,crit,38,240)
     return xy
 def s9():
+    big(401,160,'定容管 · 平均密度取临界密度',ice,1,37,734)
+    big(1197,162,'活塞筒 · 每换一个温度重新压',mint,1,38,745)
     p=during(1,6); t=110+14*p
     tube(150,200,190,380,110,'−163 °C',mint,'最初')
     tube(470,200,190,380,t,deg(t),gold,'正在调暖')
     ts=[(T,ease((g.T-g.playing[k][0]-o)/1.0)) for T,k,o in ((110,0,.1),(115,1,0),(120,1,1.0),(124,2,.3))]
     dome(ts,al=cue(4)); big(1350,300,'越暖，平台越短',ice,cue(3),32,360)
 def s10():
+    big(401,160,'定容管 · 平均密度取临界密度',ice,1,37,734)
+    big(1197,162,'活塞筒 · 平台缩到临界点',mint,1,38,730)
     s=g.playing[0][0]; e=g.playing[3][0]+.5; p=clamp((g.T-s)/(e-s)); t=124+(TC-124)*(1-(1-p)**3)
     tube(150,200,190,380,110,'−163 °C',mint,'两边差很多')
     tube(470,200,190,380,t,deg(t),gold,'液面消失' if p>=1 else '液面变淡')
@@ -264,7 +271,13 @@ def s12():
     if a>.02:
         with fade(a): arr(f(-112),350,f(18),350,mint,5); big(f(-47),312,'高出一百四十多度',mint,1,32,420)
     mark(78,'R32　78',gold,250,20,cue(5)); big(f(78)+20,195,'制冷剂的临界温度',gray,cue(5),28,330)
-    mark(45,'制冷剂冷凝 约 45',gold,560,130,cue(6),False)
+    # The 45 °C leader leaves the axis horizontally, outside the 50 °C tick label.
+    b=cue(6)
+    if b>.02:
+        with fade(b):
+            point(f(45),y,gold,12)
+            path([(f(45),y+12),(f(45)+107,y+15),(f(45)+130,523)],gold,4)
+            big(f(45)+130,560,'制冷剂冷凝 约 45',gold,1,36,420)
     b=cue(7)
     if b>.02:
         with fade(b): arr(f(74),350,f(49),350,gold,5); big(f(60),312,'低于界线',gold,1,30,220)
@@ -292,22 +305,23 @@ def s13():
 def s14():
     tank(300,600,1.1); art.exchanger(1240,410,.66)
     big(300,672,'200 atm',mint,cue(2),40,300); big(1240,672,'约 28 atm',gold,cue(4),40,300)
-    big(730,300,'温度　高于临界温度',mint,cue(3),40,560); big(730,356,'压力再大，也没有液面',ice,cue(3,.6,-.8),32,520)
+    big(735,300,'室温远高于氮、氧各自的临界温度',mint,cue(3),35,590); big(730,356,'只靠加压，没有气液分界',ice,cue(3,.6,-.8),34,531)
     line(520,420,945,420,gray,2,.5)
     big(730,494,'温度　低于临界温度',gold,cue(5),40,560); big(730,550,'压力够了，就变成液体',ice,cue(5,.6,-.8),32,520)
 def s15():
-    big(800,235,'能不能压出液体？',ice,cue(1),46,1000)
+    big(800,235,'纯物质等温加压，能不能压出液体？',ice,1,47,1150)
     a=cue(2); big(800,380,'压力多大？',gray,a,66,900); k=cue(2,.6,-.7)
     if k>.02: line(610,380,610+380*k,380,red,8)
     b=cue(3); txt(800,540+14*(1-b),'温度低于临界温度吗？',86,gold,b=1,a=b,maxw=1300)
     k=cue(3,1,-.6)
     if k>.02: line(800-430*k,618,800+430*k,618,gold,6)
+    big(800,697,'低于临界温度，再看能否达到饱和蒸气压',mint,cue(3,.62,-.33),41,1290)
 def s16():
     a=1-cue(3,.5)
     if a>.01:
         with fade(a*ramp(0,.5)):
             box(300,185,1000,460,'fffaf0',10); txt(360,250,'配套文章',30,'ab482e',-1,1)
-            txt(800,345,'Tc = 8a / 27Rb',76,'132e3c',b=1,maxw=800)
+            txt(800,345,'Tc = 8a/(27Rb)',76,'132e3c',b=1,maxw=800)
             txt(800,440,'氮气 ≈ 126 K ≈ −147 °C',42,'0f6d9a',b=1)
             k=cue(2); txt(800,555,'完整推导　＋　一道典型考题',40,'132e3c',b=1,a=k)
     b=cue(3)
@@ -330,7 +344,7 @@ def seq():
             yy=Y-z if up else Y+z; g.c.save(); g.c.push_group(); arr(X,yy+(26 if up else -26),X,yy,q,5); g.ball(X,yy+(34 if up else -34),9,q); g.c.pop_group_to_source(); g.c.paint_with_alpha(al*sin(pi*k)); g.c.restore()
     if a>.02: fly(4,True,gold,a,0); fly(4,False,blue,a,.5)
     if extra>.02: fly(4,False,blue,extra,.9)
-    big(x+w/2,700,'液面附近（示意）',gray,1,26,400)
+    big(x+w/2,700,'氮气 · 110 K · 液面附近（示意）',gray,1,33,575)
     if a>.02:
         with fade(a):
             for j,(l,q,h) in enumerate((('飞出液面',gold,150),('撞回液面',blue,150+75*extra))):
@@ -339,16 +353,21 @@ def seq():
             e=max((1-cue(3))*1,cue(5,.6,-.7)); big(920,340,'一样多，达到平衡',ice,e,34,420); big(920,340,'回来的变多了',blue,extra*(1-e),34,420)
     b=cue(6)
     if b>.02:
-        with fade(b): big(1340,240,'飞出多少，只看温度',gold,1,36,420)
+        with fade(b):
+            big(1340,164,'取相同面积的液面',ice,1,34,440)
+            big(1340,215,'每秒蒸发量随温度变',gold,1,36,446)
     b=cue(7)
     if b>.02:
-        with fade(b): gauge(1340,420,125,m.PSAT,0,4,'MPa',4)
+        with fade(b):
+            gauge(1340,379,127,m.PSAT,0,4,'',4)
+            big(1340,555,f'范德华模型 · {m.PSAT:.1f} MPa',ice,1,40,446)
     big(1340,632,'饱和蒸气压',gold,cue(8),58,420)
+    big(1120,710,'纯氮 · 恒温 · 气液共存且恢复平衡',mint,cue(6),39,870)
 DOME2=[(t,)+m.coexistence(round(t,3)) for t in [102+(TC-.02-102)*(1-(1-k/60)**2) for k in range(61)]]
 def smap():
     X0,Y0,W0,H0=170,640,1000,440
     xy=graph(X0,Y0,W0,H0,[(v,'') for v in (2,4,6,8,10)],[(z,'') for z in (1,2,3,4)],'','压强',0,11,.9,4.7)
-    big(X0+W0-30,Y0+42,'体积',gray,1,28,100)
+    big(X0+W0-99,Y0+49,'摩尔体积 Vₘ',ice,1,33,236)
     top=[xy(a,p) for _,a,_,p in DOME2]+[xy(3,m.PC)]+[xy(b,p) for _,_,b,p in DOME2[::-1]]
     g.c.save(); g.c.new_path(); g.c.rectangle(X0,Y0-H0,W0,H0); g.c.clip()
     k2=cue(2); poly([(top[0][0],Y0)]+top+[(top[-1][0],Y0)],gold,0,.05+.17*k2)
@@ -367,26 +386,43 @@ def smap():
     c=cue(3)
     if c>.02: L=xy(1.72,2.55); big(232,L[1],'液体',ice,c,38,120); line(276,L[1],L[0],L[1],ice,3,.8*c)
     c=cue(4)
-    if c>.02: G=xy(9.3,1.95); box(G[0]-52,G[1]-29,104,58,navy,10,a=.88*c); big(G[0],G[1],'气体',ice,c,38,120)
+    if c>.02: big(1080,336,'气体',ice,c,42,140)
     big(*xy(7.6,4.35),'更高温度，没有平台',gray,ramp(2.2,.6),28,320)
-    a=cue(5,.5,-1.2); G=xy(6.3,3.05); box(G[0]-98,G[1]-26,196,52,navy,10,a=.88*a); big(*G,'临界等温线',gold,a,33,300)
+    a=cue(5,.5,-1.2)
+    if a>.02:
+        big(838,325,'临界等温线',gold,a,37,300)
+        I=xy(7.9,m.state(7.9,TC)[0]); line(859,352,*I,gold,3,.86*a)
     P=xy(3,m.PC); a=cue(6)
-    if a>.02: line(P[0]-95*a,P[1],P[0]+95*a,P[1],ice,4); point(*P,gold,13*a); big(P[0]+76,P[1]+36,'临界点',gold,a,33,200)
+    if a>.02: line(P[0]-95*a,P[1],P[0]+95*a,P[1],ice,4); point(*P,gold,13*a); line(*P,P[0]+123,P[1]-115,gold,3,a); big(P[0]+151,P[1]-143,'临界点',gold,a,36,200)
     a=cue(7)
     if a>.02: dash(P[0],P[1],P[0],Y0,ice,3,a); dash(X0,P[1],P[0],P[1],ice,3,a)
     if a>.02:
         with fade(a):
-            big(1385,250,'氮气的临界点',ice,1,32,340)
-            for j,(l,v) in enumerate((('临界温度','−147 °C'),('临界压强','约 3.4 MPa'),('临界体积','约 0.09 L/mol'))):
+            big(1385,246,'氮气实测临界值',ice,1,39,358)
+            for j,(l,v) in enumerate((('临界温度','−147 °C'),('临界压强','约 3.4 MPa'),('临界摩尔体积','约 0.09 L/mol'))):
                 big(1385,335+j*105,l,gray,1,28,340); big(1385,378+j*105,v,gold,1,40,340)
-    big(1385,690,'曲线：范德华模型　数值：实测',gray,1,24,350)
+    big(435,699,'曲线取自范德华模型',gray,1,34,523)
 def swave():
     X0,Y0,W0,H0=170,640,1000,440
-    xy=graph(X0,Y0,W0,H0,[(v,'') for v in (2,4,6,8,10)],[(z,'') for z in (1,2,3,4)],'','压强',1,11,0,4.7)
-    big(X0+W0-30,Y0+42,'体积',gray,1,28,100)
-    t=112+(TC-112)*ease((g.T-g.playing[3][0])/(g.playing[4][0]+.9-g.playing[3][0]))
-    crit=t>TC-.04; kw=clamp((g.T-g.playing[1][0]+.1)/2.0); kp=cue(3,.8,-1.0)
+    # Ease the lower bound down as the new curve grows. The 110 K trough must stay visible.
+    floor=.9-.9*ease(g.T/1.7)
+    xy=graph(X0,Y0,W0,H0,[(v,'') for v in (2,4,6,8,10)],[(z,'') for z in (1,2,3,4)],'','压强',0,11,floor,4.7)
+    big(X0+W0-99,Y0+49,'摩尔体积 Vₘ',ice,1,33,236)
+    t=m.COLD+(TC-m.COLD)*ease((g.T-g.playing[3][0])/(g.playing[4][0]+.9-g.playing[3][0]))
+    crit=t>TC-.04; kp=cue(3,.8,-1.0)
+    # 镜 12 原比例和坐标范围不变。先保留全图，再在原图上描出方程的波浪。
+    kw=clamp((g.T-.28)/max(1.6,g.playing[1][0]+.8))
     g.c.save(); g.c.new_path(); g.c.rectangle(X0,Y0-H0,W0,H0); g.c.clip()
+    dim=(.57-.30*ease(g.T/1.2))*(1-.86*kp)
+    for temp in (108,114,120,135,TC):
+        end=1.45 if temp<=TC else 1.7
+        points=[]
+        for j in range(301):
+            v=11-(11-end)*j/300
+            points.append(xy(v,min(6,m.state(v,temp)[0])))
+        path(points,gold if temp==TC else (gray if temp==135 else blue),4,dim)
+    dome=[xy(a,p) for _,a,_,p in DOME2]+[xy(3,m.PC)]+[xy(b,p) for _,_,b,p in DOME2[::-1]]
+    path(dome,gold,3,dim,True)
     if not crit:
         lo,hi,p=m.coexistence(round(t,3))
         if kp>.02:
@@ -394,19 +430,20 @@ def swave():
             mid=next((j for j in range(1,N) if m.raw(vs[j],t)>p+1e-9),N//2)
             for A,B in ((0,mid),(mid,N)): poly([xy(vs[A],p)]+[xy(v,m.raw(v,t)) for v in vs[A:B+1]]+[xy(vs[B],p)],red,0,.28*kp)
     vv=[11-(11-1.45)*j/400 for j in range(401)]
-    path([xy(v,min(6,m.raw(v,t))) for v in vv[:max(2,int(400*kw))]],red if not crit else gold,5 if not crit else 7)
+    if kw>.026:
+        path([xy(v,min(6,m.raw(v,t))) for v in vv[:1+int(400*kw)]],red if not crit else gold,5 if not crit else 7,min(1,(kw-.026)*15))
     if kp>.02 and not crit:
         L=mix(hi,lo,kp); line(*xy(L,p),*xy(hi,p),gold,8)
     g.c.restore()
     P=xy(3,m.PC); a=cue(5,.5,-.9)
     if a>.02: line(P[0]-95*a,P[1],P[0]+95*a,P[1],ice,4); point(*P,gold,13*a); big(P[0]+70,P[1]-62,'拐点',gold,a,38,160)
     big(1385,225,'范德华方程',red,cue(1),38,340)
-    with fade(cue(1)): box(1205,262,360,84,ice,8,a=.08); txt(1385,304,'p = RT/(V−b) − a/V²',30,ice,b=1,maxw=335)
-    big(1385,420,'平台　真实的平衡状态',gold,kp*(1-cue(5)),30,350); big(1385,466,'上下两块面积相等',red,cue(3,.6,-1.6)*(1-cue(5)),26,340)
-    big(1385,560,deg(t),gold if crit else mint,cue(2),44,300)
+    with fade(cue(1)): box(1205,262,360,84,ice,8,a=.08); txt(1385,304,'p = RT/(Vₘ−b) − a/Vₘ²',30,ice,b=1,maxw=343)
+    big(1385,420,'平台 · 两相平衡',gold,kp*(1-cue(5)),30,350); big(1385,466,'上下两块面积相等',red,cue(3,.6,-1.6)*(1-cue(5)),26,340)
+    big(1385,560,f'{t:.0f} K · {deg(t)}',gold if crit else mint,cue(2),36,360)
     a=cue(6)
     if a>.02:
-        with fade(a): txt(1385,660,'Tc = 8a / 27Rb',38,gold,b=1,maxw=340)
+        with fade(a): txt(1385,660,'Tc = 8a/(27Rb)',38,gold,b=1,maxw=340)
 FN=[s1,s2,s3,s4,s5,s6,s7,seq,s8,s9,s10,smap,swave,s11,s12,s13,s14,s15,s16]
 def frame(n,t):
     title,paper,_,_=SHOTS16[n-1]

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "episode": "ep006-fx6-s1.2",
-  "version": "v1.0.0",
+  "version": "v1.1.1",
   "order": [
     "1",
     "2",
@@ -31,27 +31,27 @@
   "retired": [],
   "shots": {
     "1": {
-      "spoken": "fc77000ca70eb62f9cfa5b8e424887f86fa0f7004944f385559c34878b2153bf",
-      "picture": "ac517ff5ff2f85524a883e0f308f0f68c0b536aac81d3599d200005d0071971e",
+      "spoken": "cbd893a4af835f2216cc6979664ce477f0f2705445c4f27a5c943a836e980391",
+      "picture": "9b5a148d95279214e2f9dfa1a242a6a01f8a0359527c96763854e81401a98318",
       "numbers": "1e59b68d7bfbcbf09e88c9ab79182b6753ddfdb89f4d08d4c80274068d3b6ea0",
-      "captions": "a30cd928a5f2fb6f087e06ae1e062e592f18f4f7fcddb018c32163a817b9e11c",
-      "timing": "e4cdccaf1d5dc9583833970d519750a7051f71580a679707252807f3673cf091",
-      "recording": "d1d89e2ae1427bf3268e1d0872461e0a0fe8e8d4b31304ce9f58130b212b1b19",
-      "pcm": "abca67be2bdd1ff00698ec7844c962047a84025be99fdde407b4ac09edf929af",
-      "segment": "4e3d4575391e4e41b193f99a6105c8e228480f2a5069f6155e9bb974f6aa70e5",
-      "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "captions": "c72e61aaef93cdbb2f65aa1ff4c993948abbd43d645d5e9b03cac298f071d8c4",
+      "timing": "6ce8dde5a7a70fd8f1392178df8991851c02bcc159e096b42a992fc3df6d58d7",
+      "recording": "ef18273961936b727b855affa43a8ba83fbff4e097470b2e6934ee7ae16267a6",
+      "pcm": "7512daafab576f740c7623ee5fafedc9777938ff1383e82d3259a777db86fd24",
+      "segment": "eb5dfd1da097c5c6a5de26c2ac5c133734c4f83a4a32d17e9eeecd476aba9bad",
+      "gain": 6.25,
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
-        "spoken": "v1.0.0",
-        "picture": "v1.0.0",
+        "spoken": "v1.1.0",
+        "picture": "v1.1.0",
         "numbers": "v1.0.0",
-        "captions": "v1.0.0",
-        "timing": "v1.0.0",
-        "recording": "v1.0.0",
-        "pcm": "v1.0.0",
-        "segment": "v1.0.0",
-        "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "captions": "v1.1.0",
+        "timing": "v1.1.0",
+        "recording": "v1.1.0",
+        "pcm": "v1.1.0",
+        "segment": "v1.1.0",
+        "gain": "v1.1.0",
+        "shared": "v1.1.0"
       },
       "display": [
         1,
@@ -59,27 +59,27 @@
       ]
     },
     "2": {
-      "spoken": "b07dcf10a322b1c82bbee8f1e0ec8951d6942a90d2e3d8d18e16bd781d7b6b07",
-      "picture": "6c229bc83b5a2ea4eef60e8526c3c25934cc3faa17f07608195fd987008d818f",
+      "spoken": "48f486c7d3b9c41500d449132e25159094998d4e2b21cfbdcfac1e4ad9579c8e",
+      "picture": "e9612fe53f5abeb3dca234bf162b89ad67a143be24bacb54d0b0b21b91d34956",
       "numbers": "1e59b68d7bfbcbf09e88c9ab79182b6753ddfdb89f4d08d4c80274068d3b6ea0",
-      "captions": "2384bd81c603f20fb2ce8f9bb5f0c19ebe148e4bf13c28543cf87fa52992cf08",
-      "timing": "7267f2343b0e1cdab0046b5b6ce4073d41e9e7679cf3ad51b271a81946c219a0",
-      "recording": "3ec04e754eb568df3fb4d71c929415549471fb4e2ca0867ed133964f95bc09d9",
-      "pcm": "4dba2c3110897d3ae5777fc284ce112d62c595e07e80ad279d61aa82e8bf09cc",
-      "segment": "fc3bf0e740aa2c680477812cf6bb9bc950a1b8667fd36395d95b758538334555",
-      "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "captions": "5991f9bb08e65c85333057551d578a999c3bca5e1f11b82139350682ce2a26ce",
+      "timing": "71d258ee8b58efc8c366006fbcf6ce9ffcad15fdd2b72fec7b2b77b457ca9222",
+      "recording": "6c2fd97b2d8efcf81e32bd5219f0a971b2a29518f0d9b5cc840618ec31c4238b",
+      "pcm": "88c038d54a22dc1fbdea803b8ea4023b6afab78dbcaaa87762f215a116e83364",
+      "segment": "d4790dfb9c947abee56db260ef3df6a9b4b7002482df4d7c960f6e032fec8028",
+      "gain": 6.55,
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
-        "spoken": "v1.0.0",
-        "picture": "v1.0.0",
+        "spoken": "v1.1.0",
+        "picture": "v1.1.0",
         "numbers": "v1.0.0",
-        "captions": "v1.0.0",
-        "timing": "v1.0.0",
-        "recording": "v1.0.0",
-        "pcm": "v1.0.0",
-        "segment": "v1.0.0",
-        "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "captions": "v1.1.0",
+        "timing": "v1.1.0",
+        "recording": "v1.1.0",
+        "pcm": "v1.1.0",
+        "segment": "v1.1.0",
+        "gain": "v1.1.0",
+        "shared": "v1.1.0"
       },
       "display": [
         2,
@@ -87,27 +87,27 @@
       ]
     },
     "3": {
-      "spoken": "6125535d12ec978d87ccfd42e7010672e2f952fdc6c465abb64411735053c776",
-      "picture": "2068cba9df080b1bccce444fddad79a3a45b9d8c93ca8d6bf59a48838ec01335",
+      "spoken": "f22b9b3f4d6f1f5a88b6ce935ecc569b5ccb9a4ccb3aaa69585ba5c37c4ca123",
+      "picture": "f1dd9560304175d870f6a295cb747c49860c0319908f441e24761ddddd2850c6",
       "numbers": "1e59b68d7bfbcbf09e88c9ab79182b6753ddfdb89f4d08d4c80274068d3b6ea0",
-      "captions": "99e0788009262032c4d8cba6d55b8c6c68572c58e236970be21aedb24e5d6b4e",
-      "timing": "76c8a5b10bdb3ed5c0705664ee8fede555a1c9ed2ce5e6506a15494f0e02b992",
-      "recording": "a75237e05db2d6342e7da1f5365c170e7de6ec6eeddb9f89a867881f36ab2f7b",
-      "pcm": "d86081d6bf3ba8383899fff8dd64ed19a7db073eb0dbcbe28792992a824bd78b",
-      "segment": "1fd4267acf20cf4c52450d9fdf395b9566aa49e193d0b2027f6b62117c0d8392",
-      "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "captions": "9657b88b11ad74fd03fda94d54cd620d5ae18f372e88dc50733c758061c64d45",
+      "timing": "071b5e3d2fac4687908768490d165e3e82cde46a80b4bfcfce42d449eefe1349",
+      "recording": "d4ab57a22b2a8c8c5278abed1e9c787ffd1497aef119a19ef5bcc2bd5528352c",
+      "pcm": "d86fbb865c42d8482c2339c311da5c299ddf963725be1cf79d5ad806713caf6a",
+      "segment": "ee06feb3cc4725d3cbd7904cefa18dc583c165b5c8e48e9fc24789cfe561ddee",
+      "gain": 6.65,
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
-        "spoken": "v1.0.0",
-        "picture": "v1.0.0",
+        "spoken": "v1.1.0",
+        "picture": "v1.1.0",
         "numbers": "v1.0.0",
-        "captions": "v1.0.0",
-        "timing": "v1.0.0",
-        "recording": "v1.0.0",
-        "pcm": "v1.0.0",
-        "segment": "v1.0.0",
-        "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "captions": "v1.1.0",
+        "timing": "v1.1.0",
+        "recording": "v1.1.0",
+        "pcm": "v1.1.0",
+        "segment": "v1.1.0",
+        "gain": "v1.1.0",
+        "shared": "v1.1.0"
       },
       "display": [
         3,
@@ -150,9 +150,9 @@
       "timing": "aafde088a5049a07c4e53cf218b336a3f9eb7ee2b7b0c24f146a13fb6c4d08c9",
       "recording": "c8931c4a3c322a35929d38944b9e871f15277b4aa67621cad6ac12f2a62757c6",
       "pcm": "da4bca89752ed26ab3dc37a487dcfe0e8f6b9c8ec630d62a9647461646ec20ce",
-      "segment": "5d3c1d992ace66e630f6f38374a73a7c4598c2bcd45f05fbec0a78587e340ec0",
+      "segment": "b62369997f6f2833e5487296e78374eaf5da4ceaac272ae3e3de35416376af4a",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "45c93b3460e796b01a1103c0112c3a4f34dc105f3e4da299dba13d465563d6d6",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -161,9 +161,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.1",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.1"
       },
       "display": [
         5,
@@ -206,9 +206,9 @@
       "timing": "77079de76d5eebf8623245046174d0cb379446075a9823fdb5435279f585d2bd",
       "recording": "76b778eae20d02b58713d91a1da31777ca2e2ded0570b29bdc5eaec3202d6d35",
       "pcm": "7dfaa014939f4a2f2abf7d5a679a0be47fa407c655d22d78e34848842e1e942d",
-      "segment": "d3d624ed479ac3192a269aed1517670d40265d0dd6c4d9934c86d09156a1d57f",
+      "segment": "5c4239739d5ce1d70f2f5ea1b23593cade75e9cdc3cc8d5ee80eba91a06fe31f",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -217,9 +217,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.0",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.0"
       },
       "display": [
         7,
@@ -234,9 +234,9 @@
       "timing": "4f04dba26c702c3d125b02bdbe272356e77575de2b54ac7bbf37ae709777c062",
       "recording": "d076ebab228bf2005ca20862af04488820ead499c030a44d1fd33f6d01e8bb6e",
       "pcm": "869bec7523fd21a191d73b5f59017e335dd273c55cd24f9ebe8535ecf7c14a07",
-      "segment": "eb977bc49122ea772dbffa47a4e013b14a0d5e8a642c92c7fb77a66c98ff526b",
+      "segment": "77d70e219fccc7303c51f7c58ae2e54dd5a73e09f12e1cdf09cb86fad98dfffc",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -245,9 +245,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.0",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.0"
       },
       "display": [
         8,
@@ -262,9 +262,9 @@
       "timing": "8f5bbe85d976b3c9d7e3f89fc37950222028dd83f121b3f5d536e070a251a0e3",
       "recording": "0c9b0b8938203169239305dfa619931955b838ad15a596561ce4cc44eecb66d0",
       "pcm": "23892b1836a4ba7e61286454a5776ea87b888933a56e48263778f68209a42f5e",
-      "segment": "03fb26e967775ed54d65aed393ec5656f5abd5d11be83e12fd65c1a3cc53af9b",
+      "segment": "d7650959944da2edc05db55dc66c679bbc8a83bd03aaba704bdc2d44396273a0",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -273,9 +273,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.0",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.0"
       },
       "display": [
         9,
@@ -290,9 +290,9 @@
       "timing": "8088b4a9334a05caa0bc6675fe5ec59da1df576211f9e21967f0f6265135d4f8",
       "recording": "a480fe70cd76cac832fc25d5e05fbd5b9f5235d68715bb59746c4e63c3e04ed8",
       "pcm": "02501de30f5237fd3b9cbfcd7615c2dd0aa8655f7a25ae18d8cacd11569ae6b8",
-      "segment": "b36dd556839a7cc0bb1485d88acbdb9789a862e73710471f9c5d9fdd4086eed0",
+      "segment": "4f3f3b93e932a45c24318338c2bccaa6bbf100c0ff63a2407b4507297f954599",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -301,9 +301,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.0",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.0"
       },
       "display": [
         10,
@@ -318,9 +318,9 @@
       "timing": "ccbbca276a351ccd63fb1c5ab811182ddedff18dc35662693501dbc9ea13b227",
       "recording": "734405eca73e78f0f12e73514d340772442d632ca938b3c20ebe411ae74cd786",
       "pcm": "eab04f248229edb95bed27adc99ff4193eaade0edf48c1a3603901e21a7744d5",
-      "segment": "20dd5bfc168b1acf97b37d01ede753b5c6087657d9fa4c4952f026a604b8f6f6",
+      "segment": "67df0cd038b74eb74637d8817808e74cc8e2c9042b92c60178b5f332c5fc566b",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -329,9 +329,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.0",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.0"
       },
       "display": [
         11,
@@ -346,9 +346,9 @@
       "timing": "5aebac25dbe519c964f03e8729c063543b786d01dc84fc9687eec0cd99778f7d",
       "recording": "7dd89be0a0db681a374b2468d122af7f68feee1caf7995023382b824508494d3",
       "pcm": "a01d411dce955860bf591f34166fd90ce0f3774c9ece3b4fe1243d984baf33d5",
-      "segment": "108c359376eae1201d12ab8bcd91c4e51387402c1af5068106391c7bdd3802f4",
+      "segment": "164d1aede65903d441e7e795775075493690705e4e9edf63078794149f3c8a6a",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "45c93b3460e796b01a1103c0112c3a4f34dc105f3e4da299dba13d465563d6d6",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -357,9 +357,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.1",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.1"
       },
       "display": [
         12,
@@ -374,9 +374,9 @@
       "timing": "2d27f2fac1d3b4df7fc5fe5ab4779f3ed5174721c357e345f82b3a834beefbe8",
       "recording": "30186225848e5c1f5bfe87d4060cd583a2a6e3c5be20f288c6cb238634cfff75",
       "pcm": "e2516cff889908c324824e61e04e7217bb3c886c8cf6946a840b20b73261a59b",
-      "segment": "8c8ec82094db8eef7d73d620f301f69455a8a32cf39372d3c5119b584ebe11e2",
+      "segment": "fb215e0fa3f8da2e43cf65d450c3fecb32393c9ce7be3071a116927e8968ef28",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "45c93b3460e796b01a1103c0112c3a4f34dc105f3e4da299dba13d465563d6d6",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -385,9 +385,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.1",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.1"
       },
       "display": [
         13,
@@ -396,26 +396,26 @@
     },
     "14": {
       "spoken": "39153b90a091278bb138c824ca0716ba9cf592c01f3717b374a72dbee91d4bb1",
-      "picture": "9ab34a2d5f00ecf9117a113a4ab149dfd6feb5af132a7d67ea76251c73b63592",
+      "picture": "c9fbf0112584ee33c6f667744ef135efeeeb769a996a12f488fecd7fa813cf2e",
       "numbers": "1e59b68d7bfbcbf09e88c9ab79182b6753ddfdb89f4d08d4c80274068d3b6ea0",
       "captions": "9772ef97fe02269fd479f725516e561844f35e7ce4f4ffcd230d4e25b59cba92",
       "timing": "5e8d8d67db99fbe22b747d6deac41f9da1df773224434f4c9f93714f42f2ff30",
       "recording": "63ba15ff9b0de12f6237e660347d35e4ab745e7fcb9a3cefc4ebcdb80ecd1569",
       "pcm": "93721fb38b455fe6678e972d54bc401f80ae681342c41b27a9a6a3ac555f7451",
-      "segment": "8d517e3ce59675699c0a747564ecbccef2c33e05cf367527712400abd796a52b",
+      "segment": "1fbbbce60593dcbfe9a01145a46269ed1e45e017045f6f945cff418de2747721",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "45c93b3460e796b01a1103c0112c3a4f34dc105f3e4da299dba13d465563d6d6",
       "from": {
         "spoken": "v1.0.0",
-        "picture": "v1.0.0",
+        "picture": "v1.1.0",
         "numbers": "v1.0.0",
         "captions": "v1.0.0",
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.1",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.1"
       },
       "display": [
         14,
@@ -424,26 +424,26 @@
     },
     "15": {
       "spoken": "ae3fc6e3d589b66dced25e87ddc3b0309cd39338815abfd90cb73b3a0d969373",
-      "picture": "7f7b67fa037e9ee742fbb109c1cb8e65e6ad55c1ea13f5824538b5ee6469be75",
+      "picture": "5679618608f4c5b0ec0b993de57b3900726b5816d6d1a649ff4f49d231cd3310",
       "numbers": "1e59b68d7bfbcbf09e88c9ab79182b6753ddfdb89f4d08d4c80274068d3b6ea0",
       "captions": "1f92988e9639fd48b89375513a7097bf1882d12ac54c82b4227dde90abee050b",
       "timing": "d4552002ed3d66a3644eee4b6edeb2649963d93d420e3e9c2961cc5ba00b6af1",
       "recording": "fa628a5d3e79a5322ce5862f6ce72e8dbbef25ea3dcef94afc3c4f4dcc196873",
       "pcm": "d3f8552ea22d7571b6526152691e191a8eff5061593c3caa4676f3db1c91a911",
-      "segment": "cdf04fc36092ca3f73f497901945c318996ea5339cd17a1b76fa30a36a90a47f",
+      "segment": "9622189642e0a79a5e1b70e3eb27ecfc61c811eab6e632c2cdb6500e75543a76",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "45c93b3460e796b01a1103c0112c3a4f34dc105f3e4da299dba13d465563d6d6",
       "from": {
         "spoken": "v1.0.0",
-        "picture": "v1.0.0",
+        "picture": "v1.1.0",
         "numbers": "v1.0.0",
         "captions": "v1.0.0",
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.1",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.1"
       },
       "display": [
         15,
@@ -458,9 +458,9 @@
       "timing": "a4eaf2c6f2d8ffaccf5098a410a781ec5ae9972b1398c215e245877421c52fda",
       "recording": "1a56a64e97763ccae1f22a549015dee17a2ce05ff1b099c71fcfe0f537d30a82",
       "pcm": "cd7a37c44d3a85c2b48422d4fa1dab81d64aa870995b4c2abe8d6787f0fe90d4",
-      "segment": "16ef9cfe0496c43b130b4f7448957f622b493569ae5dfe442ae61545b6cc6499",
+      "segment": "b619f8b81418f2ed9f5c0b5a7de81e7afccaa2fe669153926fb02566a5647216",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "45c93b3460e796b01a1103c0112c3a4f34dc105f3e4da299dba13d465563d6d6",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -469,9 +469,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.1",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.1"
       },
       "display": [
         16,
@@ -486,9 +486,9 @@
       "timing": "48e5c3d31a721944cca40a3a203aebcd8caf6d32e0609ff548ad43529d2ce043",
       "recording": "fd69192057239d0781a6c2f3f72b722600d968c53d8884efedb0cc89022ef216",
       "pcm": "423580a8ea066d90f80e65004a0c9b69f258a0f8a036f77fea05a35cff47410e",
-      "segment": "cf1bd2bc7b8501e0d8797c89c50653d74486d08b44afe82d690dbfc04cf86e8c",
+      "segment": "9ad2dc767df506702d0b87c1de4c780dced6d7cddad71897ec930bab66e5f32f",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "45c93b3460e796b01a1103c0112c3a4f34dc105f3e4da299dba13d465563d6d6",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -497,9 +497,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.1",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.1"
       },
       "display": [
         17,
@@ -514,9 +514,9 @@
       "timing": "14a2888f372d469d4c3e5722c75d912ab525b35bbf34335e7ebbbdc375e50271",
       "recording": "1db16603a1711e8f2515d6a79ddf2cf29bc6501687edd1315fe1206ff856d86a",
       "pcm": "3f31dd33eec21ceaeef429316e541fcd2a26225c487e1c4e5bbb45e36fbdb49e",
-      "segment": "c04c877e4baa338e38cf21c5b175233ba8a4cdff785252e472b0b493752384ce",
+      "segment": "a1e3499ceef1cbe7fd74cbdc45900ad84c0e8e85384f9f9c0f73b0f862546c55",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -525,9 +525,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.0",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.0"
       },
       "display": [
         18,
@@ -542,9 +542,9 @@
       "timing": "78d95f996c06f580b24ebb4d0560ebde88b8439a826b2d31d6feb032f32882c4",
       "recording": "ef7af987b55b411f6caa334a6fe11116b90e46d70e17dc2849c31e727ecffa3c",
       "pcm": "8cc1c555a1c09db3d47832221704f437edf686dd196a0a5a4f96ad13da8b41a1",
-      "segment": "81ace6fe4ed02db0a1dc247b67cb08db70f92134cdf4a839b7a32690aa5d84b2",
+      "segment": "3f96beb9f5bf5380e475de19a46637770f0ea13da765e78088e09df5bd2bb879",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -553,9 +553,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.0",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.0"
       },
       "display": [
         19,
@@ -564,26 +564,26 @@
     },
     "20": {
       "spoken": "17ee59c27e5f20e91292bdb8eecd1546f8f5c65d757f27bd990d848a9d067aed",
-      "picture": "0b0d8158d5e2bc2e51b776eab214de9e710342d2e102d5feb4ebd5a3050626a5",
+      "picture": "d5352c9d6c7fe715ad839455f88519ca2429f73be3b437248a50bcfd4847d024",
       "numbers": "1e59b68d7bfbcbf09e88c9ab79182b6753ddfdb89f4d08d4c80274068d3b6ea0",
       "captions": "7a13f8ced0e2c41c5239116a9c93392de5e0d26225a800a9238c49ca172289fb",
       "timing": "6948b10a1e309d57509b031c5ba89613228ec3a95fb220f0892d4f7e9f494cf5",
       "recording": "eef1b9ecde4ca1b05b7424cf2076f31a43894d6b839cb5739b73621780d44e7b",
       "pcm": "915090cff676a6177931f92f0854716c9d0c2b648c0e5b61577e39bdd3273fa1",
-      "segment": "c7cb0ad2ac0ea9fe22bab46456b31f08ec4848a89e703a7f9d57622bea11d16e",
+      "segment": "b1dfa9875c1963a388411ec246515b2a5f34c210125c8f4db47d5745c81ccef0",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "45c93b3460e796b01a1103c0112c3a4f34dc105f3e4da299dba13d465563d6d6",
       "from": {
         "spoken": "v1.0.0",
-        "picture": "v1.0.0",
+        "picture": "v1.1.0",
         "numbers": "v1.0.0",
         "captions": "v1.0.0",
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.1",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.1"
       },
       "display": [
         20,
@@ -598,9 +598,9 @@
       "timing": "24a495e16e55e09683667b193ed7b27744a281b2e34b8d6b0e404203dcbc9607",
       "recording": "1a1c7e6faf9fb2666d76a7237e730dea1ed9d3a379f4eea8b6e195580ad7cc41",
       "pcm": "05abfc417ba8dc194f5960dcfb374515e74a71778f93ab66d44f95a68915502d",
-      "segment": "c76f7db02ac4285aa7b2a4e9775f78c47e69736c05f0018c35e9902afdc67b50",
+      "segment": "07e0f1d4c92e3aebc1cc54e276d6cc4bea1d969b1eb4e12d1b83b1e142cbd494",
       "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
         "spoken": "v1.0.0",
         "picture": "v1.0.0",
@@ -609,9 +609,9 @@
         "timing": "v1.0.0",
         "recording": "v1.0.0",
         "pcm": "v1.0.0",
-        "segment": "v1.0.0",
+        "segment": "v1.1.0",
         "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "shared": "v1.1.0"
       },
       "display": [
         21,
@@ -619,27 +619,27 @@
       ]
     },
     "22": {
-      "spoken": "647804e631dccf84b31a90a52229c974d3909ed30dce1035fcf89413984d1757",
-      "picture": "6431989bb7b1e5695d77c23d2345a0f86a13c2721f81e67684e2d6145cef08bb",
+      "spoken": "c2fa9a408e86f565de67566cda8fa2f9c7c3783476013630b3aacd5e6ba87eeb",
+      "picture": "d7600ab17a13c33ef156dbfd3fbeb0b0a61f86446a8ecd5a2d93c06bd26320e2",
       "numbers": "1e59b68d7bfbcbf09e88c9ab79182b6753ddfdb89f4d08d4c80274068d3b6ea0",
-      "captions": "0b37285b785e161cb84d6593a8e9ef0d9c05265774e11c07a715c4fad819deab",
-      "timing": "dd4a62689afd121c8ffb7891025c89f5482c3d5410a080aa8068677dbd58c623",
-      "recording": "c7ead85e65089747bb92e4385818fd35ae872f74c47f8926e91ff0bce5ea6871",
-      "pcm": "b09d8226e64ccf6ec8d00674989e6bdd1247486c82d1de28172225edf1f86816",
-      "segment": "9eafaa5900b665c7683d4fd62b6298738dde70aa5176016c2c9a6d1f8989c6c6",
-      "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "captions": "dda4c4c568daef3292aa8d358b8ba023ef0f7b593c30eb283be7863be44f6b02",
+      "timing": "dbac4858818d536d658bcbd8e5d0d6985e1e456f1443caf6103fe08819f55df0",
+      "recording": "55fcfe5a7e363e6d327e51f3f249ef3ffd6947fb675d25398da7b23441e1be9e",
+      "pcm": "699169d254fab02abf7a652bbdabce14f5e9dd3e30df6bf7a2f48223b6b63fec",
+      "segment": "17c96843284dee7b4ba610845cd3cdb1e7c405b4dea7cb4d67295daa30fce53f",
+      "gain": 5.85,
+      "shared": "45c93b3460e796b01a1103c0112c3a4f34dc105f3e4da299dba13d465563d6d6",
       "from": {
-        "spoken": "v1.0.0",
-        "picture": "v1.0.0",
+        "spoken": "v1.1.0",
+        "picture": "v1.1.0",
         "numbers": "v1.0.0",
-        "captions": "v1.0.0",
-        "timing": "v1.0.0",
-        "recording": "v1.0.0",
-        "pcm": "v1.0.0",
-        "segment": "v1.0.0",
-        "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "captions": "v1.1.0",
+        "timing": "v1.1.0",
+        "recording": "v1.1.0",
+        "pcm": "v1.1.0",
+        "segment": "v1.1.1",
+        "gain": "v1.1.0",
+        "shared": "v1.1.1"
       },
       "display": [
         22,
@@ -647,27 +647,27 @@
       ]
     },
     "23": {
-      "spoken": "4159f687f7c8bac1643318565091ffbf12791387b4536328ce6e3425a104f24f",
-      "picture": "a6ee0cab32e6feb39a201032e934615d4da3051cb0f1d3e8a5e908aee0db1a86",
+      "spoken": "fa6018f836d57ce80aa2da0543a4ed366e8a1f06a951b0d8f64efb3e32f6e17e",
+      "picture": "625d213842f560c40881226b384c737174cb6dd6b9c7e42f342136045c4638a1",
       "numbers": "1e59b68d7bfbcbf09e88c9ab79182b6753ddfdb89f4d08d4c80274068d3b6ea0",
-      "captions": "d5a7f0f09bd296a9509a0bdaa71c79711ad55be9b780acc5ae390a421ca49ef7",
-      "timing": "bacf99ac90475a79943b7f8ad337c33f0286ac2c06b1560da7aaf566ceca53f5",
-      "recording": "7d4c919de11a5f80dec8a78d50d35de1943861f0db6a8512d9571a44666ad14b",
-      "pcm": "3f12f1507d365a584994920d5d1cad187d16f60cc9981c52a83d89dcec2c73a0",
-      "segment": "b35bce3081ff0aa14f51d381c5adfdd0dad6787b4853eed4effd664c7443f741",
-      "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "captions": "febf6f8ffbe1cd2223f6dc3b2d2411a9ff30d5efc1cee8b47e83ed92207b8349",
+      "timing": "d8b456a240fbe129d342177e614d2d95bf070c40dcb8c8f890a379a53e9251dd",
+      "recording": "d806bedcd0e2e184d7e2de66dbc2e050f82df3c39e20682cdf2cdd5ea8286bc6",
+      "pcm": "a81ce8b687967a6ee6e8e980a6745c0a96285736376ee3acdeda67d488644b75",
+      "segment": "d20788862c96c515229443f3ae2fb5643e03553d2fb4a485cbf001e191029086",
+      "gain": 7.05,
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
-        "spoken": "v1.0.0",
-        "picture": "v1.0.0",
+        "spoken": "v1.1.0",
+        "picture": "v1.1.0",
         "numbers": "v1.0.0",
-        "captions": "v1.0.0",
-        "timing": "v1.0.0",
-        "recording": "v1.0.0",
-        "pcm": "v1.0.0",
-        "segment": "v1.0.0",
-        "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "captions": "v1.1.0",
+        "timing": "v1.1.0",
+        "recording": "v1.1.0",
+        "pcm": "v1.1.0",
+        "segment": "v1.1.0",
+        "gain": "v1.1.0",
+        "shared": "v1.1.0"
       },
       "display": [
         23,
@@ -675,27 +675,27 @@
       ]
     },
     "24": {
-      "spoken": "18d0662ef0b1a4634775b71df08dbf7a778820cf22dd662bcc998eeb23455f87",
-      "picture": "beff9ff2f0dc62d7c5e656c52403cdc390c22ac3e83bb68adaab44061b9e59d0",
+      "spoken": "086f1c32eac62e49faf1bf6d5ccc5be67d626555d5ee619fb9088fc0c32a0436",
+      "picture": "2dd799f93e25a2c58bc343a195daa89e8e58f022512e01ab9e45550db8d58f44",
       "numbers": "1e59b68d7bfbcbf09e88c9ab79182b6753ddfdb89f4d08d4c80274068d3b6ea0",
-      "captions": "30d313c6d4a0a42a15b3281f54802a619b3db2c392872123f5e439ef8d4bc6c9",
-      "timing": "541ae27a64763f2c18b0a4b0dd62f76933a7fd36c69683f9cf02e5dad8e40098",
-      "recording": "a79088f7434f5631adcbf24d138a7fb477786e98a76b0f2de2d08843b737945f",
-      "pcm": "dbc157ba1a2b1246538f048ccdfd7d85e943a7f5919a101c8e2981fa3e4c5ae1",
-      "segment": "b58491fa280f173dd95c5ab72e6ad909094cd4a0c9c3d4b93de9aa25d7beab10",
-      "gain": 8.6,
-      "shared": "c348444cad99b3a7fe2dc3d9dc66ce1deeca6526b052f5d67c1276dd3aa2a241",
+      "captions": "bcdc393ea6249d32d29c697e0eeab4414d6a0521217980eae552144b6dc551a7",
+      "timing": "944898410bbf80f75dd99d30b0cfada39299d2188053c6c3c54af195dc1547af",
+      "recording": "22c73a96dec1a59f2e4f1b459d6f0ff9ec989c565550788b21e0face4f36291d",
+      "pcm": "b3a83045d596d3013dea7290db5c39b4633bb9a304b9e997d69243ff4fdd9b2f",
+      "segment": "74b9ebd995f98f1c92669da0665a238110403ff64f7c11e621aba22c83b84f28",
+      "gain": 5.95,
+      "shared": "e61f605e9053659c2a7f6c7fe274bb590ea0105606238aab9009b3eb6c285a26",
       "from": {
-        "spoken": "v1.0.0",
-        "picture": "v1.0.0",
+        "spoken": "v1.1.0",
+        "picture": "v1.1.0",
         "numbers": "v1.0.0",
-        "captions": "v1.0.0",
-        "timing": "v1.0.0",
-        "recording": "v1.0.0",
-        "pcm": "v1.0.0",
-        "segment": "v1.0.0",
-        "gain": "v1.0.0",
-        "shared": "v1.0.0"
+        "captions": "v1.1.0",
+        "timing": "v1.1.0",
+        "recording": "v1.1.0",
+        "pcm": "v1.1.0",
+        "segment": "v1.1.0",
+        "gain": "v1.1.0",
+        "shared": "v1.1.0"
       },
       "display": [
         24,

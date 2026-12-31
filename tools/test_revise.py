@@ -22,7 +22,7 @@ from revision import (
     SAMPLES,
 )
 from shotfinish import compare
-from shotvoice import estimate
+from shotvoice import estimate, quiet_gaps
 
 
 class Fixture(unittest.TestCase):
@@ -57,6 +57,18 @@ class Fixture(unittest.TestCase):
 
     def validate(self, actions):
         return check_sources(self.ep, self.lock, self.plan, self.script, self.rows, actions)
+
+    def test_repair_only_two_short_pauses(self):
+        pcm = b"\x10\x27" * 48000
+        out = quiet_gaps(pcm, [[0.2, 0.4], [0.8, 0.97]])
+        self.assertEqual(len(out), len(pcm))
+        self.assertEqual(out[:19200], pcm[:19200])
+        self.assertEqual(out[38400:76800], pcm[38400:76800])
+        self.assertEqual(out[93120:], pcm[93120:])
+        self.assertEqual(int.from_bytes(out[28800:28802], "little"), 100)
+        for bad in ([], [[-0.4, 0]], [[0.2, 0.4], [0.39, 0.5]], [[0.8, 1.2]], [[0.4, 0.41]]):
+            with self.assertRaises(ValueError):
+                quiet_gaps(pcm, bad)
 
     def test_unnamed_or_wrong_field_must_fail(self):
         self.script[1][1] = "另。"

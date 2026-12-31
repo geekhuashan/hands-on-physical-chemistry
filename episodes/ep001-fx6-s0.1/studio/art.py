@@ -317,10 +317,12 @@ def gauge(x, y, r, f=0, label="?", unit="Δp   /   kPa"):
 
 
 def syringe():
-    f = E(0.43, 0.74) if i == 3 else E(0.12, 0.31)
+    lo, hi = (0.38, 0.59) if i == 3 else (0.072, 0.133)
+    f = E(lo, hi)
     v = 20 - 10 * f
     p = 2000 / v
-    local(126, 452)
+    # At 20 mL the handle ends at x = 964. The graph starts at x = 1020.
+    local(118, 452, 0.83)
     box(-55, -20, 68, 40, "86afc1", 7)
     box(-65, -30, 18, 60, gold, 6)
     box(0, -104, 675, 208, ice, 15, 4)
@@ -329,10 +331,9 @@ def syringe():
     for j in range(21):
         line(j * 30, -104, j * 30, -75 if j % 5 == 0 else -91, ice, 2)
         if not j % 5:
-            txt(j * 30, -135, str(j), 22, ice)
-    txt(657, -135, "mL", 23, gray)
+            txt(j * 30, -141, str(j), 35, ice)
+    txt(680, -141, "mL", 34, gray)
     # Integrate the collision clock along the piston trajectory.
-    lo, hi = (0.43, 0.74) if i == 3 else (0.12, 0.31)
     phase = (
         T
         * sum(
@@ -342,9 +343,9 @@ def syringe():
         / 60
     )
     for j in range(22):
-        r = (j * 0.618 + phase * (0.32 + 0.013 * j)) % 2
+        r = (j * 0.618 + 0.27 * sin(8.7 * j) + phase * (0.32 + 0.013 * j)) % 2
         x = 16 + (w - 28) * (1 - abs(1 - r))
-        y = 79 * (1 - 2 * abs((j * 0.233 + T * (0.38 + 0.017 * j)) % 2 - 1))
+        y = 79 * (1 - 2 * abs((j * 0.233 + 0.53 * sin(3.7 * j) + T * (0.38 + 0.017 * j)) % 2 - 1))
         line(x - 17 * (1 if r < 1 else -1), y - 5, x, y, mint, 4, 0.42)
         ball(x, y, 9, mint)
         if w - x < 28:
@@ -353,32 +354,55 @@ def syringe():
     box(w + 32, -21, 377, 42, grad(0, -20, 0, 20, "7497ad", ice, "648498"), 5)
     box(w + 395, -91, 24, 182, ice, 8)
     arr(w + 310, -66, w + 190, -66, gold)
-    txt(320, 176, f"{v:.1f} mL   /   {p:.0f} kPa", 38, gold, b=1)
+    txt(401, 195, f"{v:.1f} mL   /   {p:.0f} kPa", 52, gold, b=1)
     c.restore()
     if i == 3:
         txt(1230, 355, "分子变多了？", 44, ink, b=1)
         txt(1230, 451, "还是撞得更勤了？", 37, mint)
-        badge(1230, 558, "封住出口 · 慢推")
-    elif u < 0.66:
+        txt(1230, 565, "封住出口 · 慢推", 42, gold)
+        txt(800, 712, "同一份气体   ·   等温模型   ·   绝对压强", 41, ice)
+    elif T < playing[7][0]:
         X = 1020
         Y = 612
         arr(X, Y, X, 269, gray)
         arr(X, Y, 1500, Y, gray)
-        txt(1030, 243, "p / kPa", 23)
-        txt(1488, 647, "V / mL", 22)
-        poly([(X + j * 18, Y - 2600 / j) for j in range(8, 26)], mint, 5)
+        txt(1030, 219, "p / kPa", 36)
+        txt(1460, 649, "V / mL", 34)
+        poly([(X + j * 1.8, Y - 26000 / j) for j in range(80, 251)], mint, 5)
+        dot(X + 360, Y - 130, 12, ice, 3)
+        if T >= playing[3][0]:
+            txt(450, 238, "20 → 10 mL    100 → 200 kPa", 41, ice, b=1)
         box(X, Y - p * 1.3, v * 18, p * 1.3, mint, a=0.13)
         dot(X + v * 18, Y - p * 1.3, 10, gold)
         txt(1305, 288, "pV = 2.0 J", 38, gold, b=1)
-        txt(800, 715, "同一份理想气体   ·   温度相同   ·   绝对压强", 28, gray)
+        txt(800, 715, "同一份理想气体   ·   初末同温   ·   绝对压强", 41, ice)
+    elif T < playing[10][0]:
+        # One representative particle with fixed normal speed. Count the hits
+        # on the right wall over the same two round trips of the long path.
+        txt(1240, 231, "同样久，撞几次？", 44, ice, b=1)
+        distance = 4 * clamp((T - playing[7][0]) / 4.9)
+        for j in range(2):
+            width = 302 / (j + 1)
+            y = 350 + 191 * j
+            x = 1044
+            travel = distance * (j + 1)
+            count = int((travel + 1) / 2)
+            box(x, y - 33, width, 66, blue, 3, 4)
+            line(x + width, y - 38, x + width, y + 38, gold, 10)
+            z = x + width * (1 - abs(1 - travel % 2))
+            dot(z, y, 14, mint)
+            txt(1440, y, f"{count} 次", 44, gold, b=1)
+            txt(x, y + 77, ["20 mL", "10 mL"][j], 37, ice, -1)
+        txt(800, 715, "单个分子示意   ·   沿筒方向的速率相同   ·   只数撞活塞", 41, ice)
     else:
         for j, k in enumerate("xyz"):
             xx = 1080 + j * 134
             box(xx, 394, 116, 116, [mint, blue, gold][j], 8, a=0.8)
             txt(xx + 58, 452, k, 52, navy, b=1)
-        txt(1270, 327, "三个方向均分", 31, ice)
+        txt(1270, 248, "单一组分理想气体", 43, ice)
+        txt(1270, 327, "三个方向均分", 40, ice)
         txt(1270, 585, "pV = ⅓ Nm⟨v²⟩", 42, gold)
-        note(800, 719, "N 为分子数   ·   m 为单个分子的质量   ·   各方向运动等价")
+        txt(800, 715, "N 为分子数   ·   m 为单个分子的质量   ·   各方向运动等价", 41, ice)
 
 
 def lab():
@@ -394,7 +418,7 @@ def lab():
             i != 1 or u > 0.32,
             0 if end else 1 - E(0.62, 0.85) if i == 1 else 0,
             1 if i != 1 else E(0.04, 0.75),
-            "Δm = 0" if end else "Δm = ?",
+            "Δm = 0" if (end and T > 0.9) or (i == 2 and T >= 2.1) else "Δm = ?",
             1 if end else 0,
         )
         if i == 1:
@@ -403,15 +427,29 @@ def lab():
             line(900, 526, 1322, 526, mint)
             note(1111, 594, "从日常现象走向定量")
         else:
-            line(662, 455, 960, 455, "80b2bf", 10)
-            gauge(1130, 430, 196, -3.22 if end else 0, "−3.22" if end else "?")
-            txt(
-                1130,
-                690,
-                "初末同温 · 气相体积固定" if end else "冷却以后，指针回到原处吗？",
-                30,
-                gold,
-            )
+            line(662, 455, 662 + 298 * (1 if end else E(0.01, 0.2)), 455, "80b2bf", 10)
+            if end:
+                drop = ease((T - 1.6) / 1.38)
+                gauge(1130, 430, 196, -3.22 * drop, "−3.22" if T > 2.97 else "?")
+                txt(1130, 173, "罩内压差 · 放大示意", 41, ice)
+                if T < playing[1][0]:
+                    txt(1110, 694, "同温 · 定容 · 初末水汽饱和", 41, ice)
+                else:
+                    if T >= playing[2][0]:
+                        c.set_dash([16, 9])
+                        box(209, 161, 528, 483, mint, 46, 4)
+                        c.set_dash([])
+                    question = "系统的边界在哪儿？" if T < playing[3][0] else "气压计测的是什么？"
+                    txt(1105, 683, question, 42, gold, b=1)
+            else:
+                gauge(1130, 430, 182, 0, "?")
+                txt(1110, 688, "冷却后，指针还回零吗？", 42, gold)
+                if T < 3.87:
+                    line(816, 186, 1444, 186, gray, 4, 0.4)
+                    line(816, 186, 816 + 628 * E(0.23, 0.44), 186, mint, 6)
+                else:
+                    box(720, 144, 800, 84, "f4e7cc", 10)
+                    txt(1120, 186, "§0.1  物理化学的建立与发展  ·  第 2–4 页", 39, "17394f", b=1)
         if end and T >= next((a for a, b, txt0 in playing if "下一集" in txt0), 12):
             box(0, 144, 1600, 617, navy, a=1)
             txt(800, 303, "下一集   /   绪论 0.2", 31, mint)
@@ -427,9 +465,10 @@ def lab():
             463,
             0.98,
             closed,
-            1 - f if i == 36 else 1,
-            0.25 + 0.72 * f,
-            "Δm = 0" if closed else "Δm < 0",
+            1 - f if i == 36 else 0 if i == 8 and T >= playing[3][0] else 1,
+            (0.62 if T >= playing[3][0] else 0.26 + 0.6 * E(0.02, 0.48))
+            if i == 8 else 0.25 + 0.72 * f,
+            ("Δm = ?" if i == 7 and T < 3 else "Δm = 0") if closed else "Δm < 0",
             f if i == 36 else 0,
         )
         if i == 36:
@@ -445,10 +484,20 @@ def lab():
                         2,
                         k * 0.6,
                     )
-                if j:
-                    box(x - 99, 577 - 32 * f, 198, 32 * f, blue, 4)
-                txt(x, 635, "298 K", 33, mint)
-            txt(1120, 714, "饱和水汽的量相同", 33, gold)
+                txt(x, 622, "298 K", 39, mint)
+            txt(1120, 192, "等体积 · 饱和水汽等量", 42, gold)
+            txt(1120, 707, "液水另计，忽略所占体积", 41, ice)
+        elif i == 7:
+            f = E(0.033, 0.265)
+            c.set_dash([13, 8])
+            box(304 - 150 * f, 341 - 182 * f, 220 + 300 * f, 265 + 213 * f, mint, 35, 5)
+            c.set_dash([])
+            txt(1114, 219, "密闭 · 没有物质进出", 44, mint, b=1)
+            for j, (name, k) in enumerate([("氧气", 0), ("二氧化碳", 1), ("水", 2)]):
+                y = 347 + j * 139
+                mol(845, y, 26, k, T * 0.52)
+                txt(922, y, name, 42, ice, -1, 1)
+                txt(1450, y, "罩内消耗" if not j else "罩内生成", 43, blue if not j else gold, 1, 1)
         elif i == 5:
             txt(1099, 286, "金属煅烧", 42)
             for j in range(13):
@@ -457,7 +506,11 @@ def lab():
                 mol(983 + j * 47, 364 + 105 * f, 15, 0, j + T)
             txt(1100, 631, "Δm > 0", 52, gold)
         elif i == 8:
-            n = 0.5 + E(0.02, 0.48) - 0.5 * E(0.67, 0.94)
+            snapshot = T >= playing[3][0]
+            n = 1 if snapshot else 0.5 + round(8 * E(0.02, 0.48)) / 8
+            if snapshot:
+                box(734, 145, 763, 78, "f4e7cc", 10)
+                txt(1116, 183, "切回 1 mmol 算例", 45, "17394f", b=1)
             for j, (k, s, q) in enumerate(
                 [
                     ("模型蜡", 0.352, mint),
@@ -466,15 +519,11 @@ def lab():
                 ]
             ):
                 y = 290 + j * 128
-                txt(820, y, k, 29, ink, -1)
-                txt(1425, y, "%.3f g" % (s * n), 32, q, 1, 1)
+                txt(820, y, k, 40, ink, -1)
+                txt(1425, y, "%.3f g" % (s * n), 40, q, 1, 1)
                 box(820, y + 36, s * n * 252, 15, q, 7)
-            txt(1115, 704, f"耗蜡量   {n:.2f} mmol", 33, mint)
+            txt(1115, 694, "气压变化   Δp = ?" if snapshot else f"耗蜡量   {n:.3f} mmol", 42, mint)
         else:
-            if closed:
-                c.set_dash([10, 8])
-                box(137, 151, 554, 595, mint, 58, 3)
-                c.set_dash([])
             for j, (s, k) in enumerate([("氧气", 0), ("二氧化碳", 1), ("水", 2)]):
                 y = 325 + j * 126
                 mol(879, y, 25, k, T * 0.6)
@@ -505,7 +554,7 @@ history = {
         "19 世纪初",
         "电量与析出量",
         "伏打   →   戴维   →   法拉第",
-        "固定电极反应与电流效率",
+        "电量 Q = 电流 × 时间（恒流）",
     ),
     12: (
         "19 世纪",
@@ -533,8 +582,13 @@ def history_art():
     txt(x, 261, d, 42, accent, -1, 1)
     txt(x, 376, h, 50, ink, -1, 1, maxw=600, serif=True)
     line(x, 451, x + 546 * E(0.03, 0.33), 451, accent, 4)
-    txt(x, 521, s, 30, ink, -1, a=E(0.12, 0.26))
-    txt(x, 607, z, 33, accent, -1, 1, E(0.37, 0.56), 580)
+    if i == 15:
+        txt(x, 512, "恒温恒压 · 仅做体积功", 42, ink, -1, 1, ease(T - 4))
+        txt(x, 608, "朝 G 降低的方向变", 41, accent, -1, 1, ease(T - 7))
+        txt(x, 699, "G 最低处达到平衡", 41, ink, -1, 1, ease(T - 10))
+    else:
+        txt(x, 521, s, 30, ink, -1, a=E(0.12, 0.26))
+        txt(x, 607, z, 33, accent, -1, 1, E(0.37, 0.56), 580)
     local(465, 451)
     f = E(0.1, 0.83)
     teal = "147e80"
@@ -584,16 +638,23 @@ def history_art():
         txt(-150, -43, "ΔH₁", 26)
         txt(150, -43, "ΔH₂", 26)
         txt(0, 156, "ΔH", 29, rust)
-        dot(-125 + 250 * f, 113, 9, gold)
+        dot(-125 + 250 * E(0.08, 0.47), 113, 11, gold)
+        if T >= playing[2][0]:
+            pos = ease((T - playing[2][0]) / 3.9)
+            dot(-149 + 298 * pos, 80 - 170 * (1 - abs(1 - 2 * pos)), 12, teal)
     elif i == 11:
         for j in range(10):
             box(-191, 85 - j * 20, 105, 18, teal if j % 2 else rust, 5)
-        poly([(-144, -104), (-144, -155), (39, -155), (39, 33)], ink, 5)
-        poly([(-144, 105), (-144, 160), (151, 160), (151, 124)], ink, 4)
+        poly([(-144, -94), (-144, -155), (39, -155), (39, -58)], ink, 5)
+        poly([(-144, 100), (-144, 151), (221, 151), (221, -126), (151, -126), (151, -66)], ink, 5)
+        txt(6, -100, "+", 36, rust, b=1)
+        txt(118, -98, "−", 36, teal, b=1)
+        txt(0, 201, "电量加倍，析出量加倍", 35, ink, b=1, a=E(0.67, 0.73))
+        txt(747, 245, "同一电极反应 · 电流效率相同", 39, ink, a=E(0.38, 0.55))
         box(-4, -27, 208, 153, "b4dce1", 8)
         for x in [39, 151]:
             box(x - 12, -86, 24, 186, ink, 4)
-        box(124 - 9 * f, 2, 16 + 9 * f, 97, rust)
+        box(139 - 13 * f, 2, 12 + 13 * f, 97, rust)
         for j in range(13):
             dot(63 + 56 * ((j * 0.16 + T * 0.37) % 1), j * 10 - 18, 5, teal)
         poly([(-5, -60), (-5, 127), (205, 127), (205, -60)], ink, 5)
@@ -608,7 +669,7 @@ def history_art():
                 12 + (j % 6) * 2,
                 [mint, gold, red][j % 3],
             )
-        txt(0, 176, "周期性排列示意", 23)
+        txt(0, 190, "周期性排列示意", 34, a=E(0.67, 0.83))
     elif i == 13:
         for j in range(2):
             xx = j * 217 - 109
@@ -637,9 +698,15 @@ def history_art():
 
         for b, q in [(189, rust), (110, teal)] if i == 14 else [(176, teal)]:
             poly([path(j / 100, b) for j in range(101)], q, 5)
-            dot(*path(f if i == 14 else f / 2, b), 10, q)
-        txt(0, 199, "反应进程", 23)
-        txt(28, -208, "催化降低能垒" if i == 14 else "平衡时 G 取极小值", 26)
+            dot(*path(E(0.04, 0.91) if i == 14 else E(0.04, 0.88) / 2, b), 10, q)
+        if i == 14:
+            arr(14, -115, 14, -78, ink, 4)
+            txt(-196, -189, "能量", 30, ink)
+        else:
+            txt(-207, -146, "G", 34, ink)
+            line(14, 98, 14, 150, rust, 4, E(0.74, 0.91))
+        txt(0, 199, "反应坐标" if i == 14 else "反应进度 ξ", 34)
+        txt(15, -208, "催化降低能垒" if i == 14 else "吉布斯自由能", 35)
     elif i == 17:
         for j in [-1, 1]:
             x = j * (137 - 86 * f)
@@ -680,10 +747,8 @@ def crystal(x, y, s, d):
     for j in range(2):
         for k in [0, 1]:
             for h in [0, 1]:
-                a = (1 + d) * 84
-                b = a * 0.49
-                xx = (k - h) * a
-                yy = (k + h - 1) * b + (1 - 2 * j) * a * 0.58
+                xx = (k - h) * 84 * (1 - d) + (k * 2 + h - 1.5) * 216 * d
+                yy = ((k + h - 1) * 41 + (1 - 2 * j) * 48.5) * (1 - d) + (1 - 2 * j) * 126 * d
                 p = (xx, yy)
                 l = (xx - 84, yy - 41)
                 r = (xx + 84, yy - 41)
@@ -769,7 +834,7 @@ def modern():
                 )
         else:
             gauge(1140, 399, 161, 0, "稳态", "")
-            txt(1140, 640, "读数稳定，反应仍在继续", 34, gold)
+            txt(1140, 640, "出口组成稳定，净反应继续", 43, gold)
     elif i in [21, 28]:
         pellet(460, 440, 200)
         for j, d in enumerate(directions):
@@ -782,11 +847,11 @@ def modern():
     elif i in [22, 23, 24]:
         if i == 22:
             gauge(363, 420, 164, 2 * f, str(round(25 + 15 * f)) + " %", "")
-            note(363, 657, "出口组成 · 示意")
+            txt(363, 657, "出口产物占比 · 示意", 41, ice)
             arr(618, 434, 825, 434, gold)
             lattice(1170, 411, 1.1, True)
             for j in range(5):
-                mol(980 + j * 96, 307 + 41 * sin(T + j), 21, j % 2, T + j)
+                mol(980 + j * 96, 286 + 27 * sin(T + j), 21, j % 2, T + j)
         elif i == 23:
             pellet(349, 437, 179)
             arr(589, 440, 781, 440, mint)
@@ -794,30 +859,48 @@ def modern():
             mol(1124, 223 + 210 * f, 19, 0, T)
             txt(1157, 671, "孔道内壁也是表面", 35, gold)
         else:
-            lattice(800, 402, 1.27, True)
-            for j in [-1, 1]:
-                x = 868 + j * (30 + 79 * E(0.33, 0.55))
-                y = 354 - 126 * (1 - E(0.07, 0.31) + E(0.62, 0.88))
-                ball(x, y, 34, red)
-                if u > 0.5:
-                    dot(x, y, 38, gold, 3)
+            # A and B first adsorb on two neighbouring sites, then leave as AB.
+            settle = E(0.29, 0.59)
+            depart = E(0.84, 0.97)
+            bond = E(0.68, 0.78)
+            for j in range(3):
+                for k in range(10):
+                    active = k in (4, 5) and not j
+                    ball(440 + 80 * k, 463 + 67 * j, 39, gold if active else "5eb1bd")
+            y = 287 + 103 * settle - 109 * depart
+            gap = 40 + 127 * (1 - settle)
+            if bond > 0:
+                line(800 - gap, y, 800 + gap, y, gold, 16, bond)
+            for sign, q in [(-1, red), (1, blue)]:
+                x = 800 + sign * gap
+                ball(x, y, 34, q)
+                txt(x, y, "A" if sign == -1 else "B", 33, ice, b=1)
             for j, k in enumerate(["吸附", "反应", "离开"]):
-                txt(
-                    288 + 513 * j, 682, k, 33, gold if j == int(min(2, u * 3)) else gray
-                )
-            note(800, 170, "表面过程示意")
+                step = 0 if u < 0.67 else 1 if u < 0.845 else 2
+                txt(390 + 410 * j, 702, k, 46, gold if j == step else gray, b=1)
+            txt(800, 188, "表面反应示意   ·   A + B → AB", 42, ice)
     elif i == 25:
         arr(212, 635, 212, 237, gray)
         arr(212, 635, 921, 635, gray)
-        txt(214, 194, "转化量 / mol", 26)
-        txt(899, 679, "t / s", 28)
+        txt(214, 194, "转化量 / mol", 37)
+        txt(715, 688, "t / s", 38)
+        f = 0.18 + 0.82 * E(0.04, 0.82)
+        line(834, 626, 834, 646, ice)
+        txt(834, 682, "5", 32, ice)
+        for k, s in enumerate(["0.5", "1.0"], 1):
+            yy = 635 - k * 162
+            txt(158, yy, s, 36, ice)
+            c.set_dash([10, 10])
+            line(212, yy, 834, yy, ice, 2, 0.35)
+            c.set_dash([])
         for j, q in enumerate([blue, gold]):
             x = 622 * f
             y = (162 + 162 * j) * f
             line(212, 635, 212 + x, 635 - y, q, 6)
             dot(212 + x, 635 - y, 10, q)
             txt(1190, 346 + j * 140, ["0.10 mol/s", "0.20 mol/s"][j], 48, q, b=1)
-        note(1190, 633, "同一时间内 · 示例数据")
+        txt(1190, 614, "同样 5 秒，转化量差一倍", 39, ice, a=E(0.7, 0.82))
+        txt(1190, 694, "匀速示例 · 斜率表示速率", 41, ice)
     elif i == 26:
         pellet(340, 435, 154)
         arr(585, 438, 773, 438, gold)
@@ -832,14 +915,19 @@ def modern():
         mol(1145, 199 + 194 * f, 32, 1, T * 0.1)
         txt(1145, 708, "酶与底物", 31)
     elif i in [29, 30]:
-        crystal(
-            449, 442, 1.08, f * 0.49 if i == 29 else 0.49 + 0.10 * sin(2 * pi * u) ** 2
-        )
+        # Unfold the two layers into rows so all eight cubes are visible.
+        phase = E(0.33, 0.72) if i == 29 else 1
+        crystal(474, 448, 1.06 - 0.12 * phase, phase)
         txt(1156, 308, "1   →   8", 69, gold, b=1)
-        txt(1156, 440, "总体积不变" if i == 30 or u > 0.85 else "总体积变了吗？", 38)
+        txt(1156, 440, "总体积不变" if i == 30 else "总体积变了吗？", 45)
+        if i == 30:
+            for k in range(8):
+                x = 474 + (k % 4 - 1.5) * 216 * 0.94
+                y = 448 + (2 * (k // 4) - 1) * 126 * 0.94 - 36
+                txt(x, y, str(k + 1), 31, navy, b=1, a=E(k * 0.06, 0.08 + k * 0.06))
         if i == 30:
             txt(1156, 570, "8 × (½)² = 2", 51, mint, b=1, a=E(0.25, 0.48))
-            txt(1156, 661, "分开后总表面积翻倍", 27, sub, a=E(0.64, 0.77))
+            txt(1156, 661, "分开后总表面积翻倍", 41, ice, a=E(0.64, 0.77))
         else:
             note(1156, 582, "沿三个方向各切一刀")
     elif i == 31:
@@ -855,7 +943,8 @@ def modern():
         dot(x, 484, 11, gold)
         line(x, 387, x, 484, gold)
         txt(x, 328, "%.1f nm" % (1000 ** (1 - f)), 37, gold)
-        txt(800, 687, "纳米尺度通常约为 1–100 nm", 33, mint, a=f)
+        txt(800, 220, "1 μm = 1000 nm", 47, ice, b=1)
+        txt(800, 687, "纳米尺度通常约为 1–100 nm", 42, mint, a=f)
     elif i == 32:
         crystal(292, 445, 0.72, 0)
         pellet(800, 445, 105)
@@ -886,8 +975,7 @@ def modern():
 
 def endcalc():
     if i == 34:
-        for j, s in enumerate(["刚性密闭 · 氧气充足", "298 K", "10.0 L"]):
-            badge(316 + j * 484, 240, s)
+        txt(800, 217, "模型计算   ·   密闭定容   ·   10.0 L   ·   298 K   ·   氧气充足", 43, ice, b=1)
         for j, (x, key, n) in enumerate(
             [
                 (272, "C₂₅H₅₂", "1.00"),
@@ -896,8 +984,8 @@ def endcalc():
                 (1365, "H₂O", "26"),
             ]
         ):
-            fade = [0.43, 0.55, 0.71, 0.80][j]
-            t = E(fade, fade + 0.075)
+            onset = playing[[5, 7, 8, 9][j]][0]
+            t = ease((T - onset + 0.12) / 0.27)
             q = [gold, blue, mint, ice][j]
             if j:
                 txt(x - 181, 498, ["", "+", "→", "+"][j], 49, sub)
@@ -906,9 +994,11 @@ def endcalc():
                     ball(x - 108 + 9 * k, 375 + 8 * (-1) ** k, 9, gold)
             else:
                 mol(x, 370, 32, j - 1, 0.25 * sin(T))
-            txt(x, 494, ("" if not j else n + " ") + key, 48, q, b=1)
-            txt(x, 587, n + " mmol", 31, q, a=t)
-        note(800, 705, "理想化计算   ·   水按冷却后的净生成量计")
+            if j == 0 and T < playing[4][0]:
+                key = "C₂₅…" if T >= playing[3][0] else "模型蜡"
+            txt(x, 494, ("" if not j else "? " if T < onset else n + " ") + key, 48, q, b=1)
+            txt(x, 587, n + " mmol", 41, q, a=t)
+        txt(800, 702, "初末水汽均饱和   ·   净生成的水按冷却后的液态水计", 41, ice)
     if i == 35:
         for j, (x, h, labels, vals) in enumerate(
             [
@@ -942,19 +1032,32 @@ def endcalc():
                     a=0.1
                     + 0.9 * E(0.07 + j * 0.27 + k * 0.006, 0.14 + j * 0.27 + k * 0.006),
                 )
-            txt(1370, y, ["−38", "+25"][j], 39, q, b=1)
+            txt(1350, y, ["−38 mmol", "+25 mmol"][j], 42, q, b=1)
         box(950, 233, 260, 88, gold, 15, 3, E(0.55, 0.67))
         txt(800, 568, "Δn = 25 − 38 = −13 mmol", 53, gold, b=1, a=E(0.47, 0.66))
-        note(800, 685, "气相   ·   忽略 CO₂ 溶解和凝聚相体积变化")
+        txt(800, 185, "气相收支   ·   每点代表 1 mmol", 41, ice)
+        txt(800, 685, "忽略 CO₂ 溶解和凝聚相体积变化", 42, ice)
     if i == 38:
-        f = E(0.64, 0.856)
-        gauge(430, 438, 222, -3.22 * f, "%.2f" % (-3.22 * f))
+        if T < playing[2][0]:
+            for j, (kind, constant, changed) in enumerate(
+                [("针筒", "气体的量不变", "体积减半"), ("钟罩", "气相体积不变", "气体少 13 mmol")]
+            ):
+                x = 460 + 680 * j
+                active = int(T >= playing[1][0]) == j
+                box(x - 296, 220, 592, 405, mint if active else blue, 25, 5)
+                txt(x, 302, kind, 54, ice, b=1)
+                txt(x, 421, constant, 44, mint)
+                txt(x, 537, changed, 54, gold, b=1)
+            txt(800, 703, "理想气体近似   ·   初末同温", 42, ice)
+            return
+        f = E(0.62, 0.80)
+        gauge(430, 438, 222, -3.22 * f, f"{-3.22 * f:.2f}" if f else "0.00")
         txt(1115, 273, "Δp = Δn RT / V", 54, ice, b=1)
         txt(1115, 403, "−0.0130 × 8.314 × 298", 40, mint, a=E(0.25, 0.46))
         line(842, 444, 1388, 444, mint, 3, E(0.25, 0.46))
         txt(1115, 489, "10.0", 38, mint, a=E(0.25, 0.46))
-        txt(1115, 621, "≈ −3.22 kPa", 60, gold, b=1, a=f)
-        note(800, 729, "理想气体近似   ·   R = 8.314 kPa·L/(mol·K)")
+        txt(1115, 621, "≈ −3.22 kPa", 60, gold, b=1, a=E(0.80, 0.817))
+        txt(800, 703, "理想气体近似   ·   R = 8.314 kPa·L/(mol·K)", 41, ice)
 
 
 titles = [

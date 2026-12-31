@@ -90,3 +90,18 @@ python3 -B episodes/ep001-fx6-s0.1/studio/test_studio.py
 4. 先在项目附件夹以新版本归档，回读文件大小和 SHA-256，在空目录验证可恢复。经授权公开后，同一版文章和视频一起上线。给网站播放的文件仅含成片、封面和两种字幕。保留旧版以便复核。
 
 安装 NumPy 与 pypinyin 后，执行 `python3 -B tools/test_gas_audio.py` 和 `python3 -B tools/test_gas_listen.py` 可用合成数据测试补录与逐句检查。实际录音需要 google-genai，本地识别另需 sherpa-onnx 和相应模型。视频制作环境见第一集制作说明。
+
+## 无声校读也能单改一镜
+
+首轮用 `--new --silent`。独立复看后，用 `--accept` 接收已检查的稿件与 `timeline/*-silent.json`。每镜单独记录画面、说词、时间、字幕和原片段的 SHA-256。校读片没有录音或混音，不能用来替换已有配音版。使用 Python 3.12 或 3.13，画面渲染器可另选。
+
+```bash
+# 在最新校读稿上预览第 4 镜的画面改动
+python3 -B tools/revise.py 17 --silent --shot 4 --picture --plan
+# 原版目录含 master/timeline.json 和不可改写的逐镜 MP4
+python3 -B tools/revise.py 17 --silent --base 原版目录 --shot 4 --picture
+```
+
+版本号的 rc 序号自动加一。更改说词时，在 `--silent` 下加 `--voice-ids 镜号` 只重排点名镜的字幕和时长，不录音。未点名片段必须与旧版逐字节相同。用对照页确认修改，再接收新版。旧校读版可从对应提交和私有原件恢复。
+
+配音服务限流或授权异常时保留已录原件并暂停配音，先继续后续校读。配音恢复后先核对原件与现稿，再用 `--new` 建立首个有声版。使用 `--take` 逐镜导入已有录音，其余按本人授权范围补录。接收有声版时保留校读版的历史时间线，后续以配音版为基线。

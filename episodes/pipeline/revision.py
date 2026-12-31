@@ -26,6 +26,15 @@ def version(s):
     return tuple(map(int, m.groups()))
 
 
+def cut_order(tag):
+    """Sort numbered silent cuts before the voiced release with the same base."""
+    core = version(tag)
+    suffix = tag.partition("-")[2]
+    if suffix and not re.fullmatch(r"rc\.[1-9]\d*", suffix):
+        raise ValueError("校读版须形如 v1.0.0-rc.1")
+    return (*core, int(suffix[3:]) if suffix else float("inf"))
+
+
 def uid(s):
     s = str(s)
     if not re.fullmatch(r"[1-9][0-9]{0,3}[a-z]{0,3}", s):
@@ -83,6 +92,12 @@ def chapters(plan, script, rows, ep):
     return chapter_map(plan, headings or [c[1] for c in plan["chapters"]], rows, script, FPS)
 
 
+def source_tree(node):
+    # Python 3.13 omits empty lists by default, which would invalidate older cuts.
+    import sys
+    return ast.dump(node, show_empty=True) if sys.version_info >= (3, 13) else ast.dump(node)
+
+
 class DrawSources:
     """For a legacy monolith, lock each function in its dispatch table.
 
@@ -96,11 +111,14 @@ class DrawSources:
         self.names = {}
         self.model = maybe(self.studio / "model.py")
         shared = {}
+        instruments = []
         main = "cut.py" if ep.name.startswith("ep013-") else "art.py"
         path = self.studio / main
         if path.is_file():
             tree = ast.parse(path.read_text(encoding="utf8"))
             for node in tree.body:
+                if isinstance(node, ast.ImportFrom) and node.module == "thermal":
+                    instruments.append(maybe(ep.parent / "pipeline/thermal.py"))
                 if isinstance(node, ast.Assign) and isinstance(node.value, (ast.List, ast.Tuple)):
                     if getattr(node.targets[0], "id", None) in ("FN", "SHOTS"):
                         self.names.update(
@@ -113,15 +131,15 @@ class DrawSources:
             for node in tree.body:
                 key = getattr(node, "name", None)
                 if key in self.names.values():
-                    self.bodies[key] = fp(ast.dump(node))
+                    self.bodies[key] = fp(source_tree(node))
             shared[main] = fp(
-                [ast.dump(n) for n in tree.body if getattr(n, "name", None) not in self.bodies]
+                [source_tree(n) for n in tree.body if getattr(n, "name", None) not in self.bodies]
             )
         if main != "art.py":
             shared["art.py"] = maybe(self.studio / "art.py")
         common = ep.parent / "pipeline"
         self.shared = fp(
-            [shared, maybe(ep.parent / "style.json")]
+            [shared, maybe(ep.parent / "style.json")] + instruments
             + [
                 maybe(common / x)
                 for x in ("gasboard.py", "graphics.py", "settings.py", "shotrender.py", "lesson.py")
@@ -168,6 +186,10 @@ def pcm_blocks(renders, order, rows):
 
 
 def media_hash(renders, order, rows, gains):
+    if gains is None:
+        for i in order:
+            yield i, dict(segment=digest(renders / "master" / (stem(i) + ".mp4")))
+        return
     for i, pcm in pcm_blocks(renders, order, rows):
         yield (
             i,
@@ -199,6 +221,7 @@ def seal(ep, plan, script, rows, renders, gains, old=None, redrawn=(), removed=(
         result[i] = now
     return dict(
         schema=1,
+        **({"silent": True} if gains is None else {}),
         episode=plan["episode"],
         version=v,
         order=list(data),
@@ -208,7 +231,7 @@ def seal(ep, plan, script, rows, renders, gains, old=None, redrawn=(), removed=(
 
 
 def verify_media(renders, lock, rows):
-    gains = {i: r["gain"] for i, r in lock["shots"].items()}
+    gains = None if lock.get("silent") else {i: r["gain"] for i, r in lock["shots"].items()}
     for i, m in media_hash(renders, lock["order"], rows, gains):
         for key, val in m.items():
             if lock["shots"][i][key] != val:

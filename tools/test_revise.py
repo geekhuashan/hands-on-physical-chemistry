@@ -58,6 +58,30 @@ class Fixture(unittest.TestCase):
     def validate(self, actions):
         return check_sources(self.ep, self.lock, self.plan, self.script, self.rows, actions)
 
+    def test_silent_cut_has_no_fictitious_voice_and_detects_changed_segments(self):
+        plan = dict(self.plan, version="v2.0.0-rc.9")
+        lock = seal(self.ep, plan, self.script, self.rows, self.base, None)
+        self.assertTrue(lock["silent"])
+        self.assertFalse({"recording", "pcm", "gain"} & lock["shots"]["1"].keys())
+        verify_media(self.base, lock, self.rows)
+        verify = self.base / "master/02.mp4"
+        verify.write_bytes(b"other")
+        with self.assertRaisesRegex(ValueError, "镜 2"):
+            verify_media(self.base, lock, self.rows)
+        updated = seal(self.ep, dict(plan, version="v2.0.0-rc.10"), self.script, self.rows,
+                       self.base, None, lock, ("2",))
+        same = revise.compare(lock, updated, self.rows, self.rows, {"2": {"picture"}})["identical"]
+        self.assertEqual(same, dict(segment=["1", "3"], timing=["1", "2", "3"]))
+        with self.assertRaises(ValueError):
+            revise.compare(lock, updated, self.rows, self.rows, {})
+
+    def test_cut_order(self):
+        order = ["v1.0.0-rc.2", "v1.0.0-rc.10", "v1.0.0", "v1.0.1-rc.1"]
+        self.assertEqual(sorted(reversed(order), key=revise.cut_order), order)
+        for invalid in ("v1.0.0-rc.0", "v1.0.0-rc.01", "v1.0.0-rc."):
+            with self.assertRaises(ValueError):
+                revise.cut_order(invalid)
+
     def test_repair_only_two_short_pauses(self):
         pcm = b"\x10\x27" * 48000
         out = quiet_gaps(pcm, [[0.2, 0.4], [0.8, 0.97]])
@@ -149,12 +173,12 @@ class Fixture(unittest.TestCase):
 class Ledger(unittest.TestCase):
     def test_all_committed_shot_locks_match(self):
         for ep in sorted((revise.ROOT / "episodes").glob("ep[0-9][0-9][0-9]-*")):
-            if not (ep / "timeline/beats.json").is_file():
-                continue
+            suffix = "" if (ep / "timeline/beats.json").is_file() else "-silent"
             with self.subTest(ep=ep.name):
                 plan, script, order = load_sources(ep)
-                rows = load(ep / "timeline/beats.json")
-                lock = load(ep / "timeline/revisions.json")
+                rows = load(ep / f"timeline/beats{suffix}.json")
+                lock = load(ep / f"timeline/revisions{suffix}.json")
+                self.assertEqual(lock.get("silent", False), bool(suffix))
                 self.assertEqual(check_sources(ep, lock, plan, script, rows, {})[0], {})
                 self.assertEqual(list(lock["shots"]), order)
                 self.assertTrue(set(order).isdisjoint(lock["retired"]))

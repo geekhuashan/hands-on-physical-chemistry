@@ -23,6 +23,7 @@ from revision import (
     chapters,
     seal,
     version,
+    cut_order,
     verify_media,
     baseline,
     restructure,
@@ -119,7 +120,14 @@ def selection(args, lock):
 def approve(ep, out):
     """Only metadata is adopted; starting a new render can never overwrite a previous one."""
     lock = load(out / "timeline/revisions.json")
-    prev = ep / "timeline/revisions.json"
+    silent = lock.get("silent", False)
+    suffix = "-silent" if silent else ""
+    prev = ep / f"timeline/revisions{suffix}.json"
+    if silent and (ep / "timeline/revisions.json").exists():
+        raise ValueError("已有配音版，无声预览不能替换它")
+    if silent and "-rc." not in lock["version"]:
+        raise ValueError("无声校读版请指定 -rc. 序号")
+    cut_order(lock["version"])
     meta = load(out / "source.json")
     plan, script, _ = load_sources(ep)
     if meta["source"] != fp([plan, script]):
@@ -131,12 +139,14 @@ def approve(ep, out):
     written = (out / "studio/script.tsv").read_text(encoding="utf8")
     script = [s.split("\t") for s in written.splitlines()]
     if lock["episode"] != ep.name or (
-        prev.exists() and version(lock["version"]) <= version(load(prev)["version"])
+        prev.exists() and cut_order(lock["version"]) <= cut_order(load(prev)["version"])
     ):
         raise ValueError("请核对集号和版号")
     if chapters(plan, script, rows, ep) != load(out / "timeline/chapters.json"):
         raise ValueError("章节不符")
-    check_sources(ep, lock, plan, script, rows, {})
+    _, drift = check_sources(ep, lock, plan, script, rows, {})
+    if len(drift) == len(rows):
+        raise ValueError("共享画法与本次渲染不符")
     verify_media(out, lock, rows)
     for name in (
         "studio/production.json",
@@ -145,7 +155,7 @@ def approve(ep, out):
         "timeline/chapters.json",
         "timeline/revisions.json",
     ):
-        target = ep / name
+        target = ep / (name.replace(".json", suffix + ".json") if name.startswith("timeline/") else name)
         target.parent.mkdir(exist_ok=True)
         tmp = target.with_suffix(".accept")
         copyfile(out / name, tmp)
@@ -160,9 +170,12 @@ def run(args):
     if args.accept:
         approve(ep, args.accept.resolve())
         return
+    silent_base = args.silent and not lockpath.exists()
+    if silent_base:
+        lockpath = ep / "timeline/revisions-silent.json"
     v = plan.get("version", "v1.0.0")
     root = ep / "renders"
-    default = root / "versions" / v
+    default = root / "versions" / (v + ("-silent" if silent_base else ""))
     base = (args.base or (default if default.is_dir() else root)).resolve()
     if args.baseline:
         if args.plan:
@@ -178,20 +191,28 @@ def run(args):
         todo = {i: {"insert", "voice", "picture"} for i in order}
         drift = []
         rows = [{} for _ in order]
-        next_v = args.version or v
-        version(next_v)
+        release = v.partition("-")[0]
+        next_v = args.version or (release + "-rc.1" if args.silent else release)
+        cut_order(next_v)
     else:
         lock = load(lockpath)
-        oldrows = load(ep / "timeline/beats.json")
+        oldrows = load(ep / ("timeline/beats-silent.json" if silent_base else "timeline/beats.json"))
         todo = selection(args, lock)
         rows = deepcopy(oldrows)
         changes, drift = check_sources(ep, lock, plan, script, rows, todo)
         if changes:
             print("源文件变化", changes)
         a, b, c = version(v)
-        next_v = args.version or f"v{a}.{b}.{c + 1}"
-        if version(next_v) <= version(v):
+        default_v = f"v{a}.{b}.{c + 1}"
+        if silent_base:
+            default_v = f"v{a}.{b}.{c}-rc.{cut_order(v)[-1] + 1}"
+        next_v = args.version or default_v
+        if cut_order(next_v) <= cut_order(v):
             raise ValueError("新版本号必须递增")
+    if silent_base and "-rc." not in next_v:
+        raise ValueError("无声校读请使用 -rc. 序号")
+    if args.silent and (args.master_gain is not None or args.takes):
+        raise ValueError("无声校读不接收录音或增益")
     if any("voice" not in todo.get(i, set()) for i in args.takes):
         raise ValueError("未点名的录音")
     if args.master_gain is not None and any(s["gain"] is not None for s in lock["shots"].values()):
@@ -270,6 +291,7 @@ def run(args):
             else:
                 copyfile(base / "master" / name, path)
         command = dict(ep=str(ep), plan=plan, order=order, rows=rows, targets=targets, jobs=args.jobs)
+        command["plan"] = dict(plan, _silent=args.silent)
         env = dict(os.environ)
         if args.draw_python != sys.executable:
             env.pop("PYTHONPATH", None)
@@ -280,21 +302,17 @@ def run(args):
             env=env,
             check=True,
         )
-        if args.silent:
-            new = dict(
-                order=order,
-                shots={
-                    i: (dict(display=[k, len(order)]) if i in todo else lock["shots"][i])
-                    for k, i in enumerate(order, 1)
-                },
-            )
-        else:
-            new = seal(ep, plan, script, rows, out, gains, lock, targets, [args.delete] if args.delete else [])
-            stats = compare(lock, new, oldrows, rows, todo, args.master_gain is not None)
-            write(out / "timeline/revisions.json", new)
-            write(out / "changes.json", stats)
-            report(out, base, lock, new, oldrows, rows, todo, stats, args.points)
-            print("与旧版相同", {k: len(v) for k, v in stats["identical"].items()}, flush=True)
+        new = seal(
+            ep, plan, script, rows, out, None if args.silent else gains,
+            lock, targets, [args.delete] if args.delete else [],
+        )
+        stats = compare(lock, new, oldrows, rows, todo, args.master_gain is not None)
+        write(out / "timeline/revisions.json", new)
+        write(out / "changes.json", stats)
+        report(out, base, lock, new, oldrows, rows, todo, stats, args.points)
+        print("与旧版相同", {k: len(v) for k, v in stats["identical"].items()}, flush=True)
+
+
         film = finish(out, plan, new, rows, args.jobs, args.silent)
         print(output.name, film.name, mapping["durationMs"], "ms")
         out.rename(output)

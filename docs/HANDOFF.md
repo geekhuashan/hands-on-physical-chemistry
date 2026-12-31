@@ -6,6 +6,14 @@
 
 **只倒排制作顺序，观众仍按教材正序看。** §14.12 的结尾要接 §14.13 的开场。§14.13 是全书收尾，回到开头回答问题，不预告 §14.12。Codex 从前往后做。下方「总顺序」和 EP033 的阶段目标属于 Codex，Antigravity 不接手正序队列，也不改它的进度。
 
+### 全书共用编号（2026-12-31）
+
+[第六版主线表](../episodes/STATUS.md)已登记 149 集，覆盖绪论与两册正文 14 章。用 `python3 -B tools/series_status.py §14.13` 查看节号、集号、候选主稿和制作状态。第六版先化学平衡（第五章），后相平衡（第六章），不要按旧稿次序换号。
+
+- 正序 EP034–089 对应 §3.1–§7.8，接在 EP033 之后。开拍前逐节核对第六版，旧稿标题可改，文章号保留。
+- 倒序 EP149–090 对应 §14.13–§8.1。首集沿用 [#42](https://github.com/geekhuashan/hands-on-physical-chemistry/pull/42) 的认领与主稿 pcx-787，正式目录 `episodes/ep149-fx6-s14.13/`。§14.12 是 EP148、pcx-777，§14.11 是 EP147、pcx-775。
+- “已登记”只确定位置，不表示已经制作，也不占用他人的分支。提交每集时更新 `episodes/series.json` 中本集一行，运行 `python3 -B tools/series_status.py --write`，并发修改只合并各自的行后重新生成。若同节另有更合适的主稿，先核对映射和旧网址。
+
 ### 第一次开工与断点续做
 
 1. 拉取最新 `main`，读[协作规则](../AGENTS.md)、[运行说明](../README.md)和[单集制作技能](../.agents/skills/physical-chemistry-dual-space-video/SKILL.md)。按[课程目录](../COURSE_OUTLINE.md)、[主线表](../episodes/STATUS.md)、已有分支和打开的 PR 查重。续做时先查本节末尾的倒序进度和单集说明，接上未完工作。两边遇到同一节，保留已有认领，跳过重复工作。

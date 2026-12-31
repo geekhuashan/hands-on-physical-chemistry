@@ -14,7 +14,9 @@ from pipeline.contract import chapter_map
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "episodes/series.json"
 TABLE = DATA.with_name("STATUS.md")
-STAGES = {"released": "已公开", "review": "私有审读", "silent": "无声校读", "production": "制作中"}
+STAGES = {"released": "已公开", "review": "私有审读", "silent": "无声校读", "production": "制作中",
+          "planned": "已登记"}
+UNCUT = {"production", "planned"}
 INTRO = ("pcx-001", "pcx-003", "pcx-004", "pcx-005")
 BASE = {"episode", "section", "article", "title", "stage"}
 COUNTS = {"frames", "shots", "captions", "chapters"}
@@ -40,7 +42,7 @@ def validate(data):
         if row["stage"] not in STAGES or not row["title"].strip() or re.search(r"[\n\r|\[\]<>]|://", row["title"]):
             raise ValueError(f"{code} 状态或标题有误")
         expected = BASE
-        if row["stage"] != "production":
+        if row["stage"] not in UNCUT:
             expected = BASE | COUNTS
             if any(type(row[k]) is not int or row[k] < 1 for k in COUNTS):
                 raise ValueError(f"{code} 缺成片数据")
@@ -90,7 +92,9 @@ def markdown(data):
            "- **已公开**　可点文章号和播放版。已有播放版又有私有修订的集数，两栏各计一次。表中成片数据属于私有修订。",
            "- **私有审读**　同步正文、成片、封面和字幕已归档。原件按集号保存在项目附件夹，公开文章可能仍是旧稿。",
            "- **无声校读**　有字幕和章节的无声片，制作方自查通过后才配音。表中时长为校读片时长。",
-           "- **制作中**　已有选题与制作材料，尚未完成配音成片验收。", "",
+           "- **制作中**　已有选题与制作材料，尚未完成配音成片验收。",
+           "- **已登记**　只确认教材节号、集号和候选主稿，标题暂用选题。制作前查重，旧稿未经本集复核。", "",
+           "第六版第五章为化学平衡，第六章为相平衡。文章沿用原网址，不能从文章号推算节号。", "",
            "成片数据依次列出分秒、镜头数和字幕条数。时长按实际帧数换算，精确到 0.1 秒。", ""]
     for unit, name in [(0, "绪论")] + [(u.number, u.heading) for u in UNITS.values()]:
         out += ["## " + name, "", "| 集号 | 小节 | 文章号 | 本集问题 | 状态 | 成片数据 |",
@@ -114,7 +118,7 @@ def markdown(data):
             if any(r["episode"] == code and r["section"].startswith(f"{unit}.") for r in rows):
                 out += [f"补充阅读　[{slug}](../editorial/physical-chemistry/articles/{slug}.mdx) 属于 {code}，保留原网址，不另占主线集号。", ""]
     out += ["## 查找和更新", "",
-            "运行 `python3 -B tools/series_status.py EP002` 或 `python3 -B tools/series_status.py pcx-002` 双向查询。"
+            "运行 `python3 -B tools/series_status.py EP002` 、`python3 -B tools/series_status.py pcx-002` 或 `python3 -B tools/series_status.py §14.13` 查询。"
             "更新[数据](series.json)后运行 `python3 -B tools/series_status.py --write` 重建本页。"
             "改一处画面、台词或公式时，参看[制作与修订](PRODUCTION.md)。", ""]
     return "\n".join(out)
@@ -126,8 +130,9 @@ def query(data, q):
     code = data["supplements"].get(slug) or q.upper()
     if re.fullmatch(r"(ep)?[0-9]{1,3}", q):
         code = f"EP{int(q.removeprefix('ep')):03}"
+    section = q.removeprefix("§")
     for row in data["episodes"]:
-        if row["episode"] == code or row["article"] == slug:
+        if row["episode"] == code or row["article"] == slug or row["section"] == section:
             prefix = f"{slug} 是 {code} 的补充稿。主线为 " if slug in data["supplements"] else ""
             if "releasedVersion" in row:
                 prefix += f"已公开 {row['releasedVersion']}，私有审读 {row['version']}。"
@@ -184,7 +189,7 @@ def check():
             return ["主线表与数据不符，请运行 python3 -B tools/series_status.py --write"]
         problems = []
         for row in data["episodes"]:
-            if row["stage"] == "production":
+            if row["stage"] in UNCUT:
                 continue
             try:
                 check_studio(row, data["fps"])
@@ -200,7 +205,7 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--check", action="store_true")
     group.add_argument("--write", action="store_true")
-    group.add_argument("key", nargs="?", help="例如 EP002、2 或 pcx-003")
+    group.add_argument("key", nargs="?", help="例如 EP002、2、pcx-003 或 §14.13")
     args = parser.parse_args()
     if args.check:
         errors = check()

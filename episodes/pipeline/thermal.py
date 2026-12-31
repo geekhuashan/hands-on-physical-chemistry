@@ -1,4 +1,4 @@
-"""Reusable, cue-driven instruments and plots for the first-law studios.
+"""Reusable, cue-driven instruments and plots for the thermodynamics studios.
 
 Coordinates are in a 1600 × 900 design grid. Input values come from the
 episode model. A moving marker on a qualitative diagram is not a time axis.
@@ -254,7 +254,7 @@ def cover(illustrate):
     glow(1170,492,615,'187086',.54)
     txt(98,109,STYLE['series'],42,mint,-1,1)
     line(481,88,481,130,gray,2)
-    txt(526,110,'热力学第一定律　'+PLAN['section'],36,ice,-1)
+    txt(526,110,PLAN.get('unitTitle','热力学第一定律')+'　'+PLAN['section'],36,ice,-1)
     txt(1502,109,f'EP. {NUMBER:03}',35,gray,1,1)
     line(98,178,1500,178,gray,2,.46)
     one,two,question=PLAN['cover']

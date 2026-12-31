@@ -1,381 +1,706 @@
 {
+  "schema": 1,
   "episode": "ep007-fx6-s1.3",
   "version": "v1.0.0",
-  "article": "pcx-014",
-  "sections": [
-    {
-      "heading": "两支针筒都停在十毫升，哪儿不一样？",
-      "sha256": "052bca32a11a09e9aa9432917fadabea791635b081ceb2158425dd0f3da6b4f8"
-    },
-    {
-      "heading": "晚封口五毫升，究竟放走了什么？",
-      "sha256": "ab1e25e3a5fa4f80a9eb4adc04ca11c12281a017174f755ec6bd467aaf876092"
-    },
-    {
-      "heading": "状态图上，什么量被固定住了？",
-      "sha256": "da054cefd7303f66e3cac2bf27c136af08606425e2fdb5ef61d517547fc1d959"
-    },
-    {
-      "heading": "两段各推五毫升，压强各涨多少？",
-      "sha256": "0865a98b911837caff488bb66bfcea31283754220cbe9979327401b192d84633"
-    },
-    {
-      "heading": "为什么两百千帕只换来二十牛？",
-      "sha256": "a6423a610bdc3df482bb7d37d42faa4e3ad45cd56fcdc539a773b62536f2235a"
-    },
-    {
-      "heading": "说曲线陡了四倍，和刚才矛盾吗？",
-      "sha256": "f8440b08578f1ab3eea944b51c571bac50c1fee7d47a4f10db49dd449bfe27c5"
-    },
-    {
-      "heading": "都从十毫升推到九毫升，谁涨得更多？",
-      "sha256": "2ac4f8c1ffdd79e661bf3e651fc98ca1b0e31df2e7b3ad1db620df97c2c88d31"
-    }
+  "order": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24"
   ],
-  "shots": [
-    {
-      "shot": 1,
-      "title": "先盖住封口的时刻",
-      "firstCaption": 1,
-      "lastCaption": 5,
-      "start": "00:00.000",
-      "frames": 366,
-      "heading": "两支针筒都停在十毫升，哪儿不一样？",
+  "retired": [],
+  "shots": {
+    "1": {
       "spoken": "f49c06b68ae80346faf5fb2972fe61f6397e981f6e898c6374462eb4242e19f1",
-      "take": "9430331218bb238cddde2f712f4764c79ad84d21b155b4554f66e99ff8419c62",
-      "captions": "72e1db0ebec542416f46e01e30cfb17baa64786f495cfece72a1df9209fd3d24",
-      "screen": "3b715d4db87162df7d50b119bfdaec17c3bd024cf203d177e9c37fe284cad30d",
-      "cut": "b45de9e9bc54afe48258e76a4e76ace17bf818bc007c166f0d2cf661b7821a55"
+      "picture": "80d4d5198407277337c412fe6fb56bd399a1ddc4c69f114d9eea9160ab694f71",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "d63a95fc88e0f2cc8ebda2c5b7c3ef2f0d71c4d409caac8cc187e6ec927c0fda",
+      "timing": "4fa27cb5cf58725d504afec87d8cf31a3e03d6eafb51a04937cf687635086bb3",
+      "recording": "f648d7241eabfda2735f9454ede9d982fd056bf40ac8632964b609fd7bf68d27",
+      "pcm": "78588685f7a94d5b52a9b4f8ccadc02adbadd758d050f0b1525484f12c623be0",
+      "segment": "681ea2ee288dd3c87228ed71169a04a82a08d60863ccd836ee315c891e0fe782",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        1,
+        24
+      ]
     },
-    {
-      "shot": 2,
-      "title": "让测力计说话",
-      "firstCaption": 6,
-      "lastCaption": 10,
-      "start": "00:12.200",
-      "frames": 382,
-      "heading": "两支针筒都停在十毫升，哪儿不一样？",
+    "2": {
       "spoken": "df0064527f25a512d400673749c965a0798fbd505d850a6421ee411b67a19ad9",
-      "take": "08f01062b3fd6d326d084cb4251a36518a18dbd0af6c2e43b0090f3353bab161",
-      "captions": "8c89f8253c1523acf57e02a71b6cc93ee8bc343924d52e1e36e8b74f6b008118",
-      "screen": "0bfd44f09f4b7962515aa3dd4ed56153ff79cd33e120558f9cb76af45fafb5a0",
-      "cut": "df8130e5952323de7e40bcbbdd574245f2fa3ea1322f4071a252829f3fc04a8d"
+      "picture": "353a569fb3787af373931692bda6351085c2ca5d48d0f951841ffbd35b65b44b",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "fcf482f26548939f4d93e929192dcc4ea716c8e1ae8c1ae1e7f61fbc8847d16b",
+      "timing": "fd527173837877e617b813f2bc585e7cef173d5001e4390ffa90617764c1daae",
+      "recording": "de414b52f9f9675560914cda61371857b171a56bd16c3a68049fc5c7e933f667",
+      "pcm": "bb3efc7e0632825fdc3c10ef51a6f71d6b162d2e6902e72364a55e443dfe573c",
+      "segment": "ea5ad1ac1645e5b77116bc4a1f0b358f42d87bda28a2190f716c5aba1ea6ce37",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        2,
+        24
+      ]
     },
-    {
-      "shot": 3,
-      "title": "倒回去看一眼",
-      "firstCaption": 11,
-      "lastCaption": 14,
-      "start": "00:24.933",
-      "frames": 324,
-      "heading": "两支针筒都停在十毫升，哪儿不一样？",
+    "3": {
       "spoken": "d13979cb8363224e31c3f28bf88d05b2144da62ba2284b678820d1cfe0c377a5",
-      "take": "d0da9268cbb0a8e5a04417de614c8af42ff4aa6596d3a4673442464431e1345b",
-      "captions": "21039324b32435a0c019b087e130ade6264d69541f9fe922f7a20354619e055f",
-      "screen": "3e275f977354d32d2b5853a16e06aed3a7bfbec229c0025875e35d180d4bc868",
-      "cut": "a658e6bdd32d476bf0d91ee73b10742d172dab130a676273c0426a4012befa1a"
+      "picture": "32939ab364942c739779ee3e8b7693b47c96f66f9933c2fa88d242ea7b119a41",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "bcd0498c6d11578dbca3c4c70dcd7ce37ad31249118398910716401fcd89376b",
+      "timing": "fc45817afc3b064354448a81eb2f6ea97702aae3fc6ce1bd9e47185b7dcc547a",
+      "recording": "a22e1054e9b6f3b376640eea4ce7ab7cc89d849b5d263bf3d86263455c6e5a95",
+      "pcm": "070dece6f40083efa9146544fdf4bcffb795123b57b6db6237b9ef96ab20993e",
+      "segment": "8ac72b99f73733138e622bb2a3d09f7f97ac8298d7fe487ac58e9859d14774d6",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        3,
+        24
+      ]
     },
-    {
-      "shot": 4,
-      "title": "开着口，空气能出去",
-      "firstCaption": 15,
-      "lastCaption": 18,
-      "start": "00:35.733",
-      "frames": 351,
-      "heading": "晚封口五毫升，究竟放走了什么？",
+    "4": {
       "spoken": "09513cef8d9c663c24ca4817e416726a7725e656b0e527f6854fcbd3fc1af536",
-      "take": "acec67942bd3690014544ce6d446bd2f65e08095ebd9f718a544c3335166421a",
-      "captions": "685f94d7e39882494b85a8e5883dab93f9cd20c3d88eb2fa7fbdae3939b28083",
-      "screen": "2962d773767081e8e5bbb2d559e92e32e3313fcc0bd768d4927b40b6573d79b6",
-      "cut": "3e487b0557516bc1fc90401ac825a92f8d2107afa18a9dfb04ea196e21377f11"
+      "picture": "f24beb4d10a8dd7d0a7a349963ec3dfda97af5978918b728501df8d814ddbbf0",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "a9a4af89d3bed9f986285e3da362c068fa07b35f05f66ce2c49fa1377cecc34c",
+      "timing": "b186e7d98cd84755c2ac53d7d5a58ce6b12f89002b7fe7fd958ed541147e76a4",
+      "recording": "bc891ed1f001460d12976cc5c2444ac68fb5c6f1dd939154bbca40939635b752",
+      "pcm": "1d1669468912d9f117218ef8cf85f79560f042bbc089c906234e15c675f11e02",
+      "segment": "9aa0d9437d0a3ae04f242e7e3077c5ef847cd060e11e8efe41cf21784d8bd810",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        4,
+        24
+      ]
     },
-    {
-      "shot": 5,
-      "title": "同温比较，先数份数",
-      "firstCaption": 19,
-      "lastCaption": 22,
-      "start": "00:47.433",
-      "frames": 334,
-      "heading": "晚封口五毫升，究竟放走了什么？",
+    "5": {
       "spoken": "39297db253e7ce16ca1b09f80342bc73c9bfe39c90ee067b6b112607e38c4e6d",
-      "take": "e1f1867144a6a48cb575882f676df0e2c7d12b27f39c3dddb498f8e3063c4941",
-      "captions": "dee5e59611c20cf21e32e81db664d000f35fdef9e935a247ef6f893eae5a05f3",
-      "screen": "1b0a359670b98e126fec2ab0b75659cbd9dc0909758597d6c1a7fb8c823033e1",
-      "cut": "c2196428ccd70785c180d0efdfb29d6bfc00f97e8ae9931768245e2d691ae67d"
+      "picture": "a76250c50ac112e809680f48eca291bce6bb990b6f4d104b47bd181d53dd4526",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "25b6a2afb71ec9e1461763df0682c9d3c076381eaf114a14e45b4697a65b1699",
+      "timing": "2b02b7272338d7c143cb88efe6a21b76c0148ddcf5c7757d50afd20679046779",
+      "recording": "0993942239f3474973350333aea21ab154bb95788a180297f6827bb58ae9d3db",
+      "pcm": "3200bba2fcf7e0f7a1f5018ac0f60e48d24005a1e7a4998d20a1cb4c24147009",
+      "segment": "64fb21f289dc62c3278f8fb72bdbd00361f4abfc29fde29311b32e0191b197b0",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        5,
+        24
+      ]
     },
-    {
-      "shot": 6,
-      "title": "先让它凉一凉",
-      "firstCaption": 23,
-      "lastCaption": 26,
-      "start": "00:58.567",
-      "frames": 355,
-      "heading": "晚封口五毫升，究竟放走了什么？",
+    "6": {
       "spoken": "92432710cb95e901483c863bc22b362c5ce3a2446caf2eb3dd44eab6d381ede0",
-      "take": "9fa0adfa09743b22efd49a851358de89c6e5c78b6ff77a99e5b9c919eca67db2",
-      "captions": "fab85a9a5a297dc4de9daa3c46d78c7689b3fac87f6e008f06360265e9a29dec",
-      "screen": "cdf2226900c1b144fe3bc4fd0f74c7e074c08d7942c6de328ab7acce5e19299b",
-      "cut": "52b0dd5535346b5dbb2933a3db8773f125d5b515c6fed22233aed6e0c5fd6130"
+      "picture": "3ba2d6d8e6aeee65d6ca15f5d88270f914154ea256771b4c48eeae88096aad0c",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "520c39bf3fec3d9a4b9764f733502bb8ef79c3210f22ab40cdaa1d1225f46d82",
+      "timing": "67c1694ec90d0d502af499ed58353bae98ade704f4dc91d981bff9b86bf69176",
+      "recording": "c995671ee5aa7808a763d7f0483fd8a1069ac5a4d29ee3819866f0e7053044eb",
+      "pcm": "8501d1ac9a9b1c7fa2a4a53ad0b2027d370cd85e5163aba5cb785c4627673ab9",
+      "segment": "48761e5e86532bc8c8483e6918b10038b2c411fc3792e67ab41ae0826ee4c81f",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        6,
+        24
+      ]
     },
-    {
-      "shot": 7,
-      "title": "给一份空气拍张照",
-      "firstCaption": 27,
-      "lastCaption": 31,
-      "start": "01:10.400",
-      "frames": 341,
-      "heading": "状态图上，什么量被固定住了？",
+    "7": {
       "spoken": "810c1b26ca27d9a8e292d37f3933ffcc1978cd6823eca6c3c83b83456afa7676",
-      "take": "ac23af8556a206fc20e6180c7be36bc73bded4fea77b7217794c74faa7dd57a6",
-      "captions": "1dc4b0315d189a601204a4f5e9a0ecd0250fd59898f4caec1fe53267d36cd697",
-      "screen": "18aaf63ced1b0d8ef160a1558e1f8998effa6568a5a95e57f481e3b657492f59",
-      "cut": "07df3759c0395da498bcc69783d7dd284c767f7379d18489521cd5df4b83c024"
+      "picture": "bab96a1311927a24689e12059315187f19237a1b854cc790dd6bc0cdd98f0de8",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "65afc150886a42580d9297fe15f38e968ce5e5a69dbabd866fff72e19b49a74d",
+      "timing": "33ef83101ed5726313eb958093a27891c4e14c494ee15c60ca46b2977ee5b733",
+      "recording": "dd3498b319dea5f7bf485d5afc6a9f4ed76b9343dc1766c99473963d91fb157a",
+      "pcm": "af5d1bb7dbb18954dd76803fc0406578fb8b359d126babc96b78a85798901db4",
+      "segment": "4d94b73214441f9314894d84c4e1166974d6bd7ba62121e61690b4c2b6f7ad59",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        7,
+        24
+      ]
     },
-    {
-      "shot": 8,
-      "title": "一张弯曲的纸",
-      "firstCaption": 32,
-      "lastCaption": 35,
-      "start": "01:21.767",
-      "frames": 341,
-      "heading": "状态图上，什么量被固定住了？",
+    "8": {
       "spoken": "3ab155e35d422988ec206be959bf9c7c89f87fc2572dab78dbdb31af45699830",
-      "take": "872577fad0f5242615bde4ea5ebb50d920eb717680ec054116c7b4b32e69e620",
-      "captions": "bdc2b88a9cbdbd25615846f6f6120e84d44eaaab85675a78e1f20d0057864103",
-      "screen": "7407edc7d277057bf5fcb8145d6297db020d9f142e706474e3a4c8d44dac0a87",
-      "cut": "83f991d21c5e96f855a56273275322dd07c82650ccdc11e65bbfd8c309ba70a8"
+      "picture": "9a14e44004c7498a9dfee0884f61b1b2f1aaefce3fc3ca1dfe8ebb2a0e54280b",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "5783c65e3defc2a507208f99aa580372669270aba87be64ed5387160563905de",
+      "timing": "5644582503c4a2536d81e3a8108d72f903738ffdf8879ecfcfba8c1c1f7b9c90",
+      "recording": "462f0f535070cfaecd869f6bd3694178aab77abe3473a2886d79b3759b526f10",
+      "pcm": "4906fe433e95794d576f73237b5f9e2d80eb9c640627365c77e7890a6b0737f1",
+      "segment": "3deb4a06b62962aa212b18de34f10c03b299b0c8a1d2b08b1a205cab65747067",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        8,
+        24
+      ]
     },
-    {
-      "shot": 9,
-      "title": "用恒温平面切一刀",
-      "firstCaption": 36,
-      "lastCaption": 39,
-      "start": "01:33.133",
-      "frames": 297,
-      "heading": "状态图上，什么量被固定住了？",
+    "9": {
       "spoken": "fa8c3f47b1e97f7f259105436fb0d38325cbf39782fd145495539aad77c473b9",
-      "take": "f46e303279ada7d4b2f845da5117808228216aba162161c7444d1404349060a3",
-      "captions": "b855c977e5d29bb70f223a02ff4dc161e7bd6aa45eebe03a07b4fbecc7c68506",
-      "screen": "e92e83562565864db40c73c4c650cfdb43ff42f224f04ac210d5fed1b80a8697",
-      "cut": "d0806cc3e4f12a8a18387f9b511898556f89ba46ecc8f9c2ba4b056cf57d5426"
+      "picture": "a24cd19bfa5b274176437cf3c13f07934185a693b080abc516f3f56f564c9912",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "ae839e4b889926d9d919fad1993399c1ab224e22454f5f21eafc810b20f60d4c",
+      "timing": "9e86143f3dcbb6f27198540b213e7a6806917c372e1d86b55ee77e89548bcd91",
+      "recording": "98c657eada656f02285115a2c2d85fbd7d13869fcda8c16151a47c172d593bc2",
+      "pcm": "e2e723ae5ffaeb44e75b96b3661770457b8064d9abdc1228083579368f1adf88",
+      "segment": "c6a7600cc63aba363cc08e28d857382c0843994d706b953af064c1e1400a9f8a",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        9,
+        24
+      ]
     },
-    {
-      "shot": 10,
-      "title": "先走左边这一趟",
-      "firstCaption": 40,
-      "lastCaption": 44,
-      "start": "01:43.033",
-      "frames": 333,
-      "heading": "两段各推五毫升，压强各涨多少？",
+    "10": {
       "spoken": "c563747769a00e4926fea856942397a55dd75eafc8d5c48eb3d1e36106d71913",
-      "take": "8e5ec012c1924c49ef77cba46b70ab0d5d68d7e5fa298926fdcdbc5d5e97f727",
-      "captions": "551b91a90b534342e9e834ec99601f32e4332f9f7e89a0e460a1236f3a50007f",
-      "screen": "8b83bdbf631c18b41aef014af0d3ff037e43feb8fc07adc42d2b148ec7d752b7",
-      "cut": "466ff46b6ac1cc2daf311d973c20b4b406f69e3a55c00089c4c6f8b4c096b2af"
+      "picture": "65149d7fcb29038e8cee7271b6814428eb242b9dfca180f818050df6b0d9571e",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "ff1c396433d10b280102eacf834a559fbeaa6c7804dca66876b7e9c599c02646",
+      "timing": "7f289e6017c657825c8b75f42572ec12ece3299530504acafdf12402ffc0a2b6",
+      "recording": "6a3e9af90ec16069b734ae50f2ee7490e47a84ca30b14d403c3a87fe0adc1fb8",
+      "pcm": "67785c8e52ca065a13e2ae9d6a02f5d15956f3f9ac96f5016c28caa45db07240",
+      "segment": "30477107065727bfc1ab4b6a6b5b4834406761daf334dc84187b36301a07584a",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        10,
+        24
+      ]
     },
-    {
-      "shot": 11,
-      "title": "第一段，二十到十五",
-      "firstCaption": 45,
-      "lastCaption": 48,
-      "start": "01:54.133",
-      "frames": 254,
-      "heading": "两段各推五毫升，压强各涨多少？",
+    "11": {
       "spoken": "7c86a93911d43ba413a2689517dc51951af79d207a2aa8d817b60a264bf92b6f",
-      "take": "93745f50684b2389c7acba00c338a48f5669fc1227a60b69002c5a8c20a163e1",
-      "captions": "1354548424dbde8b99aab9d94f1c0b96776bc212c42ee78f1f6fd0a148a95779",
-      "screen": "f8b3cdda764b780dedda73f42f7975fc4df8112fb12fb3bd9dacb3124200d6be",
-      "cut": "7e87a6474de1009eac0fd6ad46a04dbaa92416dff5b721271a33357e373132d3"
+      "picture": "ea1b7940c0f2743293ca5971f0832e55ef97c107df3a23b9387df1debbc29934",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "655caab9a766c4d1dc35c9d7b9a072bd108534a8c3e1eaf32eba4a4d7c35cbe5",
+      "timing": "420f39bd6a81744e2f48f0041ab94c6f34df84ad5c7e4d0a109a90523068fd09",
+      "recording": "071d7967b4fc546a87ad05af2410be2ae5020ebd729b6ba55fae1055f6a2da34",
+      "pcm": "b38a560809e580d6a8c718536ed38e32e26f54b50eebe5395c44f49f6da7d6d8",
+      "segment": "991db9e806f3b2e5bafc369d30c8e27716c83caf05b487df5f264bd4c09a0e6f",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        11,
+        24
+      ]
     },
-    {
-      "shot": 12,
-      "title": "第二段，十五到十",
-      "firstCaption": 49,
-      "lastCaption": 52,
-      "start": "02:02.600",
-      "frames": 283,
-      "heading": "两段各推五毫升，压强各涨多少？",
+    "12": {
       "spoken": "3c8e8f7b09333dfca464d84677e4c1ec97bb70ba0ca42c2a4c6c9af84f0d2b0d",
-      "take": "29a2392bdbea7eff3412231f3c91557033074c6f0e95697b3af666a746fd63b2",
-      "captions": "a979c6640812e2fe33a40531b89ebdeb43f06cfcd66486194b9432da726cdc7a",
-      "screen": "78e06d0fd36eb00b142ea1dd31c6d708e5893360281ef35d0ae821c64f7dca7b",
-      "cut": "ae3e7ab5b2a8637efa8cd3cbb3004db6bc123e53f2cc10c25b7cec466cf754e4"
+      "picture": "bedc6a17be3f05cb49e364f19c4293a851db1eb5142b9917f840178834474858",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "c18002c873bef8d986d039a7d30463e192b9e3cef6cf72f18ae9055cd7b91d46",
+      "timing": "b95a7a600520a596b6503c5b1a88218dddefd0594510b1cd73bba623039868be",
+      "recording": "bd3e18c09b758f76b37dc5dbd861cd0d68c13a3426f4f3ed64e83458a01b3f5d",
+      "pcm": "63dcef754ce3207f194adc0c1ce913495cf956adbe39d92f416aee0e5511456d",
+      "segment": "9aa88b69d19f1fc188fa7608bdb12f6f5339a9421059de55f84616d4107f6821",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        12,
+        24
+      ]
     },
-    {
-      "shot": 13,
-      "title": "横着一样宽，竖着呢？",
-      "firstCaption": 53,
-      "lastCaption": 57,
-      "start": "02:12.033",
-      "frames": 348,
-      "heading": "两段各推五毫升，压强各涨多少？",
+    "13": {
       "spoken": "c0695b5b7ba9e9d63526fc5062d4ccf703b551c746a7cc033768ba59e3acb9da",
-      "take": "b4f90d7c4ad2e089a4c3dda8383a3c999aa22c05a7611ecfb9c70213a0a3d613",
-      "captions": "b887a35612b2595c9b76ece58919c51b1babf5fde8662d3d8e370fc10973e015",
-      "screen": "14afc0a2e71682b4e624cf67a8e76621040d24f12acbfd1ed8e432c9563472e6",
-      "cut": "8205e7924ffbbe7296a385709523e9807f3679012442ed35bdb8a9f90612cc27"
+      "picture": "20c2caa7b36f0ae0ae6ebc7984c7e58ae6c2c3c1fbc32a9acf58b6983b13eac2",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "b5398e4311d1b2c2e9b63c8424c6191988a6737228f5a1f3cedaced0554ab9d9",
+      "timing": "bb937bd548c30751898e4d00be2015ce2dc37d08546635d53f9aee445d4e24d2",
+      "recording": "11a953f396671f6e3f949769c847cdde39fd5c84c1bc8ed6ab4b921e60c5ffdb",
+      "pcm": "c4be5f65d3b9e1c38d1bcf1890b94042b75b465c670b337c7e8c25c650403ae9",
+      "segment": "bed089162eb278a0f8523003d4f14c2c5932476cb6745ef1bc5fc9a15866047e",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        13,
+        24
+      ]
     },
-    {
-      "shot": 14,
-      "title": "外面也有人推",
-      "firstCaption": 58,
-      "lastCaption": 61,
-      "start": "02:23.633",
-      "frames": 321,
-      "heading": "为什么两百千帕只换来二十牛？",
+    "14": {
       "spoken": "c653b431b565962560537fed02ceeeeb3feab0724ff3df69d3537bc717092728",
-      "take": "2769fb2686288a93039d602cf00180774ba3cac933b1f1d4f6c4ad0f3e4a26d2",
-      "captions": "b9e28a1dc6160692beb4e93f8a6ebc547f517559a694026a2eaeec0348f878a1",
-      "screen": "97569b4326aea8568653de94481d7e47a2060f75fbff8dea74b9279f3fb3b296",
-      "cut": "a7476d116165aa7a870a91808b3f03775b0015d1a04bf3ab834b55e51fcfe84c"
+      "picture": "3b1fef7fa4bfd11529be97378ea55458ecba82da19f0226292612052c0232afe",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "f4d9197ca0fe3f956622cff1e1542c6f4a5616d8e772245b9f37fb4059f6bab9",
+      "timing": "5f485721a28968681e23f7a72a3d44ba74b5ae9bce928a1da09a64f79d898cee",
+      "recording": "42795eeae7b6e9d4ca888535970ef2c9efb31b200ad3bb8fa6952754f7fa46d9",
+      "pcm": "921563ae6e89cd65d7350ac7cfef9df6f787f47b6c8ab476e6381e38d75c2a56",
+      "segment": "e51d14fb1a05bd3a9764685f9ce0a201f7d7decc5a42a64eac0c2cafbf31866b",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        14,
+        24
+      ]
     },
-    {
-      "shot": 15,
-      "title": "两平方厘米有多大？",
-      "firstCaption": 62,
-      "lastCaption": 65,
-      "start": "02:34.333",
-      "frames": 314,
-      "heading": "为什么两百千帕只换来二十牛？",
+    "15": {
       "spoken": "29020ef9fd66cce73644098c70953e2c8950f23a3131179cc332160c8c483760",
-      "take": "1e3b8b5ada1a4e9f56e8f27576128fa4959255a1c3347a8621feaf08c2076271",
-      "captions": "c5949790068a5c1b7c1c3bb63cba1e755e28792fd6845f49d533f1989678f7e4",
-      "screen": "a86ee3e68cd9ac2407c0028cd07afee0c89064c3f65ce6cd5e5cdbae6597167f",
-      "cut": "b134f571247df560f4a538735f6c3d8d4eb5be1290d142de8d5db383e24eff99"
+      "picture": "1f4bfc1cafaa179a6b9f3d2798a1e15b79c49d9a76b50c55431787489d128dcd",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "8a4fc1318f0cae124220be7b344b9586671332971b88b89dbb18efc7417842d1",
+      "timing": "d7a619c46f6f9bc5f0ea03dd0bde40976a719b3df6778d2fb08d03325e52dedc",
+      "recording": "dc68e078e37914d399458a3f50a5e6774a8ca812efa158d6e9e50469e3bf6740",
+      "pcm": "5e21cc51eae08cd393cbefe0df3749006c8bc597e673df489b1c2f52b7dce1fd",
+      "segment": "7cb1c6ecb21b143c1c24022dee87810d3d18898406aad9d47b3cfc429f3ef270",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        15,
+        24
+      ]
     },
-    {
-      "shot": 16,
-      "title": "再看晚封的那一支",
-      "firstCaption": 66,
-      "lastCaption": 70,
-      "start": "02:44.800",
-      "frames": 347,
-      "heading": "为什么两百千帕只换来二十牛？",
+    "16": {
       "spoken": "3991d361769e3432a9cffb333e8f1cee757f4dc33db392aca05b10706703d6d8",
-      "take": "64150b9303d3a28e3b889628833c94986917c40a9fc17373119224d2248a5154",
-      "captions": "b160393c0a4a0fad7f70a2d8b40f243f2b89f2515296cee257133db4f63cc086",
-      "screen": "9f30b408f7ebfac147a4edb1d3cdf5437c22bb9d871d7d86dbfd37a39e2b94a9",
-      "cut": "71d052c9b614fe290bca94f4a7721e6b662f1fc624612a066a05fb262f5a0b48"
+      "picture": "65be0a2b0740af3e50103734beddc8fb2dd1646f23ff3569db787e4d77f0b680",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "65ebab4fe2477483c5f628f609bea122387e02c7344a47936018055252d0f0e7",
+      "timing": "1a9e672b2e05f374ff4ff85eef81bd732819bd0e1d53c9935051c66dc23aae0a",
+      "recording": "d39eea1901ef21d8fdbfd3f23fe0412d69221ab3e70b9b1c14ba059ddd40ed7c",
+      "pcm": "039d1329d17cbbf9d1b46ce26a475c1c1dbee7dac6b6dfcf1292b7e41ac587e3",
+      "segment": "42d2959c302d26e9049610c4244e0b064c94fda54d28eaee4eda21ff3375b69e",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        16,
+        24
+      ]
     },
-    {
-      "shot": 17,
-      "title": "为什么气量只少四分之一？",
-      "firstCaption": 71,
-      "lastCaption": 74,
-      "start": "02:56.367",
-      "frames": 368,
-      "heading": "为什么两百千帕只换来二十牛？",
+    "17": {
       "spoken": "b433b78fee8dc0e25f2ea18d840d6573ba0f76a557e9efeb63feffc53e15b6f3",
-      "take": "be057431ddf475561f9858c410117d0e5cc5c9c6948e6b516e4573e977b1d7b4",
-      "captions": "bd766a1df5e4923abcf37dc4508ab262b01d9ff0922499858698200b1bbd08ba",
-      "screen": "a7bf1228e7fbf4de7b656371ea3c0ac8ff953e15c8fdf3b1037a8838cd12d251",
-      "cut": "70a1dd96c43ffc136dfecbe6941641a664bb61a87b5f267e8684e45622b4cc22"
+      "picture": "2f8673e3109733c3cd0093965bfc93c310d4b1ba9656ce6d00eb5aeaeafb6cad",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "d226754777f5e1daae71957002862bd0acf340d9109a7a205ebd4486d01b9e35",
+      "timing": "49985d077d8506c5c920a14e779a9f5c4e66cd72b2b9e964226d986ec84f4f14",
+      "recording": "0fa8f1b09bdfe568e5016b6cf6402f2cf93a07a7964df4d83dabf799429fd4bd",
+      "pcm": "0738a5e3ea2d20ee68d1e2eb7beb8eefa6f035554f26519508497a507a189ed1",
+      "segment": "fa7470cb3af3906f741f4d588d95d4a4f7739f075932ec522e1cf367d18647ff",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        17,
+        24
+      ]
     },
-    {
-      "shot": 18,
-      "title": "把刚才那一段切薄",
-      "firstCaption": 75,
-      "lastCaption": 79,
-      "start": "03:08.633",
-      "frames": 375,
-      "heading": "说曲线陡了四倍，和刚才矛盾吗？",
+    "18": {
       "spoken": "c98085de2d9ff2d0164b05af0335b269a69097b0c209b593ce82e9e61d254be7",
-      "take": "822102a60592c0150d5c1d4b4d09dcbf83d95d22c116978feba046056fcfcbfd",
-      "captions": "5da5615fe6c446183363b0f5e4c53d1c998609bebd6be544950aceae5fbac2a9",
-      "screen": "c487e761ce822206aec4e3aa7bafa37482a67897905b5e9ae27db11b07e97377",
-      "cut": "f4bb533eae9f6197c4cf43332248bdd316b69fd813f8c95bd7ea678272d23139"
+      "picture": "2d6b2213d4d5c9091496656c863d251dd6e29ad9bb1798b0d8809dbd70cad07a",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "4fa21d8fc0e86b5968aa9a2a36a83067050b34fc38487a4a06ac0d610bb19600",
+      "timing": "10febd93a883340e7f84c5acb811ef58979cc304b10b05796135b5b21b5e2006",
+      "recording": "bd7ab7dff25e75d0f0761f85e33b08486362008b1e725a41ebcf66f4ece91ab5",
+      "pcm": "2fb791f1f0eaefe37b637f5bc67315c763609c5b1500f6b511504876b9a715e7",
+      "segment": "9cd31076f266d6d3b86239e0a71fe453f79fd7102e989e05c03a74939c1d398f",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        18,
+        24
+      ]
     },
-    {
-      "shot": 19,
-      "title": "斜率藏着一个平方",
-      "firstCaption": 80,
-      "lastCaption": 84,
-      "start": "03:21.133",
-      "frames": 371,
-      "heading": "说曲线陡了四倍，和刚才矛盾吗？",
+    "19": {
       "spoken": "5a2bb9b2e1097f9bc5464ea4d5cfdfdbfc40c9edd2d3e50a2b6a2fa62f56462c",
-      "take": "214bdf23f0c7103d07d8e7ec08eafe53ea30b2276e9be7630be702417b79c277",
-      "captions": "7e5ebe665d04c136a73f13e87ada772796564f305eab4eedf4f1dcfd790a3d40",
-      "screen": "d94dbef5d309b36efd4644c358a91692231b2a73de53c59fdace69b0a92070e4",
-      "cut": "9fe2a525804325649f9ceeb4e5b42071c4a67f4bf242728cc86e302d8f5420c8"
+      "picture": "ae6c1d8391a91ed8f1b9c8cad231113c83151c4375679010b88ad0f9a9950891",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "0070ccdd453035d794e791ea19ced627fffb5afd0e5250b3c737be6d48b5cd73",
+      "timing": "134e222be111a25392a67821514bb62520b01c96bd6e64654dcc3a22e3d09a0c",
+      "recording": "ecb63b501321d88f7d27a3c2b7a6d8cab4634aea91abb00c9b50c1332fe78953",
+      "pcm": "44663248331beafbc4ab5a3624b785aaa2291a74472fc5e8ac5130ae3590d8d2",
+      "segment": "86b6af913ce7aced12b09b94c467842907bec65c42768b73d46c193b6bf1c050",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        19,
+        24
+      ]
     },
-    {
-      "shot": 20,
-      "title": "一整段和一个点",
-      "firstCaption": 85,
-      "lastCaption": 89,
-      "start": "03:33.500",
-      "frames": 336,
-      "heading": "说曲线陡了四倍，和刚才矛盾吗？",
+    "20": {
       "spoken": "1282627b0279e6b2d3f3df914d6a64549783381b473658e1d24242de3c53a219",
-      "take": "2dc79baa0d17ad3800a6ddd9f30821f7ae74f715641b5fe765fc9accd24d0623",
-      "captions": "b65bf5aaf002a29c1613a36cc8d74eaa1a92caee341382187c44aac8f3f8ee7e",
-      "screen": "d8a286313fb58fe1254d5ea88714d8a95024db9d1faf2e9dfc8edfa8ae170670",
-      "cut": "872c1bc2e7dea98de7f0625b282e38ce77f342a2b9876884ea34df7862c01aa4"
+      "picture": "fe5304308b7a759fb51ec11b70ee4e9d7ff06ee9af66e4be5d0f9aab8c48a2cf",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "79f9e6af98205172987ed6e5039c48fa8f89d7eb2bbbac201dfd1379bf2c8f13",
+      "timing": "a5775fa493e638378d418e5387b953dcf71676bf8b629470511853a6fae0ecc9",
+      "recording": "f6a5414c53cc423ca69fa3405fba4df6891083da4b8fa73287890de8c3f9aaa9",
+      "pcm": "a9a5db5d9beb2ffe0fd1454b249c83917e91493a89bd29331c5cd2ef89cbe12b",
+      "segment": "4b4192020884c5f1e479ca1e5545ed65202c6b100b0ee1ff4eabac98337beb3d",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        20,
+        24
+      ]
     },
-    {
-      "shot": 21,
-      "title": "先猜哪只表跳得远",
-      "firstCaption": 90,
-      "lastCaption": 93,
-      "start": "03:44.700",
-      "frames": 365,
-      "heading": "都从十毫升推到九毫升，谁涨得更多？",
+    "21": {
       "spoken": "b13b37047177f6e29ac0a5e7dec7ace98aa19377df353e0e5f25ffec7ee881f4",
-      "take": "9f0053dac79471c219e383cf0680ec9ea2f09b59683cc476eeb269d8ed021d9a",
-      "captions": "9bb12519fb2e77dfda8e34266e08b7dbe4fef8de91e15ce0547d36f0d1638436",
-      "screen": "65c5e18f5046612de51d1002c021207d0c560f689841f8a6185264c6437866aa",
-      "cut": "cf88cbf700d7d1ab8f4173a12c159deb774be0a922f37f5b51daefacfe7c8308"
+      "picture": "58efaf64c39e687bc6048322cbd7264bc82f430045c8b21e14c0186e53578a48",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "57a3be40e75362ee9d0cd5ff0bbd6ce28f291c879147d3a914fbf758abf34c7d",
+      "timing": "fc16fcca4e77d0d58d8def2a01c764e2d4df8cb8fc5143e01d62c566d71e4064",
+      "recording": "d2e3afb54275274dfb9fbf72c1893b5f968b7d92955b8d91107ace800e619f3d",
+      "pcm": "55b3c1dced6133aa8210dc50ac502beb12a047760c2716c63211be82c8224592",
+      "segment": "bfe88039827f67be9ddf63769821cbb1864ad73b12dc440510dea6ca55a6b4b1",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        21,
+        24
+      ]
     },
-    {
-      "shot": 22,
-      "title": "把最后一格算出来",
-      "firstCaption": 94,
-      "lastCaption": 98,
-      "start": "03:56.867",
-      "frames": 376,
-      "heading": "都从十毫升推到九毫升，谁涨得更多？",
+    "22": {
       "spoken": "7270116d8245416129920ef12f00279d528583e8d75913cdcd62a081c59df2fa",
-      "take": "a279373281876aceae08beedf2f8784ce282354c5cfa2f7f53bbc7b542fec5a5",
-      "captions": "e26fb12abaf111963c1e2cdcee79808f18ac1dee8733251f310df984cb6f1149",
-      "screen": "2a81eee7c7f82032e37a970698039daef4a9b2061f96929de7f579aeb87e4fe9",
-      "cut": "6e121ee5afdcff08d8fce927053a2ca4d69e8d5dd86b76e6f5522e7431a7d98d"
+      "picture": "3e01f6558967eb37ba0889800c99ceb6e09d0f17a41542b808e115cc7b8bd035",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "7a0a68fc275d5c61ece80c02ea9a2001e15285fd0974a32e177166a207b1c9cb",
+      "timing": "7c6582754c98ea147cac99d0952bccc20e8aa2ea137f906dcb5bf9515d3f581f",
+      "recording": "b21ee727cba509794b7e9cd2ea98bc40e17aa947261c97cc029e7c18a7c5da60",
+      "pcm": "fab7b84cfa276c7e145f5bd09e9906a898d274f43c97966c0d37199ad53bb766",
+      "segment": "b43be1cdba5473fd96f9813e4dc7d433f1b8d4a6bc334491678315a0a51db94e",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        22,
+        24
+      ]
     },
-    {
-      "shot": 23,
-      "title": "快推就不沿这条线了",
-      "firstCaption": 99,
-      "lastCaption": 103,
-      "start": "04:09.400",
-      "frames": 359,
-      "heading": "都从十毫升推到九毫升，谁涨得更多？",
+    "23": {
       "spoken": "8ce59e0a3874fb99f1b3be002bbc30893695903773822ea8f807654339524f11",
-      "take": "aa09998e1cc8823f8c74de09bf08f862a7b4a89774bbb3ad7e305d36f4430325",
-      "captions": "53f2e869873b32d21714b1ca262e9ee7f9680b1eb2189a25f48dbfdb9b3de777",
-      "screen": "8984d8b8c2b1fc71460f0ee25566b24f88e885bd84518516aa89573046e6ea1d",
-      "cut": "8985798b1f9bf296d663f0d7df4b758ae2299a64b74a66ca917edb8e32bbd5bc"
+      "picture": "623d8b70f950bb701140fe914f747578c34fe1e34af7b7db77c3e7870c6410b8",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "3dc85ff87ba6a667259d24aaabac9ec9e261156e11c8094c06c3008bb8343b8a",
+      "timing": "38483483469ced38a0a34e14a29870fcdc2758507321aee869403484e9a427ba",
+      "recording": "2592d404fb6100881b76723da302509ed12c6493f9b2aebe5bb484ca0fa78e7a",
+      "pcm": "edd6d720713e074efba185559bda919f1fb9f71f5e886ce2d13ccc03c7eb64a0",
+      "segment": "7eecd564cfb4b42ab2bb70a5372c8a845b59d1a28356905a32de96d45d925772",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        23,
+        24
+      ]
     },
-    {
-      "shot": 24,
-      "title": "一张照片，还漏了什么？",
-      "firstCaption": 104,
-      "lastCaption": 108,
-      "start": "04:21.367",
-      "frames": 442,
-      "heading": "都从十毫升推到九毫升，谁涨得更多？",
+    "24": {
       "spoken": "c711ac67dc7a3e74cceacf33abe742e955db23e35cc82a121373fcb0cbb84f7d",
-      "take": "8c8b6b44a76389ec0f0a8a5c3c8e68e9283a6809ff1f1234a800f9f5e643c35e",
-      "captions": "5d8ccd54c2ef31fb906b5ddba043dba5293b5a80839099e92f743969d9d129f3",
-      "screen": "c44eb5d262f7e4a491a3e43bd41ec41ef19a4e9781bd13062a922b8c4cca887a",
-      "cut": "a382e217699b6155b690c51a58a9527322eb57b97eed9457963acb3f7baf6de0"
+      "picture": "c675c7ba050f1e315d81adf4f19a117cced66e72a4234c0d7994d34f85ee9581",
+      "numbers": "ddf0d750a6ff37e193cf07edfc24bf1a8a8eac4c700cceb7560cece349be0947",
+      "captions": "79ba9f9917194b452d676d30bb0a5f6b1bb2f9fedaa0c69e420cf8470a601e88",
+      "timing": "3bd77454b71bc172f1ac62df1b6eb293375e3b9def7c8156449d8ae6a9038ece",
+      "recording": "657966d10748c076ba389c31c4e9d8d128987f07b93f59190424301e62aa0eab",
+      "pcm": "3fcae88b9f36e3fb16bea10c484e028bea408852bacc88156f4e63d97c87bfe6",
+      "segment": "4823e2b37eb4aefa46eae15b78db4128c9614c17540a7c48055cca72b6956a0f",
+      "gain": 8.5,
+      "shared": "dbfa9a59fb0b8970fec5b3d54ad3e4994164dc590f6b1c5f83e1669b78646730",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        24,
+        24
+      ]
     }
-  ],
-  "opening": "906b24cd005d0c226b6162ee74cc6798e97dfb47a08760ac19808e41077b6775",
-  "chapters": "eed47906f9d83ad7b4522eb59df5088aa126135ef0f6760975efeef163db5a48",
-  "cover": "9550a1c8d1e05f509c7ceee21fe20294db1f09013a6ead3078ea13bbd0dc280a",
-  "practice": "c5466da404172be39ab9244b4449e7744906f4928abb1de8385a929ef0b8ff38",
-  "model": "6897ff907894ed9130dd0c3cc0fa6fbee839cbe710e1811861cced584cdcabf4",
-  "drawing": "ad751fffc50233b325246a13aa1d2c9cdf83ee75bd3d733133d8710ff5079230",
-  "whiteboard": "1043ad79583778e5d09a7a3971a4a01f092ca2160792fa34eb2d38751ef0907a",
-  "gain": 8.5
+  }
 }

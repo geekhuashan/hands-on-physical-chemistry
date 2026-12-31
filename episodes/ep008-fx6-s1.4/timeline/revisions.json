@@ -1,363 +1,677 @@
 {
+  "schema": 1,
   "episode": "ep008-fx6-s1.4",
   "version": "v1.0.0",
-  "article": "pcx-017",
-  "sections": [
-    {
-      "heading": "同一杯气体，分子跑得一样快吗？",
-      "sha256": "1136208525ad27360e33a750d79864180234a022b907c47b61dd2b192c09ce3a"
-    },
-    {
-      "heading": "为什么每一档得开得一样宽？",
-      "sha256": "552f948560269f8c3d8fff627f9853331c3082df3c06cb70a289aa3c50dd8ce2"
-    },
-    {
-      "heading": "为什么峰顶不在零，也不在最右边？",
-      "sha256": "084ec8563e079830c7fa5fd0204dbfb9d2b9bd0f324d35b39877c069ca3cc246"
-    },
-    {
-      "heading": "最挤的位置怎么求出来？",
-      "sha256": "cee4350f8e8acb8cae349560e6c8ec1ad53d873187f66461d08141d80217c661"
-    },
-    {
-      "heading": "粒子轻了七倍，峰会挪多远？",
-      "sha256": "fa0917193048e317eecaa230a9ea552dfeefd5c2cb83904a9f1cc98708bb9b62"
-    },
-    {
-      "heading": "下一次拍照，还是这几颗分子吗？",
-      "sha256": "be62e7734f023d042664774eab5c270744e6c18777c224e5e2b6c4f1caa47518"
-    }
+  "order": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
   ],
-  "shots": [
-    {
-      "shot": 1,
-      "title": "来一张测速快照",
-      "firstCaption": 1,
-      "lastCaption": 4,
-      "start": "00:00.000",
-      "frames": 349,
-      "heading": "同一杯气体，分子跑得一样快吗？",
+  "retired": [],
+  "shots": {
+    "1": {
       "spoken": "7781db9b8b59a1d6a7d33869753bb2da1b9e3c65089e976e6ace858949c410d0",
-      "take": "bd4e902d971595b32c004f7db6eec9657552f6aa0b8076d4d2891577f4c5ee62",
-      "captions": "a307fa133eaa2237ee88a9fd95cd1e654f801b5b4118e10b74321b6cc89105a6",
-      "screen": "692e915dd74c3ee092356769d8427e2b358747b4d5f8d279f47b3139998eed89",
-      "cut": "1e4e475074928fba335d9f94da88af635571aa915e6ed33844638b2024446de3"
+      "picture": "fc0298c941d1661647ccf2e06dfb6eabfd008ffaddcc03261ac12fec01fdbb32",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "e44ec3a7f84e09122b83f1f6046c17ad81e9e627b34acd1c32a795668e94fe8f",
+      "timing": "2e203a67b1e55da4d45ce7f3b67fbac99087b1d461667111c34d9333b978c806",
+      "recording": "3b47b6e016ccd4c4b05154789b8bfb109c972757134cb65e8b7ddb28302dd602",
+      "pcm": "be424b6d44a10904630e52d7fbc4cd7f7b912a69369273f738d1c93e3506ac68",
+      "segment": "6ce75d6e449370fd33250f6e4fe9f97d9c1450020dcc9069d52041ecdb2f821d",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        1,
+        23
+      ]
     },
-    {
-      "shot": 2,
-      "title": "一只杯子，两种气体",
-      "firstCaption": 5,
-      "lastCaption": 8,
-      "start": "00:11.633",
-      "frames": 351,
-      "heading": "同一杯气体，分子跑得一样快吗？",
+    "2": {
       "spoken": "0a0f9d86b890e82e59836e79118fe6aedb4fb259819f52182a867859c564ff69",
-      "take": "de14e8fa38f0bbb2fa7caf465b57968e3420604929db6a2a66f0ba8f836fceb7",
-      "captions": "056855a62296cf14f9eb7c0f5e134a6ecec3cb0138baf592408de0621f9d3384",
-      "screen": "bb8a9ad2968502298ef3c81a4fc71793d6faa0b36a80c996619688c8557db5c3",
-      "cut": "bdced970e11746ea242081898701ba79bcd06b274b9f094702b8fe4fcff46b59"
+      "picture": "0d589f89c87168d98582d4d90c5c341da6b2ed665703aa12d847bacb763e5d40",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "44e23cd6125bd2ebf55735d0597784416945e31a85222e94cb267f28d3269b86",
+      "timing": "0e16bc04fe73d7dff66e539084e046fb3129195c104eb33b9c0aa7aa9a588fc4",
+      "recording": "70b1b2e4bfc5df6a2deaad9bd0c31daef50aeac92f22cc340bb844f54c776a8e",
+      "pcm": "9f0b9c1cff00f0f03c9b3aca6ac696fb209931fab4bf750f363d0b818ccdb179",
+      "segment": "e9a4ba485189492636f67072c1f45f735ee0153713805d6649296ca32fbfdc6c",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        2,
+        23
+      ]
     },
-    {
-      "shot": 3,
-      "title": "先押个倍数",
-      "firstCaption": 9,
-      "lastCaption": 13,
-      "start": "00:23.333",
-      "frames": 353,
-      "heading": "同一杯气体，分子跑得一样快吗？",
+    "3": {
       "spoken": "9c1a389dc0326af363cc28a4a368d8fe20cc1d61de2018f4ddb7f19f6b4cb9bb",
-      "take": "a699cd3500d6ba14027712eef27035a42bdf314dd353e11a84aba9c9dc759918",
-      "captions": "660c562bffc6317fd1cef32423ff3787ef05d8254166d96987530c3a38a84556",
-      "screen": "97121abce443a392323ba1d3833b3f125644f63f8139dbee5c4f5789cd8f3c4d",
-      "cut": "430c743682b85f4247c556ecabad21d3f8e1c0104bfa4e11dfc72a9cd8f9e475"
+      "picture": "7faa255962ccaa356e04cc8670c0a26177e47ef0cb6b6f815fa861b4d6760798",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "c363ee29d995ee09e6419e8380383357e2305a4b89b06e7e7cd7c913d605f9f8",
+      "timing": "679ed1722cda3fe70e05f94b3000a6990151b5e6267b4c5ef5ff37190baac37a",
+      "recording": "346a6dbc2c1b90153bcd5fc3b7358d78e50bff3e53c107eaad7311f3febaa90d",
+      "pcm": "c5227c625d17c98b823cab93bceec1f8190116f8b23a81788206316e6c9c125b",
+      "segment": "04c2b5ef956220a78dff893f23b7c3e16582189653a81ff7be8d4b972a920c71",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        3,
+        23
+      ]
     },
-    {
-      "shot": 4,
-      "title": "抹掉方向，留下长度",
-      "firstCaption": 14,
-      "lastCaption": 17,
-      "start": "00:35.100",
-      "frames": 342,
-      "heading": "为什么每一档得开得一样宽？",
+    "4": {
       "spoken": "5f24ab0dae1c1d1cb49aa6ddf5647de9ce17ff1720cfc601a0accc30b1513dab",
-      "take": "8cc3f94f75790e9e4223f32a037133164f37fa18cb0c8800b1ee318822b45135",
-      "captions": "2ccae88f27c57d3e9b573f1a235f1cdedae4ad114560ccb7f44eeda5412e2215",
-      "screen": "2ecf900d51f91d5cc91c107b2acc8f066c8b55f92a6ec7d73c2d008e5024588b",
-      "cut": "a5baf2a010b24849bfe036c7adf900c23fd932ce41102703243a6ce530b98788"
+      "picture": "93dd85b8b6ab40f5374c95f4e5f5fe0d70e55b18c5d31d5b728e5ff86ec5e18e",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "e3cc027f5f86e74e65def33b65a39d15f28ae8952cfb759bd03521c4c698693d",
+      "timing": "77c354eac198798a63fe5a19d6ce62814b2abf86e8574121120f536128adcab4",
+      "recording": "f849a787e1f257e7a3e6c28ff3345a872584c7cafb06a201830a5137af1fcbc6",
+      "pcm": "2742f2a881785d8ecc01073a3e51cc1dfdeb619ab0766c7f43be2994097b1435",
+      "segment": "2b062dbf755c4905fdc5fe7964499eac13fe80e17337824ed5478f5171b8beb9",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        4,
+        23
+      ]
     },
-    {
-      "shot": 5,
-      "title": "一格要装多少？",
-      "firstCaption": 18,
-      "lastCaption": 21,
-      "start": "00:46.500",
-      "frames": 342,
-      "heading": "为什么每一档得开得一样宽？",
+    "5": {
       "spoken": "d74a16d159a0d758bbc299a61eb617fa931a6e1a4202496b886b69d66a4f2ed2",
-      "take": "023cb98370f375f5093967b16d54a8e7059ac971aa47a9ea8b1a2711f37d1f66",
-      "captions": "371b55918709886578e118f5687f8f4a61d825ac2773a3ebc099972c2d7eed5f",
-      "screen": "4306ee9368b3960045bddf8dcc2c77b30c94c7cf2fead2d73158548f0446b750",
-      "cut": "343c003b5a03caddc808ef43b7b4d5f252e69b4741eb6ffe9cb1f651f8d49cd7"
+      "picture": "2e0ab8b04dd81d2babfee800657519b5d5a92bac2b01c34d883a3ede197f521b",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "ac3b1a09238ad385e382b896c3c303ebbc0baf69bdf8ee4480333756f8180590",
+      "timing": "a2ec81f89cccb06e5007770c37c8453d52f5c2deb761465feafca88d35ca733c",
+      "recording": "6fb9e3106f7069d6fd99e92b6f78650e65f042391c1dd5a199c8e0e76aa0e2ea",
+      "pcm": "f55ba2634810c0e229da346678786e35c785b28619d75040ae80e88c3509bc2b",
+      "segment": "8b009e20f8fc92d5f8cf54229d3933d02cb036be30459f2aba39dbe1b12b2297",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        5,
+        23
+      ]
     },
-    {
-      "shot": 6,
-      "title": "把门开宽一倍",
-      "firstCaption": 22,
-      "lastCaption": 25,
-      "start": "00:57.900",
-      "frames": 360,
-      "heading": "为什么每一档得开得一样宽？",
+    "6": {
       "spoken": "709b4f4a12e80ce39d894f875bec90ce0622f098459a64467624c0c0adbda38c",
-      "take": "4ea8d39cc2b7d63e8afefaf59367f903a3ba95123f9fce59486a2549a7d58f9d",
-      "captions": "f9d319292a9850224af9b3542aaf565f5bf2b7076626da08a94fafbdbf14ffca",
-      "screen": "e97ae78af6ba4321213c1d1d22e3ff9ab665d24a63825f8a53e272664f865947",
-      "cut": "49207eb6517cf47de1cf33171eb7e2813c74770a3a318e17f780981b5390b659"
+      "picture": "7f70d84b0b751ca23eead5fd28e85979fd132f65ab4c8787cb644c0aed932a86",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "ddde66cb4b3816aaeab047d7ea36b24cffd1bba672404855dd1f74810483ced9",
+      "timing": "d7a10ba1bf0c18ac20f48ba6894e923d4c70bedb243ad8d72a70dc6ff9cf97b0",
+      "recording": "e63cff0d6a0c42ab0f5e4154e44cda35864462790501602c8aa4743855473d2f",
+      "pcm": "2f8b34d36d7bdda88f85f1a9964348c323ed97925df971666e3d43e27d73867f",
+      "segment": "2844680b7f08897c3eab78df5c2d4da33c58e5870e96bf0c2a328bbbeed978bb",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        6,
+        23
+      ]
     },
-    {
-      "shot": 7,
-      "title": "高度和面积各管什么？",
-      "firstCaption": 26,
-      "lastCaption": 30,
-      "start": "01:09.900",
-      "frames": 467,
-      "heading": "为什么每一档得开得一样宽？",
+    "7": {
       "spoken": "db3b5e786484167915de3c7a26546d04692f8ed6e74697de194d72938e9f4226",
-      "take": "472d67db99fdae1b50c2881f913d9923d741a4d898ca9f23881f8834b8f664ee",
-      "captions": "2647e98a66c995baf227da53be0aaf30bf42111db8f8a76750089bf28a7f82e7",
-      "screen": "8e5664d42fc90e198c76dd128a13080a608fdbbdcf746c8c50b502bb9fb6db4a",
-      "cut": "a8a2e7c5a8de3d534543676ba0d92e6fe8cb4a466258af80b48ab36fb27b87bc"
+      "picture": "7b11ac30a2d02b956d4cb985bc6abf1d51e7cb76cd988420fb4457da65b32584",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "fa251fabf75aa05d0865866fae3c117e773d90c681fc0d8da19dd6caab1025a8",
+      "timing": "7e343f3d4d1af973c7b6926aa2441ffae320c5fed1e464e8fca847867057ad0f",
+      "recording": "895c5c3f3d326f5622479f0be489ac917b7addd59786150739df54d924fb1d82",
+      "pcm": "a1337441c994726a1d9fa4d7443d074ae13e4377fa939439639b4604799d6f64",
+      "segment": "d07eb5e6f694e105b8b53e0f5b6ed7f466ae59246657d7b0dd37415d01026a63",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        7,
+        23
+      ]
     },
-    {
-      "shot": 8,
-      "title": "零附近，为什么也不挤？",
-      "firstCaption": 31,
-      "lastCaption": 35,
-      "start": "01:25.467",
-      "frames": 342,
-      "heading": "为什么峰顶不在零，也不在最右边？",
+    "8": {
       "spoken": "6dc4293b27d443652ed2367296eed4dee61afb2ded2ebccb53ed55621bdd4ee5",
-      "take": "b62865de8284cedf74d631b3404e642c3fe75bc61a41e6e2a0545f60a502fd90",
-      "captions": "d2da618d8b343a25cf94aa265f65eb02664a3a2397cebd63eeaf799de2043453",
-      "screen": "570f0cc0b0210dae7f3608b23775fb1274be7a86b34d0540aa4e97af9446387d",
-      "cut": "f6368c61266363d6e83ae9dd05caa4c6dc2f9aed42b9d5919bba3ddc128bab3f"
+      "picture": "6db3995d5799cf437326766923834e55e16a15857c2669e8781774a26567a8ff",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "9363e86507b1a5b409abcb5b0c66ba2decedab0cc1176dcce8455152077acb9c",
+      "timing": "fd0faed1303a4ee3b805cd48a3c378a732137f20e814f1a1bb427e26c486521b",
+      "recording": "955ca93da15b87c57c5efa15e3c288605efa9351b1a6091490585b6bd30f8035",
+      "pcm": "c851a614dfb393f65e051b7068007f230166ed8dc9a2d33ec41e3d9c93db691b",
+      "segment": "ca26b136f4b9c4f866886ddf0f18b84b0a2499c334b82f4fd1c05faa2b8e6674",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        8,
+        23
+      ]
     },
-    {
-      "shot": 9,
-      "title": "让所有箭头共用一个起点",
-      "firstCaption": 36,
-      "lastCaption": 40,
-      "start": "01:36.867",
-      "frames": 329,
-      "heading": "为什么峰顶不在零，也不在最右边？",
+    "9": {
       "spoken": "bf54acadbaba43edd3f89adc7a5d5b94f630866f3f27c7028c651fe598f24ef8",
-      "take": "5c494ddd9d2b2a9c60fe43510860965fdd8916a7c1bd509746b22cbd625f4a02",
-      "captions": "66e1b3e1b735e5340ec72d86fec6fa2862aab87800339a3f618326905c671256",
-      "screen": "a465a62f5996c6326b553484e55f2695860105213db8b62d86d9569ef5c77a4d",
-      "cut": "5179d89e55caccb8c21fd3f738620a4845440fc03eb4136aa64eca9b459e0f77"
+      "picture": "5fc4642c88c841071eb4d03d521747997c5c7fa3ad0f4993e405f86a300c957a",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "f3790532f9b48707b0aad02d8f3dfc21644a5381737ec0befd1444a9c9cd4664",
+      "timing": "1c717f4c4211c3447f9201924dac6fc0a950658bea144d4768d26d64f8de837f",
+      "recording": "83ccd9c826fd8fb134aab6d81c05a9d78d66a3d47459a433881b7e7dc7c7248f",
+      "pcm": "a70d06cdbb2b2174640f40af119749437aefd956906102aeb867c591abe123bb",
+      "segment": "9742cc6de1c146bf02ea9033fd14f10b9dae13ca2f7c779e469d2785e3216c47",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        9,
+        23
+      ]
     },
-    {
-      "shot": 10,
-      "title": "同样薄，外面有多大？",
-      "firstCaption": 41,
-      "lastCaption": 45,
-      "start": "01:47.833",
-      "frames": 320,
-      "heading": "为什么峰顶不在零，也不在最右边？",
+    "10": {
       "spoken": "cea4a46bb9cc15ced8642c39e3d9ffab29ff4c6154961fa9469efe83130167f6",
-      "take": "5cc1b3854a127b597dba8ae29e255dafa246c31dd456d98485b24772481e7863",
-      "captions": "e3b119f1975efa35d2d1f5efbaf1f544804e69c2355fc79beda223eca1b75103",
-      "screen": "d3376bd4a33c6368acaeb85d3d3d716f1e7dde450826737073df807642e61a4f",
-      "cut": "c22f3474db264aac5421e771eeb28036125474fc0486c7e2690d86cca0ea0046"
+      "picture": "f91acbc5be54a11892b27a2aacabb683148c7c86a16afa41aedab14eca202788",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "5ce8894a12afc1f6589b58c89b49e4d8255035cefd0ccbfb3520094fa62a1f33",
+      "timing": "da8e3af28f98cc591703bcd561d2c8ccf455c112a8dfec5d237f273c45c003f7",
+      "recording": "6ce8c35c92fb02b6cb01521208f931b9124fca50e077faf53681d84949253432",
+      "pcm": "f08538988571464a5d0a139c90fa792ce83883ed758876a04e344690ae23fafc",
+      "segment": "024e34872d96e026caece39c83154d776fd9fee1494fa3beddc671fc954dbb25",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        10,
+        23
+      ]
     },
-    {
-      "shot": 11,
-      "title": "跑得快，要付出什么？",
-      "firstCaption": 46,
-      "lastCaption": 50,
-      "start": "01:58.500",
-      "frames": 376,
-      "heading": "为什么峰顶不在零，也不在最右边？",
+    "11": {
       "spoken": "ebc882706fe73ccf11796843e1e97d64a303e95cec20d52a594148e54efecc7b",
-      "take": "9059c4dfd1351783a06d7cdcc1f2bdd83eae067dd6e1b73c36ba9fdb1edbc274",
-      "captions": "dfc8c93e6e01ea8002a5094fdfee9cf2e79439bbfca856c770b000a0f7738cef",
-      "screen": "75fc117815da29b701a8d49513b41393f0fac9c378bc2d0f589dd77682ad2c65",
-      "cut": "955c387d3c9cc9bffcd83c9226e28f6338e68e746b31cca9cffe19eb2d6d1540"
+      "picture": "1497d1c47216be1b7e22565c5862635629e1fa550a86cb6643eb45e25b0dc6e2",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "ead0bf0143df0400181352879d3b75bdb1b09ff5b360f9a635055c6dbb943ccd",
+      "timing": "15e5ee53c38c61f88a67c0caa5b285f7db410f3cbd93687829b2634a5b260ce9",
+      "recording": "e593696d121d30a2926f7fa4f68c202ca4770221fc3aaf0cce0bb4eba964df51",
+      "pcm": "f70d63294204e8614d8e33bbfe8450d092408dd55d559fa79760f79d9eef76a6",
+      "segment": "c742cf5ead9bdc8a8bc4a7f9028e60a90124655fb93f46f41f5148ac493d7a4c",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        11,
+        23
+      ]
     },
-    {
-      "shot": 12,
-      "title": "一路先升，后来又降",
-      "firstCaption": 51,
-      "lastCaption": 55,
-      "start": "02:11.033",
-      "frames": 365,
-      "heading": "最挤的位置怎么求出来？",
+    "12": {
       "spoken": "91e11d60946c4ff2b46638cecfb4da69f395dfd6969857fccba5657fb21237d7",
-      "take": "2c5230cd1e6447457b637d76929dd8d352bd0e36bd31130a7c79d8d9b7c16171",
-      "captions": "7e6c157f6454f3d020127ff7edf94abc4d761b2ea20bb98a1bed4ea129eca9ff",
-      "screen": "095ecb2cc99f145e8ddd459e194511d4b07603a4bdbe1c5468d0d2e53d86a108",
-      "cut": "699dfb62c074cc77956fbd56b790b0d4915706aa7d5fe7b0bb5b88eb7821c1f1"
+      "picture": "2e80175f8de379d7b44659936331dea543671e8d37aeab38d1d2eec451101b70",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "b95583d27e8edbb35bca6e6dddd39a2dc1b8e5b7873825aaea8b56a986e29be1",
+      "timing": "8adda6a4f13eff915b416073889bbd6a411dc7993426f70f66cdca290b606454",
+      "recording": "44be960cb721fc905d9132aff6bcfba73de6ec89e590183fb340329815a35292",
+      "pcm": "ac44ec32f376511a7f8e56a7a883c73cf3dd6d6c8ca1dcb1bcc659600067b0f7",
+      "segment": "b9912e0f47c9c0af00ec5e3c64c8212be019375e6668985caf93175314bbd077",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        12,
+        23
+      ]
     },
-    {
-      "shot": 13,
-      "title": "山顶的尺子会放平",
-      "firstCaption": 56,
-      "lastCaption": 59,
-      "start": "02:23.200",
-      "frames": 323,
-      "heading": "最挤的位置怎么求出来？",
+    "13": {
       "spoken": "2d5bb1dcd9164d0fddd3fb150123c345c531381a54e8892970dcaa6d27b19543",
-      "take": "4ffe25c26efde52e4b7caa13330c0384facac8a5ce690edb04c87e6b1d61a0d3",
-      "captions": "342d3cbce5bdb7d237e40a471eb7090174119a51052204b0ec4e1b9991f6aba9",
-      "screen": "891434e546451fb7f1e4f62216b9cc725045dc56216ee6cb5948be6166d2882a",
-      "cut": "0145adcf437fc4748e544beaf171fffd543e405f61800481d337f5bb205cd6b9"
+      "picture": "3547f46b2e9a87b7330132e481c5a8d523b7d867569545c9176f761b509dbeff",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "b83621ff803e9bec07c1609adba097f3a062c8e61d60ad17085e998ed0db84ac",
+      "timing": "288aa5fbfdfc91f2916b1cd582545c1f73647e8217e60b76be4a4fc5153f17ad",
+      "recording": "15252c174d0577eb5aafbce174a166a1c5febadc5a26c7460f82633e08896c95",
+      "pcm": "996c0c9a8738cd3bad7ce4feb8e75d80402c4b45614d5b3fb661d123038a12a5",
+      "segment": "992d17bcc508682cab3c80077be4cbd28d70943d23a5910fa1effb334ff73c97",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        13,
+        23
+      ]
     },
-    {
-      "shot": 14,
-      "title": "把两边的变化凑平",
-      "firstCaption": 60,
-      "lastCaption": 64,
-      "start": "02:33.967",
-      "frames": 326,
-      "heading": "最挤的位置怎么求出来？",
+    "14": {
       "spoken": "397d5f8cd79ecef0b9487fa99076af875b8de0b90a86b28c11a7409dce529c20",
-      "take": "9fe80bbfc9b12cabf3397f2a8e0017c2ec94323de79a40d84f7ba260bfba4de4",
-      "captions": "93e1cc848757d9cd6f1414f8943c013cfbc076abf3ce9059d646d991f1aca2c8",
-      "screen": "d1ff61f2709e5c95e4cb597d3188a11b99d22e9becd7de0e8d17a6a903e8d65d",
-      "cut": "00d71404081d1def69dbfa1cade4c16454ddaa7d5a5a69913e79293c3fdd3343"
+      "picture": "83fedc5d7bc0e0ba0b0a2fcc24df2b600ecc6198354725d30dd73ccd8affaf6a",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "97311f5dc0559eafd5d5ea36514cec44600f1d9f90a8929785deb94e3d920157",
+      "timing": "b93e26159f0b26a442ab6f945f2addf4c9d5349cb1ba7075912952d74bc0aebc",
+      "recording": "ea6382a702216083d52c68bb428c7af3f5d958434c9e07ef470e90795bdd318d",
+      "pcm": "78f317392de61be0960112736d938ef4825f231a77cc319f09a4735cd69da2cf",
+      "segment": "c9e6f3b8d3a50f7e696249ed47b2b72b5ed2fbde856857286de86810906b2a45",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        14,
+        23
+      ]
     },
-    {
-      "shot": 15,
-      "title": "第一面小旗，插在四百二十二",
-      "firstCaption": 65,
-      "lastCaption": 68,
-      "start": "02:44.833",
-      "frames": 349,
-      "heading": "最挤的位置怎么求出来？",
+    "15": {
       "spoken": "0e9ea24c09282647379c06feb47fc9d56e2ce08586597a1ce8aedfddccf2b05d",
-      "take": "990d6bb1fad15315de25166d549a4392eec3df280b2195d3d09741e58599dfb4",
-      "captions": "baa81882db4036f3ec0cd182de1721d81bec0b8970be1019c9eaa5eae2a5f4ee",
-      "screen": "9e4804e349b68024833076068689e5bf8123f4628573f9d192e8165d9921a612",
-      "cut": "bb557e8f33bbc8f8a357214e9eb79a72bcf4211148a90916bbf89e54ebfc69fc"
+      "picture": "f2121129380fabe7d608ba0e404770b0371c493968f939f4b8e8ef0804ced4ee",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "e1c3d872caa344d061e245ad393f92d04bfafea6cdca273483c7bddc4b95ee96",
+      "timing": "4601bd49a0631853853236fdf157691174baa13608f095cbbf0302fb3b9fe3de",
+      "recording": "24ce8418ed5755235db1a5903985277266a560aadac97f0123d22bbd2aa43046",
+      "pcm": "df468341b8a765f3fe394dae3bd329c104424530397badd197d79368d33faa7a",
+      "segment": "880340d31f829995a01ec0c7651fdf29462a21701f2018287d8a976f1e6d2b39",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        15,
+        23
+      ]
     },
-    {
-      "shot": 16,
-      "title": "一百颗里面能有几颗？",
-      "firstCaption": 69,
-      "lastCaption": 73,
-      "start": "02:56.467",
-      "frames": 382,
-      "heading": "最挤的位置怎么求出来？",
+    "16": {
       "spoken": "e5c8d7a6d99afc7d7067102666a469287a1a1557cefdf46ab980c1c6f1be5408",
-      "take": "51cdd0131589b21a9f3dc458fa4a64341733455f3abd77d85cfd761cae82928a",
-      "captions": "571e86f234fb978800c9cabd4d1fff09db7e4ac901709f89ca68731635eab5f4",
-      "screen": "dc4e87cdecee7e70efaed804cb5afd1424008ad4c2c85ce0af3d3844f3f1421d",
-      "cut": "9477f4762406aa9e9c139311bb57be297096bcf87371292b5abc9cf6dbc4f99e"
+      "picture": "8871a5c28f90414208c12d0ca65775276a4d21506b764022a9798fd056639cd1",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "94e038d7d9fcd6c279e7acbf334cef48e18a6b50586add2fac694acaaa39550b",
+      "timing": "e4294a661ec9e7a42014609993100382f4aca8748c4c68daafacbee7bced3b33",
+      "recording": "495f28707272f393fdb1adbea19903086741c6fba56a6fafec3715b41a2c44b5",
+      "pcm": "c89eb85a1b23f3f427a1d0966246ce63622a934ea240d67ff2b03da380479caa",
+      "segment": "28b987d2d492f0a49f7086196a8728fb673b61fffd578ef0e578566f36ad4abe",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        16,
+        23
+      ]
     },
-    {
-      "shot": 17,
-      "title": "把七放到根号里面",
-      "firstCaption": 74,
-      "lastCaption": 78,
-      "start": "03:09.200",
-      "frames": 349,
-      "heading": "粒子轻了七倍，峰会挪多远？",
+    "17": {
       "spoken": "4cd3e885f5ec776f73d1cab0c753ba186531fb87c0e5c0ae6d474c9d9c2d0ece",
-      "take": "0e90941ebcae5b32c450b7ed6e2080226965a2a38562c7e4c269c4abd237d09b",
-      "captions": "a38bb0eb3ce86286918f9f1aff8c06ea31c3d5de536cf73a3bc4d89d168c7165",
-      "screen": "0db112dba0021fe5d2e7e9f8f5273e88679d115dd5aac1aa40f743252c2e6891",
-      "cut": "ac5e620dca3ce49693c1616d5eb2d342ba52b0b03c355a28be42c7e38e0db6e5"
+      "picture": "0d459ac89ff101f6a88832c93e9dc30116279cb905400d1ea199a51841b78183",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "eb0886780b69d2fe2dead90b30ad837b8931f8b3026ee7fa4ac4b2f3a4a8d548",
+      "timing": "60169593dcb47a37546ca6528b99a13ffaad47e2a7e9a9c06ad5b87383b15bb1",
+      "recording": "bb5422290cb4ff7ec166cce58d12b2a8e98e0b4683685a84ece1d33de0cec945",
+      "pcm": "999700fa27b0417146d23f9d799b9108a351089836b2c83c90bd713ec72871a8",
+      "segment": "5fa402a8270b7f4baa9faa4d6804ee8c01eeb43cff3b01df54c890e82be91aa2",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        17,
+        23
+      ]
     },
-    {
-      "shot": 18,
-      "title": "把第二面旗子插上",
-      "firstCaption": 79,
-      "lastCaption": 82,
-      "start": "03:20.833",
-      "frames": 318,
-      "heading": "粒子轻了七倍，峰会挪多远？",
+    "18": {
       "spoken": "85f134b9bd45d9f4ced4b67e3802253bb9feb5a0dd8b98a0bdaf2115c8c955b2",
-      "take": "3fd55b3bd2697fc8cd99076640ee42f9365007718e372db83f21447fa600a302",
-      "captions": "acfd85bba18b4952152064a6a48f650ae050d463921b97e8abf64445f0a96e09",
-      "screen": "dd6780f64bfe205f3867e81a0d0f6191e5153e91ce95a898023f796077126418",
-      "cut": "a4a845e2a398c7f8a0fed7d5c85262b71c5f6d3c4f75bd7b966a5b15e51c6273"
+      "picture": "371b0cb53e33dc4f70ea22a89b0d76f7742bd0aacfed136b45e1acd9c1ce6a90",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "0443e9a022a37084a11fad38920f932fca407fbe60c4f57f91e7100058453a45",
+      "timing": "11234a696b6af1f5f84fdf6261fb9d8abefb3ab6b252b273b12805da050d08dc",
+      "recording": "4f84ec81bc6d40198ece39a1d493f8605979191991ddeeb9ba2bd71b6f2404bd",
+      "pcm": "2da4a7e83b482a4b42e43fb25596046c86998b30d7d6d45fbb4d1745777f218f",
+      "segment": "80cecd48a467ce7bde6f62f5aa99ae994f86c255bb52149603965a08aad52bb2",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        18,
+        23
+      ]
     },
-    {
-      "shot": 19,
-      "title": "山矮了，分子少了吗？",
-      "firstCaption": 83,
-      "lastCaption": 87,
-      "start": "03:31.433",
-      "frames": 371,
-      "heading": "粒子轻了七倍，峰会挪多远？",
+    "19": {
       "spoken": "c7c9db2ae23fad6006bb2f76cb43e855976e415c0d12215bf141076f38ac28ce",
-      "take": "80ea89b562b6d75a40a5c8bf12881f8603a5c84fb9b36c84e8bad67a8f2f22c5",
-      "captions": "0cd07b392b8123d94c262d8e5063a422c06bfb5ba9cc62493cb9dcf6a50e80f5",
-      "screen": "369d96d4685b13d1f4ea7264da9102bcc174bc2cdc61b95f9f0eca2c7a1c37f3",
-      "cut": "edadc54757a132f1e68cf2794871b6704323e87d1e8000d4a3e405be53ddff0a"
+      "picture": "4c770846550f8187aab1dd174c133c1f9af24390df28bb943d54260065c671f4",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "f9e7f48db52b92b650862fc0ec60c8949a3b103bf10b823ff9d8fe09360c5f7f",
+      "timing": "8658a96ead0ad470893870671084366362858455b756074bf2c1ce73deff8aa8",
+      "recording": "d6c4c5c2d3ce484cfd28ebc2cf1e3ab90d4a497bc55c12896ef21396e6f55f63",
+      "pcm": "2dbc37ecdca6691587e5743ec92d5f6e14796b63581c400b75c076215a1e0780",
+      "segment": "02d4a43f27d3155e5d6d146be0041cb4fbfabbdf2b0e79c9657f1877c7969e14",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        19,
+        23
+      ]
     },
-    {
-      "shot": 20,
-      "title": "别拿峰顶当一个格子",
-      "firstCaption": 88,
-      "lastCaption": 92,
-      "start": "03:43.800",
-      "frames": 328,
-      "heading": "下一次拍照，还是这几颗分子吗？",
+    "20": {
       "spoken": "313f75200d7baf52db01a718a8c05a3a1c4060a26a15e9e68c731ff9089a6586",
-      "take": "2bc1b6e9df0c10d22e2e74af46fbf365ec6cc0310252924cf21b5784fa495aeb",
-      "captions": "13493fc37d8c4fd2e77f664032d272934bea0bd72526140cb7f379062a4b8ab8",
-      "screen": "13fad09d38d6ca19610d6ba3c0f72e0f7f954a9823ebeaee35249c9f086f8efb",
-      "cut": "a754195cd7bf75f3b0c2cfdd40aabc98c70094083933c35b14322c0daf16b223"
+      "picture": "5824aa9f113fa49f3184fe490a0ef333c0d91ec4b73ad3f9f5c7fcfa4d7b1454",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "b417663e25cc7452b61da7c9cc1a6ce0e4a1757610c10178c92abad7f6bc464c",
+      "timing": "bac616968b695b7b21e0456b1b1f69c85de2711a08b95757c071289d663f840c",
+      "recording": "199d81a6392bc411fd69907e4e11f020123bb34f12530c64d062219421f89311",
+      "pcm": "432f6456951c7519175aadf7abd2425a967ab513f0e5adb5b280ece8d84eda50",
+      "segment": "03cd112622ee2ff2f6858e0a8ee523b33210a248bf0775c4257b73734520d367",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        20,
+        23
+      ]
     },
-    {
-      "shot": 21,
-      "title": "再拍一次，金点换了档",
-      "firstCaption": 93,
-      "lastCaption": 97,
-      "start": "03:54.733",
-      "frames": 387,
-      "heading": "下一次拍照，还是这几颗分子吗？",
+    "21": {
       "spoken": "1d4c2fd4fd99be17c46238aec22aa7d84e2a3984e9bd547fc3ddf1fd24d135fc",
-      "take": "888fc565f21ce446d75d484210ddce8b015840e4e6d32397d472eb00339f0c7c",
-      "captions": "cde29892a313eacbbf0d29f2c00ace9dd2f0e30330452347ce1da06917f37cf5",
-      "screen": "82f467719675d9c12ae8833dc3cddd6ec6dbabde831adb73429d3b79714104ce",
-      "cut": "b008877a49f18d56579f9194fcd8fabe1a0431daa36dfddbda09f646c06ec8f0"
+      "picture": "9449fc8557e71ad0b33c20d8d9b2431084e80b5a6b8135f3657824fb412050e7",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "7d80e72b8ca531255db63db7248e82a5dcfbe1cb616600317af10103b8755c8b",
+      "timing": "eb5063aee8687c5a81be4269bf490d6558f2510e19684cf6bfc2f59c10e5a1a4",
+      "recording": "0bc00eee30376f225f37b2b6cb32719144e7454bfc566fa2d5d92bcd5a98137b",
+      "pcm": "46471e383a14002fa290189cf0f1a2fe832dcd965813a68550e4384ab3fdedc6",
+      "segment": "1552ccf084ee92faeae46e004bbba3345c10cc66ec0721e9d9d9719367d24672",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        21,
+        23
+      ]
     },
-    {
-      "shot": 22,
-      "title": "一杯真实的空气",
-      "firstCaption": 98,
-      "lastCaption": 102,
-      "start": "04:07.633",
-      "frames": 360,
-      "heading": "下一次拍照，还是这几颗分子吗？",
+    "22": {
       "spoken": "2a60825d52e8d911012672ec9c0dee789f984ea369c12d47b3c81e24a7348f72",
-      "take": "14843b55906ba5528122408a6eb3174546baab33503716d024192a09a934adda",
-      "captions": "122850876eae33bffb9eeb0cd92251a5fd3125300adb7da2ea45daebcd2f39d2",
-      "screen": "525eaf7e4c856996b37f897775df9121e9cb57263daaef7baf3c068c80aab30e",
-      "cut": "fe5f0595b532c089e4ab9b92b2d5a03c646ea16ab283b3689d0fffdea457a938"
+      "picture": "58a45ae308e49753148da2f5fd82f6d990e509f7c3e36c48837c8b66128c0aa5",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "e5a57a584080822fa7539fe3c25bce849d0139502de360afce15429bfc1fdbef",
+      "timing": "57cb0fd991554da9fe3f1d1cec97df98f01de96b0e7f8f9c4d87fea62f82fba3",
+      "recording": "787ec73661c4f6e814e817451cb6ac0720be0ed99ade7da745e0348ef21776d6",
+      "pcm": "8cabcd505493c73da5a537e5a8fe297d8cb44b9f2d3241f7aa77a5bc9d3e7b3d",
+      "segment": "c878d9eb6b22664bab67e79a8a7edccea7cd08fac637193c509e12514679f10c",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        22,
+        23
+      ]
     },
-    {
-      "shot": 23,
-      "title": "换把尺子再分一次",
-      "firstCaption": 103,
-      "lastCaption": 106,
-      "start": "04:19.633",
-      "frames": 387,
-      "heading": "下一次拍照，还是这几颗分子吗？",
+    "23": {
       "spoken": "405aba73b4089e44ab23d25dc46e7580b7372ed5a7c0e635e6b6645978619339",
-      "take": "7e4ed03e6d9bfc7a7a1d4a3787bd0b9dbc9cb2d13eb6c2e0c28bc57ddc36e84a",
-      "captions": "a0089d54a391a4f0d97ba16e240f5a8a9973714d6ab2ba6cd7b86c6aff02fb60",
-      "screen": "81c1bd3639b7c508ef34a0fb5bd508795c0d1d76ee602cb8649c41e9508492da",
-      "cut": "a53b561c3ae1eaf68c561361359733d79ef5db694e81e219130821b353148a32"
+      "picture": "af79943581983d5cd007c95e7dabf58b86a8d179bf349087aee04e4b29caa8a0",
+      "numbers": "6e2a486d52ded17d9c41f0cf2005e3925fcf7fd32d8a8790790cfef47b85383a",
+      "captions": "972b1b294338e12569cf5a3f5b0d0e7976a93ea86ef42a37af2312781515a427",
+      "timing": "3b5f26d7ddd307452217a860117104c0778e6fd802e51cb9680c280142e41083",
+      "recording": "e68c92a4ad3386a8c0ee183392ea77d13bfac1ef92b2e76f213d78d794b7547b",
+      "pcm": "d672037459fc0fa929de16762b961dc5e76d468d5b61140a6c7af92485fa389d",
+      "segment": "69281f7eee64caa8fcad68cf19698e2f0830e616bd03a635207f698789a657e9",
+      "gain": 8.5,
+      "shared": "99883ee64fafb279ef3fa07933abdbbc66f7b203a4de6b4e55fb9edefdd5d8cf",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        23,
+        23
+      ]
     }
-  ],
-  "opening": "b98c955d6675eb4ce993db3cd37b40cc69f872f74a4ffc5fa1f52ddb5138aa37",
-  "chapters": "d594c6ec3a5ad1259288acbd201a9fc6f3852a1ddd3ed67f3dfd2c8a05579206",
-  "cover": "22c5c1d8df951b60ebf2d90c936d6bfb6dd0d8fbaf90a2eed663bc53eafd4ace",
-  "practice": "3eb819fa92249faa75a0a821694f0c46b14646a3fbd9d657695df44a5d1706ff",
-  "model": "c667f0187d49d7b86947b8b1f83fbe76c97e8c25b4955614f9d2d260e826cd51",
-  "drawing": "3d160b6277e4494e278c3240d909075825d96b73f204ffd81a9a9879064a0d33",
-  "whiteboard": "dfa6b813a9c6e1ffafb0c635b49cf3b72c74e48cd13f087226f26a0ffaf16c75",
-  "gain": 8.5
+  }
 }

@@ -1,367 +1,677 @@
 {
+  "schema": 1,
   "episode": "ep010-fx6-s1.6",
   "version": "v1.0.0",
-  "article": "pcx-022",
-  "sections": [
-    {
-      "heading": "从大堂到楼上，气压少了多少？",
-      "sha256": "ea5b80debda0d0db257d163969ca47c42e740114951472de353b51cefa7f12c6"
-    },
-    {
-      "heading": "下面的空气，为什么压得更紧？",
-      "sha256": "1ebd59d73cb87543b000d25694832ee918f004ca150a7ba910fbc73bacf4c6d1"
-    },
-    {
-      "heading": "一米高的空气，能让读数差多少？",
-      "sha256": "c52e1972364b5771baa01567edd01ad16392a70f0a3227690e7375b4ebbc1cb1"
-    },
-    {
-      "heading": "能把每米十一点八帕一直乘上去吗？",
-      "sha256": "b2d5f97be21f621121689e40778671caf1ae94b426362efbeefd8b4c02c0b3bd"
-    },
-    {
-      "heading": "三百五十帕，仔细算是多少米？",
-      "sha256": "5e8f899cbef3ddfc8533171a168903317ec79e4eb5faca1bd4677ca5c6618340"
-    },
-    {
-      "heading": "人没动，气压能让手机多算一层吗？",
-      "sha256": "e08b490db8f31cd5efec5646d2df9a23c75eda94f14e419a3b9dc35b58b3e31e"
-    },
-    {
-      "heading": "怎么知道这趟测量靠不靠谱？",
-      "sha256": "2a8975c938713631be1a8a3cee7505841fcc2e73089fc8f1e6d1bb2d794d35d7"
-    }
+  "order": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
   ],
-  "shots": [
-    {
-      "shot": 1,
-      "title": "先藏起楼层数",
-      "firstCaption": 1,
-      "lastCaption": 5,
-      "start": "00:00.000",
-      "frames": 354,
-      "heading": "从大堂到楼上，气压少了多少？",
+  "retired": [],
+  "shots": {
+    "1": {
       "spoken": "b0b5caec6e4c11df86a832350d3576d86d3ba469ec88ed4b0788644524358141",
-      "take": "9deda839daa0188bab9e2ac30192f2874da4945e293f4f2accd4e933ff14d3c7",
-      "captions": "e74742b6b2eaff679d1638b9666e6156617b0973f8ef6432004bd7bc512bcc35",
-      "screen": "24c4d8e9898ffd85b87dd494eb1053b953ceabe9c7103d2b9cbbb441eb5ff30b",
-      "cut": "ee262f5b4f2eba47e250d94a0408f0b8464d607abd8bf25fb91c19f7e8129c4c"
+      "picture": "aa0c8829580428974b4ebaeaf96e9e8887ab31d42051ce19b45792d4fd049193",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "44cdf3bb83f633738af54b7d0bd44bf8d5aa4cfb52772145210dc29cb4872b66",
+      "timing": "3677959ae482d6e2e869dd33b24cbc8aa54d1b0a6e9b8547f469f569e00bb665",
+      "recording": "53cdaded2bd533ee0555c9d206da76e641e18e9eb2ae8904e20ca4c0f3d472c4",
+      "pcm": "19c46cccfaafd26a28d0349edaffb5ccfa3300e807d78d04b9129a8f96b674a0",
+      "segment": "065e9ca5758399dcd50b54546327d0f014a573a2f3f837f9dd88246a96b1f809",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        1,
+        23
+      ]
     },
-    {
-      "shot": 2,
-      "title": "等门开，再读一次",
-      "firstCaption": 6,
-      "lastCaption": 9,
-      "start": "00:11.800",
-      "frames": 334,
-      "heading": "从大堂到楼上，气压少了多少？",
+    "2": {
       "spoken": "bc3dd27e8913dc381d1ab1928c104e729b5beb99b373ea4af04f9c155442b383",
-      "take": "adf16b8d0cccffb4eb60d9fdf63716cc383bceeff01ea3b73a09cdbb7a37c684",
-      "captions": "fcfc2b776e2c2f84242c3bb2a2a157c274130035f6233bf7e76aba59617c3a20",
-      "screen": "90e6f0781679db20053eae51aa969eeb0303b92d1ba160191b2bc3c1bbf50ce8",
-      "cut": "a5afd9abd9090e4c0b774da6bc74e00222c7a00e4b334a463673e86f9b530a42"
+      "picture": "8c6c200cbbd3bc245b89135bef566ac126389d450f970ebc071d9312861788b5",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "f22ac9869d791c6931b921b516d27c34aa96b83b2a7fedf30ce11d8dba5a12dc",
+      "timing": "7dca3bc30309b5899a2d8c1bcdc40a9b30d9b7255ed3add87d3f66c9f5d073de",
+      "recording": "d14f740be3d196ab832fcf3436e9518553efea64cbde761f04261bba1810bd50",
+      "pcm": "a3363a68683266005ddd4a359889aec0af448144499337b290e69c2daaedbb77",
+      "segment": "cfcb6fbee23dcd5f24479e1843ecbd4b7bf97dc350e50b0fd4e2e858ec91f477",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        2,
+        23
+      ]
     },
-    {
-      "shot": 3,
-      "title": "少了小小一截",
-      "firstCaption": 10,
-      "lastCaption": 14,
-      "start": "00:22.933",
-      "frames": 382,
-      "heading": "从大堂到楼上，气压少了多少？",
+    "3": {
       "spoken": "c4b2453b0711ec935a30515d098bb9c117394ab8773821e0e45ed42017768a1a",
-      "take": "78e3ec9dbafb395a16d992d613796fd8c04f987803fcc34d12dbcdee45bc6d46",
-      "captions": "7ec5f48128865a5be188c333197860f525d221e7e52998869531a6d33b91a34f",
-      "screen": "5390ac266aba2b92749b2f842f74b63484dd8521ea1a73c20bcb3a1efdcf4a67",
-      "cut": "bed70742395ca59e0e9646526412b6bdc3b8b8b044b58ec9a8b721ad90a7671e"
+      "picture": "bc181ff45dbec18247506c03a2499cb55d3191634a4c89fc3ea45c7020e42855",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "ffdf4b5e9238908353af11a74bf5bf31e5119c4b25d7be8f278b8d01c48bd72b",
+      "timing": "1473c135d28ed1d142f52a5bd76d12923dae551080a3b38a30d0a5f59886addc",
+      "recording": "6ae1ddfe6f5ff6b9ba16eec59b4d75b9d2284e112d820f2481167a09582449ba",
+      "pcm": "1b5ec30054430f76ebbc7417370d7de77ba4b5c38c4ac8eb8cb0b30fdebd8aef",
+      "segment": "c4cab5edffc4bcaede7046fe1b4f1fc0c2ad0593b06d5a75ed6d2183058b81f0",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        3,
+        23
+      ]
     },
-    {
-      "shot": 4,
-      "title": "楼里藏着一根柱子",
-      "firstCaption": 15,
-      "lastCaption": 18,
-      "start": "00:35.667",
-      "frames": 334,
-      "heading": "下面的空气，为什么压得更紧？",
+    "4": {
       "spoken": "e7a0e1e724108e2f905d8f44ed1f1892d5a2ab310063c366d14f824f0e3babec",
-      "take": "f11bfc4ab505a22e74caef164cbe3608bbe8739772f0c3405eadcbb69abdac95",
-      "captions": "fc707c4ed3173e27ad6ca070d558474fb15bd5405681e0bdca859868c6dd810b",
-      "screen": "5eb64d1fefba86109c3ea53e4f987d0afbaf138c6def23d52b028810367e0137",
-      "cut": "b807b37df1b3517a5abecc72a63d854c4ad51e2c6f0cf7d32bc786bf75b7449f"
+      "picture": "3f1786fe0d33689acc08203191e04f5a640dac3899b9e709c9a7bb04f06033e1",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "19b740fb42b13a5021f5a55cf75fdf1799f9c9d4e0f7bcf70c55026fff8a9cea",
+      "timing": "dbe0b4b0be3b0eadd04abeebc4d25c04bd55dcc016a3c9bad06e1f9e67e2a53f",
+      "recording": "311f7844e81a8d9de06cef78f0c0b58c64359b1c6146e3300adf42ca0675f601",
+      "pcm": "384d0c37f4800b7f9ca0a124398a5a110b621a33f162061b28cc549b5b5b2ff9",
+      "segment": "b618d87a51da226b4d140e539e9a080d64c7717408bcd31c99a277466c04a1c6",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        4,
+        23
+      ]
     },
-    {
-      "shot": 5,
-      "title": "让一小片空气浮在中间",
-      "firstCaption": 19,
-      "lastCaption": 23,
-      "start": "00:46.800",
-      "frames": 342,
-      "heading": "下面的空气，为什么压得更紧？",
+    "5": {
       "spoken": "2615c176ffa96ed5a46cbb292e3dd48509a3d74c874585e357bc2a9b9d80554d",
-      "take": "3564e937406d29ef67b8413bc3dbdb50efef75d75d50df8b867c4840dbfcb309",
-      "captions": "76d5672753ecb4b27046f623ce52271debb9e796745125879560950b52e36f69",
-      "screen": "f8f2c1aa34e360d948e98884b01704a4f71c4fa91d6a41e6e3712e7d0e275dd7",
-      "cut": "9f2ec096b7af450e4959586727956f56f48423244e78cfda9f916d9111c058df"
+      "picture": "81a1b30a48b954ca960986f17a5bb9a116115d2f0a71cf8a27f07d970bdf6859",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "e3af65a56913f836feb45e54defe8f3b574d94b17bade5df0c28021c2340f7ee",
+      "timing": "e04735881467036d48859eca8eb477c01c09db8e003323ab619cf3daa3c7316c",
+      "recording": "09e99d052bb732df26512823363bc0e22f62ba4a32ee4396382618b03d750648",
+      "pcm": "3444ccc1dfcc2c8a3f83c46e32ed0c7f0606625427392501f990a0a03b7f021b",
+      "segment": "ef54efc5938eddb56d88625e70f0db0b8364f4f647016c9cd20d95ed07876109",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        5,
+        23
+      ]
     },
-    {
-      "shot": 6,
-      "title": "三支箭头平衡",
-      "firstCaption": 24,
-      "lastCaption": 27,
-      "start": "00:58.200",
-      "frames": 325,
-      "heading": "下面的空气，为什么压得更紧？",
+    "6": {
       "spoken": "bf0b2ddaa28aaaeb50a856b3d5febd0b9b0c09ddd25df4b48560ff7f12740602",
-      "take": "b6d515eb718a00fd982d021f071ae7c8055b073d8477213cc1e8b6c50db58f31",
-      "captions": "6b7079c9655184bea69d526b368239106f3321a505aa459c0f944f1485efe1a5",
-      "screen": "2d26b2095490c6e3ea2a30a6feb7f84d891cddfc7bac98af05da6a714ad727ca",
-      "cut": "559f78a0531162b476474c94b5ac3cd6be76d9b499f206351e90c2652f47bfe3"
+      "picture": "9794ed6664c786ac4cd1e30973e7ce3733cf0d4fd545031b5b626b84970cf5c7",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "eda55673fa067700724efa47ac11fe1455295698ae274bd72af5f62d1127583b",
+      "timing": "af7fcf6188326869afe615518d905f53386edefcb583e67499d5b8c67bf34477",
+      "recording": "c3aa8f69ffa91f097a23ccc09dc97b2788c0c9c1c8a3b7997b25817ae601b6b0",
+      "pcm": "dec0fe77b0f028e4c4a10ee18a9736887b4c7f33bf31eb065586e8bd9327afb4",
+      "segment": "9d156259409aa27402bc740eedf0a5ebda81008a76ecf28b7b6c080febd8858a",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        6,
+        23
+      ]
     },
-    {
-      "shot": 7,
-      "title": "面积可以约掉",
-      "firstCaption": 28,
-      "lastCaption": 31,
-      "start": "01:09.033",
-      "frames": 338,
-      "heading": "下面的空气，为什么压得更紧？",
+    "7": {
       "spoken": "23827a4c821bd539cc83e098093d2cdce70c6d501e1cf0dc5e2ff4233babb54a",
-      "take": "ed7edea7e35afc57968c57b11987259cd8592db0c6873cdffaa5657418bde0d8",
-      "captions": "f7d4f117aac9801de381c271896ad6922cc1a728b2ce73aef2419e99c120b1e3",
-      "screen": "8748e4c103fd60e66ea587b415f84dac33353c7b065bfa10f92af7b3169d82f1",
-      "cut": "538cb57cc3b80e77f5946b320eae2dbd1e5540c9687fcd5c94c59563e83cf88c"
+      "picture": "273cf2cecccddf93eb1208c41b8bdfc718bbd7a895cd9dbee2bc04b77bae39f2",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "97e91ab80d73b0a10110dbdeb9cd3a14db4fd4f16c6ed8f77bd664fcd1e28835",
+      "timing": "b4ecbd60506b74d3fb7f7cac6e3550140d6c32e632afad7023205f89ecc5d046",
+      "recording": "1d5d469105eec3e7a1d68e2f00f2377230b1e14873a7134ff11eda7c2d31d5c4",
+      "pcm": "abe2b395efa3718ae12679cb035979731a51f226f6d0d1952cc66cf03c14d62b",
+      "segment": "76134e93d91838fb5430e5f313229ff041eddadd1b40f73060b11c560559a639",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        7,
+        23
+      ]
     },
-    {
-      "shot": 8,
-      "title": "拿一平方米做底",
-      "firstCaption": 32,
-      "lastCaption": 36,
-      "start": "01:20.300",
-      "frames": 356,
-      "heading": "一米高的空气，能让读数差多少？",
+    "8": {
       "spoken": "2f8a8fa9fa50b0602460c5ab365f183d148ae91061b86540fcecbea3ec0f19bf",
-      "take": "7a39cc3fef0ff3a06984ed3a68862c6503b270e9c8b55ed2c17bfa5dd175fa14",
-      "captions": "567e13b75f9abb6d2887c2827efdfb2e9718e07112700b152d13975efe843969",
-      "screen": "d379d552d8a856994212cd46295c224f9e5f12188ba80a85cdb1a292914bec23",
-      "cut": "ebc8e95927cddf91d62971d60a54c893139bed3d5dc726af3478a514bcfd7e67"
+      "picture": "a60d212266fd943b1dfb2ac0c84e3fdc851b5bf58ca59de5a608da7fbad06e65",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "3e454ed3068b760cc0d4ae027a50a05fc117a840a5e1aa8551d9a0ecef371321",
+      "timing": "ed92c510a8fd145ed46700d5a7571692c0655cd1862e025a58646cf3a72b8d12",
+      "recording": "8e4027790828a6ca41a26f36804e407e07e794ef8ede2010df6332ef48306b0b",
+      "pcm": "562d13fdf36d538f9ab5e6a42d0e8ff654f064792b8a6b6093a0444ef857e69f",
+      "segment": "32c1dbdeda6e0dc387ba8ffe19073022526ba1e75d394bcb5b7a16a642ce0cd9",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        8,
+        23
+      ]
     },
-    {
-      "shot": 9,
-      "title": "一层楼差几个帕？",
-      "firstCaption": 37,
-      "lastCaption": 41,
-      "start": "01:32.167",
-      "frames": 370,
-      "heading": "一米高的空气，能让读数差多少？",
+    "9": {
       "spoken": "f24d14e27c2f2044d13dabc7ca2b5509f1c1a691776bcb8132227cf3aaed2abe",
-      "take": "fe554a1db6d6ca0fa589df2dc53da575255caba8f1fa985224674fb17b4f87a1",
-      "captions": "b1110f92029929bb0830d1a0cd762f3ae96c44a9b7bf1af2ef2723e73a376101",
-      "screen": "50ff77e96995e74bc56d1c0f4158aa5803e6046d208dc80a577d39c739a85f8e",
-      "cut": "0f16e60d19b0ab76bd7aa063b8f9ee773615bb6202591172b5f769ec27fb2b10"
+      "picture": "90d4cd1da8e26a8056e36f34e0caf470dd7425e4d83c23f4e6e7bdc656175d4d",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "6765445b45c6a4d12f03910c638c817725e6704c0d4f2c849d8795b14c504144",
+      "timing": "a520aa04645e41e00a7624c742fe9b51182e6f8f64f8b0258ea0efd0babad58f",
+      "recording": "58e869e4f90574b7d2cbcb8077060fe3bdc3df629dcae653b3f99845444c0604",
+      "pcm": "f805c050f20e2b3e822807e5b48812a63ef0e642b7a19143d138c5f1dbefe46e",
+      "segment": "3b1fceb14f3c840f64fe47d8cdd732cb45b5cb2126e66365ce58d74000c585ea",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        9,
+        23
+      ]
     },
-    {
-      "shot": 10,
-      "title": "先有个数量级",
-      "firstCaption": 42,
-      "lastCaption": 46,
-      "start": "01:44.500",
-      "frames": 347,
-      "heading": "一米高的空气，能让读数差多少？",
+    "10": {
       "spoken": "06f61eafd3b6583fabf78f9efdd707313de1725d13556309b3236a9974fe6478",
-      "take": "dccceb9efd0caf661303dda1fbc30fc28a714abbedecfbddfbf2017ca130e783",
-      "captions": "1d763135bb09b7909760827e91e2b784087cf84511dedf9ddcf25852cea4d119",
-      "screen": "747cf23aa1cf7f3bff818d9d8c4001822eb6975ba0c037f18566a3b829dc7ee5",
-      "cut": "faf69942df5bc7a4c825dcf33b67b4dcebecc8e231285fbd5508ec14cac8e79d"
+      "picture": "b1f0d88200c8576f34e3eec4cb16525d3166985293e0accee26885c20b1d45ba",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "ec2add6ec242f70d6f7115684ad183271b1ab5e0eda78b556cc62d833bb51b89",
+      "timing": "17ee8c29ad9eb3d84bb4ae11ac3ed6d3e2f87a1c4356e84a5395d6ce91065f9e",
+      "recording": "c7a7194544d4505160968763d59ba405ffcab3be6954158bb8b9e1976d2204bb",
+      "pcm": "5109d3f91a9d2fbe659bdef22bc632d1a4eaef5d038d5329c822dd91257a29e1",
+      "segment": "ebdd35eb6fba9c6e25e71fe720c98b4f0f6eaf7e16fec7251e7aa0a24e694846",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        10,
+        23
+      ]
     },
-    {
-      "shot": 11,
-      "title": "把楼拉成山",
-      "firstCaption": 47,
-      "lastCaption": 51,
-      "start": "01:56.067",
-      "frames": 320,
-      "heading": "能把每米十一点八帕一直乘上去吗？",
+    "11": {
       "spoken": "ea60bede2eba95bca35e13a18b6050083393ac6d1e6c7083d84293b4732717fc",
-      "take": "a3a723597417ae9ea1edce25afd2622d6c4f96d3cc6ca895164e561c5b91725c",
-      "captions": "ce9c7f9764e809c423a93af7cde8c9e8fbe8d83c1d8a7d8ca1b21618d414a630",
-      "screen": "a97ba96117d3c328d4e8b344b1eeb7068b3231a9a2e5919616914de76de9c772",
-      "cut": "8b73c1e7a90df527be32417f77b04c2cc1c8343a11d13b71c47201a0b99fd550"
+      "picture": "9db6061504bb3635396637d1a001669a24ac8c57b96cb4f464a74e7a74b551b0",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "6886dd9581ae27f34250dfe4b92dab36f0e3286ff896d403df24538e5f32bfbc",
+      "timing": "9fb7e8e1025117d72f0fab7aa7c16b3ce9d6e0d351ef7272ad6549f113c54163",
+      "recording": "639b8f8685ffb3f46f3b5b1b3eb8b0c67b4b3d5d3f178ff1ed80ac1af673e6b1",
+      "pcm": "a0364674332b3e2c7481b0eb35d492f3d1fc4127f40d6222faca3c82af194a0c",
+      "segment": "bbf5c0116f93b6f8131d675d65624f2ce27f3b098b2ef7cf74bb84abd3feaa01",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        11,
+        23
+      ]
     },
-    {
-      "shot": 12,
-      "title": "往上一步扣的是比例",
-      "firstCaption": 52,
-      "lastCaption": 56,
-      "start": "02:06.733",
-      "frames": 371,
-      "heading": "能把每米十一点八帕一直乘上去吗？",
+    "12": {
       "spoken": "78560256885bc04c0a8aab2a6fe06618a1196eb9d6f0b97dd8c21f1721f383e4",
-      "take": "f5b18979acecc6917f946fe3d4160af851c6ccd33426dcf248ff0ee1bea7c699",
-      "captions": "405932220f85cb4274c6e4c0dd0d90331bdf489056dd512a3cd56e8510a403f0",
-      "screen": "78b49eafb2baf3e344efb5ec34532c01c62292ec0b640ba3d7387edb185d21b7",
-      "cut": "48aa3a31e772060227988e5e69ba6c57ea6ca47473bfddf75ef548c406f3cbd3"
+      "picture": "65732ea80b25fed7e6b2b472b9ca454c6193914a93617a93814cc1f4c3748ae7",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "6782d3c93ca836a793e5e397f7bc3eb01dd0904fffec0a24b1a2334ef4cad5eb",
+      "timing": "88df46b7e95ec26cd68a1fb81e0fc26d953a8675453156a7824245513a289346",
+      "recording": "2899be0977260b622d8c6b96689b4a7a4759cbed4762bf2576ac36b58843403e",
+      "pcm": "4a43c2eb29707c9345dfdaf6da4c1c637ac4099621431bfb02890e9753f054ee",
+      "segment": "a642072f59a83e424256044f3cddf283d4bff4e3076f2ad52f0a7ca1cc259641",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        12,
+        23
+      ]
     },
-    {
-      "shot": 13,
-      "title": "用一条弯线把薄片接起来",
-      "firstCaption": 57,
-      "lastCaption": 60,
-      "start": "02:19.100",
-      "frames": 328,
-      "heading": "能把每米十一点八帕一直乘上去吗？",
+    "13": {
       "spoken": "dca55ff3a49b5dbbf4fd087f8856227b6c138466d330caffc3d50382323915ee",
-      "take": "d11fddfef3864df69fe89a18a59db8b71e8f7ce631384831e8236ccb2e84a3f3",
-      "captions": "78b05c08516340277761d4452151fa9fdfb0d9d6a0c1771fa600f9007bdb0bca",
-      "screen": "b5518bcfef78e527ef1b05a04c65913ad75d84dabef2a0d7b342e1ae3da08926",
-      "cut": "8077b311bf6e8e09d582d071546df39222702e4f303c63ad038be1724cfab526"
+      "picture": "b6904dc215f853f459e1fae98b74d655af1c6e47325d77a6458390d1d52fc9c8",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "e10786f4f3291bbf94807fff1f2a8e22a69cd1f22422b9c2e5b9657b319909ba",
+      "timing": "bc0e3af9929877d5f68b3842efbaf20464c4aef23ed51b7595efae96d2866647",
+      "recording": "de9c10b3037f8190db4de47dc29af31d3f6f0d447de6b282d11ab2b7cd3e9c99",
+      "pcm": "057b39e9a2c62f9c75d9f3e00afc1f6b3b79004ded81074dd951fc9022f4457b",
+      "segment": "12f1f285b3b81941850689773e1d3fe97ef219ae1500f5e745059cd66b9c5e1b",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        13,
+        23
+      ]
     },
-    {
-      "shot": 14,
-      "title": "把高度从指数里取出来",
-      "firstCaption": 61,
-      "lastCaption": 65,
-      "start": "02:30.033",
-      "frames": 380,
-      "heading": "能把每米十一点八帕一直乘上去吗？",
+    "14": {
       "spoken": "8139d0d34f807901494c92ddf63723529f345c88a0fef48f2c7c3103404c554c",
-      "take": "dbaacbd6c3cc9a1d4d950c4e3b8a3de0cc18ec5770c775d0b3d5bd756dbca50b",
-      "captions": "e3f7a2ce6c256dcf2a0f6f324053b04ac0a5d8baf00adcc9cc4ef11d1c336012",
-      "screen": "df6294ea69085680fa5975e58a5c0e2d6884cda9e8297118aa9f5d7753eb707a",
-      "cut": "8aa7784647eebd1da7fe2ba6212525b7c89000359aa54853a26c2d5fb8e51527"
+      "picture": "977c5e68ce30b9e5b799fb7c0330f70b3df01309a66ccd971dcb48bf11877175",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "a29f533a95e28bfde4442d30c69a886b1bc79d0af59eabb127f8beb7a4079e39",
+      "timing": "a9f787b012889200f08db4c1941e46ff28c60c89ccfa6e7fa0f2e3b82b394690",
+      "recording": "dc66fb253d77cff8209e89cf33c224c97c7c1b6b74c8b6661c3f8a0fa896420a",
+      "pcm": "b51d4c5800c3b9f8c2d6146cd8d7e9215b7ad5f41c6e1ee4a468bbcb60468e03",
+      "segment": "2635ae8866adcab9f0fc72ab198177aada5eed694e873bb9d635b62929c44e45",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        14,
+        23
+      ]
     },
-    {
-      "shot": 15,
-      "title": "先算前面这把长尺",
-      "firstCaption": 66,
-      "lastCaption": 70,
-      "start": "02:42.700",
-      "frames": 378,
-      "heading": "三百五十帕，仔细算是多少米？",
+    "15": {
       "spoken": "f9c5df68ec5c4993f87ef2b292ebbc15f74f3523e7cfb18212ee6dd1573ed321",
-      "take": "3c7c7b13214a9798833b1fbaee513dc6a306f9f476612c9f8f38efd44fa7424a",
-      "captions": "807141dc4ceceea7317062e6799029a9a61f3806ac5ab8ea33ff01da9a1887ae",
-      "screen": "a9e8538ec7f7def44c7253afb8c94e7127c60e4f2c3f61c9fc4f0d19cc8ed396",
-      "cut": "91bc733624d38239b5cbdb7f64e20aafab07d672021500ad155d8c5724745473"
+      "picture": "c302d52e28da78237040f625cd9b36145b64d1d7e4ef7b140d2ddbeea7e59856",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "cd531545461a611f551da067a691f62745f284563d4c432fe93d14c05c907a01",
+      "timing": "1a6cb2c856c97f518f8c9325a0b837846ed72206fc60810a09026e0820858cda",
+      "recording": "459e5b427af8f663278f3275bbc70a35696972b23c0080150ec3a682390e9917",
+      "pcm": "4b732976acd4caa5a3084f2e8dbb40df9fe42926b756a6b66db6fff284098276",
+      "segment": "2c2428641b845c7b2eb806b1e9f331b86f0c5dfeda3f0f751090c5923ead53ca",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        15,
+        23
+      ]
     },
-    {
-      "shot": 16,
-      "title": "一个很接近一的比值",
-      "firstCaption": 71,
-      "lastCaption": 75,
-      "start": "02:55.300",
-      "frames": 361,
-      "heading": "三百五十帕，仔细算是多少米？",
+    "16": {
       "spoken": "4714dd6494a664f2264058b3251d98afc28cb417af684708d283d473134dfc75",
-      "take": "ce577abd97e580847a3899c2984cdeba47f8139231c8a2fff653cb475d71f9cc",
-      "captions": "f5707d709be912f61928f11767476c1d7c05abd4bf297797c2e7e496580ff0ea",
-      "screen": "e9d09b3532281fd6fec324f0bfabd53edd454e99905b42864505fb69f460f5a0",
-      "cut": "c8e84d2872ecf95d7dc2f4e27d16c80da218494222557caa0d8b9011718d5000"
+      "picture": "2478858cf51564eff5fe4e8743c6ed07f089509070b4182b9e2db7e009f86f53",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "ce0174a4af4a9501eb67e708c69ecefe9ab15a2b3cb938de8958e690f7801910",
+      "timing": "4ae1f6753bd038f80cc6918738f833304e8e89c45fb54de9191e37e1b202ae2f",
+      "recording": "58d2da6cd23bddbf4791207e8ff6dc22dcc31a4ee9037ae6192025409b8507b7",
+      "pcm": "2f812b4f0860f9ac35127b3012ec7bb9169b20ca0c1030ef82967e728e08b0fe",
+      "segment": "a1bd8d4db73bbcd1481b7fc010feb34918e635938399d1cbdf371cbc43a7748d",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        16,
+        23
+      ]
     },
-    {
-      "shot": 17,
-      "title": "跟心算对一对",
-      "firstCaption": 76,
-      "lastCaption": 79,
-      "start": "03:07.333",
-      "frames": 363,
-      "heading": "三百五十帕，仔细算是多少米？",
+    "17": {
       "spoken": "d1775ae7999cb3d4d3f92046b34dc20a9cb90d6b972694f67379bd2399ccc9ec",
-      "take": "1406cda09ca5449a02336c0b764cef7cb8b08dcbbb8ab1c33516078b6257373d",
-      "captions": "8205905b90ce2211246925120d6375fe21d042073ec1df3f4b86f4fc5450feba",
-      "screen": "9fec0dfa91a68aa6ad683b70397078137b3ae9c0f636ad1a27a432b86dbdd2a0",
-      "cut": "9f74c6ab9f1a6912161533720bdbf303f81db68ce9f1becc0bb806df36f47760"
+      "picture": "553f5e08dec8728c9b732334833b49b2cf1556b9ba6b35b3c15bca8da24d3bd3",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "77abd19077c93d9d3403a0490d0e4fdf1b0906fe7cb199f6b9e1d6cb8a74bec8",
+      "timing": "8876876d03726c7029740501fa552a75d3d7a68fa7732310002c465007308dfb",
+      "recording": "40ecd0593dc197927a82e763eb1846d7fdeb023c7a03343bab73602ed1607dbe",
+      "pcm": "482d0cd632f71a08b73940f6699de801347cc0c21ecc3b5400159584ccd7bfce",
+      "segment": "bf57edf2d8f360223f8eb19856e55a0754dc5e260533d949ff4ff4f1fffccf8b",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        17,
+        23
+      ]
     },
-    {
-      "shot": 18,
-      "title": "反过来，下楼呢？",
-      "firstCaption": 80,
-      "lastCaption": 84,
-      "start": "03:19.433",
-      "frames": 327,
-      "heading": "三百五十帕，仔细算是多少米？",
+    "18": {
       "spoken": "7abc37af5043a7516417aaacc0079dc7b9f5475fe330af226528c7d5c348c354",
-      "take": "1fde80044be607edabf4c64c06b53ee5f7d5a2d17c372ce43f359867c11b18e5",
-      "captions": "f6515a223f5afdc5bedbe539c0400543f5524dbdf759e2ce40c5f8925eaf1795",
-      "screen": "acc20bbe4df6c6da7bdbf461c672b5189684bc240293d1a45fcc6d505de0a894",
-      "cut": "358dc92af8a6b6c87412c1c25e0005d6b4e009d71e15dcde308a3c7a7ee98e65"
+      "picture": "b3854cdf75a18f2ffc81ad40de87fc94f0322929750ac84c4ac7b422d0c75b86",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "cb4bd038b991fd0cc64f8273375d144cf9b73c680c154db678a8d0e3370bc834",
+      "timing": "302cd751d9d80e9221255db5a3fb7873fc2f131cef60f4759d191928e1925a57",
+      "recording": "14098c2bb59fbc4d660036233edcec9813976f35db5630a87dc1c9f4663ec4a8",
+      "pcm": "94ee5504dac6c8a92de4ae02b45b917d72eb42b791181a839a980de844b8d25e",
+      "segment": "926a3f820b8bd4310f08bee248f1aaf747e382a4288cebd538e75a4a6d92362e",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        18,
+        23
+      ]
     },
-    {
-      "shot": 19,
-      "title": "同一高度，忽然少了五十帕",
-      "firstCaption": 85,
-      "lastCaption": 89,
-      "start": "03:30.333",
-      "frames": 354,
-      "heading": "人没动，气压能让手机多算一层吗？",
+    "19": {
       "spoken": "c821639c7ebddad156f1b45f3e8670aed242857c4327f85266e1cf9f7fcd0314",
-      "take": "ac06b83a94d4c1d9a5001d919d965ba399d56accd0d9c011c2ed870ba5220ab7",
-      "captions": "e256cf3dab2e2598e241040a4186f9942aee3b9d1397ceb2d07f2b0a4efaadeb",
-      "screen": "cd6cac53646f25e4d5b8e5c393a94d96f555832f097679d2f6a1c3882940af70",
-      "cut": "ff959b7d446add92d2db5fedebbee58cd1b660d33c298ee12200bb48a8922840"
+      "picture": "6a8699a5cae6a62545b32fb9612b19290d12928062c1ed4769c62eccac255d89",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "b0e4b20ea1f71c0f98dbd1cb4488d991b449d6a669030ffa0e4bcb0eeee2c2f7",
+      "timing": "53102221f4564bc4ae434c63b5a24daf71d0f222c60dca530b1cc4b1a098486b",
+      "recording": "10069bc2ffe14a30cccd1150d8f5af55a3e90cfeba809b18b7eff72df0d2a4d9",
+      "pcm": "402c95c0d08f40f7a1708d7b0cc4bb9a79c91198cc99a3dc8ad5932561a54492",
+      "segment": "dd3ecb81be31fe402044709052118ccab2e375c1ec71008721aa7adaa457db2d",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        19,
+        23
+      ]
     },
-    {
-      "shot": 20,
-      "title": "会凭空多出一层吗？",
-      "firstCaption": 90,
-      "lastCaption": 94,
-      "start": "03:42.133",
-      "frames": 344,
-      "heading": "人没动，气压能让手机多算一层吗？",
+    "20": {
       "spoken": "9461efbc361c2e10f177e6bfaa29a9ff15edcc1694ebd54e95984d18a9935080",
-      "take": "3bc6f99c3469ed345fa841292be04013bbcbbb612f1a9a4cf22d71b33ed488b1",
-      "captions": "c673a66ee37208da680a0ddd5388e70796b05179d6644d183524d8c22937cb71",
-      "screen": "321751c13cd6b0d72e74b75b6b74eabee9f59054743333f06b349e5f450f98a7",
-      "cut": "2965350d34c4918f00d298e6be358020818c57a0f0e908056edfb742edcd8104"
+      "picture": "1c516d17f818d1acdc76c4b757260778314df1e5a1c5a94b609917f51fa7d286",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "67bae7fc6aa3ef2e59c3593ee4703a592adb388d06d9bc007604ad9960710ab5",
+      "timing": "f9b1efa29fd700866efdb8405cfffbe7ac7cd4cedef64123efd5142c87ceacbf",
+      "recording": "d8b82c288bc2cc6087188350ca3167a39bafaf179441eb1ae14272a51508bdf2",
+      "pcm": "0f99ccc0e92f5c8bd6e34dbedb983336b42a069d3c74cfbb9beba6c5c18d1b8a",
+      "segment": "44e7c1f950bc256305cf1eeaa2bcb894e73a98620946e50a8bc6ec0555a64842",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        20,
+        23
+      ]
     },
-    {
-      "shot": 21,
-      "title": "去一趟，还要回一趟",
-      "firstCaption": 95,
-      "lastCaption": 99,
-      "start": "03:53.600",
-      "frames": 369,
-      "heading": "怎么知道这趟测量靠不靠谱？",
+    "21": {
       "spoken": "7a3ddaffd87bd082e6290d3a15ea669fe6d817f7a7ae1ea9d33847db4dee3c50",
-      "take": "435246309663500f482149b9a47d8cc2476ce3d62d562c7597a7cacfb485279c",
-      "captions": "d145059f11c5414c07150e1d9f95aa2a1afbdd8717b9d330a330235bebbce008",
-      "screen": "3b832ccd081b25f69834a42ff8657f904da948d3ff7a565a3d4eaa66bf318d8d",
-      "cut": "36138bc58ab95038956daef24622de894bcc9726098184dbf8724bff7eb21779"
+      "picture": "21562586dbedd67d05501c6917013e3e468cccf52ffe6850bb0eeb83c2012dc0",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "6f008db1967c0a5b52caa38d4a27049adaa29453e92a43c0535ec560053c9f9b",
+      "timing": "95ceb52b828e4977fb24d13eaccef0267f5effed674a5a8cfdd94151b678133d",
+      "recording": "356a93a70ac2744a679ba11b670b5d212b5371cb469bae628644ae3d5cfa733a",
+      "pcm": "776169ba88240ab5b71852162560471d99085ee5d91a859bf4638e2c79353997",
+      "segment": "e9ab15ccb7622688a4f3c16e5c38b90306611a4d3087a58a4d9e4778585bd32d",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        21,
+        23
+      ]
     },
-    {
-      "shot": 22,
-      "title": "回来的数对不对？",
-      "firstCaption": 100,
-      "lastCaption": 104,
-      "start": "04:05.900",
-      "frames": 373,
-      "heading": "怎么知道这趟测量靠不靠谱？",
+    "22": {
       "spoken": "00cf4a6338fc4e32bd952178bf1a1600f413b7a27a9a4d59df9189713e0462cd",
-      "take": "41b095a8a1252065c66fd3b8a2c64769fff7738680f3c4aec833ea1fbc197049",
-      "captions": "68765c6119a822a38985569405f3fc9bbe53dea0f00506b7674ef783d79e40a5",
-      "screen": "c329bd6a2d5b3d6f1f357003cad038451820021cf847704751a8143ebbc8bb3f",
-      "cut": "244e38e13250a075965b75813c216227fedca00832f776366c9416334cf720ca"
+      "picture": "96c7fa0dd65f93a79fcfc80b1c8bdeecdc0ba3f2c38f62a54b83c00c78baf77c",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "2c36a27d03084c0e744cb40ba4078acf3ef9ac0185304110b2f39d0f737fd8d6",
+      "timing": "d1fc3c81fc43cc0ff82ee95d381eefa9f6864c6bfe5a089b4227797232d0c9b9",
+      "recording": "1474941237dd8c04e63ac6a24a625c5b541efdcc69f37ffd922e26e50b9306a8",
+      "pcm": "234975a18d7ed63f008005d5eb805aa9e5698d19ee1b7f0f0287acd1a7d2e05e",
+      "segment": "e3e36e9edf3e437d780c6d470c28999f2a3921e589cee569e92d51c5e01b31e5",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        22,
+        23
+      ]
     },
-    {
-      "shot": 23,
-      "title": "有风的时候，会怎样？",
-      "firstCaption": 105,
-      "lastCaption": 109,
-      "start": "04:18.333",
-      "frames": 420,
-      "heading": "怎么知道这趟测量靠不靠谱？",
+    "23": {
       "spoken": "f8a77a9fb4e596488a59b4ef377a92aacb0f3637fde1740006b7fcc3a0eaaf37",
-      "take": "e05fe15a528d38a3c0e19710362d6b84ef5d7b5122ed16bca954cc9e5d239f02",
-      "captions": "c6880a90461c5fdd0a907f7af5a7b67bcc4bbf046bf7fb8334be4f889d53d26c",
-      "screen": "6711b66334f727735de8e47e3defaa619350d5f3f9981169014e7cd82d57868e",
-      "cut": "b36e1721fc556de84c28d8242da26c46fe28775d720a66fde657cd7e47b7b4ee"
+      "picture": "fcfe105e442d6646c31f3b79fd219bb878abdd7b838f118ea09ecf3cb66c99b7",
+      "numbers": "365042f689fa03a99a72b91592eda4b44293af84629a8e21a5a6320cd9db34ea",
+      "captions": "4b452ffac399f952c335a759420f4795b85e6b91a8b0945d7c90c389d4bd5952",
+      "timing": "0447d05df0b4c294f14360fd94837ddb3547f726206792ab955a03d868e28181",
+      "recording": "b08c10db2647e90b234f4f8a5ab9448fe314fc04ef0a67298b4c6ef648ebdffd",
+      "pcm": "bacebc9f49d5b0bfd4e8acd0edd0a85586e811465f931f05ffa6c322a001aeff",
+      "segment": "786bd1bba91409756b4a4f1393cd0f2a5af5928cb3bebd7b3609992ae5fe4266",
+      "gain": 8.0,
+      "shared": "63a112dbd3b6e5b1e454a5551eeceb99a1d0ad2aaaf1506b319c758dde820164",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        23,
+        23
+      ]
     }
-  ],
-  "opening": "a8bc2495520f3a864ea5571d71dcdd97678121d059a01a4b3e64852457d6d62d",
-  "chapters": "898d815de855439f204eabfa59bfca1e3f008bd45bfa5e90a3d9d6531ef282fc",
-  "cover": "f034afac27e7a1adc55314756c72fc2a5e944e631040b62a4a2a7b44c9d4df5d",
-  "practice": "11d67a45b688858f86e81451faa0431510a9c14c4cd10dd275ae90aa2208a2f6",
-  "model": "4702210e8228a7ee87a9f5258a583ad594918194091958ed78473c50cee917fa",
-  "drawing": "668be439591f6fd9a3bf89b5061afe85fb5476065ee490c0479cabfef427522f",
-  "whiteboard": "f508dbd04a67cd61cd2d54e6921f9bb1cd5663a593abbdd6d1b03b2f7947efb0",
-  "gain": 8.0
+  }
 }

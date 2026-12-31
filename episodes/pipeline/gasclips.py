@@ -40,7 +40,8 @@ def shared_dir(ep):
 
 def identity(ep):
     shared=shared_dir(ep)
-    tools=[ep/"studio/art.py",ep/"studio/model.py",shared/"style.json"]
+    tools=[ep/"studio/art.py",shared/"style.json"]
+    if (ep/"studio/model.py").exists():tools.append(ep/"studio/model.py")
     tools.extend(shared/"pipeline"/s for s in ("graphics.py","gasboard.py","settings.py","timeline.py","gasclips.py"))
     fonts=set(load(shared/"style.json")["fonts"].values())
     binary=subprocess.check_output(["ffmpeg","-version"],text=True).splitlines()[0]
@@ -88,6 +89,19 @@ def encode(row,key,path):
 
 def render(ep,jobs=1,only=None,plan_only=False):
     ep=ep.resolve()
+    record=ep/"timeline/revisions.json"
+    if record.is_file() and load(record).get("schema")==1:
+        # Use per-shot locks and an immutable output even through the historic entry point.
+        tool=ep.parents[1]/"tools/revise.py"
+        command=[sys.executable,"-B",tool,ep.name[2:5],"--jobs",str(jobs)]
+        if only:
+            command+=["--picture-ids",*map(str,only)]
+        if plan_only:
+            command+=["--plan"]
+        if not only and not plan_only:
+            raise ValueError("本集已逐镜建档，请用 tools/revise.py 点名或显式 --all-pictures")
+        subprocess.run(command,check=True)
+        return
     os.chdir(ep)
     sys.path.insert(0,str(shared_dir(ep)/"pipeline"))
     sys.path.insert(0,str(ep/"studio"))
@@ -111,7 +125,7 @@ def render(ep,jobs=1,only=None,plan_only=False):
         path=master/f"{j:02}.mp4"
         # Animation and captions use local seconds, so shifting a preceding shot does not
         # invalidate this one. Any changed code or visual assumptions invalidate all by default.
-        key=fingerprint([source,base,len(rows),j,plan["shots"][j-1],row["frames"],row["cues"]])
+        key=fingerprint([source,base,len(rows),j,plan.get("shots", [None]*len(rows))[j-1],row["frames"],row["cues"]])
         ref=index.get(str(j),{})
         if j not in force and ref.get("key")==key and path.is_file() and digest(path)==ref["sha256"]:
             continue

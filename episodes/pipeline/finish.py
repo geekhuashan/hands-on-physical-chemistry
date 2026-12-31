@@ -77,7 +77,7 @@ def check_master(path, rows):
 
 
 def audio_filter():
-    """Fall back to standard normalization for new or unreviewed recordings."""
+    """Use the original gain only on a verified legacy rebuild; never normalize a revision."""
     levels = OUT / "mix.json"
     mix = json.loads(levels.read_text(encoding="utf-8")) if levels.exists() else {}
     if mix and mix["wav_sha256"] == sha256((OUT / "voice.wav").read_bytes()).hexdigest():
@@ -88,6 +88,9 @@ def audio_filter():
         limit = 10 ** ((AUDIO["true_peak_dbtp"] - 0.71) / 20)
         return (f"aresample=192000,volume={gain}dB,"
                 f"alimiter=limit={limit:.3f}:attack=3:release=45:level=0:latency=1,aresample={RATE}")
+    ledger=ROOT/"timeline/revisions.json"
+    if ledger.is_file() and json.loads(ledger.read_text(encoding="utf8")).get("schema")==1:
+        raise ValueError("本版旁白已按镜锁定，请用 tools/revise.py --shot 镜号 --voice 补录")
     return (f"loudnorm=I={AUDIO['integrated_lufs']}:TP={AUDIO['true_peak_dbtp']}"
             f":LRA={AUDIO['loudness_range_lu']}")
 

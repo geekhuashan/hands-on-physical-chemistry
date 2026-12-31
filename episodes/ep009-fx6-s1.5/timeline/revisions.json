@@ -1,363 +1,677 @@
 {
+  "schema": 1,
   "episode": "ep009-fx6-s1.5",
   "version": "v1.0.0",
-  "article": "pcx-021",
-  "sections": [
-    {
-      "heading": "不换分子，只换刻度，峰会对上吗？",
-      "sha256": "34fd314970ca2193def3a306020a589aa1e16b3e8d31d835aa448c50d8eaf885"
-    },
-    {
-      "heading": "速率多一格，动能也只多一格吗？",
-      "sha256": "5a568a4f890ef22a1de08a7ef734a9207706204039962458d7aaf8f5bfb409b8"
-    },
-    {
-      "heading": "格子变宽了，柱子怎么办？",
-      "sha256": "d980c31ab9873d28d1afb253437be232fd4f988c1eff17ae27ce2f380fee4e0e"
-    },
-    {
-      "heading": "怎样把两座山的峰顶都找出来？",
-      "sha256": "60f37495b905f235afaee188f7bbcd938311db5d7fe20613ceb6aaf3e60ef66f"
-    },
-    {
-      "heading": "三百开尔文，这一格究竟有多小？",
-      "sha256": "8b81b9f960a16b3856437767558450fc5acdae3bc6382539c87ceebd565e2b30"
-    },
-    {
-      "heading": "如果温度加倍，两面旗还隔那么远吗？",
-      "sha256": "0b2551bd49adc9c6d00c48edadb3a4b4225cba282aac729cb25aa9bafb8e7a67"
-    }
+  "order": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
   ],
-  "shots": [
-    {
-      "shot": 1,
-      "title": "上一集的那张照片",
-      "firstCaption": 1,
-      "lastCaption": 5,
-      "start": "00:00.000",
-      "frames": 375,
-      "heading": "不换分子，只换刻度，峰会对上吗？",
+  "retired": [],
+  "shots": {
+    "1": {
       "spoken": "2da1811eec8e1f715b5eac33c8a0352386c5ae8408bf7ef088c51f49af79610c",
-      "take": "120f25421cbe439a6747f41df3f061711e2560cc656bfee21d998d8dd05d26fe",
-      "captions": "5c402cf0e8f0656ef75c90507ce8f5e269eaf04c8aa3600f6b556e9f23512caa",
-      "screen": "5310cd51bea8f9f1f2ac666933d40adb29c0994e3be338b40f5a452138ceb0d4",
-      "cut": "9b7da59bff9838c5df20acb9ca4ecd73c3506b12ec30726885846eaa105cbcac"
+      "picture": "c64439e4b1d317820218ed6b4b87dd07d9fb915f5c0057545d5f122ed4917db0",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "e2190a65531c12bdffd36b8e89188280402b92f304c0c72bcb118d1655795bca",
+      "timing": "d3f285ae4c18cba53ac3d36bbeaeef72465c0efb89272cd7ced2592ea3fc76ea",
+      "recording": "01856af6164c86a4fbbd4836767f98e83588e2fce255d7d43d9c5043b36c291d",
+      "pcm": "c8d67f26ca50f4e142796e6bd5c2195d8e3591aec34baa4294660e276372a501",
+      "segment": "e0d6f63523556ae4095bfb3bb87c1fb806527ffd046bec4f662328b8c132e680",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        1,
+        23
+      ]
     },
-    {
-      "shot": 2,
-      "title": "准备第二把尺",
-      "firstCaption": 6,
-      "lastCaption": 10,
-      "start": "00:12.500",
-      "frames": 359,
-      "heading": "不换分子，只换刻度，峰会对上吗？",
+    "2": {
       "spoken": "d312dedcb0a900b4eaa234b05eea24a388f6c3fbabd72e775699322f286cd388",
-      "take": "b182c3a13d294dc7755178e64709171e5f2fc0b868c8b61daa4756d451c9105c",
-      "captions": "2697b9fdd7c029c0a937742494e8dc8ac94723ad2d3795662ed34a06bf7d93a3",
-      "screen": "f620d3fffa0acfe6a1158618d5728e508ef86a25ea9f6b9275f48d8cd0feb01a",
-      "cut": "4a0f495a20e95b10243208fc49a141ec9ddb246052b1b6ebc9d398fa4e42a0c2"
+      "picture": "13ab152dc67fdac3af682b7e028aba47ba1346f6047257e1b26886091d9cb0cb",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "5a1362d2f4c1c130560e022b47d56568b3bbf81b4a5bcce6e63472dab18afa8d",
+      "timing": "41d507a5a40463a6d356647f44ca5e5f929a5e6d8bf6928e7fb1b62d641a4472",
+      "recording": "efae21c35f232a66cdf9b3718f2addf631a8f6de66a399e9a49075d814e68a34",
+      "pcm": "772c7a31cfd46458a45033fdc7385676805b349257cddb11d0696048ffad84f1",
+      "segment": "a12a78351a76dbecf1f03c2126a1e6ed500be84ac29fe714c581aebceb4981e5",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        2,
+        23
+      ]
     },
-    {
-      "shot": 3,
-      "title": "想法听起来没毛病",
-      "firstCaption": 11,
-      "lastCaption": 14,
-      "start": "00:24.467",
-      "frames": 375,
-      "heading": "不换分子，只换刻度，峰会对上吗？",
+    "3": {
       "spoken": "358411614049fa6fbe0093e480e2b012f6628e22bdeadf45094115cb5a82583a",
-      "take": "5c69d8356f585de16647e39b0b16d72d94abecfe497dde8359ff181ef7ffd0df",
-      "captions": "745a5035ac2cb25a0806dfde955b8c5e57a67250106666c14c9f34bb9056ca36",
-      "screen": "fd93aa8ae6c34cb869cdee44a42eefe76fb51244929c32a5efea5ffeecebec82",
-      "cut": "1a7a661e9fc44a7d2bdf07ced3e52c755afc8d4ebbba1bd5bd5d3e348d7764a9"
+      "picture": "1cb9dc8f58e0f0b3581d7ae914b3541fdac96e07aa2974b0016389e60ac8189c",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "87031e1c45098144a2761403b01485bf38d927306c1b3e3516355c66ca185bfd",
+      "timing": "bb691073801ea39e22eebee7e444300d9a69de5ff4e68f5d288a869627fd9ca5",
+      "recording": "7cf01372cc5d3689a6eea1b558ba9976395fedb0d1a725a3d7420946a0aafdaf",
+      "pcm": "e1c64df88c2bf8b7d071364c674019f7a98310a4f22702a827cbe303bfbee3e0",
+      "segment": "c40a6cb3f39bc091570b04a7e85ac307f449529f1c6ce4348004975916472a83",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        3,
+        23
+      ]
     },
-    {
-      "shot": 4,
-      "title": "先把数字摆小一点",
-      "firstCaption": 15,
-      "lastCaption": 18,
-      "start": "00:36.967",
-      "frames": 332,
-      "heading": "速率多一格，动能也只多一格吗？",
+    "4": {
       "spoken": "6589142b0c33aa781adf7d16bee67349beb28db02f4277f5c02db3706f21ba30",
-      "take": "3f6d0d7291466c282c05300c8b0ecd8447751af6a706ab02d39df00c5306ed80",
-      "captions": "4437015a54cb7dbb168fbc913c0b8e7a149a75d787b540d5b3bb621f194b0e00",
-      "screen": "f382403fc40989dfd197e6eb9c1871c438136c087a00376460fdeb3519ab982b",
-      "cut": "51df329e16049a72be32c7defb1e45122e68a8d3d94082ef989c100c00d4f6d7"
+      "picture": "6dccb628d9be0c20f842edf9fe17c0e769668e81f7311e514edf7e0e89880a23",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "e0eee6e2629939d24d7789033a4726d4dc8859fc10d0fe52567fbf29131436dc",
+      "timing": "31f086587b2f63c2cfe71dd3f64bae388af1978ad8c520270c61788935f6c4c6",
+      "recording": "e61179acfdaafa2e582ea32f249713aa0b6a71b8e911ae18017894268071a49a",
+      "pcm": "5401b967fbc8dcc270e5978c641b6a1f5b1b6462cc87f49869df16296eb31d6e",
+      "segment": "7cd3a9fb78f13f348cc66f77029a977ed93e39bf63a8adb2b0f7619519c4dcbb",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        4,
+        23
+      ]
     },
-    {
-      "shot": 5,
-      "title": "下面这一排，排多远？",
-      "firstCaption": 19,
-      "lastCaption": 23,
-      "start": "00:48.033",
-      "frames": 389,
-      "heading": "速率多一格，动能也只多一格吗？",
+    "5": {
       "spoken": "35f720921cebb2bd360336e4fb8065ca3b14e3ac05808deb6d8d0c34c894dea0",
-      "take": "3f2401ec08560bdf7b904280396f6da2ce6509064be049151aa617d5b1f4435f",
-      "captions": "b12cd0d2e0e2ae2ea21bdbe719431dbb7f390d35127c9c7cfdc0aa91b7cf957c",
-      "screen": "a6e7e9294e55f6f25643770888ee270b996a67e2ffcdaa5d08c09699265eef8f",
-      "cut": "4a7b24aece8e304a2abcd4a1fae95b925f02022cd84892dd9d98868ce5070de7"
+      "picture": "470dcaa2c5f9d02b75eb8b37e725900a4db5734bd07f67c314ba2eedd7f4037b",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "84b6a08dd50af1c8ed2fdcbc183ccbb389291b88b8779d36796919e31f69c234",
+      "timing": "7c1da741a6308070e455ec4300048a12b58864a223239a438241003de1989956",
+      "recording": "2dd44fa066222a1f489060251c0dcd89334780cb76d2e48af999379cc48b8e5f",
+      "pcm": "5b3d9a1ad801c62c7fa2dd7c0dc587177b064f7aa1a228bc72e33143df73b4fc",
+      "segment": "1c22835637cccc8c0fecc0a38c74abdd9d9b24acaa4b472911e5261ef9fca884",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        5,
+        23
+      ]
     },
-    {
-      "shot": 6,
-      "title": "同样宽的门，投下不同的影子",
-      "firstCaption": 24,
-      "lastCaption": 28,
-      "start": "01:01.000",
-      "frames": 405,
-      "heading": "速率多一格，动能也只多一格吗？",
+    "6": {
       "spoken": "43ef408dcab0804bc91dfeb1bd1813d40058a17abb58d05fc015432287c7d246",
-      "take": "341d2b3658a8e7447416651b887761b008bce42102ca16e5b21eefd815141040",
-      "captions": "90d46c7ca87f97353cdaf6e25feafa76c263878a775c520564029e40eb6b36e1",
-      "screen": "1e4459c235ac032100a3f91625e4dfcd7cd78914b17477bf52b7089634ab926a",
-      "cut": "6faf848a934102002f128b5e146d7a9bd63f0789a18ff14d34af0a08b21384cb"
+      "picture": "2c283c7d0d975b077cb98d3a7b8755af433dfe153af9617a1549e774df63e263",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "adbe8d636957d558ddac19546b06fa4c9c7891616c9a83cc7dd54ad506d053e1",
+      "timing": "8435e032aff286e474e776288ef8e3e9defd4c81ea994878b8c6dc581d7ad7a9",
+      "recording": "7ab20b2d7d0ef864e3a95e80bbdc64c883762c6508e36499874bac16424a2531",
+      "pcm": "dd66426a6d8386b9768f5d44f5e334ff5354a752d7df78748f7cee12f95c67f4",
+      "segment": "d026759e3cc79dd8e1913d9e5067c2e542eaeda8bf8267aa45e40f46a618c62c",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        6,
+        23
+      ]
     },
-    {
-      "shot": 7,
-      "title": "长出来的一倍",
-      "firstCaption": 29,
-      "lastCaption": 32,
-      "start": "01:14.500",
-      "frames": 398,
-      "heading": "速率多一格，动能也只多一格吗？",
+    "7": {
       "spoken": "aa1ef891b15ef74e0fe772a35e4e458474abf4a3d333dd39b2a449f0f77b3193",
-      "take": "240b289f029634cea367ff6819095fcfb48537704efa853e11b543ff85bf9485",
-      "captions": "191219b7adb0d2404d7090e6ed939e4dbb32132438e577bf7b3af453897d84fe",
-      "screen": "5593fbbb708c90c32d16173c681d0f1d3df3be1f69b738d751ecda9c41be8c78",
-      "cut": "333c890bef09bd6e614cd39b62f093b478cf6ee51af97572246b6d9420f5cf07"
+      "picture": "15b99ca743514091122e44602a951a0f6c92a00f963443fb6fa2e10451cb27a2",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "f0d2a1078459a3efa2ceb29f850a7fdcd550fff72bb0f77e8a20b1a07158351a",
+      "timing": "f984dba1d2d277dfc9fd9cdeb3a4cc7db03d4ede5630e4959731996e06f4b4b7",
+      "recording": "ce36488e934155d724f5483b2c61d3f72452ec0364a80a5798790027d08b7d3f",
+      "pcm": "1131a3381da755b4ab11433d081418c3ce3f91b76f11cfa2cd045011f4c09c2d",
+      "segment": "e35cdc563bc55876e3cd866a21abf83d628b506c2cc5f5f0bbe3db2f4d3f6936",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        7,
+        23
+      ]
     },
-    {
-      "shot": 8,
-      "title": "借来十二枚小筹码",
-      "firstCaption": 33,
-      "lastCaption": 36,
-      "start": "01:27.767",
-      "frames": 304,
-      "heading": "格子变宽了，柱子怎么办？",
+    "8": {
       "spoken": "6ee0e962e5a1d98c4386d14ac257031a93229d5cf906d816c11acaa2c67407ed",
-      "take": "035b76bb25625e2bcb83e52847d40ffe08b214710c12e293a82cecd6a2b3f61e",
-      "captions": "73e3656c6e8f832ef9e922634960caa06071ea350b5fd62dcee4ff9243b2a2c9",
-      "screen": "f99fb1b9dfcea8455677d9c0f71849bf82abd63a14e5cc76d733ee180dde5a4d",
-      "cut": "a4b627230e99d36cf6dd2a6935d48e8145c31b47c01fd5b787d978608661c4c1"
+      "picture": "bbf65826a28f25269d4c10bff32e2153a4e916dd34d6c571f10e254ecbf8fbbc",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "fbbefcefbd6b28dc35a3fd6c603e6bc78b7e1b43d11b4cde170f173001df7b20",
+      "timing": "44298f421e92f2b580cd6df202b2c9c5f2ccfb1313d17947ae162246273d4a95",
+      "recording": "3e07b63071510fc111568207de538f134dbb315109fa2d8a27a5bc8df5b0d97c",
+      "pcm": "1c9f4cdb09e6f68e7d76f05e9eb7ab4f25a8f20046dc4c3ebbc39ef38503908a",
+      "segment": "b766dcf526a81fd3f7a4a71747402d362871e3156a72b835bc528f2da931ee7f",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        8,
+        23
+      ]
     },
-    {
-      "shot": 9,
-      "title": "守住的是面积",
-      "firstCaption": 37,
-      "lastCaption": 40,
-      "start": "01:37.900",
-      "frames": 355,
-      "heading": "格子变宽了，柱子怎么办？",
+    "9": {
       "spoken": "fc355d0257e50b0de6cb12d702f4268546e6c4b928ddf73b43bd76ff7fa643cd",
-      "take": "c67cdaa0215fd4db9c3340153c50ae86fa0c3e8f58bc8f95b42ac1a021131216",
-      "captions": "044fb37e4cd3158bbb5338b6bc7bde589463aeedaee8edca2b08fd2c861f92ca",
-      "screen": "d78d747f754dd953121e4a49ebeedb3f8a86d09a28551514d2c29006ccff84c5",
-      "cut": "eed73dc586d3a81b28087b447424edbeaad9da1429f4df881e27fa3390925912"
+      "picture": "7e3afd78f8c30331ae145eacfec61091fcaa1fae98e6f3b858828f48c9ed1154",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "2dfba7922240433b25f51c7fee3234ec02b81a4fe21f51feed4e3561e708ba1d",
+      "timing": "3cc769052db7551a5ff4c7f1f4e54233b9ae20fa7855f125d0e1ca29a478ce59",
+      "recording": "4d657596137131abd18dbf443566e4ec24359c702909ffbe3dd840aa8b844cdd",
+      "pcm": "d0905541bac8069f4bcb2a37fff484a2a610bdf85fc19b7181187ba4a967af1d",
+      "segment": "146ea8771afe7bac42f15d68bd694fb36da750e9e71b5d6d41b50ef3a669138a",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        9,
+        23
+      ]
     },
-    {
-      "shot": 10,
-      "title": "为什么要除以速率？",
-      "firstCaption": 41,
-      "lastCaption": 45,
-      "start": "01:49.733",
-      "frames": 369,
-      "heading": "格子变宽了，柱子怎么办？",
+    "10": {
       "spoken": "661678bbe82749824d278659fc48af91aba0557eda94f875053e80a97c320391",
-      "take": "761034b82a094ce5f525da65197799ad44c4feefe46b2d316e4d7428ae0972fa",
-      "captions": "f49a011ca76fa5cab77fec2b5ada1fd80ea2c6cbc92a4bf585943707c3ecb8ad",
-      "screen": "c6a356fe7b16769ecdd8b3f577275b88c0ee945d10bfdc463e5638e6ad51e909",
-      "cut": "931415b3072d5cc6dac447e06487ff32d6149e8da6b4ec26af8723df72bdf486"
+      "picture": "12341ecb7488e225289acef062a5a714e5df88fb32a828aade37ac5728d632d2",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "02310eecd6e0ac166df32a393b48332d7c448ec9200203663b558bcbf5c5102b",
+      "timing": "e3ddc16c0cdcf60043c10a537de6dff7d7ba40a149f6298f6480d7cf9c82ec48",
+      "recording": "85f5dbe91791de531e20b345baaec6110071134afa4467ad455d38d3a23184c9",
+      "pcm": "a75e96f4b18ff3b060e86af097f6e40505f7f421c93a8e224cda5ebfb4ff5565",
+      "segment": "cb4de9c87e97d0128ccb2200c8df1ffabf1547885292d8bf610e90135089bd49",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        10,
+        23
+      ]
     },
-    {
-      "shot": 11,
-      "title": "快的那边，被压低得更多",
-      "firstCaption": 46,
-      "lastCaption": 50,
-      "start": "02:02.033",
-      "frames": 332,
-      "heading": "格子变宽了，柱子怎么办？",
+    "11": {
       "spoken": "6753eea7771690600d4237441a57b6b98d2bfb8f38a0309d5bfa180fd1ed4311",
-      "take": "98a681aebdcdcbde1560578035e6a173e524c16772d1bdec5bba409fbe32f4f3",
-      "captions": "2298487982d4c6f501b729bec3316920ef235a41a3a5aecb44651fdb6f57914c",
-      "screen": "bca53b7f8cdd82c45f740a8b33b21ff1f156765270d5719a8760202257632d5f",
-      "cut": "61b68b8b829ae40dfb9a233658481dacd750a4c997d94dfadfc94f32242b198e"
+      "picture": "2c7ee89901bb8972139c2d38913090a57d4b42ff9904fe7ab1a798f690344bd5",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "7de6c158fd5631fbd1f4d9bdb53d331995e5a5d72d11b411c6875f3ca965a89a",
+      "timing": "8ff3385d8abe1c93e1cc7d6d719d948e03200d3c278fce724f428a0613f8ade3",
+      "recording": "8558d77ed9d42384c82ef10269abc0e5a744f565f61b0746a779c24bf996eaa3",
+      "pcm": "58cc598b98f1ed780c83685c30561618df82b028c4c3130d0c9915e54a9c26cc",
+      "segment": "b7f11bd231c45e292fcce4c5f000bf2343332468b237ce477ddd20d16681f383",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        11,
+        23
+      ]
     },
-    {
-      "shot": 12,
-      "title": "把平方换掉",
-      "firstCaption": 51,
-      "lastCaption": 55,
-      "start": "02:13.100",
-      "frames": 323,
-      "heading": "怎样把两座山的峰顶都找出来？",
+    "12": {
       "spoken": "3b980a7f21fe77c495158f0bb4005f0fa3d50c246ba5469b8752787f3c6b43a3",
-      "take": "dc2d5f0439524f467afc982df72540ec38eb0ea4354722bf4d9840d893c85304",
-      "captions": "0743d75467344da5807473391ddb852a9723406afe69b0773e9e5ccea14ac63a",
-      "screen": "e32909877e2facc47f3f3966a9c80614a6bda2ecc61866a150a64d61ca539191",
-      "cut": "e1d9d3f69be6734559e4cc425f3d20d9b5829f3a54b10fc600fef3ecfa51f450"
+      "picture": "42ce9d7a54ceb04650a36686efaf33cf988fa460d9d8e65c4773619b78fec3d4",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "866dccfc26c9ee5f46433d4fc76b78ae2759edeec3e1e0af5a6447515570386a",
+      "timing": "ba587b67662334f1396a33494e8c9cbf8573f6c5c30f874080f6cb832722ce6e",
+      "recording": "dc6e1a94d154bc196086bf9b12ce9f0c61629b788e32914887db354a0346269c",
+      "pcm": "b83eddc6bb0d83907d5b08f052564e2a05d3377ba2184e4a48d27d04661a80fc",
+      "segment": "3ec1896d469b00b5b7faf269cc8d4031efff242443e1d4cd9dba5a1b6e80c5a0",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        12,
+        23
+      ]
     },
-    {
-      "shot": 13,
-      "title": "把切线放平",
-      "firstCaption": 56,
-      "lastCaption": 59,
-      "start": "02:23.867",
-      "frames": 346,
-      "heading": "怎样把两座山的峰顶都找出来？",
+    "13": {
       "spoken": "6487069b1adf9f022233a0b61b2a0c9c5244a3310defae30af585117617fbdfa",
-      "take": "e48ee15805b2657287a3653751de9556da4d62c67d027bd1c9c4e6a52e347d7a",
-      "captions": "3a329da8d5f1898ba9ebfccfcb4ceb1c2d9edbe62fa33a08bc5dbb79b476654a",
-      "screen": "bfbb2ac1e42f2c1eb3cebfd174a688cafa5f38a8d485af97cf075592f6cbbf04",
-      "cut": "7a5c0f021487e315a55ad5e487a1e0af7a870c016b24048b9ec5267be6bbc32a"
+      "picture": "1fd534b8facb8df516afb8b6d82dfe041108cf837af800b28fefcd6c8bfbcd23",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "9d9262df41045c6e66fb938c4b30df78ca64b5de5a2f7dd9fe48869da1c2530d",
+      "timing": "3bc704660c8aa7edfda6bce6633769d19553d3adb30a85ed399e62267ce56b08",
+      "recording": "90603eb62e86542fef2a618c6724a05e2c5bda9a28d28e2e6115d82675f24296",
+      "pcm": "139f2b190d7764337d4cf57ee91beeb9a1317fa88d48df9b5738fa54f24fddf3",
+      "segment": "2976c484d9db28516f3dace5ddd805fcbbcbcff7e4c78c0bbda57e98afe2633c",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        13,
+        23
+      ]
     },
-    {
-      "shot": 14,
-      "title": "金点去哪儿了？",
-      "firstCaption": 60,
-      "lastCaption": 64,
-      "start": "02:35.400",
-      "frames": 328,
-      "heading": "怎样把两座山的峰顶都找出来？",
+    "14": {
       "spoken": "9858b2ca03244ade7f25f6d8ef653485b9c05b970b69638ce1db8c945b035118",
-      "take": "ecfa963336e5e897118977dea0d90d5508080836833d2ef5e3c1de861b0dfb00",
-      "captions": "d9c1c0624b07594bfa8b739bb066328b3263b27db098abebfb2acacd9a434e20",
-      "screen": "20f93a4050585cf239ceecb38d814f4bf16f769b2988723adc0cbfe4e3f39543",
-      "cut": "2e389ab1d5fac893cf845a0d02067c92091d15b88fdeec889e3704378081398c"
+      "picture": "6b4f929648f2f747d795c50b5cb3e708394bfaf7f903ce1cabf236ee050f50a4",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "b31d7c64de0b9c3852fdf0553470812313d8ab4dd22ec554dd3d604cf7fdb018",
+      "timing": "f0f91ec5c9630871da21973daa0b373c74a110c8a5258240a7683a06f1a5b561",
+      "recording": "b8575008917d5bcb46820bbc8d70d8638b16c5146cc20e5bfc8b2c6bf97f302b",
+      "pcm": "50c17f55fefdabfc70ecaa709decefae61c8479251fe66f0512bd560d61e6919",
+      "segment": "510cc3cbc7e74a193b8b9d6bd9c23810baf421295d599463103478f57ffd178c",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        14,
+        23
+      ]
     },
-    {
-      "shot": 15,
-      "title": "两面旗，差一倍",
-      "firstCaption": 65,
-      "lastCaption": 68,
-      "start": "02:46.333",
-      "frames": 375,
-      "heading": "怎样把两座山的峰顶都找出来？",
+    "15": {
       "spoken": "a2965114a73311a8a1eafb67d75b9d6f1fb24c00658c519e4f7b0cfc3dd63381",
-      "take": "51c53f1ed75c07cb952bcd5fb6c56fe02794ccd470695cc0f6cc1d01c73260a8",
-      "captions": "1319978d958f3c11a1e04664b7c00a3f5f86dd703a3e3219ee96c937eec7c4b2",
-      "screen": "d8a22fb9828ca1e1fef59a10d588a2a521795683b29b67ddc2d6e709f6809b9a",
-      "cut": "693e56a07a60ef05b5183d596cb6884f5afa8a08d248bf3eb68d32f4df759cee"
+      "picture": "c9fd58edda2d7859d25105b52be4116a0744020de15720c33d031207eb874879",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "3144647a35372b96a320da9de5148999f0a8c76aec8a4aa0902abbd1cf937de7",
+      "timing": "65963cd92f740bf447742c71e338fc7c6afea218bb88eb5e8a5a7c948f3f4a56",
+      "recording": "17ff8516b9d61a6e10f2f5bce669293caaffb9bef2facefe944f4c75a200633e",
+      "pcm": "59b227d42d030ab36940519bdbc9dcd66e1d369eba396140f64e1dedd6ce9fa1",
+      "segment": "ab6e424fcd39a474822468be1c667c76f885976bef011c3374943fa6f196767c",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        15,
+        23
+      ]
     },
-    {
-      "shot": 16,
-      "title": "一焦耳，分得太大了",
-      "firstCaption": 69,
-      "lastCaption": 72,
-      "start": "02:58.833",
-      "frames": 334,
-      "heading": "三百开尔文，这一格究竟有多小？",
+    "16": {
       "spoken": "e76ea71ca0509c7f70a78c7d758d401ef8e47f959ec9bbf3d426de82512811df",
-      "take": "026aee01aa32819652e4c7d9b275ecfe3afc0353a0ada25e909ecdf39c241b33",
-      "captions": "6a63459c31aad6ecfaef91ef23dbe6ca152513e1fb64577d4136c255d3182551",
-      "screen": "ade757b6c3148dbe5133fa761c87aa6af608552156fe2a3beacf9e789def4dbd",
-      "cut": "81a227ac75314c6323eea944af55379fa1cc8f19305d1e6d6aff2eb8cd699abf"
+      "picture": "e0e62c73675306f5a35d6d8aed2b06e13d928d9d18c669c78874d8e81665634f",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "6ba1892f3b931f27645bb75b56aa72e12ddadec89e59c51860c2058fdce2f53f",
+      "timing": "538887a462d6293fd0a78158a4879a943d8c856cc87e061933b152e7cfad448e",
+      "recording": "3cb560cd2c974322f4460e2a0da90c3126f8ac4e3a3422182834189c3f754c56",
+      "pcm": "39d25ff9a4b88a91f0ea940d39654c1461dff3f57bcf7982f220f80462d4e6ec",
+      "segment": "9a3eaefcc2d42bb12dad37067ffa1904b5ce824412db12a95c9e5edd61c87b5c",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        16,
+        23
+      ]
     },
-    {
-      "shot": 17,
-      "title": "把数写到小旗上",
-      "firstCaption": 73,
-      "lastCaption": 77,
-      "start": "03:09.967",
-      "frames": 382,
-      "heading": "三百开尔文，这一格究竟有多小？",
+    "17": {
       "spoken": "2d983d4351c100a978a9a8ed92e775a4a646fdc2dd4676376a6d0e0771fb7289",
-      "take": "3b6c2987948d950b099e98a24145a08592ffce6b1a94e5ef871065150b4682e4",
-      "captions": "f9f453b42ae0d5d2a4c003df4ecd42e27007b159a5b891c4cc8b2b1f35196c5c",
-      "screen": "9ba0f2bfd3b7fa3f39c03e5a59ec1ff085ab2c29e9757506e69810a78feae963",
-      "cut": "f2b7e5590313951f00fe846fc5baa75081f8ee7529de51016e96f10d04d1fcb5"
+      "picture": "d1f1a160ac7f2cfcf141e3ea6bd6953b5bec104ff8677473240a47020a830dfa",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "d0433cfa2ecfce505481da251fc2fd3ef78749ec0fa0bb23589596a06dd8b461",
+      "timing": "ec671d90c3453737068eb1f30a1e0edc531bdf7bc30e11615a39d05a957aa9bb",
+      "recording": "edf907fe1974ed62e48924b578d34631b5d747fc82ee61f7fd495ca4b04518d4",
+      "pcm": "0cbbecc4e6af0805bc0aae65a2059ffaf2db0f36c58f089e2bd6b6973818b909",
+      "segment": "9d95bce3c574097c8c7278c6092074fc3a1594b9a4d7a700c97c238e0e2183b5",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        17,
+        23
+      ]
     },
-    {
-      "shot": 18,
-      "title": "倒回速率尺，再看一次",
-      "firstCaption": 78,
-      "lastCaption": 81,
-      "start": "03:22.700",
-      "frames": 338,
-      "heading": "三百开尔文，这一格究竟有多小？",
+    "18": {
       "spoken": "fa602714146942b3513486286dfae10a025d8524843ff4d15cb7e98bbf81b63c",
-      "take": "a3003755dd614f4740363a6bd9644ed48ba10799e539425ad492cf4628641437",
-      "captions": "4819273e28f3b4be1dad34826b905d259cf3cff86e4438057ff2e66a786b276f",
-      "screen": "13da5284eb0f5216e017ac181fec446fe440d3f0d86d255769c14ede6904a77e",
-      "cut": "c1e95c1c8cfa7c242f93c6acb1442546dbeebe351a584ff0cb2c298bdf87be8e"
+      "picture": "f67cbdc63d55a34f78841aceb48fd5bc885f3d8125e4aba7180dc246a030f63d",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "103c8d7a44894f60ecd1f01155b45a23fedddff49dc0c085d2c4b37c3c95fba7",
+      "timing": "a005f216ee79b8402345da93f6c10c54b077fadfbf28febba4bbc5eb282d5761",
+      "recording": "e2bb2e24e588a8bff49def0beeededed428be561ee689fd0d44a4a12e37a50c7",
+      "pcm": "3e9deae626f6b58329729c15dad48e5570a5f69abfd913ae42fda3dab66f1891",
+      "segment": "599b561566c2f424c9bf72abd45b25a624736dda047602c2900a566b18b9072e",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        18,
+        23
+      ]
     },
-    {
-      "shot": 19,
-      "title": "只在屏幕上升温",
-      "firstCaption": 82,
-      "lastCaption": 85,
-      "start": "03:33.967",
-      "frames": 323,
-      "heading": "如果温度加倍，两面旗还隔那么远吗？",
+    "19": {
       "spoken": "0d77ae804d20632576aceeb7a97fee14dfea49b4568cf832a2cba6ad16fee3fe",
-      "take": "ccf875b7752d9c593a101230dd62780a33c16175be601136bdd0de2c2b382cc4",
-      "captions": "b40e728b05c478c3e7a9db604426f64ba0397621f9df8919769b0e542d54946b",
-      "screen": "17071cb44c5399caa493735e1abf2f31fbc5c8fd8238bbf49ced8016c58b1d3a",
-      "cut": "449bbb425bda6b0d3ac2cac310651dfa5ed9a98946fe418c93d2554cdd9fcdfd"
+      "picture": "8c992566899770cfac68168fd6e964212c324b5e4cab197dd77cad3a45d8b203",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "6ea4192b91aa40ba90d0ab672df9c144c6e0beb7dde8f566b196a9cb255d9fbb",
+      "timing": "42eea3c03f21071e36c1b82caa4293c3c2f00c16f3105592c42bc6b23d6f182a",
+      "recording": "217da41ebad720c81fb104234ea3c4aec472401117785e8524f8219c9eea65e1",
+      "pcm": "338cabec53167d12c36b29d1132404ac0d5c4abf7bd3c4cd5f61c23360fd1e69",
+      "segment": "de01566fdece938ab26d5b2615429e6cf03178bf0c26f48e6b3288e3038fcb03",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        19,
+        23
+      ]
     },
-    {
-      "shot": 20,
-      "title": "两面旗各走各的路",
-      "firstCaption": 86,
-      "lastCaption": 90,
-      "start": "03:44.733",
-      "frames": 365,
-      "heading": "如果温度加倍，两面旗还隔那么远吗？",
+    "20": {
       "spoken": "0b30f4c20e9479fff1a8dbab36e7e2122b94adb6494a232c73d96bc72bf9cc5c",
-      "take": "1ebde8db86954568fd0fda089639d3ead4f08383ed892e13bf58ebf9c0fd66f1",
-      "captions": "c586ab841a7538b9cd6566aad8682b2eed08b88d41d7e93fa9c626e171944c0b",
-      "screen": "c9f7bcc4f59c80aff91d33b67e70816e10c304b6b6e54e034b918f6dcc8d4214",
-      "cut": "8daca2c1723a9091ac20123c0daced2fe551722a26038d5950c295822addddd7"
+      "picture": "1b21921b0659bb5946f9df21b2d0edf336db3bfa9a6257bcaf46748158d8f204",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "e918e87f8046042f82a4771f90363f267947347aefc41b8551d9d5fd27d2334a",
+      "timing": "767865be61b352add3b43b9659a8e34cf29d072d4989c20e3928d406c5c34e30",
+      "recording": "57625b394c844a91c3cdc0b9da9680fd5f56a221bef404de4d6e92913ddbe152",
+      "pcm": "0014a55b3eb383fa09d0560f330187e5b6f8a2ddbb58cc7eef739093c2391474",
+      "segment": "b51df6000280332ad33fbfe21d6cf00cc7dde6b49e6d8e2b23bab55755050057",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        20,
+        23
+      ]
     },
-    {
-      "shot": 21,
-      "title": "别把速率也跟着翻倍",
-      "firstCaption": 91,
-      "lastCaption": 95,
-      "start": "03:56.900",
-      "frames": 358,
-      "heading": "如果温度加倍，两面旗还隔那么远吗？",
+    "21": {
       "spoken": "8ad6d4146abd68b518388ea08f6347fe28e9980b21d3c6ca62234b115d76600a",
-      "take": "d187b1c8ef53233a1eeb466020c6b5305ae2b72339401bd26e259dc9d13e7d89",
-      "captions": "b375199e5778847873f2e48a80ff214ce158ed73dc0abb51e257ff8f8f11cf38",
-      "screen": "eab2bffee372b2408acda5b02605875fe29ee89e2525a330931f4b26a847013c",
-      "cut": "831c853fc777fe2db84f81ab62dbf376c010a7a646f293b04520672013adef05"
+      "picture": "f96e2f1d0b38ceee6f9e716246706cee696ea64a46db0ff734b3a9db33f256ad",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "b4f64340f59ca685951362ef65771aecb3046aa4a3543a4f490fc271a6999031",
+      "timing": "5278f81fe2a9373f283dd9561fd90a73b88587c8671f6756c86b1d4dcb623538",
+      "recording": "4dcaa1bfa2f8caadfda3f2b343d443c93ef6243e5934d678b36a458eb2f67aea",
+      "pcm": "cb32f7aba50f3ae074f64cae5c55925f815161307c4c8ea51d69932def0c4703",
+      "segment": "43239d105fc7c5f23a88e78110c7ef77d8ca550868fa96a47c785b19f9054ddf",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        21,
+        23
+      ]
     },
-    {
-      "shot": 22,
-      "title": "一颗都没丢",
-      "firstCaption": 96,
-      "lastCaption": 99,
-      "start": "04:08.833",
-      "frames": 374,
-      "heading": "如果温度加倍，两面旗还隔那么远吗？",
+    "22": {
       "spoken": "7872b7c03ac6ffddceaa24df3ec123f84cdc9e5ab5a6ec44aaa13e4205e109f3",
-      "take": "301c588b38dbefbe598d5c7c5a6ece7698e9287391ca3e6a81a8eb5214ec4fed",
-      "captions": "b9ecaba8fc15618a2aa73430418c632cb11fce9028a370aac607e2c6bcf42743",
-      "screen": "d2e9ec4d3f28278461d3b306420564d6024fea2c4c227c1ada64b6300cc31570",
-      "cut": "6d4b29efb06ec1f1390da4bfbcdd99a5d2e8e6073f7f603cd6fd65bf8cfaa127"
+      "picture": "f44f92ff3d6ffe972bf1db1aea413c830ef98d78c3307b27ac9940120a7a1402",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "bc85cecdde17195c0e4e3fc0b494b145484783d8b1b36fa707c518b63b9c73cf",
+      "timing": "9d19216ab4684b04d7c3d28ca4d7208fb708b324560154f7da2af4fe56c64e9a",
+      "recording": "b5872287ca2729e7c2c7a63b826e082cee3900af68ac4098e40a3eee2431215e",
+      "pcm": "3426d077d924a674d0c3e982e7154f707853dca7c819c8f7e527b27bfbc33b19",
+      "segment": "dff51102c6757ff504c1e7b70a5d5e72759121130c3dcee55548968723b37823",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        22,
+        23
+      ]
     },
-    {
-      "shot": 23,
-      "title": "这次把尺子竖起来",
-      "firstCaption": 100,
-      "lastCaption": 102,
-      "start": "04:21.300",
-      "frames": 309,
-      "heading": "如果温度加倍，两面旗还隔那么远吗？",
+    "23": {
       "spoken": "904b82e224e1da81097cb52fa2de6b35d99f0fdcb1c6c8570be4cec73be4bb63",
-      "take": "8a94d028259c79e3ab9aff141107bf897c3f474725f4d3df89c509b3fbfc0ec9",
-      "captions": "32f80188af403ae2c7d19943f55aa0ee5d4c9dec83e14967da69f758252da220",
-      "screen": "3ae28c0f74fb4849ae110fa416d770f6e91d78d7926c037c1edf284f36b73050",
-      "cut": "3d4a280fac0e23c281ec658ed7c1f4c8fe0160d1865d70c57b432505622f7494"
+      "picture": "4681bbfefac697417524fb2ae9fa74ebecd817b69a92a0a23eea007e7afd7bf9",
+      "numbers": "a50bd78e68fdf98c13c0d732434e5f445586e3669142d2f1025b91208b2b89ec",
+      "captions": "ff3294632b535e881b5f6175712ef0d123688d7e7723774d52c990f57156529b",
+      "timing": "baa0fb2e62b2bc6b9997fa496246d30e530a6bd7f8a36387c67fb1d7c5f65833",
+      "recording": "4fdf118c40bc9ccf348e54ee8d6c018f0372caf070b67f8996ec89a3432b2069",
+      "pcm": "0628d465a1891410bf23454c0450ecfacf4f05ba79d22d73a29272fca3a66295",
+      "segment": "e55366ccc28956c54759fd143a16daf3a25d5e29a5a3987c20441c7e8096801b",
+      "gain": 8.5,
+      "shared": "db83fc785502833617e6eff54750dd66bccb6e361d4ef1317aefdb27bbfffcd4",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        23,
+        23
+      ]
     }
-  ],
-  "opening": "f62d254853422e3368a766201606ef620a11a1b46e5840a1b69870391d63ccd1",
-  "chapters": "a85611535d0b4683b881637d1c16b84759ea164a2a41fa5966560b5c20db2cc1",
-  "cover": "b0ae4a52581e3122c713b8960f698d933cb7321816708aa19d845c702f2d5eaf",
-  "practice": "d1196cfca1911b8e536c65ebf1020144d7dd1da9fc144c5ca8c9afb720336dee",
-  "model": "1a77d41a4ddce503f7b994b7aa0a60c4869721b058a5aec98f83fefc98553850",
-  "drawing": "088ee2c251d00cf77d55bd811ed715da430c1925015a23fb9fabe260872cba21",
-  "whiteboard": "0311c6cba0d34aa50d3727fe6239b2f2f2cb2b5172ff057d13502dbe471b9579",
-  "gain": 8.5
+  }
 }

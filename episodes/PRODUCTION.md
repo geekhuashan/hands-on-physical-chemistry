@@ -22,7 +22,46 @@
 | 实验条件、模型或单位 | 未受影响的素材 | 正文、口播、公式、图例、推算题与反例 |
 | 标题或章节顺序 | 未变的演示和读数 | 正文二级标题、章节首镜、目录、字幕和网页跳转 |
 
-单镜修订的统一命令还没做好，要求和演练见[任务单第 1 步](../docs/HANDOFF.md)。在那之前，改动后要逐镜比对，确认没点名的镜头画面和声音都没变。
+## 单镜另存新版
+
+[统一入口](../tools/revise.py)从仓库根目录运行。只看计划和跑合成数据回归不需要录音、字体或密钥。
+
+~~~sh
+python3 -B tools/revise.py 16 --plan
+python3 -B tools/revise.py 16 --shot 11 --picture --plan
+python3 -B tools/test_revise.py
+~~~
+
+制作时将上一版的私有 `master/` 和 `voice/` 放在本集 `renders/` 下，也可用 `--base` 指向含这两个子目录的独立备份。新版本默认放到 `renders/versions/版号`，已存在就停。下列命令分别演示不同改法，实际修片时选择适用的命令和递增的版号。
+
+~~~sh
+python3 -B tools/revise.py 16 --shot 11 --picture
+python3 -B tools/revise.py 16 --shot 11 --caption
+python3 -B tools/revise.py 16 --shot 11 --length
+python3 -B tools/revise.py 16 --shot 11 --voice --silent
+python3 -B tools/revise.py 16 --shot 11 --voice --take 11=pickup.wav
+python3 -B tools/revise.py 16 --insert-after 18 --id 18a --take 18a=extra.wav
+python3 -B tools/revise.py 16 --delete 18a
+~~~
+
+- 先改稿或画面，再点名。未点名的源码、数值、分句或时长改变时拒绝执行。改画面或插镜在 `studio/shots/11.py` 或 `18a.py` 定义 `frame(row,t,base)`，可调用 `base()` 复用旧画面，或用 `graphics.compose` 自绘。镜号小于十补零作文件名。前 16 集的旧共用绘图函数可以保留。13、16 集另核对分派表中各镜函数，其余旧集通过单镜文件覆盖原画。
+- 插镜还需同名 JSON，包含 `title`、`seconds`、`spoken`、`drawing` 和可选的 `hold`。新增编号如 `18a`。删除章首前先将章节起点移交给保留镜头。已删除的镜号停用。时间线的 `id` 是连续播放位置，固定镜号依次取 `revisions.json` 的 `order`。插镜后合成副本另叠加角标和进度，不触碰原片段及原录音。
+- 只改字幕时同步修改逐镜稿和 `beats.json` 对应分句的文字，保留起止时间。只改尾部停顿时编辑相应镜的帧数，工具重排所有起点，拒绝裁掉非零采样。更改共用代码后，旧镜头沿用原片段。若确需刷新所有画面，另行显式指定 `--all-pictures`。
+- 先用 `--silent` 输出校读片。配音时用 `--take 镜号=文件` 导入 WAV。仅在作者已授权并通过无声自查后，可改用 `--record` 调用既有合成服务，可能计费。只提交点名镜头的旁白。提供 `--model` 和 `--second-model` 可用本地双模型对齐。`--edit` 可指定以镜号为键的剪辑单，含 `tempo`、`phrases`、`cuts_seconds`、`gain_db`。整轨增益不随补录调整。第 1 集旧版尚无固定增益，首次迁移需显式设置 `--master-gain`。
+- 一次改多镜可组合 `--picture-ids 8 10 11 16 --voice-ids 10` 等选项。新集从单集模板和 `--new --silent` 开始，各镜单列画面、配音与配置，复用公共管线。渲染解释器与语音环境不同时，指定 `--draw-python`。
+- 输出含 `compare.html`、`changes.json`、`clips/镜号.mp4`、`master/`、`voice/` 和新时间线。用 `--at 13=.07` 选择镜内对照帧的位置。先看对照页和片段，再看整片。通过后用 `python3 -B tools/revise.py 16 --accept 新版目录` 接收文稿、配置与时间线。只提交公开范围的文件。旧版从对应提交和私有备份取回。
+
+### 三次独立演练
+
+2026-12-31，以 v2.0.0 为基线分别另存。每项都核对逐镜 SHA-256、整片解码、内嵌章节和字幕，全部生成带声小片。画面按角标叠加前的源片段比对，混音前采样逐镜切块核对。
+
+| 操作 | 与原版相同 | 其余结果 |
+| --- | --- | --- |
+| EP013 镜 13 只改画面 | 18 段画面、19 份录音、19 段 PCM、整轨 WAV 和成片 AAC | 6,847 帧，−16.1 LUFS，−2.0 dBTP |
+| EP016 镜 10 改一句，并把对应画面单位改成“段” | 19 段画面、19 份录音、19 段 PCM 和其余增益 | 镜 11 起前移 35 帧，−16.2 LUFS，−1.9 dBTP |
+| EP016 镜 18 后插 18a | 原 20 段画面、原 20 份录音和文件名、原 20 段 PCM 和所有原增益 | 插入 358 帧，镜 19、20 后移 358 帧，−16.2 LUFS，−1.9 dBTP |
+
+这些是独立演练，正式修片另存。10 集原有的旧格式记录保留在各集 `timeline/revisions-v1.0.0.json`。
 
 ## 在公开仓库复算
 

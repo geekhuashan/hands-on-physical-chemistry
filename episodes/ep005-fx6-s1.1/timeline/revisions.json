@@ -1,395 +1,735 @@
 {
+  "schema": 1,
   "episode": "ep005-fx6-s1.1",
   "version": "v1.0.0",
-  "article": "pcx-006",
-  "sections": [
-    {
-      "heading": "多打一成气，压力表也只涨一成吗？",
-      "sha256": "823d78f864c4930fe24de183eeb27458ee180efcbcde47897c878e0c22187b8d"
-    },
-    {
-      "heading": "一次碰壁，墙收到了什么？",
-      "sha256": "9941567f419bf99a7d956041f29db7b9335e4c6517c37e9e2a39c73f09e9c19a"
-    },
-    {
-      "heading": "为什么跑快一倍，平均推力变成四倍？",
-      "sha256": "daa56815a762cf7d45b81bc694e1c5b120cb37f3ea11ec5cae73d4f781f608b8"
-    },
-    {
-      "heading": "整只球没动，局部为什么有压强？",
-      "sha256": "153dcc7fee78c4ad8d640b8bfab1c8c0b5ae876628813b70407c48df6bc62c50"
-    },
-    {
-      "heading": "同温补气，更多分子还是更快的分子？",
-      "sha256": "532f2070cb06ddf367904d2155e3e05908c15385a51fae0269dc81379d839185"
-    },
-    {
-      "heading": "同样多了二十千帕，为什么比例不同？",
-      "sha256": "de96ac67f88245a1920a14ea7bf57e83bea6fdd587a0dba618cc1691536d0393"
-    },
-    {
-      "heading": "摸一下球皮，能替代读表吗？",
-      "sha256": "f552e6cc49c3398369ddc387f6b6e171f410a60b8776e145d03170e61e033f31"
-    }
+  "order": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25"
   ],
-  "shots": [
-    {
-      "shot": 1,
-      "title": "没人拍，谁还在敲球皮？",
-      "firstCaption": 1,
-      "lastCaption": 4,
-      "start": "00:00.000",
-      "frames": 325,
-      "heading": "多打一成气，压力表也只涨一成吗？",
+  "retired": [],
+  "shots": {
+    "1": {
       "spoken": "1e375b77616a44e9b0a88ffa20a2a4d4fae94d68d8e6b121192e6a17b092d1eb",
-      "take": "c40b907cb7abcb4e17344d64f0046501a3f45b5c4882b3de3608da270b89b1d0",
-      "captions": "4394e2f3e22c48f8ee32fdebcaa5c1d806aed3925674f8a5d0148d4776b7c29f",
-      "screen": "8c2c74e7f8b114bf6ccf6b385f1d020a372934f5188f8f60c04bce86ccd0cebd",
-      "cut": "5b0cf142e41762e1b79cddcc1f60ee4851d9c448718a106874766e8d3fc54f04"
+      "picture": "5a9a0f0a92a7252e93974a147b104b781b28c72005bf219cf892303e7b38350b",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "d7795664741c8bd87c2a9544853298ad90135513ac2e9c66665b8901cb960f49",
+      "timing": "302e15d1e45ec026da9fddd0c8eb2f17db5758766d62c1b9925f88bf11fa4cd3",
+      "recording": "f42e8bc83548c94e6f4bb53672e398e9af1e8d8de2b9b9c2a43cc4c8b6698757",
+      "pcm": "a1f722dbebb52bf9fcfd228adfd06a7417173de2c88f625efaef4fc7d92951cd",
+      "segment": "d86642c07bc5857ba18787375b1fe4576e0d199e6946b97236ca024d1cb76930",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        1,
+        25
+      ]
     },
-    {
-      "shot": 2,
-      "title": "先记下这个数",
-      "firstCaption": 5,
-      "lastCaption": 8,
-      "start": "00:10.833",
-      "frames": 303,
-      "heading": "多打一成气，压力表也只涨一成吗？",
+    "2": {
       "spoken": "a5d6d3b19bb822a686e8468ab998e85cf86264080ea757ffcb52ba4576d1afc0",
-      "take": "27ef69bafb0e8e3dd5a69d4864f97d26afd4057a4b7963817fe4f76e1dee8757",
-      "captions": "7ed3c91d4c846c64da43d84e6c5eead8c1c7e0383d389f259a8b12400e2d96dd",
-      "screen": "248d7e8b557214bdc1478ab6da8af726e7d31e7e1af9742b97a8097487367262",
-      "cut": "bd4414bb01af5d7cd47b8bf55a99f60064deeaa1d2ab0c574fe26f3530d228d9"
+      "picture": "6699e0775ca6b000281509fc1a1779cd0203a5b8ae036202b5b3cc89f3d4194a",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "cf79739f77839a6339594b7199a0f6768f901199b36cf4476e7be1b92062e205",
+      "timing": "4a3df888603f6f87d18c58dbcce7ba70bda54365b26fa8fe39dd0fd0d78d0f90",
+      "recording": "9cf950b1b4d9115e3cd06c6c2382405cd6b0277a304b428c3522eec71feb7e9b",
+      "pcm": "edc66a50700e33200fb407f95a5a52a62cc8921a196bff6f39c6c87602ae8124",
+      "segment": "7278a4c650ad4d9be176c400f6b6191df2bde7bf9f19db0d38df6ef31199e2e3",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        2,
+        25
+      ]
     },
-    {
-      "shot": 3,
-      "title": "给自己留一票",
-      "firstCaption": 9,
-      "lastCaption": 12,
-      "start": "00:20.933",
-      "frames": 322,
-      "heading": "多打一成气，压力表也只涨一成吗？",
+    "3": {
       "spoken": "58b882411477fa32c38c0ad5dfc757ecadf0186cb3025a2aa919eea708c6bc70",
-      "take": "3ece15cab7e1dc7dc3b21e574e426e57ee801b4bb19fceec998eb217641bb892",
-      "captions": "58ea126a45a84366f31c05575b42a86c970cd6639960dd2af70243b708a058ba",
-      "screen": "e59edaa114a253ab868a42cc610d8943fa33add3b2e35417d3e50a4a8599af3c",
-      "cut": "b1fed46d08178349859f6703ed96985e9be279a75f619dd34fd8c5b21e182778"
+      "picture": "d3b82f64797d9f82ee74f7c5936e3e5aaf855b617b371a8f64e48475162e33fd",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "148083f6fd742efeca13812a802eb8b048de8d76a6eccb438d3edc8d3d973e5b",
+      "timing": "208a3bd8a29d97155b2e6013606342120d17b16a126c7683e2930cf23377cf84",
+      "recording": "047db4a57dac6921523bb4057f3b1bf8e96064280c6bb382e963779fee2bf87f",
+      "pcm": "b53bd8c3813cab5708777a3afd6279dfb88b1adfbb0b4d141f4cf988c4b7b5cd",
+      "segment": "b6a84936efee21380547cdf239fe14756d9ea4bccc7138306a4bb25ef5bed7fb",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        3,
+        25
+      ]
     },
-    {
-      "shot": 4,
-      "title": "这一回，先锁住三样东西",
-      "firstCaption": 13,
-      "lastCaption": 16,
-      "start": "00:31.667",
-      "frames": 416,
-      "heading": "多打一成气，压力表也只涨一成吗？",
+    "4": {
       "spoken": "37eab4aaaf2e473f60fc526f1da27362dfdf4f848b367c4a24aaa8d45fe724c1",
-      "take": "102fac6bbd3069adfef078a1242c13e81356c9e4ae46363f76d97f8089f5d452",
-      "captions": "1b95516662b23dd47574e7ccf9ccd7bf8b71563363f78bbd058eb2f68f31945a",
-      "screen": "b67df85061b5d29bc0558e49d48a16eb247b93c47713780f1e0a79ba69ead76f",
-      "cut": "fafff78b293ad2b18db07495da83a7608e5cb26cb37c3ac27dbd488a40307538"
+      "picture": "3eb89da85b85af12d9d4f6fa494ce7f34ee941a772540011b8ad27c1abb0e1b4",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "75db9ebd2aafb24eb73d49a96a39f010328bab9f5c08287ee959baf54b2cd722",
+      "timing": "b525a59a88f62fb01ab4a5dfcb6fdd94e0b9f3c69ffab1f30075087bc920db8f",
+      "recording": "5c0403d354aa47aabbc8d371283bb4be46495c00e065463973ab5c4683bce151",
+      "pcm": "98cdf98edfb638b8a7850d5385979a2c6d0407144bc6a689f32b84987a6a661e",
+      "segment": "5ab1a86dbbafdd4baecd5a4940598332f310502d3f160e75a4123b055026db29",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        4,
+        25
+      ]
     },
-    {
-      "shot": 5,
-      "title": "把弯曲的球皮拉平",
-      "firstCaption": 17,
-      "lastCaption": 20,
-      "start": "00:45.533",
-      "frames": 264,
-      "heading": "一次碰壁，墙收到了什么？",
+    "5": {
       "spoken": "7712559eb2f185fd6c8af9d77997d1fe4ce423547f9c5b87af6842d96d8eb7a0",
-      "take": "a5833b460e6d1510ad0c5347cf5208fbcf56038beabb575a87d55e82b3e4a4eb",
-      "captions": "4c01b7f59823d1521da8d3c3b7ce717a43b91b7c5dc2dec574219aeb6c623eab",
-      "screen": "a70d8e20a0cf2ce891f0de6a1eaf51dd81084e6f552cf7ce1d9d615c4f178535",
-      "cut": "ed0e9230a10cef9d04fd3cf4de57bc7f3d64d1dd9059159c1db5e9be35b104f7"
+      "picture": "7e15118396e73f5d184e5d75e42b84dc851dee8591c32e71be891ebce10ed06a",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "87e97b8bf79c24560af4bdb8da7611413bb560d678c64eb32727af9e79c6c90a",
+      "timing": "28fcd554520df4833f63880d58625609d1dc55a0c81c477e3dcdbc7fcef4e524",
+      "recording": "0f82d31bb87205c9b8b6d09dd7ff5ab975e3093a8f222aee19343abc7b6bdc2a",
+      "pcm": "ee21b8f8a7bb53d09fd816951d8c3a670a5297dfad8b5cf20c566358ab9bc2f7",
+      "segment": "2e91149aef008aad3d7e01a703c6097fd41836b0d789cf92317255cbd10a9bb0",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        5,
+        25
+      ]
     },
-    {
-      "shot": 6,
-      "title": "正着去，倒着回",
-      "firstCaption": 21,
-      "lastCaption": 24,
-      "start": "00:54.333",
-      "frames": 304,
-      "heading": "一次碰壁，墙收到了什么？",
+    "6": {
       "spoken": "f4c745b613732dbd807ed0d45fab5acd84c01e57ff9864960d4d4cac62c93e29",
-      "take": "c9b8301cf1fb3b4aeb91fce574514d75aeb2d4cf0a81dd0dc2f28d9b34d4993c",
-      "captions": "06d1ff0ecde3ab07eab27446c4d96b2a86633cf812215a97bdb1f8587cfb4032",
-      "screen": "1989cd6064fc85aa277aa36aa95358be086ad5a1cb0c379b3fa0c6f90e701139",
-      "cut": "7a9a5eb1b87e61b64aa04f05e9c70db5a1a7a1e7643bba6fc70f566b7ddf829b"
+      "picture": "ef27c318eb87ad8ff58a7ae81c5dfdb2cf910eab60b136e89d811455f90e8803",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "be6ac8baae89c05f57f39b2b4190f21e4b845e0d818fa5e7fb19376515c62f95",
+      "timing": "bde214028f4237fc581b4f9dc6fa8011f83d89b855c7e553448a8742a633dcc7",
+      "recording": "7073e4de1fc1d882a5f4bfdd551760a525506e002ff30fc0a55cce7a07f25aa4",
+      "pcm": "688ff83fa86e3e4b6a09f9bbf5e71403ef571445f6b87b6f943058b4f4e6d30f",
+      "segment": "521e568bc40afae84c631008336b07e59d50f32361c955594af3b776b6e11c4a",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        6,
+        25
+      ]
     },
-    {
-      "shot": 7,
-      "title": "接住，再弹回",
-      "firstCaption": 25,
-      "lastCaption": 28,
-      "start": "01:04.467",
-      "frames": 298,
-      "heading": "一次碰壁，墙收到了什么？",
+    "7": {
       "spoken": "4aa28da7529a352c838e327edda32c7a8f998954161cec088a46cd2e4e05158e",
-      "take": "999a96753552813a4400213fbae40af145dec467e726830067ad8706a7d24fb2",
-      "captions": "f3ae0f1a6081a65bd5e6e07053369590193aaee5037c390b8b3488a3f1ac1aa1",
-      "screen": "1d29ad6eece913859503ee966b9fc1646dc95252ca107e0793e3812f5b05d9c1",
-      "cut": "cee700f60a6087890ec82feaf8d041015c0c574a5b7ad4673f1f52e2143c120b"
+      "picture": "27f8930bc15c71747ecb98bc1a54168b919ab993e86d1ced4a11397df665a640",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "b0cd08a2111045bae00eecd986e226b2033b3b0f64876f83bb9747730fdbadd8",
+      "timing": "412d306276128151290ec6d1eaea2fce19534cf9c96c9ccc6a7cbe559a13dd52",
+      "recording": "eb62272fbed54b78029f3d9c5fd4d8f48ad4c12cb2301fd9a7870f8d11233274",
+      "pcm": "8e60e0da7d518666f64f74451b24c1123aac832710f860f244ca4da444938ae7",
+      "segment": "167a8e35261d1ebd29c528dca430c92820f3ad7dd2a140848e5a3f3d139f8c5c",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        7,
+        25
+      ]
     },
-    {
-      "shot": 8,
-      "title": "同一堵墙，要等一个来回",
-      "firstCaption": 29,
-      "lastCaption": 32,
-      "start": "01:14.400",
-      "frames": 319,
-      "heading": "为什么跑快一倍，平均推力变成四倍？",
+    "8": {
       "spoken": "cbba8678f4a96b99742c3196df79404a1e170d3a8c291cd34305a5c7732ea3a1",
-      "take": "83d74725c8603a80c692566ed2abc291ddb25eaae78af95059c5668ce60a7793",
-      "captions": "aba16ecfc4bb25663e933bf667d071f99c2a6e12b5088255db2635f8ddb3a2f0",
-      "screen": "332c030ff544e79d887e7aadd917caa5bd0354a4f4eacc81058024fe3c8b0cb1",
-      "cut": "615958afda9fd4738308263c0d68e75f85a94ae4613b7e722efef08b63b78136"
+      "picture": "c49110d154bf9fff13d0f6f988bef13b0146c62c37025829dbb29834cea78198",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "100640a8b6b60f8a8cce73b00b84afb3a17d41a084742ea40aeeb0cbebe64892",
+      "timing": "ef090b76e3e40ef5e09fcbe744dfe077e219f2f1bdc7d08e4d0e18519d98d155",
+      "recording": "c71023608aecf838ead8fa0598a71336630f2bd2cb0c58749c541964832c9e0e",
+      "pcm": "ae578039656a1ecedfd46c2aa424afafd2477354974ef1f2fdf7fe87a7ae319f",
+      "segment": "850107103d8461df9cba527ba3474340a2fb1dc2ac143afc80ee7da746098efc",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        8,
+        25
+      ]
     },
-    {
-      "shot": 9,
-      "title": "给每一下排好时间",
-      "firstCaption": 33,
-      "lastCaption": 36,
-      "start": "01:25.033",
-      "frames": 255,
-      "heading": "为什么跑快一倍，平均推力变成四倍？",
+    "9": {
       "spoken": "84d1ef5275024e2e80d58b10736f7be75f05b9fe0631d0c3b3424faee9653b92",
-      "take": "eccc01963f90c1d0f6fed4b968e785738563467827bbe2f482471f43e26b14a8",
-      "captions": "83ae335e67af24ae7b73b286cdfa57f13b74b74ec2a956e2ef8df6bd21550583",
-      "screen": "b75605a91877a812cab8384b9c9b23d393290b8533d6a7dc0850132f84b5d951",
-      "cut": "952f1f7bdf8c7bcbf6ddc386699eff9e5dff4cecc037205cdfb881c8f4d64028"
+      "picture": "7aaf6affd95d3a6212a587952e332d73000bf572f1a84b11919a091d5dfc54a9",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "22ed3f791ae12978ef3c7d018b9c5533c1aba74e89c0bca9b0f7283b2770f2ab",
+      "timing": "be9c80c2efb8403ea6126f52d3657be45268b38345563ae55cb58bc52073fe0e",
+      "recording": "a8a38e44bec5141124f603139c8a1be3b7b81f0c1b9bc3f55290f059ad66eaea",
+      "pcm": "399d175838466add02f174704abbf01881e8db3e9056936e379094f86d41721c",
+      "segment": "6999515a4eda8e15fa774b45c917736b31eb94d7cab756dab42cb3bff72710ae",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        9,
+        25
+      ]
     },
-    {
-      "shot": 10,
-      "title": "横向速率翻倍",
-      "firstCaption": 37,
-      "lastCaption": 40,
-      "start": "01:33.533",
-      "frames": 320,
-      "heading": "为什么跑快一倍，平均推力变成四倍？",
+    "10": {
       "spoken": "e906d0e19db3905b69be85419ebcface1b7128f14b49c77dffc64900f681d106",
-      "take": "2234169a971ef431ee027bcccf5b8368a1e4f8c33cff45f4fb0a708bdabd5535",
-      "captions": "27f133b364c385269ce548e30da3c8d8836df50125df339dc5712d024bcfae07",
-      "screen": "1219ff9bb7067f2be4220f29434adae30eaa04ddf3bb57c54f505378ad567b12",
-      "cut": "6ef9fc12ac7161616b2a537feda68f2546e4b8b543b5854a6bebb093645f130d"
+      "picture": "d530fe96d1450aceee0042b57b5c6a9c5fa63f29ab31b8edd73c4a6df5372dfe",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "eed16e1d9fdb1caf02b3056cda4919e63576f015ac161e929f0f052d4d608cde",
+      "timing": "724e673aec5c83b99b6155233e2073d60d077361d597707b1cacbe20554f1abd",
+      "recording": "258f894b9643251285f3c12d0100183d9fca8160faf2ed53ced9bd56d3565fc4",
+      "pcm": "5e2af4ccb845161f8093ecc83a226a3d1716ae40cde1aeba8cc73619988c00d1",
+      "segment": "7ca2123743e96b08c7bf1158401074e51b82b52190216b9d7fe7e4cdc1e5d1ea",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        10,
+        25
+      ]
     },
-    {
-      "shot": 11,
-      "title": "两边都在挨敲",
-      "firstCaption": 41,
-      "lastCaption": 44,
-      "start": "01:44.200",
-      "frames": 290,
-      "heading": "整只球没动，局部为什么有压强？",
+    "11": {
       "spoken": "0136bc685090ff11910a9231bd2754c187eab05f836f51591eaa447fc2ab44b2",
-      "take": "6b095987b3c7e081e47860add8ac4b7ab5ea38e9b1ae0acdd1f28f2cb2285884",
-      "captions": "067197fbc972fb2232aeb9315e4a0ff63e4ff281ab4db353773688fcac80a6b9",
-      "screen": "a53e7b8982f99d8015fc8fbc09daccbda2800e5edb5ceba34fab0473b2ed9918",
-      "cut": "9cb58c00d30255334643510e5a94d8af409585a2a51ebfaaf7fbc027e109c1c3"
+      "picture": "763ffb42f9f65ac3fcd59b454fdec2d692f6586ce501c55e777425698c591847",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "a668527b8cc2ad6de72f0e72ddb97aa8f6191cffaa08c37d90d025efd5898d66",
+      "timing": "fd44f5162350d98b3144ef0b0150d0daab7b58d1fe21a32b6e1930353f4d3393",
+      "recording": "acb08e9c46943fb03f8b3342b70b9ac809fd1df8c10c8fb35901bf0cc7d550c7",
+      "pcm": "a6b74859c24679064f65faec655596a9d1e41b12b891f430dede0c1ab4a15220",
+      "segment": "e3dc6bfddb4d0b82c2e30a9d4adc6503a7e1f68f209118b1c645c6840733f949",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        11,
+        25
+      ]
     },
-    {
-      "shot": 12,
-      "title": "同样的力，落在多大一片？",
-      "firstCaption": 45,
-      "lastCaption": 48,
-      "start": "01:53.867",
-      "frames": 277,
-      "heading": "整只球没动，局部为什么有压强？",
+    "12": {
       "spoken": "cdb83e744e42c48e73879194b54c6231a5755b89fc1701696df32aa09d725ba2",
-      "take": "e75a69a241880e6961eb8b091b807fadff4eab16f7ee9c2f6b3ef8534dd758e1",
-      "captions": "4c934c1b55d99affba39fba27b0617f566654f79a37b83ecc65321aadb12571a",
-      "screen": "6a8db033dca28210d563b4119fceaa0e8a569eedcf088fbc80669b6cdbb88be4",
-      "cut": "f496fc1995ed33c721d5ae5fb6816da9c37fc62fe96bd7a79ee820bbe3f824e9"
+      "picture": "3a492fd8f786859926018ec344ae1293c144338d75d67d424b280c761cf8396a",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "0477499c93e76b209c7f2145349a49e5809178d0c24c9376648699707bea7b19",
+      "timing": "4b9d7e1ad68b032e13405eb1faaa68607cc3661e5e265756671573ebf62ebd08",
+      "recording": "e81822285b86438ea640de04a046b667baece500bd0db97be5432697bc53bea5",
+      "pcm": "4373d1c0346cf54a8e53df00dcc606a1c49a6f999d55592dd36e8b77eb222f1c",
+      "segment": "65d57b6fb73ed11ad680c377678d9dcdb0c799736f0f6f5315dd171a98e4feb8",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        12,
+        25
+      ]
     },
-    {
-      "shot": 13,
-      "title": "为什么分给三个方向？",
-      "firstCaption": 49,
-      "lastCaption": 52,
-      "start": "02:03.100",
-      "frames": 349,
-      "heading": "整只球没动，局部为什么有压强？",
+    "13": {
       "spoken": "dd9ed07031e9b57b28ee718e428869dcf054d66bdeb5978627050315af503e3b",
-      "take": "c03d2e080adcd22e6814a5c2df57fbc5849e84ad144376763da8d8a5255fc170",
-      "captions": "8d0911cdb7b311cfb09502b79f31921860603d4d344d44544994c55d0bb86abc",
-      "screen": "b34f19fdbd7642b849cb5279a69e64455fc1af9d6786a1d26694be0b5995549e",
-      "cut": "2d54dbc5704f6ecaa15897788efe097c39cb2476731c537c7521c809ac2a33c9"
+      "picture": "572047e11d81a9911e362a0a4757accdf748ac09b6ae69399ddf4a93dfdee258",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "3ab52e772172381bd42a267af754b93213c114ad563b0bfb59c5857d40ab42e3",
+      "timing": "ba1a12c71ec78317e85c5d4c89e714166798ff1ab5d65288cacd89a149ac4d78",
+      "recording": "0d5d5692a57d8b73df4baf9d2a8460d7f3aebab10236c33aafe8ee80ed97202e",
+      "pcm": "3168a378e907a1f339c1c677658eb36433b86c93f9143e751fa728a429ad42b9",
+      "segment": "bec1578f21e5430b8c067b072e6397e4444386ff6f900cce31e4578ce5fd9727",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        13,
+        25
+      ]
     },
-    {
-      "shot": 14,
-      "title": "把碰壁和气量连起来",
-      "firstCaption": 53,
-      "lastCaption": 57,
-      "start": "02:14.733",
-      "frames": 341,
-      "heading": "整只球没动，局部为什么有压强？",
+    "14": {
       "spoken": "b4e573932f98f075a765dcdece8bffbf1e0c9b9ed14aa6256a04c2045063c600",
-      "take": "bf86b83da1c00cb86466c1f7453214ba67a237fa75c894d7f0251fe6ea1728da",
-      "captions": "5027eff606ff63408c87fda5d66ecc834d55f1fcf81359d9b463816811dd26f9",
-      "screen": "e5d53009400046e89f2a1e41768a6e615330db78d12face3cf4776afc584fc93",
-      "cut": "6c8609bfeb5e2c4772af292d80d3052106fe35ef0b77b342d73617f79d97c188"
+      "picture": "4a4470337038282f2565461a14a394b44bb3441ac624ee44136dbd3cde8edece",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "e9038720f25ca3a6089dd2a8aae04518877b87b42b0f25b06cc87c4edb7cc265",
+      "timing": "d11f63a1b1654097a1113c052735585ece4372e180d0e431e9e984a3cf329718",
+      "recording": "a0f3a8bba9303db828145f316ee601eeaf14331cf63d7ad6fe396208f70e5a6f",
+      "pcm": "bf15b256d12f90132ccc8221df1d2860a06993dbddf0a1d475a5c3b1d10476a2",
+      "segment": "682fa81190b1b9098d2e0d2a8dc628b07a9244e782f68eb86cbc0524509b408e",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        14,
+        25
+      ]
     },
-    {
-      "shot": 15,
-      "title": "同温，不等于同速",
-      "firstCaption": 58,
-      "lastCaption": 62,
-      "start": "02:26.100",
-      "frames": 326,
-      "heading": "同温补气，更多分子还是更快的分子？",
+    "15": {
       "spoken": "fc3f5b382ef39f43634113df92b30e67b5eb1b08a74ee4e941b1f7b73fcd65da",
-      "take": "07390f6dae613bc939954b462e5b62abc53f84628f1d90fd2ae9692774cf29f0",
-      "captions": "4209a6648a35b97a9a65ea0710e8d1564073cc33e16dde9a7d63e7ee44df8be6",
-      "screen": "a18c883e60b228fc059d6df2263dfde7dc6558ed4990f657f7d82df18dff705a",
-      "cut": "7a24b099f8542088a4d3a7b5053a78666161652620181c7eaed1c8049b804459"
+      "picture": "0c0605cbd5558ab47110a177352479bfb9bb41783ad669ab6289584b383af13c",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "c53d49a3efe5d530291904db226ba1314516ac0bab33861d98015d9de5b0470e",
+      "timing": "b53b6de021c9ea5bb5cf230fc9dfe76ceabe591c5856e3a101a8043627b58dd1",
+      "recording": "5b9f16373dcd83b7b56693295db8c7db8c806239fdcc3da2061486ad0153ebe8",
+      "pcm": "5bcdfb1a09240d4c6ef07a9442e749be24dc14ff389ab733380996bd36b4d625",
+      "segment": "37e9c5fee680c921012021ae86fddd003de65f256c302201e584b804916681cf",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        15,
+        25
+      ]
     },
-    {
-      "shot": 16,
-      "title": "数一数敲门声",
-      "firstCaption": 63,
-      "lastCaption": 66,
-      "start": "02:36.967",
-      "frames": 295,
-      "heading": "同温补气，更多分子还是更快的分子？",
+    "16": {
       "spoken": "998c67641e758f4951ad410b205f8809610bffc5f7554bc48700dd1c82ca7ca9",
-      "take": "ecec110b654d2e78d601f1a83d4db48047b0ce668415d133378cc84a142e671e",
-      "captions": "fe4c9b6509a7546d05dcdfa9fd7737b010241b105e11d3bd967c640b695cb183",
-      "screen": "e1dbcf2b31f2a925b3ad0cfafaf349e386fc47fee8db6060eeaf424995088c36",
-      "cut": "5ba617e16e557c244b6d9c520c40430524ce5c92e603cb5540fc7c42dc8141be"
+      "picture": "d5ff9bf9d55580bf9f41f298290cfd2449265d6a46680ac0890b52a020165f30",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "86b28a613df086bd01c762ae79b01e5cca4e4575fa71ecb7a609389e4a4cae72",
+      "timing": "3511c0cfc631e5b1a98f343d5464c6493b5ed9e9b8531b439fb82a904e08b330",
+      "recording": "e2ac017245c87aa7bf1f7ce9a667d5c4d427b089fbf04ef98266e20c8c9badce",
+      "pcm": "ca4f395040068e14ebd65e9f1f0f895ba6b151f50ffcea3f048110c507b8383d",
+      "segment": "16c2b0bdf8e9c1a30e7398be3f8af6d6604174fd697a9094d80a84b57fd5c88d",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        16,
+        25
+      ]
     },
-    {
-      "shot": 17,
-      "title": "先把球外也算上",
-      "firstCaption": 67,
-      "lastCaption": 70,
-      "start": "02:46.800",
-      "frames": 348,
-      "heading": "同温补气，更多分子还是更快的分子？",
+    "17": {
       "spoken": "57b7787416f91f8c0bdd161776bb08b3fd0b2c6e647c12471e98d4e736641177",
-      "take": "356f4084e95334283714b8add319f6f0c4742216f77229f5b150fbf378f18f31",
-      "captions": "3199eee9d76b6452d820dde6373bc01ac6c5df22c08b43712844618a887ef714",
-      "screen": "51d52f9a9950d9c9e29437eda00c581f47dbac4958d6b4edadc317d10e48fe49",
-      "cut": "dcc5cfce71dc42748aba86a1fa3010ebdfd982b959e62e5dd63ae5078cd844d0"
+      "picture": "96e6f360969db16099c5740a519d97414088dfaddf067049026588c514716993",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "90c98257b7a5ca2618d588d8dce9477cfa8da2ce040d418d7a28b32e8ac33416",
+      "timing": "9abd3ba20c9b71e7a6a1114686663d2bf1236d7ed94292a0f531596c4fc6cb13",
+      "recording": "4880690565e10086e9529b518d1ae3411a927c1e596556f3801521ab4a6b2435",
+      "pcm": "44c503cdbb5d39dbb38c39ac2199deddb01590fcd141e5fec934e2e6f8a53120",
+      "segment": "f63da6288305720e19c9d304890e3e798b3664e830a4c30c33ef216d21c04c2a",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        17,
+        25
+      ]
     },
-    {
-      "shot": 18,
-      "title": "找回被减去的一百",
-      "firstCaption": 71,
-      "lastCaption": 74,
-      "start": "02:58.400",
-      "frames": 295,
-      "heading": "同温补气，更多分子还是更快的分子？",
+    "18": {
       "spoken": "032b5e2b4e35fc23e523dcb1029d259897e69f747cdaeb3d095d97f663abf873",
-      "take": "5b595bb8397c9796cecd0b2e0fd8641140df0d345991d880afb4612ae308c6fd",
-      "captions": "b138e7e114a0242c13306bc5a4c6243c9033e1195baf296123ba01e31177f1bd",
-      "screen": "52c2490325dbf036cad6acaa5f78b4036ef29fcfd547ba2410329d5849ea39b8",
-      "cut": "56e369fea5d7809096773b055f6ab651912c460a281af64f17bb1db403a9c77c"
+      "picture": "761a84c49336bdbb7d81c8792b05c320d90dc876ef0ac8fd9e17771ae1b3c36d",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "258e6f0267540b780a9f882fe907cb2e3017e134d0baad7f5ef8b304d8e90c62",
+      "timing": "1fe88ca82df6cd49321056b84d4ee94500490c7dd55b82573b4399c59f787685",
+      "recording": "ce9c64240839f4455fee0c11e38f30657861f394975980d025af33e0dc211e35",
+      "pcm": "d115a943f9a0bd7c3fe3ae46f74ca99fcb3acbf156042d94715f518a02d28e8d",
+      "segment": "ab2bbc687d832cb0b6eb24c2b8f3d3da8a6559521eaa5e72b65829cced2508c7",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        18,
+        25
+      ]
     },
-    {
-      "shot": 19,
-      "title": "多一成，乘在哪儿？",
-      "firstCaption": 75,
-      "lastCaption": 78,
-      "start": "03:08.233",
-      "frames": 310,
-      "heading": "同样多了二十千帕，为什么比例不同？",
+    "19": {
       "spoken": "11ebf477ca43b72773384af1b42a29d093a6662d4c254194d83505d76bee01be",
-      "take": "b88588280c6455c4cbb17e4765f8409988df98ce3738a06056afda642f4d1342",
-      "captions": "8a646f67b9348f0ae4cb1211cfa0dec44db913d1658bc0202a5ecdb2587a15db",
-      "screen": "3e15406e1964474ecd43069ff593fdd5fb3bb92bf0e76749a99c7f9745bba149",
-      "cut": "880fbc182c3b5eb70a03ac20c64e680f733c5e95af8a9a58d9e97555b70f5a15"
+      "picture": "577e14fdc63d154bc6aea74990ea246436091e776a5ffb9109d5fbbc2ab682fa",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "2aa8585f68b054b5b97f419f90c163f9ac4509bcdf0494442fcf43c982f8f8d9",
+      "timing": "f04ad0ed59e702df036118ffa42515b9c8a8b8e2ad5907390834e4399e9ea78f",
+      "recording": "0310a8b627973e3cd540ee2b630e04ead160ee12fe56f1739bb45538740b05a1",
+      "pcm": "071f3a1cb63e4887151aab7aaf25bf4da0db19ac8eb462ba7d46170a17717e0b",
+      "segment": "981a7b813f983258d725e22a6678f08d34a78e217789fb348e684d3c04a5a879",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        19,
+        25
+      ]
     },
-    {
-      "shot": 20,
-      "title": "让表替你减一次",
-      "firstCaption": 79,
-      "lastCaption": 82,
-      "start": "03:18.567",
-      "frames": 297,
-      "heading": "同样多了二十千帕，为什么比例不同？",
+    "20": {
       "spoken": "57d6ba9191692325c8d965350811265b98476707e9a4ae747dedfc0f0ebdb81e",
-      "take": "5ec073b024e59a806362812d2f9d781b878818b84bf1ac4ecf191510e90ddb01",
-      "captions": "90fb0bdc1a41cbc869620af969098fa3a08a4f2b081c76a3aa7f0d14734b896e",
-      "screen": "c4fd36805b9c92e2c50772e26452f3b939346c3147c9e8db22b4bb34d3a24f20",
-      "cut": "af4fd9f0987ff14b0f84dc9139a02e965db43856d900ce99b35ef95ff3b3f879"
+      "picture": "a50674b51406607df3e5328b4fd63be9087c61f29600978f34cab0be21da1a4e",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "c0e2695641dc92d32e67373a5583849b6bf1eb6d3f64568a5456a3b28fd859a0",
+      "timing": "685605af9c27152b2ac2530eaef3f04051367d6e99512c7e7b9e3d0324b91257",
+      "recording": "d4066ade9695c62e75545a88e9b3a8766f6df05ba51efb3636f3e83f0743baac",
+      "pcm": "2ca18fd27d540cabe3418e3d9b9983260c371c0f2cedfdf3573f14bbfe1b5750",
+      "segment": "d8add081441610cdb57990e7d7fff5a9dbc6ca2cfafff351f34df3bc1440bd93",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        20,
+        25
+      ]
     },
-    {
-      "shot": 21,
-      "title": "同样多了二十",
-      "firstCaption": 83,
-      "lastCaption": 86,
-      "start": "03:28.467",
-      "frames": 309,
-      "heading": "同样多了二十千帕，为什么比例不同？",
+    "21": {
       "spoken": "690639b82d0a0179b7395689ee91c8d6b9e2ac981ed9cf445c7bb7e3ab7f6fad",
-      "take": "5893e58aef782ec422f8d653151cec7d06c39c07cfc08aeb01f27008c05a63b1",
-      "captions": "98781d74c49510306336fe1fac829f1a953a01565543ccd13b75af59760fc64f",
-      "screen": "a214215de085eb7f3f141e71cd78063c813b7043d94088546ea384bd6ff39e78",
-      "cut": "3094f05e81fc95cb3360487ac1da0e17bf58158644b45d20e055cf8a92ae26cd"
+      "picture": "0538de6118c56538a9ba8aa2f5d90da5d12e6045585d3054c936d33c2dfd143c",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "5ac032e9466346532419c71af6fcdacbd3d4d9d40d5b06ce47d5f78f3d651799",
+      "timing": "b0ce2dcd4ea92c084e6ae8d56973abf9a0bb94d3b606db7c7a0ef56627ae35c0",
+      "recording": "87cc6dc59366ac8729f84755587e066b91ea494e8981f255c6b9e5234243b2d5",
+      "pcm": "f1de7d950bec199b9f49b22cf68f2ba1f91ecffa1a5210b09585e2685c4745fd",
+      "segment": "32067af44c1e6b5954244f76725329189229ad947255dc5b49453cb11f16a6ff",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        21,
+        25
+      ]
     },
-    {
-      "shot": 22,
-      "title": "换个起点再试一次",
-      "firstCaption": 87,
-      "lastCaption": 91,
-      "start": "03:38.767",
-      "frames": 353,
-      "heading": "同样多了二十千帕，为什么比例不同？",
+    "22": {
       "spoken": "18df416d8f7e483405085d9bea7bc873bcc0e86a5d45c6fcd2881f48ed4da8b1",
-      "take": "c73404ec143cf2b5462cd0ce12c9780aaa28c2c9805d50651e707d4f029ea1a6",
-      "captions": "2db3848199430037d931fd0b26382b8c86199e47bd26604f3ee72b30f11686b5",
-      "screen": "4def58686dc8bcd99c09d57413371967e208eca0794d6f03253d551c6a1308f5",
-      "cut": "80b1317ff11ce0e91576ec620a6760851b63af8a8ce79ebb58442e56433f8116"
+      "picture": "5dacd6a08099a1c1a81f1b334a8eea0514101851e0d1895abafebda4f25e2fa6",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "e7b86a22f6e5cff4eefc74e97b65828b4dd88ecd045569aee40e56b966dd7d3e",
+      "timing": "56726156d9cfa4fd10cc472bef705709a24290853d1e2f765e283fb440f63695",
+      "recording": "25087f434be66b4de3a36a2f6bfada7028f70fae47064ce62eeaa2bc1915e8dc",
+      "pcm": "a1d9b8f2a4837ce91d31b1c452c87a832c877506e65313fe6134c60c9f10bc21",
+      "segment": "a0bb234e5f2e6a1c543314bb75ff6bccd7083f131b0ce022affff7aad35a6a90",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        22,
+        25
+      ]
     },
-    {
-      "shot": 23,
-      "title": "打完立刻读，会差在哪儿？",
-      "firstCaption": 92,
-      "lastCaption": 95,
-      "start": "03:50.533",
-      "frames": 295,
-      "heading": "摸一下球皮，能替代读表吗？",
+    "23": {
       "spoken": "275745c655790c1631e5d88065b5d984b757ba04890310bc49843ed5819df859",
-      "take": "c40486a01a373c7e9d347f07c7805e1fb142a28decc33af398ff3204b48d226e",
-      "captions": "58ba3dfbfccf64fcc69580dce78832f18ded7a1aa80e6528fa358fd3dea4894c",
-      "screen": "2e86b3779ffa9c08e213967b054f4483d57c66f4dd4e67c7bbc1aa2fc12722a5",
-      "cut": "cff0aef9620b528af9b238ec53e851e20f27d838413d3609a5e37676c635f94f"
+      "picture": "bab1058e5ab7087f685400a60398bc534c3ef0824661721985ec09d2d330fd32",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "f58b5916f4e0179ca9fe2c8b1d9a4c59ffa7ec69246a27948567376d7c186ac1",
+      "timing": "7f6654f45cb475eeb639b4b9976082085114df658574256fa1e7cfa685ece04d",
+      "recording": "726dca0cef7a88d11773c46344f127ba7564e306469fe01f311dfebbcc98de22",
+      "pcm": "7d64121b374242c1089dfd52fccc33651f233cedf848d5b87d0c9e2a91247d38",
+      "segment": "de70784f1e66495fd55ebd12c1331022feaeb230475714f81f09bf6e99807fd8",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        23,
+        25
+      ]
     },
-    {
-      "shot": 24,
-      "title": "拇指不是压力表",
-      "firstCaption": 96,
-      "lastCaption": 100,
-      "start": "04:00.367",
-      "frames": 348,
-      "heading": "摸一下球皮，能替代读表吗？",
+    "24": {
       "spoken": "23082978b9cd82738a0837d012cf38a7c4331e07ae30d931ac0894862f9ebf7c",
-      "take": "490684c193bdd8fc21fb8be88d0e10d3992a5a9ebb127b66c926e809ab480da0",
-      "captions": "d473d21216475b65822dbeafa7ef6fa309f325f63aa51903c3c69f7197a27439",
-      "screen": "b4345444f1ce6423202041e88e68de75c1e5cfe48e789e96b862ba01604765b6",
-      "cut": "c6106db322970d2405faf91c30ff0af4b8e123ac1268ec863a1ebbddb10ea5fe"
+      "picture": "1ce7ed84bf97acab07cc26c8d325036f21b851535fa8e7fe9a4e77820d5957fd",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "7b3b5c468bbc64d3e08c5e1570a6683f413b93eea235033ee3cf0ef52cb6e33c",
+      "timing": "992eb87b7b667db1b38b4b3251f5648135c554a25f9183d89c1643b86b38085a",
+      "recording": "ca7d78d352d465d216ea63666c9a39f33e002071fd6c09b068d55daa77903363",
+      "pcm": "00eaf684cfad3e411ad67aa70986ed1b552f9c6e04f2d3a5f9512096551fc772",
+      "segment": "bbf392146e9b5a1b0826258bc8afe1622e0a5ee461856669a5bd9afc49e26463",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        24,
+        25
+      ]
     },
-    {
-      "shot": 25,
-      "title": "下回，去找一只看不见的刻度",
-      "firstCaption": 101,
-      "lastCaption": 104,
-      "start": "04:11.967",
-      "frames": 433,
-      "heading": "摸一下球皮，能替代读表吗？",
+    "25": {
       "spoken": "dcb55a862142f3f7875e418ca5b0e9c65b44808486bcd303e106cb240c445944",
-      "take": "f404b8b67d61464b5a8e230dbbeeb55f69bd17731b2f75dfa6a09b20f500c1cf",
-      "captions": "ca15a5fc6a19881510b17169b2b3595f90267498aefd0daf0781087391b38218",
-      "screen": "a82ec7534edd42e7d857e29ccfa9177659c05c5180ef0791dc3a4d3a6ebfed57",
-      "cut": "7f5462970c482a1e4ad4f6fba617249f6f73bd90b92557b2cde517fc7f98aad2"
+      "picture": "bedce5d0d2a3b081ad79e1ce9bea2453d6b350dd2ec7a88186965b77195dde8e",
+      "numbers": "2fe22c1a71ccb6b71fcc5bbfc167bf98d4e54a04b121618a030def0ae57ecc39",
+      "captions": "dd1f8071c9811c48b64d0656c8d3aad4f35d876e3096d036a3ccf3baa4547abd",
+      "timing": "6446c59846e26574ef5910da3e09fce0967ab2932c55f3817af4aff21dca5781",
+      "recording": "bc0591ef17f235b521bb970c0c59455868e3dafacf456a3d03d8244603937aa9",
+      "pcm": "63e54af486811a96d3191447d9cf3c315a5f218eba615caa2b8f167e8c2183cd",
+      "segment": "6613d45912a774be75046307fb914559ab3af80af0de35b01a50dabed019b038",
+      "gain": 8.1,
+      "shared": "26aac1974c1c85f399273976370bf57d60aa1c9cb37e91d95d44ae169282dadd",
+      "from": {
+        "spoken": "v1.0.0",
+        "picture": "v1.0.0",
+        "numbers": "v1.0.0",
+        "captions": "v1.0.0",
+        "timing": "v1.0.0",
+        "recording": "v1.0.0",
+        "pcm": "v1.0.0",
+        "segment": "v1.0.0",
+        "gain": "v1.0.0",
+        "shared": "v1.0.0"
+      },
+      "display": [
+        25,
+        25
+      ]
     }
-  ],
-  "opening": "c173587b2c12e504d91b3d28ea860df3845ad38b904ad8e90eb28f0d5b46b836",
-  "chapters": "2ddf564c1de82b8ebdfcd755ce77e3e31d19001ef987d49554eee944cc0dcc18",
-  "cover": "bc5ff91e425450df0826fa039039e28c3502e66b2b569c964417b04e65872a90",
-  "practice": "740e702b89390a6d43c7466df488706bb0cd2a0660af3521e6c6902597b8954a",
-  "model": "b16621686008d6142a15f8fc30ff3a862fd5783f580f76a6e436897d02486745",
-  "drawing": "41c66ac44eb526eea0661a15d51870d414b4d3512c7dd02f1358ec27284a518e",
-  "whiteboard": "5b12279c8f01b3baa4f84b6824882dd0130efd11b00c1524fd925172abc32746",
-  "gain": 8.1
+  }
 }

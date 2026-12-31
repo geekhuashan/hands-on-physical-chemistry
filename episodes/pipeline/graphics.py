@@ -251,7 +251,8 @@ def compose(row, t, title, draw, *, paper=False, burn=True):
     c.set_line_cap(1)
     c.set_line_join(1)
     global base, base_key
-    key = (i, W, H, title, paper)
+    position = row.get("position", i)
+    key = (i, position, COUNT, W, H, title, paper)
     if key != base_key:
         base_key = key
         base = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
@@ -272,7 +273,7 @@ def compose(row, t, title, draw, *, paper=False, burn=True):
         txt(70, 66, STYLE["series"], 28, accent, -1, 1)
         line(304, 48, 304, 84, sub, 2)
         txt(344, 65, title, layout["header_size"], ink, -1, 1, maxw=875)
-        txt(1525, 65, f"EP. {STEM[2:]}     /     {i:02} — {COUNT}", 23, sub, 1, 1)
+        txt(1525, 65, f"EP. {STEM[2:]}     /     {position:02} — {COUNT}", 23, sub, 1, 1)
         line(72, 122, 1526, 122, sub, 1, 0.5)
         c = ctx
     c.save()
@@ -299,7 +300,7 @@ def compose(row, t, title, draw, *, paper=False, burn=True):
                 )
     h = layout["progress_height"]
     box(0, 900 - h, 1600, h, palette["progress_track"])
-    box(0, 900 - h, 1600 * (i - 1 + u) / COUNT, h, mint)
+    box(0, 900 - h, 1600 * (position - 1 + u) / COUNT, h, mint)
     return surf
 
 

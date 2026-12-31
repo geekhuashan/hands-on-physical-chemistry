@@ -1,4 +1,4 @@
-"""Build the approved 20-shot cut. Run from this episode's directory. No network access."""
+"""Verify both editions. New cuts use the common revision command. Run from this episode's directory. No network access."""
 
 import argparse
 import re
@@ -44,7 +44,7 @@ def read_source():
         raise ValueError("原校读片与章节不符")
     phrases, tails = {}, {}
     for row, (_, spoken, _), hold in zip(silent, script, plan["holds"], strict=True):
-        key = str(row["id"])
+        key = plan["shotIds"][row["id"] - 1]
         parts = re.findall(r"[^，。？！]+[，。？！]", spoken)
         if "".join(parts) != spoken or [p.rstrip("，。") for p in parts] != [c[2] for c in row["cues"]]:
             raise ValueError(f"第 {key} 镜的断句与无声稿不符")
@@ -77,7 +77,7 @@ def check(rows):
         if [c[2] for c in row["cues"]] != [c[2] for c in old["cues"]]:
             raise ValueError(f"第 {n} 镜分句变化，拒绝渲染")
         hold = row["frames"] / FPS - row["cues"][-1][1]
-        minimum = tails[str(n)] - 0.55
+        minimum = tails[plan["shotIds"][n - 1]] - 0.55
         if hold + 0.001 < minimum:
             raise ValueError(f"第 {n} 镜的观察停顿不足")
     return mapping
@@ -110,9 +110,11 @@ def final_rows():
 def choose(rows, ids):
     if ids is None:
         return rows
-    if not ids or len(ids) != len(set(ids)) or not all(1 <= n <= len(rows) for n in ids):
+    order = load(STUDIO / "production.json")["shotIds"]
+    requested = set(map(str, ids))
+    if not ids or len(ids) != len(requested) or not requested <= set(order):
         raise ValueError("重画时请指定本集有效且不重复的镜号")
-    return [row for row in rows if row["id"] in ids]
+    return [row for i, row in zip(order, rows, strict=True) if i in requested]
 
 
 def voiced(row, seconds):

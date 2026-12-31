@@ -19,24 +19,16 @@ CHAPTERS = ROOT / "timeline" / "chapters-silent.json"
 
 def estimated():
     """One clock for the animation, burned captions, separate captions and chapters."""
-    pos, rows = 0, []
-    timing = STYLE["narration"]
-    for i, ((_, text, _), hold) in enumerate(zip(read_script(), PLAN["holds"], strict=True), 1):
-        seconds = timing["opening_lead_seconds" if i == 1 else "lead_seconds"]
-        f, cues = round(seconds * FPS), []
-        for part in re.findall(r"[^，。？！]+[，。？！]", text):
-            d = max(1.12, (len(part) - 1) / 4.40 + (0.12 if part[-1] == "，" else 0.28))
-            end = f + round(d * FPS)
-            cues.append([f / FPS, end / FPS, part.rstrip("，。")])
-            f = end
-        frames = f + round(hold * FPS)
-        rows.append(dict(id=i, start=pos / FPS, frames=frames, cues=cues))
-        pos += frames
-    return rows
+    # Revised silence uses original timings for all untouched voice sources.
+    return json.loads(REF.read_text(encoding="utf8"))
 
 
 def checked(rows):
-    if [[c[2] for c in r["cues"]] for r in rows] != [[c[2] for c in r["cues"]] for r in estimated()]:
+    expected = [
+        [p.rstrip("，。") for p in re.findall(r"[^，。？！]+[，。？！]", text)]
+        for _, text, _ in read_script()
+    ]
+    if [[c[2] for c in r["cues"]] for r in rows] != expected:
         raise ValueError("分句与画面触发次序不同，配音只能调整起止时刻")
     if len(rows) != len(PLAN["shots"]):
         raise ValueError("画面数量与逐镜稿不符")
@@ -111,6 +103,8 @@ def join(rows, chapters):
 
 
 def main():
+    if "shotIds" in PLAN:
+        raise SystemExit("固定镜号版用仓库根目录 tools/revise.py 16，校读加 --silent")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["plan", "check", "stills", "shot", "cover", "join"])
     p.add_argument("ids", type=int, nargs="*")

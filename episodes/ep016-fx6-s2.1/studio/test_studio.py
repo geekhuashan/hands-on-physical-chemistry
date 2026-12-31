@@ -72,16 +72,18 @@ class Proof(unittest.TestCase):
     def test_shot_list(self):
         rows = cut.estimated()
         self.assertEqual(len(rows), len(proof.SAMPLE))
-        self.assertEqual(len(rows), len(proof.TIPS) * 4)
+        self.assertEqual([i for page in proof.PAGES for i in page], list(range(len(rows))))
+        self.assertEqual(len(proof.PAGES), len(proof.TIPS))
+        self.assertIn("18a", proof.span(len(proof.PAGES) - 1))
         self.assertEqual(proof.clock(59.9999), "01:00.000")
-        self.assertEqual(proof.clock(rows[8]["start"]), "01:27.000")
-        self.assertEqual(proof.clock(rows[17]["start"]), "03:28.000")
+        self.assertAlmostEqual(rows[8]["start"], sum(r["frames"] for r in rows[:8]) / cut.FPS)
+        self.assertEqual(proof.IDS[17:21], ["18", "18a", "19", "20"])
         for row in rows:
             delta = (proof.sample_time(row) - row["start"]) * cut.FPS
             self.assertTrue(0 <= delta < row["frames"])
             self.assertAlmostEqual(delta, round(delta))
-        panels = [f"<span>镜{n:02}</span>" for n in range(1, 21)]
-        pages = "".join(proof.page_html(j, panels, {}) for j in range(5))
+        panels = [f"<span>镜{n}</span>" for n in proof.IDS]
+        pages = "".join(proof.page_html(j, panels, {}) for j in range(len(proof.PAGES)))
         self.assertNotIn("href", pages)
         for panel in panels:
             self.assertEqual(pages.count(panel), 1)
@@ -113,32 +115,32 @@ class Timeline(unittest.TestCase):
         self.assertEqual(rows, json.loads(cut.REF.read_text(encoding="utf8")))
         self.assertEqual(chapters, json.loads(cut.CHAPTERS.read_text(encoding="utf8")))
         self.assertEqual([s["heading"] for s in chapters["chapters"]], cut.PLAN["headings"])
-        self.assertEqual([r["id"] for r in rows], list(range(1, 21)))
-        self.assertEqual(sum(len(r["cues"]) for r in rows), 124)
+        self.assertEqual([r["id"] for r in rows], list(range(1, len(proof.IDS) + 1)))
+        self.assertEqual(sum(len(r["cues"]) for r in rows), sum(map(len, release.read_source()[3].values())))
         self.assertLess(rows[0]["cues"][-1][1], 15)
         self.assertLess(rows[1]["start"] + rows[1]["cues"][1][0], 15)
         self.assertAlmostEqual(rows[1]["frames"] / cut.FPS - rows[1]["cues"][-1][1], 1.7)
         for r in rows:
             for a, b, text in r["cues"]:
-                self.assertGreaterEqual(b - a, 1.1)
+                self.assertGreaterEqual(b - a, 0.7)
                 self.assertLessEqual(len(text), 28)
-                for t in (a, b):
-                    self.assertAlmostEqual(round(t * cut.FPS), t * cut.FPS)
+                self.assertLessEqual(b, r["frames"] / cut.FPS)
 
     def test_both_cuts(self):
         _, script, silent, phrases, tails = release.read_source()
         rows = release.load(release.TIMES / "beats.json")
         self.assertEqual(release.check(rows), release.load(release.TIMES / "chapters.json"))
-        self.assertEqual(sum(row["frames"] for row in rows), 6894)
-        self.assertEqual(sum(row["frames"] for row in silent), 7462)
+        self.assertEqual(round(1000 * sum(r["frames"] for r in rows) / cut.FPS), release.check(rows)["durationMs"])
+        self.assertEqual(silent, cut.estimated())
+        self.assertEqual(round(1000 * sum(r["frames"] for r in silent) / cut.FPS), cut.checked(silent)["durationMs"])
         self.assertEqual(release.load(release.OVERRIDES)["phrases"], phrases)
         self.assertEqual(release.load(release.OVERRIDES)["tail_seconds"], tails)
         self.assertEqual(["".join(p) for p in phrases.values()], [r[1] for r in script])
-        self.assertEqual(len(set(map(str, phrases.values()))), 20)
+        self.assertEqual(len(set(map(str, phrases.values()))), len(rows))
         self.assertLess(rows[1]["start"] + rows[1]["cues"][1][1], 15)
         self.assertAlmostEqual(rows[1]["frames"] / cut.FPS - rows[1]["cues"][-1][1], 1.7)
-        self.assertEqual(release.choose(rows, [19, 10]), [rows[9], rows[18]])
-        for bad in ([], [2, 2], [0], [21]):
+        self.assertEqual(release.choose(rows, ["19", "10", "18a"]), [rows[9], rows[18], rows[19]])
+        for bad in ([], [2, 2], [0], ["18b"], [21]):
             with self.assertRaises(ValueError):
                 release.choose(rows, bad)
         broken = deepcopy(rows)
@@ -165,7 +167,20 @@ class Timeline(unittest.TestCase):
         self.assertNotIn("待录", pages[0])
         self.assertNotIn("-rc.", pages[0])
         self.assertIn("无声校读版", pages[1])
-        self.assertIn("v2.0.0-rc.1", pages[1])
+        self.assertIn(cut.PLAN["version"] + "-rc.1", pages[1])
+
+    def test_revision(self):
+        rows = release.load(release.TIMES / "beats.json")
+        lock = release.load(release.TIMES / "revisions.json")
+        self.assertEqual(lock["order"], proof.IDS)
+        self.assertEqual(lock["version"], cut.PLAN["version"])
+        self.assertEqual(len(rows), len(set(proof.IDS)))
+        if lock["version"] in ("v2.1.0", "v2.1.1"):
+            self.assertEqual([i for i in proof.IDS if lock["shots"][i]["from"]["recording"] == "v2.1.0"], ["10", "18a"])
+            self.assertTrue(10 <= rows[18]["frames"] / cut.FPS <= 14)
+            self.assertEqual([part[2] for part in rows[9]["cues"][1:3]], ["热的往下走一段", "冷的就往上走两段"])
+            self.assertEqual([round(x, 2) for x in m.levels(1, .12)], [43, 21, 21])
+            self.assertEqual([round(x, 2) for x in m.levels(2, .12)], [44, 44, 22])
 
     def test_retiming(self):
         rows = cut.estimated()

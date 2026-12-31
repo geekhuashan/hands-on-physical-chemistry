@@ -20,7 +20,7 @@ from model import (
 )
 
 TITLES = [
-    "换两杯咖啡", "五分钟，同时停勺", "快搅就能多溶吗？",
+    "第 5 分钟，杯底哪边少？", "等到平衡呢？", "同一杯，两种问法",
     "第一问 · 方向和限度", "第二问 · 速率和过程", "第三问 · 结构与性质", "从晶体到水中",
     "固定温度，换成糖水", "每升的缺口，整杯的缺口", "先算平衡时的杯底",
     "贴着糖粒的那层水", "从糖面到整杯", "搅动改变了哪一项？",
@@ -162,7 +162,7 @@ def cup(x, y, scale, solid=3, phase=0, stir=0, liquid=SYRUP, spoon=1.0,
         for j in range(32):
             p = clamp((pour - .009 * j) / .71)
             if 0 < p < 1:
-                crystal(-61 + 21 * sin(21 * j) + p * 41, -284 + 350 * p ** 2, 7, 3 * p + j)
+                crystal(-61 + 21 * sin(21 * j) + p * 41, (-211 + 277*p**2 if g.i == 10 else -284 + 350*p**2), 7, 3 * p + j)
     c.restore()
 
 def dial(x, y, label, a, delta):
@@ -193,42 +193,48 @@ def pair(minutes, scale=.92, kind=SYRUP, motion=0, solid=None, phase=0, spoon=1,
 
 def opening():
     i = g.i
-    if i == 1:
-        f = at("两杯咖啡", .82)
-        if f < 1:
-            g.c.push_group()
-            turn = at("气压计", 1.1)
-            dial(490, 391, "整套装置的质量", 0, "Δm = 0")
-            dial(1110, 391, "气压变化", turn, f"{-3.22 * turn:.2f} kPa" if turn else "0 kPa")
-            g.c.set_source(g.c.pop_group())
-            g.c.paint_with_alpha(1 - f)
-        if f:
-            g.c.save()
-            g.c.translate(0, 365 * (1 - f))
-            pair(0, .97, COFFEE, phase=.54, steam=.69)
-            g.c.restore()
-            txt(800, 187, "这次，盯着杯底", 42, gold, b=1, a=at("盯着"))
-    elif i == 2:
-        p = at("砂糖", 1.15)
-        t = at("左边", 3.30)
-        moving = at("左边", .51) * (1 - at("五分钟", .77))
-        pair(STOP * t, .98, COFFEE, moving, solid=3 * p if p < 1 else None,
-             phase=16 * t, steam=.32, pour=p)
-        txt(800, 196, f"{int(round(300*t))//60:02}:{round(300*t)%60:02}", 48, gold, b=1)
-        txt(800, 276, "同时停勺", 30, ice, a=at("五分钟"))
-        a = at("好像矮")
-        y1 = 456 + .98 * (140 - SLOW_FIVE.solid * 24)
-        y2 = 456 + .98 * (140 - FAST_FIVE.solid * 24)
-        dash(560, y1, 1025, y1, gold, 3, a)
-        line(990, y1, 990, y2, gold, 7, a)
-        txt(800, 492, "矮了一截", 31, gold, b=1, a=a)
+    if i < 3:
+        # A visible difference in the bed, with equal scale and a shared clock.
+        if i == 1:
+            start = next(x[0] for x in g.playing if '左边' in x[2])
+            stop = next(x[0] for x in g.playing if '第五分钟' in x[2])
+            p = clamp((g.T-start)/max(.1, stop-start))
+            speed = ease(p*12)*(1-ease((p-.9)*10))
+        else:
+            p, speed = 1, 0
+        pair(STOP*p, .91, COFFEE, speed, phase=13*p, steam=.26)
+        secs = round(p*300)
+        txt(800, 191, f"{secs//60:02}:{secs%60:02}", 57, gold, b=1)
+        if i == 1:
+            txt(800, 280, '各加一样多的糖' if p<1 else '同时停勺', 35, ice, b=1)
+        else:
+            txt(800, 280, '到了平衡呢？', 46, ice, b=1)
+        if p<1:
+            txt(800, 448, '看杯底', 40, gold, b=1)
+            return
+        # Magnify both layer heights by the same factor, without implying real masses.
+        x0, y0 = 726, 533
+        for j, solid in enumerate((SLOW_FIVE.solid,FAST_FIVE.solid)):
+            x = x0 + 155*j
+            h = 91*solid
+            box(x-49,y0-h,98,h,'edc480',7)
+            txt(x, y0+36, ('慢搅','快搅')[j], 34, (blue,mint)[j], b=1)
+        dash(654,y0-91*SLOW_FIVE.solid,951,y0-91*SLOW_FIVE.solid,gold,3)
+        txt(800,619,'杯底厚度放大示意',32,gray)
+        if i == 2:
+            txt(800,727,'右边多溶一些　　还是　　一样多？',42,gold,b=1)
+            pause = at('先挑一个',1.18)
+            line(662,668,662+276*pause,668,mint,6,pause > .02)
     else:
-        pair(STOP, .96, COFFEE, phase=16, steam=.23)
-        txt(800, 195, "搅得快，就能多溶糖吗？", 46, ice, b=1)
-        for n, (s, y) in enumerate([("五分钟时", 364), ("平衡以后", 531)]):
-            a = 1 if not n else .18 + .82 * at("最后多")
-            txt(800, y, s, 30, gray, a=a)
-            txt(800, y + 64, "?", 61, gold, b=1, a=a)
+        for j,x in enumerate((282,686)):
+            cup(x, 454, .89, solid=(SLOW_FIVE,FAST_FIVE)[j].solid,
+                phase=.62, spoon=0, liquid=COFFEE, rim=True)
+            txt(x, 679, ('慢搅','快搅')[j], 42, (blue,mint)[j], b=1)
+        box(927,176,597,273,'fff2d6',15)
+        txt(1225,255,'§0.2　　第 4–5 页',43,navy,b=1)
+        txt(1225,352,'物理化学的目的和内容',44,navy,b=1,maxw=547)
+        txt(1218,542,'第五分钟　·　已溶多少？',40,ice,b=1,a=at('第五分钟'))
+        txt(1218,657,'最终平衡　·　能溶多少？',40,gold,b=1,a=at('最后能溶'))
 
 
 def hydroxyl():
@@ -290,7 +296,7 @@ def exchange():
 def questions():
     i = g.i
     if i == 4:
-        cup(402, 444, 1.02, 2.12, .7, spoon=0)
+        cup(402, 444, 1.02, 2.12, .7, spoon=0, liquid=COFFEE)
         up = at("接着溶", 2.4)
         arr(112, 585, 112, 533 - 206 * up, mint, 4)
         dash(86, 326, 204, 326, gold, 3, at("能溶到"))
@@ -298,7 +304,7 @@ def questions():
         txt(111, 629, "浓度", 26, gray)
         txt(410, 678, "浓度会升到哪儿？", 33, ice, b=1)
     if i == 5:
-        cup(405, 454, 1, 2.2, 2.9*g.T, .65)
+        cup(405, 454, 1, 2.2, 2.9*g.T, .65, liquid=COFFEE)
         for k in range(4):
             f = (g.T * .23 + .25 * k) % 1
             dot(381 + 64 * sin(f * 4.2 + .6), 520 - 145*f, 10, gold, a=1-f*.67)
@@ -324,7 +330,7 @@ def questions():
         explain = (at(delay) if delay else 0) if active else 1
         txt(982, y + 62, name, 29, ice, -1, a=a * explain)
     if i == 4:
-        txt(1153, 503, "一杯糖水，连问三次", 38, ice, b=1, a=1-at("第一问"))
+        txt(1153, 503, "一杯咖啡，连问三次", 38, ice, b=1, a=1-at("第一问"))
     if i == 7:
         txt(1165, 700, "只数氢键，算不出溶解度", 30, mint, b=1, a=at("光数"))
 
@@ -362,8 +368,8 @@ def bath():
 
 
 def per_litre():
-    filled = at("八百六十", 1.12)
-    saturated = at("八百八十", 1.02)
+    filled = at("八百六十", .18, .18)
+    saturated = at("八百八十", .18, .18)
     deficit = at("二十克")
     portion = at("十分之一", .82)
     cup(349, 402, .95, solid=0, spoon=0)
@@ -390,20 +396,21 @@ def per_litre():
 
 
 def capacity():
-    initial = at("两克", .9)
+    initial = at("两克", .25, .2)
     added = at("加三克", 1.41)
-    balanced = at("充分平衡", 2.1)
+    balanced = at("充分平衡", .64, .12)
     amount = ADDED*ease((added-.27)/.73) - CAPACITY*balanced
     txt(800, 198, "20 g/L   ×   0.100 L   =   2.00 g", 44, ice, b=1, a=initial)
     for x in (390, 1197):
         cup(x, 470, .9, solid=max(0, amount), phase=0, spoon=0, pour=added)
         txt(x, 688, "各加 3.00 g", 33, gray, b=1, a=added)
-    txt(800, 334, "每杯还能溶", 34, gray, a=initial*(1-balanced))
-    txt(800, 405, "2.00 g", 56, mint, b=1, a=initial*(1-balanced))
+    txt(800, 334, "每杯还能溶", 34, gray, a=initial*clamp(1-4*balanced))
+    txt(800, 405, "2.00 g", 56, mint, b=1, a=initial*clamp(1-4*balanced))
+    balanced = clamp((balanced-.3)/.7)
     txt(800, 316, "充分平衡后", 33, gray, a=balanced)
     txt(800, 409, "3.00 − 2.00", 42, ice, b=1, a=balanced)
     line(654, 465, 946, 465, gray, 2, balanced)
-    txt(800, 533, "杯底  1.00 g", 44, gold, b=1, a=balanced)
+    txt(800, 533, "杯底  1.00 g", 44, gold, b=1, a=int(balanced>=1))
     dash(551, 576, 1051, 576, gold, 3, at("记下来"))
 
 
@@ -494,7 +501,7 @@ def coefficient():
     txt(1156, 310, "(m/min) × m² / m³ = min⁻¹", 40, ice, b=1, a=units, maxw=690)
     for j, (k, name, ink, cue) in enumerate([(SLOW, "慢搅", blue, "零点二"),
                                               (FAST, "快搅", mint, "零点四")]):
-        p = at(cue, .8)
+        p = at(cue, .18, .18)
         y = 447 + 103*j
         txt(914, y, name, 34, ink, b=1, a=p)
         box(1007, y-11, 206 * k/FAST * p, 22, ink, 11)
@@ -611,8 +618,9 @@ def kinetics():
         d = state(SLOW, t).gap
         txt(1252, 216, "慢搅  ·  k 不变", 35, blue, b=1)
         txt(1252, 324, f"D = {d:.1f} g/L", 45, ice, b=1)
-        txt(1252, 411, f"0.20 × {d:.1f} = {SLOW*d:.1f}", 36, gray, a=at("零点二"))
+        txt(1252, 411, f"0.20 × {d:.1f} ≈ {SLOW*d:.1f}", 36, gray, a=at("零点二"))
         line(1022, 466, 1482, 466, gray, 2, .5)
+        txt(1252, 713, "缺口少 1，浓度增 1（g/L）", 30, mint, b=1)
         txt(1252, 532, "浓度的瞬时增速", 32, gray, a=at("最初"))
         txt(1252, 622, f"{d*SLOW:.1f} g/(L·min)", 45, gold, b=1, a=at("最初"))
     elif i == 16:
@@ -662,12 +670,12 @@ def minute_five():
         cup(395, 400, 1.02, reading.solid, .64, spoon=0, rim=True)
         txt(393, 667, "慢搅  ·  第 5 分钟", 35, blue, b=1)
         txt(1095, 213, "起初还能溶  2.00 g", 40, ice, b=1)
-        a = at("减掉", 1.12)
+        a = at("减掉", .24, .24)
         b = at("一点二六", .72)
         x, w = 748, 682
         part = reading.dissolved / CAPACITY
         box(x, 311, w, 74, "245374", 14)
-        box(x, 311, w*(1-(1-part)*a), 74, blue, 14)
+        box(x, 311, w*(part if a > 0 else 1), 74, blue, 14)
         dash(x+part*w, 289, x+part*w, 406, ice, 3, a)
         txt(x+w*(1+part)*.5, 349, f"{reading.room:.2f} g", 35, gold, b=1, a=a)
         txt(x+w*part*.5, 349, f"{reading.dissolved:.2f} g", 35, navy, b=1, a=b)
@@ -684,13 +692,13 @@ def minute_five():
         plot.point(FAST, STOP, gold, p)
     txt(plot.x(STOP), 699, "第 5 分钟", 29, VIOLET, b=1)
     txt(1237, 196, "快搅" if fast else "慢搅", 41, ink, b=1)
-    a = at("零点四" if fast else "零点二", .9)
+    a = at("零点四" if fast else "零点二", .9 if fast else .24, 0 if fast else .18)
     txt(1237, 283, f"kt = {k:.2f} × 5 = {k*STOP:.0f}", 41, ice, b=1, a=a)
-    b = at("二点七一" if fast else "百分之三十七")
+    b = at("二点七一" if fast else "百分之三十七", .42 if fast else .22, 0 if fast else .18)
     exponential(1113, 370, f"−{k*STOP:.0f}", 50, ink, b)
     txt(1237, 366, f"≈ {reading.gap/GAP:.0%}", 39, ink, -1, 1, b)
     txt(1237, 446, f"缺口  {reading.gap:.2f} g/L", 34, ice, a=b)
-    a = at("整杯")
+    a = at("整杯", .42 if fast else .2, 0 if fast else .16)
     txt(1237, 518, "×   0.100 L", 30, gray, a=a)
     txt(1237, 593, f"仍可溶  {reading.room:.2f} g", 38, gold, b=1, a=a)
     if fast:
@@ -699,8 +707,8 @@ def minute_five():
 
 def compare():
     a = at("提前溶", .73)
-    b = at("当成杯底", .64)
-    d = at("还有一点", .81)
+    b = at("当成杯底", .45)
+    d = at("还有一点", .24, .19)
     txt(470, 215, "慢搅", 38, blue, b=1)
     txt(763, 215, "快搅", 38, mint, b=1)
     line(95, 278, 902, 278, gray, 2, .56)
@@ -723,7 +731,7 @@ def compare():
 def equilibrium():
     p = at("再往后", 3.40)
     t = STOP + (25-STOP)*p
-    transition = at("充分平衡", .75)
+    transition = int(at("充分平衡", .16, .12) >= .5)
     plot = Graph(25)
     for k, ink in [(SLOW, blue), (FAST, mint)]:
         plot.curve(k, a=.24)
@@ -744,13 +752,14 @@ def equilibrium():
 
 
 def scarce():
-    balanced = at("溶完", 1.36)
+    dissolving = at("溶完", .92, .52)
+    balanced = int(dissolving >= 1)
     added = at("只加一克", 1.1)
     final = state(SLOW, None, added=1.0)
     # Deliberately do not use the time curve for this new initial condition.
     txt(800, 204, "这一次，每杯只加 1.00 g", 43, ice, b=1, a=added)
     for x in (385, 1195):
-        cup(x, 450, .90, solid=added*(1-balanced), spoon=0, pour=added)
+        cup(x, 450, .90, solid=added*(1-dissolving), spoon=0, pour=added)
         txt(x, 682, "杯底无固糖", 35, gold, b=1, a=balanced)
     txt(800, 334, "全部溶完", 38, mint, b=1, a=balanced)
     txt(800, 419, f"{final.dissolved:.2f} g", 49, ice, b=1, a=balanced)
@@ -762,7 +771,7 @@ def scarce():
 
 def recap():
     p = at("平衡以后", .78)
-    txt(800, 189, "回到原题    ·    恒温，每杯加 3.00 g", 40, ice, b=1)
+    txt(800, 189, "恒温糖水模型　·　每杯加 3.00 g", 40, ice, b=1)
     for k, x, label, ink in [(SLOW, 376, "慢搅", blue), (FAST, 1204, "快搅", mint)]:
         solid = state(k, STOP).solid * (1-p) + p*state(k, None).solid
         cup(x, 435, .88, solid=solid, phase=.6, spoon=0, rim=True)
@@ -774,11 +783,12 @@ def recap():
     line(660, 508, 940, 508, gray, 2, p*.54)
     txt(800, 560, "充分平衡", 32, ice, a=p)
     txt(800, 625, "0 g", 50, mint, b=1, a=p)
+    txt(800, 726, "快搅更早溶进去，平衡时两杯溶得一样多", 36, mint, b=1, a=p)
 
 
 def next_time():
     cool = at("放凉", 3.64)
-    tea = at("热茶", .86)
+    tea = int(at("热茶", .18, .12) >= .5)
     cup(421, 452, .95, solid=0, phase=.66*g.T, liquid=COFFEE if tea < .5 else TEA,
         steam=(1 - .86 * cool)*(1-tea)+tea*.94, spoon=0)
     thermometer(741, 549, .91-.44*cool*(1-tea), gold)

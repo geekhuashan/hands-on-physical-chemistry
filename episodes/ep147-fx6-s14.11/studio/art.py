@@ -1,823 +1,424 @@
-"""第 147 集（§14.11 Donnan 平衡和聚电解质溶液的渗透压）· 原创动画（第六版下册第 488–490 页）。
-
-请从本集目录 `episodes/ep147-fx6-s14.11` 运行。每镜仅使用镜内局部时间，不依赖上一镜状态。
-"""
-
-from math import atan2, cos, pi, sin
+"""第 147 集（§14.11 唐南平衡）原创动画。请从本集目录运行，每镜只用镜内时间。"""
 from pathlib import Path
 import sys
-
-import cairo
 
 HERE = Path(__file__).resolve().parents[1]
 if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
-sys.path.insert(0, str((HERE if (HERE / "pipeline").is_dir() else HERE.parent) / "pipeline"))
-from thermal import *  # noqa: E402,F403
-import model as m  # noqa: E402
+sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
+from lesson import *
+import model as m
 
-SOFT_ICE = "c6e2ec"
-AMBER = "e89b2d"
-PEARL = "58e2cf"
-VIOLET = "a58bff"
-
-
-def fast_cue(which=1):
-    """Ensure fixed readings and callouts reach full opacity on the first spoken frame."""
-    return cue(which, seconds=0.14, advance=0.16)
+PAPER_SHOTS = {3}
+NEG, NA, CL = red, gold, blue
+ST=m.equal_volume_state(15.)
 
 
-def patch_header():
-    if not getattr(g, "voiced_cut", False):
-        txt(1215, 65, "无声校读版", 23, g.sub, 1, 1)
+def ion(x,y,q,text,r=21,a=1):
+    dot(x,y,r,q,a=a)
+    txt(x,y,text,r*1.5,navy,b=1,a=a)
 
 
-def ribbon(ps, q, w=4.0, a=1.0):
-    poly(ps, q, w, a)
-
-
-def arrow_r(x0, y0, x1, y1, q=gold, w=4.0, head=13, a=1.0):
-    line(x0, y0, x1, y1, q, w, a)
-    ang = atan2(y1 - y0, x1 - x0)
-    p1 = (x1 - head * cos(ang - 0.48), y1 - head * sin(ang - 0.48))
-    p2 = (x1 - head * cos(ang + 0.48), y1 - head * sin(ang + 0.48))
-    poly([(x1, y1), p1, p2], q, a=a)
-
-
-def draw_membrane_strip(x_mid, y_top, h_mem, q="8cb8cc"):
-    """Hatched semipermeable membrane strip matching textbook Fig. 14.28 & Fig. 14.29."""
-    box(x_mid - 9, y_top, 18, h_mem, "173d56", 3)
-    box(x_mid - 9, y_top, 18, h_mem, q, 3, 2.0, 0.85)
-    for yy in range(int(y_top) + 10, int(y_top + h_mem) - 4, 16):
-        line(x_mid - 7, yy + 6, x_mid + 7, yy - 6, q, 1.8, 0.75)
-
-
-def membrane_cell(cx, cy, title, sub_txt, accent_q, cl_l_txt, cl_r_txt, ask=False, charged=False, eq_alpha=1.0):
-    """Equal-volume two-chamber semipermeable osmometer cell with dual Cl^- readouts."""
-    with layer(cx, cy):
-        box(-200, -190, 400, 388, "0b283d", 20)
-        box(-200, -190, 400, 388, accent_q, 20, 2.4, 0.75)
-        tag(0, -150, title, accent_q, 355, z=33)
-        tag(0, -112, sub_txt, SOFT_ICE, 355, z=23)
-
-        # Dual equal-volume chamber tank
-        box(-156, -72, 312, 134, "082032", 10)
-        poly([(-154, -52), (-9, -52), (-9, 60), (-154, 60)], accent_q, a=0.22)
-        poly([(9, -52), (154, -52), (154, 60), (9, 60)], blue, a=0.20)
-        box(-156, -72, 312, 134, ice, 10, 2.4, 0.82)
-        draw_membrane_strip(0, -72, 134)
-
-        # Macromolecules in left chamber (cannot pass membrane)
-        for px, py in [(-108, -14), (-56, 22)]:
-            dot(px, py, 19, accent_q, a=0.88)
-            tag(px, py, "P¹⁵⁻" if charged else "P", "061826", 48, z=15)
-        # Small permeable Cl- ions: symmetrical 3:3 in neutral cell, 2:4 in charged cell
-        cl_pts = (
-            [(-132, 34), (-34, -22), (-86, 42), (46, -18), (94, 26), (128, -12)]
-            if not charged
-            else [(-128, 34), (-34, -22), (44, -18), (82, 26), (108, -28), (132, 10)]
-        )
-        for sx, sy in cl_pts:
-            point(sx, sy, PEARL, 4.8)
+def big(x,y,charged=True,r=46,a=1,n=8):
+    """One macro-ion, or a neutral protein."""
+    with layer(x,y,opacity=a):
+        pts=[((r+5*sin(3*t+g.T*.7))*cos(t),(r+5*cos(4*t-g.T*.5))*sin(t)) for t in (2*pi*k/50 for k in range(51))]
+        poly(pts,'7a4f8f' if charged else '6b93a8')
+        path(pts,GRAPE if charged else 'b6cfda',4)
         if charged:
-            for nx, ny in [(-82, -32), (-132, -34), (-34, 34), (-86, 42)]:
-                point(nx, ny, gold, 4.8)
-
-        tag(-82, 82, "左室 Cl⁻", SOFT_ICE, 140, z=23)
-        tag(82, 82, "右室 Cl⁻", SOFT_ICE, 140, z=23)
-
-        with layer(opacity=eq_alpha):
-            display(-82, 138, cl_l_txt, w=156, h=54, dark=not ask)
-            display(82, 138, cl_r_txt, w=156, h=54, dark=not ask)
-            if not ask:
-                box(-160, 111, 156, 54, accent_q, 12, 2.2, 0.85)
-                box(4, 111, 156, 54, accent_q, 12, 2.2, 0.85)
+            for k in range(n):
+                t=2*pi*k/n
+                txt(r*.66*cos(t),r*.66*sin(t),'−',r*.55,ice,b=1)
 
 
-def two_pools_stage(answered=False, show_right_panel=True, stage_reveal=False):
-    eq_a = fast_cue(5) if (stage_reveal and not answered) else 1.0
-    ask_a = fast_cue(6) if (stage_reveal and not answered) else 1.0
-    membrane_cell(
-        312, 434, "中性蛋白池（等电点）", "左 P 1.0 mM · 右初加 15.0 mM 盐",
-        AMBER, "7.5 mM", "7.5 mM", ask=False, charged=False, eq_alpha=eq_a,
-    )
-    membrane_cell(
-        738, 434, "带负电蛋白池（聚电解质）", "左 Na₁₅P 1.0 mM · 右初加 15.0 mM 盐",
-        PEARL,
-        "5.0 mM" if answered else "? mM",
-        "10.0 mM" if answered else "? mM",
-        ask=not answered, charged=True, eq_alpha=ask_a,
-    )
-    box(112, 646, 826, 46, "082235", 12)
-    tag(525, 669, "25 ℃ 恒温 · 等体积锁容 V_左 = V_右 · 膜放行水与 Na⁺、Cl⁻", SOFT_ICE, 790, z=25)
+def pool(x,y,w,h,holes=9):
+    """Two rooms of equal volume with a membrane. Origin is the centre."""
+    with layer(x,y):
+        with layer(opacity=.34):box(-w/2,-h/2,w,h,'2f88b4',16)
+        gap=h/holes
+        for k in range(holes):box(-6,-h/2+gap*k+gap*.2,12,gap*.6,ice,4)
+        box(-w/2,-h/2,w,h,ALLOY,16,6)
 
-    if show_right_panel:
-        tag(1258, 250, "右室同加 15.0 mM NaCl", ice, 500, z=36)
-        tag(1258, 314, "静置到扩散完全停止", PEARL, 480, z=32)
-        if not answered:
-            tag(1258, 416, "中性池：左 7.5 = 右 7.5 mM", AMBER, 510, fast_cue(5), 30)
-            tag(1258, 504, "带电蛋白池也会平分吗？", gold, 510, fast_cue(6), 38)
-        else:
-            tag(1258, 404, "中性池：7.5 = 7.5 mM（平分）", AMBER, 520, fast_cue(2), 29)
-            tag(1258, 474, "带电池：左 5.0 < 右 10.0 mM", PEARL, 520, fast_cue(3), 31)
-            tag(1258, 542, "左钠 20.0 > 右钠 10.0 mM", gold, 510, fast_cue(3), 29)
-            tag(1258, 608, "高盐可压回额外唐南渗透压", ice, 510, fast_cue(4), 26)
+
+def pools(x,y,charged,add,cl=None,w=640,h=300,even=0.):
+    pool(x,y,w,h)
+    for k in range(4):
+        X,Y=scatter(k,x-w/2+60,y-h/2+60,w/2-130,h-120)
+        big(X,Y,charged,38)
+    for k in range(14):
+        b=clamp(add*14-k)
+        X,Y=scatter(k,x+36,y-h/2+28,w/2-72,h-56)
+        if k%2:
+            X2,Y2=scatter(k,x-w/2+36,y-h/2+28,w/2-72,h-56)
+            X,Y=mix(X,X2,even),mix(Y,Y2,even)
+        if b>0:ion(X,Y,CL,'−',13,b)
+    if cl:
+        for j,(v,show) in enumerate(cl):
+            X=x+(-1 if not j else 1)*w/4
+            tag(X,y+h/2+48,v,CL if v!='？' else gold,w/2-20,show,60)
 
 
 def s01():
-    two_pools_stage(answered=False, show_right_panel=True, stage_reveal=True)
+    tag(430,160,'不带电的蛋白质',ice,680,1,48);tag(1170,160,'带负电的蛋白质',GRAPE,680,cue(-2),48)
+    a=cue(4,1.1)
+    pools(430,370,False,a,[('7.5',cue(-3,.5,-.7)),('7.5',cue(-3,.5,-.7))],even=cue(-3,1.1,.1))
+    pools(1170,370,True,a,[('？',cue(-1)),('？',cue(-1))])
+    tag(800,664,'氯离子',CL,300,cue(-3),46)
+    base('单位 mmol/L　·　等体积　·　25 ℃',g.sub,40,720)
 
 
 def s02():
-    two_pools_stage(answered=False, show_right_panel=False, stage_reveal=False)
-    tag(1258, 240, "锁住 25 ℃ 与等体积刚性液室", mint, 520, z=33)
-    tag(1258, 294, "Cl⁻ 明明能自由穿过半透膜，你猜哪一种？", SOFT_ICE, 520, z=25)
-
-    with layer(opacity=fast_cue(3)):
-        box(998, 348, 520, 118, "0c2c42", 18)
-        box(998, 348, 520, 118, AMBER, 18, 2.5, 0.85)
-        tag(1258, 386, "猜法一：照样左右拉平", AMBER, 470, z=30)
-        tag(1258, 434, "左 7.5 mM = 右 7.5 mM", ice, 470, z=30)
-
-    with layer(opacity=fast_cue(4)):
-        box(998, 496, 520, 118, "0c2c42", 18)
-        box(998, 496, 520, 118, PEARL, 18, 2.8, 0.92)
-        tag(1258, 534, "猜法二：停在一少一多", PEARL, 470, z=30)
-        tag(1258, 582, "左室 Cl⁻ ≠ 右室 Cl⁻（分不匀）", gold, 470, z=30)
+    pools(440,400,True,1,[('？',1),('？',1)],700,350)
+    a=cue(3,.5,.4)
+    for j,(hs,name) in enumerate([((120,120),'一样多'),((76,164),'一少一多')]):
+        x=1030+310*j
+        with layer(opacity=.3+.7*a):
+            for k,h in enumerate(hs):box(x-82+94*k,520-h*1.35,70,h*1.35,CL,8)
+            line(x-110,520,x+110,520,g.sub,4)
+            tag(x,584,name,ice,300,1,48)
+    tag(1185,250,'氯离子停在哪里？',gold,640,a,52)
+    tag(440,188,'刚倒进去时',g.sub,500,1,42)
+    base('不再变化以后，会是哪一种？',gold,48,706,cue(-1))
 
 
 def s03():
-    # Beige textbook signpost: Sixth Edition Vol. 2 §14.11, pp. 488–490 (only section, title, pages + gray text lines)
-    box(108, 212, 620, 444, "efe4cf", 22)
-    box(108, 212, 620, 444, "8f7450", 22, 3, 0.78)
-    tag(418, 278, "傅献彩《物理化学》第六版下册", "5b452a", 530, z=28)
-    line(168, 318, 668, 318, "b49d79", 2)
-    tag(418, 382, "§14.11  Donnan 平衡", "1a2a36", 540, z=40)
-    tag(418, 438, "和聚电解质溶液的渗透压", "1a2a36", 540, z=36)
-    tag(418, 514, "第十四章 · 印刷页第 488–490 页", "7a5628", 520, z=28)
-    line(188, 566, 648, 566, "c5b397", 3.2)
-    line(228, 594, 608, 594, "cfc0a7", 3.2)
+    def right():
+        big(1130,410,True,104)
+        for k in range(15):
+            t=2*pi*k/15+.12*sin(g.T+k)
+            a=clamp(cue(3,1.6)*15-k)
+            if a>0:ion(1130+(178+20*(k%2))*cos(t),410+(178+20*(k%2))*.86*sin(t),BRASS,'+',20,a)
+        tag(1130,640,'过不了膜　·　带负电',g.ink,700,cue(3),44)
+    signpost('§14.11','唐南平衡','第六版下册　第 488–490 页','它怎样管住小离子？',right)
 
-    # Right: Polyelectrolyte macromolecule + <0.1% trace salt ion count
-    box(790, 212, 705, 444, "f4ecdc", 22)
-    box(790, 212, 705, 444, "247488", 22, 3, 0.75)
-    tag(1142, 268, "天然生物大分子多是聚电解质", "184c5e", 620, z=33)
 
-    # Charged polymer chain schematic
-    chain_pts = [(855 + k * 48, 368 + (18 if k % 2 == 0 else -18)) for k in range(13)]
-    ribbon(chain_pts, "1e6f84", 5.0)
-    for px, py in chain_pts[1::2]:
-        dot(px, py, 14, "c9522b")
-        tag(px, py, "−", "ffffff", 24, z=20)
-        dot(px + 18, py - 28, 9, "247488")
-
-    box(840, 448, 605, 164, "ebe0c9", 16)
-    box(840, 448, 605, 164, "9c6b30", 16, 2.2, 0.75)
-    tag(1142, 492, "蛋白质、核酸携带大量可解离基团", "1f2d38", 560, z=27)
-    tag(1142, 540, "常含 < 0.1% 微量小离子盐杂质：按粒子数计仍很可观", "8a431b", 575, fast_cue(3), 24)
-    tag(1142, 584, "小离子自由穿膜，平衡后在两侧分布却不均等", "184c5e", 565, fast_cue(3), 24)
+def ucell(x,y,rise,charged,n=5):
+    """Osmotic cell. The left level rises while water enters."""
+    w,h=600,270
+    with layer(x,y):
+        top=-h/2+74
+        with layer(opacity=.5):
+            box(-w/2,top-rise*78,w/2-7,h/2-top+rise*78,'7a5aa0' if charged else '2f88b4',6)
+            box(7,top+rise*26,w/2-7,h/2-top-rise*26,'2f88b4',6)
+        line(-w/2+4,top-rise*78,-10,top-rise*78,GLASS,5);line(10,top+rise*26,w/2-4,top+rise*26,GLASS,5)
+        for k in range(8):box(-6,top+4+26*k*(h/2-top)/200,12,15,ice,4)
+        line(0,-h/2-40,0,top,ALLOY,9)
+        path([(-w/2,-h/2-44),(-w/2,h/2),(w/2,h/2),(w/2,-h/2-44)],ALLOY,8)
 
 
 def s04():
-    # Redraw textbook Fig. 14.28(a) + Eq. (14.29)
-    tag(800, 164, "情况（1）课本图 14.28(a)：不带电大分子对纯水", mint, 1100, z=38)
-
-    box(95, 228, 660, 448, "0b283d", 20)
-    box(95, 228, 660, 448, AMBER, 20, 2.3, 0.78)
-    tag(425, 276, "图 14.28(a)  蛋白质在等电点（净电荷 z = 0）", AMBER, 590, z=29)
-
-    box(165, 326, 520, 210, "082032", 10)
-    poly([(167, 354), (416, 354), (416, 534), (167, 534)], AMBER, a=0.22)
-    poly([(434, 354), (683, 354), (683, 534), (434, 534)], blue, a=0.20)
-    box(165, 326, 520, 210, ice, 10, 2.6, 0.85)
-    draw_membrane_strip(425, 326, 210)
-
-    tag(290, 405, "P", AMBER, 80, z=44)
-    tag(290, 464, "c₂ = 1.0 mmol/L", SOFT_ICE, 210, z=24)
-    tag(560, 405, "H₂O", ice, 120, z=40)
-    tag(560, 464, "纯水（μ_水 较高）", SOFT_ICE, 210, z=24)
-    arrow_r(505, 502, 345, 502, PEARL, 4.0, 12)
-    tag(425, 578, "水自右向左渗透 → 两侧水的化学势相等达平衡", PEARL, 580, fast_cue(2), 25)
-    tag(425, 628, "（20.0 g/L 蛋白质，真实摩尔质量 M = 20.0 kg/mol）", SOFT_ICE, 580, z=23)
-
-    box(805, 228, 700, 448, "0c2c42", 20)
-    box(805, 228, 700, 448, gold, 20, 2.4, 0.82)
-    tag(1155, 286, "课本式 (14.29) · van't Hoff 渗透压公式", mint, 620, z=31)
-    tag(1155, 378, "Π₁ = c₂ · R · T", gold, 580, fast_cue(3), 50)
-    tag(1155, 456, "25 ℃ 下：Π₁ = 2.48 kPa", PEARL, 560, fast_cue(4), 38)
-    line(865, 514, 1445, 514, gray, 2, 0.48)
-    tag(1155, 566, "局限 ①：大分子质量大、浓度极稀 → Π₁ 小、误差大", SOFT_ICE, 630, fast_cue(5), 25)
-    tag(1155, 618, "局限 ②：处于等电点的蛋白质极易发生凝聚沉淀", red, 630, fast_cue(5), 26)
+    t=during(3,5)
+    ucell(450,420,t,False)
+    for k in range(4):big(*scatter(k,210,400,180,110),False,34)
+    for k in range(4):
+        if .02<t<.98:
+            u=(g.T*.5+k/4)%1
+            arr(560-120*u,392+38*k,512-120*u,392+38*k,blue,6)
+    tag(300,612,'蛋白质',ice,260,1,46);tag(600,612,'纯水',blue,260,1,46)
+    tag(1170,270,'1 mmol/L　·　25 ℃',g.sub,620,1,44)
+    tag(1170,396,'2.48 kPa',gold,620,cue(-1),84)
+    tag(1170,496,'顶住水要的压力',ice,620,cue(-1),48)
+    base('渗透压只数粒子的个数',mint,48,706,cue(-1))
 
 
 def s05():
-    # Redraw textbook Fig. 14.28(b): salt-free polyelectrolyte Na_zP -> zNa+ + P^z-
-    tag(800, 164, "情况（2）课本图 14.28(b)：带电大离子把反离子拴在同侧", PEARL, 1120, z=38)
-
-    box(95, 228, 680, 448, "0b283d", 20)
-    box(95, 228, 680, 448, PEARL, 20, 2.4, 0.82)
-    tag(435, 276, "图 14.28(b)  蛋白质钠盐对纯水（无外加盐）", PEARL, 600, z=29)
-
-    box(165, 326, 540, 214, "082032", 10)
-    poly([(167, 354), (426, 354), (426, 538), (167, 538)], PEARL, a=0.22)
-    poly([(444, 354), (703, 354), (703, 538), (444, 538)], blue, a=0.18)
-    box(165, 326, 540, 214, ice, 10, 2.6, 0.85)
-    draw_membrane_strip(435, 326, 214)
-
-    dot(286, 422, 34, PEARL, a=0.9)
-    tag(286, 422, "P¹⁵⁻", "061826", 76, z=26)
+    pool(800,400,1240,420,11)
+    big(440,400,True,80,n=10)
+    pull=cue(4,.9)*(1-cue(-2,.9))
     for k in range(15):
-        ang = 2 * pi * k / 15.0
-        nx = 286 + 60 * cos(ang)
-        ny = 422 + 52 * sin(ang)
-        dot(nx, ny, 8.5, gold, a=0.92)
-    tag(294, 514, "z Na⁺（15 份反离子）", gold, 235, z=24)
-    tag(572, 428, "H₂O", ice, 120, z=40)
-    # Bounce-back arrow showing electroneutrality pulls Na+ back to left side
-    arrow_r(406, 392, 358, 392, gold, 3.6, 10)
-    tag(435, 582, "P¹⁵⁻ 过不了膜；Na⁺ 虽能过膜，却被电中性死死留在左侧", gold, 620, fast_cue(4), 25)
-    tag(435, 630, "1 份大离子 + 15 份 Na⁺ = 每分子变成 16 个溶质粒子", ice, 620, fast_cue(4), 25)
-
-    box(825, 228, 680, 448, "0c2c42", 20)
-    box(825, 228, 680, 448, gold, 20, 2.4, 0.82)
-    tag(1165, 286, "水中解离方程（以蛋白质钠盐为例）", mint, 600, z=31)
-    tag(1165, 376, "Na_z P  →  z Na⁺  +  Pᶻ⁻", gold, 600, fast_cue(2), 42)
-    tag(1165, 456, "取 z = 15：1 个大分子 → z + 1 = 16 个粒子", PEARL, 600, fast_cue(3), 31)
-    line(885, 512, 1445, 512, gray, 2, 0.48)
-    tag(1165, 568, "半透膜拦住 Pᶻ⁻，反离子 Na⁺ 不能独自抛下负电荷溜走", SOFT_ICE, 610, fast_cue(4), 25)
-    tag(1165, 620, "粒子总数暴增 (z + 1) 倍 → 渗透压随之暴涨", gold, 600, fast_cue(4), 27)
+        t=2*pi*k/15+.1*sin(g.T*1.3+k)
+        x,y=440+(138+22*(k%2))*cos(t),400+(134+18*(k%2))*sin(t)
+        if k in (0,1,14):x=mix(x,826+26*(k%3),pull);y=mix(y,400+70*(k if k<2 else -1),pull)
+        ion(x,y,NA,'+',19,clamp(cue(3,1.2)*15-k+.2))
+    tag(1120,300,'纯水',ice,340,1,50)
+    a=cue(-2)
+    if a>.01:
+        arr(900,400,660,400,NEG,10);tag(1140,410,'被负电拉回来',NEG,430,a,50)
+    tag(440,652,'1 个大离子　＋　15 个钠离子',gold,800,cue(3),46)
+    base('一走，两边就带上电了',ice,46,716,cue(-1))
 
 
 def s06():
-    # Eq. (14.30): Π_2 = (z + 1) c_2 R T -> 16x osmotic pressure, 1/16 apparent molar mass
-    tag(800, 164, "课本式 (14.30)：渗透压暴涨十六倍，摩尔质量缩水十六倍", gold, 1140, z=38)
+    a=cue(1)
+    for k in range(16):
+        x,y=150+82*(k%8),270+92*(k//8)
+        if k==0:big(x,y,True,34)
+        else:ion(x,y,NA,'+',26,clamp(a*16-k))
+    tag(440,458,'1 ＋ 15 ＝ 16',gold,640,a,60)
+    b=cue(2,1.)
+    for j,(name,v,q,z) in enumerate([('不带电',2.48,g.sub,1),('带电',mix(2.48,39.66,b),gold,1)]):
+        y=560+78*j
+        tag(190,y,name,q,200,1,44);bar(310,y-26,820,52,v/40,q)
+        tag(1300,y,f'{[2.48,39.66][j]:.2f} kPa',q,320,1 if not j else cue(3),54)
+    tag(1180,270,'直接拿去算摩尔质量',ice,620,cue(4),44)
+    tag(1180,372,'20　→　1.25',red,620,cue(-1),74)
+    tag(1180,448,'kg/mol',g.sub,620,cue(-1),40)
+    line(880,210,880,480,g.sub,2,.35)
 
-    box(95, 230, 665, 446, "0c2c42", 20)
-    box(95, 230, 665, 446, gold, 20, 2.4, 0.82)
-    tag(428, 284, "课本式 (14.30) · 无外盐聚电解质渗透压", mint, 595, z=30)
-    tag(428, 368, "Π₂ = (z + 1) · c₂ R T", gold, 590, fast_cue(2), 46)
-    tag(428, 446, "z = 15 时：Π₂ = 16 Π₁ = 39.66 kPa", PEARL, 590, fast_cue(2), 34)
-    line(150, 502, 705, 502, gray, 2, 0.48)
-    tag(428, 556, "依数性只数粒子个数、不管粒子大小", SOFT_ICE, 590, fast_cue(3), 27)
-    tag(428, 614, "表观摩尔质量仅剩真实值的 1 / (z + 1) = 1 / 16！", red, 600, fast_cue(4), 28)
 
-    # Right: Bar comparison at exact 1 : 16 scale (15 px vs 240 px, drawn full length for fixed values)
-    box(810, 230, 695, 446, "0b283d", 20)
-    box(810, 230, 695, 446, PEARL, 20, 2.3, 0.78)
-    tag(1158, 280, "直接用无盐渗透压反推摩尔质量的后果", ice, 620, z=30)
+def room(x,name,rows):
+    """Concentration rows written under one room."""
+    for j,(ion_,v,q,a) in enumerate(rows):
+        tag(x-70,590+58*j,ion_,q,150,a,46);tag(x+80,590+58*j,v,q,190,a,52)
 
-    tag(938, 354, "中性 Π₁", AMBER, 150, z=26)
-    box(1030, 337, 15, 34, AMBER, 4)
-    txt(1062, 354, "2.48 kPa (1×)", 25, AMBER, -1, 1, maxw=220)
 
-    with layer(opacity=max(0.25, fast_cue(2))):
-        tag(938, 418, "无盐 Π₂", PEARL, 150, z=26)
-        box(1030, 401, 240, 34, PEARL, 6)
-        txt(1286, 418, "39.66 kPa (16×)", 25, PEARL, -1, 1, maxw=205)
-
-    line(860, 470, 1455, 470, gray, 1.8, 0.45)
-    tag(1158, 516, "真实摩尔质量 M = 20.0 kg/mol", AMBER, 560, fast_cue(3), 29)
-    tag(1158, 570, "按 Π₂ 误算：M_表观 = 1.25 kg/mol（偏小 16 倍）", red, 610, fast_cue(4), 28)
-    tag(1158, 626, "且膜两侧电荷不等产生膜电势，干扰渗透压测定", SOFT_ICE, 610, fast_cue(4), 24)
+def ions_state(move,y=350,h=330,w=1180,add=1.):
+    """Dots are mmol/L. Left: P 1, Na 15 + x. Right: Na, Cl 15 - x. `move` is x."""
+    pool(800,y,w,h,9)
+    big(800-w/4,y,True,54,n=9)
+    def L(k):
+        X,Y=scatter(k,800-w/2+36,y-h/2+30,w/2-84,h-60)
+        if hypot(X-800+w/4,Y-y)<84:Y+=92 if Y>y else -92
+        return X,min(y+h/2-26,max(y-h/2+26,Y))
+    def R(k):return scatter(k,844,y-h/2+30,w/2-84,h-60)
+    for k in range(15):ion(*L(k),NA,'+',15)
+    for k in range(15):
+        for s,q,j in (('+',NA,k),('−',CL,k+15)):
+            a=clamp(add*16-k)
+            if a<=0:continue
+            p=R(j);u=ease(clamp(move-(14-k)))
+            if 14-k<move:
+                d=L(j+6)
+                p=(mix(p[0],d[0],u),mix(p[1],d[1],u))
+            ion(*p,q,s,15,a)
 
 
 def s07():
-    # Case (3) & Redraw textbook Fig. 14.29(a): before membrane equilibrium
-    tag(800, 164, "情况（3）课本图 14.29(a)：在右室加入小分子电解质 NaCl", mint, 1140, z=38)
-
-    box(115, 228, 755, 448, "0b283d", 20)
-    box(115, 228, 755, 448, ice, 20, 2.3, 0.80)
-    tag(492, 276, "图 14.29(a)  膜平衡前的起始离子浓度（等体积 V_左 = V_右）", mint, 690, z=28)
-
-    box(175, 326, 635, 236, "082032", 10)
-    poly([(177, 352), (483, 352), (483, 560), (177, 560)], PEARL, a=0.20)
-    poly([(501, 352), (808, 352), (808, 560), (501, 560)], blue, a=0.20)
-    box(175, 326, 635, 236, ice, 10, 2.6, 0.88)
-    draw_membrane_strip(492, 326, 236)
-
-    tag(330, 396, "Pᶻ⁻ (c₂)", PEARL, 260, z=34)
-    tag(330, 458, "z Na⁺ (z c₂)", gold, 260, z=34)
-    tag(330, 518, "Cl⁻：0（起初无氯）", gray, 270, z=24)
-
-    tag(652, 412, "Na⁺ (c₁)", gold, 260, z=34)
-    tag(652, 482, "Cl⁻ (c₁)", PEARL, 260, z=34)
-
-    tag(492, 614, "半透膜只允许 Na⁺、Cl⁻ 和水通过，完全挡住大离子 Pᶻ⁻", SOFT_ICE, 690, z=25)
-
-    box(920, 228, 585, 448, "0c2c42", 20)
-    box(920, 228, 585, 448, gold, 20, 2.4, 0.82)
-    tag(1212, 282, "代入开场实验的起始读数", gold, 510, z=32)
-    tag(1212, 360, "左室：c₂ = 1.0 mmol/L，z = 15", PEARL, 520, fast_cue(3), 29)
-    tag(1212, 418, "左室原有 Na⁺：z c₂ = 15.0 mmol/L", gold, 520, fast_cue(3), 29)
-    line(975, 468, 1450, 468, gray, 1.8, 0.48)
-    tag(1212, 524, "右室初加 NaCl：c₁ = 15.0 mmol/L", ice, 520, fast_cue(4), 30)
-    tag(1212, 584, "此时左室没有 Cl⁻ → 扩散即将启动", SOFT_ICE, 520, fast_cue(4), 26)
+    a=cue(2,1.4)
+    ions_state(0,add=a)
+    tag(505,550,'左',g.sub,100,1,40);tag(1095,550,'右',g.sub,100,1,40)
+    tag(505,620,'氯离子　0',CL,460,cue(-1),60)
+    tag(1095,620,'氯离子　15',CL,460,cue(3),60)
+    base('图 14.29　·　单位 mmol/L',g.sub,40,710)
 
 
 def s08():
-    # Redraw textbook Fig. 14.29(b): paired Na+ & Cl- diffusion x to reach membrane equilibrium
-    tag(800, 164, "课本图 14.29(b)：Cl⁻ 与 Na⁺ 成对向左扩散，维持电中性", PEARL, 1140, z=38)
-
-    box(110, 228, 825, 448, "0b283d", 20)
-    box(110, 228, 825, 448, PEARL, 20, 2.4, 0.82)
-    tag(522, 276, "图 14.29(b)  膜平衡后的两侧离子浓度（转移浓度 x）", PEARL, 750, z=29)
-
-    box(160, 324, 725, 250, "082032", 10)
-    poly([(162, 350), (513, 350), (513, 572), (162, 572)], PEARL, a=0.22)
-    poly([(531, 350), (883, 350), (883, 572), (531, 572)], blue, a=0.20)
-    box(160, 324, 725, 250, ice, 10, 2.6, 0.88)
-    draw_membrane_strip(522, 324, 250)
-
-    # Animated paired transfer arrows across membrane
-    sh = 28 * during(1, 4)
-    arrow_r(590 - sh, 412, 465 - sh, 412, gold, 3.8, 11)
-    arrow_r(590 - sh, 492, 465 - sh, 492, PEARL, 3.8, 11)
-
-    tag(318, 386, "[Pᶻ⁻]_左 = c₂", ice, 270, z=30)
-    tag(318, 452, "[Na⁺]_左 = z c₂ + x", gold, 285, fast_cue(3), 31)
-    tag(318, 518, "[Cl⁻]_左 = x", PEARL, 270, fast_cue(3), 31)
-
-    tag(715, 422, "[Na⁺]_右 = c₁ − x", gold, 285, fast_cue(3), 31)
-    tag(715, 496, "[Cl⁻]_右 = c₁ − x", PEARL, 285, fast_cue(3), 31)
-
-    tag(522, 620, "左室无 Cl⁻ 驱动 Cl⁻ 左移；为保电中性，等量 Na⁺ 必须成对同行！", gold, 770, fast_cue(2), 25)
-
-    box(975, 228, 530, 448, "0c2c42", 20)
-    box(975, 228, 530, 448, gold, 20, 2.4, 0.82)
-    tag(1240, 284, "电中性账本逐项核对", mint, 460, z=32)
-    tag(1240, 366, "左室负电荷：z c₂ + x", PEARL, 470, fast_cue(3), 30)
-    tag(1240, 426, "左室正电荷：z c₂ + x", gold, 470, fast_cue(3), 30)
-    line(1025, 478, 1455, 478, gray, 1.8, 0.48)
-    tag(1240, 534, "右室正负电荷均为：c₁ − x", ice, 470, fast_cue(3), 29)
-    tag(1240, 598, "只剩一个未知数：转移量 x 停在哪？", gold, 475, fast_cue(4), 27)
+    pool(800,420,1240,420,7)
+    for k in range(3):
+        u=(g.T*.20+k/3)%1
+        x=mix(1310,470,u);y=300+120*k
+        line(x-34,y,x+34,y,ice,6,.7*min(1,8*u,8*(1-u)))
+        a=min(1,8*u,8*(1-u))
+        ion(x-40,y,CL,'−',34,a);ion(x+40,y,NA,'+',34,a)
+    for k in range(2):big(290,330+190*k,True,46)
+    arr(1180,420,1010,420,CL,9)
+    head('一个氯，带上一个钠',ice,52,160,cue(2))
+    base('两边都不带电',mint,50,700,cue(-1))
 
 
 def s09():
-    # Thermodynamic equilibrium condition: μ(NaCl, 左) = μ(NaCl, 右) => [Na+]_L [Cl-]_L = [Na+]_R [Cl-]_R
-    tag(800, 164, "热力学膜平衡判据：可透膜组分 NaCl 在两侧化学势相等", mint, 1140, z=38)
-
-    box(210, 228, 1180, 450, "0b283d", 22)
-    box(210, 228, 1180, 450, gold, 22, 2.5, 0.82)
-
-    tag(800, 290, "μ(NaCl, 左)  =  μ(NaCl, 右)", ice, 920, fast_cue(2), 44)
-    tag(800, 368, "R T ln a(NaCl, 左) = R T ln a(NaCl, 右)   ⇒   (a_Na⁺ · a_Cl⁻)_左 = (a_Na⁺ · a_Cl⁻)_右", SOFT_ICE, 1080, fast_cue(2), 28)
-    line(290, 420, 1310, 420, gray, 2, 0.48)
-
-    tag(800, 466, "稀溶液近似：设两侧离子的活度因子均为 γ = 1", mint, 960, fast_cue(3), 28)
-
-    box(330, 506, 940, 122, "082032", 18)
-    box(330, 506, 940, 122, PEARL, 18, 2.8, 0.92)
-    tag(800, 568, "[Na⁺]_左 · [Cl⁻]_左  =  [Na⁺]_右 · [Cl⁻]_右", gold, 880, fast_cue(4), 46)
+    for j,(nna,ncl,x) in enumerate([(8,2,420),(4,4,1180)]):
+        with layer(opacity=.34):box(x-310,216,620,300,'2f88b4',18)
+        for k in range(nna):ion(*scatter(k,x-270,250,540,230),NA,'+',24)
+        for k in range(ncl):ion(*scatter(k+9,x-270,250,540,230),CL,'−',24)
+        tag(x,586,'钠 × 氯',ice,500,cue(4),60)
+    for k in range(8):box(794,222+38*k,12,24,ice,4)
+    a=cue(-2)
+    tag(800,586,'＝',gold,120,a,84)
+    pulse=.5+.5*sin(g.T*4)
+    if a>.5:
+        arr(700,300,900,300,gold,7+pulse*2);arr(900,430,700,430,gold,7+pulse*2)
+    head('碰在一起，才能成对过去',ice,48,156,cue(3))
+    base('稀溶液近似　·　来回一样多',mint,46,696,cue(-1))
 
 
 def s10():
-    # Solve (x + z c_2) x = (c_1 - x)^2 -> cancel x^2 -> x = c_1^2 / (z c_2 + 2 c_1)
-    tag(800, 164, "代入乘积式消去平方项：一步解出等体积转移浓度 x", gold, 1120, z=38)
-
-    box(105, 228, 835, 450, "0b283d", 20)
-    box(105, 228, 835, 450, PEARL, 20, 2.4, 0.82)
-    tag(522, 286, "将图 14.29(b) 平衡浓度代入离子积相等式", mint, 760, z=29)
-    tag(522, 362, "(x + z c₂) · x  =  (c₁ − x)²", ice, 740, fast_cue(1), 40)
-
-    with layer(opacity=fast_cue(3)):
-        tag(522, 444, "x² + z c₂ x  =  c₁² − 2 c₁ x + x²", SOFT_ICE, 740, z=36)
-        # Calibrated red cancellation slashes centered directly over left x² and right x²
-        line(232, 458, 274, 428, red, 4.0)
-        line(774, 458, 816, 428, red, 4.0)
-
-    with layer(opacity=fast_cue(4)):
-        box(215, 504, 615, 134, "082032", 16)
-        box(215, 504, 615, 134, gold, 16, 2.6, 0.9)
-        tag(522, 570, "x  =  c₁² / (z c₂ + 2 c₁)", gold, 570, z=44)
-
-    box(985, 228, 515, 450, "0c2c42", 20)
-    box(985, 228, 515, 450, gold, 20, 2.3, 0.80)
-    tag(1242, 286, "公式成立的三项前提", gold, 450, z=32)
-    tag(1242, 372, "① 左右两室等体积且锁容不变", ice, 465, fast_cue(2), 27)
-    tag(1242, 448, "② 稀溶液理想近似（活度因子 γ = 1）", PEARL, 465, fast_cue(3), 26)
-    tag(1242, 524, "③ 半透膜严密拦住大离子 Pᶻ⁻", SOFT_ICE, 465, fast_cue(4), 27)
-    line(1035, 576, 1450, 576, gray, 1.8, 0.45)
-    tag(1242, 624, "固定电荷 z c₂ 越大，能进左室的 x 越少", gold, 465, fast_cue(4), 25)
+    x=5*cue(1,1.9,-.15)
+    full=cue(2)
+    for j,(a,b,X,k) in enumerate([(15+x,x,410,3),(15-x,15-x,1190,6)]):
+        tag(X,196,'左' if not j else '右',g.sub,100,1,46)
+        # area = product, same scale on both sides
+        u=13.6
+        w,h=a*u,max(b,.02)*u
+        with layer(opacity=.45):box(X-w/2,500-h,w,h,mint,2)
+        box(X-w/2,500-h,w,h,mint,2,5)
+        tag(X,540,f'钠 {a:.0f}',NA,300,1,54)
+        tag(X+w/2+86,500-h/2,f'氯 {b:.0f}',CL,160,1,54)
+        tag(X,628,f'{a*b:.0f}',gold,300,1,84)
+    tag(800,628,'＝',gold,120,cue(-1),84)
+    line(800,180,800,560,g.sub,2,.35)
+    base('过去 x ＝ c₁² ÷ (zc₂ ＋ 2c₁) ＝ 5 mmol/L',ice,44,716,cue(3))
 
 
 def s11():
-    # Quantitative reveal: x = 225 / 45 = 5.0 mmol/L -> Left Cl- 5.0 vs Right Cl- 10.0, Left Na+ 20.0!
-    tag(800, 164, "揭晓读数：左室氯离子只有 5.0，右室留着 10.0 mmol/L！", PEARL, 1140, z=38)
-
-    box(95, 228, 635, 450, "0c2c42", 20)
-    box(95, 228, 635, 450, gold, 20, 2.4, 0.84)
-    tag(412, 280, "代入 c₁ = 15.0，z c₂ = 15.0 mmol/L", mint, 575, z=30)
-    tag(412, 356, "x = 15.0² ÷ (15.0 + 30.0) = 225 ÷ 45", ice, 580, fast_cue(2), 30)
-    tag(412, 424, "转移量 x = 5.0 mmol/L", gold, 560, fast_cue(3), 42)
-    line(150, 476, 675, 476, gray, 2, 0.48)
-    tag(412, 528, "左室：Cl⁻ = 5.0 mM，Na⁺ = 20.0 mM", PEARL, 580, fast_cue(4), 31)
-    tag(412, 584, "右室：Cl⁻ = 10.0 mM，Na⁺ = 10.0 mM", AMBER, 580, fast_cue(4), 31)
-    tag(412, 638, "离子积检验：20.0 × 5.0 = 10.0 × 10.0 = 100", SOFT_ICE, 580, fast_cue(5), 25)
-
-    # Right: Visual bar + equal-product area comparison
-    box(775, 228, 730, 450, "0b283d", 20)
-    box(775, 228, 730, 450, PEARL, 20, 2.4, 0.82)
-    tag(1140, 278, "平衡后膜两侧可透膜离子浓度分布（mmol/L）", ice, 660, z=29)
-
-    bars = [
-        ("左 Na⁺", 20.0, gold, 915),
-        ("左 Cl⁻", 5.0, PEARL, 1055),
-        ("右 Na⁺", 10.0, gold, 1235),
-        ("右 Cl⁻", 10.0, PEARL, 1375),
-    ]
-    line(1145, 320, 1145, 600, gray, 2.4, 0.65)
-    line(845, 585, 1445, 585, ice, 2.4, 0.8)
-    grow = max(0.25, fast_cue(4))
-    for lbl, val, col, bx in bars:
-        bh = int(val * 11.0 * grow)
-        box(bx - 36, 585 - bh, 72, bh, col, 8, a=0.88)
-        tag(bx, 585 - bh - 24, f"{val:.1f}", col, 100, z=27)
-        tag(bx, 616, lbl, SOFT_ICE, 110, z=25)
-    tag(1140, 654, "（注：与外液恒维持 10.0 mM 大盐浴的平衡态完全一致）", SOFT_ICE, 660, fast_cue(5), 22)
+    vals=[('钠',ST['na_left'],NA),('氯',ST['cl_left'],CL),('钠',ST['na_right'],NA),('氯',ST['cl_right'],CL)]
+    for k,(n_,v,q) in enumerate(vals):
+        x=340+230*k+(230 if k>1 else 0)
+        h=17*v
+        hi=1 if n_=='氯' else .45
+        with layer(opacity=hi):
+            box(x-72,600-h,144,h,q,10);tag(x,640,n_,q,140,1,46)
+        tag(x,600-h-46,f'{v:.0f}',q,160,hi,68)
+    line(200,600,1430,600,g.sub,4)
+    for k in range(13):box(794,200+33*k,12,20,ice,4)
+    tag(225,182,'左',g.sub,120,1,44);tag(1150,182,'右',g.sub,120,1,44)
+    base('平衡了，氯离子还是 5 比 10',mint,50,710,cue(-1))
 
 
 def s12():
-    # Physical mechanism: concentration gradient push vs Donnan membrane potential push
-    tag(800, 164, "为什么能过膜还停在 5 : 10？浓度推力与膜电势推力对冲", mint, 1140, z=38)
-
-    box(115, 228, 760, 450, "0b283d", 20)
-    box(115, 228, 760, 450, PEARL, 20, 2.4, 0.82)
-    tag(495, 278, "放大半透膜界面：两股相反推力同时作用在 Cl⁻ 上", ice, 690, z=28)
-
-    box(175, 316, 640, 270, "082032", 12)
-    draw_membrane_strip(495, 316, 270)
-    # Chamber Cl- concentrations cleanly at top corners
-    tag(320, 344, "左室 Cl⁻ = 5.0 mM", SOFT_ICE, 240, z=24)
-    tag(670, 344, "右室 Cl⁻ = 10.0 mM", SOFT_ICE, 240, z=24)
-
-    # Fixed macromolecule on far left + interface polarization signs placed only in non-arrow gaps
-    dot(232, 462, 34, PEARL, a=0.88)
-    tag(232, 462, "P¹⁵⁻", "061826", 76, z=26)
-    for yy in (462, 566):
-        tag(464, yy, "−", PEARL, 34, z=28)
-        tag(526, yy, "+", gold, 34, z=28)
-
-    # Opposing arrows on Cl- with pill backdrops so labels never collide with membrane hatching or signs
-    with layer(opacity=max(0.25, fast_cue(3))):
-        box(345, 370, 380, 34, "0c2a3e", 8, a=0.94)
-        tag(535, 387, "浓度差推力：从浓 (10) 推向稀 (5)", PEARL, 365, z=22)
-        arrow_r(675, 424, 365, 424, PEARL, 4.5, 13)
-
-        arrow_r(365, 496, 675, 496, gold, 4.5, 13)
-        box(325, 514, 420, 34, "0c2a3e", 8, a=0.94)
-        tag(535, 531, "膜电势推力：左负右正 (−17.8 mV) 排斥 Cl⁻", gold, 405, z=21)
-
-    tag(495, 626, "两股推力等大反号 → 电化学势相等，来回穿膜净迁移为零", ice, 700, fast_cue(4), 25)
-
-    box(920, 228, 585, 450, "0c2c42", 20)
-    box(920, 228, 585, 450, gold, 20, 2.4, 0.82)
-    tag(1212, 284, "反离子与共离子的镜像命运", gold, 510, z=32)
-    tag(1212, 368, "反离子 Na⁺（与大离子异号）", gold, 510, z=29)
-    tag(1212, 414, "被负电势吸引富集：左 20.0 > 右 10.0 mM", SOFT_ICE, 520, fast_cue(2), 25)
-    line(975, 464, 1450, 464, gray, 1.8, 0.48)
-    tag(1212, 516, "共离子 Cl⁻（与大离子同号）", PEARL, 510, z=29)
-    tag(1212, 562, "被负电势排斥亏空：左 5.0 < 右 10.0 mM", SOFT_ICE, 520, fast_cue(3), 25)
-    tag(1212, 626, "分不匀不是没走完，而是热力学真平衡！", mint, 520, fast_cue(4), 26)
+    pool(800,400,1240,360,9)
+    for k in range(4):big(300+120*(k%2)+20*(k//2),310+170*(k//2),True,48)
+    for k in range(3):ion(540+70*k,[286,520,300][k],CL,'−',22,.6)
+    for k in range(7):ion(*scatter(k,1110,250,260,300),CL,'−',22,.6)
+    w=14*(sin(g.T*3.1))*(1-.6*cue(-1))
+    X=800+w
+    ion(X,400,CL,'−',44)
+    a,b=cue(4),cue(-2)
+    if a>.01:arr(1090,400,mix(1080,866,a),400,CL,9);tag(1000,344,'想跑',CL,170,a,50)
+    if b>.01:arr(510,400,mix(520,734,b),400,NEG,9)
+    tag(470,636,'负电往回推',NEG,560,b,50);tag(1130,636,'右边更浓',CL,560,cue(1),50)
+    tag(800,166,'膜电势约 18 mV，左边低',g.sub,760,b,42)
+    base('两股力气正好顶住',mint,52,708,cue(-1))
 
 
 def s13():
-    # Derive Eq. (14.31) from total particle difference across semipermeable membrane
-    tag(800, 164, "由两侧总溶质粒子差，导出课本式 (14.31) 渗透压通式", gold, 1140, z=38)
-
-    box(145, 228, 1310, 450, "0b283d", 22)
-    box(145, 228, 1310, 450, PEARL, 22, 2.4, 0.82)
-
-    tag(800, 286, "Π₃ = [ (c₂ + z c₂ + x + x)_左  −  2 (c₁ − x)_右 ] · R T", ice, 1180, fast_cue(2), 36)
-    tag(800, 360, "=  (c₂ + z c₂ − 2 c₁ + 4 x) · R T", SOFT_ICE, 980, fast_cue(2), 36)
-    line(235, 414, 1365, 414, gray, 2, 0.48)
-    tag(800, 458, "代入 x = c₁² / (z c₂ + 2 c₁) 通分化简，得课本式 (14.31)：", mint, 1060, fast_cue(3), 28)
-
-    box(255, 496, 1090, 138, "082032", 18)
-    box(255, 496, 1090, 138, gold, 18, 2.8, 0.92)
-    tag(800, 566, "Π₃ = [ (z c₂² + 2 c₁ c₂ + z² c₂²) / (z c₂ + 2 c₁) ] · R T", gold, 1030, fast_cue(3), 38)
+    def col(x,parts,k):
+        y=590
+        for (v,q,t) in parts:
+            h=v*13.5
+            box(x-90,y-h,180,h-4,q,6)
+            txt(x,y-h/2-2,t,min(44,h*1.1) if h>20 else 30,navy if h>20 else ice,b=1)
+            y-=h
+        return y
+    with layer(opacity=.3+.7*cue(2)):
+        y=col(360,[(20,NA,'钠 20'),(5,CL,'氯 5'),(1,GRAPE,'')],1)
+        tag(360,y-44,'26',ice,200,1,64)
+        tag(170,y+8,'蛋白质 1',GRAPE,180,1,38)
+    with layer(opacity=.3+.7*cue(5)):
+        y2=col(680,[(10,NA,'钠 10'),(10,CL,'氯 10')],2);tag(680,y2-44,'20',ice,200,1,64)
+    a=cue(-3)
+    if a>.01:
+        bracket(800,590-26*13.5,800,590-20*13.5,gold,5,14);tag(890,590-23*13.5,'差 6',gold,170,a,54)
+    tag(360,640,'左',g.sub,100,1,44);tag(680,640,'右',g.sub,100,1,44)
+    for j,(r_,v,q) in enumerate([(16,'39.66',g.sub),(6,'14.87',gold),(1,'2.48',g.sub)]):
+        Y=300+124*j;aa=cue(-2) if j==1 else .8
+        tag(1080,Y,f'{r_} 倍',q,170,aa,50);tag(1330,Y,v+' kPa',q,330,aa,54)
+    tag(1200,206,'渗透压',ice,400,1,46)
+    base('式 14.31　·　浓度单位 mmol/L',g.sub,38,712)
 
 
 def s14():
-    # Numerical check at moderate salt c_1 = 15.0 mM: 26.0 - 20.0 = 6.0 mM -> Π_3 = 14.87 kPa
-    tag(800, 164, "中等盐度复算：渗透压从十六倍（39.66 kPa）回落到六倍（14.87 kPa）", PEARL, 1180, z=36)
-
-    box(95, 228, 665, 450, "0b283d", 20)
-    box(95, 228, 665, 450, PEARL, 20, 2.4, 0.82)
-    tag(428, 280, "膜两侧总溶质粒子账本（c₁ = 15.0 mM）", mint, 600, z=30)
-    tag(428, 356, "左室总粒子：1.0 (P¹⁵⁻) + 20.0 (Na⁺) + 5.0 (Cl⁻) = 26.0", PEARL, 615, fast_cue(2), 25)
-    tag(428, 416, "右室总粒子：10.0 (Na⁺) + 10.0 (Cl⁻) = 20.0", AMBER, 600, fast_cue(2), 26)
-    line(150, 466, 705, 466, gray, 2, 0.48)
-    tag(428, 520, "净粒子浓度差 Δc = 26.0 − 20.0 = 6.0 mmol/L", gold, 605, fast_cue(3), 29)
-    tag(428, 578, "式 (14.31) 核验：(15 + 30 + 225) ÷ 45 = 6.0 mmol/L", SOFT_ICE, 605, fast_cue(3), 25)
-    tag(428, 634, "Π₃ = 6.0 × R T = 14.87 kPa（中性值的 6 倍）", gold, 605, fast_cue(4), 28)
-
-    box(805, 228, 700, 450, "0c2c42", 20)
-    box(805, 228, 700, 450, gold, 20, 2.4, 0.82)
-    tag(1155, 280, "三种情况的渗透压台阶对比（25 ℃）", ice, 620, z=30)
-
-    # Exact 16 : 6 : 1 bar widths (256 px : 96 px : 16 px) matching Shot 6 scale
-    rows = [
-        ("无盐 Π₂ (c₁ = 0)", 39.66, 256, red, 370),
-        ("加盐 Π₃ (15 mM)", 14.87, 96, PEARL, 468),
-        ("中性 Π₁ (等电点)", 2.48, 16, AMBER, 566),
-    ]
-    for lbl, val, bw, col, ry in rows:
-        tag(930, ry, lbl, SOFT_ICE, 200, z=25)
-        box(1045, ry - 18, bw, 36, col, 6, a=0.88)
-        txt(1045 + bw + 16, ry, f"{val:.2f} kPa", 25, col, -1, 1, maxw=165)
-    tag(1155, 636, "继续加大外盐浓度 c₁，额外渗透压还会往哪走？", mint, 620, fast_cue(4), 25)
+    xy=axes(230,600,1160,370,[(0,'0'),(100,'100'),(200,'200'),(300,'300'),(400,'400'),(500,'500')],[(1,'1'),(6,'6'),(11,'11'),(16,'16')],'右边开始加的盐 / (mmol/L)','渗透压是中性时的几倍',0,520,0,17)
+    f=lambda c:m.equal_volume_state(max(c,0))['ratio_to_pi1']
+    c=mix(15,500,during(1,3)**1.6)
+    path([xy(v,f(v)) for v in (500*(k/240)**2 for k in range(241)) if v<=c+.01],gold,7)
+    dash(*xy(0,1),*xy(520,1),mint,4)
+    dot(*xy(15,6),13,gold);tag(xy(15,6)[0]+130,xy(15,6)[1]-18,'6 倍',gold,200,1,50)
+    dot(*xy(c,f(c)),15,red)
+    a=cue(3)
+    tag(xy(450,0)[0],xy(0,4.4)[1],'1.22 倍',red,300,a,60)
+    tag(xy(250,0)[0],xy(0,3.6)[1],'虚线　中性蛋白质，1 倍',mint,560,1,42)
 
 
 def s15():
-    # Core quantitative curve: Π_3 / (c_2 R T) vs c_1 showing Eq. (14.32) low-salt & Eq. (14.33) high-salt limits
-    tag(800, 160, "式 (14.32) 与式 (14.33)：从低盐十六倍平台滑向高盐真实基线", mint, 1140, z=38)
-
-    xy = graph(
-        155, 608, 650, 355,
-        [(0, "0"), (150, "150"), (300, "300"), (450, "450"), (600, "600")],
-        [(1, "1"), (6, "6"), (11, "11"), (16, "16")],
-        "右室初始盐浓度 c₁ / (mmol·L⁻¹)", "渗透压倍数 Π₃ / (c₂RT)", 0, 600, 0, 17,
-    )
-
-    # Asymptotic baseline Π_1 = c_2 R T (ratio = 1.0)
-    x0, y1 = xy(0, 1.0)
-    x1, _ = xy(600, 1.0)
-    dash(x0, y1, x1, y1, AMBER, 2.6, 0.85)
-    tag(*xy(455, 2.3), "式 (14.33) 极限：Π₃ ≈ c₂RT (1×)", AMBER, 310, z=24)
-
-    # Main decay curve
-    pts = []
-    for k in range(0, 121):
-        c1 = 600.0 * ((k / 120.0) ** 2)
-        ratio = m.equal_volume_state(c1, 1.0, 15.0)["ratio_to_pi1"]
-        pts.append(xy(c1, ratio))
-    ribbon(pts, PEARL, 4.5)
-
-    point(*xy(0, 16.0), red, 10)
-    txt(*xy(34, 15.8), "式 (14.32)：c₁ ≪ zc₂ → (z+1)c₂RT", 23, red, -1, 1, maxw=360)
-    point(*xy(15.0, 6.0), gold, 10)
-    txt(*xy(36, 6.2), "c₁ = 15 mM (6.0×)", 24, gold, -1, 1, maxw=240)
-
-    # Strictly sync state dot & c_now readout to spoken clauses:
-    # Cues 1-2: baseline 15.0 mM; Cues 3-5 (low-salt limit): 15.0 -> 0.5 mM; Cues 6-8 (high-salt limit): 15.0 -> 500.0 mM
-    if cue(6) > 0:
-        c_now = 15.0 + 485.0 * during(6, 8)
-    elif cue(3) > 0:
-        c_now = 15.0 - 14.5 * during(3, 5)
-    else:
-        c_now = 15.0
-    r_now = m.equal_volume_state(c_now, 1.0, 15.0)["ratio_to_pi1"]
-    point(*xy(c_now, r_now), PEARL, 11)
-
-    box(885, 226, 620, 444, "0c2c42", 20)
-    box(885, 226, 620, 444, gold, 20, 2.4, 0.82)
-    tag(1195, 278, "课本第 490 页两个经典近似", gold, 550, z=31)
-    tag(1195, 350, "低盐极限（c₁ ≪ z c₂）· 式 (14.32)", red, 555, fast_cue(3), 28)
-    tag(1195, 398, "Π₃ ≈ (z + 1) c₂ R T（摩尔质量严重偏低）", SOFT_ICE, 565, fast_cue(3), 25)
-    line(935, 446, 1455, 446, gray, 1.8, 0.48)
-    tag(1195, 496, "高盐极限（c₁ ≫ z c₂）· 式 (14.33)", AMBER, 555, fast_cue(6), 28)
-    tag(1195, 546, "Π₃ ≈ c₂ R T（与等电点中性公式相同！）", PEARL, 565, fast_cue(6), 26)
-    tag(1195, 616, f"当前 c₁ = {c_now:5.1f} mM  →  倍数 {r_now:4.2f}×", gold, 560, z=28)
+    top=20.
+    rows=[('不加盐',m.equal_volume_state(0)['m_app_kg_mol'],'1.25'),('加 15 mmol/L',ST['m_app_kg_mol'],'3.33'),('加 500 mmol/L',m.equal_volume_state(500)['m_app_kg_mol'],'16.4')]
+    for j,(n_,v,t) in enumerate(rows):
+        y=300+124*j;a=cue([1,2,4][j],.9) if j else 1
+        tag(300,y,n_,ice,360,1,48)
+        bar(520,y-36,760,72,a*v/top,gold if j==2 else g.sub)
+        if j<2:tag(520+760*v/top+100,y,t,ice,170,a,58)
+        else:tag(980,y,t,navy,200,a,58)
+    X=520+760
+    dash(X,232,X,620,mint,5,.95);tag(X,196,'真值 20',mint,300,1,50)
+    tag(900,656,'算出来的摩尔质量 / (kg/mol)',g.sub,900,1,40)
+    base('浓盐水里，差不多只数大分子',mint,48,718,cue(-2))
 
 
 def s16():
-    # Experimental application: adding abundant small electrolyte accurately measures M_n without coagulation
-    tag(800, 164, "实验设计妙招：外加足量小分子盐，准确测出聚电解质摩尔质量", gold, 1160, z=37)
-
-    box(95, 230, 665, 446, "0b283d", 20)
-    box(95, 230, 665, 446, red, 20, 2.3, 0.78)
-    tag(428, 282, "方案 A：硬调 pH 到等电点（z = 0）", red, 580, z=31)
-    box(155, 338, 545, 150, "082032", 14)
-    # Coagulated protein clumps at bottom of cell
-    for cx, cy in [(310, 448), (342, 456), (326, 430), (495, 452), (522, 442), (510, 460)]:
-        dot(cx, cy, 16, AMBER, a=0.78)
-    tag(428, 376, "失去电荷排斥，蛋白质聚团沉淀", AMBER, 490, z=26)
-    tag(428, 544, "大分子稀溶液本来渗透压就小", SOFT_ICE, 580, fast_cue(3), 27)
-    tag(428, 602, "一旦凝聚析出，浓度失真、实验误差极大", red, 590, fast_cue(3), 26)
-
-    box(810, 230, 695, 446, "0c2c42", 20)
-    box(810, 230, 695, 446, PEARL, 20, 2.5, 0.86)
-    tag(1158, 282, "方案 B：加较多小分子盐（课本第 490 页推荐）", PEARL, 630, z=30)
-    box(865, 338, 585, 150, "082032", 14)
-    tag(1158, 382, "c₁ = 500 mM：Δc = 1.22 mM，Π₃ = 3.03 kPa", gold, 540, fast_cue(2), 28)
-    tag(1158, 438, "c₁ = 1500 mM：Δc = 1.07 mM → 贴近 c₂ = 1.00 mM", PEARL, 550, fast_cue(2), 26)
-    tag(1158, 544, "蛋白质保持带电稳定溶解，唐南额外项被高盐压平", ice, 625, fast_cue(3), 26)
-    tag(1158, 602, "直接套用不解离渗透压式 (Π/ρ → c→0) 测准数均摩尔质量", gold, 635, fast_cue(4), 24)
+    t=cue(-3,1.,.1);s=cue(-1,1.6,.7)
+    with layer(opacity=.3):box(150,190,1300,470,'2f88b4',20)
+    R=mix(mix(150,200,cue(4,1.6)),122,s)
+    dot(620,425,R,'9fe0e8',a=.35);dot(620,425,R,GLASS,6)
+    for k in range(12):
+        r=R*sqrt((k+.5)/12)*.86;th=2.39996*k
+        X,Y=620+r*cos(th),425+r*sin(th)
+        tag(X,Y,'−',red,60,1,50)
+        ion(X+19,Y-17,NA,'+',13)
+    for k in range(26):
+        a=clamp(t*26-k)
+        if a<=0:continue
+        X,Y=scatter(k,180,215,1240,420)
+        if hypot(X-620,Y-425)<224 or (X>960 and 280<Y<500):continue
+        ion(X,Y,NA if k//2%2 else CL,'+' if k//2%2 else '−',15,a)
+    for k in range(6):
+        th=k*pi/3+.3;q=ice
+        d=-1 if s<.05 else 1
+        on=cue(4)*(1-t) if s<.05 else s*(1-.55*s)
+        if on>.03:
+            r0,r1=(R+96,R+24) if d<0 else (R+20,R+92)
+            arr(620+r0*cos(th),425+r0*sin(th),620+r1*cos(th),425+r1*sin(th),blue,9)
+    tag(1170,330,'水往里钻' if s<.05 else '水跑出来',ice,460,cue(4) if s<.05 else s,58)
+    tag(1170,446,'撒盐',gold,460,t,58)
+    base('里外差得少了，珠子就缩',mint,48,712,cue(-1))
 
 
 def s17():
-    # Real-life application (pcx-776): Superabsorbent polyacrylate hydrogel bead shrinks upon adding salt
-    tag(800, 164, "生活里的唐南平衡：为什么一撮食盐能让吸水胶珠缩回去？", PEARL, 1140, z=38)
-
-    # Left dish: pure water -> huge Donnan counterion osmotic pressure swells bead
-    with layer(420, 452):
-        box(-315, -222, 630, 446, "0b283d", 20)
-        box(-315, -222, 630, 446, PEARL, 20, 2.3, 0.80)
-        tag(0, -174, "左盘：泡在清水里的聚丙烯酸钠胶珠", PEARL, 560, z=30)
-        box(-210, 86, 420, 26, "1d4c66", 10)
-        dot(0, 2, 92, PEARL, a=0.38)
-        dot(0, 2, 92, PEARL, 3.5, 0.92)
-        for k in range(8):
-            ang = 2 * pi * k / 8.0
-            tag(48 * cos(ang), 2 + 48 * sin(ang), "−", ice, 28, z=22)
-            point(26 * cos(ang + 0.4), 2 + 26 * sin(ang + 0.4), gold, 5)
-        tag(0, 146, "网上固定负电留住大批 Na⁺", gold, 540, z=27)
-        tag(0, 188, "巨大内外离子压差驱动水涌入，撑得滚圆", SOFT_ICE, 560, z=24)
-
-    # Right dish: salt water -> external salt swamps Δc_ion, bead expels water and shrinks
-    with layer(1180, 452, opacity=max(0.3, fast_cue(3))):
-        box(-315, -222, 630, 446, "0c2c42", 20)
-        box(-315, -222, 630, 446, gold, 20, 2.4, 0.84)
-        tag(0, -174, "右盘：撒入食盐水后的同批胶珠", gold, 540, z=30)
-        box(-210, 86, 420, 26, "1d4c66", 10)
-        # Expelled ring of water around shrunken bead base
-        poly([(-135, 86), (135, 86), (115, 74), (-115, 74)], blue, a=0.55)
-        r_sh = 92 - int(34 * max(0.35, during(3, 5)))
-        dot(0, 86 - r_sh, r_sh, AMBER, a=0.42)
-        dot(0, 86 - r_sh, r_sh, gold, 3.5, 0.95)
-        arrow_r(-r_sh - 8, 28, -r_sh - 56, 28, blue, 3.4, 10)
-        arrow_r(r_sh + 8, 28, r_sh + 56, 28, blue, 3.4, 10)
-        tag(0, 146, "外盐升高 → 胶内外离子浓度差骤减", PEARL, 540, z=27)
-        tag(0, 188, "吸水驱动力折落，胶珠吐出一圈亮水缩矮", SOFT_ICE, 560, z=24)
+    less=cue(4,1.,.1)
+    with layer(opacity=.42):box(130,300,1340,230,'b5433f',30)
+    for y in (300,530):
+        for k in range(17):box(134+79*k,y-9,62,18,'e79a86',8)
+    n=9
+    for k in range(n):
+        X,Y=scatter(k,190,350,1180,130)
+        a=1 if k<3 else 1-less
+        if a>.02:big(X+14*sin(g.T*.8+k),Y,True,34,a)
+    for k in range(6):
+        x=270+212*k
+        inn=clamp(1-2*less)
+        if inn>.02 and cue(3)>.01:
+            arr(x,222,x,222+66*cue(3)*inn,blue,8);arr(x,612,x,612-66*cue(3)*inn,blue,8)
+        out=clamp(2*less-1)
+        if out>.3:
+            arr(x+80,290,x+80,290-76*out,gold,9);arr(x+80,540,x+80,540+76*out,gold,9)
+    tag(400,164,'把水留在里面',blue,560,cue(3)*clamp(1-2*less),50)
+    tag(1150,164,'水渗到外面',gold,560,clamp(2*less-1),50)
+    base('蛋白质太少，人会浮肿',gold,48,710,cue(-1))
 
 
 def s18():
-    # Physiology & History: 1911 F. G. Donnan, plasma colloid osmotic pressure & tissue edema
-    tag(800, 164, "生理与科学史：1911 年 Donnan 膜平衡与血浆胶体渗透压", mint, 1140, z=38)
+    tag(430,160,'不带电的蛋白质',ice,680,1,48);tag(1170,160,'带负电的蛋白质',GRAPE,680,1,48)
+    pools(430,370,False,1,[('7.5',1),('7.5',1)],even=1)
+    pool(1170,370,640,300)
+    for k in range(4):
+        X,Y=scatter(k,1170-320+60,280,190,180);big(X,Y,True,38)
+    for k in range(5):ion(*scatter(k+3,886,250,250,240),CL,'−',13)
+    for k in range(10):ion(*scatter(k,1206,248,248,244),CL,'−',13)
+    tag(1010,568,'5',CL,200,cue(-1),64);tag(1330,568,'10',CL,200,cue(-1),64)
+    tag(800,652,'氯离子 / (mmol/L)',CL,500,1,42)
+    base('等体积　·　25 ℃　·　稀溶液　·　膜不漏蛋白质',g.sub,40,716)
 
-    box(95, 228, 745, 448, "0b283d", 20)
-    box(95, 228, 745, 448, PEARL, 20, 2.3, 0.80)
-    tag(468, 278, "毛细血管半透壁：血浆白蛋白锁住血管水分", PEARL, 670, z=30)
 
-    # Capillary tube cross-section
-    box(155, 346, 625, 136, "2a1c2e", 16)
-    dash(155, 346, 780, 346, red, 3.0, 0.85)
-    dash(155, 482, 780, 482, red, 3.0, 0.85)
-    for px in (245, 385, 535, 675):
-        dot(px, 414, 22, PEARL, a=0.88)
-        tag(px, 414, "Alb⁻", "061826", 56, z=18)
-        point(px + 28, 386, gold, 5)
-        point(px - 26, 442, gold, 5)
-    arrow_r(360, 532, 360, 474, blue, 3.8, 11)
-    arrow_r(575, 532, 575, 474, blue, 3.8, 11)
-    tag(468, 566, "带负电血浆蛋白 + 唐南反离子 → 贡献约 3.3 kPa 胶体渗透压", gold, 685, fast_cue(2), 24)
-    tag(468, 622, "血浆蛋白大量流失时：吸水力不足 → 水分滞留组织间隙引发水肿", red, 690, fast_cue(3), 23)
-
-    box(885, 228, 620, 448, "0c2c42", 20)
-    box(885, 228, 620, 448, gold, 20, 2.4, 0.82)
-    tag(1195, 282, "1911 年 · Frederick G. Donnan", gold, 550, z=32)
-    tag(1195, 364, "从热力学化学势与电中性出发", ice, 550, fast_cue(2), 28)
-    tag(1195, 418, "首次定量解开生物膜、皮革染色", SOFT_ICE, 550, fast_cue(2), 27)
-    tag(1195, 468, "与蛋白质透析中的小离子不均分布", SOFT_ICE, 550, fast_cue(2), 27)
-    line(940, 522, 1450, 522, gray, 1.8, 0.48)
-    tag(1195, 576, "成为细胞静息膜电势、离子交换膜", PEARL, 555, fast_cue(3), 26)
-    tag(1195, 624, "与聚电解质物理化学的共同基石", PEARL, 555, fast_cue(3), 26)
+def plates(x,y,s,q,slide,force,hidden=False):
+    with layer(x,y,s):
+        poly([(-210,0),(210,0),(210+slide,-110),(-210+slide,-110)],q,a=.85)
+        box(-250,0,500,26,ALLOY,4);box(-250+slide,-136,500,26,ALLOY,4)
+        arr(262+slide,-123,350+slide,-123,gold,10)
 
 
 def s19():
-    # Three strict validity boundaries / counterexamples
-    tag(800, 164, "套用唐南公式前，先核对这三条适用边界", gold, 1080, z=39)
-
-    cards = [
-        (
-            310, AMBER, "边界 ①：体积是否锁定？",
-            "等体积式 x = c₁²/(zc₂+2c₁)",
-            "假定左右液室刚性锁容不变",
-            "柔性透析袋若吸水鼓胀变稀",
-            "须按平衡后的终态体积重算浓度",
-            1,
-        ),
-        (
-            800, PEARL, "边界 ②：是否仍算理想稀溶液？",
-            "推导时设全部离子活度因子 γ = 1",
-            "且忽略大分子第二维里项 A₂ρ²",
-            "高浓盐区离子强度大、甚至盐析时",
-            "须引入活度修正与 Π/ρ 外推截距",
-            3,
-        ),
-        (
-            1290, red, "边界 ③：半透膜是否严密拦大分子？",
-            "全部差额都靠 Pᶻ⁻ 过不了膜",
-            "若膜孔过大或大分子降解漏出",
-            "两侧固定电荷差随时间慢慢抹平",
-            "小离子终将回到左右完全均分",
-            5,
-        ),
-    ]
-    for cx, col, head, l1, l2, l3, l4, ck in cards:
-        with layer(cx, 452, opacity=max(0.28, fast_cue(ck))):
-            box(-218, -222, 436, 446, "0b283d", 20)
-            box(-218, -222, 436, 446, col, 20, 2.4, 0.84)
-            tag(0, -168, head, col, 390, z=30)
-            line(-175, -122, 175, -122, gray, 1.8, 0.48)
-            tag(0, -64, l1, ice, 390, z=25)
-            tag(0, -10, l2, SOFT_ICE, 390, z=24)
-            line(-160, 44, 160, 44, gray, 1.5, 0.40)
-            tag(0, 102, l3, gold, 390, z=25)
-            tag(0, 158, l4, col, 395, z=25)
+    t=during(2,3)
+    for x,name,q in ((430,'蜂蜜','d9962a'),(1170,'防晒乳','d9ece8')):
+        plates(x-40,440,1,q,90*t,1)
+        tag(x,230,name,ice,500,1,54)
+        tag(x,540,'慢慢推　0.20 N',g.sub,560,1,46)
+    a=cue(-2)
+    tag(800,632,'推快到 4 倍',gold,700,a,54)
+    base('力也都是 4 倍吗？',gold,54,706,cue(-1))
 
 
-def s20():
-    two_pools_stage(answered=True, show_right_panel=True)
+def poster():
+    pools(1160,430,True,1,[('？',1),('？',1)],660,330)
+    tag(1160,210,'氯离子',CL,400,z=52)
 
 
-def s21():
-    # Positive-order narrative bridge directly into EP148 (*§14.12 流变学简介)!
-    # Keep bottom <= 644 so closing_note() at bottom never overlaps!
-    tag(800, 164, "从静止盐水里的聚电解质，走进外力推动的流变学", mint, 1120, z=38)
-
-    # Left: Resting polyelectrolyte & colloid dispersion from §14.11
-    box(95, 228, 610, 410, "0b283d", 20)
-    box(95, 228, 610, 410, PEARL, 20, 2.3, 0.78)
-    tag(400, 276, "本节 §14.11：静止态的膜平衡与渗透压", PEARL, 550, z=29)
-    chain = [(165 + k * 46, 418 + (20 if k % 2 == 0 else -20)) for k in range(11)]
-    ribbon(chain, PEARL, 4.5)
-    for px, py in chain[1::2]:
-        dot(px, py, 10, gold, a=0.9)
-    tag(400, 514, "盐浓度调控大分子链的电荷屏蔽与舒展形态", gold, 555, z=25)
-    tag(400, 576, "一旦把大分子与胶体乳液夹进两块板间推动呢？", SOFT_ICE, 555, z=25)
-
-    # Right: Preview of EP148 (*§14.12 Rheology: 0.50 mm parallel plates, 4x speed: honey 0.80 N vs sunscreen ? N)
-    with layer(opacity=max(0.35, fast_cue(3))):
-        box(755, 228, 750, 410, "0c2c42", 20)
-        box(755, 228, 750, 410, gold, 20, 2.5, 0.88)
-        tag(1130, 276, "下一集 EP148 · *§14.12 流变学简介", gold, 680, z=31)
-
-        # Mini honey plate vs mini sunscreen plate
-        box(815, 336, 280, 142, "082032", 14)
-        poly([(845, 386), (1065, 386), (1045, 430), (825, 430)], AMBER, a=0.52)
-        box(840, 374, 230, 12, "c5deea", 3)
-        box(820, 430, 235, 12, "3c5a6e", 3)
-        tag(955, 354, "无晶蜂蜜：0.20 → 0.80 N", AMBER, 255, z=23)
-        tag(955, 458, "提速 4 倍 · 拉力翻 4 倍", SOFT_ICE, 250, z=21)
-
-        box(1155, 336, 290, 142, "082032", 14)
-        poly([(1185, 386), (1415, 386), (1395, 430), (1165, 430)], PEARL, a=0.52)
-        box(1180, 374, 240, 12, "c5deea", 3)
-        box(1160, 430, 245, 12, "3c5a6e", 3)
-        tag(1300, 354, "防晒乳液：0.20 → ? N", PEARL, 265, z=24)
-        tag(1300, 458, "提速 4 倍 · 也会翻 4 倍吗？", gold, 265, z=22)
-
-        tag(1130, 536, "推快四倍，蜂蜜和防晒乳的阻力都翻四倍吗？", ice, 695, fast_cue(4), 31)
-        tag(1130, 592, "半毫米平行板剪切 · 进入胶体与大分子的流动世界", SOFT_ICE, 685, fast_cue(4), 24)
-    closing_note()
+FN = [s01,s02,s03,s04,s05,s06,s07,s08,s09,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19]
 
 
-def cover_surface():
-    OUT.mkdir(exist_ok=True, parents=True)
-    surface = cairo.ImageSurface(cairo.FORMAT_RGB24, g.W, g.H)
-    g.c = c = cairo.Context(surface)
-    c.scale(g.W / 1600, g.H / 900)
-    c.set_line_cap(1)
-    c.set_line_join(1)
-    g.T = 2.0
-    g.u = 0.6
-    g.i = 1
-    g.playing = [[0.2, 2.0, ""]] * 8
-    g.ink, g.sub, g.accent = ice, gray, mint
-    box(0, 0, 1600, 900, grad(0, 0, 1600, 810, *g.palette["cover"]))
-    for x in range(0, 1601, 50):
-        line(x, 0, x, 900, ice, 1, 0.044)
-    for y in range(0, 901, 50):
-        line(0, y, 1600, y, ice, 1, 0.044)
-    glow(1210, 475, 590, "187086", 0.50)
-    txt(98, 109, STYLE["series"], 42, mint, -1, 1)
-    line(481, 88, 481, 130, gray, 2)
-    txt(526, 110, f"胶体与界面　{PLAN['section']} 唐南平衡与渗透压", 36, ice, -1)
-    txt(1502, 109, f"EP. {NUMBER:03}", 35, gray, 1, 1)
-    line(98, 178, 1500, 178, gray, 2, 0.46)
-    one, two, question = PLAN["cover"]
-    txt(92, 328, one, 108, ice, -1, 1, maxw=760, serif=True)
-    txt(92, 505, two, 104, gold, -1, 1, maxw=768, serif=True)
-    line(100, 615, 834, 615, gray, 2, 0.52)
-    txt(98, 713, question, 38, ice, -1, 1, maxw=750)
-
-    tag(1222, 232, "右室同加 15.0 mM NaCl · 静置到平衡", mint, 560, z=32)
-    with layer(1056, 494, 0.76):
-        membrane_cell(0, 0, "中性蛋白池", "等体积半透膜池", AMBER, "7.5 mM", "7.5 mM", ask=False, charged=False)
-    with layer(1388, 494, 0.76):
-        membrane_cell(0, 0, "带电蛋白池", "聚电解质溶液", PEARL, "? mM", "? mM", ask=True, charged=True)
-    surface.write_to_png(str(OUT / "cover.png"))
-    return surface
+def frame(row,t,burn=True):
+    i=int(row['id'])
+    return g.compose(row,t,TITLES[i-1],FN[i-1],paper=i in PAPER_SHOTS,burn=burn)
 
 
-FN = [
-    s01, s02, s03, s04, s05, s06, s07,
-    s08, s09, s10, s11, s12, s13, s14,
-    s15, s16, s17, s18, s19, s20, s21,
-]
-
-
-def frame(row, t, burn=True):
-    idx = int(row["id"])
-    is_paper = idx == 3
-
-    def draw():
-        patch_header()
-        FN[idx - 1]()
-
-    return g.compose(row, t, TITLES[idx - 1], draw, paper=is_paper, burn=burn)
-
-
-if __name__ == "__main__":
-    g.main(TITLES, frame)
+if __name__=='__main__':
+    g.main(TITLES,frame)

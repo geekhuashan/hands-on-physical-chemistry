@@ -7,9 +7,15 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def graph(*a,fs=30,**k):
+    """Shared axes, with tick labels large enough to read on a phone."""
+    return gasboard.graph(*a,fs=max(30,fs),**k)
 
 
 def vinegar(x,y,s=1,big=False,f=1):
@@ -102,17 +108,41 @@ def s04():
 
 def s05():
     b,c,r,p=colors()
-    passport(259,418,'醋酸','60.0 g',b,'1 mol',show=1)
-    passport(656,418,'小苏打','84.0 g',p,'1 mol',show=1)
-    tag(454,228,'一摩尔各有多重？',g.ink,634)
-    side('先换算单位',4,5)
+    u=cue(3);v=cue(4)
+    for x,q,val,lab,a,rad in ((270,b,60,'醋酸',u,21),(670,p,84,'小苏打',v,25)):
+        for j in range(10):
+            row=0 if j<4 else 1 if j<7 else 2 if j<9 else 3
+            k=j-(0,4,7,9)[row]
+            dot(x+(k-(3-row)/2)*54,464-row*48,rad,q)
+        scale(x,610,.82,f'{val*a:.0f} g')
+        tag(x,214,lab,q,320,z=44)
+        tag(x,676,'都是 1 mol',g.ink,320,a,38)
+    tag(1210,260,'个数一样多',ice,560,cue(1),54)
+    tag(1210,400,'质量不一样',gold,560,cue(4),54)
+    tag(1210,560,'先把克换成摩尔',mint,600,cue(6),54)
 
 
 def s06():
     b,c,r,p=colors()
-    entries([('食醋','30.0 g',b,0),('醋酸质量','1.50 g',r,2),('除以 60.0 g/mol','0.0250 mol',c,3)])
-    bar(128,651,670,33,.05*cue(2),b)
-    side('能配对的只有醋酸',1,5)
+    u=cue(2,.9);v=cue(4,.9);w=cue(5,1.)
+    for j in range(100):
+        X=110+(j%10)*36;Y=204+(j//10)*36
+        on=j>=95
+        box(X,Y,32,32,b if on and u>.3 else g.sub,4,a=1 if on and u>.3 else .3)
+    tag(290,606,'食醋 30.0 g',g.ink,380,z=42)
+    tag(290,672,'100 格里占 5 格',b,420,cue(2),38)
+    arr(490,546,600,546,b,6) if v>.3 else None
+    for j in range(5):
+        box(622+j*50,522,44,44,b,5,a=v)
+    tag(744,606,'醋酸 1.50 g',b,300,v,42)
+    tag(1230,236,'30.0 g × 5% ＝ 1.50 g',b,620,cue(4),48)
+    tag(1230,356,'1.50 ÷ 60.0 ＝ 0.025 mol',gold,640,cue(6),46)
+    for j in range(5):
+        a=clamp(5*cue(7,1.)-j)
+        box(1000+j*94,450,84,84,b,6,l=3,a=.5)
+        if a>.01:box(1000+j*94,534-84*a,84,84*a,b,6)
+    tag(1230,606,'25 mmol',b,500,cue(7),58)
+    tag(1230,684,'每格 5 mmol',g.sub,500,cue(7),34)
 
 
 def s07():
@@ -169,10 +199,14 @@ def s09():
 
 def s10():
     b,c,r,p=colors()
-    entries([('醋酸','25 − ξ',b,4),('碳酸氢根','15 − ξ',p,4),('二氧化碳','0 + ξ',c,5)])
-    tag(461,184,'n = n₀ + νξ',r,648,cue(2),48)
-    tag(461,658,'左碗  ·  各量都用 mmol',g.sub)
-    side('计量数 ν',2,4)
+    f=cue(5,.8)
+    columns(1.26,f/3)
+    for j,(s,q) in enumerate((('25 − ξ',b),('15 − ξ',p),('0 ＋ ξ',c))):
+        tag(214+249*j,724,s,q,230,cue(4 if j<2 else 6),42)
+    tag(1230,236,'现量 ＝ 初量 ＋ 计量数 × 进度',gold,620,cue(3),42)
+    tag(1230,332,'n ＝ n₀ ＋ νξ',ice,560,cue(4),54)
+    for j,(s,q,k) in enumerate((('醋酸　ν ＝ −1',b,5),('碳酸氢根　ν ＝ −1',p,5),('二氧化碳　ν ＝ ＋1',c,6))):
+        tag(1230,450+86*j,s,q,600,cue(k),44)
 
 
 def s11():
@@ -238,21 +272,45 @@ def s17():
 
 def s18():
     b,c,r,p=colors()
-    tag(461,186,'假设值　·　不能预测醋的温度',gold,699,z=32)
-    entries([('每摩尔进度','10 kJ/mol',b,0),('左碗进度','15 mmol' if g.T<g.playing[4][0] else '0.015 mol',p,4),('总焓变','+0.150 kJ',c,-3)])
-    tag(1212,249,'左碗　·　恒压模型',mint,628,z=39)
-    tag(1212,386,'0.015 mol × 10 kJ/mol',ice,635,cue(4,.31,.39),40)
-    tag(1212,531,'吸热 150 J',gold,611,cue(-1,.36,.4),53)
+    tag(461,186,'假设每 mol 进度吸热 10 kJ',gold,720,cue(2),40)
+    n=cue(4,.6);u=cue(6,1.1)
+    for j in range(3):
+        x=160+j*230
+        box(x,330,180,180,c,9,l=3,a=.5)
+        a=clamp(3*n-j)
+        if a>.01:box(x,330+180*(1-a),180,180*a,c,9)
+        tag(x+90,420,'5 mmol',navy,150,a,36)
+        h=clamp(3*u-j)
+        if h>.02:
+            arr(x+90,620,x+90,620-88*h,HOT,12)
+            tag(x+90,664,'50 J',HOT,170,h,44)
+    tag(461,272,'左碗的进度',g.ink,500,cue(4),38)
+    tag(1230,250,'15 mmol ＝ 0.015 mol',p,600,cue(5),48)
+    tag(1230,380,'0.015 × 10 ＝ 0.15 kJ',ice,620,cue(7),48)
+    tag(1230,530,'吸热 150 J',gold,600,cue(8),66)
+    tag(1230,660,'教学值，不能预测醋的温度',g.sub,600,cue(3),36)
 
 
 def s19():
     b,c,r,p=colors()
-    for j,(first,second) in enumerate([('15 mmol','10 kJ/mol'),('7.5 mmol','20 kJ/mol')]):
-        x=259+387*j
-        passport(x,407,first,second,b,'+150 J',300,cue(1+2*j,.35,.42))
-        tag(x,230,['原写法','系数乘二'][j],g.ink,317)
-    tag(459,663,'进度 × 每摩尔进度的焓变',c,642,cue(4))
-    side('同样的实际变化',3,5)
+    line(110,610,840,610,g.sub,3)
+    a=cue(2);u=cue(3,.8);v=cue(4,.9)
+    box(140,480,300,130,b,4,a=.9*max(.3,a))
+    tag(290,545,'150 J',navy,260,a,50)
+    tag(290,656,'15 mmol',b,300,a,42)
+    tag(290,440,'每 mol 10 kJ',g.ink,340,a,36)
+    tag(290,706,'原写法',g.sub,300,1,36)
+    w=mix(300,150,u);h=mix(130,260,v)
+    if a>.3:
+        box(560,610-h,w,h,r,4,a=.9)
+        tag(560+w/2,656,'7.5 mmol' if u>.5 else '15 mmol',r,300,1,42)
+        tag(560+w/2,610-h-38,'每 mol 20 kJ' if v>.5 else '每 mol 10 kJ',g.ink,360,1,36)
+        tag(560+w/2,610-h/2,'150 J',navy,145,cue(6),48)
+        tag(560+w/2,706,'系数乘二',g.sub,300,1,36)
+    tag(1230,260,'进度减半',r,560,cue(3),54)
+    tag(1230,386,'每摩尔进度的焓变翻倍',ice,620,cue(4),46)
+    tag(1230,540,'0.0075 × 20 ＝ 0.15 kJ',gold,620,cue(5),48)
+    tag(1230,664,'同一碗，热量没变',mint,600,cue(6),44)
 
 
 def s20():

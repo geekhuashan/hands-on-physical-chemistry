@@ -53,6 +53,15 @@ def open73(answer=False):
         tag(1063,654,'反应会掉头吗？',mint,802,cue(-1,.41,.63),53)
 
 
+def axis73(x=300):
+    Y=lambda v:400-7.4*v
+    line(x,190,x,640,gray,4)
+    for v in (-20,0,20):
+        line(x-12,Y(v),x+12,Y(v),gray,4);tag(x-66,Y(v),f'{v:+d}'.replace('-','−').replace('+0','0').replace('+','＋'),gray,110,z=42)
+    dash(x,Y(0),820,Y(0),ice,3)
+    return Y
+
+
 def s01():
     open73()
 
@@ -201,26 +210,43 @@ def s12():
 
 
 def s13():
-    tag(795,146,'例 5.8　·　298.15 K　·　反应值用 kJ/mol',ice,1478,z=47)
-    tag(796,281,'NADH ＋ H⁺ ⇌ NAD⁺ ＋ H₂',gold,1259,z=56)
-    for i,(lab,ref,q) in enumerate([('普通标准值',0,blue),('参考 pH 7',7,gold)]):
-        x=441+715*i
-        tag(x,433,lab,q,558,z=46)
-        tag(x,566,val73(m.textbook(ref)[0]),q,555,z=60)
-    tag(798,717,'−21.83 ＋ 39.95 ＝ +18.12 kJ/mol',ice,1427,cue(-1,.52,.69),50)
+    Y=axis73()
+    u=cue(5,1.2);h=cue(3,.9)
+    lo,hi=m.textbook(0)[0],m.textbook(7)[0]
+    line(360,Y(lo),560,Y(lo),blue,9);tag(500,Y(lo)+44,'普通标准 '+val73(lo),blue,340,1,40)
+    if u>.02:
+        arr(460,Y(lo)-8,460,Y(mix(lo,hi,u))+6,gold,10)
+        line(400,Y(hi),760,Y(hi),gold,9,u)
+        tag(590,Y(hi)-36,'参考 pH 7　'+val73(hi),gold,440,u,42)
+        tag(600,Y(-8),'＋39.95',gold,230,u,52)
+    tag(560,690,'标准反应值　kJ/mol',gray,600,z=38)
+    box(960,206,230,110,blue,16,a=.85);tag(1075,261,'NADH',navy,210,z=50)
+    x=mix(1440,1236,h)
+    dot(x,261,42,gold);tag(x,261,'H⁺',navy,80,z=44)
+    tag(1220,370,'质子写在左边，要被吃掉',ice,660,cue(2),46)
+    tag(1220,480,'上一镜放出质子：减',gray,660,cue(4),44)
+    tag(1220,556,'这一镜吃掉质子：加',gold,660,cue(4),50)
+    tag(1220,676,'生成 NAD⁺ 和 H₂',mint,660,cue(3),46)
 
 
 def s14():
-    tag(802,146,'例 5.8　·　298.15 K　·　题给组成　·　氢气 1 kPa',ice,1480,z=46)
-    tag(803,252,'从参考值到当前值　·　kJ/mol',mint,1334,z=46)
-    for i,q in enumerate((blue,gold)):
-        a,_,z,_=m.textbook(7*i)
-        y=401+i*166
-        tag(307,y,['普通','参考 7'][i],q,425,z=47)
-        tag(628,y,val73(a),q,343,z=50)
-        tag(955,y,val73(z-a),ice,333,cue(2,.53,.65),50)
-        tag(1293,y,'＝ '+val73(z),mint,398,cue(3,.54,.71),49)
-    tag(794,714,'同一组成　·　同一反应方向',ice,1468,cue(-1,.45,.54),46)
+    Y=axis73()
+    a=cue(2,1.1);b=cue(3);c=cue(4)
+    z=m.textbook(0)[2]
+    for x,ref,q,t in ((450,0,blue,'普通标准'),(700,7,gold,'参考 pH 7')):
+        v=m.textbook(ref)[0]
+        line(x-80,Y(v),x+80,Y(v),q,9)
+        up=z>v
+        tag(x,Y(v)+(40 if up else -36),val73(v),q,220,z=46)
+        if a>.03:arr(x,Y(v)+(-8 if up else 8),x,Y(mix(v,z,a)),q,10)
+        tag(x+104,Y((v+z)/2)+(0 if up else -40),val73(z-v),q,170,a,42)
+        tag(x,670,t,q,240,z=42)
+    line(360,Y(z),800,Y(z),mint,6,b)
+    tag(1230,220,'同一组浓度，同一氢气压力',ice,660,cue(1),44)
+    tag(1230,340,'起点不一样',gold,660,cue(2),48)
+    tag(1230,440,'修正也不一样',gold,660,cue(2),48)
+    tag(1230,580,'落在同一处',mint,660,b,54)
+    tag(1230,676,val73(z)+' kJ/mol',mint,660,c,66)
 
 
 def phosphate73(x,y,q):
@@ -252,11 +278,24 @@ def s15():
 
 
 def s16():
-    tag(798,148,'教材简式　·　310 K　·　固定 pH 7',ice,1461,z=48)
-    tag(795,284,'ATP ＋ 水 ⇌ ADP ＋ 无机磷酸',mint,1362,z=55)
-    tag(796,424,'ΔᵣG°′ₘ 约为 −30 kJ/mol',gold,1296,cue(2,.6,.74),56)
-    tag(792,558,'整个水解反应的自由能变化',ice,1440,cue(3,.49,.64),48)
-    tag(792,700,'有利程度看反应值　·　快慢还看酶催化',blue,1456,cue(-2,.57,.73),47)
+    a=cue(1,.8);d=cue(3,.9);e=cue(5,.9);s=cue(6)
+    f=lambda x:330+ (190/(1+2.718**(-(x-560)/34))) - 150*2.718**(-((x-500)/80)**2)
+    path([(x,f(x)) for x in range(130,871,8)],ice,7)
+    r=26
+    X=250+34*abs(sin(1.5*g.T))*e+ (6*sin(3*g.T))
+    dot(X,f(X)-r,r,gold)
+    tag(220,404,'ATP ＋ 水',gold,300,a,44)
+    tag(760,586,'ADP ＋ 无机磷酸',mint,360,a,44)
+    if d>.02:
+        dash(600,330,900,330,gray,3,d)
+        arr(840,334,840,mix(334,514,d),mint,9)
+        tag(780,424,'−30',mint,110,d,50)
+    tag(500,166,'没有酶，坡太高',HOT,460,e,44)
+    tag(1240,236,'pH 7 的参考条件，310 K',ice,620,cue(2),44)
+    tag(1240,350,'每摩尔约降 30 kJ',mint,620,d,52)
+    tag(1240,460,'往下走有利',mint,620,cue(4),52)
+    tag(1240,600,'翻不过坡，还是很慢',HOT,620,s,52)
+    tag(450,690,'坡的高低只作示意',gray,600,z=36)
 
 
 def hex73(x,y,rel):

@@ -7,9 +7,23 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
+import thermal
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def graph(*a,fs=30,**k):
+    """Shared axes, with tick labels large enough to read on a phone."""
+    return gasboard.graph(*a,fs=max(30,fs),**k)
+
+
+def therm(x,y,h,level,lo=0,hi=100,q=None,ticks=5,labels=True):
+    """Shared thermometer, with larger tick labels."""
+    thermal.therm(x,y,h,level,lo,hi,q,ticks,False)
+    for k in range(ticks+1) if labels else ():
+        txt(x+48,y-h*k/ticks,f'{mix(lo,hi,k/ticks):g}',30,g.sub,-1)
 
 
 def bluefire(x,y,s=1):
@@ -55,6 +69,24 @@ def flame_pair(answer=False):
         tag(1211,671,'总热容越大，温升越小',mint,658,cue(3),37)
 
 
+def exhaust(n2,o2=0,a=1,b2=1,c2=1,d=1,base=7.52):
+    """Every exit molecule stands for one mole; a cut one is a part of a mole."""
+    molecule(150,236,'CO₂',.52)
+    if c2>.01:
+        with layer(opacity=c2):
+            molecule(330,236,'H₂O',.56);molecule(450,236,'H₂O',.56)
+    n=int(n2)+(n2>int(n2))
+    for j in range(n):
+        x=130+(j%6)*126;y=362+(j//6)*104
+        v=d if j<8 else a
+        if v<.02:continue
+        with layer(opacity=v*(1 if j<int(n2) else .55)):molecule(x,y,'N₂',.58)
+        if j>=8:box(x-54,y-38,108,76,gold,10,l=3,a=v)
+    if o2 and b2>.01:
+        with layer(opacity=b2):molecule(670,236,'O₂',.58)
+        box(614,198,112,76,gold,10,l=3,a=b2)
+
+
 def s01():
     flame_pair()
 
@@ -96,10 +128,24 @@ def s04():
 
 def s05():
     b,c,r,p=colors()
-    passport(255,433,'反应物','入口总焓',b,'包含推挤功',288)
-    passport(668,433,'全部出口气体','出口总焓',c,'包含推挤功',313)
-    tag(457,442,'=',r,92,cue(4),61)
-    side('同一批物料',2,4)
+    u=during(1,2)
+    for y in (230,420):line(90,y,830,y,ice,9,.8)
+    for x in (270,650):dash(x,212,x,438,c,3)
+    for j,k in enumerate(('CH₄','O₂','O₂')):molecule(110+70*j+150*u,280+44*((j*2)%3),k,.36)
+    for j,k in enumerate(('CO₂','H₂O','H₂O')):molecule(600+70*j+60*u,280+44*((j*2)%3),k,.36)
+    a=cue(2)
+    if a>.3:
+        arr(96,190,236,190,gold,8);arr(680,190,820,190,gold,8)
+    tag(460,190,'推进来　挤出去',gold,400,a,40)
+    v=cue(3,.9)
+    for y,s,q,t in ((520,'入口总焓',b,cue(5)),(640,'出口总焓',c,cue(6))):
+        tag(190,y,s,q,240,t,42)
+        box(330,y-36,350,72,q,4,a=t);box(684,y-36,110,72,gold,4,a=t)
+        tag(505,y,'内能',navy,240,t,40);tag(739,y,'推挤',navy,104,t,38)
+    dash(798,470,798,690,ice,3,cue(6))
+    tag(1230,266,'焓里已经有推挤的功',gold,620,v,48)
+    tag(1230,420,'同一批物料',ice,600,cue(4),46)
+    tag(1230,560,'入口总焓 ＝ 出口总焓',mint,620,cue(6),54)
 
 
 def s06():
@@ -139,8 +185,20 @@ def s08():
 
 def s09():
     b,c,r,p=colors()
-    entries([('假想同温反应','−802 kJ',b,1),('假想产物升温','+802 kJ',r,2),('实际边界传热','0 kJ',c,5)])
-    side('两步只用来计算',4,5)
+    bad=cue(3);no=cue(5)
+    for y in (270,540):line(90,y,830,y,ice,10,.85)
+    box(190,286,540,238,g.sub,8,l=2,a=.35)
+    flow(330,310,330,500,b,1,7);flow(590,500,590,310,r,1,7)
+    tag(330,222,'先降 802 kJ',b,320,z=40);tag(590,222,'再升 802 kJ',r,320,z=40)
+    tag(460,410,'纸上拆开',g.ink,180,cue(4),40)
+    if bad>.02:
+        flow(460,690,460,556,HOT,bad*(1-.6*no),12)
+        tag(690,650,'802 kJ 的热？',HOT,320,bad*(1-.6*no),44)
+        if no>.02:
+            line(410,584,510,676,HOT,10,no);line(510,584,410,676,HOT,10,no)
+    tag(1230,256,'两步只在纸上',ice,600,cue(4),52)
+    tag(1230,410,'管壁没有热穿过',mint,620,cue(6),54)
+    tag(1230,560,'Q ＝ 0',gold,600,cue(6),78)
 
 
 def s10():
@@ -168,17 +226,31 @@ def s11():
 
 def s12():
     b,c,r,p=colors()
-    entries([('二氧化碳','1 mol',b,2),('水蒸气','2 mol',c,3),('氮气','7.52 mol',p,4)])
-    tag(456,173,'第一批  ·  出口气体',g.ink)
-    side('假设产物不解离',2,5)
+    exhaust(7.52,c2=cue(4),d=cue(5))
+    h=cue(6,1.2)
+    tag(300,640,'一个分子代表 1 mol',g.ink,520,z=38)
+    if h>.02:
+        box(640,612,190*h,50,HOT,5);tag(735,696,'一起升温',HOT,240,h,40)
+    tag(1230,240,'二氧化碳　1 mol',b,600,cue(3),48)
+    tag(1230,340,'水蒸气　2 mol',c,600,cue(4),48)
+    tag(1230,440,'氮气　7.52 mol',p,600,cue(5),48)
+    tag(1230,590,'没反应，也要升温',gold,620,cue(6),54)
 
 
 def s13():
     b,c,r,p=colors()
-    entries([('二氧化碳','55',b,4),('水蒸气','45',c,4),('氮气','34',p,5)])
-    tag(453,186,'代表热容  ·  J/(mol·K)',g.sub)
-    tag(455,681,'宽温区估算',g.sub)
-    side('区别于室温热容',4,5)
+    tag(450,196,'每 1 mol 升 1 K 要多少焦',g.ink,760,cue(4),42)
+    for j,(k,name,v,q,when) in enumerate((('CO₂','二氧化碳',55,b,5),('H₂O','水蒸气',45,c,6),('N₂','氮气',34,p,7))):
+        y=306+140*j
+        f=cue(when,.8)
+        molecule(130,y,k,.6)
+        tag(304,y,name,q,200,max(.35,f),42)
+        bar(420,y-32,300,64,f*v/60,q)
+        tag(796,y,f'{v}',q,130,f,52)
+    tag(1230,256,'温度跨得很远',ice,600,cue(1),50)
+    tag(1230,400,'改用一组代表热容',gold,620,cue(3),54)
+    tag(1230,540,'只为手算',mint,600,cue(2),48)
+    tag(1230,650,'单位 J/(mol·K)',g.sub,600,cue(4),40)
 
 
 def pieces(extra=False):
@@ -209,16 +281,32 @@ def s14():
 
 def s15():
     b,c,r,p=colors()
-    entries([('升温焓增量','802000 J',b,0),('除以热容','400.68 J/K',r,0),('温升','约 2002 K',c,2)])
-    tag(454,671,'298 K  +  2002 K  ≈  2300 K',r,668,cue(5,.37,.50))
-    side('最后加初温',2,4)
+    u=cue(3,1.1)
+    T=298+2002*u
+    therm(210,620,400,T,0,2500,r,5)
+    y=lambda t:620-400*t/2500
+    dash(170,y(298),640,y(298),b,3)
+    tag(560,y(298)+34,'初温 298 K',b,300,cue(6),42)
+    if u>.03:
+        bracket(420,y(298),420,y(T),r,4)
+        tag(560,(y(298)+y(T))/2,f'升 {T-298:.0f} K',r,260,u,46)
+    dash(170,y(2300),700,y(2300),c,3,cue(7))
+    tag(600,y(2300)-34,'终温约 2300 K',c,380,cue(7),46)
+    tag(1230,236,'802 kJ ＝ 802000 J',ice,600,cue(1),50)
+    tag(1230,360,'÷ 400.68 J/K',b,600,cue(2),50)
+    tag(1230,480,'温升约 2002 K',r,600,cue(3),54)
+    tag(1230,630,'2002 ＋ 298 ≈ 2300 K',c,620,cue(7),54)
 
 
 def s16():
     b,c,r,p=colors()
-    entries([('二氧化碳','1 mol',c,2),('水蒸气','2 mol',c,2),('氮气','11.28 mol',b,3),('氧气','1 mol',r,4)],gap=119)
-    tag(456,155,'第二批  ·  全部出口气体',g.ink)
-    side('甲烷仍 1 mol，空气为原来的 1.5 倍',3,4)
+    exhaust(11.28,1,a=cue(4,.9),b2=cue(5,.9))
+    tag(450,664,'金框是比第一批多出来的',gold,720,cue(4),42)
+    tag(1230,220,'空气变成 1.5 倍',ice,600,cue(2),48)
+    tag(1230,316,'甲烷还是 1 mol',g.ink,600,cue(3),44)
+    tag(1230,440,'多 3.76 mol 氮气',gold,620,cue(4),52)
+    tag(1230,540,'剩 1 mol 氧气',gold,620,cue(5),52)
+    tag(1230,660,'都要来分 802 kJ',mint,620,cue(6),48)
 
 
 def s17():
@@ -247,8 +335,15 @@ def s18():
 
 def s19():
     b,c,r,p=colors()
-    entries([('热容','随温度变化',b,2),('高温','产物可能解离',r,3),('边界','实际还会散热',c,4)])
-    side('别把估算当测量',1,3)
+    bluefire(460,600,1.05)
+    for (x,y,s,q,k) in ((230,250,'热容会变',b,4),(690,250,'产物会解离',r,5),(200,690,'向周围散热',HOT,6),(690,690,'各处不一样热',c,7)):
+        tag(x,y,s,q,340,cue(k),44)
+    a=cue(6)
+    if a>.02:
+        flow(250,470,110,430,HOT,a,8);flow(670,470,810,430,HOT,a,8)
+    tag(1230,266,'2300 K 是估算',gold,620,cue(1),58)
+    tag(1230,410,'要连着假设一起读',ice,620,cue(2),50)
+    tag(1230,560,'真实火焰会偏离它',mint,620,cue(6),50)
 
 
 def s20():

@@ -7,9 +7,23 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
+import thermal
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def graph(*a,fs=30,**k):
+    """Shared axes, with tick labels large enough to read on a phone."""
+    return gasboard.graph(*a,fs=max(30,fs),**k)
+
+
+def therm(x,y,h,level,lo=0,hi=100,q=None,ticks=5,labels=True):
+    """Shared thermometer, with larger tick labels."""
+    thermal.therm(x,y,h,level,lo,hi,q,ticks,False)
+    for k in range(ticks+1) if labels else ():
+        txt(x+48,y-h*k/ticks,f'{mix(lo,hi,k/ticks):g}',30,g.sub,-1)
 
 
 def comparison(answer=False):
@@ -74,10 +88,18 @@ def s05():
 
 def s06():
     b,c,r,p=colors()
-    rows=[('甲烷','35.7',b,1),('氧气','29.4',b,2),('二氧化碳','37.1',c,3),('水蒸气','33.6',c,4)]
-    entries(rows,gap=111)
-    tag(457,173,'298 K  ·  理想气体  ·  CoolProp  ·  J/(mol·K)',g.sub,705,z=31)
-    side('回到热容',4,5)
+    tag(450,182,'1 mol 气体，升 1 K 要多少焦',g.ink,760,cue(3),42)
+    for j,(k,name,v,q) in enumerate((('CH₄','甲烷',35.7,b),('O₂','氧气',29.4,b),('CO₂','二氧化碳',37.1,c),('H₂O','水蒸气',33.6,c))):
+        y=272+118*j
+        molecule(130,y,k,.52)
+        tag(290,y,name,g.ink,190,z=40)
+        f=clamp(4*cue(4,1.2)-j)
+        bar(400,y-26,330,52,f*v/40,q)
+        tag(800,y,f'{v}',q,130,f,46)
+    tag(1230,256,'恒压下升温',ice,600,cue(2),48)
+    tag(1230,390,'定压摩尔热容',gold,620,cue(5),60)
+    tag(1230,500,'单位 J/(mol·K)',g.ink,600,cue(5),40)
+    tag(1230,630,'气体不同，数也不同',mint,600,cue(6),46)
 
 
 def stack(product):
@@ -157,9 +179,25 @@ def s11():
 
 def s12():
     b,c,r,p=colors()
-    entries([('产物升温','+2086 J',c,2),('原料升温','+1890 J',b,4),('产物减原料','2086 − 1890 = +196 J',r,6)])
-    tag(452,173,'先预看 20 K 的算例',g.sub)
-    side('升温的焓增量相减',2,3)
+    k=.19
+    u=cue(3,.9);v=cue(5,.9);w=cue(7,.9)
+    line(110,640,850,640,g.sub,3)
+    box(150,640-2086*k*u,170,2086*k*u,c,4)
+    box(400,640-1890*k*v,170,1890*k*v,b,4)
+    tag(235,686,'产物',c,220,z=42)
+    tag(485,686,'原料',b,220,z=42)
+    tag(235,206,'+2086 J',c,260,u,46)
+    tag(485,244,'+1890 J',b,260,v,46)
+    q=cue(6)
+    dash(320,640-1890*k,800,640-1890*k,ice,3,q)
+    if q>.02:
+        box(150,640-2086*k,170,196*k,r,3,a=q)
+        box(650,640-1890*k-196*k*w,150,196*k*max(.05,w),r,3)
+        tag(725,350,'196 J',r,260,q,48)
+    tag(1230,236,'两边都升 20 K',ice,600,cue(1),46)
+    tag(1230,370,'2086 − 1890 ＝ 196 J',r,620,cue(6),54)
+    tag(1230,510,'反应焓往上走 196 J',mint,620,cue(7),52)
+    tag(1230,630,'产物那边涨得多一点',g.ink,600,cue(7),42)
 
 
 def axes(y,top):
@@ -226,8 +264,24 @@ def s16():
 
 def s17():
     b,c,r,p=colors()
-    entries([('反应焓约为','−802 kJ/mol',b,0),('向上修正','+0.196 kJ/mol',r,2),('热值改变量','−0.196 kJ/mol',c,5)])
-    side('注意焦和千焦',2,5)
+    w=cue(5,1.)
+    tag(450,200,'每摩尔放热约 802 kJ',b,720,cue(2),46)
+    box(110,246,690,70,b,4)
+    dot(798,281,50,ice,4)
+    line(752,300,150,466,ice,2,.6);line(846,300,790,466,ice,2,.6)
+    tag(540,424,'把末端放大',g.ink,360,z=40)
+    end=mix(802,801.804,w)
+    f=lambda v:150+(v-801)*640
+    box(150,470,f(802)-150,80,r,4,a=.8*w)
+    box(150,470,f(end)-150,80,b,4)
+    for v in (801,801.5,802):
+        line(f(v),562,f(v),580,g.sub,3)
+        tag(f(v),612,f'{v:g}',g.sub,160,z=38)
+    tag(700,682,'少放 0.196 kJ',r,420,w,46)
+    tag(1230,256,'196 J ＝ 0.196 kJ',r,600,cue(5),56)
+    tag(1230,390,'−802 ＋ 0.196',ice,600,cue(5),54)
+    tag(1230,540,'每摩尔少放约 0.2 kJ',mint,620,cue(7),50)
+    tag(1230,650,'先把焦换成千焦',g.ink,600,cue(4),42)
 
 
 def s18():

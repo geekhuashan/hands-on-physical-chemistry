@@ -306,29 +306,36 @@ def s13():
 
 
 def s14():
-    if g.T<g.playing[-2][0]:
-        divide46(False)
-        return
     relation46()
+    tag(360,660,'横边：熵怎么变',gold,620,cue(2),42)
+    tag(1240,660,'竖边：体积怎么变',blue,620,cue(4),42)
+    a=cue(5)
+    dot(950,560,54,gold,4,a) if a>.02 else None
 
 
 def relation46():
-    tag(794,164,'麦克斯韦关系式　·　同一初态',mint,1294,z=43)
-    tag(411,289,'等温加压',ice,643,z=47)
-    tag(1185,289,'定压升温',ice,636,z=47)
-    partial(392,434,gold,67)
-    tag(750,434,'=',ice,118,z=64)
-    tag(925,434,'−',gold,134,z=76)
-    tag(1209,434,'(∂V/∂T)ₚ',blue,542,z=65)
-    tag(420,584,'想问的熵变率',gold,616,z=39)
-    tag(1186,584,'能测的体积变化率',blue,655,z=39)
-    tag(791,705,'单相平滑区　·　固定组成　·　只有体积功',gray,1354,z=33)
+    """The two experiments stand above the two slopes that they give."""
+    u=.5-.5*cos(2*g.T)
+    with layer(360,368,.62):syringe(0,0,u)
+    with layer(1240,388,.82):tube(0,0,True,u)
+    tag(360,160,'等温加压',gold,560,z=46)
+    tag(1240,160,'定压升温',blue,560,z=46)
+    tag(350,560,'(∂S/∂p)',gold,520,z=66)
+    tag(496,582,'T',gold,60,z=38)
+    tag(800,560,'＝',ice,118,z=64)
+    tag(950,560,'−',gold,120,z=80)
+    tag(1240,560,'(∂V/∂T)ₚ',blue,520,z=66)
 
 
 def s15():
     relation46()
-    y=508+2*sin(g.T*3)
-    line(895,y,956,y,gold,6)
+    a=cue(2);b=cue(4)
+    tag(360,660,'熵没有表可以读',gold,620,a,42)
+    tag(1240,660,'体积看得见，先测它',blue,620,cue(3),42)
+    if b>.02:
+        arr(690,300,540,300,mint,7);arr(910,300,1060,300,mint,7)
+        tag(800,236,'同一个起点',mint,320,b,46)
+        dot(800,300,18,mint,a=b)
 
 
 def s16():
@@ -342,11 +349,22 @@ def s16():
 
 
 def s17():
-    tag(794,164,'假想液体　·　斜率暂时不变',mint,1315,z=40)
-    tag(794,281,'1 mL × 1 MPa = 10⁻⁶ m³ × 10⁶ Pa = 1 J',ice,1380,z=45)
-    tag(794,417,'ΔS ≈ − (ΔV / ΔT)ₚ × Δp',gold,1344,cue(2),53)
-    tag(788,537,'− 0.20 mL/K × 1 MPa',ice,1282,cue(2),47)
-    tag(786,679,'≈ −0.20 J/K',mint,1189,cue(4,.56,.61),62)
+    x,y,w,h=170,560,520,330
+    a=cue(2,.9);b=cue(4,.9)
+    box(x,y-h,w,h,blue,4,a=.14+.3*a)
+    box(x,y-h,w,h,blue,4,l=4)
+    bracket(x,y+26,x+w,y+26,ice,3);tag(x+w/2,y+64,'1 mL',ice,300,z=44)
+    bracket(x-32,y-h,x-32,y,ice,3);tag(x-10,y-h-34,'1 MPa',ice,260,z=44)
+    tag(x+w*.62,y-h/2,'整块 1 J',ice,280,a,54)
+    if b>.02:
+        box(x,y-h*b,w*.2,h*b,gold,3)
+        tag(x+w*.1,y-h/2,'0.2',navy,100,b,48)
+        tag(x+w*.1,y+124,'0.20 mL',gold,220,b,42)
+    tag(1150,210,'1 mL × 1 MPa ＝ 1 J',ice,780,cue(2),54)
+    tag(1150,330,'ΔS ≈ −(ΔV/ΔT)ₚ × Δp',blue,780,cue(3),52)
+    tag(1150,450,'升 1 K 多 0.20 mL，只占两成',gold,780,b,44)
+    tag(1150,580,'ΔS ≈ −0.20 J/K',mint,780,b,68)
+    tag(1150,694,'假定这一段斜率不变',gray,780,cue(5),40)
 
 
 def s18():

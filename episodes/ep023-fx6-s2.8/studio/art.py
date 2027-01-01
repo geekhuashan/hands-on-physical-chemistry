@@ -7,9 +7,32 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
+import thermal
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def graph(*a,fs=30,**k):
+    """Shared axes, with tick labels large enough to read on a phone."""
+    return gasboard.graph(*a,fs=max(30,fs),**k)
+
+
+def therm(x,y,h,level,lo=0,hi=100,q=None,ticks=5,labels=True):
+    """Shared thermometer, with larger tick labels."""
+    thermal.therm(x,y,h,level,lo,hi,q,ticks,False)
+    for k in range(ticks+1) if labels else ():
+        txt(x+48,y-h*k/ticks,f'{mix(lo,hi,k/ticks):g}',30,g.sub,-1)
+
+
+def fridge(x,y,s=1,cold='277 K',warm='298 K',power=1):
+    """Shared refrigerator, with larger names on it."""
+    thermal.fridge(x,y,s,cold,'',power)
+    with layer(x,y,s):
+        box(-88,-80,176,53,navy,17)
+        tag(0,-53,'压缩机',ice,166,z=min(34/s,46))
+        if warm:txt(176,-388,warm,min(34/s,46),colors()[2],-1)
 
 
 def pump_view(v,read=True):
@@ -160,8 +183,18 @@ def s10():
 
 def s11():
     b,c,r,p=colors()
-    entries([('状态方程','p = nRT/V',b,1),('热容比','γ = Cₚ / Cᵥ',c,4),('代换','R / Cᵥ,ₘ = γ − 1',r,5)])
-    side('换成两个相对变化',3,5)
+    u=during(2,3)
+    pump(250,640,.95,1-.06*u,.35*u)
+    arr(408,190,408,262,gold,9)
+    tag(250,700,'只压很小一步',g.ink,330,z=38)
+    tag(690,236,'体积缩小　1%',b,420,cue(2),44)
+    bar(480,280,420,52,cue(2,.7),b)
+    tag(690,436,'温度升高　0.4%',r,420,cue(3),44)
+    bar(480,480,420,52,.4*cue(3,.9),r)
+    tag(690,612,'按 K 算的比例',g.sub,420,cue(3),34)
+    tag(1230,250,'dT/T ＝ −(γ − 1) dV/V',gold,600,cue(3),50)
+    tag(1230,400,'γ ＝ Cₚ / Cᵥ ＝ 1.40',mint,560,cue(4),46)
+    tag(1230,540,'γ − 1 ＝ 0.40',ice,560,cue(6),54)
 
 
 def s12():
@@ -285,8 +318,22 @@ def s17():
 
 def s18():
     b,c,r,p=colors()
-    entries([('外界对气体做功','W > 0',b,1),('等温压缩','Q = −W',c,3),('绝热压缩','ΔU = W',r,4)])
-    side('都没有其他功',3,4)
+    u=during(1,2)
+    a=cue(5,.9)
+    f=cue(6,.9)
+    pump(300,640,.98,1-.5*u,0)
+    if u>.6:arr(300,176,300,290,b,10)
+    tag(386,226,'功',b,120,u,52)
+    for y in (480,550):
+        flow(410,y,540,y,c,f,7)
+    tag(610,515,'热',c,110,f,52)
+    tag(300,702,'一直保持 293 K',g.ink,420,z=38)
+    for y,lab,val,q,w in ((240,'手送进来','8.3 J',b,cue(5,.8)),(415,'内能变化','0',g.ink,cue(4)),(590,'往外放热','8.3 J',c,f)):
+        tag(880,y,lab,g.ink,260,w,40)
+        box(1030,y-32,300,64,g.sub,5,l=2,a=.3)
+        if val!='0' and w>.01:box(1030,y-32,300*w,64,q,5)
+        tag(1430,y,val,q,180,w,48)
+    tag(1190,704,'120 mL 慢慢压到 60 mL',g.sub,640,1,34)
 
 
 def s19():

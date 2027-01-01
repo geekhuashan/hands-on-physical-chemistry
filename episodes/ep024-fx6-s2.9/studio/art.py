@@ -7,9 +7,32 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
+import thermal
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def graph(*a,fs=30,**k):
+    """Shared axes, with tick labels large enough to read on a phone."""
+    return gasboard.graph(*a,fs=max(30,fs),**k)
+
+
+def therm(x,y,h,level,lo=0,hi=100,q=None,ticks=5,labels=True):
+    """Shared thermometer, with larger tick labels."""
+    thermal.therm(x,y,h,level,lo,hi,q,ticks,False)
+    for k in range(ticks+1) if labels else ():
+        txt(x+48,y-h*k/ticks,f'{mix(lo,hi,k/ticks):g}',30,g.sub,-1)
+
+
+def fridge(x,y,s=1,cold='277 K',warm='298 K',power=1):
+    """Shared refrigerator, with larger names on it."""
+    thermal.fridge(x,y,s,cold,'',power)
+    with layer(x,y,s):
+        box(-88,-80,176,53,navy,17)
+        tag(0,-53,'压缩机',ice,166,z=min(34/s,46))
+        if warm:txt(176,-388,warm,min(34/s,46),colors()[2],-1)
 
 
 def yog(x,y,s=1):
@@ -33,6 +56,15 @@ def start_fridge(show=False):
         tag(1210,609,'热原本就来自冷端',mint,615,z=43)
     else:
         tag(1210,609,'一份电搬走十几份热？',mint,615,cue(3),41)
+
+
+def twice(y,lo,hi,q,lab,a,b0):
+    """A volume bar that doubles; lengths are to the same scale."""
+    k=210
+    tag(1210,y-58,lab,q,600,a,38)
+    box(960,y-24,k*lo,48,q,5,a=.45*a)
+    if b0>.01:box(960,y-24,k*mix(lo,hi,b0),48,q,5,a=.9)
+    dash(960+k*lo,y-34,960+k*lo,y+34,ice,3,a)
 
 
 def s01():
@@ -173,15 +205,34 @@ def s11():
 
 def s12():
     b,c,r,p=colors()
-    entries([('高温膨胀','V₂ / V₁',r,2),('低温压缩','V₃ / V₄',b,3),('同一个倍率','以 2 倍为例',c,4)])
-    tag(446,181,'回看正向热机',mint,626,z=37)
-    side('可逆循环　·　热量与绝对温度',5,6)
+    cycle(4,False,True)
+    u=cue(5,.8);v=cue(6,.8)
+    twice(286,1,2,r,'高温膨胀　A 到 B',cue(2),u)
+    twice(446,1.2,2.4,b,'低温压缩　C 回 D',cue(3),v)
+    tag(1480,286,'2 倍',r,130,cue(7),44)
+    tag(1526,446,'2 倍',b,100,cue(7),44)
+    tag(1210,574,'Qh / Th ＝ Qc / Tc',gold,620,cue(9),58)
+    tag(1210,674,'以后讲熵，还会碰到',g.ink,600,cue(11),38)
 
 
 def s13():
     b,c,r,p=colors()
-    entries([('冷端','2770 ÷ 277',b,0),('相同的商','10 J/K',c,3),('热端','10 × 298',r,4)])
-    side('理想可逆条件',2,5)
+    k=1.18
+    for x,T,q,name,a,when in ((140,277,b,'冷端　277 K',cue(1),2),(540,298,r,'热端　298 K',cue(4),5)):
+        h=T*k
+        box(x,620-h,220,h,q,4,l=3,a=.35+.65*a)
+        u=cue(when,.9)
+        for j in range(20):
+            yy=620-h*(j+1)/20
+            if u>j/20:box(x+3,yy+2,214,h/20-3,q,2,a=.72)
+        tag(x+110,672,name,q,320,max(.4,a),42)
+        arr(x+6,620-h-24,x+214,620-h-24,g.ink,4) if u>.5 else None
+        tag(x+110,620-h-56,'10 J/K',g.ink,220,u,40)
+    dash(360,620-277*k,540,620-277*k,g.sub,2)
+    tag(1210,230,'每 1 K 摊到的热一样多',ice,600,cue(3),42)
+    tag(1210,352,'2770 ÷ 277 ＝ 10',b,600,cue(3),54)
+    tag(1210,476,'10 × 298 ＝ 2980 J',r,600,cue(7),54)
+    tag(1210,620,'面积就是热量',mint,560,cue(7),44)
 
 
 def s14():

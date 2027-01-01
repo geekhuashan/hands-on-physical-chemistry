@@ -7,9 +7,23 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
+import thermal
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def graph(*a,fs=30,**k):
+    """Shared axes, with tick labels large enough to read on a phone."""
+    return gasboard.graph(*a,fs=max(30,fs),**k)
+
+
+def therm(x,y,h,level,lo=0,hi=100,q=None,ticks=5,labels=True):
+    """Shared thermometer, with larger tick labels."""
+    thermal.therm(x,y,h,level,lo,hi,q,ticks,False)
+    for k in range(ticks+1) if labels else ():
+        txt(x+48,y-h*k/ticks,f'{mix(lo,hi,k/ticks):g}',30,g.sub,-1)
 
 
 def cups(done=0,show=False):
@@ -33,6 +47,20 @@ def pair_salt(done=False):
         tag(1207,596,'怎么一凉一热？',ice,618,cue(4),47)
 
 
+def sodium28(x,y,s=1):
+    with layer(x,y,s):
+        for i in range(3):
+            for j in range(3):dot((i-1)*48,(j-1)*48,23,'8fa6bd')
+
+
+def mole20(x,y,n,q,a):
+    """One mole cut into twenty equal cells; n of them are ours."""
+    for j in range(20):
+        X=x+(j%5)*92;Y=y+(j//5)*82
+        box(X,Y,84,74,g.sub,5,l=2,a=.35)
+        if j<n and a>.01:box(X,Y+74*(1-a),84,74*a,q,5)
+
+
 def s01():
     pair_salt()
 
@@ -44,10 +72,19 @@ def s02():
 
 def s03():
     b,c,r,p=colors()
-    for j,x in enumerate([258,652]):
-        passport(x,392,['氯化钠','无水乙酸钠'][j],['2.92 g','4.10 g'][j],[b,c][j],['58.44 g/mol','82.03 g/mol'][j])
-        tag(x,644,'0.050 mol',r,324,cue(4),33)
-    side('先除以摩尔质量',1,4)
+    n=cue(7,.9)
+    for x,q,lab,w,M,rad,a in ((260,b,'氯化钠','2.92 g','58.44',17,cue(1)),(670,c,'无水乙酸钠','4.10 g','82.03',21,cue(2))):
+        tag(x,206,lab,q,380,z=42)
+        for j in range(10):
+            row=0 if j<4 else 1 if j<7 else 2 if j<9 else 3
+            k=j-(0,4,7,9)[row]
+            dot(x+(k-(3-row)/2)*(2*rad+4),492-rad-row*(1.75*rad+4),rad,q)
+        scale(x,610,.82,w if a>.5 else '')
+        tag(x,676,f'每摩尔 {M} g',g.ink,380,cue(6),36)
+    tag(1230,260,'这两勺不一样重',ice,600,cue(4),48)
+    tag(1230,390,'2.92 ÷ 58.44 ≈ 0.050',b,600,n,46)
+    tag(1230,480,'4.10 ÷ 82.03 ≈ 0.050',c,600,n,46)
+    tag(1230,620,'份数一样：0.050 mol',gold,620,n,52)
 
 
 def s04():
@@ -74,13 +111,52 @@ def endpoints(a,d,j):
 
 
 def s05():
-    endpoints('参考态单质','1 mol 指定物质',1)
-    side('一摩尔在终点',1,3)
+    b,c,r,p=colors()
+    u=cue(4,.9);v=cue(6)
+    tag(200,196,'起点',b,300,cue(3),44)
+    tag(700,196,'终点',gold,300,cue(4),44)
+    with layer(opacity=1-.62*v):
+        sodium28(150,330,.8)
+        dot(262,330,26,'58b48c');dot(304,330,26,'58b48c')
+        tag(140,420,'Na',g.ink,140,z=38);tag(284,420,'½ Cl₂',g.ink,170,z=38)
+        flow(380,330,530,330,ice,u,7)
+        if u>.02:crystal(700,322,.66*u)
+        tag(700,452,'1 mol NaCl',gold,360,u,42)
+    if v>.02:
+        with layer(opacity=v):
+            dot(120,590,20,ice);dot(152,590,20,ice)
+            dot(256,590,27,'cd5736');dot(300,590,27,'cd5736')
+            tag(136,664,'H₂',g.ink,140,z=38);tag(284,664,'½ O₂',g.ink,170,z=38)
+            flow(380,590,530,590,ice,1,7)
+            droplet(700,596,32)
+            tag(700,670,'1 mol 液态水',gold,360,z=42)
+    tag(1230,236,'标准摩尔生成焓',mint,600,cue(2),54)
+    tag(1230,380,'从参考态单质出发',b,600,cue(3),46)
+    tag(1230,484,'正好生成 1 mol',gold,600,cue(4),50)
+    tag(1230,620,'换一种物质，另查一行',ice,620,v,44)
 
 
 def s06():
-    endpoints('1 mol 燃料  +  氧气','规定状态的完全燃烧产物',0)
-    side('一摩尔在起点',1,3)
+    b,c,r,p=colors()
+    u=cue(5,.9)
+    tag(210,196,'起点',gold,300,cue(2),44)
+    tag(690,196,'终点',b,300,cue(5),44)
+    molecule(210,320,'CH₄',.95)
+    tag(210,426,'1 mol 甲烷',gold,380,cue(3),44)
+    for j in range(2):molecule(130+j*160,540,'O₂',.8)
+    tag(210,620,'氧气足够',g.ink,380,cue(4),40)
+    flow(390,430,520,430,HOT,cue(4),9)
+    tag(455,376,'完全氧化',HOT,200,cue(4),38)
+    if u>.02:
+        with layer(opacity=u):
+            molecule(700,300,'CO₂',.85)
+            tag(700,384,'二氧化碳气体',g.ink,380,z=40)
+            for j in range(2):droplet(650+j*100,530,34)
+            tag(700,620,'液态水',b,380,z=40)
+    tag(1230,236,'标准摩尔燃烧焓',mint,600,cue(1),54)
+    tag(1230,384,'1 mol 说的是燃料',gold,600,cue(2),50)
+    tag(1230,500,'产物的状态也要说清',b,600,cue(5),44)
+    tag(1230,620,'各项都用标准态',ice,600,cue(6),44)
 
 
 def s07():
@@ -172,8 +248,17 @@ def s13():
 
 def s14():
     b,c,r,p=colors()
-    entries([('氯化钠','0.050 mol',b,1),('摩尔溶解焓','+3.9 kJ/mol',p,2),('同温溶解','+0.195 kJ',r,3)])
-    side('一小勺的量',2,4)
+    a=cue(2,.8);w=cue(3)
+    tag(330,206,'把 1 mol 切成 20 份',g.ink,600,z=42)
+    mole20(100,256,20,b,.22*w)
+    mole20(100,256,1,gold,a)
+    tag(330,632,'整块共吸热 3.9 kJ',b,600,w,44)
+    arr(580,293,690,293,gold,8) if a>.5 else None
+    tag(770,293,'一份',gold,160,a,46)
+    tag(1230,256,'0.050 mol',gold,600,a,56)
+    tag(1230,376,'× 3.9 kJ/mol',b,600,w,52)
+    tag(1230,510,'＝ 0.195 kJ',ice,600,cue(4),58)
+    tag(1230,640,'吸热 195 J',mint,600,cue(5),60)
 
 
 def s15():
@@ -191,8 +276,25 @@ def s15():
 
 def s16():
     b,c,r,p=colors()
-    entries([('无水乙酸钠','0.050 mol',b,1),('摩尔溶解焓','−17 kJ/mol',p,2),('同温溶解','−0.850 kJ',c,4)])
-    side('稀溶液估算',3,5)
+    u=cue(3,.9);v=cue(2,1.)
+    tag(300,206,'无水乙酸钠溶解',g.ink,560,cue(1),44)
+    line(90,420,520,420,g.sub,3)
+    box(140,420-150*u,120,150*u,b,4)
+    tag(200,474,'拆开要的',b,230,u,38)
+    box(350,420,120,214*v,r,4)
+    tag(410,374,'水合放的',r,230,v,38)
+    dash(140,570,470,570,ice,3,u)
+    tag(206,612,'多放这一截',ice,250,u,36)
+    tag(300,696,'两根柱子只示意大小',g.sub,560,1,34)
+    w=cue(5);a=cue(6,.8)
+    with layer(590,226,.66,opacity=w):
+        mole20(0,0,20,r,.25*w);mole20(0,0,1,gold,a)
+    tag(742,490,'1 mol 放 17 kJ',r,330,w,38)
+    tag(742,556,'取一份',gold,330,a,42)
+    tag(1230,256,'每摩尔 −17 kJ',r,600,w,54)
+    tag(1230,390,'× 0.050 mol',gold,600,a,52)
+    tag(1230,530,'＝ −0.85 kJ',ice,600,cue(7),60)
+    tag(1230,660,'负号是向外放热',mint,600,cue(7),44)
 
 
 def s17():
@@ -220,30 +322,24 @@ def s18():
 
 
 def s19():
-    xy=graph(181,617,621,325,[(0,'0'),(5,'5'),(10,'10'),(20,'20'),(40,'40'),(60,'60')],[(0,'0'),(20,'20'),(40,'40'),(60,'60'),(80,'80')],'水与硫酸的摩尔数之比','每摩尔硫酸放热 / kJ',0,63,0,86,fs=25)
-    tag(464,175,'换例　·　硫酸水溶液',gold,644,z=40)
-    path([xy(x,y) for x,y in m.HEAT],mint,5,.83)
-    for i,(x,y) in enumerate(m.HEAT):
-        if i in (1,5,6,7,8,9):
-            point(*xy(x,y),mint,6)
-    for x,y in m.HEAT[5:8]:
-        X,Y=xy(x,y)
-        dash(X,617,X,Y,ice,2,cue(4))
-        dot(X,Y,9,gold,a=cue(4))
-    tag(1207,185,'图 2.13　·　按表 2.3 重画',mint,628,z=35)
-    tag(1207,284,'298.15 K　·　100 kPa',ice,640,z=38)
-    tag(1207,392,'比值 5　→　58.03 kJ/mol',gold,633,cue(4),36)
-    tag(1207,479,'比值 10　→　67.03 kJ/mol',gold,633,cue(4),36)
-    tag(1207,566,'比值 20　→　71.50 kJ/mol',gold,633,cue(4),36)
-    tag(1207,687,'只读数据　·　不做实验',gray,645,z=35)
-    for a,b,col,when in [(5,6,gold,7),(6,7,blue,8)]:
-        x,y=m.HEAT[a]
-        xx,yy=m.HEAT[b]
-        slope=(yy-y)/(xx-x)
-        q=cue(when,.45)
-        line(*xy(x,y),*xy(xx,yy),col,8,q)
-        dash(*xy(xx,yy),*xy(18 if a==5 else 40,yy+slope*((18 if a==5 else 40)-xx)),col,3,q)
-        tag(622,437+77*(a-5),f'{x}→{xx}   每 mol 水平均放 {'1.80' if a==5 else '0.447'} kJ',col,482,q,29)
+    xy=graph(181,600,621,330,[(0,'0'),(5,'5'),(10,'10'),(20,'20'),(40,'40'),(60,'60')],[(0,'0'),(40,'40'),(80,'80')],'','',0,63,0,86,fs=32)
+    tag(1230,196,'图 2.13　硫酸溶于水',gold,620,cue(3),46)
+    txt(802,690,'水 ∶ 硫酸（摩尔数之比）',36,g.ink,1,1,cue(5),maxw=620)
+    txt(120,216,'每摩尔硫酸放热 / kJ',36,g.ink,-1,1,cue(6),maxw=620)
+    path([xy(x,y) for x,y in m.HEAT],mint,6,.35+.65*cue(7))
+    a=cue(8)
+    rows=((5,6,gold,'5 到 10','1.80 kJ',9),(6,7,blue,'10 到 20','0.447 kJ',9))
+    for j,(i,k,q,span,val,when) in enumerate(rows):
+        x,y=m.HEAT[i];X,Y=m.HEAT[k]
+        u=cue(when,.5) if j==0 else cue(when,.5)
+        line(*xy(x,y),*xy(X,Y),q,10,a)
+        for v,h in ((x,y),(X,Y)):
+            P,Q=xy(v,h);dash(P,600,P,Q,ice,2,a);dot(P,Q,9,gold,a=a)
+        tag(1060,390+120*j,span,q,300,a,44)
+        if a>.01:bar(1230,366+120*j,230,48,(1,.447/1.8)[j]*a,q)
+        tag(1060,442+120*j,val,q,300,u,40)
+    tag(1230,300,'每添 1 mol 水，多放的热',ice,620,a,42)
+    tag(1230,660,'越稀，添水放热越少',mint,620,cue(9),46)
 
 
 def s20():

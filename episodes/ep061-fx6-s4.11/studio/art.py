@@ -41,6 +41,46 @@ def duo61(state):
         tag(808,709,'液相摩尔分数相同　·　分压为什么差一倍？' if not state else '双向穿过液面　·　无净传递　·　气相点数示意',ice,1475,z=43)
 
 
+def cells61(x,y,n,q,a=1,w=560,h=90,cols=25):
+    """One hundred cells stand for the pure-liquid vapour pressure; n of them are lit."""
+    rows=100//cols
+    dx,dy=w/cols,h/rows
+    for k in range(100):
+        X,Y=x+dx*(k%cols),y+dy*(k//cols)
+        box(X+2,Y+2,dx-4,dy-4,g.sub,2,a=.3)
+        if k<n and a>.01:
+            glow(X+dx/2,Y+dy/2,dx*1.6,q,.5*a)
+            box(X+1,Y+1,dx-2,dy-2,q,2,a=a)
+
+
+def ladder61(x,marks,top=232,bot=640,lo=-5.,hi=.95,name='化学势'):
+    """Energy ladder in units of RT above the pure liquid."""
+    Y=lambda v:bot-(v-lo)*(bot-top)/(hi-lo)
+    line(x,top-14,x,bot+10,g.sub,6)
+    for k in range(-5,1):
+        line(x-12,Y(k),x+12,Y(k),g.sub,3)
+    for v,t,q,s,a in marks:
+        if a>.02:
+            line(x-58,Y(v),x+58,Y(v),q,9,a)
+            txt(x+76*s,Y(v),t,44,q,-s,b=1,a=a,maxw=430)
+    tag(x,bot+52,name,ice,420,z=42)
+    return Y
+
+
+def mini61(x,y,w,b,name):
+    """The same jar without its long caption."""
+    h=.68*w
+    q=[mint,GRAPE][b]
+    box(x-w/2,y,w,h,GLASS,16,5)
+    box(x-w/2+6,y+h*.44,w-12,h*.56-7,q,9,a=.3)
+    box(x-w/2-4,y-7,w+8,20,sheen(x-w/2-4,w+8),7)
+    for j in range(10):
+        dot(x+w*.085*(j-4.5),y+h*(.62+.2*(j%2))+3*sin(g.T+j),6,q)
+    for j in range(4+4*b):
+        dot(x+w*.1*(j-(3+4*b)/2)+3*sin(g.T+j),y+.25*h+6*cos(g.T+j),8,gold)
+    tag(x,y+h+36,name,q,300,z=42)
+
+
 def s01():
     duo61(0)
 
@@ -133,11 +173,14 @@ def s07():
 
 
 def s08():
-    tag(808,150,'298 K　·　假设同温纯香料分压为 100 Pa',ice,1464,z=45)
-    tag(810,288,'拉乌尔定律　·　理想预测',mint,1427,z=49)
-    tag(801,403,'香料的摩尔分数  ×  纯液蒸气压',ice,1458,z=49)
-    tag(805,544,'0.010 × 100 Pa ＝ 1.00 Pa',gold,1472,cue(-2,.45,.54),58)
-    tag(811,696,'两瓶预测相同　·　液相香料都是 1%',gray,1437,z=41)
+    tag(800,150,'先按理想情形估一估',ice,1400,z=48)
+    flask61(300,250,380,0,False)
+    a,b=cue(2),cue(4,.9)
+    tag(1050,262,'纯香料的蒸气压　100 Pa',ice,860,max(.3,a),46)
+    cells61(630,300,1,gold,b,840,210,20)
+    tag(1050,560,'液体里，100 份只有 1 份是香料',gold,860,b,44)
+    c=cue(-1,.6)
+    tag(1050,660,'0.010 × 100 Pa ＝ 1 Pa',gold,860,c,60)
 
 
 def matrix61(kind):
@@ -154,11 +197,33 @@ def matrix61(kind):
 
 
 def s09():
-    matrix61(0)
+    tag(800,140,'拿瓶顶的分压，去比纯香料的 100 Pa',ice,1400,z=46)
+    for j,x in enumerate([410,1190]):
+        q=[mint,GRAPE][j]
+        with layer(x,268,.74):
+            flask61(0,0,403,j)
+        z=cue(3,.8)
+        cells61(x-240,548,1+j,gold,z,480,80)
+        tag(x,690,f'活度　0.0{1+j}',gold,600,cue(4+j),58)
+    tag(800,594,'÷ 100 Pa',ice,200,cue(3),40)
 
 
 def s10():
-    matrix61(1)
+    tag(800,140,'活度是摩尔分数的几倍？',ice,1400,z=46)
+    U=170
+    for j,x in enumerate([170,960]):
+        q=[mint,GRAPE][j]
+        tag(x+235,226,['甲瓶','乙瓶'][j],q,500,z=48)
+        box(x,290,U,84,ice,5)
+        txt(x+U+24,333,'摩尔分数 0.01',44,ice,-1,b=1,maxw=420)
+        w=U*(1+j*ease(cue(1,1.3)))
+        box(x,440,w,84,gold,5)
+        txt(x+w+24,483,f'活度 0.0{1+j}',44,gold,-1,b=1,maxw=360)
+        for k in range(2):
+            if k<=j:
+                dash(x+U*(k+1),384,x+U*(k+1),540,ice,3)
+        tag(x+235,628,f'活度因子　{1+j}',gold,560,cue(3+j),60)
+    tag(800,712,'甲瓶照着理想走，乙瓶高出一倍',ice,1300,cue(-1),42)
 
 
 def s11():
@@ -172,19 +237,42 @@ def s11():
 
 
 def s12():
-    tag(801,151,'路易斯　·　把对数里的 x 换成 a',ice,1461,z=46)
-    for j,y in enumerate([300,483]):
-        q=[blue,mint][j]
-        tag(294,y,['理想','非理想'][j],q,363,z=45)
-        tag(934,y,'化学势 ＝ 纯液参照值 ＋ RT ln '+['x','a'][j],ice,1082,cue(2) if j else 1,47)
-        if j and cue(2)>.3:
-            arr(1348,343,1348,445,mint,4)
-    tag(810,645,'a ＝ γ x　·　活度为正且无量纲',gold,1412,cue(2),46)
-    tag(810,733,'同温同压　·　纯液作参照',gray,1440,z=35)
+    tag(800,150,'公式不换，只把 x 换成 a',ice,1400,z=48)
+    u=cue(2,1.1)
+    v=mix(m.log(.01),m.log(.02),u)
+    Y=ladder61(600,[(0,'纯液',ice,-1,1),(m.log(.01),'按 x 算',blue,-1,1),(v,'按 a 算',gold,1,u)])
+    d=cue(3,.9)
+    if d>.03:
+        arr(600,Y(0)+8,600,mix(Y(0)+8,Y(v)-8,d),gold,9)
+        tag(735,(Y(0)+Y(v))/2,'RT ln a',gold,260,cue(4),48)
+    mini61(230,300,230,1,'乙瓶　2 Pa')
+    tag(1250,300,'μ ＝ μ纯 ＋',ice,520,max(.3,cue(5)),54)
+    if u<.5:
+        tag(1250,410,'RT ln x',blue,460,1-2*u,64)
+    else:
+        tag(1250,410,'RT ln a',gold,460,2*u-1,64)
+    tag(1250,560,'a ＝ γ x',mint,460,u,54)
 
 
 def s13():
-    matrix61(2)
+    tag(800,150,'从同一条纯液线往下量',ice,1400,z=48)
+    a,b=m.log(.01),m.log(.02)
+    Y=ladder61(620,[(0,'纯液',ice,-1,1),(a,'甲　−11.41',mint,-1,1),(b,'乙　−9.69',GRAPE,1,1)],name='化学势　kJ/mol')
+    f=cue(2)
+    for X,v,q in((585,a,mint),(655,b,GRAPE)):
+        arr(X,Y(0)+8,X,Y(v)-8,q,6)
+    if f>.02:
+        dash(690,Y(0),960,Y(0),ice,4,f)
+    d=cue(4,.9)
+    if d>.03:
+        dash(678,Y(a),980,Y(a),mint,4)
+        bracket(980,Y(a),980,mix(Y(a),Y(b),d),gold,7)
+        glow(980,(Y(a)+Y(b))/2,80,gold,.3*d)
+    mini61(170,262,190,0,'甲瓶')
+    mini61(170,498,190,1,'乙瓶')
+    tag(1260,290,'活度差一倍',ice,520,cue(3),50)
+    tag(1260,404,'RT ln 2',gold,520,cue(4),62)
+    tag(1260,530,'乙高 1.72 kJ/mol',gold,560,cue(5),54)
 
 
 def s14():
@@ -247,26 +335,51 @@ def s16():
 
 
 def s17():
-    tag(804,149,'溶质活度　·　不同标度，各用各的因子',ice,1449,z=45)
-    for i,y in enumerate([266,405,543]):
+    tag(800,149,'先除掉单位，再乘自己的因子',ice,1400,z=48)
+    for i,x in enumerate([290,800,1310]):
+        a=1 if not i else max(.3,cue(i,.5))
         q=[mint,blue,gold][i]
-        tag(294,y,['摩尔分数','每千克溶剂','每升溶液'][i],q,452,z=43)
-        tag(772,y,['x','m / m°','c / c°'][i],ice,444,1 if not i else cue(i,.4,.49),51)
-        tag(1228,y,['本身无量纲','m° ＝ 1 mol/kg','c° ＝ 1 mol/L'][i],q,631,1 if not i else cue(i,.4,.52),44)
-    tag(798,690,'最后乘上对应的活度因子',ice,1438,cue(-1),45)
+        with layer(opacity=a):
+            box(x-120,250,240,200,GLASS,16,5)
+            box(x-113,300,226,143,q,10,a=.3)
+            for k in range(24):
+                hit=k in(4,13,19)
+                dot(x-90+36*(k%6)+4*sin(g.T+k),322+33*(k//6)+4*cos(g.T*1.2+k),11 if hit else 7,gold if hit else q,a=1 if hit else .75)
+            if i==1:
+                box(x-140,454,280,46,ALLOY,8)
+                tag(x,478,'溶剂 1 kg',navy,260,z=36)
+            elif i==2:
+                line(x-120,300,x-160,300,gold,6)
+                tag(x,478,'溶液 1 L',gold,260,z=40)
+            else:
+                tag(x,478,'数分子',mint,260,z=40)
+            tag(x,560,['x','m ÷ 1 mol/kg','c ÷ 1 mol/L'][i],q,470,1 if not i else cue(3),52)
+            tag(x-12,646,'× γ',ice,300,cue(4),50)
+            tag(x+46,660,['x','m','c'][i],ice,60,cue(4),34)
+    tag(800,724,'三个因子不一样，各配各的',ice,1300,cue(4),40)
 
 
 def s18():
-    tag(806,142,'同一模型　·　298 K　·　纯液标准项设为零点',ice,1480,z=44)
-    tag(814,251,'回到摩尔分数　·　200 Pa ÷ 100 Pa ＝ 2',gray,1388,z=39)
-    for j,y in enumerate([395,544]):
-        q=[blue,gold][j]
-        tag(279,y,['纯液标度','亨利标度'][j],q,393,z=45)
-        tag(963,y,['0 ＋ RT ln a','RT ln 2 ＋ RT ln(a / 2)'][j],ice,936,cue(2) if j else 1,47)
-        if j and cue(3)>.4:
-            line(698,y+36,885,y+36,gold,4)
-            line(1122,y+36,1253,y+36,mint,4)
-    tag(805,701,'同一个化学势　·　a 表示纯液标度的活度',mint,1450,cue(-2),45)
+    tag(800,142,'起点不同，落到同一个高度',ice,1400,z=48)
+    b=m.log(.02)
+    h=m.log(2)
+    s,d=cue(2,.8),cue(4,1.)
+    Y=ladder61(640,[(b,'这瓶香料',mint,1,1)])
+    for X,top,q,t,a,side in((420,0,blue,'纯液作标准',1,1),(1010,h,gold,'亨利标准',s,-1)):
+        if a>.02:
+            line(X-90,Y(top),X+90,Y(top),q,9,a)
+            tag(X-20 if side>0 else X+30,Y(top)-44 if side>0 else Y(top)-44,t,q,360,a,44)
+            e=d if X>600 else max(d,cue(1))
+            if e>.02:
+                arr(X,Y(top)+8,X,mix(Y(top)+8,Y(b)-6,e),q,9)
+                tag(X+(-145 if side>0 else 170),(Y(top)+Y(b))/2,['RT ln 0.02','RT ln 0.01'][side<0],q,260,e,44)
+    dash(330,Y(b),575,Y(b),mint,5)
+    dash(925,Y(b),1120,Y(b),mint,5)
+    if s>.3:
+        bracket(1180,Y(0),1180,mix(Y(0),Y(h),s),gold,5)
+        txt(1204,Y(h/2),'高 RT ln 2',44,gold,-1,b=1,a=s,maxw=340)
+    tag(1340,520,'标准变了',ice,360,cue(3),44)
+    tag(1340,600,'化学势没变',mint,380,cue(5),50)
 
 
 def s19():

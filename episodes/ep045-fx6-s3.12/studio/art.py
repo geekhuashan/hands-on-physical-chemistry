@@ -47,6 +47,17 @@ def icepair(done=False):
     tag(804,708,'近熔点近似　·　两边各沿有利的方向算' if done else '虚线标初始轮廓　·　位移示意',ice,1150,z=34)
 
 
+def parts45(x,hs,q,a,title,sub):
+    """Four gas partial pressures as columns; products are in gold."""
+    for j,h in enumerate(hs):
+        X=x-210+140*j
+        box(X-46,560-240*h*a,92,240*h*a,(blue,blue,gold,gold)[j],4,a=.9)
+        tag(X,600,'DEFG'[j],(blue,blue,gold,gold)[j],100,z=44)
+    line(x-290,560,x+290,560,gray,4)
+    tag(x,214,title,q,620,z=48)
+    tag(x,660,sub,q,640,a,46)
+
+
 def s01():
     icepair()
 
@@ -139,13 +150,25 @@ def s07():
 
 
 def s08():
-    tag(439,170,'纯冰和纯水平衡共存',mint,699,z=41)
-    tag(450,286,'Δ熔Gₘ = 0',ice,714,z=52)
-    tag(446,425,'6010 J/mol',gold,652,cue(2,.48,.54),58)
-    line(199,488,704,488,ALLOY,4,cue(-2))
-    tag(452,551,'273.15 K',ice,648,cue(-2),48)
-    tag(450,684,'熔点要用开尔文',mint,678,z=37)
-    side('约 1 atm　·　熔点处',1,-2)
+    u=during(2,2);v=cue(3,.9)
+    tag(300,176,'1 mol，一直 273.15 K',ice,560,cue(1),42)
+    dashed_box(125,255,150,150,gray,3)
+    if u<.98:ice_icon(200,330,150*(1-.35*u))
+    with layer(opacity=clamp(.25+u)):water_icon(530,330,150)
+    flow(300,330,410,330,ice,clamp(.2+u),8)
+    tag(200,452,'冰',ice,160,z=42);tag(530,452,'水',blue,160,z=42)
+    for j in range(3):
+        a=clamp(3*u-j)
+        if a>.02:flow(270+80*j,566,270+80*j,486,HOT,a,9)
+    tag(350,610,'吸热 6010 J',HOT,420,cue(2),48)
+    tag(1180,196,'把这笔热平分给每 1 K',ice,760,v,44)
+    for j in range(40):
+        box(800+j*19,250,15,96,gold if j/40<v else gray,2,a=.9 if j/40<v else .3)
+    if v>.9:dot(808,298,40,mint,4)
+    tag(1180,386,'一共 273.15 份',gray,700,v,38)
+    tag(1180,500,'6010 J ÷ 273.15 K',gold,740,v,58)
+    tag(1180,620,'每 1 K 的那份，就是熔化熵',mint,760,cue(4),46)
+    tag(1180,700,'只在熔点这里能这样除',gray,700,cue(4),36)
 
 
 def s09():
@@ -305,18 +328,14 @@ def s16():
 
 
 def s17():
-    if g.T<g.playing[3][0]:
+    if g.T<g.playing[2][0]:
         chamber(3)
         return
-    tag(791,176,'起点和终点　·　按相同次序比较',ice,1372,z=43)
-    for j,y in enumerate([344,548]):
-        if not (j==0 or g.T>=g.playing[5][0]):
-            continue
-        tag(327,y,['反应商','平衡常数'][j],mint,402,z=48)
-        tag(656,y,['Q','K'][j],gold,202,z=65)
-        arr(897,y,778,y,gray,6)
-        tag(1185,y,['现在各气体的分压','平衡时各气体的分压'][j],ice,563,z=40)
-    tag(794,690,'理想气体　·　分压除以标准压强后再代入',gray,1226,z=35)
+    u=cue(4,.8);v=cue(6,.8)
+    parts45(420,(.92,.78,.22,.34),mint,u,'现在各气体的分压','算出反应商 Q')
+    parts45(1180,(.44,.36,.66,.82),gold,v,'平衡时各气体的分压','算出平衡常数 K')
+    dash(800,230,800,650,gray,3)
+    tag(800,728,'都按反应式的次数相乘，产物除以反应物',ice,1200,cue(7),36)
 
 
 def s18():

@@ -7,9 +7,23 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
+import thermal
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def graph(*a,fs=30,**k):
+    """Shared axes, with tick labels large enough to read on a phone."""
+    return gasboard.graph(*a,fs=max(30,fs),**k)
+
+
+def therm(x,y,h,level,lo=0,hi=100,q=None,ticks=5,labels=True):
+    """Shared thermometer, with larger tick labels."""
+    thermal.therm(x,y,h,level,lo,hi,q,ticks,False)
+    for k in range(ticks+1) if labels else ():
+        txt(x+48,y-h*k/ticks,f'{mix(lo,hi,k/ticks):g}',30,g.sub,-1)
 
 
 def pistons(delta=0,free=None,move=True):
@@ -159,7 +173,7 @@ def energy_plot(x,reverse=False):
         guides(xy,endx,endy,q)
     tag(395,708,'定容 Cᵥ',b,214,z=34)
     tag(633,708,'定压 Cₚ',c,211,z=34)
-    tag(621,319,'定压',c,135,z=30)
+    tag(642,290,'定压',c,135,z=30)
     tag(667,502,'定容',b,144,z=30)
     if reverse:
         Y=xy(0,415.5)[1]

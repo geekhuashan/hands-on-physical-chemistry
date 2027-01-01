@@ -7,9 +7,19 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def gauge(x,y,r,value,lo=0,hi=150,unit='kPa',ticks=6,hidden=False,integer=False,labels=None):
+    """Shared dial, with scale numbers large enough to read."""
+    names=labels or [f'{mix(lo,hi,k/ticks):g}' for k in range(ticks+1)]
+    gasboard.gauge(x,y,r,value,lo,hi,unit,ticks,hidden,integer,['']*(ticks+1))
+    for k,t in enumerate(names):
+        a=3.14159*(.78+1.44*k/ticks)
+        txt(x+r*.56*cos(a),y+r*.56*sin(a),t,max(28,.2*r),ice,b=1,maxw=r*.5)
 
 
 def chamber69(x,y,locked,u=0,w=0,s=1):
@@ -68,6 +78,16 @@ def pair69(final=False):
     if not final:tag(806,724,'加气前　·　金色在缸外　·　哪边会多拆开？',gold,1422,z=46)
 
 
+def grid69(x,y,n,step,fill,q,u):
+    """A unit square cut into n by n cells; fill cells are coloured."""
+    for j in range(n*n):
+        X=x+(j%n)*step;Y=y+(j//n)*step
+        box(X,Y,step-5,step-5,GLASS,3,l=2,a=.28)
+    for j,(a,b) in enumerate(fill):
+        v=clamp(len(fill)*u-j)
+        if v>.01:box(x+a*step,y+b*step,step-5,step-5,q,3,a=.95*v)
+
+
 def s01():
     pair69()
 
@@ -124,11 +144,18 @@ def s04():
 
 
 def s05():
-    tag(800,143,'模型　·　甲 ⇌ 2乙　·　标准压力 100 kPa',ice,1470,z=48)
-    tag(809,290,'Q ＝ (p乙 / p°)² ÷ (p甲 / p°)',ice,1422,z=59)
-    tag(806,447,'＝ (2/3)² ÷ (1/3)',mint,1407,cue(3,.42,.61),57)
-    tag(799,599,'＝ 4/3',gold,1432,cue(4,.46,.63),68)
-    tag(807,713,'初态平衡　·　K° ＝ 4/3',ice,1428,cue(-2,.41,.66),46)
+    a=cue(1,.9);b=cue(3,.9);c=cue(4)
+    grid69(150,230,3,104,[(i,j) for j in range(2) for i in range(2)],mint,a)
+    grid69(640,230,3,104,[(0,j) for j in range(3)],blue,b)
+    tag(304,188,'乙占 2/3，平方',mint,460,a,44)
+    tag(794,188,'甲占 1/3',blue,460,b,44)
+    tag(304,590,'4 格',mint,300,a,56);tag(794,590,'3 格',blue,300,b,56)
+    tag(548,386,'÷',ice,80,b,70)
+    tag(548,690,'把一大格看成标准压力下的 1',gray,960,z=38)
+    tag(1270,250,'系数是 2，所以平方',mint,560,cue(2),44)
+    tag(1270,410,'Q ＝ 4/3',gold,560,c,76)
+    tag(1270,540,'起初就平衡',ice,560,cue(5),48)
+    tag(1270,640,'所以 K° ＝ 4/3',gold,560,cue(6),54)
 
 
 def single69(locked):
@@ -177,10 +204,21 @@ def s09():
 
 
 def s10():
-    tag(802,145,'右缸模型　·　恒温恒压　·　反应尚未进行',ice,1476,z=47)
-    for i,(z,q) in enumerate([('乙　分压减半　→　平方变 ¼',mint),('甲　分压减半　→　分母变 ½',blue),('Q′ / Q　＝　¼ ÷ ½ ＝ ½',gold)]):
-        tag(796,300+154*i,z,q,1450,1 if not i else cue(3 if i==1 else 4,.45,.65),54)
-    tag(803,728,'算新旧反应商之比',ice,1434,z=42)
+    a=cue(2,1.);b=cue(3,1.);c=cue(4)
+    s=54
+    for x,q,lab,old,new,u,t0,t1 in ((150,mint,'乙的平方',[(i,j) for j in range(4) for i in range(4)],[(i,j) for j in range(2) for i in range(2)],a,'16 格','4 格'),(640,blue,'甲',[(i,j) for j in range(6) for i in range(2)],[(0,j) for j in range(6)],b,'12 格','6 格')):
+        grid69(x,230,6,s,[],q,0)
+        for i,j in old:
+            v=1 if (i,j) in new else 1-.86*u
+            box(x+i*s,230+j*s,s-5,s-5,q,3,a=.95*v)
+        tag(x+160,188,lab,q,400,z=44)
+        tag(x+160,600,t0 if u<.5 else t1,q,300,z=56)
+    tag(552,390,'÷',ice,80,z=70)
+    tag(310,674,'只剩四分之一',mint,420,a,42);tag(800,674,'剩一半',blue,420,b,42)
+    tag(1270,240,'分压都减半',ice,560,cue(1),50)
+    tag(1270,380,'原来　16 ÷ 12 ＝ 4/3',gray,560,z=44)
+    tag(1270,490,'现在　4 ÷ 6 ＝ 2/3',gold,560,c,50)
+    tag(1270,630,'反应商只剩一半',gold,560,cue(5),54)
 
 
 def s11():

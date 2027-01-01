@@ -7,9 +7,19 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def gauge(x,y,r,value,lo=0,hi=150,unit='kPa',ticks=6,hidden=False,integer=False,labels=None):
+    """Shared dial, with scale numbers large enough to read."""
+    names=labels or [f'{mix(lo,hi,k/ticks):g}' for k in range(ticks+1)]
+    gasboard.gauge(x,y,r,value,lo,hi,unit,ticks,hidden,integer,['']*(ticks+1))
+    for k,t in enumerate(names):
+        a=3.14159*(.78+1.44*k/ticks)
+        txt(x+r*.56*cos(a),y+r*.56*sin(a),t,max(28,.2*r),ice,b=1,maxw=r*.5)
 
 
 def cell67(x,y,a,v,mag=1,holder=False,flip=0):
@@ -61,6 +71,17 @@ def pair67(mode):
     tag(803,719,msg,gold,1461,cue(-1,.4,.59) if mode==6 else cue(-1,.44,.6) if mode==20 else 1,44)
 
 
+def line67(x=230,y=590,w=660,h=330,lo=-2.3,hi=.5,num=True):
+    """Reaction free energy against ln Q is a straight line; it crosses zero at ln K."""
+    xy=graph(x,y,w,h,[(-2,'−2'),(-1,'−1'),(0,'0')] if num else [(0,'0')],[(0,'0')],xi=lo,xf=hi,yi=-7.4,yf=5.4,fs=38)
+    G=lambda v:m.step(50)+m.step(100)+m.step(100)*v/.6931
+    curve(xy,lambda v:0,lo,hi,ice,3)
+    curve(xy,G,lo,hi,blue,7)
+    tag(x+w/2,y+92,'ln Q　气体越多越往右',ice,w,z=42)
+    tag(x+40,y-h-32,'ΔᵣGₘ',ice,240,z=44)
+    return xy,G
+
+
 def s01():
     pair67(1)
 
@@ -97,11 +118,24 @@ def s04():
 
 
 def s05():
-    tag(800,145,'理想气体　·　500 K　·　8.314 L　·　1 mmol ＝ 0.001 mol',ice,1492,z=48)
-    tag(802,280,'Δp ＝ Δn RT / V',mint,1426,z=56)
-    tag(801,423,'0.001 × 8.314 × 500 / 8.314',ice,1467,cue(2,.47,.61),55)
-    tag(798,561,'每 1 mmol 丙　增加 0.50 kPa',gold,1464,cue(3,.52,.66),54)
-    tag(804,702,'一勺　40 mmol 甲',ice,1455,cue(-1,.45,.62),49)
+    tag(800,145,'500 K　·　8.314 L 的空罐子',ice,1400,z=48)
+    u=cue(3,.9)
+    cell67(330,420,0,0,1.05)
+    q=cue(2,1.2)
+    dot(330+110*cos(1.3*g.T)*q,mix(190,400,q)+70*sin(1.9*g.T)*q,20,mint,a=q)
+    for k in range(40):
+        on=clamp(during(2,3)*1-0) if k<1 else clamp(40*during(4,4)*(cue(4)>.02)-k)
+        X,Y=650+46*(k%10),300+46*(k//10)
+        box(X,Y,38,38,g.sub,6,a=.25)
+        if on>.01:
+            box(X,Y,38,38,gold if k<1 and cue(4)<.5 else ice if cue(4)>.5 else mint,6,a=on)
+    tag(858,252,'一格是 1 毫摩尔',ice,560,z=42)
+    tag(858,530,'一勺　40 mmol 甲',ice,560,cue(4),48)
+    tag(1330,300,'1 mmol',gold,360,cue(1),56)
+    arr(1330,344,1330,410,gold,7) if u>.05 else None
+    tag(1330,458,'0.50 kPa',gold,400,u,64)
+    tag(1330,600,'Δp ＝ Δn RT / V',ice,460,cue(2),46)
+    tag(330,650,'压强多 0.50 kPa',ice,560,u,42)
 
 
 def s06():
@@ -113,12 +147,25 @@ def s07():
 
 
 def s08():
+    a=cue(2,.9);b=cue(3,.9);c=cue(4)
     tag(802,147,'甲 (s)  ⇌  乙 (s) ＋ 丙 (g)',ice,1464,z=54)
-    tag(463,431,'Q ＝',gold,299,z=61)
-    tag(856,347,'a乙 × a丙',mint,700,cue(2,.51,.65),65)
-    line(593,433,1117,433,ice,5)
-    tag(856,515,'a甲',ice,612,cue(2,.51,.65),62)
-    tag(800,697,'当前组成的反应商　·　活度无量纲',ice,1446,cue(-1,.47,.64),48)
+    def pile(x,y,q,n=12):
+        for j in range(n):box(x-96+(j%6)*33,y-32*(j//6),28,27,q,3)
+    u=b
+    px=mix(420,930,u)
+    pile(mix(420,960,u),mix(430,330,u),blue)
+    for j in range(7):
+        dot(mix(660,1230,u)-80+(j%4)*50,mix(420,316,u)-44*(j//4)+5*sin(2*g.T+j),9,mint)
+    pile(mix(170,1100,u),mix(430,520,u),ice)
+    tag(mix(420,960,u),mix(496,390,u),'乙　活度 1',blue,300,a,40)
+    tag(mix(660,1240,u),mix(496,390,u),'丙　看分压',mint,300,a,40)
+    tag(mix(170,1100,u),mix(496,586,u),'甲　活度 1',ice,300,a,40)
+    if b>.5:
+        tag(690,430,'Q ＝',gold,200,2*b-1,68)
+        line(800,430,1420,430,ice,5,2*b-1)
+        tag(1100,320,'×',ice,70,2*b-1,56)
+    tag(360,630,'固体几乎不改变 Q',ice,640,c,46)
+    tag(1100,690,'气体多了，Q 才变大',mint,700,c,48)
 
 
 def s09():
@@ -136,18 +183,50 @@ def s09():
 
 
 def s10():
-    tag(801,146,'等温式　·　内部平衡　·　ΔᵣGₘ ＝ 0',ice,1473,z=48)
-    tag(800,288,'0 ＝ ΔᵣG°ₘ ＋ RT ln K°',mint,1440,z=57)
-    tag(799,461,'ln K° ＝ − ΔᵣG°ₘ / (RT)',ice,1495,cue(3,.49,.61),57)
-    tag(799,641,'K° ＝ exp[− ΔᵣG°ₘ / (RT)]',gold,1473,cue(4,.47,.61),62)
+    tag(800,145,'直线跨过零的地方，就是平衡',ice,1400,z=48)
+    xy,G=line67(num=False)
+    K=-.6931
+    a,b,c=cue(2,.9),cue(3),cue(5)
+    v=mix(-2.1,K,during(1,2))
+    point(*xy(v,G(v)),mint,15)
+    if a>.5:
+        dash(*xy(K,0),*xy(K,-7.4),gold,5)
+        tag(xy(K,-7.4)[0],625,'ln K°',gold,220,2*a-1,42)
+    if b>.03:
+        X,_=xy(0,0)
+        bracket(X+26,xy(0,0)[1],X+26,mix(xy(0,0)[1],xy(0,G(0))[1],b),blue,6)
+        txt(X+14,xy(0,0)[1]+40,'ΔG°',44,blue,-1,b=1,a=b,maxw=200)
+    tag(1265,290,'平衡时 ΔᵣGₘ ＝ 0',mint,560,cue(2),48)
+    tag(1265,420,'ln K° ＝ −ΔG° / RT',ice,580,b,50)
+    tag(1265,560,'K° ＝ exp(−ΔG° / RT)',gold,600,c,50)
 
 
 def s11():
-    tag(798,145,'模型设定　·　500 K　·　甲 (s) ⇌ 乙 (s) ＋ 丙 (g)',ice,1480,z=45)
-    tag(797,272,'ΔᵣG°ₘ ＝ RT ln 2',blue,1475,z=55)
-    tag(802,400,'约 ＋2.88 kJ/mol',blue,1475,cue(-2,.57,.77),54)
-    tag(799,560,'K° ＝ exp(−ln 2) ＝ 0.50',gold,1455,cue(-1,.55,.7),59)
-    tag(799,700,'正的标准自由能变　·　常数小于一',ice,1458,z=45)
+    tag(800,145,'直线抬高，交点就往左退',ice,1400,z=48)
+    d=cue(4,1.2)
+    xy=graph(230,590,660,330,[(-2,'−2'),(-1,'−1'),(0,'0')],[(0,'0')],xi=-2.3,xf=.5,yi=-7.4,yf=5.4,fs=38)
+    s=m.step(100)/.6931
+    h=m.step(100)*cue(1,1.2)
+    curve(xy,lambda v:0,-2.3,.5,ice,3)
+    curve(xy,lambda v:s*v,-1.75,.5,g.sub,4,.6,dotted=True)
+    curve(xy,lambda v:h+s*v,-2.3,.45,blue,7)
+    dash(*xy(0,-7.4),*xy(0,5),g.sub,3)
+    X0,Y0=xy(0,0)
+    if h>.1:
+        bracket(X0+26,Y0,X0+26,xy(0,h)[1],blue,6)
+    point(*xy(-h/s,0),gold,15)
+    dash(*xy(-h/s,0),*xy(-h/s,-7.4),gold,5)
+    tag(560,682,'ln Q',ice,400,z=42)
+    tag(270,226,'ΔᵣGₘ',ice,240,z=44)
+    tag(1265,262,'ΔG° ＝ ＋2.88 kJ/mol',blue,600,max(.3,cue(4)),48)
+    z=cue(5,.8)
+    box(1050,420,420,60,g.sub,6,a=.3)
+    box(1050,420,210*max(.01,z),60,gold,6)
+    line(1470,404,1470,496,ice,5)
+    tag(1470,530,'1',ice,80,z=44)
+    tag(1260,366,'K° 比 1 小',ice,460,cue(2),46)
+    tag(1160,540,'0.50',gold,300,z,60)
+    tag(1265,660,'2.88 ＝ RT ln 2',ice,520,z,42)
 
 
 def s12():
@@ -206,28 +285,57 @@ def s15():
 
 
 def s16():
-    tag(798,146,'模型　·　500 K　·　右罐只剩乙和丙',ice,1471,z=47)
-    tag(793,298,'分压比　30 / 100 ＝ 0.30',blue,1441,z=55)
-    tag(797,455,'同温标准平衡常数　K° ＝ 0.50',mint,1450,cue(3,.47,.67),54)
-    tag(797,638,'甲耗完　·　不能从这一次读出分解压',gold,1475,cue(-2,.44,.66),48)
+    tag(800,146,'30 kPa 是用光了停下的，不是平衡',ice,1400,z=48)
+    cell67(330,420,0,60,1.05)
+    f=.5+.5*sin(4*g.T)
+    a=cue(4)
+    dashed_box(130,484,180,76,gold,5,max(.25,a)*(.6+.4*f),8)
+    tag(225,618,'甲　没有了',gold,380,a,46)
+    tag(460,618,'乙',blue,180,z=46)
+    gauge(790,400,180,30,hi=80,ticks=4,integer=True)
+    tag(790,640,'停在 30 kPa',mint,500,z=48)
+    tag(1275,290,'30 ÷ 100 ＝ 0.30',blue,560,cue(1),52)
+    b=cue(3)
+    line(1080,290,1080+390*b,290,HOT,8,b) if b>.03 else None
+    tag(1275,420,'它不是 K°',HOT,520,b,56)
+    tag(1275,560,'分解压仍是 50 kPa',ice,560,cue(5),46)
+    tag(1275,650,'K° 仍是 0.50',gold,520,cue(6),52)
 
 
 def s17():
-    tag(801,147,'模型　·　两纯固相和丙共存　·　500 K',ice,1480,z=46)
-    for i,(y,s) in enumerate([(318,'50 kPa / 100 kPa'),(478,'50 000 Pa / 100 000 Pa')]):
-        tag(656,y,s,blue if not i else mint,901,cue(2+i,.45,.66),53)
-        tag(1248,y,'＝ 0.50',gold,433,cue(-1,.48,.65),54)
-    tag(801,668,'此例 Kₚ 带压力单位　·　标准 K° 无量纲',ice,1456,z=47)
+    tag(800,147,'单位换了，两根条的长短比没换',ice,1400,z=48)
+    for i,(y,p,ref,q) in enumerate([(270,'50 kPa','100 kPa',blue),(500,'50000 Pa','100000 Pa',mint)]):
+        a=1 if not i else max(.2,cue(3,.8))
+        W=800
+        box(130,y,W*.5,66,q,6,a=a)
+        tag(330,y+35,p,navy,380,a,46)
+        b=1 if not i else max(.2,cue(4,.8))
+        box(130,y+84,W,66,ice,6,a=.85*b)
+        tag(530,y+119,'标准压力　'+ref,navy,760,b,46)
+        dash(530,y-16,530,y+74,gold,5)
+        tag(1240,y+74,'÷　＝　0.50',gold,520,(1 if not i else 0)*cue(1)+i*cue(6),60)
+    tag(800,710,'两个压力一起换单位，比值不动',ice,1300,cue(5),42)
 
 
 def s18():
-    tag(800,146,'模型　·　500 K　·　两纯固相和气体共存',ice,1474,z=46)
-    for i,x in enumerate([445,1159]):
-        q=[blue,mint][i]
-        tag(x,278,['甲 ⇌ 乙 ＋ 丙','2甲 ⇌ 2乙 ＋ 2丙'][i],q,663,z=50)
-        tag(x,411,['p丙 / p°','(p丙 / p°)²'][i],ice,650,cue(2,.49,.67),51)
-        tag(x,531,['K° ＝ 0.50','K° ＝ 0.25'][i],q,654,cue(-2,.45,.61),54)
-    tag(799,693,'两边的分解压都是 50 kPa',gold,1464,cue(-1,.49,.67),52)
+    tag(800,146,'写法翻倍，常数变成平方',ice,1400,z=48)
+    gauge(250,400,165,50,hi=80,ticks=4,integer=True)
+    tag(250,622,'分解压没动',ice,420,cue(5),46)
+    tag(250,690,'50 kPa',mint,420,cue(5),50)
+    S=330
+    x,y=620,262
+    a,b=cue(1),cue(3,.9)
+    box(x,y,S,S,ice,0,4)
+    tag(x+S/2,222,'边长 1，就是 100 kPa',ice,560,z=40)
+    box(x,y+S-16,S/2,16,blue,0)
+    tag(x+S/4,y+S+44,'0.50',blue,220,z=50)
+    if b>.02:
+        box(x,y+S-S/2*b,S/2,S/2*b,gold,0,a=.85)
+        tag(x+S/4,y+S*.75,'0.25',navy,160,cue(4),56)
+    tag(1275,290,'甲 ⇌ 乙 ＋ 丙',blue,520,1,50)
+    tag(1275,376,'K° ＝ 0.50',blue,520,1,54)
+    tag(1275,522,'2甲 ⇌ 2乙 ＋ 2丙',gold,560,cue(2),50)
+    tag(1275,608,'K° ＝ 0.25',gold,520,cue(4),54)
 
 
 def s19():

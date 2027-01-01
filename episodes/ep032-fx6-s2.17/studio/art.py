@@ -7,9 +7,23 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
+import thermal
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def graph(*a,fs=30,**k):
+    """Shared axes, with tick labels large enough to read on a phone."""
+    return gasboard.graph(*a,fs=max(30,fs),**k)
+
+
+def therm(x,y,h,level,lo=0,hi=100,q=None,ticks=5,labels=True):
+    """Shared thermometer, with larger tick labels."""
+    thermal.therm(x,y,h,level,lo,hi,q,ticks,False)
+    for k in range(ticks+1) if labels else ():
+        txt(x+48,y-h*k/ticks,f'{mix(lo,hi,k/ticks):g}',30,g.sub,-1)
 
 
 def capillary(x,y,v,mm=.8,start=10,label='',h=342):
@@ -42,7 +56,18 @@ def records(mm,answer=False):
                        ('右杯  ·  停稳' if answer and mm>23.59 else
                         '右杯  ·  路过' if answer else '右杯  ·  定格')),col,316,z=33)
     dash(115,591-348*22/32,799,591-348*22/32,mint,3)
-    tag(450,753,'同一支表的两次记录　·　直线刻度示例',gray,683,z=29)
+    tag(450,742,'同一支表的两次记录　·　直线刻度示例',gray,683,z=29)
+
+
+def tube32(x,y,mm,q,marks=(),a=1,k=15):
+    """A tube on a common base line; the column height is mm times k."""
+    with layer(opacity=a):
+        box(x-17,y-28*k-20,34,28*k+30,'dfeef2',16)
+        dot(x,y+18,30,'dfeef2');dot(x,y+18,24,'c9473a')
+        box(x-7,y-mm*k,14,mm*k+20,'c9473a',4)
+        for v,t in marks:
+            line(x+20,y-v*k,x+44,y-v*k,ice,4)
+            tag(x+104,y-v*k,t,q,120,z=40)
 
 
 def s01():
@@ -153,9 +178,19 @@ def s10():
 
 def s11():
     b,c,r,p=colors()
-    entries([('左杯状态','22.0 mm',b,1),('右杯状态','22.0 mm',p,2),('大杯状态','22.0 mm',c,3)])
-    tag(449,176,'平衡读数单调、可重复',g.sub)
-    side('给同一组状态编号',4,5)
+    n=cue(4,1.2);m2=cue(5)
+    for j,(v,name) in enumerate(((14,'凉'),(18,''),(22,''),(26,'热'))):
+        x=150+j*200
+        a=clamp(4*n-j) if j!=2 else 1
+        q=('62b5ff','7fc7e8','ffc65c','ff8a5c')[j]
+        tube32(x,620,v,q,a=max(.25,a))
+        tag(x,690,f'{v} 号',q,170,cue(1) if j==2 else a*cue(6),44)
+        tag(x+60,620-15*v,name,q,70,a,42)
+    dash(190,290,640,290,gold,2,cue(1))
+    tag(1230,240,'用停稳的柱高来编号',gold,620,cue(1),50)
+    tag(1230,370,'越热，柱子越高',ice,600,cue(4),48)
+    tag(1230,480,'重测也一样',ice,600,m2,48)
+    tag(1230,620,'这就是经验温度',mint,620,cue(7),58)
 
 
 def s12():
@@ -228,10 +263,18 @@ def s17():
 
 def s18():
     b,c,r,p=colors()
-    passport(253,405,'第一支 0.8 mm/℃','22.0 mm',b,'35 ℃',331)
-    passport(646,405,'第二支 1.2 mm/℃','22.0 mm',r,'30 ℃',331,cue(2))
-    tag(449,670,'柱高相同，温度可以不同',c,656,cue(4))
-    side('校准关系要相同',3,5)
+    u=cue(5);v=cue(6)
+    tube32(220,620,22,b,((10,'20'),(14,'25'),(18,'30'),(22,'35')))
+    tube32(600,620,22,r,((10,'20'),(16,'25'),(22,'30')))
+    for X,Y in ((130,200),(376,580),(756,830)):dash(X,290,Y,290,ice,3,cue(4))
+    tag(220,706,'第一支',b,260,cue(1),42);tag(600,706,'第二支',r,260,cue(2),42)
+    tag(412,222,'都停在 22 mm',ice,270,cue(4),38)
+    dot(324,290,42,b,4,u) if u>.02 else None
+    dot(704,290,42,r,4,v) if v>.02 else None
+    tag(1230,250,'柱子一样高',ice,600,cue(4),50)
+    tag(1230,390,'第一支指 35 ℃',b,600,u,54)
+    tag(1230,490,'第二支指 30 ℃',r,600,v,54)
+    tag(1230,640,'先换回同一把尺',mint,620,cue(7),52)
 
 
 def s19():

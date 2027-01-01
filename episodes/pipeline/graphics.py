@@ -7,10 +7,12 @@ from functools import lru_cache
 from math import atan2, cos, pi, sin
 
 import cairo
-from settings import COUNT, FPS, OUT, STYLE, VIDEO, STEM
+from settings import COUNT, FPS, NUMBER, OUT, STYLE, VIDEO, STEM
 from timeline import load
 
 W, H = VIDEO["width"], VIDEO["height"]
+# The first 16 episodes already have voiced clips, so their rule stays where it was.
+HEADER_RULE = 122 if NUMBER <= 16 else 104
 palette, layout, fonts = STYLE["palette"], STYLE["layout"], STYLE["fonts"]
 navy, ice, mint, gold, red, blue, gray = (
     palette[k] for k in ("navy", "ice", "mint", "gold", "red", "blue", "gray")
@@ -274,7 +276,7 @@ def compose(row, t, title, draw, *, paper=False, burn=True):
         line(304, 48, 304, 84, sub, 2)
         txt(344, 65, title, layout["header_size"], ink, -1, 1, maxw=875)
         txt(1525, 65, f"EP. {STEM[2:]}     /     {position:02} — {COUNT}", 23, sub, 1, 1)
-        line(72, 122, 1526, 122, sub, 1, 0.5)
+        line(72, HEADER_RULE, 1526, HEADER_RULE, sub, 1, 0.5)
         c = ctx
     c.save()
     c.identity_matrix()

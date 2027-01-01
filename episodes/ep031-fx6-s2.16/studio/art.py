@@ -7,9 +7,17 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import thermal
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def therm(x,y,h,level,lo=0,hi=100,q=None,ticks=5,labels=True):
+    """Shared thermometer, with larger tick labels."""
+    thermal.therm(x,y,h,level,lo,hi,q,ticks,False)
+    for k in range(ticks+1) if labels else ():
+        txt(x+48,y-h*k/ticks,f'{mix(lo,hi,k/ticks):g}',30,g.sub,-1)
 
 
 def bath(x,y,s=1,level=1,value='',temp=0):
@@ -177,17 +185,39 @@ def s11():
 
 def s12():
     b,c,r,p=colors()
-    entries([('能量差 ε','4.14 zJ',b,0),('单位换算','1 zJ = 10⁻²¹ J',c,3),('常数近似值','0.0138 zJ/K',p,5)])
-    tag(448,667,'玻尔兹曼常数  kB',g.sub,621,cue(5))
-    side('仄焦  ·  zJ',0,3)
+    u=cue(2,.8)
+    line(120,620,560,620,c,7);line(120,260,560,260,b,7)
+    tag(210,662,'低态　0',c,300,z=42);tag(210,216,'高态',b,300,z=42)
+    bracket(440,614,440,266,gold,4)
+    for j in range(4):
+        k=clamp(4.14*u-j)
+        if k>.01:box(300,620-360*(j+k)/4.14,90,360*k/4.14-4,gold,3,a=.8)
+    if u>.97:box(300,260,90,360*.14/4.14-3,gold,3,a=.8)
+    tag(640,440,'4.14 zJ',gold,300,u,54)
+    tag(1230,236,'1 zJ ＝ 10⁻²¹ J',ice,620,cue(5),58)
+    tag(1230,380,'4.14 zJ 写成焦耳：',g.ink,600,cue(5),40)
+    z=cue(5,1.)
+    tag(1230,450,'0.000 000 000 000',b,620,z,46)
+    tag(1230,514,'000 000 004 14',b,620,z,46)
+    tag(1230,650,'后面都用 zJ',mint,600,cue(6),48)
 
 
 def s13():
     b,c,r,p=colors()
-    entries([('低态权重','1',c,3),('高态权重','w = exp[−ε / (kBT)]',b,5)],gap=159)
-    tag(446,181,'两态各只有一个状态',g.sub)
-    tag(456,665,'kBT  表示常数乘绝对温度',g.sub,686,cue(5))
-    side('用平衡分布',2,3)
+    u=cue(4,.8);v=cue(5,1.)
+    w=2.718281828**(-4.14/(.0138*300))
+    for y,lab,q,f in ((600,'低态',c,u),(380,'高态',b,w*v)):
+        line(190,y,830,y,q,5)
+        tag(126,y-24,lab,q,130,z=42)
+        box(200,y-96,600,88,g.sub,4,l=2,a=.3)
+        if f>.01:box(200,y-96,600*f,88,q,4)
+    tag(500,556,'权重 1',navy,300,u,46)
+    tag(600,336,'权重小一些',b,360,v,44)
+    tag(500,676,'每层只有一个状态',g.ink,600,cue(3),42)
+    tag(450,206,'w ＝ exp(−ε / kT)',b,700,cue(6),58)
+    tag(1230,256,'平衡时看权重',ice,600,cue(2),52)
+    tag(1230,420,'能量越高，权重越小',gold,620,v,46)
+    tag(1230,570,'k 是玻尔兹曼常数',g.ink,600,cue(6),42)
 
 
 def s14():
@@ -220,8 +250,20 @@ def s15():
 
 def s16():
     b,c,r,p=colors()
-    entries([('概率增量','约 0.00946',b,1),('乘能量差','4.14 zJ',c,0),('热量','约 0.039 zJ',r,3)])
-    side('只算一个单元',0,3)
+    u=cue(1,.8);v=cue(2,.9);w=cue(4)
+    for y,q in ((620,c),(300,b)):line(110,y,560,y,q,6)
+    tag(160,262,'高态',b,160,z=40);tag(160,664,'低态',c,160,z=40)
+    if u>.02:
+        box(330,620-320*v,120,max(6,320*v),gold,4,a=.85)
+        bracket(330,250,450,250,gold,3)
+        tag(470,206,'多 0.00946（放大画）',gold,520,u,38)
+    bracket(500,614,500,306,ice,4) if v>.3 else None
+    tag(650,460,'4.14 zJ',ice,240,v,48)
+    tag(390,470,'面积',navy,116,w,42)
+    tag(1230,236,'4.14 × 0.00946',gold,600,cue(2),54)
+    tag(1230,366,'平均吸热约 0.039 zJ',mint,620,w,54)
+    tag(1230,530,'单看一次呢？',ice,600,cue(5),46)
+    tag(1230,620,'要么 0，要么 4.14 zJ',b,620,cue(6),48)
 
 
 def s17():

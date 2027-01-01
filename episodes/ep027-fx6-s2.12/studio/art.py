@@ -57,6 +57,22 @@ def match(answer=False):
         tag(1210,605,'氧气和水的状态也要相同',mint,656,cue(4),37)
 
 
+def stairs(n,y=250,full=400,a=1):
+    """Enthalpy drops of the two stages, all to one scale."""
+    b,c,r,p=colors()
+    k=full/2802.7
+    Y=y
+    x=980
+    line(x-60,Y,x+60,Y,ice,5)
+    for j,(d,q) in enumerate(((69.1,b),(1366.8,r),(1366.8,p))):
+        if j>=n:break
+        v=a if j==n-1 else 1
+        box(x+62+j*120,Y,84,max(3,d*k*v),q,3)
+        line(x+62+j*120,Y+d*k*v,x+166+j*120,Y+d*k*v,ice,4)
+        Y+=d*k
+    return k
+
+
 def s01():
     match()
 
@@ -203,8 +219,25 @@ def s11():
 
 def s12():
     b,c,r,p=colors()
-    entries([('第一段','H(B) − H(A)',b,1),('第二段','H(C) − H(B)',c,2),('合起来','H(C) − H(A)',r,3)])
-    side('赫斯定律',3,5)
+    A,B,C=(160,300),(470,190),(790,560)
+    bad=cue(5);ok=cue(8)
+    path([A,C],gray if bad>.3 else ice,8,.9,bad>.3)
+    line(*A,*B,mint,8,.25+.75*ok);line(*B,*C,mint,8,.25+.75*ok)
+    u=during(8,8)
+    if ok>.02:
+        X,Y=(mix(A[0],B[0],2*u),mix(A[1],B[1],2*u)) if u<.5 else (mix(B[0],C[0],2*u-1),mix(B[1],C[1],2*u-1))
+        dot(X,Y,20,gold)
+    for (x,y),s,q,dx in ((A,'起点',b,0),(B,'中间',p,0),(C,'终点',c,0)):
+        dot(x,y,15,q)
+    tag(160,362,'起点',b,180,cue(2),42)
+    tag(790,622,'终点',c,180,cue(3),42)
+    tag(590,182,'中间',p,180,z=42)
+    for j,s in enumerate(('太慢、做不完','几种反应混着','直接量不准')):
+        tag(300,486+64*j,s,HOT,380,cue(5+j),42)
+    tag(1220,250,'起点、终点相同',ice,600,cue(3),48)
+    tag(1220,390,'ΔH ＝ ΔH₁ ＋ ΔH₂',gold,620,cue(4),56)
+    tag(1220,540,'难量的那条路',HOT,600,bad,44)
+    tag(1220,640,'换成能算的两段',mint,600,ok,50)
 
 
 def s13():
@@ -217,26 +250,43 @@ def s13():
 
 
 def s14():
-    tag(455,185,'A → B　·　取近似数据',g.ink,637,z=36)
-    tag(452,307,'1 mol 固体葡萄糖',gold,621,cue(2),43)
-    flow(451,350,451,427,ice,cue(3,.27,.32))
-    tag(452,501,'2 mol 液态乙醇',mint,640,cue(3,.3,.37),43)
-    tag(452,589,'+ 2 mol 二氧化碳',mint,641,cue(4,.3,.37),42)
-    tag(1211,248,'6 mol 氧气原样带到 B',ice,637,z=35)
-    tag(1211,368,'第一段焓变 ΔH₁',mint,637,cue(4),45)
-    number(1211,522,'−69.1','kJ',blue,78,619,cue(5))
+    b,c,r,p=colors()
+    sugar(190,420,.62)
+    tag(190,500,'1 mol 葡萄糖',gold,340,1,40)
+    u=cue(3,.8);v=cue(4,.8)
+    flow(300,360,430,360,ice,u,7)
+    for j in range(2):
+        droplet(540+j*96,320-20*(1-u),38*max(.02,u))
+        if v>.02:dot(540+j*96,530,34*v,p,5,v)
+    tag(588,412,'2 mol 液态乙醇',mint,400,u,40)
+    tag(588,612,'2 mol 二氧化碳',p,400,v,40)
+    w=cue(6,.9)
+    line(920,300,1040,300,ice,5)
+    if w>.02:stairs(1,300,400,w)
+    tag(1290,250,'整盘的焓',g.ink,300,z=38)
+    dash(900,700,1500,700,g.sub,3)
+    tag(1310,660,'烧到底在这里',g.sub,340,z=36)
+    tag(1310,370,'−69.1 kJ',b,400,w,62)
+    tag(1310,460,'只降了一小格',ice,400,w,42)
 
 
 def s15():
     b,c,r,p=colors()
-    ans=g.T>=g.playing[5][0]
-    for j in range(1+int(ans)):
-        passport(264+j*389,423,'液态乙醇 1 mol','−1366.8 kJ',r,'完全氧化　·　ΔH',333,1)
-    tag(459,200,'水按液态计',g.sub)
-    tag(1214,230,'盘里有几份？' if not ans else '两份液态乙醇',mint,639,z=40)
-    tag(1214,358,'每摩尔的焓变',ice,620,cue(2),40)
-    tag(1214,459,'−1366.8 kJ/mol',gold,669,cue(3),48)
-    if ans:tag(1214,617,'ΔH₂ = −2733.6 kJ',mint,655,z=48)
+    two=cue(6,.8)
+    for j in range(2):
+        a=1 if j==0 else two
+        y=300+190*j
+        if a>.02:
+            droplet(190,y,44*a)
+            flow(270,y,390,y,ice,a,7)
+            tag(590,y-26,'−1366.8 kJ',(r,p)[j],360,cue(4) if j==0 else two,50)
+            tag(590,y+38,'完全氧化成液态水',g.ink,380,cue(3) if j==0 else two,36)
+    tag(400,640,'盘里有 2 mol 乙醇' if g.T>=g.playing[5][0] else '每 mol 液态乙醇',mint,600,cue(2),44)
+    first=cue(4,.9);second=cue(7,.9)
+    n=3 if second>.02 else 2 if first>.02 else 1
+    stairs(n,214,400,second if n==3 else first if n==2 else 1)
+    tag(1000,266,'第一段',b,180,z=38)
+    tag(1130,690,'两次共 −2733.6 kJ',gold,640,second,52)
 
 
 def strips(x,y,w,s=1):
@@ -256,8 +306,28 @@ def s16():
 
 def s17():
     b,c,r,p=colors()
-    entries([('直达参考','约 −2803 kJ',b,0),('分两步算','−2802.7 kJ',p,1),('取到整数','−2803 kJ',c,4)])
-    side('取近似值',2,4)
+    w=680;x=110
+    k=w/2803
+    tag(x+w/2,210,'直接烧　约 −2803 kJ',mint,700,cue(1),44)
+    box(x,246,w,64,mint,4)
+    v=cue(2)
+    tag(x+w/2,386,'分两段　−2802.7 kJ',gold,700,v,44)
+    X=x
+    for d,q in ((69.1,b),(1366.8,r),(1366.8,p)):
+        box(X,422,d*k-1,64,q,4,a=max(.15,v));X+=d*k
+    z=cue(3,.8)
+    dash(x+w,236,x+w,540,ice,3)
+    tag(x+w/2,566,'两条路放热一样多',ice,680,cue(4),46)
+    tag(1230,210,'把末端放大',g.ink,500,cue(2),40)
+    for y,val,q in ((300,2803.0,mint),(420,2802.7,gold)):
+        t=mix(val,2803,z)
+        box(940,y-32,(t-2802)*420,64,q,4)
+    for j in range(3):
+        X=940+210*j
+        line(X,486,X,506,g.sub,3)
+        tag(X,536,('2802','2802.5','2803')[j],g.sub,180,1,36)
+    tag(1160,620,'取到整数，对上了',gold,620,z,50)
+    tag(1160,700,'末位的差来自取近似',g.ink,620,cue(5),40)
 
 
 def s18():

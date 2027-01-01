@@ -290,24 +290,53 @@ def s15():
 
 
 def s16():
-    top84('换成许多粒子　·　理想系统　·　热平衡')
-    tag(800,267,'一个完整态　·　平均占据数',mint,1393,z=57)
-    give84(801,400,'z ＝ exp[(ε − μ) / (kT)]',gold,3,1390,67)
-    give84(800,527,'ε　单粒子能量　　　μ　每粒子化学势',ice,-2,1408,46)
-    give84(800,631,'k　玻尔兹曼常数　　　T　绝对温度',ice,-1,1423,46)
-    tag(800,732,'比较区间　T ＞ 0　·　ε ＞ μ',ice,1328,z=41)
+    pick=cue(3,.8);e=cue(5,.8);t=cue(6,.8)
+    n=int(g.T*1.6)
+    for k in range(5):
+        y=620-98*k
+        for j in range(7):
+            x=150+j*92
+            box(x-36,y-38,72,70,BED84,8)
+            line(x-28,y+34,x+28,y+34,LIGHT84,3)
+            p=(.93,.74,.42,.18,.06)[k]
+            s=(sin(12.9898*(j+7*k+1)+78.233*n)*43758.5453)%1
+            if s<p:token84(x,y,22,gold)
+    if pick>.02:
+        x=150+92*3;y=620-98*2
+        dot(x,y,54,mint,5,pick)
+        tag(1060,250,'盯住这一格',mint,420,pick,48)
+    tag(450,160,'热平衡，粒子一直在换座',ice,760,cue(2),44)
+    tag(1240,350,'平均坐着几颗？',gold,620,cue(4),60)
+    dash(110,620-98*2.35,800,620-98*2.35,HOT,4,e)
+    tag(1240,476,'这一格的能量',ice,620,e,46)
+    tag(1240,546,'离化学势有多远',HOT,620,e,46)
+    tag(1240,650,'再看温度有多高',gold,620,t,50)
+    tag(450,706,'红虚线是化学势，画面只作示意',gray,760,z=36)
 
 
 def s17():
-    top84('热平衡　·　同一个参数 z　·　比较单态平均数')
-    tag(799,265,'z ＝ exp[(ε − μ) / (kT)]',ice,1241,z=52)
-    give84(799,361,'z ＝ 2',gold,4,786,60)
-    for j in range(2):
-        x=425+747*j
-        q=mint if j else gold
-        give84(x,486,['玻色','费米'][j],q,5 if not j else -3,618,50)
-        give84(x,599,['1 / (2 − 1) ＝ 1','1 / (2 ＋ 1) ＝ 1/3'][j],q,6 if not j else -2,698,57)
-    give84(794,733,'分别取相同 z　·　两个不同系统',ice,-1,1401,42)
+    a=cue(4);b=cue(6,.8);c=cue(7);d=cue(9,.8);h=cue(10)
+    tag(800,160,'能量差 ÷ 热能，再取指数，假定得 2',ice,1400,cue(3),46)
+    for y,q,lab,u in ((330,gold,'玻色',b),(560,mint,'费米',d)):
+        bose=y<400
+        tag(150,y,lab,q,220,cue(5) if bose else cue(8),54)
+        for j in range(3):
+            x=300+j*120
+            if j<2:
+                k=1-u if bose and j==1 else 1
+                if a*k>.01:box(x,y-46,104,92,q,6,a=.9*a*k)
+                if bose and j==1 and u>.02:box(x,y-46,104,92,q,6,l=3,a=.6*u)
+            elif not bose and u>.01:box(x,y-46,104,92,q,6,a=.9*u)
+        tag(772,y,'2 − 1' if bose else '2 ＋ 1',q,220,u,54)
+        if u>.3:arr(866,y,928,y,ice,7)
+    for j in range(1):chairs84(1060,330,150,1)
+    token84(1060,336,46,gold) if c>.3 else None
+    for j in range(3):chairs84(1000+j*130,560,124,1)
+    if h>.3:token84(1000+130*(int(g.T*1.2)%3),566,38,mint)
+    tag(1400,330,'平均 1 颗',gold,320,c,54)
+    tag(1460,560,'1/3 颗',mint,220,h,54)
+    tag(1130,672,'看三次，平均坐着一次',mint,700,h,42)
+    tag(400,690,'方块数就是分母',ice,600,b,42)
 
 
 def s18():

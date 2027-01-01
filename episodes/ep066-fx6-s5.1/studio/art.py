@@ -55,6 +55,29 @@ def front66(answer=False):
     tag(801,484,'35 mmol',mint,211,z=40)
 
 
+def tiles66(n,cols,w,h,x,y,q,u):
+    """Every tile has the area of the denominator."""
+    for j in range(n):
+        a=clamp(n*u-j)
+        if a>.01:box(x+(j%cols)*(w+5),y+(j//cols)*(h+5),w,h,q,4,a=.9*a)
+
+
+def axis66(y=470):
+    """Slope against ln Q; the line crosses zero at Q = 10."""
+    X=lambda q:190+560*(log10(q)+.0)/2
+    Y=lambda q:y-95*(log10(q)-1)
+    line(150,y,810,y,gray,4)
+    line(X(1),Y(1),X(100),Y(100),ice,7)
+    for q in (1,10,100):
+        line(X(q),y-10,X(q),y+10,gray,4)
+    return X,Y
+
+
+def log10(v):
+    from math import log10 as f
+    return f(v)
+
+
 def s01():
     front66()
 
@@ -261,34 +284,75 @@ def s13():
 
 
 def s14():
-    tag(798,145,'回到单一液相　·　等温等压　·　只做体积功',ice,1460,z=47)
-    for i,t in enumerate(['乙酸','乙醇','酯','水']):
-        x=275+346*i
-        q=blue if i<2 else mint
-        tag(x,268,t,q,302,z=47)
-        tag(x,389,['− μ酸','− μ醇','＋ μ酯','＋ μ水'][i],q,328,cue(-3 if i>=2 else -2,.49,.64),56)
-    tag(799,565,'ΔᵣGₘ ＝ Σ νᵢ μᵢ',gold,1450,cue(-1,.46,.61),60)
-    tag(799,706,'切线斜率　·　单位 kJ/mol　·　计量数带正负号',ice,1447,z=44)
+    u=cue(4,.9);v=cue(5,.9);w=cue(6,.9)
+    names=(('乙酸',blue),('乙醇',gold),('酯',mint),('水',ice))
+    tag(800,170,'乙酸 ＋ 乙醇  ⇌  酯 ＋ 水',ice,1200,cue(2),50)
+    for x,pair,f,lab,hs in ((300,names[:2],v,'反应物',(150,170)),(640,names[2:],u,'生成物',(140,136))):
+        y=Y=620
+        for (t,q),h in zip(pair,hs):
+            if f<.98:
+                box(x-100,Y-h,200,h-4,q,5,l=3,a=.45);tag(x,Y-h/2,t,q,190,clamp(1-3*f),42)
+            Y-=h
+            h*=f
+            if h>4:
+                box(x-100,y-h,200,h-4,q,5,a=.85)
+                tag(x,y-h/2,f'μ {t}',navy,190,f,42)
+            y-=h
+        tag(x,664,lab,ice,300,f,44)
+    line(160,620,780,620,gray,4)
+    if w>.02:
+        dash(400,300,900,300,ice,3,w);dash(740,344,900,344,ice,3,w)
+        arr(850,300,850,344,HOT,7)
+    tag(450,714,'柱子高低只作示意',gray,600,z=36)
+    tag(1210,290,'生成物相加',mint,660,u,48)
+    tag(1210,376,'− 反应物相加',blue,660,v,48)
+    tag(1210,490,'＝ 切线斜率 ΔᵣGₘ',gold,680,w,56)
+    line(1060,580,1360,580+70*w,gold,8,w)
+    dot(1210,580+35*w,14,ice,a=w)
+    tag(1210,706,'差是负的，曲线往下走',ice,680,w,42)
 
 
 def s15():
-    tag(801,143,'各成分　μᵢ ＝ μᵢ° ＋ RT ln aᵢ',ice,1482,z=54)
-    tag(800,294,'ln Q ＝ ln a酯 ＋ ln a水 − ln a酸 − ln a醇',mint,1482,cue(2,.47,.67),50)
-    tag(469,495,'Q ＝',gold,287,cue(-2,.45,.62),62)
-    line(604,499,1084,499,ice,5)
-    tag(841,427,'a酯 × a水',mint,497,z=58)
-    tag(841,567,'a酸 × a醇',blue,497,z=58)
-    tag(800,702,'反应商　·　无量纲',gold,1434,cue(-1,.45,.62),52)
+    a=cue(1,.8);b=cue(2,.9);c=cue(3,.9)
+    tag(800,166,'每种成分：μ ＝ 标准值 ＋ RT ln 活度',ice,1300,a,48)
+    for j,(t,q,hx,hy) in enumerate((('酯',mint,760,330),('水',ice,1010,330),('酸',blue,760,540),('醇',gold,1010,540))):
+        up=j<2
+        u=b if up else max(.0,c)
+        x0=230+j*380;y0=330
+        x=mix(x0,hx,b);y=mix(y0,hy,b)
+        box(x-95,y-50,190,100,q,14,a=.9*a)
+        tag(x,y,f'a {t}',navy,180,a,50)
+        if b<.5:tag(x0,y0+92,'＋ ln' if up else '− ln',q,200,a*(1-2*b),44)
+    if b>.5:
+        k=2*b-1
+        tag(885,330,'×',ice,60,k,54);tag(885,540,'×',ice,60,k,54)
+        line(630,435,1140,435,ice,6,k)
+        tag(500,435,'Q ＝',gold,220,cue(4),72)
+    tag(330,330,'相加变相乘',mint,360,b,44)
+    tag(330,540,'相减变相除',blue,360,c,44)
+    tag(1340,435,'反应商',gold,320,cue(5),62)
+    tag(800,690,'生成物在上，反应物在下',ice,1000,cue(4),44)
 
 
 def s16():
-    tag(797,147,'等温式　·　固定反应写法与标准态',ice,1475,z=47)
-    tag(800,287,'ΔᵣGₘ ＝ ΔᵣG°ₘ ＋ RT ln Q',mint,1453,z=62)
-    tag(800,441,'亲和势　A ＝ − ΔᵣGₘ',gold,1447,cue(-4,.46,.62),56)
-    for i,(t,q) in enumerate([('A ＞ 0',blue),('A ＝ 0',ice),('A ＜ 0',mint)]):
-        x=364+i*438
-        tag(x,589,t,q,380,cue(-2,.44,.66),49)
-        tag(x,695,['正向','平衡','逆向'][i],q,380,cue(-1,.44,.67),46)
+    a=cue(2);b=cue(4);c=cue(5,1.1)
+    f=lambda X:600-330*((X-450)/320)**2
+    path([(X,f(X)) for X in range(130,771,8)],ice,7)
+    X=mix(190,330,c)
+    k=-2*330*(X-450)/320**2*-1
+    sl=-2*330*(X-450)/320**2
+    line(X-70,f(X)-70*sl,X+90,f(X)+90*sl,gold,7)
+    dot(X,f(X),22,blue)
+    dot(450,f(450),12,mint)
+    tag(450,656,'谷底：A ＝ 0',mint,360,cue(5),42)
+    tag(330,250,'A ＞ 0',blue,260,c,54)
+    if c>.05:arr(300,316,300+130*c,316,blue,9)
+    tag(660,714,'反应进度',gray,260,z=38)
+    tag(1190,236,'ΔᵣGₘ ＝ ΔᵣG°ₘ ＋ RT ln Q',mint,720,a,54)
+    tag(1190,330,'化学反应等温式',ice,700,a,42)
+    tag(1190,466,'亲和势 A ＝ −ΔᵣGₘ',gold,700,b,58)
+    tag(1190,600,'斜率往下，A 就是正的',ice,700,c,46)
+    tag(1190,690,'正着走有利',blue,700,cue(6),54)
 
 
 def ratio66(b):
@@ -315,31 +379,74 @@ def ratio66(b):
 
 
 def s17():
-    ratio66(60)
+    a=cue(5,.9);b=cue(6,.9);c=cue(7)
+    tag(800,166,'活度取摩尔分数，总量上下约掉',ice,1200,cue(2),46)
+    tag(190,310,'酯 × 水',mint,300,a,48);tag(190,374,'35 × 525',mint,300,a,42)
+    tag(190,540,'酸 × 醇',blue,300,b,48);tag(190,604,'75 × 35',blue,300,b,42)
+    box(360,280,7*125-5,130,mint,5,a=.35*a)
+    if b>.02:box(360,500,120,130,blue,5,a=.9*b)
+    tiles66(7,7,120,130,360,280,mint,c)
+    for j in range(7):tag(420+125*j,345,str(j+1),navy,100,clamp(7*c-j),48)
+    tag(900,560,'上面能放下 7 块',ice,700,c,50)
+    tag(1410,345,'Q ＝ 7',gold,300,c,66)
+    tag(800,696,'左瓶　·　面积按物质的量乘积画',gray,1000,z=38)
 
 
 def s18():
-    ratio66(30)
+    a=cue(2,.9);b=cue(3,.9);c=cue(4,1.2)
+    tag(190,310,'酯 × 水',mint,300,z=48);tag(190,374,'35 × 525',mint,300,z=42)
+    tag(190,540,'酸 × 醇',blue,300,z=48);tag(190,604,'75 × 5' if b>.5 else '75 × 35',gold if b>.5 else blue,300,z=42)
+    tag(800,166,'右瓶只有乙醇少了：35 变成 5 mmol',ice,1200,a,46)
+    box(360,280,870,130,mint,4,a=.35)
+    box(360,500,120,130,blue,5,l=3,a=.6)
+    w=mix(120,120/7,b)
+    box(360,500,w,130,gold,3)
+    for j in range(49):
+        v=clamp(49*c-j)
+        if v>.01:box(360+j*870/49,280,870/49-4,130,mint,2,a=.9*v)
+    tag(760,560,'只剩七分之一宽',gold,500,b,46)
+    tag(1410,310,'Q ＝ 7',gray,300,1-.5*c,46)
+    tag(1410,384,'Q ＝ 49',gold,300,c,62)
+    tag(1240,560,'上面能放 49 条',ice,460,c,46)
+    tag(800,696,'49 算高还是算低？得有一把尺',ice,1100,cue(5),48)
 
 
 def s19():
-    tag(799,146,'液相教学模型　·　298.15 K　·　常数为教学设定',ice,1470,z=46)
-    tag(799,294,'ΔᵣG°ₘ ＝ − RT ln 10',blue,1452,z=59)
-    tag(799,437,'ΔᵣGₘ ＝ RT ln (Q / 10)',ice,1457,cue(2,.49,.68),57)
-    tag(799,582,'Q ＝ 10　时　ΔᵣGₘ ＝ 0',gold,1456,cue(3,.48,.72),55)
-    tag(800,709,'标准平衡常数　K° ＝ 10',mint,1479,cue(-1,.48,.68),50)
+    X,Y=axis66()
+    a=cue(3,.9);b=cue(5)
+    q=10**(2*during(1,2)) if a<.02 else mix(100,10,a)
+    dot(X(q),Y(q),20,gold)
+    tag(210,250,'斜率',gray,200,z=40);tag(716,620,'反应商 Q',gray,300,z=40)
+    for v in (1,100):tag(X(v),520,str(v),gray,140,z=42)
+    tag(X(10),524,'10',gold,140,a,60)
+    tag(640,310,'正：往回走',mint,300,1,40);tag(270,640,'负：往前走',blue,300,1,40)
+    dash(X(10),270,X(10),470,gold,3,a)
+    tag(1190,236,'给模型设一个条件',ice,680,cue(1),46)
+    tag(1190,350,'Q ＝ 10 时，斜率是零',gold,700,cue(4),54)
+    tag(1190,490,'K° ＝ 10',mint,680,b,84)
+    tag(1190,610,'ΔᵣGₘ ＝ RT ln (Q / K°)',ice,700,cue(6),50)
+    tag(1190,700,'298.15 K，数值只用于教学',gray,680,z=36)
 
 
 def s20():
-    tag(803,146,'理想液相模型　·　298.15 K　·　K° 设为 10',ice,1478,z=46)
-    for i,(x,b) in enumerate([(427,60),(1172,30)]):
-        q=blue if i==0 else mint
-        v=mix(25,m.eq(b),cue(-1,2.51,1.07))
-        tag(x,257,'左瓶起点　7 ＜ 10' if not i else '右瓶起点　49 ＞ 10',q,661,z=49)
-        tag(x,373,f'出发时斜率　{m.slope(25,b):+.3f}'.replace('-','−'),ice,713,z=44)
-        tag(x,492,f'Q　{m.ratio(v,b):.2f}',gold,673,z=57)
-        tag(x,599,'→　酯增加' if i==0 else '←　酯减少',q,686,z=51)
-    tag(797,716,'斜率单位　kJ/mol　·　进度从 25 mmol 出发',ice,1447,z=43)
+    X,Y=axis66()
+    u=cue(6,2.)
+    for i,(b,q,k) in enumerate(((60,blue,1),(30,mint,3))):
+        v=mix(25,m.eq(b),u);r=m.ratio(v,b)
+        a=cue(k)
+        dot(X(r),Y(r),22,q)
+        tag(X(r)+(-10 if not i else 12),Y(r)+(84 if not i else -60),f'{r:.0f}' if u<.02 else f'{r:.1f}',q,160,clamp(3-3.3*u),54)
+        if u<.5:
+            x=X([7,49][i]);d=1 if not i else -1
+            if a>.1:arr(x+d*34,Y([7,49][i])+d*-4+(36 if not i else 44),x+d*(34+62*a),Y([7,49][i])+(32 if not i else 48),q,8) if i else None
+    dash(X(10),260,X(10),560,gold,3)
+    tag(X(10)+20,652,'K° ＝ 10',gold,260,z=46)
+    tag(210,240,'斜率',gray,200,z=40);tag(716,606,'反应商 Q',gray,300,z=40)
+    tag(1190,240,'左瓶　7 ＜ 10',blue,680,cue(1),54)
+    tag(1190,330,'继续生成酯',blue,680,cue(2),46)
+    tag(1190,466,'右瓶　49 ＞ 10',mint,680,cue(3),54)
+    tag(1190,556,'消耗酯',mint,680,cue(4),46)
+    tag(1190,690,'两瓶都在靠近 10',gold,680,cue(6),54)
 
 
 def s21():

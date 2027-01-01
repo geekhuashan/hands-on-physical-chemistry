@@ -60,6 +60,38 @@ def twin65(k):
         tag(801,711,'饱和水汽分压　3.17 kPa　·　初始相对湿度约 0% 与 50%',ice,1459,z=44)
 
 
+def box65(x=300,w=420,eq=1,top=236):
+    """The right-hand box stays on screen while the formula changes."""
+    humid65(x,top,w,300,.5,eq)
+    tag(x,top+356,'右盒　·　还剩纯水',ice,520,z=40)
+
+
+def rule65(x,marks,top=245,bot=610,lo=-4.4,hi=1.2,name=''):
+    """A vertical ruler; each mark is (value, text, colour, side, show)."""
+    Y=lambda v:bot-(v-lo)*(bot-top)/(hi-lo)
+    line(x,top-12,x,bot,g.sub,6)
+    for k in range(8):
+        v=lo+(hi-lo)*k/7
+        line(x-13,Y(v),x+13,Y(v),g.sub,3)
+    for v,t,q,s,a in marks:
+        if a>.02:
+            line(x-46,Y(v),x+46,Y(v),q,9,a)
+            txt(x+62*s,Y(v),t,44,q,-s,b=1,a=a,maxw=300)
+    tag(x,bot+48,name,ice,420,z=42)
+    return Y
+
+
+def jar65(x,n,q,name,a=1):
+    """A closed jar with n moving dots: the crowding shows the pressure."""
+    with layer(opacity=a):
+        box(x-165,232,330,250,GLASS,18,5)
+        box(x-172,226,344,22,sheen(x-172,344),7)
+        for k in range(n):
+            j=k*(40//n)+(k%5 if n<40 else 0)
+            dot(x+(j%8-3.5)*37+6*cos(1.3*g.T+j),280+36*(j//8)+6*sin(g.T+j*.8),8,q)
+        tag(x,528,name,q,360,z=46)
+
+
 def s01():
     twin65(0)
 
@@ -151,19 +183,56 @@ def s07():
 
 
 def s08():
-    tag(799,149,'同一种水　·　绝对温度　·　先把单位消掉',ice,1465,z=47)
-    tag(798,289,'μ / RT',gold,1131,z=69)
-    tag(801,418,'(J/mol) ÷ [J/(mol·K) × K]',ice,1422,cue(2),52)
-    tag(802,555,'无量纲',mint,1151,cue(-2,.48,.63),49)
-    tag(801,693,'exp(μ / RT)',gold,1354,cue(-1,.48,.63),60)
+    tag(800,147,'先把单位消掉，再放进指数',ice,1400,z=48)
+    a,b=cue(3),cue(-1,.7)
+    box65(262,350)
+    v=-.35+.1*sin(1.1*g.T)
+    Y=rule65(600,[(-1.6,'',gold,1,1)],name='化学势 μ')
+    tag(600,216,'J/mol',g.sub,260,z=38)
+    Z=rule65(890,[(-1.6,'',mint,1,a)],name='μ / RT')
+    tag(890,216,'没有单位',mint,300,cue(5),40)
+    if a>.05:
+        arr(662,Y(-1.6),662+162*a,Y(-1.6),gold,7)
+        tag(744,Y(-1.6)-54,'÷ RT',gold,220,a,48)
+    if b>.05:
+        xy=graph(1110,604,390,345,[(0,'0'),(1,'1')],[(1,'1')],xi=-1.7,xf=1.25,yf=3.3,fs=34)
+        curve(xy,exp,-1.6,-1.6+2.72*b,mint,7)
+        X=-1.25+1.9*(.5-.5*cos(.9*g.T))
+        if b>.95:
+            dash(*xy(X,0),*xy(X,exp(X)),gold,4)
+            point(*xy(X,exp(X)),gold,13)
+        tag(1310,212,'exp(μ / RT)',gold,430,b,50)
+        tag(1310,690,'μ / RT',ice,300,b,42)
 
 
 def s09():
-    tag(798,149,'式（4.129）和（4.130）　·　绝对活度',ice,1474,z=48)
-    tag(801,305,'λ ＝ exp(μ / RT)',gold,1337,z=64)
-    tag(802,421,'λ ＞ 0',mint,1234,cue(2,.49,.59),57)
-    tag(802,571,'μ ＝ RT ln λ',ice,1193,cue(-2,.47,.61),61)
-    tag(799,709,'取指数　与　取自然对数',ice,1478,z=43)
+    back=cue(4)
+    tag(800,147,'同一条曲线，来回都能读',ice,1400,z=48)
+    xy=graph(230,604,760,370,[(-1,'−1'),(0,'0'),(1,'1')],[(1,'1'),(2,'2'),(3,'3')],xi=-1.5,xf=1.35,yf=3.75,fs=38)
+    f=cue(3)
+    X0,Y0=xy(-1.5,3.75)
+    box(X0,Y0,760,370,mint,0,a=.13*f*(1-back))
+    curve(xy,exp,-1.5,1.31,mint,7)
+    x=.72
+    p=during(1,2) if back<.01 else 1
+    q=during(5,7)*(back>.01)
+    A,B,C=xy(x,0),xy(x,exp(x)),xy(-1.5,exp(x))
+    def leg(P,Q,u,c):
+        if u>.02:
+            arr(*P,mix(P[0],Q[0],u),mix(P[1],Q[1],u),c,7)
+    if back<.5:
+        leg(A,B,clamp(2*p),gold)
+        leg(B,C,clamp(2*p-1),gold)
+    else:
+        leg(C,B,clamp(2*q),blue)
+        leg(B,A,clamp(2*q-1),blue)
+    point(*B,gold if back<.5 else blue,14)
+    tag(150,216,'λ',mint,140,z=58)
+    tag(610,700,'μ / RT',ice,400,z=46)
+    tag(1290,292,'λ ＝ exp(μ / RT)',gold,540,1-back,54)
+    tag(1290,292,'μ ＝ RT ln λ',blue,540,cue(5),60)
+    tag(1290,430,'λ ＞ 0',mint,420,f,58)
+    tag(1290,556,'式 4.129' if back<.5 else '式 4.130',ice,420,z=42)
 
 
 def s10():
@@ -191,44 +260,82 @@ def s11():
 
 
 def s12():
-    tag(805,146,'同一相　·　选定标准态　·　标准态因子记为 λ°',ice,1467,z=47)
-    tag(799,276,'标准态　λ° ＝ exp(μ° / RT)',mint,1409,cue(2,.5,.62),52)
-    tag(822,423,'λ',gold,306,z=68)
-    tag(822,566,'λ°',mint,306,z=63)
-    line(667,502,977,502,ice,5)
-    tag(516,501,'a ＝',ice,249,z=66)
-    tag(1212,498,'相对活度',ice,462,z=48)
-    tag(801,714,'式（4.134）　·　等价于 λ ＝ λ° × a',gold,1469,cue(-1),48)
+    tag(800,147,'同一种水，跟标准态比一比',ice,1400,z=48)
+    a,b,d=cue(5),cue(3),cue(-1,.7)
+    jar65(300,8,gold,'现在的 λ',max(.3,a))
+    jar65(790,40,mint,'标准态的 λ°',max(.3,b))
+    line(120,672,990,672,g.sub,4,.7)
+    for x,h,q,z in((300,26,gold,a),(790,92,mint,b)):
+        box(x-70,672-h*z,140,h*z+.1,q,5)
+    tag(1290,276,'相对活度 a',ice,460,cue(4),50)
+    if d>.03:
+        tag(1290,396,'λ',gold,260,d,70)
+        line(1190,452,1390,452,ice,6,d)
+        tag(1290,512,'λ°',mint,260,d,66)
+    tag(1290,642,'λ ＝ λ° × a',gold,460,d,50)
 
 
 def s13():
-    tag(802,145,'25 ℃　·　气相标准态　·　理想气体',ice,1459,z=46)
-    tag(799,287,'标准压力　100 kPa',blue,1454,z=55)
-    tag(802,424,'指定　μ°气 ＝ 0',ice,1433,cue(-2,.47,.68),59)
-    tag(798,570,'λ°气 ＝ exp(0) ＝ 1',mint,1424,cue(-1,.49,.65),58)
-    tag(795,707,'同一种水在两相共用这个零点',ice,1452,z=43)
+    tag(800,147,'零点由我们来定',ice,1400,z=48)
+    jar65(290,40,blue,'100 kPa 的水蒸气')
+    z=cue(3,.8)
+    Y=rule65(690,[(0,'μ°气',blue,-1,1),(0,'选作 0',gold,1,z)],name='化学势')
+    glow(690,Y(0),90,gold,.4*z)
+    e=cue(4,.7)
+    if e>.03:
+        box(1030,604-250*e,110,250*e,mint,8)
+        line(980,604,1190,604,g.sub,4)
+        tag(1085,310,'1',mint,160,e,62)
+        tag(1085,652,'λ°气',mint,260,e,46)
+    tag(1372,420,'exp(0) ＝ 1',mint,330,e,50)
 
 
 def s14():
-    tag(801,147,'25 ℃　·　理想水汽　·　忽略液态水的压力修正',ice,1468,z=45)
-    tag(797,276,'纯水饱和蒸气压　约 3.17 kPa',blue,1457,z=54)
-    tag(805,419,'气相相对活度　＝　水汽分压 / 标准压力',ice,1471,z=48)
-    tag(807,565,'3.17 kPa / 100 kPa ＝ 0.0317',gold,1468,cue(-2,.43,.61),56)
-    tag(805,712,'水的饱和性质　·　IAPWS 公式取近似值',ice,1454,z=37)
+    tag(800,147,'现在的水汽，跟标准压力比',ice,1400,z=48)
+    a,b,d=cue(2),cue(3),cue(4,.8)
+    L=860
+    b=max(.3,b)
+    box(120,262,L*b+.1,92,GLASS,8,5)
+    box(120,262,L*b+.1,92,mint,8,a=.38)
+    tag(550,309,'标准压力　100 kPa',ice,700,b,48)
+    box(120,452,max(1,L*.0317*a),92,gold,4)
+    txt(180,500,'饱和水汽　3.17 kPa',48,gold,-1,b=1,a=a,maxw=620)
+    if d>.03:
+        dash(120+L*.0317,262,120+L*.0317,544,gold,4,d)
+    for j in range(32):
+        on=j<1
+        X=150+(j%16)*53
+        dot(X+4*cos(g.T+j),624+54*(j//16)+4*sin(1.3*g.T+j),11,gold if on else mint,a=(1 if on else .4*b))
+    tag(1290,300,'相对活度',ice,420,d,50)
+    tag(1290,412,'3.17 ÷ 100',gold,420,d,54)
+    tag(1290,524,'0.0317',gold,420,d,72)
+    tag(1290,650,'大约三十二分之一',ice,440,d,42)
 
 
 def s15():
-    tag(799,143,'25 ℃　·　气液平衡　·　理想水汽的标准化学势取零',ice,1470,z=46)
-    for i,(a,b,c) in enumerate([('标准态因子 λ°','相对活度 a','绝对活度 λ'),('1','0.0317','0.0317'),('0.0317','1','0.0317')]):
-        y=282+142*i
-        q=[ice,blue,mint][i]
-        for j,t in enumerate([a,b,c]):
-            tag([444,902,1334][j],y,t,q,386,cue(-1,.42,.62) if i and j==2 else 1,44 if not i else 52)
-        if i:
-            tag(157,y,['','气相','液相'][i],q,206,z=44)
-            tag(679,y,'×',ice,105,z=50)
-            tag(1126,y,'＝',ice,113,z=49)
-    tag(802,704,'纯液参照　·　气相按分压比',ice,1471,z=44)
+    tag(800,147,'两块面积一样大',ice,1400,z=48)
+    S=300
+    w=S*.0317
+    gasx,liqx=170,650
+    b,d=cue(3),cue(-2,.9)
+    for x,q,name in((gasx,blue,'水汽'),(liqx,mint,'液态水')):
+        box(x,262,S,S,g.sub,0,3,a=.5)
+        tag(x+S/2,222,name,q,340,z=48)
+        tag(x+S/2,604,'标准态因子 λ°',ice,360,z=38)
+        g.c.save()
+        g.c.translate(x-36,262+S/2)
+        g.c.rotate(-pi/2)
+        tag(0,0,'相对活度 a',ice,300,z=38)
+        g.c.restore()
+    box(gasx,262+S-w,S,w,blue,0)
+    box(liqx,262+S-S*max(.03,b),w,S*max(.03,b),mint,0)
+    glow(gasx+S*.5,262+S-w/2,70,blue,.35*d)
+    glow(liqx+w/2,262+S/2,70,mint,.35*d)
+    tag(gasx+S/2,440,'1 × 0.0317',blue,290,1,46)
+    tag(liqx+S/2+20,440,'0.0317 × 1',mint,270,b,46)
+    tag(1290,330,'都是',ice,300,cue(5),50)
+    tag(1290,450,'0.0317',gold,420,cue(5),76)
+    tag(1290,580,'两相的 λ 相等',gold,440,cue(5),48)
 
 
 def s16():
@@ -247,11 +354,24 @@ def s16():
 
 
 def s17():
-    tag(801,146,'理想水汽　·　左盒初压取零　·　气相约 10.0 L　·　25 ℃',ice,1480,z=46)
-    tag(799,286,'Δn ＝ Δp V / RT',mint,1372,z=58)
-    tag(798,418,'3.17 kPa × 10.0 L ＝ 31.7 J',blue,1422,cue(2),53)
-    tag(799,538,'RT ≈ 8.314 × 298.15 J/mol',ice,1442,cue(3),50)
-    tag(802,690,'约 0.0128 mol',gold,1437,cue(-1,.48,.64),61)
+    tag(800,147,'左盒要补多少水汽',ice,1400,z=48)
+    u=during(1,4)
+    p,_=humid65(330,232,460,330,0,u)
+    tag(330,612,f'{p:.2f} kPa　×　10 L',blue,560,z=50)
+    tag(330,690,'蒸发中，气相体积近似不变',ice,600,z=38)
+    a,b,d=cue(2),cue(3),cue(4,.8)
+    box(700,262,640*a+.1,84,blue,8,a=.85)
+    tag(1020,305,'3.17 × 10 ＝ 31.7 J',navy,620,clamp(2*a-1),50)
+    if b>.03:
+        for k in range(13):
+            line(700+640*k/12.8,384,700+640*k/12.8,400 if k%5 else 412,gold,4,b)
+        line(700,384,1340,384,gold,4,b)
+        tag(1020,452,'每毫摩尔　RT 约 2.48 J',gold,700,b,46)
+    for k in range(13):
+        z=clamp(14*d-k)
+        if z>.02:
+            dot(725+50*k,540,19 if k<12 else 16,mint,a=z)
+    tag(1020,640,'约 12.8 毫摩尔，就是 0.0128 mol',mint,800,d,48)
 
 
 def s18():
@@ -259,11 +379,29 @@ def s18():
 
 
 def s19():
-    tag(801,147,'25 ℃　·　两相的 μ 和 μ° 同时平移',ice,1486,z=47)
-    tag(803,292,'给每个化学势加 RT ln 2',ice,1478,z=53)
-    tag(805,418,'μ / RT  增加 ln 2',mint,1407,cue(2),57)
-    tag(801,553,'λ 乘以 exp(ln 2) ＝ 2',gold,1439,cue(-2),56)
-    tag(797,698,'标准态因子 λ° 也翻倍　·　比值 a 不变',ice,1478,cue(-1,.45,.56),47)
+    tag(800,147,'四根横线，一起往上抬',ice,1400,z=48)
+    s=.6931*cue(2,1.6)
+    t=.6931*during(4,4)*(cue(4)>.01)
+    l=-3.45
+    Y=rule65(330,[(0+t,'标准 μ°',ice,-1,1),(l+s,'现在 μ',blue,-1,1)],name='水汽')
+    rule65(860,[(l+t,'标准 μ°',ice,1,1),(l+s,'现在 μ',mint,-1,1)],name='液态水')
+    for v in(l,0):
+        dash(390,Y(v),510,Y(v),gold,3)
+    if s>.05:
+        arr(450,Y(l),450,Y(l+s),gold,7)
+        tag(540,Y(l+s/2)-44,'＋ln 2',gold,190,cue(2),44)
+    if t>.05:
+        arr(450,Y(0),450,Y(t),gold,7)
+    f=exp(s)
+    box(1200,604-90*f,100,90*f,gold,8)
+    line(1120,604,1480,604,g.sub,4)
+    f2=exp(t)
+    box(1340,604-90*f2,100,90*f2,ice,8,a=.8)
+    tag(1250,652,'λ',gold,140,z=50)
+    tag(1390,652,'λ°',ice,140,z=50)
+    tag(1320,708,'跟原来比',ice,400,z=40)
+    tag(1320,346,f'× {f:.1f}',gold,320,cue(3),62)
+    tag(1320,246,'两个都翻倍',ice,420,cue(4),48)
 
 
 def s20():

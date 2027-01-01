@@ -7,9 +7,23 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
+import thermal
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def graph(*a,fs=30,**k):
+    """Shared axes, with tick labels large enough to read on a phone."""
+    return gasboard.graph(*a,fs=max(30,fs),**k)
+
+
+def therm(x,y,h,level,lo=0,hi=100,q=None,ticks=5,labels=True):
+    """Shared thermometer, with larger tick labels."""
+    thermal.therm(x,y,h,level,lo,hi,q,ticks,False)
+    for k in range(ticks+1) if labels else ():
+        txt(x+48,y-h*k/ticks,f'{mix(lo,hi,k/ticks):g}',30,g.sub,-1)
 
 
 def kettle(x,y,s=1,temp='',power=''):
@@ -226,7 +240,7 @@ def s19():
         box(x,y,140,612-y,c,2,a=.36*clamp(during(1,4)*4-j))
         line(x,y,x+141,y,b,5)
     tag(456,169,'分段功率示意　·　每段 1 s',g.ink)
-    tag(1215,665,'(1000 + 700 + 880 + 450) J = 3030 J',mint,710,cue(-2,.32,.41),37)
+    tag(1220,665,'(1000 + 700 + 880 + 450) J = 3030 J',mint,660,cue(-2,.32,.41),37)
     side('每段功率乘时长',3,5)
 
 

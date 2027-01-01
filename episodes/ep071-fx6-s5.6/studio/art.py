@@ -147,13 +147,29 @@ def s06():
 
 
 def s07():
-    tag(798,142,'当前值　·　μ 是化学势　·　两边的乙用同一个值',ice,1457,z=46)
-    for i,q in enumerate([blue,GRAPE]):
-        y=263+232*i
-        tag(494,y,['第一步　甲 → 乙','第二步　乙 ＋ 丙 → 丁'][i],q,812,z=49)
-        tag(1105,y,['μ乙 − μ甲','μ丁 − μ乙 − μ丙'][i],ice,685,z=53)
-        tag(803,y+107,['乙降 d　　第一步 ΔᵣGₘ 减少 d','乙降 d　　第二步 ΔᵣGₘ 增加 d'][i],q,1444,cue(2 if not i else 4,.48,.69),46)
-    tag(804,714,'统一用 kJ/mol　·　基准不换',ice,1463,z=42)
+    a=cue(2,1.1);b=cue(4,1.1)
+    d=6
+    for x,q,lab,l0,l1,y0,y1,u,k in ((400,blue,'第一步　甲 → 乙','甲','乙',500,425,a,1),(1180,GRAPE,'第二步　乙 ＋ 丙 → 丁','乙 ＋ 丙','丁',395,530,b,2)):
+        tag(x,160,lab,q,720,z=48)
+        Y=lambda v:v
+        s=15*d*u
+        left,right=(y0,y1+s) if k==1 else (y0+s,y1)
+        for X,y,t,m0 in ((x-170,left,l0,k==2),(x+170,right,l1,k==1)):
+            line(X-110,y,X+110,y,mint if m0 else ice,9)
+            tag(X,y+44,t,mint if m0 else ice,240,z=46)
+            if m0:dash(X-110,y-s,X+110,y-s,gray,3)
+        if u>.05:
+            X=x+170 if k==1 else x-170
+            y=right if k==1 else left
+            if s>24:arr(X+130,y-s,X+130,y-3,mint,7)
+        dash(x-60,left,x+60,left,gray,3)
+        if abs(right-left)>26:arr(x,left,x,right,q,9)
+        v=(5-d*u) if k==1 else (-9+d*u)
+        tag(x+(-46 if k==1 else 50),min(left,right)-46,f'{v:+.0f}'.replace('-','−').replace('+','＋'),q,160,z=60)
+    dash(800,210,800,640,gray,3)
+    tag(400,650,'乙降多少，读数就减多少',blue,720,cue(3),44)
+    tag(1180,650,'乙在减号后面，读数反而加',GRAPE,720,cue(5),44)
+    tag(800,722,'青线是同一份乙，例子里降 6 kJ/mol',mint,1300,a,40)
 
 
 def forces71(i):
@@ -234,17 +250,27 @@ def s14():
 
 
 def s15():
-    tag(803,144,'同一温度　·　两式各取一次　·　换看标准值',ice,1454,z=48)
-    tag(799,263,'ΔᵣG°ₘ ＝ −RT ln K°',ice,1236,z=57)
-    for i,(x,q) in enumerate(zip((368,803,1238),(blue,GRAPE,mint))):
-        v=cue(2,1.16,.38) if i==2 else 1
-        tag(x,379,['第一步','第二步','总反应'][i],q,377,v,44)
-        tag(x,486,['ΔᵣG°ₘ,₁','ΔᵣG°ₘ,₂','ΔᵣG°ₘ,总'][i],q,385,v,53)
-        tag(x,589,['K°₁','K°₂','K°总'][i],q,394,cue(-2,.62,.5),52)
-    for x,e,f in [(586,'＋','×'),(1020,'＝','＝')]:
-        tag(x,486,e,ice,94,cue(2,.49,.33),54)
-        tag(x,589,f,ice,92,cue(-1,.54,.72),55)
-    tag(803,718,'当下的反应方向还要看组成',gold,1470,cue(-1,.45,.4),46)
+    a=cue(2,.8);b=cue(3,.9);c=cue(4);z=cue(5,1.)
+    X=lambda v:450+46*v
+    tag(450,190,'标准反应值，相加',ice,760,cue(2),46)
+    line(70,420,830,420,gray,4)
+    for v in (-5,0,5):line(X(v),408,X(v),432,gray,4);tag(X(v),462,str(v).replace('-','−'),gray,100,z=40)
+    if a>.03:arr(X(0),330,X(5.7*a),330,blue,11)
+    tag(X(2.9),284,'＋5.7',blue,200,a,50)
+    if b>.03:arr(X(5.7),384,X(5.7-11.4*b),384,GRAPE,11)
+    tag(X(-4.4),340,'−11.4',GRAPE,220,b,50)
+    dot(X(-5.7),420,17,mint,a=b)
+    tag(450,560,'＋5.7 − 11.4 ＝ −5.7 kJ',mint,760,b,50)
+    dash(868,180,868,650,gray,3)
+    tag(1220,190,'平衡常数，相乘',ice,620,c,46)
+    for j in range(100):
+        v=clamp(100*z-j)
+        on=j<10
+        box(970+(j%20)*26,262+(j//20)*38,22,32,GRAPE,3,l=2,a=.5*c)
+        if on and v>.01:box(970+(j%20)*26,262+(j//20)*38,22,32,mint,3,a=v)
+    tag(1220,500,'100 格里取十分之一',gray,620,z,38)
+    tag(1220,576,'0.1 × 100 ＝ 10',mint,620,z,58)
+    tag(800,706,'298 K 的举例数字；往哪边走，还要看当时的组成',gold,1400,cue(1),40)
 
 
 def s16():

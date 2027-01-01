@@ -7,8 +7,14 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
 import model as m
 
+
+
+def graph(*a,fs=30,**k):
+    """Shared axes, with tick labels large enough to read on a phone."""
+    return gasboard.graph(*a,fs=max(30,fs),**k)
 
 
 def outlet(x,y,s=1,amount=0,frame=True,water=False):
@@ -72,8 +78,8 @@ def pipe(x,y,s,l,show=True):
             bracket(0,147,l,147,c)
             for j in range(16):
                 line(j*36,163,j*36,163+(17 if j%5==0 else 9),g.sub,2)
-                if not j%5:tag(j*36,207,str(j),g.sub,75,z=23)
-            tag(613,203,'cm',g.sub,90,z=25)
+                if not j%5:tag(j*36,211,str(j),g.sub,90,z=32)
+            tag(622,211,'cm',g.sub,90,z=32)
 
 
 def repeat_pair(appear=1,parcel=0):

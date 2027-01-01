@@ -7,9 +7,15 @@ if HERE != Path.cwd():
     raise SystemExit("请从本集目录运行绘图程序")
 sys.path.insert(0, str((HERE if (HERE/'pipeline').is_dir() else HERE.parent)/'pipeline'))
 from thermal import *
+import gasboard
 import model as m
 
 PAPER_SHOTS = set()
+
+
+def graph(*a,fs=30,**k):
+    """Shared axes, with tick labels large enough to read on a phone."""
+    return gasboard.graph(*a,fs=max(30,fs),**k)
 
 
 def chamber(x,y,s,f,dotted=True):
@@ -56,6 +62,13 @@ def gap(answer=False):
     else:
         bracket(x+w*2088/2257,507,x+w,507,ice)
         tag(1444,557,'?',ice,95,z=45)
+
+
+def split21(x,y,w,a,h=64):
+    """Heat bar: the work slice lifts off when a goes to 1."""
+    k=2088/2257
+    box(x,y,w*k,h,mint if a>.5 else gold,5)
+    box(x+w*k+14*a,y-46*a,w*(1-k),h,blue if a>.5 else gold,4)
 
 
 def s01():
@@ -137,9 +150,18 @@ def s08():
 
 
 def s09():
-    b,c,r,p=colors()
-    entries([('吸热量','+2257 J',r,0),('外界的功','−169 J',b,2),('内能变化','+2088 J',c,3)])
-    side('ΔU = Q + W',2,4)
+    chamber(330,604,.96,1.)
+    flow(60,620,188,620,gold,1,8,3)
+    a=cue(3,.9)
+    tag(1060,236,'吸进去　2257 J',gold,860,z=50)
+    split21(700,330,720,a,84)
+    if a>.5:
+        tag(1380,246 if a<.0 else 462,'169 J',blue,260,2*a-1,46)
+        tag(1018,462,'2088 J',mint,420,2*a-1,46)
+    arr(330,232,330,232-82*a,blue,9) if a>.05 else None
+    tag(480,186,'推开外界',blue,260,a,42)
+    tag(1060,590,'留在水里的内能　＋2088 J',gold,880,cue(5),54)
+    tag(1060,690,'2257 − 169 ＝ 2088',ice,800,cue(5),44)
 
 
 def s10():
@@ -160,35 +182,104 @@ def s10():
 
 
 def s11():
-    entries([('等容','ΔV = 0',blue,1),('体积功','W = 0',blue,2),('定容吸热','Qᵥ = ΔU',mint,3)])
-    tag(1212,231,'封闭　·　只有体积功',ice,587,z=35)
-    tag(1212,354,'等压　·　活塞能动',gold,590,cue(5),42)
-    tag(1212,470,'Qₚ = ΔU + pΔV',gold,602,cue(5),55)
-    tag(1212,601,'等压时 pΔV = Δ(pV)',ice,605,cue(6),39)
+    b=cue(5)
+    chamber(270,500,.72,.55)
+    box(184,326,30,15,gold,3)
+    box(326,326,30,15,gold,3)
+    tag(270,596,'锁死　·　不做功',gold,520,cue(1),42)
+    with layer(opacity=max(.25,b)):
+        chamber(820,500,.72,.55+.45*during(5,6))
+        tag(820,596,'能动　·　推开外界',blue,520,z=42)
+    for x,y,a in((90,640,cue(3)),(640,640,cue(7))):
+        if a>.02:
+            if x<500:
+                box(x,y,360*a,56,mint,5)
+                tag(x+180,y+30,'吸热 ＝ 内能',navy,340,a,40)
+            else:
+                box(x,y,282*a,56,mint,5)
+                tag(x+141,y+30,'内能',navy,240,a,40)
+                box(x+290,y,78*a,56,blue,5)
+                tag(x+329,y+30,'功',navy,70,a,40)
+    tag(1290,290,'Qᵥ ＝ ΔU',mint,460,cue(4),60)
+    tag(1290,430,'Qₚ ＝ ΔU ＋ pΔV',gold,500,cue(7),56)
+    tag(1290,560,'只有体积功时',ice,460,cue(2),44)
 
 
 def s12():
-    tag(432,209,'等压　·　pΔV = pV₂ − pV₁',blue,685,z=39)
-    txt(434,446,'焓',237,gold,b=1,a=cue(-1),serif=True)
-    tag(430,667,'内能加上 pV',mint,625,cue(4),36)
-    side('取相同的参考态',4,-1)
+    u=cue(3,.9)
+    chamber(290,590,.94,1.)
+    V=230
+    if u>.02:
+        box(440,590-V*1.37*u,26,V*1.37*u,blue,4)
+        tag(530,430,'V',blue,120,u,58)
+        arr(290,140,290,222,gold,9)
+        tag(346,176,'p',gold,100,u,58)
+    j=cue(5,1.)
+    x=mix(40,0,j)
+    tag(1060,250,'内能　和　压强乘体积',ice,820,z=46)
+    box(700,330,500,104,mint,6)
+    tag(950,384,'内能 U',navy,420,z=52)
+    box(1200+x,330,190,104,blue,6,a=max(.25,u))
+    tag(1295+x,384,'pV',navy,160,max(.3,u),52)
+    z=cue(6,.7)
+    if z>.03:
+        bracket(700,486,mix(700,1390,z),486,gold,7)
+    tag(1045,588,'焓　H',gold,520,cue(-1),88)
+    tag(1045,692,'H ＝ U ＋ pV',gold,620,cue(-1),48)
 
 
 def s13():
-    b,c,r,p=colors()
-    entries([('终态','H₂ = U₂ + pV₂',c,1),('初态','H₁ = U₁ + pV₁',b,1),('两式相减','ΔU + pΔV',r,2)])
-    side('忽略整体动能和势能变化',5,4)
+    d=cue(2,1.)
+    for x,f,n in((190,0.,'起点'),(500,1.,'终点')):
+        chamber(x,600,.78,f)
+        tag(x,692,n,ice,260,z=46)
+    base=640
+    line(720,base,1126,base,g.sub,4)
+    for x,u,p,n in((760,120,4,'H₁'),(960,320,30,'H₂')):
+        a=1 if x<900 else cue(1,.8)
+        box(x,base-u*a,150,u*a+.1,mint,4)
+        box(x,base-(u+p)*a,150,p*a+.1,blue,2)
+        tag(x+75,base+46,n,ice,160,a,48)
+    if d>.03:
+        dash(914,base-124,1180,base-124,gold,4)
+        dash(1112,base-350,1180,base-350,gold,4)
+        bracket(1160,base-124,1160,mix(base-124,base-350,d),gold,7)
+    tag(1375,404,'ΔH',gold,300,d,72)
+    tag(1375,520,'＝ 吸的热 Qₚ',gold,420,cue(5),50)
+    tag(1375,626,'等压，只有体积功',ice,420,cue(4),42)
 
 
 def s14():
-    b,c,r,p=colors()
-    entries([('封闭','不进出物质',c,1),('等压','pΔV = Δ(pV)',b,3),('只做体积功','无外加电功',r,4)])
-    tag(1214,229,'Qₚ = ΔH 的条件',mint,599,z=37)
-    tag(1214,341,'焓是状态量',gold,610,z=53)
-    tag(1214,446,'额外通电呢？',ice,590,cue(6),38)
-    show=ease((g.T-g.playing[-1][1]+1.53)/.27)
-    tag(1214,556,'还要加上电功',mint,590,show,38)
-    tag(1214,640,'ΔH = Qₚ + W电',ice,598,show,45)
+    e=cue(6,.8)
+    if e<.5:
+        with layer(opacity=1-2*e):
+            z=.5-.5*cos(1.2*g.T)
+            s=60*(z-.5)*cue(2)
+            line(330,230,330,660,g.sub,6)
+            for k in range(9):
+                line(316,250+50*k,344,250+50*k,g.sub,3)
+            for y,q,n in((560,mint,'起点'),(330,gold,'终点')):
+                line(270,y,390,y,q,9)
+                tag(190,y,n,q,180,z=46)
+            dash(400,610+s,620,610+s,ice,4)
+            tag(800,610+s,'参考点，随便定',ice,360,cue(2),42)
+            bracket(470,560,470,330,gold,7)
+            tag(640,445,'差　2257 J',gold,300,cue(3),48)
+    else:
+        with layer(opacity=2*e-1):
+            chamber(420,604,.96,.6)
+            path([(40,690),(150,690),(150,560),(285,560)],gold,7)
+            path([(40,724),(800,724),(800,560),(555,560)],gold,7)
+            path([(300,560)]+[(310+16*k,560+(14 if k%2 else -14)) for k in range(15)]+[(542,560)],HOT,7)
+            bolt=[(700,300),(660,400),(698,400),(676,490),(752,372),(712,372),(742,300)]
+            poly(bolt,gold,0,.7+.3*sin(6*g.T))
+            tag(720,246,'电功',gold,220,z=48)
+    tag(1220,270,'焓是状态量',gold,640,z=54)
+    tag(1220,392,'不是“含了多少热”',coral if 'coral' in globals() else HOT,680,cue(5)*(1-e),48)
+    tag(1220,392,'再送进电功呢？',ice,640,max(0,2*e-1),50)
+    a=ease((g.T-g.playing[-1][0]-1.)/.5)
+    tag(1220,510,'ΔH ＝ Qₚ ＋ W电',gold,640,a,58)
+    tag(1220,620,'吸的热就不够数了',ice,620,a,44)
 
 
 def s15():

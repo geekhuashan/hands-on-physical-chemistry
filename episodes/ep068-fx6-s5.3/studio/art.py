@@ -75,23 +75,45 @@ def s03():
 
 
 def s04():
-    tag(798,144,'教材示例　·　298.15 K　·　标准压力 100 kPa',ice,1465,z=47)
-    for x,q,u,c in [(304,blue,'½ N₂(g)','0.5 mol'),(757,mint,'³⁄₂ H₂(g)','1.5 mol'),(1277,gold,'NH₃(g)','1 mol')]:
-        tag(x,335,u,q,380,z=62)
-        tag(x,444,c,ice,370,z=48)
-    tag(520,339,'＋',ice,133,z=55)
-    arr(953,339,1055,339,ice,6)
-    tag(801,639,'ΔfG°ₘ [NH₃(g)] ≈ −16.4 kJ/mol',gold,1403,cue(-1,.53,.73),58)
+    u=cue(2,1.1);a=cue(4,.9)
+    line(140,330,620,330,ice,4);line(900,500,1120,500,gold,6,max(.25,u))
+    ball68(220,264,blue,'N',46)
+    for j in range(3):ball68(360+98*j,276,mint,'H',34)
+    tag(220,384,'½ N₂',blue,240,z=48);tag(460,384,'³⁄₂ H₂',mint,300,z=48)
+    if u>.02:
+        arr(660,340,660+190*u,340+110*u,ice,7)
+        X,Y=1010,420
+        ball68(mix(360,X-58,u),mix(276,Y+30,u),mint,'H',30)
+        ball68(mix(458,X+58,u),mix(276,Y+30,u),mint,'H',30)
+        ball68(mix(556,X,u),mix(276,Y-62,u),mint,'H',30)
+        ball68(mix(220,X,u),mix(264,Y,u),blue,'N',46)
+        tag(1010,552,'1 mol NH₃',gold,360,u,48)
+    dash(620,330,1240,330,gray,3,a)
+    if a>.02:
+        arr(1190,334,1190,mix(334,500,a),gold,8)
+        tag(1370,420,'−16.4 kJ',gold,320,a,58)
+    tag(800,170,'298.15 K，标准压力 100 kPa',ice,1000,cue(3),44)
+    tag(800,674,'氨气的标准生成吉布斯自由能',mint,1200,cue(4),50)
 
 
 def s05():
-    tag(798,144,'教材示例　·　298.15 K　·　标准生成值　kJ/mol',ice,1469,z=46)
-    for j,x in enumerate([366,795,1225]):
-        q=[blue,mint,gold][j]
-        tag(x,292,['N₂(g)','H₂(g)','NH₃(g)'][j],q,370,z=62)
-        tag(x,428,['0','0','−16.4'][j],q,370,cue(2,.51,.64) if j<2 else 1,68)
-        tag(x,562,['参考态','参考态','化合物'][j],ice,365,z=46)
-    tag(789,714,'约定为零的是生成值　·　化学势本身未必为零',ice,1481,cue(-1,.56,.7),46)
+    a=cue(2,.8);b=cue(3,.8)
+    line(150,370,1130,370,blue,7,.5+.5*a)
+    tag(1330,370,'0　起点',blue,340,a,58)
+    for x in (270,350):ball68(x,322,blue,'N',42)
+    for x in (620,686):ball68(x,328,mint,'H',34)
+    tag(310,430,'N₂',blue,200,z=50);tag(652,430,'H₂',mint,200,z=50)
+    for x in (310,652):
+        if b>.02:
+            box(x-60,472,120,80,PAPER,8,a=b);tag(x,512,'0',navy,110,b,56)
+    line(900,560,1120,560,gold,6)
+    for dx,dy in ((-50,26),(50,26),(0,-54)):ball68(1010+dx,494+dy,mint,'H',26)
+    ball68(1010,494,blue,'N',40)
+    arr(1170,374,1170,554,gold,7)
+    tag(1330,470,'−16.4',gold,300,z=58)
+    tag(1010,610,'NH₃',gold,240,z=48)
+    tag(800,180,'像量海拔先定海平面',ice,1100,cue(2),48)
+    tag(800,696,'零是约定，不是说它没有能量',mint,1200,cue(4),48)
 
 
 def s06():
@@ -111,23 +133,41 @@ def s06():
 
 
 def s07():
-    tag(796,145,'相同温度　·　物态相符　·　反应式配平',ice,1488,z=47)
-    tag(793,289,'ΔᵣG°ₘ ＝ ∑ νᵢ ΔfG°ₘ(i)',ice,1459,z=62)
-    tag(799,426,'反应物取负　　　产物取正',gold,1381,cue(2,.55,.73),52)
-    tag(795,562,'MO ＋ C　　→　　M ＋ CO',ice,1423,cue(2,.43,.65),54)
-    tag(798,701,'ΔfG°ₘ(CO)  −  ΔfG°ₘ(MO)',mint,1439,cue(-2,.53,.65),57)
+    a=cue(1,.8);p=cue(3,.9);r=cue(4,.9);z=cue(5,.9)
+    tag(800,170,'MO ＋ C  →  M ＋ CO',ice,1200,cue(2),54)
+    line(130,270,980,270,blue,5);tag(560,232,'M、C、O₂ 是起点，记零',blue,700,a,40)
+    for x,q,h,t,v in ((300,mint,300,'CO',p),(680,gold,210,'MO',r)):
+        if v>.02:
+            box(x-85,274,170,h*v,q,4,a=.85)
+            tag(x,274+h*v*.5,t,navy,160,v,56)
+        tag(x,616,('产物','反应物')[x>400],q,300,v,46)
+        tag(x,676,'相加' if x<400 else '减掉',q,300,v,42)
+    if z>.02:
+        dash(600,484,900,484,ice,3,z);dash(390,574,900,574,ice,3,z)
+        arr(860,484,860,570,HOT,9)
+    tag(1270,290,'CO 的生成值',mint,540,p,50)
+    tag(1270,380,'− MO 的生成值',gold,540,r,50)
+    tag(1270,510,'＝ 标准反应值',HOT,540,z,58)
+    tag(1270,640,'每项都先乘份数',ice,540,cue(2),44)
 
 
 def s08():
-    tag(801,145,'金属 M 与石墨 C 都从参考态出发',ice,1471,z=49)
-    for i,q in enumerate([blue,mint]):
-        y=318+195*i
-        z=cue(4,.51,.74) if i else 1
-        tag(323,y,'C' if i else 'M',q,290,z=63,appear=z)
-        tag(686,y,'＋　½ O₂',gold,472,z=57,appear=z)
-        if z>.8:arr(941,y,1067,y,ice,6)
-        tag(1277,y,'CO' if i else 'MO',q,368,z=62,appear=z)
-    tag(804,694,'每一行都消耗 0.5 mol O₂',ice,1463,cue(-1,.52,.69),50)
+    u=cue(3,.9);v=cue(5,.9);w=cue(6)
+    for y,s,q,k in ((300,'M',blue,u),(530,'C',gray,v)):
+        a=1 if y==300 else max(.25,cue(4))
+        with layer(opacity=a):
+            ball68(230,y,q,s,66)
+            tag(400,y,'＋',ice,90,z=60)
+            arr(780,y,900,y,ice,7)
+            ball68(1130,y,q,s,66)
+        X=560
+        ball68(mix(X,X,k),y,gold,'O',48)
+        tag(X,y+84,'½ O₂',gold,240,z=46)
+        if k>.02:ball68(mix(X,1226,k),y,gold,'O',48)
+        tag(1390,y,'MO' if s=='M' else 'CO',mint,220,k,64)
+    if w>.02:box(470,216,180,440,gold,18,l=5,a=w)
+    tag(800,160,'两行都从元素参考态出发',ice,1100,cue(1),44)
+    tag(800,706,'氧都是 0.5 mol，两行才好相减',mint,1200,w,48)
 
 
 def s09():
@@ -272,14 +312,31 @@ def s18():
 
 
 def s19():
-    tag(799,146,'乙　·　模型　·　800 ℃ ＝ 1073.15 K　·　标准压力 100 kPa',ice,1472,z=44)
     u=cue(2,1.33,1.5)
-    p=round(100**(1-u),2)
-    d=m.delta(800,p)[-1]
-    tag(800,268,'ΔᵣGₘ ＝ ΔᵣG°ₘ ＋ RT ln (pCO / p°)',ice,1468,z=56)
-    tag(794,408,f'CO 分压　{p:.2f} kPa　·　Q ＝ {p/100:.4f}',mint,1477,z=50)
-    tag(791,545,f'(+34.00) ＋ ({d-34:.2f})　＝　{d:+.2f} kJ/mol',gold,1434,cue(3,.54,.78),54)
-    tag(801,686,'分压 100 → 1 kPa　·　Q 由 1 降至 0.01',ice,1466,cue(2,.44,.62),46)
+    p=round(100**(1-u),2);d=m.delta(800,p)[-1]
+    box(110,230,330,390,GLASS,14,l=5)
+    n=20
+    for j in range(n):
+        a=1-clamp((1.25*u-.05*j)*6) if j>0 else 1
+        if a>.01:
+            x=150+(j%4)*82+10*sin(j*3+g.T);y=270+(j//4)*76+8*cos(j*2+g.T)
+            dot(x,y,13,gold,a=a)
+    tag(275,664,f'CO　{p:.0f} kPa',gold,420,z=50)
+    tag(275,186,'乙 ＋ 碳，800 ℃',ice,440,z=42)
+    Y=lambda e:400-5.2*e
+    line(520,400,1060,400,ice,4);tag(1090,400,'0',ice,60,z=44)
+    box(560,Y(34),130,34*5.2,mint,4,a=.9);tag(625,Y(34)-32,'＋34.00',mint,240,z=46)
+    h=(34-d)*5.2
+    if h>3:box(740,Y(34),130,h,blue,4,a=.9);tag(805,Y(34)+h/2,f'−{34-d:.2f}',navy,128,min(1,h/90),34)
+    q=HOT if d>0 else gold
+    y0,y1=sorted((400,Y(d)))
+    if y1-y0>2:box(920,y0,130,y1-y0,q,3)
+    tag(985,Y(d)+(40 if d<0 else -32),f'{d:+.2f}'.replace('-','−').replace('+','＋'),q,240,z=46)
+    tag(625,660,'标准值',mint,200,z=40);tag(805,660,'分压修正',blue,200,z=40);tag(985,660,'合起来',q,200,z=40)
+    tag(1340,270,'反应商变小',blue,460,cue(3),50)
+    tag(1340,360,'Q 从 1 到 0.01',blue,460,cue(3),46)
+    tag(1340,500,'合起来变成负的',gold,460,cue(5),50)
+    tag(1340,600,'乙也肯交出氧',gold,460,cue(5),50)
 
 
 def s20():

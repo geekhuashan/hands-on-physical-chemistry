@@ -149,12 +149,25 @@ def s05():
 
 
 def s06():
-    top85('算例　·　选定能隙　Δ / k ＝ 600 K × ln 2')
-    tag(799,246,'k 为玻尔兹曼常数　·　T 为绝对温度',ice,1489,z=45)
-    tell85(798,351,'T ＝ 300 K 时　Δ / (k T) ＝ 2 ln 2',gold,1,1466,53)
-    tell85(800,477,'上层权重　exp[−Δ / (k T)]',ice,3,1405,55)
-    tell85(800,582,'代入　exp(−2 ln 2) ＝ 2⁻²',ice,-2,1464,53)
-    tell85(800,702,'1 / 4',gold,-1,907,69)
+    u=cue(4,.9);a=cue(3,.9);b=cue(5,.9);c=cue(6,.9)
+    seat85(300,270,300,gold);tag(300,270,'上层',gold,260,z=46)
+    seat85(300,590,300,mint);tag(300,590,'下层',mint,260,z=46)
+    bracket(520,270,520,590,ice,4)
+    tag(620,430,'能隙 Δ',ice,190,z=46)
+    v=max(u,b)
+    for j in range(2):
+        if v>.02:
+            arr(112,590-160*j,112,590-160*(j+v)+4,(blue,GRAPE)[j],9)
+            tag(216,510-160*j,'ln 2 份',(blue,GRAPE)[j],190,v,40)
+    tag(400,690,'一份 ＝ k 乘 300 K',gray,620,cue(1),40)
+    tag(1160,180,'每爬 ln 2 份，权重减半',ice,780,a,48)
+    for j,(w,q,k) in enumerate(((1,mint,a),(.5,blue,b),(.25,gold,c))):
+        y=282+124*j
+        box(800,y-38,560,76,GLASS,5,l=2,a=.25)
+        if k>.01:box(800,y-38,560*w*k,76,q,5)
+        tag(1450,y,('1','1/2','1/4')[j],q,160,k,56)
+    tag(1160,650,'exp[−Δ / (kT)] ＝ 1/4',gold,780,c,56)
+    tag(1160,724,'这个能隙是特意挑的',gray,700,cue(4),38)
 
 
 def s07():
@@ -349,48 +362,49 @@ def s17():
 
 
 def modes85(broken):
-    if not broken:top85('一个分子　·　两种独立运动　·　权重示例')
-    elif cue(2,.49,.38)<.5:top85('先看平动和转动')
-    else:top85('假设组合受限　·　给两种模式各列一排')
-    v=cue(2,.67,.42) if broken else 1
-    if broken and v<1:
-        with layer(opacity=1-v):
-            f=during(1,1)
-            for i in [0,1]:
-                x=381+669*i
-                t=pi*f*i
-                if not i:x+=193*f
-                a=x-104*cos(t)
-                b=423-104*sin(t)
-                line(a,b,2*x-a,846-b,ice,10)
-                atom85(a,b,48,gold)
-                atom85(2*x-a,846-b,49,mint)
-                tag(460+596*i,635,'平动' if not i else '转动',ice,472,z=54)
-    with layer(opacity=v):
-        tag(192,270,'权重',ice,211,z=44)
-        for j,w in enumerate([1,.5,.25]):
-            tag(437+j*228,271,str(w),gold,203,z=48)
-            for k,u in enumerate([1,.5]):
-                x,y=437+j*228,411+k*141
-                if j==0:tag(192,y,str(u),mint,212,z=46)
-                box(x-102,y-55,204,110,BACK85,11)
-                tell85(x,y,str(u*w),ice,0 if broken else (2 if k==0 and j==0 else 3+k),193,43)
-        if broken:
-            a=cue(3,.52,.49)
-            for sign in (-1,1):
-                line(797,552-sign*52,990,552+sign*52,red,6,a)
-        tell85(1285,298,'各自先求和',ice,0 if broken else 3,479,43)
-        tell85(1281,415,'1.5 × 1.75',gold,0 if broken else -2,480,51)
-        tell85(1281,544,'＝ 2.625',ice,0 if broken else -1,482,52)
-        tell85(801,708,'去掉末项　2.625 − 0.125 ＝ 2.5' if broken else '六个乘积相加　也得 2.625',mint,-1,1416,51)
+    """Weights are lengths, so each joint weight is an area."""
+    k=300
+    xs=((0,1,'1'),(1,.5,'0.5'),(1.5,.25,'0.25'))
+    ys=((0,1,'1'),(1,.5,'0.5'))
+    a=1 if broken else cue(3,.8)
+    b=1 if broken else cue(5,1.1)
+    x0,y0=230,236
+    for p,w,s in xs:tag(x0+k*(p+w/2),y0-34,s,gold,160,a,46)
+    for p,w,s in ys:tag(x0-54,y0+k*.95*(p+w/2),s,mint,100,a,46)
+    line(x0,y0-8,x0+k*1.75,y0-8,gold,8,a);line(x0-8,y0,x0-8,y0+k*.95*1.5,mint,8,a)
+    for i,(p,w,s) in enumerate(xs):
+        for j,(q,h,t) in enumerate(ys):
+            v=clamp(6*b-i-3*j)
+            last=broken and i==2 and j==1
+            z=cue(3,.8) if last else 0
+            X,Y,W,H=x0+k*p,y0+k*.95*q,k*w-6,k*.95*h-6
+            if v>.01:
+                box(X,Y,W,H,(blue,GRAPE)[j] if not last else HOT,4,a=.85*v*(1-.7*z))
+                if i<2:tag(X+W/2,Y+H/2,f'{w*h:g}',navy,W-4,v,(54,46)[i])
+                else:tag(x0+k*1.75+68,Y+H/2,f'{w*h:g}',(blue,GRAPE)[j] if not last else HOT,140,v,40)
+            if z>.02:
+                line(X,Y,X+W,Y+H,red,6,z);line(X,Y+H,X+W,Y,red,6,z)
 
 
 def s18():
     modes85(False)
+    tag(1200,214,'横向一种运动',gold,620,cue(2),46)
+    tag(1200,290,'竖向另一种运动',mint,620,cue(2),46)
+    tag(1200,410,'能量相加，权重相乘',ice,620,cue(4),46)
+    tag(1200,520,'六块面积合起来',blue,620,cue(5),46)
+    tag(1200,620,'1.75 × 1.5 ＝ 2.625',gold,640,cue(7),56)
+    tag(490,710,'每一块，是一种组合的权重',gray,700,cue(5),38)
 
 
 def s19():
     modes85(True)
+    a=cue(1)
+    tag(1200,214,'横向　平动',gold,620,a,46)
+    tag(1200,290,'竖向　转动',mint,620,a,46)
+    tag(1200,410,'这种搭配不允许',HOT,620,cue(3),50)
+    tag(1200,520,'长乘宽就多算了 0.125',ice,620,cue(4),46)
+    tag(1200,630,'逐块相加 ＝ 2.5',gold,640,cue(5),58)
+    tag(490,710,'只数允许的那几块',gray,700,cue(5),38)
 
 
 def s20():

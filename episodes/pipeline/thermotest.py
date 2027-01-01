@@ -1,6 +1,7 @@
 """Contract for new lessons. Keep original drawing slots independent of display order."""
 import ast
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -44,6 +45,11 @@ def studio_suite(folder, model):
                 for a, b, cue in row["cues"]:
                     self.assertGreater(b-a, .4)
                     self.assertTrue(0 < len(cue) <= 26)
+
+        def test_speech_rate(self):
+            # The author speaks about 3.8 characters a second. Faster scripts overrun once voiced.
+            for name, (seconds, text, _) in zip(order, script, strict=True):
+                self.assertLessEqual(len(re.findall(r"\w", text)) / int(seconds), 5, f"镜 {name} 念不完")
 
         def test_time_and_chapters(self):
             frames = validate_timing(rows, script, 30, plan["chapters"])

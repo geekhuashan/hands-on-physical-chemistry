@@ -61,7 +61,7 @@ class GelNetworkChecks(unittest.TestCase):
             import art
 
             rows = json.loads((ROOT / "timeline/beats-silent.json").read_text(encoding="utf-8"))
-            for row in (rows[0], rows[2], rows[5], rows[11], rows[13], rows[-1]):
+            for row in rows[::4]:
                 mid = (row["cues"][0][0] + row["cues"][-1][1]) / 2
                 surf = art.frame(row, mid)
                 self.assertIsInstance(surf, cairo.ImageSurface)

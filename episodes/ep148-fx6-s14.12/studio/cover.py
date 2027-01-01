@@ -1,6 +1,5 @@
-"""Render 1920x1080 cover for EP148 (*§14.12 流变学简介)."""
-
-from art import cover_surface
+"""第 148 集封面。请从本集目录运行。"""
+from art import cover, poster
 
 if __name__ == "__main__":
-    cover_surface()
+    cover(poster)
